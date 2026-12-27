@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-27T21:22:41.491Z",
+  "last_updated": "2026-12-27T21:39:57.671Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -170,14 +170,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-liquidai-d1-3b",
-      "content_hash": "e053ced1a3e186a615f5d357f63708d1f812a7be3b41c5c5dfdce321cfe5a67c",
-      "verified_at": "2026-12-24T22:13:13.294Z",
+      "content_hash": "2ac5ddadf8f29cc3f5134858958648cee4fe793e4b92dd8e5c19e0ca3d31b332",
+      "verified_at": "2026-12-27T21:39:42.781Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T22:13:13.294Z"
+      "last_updated": "2026-12-27T21:39:42.781Z"
     },
     "Cactus-Compute/whistle": {
       "repository": "Cactus-Compute/whistle",
@@ -5301,14 +5301,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-projectdiscovery-nuclei",
-      "content_hash": "f6b83a2159452581940cb97c33865f240e586eea4bc66dabe438d5f15d57a925",
-      "verified_at": "2026-12-27T09:33:14.543Z",
+      "content_hash": "0ee9c8a3512ec2f5d55247443d6d4d8e7774bde636e1bc097dcf3dcd186593f8",
+      "verified_at": "2026-12-27T21:39:55.492Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T09:33:14.543Z"
+      "last_updated": "2026-12-27T21:39:55.492Z"
     },
     "okteto/okteto": {
       "repository": "okteto/okteto",
@@ -10806,14 +10806,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ouch-org-ouch",
-      "content_hash": "a5ca32e17e1e4a2955793e70ca57e3b4f94a647f727146cb93d504f5cc029a9d",
-      "verified_at": "2026-12-24T23:55:01.516Z",
+      "content_hash": "92640e2af7e9bc4dd90a45901d43a5ab88f55776d10973f95327d101d6b47c66",
+      "verified_at": "2026-12-27T21:39:45.608Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T23:55:01.516Z"
+      "last_updated": "2026-12-27T21:39:45.608Z"
     },
     "goharbor/harbor": {
       "repository": "goharbor/harbor",
@@ -18006,14 +18006,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-pinot",
-      "content_hash": "26bbd8956c4229b284e8d1cb36e49acee57202f879c5c937479d01b8f51b1b80",
-      "verified_at": "2026-12-24T22:13:29.028Z",
+      "content_hash": "6e63a53b7afee9ceeee7bf77960fa50aeb5d93f2d8b1c45d267eb31048f6d13c",
+      "verified_at": "2026-12-27T21:39:57.670Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T22:13:29.028Z"
+      "last_updated": "2026-12-27T21:39:57.670Z"
     },
     "N1nEmAn/sapper-v2": {
       "repository": "N1nEmAn/sapper-v2",

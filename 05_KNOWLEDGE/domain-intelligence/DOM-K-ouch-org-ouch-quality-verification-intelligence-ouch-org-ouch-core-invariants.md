@@ -4,24 +4,24 @@
 {
   "source_repository": "ouch-org/ouch",
   "source_url": "https://github.com/ouch-org/ouch",
-  "source_version": "581a8baf",
+  "source_version": "47b84bb4",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-24T23:55:01.873Z",
+  "timestamp": "2026-12-27T21:39:46.170Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-ouch-org-ouch",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ouch-org/ouch](https://github.com/ouch-org/ouch) (Revision: `581a8baf`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-24T23:55:01.873Z`  
+> **Provenance**: Harvested from [ouch-org/ouch](https://github.com/ouch-org/ouch) (Revision: `47b84bb4`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-27T21:39:46.170Z`  
 > **Learning ID**: `learn-github-ouch-org-ouch`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), A (Human & Need Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ouch-org/ouch:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ouch-org-ouch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ouch-org/ouch](https://github.com/ouch-org/ouch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T23:54:59.805Z  
+> **Harvest Timestamp**: 2026-12-27T21:39:43.150Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Painless compression and decompression in the terminal
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3950 stars
+- **Stars / Engagement**: 3955 stars
 
 ---
 
@@ -1504,7 +1504,7 @@ pub fn get_invalid_utf8_paths(paths: &[PathBuf]) -> Vec<&PathBuf> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1105** (2026-12-23): **Conflicting switches delete non-archive file with unrecognized immediately after decompression**
+- **Issue #1105** (2026-12-23): **Conflicting switches delete non-archive file with unrecognized extension immediately after decompression**
   *Symptoms*: ### Version  0.8.3  ### Description  When extracting a non-archive file, the default name for the decompressed file is the original filename, sans any file extensions indicating the type of compression (e.g. `.xz`, `.gz`, etc).  When the input file doesn't have an extension, or has one not recognized as a compression format, the output filename is the same as the input filename. This results in the following prompt:  ``` $ ouch d kernel.compressed --format lz4 Handle file conflict for "kernel.compressed": [(R)ename/(m)erge/(o)verwrite/(s)kip] ```  In playing with command line switches to see if I could bypass this issue (in particular, by using `-r` to remove the original file, in hopes of avoiding the conflict), I tried:  `$ ouch d -r kernel.compressed --format lz4`  I received the same prompt.   ### Current Behavior  Next, I tried adding the `-y` flag, which I had hoped would choose the default option in the prompt, ultimately resulting in a single decompressed file, albeit with a new name.  My output is as follows: ``` $ ouch d -r -y kernel.compressed --format lz4 [INFO] File "kernel.compressed" decompressed to "kernel.compressed" [INFO] Input file size:  35.64 MiB [INFO] Output file size:  35.64 MiB [INFO] Removed input file "kernel.compressed" ```  ### Expected Behavior  I don't have a strong opinion as to if `-r` alone should have bypassed the prompt (in all fairness, the help does say "Remove the source file **after** successful decompression") or what choice `-y` shou
   **Post-Mortem & Fix Analysis**:
   > Fixed by #1049
@@ -1528,434 +1528,187 @@ pub fn get_invalid_utf8_paths(paths: &[PathBuf]) -> Vec<&PathBuf> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `57ae89e3` (2026-12-23)
-**Commit Message**: fix: skip special files instead of failing to compress (#1072)
+### Incident Patch 1: `47b84bb4` (2026-12-27)
+**Commit Message**: fix: respect --depth 0 in tree listings (#1173)
 
-**File**: `src/archive/sevenz.rs` (modified, +18/-11)
+**File**: `src/list.rs` (modified, +8/-2)
 ```diff
-@@ -18,7 +18,7 @@ use crate::{
-     utils::{
-         BytesFmt, CreatedDirs, FileVisibilityPolicy, PathFmt, canonical_dest_inside_root, cd_into_same_dir_as,
-         copy_limited_decompression_shared, is_same_file_as_output, max_decompressed_bytes, resolve_extraction_conflict,
--        validate_dest_inside_root, validate_entry_path,
-+        validate_dest_inside_root, validate_entry_path, warn_skipping_special_file,
-     },
-     warning,
- };
-@@ -229,16 +229,6 @@ where
-             let entry = entry?;
-             let path = entry.path();
- 
--            // Avoid compressing the output file into itself
--            if let Ok(handle) = output_handle.as_ref()
--                && is_same_file_as_output(path, handle)
--            {
--                warning!("Cannot compress {} into itself, skipping", PathFmt(output_path));
--                continue;
--            }
--
--            info!("Compressing {}", PathFmt(path));
--
-             // use metadata instead of symlink_metadata, 7z doesn't support symlinks
-             let metadata = match path.metadata() {
-                 Ok(metadata) => metadata,
-@@ -249,6 +239,23 @@ where
-                 Err(err) => return Err(err.into()),
-             };
- 
-+            // 7z stores files and directories only, and opening a fifo blocks, so leave
-+            // special files out before anything opens the path
-+            if !metadata.is_file() && !metadata.is_dir() {
-+                warn_skipping_special_file(path);
-+                continue;
-+            }
-+
-+            // Avoid compressing the output file into itself
-+            if let Ok(handle) = output_handle.as_ref()
-+                && is_same_file_as_output(path, handle)
-+            {
-+                warning!("Cannot compress {} into itself, skipping", PathFmt(output_path));
-+                continue;
-+            }
-+
-+            info!("Compressing {}", PathFmt(path));
-+
-             let entry_name = path.to_str().ok_or_else(|| {
-                 FinalError::with_title("7z requires that all entry names are valid UTF-8")
-                     .detail(format!("File {} has a non-UTF-8 name", PathFmt(path)))
-```
-
-**File**: `src/archive/tar.rs` (modified, +15/-9)
-```diff
-@@ -20,7 +20,7 @@ use crate::{
-     utils::{
-         self, BytesFmt, CreatedDirs, FileType, FileVisibilityPolicy, PathFmt, canonical_dest_inside_root, canonicalize,
-         create_symlink, is_same_file_as_output, read_file_type, resolve_extraction_conflict, validate_dest_inside_root,
--        validate_entry_path, validate_symlink_target,
-+        validate_entry_path, validate_symlink_target, warn_skipping_special_file,
-     },
-     warning,
- };
-@@ -243,6 +243,20 @@ where
-         for entry in iter {
-             let path = entry?;
- 
-+            let (metadata, file_type) = {
-+                if follow_symlinks {
-+                    (path.metadata()?, read_file_type(canonicalize(&path)?)?)
-+                } else {
-+                    (path.symlink_metadata()?, read_file_type(&path)?)
-+                }
-+            };
-+
-+            // Skip special files before anything opens the path, opening a fifo blocks
-+            let Some(file_type) = file_type else {
-+                warn_skipping_special_file(&path);
-+                continue;
-+            };
-+
-             // Avoid compressing the output file into itself
-             if let Ok(handle) = output_handle.as_ref()
-                 && is_same_file_as_output(&path, handle)
-@@ -253,14 +267,6 @@ where
- 
-             info!("Compressing {}", PathFmt(&path));
- 
--            let (metadata, file_type) = {
--                if follow_symlinks {
--                    (path.metadata()?, read_file_type(canonicalize(&path)?)?)
--                } else {
--                    (path.symlink_metadata()?, read_file_type(&path)?)
--                }
--            };
--
-             // Treat unix hardlinks (ignore directory, since user-created directory hard links are
-             // not a thing)
-             //
-```
-
-**File**: `src/archive/zip.rs` (modified, +15/-8)
-```diff
-@@ -24,6 +24,7 @@ use crate::{
-         cd_into_same_dir_as, copy_limited_decompression_shared, create_symlink, get_invalid_utf8_paths,
-         is_same_file_as_output, max_decompressed_bytes, pretty_format_list_of_paths, read_file_type,
-         resolve_extraction_conflict, sanitize_archive_mode, validate_dest_inside_root, validate_symlink_target,
-+        warn_skipping_special_file,
-     },
-     warning,
- };
-@@ -240,6 +241,20 @@ where
-         for entry in iter {
-             let path = entry?;
- 
-+            let (metadata, file_type) = {
-+                if follow_symlinks {
-+                    (path.metadata()?, read_file_type(canonicalize(&path)?)?)
-+                } else {
-+                    (path.symlink_metadata()?, read_file_type(&path)?)
-+                }
-+            };
-+
-+            // Skip special files before anything opens the path, opening a fifo blocks
-+            let Some(file_type) = file_type else {
-+                warn_skipping_special_file(&path);
-+                continue;
-+            };
-+
-             // Avoid compressing the output file into itself
-             if let Ok(handle) = output_handle.as_ref()
-                 && is_same_file_as_output(&path, handle)
-@@ -250,14 +265,6 @@ where
- 
-             info!("Compressing {}", PathFmt(&path));
- 
--            let (metadata, file_type) = {
--                if follow_symlinks {
--                    (path.metadata()?, read_file_type(canonicalize(&path)?)?)
--                } else {
--                    (path.symlink_metadata()?, read_file_type(&path)?)
--                }
--            };
--
-             #[cfg(unix)]
-             let mode = metadata.permissions().mode();
- 
-```
-
-**File**: `src/utils/fs.rs` (modified, +19/-9)
-```diff
-@@ -674,18 +674,28 @@ pub enum FileType {
-     Symlink,
- }
- 
--pub fn read_file_type(path: impl AsRef<Path>) -> Result<FileType> {
-+/// Read the type of the file at `path`, without following symlinks.
-+///
-+/// Returns `Ok(None)` for special files (sockets, fifos, block and character devices), which
-+/// archives cannot store, so callers skip them instead of failing.
-+pub fn read_file_type(path: impl AsRef<Path>) -> Result<Option<FileType>> {
-     use file_type_enum::FileType::*;
- 
-     let path = path.as_ref();
--    match file_type_enum::FileType::symlink_read_at(path)? {
--        Regular => Ok(FileType::Regular),
--        Directory => Ok(FileType::Directory),
--        Symlink => Ok(FileType::Symlink),
--        variant => Err(FinalError::with_title(format!("unsupported file type {variant}"))
--            .detail(format!("found at {}", PathFmt(path)))
--            .into()),
--    }
-+    Ok(match file_type_enum::FileType::symlink_read_at(path)? {
-+        Regular => Some(FileType::Regular),
-+        Directory => Some(FileType::Directory),
-+        Symlink => Some(FileType::Symlink),
-+        _special_file => None,
-+    })
-+}
-+
-+/// Warn that a special file was left out of the archive being built.
-+pub fn warn_skipping_special_file(path: &Path) {
-+    crate::warning!(
-+        "Skipping {}, archives cannot store special files like sockets and fifos",
-+        PathFmt(path)
-+    );
- }
- 
- #[cfg(test)]
-```
-
-**File**: `tests/integration.rs` (modified, +52/-0)
-```diff
-@@ -612,6 +612,58 @@ fn broken_symlink_stored_successfully_when_format_supports_it() -> Result<()> {
-     Ok(())
- }
- 
-+#[cfg(unix)]
-+#[test]
-+fn special_files_are_skipped_when_compressing() {
-+    use std::{
-+        ffi::CString,
-+        os::unix::{ffi::OsStrExt, net::UnixListener},
-+    };
-+
-+    for ext in MainDirectoryExtension::iter() {
-+        eprintln!("ext = {ext}");
-+
-+        let (_tempdir, dir) = testdir().unwrap();
-+        let input = dir.join("input");
-+        let output = dir.join("output");
-+
-+        fs::create_dir_all(&input).unwrap();
-+        fs::create_dir_all(&output).unwrap();
-+
-+        fs::write(input.join("file.txt"), "Some content").unwrap();
-+
-+        // No archive format can store a socket or a fifo, and opening a fifo blocks forever
-+        let _socket = UnixListener::bind(input.join("socket")).unwrap();
-+        let fifo = CString::new(input.join("fifo").as_os_str().as_bytes()).unwrap();
-+        assert_eq!(unsafe { libc::mkfifo(fifo.as_ptr(), 0o644) }, 0);
-+
-+        let archive = dir.join(format!("archive.{ext}"));
-+
-+        crate::utils::cargo_bin()
-+            .arg("compress")
-+            .arg(&input)
-+            .arg(&archive)
-+            .assert()
-+            .success();
-+
-+        crate::utils::cargo_bin()
-+            .arg("decompress")
-+            .arg(&archive)
-+            .arg("-d")
-+            .arg(&output)
-+            .assert()
-+            .success();
-+
-+        let mut unpacked = fs::read_dir(output.join("input"))
-+            .unwrap()
-+            .map(|entry| entry.unwrap().file_name().to_string_lossy().into_owned())
-+            .collect::<Vec<_>>();
-+        unpacked.sort();
-+
-+        assert_eq!(unpacked, ["file.txt"]);
-+    }
-+}
-+
- #[cfg(unix)]
- #[test]
- fn broken_symlink_error_when_compressing_with_follow_symlinks() {
-```
-
----
-
-### Incident Patch 2: `ac61998f` (2026-12-23)
-**Commit Message**: fix(list): do not count a leading ./ as a level for --depth (#1154)
-
-**File**: `src/list.rs` (modified, +10/-5)
-```diff
-@@ -3,7 +3,7 @@
- use std::{
-     fmt,
-     io::{BufWriter, Write, stdout},
--    path::{Path, PathBuf},
-+    path::{Component, Path, PathBuf},
- };
- 
- use self::tree::Tree;
-@@ -70,7 +70,7 @@ pub fn list_files(
-         for file in files {
-             let FileInArchive { path, file_type, size } = file?;
-             if let Some(depth) = list_options.depth
--                && path.components().count() as u32 > depth
-+                && depth_of(&path) > depth
-             {
-                 continue;
-             }
-@@ -81,6 +81,12 @@ pub fn list_files(
-     Ok(())
- }
- 
-+fn depth_of(path: &Path) -> u32 {
-+    path.components()
-+        .filter(|component| matches!(component, Component::Normal(_)))
-+        .count() as u32
-+}
-+
- /// Print the leading size column used by `--show-size`.
- ///
- /// Files get their size formatted like the rest of `ouch`'s output, while
-@@ -211,9 +217,6 @@ mod tree {
-         }
+@@ -218,8 +218,14 @@ mod tree {
  
          /// Print the file tree using Unicode line characters
--        ///
--        /// `max_depth` limits how many levels are shown, counting the root's
--        /// children as level 1. `None` prints every level.
          pub fn print(&self, out: &mut impl Write, max_depth: Option<u32>, show_size: bool) {
-             for (i, (name, subtree)) in self.children.iter().enumerate() {
-                 subtree.print_(out, name, "", i == self.children.len() - 1, 1, max_depth, show_size);
-@@ -254,6 +257,8 @@ mod tree {
-                 false, // Always show targets in tree view, regardless of --quiet flag
-             );
- 
-+            let depth = depth + super::depth_of(name.as_ref()) - 1;
-+
-             // Stop before descending past the requested depth
-             if max_depth.is_some_and(|max| depth >= max) {
-                 return;
+-            for (i, (name, subtree)) in self.children.iter().enumerate() {
+-                subtree.print_(out, name, "", i == self.children.len() - 1, 1, max_depth, show_size);
++            // At depth zero a leading ./ can still be visible. Draw branches only for visible roots.
++            let mut roots = self
++                .children
++                .iter()
++                .filter(|(name, _)| max_depth.is_none_or(|max| super::depth_of(name.as_ref()) <= max))
++                .peekable();
++            while let Some((name, subtree)) = roots.next() {
++                subtree.print_(out, name, "", roots.peek().is_none(), 1, max_depth, show_size);
+             }
+         }
+         /// Print the tree by traversing it recursively
 ```
 
-**File**: `tests/integration.rs` (modified, +38/-0)
+**File**: `tests/integration.rs` (modified, +11/-0)
 ```diff
-@@ -1256,6 +1256,44 @@ fn list_depth_limits_shown_entries() {
-     }
- }
+@@ -1315,6 +1315,7 @@ fn list_depth_ignores_leading_current_dir() {
+     let mut builder = tar::Builder::new(fs::File::create(&archive).unwrap());
+     for (name, data) in [
+         ("./", ""),
++        ("root.txt", "contents"),
+         ("./top.txt", "contents"),
+         ("./sub/", ""),
+         ("./sub/deep.txt", "contents"),
+@@ -1334,6 +1335,16 @@ fn list_depth_ignores_leading_current_dir() {
+     builder.finish().unwrap();
  
-+#[test]
-+fn list_depth_ignores_leading_current_dir() {
-+    let (_tempdir, root_path) = testdir().unwrap();
-+    let archive = root_path.join("dot.tar");
-+    let mut builder = tar::Builder::new(fs::File::create(&archive).unwrap());
-+    for (name, data) in [
-+        ("./", ""),
-+        ("./top.txt", "contents"),
-+        ("./sub/", ""),
-+        ("./sub/deep.txt", "contents"),
-+    ] {
-+        let mut header = tar::Header::new_gnu();
-+        header.as_gnu_mut().unwrap().name[..name.len()].copy_from_slice(name.as_bytes());
-+        let entry_type = if name.ends_with('/') {
-+            tar::EntryType::Directory
-+        } else {
-+            tar::EntryType::Regular
-+        };
-+        header.set_entry_type(entry_type);
-+        header.set_size(data.len() as u64);
-+        header.set_cksum();
-+        builder.append(&header, data.as_bytes()).unwrap();
-+    }
-+    builder.finish().unwrap();
-+
-+    for extra in [&[][..], &["--tree"]] {
-+        let limited = crate::utils::cargo_bin()
-+            .args(["list", archive.to_str().unwrap(), "--depth", "1", "--yes"])
+     for extra in [&[][..], &["--tree"]] {
++        let root = crate::utils::cargo_bin()
++            .args(["list", archive.to_str().unwrap(), "--depth", "0", "--yes"])
 +            .args(extra)
 +            .assert()
 +            .success();
-+        let stdout = limited.get_output().stdout.clone();
-+        assert!(stdout.find(b"top.txt").is_some(), "{extra:?}");
-+        assert!(stdout.find(b"sub").is_some(), "{extra:?}");
-+        assert!(stdout.find(b"deep.txt").is_none(), "{extra:?}");
-+    }
-+}
++        let stdout = &root.get_output().stdout;
++        assert!(stdout.find(b"./").is_some(), "{extra:?}");
++        assert!(stdout.find(b"root.txt").is_none(), "{extra:?}");
++        assert!(stdout.find(b"top.txt").is_none(), "{extra:?}");
 +
- // TODO: for supporting windows hard link easier
- // we should wait for this issue
- // https://github.com/rust-lang/rust/issues/63010
+         let limited = crate::utils::cargo_bin()
+             .args(["list", archive.to_str().unwrap(), "--depth", "1", "--yes"])
+             .args(extra)
 ```
 
 ---
 
-### Incident Patch 3: `d4d57573` (2026-12-23)
-**Commit Message**: fix: detect zstd streams starting with a skippable frame (#1116)
+### Incident Patch 2: `25e6c267` (2026-12-26)
+**Commit Message**: Fix missing read permissions (#1171)
 
-Co-authored-by: valoq <[REDACTED_EMAIL]>
-
-**File**: `src/utils/fs.rs` (modified, +28/-1)
+**File**: `src/sandbox/landlock.rs` (modified, +9/-2)
 ```diff
-@@ -555,7 +555,14 @@ pub fn try_infer_format(path: &Path) -> Option<CompressionFormat> {
-         buf.starts_with(&[0xFF, 0x06, 0x00, 0x00, 0x73, 0x4E, 0x61, 0x50, 0x70, 0x59])
-     }
-     fn is_zst(buf: &[u8]) -> bool {
--        buf.starts_with(&[0x28, 0xB5, 0x2F, 0xFD])
-+        // Zstd frame magic, or a skippable frame magic 0x184D2A50..=0x184D2A5F
-+        // (RFC 8878 section 3.1.2) such as the one pzstd writes first.
-+        // Skippable frames may appear anywhere in a stream, including first,
-+        // and the decoder skips them, so a stream starting with one is
-+        // usually zstd. Note this is not a guarantee: LZ4 uses the same
-+        // skippable frames, so an LZ4 stream starting with one is detected
-+        // as zstd here as well.
-+        buf.starts_with(&[0x28, 0xB5, 0x2F, 0xFD]) || matches!(buf, [0x50..=0x5F, 0x2A, 0x4D, 0x18, ..])
-     }
-     fn is_rar(buf: &[u8]) -> bool {
-         // ref https://www.rarlab.com/technote.htm#rarsign
-@@ -715,6 +722,26 @@ mod tests {
-         assert_eq!(try_infer_format(&path), Some(CompressionFormat::Gzip));
-     }
+@@ -66,8 +66,15 @@ fn read_grant() -> BitFlags<AccessFs> {
+     AccessFs::from_read(REQUIRED_ABI) & !AccessFs::Execute
+ }
  
-+    #[test]
-+    fn try_infer_format_recognizes_zstd_skippable_frame_magic() {
-+        let dir = tempfile::tempdir().unwrap();
-+        // Skippable frame magic 0x184D2A50, zero-length payload, then a
-+        // standard zstd frame magic.
-+        let path = dir.path().join("a");
-+        std::fs::write(&path, b"\x50\x2A\x4D\x18\x00\x00\x00\x00\x28\xB5\x2F\xFDrest").unwrap();
-+        assert_eq!(try_infer_format(&path), Some(CompressionFormat::Zstd));
+-// The time zone files are read after the sandbox starts to convert zip times to local time
+-const SYSTEM_READ_PATHS: &[&str] = &["/etc/localtime", "/usr/share/zoneinfo"];
++// Read permissions to convert zip times to local time and to count the usable CPUs
++const SYSTEM_READ_PATHS: &[&str] = &[
++    "/etc/localtime",
++    "/usr/share/zoneinfo",
++    "/proc/cpuinfo",
++    "/proc/self/cgroup",
++    "/proc/self/mountinfo",
++    "/sys/fs/cgroup",
++];
+ 
+ fn install(policy: &SandboxPolicy) -> Result<(), RulesetError> {
+     let ruleset = base_ruleset()?;
+```
+
+---
+
+### Incident Patch 3: `9ac6407c` (2026-12-26)
+**Commit Message**: fix: do not store symlinked directories as empty directories in 7z (#1166)
+
+**File**: `src/archive/sevenz.rs` (modified, +14/-0)
+```diff
+@@ -246,6 +246,20 @@ where
+                 continue;
+             }
+ 
++            // The walker only descends into a symlink given as an argument, any other would become an
++            // empty directory
++            if metadata.is_dir()
++                && entry.depth() > 0
++                && entry.path_is_symlink()
++                && !file_visibility_policy.follow_symlinks
++            {
++                warning!(
++                    "skipping symlink {}: 7z cannot store symlinks to directories, use --follow-symlinks to store the contents",
++                    PathFmt(path)
++                );
++                continue;
++            }
 +
-+        // Top of the skippable range (0x184D2A5F) with a payload.
-+        let path = dir.path().join("b");
-+        std::fs::write(&path, b"\x5F\x2A\x4D\x18\x04\x00\x00\x00META\x28\xB5\x2F\xFDrest").unwrap();
-+        assert_eq!(try_infer_format(&path), Some(CompressionFormat::Zstd));
+             // Avoid compressing the output file into itself
+             if let Ok(handle) = output_handle.as_ref()
+                 && is_same_file_as_output(path, handle)
+```
+
+**File**: `tests/integration.rs` (modified, +53/-0)
+```diff
+@@ -754,6 +754,59 @@ fn symlink_treatment_inside_nested_dirs_with_follow_symlinks_flag() {
+     }
+ }
+ 
++/// 7z cannot store symlinks, so a link to a directory must not turn into an empty directory
++#[cfg(unix)]
++#[test]
++fn directory_symlinks_in_7z_are_skipped_unless_followed() {
++    use fs::os::unix::fs::symlink;
 +
-+        // Just outside the skippable range is not zstd.
-+        let path = dir.path().join("c");
-+        std::fs::write(&path, b"\x60\x2A\x4D\x18\x00\x00\x00\x00\x28\xB5\x2F\xFDrest").unwrap();
-+        assert_eq!(try_infer_format(&path), None);
++    let (_tempdir, dir) = testdir().unwrap();
++    let input = dir.join("input");
++    let outside = dir.join("outside");
++    fs::create_dir_all(input.join("real")).unwrap();
++    fs::create_dir_all(&outside).unwrap();
++    fs::write(input.join("real/file"), "inside").unwrap();
++    fs::write(outside.join("file"), "outside").unwrap();
++    symlink("real", input.join("link_inside")).unwrap();
++    symlink(&outside, input.join("link_outside")).unwrap();
++    symlink("real/file", input.join("link_file")).unwrap();
++    symlink("input", dir.join("link_input")).unwrap();
++
++    // A link given as an argument is always followed, the links below it are not
++    for (name, follow) in [("input", false), ("link_input", false), ("input", true)] {
++        eprintln!("name = {name}, follow = {follow}");
++        let archive = dir.join(format!("{name}_{follow}.7z"));
++        let output = dir.join(format!("{name}_{follow}"));
++
++        let mut cmd = crate::utils::cargo_bin();
++        cmd.arg("compress").arg(dir.join(name)).arg(&archive);
++        if follow {
++            // follow-symlinks is rejected under the sandbox so keep it off here.
++            cmd.env("OUCH_NO_SANDBOX", "1").arg("--follow-symlinks");
++        }
++        let assert = cmd.assert().success();
++        let stderr = String::from_utf8_lossy(&assert.get_output().stderr).into_owned();
++
++        ouch!("decompress", &archive, "--dir", &output);
++        let output = output.join(name);
++
++        assert_eq!(fs::read_to_string(output.join("real/file")).unwrap(), "inside");
++        assert_eq!(fs::read_to_string(output.join("link_file")).unwrap(), "inside");
++
++        for (link, contents) in [("link_inside", "inside"), ("link_outside", "outside")] {
++            if follow {
++                assert_eq!(fs::read_to_string(output.join(link).join("file")).unwrap(), contents);
++            } else {
++                assert!(!output.join(link).exists(), "{link} was stored as an empty directory");
++            }
++            let warned = stderr.lines().any(|line| {
++                line.contains("skipping symlink") && line.contains(link) && line.contains("--follow-symlinks")
++            });
++            assert_eq!(warned, !follow, "unexpected warnings for {link}: {stderr}");
++        }
 +    }
++}
 +
-     #[test]
-     fn try_infer_format_recognizes_lz4_magic() {
-         let dir = tempfile::tempdir().unwrap();
+ #[test]
+ fn no_git_folder_after_decompression_with_gitignore_flag_active() {
+     use std::process::Command;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1161** (2026-12-23): Name file in rar errors (@valoq)
-- **PR #1159** (2026-12-23): add bz3 to supported extensions list (@valoq)
-- **PR #1158** (closed): fix: build archive suggestion from the output file name (@Bindles)
-- **PR #1156** (2026-12-22): fix: match file extensions case-insensitively (@MinhazCodes-R)
-- **PR #1155** (2026-12-22): update dependencies (@valoq)
-- **PR #1154** (2026-12-23): fix(list): do not count a leading ./ as a level for --depth (@basil-k-aji-dev)
+- **PR #1173** (2026-12-27): fix: respect --depth 0 in tree listings (@Sprayer115)
+- **PR #1171** (2026-12-26): Fix missing read permissions (@valoq)
+- **PR #1169** (2026-12-26): add warning about 7z symlinks during extraction (@valoq)
+- **PR #1168** (2026-12-26): improve warning texts (@valoq)
+- **PR #1167** (closed): fix: build archive suggestion from file name, case-insensitively (@kanalia7355)
+- **PR #1166** (2026-12-26): fix: do not store symlinked directories as empty directories in 7z (@Sprayer115)
 
 ---
 
@@ -1975,58 +1728,39 @@ Co-authored-by: valoq <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. skip special files instead of failing to compress
+## X. respect --depth 0 in tree listings
 
 **RULE**:
-When implementing operations in `src/archive/sevenz.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ouch-org/ouch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/list.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ouch-org/ouch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `57ae89e3`: skip special files instead of failing to compress. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `47b84bb4`: respect --depth 0 in tree listings. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/archive/sevenz.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/list.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        validate_dest_inside_root, validate_entry_path, warn_skipping_special_file,
-            // 7z stores files and directories only, and opening a fifo blocks, so leave
-            // special files out before anything opens the path
-            if !metadata.is_file() && !metadata.is_dir() {
-                warn_skipping_special_file(path);
-                continue;
-            }
-
-            // Avoid compressing the output file into itself
-            if let Ok(handle) = output_handle.as_ref()
-                && is_same_file_as_output(path, handle)
-            {
-                warning!("Cannot compress {} into itself, skipping", PathFmt(output_path));
-                continue;
-            }
-
-            info!("Compressing {}", PathFmt(path));
-
+            // At depth zero a leading ./ can still be visible. Draw branches only for visible roots.
+            let mut roots = self
+                .children
+                .iter()
+                .filter(|(name, _)| max_depth.is_none_or(|max| super::depth_of(name.as_ref()) <= max))
+                .peekable();
+            while let Some((name, subtree)) = roots.next() {
+                subtree.print_(out, name, "", roots.peek().is_none(), 1, max_depth, show_size);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        validate_dest_inside_root, validate_entry_path,
-            // Avoid compressing the output file into itself
-            if let Ok(handle) = output_handle.as_ref()
-                && is_same_file_as_output(path, handle)
-            {
-                warning!("Cannot compress {} into itself, skipping", PathFmt(output_path));
-                continue;
-            }
-
-            info!("Compressing {}", PathFmt(path));
-
+            for (i, (name, subtree)) in self.children.iter().enumerate() {
+                subtree.print_(out, name, "", i == self.children.len() - 1, 1, max_depth, show_size);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `57ae89e3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `47b84bb4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

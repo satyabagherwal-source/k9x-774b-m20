@@ -22255,3 +22255,8 @@
 | `CYCLE-20261227-TNHW` | `2026-12-27T21:22:25.460Z` | `autotrust/GLM5.3-Flash-E224-DGX-Spark` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings.md` | Yes (`943e84da...`) |
 | `CYCLE-20261227-TPZ0` | `2026-12-27T21:22:28.668Z` | `zvec-ai/zvec-grep` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16194` | Yes (`eae116c4...`) |
 | `CYCLE-20261227-TZUL` | `2026-12-27T21:22:41.469Z` | `volcengine/OpenViking` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16195` | Yes (`71fb8298...`) |
+| `CYCLE-20261227-FVVV` | `2026-12-27T21:39:42.763Z` | `LiquidAI/d1-3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-d1-3b-learnings.md` | Yes (`2ac5ddad...`) |
+| `CYCLE-20261227-FY2C` | `2026-12-27T21:39:45.588Z` | `ouch-org/ouch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16196` | Yes (`92640e2a...`) |
+| `CYCLE-20261227-G5OV` | `2026-12-27T21:39:55.471Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16197` | Yes (`0ee9c8a3...`) |
+| `CYCLE-20261227-G7DE` | `2026-12-27T21:39:57.650Z` | `apache/pinot` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16198` | Yes (`6e63a53b...`) |
+| `CYCLE-2026-12-27-PROJ-EVOLVE` | `2026-12-27T21:40:49.434Z` | `projectdiscovery-nuclei` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-E94E73EA` [Domain H] | Yes (`317bb8f8...`) |

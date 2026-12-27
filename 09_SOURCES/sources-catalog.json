@@ -185,8 +185,8 @@
     "sourceUrl": "https://huggingface.co/LiquidAI/d1-3B",
     "sourceVersion": "hf-liquidai-d1-3b",
     "license": "Open-Source",
-    "contentHash": "e053ced1a3e186a615f5d357f63708d1f812a7be3b41c5c5dfdce321cfe5a67c",
-    "lastHarvestedAt": "2026-12-24T22:13:13.280Z",
+    "contentHash": "2ac5ddadf8f29cc3f5134858958648cee4fe793e4b92dd8e5c19e0ca3d31b332",
+    "lastHarvestedAt": "2026-12-27T21:39:42.769Z",
     "learningId": "learn-huggingface-liquidai-d1-3b"
   },
   "hf-cactus-compute-whistle": {
@@ -3453,10 +3453,10 @@
     "repository": "projectdiscovery/nuclei",
     "platform": "github",
     "sourceUrl": "https://github.com/projectdiscovery/nuclei",
-    "sourceVersion": "d115e10d",
+    "sourceVersion": "f55d458b",
     "license": "MIT",
-    "contentHash": "f6b83a2159452581940cb97c33865f240e586eea4bc66dabe438d5f15d57a925",
-    "lastHarvestedAt": "2026-12-27T09:33:14.530Z",
+    "contentHash": "0ee9c8a3512ec2f5d55247443d6d4d8e7774bde636e1bc097dcf3dcd186593f8",
+    "lastHarvestedAt": "2026-12-27T21:39:55.478Z",
     "learningId": "learn-github-projectdiscovery-nuclei"
   },
   "okteto-okteto": {
@@ -7173,10 +7173,10 @@
     "repository": "ouch-org/ouch",
     "platform": "github",
     "sourceUrl": "https://github.com/ouch-org/ouch",
-    "sourceVersion": "581a8baf",
+    "sourceVersion": "47b84bb4",
     "license": "NOASSERTION",
-    "contentHash": "a5ca32e17e1e4a2955793e70ca57e3b4f94a647f727146cb93d504f5cc029a9d",
-    "lastHarvestedAt": "2026-12-24T23:55:01.507Z",
+    "contentHash": "92640e2af7e9bc4dd90a45901d43a5ab88f55776d10973f95327d101d6b47c66",
+    "lastHarvestedAt": "2026-12-27T21:39:45.595Z",
     "learningId": "learn-github-ouch-org-ouch"
   },
   "goharbor-harbor": {
@@ -11963,10 +11963,10 @@
     "repository": "apache/pinot",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/pinot",
-    "sourceVersion": "959ad281",
+    "sourceVersion": "99a42ac3",
     "license": "Apache-2.0",
-    "contentHash": "26bbd8956c4229b284e8d1cb36e49acee57202f879c5c937479d01b8f51b1b80",
-    "lastHarvestedAt": "2026-12-24T22:13:29.014Z",
+    "contentHash": "6e63a53b7afee9ceeee7bf77960fa50aeb5d93f2d8b1c45d267eb31048f6d13c",
+    "lastHarvestedAt": "2026-12-27T21:39:57.657Z",
     "learningId": "learn-github-apache-pinot"
   },
   "n1neman-sapper-v2": {

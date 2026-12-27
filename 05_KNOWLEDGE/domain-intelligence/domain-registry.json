@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-27T21:22:54.849Z",
-  "total_records": 4906,
+  "last_updated": "2026-12-27T21:40:51.190Z",
+  "total_records": 4907,
   "domains": {
     "A": {
       "total": 62,
@@ -2709,7 +2709,7 @@
       ]
     },
     "H": {
-      "total": 1330,
+      "total": 1331,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4040,7 +4040,8 @@
         "DOM-H-3CAA0D97",
         "domain_intelligence-technical-construction-intelligence-hf-google-vit-base-patch16-224-learnings-cor",
         "domain_intelligence-technical-construction-intelligence-chrispybacon-dev-dockflare-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-chrispybacon-dev-dockflare-learnings-core-in"
+        "domain_intelligence-technical-construction-intelligence-chrispybacon-dev-dockflare-learnings-core-in",
+        "DOM-H-E94E73EA"
       ]
     },
     "I": {
@@ -19701,8 +19702,8 @@
       "title": "Content & Information Intelligence: apache/pinot Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-pinot-content-information-intelligence-apache-pinot-core-invariants.md",
       "repository": "apache/pinot",
-      "content_hash": "1cb2729959bb893c71a9a940487ae05e73d9b1824171b93bdcc9b3d79ae05fc7",
-      "created_at": "2026-12-24T22:13:30.086Z"
+      "content_hash": "e2b6792155f4925fc56547b96539e8b7808f819aa83c9a78f2e91b16971797a6",
+      "created_at": "2026-12-27T21:39:58.701Z"
     },
     "domain_intelligence-architecture-intelligence-astral-sh-uv-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-astral-sh-uv-learnings-core-invariants",
@@ -20076,8 +20077,8 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/d1-3B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-d1-3b-research-knowledge-intelligence-liquidai-d1-3b-core-invariants.md",
       "repository": "LiquidAI/d1-3B",
-      "content_hash": "b6d26e94460fcf8ca1ae1c68ec709d80797112d261a4f07af3562762e30787d1",
-      "created_at": "2026-12-24T22:13:13.928Z"
+      "content_hash": "9f0c9c8f3f0ec2af669573fdb6b74ce3c52b6dcd4acad877c8845eca0d8eb2c7",
+      "created_at": "2026-12-27T21:39:43.367Z"
     },
     "domain_intelligence-technical-construction-intelligence-google-tcmalloc-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-google-tcmalloc-core-invariants",
@@ -20154,8 +20155,8 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-d1-3b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-d1-3b-learnings-research-knowledge-intelligence-hf-liquidai-d1-3b-le.md",
       "repository": "hf-liquidai-d1-3b-learnings",
-      "content_hash": "d1ec3e70a97e1200477620e9c38c2cdfa6f1005bf8dacd666db756f31bc58cc9",
-      "created_at": "2026-12-24T22:13:37.126Z"
+      "content_hash": "1308ca36465a4b59e7714200751fa80e65162c8644368ec689b09e397878b78d",
+      "created_at": "2026-12-27T21:40:05.549Z"
     },
     "domain_intelligence-technical-construction-intelligence-open-ani-animeko-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-open-ani-animeko-learnings-core-invariants",
@@ -77393,8 +77394,8 @@
       "title": "Quality & Verification Intelligence: ouch-org/ouch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-ouch-org-ouch-quality-verification-intelligence-ouch-org-ouch-core-invariants.md",
       "repository": "ouch-org/ouch",
-      "content_hash": "334a778e21f3882f450facb004841c105323e8273a6d69571cefa70e930a611d",
-      "created_at": "2026-12-24T23:55:02.294Z"
+      "content_hash": "296b77c191bae736d84eee546b6d5a10341bd4bb737bb99f6a2099c2ad54cf0b",
+      "created_at": "2026-12-27T21:39:46.679Z"
     },
     "domain_intelligence-quality-verification-intelligence-ouch-org-ouch-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-ouch-org-ouch-learnings-core-invariants",
@@ -77402,8 +77403,8 @@
       "title": "Quality & Verification Intelligence: ouch-org-ouch-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-ouch-org-ouch-learnings-quality-verification-intelligence-ouch-org-ouch-learning.md",
       "repository": "ouch-org-ouch-learnings",
-      "content_hash": "dbabd4e5bb8ca81fddf9193e2968af3675cb956def0319ac3420f9af6d6f4b66",
-      "created_at": "2026-12-24T23:55:20.233Z"
+      "content_hash": "e17e05770d2b3fe996d28e0f0aeda71038c534e4f012be76bb79628f875575e1",
+      "created_at": "2026-12-27T21:40:04.039Z"
     },
     "domain_intelligence-content-information-intelligence-lysine-dev-okio-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-lysine-dev-okio-core-invariants",
@@ -83301,8 +83302,8 @@
       "title": "Technical Construction Intelligence: projectdiscovery/nuclei Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-projectdiscovery-nuclei-technical-construction-intelligence-projectdiscovery-nuc.md",
       "repository": "projectdiscovery/nuclei",
-      "content_hash": "fc2558265cca66ca20ebc571fd58e69e5fac91c3dccf95c4e20acc6dfcd2ab08",
-      "created_at": "2026-12-23T04:05:39.968Z"
+      "content_hash": "3212f39749c357ab2f4f6bf9688f0217a33f5bcdbdacd4c5024b2eed1db511a1",
+      "created_at": "2026-12-27T21:39:56.584Z"
     },
     "DOM-H-58831AD2": {
       "record_id": "DOM-H-58831AD2",
@@ -83358,8 +83359,8 @@
       "title": "Technical Construction Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-projectdiscovery-nuclei-learnings-technical-construction-intelligence-projectdis.md",
       "repository": "projectdiscovery-nuclei-learnings",
-      "content_hash": "cf9973a38aa8d0b8c4a16ba3f8c7dd03eb73462bbd36a049df869245ed91cec2",
-      "created_at": "2026-12-22T04:35:00.210Z"
+      "content_hash": "c99e1b39000d5538a03563b3cba6c2db66a59a625e7ac129bb6d9d13a373a963",
+      "created_at": "2026-12-27T21:40:51.190Z"
     },
     "domain_intelligence-content-information-intelligence-langchain4j-langchain4j-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-langchain4j-langchain4j-core-invariants",
@@ -89327,6 +89328,48 @@
       "repository": "volcengine-openviking-learnings",
       "content_hash": "c92a8eba8c8b6db04c1d376a41a89208af3dd603e0087a0bf3cbe5bcd098e7ff",
       "created_at": "2026-12-27T21:22:54.849Z"
+    },
+    "DOM-H-E94E73EA": {
+      "record_id": "DOM-H-E94E73EA",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "javascript): bound a script's call depth and recover its panic",
+      "content": "When implementing operations in `pkg/js/compiler/compiler.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "317bb8f8f60827e00964195e3adcd760a07a38572eba2ea1e64dd6fa0198ba84",
+      "summary": "Prevents defects observed in production commit `8b0a09bc`: javascript): bound a script's call depth and recover its panic. Unvalidated execu -> When implementing operations in `pkg/js/compiler/compiler.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, ",
+      "provenance": {
+        "source_uri": "project://projectdiscovery-nuclei/projectdiscovery-nuclei-learnings.md",
+        "source_version": "f55d458b",
+        "observed_at": "2026-12-27T21:39:53.090Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (projectdiscovery-nuclei)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of projectdiscovery-nuclei"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.81,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-27T21:40:49.336Z"
     }
   }
 }

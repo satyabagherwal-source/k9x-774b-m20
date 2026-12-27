@@ -4,22 +4,22 @@
 {
   "source_repository": "apache/pinot",
   "source_url": "https://github.com/apache/pinot",
-  "source_version": "959ad281",
+  "source_version": "99a42ac3",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-24T22:13:29.598Z",
+  "timestamp": "2026-12-27T21:39:58.217Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-apache-pinot",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [apache/pinot](https://github.com/apache/pinot) (Revision: `959ad281`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T22:13:29.598Z`  
+> **Provenance**: Harvested from [apache/pinot](https://github.com/apache/pinot) (Revision: `99a42ac3`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-27T21:39:58.217Z`  
 > **Learning ID**: `learn-github-apache-pinot`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `apache/pinot` (Commit: `959ad281`)
+- **Target Repository**: `apache/pinot` (Commit: `99a42ac3`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-pinot-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/pinot](https://github.com/apache/pinot))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T22:13:26.549Z  
+> **Harvest Timestamp**: 2026-12-27T21:39:55.205Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -582,7 +582,7 @@ const TaskQueueTable = (props) => {
     const mostRecentErrorRunMessagesTS = get(taskGeneratorDebugData, 'data.0.mostRecentErrorRunMessages', {});
     const mostRecentErrorRunMessagesTSLastTime = last(keys(mostRecentErrorRunMessagesTS).sort());
     setMostRecentErrorRunMessage(get(mostRecentErrorRunMessagesTS, mostRecentErrorRunMessagesTSLastTime, ''));
-    setTableDetail(tableDetailRes);
+    setTableDetail(get(tableDetailRes, 'configs', tableDetailRes));
     setJobDetail(detail);
     setFetching(false);
   };
@@ -831,6 +831,9 @@ import {
   SqlException,
   SQLResult,
   TaskType,
+  CreateUserRequest,
+  UpdateUserRequest,
+  UserResponse,
 } from 'Models';
 import moment from 'moment';
 import {
@@ -1133,11 +1136,7 @@ const getQueryTablesList = ({bothType = false}) => {
         responseObj.records.push([table]);
       });
     });
-    return responseObj;
-  });
-};
-
-// This method is used to display log
+    return re
 ```
 
 ### Core Architecture Module: `pinot-controller/src/main/resources/app/utils/SortFunctions.tsx`
@@ -2003,11 +2002,11 @@ const syncTableSchemaData = (data, showFieldType) => {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #20704** (2026-12-27): **Fix concurrent lookups on dimension tables with preload disabled**
+  *Symptoms*: ## Summary  A dimension table with `disablePreload` keeps only the primary keys in memory and reads the other values from its segments on each lookup. It reads them through one `PinotSegmentRecordReader` per segment, which every query thread shares. The record reader is not thread-safe, because each of its column readers holds one forward index reader context, and that context holds read state: - The context of a sorted column (`SortedIndexReaderImpl.Context`) is a cursor of three plain fields: the current dict id and its first and last doc id. Two lookups that update it at once can leave it inconsistent. A lookup then returns the value of another row, or binary-searches down to dict id `-1` and fails with an `IndexOutOfBoundsException`. `getDictId` stores the `-1` before the read that fails, so the cursor stays broken and every later lookup on the table fails too. - The context of a compressed raw column holds the decompressed chunk, so concurrent lookups overwrite each other's chunk.  Both lookup paths run concurrently: the lookup join of the multi-stage engine, and the `lookUp` transform function.  ### Change `getRow`, `getValue` and `getValues` of `MemoryOptimizedDimensionTable` synchronize on the record reader of the segment holding the row. Lookups on the same segment now take turns while they read their columns, and lookups on different segments still run in parallel. A dimension table with preload enabled (the default) reads no segment on lookup and is unchanged.  ###
+
 - **Issue #20669** (2026-12-24): **Count all segments of a multi-segment data manager in numSegmentsQueried**
   *Symptoms*: ## Problem A `SegmentDataManager` can hold several segments under one name. The server expands it to its segments before it prunes and processes them. `numSegmentsQueried` counts the data manager as one segment. `numSegmentsPrunedByServer` and `numSegmentsProcessed` count each of its segments. Thus a query can report more pruned segments than queried segments.  ## Change - Add `SegmentDataManager#getNumReportableSegments()`, the size of `getReportableSegments()`. The default is 1. - `numSegmentsQueried` is the sum of this number for the acquired data managers. - No data manager in Pinot overrides the method, so the stats of current tables do not change. A `DuoSegmentDataManager` still counts as 1, because it holds two copies of one segment.  This PR continues the draft #18695. The first commit is from that PR.  ## Testing New unit test in `SingleTableExecutionInfoTest`. The current test still checks that a duo counts as 1.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
-
-- **Issue #20657** (2026-12-24): **Apply the epoch format size to the segment start and end time**
-  *Symptoms*: ## Summary  A segment with an epoch time format of size other than 1, for example `5:MINUTES:EPOCH`, gets a wrong time interval. This PR applies the size when `BaseSegmentCreator` writes the start and end time. [#6240](https://github.com/apache/pinot/issues/6240) describes the problem. That issue is closed, but the problem still occurs on master.  ## Problem  The segment metadata has a start time, an end time and a time unit. It has no field for the format size. `BaseSegmentCreator` copied the column values and ignored the size:  | | Stored start time | Read as | |---|---|---| | Before | `4996308` minutes | 1979 | | After | `4996308 * 5 = 24981540` minutes | 2017 |  Three components read this interval:  - `TimeSegmentPruner` converts the query literal with the size. The literal and the interval do not agree, and the pruner removes segments that have matching rows. - Retention reads the end time. A segment with an end time that is too old can be deleted too early. - `TimeBoundaryManager` uses the end time to calculate the time boundary of a hybrid table.  ## Change  `BaseSegmentCreator` multiplies the minimum and maximum values by `DateTimeFormatSpec.getColumnSize()`. The metadata fields do not change, so older brokers and controllers read the new segments correctly. If the size is 1, the metadata is the same as before.  The multiplication uses `Math.multiplyExact`. An overflow follows the existing error path for time metadata.  ## Upgrade notes  - **Existing segments keep the
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2024,496 +2023,129 @@ const syncTableSchemaData = (data, showFieldType) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `936056c3` (2026-12-23)
-**Commit Message**: Require all replicas to agree on valid docs in upsert compaction tasks (#20658)
+### Incident Patch 1: `1b702c16` (2026-12-26)
+**Commit Message**: Check canonical UUID primary keys in the column-major source-field conversion (#20665)
 
-* Require all replicas to agree on valid docs in upsert compaction tasks
-
-Remove the UNSAFE and MOST_VALID_DOCS consensus modes and the EXECUTOR_ONLY
-validation mode. When replicas differ, they can remove rows that are still valid
-on another replica. EQUAL is now the only behavior. Table configs that still set
-a removed value stay valid: the task generators log a WARN and ignore it.
-
-Emit the UpsertCompactMergeSegmentsSkipped meter again for each segment that
-UpsertCompactMergeTask skips at the replica check. #17696 removed the only call.
-
-* Keep EXECUTOR_ONLY for scheduling and check every assigned server on delete
-
-Bring back validDocIdsValidationMode. EXECUTOR_ONLY lets the generator schedule
-a segment from one healthy replica, and the executor then checks the replicas.
-
-The generator deletes segments without valid docs by itself and no executor
-checks that. So a delete now needs all replicas to agree in both validation
-modes, and every server assigned in the ideal state must respond. A segment is
-kept while one of its servers is down.
-
-* Meter every failed replica check in upsert compaction task ge
-
-**File**: `pinot-common/src/main/java/org/apache/pinot/common/metrics/ControllerMeter.java` (modified, +1/-1)
+**File**: `pinot-segment-local/src/main/java/org/apache/pinot/segment/local/columntransformer/DataTypeColumnTransformer.java` (modified, +22/-0)
 ```diff
-@@ -89,7 +89,7 @@ public enum ControllerMeter implements AbstractMetrics.Meter {
-   // Page cache warmup metrics
-   PAGE_CACHE_WARMUP_REQUESTS("pageCacheWarmupRequests", true),
-   PAGE_CACHE_WARMUP_REQUEST_ERRORS("pageCacheWarmupRequestErrors", true),
--  // Upsert compact merge task metrics
-+  // Segments whose replicas fail the validDocIds consensus in the generator of any upsert compaction task
-   UPSERT_COMPACT_MERGE_SEGMENT_SKIPPED_CONSENSUS_FAILURE("UpsertCompactMergeSegmentsSkipped", false),
-   // Query workload propagation metrics
-   QUERY_WORKLOAD_PROPAGATION_COUNT("count", true),
+@@ -38,6 +38,8 @@
+ ///   the row-major build does.
+ /// - Source fields: constructed from an explicit [PinotDataType] (see `IngestionConfig.sourceFieldConfigs`), it fixes
+ ///   the data type of a source field before other transformers (such as the expression transformer) consume it.
++///   Constructed with the schema, it also rejects a UUID primary key that is not in canonical form when the conversion
++///   turns strings into bytes, as the row-major build does.
+ public class DataTypeColumnTransformer implements ColumnTransformer {
+   private static final Logger LOGGER = LoggerFactory.getLogger(DataTypeColumnTransformer.class);
+ 
+@@ -67,6 +69,20 @@ public DataTypeColumnTransformer(TableConfig tableConfig, FieldSpec fieldSpec, C
+   /// Creates a transformer that converts the values read from `columnReader` to the given [PinotDataType]. This is
+   /// useful for fixing the data type of a source field before other transformers (such as the expression transformer)
+   /// consume it.
++  ///
++  /// The source field is the column of the same name in the [Schema]. When that column is a UUID primary-key column of
++  /// a table that enables upsert or dedup, and the conversion turns strings into bytes (see
++  /// [DataTypeTransformerUtils#convertsStringToBytes]), the conversion hides the original strings from the conversion
++  /// of the schema column, so it checks that they are UUIDs in canonical form (see
++  /// [DataTypeTransformerUtils#transformUuidPrimaryKeyValue]).
++  public DataTypeColumnTransformer(TableConfig tableConfig, Schema schema, PinotDataType destDataType,
++      ColumnReader columnReader) {
++    this(tableConfig, destDataType, columnReader,
++        isUuidPrimaryKeyField(tableConfig, schema, destDataType, columnReader.getColumnName()));
++  }
++
++  /// Creates a transformer that converts the values read from `columnReader` to the given [PinotDataType], without the
++  /// primary-key check of [#DataTypeColumnTransformer(TableConfig, Schema, PinotDataType, ColumnReader)].
+   public DataTypeColumnTransformer(TableConfig tableConfig, PinotDataType destDataType, ColumnReader columnReader) {
+     this(tableConfig, destDataType, columnReader, false);
+   }
+@@ -81,6 +97,12 @@ private DataTypeColumnTransformer(TableConfig tableConfig, PinotDataType destDat
+     _throttledLogger = new ThrottledLogger(LOGGER, ingestionConfig);
+   }
+ 
++  private static boolean isUuidPrimaryKeyField(TableConfig tableConfig, Schema schema, PinotDataType destDataType,
++      String field) {
++    return DataTypeTransformerUtils.convertsStringToBytes(destDataType)
++        && DataTypeTransformerUtils.getUuidPrimaryKeyColumns(tableConfig, schema).contains(field);
++  }
++
+   @Override
+   public boolean isNoOp() {
+     // No transformation is needed when the source can be read directly as the destination type. For source types that
 ```
 
-**File**: `pinot-core/src/main/java/org/apache/pinot/core/common/MinionConstants.java` (modified, +8/-14)
+**File**: `pinot-segment-local/src/test/java/org/apache/pinot/segment/local/columntransformer/DataTypeColumnTransformerTest.java` (modified, +46/-1)
 ```diff
-@@ -84,14 +84,9 @@ private MinionConstants() {
-   /// Segment download thread pool size to be set at task level.
-   public static final String SEGMENT_DOWNLOAD_PARALLELISM = "segmentDownloadParallelism";
- 
--  /// Valid doc ids consensus mode enforced by both the task generators (pre-scheduling) and the executors.
--  public enum ValidDocIdsConsensusMode {
--    UNSAFE, EQUAL, MOST_VALID_DOCS
--  }
--
--  /// Where validDocIds consensus is enforced. STRICT (default) runs the checks in both the task generator
--  /// (pre-scheduling) and the executor; EXECUTOR_ONLY skips the generator-side checks and leaves the executor as the
--  /// sole gate.
-+  /// Where all replicas must agree on the valid docs before a segment is compacted or merged. STRICT (default) checks
-+  /// in both the task generator (pre-scheduling) and the executor; EXECUTOR_ONLY leaves the executor as the sole gate.
-+  /// Segments are deleted by the generator, so a delete always needs every assigned replica to agree.
-   public enum ValidDocIdsValidationMode {
-     STRICT, EXECUTOR_ONLY
+@@ -46,8 +46,13 @@ public class DataTypeColumnTransformerTest {
+   /// Mocks a [ColumnReader] whose [ColumnReader#getValueType()] returns the given type (`null` for a
+   /// column with no directly-readable type, e.g. JSON / BOOLEAN).
+   private static ColumnReader mockReader(@Nullable PinotDataType valueType) {
++    return mockReader(COLUMN_NAME, valueType);
++  }
++
++  /// Mocks a [ColumnReader] of the given column whose [ColumnReader#getValueType()] returns the given type.
++  private static ColumnReader mockReader(String columnName, @Nullable PinotDataType valueType) {
+     ColumnReader reader = Mockito.mock(ColumnReader.class);
+-    when(reader.getColumnName()).thenReturn(COLUMN_NAME);
++    when(reader.getColumnName()).thenReturn(columnName);
+     when(reader.getValueType()).thenReturn(valueType);
+     return reader;
    }
-@@ -243,14 +238,13 @@ public static class UpsertCompactionTask {
-     /// number of segments to query in one batch to fetch valid doc id metadata, by default 500
-     public static final String NUM_SEGMENTS_BATCH_PER_SERVER_REQUEST = "numSegmentsBatchPerServerRequest";
- 
--    /// Valid doc ids consensus mode used by both the task generators (pre-scheduling) and the executors. UNSAFE =
--    /// first server with matching CRC and GOOD status; EQUAL (default) = all replicas must agree; MOST_VALID_DOCS =
--    /// the replica with the most valid docs. Shared by UpsertCompactionTask and UpsertCompactMergeTask.
-+    /// No longer supported: a segment is only compacted, merged or deleted when all its replicas agree on the valid
-+    /// docs. The key is kept to warn about table configs that still set it.
-+    @Deprecated
-     public static final String VALID_DOC_IDS_CONSENSUS_MODE_KEY = "validDocIdsConsensusMode";
--    public static final String DEFAULT_VALID_DOC_IDS_CONSENSUS_MODE = "EQUAL";
- 
--    /// Whether the consensus checks also run in the generator. STRICT (default) = generator + executor;
--    /// EXECUTOR_ONLY = executor only. Shared by UpsertCompactionTask and UpsertCompactMergeTask.
-+    /// Whether the replica checks also run in the generator before it schedules a segment. STRICT (default) = generator
-+    /// + executor; EXECUTOR_ONLY = executor only. Shared by UpsertCompactionTask and UpsertCompactMergeTask.
-     public static final String VALID_DOC_IDS_VALIDATION_MODE_KEY = "validDocIdsValidationMode";
-     public static final String DEFAULT_VALID_DOC_IDS_VALIDATION_MODE = "STRICT";
-   }
-```
-
-**File**: `pinot-plugins/pinot-minion-tasks/pinot-minion-builtin-tasks/src/main/java/org/apache/pinot/plugin/minion/tasks/MinionTaskUtils.java` (modified, +92/-147)
-```diff
-@@ -28,18 +28,24 @@
- import java.util.HashMap;
- import java.util.List;
- import java.util.Map;
-+import java.util.Set;
- import java.util.TimeZone;
- import java.util.concurrent.TimeUnit;
-+import java.util.function.Consumer;
-+import java.util.stream.Collectors;
- import javax.annotation.Nullable;
- import javax.ws.rs.NotFoundException;
- import org.apache.commons.collections4.CollectionUtils;
- import org.apache.commons.lang3.StringUtils;
- import org.apache.helix.HelixAdmin;
- import org.apache.helix.model.ExternalView;
-+import org.apache.helix.model.IdealState;
- import org.apache.helix.model.InstanceConfig;
- import org.apache.pinot.common.auth.AuthProviderUtils;
- import org.apache.pinot.common.auth.NullAuthProvider;
- import org.apache.pinot.common.metadata.segment.SegmentZKMetadata;
-+import org.apache.pinot.common.metrics.ControllerMeter;
-+import org.apache.pinot.common.metrics.ControllerMetrics;
- import org.apache.pinot.common.restlet.resources.ValidDocIdsBitmapResponse;
- import org.apache.pinot.common.restlet.resources.ValidDocIdsMetadataInfo;
- import org.apache.pinot.common.restlet.resources.ValidDocIdsType;
-@@ -76,12 +82,16 @@
- public class MinionTaskUtils {
-   private static final Logger LOGGER = LoggerFactory.getLogger(MinionTaskUtils.class);
- 
--  /// Parses the validDocIdsConsensusMode config string. Blank/null defaults to `EQUAL`.
--  public static MinionConstants.ValidDocIdsConsensusMode parseValidDocIdsConsensusMode(String value) {
--    if (StringUtils.isBlank(value)) {
--      return MinionConstants.ValidDocIdsConsensusMode.EQUAL;
-+  /// Warns when the task configs still set the removed consensus mode to a value other than `EQUAL`.
-+  @SuppressWarnings("deprecation") // Reads the removed key only to warn about it
-+  public static void warnOnIgnoredConsensusMode(String tableNameWithType, String taskType,
-+      Map<String, String> taskConfigs) {
-+    String consensusMode = taskConfigs.get(MinionConstants.UpsertCompactionTask.VALID_DOC_IDS_CONSENSUS_MODE_KEY);
-+    if (StringUtils.isNotBlank(consensusMode) && !consensusMode.trim().equalsIgnoreCase("EQUAL")) {
-+      LOGGER.warn("Ignoring {}: {} for table: {}, task type: {}. All replicas must agree on the valid docs",
-+          MinionConstants.UpsertCompactionTask.VALID_DOC_IDS_CONSENSUS_MODE_KEY, consensusMode, tableNameWithType,
-+          taskType);
+@@ -624,6 +629,46 @@ public void testUuidPrimaryKeyMustBeCanonical() {
      }
--    return MinionConstants.ValidDocIdsConsensusMode.valueOf(value.toUpperCase().trim());
    }
  
-   /// Parses the validDocIdsValidationMode config string. Blank/null defaults to `STRICT`.
-@@ -92,16 +102,6 @@ public static MinionConstants.ValidDocIdsValidationMode parseValidDocIdsValidati
-     return MinionConstants.ValidDocIdsValidationMode.valueOf(value.toUpperCase().trim());
-   }
- 
--  /// Resolves the consensus mode the generator should apply, given the configured consensus mode and validation
--  /// mode. EXECUTOR_ONLY downgrades the generator to UNSAFE (lenient pick, no bitmaps, no cross-replica enforcement)
--  /// so the executor stays the sole gate; STRICT keeps the configured mode.
--  public static MinionConstants.ValidDocIdsConsensusMode resolveGeneratorConsensusMode(
--      MinionConstants.ValidDocIdsConsensusMode consensusMode,
--      MinionConstants.ValidDocIdsValidationMode validationMode) {
--    return validationMode == MinionConstants.ValidDocIdsValidationMode.EXECUTOR_ONLY
--        ? MinionConstants.ValidDocIdsConsensusMode.UNSAFE : consensusMode;
--  }
--
-   private static final String DEFAULT_DIR_PATH_TERMINATOR = "/";
- 
-   public static final String DATETIME_PATTERN = "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'";
-@@ -327,22 +327,15 @@ public static boolean extractMinionAllowDownloadFromServer(TableConfig tableConf
-     return defaultValue;
-   }
- 
--  /// Returns the validDocIds bitmap for the segment, resolved across the servers hosting it. A server contributes
--  /// its bitmap only when its CRC matches `expectedCrc`, or - when segment CRCs differ - when `expectedDataCrc`
--  /// matches (see [#crcMatches]). A negative `expectedDataCrc` means the data CRC is unavailable and cannot
--  /// resolve a mismatch. `comparisonModeStr` selects the resolution mode:
--  /// - `UNSAFE`: first usable bitmap; failing / mismatched / non-READY servers are skipped.
--  /// - `EQUAL` (default): the bitmap every server agrees on.
--  /// - `MOST_VALID_DOCS`: the bitmap with the highest valid-doc count.
-+  /// Returns the validDocIds bitmap that every server hosting the segment agrees on. A server's CRC must match
-+  /// `expectedCrc`, or - when segment CRCs differ - its data CRC must match `expectedDataCrc` (see [#crcMatches]). A
-+  /// negative `expectedDataCrc` means the data CRC is unavailable and cannot resolve a mismatch.
-   ///
--  /// Returns null if no server produced a usable bitmap. Non-`UNSAFE` modes throw instead of skipping:
--  /// [NotFoundException] when a server has no validDocIds (e.g. snapshot not yet written); [IllegalStateException]
--  /// for other fetch failures, CRC mismatches, non-GOOD status, or `EQ
-```
-
-**File**: `pinot-plugins/pinot-minion-tasks/pinot-minion-builtin-tasks/src/main/java/org/apache/pinot/plugin/minion/tasks/upsertcompaction/UpsertCompactionTaskExecutor.java` (modified, +1/-16)
-```diff
-@@ -75,24 +75,9 @@ protected SegmentConversionResult convert(PinotTaskConfig pinotTaskConfig, File
-       throw new IllegalStateException(message);
-     }
- 
--    // Executor-only: read comparison mode string from task config (no auth resolution or URL hits).
--    Map<String, String> taskConfigs =
--        tableConfig.getTaskConfig() != null ? tableConfig.getTaskConfig().getConfigsForTaskType(taskType) : null;
--    String consensusMode = taskConfigs != null
--        ? taskConfigs.getOrDefault(MinionConstants.UpsertCompactionTask.VALID_DOC_IDS_CONSENSUS_MODE_KEY,
--            MinionConstants.UpsertCompactionTask.DEFAULT_VALID_DOC_IDS_CONSENSUS_MODE)
--        : MinionConstants.UpsertCompactionTask.DEFAULT_VALID_DOC_IDS_CONSENSUS_MODE;
-     RoaringBitmap validDocIds =
-         MinionTaskUtils.getValidDocIdFromServerMatchingCrc(tableNameWithType, segmentName, validDocIdsTypeStr,
--            MINION_CONTEXT, originalSegmentCrcFromTaskGenerator, segmentMetadata.getDataCrc(), consensusMode);
--    if (validDocIds == null) {
--      // no valid crc match found or no validDocIds obtained from all servers
--      // error out the task instead of silently failing so that we can track it via task-error metrics
--      String message = "No validDocIds found from all servers. They either failed to download or did not match crc from"
--          + " segment copy obtained from deepstore / servers. Expected crc: " + originalSegmentCrcFromTaskGenerator;
--      LOGGER.error(message);
--      throw new IllegalStateException(message);
--    }
-+            MINION_CONTEXT, originalSegmentCrcFromTaskGenerator, segmentMetadata.getDataCrc());
-     if (validDocIds.isEmpty()) {
-       // prevents empty segment generation
-       LOGGER.info("validDocIds is empty, skip the task. Table: {}, segment: {}", tableNameWithType, segmentName);
-```
-
-**File**: `pinot-plugins/pinot-minion-tasks/pinot-minion-builtin-tasks/src/main/java/org/apache/pinot/plugin/minion/tasks/upsertcompaction/UpsertCompactionTaskGenerator.java` (modified, +22/-20)
-```diff
-@@ -32,6 +32,8 @@
- import org.apache.helix.task.TaskState;
- import org.apache.pinot.common.exception.InvalidConfigException;
- import org.apache.pinot.common.metadata.segment.SegmentZKMetadata;
-+import org.apache.pinot.common.metrics.ControllerMeter;
-+import org.apache.pinot.common.metrics.ControllerMetrics;
- import org.apache.pinot.common.restlet.resources.ValidDocIdsMetadataInfo;
- import org.apache.pinot.common.restlet.resources.ValidDocIdsType;
- import org.apache.pinot.controller.helix.core.PinotHelixResourceManager;
-@@ -145,15 +147,7 @@ public List<PinotTaskConfig> generateTasks(List<TableConfig> tableConfigs) {
-       ValidDocIdsType validDocIdsType = MinionTaskUtils.getValidDocIdsType(tableConfig.getUpsertConfig(), taskConfigs,
-           UpsertCompactionTask.VALID_DOC_IDS_TYPE);
- 
--      // Validate replicas before scheduling, matching the executor's checks, so inconsistent segments are never
--      // scheduled. With EXECUTOR_ONLY the generator skips these checks (the executor stays the gate).
--      MinionConstants.ValidDocIdsConsensusMode consensusMode = MinionTaskUtils.resolveGeneratorConsensusMode(
--          MinionTaskUtils.parseValidDocIdsConsensusMode(
--              taskConfigs.getOrDefault(MinionConstants.UpsertCompactionTask.VALID_DOC_IDS_CONSENSUS_MODE_KEY,
--                  MinionConstants.UpsertCompactionTask.DEFAULT_VALID_DOC_IDS_CONSENSUS_MODE)),
--          MinionTaskUtils.parseValidDocIdsValidationMode(
--              taskConfigs.getOrDefault(MinionConstants.UpsertCompactionTask.VALID_DOC_IDS_VALIDATION_MODE_KEY,
--                  MinionConstants.UpsertCompactionTask.DEFAULT_VALID_DOC_IDS_VALIDATION_MODE)));
-+      MinionTaskUtils.warnOnIgnoredConsensusMode(tableNameWithType, taskType, taskConfigs);
- 
-       // Number of segments to query per server request. If a table has a lot of segments, then we might send a
-       // huge payload to pinot-server in request. Batching the requests will help in reducing the payload size.
-@@ -171,21 +165,25 @@ public List<PinotTaskConfig> generateTasks(List<TableConfig> tableConfigs) {
-           completedSegments.stream().collect(Collectors.toMap(SegmentZKMetadata::getSegmentName, Function.identity()));
- 
-       SegmentSelectionResult segmentSelectionResult =
--          processValidDocIdsMetadata(taskConfigs, completedSegmentsMap, validDocIdsMetadataList,
--              validDocIdsMetadataResult.getSegmentToExpectedReplicaCount(), consensusMode);
-+          processValidDocIdsMetadata(tableNameWithType, taskConfigs, completedSegmentsMap, validDocIdsMetadataList,
-+              validDocIdsMetadataResult.getSegmentToExpectedReplicaCount(),
-+              _clusterInfoAccessor.getControllerMetrics());
-       int skippedSegmentsCount = validDocIdsMetadataList.size()
-               - segmentSelectionResult.getSegmentsForCompaction().size()
-               - segmentSelectionResult.getSegmentsForDeletion().size();
-       LOGGER.info("Selected {} segments for compaction, {} segments for deletion and skipped {} segments for table: {}",
-           segmentSelectionResult.getSegmentsForCompaction().size(),
-               segmentSelectionResult.getSegmentsForDeletion().size(), skippedSegmentsCount, tableNameWithType);
- 
--      if (!segmentSelectionResult.getSegmentsForDeletion().isEmpty()) {
--        pinotHelixResourceManager.deleteSegments(tableNameWithType, segmentSelectionResult.getSegmentsForDeletion(),
--            "0d");
-+      List<String> segmentsToDelete =
-+          MinionTaskUtils.getSegmentsToDelete(tableNameWithType, segmentSelectionResult.getSegmentsForDeletion(),
-+              validDocIdsMetadataList, _clusterInfoAccessor.getIdealState(tableNameWithType),
-+              _clusterInfoAccessor.getControllerMetrics());
-+      if (!segmentsToDelete.isEmpty()) {
-+        pinotHelixResourceManager.deleteSegments(tableNameWithType, segmentsToDelete, "0d");
-         LOGGER.info(
-             "Deleted segments containing only invalid records for table: {}, number of segments to be deleted: {}",
--            tableNameWithType, segmentSelectionResult.getSegmentsForDeletion());
-+            tableNameWithType, segmentsToDelete);
-       }
- 
-       int numTasks = 0;
-@@ -217,16 +215,18 @@ public List<PinotTaskConfig> generateTasks(List<TableConfig> tableConfigs) {
-   }
- 
-   @VisibleForTesting
--  public static SegmentSelectionResult processValidDocIdsMetadata(Map<String, String> taskConfigs,
--      Map<String, SegmentZKMetadata> completedSegmentsMap,
-+  public static SegmentSelectionResult processValidDocIdsMetadata(String tableNameWithType,
-+      Map<String, String> taskConfigs, Map<String, SegmentZKMetadata> completedSegmentsMap,
-       Map<String, List<ValidDocIdsMetadataInfo>> validDocIdsMetadataInfoMap,
--      Map<String, Integer> segmentToReplicaCount, MinionConstants.ValidDocIdsConsensusMode consensusMode) {
-+      Map<String, Integer> segmentToReplicaCount, ControllerMetrics controllerMetrics) {
-     double invalidRecordsThresholdPercent = Double.parseDoub
-```
-
-**File**: `pinot-plugins/pinot-minion-tasks/pinot-minion-builtin-tasks/src/main/java/org/apache/pinot/plugin/minion/tasks/upsertcompactmerge/UpsertCompactMergeTaskExecutor.java` (modified, +1/-18)
-```diff
-@@ -107,26 +107,9 @@ protected List<SegmentConversionResult> convert(PinotTaskConfig pinotTaskConfig,
-             .collect(Collectors.toList());
-     validateCRCForInputSegments(segmentMetadataList, originalSegmentCrcFromTaskGenerator);
- 
--    // Executor-only: read comparison mode string from task config (no auth resolution or URL hits).
--    Map<String, String> taskConfigs =
--        tableConfig.getTaskConfig() != null ? tableConfig.getTaskConfig().getConfigsForTaskType(taskType) : null;
--    String consensusMode = taskConfigs != null ? taskConfigs.getOrDefault(
--        MinionConstants.UpsertCompactionTask.VALID_DOC_IDS_CONSENSUS_MODE_KEY,
--        MinionConstants.UpsertCompactionTask.DEFAULT_VALID_DOC_IDS_CONSENSUS_MODE)
--        : MinionConstants.UpsertCompactionTask.DEFAULT_VALID_DOC_IDS_CONSENSUS_MODE;
--
-     List<RecordReader> recordReaders = segmentMetadataList.stream().map(x -> {
-       RoaringBitmap validDocIds = MinionTaskUtils.getValidDocIdFromServerMatchingCrc(tableNameWithType, x.getName(),
--          ValidDocIdsType.SNAPSHOT.name(), MINION_CONTEXT, x.getCrc(), x.getDataCrc(), consensusMode);
--      if (validDocIds == null) {
--        // no valid crc match found or no validDocIds obtained from all servers
--        // error out the task instead of silently failing so that we can track it via task-error metrics
--        String message = "No validDocIds found from all servers for segment: " + x.getName()
--            + ". They either failed to download or did not match crc from segment copy obtained from "
--            + "deepstore/servers. Expected crc: " + x.getCrc();
--        LOGGER.error(message);
--        throw new IllegalStateException(message);
--      }
-+          ValidDocIdsType.SNAPSHOT.name(), MINION_CONTEXT, x.getCrc(), x.getDataCrc());
-       return new CompactedPinotSegmentRecordReader(validDocIds);
-     }).collect(Collectors.toList());
-     List<RecordReaderFileConfig> recordReaderFileConfigs = new ArrayList<>(recordReaders.size());
-```
-
-**File**: `pinot-plugins/pinot-minion-tasks/pinot-minion-builtin-tasks/src/main/java/org/apache/pinot/plugin/minion/tasks/upsertcompactmerge/UpsertCompactMergeTaskGenerator.java` (modified, +19/-19)
-```diff
-@@ -34,6 +34,7 @@
- import org.apache.helix.task.TaskState;
- import org.apache.pinot.common.exception.InvalidConfigException;
- import org.apache.pinot.common.metadata.segment.SegmentZKMetadata;
-+import org.apache.pinot.common.metrics.ControllerMeter;
- import org.apache.pinot.common.metrics.ControllerMetrics;
- import org.apache.pinot.common.restlet.resources.ValidDocIdsMetadataInfo;
- import org.apache.pinot.common.restlet.resources.ValidDocIdsType;
-@@ -178,15 +179,7 @@ public List<PinotTaskConfig> generateTasks(List<TableConfig> tableConfigs) {
-           new ServerSegmentMetadataReader(_clusterInfoAccessor.getExecutor(),
-               _clusterInfoAccessor.getConnectionManager());
- 
--      // Reuse the compaction task's consensus-mode and validation-mode config so both tasks behave the same. With
--      // EXECUTOR_ONLY the generator skips these checks (the executor stays the gate).
--      MinionConstants.ValidDocIdsConsensusMode consensusMode = MinionTaskUtils.resolveGeneratorConsensusMode(
--          MinionTaskUtils.parseValidDocIdsConsensusMode(
--              taskConfigs.getOrDefault(MinionConstants.UpsertCompactionTask.VALID_DOC_IDS_CONSENSUS_MODE_KEY,
--                  MinionConstants.UpsertCompactionTask.DEFAULT_VALID_DOC_IDS_CONSENSUS_MODE)),
--          MinionTaskUtils.parseValidDocIdsValidationMode(
--              taskConfigs.getOrDefault(MinionConstants.UpsertCompactionTask.VALID_DOC_IDS_VALIDATION_MODE_KEY,
--                  MinionConstants.UpsertCompactionTask.DEFAULT_VALID_DOC_IDS_VALIDATION_MODE)));
-+      MinionTaskUtils.warnOnIgnoredConsensusMode(tableNameWithType, taskType, taskConfigs);
- 
-       // Number of segments to query per server request. If a table has a lot of segments, then we might send a
-       // huge payload to pinot-server in request. Batching the requests will help in reducing the payload size.
-@@ -207,15 +200,18 @@ public List<PinotTaskConfig> generateTasks(List<TableConfig> tableConfigs) {
- 
-       SegmentSelectionResult segmentSelectionResult =
-           processValidDocIdsMetadata(tableNameWithType, taskConfigs, candidateSegmentsMap, validDocIdsMetadataList,
--              alreadyMergedSegments, validDocIdsMetadataResult.getSegmentToExpectedReplicaCount(), consensusMode,
-+              alreadyMergedSegments, validDocIdsMetadataResult.getSegmentToExpectedReplicaCount(),
-               _clusterInfoAccessor.getControllerMetrics());
- 
--      if (!segmentSelectionResult.getSegmentsForDeletion().isEmpty()) {
--        pinotHelixResourceManager.deleteSegments(tableNameWithType, segmentSelectionResult.getSegmentsForDeletion(),
--            "0d");
-+      List<String> segmentsToDelete =
-+          MinionTaskUtils.getSegmentsToDelete(tableNameWithType, segmentSelectionResult.getSegmentsForDeletion(),
-+              validDocIdsMetadataList, _clusterInfoAccessor.getIdealState(tableNameWithType),
-+              _clusterInfoAccessor.getControllerMetrics());
-+      if (!segmentsToDelete.isEmpty()) {
-+        pinotHelixResourceManager.deleteSegments(tableNameWithType, segmentsToDelete, "0d");
-         LOGGER.info(
-             "Deleted segments containing only invalid records for table: {}, number of segments to be deleted: {}",
--            tableNameWithType, segmentSelectionResult.getSegmentsForDeletion());
-+            tableNameWithType, segmentsToDelete);
-       }
- 
-       int numTasks = 0;
-@@ -262,14 +258,14 @@ public List<PinotTaskConfig> generateTasks(List<TableConfig> tableConfigs) {
-   }
- 
-   /// Determines which segments are eligible for deletion or compact-merge. For each segment, replicas are validated
--  /// via `consensusMode` (CRC match, server health, validDocIds agreement); segments that fail are skipped.
-+  /// (CRC match, server health, validDocIds agreement); segments that fail are metered, and skipped unless the mode is
-+  /// EXECUTOR_ONLY.
-   /// Segments with zero valid docs are marked for deletion, the rest are grouped by partition for compaction.
-   @VisibleForTesting
-   public static SegmentSelectionResult processValidDocIdsMetadata(String tableNameWithType,
-       Map<String, String> taskConfigs, Map<String, SegmentZKMetadata> candidateSegmentsMap,
-       Map<String, List<ValidDocIdsMetadataInfo>> validDocIdsMetadataInfoMap, Set<String> alreadyMergedSegments,
--      Map<String, Integer> segmentToReplicaCount, MinionConstants.ValidDocIdsConsensusMode consensusMode,
--      ControllerMetrics controllerMetrics) {
-+      Map<String, Integer> segmentToReplicaCount, ControllerMetrics controllerMetrics) {
-     Map<Integer, List<SegmentMergerMetadata>> segmentsEligibleForCompactMerge = new HashMap<>();
-     Set<String> segmentsForDeletion = new HashSet<>();
- 
-@@ -286,6 +282,8 @@ public static SegmentSelectionResult processValidDocIdsMetadata(String tableName
-     long minNumSegments = Long.parseLong(
-         taskConfigs.getOrDefault(MinionConstants.UpsertCompactMergeTask.MIN_NUM_SEGMENTS_PER_TASK_KEY,
-             String.valueOf(MinionConstants.UpsertCompactMergeTask
-```
-
-**File**: `pinot-plugins/pinot-minion-tasks/pinot-minion-builtin-tasks/src/test/java/org/apache/pinot/plugin/minion/tasks/MinionTaskUtilsTest.java` (modified, +83/-191)
-```diff
-@@ -25,13 +25,18 @@
- import java.util.Map;
- import java.util.concurrent.TimeUnit;
- import java.util.concurrent.atomic.AtomicInteger;
-+import java.util.stream.Collectors;
- import javax.ws.rs.NotFoundException;
- import org.apache.helix.HelixAdmin;
- import org.apache.helix.HelixManager;
- import org.apache.helix.model.ExternalView;
-+import org.apache.helix.model.IdealState;
- import org.apache.helix.model.InstanceConfig;
- import org.apache.pinot.common.metadata.segment.SegmentZKMetadata;
-+import org.apache.pinot.common.metrics.ControllerMeter;
-+import org.apache.pinot.common.metrics.ControllerMetrics;
- import org.apache.pinot.common.restlet.resources.ValidDocIdsBitmapResponse;
-+import org.apache.pinot.common.restlet.resources.ValidDocIdsMetadataInfo;
- import org.apache.pinot.common.restlet.resources.ValidDocIdsType;
- import org.apache.pinot.common.utils.RoaringBitmapUtils;
- import org.apache.pinot.common.utils.ServiceStatus;
-@@ -62,11 +67,12 @@
- import static org.mockito.ArgumentMatchers.eq;
- import static org.mockito.Mockito.mock;
- import static org.mockito.Mockito.mockConstruction;
-+import static org.mockito.Mockito.times;
-+import static org.mockito.Mockito.verify;
- import static org.mockito.Mockito.when;
- import static org.testng.Assert.assertEquals;
- import static org.testng.Assert.assertFalse;
- import static org.testng.Assert.assertNotNull;
--import static org.testng.Assert.assertNull;
- import static org.testng.Assert.assertTrue;
- import static org.testng.Assert.expectThrows;
- 
-@@ -302,74 +308,6 @@ public void testGetValidDocIdsTypeValidationErrors() {
-         "'snapshot' must not be 'DISABLE' with validDocIdsType: SNAPSHOT_WITH_DELETE");
-   }
- 
--  @Test
--  public void testParseValidDocIdsConsensusMode() {
--    // Null or blank defaults to EQUAL
--    assertEquals(MinionTaskUtils.parseValidDocIdsConsensusMode(null),
--        MinionConstants.ValidDocIdsConsensusMode.EQUAL);
--    assertEquals(MinionTaskUtils.parseValidDocIdsConsensusMode(""),
--        MinionConstants.ValidDocIdsConsensusMode.EQUAL);
--    assertEquals(MinionTaskUtils.parseValidDocIdsConsensusMode("   "),
--        MinionConstants.ValidDocIdsConsensusMode.EQUAL);
--
--    // UNSAFE
--    assertEquals(MinionTaskUtils.parseValidDocIdsConsensusMode("UNSAFE"),
--        MinionConstants.ValidDocIdsConsensusMode.UNSAFE);
--    assertEquals(MinionTaskUtils.parseValidDocIdsConsensusMode("unsafe"),
--        MinionConstants.ValidDocIdsConsensusMode.UNSAFE);
--
--    // EQUAL
--    assertEquals(MinionTaskUtils.parseValidDocIdsConsensusMode("EQUAL"),
--        MinionConstants.ValidDocIdsConsensusMode.EQUAL);
--    assertEquals(MinionTaskUtils.parseValidDocIdsConsensusMode("  EQUAL  "),
--        MinionConstants.ValidDocIdsConsensusMode.EQUAL);
--
--    // MOST_VALID_DOCS
--    assertEquals(MinionTaskUtils.parseValidDocIdsConsensusMode("MOST_VALID_DOCS"),
--        MinionConstants.ValidDocIdsConsensusMode.MOST_VALID_DOCS);
--    assertEquals(MinionTaskUtils.parseValidDocIdsConsensusMode("most_valid_docs"),
--        MinionConstants.ValidDocIdsConsensusMode.MOST_VALID_DOCS);
--
--    // Invalid value throws
--    expectThrows(IllegalArgumentException.class,
--        () -> MinionTaskUtils.parseValidDocIdsConsensusMode("INVALID_MODE"));
--  }
--
--  @Test
--  public void testParseValidDocIdsValidationMode() {
--    // Blank/null defaults to STRICT
--    assertEquals(MinionTaskUtils.parseValidDocIdsValidationMode(null),
--        MinionConstants.ValidDocIdsValidationMode.STRICT);
--    assertEquals(MinionTaskUtils.parseValidDocIdsValidationMode(""),
--        MinionConstants.ValidDocIdsValidationMode.STRICT);
--    assertEquals(MinionTaskUtils.parseValidDocIdsValidationMode("  "),
--        MinionConstants.ValidDocIdsValidationMode.STRICT);
--
--    // Case-insensitive parsing
--    assertEquals(MinionTaskUtils.parseValidDocIdsValidationMode("STRICT"),
--        MinionConstants.ValidDocIdsValidationMode.STRICT);
--    assertEquals(MinionTaskUtils.parseValidDocIdsValidationMode("executor_only"),
--        MinionConstants.ValidDocIdsValidationMode.EXECUTOR_ONLY);
--    assertEquals(MinionTaskUtils.parseValidDocIdsValidationMode("  EXECUTOR_ONLY  "),
--        MinionConstants.ValidDocIdsValidationMode.EXECUTOR_ONLY);
--
--    expectThrows(IllegalArgumentException.class,
--        () -> MinionTaskUtils.parseValidDocIdsValidationMode("INVALID_MODE"));
--  }
--
--  @Test
--  public void testResolveGeneratorConsensusMode() {
--    // EXECUTOR_ONLY downgrades the generator to UNSAFE regardless of the configured consensus mode.
--    for (MinionConstants.ValidDocIdsConsensusMode mode : MinionConstants.ValidDocIdsConsensusMode.values()) {
--      assertEquals(
--          MinionTaskUtils.resolveGeneratorConsensusMode(mode, MinionConstants.ValidDocIdsValidationMode.EXECUTOR_ONLY),
--          MinionConstants.ValidDocIdsConsensusMode.UNSAFE);
--      // STRICT keeps the configured mode.
--      assertEquals(
--          MinionTaskUtils.resolveGeneratorConsensusMode(mode, MinionConstants.ValidDocIdsValidationMode.STRICT), mode);
++  /// A source field converted to bytes checks the strings of the UUID primary key, which the conversion hides from the
++  /// conversion of the schema column. A `BYTES` source field decodes a hex string, which is never a UUID in canonical
++  /// form. A source field that keeps the strings leaves the check to the conversion of the schema column. A UUID column
++  /// outside the primary key is not checked.
++  @Test
++  public void testSourceFieldUuidPrimaryKeyMustBeCanonical() {
++    String canonicalUuid = "550e8400-e29b-41d4-a716-446655440000";
++    String uppercaseUuid = "550E8400-E29B-41D4-A716-446655440000";
++    String hexUuid = "550e8400e29b41d4a716446655440000";
++    String otherUuidColumn = "otherUuidColumn";
++    Schema schema = new Schema.SchemaBuilder()
++        .addSingleValueDimension(COLUMN_NAME, FieldSpec.DataType.UUID)
++        .addSingleValueDimension(otherUuidColumn, FieldSpec.DataType.UUID)
++        .setPrimaryKeyColumns(List.of(COLUMN_NAME))
++        .build();
++    TableConfig tableConfig = new TableConfigBuilder(TableType.REALTIME)
++        .setTableName("testTable")
++        .setUpsertConfig(new UpsertConfig(UpsertConfig.Mode.FULL))
++        .build();
++
++    DataTypeColumnTransformer uuidTransformer =
++        new DataTypeColumnTransformer(tableConfig, schema, PinotDataType.UUID, mockReader(PinotDataType.STRING));
++    assertEquals(uuidTransformer.transform(canonicalUuid), UuidUtils.toBytes(canonicalUuid));
++    RuntimeException e = expectThrows(RuntimeException.class, () -> uuidTransformer.transform(uppercaseUuid));
++    assertTrue(e.getCause().getMessage().startsWith("Non-canonical UUID primary key value '" + uppercaseUuid + "'"));
++
++    DataTypeColumnTransformer bytesTransformer =
++        new DataTypeColumnTransformer(tableConfig, schema, PinotDataType.BYTES, mockReader(PinotDataType.STRING));
++    e = expectThrows(RuntimeException.class, () -> bytesTransformer.transform(hexUuid));
++    assertTrue(e.getCause().getMessage().startsWith("Non-canonical UUID primary key value '" + hexUuid + "'"));
++
++    DataTypeColumnTransformer stringTransformer =
++        new DataTypeColumnTransformer(tableConfig, schema, PinotDataType.STRING, mockReader(null));
++    assertEquals(stringTransformer.transform(uppercaseUuid), uppercaseUuid);
++
++    DataTypeColumnTransformer otherUuidTransformer = new DataTypeColumnTransformer(tableConfig, schema,
++        PinotDataType.UUID, mockReader(otherUuidColumn, PinotDataType.STRING));
++    assertEquals(otherUuidTransformer.transform(uppercaseUuid), UuidUtils.toBytes(canonicalUuid));
++  }
++
+   @Test
+   public void testExplicitDestDataTypeConstructor() {
+     TableConfig tableConfig = new TableConfigBuilder(TableType.OFFLINE).setTableName("testTable").build();
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #20687** (2026-12-24): Bump axios from 1.21.0 to 1.22.0 in /pinot-controller/src/main/resources (@dependabot[bot])
-- **PR #20686** (2026-12-24): Bump org.roaringbitmap:RoaringBitmap from 1.7.0 to 1.7.1 (@dependabot[bot])
-- **PR #20685** (2026-12-24): Bump com.h2database:h2 from 2.5.252 to 2.6.260 (@dependabot[bot])
-- **PR #20673** (2026-12-23): Bump org.glassfish.tyrus.bundles:tyrus-standalone-client from 2.2.2 to 2.2.3 (@dependabot[bot])
-- **PR #20672** (2026-12-23): Bump org.apache.pulsar:pulsar-bom from 5.0.1 to 5.0.2 (@dependabot[bot])
-- **PR #20669** (2026-12-24): Count all segments of a multi-segment data manager in numSegmentsQueried (@9aman)
+- **PR #20704** (closed): Fix concurrent lookups on dimension tables with preload disabled (@Jackie-Jiang)
+- **PR #20697** (2026-12-25): Bump software.amazon.awssdk:bom from 2.61.4 to 2.61.5 (@dependabot[bot])
+- **PR #20696** (2026-12-25): Bump org.roaringbitmap:RoaringBitmap from 1.7.1 to 1.7.2 (@dependabot[bot])
+- **PR #20695** (2026-12-26): Bump org.apache.maven.wrapper:maven-wrapper from 3.3.4 to 3.4.0 (@dependabot[bot])
+- **PR #20693** (2026-12-25): Bump com.github.luben:zstd-jni from 1.6.0-2 to 1.6.0-3 (@dependabot[bot])
+- **PR #20692** (2026-12-25): Bump com.uber:h3 from 4.5.1 to 4.6.0 (@dependabot[bot])
 
 ---
 
@@ -2533,31 +2165,47 @@ kept while one of its servers is down.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Require all replicas to agree on valid docs in upsert compaction tasks
+## X. Check canonical UUID primary keys in the column-major source-field conversion
 
 **RULE**:
-When implementing operations in `pinot-common/src/main/java/org/apache/pinot/common/metrics/ControllerMeter.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/pinot. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pinot-segment-local/src/main/java/org/apache/pinot/segment/local/columntransformer/DataTypeColumnTransformer.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/pinot. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `936056c3`: Require all replicas to agree on valid docs in upsert compaction tasks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1b702c16`: Check canonical UUID primary keys in the column-major source-field conversion. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `pinot-common/src/main/java/org/apache/pinot/common/metrics/ControllerMeter.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `pinot-segment-local/src/main/java/org/apache/pinot/segment/local/columntransformer/DataTypeColumnTransformer.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-  // Segments whose replicas fail the validDocIds consensus in the generator of any upsert compaction task
+///   Constructed with the schema, it also rejects a UUID primary key that is not in canonical form when the conversion
+///   turns strings into bytes, as the row-major build does.
+  ///
+  /// The source field is the column of the same name in the [Schema]. When that column is a UUID primary-key column of
+  /// a table that enables upsert or dedup, and the conversion turns strings into bytes (see
+  /// [DataTypeTransformerUtils#convertsStringToBytes]), the conversion hides the original strings from the conversion
+  /// of the schema column, so it checks that they are UUIDs in canonical form (see
+  /// [DataTypeTransformerUtils#transformUuidPrimaryKeyValue]).
+  public DataTypeColumnTransformer(TableConfig tableConfig, Schema schema, PinotDataType destDataType,
+      ColumnReader columnReader) {
+    this(tableConfig, destDataType, columnReader,
+        isUuidPrimaryKeyField(tableConfig, schema, destDataType, columnReader.getColumnName()));
+  }
+
+  /// Creates a transformer that converts the values read from `columnReader` to the given [PinotDataType], without the
+  /// primary-key check of [#DataTypeColumnTransformer(TableConfig, Schema, PinotDataType, ColumnReader)].
+  private static
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-  // Upsert compact merge task metrics
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `936056c3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1b702c16` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T21:22:54.310Z",
+  "last_updated": "2026-12-27T21:40:50.649Z",
   "directives": [
     {
       "id": "CD-001",
@@ -196684,6 +196684,59 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-27",
       "domain_letter": "I"
+    },
+    {
+      "id": "CD-GBX9",
+      "directive_title": "respect --depth 0 in tree listings",
+      "source_repo": "ouch-org-ouch-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-GBX9-respect-depth-0-in-tree-listings.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-27",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-G65M",
+      "directive_title": "bound a script's call depth and recover its panic",
+      "source_repo": "projectdiscovery/nuclei",
+      "source_commit": "f55d458b",
+      "staged_file": "11_INBOX/candidate-directives/CD-G65M-bound-a-script-s-call-depth-and-recover-its-panic.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-27",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-G7T4",
+      "directive_title": "Check canonical UUID primary keys in the column-major source-field conversion",
+      "source_repo": "apache/pinot",
+      "source_commit": "99a42ac3",
+      "staged_file": "11_INBOX/candidate-directives/CD-G7T4-check-canonical-uuid-primary-keys-in-the-column-major-source-field-conversion.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-27",
+      "domain_letter": "J"
+    },
+    {
+      "id": "CD-REV-3E6807",
+      "directive_title": "respect --depth 0 in tree listings",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "ouch-org-ouch",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-3E6807-respect-depth-0-in-tree-listings.md",
+      "staged_date": "2026-12-27"
+    },
+    {
+      "id": "CD-HC9K",
+      "directive_title": "javascript): bound a script's call depth and recover its panic",
+      "source_repo": "projectdiscovery-nuclei-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-HC9K-javascript-bound-a-script-s-call-depth-and-recover-its-panic.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-27",
+      "domain_letter": "H"
     }
   ]
 }

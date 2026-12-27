@@ -22288,3 +22288,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark` | `https://huggingface.co/autotrust/GLM5.3-Flash-E224-DGX-Spark` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-27T21:22:25.468Z |
 | `learn-github-zvec-ai-zvec-grep` | `https://github.com/zvec-ai/zvec-grep` | `7b5514b2` | Multi-dimensional audit evidence | 2026-12-27T21:22:28.676Z |
 | `learn-github-volcengine-openviking` | `https://github.com/volcengine/OpenViking` | `a5b735a4` | Multi-dimensional audit evidence | 2026-12-27T21:22:41.476Z |
+| `learn-huggingface-liquidai-d1-3b` | `https://huggingface.co/LiquidAI/d1-3B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-27T21:39:42.769Z |
+| `learn-github-ouch-org-ouch` | `https://github.com/ouch-org/ouch` | `47b84bb4` | Multi-dimensional audit evidence | 2026-12-27T21:39:45.595Z |
+| `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `f55d458b` | Multi-dimensional audit evidence | 2026-12-27T21:39:55.478Z |
+| `learn-github-apache-pinot` | `https://github.com/apache/pinot` | `99a42ac3` | Multi-dimensional audit evidence | 2026-12-27T21:39:57.657Z |
+| `learn-dom-h-e94e73ea` | `project://projectdiscovery-nuclei` | `f55d458b` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md` | 2026-12-27T21:40:49.434Z |

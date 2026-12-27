@@ -4,24 +4,24 @@
 {
   "source_repository": "projectdiscovery/nuclei",
   "source_url": "https://github.com/projectdiscovery/nuclei",
-  "source_version": "0051d02f",
+  "source_version": "f55d458b",
   "license": "MIT",
-  "timestamp": "2026-12-23T04:05:39.495Z",
+  "timestamp": "2026-12-27T21:39:56.075Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-projectdiscovery-nuclei",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei) (Revision: `0051d02f`).  
-> **License**: MIT | **Timestamp**: `2026-12-23T04:05:39.495Z`  
+> **Provenance**: Harvested from [projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei) (Revision: `f55d458b`).  
+> **License**: MIT | **Timestamp**: `2026-12-27T21:39:56.075Z`  
 > **Learning ID**: `learn-github-projectdiscovery-nuclei`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from projectdiscovery/nuclei:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T04:05:35.776Z  
+> **Harvest Timestamp**: 2026-12-27T21:39:53.083Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Nuclei is a fast, customizable vulnerability scanner powered by the global security community and built on a simple YAML-based DSL, enabling collaboration to tackle trending vulnerabilities on the internet. It helps you find vulnerabilities in your applications, APIs, networks, DNS, and cloud configurations.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 33972 stars
+- **Stars / Engagement**: 34059 stars
 
 ---
 
@@ -379,6 +379,7 @@ func atomicWriteFile(path string, data []byte, mode os.FileMode) error {
 package core
 
 import (
+	"context"
 	"sync"
 
 	"github.com/projectdiscovery/gologger"
@@ -505,9 +506,17 @@ func (e *Engine) ExecuterOptions() *protocols.ExecutorOptions {
 
 // WorkPool returns the worker pool for the engine
 func (e *Engine) WorkPool() *WorkPool {
+	return e.scanPool(context.Background(), e.workPool)
+}
+
+// scanPool refreshes a scan's pool against the engine's current concurrency
+// settings and returns it. -c and -headc are scan settings, so a scan builds
+// its own pool and every dispatch of that scan shares it; an engine can run
+// several scans at once and none of them takes a slot of another's.
+func (e *Engine) scanPool(ctx context.Context, pool *WorkPool) *WorkPool {
 	// resize check point - nop if there are no changes
-	e.workPool.RefreshWithConfig(e.GetWorkPoolConfig())
-	return e.workPool
+	pool.RefreshWithConfigContext(ctx, e.GetWorkPoolConfig())
+	return pool
 }
 
 ```
@@ -530,6 +539,7 @@ import (
 	"github.com/projectdiscovery/nuclei/v3/pkg/templates/types"
 	generalTypes "github.com/projectdiscovery/nuclei/v3/pkg/types"
 	"github.com/projectdiscovery/nuclei/v3/pkg/types/scanstrategy"
+	"github.com/projectdiscovery/nuclei/v3/pkg/utils"
 	stringsutil "github.com/projectdiscovery/utils/strings"
 	syncutil "github.com/projectdiscovery/utils/sync"
 )
@@ -555,11 +565,11 @@ func (e *Engine) ExecuteScanWithOpts(ctx context.Context, templatesList []*templ
 	selfcontainedWg := &sync.WaitGroup{}
 	httpclientpool.ResetSharedResponses(e.options)
 
-	totalReqBeforeCluster := getRequestCount(templatesList) * int(target.Count())
+	totalReqBeforeCluster := utils.SaturatingMulInt(getRequestCount(templatesList), int(target.Count()))
 
 	finalTemplates, clusterCount := e.clusterTemplates(templatesList, noCluster)
 
-	totalReqAfterClustering := getRequestCount(finalTemplates) * int(target.Count())
+	totalReqAfterClustering := utils.SaturatingMulInt(getRequestCount(finalTemplates), int(target.Count()))
 
 	if !noCluster && totalReqAfterClustering < totalReqBeforeCluster {
 		e.Logger.Info().Msgf("Templates clustered: %d (Reduced %d Requests)", clusterCount, totalReqBeforeCluster-totalReqAfterClustering)
@@ -602,19 +612,28 @@ func (e *Engine) ExecuteScanWithOpts(ctx context.Context, templatesList []*templ
 		e.addTaskTotal(tasks + int64(len(selfContained)))
 	}
 
-	if stringsutil.EqualFoldAny(e.options.ScanStrategy, scanstrategy.Auto.String(), "") {
+	// Resolved for this scan rather than stored on the engine: two scans can run
+	// on one engine at once, and the strategy is the scan's, not the engine's.
+	strategy := e.options.ScanStrategy
+	if stringsutil.EqualFoldAny(strategy, scanstrategy.Auto.String(), "") {
 		// TODO: this is only a placeholder, auto scan strategy should choose scan strategy
 		// based on no of hosts , templates , stream and other optimization parameters
-		e.options.ScanStrategy = scanstrategy.TemplateSpray.String()
+		strategy = scanstrategy.TemplateSpray.String()
 	}
 
+	// The pool belongs to this scan: -c and -headc are scan settings, so the
+	// self-contained templates and the ones running on targets share one
+	// budget, and a scan running on the same engine at the same time keeps its
+	// own. Building it per engine instead made -c a cap across every scan.
+	pool := e.GetWorkPool()
+
 	// Execute All SelfContained in parallel
-	e.executeAllSelfContained(ctx, selfContained, results, selfcontainedWg)
+	e.executeAllSelfContained(ctx, pool, selfContained, results, selfcontainedWg)
 
 	strategyResult := &atomic.Bool{}
-	switch e.options.ScanStrategy {
+	switch strategy {
 	case scanstrategy.TemplateSpray.String():
-		strategyResult = e.executeTemplateSpray(ctx, filtered, target)
+		strategyResult = e.executeTemplateSpray(ctx, pool, filtered, target)
 	case scanstrategy.HostSpray.String():
 		strategyResult = e.executeHostSpray(ctx, filtered, target)
 	}
@@ -626,13 +645,15 @@ func (e *Engine) ExecuteScanWithOpts(ctx context.Context, templatesList []*templ
 }
 
 // executeTemplateSpray executes scan using template spray strategy where targets are iterated over each template
-func (e *Engine) executeTemplateSpray(ctx context.Context, templatesList []*templates.Template, target provider.InputProvider) *atomic.Bool {
+func (e *Engine) executeTemplateSpray(ctx context.Context, pool *WorkPool, templatesList []*templates.Template, target provider.InputProvider) *atomic.Bool {
 	results := &atomic.Bool{}
 
-	// wp is workpool that contains different waitgroups for
-	// headless and non-headless templates
-	wp := e.GetWorkPool()
-	defer wp.Wait()
+	// The pool is the scan's, so these templates share -c / -headc with the
+	// self-contained templates of the same scan. This loop waits only for the
+	// goroutines it started, never on the pool itself: another part of the scan
+	// adds to the same pool while this one runs.
+	var dispatched sync.WaitGroup
+	defer dispatched.Wait()
 
 	for _, template := range templatesList {
 
@@ -643,7 +664,7 @@ func (e *Engine) executeTemplateSpray(ctx context.Context, templatesList []*temp
 		}
 
 		// resize check point - nop if there are no changes
-		wp.RefreshWithConfigContext(ctx, e.GetWorkPoolConfig())
+		wp := e.scanPool(ctx, pool)
 
 		templateType := template.Type()
 		var wg *syncutil.AdaptiveWaitGroup
@@ -663,7 +684,9 @@ func (e *Engine) executeTemplateSpray(ctx context.Context, templatesList []*temp
 				return results
 			}
 		}
+		dispatched.Add(1)
 		go func(tpl *templates.Template, sharedBudget bool) {
+			defer dispatched.Done()
 			defer wg.Done()
 			if sharedBudget {
 				defer e.options.ReleaseTemplateThread()
@@ -671,7 +694,7 @@ func (e *Engine) executeTemplateSpray(ctx context.Context, templatesList []*temp
 			// All other request types are executed here
 			// Note: executeTemplateWithTargets creates goroutines and blocks
 			// given template is executed on all targets
-			e.executeTemplateWithTargets(ctx, tpl, target, results)
+			e.executeTemplateWithTargets(ctx, pool, tpl, target, results)
 		}(template, usesSharedTemplateBudget)
 	}
 	return results
@@ -765,26 +788,7 @@ func (e *Engine) clusterTemplates(templatesList []*templates.Template, noCluster
 // will run. It counts only the template and target pairs that per-target
 // profiles select, so progress reflects the work that will be done. A task is
 // one template, cluster or workflow run on one target.
-func (e *Engine) expectedWork(templatesList, targetBound []*templates.Template, target provider.InputProvider, unscopedRequests int) (requests, tasks int64) {
-	scope := e.executerOpts.TargetScope
-	if scope == nil {
-		return int64(unscopedRequests), target.Count() * int64(len(targetBound))
-	}
-	targets := make(map[protocols.TemplateSelection]int64)
-	target.Iterate(func(value *contextargs.MetaInput) bool {
-		targets[scope.For(value)]++
-		return true
-	})
-	for selection, count := range targets {
-		requests += count * int64(getSelectedRequestCount(templatesList, selection))
-		tasks += count * int64(getSelectedCount(targetBound, selection))
-	}
-	return requests, tasks
-}
-
-// getSelectedCount returns the number of templates selection selects; a nil
-// selection selects every template.
-func getSelectedCount(templates []*templates.Template, selection protocols.TemplateSelection
+func (e *Engine) expectedWork(templatesList, targetBound []*tem
 ```
 
 ### Core Architecture Module: `pkg/core/executors.go`
@@ -816,30 +820,31 @@ import (
 // Executors are low level executors that deals with template execution on a target
 
 // executeAllSelfContained executes all self contained templates that do not use `target`
-func (e *Engine) executeAllSelfContained(ctx context.Context, alltemplates []*templates.Template, results *atomic.Bool, sg *sync.WaitGroup) {
+func (e *Engine) executeAllSelfContained(ctx context.Context, pool *WorkPool, alltemplates []*templates.Template, results *atomic.Bool, sg *sync.WaitGroup) {
 	// A self-contained template is a template execution like any other, so the
 	// template pools bound it too: -c and -headc limit the templates running in
 	// parallel, and without a slot every self-contained template of the scan
-	// would start at once.
-	wp := e.GetWorkPool()
+	// would start at once. The pool is the scan's, so a self-contained template
+	// and a template running on targets share one budget: a pool of their own
+	// would let -c 1 run two templates at once.
 	for _, v := range alltemplates {
 		select {
 		case <-ctx.Done():
 			return
 		default:
 		}
-		wp.RefreshWithConfigContext(ctx, e.GetWorkPoolConfig())
-		pool := wp.Default
+		wp := e.scanPool(ctx, pool)
+		slots := wp.Default
 		if v.Type() == types.HeadlessProtocol {
-			pool = wp.Headless
+			slots = wp.Headless
 		}
-		if err := pool.AddWithContext(ctx); err != nil {
+		if err := slots.AddWithContext(ctx); err != nil {
 			return
 		}
 		usesSharedTemplateBudget := v.Type() != types.HeadlessProtocol
 		if usesSharedTemplateBudget {
 			if err := e.options.AcquireTemplateThread(ctx); err != nil {
-				pool.Done()
+				slots.Done()
 				return
 			}
 		}
@@ -880,17 +885,17 @@ func (e *Engine) executeAllSelfContained(ctx context.Context, alltemplates []*te
 				planned()
 			}
 			results.CompareAndSwap(false, match)
-		}(v, usesSharedTemplateBudget, pool)
+		}(v, usesSharedTemplateBudget, slots)
 	}
 }
 
 // executeTemplateWithTargets executes a given template on x targets (with a internal targetpool(i.e concurrency))
-func (e *Engine) executeTemplateWithTargets(ctx context.Context, template *templates.Template, target provider.InputProvider, results *atomic.Bool) {
-	if e.workPool == nil {
-		e.workPool = e.GetWorkPool()
-	}
-	// Bounded worker pool using input concurrency
-	workerCount := e.workPool.InputPool(template.Type()).Size
+func (e *Engine) executeTemplateWithTargets(ctx context.Context, pool *WorkPool, template *templates.Template, target provider.InputProvider, results *atomic.Bool) {
+	// Bounded worker pool using input concurrency. The dispatcher refreshed the
+	// pool before it handed this template its slot, and this goroutine holds that
+	// slot, so the size is read rather than refreshed: a shrinking resize waits
+	// for a slot to come free, and the one it would wait for is this one.
+	workerCount := pool.InputConcurrency(template.Type())
 
 	var (
 		index uint32
@@ -1074,17 +1079,7 @@ func (e *Engine) resumeInfo(key string) (*generalTypes.ResumeInfo, *generalTypes
 	return resumeInfoLocked(cfg, key)
 }
 
-// resumeInfoLocked is resumeInfo for a caller that holds cfg's lock.
-func resumeInfoLocked(cfg *generalTypes.ResumeCfg, key string) (*generalTypes.ResumeInfo, *generalTypes.ResumeInfo) {
-	current, exists := cfg.Current[key]
-	if !exists {
-		current = new(generalTypes.ResumeInfo)
-		cfg.Current[key] = current
-	}
-
-	current.InitInFlight()
-
-	resumeFrom, exists := cfg.ResumeFr
+// resumeInfoL
 ```
 
 ### Core Architecture Module: `pkg/core/ordering.go`
@@ -1394,6 +1389,7 @@ import (
 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
 	"github.com/projectdiscovery/nuclei/v3/pkg/templates"
 	"github.com/projectdiscovery/nuclei/v3/pkg/templates/types"
+	"github.com/projectdiscovery/nuclei/v3/pkg/utils"
 )
 
 // PlanEntry is one unit of work a scan runs: a template, a cluster of
@@ -1508,8 +1504,11 @@ func planEntry(template *templates.Template, value *contextargs.MetaInput, selec
 					continue
 				}
 				requests := executer.Executer.Requests()
-				entry.Requests += requests
-				entry.Cost += requests * weight(executer.TemplateType)
+				// A template's request count is clamped at MaxInt, so a sum or a
+				// weighted product has to saturate rather than wrap negative and
+				// read as a plan already exceeded.
+				entry.Requests = utils.SaturatingAddInt(entry.Requests, requests)
+				entry.Cost = utils.SaturatingAddInt(entry.Cost, utils.SaturatingMulInt(requests, weight(executer.TemplateType)))
 			}
 		}
 		entry.Dynamic = true
@@ -1518,15 +1517,15 @@ func planEntry(template *templates.Template, value *contextargs.MetaInput, selec
 		// TotalRequests of a cluster counts only its http and dns requests,
 		// so an ssl cluster would show none
 		entry.Requests = cluster.Requests()
-		entry.Cost = entry.Requests * weight(template.Type())
+		entry.Cost = utils.SaturatingMulInt(entry.Requests, weight(template.Type()))
 	case len(template.RequestsQueue) > 0:
 		// each block is weighted by its own protocol, so a template mixing
 		// http with javascript is not priced as all http
 		for _, request := range template.RequestsQueue {
-			entry.Cost += request.Requests() * weight(request.Type())
+			entry.Cost = utils.SaturatingAddInt(entry.Cost, utils.SaturatingMulInt(request.Requests(), weight(request.Type())))
 		}
 	default:
-		entry.Cost = entry.Requests * weight(template.Type())
+		entry.Cost = utils.SaturatingMulInt(entry.Requests, weight(template.Type()))
 	}
 	return entry
 }
@@ -1625,26 +1624,44 @@ func (e *Engine) executeWorkflow(ctx *scan.ScanContext, w *workflows.Workflow) b
 	}
 
 	swg := newPool(templateThreads)
-	// pending tracks every started step until it returns. swg only limits
-	// concurrency and its slots can be released early, so completion is
-	// tracked here instead.
-	var pending sync.WaitGroup
 
+	// Root steps run one after another, and each waits for its own branch
+	// before it returns, so the tree is finished when the loop is.
 	for _, template := range w.Workflows {
 		if template == nil {
 			continue
 		}
+		// A cancelled scan starts no further step. Each one would set up its own
+		// context and report a step warning for work the operator stopped.
+		if ctx.Context().Err() != nil {
+			break
+		}
 		newCtx := scan.NewScanContext(ctx.Context(), ctx.Input.Clone())
+		extracted := newStepExtracts()
 		// Root steps do not own a waitgroup slot.
-		err := e.runWorkflowStep(template, newCtx, results, swg, &pending, nil)
+		err := e.runWorkflowStep(template, newCtx, results, swg, nil, extracted)
 		if err != nil {
 			gologger.Warning().Msgf(workflowStepExecutionError, template.Template, err)
 		}
+		promoteStepExtracts(ctx.Input, extracted)
 	}
 
-	pending.Wait()
-
 	return results.Load()
+}
+
+// promoteStepExtracts carries what a step extracted into the workflow store: a
+// later step references those names, and the workflow shares one execution
+// environment. Only what the step extracted is carried, not every key its input
+// holds: a protocol also writes things like the resolved base URL into that
+// input, and those belong to the step that sent the request, not to the store
+// every later step reads.
+func promoteStepExtracts(shared *contextargs.Context, extracted *stepExtracts) {
+	written := extracted.snapshot()
+	var staleAliases []string
+	for key, value := range written {
+		staleAliases = append(staleAliases, staleExtractAliases(shared, key, value)...)
+	}
+	shared.ReplaceValues(written, staleAliases)
 }
 
 // slotRelease returns a func that gives back one swg slot. It is safe to call
@@ -1665,18 +1682,29 @@ func slotRelease(swg *syncutil.AdaptiveWaitGroup) func() {
 // parent can hold a slot while waiting for another, which deadlocks when the
 // number of matching nested steps reaches TemplateThreads (see #8074).
 //
-// pending is incremented for every child step before it starts, and each child
-// calls Done when it returns, so the root can wait for the whole tree.
+// extracted records the values this step wrote into its own input, which is what
+// the workflow store receives when the step returns.
 //
 //nolint:cyclop,funlen,gocognit // a step's executers, matchers and child steps share its match result and slot
 func (e *Engine) runWorkflowStep(
 	template *workflows.WorkflowTemplate, ctx *scan.ScanContext, results *atomic.Bool,
-	swg *syncutil.AdaptiveWaitGroup, pending *sync.WaitGroup, releaseSlot func(),
+	swg *syncutil.AdaptiveWaitGroup, releaseSlot func(),
+	extracted *stepExtracts,
 ) error {
 	if template == nil {
 		return nil
 	}
+	// A step's branch finishes before the next step starts, so the next step
+	// sees the cookies and host errors the branch left behind. Subtemplates in
+	// one branch still run in parallel with each other.
+	var children sync.WaitGroup
+	defer children.Wait()
+
 	var firstMatched bool
+	// parentMatched records that the step's own template matched, which is what
+	// runs the step's own subtemplates; firstMatched stays what the workflow
+	// reports as its result.
+	var parentMatched bool
 	var err error
 	var mainErr error
 	matcherMode := template.ConfiguredMatchers || len(template.Matchers) > 0
@@ -1700,11 +1728,21 @@ func (e *Engine) runWorkflowStep(
 					}
 
 					if result.OperatorsResult != nil && result.OperatorsResult.Extracts != nil {
-						setWorkflowExtracts(ctx.Input, result.OperatorsResult.Extracts)
+						extracted.record(setWorkflowExtracts(ctx.Input, result.OperatorsResult.Extracts))
 					}
 				}
 				_, err = executer.Executer.ExecuteWithResults(ctx)
 			} else {
+				// The extracts of a step belong to the workflow, not only to the
+				// step's subtemplates: a later step referencing one of them reads
+				// it from the step input.
+				ctx.OnResult = func(result *output.InternalWrappedEvent) {
+					if result == nil || result.OperatorsResult == nil || result.OperatorsResult.Extracts == nil {
+						return
+					}
+					extracted.record(setWorkflowExtracts(ctx.Input, result.OperatorsResult.Extracts))
+				}
+
 				var matched bool
 				matched, err = executer.Executer.Execute(ctx)
 				if matched {
@@ -1739,9 +1777,12 @@ func (e *Engine) runWorkflowStep(
 				if event.OperatorsResult == nil {
 					return
 				}
+				if len(event.Results) > 0 {
+					parentMatched = true
+				}
 
 				if event.OperatorsResult.Extracts != nil {
-					setWorkflowExtracts(ctx.Input, event.OperatorsResult.Extracts)
+					extracted.record(setWorkflowExtracts(ctx.Input, event.OperatorsResult.Extracts))
 				}
 
 				for _, matcher := range template.Matchers {
@@ -1760,22 +1801,33 @@ func (e *Engine) runWorkflowStep(
 						if err := swg.AddWithContext(ctx.Context()); err != nil {
 							return
 						}
-						pending.Add(1)
+						// The input is cloned here, on the goroutine that reports this
+						// match, and not inside the child: a step reports one result
+						// per response, so the next response would overwrite the
+						// extracts of this one before the child read them, and the
+						// subtemplate would see the values of whichever response
+						// came last.
+						subCtx := scan.NewScanContext(ctx.Context(), ctx.Input.Clone())
+						// Protocols read these values from the template context, which
+						// is keyed by template and target: without a scan of its own,
+						// every child of this matcher would share one context and read
+						// the value of whichever match merged into it last.
+						subCtx.Input.MetaInput.SeparateScan()
 
-						go func(subtemplate *workflows.WorkflowTemplate) {
-							defer pending.Done()
+						children.Go(func() {
 							release := slotRelease(swg)
 							defer release()
 
-							// create a new context with the same input but with unset callbacks
-							// clone the Input so that other parallel executions won't overwrite the shared variables when subsequent templates are running
-							subCtx := scan.NewScanContext(ctx.Context(), ctx.Input.Clone())
-
-							stepErr := e.runWorkflowStep(subtemplate, subCtx, results, swg, pending, release)
+							// A subtemplate's extracts stay in its own input: the
+							// workflow store receives the extracts of the step the
+							// workflow declares, and a child that recorded into this
+							// step's tracker would leak them to the next step, with
+							// the value depending on whether the child finished first.
+							stepErr := e.runWorkflowStep(subtemplate, subCtx, results, swg, release, nil)
 							if stepErr != nil {
 								gologger.Warning().Msgf(workflowStepExecutionError, subtemplate.Template, stepErr)
 							}
-						}(subtemplate)
+						})
 					}
 				}
 			}
@@ -1789,9 +1841,10 @@ func (e *Engine) runWorkflowStep(
 				continue
 			}
 		}
-		return mainErr
 	}
-	if len(template.Subtemplates) > 0 && firstMatched {
+	// A step's own subtemplates run when its template matched. Workflow
+	// matchers only add their own subtemplates; they don't gate these.
+	if len(template.Subtemplates) > 0 && (firstMatched || parentMatched) {
 		// Free this step's slot before blocking on child acquires so nested
 		// matching steps cannot exhaust TemplateThreads and deadlock (#8074).
 		if releaseSlot != nil {
@@ -1802,69 +1855,6 @@ func (e *Engine) runWorkflowStep(
 				continue
 			}
 			if err := swg.AddWithContext(ctx.Context()); err != nil {
-				return err
-			}
-			pending.Add(1)
-
-			go func(template *workflows.WorkflowTemplate) {
-				defer pending.Done()
-				release := slotRelease(swg)
-				defer release()
-
-				// create a new context with the same input but with unset callbacks
-				subCtx := scan.NewScanContext(ctx.Context(), ctx.Input.Clone())
-
-				stepErr := e.runWorkflowStep(template, subCtx, results, swg, pending, release)
-				if stepErr != nil {
-					gologger.Warning().Msgf(workflowStepExecutionError, template.Template, stepErr)
-				}
-			}(subtemplate)
-		}
-	}
-	return mainErr
-}
-
-func (e *Engine) syncWorkflowInputToTemplateCtx(executer *workflows.ProtocolExecuterPair, input *contextargs.Context) {
-	if executer == nil || executer.Options == nil || input == nil || !input.HasArgs() {
-		return
-	}
-
-	workflowValues := input.GetAll()
-	if len(workflowValues) == 0 {
-		return
-	}
-
-	executer.Options.GetTemplateCtx(input.MetaInput).Merge(workflowValues)
-}
-
-// setWorkflowExtracts propagates the extracts of a workflow step to the step
-// input so the subtemplates started by that step resolve them the same way
-// whether the step matched through an operator or through a workflow matcher:
-//
-//   - key: [item] => key: item
-//   - key: [item_0, ..., item_n] => key0: item_0, ..., keyn: item_n, and the
-//     original name keeps the full slice for further indexing.
-//
-// Extracts without values are skipped: a scalar cannot be rendered from them
-// and there is nothing to index.
-func setWorkflowExtracts(input *contextargs.Context, extracts map[string][]string) {
-	if input == nil {
-		return
-	}
-	for k, v := range extracts {
-		switch len(v) {
-		case 0:
-			continue
-		case 1:
-			input.Set(k, v[0])
-		default:
-			for vIdx, vVal := range v {
-				input.Set(fmt.Sprintf("%s%d", k, vIdx), vVal)
-			}
-			input.Set(k, v)
-		}
-	}
-}
 
 ```
 
@@ -1875,6 +1865,7 @@ package core
 import (
 	"context"
 	"fmt"
+	"sync"
 
 	"github.com/projectdiscovery/gologger"
 	"github.com/projectdiscovery/nuclei/v3/pkg/templates/types"
@@ -1889,7 +1880,12 @@ import (
 type WorkPool struct {
 	Headless *syncutil.AdaptiveWaitGroup
 	Default  *syncutil.AdaptiveWaitGroup
+
+	// mu guards both the desired config and ownership of the resize. A
+	// dispatcher that finds a resize running only publishes its config.
+	mu       sync.Mutex
 	config   WorkPoolConfig
+	resizing bool
 }
 
 // WorkPoolConfig is the configuration for work pool
@@ -1935,16 +1931,27 @@ func (w *WorkPool) Wait() {
 	w.Headless.Wait()
 }
 
-// InputPool returns a work pool for an input type
-func (w *WorkPool) InputPool(templateType types.ProtocolType) *syncutil.AdaptiveWaitGroup {
-	var count int
+// InputConcurrency is the input concurrency a template type runs with, at least
+// one, as the pool newPool builds for it is. A caller that already holds a slot
+// of this pool reads the size this way: refreshing the pool there would make a
+// shrinking resize wait for the slot the caller holds, and the scan would stop
+// until its context was cancelled.
+func (w *WorkPool) InputConcurrency(templateType types.ProtocolType) int {
+	w.mu.Lock()
+	count := w.config.InputConcurrency
 	if templateType == types.HeadlessProtocol {
 		count = w.config.HeadlessInputConcurrency
-	} else {
-		count = w.config.InputConcurrency
 	}
+	w.mu.Unlock()
 
-	return newPool(count)
+	return max(count, 1)
+}
+
+// InputPool returns a work pool for an input type
+func (w *WorkPool) InputPool(templateType types.ProtocolType) *syncutil.AdaptiveWaitGroup {
+	// newPool applies the same floor InputConcurrency does, so the size is the
+	// one the pool was built with.
+	return newPool(w.InputConcurrency(templateType))
 }
 
 func (w *WorkPool) RefreshWithConfig(config WorkPoolConfig) {
@@ -1952,25 +1959,44 @@ func (w *WorkPool) RefreshWithConfig(config WorkPoolConfig) {
 }
 
 func (w *WorkPool) RefreshWithConfigContext(ctx context.Context, config WorkPoolConfig) {
-	if w.config.TypeConcurrency != config.TypeConcurrency {
-		w.config.TypeConcurrency = config.TypeConcurrency
-	}
-	if w.config.HeadlessTypeConcurrency != config.HeadlessTypeConcurrency {
-		w.config.HeadlessTypeConcurrency = config.HeadlessTypeConcurrency
-	}
-	if w.config.InputConcurrency != config.InputConcurrency {
-		w.config.InputConcurrency = config.InputConcurrency
-	}
-	if w.config.HeadlessInputConcurrency != config.HeadlessInputConcurrency {
-		w.config.HeadlessInputConcurrency = config.HeadlessInputConcurrency
-	}
+	w.mu.Lock()
+	w.config = config
+	w.mu.Unlock()
+
 	w.Refresh(ctx)
 }
 
 func (w *WorkPool) Refresh(ctx context.Context) {
+	w.mu.Lock()
+	if w.resizing {
+		w.mu.Unlock()
+		return
+	}
+	w.resizing = true
+
+	for {
+		config := w.config
+		w.mu.Unlock()
+		w.resize(ctx, config)
+		cancelled := ctx.Err() != nil
+		w.mu.Lock()
+
+		// Decide whether to stop and release resize ownership under the
+		// same lock. A newer dispatcher can either hand its configuration
+		// to this owner or take ownership itself, but not fall in between.
+		if cancelled || w.config == config {
+			w.resizing = false
+			w.mu.Unlock()
+			return
+		}
+	}
+}
+
+// resize sets both pools to the sizes in config.
+func (w *WorkPool) resize(ctx context.Context, config WorkPoolConfig) {
 	// newPool sized the pools to at least 1, so compare against the same bound.
-	typeConcurrency := max(w.config.TypeConcurrency, 1)
-	headlessTypeConcurrency := max(w.config.HeadlessTypeConcurrency, 1)
+	typeConcurrency := max(config.TypeConcurrency, 1)
+	headlessTypeConcurrency := max(config.HeadlessTypeConcurrency, 1)
 
 	if w.Default.Size != typeConcurrency {
 		err := w.Default.Resize(ctx, typeConcurrency)
@@ -2013,115 +2039,59 @@ func (w *WorkPool) Refresh(ctx context.Context) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `13e22891` (2026-12-22)
-**Commit Message**: fix(js): report a rejected promise as the script's error (#9097)
+### Incident Patch 1: `8b0a09bc` (2026-12-27)
+**Commit Message**: fix(javascript): bound a script's call depth and recover its panic (#9248)
 
-**File**: `pkg/js/compiler/compiler.go` (modified, +54/-0)
+**File**: `pkg/js/compiler/compiler.go` (modified, +13/-8)
 ```diff
-@@ -4,6 +4,7 @@ package compiler
- import (
- 	"context"
- 	"fmt"
-+	"reflect"
+@@ -57,6 +57,14 @@ type ExecuteOptions struct {
  
- 	"github.com/projectdiscovery/goja"
- 	"github.com/projectdiscovery/utils/errkit"
-@@ -147,6 +148,59 @@ func (c *Compiler) ExecuteWithOptions(ctx context.Context, program *goja.Program
+ 	// Manually exported objects
+ 	exports map[string]interface{}
++
++	// exportedResult is the value the script returned, as a Go value, and
++	// resultSuccess its boolean form. The session fills both in the goroutine
++	// that ran the script: exporting the result runs the script's getters, so
++	// it has to stay under the recover and the execution timeout that only
++	// cover that goroutine.
++	exportedResult any
++	resultSuccess  bool
+ }
+ 
+ // ExecuteArgs is the arguments to pass to the script.
+@@ -125,13 +133,10 @@ func (c *Compiler) ExecuteWithOptions(ctx context.Context, program *goja.Program
+ 	args.TemplateCtx = generators.MergeMaps(args.TemplateCtx, args.Args)
+ 
+ 	// execute the script
+-	results, err := ExecuteProgram(ctx, program, args, opts)
++	_, err := ExecuteProgram(ctx, program, args, opts)
+ 	if err != nil {
+-		if val, ok := err.(*goja.Exception); ok {
+-			if x := val.Unwrap(); x != nil {
+-				err = x
+-			}
+-		}
++		// the error's text was taken in the goroutine that ran the script, so
++		// nothing here runs the script's own code again
+ 		e := NewExecuteResult()
+ 		e["error"] = err.Error()
+ 		return e, err
+@@ -143,8 +148,8 @@ func (c *Compiler) ExecuteWithOptions(ctx context.Context, program *goja.Program
+ 	} else {
+ 		res = NewExecuteResult()
+ 	}
+-	res["response"] = results.Export()
+-	res["success"] = results.ToBoolean()
++	res["response"] = opts.exportedResult
++	res["success"] = opts.resultSuccess
  	return res, nil
  }
  
-+// settleScriptResult resolves the value a script returned when that value is a
-+// promise: a rejection becomes the execution error, a promise that never
-+// settled is an error of its own, and a fulfilled promise contributes the value
-+// it was fulfilled with. Any other value is returned unchanged.
-+func settleScriptResult(runtime *goja.Runtime, value goja.Value) (goja.Value, error) {
-+	if value == nil || value.ExportType() != promiseType {
-+		return value, nil
-+	}
-+	promise, ok := value.Export().(*goja.Promise)
-+	if !ok {
-+		return value, nil
-+	}
-+	switch promise.State() {
-+	case goja.PromiseStateRejected:
-+		return nil, rejectedPromiseError(runtime, promise.Result())
-+	case goja.PromiseStatePending:
-+		return nil, fmt.Errorf("script returned a promise that never settled")
-+	}
-+	if settled := promise.Result(); settled != nil {
-+		return settled, nil
-+	}
-+	return goja.Undefined(), nil
-+}
-+
-+var promiseType = reflect.TypeOf((*goja.Promise)(nil))
-+
-+func rejectedPromiseError(runtime *goja.Runtime, reason goja.Value) error {
-+	return fmt.Errorf("script returned a rejected promise: %s", promiseReason(runtime, reason))
-+}
-+
-+// promiseReason renders the reason a promise was rejected with, using the
-+// value's string form so a rejected Error keeps its message. Converting the
-+// reason runs user code (toString/valueOf), so it must go through Runtime.Try
-+// and stay inside the session while the runtime is still usable.
-+func promiseReason(runtime *goja.Runtime, reason goja.Value) string {
-+	if reason == nil || goja.IsNull(reason) || goja.IsUndefined(reason) {
-+		return "no reason given"
-+	}
-+	var rendered string
-+	if ex := runtime.Try(func() {
-+		rendered = reason.String()
-+	}); ex != nil {
-+		// Formatting the exception itself runs user code on its value, which
-+		// can throw again, so keep that conversion inside Try too.
-+		if formatErr := runtime.Try(func() {
-+			rendered = ex.Error()
-+		}); formatErr != nil {
-+			return "unprintable rejection reason"
-+		}
-+	}
-+	return rendered
-+}
-+
- // if the script uses export/ExportAS tokens then we can run it in IIFE mode
- // but if not we can't run it
- func CanRunAsIIFE(script string) bool {
 ```
 
-**File**: `pkg/js/compiler/pool.go` (modified, +9/-3)
+**File**: `pkg/js/compiler/result_export_test.go` (added, +113/-0)
 ```diff
-@@ -173,9 +173,10 @@ func executeWithPoolingProgram(ctx context.Context, p *goja.Program, args *Execu
- 			_ = runtime.GlobalObject().Delete(exportToken)
- 		},
- 		finalizeResult: func(runtime *goja.Runtime, val goja.Value) (goja.Value, error) {
--			if val.Export() != nil {
-+			exported := val.Export()
-+			if exported != nil {
- 				// append last value to output
--				buff.WriteString(stringify(val, runtime))
-+				buff.WriteString(stringifyExported(val, exported, runtime))
- 			}
- 			// and return it as result
- 			return runtime.ToValue(buff.String()), nil
-@@ -440,7 +441,12 @@ func newRuntimeBase() *goja.Runtime {
- // stringify converts a given value to string
- // if its a struct it will be marshalled to json
- func stringify(gojaValue goja.Value, runtime *goja.Runtime) string {
--	value := gojaValue.Export()
-+	return stringifyExported(gojaValue, gojaValue.Export(), runtime)
-+}
-+
-+// stringifyExported converts an already exported value to string, so callers
-+// that inspected the exported value do not export it a second time and run getters twice.
-+func stringifyExported(gojaValue goja.Value, value interface{}, runtime *goja.Runtime) string {
- 	if value == nil {
- 		return ""
- 	}
-```
-
-**File**: `pkg/js/compiler/promise_result_test.go` (added, +205/-0)
-```diff
-@@ -0,0 +1,205 @@
+@@ -0,0 +1,113 @@
 +package compiler
 +
 +import (
@@ -2129,514 +2099,1139 @@ Observed empirical fixes and code patches:
 +	"testing"
 +	"time"
 +
-+	"github.com/stretchr/testify/require"
-+
 +	"github.com/projectdiscovery/goja"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/types"
++	"github.com/stretchr/testify/require"
 +)
 +
-+// A rejected promise is the script's error, not a value. Before this fix the
-+// execution reported success with the promise object itself as the response, so
-+// a template matching on success reported a finding for a call that failed.
-+func TestRejectedPromiseIsAnError(t *testing.T) {
-+	tests := []struct {
-+		name   string
-+		script string
-+		want   string
-+	}{
-+		{"error-object", `Promise.reject(new Error("boom"))`, "boom"},
-+		{"string-reason", `Promise.reject("boom")`, "boom"},
-+		{"async-throw", `async function f(){ throw new Error("boom") } f()`, "boom"},
-+	}
-+	for _, tc := range tests {
-+		t.Run(tc.name, func(t *testing.T) {
-+			result, err := executeScript(t, t.Name(), false, tc.script)
-+			require.Error(t, err)
-+			require.Contains(t, err.Error(), tc.want)
-+			require.Equal(t, err.Error(), result["error"])
-+		})
-+	}
-+}
++// The value a script returns is exported in the goroutine that ran it. A
++// getter on that value is script code: it can throw, and before this it threw
++// from the caller's goroutine, outside both the recover and the execution
++// timeout, and took the nuclei process down.
++func TestResultGetterCannotTakeTheProcessDown(t *testing.T) {
++	src := `({ get x() { throw new Error('boom') } })`
++	program, err := SourceAutoMode(src, false)
++	require.NoError(t, err)
 +
-+// A promise that never settles has produced no result. Reporting it beats
-+// handing the template a pending promise it reads as a successful response.
-+func TestUnsettledPromiseIsAnError(t *testing.T) {
-+	result, err := executeScript(t, t.Name(), false, `new Promise(function(){})`)
++	result, err := New().ExecuteWithOptions(t.Context(), program, NewExecuteArgs(), &ExecuteOptions{Source: &src})
 +	require.Error(t, err)
-+	require.Contains(t, err.Error(), "never settled")
-+	require.Equal(t, err.Error(), result["error"])
++	require.Contains(t, err.Error(), "boom")
++	require.Contains(t, result["error"], "boom")
 +}
 +
-+// A fulfilled promise contributes the value it was fulfilled with, so a script
-+// that ends on an async call keeps returning its data.
-+func TestFulfilledPromiseIsUnwrapped(t *testing.T) {
-+	result, err := executeScript(t, t.Name(), false, `Promise.resolve(42)`)
++// A pooled script's returned value is exported as well, and the export runs
++// under the same recover.
++func TestPooledResultGetterCannotTakeTheProcessDown(t *testing.T) {
++	src := `Export(1); return ({ get x() { throw new Error('boom') } });`
++	program, err := SourceAutoMode(src, false)
 +	require.NoError(t, err)
-+	require.EqualValues(t, 42, result["response"])
-+	require.Equal(t, true, result["success"])
++
++	result, err := New().ExecuteWithOptions(t.Context(), program, NewExecuteArgs(), &ExecuteOptions{Source: &src})
++	require.Error(t, err)
++	require.Contains(t, err.Error(), "boom")
++	require.Contains(t, result["error"], "boom")
 +}
 +
-+// A script that uses Export or ExportAs runs wrapped in an IIFE on the pooled
-+// runtime. Its rejected promise is as much an error as one returned directly,
-+// whether the script returns it or leaves it unhandled.
-+func TestRejectedPromiseIsAnErrorInPooledScript(t *testing.T) {
-+	tests := []struct {
-+		name   string
-+		script string
-+		want   string
-+	}{
-+		{"export-unhandled", `Export("ok"); Promise.reject(new Error("boom"))`, "boom"},
-+		{"export-returned", `Export("ok"); return Promise.reject(new Error("boom"))`, "boom"},
-+		{"export-as-unhandled", `ExportAs("ok", "1"); Promise.reject(new Error("boom"))`, "boom"},
-+		{"export-async", `Export("ok"); async function f(){ throw new Error("boom") } f()`, "boom"},
++// A getter that never returns is stopped by the execution deadline, because
++// the export is still inside the goroutine the interrupt reaches.
++func TestResultGetterIsStoppedByTheExecutionTimeout(t *testing.T) {
++	timeout := 300 * time.Millisecond
++	src := `({ get x() { while (true) {} } })`
++	program, err := SourceAutoMode(src, false)
++	require.NoError(t, err)
++
++	ctx, cancel := context.WithTimeout(t.Context(), timeout)
++	defer cancel()
++
++	done := make(chan error, 1)
++	go func() {
++		_, err := New().ExecuteWithOptions(ctx, program, NewExecuteArgs(), &ExecuteOptions{Source: &src})
++		done <- err
++	}()
++
++	select {
++	case err := <-done:
++		require.Error(t, err)
++		require.ErrorIs(t, err, context.DeadlineExceeded)
++	case <-time.After(timeout * 10):
++		t.Fatal("the execution did not stop a getter on the script's result")
 +	}
-+	for _, tc := range tests {
-+		t.Run(tc.name, func(t *testing.T) {
-+			result, err := executeScript(t, t.Name(), false, tc.script)
++}
++
++// A getter that recurses past the call stack bound is reported as the bound it
++// hit, not only as a position in the script.
++func TestRecursiveResultGetterNamesTheCallDepthBound(t *testing.T) {
++	src := `({ get x() { return this.x } })`
++	program, err := SourceAutoMode(src, false)
++	require.NoError(t, err)
++
++	_, err = New().ExecuteWithOptions(t.Context(), program, NewExecuteArgs(), &ExecuteOptions{Source: &src})
++	require.Error(t, err)
++	require.Contains(t, err.Error(), "javascript call depth exceeded 4096 frames")
++}
++
++// a script that throws a value whose own text cannot be read is an error, not a
++// crash: the exception's text is taken in the goroutine that ran the script
++func TestThrownValueWithoutTextIsAnError(t *testing.T) {
++	for name, src := range map[string]string{
++		"no toString":        `throw Object.create(null)`,
++		"toString throws":    `({ get x() { throw { toString() { throw this } } } })`,
++		"thrown object self": `throw { toString() { throw this } }`,
++	} {
++		t.Run(name, func(t *testing.T) {
++			program, err := SourceAutoMode(src, false)
++			require.NoError(t, err)
++			result, err := New().ExecuteWithOptions(t.Context(), program, NewExecuteArgs(), &ExecuteOptions{Source: &src})
 +			require.Error(t, err)
-+			require.Contains(t, err.Error(), tc.want)
-+			require.Equal(t, err.Error(), result["error"])
-+			require.False(t, result.GetSuccess())
++			require.NotEmpty(t, result["error"])
 +		})
 +	}
 +}
 +
-+// A fulfilled promise from a pooled script contributes its value to the
-+// exported response like any other script result.
-+func TestFulfilledPromiseInPooledScriptIsUnwrapped(t *testing.T) {
-+	result, err := executeScript(t, t.Name(), false, `Export("ok"); return Promise.resolve(42)`)
++// a Go failure inside a function the script calls is reported as the error it
++// is, and does not take the process down either
++func TestGoFailureInAScriptIsAnError(t *testing.T) {
++	src := `boom()`
++	program, err := SourceAutoMode(src, false)
 +	require.NoError(t, err)
-+	require.Equal(t, "ok42", result["response"])
-+	require.Equal(t, true, result["success"])
++	_, err = New().ExecuteWithOptions(t.Context(), program, NewExecuteArgs(), &ExecuteOptions{
++		Source: &src,
++		Callback: func(runtime *goja.Runtime) error {
++			return runtime.Set("boom", func() {
++				var p *struct{ A int }
++				_ = p.A
++			})
++		},
++	})
++	require.Error(t, err)
++	require.Contains(t, err.Error(), "nil pointer dereference")
 +}
-+
-+// A rejection the script handled is not an error.
-+func TestHandledPromiseRejectionIsNotAnError(t *testing.T) {
-+	result, err := executeScript(t, t.Name(), false, `Export("ok"); Promise.reject("boom").catch(function(){});`)
-+	require.NoError(t, err)
-+	require.Equal(t, "ok", result["response"])
-+	require.Equal(t, true, result["success"])
-+}
-+
-+// Converting a rejection reason to a string runs user code, which must not
-+// panic the scan or escape the runtime.
-+func TestRejectedPromiseReasonConversionDoesNotPanic(t *testing.T) {
-+	tests := []struct {
-+		name   string
-+		script string
-+	}{
-+		{"no-prototype", `Promise.reject(Object.create(null))`},
-+		{"throwing-toString", `Promise.reject({toString(){ throw new Error("x") }})`},
-+		{"throwing-toString-object", `var o = {}; o.toString = function(){ throw o }; Promise.reject(o)`},
-+	}
-+	for _, tc := range tests {
-+		t.Run(tc.name, func(t *testing.T) {
-+			result, err := executeScript(t, t.Name(), false, tc.script)
-+			require.Error(t, err)
-+			require.Contains(t, err.Error(), "script returned a rejected promise")
-+			require.NotContains(t, err.Error(), "panic:")
-+			require.Equal(t, err.Error(), result["error"])
-+		})
-+	}
-+}
-+
-+// Converting the reason runs user code under the execution timeout, not after
-+// the session has returned.
-+func TestRejectedPromiseReasonConversionRespectsTimeout(t *testing.T) {
-+	script := `Promise.reject({toString(){ while(true){} }})`
-+	compiled, err := SourceAutoMode(script, false)
-+	require.NoError(t, err)
-+	started := time.Now()
-+	result, err := New().ExecuteWithOptions(t.Context(), compiled, NewExecuteArgs(), &ExecuteOptions{
-+		ExecutionId: t.Name(),
-+		Source:      &
 ```
 
-**File**: `pkg/js/compiler/session.go` (modified, +62/-0)
+**File**: `pkg/js/compiler/session.go` (modified, +40/-17)
 ```diff
-@@ -56,6 +56,9 @@ type session struct {
+@@ -3,9 +3,13 @@ package compiler
+ import (
+ 	"context"
+ 	"fmt"
++	"runtime"
++	"runtime/debug"
+ 	"time"
  
- 	previousGlobals map[string]savedGlobal
+ 	"github.com/projectdiscovery/goja"
++	"github.com/projectdiscovery/gologger"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/protocolstate"
+ )
  
-+	unhandledRejections map[*goja.Promise]goja.Value
-+	unhandledOrder      []*goja.Promise
-+
- 	resultChan chan gojaRunResult
- 	state      sessionState
+ // sessionState represents the various states a session can be in during its lifecycle.
+@@ -19,8 +23,10 @@ const (
+ )
  
-@@ -211,6 +214,7 @@ func (s *session) prepareCommon() {
- 	s.commonPrepared = true
+ type gojaRunResult struct {
+-	result goja.Value
+-	err    error
++	result   goja.Value
++	exported any
++	success  bool
++	err      error
+ }
  
- 	s.config.runtime.ClearInterrupt()
-+	s.config.runtime.SetPromiseRejectionTracker(s.trackPromiseRejection)
- 	saved, ok := defineExecutionGlobal(s.config.runtime, "template", s.config.args.TemplateCtx)
- 	s.rememberPreviousGlobal("template", saved, ok)
- 	for k, v := range s.config.args.Args {
-@@ -244,15 +248,38 @@ func (s *session) start() {
+ // sessionConfig defines the configuration for a session, including the runtime,
+@@ -135,16 +141,12 @@ func (s *session) run() (goja.Value, error) {
+ 	}
+ 
+ 	s.cleanupCommon()
+-	if s.config.finalizeResult != nil {
+-		value, err := s.config.finalizeResult(s.config.runtime, result.result)
+-		if err != nil {
+-			s.state = sessionFailed
+-			return nil, err
+-		}
+-		s.state = sessionCompleted
+-		return value, nil
++	// the result was exported in the goroutine that ran the script, which is
++	// the only place both the recover and the execution timeout cover it
++	if s.config.opts != nil {
++		s.config.opts.exportedResult = result.exported
++		s.config.opts.resultSuccess = result.success
+ 	}
+-
+ 	s.state = sessionCompleted
+ 	return result.result, nil
+ }
+@@ -248,15 +250,16 @@ func (s *session) start() {
  	go func() {
  		defer func() {
  			if r := recover(); r != nil {
-+				if interrupted, ok := r.(*goja.InterruptedError); ok {
-+					s.resultChan <- gojaRunResult{err: interrupted}
-+					return
-+				}
- 				s.resultChan <- gojaRunResult{err: fmt.Errorf("panic: %s", r)}
+-				if interrupted, ok := r.(*goja.InterruptedError); ok {
+-					s.resultChan <- gojaRunResult{err: interrupted}
+-					return
++				if _, isRuntimeFailure := r.(runtime.Error); isRuntimeFailure {
++					// a Go failure in nuclei or in a library the script called:
++					// its stack is the only thing that names the place
++					gologger.Debug().Msgf("javascript runtime panic: %v\n%s", r, debug.Stack())
+ 				}
+-				s.resultChan <- gojaRunResult{err: fmt.Errorf("panic: %s", r)}
++				s.resultChan <- gojaRunResult{err: protocolstate.ScriptError(r)}
  			}
  		}()
  
- 		result, err := s.config.runtime.RunProgram(s.config.program)
-+		if err == nil {
-+			// A script may end on a promise, or leave a rejected one behind
-+			// when its value is discarded (the IIFE mode used by pooled
-+			// scripts does this). goja drains its job queue before the run
-+			// returns, so settle the returned promise and report any
-+			// rejection no handler observed.
-+			result, err = s.settleResult(result)
+-		result, err := s.config.runtime.RunProgram(s.config.program)
++		result, err := protocolstate.RunProgram(s.config.runtime, s.config.program)
+ 		if err == nil {
+ 			// A script may end on a promise, or leave a rejected one behind
+ 			// when its value is discarded (the IIFE mode used by pooled
+@@ -265,7 +268,27 @@ func (s *session) start() {
+ 			// rejection no handler observed.
+ 			result, err = s.settleResult(result)
+ 		}
+-		s.resultChan <- gojaRunResult{result: result, err: err}
++		if err == nil && s.config.finalizeResult != nil {
++			result, err = s.config.finalizeResult(s.config.runtime, result)
 +		}
- 		s.resultChan <- gojaRunResult{result: result, err: err}
++		if err != nil {
++			// the text of a script's own error is read here, in the goroutine
++			// that ran the script: rendering it runs the script's toString, and
++			// only this goroutine's recover covers that
++			s.resultChan <- gojaRunResult{result: result, err: protocolstate.ScriptError(err)}
++			return
++		}
++		// The value the script returned is read here, before the run is
++		// reported as finished: exporting it runs the script's getters, which
++		// is script code that can throw, recurse without end or loop forever,
++		// and this goroutine is the only place the recover above and the
++		// interrupt wait raises both cover.
++		var exported any
++		var success bool
++		if result != nil {
++			exported, success = result.Export(), result.ToBoolean()
++		}
++		s.resultChan <- gojaRunResult{result: result, exported: exported, success: success}
  	}()
  }
  
-+func (s *session) settleResult(value goja.Value) (goja.Value, error) {
-+	settled, err := settleScriptResult(s.config.runtime, value)
-+	if err != nil {
-+		return nil, err
-+	}
-+	if reason, ok := s.unhandledRejection(); ok {
-+		return nil, rejectedPromiseError(s.config.runtime, reason)
-+	}
-+	return settled, nil
-+}
+```
+
+**File**: `pkg/protocols/common/protocolstate/js.go` (modified, +169/-0)
+```diff
+@@ -1,20 +1,189 @@
+ package protocolstate
+ 
+ import (
++	"fmt"
++	"runtime"
++	"runtime/debug"
 +
- func (s *session) wait() (gojaRunResult, error) {
- 	select {
- 	case <-s.config.ctx.Done():
-@@ -295,6 +322,7 @@ func (s *session) cleanupCommon() {
- 		return
+ 	"github.com/projectdiscovery/goja"
+ 	"github.com/projectdiscovery/goja/parser"
+ 	"github.com/projectdiscovery/gologger"
+ )
+ 
++// maxJSCallDepth bounds how deep a template's script may recurse. goja's own
++// default is math.MaxInt32, so a script that calls itself until the process
++// runs out of memory takes nuclei down with it.
++const maxJSCallDepth = 4096
++
+ // NewJSRuntime returns a new javascript runtime
+ // with defaults set
+ // i.e sourcemap parsing is disabled by default
+ func NewJSRuntime() *goja.Runtime {
+ 	vm := goja.New()
+ 	vm.SetParserOptions(parser.WithDisableSourceMaps)
++	// a script that recurses without end is stopped with a stack overflow error
++	// instead of growing the process until it is killed
++	vm.SetMaxCallStackSize(maxJSCallDepth)
+ 	// disable eval by default
+ 	if err := vm.Set("eval", "undefined"); err != nil {
+ 		gologger.Error().Msgf("could not set eval to undefined: %s", err)
  	}
- 	s.commonCleaned = true
-+	s.config.runtime.SetPromiseRejectionTracker(nil)
- 
- 	for name, saved := range s.previousGlobals {
- 		// restore only a stale lexical binding the argument still holds: a
-@@ -321,6 +349,40 @@ func (s *session) cleanupCommon() {
- 	s.config.runtime.RemoveContextValue("customHeaders")
+ 	return vm
  }
- 
-+func (s *session) trackPromiseRejection(promise *goja.Promise, operation goja.PromiseRejectionOperation) {
-+	switch operation {
-+	case goja.PromiseRejectionReject:
-+		if s.unhandledRejections == nil {
-+			s.unhandledRejections = make(map[*goja.Promise]goja.Value)
++
++// RunProgram runs a compiled program in the runtime and returns the error the
++// runtime reports. A panic raised inside the runtime is turned into an error as
++// well: a template's script must not be able to take the process down. An error
++// the runtime already returned is passed through unchanged, so nothing that was
++// a real error is hidden by the recover. A Go runtime failure is the one panic
++// that is not the script's: it keeps its stack and its way out, so a CI run
++// still crashes on it with the trace it always had.
++func RunProgram(vm *goja.Runtime, program *goja.Program) (value goja.Value, err error) {
++	defer func() {
++		recovered := recover()
++		if recovered == nil {
++			return
 +		}
-+		if _, exists := s.unhandledRejections[promise]; !exists {
-+			s.unhandledRejections[promise] = promise.Result()
-+			s.unhandledOrder = append(s.unhandledOrder, promise)
++		if _, isRuntimeFailure := recovered.(runtime.Error); isRuntimeFailure {
++			panic(recovered)
 +		}
-+	case goja.PromiseRejectionHandle:
-+		delete(s.unhandledRejections, promise)
-+		for i, ordered := range s.unhandledOrder {
-+			if ordered == promise {
-+				copy(s.unhandledOrder[i:], s.unhandledOrder[i+1:])
-+				s.unhandledOrder[len(s.unhandledOrder)-1] = nil
-+				s.unhandledOrder = s.unhandledOrder[:len(s.unhandledOrder)-1]
-+				break
++		if !isScriptError(recovered) {
++			// nothing names the place a panic that is neither the script's own
++			// error nor a Go runtime failure came from, so keep its stack
++			gologger.Debug().Msgf("javascript runtime panic: %v\n%s", recovered, debug.Stack())
++		}
++		value, err = nil, ScriptError(recovered)
++	}()
++	value, err = vm.RunProgram(program)
++	if err != nil {
++		// The runtime reports a script's exception as an error, and reading that
++		// error's text runs the script: it is turned into the text it stands for
++		// here, where the recover above still covers it. A call stack that ran
++		// out is named as such, because the position alone does not tell a
++		// template author what stopped them.
++		err = ScriptError(err)
++	}
++	return value, err
++}
++
++// ScriptError turns a panic raised while running a script, or while reading the
++// value it returned, into the error it stands for. The runtime's own errors
++// keep their type, so a caller can still match them with errors.Is or errors.As,
++// and a call stack that ran out is named as such.
++//
++// The text of a script's own exception is taken here, once, under a recover:
++// rendering it runs the script's toString, which can throw again, and the error
++// handed on carries the text it rendered instead of the exception.
++func ScriptError(recovered any) error {
++	switch r := recovered.(type) {
++	case *goja.InterruptedError:
++		// the caller interrupted the run, and matches its own context error
++		return r
++	case *goja.StackOverflowError:
++		return &scriptError{text: callDepthExceeded(), overflow: r}
++	case *goja.Exception:
++		raised, unwrapped := unwrapException(r)
++		if interrupted, ok := raised.(*goja.InterruptedError); ok {
++			return interrupted
++		}
++		if unwrapped != nil {
++			text, raised := renderText(unwrapped.Error, unreadableErrorText)
++			if interrupted, ok := raised.(*goja.InterruptedError); ok {
++				return interrupted
 +			}
++			return &scriptError{text: text, exception: r, cause: unwrapped}
 +		}
++		text, raised := renderText(r.Error, unreadableErrorText)
++		if interrupted, ok := raised.(*goja.InterruptedError); ok {
++			return interrupted
++		}
++		return &scriptError{text: text, exception: r}
++	case error:
++		// an error the runtime already returned: its text is the runtime's own,
++		// and no script code runs to read it
++		return r
++	}
++	text, _ := renderText(func() string { return fmt.Sprintf("javascript runtime panic: %v", recovered) }, "javascript runtime panic")
++	return &scriptError{text: text}
++}
++
++// callDepthExceeded is the message a script that recursed past the bound gets.
++func callDepthExceeded() string {
++	return fmt.Sprintf("javascript call depth exceeded %d frames", maxJSCallDepth)
++}
++
++// unreadableErrorText stands in for an exception whose own text throws.
++const unreadableErrorText = "javascript error whose text cannot be read"
++
++// scriptError carries text that was rendered where a script could not run
++// again: formatting it a second time would run the script's own code.
++//
++// It wraps nothing on purpose. errkit renders the innermost error it can reach,
++// and the exception is a script value whos
+```
+
+**File**: `pkg/protocols/common/protocolstate/js_bound_test.go` (added, +132/-0)
+```diff
+@@ -0,0 +1,132 @@
++package protocolstate
++
++import (
++	"errors"
++	"testing"
++
++	"github.com/projectdiscovery/goja"
++	"github.com/projectdiscovery/utils/errkit"
++	"github.com/stretchr/testify/require"
++)
++
++// a script that recurses without end is stopped with an error instead of
++// growing the process until it is killed
++func TestRunProgramStopsADeepRecursion(t *testing.T) {
++	vm := NewJSRuntime()
++	program, err := goja.Compile("deep.js", `
++		function down(n) { return down(n + 1) + 1; }
++		Export(down(0));
++	`, false)
++	require.NoError(t, err)
++
++	_, err = RunProgram(vm, program)
++	require.Error(t, err)
++	var overflow *goja.StackOverflowError
++	require.ErrorAs(t, err, &overflow, "the recursion was not stopped as a stack overflow: %v", err)
++}
++
++// a panic raised inside the runtime is returned as an error, and an error the
++// runtime already returned keeps its own message
++func TestRunProgramReturnsAPanicAsAnError(t *testing.T) {
++	vm := NewJSRuntime()
++	require.NoError(t, vm.Set("boom", func() { panic("native failure") }))
++	program, err := goja.Compile("boom.js", `Export(boom());`, false)
++	require.NoError(t, err)
++
++	_, err = RunProgram(vm, program)
++	require.Error(t, err)
++
++	broken, err := goja.Compile("broken.js", `Export(undefinedFunction());`, false)
++	require.NoError(t, err)
++	_, err = RunProgram(NewJSRuntime(), broken)
++	require.Error(t, err)
++	require.Contains(t, err.Error(), "undefinedFunction")
++}
++
++// a thrown value whose own reading throws is reported as text: the runtime reads
++// the value to describe the exception, and a Proxy trap or a getter in it runs at
++// that moment, so a script could otherwise crash the process from the handler
++// that is meant to stop it
++func TestScriptErrorSurvivesAThrowWhoseValueCannotBeRead(t *testing.T) {
++	vm := NewJSRuntime()
++	program, err := goja.Compile("proxy.js", `
++		var p = new Proxy({}, { getPrototypeOf() { throw p } });
++		throw p;
++	`, false)
++	require.NoError(t, err)
++
++	var runErr error
++	require.NotPanics(t, func() { _, runErr = RunProgram(vm, program) })
++	require.Error(t, runErr)
++
++	require.NotPanics(t, func() { _ = runErr.Error() })
++	require.NotEmpty(t, runErr.Error())
++}
++
++// the exception stays matchable, and rendering the error that stands for it never
++// runs the script again, whichever goroutine does the rendering
++func TestScriptErrorKeepsAThrownObjectFromRunningAgain(t *testing.T) {
++	vm := NewJSRuntime()
++	program, err := goja.Compile("throw.js", `throw { toString() { throw this } };`, false)
++	require.NoError(t, err)
++
++	_, err = RunProgram(vm, program)
++	require.Error(t, err)
++
++	var exception *goja.Exception
++	require.ErrorAs(t, err, &exception, "the exception is still matchable: %v", err)
++
++	var wrapped error
++	require.NotPanics(t, func() {
++		wrapped = errkit.Append(errkit.Wrapf(err, "pre-condition failed"))
++		_ = wrapped.Error()
++	})
++	require.Contains(t, wrapped.Error(), "pre-condition failed")
++}
++
++// the bound a recursion hit is named in the error after it is wrapped, because
++// errkit renders the innermost error it can reach
++func TestScriptErrorKeepsTheCallDepthTextThroughErrkit(t *testing.T) {
++	vm := NewJSRuntime()
++	program, err := goja.Compile("deep.js", `
++		function down(n) { return down(n + 1) + 1; }
++		Export(down(0));
++	`, false)
++	require.NoError(t, err)
++
++	_, err = RunProgram(vm, program)
++	require.Error(t, err)
++
++	var wrapped error
++	require.NotPanics(t, func() { wrapped = errkit.Wrapf(err, "failed to execute flow") })
++	require.Contains(t, wrapped.Error(), "javascript call depth exceeded 4096 frames")
++}
++
++// a Go error a script throws stays matchable through the error the runtime
++// reports: it is a Go value, and reading it runs no script code
++func TestScriptErrorKeepsAThrownGoErrorMatchable(t *testing.T) {
++	sentinel := errors.New("sentinel")
++	vm := NewJSRuntime()
++	require.NoError(t, vm.Set("boom", func(goja.FunctionCall) goja.Value {
++		return vm.NewGoError(sentinel)
++	}))
++	program, err := goja.Compile("boom.js", `throw boom()`, false)
++	require.NoError(t, err)
++
++	_, err = RunProgram(vm, program)
++	require.Error(t, err)
++	require.ErrorIs(t, err, sentinel, "the Go error the script threw is no longer matchable")
++}
++
++// an interruption raised while an error's text is rendered is the reason the run
++// stopped, not text: it is handed back as itself so a caller can still match it
++func TestRenderTextReportsAnInterruption(t *testing.T) {
++	interrupted := &goja.InterruptedError{}
++	text, raised := renderText(func() string { panic(interrupted) }, "fallback")
++	require.Equal(t, "fallback", text)
++	require.Same(t, interrupted, raised)
++
++	text, raised = renderText(func() string { return "text" }, "fallback")
++	require.Equal(t, "text", text)
++	require.Nil(t, raised)
++}
+```
+
+**File**: `pkg/tmplexec/flow/flow_executor.go` (modified, +7/-1)
+```diff
+@@ -14,6 +14,7 @@ import (
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/output"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/generators"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/protocolstate"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/scan"
+ 	templateTypes "github.com/projectdiscovery/nuclei/v3/pkg/templates/types"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/tmplexec/utils"
+@@ -309,9 +310,14 @@ func (f *FlowExecutor) ExecuteWithResults(ctx *scan.ScanContext) error {
+ 	runtime.SetContextValue("executionId", f.options.Options.ExecutionId)
+ 
+ 	// pass flow and execute the js vm and handle errors
+-	_, err = runtime.RunProgram(f.program)
++	_, err = protocolstate.RunProgram(runtime, f.program)
+ 	f.reconcileProgress()
+ 	if err != nil {
++		// The runtime hands back its own exception, whose text runs the script:
++		// rendering it here, in LogError and in the wrapped error, would run script
++		// code on this goroutine, outside the recover that stopped the run. It is
++		// turned into the text it stands for first, once, where that is safe.
++		err = protocolstate.ScriptError(err)
+ 		ctx.LogError(err)
+ 		return errkit.Wrapf(err, "failed to execute flow\n%v\n", f.options.Flow)
+ 	}
+```
+
+**File**: `pkg/tmplexec/flow/flow_script_error_test.go` (added, +109/-0)
+```diff
+@@ -0,0 +1,109 @@
++package flow_test
++
++import (
++	"bytes"
++	"context"
++	"fmt"
++	"os"
++	"path/filepath"
++	"testing"
++	"time"
++
++	"github.com/projectdiscovery/gologger"
++	"github.com/projectdiscovery/gologger/levels"
++	"github.com/projectdiscovery/gologger/writer"
++	"github.com/stretchr/testify/require"
++
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
++	"github.com/projectdiscovery/nuclei/v3/pkg/scan"
++	"github.com/projectdiscovery/nuclei/v3/pkg/templates"
++	"github.com/projectdiscovery/nuclei/v3/pkg/utils"
++)
++
++// flowThrowsTemplate is a flow that throws before it runs a request. The request
++// is never sent, so the target it names does not have to be reachable.
++const flowThrowsTemplate = `id: flow-throws
++
++info:
++  name: flow throws
++  author: test
++  severity: info
++
++flow: |
++  %s
++
++http:
++  - method: GET
++    path:
++      - "http://127.0.0.1:1/a"
++    matchers:
++      - type: status
++        status:
++          - 200
++`
++
++// executeThrowingFlow runs a flow whose body is flowBody and returns what it
++// logged and the error it reported. A flow that does not return is a failure:
++// the error of a script is rendered by the executor, and a value whose text
++// throws would otherwise leave the scan context locked and its worker waiting
++// forever.
++func executeThrowingFlow(t *testing.T, flowBody string) (string, error) {
++	t.Helper()
++	setup()
++
++	var logged bytes.Buffer
++	gologger.DefaultLogger.SetWriter(&utils.CaptureWriter{Buffer: &logged})
++	gologger.DefaultLogger.SetMaxLevel(levels.LevelWarning)
++	t.Cleanup(func() {
++		// gologger's own defaults: it has no getter to save the previous ones
++		gologger.DefaultLogger.SetWriter(writer.NewCLI())
++		gologger.DefaultLogger.SetMaxLevel(levels.LevelInfo)
++	})
++
++	path := filepath.Join(t.TempDir(), "flow-throws.yaml")
++	require.NoError(t, os.WriteFile(path, fmt.Appendf(nil, flowThrowsTemplate, flowBody), 0o600))
++
++	template, err := templates.Parse(path, nil, executerOpts)
++	require.NoError(t, err)
++	require.NoError(t, template.Executer.Compile())
++
++	input := contextargs.NewWithInput(context.Background(), "http://127.0.0.1:1")
++	ctx := scan.NewScanContext(context.Background(), input)
++
++	done := make(chan error, 1)
++	go func() {
++		_, execErr := template.Executer.Execute(ctx)
++		done <- execErr
++	}()
++
++	select {
++	case execErr := <-done:
++		return logged.String(), execErr
++	case <-time.After(10 * time.Second):
++		t.Fatal("the flow did not return: its error was rendered while the scan context was locked")
++		return "", nil
 +	}
 +}
 +
-+// unhandledRejection returns the reason of the first rejected promise the
-+// script never attached a handler to, if any.
-+func (s *session) unhandledRejection() (goja.Value, bool) {
-+	for _, promise := range s.unhandledOrder {
-+		if reason, ok := s.unhandledRejections[promise]; ok {
-+			return reason, true
-+		}
-+	}
-+	return nil, false
++// a flow that throws a value with no readable text ends with an error instead of
++// hanging its worker: the value is turned into text before anything logs it,
++// because logging renders it while holding the scan context's locks
++//
++//nolint:paralleltest // setup() fills a package-level executerOpts and the logger is process global
++func TestFlowReportsAThrownValueWithNoText(t *testing.T) {
++	logged, execErr := executeThrowingFlow(t, "throw Object.create(null);")
++
++	require.Error(t, execErr)
++	require.Contains(t, logged+execErr.Error(), "failed to execute flow")
 +}
 +
- func (s *session) cleanupPath() {
- 	if s.state == sessionAbandoned || !s.pathPrepared || s.pathCleaned {
- 		return
++// the bound a flow hit is named in what the flow reports: the runtime's own
++// position text alone does not tell a template author what stopped the run
++//
++//nolint:paralleltest // setup() fills a package-level executerOpts and the logger is process global
++func TestFlowReportsTheCallDepthOfARecursion(t *testing.T) {
++	logged, execErr := executeThrowingFlow(t, "function f(){ return f() + 1 } f();")
++
++	require.Error(t, execErr)
++	require.Contains(t, logged+execErr.Error(), "javascript call depth exceeded 4096 frames")
++}
 ```
 
 ---
 
-### Incident Patch 2: `22ab20a3` (2026-12-22)
-**Commit Message**: fix(js/ftp): decide a reply by its finality, in one place (#9096)
+### Incident Patch 2: `09d2c1c3` (2026-12-27)
+**Commit Message**: fix(extractors): keep a JSON integer exact instead of rounding it through a float (#8878)
 
-**File**: `pkg/js/libs/ftp/ftp.go` (modified, +36/-11)
+**File**: `pkg/operators/extractors/extract.go` (modified, +88/-1)
 ```diff
-@@ -139,7 +139,7 @@ func probeFTPCommand(ctx context.Context, conn net.Conn, reader *bufio.Reader, c
- 	if _, err := fmt.Fprintf(conn, "%s\r\n", cmd); err != nil {
- 		return 0, err
- 	}
--	code, _, _, err := readResponse(reader)
-+	code, _, _, err := readFinalResponse(reader)
- 	return code, err
- }
+@@ -1,7 +1,9 @@
+ package extractors
  
-@@ -307,6 +307,31 @@ func formatMultiLineMessage(code int, lines []string) string {
- 	return strings.Join(stripped, "\n")
- }
+ import (
++	stdjson "encoding/json"
+ 	"fmt"
++	"math"
+ 	"strings"
  
-+// isPreliminaryReply reports whether a reply is a 1yz preliminary one. It only
-+// says that the final reply follows it (RFC 959 section 4.2), so a caller that
-+// acts on it acts before the server has answered.
-+func isPreliminaryReply(code int) bool {
-+	return code >= 100 && code < 200
-+}
-+
-+// isCompleteReply reports whether a reply says the command finished: 2yz. A 3yz
-+// reply asks for more information (331 wants the password), so the command it
-+// answers has not completed.
-+func isCompleteReply(code int) bool {
-+	return code >= 200 && code < 300
-+}
-+
-+// readFinalResponse reads replies until one is not preliminary, so every caller
-+// that decides on a code decides on the server's final answer. A server may send
-+// 120 before its 220 greeting.
-+func readFinalResponse(r *bufio.Reader) (int, string, []string, error) {
-+	code, msg, lines, err := readResponse(r)
-+	for err == nil && isPreliminaryReply(code) {
-+		code, msg, lines, err = readResponse(r)
+ 	"github.com/antchfx/htmlquery"
+@@ -198,7 +200,26 @@ func (e *Extractor) ExtractJSON(corpus string) map[string]struct{} {
+ 
+ 	var jsonObj interface{}
+ 
+-	if err := json.Unmarshal([]byte(corpus), &jsonObj); err != nil {
++	// Decode numbers as json.Number, not float64: a float64 holds integers
++	// exactly only up to 2^53, so an id like 741234567890123456 would read back
++	// as 741234567890123500. gojq turns a json.Number into an int or a
++	// *big.Int, which keeps every digit.
++	// The whole corpus has to be one JSON value. The JSON implementation used
++	// here accepts a document followed by other content, so `{"id":1} garbage`
++	// and a second document both decoded and extracted from a corpus the
++	// extractor used to reject.
++	if !stdjson.Valid([]byte(corpus)) {
++		return results
 +	}
-+	return code, msg, lines, err
++	if err := json.UnmarshalUseNumber([]byte(corpus), &jsonObj); err != nil {
++		return results
++	}
++	// gojq parses a number that does not fit an int or a float64 with big.Int,
++	// in time quadratic in its length, so a response carrying one number of
++	// millions of digits would hold the CPU for seconds. No such number fits a
++	// float64, so the document extracted nothing before and still extracts
++	// nothing.
++	if hasSlowNumber(jsonObj) {
+ 		return results
+ 	}
+ 
+@@ -218,6 +239,12 @@ func (e *Extractor) ExtractJSON(corpus string) map[string]struct{} {
+ 			if _, ok := v.(error); ok {
+ 				break
+ 			}
++			// gojq turns a decimal or exponent literal too large for a float64,
++			// such as 1e400, into an infinity. Skip any result that carries one
++			// instead of reporting "+Inf"; the other results still extract.
++			if hasNonFinite(v) {
++				continue
++			}
+ 			// A nil is the absence of a value: jq yields it both for an explicit
+ 			// null and for a key that is not there. Recording it as an empty
+ 			// extraction is indistinguishable from extracting an empty string the
+@@ -383,3 +410,63 @@ func xmlHasAttr(n *xmlquery.Node, name string) bool {
+ 	}
+ 	return false
+ }
++
++// maxJSONNumberLength bounds the length of a number literal handed to gojq.
++// It is well above the 309 digits of the largest float64.
++const maxJSONNumberLength = 1024
++
++// hasSlowNumber reports whether a decoded document holds a number literal that
++// gojq would parse in quadratic time, directly or inside a map or a slice. gojq
++// parses a literal with big.Int unless it has a ".", "e" or "E" and fits a
++// float64, so a literal longer than maxJSONNumberLength that does not is slow.
++// A long fraction, with or without a small exponent, parses as a float and is
++// not slow.
++func hasSlowNumber(value interface{}) bool {
++	switch typed := value.(type) {
++	case json.Number:
++		if len(typed) <= maxJSONNumberLength {
++			return false
++		}
++		if !strings.ContainsAny(string(typed), ".eE") {
++			return true
++		}
++		_, err := typed.Float64()
++		return err != nil
++	case map[string]interface{}:
++		for _, item := range typed {
++			if hasSlowNumber(item) {
++				return true
++			}
++		}
++	case []interface{}:
++		for _, item := range typed {
++			if hasSlowNumber(item) {
++				return true
++			}
++		}
++	}
++	return false
 +}
 +
- // IsFTP checks whether the target host:port is running an FTP service.
- // @example
- // ```javascript
-@@ -327,7 +352,7 @@ func IsFTP(ctx context.Context, host string, port int) (bool, error) {
- 	// One deadline bounds the greeting and every probe together.
- 	deadline := time.Now().Add(defaultTimeout)
- 	stop := armDeadline(ctx, conn, defaultTimeout)
--	code, _, _, err := readResponse(reader)
-+	code, _, _, err := readFinalResponse(reader)
- 	stop()
- 	if err != nil {
- 		if ctx != nil && ctx.Err() != nil {
-@@ -362,7 +387,10 @@ func IsFTP(ctx context.Context, host string, port int) (bool, error) {
- 		if probeCode == p.wantCode {
- 			return true, nil
- 		}
--		if probeCode != 500 && probeCode != 502 && probeCode != 530 {
-+		// 202/500/501/502/504 all say this command is not usable here:
-+		// superfluous, syntax, parameter, or not implemented. The next probe
-+		// still may be.
-+		if probeCode != 202 && probeCode != 500 && probeCode != 501 && probeCode != 502 && probeCode != 504 && probeCode != 530 {
- 			return false, nil
- 		}
- 	}
-@@ -458,7 +486,7 @@ func (c *Client) Connect(ctx context.Context, host string, port int, opts ...Con
- 
- 	reader := bufio.NewReaderSize(conn, 4096)
- 	stop := armDeadline(ctx, conn, timeout)
--	code, msg, _, err := readResponse(reader)
-+	code, msg, _, err := readFinalResponse(reader)
- 	stop()
- 	if err != nil {
- 		_ = conn.Close()
-@@ -483,7 +511,7 @@ func (c *Client) Connect(ctx context.Context, host string, port int, opts ...Con
- 		var authCode int
- 		var authMsg string
- 		if writeErr == nil {
--			authCode, authMsg, _, err = readResponse(reader)
-+			authCode, authMsg, _, err = readFinalResponse(reader)
- 		}
- 		stop()
- 		if writeErr != nil {
-@@ -549,11 +577,7 @@ func (c *Client) sendAndReadLocked(ctx context.Context, cmd string) (int, string
- 		c.invalidateLocked()
- 		return 0, "", nil, contextErr(ctx, err)
- 	}
--	code, msg, lines, err := readResponse(c.reader)
--	// A 1yz reply is preliminary (RFC 959 4.2); the final reply follows it.
--	for err == nil && code >= 100 && code < 200 {
--		code, msg, lines, err = readResponse(c.reader)
--	}
-+	code, msg, lines, err := readFinalResponse(c.reader)
- 	if err != nil {
- 		c.invalidateLocked()
- 		return 0, "", nil, contextErr(ctx, err)
-@@ -683,7 +707,8 @@ func (c *Client) Command(ctx context.Context, cmd string) (ConnectResult, error)
- 		return ConnectResult{}, err
- 	}
- 	return ConnectResult{
--		Success:    code >= 200 && code < 400,
-+		// 350 is the positive reply to RNFR and REST: the command was accepted.
-+		Success:    isCompleteReply(code) || code == 350,
- 		Code:       code,
- 		Message:    msg,
- 		TLSEnabled: c.tlsEnabled,
++// hasNonFinite reports whether a result carries an infinity or a NaN, directly or
++// inside a map or a slice. A composite result reaches the same place a scalar
++// does, and a value that cannot be marshaled would be printed by fmt instead.
++func hasNonFinite(value interface{}) bool {
++	switch typed := value.(type) {
++	case float64:
++		return math.IsInf(typed, 0) || math.IsNaN(typed)
++	case map[string]interface{}:
++		for _, item := range typed {
++			if hasNonFinite(item) {
++				return true
++			}
++		}
++	case []interface{}:
++		for _, item := range typed {
++			if hasNonFinite(item) {
++				return true
++			}
++		}
++	}
++	return false
++}
 ```
 
-**File**: `pkg/js/libs/ftp/ftp_reply_finality_test.go` (added, +177/-0)
+**File**: `pkg/operators/extractors/extract_json_precision_test.go` (added, +73/-0)
 ```diff
-@@ -0,0 +1,177 @@
-+package ftp
+@@ -0,0 +1,73 @@
++package extractors
 +
 +import (
-+	"bufio"
-+	"net"
 +	"strings"
 +	"testing"
 +
 +	"github.com/stretchr/testify/require"
 +)
 +
-+// serveReplies runs one scripted conversation: the greeting is written as soon
-+// as the connection arrives, and each command is answered with the reply the
-+// script gives it. An unknown command is refused, so a test that forgets one
-+// fails on the refusal instead of hanging.
-+func serveReplies(t *testing.T, greeting []string, answers map[string]string) int {
-+	t.Helper()
-+
-+	listener, err := net.Listen("tcp", "127.0.0.1:0")
-+	require.NoError(t, err)
-+	t.Cleanup(func() { _ = listener.Close() })
-+
-+	go func() {
-+		conn, err := listener.Accept()
-+		if err != nil {
-+			return
-+		}
-+		defer func() { _ = conn.Close() }()
-+
-+		for _, line := range greeting {
-+			if _, err := conn.Write([]byte(line + "\r\n")); err != nil {
-+				return
++// A JSON integer wider than 2^53 does not survive a float64 round trip. The
++// extractor used to decode with float64, so an id such as a Discord or
++// Twitter snowflake came back with its last digits changed.
++func TestExtractJSONKeepsIntegersExact(t *testing.T) {
++	tests := []struct {
++		name   string
++		corpus string
++		query  string
++		want   []string
++	}{
++		{"small integer", `{"v":42}`, ".v", []string{"42"}},
++		{"two to the fifty third plus one", `{"n":9007199254740993}`, ".n", []string{"9007199254740993"}},
++		{"eighteen digit id", `{"id":741234567890123456}`, ".id", []string{"741234567890123456"}},
++		{"twenty digit id", `{"id":12345678901234567890}`, ".id", []string{"12345678901234567890"}},
++		{"negative twenty digit id", `{"id":-12345678901234567890}`, ".id", []string{"-12345678901234567890"}},
++		{"nested id", `{"user":{"id":741234567890123456}}`, ".user.id", []string{"741234567890123456"}},
++		{"id in an array", `{"ids":[1,741234567890123456]}`, ".ids[]", []string{"1", "741234567890123456"}},
++		{"float keeps its value", `{"v":1.5}`, ".v", []string{"1.5"}},
++		{"exponent keeps its value", `{"v":1e20}`, ".v", []string{"100000000000000000000"}},
++		{"integer written as a float", `{"v":1.0}`, ".v", []string{"1"}},
++		{"id sent as a string", `{"id":"741234567890123456"}`, ".id", []string{"741234567890123456"}},
++		{"exponent too large for a float", `{"v":1e400}`, ".v", nil},
++		{"negative exponent too large for a float", `{"v":-1e400}`, ".v", nil},
++		{"id next to an overflowing exponent", `{"v":1e400,"id":741234567890123456}`, ".id", []string{"741234567890123456"}},
++		{"composite result carrying an overflowing exponent", `{"v":1e400}`, ".", nil},
++		{"array result carrying an overflowing exponent", `{"v":[1e400]}`, ".v", nil},
++		{"integer at the length bound", `{"v":1` + strings.Repeat("0", 1023) + `}`, ".v", []string{"1" + strings.Repeat("0", 1023)}},
++		{"integer past the length bound", `{"v":1` + strings.Repeat("0", 1024) + `,"id":"x"}`, ".id", nil},
++		{"nested negative integer past the length bound", `{"a":[{"v":-1` + strings.Repeat("0", 1024) + `}],"id":"x"}`, ".id", nil},
++		{"long mantissa with an exponent past the length bound", `{"v":1` + strings.Repeat("7", 1100) + `e5,"id":"x"}`, ".id", nil},
++		{"long mantissa with a fraction and an overflowing exponent", `{"v":1` + strings.Repeat("7", 1100) + `.5e999,"id":"x"}`, ".id", nil},
++		{"long mantissa with a negative exponent past the length bound", `{"v":1` + strings.Repeat("7", 1100) + `e-5,"id":"x"}`, ".id", nil},
++		{"long integer part followed by a fraction", `{"v":1` + strings.Repeat("7", 1100) + `.5,"id":"x"}`, ".id", nil},
++		{"long fraction with a small exponent", `{"v":1.` + strings.Repeat("0", 2000) + `e2,"id":"x"}`, ".id", []string{"x"}},
++		{"long decimal is not an integer", `{"v":1.` + strings.Repeat("0", 2000) + `,"id":"x"}`, ".id", []string{"x"}},
++		{"trailing text after the document", `{"id":1} garbage`, ".id", nil},
++		{"second document after the first", `{"id":1}{"id":2}`, ".id", nil},
++		{"trailing whitespace is not content", "{\"id\":1}  \n\t", ".id", []string{"1"}},
++	}
++	for _, test := range tests {
++		t.Run(test.name, func(t *testing.T) {
++			extractor := &Extractor{
++				Type: ExtractorTypeHolder{ExtractorType: JSONExtractor},
++				JSON: []string{test.query},
 +			}
-+		}
++			require.NoError(t, extractor.CompileExtractors())
 +
-+		reader := bufio.NewReader(conn)
-+		for {
-+			line, err := reader.ReadString('\n')
-+			if err != nil {
-+				return
++			got := extractor.ExtractJSON(test.corpus)
++			require.Len(t, got, len(test.want))
++			for _, want := range test.want {
++				_, ok := got[want]
++				require.Truef(t, ok, "extracted %v, want it to contain %q", keys(got), want)
 +			}
-+			reply, ok := answers[strings.TrimRight(line, "\r\n")]
-+			if !ok {
-+				reply = "500 command not understood"
-+			}
-+			if _, err := conn.Write([]byte(reply + "\r\n")); err != nil {
-+				return
-+			}
-+		}
-+	}()
-+
-+	return listener.Addr().(*net.TCPAddr).Port
-+}
-+
-+// A server that sends 120 before its 220 greeting has not answered yet: the
-+// connection is established by the 220 that follows it (RFC 959 4.2).
-+func TestConnectReadsTheGreetingAfterAPreliminaryReply(t *testing.T) {
-+	port := serveReplies(t, []string{"120 service ready in 2 minutes", "220 mock ftp"}, nil)
-+	ctx := initFTPTestContext(t, "exec-ftp-120-connect")
-+
-+	client := &Client{}
-+	t.Cleanup(func() { _ = client.Close() })
-+
-+	res, err := client.Connect(ctx, "127.0.0.1", port)
-+	require.NoError(t, err)
-+	require.True(t, res.Success, "the 220 after the 120 is the greeting")
-+	require.Equal(t, 220, res.Code)
-+	require.Equal(t, "mock ftp", res.Banner)
-+}
-+
-+// IsFTP reads past a preliminary greeting too: a 120 followed by 220 is an FTP
-+// server, and the probe that follows decides it.
-+func TestIsFTPReadsPastAPreliminaryGreeting(t *testing.T) {
-+	port := serveReplies(t, []string{"120 service ready", "220 mock ftp"}, map[string]string{
-+		"SYST": "215 UNIX Type: L8",
-+	})
-+	ctx := initFTPTestContext(t, "exec-ftp-120-isfp")
-+
-+	ok, err := IsFTP(ctx, "127.0.0.1", port)
-+	require.NoError(t, err)
-+	require.True(t, ok, "the 220 after the 120 is the greeting, and SYST answers 215")
-+}
-+
-+// A probe refused with "not implemented here" says nothing about the next one:
-+// SYST answered 504 still leaves FEAT to answer 211.
-+func TestIsFTPTriesTheNextProbeAfterASyntaxError(t *testing.T) {
-+	port := serveReplies(t, []string{"220 mock ftp"}, map[string]string{
-+		"SYST": "504 command not implemented",
-+		"FEAT": "211-Features:\r\n UTF8\r\n211 End",
-+	})
-+	ctx := initFTPTestContext(t, "exec-ftp-501-probes")
-+
-+	ok, err := IsFTP(ctx, "127.0.0.1", port)
-+	require.NoError(t, err)
-+	require.True(t, ok, "FEAT answers 211 after SYST is refused")
-+}
-+
-+// Every "this command is not usable here" reply moves on to the next probe:
-+// 202 superfluous, 501 parameter error, 504 not implemented.
-+func TestIsFTPTriesTheNextProbeAfterAnUnusableReply(t *testing.T) {
-+	for _, reply := range []string{
-+		"202 Command not implemented, superfluous at this site",
-+		"501 syntax error in parameters",
-+		"504 command not implemented for that parameter",
-+	} {
-+		t.Run(reply[:3], func(t *testing.T) {
-+			port := serveReplies(t, []string{"220 mock ftp"}, map[string]string{
-+				"SYST": reply,
-+				"FEAT": "211-Features:\r\n UTF8\r\n211 End",
-+			})
-+			ctx := initFTPTestContext(t, "exec-ftp-unusable-"+reply[:3])
-+
-+			ok, err := IsFTP(ctx, "127.0.0.1", port)
-+			require.NoError(t, err)
-+			require.True(t, ok, "FEAT answers 211 after SYST answers %s", reply[:3])
 +		})
 +	}
 +}
 +
-+// A probe answered 120 before its final reply is decided on the final reply.
-+func TestIsFTPReadsPastAPreliminaryProbeReply(t *testing.T) {
-+	port := serveReplies(t, []string{"220 mock ftp"}, map[string]string{
-+		"SYST": "120 wait\r\n215 UNIX Type: L8",
-+	})
-+	ctx := initFTPTestContext(t, "exec-ftp-120-probe")
++func keys(m map[string]struct{}) []string {
++	out := make([]string, 0, len(m))
++	for k := range m {
++		out = append(out, k)
++	}
++	return out
++}
+```
+
+---
+
+### Incident Patch 3: `eecbea62` (2026-12-27)
+**Commit Message**: fix(code): decide a run's outcome where the worker returns it (#9280)
+
+**File**: `pkg/protocols/code/code.go` (modified, +7/-8)
+```diff
+@@ -35,7 +35,6 @@ import (
+ 	protocolutils "github.com/projectdiscovery/nuclei/v3/pkg/protocols/utils"
+ 	templateTypes "github.com/projectdiscovery/nuclei/v3/pkg/templates/types"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/types"
+-	contextutil "github.com/projectdiscovery/utils/context"
+ 	"github.com/projectdiscovery/utils/errkit"
+ )
+ 
+@@ -312,8 +311,8 @@ func (request *Request) ExecuteWithResults(input *contextargs.Context, dynamicVa
+ 	runMetaSrc := metaSrc
+ 	ctx, cancel := context.WithTimeoutCause(input.Context(), request.options.Options.GetTimeouts().CodeExecutionTimeout, ErrCodeExecutionDeadline)
+ 	defer cancel()
+-	// Note: we use contextutil despite the fact that gozero accepts context as argument
+-	gOutput, err := contextutil.ExecFuncWithTwoReturns(ctx, func() (*gozerotypes.Result, error) {
++	// the run is given its own context with the code execution deadline
++	gOutput, err, completed := execFuncWithOutcome(ctx, func() (*gozerotypes.Result, error) {
+ 		// Cleanup runs in the worker so a timed-out run still owns its source
+ 		// until the engine returns. gozero closes this descriptor before it runs
+ 		// the source (EarlyCloseFileDescriptor), and its Cleanup stops at that
+@@ -342,10 +341,10 @@ func (request *Request) ExecuteWithResults(input *contextargs.Context, dynamicVa
+ 		}
+ 		return request.gozero.Eval(ctx, src, metaSrc)
+ 	})
+-	// the outcome is read here, at the execution boundary: a run that finished
+-	// before its deadline is a finished run, even if the deadline passes while
+-	// its output is logged
+-	unfinished := ctx.Err() != nil
++	// the outcome is the one the helper reported: a run that finished before its
++	// deadline is a finished run, even if the deadline passes while its output is
++	// logged, and reading ctx.Err() here could not tell the two apart
++	unfinished := !completed
+ 	if gOutput == nil {
+ 		// write error to stderr buff
+ 		var buff bytes.Buffer
+@@ -450,7 +449,7 @@ func (request *Request) ExecuteWithResults(input *contextargs.Context, dynamicVa
+ 			request.registerInteractshWithoutResponse(input, data, interactshURLs)
+ 		}
+ 		request.options.Progress.IncrementFailedRequestsBy(1)
+-		return errkit.Wrap(ctx.Err(), "code execution stopped before the script finished")
++		return stoppedRunError(ctx, err)
+ 	}
+ 
+ 	// todo #1: interactsh async callback should be eliminated as it lead to ton of code duplication
+```
+
+**File**: `pkg/protocols/code/exec_outcome.go` (added, +97/-0)
+```diff
+@@ -0,0 +1,97 @@
++package code
 +
-+	ok, err := IsFTP(ctx, "127.0.0.1", port)
-+	require.NoError(t, err)
-+	require.True(t, ok, "the 215 after the 120 answers SYST")
++import (
++	"context"
++	"errors"
++	"os/exec"
++
++	"github.com/projectdiscovery/utils/errkit"
++)
++
++// execResult is what a worker produced, sent once it returns.
++type execResult[T any] struct {
++	value T
++	err   error
 +}
 +
-+// RNFR is answered 350 when accepted: the command succeeded, RNTO follows.
-+func TestCommandReportsRNFRAcceptedAsSuccess(t *testing.T) {
-+	port := serveReplies(t, []string{"220 mock ftp"}, map[string]string{
-+		"RNFR /old": "350 ready for RNTO",
-+		"RNFR /bad": "550 no such file",
++// execFuncWithOutcome runs fn and reports whether fn's result is the run's
++// answer, rather than the run being stopped before it produced one.
++//
++// The outcome cannot be read from the context afterwards: a worker that returns
++// its result as the deadline expires leaves ctx.Err() non-nil, and the caller
++// then cannot tell a finished run from one the deadline stopped. A result that
++// is already there when the context is done is the run's result, and a result
++// that carries the interruption itself, which is what an engine returns when its
++// command is killed, is a stopped run: the output it carries is partial.
++//
++// fn must not cancel the context it is given: a cancellation from inside the
++// worker is the run stopping itself, and the helper reports it as a stop unless
++// the result arrived first.
++func execFuncWithOutcome[T any](ctx context.Context, fn func() (T, error)) (T, error, bool) {
++	results := make(chan execResult[T], 1)
++	go func() {
++		value, err := fn()
++		results <- execResult[T]{value: value, err: err}
++	}()
++
++	result, produced := awaitOutcome(ctx, results)
++	if !produced {
++		var zero T
++		return zero, ctx.Err(), false
++	}
++	if interrupted(result.err) || killedByDeadline(ctx, result.err) {
++		var zero T
++		return zero, result.err, false
++	}
++	return result.value, result.err, true
++}
++
++// awaitOutcome waits for the worker's result or for the context to be done, and
++// reports whether a result was produced. A result that has already arrived when
++// the context is done is the run's result.
++func awaitOutcome[T any](ctx context.Context, results <-chan execResult[T]) (execResult[T], bool) {
++	select {
++	case result := <-results:
++		return result, true
++	case <-ctx.Done():
++		select {
++		case result := <-results:
++			return result, true
++		default:
++			return execResult[T]{}, false
++		}
++	}
++}
++
++// interrupted reports whether err is the run being stopped rather than the
++// script failing on its own: an engine whose command is killed returns the
++// context's error, and the output it carries is partial.
++func interrupted(err error) bool {
++	return errors.Is(err, context.DeadlineExceeded) || errors.Is(err, context.Canceled)
++}
++
++// killedByDeadline reports whether err is a local command the deadline killed:
++// gozero returns the command's own error ("signal: killed"), not the context's.
++// Only a command ended by a signal once the context is done counts: a script
++// that exited with its own failing code is a finished run, and its output is
++// its answer.
++func killedByDeadline(ctx context.Context, err error) bool {
++	if ctx.Err() == nil {
++		return false
++	}
++	var exitErr *exec.ExitError
++	return errors.As(err, &exitErr) && exitErr.ExitCode() == -1
++}
++
++// stoppedRunError is the error of a run that never finished: the context's when
++// it is done, and the run's own otherwise. An engine with a timeout of its own
++// (the docker sandbox) can end first with an error that wraps the deadline while
++// the context is still live, and wrapping the nil context error would report
++// the failed run as a success.
++func stoppedRunError(ctx context.Context, runErr error) error {
++	cause := ctx.Err()
++	if cause == nil {
++		cause = runErr
++	}
++	return errkit.Wrap(cause, "code execution stopped before the script finished")
++}
+```
+
+**File**: `pkg/protocols/code/exec_outcome_test.go` (added, +211/-0)
+```diff
+@@ -0,0 +1,211 @@
++package code
++
++import (
++	"context"
++	"errors"
++	"fmt"
++	"os/exec"
++	"runtime"
++	"testing"
++	"time"
++
++	"github.com/projectdiscovery/gozero/cmdexec"
++	"github.com/stretchr/testify/require"
++)
++
++// a run that finished before its deadline is a finished run, even when the
++// deadline passes before its output is logged
++func TestExecFuncWithOutcomeKeepsARunThatFinished(t *testing.T) {
++	ctx, cancel := context.WithCancel(context.Background())
++	defer cancel()
++
++	value, err, completed := execFuncWithOutcome(ctx, func() (string, error) {
++		return "patched", nil
 +	})
-+	ctx := initFTPTestContext(t, "exec-ftp-350-command")
-+
-+	client := &Client{}
-+	t.Cleanup(func() { _ = client.Close() })
-+	_, err := client.Connect(ctx, "127.0.0.1", port)
++	require.True(t, completed, "a run that returned its result was reported as unfinished")
++	require.Equal(t, "patched", value)
 +	require.NoError(t, err)
 +
-+	ok, err := client.Command(ctx, "RNFR /old")
-+	require.NoError(t, err)
-+	require.True(t, ok.Success)
++	// the deadline passes while the result is being logged: the outcome the
++	// helper reported does not change
++	cancel()
++	require.True(t, completed)
++	require.ErrorIs(t, ctx.Err(), context.Canceled)
++}
 +
-+	bad, err := client.Command(ctx, "RNFR /bad")
-+	require.NoError(t, err)
-+	require.Fal
++// a worker that has not produced a result when the context is done was stopped
++// by it, and the worker is released only for the test to end
++func TestExecFuncWithOutcomeReportsAWorkerThatIsStillRunning(t *testing.T) {
++	ctx, cancel := context.WithCancel(context.Background())
++	release := make(chan struct{})
++	t.Cleanup(func() {
++		cancel()
++		close(release)
++	})
++
++	blocked := make(chan struct{})
++	done := make(chan bool, 1)
++	go func() {
++		_, _, completed := execFuncWithOutcome(ctx, func() (string, error) {
++			close(blocked)
++			<-release
++			return "patched", nil
++		})
++		done <- completed
++	}()
++
++	<-blocked
++	cancel()
++	require.False(t, <-done)
++}
++
++// an engine that is killed returns the interruption with its partial output: the
++// run is a stopped run, and the partial output is not its answer
++func TestExecFuncWithOutcomeTreatsAnInterruptedResultAsUnfinished(t *testing.T) {
++	ctx, cancel := context.WithCancel(context.Background())
++	defer cancel()
++
++	value, err, completed := execFuncWithOutcome(ctx, func() (string, error) {
++		return "partial", context.DeadlineExceeded
++	})
++	require.False(t, completed, "a killed run's partial output was reported as a finished run")
++	require.ErrorIs(t, err, context.DeadlineExceeded)
++	require.Equal(t, "", value)
++}
++
++// an ordinary failure is a finished run: the script ran and failed, and its
++// output is the run's answer
++func TestExecFuncWithOutcomeKeepsAFailedScriptFinished(t *testing.T) {
++	ctx, cancel := context.WithCancel(context.Background())
++	defer cancel()
++
++	value, err, completed := execFuncWithOutcome(ctx, func() (string, error) {
++		return "boom", errors.New("exit status 1")
++	})
++	require.True(t, completed)
++	require.Equal(t, "boom", value)
++	require.EqualError(t, err, "exit status 1")
++}
++
++// a result that has already arrived when the context is done is the run's
++// result, whichever branch the select reads first
++func TestAwaitOutcomeKeepsAResultThatIsAlreadyThere(t *testing.T) {
++	for i := 0; i < 100; i++ {
++		ctx, cancel := context.WithCancel(context.Background())
++		cancel()
++
++		results := make(chan execResult[string], 1)
++		results <- execResult[string]{value: "patched"}
++
++		result, produced := awaitOutcome(ctx, results)
++		require.True(t, produced, "a result that had already arrived was dropped for the deadline")
++		require.Equal(t, "patched", result.value)
++	}
++}
++
++// nothing published when the context is done is a stopped run
++func TestAwaitOutcomeReportsAWorkerThatDidNotPublish(t *testing.T) {
++	ctx, cancel := context.WithCancel(context.Background())
++	cancel()
++
++	result, produced := awaitOutcome(ctx, make(chan execResult[string], 1))
++	require.False(t, produced)
++	require.Equal(t, "", result.value)
++}
++
++// lateWaiter is the run's context as seen by a caller scheduled only after the
++// worker returned: its Done is never read first, and Err is the deadline's.
++type lateWaiter struct{ context.Context }
++
++func (lateWaiter) Done() <-chan struct{} { return nil }
++
++// a script the deadline killed comes back from gozero with "signal: killed",
++// not the context's error: when that result reaches a late caller first, the
++// run is still a stopped run and its partial output is not its answer
++func TestExecFuncWithOutcomeTreatsAKilledScriptAsUnfinished(t *testing.T) {
++	if runtime.GOOS == "windows" {
++		t.Skip("a killed process exits with code 1 on windows, not by a signal")
++	}
++	if _, err := exec.LookPath("sh"); err != nil {
++		t.Skip("sh is not available")
++	}
++	ctx, cancel := context.WithTimeout(context.Background(), 100*time.Millisecond)
++	defer cancel()
++
++	value, err, completed := execFuncWithOutcome(lateWaiter{ctx}, func() (string, error) {
++		cmd, err := cmdexec.NewCommand("sh", "-c", "echo partial; exec sleep 5")
++		if err != nil {
++			return "", err
++		}
++		res, err := cmd.Execute(ctx)
++		return res.Stdout.String(), err
++	})
++	require.Error(t, err)
++	require.False(t, completed, "a killed script's partial output was reported as a finished run: %v", err)
++	require.Equal(t, "", value)
++}
++
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #9125** (closed): fix(js): a script that ends on a promise reports what it settles on (@hakarrr)
-- **PR #9123** (closed): fix(js/ftp): decide on the server's final reply, not a preliminary one (@hakarrr)
-- **PR #9113** (closed): fix(integration): report what a failed case wrote to stderr (@hakarrr)
-- **PR #9104** (closed): perf(automaticscan): load a tag set's templates once per scan, not once per host (@hakarrr)
-- **PR #9102** (2026-12-22): fix(matchers): decide a needle call from one table checked against the dsl registry (@hakarrr)
-- **PR #9100** (2026-12-22): fix(js): reject a byte input element that is not a byte (@hakarrr)
+- **PR #9280** (2026-12-27): fix(code): decide a run's outcome where the worker returns it (@hakarrr)
+- **PR #9279** (closed): perf(input): index -exclude-targets and filter in a single pass (@naslouby-salahe)
+- **PR #9276** (2026-12-27): fix(code): clear only the output prefix the request wrote (@hakarrr)
+- **PR #9270** (closed): fix(workflows): resolve relative step template paths against workflow directory (@naslouby-salahe)
+- **PR #9269** (closed): fix(templates): match trailing signature line only and resolve imports next to template (@naslouby-salahe)
+- **PR #9268** (closed): fix(hostratelimit): reject GetOrCreate after Close and stop evicted limiters on EvictAll (@naslouby-salahe)
 
 ---
 
@@ -2656,13 +3251,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. js): report a rejected promise as the script's error
+## X. javascript): bound a script's call depth and recover its panic
 
 **RULE**:
 When implementing operations in `pkg/js/compiler/compiler.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `13e22891`: js): report a rejected promise as the script's error. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8b0a09bc`: javascript): bound a script's call depth and recover its panic. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/js/compiler/compiler.go`.
@@ -2670,49 +3265,36 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"reflect"
-// settleScriptResult resolves the value a script returned when that value is a
-// promise: a rejection becomes the execution error, a promise that never
-// settled is an error of its own, and a fulfilled promise contributes the value
-// it was fulfilled with. Any other value is returned unchanged.
-func settleScriptResult(runtime *goja.Runtime, value goja.Value) (goja.Value, error) {
-	if value == nil || value.ExportType() != promiseType {
-		return value, nil
-	}
-	promise, ok := value.Export().(*goja.Promise)
-	if !ok {
-		return value, nil
-	}
-	switch promise.State() {
-	case goja.PromiseStateRejected:
-		return nil, rejectedPromiseError(runtime, promise.Result())
-	case goja.PromiseStatePending:
-		return nil, fmt.Errorf("script returned a promise that never settled")
-	}
-	if settled := promise.Result(); settled != nil {
-		return settled, nil
-	}
-	return goja.Undefined(), nil
-}
 
-var promiseType = reflect.TypeOf((*goja.Promise)(nil))
-
-func rejectedPromiseError(runtime *goja.Runtime, reason goja.Value) error {
-	return fmt.Errorf("script returned a rejected promise: %s", promiseReason(runtime, reason))
-}
-
-// promiseReason renders the reason a promise was rejected with, using the
-// 
+	// exportedResult is the value the script returned, as a Go value, and
+	// resultSuccess its boolean form. The session fills both in the goroutine
+	// that ran the script: exporting the result runs the script's getters, so
+	// it has to stay under the recover and the execution timeout that only
+	// cover that goroutine.
+	exportedResult any
+	resultSuccess  bool
+	_, err := ExecuteProgram(ctx, program, args, opts)
+		// the error's text was taken in the goroutine that ran the script, so
+		// nothing here runs the script's own code again
+	res["response"] = opts.exportedResult
+	res["success"] = opts.resultSuccess
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	results, err := ExecuteProgram(ctx, program, args, opts)
+		if val, ok := err.(*goja.Exception); ok {
+			if x := val.Unwrap(); x != nil {
+				err = x
+			}
+		}
+	res["response"] = results.Export()
+	res["success"] = results.ToBoolean()
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `13e22891` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8b0a09bc` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
