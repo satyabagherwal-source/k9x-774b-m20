@@ -66,8 +66,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-27T01:04:57.762Z",
-    "lastVerified": "2026-12-27T01:04:57.762Z",
+    "lastChecked": "2026-12-27T01:21:00.195Z",
+    "lastVerified": "2026-12-27T01:21:00.195Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -269,8 +269,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-27T00:21:12.097Z",
-    "lastVerified": "2026-12-27T00:21:12.097Z",
+    "lastChecked": "2026-12-27T01:20:53.574Z",
+    "lastVerified": "2026-12-27T01:20:53.574Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1557,11 +1557,21 @@
     "lastVerified": "2026-12-26T16:25:18.422Z"
   },
   "projectdiscovery-nuclei": {
-    "name": "nuclei",
+    "name": "projectdiscovery/nuclei",
     "officialUrl": "https://github.com/projectdiscovery/nuclei",
-    "lastChecked": "2026-12-26T16:25:20.945Z",
-    "revisionIdentifier": "464f8b02",
-    "lastVerified": "2026-12-26T16:25:20.945Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-27T01:20:53.436Z",
+    "lastVerified": "2026-12-27T01:20:53.436Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-projectdiscovery-nuclei",
+    "contentHash": "18978b65e040de64022496c6bf0a75df496a52f3416e247840d3af52d6a46d3d",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 25,
+    "closedIssuesCount": 1,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "lancedb-lancedb": {
     "name": "lancedb/lancedb",
@@ -3181,5 +3191,50 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "pemistahl-grex": {
+    "name": "grex",
+    "officialUrl": "https://github.com/pemistahl/grex",
+    "lastChecked": "2026-12-27T01:20:38.692Z",
+    "revisionIdentifier": "99cc3477",
+    "lastVerified": "2026-12-27T01:20:38.692Z"
+  },
+  "hf-google-t5-t5-small": {
+    "name": "google-t5/t5-small",
+    "officialUrl": "https://huggingface.co/google-t5/t5-small",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-27T01:20:41.532Z",
+    "lastVerified": "2026-12-27T01:20:41.532Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-google-t5-t5-small",
+    "contentHash": "91559ab60f73ba190929285821b003a62a2250af50af240c1520bdda4db4e53e",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "react-native-image-picker-react-native-image-picker": {
+    "name": "react-native-image-picker",
+    "officialUrl": "https://github.com/react-native-image-picker/react-native-image-picker",
+    "lastChecked": "2026-12-27T01:20:43.826Z",
+    "revisionIdentifier": "61c0cd41",
+    "lastVerified": "2026-12-27T01:20:43.826Z"
+  },
+  "go-chassis-go-chassis": {
+    "name": "go-chassis",
+    "officialUrl": "https://github.com/go-chassis/go-chassis",
+    "lastChecked": "2026-12-27T01:20:46.311Z",
+    "revisionIdentifier": "6bcf5150",
+    "lastVerified": "2026-12-27T01:20:46.311Z"
+  },
+  "dingodb-dingo": {
+    "name": "dingo",
+    "officialUrl": "https://github.com/dingodb/dingo",
+    "lastChecked": "2026-12-27T01:20:51.200Z",
+    "revisionIdentifier": "bb96a741",
+    "lastVerified": "2026-12-27T01:20:51.200Z"
   }
 }

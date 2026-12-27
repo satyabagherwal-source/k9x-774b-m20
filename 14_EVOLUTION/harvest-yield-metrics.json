@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T01:04:53.937Z",
-  "total_cycles_completed": 20719,
-  "total_learnings_persisted": 20719,
-  "total_rules_promoted": 17411,
+  "last_updated": "2026-12-27T01:20:55.773Z",
+  "total_cycles_completed": 20721,
+  "total_learnings_persisted": 20721,
+  "total_rules_promoted": 17412,
   "history": [
-    {
-      "timestamp": "2026-12-25T19:47:56.670Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-25T20:00:06.505Z",
-      "repository": "cachix/devenv",
-      "learningId": "learn-github-cachix-devenv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-25T20:00:11.555Z",
       "repository": "touchlab/xcode-kotlin",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-27T01:04:53.937Z",
       "repository": "LLPhant/LLPhant",
       "learningId": "learn-github-llphant-llphant",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T01:20:42.789Z",
+      "repository": "google-t5/t5-small",
+      "learningId": "learn-huggingface-google-t5-t5-small",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T01:20:55.773Z",
+      "repository": "projectdiscovery/nuclei",
+      "learningId": "learn-github-projectdiscovery-nuclei",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

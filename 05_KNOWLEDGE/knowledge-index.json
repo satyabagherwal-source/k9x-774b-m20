@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-27T01:05:02.139Z",
+  "last_updated": "2026-12-27T01:21:07.105Z",
   "total_verified_learnings": 9426,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41441,
+  "total_items": 41444,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "67f0570c408471f965a8081b60aa637754712b19751fb6f76f98ac9863816cef",
+      "content_hash": "3f2588eae407853da7afce4b8b0ab48c0e8ab7f1cc045404eac563d4f82069df",
       "domain_letter": "D",
-      "persisted_at": "2026-12-27T00:05:25.322Z"
+      "persisted_at": "2026-12-27T01:21:06.680Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "221d5f3237dc1d4cee165cd4eb23023b132fb243cf9a609e3b37fbaf568f00a7",
+      "content_hash": "0d147631ed2f0c70130b40cc2606626c75de8bec1fdf2117f68aef32909c4ff4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T00:05:25.738Z"
+      "persisted_at": "2026-12-27T01:21:07.105Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -221427,7 +221427,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/google-t5/t5-small",
       "source_version": "hf-google-t5-t5-small",
-      "content_hash": "73179823cf984bcc28d367bfaadf23a01ac77c3ec2a76c93fd3730e00d9d6e3a",
+      "content_hash": "91559ab60f73ba190929285821b003a62a2250af50af240c1520bdda4db4e53e",
       "dossier_path": "07_PROJECT_LEARNING/hf-google-t5-t5-small-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-google-t5-t5-small-learnings.md",
       "promoted_rules": [
@@ -221447,7 +221447,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T04:45:38.825Z",
+      "verified_at": "2026-12-27T01:20:42.215Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -221464,9 +221464,9 @@
       "title": "Research & Knowledge Intelligence: google-t5/t5-small Core Invariants",
       "repository": "google-t5/t5-small",
       "source_version": "hf-google-t5-t5-small",
-      "content_hash": "66505adb4df092805e25b213b2fe2d0067356c7bf0466c91cd83fed255b0091c",
+      "content_hash": "6ec08802756154f26cd53a5fc2e9686cc4dfeb90854a8564ac69035b1944e5d1",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T04:45:39.599Z"
+      "persisted_at": "2026-12-27T01:20:43.283Z"
     },
     "domain_intelligence-architecture-intelligence-ntex-rs-ntex-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-ntex-rs-ntex-learnings-core-invariants",
@@ -221500,9 +221500,9 @@
       "title": "Research & Knowledge Intelligence: hf-google-t5-t5-small-learnings Core Invariants",
       "repository": "hf-google-t5-t5-small-learnings",
       "source_version": "HEAD",
-      "content_hash": "41a4bf9ab810526483a19db5d2e62944a4e39028ff96469342cf00196f017bc5",
+      "content_hash": "7b18a27d71d299cf1a3faa59ce4bc4160685b996b1ca86c10fecccea4ead84c8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T04:46:02.346Z"
+      "persisted_at": "2026-12-27T01:21:01.050Z"
     },
     "domain_intelligence-design-intelligence-callstack-react-native-paper-learnings-core-invariants": {
       "item_id": "domain_intelligence-design-intelligence-callstack-react-native-paper-learnings-core-invariants",
@@ -241871,8 +241871,8 @@
       "slug": "projectdiscovery-nuclei",
       "platform": "github",
       "source_url": "https://github.com/projectdiscovery/nuclei",
-      "source_version": "0a172787",
-      "content_hash": "b64f6bdde6e3bdd9a901820c24e5a5d34f718e05a6c47474183e3c2abe730895",
+      "source_version": "e14e6e2a",
+      "content_hash": "18978b65e040de64022496c6bf0a75df496a52f3416e247840d3af52d6a46d3d",
       "dossier_path": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "promoted_rules": [
@@ -242170,6 +242170,11 @@
           "number": 15716,
           "title": "make CompileMatchers and CompileExtractors idempotent",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16098,
+          "title": "keep the content of code blocks as it is",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242177,7 +242182,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T04:45:50.966Z",
+      "verified_at": "2026-12-27T01:20:55.007Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242219,10 +242224,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "0a172787",
-      "content_hash": "a252f43be0e21bc58d262568c9242fdf9dad9a324c1dbae16b096f125b08c691",
+      "source_version": "e14e6e2a",
+      "content_hash": "db2c5954ece27531f1012ff52c6678dbd49880d16721646aecc444eea8c41fc4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-24T04:45:52.029Z"
+      "persisted_at": "2026-12-27T01:20:56.785Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei",
@@ -242231,10 +242236,10 @@
       "relative_path": "08_VERIFICATION/projectdiscovery-nuclei-verification-protocol-empirical-defect-shield-for-projec.md",
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery/nuclei",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "0a172787",
-      "content_hash": "4ed6623b29ab749b86e8a61d89623a8810c69caca0204b2393db71d1c70641d1",
+      "source_version": "e14e6e2a",
+      "content_hash": "0e6f274a592792c7b304f9699a223079bdfd869162fa77a610b2eaf1d48c3faf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T04:45:52.369Z"
+      "persisted_at": "2026-12-27T01:20:57.176Z"
     },
     "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog": {
       "item_id": "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog",
@@ -263052,9 +263057,9 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "repository": "projectdiscovery-nuclei-learnings",
       "source_version": "HEAD",
-      "content_hash": "508be8d5f7da8eea6b2cfbfd1e3b9af17f6f9bde772de41e3db5898c3d179f2c",
+      "content_hash": "a43e9fb0fd69ce08e559ac258c878db4644e085fbc9ce436fbe7f48e67bada50",
       "domain_letter": "G",
-      "persisted_at": "2026-12-24T14:14:34.713Z"
+      "persisted_at": "2026-12-27T01:21:03.333Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei-learni",
@@ -263064,9 +263069,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery-nuclei-learnings",
       "repository": "projectdiscovery-nuclei-learnings",
       "source_version": "HEAD",
-      "content_hash": "88d512faa07f18596bf71316adbfe4bc9c6931d887dcdce358706a37f7bcbedb",
+      "content_hash": "82d0ac67910344566945fbf9fa9a0ef38b7fba292fdc7fa88598a8104dc8b499",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T14:14:35.135Z"
+      "persisted_at": "2026-12-27T01:21:03.817Z"
     },
     "learn-huggingface-liquidai-lfm3-omni-2b": {
       "learning_id": "learn-huggingface-liquidai-lfm3-omni-2b",
@@ -275849,9 +275854,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "8469da0acaca827ba1568d8cf6542911bcf4f80b618ea57a933e0c4fe4746bd4",
+      "content_hash": "45a04b00e69d9b910079ba905fc754d923591ee4335602c9c63713687b7f416b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-27T00:05:24.857Z"
+      "persisted_at": "2026-12-27T01:21:06.225Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -573692,13 +573697,13 @@
       "item_id": "candidate_directive-index-skip-password-protected-pdfs-and-unsupported-security-handlers",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-7EAQ-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-WQEA-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
       "title": "index): skip password-protected PDFs and unsupported security handlers",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "f79cde8d98bb715a434449a740a55286057be29931f76d80144e11928dfcec46",
+      "content_hash": "0d71d8cae098eff019291d2db1915d474b26a8e11be29670902c770f1e7c5882",
       "domain_letter": "D",
-      "persisted_at": "2026-12-27T00:05:24.388Z"
+      "persisted_at": "2026-12-27T01:21:05.700Z"
     },
     "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes": {
       "item_id": "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes",
@@ -583941,6 +583946,44 @@
       "content_hash": "bf408dcde88587cf94e5a73b9a33d9c6b9a1de91d4d8a0a495d59c6fda665573",
       "domain_letter": "G",
       "persisted_at": "2026-12-27T01:04:59.367Z"
+    },
+    "rule-16098": {
+      "learning_id": "rule-16098",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16098,
+      "title": "keep the content of code blocks as it is",
+      "source_url": "https://github.com/projectdiscovery/nuclei",
+      "source_version": "e14e6e2a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-27T01:20:55.008Z"
+    },
+    "candidate_directive-keep-the-content-of-code-blocks-as-it-is": {
+      "item_id": "candidate_directive-keep-the-content-of-code-blocks-as-it-is",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WJ43-keep-the-content-of-code-blocks-as-it-is.md",
+      "title": "keep the content of code blocks as it is",
+      "repository": "projectdiscovery/nuclei",
+      "source_version": "e14e6e2a",
+      "content_hash": "b8f1cf4215231930479796c562ceb3078e9b220557f38ce5032e27d6009042e6",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-27T01:20:56.261Z"
+    },
+    "candidate_directive-markdown-keep-the-content-of-code-blocks-as-it-is": {
+      "item_id": "candidate_directive-markdown-keep-the-content-of-code-blocks-as-it-is",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WO8C-markdown-keep-the-content-of-code-blocks-as-it-is.md",
+      "title": "markdown): keep the content of code blocks as it is",
+      "repository": "projectdiscovery-nuclei-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ecc11213573009c276910e7dc796c6d9ad8f6deeda83483c783b49113d2234c9",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-27T01:21:02.893Z"
     }
   },
   "ai-builder-brain": {

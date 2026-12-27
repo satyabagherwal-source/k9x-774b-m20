@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T01:05:02.417Z",
+  "last_updated": "2026-12-27T01:21:07.551Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-27T00:37:25.408Z",
@@ -8,7 +8,7 @@
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2026-12-27T00:05:23.078Z",
+      "processed_at": "2026-12-27T01:21:04.318Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -88,9 +88,9 @@
       "staged_for_review": 0
     },
     "projectdiscovery-nuclei-learnings.md": {
-      "processed_at": "2026-12-24T14:14:31.968Z",
+      "processed_at": "2026-12-27T01:21:01.532Z",
       "promoted_canonical": 0,
-      "staged_for_review": 1
+      "staged_for_review": 0
     },
     "astral-sh-uv-learnings.md": {
       "processed_at": "2026-12-25T04:29:30.054Z",
@@ -2203,7 +2203,7 @@
       "staged_for_review": 1
     },
     "hf-google-t5-t5-small-learnings.md": {
-      "processed_at": "2026-12-24T04:46:01.916Z",
+      "processed_at": "2026-12-27T01:21:00.461Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5398,7 +5398,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 14037,
+  "total_dossiers_evaluated": 14040,
   "total_canonical_promoted": 1237,
-  "total_staged_for_review": 10369
+  "total_staged_for_review": 10370
 }

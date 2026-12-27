@@ -22125,3 +22125,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-baai-bge-m3` | `https://huggingface.co/BAAI/bge-m3` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-27T00:51:10.750Z |
 | `learn-huggingface-qwen-qwen3-0-6b` | `https://huggingface.co/Qwen/Qwen3-0.6B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-27T01:04:38.810Z |
 | `learn-github-llphant-llphant` | `https://github.com/LLPhant/LLPhant` | `6ef54781` | Multi-dimensional audit evidence | 2026-12-27T01:04:53.930Z |
+| `learn-huggingface-google-t5-t5-small` | `https://huggingface.co/google-t5/t5-small` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-27T01:20:42.781Z |
+| `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `e14e6e2a` | Multi-dimensional audit evidence | 2026-12-27T01:20:55.765Z |

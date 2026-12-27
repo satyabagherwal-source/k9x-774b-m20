@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-27T01:05:01.823Z",
+  "last_updated": "2026-12-27T01:21:06.225Z",
   "total_records": 4871,
   "domains": {
     "A": {
@@ -13869,8 +13869,8 @@
       "title": "Research & Knowledge Intelligence: google-t5/t5-small Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-t5-t5-small-research-knowledge-intelligence-google-t5-t5-small-core-in.md",
       "repository": "google-t5/t5-small",
-      "content_hash": "66505adb4df092805e25b213b2fe2d0067356c7bf0466c91cd83fed255b0091c",
-      "created_at": "2026-12-24T04:45:39.599Z"
+      "content_hash": "6ec08802756154f26cd53a5fc2e9686cc4dfeb90854a8564ac69035b1944e5d1",
+      "created_at": "2026-12-27T01:20:43.283Z"
     },
     "domain_intelligence-architecture-intelligence-ntex-rs-ntex-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ntex-rs-ntex-learnings-core-invariants",
@@ -13929,8 +13929,8 @@
       "title": "Research & Knowledge Intelligence: hf-google-t5-t5-small-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-t5-t5-small-learnings-research-knowledge-intelligence-hf-google-t5-t5-.md",
       "repository": "hf-google-t5-t5-small-learnings",
-      "content_hash": "41a4bf9ab810526483a19db5d2e62944a4e39028ff96469342cf00196f017bc5",
-      "created_at": "2026-12-24T04:46:02.346Z"
+      "content_hash": "7b18a27d71d299cf1a3faa59ce4bc4160685b996b1ca86c10fecccea4ead84c8",
+      "created_at": "2026-12-27T01:21:01.050Z"
     },
     "domain_intelligence-design-intelligence-callstack-react-native-paper-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-callstack-react-native-paper-learnings-core-invariants",
@@ -18220,8 +18220,8 @@
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "repository": "projectdiscovery/nuclei",
-      "content_hash": "a252f43be0e21bc58d262568c9242fdf9dad9a324c1dbae16b096f125b08c691",
-      "created_at": "2026-12-24T04:45:52.029Z"
+      "content_hash": "db2c5954ece27531f1012ff52c6678dbd49880d16721646aecc444eea8c41fc4",
+      "created_at": "2026-12-27T01:20:56.785Z"
     },
     "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar",
@@ -22769,8 +22769,8 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-learnings-architecture-intelligence-projectdiscovery-nuc.md",
       "repository": "projectdiscovery-nuclei-learnings",
-      "content_hash": "508be8d5f7da8eea6b2cfbfd1e3b9af17f6f9bde772de41e3db5898c3d179f2c",
-      "created_at": "2026-12-24T14:14:34.713Z"
+      "content_hash": "a43e9fb0fd69ce08e559ac258c878db4644e085fbc9ce436fbe7f48e67bada50",
+      "created_at": "2026-12-27T01:21:03.333Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants",
@@ -26042,8 +26042,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "8469da0acaca827ba1568d8cf6542911bcf4f80b618ea57a933e0c4fe4746bd4",
-      "created_at": "2026-12-27T00:05:24.857Z"
+      "content_hash": "45a04b00e69d9b910079ba905fc754d923591ee4335602c9c63713687b7f416b",
+      "created_at": "2026-12-27T01:21:06.225Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",

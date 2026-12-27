@@ -755,8 +755,8 @@
     "sourceUrl": "https://huggingface.co/google-t5/t5-small",
     "sourceVersion": "hf-google-t5-t5-small",
     "license": "Open-Source",
-    "contentHash": "73179823cf984bcc28d367bfaadf23a01ac77c3ec2a76c93fd3730e00d9d6e3a",
-    "lastHarvestedAt": "2026-12-24T04:45:39.216Z",
+    "contentHash": "91559ab60f73ba190929285821b003a62a2250af50af240c1520bdda4db4e53e",
+    "lastHarvestedAt": "2026-12-27T01:20:42.781Z",
     "learningId": "learn-huggingface-google-t5-t5-small"
   },
   "hf-comfy-org-minimax-h3": {
@@ -3453,10 +3453,10 @@
     "repository": "projectdiscovery/nuclei",
     "platform": "github",
     "sourceUrl": "https://github.com/projectdiscovery/nuclei",
-    "sourceVersion": "464f8b02",
+    "sourceVersion": "e14e6e2a",
     "license": "MIT",
-    "contentHash": "475e99fe4619a6a19af50021d26e3efb8b85cd76321d3cfa5ffa735d3088db0c",
-    "lastHarvestedAt": "2026-12-24T14:14:21.108Z",
+    "contentHash": "18978b65e040de64022496c6bf0a75df496a52f3416e247840d3af52d6a46d3d",
+    "lastHarvestedAt": "2026-12-27T01:20:55.765Z",
     "learningId": "learn-github-projectdiscovery-nuclei"
   },
   "okteto-okteto": {

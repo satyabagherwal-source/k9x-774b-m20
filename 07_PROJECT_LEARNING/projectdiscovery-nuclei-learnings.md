@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source**: github ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
-> **Source Version**: `464f8b02`  
+> **Source Version**: `e14e6e2a`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T14:14:18.713Z  
+> **Timestamp**: 2026-12-27T01:20:53.442Z  
 > **Learning ID**: `learn-github-projectdiscovery-nuclei`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T14:14:18.705Z  
+> **Harvest Timestamp**: 2026-12-27T01:20:53.436Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Nuclei is a fast, customizable vulnerability scanner powered by the global security community and built on a simple YAML-based DSL, enabling collaboration to tackle trending vulnerabilities on the internet. It helps you find vulnerabilities in your applications, APIs, networks, DNS, and cloud configurations.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 34005 stars
+- **Stars / Engagement**: 34043 stars
 
 ---
 
@@ -365,6 +365,7 @@ func atomicWriteFile(path string, data []byte, mode os.FileMode) error {
 package core
 
 import (
+	"context"
 	"sync"
 
 	"github.com/projectdiscovery/gologger"
@@ -491,9 +492,17 @@ func (e *Engine) ExecuterOptions() *protocols.ExecutorOptions {
 
 // WorkPool returns the worker pool for the engine
 func (e *Engine) WorkPool() *WorkPool {
+	return e.scanPool(context.Background(), e.workPool)
+}
+
+// scanPool refreshes a scan's pool against the engine's current concurrency
+// settings and returns it. -c and -headc are scan settings, so a scan builds
+// its own pool and every dispatch of that scan shares it; an engine can run
+// several scans at once and none of them takes a slot of another's.
+func (e *Engine) scanPool(ctx context.Context, pool *WorkPool) *WorkPool {
 	// resize check point - nop if there are no changes
-	e.workPool.RefreshWithConfig(e.GetWorkPoolConfig())
-	return e.workPool
+	pool.RefreshWithConfigContext(ctx, e.GetWorkPoolConfig())
+	return pool
 }
 
 ```
@@ -588,19 +597,28 @@ func (e *Engine) ExecuteScanWithOpts(ctx context.Context, templatesList []*templ
 		e.addTaskTotal(tasks + int64(len(selfContained)))
 	}
 
-	if stringsutil.EqualFoldAny(e.options.ScanStrategy, scanstrategy.Auto.String(), "") {
+	// Resolved for this scan rather than stored on the engine: two scans can run
+	// on one engine at once, and the strategy is the scan's, not the engine's.
+	strategy := e.options.ScanStrategy
+	if stringsutil.EqualFoldAny(strategy, scanstrategy.Auto.String(), "") {
 		// TODO: this is only a placeholder, auto scan strategy should choose scan strategy
 		// based on no of hosts , templates , stream and other optimization parameters
-		e.options.ScanStrategy = scanstrategy.TemplateSpray.String()
+		strategy = scanstrategy.TemplateSpray.String()
 	}
 
+	// The pool belongs to this scan: -c and -headc are scan settings, so the
+	// self-contained templates and the ones running on targets share one
+	// budget, and a scan running on the same engine at the same time keeps its
+	// own. Building it per engine instead made -c a cap across every scan.
+	pool := e.GetWorkPool()
+
 	// Execute All SelfContained in parallel
-	e.executeAllSelfContained(ctx, selfContained, results, selfcontainedWg)
+	e.executeAllSelfContained(ctx, pool, selfContained, results, selfcontainedWg)
 
 	strategyResult := &atomic.Bool{}
-	switch e.options.ScanStrategy {
+	switch strategy {
 	case scanstrategy.TemplateSpray.String():
-		strategyResult = e.executeTemplateSpray(ctx, filtered, target)
+		strategyResult = e.executeTemplateSpray(ctx, pool, filtered, target)
 	case scanstrategy.HostSpray.String():
 		strategyResult = e.executeHostSpray(ctx, filtered, target)
 	}
@@ -612,13 +630,15 @@ func (e *Engine) ExecuteScanWithOpts(ctx context.Context, templatesList []*templ
 }
 
 // executeTemplateSpray executes scan using template spray strategy where targets are iterated over each template
-func (e *Engine) executeTemplateSpray(ctx context.Context, templatesList []*templates.Template, target provider.InputProvider) *atomic.Bool {
+func (e *Engine) executeTemplateSpray(ctx context.Context, pool *WorkPool, templatesList []*templates.Template, target provider.InputProvider) *atomic.Bool {
 	results := &atomic.Bool{}
 
-	// wp is workpool that contains different waitgroups for
-	// headless and non-headless templates
-	wp := e.GetWorkPool()
-	defer wp.Wait()
+	// The pool is the scan's, so these templates share -c / -headc with the
+	// self-contained templates of the same scan. This loop waits only for the
+	// goroutines it started, never on the pool itself: another part of the scan
+	// adds to the same pool while this one runs.
+	var dispatched sync.WaitGroup
+	defer dispatched.Wait()
 
 	for _, template := range templatesList {
 
@@ -629,7 +649,7 @@ func (e *Engine) executeTemplateSpray(ctx context.Context, templatesList []*temp
 		}
 
 		// resize check point - nop if there are no changes
-		wp.RefreshWithConfigContext(ctx, e.GetWorkPoolConfig())
+		wp := e.scanPool(ctx, pool)
 
 		templateType := template.Type()
 		var wg *syncutil.AdaptiveWaitGroup
@@ -649,7 +669,9 @@ func (e *Engine) executeTemplateSpray(ctx context.Context, templatesList []*temp
 				return results
 			}
 		}
+		dispatched.Add(1)
 		go func(tpl *templates.Template, sharedBudget bool) {
+			defer dispatched.Done()
 			defer wg.Done()
 			if sharedBudget {
 				defer e.options.ReleaseTemplateThread()
@@ -657,7 +679,7 @@ func (e *Engine) executeTemplateSpray(ctx context.Context, templatesList []*temp
 			// All other request types are executed here
 			// Note: executeTemplateWithTargets creates goroutines and blocks
 			// given template is executed on all targets
-			e.executeTemplateWithTargets(ctx, tpl, target, results)
+			e.executeTemplateWithTargets(ctx, pool, tpl, target, results)
 		}(template, usesSharedTemplateBudget)
 	}
 	return results
@@ -752,25 +774,7 @@ func (e *Engine) clusterTemplates(templatesList []*templates.Template, noCluster
 // profiles select, so progress reflects the work that will be done. A task is
 // one template, cluster or workflow run on one target.
 func (e *Engine) expectedWork(templatesList, targetBound []*templates.Template, target provider.InputProvider, unscopedRequests int) (requests, tasks int64) {
-	scope := e.executerOpts.TargetScope
-	if scope == nil {
-		return int64(unscopedRequests), target.Count() * int64(len(targetBound))
-	}
-	targets := make(map[protocols.TemplateSelection]int64)
-	target.Iterate(func(value *contextargs.MetaInput) bool {
-		targets[scope.For(value)]++
-		return true
-	})
-	for selection, count := range targets {
-		requests += count * int64(getSelectedRequestCount(templatesList, selection))
-		tasks += count * int64(getSelectedCount(targetBound, selection))
-	}
-	return requests, tasks
-}
-
-// getSelectedCount returns the number of templates selection selects; a nil
-// selection selects every template.
-func getSelectedCount(templates []*templates.Template, selection protocols.TemplateSelection
+	
 ```
 
 ### Core Architecture Module: `pkg/core/executors.go`
@@ -802,30 +806,31 @@ import (
 // Executors are low level executors that deals with template execution on a target
 
 // executeAllSelfContained executes all self contained templates that do not use `target`
-func (e *Engine) executeAllSelfContained(ctx context.Context, alltemplates []*templates.Template, results *atomic.Bool, sg *sync.WaitGroup) {
+func (e *Engine) executeAllSelfContained(ctx context.Context, pool *WorkPool, alltemplates []*templates.Template, results *atomic.Bool, sg *sync.WaitGroup) {
 	// A self-contained template is a template execution like any other, so the
 	// template pools bound it too: -c and -headc limit the templates running in
 	// parallel, and without a slot every self-contained template of the scan
-	// would start at once.
-	wp := e.GetWorkPool()
+	// would start at once. The pool is the scan's, so a self-contained template
+	// and a template running on targets share one budget: a pool of their own
+	// would let -c 1 run two templates at once.
 	for _, v := range alltemplates {
 		select {
 		case <-ctx.Done():
 			return
 		default:
 		}
-		wp.RefreshWithConfigContext(ctx, e.GetWorkPoolConfig())
-		pool := wp.Default
+		wp := e.scanPool(ctx, pool)
+		slots := wp.Default
 		if v.Type() == types.HeadlessProtocol {
-			pool = wp.Headless
+			slots = wp.Headless
 		}
-		if err := pool.AddWithContext(ctx); err != nil {
+		if err := slots.AddWithContext(ctx); err != nil {
 			return
 		}
 		usesSharedTemplateBudget := v.Type() != types.HeadlessProtocol
 		if usesSharedTemplateBudget {
 			if err := e.options.AcquireTemplateThread(ctx); err != nil {
-				pool.Done()
+				slots.Done()
 				return
 			}
 		}
@@ -866,17 +871,17 @@ func (e *Engine) executeAllSelfContained(ctx context.Context, alltemplates []*te
 				planned()
 			}
 			results.CompareAndSwap(false, match)
-		}(v, usesSharedTemplateBudget, pool)
+		}(v, usesSharedTemplateBudget, slots)
 	}
 }
 
 // executeTemplateWithTargets executes a given template on x targets (with a internal targetpool(i.e concurrency))
-func (e *Engine) executeTemplateWithTargets(ctx context.Context, template *templates.Template, target provider.InputProvider, results *atomic.Bool) {
-	if e.workPool == nil {
-		e.workPool = e.GetWorkPool()
-	}
-	// Bounded worker pool using input concurrency
-	workerCount := e.workPool.InputPool(template.Type()).Size
+func (e *Engine) executeTemplateWithTargets(ctx context.Context, pool *WorkPool, template *templates.Template, target provider.InputProvider, results *atomic.Bool) {
+	// Bounded worker pool using input concurrency. The dispatcher refreshed the
+	// pool before it handed this template its slot, and this goroutine holds that
+	// slot, so the size is read rather than refreshed: a shrinking resize waits
+	// for a slot to come free, and the one it would wait for is this one.
+	workerCount := pool.InputConcurrency(template.Type())
 
 	var (
 		index uint32
@@ -1060,17 +1065,7 @@ func (e *Engine) resumeInfo(key string) (*generalTypes.ResumeInfo, *generalTypes
 	return resumeInfoLocked(cfg, key)
 }
 
-// resumeInfoLocked is resumeInfo for a caller that holds cfg's lock.
-func resumeInfoLocked(cfg *generalTypes.ResumeCfg, key string) (*generalTypes.ResumeInfo, *generalTypes.ResumeInfo) {
-	current, exists := cfg.Current[key]
-	if !exists {
-		current = new(generalTypes.ResumeInfo)
-		cfg.Current[key] = current
-	}
-
-	current.InitInFlight()
-
-	resumeFrom, exists := cfg.ResumeFr
+// resumeInfoL
 ```
 
 ### Core Architecture Module: `pkg/core/ordering.go`
@@ -1611,26 +1606,39 @@ func (e *Engine) executeWorkflow(ctx *scan.ScanContext, w *workflows.Workflow) b
 	}
 
 	swg := newPool(templateThreads)
-	// pending tracks every started step until it returns. swg only limits
-	// concurrency and its slots can be released early, so completion is
-	// tracked here instead.
-	var pending sync.WaitGroup
 
+	// Root steps run one after another, and each waits for its own branch
+	// before it returns, so the tree is finished when the loop is.
 	for _, template := range w.Workflows {
 		if template == nil {
 			continue
 		}
 		newCtx := scan.NewScanContext(ctx.Context(), ctx.Input.Clone())
+		extracted := newStepExtracts()
 		// Root steps do not own a waitgroup slot.
-		err := e.runWorkflowStep(template, newCtx, results, swg, &pending, nil)
+		err := e.runWorkflowStep(template, newCtx, results, swg, nil, extracted)
 		if err != nil {
 			gologger.Warning().Msgf(workflowStepExecutionError, template.Template, err)
 		}
+		promoteStepExtracts(ctx.Input, extracted)
 	}
 
-	pending.Wait()
-
 	return results.Load()
+}
+
+// promoteStepExtracts carries what a step extracted into the workflow store: a
+// later step references those names, and the workflow shares one execution
+// environment. Only what the step extracted is carried, not every key its input
+// holds: a protocol also writes things like the resolved base URL into that
+// input, and those belong to the step that sent the request, not to the store
+// every later step reads.
+func promoteStepExtracts(shared *contextargs.Context, extracted *stepExtracts) {
+	written := extracted.snapshot()
+	var staleAliases []string
+	for key, value := range written {
+		staleAliases = append(staleAliases, staleExtractAliases(shared, key, value)...)
+	}
+	shared.ReplaceValues(written, staleAliases)
 }
 
 // slotRelease returns a func that gives back one swg slot. It is safe to call
@@ -1651,18 +1659,29 @@ func slotRelease(swg *syncutil.AdaptiveWaitGroup) func() {
 // parent can hold a slot while waiting for another, which deadlocks when the
 // number of matching nested steps reaches TemplateThreads (see #8074).
 //
-// pending is incremented for every child step before it starts, and each child
-// calls Done when it returns, so the root can wait for the whole tree.
+// extracted records the values this step wrote into its own input, which is what
+// the workflow store receives when the step returns.
 //
 //nolint:cyclop,funlen,gocognit // a step's executers, matchers and child steps share its match result and slot
 func (e *Engine) runWorkflowStep(
 	template *workflows.WorkflowTemplate, ctx *scan.ScanContext, results *atomic.Bool,
-	swg *syncutil.AdaptiveWaitGroup, pending *sync.WaitGroup, releaseSlot func(),
+	swg *syncutil.AdaptiveWaitGroup, releaseSlot func(),
+	extracted *stepExtracts,
 ) error {
 	if template == nil {
 		return nil
 	}
+	// A step's branch finishes before the next step starts, so the next step
+	// sees the cookies and host errors the branch left behind. Subtemplates in
+	// one branch still run in parallel with each other.
+	var children sync.WaitGroup
+	defer children.Wait()
+
 	var firstMatched bool
+	// parentMatched records that the step's own template matched, which is what
+	// runs the step's own subtemplates; firstMatched stays what the workflow
+	// reports as its result.
+	var parentMatched bool
 	var err error
 	var mainErr error
 	matcherMode := template.ConfiguredMatchers || len(template.Matchers) > 0
@@ -1686,11 +1705,21 @@ func (e *Engine) runWorkflowStep(
 					}
 
 					if result.OperatorsResult != nil && result.OperatorsResult.Extracts != nil {
-						setWorkflowExtracts(ctx.Input, result.OperatorsResult.Extracts)
+						extracted.record(setWorkflowExtracts(ctx.Input, result.OperatorsResult.Extracts))
 					}
 				}
 				_, err = executer.Executer.ExecuteWithResults(ctx)
 			} else {
+				// The extracts of a step belong to the workflow, not only to the
+				// step's subtemplates: a later step referencing one of them reads
+				// it from the step input.
+				ctx.OnResult = func(result *output.InternalWrappedEvent) {
+					if result == nil || result.OperatorsResult == nil || result.OperatorsResult.Extracts == nil {
+						return
+					}
+					extracted.record(setWorkflowExtracts(ctx.Input, result.OperatorsResult.Extracts))
+				}
+
 				var matched bool
 				matched, err = executer.Executer.Execute(ctx)
 				if matched {
@@ -1725,9 +1754,12 @@ func (e *Engine) runWorkflowStep(
 				if event.OperatorsResult == nil {
 					return
 				}
+				if len(event.Results) > 0 {
+					parentMatched = true
+				}
 
 				if event.OperatorsResult.Extracts != nil {
-					setWorkflowExtracts(ctx.Input, event.OperatorsResult.Extracts)
+					extracted.record(setWorkflowExtracts(ctx.Input, event.OperatorsResult.Extracts))
 				}
 
 				for _, matcher := range template.Matchers {
@@ -1746,22 +1778,24 @@ func (e *Engine) runWorkflowStep(
 						if err := swg.AddWithContext(ctx.Context()); err != nil {
 							return
 						}
-						pending.Add(1)
-
-						go func(subtemplate *workflows.WorkflowTemplate) {
-							defer pending.Done()
+						children.Go(func() {
 							release := slotRelease(swg)
 							defer release()
 
-							// create a new context with the same input but with unset callbacks
-							// clone the Input so that other parallel executions won't overwrite the shared variables when subsequent templates are running
+							// Clone the input: sibling subtemplates run in
+							// parallel and write their extracts into it.
 							subCtx := scan.NewScanContext(ctx.Context(), ctx.Input.Clone())
 
-							stepErr := e.runWorkflowStep(subtemplate, subCtx, results, swg, pending, release)
+							// A subtemplate's extracts stay in its own input: the
+							// workflow store receives the extracts of the step the
+							// workflow declares, and a child that recorded into this
+							// step's tracker would leak them to the next step, with
+							// the value depending on whether the child finished first.
+							stepErr := e.runWorkflowStep(subtemplate, subCtx, results, swg, release, nil)
 							if stepErr != nil {
 								gologger.Warning().Msgf(workflowStepExecutionError, subtemplate.Template, stepErr)
 							}
-						}(subtemplate)
+						})
 					}
 				}
 			}
@@ -1775,9 +1809,10 @@ func (e *Engine) runWorkflowStep(
 				continue
 			}
 		}
-		return mainErr
 	}
-	if len(template.Subtemplates) > 0 && firstMatched {
+	// A step's own subtemplates run when its template matched. Workflow
+	// matchers only add their own subtemplates; they don't gate these.
+	if len(template.Subtemplates) > 0 && (firstMatched || parentMatched) {
 		// Free this step's slot before blocking on child acquires so nested
 		// matching steps cannot exhaust TemplateThreads and deadlock (#8074).
 		if releaseSlot != nil {
@@ -1790,68 +1825,27 @@ func (e *Engine) runWorkflowStep(
 			if err := swg.AddWithContext(ctx.Context()); err != nil {
 				return err
 			}
-			pending.Add(1)
-
-			go func(template *workflows.WorkflowTemplate) {
-				defer pending.Done()
+			children.Go(func() {
 				release := slotRelease(swg)
 				defer release()
 
-				// create a new context with the same input but with unset callbacks
+				// Clone the input: sibling subtemplates run in parallel and
+				// write their extracts into it.
 				subCtx := scan.NewScanContext(ctx.Context(), ctx.Input.Clone())
 
-				stepErr := e.runWorkflowStep(template, subCtx, results, swg, pending, release)
+				// The child keeps its extracts in its cloned input, as above.
+				stepErr := e.runWorkflowStep(subtemplate, subCtx, results, swg, release, nil)
 				if stepErr != nil {
-					gologger.Warning().Msgf(workflowStepExecutionError, template.Template, stepErr)
+					gologger.Warning().Msgf(workflowStepExecutionError, subtemplate.Template, stepErr)
 				}
-			}(subtemplate)
+			})
 		}
 	}
 	return mainErr
 }
 
 func (e *Engine) syncWorkflowInputToTemplateCtx(executer *workflows.ProtocolExecuterPair, input *contextargs.Context) {
-	if executer == nil || executer.Options == nil || input == nil || !input.HasArgs() {
-		return
-	}
-
-	workflowValues := input.GetAll()
-	if len(workflowValues) == 0 {
-		return
-	}
-
-	executer.Options.GetTemplateCtx(input.MetaInput).Merge(workflowValues)
-}
-
-// setWorkflowExtracts propagates the extracts of a workflow step to the step
-// input so the subtemplates started by that step resolve them the same way
-// whether the step matched through an operator or through a workflow matcher:
-//
-//   - key: [item] => key: item
-//   - key: [item_0, ..., item_n] => key0: item_0, ..., keyn: item_n, and the
-//     original name keeps the full slice for further indexing.
-//
-// Extracts without values are skipped: a scalar cannot be rendered from them
-// and there is nothing to index.
-func setWorkflowExtracts(input *contextargs.Context, extracts map[string][]string) {
-	if input == nil {
-		return
-	}
-	for k, v := range extracts {
-		switch len(v) {
-		case 0:
-			continue
-		case 1:
-			input.Set(k, v[0])
-		default:
-			for vIdx, vVal := range v {
-				input.Set(fmt.Sprintf("%s%d", k, vIdx), vVal)
-			}
-			input.Set(k, v)
-		}
-	}
-}
-
+	if executer == nil || executer.Options == nil || input == ni
 ```
 
 ### Core Architecture Module: `pkg/core/workpool.go`
@@ -1861,6 +1855,7 @@ package core
 import (
 	"context"
 	"fmt"
+	"sync"
 
 	"github.com/projectdiscovery/gologger"
 	"github.com/projectdiscovery/nuclei/v3/pkg/templates/types"
@@ -1875,7 +1870,12 @@ import (
 type WorkPool struct {
 	Headless *syncutil.AdaptiveWaitGroup
 	Default  *syncutil.AdaptiveWaitGroup
+
+	// mu guards both the desired config and ownership of the resize. A
+	// dispatcher that finds a resize running only publishes its config.
+	mu       sync.Mutex
 	config   WorkPoolConfig
+	resizing bool
 }
 
 // WorkPoolConfig is the configuration for work pool
@@ -1921,16 +1921,27 @@ func (w *WorkPool) Wait() {
 	w.Headless.Wait()
 }
 
-// InputPool returns a work pool for an input type
-func (w *WorkPool) InputPool(templateType types.ProtocolType) *syncutil.AdaptiveWaitGroup {
-	var count int
+// InputConcurrency is the input concurrency a template type runs with, at least
+// one, as the pool newPool builds for it is. A caller that already holds a slot
+// of this pool reads the size this way: refreshing the pool there would make a
+// shrinking resize wait for the slot the caller holds, and the scan would stop
+// until its context was cancelled.
+func (w *WorkPool) InputConcurrency(templateType types.ProtocolType) int {
+	w.mu.Lock()
+	count := w.config.InputConcurrency
 	if templateType == types.HeadlessProtocol {
 		count = w.config.HeadlessInputConcurrency
-	} else {
-		count = w.config.InputConcurrency
 	}
+	w.mu.Unlock()
 
-	return newPool(count)
+	return max(count, 1)
+}
+
+// InputPool returns a work pool for an input type
+func (w *WorkPool) InputPool(templateType types.ProtocolType) *syncutil.AdaptiveWaitGroup {
+	// newPool applies the same floor InputConcurrency does, so the size is the
+	// one the pool was built with.
+	return newPool(w.InputConcurrency(templateType))
 }
 
 func (w *WorkPool) RefreshWithConfig(config WorkPoolConfig) {
@@ -1938,25 +1949,44 @@ func (w *WorkPool) RefreshWithConfig(config WorkPoolConfig) {
 }
 
 func (w *WorkPool) RefreshWithConfigContext(ctx context.Context, config WorkPoolConfig) {
-	if w.config.TypeConcurrency != config.TypeConcurrency {
-		w.config.TypeConcurrency = config.TypeConcurrency
-	}
-	if w.config.HeadlessTypeConcurrency != config.HeadlessTypeConcurrency {
-		w.config.HeadlessTypeConcurrency = config.HeadlessTypeConcurrency
-	}
-	if w.config.InputConcurrency != config.InputConcurrency {
-		w.config.InputConcurrency = config.InputConcurrency
-	}
-	if w.config.HeadlessInputConcurrency != config.HeadlessInputConcurrency {
-		w.config.HeadlessInputConcurrency = config.HeadlessInputConcurrency
-	}
+	w.mu.Lock()
+	w.config = config
+	w.mu.Unlock()
+
 	w.Refresh(ctx)
 }
 
 func (w *WorkPool) Refresh(ctx context.Context) {
+	w.mu.Lock()
+	if w.resizing {
+		w.mu.Unlock()
+		return
+	}
+	w.resizing = true
+
+	for {
+		config := w.config
+		w.mu.Unlock()
+		w.resize(ctx, config)
+		cancelled := ctx.Err() != nil
+		w.mu.Lock()
+
+		// Decide whether to stop and release resize ownership under the
+		// same lock. A newer dispatcher can either hand its configuration
+		// to this owner or take ownership itself, but not fall in between.
+		if cancelled || w.config == config {
+			w.resizing = false
+			w.mu.Unlock()
+			return
+		}
+	}
+}
+
+// resize sets both pools to the sizes in config.
+func (w *WorkPool) resize(ctx context.Context, config WorkPoolConfig) {
 	// newPool sized the pools to at least 1, so compare against the same bound.
-	typeConcurrency := max(w.config.TypeConcurrency, 1)
-	headlessTypeConcurrency := max(w.config.HeadlessTypeConcurrency, 1)
+	typeConcurrency := max(config.TypeConcurrency, 1)
+	headlessTypeConcurrency := max(config.HeadlessTypeConcurrency, 1)
 
 	if w.Default.Size != typeConcurrency {
 		err := w.Default.Resize(ctx, typeConcurrency)
@@ -1999,387 +2029,783 @@ func (w *WorkPool) Refresh(ctx context.Context) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `464f8b02` (2026-12-24)
-**Commit Message**: record detected versions in -auto-tech (#8984)
+### Incident Patch 1: `afb4414d` (2026-12-26)
+**Commit Message**: fix(markdown): keep the content of code blocks as it is (#9135)
 
-* record versions the tech templates detect in -auto-tech
-
-* accept the version extractor names tech templates use
-
-* read the version of outdated plugins and resolve version conflicts once
-
----------
-
-Signed-off-by: Dwi Siswanto <[REDACTED_EMAIL]>
-Co-authored-by: Dwi Siswanto <[REDACTED_EMAIL]>
-
-**File**: `internal/runner/auto_tech.go` (modified, +121/-16)
+**File**: `pkg/reporting/exporters/markdown/util/markdown_formatter.go` (modified, +50/-13)
 ```diff
-@@ -65,21 +65,24 @@ func (r *Runner) executeWithDetectedTech(executorOpts *protocols.ExecutorOptions
- 	// below. Take that digest before BindTech narrows the profiles so the saved
- 	// positions still match the list the resumed scan iterates.
- 	r.savedInputsDigest()
--	var bound int
-+	var bound, versioned int
- 	var bindErr error
- 	r.inputProvider.Iterate(func(input *contextargs.MetaInput) bool {
--		tech := detected.of(input)
-+		tech, versions := detected.of(input)
- 		if len(tech) == 0 {
- 			return true
- 		}
- 		bound++
--		bindErr = profiles.BindTech(input, tech)
-+		if len(versions) > 0 {
-+			versioned++
-+		}
-+		bindErr = profiles.BindTech(input, tech, versions)
- 		return bindErr == nil
- 	})
- 	if bindErr != nil {
- 		return nil, bindErr
- 	}
--	r.Logger.Info().Msgf("Detected tech on %d targets, skipping templates bound to other products there", bound)
-+	r.Logger.Info().Msgf("Detected tech on %d targets (a version on %d), skipping templates bound to other products there", bound, versioned)
- 	if len(rest) == 0 {
- 		return results, nil
- 	}
-@@ -93,32 +96,58 @@ func (r *Runner) executeWithDetectedTech(executorOpts *protocols.ExecutorOptions
- // detectedTech collects, per target, the names the tech templates matched:
- // matcher names (tech-detect reports products that way), declared products,
- // and template ids without -detect. Extra names only select more templates.
-+// A result of a version extractor (see detectedVersion) also records that
-+// version for its names.
+@@ -12,8 +12,8 @@ func (markdownFormatter MarkdownFormatter) MakeBold(text string) string {
+ }
+ 
+ func (markdownFormatter MarkdownFormatter) CreateCodeBlock(title string, content string, language string) string {
+-	escapedContent := escapeCodeBlockMarkdown(content)
+-	return fmt.Sprintf("\n%s\n```%s\n%s\n```\n", markdownFormatter.MakeBold(title), language, escapedContent)
++	content, fence := fenceContent(content)
++	return fmt.Sprintf("\n%s\n%s%s\n%s\n%s\n", markdownFormatter.MakeBold(title), fence, language, content, fence)
+ }
+ 
+ func (markdownFormatter MarkdownFormatter) CreateTable(headers []string, rows [][]string) (string, error) {
+@@ -28,19 +28,56 @@ func (markdownFormatter MarkdownFormatter) CreateHorizontalLine() string {
+ 	return CreateHorizontalLine()
+ }
+ 
+-// escapeCodeBlockMarkdown only escapes the bare minimum characters needed
+-// for code blocks and other sections where readability is important
++// maxBacktickRun is the longest run of backticks that a code block keeps.
++// cmark-gfm stores the length of a fence in one byte, so a fence of more than
++// 255 backticks is closed by a line of 255.
++const maxBacktickRun = 254
++
++// fenceContent returns the content of a code block and a fence that the content
++// cannot close: one backtick longer than the longest run of backticks in it, and
++// at least three.
  //
- // An origin-scoped template runs once per origin, so what it detects is kept
- // for the origin and applies to every target there.
- type detectedTech struct {
- 	originScoped map[string]struct{}
-+	versionOnly  map[string]struct{}
- 	mu           sync.Mutex
--	byTarget     map[detectedKey][]string
--	byOrigin     map[detectedKey][]string
-+	byTarget     map[detectedKey]*techFacts
-+	byOrigin     map[detectedKey]*techFacts
- }
- 
- type detectedKey struct {
- 	input string
- 	ip    string
- }
- 
-+// techFacts are the names and versions detected on one target or origin. A
-+// name keeps every version detected for it; the target profile drops the
-+// ones that disagree once names are normalized, as "Tomcat" and "tomcat" are
-+// the same product.
-+type techFacts struct {
-+	names    []string
-+	versions map[string][]string
+-// For content inside code blocks, we only need to escape backticks
+-// and backslashes to prevent breaking out
+-func escapeCodeBlockMarkdown(text string) string {
+-	minimalChars := []string{
+-		"\\", "`",
++// Backslash escapes do not work inside a code block, they would be shown as part
++// of the content, so the content is kept as it is. Only a run of backticks that
++// is too long for any fence is split with spaces.
++func fenceContent(content string) (string, string) {
++	longest := longestBacktickRun(content)
++	if longest > maxBacktickRun {
++		content = splitBacktickRuns(content)
++		longest = maxBacktickRun
+ 	}
++	return content, strings.Repeat("`", max(3, longest+1))
 +}
 +
-+func (f *techFacts) addVersion(name, version string) {
-+	if f.versions == nil {
-+		f.versions = make(map[string][]string)
-+	}
-+	if !slices.Contains(f.versions[name], version) {
-+		f.versions[name] = append(f.versions[name], version)
-+	}
-+}
-+
- func newDetectedTech(fingerprints []*templates.Template) *detectedTech {
- 	originScoped := make(map[string]struct{})
-+	versionOnly := make(map[string]struct{})
- 	for _, template := range fingerprints {
- 		if template.IsOriginScoped() {
- 			originScoped[template.ID] = struct{}{}
- 		}
-+		if extractsOnlyVersion(template) {
-+			versionOnly[template.ID] = struct{}{}
++// splitBacktickRuns puts a space after every maxBacktickRun backticks of a run
++// that goes on. Shorter runs and the rest of the text stay as they are.
++func splitBacktickRuns(text string) string {
++	var builder strings.Builder
++	run := 0
++	for i := 0; i < len(text); i++ {
++		switch {
++		case text[i] != '`':
++			run = 0
++		case run == maxBacktickRun:
++			builder.WriteByte(' ')
++			run = 1
++		default:
++			run++
 +		}
- 	}
- 	return &detectedTech{
- 		originScoped: originScoped,
--		byTarget:     make(map[detectedKey][]string),
--		byOrigin:     make(map[detectedKey][]string),
-+		versionOnly:  versionOnly,
-+		byTarget:     make(map[detectedKey]*techFacts),
-+		byOrigin:     make(map[detectedKey]*techFacts),
- 	}
- }
- 
-@@ -144,21 +173,97 @@ func (d *detectedTech) add(input *contextargs.MetaInput, results []*output.Resul
- 		if product, ok := result.Info.Metadata["product"].(string); ok && product != "" {
- 			tech = append(tech, product)
- 		}
-+		byKey, key := d.byTarget, targetKey(input)
- 		if _, ok := d.originScoped[result.TemplateID]; ok {
--			d.byOrigin[originKey(input)] = append(d.byOrigin[originKey(input)], tech...)
--		} else {
--			d.byTarget[targetKey(input)] = append(d.byTarget[targetKey(input)], tech...)
-+			byKey, key = d.byOrigin, originKey(input)
-+		}
-+		facts := byKey[key]
-+		if facts == nil {
-+			facts = &techFacts{}
-+			byKey[key] = facts
-+		}
-+		facts.names = append(facts.names, tech...)
-+		if version := d.detectedVersion(result); version != "" {
-+			for _, name := range tech {
-+				facts.addVersion(name, version)
-+			}
- 		}
- 	}
- }
- 
--// of returns what was detected on input and on its origin.
--func (d *detectedTech) of(input *contextargs.MetaInput) []string {
-+// detectedVersion is the version a result reports, or "" when it reports
-+// none or several. Only a version extractor counts, named as the tech
-+// templates name them: version, detected_version, or version_ and a suffix
-+// (version_by_generator). A result of a named matcher carries no extractor
-+// name and every extractor's values mixed, so it counts only when the
-+// template's one visible extractor is a version extractor, as in the
-+// WordPress plugin templates, whose outdated_version matcher fires exactly
-+// on the targets a version matters for.
-+func (d *detectedTech) detectedVersion(result *output.ResultEvent) string {
-+	_, versionOnly := d.versionOnly[result.TemplateID]
-+	if !isVersionExtractor(result.ExtractorName) && (result.ExtractorName != "" || !versionOnly) {
-+		return ""
++		builder.WriteByte(text[i])
 +	}
-```
-
-**File**: `internal/runner/auto_tech_test.go` (modified, +62/-3)
-```diff
-@@ -13,6 +13,8 @@ import (
- 	"github.com/projectdiscovery/nuclei/v3/pkg/core"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/input/targetprofile"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/model"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/operators"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/operators/extractors"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/output"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/progress"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols"
-@@ -36,9 +38,66 @@ func TestDetectedTechCollectsNamesPerTarget(t *testing.T) {
- 	// run once for the origin, on whichever target claimed it
- 	detected.add(metaInput("https://a.example/app"), []*output.ResultEvent{{TemplateID: "root-detect", MatcherName: "jetty", MatcherStatus: true}})
- 
--	require.Equal(t, []string{"jetty", "nginx", "root", "tech", "tomcat"}, detected.of(metaInput("https://a.example/app")))
--	require.Equal(t, []string{"jetty", "root"}, detected.of(metaInput("https://a.example/other")), "a sibling gets what its origin showed")
--	require.Empty(t, detected.of(metaInput("https://b.example")))
-+	require.Equal(t, []string{"jetty", "nginx", "root", "tech", "tomcat"}, names(detected.of(metaInput("https://a.example/app"))))
-+	require.Equal(t, []string{"jetty", "root"}, names(detected.of(metaInput("https://a.example/other"))), "a sibling gets what its origin showed")
-+	require.Empty(t, names(detected.of(metaInput("https://b.example"))))
++	return builder.String()
 +}
-+
-+func TestDetectedTechRecordsVersions(t *testing.T) {
-+	rootDetect := &templates.Template{ID: "root-detect", RequestsHTTP: []*httpprotocol.Request{{Path: []string{"{{RootURL}}/"}}}}
-+	detected := newDetectedTech([]*templates.Template{rootDetect})
-+	jenkins := model.Info{Metadata: map[string]any{"product": "jenkins"}}
-+	detected.add(metaInput("https://a.example/app"), []*output.ResultEvent{
-+		{TemplateID: "jenkins-detect", MatcherStatus: true, Info: jenkins, ExtractorName: "version", ExtractedResults: []string{" 2.150.1 ", "2.150.1"}},
-+		{TemplateID: "tomcat-detect", MatcherStatus: true, ExtractorName: "build", ExtractedResults: []string{"9.0.1"}},
-+		{TemplateID: "wordpress-detect", MatcherStatus: true, ExtractorName: "version_by_generator", ExtractedResults: []string{"6.4.2"}},
-+		{TemplateID: "wordpress-detect", MatcherStatus: true, ExtractorName: "version_by_js", ExtractedResults: []string{"6.4.2"}},
-+		{TemplateID: "akismet-detect", MatcherStatus: true, ExtractorName: "detected_version", ExtractedResults: []string{"5.3"}},
-+		{TemplateID: "grafana-detect", MatcherStatus: true, ExtractorName: "versionless", ExtractedResults: []string{"10.0.0"}},
-+		{TemplateID: "tech-detect", MatcherName: "nginx", MatcherStatus: true, ExtractedResults: []string{"1.25.3"}},
-+		{TemplateID: "php-detect", MatcherStatus: true, ExtractorName: "version", ExtractedResults: []string{"8.1.0", "8.2.0"}},
-+		{TemplateID: "gitlab-detect", MatcherStatus: false, ExtractorName: "version", ExtractedResults: []string{"16.0.0"}},
-+	})
-+	// the origin shows another jetty version than the target; both are kept
-+	// for the target profile to drop
-+	detected.add(metaInput("https://a.example/app"), []*output.ResultEvent{{TemplateID: "jetty-detect", MatcherStatus: true, ExtractorName: "version", ExtractedResults: []string{"9.4.0"}}})
-+	detected.add(metaInput("https://a.example/app"), []*output.ResultEvent{{TemplateID: "root-detect", MatcherName: "jetty", MatcherStatus: true, ExtractorName: "version", ExtractedResults: []string{"10.0.0"}}})
-+
-+	_, versions := detected.of(metaInput("https://a.example/app"))
-+	require.Equal(t, map[string][]string{"jenkins": {"2.150.1"}, "wordpress": {"6.4.2"}, "akismet": {"5.3"}, "root": {"10.0.0"}, "jetty": {"9.4.0", "10.0.0"}}, versions)
-+	_, versions = detected.of(metaInput("https://a.example/other"))
-+	require.Equal(t, map[string][]string{"root": {"10.0.0"}, "jetty": {"10.0.0"}}, versions, "a sibling gets what its origin showed")
-+}
-+
-+func TestDetectedTechReadsVersionOfVersionOnlyTemplates(t *testing.T) {
-+	akismet := versionTemplate("akismet-detect", &extractors.Extractor{Name: "internal_detected_version", Internal: true}, &extractors.Extractor{Name: "detected_version"})
-+	mixed := versionTemplate("mixed-detect", &extractors.Extractor{Name: "detected_version"}, &extractors.Extractor{Name: "build"})
-+	detected := newDetectedTech([]*templates.Template{akismet, mixed})
-+	// an outdated plugin fires the named outdated_version matcher, so the
-+	// result has a matcher name and no extractor name
-+	detected.add(metaInput("https://a.example"), []*output.ResultEvent{
-+		{TemplateID: "akismet-detect", MatcherName: "outdated_version", MatcherStatus: true, ExtractedResults: []string{"4.0"}},
-+		{TemplateID: "mixed-detect", MatcherName: "outdated_version", MatcherStatus: true, ExtractedResults: []string{"1.0", "r42"}},
-+		{TemplateID: "plain-detect", MatcherName: "outdated_version", MatcherStatus: true, ExtractedResults: []string{"2.0"}},
-+	})
-+	_, versions := detected.of(metaInput("https://a.example")
-```
-
-**File**: `pkg/input/targetprofile/registry.go` (modified, +12/-5)
-```diff
-@@ -136,18 +136,25 @@ func (r *Registry) Merge(input *contextargs.MetaInput, selection *Selection) {
- }
  
- // BindTech narrows input to the templates tech selects, as a `tech` target
--// line would. An input bound by a target line keeps its selection, also when a
--// plain duplicate widened it to every template: a union with tech would widen
--// a selection, replacing it would drop what the line asked for.
--func (r *Registry) BindTech(input *contextargs.MetaInput, tech []string) error {
-+// line would, and records the versions detected for some of that tech. An
-+// input bound by a target line keeps its selection, also when a plain
-+// duplicate widened it to every template: a union with tech would widen a
-+// selection, replacing it would drop what the line asked for.
-+func (r *Registry) BindTech(input *contextargs.MetaInput, tech []string, versions map[string][]string) error {
- 	r.mu.Lock()
- 	defer r.mu.Unlock()
- 
- 	key := keyOf(input)
- 	if _, bound := r.targets[key]; bound {
- 		return nil
- 	}
--	compiled, err := r.internRule(selector{keyTech: tech})
-+	sel := selector{keyTech: tech}
-+	for name, detected := range versions {
-+		for _, version := range detected {
-+			sel[keyTechVersion] = append(sel[keyTechVersion], name+techVersionSeparator+version)
-+		}
-+	}
-+	compiled, err := r.internRule(sel)
- 	if err != nil {
- 		return err
- 	}
-```
-
-**File**: `pkg/input/targetprofile/registry_test.go` (modified, +32/-3)
-```diff
-@@ -265,8 +265,8 @@ func TestTechTokens(t *testing.T) {
- func TestBindTechNarrowsOnlyTargetsWithoutASelection(t *testing.T) {
- 	r := NewRegistry(templatesDir)
- 	profiled := bindLine(t, r, `{"target": "https://a.example", "tags": ["thinkphp"]}`)
--	require.NoError(t, r.BindTech(input(profiled), []string{"tomcat"}))
--	require.NoError(t, r.BindTech(input("https://b.example"), []string{"tomcat-detect", "Apache Tomcat"}))
-+	require.NoError(t, r.BindTech(input(profiled), []string{"tomcat"}, nil))
-+	require.NoError(t, r.BindTech(input("https://b.example"), []string{"tomcat-detect", "Apache Tomcat"}, nil))
- 	r.Prepare(allTemplates)
- 
- 	require.Equal(t, []string{"thinkphp-rce"}, selected(t, r, profiled), "its own selection is kept")
-@@ -278,8 +278,37 @@ func TestBindTechKeepsALineWidenedByAPlainDuplicate(t *testing.T) {
- 	r := NewRegistry(templatesDir)
- 	target := bindLine(t, r, `{"target": "https://a.example", "tags": ["thinkphp"]}`)
- 	r.Merge(input(target), nil)
--	require.NoError(t, r.BindTech(input(target), []string{"tomcat"}))
-+	require.NoError(t, r.BindTech(input(target), []string{"tomcat"}, nil))
- 	r.Prepare(allTemplates)
- 
- 	require.Len(t, selected(t, r, target), len(allTemplates), "the union runs everything, thinkphp-rce included")
- }
-+
-+func TestTechVersionsKeepWholeNames(t *testing.T) {
-+	require.Equal(t, map[string]string{"apache-tomcat": "9.0.1", "apache": "2.4.1", "jenkins": "2.150.1"},
-+		techVersions([]string{"Apache Tomcat=9.0.1", "jenkins=2.150.1", "apache=2.4.1", "broken", "empty="}),
-+		"a version belongs to the whole name, not its words")
-+	require.Equal(t, map[string]string{"jenkins": "2.150.1"}, techVersions([]string{"jenkins=2.150.1", "tomcat=9.0.1", "Tomcat=10.1.0"}), "a name two pairs disagree on is dropped")
-+}
-+
-+func TestBindTechKeepsVersionsPerTarget(t *testing.T) {
-+	r := NewRegistry(templatesDir)
-+	require.NoError(t, r.BindTech(input("https://a.example"), []string{"tomcat"}, map[string][]string{"tomcat": {"9.0.1"}}))
-+	require.NoError(t, r.BindTech(input("https://b.example"), []string{"tomcat"}, map[string][]string{"tomcat": {"10.1.0"}}))
-+	require.NoError(t, r.BindTech(input("https://c.example"), []string{"tomcat"}, nil))
-+	require.NoError(t, r.BindTech(input("https://d.example"), []string{"tomcat"}, map[string][]string{"tomcat": {"9.0.1"}, "Tomcat": {"10.1.0"}, "jenkins": {"2.150.1"}}))
-+
-+	versionOf := func(target string) map[string]string {
-+		return r.For(input(target)).(*Selection).rules[0].versions
-+	}
-+	require.Equal(t, map[string]string{"tomcat": "9.0.1"}, versionOf("https://a.example"))
-+	require.Equal(t, map[string]string{"tomcat": "10.1.0"}, versionOf("https://b.example"))
-+	require.Nil(t, versionOf("https://c.example"))
-+	require.Equal(t, map[string]string{"jenkins": "2.150.1"}, versionOf("https://d.example"), "spellings of one product that disagree leave its version unknown")
-+}
-+
-+func TestTargetLineCannotSetTechVersion(t *testing.T) {
-+	r := NewRegistry(templatesDir)
-+	_, err := r.ParseLine(`{"target": "https://a.example", "tech": ["tomcat"], "tech-version": ["tomcat=1.0"]}`)
-+	require.ErrorContains(t, err, "unknown keys tech-version")
-+}
-```
-
-**File**: `pkg/input/targetprofile/rule.go` (modified, +31/-0)
-```diff
-@@ -19,6 +19,8 @@ type rule struct {
- 	filter *index.Filter
- 	paths  []string
- 	tech   map[string]struct{}
-+	// versions maps a tech token to the version detected for it.
-+	versions map[string]string
- }
- 
- func compileRule(sel selector, templatesDir string) (*rule, error) {
-@@ -66,6 +68,8 @@ func compileRule(sel selector, templatesDir string) (*rule, error) {
- 		}
- 	}
- 
-+	r.versions = techVersions(sel[keyTechVersion])
-+
- 	key, err := canonicalKey(sel)
- 	if err != nil {
- 		return nil, err
-@@ -128,6 +132,33 @@ func techTokens(tech string) []string {
- 	return tokens
- }
- 
-+// techVersions maps the normalized name of each name=version pair to its
-+// version. Unlike techTokens it skips the single words of a name: a version
-+// narrows the selection, and Apache Tomcat's version is not Apache's. A name
-+// two pairs give different versions is dropped, as its version is unknown.
-+func techVersions(pairs []string) map[string]string {
-+	if len(pairs) == 0 {
-+		return nil
-+	}
-+	versions := make(map[string]string)
-+	conflicting := make(map[string]struct{})
-+	for _, pair := range pairs {
-+		name, version, ok := strings.Cut(pair, techVersionSeparator)
-+		token := normalizeTech(strings.ReplaceAll(name, ":", " "))
-+		if !ok || version == "" || token == "" {
+-	result := text
+-	for _, char := range minimalChars {
+-		result = strings.ReplaceAll(result, char, "\\"+char)
++func longestBacktickRun(text string) int {
++	longest, run := 0, 0
++	for i := 0; i < len(text); i++ {
++		if text[i] != '`' {
++			run = 0
 +			continue
 +		}
-+		if known, seen := versions[token]; seen && known != version {
-+			conflicting[token] = struct{}{}
-+		}
-+		versions[token] = version
-+	}
-+	for token := range conflicting {
-+		delete(versions, token)
-+	}
-+	return versions
-+}
-+
- // normalizeTech maps a product or tag to its token form ("Apache_Tomcat" and
- // "apache tomcat" both become apache-tomcat).
- func normalizeTech(tech string) string {
++		run++
++		longest = max(longest, run)
+ 	}
+-	return result
++	return longest
+ }
 ```
 
-**File**: `pkg/input/targetprofile/selector.go` (modified, +5/-0)
+**File**: `pkg/reporting/exporters/markdown/util/markdown_utils_test.go` (modified, +37/-37)
 ```diff
-@@ -43,6 +43,11 @@ const (
- 	keyType            = "type"
- 	keyExcludeType     = "exclude-type"
- 	keyTech            = "tech"
+@@ -90,53 +90,53 @@ func TestCreateTemplateInfoTable3Columns(t *testing.T) {
+ 	require.Equal(t, expected, table)
+ }
+ 
+-func TestEscapeCodeBlockMarkdown(t *testing.T) {
++func TestCreateCodeBlockKeepsContent(t *testing.T) {
++	testCases := []struct {
++		name    string
++		content string
++		fence   string
++	}{
++		{"plain text", "GET / HTTP/1.1", "```"},
++		{"empty", "", "```"},
++		{"backslashes", `curl -d '{"a":"line\nnext"}' 'C:\dir'`, "```"},
++		{"backticks", "echo `id`", "```"},
++		{"code block", "before\n```\n# heading\n```\nafter", "````"},
++		{"longer run", "```\n`````\n````", "``````"},
++		{"run at the end", "text ```", "````"},
++		{"longest run that is kept", strings.Repeat("`", 254) + "\n# heading", strings.Repeat("`", 255)},
++	}
 +
-+	// keyTechVersion holds name=version pairs -auto-tech detected. It is not a
-+	// selector key, so a target line cannot set it.
-+	keyTechVersion       = "tech-version"
-+	techVersionSeparator = "="
++	for _, tc := range testCases {
++		t.Run(tc.name, func(t *testing.T) {
++			block := MarkdownFormatter{}.CreateCodeBlock("Response", tc.content, "http")
++			require.Equal(t, "\n**Response**\n"+tc.fence+"http\n"+tc.content+"\n"+tc.fence+"\n", block)
++		})
++	}
++}
++
++// A fence of more than 255 backticks is closed by a line of 255 in cmark-gfm, so
++// no run in the content may be that long.
++func TestCreateCodeBlockSplitsLongBacktickRuns(t *testing.T) {
++	run := func(length int) string { return strings.Repeat("`", length) }
+ 	testCases := []struct {
+ 		name     string
+-		input    string
++		content  string
+ 		expected string
+ 	}{
++		{"one too many", run(255) + "\n# heading", run(254) + " `\n# heading"},
++		{"two full runs", run(508) + "\n# heading", run(254) + " " + run(254) + "\n# heading"},
++		{"three runs", run(509), run(254) + " " + run(254) + " `"},
+ 		{
+-			name:     "no special characters",
+-			input:    "normal text without special chars",
+-			expected: "normal text without special chars",
+-		},
+-		{
+-			name:     "with backticks",
+-			input:    "text with `backticks` inside",
+-			expected: "text with \\`backticks\\` inside",
+-		},
+-		{
+-			name:     "with backslashes",
+-			input:    "text with \\ backslash",
+-			expected: "text with \\\\ backslash",
+-		},
+-		{
+-			name:     "with both backticks and backslashes",
+-			input:    "text with `backticks` and \\ backslash",
+-			expected: "text with \\`backticks\\` and \\\\ backslash",
+-		},
+-		{
+-			name:     "with code block",
+-			input:    "```code block```",
+-			expected: "\\`\\`\\`code block\\`\\`\\`",
+-		},
+-		{
+-			name:     "with escaped backtick",
+-			input:    "escaped \\` backtick",
+-			expected: "escaped \\\\\\` backtick",
+-		},
+-		{
+-			name:     "with multiple consecutive backticks",
+-			input:    "``double backticks``",
+-			expected: "\\`\\`double backticks\\`\\`",
++			"only the run that is too long",
++			"a  b\n" + run(254) + "\n" + run(255) + "\n" + run(3) + " c",
++			"a  b\n" + run(254) + "\n" + run(254) + " `\n" + run(3) + " c",
+ 		},
+ 	}
+ 
+ 	for _, tc := range testCases {
+ 		t.Run(tc.name, func(t *testing.T) {
+-			result := escapeCodeBlockMarkdown(tc.input)
+-			require.Equal(t, tc.expected, result, "Failed to properly escape markdown for code blocks")
++			block := MarkdownFormatter{}.CreateCodeBlock("Response", tc.content, "http")
++			require.Equal(t, "\n**Response**\n"+run(255)+"http\n"+tc.expected+"\n"+run(255)+"\n", block)
+ 		})
+ 	}
+ }
+```
+
+**File**: `pkg/reporting/format/format_utils_test.go` (modified, +5/-2)
+```diff
+@@ -70,6 +70,9 @@ func TestCreateReportDescription_MarkdownInjection(t *testing.T) {
+ 	result := CreateReportDescription(event, &util.MarkdownFormatter{}, false)
+ 	fmt.Println(result)
+ 
+-	require.NotContains(t, result, "```\r\n\r\nReferences:\r\n- https://rce.ee/pwned")
+-	require.NotContains(t, result, "```sh\r\nbash -i >& /dev/tcp")
++	// The response is kept as it is, in a block that the backticks in it cannot
++	// close: only a line of at least as many backticks as the fence would.
++	const fence = "````"
++	require.Contains(t, result, "**Response**\n"+fence+"http\n"+event.Response+"\n"+fence+"\n")
++	require.NotContains(t, event.Response, fence)
+ }
+```
+
+---
+
+### Incident Patch 2: `e14e6e2a` (2026-12-27)
+**Commit Message**: fix(http): keep a User-Agent the template sets out of the shared-response key (#8911)
+
+**File**: `pkg/protocols/http/build_request.go` (modified, +9/-2)
+```diff
+@@ -19,6 +19,7 @@ import (
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/protocolstate"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/render"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/utils/vardump"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/http/httpclientpool"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/http/race"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/http/raw"
+ 	protocolutils "github.com/projectdiscovery/nuclei/v3/pkg/protocols/utils"
+@@ -827,8 +828,14 @@ func (r *requestGenerator) fillRequest(req *retryablehttp.Request, values map[st
+ 	}
+ 
+ 	if !r.request.Unsafe {
+-		userAgent := useragent.PickRandom()
+-		httputil.SetHeader(req, "User-Agent", userAgent.Raw)
++		if _, set := req.Header["User-Agent"]; !set {
++			userAgent := useragent.PickRandom()
++			httputil.SetHeader(req, "User-Agent", userAgent.Raw)
++			// nuclei picked this one, so it is not part of what the template
++			// asks for: another template sending the same request with a
++			// different pick is the same request on the wire.
++			req.WithContext(httpclientpool.WithPickedUserAgent(req.Context(), userAgent.Raw))
++		}
+ 	}
+ 
+ 	// Only set these headers on non-raw requests
+```
+
+**File**: `pkg/protocols/http/build_request_test.go` (modified, +46/-0)
+```diff
+@@ -9,6 +9,7 @@ import (
+ 	"testing"
+ 	"time"
+ 
++	"github.com/projectdiscovery/retryablehttp-go"
+ 	"github.com/stretchr/testify/require"
+ 
+ 	"github.com/projectdiscovery/nuclei/v3/internal/tests/testutils"
+@@ -21,6 +22,7 @@ import (
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/generators"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/interactsh"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/variables"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/http/httpclientpool"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/utils"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/utils/httpbody"
+ 	yaml "github.com/projectdiscovery/nuclei/v3/pkg/utils/yaml"
+@@ -850,3 +852,47 @@ func TestMakeRequestHostHeaderCaseVariantsAreDeterministic(t *testing.T) {
+ 		}), "a single case variant is used as-is")
+ 	}
+ }
++
++// fillRequest picks a User-Agent for a template that sets none, and marks the
++// request with the value it picked, which is what keeps the pick out of the
++// shared request key. A template that sets its own keeps it, and no pick is
++// marked.
++func TestFillRequestMarksTheUserAgentItPicked(t *testing.T) {
++	options := testutils.DefaultOptions
++	testutils.Init(options)
++
++	makeRequest := func(t *testing.T, templateID string, headers map[string]string) *retryablehttp.Request {
++		t.Helper()
++		request := &Request{
++			ID:      templateID,
++			Name:    templateID,
++			Path:    []string{"{{BaseURL}}/"},
++			Method:  HTTPMethodTypeHolder{MethodType: HTTPGet},
++			Headers: headers,
++		}
++		executerOpts := testutils.NewMockExecuterOptions(options, &testutils.TemplateInfo{
++			ID:   templateID,
++			Info: model.Info{SeverityHolder: severity.Holder{Severity: severity.Low}, Name: templateID},
++		})
++		require.NoError(t, request.Compile(executerOpts))
++
++		generator := request.newGenerator(false)
++		inputData, payloads, _ := generator.nextValue()
++		generated, err := generator.Make(context.Background(), contextargs.NewWithInput(context.Background(), "https://example.com"), inputData, payloads, map[string]interface{}{})
++		require.NoError(t, err)
++		return generated.request
++	}
++
++	t.Run("picked", func(t *testing.T) {
++		req := makeRequest(t, "testing-http-picked-user-agent", nil)
++		sent := req.Header.Get("User-Agent")
++		require.NotEmpty(t, sent, "a template that sets no User-Agent gets one from nuclei")
++		require.Equal(t, sent, httpclientpool.PickedUserAgent(req.Context()), "the pick is marked on the request")
++	})
++
++	t.Run("set by the template", func(t *testing.T) {
++		req := makeRequest(t, "testing-http-own-user-agent", map[string]string{"User-Agent": "myprop/1.0"})
++		require.Equal(t, "myprop/1.0", req.Header.Get("User-Agent"))
++		require.Empty(t, httpclientpool.PickedUserAgent(req.Context()), "a User-Agent the template set is not a pick")
++	})
++}
+```
+
+**File**: `pkg/protocols/http/httpclientpool/shared_responses.go` (modified, +22/-13)
+```diff
+@@ -18,7 +18,6 @@ import (
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/protocolstate"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/types"
+-	"github.com/projectdiscovery/useragent"
  )
  
- // selectorKeys are the template selection keys a target line or profile may set.
+ // Templates send many requests another template already sent to the same
+@@ -262,17 +261,26 @@ func (s *storedResponse) copyFor(req *http.Request) *http.Response {
+ 	return &resp
+ }
+ 
+-// randomUserAgents are the values nuclei picks a User-Agent from for every
+-// request a template does not set one for. Two templates sending the same
+-// request almost never pick the same one, and either could have picked the
+-// other's, so a picked User-Agent is left out of the key.
+-var randomUserAgents = sync.OnceValue(func() map[string]struct{} {
+-	values := make(map[string]struct{}, len(useragent.UserAgents))
+-	for _, userAgent := range useragent.UserAgents {
+-		values[userAgent.Raw] = struct{}{}
+-	}
+-	return values
+-})
++// pickedUserAgentKey carries the User-Agent nuclei picked for a request.
++type pickedUserAgentKey struct{}
++
++// WithPickedUserAgent marks the request of a template that does not set a
++// User-Agent, so the one nuclei picked for it is left out of the key: two
++// templates sending the same request almost never pick the same value, and
++// either could have picked the other's. Only that exact value is left out, so
++// a User-Agent the template sets, or a custom header or a payload that
++// replaces the pick, is part of the request as usual.
++func WithPickedUserAgent(ctx context.Context, value string) context.Context {
++	return context.WithValue(ctx, pickedUserAgentKey{}, value)
++}
++
++// PickedUserAgent returns the User-Agent nuclei picked for this request, or ""
++// when the template set its own. Only a picked value is left out of the shared
++// request key.
++func PickedUserAgent(ctx context.Context) string {
++	picked, _ := ctx.Value(pickedUserAgentKey{}).(string)
++	return picked
++}
+ 
+ // dialIPOverride returns the canonical dial IP override for req, matching
+ // fastdialer.pinnedIP precedence (fastdialer.IP over per-host ResolveOverride).
+@@ -313,9 +321,10 @@ func sharedRequestKey(req *http.Request) string {
+ 		key.WriteByte(':')
+ 		key.WriteString(sni)
+ 	}
++	pickedUserAgent := PickedUserAgent(req.Context())
+ 	for _, name := range slices.Sorted(maps.Keys(req.Header)) {
+ 		values := req.Header[name]
+-		if _, picked := randomUserAgents()[req.Header.Get("User-Agent")]; name == "User-Agent" && len(values) == 1 && picked {
++		if name == "User-Agent" && pickedUserAgent != "" && len(values) == 1 && values[0] == pickedUserAgent {
+ 			continue
+ 		}
+ 		for _, value := range values {
+```
+
+**File**: `pkg/protocols/http/httpclientpool/shared_responses_test.go` (modified, +67/-3)
+```diff
+@@ -48,6 +48,22 @@ func sharedGet(t *testing.T, transport http.RoundTripper, method, url, templateI
+ 	return string(body)
+ }
+ 
++// sharedGetPickedUserAgent sends a GET whose User-Agent nuclei picked, the way
++// build_request marks it, so the key leaves that value out.
++func sharedGetPickedUserAgent(t *testing.T, transport http.RoundTripper, url, templateID, picked, sent string) string {
++	t.Helper()
++	ctx := WithPickedUserAgent(WithSharedResponse(context.Background(), templateID), picked)
++	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
++	require.NoError(t, err)
++	req.Header["User-Agent"] = []string{sent}
++	resp, err := transport.RoundTrip(req)
++	require.NoError(t, err)
++	defer func() { _ = resp.Body.Close() }()
++	body, err := io.ReadAll(resp.Body)
++	require.NoError(t, err)
++	return string(body)
++}
++
+ func TestSharedResponsesSendEachRequestOncePerScan(t *testing.T) {
+ 	var hits atomic.Int32
+ 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+@@ -78,9 +94,8 @@ func TestSharedResponsesSendEachRequestOncePerScan(t *testing.T) {
+ 	sharedGet(t, transport, http.MethodGet, server.URL+"/a", "three", http.Header{"Cookie": {"session=1"}})
+ 	require.EqualValues(t, 4, hits.Load(), "other cookies make another request")
+ 
+-	picked := func(i int) http.Header { return http.Header{"User-Agent": {useragent.UserAgents[i].Raw}} }
+-	sharedGet(t, transport, http.MethodGet, server.URL+"/b", "one", picked(0))
+-	sharedGet(t, transport, http.MethodGet, server.URL+"/b", "two", picked(1))
++	sharedGetPickedUserAgent(t, transport, server.URL+"/b", "one", useragent.UserAgents[0].Raw, useragent.UserAgents[0].Raw)
++	sharedGetPickedUserAgent(t, transport, server.URL+"/b", "two", useragent.UserAgents[1].Raw, useragent.UserAgents[1].Raw)
+ 	require.EqualValues(t, 5, hits.Load(), "a User-Agent nuclei picked at random is not part of the request")
+ 	sharedGet(t, transport, http.MethodGet, server.URL+"/b", "three", http.Header{"User-Agent": {"custom-scanner"}})
+ 	require.EqualValues(t, 6, hits.Load(), "one a template sets is")
+@@ -429,3 +444,52 @@ func TestSharedResponsesIsolateDialIPAndSNI(t *testing.T) {
+ 	require.Equal(t, bSNIA, do(context.WithValue(context.Background(), fastdialer.SniName, "vhost-a.test"), "https://sni.test/", "tpl-sni-6"))
+ 	require.EqualValues(t, 10, hits.Load())
+ }
++
++// TestSharedResponsesKeepDistinctExplicitUserAgents pins a reuse decision that
++// costs a result: two templates that set different User-Agent values taken
++// from nuclei's own list send different bytes, so the second one must not be
++// handed the first one's response.
++func TestSharedResponsesKeepDistinctExplicitUserAgents(t *testing.T) {
++	require.GreaterOrEqual(t, len(useragent.UserAgents), 2)
++	var hits atomic.Int32
++	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		hits.Add(1)
++		_, _ = io.WriteString(w, "ua:"+r.UserAgent())
++	}))
++	defer server.Close()
++	transport := newSharingTransport(http.DefaultTransport)
++
++	first := sharedGet(t, transport, http.MethodGet, server.URL+"/a", "one", http.Header{"User-Agent": {useragent.UserAgents[0].Raw}})
++	second := sharedGet(t, transport, http.MethodGet, server.URL+"/a", "two", http.Header{"User-Agent": {useragent.UserAgents[1].Raw}})
++
++	require.Equal(t, "ua:"+useragent.UserAgents[0].Raw, first)
++	require.Equal(t, "ua:"+useragent.UserAgents[1].Raw, second)
++	require.Equal(t, int32(2), hits.Load(), "each distinct User-Agent has to reach the server")
++
++	third := sharedGet(t, transport, http.MethodGet, server.URL+"/a", "three", http.Header{"User-Agent": {useragent.UserAgents[1].Raw}})
++	require.Equal(t, second, third)
++	require.Equal(t, int32(2), hits.Load(), "the same explicit User-Agent still shares a response")
++}
++
++// TestSharedResponsesKeepAReplacedPickedUserAgent covers the marker being
++// stale: a custom header or a payload can replace the User-Agent nuclei
++// picked, and the value that goes on the wire is the template's, so two
++// different replacements must not share a response.
++func TestSharedResponsesKeepAReplacedPickedUserAgent(t *testing.T) {
++	var hits atomic.Int32
++	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		hits.Add(1)
++		_, _ = io.WriteString(w, "ua:"+r.UserAgent())
++	}))
++	defer server.Close()
++	transport := newSharingTransport(http.DefaultTransport)
++
++	picked := useragent.UserAgents[0].Raw
++	send := func(templateID, value string) string {
++		return sharedGetPickedUserAgent(t, transport, server.URL+"/a", templateID, picked, value)
++	}
++
++	require.Equal(t, "ua:"+picked+" myprop/one", send("one", picked+" myprop/one"))
++	require.Equal(t, "ua:"+picked+" myprop/two", send("two", picked+" myprop/two"))
++	require.Equal(t, int32(2), hits.Load(), "a replaced pick is the template's User-Agent")
++}
+```
+
+**File**: `pkg/protocols/http/request_fuzz.go` (modified, +9/-0)
+```diff
+@@ -25,6 +25,7 @@ import (
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/hosterrorscache"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/interactsh"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/utils/vardump"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/http/httpclientpool"
+ 	protocolutils "github.com/projectdiscovery/nuclei/v3/pkg/protocols/utils"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/types"
+ 	"github.com/projectdiscovery/retryablehttp-go"
+@@ -98,6 +99,10 @@ func (request *Request) executeFuzzingRule(input *contextargs.Context, previous
+ 	}
+ 	userAgent := useragent.PickRandom()
+ 	baseRequest.Header.Set("User-Agent", userAgent.Raw)
++	// marked like build_request does: the key leaves the pick out only while
++	// it is still the value sent, so a template header or a fuzzed User-Agent
++	// that replaces it stays in the key
++	baseRequest.WithContext(httpclientpool.WithPickedUserAgent(baseRequest.Context(), userAgent.Raw))
+ 	request.addHeadersToRequest(baseRequest)
+ 
+ 	// execute with one value first to checks its applicability
+@@ -146,6 +151,10 @@ func (request *Request) executeAllFuzzingRules(input *contextargs.Context, value
+ 				default:
+ 				}
+ 
++				// the fuzz components clone the request without its context
++				if picked := httpclientpool.PickedUserAgent(baseRequest.Context()); picked != "" && gr.Request != nil {
++					gr.Request.WithContext(httpclientpool.WithPickedUserAgent(gr.Request.Context(), picked))
++				}
+ 				// TODO: replace this after scanContext Refactor
+ 				keepGoing, err := request.executeGeneratedFuzzingRequest(gr, input, callback)
+ 				if err != nil {
+```
+
+**File**: `pkg/protocols/http/request_fuzz_test.go` (modified, +40/-0)
+```diff
+@@ -76,3 +76,43 @@ func TestFuzzingRequestWithRawAndPayloadsCountsNothingUpFront(t *testing.T) {
+ 	require.NoError(t, request.Compile(executorOptions))
+ 	require.Zero(t, request.Requests())
+ }
++
++// A URL input carries no User-Agent, so the fuzzing path picks one per
++// template. Two templates that send the same mutated request share one
++// response, the way templates that set no User-Agent do outside fuzzing.
++func TestFuzzingRequestsFromAURLShareAResponseAcrossTemplates(t *testing.T) {
++	var received atomic.Int64
++	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		received.Add(1)
++	}))
++	defer server.Close()
++
++	options := testutils.DefaultOptions.Copy()
++	options.SetExecutionID(t.Name())
++	options.DAST = true
++	// other tests in the package leave a custom User-Agent in the defaults
++	options.CustomHeaders = nil
++	testutils.Init(options)
++	t.Cleanup(func() { testutils.Cleanup(options) })
++
++	send := func(templateID string, headers map[string]string) {
++		executorOptions := testutils.NewMockExecuterOptions(options, &testutils.TemplateInfo{ID: templateID})
++		t.Cleanup(executorOptions.RateLimiter.Stop)
++		request := &Request{Headers: headers, Fuzzing: []*fuzz.Rule{
++			{Part: "query", Type: "postfix", Mode: "single", Fuzz: fuzz.SliceOrMapSlice{Value: []string{"x1"}}},
++		}}
++		require.NoError(t, request.Compile(executorOptions))
++		require.True(t, request.sharesResponse)
++
++		input := contextargs.NewWithInput(context.Background(), server.URL+"/?a=1")
++		require.NoError(t, request.executeFuzzingRule(input, nil, func(*output.InternalWrappedEvent) {}))
++	}
++
++	send("fuzz-one", nil)
++	send("fuzz-two", nil)
++	require.EqualValues(t, 1, received.Load(), "the User-Agent nuclei picked is not part of the request")
++
++	send("fuzz-three", map[string]string{"User-Agent": "myprop/one"})
++	send("fuzz-four", map[string]string{"User-Agent": "myprop/two"})
++	require.EqualValues(t, 3, received.Load(), "one a template sets replaces the pick and is")
++}
+```
+
+**File**: `pkg/protocols/http/retry_after_wiring_test.go` (modified, +4/-1)
+```diff
+@@ -270,8 +270,11 @@ func TestMakeReservedBuildsRequestWithInputContext(t *testing.T) {
+ 	require.NotNil(t, generated.request)
+ 	require.Nil(t, generated.request.Context().Value(contextKey("stage")),
+ 		"the built request keeps the input context, not the one its waits ran on")
+-	require.Equal(t, context.Background(), generated.request.Context(),
++	// fillRequest marks the User-Agent it picked on the request's context, so
++	// compare what the context governs, not its identity
++	require.Nil(t, generated.request.Context().Done(),
+ 		"the request is built on the input's context")
++	require.NoError(t, generated.request.Context().Err())
+ 	// The wait context still governs the wait itself; see
+ 	// TestReserveBodyQueuesBuildsOnLearnedSize for the timeout that proves it.
+ }
+```
+
+---
+
+### Incident Patch 3: `558a6362` (2026-12-27)
+**Commit Message**: fix(templates): give a cluster its own options and record its matches safely (#8839)
+
+**File**: `pkg/protocols/common/helpers/responsehighlighter/response_highlighter_test.go` (modified, +1/-1)
+```diff
+@@ -291,7 +291,7 @@ func TestHighlightSearchesARepeatedMatchOnce(t *testing.T) {
+ 	case got := <-done:
+ 		require.Equal(t, addColor(body), got.plain)
+ 		require.Equal(t, dump, stripEscapeSequences(got.hexDump))
+-	case <-time.After(5 * time.Second):
++	case <-time.After(60 * time.Second):
+ 		t.Fatal("Highlight is quadratic in the copies of a repeated match")
+ 	}
+ }
+```
+
+**File**: `pkg/templates/cluster.go` (modified, +20/-6)
+```diff
+@@ -169,7 +169,10 @@ func ClusterTemplates(templatesList []*Template, options *protocols.ExecutorOpti
+ 	clusters := Cluster(templatesList)
+ 	for _, cluster := range clusters {
+ 		if len(cluster) > 1 {
+-			executerOpts := options
++			// The options are the engine's, shared with every other cluster and
++			// with the templates that are not clustered. A cluster names itself
++			// on the request it runs, which carries its own options, so the
++			// shared ones are passed through untouched.
+ 			clusterID := fmt.Sprintf("cluster-%s", ClusterID(cluster))
+ 
+ 			// Collect all template IDs in this cluster
+@@ -188,8 +191,7 @@ func ClusterTemplates(templatesList []*Template, options *protocols.ExecutorOpti
+ 			for _, req := range cluster[0].RequestsSSL {
+ 				req.Options().TemplateID = clusterID
+ 			}
+-			executerOpts.TemplateID = clusterID
+-			executer := NewClusterExecuter(cluster, executerOpts)
++			executer := NewClusterExecuter(cluster, options)
+ 			finalTemplatesList = append(finalTemplatesList, &Template{
+ 				ID:            clusterID,
+ 				RequestsDNS:   cluster[0].RequestsDNS,
+@@ -390,7 +392,11 @@ func onCatchAllPage(event *output.InternalWrappedEvent, operator *clusteredOpera
+ 
+ // Execute executes the protocol group and returns true or false if results were found.
+ func (e *ClusterExecuter) Execute(ctx *scan.ScanContext) (bool, error) {
+-	var results bool
++	// A request reports its responses on the goroutines that read them, and an
++	// out-of-band response is reported by the interactsh poller, so the
++	// callback can run on more than one goroutine and after the request
++	// returned. The match is recorded behind an atomic for that reason.
++	var results atomic.Bool
+ 
+ 	clusterOperators := e.operatorsFor(ctx.Input.MetaInput)
+ 	if len(clusterOperators) == 0 {
+@@ -437,7 +443,7 @@ func (e *ClusterExecuter) Execute(ctx *scan.ScanContext) (bool, error) {
+ 					res.TemplateVerifier = operator.templateVerifier
+ 					res.TemplateEncoded = operator.templateEncoded
+ 				}
+-				results = true
++				results.Store(true)
+ 
+ 				// A caller can install a callback on the context: a workflow
+ 				// step collects the extracts a later step may reference that
+@@ -497,7 +503,7 @@ func (e *ClusterExecuter) Execute(ctx *scan.ScanContext) (bool, error) {
+ 	if errors.Is(err, hosterrorscache.ErrUnresponsiveHost) {
+ 		err = nil
+ 	}
+-	return results, err
++	return results.Load(), err
+ }
+ 
+ // ExecuteWithResults executes the protocol requests and returns results instead of writing them.
+@@ -519,6 +525,14 @@ func (e *ClusterExecuter) ExecuteWithResults(ctx *scan.ScanContext) ([]*output.R
+ 	// subtemplates through that callback, so logging to a private context would
+ 	// silently drop every subtemplate of a clustered step.
+ 	err := e.requests.ExecuteWithResults(inputItem, dynamicValues, nil, func(event *output.InternalWrappedEvent) {
++		if event == nil {
++			// A protocol can report nothing for a response it could not read;
++			// Execute ignores such an event too.
++			return
++		}
++		if event.InternalEvent == nil {
++			event.InternalEvent = make(map[string]interface{})
++		}
+ 		for _, operator := range clusterOperators {
+ 			clonedEvent := event.CloneShallow()
+ 
+```
+
+**File**: `pkg/templates/cluster_identity_test.go` (added, +205/-0)
+```diff
+@@ -0,0 +1,205 @@
++package templates
++
++import (
++	"context"
++	"sync"
++	"testing"
++
++	"github.com/stretchr/testify/require"
++
++	"github.com/projectdiscovery/nuclei/v3/internal/tests/testutils"
++	"github.com/projectdiscovery/nuclei/v3/pkg/model"
++	"github.com/projectdiscovery/nuclei/v3/pkg/model/types/severity"
++	"github.com/projectdiscovery/nuclei/v3/pkg/operators"
++	"github.com/projectdiscovery/nuclei/v3/pkg/operators/extractors"
++	"github.com/projectdiscovery/nuclei/v3/pkg/operators/matchers"
++	"github.com/projectdiscovery/nuclei/v3/pkg/output"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
++	httpprotocol "github.com/projectdiscovery/nuclei/v3/pkg/protocols/http"
++	"github.com/projectdiscovery/nuclei/v3/pkg/scan"
++	templateTypes "github.com/projectdiscovery/nuclei/v3/pkg/templates/types"
++)
++
++// A cluster names itself on the request it runs, not on the engine's options.
++// Those options are shared with the other clusters and with the templates that
++// are not clustered, so an id written there would leave the id of the last
++// cluster clustered for all of them, and the caller's options would come back
++// renamed.
++//
++//nolint:paralleltest // testutils.Init state is shared
++func TestClusterTemplatesKeepsEachClusterOwnID(t *testing.T) {
++	options := testutils.DefaultOptions.Copy()
++	testutils.Init(options)
++
++	engineOptions := testutils.NewMockExecuterOptions(options, &testutils.TemplateInfo{
++		ID:   "engine-template",
++		Info: model.Info{SeverityHolder: severity.Holder{Severity: severity.Low}, Name: "engine"},
++	})
++	t.Cleanup(engineOptions.RateLimiter.Stop)
++
++	// every template of a scan is compiled with its own options, as the loader
++	// hands each parsed template its own copy
++	member := func(id, path string) *Template {
++		options := engineOptions.Copy()
++		request := &httpprotocol.Request{Path: []string{path}}
++		request.Method = httpprotocol.HTTPMethodTypeHolder{MethodType: httpprotocol.HTTPGet}
++		require.NoError(t, request.Compile(options))
++
++		template := &Template{ID: id, Path: id + ".yaml", RequestsHTTP: []*httpprotocol.Request{request}}
++		template.Options = options
++		return template
++	}
++
++	// two clusters: one per path
++	members := []*Template{
++		member("first-a", "{{BaseURL}}/first"),
++		member("first-b", "{{BaseURL}}/first"),
++		member("second-a", "{{BaseURL}}/second"),
++		member("second-b", "{{BaseURL}}/second"),
++	}
++
++	final, clustered, _ := ClusterTemplates(members, engineOptions)
++	require.Equal(t, 4, clustered, "every member is clustered")
++	require.Len(t, final, 2, "one template per cluster")
++
++	ids := make(map[string]struct{}, len(final))
++	for _, template := range final {
++		cluster, ok := template.Executer.(*ClusterExecuter)
++		require.True(t, ok, "the template of a cluster runs the cluster executer")
++		request, ok := cluster.requests.(*httpprotocol.Request)
++		require.True(t, ok, "a cluster of http templates runs an http request")
++		require.Equal(t, template.ID, request.Options().TemplateID,
++			"a cluster names itself on the request it runs")
++		ids[request.Options().TemplateID] = struct{}{}
++	}
++	require.Len(t, ids, 2, "each cluster carries its own id")
++
++	require.Equal(t, "engine-template", engineOptions.TemplateID,
++		"clustering leaves the caller's options as they were")
++}
++
++// scriptedRequest is a request whose execution is written by the test: it
++// reports the events it is given, on the goroutines it chooses, and matches
++// whatever it is asked about.
++type scriptedRequest struct {
++	events []*output.InternalWrappedEvent
++	// concurrent reports every event from its own goroutine at once.
++	concurrent bool
++}
++
++func (r *scriptedRequest) Compile(*protocols.ExecutorOptions) error { return nil }
++func (r *scriptedRequest) Requests() int                            { return len(r.events) }
++func (r *scriptedRequest) GetID() string                            { return "" }
++func (r *scriptedRequest) Type() templateTypes.ProtocolType         { return templateTypes.HTTPProtocol }
++func (r *scriptedRequest) GetCompiledOperators() []*operators.Operators {
++	return nil
++}
++func (r *scriptedRequest) Match(map[string]interface{}, *matchers.Matcher) (bool, []string) {
++	return true, nil
++}
++func (r *scriptedRequest) Extract(map[string]interface{}, *extractors.Extractor) map[string]struct{} {
++	return nil
++}
++func (r *scriptedRequest) MakeResultEventItem(*output.InternalWrappedEvent) *output.ResultEvent {
++	return nil
++}
++func (r *scriptedRequest) MakeResultEvent(*output.InternalWrappedEvent) []*output.ResultEvent {
++	return nil
++}
++func (r *scriptedRequest) ExecuteWithResults(_ *contextargs.Context, _, _ output.InternalEvent, callback protocols.OutputEventCallback) error {
++	if !r.concurrent {
++		for _, event := range r.events {
++			callback(event)
++		}
++		return nil
++	}
++
++	var wg sync.WaitGroup
++	for _, event := range r.events {
++		wg.Go(func() { callback(event) })
++	}
++	wg.Wait()
++	
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #9128** (2026-12-24): fix(operators): make CompileMatchers and CompileExtractors idempotent (@h4sec)
-- **PR #9125** (closed): fix(js): a script that ends on a promise reports what it settles on (@hakarrr)
-- **PR #9123** (closed): fix(js/ftp): decide on the server's final reply, not a preliminary one (@hakarrr)
-- **PR #9113** (closed): fix(integration): report what a failed case wrote to stderr (@hakarrr)
-- **PR #9104** (closed): perf(automaticscan): load a tag set's templates once per scan, not once per host (@hakarrr)
-- **PR #9102** (2026-12-22): fix(matchers): decide a needle call from one table checked against the dsl registry (@hakarrr)
+- **PR #9200** (closed): fix(yaml): read include directives as directives and report a typed key collision (@hakarrr)
+- **PR #9189** (2026-12-26): core: pass a work pool to executeTemplateWithTargets in the origin-scoped tests (@hakarrr)
+- **PR #9152** (2026-12-26): fix(protocolstate): deny a target when the execution has no dialers to judge it by (@hakarrr)
+- **PR #9150** (2026-12-26): fix(raw input): read the request line and the body the way the capture wrote them (@hakarrr)
+- **PR #9148** (2026-12-26): fix(headless): release the profile dir and chrome process when startup fails (@hakarrr)
+- **PR #9146** (2026-12-26): utils: read a target's scheme in any case (@hakarrr)
 
 ---
 
@@ -2399,73 +2825,63 @@ Co-authored-by: Dwi Siswanto <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. record detected versions in -auto-tech
+## X. markdown): keep the content of code blocks as it is
 
 **RULE**:
-When implementing operations in `internal/runner/auto_tech.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/reporting/exporters/markdown/util/markdown_formatter.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `464f8b02`: record detected versions in -auto-tech. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `afb4414d`: markdown): keep the content of code blocks as it is. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/runner/auto_tech.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/reporting/exporters/markdown/util/markdown_formatter.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	var bound, versioned int
-		tech, versions := detected.of(input)
-		if len(versions) > 0 {
-			versioned++
-		}
-		bindErr = profiles.BindTech(input, tech, versions)
-	r.Logger.Info().Msgf("Detected tech on %d targets (a version on %d), skipping templates bound to other products there", bound, versioned)
-// A result of a version extractor (see detectedVersion) also records that
-// version for its names.
-	versionOnly  map[string]struct{}
-	byTarget     map[detectedKey]*techFacts
-	byOrigin     map[detectedKey]*techFacts
-// techFacts are the names and versions detected on one target or origin. A
-// name keeps every version detected for it; the target profile drops the
-// ones that disagree once names are normalized, as "Tomcat" and "tomcat" are
-// the same product.
-type techFacts struct {
-	names    []string
-	versions map[string][]string
+	content, fence := fenceContent(content)
+	return fmt.Sprintf("\n%s\n%s%s\n%s\n%s\n", markdownFormatter.MakeBold(title), fence, language, content, fence)
+// maxBacktickRun is the longest run of backticks that a code block keeps.
+// cmark-gfm stores the length of a fence in one byte, so a fence of more than
+// 255 backticks is closed by a line of 255.
+const maxBacktickRun = 254
+
+// fenceContent returns the content of a code block and a fence that the content
+// cannot close: one backtick longer than the longest run of backticks in it, and
+// at least three.
+// Backslash escapes do not work inside a code block, they would be shown as part
+// of the content, so the content is kept as it is. Only a run of backticks that
+// is too long for any fence is split with spaces.
+func fenceContent(content string) (string, string) {
+	longest := longestBacktickRun(content)
+	if longest > maxBacktickRun {
+		content = splitBacktickRuns(content)
+		longest = maxBacktickRun
+	return content, strings.Repeat("`", max(3, longest+1))
 }
 
-func (f *techFacts) addVersion(name, version string) {
-	if f.versions == nil {
-		f.versions = make(map[string][]string)
-	}
-	if !slices.Contains(f.versions[name], version) {
-		f.versions[name] = append(f.versions[name], version)
-	}
-}
-
-	versionOnly := make(map[string]struct{})
-		if extractsOnlyVersion(template) {
-			versionOnly[template.ID] = struct{}{}
-		}
+// splitBacktickRuns puts a space after every maxBacktickRun backticks of a run
+// that goes on. Shorter runs and the rest of the text stay as they are.
+func splitBacktickRuns
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	var bound int
-		tech := detected.of(input)
-		bindErr = profiles.BindTech(input, tech)
-	r.Logger.Info().Msgf("Detected tech on %d targets, skipping templates bound to other products there", bound)
-	byTarget     map[detectedKey][]string
-	byOrigin     map[detectedKey][]string
-		byTarget:     make(map[detectedKey][]string),
-		byOrigin:     make(map[detectedKey][]string),
-			d.byOrigin[originKey(input)] = append(d.byOrigin[originKey(input)], tech...)
-		} else {
-			d.byTarget[targetKey(input)] = append(d.byTarget[targetKey(input)], tech...)
-// of returns what was detected on input and on its origin.
-func (d *detectedTech) of(input *contextargs.MetaInput) []string {
+	escapedContent := escapeCodeBlockMarkdown(content)
+	return fmt.Sprintf("\n%s\n```%s\n%s\n```\n", markdownFormatter.MakeBold(title), language, escapedContent)
+// escapeCodeBlockMarkdown only escapes the bare minimum characters needed
+// for code blocks and other sections where readability is important
+// For content inside code blocks, we only need to escape backticks
+// and backslashes to prevent breaking out
+func escapeCodeBlockMarkdown(text string) string {
+	minimalChars := []string{
+		"\\", "`",
+	result := text
+	for _, char := range minimalChars {
+		result = strings.ReplaceAll(result, char, "\\"+char)
+	return result
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `464f8b02` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `afb4414d` are properly handled with clean fallback behavior.

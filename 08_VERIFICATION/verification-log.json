@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261224-IGSY",
-    "timestamp": "2026-12-24T10:10:51.922Z",
-    "repository": "stabilityai/stable-diffusion-3-medium",
-    "learningId": "learn-huggingface-stabilityai-stable-diffusion-3-medium",
-    "contentHash": "3ee30f1d1209e81f465ad1d42a3e26bc80865ea95c5362c32d141281848c26bf",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-IQAR",
-    "timestamp": "2026-12-24T10:11:04.227Z",
-    "repository": "aleo-labs-protocol/snarkOS",
-    "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "048657bbb3e5fbb5321c2b0d19c148c68afdc9d5aad1d5f81f4f79442de06cce",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261224-MYI9",
     "timestamp": "2026-12-24T10:14:21.489Z",
     "repository": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
@@ -7490,6 +7460,36 @@
     "repository": "LLPhant/LLPhant",
     "learningId": "learn-github-llphant-llphant",
     "contentHash": "c4012d1e4589d3990ec04ba6a3d07d0c0976ffbc50708c3097b61953976e2e75",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-W8PJ",
+    "timestamp": "2026-12-27T01:20:42.775Z",
+    "repository": "google-t5/t5-small",
+    "learningId": "learn-huggingface-google-t5-t5-small",
+    "contentHash": "91559ab60f73ba190929285821b003a62a2250af50af240c1520bdda4db4e53e",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-WIQ7",
+    "timestamp": "2026-12-27T01:20:55.759Z",
+    "repository": "projectdiscovery/nuclei",
+    "learningId": "learn-github-projectdiscovery-nuclei",
+    "contentHash": "18978b65e040de64022496c6bf0a75df496a52f3416e247840d3af52d6a46d3d",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

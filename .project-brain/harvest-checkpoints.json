@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-27T01:04:53.940Z",
+  "last_updated": "2026-12-27T01:20:55.777Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -965,14 +965,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-google-t5-t5-small",
-      "content_hash": "73179823cf984bcc28d367bfaadf23a01ac77c3ec2a76c93fd3730e00d9d6e3a",
-      "verified_at": "2026-12-24T04:45:39.225Z",
+      "content_hash": "91559ab60f73ba190929285821b003a62a2250af50af240c1520bdda4db4e53e",
+      "verified_at": "2026-12-27T01:20:42.793Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T04:45:39.225Z"
+      "last_updated": "2026-12-27T01:20:42.793Z"
     },
     "maxrave-dev/kotlin-footguns": {
       "repository": "maxrave-dev/kotlin-footguns",
@@ -5301,14 +5301,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-projectdiscovery-nuclei",
-      "content_hash": "475e99fe4619a6a19af50021d26e3efb8b85cd76321d3cfa5ffa735d3088db0c",
-      "verified_at": "2026-12-24T14:14:21.121Z",
+      "content_hash": "18978b65e040de64022496c6bf0a75df496a52f3416e247840d3af52d6a46d3d",
+      "verified_at": "2026-12-27T01:20:55.776Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T14:14:21.121Z"
+      "last_updated": "2026-12-27T01:20:55.777Z"
     },
     "okteto/okteto": {
       "repository": "okteto/okteto",

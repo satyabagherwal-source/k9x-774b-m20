@@ -22092,3 +22092,5 @@
 | `CYCLE-20261227-U9EG` | `2026-12-27T00:51:10.744Z` | `BAAI/bge-m3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-m3-learnings.md` | Yes (`6063d358...`) |
 | `CYCLE-20261227-BKWJ` | `2026-12-27T01:04:38.803Z` | `Qwen/Qwen3-0.6B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-0.6b-learnings.md` | Yes (`d73752f5...`) |
 | `CYCLE-20261227-BWKK` | `2026-12-27T01:04:53.924Z` | `LLPhant/LLPhant` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16097` | Yes (`c4012d1e...`) |
+| `CYCLE-20261227-W8PJ` | `2026-12-27T01:20:42.775Z` | `google-t5/t5-small` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-t5-t5-small-learnings.md` | Yes (`91559ab6...`) |
+| `CYCLE-20261227-WIQ7` | `2026-12-27T01:20:55.759Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16098` | Yes (`18978b65...`) |

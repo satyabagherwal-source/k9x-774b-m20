@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T01:05:01.447Z",
+  "last_updated": "2026-12-27T01:21:05.700Z",
   "directives": [
     {
       "id": "CD-001",
@@ -187861,11 +187861,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-7EAQ",
+      "id": "CD-WQEA",
       "directive_title": "index): skip password-protected PDFs and unsupported security handlers",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-7EAQ-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-WQEA-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-27",
@@ -194456,6 +194456,37 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-D8CC8E-agent-avoid-panicking-design-system-time.md",
+      "staged_date": "2026-12-27"
+    },
+    {
+      "id": "CD-WJ43",
+      "directive_title": "keep the content of code blocks as it is",
+      "source_repo": "projectdiscovery/nuclei",
+      "source_commit": "e14e6e2a",
+      "staged_file": "11_INBOX/candidate-directives/CD-WJ43-keep-the-content-of-code-blocks-as-it-is.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-27",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-WO8C",
+      "directive_title": "markdown): keep the content of code blocks as it is",
+      "source_repo": "projectdiscovery-nuclei-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-WO8C-markdown-keep-the-content-of-code-blocks-as-it-is.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-27",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-0F1346",
+      "directive_title": "index): skip password-protected PDFs and unsupported security handlers",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-0F1346-index-skip-password-protected-pdfs-and-u.md",
       "staged_date": "2026-12-27"
     }
   ]
