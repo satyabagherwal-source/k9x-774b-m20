@@ -22293,3 +22293,5 @@ Every entry in this ledger must capture:
 | `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `f55d458b` | Multi-dimensional audit evidence | 2026-12-27T21:39:55.478Z |
 | `learn-github-apache-pinot` | `https://github.com/apache/pinot` | `99a42ac3` | Multi-dimensional audit evidence | 2026-12-27T21:39:57.657Z |
 | `learn-dom-h-e94e73ea` | `project://projectdiscovery-nuclei` | `f55d458b` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md` | 2026-12-27T21:40:49.434Z |
+| `learn-huggingface-cactus-compute-whistle` | `https://huggingface.co/Cactus-Compute/whistle` | `hf-cactus-` | Multi-dimensional audit evidence | 2026-12-27T21:54:58.775Z |
+| `learn-github-arkivanov-decompose` | `https://github.com/arkivanov/Decompose` | `83babf42` | Multi-dimensional audit evidence | 2026-12-27T21:55:06.744Z |

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T21:39:57.666Z",
-  "total_cycles_completed": 20877,
-  "total_learnings_persisted": 20877,
-  "total_rules_promoted": 17517,
+  "last_updated": "2026-12-27T21:55:06.752Z",
+  "total_cycles_completed": 20879,
+  "total_learnings_persisted": 20879,
+  "total_rules_promoted": 17518,
   "history": [
-    {
-      "timestamp": "2026-12-26T19:51:27.010Z",
-      "repository": "inclusionAI/Ming-Image-0.1-Design",
-      "learningId": "learn-huggingface-inclusionai-ming-image-0-1-design",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-26T19:51:36.177Z",
-      "repository": "easegress-io/easegress",
-      "learningId": "learn-github-easegress-io-easegress",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-26T19:51:41.315Z",
       "repository": "Ontos-AI/knowhere",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-27T21:39:57.666Z",
       "repository": "apache/pinot",
       "learningId": "learn-github-apache-pinot",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T21:54:58.783Z",
+      "repository": "Cactus-Compute/whistle",
+      "learningId": "learn-huggingface-cactus-compute-whistle",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T21:55:06.752Z",
+      "repository": "arkivanov/Decompose",
+      "learningId": "learn-github-arkivanov-decompose",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

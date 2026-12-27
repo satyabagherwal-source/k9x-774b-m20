@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-27T21:39:57.671Z",
+  "last_updated": "2026-12-27T21:55:06.757Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -185,14 +185,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-cactus-compute-whistle",
-      "content_hash": "773fa0f89113dd39f04185f02cf77dc2a2b0a547929e65e705509cf144664942",
-      "verified_at": "2026-12-24T22:33:11.082Z",
+      "content_hash": "948a5e590bc1bafef3d65c611e51f20ea0433cdeceecb9e40cf16575cda84f19",
+      "verified_at": "2026-12-27T21:54:58.787Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T22:33:11.082Z"
+      "last_updated": "2026-12-27T21:54:58.787Z"
     },
     "Open-Source-Legal/OpenContracts": {
       "repository": "Open-Source-Legal/OpenContracts",
@@ -11061,14 +11061,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-arkivanov-decompose",
-      "content_hash": "698b4cf0cf9dbe9925fea0ed68c941835e02983a1548d4fd4ae257767dfb97bf",
-      "verified_at": "2026-12-12T11:46:18.591Z",
+      "content_hash": "09fe97a75caa406368dfe8097c2a78400f4bbbdb14946f70b466e66918a3474f",
+      "verified_at": "2026-12-27T21:55:06.756Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T11:46:18.591Z"
+      "last_updated": "2026-12-27T21:55:06.756Z"
     },
     "langchain4j/langchain4j": {
       "repository": "langchain4j/langchain4j",

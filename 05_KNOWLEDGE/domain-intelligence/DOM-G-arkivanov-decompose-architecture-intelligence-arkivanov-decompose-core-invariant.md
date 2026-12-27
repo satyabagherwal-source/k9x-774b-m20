@@ -4,24 +4,24 @@
 {
   "source_repository": "arkivanov/Decompose",
   "source_url": "https://github.com/arkivanov/Decompose",
-  "source_version": "db3606bb",
+  "source_version": "83babf42",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-12T11:46:18.877Z",
+  "timestamp": "2026-12-27T21:55:07.254Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-arkivanov-decompose",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [arkivanov/Decompose](https://github.com/arkivanov/Decompose) (Revision: `db3606bb`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-12T11:46:18.877Z`  
+> **Provenance**: Harvested from [arkivanov/Decompose](https://github.com/arkivanov/Decompose) (Revision: `83babf42`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-27T21:55:07.254Z`  
 > **Learning ID**: `learn-github-arkivanov-decompose`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 92%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 93%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from arkivanov/Decompose:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/arkivanov-decompose-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/arkivanov/Decompose](https://github.com/arkivanov/Decompose))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T11:46:17.163Z  
+> **Harvest Timestamp**: 2026-12-27T21:55:05.231Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Kotlin Multiplatform lifecycle-aware business logic components (aka BLoCs) with routing (navigation) and pluggable UI (Jetpack Compose, SwiftUI, JS React, etc.)
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2889 stars
+- **Stars / Engagement**: 2892 stars
 
 ---
 
@@ -679,165 +679,371 @@ internal actual val KClass<*>.uniqueName: String?
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5284df9a` (2026-12-11)
-**Commit Message**: Merge pull request #1087 from arkivanov/fix/1086-stale-onfinished-childstack
+### Incident Patch 1: `83babf42` (2026-12-25)
+**Commit Message**: Merge pull request #1095 from arkivanov/PanelsNavigator-navigate
 
-Ignore stale ChildStack animation completions
+Rename PanelsNavigator.navigate functions to PanelsNavigator.set and hide from ObjC
 
-**File**: `extensions-compose-experimental/src/commonMain/kotlin/com/arkivanov/decompose/extensions/compose/experimental/stack/animation/DefaultStackAnimation.kt` (modified, +6/-4)
+**File**: `decompose/api/android/decompose.api` (modified, +6/-6)
 ```diff
-@@ -92,10 +92,12 @@ internal class DefaultStackAnimation<C : Any, T : Any>(
-                     Child(
-                         item = item,
-                         onFinished = {
--                            if (item.direction.isExit) {
--                                items -= key
--                            } else {
--                                items += (key to item.copy(animator = null))
-+                            if (items[key] === item) {
-+                                if (item.direction.isExit) {
-+                                    items -= key
-+                                } else {
-+                                    items += (key to item.copy(animator = null))
-+                                }
-                             }
-                         },
-                         content = content,
+@@ -521,15 +521,15 @@ public final class com/arkivanov/decompose/router/panels/PanelsNavigatorExtKt {
+ 	public static synthetic fun dismissDetails$default (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
+ 	public static final fun dismissExtra (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Lkotlin/jvm/functions/Function2;)V
+ 	public static synthetic fun dismissExtra$default (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
+-	public static final fun navigate (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)V
+-	public static final fun navigate (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Ljava/lang/Object;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)V
+-	public static final fun navigate (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)V
+ 	public static final fun navigate (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Lkotlin/jvm/functions/Function1;)V
+-	public static synthetic fun navigate$default (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
+-	public static synthetic fun navigate$default (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Ljava/lang/Object;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
+-	public static synthetic fun navigate$default (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
+ 	public static final fun pop (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Lkotlin/jvm/functions/Function2;)V
+ 	public static synthetic fun pop$default (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
++	public static final fun set (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)V
++	public static final fun set (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Ljava/lang/Object;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)V
++	public static final fun set (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)V
++	public static synthetic fun set$default (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
++	public static synthetic fun set$default (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Ljava/lang/Object;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
++	public static synthetic fun set$default (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
+ 	public static final fun setMode (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Lcom/arkivanov/decompose/router/panels/ChildPanelsMode;Lkotlin/jvm/functions/Function2;)V
+ 	public static synthetic fun setMode$default (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Lcom/arkivanov/decompose/router/panels/ChildPanelsMode;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
+ }
 ```
 
-**File**: `extensions-compose-experimental/src/jvmTest/kotlin/com/arkivanov/decompose/extensions/compose/experimental/stack/animation/DefaultStackAnimationTest.kt` (modified, +102/-0)
+**File**: `decompose/api/jvm/decompose.api` (modified, +6/-6)
 ```diff
-@@ -1,5 +1,7 @@
- package com.arkivanov.decompose.extensions.compose.experimental.stack.animation
+@@ -494,15 +494,15 @@ public final class com/arkivanov/decompose/router/panels/PanelsNavigatorExtKt {
+ 	public static synthetic fun dismissDetails$default (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
+ 	public static final fun dismissExtra (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Lkotlin/jvm/functions/Function2;)V
+ 	public static synthetic fun dismissExtra$default (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
+-	public static final fun navigate (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)V
+-	public static final fun navigate (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Ljava/lang/Object;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)V
+-	public static final fun navigate (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)V
+ 	public static final fun navigate (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Lkotlin/jvm/functions/Function1;)V
+-	public static synthetic fun navigate$default (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
+-	public static synthetic fun navigate$default (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Ljava/lang/Object;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
+-	public static synthetic fun navigate$default (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
+ 	public static final fun pop (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Lkotlin/jvm/functions/Function2;)V
+ 	public static synthetic fun pop$default (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
++	public static final fun set (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)V
++	public static final fun set (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Ljava/lang/Object;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)V
++	public static final fun set (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)V
++	public static synthetic fun set$default (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
++	public static synthetic fun set$default (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Ljava/lang/Object;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
++	public static synthetic fun set$default (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
+ 	public static final fun setMode (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Lcom/arkivanov/decompose/router/panels/ChildPanelsMode;Lkotlin/jvm/functions/Function2;)V
+ 	public static synthetic fun setMode$default (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Lcom/arkivanov/decompose/router/panels/ChildPanelsMode;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
+ }
+```
+
+**File**: `decompose/src/commonMain/kotlin/com/arkivanov/decompose/router/panels/PanelsNavigatorExt.kt` (modified, +9/-3)
+```diff
+@@ -1,6 +1,8 @@
+ package com.arkivanov.decompose.router.panels
  
-+import androidx.compose.animation.core.tween
-+import androidx.compose.runtime.DisposableEffect
- import androidx.compose.runtime.LaunchedEffect
- import androidx.compose.runtime.getValue
- import androidx.compose.runtime.mutableStateOf
-@@ -255,13 +257,113 @@ class DefaultStackAnimationTest {
-         assertNull(direction)
+ import com.arkivanov.decompose.ExperimentalDecomposeApi
++import kotlin.experimental.ExperimentalObjCRefinement
++import kotlin.native.HiddenFromObjC
+ 
+ /**
+  * A convenience method for [PanelsNavigator.navigate].
+@@ -16,7 +18,7 @@ fun <MC : Any, DC : Any, EC : Any> PanelsNavigator<MC, DC, EC>.navigate(
+  * Sets the provided [main], [details] and [extra] configurations.
+  */
+ @ExperimentalDecomposeApi
+-fun <MC : Any, DC : Any, EC : Any> PanelsNavigator<MC, DC, EC>.navigate(
++fun <MC : Any, DC : Any, EC : Any> PanelsNavigator<MC, DC, EC>.set(
+     main: MC,
+     details: DC?,
+     extra: EC?,
+@@ -32,7 +34,9 @@ fun <MC : Any, DC : Any, EC : Any> PanelsNavigator<MC, DC, EC>.navigate(
+  * Sets the provided [details] and [extra] configurations.
+  */
+ @ExperimentalDecomposeApi
+-fun <MC : Any, DC : Any, EC : Any> PanelsNavigator<MC, DC, EC>.navigate(
++@OptIn(ExperimentalObjCRefinement::class)
++@HiddenFromObjC // Swift Export throws "Overload resolution ambiguity"
++fun <MC : Any, DC : Any, EC : Any> PanelsNavigator<MC, DC, EC>.set(
+     details: DC?,
+     extra: EC?,
+     onComplete: (newState: Panels<MC, DC, EC>, oldState: Panels<MC, DC, EC>) -> Unit = { _, _ -> },
+@@ -47,7 +51,9 @@ fun <MC : Any, DC : Any, EC : Any> PanelsNavigator<MC, DC, EC>.navigate(
+  * Sets the provided [extra] configuration.
+  */
+ @ExperimentalDecomposeApi
+-fun <MC : Any, DC : Any, EC : Any> PanelsNavigator<MC, DC, EC>.navigate(
++@OptIn(ExperimentalObjCRefinement::class)
++@HiddenFromObjC // Swift Export throws "Overload resolution ambiguity"
++fun <MC : Any, DC : Any, EC : Any> PanelsNavigator<MC, DC, EC>.set(
+     extra: EC?,
+     onComplete: (newState: Panels<MC, DC, EC>, oldState: Panels<MC, DC, EC>) -> Unit = { _, _ -> },
+ ) {
+```
+
+**File**: `decompose/src/commonMain/kotlin/com/arkivanov/decompose/router/panels/PanelsWebNavigation.kt` (modified, +1/-1)
+```diff
+@@ -163,7 +163,7 @@ private class PanelsWebNavigation<MC : Any, out MT : Any, DC : Any, out DT : Any
+ 
+     override fun navigate(history: List<HistoryItemKey<MC, DC, EC>>) {
+         val data = history.single()
+-        navigator.navigate(main = data.main, details = data.details, extra = data.extra)
++        navigator.set(main = data.main, details = data.details, extra = data.extra)
      }
  
-+    @Test
-+    fun WHEN_animating_push_and_stack_pushed_during_animation_THEN_only_last_child_displayed() {
-+        val anim = fadingStackAnimation()
-+        var stack by mutableStateOf(stack("1"))
-+        val displayedKeys = HashSet<String>()
+     @Serializable
+```
+
+**File**: `decompose/src/commonTest/kotlin/com/arkivanov/decompose/router/panels/ChildPanelsNavigationExtTest.kt` (modified, +6/-6)
+```diff
+@@ -10,7 +10,7 @@ class ChildPanelsNavigationExtTest {
+     fun WHEN_navigate_with_main_and_details_and_extra_THEN_panels_changed() {
+         val nav = TestPanelsNavigator(Panels(main = 1, details = 2, extra = 3, mode = ChildPanelsMode.SINGLE))
+ 
+-        nav.navigate(main = 11, details = 22, extra = 33)
++        nav.set(main = 11, details = 22, extra = 33)
+ 
+         nav.assertPanels(Panels(main = 11, details = 22, extra = 33))
+     }
+@@ -20,7 +20,7 @@ class ChildPanelsNavigationExtTest {
+         val nav = TestPanelsNavigator(Panels(main = 1, details = 2, extra = 3, mode = ChildPanelsMode.SINGLE))
+         var complete: Any? = null
+ 
+-        nav.navigate(main = 11, details = 22, extra = 33) { newState, oldState -> complete = newState to oldState }
++        nav.set(main = 11, details = 22, extra = 33) { newState, oldState -> complete = newState to oldState }
+ 
+         assertEquals(
+             Pair(
+@@ -35,7 +35,7 @@ class ChildPanelsNavigationExtTest {
+     fun WHEN_navigate_with_details_and_extra_THEN_panels_changed() {
+         val nav = TestPanelsNavigator(Panels(main = 1, details = 2, extra = 3, mode = ChildPanelsMode.SINGLE))
+ 
+-        nav.navigate(details = 22, extra = 33)
++        nav.set(details = 22, extra = 33)
+ 
+         nav.assertPanels(Panels(main = 1, details = 22, extra = 33))
+     }
+@@ -45,7 +45,7 @@ class ChildPanelsNavigationExtTest {
+         val nav = TestPanelsNavigator(Panels(main = 1, details = 2, extra = 3, mode = ChildPanelsMode.SINGLE))
+         var complete: Any? = null
+ 
+-        nav.navigate(details = 22, extra = 33) { newState, oldState -> complete = newState to oldState }
++        nav.set(details = 22, extra = 33) { newState, oldState -> complete = newState to oldState }
+ 
+         assertEquals(
+             Pair(
+@@ -60,7 +60,7 @@ class ChildPanelsNavigationExtTest {
+     fun WHEN_navigate_with_extra_THEN_panels_changed() {
+         val nav = TestPanelsNavigator(Panels(main = 1, details = 2, extra = 3, mode = ChildPanelsMode.SINGLE))
+ 
+-        nav.navigate(extra = 33)
++        nav.set(extra = 33)
+ 
+         nav.assertPanels(Panels(main = 1, details = 2, extra = 33))
+     }
+@@ -70,7 +70,7 @@ class ChildPanelsNavigationExtTest {
+         val nav = TestPanelsNavigator(Panels(main = 1, details = 2, extra = 3, mode = ChildPanelsMode.SINGLE))
+         var complete: Any? = null
+ 
+-        nav.navigate(extra = 33) { newState, oldState -> complete = newState to oldState }
++        nav.set(extra = 33) { newState, oldState -> complete = newState to oldState }
+ 
+         assertEquals(
+             Pair(
+```
+
+---
+
+### Incident Patch 2: `0bae2050` (2026-12-25)
+**Commit Message**: Merge pull request #1094 from arkivanov/ActiveItem
+
+Add ActiveItem in ChildItems to use instead of Pair<T, ActiveLifecycleState>
+
+**File**: `decompose/api/android/decompose.api` (modified, +13/-0)
+```diff
+@@ -229,6 +229,19 @@ public final class com/arkivanov/decompose/router/items/ChildItems {
+ 	public fun toString ()Ljava/lang/String;
+ }
+ 
++public final class com/arkivanov/decompose/router/items/ChildItems$ActiveItem {
++	public fun <init> (Ljava/lang/Object;Lcom/arkivanov/decompose/router/items/Items$ActiveLifecycleState;)V
++	public final fun component1 ()Ljava/lang/Object;
++	public final fun component2 ()Lcom/arkivanov/decompose/router/items/Items$ActiveLifecycleState;
++	public final fun copy (Ljava/lang/Object;Lcom/arkivanov/decompose/router/items/Items$ActiveLifecycleState;)Lcom/arkivanov/decompose/router/items/ChildItems$ActiveItem;
++	public static synthetic fun copy$default (Lcom/arkivanov/decompose/router/items/ChildItems$ActiveItem;Ljava/lang/Object;Lcom/arkivanov/decompose/router/items/Items$ActiveLifecycleState;ILjava/lang/Object;)Lcom/arkivanov/decompose/router/items/ChildItems$ActiveItem;
++	public fun equals (Ljava/lang/Object;)Z
++	public final fun getInstance ()Ljava/lang/Object;
++	public final fun getLifecycleState ()Lcom/arkivanov/decompose/router/items/Items$ActiveLifecycleState;
++	public fun hashCode ()I
++	public fun toString ()Ljava/lang/String;
++}
 +
-+        composeRule.setContent {
-+            anim(stack = stack, modifier = Modifier) {
-+                DisposableEffect(it.key) {
-+                    displayedKeys += it.key
-+                    onDispose { displayedKeys -= it.key }
-+                }
-+            }
-+        }
+ public final class com/arkivanov/decompose/router/items/ChildItemsFactoryKt {
+ 	public static final fun childItems (Lcom/arkivanov/decompose/GenericComponentContext;Lcom/arkivanov/decompose/router/children/NavigationSource;Lcom/arkivanov/decompose/router/children/NavStateSaver;Lkotlin/jvm/functions/Function0;Ljava/lang/String;Lkotlin/jvm/functions/Function2;)Lcom/arkivanov/decompose/router/items/LazyChildItems;
+ 	public static final fun childItems (Lcom/arkivanov/decompose/GenericComponentContext;Lcom/arkivanov/decompose/router/children/NavigationSource;Lkotlinx/serialization/KSerializer;Lkotlin/jvm/functions/Function0;Ljava/lang/String;Lkotlin/jvm/functions/Function2;)Lcom/arkivanov/decompose/router/items/LazyChildItems;
+```
+
+**File**: `decompose/api/jvm/decompose.api` (modified, +13/-0)
+```diff
+@@ -202,6 +202,19 @@ public final class com/arkivanov/decompose/router/items/ChildItems {
+ 	public fun toString ()Ljava/lang/String;
+ }
+ 
++public final class com/arkivanov/decompose/router/items/ChildItems$ActiveItem {
++	public fun <init> (Ljava/lang/Object;Lcom/arkivanov/decompose/router/items/Items$ActiveLifecycleState;)V
++	public final fun component1 ()Ljava/lang/Object;
++	public final fun component2 ()Lcom/arkivanov/decompose/router/items/Items$ActiveLifecycleState;
++	public final fun copy (Ljava/lang/Object;Lcom/arkivanov/decompose/router/items/Items$ActiveLifecycleState;)Lcom/arkivanov/decompose/router/items/ChildItems$ActiveItem;
++	public static synthetic fun copy$default (Lcom/arkivanov/decompose/router/items/ChildItems$ActiveItem;Ljava/lang/Object;Lcom/arkivanov/decompose/router/items/Items$ActiveLifecycleState;ILjava/lang/Object;)Lcom/arkivanov/decompose/router/items/ChildItems$ActiveItem;
++	public fun equals (Ljava/lang/Object;)Z
++	public final fun getInstance ()Ljava/lang/Object;
++	public final fun getLifecycleState ()Lcom/arkivanov/decompose/router/items/Items$ActiveLifecycleState;
++	public fun hashCode ()I
++	public fun toString ()Ljava/lang/String;
++}
 +
-+        stack = stack("1", "2")
-+        composeRule.mainClock.advanceFramesBy(millis = 500L)
-+        stack = stack("1", "2", "3")
-+        composeRule.waitForIdle()
-+
-+        assertEquals(setOf("3"), displayedKeys)
-+    }
-+
-+    @Test
-+    fun WHEN_animating_pop_and_stack_pushed_during_animation_THEN_only_last_child_displayed() {
-+        val anim = fadingStackAnimation()
-+        var stack by mutableStateOf(stack("1", "2"))
-+        val displayedKeys = HashSet<String>()
-+
-+        composeRule.setContent {
-+            anim(stack = stack, modifier = Modifier) {
-+                DisposableEffect(it.key) {
-+                    displayedKeys += it.key
-+                    onDispose { displayedKeys -= it.key }
-+                }
-+            }
-+        }
-+
-+        stack = stack("1")
-+        composeRule.mainClock.advanceFramesBy(millis = 500L)
-+        stack = stack("1", "3")
-+        composeRule.waitForIdle()
-+
-+        assertEquals(setOf("3"), displayedKeys)
-+    }
-+
-+    @Test
-+    fun WHEN_animating_push_and_stack_popped_during_animation_THEN_only_previous_child_displayed() {
-+        val anim = fadingStackAnimation()
-+        var stack by mutableStateOf(stack("1"))
-+        val displayedKeys = HashSet<String>()
-+
-+        composeRule.setContent {
-+            anim(stack = stack, modifier = Modifier) {
-+                DisposableEffect(it.key) {
-+                    displayedKeys += it.key
-+                    onDispose { displayedKeys -= it.key }
-+                }
-+            }
-+        }
-+
-+        stack = stack("1", "2")
-+        composeRule.mainClock.advanceFramesBy(millis = 500L)
-+        stack = stack("1")
-+        composeRule.waitForIdle()
-+
-+        assertEquals(setOf("1"), displayedKeys)
-+    }
-+
-+    @Test
-+    fun WHEN_push_settles_and_stack_popped_THEN_only_previous_child_displayed() {
-+        val anim = fadingStackAnimation()
-+        var stack by mutableStateOf(stack("1"))
-+        val displayedKeys = HashSet<String>()
-+
-+        composeRule.setContent {
-+            anim(stack = stack, modifier = Modifier) {
-+                DisposableEffect(it.key) {
-+                    displayedKeys += it.key
-+                    onDispose { displayedKeys -= it.key }
-+                }
-+            }
-+        }
-+
-+        stack = stack("1", "2")
-+        composeRule.mainClock.advanceFramesBy(millis = 1000L)
-+        composeRule.waitForIdle()
-+        stack = stack("1")
-+        composeRule.waitForIdle()
-+
-+        assertEquals(setOf("1"), displayedKeys)
-+    }
-+
-     private fun defaultStackAnimation(): DefaultStackAnimation<String, Any> =
-         DefaultStackAnimation(
-             disableInputDuringAnimation = true,
-             predictiveBackParams = { null },
-             selector = { _, _, _, _ -> null },
+ public final class com/arkivanov/decompose/router/items/ChildItemsFactoryKt {
+ 	public static final fun childItems (Lcom/arkivanov/decompose/GenericComponentContext;Lcom/arkivanov/decompose/router/children/NavigationSource;Lcom/arkivanov/decompose/router/children/NavStateSaver;Lkotlin/jvm/functions/Function0;Ljava/lang/String;Lkotlin/jvm/functions/Function2;)Lcom/arkivanov/decompose/router/items/LazyChildItems;
+ 	public static final fun childItems (Lcom/arkivanov/decompose/GenericComponentContext;Lcom/arkivanov/decompose/router/children/NavigationSource;Lkotlinx/serialization/KSerializer;Lkotlin/jvm/functions/Function0;Ljava/lang/String;Lkotlin/jvm/functions/Function2;)Lcom/arkivanov/decompose/router/items/LazyChildItems;
+```
+
+**File**: `decompose/src/commonMain/kotlin/com/arkivanov/decompose/router/items/ChildItems.kt` (modified, +7/-2)
+```diff
+@@ -13,5 +13,10 @@ import com.arkivanov.decompose.router.items.Items.ActiveLifecycleState
+ @ExperimentalDecomposeApi
+ data class ChildItems<C : Any, out T : Any>(
+     val items: List<C> = emptyList(),
+-    val activeItems: Map<C, Pair<T, ActiveLifecycleState>> = emptyMap(),
+-)
++    val activeItems: Map<C, ActiveItem<T>> = emptyMap(),
++) {
++    data class ActiveItem<out T : Any>(
++        val instance: T,
++        val lifecycleState: ActiveLifecycleState,
++    )
++}
+```
+
+**File**: `decompose/src/commonMain/kotlin/com/arkivanov/decompose/router/items/DefaultLazyChildItems.kt` (modified, +1/-1)
+```diff
+@@ -24,6 +24,6 @@ internal class DefaultLazyChildItems<C : Any, T : Any>(
+                 "Also make sure you are not removing/destroying the component during its instantiation."
+         }
+ 
+-        return item.first
++        return item.instance
+     }
+ }
+```
+
+**File**: `decompose/src/commonMain/kotlin/com/arkivanov/decompose/router/items/ItemsController.kt` (modified, +5/-4)
+```diff
+@@ -6,6 +6,7 @@ import com.arkivanov.decompose.findFirstDuplicate
+ import com.arkivanov.decompose.router.children.ChildController
+ import com.arkivanov.decompose.router.children.NavStateSaver
+ import com.arkivanov.decompose.router.children.NavigationSource
++import com.arkivanov.decompose.router.items.ChildItems.ActiveItem
+ import com.arkivanov.decompose.router.items.Items.ActiveLifecycleState
+ import com.arkivanov.decompose.router.items.ItemsNavigation.Event
+ import com.arkivanov.decompose.value.MutableValue
+@@ -81,15 +82,15 @@ internal class ItemsController<C : Any, out T : Any>(
+     private fun onInit(event: NavEvent.Init<C>) {
+         val initialNavState = event.initialState
+         val savedChildState = event.savedChildState
+-        val activeItems = HashMap<C, Pair<T, ActiveLifecycleState>>()
++        val activeItems = HashMap<C, ActiveItem<T>>()
+ 
+         controller.init(dropState = savedChildState == null) {
+             initialNavState.items.forEachIndexed { index, cfg ->
+                 val childSavedState = savedChildState?.get(index)
+                 val lifecycleState = initialNavState.activeItems[cfg]
+                 if (lifecycleState != null) {
+                     val instance = activateChild(cfg, lifecycleState, childSavedState)
+-                    activeItems[cfg] = instance to lifecycleState
++                    activeItems[cfg] = ActiveItem(instance, lifecycleState)
+                 } else {
+                     controller.destroy(cfg, childSavedState)
+                 }
+@@ -99,7 +100,7 @@ internal class ItemsController<C : Any, out T : Any>(
+         setState(navState = initialNavState, activeItems = activeItems)
+     }
+ 
+-    private fun setState(navState: Items<C>, activeItems: Map<C, Pair<T, ActiveLifecycleState>>) {
++    private fun setState(navState: Items<C>, activeItems: Map<C, ActiveItem<T>>) {
+         this.navState.value = navState
+         _state.value = ChildItems(items = navState.items, activeItems = activeItems)
+     }
+@@ -126,7 +127,7 @@ internal class ItemsController<C : Any, out T : Any>(
+         val newActiveItems =
+             newNavState.activeItems.mapValues { (cfg, lifecycleState) ->
+                 val instance = activateChild(cfg, lifecycleState)
+-                instance to lifecycleState
++                ActiveItem(instance, lifecycleState)
+             }
+ 
+         oldNavState.activeItems.forEach { (cfg) ->
+```
+
+**File**: `decompose/src/commonTest/kotlin/com/arkivanov/decompose/router/items/TestLazyChildItems.kt` (modified, +4/-4)
+```diff
+@@ -26,7 +26,7 @@ class TestLazyChildItems<C : Any>(
+     val removedComponents: Map<C, Component<C>>,
+ ) : LazyChildItems<C, Component<C>>(), ItemsNavigator<C> by delegate {
+ 
+-    val components: Map<C, Component<C>> get() = value.activeItems.mapValues { it.value.first }
++    val components: Map<C, Component<C>> get() = value.activeItems.mapValues { it.value.instance }
+ 
+     override val value: ChildItems<C, Component<C>> by delegate::value
+ 
+@@ -38,7 +38,7 @@ class TestLazyChildItems<C : Any>(
+ }
+ 
+ fun <C : Any> Value<ChildItems<C, Component<C>>>.require(cfg: C): Component<C> =
+-    value.activeItems.getValue(cfg).first
++    value.activeItems.getValue(cfg).instance
+ 
+ inline fun <reified C : Any> ComponentContext.childLazyItems(
+     source: NavigationSource<ItemsNavigation.Event<C>> = ItemsNavigation(),
+@@ -107,8 +107,8 @@ fun <C : Any> TestLazyChildItems<C>.assertItems(
+             .toMap()
+ 
+     assertEquals(expectedItems, value.items)
+-    assertEquals(expectedActiveItems, value.activeItems.mapValues { it.value.second })
+-    assertEquals(expectedActiveItems.keys.toList(), value.activeItems.values.map { it.first.config })
++    assertEquals(expectedActiveItems, value.activeItems.mapValues { it.value.lifecycleState })
++    assertEquals(expectedActiveItems.keys.toList(), value.activeItems.values.map { it.instance.config })
+ 
+     val destroyedComponentCount = items.count { (_, state) -> state == DESTROYED }
+     assertEquals(destroyedComponentCount, destroyedComponents.size)
+```
+
+**File**: `sample/shared/shared/src/commonMain/kotlin/com/arkivanov/sample/shared/SimpleLazyChildItems.kt` (modified, +2/-1)
+```diff
+@@ -3,6 +3,7 @@ package com.arkivanov.sample.shared
+ import com.arkivanov.decompose.Cancellation
+ import com.arkivanov.decompose.ExperimentalDecomposeApi
+ import com.arkivanov.decompose.router.items.ChildItems
++import com.arkivanov.decompose.router.items.ChildItems.ActiveItem
+ import com.arkivanov.decompose.router.items.Items.ActiveLifecycleState
+ import com.arkivanov.decompose.router.items.ItemsNavigation
+ import com.arkivanov.decompose.router.items.ItemsNavigator
+@@ -18,7 +19,7 @@ class SimpleLazyChildItems<C : Any, T : Any>(
+         MutableValue(
+             ChildItems(
+                 items = items.keys.toList(),
+-                activeItems = items.mapValues { (_, instance) -> instance to ActiveLifecycleState.CREATED },
++                activeItems = items.mapValues { (_, instance) -> ActiveItem(instance, ActiveLifecycleState.CREATED) },
+             )
          )
  
-+    private fun fadingStackAnimation(): DefaultStackAnimation<String, Any> =
-+        DefaultStackAnimation(
-+            disableInputDuringAnimation = true,
-+            predictiveBackParams = { null },
-+            selector = { _, _, _, _ -> fade(animationSpec = tween(durationMillis = 1000)) },
-+        )
-+
-     private fun MainTestClock.advanceFramesBy(millis: Long) {
-         val endTime = currentTime + millis
-         while (currentTime < endTime) {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1088** (closed): Ignore stale ChildStack animation completions (@arkivanov-bot)
-- **PR #1087** (2026-12-11): Ignore stale ChildStack animation completions (@arkivanov-bot)
-- **PR #1084** (2026-12-10): [V4] Move ComponentContextBuilder to common (@arkivanov)
-- **PR #1083** (2026-12-10): [V4] Update Essenty to 3.0.0-dev01 (@arkivanov)
-- **PR #1082** (2026-11-27): Clear saved web history state from sessionStorage after reading (@sahuadarsh0)
-- **PR #1080** (2026-11-26): Save state in window.onpagehide in addition to window.onbeforeunload (@sahuadarsh0)
+- **PR #1096** (2026-12-26): [V4] Update v4 branch (@arkivanov)
+- **PR #1095** (2026-12-25): Rename PanelsNavigator.navigate functions to PanelsNavigator.set and hide from ObjC (@arkivanov)
+- **PR #1094** (2026-12-25): Add ActiveItem in ChildItems to use instead of Pair<T, ActiveLifecycleState> (@arkivanov)
+- **PR #1093** (2026-12-14): [V4] Keep a strong reference to LifecycleOwner (@arkivanov)
+- **PR #1092** (2026-12-13): [V4] Remove WebHistoryController API (@arkivanov)
+- **PR #1090** (2026-12-13): [V4] Update withWebHistory function for wasmJs to match js (@arkivanov)
 
 ---
 
@@ -857,39 +1063,41 @@ Ignore stale ChildStack animation completions
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in DefaultStackAnimation.kt
+## X. Empirical Invariant Guard in decompose.api
 
 **RULE**:
-When implementing operations in `extensions-compose-experimental/src/commonMain/kotlin/com/arkivanov/decompose/extensions/compose/experimental/stack/animation/DefaultStackAnimation.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in arkivanov/Decompose. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `decompose/api/android/decompose.api`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in arkivanov/Decompose. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5284df9a`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `83babf42`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `extensions-compose-experimental/src/commonMain/kotlin/com/arkivanov/decompose/extensions/compose/experimental/stack/animation/DefaultStackAnimation.kt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `decompose/api/android/decompose.api`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-                            if (items[key] === item) {
-                                if (item.direction.isExit) {
-                                    items -= key
-                                } else {
-                                    items += (key to item.copy(animator = null))
-                                }
+	public static final fun set (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)V
+	public static final fun set (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Ljava/lang/Object;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)V
+	public static final fun set (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)V
+	public static synthetic fun set$default (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
+	public static synthetic fun set$default (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Ljava/lang/Object;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
+	public static synthetic fun set$default (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-                            if (item.direction.isExit) {
-                                items -= key
-                            } else {
-                                items += (key to item.copy(animator = null))
+	public static final fun navigate (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)V
+	public static final fun navigate (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Ljava/lang/Object;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)V
+	public static final fun navigate (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)V
+	public static synthetic fun navigate$default (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
+	public static synthetic fun navigate$default (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Ljava/lang/Object;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
+	public static synthetic fun navigate$default (Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5284df9a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `83babf42` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T21:40:50.649Z",
+  "last_updated": "2026-12-27T21:55:16.816Z",
   "directives": [
     {
       "id": "CD-001",
@@ -32664,14 +32664,14 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-54VS",
+      "id": "CD-ZUAM",
       "directive_title": "Empirical Invariant Guard in decompose.api",
       "source_repo": "arkivanov-decompose-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-54VS-empirical-invariant-guard-in-decompose-api.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZUAM-empirical-invariant-guard-in-decompose-api.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-11-19",
+      "date_staged": "2026-12-27",
       "domain_letter": "D"
     },
     {
@@ -158980,11 +158980,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-UT87",
+      "id": "CD-ZWLR",
       "directive_title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "source_repo": "zseven-w-op-studio-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-UT87-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZWLR-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-27",
@@ -196737,6 +196737,24 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-27",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-433CA8",
+      "directive_title": "Empirical Invariant Guard in decompose.api",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "arkivanov-decompose",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-433CA8-empirical-invariant-guard-in-decompose-a.md",
+      "staged_date": "2026-12-27"
+    },
+    {
+      "id": "CD-REV-76FF97",
+      "directive_title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-op-studio",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-76FF97-agent-give-the-darwin-x64-plugin-smoke-a.md",
+      "staged_date": "2026-12-27"
     }
   ]
 }

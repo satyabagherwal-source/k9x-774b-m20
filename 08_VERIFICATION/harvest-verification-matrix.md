@@ -22260,3 +22260,5 @@
 | `CYCLE-20261227-G5OV` | `2026-12-27T21:39:55.471Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16197` | Yes (`0ee9c8a3...`) |
 | `CYCLE-20261227-G7DE` | `2026-12-27T21:39:57.650Z` | `apache/pinot` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16198` | Yes (`6e63a53b...`) |
 | `CYCLE-2026-12-27-PROJ-EVOLVE` | `2026-12-27T21:40:49.434Z` | `projectdiscovery-nuclei` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-E94E73EA` [Domain H] | Yes (`317bb8f8...`) |
+| `CYCLE-20261227-ZIOG` | `2026-12-27T21:54:58.768Z` | `Cactus-Compute/whistle` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-cactus-compute-whistle-learnings.md` | Yes (`948a5e59...`) |
+| `CYCLE-20261227-ZOTS` | `2026-12-27T21:55:06.736Z` | `arkivanov/Decompose` | Commit diff / Patch analysis | `VERIFIED` | `Rule 9365` | Yes (`09fe97a7...`) |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-27T21:40:51.190Z",
+  "last_updated": "2026-12-27T21:55:17.295Z",
   "total_records": 4907,
   "domains": {
     "A": {
@@ -20173,8 +20173,8 @@
       "title": "Research & Knowledge Intelligence: Cactus-Compute/whistle Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cactus-compute-whistle-research-knowledge-intelligence-cactus-compute-whistle.md",
       "repository": "Cactus-Compute/whistle",
-      "content_hash": "cc4c5146d9bcd502780df6a0c57551bbfefaff5143aff2fc3317d6b944a3e5e2",
-      "created_at": "2026-12-24T22:33:11.645Z"
+      "content_hash": "9eb26b5835f76a8cb933ba2c900923d84b67dea15cc59c921ac5aab870a418e9",
+      "created_at": "2026-12-27T21:54:59.296Z"
     },
     "domain_intelligence-architecture-intelligence-hashicorp-terraform-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-hashicorp-terraform-core-invariants",
@@ -20233,8 +20233,8 @@
       "title": "Research & Knowledge Intelligence: hf-cactus-compute-whistle-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cactus-compute-whistle-learnings-research-knowledge-intelligence-hf-cactus-co.md",
       "repository": "hf-cactus-compute-whistle-learnings",
-      "content_hash": "006aa25417a2758d30ac517847a9e6aa12fc9a52bb100c2d9bf59cb6c01d600d",
-      "created_at": "2026-12-24T22:33:30.545Z"
+      "content_hash": "67839dc03da8ad6a1fb250b202d28490a183fd69d589e4285538733097a3fb0f",
+      "created_at": "2026-12-27T21:55:12.074Z"
     },
     "domain_intelligence-architecture-intelligence-hashicorp-terraform-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-hashicorp-terraform-learnings-core-invariants",
@@ -32911,8 +32911,8 @@
       "title": "Architecture Intelligence: arkivanov/Decompose Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-arkivanov-decompose-architecture-intelligence-arkivanov-decompose-core-invariant.md",
       "repository": "arkivanov/Decompose",
-      "content_hash": "0783abfa5a33fc4ef5b26ecc82e697c8ebb014f5bb2a84c423431bb7a86d94c8",
-      "created_at": "2026-12-12T11:46:19.172Z"
+      "content_hash": "b1dd1e2e5d230f36624f020620ac563fa9fe261770e345aeda790b394e4759b2",
+      "created_at": "2026-12-27T21:55:07.743Z"
     },
     "domain_intelligence-technical-construction-intelligence-asciinema-asciinema-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-asciinema-asciinema-learnings-core-invariant",
@@ -32971,8 +32971,8 @@
       "title": "Architecture Intelligence: arkivanov-decompose-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-arkivanov-decompose-learnings-architecture-intelligence-arkivanov-decompose-lear.md",
       "repository": "arkivanov-decompose-learnings",
-      "content_hash": "1a7b5059c0e352c60e17b6e589e4ebb267ab11eeac9e0419e518704538b9491b",
-      "created_at": "2026-12-12T11:48:45.297Z"
+      "content_hash": "0d4a5fecf4e8581b00bb886036cb1a15ba5d82e8e0503672706eb48be4e8a180",
+      "created_at": "2026-12-27T21:55:14.334Z"
     },
     "DOM-H-75FCE7B9": {
       "record_id": "DOM-H-75FCE7B9",
@@ -81314,8 +81314,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "b9eb31654cad1f263913a47500ab31ec9ac8abf8ee6c591419688558ff01927b",
-      "created_at": "2026-12-27T12:59:26.859Z"
+      "content_hash": "441836a706410058a88a132bd9eb30a8d8955ae6f2b9f64f02c93e3877dc5c08",
+      "created_at": "2026-12-27T21:55:17.295Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",
