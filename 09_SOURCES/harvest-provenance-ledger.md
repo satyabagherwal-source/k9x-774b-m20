@@ -22252,3 +22252,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2` | `https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2` | `hf-sentenc` | Multi-dimensional audit evidence | 2026-12-27T17:42:31.798Z |
 | `learn-github-bee-san-ciphey` | `https://github.com/bee-san/Ciphey` | `3f3d9519` | Multi-dimensional audit evidence | 2026-12-27T17:42:43.511Z |
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `c55232c6` | Multi-dimensional audit evidence | 2026-12-27T17:42:48.784Z |
+| `learn-huggingface-bingsu-adetailer` | `https://huggingface.co/Bingsu/adetailer` | `hf-bingsu-` | Multi-dimensional audit evidence | 2026-12-27T18:08:10.647Z |

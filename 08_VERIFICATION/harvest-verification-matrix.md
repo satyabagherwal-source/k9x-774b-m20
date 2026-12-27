@@ -22219,3 +22219,4 @@
 | `CYCLE-20261227-YV73` | `2026-12-27T17:42:31.791Z` | `sentence-transformers/paraphrase-multilingual-mpnet-base-v2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings.md` | Yes (`0e2c0a9a...`) |
 | `CYCLE-20261227-Z48H` | `2026-12-27T17:42:43.505Z` | `bee-san/Ciphey` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16175` | Yes (`3eb52135...`) |
 | `CYCLE-20261227-Z8AY` | `2026-12-27T17:42:48.778Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16176` | Yes (`312af47f...`) |
+| `CYCLE-20261227-VUKV` | `2026-12-27T18:08:10.639Z` | `Bingsu/adetailer` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-bingsu-adetailer-learnings.md` | Yes (`52d3e74f...`) |

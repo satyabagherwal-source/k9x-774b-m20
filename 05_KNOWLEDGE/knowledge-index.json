@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-27T17:43:00.481Z",
+  "last_updated": "2026-12-27T18:08:29.338Z",
   "total_verified_learnings": 9429,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "4f062fe57ff901f1430d0eabe4e6b6c6c9b962b0877936c8f388587747eaab55",
+      "content_hash": "3d1e975ce778c1de768cd4e7e46d911bbcf02883c6f73a2fca7628456923cbdc",
       "domain_letter": "D",
-      "persisted_at": "2026-12-27T16:56:29.486Z"
+      "persisted_at": "2026-12-27T18:08:25.652Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "7055b311bf511e9d92e92d311d9df2be114c93d3021cece1dc621663bca3df6c",
+      "content_hash": "8e8681008af19c7c513c2013feba67b522d35701ac7873d1530a2a978efc0214",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T16:56:29.918Z"
+      "persisted_at": "2026-12-27T18:08:26.136Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "8ca071e1ed71fef6d9ab1d002bd3f36345ce441b25cefecfe471ecba03813fe6",
+      "content_hash": "c4560b83c03bfe78fddcee83e25bd9d24a7d39ab115fcb680156d2b9a12fdde9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T14:17:39.586Z"
+      "persisted_at": "2026-12-27T18:08:29.338Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -243725,7 +243725,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Bingsu/adetailer",
       "source_version": "hf-bingsu-adetailer",
-      "content_hash": "7ba3d6c9b2b0f74289b6784085dadb9330db14bd86cde0732ed725feb556e994",
+      "content_hash": "52d3e74fa9a99caec84fe63d5f68ad9ac8684d896cc0b83daa0891c6246ee04d",
       "dossier_path": "07_PROJECT_LEARNING/hf-bingsu-adetailer-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-bingsu-adetailer-learnings.md",
       "promoted_rules": [
@@ -243750,7 +243750,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T19:08:21.340Z",
+      "verified_at": "2026-12-27T18:08:10.005Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243767,9 +243767,9 @@
       "title": "Research & Knowledge Intelligence: Bingsu/adetailer Core Invariants",
       "repository": "Bingsu/adetailer",
       "source_version": "hf-bingsu-adetailer",
-      "content_hash": "2fc6eca9b7694c392a17a43060bdaebbe59e5bede1b241e697d966fac9a71cfb",
+      "content_hash": "473c4ab22ecb92d952792dc24d1dccf78e7f741bfc54886a1285a0f0f2749631",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T19:08:22.420Z"
+      "persisted_at": "2026-12-27T18:08:11.210Z"
     },
     "learn-github-argoproj-argo-events": {
       "learning_id": "learn-github-argoproj-argo-events",
@@ -244218,9 +244218,9 @@
       "title": "Research & Knowledge Intelligence: hf-bingsu-adetailer-learnings Core Invariants",
       "repository": "hf-bingsu-adetailer-learnings",
       "source_version": "HEAD",
-      "content_hash": "ef2dc2313b01497cedb08a66b13908194a292236c25f4e31238fa06c7d0b5140",
+      "content_hash": "d795106d34ed1d6d107d2f50609981206e457e4280ac43ac009c1e384d261e0b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T19:08:35.055Z"
+      "persisted_at": "2026-12-27T18:08:22.358Z"
     },
     "candidate_directive-deps-update-go-and-crypto-security-baseline": {
       "item_id": "candidate_directive-deps-update-go-and-crypto-security-baseline",
@@ -276152,9 +276152,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "3a53585df507eb8b71201e798506c5a8f146fdc79d1da3d41664c4281bac1ebf",
+      "content_hash": "9fc6950969e1447ae927d9c06860c6442f81a316d8ddf94a870d37d344e72e18",
       "domain_letter": "D",
-      "persisted_at": "2026-12-27T16:56:29.003Z"
+      "persisted_at": "2026-12-27T18:08:25.150Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -570656,9 +570656,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "fd16c1ac06e88b874f999bfeb0ea30b17007baff489764cc1bccecd14202090b",
+      "content_hash": "ce5eb859cf64c0b7f738ef0865e76c014f4f68afe5f6de45314f3ca7f749088a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T14:17:39.129Z"
+      "persisted_at": "2026-12-27T18:08:28.846Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -574060,13 +574060,13 @@
       "item_id": "candidate_directive-index-skip-password-protected-pdfs-and-unsupported-security-handlers",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-BN11-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-W5BI-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
       "title": "index): skip password-protected PDFs and unsupported security handlers",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "3ee574d6e9a25257b73ee2cfcaeac3eda0e1cc6bcc0ff9d9fb1c459ade9d281b",
+      "content_hash": "dd71af10e7b89081fdabf481d07d3364525af6dd532c9fe3cf6ceb547973e394",
       "domain_letter": "D",
-      "persisted_at": "2026-12-27T16:56:28.502Z"
+      "persisted_at": "2026-12-27T18:08:24.559Z"
     },
     "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes": {
       "item_id": "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes",
@@ -585023,13 +585023,13 @@
       "item_id": "candidate_directive-panels-show-and-drag-the-layer-panel-s-scrollbars",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-NDJS-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-W878-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
       "title": "panels): show and drag the layer panel's scrollbars",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "822af8f4cfb9e18990706c61da68c845d9efd59f3a0489f1a48125891fff0501",
+      "content_hash": "bbcc24a146d8b238abb5e6dd5d1aae18393f807545b20c82a5c43dbc956cc7d9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T14:17:38.393Z"
+      "persisted_at": "2026-12-27T18:08:28.293Z"
     },
     "rule-16117": {
       "learning_id": "rule-16117",

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-27T17:42:59.681Z",
+  "last_updated": "2026-12-27T18:08:28.846Z",
   "total_records": 4902,
   "domains": {
     "A": {
@@ -18761,8 +18761,8 @@
       "title": "Research & Knowledge Intelligence: Bingsu/adetailer Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-bingsu-adetailer-research-knowledge-intelligence-bingsu-adetailer-core-invari.md",
       "repository": "Bingsu/adetailer",
-      "content_hash": "2fc6eca9b7694c392a17a43060bdaebbe59e5bede1b241e697d966fac9a71cfb",
-      "created_at": "2026-12-24T19:08:22.420Z"
+      "content_hash": "473c4ab22ecb92d952792dc24d1dccf78e7f741bfc54886a1285a0f0f2749631",
+      "created_at": "2026-12-27T18:08:11.210Z"
     },
     "domain_intelligence-architecture-intelligence-argoproj-argo-events-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-argoproj-argo-events-core-invariants",
@@ -18890,8 +18890,8 @@
       "title": "Research & Knowledge Intelligence: hf-bingsu-adetailer-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-bingsu-adetailer-learnings-research-knowledge-intelligence-hf-bingsu-adetaile.md",
       "repository": "hf-bingsu-adetailer-learnings",
-      "content_hash": "ef2dc2313b01497cedb08a66b13908194a292236c25f4e31238fa06c7d0b5140",
-      "created_at": "2026-12-24T19:08:35.055Z"
+      "content_hash": "d795106d34ed1d6d107d2f50609981206e457e4280ac43ac009c1e384d261e0b",
+      "created_at": "2026-12-27T18:08:22.358Z"
     },
     "domain_intelligence-architecture-intelligence-argoproj-argo-events-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-argoproj-argo-events-learnings-core-invariants",
@@ -26073,8 +26073,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "3a53585df507eb8b71201e798506c5a8f146fdc79d1da3d41664c4281bac1ebf",
-      "created_at": "2026-12-27T16:56:29.003Z"
+      "content_hash": "9fc6950969e1447ae927d9c06860c6442f81a316d8ddf94a870d37d344e72e18",
+      "created_at": "2026-12-27T18:08:25.150Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -85998,8 +85998,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "fd16c1ac06e88b874f999bfeb0ea30b17007baff489764cc1bccecd14202090b",
-      "created_at": "2026-12-27T14:17:39.129Z"
+      "content_hash": "ce5eb859cf64c0b7f738ef0865e76c014f4f68afe5f6de45314f3ca7f749088a",
+      "created_at": "2026-12-27T18:08:28.846Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",

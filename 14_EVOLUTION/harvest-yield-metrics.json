@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T17:42:48.793Z",
-  "total_cycles_completed": 20839,
-  "total_learnings_persisted": 20839,
+  "last_updated": "2026-12-27T18:08:10.656Z",
+  "total_cycles_completed": 20840,
+  "total_learnings_persisted": 20840,
   "total_rules_promoted": 17494,
   "history": [
-    {
-      "timestamp": "2026-12-26T14:18:55.867Z",
-      "repository": "go-kratos/kratos",
-      "learningId": "learn-github-go-kratos-kratos",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-26T14:36:15.247Z",
       "repository": "Lightricks/LTX-2.5",
@@ -1403,6 +1396,13 @@
       "repository": "Bitterbot-AI/bitterbot-desktop",
       "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T18:08:10.656Z",
+      "repository": "Bingsu/adetailer",
+      "learningId": "learn-huggingface-bingsu-adetailer",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]
