@@ -4,23 +4,23 @@
 {
   "source_repository": "RediSearch/RediSearch",
   "source_url": "https://github.com/RediSearch/RediSearch",
-  "source_version": "578cfabd",
+  "source_version": "b5a86530",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-24T19:37:23.722Z",
+  "timestamp": "2026-12-27T18:57:27.532Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-redisearch-redisearch",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [RediSearch/RediSearch](https://github.com/RediSearch/RediSearch) (Revision: `578cfabd`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-24T19:37:23.722Z`  
+> **Provenance**: Harvested from [RediSearch/RediSearch](https://github.com/RediSearch/RediSearch) (Revision: `b5a86530`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-27T18:57:27.532Z`  
 > **Learning ID**: `learn-github-redisearch-redisearch`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 69%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/redisearch-redisearch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/RediSearch/RediSearch](https://github.com/RediSearch/RediSearch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T19:37:21.422Z  
+> **Harvest Timestamp**: 2026-12-27T18:57:24.983Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A query and indexing engine for Redis, providing secondary indexing, full-text search, vector similarity search and aggregations.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 6258 stars
+- **Stars / Engagement**: 6256 stars
 
 ---
 
@@ -1974,258 +1974,453 @@ export interface Profile<X = {}> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7965120d` (2026-12-23)
-**Commit Message**: [MOD-22163] Fix prefix and contains queries missing terms after GC removes a term with longer terms below it (#13073)
+### Incident Patch 1: `b5a86530` (2026-12-27)
+**Commit Message**: [MOD-22255] Add headroom above the memory limit before the query guard stops queries (#13019)
 
-[MOD-22163] Fix prefix and contains queries missing terms under a deleted term
+* Add configurable headroom to the query memory guard
 
-When GC removes the last document of a term that still has two or more
-longer terms below it in the trie, the term's node stays as a deleted
-branch point. A non-exact TrieNode_Get treated that node as absent, so
-prefix queries (johnd*) and suffix-trie contains queries (*hnd*) ending
-on or inside it returned nothing, while the live terms below it were
-still indexed. Only an exact lookup should treat a deleted node as
-missing.
+Queries stopped at a used-memory ratio of exactly 1.0, but a shard that
+evicts (RoR) or has a full Flex RAM tier sits at or slightly above 1.0
+while healthy, so healthy shards failed queries. The threshold is now
+1.0 + search-_query-oom-headroom-pct / 100 (hidden, default 50, 0 to
+1000, settable at runtime, also via FT.CONFIG), shared by the entry
+guard and every in-query checkpoint through QueryMemory_OomThreshold.
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+A trip logs a warning with the ratio, threshold and check point, at
+most once per 10 s per process.
 
-**File**: `src/trie/trie_node.c` (modified, +3/-1)
+Flow tests that forced a ratio of exactly 1 now force 2.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* Drop trip logging and trim tests for the query OOM headroom
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* Register the query OOM headroom only as a Redis config
+
+New configs get no legacy FT.CONFIG alias. Drop the _QUERY_OOM_HEADROOM_PCT
+FT.CONFIG name, its legacy setter and getter, and move its pytest coverage to
+the config-only numeric table, which also checks that the legacy name is
+rejected.
+
+Co-Auth
+
+**File**: `src/config.c` (modified, +32/-0)
 ```diff
-@@ -574,7 +574,9 @@ TrieNode *TrieNode_Get(TrieNode *n, const rune *str, t_len len, bool exact, int
-         if (offsetOut) {
-           *offsetOut = offset - localOffset;
-         }
--        return __trieNode_isDeleted(n) ? NULL : n;
-+        // A deleted node is kept while it has 2+ children, so in prefix mode it still
-+        // roots live terms; only an exact lookup must treat it as absent.
-+        return (exact && __trieNode_isDeleted(n)) ? NULL : n;
-       }
- 
-     } else if (localOffset == n->len) {
-```
-
-**File**: `tests/cpptests/test_cpp_trie.cpp` (modified, +45/-2)
-```diff
-@@ -282,8 +282,10 @@ TEST_F(TrieTest, testPayload) {
-   ASSERT_EQ(strncmp((char*)triePayload(t, buf2, 4, 1), "work", 4), 0);
- 
-   // testing with exact = 0
--  // "wor" node exists with NULL payload.
--  ASSERT_TRUE((char*)triePayload(t, buf1, 3, 0) == NULL);
-+  // "wor" is deleted but still roots "work" and "world", so a prefix lookup finds it.
-+  std::vector<std::string> underWor = trieIterPrefix(t, "wor");
-+  std::sort(underWor.begin(), underWor.end());
-+  ASSERT_EQ(underWor, (std::vector<std::string>{"work", "world"}));
-   // "worl" does not exist but is partial offset of =>`wor`+`ld`.
-   // payload of `ld` is returned.
-   ASSERT_EQ(strncmp((char*)triePayload(t, buf1, 4, 0), "world", 5), 0);
-@@ -357,6 +359,47 @@ TEST_F(TrieTest, testLexOrder) {
-   TrieType_Free(t);
+@@ -29,6 +29,7 @@
+ #include "gc/gc.h"
+ #include "obfuscation/hidden.h"
+ #include "query_error_ffi.h"
++#include "query_memory.h"
+ #include "query_types.h"
+ #include "result_processor.h"
+ #include "rmutil/rm_assert.h"
+@@ -188,6 +189,19 @@ static int set_uint_numeric_config(const char *name, long long val,
+   return REDISMODULE_OK;
  }
  
-+// Deleting a term whose node has 2+ children leaves that node in place, flagged as
-+// deleted. A prefix lookup that ends on or inside it must still reach the live terms
-+// below, while an exact lookup must not report the deleted term.
-+static void checkPrefixUnderDeletedNode(TrieSortMode mode, std::vector<std::string> children) {
-+  Trie *t = NewTrie(NULL, mode);
-+  trieInsert(t, "johndoe");
-+  for (const std::string &c : children) {
-+    trieInsert(t, c);
-+  }
-+  ASSERT_EQ(1, Trie_Delete(t, "johndoe", 7));
-+
-+  std::sort(children.begin(), children.end());
-+  for (const char *prefix : {"johndoe", "johnd", "j"}) {
-+    std::vector<std::string> found = trieIterPrefix(t, prefix);
-+    std::sort(found.begin(), found.end());
-+    EXPECT_EQ(found, children) << "prefix " << prefix;
-+  }
-+
-+  runeBuf buf;
-+  size_t len = 7;
-+  rune *runes = runeBufFill("johndoe", len, &buf, &len);
-+  EXPECT_EQ(nullptr, Trie_GetNode(t, runes, len, true, NULL));
-+  // A prefix lookup returns either the kept deleted node or, after a merge, the child that
-+  // absorbed it; neither may read as the term "johndoe" itself.
-+  int offset = 0;
-+  TrieNode *prefixNode = Trie_GetNode(t, runes, len, false, &offset);
-+  ASSERT_NE(nullptr, prefixNode);
-+  EXPECT_FALSE(TrieNode_IsTerminal(prefixNode) && offset + prefixNode->len == len);
-+  runeBufFree(&buf);
-+
-+  TrieType_Free(t);
++// search-_query-oom-headroom-pct and search-_query-oom-process-mem-pct
++static int set_query_oom_pct(const char *name, long long val, void *privdata,
++                             RedisModuleString **err) {
++  REDISMODULE_NOT_USED(name);
++  REDISMODULE_NOT_USED(err);
++  // Atomic so a reader on another thread never sees a torn value.
++  __atomic_store_n((uint32_t *)privdata, (uint32_t)val, __ATOMIC_RELAXED);
++  // From the cached limits: the Redis limits may be mid CONFIG SET (see
++  // QueryMemory_RecomputeOomThreshold).
++  QueryMemory_RecomputeOomThreshold();
++  return REDISMODULE_OK;
 +}
 +
-+TEST_F(TrieTest, testPrefixUnderDeletedNode) {
-+  for (TrieSortMode mode : {Trie_Sort_Lex, Trie_Sort_Score}) {
-+    checkPrefixUnderDeletedNode(mode, {"johndoefree"});
-+    checkPrefixUnderDeletedNode(mode, {"johndoefree", "johndoevip"});
-+    checkPrefixUnderDeletedNode(mode, {"johndoea1", "johndoeb1", "johndoec1"});
-+  }
-+}
+ // Preserve the accepted range of settings whose storage narrowed from long long.
+ static uint32_t clampUint32Config(const char *name, long long val) {
+   if (val > UINT32_MAX) {
+@@ -2624,6 +2638,24 @@ int RegisterModuleConfig_Local(RedisModuleCtx *ctx) {
+     )
+   )
+ 
++  RM_TRY(
++    RedisModule_RegisterNumericConfig(
++      ctx, "search-_query-oom-headroom-pct", DEFAULT_QUERY_OOM_HEADROOM_PCT,
++      REDISMODULE_CONFIG_DEFAULT | REDISMODULE_CONFIG_HIDDEN | REDISMODULE_CONFIG_UNPREFIXED,
++      0, MAX_QUERY_OOM_HEADROOM_PCT, get_uint_numeric_config, set_query_oom_pct, NULL,
++      (void *)&(RSGlobalConfig.queryOomHeadroomPct)
++    )
++  )
 +
- bool trieInsertByScore(Trie *t, const char *s, float score) {
-   return Trie_InsertStringBuffer(t, s, strlen(s), score, 1, NULL, 0);
- }
++  RM_TRY(
++    RedisModule_RegisterNumericConfig(
++      ctx, "search-_query-oom-process-mem-pct", DEFAULT_QUERY_OOM_PROCESS_MEM_PCT,
++      REDISMODULE_CONFIG_DEFAULT | REDISMODULE_CONFIG_HIDDEN | REDISMODULE_CONFIG_UNPREFIXED,
++      1, 100, get_uint_numeric_config, set_query_oom_pct, NULL,
++      (void *)&(RSGlobalConfig.queryOomProcessMemPct)
++    )
++  )
++
+   RM_TRY(
+     RedisModule_RegisterNumericConfig(
+       ctx, "search-indexer-yield-every-ops", DEFAULT_INDEXER_YIELD_EVERY_OPS,
 ```
 
-**File**: `tests/pytests/test_contains.py` (modified, +27/-0)
+**File**: `src/config.h` (modified, +15/-0)
 ```diff
-@@ -295,6 +295,33 @@ def testContainsGC(env):
-   env.assertEqual(sorted(env.cmd(debug_cmd(), 'DUMP_SUFFIX_TRIE', 'idx')),
-                   sorted(['d', 'ld', 'orld', 'rld', 'world']))
- 
-+@skip(cluster=True)
-+def testPrefixAndContainsAfterGCRemovesBranchingTerm(env):
-+  """GC deleting a term whose trie node has 2+ children leaves the node in place,
-+  flagged as deleted. Prefix and contains queries that land on it must still
-+  return the terms below it, in both the terms trie and the suffix trie."""
-+  set_thread_gc_config(env, clean_threshold=0)
-+  conn = getConnectionByEnv(env)
-+
-+  for idx, tails in enumerate([['free'], ['free', 'vip'], ['a1', 'b1', 'c1']]):
-+    name = f'idx{idx}'
-+    prefix = f'{name}:'
-+    env.expect('FT.CREATE', name, 'PREFIX', '1', prefix,
-+               'SCHEMA', 't', 'TEXT', 'NOSTEM', 'WITHSUFFIXTRIE').ok()
-+    conn.execute_command('HSET', f'{prefix}removed', 't', 'johndoe')
-+    expected = []
-+    for tail in tails:
-+      conn.execute_command('HSET', f'{prefix}{tail}', 't', 'johndoe' + tail)
-+      expected.append(f'{prefix}{tail}')
-+
-+    conn.execute_command('HSET', f'{prefix}removed', 't', 'janesmith')
-+    forceInvokeGC(env, name)
-+
-+    for query in ['johndoe*', 'johnd*', '*ohndoe*', '*hnd*']:
-+      res = env.cmd('FT.SEARCH', name, query, 'NOCONTENT')
-+      env.assertEqual([res[0]] + sorted(res[1:]), [len(expected)] + expected,
-+                      message=(name, query, res))
-+
- @skip(cluster=True)
- def testContainsGCDeepSuffixTrie(env):
-   max_prefix_expansions = env.cmd(config_cmd(), 'GET', 'MAXPREFIXEXPANSIONS')[0][1]
+@@ -239,6 +239,11 @@ typedef struct {
+   // Set how much time after OOM is detected we should wait to enable the resource manager to
+   // allocate more memory. In Flex, how much time after OOM is detected to enable some RAM to be recovered
+   uint32_t bgIndexingOomPauseTimeBeforeRetry;
++  // Percent above a full memory limit at which queries are stopped for OOM.
++  uint32_t queryOomHeadroomPct;
++  // Percent of the Redis Enterprise per-node process memory cap (`max-process-mem`) at which
++  // queries are stopped for OOM.
++  uint32_t queryOomProcessMemPct;
+   // Minimum delay before checking trimming state after slot migration (in milliseconds)
+   uint32_t minTrimDelayMS;
+   // Maximum delay before enabling trimming after slot migration (in milliseconds)
+@@ -460,6 +465,14 @@ static_assert(MAX_GC_THREADS <= UINT8_MAX, "search-gc-threads is kept in a byte"
+ #define BM25STD_TANH_FACTOR_MAX 10000
+ #define BM25STD_TANH_FACTOR_MIN 1
+ #define DEFAULT_BG_OOM_PAUSE_TIME_BEFOR_RETRY 5
++// A shard that evicts (RoF: whose RAM tier is full) sits at or slightly above a ratio of 1.0 while
++// healthy, so a query guard at exactly 1.0 fails queries on healthy shards.
++#define DEFAULT_QUERY_OOM_HEADROOM_PCT 50
++// 11x the limit: far past it the process is gone before the guard matters, so this is "off".
++#define MAX_QUERY_OOM_HEADROOM_PCT 1000
++// Redis Enterprise sets max-process-mem to what the node can give the shard while keeping its own
++// reserve back, so queries stop at the cap itself. Lower it to stop earlier.
++#define DEFAULT_QUERY_OOM_PROCESS_MEM_PCT 100
+ #define DEFAULT_INDEXER_YIELD_EVERY_OPS 1000
+ #define DEFAULT_BG_INDEX_SLEEP_DURATION_US 1
+ #define DEFAULT_SHARD_WINDOW_RATIO 1.0
+@@ -541,6 +554,8 @@ static_assert(DISK_ASYNC_READ_POOL_SIZE_MAX * DISK_ASYNC_READ_QUEUE_FACTOR_MAX <
+     .indexingMemoryLimit = DEFAULT_INDEXING_MEMORY_LIMIT,                      \
+     .requestConfigParams.BM25STD_TanhFactor = DEFAULT_BM25STD_TANH_FACTOR,     \
+     .bgIndexingOomPauseTimeBeforeRetry = DEFAULT_BG_OOM_PAUSE_TIME_BEFOR_RETRY,\
++    .queryOomHeadroomPct = DEFAULT_QUERY_OOM_HEADROOM_PCT,                     \
++    .queryOomProcessMemPct = DEFAULT_QUERY_OOM_PROCESS_MEM_PCT,                \
+     .indexerYieldEveryOpsWhileLoading = DEFAULT_INDEXER_YIELD_EVERY_OPS,       \
+     .bgIndexingSleepDurationMicroseconds = DEFAULT_BG_INDEX_SLEEP_DURATION_US, \
+     .requestConfigParams.oomPolicy = DEFAULT_OOM_POLICY,                       \
 ```
 
----
-
-### Incident Patch 2: `34388cde` (2026-12-23)
-**Commit Message**: [MOD-17192] Fix TurboQuant index creation at large vector dimensions (#13080)
-
-Narrow the sampling interval as dimension grows so the TurboQuant codebook retains samples in every cell. Cover both widths at the reported dimension and the largest supported multiple of 64.
-
-**File**: `src/vecsim/quantization/turboquant.h` (modified, +19/-13)
+**File**: `src/debug_commands.c` (modified, +17/-1)
 ```diff
-@@ -69,25 +69,31 @@ class TurboQuant {
-         rotation_.generate(dim_, rotation_rng);
+@@ -3831,6 +3831,9 @@ DEBUG_COMMAND(VecSimMockTimeout) {
+  *   RESET                 - undo all of the above; the only way back to the defaults.
+  *   STATUS                - [ratio, <r>, at_call, <n>, checkpoint_calls, <n>, read_interval, <n>,
+  *                            raw_ratio, <the server's real ratio, or null without the memory API>]
++ *   OOM_THRESHOLD         - [threshold, <t>, ram_limit, <n>, process_mem_limit, <n>]: the cached
++ *                           ratio at which queries stop and the Redis limits it was computed from
++ *                           (0 means not set). Not affected by RATIO.
+  * ON_OOM IGNORE still disables the checkpoints and the entry guard.
+  */
+ DEBUG_COMMAND(MemoryPressure) {
+@@ -3841,10 +3844,23 @@ DEBUG_COMMAND(MemoryPressure) {
+     return RedisModule_WrongArity(ctx);
+   }
+   const char *op = RedisModule_StringPtrLen(argv[2], NULL);
+-  if (!strcasecmp("RESET", op) || !strcasecmp("STATUS", op)) {
++  if (!strcasecmp("RESET", op) || !strcasecmp("STATUS", op) ||
++      !strcasecmp("OOM_THRESHOLD", op)) {
+     if (argc != 3) {
+       return RedisModule_WrongArity(ctx);
      }
- 
--    void initializeCentroids() {
-+    static void initializeCentroids(size_t dim, std::span<float> centroids,
-+                                    const std::shared_ptr<VecSimAllocator> &allocator) {
-         // The exact finite-d sphere marginal is (1-z*z)^((d-3)/2). With z=sin(theta),
-         // integration weight becomes cos(theta)^(d-2), including the singular d=2 case.
-         // Midpoint quadrature approximates its Lloyd-Max solution; it is not a Gaussian codebook.
-+        // A fixed angular grid can skip entire cells as the mass narrows with dimension.
-+        // cos(theta)^(d-2) <= exp(-(d-2)*theta^2/2), so beyond 40/sqrt(d-2) even the
-+        // upper bound is below the smallest positive double.
-+        const double exponent = static_cast<double>(dim - 2);
-+        const double width = std::min(std::numbers::pi, 80.0 / std::sqrt(exponent));
-         constexpr size_t samples = 32768;
--        vecsim_stl::vector<double> coordinates(samples, allocator_);
--        vecsim_stl::vector<double> weights(samples, allocator_);
--        const size_t levels = centroids_.size();
--        vecsim_stl::vector<double> centers(levels, allocator_);
--        vecsim_stl::vector<double> masses(levels, allocator_);
--        vecsim_stl::vector<double> sums(levels, allocator_);
-+        vecsim_stl::vector<double> coordinates(samples, allocator);
-+        vecsim_stl::vector<double> weights(samples, allocator);
-+        const size_t levels = centroids.size();
-+        vecsim_stl::vector<double> centers(levels, allocator);
-+        vecsim_stl::vector<double> masses(levels, allocator);
-+        vecsim_stl::vector<double> sums(levels, allocator);
-         for (size_t sample = 0; sample < samples; ++sample) {
--            const double theta = std::numbers::pi * ((sample + 0.5) / samples - 0.5);
-+            const double theta = width * ((sample + 0.5) / samples - 0.5);
-             coordinates[sample] = std::sin(theta);
--            weights[sample] = std::pow(std::cos(theta), static_cast<double>(dim_ - 2));
-+            weights[sample] = std::pow(std::cos(theta), exponent);
-         }
-         for (size_t level = 0; level < levels; ++level) {
-             centers[level] = (2.0 * level + 1.0 - levels) / levels *
--                             std::min(1.0, 2.5 / std::sqrt(static_cast<double>(dim_)));
-+                             std::min(1.0, 2.5 / std::sqrt(static_cast<double>(dim)));
-         }
-         bool converged = false;
-         for (unsigned iteration = 0; iteration < 1024; ++iteration) {
-@@ -121,8 +127,8 @@ class TurboQuant {
-         }
-         // Mirroring makes the central midpoint exactly zero, which encode relies on.
-         for (size_t level = 0; level < levels / 2; ++level) {
--            centroids_[levels / 2 + level] = static_cast<float>(centers[levels / 2 + level]);
--            centroids_[levels / 2 - 1 - level] = -centroids_[levels / 2 + level];
-+            centroids[levels / 2 + level] = static_cast<float>(centers[levels / 2 + level]);
-+            centroids[levels / 2 - 1 - level] = -centroids[levels / 2 + level];
-         }
-     }
- 
-@@ -153,7 +159,7 @@ class TurboQuant {
-           code_bytes_(codeBytes(dim_, bits_)), rotation_(allocator_),
-           centroids_(size_t{1} << bits_, allocator_), bias_mean_(dim_, allocator_) {
-         initializeRotation(seed);
--        initializeCentroids();
-+        initializeCentroids(dim_, centroids_, allocator_);
-         setMean(mean);
-     }
- 
-```
-
-**File**: `tests/cpptests/vecsim/unit/test_hnsw_turboquant.cpp` (modified, +21/-0)
-```diff
-@@ -43,6 +43,12 @@ using namespace vecsim::quantization;
- // Friend of HNSWIndex and TieredHNSWIndex, for typed inspection in the tests below.
- class TurboQuantTest : public ::testing::TestWithParam<unsigned> {
- protected:
-+    static std::vector<float> codebook(size_t dim, unsigned bits) {
-+        std::vector<float> centers(size_t{1} << bits);
-+        TurboQuant::initializeCentroids(dim, centers, VecSimAllocator::newVecsimAllocator());
-+        return centers;
++    if (!strcasecmp("OOM_THRESHOLD", op)) {
++      uint64_t ramLimit, processMemLimit;
++      QueryMemory_GetOomLimits(&ramLimit, &processMemLimit);
++      RedisModule_ReplyWithArray(ctx, 6);
++      RedisModule_ReplyWithSimpleString(ctx, "threshold");
++      RedisModule_ReplyWithDouble(ctx, QueryMemory_GetOomThreshold());
++      RedisModule_ReplyWithSimpleString(ctx, "ram_limit");
++      RedisModule_ReplyWithLongLong(ctx, (long long)ramLimit);
++      RedisModule_ReplyWithSimpleString(ctx, "process_mem_limit");
++      RedisModule_ReplyWithLongLong(ctx, (long long)processMemLimit);
++      return REDISMODULE_OK;
 +    }
-+
-     static void expectSelectedKernels(const TurboQuant &codec, unsigned bits) {
-         const auto expected = spaces::GetTurboQuantKernels(bits);
-         EXPECT_EQ(codec.kernels_.query, expected.query);
-@@ -473,6 +479,21 @@ TEST_P(TurboQuantTest, CosineRequiresNormalizedInputOptIn) {
-                 queryReference(codecOf(backend), backend->getDataByInternalId(0), query), 3e-6);
+     if (!strcasecmp("RESET", op)) {
+       QueryMemory_ResetFakePressure();
+       return RedisModule_ReplyWithSimpleString(ctx, "OK");
+```
+
+**File**: `src/module.c` (modified, +3/-2)
+```diff
+@@ -238,10 +238,10 @@ static inline bool checkEnterpriseACL(RedisModuleCtx *ctx, IndexSpec *sp) {
+ static inline bool estimateOOM(void) {
+   const float forcedRatio = QueryMemory_GetForcedRatio();
+   if (forcedRatio >= 0) {
+-    return forcedRatio >= REDIS_MEMORY_OOM_RATIO;
++    return QueryMemory_RatioIsOom(forcedRatio);
+   }
+   // Queries build their results in RAM, and this is the ratio the in-query checkpoints read.
+-  return RedisMemory_GetUsedMemoryRatioEstimate() >= REDIS_MEMORY_OOM_RATIO;
++  return QueryMemory_RatioIsOom(RedisMemory_GetUsedMemoryRatioEstimate());
  }
  
-+TEST_P(TurboQuantTest, LargeDimensionsHaveDistinctSymmetricCentroids) {
-+    for (size_t dim : {size_t{1} << 26, size_t{UINT32_MAX} - 63}) {
-+        SCOPED_TRACE(dim);
-+        ASSERT_TRUE(TurboQuant::dimSupported(dim));
-+        const auto centers = codebook(dim, GetParam());
-+        for (size_t i = 0; i < centers.size(); ++i) {
-+            EXPECT_TRUE(std::isfinite(centers[i]));
-+            EXPECT_EQ(centers[i], -centers[centers.size() - 1 - i]);
-+            if (i > 0) {
-+                EXPECT_LT(centers[i - 1], centers[i]);
-+            }
-+        }
-+    }
+ // OOM guardrail for queries function
+@@ -3791,6 +3791,7 @@ static int RediSearch_InitModuleConfig(RedisModuleCtx *ctx, RedisModuleString **
+     RedisModule_Log(ctx, "warning", "Could not run RedisModule_LoadConfigs(ctx)");
+     return REDISMODULE_ERR;
+   }
++  QueryMemory_UpdateOomThreshold();
+   return REDISMODULE_OK;
+ }
+ 
+```
+
+**File**: `src/notifications.c` (modified, +13/-0)
+```diff
+@@ -17,6 +17,8 @@
+ 
+ #include "config.h"
+ #include "notifications.h"
++#include "query_memory.h"
++#include "util/redis_mem_info.h"
+ #include "disk_events.h"
+ #include "doc_id_meta.h"
+ #include "spec.h"
+@@ -677,8 +679,10 @@ void ConfigChangedCallback(RedisModuleCtx *ctx, RedisModuleEvent eid, uint64_t e
+     return;
+   }
+   RedisModuleConfigChangeV1 *ei = data;
++  bool queryOomLimitChanged = false;
+   for (unsigned int i = 0; i < ei->num_changes; i++) {
+     const char *conf = ei->config_names[i];
++    queryOomLimitChanged |= RedisMemory_IsRatioLimitConfig(conf);
+     if (!strcmp(conf, HIDE_USER_DATA_FROM_LOGS)) {
+       onUpdatedHideUserDataFromLogs(ctx);
+     }
+@@ -687,6 +691,9 @@ void ConfigChangedCallback(RedisModuleCtx *ctx, RedisModuleEvent eid, uint64_t e
+       onUpdatedLogLevel(ctx);
+     }
+   }
++  if (queryOomLimitChanged) {
++    QueryMemory_UpdateOomThreshold();
++  }
+ }
+ 
+ // Set when a subkey subscription attempt has been made and rejected. Stays false until an
+@@ -834,6 +841,8 @@ void RoleChangeCallback(RedisModuleCtx *ctx, RedisModuleEvent eid, uint64_t sube
+     Indexes_SetTempSpecsTimers(TimerOp_Del);
+     break;
+   }
++  // A replica ignores maxmemory, which changes the denominator of the memory ratio.
++  QueryMemory_UpdateOomThreshold();
+ }
+ 
+ void Initialize_RoleChangeNotifications(RedisModuleCtx *ctx) {
+@@ -873,6 +882,8 @@ void RDB_LoadingEvent(RedisModuleCtx *ctx, RedisModuleEvent eid, uint64_t subeve
+     workersThreadPool_OnEventStart();
+     RedisModule_Log(RSDummyContext, "notice", "LOAD start source=%s sst=%s disk=%s", source,
+                     useSst ? "true" : "false", useSst ? "reuse-from-SST" : "rebuild-from-keyspace");
++    // Redis Enterprise gives maxmemory a loading grace (see QueryMemory_UpdateOomThreshold).
++    QueryMemory_UpdateOomThreshold();
+     break;
+   }
+   case REDISMODULE_SUBEVENT_LOADING_SST_START:
+@@ -894,13 +905,15 @@ void RDB_LoadingEvent(RedisModuleCtx *ctx, RedisModuleEvent eid, uint64_t subeve
+     Indexes_EndLoading();
+     RedisModule_Log(RSDummyContext, "notice", "LOAD end disk=%s ok=true",
+                     finishSst ? "reuse-from-SST" : "rebuild-from-keyspace");
++    QueryMemory_UpdateOomThreshold();
+     break;
+   }
+   case REDISMODULE_SUBEVENT_LOADING_FAILED:
+     DiskEvents_LoadingFailed(ctx);
+     workersThreadPool_OnEventEnd(true);
+     Indexes_EndLoading();
+     RedisModule_Log(RSDummyContext, "notice", "LOAD end ok=false");
++    QueryMemory_UpdateOomThreshold();
+     break;
+   default:
+     RS_LOG_ASSERT_FMT(0, "Unknown sub-event %llu", (unsigned long long)subevent);
+```
+
+**File**: `src/query_memory.c` (modified, +66/-1)
+```diff
+@@ -12,13 +12,21 @@
+ #include <stdatomic.h>
+ 
+ #include "config.h"
++#include "module.h"
+ #include "query_error_ffi.h"
+ #include "redismodule.h"
++#include "search_disk.h"
+ #include "util/redis_mem_info.h"
+ 
+ RS_Atomic(uint32_t) QueryMemory_ratioReadInterval = QUERY_MEMORY_RATIO_READ_INTERVAL;
+ RS_Atomic(uint32_t) QueryMemory_pressureArmed = 0;
+ static _Atomic(float) forcedRatio = -1;
++// The ratio at which queries stop, over the denominator of the used-memory ratio estimate. Starts
++// at the default headroom, which is also the answer when no limit is known.
++static _Atomic(float) oomThreshold = 1.0f + DEFAULT_QUERY_OOM_HEADROOM_PCT / 100.0f;
++// The limits oomThreshold was computed from, kept for FT.DEBUG.
++static _Atomic(uint64_t) cachedRamLimit = 0;
++static _Atomic(uint64_t) cachedProcessMemLimit = 0;
+ static _Atomic(uint64_t) pressureAtCall = 0;
+ static _Atomic(uint64_t) checkpointCalls = 0;
+ 
+@@ -70,6 +78,63 @@ static bool isPressureAtThisCall(void) {
+   return atomic_fetch_add_explicit(&checkpointCalls, 1, memory_order_relaxed) + 1 == at;
+ }
+ 
++float QueryMemory_ComputeOomThreshold(uint64_t ramLimit, uint64_t processMemLimit,
++                                      uint32_t headroomPct, uint32_t processMemPct) {
++  // Computed in doubles and rounded to float once, so 18% gives exactly 1.18f.
++  const double headroom = 1.0 + headroomPct / 100.0;
++  const double share = processMemPct / 100.0;
++  if (processMemLimit == 0) {
++    // Redis divides by ramLimit (or by nothing, and the estimate is 0).
++    return (float)headroom;
++  }
++  if (ramLimit == 0 || processMemLimit < ramLimit) {
++    // Redis divides by processMemLimit. A set ramLimit is above it, so its headroom never binds.
++    return (float)share;
++  }
++  // Redis divides by ramLimit: the headroom, but never past the share of processMemLimit.
++  return (float)fmin(headroom, share * (double)processMemLimit / (double)ramLimit);
 +}
 +
- TEST_P(TurboQuantTest, RestoredCentroidsMustBeSymmetric) {
-     const unsigned bits = GetParam();
-     constexpr size_t dim = 64;
++void QueryMemory_SetOomThreshold(float threshold) {
++  atomic_store_explicit(&oomThreshold, threshold, memory_order_relaxed);
++}
++
++float QueryMemory_GetOomThreshold(void) {
++  return atomic_load_explicit(&oomThreshold, memory_order_relaxed);
++}
++
++void QueryMemory_GetOomLimits(uint64_t* ramLimit, uint64_t* processMemLimit) {
++  *ramLimit = atomic_load_explicit(&cachedRamLimit, memory_order_relaxed);
++  *processMemLimit = atomic_load_explicit(&cachedProcessMemLimit, memory_order_relaxed);
++}
++
++void QueryMemory_RecomputeOomThreshold(void) {
++  // Atomic because CONFIG SET on the main thread writes them while queries read the threshold.
++  const uint32_t headroomPct =
++      __atomic_load_n(&RSGlobalConfig.queryOomHeadroomPct, __ATOMIC_RELAXED);
++  const uint32_t processMemPct =
++      __atomic_load_n(&RSGlobalConfig.queryOomProcessMemPct, __ATOMIC_RELAXED);
++  uint64_t ramLimit, processMemLimit;
++  QueryMemory_GetOomLimits(&ramLimit, &processMemLimit);
++  QueryMemory_SetOomThreshold(
++      QueryMemory_ComputeOomThreshold(ramLimit, processMemLimit, headroomPct, processMemPct));
++}
++
++void QueryMemory_UpdateOomThreshold(void) {
++  if (!RSDummyContext) {
++    return;
++  }
++  const RedisMemoryLimits limits =
++      RedisMemory_GetRatioLimits(RSDummyContext, SearchDisk_IsEnabled());
++  atomic_store_explicit(&cachedRamLimit, limits.ram, memory_order_relaxed);
++  atomic_store_explicit(&cachedProcessMemLimit, limits.processMem, memory_order_relaxed);
++  QueryMemory_RecomputeOomThreshold();
++}
++
++bool QueryMemory_RatioIsOom(float ratio) {
++  return ratio >= QueryMemory_GetOomThreshold();
++}
++
+ static float readRatio(void) {
+   const float forced = QueryMemory_GetForcedRatio();
+   return forced >= 0 ? forced : RedisMemory_GetUsedMemoryRatioEstimate();
+@@ -84,7 +149,7 @@ static bool oomPolicyIsIgnore(void) {
+ 
+ // The memory read of a checkpoint: requests the memory stop under pressure.
+ static bool memoryStops(QueryRequestLimits *limits, bool forcedPressure) {
+-  if (oomPolicyIsIgnore() || !(forcedPressure || readRatio() >= REDIS_MEMORY_OOM_RATIO)) {
++  if (oomPolicyIsIgnore() || !(forcedPressure || QueryMemory_RatioIsOom(readRatio()))) {
+     return false;
+   }
+   if (limits) {
+```
+
+**File**: `src/query_memory.h` (modified, +43/-2)
+```diff
+@@ -28,7 +28,7 @@ extern "C" {
+  * memory on every call and ignores the checkpoint counter and AT_CALL.
+  *
+  * Returns true when the query should stop: a memory stop was already
+- * requested, or this call found memory at or above REDIS_MEMORY_OOM_RATIO, in which case it
++ * requested, or this call found memory at or above the OOM threshold, in which case it
+  * requests a memory stop first. Memory is read when the request's memory.counter reaches
+  * QUERY_MEMORY_RATIO_READ_INTERVAL, so calls from all sites of a request add up; the read resets
+  * it. The other calls only read the request's flags. `limits` must not be NULL.
+@@ -79,11 +79,52 @@ static inline bool QueryMemory_Checkpoint(QueryRequestLimits *limits) {
+   return QueryMemory_ReadAndReset(limits, false);
+ }
+ 
++/**
++ * Whether `ratio`, the used-memory ratio estimate, is out of memory: at or above the cached OOM
++ * threshold (see QueryMemory_ComputeOomThreshold). Any thread.
++ */
++bool QueryMemory_RatioIsOom(float ratio);
++
++/**
++ * The ratio at which queries stop. `ramLimit` is maxmemory, or bigredis-max-ram on Flex, and
++ * `processMemLimit` is max-process-mem, the per-node cap Redis Enterprise sets; 0 means not set.
++ * Queries stop at the smaller of `ramLimit` * (1 + `headroomPct` / 100) and `processMemLimit` *
++ * `processMemPct` / 100, expressed as a ratio over the denominator Redis uses for the used-memory
++ * ratio estimate: the smaller of the two that is set. With neither set the estimate is 0, and the
++ * result is 1 + `headroomPct` / 100. Pure.
++ */
++float QueryMemory_ComputeOomThreshold(uint64_t ramLimit, uint64_t processMemLimit,
++                                      uint32_t headroomPct, uint32_t processMemPct);
++
++/**
++ * Reads the Redis limits (RedisMemory_GetRatioLimits), caches them, and recomputes the OOM
++ * threshold. Main thread only; called on load and on config, role and loading changes. Redis
++ * refreshes its own denominator for the role, loading and importing on its next cron tick, so the
++ * two can disagree until then.
++ */
++void QueryMemory_UpdateOomThreshold(void);
++
++/**
++ * Recomputes the OOM threshold from the cached limits, for the query OOM config setters: a
++ * CONFIG SET that fails rolls back with no config change event, so they must not read Redis.
++ * Main thread only.
++ */
++void QueryMemory_RecomputeOomThreshold(void);
++
++/** Overrides the cached OOM threshold until the next QueryMemory_UpdateOomThreshold. */
++void QueryMemory_SetOomThreshold(float threshold);
++
++/** The cached OOM threshold. */
++float QueryMemory_GetOomThreshold(void);
++
++/** The limits the cached OOM threshold was computed from; 0 means not set. */
++void QueryMemory_GetOomLimits(uint64_t* ramLimit, uint64_t* processMemLimit);
++
+ /** QueryMemory_Checkpoint as a linked symbol, for callers that cannot inline it (Rust). */
+ bool QueryMemory_CheckpointExtern(QueryRequestLimits *limits);
+ 
+ /**
+- * Reads memory now and returns whether it is at or above REDIS_MEMORY_OOM_RATIO, ignoring any
++ * Reads memory now and returns whether it is at or above the OOM threshold, ignoring any
+  * stop already requested. Counts no checkpoint call, requests no stop, and ignores AT_CALL
+  * pressure (a forced ratio is honoured). False under ON_OOM IGNORE. Any thread, with or without
+  * the GIL.
+```
+
+**File**: `src/redisearch_rs/c_entrypoint/iterators_ffi/tests/vector_range_memory.rs` (modified, +1/-1)
+```diff
+@@ -36,7 +36,7 @@ fn memory_stopped(index: &TestIndex) -> bool {
+ fn range_query_under_memory_pressure_stops_for_oom_then_eof() {
+     let index = TestIndex::flat(100, 4);
+     let query = uniform_blob(50.0, 4);
+-    let _pressure = FakeMemoryPressure::forced_ratio(1.0);
++    let _pressure = FakeMemoryPressure::forced_ratio(2.0);
+ 
+     let mut it = common::range_iterator(&index, &query, 400.0, VecSimQueryReply_Order_BY_ID, true);
+     assert!(matches!(it.read(), Err(RQEIteratorError::Stopped)));
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #13095** (2026-12-24): [MOD-20203] Index the keys imported before FT.CREATE when the importing shard holds no other keys (@JoanFM)
+- **PR #13094** (2026-12-27): [MOD-22320] Keep renamed documents searchable during the initial index scan (@Itzikvaknin)
 - **PR #13093** (2026-12-24): Allow ULP rounding in the constant-leaf bound test against the C scorers (@JoanFM)
 - **PR #13092** (2026-12-24): [MOD-20203] Index the keys imported before FT.CREATE when an index is created during a slot migration (@JoanFM)
 - **PR #13082** (2026-12-23): [MOD-22356] Reject SVS GRAPH_MAX_DEGREE outside the supported range at FT.CREATE (@GuyAv46)
 - **PR #13080** (2026-12-23): [MOD-17192] Fix TurboQuant index creation at large vector dimensions (@dor-forer)
-- **PR #13079** (2026-12-24): Allow rounding in the score-threshold read assertion (@JoanFM)
 
 ---
 
@@ -2245,33 +2440,57 @@ Narrow the sampling interval as dimension grows so the TurboQuant codebook retai
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [MOD-22163] Fix prefix and contains queries missing terms after GC removes a ter
+## X. [MOD-22255] Add headroom above the memory limit before the query guard stops que
 
 **RULE**:
-When implementing operations in `src/trie/trie_node.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RediSearch/RediSearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/config.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RediSearch/RediSearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7965120d`: [MOD-22163] Fix prefix and contains queries missing terms after GC removes a term with longer terms below it. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b5a86530`: [MOD-22255] Add headroom above the memory limit before the query guard stops queries. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/trie/trie_node.c`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/config.c`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        // A deleted node is kept while it has 2+ children, so in prefix mode it still
-        // roots live terms; only an exact lookup must treat it as absent.
-        return (exact && __trieNode_isDeleted(n)) ? NULL : n;
+#include "query_memory.h"
+// search-_query-oom-headroom-pct and search-_query-oom-process-mem-pct
+static int set_query_oom_pct(const char *name, long long val, void *privdata,
+                             RedisModuleString **err) {
+  REDISMODULE_NOT_USED(name);
+  REDISMODULE_NOT_USED(err);
+  // Atomic so a reader on another thread never sees a torn value.
+  __atomic_store_n((uint32_t *)privdata, (uint32_t)val, __ATOMIC_RELAXED);
+  // From the cached limits: the Redis limits may be mid CONFIG SET (see
+  // QueryMemory_RecomputeOomThreshold).
+  QueryMemory_RecomputeOomThreshold();
+  return REDISMODULE_OK;
+}
+
+  RM_TRY(
+    RedisModule_RegisterNumericConfig(
+      ctx, "search-_query-oom-headroom-pct", DEFAULT_QUERY_OOM_HEADROOM_PCT,
+      REDISMODULE_CONFIG_DEFAULT | REDISMODULE_CONFIG_HIDDEN | REDISMODULE_CONFIG_UNPREFIXED,
+      0, MAX_QUERY_OOM_HEADROOM_PCT, get_uint_numeric_config, set_query_oom_pct, NULL,
+      (void *)&(RSGlobalConfig.queryOomHeadroomPct)
+    )
+  )
+
+  RM_TRY(
+    RedisModule_RegisterNumericConfig(
+      ctx, "search-_query-oom-process-mem-pct", DEFAULT_QUERY_OOM_PROCESS_MEM_PCT,
+      REDISMODULE_CONFIG_DEFAULT | REDISMODULE_CONFIG_HIDDEN | REDISMODULE_CONFIG_UN
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        return __trieNode_isDeleted(n) ? NULL : n;
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7965120d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b5a86530` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

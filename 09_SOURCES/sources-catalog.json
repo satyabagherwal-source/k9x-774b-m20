@@ -55,8 +55,8 @@
     "sourceUrl": "https://huggingface.co/BAAI/bge-large-en-v1.5",
     "sourceVersion": "hf-baai-bge-large-en-v1.5",
     "license": "Open-Source",
-    "contentHash": "0f32d2ef3d6d7b3e254da7bb5dcacff9aab965283469ef402c9e0c2f72e6b12a",
-    "lastHarvestedAt": "2026-12-24T19:37:07.578Z",
+    "contentHash": "1d5eb9c190e61d929917bb672e2849f12a53bc87663b175f9f68ec94a35134d8",
+    "lastHarvestedAt": "2026-12-27T18:57:12.054Z",
     "learningId": "learn-huggingface-baai-bge-large-en-v1-5"
   },
   "hf-zai-org-glm-5.3": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "4ba0a5a7",
+    "sourceVersion": "ab0daeb1",
     "license": "Apache-2.0",
-    "contentHash": "eae506be8929759d3cf714269d71aeb597b766a420d2f168a43f1def8250c080",
-    "lastHarvestedAt": "2026-12-27T17:14:42.410Z",
+    "contentHash": "2abf79f1a6b6ae2bba9631fb968242d41aa913d18a6960c0d7157b60d63492fd",
+    "lastHarvestedAt": "2026-12-27T18:57:30.274Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -6023,10 +6023,10 @@
     "repository": "RediSearch/RediSearch",
     "platform": "github",
     "sourceUrl": "https://github.com/RediSearch/RediSearch",
-    "sourceVersion": "578cfabd",
+    "sourceVersion": "b5a86530",
     "license": "NOASSERTION",
-    "contentHash": "b56c6b7777271e0fcbd319545606f93e8e54a520d2bebd97960ec36898c4ee19",
-    "lastHarvestedAt": "2026-12-24T19:37:23.330Z",
+    "contentHash": "8d379de625655ba0620e881c23b7cd96b4f979e14a5ccecf9820133c64ece902",
+    "lastHarvestedAt": "2026-12-27T18:57:27.084Z",
     "learningId": "learn-github-redisearch-redisearch"
   },
   "taiga-family-taiga-ui": {

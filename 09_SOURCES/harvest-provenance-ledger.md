@@ -22255,3 +22255,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-bingsu-adetailer` | `https://huggingface.co/Bingsu/adetailer` | `hf-bingsu-` | Multi-dimensional audit evidence | 2026-12-27T18:08:10.647Z |
 | `learn-huggingface-lilylilith-qi_2-1_anyangle` | `https://huggingface.co/lilylilith/QI_2.1_AnyAngle` | `hf-lilylil` | Multi-dimensional audit evidence | 2026-12-27T18:33:18.848Z |
 | `learn-github-onejs-one` | `https://github.com/onejs/one` | `91fae410` | Multi-dimensional audit evidence | 2026-12-27T18:33:26.675Z |
+| `learn-huggingface-baai-bge-large-en-v1-5` | `https://huggingface.co/BAAI/bge-large-en-v1.5` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-27T18:57:12.054Z |
+| `learn-github-redisearch-redisearch` | `https://github.com/RediSearch/RediSearch` | `b5a86530` | Multi-dimensional audit evidence | 2026-12-27T18:57:27.084Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `ab0daeb1` | Multi-dimensional audit evidence | 2026-12-27T18:57:30.274Z |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-27T18:33:26.687Z",
+  "last_updated": "2026-12-27T18:57:30.287Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1715,14 +1715,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-baai-bge-large-en-v1-5",
-      "content_hash": "0f32d2ef3d6d7b3e254da7bb5dcacff9aab965283469ef402c9e0c2f72e6b12a",
-      "verified_at": "2026-12-24T19:37:07.587Z",
+      "content_hash": "1d5eb9c190e61d929917bb672e2849f12a53bc87663b175f9f68ec94a35134d8",
+      "verified_at": "2026-12-27T18:57:12.065Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T19:37:07.587Z"
+      "last_updated": "2026-12-27T18:57:12.065Z"
     },
     "zai-org/GLM-5.3": {
       "repository": "zai-org/GLM-5.3",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "eae506be8929759d3cf714269d71aeb597b766a420d2f168a43f1def8250c080",
-      "verified_at": "2026-12-27T17:14:42.420Z",
+      "content_hash": "2abf79f1a6b6ae2bba9631fb968242d41aa913d18a6960c0d7157b60d63492fd",
+      "verified_at": "2026-12-27T18:57:30.286Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T17:14:42.420Z"
+      "last_updated": "2026-12-27T18:57:30.286Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -9156,14 +9156,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-redisearch-redisearch",
-      "content_hash": "b56c6b7777271e0fcbd319545606f93e8e54a520d2bebd97960ec36898c4ee19",
-      "verified_at": "2026-12-24T19:37:23.339Z",
+      "content_hash": "8d379de625655ba0620e881c23b7cd96b4f979e14a5ccecf9820133c64ece902",
+      "verified_at": "2026-12-27T18:57:27.095Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T19:37:23.339Z"
+      "last_updated": "2026-12-27T18:57:27.095Z"
     },
     "taiga-family/taiga-ui": {
       "repository": "taiga-family/taiga-ui",

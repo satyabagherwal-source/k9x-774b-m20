@@ -22222,3 +22222,6 @@
 | `CYCLE-20261227-VUKV` | `2026-12-27T18:08:10.639Z` | `Bingsu/adetailer` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-bingsu-adetailer-learnings.md` | Yes (`52d3e74f...`) |
 | `CYCLE-20261227-S6BE` | `2026-12-27T18:33:18.842Z` | `lilylilith/QI_2.1_AnyAngle` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lilylilith-qi_2.1_anyangle-learnings.md` | Yes (`a05cadb5...`) |
 | `CYCLE-20261227-SCCT` | `2026-12-27T18:33:26.669Z` | `onejs/one` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16177` | Yes (`06f40ff9...`) |
+| `CYCLE-20261227-MW6O` | `2026-12-27T18:57:12.048Z` | `BAAI/bge-large-en-v1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-large-en-v1.5-learnings.md` | Yes (`1d5eb9c1...`) |
+| `CYCLE-20261227-N7S4` | `2026-12-27T18:57:27.076Z` | `RediSearch/RediSearch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16178` | Yes (`8d379de6...`) |
+| `CYCLE-20261227-NA8S` | `2026-12-27T18:57:30.268Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16179` | Yes (`2abf79f1...`) |

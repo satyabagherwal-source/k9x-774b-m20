@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T20:17:47.033Z",
+  "timestamp": "2026-12-27T18:57:36.825Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-redisearch-redisearch-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [redisearch-redisearch-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T20:17:47.033Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-27T18:57:36.825Z`  
 > **Learning ID**: `LEARN-EVO-redisearch-redisearch-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from redisearch-redisearch-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/redisearch-redisearch-learnings.md`  
 > **Source**: github ([https://github.com/RediSearch/RediSearch](https://github.com/RediSearch/RediSearch))  
-> **Source Version**: `02971700`  
+> **Source Version**: `b5a86530`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T20:17:38.624Z  
+> **Timestamp**: 2026-12-27T18:57:24.990Z  
 > **Learning ID**: `learn-github-redisearch-redisearch`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/redisearch-redisearch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/RediSearch/RediSearch](https://github.com/RediSearch/RediSearch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T20:17:38.618Z  
+> **Harvest Timestamp**: 2026-12-27T18:57:24.983Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A query and indexing engine for Redis, providing secondary indexing, full-text search, vector similarity search and aggregations.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 6255 stars
+- **Stars / Engagement**: 6256 stars
 
 ---
 
@@ -1988,579 +1988,453 @@ export interface Profile<X = {}> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a5919ebe` (2026-12-20)
-**Commit Message**: [MOD-21506] Fix a crash when loading a schema with an empty field name (#12930)
+### Incident Patch 1: `b5a86530` (2026-12-27)
+**Commit Message**: [MOD-22255] Add headroom above the memory limit before the query guard stops queries (#13019)
 
-* Reject an empty or unterminated field string when loading a schema
+* Add configurable headroom to the query memory guard
 
-Field names and paths are saved with their terminating NUL. The loader
-asserted that the saved length was non-zero, so a schema whose field string
-was empty took the server down instead of failing the load, and a string
-without the NUL lost its last byte. Treat both as malformed input and fail
-the load the way a short read does; RESTORE then answers 'Bad data format'.
+Queries stopped at a used-memory ratio of exactly 1.0, but a shard that
+evicts (RoR) or has a full Flex RAM tier sits at or slightly above 1.0
+while healthy, so healthy shards failed queries. The threshold is now
+1.0 + search-_query-oom-headroom-pct / 100 (hidden, default 50, 0 to
+1000, settable at runtime, also via FT.CONFIG), shared by the entry
+guard and every in-query checkpoint through QueryMemory_OomThreshold.
 
-The flag that chose whether to drop the NUL was true at every call site, so
-it is removed.
+A trip logs a warning with the ratio, threshold and check point, at
+most once per 10 s per process.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* Restore the valid payload with _FT._RESTOREIFNX in the field-string test
-
-A plain RESTORE of a valid index payload stores the loaded index as a key
-whose free callback does nothing, so the index was never freed and
-LeakSanitizer failed the sanitizer job. _FT._RESTOREIFNX goes through the
-same loader and registers the index, which is then freed normally.
+Flow tests that forced a ratio of exactly 1 now force 2.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
----------
+* Drop trip logging and trim tests for the query OOM headroom
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `src/rdb.h` (modified, +21/-15)
+* Register the query OOM headroom only as a Redis config
+
+New configs get no legacy FT.CONFIG alias. Drop the _QUERY_OOM_HEADROOM_PCT
+FT.CONFIG name, its legacy setter and getter, and move its pytest coverage to
+the config-only numeric table, which also checks that the legacy name is
+rejected.
+
+Co-Auth
+
+**File**: `src/config.c` (modified, +32/-0)
 ```diff
-@@ -11,21 +11,27 @@
+@@ -29,6 +29,7 @@
+ #include "gc/gc.h"
+ #include "obfuscation/hidden.h"
+ #include "query_error_ffi.h"
++#include "query_memory.h"
+ #include "query_types.h"
+ #include "result_processor.h"
+ #include "rmutil/rm_assert.h"
+@@ -188,6 +189,19 @@ static int set_uint_numeric_config(const char *name, long long val,
+   return REDISMODULE_OK;
+ }
  
- // For rdb short read
- 
--#define LoadStringBufferAlloc_IOErrors(rdb, ptr, len, exclude_null_delimiter_from_len, cleanup_exp)  \
--do {                                                                \
--  size_t tmp_len;                                                   \
--  size_t *tmp_len_ptr = len ? len : &tmp_len;                       \
--  char *oldbuf = RedisModule_LoadStringBuffer(rdb, tmp_len_ptr);    \
--  if (RedisModule_IsIOError(rdb)) {                                 \
--    cleanup_exp;                                                    \
--  }                                                                 \
--  RS_ASSERT(oldbuf);                                                \
--  RedisModule_Assert(*tmp_len_ptr);                                 \
--  ptr = rm_malloc(*tmp_len_ptr);                                    \
--  memcpy(ptr, oldbuf, *tmp_len_ptr);                                \
--  *tmp_len_ptr -= exclude_null_delimiter_from_len;                  \
--  RedisModule_Free(oldbuf);                                         \
--} while (0)
-+// Load a string saved with its terminating NUL into an rm_malloc'd copy, and set *len to its length
-+// without that NUL. The bytes come from RDB or RESTORE input, so a value that is empty or does not
-+// end in NUL is malformed: it runs cleanup_exp, as a short read does, rather than asserting.
-+#define LoadStringBufferAlloc_IOErrors(rdb, ptr, len, cleanup_exp) \
-+  do {                                                             \
-+    size_t tmp_len;                                                \
-+    size_t *tmp_len_ptr = len ? len : &tmp_len;                    \
-+    char *oldbuf = RedisModule_LoadStringBuffer(rdb, tmp_len_ptr); \
-+    if (RedisModule_IsIOError(rdb)) {                              \
-+      cleanup_exp;                                                 \
-+    }                                                              \
-+    RS_ASSERT(oldbuf);                                             \
-+    if (*tmp_len_ptr == 0 || oldbuf[*tmp_len_ptr - 1] != '\0') {   \
-+      RedisModule_Free(oldbuf);                                    \
-+      cleanup_exp;                                                 \
-+    }                                                              \
-+    ptr = rm_malloc(*tmp_len_ptr);                                 \
-+    memcpy(ptr, oldbuf, *tmp_len_ptr);                             \
-+    *tmp_len_ptr -= 1;                                             \
-+    RedisModule_Free(oldbuf);                                      \
-+  } while (0)
- 
- #define LoadStringBuffer_IOError(rdb, len_ptr, cleanup_exp)     \
-   ({                                                            \
-```
-
-**File**: `src/spec.c` (modified, +3/-3)
-```diff
-@@ -2971,7 +2971,7 @@ int bit(t_fieldMask id) {
- static int FieldSpec_RdbLoadCompat8(RedisModuleIO *rdb, FieldSpec *f, int encver) {
-   char* name = NULL;
-   size_t len = 0;
--  LoadStringBufferAlloc_IOErrors(rdb, name, &len, true, goto fail);
-+  LoadStringBufferAlloc_IOErrors(rdb, name, &len, goto fail);
-   f->fieldName = NewHiddenString(name, len, false);
-   // These encodings predate field paths; a field without one uses its name, as elsewhere.
-   f->fieldPath = f->fieldName;
-@@ -3079,7 +3079,7 @@ static int FieldSpec_RdbLoad(RedisModuleIO *rdb, FieldSpec *f, StrongRef sp_ref,
-   char* name = NULL;
-   size_t len = 0;
-   uint64_t types = 0;
--  LoadStringBufferAlloc_IOErrors(rdb, name, &len, true, goto fail);
-+  LoadStringBufferAlloc_IOErrors(rdb, name, &len, goto fail);
-   if (memchr(name, '\0', len)) {
-     rm_free(name);
-     goto fail;
-@@ -3088,7 +3088,7 @@ static int FieldSpec_RdbLoad(RedisModuleIO *rdb, FieldSpec *f, StrongRef sp_ref,
-   f->fieldPath = f->fieldName;
-   if (encver >= INDEX_JSON_VERSION) {
-     if (LoadUnsigned_IOError(rdb, goto fail) == 1) {
--      LoadStringBufferAlloc_IOErrors(rdb, name, &len, true, goto fail);
-+      LoadStringBufferAlloc_IOErrors(rdb, name, &len, goto fail);
-       if (memchr(name, '\0', len)) {
-         rm_free(name);
-         goto fail;
-```
-
-**File**: `tests/pytests/test_index.py` (modified, +37/-0)
-```diff
-@@ -6,6 +6,7 @@
- # GNU Affero General Public License v3 (AGPLv3).
- 
- from common import *
-+from test_legacy_module_types import _binary_conn, _dump_payload, _module_string
- 
- def validate_spec_invidx_info(env, expected_reply, msg, depth=0):
-     debug_output = env.cmd(debug_cmd(), "SPEC_INVIDXES_INFO", "idx")
-@@ -313,6 +314,42 @@ def test_restore_schema_of_existing_aliased_index(env: Env):
-     env.expect('FT.SEARCH', 'a1', 'hello', 'NOCONTENT').equal([1, 'doc:1'])
-     env.assertEqual(sorted(env.cmd('FT.ALIASLIST', 'idx')), ['a1', 'a2'])
- 
-+@skip(cluster=True)
-+def test_restore_rejects_field_strings_without_terminating_nul(env: Env):
-+    """Field names and paths are saved with their terminating NUL. A RESTORE payload whose field
-+    string is empty, or does not end in NUL, is malformed: RESTORE must reject it and the server must
-+    keep running, instead of the loader asserting on the empty string and exiting."""
-+    skipOnExistingEnv(env)
-+    conn = _binary_conn(env)
-+    # `p AS title` saves the path `p` after the name `title`, so both strings are in the payload.
-+    env.expect('FT.CREATE', 'idx', 'SCHEMA', 'p', 'AS', 'title', 'TEXT').ok()
-+    dump, encode = env.cmd(debug_cmd(), 'DUMP_SCHEMA', 'idx', NEVER_DECODE=True)
-+    encver = int(encode)
-+    env.expect('FT.DROPINDEX', 'idx').ok()
++// search-_query-oom-headroom-pct and search-_query-oom-process-mem-pct
++static int set_query_oom_pct(const char *name, long long val, void *privdata,
++                             RedisModuleString **err) {
++  REDISMODULE_NOT_USED(name);
++  REDISMODULE_NOT_USED(err);
++  // Atomic so a reader on another thread never sees a torn value.
++  __atomic_store_n((uint32_t *)privdata, (uint32_t)val, __ATOMIC_RELAXED);
++  // From the cached limits: the Redis limits may be mid CONFIG SET (see
++  // QueryMemory_RecomputeOomThreshold).
++  QueryMemory_RecomputeOomThreshold();
++  return REDISMODULE_OK;
++}
 +
-+    name, path = _module_string(b'title\x00'), _module_string(b'p\x00')
-+    for saved in (name, path):
-+        env.assertEqual(dump.count(saved), 1, message=saved)
-+    malformed = {
-+        'empty name': dump.replace(name, _module_string(b'')),
-+        'name without NUL': dump.replace(name, _module_string(b'title')),
-+        'empty path': dump.replace(path, _module_string(b'')),
-+        'path without NUL': dump.replace(path, _module_string(b'p')),
-+    }
-+    for case, body in malformed.items():
-+        key = 'bad:' + case
-+        env.expect('RESTORE', key, 0, _dump_payload(conn, 'ft_index0', body, encver)) \
-+           .error().contains('Bad data format')
-+        env.assertEqual(conn.execute_command('EXISTS', key), 0, message=case)
-+        env.assertTrue(env.isUp(), message=case)
-+    env.expect('FT._LIST').equal([])
+ // Preserve the accepted range of settings whose storage narrowed from long long.
+ static uint32_t clampUint32Config(const char *name, long long val) {
+   if (val > UINT32_MAX) {
+@@ -2624,6 +2638,24 @@ int RegisterModuleConfig_Local(RedisModuleCtx *ctx) {
+     )
+   )
+ 
++  RM_TRY(
++    RedisModule_RegisterNumericConfig(
++      ctx, "search-_query-oom-headroom-pct", DEFAULT_QUERY_OOM_HEADROOM_PCT,
++      REDISMODULE_CONFIG_DEFAULT | REDISMODULE_CONFIG_HIDDEN | REDISMODULE_CONFIG_UNPREFIXED,
++      0, MAX_QUERY_OOM_HEADROOM_PCT, get_uint_numeric_config, set_query_oom_pct, NULL,
++      (void *)&(RSGlobalConfig.queryOomHeadroomPct)
++    )
++  )
 +
-+    # The unmodified payload restores, so the rejections above come from the field strings. A plain
-+    # RESTORE of a valid payload would store the index as a key that is never freed.
-+    env.cmd('DEBUG', 'MARK-INTERNAL-CLIENT')
-+    env.expect('_FT._RESTOREIFNX', 'SCHEMA', encode, dump).ok()
-+    env.expect('FT._LIST').equal(['idx'])
++  RM_TRY(
++    RedisModule_RegisterNumericConfig(
++      ctx, "search-_query-oom-process-mem-pct", DEFAULT_QUERY_OOM_PROCESS_MEM_PCT,
++      REDISMODULE_CONFIG_DEFAULT | REDISMODULE_CONFIG_HIDDEN | REDISMODULE_CONFIG_UNPREFIXED,
++      1, 100, get_uint_numeric_config, set_query_oom_pct, NULL,
++      (void *)&(RSGlobalConfig.queryOomProcessMemPct)
++    )
++  )
 +
- @skip(cluster=True)
- def test_forward_index_reuse_after_large_document(env: Env):
-     """Documents indexed after one with enough unique terms to make the pooled forward index release
+   RM_TRY(
+     RedisModule_RegisterNumericConfig(
+       ctx, "search-indexer-yield-every-ops", DEFAULT_INDEXER_YIELD_EVERY_OPS,
 ```
 
----
-
-### Incident Patch 2: `47b94c21` (2026-12-20)
-**Commit Message**: Fix data race in VecSim log timestamp formatting (#13043)
-
-Use localtime_r in the VecSim log formatter
-
-createLogString called std::localtime, which returns a pointer into a
-buffer shared by all threads. Indexes log from several threads at once
-(for example a FLAT resize on one thread while another replaces the HNSW
-entry point), so concurrent log calls race on that buffer and on libc's
-timezone state. ThreadSanitizer reports it in multithreaded index tests.
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `src/vecsim/vec_sim_interface.cpp` (modified, +5/-2)
+**File**: `src/config.h` (modified, +15/-0)
 ```diff
-@@ -43,9 +43,12 @@ static std::string createLogString(const char *level, const char *message) {
-     auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(now.time_since_epoch()) % 1000;
- 
-     // Format timestamp
--    std::tm *tm_info = std::localtime(&time_t);
-+    // localtime_r, not std::localtime: indexes log from several threads at once, and
-+    // std::localtime returns a pointer into a buffer shared by all threads.
-+    std::tm tm_info;
-+    localtime_r(&time_t, &tm_info);
-     char timestamp[100];
--    std::strftime(timestamp, sizeof(timestamp), "%Y-%m-%d %H:%M:%S", tm_info);
-+    std::strftime(timestamp, sizeof(timestamp), "%Y-%m-%d %H:%M:%S", &tm_info);
- 
-     // Format log entry
-     std::ostringstream oss;
+@@ -239,6 +239,11 @@ typedef struct {
+   // Set how much time after OOM is detected we should wait to enable the resource manager to
+   // allocate more memory. In Flex, how much time after OOM is detected to enable some RAM to be recovered
+   uint32_t bgIndexingOomPauseTimeBeforeRetry;
++  // Percent above a full memory limit at which queries are stopped for OOM.
++  uint32_t queryOomHeadroomPct;
++  // Percent of the Redis Enterprise per-node process memory cap (`max-process-mem`) at which
++  // queries are stopped for OOM.
++  uint32_t queryOomProcessMemPct;
+   // Minimum delay before checking trimming state after slot migration (in milliseconds)
+   uint32_t minTrimDelayMS;
+   // Maximum delay before enabling trimming after slot migration (in milliseconds)
+@@ -460,6 +465,14 @@ static_assert(MAX_GC_THREADS <= UINT8_MAX, "search-gc-threads is kept in a byte"
+ #define BM25STD_TANH_FACTOR_MAX 10000
+ #define BM25STD_TANH_FACTOR_MIN 1
+ #define DEFAULT_BG_OOM_PAUSE_TIME_BEFOR_RETRY 5
++// A shard that evicts (RoF: whose RAM tier is full) sits at or slightly above a ratio of 1.0 while
++// healthy, so a query guard at exactly 1.0 fails queries on healthy shards.
++#define DEFAULT_QUERY_OOM_HEADROOM_PCT 50
++// 11x the limit: far past it the process is gone before the guard matters, so this is "off".
++#define MAX_QUERY_OOM_HEADROOM_PCT 1000
++// Redis Enterprise sets max-process-mem to what the node can give the shard while keeping its own
++// reserve back, so queries stop at the cap itself. Lower it to stop earlier.
++#define DEFAULT_QUERY_OOM_PROCESS_MEM_PCT 100
+ #define DEFAULT_INDEXER_YIELD_EVERY_OPS 1000
+ #define DEFAULT_BG_INDEX_SLEEP_DURATION_US 1
+ #define DEFAULT_SHARD_WINDOW_RATIO 1.0
+@@ -541,6 +554,8 @@ static_assert(DISK_ASYNC_READ_POOL_SIZE_MAX * DISK_ASYNC_READ_QUEUE_FACTOR_MAX <
+     .indexingMemoryLimit = DEFAULT_INDEXING_MEMORY_LIMIT,                      \
+     .requestConfigParams.BM25STD_TanhFactor = DEFAULT_BM25STD_TANH_FACTOR,     \
+     .bgIndexingOomPauseTimeBeforeRetry = DEFAULT_BG_OOM_PAUSE_TIME_BEFOR_RETRY,\
++    .queryOomHeadroomPct = DEFAULT_QUERY_OOM_HEADROOM_PCT,                     \
++    .queryOomProcessMemPct = DEFAULT_QUERY_OOM_PROCESS_MEM_PCT,                \
+     .indexerYieldEveryOpsWhileLoading = DEFAULT_INDEXER_YIELD_EVERY_OPS,       \
+     .bgIndexingSleepDurationMicroseconds = DEFAULT_BG_INDEX_SLEEP_DURATION_US, \
+     .requestConfigParams.oomPolicy = DEFAULT_OOM_POLICY,                       \
 ```
 
----
-
-### Incident Patch 3: `14edc3b6` (2026-12-21)
-**Commit Message**: [MOD-20956] Revert the TEXT, TAG and VECTOR diagnostics in FT.INFO (#13037)
-
-This reverts commit d04ae111a (#13007).
-
-Review after the merge questioned whether these column-family and
-compaction counters belong in FT.INFO: they describe storage-engine
-internals and may fit a debug command better. They are removed until
-that is decided.
-
-The tree is identical to master before that commit. The paired
-Enterprise change was not merged, so nothing else needs reverting.
-
-Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-**File**: `src/coord/info_command.c` (modified, +0/-19)
+**File**: `src/debug_commands.c` (modified, +17/-1)
 ```diff
-@@ -85,25 +85,11 @@ static InfoFieldSpec docTableSpecs[] = {
- static InfoFieldSpec textResourceSpecs[] = {
-     {.name = "memtable_bytes", .type = InfoField_WholeSum},
-     {.name = "storage_bytes", .type = InfoField_WholeSum},
--    {.name = "active_memtable_bytes", .type = InfoField_WholeSum},
--    {.name = "immutable_memtable_count", .type = InfoField_WholeSum},
--    {.name = "immutable_memtable_entry_count", .type = InfoField_WholeSum},
--    {.name = "flush_pending_column_family_count", .type = InfoField_WholeSum},
--    {.name = "live_version_count", .type = InfoField_WholeSum},
--    {.name = "compaction_cycles_total", .type = InfoField_WholeSum},
--    {.name = "compaction_duration_ms_total", .type = InfoField_WholeSum},
- };
- 
- static InfoFieldSpec tagResourceSpecs[] = {
-     {.name = "memtable_bytes", .type = InfoField_WholeSum},
-     {.name = "storage_bytes", .type = InfoField_WholeSum},
--    {.name = "active_memtable_bytes", .type = InfoField_WholeSum},
--    {.name = "immutable_memtable_count", .type = InfoField_WholeSum},
--    {.name = "immutable_memtable_entry_count", .type = InfoField_WholeSum},
--    {.name = "flush_pending_column_family_count", .type = InfoField_WholeSum},
--    {.name = "live_version_count", .type = InfoField_WholeSum},
--    {.name = "compaction_cycles_total", .type = InfoField_WholeSum},
--    {.name = "compaction_duration_ms_total", .type = InfoField_WholeSum},
- };
- 
- static InfoFieldSpec storageResourceSpecs[] = {
-@@ -129,11 +115,6 @@ static InfoFieldSpec vectorResourceSpecs[] = {
-     {.name = "management_ram_bytes", .type = InfoField_WholeSum},
-     {.name = "memtable_bytes", .type = InfoField_WholeSum},
-     {.name = "storage_bytes", .type = InfoField_WholeSum},
--    {.name = "active_memtable_bytes", .type = InfoField_WholeSum},
--    {.name = "immutable_memtable_count", .type = InfoField_WholeSum},
--    {.name = "immutable_memtable_entry_count", .type = InfoField_WholeSum},
--    {.name = "flush_pending_column_family_count", .type = InfoField_WholeSum},
--    {.name = "live_version_count", .type = InfoField_WholeSum},
- };
- 
- static InfoFieldSpec gcSpecs[] = {
-```
-
-**File**: `src/info/info_command.c` (modified, +0/-21)
-```diff
-@@ -436,13 +436,6 @@ void fillReplyWithIndexInfo(RedisSearchCtx* sctx, RedisModule_Reply *reply, bool
-     REPLY_KVMAP("text");
-     REPLY_KVINT("memtable_bytes", text.memtable_bytes);
-     REPLY_KVINT("storage_bytes", text.storage_bytes);
--    REPLY_KVINT("active_memtable_bytes", text.active_memtable_bytes);
--    REPLY_KVINT("immutable_memtable_count", text.immutable_memtable_count);
--    REPLY_KVINT("immutable_memtable_entry_count", text.immutable_memtable_entry_count);
--    REPLY_KVINT("flush_pending_column_family_count", text.flush_pending_column_family_count);
--    REPLY_KVINT("live_version_count", text.live_version_count);
--    REPLY_KVINT("compaction_cycles_total", text.compaction_cycles_total);
--    REPLY_KVINT("compaction_duration_ms_total", text.compaction_duration_ms_total);
-     REPLY_MAP_END;
-     REPLY_KVMAP("doc_table");
-     REPLY_KVINT("memtable_bytes", resources.doc_table.memtable_bytes);
-@@ -464,14 +457,6 @@ void fillReplyWithIndexInfo(RedisSearchCtx* sctx, RedisModule_Reply *reply, bool
-     REPLY_KVMAP("tag");
-     REPLY_KVINT("memtable_bytes", resources.tag.memtable_bytes);
-     REPLY_KVINT("storage_bytes", resources.tag.storage_bytes);
--    REPLY_KVINT("active_memtable_bytes", resources.tag.active_memtable_bytes);
--    REPLY_KVINT("immutable_memtable_count", resources.tag.immutable_memtable_count);
--    REPLY_KVINT("immutable_memtable_entry_count", resources.tag.immutable_memtable_entry_count);
--    REPLY_KVINT("flush_pending_column_family_count",
--                resources.tag.flush_pending_column_family_count);
--    REPLY_KVINT("live_version_count", resources.tag.live_version_count);
--    REPLY_KVINT("compaction_cycles_total", resources.tag.compaction_cycles_total);
--    REPLY_KVINT("compaction_duration_ms_total", resources.tag.compaction_duration_ms_total);
-     REPLY_MAP_END;
-     REPLY_KVMAP("numeric");
-     REPLY_KVINT("memtable_bytes", resources.numeric.memtable_bytes);
-@@ -487,12 +472,6 @@ void fillReplyWithIndexInfo(RedisSearchCtx* sctx, RedisModule_Reply *reply, bool
-     REPLY_KVINT("management_ram_bytes", vector_stats.ram.management_ram_bytes);
-     REPLY_KVINT("memtable_bytes", resources.vector.memtable_bytes);
-     REPLY_KVINT("storage_bytes", resources.vector.storage_bytes);
--    REPLY_KVINT("active_memtable_bytes", resources.vector.active_memtable_bytes);
--    REPLY_KVINT("immutable_memtable_count", resources.vector.immutable_memtable_count);
--    REPLY_KVINT("immutable_memtable_entry_count", resources.vector.immutable_memtable_entry_count);
--    REPLY_KVINT("flush_pending_column_family_count",
--                resources.vector.flush_pending_column_family_count);
--    REPLY_KVINT("live_version_count", resources.vector.live_version_count);
-     REPLY_MAP_END;
-     REPLY_MAP_END;
+@@ -3831,6 +3831,9 @@ DEBUG_COMMAND(VecSimMockTimeout) {
+  *   RESET                 - undo all of the above; the only way back to the defaults.
+  *   STATUS                - [ratio, <r>, at_call, <n>, checkpoint_calls, <n>, read_interval, <n>,
+  *                            raw_ratio, <the server's real ratio, or null without the memory API>]
++ *   OOM_THRESHOLD         - [threshold, <t>, ram_limit, <n>, process_mem_limit, <n>]: the cached
++ *                           ratio at which queries stop and the Redis limits it was computed from
++ *                           (0 means not set). Not affected by RATIO.
+  * ON_OOM IGNORE still disables the checkpoints and the entry guard.
+  */
+ DEBUG_COMMAND(MemoryPressure) {
+@@ -3841,10 +3844,23 @@ DEBUG_COMMAND(MemoryPressure) {
+     return RedisModule_WrongArity(ctx);
    }
+   const char *op = RedisModule_StringPtrLen(argv[2], NULL);
+-  if (!strcasecmp("RESET", op) || !strcasecmp("STATUS", op)) {
++  if (!strcasecmp("RESET", op) || !strcasecmp("STATUS", op) ||
++      !strcasecmp("OOM_THRESHOLD", op)) {
+     if (argc != 3) {
+       return RedisModule_WrongArity(ctx);
+     }
++    if (!strcasecmp("OOM_THRESHOLD", op)) {
++      uint64_t ramLimit, processMemLimit;
++      QueryMemory_GetOomLimits(&ramLimit, &processMemLimit);
++      RedisModule_ReplyWithArray(ctx, 6);
++      RedisModule_ReplyWithSimpleString(ctx, "threshold");
++      RedisModule_ReplyWithDouble(ctx, QueryMemory_GetOomThreshold());
++      RedisModule_ReplyWithSimpleString(ctx, "ram_limit");
++      RedisModule_ReplyWithLongLong(ctx, (long long)ramLimit);
++      RedisModule_ReplyWithSimpleString(ctx, "process_mem_limit");
++      RedisModule_ReplyWithLongLong(ctx, (long long)processMemLimit);
++      return REDISMODULE_OK;
++    }
+     if (!strcasecmp("RESET", op)) {
+       QueryMemory_ResetFakePressure();
+       return RedisModule_ReplyWithSimpleString(ctx, "OK");
 ```
 
-**File**: `src/search_disk_types.h` (modified, +0/-19)
+**File**: `src/module.c` (modified, +3/-2)
 ```diff
-@@ -257,25 +257,11 @@ typedef struct PerFieldCfDiskMetrics {
- typedef struct TagResourceMetrics {
-   uint64_t memtable_bytes;
-   uint64_t storage_bytes;
--  uint64_t active_memtable_bytes;
--  uint64_t immutable_memtable_count;
--  uint64_t immutable_memtable_entry_count;
--  uint64_t flush_pending_column_family_count;
--  uint64_t live_version_count;
--  uint64_t compaction_cycles_total;
--  uint64_t compaction_duration_ms_total;
- } TagResourceMetrics;
+@@ -238,10 +238,10 @@ static inline bool checkEnterpriseACL(RedisModuleCtx *ctx, IndexSpec *sp) {
+ static inline bool estimateOOM(void) {
+   const float forcedRatio = QueryMemory_GetForcedRatio();
+   if (forcedRatio >= 0) {
+-    return forcedRatio >= REDIS_MEMORY_OOM_RATIO;
++    return QueryMemory_RatioIsOom(forcedRatio);
+   }
+   // Queries build their results in RAM, and this is the ratio the in-query checkpoints read.
+-  return RedisMemory_GetUsedMemoryRatioEstimate() >= REDIS_MEMORY_OOM_RATIO;
++  return QueryMemory_RatioIsOom(RedisMemory_GetUsedMemoryRatioEstimate());
+ }
  
- typedef struct TextResourceMetrics {
-   uint64_t memtable_bytes;
-   uint64_t storage_bytes;
--  uint64_t active_memtable_bytes;
--  uint64_t immutable_memtable_count;
--  uint64_t immutable_memtable_entry_count;
--  uint64_t flush_pending_column_family_count;
--  uint64_t live_version_count;
--  uint64_t compaction_cycles_total;
--  uint64_t compaction_duration_ms_total;
- } TextResourceMetrics;
+ // OOM guardrail for queries function
+@@ -3791,6 +3791,7 @@ static int RediSearch_InitModuleConfig(RedisModuleCtx *ctx, RedisModuleString **
+     RedisModule_Log(ctx, "warning", "Could not run RedisModule_LoadConfigs(ctx)");
+     return REDISMODULE_ERR;
+   }
++  QueryMemory_UpdateOomThreshold();
+   return REDISMODULE_OK;
+ }
  
- typedef struct DocTableResourceMetrics {
-@@ -312,11 +298,6 @@ typedef struct GeoResourceMetrics {
- typedef struct VectorResourceMetrics {
-   uint64_t memtable_bytes;
-   uint64_t storage_bytes;
--  uint64_t active_memtable_bytes;
--  uint64_t immutable_memtable_count;
--  uint64_t immutable_memtable_entry_count;
--  uint64_t flush_pending_column_family_count;
--  uint64_t live_version_count;
- } VectorResourceMetrics;
- 
- /* Numeric cached values; reading these never collects native properties. */
 ```
 
-**File**: `tests/cpptests/coord_tests/test_cpp_field_disk_metrics.cpp` (modified, +10/-80)
+**File**: `src/notifications.c` (modified, +13/-0)
 ```diff
-@@ -156,7 +156,7 @@ void expectInvertedIndexResources(const std::vector<std::string> &output, const
-   const std::vector<std::string> resources = {
-       "string:column_families", "map:postponed", "string:" + indexType, "map:postponed",
-       "string:memtable_bytes", "integer:" + std::to_string(memtableBytes),
--      "string:storage_bytes", "integer:" + std::to_string(storageBytes)};
-+      "string:storage_bytes", "integer:" + std::to_string(storageBytes), "setmap:2", "setmap:1"};
-   EXPECT_NE(std::search(output.begin(), output.end(), resources.begin(), resources.end()),
-             output.end());
- }
-@@ -292,65 +292,28 @@ TEST_F(FieldDiskMetricsTest, InfoReducerSumsTextOverheadAndColumnFamilyResources
-       .str("column_families")
-       .arr(2)
-       .str("text")
--      .arr(20)
-+      .arr(6)
-       .str("ram_metadata_bytes")
-       .integer(262144)
-       .str("memtable_bytes")
-       .integer(20)
-       .str("storage_bytes")
--      .integer(1000)
--      .str("active_memtable_bytes")
--      .integer(1)
--      .str("immutable_memtable_count")
--      .integer(2)
--      .str("immutable_memtable_entry_count")
--      .integer(3)
--      .str("flush_pending_column_family_count")
--      .integer(4)
--      .str("live_version_count")
--      .integer(5)
--      .str("compaction_cycles_total")
--      .integer(6)
--      .str("compaction_duration_ms_total")
--      .integer(7);
-+      .integer(1000);
-   Resp resp3;
-   resp3.map(2)
-       .str("text_overhead_sz_mb")
-       .real("0.5")
-       .str("column_families")
-       .map(1)
-       .str("text")
--      .map(9)
-+      .map(2)
-       .str("memtable_bytes")
-       .integer(50)
-       .str("storage_bytes")
--      .integer(4000)
--      .str("active_memtable_bytes")
--      .integer(10)
--      .str("immutable_memtable_count")
--      .integer(20)
--      .str("immutable_memtable_entry_count")
--      .integer(30)
--      .str("flush_pending_column_family_count")
--      .integer(40)
--      .str("live_version_count")
--      .integer(50)
--      .str("compaction_cycles_total")
--      .integer(60)
--      .str("compaction_duration_ms_total")
--      .integer(70);
-+      .integer(4000);
-   const auto output = reduceInfoReplies({parseReply(resp2.s), parseReply(resp3.s)});
+@@ -17,6 +17,8 @@
  
-   expectInvertedIndexResources(output, "text", 0.75, 70, 5000);
--  const std::vector<std::string> diagnostics = {
--      "string:storage_bytes", "integer:5000",
--      "string:active_memtable_bytes", "integer:11", "string:immutable_memtable_count", "integer:22",
--      "string:immutable_memtable_entry_count", "integer:33",
--      "string:flush_pending_column_family_count", "integer:44",
--      "string:live_version_count", "integer:55", "string:compaction_cycles_total", "integer:66",
--      "string:compaction_duration_ms_total", "integer:77", "setmap:9", "setmap:1"};
--  EXPECT_NE(std::search(output.begin(), output.end(), diagnostics.begin(), diagnostics.end()),
--            output.end());
+ #include "config.h"
+ #include "notifications.h"
++#include "query_memory.h"
++#include "util/redis_mem_info.h"
+ #include "disk_events.h"
+ #include "doc_id_meta.h"
+ #include "spec.h"
+@@ -677,8 +679,10 @@ void ConfigChangedCallback(RedisModuleCtx *ctx, RedisModuleEvent eid, uint64_t e
+     return;
+   }
+   RedisModuleConfigChangeV1 *ei = data;
++  bool queryOomLimitChanged = false;
+   for (unsigned int i = 0; i < ei->num_changes; i++) {
+     const char *conf = ei->config_names[i];
++    queryOomLimitChanged |= RedisMemory_IsRatioLimitConfig(conf);
+     if (!strcmp(conf, HIDE_USER_DATA_FROM_LOGS)) {
+       onUpdatedHideUserDataFromLogs(ctx);
+     }
+@@ -687,6 +691,9 @@ void ConfigChangedCallback(RedisModuleCtx *ctx, RedisModuleEvent eid, uint64_t e
+       onUpdatedLogLevel(ctx);
+     }
+   }
++  if (queryOomLimitChanged) {
++    QueryMemory_UpdateOomThreshold();
++  }
  }
  
- TEST_F(FieldDiskMetricsTest, InfoReducerSumsTagColumnFamilyResources) {
-@@ -362,39 +325,16 @@ TEST_F(FieldDiskMetricsTest, InfoReducerSumsTagColumnFamilyResources) {
-         .str("column_families")
-         .arr(2)
-         .str("tag")
--        .arr(18)
-+        .arr(4)
-         .str("memtable_bytes")
-         .integer(memtable)
-         .str("storage_bytes")
--        .integer(storage)
--        .str("active_memtable_bytes")
--        .integer(1)
--        .str("immutable_memtable_count")
--        .integer(2)
--        .str("immutable_memtable_entry_count")
--        .integer(3)
--        .str("flush_pending_column_family_count")
--        .integer(4)
--        .str("live_version_count")
--        .integer(5)
--        .str("compaction_cycles_total")
--        .integer(6)
--        .str("compaction_duration_ms_total")
--        .integer(7);
-+        .integer(storage);
-     return parseReply(r.s);
-   };
-   const auto output = reduceInfoReplies({shardReply("0.25", 20, 1000), shardReply("0.5", 50, 4000)});
- 
-   expectInvertedIndexResources(output, "tag", 0.75, 70, 5000);
--  const std::vector<std::string> diagnostics = {
--      "string:storage_bytes", "integer:5000",
--      "string:active_memtable_bytes", "integer:2", "string:immutable_memtable_count", "integer:4",
--      "string:immutable_memtable_entry_count", "integer:6",
--      "string:flush_pending_column_family_count", "integer:8",
--      "string:live_version_count", "integer:10", "string:compaction_cycles_total", "integer:12",
--      "string:compaction_duration_ms_total", "integer:14", "setmap:9", "setmap:1"};
--  EXPECT_NE(std::search(output.begin(), output.end(), diagnostics.begin(), diagnostics.end()),
--            output.end());
+ // Set when a subkey subscription attempt has been made and rejected. Stays false until an
+@@ -834,6 +841,8 @@ void RoleChangeCallback(RedisModuleCtx *ctx, RedisModuleEvent eid, uint64_t sube
+     Indexes_SetTempSpecsTimers(TimerOp_Del);
+     break;
+   }
++  // A replica ignores maxmemory, which changes the denominator of the memory ratio.
++  QueryMemory_UpdateOomThreshold();
  }
  
- TEST_F(FieldDiskMetricsTest, InfoReducerSumsStorageColumnFamilyResources) {
-@@ -499,17 +439,12 @@ TEST_F(FieldDiskMetricsTest, InfoReducerSumsVectorResourcesAndKeepsLegacyMemory)
-       }
-     }, resp3);
-     if (disk) {
--      r.str("column_families").map(1, resp3).str("vector").map(10, resp3)
-+      r.str("column_families").map(1, resp3).str("v
+ void Initialize_RoleChangeNotifications(RedisModuleCtx *ctx) {
+@@ -873,6 +882,8 @@ void RDB_LoadingEvent(RedisModuleCtx *ctx, RedisModuleEvent eid, uint64_t subeve
+     workersThreadPool_OnEventStart();
+     RedisModule_Log(RSDummyContext, "notice", "LOAD start source=%s sst=%s disk=%s", source,
+                     useSst ? "true" : "false", useSst ? "reuse-from-SST" : "rebuild-from-keyspace");
++    // Redis Enterprise gives maxmemory a loading grace (see QueryMemory_UpdateOomThreshold).
++    QueryMemory_UpdateOomThreshold();
+     break;
+   }
+   case REDISMODULE_SUBEVENT_LOADING_SST_START:
+@@ -894,13 +905,15 @@ void RDB_LoadingEvent(RedisModuleCtx *ctx, RedisModuleEvent eid, uint64_t subeve
+     Indexes_EndLoading();
+     RedisModule_Log(RSDummyContext, "notice", "LOAD end disk=%s ok=true",
+                     finishSst ? "reuse-from-SST" : "rebuild-from-keyspace");
++    QueryMemory_UpdateOomThreshold();
+     break;
+   }
+   case REDISMODULE_SUBEVENT_LOADING_FAILED:
+     DiskEvents_LoadingFailed(ctx);
+     workersThreadPool_OnEventEnd(true);
+     Indexes_EndLoading();
+     RedisModule_Log(RSDummyContext, "notice", "LOAD end ok=false");
++    QueryMemory_UpdateOomThreshold();
+     break;
+   default:
+     RS_LOG_ASSERT_FMT(0, "Unknown sub-event %llu", (unsigned long long)subevent);
 ```
 
-**File**: `tests/cpptests/test_cpp_disk_open_fields.cpp` (modified, +4/-79)
+**File**: `src/query_memory.c` (modified, +66/-1)
 ```diff
-@@ -1080,9 +1080,8 @@ TEST_F(DiskSchemaOpenTest, IndexInfoReportsTagDictionaryMemory) {
-   EXPECT_EQ(readTagOverhead("info_without_tags"), 0.0);
+@@ -12,13 +12,21 @@
+ #include <stdatomic.h>
+ 
+ #include "config.h"
++#include "module.h"
+ #include "query_error_ffi.h"
+ #include "redismodule.h"
++#include "search_disk.h"
+ #include "util/redis_mem_info.h"
+ 
+ RS_Atomic(uint32_t) QueryMemory_ratioReadInterval = QUERY_MEMORY_RATIO_READ_INTERVAL;
+ RS_Atomic(uint32_t) QueryMemory_pressureArmed = 0;
+ static _Atomic(float) forcedRatio = -1;
++// The ratio at which queries stop, over the denominator of the used-memory ratio estimate. Starts
++// at the default headroom, which is also the answer when no limit is known.
++static _Atomic(float) oomThreshold = 1.0f + DEFAULT_QUERY_OOM_HEADROOM_PCT / 100.0f;
++// The limits oomThreshold was computed from, kept for FT.DEBUG.
++static _Atomic(uint64_t) cachedRamLimit = 0;
++static _Atomic(uint64_t) cachedProcessMemLimit = 0;
+ static _Atomic(uint64_t) pressureAtCall = 0;
+ static _Atomic(uint64_t) checkpointCalls = 0;
+ 
+@@ -70,6 +78,63 @@ static bool isPressureAtThisCall(void) {
+   return atomic_fetch_add_explicit(&checkpointCalls, 1, memory_order_relaxed) + 1 == at;
  }
  
--// Every diagnostic carries its own value, so a reply that reads the wrong member or the wrong
--// group's struct fails.
--TEST_F(DiskSchemaOpenTest, IndexInfoReportsColumnFamilyDiagnostics) {
-+// Every diagnostic carries its own value, so a reply that reads the wrong member fails.
-+TEST_F(DiskSchemaOpenTest, IndexInfoReportsMissingDiagnostics) {
-   api.docTable.getMaxDocId = [](RedisSearchDiskIndexSpec *) -> t_docId { return 0; };
-   api.metrics.getNumRecords = [](RedisSearchDiskIndexSpec *) -> uint64_t { return 0; };
-   api.metrics.getInvertedIndexTotalBlocks = [](RedisSearchDiskIndexSpec *) -> uint64_t {
-@@ -1098,15 +1097,12 @@ TEST_F(DiskSchemaOpenTest, IndexInfoReportsColumnFamilyDiagnostics) {
-   };
-   api.metrics.collectInfoIndexMetrics = [](RedisSearchDisk *, RedisSearchDiskIndexSpec *) {
-     CachedIndexMetrics metrics{};
--    metrics.text = {11, 12, 13, 14, 15, 16, 17, 18, 19};
--    metrics.tag = {21, 22, 23, 24, 25, 26, 27, 28, 29};
--    metrics.vector = {31, 32, 33, 34, 35, 36, 37};
-     metrics.missing = {41, 42, 43, 44, 45, 46, 47, 48, 49};
-     return metrics;
-   };
++float QueryMemory_ComputeOomThreshold(uint64_t ramLimit, uint64_t processMemLimit,
++                                      uint32_t headroomPct, uint32_t processMemPct) {
++  // Computed in doubles and rounded to float once, so 18% gives exactly 1.18f.
++  const double headroom = 1.0 + headroomPct / 100.0;
++  const double share = processMemPct / 100.0;
++  if (processMemLimit == 0) {
++    // Redis divides by ramLimit (or by nothing, and the estimate is 0).
++    return (float)headroom;
++  }
++  if (ramLimit == 0 || processMemLimit < ramLimit) {
++    // Redis divides by processMemLimit. A set ramLimit is above it, so its headroom never binds.
++    return (float)share;
++  }
++  // Redis divides by ramLimit: the headroom, but never past the share of processMemLimit.
++  return (float)fmin(headroom, share * (double)processMemLimit / (double)ramLimit);
++}
++
++void QueryMemory_SetOomThreshold(float threshold) {
++  atomic_store_explicit(&oomThreshold, threshold, memory_order_relaxed);
++}
++
++float QueryMemory_GetOomThreshold(void) {
++  return atomic_load_explicit(&oomThreshold, memory_order_relaxed);
++}
++
++void QueryMemory_GetOomLimits(uint64_t* ramLimit, uint64_t* processMemLimit) {
++  *ramLimit = atomic_load_explicit(&cachedRamLimit, memory_order_relaxed);
++  *processMemLimit = atomic_load_explicit(&cachedProcessMemLimit, memory_order_relaxed);
++}
++
++void QueryMemory_RecomputeOomThreshold(void) {
++  // Atomic because CONFIG SET on the main thread writes them while queries read the threshold.
++  const uint32_t headroomPct =
++      __atomic_load_n(&RSGlobalConfig.queryOomHeadroomPct, __ATOMIC_RELAXED);
++  const uint32_t processMemPct =
++      __atomic_load_n(&RSGlobalConfig.queryOomProcessMemPct, __ATOMIC_RELAXED);
++  uint64_t ramLimit, processMemLimit;
++  QueryMemory_GetOomLimits(&ramLimit, &processMemLimit);
++  QueryMemory_SetOomThreshold(
++      QueryMemory_ComputeOomThreshold(ramLimit, processMemLimit, headroomPct, processMemPct));
++}
++
++void QueryMemory_UpdateOomThreshold(void) {
++  if (!RSDummyContext) {
++    return;
++  }
++  const RedisMemoryLimits limits =
++      RedisMemory_GetRatioLimits(RSDummyContext, SearchDisk_IsEnabled());
++  atomic_store_explicit(&cachedRamLimit, limits.ram, memory_order_relaxed);
++  atomic_store_explicit(&cachedProcessMemLimit, limits.processMem, memory_order_relaxed);
++  QueryMemory_RecomputeOomThreshold();
++}
++
++bool QueryMemory_RatioIsOom(float ratio) {
++  return ratio >= QueryMemory_GetOomThreshold();
++}
++
+ static float readRatio(void) {
+   const float forced = QueryMemory_GetForcedRatio();
+   return forced >= 0 ? forced : RedisMemory_GetUsedMemoryRatioEstimate();
+@@ -84,7 +149,7 @@ static bool oomPolicyIsIgnore(void) {
  
-   QueryError err = QueryError_Default();
--  ASSERT_NE(create("info_diagnostics", {"tag", "TAG"}, &err), nullptr)
-+  ASSERT_NE(create("info_missing_diagnostics", {"tag", "TAG"}, &err), nullptr)
-       << QueryError_GetUserError(&err);
+ // The memory read of a checkpoint: requests the memory stop under pressure.
+ static bool memoryStops(QueryRequestLimits *limits, bool forcedPressure) {
+-  if (oomPolicyIsIgnore() || !(forcedPressure || readRatio() >= REDIS_MEMORY_OOM_RATIO)) {
++  if (oomPolicyIsIgnore() || !(forcedPressure || QueryMemory_RatioIsOom(readRatio()))) {
+     return false;
+   }
+   if (limits) {
+```
+
+**File**: `src/query_memory.h` (modified, +43/-2)
+```diff
+@@ -28,7 +28,7 @@ extern "C" {
+  * memory on every call and ignores the checkpoint counter and AT_CALL.
+  *
+  * Returns true when the query should stop: a memory stop was already
+- * requested, or this call found memory at or above REDIS_MEMORY_OOM_RATIO, in which case it
++ * requested, or this call found memory at or above the OOM threshold, in which case it
+  * requests a memory stop first. Memory is read when the request's memory.counter reaches
+  * QUERY_MEMORY_RATIO_READ_INTERVAL, so calls from all sites of a request add up; the read resets
+  * it. The other calls only read the request's flags. `limits` must not be NULL.
+@@ -79,11 +79,52 @@ static inline bool QueryMemory_Checkpoint(QueryRequestLimits *limits) {
+   return QueryMemory_ReadAndReset(limits, false);
+ }
  
-   Restore stringHook{RedisModule_ReplyWithSimpleString};
-@@ -1122,7 +1118,7 @@ TEST_F(DiskSchemaOpenTest, IndexInfoReportsColumnFamilyDiagnostics) {
++/**
++ * Whether `ratio`, the used-memory ratio estimate, is out of memory: at or above the cached OOM
++ * threshold (see QueryMemory_ComputeOomThreshold). Any thread.
++ */
++bool QueryMemory_RatioIsOom(float ratio);
++
++/**
++ * The ratio at which queries stop. `ramLimit` is maxmemory, or bigredis-max-ram on Flex, and
++ * `processMemLimit` is max-process-mem, the per-node cap Redis Enterprise sets; 0 means not set.
++ * Queries stop at the smaller of `ramLimit` * (1 + `headroomPct` / 100) and `processMemLimit` *
++ * `processMemPct` / 100, expressed as a ratio over the denominator Redis uses for the used-memory
++ * ratio estimate: the smaller of the two that is set. With neither set the estimate is 0, and the
++ * result is 1 + `headroomPct` / 100. Pure.
++ */
++float QueryMemory_ComputeOomThreshold(uint64_t ramLimit, uint64_t processMemLimit,
++                                      uint32_t headroomPct, uint32_t processMemPct);
++
++/**
++ * Reads the Redis limits (RedisMemory_GetRatioLimits), caches them, and recomputes the OOM
++ * threshold. Main thread only; called on load and on config, role and loading changes. Redis
++ * refreshes its own denominator for the role, loading and importing on its next cron tick, so the
++ * two can disagree until then.
++ */
++void QueryMemory_UpdateOomThreshold(void);
++
++/**
++ * Recomputes the OOM threshold from the cached limits, for the query OOM config setters: a
++ * CONFIG SET that fails rolls back with no config change event, so they must not read Redis.
++ * Main thread only.
++ */
++void QueryMemory_RecomputeOomThreshold(void);
++
++/** Overrides the cached OOM threshold until the next QueryMemory_UpdateOomThreshold. */
++void QueryMemory_SetOomThreshold(float threshold);
++
++/** The cached OOM threshold. */
++float QueryMemory_GetOomThreshold(void);
++
++/** The limits the cached OOM threshold was computed from; 0 means not set. */
++void QueryMemory_GetOomLimits(uint64_t* ramLimit, uint64_t* processMemLimit);
++
+ /** QueryMemory_Checkpoint as a linked symbol, for callers that cannot inline it (Rust). */
+ bool QueryMemory_CheckpointExtern(QueryRequestLimits *limits);
  
-   auto &reply = RMCK_GetReplyLog(RSDummyContext);
-   reply.clear();
--  RMCK::ArgvList args(RSDummyContext, "FT.INFO", "info_diagnostics");
-+  RMCK::ArgvList args(RSDummyContext, "FT.INFO", "info_missing_diagnostics");
-   ASSERT_EQ(IndexInfoCommand(RSDummyContext, args.data(), args.size()), REDISMODULE_OK);
-   const std::vector<std::string> expected = {"missing",
-                                              "map:postponed",
-@@ -1147,77 +1143,6 @@ TEST_F(DiskSchemaOpenTest, IndexInfoReportsColumnFamilyDiagnostics) {
-                                              "setmap:9"};
-   EXPECT_NE(std::search(reply.begin(), reply.end(), expected.begin(), expected.end()), reply.end())
-       << ::testing::PrintToString(reply);
--  const std::vector<std::string> text = {"text",
--                                         "map:postponed",
--                                         "memtable_bytes",
--                                         "11",
--                                         "storage_bytes",
--                                         "12",
--                                         "active_memtable_bytes",
--                                         "13",
--                                         "immutable_memtable_count",
--                                         "14",
--                                         "immutable_memtable_entry_count",
--                                         "15",
--                                         "flush_pending_column_family_count",
--                                         "16",
--                                         "live_version_count",
--                                         "17",
--                                         "compaction_cycles_total",
--                                         "18",
--                                         "compaction_duration_ms_total",
--                                         "19",
--                                         "setmap:9"};
--  EXPECT_NE(std::search(reply.begin(), reply.end(), text.begin(), text.end()), reply.end())
--      << ::testing::PrintToString(reply);
--  const std::vector<std::string> tag = {"tag",
--                                        "map:postponed",
--                                        "memtable_bytes",
--                                        "21",
--                                        "storage_bytes",
--                                        "22",
--                                        "active_memtable_bytes",
--                                        "23",
--                                        "immutable_memtable_count",
--                                        "24",
--                                        "immutable_memtable_entry_count",
--                                        "25",
--                                        "flush_pending_column_family_count",
--                                        "26",
--                                        "live_version_count",
--                                        "27",
--                                        "compaction_cycles_total",
--                                        "28",
--                                        "compaction_duration_ms_total",
--                                        "29",
--                                        "setmap:9"};
--  EXPECT_NE(std::search(reply.begin(), reply.end(), tag.begin(), tag.end()), reply.end())
--  
+ /**
+- * Reads memory now and returns whether it is at or above REDIS_MEMORY_OOM_RATIO, ignoring any
++ * Reads memory now and returns whether it is at or above the OOM threshold, ignoring any
+  * stop already requested. Counts no checkpoint call, requests no stop, and ignores AT_CALL
+  * pressure (a forced ratio is honoured). False under ON_OOM IGNORE. Any thread, with or without
+  * the GIL.
+```
+
+**File**: `src/redisearch_rs/c_entrypoint/iterators_ffi/tests/vector_range_memory.rs` (modified, +1/-1)
+```diff
+@@ -36,7 +36,7 @@ fn memory_stopped(index: &TestIndex) -> bool {
+ fn range_query_under_memory_pressure_stops_for_oom_then_eof() {
+     let index = TestIndex::flat(100, 4);
+     let query = uniform_blob(50.0, 4);
+-    let _pressure = FakeMemoryPressure::forced_ratio(1.0);
++    let _pressure = FakeMemoryPressure::forced_ratio(2.0);
+ 
+     let mut it = common::range_iterator(&index, &query, 400.0, VecSimQueryReply_Order_BY_ID, true);
+     assert!(matches!(it.read(), Err(RQEIteratorError::Stopped)));
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13058** (closed): [MOD-21237] Keep score skipping from changing disk replies with a $as tag clause (@JoanFM)
-- **PR #13056** (2026-12-21): [MOD-22280] Fix FT.SEARCH returning ERRCLUSTER on standalone Enterprise servers without a proxy (@GuyAv46)
-- **PR #13051** (2026-12-21): [MOD-21968] Expose BigRmDbPath through the Rust module bindings (@nonirosenfeldredis)
-- **PR #13043** (2026-12-20): Fix data race in VecSim log timestamp formatting (@JoanFM)
-- **PR #13040** (2026-12-20): [MOD-22252] Fix SORTBY optimization of nested ranges on the sort field (@Itzikvaknin)
-- **PR #13039** (2026-12-21): [MOD-22256] Fix cluster KNN with SORTBY on a numeric field returning non-nearest documents (@Itzikvaknin)
+- **PR #13095** (2026-12-24): [MOD-20203] Index the keys imported before FT.CREATE when the importing shard holds no other keys (@JoanFM)
+- **PR #13094** (2026-12-27): [MOD-22320] Keep renamed documents searchable during the initial index scan (@Itzikvaknin)
+- **PR #13093** (2026-12-24): Allow ULP rounding in the constant-leaf bound test against the C scorers (@JoanFM)
+- **PR #13092** (2026-12-24): [MOD-20203] Index the keys imported before FT.CREATE when an index is created during a slot migration (@JoanFM)
+- **PR #13082** (2026-12-23): [MOD-22356] Reject SVS GRAPH_MAX_DEGREE outside the supported range at FT.CREATE (@GuyAv46)
+- **PR #13080** (2026-12-23): [MOD-17192] Fix TurboQuant index creation at large vector dimensions (@dor-forer)
 
 ---
 
@@ -2580,61 +2454,57 @@ Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [MOD-21506] Fix a crash when loading a schema with an empty field name
+## X. [MOD-22255] Add headroom above the memory limit before the query guard stops que
 
 **RULE**:
-When implementing operations in `src/rdb.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RediSearch/RediSearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/config.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RediSearch/RediSearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a5919ebe`: [MOD-21506] Fix a crash when loading a schema with an empty field name. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b5a86530`: [MOD-22255] Add headroom above the memory limit before the query guard stops queries. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/rdb.h`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/config.c`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-// Load a string saved with its terminating NUL into an rm_malloc'd copy, and set *len to its length
-// without that NUL. The bytes come from RDB or RESTORE input, so a value that is empty or does not
-// end in NUL is malformed: it runs cleanup_exp, as a short read does, rather than asserting.
-#define LoadStringBufferAlloc_IOErrors(rdb, ptr, len, cleanup_exp) \
-  do {                                                             \
-    size_t tmp_len;                                                \
-    size_t *tmp_len_ptr = len ? len : &tmp_len;                    \
-    char *oldbuf = RedisModule_LoadStringBuffer(rdb, tmp_len_ptr); \
-    if (RedisModule_IsIOError(rdb)) {                              \
-      cleanup_exp;                                                 \
-    }                                                              \
-    RS_ASSERT(oldbuf);                                             \
-    if (*tmp_len_ptr == 0 || oldbuf[*tmp_len_ptr - 1] != '\0') {   \
-      RedisModule_Free(oldbuf);                                    \
-      cleanup_exp;                                                 \
-    }                                                              \
-    ptr 
+#include "query_memory.h"
+// search-_query-oom-headroom-pct and search-_query-oom-process-mem-pct
+static int set_query_oom_pct(const char *name, long long val, void *privdata,
+                             RedisModuleString **err) {
+  REDISMODULE_NOT_USED(name);
+  REDISMODULE_NOT_USED(err);
+  // Atomic so a reader on another thread never sees a torn value.
+  __atomic_store_n((uint32_t *)privdata, (uint32_t)val, __ATOMIC_RELAXED);
+  // From the cached limits: the Redis limits may be mid CONFIG SET (see
+  // QueryMemory_RecomputeOomThreshold).
+  QueryMemory_RecomputeOomThreshold();
+  return REDISMODULE_OK;
+}
+
+  RM_TRY(
+    RedisModule_RegisterNumericConfig(
+      ctx, "search-_query-oom-headroom-pct", DEFAULT_QUERY_OOM_HEADROOM_PCT,
+      REDISMODULE_CONFIG_DEFAULT | REDISMODULE_CONFIG_HIDDEN | REDISMODULE_CONFIG_UNPREFIXED,
+      0, MAX_QUERY_OOM_HEADROOM_PCT, get_uint_numeric_config, set_query_oom_pct, NULL,
+      (void *)&(RSGlobalConfig.queryOomHeadroomPct)
+    )
+  )
+
+  RM_TRY(
+    RedisModule_RegisterNumericConfig(
+      ctx, "search-_query-oom-process-mem-pct", DEFAULT_QUERY_OOM_PROCESS_MEM_PCT,
+      REDISMODULE_CONFIG_DEFAULT | REDISMODULE_CONFIG_HIDDEN | REDISMODULE_CONFIG_UN
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-#define LoadStringBufferAlloc_IOErrors(rdb, ptr, len, exclude_null_delimiter_from_len, cleanup_exp)  \
-do {                                                                \
-  size_t tmp_len;                                                   \
-  size_t *tmp_len_ptr = len ? len : &tmp_len;                       \
-  char *oldbuf = RedisModule_LoadStringBuffer(rdb, tmp_len_ptr);    \
-  if (RedisModule_IsIOError(rdb)) {                                 \
-    cleanup_exp;                                                    \
-  }                                                                 \
-  RS_ASSERT(oldbuf);                                                \
-  RedisModule_Assert(*tmp_len_ptr);                                 \
-  ptr = rm_malloc(*tmp_len_ptr);                                    \
-  memcpy(ptr, oldbuf, *tmp_len_ptr);                                \
-  *tmp_len_ptr -= exclude_null_delimiter_from_len;                  \
-  RedisModule_Free(oldbuf);                                         \
-} while (0)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a5919ebe` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b5a86530` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
