@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-27T11:41:26.480Z",
-  "total_records": 4889,
+  "last_updated": "2026-12-27T12:18:14.139Z",
+  "total_records": 4891,
   "domains": {
     "A": {
       "total": 62,
@@ -1980,7 +1980,7 @@
       ]
     },
     "G": {
-      "total": 718,
+      "total": 720,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2699,7 +2699,9 @@
         "domain_intelligence-architecture-intelligence-fjall-rs-fjall-core-invariants",
         "domain_intelligence-architecture-intelligence-fjall-rs-fjall-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-wix-react-native-ui-lib-core-invariants",
-        "domain_intelligence-architecture-intelligence-wix-react-native-ui-lib-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-wix-react-native-ui-lib-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-komi-store-komi-store-core-invariants",
+        "domain_intelligence-architecture-intelligence-komi-store-komi-store-learnings-core-invariants"
       ]
     },
     "H": {
@@ -17803,8 +17805,8 @@
       "title": "Research & Knowledge Intelligence: openai-community/gpt2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-community-gpt2-research-knowledge-intelligence-openai-community-gpt2-c.md",
       "repository": "openai-community/gpt2",
-      "content_hash": "f689cd17a6c0a2cfd5e3671b1e85813747b0b3bcc5fc60832bd7015b96c3ea56",
-      "created_at": "2026-12-24T16:10:49.689Z"
+      "content_hash": "f33dab027516c7e9edc2ca457c309a751f7cf8838e60aaa0744a0443106edf0d",
+      "created_at": "2026-12-27T12:18:05.423Z"
     },
     "domain_intelligence-architecture-intelligence-skyhook-io-radar-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-skyhook-io-radar-core-invariants",
@@ -17914,8 +17916,8 @@
       "title": "Research & Knowledge Intelligence: hf-openai-community-gpt2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-community-gpt2-learnings-research-knowledge-intelligence-hf-openai-com.md",
       "repository": "hf-openai-community-gpt2-learnings",
-      "content_hash": "a646ffc1e5bbc97ca45f3ebbaa69a782d23c06a3a685fed6d3b5d0a4e9966f5e",
-      "created_at": "2026-12-24T16:11:12.747Z"
+      "content_hash": "b8e8caad9895abb2255528484cfe756b1d6fcd59b591db566ba31787a4acf579",
+      "created_at": "2026-12-27T12:18:09.226Z"
     },
     "domain_intelligence-architecture-intelligence-skyhook-io-radar-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-skyhook-io-radar-learnings-core-invariants",
@@ -19876,8 +19878,8 @@
       "title": "Architecture Intelligence: GreptimeTeam/greptimedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-greptimeteam-greptimedb-architecture-intelligence-greptimeteam-greptimedb-core-i.md",
       "repository": "GreptimeTeam/greptimedb",
-      "content_hash": "4752360c7856c9100a0ac9e5cfccb14f77a034f7c32d7b778b414061aa38e9cd",
-      "created_at": "2026-12-26T01:40:37.725Z"
+      "content_hash": "011ff4ab552beb0d86453495106efa563d990732e7b238b2e82a52f64cb9e053",
+      "created_at": "2026-12-27T12:13:18.561Z"
     },
     "domain_intelligence-content-information-intelligence-apache-arrow-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-apache-arrow-learnings-core-invariants",
@@ -19945,8 +19947,8 @@
       "title": "Architecture Intelligence: greptimeteam-greptimedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-greptimeteam-greptimedb-learnings-architecture-intelligence-greptimeteam-greptim.md",
       "repository": "greptimeteam-greptimedb-learnings",
-      "content_hash": "d717abedd19ef3145b35b7879b4374acea9eceb85db9af225d1a06e59fcb7b38",
-      "created_at": "2026-12-26T01:40:51.447Z"
+      "content_hash": "d8e72b694665f1bc29badb999ea9aa935711ee7537880723022ec5d4613b135f",
+      "created_at": "2026-12-27T12:18:14.139Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-glm5-3-flash-e224-dgx-spark-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-glm5-3-flash-e224-dgx-spark-core-invar",
@@ -89008,6 +89010,24 @@
       "repository": "hf-facebookai-xlm-roberta-base-learnings",
       "content_hash": "516c6cf68ce5d022c470fdae51dd03f316d40e7dd61dc13ae2480a602edd1f3e",
       "created_at": "2026-12-27T11:41:24.080Z"
+    },
+    "domain_intelligence-architecture-intelligence-komi-store-komi-store-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-komi-store-komi-store-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: komi-store/komi-store Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-komi-store-komi-store-architecture-intelligence-komi-store-komi-store-core-invar.md",
+      "repository": "komi-store/komi-store",
+      "content_hash": "92af18a8f58896ab6dd86b4b9f6d455d518f8aeba7add42ec2c47bb14e6c5021",
+      "created_at": "2026-12-27T12:13:09.560Z"
+    },
+    "domain_intelligence-architecture-intelligence-komi-store-komi-store-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-komi-store-komi-store-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: komi-store-komi-store-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-komi-store-komi-store-learnings-architecture-intelligence-komi-store-komi-store-.md",
+      "repository": "komi-store-komi-store-learnings",
+      "content_hash": "959c0930655486134dda1d8029f5637c042ce848116fc0c2b8e1ab4d3fbdba92",
+      "created_at": "2026-12-27T12:18:11.832Z"
     }
   }
 }

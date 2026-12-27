@@ -22187,3 +22187,6 @@
 | `CYCLE-20261227-04P5` | `2026-12-27T11:39:35.753Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16153` | Yes (`90cb466c...`) |
 | `CYCLE-20261227-08FD` | `2026-12-27T11:39:40.585Z` | `yugabyte/yugabyte-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16154` | Yes (`f212f3d9...`) |
 | `CYCLE-20261227-2AGP` | `2026-12-27T11:41:16.537Z` | `FacebookAI/xlm-roberta-base` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16155, Rule 16156` | Yes (`2cc1718e...`) |
+| `CYCLE-20261227-79RK` | `2026-12-27T12:13:08.528Z` | `komi-store/komi-store` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16157` | Yes (`91652ac1...`) |
+| `CYCLE-20261227-7GRT` | `2026-12-27T12:13:17.609Z` | `GreptimeTeam/greptimedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16158` | Yes (`8439ce19...`) |
+| `CYCLE-20261227-DMHR` | `2026-12-27T12:18:04.959Z` | `openai-community/gpt2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-community-gpt2-learnings.md` | Yes (`a76f876c...`) |

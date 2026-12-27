@@ -22220,3 +22220,6 @@ Every entry in this ledger must capture:
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `8e97eb30` | Multi-dimensional audit evidence | 2026-12-27T11:39:35.758Z |
 | `learn-github-yugabyte-yugabyte-db` | `https://github.com/yugabyte/yugabyte-db` | `e0f0b4f3` | Multi-dimensional audit evidence | 2026-12-27T11:39:40.590Z |
 | `learn-huggingface-facebookai-xlm-roberta-base` | `https://huggingface.co/FacebookAI/xlm-roberta-base` | `hf-faceboo` | Multi-dimensional audit evidence | 2026-12-27T11:41:16.541Z |
+| `learn-github-komi-store-komi-store` | `https://github.com/komi-store/komi-store` | `cadc0bf2` | Multi-dimensional audit evidence | 2026-12-27T12:13:08.533Z |
+| `learn-github-greptimeteam-greptimedb` | `https://github.com/GreptimeTeam/greptimedb` | `3b934e74` | Multi-dimensional audit evidence | 2026-12-27T12:13:17.615Z |
+| `learn-huggingface-openai-community-gpt2` | `https://huggingface.co/openai-community/gpt2` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-27T12:18:04.964Z |

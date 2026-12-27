@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-27T11:41:25.571Z",
+  "updated_at": "2026-12-27T12:18:10.738Z",
   "stats": {
-    "total_discovered": 23298,
-    "approved_pending_harvest": 22159,
+    "total_discovered": 23302,
+    "approved_pending_harvest": 22163,
     "harvested_count": 0,
     "rejected_count": 1139,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22114,
+      "COMMUNITY_AND_EXPERT": 22118,
       "OFFICIAL_DOCUMENTATION": 694,
       "STANDARDS_AND_SPECIFICATIONS": 268,
       "ENGINEERING_BLOGS": 16,
@@ -504615,6 +504615,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-ani-animeko-learnings.md",
         "fileName": "open-ani-animeko-learnings.md"
+      }
+    },
+    "SRC-6707DDF1ECEF": {
+      "id": "SRC-6707DDF1ECEF",
+      "url": "https://github.com/RealFakeGitter/Majic-Komi",
+      "title": "https://github.com/RealFakeGitter/Majic-Komi",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-27T12:18:09.966Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/komi-store-komi-store-learnings.md",
+        "fileName": "komi-store-komi-store-learnings.md"
+      }
+    },
+    "SRC-E44193B8611B": {
+      "id": "SRC-E44193B8611B",
+      "url": "https://github.com/user-attachments/assets/d6a9dc85-c2d6-47af-a1a4-5d3c10344c40",
+      "title": "https://github.com/user-attachments/assets/d6a9dc85-c2d6-47af-a1a4-5d3c10344c40",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-27T12:18:10.262Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/komi-store-komi-store-learnings.md",
+        "fileName": "komi-store-komi-store-learnings.md"
+      }
+    },
+    "SRC-6F01F885BDFE": {
+      "id": "SRC-6F01F885BDFE",
+      "url": "https://github.com/user-attachments/assets/fc0c7490-2af6-4051-87a4-8fb22372d400",
+      "title": "https://github.com/user-attachments/assets/fc0c7490-2af6-4051-87a4-8fb22372d400",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-27T12:18:10.489Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/komi-store-komi-store-learnings.md",
+        "fileName": "komi-store-komi-store-learnings.md"
+      }
+    },
+    "SRC-9A9B8C1794EA": {
+      "id": "SRC-9A9B8C1794EA",
+      "url": "https://$host/api/v1",
+      "title": "https://$host/api/v1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-27T12:18:10.738Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/komi-store-komi-store-learnings.md",
+        "fileName": "komi-store-komi-store-learnings.md"
       }
     }
   }

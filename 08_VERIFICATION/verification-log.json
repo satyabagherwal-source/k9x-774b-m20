@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261224-9XAB",
-    "timestamp": "2026-12-24T19:24:05.699Z",
-    "repository": "freenet/freenet-core",
-    "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "066a0e287a4ee99c2e228875c4caa30f4ead32ec624145f2b9b8f4305f5301c8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-QN3V",
-    "timestamp": "2026-12-24T19:37:05.659Z",
-    "repository": "mirabase/mirabase",
-    "learningId": "learn-github-mirabase-mirabase",
-    "contentHash": "52b21dd4907b145ef04a3ada39e8cf367aa43efe8ec26f8706cd845605652fc7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-QOKZ",
-    "timestamp": "2026-12-24T19:37:07.571Z",
-    "repository": "BAAI/bge-large-en-v1.5",
-    "learningId": "learn-huggingface-baai-bge-large-en-v1-5",
-    "contentHash": "0f32d2ef3d6d7b3e254da7bb5dcacff9aab965283469ef402c9e0c2f72e6b12a",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261224-QVM1",
     "timestamp": "2026-12-24T19:37:16.681Z",
     "repository": "onejs/one",
@@ -7492,6 +7447,51 @@
     "contentHash": "2cc1718e7083532940775580241c05ded00f11ffaf643755a978eb6192eee33a",
     "status": "VERIFIED",
     "promotedRulesCount": 2,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-79RK",
+    "timestamp": "2026-12-27T12:13:08.528Z",
+    "repository": "komi-store/komi-store",
+    "learningId": "learn-github-komi-store-komi-store",
+    "contentHash": "91652ac144cf8c9d772a7bf108c18cb3e1fcc9e804f138661acd423a3e779a64",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-7GRT",
+    "timestamp": "2026-12-27T12:13:17.609Z",
+    "repository": "GreptimeTeam/greptimedb",
+    "learningId": "learn-github-greptimeteam-greptimedb",
+    "contentHash": "8439ce198aa316833d1b9ecae33de507191a199aa111d40023e57628ede9dcbb",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-DMHR",
+    "timestamp": "2026-12-27T12:18:04.959Z",
+    "repository": "openai-community/gpt2",
+    "learningId": "learn-huggingface-openai-community-gpt2",
+    "contentHash": "a76f876c366a7813d997b5ce829a49937a62bab549c585a1762094dc766fe7ac",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

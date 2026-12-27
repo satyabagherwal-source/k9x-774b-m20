@@ -1145,8 +1145,8 @@
     "sourceUrl": "https://huggingface.co/openai-community/gpt2",
     "sourceVersion": "hf-openai-community-gpt2",
     "license": "Open-Source",
-    "contentHash": "f3a43210d7f25167501de21cbfb9c0b1dd4403d5ba338b362f9973e648ead6de",
-    "lastHarvestedAt": "2026-12-24T16:10:49.296Z",
+    "contentHash": "a76f876c366a7813d997b5ce829a49937a62bab549c585a1762094dc766fe7ac",
+    "lastHarvestedAt": "2026-12-27T12:18:04.964Z",
     "learningId": "learn-huggingface-openai-community-gpt2"
   },
   "hf-qwen-qwen3-vl-8b-instruct": {
@@ -5373,10 +5373,10 @@
     "repository": "GreptimeTeam/greptimedb",
     "platform": "github",
     "sourceUrl": "https://github.com/GreptimeTeam/greptimedb",
-    "sourceVersion": "cdb8bc03",
+    "sourceVersion": "3b934e74",
     "license": "Apache-2.0",
-    "contentHash": "8cf2fed28e723d05cbae3a262c3f449f8cff5970e891af6b16b2255487eb861d",
-    "lastHarvestedAt": "2026-12-26T01:40:36.850Z",
+    "contentHash": "8439ce198aa316833d1b9ecae33de507191a199aa111d40023e57628ede9dcbb",
+    "lastHarvestedAt": "2026-12-27T12:13:17.615Z",
     "learningId": "learn-github-greptimeteam-greptimedb"
   },
   "heroui-inc-heroui-native": {
@@ -6353,10 +6353,10 @@
     "repository": "komi-store/komi-store",
     "platform": "github",
     "sourceUrl": "https://github.com/komi-store/komi-store",
-    "sourceVersion": "efda5302",
+    "sourceVersion": "cadc0bf2",
     "license": "Apache-2.0",
-    "contentHash": "2991e00433546900e690277121c2029084b2e34073907c47860add720a5cc451",
-    "lastHarvestedAt": "2026-12-17T08:34:02.851Z",
+    "contentHash": "91652ac144cf8c9d772a7bf108c18cb3e1fcc9e804f138661acd423a3e779a64",
+    "lastHarvestedAt": "2026-12-27T12:13:08.533Z",
     "learningId": "learn-github-komi-store-komi-store"
   },
   "opentofu-opentofu": {
