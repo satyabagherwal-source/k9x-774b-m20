@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T00:21:12.563Z",
-  "total_cycles_completed": 20715,
-  "total_learnings_persisted": 20715,
+  "last_updated": "2026-12-27T00:37:09.963Z",
+  "total_cycles_completed": 20716,
+  "total_learnings_persisted": 20716,
   "total_rules_promoted": 17410,
   "history": [
-    {
-      "timestamp": "2026-12-25T18:49:19.587Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-25T19:09:19.691Z",
       "repository": "komako-workshop/stringers",
@@ -1403,6 +1396,13 @@
       "repository": "dosco/deeporg",
       "learningId": "learn-github-dosco-deeporg",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T00:37:09.963Z",
+      "repository": "google-bert/bert-base-uncased",
+      "learningId": "learn-huggingface-google-bert-bert-base-uncased",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

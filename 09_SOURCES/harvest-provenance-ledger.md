@@ -22121,3 +22121,4 @@ Every entry in this ledger must capture:
 | `learn-github-doobidoo-mcp-memory-service` | `https://github.com/doobidoo/mcp-memory-service` | `f0f32287` | Multi-dimensional audit evidence | 2026-12-27T00:05:14.019Z |
 | `learn-huggingface-google-electra-base-discriminator` | `https://huggingface.co/google/electra-base-discriminator` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-27T00:21:00.912Z |
 | `learn-github-dosco-deeporg` | `https://github.com/dosco/graphjin` | `4305f04a` | Multi-dimensional audit evidence | 2026-12-27T00:21:12.554Z |
+| `learn-huggingface-google-bert-bert-base-uncased` | `https://huggingface.co/google-bert/bert-base-uncased` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-27T00:37:09.954Z |

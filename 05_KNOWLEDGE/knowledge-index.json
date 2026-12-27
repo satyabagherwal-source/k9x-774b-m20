@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-27T00:21:22.880Z",
+  "last_updated": "2026-12-27T00:37:27.206Z",
   "total_verified_learnings": 9426,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "d8c5ece9d0725c03b40e4237cd3c9ccf5e28dc2130e2c49ef5eb95d9de7d2b9f",
+      "content_hash": "761287ebe3f92a7a9049817af35c35b54d0d53b9a671a22a06f193fdfab584b8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-27T00:21:22.452Z"
+      "persisted_at": "2026-12-27T00:37:26.786Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "10c5b024fcc4d5bc97a31f3b408b0872b9e423dbb5a0bcf5de9f21f08dfd880b",
+      "content_hash": "b3bccf575f359ee17f818c1a0033f77f7c1ce09e7f5bac77552691545876d593",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T00:21:22.880Z"
+      "persisted_at": "2026-12-27T00:37:27.206Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "902160f533bd3ec4ec07770398914998c8636d59cf97fb86c8676d4e6380de5d",
+      "content_hash": "b1e0ebb30a5d6bc8014c95e9864f09ce73eb7d28ef0e1f68d464b05bc2c80629",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T21:34:37.588Z"
+      "persisted_at": "2026-12-27T00:37:24.921Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -219084,7 +219084,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/google-bert/bert-base-uncased",
       "source_version": "hf-google-bert-bert-base-uncased",
-      "content_hash": "3677193894ae0d78d54c875d7b21f1e3d3187914bde39978d6eeec9a7b84202b",
+      "content_hash": "0e0cb329267a0765db8d9a6d0e08b2cac30c012aeeb758e19d433351ba8ea9d5",
       "dossier_path": "07_PROJECT_LEARNING/hf-google-bert-bert-base-uncased-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-google-bert-bert-base-uncased-learnings.md",
       "promoted_rules": [],
@@ -219093,7 +219093,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T04:04:30.184Z",
+      "verified_at": "2026-12-27T00:37:09.427Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219110,9 +219110,9 @@
       "title": "Research & Knowledge Intelligence: google-bert/bert-base-uncased Core Invariants",
       "repository": "google-bert/bert-base-uncased",
       "source_version": "hf-google-bert-bert-base-uncased",
-      "content_hash": "973889ac80ed58f4d9ad21734862d8b1ad7b29b98cd923d1e09fc86ba5de836a",
+      "content_hash": "f3de66b2a50c7512d0862db69302b65170667fa8ddd030804befe4e24a406032",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T04:04:31.339Z"
+      "persisted_at": "2026-12-27T00:37:10.535Z"
     },
     "learn-github-pubkey-rxdb": {
       "learning_id": "learn-github-pubkey-rxdb",
@@ -219460,9 +219460,9 @@
       "title": "Research & Knowledge Intelligence: hf-google-bert-bert-base-uncased-learnings Core Invariants",
       "repository": "hf-google-bert-bert-base-uncased-learnings",
       "source_version": "HEAD",
-      "content_hash": "fb54da441fb8ae434223e6a59a34f92a87c953c9dde86a6c1581ca5e5de8aa00",
+      "content_hash": "7030e9137d04dbd9627b5285c81ddbb7e1d654cb50db0b3ee7044e3c19abc2cf",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T04:04:43.940Z"
+      "persisted_at": "2026-12-27T00:37:22.082Z"
     },
     "candidate_directive-ci-make-the-tauri-example-e2e-test-robust-against-a-lost-webdriver-session": {
       "item_id": "candidate_directive-ci-make-the-tauri-example-e2e-test-robust-against-a-lost-webdriver-session",
@@ -570267,13 +570267,13 @@
       "item_id": "candidate_directive-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-TH7J-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-CJHC-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
       "title": "agent): avoid panicking design-system timer outside tokio time driver",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "d43401cc1be40c73dbf321cdf1319f05c377d50136122cf27c9252d3ce1bd739",
+      "content_hash": "af566e5f859d2f939f72f33d858ac74597b2da8f41f608f30b24f38cea880595",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T21:34:36.896Z"
+      "persisted_at": "2026-12-27T00:37:24.001Z"
     },
     "domain_intelligence-quality-verification-intelligence-zseven-w-openpencil-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-zseven-w-openpencil-learnings-core-invariants",
@@ -570283,9 +570283,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "f5dec3c633c206d67fd98c04ae55c881ade290f43d1d4be9a015d7d46e9f3911",
+      "content_hash": "6a8af0151ac3294171f40c5cd081fd4ffa40380137e77c0fea30179d2df86e6d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T21:34:37.267Z"
+      "persisted_at": "2026-12-27T00:37:24.496Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -582427,13 +582427,13 @@
       "item_id": "candidate_directive-message_edit-message_delete-fix-time-limits-under-client-clock-skew",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-RX6E-message_edit-message_delete-fix-time-limits-under-client-clock-skew.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-CL9L-message_edit-message_delete-fix-time-limits-under-client-clock-skew.md",
       "title": "message_edit, message_delete: Fix time limits under client clock skew.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "440280fcbbb33492b6a802a9eeb5283f5c42cb9dd00506bb8354c4f78bae1773",
+      "content_hash": "1d0ee3fc89fc24ec0ecb2a59fa7fd62c7ff7aee1aa89aa1db1da6dcad93467e5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-27T00:21:21.975Z"
+      "persisted_at": "2026-12-27T00:37:26.314Z"
     },
     "rule-16060": {
       "learning_id": "rule-16060",
