@@ -66,8 +66,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-27T00:05:18.875Z",
-    "lastVerified": "2026-12-27T00:05:18.875Z",
+    "lastChecked": "2026-12-27T00:21:16.991Z",
+    "lastVerified": "2026-12-27T00:21:16.991Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -265,12 +265,12 @@
     "lastVerified": "2026-12-26T08:10:45.182Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "NucleoidAI/Nucleoid",
+    "name": "Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-26T23:20:40.268Z",
-    "lastVerified": "2026-12-26T23:20:40.268Z",
+    "lastChecked": "2026-12-27T00:21:12.097Z",
+    "lastVerified": "2026-12-27T00:21:12.097Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -279,7 +279,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "a8dafe8f"
   },
   "lapce-lapce": {
     "name": "lapce/lapce",
@@ -1310,9 +1311,9 @@
   "nexus-xyz-nexus-zkvm": {
     "name": "nexus-zkvm",
     "officialUrl": "https://github.com/nexus-xyz/nexus-zkvm",
-    "lastChecked": "2026-12-26T15:02:48.539Z",
+    "lastChecked": "2026-12-27T00:21:07.099Z",
     "revisionIdentifier": "f2ad1265",
-    "lastVerified": "2026-12-26T15:02:48.539Z"
+    "lastVerified": "2026-12-27T00:21:07.099Z"
   },
   "memvid-memvid": {
     "name": "memvid",
@@ -2980,5 +2981,60 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "kuberwastaken-claurst": {
+    "name": "claurst",
+    "officialUrl": "https://github.com/Kuberwastaken/claurst",
+    "lastChecked": "2026-12-27T00:20:57.075Z",
+    "revisionIdentifier": "79ab519c",
+    "lastVerified": "2026-12-27T00:20:57.075Z"
+  },
+  "hf-google-electra-base-discriminator": {
+    "name": "google/electra-base-discriminator",
+    "officialUrl": "https://huggingface.co/google/electra-base-discriminator",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-27T00:20:59.661Z",
+    "lastVerified": "2026-12-27T00:20:59.661Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-google-electra-base-discriminator",
+    "contentHash": "1732846dcf45fc4ccc35fe7032a29cb89c7337303bbee4e0e126518ef204b71f",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "ritz078-transform": {
+    "name": "transform",
+    "officialUrl": "https://github.com/ritz078/transform",
+    "lastChecked": "2026-12-27T00:21:02.589Z",
+    "revisionIdentifier": "ff755793",
+    "lastVerified": "2026-12-27T00:21:02.589Z"
+  },
+  "dosco-graphjin": {
+    "name": "dosco/deeporg",
+    "officialUrl": "https://github.com/dosco/graphjin",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-27T00:21:10.125Z",
+    "lastVerified": "2026-12-27T00:21:10.125Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-dosco-deeporg",
+    "contentHash": "5a36313c027579a54f3c814db90325c3c72cbd3b14a0a642521b3c86284780a9",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 6,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "seekstorm-seekstorm": {
+    "name": "SeekStorm",
+    "officialUrl": "https://github.com/SeekStorm/SeekStorm",
+    "lastChecked": "2026-12-27T00:21:09.595Z",
+    "revisionIdentifier": "cd224fa2",
+    "lastVerified": "2026-12-27T00:21:09.595Z"
   }
 }

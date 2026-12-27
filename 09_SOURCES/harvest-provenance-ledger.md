@@ -22119,3 +22119,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-cloudflare-clef-flash` | `https://huggingface.co/Cloudflare/clef-flash` | `hf-cloudfl` | Multi-dimensional audit evidence | 2026-12-26T23:49:01.887Z |
 | `learn-huggingface-sentence-transformers-paraphrase-multilingual-minilm-l12-v2` | `https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` | `hf-sentenc` | Multi-dimensional audit evidence | 2026-12-27T00:04:59.877Z |
 | `learn-github-doobidoo-mcp-memory-service` | `https://github.com/doobidoo/mcp-memory-service` | `f0f32287` | Multi-dimensional audit evidence | 2026-12-27T00:05:14.019Z |
+| `learn-huggingface-google-electra-base-discriminator` | `https://huggingface.co/google/electra-base-discriminator` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-27T00:21:00.912Z |
+| `learn-github-dosco-deeporg` | `https://github.com/dosco/graphjin` | `4305f04a` | Multi-dimensional audit evidence | 2026-12-27T00:21:12.554Z |

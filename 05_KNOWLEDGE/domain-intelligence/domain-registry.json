@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-27T00:05:24.857Z",
+  "last_updated": "2026-12-27T00:21:22.452Z",
   "total_records": 4871,
   "domains": {
     "A": {
@@ -10686,8 +10686,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "d3a3e9362dbf8aaed8319eb3e7b9f2a3a957dfc4e30fb7fe823208ecefceb39d",
-      "created_at": "2026-12-26T18:55:54.758Z"
+      "content_hash": "d8c5ece9d0725c03b40e4237cd3c9ccf5e28dc2130e2c49ef5eb95d9de7d2b9f",
+      "created_at": "2026-12-27T00:21:22.452Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -13305,8 +13305,8 @@
       "title": "Research & Knowledge Intelligence: google/electra-base-discriminator Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-electra-base-discriminator-research-knowledge-intelligence-google-elec.md",
       "repository": "google/electra-base-discriminator",
-      "content_hash": "fc0e1e292ce8aeda165803addfc415e372eb38a2bbd0f82c891ccc8cc51b947a",
-      "created_at": "2026-12-24T03:48:15.080Z"
+      "content_hash": "4ffd7663c2347db98339341cfead2d252c35dd23267ad2e2d82082894a6e76b9",
+      "created_at": "2026-12-27T00:21:01.497Z"
     },
     "domain_intelligence-architecture-intelligence-react-navigation-react-navigation-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-react-navigation-react-navigation-core-invariants",
@@ -13383,8 +13383,8 @@
       "title": "Research & Knowledge Intelligence: hf-google-electra-base-discriminator-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-electra-base-discriminator-learnings-research-knowledge-intelligence-h.md",
       "repository": "hf-google-electra-base-discriminator-learnings",
-      "content_hash": "c63ac58b99211d6d40083ec04280e1dba859d09d735a2c28142961085899f418",
-      "created_at": "2026-12-24T03:48:40.063Z"
+      "content_hash": "595bb94b318f0f95850cbcd21c7710d0ee6ca27b6e6cefd116f351637f9ee622",
+      "created_at": "2026-12-27T00:21:17.961Z"
     },
     "DOM-H-169AAD95": {
       "record_id": "DOM-H-169AAD95",
@@ -18478,8 +18478,8 @@
       "title": "Research & Knowledge Intelligence: dosco-graphjin-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-learnings-research-knowledge-intelligence-dosco-graphjin-learning.md",
       "repository": "dosco-graphjin-learnings",
-      "content_hash": "4fba4f10ee6a25062cc25262e0bf0cc91d45385e068d2e0b53d0bf0cdc6242bc",
-      "created_at": "2026-12-24T04:05:27.892Z"
+      "content_hash": "d028f3feff04de36512b8df11f6858a8c037ca6a45579927166179af793d30e5",
+      "created_at": "2026-12-27T00:21:20.119Z"
     },
     "domain_intelligence-technical-construction-intelligence-react-metro-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-react-metro-core-invariants",
@@ -41573,10 +41573,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "repository": "dosco/deeporg",
-      "content_hash": "9dd5de2d2424fb8e07cf671e9200db118198849e662612a28d745532b1756afc",
-      "created_at": "2026-12-26T04:49:47.939Z"
+      "content_hash": "a30bd59b84cb048c353798401370351e198361c5018e4a603beae7d703283d05",
+      "created_at": "2026-12-27T00:21:13.604Z"
     },
     "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants",

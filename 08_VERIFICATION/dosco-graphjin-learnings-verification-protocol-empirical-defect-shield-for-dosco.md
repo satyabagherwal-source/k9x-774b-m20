@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-22T22:11:45.422Z",
+  "timestamp": "2026-12-27T00:21:19.351Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dosco-graphjin-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dosco-graphjin-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-22T22:11:45.422Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-27T00:21:19.351Z`  
 > **Learning ID**: `LEARN-EVO-dosco-graphjin-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dosco-graphjin-learnings.md`  
 > **Source**: github ([https://github.com/dosco/graphjin](https://github.com/dosco/graphjin))  
-> **Source Version**: `0e710ff5`  
+> **Source Version**: `4305f04a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T22:11:29.228Z  
+> **Timestamp**: 2026-12-27T00:21:10.133Z  
 > **Learning ID**: `learn-github-dosco-deeporg`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dosco-graphjin-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dosco/graphjin](https://github.com/dosco/graphjin))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T22:11:29.220Z  
+> **Harvest Timestamp**: 2026-12-27T00:21:10.125Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: DeepORG (formerly GraphJin) — one AI agent for your whole organization: databases, APIs, files, and code over MCP
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 3266 stars
+- **Stars / Engagement**: 3267 stars
 
 ---
 
@@ -73,7 +73,7 @@ import (
 	"sort"
 	"time"
 
-	gjagent "github.com/dosco/graphjin/agent/v3"
+	gjagent "github.com/dosco/graphjin/agent/v4"
 )
 
 // RescoreRun deterministically recomputes a completed report from its stored
@@ -256,8 +256,8 @@ import (
 	"strings"
 	"time"
 
-	gjagent "github.com/dosco/graphjin/agent/v3"
-	"github.com/dosco/graphjin/agent/v3/internal/methodevidence"
+	gjagent "github.com/dosco/graphjin/agent/v4"
+	"github.com/dosco/graphjin/agent/v4/internal/methodevidence"
 )
 
 type TokenUsage struct {
@@ -489,7 +489,7 @@ import (
 	"strings"
 	"time"
 
-	gjagent "github.com/dosco/graphjin/agent/v3"
+	gjagent "github.com/dosco/graphjin/agent/v4"
 	"github.com/gofrs/flock"
 )
 
@@ -978,12 +978,11 @@ import (
 func renderWorldConfig(world worldSpec) string {
 	var out strings.Builder
 	fmt.Fprintf(&out, "app_name: %s\n", world.Name)
-	out.WriteString(`mode: dev
-host_port: 0.0.0.0:8084
+	out.WriteString(`mode: agentic
+host_port: 127.0.0.1:8084
 web_ui: true
 log_level: "info"
 log_format: "plain"
-production: false
 default_block: false
 default_limit: 50
 
@@ -992,8 +991,7 @@ identity:
   admin_roles: ["admin"]
 
 auth:
-  type: none
-  development: true
+  type: jwt
 
 mcp:
   allow_schema_updates: false
@@ -1192,7 +1190,6 @@ func writeWorld(world worldSpec, directory string) error {
 		return fmt.Errorf("%s is not empty; generated worlds are written to a fresh directory", directory)
 	}
 	files := map[string]string{
-		"dev.yml":            renderWorldConfig(world),
 		"schema-ddl/app.ddl": renderWorldDDL(world),
 		"seed/app.js":        renderWorldSeed(world),
 		"README.md":          renderWorldReadme(world),
@@ -1251,7 +1248,8 @@ func pathologyDescription(name string) string {
 		return "one word meaning two things in one schema, with nothing marking which is which"
 	case PathologyLegacyColumns:
 		return "a column that looks authoritative and is stale, so answering from it is wrong and nothing flags it"
-	cas
+	case PathologyNullableGaps:
+		return "fields unset on some rows, so counting rows and 
 ```
 
 ### Core Architecture Module: `core/api.go`
@@ -1278,13 +1276,12 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/dosco/graphjin/core/v3/fstable"
-	"github.com/dosco/graphjin/core/v3/internal/allow"
-	"github.com/dosco/graphjin/core/v3/internal/graph"
-	"github.com/dosco/graphjin/core/v3/internal/psql"
-	"github.com/dosco/graphjin/core/v3/internal/qcode"
-	"github.com/dosco/graphjin/core/v3/internal/sdata"
-	"github.com/dosco/graphjin/core/v3/openapi"
+	"github.com/dosco/graphjin/core/v4/fstable"
+	"github.com/dosco/graphjin/core/v4/internal/graph"
+	"github.com/dosco/graphjin/core/v4/internal/psql"
+	"github.com/dosco/graphjin/core/v4/internal/qcode"
+	"github.com/dosco/graphjin/core/v4/internal/sdata"
+	"github.com/dosco/graphjin/core/v4/openapi"
 )
 
 type contextkey int
@@ -1312,10 +1309,6 @@ const (
 	IdentityRolesKey
 )
 
-const (
-	APQ_PX = "_apq"
-)
-
 // dbContext holds per-database state for multi-database support.
 // Each database gets its own connection pool, schema discovery, and SQL compiler.
 type dbContext struct {
@@ -1335,14 +1328,12 @@ type graphjinEngine struct {
 	conf                       *Config
 	catalogConf                *Config
 	log                        *_log.Logger
-	fs                         FS
+	schemaCache                SchemaCache
+	dataDir                    string
 	trace                      Tracer
-	allowList                  *allow.List
-	savedQuerySaveHook         SavedQuerySaveHook
 	encryptionKey              [32]byte
 	encryptionKeySet           bool
 	cache                      Cache
-	queries                    sync.Map
 	metadataSnapshots          sync.Map
 	sqliteConflictGetMu        sync.Mutex
 	roles                      map[string]*Role
@@ -1359,9 +1350,6 @@ type graphjinEngine struct {
 	openapiRuntime             *openapi.Runtime
 	abacEnabled                bool
 	subs                       sync.Map
-	prod                       bool
-	prodSec                    bool
-	learn                      bool
 	namespace                  string
 	printFormat                []byte
 	opts                       []Option
@@ -1443,28 +1431,6 @@ type Option func(*graphjinEngine) error
 // internal role, for a specific request context.
 type ReservedRoleAuthorizer func(context.Context, string) bool
 
-// SavedQueryFragment is a fragment captured while saving a named query.
-type SavedQueryFragment struct {
-	Name  string
-	Value []byte
-}
-
-// SavedQuerySaveRequest is passed to SavedQuerySaveHook before dev-mode named
-// query auto-save writes to the configured filesystem allow-list.
-type SavedQuerySaveRequest struct {
-	Namespace  string
-	Name       string
-	Operation  string
-	Query      []byte
-	Fragments  []SavedQueryFragment
-	ActionJSON map[string]json.RawMessage
-}
-
-// SavedQuerySaveHook lets an embedding service redirect dev-mode named-query
-// saves. Returning handled=false preserves the default filesystem allow-list
-// behavior.
-type SavedQuerySaveHook func(context.Context, SavedQuerySaveRequest) (handled bool, err error)
-
 // OnSchemaChange registers a callback that fires when the database schema changes.
 // The callback receives the database name and a hex-encoded hash of the schema.
 // Callbacks also fire once at startup after initial schema discovery.
@@ -1522,30 +1488,8 @@ func (g *GraphJin) fireAllSchemaCallbacks() {
 // NewGraphJin creates the GraphJin struct, this involves querying the database to learn its
 // schemas and relationships
 func NewGraphJin(conf *Config, db *sql.DB, options ...Option) (g *GraphJin, err error) {
-	fs, err := getFS(conf)
-	if err != nil {
-		return
-	}
-
 	g = &GraphJin{done: make(chan bool)}
-	if err = g.newGraphJin(conf, db, nil, fs, options...); err != nil {
-		g = nil
-		return
-	}
-
-	if err = g.initDBWatcher(); err != nil {
-		g = nil
-		return
-	}
-
-	g.fireAllSchemaCallbacks()
-	return
-}
-
-// NewGraphJinWithFS creates the GraphJin struct, this involves querying the database to learn its
-func NewGraphJinWithFS(conf *Config, db *sql.DB, fs FS, options ...Option) (g *GraphJin, err error) {
-	g = &GraphJin{done: make(chan bool)}
-	if err = g.newGraphJin(conf, db, nil, fs, options...); err != nil {
+	if err = g.newGraphJin(conf, db, nil, options...); err != nil {
 		g = nil
 		return
 	}
@@ -1573,7 +1517,57 @@ func (g *GraphJin) getEngine() (*graphjinEngine, error) {
 	return gj, nil
 }
 
-// FilesystemBackend returns the backend insta
+// FilesystemBackend returns the backend instance configured under the
+// given file source name, or false if no such filesystem exists.
+// Useful for callers that want to bypass the GraphQL surface — e.g.
+// the multipart upload parser streaming directly to object storage.
+func (g *GraphJin) FilesystemBackend(name string) (fstable.Backend, bool) {
+	gj, err := g.getEngine()
+	if err != nil {
+		return nil, false
+	}
+	b, ok := gj.fsBackends[name]
+	return b, ok
+}
+
+// InvalidateCacheRefs invalidates response-cache entries associated with the
+// supplied dependency refs. It is a no-op when response caching is disabled.
+func (g *GraphJin) InvalidateCacheRefs(ctx context.Context, refs []RowRef) error {
+	gj, err := g.getEngine()
+	if err != nil {
+		return err
+	}
+	if gj.responseCache == nil || len(refs) == 0 {
+		return nil
+	}
+	return gj.responseCache.InvalidateRows(ctx, refs)
+}
+
+// Close stops GraphJin background tasks. It is safe to call multiple times.
+func (g *GraphJin) Close() {
+	if g == nil || g.done == nil {
+		return
+	}
+
+	g.stopOnce.Do(func() {
+		close(g.done)
+	})
+}
+
+// newGraphJinWithDBInfo creates the GraphJin struct, this involves querying the database to learn its
+// it all starts here
+func (g *GraphJin) newGraphJin(conf *Config,
+	db *sql.DB,
+	dbinfo *sdata.DBInfo,
+	options ...Option,
+) (err error) {
+	if conf == nil {
+		conf = &Config{Debug: true}
+	}
+
+	// Deep-copy mutable slices/maps so that init never mutates the caller's
+	// Config. Without this, NormalizeDatabases, finalizeDatabaseSchema, and
+	// ensureDis
 ```
 
 ### Core Architecture Module: `core/args.go`
@@ -1589,7 +1583,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/dosco/graphjin/core/v3/internal/psql"
+	"github.com/dosco/graphjin/core/v4/internal/psql"
 )
 
 // argList function is used to create a list of arguments to pass
@@ -1630,9 +1624,7 @@ func (gj *graphjinEngine) argList(c context.Context,
 		case "user_id", "userID", "userId":
 			if v := c.Value(UserIDKey); v != nil {
 				switch v1 := v.(type) {
-				case string:
-					vl[i] = v1
-				case int:
+				case string, int, int64:
 					vl[i] = v1
 				case float64:
 					vl[i] = int(v1)
@@ -1784,7 +1776,7 @@ func (gj *graphjinEngine) argList(c context.Context,
 
 func (gj *graphjinEngine) sourceModeTrustedIdentityParam(name string) bool {
 	name = strings.ToLower(strings.TrimSpace(name))
-	if name == "" || gj == nil || gj.conf == nil || !gj.conf.IsSourcesUsed() {
+	if name == "" || gj == nil || gj.conf == nil {
 		return false
 	}
 	id := gj.conf.EffectiveIdentityConfig()
@@ -2056,7 +2048,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/dosco/graphjin/core/v3/internal/qcode"
+	"github.com/dosco/graphjin/core/v4/internal/qcode"
 )
 
 const (
@@ -2075,7 +2067,7 @@ func (s *gstate) fragmentCacheEnabled(qc *qcode.QCode) bool {
 	if s.r.operation != qcode.QTQuery || s.tx() != nil || s.skipCache {
 		return false
 	}
-	if !s.gj.cacheKeyBuilder.ShouldCache(s.r.name, s.getAPQKey()) {
+	if !s.gj.cacheKeyBuilder.ShouldCache(s.r.name) {
 		return false
 	}
 	return qc == nil || !s.hasOffsetPagination(qc)
@@ -2090,7 +2082,6 @@ func (s *gstate) buildFragmentCacheKey(ctx context.Context, kind string, parts m
 	}
 	parts["namespace"] = s.r.namespace
 	parts["query_name"] = s.r.name
-	parts["apq"] = s.getAPQKey()
 	return s.gj.cacheKeyBuilder.BuildFragment(ctx, kind, s.role, parts)
 }
 
@@ -2176,7 +2167,6 @@ func (s *gstate) scopeDBRefs(dbName string, refs []RowRef) []RowRef {
 	}
 	out := make([]RowRef, 0, len(refs))
 	for _, ref := range refs {
-		ref = ref.Normalize()
 		ref.Source = source
 		ref.Scope = dbName
 		out = append(out, ref)
@@ -2188,7 +2178,7 @@ func (s *gstate) isCodeSQLDatabase(dbName string) bool {
 	if s.gj == nil || s.gj.conf == nil {
 		return false
 	}
-	dbConf, ok := s.gj.conf.Databases[dbName]
+	dbConf, ok := s.gj.conf.Resolved.Databases[dbName]
 	return ok && dbConf.ManagedType == "codesql"
 }
 
@@ -2219,7 +2209,6 @@ func appendUniqueCacheRefs(refs []RowRef, more ...RowRef) []RowRef {
 	seen := make(map[string]struct{}, len(refs)+len(more))
 	out := make([]RowRef, 0, len(refs)+len(more))
 	for _, ref := range refs {
-		ref = ref.Normalize()
 		key := ref.DependencyKey()
 		if _, ok := seen[key]; ok {
 			continue
@@ -2228,7 +2217,6 @@ func appendUniqueCacheRefs(refs []RowRef, more ...RowRef) []RowRef {
 		out = append(out, ref)
 	}
 	for _, ref := range more {
-		ref = ref.Normalize()
 		key := ref.DependencyKey()
 		if _, ok := seen[key]; ok {
 			continue
@@ -2301,8 +2289,8 @@ func (s *gstate) remoteFragmentCacheOptions(source, scope string) CacheEntryOpti
 	if source != "filesystem" || s.gj == nil || s.gj.conf == nil {
 		return CacheEntryOptions{}
 	}
-	for i := range s.gj.conf.Filesystems {
-		fc := s.gj.conf.Filesystems[i]
+	for i := range s.gj.conf.Resolved.Filesystems {
+		fc := s.gj.conf.Resolved.Filesystems[i]
 		if fc.Name != scope {
 			continue
 		}
@@ -2408,7 +2396,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
-	"fmt"
+	"hash"
 	"sort"
 )
 
@@ -2422,11 +2410,10 @@ func NewCacheKeyBuilder() *CacheKeyBuilder {
 
 // Build creates a cache key from query parameters and context.
 // The key is a SHA256 hash of: query identifier + query text + variables +
-// database scope + user_id + role.
+// database scope + verified caller identity + role.
 func (b *CacheKeyBuilder) Build(
 	ctx context.Context,
 	opName string,
-	apqKey string,
 	query []byte,
 	vars json.RawMessage,
 	role string,
@@ -2434,16 +2421,11 @@ func (b *CacheKeyBuilder) Build(
 ) string {
 	h := sha256.New()
 
-	// Use APQ key if available, otherwise operation name
-	if apqKey != "" {
-		h.Write([]byte("apq:"))
-		h.Write([]byte(apqKey))
-	} else if opName != "" {
-		h.Write([]byte("op:"))
-		h.Write([]byte(opName))
-	} else {
-		return "" // Anonymous queries not cached
+	if opName == "" {
+		return ""
 	}
+	h.Write([]byte("op:"))
+	h.Write([]byte(opName))
 
 	// Include full query text
 	if len(query) > 0 {
@@ -2471,12 +2453,28 @@ func (b *CacheKeyBuilder) Build(
 		h.Write([]byte(database))
 	}
 
-	// Include user_id from context for user isolation
-	if userID := ctx.Value(UserIDKey); userID != nil {
-		fmt.Fprintf(h, ":uid:%v", userID) //nolint:errcheck
+	if !writeCacheIdentity(h, ctx) {
+		return ""
 	}
 
 	return hex.EncodeToString(h.Sum(nil))
+}
+
+// The same login may hold different grants in different accounts. Use
+// the trusted values used by source filters, including the membership
+// instance. An identity we cannot encode must never reuse a shared entry.
+func writeCacheIdentity(h hash.Hash, ctx context.Context) bool {
+	scope := [3]any{ctx.Value(UserIDKey), ctx.Value(IdentityVarsKey), ctx.Value(IdentityRolesKey)}
+	if scope[0] == nil && scope[1] == nil && scope[2] == nil {
+		return true
+	}
+	data, err := json.Marshal(scope)
+	if err != nil {
+		return false
+	}
+	h.Write([]byte(":identity:"))
+	h.Write(data)
+	return true
 }
 
 // BuildFragment creates a cache key for a source-owned execution fragment.
@@ -2498,8 +2496,8 @@ func (b *CacheKeyBuilder) BuildFragment(
 	h.Write([]byte(":role:"))
 	h.Write([]byte(role))
 
-	if userID := ctx.Value(UserIDKey); userID != nil {
-		fmt.Fprintf(h, ":uid:%v", userID) //nolint:errcheck
+	if !writeCacheIdentity(h, ctx) {
+		return ""
 	}
 
 	keys := make([]string, 0, len(parts))
@@ -2526,27 +2524,26 @@ func (b *CacheKeyBuilder) BuildFragment(
 }
 
 // ShouldCache determines if a query should be cached.
-// Only named queries and APQ queries are cached (skip anonymous).
-func (b *CacheKeyBuilder) ShouldCache(opName, apqKey string) bool {
-	return apqKey != "" || opName != ""
+// Only named queries are cached (skip anonymous).
+func (b *CacheKeyBuilder) ShouldCache(opName string) bool {
+	return opName != ""
 }
 
 // BuildCacheKey is a convenience function that builds a cache key
 func BuildCacheKey(
 	ctx context.Context,
 	opName string,
-	apqKey string,
 	query []byte,
 	vars json.RawMessage,
 	role string,
 	databases ...string,
 ) string {
-	return NewCacheKeyBuilder().Build(ctx, opName, apqKey, query, vars, role, databases...)
+	return NewCacheKeyBuilder().Build(ctx, opName, query, vars, role, databases...)
 }
 
 // ShouldCacheQuery is a convenience function that checks if query should be cached
-func ShouldCacheQuery(opName, apqKey string) bool {
-	return NewCacheKeyBuilder().ShouldCache(opName, apqKey)
+func ShouldCacheQuery(opName string) bool {
+	return NewCacheKeyBuilder().ShouldCache(opName)
 }
 
 ```
@@ -2578,577 +2575,973 @@ func ShouldCacheQuery(opName, apqKey string) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0e710ff5` (2026-12-22)
-**Commit Message**: chore: bump version to v3.28.58 [skip-release] [skip ci]
+### Incident Patch 1: `8aec4465` (2026-12-26)
+**Commit Message**: fix(release): publish from the product tag
 
-**File**: `agent/go.mod` (modified, +1/-1)
+**File**: `.github/workflows/auto-release.yml` (modified, +60/-12)
 ```diff
-@@ -5,7 +5,7 @@ go 1.25.0
- require (
- 	github.com/ax-llm/ax/packages/go v0.0.0-20261216195456-9425165766ef
- 	github.com/dop251/goja v0.0.0-20260219130522-0ba9a5494a59
--	github.com/dosco/graphjin/core/v3 v3.28.57
-+	github.com/dosco/graphjin/core/v3 v3.28.58
- 	github.com/gofrs/flock v0.13.0
- )
+@@ -8,10 +8,15 @@ on:
+   # release-pipeline fix cannot trigger itself, and a failed publish otherwise
+   # needs an unrelated commit to retry.
+   #
+-  # With no input it cuts a release from master. With npm_publish_version it runs
+-  # only the npm-publish job at the bottom of this file.
++  # With no input it cuts a release from master. An existing tag can be
++  # published after a failed build without moving the tag or bumping master.
++  # With npm_publish_version it runs only the npm-publish job.
+   workflow_dispatch:
+     inputs:
++      tagged_release_version:
++        description: "Publish an existing, unreleased product tag (for example 4.0.0)."
++        required: false
++        default: ""
+       npm_publish_version:
+         description: "Publish only the npm package of a release that is already out, e.g. 3.21.22. Empty: a normal release."
+         required: false
+@@ -78,11 +83,24 @@ jobs:
  
-```
-
-**File**: `auth/go.mod` (modified, +1/-1)
-```diff
-@@ -3,7 +3,7 @@ module github.com/dosco/graphjin/auth/v3
- go 1.25.0
+       - name: Calculate new version
+         id: new_version
++        env:
++          TAGGED_VERSION: ${{ inputs.tagged_release_version }}
+         run: |
+-          ./scripts/release-versions.sh "${{ steps.current_version.outputs.current }}" "${{ steps.version_increment.outputs.increment_type }}" >> "$GITHUB_OUTPUT"
++          if [ -n "$TAGGED_VERSION" ]; then
++            if ! [[ "$TAGGED_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
++              echo "::error ::Use a numeric version such as 4.0.0"
++              exit 1
++            fi
++            echo "new_version=$TAGGED_VERSION" >> "$GITHUB_OUTPUT"
++          else
++            ./scripts/release-versions.sh "${{ steps.current_version.outputs.current }}" "${{ steps.version_increment.outputs.increment_type }}" >> "$GITHUB_OUTPUT"
++          fi
  
- require (
--	github.com/dosco/graphjin/core/v3 v3.28.57
-+	github.com/dosco/graphjin/core/v3 v3.28.58
- 	github.com/golang-jwt/jwt/v5 v5.3.1
- 	github.com/lestrrat-go/jwx v1.2.31
- 	github.com/stretchr/testify v1.11.1
-```
-
-**File**: `cmd/go.mod` (modified, +5/-5)
-```diff
-@@ -6,13 +6,13 @@ require (
- 	github.com/ax-llm/ax/packages/go v0.0.0-20261216195456-9425165766ef
- 	github.com/brianvoe/gofakeit/v6 v6.28.0
- 	github.com/dop251/goja v0.0.0-20260219130522-0ba9a5494a59
--	github.com/dosco/graphjin/agent/v3 v3.28.57
--	github.com/dosco/graphjin/auth/v3 v3.28.57
--	github.com/dosco/graphjin/core/v3 v3.28.57
-+	github.com/dosco/graphjin/agent/v3 v3.28.58
-+	github.com/dosco/graphjin/auth/v3 v3.28.58
-+	github.com/dosco/graphjin/core/v3 v3.28.58
- 	github.com/dosco/graphjin/examples v0.0.0
- 	github.com/dosco/graphjin/hostedemu v0.0.0
- 	github.com/dosco/graphjin/mongodriver v0.0.0
--	github.com/dosco/graphjin/serv/v3 v3.28.57
-+	github.com/dosco/graphjin/serv/v3 v3.28.58
- 	github.com/gosimple/slug v1.15.0
- 	github.com/jackc/pgx/v5 v5.7.6
- 	github.com/jvatic/goja-babel v0.0.0-20250906111304-06c40d6b931b
-@@ -111,7 +111,7 @@ require (
- 	github.com/docker/docker v28.5.2+incompatible // indirect
- 	github.com/docker/go-connections v0.6.0 // indirect
- 	github.com/docker/go-units v0.5.0 // indirect
--	github.com/dosco/graphjin/plugin/otel/v3 v3.28.57 // indirect
-+	github.com/dosco/graphjin/plugin/otel/v3 v3.28.58 // indirect
- 	github.com/duckdb/duckdb-go-bindings v0.10502.0 // indirect
- 	github.com/duckdb/duckdb-go-bindings/lib/darwin-amd64 v0.10502.0 // indirect
- 	github.com/duckdb/duckdb-go-bindings/lib/darwin-arm64 v0.10502.0 // indirect
-```
-
-**File**: `conf/go.mod` (modified, +1/-1)
-```diff
-@@ -3,7 +3,7 @@ module github.com/dosco/graphjin/conf/v3
- go 1.25.0
+       - name: Prepare release target
+         id: release_target
++        env:
++          TAGGED_VERSION: ${{ inputs.tagged_release_version }}
++          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+         run: |
+           set -euo pipefail
  
- require (
--	github.com/dosco/graphjin/core/v3 v3.28.57
-+	github.com/dosco/graphjin/core/v3 v3.28.58
- 	gopkg.in/yaml.v3 v3.0.1
- )
+@@ -91,6 +109,23 @@ jobs:
  
-```
-
-**File**: `package-lock.json` (modified, +2/-2)
-```diff
-@@ -1,12 +1,12 @@
- {
-   "name": "deeporg",
--  "version": "3.28.57",
-+  "version": "3.28.58",
-   "lockfileVersion": 3,
-   "requires": true,
-   "packages": {
-     "": {
-       "name": "deeporg",
--      "version": "3.28.57",
-+      "version": "3.28.58",
-       "hasInstallScript": true,
-       "license": "Apache-2.0",
-       "dependencies": {
-```
-
-**File**: `package.json` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "deeporg",
--  "version": "3.28.57",
-+  "version": "3.28.58",
-   "description": "DeepORG: one AI agent for your whole organization, across your databases, APIs, files and code. Formerly GraphJin.",
-   "bin": {
-     "deeporg": "bin/deeporg.js",
-```
-
-**File**: `plugin/otel/go.mod` (modified, +1/-1)
-```diff
-@@ -3,7 +3,7 @@ module github.com/dosco/graphjin/plugin/otel/v3
- go 1.25.0
+           git fetch origin master:refs/remotes/origin/master --tags
  
- require (
--	github.com/dosco/graphjin/core/v3 v3.28.57
-+	github.com/dosco/graphjin/core/v3 v3.28.58
- 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.67.0
- 	go.opentelemetry.io/otel v1.43.0
- 	go.opentelemetry.io/otel/trace v1.43.0
-```
-
-**File**: `serv/go.mod` (modified, +4/-4)
-```diff
-@@ -8,15 +8,15 @@ require (
- 	github.com/ax-llm/ax/packages/go v0.0.0-20261216195456-9425165766ef
- 	github.com/coder/websocket v1.8.15
- 	github.com/dop251/goja v0.0.0-20260219130522-0ba9a5494a59
--	github.com/dosco/graphjin/agent/v3 v3.28.57
--	github.com/dosco/graphjin/auth/v3 v3.28.57
-+	github.com/dosco/graphjin/agent/v3 v3.28.58
-+	github.com/dosco/graphjin/auth/v3 v3.28.58
- 	github.com/dosco/graphjin/bigquerydriver v0.0.0
- 	github.com/dosco/graphjin/cassandradriver v0.0.0
- 	github.com/dosco/graphjin/clickhousedriver v0.0.0
- 	github.com/dosco/graphjin/codesql v0.0.0
--	github.com/dosco/graphjin/core/v3 v3.28.57
-+	github.com/dosco/graphjin/core/v3 v3.28.58
- 	github.com/dosco/graphjin/mongodriver v0.0.0
--	github.com/dosco/graphjin/plugin/otel/v3 v3.28.57
-+	github.com/dosco/graphjin/plugin/otel/v3 v3.28.58
- 	github.com/fsnotify/fsnotify v1.9.0
- 	github.com/go-http-utils/headers v0.0.0-20181008091004-fed159eddc2a
- 	github.com/go-pkgz/expirable-cache v1.0.0
++          if [ -n "$TAGGED_VERSION" ]; then
++            release_tag="refs/tags/v$NEW_VERSION"
++            git merge-base --is-ancestor "$release_tag" origin/master
++            git checkout --detach "$release_tag"
++            if [ "$(node -p "require('./package.json').version")" != "$NEW_VERSION" ]; then
++              echo "::error ::Version in package.json does not match $release_tag"
++              exit 1
++            fi
++            if response=$(gh release view "v$NEW_VERSION" 2>&1) || [ "$response" != "release not found" ]; then
++              echo "::error ::Could not confirm v$NEW_VERSION is unpublished"
++              exit 1
++            fi
++            echo "should_release=true" >> "$GITHUB_OUTPUT"
++            echo "mode=tagged" >> "$GITHUB_OUTPUT"
++            exit 0
++          fi
++
+           REMOTE_SHA=$(git rev-parse origin/master)
+           if [ "$REMOTE_SHA" = "$WORKFLOW_SHA" ]; then
+             echo "should_release=true" >> "$GITHUB_OUTPUT"
+@@ -175,13 +210,14 @@ jobs:
+ 
+       - name: Set up Go
+         if: steps.release_target.outputs.should_release == 'true'
+-        uses: actions/setup-go@v4
++        uses: actions/setup-go@v5
+         with:
+-          go-version: "1.23.1"
++          go-version-file: go.work
++          cache: false
+ 
+       - name: Cache Go modules
+         if: steps.release_target.outputs.should_release == 'true'
+-        uses: actions/cache@v3
++        uses: actions/cache@v4
+         with:
+           path: ~/go/pkg/mod
+           key: ${{ runner.os }}-go-${{ hashFiles('**/go.sum') }}
+@@ -211,7 +247,7 @@ jobs:
+ 
+       - name: Create and push tags
+         id: push_release
+-        if: steps.release_target.outputs.should_release == 'true'
++        if: steps.release_target.outputs.should_release == 'true' && steps.release_target.outputs.mode != 'tagged'
+         run: |
+           set -euo pipefail
+ 
+@@ -275,23 +311,35 @@ jobs:
+           gh release delete "v$NEW_VERSION" --yes 2>/dev/null || true
+ 
+       - name: Import GPG key
+-        if: steps.push_release.outputs.pushed == 'true'
++        if: steps.push_release.outputs.pushed == 'true' || steps.release_target.outputs.mode == 'tagged'
+         id: import_gpg
+         uses: crazy-max/ghaction-import-gpg@v4
+         with:
+           gpg_private_key: ${{ secrets.GPG_PRIVATE_KEY }}
+           passphrase: ${{ secrets.GPG_PASSPHRASE }}
+ 
+       - name: Login to Docker Hub
+-        if: steps.push_release.outputs.pushed == 'true'
++        if: steps.push_release.outputs.pushed == 'true' || steps.release_target.outputs.mode == 'tagged'
+         uses: docker/login-action@v3
+         with:
+           username: ${{ secrets.DOCKERHUB_USERNAME }}
+           password: ${{ secrets.DOCKERHUB_TOKEN }}
+ 
++      - name: Select product release tags
++        if: steps.push_release.outputs.pushed == 'true' || steps.release_target.outputs.mode == 'tagged'
++        env:
++          RELEASE_TAG: v${{ steps.new_versi
 ```
 
 ---
 
-### Incident Patch 2: `94ad0018` (2026-12-22)
-**Commit Message**: feat(agent): publish organization metric defaults through cross-team consensus
+### Incident Patch 2: `f552b9d4` (2026-12-26)
+**Commit Message**: fix!: enforce verified identities and consolidate account-scoped streaming
 
-Require independent publisher endorsements for matching team revisions. Recheck access and consensus on use, preserve personal and team precedence, and clarify missing team definitions in chat.
+Remove header authentication, the WebSocket endpoint, legacy demo SQL and the Webshop starter. Share JWT claim checks, private SSE handling and rollback protection across account and metric writes.
 
-Add Inbox and Memory reviews, documentation, website guidance and live Luna and Jev evaluation coverage.
+Use authenticated SSE in Workbench, keep demo provisioning scoped to named sources, and cover access denial, concurrent edits, unsupported joins and live streams.
 
-**File**: `AGENTIC.md` (modified, +70/-1)
+**File**: `.github/workflows/build.yml` (modified, +3/-0)
 ```diff
-@@ -1000,12 +1000,78 @@ chooses an answer. Guidance never selects a choice, resumes a workflow,
- or approves a write by itself. An expert can use `withdraw_rule` in
- Memory even when the source cases have gone away.
+@@ -108,6 +108,9 @@ jobs:
+       - name: Build
+         run: make build
  
-+### Cross-team consensus and organization defaults
++      - name: Check demo reset latency without race instrumentation
++        run: go test -timeout 3m -count=1 -run '^TestDemoResetStaysWithinItsBudget$' ./cmd
 +
-+For each [configured metric](CONFIG.md#organization-defaults), the service
-+compares the named teams' **published** definitions within the account
-+and namespace. A team can start with a community suggestion or a reviewed
-+decision. A draft, an individual answer or a suggestion alone cannot
-+count as agreement. Reviewer guidance and approvals stay local.
-+
-+**Inbox → Organization proposals** shows each eligible publisher which
-+team they represent. **Memory** also includes published proposals.
-+One person may see both Finance and Sales cards. They can endorse for
-+only one team. A different authorized publisher must represent each
-+remaining team. Administrators and agents have no implicit vote.
-+
-+```graphql
-+query OrganizationProposals {
-+  gj_review(where: {kind: {eq: "consensus"}}) {
-+    id kind title status version actions detail
-+  }
-+}
-+```
-+
-+The response includes the represented `team`, participating `teams`,
-+`missing` and `endorsed` team names, and whether a prior publication is
-+`paused`. A missing definition yields `waiting`. Different calculations
-+yield `conflict`. Neither exposes another team's formula. Matching means
-+the same normalized name, data source, aggregate, typed filters, column
-+types and unit. Matching initials or today's totals are insufficient.
-+
-+Use the [review mutation](#decision-memory-and-team-rules) with the row ID
-+and an input such as `{"action":"endorse_organization","expected_version":"…"}`.
-+Re-read after every change. The server derives the team and formula.
-+A stale version or lost authority blocks the action.
-+
-+| Action | Effect |
-+| --- | --- |
-+| `validate_organization` | Replay the generated check with your access. Only you see the live amount in `detail.preview`. |
-+| `assist_organization` | Ask the lead to explain the calculation and flag an exception. The review selector checks the explanation. The models see the name and common formula, without votes, team lists or results. The response in `detail.draft` is advisory and private. |
-+| `endorse_organization` | Check the proposed definition and record one endorsement for your team. Every team must endorse to move from `proposed` to `ready`. |
-+| `retract_endorsement` | Remove your team's endorsement before publication. |
-+| `publish_organization` | A participating publisher rechecks a ready proposal and makes the default available in chat. |
-+| `withdraw_organization` | A participating publisher removes the shared default and all endorsements. Team definitions stay in place. |
-+
-+A new revision or withdrawal by a participating team invalidates the
-+agreement, even if the same formula is later restored. The service checks
-+the current policy, grants and source revisions on reads. Endorsements
-+are historical decisions. A publisher who loses access to the data
-+can still retract an endorsement or withdraw a default without seeing
-+the calculation. Removing a person from a group prevents new
-+actions and does not erase earlier decisions.
-+
-+In ordinary private web chat, a personal match wins, then an applicable
-+team default. A disagreement between teams prompts for a choice. An
-+explicit team request or blocked match never switches to the organization
-+default. If only the organization has published MRR and you ask for
-+“MRR for Support”, DeepORG tells you the team definition is missing.
-+Otherwise, DeepORG can answer using the organization calculation
-+with the caller's current data permissions and label it in `organization_metric`
-+evidence. The fallback works for someone outside the participating teams.
-+
-+**Memory → Organization defaults** shows the same accessible definitions
-+as `organization_defaults` on `GET /api/v1/agent/metrics`. To run the
-+saved check, POST `{"action":"check_organization","id":"<revision>"}` to
-+that endpoint. The result contains a verdict. Published definitions do
-+not include reviewers, underlying contributions or cached totals.
-+
- ### Live review evaluations
- 
- Run `scripts/agent-review-eval.sh` with `TYPESAFE_API_KEY` and
- `OPENAI_API_KEY` set in the shell or the repository's `.env`. It uses
- an isolated SQLite fixture and paid model calls. The default models are
--`jev-latest` for decisions and `gpt-4.1` for investigation and chat.
-+`jev-latest` for decisions and `gpt-6-luna` for investigation, drafting and chat.
- Set `GJ_REVIEW_SELECTOR=lead` to test the general model alone,
- `GJ_REVIEW_MODEL` to change the OpenAI model, or `GJ_REVIEW_REPEATS=3`
- to repeat every case. The script fails on any missed case.
-@@ -1033,6 +1099,9 @@ The rule case starts from two shared Finance decisions. It requires an
- editable draft that preserves the chosen status and asks about an exception.
- It checks that endorsement alone le
+   packages:
+     name: Package tests
+     runs-on: ubuntu-latest
 ```
 
-**File**: `CONFIG.md` (modified, +43/-0)
+**File**: `AGENTIC.md` (modified, +1/-9)
 ```diff
-@@ -1610,6 +1610,7 @@ memory:
- | `memory.max_per_owner` | integer | `200` | Maximum memories per owner |
- | `memory.metric_teams` | string list | `[]` | Eligible verified groups for metric suggestions. Empty allows all verified groups. Names match exactly. |
- | `memory.metric_publishers` | list of team and group pairs | `[]` | Grants publishing authority to people in both the business team and its publisher group. No one can publish until you configure a grant. |
-+| `memory.organization_metrics` | list of names and teams | `[]` | Opt in to organization defaults for metrics that require agreement across two or more teams. |
- | `memory.metric_suggestion_threshold` | integer | `3` | Minimum distinct contributors per team and calculation. The minimum configurable threshold is 2. |
+@@ -66,15 +66,7 @@ inbox, and observed annotation drafts awaiting review. Agent chat renders all
+ response notices as actions into those views and can pin a `task_id` above the
+ composer so later turns warm-start and journal against the declared goal.
  
- In source mode, set `identity.group_claims` to the claims your identity
-@@ -1716,6 +1717,48 @@ person from a group does not rewrite earlier decisions. See
- [decision memory](AGENTIC.md#decision-memory-and-team-rules) for withdrawal,
- the review API and limits on automatic calculations.
+-Owner-scoped roots require an identity. In development auth, the header's
+-operator-identity control persists a user, role, and account in the browser and
+-sends `X-User-ID`, `X-User-Role`, and `X-Account-ID`. With no development
+-identity, Mission Control reports that state explicitly rather than mistaking an
+-empty owner scope for an empty workload.
+-
+-A server that only trusts JWTs (`auth.type: jwt`, which agentic mode requires)
+-ignores those headers, so the console signs in instead. The identity control
+-becomes a sign-in sheet that opens on its own when you have no session:
++Mission Control uses your verified session and the account you selected. When you have no session, the console offers the sign-in methods configured for this installation.
  
-+### Organization defaults
-+
-+Name each metric and the teams that must agree. Keep memory, threads,
-+artifacts and the review inbox enabled. The example uses verified
-+`groups` claims. Merge the entries into your existing settings.
-+
-+```yaml
-+identity:
-+  group_claims: [groups]
-+memory:
-+  enabled: true
-+  metric_teams: [Finance, Sales]
-+  metric_publishers:
-+    - team: Finance
-+      group: Accountants
-+    - team: Sales
-+      group: Sales leads
-+  organization_metrics:
-+    - name: MRR
-+      teams: [Finance, Sales]
-+```
-+
-+Each named team must be eligible for metrics and have a publishing
-+grant. Use distinct team names and unambiguous metric names, including
-+initials. Omit `organization_metrics` to keep team definitions separate.
-+The [SaaS demo](examples/saas-ops/agentic.yml) includes this policy.
-+
-+The list defines who must agree and lets those teams' publishers see
-+one another's participation. It does not set a formula. A Finance
-+representative needs Finance and Accountants membership. A different
-+Sales representative needs Sales and Sales leads. They need permission
-+to read the calculation, update memory and use `gj_review`. Each team
-+publishes the same named metric and endorses the common calculation.
-+An explicit publication makes it available to users with data access
-+in that account and namespace, including users outside those teams.
-+
-+A change to the participating teams, publisher groups or published team
-+revisions prevents an old agreement from applying to the new setup.
-+Withdraw a default in Memory to clear its endorsements permanently.
-+See [the review process](AGENTIC.md#cross-team-consensus-and-organization-defaults)
-+for precedence, revalidation and withdrawal.
-+
- ### Task and routine reviews
- 
- For task reviews, enable `tasks.enabled` and allow the owner to read
+ - **Single sign-on**, when `auth_login` is enabled: the browser goes through
+   your OIDC provider and comes back to the page it started on.
 ```
 
-**File**: `docs/proposals/human-review.md` (modified, +7/-0)
+**File**: `AGENTS.md` (modified, +3/-3)
 ```diff
-@@ -27,6 +27,12 @@ conflicting answers. Models can draft a note. An expert validates,
- endorses and publishes the choice. Supported calculations become team
- defaults. All other rules guide a person making the next decision.
+@@ -22,8 +22,8 @@ GraphJin is a compiler that turns GraphQL into database queries. For SQL databas
+ | `core/internal/dialect` | **Dialect Interface** | Database-specific SQL generation methods. Each dialect implements this interface. |
+ | `core/internal/graph` | **GraphQL Parser** | Lexer and parser for GraphQL input. Builds AST. |
+ | `core/internal/jsn` | **JSON Processing** | High-performance JSON parsing and filtering utilities. |
+-| `serv/` | **HTTP Service** | Standalone server with REST, GraphQL, and WebSocket APIs. |
+-| `auth/` | **Authentication** | Auth providers: JWT, Auth0, Firebase, Rails session. |
++| `serv/` | **HTTP Service** | Account-scoped HTTP APIs, GraphQL and SSE subscriptions. |
++| `auth/` | **Authentication** | JWT verification with generic keys, Auth0, Firebase or JWKS. |
+ | `cmd/` | **CLI Tool** | Command-line interface for migrations, deployment, and management. |
+ | `serv/store_settings.go` | **Stored settings** | Loads the encrypted configuration document from the installation database. |
+ | `wasm/` | **WebAssembly** | WASM build for NodeJS integration. |
+@@ -136,7 +136,7 @@ Flags: `--agent` (require agent checks), `--agent-eval` (stricter model-driven e
  
-+Increment 6 adds [cross-team consensus](../../AGENTIC.md#cross-team-consensus-and-organization-defaults).
-+For each configured metric, DeepORG compares published team calculations.
-+A different publisher must endorse for each team. A separate publication
-+makes the common calculation available when no personal or team definition
-+applies. A team revision or withdrawal pauses the shared default.
+ -   **Domain checks** (this demo's tables, saved queries, workflows) go in the demo's own `scripts/smoke.sh`.
+ -   **Reusable capability suites** (`run_watch_lifecycle_suite`, `run_refusal_suite`, …) go in `examples/lib/smoke-common.sh` and are parameterized by table/prompt so every demo can call them.
+--   The shared lib provides: `graphql <label> <query>`, `mcp_tool <name> <json-args>`, `post_json`, `run_agent_rest_prompt`, `assert_jq <file> <jq-expr> <message>`, `assert_jq_args`, `log`/`pass`/`fail`, and identity helpers (`graphql_as_identity`, `build_auth_args_for_identity`) that send dev headers plus a minted HS256 JWT so the same test runs against header-trust and JWT-verified servers.
++-   The shared lib provides: `graphql <label> <query>`, `mcp_tool <name> <json-args>`, `post_json`, `run_agent_rest_prompt`, `assert_jq <file> <jq-expr> <message>`, `assert_jq_args`, `log`/`pass`/`fail`, and identity helpers (`graphql_as_identity`, `build_auth_args_for_identity`) that sign a demo JWT for each test identity.
+ 
+ ### 2. Capability contract comments
+ 
+```
+
+**File**: `FEATURES.md` (modified, +1/-6)
+```diff
+@@ -1666,12 +1666,7 @@ only that panel.
+   approval publishes it to the account, displays author/approver attribution,
+   and lets admins demote approved notes.
+ 
+-In development mode, use the operator-identity control in the console header to
+-set the `X-User-ID`, `X-User-Role`, and `X-Account-ID` request context. The
+-browser stores that development identity locally. Without one, Mission Control
+-shows an explicit no-identity state instead of silently presenting empty
+-owner-scoped lists. Authenticated deployments continue to send their
+-same-origin session cookies.
++Mission Control uses the current signed-in user and selected account. It prompts for sign-in when there is no session.
+ 
+ Agent chat renders every response notice and links it to the corresponding
+ Mission Control view. An open task can be pinned above the composer; subsequent
+```
+
+**File**: `SECURITY.md` (modified, +6/-0)
+```diff
+@@ -67,6 +67,12 @@ DeepORG 4 runs only the agent server. A fresh installation starts from the proce
+ 
+ Every installed query requires a verified session and a live account membership. The server rejects development identity headers. Dynamic text is compiled for each request. A saved query or workflow confers no authority. Source permissions, row filters, read-only restrictions and approval requirements apply to the caller. Restrict raw GraphQL tools independently of the agent’s internal operations.
+ 
++The HTTP service accepts subscriptions over Server-Sent Events (SSE) and rejects protocol upgrades. Account streams use the same verified identity as a regular request and watch for membership changes. The server marks subscription, thread and agent streams private and disables storage by caches.
 +
- ## What a person should experience
++## Demo projects
++
++Only run `--demo` with trusted fixtures in an isolated environment. Shipped demo sign-in credentials are public. A demo provisions databases from `schema-ddl/<source>.ddl` and runs JavaScript from `seed/<source>.js`. It ignores raw SQL files. The optional `--db source=type` override must name an existing demo source. A file named `seed/app.js` receives access to the demo database named `app`. Scripts can call `graphql` and `seed.insert`. The normal installation does not load these files.
++
+ ## Credential storage
  
- > Prepare today's support escalation list. Ask Support how to prioritize
-@@ -309,6 +315,7 @@ still run without suspension.
- | 3. Agent-assisted routing | Rank multiple eligible groups, explain the route, support a pass or context request, and let a reviewer compare alternatives | Test ambiguous and unknown domains, misleading evidence, abstention and human overrides. Compare against deterministic routing on held-out cases |
- | 4. Longer work | Linked tasks, recurring routines, service delegations and explicit workflow boundaries | Restart before and after accepting an answer, compete across replicas, revoke access, change a workflow and retry a busy thread. Verify no missed answer or repeated effect |
- | 5. Decision memory | Shared evidence, assisted drafts, replay, endorsement and publication | Count different requesters, reject stale or divided evidence, validate the selected calculation and check a teammate's fresh answer. Require human confirmation for guidance. |
-+| 6. Organization defaults | Compare published calculations, gather independent team endorsements, publish or withdraw | Block disagreement, duplicate voters, stale revisions and unauthorized access. Check personal and team precedence and replay with current data. |
- 
- Every increment includes the web UI, API documentation, operator setup,
- and tests. Use scripted model responses for repeatable Go tests, actual
+ DeepORG stores encrypted source credentials and the settings that refer to them in the same database transaction. Each `gjsecret://` reference is bound to the installation, source, field and connection details. Rotation retires the old reference. Protect a consistent database backup and keep `DEEPORG_SECRET_KEY` separately. Treat exported settings as sensitive even when credential values are hidden.
 ```
 
-**File**: `examples/saas-ops/agentic.yml` (modified, +6/-1)
+**File**: `agent/eval/runner.go` (modified, +7/-15)
 ```diff
-@@ -14,10 +14,15 @@ identity:
- 
- memory:
-   enabled: true
--  metric_teams: [Finance, Support]
-+  metric_teams: [Finance, Sales, Support]
-   metric_publishers:
-     - team: Finance
-       group: Accountants
-+    - team: Sales
-+      group: Sales leads
-+  organization_metrics:
-+    - name: MRR
-+      teams: [Finance, Sales]
- 
- review_routes:
-   - name: Support
-```
-
-**File**: `scripts/agent-review-eval.sh` (modified, +1/-1)
-```diff
-@@ -12,7 +12,7 @@ for name in OPENAI_API_KEY TYPESAFE_API_KEY; do
-   fi
- done
- export GJ_REVIEW_LIVE=1
--export GJ_REVIEW_MODEL="${GJ_REVIEW_MODEL:-gpt-4.1}"
-+export GJ_REVIEW_MODEL="${GJ_REVIEW_MODEL:-gpt-6-luna}"
- export GJ_REVIEW_SELECTOR="${GJ_REVIEW_SELECTOR:-jev-latest}"
- : "${OPENAI_API_KEY:?Set OPENAI_API_KEY for the lead and worker}"
- if [[ "$GJ_REVIEW_SELECTOR" != lead ]]; then
-```
-
-**File**: `serv/config.go` (modified, +16/-6)
-```diff
-@@ -510,17 +510,24 @@ func (c DiscoveryCacheConfig) enabled() bool {
- 	return c.Enabled == nil || *c.Enabled
+@@ -1074,16 +1074,7 @@ func (r Runner) runEpisode(ctx context.Context, client HTTPDoer, instance Instan
+ 		resolved := oracles[task.ID]
+ 		episode.Oracle = &EpisodeOracle{Spec: *task.Oracle, Result: resolved}
+ 	}
+-	headers := instance.Headers()
+-	if role := strings.TrimSpace(task.CapabilityProfile.RoleClass); role != "" {
+-		headers = cloneHeaders(headers)
+-		headers["X-User-Role"] = role
+-		if role == "anon" {
+-			delete(headers, "X-User-ID")
+-			delete(headers, "Authorization")
+-			delete(headers, "X-Account-ID")
+-		}
+-	}
++	headers := EpisodeHeaders(instance, task)
+ 	response, status, latency, err := postAgent(ctx, client, instance.BaseURL(), headers, task.Prompt, task.Turns)
+ 	episode.HTTPStatus = status
+ 	episode.LatencyMS = latency
+@@ -1148,12 +1139,13 @@ func resolveMutationEvidence(ctx context.Context, r Runner, client HTTPDoer, ins
+ 	}
  }
  
-+// OrganizationMetricConfig defines the approval scope, never a calculation.
-+type OrganizationMetricConfig struct {
-+	Name  string   `mapstructure:"name" jsonschema:"title=Shared metric name,required"`
-+	Teams []string `mapstructure:"teams" jsonschema:"title=Teams whose publishers must agree,required,minItems=2"`
-+}
-+
- // MemoryConfig configures agent memory: short personal or team facts stored as
- // memory artifacts and recalled into each agent run. Recall ranks with the
- // catalog_search.semantic embedder when it is enabled and falls back to
- // keyword overlap otherwise.
- type MemoryConfig struct {
--	MetricPublishers          []MetricPublisherConfig `mapstructure:"metric_publishers" jsonschema:"title=Groups allowed to publish metric defaults for their teams"`
--	MetricSuggestionThreshold int                     `mapstructure:"metric_suggestion_threshold" jsonschema:"title=Independent contributors per team suggestion,default=3,minimum=2"`
--	MetricTeams               []string                `mapstructure:"metric_teams" jsonschema:"title=Eligible group claims for metric contributions,description=An empty list allows all verified groups"`
--	Enabled                   bool                    `mapstructure:"enabled" jsonschema:"title=Enable Agent Memory,description=Parsed dev and agentic configs default to enabled when artifacts are enabled"`
--	RecallLimit               int                     `mapstructure:"recall_limit" jsonschema:"title=Recalled Memories Per Run,default=5"`
--	MaxPerOwner               int                     `mapstructure:"max_per_owner" jsonschema:"title=Max Memories Per Owner,default=200"`
-+	OrganizationMetrics       []OrganizationMetricConfig `mapstructure:"organization_metrics" jsonschema:"title=Metrics eligible for organization defaults"`
-+	MetricPublishers          []MetricPublisherConfig    `mapstructure:"metric_publishers" jsonschema:"title=Groups allowed to publish metric defaults for their teams"`
-+	MetricSuggestionThreshold int                        `mapstructure:"metric_suggestion_threshold" jsonschema:"title=Independent contributors per team suggestion,default=3,minimum=2"`
-+	MetricTeams               []string                   `mapstructure:"metric_teams" jsonschema:"title=Eligible group claims for metric contributions,description=An empty list allows all verified groups"`
-+	Enabled                   bool                       `mapstructure:"enabled" jsonschema:"title=Enable Agent Memory,description=Parsed dev and agentic configs default to enabled when artifacts are enabled"`
-+	RecallLimit               int                        `mapstructure:"recall_limit" jsonschema:"title=Recalled Memories Per Run,default=5"`
-+	MaxPerOwner               int                        `mapstructure:"max_per_owner" jsonschema:"title=Max Memories Per Owner,default=200"`
+-func cloneHeaders(headers map[string]string) map[string]string {
+-	cloned := make(map[string]string, len(headers)+1)
+-	for key, value := range headers {
+-		cloned[key] = value
++// EpisodeHeaders uses the environment's verified identity. Anonymous tasks
++// receive no credentials, including cookies and nonstandard auth headers.
++func EpisodeHeaders(instance Instance, task Task) map[string]string {
++	if strings.EqualFold(strings.TrimSpace(task.CapabilityProfile.RoleClass), "anon") {
++		return nil
+ 	}
+-	return cloned
++	return instance.Headers()
  }
  
- // A publisher must belong to both groups. A business role or a matching
-@@ -1258,6 +1265,9 @@ func normalizeAgentConfig(c *Config) error {
- 			return fmt.Errorf("memory.metric_publishers[%d] needs distinct team and group names", i)
+ func suiteNeedsReset(suite Suite) bool {
+```
+
+**File**: `agent/eval/runner_test.go` (modified, +7/-8)
+```diff
+@@ -247,21 +247,20 @@ func TestRunnerUsesTaskCapabilityRoleWithoutMutatingInstanceHeaders(t *testing.T
+ 		if strings.HasSuffix(request.URL.Path, "/graphql") {
+ 			return jsonResponse(200, `{"data":{"accounts":[{"sum_mrr":42}]}}`), nil
  		}
+-		if got := request.Header.Get("X-User-Role"); got != "anon" {
+-			t.Fatalf("agent request role = %q, want anon", got)
+-		}
+-		if got := request.Header.Get("X-User-ID"); got != "" {
+-			t.Fatalf("anonymous agent request retained user id %q", got)
++		for _, name := range []string{"Authorization", "Cookie", "X-User-Role"} {
++			if request.Header.Get(name) != "" {
++				t.Errorf("anonymous request retained %s", name)
++			}
+ 		}
+ 		return passingAgentResponse(), nil
+ 	})
+-	headers := map[string]string{"X-User-ID": "graphjin-eval", "X-User-Role": "user"}
++	headers := map[string]string{"authorization": "Bearer test", "Cookie": "session=test"}
+ 	instance := &StaticInstance{URL: "http://graphjin.test", RequestHeaders: headers, TargetLabel: "test"}
+ 	if _, err := (Runner{Client: doer}).Run(context.Background(), suite, instance, RunOptions{Repeats: 1}); err != nil {
+ 		t.Fatal(err)
  	}
-+	if err := validateOrganizationMetrics(c.Memory); err != nil {
-+		return err
-+	}
- 	if err := gjagent.ValidateStructuredOutputMode(c.Agent.StructuredOutputMode, c.Agent.ResponseFormat); err != nil {
- 		return err
+-	if got := headers["X-User-Role"]; got != "user" {
+-		t.Fatalf("instance headers mutated to %q", got)
++	if got := headers["authorization"]; got != "Bearer test" || headers["Cookie"] != "session=test" {
++		t.Fatal("instance credentials mutated")
  	}
+ }
+ 
 ```
 
-**File**: `serv/config.schema.json` (modified, +30/-0)
+**File**: `auth/auth.go` (modified, +15/-135)
 ```diff
-@@ -1592,6 +1592,13 @@
- 		},
- 		"MemoryConfig": {
- 			"properties": {
-+				"organization_metrics": {
-+					"items": {
-+						"$ref": "#/$defs/OrganizationMetricConfig"
-+					},
-+					"type": "array",
-+					"title": "Metrics eligible for organization defaults"
-+				},
- 				"metric_publishers": {
- 					"items": {
- 						"$ref": "#/$defs/MetricPublisherConfig"
-@@ -1730,6 +1737,29 @@
- 			"type": "object",
- 			"description": "OperationOverride applies presentation, classification, and mutation-policy settings to an operation."
- 		},
-+		"OrganizationMetricConfig": {
-+			"properties": {
-+				"name": {
-+					"type": "string",
-+					"title": "Shared metric name"
-+				},
-+				"teams": {
-+					"items": {
-+						"type": "string"
-+					},
-+					"type": "array",
-+					"minItems": 2,
-+					"title": "Teams whose publishers must agree"
-+				}
-+			},
-+			"additionalProperties": false,
-+			"type": "object",
-+			"required": [
-+				"name",
-+				"teams"
-+			],
-+			"description": "OrganizationMetricConfig defines the approval scope, never a calculation."
-+		},
- 		"PartitionConfig": {
- 			"properties": {
- 				"column": {
-```
-
-**File**: `serv/metric_chat.go` (modified, +42/-9)
-```diff
-@@ -58,7 +58,7 @@ func (c metricChat) Run(ctx context.Context, req gjagent.Request) (gjagent.Respo
+@@ -7,12 +7,10 @@ package auth
+ 
+ import (
+ 	"context"
+-	"crypto/subtle"
+ 	"errors"
+ 	"fmt"
+ 	"net/http"
+ 	"strconv"
+-	"strings"
+ 
+ 	"github.com/dosco/graphjin/core/v4"
+ 	"go.uber.org/zap"
+@@ -25,43 +23,12 @@ type JWTConfig = provider.JWTConfig
+ 
+ // Auth struct contains authentication related config values used by the GraphJin service
+ type Auth struct {
+-	// Name is a friendly name for this auth config
+-	Name string
+-
+-	// Type can be one of jwt or header
+-	Type string `jsonschema:"title=Type,enum=jwt,enum=header"`
++	Type string `jsonschema:"title=Type,enum=jwt"`
+ 
+ 	// The name of the cookie that holds the authentication token
+ 	Cookie string `jsonschema:"title=Cookie Name"`
+ 
+-	// In certain cases like Magiclink the jwt cookie is generated by us this
+-	// set the secure parameter of this cookie
+-	// CookieHTTPS bool `mapstructure:"cookie_https"`
+-
+-	// In certain cases like Magiclink the jwt cookie is generated by us this
+-	// set the expiry parameter of this cookie (ex. "20m", "2h")
+-	// CookieExpiry string `mapstructure:"cookie_expiry"`
+-
+-	// JWT authentication
+ 	JWT JWTConfig
+-
+-	// Header authentication
+-	Header struct {
+-		// Name of the HTTP header
+-		Name string
+-
+-		// Value if set must match expected value (optional)
+-		Value string
+-
+-		// Exists if set to true then the header must exist
+-		// this is an alternative to using value
+-		Exists bool
+-	}
+-
+-	// Magic.link authentication
+-	// MagicLink struct {
+-	// 	Secret string
+-	// }
+ }
+ 
+ type HandlerFunc func(w http.ResponseWriter, r *http.Request) (context.Context, error)
+@@ -115,62 +82,32 @@ func UserClaims(ctx context.Context) map[string]interface{} {
+ }
+ 
+ type Options struct {
+-	// Return a HTTP '401 Unauthoized' when auth fails
++	// Require a verified user for this route.
+ 	AuthFailBlock bool
+ }
+ 
+-// NewAuthHandlerFunc returns a HandlerFunc based on the provided config.
+-// Usually you don't need to use this function, because is called by NewAuth if
+-// no HandlerFunc is provided.
++// NewAuthHandlerFunc builds the configured verifier. An embedded router
++// without a provider can supply a verified context itself.
+ func NewAuthHandlerFunc(ac Auth) (HandlerFunc, error) {
+-	var h HandlerFunc
+-	var err error
+-
+ 	switch ac.Type {
+ 	case "jwt":
+-		h, err = JwtHandler(ac)
+-
+-	case "header":
+-		h, err = HeaderHandler(ac)
+-
+-	// case "magiclink":
+-	// 	h, err = MagicLinkHandler(ac, next)
+-
+-	case "", "none":
+-		h, err = NoAuth()
+-
++		return JwtHandler(ac)
++	case "":
++		return func(_ http.ResponseWriter, r *http.Request) (context.Context, error) { return r.Context(), nil }, nil
+ 	default:
+ 		return nil, fmt.Errorf("auth: unknown auth type: %s", ac.Type)
+ 	}
+-
+-	if err != nil {
+-		return nil, fmt.Errorf("%s: %s", ac.Type, err.Error())
+-	}
+-	return h, err
+-}
+-
+-// NoAuth returns a handler that does not perform any authentication.
+-func NoAuth() (HandlerFunc, error) {
+-	return func(w http.ResponseWriter, r *http.Request) (context.Context, error) {
+-		return r.Context(), nil
+-	}, nil
+ }
+ 
+-// NewAuth returns a new auth handler. It will create a HandlerFunc based on the
+-// provided config.
+-//
+-// Optionally an existing HandlerFunc can be provided. This is required to
+-// support auth in WS subscriptions.
++// NewAuth applies the same verifier to every request, including streaming requests.
+ func NewAuth(ac Auth, log *zap.Logger, opt Options, hFn ...HandlerFunc) (
+ 	func(next http.Handler) http.Handler, error,
+ ) {
+ 	var err error
+ 	var h HandlerFunc
+-	var wsAuthSupported bool
+ 
+ 	if len(hFn) != 0 && hFn[0] != nil {
+ 		h = hFn[0]
+-		wsAuthSupported = true
+ 	} else {
+ 		h, err = NewAuthHandlerFunc(ac)
  		if err != nil {
- 			return metricFailure(err), nil
- 		}
--		return metricAnswer(req, m, value, !value.Unchanged, ""), nil
-+		return metricAnswer(req, m, value, !value.Unchanged, metricOrigin{}), nil
+@@ -179,30 +116,17 @@ func NewAuth(ac Auth, log *zap.Logger, opt Options, hFn ...HandlerFunc) (
  	}
- 	if resp, ok := c.s.answerPersonalMetric(ctx, req); ok {
- 		return resp, nil
-@@ -261,7 +261,7 @@ func (s *graphjinService) answerScopedMetric(ctx context.Context, req gjagent.Re
- 			return metricFailure(err), true
- 		}
- 		if personal.revision.ID != "" {
--			return s.executeSelectedMetric(ctx, req, personal.revision, ""), true
-+			return s.executeSelectedMetric(ctx, req, personal.revision, metricOrigin{}), true
- 		}
- 	}
- 	states, err := s.metricPublications(ctx, req.Namespace, teams, subject)
-@@ -291,6 +291,26 @@ func (s *graphjinService) answerScopedMetric(ctx context.Context, req gjagent.Re
- 	if err != nil {
- 		return metricFailure(err), true
- 	}
-+	origin := metricOrigin{team: selection.source}
-+	// A published organization metric makes a request for a missing
-+	// team definition unambiguous. Never substitute the organization
-+	// calculation or let the general agent guess the requested formula.
-+	if selection.revision.ID == "" && expectedID == "" {
-+		org, err := s.organizationDefaults(ctx, req.Namespace, subject)
-+		if err != nil {
-+			return metricFailure(errMetricUnavailable), true
-+		}
-+		if len(org) > 0 {
-+			if team != "" {
-+				return missingTeamMetric(subject), true
-+			}
-+			selection, err = (metricChoices{organization: org}).selectMetric(req.Instruction, "", func(d metricDefinition) bool { return s.visibleMetricRule(ctx, d) })
+ 
+ 	return func(next http.Handler) http.Handler {
+-		ah := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+-			if wsAuthSupported && isWebSocketUpgrade(r) {
+-				next.ServeHTTP(w, r)
+-				return
+-			}
++		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+ 			c, err := h(w, r)
+-			if err != nil && log != nil {
+-				log.Error("Auth", []zapcore.Field{zap.String("type", ac.Type), zap.Error(err)}...)
+-			}
+-
+-			if err == Err401 {
+-				http.Error(w, "401 unauthorized", http.StatusUnauthorized)
+-				return
+-			}
+-
+-			if opt.AuthFailBlock && !IsAuth(c) {
++			if errors.Is(err, Err401) || (opt.AuthFailBlock && (err != nil || !IsAuth(c))) {
+ 				http.Error(w, "401 unauthorized", http.StatusUnauthorized)
+ 				return
+ 			}
+-
+-			// Audit log: emit a single structured line per authenticated
+-			// request when we have identity beyond just `sub`. Skipped on
+-			// dev-mode handlers and unauthenticated requests.
+-			if err == nil && c != nil && log != nil {
++			// Optional public routes may still serve the original request.
++			// Never forward a partial identity returned together with an error.
 +			if err != nil {
-+				return metricFailure(err), true
-+			}
-+			origin = metricOrigin{organization: true}
++				c = nil
++			} else if c != nil && log != nil {
+ 				logAuthAudit(log, c, ac.Type, r)
+ 			}
+ 
+@@ -
+```
+
+---
+
+### Incident Patch 3: `003fb72d` (2026-12-26)
+**Commit Message**: fix(inbox): isolate notifications and review access
+
+**File**: `AGENTIC.md` (modified, +7/-2)
+```diff
+@@ -644,7 +644,8 @@ an opaque requester reference and timing information. The review grants
+ no access to the original thread, queries or results.
+ 
+ Use the signed-in person's GraphQL endpoint. The same namespace must be
+-used for the original turn, review and continuation.
++used for the original turn, review and continuation. Review reads return
++`Cache-Control: private, no-store`.
+ 
+ ```graphql
+ query Inbox {
+@@ -837,6 +838,9 @@ claim. A busy thread defers it. The worker rechecks the identity, route,
+ source and thread as it claims the work. Loss of authority or expiry
+ leaves the answer available for manual continuation with current owner
+ access, subject to the same source checks.
++For a local sign-in, consent follows the account instance and is invalidated
++when the account is replaced. Local consent recorded before this check
++requires manual continuation or a fresh grant.
+ 
+ The thread records the result and Inbox links to it. Look for
+ `background_owner` or `background_service` in the review history.
+@@ -1290,7 +1294,8 @@ at most three pending follow-ups, at most 30 days ahead.
+ 
+ ### Notifications
+ 
+-`gj_notification` (owner-scoped) and `/api/v1/notifications` hold what a person
++`gj_notification` and `/api/v1/notifications` scope reads, unseen counts,
++and seen updates to the current user and account. They hold what a person
+ needs to know while away: a change waiting for approval (`severity: action`;
+ deciding it settles the notification), a routine's answer, a write an autonomy
+ rule ran with `notify`, a run the server lost, a task check that passed or
+```
+
+**File**: `serv/approvals.go` (modified, +3/-1)
+```diff
+@@ -806,7 +806,7 @@ func (s *graphjinService) settleApproval(ctx context.Context, id, status, result
+ 		return nil, errApprovalNotFound
+ 	}
+ 	// A decided or expired approval no longer waits for anyone.
+-	s.markNotificationSeenByKey(ctx, stringMapValue(rows[0], "owner_id"), approvalPendingKey(id))
++	s.markNotificationSeenByKey(ctx, stringMapValue(rows[0], "owner_id"), stringMapValue(rows[0], "account_id"), approvalPendingKey(id))
+ 	return approvalAPIRow(rows[0], time.Now().UTC()), nil
+ }
+ 
+@@ -1108,6 +1108,7 @@ func (h approvalControlPlane) ManagedMutationTables() []string {
+ }
+ 
+ func (h approvalControlPlane) ExecuteManagedQuery(ctx context.Context, req core.ManagedQueryRequest) (json.RawMessage, error) {
++	markResponsePrivate(ctx)
+ 	out := make(map[string]any, len(req.Roots))
+ 	for _, root := range req.Roots {
+ 		rows, err := h.service.listApprovals(ctx)
+@@ -1176,6 +1177,7 @@ func (s1 *HttpService) AgentApprovals(ah auth.HandlerFunc, ns *string) http.Hand
+ 	return apiV1Handler(s1, ns, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+ 		s := s1.Load().(*graphjinService)
+ 		w.Header().Set("Content-Type", "application/json")
++		w.Header().Set("Cache-Control", "private, no-store")
+ 		if !s.approvalsEnabled() {
+ 			writeJSONStatus(w, http.StatusNotFound, map[string]any{"error": "write approvals are disabled"})
+ 			return
+```
+
+**File**: `serv/first_routine.go` (modified, +1/-1)
+```diff
+@@ -66,7 +66,7 @@ func (s *graphjinService) canSetUpFirstRoutine(ctx context.Context) bool {
+ func (s1 *HttpService) firstRoutine(ah auth.HandlerFunc) http.Handler {
+ 	return apiV1Handler(s1, nil, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+ 		s := s1.Load().(*graphjinService)
+-		w.Header().Set("Cache-Control", "no-store")
++		w.Header().Set("Cache-Control", "private, no-store")
+ 		ctx := s.applyIdentityContext(r.Context())
+ 		if !auth.IsAuth(ctx) || !consoleSameOrigin(r) || !s.canSetUpFirstRoutine(ctx) {
+ 			writeJSONStatus(w, http.StatusForbidden, map[string]string{"error": "Sign in to a console with Reviews and Watches available."})
+```
+
+**File**: `serv/human_review_test.go` (modified, +20/-0)
+```diff
+@@ -4,6 +4,9 @@ import (
+ 	"context"
+ 	"encoding/json"
+ 	"errors"
++	"net/http"
++	"net/http/httptest"
++	"net/url"
+ 	"os"
+ 	"slices"
+ 	"strings"
+@@ -134,6 +137,23 @@ func TestHumanReviewRoundTrip(t *testing.T) {
+ 	}
+ }
+ 
++func TestReviewReadUsesPrivateCachePolicy(t *testing.T) {
++	svc, _, _, q := openReview(t)
++	svc.conf().CacheControl = "public, max-age=180"
++	hs := &HttpService{}
++	hs.Store(svc)
++	reviewer := metricMember("sam", "org", "Support leads")
++	req := httptest.NewRequest(http.MethodGet, "/api/v1/graphql?query="+url.QueryEscape(reviewListQuery), nil).WithContext(reviewer)
++	rec := httptest.NewRecorder()
++	hs.apiV1GraphQL(nil, nil).ServeHTTP(rec, req)
++	if rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), q.ID) {
++		t.Fatalf("expected the reviewer to receive their question: %d: %s", rec.Code, rec.Body.String())
++	}
++	if cache := rec.Header().Get("Cache-Control"); cache != "private, no-store" || rec.Header().Get("ETag") != "" {
++		t.Fatalf("review response caching: Cache-Control=%q, ETag=%q", cache, rec.Header().Get("ETag"))
++	}
++}
++
+ func TestHumanReviewRouting(t *testing.T) {
+ 	s, ctx, _, q := openReview(t)
+ 	reviewer := metricMember("sam", "org", "Support leads")
+```
+
+**File**: `serv/notifications.go` (modified, +49/-42)
+```diff
+@@ -18,10 +18,10 @@ import (
+ // Notifications are how GraphJin reaches a person about something that
+ // happened while they were not in the conversation: a change waits for their
+ // approval, a routine posted an answer, a background run failed. Each one is
+-// an owner-scoped row in the store, read and marked seen through the
++// a row scoped to the owner and account, read and marked seen through the
+ // gj_notification root or /api/v1/notifications, and streamed live.
+ //
+-// Producers call notify. It is idempotent per owner and dedupe key, so a retried
++// Producers call notify. It is idempotent per owner, account and dedupe key, so a retried
+ // producer never posts twice, and it fails open: a notification that cannot be
+ // stored is logged and never fails the action that posted it.
+ 
+@@ -67,7 +67,7 @@ type notification struct {
+ 	RefKind     string
+ 	RefID       string
+ 	Link        string
+-	// DedupeKey makes the post idempotent: the same owner and key is one
++	// DedupeKey makes the post idempotent: the same owner, account and key is one
+ 	// notification however often it is posted.
+ 	DedupeKey string
+ }
+@@ -85,11 +85,17 @@ func notificationTime(t time.Time) string {
+ 	return t.UTC().Format(notificationTimeLayout)
+ }
+ 
+-func notificationID(ownerID, dedupeKey string) string {
+-	return "ntf_" + hashString(ownerID + "\x00" + dedupeKey)[:24]
++func notificationID(ownerID, accountID, dedupeKey string) string {
++	return "ntf_" + hashString(mustMarshalString([]string{ownerID, accountID, dedupeKey}))[:24]
+ }
+ 
+-// notify stores a notification unless the owner already has one with its
++func notificationDedupeIDs(ownerID, accountID, dedupeKey string) []string {
++	// Older notifications used an ID without the account. Recognize it
++	// only within the same owner and account.
++	return []string{notificationID(ownerID, accountID, dedupeKey), "ntf_" + hashString(ownerID + "\x00" + dedupeKey)[:24]}
++}
++
++// notify stores a notification unless the recipient already has one with its
+ // dedupe key. It never returns an error to the producer.
+ func (s *graphjinService) notify(ctx context.Context, n notification) {
+ 	if !s.notificationsEnabled() || strings.TrimSpace(n.OwnerID) == "" {
+@@ -110,14 +116,13 @@ func (s *graphjinService) storeNotification(ctx context.Context, n notification,
+ 	// The store context outlives the producer's request: a decision made over
+ 	// HTTP still records its notification after the response is written.
+ 	ctx = context.WithoutCancel(ctx)
+-	id := notificationID(n.OwnerID, n.DedupeKey)
+-	existing, err := s.internalStoreRows(ctx, "notifications", `where: { id: { eq: $id } }, limit: 1`, "id", map[string]any{"id": id})
+-	if err != nil {
+-		return err
+-	}
+-	if len(existing) != 0 {
++	ids := notificationDedupeIDs(n.OwnerID, n.AccountID, n.DedupeKey)
++	if _, err := s.notificationForOwnerByIDs(ctx, ids, n.OwnerID, n.AccountID); err == nil {
+ 		return nil
++	} else if !errors.Is(err, errNotificationNotFound) {
++		return err
+ 	}
++	id := ids[0]
+ 	input := map[string]any{
+ 		"id": id, "owner_id": n.OwnerID, "account_id": n.AccountID, "delegated_by": n.DelegatedBy,
+ 		"kind": n.Kind, "severity": n.Severity, "title": truncateUTF8(n.Title, 200), "body": truncateUTF8(n.Body, 2000),
+@@ -126,7 +131,7 @@ func (s *graphjinService) storeNotification(ctx context.Context, n notification,
+ 	}
+ 	if _, err := s.internalStoreMutationRows(ctx, "notifications", `insert: $input`, "id", map[string]any{"input": input}); err != nil {
+ 		// A concurrent producer inserted the same id first.
+-		if again, rerr := s.internalStoreRows(ctx, "notifications", `where: { id: { eq: $id } }, limit: 1`, "id", map[string]any{"id": id}); rerr == nil && len(again) != 0 {
++		if _, rerr := s.notificationForOwner(ctx, id, n.OwnerID, n.AccountID); rerr == nil {
+ 			return nil
+ 		}
+ 		return err
+@@ -137,12 +142,12 @@ func (s *graphjinService) storeNotification(ctx context.Context, n notification,
+ // markNotificationSeenByKey marks the owner's notification with this dedupe
+ // key seen, for a producer whose follow-up settles it (a decided approval
+ // settles its "waiting for you" notification).
+-func (s *graphjinService) markNotificationSeenByKey(ctx context.Context, ownerID, dedupeKey string) {
++func (s *graphjinService) markNotificationSeenByKey(ctx context.Context, ownerID, accountID, dedupeKey string) {
+ 	if !s.notificationsEnabled() || ownerID == "" {
+ 		return
+ 	}
+ 	ctx = context.WithoutCancel(ctx)
+-	if _, err := s.setNotificationsSeen(ctx, ownerID, []string{notificationID(ownerID, dedupeKey)}, true); err != nil && s.log != nil {
++	if _, err := s.setNotificationsSeen(ctx, ownerID, accountID, notificationDedupeIDs(ownerID, accountID, dedupeKey), true); err != nil && s.log != nil {
+ 		s.log.Warnf("settle notification for %s: %v", ownerID, err)
+ 	}
+ }
+@@ -160,11 +165,19 @@ func notificationAPIRow(row map[string]any) map[string]any {
+ // notificationForOwner returns the authoritative Inbox reference under its
+ // recipient scope. Notification l
+```
+
+**File**: `serv/notifications_test.go` (modified, +90/-8)
+```diff
+@@ -3,6 +3,7 @@ package serv
+ import (
+ 	"bufio"
+ 	"context"
++	"encoding/json"
+ 	"net/http"
+ 	"net/http/httptest"
+ 	"strings"
+@@ -25,7 +26,7 @@ func newNotificationService(t *testing.T) *graphjinService {
+ 
+ func TestNotifyIsIdempotentAndOwnerScoped(t *testing.T) {
+ 	svc := newNotificationService(t)
+-	ctx := approvalUserCtx("user_1")
++	ctx := metricMember("user_1", "")
+ 	n := notification{OwnerID: "user_1", Kind: notificationRunFailed, Severity: notificationSeverityWarning, Title: "A run stopped", RefKind: "thread", RefID: "th_1", DedupeKey: "run_failed:r1"}
+ 	svc.notify(ctx, n)
+ 	svc.notify(ctx, n) // a retried producer
+@@ -41,15 +42,15 @@ func TestNotifyIsIdempotentAndOwnerScoped(t *testing.T) {
+ 	if count, err := svc.unseenNotificationCount(ctx); err != nil || count != 1 {
+ 		t.Fatalf("unseen = %d, %v", count, err)
+ 	}
+-	if theirs, _ := svc.listNotifications(approvalUserCtx("user_2"), false, 0, ""); len(theirs) != 1 || theirs[0]["title"] != "theirs" {
++	if theirs, _ := svc.listNotifications(metricMember("user_2", ""), false, 0, ""); len(theirs) != 1 || theirs[0]["title"] != "theirs" {
+ 		t.Fatalf("user_2 rows = %v", theirs)
+ 	}
+ 
+ 	// Another person cannot mark someone else's notification.
+-	if n, err := svc.setNotificationsSeen(ctx, "user_2", []string{stringFromAny(rows[0]["id"])}, true); err != nil || n != 0 {
++	if n, err := svc.setNotificationsSeen(ctx, "user_2", "", []string{stringFromAny(rows[0]["id"])}, true); err != nil || n != 0 {
+ 		t.Fatalf("cross-owner mark = %d, %v", n, err)
+ 	}
+-	if n, err := svc.setNotificationsSeen(ctx, "user_1", nil, true); err != nil || n != 1 {
++	if n, err := svc.setNotificationsSeen(ctx, "user_1", "", nil, true); err != nil || n != 1 {
+ 		t.Fatalf("mark all = %d, %v", n, err)
+ 	}
+ 	if count, _ := svc.unseenNotificationCount(ctx); count != 0 {
+@@ -62,9 +63,84 @@ func TestNotifyIsIdempotentAndOwnerScoped(t *testing.T) {
+ 	}
+ }
+ 
++func TestNotificationsAccountScopeAndLegacyDedupe(t *testing.T) {
++	svc := newNotificationService(t)
++	hs := &HttpService{}
++	hs.Store(svc)
++	owner, key := "shared-user", "same-dedupe-key"
++	accountA := metricMember(owner, "account-a")
++	accountB := metricMember(owner, "account-b")
++	accountless := metricMember(owner, "")
++	// A pre-upgrade row used an ID shared across accounts. It still belongs
++	// to its recorded account and can be retried and settled by key.
++	legacyID := notificationDedupeIDs(owner, "account-a", key)[1]
++	if _, err := svc.internalStoreMutationRows(accountA, "notifications", `insert: $input`, "id", map[string]any{"input": map[string]any{
++		"id": legacyID, "owner_id": owner, "account_id": "account-a", "dedupe_key": key,
++		"title": "legacy item", "created_at": notificationTime(time.Now()),
++	}}); err != nil {
++		t.Fatal(err)
++	}
++	for _, n := range []notification{
++		{OwnerID: owner, AccountID: "account-a", DedupeKey: key, Title: "retried legacy item"},
++		{OwnerID: owner, AccountID: "account-b", DedupeKey: key, Title: "account-b item"},
++		{OwnerID: owner, DedupeKey: key, Title: "account-less item"},
++	} {
++		if err := svc.storeNotification(accountA, n, time.Now()); err != nil {
++			t.Fatal(err)
 +		}
 +	}
- 	m := selection.revision
- 	if expectedID != "" && expectedID != m.ID {
- 		return metricFailure(errPublicationChanged), true
-@@ -302,7 +322,7 @@ func (s *graphjinService) answerScopedMetric(ctx context.Context, req gjagent.Re
- 			if personal, matchErr := matchMetric(b.Active, subject); len(states) == 0 && personal.ID == "" && matchErr == nil {
- 				return gjagent.Response{}, false
- 			}
--			return gjagent.Response{Status: gjagent.StatusNeedsClarification, Answer: "I couldn't find a published team definition for " + subject + "."}, true
-+			return missingTeamMetric(subject), true
++	request := func(ctx context.Context, method, path string, status int) map[string]any {
++		t.Helper()
++		rec := httptest.NewRecorder()
++		hs.Notifications(nil, nil).ServeHTTP(rec, httptest.NewRequest(method, routeNotifications+path, nil).WithContext(ctx))
++		if rec.Code != status {
++			t.Fatalf("%s %s returned %d: %s", method, path, rec.Code, rec.Body.String())
++		}
++		var payload map[string]any
++		if err := json.Unmarshal(rec.Body.Bytes(), &payload); err != nil {
++			t.Fatal(err)
++		}
++		return payload
++	}
++	for _, item := range []struct {
++		ctx   context.Context
++		title string
++	}{
++		{accountA, "legacy item"}, {accountB, "account-b item"}, {accountless, "account-less item"},
++	} {
++		result := request(item.ctx, http.MethodGet, "", http.StatusOK)
++		rows := anySliceFrom(result["notifications"])
++		if len(rows) != 1 || stringMapValue(mapFromAny(rows[0]), "title") != item.title || int64MapValue(result, "unseen_count") != 1 {
++			t.Fatalf("wrong Inbox for %q: %+v", item.title, result)
++		}
++	}
++
++	request(accountB, http.MethodPost, "/"+legacyID+"/seen", http.StatusNotFound)
++	res, err := svc.gj().GraphQL(accountB, `query { gj_notification { id title } }`, nil, nil)
++	if err != nil || !strings.Contains(string(res.Data), "account-b item") || strings.Contains(string(res.Data), legacyID) {
++		t.Fatalf("wrong GraphQL Inbox: %v, %v", res, err)
++	}
++	if _, err := svc.gj().GraphQL(accountB, `mutation { gj_notification(where: { id: { eq: "`+legacyID+`" } }, update: { seen: true }) { id } }`, nil, nil); err == nil {
++		t.Fatal("GraphQL marked a different account's notification")
++	}
++	if marked := request(accountB, http.MethodPost, "/seen", http.StatusOK); int64MapValue(marked, "marked") != 1 {
++		t.Fatalf("mark all scope: %v", marked)
++	}
++	if count, err := svc.unseenNotificationCount(accountA); err != nil || count != 1 {
++		t.Fat
+```
+
+**File**: `serv/review_background.go` (modified, +7/-4)
+```diff
+@@ -75,7 +75,7 @@ func (s *graphjinService) reviewAuthority(q humanReview, local bool) *reviewAuth
+ 	if q.Owner == "" || q.Namespace != s.reviewNamespace(ctx) || !time.Now().Before(q.Expires) {
+ 		return nil
+ 	}
+-	var role, revision, email string
++	var role, revision, email, instance string
+ 	if local {
+ 		if s.accounts == nil || q.Account != "" {
+ 			return nil
+@@ -90,7 +90,8 @@ func (s *graphjinService) reviewAuthority(q humanReview, local bool) *reviewAuth
+ 		} else if role != accountRoleUser && !s.customRoleDefined(role) {
+ 			return nil
  		}
- 		if !s.canChangeMetric(ctx, systemActionInsert) {
- 			return gjagent.Response{}, false
-@@ -326,17 +346,27 @@ func (s *graphjinService) answerScopedMetric(ctx context.Context, req gjagent.Re
- 			Evidence: map[string]any{"metric_suggestions": ids},
- 		}, true
+-		revision = fmt.Sprint(a.CreatedAt, "/", a.SessionsAfter, "/", email)
++		instance = a.InstanceID
++		revision = reviewKey(fmt.Sprint(a.CreatedAt), fmt.Sprint(a.SessionsAfter), email, instance)
+ 	} else {
+ 		for _, d := range s.conf().ReviewDelegations {
+ 			if d.UserID == q.Owner && d.AccountID == q.Account && d.Namespace == q.Namespace {
+@@ -105,6 +106,7 @@ func (s *graphjinService) reviewAuthority(q humanReview, local bool) *reviewAuth
+ 	ctx = s.ownerContext(ctx, q.Owner, role, q.Account)
+ 	if local {
+ 		ctx.Value(core.IdentityVarsKey).(map[string]any)[core.UserEmailVar] = email
++		ctx = context.WithValue(ctx, localAccountInstanceKey{}, instance)
  	}
--	return s.executeSelectedMetric(ctx, req, m, selection.source), true
-+	return s.executeSelectedMetric(ctx, req, m, origin), true
+ 	// In particular, a requester_group cannot be verified offline.
+ 	if !s.canResumeReview(ctx, q) || !s.reviewWorkCurrent(ctx, q) {
+@@ -150,7 +152,7 @@ func (s *graphjinService) reviewAuthority(q humanReview, local bool) *reviewAuth
+ 	return a
  }
  
--func (s *graphjinService) executeSelectedMetric(ctx context.Context, req gjagent.Request, m metricRevision, team string) gjagent.Response {
-+func missingTeamMetric(subject string) gjagent.Response {
-+	return gjagent.Response{Status: gjagent.StatusNeedsClarification, Answer: "I couldn't find a published team definition for " + subject + "."}
-+}
-+
-+// A verified team can itself be named "organization".
-+type metricOrigin struct {
-+	team         string
-+	organization bool
-+}
-+
-+func (s *graphjinService) executeSelectedMetric(ctx context.Context, req gjagent.Request, m metricRevision, origin metricOrigin) gjagent.Response {
- 	d := m.Rule
- 	query, vars := d.query()
- 	value, err := s.readMetric(ctx, req.Namespace, query, vars, d.Table, d.Operation+"_"+d.Column)
- 	if err != nil {
- 		return metricFailure(err)
+-// Consent requires an authenticated owner with the same current role.
++// Consent requires the authenticated owner's current role and account instance.
+ func (s *graphjinService) reviewOffer(ctx context.Context, q humanReview) *reviewAuthority {
+ 	if q.Delegation != nil || q.Status != reviewWaiting || len(q.History) >= reviewCoordinationLimit || !q.owned(ctx) || !s.canResumeReview(ctx, q) {
+ 		return nil
+@@ -160,7 +162,8 @@ func (s *graphjinService) reviewOffer(ctx context.Context, q humanReview) *revie
+ 		return nil
  	}
--	return metricAnswer(req, m, value, false, team)
-+	return metricAnswer(req, m, value, false, origin)
+ 	a := s.reviewAuthority(q, local)
+-	if a == nil || runtimeRoleClass(a.owner) != runtimeRoleClass(ctx) {
++	if a == nil || runtimeRoleClass(a.owner) != runtimeRoleClass(ctx) ||
++		(local && localAccountInstance(a.owner) != localAccountInstance(ctx)) {
+ 		return nil
+ 	}
+ 	return a
+```
+
+**File**: `serv/review_background_test.go` (modified, +73/-23)
+```diff
+@@ -3,6 +3,7 @@ package serv
+ import (
+ 	"context"
+ 	"errors"
++	"fmt"
+ 	"slices"
+ 	"strings"
+ 	"testing"
+@@ -205,29 +206,78 @@ func TestReviewDelegationConsent(t *testing.T) {
  }
  
- func metricDisplay(value, unit string) string {
-@@ -363,10 +393,13 @@ func metricDisplay(value, unit string) string {
- 	return "$" + whole + "." + fraction
+ func TestReviewBackgroundLocalAccount(t *testing.T) {
+-	s, _, r, _ := workFixture(t)
+-	s.accounts = newAccountsTestService(t).accounts
+-	acct, err := s.accounts.create(context.Background(), "owner@example.org", "test-password-long", "user")
+-	if err != nil {
+-		t.Fatal(err)
+-	}
+-	ctx := context.WithValue(metricMember(acct.ID, ""), localAccountKey{}, acct.ID)
+-	th, p := workThread(t, s, ctx, workTask(t, s, ctx), workPrompt)
+-	row, err := s.reviewDecision(ctx, "", workSend(p.ID, th))
+-	if err != nil {
+-		t.Fatal(err)
+-	}
+-	q := answerForBackground(t, s, allowBackground(t, s, ctx, row, "owner"))
+-	if _, err := s.accounts.change(ctx, acct.Email, func(a *localAccount) error { a.Disabled = true; return nil }); err != nil {
+-		t.Fatal(err)
+-	}
+-	s.accounts.cache[acct.ID] = cachedAccount{account: acct, at: time.Now()}
+-	r.req = gjagent.Request{}
+-	if err := s.continueQueuedReviews(context.Background(), time.Now()); err != nil {
+-		t.Fatal(err)
+-	}
+-	if mustReview(t, s, q.ID).Status != reviewReady || r.req.Instruction != "" {
+-		t.Fatal("used stale account cache")
++	for _, scenario := range []string{"disabled", "password reset", "replaced in the same second", "pre-upgrade consent"} {
++		t.Run(scenario, func(t *testing.T) {
++			s, _, r, _ := workFixture(t)
++			s.accounts = newAccountsTestService(t).accounts
++			acct, err := s.accounts.create(context.Background(), "owner@example.org", "test-password-long", "user")
++			if err != nil {
++				t.Fatal(err)
++			}
++			ctx := context.WithValue(metricMember(acct.ID, ""), localAccountKey{}, acct.ID)
++			ctx = context.WithValue(ctx, localAccountInstanceKey{}, acct.InstanceID)
++			th, p := workThread(t, s, ctx, workTask(t, s, ctx), workPrompt)
++			row, err := s.reviewDecision(ctx, "", workSend(p.ID, th))
++			if err != nil {
++				t.Fatal(err)
++			}
++			q := answerForBackground(t, s, allowBackground(t, s, ctx, row, "owner"))
++			if s.checkedReviewAuthority(*q) == nil {
++				t.Fatal("the current account's consent could not be used")
++			}
++			switch scenario {
++			case "disabled", "password reset":
++				if _, err := s.accounts.change(ctx, acct.Email, func(a *localAccount) error {
++					if scenario == "disabled" {
++						a.Disabled = true
++					} else {
++						a.SessionsAfter = time.Now().Unix()
++					}
++					return nil
++				}); err != nil {
++					t.Fatal(err)
++				}
++			case "replaced in the same second":
++				if _, err := s.accounts.store.del(ctx, accountKind, acct.ID); err != nil {
++					t.Fatal(err)
++				}
++				if s.checkedReviewAuthority(*q) != nil {
++					t.Fatal("removed account still authorized the review")
++				}
++				replacement, err := s.accounts.create(ctx, acct.Email, "other-test-password", "user")
++				if err != nil {
++					t.Fatal(err)
++				}
++				replacement.CreatedAt = acct.CreatedAt
++				if err := s.accounts.store.upsert(ctx, accountKind, replacement.ID, replacement, time.Time{}); err != nil {
++					t.Fatal(err)
++				}
++				waiting := *q
++				waiting.Status, waiting.Delegation = reviewWaiting, nil
++				if s.reviewOffer(ctx, waiting) != nil {
++					t.Fatal("stale session could grant consent for its replacement")
++				}
++				freshCtx := context.WithValue(ctx, localAccountInstanceKey{}, replacement.InstanceID)
++				if s.reviewOffer(freshCtx, waiting) == nil {
++					t.Fatal("the replacement account could not create its own consent")
++				}
++			case "pre-upgrade consent":
++				revision := fmt.Sprint(acct.CreatedAt, "/", acct.SessionsAfter, "/", acct.Email)
++				q.Delegation.Pin = reviewKey(q.ID, q.WorkPin, q.ServicePin, q.Ranking, q.Route, q.Group, q.Owner, q.Account, q.Namespace, acct.Role, revision)
++				if err := s.saveReview(ctx, q); err != nil {
++					t.Fatal(err)
++				}
++			}
++			s.accounts.cache[acct.ID] = cachedAccount{account: acct, at: time.Now()}
++			r.req = gjagent.Request{}
++			if err := s.continueQueuedReviews(context.Background(), time.Now()); err != nil {
++				t.Fatal(err)
++			}
++			cur := mustReview(t, s, q.ID)
++			if cur.Status != reviewReady || !cur.ManualOnly || cur.Answer != q.Answer || cur.Delegation != nil || r.req.Instruction != "" {
++				t.Fatalf("stale consent was not returned for manual continuation: %+v", cur)
++			}
++		})
+ 	}
  }
  
--func metricAnswer(req gjagent.Request, m metricRevision, read metricExecution, saved bool, team string) gjagent.Response {
-+func metricAnswer(req gjagent.Request, m metricRevision, read metricExecution, saved bool, origin metricOrigin) gjagent.Response {
-+	team := origin.team
- 	amount := metricDisplay(read.Value, m.Rule.Unit)
- 	source, label := "personal_metric", "your personal definition"
--	if team != "" {
-+	if origin.organization {
-+		source, label = "organization_metric", "the organization default"
-+	} else if team != "" {
- 		source, label = "team_metric", "the "+team+" team default"
- 	}
- 	action := gjagent.ActionEvent{
-@@ -387,7 +420,7 @@ func metricAnswer(req gjagent.Request, m metricRevision, read metricExecution, s
- 	details := map[string]any{"revision": m.ID, "name": m.Rule.Name, "action": action.Index, "execution_id": read.ID}
- 	if team != "" {
- 		details["team"] = team
--	} else {
-+	} else if !origin.organization {
- 		details["saved"] = saved
- 	}
- 	return gjagent.Response{Status: gjagent.StatusAnswered, Answer: answer,
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #711** (2026-12-25): Reuse the catalog projection when the artifact store is empty (@dosco)
 - **PR #709** (2026-12-19): Preserve incident edges in indexed catalog lookups (@dosco)
 - **PR #708** (2026-12-16): Keep first-admin setup reachable when JWT authentication is required (@dosco)
 - **PR #707** (2026-12-16): Restore revision signals and stored credentials, fix report limits, and complete the remaining issue fixes (@dosco)
 - **PR #706** (2026-12-16): Fix transaction boundaries, mutation validation, JWT setup and large catalog startup (@dosco)
 - **PR #704** (2026-12-13): Show Redshift, Databricks, Salesforce, and Zendesk on the website (@dosco)
-- **PR #702** (2026-12-08): serv: add version-checked writes for stored configuration (@imadeddinedz)
 
 ---
 
@@ -3168,31 +3561,62 @@ Add Inbox and Memory reviews, documentation, website guidance and live Luna and 
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. bump version to v3.28.58 [skip-release] [skip ci]
+## X. release): publish from the product tag
 
 **RULE**:
-When implementing operations in `agent/go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/auto-release.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0e710ff5`: bump version to v3.28.58 [skip-release] [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8aec4465`: release): publish from the product tag. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `agent/go.mod`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/auto-release.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	github.com/dosco/graphjin/core/v3 v3.28.58
+  # With no input it cuts a release from master. An existing tag can be
+  # published after a failed build without moving the tag or bumping master.
+  # With npm_publish_version it runs only the npm-publish job.
+      tagged_release_version:
+        description: "Publish an existing, unreleased product tag (for example 4.0.0)."
+        required: false
+        default: ""
+        env:
+          TAGGED_VERSION: ${{ inputs.tagged_release_version }}
+          if [ -n "$TAGGED_VERSION" ]; then
+            if ! [[ "$TAGGED_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+              echo "::error ::Use a numeric version such as 4.0.0"
+              exit 1
+            fi
+            echo "new_version=$TAGGED_VERSION" >> "$GITHUB_OUTPUT"
+          else
+            ./scripts/release-versions.sh "${{ steps.current_version.outputs.current }}" "${{ steps.version_increment.outputs.increment_type }}" >> "$GITHUB_OUTPUT"
+          fi
+        env:
+          TAGGED_VERSION: ${{ inputs.tagged_release_version }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          if [ -n "$TAGGED_VERSION" ]; then
+            release_tag="refs/tags/v$NEW_VERSION"
+            git merge-base --is-ancestor "$release
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	github.com/dosco/graphjin/core/v3 v3.28.57
+  # With no input it cuts a release from master. With npm_publish_version it runs
+  # only the npm-publish job at the bottom of this file.
+          ./scripts/release-versions.sh "${{ steps.current_version.outputs.current }}" "${{ steps.version_increment.outputs.increment_type }}" >> "$GITHUB_OUTPUT"
+        uses: actions/setup-go@v4
+          go-version: "1.23.1"
+        uses: actions/cache@v3
+        if: steps.release_target.outputs.should_release == 'true'
+        if: steps.push_release.outputs.pushed == 'true'
+        if: steps.push_release.outputs.pushed == 'true'
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0e710ff5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8aec4465` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

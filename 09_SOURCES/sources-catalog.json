@@ -725,8 +725,8 @@
     "sourceUrl": "https://huggingface.co/google/electra-base-discriminator",
     "sourceVersion": "hf-google-electra-base-discriminator",
     "license": "Open-Source",
-    "contentHash": "694484e893f5220dd8887b4eb9fbecd9c768dea294e6bc20b91707fdfa5656f7",
-    "lastHarvestedAt": "2026-12-24T03:48:14.526Z",
+    "contentHash": "1732846dcf45fc4ccc35fe7032a29cb89c7337303bbee4e0e126518ef204b71f",
+    "lastHarvestedAt": "2026-12-27T00:21:00.912Z",
     "learningId": "learn-huggingface-google-electra-base-discriminator"
   },
   "hf-baai-bge-m3": {
@@ -3693,10 +3693,10 @@
     "repository": "dosco/deeporg",
     "platform": "github",
     "sourceUrl": "https://github.com/dosco/graphjin",
-    "sourceVersion": "338caa96",
+    "sourceVersion": "4305f04a",
     "license": "Apache-2.0",
-    "contentHash": "da968dd56029107379dc28e1b3e300e43664de0d47f78cd33da4cc0f64f6eaf6",
-    "lastHarvestedAt": "2026-12-24T04:04:39.533Z",
+    "contentHash": "5a36313c027579a54f3c814db90325c3c72cbd3b14a0a642521b3c86284780a9",
+    "lastHarvestedAt": "2026-12-27T00:21:12.554Z",
     "learningId": "learn-github-dosco-deeporg"
   },
   "gravitl-netmaker": {
