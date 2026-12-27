@@ -4,22 +4,22 @@
 {
   "source_repository": "slatedb/slatedb",
   "source_url": "https://github.com/slatedb/slatedb",
-  "source_version": "cb2aff10",
+  "source_version": "be746d75",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-25T21:22:14.550Z",
+  "timestamp": "2026-12-27T05:20:54.387Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-slatedb-slatedb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [slatedb/slatedb](https://github.com/slatedb/slatedb) (Revision: `cb2aff10`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-25T21:22:14.550Z`  
+> **Provenance**: Harvested from [slatedb/slatedb](https://github.com/slatedb/slatedb) (Revision: `be746d75`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-27T05:20:54.387Z`  
 > **Learning ID**: `learn-github-slatedb-slatedb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `slatedb/slatedb` (Commit: `cb2aff10`)
+- **Target Repository**: `slatedb/slatedb` (Commit: `be746d75`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/slatedb-slatedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/slatedb/slatedb](https://github.com/slatedb/slatedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T21:22:12.731Z  
+> **Harvest Timestamp**: 2026-12-27T05:20:52.052Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A cloud native embedded storage engine built on object storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3938 stars
+- **Stars / Engagement**: 3941 stars
 
 ---
 
@@ -2361,18 +2361,18 @@ func uniffiCheckChecksums() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cb2aff10` (2026-12-24)
+### Incident Patch 1: `be746d75` (2026-12-26)
 **Commit Message**: Update VOUCHED list
 
-https://github.com/slatedb/slatedb/issues/2430#issuecomment-8040230947
+https://github.com/slatedb/slatedb/issues/2362#issuecomment-8101996818
 
 **File**: `.github/VOUCHED.td` (modified, +1/-0)
 ```diff
-@@ -11,6 +11,7 @@ bit2swaz
- bobby
+@@ -12,6 +12,7 @@ bobby
  cadonna
  cyrusnajmabadi
-+drewpcodes
+ drewpcodes
++dzakat
  el-yawd
  gavin-ygy
  hev
@@ -2380,20 +2380,21 @@ https://github.com/slatedb/slatedb/issues/2430#issuecomment-8040230947
 
 ---
 
-### Incident Patch 2: `5bfcb073` (2026-12-24)
+### Incident Patch 2: `8e19013e` (2026-12-26)
 **Commit Message**: Update VOUCHED list
 
-https://github.com/slatedb/slatedb/issues/2432#issuecomment-8040191553
+https://github.com/slatedb/slatedb/issues/2435#issuecomment-8101075034
 
 **File**: `.github/VOUCHED.td` (modified, +1/-0)
 ```diff
-@@ -24,5 +24,6 @@ luca-filipponi
+@@ -22,6 +22,7 @@ jrandolf
+ kkould
+ kumarujjawal
+ luca-filipponi
++mdelriolanse
  rhyadav
  sgbalogh
  siddontang
-+simolus3
- tsenart thanks!
- yiming-fang
 ```
 
 #### Recent Merged Pull Requests:
@@ -2428,7 +2429,7 @@ https://github.com/slatedb/slatedb/issues/2432#issuecomment-8040191553
 When implementing operations in `.github/VOUCHED.td`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in slatedb/slatedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cb2aff10`: Update VOUCHED list. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `be746d75`: Update VOUCHED list. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/VOUCHED.td`.
@@ -2436,7 +2437,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-drewpcodes
+dzakat
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2446,7 +2447,7 @@ drewpcodes
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cb2aff10` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `be746d75` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

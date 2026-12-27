@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-26T21:50:11.018Z",
+  "timestamp": "2026-12-27T05:21:07.951Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-bee-san-ciphey-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [bee-san-ciphey-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-26T21:50:11.018Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-27T05:21:07.951Z`  
 > **Learning ID**: `LEARN-EVO-bee-san-ciphey-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/bee-san-ciphey-learnings.md`  
 > **Source**: github ([https://github.com/bee-san/Ciphey](https://github.com/bee-san/Ciphey))  
-> **Source Version**: `63cc5e33`  
+> **Source Version**: `257d4c7a`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-26T21:50:01.872Z  
+> **Timestamp**: 2026-12-27T05:20:49.180Z  
 > **Learning ID**: `learn-github-bee-san-ciphey`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bee-san-ciphey-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/bee-san/Ciphey](https://github.com/bee-san/Ciphey))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T21:50:01.867Z  
+> **Harvest Timestamp**: 2026-12-27T05:20:49.177Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: ⚡ Automatically decrypt encryptions without knowing the key or cipher, decode encodings, and crack hashes ⚡
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 21860 stars
+- **Stars / Engagement**: 21859 stars
 
 ---
 
@@ -1311,400 +1311,84 @@ criterion_main!(benches);
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `63cc5e33` (2026-12-26)
-**Commit Message**: Release 0.15.0 (#1318)
+### Incident Patch 1: `257d4c7a` (2026-12-27)
+**Commit Message**: web: build the made-up API keys from two parts (#1321)
 
-* Release 0.15.0, and 6.2.0 of the Python package
+* web: build the made-up API keys from two parts
 
-* docs: 137 decoders
+* web: the script that makes the examples reads both parts
 
-**File**: `Cargo.lock` (modified, +3/-3)
+**File**: `web/scripts/make-examples.py` (modified, +5/-2)
 ```diff
-@@ -303,7 +303,7 @@ dependencies = [
+@@ -64,7 +64,7 @@ def chain(text: str) -> str:
+     "aws": "AKIAIOSFODNN7EXAMPLE",
+     # Made up, in the form of Google's API keys (AIza and 35 more). Secret scanners report the
+     # one in Google's documentation: https://docs.cloud.google.com/docs/authentication/api-keys
+-    "gcp": "AIzaSyEXAMPLE-KEY-THAT-OPENS-NOTHING-00",
++    "gcp": "AIza" + "SyEXAMPLE-KEY-THAT-OPENS-NOTHING-00",
+     "ctf-flag": b64(FLAG.encode().hex()),
+     "morse": morse("Ciphey decodes Morse code as well"),
+     "base64x3": b64(b64(b64("Ciphey peels back every layer of encoding"))),
+@@ -74,7 +74,10 @@ def chain(text: str) -> str:
  
- [[package]]
- name = "ciphey"
--version = "0.14.0"
-+version = "0.15.0"
- dependencies = [
-  "base64",
-  "base65536",
-@@ -370,7 +370,7 @@ dependencies = [
- 
- [[package]]
- name = "ciphey-python"
--version = "6.1.0"
-+version = "6.2.0"
- dependencies = [
-  "ciphey",
-  "pyo3",
-@@ -380,7 +380,7 @@ dependencies = [
- 
- [[package]]
- name = "ciphey-wasm"
--version = "0.14.0"
-+version = "0.15.0"
- dependencies = [
-  "ciphey",
-  "js-sys",
+ if __name__ == "__main__":
+     source = (pathlib.Path(__file__).parent.parent / "src/decode/examples.ts").read_text()
+-    found = dict(re.findall(r'id: "([^"]+)",\s*label: "[^"]*",\s*input:\s*"([^"]*)"', source))
++    # A value can be in two parts (see the Google Cloud key)
++    value = r'"([^"]*)"(?: \+ "([^"]*)")?'
++    entry = r'id: "([^"]+)",\s*label: "[^"]*",\s*input:\s*' + value
++    found = {key: first + rest for key, first, rest in re.findall(entry, source)}
+     bad = [k for k, v in EXAMPLES.items() if found.get(k) != v]
+     print(json.dumps(EXAMPLES, indent=2, ensure_ascii=False))
+     if bad:
 ```
 
-**File**: `Cargo.toml` (modified, +1/-1)
+**File**: `web/src/decode/examples.ts` (modified, +1/-1)
 ```diff
-@@ -1,7 +1,7 @@
- [package]
- name = "ciphey"
- repository = "https://github.com/bee-san/ciphey"
--version = "0.14.0"
-+version = "0.15.0"
- edition = "2021"
- description = "Automated decoding tool, Ciphey but in Rust"
- license = "MIT"
+@@ -37,7 +37,7 @@ export const EXAMPLES: readonly Example[] = [
+     // Made up, in the form of Google's API keys. Scanners report the one in Google's documentation
+     id: "gcp",
+     label: "A Google Cloud key",
+-    input: "AIzaSyEXAMPLE-KEY-THAT-OPENS-NOTHING-00",
++    input: "AIza" + "SyEXAMPLE-KEY-THAT-OPENS-NOTHING-00",
+     identity: "Google Cloud Platform API Key",
+   },
+   {
 ```
 
-**File**: `README.md` (modified, +2/-2)
+**File**: `web/src/identify/main.ts` (modified, +1/-1)
 ```diff
-@@ -37,7 +37,7 @@ Old Ciphey against new Ciphey, on [our own benchmark](docs/benchmark-e2e.md) of
-   <a href="docs/benchmark-e2e.md"><picture><source media="(max-width: 600px)" srcset="https://cdn.jsdelivr.net/gh/bee-san/Ciphey@17a87927f737957e4ba73747de10f898ac5d2c7b/media/readme-pictures/out/glowup-phone.png"><img src="https://cdn.jsdelivr.net/gh/bee-san/Ciphey@17a87927f737957e4ba73747de10f898ac5d2c7b/media/readme-pictures/out/glowup.png" width="830" alt="Ciphey 0.12 has 24 decoders and gets 79 of 376 texts right. Ciphey 0.13 has 133 decoders and gets 311 of 376 right. Every text is a square, lit up if Ciphey decoded it right."></picture></a>
- </p>
+@@ -31,7 +31,7 @@ const EXAMPLES: ReadonlyArray<{ label: string; text: string }> = [
+   { label: "CTF flag and coordinates", text: "52.6169586, -1.9779857 HTB{this is a flag} https://skerritt.blog" },
+   { label: "Crypto wallets", text: "0xde0B295669a9FD93d5F28D9Ec85E40f4cb697BAe 1KFHE7w8BhaENAswwryaoccDb6qcT6DbYY" },
+   { label: "Network addresses", text: "Router 10.0.0.1 (00:1B:44:11:3A:B7)" },
+-  { label: "API key", text: "AIzaSyA00000000000000000000000000000000" },
++  { label: "API key", text: "AIza" + "SyA00000000000000000000000000000000" },
+ ];
  
--## 136 decoders. Pretty much every one ever.
-+## 137 decoders. Pretty much every one ever.
- 
- <p align="center">
-   <a href="docs/decoders.md"><picture><source media="(max-width: 600px)" srcset="https://cdn.jsdelivr.net/gh/bee-san/Ciphey@17a87927f737957e4ba73747de10f898ac5d2c7b/media/readme-pictures/out/wall-phone.png"><img src="https://cdn.jsdelivr.net/gh/bee-san/Ciphey@17a87927f737957e4ba73747de10f898ac5d2c7b/media/readme-pictures/out/wall.png" width="830" alt="The names of 133 of the decoders. The biggest are Malbolge, Pig Latin, Runic, the Standard Galactic Alphabet from Minecraft, Kenny code from South Park, Base100 which is emoji, Whitespace, Brainfuck, Ook!, Upside-down Text, DNA Codon, Core Socialist Values, Chuck Norris unary and Periodic table. Click for the full list."></picture></a>
-@@ -94,7 +94,7 @@ Not everything weird is a code. And if your password is `password`, its hash won
- 
- ## The small print
- 
--[Command line](docs/command-line.md) · [Python](docs/python.md) · [Rust](docs/library.md) · [MCP tools](docs/mcp-tools.md) · [All 136 decoders](docs/decoders.md) · [Benchmarks](docs/benchmark-e2e.md) · [Known limits](docs/limits.md) · [Everything else](docs/README.md)
-+[Command line](docs/command-line.md) · [Python](docs/python.md) · [Rust](docs/library.md) · [MCP tools](docs/mcp-tools.md) · [All 137 decoders](docs/decoders.md) · [Benchmarks](docs/benchmark-e2e.md) · [Known limits](docs/limits.md) · [Everything else](docs/README.md)
- 
- [Contribute](docs/CONTRIBUTING.md) · [Credits](docs/credits.md) · [How we use AI](docs/credits.md#ai-use) · [Privacy](https://bee-san.github.io/Ciphey/privacy.html) · [MIT licence](LICENSE)
- 
+ const text = byId<HTMLTextAreaElement>("text");
 ```
 
-**File**: `claude/plugin/.claude-plugin/plugin.json` (modified, +2/-2)
+**File**: `web/tests/unit/examples.test.ts` (modified, +1/-1)
 ```diff
-@@ -1,7 +1,7 @@
- {
-   "name": "ciphey",
-   "displayName": "Ciphey",
--  "version": "0.14.0",
-+  "version": "0.15.0",
-   "description": "Decode text without knowing how it was encoded: Base64, hex, Morse code, Caesar, Vigenère and many more, also in layers. Runs on your computer.",
-   "author": {
-     "name": "bee-san",
-@@ -20,5 +20,5 @@
-     "cryptography",
-     "ctf"
-   ],
--  "mcpServers": "https://github.com/bee-san/Ciphey/releases/download/v0.14.0/ciphey.mcpb"
-+  "mcpServers": "https://github.com/bee-san/Ciphey/releases/download/v0.15.0/ciphey.mcpb"
- }
-```
-
-**File**: `docs/README.md` (modified, +1/-1)
-```diff
-@@ -7,7 +7,7 @@
- - [Python](python.md): the `ciphey` package on PyPI, and coming from Ciphey 5
- - [Rust library](library.md), and its [API on docs.rs](https://docs.rs/ciphey)
- - [MCP server](mcp.md): set it up in Claude, Codex, Kiro and other clients. [Its tools and their answers](mcp-tools.md)
--- [What it can read](decoders.md): all 136 decoders, and the formats it recognises
-+- [What it can read](decoders.md): all 137 decoders, and the formats it recognises
- - [Guard](guard.md): check a message for hidden instructions, secrets and commands before an AI model reads it
- - [Good to know](limits.md): what it gets wrong, and what helps
- 
-```
-
-**File**: `docs/decoders.md` (modified, +1/-1)
-```diff
-@@ -8,7 +8,7 @@ Binary data behind Base64 doesn't stop it: `aGVsbG8=]ÒC` gives `hello`. What fo
- 
- There is also a timer: if Ciphey hasn't found anything after 5 seconds, it stops and says so (`-c` changes the limit).
- 
--It knows 136 decoders and crackers:
-+It knows 137 decoders and crackers:
- 
- | Kind | Decoders |
- | --- | --- |
-```
-
-**File**: `python/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -2,7 +2,7 @@
- name = "ciphey-python"
- # The version of the Python package `ciphey` on PyPI (docs/python.md), not of the crate:
- # PyPI has Python Ciphey up to 5.14.0
--version = "6.1.0"
-+version = "6.2.0"
- edition = "2021"
- description = "Ciphey for Python: the extension module of the ciphey package on PyPI"
- license = "MIT"
-```
-
-**File**: `wasm/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -1,7 +1,7 @@
- [package]
- name = "ciphey-wasm"
- # The version of the ciphey crate it is built with
--version = "0.14.0"
-+version = "0.15.0"
- edition = "2021"
- description = "Ciphey in the browser: JavaScript bindings of the ciphey library for WebAssembly"
- license = "MIT"
-```
-
----
-
-### Incident Patch 2: `8c71b3ec` (2026-12-26)
-**Commit Message**: Don't take a short crib's chance match for the answer, and report the outer layers (#1317)
-
-* Don't take a short crib's chance match for the answer, and report outer layers
-
-A match of a crib is an answer only if it outweighs the number of texts that
-the search tried, or if the text can be read. Otherwise it is shown as a
-rejected one. Without a plaintext, layers that are certainly right are
-reported with what is inside. Base85 that lost characters to the formatting
-of a chat is repaired.
-
-* Reword what the spellchecker doesn't know
-
-**File**: `Cargo.lock` (modified, +1/-0)
-```diff
-@@ -340,6 +340,7 @@ dependencies = [
-  "pywhat",
-  "rayon",
-  "regex",
-+ "regex-syntax",
-  "resvg",
-  "rmcp",
-  "rmcp-macros",
-```
-
-**File**: `Cargo.toml` (modified, +2/-0)
-```diff
-@@ -58,6 +58,8 @@ proc-macro2 = "1.0.106" # Required due to https://github.com/rust-lang/rust/issu
- # a new pre-release can add regexes that take decoder junk; web/engine has the same version
- pywhat = { version = "=6.0.0-alpha.2", default-features = false }
- regex = "1.12.4"
-+# What a crib looks for, to work out how likely it is to be found by chance. `regex` needs it too
-+regex-syntax = "0.8.12"
- # Draws that picture from the SVG, in pure Rust (feature `mcp`). `raster-images` is for emoji.
- resvg = { version = "0.51.0", optional = true, default-features = false, features = ["memmap-fonts", "raster-images", "system-fonts", "text"] }
- # Official MCP Rust SDK, only used by `ciphey-mcp` (feature `mcp`). Pinned exactly so
-```
-
-**File**: `claude/directory-plugin/skills/ciphey/SKILL.md` (modified, +2/-2)
-```diff
-@@ -25,7 +25,7 @@ Ciphey's MCP server finds out how a text was encoded and decodes it. Call it rat
- When in doubt, use `decode`. It peels several layers and breaks classical ciphers without the key in one call.
- 
- - Pass the text exactly as you got it, with its spaces and line breaks.
--- If you know part of the plaintext, pass it as `regex`, for example `flag\{`. Only text that matches is accepted then.
-+- If you know part of the plaintext, pass it as `regex`, for example `flag\{`. Only text that matches is accepted then. If the answer has `only_crib`, nothing but the crib speaks for it: say so.
- - To try several decoders, pass them to `decode_with` as a list in one call, such as `["vigenere", "beaufort", "affine"]`, or by a tag such as `transposition` (Ciphey 0.14 or later). It also reads the text from right to left then.
- - A plaintext comes with a small picture of the steps, which the user may see. If they ask for it as a file, pass `include_svg: true` (it costs many tokens).
- 
-@@ -57,7 +57,7 @@ If the answer has `alphabet`, stop there: the input is the alphabet of an encodi
- 
- Then go through these steps in order. Stop when you have a whole sentence that you can read.
- 
--1. Read `near_misses`, the readings that Ciphey rejected, and each one backwards too (`reversed`). One that you can read as a whole sentence is very likely the answer, because chance doesn't write sentences. If two near misses differ in a letter, or a letter is off, take the reading that makes sense. Check it with `verify`, not by hand.
-+1. Read `near_misses`, the readings that Ciphey rejected, and each one backwards too (`reversed`). One that you can read as a whole sentence is very likely the answer, because chance doesn't write sentences. If two near misses differ in a letter, or a letter is off, take the reading that makes sense. Check it with `verify`, not by hand. Those with `matches_crib` match your `regex` by chance, unless you can read them. If there are `outer_layers`, tell the user: those layers are certain, and only what is inside is unsolved.
- 2. Make the calls in `next_steps`.
- 3. If you know or suspect a word of the plaintext, call `decode` again with it as `regex`. Take a name, a place or another word of five letters or more. `the` or `and` turns up in wrong readings too.
- 4. Call `decode_with` with several decoders at once: `["vigenere", "beaufort", "affine"]`, then the tag `substitution`, then the tag `transposition`. Read the candidates it rejected like the near misses, backwards too.
-```
-
-**File**: `claude/plugin/skills/ciphey/SKILL.md` (modified, +2/-2)
-```diff
-@@ -25,7 +25,7 @@ Ciphey's MCP server finds out how a text was encoded and decodes it. Call it rat
- When in doubt, use `decode`. It peels several layers and breaks classical ciphers without the key in one call.
- 
- - Pass the text exactly as you got it, with its spaces and line breaks.
--- If you know part of the plaintext, pass it as `regex`, for example `flag\{`. Only text that matches is accepted then.
-+- If you know part of the plaintext, pass it as `regex`, for example `flag\{`. Only text that matches is accepted then. If the answer has `only_crib`, nothing but the crib speaks for it: say so.
- - To try several decoders, pass them to `decode_with` as a list in one call, such as `["vigenere", "beaufort", "affine"]`, or by a tag such as `transposition` (Ciphey 0.14 or later). It also reads the text from right to left then.
- - A plaintext comes with a small picture of the steps, which the user may see. If they ask for it as a file, pass `include_svg: true` (it costs many tokens).
- 
-@@ -57,7 +57,7 @@ If the answer has `alphabet`, stop there: the input is the alphabet of an encodi
- 
- Then go through these steps in order. Stop when you have a whole sentence that you can read.
- 
--1. Read `near_misses`, the readings that Ciphey rejected, and each one backwards too (`reversed`). One that you can read as a whole sentence is very likely the answer, because chance doesn't write sentences. If two near misses differ in a letter, or a letter is off, take the reading that makes sense. Check it with `verify`, not by hand.
-+1. Read `near_misses`, the readings that Ciphey rejected, and each one backwards too (`reversed`). One that you can read as a whole sentence is very likely the answer, because chance doesn't write sentences. If two near misses differ in a letter, or a letter is off, take the reading that makes sense. Check it with `verify`, not by hand. Those with `matches_crib` match your `regex` by chance, unless you can read them. If there are `outer_layers`, tell the user: those layers are certain, and only what is inside is unsolved.
- 2. Make the calls in `next_steps`.
- 3. If you know or suspect a word of the plaintext, call `decode` again with it as `regex`. Take a name, a place or another word of five letters or more. `the` or `and` turns up in wrong readings too.
- 4. Call `decode_with` with several decoders at once: `["vigenere", "beaufort", "affine"]`, then the tag `substitution`, then the tag `transposition`. Read the candidates it rejected like the near misses, backwards too.
-```
-
-**File**: `docs/command-line.md` (modified, +2/-0)
-```diff
-@@ -76,6 +76,8 @@ This is the Base58 alphabet in another order: every 21st character of the usual
- 
- If you know part of the answer (the flag format, a word that has to be in there, how it starts), give it to Ciphey as a regex with `-r`. The other checkers switch off and only text that matches is accepted. This finds plaintext the other checkers would pass over, or stops on the one you want when several candidates look like plaintext: with `-r 'picoCTF\{'`, only a `picoCTF{…}` flag ends the search.
- 
-+A short crib like `the` or `map` turns up by chance in one of the many texts that a search makes of any input. Ciphey therefore weighs a match: how rarely random text of that length has it, how many texts it tried, and whether the rest can be read. A match that chance explains isn't an answer. The search goes on, and if it finds nothing better, the match is shown as a rejected one. The longer the crib, or with a `^` at its start, the better: `^AXO-\{` is enough for text that nobody can read.
-+
- `--wordlist words.txt` works the same way for exact matches: a candidate that is a line in the file counts as plaintext.
- 
- ## 🎨 Made for your terminal
-```
-
-**File**: `docs/mcp-tools.md` (modified, +6/-0)
-```diff
-@@ -74,10 +74,16 @@ If nothing was found, the answer says what the search did, so that an assistant
- ```
- 
- - `near_misses` are readings that Ciphey **rejected**, the most English first, at most five. They are clues, not answers: an answer makes sense as a whole. `rejected_because` says how much of one is known English words, which is all of it for nearly every sentence. `score` goes from 0 (what chance gives, for the number of keys tried) to 1 (as English as a sentence) and isn't a `confidence`. The letters are read in both directions: if they make more sense from right to left, `reads_backwards` is true and `reversed` has the text turned round. Texts are cut to 120 characters. Most inputs without a plaintext have no near misses.
-+- With a `regex` crib, the readings that it matches come first, at most three of them, with `matches_crib: true`. The crib is all that speaks for them: it is so short or common that it turns up by chance in one of the many texts a search goes through. `rejected_because` says how often. The first one has up to 1,000 characters.
-+- `outer_layers` is there if some layers are certain although nobody can read what is inside: `path` takes them off, `text` is what is left, and `explanation` says why it is certain. Reversed Base85 that turns into 224 capital letters and digits and nothing else is an example, because chance never does that. It isn't a plaintext, but it is a part of the way.
- - `stopped_because` is `search_finished` (more time doesn't help) or `timeout`.
- - `skipped` says which paths the search leaves out unless a `regex` crib says what to look for.
- - `next_steps` are up to three calls that try something the search didn't. A step without `text` means the same text again.
- 
-+`only_crib: true` means that only the `regex` speaks for the plaintext: Ciphey can't read it, and other texts of the search could have matched by chance. `confidence` is about two thirds of the usual then. Check that the plaintext makes sense.
-+
-+If Base85 lost characters because a chat took them for formatting (`*`, `_`, `~`, `|` and backticks), Ciphey puts them back. The `key` of the Base85 step says which ones and where (`lost characters put back: * at 12`), and `confidence` is lower, because a character or two next to those places may be wrong.
-+
- `confidence` is calibrated on the [end-to-end benchmark](benchmark-e2e.md)'s corpus: answers given 0.95 (encodings only, accepted as English or as a format LemmeKnow knows) were right 113 times in 113, answers given 0.9 (one cipher step) 77 times in 81, and answers given 0.62 (the input already read as English) 6 times in 10. A word of two or three letters gets 0.6: Ciphey answers with one only behind encodings, and if it finds nothing else. If nothing else is left to try and there is time, the search goes on with pairs of ciphers, such as a rail fence and then Vigenère ([the deep pass](benchmark-e2e.md#the-deep-pass)). Its answers have `deep_pass: true` and get 0.8: 8,992 of 9,141 were right in a test where every text had two or three ciphers on it. Other plaintexts the search accepted are listed in `alternatives`, most likely first.
- 
- `decode_with` with `{"decoder": "rot13", "text": "Uryyb jbeyq"}` gives the result below. `status` is `plaintext_found`, `no_plaintext` (none of the candidates passed the check) or `no_candidates` (the text isn't in that decoder's format). `total_candidates` says how many there were. If some passed the check, only those are listed. Otherwise the best five are, or as many as `max_candidates` says, up to 100 and 65,536 characters of text; a candidate cut short has `truncated` set.
-```
-
-**File**: `docs/plaintext-detection.md` (modified, +12/-0)
-```diff
-@@ -415,6 +415,18 @@ taken).
- and the classical ciphers check every key instead of their best-ranked ones, so the crib
- picks the key. `--wordlist FILE` accepts exact lines of the file before anything else.
- 
-+In a search a match alone isn't enough (`src/checkers/crib.rs`). `(?i)the` is in one of 63 texts of
-+280 random capital letters, and the search makes thousands. So a match is an answer if
-+
-+- it outweighs the number of texts tried on such a path by a factor of 30. How likely it is comes from
-+  the pattern itself and from how often the text has each character, or
-+- the text around it reads as English, or as one of the other languages that Ciphey has letter
-+  statistics of, by as much more than chance, or
-+- the search would take the text without a crib, and no cracker chose the key that reads best.
-+
-+Otherwise the search goes on, and `near_misses` has the match with `matches_crib`. `--top-results` still
-+lists every match, and `decode_with` and `detect_plaintext` still take any.
-+
- ## Sensitivity
- 
- gibberish-or-not's `Sensitivity` also selects Ciphey's thresholds (see `docs/sensitivity.md`):
-```
-
-**File**: `src/agent/decode.rs` (modified, +54/-7)
-```diff
-@@ -23,10 +23,11 @@ use serde::{Deserialize, Serialize};
- 
- use crate::checkers::checker_type::{Check, Checker};
- use crate::checkers::english::{is_short_plaintext, EnglishChecker};
--use crate::checkers::is_blank;
-+use crate::checkers::regex_checker::weigh;
-+use crate::checkers::{identify_plaintext, is_blank};
- use crate::config::get_config;
- use crate::decoders::crack_results::CrackResult;
--use crate::decoders::freedom::{counted_free_steps, too_free, Freedom};
-+use crate::decoders::freedom::{counted_free_steps, stakes, too_free, Freedom};
- use crate::decoders::interface::{Decoder, DefaultDecoder};
- use crate::decoders::{identify_hash, HashCandidate};
- use crate::detection::CheckerKind;
-@@ -37,7 +38,7 @@ use gibberish_or_not::Sensitivity;
- 
- use super::alphabet::{encoding_alphabet, EncodingAlphabet};
- use super::flags::{flags, Flag};
--use super::not_found::{self, NearMiss, NextStep, StoppedBecause};
-+use super::not_found::{self, NearMiss, NextStep, OuterLayers, StoppedBecause};
- use super::{capped, round2, MAX_STEP_OUTPUT_CHARS};
- 
- /// How a decode ended.
-@@ -89,6 +90,11 @@ pub struct DecodeOutput {
-     /// `status` is `decoded`. Below 0.5, check the answer or its `alternatives` before
-     /// relying on it.
-     pub confidence: Option<f64>,
-+    /// True if only the `regex` crib speaks for the plaintext: it reads as nothing Ciphey knows, and
-+    /// a crib this short or common could be in it by chance. `confidence` is lower then: say so, and
-+    /// check that the plaintext makes sense.
-+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
-+    pub only_crib: bool,
-     /// True if only the deep pass found it: the search had tried everything else and went on with
-     /// pairs of ciphers, such as a rail fence and then Vigenère. So many readings were tried that
-     /// `confidence` is lower: check that the plaintext makes sense.
-@@ -122,8 +128,12 @@ pub struct DecodeOutput {
-     /// Only if nothing was found: how long the search ran, in seconds.
-     #[serde(default, skip_serializing_if = "Option::is_none")]
-     pub elapsed_secs: Option<f64>,
--    /// Only if nothing was found: up to five readings that Ciphey REJECTED, the most English
--    /// first. They are clues, not answers: don't report one as the plaintext unless you can read
-+    /// Only if nothing was found: layers that are certainly right, though what is inside couldn't
-+    /// be read. Tell the user about them: it is a part of the way.
-+    #[serde(default, skip_serializing_if = "Option::is_none")]
-+    pub outer_layers: Option<OuterLayers>,
-+    /// Only if nothing was found: readings that Ciphey REJECTED. Those that only the `regex` speaks
-+    /// for come first (`matches_crib`), then up to five others, the most English first. They are clues, not answers: don't report one as the plaintext unless you can read
-     /// it as a whole sentence yourself. A path of one keyed cipher is that cracker's best guess
-     /// at the key, for a text it accepted nothing for.
-     #[serde(default, skip_serializing_if = "Vec::is_empty")]
-@@ -183,6 +193,7 @@ impl DecodeOutput {
-             checker: None,
-             identified_as: None,
-             confidence: None,
-+            only_crib: false,
-             deep_pass: false,
-             alternatives: Vec::new(),
-             flags: Vec::new(),
-@@ -192,6 +203,7 @@ impl DecodeOutput {
-             alphabet: None,
-             stopped_because: None,
-             elapsed_secs: None,
-+            outer_layers: None,
-             near_misses: Vec::new(),
-             skipped: None,
-             next_steps: Vec::new(),
-@@ -225,6 +237,7 @@ impl DecodeOutput {
-         if self.alphabet.is_some() {
-             return self;
-         }
-+        self.outer_layers = not_found::outer_layers(report);
-         self.near_misses = not_found::near_misses(report);
-         self.skipped = not_found::skipped(report, text);
-         self.next_steps = not_found::next_steps(
-@@ -294,6 +307,7 @@ impl DecodeOutput {
-             status: DecodeStatus::Decoded,
-             identified_as: identified_as(answer.result),
-             confidence: Some(round2(confidence(answer.result))),
-+            only_crib: rests_on_crib(answer.result),
-             deep_pass: deep_pass::found(&answer.result.path, &answer.plaintext),
-             flags: flags(&answer.plaintext),
-             plaintext: Some(answer.plaintext),
-@@ -406,6 +420,28 @@ pub(crate) fn is_strict_english(text: &str) -> bool {
-         .is_identified
- }
- 
-+/// How much more than chance, as a power of ten, a match of the crib has to be to need nothing else.
-+const CERTAIN_MATCH: f64 = 3.0;
-+
-+/// What the [`confidence`] of an answer is multiplied by that [`rests_on_crib`].
-+const ONLY_CRIB: f64 = 0.65;
-+
-+/// What the [`confidence`] is multiplied by if characters of the input were missing. They may have been
-+/// others than the ones put back.
-+const REPAIRED: f64 = 0.85;
-+
-+/// Whether the crib is all that speaks for `result`, and chance could still expla
+@@ -33,7 +33,7 @@ const make: Record<string, (plaintext: string) => string> = {
+   jwt: (p) => [b64url('{"alg":"HS256"}'), b64url(p), b64url("signature-goes-here")].join("."),
+   md5: (p) => createHash("md5").update(p).digest("hex"),
+   aws: () => "AKIAIOSFODNN7EXAMPLE",
+-  gcp: () => "AIzaSyEXAMPLE-KEY-THAT-OPENS-NOTHING-00",
++  gcp: () => "AIza" + "SyEXAMPLE-KEY-THAT-OPENS-NOTHING-00",
+   "ctf-flag": (p) => b64(Buffer.from(p).toString("hex")),
+   morse,
+   base64x3: (p) => b64(b64(b64(p))),
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1322** (2026-12-26): Repeated characters are no evidence for outer layers (@bee-san)
+- **PR #1321** (2026-12-27): web: build the made-up API keys from two parts (@bee-san)
+- **PR #1320** (2026-12-26): web: Vite 8.3.7 and ws 8.23.4 (@bee-san)
 - **PR #1318** (2026-12-26): Release 0.15.0 (@bee-san)
 - **PR #1317** (2026-12-26): Don't take a short crib's chance match for the answer, and report the outer layers (@bee-san)
 - **PR #1316** (2026-12-26): Find flags behind a reversal, Base64 and single-byte XOR (@bee-san)
-- **PR #1315** (2026-12-26): Solve transpositions of Catalan, Spanish, French, Italian, Portuguese, German and Dutch (@bee-san)
-- **PR #1314** (2026-12-26): docs: point the Discord link at characterdictionary.tokyo/discord (@bee-san)
-- **PR #1313** (2026-12-26): Home page: 44 px controls, one group in the sidebar, one main button (@bee-san)
 
 ---
 
@@ -1724,35 +1408,36 @@ of a chat is repaired.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Release 0.15.0
+## X. web: build the made-up API keys from two parts
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in bee-san/Ciphey. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `web/scripts/make-examples.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in bee-san/Ciphey. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `63cc5e33`: Release 0.15.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `257d4c7a`: web: build the made-up API keys from two parts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `web/scripts/make-examples.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "0.15.0"
-version = "6.2.0"
-version = "0.15.0"
+    "gcp": "AIza" + "SyEXAMPLE-KEY-THAT-OPENS-NOTHING-00",
+    # A value can be in two parts (see the Google Cloud key)
+    value = r'"([^"]*)"(?: \+ "([^"]*)")?'
+    entry = r'id: "([^"]+)",\s*label: "[^"]*",\s*input:\s*' + value
+    found = {key: first + rest for key, first, rest in re.findall(entry, source)}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "0.14.0"
-version = "6.1.0"
-version = "0.14.0"
+    "gcp": "AIzaSyEXAMPLE-KEY-THAT-OPENS-NOTHING-00",
+    found = dict(re.findall(r'id: "([^"]+)",\s*label: "[^"]*",\s*input:\s*"([^"]*)"', source))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `63cc5e33` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `257d4c7a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

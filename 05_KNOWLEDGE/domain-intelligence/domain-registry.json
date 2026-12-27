@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-27T05:04:55.837Z",
+  "last_updated": "2026-12-27T05:21:08.681Z",
   "total_records": 4879,
   "domains": {
     "A": {
@@ -12629,8 +12629,8 @@
       "title": "Architecture Intelligence: grpc/grpc-rust Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-grpc-grpc-rust-architecture-intelligence-grpc-grpc-rust-core-invariants.md",
       "repository": "grpc/grpc-rust",
-      "content_hash": "0f33c1ae3dd4d50dff4e43b0d3c0ab48d300665f0ea6bf22c76ce9d94e3e7615",
-      "created_at": "2026-12-21T23:57:58.418Z"
+      "content_hash": "cdac83e93a692d497bccb9c91aba25388609c95dd9889b2591b893b00ecb55b9",
+      "created_at": "2026-12-27T05:20:43.671Z"
     },
     "domain_intelligence-content-information-intelligence-mattermost-mattermost-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-mattermost-mattermost-core-invariants",
@@ -12665,8 +12665,8 @@
       "title": "Architecture Intelligence: grpc-grpc-rust-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-grpc-grpc-rust-learnings-architecture-intelligence-grpc-grpc-rust-learnings-core.md",
       "repository": "grpc-grpc-rust-learnings",
-      "content_hash": "e0a6cb5564bbd61a84f39ce4dcd6be0512b03145be1ac2a3ecbfc74862747c1a",
-      "created_at": "2026-12-21T23:58:15.113Z"
+      "content_hash": "2b95527374c1b9d47ea01b25b96d90db0fd6b99b369abaa4c67578e881af9ef2",
+      "created_at": "2026-12-27T05:21:04.681Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-",
@@ -17949,8 +17949,8 @@
       "title": "Architecture Intelligence: slatedb/slatedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-slatedb-slatedb-architecture-intelligence-slatedb-slatedb-core-invariants.md",
       "repository": "slatedb/slatedb",
-      "content_hash": "e20b979709289aa32e9f9173dc0d98c2b0f10c9b34a9b8190ba966df5696fca8",
-      "created_at": "2026-12-25T21:22:14.920Z"
+      "content_hash": "306be7d6cb9ee1d691bc408bb6900491a54f30d8527d0de8d3f77b7a4e8d94d7",
+      "created_at": "2026-12-27T05:20:54.887Z"
     },
     "domain_intelligence-architecture-intelligence-nucleoidai-nucleoid-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nucleoidai-nucleoid-core-invariants",
@@ -34893,8 +34893,8 @@
       "title": "Research & Knowledge Intelligence: openai/gpt-oss-20b Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-gpt-oss-20b-research-knowledge-intelligence-openai-gpt-oss-20b-core-in.md",
       "repository": "openai/gpt-oss-20b",
-      "content_hash": "722102095a743a32892b559e19cfcdb080550244eb67e7448ae614da9ce76913",
-      "created_at": "2026-12-24T09:09:35.846Z"
+      "content_hash": "352643666e35f9a70dac001007e7101df0ea497399719b8e160e3579f16f9dc3",
+      "created_at": "2026-12-27T05:20:39.809Z"
     },
     "DOM-D-AE671E2B": {
       "record_id": "DOM-D-AE671E2B",
@@ -34944,8 +34944,8 @@
       "title": "Research & Knowledge Intelligence: hf-openai-gpt-oss-20b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-gpt-oss-20b-learnings-research-knowledge-intelligence-hf-openai-gpt-os.md",
       "repository": "hf-openai-gpt-oss-20b-learnings",
-      "content_hash": "18ca364b3bf6417cc710a0f96d56da2b8242a3fe4be5f86b4fc9a1f9fb7a56c4",
-      "created_at": "2026-12-24T09:09:39.337Z"
+      "content_hash": "8549481e51353e5b4753eb828188079980257e0bb7f9ad8736eefdb34504d272",
+      "created_at": "2026-12-27T05:21:06.157Z"
     },
     "domain_intelligence-product-intelligence-transact-rs-sqlx-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-transact-rs-sqlx-core-invariants",
@@ -44886,8 +44886,8 @@
       "title": "Design Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-nucleoidai-nucleoid-design-intelligence-nucleoidai-nucleoid-core-invariants.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "7495f70333c47e629cae75d5e1821cda253e764bed3c237d54dbaca70d35d9be",
-      "created_at": "2026-12-24T09:09:16.258Z"
+      "content_hash": "b0329952075a34d29213347e7ec8ef5d9f6e0fb03033afc490628ee698b66e57",
+      "created_at": "2026-12-27T05:20:58.520Z"
     },
     "domain_intelligence-design-intelligence-nucleoidai-nucleoid-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-nucleoidai-nucleoid-learnings-core-invariants",
@@ -82780,8 +82780,8 @@
       "title": "Architecture Intelligence: bee-san/Ciphey Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bee-san-ciphey-architecture-intelligence-bee-san-ciphey-core-invariants.md",
       "repository": "bee-san/Ciphey",
-      "content_hash": "3f7ede78ec445e4eb841735bd03845b016b363612dc691507bdeccc0449057fc",
-      "created_at": "2026-12-26T21:50:04.605Z"
+      "content_hash": "d2bdcd390c9b30ccb14cab3b71640a9da9c781e657e538c05b611103592b16b0",
+      "created_at": "2026-12-27T05:20:52.678Z"
     },
     "domain_intelligence-architecture-intelligence-bee-san-ciphey-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-bee-san-ciphey-learnings-core-invariants",
@@ -82789,8 +82789,8 @@
       "title": "Architecture Intelligence: bee-san-ciphey-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bee-san-ciphey-learnings-architecture-intelligence-bee-san-ciphey-learnings-core.md",
       "repository": "bee-san-ciphey-learnings",
-      "content_hash": "fc0bf97298cd038a68f4dfc8e4bca5715bdef05564af85d68d016d639529b5d4",
-      "created_at": "2026-12-26T21:50:11.577Z"
+      "content_hash": "14fe4e7d24ea0aaf63cf0f62d939e44108e818d4ba70ed0fa1128594cb10c8c6",
+      "created_at": "2026-12-27T05:21:08.681Z"
     },
     "DOM-L-969D98A4": {
       "record_id": "DOM-L-969D98A4",

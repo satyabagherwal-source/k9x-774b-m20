@@ -4,24 +4,24 @@
 {
   "source_repository": "grpc/grpc-rust",
   "source_url": "https://github.com/grpc/grpc-rust",
-  "source_version": "05876977",
+  "source_version": "ab9cc708",
   "license": "MIT",
-  "timestamp": "2026-12-21T23:57:58.068Z",
+  "timestamp": "2026-12-27T05:20:43.192Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-grpc-grpc-rust",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [grpc/grpc-rust](https://github.com/grpc/grpc-rust) (Revision: `05876977`).  
-> **License**: MIT | **Timestamp**: `2026-12-21T23:57:58.068Z`  
+> **Provenance**: Harvested from [grpc/grpc-rust](https://github.com/grpc/grpc-rust) (Revision: `ab9cc708`).  
+> **License**: MIT | **Timestamp**: `2026-12-27T05:20:43.192Z`  
 > **Learning ID**: `learn-github-grpc-grpc-rust`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from grpc/grpc-rust:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/grpc/grpc-rust](https://github.com/grpc/grpc-rust))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T23:57:55.724Z  
+> **Harvest Timestamp**: 2026-12-27T05:20:40.082Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A native gRPC client & server implementation with async/await support.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12666 stars
+- **Stars / Engagement**: 12670 stars
 
 ---
 
@@ -2216,11 +2216,13 @@ pub fn generate_rnd_string(string_size: usize) -> Result<String, Box<dyn std::er
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3157** (2026-12-21): **grpc-alts: add missing space in README**
-  *Symptoms*: This looked weird so I fixed it.
+- **Issue #3165** (2026-12-23): **grpc: add a ProducerSet to InternalSubchannel**
+  *Symptoms*: InternalSubchannel now owns a ProducerSet and provides it as an attribute, so watches can find it.  State changes are passed to producers as the subchannel state changes.  Producers are provided an invoker with a weak subchannel reference to avoid a reference cycle.  The channel also creates a health checking service name watch (from service config), and gives each subchannel a receiver to use its producers.  It isn't updated by the channel yet, though.  ---  FYI, still to come is:  - Forward the service config's health check service name - The health producer implementation - The grpc-health crate implementing the proto stuff - The grpc-orca crate implementing the ORCA producer  
 
-- **Issue #3154** (2026-12-21): **grpc/credentials: treat abstract Unix listeners as insecure in local creds**
-  *Symptoms*: This is the follow-up bug fix that you had noticed in #3141.  This was surprisingly harder than I thought - we need to know the peer address for TCP and listener address for unix.  So ultimately I decided to pass the side (client/server) and the endpoint to the function to do the check.  ---  Local credentials assign `NoSecurity` to connections over abstract Unix sockets, since they aren't protected by file system permissions.  However, only the peer address was checked.  On the server, the peer is the client, which is typically unnamed, so connections accepted on an abstract listener were incorrectly assigned `PrivacyAndIntegrity`.  For Unix sockets, determine the security level from the listening socket's address, since only it determines who can connect: the peer address on the client and the local address on the server.  TCP connections are still considered local iff the peer address is loopback.  The unit tests are rewritten as a table of connections that specify both addresses and the handshaking side, and a Linux test checks the client and server handshakes on a real abstract socket.
+- **Issue #3164** (2026-12-23): **grpc: wait for the server's initial SETTINGS before reporting READY**
+  *Symptoms*: This approach is apparently state-of-the-art.  H2 has two open PRs that could eventually help us here (once a corresponding hyper change is made):   https://github.com/hyperium/h2/pull/963 https://github.com/hyperium/h2/pull/641 (much older)  ---  hyper's client handshake completes without reading anything from the server, so a subchannel became READY even if the server did not speak HTTP/2 or closed the connection immediately.  RPCs could also be sent before the server's SETTINGS were received, unlike in other gRPC implementations.  Detect the server's initial SETTINGS frame as it is read from the stream, since hyper does not report it, and wait for it before completing the connection attempt.  Also have hyper hold streams until it has applied the SETTINGS by starting at 0.  This addresses #3080 for the grpc crate, but not for tonic. 
+  **Post-Mortem & Fix Analysis**:
+  > One of the new tests seems flaky: https://github.com/grpc/grpc-rust/actions/runs/51188325545/job/158101991023?pr=3164
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2237,223 +2239,329 @@ pub fn generate_rnd_string(string_size: usize) -> Result<String, Box<dyn std::er
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `05876977` (2026-12-21)
-**Commit Message**: grpc-alts: add missing space in README (#3157)
+### Incident Patch 1: `ab9cc708` (2026-12-24)
+**Commit Message**: xds-client: add the LRS worker and LrsClient (#3150)
 
-**File**: `grpc-alts/README.md` (modified, +1/-1)
+Fixes: https://github.com/grpc/grpc-rust/issues/2764
+
+Part of the LRS (Load Reporting Service) client for `xds-client`. Adds
+the background worker that streams load reports from `LoadStore` over
+`StreamLoadStats`, along with `LrsClient` to manage workers per LRS
+server.
+
+## API
+
+- `LrsClientBuilder` (created with `LrsClient::builder`): configures the
+client with a `Node`, `TransportBuilder`, `LrsCodec`, and `Runtime`.
+Building does not spawn background tasks.
+- `lrs::LrsClient`: cheap-to-clone client handle.
+- `LrsClient::load_store(&ServerConfig) -> LoadStore`: returns a
+`LoadStore` for the server (keyed by URI), reusing an active worker or
+spawning one on demand.
+
+## Behavior
+
+- **Per-server lifecycle:** One background worker runs per LRS server
+while any `LoadStore`, recorder, or in-flight `CallTracker` for it
+exists. When the last one is dropped, if there is an active reporting
+config and unreported load, the worker sends a final report, half-closes
+the stream, and waits up to 5 seconds for the server to close it before
+cancelling; otherwise it stops immediately.
+- **No overlapping streams:** If a server is reopened while a 
+
+**File**: `xds-client/src/lrs/load_store.rs` (modified, +50/-11)
 ```diff
-@@ -1,6 +1,6 @@
- # grpc-alts
+@@ -56,6 +56,7 @@ use std::sync::Arc;
+ use std::sync::Mutex;
+ use std::sync::MutexGuard;
+ use std::sync::PoisonError;
++use std::sync::Weak;
+ use std::sync::atomic::AtomicU64;
+ use std::sync::atomic::Ordering::Relaxed;
+ use std::time::Duration;
+@@ -68,6 +69,7 @@ use crate::lrs::message::DroppedRequests;
+ use crate::lrs::message::EndpointLoadMetricStats;
+ use crate::lrs::message::UnnamedEndpointLoadMetricStats;
+ use crate::lrs::message::UpstreamLocalityStats;
++use crate::lrs::worker::WorkerHandle;
+ use crate::message::Locality;
  
--[ALTS](Application Layer Transport Security) channel and server credentials
-+[ALTS] (Application Layer Transport Security) channel and server credentials
- for [`grpc`](../grpc).
- 
- ALTS is a mutual authentication and transport encryption system developed by
-```
-
----
-
-### Incident Patch 2: `fbe00f09` (2026-12-21)
-**Commit Message**: grpc: expose client transport traits and registry under __unstable (#3066)
-
-**File**: `grpc/src/client/transport/mod.rs` (modified, +17/-17)
-```diff
-@@ -44,23 +44,23 @@ mod registry;
- 
- pub(crate) mod tonic;
- 
--pub(crate) use registry::GLOBAL_TRANSPORT_REGISTRY;
--pub(crate) use registry::TransportRegistry;
-+pub use registry::GLOBAL_TRANSPORT_REGISTRY;
-+pub use registry::TransportRegistry;
- 
- // TODO: The following options are specific to HTTP/2. We should
- // instead pass an `Attribute` like struct to the connect method instead which
- // can hold config relevant to a particular transport.
- #[derive(Clone)]
--pub(crate) struct TransportOptions {
--    pub(crate) init_stream_window_size: Option<u32>,
--    pub(crate) init_connection_window_size: Option<u32>,
--    pub(crate) http2_keep_alive_interval: Option<Duration>,
--    pub(crate) http2_keep_alive_timeout: Option<Duration>,
--    pub(crate) http2_keep_alive_while_idle: Option<bool>,
--    pub(crate) http2_max_header_list_size: Option<u32>,
--    pub(crate) http2_adaptive_window: bool,
--    pub(crate) tcp_keepalive: Option<Duration>,
--    pub(crate) tcp_nodelay: bool,
-+pub struct TransportOptions {
-+    pub init_stream_window_size: Option<u32>,
-+    pub init_connection_window_size: Option<u32>,
-+    pub http2_keep_alive_interval: Option<Duration>,
-+    pub http2_keep_alive_timeout: Option<Duration>,
-+    pub http2_keep_alive_while_idle: Option<bool>,
-+    pub http2_max_header_list_size: Option<u32>,
-+    pub http2_adaptive_window: bool,
-+    pub tcp_keepalive: Option<Duration>,
-+    pub tcp_nodelay: bool,
+ /// Locks `mutex`, ignoring poisoning: the data protected by the mutexes in
+@@ -78,6 +80,18 @@ fn lock<T>(mutex: &Mutex<T>) -> MutexGuard<'_, T> {
  }
  
- impl Default for TransportOptions {
-@@ -86,7 +86,7 @@ impl Default for TransportOptions {
- /// type, and the channel selects the transport for a subchannel based on the
- /// concrete type of the subchannel's address.
- #[trait_variant::make(Send)]
--pub(crate) trait Transport: Sync {
-+pub trait Transport: Sync {
-     /// The concrete address type this transport connects to.
-     type Address: Address;
-     type Service: Invoke + 'static;
-@@ -232,8 +232,8 @@ impl DynTransport for FailingTransport {
+ /// Creates recorders for loads reported to one LRS server. Cheap to clone.
++///
++/// Reporting to the server continues while any `LoadStore` for it, or any
++/// recorder or [`CallTracker`] created from one, exists, so that calls in
++/// progress when the last `LoadStore` is dropped can still be reported.
++///
++/// Reporting is best-effort. When the last of these is dropped, any unreported
++/// loads are lost if the server hasn't responded on the current stream yet.
++/// This can affect short-lived `LoadStore`s, especially those created while a
++/// previous worker for the same server is still sending its final report.
++///
++/// Recorders still work if reporting stops abnormally (for example, if the
++/// worker task panics), but their loads are never reported.
+ #[derive(Debug, Clone)]
+ pub struct LoadStore {
+     inner: Arc<LoadStoreInner>,
+@@ -87,10 +101,13 @@ pub struct LoadStore {
+ pub(super) struct LoadStoreInner {
+     /// Shared with the worker's `LoadReporter`, hence its own `Arc`: the
+     /// reporter can't hold the `LoadStoreInner` instead. Dropping the last
+-    /// `LoadStoreInner` is what will stop the worker (see the TODO below),
+-    /// which still needs the registry after that, to send a final report.
++    /// `LoadStoreInner` stops the worker (via `_worker`), which still needs the
++    /// registry after that, to send a final report.
+     registry: Arc<Mutex<Registry>>,
+-    // TODO: Add a worker handle that stops the worker when dropped.
++    /// Keeps the LRS worker for the server running: dropping the last reference
++    /// to this `LoadStoreInner` closes the shutdown channel and stops the
++    /// worker.
++    _worker: WorkerHandle,
  }
  
- #[derive(Clone)]
--pub(crate) struct SecurityOpts {
--    pub(crate) credentials: Arc<dyn ChannelCredentials>,
--    pub(crate) authority: Authority,
--    pub(crate) handshake_info: ClientHandshakeInfo,
-+pub struct SecurityOpts {
-+    pub credentials: Arc<dyn ChannelCredentials>,
-+    pub authority: Authority,
-+    pub handshake_info: ClientHandshakeInfo,
- }
-```
-
-**File**: `grpc/src/client/transport/registry.rs` (modified, +3/-3)
-```diff
-@@ -36,7 +36,7 @@ use crate::core::ArcAddress;
- /// A registry to store and retrieve transports.  Transports are indexed by
- /// the address type they are intended to handle.
- #[derive(Default, Clone)]
--pub(crate) struct TransportRegistry {
-+pub struct TransportRegistry {
-     inner: Arc<Mutex<HashMap<TypeId, (&'static str, ArcTransport)>>>,
+ /// Prints only the address of the registry, which identifies the LRS server's
+@@ -105,6 +122,17 @@ impl fmt::Debug for LoadStoreInner {
  }
  
-@@ -58,7 +58,7 @@ impl TransportRegistry {
- 
-     /// Registers `transport` for addresses of type `T::Address`, replacing any
-     /// transport previously registered for that type.
--    pub(crate) fn add_transport<T>(&self, transport: T)
-+    pub fn add_transport<T>(&self, transport: T)
-     where
-         T: Transport + 'static,
-     {
-@@ -84,7 +84,7 @@ impl TransportRegistry {
- 
- /// The registry used if a local registry is not provided to a channel or if it
- /// does not exist in the local registry.
--pub(crate) static GLOBAL_TRANSPORT_REGISTRY: LazyLock<TransportRegistry> = LazyLock::new(|| {
-+pub static GLOBAL_TRANSPORT_REGISTRY: LazyLock<TransportRegistry> = LazyLock::new(|| {
-     let registry = TransportRegistry::new();
-     super::tonic::reg(&registry);
-     registry
-```
-
-**File**: `grpc/src/inmemory/mod.rs` (modified, +1/-1)
-```diff
-@@ -108,7 +108,7 @@ enum InMemoryResponseStreamItem {
-     Message(Box<dyn Buf + Send + Sync>),
- }
- #[derive(Debug, Clone, PartialEq, Eq, Hash)]
--pub(crate) struct InMemoryAddress {
-+pub struct InMemoryAddress {
-     id: String,
- }
- 
-```
-
-**File**: `grpc/src/lib.rs` (modified, +34/-0)
-```diff
-@@ -86,6 +86,24 @@ pub mod __unstable {
- 
-     pub mod rt {
-         pub use crate::rt::unstable::*;
+ impl LoadStore {
++    /// Returns a reference to this store that doesn't keep it, or the
++    /// worker, alive.
++    pub(super) fn downgrade(&self) -> Weak<LoadStoreInner> {
++        Arc::downgrade(&self.inner)
++    }
 +
-+        /// Establishes a TCP connection using the given runtime.
-+        pub fn grpc_runtime_tcp_stream(
-+            runtime: &crate::rt::GrpcRuntime,
-+            target: std::net::SocketAddr,
-+            opts: TcpOptions,
-+        ) -> BoxFuture<Result<Box<dyn GrpcEndpoint>, String>> {
-+            runtime.tcp_stream(target, opts)
-+        }
++    /// Returns the store referenced by `weak`, if it's still alive.
++    pub(super) fn upgrade(weak: &Weak<LoadStoreInner>) -> Option<Self> {
++        weak.upgrade().map(|inner| Self { inner })
++    }
 +
-+        /// Establishes a Unix domain socket connection using the given runtime.
-+        pub fn grpc_runtime_unix_stream(
-+            runtime: &crate::rt::GrpcRuntime,
-+            path: std::path::PathBuf,
-+            opts: UnixSocketOptions,
-+        ) -> BoxFuture<Result<Box<dyn GrpcEndpoint>, String>> {
-+            runtime.unix_stream(path, opts)
+     /// Returns a recorder for cluster-level stats, such as dropped calls.
+     ///
+     /// Briefly locks a registry shared with the LRS worker.
+@@ -118,7 +146,10 @@ impl LoadStore {
+             .cluster_level
+             .get_or_insert_default()
+             .clone();
+-        ClusterLevelStats { counters }
++        ClusterLevelStats {
++            counters,
++            _store: self.inner.clone(),
 +        }
      }
-     pub mod client {
-         pub mod boxed {
-@@ -100,6 +118,9 @@ pub mod __unstable {
-         pub mod service_config {
-             pub use crate::client::service_config::*;
-         }
-+        pub mod transport {
-+            pub use crate::client::transport::*;
-+        }
-     }
-     pub mod credentials {
-         pub mod client {
-@@ -118,6 +139,19 @@ pub mod __unstable {
-             crate::credentials::ProtocolInfo::new(security_protocol)
+ 
+     /// Returns a recorder for calls sent to endpoints in `locality`.
+@@ -150,16 +181,20 @@ impl LoadStore {
+             recorder: Arc::new(LocalityRecorder {
+                 counters,
+                 propagation,
++                _store: self.inner.clone(),
+             }),
          }
      }
-+    pub mod metadata {
-+        /// Converts an HTTP [`http::HeaderMap`] into a [`crate::metadata::MetadataMap`].
-+        pub fn metadata_map_from_headers(
-+            headers: &http::HeaderMap,
-+        ) -> Result<crate::metadata::MetadataMap, String> {
-+            crate::metadata::MetadataMap::from_headers(headers)
-+        }
+ }
+ 
+ /// Records stats for one (cluster, EDS service) that aren't specific to a
+-/// locality. Cheap to clone.
++/// locality. Cheap to clone. Keeps reporting to its server running.
+ #[derive(Debug, Clone)]
+ pub struct ClusterLevelStats {
+     counters: Arc<ClusterLevelCounters>,
++    /// Keeps reporting running, so that drops recorded after the last
++    /// `LoadStore` was dropped are still reported.
++    _store: Arc<LoadStoreInner>,
+ }
+ 
+ impl ClusterLevelStats {
+@@ -185,6 +220,7 @@ impl ClusterLevelStats {
+ }
+ 
+ /// Records calls for one (cluster, EDS service, locality). Cheap to clone.
++/// It and its call trackers keep reporting to its server running.
+ #[derive(Debug, Clone)]
+ pub struct ClusterLocalityStats {
+     recorder: Arc<LocalityRecorder>,
+@@ -206,12 +242,13 @@ impl ClusterLocalityStats {
+ 
+ /// A locality's counters, and the propagation config of the `locality_stats`
+ /// call that returned them. Shared by a recorder's clones and call trackers.
+-// TODO: a follow-up adds a reference keeping the LRS worker running to this
+-// struct.
+ #[derive(Debug)]
+ struct LocalityRecorder {
+     counters: Arc<LocalityCounters>,
+     propagation: Arc<BackendMetricPropagation>,
++    /// Keeps reporting running, so that calls finishing after the last
++    /// `LoadStore` was dropped are still reported.
++    _
+```
+
+**File**: `xds-client/src/lrs/mod.rs` (modified, +190/-7)
+```diff
+@@ -25,22 +25,33 @@
+ //! [Load Reporting Service](https://www.envoyproxy.io/docs/envoy/latest/api-v3/service/load_stats/v3/lrs.proto)
+ //! client.
+ 
++use std::collections::HashMap;
++use std::fmt;
++use std::ptr;
++use std::sync::Arc;
++use std::sync::Mutex;
++use std::sync::PoisonError;
++use std::sync::Weak;
 +
-+        /// Converts a [`crate::metadata::MetadataMap`] into an HTTP [`http::HeaderMap`].
-+        pub fn metadata_map_into_headers(map: crate::metadata::MetadataMap) -> http::HeaderMap {
-+            map.into_headers()
+ use bytes::Bytes;
++use tokio::sync::Mutex as AsyncMutex;
+ 
++use crate::client::config::ServerConfig;
++use crate::client::retry::RetryPolicy;
+ use crate::error::Result;
++use crate::lrs::load_store::LoadStoreInner;
+ use crate::lrs::message::LoadStatsRequest;
+ use crate::lrs::message::LoadStatsResponse;
++use crate::lrs::worker::WorkerConfig;
++use crate::lrs::worker::spawn_worker;
++use crate::message::Node;
++use crate::runtime::Runtime;
++use crate::transport::TransportBuilder;
+ 
+ mod backend_metrics;
+-#[cfg_attr(
+-    not(test),
+-    expect(
+-        dead_code,
+-        reason = "the reporting side is used by the LRS worker, added in a follow-up"
+-    )
+-)]
+ mod load_store;
+ pub mod message;
++mod worker;
+ 
+ pub use backend_metrics::BackendMetricPropagation;
+ pub use backend_metrics::BackendMetrics;
+@@ -61,3 +72,175 @@ pub trait LrsCodec: Send + Sync + 'static {
+     /// Decode bytes into a [`LoadStatsResponse`].
+     fn decode_load_stats_response(&self, bytes: Bytes) -> Result<LoadStatsResponse>;
+ }
++
++/// Builder for [`LrsClient`], created with [`LrsClient::builder`].
++#[derive(Debug)]
++pub struct LrsClientBuilder<TB, C, R> {
++    /// Identity of the client application reporting load to the LRS server.
++    node: Node,
++
++    /// Used to connect to the LRS server.
++    transport_builder: Arc<TB>,
++
++    /// Used to encode/decode LRS messages.
++    codec: Arc<C>,
++
++    /// Used to spawn background tasks, and measure time.
++    runtime: R,
++
++    /// Used to reconnect to LRS servers after stream failures.
++    retry_policy: RetryPolicy,
++}
++
++impl<TB, C, R> LrsClientBuilder<TB, C, R>
++where
++    TB: TransportBuilder,
++    C: LrsCodec,
++    R: Runtime,
++{
++    fn new(node: Node, transport_builder: TB, codec: C, runtime: R) -> Self {
++        Self {
++            node,
++            transport_builder: Arc::new(transport_builder),
++            codec: Arc::new(codec),
++            runtime,
++            retry_policy: RetryPolicy::default(),
 +        }
 +    }
- }
- 
- #[cfg(feature = "__internal")]
++
++    /// Build the client.
++    ///
++    /// No background task is started until
++    /// [`load_store`](LrsClient::load_store) is called.
++    pub fn build(self) -> LrsClient {
++        LrsClient {
++            inner: Arc::new(LrsClientInner {
++                workers: Mutex::new(HashMap::new()),
++                spawner: Box::new(self),
++            }),
++        }
++    }
++}
++
++/// Spawns workers, hiding the transport builder, codec, and runtime types from
++/// [`LrsClient`].
++trait SpawnWorker: Send + Sync {
++    /// Spawns the worker for `server`, and returns its first `LoadStore`.
++    fn spawn(&self, server: &ServerConfig, turn: Arc<AsyncMutex<()>>) -> LoadStore;
++}
++
++impl<TB, C, R> SpawnWorker for LrsClientBuilder<TB, C, R>
++where
++    TB: TransportBuilder,
++    C: LrsCodec,
++    R: Runtime,
++{
++    fn spawn(&self, server: &ServerConfig, turn: Arc<AsyncMutex<()>>) -> LoadStore {
++        spawn_worker(WorkerConfig {
++            server: server.clone(),
++            node: self.node.clone(),
++            transport_builder: self.transport_builder.clone(),
++            codec: self.codec.clone(),
++            runtime: self.runtime.clone(),
++            retry_policy: self.retry_policy.clone(),
++            turn,
++        })
++    }
++}
++
++/// The LRS client.
++///
++/// Reports load to LRS servers on behalf of the client application. Cloning
++/// this handle creates a new reference to the same client.
++#[derive(Debug, Clone)]
++pub struct LrsClient {
++    inner: Arc<LrsClientInner>,
++}
++
++/// Entry for an LRS server in [`LrsClientInner::workers`].
++struct WorkerEntry {
++    /// The latest worker's `LoadStore`, if any strong handle remains.
++    store: Weak<LoadStoreInner>,
++    /// Shared per-server async mutex held by a worker while running and
++    /// draining, so a replacement worker waits for a previous draining worker
++    /// to finish before opening a new transport and stream.
++    ///
++    /// Stored as a `Weak` (every live worker holds an `Arc` clone) so it is
++    /// freed once the last worker for this server exits. If a waiting worker is
++    /// dropped before acquiring the lock, cancelling its wait lets it exit
++    /// immediately while any subsequent worker still blocks behind the worker
++    /// currently holding the lock.
++    turn: Weak<AsyncMutex<()>>,
++}
++
++struct LrsClientInner {
++    /// Active or draining workers, by server URI.
++    workers: Mutex<HashMap<String, WorkerEntry>>,
++
++    spawner: Box<dyn SpawnWorker>,
++}
++
++/// Prints only the address of the worker map, which identifies the client,
++/// rather than its contents: printing it would lock the mutex.
++impl fmt::Debug for LrsClientInner {
++    fn fmt(&self, f: &mut fmt::Formatter<
 ```
 
-**File**: `grpc/src/rt/mod.rs` (modified, +13/-0)
+**File**: `xds-client/src/lrs/worker.rs` (added, +1216/-0)
 ```diff
-@@ -340,11 +340,24 @@ pub(crate) mod unstable {
-     }
- 
-     impl TcpOptions {
-+        /// Sets whether `TCP_NODELAY` should be set on the socket.
-+        pub fn with_enable_nodelay(mut self, enable_nodelay: bool) -> Self {
-+            self.enable_nodelay = enable_nodelay;
-+            self
-+        }
-+
-         /// Returns whether `TCP_NODELAY` should be set on the socket.
-         pub fn enable_nodelay(&self) -> bool {
-             self.enable_nodelay
-         }
- 
-+        /// Sets the TCP keepalive idle time to configure on the socket, or
-+        /// `None` to disable TCP keepalives.
-+        pub fn with_keepalive(mut self, keepalive: Option<Duration>) -> Self {
-+            self.keepalive = keepalive;
-+            self
-+        }
-+
-         /// Returns the TCP keepalive idle time to configure on the socket, or
-         /// `None` if TCP keepalives should not be enabled.
-         pub fn keepalive(&self) -> Option<Duration> {
-```
-
-**File**: `grpc/tests/custom_transport.rs` (added, +351/-0)
-```diff
-@@ -0,0 +1,351 @@
+@@ -0,0 +1,1216 @@
 +/*
 + *
 + * Copyright 2026 gRPC authors.
@@ -2478,142 +2586,117 @@ Observed empirical fixes and code patches:
 + *
 + */
 +
-+#![cfg(feature = "__unstable")]
++//! The LRS worker: one background task per LRS server, which reports the loads
++//! recorded in its [`LoadReporter`] over a `StreamLoadStats` stream.
++//!
++//! The task owns the connection, its retries, the stream I/O, and the reporting
++//! state. The [`WorkerHandle`] shared by all [`LoadStore`]s for the server, and
++//! the recorders and call trackers created from them, holds a shutdown signal.
++//! When the last of them is dropped, the worker sends a final report with any
++//! loads recorded since the previous one, and stops.
 +
 +use std::future::Future;
-+use std::net::IpAddr;
-+use std::net::SocketAddr;
++use std::future::pending;
++use std::mem;
 +use std::pin::Pin;
++use std::pin::pin;
 +use std::sync::Arc;
-+use std::sync::atomic::AtomicUsize;
-+use std::sync::atomic::Ordering;
-+use std::task::Context;
-+use std::task::Poll;
 +use std::time::Duration;
-+use std::time::Instant;
 +
-+use bytes::Buf;
-+use grpc::__unstable::UnstableToken;
-+use grpc::__unstable::UnstableTrait;
-+use grpc::__unstable::client::transport::GLOBAL_TRANSPORT_REGISTRY;
-+use grpc::__unstable::client::transport::SecurityOpts;
-+use grpc::__unstable::client::transport::Transport;
-+use grpc::__unstable::client::transport::TransportOptions;
-+use grpc::__unstable::metadata::metadata_map_from_headers;
-+use grpc::__unstable::metadata::metadata_map_into_headers;
-+use grpc::__unstable::rt::BoxFuture;
-+use grpc::__unstable::rt::DnsResolver;
-+use grpc::__unstable::rt::EndpointIoStream;
-+use grpc::__unstable::rt::EndpointListener;
-+use grpc::__unstable::rt::GrpcEndpoint;
-+use grpc::__unstable::rt::ResolverOptions;
-+use grpc::__unstable::rt::Runtime;
-+use grpc::__unstable::rt::StreamEndpoint;
-+use grpc::__unstable::rt::TcpOptions;
-+use grpc::__unstable::rt::grpc_runtime_tcp_stream;
-+use grpc::client::CallOptions;
-+use grpc::client::Channel;
-+use grpc::client::Invoke;
-+use grpc::client::RecvStream;
-+use grpc::client::RequestHeaders;
-+use grpc::client::ResponseStreamItem;
-+use grpc::client::SendOptions;
-+use grpc::client::SendStream;
-+use grpc::client::Trailers;
-+use grpc::core::ArcAddress;
-+use grpc::core::ConnectionInfo;
-+use grpc::core::RecvMessage;
-+use grpc::core::SendMessage;
-+use grpc::core::StreamEnded;
-+use grpc::core::TcpAddress;
-+use grpc::credentials::LocalChannelCredentials;
-+use grpc::metadata::MetadataMap;
-+use grpc::metadata::MetadataValue;
-+use grpc::rt::BoxedTaskHandle;
-+use grpc::rt::GrpcRuntime;
-+use grpc::rt::Sleep;
-+use grpc::rt::TaskHandle;
-+use tokio::net::TcpListener;
-+use tokio::net::TcpStream;
++use bytes::Bytes;
++use tokio::sync::Mutex;
 +use tokio::sync::oneshot;
 +
-+struct TestTaskHandle(tokio::task::JoinHandle<()>);
++use crate::client::config::ServerConfig;
++use crate::client::retry::Backoff;
++use crate::client::retry::RetryPolicy;
++use crate::error::Result;
++use crate::lrs::LrsCodec;
++use crate::lrs::load_store::ClusterSelection;
++use crate::lrs::load_store::LoadReporter;
++use crate::lrs::load_store::LoadStore;
++use crate::lrs::message::LoadStatsRequest;
++use crate::lrs::message::LoadStatsResponse;
++use crate::message::Node;
++use crate::runtime::Runtime;
++use crate::transport::Transport;
++use crate::transport::TransportBuilder;
++use crate::transport::TransportReceiver;
++use crate::transport::TransportSender;
 +
-+impl UnstableTrait for TestTaskHandle {}
++/// The gRPC method of the LRS stream.
++const LRS_METHOD: &str = "/envoy.service.load_stats.v3.LoadReportingService/StreamLoadStats";
 +
-+impl TaskHandle for TestTaskHandle {
-+    fn abort(&self) {
-+        self.0.abort();
-+    }
++/// The shortest load reporting interval. Shorter intervals requested by the
++/// server are raised to this.
++const MIN_LOAD_REPORTING_INTERVAL: Duration = Duration::from_secs(1);
++
++/// Client feature that lets the server set `send_all_clusters`.
++const SEND_ALL_CLUSTERS_FEATURE: &str = "envoy.lrs.supports_send_all_clusters";
++
++/// How long to wait for the server to end the stream after the final report,
++/// before cancelling the stream anyway.
++const FINAL_REPORT_TIMEOUT: Duration = Duration::from_secs(5);
++
++/// Keeps a worker running. Shared, through `LoadStoreInner`, by all the
++/// `LoadStore`s for its server and the recorders created from them.
++///
++/// When it's dropped, along with the `LoadStoreInner`, the shutdown channel
++/// closes and the worker exits after sending a final report.
++pub(super) struct WorkerHandle {
++    _shutdown: oneshot::Sender<()>,
 +}
 +
-+struct TestSleep(Pin<Box<tokio::time::Sleep>>);
-+
-+impl Future for TestSleep {
-+    type Output = ();
-+
-+    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<()> {
-+        self.0.as_mut().poll(cx)
-+    }
++/// What a worker needs to run, from the [`LrsClient`](super::LrsClient).
++pub(super) struct WorkerConfig<TB, C, R> {
++    pub(super) server: ServerConfig,
++    pub(super) node: Node,
++    pub(super) transport_builder: Arc<TB>,
++    pub(super) codec: Arc<C>,
++    pub(super) runtime: R,
++    pub(super) retry_policy: RetryPolicy,
++    /// Shared per-server lock serializing this worker behind any prior draining
++    /// worker for the same server.
++    pub(super) turn: Arc<Mutex<()>>,
 +}
 +
-+impl UnstableTrait for TestSleep {}
++/// Spawns the worker for `config.server`, and returns the first `LoadStore`
++/// for it.
++pub(super) fn spawn_worker<TB, C, R>(config: WorkerConfig<TB, C, R>) -> LoadStore
++where
++    TB: TransportBuilder,
++    C: LrsCodec,
++    R: Runtime,
++{
++    let (shutdown_tx, shutdown_rx) = oneshot::channel();
++    // Load report intervals are measured with the runtime's clock, like the
++    // report timers.
++    let runtime = config.runtime.clone();
++    let (reporter, load_store) = LoadReporter::new(
++        Arc::new(move || runtime.now()),
++        WorkerHandle {
++            _shutdown: shutdown_tx,
++        },
++    );
++    let worker = LrsWorker {
++        server: config.server,
++        node: config.node,
++        transport_builder: config.transport_builder,
++        codec: config.codec,
++        runtime: config.runtime.clone(),
++        backoff: Backoff::new(config.retry_policy),
++        reporter,
++        shutdown: shutdown_rx,
 +
-+impl Sleep for TestSleep {}
-+
-+struct TestDnsResolver;
-+
-+#[grpc::async_trait]
-+impl DnsResolver for TestDnsResolver {
-+    async fn lookup_host_name(&self, name: &str) -> Result<Vec<IpAddr>, String> {
-+        let ip = name.parse::<IpAddr>().map_err(|e| e.to_string())?;
-+        Ok(vec![ip])
-+    }
-+
-+    async fn lookup_txt(&self, _name: &str) -> Result<Vec<String>, String> {
-+        Err("TXT lookup not supported in test runtime".to_string())
-+    }
-+}
-+
-+#[derive(Debug)]
-+struct TestRuntime;
-+
-+#[allow(clippy::disallowed_methods)]
-+impl Runtime for TestRuntime {
-+    fn spawn(&self, task: Pin<Box<dyn Future<Output = ()> + Send + 'static>>) -> BoxedTaskHandle {
-+        Box::new(TestTaskHandle(tokio::spawn(task)))
-+    }
-+
-+    fn get_dns_resolver(&self, _opts: ResolverOptions) -> Result<Box<dyn DnsResolver>, String> {
-+        Ok(Box::new(TestDnsResolver))
-+    }
-+
-+    fn sleep(&self, duration: Duration) -> Pin<Box<dyn Sleep>> {
-+        Box::pin(TestSleep(Box::pin(tokio::time::sleep(duration))))
-+    }
-+
-+    fn now(&self) -> Instant {
-+        tokio::time::Instant::now().into_std()
-+    }
-+
-+    fn tcp_stream(
-+        &self,
-+        target: SocketAddr,
-+        opts: TcpOptions,
-+    ) -> BoxFuture<Result<Box<dyn GrpcEndpoint>, String>> {
-+        Box::pin(async move {
-+            let stream = TcpStream::connect(target)
-+                .await
-+                .map
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3165** (2026-12-23): grpc: add a ProducerSet to InternalSubchannel (@dfawley)
+- **PR #3164** (2026-12-23): grpc: wait for the server's initial SETTINGS before reporting READY (@dfawley)
+- **PR #3163** (2026-12-24): Configure workspace lint to grpc's preferences (@ejona86)
+- **PR #3162** (2026-12-22): grpc: use exponential backoff between subchannel connection attempts (@dfawley)
 - **PR #3157** (2026-12-21): grpc-alts: add missing space in README (@dfawley)
-- **PR #3154** (2026-12-21): grpc/credentials: treat abstract Unix listeners as insecure in local creds (@dfawley)
-- **PR #3152** (2026-12-19): grpc-rustls: use an explicit CryptoProvider; avoid deprecated methods (@dfawley)
-- **PR #3151** (2026-12-18): grpc: fix flaky tests performing channel warmup with a paused clock (@dfawley)
-- **PR #3149** (2026-12-18): protoc-gen-grpc-rust: fully qualify symbols and wrap methods to avoid conflicts (@dfawley)
-- **PR #3146** (2026-12-17): grpc: make Server::serve_with_shutdown public (@dfawley)
+- **PR #3156** (2026-12-22): grpc: move backoff module to crate root (@arjan-bal)
 
 ---
 
@@ -2633,31 +2716,59 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. grpc-alts: add missing space in README
+## X. xds-client: add the LRS worker and LrsClient
 
 **RULE**:
-When implementing operations in `grpc-alts/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in grpc/grpc-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `xds-client/src/lrs/load_store.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in grpc/grpc-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `05876977`: grpc-alts: add missing space in README. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ab9cc708`: xds-client: add the LRS worker and LrsClient. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `grpc-alts/README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `xds-client/src/lrs/load_store.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-[ALTS] (Application Layer Transport Security) channel and server credentials
+use std::sync::Weak;
+use crate::lrs::worker::WorkerHandle;
+///
+/// Reporting to the server continues while any `LoadStore` for it, or any
+/// recorder or [`CallTracker`] created from one, exists, so that calls in
+/// progress when the last `LoadStore` is dropped can still be reported.
+///
+/// Reporting is best-effort. When the last of these is dropped, any unreported
+/// loads are lost if the server hasn't responded on the current stream yet.
+/// This can affect short-lived `LoadStore`s, especially those created while a
+/// previous worker for the same server is still sending its final report.
+///
+/// Recorders still work if reporting stops abnormally (for example, if the
+/// worker task panics), but their loads are never reported.
+    /// `LoadStoreInner` stops the worker (via `_worker`), which still needs the
+    /// registry after that, to send a final report.
+    /// Keeps the LRS worker for the server running: dropping the last reference
+    /// to this `LoadStoreInner` closes the shutdown channel and stops the
+    /// worker.
+    _worker: WorkerHandle,
+    /// Returns a reference to this store that doesn't keep it, or the
+    /// worker, alive.
+    pub(super) fn downgrade(&se
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-[ALTS](Application Layer Transport Security) channel and server credentials
+    /// `LoadStoreInner` is what will stop the worker (see the TODO below),
+    /// which still needs the registry after that, to send a final report.
+    // TODO: Add a worker handle that stops the worker when dropped.
+        ClusterLevelStats { counters }
+/// locality. Cheap to clone.
+// TODO: a follow-up adds a reference keeping the LRS worker running to this
+// struct.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `05876977` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ab9cc708` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

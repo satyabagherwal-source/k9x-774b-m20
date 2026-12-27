@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-27T04:49:57.489Z",
+  "updated_at": "2026-12-27T05:21:07.508Z",
   "stats": {
-    "total_discovered": 23230,
-    "approved_pending_harvest": 22099,
+    "total_discovered": 23233,
+    "approved_pending_harvest": 22102,
     "harvested_count": 0,
     "rejected_count": 1131,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22051,
-      "OFFICIAL_DOCUMENTATION": 693,
+      "COMMUNITY_AND_EXPERT": 22053,
+      "OFFICIAL_DOCUMENTATION": 694,
       "STANDARDS_AND_SPECIFICATIONS": 264,
       "ENGINEERING_BLOGS": 16,
       "SECURITY_ADVISORIES": 182,
@@ -503175,6 +503175,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/czy0729-bangumi-learnings.md",
         "fileName": "czy0729-bangumi-learnings.md"
+      }
+    },
+    "SRC-6B14CC30B8DF": {
+      "id": "SRC-6B14CC30B8DF",
+      "url": "https://www.envoyproxy.io/docs/envoy/latest/api-v3/service/load_stats/v3/lrs.proto",
+      "title": "https://www.envoyproxy.io/docs/envoy/latest/api-v3/service/load_stats/v3/lrs.proto",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-27T05:21:03.485Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md",
+        "fileName": "grpc-grpc-rust-learnings.md"
+      }
+    },
+    "SRC-4B6EB8032CB5": {
+      "id": "SRC-4B6EB8032CB5",
+      "url": "https://docs.cloud.google.com/docs/authentication/api-keys",
+      "title": "https://docs.cloud.google.com/docs/authentication/api-keys",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-27T05:21:07.240Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bee-san-ciphey-learnings.md",
+        "fileName": "bee-san-ciphey-learnings.md"
+      }
+    },
+    "SRC-C241EF42C584": {
+      "id": "SRC-C241EF42C584",
+      "url": "https://skerritt.blog/",
+      "title": "https://skerritt.blog/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-27T05:21:07.508Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bee-san-ciphey-learnings.md",
+        "fileName": "bee-san-ciphey-learnings.md"
       }
     }
   }

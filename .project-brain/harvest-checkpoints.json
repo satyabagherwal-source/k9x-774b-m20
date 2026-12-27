@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-27T05:04:39.593Z",
+  "last_updated": "2026-12-27T05:20:57.497Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1250,14 +1250,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openai-gpt-oss-20b",
-      "content_hash": "978db61c08cab48a22cc05dcd246a225f616428ca1383f426c912f54d9e4d116",
-      "verified_at": "2026-12-24T09:09:35.490Z",
+      "content_hash": "41187f6ef09900fd7264a2cca12624bbc1cc4dc4080d4f565245023b698acce7",
+      "verified_at": "2026-12-27T05:20:39.238Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T09:09:35.490Z"
+      "last_updated": "2026-12-27T05:20:39.238Z"
     },
     "meta-llama/Llama-2-7b-chat-hf": {
       "repository": "meta-llama/Llama-2-7b-chat-hf",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "3a65d9e056d6a6770db61a9e4513d25303b257d5a330a886cea5c9ae29e0f0e1",
-      "verified_at": "2026-12-27T04:25:29.729Z",
+      "content_hash": "cba4e492704a9b7207da19b6a4c74e2ff330e9ac33cfa1fe796e8a46f04d3ebd",
+      "verified_at": "2026-12-27T05:20:57.496Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T04:25:29.729Z"
+      "last_updated": "2026-12-27T05:20:57.496Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -4086,14 +4086,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-bee-san-ciphey",
-      "content_hash": "d8268f241521153fe82c6232aa8a838ab26c0bae1f7ef8bae0a2bccb190fc1d6",
-      "verified_at": "2026-12-26T21:50:03.852Z",
+      "content_hash": "c5377f742f995f6892b4c722e6c61cd00e0fc640d9b0d08259ec74903b9aab3f",
+      "verified_at": "2026-12-27T05:20:51.594Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T21:50:03.853Z"
+      "last_updated": "2026-12-27T05:20:51.594Z"
     },
     "pingcap/autoflow": {
       "repository": "pingcap/autoflow",
@@ -6981,14 +6981,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-slatedb-slatedb",
-      "content_hash": "c985c6515cfce91a7f410f83a12e6edb739131fba57c6012457a939c01e7a760",
-      "verified_at": "2026-12-25T21:22:14.141Z",
+      "content_hash": "e825bcf8fbb54abc613ce6f1ee3b1a373c16fb41a84dea58a9f711c105d87e81",
+      "verified_at": "2026-12-27T05:20:53.804Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T21:22:14.141Z"
+      "last_updated": "2026-12-27T05:20:53.804Z"
     },
     "react-component/slider": {
       "repository": "react-component/slider",
@@ -8211,14 +8211,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-grpc-grpc-rust",
-      "content_hash": "21a5c114bb325cd6252baae1f33ca9a66fc2f2f17aa54f31d9822c7247791890",
-      "verified_at": "2026-12-24T09:36:36.154Z",
+      "content_hash": "8909d7bb12d19b686a5845f628db352d641ea4b5d6d12780280b16ce5d4f6bc9",
+      "verified_at": "2026-12-27T05:20:42.585Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T09:36:36.154Z"
+      "last_updated": "2026-12-27T05:20:42.585Z"
     },
     "crazycodeboy/react-native-splash-screen": {
       "repository": "crazycodeboy/react-native-splash-screen",

@@ -955,8 +955,8 @@
     "sourceUrl": "https://huggingface.co/openai/gpt-oss-20b",
     "sourceVersion": "hf-openai-gpt-oss-20b",
     "license": "Open-Source",
-    "contentHash": "978db61c08cab48a22cc05dcd246a225f616428ca1383f426c912f54d9e4d116",
-    "lastHarvestedAt": "2026-12-24T09:09:35.482Z",
+    "contentHash": "41187f6ef09900fd7264a2cca12624bbc1cc4dc4080d4f565245023b698acce7",
+    "lastHarvestedAt": "2026-12-27T05:20:39.225Z",
     "learningId": "learn-huggingface-openai-gpt-oss-20b"
   },
   "hf-meta-llama-llama-2-7b-chat-hf": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "768b477a",
+    "sourceVersion": "c426e451",
     "license": "Apache-2.0",
-    "contentHash": "3a65d9e056d6a6770db61a9e4513d25303b257d5a330a886cea5c9ae29e0f0e1",
-    "lastHarvestedAt": "2026-12-27T04:25:29.719Z",
+    "contentHash": "cba4e492704a9b7207da19b6a4c74e2ff330e9ac33cfa1fe796e8a46f04d3ebd",
+    "lastHarvestedAt": "2026-12-27T05:20:57.484Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -2633,10 +2633,10 @@
     "repository": "bee-san/Ciphey",
     "platform": "github",
     "sourceUrl": "https://github.com/bee-san/Ciphey",
-    "sourceVersion": "63cc5e33",
+    "sourceVersion": "257d4c7a",
     "license": "MIT",
-    "contentHash": "d8268f241521153fe82c6232aa8a838ab26c0bae1f7ef8bae0a2bccb190fc1d6",
-    "lastHarvestedAt": "2026-12-26T21:50:03.843Z",
+    "contentHash": "c5377f742f995f6892b4c722e6c61cd00e0fc640d9b0d08259ec74903b9aab3f",
+    "lastHarvestedAt": "2026-12-27T05:20:51.582Z",
     "learningId": "learn-github-bee-san-ciphey"
   },
   "pingcap-autoflow": {
@@ -4573,10 +4573,10 @@
     "repository": "slatedb/slatedb",
     "platform": "github",
     "sourceUrl": "https://github.com/slatedb/slatedb",
-    "sourceVersion": "cb2aff10",
+    "sourceVersion": "be746d75",
     "license": "Apache-2.0",
-    "contentHash": "c985c6515cfce91a7f410f83a12e6edb739131fba57c6012457a939c01e7a760",
-    "lastHarvestedAt": "2026-12-25T21:22:14.132Z",
+    "contentHash": "e825bcf8fbb54abc613ce6f1ee3b1a373c16fb41a84dea58a9f711c105d87e81",
+    "lastHarvestedAt": "2026-12-27T05:20:53.791Z",
     "learningId": "learn-github-slatedb-slatedb"
   },
   "react-component-slider": {
@@ -5393,10 +5393,10 @@
     "repository": "grpc/grpc-rust",
     "platform": "github",
     "sourceUrl": "https://github.com/grpc/grpc-rust",
-    "sourceVersion": "40a3ac98",
+    "sourceVersion": "ab9cc708",
     "license": "MIT",
-    "contentHash": "21a5c114bb325cd6252baae1f33ca9a66fc2f2f17aa54f31d9822c7247791890",
-    "lastHarvestedAt": "2026-12-24T09:36:36.143Z",
+    "contentHash": "8909d7bb12d19b686a5845f628db352d641ea4b5d6d12780280b16ce5d4f6bc9",
+    "lastHarvestedAt": "2026-12-27T05:20:42.572Z",
     "learningId": "learn-github-grpc-grpc-rust"
   },
   "crazycodeboy-react-native-splash-screen": {

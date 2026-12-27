@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261224-PWLO",
-    "timestamp": "2026-12-24T14:28:35.532Z",
-    "repository": "trufflesecurity/trufflehog",
-    "learningId": "learn-github-trufflesecurity-trufflehog",
-    "contentHash": "7ff20afd60358983e10dd5f8b02c780464cca6b247aeee8e704bd74638403e35",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-PZBP",
-    "timestamp": "2026-12-24T14:28:39.061Z",
-    "repository": "trinodb/trino",
-    "learningId": "learn-github-trinodb-trino",
-    "contentHash": "c2e36be73bb654e22ef9c0b7876ac4f97f58b8e062b2927d93b3929c9d795cef",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-7ATB",
-    "timestamp": "2026-12-24T14:42:07.103Z",
-    "repository": "openai/clip-vit-base-patch32",
-    "learningId": "learn-huggingface-openai-clip-vit-base-patch32",
-    "contentHash": "4a1f74be8fa520ee7ed937017e73cb9b887ba94cf9960b8993e513f7108fe69c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-7GZS",
-    "timestamp": "2026-12-24T14:42:15.112Z",
-    "repository": "shoutem/ui",
-    "learningId": "learn-github-shoutem-ui",
-    "contentHash": "c86fdf03ee94aba9dc125e9f1291738451a93ac2105885022c4eef2058750dc1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-UDID",
-    "timestamp": "2026-12-24T15:00:03.685Z",
-    "repository": "sentence-transformers/all-mpnet-base-v2",
-    "learningId": "learn-huggingface-sentence-transformers-all-mpnet-base-v2",
-    "contentHash": "d6e7d93e649521833b7887aee30a30da2dd75ca2d1497dce41f42f2824b6eb3f",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261224-UKFO",
     "timestamp": "2026-12-24T15:00:12.660Z",
     "repository": "callstack/agent-device",
@@ -7492,6 +7417,81 @@
     "contentHash": "51fc97c91885d94f61a85d05c4a76b046bc34b5bfba64ffdb0207d838063fc67",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-GT2R",
+    "timestamp": "2026-12-27T05:20:39.219Z",
+    "repository": "openai/gpt-oss-20b",
+    "learningId": "learn-huggingface-openai-gpt-oss-20b",
+    "contentHash": "41187f6ef09900fd7264a2cca12624bbc1cc4dc4080d4f565245023b698acce7",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-GVNQ",
+    "timestamp": "2026-12-27T05:20:42.566Z",
+    "repository": "grpc/grpc-rust",
+    "learningId": "learn-github-grpc-grpc-rust",
+    "contentHash": "8909d7bb12d19b686a5845f628db352d641ea4b5d6d12780280b16ce5d4f6bc9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-H2M0",
+    "timestamp": "2026-12-27T05:20:51.576Z",
+    "repository": "bee-san/Ciphey",
+    "learningId": "learn-github-bee-san-ciphey",
+    "contentHash": "c5377f742f995f6892b4c722e6c61cd00e0fc640d9b0d08259ec74903b9aab3f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-H4BC",
+    "timestamp": "2026-12-27T05:20:53.784Z",
+    "repository": "slatedb/slatedb",
+    "learningId": "learn-github-slatedb-slatedb",
+    "contentHash": "e825bcf8fbb54abc613ce6f1ee3b1a373c16fb41a84dea58a9f711c105d87e81",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-H75Y",
+    "timestamp": "2026-12-27T05:20:57.478Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "cba4e492704a9b7207da19b6a4c74e2ff330e9ac33cfa1fe796e8a46f04d3ebd",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

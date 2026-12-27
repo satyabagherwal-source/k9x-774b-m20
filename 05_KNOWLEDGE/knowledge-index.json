@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-27T05:04:56.616Z",
+  "last_updated": "2026-12-27T05:21:09.097Z",
   "total_verified_learnings": 9427,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41497,
+  "total_items": 41505,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -212720,8 +212720,8 @@
       "slug": "grpc-grpc-rust",
       "platform": "github",
       "source_url": "https://github.com/grpc/grpc-rust",
-      "source_version": "40a3ac98",
-      "content_hash": "21a5c114bb325cd6252baae1f33ca9a66fc2f2f17aa54f31d9822c7247791890",
+      "source_version": "ab9cc708",
+      "content_hash": "8909d7bb12d19b686a5845f628db352d641ea4b5d6d12780280b16ce5d4f6bc9",
       "dossier_path": "07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md",
       "promoted_rules": [
@@ -212824,6 +212824,11 @@
           "number": 15736,
           "title": "Configure workspace lint to grpc's preferences",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16118,
+          "title": "add the LRS worker and LrsClient",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -212831,7 +212836,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T09:36:35.530Z",
+      "verified_at": "2026-12-27T05:20:41.987Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -212873,10 +212878,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-grpc-grpc-rust-architecture-intelligence-grpc-grpc-rust-core-invariants.md",
       "title": "Architecture Intelligence: grpc/grpc-rust Core Invariants",
       "repository": "grpc/grpc-rust",
-      "source_version": "05876977",
-      "content_hash": "0f33c1ae3dd4d50dff4e43b0d3c0ab48d300665f0ea6bf22c76ce9d94e3e7615",
+      "source_version": "ab9cc708",
+      "content_hash": "cdac83e93a692d497bccb9c91aba25388609c95dd9889b2591b893b00ecb55b9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T23:57:58.418Z"
+      "persisted_at": "2026-12-27T05:20:43.671Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-grpc-grpc-rust": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-grpc-grpc-rust",
@@ -212885,10 +212890,10 @@
       "relative_path": "08_VERIFICATION/grpc-grpc-rust-verification-protocol-empirical-defect-shield-for-grpc-grpc-rust.md",
       "title": "Verification Protocol: Empirical Defect Shield for grpc/grpc-rust",
       "repository": "grpc/grpc-rust",
-      "source_version": "40a3ac98",
-      "content_hash": "027ad8c0e95e2a32502034528ab6b86f4044b9200e05cd286da0ab5a8dd7b925",
+      "source_version": "ab9cc708",
+      "content_hash": "d5369f8de392803731f003c408098e8719101a1d11dc6739f72bc32d7a5ddc7a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T09:36:37.551Z"
+      "persisted_at": "2026-12-27T05:20:44.084Z"
     },
     "learn-github-mattermost-mattermost": {
       "learning_id": "learn-github-mattermost-mattermost",
@@ -213529,9 +213534,9 @@
       "title": "Architecture Intelligence: grpc-grpc-rust-learnings Core Invariants",
       "repository": "grpc-grpc-rust-learnings",
       "source_version": "HEAD",
-      "content_hash": "e0a6cb5564bbd61a84f39ce4dcd6be0512b03145be1ac2a3ecbfc74862747c1a",
+      "content_hash": "2b95527374c1b9d47ea01b25b96d90db0fd6b99b369abaa4c67578e881af9ef2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T23:58:15.113Z"
+      "persisted_at": "2026-12-27T05:21:04.681Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-grpc-grpc-rust-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-grpc-grpc-rust-learnings",
@@ -213541,9 +213546,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for grpc-grpc-rust-learnings",
       "repository": "grpc-grpc-rust-learnings",
       "source_version": "HEAD",
-      "content_hash": "42a6cae107c55370032ccb53e74f920ac8d78f7f8c9a29b0750626c9fbaf9b15",
+      "content_hash": "bff18fb3f6681bf2752092643305b547301aba34e59195b133add422843c0dbd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T09:39:44.430Z"
+      "persisted_at": "2026-12-27T05:21:05.099Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-",
@@ -230224,7 +230229,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/openai/gpt-oss-20b",
       "source_version": "hf-openai-gpt-oss-20b",
-      "content_hash": "978db61c08cab48a22cc05dcd246a225f616428ca1383f426c912f54d9e4d116",
+      "content_hash": "41187f6ef09900fd7264a2cca12624bbc1cc4dc4080d4f565245023b698acce7",
       "dossier_path": "07_PROJECT_LEARNING/hf-openai-gpt-oss-20b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-openai-gpt-oss-20b-learnings.md",
       "promoted_rules": [
@@ -230249,7 +230254,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T09:09:35.037Z",
+      "verified_at": "2026-12-27T05:20:38.704Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239479,8 +239484,8 @@
       "slug": "slatedb-slatedb",
       "platform": "github",
       "source_url": "https://github.com/slatedb/slatedb",
-      "source_version": "cb2aff10",
-      "content_hash": "c985c6515cfce91a7f410f83a12e6edb739131fba57c6012457a939c01e7a760",
+      "source_version": "be746d75",
+      "content_hash": "e825bcf8fbb54abc613ce6f1ee3b1a373c16fb41a84dea58a9f711c105d87e81",
       "dossier_path": "07_PROJECT_LEARNING/slatedb-slatedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/slatedb-slatedb-learnings.md",
       "promoted_rules": [
@@ -239600,7 +239605,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T21:22:13.707Z",
+      "verified_at": "2026-12-27T05:20:53.241Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239642,10 +239647,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-slatedb-slatedb-architecture-intelligence-slatedb-slatedb-core-invariants.md",
       "title": "Architecture Intelligence: slatedb/slatedb Core Invariants",
       "repository": "slatedb/slatedb",
-      "source_version": "cb2aff10",
-      "content_hash": "e20b979709289aa32e9f9173dc0d98c2b0f10c9b34a9b8190ba966df5696fca8",
+      "source_version": "be746d75",
+      "content_hash": "306be7d6cb9ee1d691bc408bb6900491a54f30d8527d0de8d3f77b7a4e8d94d7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T21:22:14.920Z"
+      "persisted_at": "2026-12-27T05:20:54.887Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-slatedb-slatedb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-slatedb-slatedb",
@@ -239654,10 +239659,10 @@
       "relative_path": "08_VERIFICATION/slatedb-slatedb-verification-protocol-empirical-defect-shield-for-slatedb-slated.md",
       "title": "Verification Protocol: Empirical Defect Shield for slatedb/slatedb",
       "repository": "slatedb/slatedb",
-      "source_version": "cb2aff10",
-      "content_hash": "2e1b5ca3f6937e1a491b51cf3856c982681124a2a885c4b42eccd1b1159ec434",
+      "source_version": "be746d75",
+      "content_hash": "789ab48a3c91db831d6ae2a32d4bb3605a3c8b54fa7170c88ddb56163fb6bfe7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T21:22:15.251Z"
+      "persisted_at": "2026-12-27T05:20:55.368Z"
     },
     "learn-github-nucleoidai-nucleoid": {
       "learning_id": "learn-github-nucleoidai-nucleoid",
@@ -239667,8 +239672,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "768b477a",
-      "content_hash": "3a65d9e056d6a6770db61a9e4513d25303b257d5a330a886cea5c9ae29e0f0e1",
+      "source_version": "c426e451",
+      "content_hash": "cba4e492704a9b7207da19b6a4c74e2ff330e9ac33cfa1fe796e8a46f04d3ebd",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -240706,6 +240711,11 @@
           "number": 16114,
           "title": "Add ARC dataset for puzzle 49d1d64f",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16120,
+          "title": "Add ARC dataset for puzzle d511f180",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -240713,7 +240723,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T04:25:29.089Z",
+      "verified_at": "2026-12-27T05:20:56.947Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240767,10 +240777,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "768b477a",
-      "content_hash": "0ecdb7307ec42f4860a18fb6f8b39315dc58a44c001878b43b30bb21339e24cd",
+      "source_version": "c426e451",
+      "content_hash": "c9f38a86346072dc46e8043b5ba384e92153939671603f54f8ac5e7baaa55dac",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T04:25:31.501Z"
+      "persisted_at": "2026-12-27T05:20:59.408Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -319317,9 +319327,9 @@
       "title": "Research & Knowledge Intelligence: openai/gpt-oss-20b Core Invariants",
       "repository": "openai/gpt-oss-20b",
       "source_version": "hf-openai-gpt-oss-20b",
-      "content_hash": "722102095a743a32892b559e19cfcdb080550244eb67e7448ae614da9ce76913",
+      "content_hash": "352643666e35f9a70dac001007e7101df0ea497399719b8e160e3579f16f9dc3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T09:09:35.846Z"
+      "persisted_at": "2026-12-27T05:20:39.809Z"
     },
     "rule-9283": {
       "learning_id": "rule-9283",
@@ -319355,9 +319365,9 @@
       "title": "Research & Knowledge Intelligence: hf-openai-gpt-oss-20b-learnings Core Invariants",
       "repository": "hf-openai-gpt-oss-20b-learnings",
       "source_version": "HEAD",
-      "content_hash": "18ca364b3bf6417cc710a0f96d56da2b8242a3fe4be5f86b4fc9a1f9fb7a56c4",
+      "content_hash": "8549481e51353e5b4753eb828188079980257e0bb7f9ad8736eefdb34504d272",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T09:09:39.337Z"
+      "persisted_at": "2026-12-27T05:21:06.157Z"
     },
     "rule-9284": {
       "learning_id": "rule-9284",
@@ -363260,10 +363270,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-nucleoidai-nucleoid-design-intelligence-nucleoidai-nucleoid-core-invariants.md",
       "title": "Design Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "862e82f7",
-      "content_hash": "7495f70333c47e629cae75d5e1821cda253e764bed3c237d54dbaca70d35d9be",
+      "source_version": "c426e451",
+      "content_hash": "b0329952075a34d29213347e7ec8ef5d9f6e0fb03033afc490628ee698b66e57",
       "domain_letter": "F",
-      "persisted_at": "2026-12-24T09:09:16.258Z"
+      "persisted_at": "2026-12-27T05:20:58.520Z"
     },
     "domain_intelligence-design-intelligence-nucleoidai-nucleoid-learnings-core-invariants": {
       "item_id": "domain_intelligence-design-intelligence-nucleoidai-nucleoid-learnings-core-invariants",
@@ -376308,10 +376318,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "768b477a",
-      "content_hash": "5bc46221f565d5507afcf362128c45db3068e2093a6967b9740deee6ae313f29",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-27T04:25:31.096Z"
+      "source_version": "c426e451",
+      "content_hash": "c32e249f8f89e12b92af6489b7ca7243f7e65b9add47f52e9973623b2583dbd1",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-27T05:20:59.036Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -397831,25 +397841,25 @@
       "rule_number": 11145,
       "title": "Update VOUCHED list",
       "source_url": "https://github.com/slatedb/slatedb",
-      "source_version": "cb2aff10",
+      "source_version": "be746d75",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-25T21:22:13.707Z"
+      "verified_at": "2026-12-27T05:20:53.241Z"
     },
     "candidate_directive-update-vouched-list": {
       "item_id": "candidate_directive-update-vouched-list",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-XYZ0-update-vouched-list.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-H4S2-update-vouched-list.md",
       "title": "Update VOUCHED list",
-      "repository": "slatedb-slatedb-learnings",
-      "source_version": "HEAD",
-      "content_hash": "269fe5ea3e9c9d97d40594ee8a19755c10de63b272ef63de9e8a17674ded38ba",
+      "repository": "slatedb/slatedb",
+      "source_version": "be746d75",
+      "content_hash": "473d623dc1b1bf6aad7bbd982d983487dd561d2ec7425991a5545c7a7ede8ac0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T21:22:26.509Z"
+      "persisted_at": "2026-12-27T05:20:54.388Z"
     },
     "candidate_directive-activate-add-print-hook-subcommand": {
       "item_id": "candidate_directive-activate-add-print-hook-subcommand",
@@ -555523,8 +555533,8 @@
       "slug": "bee-san-ciphey",
       "platform": "github",
       "source_url": "https://github.com/bee-san/Ciphey",
-      "source_version": "63cc5e33",
-      "content_hash": "d8268f241521153fe82c6232aa8a838ab26c0bae1f7ef8bae0a2bccb190fc1d6",
+      "source_version": "257d4c7a",
+      "content_hash": "c5377f742f995f6892b4c722e6c61cd00e0fc640d9b0d08259ec74903b9aab3f",
       "dossier_path": "07_PROJECT_LEARNING/bee-san-ciphey-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/bee-san-ciphey-learnings.md",
       "promoted_rules": [
@@ -555592,6 +555602,11 @@
           "number": 16085,
           "title": "Release 0.15.0",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16119,
+          "title": "build the made-up API keys from two parts",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -555599,7 +555614,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-26T21:50:03.423Z",
+      "verified_at": "2026-12-27T05:20:50.989Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -555641,10 +555656,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bee-san-ciphey-architecture-intelligence-bee-san-ciphey-core-invariants.md",
       "title": "Architecture Intelligence: bee-san/Ciphey Core Invariants",
       "repository": "bee-san/Ciphey",
-      "source_version": "63cc5e33",
-      "content_hash": "3f7ede78ec445e4eb841735bd03845b016b363612dc691507bdeccc0449057fc",
+      "source_version": "257d4c7a",
+      "content_hash": "d2bdcd390c9b30ccb14cab3b71640a9da9c781e657e538c05b611103592b16b0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-26T21:50:04.605Z"
+      "persisted_at": "2026-12-27T05:20:52.678Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-bee-san-ciphey": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-bee-san-ciphey",
@@ -555704,9 +555719,9 @@
       "title": "Architecture Intelligence: bee-san-ciphey-learnings Core Invariants",
       "repository": "bee-san-ciphey-learnings",
       "source_version": "HEAD",
-      "content_hash": "fc0bf97298cd038a68f4dfc8e4bca5715bdef05564af85d68d016d639529b5d4",
+      "content_hash": "14fe4e7d24ea0aaf63cf0f62d939e44108e818d4ba70ed0fa1128594cb10c8c6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-26T21:50:11.577Z"
+      "persisted_at": "2026-12-27T05:21:08.681Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-bee-san-ciphey-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-bee-san-ciphey-learnings",
@@ -555716,9 +555731,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for bee-san-ciphey-learnings",
       "repository": "bee-san-ciphey-learnings",
       "source_version": "HEAD",
-      "content_hash": "e2f33f5172d919244c04d1e4527351ab516c7a9fa949843ed007843b58d47f14",
+      "content_hash": "a347fa50e50602571ead86a6e29178a47b5d5a2cd3a059c482f0e89604e77d8e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T21:50:11.897Z"
+      "persisted_at": "2026-12-27T05:21:09.097Z"
     },
     "rule-15319": {
       "learning_id": "rule-15319",
@@ -584766,6 +584781,108 @@
       "verified": true,
       "brain_readback": true,
       "verified_at": "2026-12-27T04:49:50.942Z"
+    },
+    "rule-16118": {
+      "learning_id": "rule-16118",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16118,
+      "title": "add the LRS worker and LrsClient",
+      "source_url": "https://github.com/grpc/grpc-rust",
+      "source_version": "ab9cc708",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-27T05:20:41.987Z"
+    },
+    "candidate_directive-add-the-lrs-worker-and-lrsclient": {
+      "item_id": "candidate_directive-add-the-lrs-worker-and-lrsclient",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GW54-add-the-lrs-worker-and-lrsclient.md",
+      "title": "add the LRS worker and LrsClient",
+      "repository": "grpc/grpc-rust",
+      "source_version": "ab9cc708",
+      "content_hash": "a0001acde08fa92c78a2a10cea5fb421ff6a7dfd161816acae93edc63ba39095",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-27T05:20:43.194Z"
+    },
+    "rule-16119": {
+      "learning_id": "rule-16119",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16119,
+      "title": "build the made-up API keys from two parts",
+      "source_url": "https://github.com/bee-san/Ciphey",
+      "source_version": "257d4c7a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-27T05:20:50.989Z"
+    },
+    "candidate_directive-build-the-made-up-api-keys-from-two-parts": {
+      "item_id": "candidate_directive-build-the-made-up-api-keys-from-two-parts",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-H323-build-the-made-up-api-keys-from-two-parts.md",
+      "title": "build the made-up API keys from two parts",
+      "repository": "bee-san/Ciphey",
+      "source_version": "257d4c7a",
+      "content_hash": "1eb6018b1fd600a5a2cbd958306b243b5c41b89879e664f64ad20e8d314fc408",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-27T05:20:52.156Z"
+    },
+    "rule-16120": {
+      "learning_id": "rule-16120",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16120,
+      "title": "Add ARC dataset for puzzle d511f180",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "c426e451",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-27T05:20:56.947Z"
+    },
+    "candidate_directive-add-arc-dataset-for-puzzle-d511f180": {
+      "item_id": "candidate_directive-add-arc-dataset-for-puzzle-d511f180",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-H7LG-add-arc-dataset-for-puzzle-d511f180.md",
+      "title": "Add ARC dataset for puzzle d511f180",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "c426e451",
+      "content_hash": "082859f5e7454607b5ec4a89649fa438bcfc354a915202fb68a8cf06e88ee10e",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-27T05:20:58.038Z"
+    },
+    "candidate_directive-xds-client-add-the-lrs-worker-and-lrsclient": {
+      "item_id": "candidate_directive-xds-client-add-the-lrs-worker-and-lrsclient",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HCCJ-xds-client-add-the-lrs-worker-and-lrsclient.md",
+      "title": "xds-client: add the LRS worker and LrsClient",
+      "repository": "grpc-grpc-rust-learnings",
+      "source_version": "HEAD",
+      "content_hash": "05c23eecfd5235962c315ba7e498a307eeebc201613aa214a39a4b0126ad3c87",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-27T05:21:04.199Z"
+    },
+    "candidate_directive-web-build-the-made-up-api-keys-from-two-parts": {
+      "item_id": "candidate_directive-web-build-the-made-up-api-keys-from-two-parts",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HFFY-web-build-the-made-up-api-keys-from-two-parts.md",
+      "title": "web: build the made-up API keys from two parts",
+      "repository": "bee-san-ciphey-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6dd1623027e6c8a233e24c9e63e3e0c3d4fb7d6ebe8f6c99d5f6ce8aea2804e4",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-27T05:21:08.206Z"
     }
   },
   "ai-builder-brain": {
