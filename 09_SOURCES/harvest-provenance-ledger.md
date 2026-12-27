@@ -22228,3 +22228,5 @@ Every entry in this ledger must capture:
 | `learn-github-authelia-authelia` | `https://github.com/authelia/authelia` | `f55c051f` | Multi-dimensional audit evidence | 2026-12-27T12:41:14.203Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `6cb57bba` | Multi-dimensional audit evidence | 2026-12-27T12:41:16.945Z |
 | `learn-github-ydb-platform-ydb` | `https://github.com/ydb-platform/ydb` | `047aae2c` | Multi-dimensional audit evidence | 2026-12-27T12:41:17.132Z |
+| `learn-huggingface-nomic-ai-nomic-embed-text-v1-5` | `https://huggingface.co/nomic-ai/nomic-embed-text-v1.5` | `hf-nomic-a` | Multi-dimensional audit evidence | 2026-12-27T12:58:43.152Z |
+| `learn-dom-f-6297908e` | `project://hf-nomic-ai-nomic-embed-text-v1.5` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-nomic-ai-nomic-embed-text-v1.5-learnings.md` | 2026-12-27T12:59:18.801Z |

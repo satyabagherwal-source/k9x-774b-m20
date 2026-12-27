@@ -1165,8 +1165,8 @@
     "sourceUrl": "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5",
     "sourceVersion": "hf-nomic-ai-nomic-embed-text-v1.5",
     "license": "Open-Source",
-    "contentHash": "97dff0d6ab72156dc49e4c49f9e5fbe81c0227a355fe6b584222ccb9d30301a3",
-    "lastHarvestedAt": "2026-12-24T16:40:47.992Z",
+    "contentHash": "38588bbc8fe5173c0ebffd3b54da7709c05704d3630c6612d0e42bc8077e7499",
+    "lastHarvestedAt": "2026-12-27T12:58:43.152Z",
     "learningId": "learn-huggingface-nomic-ai-nomic-embed-text-v1-5"
   },
   "hf-conwayresearch-underdog-saluki-27b-1.0": {

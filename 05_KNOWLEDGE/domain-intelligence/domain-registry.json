@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-27T12:41:30.927Z",
-  "total_records": 4893,
+  "last_updated": "2026-12-27T12:59:26.859Z",
+  "total_records": 4896,
   "domains": {
     "A": {
       "total": 62,
@@ -1733,7 +1733,7 @@
       ]
     },
     "F": {
-      "total": 242,
+      "total": 245,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1976,7 +1976,10 @@
         "DOM-F-1DE03D6C",
         "domain_intelligence-design-intelligence-openai-clip-vit-base-patch32-core-invariants",
         "domain_intelligence-design-intelligence-facebookai-xlm-roberta-base-core-invariants",
-        "domain_intelligence-design-intelligence-hf-facebookai-xlm-roberta-base-learnings-core-invariants"
+        "domain_intelligence-design-intelligence-hf-facebookai-xlm-roberta-base-learnings-core-invariants",
+        "domain_intelligence-design-intelligence-nomic-ai-nomic-embed-text-v1-5-core-invariants",
+        "DOM-F-6297908E",
+        "domain_intelligence-design-intelligence-hf-nomic-ai-nomic-embed-text-v1-5-learnings-core-invariants"
       ]
     },
     "G": {
@@ -26064,8 +26067,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "ab0ab58f25d10b08078b95e78931b6c03a6c6cc30e1d9658a2f97a4c058bb8c0",
-      "created_at": "2026-12-27T06:37:51.267Z"
+      "content_hash": "2960724505e1e44433f779d371fe82108a9e24d22e8b1b1470e57bd46bcb2368",
+      "created_at": "2026-12-27T12:59:24.069Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -81300,8 +81303,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "95d5bb1815b777e6689138dc48e9054e9f9e4241bc998f82eff121a1afcf1ef6",
-      "created_at": "2026-12-27T05:49:30.274Z"
+      "content_hash": "b9eb31654cad1f263913a47500ab31ec9ac8abf8ee6c591419688558ff01927b",
+      "created_at": "2026-12-27T12:59:26.859Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",
@@ -89048,6 +89051,58 @@
       "repository": "authelia-authelia-learnings",
       "content_hash": "73e9a96902c069853832234e69dc7f266b8136fc0679354ff9c1ff365f78b723",
       "created_at": "2026-12-27T12:41:28.929Z"
+    },
+    "domain_intelligence-design-intelligence-nomic-ai-nomic-embed-text-v1-5-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-nomic-ai-nomic-embed-text-v1-5-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: nomic-ai/nomic-embed-text-v1.5 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-hf-nomic-ai-nomic-embed-text-v1-5-design-intelligence-nomic-ai-nomic-embed-text-.md",
+      "repository": "nomic-ai/nomic-embed-text-v1.5",
+      "content_hash": "31da367686a1dbfd4a0b7b1d488471d12907c64718fcad09ec351256d16dda9a",
+      "created_at": "2026-12-27T12:58:43.840Z"
+    },
+    "DOM-F-6297908E": {
+      "record_id": "DOM-F-6297908E",
+      "domain_letter": "F",
+      "domain_id": "design",
+      "domain_name": "Design Intelligence",
+      "secondary_domains": [],
+      "title": "Prefix Mask Inconsistency in Task-Specific Bi-Encoder Inference (BUG-NOMIC-01)",
+      "content": "Bi-encoders trained with task-specific pre-pended tokens MUST enforce prefix application at the API boundary, rejecting raw strings lacking valid prefix keys.",
+      "content_hash": "c45e2795fde1c02cdc84091556a3968f31847e7e2ddc8f258492a9f9ba47bdf5",
+      "summary": "The underlying bidirectional encoder does not utilize causal masking. The positional representations of tokens shift depending on prefix pre -> Bi-encoders trained with task-specific pre-pended tokens MUST enforce prefix application at the API boundary, rejecting raw strings lacking ",
+      "provenance": {
+        "source_uri": "project://hf-nomic-ai-nomic-embed-text-v1.5/hf-nomic-ai-nomic-embed-text-v1.5-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-27T12:58:47.550Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-nomic-ai-nomic-embed-text-v1.5)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`README.md` benchmark disclosures; configuration `model_type: \"nomic_bert\"`; architecture designed for downstream MTEB retrieval where queries and documents are mapped into distinct asymmetric regions of the shared latent space."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-27T12:59:18.730Z"
+    },
+    "domain_intelligence-design-intelligence-hf-nomic-ai-nomic-embed-text-v1-5-learnings-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-hf-nomic-ai-nomic-embed-text-v1-5-learnings-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: hf-nomic-ai-nomic-embed-text-v1.5-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-hf-nomic-ai-nomic-embed-text-v1-5-learnings-design-intelligence-hf-nomic-ai-nomi.md",
+      "repository": "hf-nomic-ai-nomic-embed-text-v1.5-learnings",
+      "content_hash": "ee73cedd8f7f44fca53a13f5c5f2a5b3c0a08811752334d09cb4db6acfe6756c",
+      "created_at": "2026-12-27T12:59:20.312Z"
     }
   }
 }

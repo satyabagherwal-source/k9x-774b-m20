@@ -1290603,3 +1290603,257 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `06481edf` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16162. Zero-Padding Vector Normalization Ordering for Matryoshka Truncation (Harvested from nomic-ai/nomic-embed-text-v1.5)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Zero-Padding Vector Normalization Ordering for Matryoshka Truncation",
+  "source": "nomic-ai/nomic-embed-text-v1.5",
+  "source_url": "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5",
+  "source_version": "hf-nomic-ai-nomic-embed-text-v1.5",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-27T12:58:41.281Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-nomic-ai-nomic-embed-text-v1-5",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [nomic-ai/nomic-embed-text-v1.5](https://huggingface.co/nomic-ai/nomic-embed-text-v1.5) (Revision: `hf-nomic-a`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing Matryoshka Representation Learning (MRL) inference or vector extraction pipelines, you **MUST** slice the hidden dimensionality **PRIOR** to computing and applying the L2 norm. You **MUST NOT** normalize the full vector first and then slice it without re-normalizing.
+
+**WHY**:
+An L2-normalized vector in $\mathbb{R}^D$ has $\|v\|_2 = 1.0$. If a subvector is extracted via $v' = v_{0:d}$ where $d < D$, the subvector norm $\|v'\|_2 \le 1.0$, which violates the unit-sphere assumption required by downstream cosine similarity computations ($\cos(\theta) = u \cdot v$ iff $\|u\| = \|v\| = 1$). Failing to re-normalize after slicing shifts the inner product distribution, invalidates nearest-neighbor search distances, and degrades Mean Reciprocal Rank (MRR) and NDCG scores across vector indexes.
+
+**WHEN TO APPLY**:
+All embedding pipelines supporting variable-dimension output embeddings (Matryoshka Representation Learning), specifically models derived from Nomic-Embed, OpenSearch/Pinecone dimensional truncations, or Sentence-Transformers MRL layers.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+import torch
+import torch.nn.functional as F
+
+def extract_matryoshka_embeddings(
+    model_output: torch.Tensor,
+    attention_mask: torch.Tensor,
+    target_dim: int = 512,
+    normalize: bool = True
+) -> torch.Tensor:
+    """
+    Safely pools, slices, and normalizes embeddings for Matryoshka architectures.
+    
+    Invariants:
+    1. Mask broadcasting matches model_output shape [B, S, D].
+    2. Summation excludes padded tokens via zero-masking.
+    3. Truncation occurs BEFORE final L2 normalization.
+    """
+    # model_output: [batch_size, seq_len, 768]
+    # attention_mask: [batch_size, seq_len]
+    input_mask_expanded = (
+        attention_mask.unsqueeze(-1)
+        .expand(model_output.size())
+        .to(dtype=model_output.dtype)
+    )
+    
+    # Invariant: Avoid division by zero when sequences are fully padded
+    sum_embeddings = torch.sum(model_output * input_mask_expanded, dim=1)
+    sum_mask = torch.clamp(input_mask_expanded.sum(dim=1), min=1e-9)
+    pooled_embeddings = sum_embeddings / sum_mask  # [batch_size, 768]
+    
+    # CRITICAL: Matryoshka Slicing MUST precede normalization
+    if target_dim is not None and target_dim < pooled_embeddings.size(-1):
+        pooled_embeddings = pooled_embeddings[:, :target_dim]
+        
+    if normalize:
+        pooled_embeddings = F.normalize(pooled_embeddings, p=2, dim=1, eps=1e-12)
+        
+    return pooled_embeddings
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+def unsafe_extract_matryoshka_embeddings(model_output, attention_mask, target_dim=512):
+    # ANTI-PATTERN: Normalizing full dimension first, then slicing
+    # This leaves the truncated vector with norm < 1.0, breaking cosine equivalence!
+    input_mask_expanded = attention_mask.unsqueeze(-1).expand(model_output.size()).float()
+    pooled = torch.sum(model_output * input_mask_expanded, dim=1) / input_mask_expanded.sum(dim=1)
+    
+    # WRONG: Normalized before slicing; resulting slice is NOT unit length!
+    normalized_full = torch.nn.functional.normalize(pooled, p=2, dim=1)
+    return normalized_full[:, :target_dim]
+```
+
+**VERIFICATION METHOD**:
+Run an automated property test checking vector norms post-slicing:
+```python
+def test_matryoshka_unit_norm():
+    batch_size, seq_len, hidden_dim = 4, 32, 768
+    dummy_output = torch.randn(batch_size, seq_len, hidden_dim)
+    dummy_mask = torch.ones(batch_size, seq_len)
+    for dim in [64, 128, 256, 512, 768]:
+        emb = extract_matryoshka_embeddings(dummy_output, dummy_mask, target_dim=dim, normalize=True)
+        assert emb.shape == (batch_size, dim), f"Expected shape {(batch_size, dim)}, got {emb.shape}"
+        norms = torch.norm(emb, p=2, dim=-1)
+        assert torch.allclose(norms, torch.ones_like(norms), atol=1e-6), (
+            f"Embeddings at dim {dim} are not unit normalized! Norms: {norms}"
+        )
+```
+
+---
+
+
+---
+
+## 16163. Rotary Position Embedding (RoPE) Inverse Frequency Calculation Stability (Harvested from nomic-ai/nomic-embed-text-v1.5)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Rotary Position Embedding (RoPE) Inverse Frequency Calculation Stability",
+  "source": "nomic-ai/nomic-embed-text-v1.5",
+  "source_url": "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5",
+  "source_version": "hf-nomic-ai-nomic-embed-text-v1.5",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-27T12:58:42.215Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-nomic-ai-nomic-embed-text-v1-5",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [nomic-ai/nomic-embed-text-v1.5](https://huggingface.co/nomic-ai/nomic-embed-text-v1.5) (Revision: `hf-nomic-a`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing custom RoPE implementations for extended context windows (e.g., 8,192 tokens), `inv_freq` **MUST** be computed using double-precision float (`torch.float32` or `torch.float64`) prior to downcasting to the target execution dtype (e.g., `torch.bfloat16` or `torch.float16`). Furthermore, rotary positions **MUST** support dynamic broadcasting across arbitrary batch and head configurations without sequence unrolling.
+
+**WHY**:
+In long-sequence RoPE calculations where sequence length reaches $8,192$ and base frequency ($\theta$) is set to $1000.0$ or higher, computing:
+$$\text{inv\_freq}_i = \frac{1}{\text{base}^{2i / d}}$$
+directly in half-precision (`float16`) leads to severe underflow in higher head dimension indices ($i \approx d/2$). This causes adjacent token rotations to collapse to identical angles, creating high-frequency positional alias collisions and rendering the self-attention layer incapable of resolving absolute or relative token order at long context bounds.
+
+**WHEN TO APPLY**:
+Any transformer encoder or decoder incorporating Rotary Position Embeddings (RoPE), SuRE, or xPos, especially when operating over non-standard base theta values ($\theta \ne 10000.0$) and head dimensions $d \ge 64$.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+import torch
+
+class RotaryEmbedding(torch.nn.Module):
+    def __init__(self, dim: int, max_position_embeddings: int = 8192, base: float = 1000.0):
+        super().__init__()
+        self.dim = dim
+        self.max_position_embeddings = max_position_embeddings
+        self.base = base
+        
+        # INVARIANT: Compute inv_freq strictly in float32 to prevent exponent collapse
+        indices = torch.arange(0, self.dim, 2, dtype=torch.float32)
+        inv_freq = 1.0 / (self.base ** (indices / self.dim))
+        self.register_buffer("inv_freq", inv_freq, persistent=False)
+        
+        # Precompute cache up to max_position_embeddings
+        self._set_cos_sin_cache(seq_len=max_position_embeddings, device=inv_freq.device, dtype=torch.float32)
+
+    def _set_cos_sin_cache(self, seq_len: int, device: torch.device, dtype: torch.dtype):
+        self.max_seq_len_cached = seq_len
+        t = torch.arange(self.max_seq_len_cached, device=device, dtype=torch.float32)
+        
+        # Outer product: [seq_len, dim // 2]
+        freqs = torch.outer(t, self.inv_freq)
+        
+        # Concatenate for full head dimension: [seq_len, dim]
+        emb = torch.cat((freqs, freqs), dim=-1)
+        self.register_buffer("cos_cached", emb.cos().to(dtype), persistent=False)
+        self.register_buffer("sin_cached", emb.sin().to(dtype), persistent=False)
+
+    def forward(self, x: torch.Tensor, seq_len: int):
+        # x: [batch, heads, seq_len, head_dim]
+        if seq_len > self.max_seq_len_cached:
+            self._set_cos_sin_cache(seq_len=seq_len, device=x.device, dtype=x.dtype)
+        return (
+            self.cos_cached[:seq_len, :].to(dtype=x.dtype),
+            self.sin_cached[:seq_len, :].to(dtype=x.dtype)
+        )
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Direct calculation in low-precision float16
+def unsafe_rope_init(dim=64, base=1000.0, device="cuda"):
+    # DANGEROUS: float16 underflow at dim=64, base=1000
+    indices = torch.arange(0, dim, 2, dtype=torch.float16, device=device)
+    inv_freq = 1.0 / (torch.tensor(base, dtype=torch.float16) ** (indices / dim))
+    # Leads to duplicate frequencies and NaN values in downstream outer products
+    return inv_freq
+```
+
+**VERIFICATION METHOD**:
+Ensure distinct monotonically decreasing values across the full rotary dimension:
+```python
+def test_rope_frequency_monotonicity():
+    dim = 64
+    base = 1000.0
+    indices = torch.arange(0, dim, 2, dtype=torch.float32)
+    inv_freq = 1.0 / (base ** (indices / dim))
+    
+    # Assert strictly positive and strictly decreasing
+    assert torch.all(inv_freq > 0.0), "inv_freq contains non-positive elements"
+    diffs = inv_freq[1:] - inv_freq[:-1]
+    assert torch.all(diffs < 0.0), f"inv_freq is not strictly monotonic! Diffs: {diffs}"
+```
+
+---

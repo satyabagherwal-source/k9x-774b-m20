@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261224-G83V",
-    "timestamp": "2026-12-24T19:56:59.275Z",
-    "repository": "dragonflydb/dragonfly",
-    "learningId": "learn-github-dragonflydb-dragonfly",
-    "contentHash": "608fa44155e3dcc275f6d0283016f3bdc418f98bf5831d364c2b524f4246ba0b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261224-19M4",
     "timestamp": "2026-12-24T20:13:21.004Z",
     "repository": "axoviq-ai/synthadoc",
@@ -7492,6 +7477,21 @@
     "contentHash": "713ede251705d9ca85069b8272e73527be7f0a0a085ca1b53fd31d3637771419",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-TVT5",
+    "timestamp": "2026-12-27T12:58:43.145Z",
+    "repository": "nomic-ai/nomic-embed-text-v1.5",
+    "learningId": "learn-huggingface-nomic-ai-nomic-embed-text-v1-5",
+    "contentHash": "38588bbc8fe5173c0ebffd3b54da7709c05704d3630c6612d0e42bc8077e7499",
+    "status": "VERIFIED",
+    "promotedRulesCount": 2,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

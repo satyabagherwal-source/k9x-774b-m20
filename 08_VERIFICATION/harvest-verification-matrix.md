@@ -22195,3 +22195,5 @@
 | `CYCLE-20261227-7EFP` | `2026-12-27T12:41:14.197Z` | `authelia/authelia` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16160` | Yes (`dd1b8949...`) |
 | `CYCLE-20261227-7GJV` | `2026-12-27T12:41:16.939Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`af0f6fe2...`) |
 | `CYCLE-20261227-7GP3` | `2026-12-27T12:41:17.127Z` | `ydb-platform/ydb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16161` | Yes (`713ede25...`) |
+| `CYCLE-20261227-TVT5` | `2026-12-27T12:58:43.145Z` | `nomic-ai/nomic-embed-text-v1.5` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16162, Rule 16163` | Yes (`38588bbc...`) |
+| `CYCLE-2026-12-27-PROJ-EVOLVE` | `2026-12-27T12:59:18.801Z` | `hf-nomic-ai-nomic-embed-text-v1.5` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-6297908E` [Domain F] | Yes (`c45e2795...`) |

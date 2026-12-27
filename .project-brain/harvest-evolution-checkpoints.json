@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T12:41:31.798Z",
+  "last_updated": "2026-12-27T12:59:27.530Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-27T08:25:14.574Z",
@@ -8,7 +8,7 @@
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2026-12-27T06:37:49.391Z",
+      "processed_at": "2026-12-27T12:59:21.069Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2558,9 +2558,9 @@
       "staged_for_review": 0
     },
     "hf-nomic-ai-nomic-embed-text-v1.5-learnings.md": {
-      "processed_at": "2026-12-24T16:41:04.349Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 0
+      "processed_at": "2026-12-27T12:59:18.883Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 1
     },
     "hf-google-gemma-4-26b-a4b-it-learnings.md": {
       "processed_at": "2026-12-24T16:54:47.139Z",
@@ -5113,7 +5113,7 @@
       "staged_for_review": 0
     },
     "zseven-w-op-studio-learnings.md": {
-      "processed_at": "2026-12-27T05:49:28.371Z",
+      "processed_at": "2026-12-27T12:59:25.146Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5408,7 +5408,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 14148,
-  "total_canonical_promoted": 1241,
-  "total_staged_for_review": 10442
+  "total_dossiers_evaluated": 14151,
+  "total_canonical_promoted": 1242,
+  "total_staged_for_review": 10445
 }
