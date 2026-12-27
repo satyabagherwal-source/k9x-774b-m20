@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-27T07:50:42.266Z",
+  "last_updated": "2026-12-27T08:24:25.675Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1400,14 +1400,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-pablodawson-minimax-h3-360-orbit-lora",
-      "content_hash": "d8d3a87d8cd8d8f522ebba0bde398d53afbc84bc0981102e1a7b0b01be53948e",
-      "verified_at": "2026-12-24T13:48:44.028Z",
+      "content_hash": "3e2bc02b097d6174bf6981977380decbd57ad2dacac3ff13c8825584ac67ba34",
+      "verified_at": "2026-12-27T08:24:25.674Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T13:48:44.028Z"
+      "last_updated": "2026-12-27T08:24:25.674Z"
     },
     "Venastine-Research/Xing4.0-29B-A4B-GGUF": {
       "repository": "Venastine-Research/Xing4.0-29B-A4B-GGUF",

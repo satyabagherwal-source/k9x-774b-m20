@@ -22193,3 +22193,5 @@ Every entry in this ledger must capture:
 | `learn-github-apache-shardingsphere` | `https://github.com/apache/shardingsphere` | `499d504d` | Multi-dimensional audit evidence | 2026-12-27T07:33:40.242Z |
 | `learn-huggingface-infatoshi-glm-5-3-uncensored-exl3-3-0bpw` | `https://huggingface.co/Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw` | `hf-infatos` | Multi-dimensional audit evidence | 2026-12-27T07:50:28.705Z |
 | `learn-github-rqlite-rqlite` | `https://github.com/rqlite/rqlite` | `a20f3d5c` | Multi-dimensional audit evidence | 2026-12-27T07:50:42.092Z |
+| `learn-huggingface-pablodawson-minimax-h3-360-orbit-lora` | `https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA` | `hf-pabloda` | Multi-dimensional audit evidence | 2026-12-27T08:24:25.664Z |
+| `learn-dom-b-687b6d13` | `project://hf-pablodawson-minimax-h3-360-orbit-lora` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-pablodawson-minimax-h3-360-orbit-lora-learnings.md` | 2026-12-27T08:25:06.444Z |

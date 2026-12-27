@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-27T07:50:57.332Z",
-  "total_records": 4881,
+  "last_updated": "2026-12-27T08:25:15.985Z",
+  "total_records": 4882,
   "domains": {
     "A": {
       "total": 62,
@@ -72,7 +72,7 @@
       ]
     },
     "B": {
-      "total": 63,
+      "total": 64,
       "record_ids": [
         "DOM-B-44DC921B",
         "DOM-B-1CC83E41",
@@ -136,7 +136,8 @@
         "DOM-B-7E62502D",
         "DOM-B-00CB69E6",
         "domain_intelligence-product-intelligence-lapce-lapce-core-invariants",
-        "domain_intelligence-product-intelligence-lapce-lapce-learnings-core-invariants"
+        "domain_intelligence-product-intelligence-lapce-lapce-learnings-core-invariants",
+        "DOM-B-687B6D13"
       ]
     },
     "C": {
@@ -10696,8 +10697,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "d18f57a35958eeccf4a55d15e8f44f4dde23015ed93427efec380c54a03d244a",
-      "created_at": "2026-12-27T07:50:57.332Z"
+      "content_hash": "3d6c9b46a290aaf43f76d340724557d6e75b514248d0b4869797c4df69f93fab",
+      "created_at": "2026-12-27T08:25:15.985Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -80610,8 +80611,8 @@
       "title": "Architecture Intelligence: pablodawson/MiniMax-H3-360-Orbit-LoRA Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-pablodawson-minimax-h3-360-orbit-lora-architecture-intelligence-pablodawson-m.md",
       "repository": "pablodawson/MiniMax-H3-360-Orbit-LoRA",
-      "content_hash": "9ffba8f9536aaab931477d4e3df47f273dbd4649896fa9a455f45a686c93276f",
-      "created_at": "2026-12-19T15:35:59.461Z"
+      "content_hash": "c3d7ccbba732861d03a3ed06425d1098ac487c4857a39a77c698bef96529e913",
+      "created_at": "2026-12-27T08:24:26.635Z"
     },
     "domain_intelligence-architecture-intelligence-hf-pablodawson-minimax-h3-360-orbit-lora-learnings-cor": {
       "record_id": "domain_intelligence-architecture-intelligence-hf-pablodawson-minimax-h3-360-orbit-lora-learnings-cor",
@@ -80619,8 +80620,8 @@
       "title": "Architecture Intelligence: hf-pablodawson-minimax-h3-360-orbit-lora-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-pablodawson-minimax-h3-360-orbit-lora-learnings-architecture-intelligence-hf-.md",
       "repository": "hf-pablodawson-minimax-h3-360-orbit-lora-learnings",
-      "content_hash": "36b7d80e12f0906c98ef6571101246345526ed568a6c24ffb4dddd31514f9e99",
-      "created_at": "2026-12-19T15:36:05.364Z"
+      "content_hash": "f11581be29cd08b3a158adfc26626509c8705fe963e3cc0f7743c883cce270e5",
+      "created_at": "2026-12-27T08:25:08.902Z"
     },
     "domain_intelligence-design-intelligence-mahmud0808-teledrive-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-mahmud0808-teledrive-core-invariants",
@@ -85977,8 +85978,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "0a206e9b14e62260105ea2f496eec5dcf8b0316b2c1ab12a5c234ca8333b47b5",
-      "created_at": "2026-12-27T07:21:57.749Z"
+      "content_hash": "cd2366d0b1769aec985a16b4a8646ffca21855b0785eb09b6228adb5d81125a5",
+      "created_at": "2026-12-27T08:25:13.585Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",
@@ -88878,6 +88879,40 @@
       "repository": "xiaochangxu-avbox-learnings",
       "content_hash": "622ec2cc8af412bba3bc1c1e95848c1e37b8bc1e13100b9a98ecafae01ddde44",
       "created_at": "2026-12-27T06:23:23.610Z"
+    },
+    "DOM-B-687B6D13": {
+      "record_id": "DOM-B-687B6D13",
+      "domain_letter": "B",
+      "domain_id": "product",
+      "domain_name": "Product Intelligence",
+      "secondary_domains": [],
+      "title": "The Identical Keyframe Static Collapse (BUG-ORBIT-01)",
+      "content": "Diffusion interpolation between identical boundaries collapses to a static state unless orthogonal rank adaptations or explicit trajectory encodings penalize temporal zero-velocity solutions.",
+      "content_hash": "f1f497e256619436ea887bf5d4a6288bd06416cbe59d26ec8a97b9d5ee2f6ccf",
+      "summary": "The base model's temporal attention layers compute high query-key dot-product affinity between frame $0$ and frame $N$. Because both frames  -> Diffusion interpolation between identical boundaries collapses to a static state unless orthogonal rank adaptations or explicit trajectory e",
+      "provenance": {
+        "source_uri": "project://hf-pablodawson-minimax-h3-360-orbit-lora/hf-pablodawson-minimax-h3-360-orbit-lora-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-27T08:24:30.808Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-pablodawson-minimax-h3-360-orbit-lora)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Documented in `README.md` comparison table:"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-27T08:25:06.344Z"
     }
   }
 }

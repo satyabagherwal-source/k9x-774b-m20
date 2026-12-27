@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T07:50:42.258Z",
-  "total_cycles_completed": 20785,
-  "total_learnings_persisted": 20785,
-  "total_rules_promoted": 17447,
+  "last_updated": "2026-12-27T08:24:25.671Z",
+  "total_cycles_completed": 20786,
+  "total_learnings_persisted": 20786,
+  "total_rules_promoted": 17450,
   "history": [
-    {
-      "timestamp": "2026-12-26T06:25:59.281Z",
-      "repository": "ClickHouse/ClickHouse",
-      "learningId": "learn-github-clickhouse-clickhouse",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-26T06:26:00.151Z",
       "repository": "NucleoidAI/Nucleoid",
@@ -1403,6 +1396,13 @@
       "repository": "rqlite/rqlite",
       "learningId": "learn-github-rqlite-rqlite",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T08:24:25.671Z",
+      "repository": "pablodawson/MiniMax-H3-360-Orbit-LoRA",
+      "learningId": "learn-huggingface-pablodawson-minimax-h3-360-orbit-lora",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

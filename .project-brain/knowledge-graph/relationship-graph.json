@@ -2,9 +2,9 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-27T03:02:12.358Z",
+  "updated_at": "2026-12-27T08:25:06.438Z",
   "statistics": {
-    "total_nodes": 1255,
+    "total_nodes": 1256,
     "total_edges": 440,
     "domain_distribution": {
       "D": 593,
@@ -15,7 +15,7 @@
       "L": 35,
       "G": 1,
       "F": 78,
-      "B": 18,
+      "B": 19,
       "E": 3,
       "I": 27,
       "C": 1,
@@ -27978,6 +27978,28 @@
       ],
       "created_at": "2026-12-27T03:02:12.358Z",
       "updated_at": "2026-12-27T03:02:12.358Z"
+    },
+    "DOM-B-687B6D13": {
+      "id": "DOM-B-687B6D13",
+      "domain": "B",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "The Identical Keyframe Static Collapse (BUG-ORBIT-01)",
+      "summary": "The base model's temporal attention layers compute high query-key dot-product affinity between frame $0$ and frame $N$. Because both frames  -> Diffusion interpolation between identical boundaries collapses to a static state unless orthogonal rank adaptations or explicit trajectory e",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-pablodawson-minimax-h3-360-orbit-lora/hf-pablodawson-minimax-h3-360-orbit-lora-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-27T08:24:30.808Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-pablodawson-minimax-h3-360-orbit-lora)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "B",
+        "Product Intelligence"
+      ],
+      "created_at": "2026-12-27T08:25:06.438Z",
+      "updated_at": "2026-12-27T08:25:06.438Z"
     }
   },
   "edges": [

@@ -1065,8 +1065,8 @@
     "sourceUrl": "https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA",
     "sourceVersion": "hf-pablodawson-minimax-h3-360-orbit-lora",
     "license": "Open-Source",
-    "contentHash": "d8d3a87d8cd8d8f522ebba0bde398d53afbc84bc0981102e1a7b0b01be53948e",
-    "lastHarvestedAt": "2026-12-24T13:48:44.016Z",
+    "contentHash": "3e2bc02b097d6174bf6981977380decbd57ad2dacac3ff13c8825584ac67ba34",
+    "lastHarvestedAt": "2026-12-27T08:24:25.664Z",
     "learningId": "learn-huggingface-pablodawson-minimax-h3-360-orbit-lora"
   },
   "hf-venastine-research-xing4.0-29b-a4b-gguf": {

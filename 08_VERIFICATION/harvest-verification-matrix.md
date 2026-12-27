@@ -22160,3 +22160,5 @@
 | `CYCLE-20261227-7V9P` | `2026-12-27T07:33:40.237Z` | `apache/shardingsphere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16131` | Yes (`9eabccb0...`) |
 | `CYCLE-20261227-THEH` | `2026-12-27T07:50:28.697Z` | `Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings.md` | Yes (`81bdf4de...`) |
 | `CYCLE-20261227-TRQB` | `2026-12-27T07:50:42.083Z` | `rqlite/rqlite` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/rqlite-rqlite-learnings.md` | Yes (`dc574946...`) |
+| `CYCLE-20261227-154Q` | `2026-12-27T08:24:25.658Z` | `pablodawson/MiniMax-H3-360-Orbit-LoRA` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16132, Rule 16133, Rule 16134` | Yes (`3e2bc02b...`) |
+| `CYCLE-2026-12-27-PROJ-EVOLVE` | `2026-12-27T08:25:06.444Z` | `hf-pablodawson-minimax-h3-360-orbit-lora` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-B-687B6D13` [Domain B] | Yes (`f1f497e2...`) |
