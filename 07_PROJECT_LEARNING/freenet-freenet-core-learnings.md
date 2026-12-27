@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source**: github ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
-> **Source Version**: `ebd94534`  
+> **Source Version**: `208018ab`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-27T06:22:54.995Z  
+> **Timestamp**: 2026-12-27T19:11:35.225Z  
 > **Learning ID**: `learn-github-freenet-freenet-core`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T06:22:54.984Z  
+> **Harvest Timestamp**: 2026-12-27T19:11:35.219Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -26,16 +26,250 @@
 - **Repository / Resource**: `freenet/freenet-core`
 - **Description**: Declare your digital independence
 - **Primary Language / Ecosystem**: Rust
-- **Discovered Manifests / Configurations**: Cargo.toml
-- **Stars / Engagement**: 3242 stars
+- **Discovered Manifests / Configurations**: Cargo.toml, README.md
+- **Stars / Engagement**: 3259 stars
 
 ---
 
 ## 2. Multi-Dimensional 8-Axis Investigation & Real Code Patches
 
 ### D1: Architecture & Structural Boundaries
-- Entry configurations inspected via direct stream: Cargo.toml.
+- Entry configurations inspected via direct stream: Cargo.toml, README.md.
 - Evaluated system abstractions and modular contracts.
+
+### Core Architecture Module: `crates/core/benches/transport/allocation_overhead.rs`
+```
+//! Allocation overhead microbenchmarks
+//!
+//! Measures the specific allocation patterns we're optimizing:
+//! 1. Arc<[u8]> vs Box<[u8]> for packet data
+//! 2. Vec::split_off vs Bytes::slice for stream fragmentation
+
+use bytes::Bytes;
+use criterion::{BenchmarkId, Criterion, Throughput};
+use std::hint::black_box;
+use std::sync::Arc;
+
+/// Maximum packet data size (same as transport layer MAX_PACKET_SIZE)
+const MAX_PACKET_SIZE: usize = 1200;
+
+/// Largest payload one packet carries: MAX_PACKET_SIZE minus the packet-type
+/// byte, the 12-byte nonce and the 16-byte tag (the transport's MAX_DATA_SIZE).
+const MAX_PAYLOAD_SIZE: usize = MAX_PACKET_SIZE - 1 - 12 - 16;
+
+/// Fragment size for stream tests (same as MAX_DATA_SIZE - overhead)
+const FRAGMENT_SIZE: usize = 1130;
+
+/// Benchmark Arc<[u8]> vs Box<[u8]> creation from a buffer
+///
+/// This simulates what happens in `prepared_send()`:
+/// - Current: `self.data[..self.size].into()` creates Arc<[u8]>
+/// - Proposed: Same but creates Box<[u8]>
+pub fn bench_packet_allocation(c: &mut Criterion) {
+    let mut group = c.benchmark_group("allocation/packet_data");
+
+    // Pre-allocate a buffer like PacketData does
+    let buffer: [u8; MAX_PACKET_SIZE] = [0xAB; MAX_PACKET_SIZE];
+    let sizes = [64, 256, 1024, MAX_PACKET_SIZE];
+
+    for &size in &sizes {
+        group.throughput(Throughput::Elements(1));
+
+        // Current: Arc<[u8]>
+        group.bench_with_input(BenchmarkId::new("arc", size), &size, |b, &sz| {
+            b.iter(|| {
+                let arc: Arc<[u8]> = buffer[..sz].into();
+                black_box(arc)
+            });
+        });
+
+        // Proposed: Box<[u8]>
+        group.bench_with_input(BenchmarkId::new("box", size), &size, |b, &sz| {
+            b.iter(|| {
+                let boxed: Box<[u8]> = buffer[..sz].into();
+                black_box(boxed)
+            });
+        });
+
+        // Alternative: Vec<u8>
+        group.bench_with_input(BenchmarkId::new("vec", size), &size, |b, &sz| {
+            b.iter(|| {
+                let vec: Vec<u8> = buffer[..sz].to_vec();
+                black_box(vec)
+            });
+        });
+    }
+
+    group.finish();
+}
+
+/// Benchmark Vec::split_off vs Bytes::slice for stream fragmentation
+///
+/// This simulates what happens in send_stream():
+/// - Current: `stream_to_send.split_off(MAX_DATA_SIZE)` allocates a new Vec
+/// - Proposed: `stream_to_send.slice(..MAX_DATA_SIZE)` is zero-copy
+pub fn bench_fragmentation(c: &mut Criterion) {
+    let mut group = c.benchmark_group("allocation/fragmentation");
+
+    // Test with various stream sizes (number of fragments)
+    let stream_sizes: [(usize, &str); 4] = [
+        (4 * 1024, "4KB"),     // ~3 fragments
+        (64 * 1024, "64KB"),   // ~45 fragments
+        (256 * 1024, "256KB"), // ~180 fragments
+        (1024 * 1024, "1MB"),  // ~720 fragments
+    ];
+
+    for (size, label) in stream_sizes {
+        let num_fragments = size.div_ceil(FRAGMENT_SIZE);
+        group.throughput(Throughput::Elements(num_fragments as u64));
+
+        // Current: Vec::split_off (allocates per fragment)
+        group.bench_with_input(BenchmarkId::new("vec_split_off", label), &size, |b, &sz| {
+            b.iter(|| {
+                let mut stream = vec![0xABu8; sz];
+                let mut fragments = Vec::new();
+
+                while !stream.is_empty() {
+                    let split_at = stream.len().min(FRAGMENT_SIZE);
+                    let rest = if stream.len() > split_at {
+                        let mut rest = stream.split_off(split_at);
+                        std::mem::swap(&mut stream, &mut rest);
+                        rest
+                    } else {
+                        std::mem::take(&mut stream)
+                    };
+                    fragments.push(rest);
+                }
+
+                black_box(fragments)
+            });
+        });
+
+        // Proposed: Bytes::slice (zero-copy)
+        group.bench_with_input(BenchmarkId::new("bytes_slice", label), &size, |b, &sz| {
+            b.iter(|| {
+                let stream = Bytes::from(vec![0xABu8; sz]);
+                let mut fragments = Vec::new();
+                let mut offset = 0;
+
+                while offset < stream.len() {
+                    let end = (offset + FRAGMENT_SIZE).min(stream.len());
+                    fragments.push(stream.slice(offset..end));
+                    offset = end;
+                }
+
+                black_box(fragments)
+            });
+        });
+
+        // Also test pre-allocated Bytes (simulates if caller provides Bytes)
+        group.bench_with_input(
+            BenchmarkId::new("bytes_slice_preallocated", label),
+            &size,
+            |b, &sz| {
+                // Pre-allocate outside the benchmark loop
+                let stream = Bytes::from(vec![0xABu8; sz]);
+
+                b.iter(|| {
+                    let mut fragments = Vec::new();
+                    let mut offset = 0;
+
+                    while offset < stream.len() {
+                        let end = (offset + FRAGMENT_SIZE).min(stream.len());
+                        fragments.push(stream.slice(offset..end));
+                        offset = end;
+                    }
+
+                    black_box(fragments)
+                });
+            },
+        );
+    }
+
+    group.finish();
+}
+
+/// Benchmark the full packet preparation path
+///
+/// Simulates the complete flow: serialize -> encrypt -> prepare for send
+/// This helps measure the relative contribution of allocation overhead.
+pub fn bench_packet_preparation(c: &mut Criterion) {
+    use aes_gcm::{Aes128Gcm, KeyInit, aead::AeadInPlace};
+
+    let mut group = c.benchmark_group("allocation/packet_preparation");
+
+    let key: [u8; 16] = [0x42u8; 16];
+    let cipher = Aes128Gcm::new(&key.into());
+    let nonce: [u8; 12] = [0u8; 12];
+
+    let sizes = [64, 256, 1024, MAX_PAYLOAD_SIZE];
+
+    for &size in &sizes {
+        group.throughput(Throughput::Bytes(size as u64));
+
+        // Current path: encrypt in place, then create Arc
+        group.bench_with_input(
+            BenchmarkId::new("encrypt_then_arc", size),
+            &size,
+            |b, &sz| {
+                let mut buffer = [0u8; MAX_PACKET_SIZE];
+                buffer[12..12 + sz].fill(0xAB);
+
+                b.iter(|| {
+                    // Reset buffer
+                    buffer[12..12 + sz].fill(0xAB);
+
+                    // Encrypt in place
+                    let tag = cipher
+                        .encrypt_in_place_detached((&nonce).into(), &[], &mut buffer[12..12 + sz])
+                        .unwrap();
+
+                    // Copy nonce and tag
+                    buffer[..12].copy_from_slice(&nonce);
+                    buffer[12 + sz..12 + sz + 16].copy_from_slice(&tag);
+
+                    // Create Arc (current behavior)
+                    let packet_size = 12 + sz + 16;
+                    let arc: Arc<[u8]> = buffer[..packet_size].into();
+                    black_box(arc)
+                });
+            },
+        );
+
+        // Proposed path: encrypt in place, then create Box
+        group.bench_with_input(
+            BenchmarkId::new("encrypt_then_box", size),
+            &size,
+            |b, &sz| {
+                let mut buffer = [0u8; MAX_PACKET_SIZE];
+                buffer[12..12 + sz].fill(0xAB);
+
+                b.iter(|| {
+                    // Reset buffer
+                    buffer[12..12 + sz].fill(0xAB);
+
+                    // Encrypt in place
+                    let tag = cipher
+                        .encrypt_in_place_detached((&nonce).into(), &[], &mut buffer[12..12 + sz])
+                        .unwrap();
+
+                    // Copy nonce and tag
+                    buffer[..12].copy_from_slice(&nonce);
+                    buffer[12 + sz..12 + sz + 16].copy_from_slice(&tag);
+
+                    // Create Box (proposed behavior)
+                    let packet_size = 12 + sz + 16;
+                    let boxed: Box<[u8]> = buffer[..packet_size].into();
+                    black_box(boxed)
+                });
+            },
+        );
+    }
+
+    group.finish();
+}
+
+```
 
 ### Core Architecture Module: `crates/core/benches/transport/blackbox.rs`
 ```
@@ -1504,11 +1738,11 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6962** (2026-12-27): **fix(subscribe): get the newer state from the peer that answers a subscribe**
-  *Symptoms*: ## Problem  When a peer that already holds an old copy of a contract subscribes to a peer holding a newer state, the `Subscribed` reply does not bring that state. The subscriber kept its old copy until the next update or the interest heartbeat, about 4 to 5 minutes later in simulation.  This is the first of the two gaps recorded in #6841 when #6943 added the simulation tests. It is not shown to be the cause of the slow live updates reported in that issue.  ## Solution  After each subscribe or renewal answered over the ring, the subscriber sends the answering peer one digest of its state summary. The peer's existing `SummaryDigests` handling does the rest:  - **Digests match:** nothing more is sent, so renewals do not resend large states. - **Digests differ:** the peer asks for the summary and, if the subscriber is behind, sends it the newer state or a delta through the existing targeted heal, with its existing limits. - **Peer not known to decode digests:** no check is sent, and the heartbeat remains the repair. Falling back to full summary bytes would ship a summary on every renewal (about every 6 minutes).  The check is spawned and best effort, so it does not delay the subscribe. Subscribe routing and the wire format are unchanged.  The removed `#[ignore]` comment said this needed a maintainer decision, because it changes what happens after a SUBSCRIBE. @sanity approved fixing it after 1.0 (Dec 25).  ## Testing  - `test_subscribe_to_a_host_with_newer_state_brings_that_state
+- **Issue #6966** (2026-12-27): **test(service): run every service command against every kind of install**
+  *Symptoms*: ## Problem  `freenet service uninstall` could report success and leave Freenet running on a Mac that had only Freenet.app (#6948). CI had never run the service commands on that kind of install. The other kinds of install had similar gaps.  ## Solution  Tests only; no change to the program. Each new step looks at the processes, the client API port and the files, and does not trust the command's message.  - **Linux with systemd:** new `scripts/service-commands-systemd-e2e.sh`, run for the per-user service and for the system service that `install.sh` sets up. The per-user service had no end-to-end test at all. - **Void (runit) and Alpine (OpenRC):** `service uninstall --purge` on a running service. `uninstall` without `--purge` must keep the data. - **macOS:** `start`, `restart` and a purge that goes through with Freenet.app; `status`, `disable`, `enable` and `uninstall` with the `install.sh` agent. - **Windows:** `stop`, `start`, `uninstall` and purge, checked by process, and `freenet uninstall --purge` (it leaves `freenet.exe`, which cannot delete itself while it runs, and says so).  ### What is tested  T = tested end to end, **T** = new in this PR, no = not tested, - = does not apply.  | Installed with | install | status | stop | start | restart | disable | enable | uninstall | purge | |---|---|---|---|---|---|---|---|---|---| | Linux, systemd, per-user service (`install.sh` without sudo) | **T** | **T** | **T** | **T** | **T** | **T** | **T** | **T** | **T** | | Linux, syste
 
-- **Issue #6961** (2026-12-27): **fix(server): require own origin and JSON content type on pull-import**
-  *Symptoms*: ## Problem  The node's state-changing JSON endpoints `bandwidth-limit` and `telemetry` require the node's own exact origin and a JSON content type. `POST /v{1,2}/hosted/pull-import` did not have the same two checks, and three endpoints each carried their own copy of the content type check.  ## Solution  - `pull-import` now requires the node's own origin (403 otherwise) and `Content-Type: application/json` (415 otherwise), as `bandwidth-limit` and `telemetry` do. Both checks run before the body is read. - One shared `is_json_content_type` helper replaces the copies in `bandwidth_limit`, `telemetry` and `app_grants`. - Doc comments now say what the shared import gate checks and what each endpoint adds.  The `/hosted/import` confirmation page already sends both headers, so it works as before. `/v1/import` is unchanged.  Compatibility: a local proxy that rewrites `Host` while the browser uses a different address now gets a 403 on this endpoint. The docs already ask proxies to pass `Host` through.  ## Testing  - New router tests cover origin and content type on the v1 and v2 paths, the confirmation page's own request, and a node behind a TLS proxy. The two refusal tests fail without the change and pass with it. - A new Playwright test sends the confirmation page's real request to the node. All 6 `playwright_shell` tests passed in Chromium, Firefox and WebKit on the first commit; the second changes only tests and comments. - `cargo fmt`, `cargo clippy --all-targets -- -D warnings` 
+- **Issue #6965** (2026-12-27): **test(service): run every service command against every kind of install**
+  *Symptoms*: ## Problem  `freenet service uninstall` could report success and leave Freenet running on a Mac that had only Freenet.app (#6948). CI had never run the service commands on that kind of install. The other kinds of install had similar gaps.  ## Solution  Tests only; no change to the program. Each new step looks at the processes, the client API port and the files, and does not trust the command's message.  - **Linux with systemd:** new `scripts/service-commands-systemd-e2e.sh`, run for the per-user service and for the system service that `install.sh` sets up. The per-user service had no end-to-end test at all. - **Void (runit) and Alpine (OpenRC):** `service uninstall --purge` on a running service. `uninstall` without `--purge` must keep the data. - **macOS:** `start`, `restart` and a purge that goes through with Freenet.app; `status`, `disable`, `enable` and `uninstall` with the `install.sh` agent. - **Windows:** `stop`, `start`, `uninstall` and purge, checked by process, and `freenet uninstall --purge` (it leaves `freenet.exe`, which cannot delete itself while it runs, and says so).  ### What is tested  T = tested end to end, **T** = new in this PR, no = not tested, - = does not apply.  | Installed with | install | status | stop | start | restart | disable | enable | uninstall | purge | |---|---|---|---|---|---|---|---|---|---| | Linux, systemd, per-user service (`install.sh` without sudo) | **T** | **T** | **T** | **T** | **T** | **T** | **T** | **T** | **T** | | Linux, syste
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1525,1364 +1759,932 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ebd94534` (2026-12-27)
-**Commit Message**: fix(subscribe): get the newer state from the peer that answers a subscribe (#6962)
+### Incident Patch 1: `5388d78b` (2026-12-27)
+**Commit Message**: fix(service): macOS start refuses during an update, doctor checks its stop (#6964)
 
-**File**: `.claude/rules/operations.md` (modified, +11/-0)
+**File**: `crates/core/src/bin/commands/service.rs` (modified, +38/-0)
 ```diff
-@@ -963,6 +963,17 @@ The INFO summary's per-contract lines are the top 8 by update activity, so a
- contract can fall into the "...and N others" rollup behind busier ones; the
- node-wide line and the `prop_*` telemetry fields still count it.
- 
-+### State check after a subscribe (`node::spawn_subscribe_state_check`)
-+
-+`Subscribed` carries no state, so `finalize_originator_subscribe` ends every
-+subscribe and renewal answered over the ring by sending the upstream one digest
-+of our summary (#6841). The upstream's `SummaryDigests` arm does the rest: equal
-+digests send nothing, and a subscriber found behind gets the targeted heal. Keep
-+it digest-only (a full-bytes fallback would ship a summary on every ~6 min
-+renewal), spawned (it must not delay the subscribe's completion), and never
-+replace it with an unconditional state send. A relay that forwarded a subscribe
-+sends none: it fetches the state from the responder.
-+
- ## Plumtree broadcast-tree pruning (`operations/update/broadcast_tree.rs`)
- 
- Co-hosts discovered through `NeighborHostingManager` start eager. When a
-```
-
-**File**: `crates/core/src/message.rs` (modified, +4/-0)
-```diff
-@@ -813,6 +813,10 @@ pub enum SummariesEmitter {
-     /// per-emitter arms must SUM to `interest_sync_summaries`; an untagged
-     /// message would open a gap between the split and the arm it splits.
-     SummaryRequest,
-+    /// `node::spawn_subscribe_state_check`: one digest entry, sent to the peer
-+    /// that answered our SUBSCRIBE (first subscribe and every renewal), so that
-+    /// it sends us its state if ours is older (#6841). Digest form only.
-+    SubscribeCheck,
-     /// Residual: no emitter claimed this message. The `Default`, so it is also
-     /// what a decoded inbound message carries.
-     ///
-```
-
-**File**: `crates/core/src/node.rs` (modified, +140/-4)
-```diff
-@@ -4098,6 +4098,69 @@ pub(crate) fn summaries_reply_in_form(
+@@ -6404,6 +6404,44 @@ echo "RC=$?"
+         );
      }
- }
  
-+/// After `upstream` answered our SUBSCRIBE for `key`, tell it which state we
-+/// hold, so that it sends us its own if ours is older (#6841).
-+///
-+/// A `Subscribed` reply carries no state. Without this check a subscriber that
-+/// already had an old copy kept it until the next update or the ~5 min
-+/// interest heartbeat. The check is one digest of our summary, and the peer
-+/// handles it in its unchanged `SummaryDigests` arm: equal digests end it there,
-+/// so a renewal between converged peers sends no state and no summary bytes. A
-+/// different digest makes the peer ask for our summary and, if we are behind,
-+/// send a targeted `SyncStateToPeer` (a delta where it can).
-+///
-+/// Only for a peer known to decode digests. The full-bytes fallback would ship
-+/// a whole summary on every ~6 min lease renewal; such a peer keeps the heartbeat
-+/// as its only repair. (A refusal still counts in `hash_first_declined_*`.)
-+///
-+/// Best effort and spawned: the summarize runs on the contract handler's
-+/// background lane and must not delay the subscribe's own completion. A check
-+/// that is shed or dropped is made up for by the heartbeat or the next renewal.
-+pub(crate) fn spawn_subscribe_state_check(
-+    op_manager: &Arc<OpManager>,
-+    key: freenet_stdlib::prelude::ContractKey,
-+    upstream: std::net::SocketAddr,
-+) {
-+    let form = summary_reply_form(op_manager, upstream);
-+    if !matches!(form, SummaryReplyForm::Digests) {
-+        return;
-+    }
-+    let op_manager = op_manager.clone();
-+    crate::config::GlobalExecutor::spawn(async move {
-+        let SummaryProbeOutcome::Available(summary) =
-+            summary_if_hosted_or_in_use(&op_manager, &key).await
-+        else {
-+            return;
-+        };
-+        let entry = crate::message::SummaryEntry::from_summary(
-+            crate::ring::interest::contract_hash(&key),
-+            Some(&summary),
-+        );
-+        let message = summaries_reply_in_form(
-+            form,
-+            vec![entry],
-+            crate::message::SummariesEmitter::SubscribeCheck,
-+        );
-+        let queued =
-+            op_manager.try_notify_node_event(crate::message::NodeEvent::SendInterestMessage {
-+                target: upstream,
-+                message,
-+            });
-+        #[cfg(any(test, feature = "testing"))]
-+        if queued.is_ok() {
-+            stale_peer_heal_observations::record_subscribe_check(&key);
-+        }
-+        if let Err(error) = queued {
-+            tracing::debug!(
-+                contract = %key,
-+                %upstream,
-+                %error,
-+                "Failed to queue the state check after a subscribe (best-effort)"
++    /// Doctor used to start the `install.sh` service, and say it had restarted
++    /// it, after failing to stop it.
++    #[test]
++    fn service_doctor_starts_nothing_if_stop_keeps_failing() {
++        // (must stop, stops that fail, steps taken, succeeds)
++        for (must_stop, failures, expected, succeeds) in [
++            (true, 0, "stop reap start", true),
++            (true, 1, "stop reap stop start", true),
++            (true, 2, "stop reap stop", false),
++            (false, 2, "stop reap start", true),
++        ] {
++            let steps = std::cell::RefCell::new(Vec::new());
++            let result = purge::stop_reap_and_start(
++                must_stop,
++                || {
++                    steps.borrow_mut().push("stop");
++                    let tries = steps.borrow().iter().filter(|s| **s == "stop").count();
++                    anyhow::ensure!(tries > failures, "pid 42 is still running");
++                    Ok(())
++                },
++                || steps.borrow_mut().push("reap"),
++                || {
++                    steps.borrow_mut().push("start");
++                    Ok(())
++                },
 +            );
-+        }
-+    });
-+}
-+
- /// Build a full-bytes [`InterestMessage::Summaries`] and record the summary
- /// payload it puts on the wire (#4965).
- ///
-@@ -4306,6 +4369,11 @@ pub mod stale_peer_heal_observations {
-         pub peers_converged: u64,
-         /// `SyncStateToPeer` heals queued by `emit_stale_peer_syncs`.
-         pub heals_emitted: u64,
-+        /// State checks queued to the peer that answered a subscribe.
-+        pub subscribe_checks: u64,
-+        /// Sends of the contract's state to one peer, full or delta, whether a
-+        /// broadcast leg or a targeted heal.
-+        pub state_sends: u64,
-         /// Verify-soon `SummaryRequest`s queued, per target address.
-         pub verify_requests_to: std::collections::BTreeMap<std::net::SocketAddr, u64>,
-         /// Verify-soon replies that found the peer stale (including
-@@ -4411,6 +4479,14 @@ pub mod stale_peer_heal_observations {
-         }
-     }
- 
-+    pub(crate) fn record_subscribe_check(key: &ContractKey) {
-+        state().entry(*key).or_default().subscribe_checks += 1;
-+    }
-+
-+    pub(crate) fn record_state_send(key: &ContractKey) {
-+        state().entry(*key).or_default().state_sends += 1;
-+    }
-+
-     pub(crate) fn record_heal_emitted(key: &ContractKey) {
-         state().entry(*key).or_default().heals_emitted += 1;
-     }
-@@ -5059,7 +5135,8 @@ async fn handle_interest_sync_message(
-                 // the fleet is past the floor, so 95-99% of its sends arrive
-                 // here. Meanwhile a notification ships full bytes
-                 // unconditionally (`send_proactive_summary_notification`), so a
--                // single-entry observation on the digest leg is churn-leg BY
-+                // single-entry observation on the digest leg is churn-leg or a
-+                // check after a subscribe (`SubscribeCheck`, #6841) BY
-                 // CONSTRUCTION and is not the R4b population at all — which is
-                 // why `SummaryObservation::digest` keeps it in separate buckets
-                 // rather than folding it into `*_single`. Do not read this flag
-@@ -5324,7 +5401,8 @@ async fn handle_interest_sync_message(
-                                     // from the full-bytes one: a notification
-     
-```
-
-**File**: `crates/core/src/node/network_bridge/broadcast_queue.rs` (modified, +2/-0)
-```diff
-@@ -6244,6 +6244,8 @@ fn record_delivery_to_interest<T: crate::util::time_source::TimeSource + Sync>(
-     payload_size: usize,
- ) {
-     // Track delta vs full state sends for testing (PR #2763)
-+    #[cfg(any(test, feature = "testing"))]
-+    crate::node::stale_peer_heal_observations::record_state_send(key);
-     if sent_delta {
-         interest_manager.record_delta_send(state_size, payload_size);
-         crate::config::GlobalTestMetrics::record_delta_send(payload_size);
-```
-
-**File**: `crates/core/src/node/network_bridge/outbound_message_mix.rs` (modified, +20/-12)
-```diff
-@@ -134,7 +134,7 @@ pub(crate) enum SummaryObservation {
-     SingleEntryFullBytes,
-     /// Single-entry `SummaryDigests`. Counted SEPARATELY and deliberately: it
-     /// cannot be notification traffic while notifications ship full bytes, so it
--    /// is churn-leg, and merging it into the full-bytes bucket would buy
-+    /// is churn-leg or a check after a subscribe (#6841), and merging it into the full-bytes bucket would buy
-     /// post-R4b series continuity by corrupting the pre-R4b measurement.
-     SingleEntryDigest,
- }
-@@ -471,7 +471,7 @@ const SUMMARIES_WIRE_FORMS: [SummariesWireForm; 2] =
- /// # `request_leg` is EXCLUDED, deliberately
- ///
- /// `SummaryRequest` carries bare 32-bit hashes and no summary entries, so it is
--/// never observed as a comparison. Summing all seven census arms would put a
-+/// never observed as a comparison. Summing all census arms would put a
- /// population in the denominator that the numerator structurally cannot contain,
- /// inflating it and understating notification's share. [`Self::from_census`]
- /// drops it; asserted by `census_denominator_excludes_the_request_leg`.
-@@ -517,6 +517,7 @@ impl FleetSingleEntryTotals {
-                 | SummariesEmitter::ChangeInterestsReply
-                 | SummariesEmitter::Rejection
-                 | SummariesEmitter::SummaryRequestReply
-+                | SummariesEmitter::SubscribeCheck
-                 | SummariesEmitter::Other => {
-                     other_msgs = other_msgs.saturating_add(n);
-                 }
-@@ -602,7 +603,7 @@ pub(crate) struct SummariesDetail {
- /// Kept here rather than on [`SummariesEmitter`] itself: the enum is a
- /// protocol-adjacent type, the index and the field stem are facts about this
- /// rollup's wire-to-telemetry shape.
--const SUMMARIES_ARMS: [SummariesEmitter; 7] = [
-+const SUMMARIES_ARMS: [SummariesEmitter; 8] = [
-     SummariesEmitter::Notification,
-     SummariesEmitter::InterestsReply,
-     SummariesEmitter::ChangeInterestsReply,
-@@ -613,6 +614,8 @@ const SUMMARIES_ARMS: [SummariesEmitter; 7] = [
-     SummariesEmitter::SummaryRequestReply,
-     SummariesEmitter::SummaryRequest,
-     SummariesEmitter::Other,
-+    // Appended for the same reason (#6841).
-+    SummariesEmitter::SubscribeCheck,
- ];
- 
- const fn summaries_index(emitter: SummariesEmitter) -> usize {
-@@ -624,6 +627,7 @@ const fn summaries_index(emitter: SummariesEmitter) -> usize {
-         SummariesEmitter::SummaryRequestReply => 4,
-         SummariesEmitter::SummaryRequest => 5,
-         SummariesEmitter::Other => 6,
-+        SummariesEmitter::SubscribeCheck => 7,
-     }
- }
- 
-@@ -642,6 +646,7 @@ const fn summaries_stem(emitter: SummariesEmitter) -> &'static str {
-         // the request arm. Free to fix now, breaking once emitted.
-         SummariesEmitter::SummaryRequest => "interest_sync_summaries_request_leg",
-         SummariesEmitter::Other => "interest_sync_summaries_other",
-+        SummariesEmitter::SubscribeCheck => "interest_sync_summaries_subscribe_check",
-     }
- }
- 
-@@ -879,8 +884,8 @@ struct Window {
-     /// notification ships full bytes unconditionally today
-     /// (`operations/update.rs::send_proactive_summary_notification`), while
-     /// `ChangeInterestsReply` does route through the version gate — so a
--    /// single-entry observation arriving on the digest leg is churn-leg by
--    /// construction. Folding these into `*_single` would have bought post-R4b
-+    /// single-entry observation arriving on the digest leg is churn-leg, or a
-+    /// check after a subscribe (`SubscribeCheck`, #6841), by construction. Folding these into `*_single` would have bought post-R4b
-     /// series continuity by corrupting the pre-R4b measurement, which is the one
-     /// the build/no-build decision rests on.
-     ///
-@@ -1561,7 +1566,7 @@ fn outbound_mix_json(w: &Window, window_secs: u64) -> serde_json::Value {
-         w.summary_entries_one_sided_single.into(),
-     );
-     // Digest-leg siblings, kept as separate keys rather than merged: today they
--    // are churn-leg traffic and NOT notifications, and after R4b ships the
-+    // are churn-leg traffic and subscribe checks, NOT notifications, and after R4b ships the
-     // notification population moves onto this leg. Emitting both makes that
-     // migration visible in the data instead of something an analyst has to
-     // assume happened.
-@@ -2684,6 +2689,7 @@ mod tests {
-         record_summaries(&mix, SummariesEmitter::SummaryRequestReply, 2, 1600);
-         record_summaries(&mix, SummariesEmitter::SummaryRequest, 5, 3200);
-         record_summaries(&mix, SummariesEmitter::Other, 1, 6400);
-+        record_summaries(&mix, SummariesEmitter::SubscribeCheck, 1, 12_800);
- 
-         let w = mix.take_window();
-         let bytes_of = |e| w.summaries_bytes[summaries_index(e)];
-@@ -2694,6 +2700,7 @@ mod tests {
-         assert_eq!(bytes_of(SummariesEmitter::SummaryRequestReply), 1600);
-         assert_eq!(bytes_of(SummariesEmitter::SummaryRequest), 3200);
-      
-```
-
-**File**: `crates/core/src/node/network_bridge/p2p_protoc/broadcast.rs` (modified, +2/-0)
-```diff
-@@ -1669,6 +1669,8 @@ impl P2pConnManager {
-                     PropagationEvent::SentFull
-                 });
-                 // Track delta vs full state sends for testing (PR #2763)
-+                #[cfg(any(test, feature = "testing"))]
-+                crate::node::stale_peer_heal_observations::record_state_send(&key);
-                 if sent_delta {
-                     op_manager
-                         .interest_manager
-```
-
-**File**: `crates/core/src/operations/subscribe.rs` (modified, +9/-1)
-```diff
-@@ -818,7 +818,7 @@ pub(super) async fn fetch_contract_if_missing(
- /// explicit `subscribe=true` GETs now route through the ordinary subscribe
- /// driver, which reaches this helper.)
- pub(super) async fn finalize_originator_subscribe(
--    op_manager: &OpManager,
-+    op_manager: &std::sync::Arc<OpManager>,
-     key: ContractKey,
-     upstream_addr: std::net::SocketAddr,
-     is_renewal: bool,
-@@ -855,6 +855,7 @@ pub(super) async fn finalize_originator_subscribe(
-     // the same as on main (which never retries early); proving registration
-     // would need a wire-level registration ack (#2524).
-     let provisional = via_bootstrap_gateway || upstream.is_none();
-+    let answered_over_ring = upstream.is_some();
-     if let Some(pkl) = upstream {
-         let peer_key = crate::ring::interest::PeerKey::from(pkl.pub_key);
-         // Refresh-if-present, register-if-absent. A bare `register_peer_interest`
-@@ -961,6 +962,13 @@ pub(super) async fn finalize_originator_subscribe(
-     }
- 
-     take_subscribe_interest(op_manager, key, interest, is_renewal).await;
-+
-+    // `Subscribed` carries no state, so if the upstream already held a newer
-+    // one we would not hear of it (#6841). Only a ring peer can act on the
-+    // check: the upstream resolves us among its own ring connections.
-+    if have_body && answered_over_ring {
-+        crate::node::spawn_subscribe_state_check(op_manager, key, upstream_addr);
-+    }
- }
- 
- /// Who owns the local interest a completed subscribe takes.
-```
-
-**File**: `crates/core/src/operations/subscribe/tests.rs` (modified, +12/-0)
-```diff
-@@ -354,6 +354,18 @@ fn finalize_originator_subscribe_contains_all_required_side_effects() {
-     ] {
-         assert!(take_body.contains(arm), "take_subscribe_interest: {why}");
-     }
-+    // (7) the state check (#6841): last, on first subscribes and renewals alike,
-+    // and only with a body to compare and a ring peer to compare it with.
-+    assert!(
-+        strip(body).ends_with(
-+            "take_subscribe_interest(op_manager,key,interest,is_renewal).await;\
-+             ifhave_body&&answered_over_ring{\
-+             crate::node::spawn_subscribe_state_check(op_manager,key,upstream_addr);}}"
-+        ),
-+        "finalize_originator_subscribe must end with the state check, gated only \
-+         on `have_body && answered_over_ring`: `Subscribed` carries no state, so \
-+         without it a newer state at the upstream waits for the heartbeat (#6841)"
-+    );
- }
- 
- /// Pin: the task-per-tx subscribe driver's `ReplyClass::Subscribed`
-```
-
----
-
-### Incident Patch 2: `8f3f0e8c` (2026-12-27)
-**Commit Message**: fix(hosted): raise per-contract subscriber cap to 4096 with 256 per-user cap (#6956)
-
-**File**: `.claude/rules/code-style.md` (modified, +3/-2)
-```diff
-@@ -157,8 +157,9 @@ CPU (WASM execution), and executor time. Per-key caps prevent
- amplification; per-client caps prevent resource spreading attacks.
- 
- See: executor.rs constants (MAX_SUBSCRIBERS_PER_CONTRACT,
--SUBSCRIBER_NOTIFICATION_CHANNEL_SIZE, MAX_DELTA_COMPUTATIONS_PER_FANOUT,
--FANOUT_WARNING_THRESHOLD, MAX_SUBSCRIPTIONS_PER_CLIENT)
-+MAX_HOSTED_SUBSCRIBERS_PER_CONTRACT, SUBSCRIBER_NOTIFICATION_CHANNEL_SIZE,
-+MAX_DELTA_COMPUTATIONS_PER_FANOUT, FANOUT_WARNING_THRESHOLD,
-+HOSTED_FANOUT_WARNING_THRESHOLD, MAX_SUBSCRIPTIONS_PER_CLIENT)
- and hosting.rs (MAX_DOWNSTREAM_SUBSCRIBERS_PER_CONTRACT)
- ```
- 
-```
-
-**File**: `crates/core/src/client_events.rs` (modified, +292/-31)
-```diff
-@@ -41,7 +41,10 @@ pub(crate) use error::{Error, ensure_peer_ready};
- pub(crate) use proxy::BoxedClient;
- pub use proxy::ClientEventsProxy;
- pub(crate) use types::HostIncomingMsg;
--pub use types::{AuthToken, ClientId, ConnectionScope, HostResult, OpenRequest, RequestId};
-+pub use types::{
-+    AuthToken, ClientId, ConnectionScope, HostNotification, HostResult, OpenRequest, RequestId,
-+    SharedNotification,
-+};
- 
- use either::Either;
- use freenet_stdlib::{
-@@ -131,7 +134,8 @@ async fn register_subscription_listener(
-     op_manager: &Arc<OpManager>,
-     instance_id: ContractInstanceId,
-     client_id: ClientId,
--    subscription_listener: mpsc::Sender<HostResult>,
-+    subscription_listener: mpsc::Sender<HostNotification>,
-+    user: Option<crate::wasm_runtime::UserId>,
-     operation_type: &str,
- ) -> Result<bool, Error> {
-     // The client's `Disconnect` may already have been handled: requests run as
-@@ -160,6 +164,7 @@ async fn register_subscription_listener(
-                 client_id,
-                 summary: None, // No summary for GET/PUT-based subscriptions
-                 subscriber_listener: subscription_listener,
-+                user,
-             },
-             crate::contract::Priority::ClientLocal,
-         )
-@@ -197,14 +202,19 @@ async fn register_subscription_listener(
-         // Forward the underlying RequestError so the client sees the real
-         // reason instead of a generic "unexpected op state".
-         Ok(ContractHandlerEvent::RegisterSubscriberListenerResponse { result: Err(e) }) => {
--            tracing::error!(
--                client_id = %client_id,
--                contract = %instance_id,
--                operation = operation_type,
--                error = %e,
--                phase = "registration_failed",
--                "Subscriber listener registration rejected"
--            );
-+            static REJECTED_LOG: crate::util::log_limiter::LogLimiter =
-+                crate::util::log_limiter::LogLimiter::once_a_minute();
-+            if let Some(suppressed) = REJECTED_LOG.permit() {
-+                tracing::error!(
-+                    client_id = %client_id,
-+                    contract = %instance_id,
-+                    operation = operation_type,
-+                    error = %e,
-+                    suppressed,
-+                    phase = "registration_failed",
-+                    "Subscriber listener registration rejected (logged at most once a minute)"
++            assert_eq!(steps.borrow().join(" "), expected);
++            assert_eq!(result.is_ok(), succeeds, "{expected}");
++            if let Err(e) = result {
++                let e = e.to_string();
++                assert!(
++                    e.contains("pid 42") && e.contains("was not restarted"),
++                    "{e}"
 +                );
 +            }
-             Err(Error::Registration(e))
-         }
-         _ => {
-@@ -1078,8 +1088,9 @@ async fn process_open_request(
-     let fut = async move {
-         let client_id = request.client_id;
-         let request_id = request.request_id;
-+        let subscriber_user = request.user_context.as_ref().map(|u| *u.user_id());
- 
--        let subscription_listener: Option<mpsc::Sender<HostResult>> =
-+        let subscription_listener: Option<mpsc::Sender<HostNotification>> =
-             request.notification_channel.take();
- 
-         match *request.request {
-@@ -1148,6 +1159,7 @@ async fn process_open_request(
-                                     *contract_key.id(),
-                                     client_id,
-                                     sl,
-+                                    subscriber_user,
-                                     "PUT",
-                                 )
-                                 .await?;
-@@ -1740,6 +1752,7 @@ async fn process_open_request(
-                                         *full_key.id(),
-                                         client_id,
-                                         subscription_listener,
-+                                        subscriber_user,
-                                         "local GET",
-                                     )
-                                     .await?
-@@ -1872,6 +1885,7 @@ async fn process_open_request(
-                                     key,
-                                     client_id,
-                                     sl,
-+                                    subscriber_user,
-                                     "GET",
-                                 )
-                                 .await?;
-@@ -2043,6 +2057,7 @@ async fn process_open_request(
-                                     client_id,
-                                     summary,
-                                     subscriber_listener,
-+                                    user: subscriber_user,
-                                 },
-                                 crate::contract::Priority::ClientLocal,
-                             )
-@@ -2092,14 +2107,20 @@ async fn process_open_request(
-                             Ok(ContractHandlerEvent::RegisterSubscriberListenerResponse {
-                                 result: Err(e),
-                             }) => {
--                                tracing::error!(
--                                    client_id = %client_id,
--                                    request_id =
-```
-
-**File**: `crates/core/src/client_events/test.rs` (modified, +1/-1)
-```diff
-@@ -28,7 +28,7 @@ pub struct MemoryEventsGen<R = rand::rngs::SmallRng> {
-     /// Keeps subscription notification receivers alive so the sender half
-     /// (passed as `notification_channel`) isn't immediately broken.
-     #[allow(dead_code)]
--    subscription_receivers: Vec<tokio::sync::mpsc::Receiver<HostResult>>,
-+    subscription_receivers: Vec<tokio::sync::mpsc::Receiver<HostNotification>>,
- }
- 
- impl<R> MemoryEventsGen<R>
-```
-
-**File**: `crates/core/src/client_events/types.rs` (modified, +201/-3)
-```diff
-@@ -1,7 +1,9 @@
- use std::cell::Cell;
- use std::fmt::Display;
--use std::sync::Arc;
-+use std::ops::Deref;
-+use std::sync::{Arc, OnceLock};
- 
-+use bytes::Bytes;
- use freenet_stdlib::{
-     client_api::{ClientError, ClientRequest, HostResponse},
-     prelude::ContractInstanceId,
-@@ -14,6 +16,136 @@ use crate::wasm_runtime::UserSecretContext;
- 
- pub type HostResult = Result<HostResponse, ClientError>;
- 
-+/// A notification payload shared across multiple subscribers via `Arc`.
-+///
-+/// The inner wire encodings (Flatbuffers and Native bincode) are computed lazily
-+/// at most once per fan-out and cached as reference-counted [`Bytes`], so
-+/// fan-outs to up to `MAX_HOSTED_SUBSCRIBERS_PER_CONTRACT` (4096) subscribers do
-+/// not clone contract state or re-serialize the inner payload per recipient.
-+/// Payloads larger than `CHUNK_THRESHOLD` (512 KiB) still encode `StreamChunk`
-+/// envelopes per connection because `stream_id` is connection-local.
-+///
-+/// Because both cached encodings live inside the `Arc` until every recipient
-+/// drops it, a single stalled client on a mixed-encoding node can retain the
-+/// original `HostResult` plus both cached wire buffers per distinct queued
-+/// update, while aggregate memory across many subscribers stays O(1) per update.
-+#[derive(Debug)]
-+pub struct SharedNotification {
-+    result: HostResult,
-+    fbs_bytes: OnceLock<Result<Bytes, Box<ClientError>>>,
-+    native_bytes: OnceLock<Result<Bytes, String>>,
-+}
-+
-+impl SharedNotification {
-+    /// Wrap a [`HostResult`] in a shared notification with empty wire caches.
-+    pub fn new(result: HostResult) -> Arc<Self> {
-+        Arc::new(Self {
-+            result,
-+            fbs_bytes: OnceLock::new(),
-+            native_bytes: OnceLock::new(),
-+        })
-+    }
-+
-+    /// Borrow the underlying [`HostResult`].
-+    pub fn result(&self) -> &HostResult {
-+        &self.result
-+    }
-+
-+    /// Return the Flatbuffers wire encoding for this notification, computing
-+    /// and caching it on first access.
-+    ///
-+    /// Only the first caller's `encode_err` closure runs when `self.result` is
-+    /// `Err`; all callers must pass the same deterministic error encoder
-+    /// (`encode_client_error_fbs`).
-+    pub fn fbs_bytes(
-+        &self,
-+        encode_err: impl FnOnce(&ClientError) -> Vec<u8>,
-+    ) -> Result<Bytes, Box<ClientError>> {
-+        self.fbs_bytes
-+            .get_or_init(|| match &self.result {
-+                Ok(res) => res.clone().into_fbs_bytes().map(Bytes::from),
-+                Err(err) => Ok(Bytes::from(encode_err(err))),
-+            })
-+            .clone()
-+    }
-+
-+    /// Return the Native (bincode) wire encoding for this notification,
-+    /// computing and caching it on first access.
-+    pub fn native_bytes(&self) -> Result<Bytes, String> {
-+        self.native_bytes
-+            .get_or_init(|| {
-+                bincode::serialize(&self.result)
-+                    .map(Bytes::from)
-+                    .map_err(|err| err.to_string())
-+            })
-+            .clone()
-+    }
-+}
-+
-+/// Message carried over a subscriber notification channel.
-+///
-+/// Both variants are pointer-sized (`Box` and `Arc`) so bounded notification
-+/// channels stay compact while full-state fan-outs share one allocation across
-+/// every full-state subscriber.
-+#[derive(Debug, Clone)]
-+pub enum HostNotification {
-+    /// Per-subscriber notification (computed delta, error, or single recipient).
-+    Unique(Box<HostResult>),
-+    /// Shared notification across a multi-subscriber fan-out.
-+    Shared(Arc<SharedNotification>),
-+}
-+
-+impl HostNotification {
-+    /// Wrap a per-recipient notification without shared wire caching.
-+    pub fn unique(result: HostResult) -> Self {
-+        Self::Unique(Box::new(result))
-+    }
-+
-+    /// Wrap a notification in a fresh [`Arc<SharedNotification>`].
-+    pub fn shared(result: HostResult) -> Self {
-+        Self::Shared(SharedNotification::new(result))
-+    }
-+
-+    /// Construct a notification from an existing [`Arc<SharedNotification>`].
-+    pub fn from_shared(shared: Arc<SharedNotification>) -> Self {
-+        Self::Shared(shared)
-+    }
-+
-+    /// Borrow the underlying [`HostResult`].
-+    pub fn as_result(&self) -> &HostResult {
-+        match self {
-+            Self::Unique(res) => res,
-+            Self::Shared(shared) => shared.result(),
 +        }
 +    }
 +
-+    /// Consume this notification and return the owned [`HostResult`], cloning
-+    /// only if other [`Arc`] handles still reference a shared payload.
-+    pub fn into_result(self) -> HostResult {
-+        match self {
-+            Self::Unique(res) => *res,
-+            Self::Shared(shared) => match Arc::try_unwrap(shared) {
-+                Ok(inner) => inner.result,
-+                Err(arc) => arc.result.clone(),
-+            },
+     // =========================================================================
+     // Shared Unix orphan reaper unit & behavioral tests (#3967, #6097)
+     // =========================================================================
+```
+
+**File**: `crates/core/src/bin/commands/service/mac_service.rs` (modified, +28/-1)
+```diff
+@@ -433,8 +433,35 @@ pub(super) fn installed_app(exe: Option<&Path>, folders: &[PathBuf]) -> Option<P
+         })
+ }
+ 
++/// Start `target`; `start_legacy_agent` loads the `install.sh` agent. Refuses
++/// during an update: the updater waits for Freenet to exit, and gives up if it
++/// does not.
++pub(super) fn start<O: MacServiceOps>(
++    ops: &O,
++    self_uid: u32,
++    self_pid: u32,
++    target: StartTarget,
++    start_legacy_agent: impl FnOnce() -> Result<()>,
++) -> Result<()> {
++    let processes = running_processes(ops, self_uid, self_pid)?;
++    anyhow::ensure!(!processes.iter().any(Running::is_updater), UPDATING);
++    let bundle = match target {
++        StartTarget::LegacyAgent => return start_legacy_agent(),
++        StartTarget::App(bundle) => bundle,
++    };
++    if app_is_running(&processes) {
++        anyhow::ensure!(
++            status_report(false, &processes).running,
++            "Freenet.app is running, but its node is not. Choose Start in its menu bar \
++             menu, or run `freenet service restart`."
++        );
++        return Ok(());
++    }
++    open_app_and_wait(ops, &bundle, self_uid, self_pid)
++}
++
+ /// Open the app and wait until it is really running.
+-pub(super) fn open_app_and_wait<O: MacServiceOps>(
++fn open_app_and_wait<O: MacServiceOps>(
+     ops: &O,
+     bundle: &Path,
+     self_uid: u32,
+```
+
+**File**: `crates/core/src/bin/commands/service/mac_service/tests.rs` (modified, +50/-0)
+```diff
+@@ -599,6 +599,56 @@ fn start_prefers_an_installed_agent_then_the_app() {
+     assert!(error.contains("Open Freenet.app"), "{error}");
+ }
+ 
++#[test]
++fn start_opens_the_app_or_loads_the_agent() {
++    let start_with = |mac: &FakeMac, target: StartTarget| {
++        let loaded = Cell::new(false);
++        let result = start(mac, UID, SELF, target, || {
++            loaded.set(true);
++            Ok(())
++        });
++        (result.map_err(|e| e.to_string()), loaded.get())
++    };
++    let app = || StartTarget::App(PathBuf::from("/Applications/Freenet.app"));
++
++    let stopped = FakeMac::default();
++    assert_eq!(start_with(&stopped, app()), (Ok(()), false));
++    assert_eq!(stopped.opened.get(), 1);
++
++    let running = FakeMac::with_app();
++    assert_eq!(start_with(&running, app()), (Ok(()), false));
++    assert_eq!(running.opened.get(), 0, "it already runs");
++
++    let without_node = FakeMac::default();
++    without_node.add(100, 1, APP);
++    let error = start_with(&without_node, app()).0.unwrap_err();
++    assert!(error.contains("its node is not"), "{error}");
++
++    let mac = FakeMac::default();
++    assert_eq!(start_with(&mac, StartTarget::LegacyAgent), (Ok(()), true));
++    assert_eq!(mac.opened.get(), 0);
++}
++
++/// The updater waits for Freenet to exit. Starting it now would make the updater
++/// give up and leave the old version installed.
++#[test]
++fn start_fails_at_once_during_an_update() {
++    let stopped = FakeMac::default();
++    for mac in [stopped, FakeMac::with_app()] {
++        mac.add(80, 1, UPDATER);
++        for target in [
++            StartTarget::LegacyAgent,
++            StartTarget::App(PathBuf::from("/Applications/Freenet.app")),
++        ] {
++            let error = start(&mac, UID, SELF, target, || panic!("loaded the agent"))
++                .unwrap_err()
++                .to_string();
++            assert!(error.contains("is being installed. Try again"), "{error}");
 +        }
++        assert_eq!(mac.opened.get(), 0);
 +    }
 +}
 +
-+impl From<HostResult> for HostNotification {
-+    fn from(result: HostResult) -> Self {
-+        Self::unique(result)
-+    }
-+}
-+
-+impl Deref for HostNot
+ #[test]
+ fn opening_the_app_retries_only_the_transient_launchservices_error() {
+     let app = Path::new("/Applications/Freenet.app");
 ```
 
-**File**: `crates/core/src/client_events/unregister_dispatch_tests.rs` (modified, +26/-12)
+**File**: `crates/core/src/bin/commands/service/macos.rs` (modified, +1/-15)
 ```diff
-@@ -16,7 +16,9 @@ use freenet_stdlib::client_api::{
- use freenet_stdlib::prelude::*;
- use tokio::sync::mpsc;
+@@ -1233,21 +1233,7 @@ pub(crate) fn installed_app() -> Option<PathBuf> {
  
--use super::{ClientId, ConnectionScope, Error, HostResult, OpenRequest, process_open_request};
-+use super::{
-+    ClientId, ConnectionScope, Error, HostNotification, OpenRequest, process_open_request,
-+};
- use crate::config::{ConfigArgs, GlobalExecutor};
- use crate::contract::OperationMode;
- use crate::contract::delegate_app_registry;
-@@ -109,7 +111,7 @@ impl Node {
-         client_id: ClientId,
-         req: DelegateRequest<'static>,
-         scope: ConnectionScope,
--        notification: Option<mpsc::Sender<HostResult>>,
-+        notification: Option<mpsc::Sender<HostNotification>>,
-     ) -> Result<(), Error> {
-         self.send_as(client_id, req, scope, notification, None)
-             .await
-@@ -121,7 +123,7 @@ impl Node {
-         client_id: ClientId,
-         req: DelegateRequest<'static>,
-         app: ContractInstanceId,
--        notification: Option<mpsc::Sender<HostResult>>,
-+        notification: Option<mpsc::Sender<HostNotification>>,
-     ) -> Result<(), Error> {
-         let mut open = OpenRequest::new(client_id, Box::new(ClientRequest::DelegateOp(req)))
-             .with_connection_scope(ConnectionScope::Local)
-@@ -142,7 +144,7 @@ impl Node {
-         client_id: ClientId,
-         req: DelegateRequest<'static>,
-         scope: ConnectionScope,
--        notification: Option<mpsc::Sender<HostResult>>,
-+        notification: Option<mpsc::Sender<HostNotification>>,
-         user: Option<UserSecretContext>,
-     ) -> Result<(), Error> {
-         let mut open = OpenRequest::new(client_id, Box::new(ClientRequest::DelegateOp(req)))
-@@ -165,7 +167,7 @@ struct Registered {
-     key: DelegateKey,
-     params: Vec<u8>,
-     app: ClientId,
--    app_rx: mpsc::Receiver<HostResult>,
-+    app_rx: mpsc::Receiver<HostNotification>,
- }
- 
- async fn register_delegate_and_app(node: &Node, params: &[u8]) -> Registered {
-@@ -221,7 +223,8 @@ async fn register_delegate_and_app_as(
-     .await
-     .expect("the delegate answers");
-     // That request's own reply arrives on the channel; drain it.
--    let reply = app_rx.recv().await.expect("the reply").expect("a success");
-+    let reply = app_rx.recv().await.expect("the reply");
-+    let reply = reply.as_result().as_ref().expect("a success");
-     assert!(
-         matches!(reply, HostResponse::DelegateResponse { .. }),
-         "got {reply:?}"
-@@ -253,7 +256,10 @@ fn assert_push_delivered(r: &mut Registered, after: &str) {
-         "{after}: the app's push registration must still deliver"
-     );
-     let pushed = r.app_rx.try_recv().expect("the push reached the app");
--    assert!(matches!(pushed, Ok(HostResponse::Ok)), "got {pushed:?}");
-+    assert!(
-+        matches!(pushed.as_result(), Ok(HostResponse::Ok)),
-+        "got {pushed:?}"
-+    );
- }
- 
- /// A non-local `UnregisterDelegate` sent through the client dispatch is
-@@ -392,7 +398,7 @@ async fn register_app_as(
-     key: &DelegateKey,
-     params: &[u8],
-     user: &UserSecretContext,
--) -> (ClientId, mpsc::Receiver<HostResult>) {
-+) -> (ClientId, mpsc::Receiver<HostNotification>) {
-     let client = ClientId::next();
-     let (tx, mut rx) = mpsc::channel(16);
-     node.send_as(
-@@ -404,7 +410,8 @@ async fn register_app_as(
-     )
-     .await
-     .expect("the delegate answers");
--    let reply = rx.recv().await.expect("the reply").expect("a success");
-+    let reply = rx.recv().await.expect("the reply");
-+    let reply = reply.as_result().as_ref().expect("a success");
-     assert!(
-         matches!(reply, HostResponse::DelegateResponse { .. }),
-         "got {reply:?}"
-@@ -455,12 +462,18 @@ async fn a_hosted_users_unregister_leaves_other_users_registration_and_delegate(
-         "the other two users still receive pushes"
-     );
-     let pushed = b_rx.try_recv().expect("the push reached the other user");
--    assert!(matches!(pushed, Ok(HostResponse::Ok)), "got {pushed:?}");
-+    assert!(
-+        matches!(pushed.as_result(), Ok(HostResponse::Ok)),
-+        "got {pushed:?}"
-+    );
-     let pushed = r
-         .app_rx
-         .try_recv()
-         .expect("the push reached the third user");
--    assert!(matches!(pushed, Ok(HostResponse::Ok)), "got {pushed:?}");
-+    assert!(
-+        matches!(pushed.as_result(), Ok(HostResponse::Ok)),
-+        "got {pushed:?}"
-+    );
-     node.send_as(
-         ClientId::next(),
-         ask(&r.key, PARAMS),
-@@ -603,7 +616,8 @@ async fn an_apps_unregister_removes_only_its_own_registration() {
-     node.send_from_app(app_client, ask(&r.key, PARAMS), app, Some(tx))
-         .await
-         .expect("the delegate answers the app");
--    let reply = app_rx.recv().await.expect("the reply").expect("a success");
-+    let reply = app_rx.recv().await.expect("the reply");
-+    let reply = reply.as_result().as_ref().expect("a success");
-     assert!(
-         matches!(reply, HostResponse::DelegateResponse { .. }),
-         "got {reply:?}"
-```
-
-**File**: `crates/core/src/client_events/websocket.rs` (modified, +381/-47)
-```diff
-@@ -445,7 +445,9 @@ use crate::{
- };
- 
- use super::chunk_reassembly::{BoundedReassembly, ReassemblyBudget};
--use super::{ClientError, ClientEventsProxy, ClientId, ConnectionScope, HostResult, OpenRequest};
-+use super::{
-+    ClientError, ClientEventsProxy, ClientId, ConnectionScope, HostNotification, OpenRequest,
-+};
- use crate::client_events::user_op_rate_limit::UserOpRateLimiter;
- use crate::contract::delegate_capabilities::is_extension_origin;
- use crate::server::client_api::OriginContractMap;
-@@ -2333,37 +2335,60 @@ async fn websocket_interface(
-             // `None`, the pattern does not match, and select! just disables this
-             // branch for the current pass: a closed listener never ends the
-             // connection.
--            Some(response) = listeners.next(), if !listeners.is_empty() => {
-+            Some(notification) = listeners.next(), if !listeners.is_empty() => {
-                 // `ApplicationMessages` successes arrive via the per-app
-                 // notification listener rather than `process_host_response`.
-                 // Decay any prior backoff streak on success so recovered
-                 // delegates do not remain penalized on long-lived connections.
--                if let Ok(HostResponse::DelegateResponse { key, .. }) = &response {
-+                let response_ref = notification.as_result();
-+                if let Ok(HostResponse::DelegateResponse { key, .. }) = response_ref {
-                     delegate_rate_limiter.record_success(key.bytes());
-                 }
--                match &response {
-+                match response_ref {
-                     Ok(res) => tracing::debug!(response = %res, cli_id = %client_id, "sending notification"),
-                     Err(err) => tracing::debug!(response = %err, cli_id = %client_id, "sending notification error"),
-                 }
--                let stream_content = extract_stream_content(&response);
--                let serialized_res = match conn_state.encoding_protoc {
--                    EncodingProtocol::Flatbuffers => match response {
--                        Ok(res) => match res.into_fbs_bytes() {
-+                let stream_content = extract_stream_content(response_ref);
-+                let serialized_res: bytes::Bytes = match (conn_state.encoding_protoc, notification) {
-+                    (EncodingProtocol::Flatbuffers, HostNotification::Shared(shared)) => {
-+                        match shared.fbs_bytes(encode_client_error_fbs) {
-                             Ok(b) => b,
-                             Err(err) => {
-                                 notify_disconnect(&request_sender, client_id, &auth_token, connection_scope, api_version).await;
-                                 return Err(err.into());
-                             }
--                        },
--                        Err(err) => encode_client_error_fbs(&err),
--                    },
--                    EncodingProtocol::Native => match bincode::serialize(&response) {
--                        Ok(b) => b,
--                        Err(err) => {
--                            notify_disconnect(&request_sender, client_id, &auth_token, connection_scope, api_version).await;
--                            return Err(err.into());
-                         }
--                    },
-+                    }
-+                    (EncodingProtocol::Native, HostNotification::Shared(shared)) => {
-+                        match shared.native_bytes() {
-+                            Ok(b) => b,
-+                            Err(err) => {
-+                                notify_disconnect(&request_sender, client_id, &auth_token, connection_scope, api_version).await;
-+                                return Err(anyhow::anyhow!(err));
-+                            }
-+                        }
-+                    }
-+                    (EncodingProtocol::Flatbuffers, HostNotification::Unique(response)) => {
-+                        match *response {
-+                            Ok(res) => match res.into_fbs_bytes() {
-+                                Ok(b) => bytes::Bytes::from(b),
-+                                Err(err) => {
-+                                    notify_disconnect(&request_sender, client_id, &auth_token, connection_scope, api_version).await;
-+                                    return Err(err.into());
-+                                }
-+                            },
-+                            Err(err) => bytes::Bytes::from(encode_client_error_fbs(&err)),
-+                        }
-+                    }
-+                    (EncodingProtocol::Native, HostNotification::Unique(response)) => {
-+                        match bincode::serialize(&*response) {
-+                            Ok(b) => bytes::Bytes::from(b),
-+                            Err(err) => {
-+                                notify_disconnect(&request_sender, client_id, &auth_token, connection_scope, api_version).await;
-+                                return Err(err.into());
-+ 
-```
-
-**File**: `crates/core/src/contract.rs` (modified, +134/-14)
-```diff
-@@ -8310,6 +8310,7 @@ where
-             client_id,
-             summary,
-             subscriber_listener,
-+            user,
-         } => {
-             // #4681: surface a registration failure to the client instead of
-             // returning a success response that client_events.rs would convert
-@@ -8320,15 +8321,21 @@ where
-                 client_id,
-                 subscriber_listener,
-                 summary,
-+                user,
-             );
-             if let Err(err) = &result {
--                tracing::warn!(
--                    contract = %key,
--                    client = %client_id,
--                    error = %err,
--                    phase = "registration_failed",
--                    "Error registering subscriber listener"
+ #[cfg(target_os = "macos")]
+ fn start(target: StartTarget) -> Result<()> {
+-    match target {
+-        StartTarget::LegacyAgent => start_legacy_agent(),
+-        StartTarget::App(bundle) => with_mac_ops(|ops, uid, pid| {
+-            let processes = mac_service::running_processes(ops, uid, pid)?;
+-            if mac_service::app_is_running(&processes) {
+-                anyhow::ensure!(
+-                    mac_service::status_report(false, &processes).running,
+-                    "Freenet.app is running, but its node is not. Choose Start in its menu bar \
+-                     menu, or run `freenet service restart`."
 -                );
-+                static REG_ERR_LOG: crate::util::log_limiter::LogLimiter =
-+                    crate::util::log_limiter::LogLimiter::once_a_minute();
-+                if let Some(suppressed) = REG_ERR_LOG.permit() {
-+                    tracing::warn!(
-+                        contract = %key,
-+                        client = %client_id,
-+                        error = %err,
-+                        suppressed,
-+                        phase = "registration_failed",
-+                        "Error registering subscriber listener (logged at most once a minute)"
-+                    );
-+                }
-             }
- 
-             // If the caller disconnected, just log and continue.
-@@ -11235,6 +11242,7 @@ mod tests {
-                 client_id: crate::client_events::ClientId::next(),
-                 summary: None,
-                 subscriber_listener: tokio::sync::mpsc::channel(64).0,
-+                user: None,
-             },
-         )
-         .await;
-@@ -13439,6 +13447,7 @@ mod hol_4391_tests {
-     /// success response, which `client_events.rs` converted into a fake
-     /// successful subscribe.
-     #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-+    #[serial_test::serial(subscriber_logs)]
-     async fn register_subscriber_listener_surfaces_registration_failure() {
-         use crate::contract::executor::{ContractExecutor, MAX_SUBSCRIBERS_PER_CONTRACT};
- 
-@@ -13458,6 +13467,7 @@ mod hol_4391_tests {
-                     crate::client_events::ClientId::next(),
-                     tx,
-                     None,
-+                    None,
-                 )
-                 .expect("registration within limit should succeed");
-         }
-@@ -13470,6 +13480,7 @@ mod hol_4391_tests {
-             client_id: crate::client_events::ClientId::next(),
-             summary: None,
-             subscriber_listener: tx,
-+            user: None,
-         };
-         let send_fut = send_halve.send_to_handler(event);
-         let recv_fut = async {
-@@ -13502,6 +13513,115 @@ mod hol_4391_tests {
-         }
-     }
- 
-+    /// Verify that `handle_contract_event` forwards `RegisterSubscriberListener.user`
-+    /// verbatim into `executor().register_contract_notifier`: after saturating
-+    /// one hosted user's 256 slots, a different hosted user succeeds through the
-+    /// handler hop, while the same hosted user hits the per-user cap and a
-+    /// tokenless (`user: None`) caller hits the non-hosted 256 cap.
-+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-+    #[serial_test::serial(subscriber_logs)]
-+    async fn register_subscriber_listener_forwards_hosted_user_to_executor() {
-+        use crate::contract::executor::{ContractExecutor, MAX_SUBSCRIBERS_PER_CONTRACT};
-+        use crate::wasm_runtime::UserSecretContext;
-+
-+        let (mut send_halve, rcv_halve, _) = handler::contract_handler_channel();
-+        let mut handler =
-+            MockWasmContractHandler::new_test(rcv_halve, None, "reg_hosted_hop").await;
-+        let instance_id = *make_contract(b"reg_hosted_hop").key().id();
-+
-+        let user_a = *UserSecretContext::from_token(b"handler-hop-user-a").user_id();
-+        let user_b = *UserSecretContext::from_token(b"handler-hop-user-b").user_id();
-+
-+        let mut receivers = Vec::with_capacity(MAX_SUBSCRIBERS_PER_CONTRACT + 1);
-+        for _ in 0..MAX_SUBSCRIBERS_PER_CONTRACT {
-+            let (tx, rx) = tokio::sync::mpsc::channel(64);
-+            handler
-+                .executor()
-+                .register_contract_notifier(
-+                    instance_id,
-+                    crate::client_events::ClientId::next(),
-+                    tx,
-+                    None,
-+                    Some(user_a),
-+                )
-+                .expect("registration within user_a cap should succeed");
-+            receivers.push(rx);
-+        }
-+
-+        async fn dispatch_reg(
-+            send_halve: &mut handler::ContractHandlerChannel<handler::SenderHalve>,
-+            handler: &mut MockWasmContractHandler,
-+            instance_id: freenet_stdlib::prelude::ContractInstanceId,
-+            user: Option<crate::wasm_runtime::UserId>,
-+        ) -> (
-+            Result<(), Box<freenet_stdlib
-```
-
-**File**: `crates/core/src/contract/capability_loop_tests.rs` (modified, +10/-9)
-```diff
-@@ -3973,7 +3973,7 @@ fn listen(
-     app: Option<ContractInstanceId>,
- ) -> (
-     crate::client_events::ClientId,
--    tokio::sync::mpsc::Receiver<crate::client_events::HostResult>,
-+    tokio::sync::mpsc::Receiver<crate::client_events::HostNotification>,
- ) {
-     let client = crate::client_events::ClientId::next();
-     let (tx, rx) = tokio::sync::mpsc::channel(8);
-@@ -3992,16 +3992,17 @@ fn listen(
+-                return Ok(());
+-            }
+-            mac_service::open_app_and_wait(ops, &bundle, uid, pid)
+-        }),
+-    }
++    with_mac_ops(|ops, uid, pid| mac_service::start(ops, uid, pid, target, start_legacy_agent))
  }
  
- fn payloads(
--    rx: &mut tokio::sync::mpsc::Receiver<crate::client_events::HostResult>,
-+    rx: &mut tokio::sync::mpsc::Receiver<crate::client_events::HostNotification>,
- ) -> Vec<Vec<u8>> {
-     let mut out = Vec::new();
--    while let Ok(Ok(freenet_stdlib::client_api::HostResponse::DelegateResponse {
--        values, ..
--    })) = rx.try_recv()
--    {
--        for v in values {
--            if let OutboundDelegateMsg::ApplicationMessage(m) = v {
--                out.push(m.payload);
-+    while let Ok(msg) = rx.try_recv() {
-+        if let Ok(freenet_stdlib::client_api::HostResponse::DelegateResponse { values, .. }) =
-+            msg.as_result()
-+        {
-+            for v in values {
-+                if let OutboundDelegateMsg::ApplicationMessage(m) = v {
-+                    out.push(m.payload.clone());
-+                }
-             }
-         }
+ #[cfg(target_os = "macos")]
+```
+
+**File**: `crates/core/src/bin/commands/service/purge.rs` (modified, +50/-24)
+```diff
+@@ -1194,16 +1194,62 @@ pub(super) fn service_doctor(system: bool) -> Result<()> {
+         super::install_service(system, false)?;
      }
+ 
+-    // 2. Stop the managed service (best-effort: a wedged install may show the
+-    //    agent as not-running, in which case stop is a no-op we don't want to
+-    //    abort on).
++    stop_reap_and_start(
++        // Elsewhere a stop can fail just because the service is not running.
++        cfg!(target_os = "macos"),
++        || super::stop_service(system),
++        reap_for_doctor,
++        || super::start_service(system),
++    )?;
++
++    if app_only {
++        println!("freenet service doctor: done. Freenet.app has been restarted.");
++    } else {
++        println!("freenet service doctor: done. The service has been re-templated and restarted.");
++    }
++    println!(
++        "If the dashboard still shows an old version, hard-refresh the page to clear cached assets."
++    );
++    Ok(())
++}
++
++/// Steps 2 to 4 of [`service_doctor`]. With `must_stop`, a stop that fails is
++/// tried again after the reap, and nothing is started if it fails again.
++pub(super) fn stop_reap_and_start(
++    must_stop: bool,
++    stop: impl Fn() -> Result<()>,
++    reap: impl FnOnce(),
++    start: impl FnOnce() -> Result<()>,
++) -> Result<()> {
++    // 2. Stop the managed service (best-effort at first: a wedged install may
++    //    show the agent as not-running, in which case stop is a no-op we don't
++    //    want to abort on).
+     println!("  - Stopping the managed service...");
+-    let stopped = super::stop_service(system);
++    let stopped = stop();
+     if let Err(e) = &stopped {
+         println!("    (stop reported: {e} — continuing; the service may already be down)");
+     }
+ 
+     // 3. Reap stale orphans (the step `restart` lacks).
++    reap();
++
++    // Starting would find a Freenet that is still running and call that a
++    // restart. An orphan can be what stopped the first try.
++    if must_stop && stopped.is_err() {
++        stop().map_err(|e| {
++            anyhow::anyhow!(
++                "{e}\nFreenet was not restarted. If it is stopped now, start it with \
++                 `freenet service start`."
++            )
++        })?;
++    }
++
++    // 4. Start fresh so the new wrapper text loads on a clean port.
++    println!("  - Starting the service...");
++    start()
++}
++
++fn reap_for_doctor() {
+     #[cfg(unix)]
+     {
+         let log_dir = doctor_log_dir();
+@@ -1226,26 +1272,6 @@ pub(super) fn service_doctor(system: bool) -> Result<()> {
+         println!("  - Reaping stale 'freenet network' processes...");
+         super::wrapper::kill_stale_freenet_processes(&doctor_log_dir(), None);
+     }
+-
+-    // Starting would find an app that is still running and call that a restart.
+-    // An orphan can be what stopped the first try.
+-    if app_only && stopped.is_err() {
+-        super::stop_service(system)?;
+-    }
+-
+-    // 4. Start fresh so the new wrapper text loads on a clean port.
+-    println!("  - Starting the service...");
+-    super::start_service(system)?;
+-
+-    if app_only {
+-        println!("freenet service doctor: done. Freenet.app has been restarted.");
+-    } else {
+-        println!("freenet service doctor: done. The service has been re-templated and restarted.");
+-    }
+-    println!(
+-        "If the dashboard still shows an old version, hard-refresh the page to clear cached assets."
+-    );
+-    Ok(())
+ }
+ 
+ /// Determine whether the user wants to purge data directories.
+```
+
+**File**: `scripts/macos-url-scheme-e2e.sh` (modified, +18/-3)
+```diff
+@@ -539,8 +539,8 @@ nothing_running || fail "Freenet came back after service stop"
+ if cli service status; then fail "status says the stopped app is running"; fi
+ echo "ok - service stop ends an app opened from Finder"
+ 
+-# 6a2. While the real updater waits to replace the app and reopen it, stop does
+-# nothing and says so. Afterwards it works again.
++# 6a2. While the real updater waits to replace the app and reopen it, stop and
++# start do nothing and say so. Afterwards they work again.
+ start_from_finder
+ staged="$HOME/Applications/.Freenet.app.staging.$$"
+ ditto "$OUT/Freenet.app" "$staged"
+@@ -550,13 +550,15 @@ wait_for 30 grep -q 'Updater started' "$OUT/updater-stop.log" || fail "the updat
+ if cli service stop; then fail "service stop reported success during an update"; fi
+ said 'Try again in a minute' || fail "service stop did not say that an update is being installed"
+ node_answers || fail "service stop stopped the node during an update"
++if cli service start; then fail "service start reported success during an update"; fi
++said 'Try again in a minute' || fail "service start did not say that an update is being installed"
+ pkill -f "$RUN_WRAPPER" # as the app does for a real update
+ wait "$updater" || true # its open can fail with -600, as above
+ grep -q 'Launching new bundle' "$OUT/updater-stop.log" || fail "the update did not finish"
+ start_from_finder
+ cli service stop || fail "service stop failed after an update"
+ nothing_running || fail "service stop left the updated app running"
+-echo "ok - service stop refuses during an update"
++echo "ok - service stop and start refuse during an update"
+ 
+ # 6b. Started by launchd at login.
+ [[ -f "$PLIST" ]] || fail "there is no Launch-at-Login agent to test"
+@@ -693,6 +695,19 @@ cli_bin service restart || fail "service restart failed on the install.sh agent"
+ wait_for 120 node_answers || fail "the install.sh agent did not restart its node"
+ cli_bin service stop || fail "service stop failed on the install.sh agent"
+ if node_answers; then fail "service stop left the install.sh agent's node running"; fi
++# Doctor cannot stop a node someone started by hand, so it must not say that it
++# restarted the service.
++DATA_DIR="$OUT/data" CONFIG_DIR="$OUT/config" FREENET_TELEMETRY_ENABLED=false \
++    "$BIN" network > "$OUT/by-hand-doctor.log" 2>&1 &
++by_hand=$!
++wait_for 120 node_answers || fail "the node started by hand did not start"
++if cli_bin service doctor 2>&1 | tee "$CLI_OUT"; then
++    fail "service doctor succeeded without stopping Freenet"
++fi
++said "kill $by_hand" || fail "service doctor did not name the running node"
++kill -0 "$by_hand" || fail "service doctor killed a node it did not start"
++kill "$by_hand"
++wait "$by_hand" || true
+ cli_bin service start || fail "service start failed after a stop"
+ wait_for 120 node_answers || fail "the install.sh agent did not start its node again"
+ sh "$REPO/scripts/uninstall.sh" --purge || fail "uninstall.sh failed on the install.sh agent"
 ```
 
 ---
 
-### Incident Patch 3: `4f8de139` (2026-12-27)
-**Commit Message**: fix(server): require own origin and JSON content type on pull-import (#6961)
+### Incident Patch 2: `e8648eb2` (2026-12-27)
+**Commit Message**: fix(broadcast): stop GET cache writes from flooding the broadcast queue (#6963)
 
-**File**: `crates/core/src/server/client_api/app_grants.rs` (modified, +3/-11)
+**File**: `.claude/rules/contracts.md` (modified, +4/-1)
 ```diff
-@@ -222,8 +222,8 @@ use tokio_util::sync::CancellationToken;
+@@ -435,7 +435,10 @@ Parameters are charged to the hosting disk tracker with the state.
+ 2. Execute contract with delta
+ 3. Validate new state (contract's validate_state function)
+ 4. Store new state
+-5. Emit BroadcastStateChange if changed
++5. Emit BroadcastStateChange if changed (omitted for fresh `PutOrigin::GetCacheWrite`
++   installs whose committed bytes match the fetched GET payload and for which
++   `!ring.contract_in_use(&key)` at commit time; overwrites/merges of already-hosted
++   state, subscribed contracts, and `PutOrigin::UpdateAutoFetch` still broadcast)
  
- use super::hosted_export::ExportOpManagerHandle;
- use super::permission_prompts::{
--    host_is_loopback, html_escape, origin_is_exactly_same_origin, peer_is_loopback,
--    refuse_when_hosted,
-+    host_is_loopback, html_escape, is_json_content_type, origin_is_exactly_same_origin,
-+    peer_is_loopback, refuse_when_hosted,
- };
- use crate::client_events::AuthToken;
- use crate::contract::delegate_capabilities::{
-@@ -1035,15 +1035,7 @@ fn parse_json_body<T: serde::de::DeserializeOwned>(
-     headers: &HeaderMap,
-     body: &[u8],
- ) -> Result<T, Box<Response>> {
--    let is_json = headers
--        .get(axum::http::header::CONTENT_TYPE)
--        .and_then(|v| v.to_str().ok())
--        .is_some_and(|v| {
--            v.split(';')
--                .next()
--                .is_some_and(|m| m.trim().eq_ignore_ascii_case("application/json"))
--        });
--    if !is_json {
-+    if !is_json_content_type(headers) {
-         return Err(Box::new(refuse(
-             StatusCode::UNSUPPORTED_MEDIA_TYPE,
-             "expected application/json",
+ If validation fails:
+   → Reject update
 ```
 
-**File**: `crates/core/src/server/client_api/bandwidth_limit.rs` (modified, +2/-10)
+**File**: `.claude/rules/operations.md` (modified, +10/-5)
 ```diff
-@@ -16,15 +16,15 @@
- use std::net::SocketAddr;
+@@ -864,7 +864,10 @@ The fields: `client_originated` (a client apply that changed
+ state); `sent_delta` / `sent_full` (handed to the bridge); the skips
+ `skip_summary_equal`, `skip_cached_converged`, `skip_probe_converged`,
+ `skip_empty_delta`, `skip_not_hosted`, `skip_no_address`, `skip_superseded`,
+-`skip_evicted`; `budget_deferred` (first deferral of a #5057 per-contract byte
++`skip_evicted`, `skip_pre_enqueue_converged`; `suppressed_fresh_install_broadcast`
++(logged alongside `skip_pre_enqueue_converged` on `summary_broadcast_filter` and
++per-contract `summary_contract_broadcast_filter` lines when non-zero);
++`budget_deferred` (first deferral of a #5057 per-contract byte
+ budget pacing episode, logged on its own `summary_budget` line when non-zero);
+ `send_failed`; transport `wire_short` (one packet),
+ `wire_stream` and its fate `wire_stream_delivered` / `_failed` /
+@@ -903,8 +906,8 @@ analysis there. Diagnose from the INFO line and telemetry instead:
+   without recording anything while its (contract, peer) pair is busy (a
+   stream keeps it busy for up to `stream_completion_timeout`) or while it
+   waits for the large lane's permits (held up to 120 s each).
+-- All legs of a client update skipped as converged (`skip_summary_equal` and
+-  the like) is suspect: the update changed this node's state, so no peer can
++- All legs of a client update skipped as converged (`skip_summary_equal`,
++  `skip_pre_enqueue_converged`, and the like) is suspect: the update changed this node's state, so no peer can
+   already hold it, and the skip means this node's belief about the peer is
+   stale. Exception: a contract with a lossy summary (two states can share
+   one) can legitimately match. (The #6143 root cause was transport stream ids,
+@@ -986,8 +989,10 @@ modifying `NeighborHostingManager` or `advertised_cohost_pub_keys`.
  
- use axum::extract::{ConnectInfo, DefaultBodyLimit};
--use axum::http::{HeaderMap, StatusCode};
-+use axum::http::StatusCode;
- use axum::response::{IntoResponse, Response};
- use axum::routing::post;
- use axum::{Json, Router};
- use serde::{Deserialize, Deserializer, Serialize};
- 
- use super::hosted_export::ExportOpManagerHandle;
- use super::hosted_import::{import_gate_or_reject, refuse_on_hosted_node};
--use super::permission_prompts::origin_is_exactly_same_origin;
-+use super::permission_prompts::{is_json_content_type, origin_is_exactly_same_origin};
- use super::{ApiVersion, OriginContractMap};
- use crate::server::{AllowedHosts, AllowedSourceCidrs};
- use crate::transport::live_bandwidth::LiveBandwidthError;
-@@ -71,14 +71,6 @@ pub(super) fn routes(version: ApiVersion) -> Router {
-         .layer(DefaultBodyLimit::max(MAX_REQUEST_BYTES))
- }
- 
--fn is_json_content_type(headers: &HeaderMap) -> bool {
--    headers
--        .get(axum::http::header::CONTENT_TYPE)
--        .and_then(|v| v.to_str().ok())
--        .and_then(|v| v.split(';').next())
--        .is_some_and(|media| media.trim().eq_ignore_ascii_case("application/json"))
--}
--
- async fn set_bandwidth_limit_handler(req: axum::extract::Request) -> Response {
-     if refuse_on_hosted_node(req.extensions()).is_some() {
-         return (
+ Key invariants:
+ - `CoveredPeers` (#5147) in `handle_broadcast_state_change` is built from
+-  `eager_targets` only; lazy targets are excluded because they only receive a
+-  delayed `OfferState` (`IHAVE`) rather than the payload.
++  `eager_targets` only, BEFORE `filter_converged_eager_targets` runs so
++  already-converged eager peers stay covered and are not relayed back; lazy
++  targets are excluded because they only receive a delayed `OfferState`
++  (`IHAVE`) rather than the payload.
+ - Do not auto-promote a lazy peer inside `partition_targets` when
+   `eager_targets` is empty (normal for a leaf in a cycle once the inbound
+   sender is excluded). Enforce `MIN_EAGER_PEERS = 1` over the full connected
 ```
 
-**File**: `crates/core/src/server/client_api/hosted_import.rs` (modified, +19/-9)
+**File**: `crates/core/src/contract.rs` (modified, +761/-4)
 ```diff
-@@ -30,10 +30,10 @@
- //! HTTP API. The receiving node is a NORMAL single-user node (hosted mode OFF)
- //! importing into [`crate::wasm_runtime::secrets_store::SecretScope::Local`], so
- //! it does NOT reuse the hosted-export token gate (which needs hosted ON + a
--//! per-user token). Instead it must be reachable ONLY from the node's own
--//! dashboard/shell origin over loopback — NEVER from a per-contract `AuthToken`
--//! origin or a sandboxed contract iframe. The gate ([`import_gate_or_reject`])
--//! enforces, in order:
-+//! per-user token). Instead it must be reachable ONLY over loopback, from a
-+//! trusted origin and with the bundle key header — NEVER from a per-contract
-+//! `AuthToken` origin or a sandboxed contract iframe. The gate
-+//! ([`import_gate_or_reject`]) enforces, in order:
- //!
- //! 1. **Loopback source IP**, read from the kernel-set `ConnectInfo<SocketAddr>`
- //!    (not spoofable off-host). A MISSING `ConnectInfo` (only in unit tests that
-@@ -180,8 +180,15 @@ pub(crate) fn refuse_on_hosted_node(extensions: &axum::http::Extensions) -> Opti
- ///
- /// `pub(crate)` so the magic-link migration's local `pull-import` endpoint
- /// (`hosted_migrate`) — which also WRITES secrets into the local store from a
--/// same-origin dashboard POST — reuses this EXACT gate rather than duplicating
-+/// same-origin dashboard POST — starts from this gate rather than duplicating
- /// (and drifting from) the loopback + trusted-origin + no-contract-token checks.
-+///
-+/// The origin check here accepts any trusted origin, not only the node's own.
-+/// `POST /import` also requires the [`BUNDLE_KEY_HEADER`] header. An endpoint
-+/// with no such header must add
-+/// [`super::permission_prompts::origin_is_exactly_same_origin`] and
-+/// [`super::permission_prompts::is_json_content_type`] after this gate, as
-+/// `pull-import`, `bandwidth_limit` and `telemetry` do.
- pub(crate) fn import_gate_or_reject(
-     headers: &HeaderMap,
-     source_ip: Option<IpAddr>,
-@@ -243,8 +250,9 @@ pub(crate) fn import_gate_or_reject(
-     // `freenet secrets import --live` CLI, curl in a migration script) omits it
-     // entirely. "Reject when missing" would break those clients; "enforce only
-     // when present" is weaker and needs a deliberate call. Left as a follow-up
--    // decision rather than a silent default. Until then the Origin gate (#2) is
--    // the CSRF boundary.
-+    // decision rather than a silent default. Until then the CSRF boundary is the
-+    // Origin gate (#2) plus what each endpoint requires after it (see the doc
-+    // comment above).
- 
-     Ok(())
- }
-@@ -541,8 +549,8 @@ mod tests {
- 
-     /// On a hosted node the live import and the migration pull-import are
-     /// refused, from a request that would otherwise pass their gate (loopback
--    /// source, localhost origin). On a node that is not hosted the same
--    /// request is not refused by this rule.
-+    /// source, the node's own origin, JSON). On a node that is not hosted the
-+    /// same request is not refused by this rule.
-     ///
-     /// FALSIFY by removing the `refuse_on_hosted_node` call from either
-     /// handler: that route answers with something else.
-@@ -553,7 +561,9 @@ mod tests {
- 
-         let request = |path: &str| {
-             axum::http::Request::post(path)
-+                .header("host", "localhost")
-                 .header("origin", "http://localhost")
-+                .header("content-type", "application/json")
-                 .extension(ConnectInfo(SocketAddr::from(([127, 0, 0, 1], 40000))))
-                 .body(Body::empty())
-                 .unwrap()
-```
-
-**File**: `crates/core/src/server/client_api/hosted_migrate.rs` (modified, +190/-11)
-```diff
-@@ -25,11 +25,13 @@
- //!    defeating drive-by / CSRF navigation to the link.
- //!
- //! 4. **Local PULL-IMPORT** — `POST /v{1,2}/hosted/pull-import` (on the user's
--//!    own peer). Gated by the SAME loopback + trusted-origin gate as the live
--//!    import (`hosted_import`), so only the node's own dashboard/confirmation
--//!    page can drive it. Fetches the bundle over HTTPS from an ALLOWLISTED
--//!    source (`web.freenet.org` or `try.freenet.org`, https, default port) — a strict SSRF
--//!    guard — then imports it into `Local` with `overwrite=false`
-+//!    own peer). Passes the live import's gate (`hosted_import`: loopback,
-+//!    trusted origin, no per-contract token), then requires the node's own exact
-+//!    origin and a JSON content type, as `bandwidth_limit` and `telemetry` do,
-+//!    so in a browser only a page on the node's own origin can drive it.
-+//!    Fetches the bundle over HTTPS from an ALLOWLISTED source
-+//!    (`web.freenet.org` or `try.freenet.org`, https, default port) — a strict SSRF guard — then
-+//!    imports it into `Local` with `overwrite=false`
- //!    (NON-DESTRUCTIVE: a secret already present locally is kept and reported
- //!    in `skipped`, never clobbered; a delegate's own list of what it holds is
- //!    combined with the bundle's instead, so the app can find the moved data).
-@@ -83,6 +85,7 @@ use super::hosted_import::{
-     BUNDLE_KEY_HEADER, BUNDLE_KEY_KIND_HEADER, MAX_IMPORT_BUNDLE_BYTES, import_gate_or_reject,
-     run_import,
- };
-+use super::permission_prompts::{is_json_content_type, origin_is_exactly_same_origin};
- use super::{ApiVersion, OriginContractMap};
- 
- /// How long a minted migration pull token stays valid. A focused "do it now"
-@@ -590,9 +593,9 @@ struct PullImportRequest {
+@@ -250,6 +250,9 @@ struct DeferredResume {
+     /// `true` for PUT (build `PutResponse`), `false` for UPDATE
+     /// (build `UpdateResponse`).
+     is_put: bool,
++    /// Broadcast policy carried from the original event so a deferred
++    /// `PutOrigin::GetCacheWrite` preserves broadcast suppression across resume.
++    broadcast_policy: executor::UpsertBroadcastPolicy,
+     /// The states fetched off-loop, or `Err` if the fetch failed/timed out
+     /// (→ resume surfaces `MissingRelated`).
+     fetched: Result<Vec<(ContractInstanceId, WrappedState)>, ExecutorError>,
+@@ -292,6 +295,7 @@ struct ResumePayload {
+     related_contracts: RelatedContracts<'static>,
+     code: Option<ContractContainer>,
+     is_put: bool,
++    broadcast_policy: executor::UpsertBroadcastPolicy,
  }
  
- /// `POST /v{1,2}/hosted/pull-import` — the local peer fetches the bundle from
--/// the allowlisted hosting node and imports it (non-destructively). Gated by the
--/// SAME loopback + trusted-origin gate as the live import, so only the node's
--/// own confirmation page can drive it.
-+/// the allowlisted hosting node and imports it (non-destructively). Requires the
-+/// live import's gate, the node's own exact origin and a JSON content type, all
-+/// before the body is read or anything is fetched.
- async fn pull_import_handler(req: axum::extract::Request) -> Response {
-     // The pull-import writes the node-local scope, like the live import.
-     if let Some(refused) = super::hosted_import::refuse_on_hosted_node(req.extensions()) {
-@@ -609,9 +612,9 @@ async fn pull_import_handler(req: axum::extract::Request) -> Response {
-     let allowed_source_cidrs = parts.extensions.get::<AllowedSourceCidrs>();
-     let origin_contracts = parts.extensions.get::<OriginContractMap>();
+ impl ResumeGuard {
+@@ -321,6 +325,7 @@ impl ResumeGuard {
+             related_contracts,
+             code,
+             is_put,
++            broadcast_policy,
+         } = p;
+         if resume_tx
+             .send(DeferredResume {
+@@ -330,6 +335,7 @@ impl ResumeGuard {
+                 related_contracts,
+                 code,
+                 is_put,
++                broadcast_policy,
+                 fetched,
+             })
+             .is_err()
+@@ -5089,6 +5095,7 @@ where
+         mut related_contracts,
+         code,
+         is_put,
++        broadcast_policy,
+         fetched,
+     } = resume;
  
--    // Reuse the live-import gate verbatim: loopback + trusted first-party origin
--    // + no per-contract token. This is what makes the pull-import CSRF-safe (a
--    // sandboxed contract iframe presents Origin: null and is rejected).
-+    // The live-import gate: loopback + trusted origin + no per-contract token (a
-+    // sandboxed contract iframe presents Origin: null and is rejected). The two
-+    // checks after it narrow this to the node's own origin.
-     if let Err((status, reason)) = import_gate_or_reject(
-         headers,
-         source_ip,
-@@ -624,6 +627,28 @@ async fn pull_import_handler(req: axum::extract::Request) -> Response {
-         return (status, reason).into_response();
+@@ -5132,7 +5139,13 @@ where
+             // wait never re-enters the loop.
+             let result = match contract_handler
+                 .executor()
+-                .upsert_contract_state_deferrable(key, update, related_contracts, code)
++                .upsert_contract_state_deferrable_with_policy(
++                    key,
++                    update,
++                    related_contracts,
++                    code,
++                    broadcast_policy,
++                )
+                 .instrument(tracing::info_span!("upsert_contract_state_resumed", %key))
+                 .await
+             {
+@@ -5231,6 +5244,7 @@ async fn maybe_defer_upsert<CH>(
+     // ([`PutOrigin::RelayedPutStore`]). Set from the event's own provenance,
+     // never from its scheduling priority, which GET cache writes share.
+     refuse_related_deferral: bool,
++    broadcast_policy: executor::UpsertBroadcastPolicy,
+ ) -> DeferStep
+ where
+     CH: ContractHandler + Send + 'static,
+@@ -5241,19 +5255,26 @@ where
+         return DeferStep::Completed(
+             contract_handler
+                 .executor()
+-                .upsert_contract_state(key, update, related_contracts, code)
++                .upsert_contract_state_with_policy(
++                    key,
++                    update,
++                    related_contracts,
++                    code,
++                    broadcast_policy,
++                )
+                 .instrument(tracing::info_span!("upsert_contract_state", %key))
+                 .await,
+         );
+     };
+ 
+     let outcome = contract_handler
+         .executor()
+-        .upsert_contract_state_deferrable(
++        .upsert_contract_state_deferrable_with_policy(
+             key,
+             update.clone(),
+             related_contracts.clone(),
+             code.clone(),
++            broadcast_policy,
+         )
+         .instrument(tracing::info_span!("upsert_contract_state_deferrable", %key))
+         .await;
+@@ -5329,7 +5350,13 @@ where
+         return DeferStep::Completed(
+             contract_handler
+                 .executor()
+-                .upsert_contract_state(key, update, related_contracts, code)
++                .upsert_contract_state_with_policy(
++                    key,
++                    update,
++                    related_contracts,
++                    code,
++                    broadcast_policy,
++                )
+                 .instrument(tracing::info_span!("upsert_contract_state", %key))
+                 .await,
+         );
+@@ -5369,6 +5396,7 @@ where
+         related_contracts,
+         code,
+         is_put,
++        broadcast_policy,
+     });
+     GlobalExecutor::spawn(async move {
+         // Held for the life of the deferral.
+@@ -7972,6 +8000,11 @@ where
+                 contract,
+                 true,
+                 origin == PutOrigin::RelayedPutStore,
++                if origin == PutOrigin::GetCacheWrite {
++                    executor::UpsertBroadcastPolicy::SuppressFreshInstall
++                } else {
++                    executor::UpsertBroadcastPolicy::Always
++                },
+             )
+             .await
+             {
+@@ -8107,6 +8140,7 @@ where
+                 None,
+                 false,
+                 false,
++                executor::UpsertBroadcastPolicy::Always,
+             )
+             .await
+             {
+@@ -12403,6 +12437,724 @@ mod hol_4391_tests {
+         handle.abort();
      }
  
-+    // The live import also needs a bundle key header; this endpoint does not, so
-+    // it requires the exact origin and a JSON body, as `bandwidth_limit` and
-+    // `telemetry` do.
-+    if !origin_is_exactly_same_origin(headers) {
-+        tracing::warn!(
-+            source_ip = ?source_ip,
-+            "Rejected migration pull-import: Origin is not the node's own"
-+        );
-+        return (
-+            StatusCode::FORBIDDEN,
-+            "import must come from this node's own import page",
-+        )
-+            .into_response();
-+    }
-+    if !is_json_content_type(headers) {
-+        return (
-+            StatusCode::UNSUPPORTED_MEDIA_TYPE,
-+            "Content-Type must be application/json",
-+        )
-+            .into_response();
-+    }
-+
-     let op_manager = parts
-         .extensions
-         .get::<ExportOpManagerHandle>()
-@@ -823,6 +848,160 @@ mod tests {
-         UserId::new([tag; 32])
-     }
- 
-+    /// POST a well-formed pull-import body through the `version` router from a
-+    /// loopback connection, returning the status and body text.
-+    ///
-+    /// No node is registered behind this router, so a request that passes every
-+    /// check answers 503 from the readiness step. That step runs before the body
-+    /// is read and before any fetch, so a 403 or 415 here was decided earlier
-+    /// than both.
-+    async fn post_pull_import(
-+        version: ApiVersion,
-+        host: &str,
-+        origin: Option<&str>,
-+        content_type: Option<&str>,
-+    ) -> (StatusCode, Stri
++    async fn build_op_manager_for_gcw(
++        id: &str,
++    ) -> (
++        Arc<crate::node::OpManager>,
++        crate::node::EventLoopNotificationsRecei
 ```
 
-**File**: `crates/core/src/server/client_api/permission_prompts.rs` (modified, +18/-4)
+**File**: `crates/core/src/contract/executor.rs` (modified, +64/-4)
 ```diff
-@@ -1336,10 +1336,14 @@ fn origin_matches_allowed_host(
- /// True iff the request carries an `Origin` whose authority is byte-equal
- /// (case-insensitively) to its `Host` header — i.e. exact same-origin.
- ///
--/// This is STRICTER than [`is_caller_trusted`] and exists solely for the
--/// permission-event WebSocket. `is_origin_trusted` accepts any localhost
--/// origin on ANY port, and on the SSE path that leniency was harmless because
--/// the trusted branch deliberately sets no `Access-Control-Allow-Origin` (see
-+/// This is STRICTER than [`is_caller_trusted`]. It was written for the
-+/// permission-event WebSocket, which the rest of this comment describes; the
-+/// node's own state-changing JSON endpoints (`bandwidth_limit`, `telemetry` and
-+/// the pull-import in `hosted_migrate`) and the approve and revoke actions in
-+/// `app_grants` require it too.
-+///
-+/// `is_origin_trusted` accepts any localhost origin on ANY port, and on the SSE
-+/// path that leniency was harmless because the trusted branch deliberately sets no `Access-Control-Allow-Origin` (see
- /// the rationale on [`pending_prompts`]): a page on `http://localhost:3000`
- /// passed the server gate but the BROWSER withheld the body. CORS was doing
- /// the real enforcement.
-@@ -1392,6 +1396,16 @@ pub(super) fn origin_is_exactly_same_origin(headers: &HeaderMap) -> bool {
-     origin_scheme_matches_forwarded_proto(headers, origin)
+@@ -1120,6 +1120,25 @@ pub(crate) enum UpsertResult {
+     CurrentWon(WrappedState),
  }
  
-+/// True iff the request declares its body as `application/json` (parameters such
-+/// as `charset` are allowed). A missing `Content-Type` is not JSON.
-+pub(super) fn is_json_content_type(headers: &HeaderMap) -> bool {
-+    headers
-+        .get(axum::http::header::CONTENT_TYPE)
-+        .and_then(|v| v.to_str().ok())
-+        .and_then(|v| v.split(';').next())
-+        .is_some_and(|media| media.trim().eq_ignore_ascii_case("application/json"))
++/// Controls whether a committed upsert emits the network `BroadcastStateChange`
++/// fan-out leg (leg 4 of `finalize_state_commit`). Local fan-out legs
++/// (telemetry, WebSocket clients, subscribed delegates) always run.
++#[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
++pub(crate) enum UpsertBroadcastPolicy {
++    /// Always emit `BroadcastStateChange` when state is stored or updated.
++    #[default]
++    Always,
++    /// Suppress `BroadcastStateChange` only on a fresh initial install
++    /// (`is_new_contract`) whose committed state is byte-identical to the
++    /// incoming full state AND for which `!ring.contract_in_use(&key)` at
++    /// commit time (e.g. cold `PutOrigin::GetCacheWrite`, where the network
++    /// already holds that state and no local client or downstream peer is
++    /// subscribed to this node for the contract). Overwrites, CRDT merges,
++    /// corrupted-state recoveries, and installs for already-subscribed
++    /// contracts always broadcast so downstream subscribers do not stay stuck.
++    SuppressFreshInstall,
 +}
 +
- /// The `Host` header carries no scheme, so an authority comparison alone treats
- /// `http://h` and `https://h` as the same origin. They are NOT the same origin,
- /// and on the reverse-proxy deployment `config.rs` documents as supported the
-```
-
-**File**: `crates/core/src/server/client_api/telemetry.rs` (modified, +2/-10)
-```diff
-@@ -16,15 +16,15 @@
- use std::net::SocketAddr;
+ /// Outcome of a *deferrable* upsert (see
+ /// [`ContractExecutor::upsert_contract_state_deferrable`]).
+ ///
+@@ -1184,6 +1203,22 @@ pub(crate) trait ContractExecutor: Send + 'static {
+         code: Option<ContractContainer>,
+     ) -> impl Future<Output = Result<UpsertResult, ExecutorError>> + Send;
  
- use axum::extract::{ConnectInfo, DefaultBodyLimit};
--use axum::http::{HeaderMap, StatusCode};
-+use axum::http::StatusCode;
- use axum::response::{IntoResponse, Response};
- use axum::routing::post;
- use axum::{Json, Router};
- use serde::{Deserialize, Serialize};
- 
- use super::hosted_export::ExportOpManagerHandle;
- use super::hosted_import::{import_gate_or_reject, refuse_on_hosted_node};
--use super::permission_prompts::origin_is_exactly_same_origin;
-+use super::permission_prompts::{is_json_content_type, origin_is_exactly_same_origin};
- use super::{ApiVersion, OriginContractMap};
- use crate::server::{AllowedHosts, AllowedSourceCidrs};
- 
-@@ -53,14 +53,6 @@ pub(super) fn routes(version: ApiVersion) -> Router {
-         .layer(DefaultBodyLimit::max(MAX_REQUEST_BYTES))
- }
- 
--fn is_json_content_type(headers: &HeaderMap) -> bool {
--    headers
--        .get(axum::http::header::CONTENT_TYPE)
--        .and_then(|v| v.to_str().ok())
--        .and_then(|v| v.split(';').next())
--        .is_some_and(|media| media.trim().eq_ignore_ascii_case("application/json"))
--}
--
- async fn set_telemetry_preference_handler(req: axum::extract::Request) -> Response {
-     if refuse_on_hosted_node(req.extensions()).is_some() {
-         return (
-```
-
-**File**: `crates/core/tests/playwright/tests/hosted-import-page.spec.ts` (modified, +19/-3)
-```diff
-@@ -1,9 +1,9 @@
- import { test, expect, type Page } from "@playwright/test";
- 
- // The "Move to my peer" confirmation page, `/hosted/import`: what it tells the
--// user after the import. The import itself is stubbed, because the node pulls
--// only from the public hosting node. What the node does with a bundle is
--// covered by the `secret_export` unit tests.
-+// user after the import. The import itself is stubbed (except in the last test),
-+// because the node pulls only from the public hosting node. What the node does
-+// with a bundle is covered by the `secret_export` unit tests.
- 
- const shellUrl = process.env.FREENET_SHELL_URL;
- 
-@@ -68,4 +68,20 @@ test.describe("hosted import page", () => {
-     await expect(status).toHaveText("node is busy; retry the import shortly");
-     await expect(page.locator("#import-btn")).toBeEnabled();
-   });
++    /// Like [`upsert_contract_state`](Self::upsert_contract_state), with an explicit
++    /// [`UpsertBroadcastPolicy`] controlling leg 4 (`BroadcastStateChange`) of
++    /// `finalize_state_commit`. Local fan-out legs (telemetry, WebSocket clients,
++    /// subscribed delegates) always run.
++    ///
++    /// Required (no default body) so no `ContractExecutor` implementation can
++    /// silently drop `broadcast_policy`.
++    fn upsert_contract_state_with_policy(
++        &mut self,
++        key: ContractKey,
++        update: Either<WrappedState, StateDelta<'static>>,
++        related_contracts: RelatedContracts<'static>,
++        code: Option<ContractContainer>,
++        broadcast_policy: UpsertBroadcastPolicy,
++    ) -> impl Future<Output = Result<UpsertResult, ExecutorError>> + Send;
 +
-+  // Not stubbed: the node answers. It checks the source only after the origin
-+  // and content type, so this reason means the page's own request passed both.
-+  // The source is not a hosting node, so nothing is fetched.
-+  test("the page's own request passes the node's request checks", async ({
-+    page,
-+  }) => {
-+    const url = new URL("/hosted/import", shellUrl!);
-+    url.searchParams.set("source", "https://example.com");
-+    url.searchParams.set("pt", "abc123");
-+    await page.goto(url.href);
-+    await page.locator("#import-btn").click();
-+    await expect(page.locator("#status")).toHaveText(
-+      "migration source is not an allowed origin",
-+    );
-+  });
- });
+     /// Like [`upsert_contract_state`](Self::upsert_contract_state), but when the
+     /// upsert needs related contracts that are not held locally, it does NOT
+     /// await the network GET inline. Instead it rolls back any partial work and
+@@ -1211,6 +1246,30 @@ pub(crate) trait ContractExecutor: Send + 'static {
+         }
+     }
+ 
++    /// Like [`upsert_contract_state_deferrable`](Self::upsert_contract_state_deferrable),
++    /// with an explicit [`UpsertBroadcastPolicy`] controlling leg 4
++    /// (`BroadcastStateChange`) of `finalize_state_commit`.
++    fn upsert_contract_state_deferrable_with_policy(
++        &mut self,
++        key: ContractKey,
++        update: Either<WrappedState, StateDelta<'static>>,
++        related_contracts: RelatedContracts<'static>,
++        code: Option<ContractContainer>,
++        broadcast_policy: UpsertBroadcastPolicy,
++    ) -> impl Future<Output = Result<UpsertOutcome, ExecutorError>> + Send {
++        async move {
++            self.upsert_contract_state_with_policy(
++                key,
++                update,
++                related_contracts,
++                code,
++                broadcast_policy,
++            )
++            .await
++            .map(UpsertOutcome::Completed)
++        }
++    }
++
+     fn register_contract_notifier(
+         &mut self,
+         key: ContractInstanceId,
+@@ -1911,10 +1970,11 @@ pub(crate) type DeltaCache = ByteBoundedLruCache<(ContractKey, u64, u64), StateD
+ ///
+ /// The mutex is held ONLY for one lookup (with the clone of the hit) or one
+ /// insert — never across a WASM call, a state load, or an `.await`. Nothing else
+-/// is locked while it is held, so there is no ordering to violate. In
+-/// production every access comes from the serialized contract loop, so the lock
+-/// is uncontended; it exists so the shared cache is sound regardless (off-loop
+-/// work such as the hosted secret export also holds an executor).
++/// is locked while it is held, so there is no ordering to violate. Most writes
++/// and reads come from the serialized contract loop; `OpManager::cached_summary_for_state`
++/// also takes a brief read-only `peek` + clone on the network loop for
++/// pre-enqueue convergence filtering, and off-loop work such as the hosted
++/// secret export also holds an executor.
+ pub(crate) type SharedSummaryCache = Arc<std::sync::Mutex<SummaryCache>>;
+ 
+ /// Delta twin of [`SharedSummaryCache`]; same locking rule.
+```
+
+**File**: `crates/core/src/contract/executor/mock_runtime.rs` (modified, +50/-1)
+```diff
+@@ -388,6 +388,8 @@ where
+         // Emit BSC so the update propagates to subscribers at each hop.
+         // Without this, `return self.apply_crdt_full_state(...)` in
+         // upsert_contract_state bypasses the BSC emission after the match.
++        // `apply_crdt_full_state` only runs when `current_state` already exists,
++        // so `SuppressFreshInstall` never suppresses broadcasts here.
+         if let Ok(ref upsert_result) = result {
+             match upsert_result {
+                 UpsertResult::Updated(state) | UpsertResult::CurrentWon(state) => {
+@@ -539,12 +541,35 @@ where
+     }
+ 
+     async fn upsert_contract_state(
++        &mut self,
++        key: ContractKey,
++        state: Either<WrappedState, StateDelta<'static>>,
++        related_contracts: RelatedContracts<'static>,
++        code: Option<ContractContainer>,
++    ) -> Result<UpsertResult, ExecutorError> {
++        self.upsert_contract_state_with_policy(
++            key,
++            state,
++            related_contracts,
++            code,
++            super::UpsertBroadcastPolicy::Always,
++        )
++        .await
++    }
++
++    async fn upsert_contract_state_with_policy(
+         &mut self,
+         key: ContractKey,
+         state: Either<WrappedState, StateDelta<'static>>,
+         _related_contracts: RelatedContracts<'static>,
+         code: Option<ContractContainer>,
++        broadcast_policy: super::UpsertBroadcastPolicy,
+     ) -> Result<UpsertResult, ExecutorError> {
++        let incoming_full_state = match &state {
++            Either::Left(s) => Some(s.clone()),
++            Either::Right(_) => None,
++        };
++        let mut was_new_contract = false;
+         // Mock runtime implements a simple CRDT-like merge strategy to ensure
+         // deterministic convergence in simulation tests:
+         // - Compare incoming state with current state using blake3 hash
+@@ -593,6 +618,7 @@ where
+                     }
+                     Err(_) => {
+                         // No existing state - store the incoming state
++                        was_new_contract = true;
+                         self.state_store
+                             .store(key, incoming_state.clone(), contract.params().into_owned())
+                             .await
+@@ -742,7 +768,30 @@ where
+         // Echo-back prevention is handled by summary comparison in p2p_protoc.
+         if let Ok(ref upsert_result) = result {
+             match upsert_result {
+-                UpsertResult::Updated(state) | UpsertResult::CurrentWon(state) => {
++                UpsertResult::Updated(state) => {
++                    let in_use = self
++                        .op_manager
++                        .as_ref()
++                        .is_some_and(|op| op.ring.contract_in_use(&key));
++                    let suppress = !in_use
++                        && was_new_contract
++                        && broadcast_policy == super::UpsertBroadcastPolicy::SuppressFreshInstall
++                        && incoming_full_state
++                            .as_ref()
++                            .is_some_and(|inc| state.as_ref() == inc.as_ref());
++                    if suppress {
++                        if let Some(op_manager) = &self.op_manager {
++                            crate::operations::update::propagation_stats::record_propagation_event(
++                                op_manager,
++                                key.id(),
++                                crate::operations::update::propagation_stats::PropagationEvent::SuppressedFreshInstallBroadcast,
++                            );
++                        }
++                    } else {
++                        self.broadcast_state_change(key, state).await;
++                    }
++                }
++                UpsertResult::CurrentWon(state) => {
+                     self.broadcast_state_change(key, state).await;
+                 }
+                 UpsertResult::NoChange => {}
+```
+
+**File**: `crates/core/src/contract/executor/mock_wasm_runtime.rs` (modified, +48/-2)
+```diff
+@@ -1492,6 +1492,24 @@ impl ContractExecutor for Executor<MockWasmRuntime, MockStateStorage> {
+             .await
+     }
+ 
++    async fn upsert_contract_state_with_policy(
++        &mut self,
++        key: ContractKey,
++        update: Either<WrappedState, StateDelta<'static>>,
++        related_contracts: RelatedContracts<'static>,
++        code: Option<ContractContainer>,
++        broadcast_policy: super::UpsertBroadcastPolicy,
++    ) -> Result<UpsertResult, ExecutorError> {
++        self.bridged_upsert_contract_state_with_policy(
++            key,
++            update,
++            related_contracts,
++            code,
++            broadcast_policy,
++        )
++        .await
++    }
++
+     async fn upsert_contract_state_deferrable(
+         &mut self,
+         key: ContractKey,
+@@ -1500,8 +1518,36 @@ impl ContractExecutor for Executor<MockWasmRuntime, MockStateStorage> {
+         code: Option<ContractContainer>,
+     ) -> Result<UpsertOutcome, ExecutorError> {
+         super::runtime::bridged_upsert_outcome(
+-            self.bridged_upsert_contract_state_inner(key, update, related_contracts, code, true)
+-                .await,
++            self.bridged_upsert_contract_state_inner(
++                key,
++                update,
++                related_contracts,
++                code,
++                true,
++                super::UpsertBroadcastPolicy::Always,
++            )
++            .await,
++        )
++    }
++
++    async fn upsert_contract_state_deferrable_with_policy(
++        &mut self,
++        key: ContractKey,
++        update: Either<WrappedState, StateDelta<'static>>,
++        related_contracts: RelatedContracts<'static>,
++        code: Option<ContractContainer>,
++        broadcast_policy: super::UpsertBroadcastPolicy,
++    ) -> Result<UpsertOutcome, ExecutorError> {
++        super::runtime::bridged_upsert_outcome(
++            self.bridged_upsert_contract_state_inner(
++                key,
++                update,
++                related_contracts,
++                code,
++                true,
++                broadcast_policy,
++            )
++            .await,
+         )
+     }
+ 
+```
+
+**File**: `crates/core/src/contract/executor/runtime.rs` (modified, +57/-7)
+```diff
+@@ -328,6 +328,24 @@ impl ContractExecutor for Executor<Runtime> {
+             .await
+     }
+ 
++    async fn upsert_contract_state_with_policy(
++        &mut self,
++        key: ContractKey,
++        update: Either<WrappedState, StateDelta<'static>>,
++        related_contracts: RelatedContracts<'static>,
++        code: Option<ContractContainer>,
++        broadcast_policy: super::UpsertBroadcastPolicy,
++    ) -> Result<UpsertResult, ExecutorError> {
++        self.bridged_upsert_contract_state_with_policy(
++            key,
++            update,
++            related_contracts,
++            code,
++            broadcast_policy,
++        )
++        .await
++    }
++
+     async fn upsert_contract_state_deferrable(
+         &mut self,
+         key: ContractKey,
+@@ -336,8 +354,36 @@ impl ContractExecutor for Executor<Runtime> {
+         code: Option<ContractContainer>,
+     ) -> Result<UpsertOutcome, ExecutorError> {
+         bridged_upsert_outcome(
+-            self.bridged_upsert_contract_state_inner(key, update, related_contracts, code, true)
+-                .await,
++            self.bridged_upsert_contract_state_inner(
++                key,
++                update,
++                related_contracts,
++                code,
++                true,
++                super::UpsertBroadcastPolicy::Always,
++            )
++            .await,
++        )
++    }
++
++    async fn upsert_contract_state_deferrable_with_policy(
++        &mut self,
++        key: ContractKey,
++        update: Either<WrappedState, StateDelta<'static>>,
++        related_contracts: RelatedContracts<'static>,
++        code: Option<ContractContainer>,
++        broadcast_policy: super::UpsertBroadcastPolicy,
++    ) -> Result<UpsertOutcome, ExecutorError> {
++        bridged_upsert_outcome(
++            self.bridged_upsert_contract_state_inner(
++                key,
++                update,
++                related_contracts,
++                code,
++                true,
++                broadcast_policy,
++            )
++            .await,
+         )
+     }
+ 
+@@ -534,6 +580,14 @@ impl Executor<Runtime> {
+             }
+             None => (None, None),
+         };
++        let summary_cache = super::new_summary_cache(
++            super::summary_budget_for(effective_ram, 1),
++            super::summary_budget_for(effective_ram, 1),
++            summary_gauges,
++        );
++        if let Some(om) = op_manager.as_ref() {
++            om.set_summary_cache(summary_cache.clone());
++        }
+         let mut executor = Executor::new(
+             state_store,
+             move || {
+@@ -548,11 +602,7 @@ impl Executor<Runtime> {
+         )
+         .await?;
+         executor.set_shared_fast_path_caches(
+-            super::new_summary_cache(
+-                super::summary_budget_for(effective_ram, 1),
+-                super::summary_budget_for(effective_ram, 1),
+-                summary_gauges,
+-            ),
++            summary_cache,
+             super::new_delta_cache(
+                 super::delta_budget_for(effective_ram, 1),
+                 super::delta_budget_for(effective_ram, 1),
+```
+
+**File**: `crates/core/src/contract/executor/runtime/contract_ops.rs` (modified, +4/-2)
+```diff
+@@ -156,7 +156,8 @@ impl Executor<Runtime> {
+             // delegates + network). Before #5481 this site hand-inlined two of
+             // the four legs and silently dropped the other two; see
+             // `Executor::finalize_state_commit`.
+-            self.finalize_state_commit(&key, &params, &new_state).await;
++            self.finalize_state_commit(&key, &params, &new_state, true)
++                .await;
+ 
+             // Uncached WASM `summarize_state` (PUT response summary).
+             if let Some(m) = self.contract_exec_metrics() {
+@@ -176,7 +177,8 @@ impl Executor<Runtime> {
+         // `Executor::finalize_state_commit`. This branch is a FRESH contract
+         // install, so before #5481 it dropped the delegate leg in exactly the
+         // shape the issue describes, one file over from where it was fixed.
+-        self.finalize_state_commit(&key, &params, &state).await;
++        self.finalize_state_commit(&key, &params, &state, true)
++            .await;
+ 
+         Ok(ContractResponse::PutResponse { key }.into())
+     }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6966** (2026-12-27): test(service): run every service command against every kind of install (@sanity)
+- **PR #6965** (closed): test(service): run every service command against every kind of install (@sanity)
+- **PR #6964** (2026-12-27): fix(service): macOS start refuses during an update, doctor checks its stop (@sanity)
+- **PR #6963** (2026-12-27): fix(broadcast): stop GET cache writes from flooding the broadcast queue (@sanity)
 - **PR #6962** (2026-12-27): fix(subscribe): get the newer state from the peer that answers a subscribe (@sanity)
 - **PR #6961** (2026-12-27): fix(server): require own origin and JSON content type on pull-import (@sanity)
-- **PR #6960** (2026-12-26): fix(server): back off and pause hidden fallback permission polling (@sanity)
-- **PR #6958** (2026-12-26): docs: rank install, update and service failures high in triage (@sanity)
-- **PR #6956** (2026-12-27): fix(hosted): raise per-contract subscriber cap to 4096 with 256 per-user cap (@sanity)
-- **PR #6953** (2026-12-26): fix(hosting): keep contracts until relayed subscribers register (@sanity)
 
 ---
 
@@ -2902,31 +2704,47 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. subscribe): get the newer state from the peer that answers a subscribe
+## X. service): macOS start refuses during an update, doctor checks its stop
 
 **RULE**:
-When implementing operations in `.claude/rules/operations.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/core/src/bin/commands/service.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ebd94534`: subscribe): get the newer state from the peer that answers a subscribe. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5388d78b`: service): macOS start refuses during an update, doctor checks its stop. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/operations.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/bin/commands/service.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-### State check after a subscribe (`node::spawn_subscribe_state_check`)
-
-`Subscribed` carries no state, so `finalize_originator_subscribe` ends every
-subscribe and renewal answered over the ring by sending the upstream one digest
-of our summary (#6841). The upstream's `SummaryDigests` arm does the rest: equal
-digests send nothing, and a subscriber found behind gets the targeted heal. Keep
-it digest-only (a full-bytes fallback would ship a summary on every ~6 min
-renewal), spawned (it must not delay the subscribe's completion), and never
-replace it with an unconditional state send. A relay that forwarded a subscribe
-sends none: it fetches the state from the responder.
-
+    /// Doctor used to start the `install.sh` service, and say it had restarted
+    /// it, after failing to stop it.
+    #[test]
+    fn service_doctor_starts_nothing_if_stop_keeps_failing() {
+        // (must stop, stops that fail, steps taken, succeeds)
+        for (must_stop, failures, expected, succeeds) in [
+            (true, 0, "stop reap start", true),
+            (true, 1, "stop reap stop start", true),
+            (true, 2, "stop reap stop", false),
+            (false, 2, "stop reap start", true),
+        ] {
+            let steps = std::cell::RefCell::new(Vec::new());
+            let result = purge::stop_reap_and_start(
+                must_stop,
+                || {
+                    steps.borrow_mut().push("stop");
+                    let tries = steps.borrow().iter().filter(|s| **s == "stop").count();
+                    anyhow::ensure!(tries > failures, "pid 42 is still running");
+                    Ok(())
+                },
+                || steps.borrow_mut().push("reap"),
+                || {
+                    steps.borrow_mut().push("start");
+                    Ok(())
+                },
+            );
+            assert_eq!(steps.borrow().join(" "), expect
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2936,4 +2754,4 @@ sends none: it fetches the state from the responder.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ebd94534` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5388d78b` are properly handled with clean fallback behavior.

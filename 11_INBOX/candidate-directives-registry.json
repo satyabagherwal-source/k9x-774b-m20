@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T18:57:40.609Z",
+  "last_updated": "2026-12-27T19:11:47.300Z",
   "directives": [
     {
       "id": "CD-001",
@@ -130451,14 +130451,14 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-WV0X",
+      "id": "CD-5LWC",
       "directive_title": "Empirical Invariant Guard in build.gradle.kts",
       "source_repo": "mikepenz-aboutlibraries-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-WV0X-empirical-invariant-guard-in-build-gradle-kts.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-5LWC-empirical-invariant-guard-in-build-gradle-kts.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-10",
+      "date_staged": "2026-12-27",
       "domain_letter": "D"
     },
     {
@@ -196339,6 +196339,59 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-0B0046-add-arc-dataset-for-puzzle-62c24649.md",
       "staged_date": "2026-12-27"
+    },
+    {
+      "id": "CD-5E7K",
+      "directive_title": "destroy the HTTP filter config on the main thread",
+      "source_repo": "envoyproxy/envoy",
+      "source_commit": "470908c2",
+      "staged_file": "11_INBOX/candidate-directives/CD-5E7K-destroy-the-http-filter-config-on-the-main-thread.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-27",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-5G7O",
+      "directive_title": "macOS start refuses during an update, doctor checks its stop",
+      "source_repo": "freenet/freenet-core",
+      "source_commit": "208018ab",
+      "staged_file": "11_INBOX/candidate-directives/CD-5G7O-macos-start-refuses-during-an-update-doctor-checks-its-stop.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-27",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-5HC1",
+      "directive_title": "replace line breaks in error replies and logged errors",
+      "source_repo": "dragonflydb/dragonfly",
+      "source_commit": "d8d5a817",
+      "staged_file": "11_INBOX/candidate-directives/CD-5HC1-replace-line-breaks-in-error-replies-and-logged-errors.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-27",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-D46C04",
+      "directive_title": "Empirical Invariant Guard in build.gradle.kts",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "mikepenz-aboutlibraries",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D46C04-empirical-invariant-guard-in-build-gradl.md",
+      "staged_date": "2026-12-27"
+    },
+    {
+      "id": "CD-5NJ8",
+      "directive_title": "dynamic_modules: destroy the HTTP filter config on the main thread",
+      "source_repo": "envoyproxy-envoy-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-5NJ8-dynamic_modules-destroy-the-http-filter-config-on-the-main-thread.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-27",
+      "domain_letter": "H"
     }
   ]
 }

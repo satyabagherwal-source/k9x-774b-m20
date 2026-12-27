@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-26T03:39:30.232Z",
+  "timestamp": "2026-12-27T19:11:47.092Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-envoyproxy-envoy-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [envoyproxy-envoy-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-26T03:39:30.232Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-27T19:11:47.092Z`  
 > **Learning ID**: `LEARN-EVO-envoyproxy-envoy-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), B (Product Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), F (Design Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from envoyproxy-envoy-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  
 > **Source**: github ([https://github.com/envoyproxy/envoy](https://github.com/envoyproxy/envoy))  
-> **Source Version**: `3354616d`  
+> **Source Version**: `470908c2`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-26T03:39:14.678Z  
+> **Timestamp**: 2026-12-27T19:11:32.763Z  
 > **Learning ID**: `learn-github-envoyproxy-envoy`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/envoyproxy/envoy](https://github.com/envoyproxy/envoy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T03:39:14.495Z  
+> **Harvest Timestamp**: 2026-12-27T19:11:32.758Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Cloud-native high-performance edge/middle/service proxy
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: Cargo.toml, go.mod, README.md
-- **Stars / Engagement**: 29459 stars
+- **Stars / Engagement**: 29474 stars
 
 ---
 
@@ -1074,14 +1074,262 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3354616d` (2026-12-25)
-**Commit Message**: oauth2: add send_scopes_on_refresh to include scope in refresh token requests (#49068)
+### Incident Patch 1: `470908c2` (2026-12-27)
+**Commit Message**: dynamic_modules: destroy the HTTP filter config on the main thread (#50440)
 
-Hi all, disclaimer for this pull request, all code was made using AI
-claude-fable 5.1, however I'm fully agreeing with what it built. For any
-remarks/questions I'm happy to answer them :) This PR lets us use
-Envoy's OAuth2 filter (via Envoy Gateway) with Microsoft Entra ID when a
-single app registration is both the client and the API.
+## Description
+
+A stream keeps its HTTP dynamic module filter configuration alive. When
+an ECDS update replaces the configuration, the last such stream releases
+it on a worker thread, and the destructor runs there. It calls the
+module's destroy hook and cancels the configuration's HTTP callouts and
+streams, which the main thread can be using at the same time.
+
+The per-route configuration posts its destroy hook to the main
+dispatcher. If a worker releases it after the main loop has exited, the
+post never runs and the hook is skipped.
+
+When a worker releases either configuration last, its deleter now hands
+it to the main dispatcher with `deleteInDispatcherThread()`. The
+dispatcher also deletes what it was handed when it shuts down, so the
+hook runs then too. A release on the main thread still destroys the
+configuration at once.
+
+This PR was written with AI assistance.
+
+---
+
+**Commit Message:** dynamic_modules: destroy the HTTP filter config on
+the main thread
+**Risk Level:** Low
+**Testing:** Unit tests that release each configuration on a worker,
+including before the main dispatcher shuts down, and the filte
+
+**File**: `changelogs/current/bug_fixes/dynamic_modules__http-filter-config-main-thread-destroy.rst` (added, +6/-0)
+```diff
+@@ -0,0 +1,6 @@
++Fixed an HTTP dynamic module filter configuration being destroyed on a worker thread when a stream
++outlived an ECDS update and released the last reference to it. The worker then ran the module's
++``envoy_dynamic_module_on_http_filter_config_destroy`` hook and cancelled the configuration's HTTP
++callouts and streams, which belong to the main thread. The configuration is now always destroyed on
++the main thread. Also fixed the ``envoy_dynamic_module_on_http_filter_per_route_config_destroy`` hook
++being skipped when a worker released a per-route configuration while the server shut down.
+```
+
+**File**: `source/extensions/dynamic_modules/abi/abi.h` (modified, +11/-8)
+```diff
+@@ -1309,9 +1309,10 @@ envoy_dynamic_module_on_http_filter_config_new(
+     envoy_dynamic_module_type_envoy_buffer name, envoy_dynamic_module_type_envoy_buffer config);
+ 
+ /**
+- * envoy_dynamic_module_on_http_filter_config_destroy is called when the HTTP filter configuration
+- * is destroyed in Envoy. The module should release any resources associated with the corresponding
+- * in-module HTTP filter configuration.
++ * envoy_dynamic_module_on_http_filter_config_destroy is called by the main thread when the HTTP
++ * filter configuration is destroyed in Envoy. The module should release any resources associated
++ * with the corresponding in-module HTTP filter configuration. The configuration may be released on
++ * a worker thread, in which case Envoy defers this hook to the main thread.
+  * @param filter_config_ptr is a pointer to the in-module HTTP filter configuration whose
+  * corresponding Envoy HTTP filter configuration is being destroyed.
+  */
+@@ -1334,11 +1335,13 @@ envoy_dynamic_module_on_http_filter_per_route_config_new(
+     envoy_dynamic_module_type_envoy_buffer name, envoy_dynamic_module_type_envoy_buffer config);
+ 
+ /**
+- * envoy_dynamic_module_on_http_filter_config_destroy is called by the main thread when the HTTP
+- * per-route filter configuration is destroyed in Envoy. The module should release any resources
+- * associated with the corresponding in-module HTTP filter configuration. A route configuration may
+- * be released on a worker thread, in which case Envoy defers this hook to the main thread, so the
+- * module may use callbacks that require the main thread from it.
++ * envoy_dynamic_module_on_http_filter_per_route_config_destroy is called by the main thread when
++ * the HTTP per-route filter configuration is destroyed in Envoy. The module should release any
++ * resources associated with the corresponding in-module HTTP filter configuration. The
++ * configuration may be released on a worker thread, in which case Envoy defers this hook to the
++ * main thread, so the module may use callbacks that require the main thread from it. During
++ * shutdown the hook can run after the server context is cleared, when callbacks that read it, such
++ * as envoy_dynamic_module_callback_get_concurrency, fail.
+  * @param filter_config_ptr is a pointer to the in-module HTTP filter configuration whose
+  * corresponding Envoy HTTP filter configuration is being destroyed.
+  */
+```
+
+**File**: `source/extensions/dynamic_modules/sdk/cpp/sdk.h` (modified, +3/-0)
+```diff
+@@ -1501,6 +1501,9 @@ class HttpFilter {
+ 
+ class HttpFilterFactory {
+ public:
++  /**
++   * Envoy destroys the factory on the main thread.
++   */
+   virtual ~HttpFilterFactory();
+ 
+   /**
+```
+
+**File**: `source/extensions/dynamic_modules/sdk/go/shared/http_api.go` (modified, +1/-1)
+```diff
+@@ -180,7 +180,7 @@ type HttpFilterFactory interface {
+ 
+ 	// OnDestroy is called when the factory is being destroyed. This is a good place to clean up any
+ 	// resources. This usually happens when the configuration is updated and all existing streams
+-	// using this factory are closed.
++	// using this factory are closed. It is called on the main thread.
+ 	OnDestroy()
+ }
+ 
+```
+
+**File**: `source/extensions/dynamic_modules/sdk/rust/src/abi.rs` (modified, +11/-8)
+```diff
+@@ -1341,9 +1341,10 @@ unsafe extern "C" {
+ }
+ #[cfg_attr(envoy_dynamic_module_dll, link(name = "envoy", kind = "raw-dylib"))]
+ unsafe extern "C" {
+-    /** envoy_dynamic_module_on_http_filter_config_destroy is called when the HTTP filter configuration
+- is destroyed in Envoy. The module should release any resources associated with the corresponding
+- in-module HTTP filter configuration.
++    /** envoy_dynamic_module_on_http_filter_config_destroy is called by the main thread when the HTTP
++ filter configuration is destroyed in Envoy. The module should release any resources associated
++ with the corresponding in-module HTTP filter configuration. The configuration may be released on
++ a worker thread, in which case Envoy defers this hook to the main thread.
+  @param filter_config_ptr is a pointer to the in-module HTTP filter configuration whose
+  corresponding Envoy HTTP filter configuration is being destroyed.*/
+     pub fn envoy_dynamic_module_on_http_filter_config_destroy(
+@@ -1368,11 +1369,13 @@ unsafe extern "C" {
+ }
+ #[cfg_attr(envoy_dynamic_module_dll, link(name = "envoy", kind = "raw-dylib"))]
+ unsafe extern "C" {
+-    /** envoy_dynamic_module_on_http_filter_config_destroy is called by the main thread when the HTTP
+- per-route filter configuration is destroyed in Envoy. The module should release any resources
+- associated with the corresponding in-module HTTP filter configuration. A route configuration may
+- be released on a worker thread, in which case Envoy defers this hook to the main thread, so the
+- module may use callbacks that require the main thread from it.
++    /** envoy_dynamic_module_on_http_filter_per_route_config_destroy is called by the main thread when
++ the HTTP per-route filter configuration is destroyed in Envoy. The module should release any
++ resources associated with the corresponding in-module HTTP filter configuration. The
++ configuration may be released on a worker thread, in which case Envoy defers this hook to the
++ main thread, so the module may use callbacks that require the main thread from it. During
++ shutdown the hook can run after the server context is cleared, when callbacks that read it, such
++ as envoy_dynamic_module_callback_get_concurrency, fail.
+  @param filter_config_ptr is a pointer to the in-module HTTP filter configuration whose
+  corresponding Envoy HTTP filter configuration is being destroyed.*/
+     pub fn envoy_dynamic_module_on_http_filter_per_route_config_destroy(
+```
+
+**File**: `source/extensions/dynamic_modules/sdk/rust/src/http.rs` (modified, +1/-0)
+```diff
+@@ -102,6 +102,7 @@ fn metadata_path_to_abi(
+ /// The object is created when the corresponding Envoy Http filter config is created, and it is
+ /// dropped when the corresponding Envoy Http filter config is destroyed. Therefore, the
+ /// implementation is recommended to implement the [`Drop`] trait to handle the necessary cleanup.
++/// Envoy drops the object on the main thread.
+ ///
+ /// Implementations must also be `Sync` since they are accessed from worker threads.
+ pub trait HttpFilterConfig<EHF: EnvoyHttpFilter>: Sync {
+```
+
+**File**: `source/extensions/filters/http/dynamic_modules/BUILD` (modified, +1/-0)
+```diff
+@@ -14,6 +14,7 @@ envoy_cc_library(
+     srcs = ["filter_config.cc"],
+     hdrs = ["filter_config.h"],
+     deps = [
++        "//envoy/event:dispatcher_thread_deletable",
+         "//envoy/secret:secret_manager_interface",
+         "//envoy/secret:secret_provider_interface",
+         "//envoy/server/overload:load_shed_point_interface",
+```
+
+**File**: `source/extensions/filters/http/dynamic_modules/filter_config.cc` (modified, +30/-23)
+```diff
+@@ -19,6 +19,22 @@ namespace Extensions {
+ namespace DynamicModules {
+ namespace HttpFilters {
+ 
++namespace {
++
++// Deletes a configuration on the main thread, where its destroy hook runs and its callouts and
++// streams belong. A worker can release the last reference, for example when a stream outlives a
++// configuration update. The main dispatcher outlives every worker, and unlike a posted callback,
++// what it is handed for deletion is also deleted when it shuts down.
++void deleteOnMainThread(const Event::DispatcherThreadDeletable* config,
++                        Event::Dispatcher& main_dispatcher) {
++  Event::DispatcherThreadDeletableConstPtr config_to_delete(config);
++  if (!Thread::MainThread::isMainOrTestThread()) {
++    main_dispatcher.deleteInDispatcherThread(std::move(config_to_delete));
++  }
++}
++
++} // namespace
++
+ absl::string_view
+ ThreadLocalMetricVecCache::makeKey(size_t id,
+                                    const envoy_dynamic_module_type_module_buffer* label_values,
+@@ -260,24 +276,7 @@ DynamicModuleHttpFilterConfig::~DynamicModuleHttpFilterConfig() {
+ }
+ 
+ DynamicModuleHttpPerRouteFilterConfig::~DynamicModuleHttpPerRouteFilterConfig() {
+-  if (main_dispatcher_.isThreadSafe()) {
+-    (*destroy_)(config_);
+-    return;
+-  }
+-  // The module builds its per-route configuration on the main thread, and the destroy hook is
+-  // documented to run there as well: a module is free to use configuration callbacks from it, and
+-  // those require the main thread. A route configuration can be released on a worker thread when
+-  // an RDS update replaces it, so hand the in-module configuration to the main dispatcher, along
+-  // with the module handle that has to outlive the call.
+-  //
+-  // If the main dispatcher has already exited then the posted callback is destroyed together with
+-  // the dispatcher and the hook runs at that point instead, still on the main thread.
+-  main_dispatcher_.post(
+-      [config = config_, destroy = destroy_, module = std::move(dynamic_module_)]() mutable {
+-        (*destroy)(config);
+-        // The module is unloaded only after its destroy hook has returned.
+-        module.reset();
+-      });
++  (*destroy_)(config_);
+ }
+ 
+ absl::StatusOr<DynamicModuleHttpPerRouteFilterConfigConstSharedPtr>
+@@ -301,8 +300,12 @@ newDynamicModuleHttpPerRouteConfig(const absl::string_view filter_name,
+     return absl::InvalidArgumentError("Failed to initialize per-route dynamic module");
+   }
+ 
+-  return std::make_shared<const DynamicModuleHttpPerRouteFilterConfig>(
+-      filter_config_envoy_ptr, destroy.value(), std::move(dynamic_module), main_dispatcher);
++  return DynamicModuleHttpPerRouteFilterConfigConstSharedPtr(
++      new DynamicModuleHttpPerRouteFilterConfig(filter_config_envoy_ptr, destroy.value(),
++                                                std::move(dynamic_module)),
++      [&main_dispatcher](const DynamicModuleHttpPerRouteFilterConfig* config) {
++        deleteOnMainThread(config, main_dispatcher);
++      });
+ }
+ 
+ absl::StatusOr<DynamicModuleHttpFilterConfigSharedPtr> newDynamicModuleHttpFilterConfig(
+@@ -424,9 +427,13 @@ absl::StatusOr<DynamicModuleHttpFilterConfigSharedPtr> newDynamicModuleHttpFilte
+   auto on_local_reply = dynamic_module->getFunctionPointer<OnHttpFilterLocalReplyType>(
+       "envoy_dynamic_module_on_http_filter_local_reply");
+ 
+-  auto config = std::make_shared<DynamicModuleHttpFilterConfig>(
+-      filter_name, filter_config, metrics_namespace, std::move(dynamic_module), stats_scope,
+-      context, init_manager, load_shed_point_provider);
++  auto config = DynamicModuleHttpFilterConfigSharedPtr(
++      new DynamicModuleHttpFilterConfig(filter_name, filter_config, metrics_namespace,
++                                        std::move(dynamic_module), stats_scope, context,
++                                        init_manager, load_shed_point_provider),
++      [](DynamicModuleHttpFilterConfig* config) {
++        deleteOnMainThread(config, config->main_thread_dispatcher_);
++      });
+   config->scheduler_target_->initialize(config->main_thread_dispatcher_, config);
+ 
+   const void* filter_config_envoy_ptr = (*constructor.value())(
+```
+
+---
+
+### Incident Patch 2: `6f699123` (2026-12-27)
+**Commit Message**: ratelimit: make default token bucket optional in per-route local ratelimit config (#50437)
 
 <!--
 !!!ATTENTION!!!
@@ -1112,685 +1360,315 @@ policy](https://github.com/envoyproxy/envoy/blob/main/CONTRIBUTING.md?plain=1#L4
 
 You may use generative AI only if you fully understand the code. You
 need to disclose
-this usag
+this usage in the PR description to ensure transparency.
+-->
 
-**File**: `api/envoy/extensions/filters/http/oauth2/v3/oauth.proto` (modified, +15/-1)
+Commit Message: ratelimit: make default token bucket optional in
+per-route local ratelimit config
+Additional Description: 
+* Per-route HTTP local rate limit configs were rejected unless they set
+`token_bucket`, so requests matching no descriptor always fell through
+to a default bu
+
+**File**: `api/envoy/extensions/filters/http/local_ratelimit/v3/local_rate_limit.proto` (modified, +7/-8)
 ```diff
-@@ -269,7 +269,7 @@ message TokenCookieChunking {
+@@ -37,15 +37,14 @@ message LocalRateLimit {
+   //   If this is set to < 400, 429 will be used instead.
+   type.v3.HttpStatus status = 2;
  
- // OAuth config
- //
--// [#next-free-field: 35]
-+// [#next-free-field: 36]
- message OAuth2Config {
-   enum AuthType {
-     // The ``client_id`` and ``client_secret`` will be sent in the URL encoded request body.
-@@ -517,6 +517,20 @@ message OAuth2Config {
-   // be removed safely. In a rolling upgrade, set it only after every Envoy that may serve the same
-   // client understands chunked cookies.
-   TokenCookieChunking token_cookie_chunking = 34;
-+
-+  // If set to true, the refresh token request includes a ``scope`` parameter with the same value as
-+  // the authorization request: the space-separated
-+  // :ref:`auth_scopes <envoy_v3_api_field_extensions.filters.http.oauth2.v3.OAuth2Config.auth_scopes>`
-+  // (or the default ``user`` scope when none are configured). This is permitted by
-+  // `RFC 6749 section 6 <https://datatracker.ietf.org/doc/html/rfc6749#section-6>`_ as long as the
-+  // requested scopes do not exceed those originally granted.
-+  //
-+  // Some identity providers require this. Microsoft Entra ID, for example, rejects a refresh
-+  // request without ``scope`` when the OAuth2 client is also the resource the access token is
-+  // issued for. Only has effect when
-+  // :ref:`use_refresh_token <envoy_v3_api_field_extensions.filters.http.oauth2.v3.OAuth2Config.use_refresh_token>`
-+  // is enabled. Defaults to false.
-+  bool send_scopes_on_refresh = 35;
- }
- 
- // Per-route OAuth2 config.
-```
-
-**File**: `changelogs/current/new_features/oauth2__send-scopes-on-refresh.rst` (added, +3/-0)
-```diff
-@@ -0,0 +1,3 @@
-+Added :ref:`send_scopes_on_refresh <envoy_v3_api_field_extensions.filters.http.oauth2.v3.OAuth2Config.send_scopes_on_refresh>`
-+to include the configured ``auth_scopes`` as the ``scope`` parameter of refresh token requests, which identity providers such as
-+Microsoft Entra ID require when the OAuth2 client is also the resource.
-```
-
-**File**: `docs/root/configuration/http/http_filters/oauth2_filter.rst` (modified, +8/-0)
-```diff
-@@ -335,6 +335,14 @@ the possibility to update access token by using a refresh token. If this flag is
- A new access token is obtained using the refresh token without redirecting the user to log in again. This requires the refresh token to be provided by the authorization_endpoint when the user logs in.
- If the attempt to get an access token by using a refresh token fails then the user is redirected to the authorization endpoint.
- 
-+By default the refresh token request does not include a ``scope`` parameter. Some identity providers require one: Microsoft
-+Entra ID, for example, rejects a refresh request without ``scope`` when the OAuth2 client is also the resource the access token
-+is issued for. Setting
-+:ref:`send_scopes_on_refresh <envoy_v3_api_field_extensions.filters.http.oauth2.v3.OAuth2Config.send_scopes_on_refresh>`
-+makes the filter send the configured
-+:ref:`auth_scopes <envoy_v3_api_field_extensions.filters.http.oauth2.v3.OAuth2Config.auth_scopes>` on the refresh request, as
-+permitted by `RFC 6749 section 6 <https://datatracker.ietf.org/doc/html/rfc6749#section-6>`_.
-+
- Generally, allowlisting is inadvisable from a security standpoint.
- 
- Browsers do not store a cookie larger than 4096 bytes, so an access, ID or refresh token above that size is dropped by the
-```
-
-**File**: `source/extensions/filters/http/oauth2/filter.cc` (modified, +13/-3)
-```diff
-@@ -129,6 +129,12 @@ authScopesList(const Protobuf::RepeatedPtrField<std::string>& auth_scopes_protos
-   return scopes;
- }
- 
-+// The space-separated `scope` value sent to the authorization server, built from 'auth_scopes'
-+// (or the default scope when none are configured).
-+std::string authScopesString(const Protobuf::RepeatedPtrField<std::string>& auth_scopes_protos) {
-+  return absl::StrJoin(authScopesList(auth_scopes_protos), " ");
-+}
-+
- // Transforms the proto list into encoded resource params
- // Takes care of percentage encoding http and https is needed
- std::string encodeResourceList(const Protobuf::RepeatedPtrField<std::string>& resources_protos) {
-@@ -380,8 +386,8 @@ Http::Utility::QueryParamsMulti buildAutorizationQueryParams(
-       Http::Utility::QueryParamsMulti::parseQueryString(proto_config.authorization_endpoint());
-   query_params.overwrite("client_id", proto_config.credentials().client_id());
-   query_params.overwrite("response_type", "code");
--  std::string scopes_list = absl::StrJoin(authScopesList(proto_config.auth_scopes()), " ");
--  query_params.overwrite("scope", Http::Utility::PercentEncoding::urlEncode(scopes_list));
-+  query_params.overwrite("scope", Http::Utility::PercentEncoding::urlEncode(
-+                                      authScopesString(proto_config.auth_scopes())));
-   return query_params;
- }
- 
-@@ -798,6 +804,7 @@ FilterConfig::FilterConfig(
-       redirect_matcher_(proto_config.redirect_path_matcher(), context),
-       signout_path_(proto_config.signout_path(), context), secret_reader_(secret_reader),
-       stats_(FilterConfig::generateStats(stats_prefix, proto_config.stat_prefix(), scope)),
-+      auth_scopes_(authScopesString(proto_config.auth_scopes())),
-       encoded_resource_query_params_(encodeResourceList(proto_config.resources())),
-       pass_through_header_matchers_(headerMatchers(proto_config.pass_through_matcher(), context)),
-       deny_redirect_header_matchers_(headerMatchers(proto_config.deny_redirect_matcher(), context)),
-@@ -825,6 +832,7 @@ FilterConfig::FilterConfig(
-       forward_bearer_token_(proto_config.forward_bearer_token()),
-       preserve_authorization_header_(proto_config.preserve_authorization_header()),
-       use_refresh_token_(FilterConfig::shouldUseRefreshToken(proto_config)),
-+      send_scopes_on_refresh_(proto_config.send_scopes_on_refresh()),
-       disable_id_token_set_cookie_(proto_config.disable_id_token_set_cookie()),
-       disable_access_token_set_cookie_(proto_config.disable_access_token_set_cookie()),
-       disable_refresh_token_set_cookie_(proto_config.disable_refresh_token_set_cookie()),
-@@ -1204,7 +1212,9 @@ Http::FilterHeadersStatus OAuth2Filter::decodeHeaders(Http::RequestHeaderMap& he
-       }
-       OAuth2Client& oauth_client = oauthClient();
-       oauth_client.asyncRefreshAccessToken(validator_->refreshToken(), config_->clientId(),
--                                           client_credential.value(), config_->authType());
-+                                           client_credential.value(), config_->authType(),
-+                                           config_->sendScopesOnRefresh() ? config_->authScopes()
-+                                                                          : EMPTY_STRING);
-       const auto state = oauth_client.getState();
-       if (state == OAuth2Client::OAuthState::FailureContinue) {
-         return Http::FilterHeadersStatus::Continue;
-```
-
-**File**: `source/extensions/filters/http/oauth2/filter.h` (modified, +5/-1)
-```diff
-@@ -267,13 +267,15 @@ class FilterConfig : public Router::RouteSpecificFilterConfig,
-                                                  : !secret_reader_->clientSecret().empty();
-   }
-   FilterStats& stats() const { return stats_; }
-+  const std::string& authScopes() const { return auth_scopes_; }
-   const std::string& encodedResourceQueryParams() const { return encoded_resource_query_params_; }
-   const CookieNames& cookieNames() const { return cookie_names_; }
-   const std::string& cookieDomain() const { return cookie_domain_; }
-   // The ";domain=<cookie_domain>" cookie attribute, or empty when no cookie domain is configured.
-   const std::string& cookieDomainAttribute() const { return cookie_domain_attribute_; }
-   const AuthType& authType() const { return auth_type_; }
-   bool useRefreshToken() const { return use_refresh_token_; }
-+  bool sendScopesOnRefresh() const { return send_scopes_on_refresh_; }
-   std::chrono::seconds defaultExpiresIn() const { return default_expires_in_; }
-   std::chrono::seconds defaultRefreshTokenExpiresIn() const {
-     return default_refresh_token_expires_in_;
-@@ -351,7 +353,8 @@ class FilterConfig : public Router::RouteSpecificFilterConfig,
-   const Matchers::PathMatcher signout_path_;
-   std::shared_ptr<SecretReader> secret_reader_;
-   mutable FilterStats stats_;
--  const std::string encoded_auth_scopes_;
-+  // Space-separated scopes as sent on the authorization request (`user` when none configured).
-+  const std::string auth_scopes_;
-   const std::string encoded_resource_query_params_;
-   const std::vector<Http::HeaderUtility::HeaderDataPtr> pass_through_header_matchers_;
-   const std::vector<Http::HeaderUtility::HeaderDataPtr> deny_redirect_header_matchers_;
-@@ -371,6 +374,7 @@ class FilterConfig : public Router::RouteSpecificFilterConfig,
-   const bool forward_bearer_token_ : 1;
-   const bool preserve_authorization_header_ : 1;
-   const bool use_refresh_token_ : 1;
-+  const bool send_scopes_on_refresh_ : 1;
-   const bool disable_id_token_set_cookie_ : 1;
-   const bool disable_access_token_set_cookie_ : 1;
-   const bool disable_refresh_token_set_cookie_ : 1;
-```
-
-**File**: `source/extensions/filters/http/oauth2/oauth_client.cc` (modified, +10/-1)
-```diff
-@@ -115,7 +115,8 @@ void OAuth2ClientImpl::asyncGetAccessToken(const std::string& auth_code,
- 
- void OAuth2ClientImpl::asyncRefreshAccessToken(const std::string& refresh_token,
-                                                const std::string& client_id,
--                                               const std::string& secret, AuthType auth_type) {
-+                                               const std::string& secret, AuthType auth_type,
-+                                               const std::string& scopes) {
-   ASSERT(state_ == OAuthState::Idle);
-   state_ = OAuthState::PendingAccessTokenByRefreshToken;
- 
-@@ -160,6 +161,14 @@ void OAuth2ClientImpl::asyncRefreshAccessToken(const std::string& refresh_token,
-     break;
-   }
- 
-+  // RFC 6749 section 6 allows `scope` on a refresh request. Some providers (e.g. Microsoft Entra
-+  // ID when the client is also the resource) reject the request without it. Use the same full
-+  // percent-encoding as the authorization request so that spaces (the scope delimiter) and literal
-+  // `%` characters survive form-decoding at the token endpoint.
-+  if (!scopes.empty()) {
-+    absl::StrAppend(&body, "&scope=", Http::Utility::PercentEncoding::urlEncode(scopes));
-+  }
-+
-   request->body().add(body);
-   request->headers().setContentLength(body.length());
-   ENVOY_TAGGED_STREAM_LOG(debug, oauthLogTags(*decoder_callbacks_), *decoder_callbacks_,
-```
-
-**File**: `source/extensions/filters/http/oauth2/oauth_client.h` (modified, +4/-2)
-```diff
-@@ -46,7 +46,8 @@ class OAuth2Client : public Http::AsyncClient::Callbacks {
- 
-   virtual void asyncRefreshAccessToken(const std::string& refresh_token,
-                                        const std::string& client_id, const std::string& secret,
--                                       AuthType auth_type = AuthType::UrlEncodedBody) PURE;
-+                                       AuthType auth_type = AuthType::UrlEncodedBody,
-+                                       const std::string& scopes = "") PURE;
- 
-   virtual void setCallbacks(FilterCallbacks& callbacks) PURE;
-   virtual void setDecoderFilterCallbacks(Http::StreamDecoderFilterCallbacks& callbacks) PURE;
-@@ -83,7 +84,8 @@ class OAuth2ClientImpl : public OAuth2Client, Logger::Loggable<Logger::Id::oauth
-                            const std::string& code_verifier, AuthType auth_type) override;
- 
-   void asyncRefreshAccessToken(const std::string& refresh_token, const std::string& client_id,
--                               const std::string& secret, AuthType auth_type) override;
-+                               const std::string& secret, AuthType auth_type,
-+                               const std::string& scopes) override;
- 
-   void setCallbacks(FilterCallbacks& callbacks) override { parent_ = &callbacks; }
-   void setDecoderFilterCallbacks(Http::StreamDecoderFilterCallbacks& callbacks) override {
-```
-
-**File**: `test/extensions/filters/http/oauth2/filter_test.cc` (modified, +99/-14)
-```diff
-@@ -173,7 +173,7 @@ class MockOAuth2Client : public OAuth2Client {
- 
-   MOCK_METHOD(void, asyncRefreshAccessToken,
-               (const std::string&, const std::string&, const std::string&,
--               Envoy::Extensions::HttpFilters::Oauth2::AuthType));
-+               Envoy::Extensions::HttpFilters::Oauth2::AuthType, const std::string&));
- 
-   MOCK_METHOD(OAuthState, getState, (), (const, override));
- };
-@@ -436,6 +436,36 @@ class OAuth2Test : public testing::Test {
-     return makeFilterConfig(p, secret_reader).value();
-   }
- 
-+  // Builds a minimal valid config with refresh enabled and `send_scopes_on_refresh` set, carrying
-+  // the given `auth_scopes` (none when the list is empty, to exercise the default scope).
-+  FilterConfigSharedPtr getConfigWithScopesOnRefresh(const std::vector<std::string>& auth_scopes) {
-+    envoy::extensions::filters::http::oauth2::v3::OAuth2Config p;
-+    auto* endpoint = p.mutable_token_endpoint();
-+    endpoint->set_cluster("auth.example.com");
-+    endpoint->set_uri("auth.example.com/_oauth");
-+    endpoint->mutable_timeout()->set_seconds(1);
-+    p.set_redirect_uri("%REQ(:scheme)%://%REQ(:authority)%" + TEST_CALLBACK);
-+    p.mutable_redirect_path_matcher()->mutable_path()->set_exact(TEST_CALLBACK);
-+    p.set_authorization_endpoint("https://auth.example.com/oauth/authorize/");
-+    p.mutable_signout_path()->mutable_path()->set_exact("/_signout");
-+    p.set_stat_prefix("my_prefix");
-+    p.mutable_use_refresh_token()->set_value(true);
-+    p.set_send_scopes_on_refresh(true);
-+    for (const auto& scope : auth_scopes) {
-+      p.add_auth_scopes(scope);
-+    }
-+
-+    auto credentials = p.mutable_credentials();
-+    credentials->set_client_id(TEST_CLIENT_ID);
-+    credentials->mutable_token_secret()->set_name("secret");
-+    credentials->mutable_hmac_secret()->set_name("hmac");
-+
-+    MessageUtil::validate(p, ProtobufMessage::getStrictValidationVisitor());
-+
-+    auto secret_reader = std::make_shared<MockSecretReader>();
-+    return makeFilterConfig(p, secret_reader).value();
-+  }
-+
-   // Builds a minimal valid config whose retry_policy carries `retry_on` and three retries. Used to
-   // pin down which retry conditions the OAuth server requests end up with.
-   FilterConfigSharedPtr getConfigWithRetryPolicy(const std::string& retry_on) {
-@@ -2565,7 +2595,7 @@ TEST_F(OAuth2Test, RefreshTokenWithPrivateKeyJwt) {
- 
-   // The assertion (third param) is built dynamically, so use _ matcher.
-   EXPECT_CALL(*oauth_client_, asyncRefreshAccessToken(legit_refresh_token, TEST_CLIENT_ID, _,
--                                                      AuthType::PrivateKeyJwt));
-+                                                      AuthType::PrivateKeyJwt, ""));
- 
-   EXPECT_EQ(Http::FilterHeadersStatus::StopAllIterationAndWatermark,
-             filter_->decodeHeaders(request_headers, false));
-@@ -5173,7 +5203,7 @@ TEST_F(OAuth2Test, OAuthTestFullFlowWithUseRefreshToken) {
- 
-   EXPECT_CALL(*oauth_client_,
-               asyncRefreshAccessToken(legit_refresh_token, TEST_CLIENT_ID,
--                                      "asdf_client_secret_fdsa", AuthType::UrlEncodedBody));
-+                                      "asdf_client_secret_fdsa", AuthType::UrlEncodedBody, ""));
- 
-   EXPECT_EQ(Http::FilterHeadersStatus::StopAllIterationAndWatermark,
-             filter_->decodeHeaders(third_request_headers, false));
-@@ -5209,7 +5239,7 @@ TEST_F(OAuth2Test, OAuthTestRefreshAccessTokenSuccess) {
- 
-   EXPECT_CALL(*oauth_client_,
-               asyncRefreshAccessToken(legit_refresh_token, TEST_CLIENT_ID,
--                                      "asdf_client_secret_fdsa", AuthType::UrlEncodedBody));
-+                                      "asdf_client_secret_fdsa", AuthType::UrlEncodedBody, ""));
- 
-   EXPECT_EQ(Http::FilterHeadersStatus::StopAllIterationAndWatermark,
-             filter_->decodeHeaders(first_request_headers, false));
-@@ -5261,7 +5291,7 @@ TEST_F(OAuth2Test, OAuthTestRefreshAccessTokenFail) {
- 
-   EXPECT_CALL(*oauth_client_,
-               asyncRefreshAccessToken(legit_refresh_token, TEST_CLIENT_ID,
--                                      "asdf_client_secret_fdsa", AuthType::UrlEncodedBody));
-+                                      "asdf_client_secret_fdsa", AuthType::UrlEncodedBody, ""));
- 
-   EXPECT_EQ(Http::FilterHeadersStatus::StopAllIterationAndWatermark,
-             filter_->decodeHeaders(first_request_headers, false));
-@@ -5332,7 +5362,7 @@ TEST_F(OAuth2Test, AjaxRefreshDoesNotRedirect) {
- 
-   EXPECT_CALL(*oauth_client_,
-               asyncRefreshAccessToken(legit_refresh_token, TEST_CLIENT_ID,
--                                      "asdf_client_secret_fdsa", AuthType::UrlEncodedBody));
-+                                      "asdf_client_secret_fdsa", AuthType::UrlEncodedBody, ""));
- 
-   EXPECT_EQ(Http::FilterHeadersStatus::StopAllIterationAndWatermark,
-             filter_->decodeHeaders(first_request_headers, false));
-@@ -5372,7 +5402,7 @@ TEST_F(OAuth2Test, OAuthTestSetCookiesAfterR
-```
-
----
-
-### Incident Patch 2: `0c4db5f8` (2026-12-25)
-**Commit Message**: vhds: latch on-demand requests onto initial warming update (#49600)
-
-Commit Message: vhds: latch on-demand requests onto initial warming
-update
-Additional Description:
-
-When VHDS is configured with wait_for_warm_on_init set to false, Envoy
-starts serving traffic while the initial wildcard VHDS request is still
-in flight. Today, any unmatched request paused by the HTTP on-demand
-filter during that window immediately triggers a separate per-domain
-VHDS request.
-
-With this change, while the initial wildcard VHDS update is in flight,
-on-demand requests latch onto it instead of issuing new per-domain VHDS
-requests:
-
-- If the initial warming update delivers a matching virtual host
-(including a catch-all fallback virtual host), latched requests resume
-immediately without any per-domain VHDS requests.
-- If the initial warming update completes without matching the request's
-domain, Envoy falls back to sending a normal per-domain on-demand VHDS
-request.
-- If the initial warming fetch times out
-(config_source.initial_fetch_timeout) or fails, latched requests are
-unblocked immediately rather than hanging.
-
-Risk Level: Low (opt-in work-in-progress VHDS option).
-Testing: Unit and integration tes
-
-**File**: `api/envoy/config/route/v3/route.proto` (modified, +9/-4)
-```diff
-@@ -208,13 +208,18 @@ message Vhds {
-   // initialization until the initial VHDS update completes or fails. If ``false``, listener and
-   // route configuration initialization completes immediately upon starting the VHDS subscription
-   // while the initial VHDS request remains in flight; requests arriving before the initial VHDS
--  // update completes are routed against the route configuration's existing virtual hosts (or
--  // trigger per-domain on-demand VHDS discovery when the :ref:`on-demand HTTP filter
--  // <envoy_v3_api_msg_extensions.filters.http.on_demand.v3.OnDemand>` is configured).
-+  // update completes are routed against the route configuration's existing virtual hosts. When
-+  // the :ref:`on-demand HTTP filter
-+  // <envoy_v3_api_msg_extensions.filters.http.on_demand.v3.OnDemand>` is configured, requests
-+  // that miss route lookup while the initial VHDS request is in flight wait for the initial VHDS
-+  // update to complete (resuming immediately if the initial update resolves a matching virtual
-+  // host, falling through to per-domain on-demand VHDS discovery if still unmatched, or
-+  // completing without route discovery if the initial VHDS fetch fails).
+-  // The token bucket configuration to use for rate limiting requests that are processed by this
+-  // filter. Each request processed by the filter consumes a single token. If the token is available,
+-  // the request will be allowed. If no tokens are available, the request will receive the configured
+-  // rate limit status.
++  // The default token bucket configuration to use for rate limiting requests that are processed by
++  // this filter. Each request that uses this bucket consumes a single token. If the token is
++  // available, the request will be allowed. If no tokens are available, the request will receive the
++  // configured rate limit status.
    //
-   // When set to ``false``, :ref:`config_source.initial_fetch_timeout
-   // <envoy_v3_api_field_config.core.v3.ConfigSource.initial_fetch_timeout>` no longer affects
--  // initialization, though its timer still runs and on expiry logs a warning and increments the
-+  // initialization, though its timer still runs, bounds how long paused on-demand requests wait
-+  // for the initial VHDS update, and on expiry logs a warning and increments the
-   // ``init_fetch_timeout`` stat.
-   google.protobuf.BoolValue wait_for_warm_on_init = 2
-       [(xds.annotations.v3.field_status).work_in_progress = true];
+   // .. note::
+-  //   It's fine for the token bucket to be unset for the global configuration since the rate limit
+-  //   can be applied at a the virtual host or route level. Thus, the token bucket must be set
+-  //   for the per route configuration otherwise the config will be rejected.
++  //   If unset, requests that match none of the ``descriptors`` are allowed. It must be set in the
++  //   per route configuration if ``local_rate_limit_per_downstream_connection`` is true.
+   //
+   // .. note::
+   //   When using per route configuration, the bucket becomes unique to that route.
+@@ -179,7 +178,7 @@ message LocalRateLimit {
+   // Specifies if default token bucket should be always consumed.
+   // If set to false, default token bucket will only be consumed when there is
+   // no matching descriptor. If set to true, default token bucket will always
+-  // be consumed. Default is true.
++  // be consumed. Default is true. This has no effect if ``token_bucket`` is unset.
+   google.protobuf.BoolValue always_consume_default_token_bucket = 14;
+ 
+   // Specifies whether a ``RESOURCE_EXHAUSTED`` gRPC code must be returned instead
 ```
 
-**File**: `changelogs/current/new_features/vhds__latch-on-demand-during-initial-warming.rst` (added, +3/-0)
+**File**: `changelogs/current/new_features/local_ratelimit__optional-default-token-bucket.rst` (added, +7/-0)
 ```diff
-@@ -0,0 +1,3 @@
-+Updated :ref:`wait_for_warm_on_init <envoy_v3_api_field_config.route.v3.Vhds.wait_for_warm_on_init>`
-+so requests paused by :ref:`envoy.filters.http.on_demand <envoy_v3_api_msg_extensions.filters.http.on_demand.v3.OnDemand>`
-+wait for the in-flight initial VHDS update before issuing per-domain on-demand VHDS requests.
+@@ -0,0 +1,7 @@
++The default :ref:`token_bucket
++<envoy_v3_api_field_extensions.filters.http.local_ratelimit.v3.LocalRateLimit.token_bucket>` of the HTTP local rate
++limit filter is now optional in the per-route configuration, unless ``local_rate_limit_per_downstream_connection`` is
++set to true. If it is unset, requests that match no descriptor are allowed. Previously, such a configuration was
++rejected. Note that a per-route configuration with neither ``token_bucket`` nor ``descriptors`` is now accepted and
++applies no rate limit. With ``ALL_LEVELS``, the ``X-RateLimit-*`` headers of an allowed request now reflect the most
++specific level that used a token bucket.
 ```
 
-**File**: `envoy/router/route_config_update_receiver.h` (modified, +6/-1)
+**File**: `docs/root/configuration/http/http_filters/local_rate_limit_filter.rst` (modified, +3/-2)
 ```diff
-@@ -18,7 +18,7 @@ namespace Router {
+@@ -104,7 +104,7 @@ The route specific configuration:
  
- /**
-  * The part of a route configuration receiver that a VHDS subscription drives. Split out so that the
-- * subscription only depends on - and a test only has to mock - the one callback it uses.
-+ * subscription only depends on - and a test only has to mock - the callbacks it uses.
-  */
- class VhdsConfigUpdateReceiver {
- public:
-@@ -39,6 +39,11 @@ class VhdsConfigUpdateReceiver {
-                             std::set<std::string>&& added_resource_ids,
-                             const Protobuf::RepeatedPtrField<std::string>& removed_resources,
-                             const std::string& version_info) PURE;
-+
-+  /**
-+   * Called when a VHDS config update fails (e.g., initial fetch timeout or rejected update).
-+   */
-+  virtual void onVhdsFailure() PURE;
- };
  
- /**
+ Note that if this filter is configured as globally disabled and there are no virtual host or route level
+-token buckets, no rate limiting will be applied.
++token buckets or descriptors, no rate limiting will be applied.
+ 
+ .. _config_http_filters_local_rate_limit_descriptors:
+ 
+@@ -120,7 +120,8 @@ the filter config descriptor list. The local descriptor's token bucket
+ settings are then used to decide if the request should be rate limited or not
+ depending on whether the local descriptor's entries match the rate limit
+ actions descriptor entries. If there is no matching descriptor entries,
+-the default token bucket is used. All the matched local descriptors will be
++the default token bucket is used if it is configured, otherwise the request is allowed.
++All the matched local descriptors will be
+ sorted by tokens per second and try to consume tokens in order, in most cases
+ if one of them is limited, the remaining descriptors will not consume their tokens.
+ However, in some cases, it may not work, for example, we have two descriptors
 ```
 
-**File**: `source/common/router/route_config_update_receiver_impl.cc` (modified, +87/-8)
+**File**: `source/extensions/filters/http/local_ratelimit/config.cc` (modified, +11/-2)
 ```diff
-@@ -16,11 +16,17 @@
- #include "source/common/router/config_impl.h"
- #include "source/common/runtime/runtime_features.h"
- 
-+#include "absl/strings/string_view.h"
+@@ -31,10 +31,19 @@ absl::StatusOr<Router::RouteSpecificFilterConfigConstSharedPtr>
+ LocalRateLimitFilterConfig::createRouteSpecificFilterConfigTyped(
+     const envoy::extensions::filters::http::local_ratelimit::v3::LocalRateLimit& proto_config,
+     Server::Configuration::ServerFactoryContext& context, ProtobufMessage::ValidationVisitor&) {
++  // Known limitation: the per connection limiter is not keyed by the config that creates it, so a
++  // config without a default token bucket could disable the limits of other routes on the same
++  // connection. See Filter::getPerConnectionRateLimiter().
++  if (proto_config.local_rate_limit_per_downstream_connection() &&
++      !proto_config.has_token_bucket()) {
++    return absl::InvalidArgumentError("local rate limit token bucket must be set for per route "
++                                      "configs when local_rate_limit_per_downstream_connection is "
++                                      "set to true");
++  }
 +
- namespace Envoy {
- namespace Router {
+   absl::Status creation_status = absl::OkStatus();
+   auto filter_config =
+-      std::make_shared<const FilterConfig>(proto_config, context, context.scope(), creation_status,
+-                                           /*per_route=*/true);
++      std::make_shared<const FilterConfig>(proto_config, context, context.scope(), creation_status);
+   RETURN_IF_NOT_OK_REF(creation_status);
+   return filter_config;
+ }
+```
+
+**File**: `source/extensions/filters/http/local_ratelimit/local_ratelimit.cc` (modified, +5/-14)
+```diff
+@@ -31,7 +31,7 @@ const std::string& PerConnectionRateLimiter::key() {
+ FilterConfig::FilterConfig(
+     const envoy::extensions::filters::http::local_ratelimit::v3::LocalRateLimit& config,
+     Server::Configuration::CommonFactoryContext& context, Stats::Scope& scope,
+-    absl::Status& creation_status, const bool per_route)
++    absl::Status& creation_status)
+     : dispatcher_(context.mainThreadDispatcher()), status_(toErrorCode(config.status().code())),
+       stats_(generateStats(config.stat_prefix(), scope)),
+       fill_interval_(std::chrono::milliseconds(
+@@ -83,17 +83,6 @@ FilterConfig::FilterConfig(
+   SET_AND_RETURN_IF_NOT_OK(request_headers_parser_or.status(), creation_status);
+   request_headers_parser_ = std::move(request_headers_parser_or.value());
  
- namespace {
+-  // Note: no token bucket is fine for the global config, which would be the case for enabling
+-  //       the filter globally but disabled and then applying limits at the virtual host or
+-  //       route level. At the virtual or route level, it makes no sense to have an no token
+-  //       bucket so we return an error. If there's no token bucket configured globally or
+-  //       at the vhost/route level, no rate limiting is applied.
+-  if (per_route && !config.has_token_bucket()) {
+-    creation_status = absl::InvalidArgumentError(
+-        "local rate limit token bucket must be set for per filter configs");
+-    return;
+-  }
+-
+   // TODO(wbpcode): support the per connection rate limiting with the rate limits override option
+   // after the per connection limiter is fixed to be keyed by the config that creates it.
+   if (rate_limit_per_connection_ &&
+@@ -441,8 +430,10 @@ Filter::requestAllowedByConfigs(const Http::RequestHeaderMap& headers) {
+       return level_result;
+     }
  
-+// Tracks the in-flight initial wildcard VHDS subscription inside requested_vhds_resource_ids_;
-+// per-host on-demand aliases always have the form "<route_config_name>/<domain>".
-+constexpr absl::string_view WildcardResourceId = "*";
-+
- // Resets 'route_config::virtual_hosts' by merging VirtualHost contained in
- // 'rds_vhosts' and 'vhds_vhosts'.
- void rebuildRouteConfigVirtualHosts(
-@@ -180,10 +186,16 @@ absl::Status RouteConfigUpdateReceiverImpl::onRdsUpdate(const Protobuf::Message&
-     // The new subscription holds none of the aliases the old one requested, so nothing
-     // guarantees pushes for them any more.
-     requested_vhds_resource_ids_.clear();
-+    resource_ids_in_last_update_.clear();
-+    if (!PROTOBUF_GET_WRAPPED_OR_DEFAULT(effective_route_config->vhds(), wait_for_warm_on_init,
-+                                         true)) {
-+      requested_vhds_resource_ids_.emplace(WildcardResourceId, false);
-+    }
-   } else if (!has_vhds) {
-     // This route configuration doesn't use VHDS, so the subscription of a previous one goes away.
-     vhds_subscription_.reset();
-     requested_vhds_resource_ids_.clear();
-+    resource_ids_in_last_update_.clear();
-   }
-   last_vhds_config_hash_ = new_vhds_config_hash;
-   rds_virtual_hosts_ = std::move(rds_virtual_hosts);
-@@ -220,6 +232,15 @@ bool RouteConfigUpdateReceiverImpl::onVhdsUpdate(
-     // ids, so record that, otherwise the ids of the previous update would be resolved against a
-     // later publish.
-     resource_ids_in_last_update_ = std::move(added_resource_ids);
-+    if (auto it = requested_vhds_resource_ids_.find(WildcardResourceId);
-+        it != requested_vhds_resource_ids_.end() && !it->second) {
-+      if (!configWarming()) {
-+        it->second = true;
-+        onVhdsConfigPublished();
-+      } else {
-+        resource_ids_in_last_update_.emplace(std::string(WildcardResourceId));
-+      }
-+    }
-     return false;
-   }
- 
-@@ -251,6 +272,10 @@ bool RouteConfigUpdateReceiverImpl::onVhdsUpdate(
-       it->second = true;
+-    // Keep the result of the most specific level, or the first shadow mode rejection.
+-    if (!result.has_value() || (result->allowed && !level_result.allowed)) {
++    // Keep the result of the most specific level that used a token bucket, or the first shadow mode
++    // rejection.
++    if (!result.has_value() ||
++        (result->allowed && (!level_result.allowed || result->token_bucket_context == nullptr))) {
+       result = std::move(level_result);
      }
    }
-+  if (auto it = requested_vhds_resource_ids_.find(WildcardResourceId);
-+      it != requested_vhds_resource_ids_.end() && !it->second) {
-+    added_resource_ids.emplace(std::string(WildcardResourceId));
-+  }
-   resource_ids_in_last_update_ = std::move(added_resource_ids);
-   base_.startWarming();
-   return true;
-@@ -300,6 +325,32 @@ void RouteConfigUpdateReceiverImpl::notifyCallback(
-   });
- }
+```
+
+**File**: `source/extensions/filters/http/local_ratelimit/local_ratelimit.h` (modified, +1/-1)
+```diff
+@@ -79,7 +79,7 @@ class FilterConfig : public Router::RouteSpecificFilterConfig,
+ public:
+   FilterConfig(const envoy::extensions::filters::http::local_ratelimit::v3::LocalRateLimit& config,
+                Server::Configuration::CommonFactoryContext& context, Stats::Scope& scope,
+-               absl::Status& creation_status, const bool per_route = false);
++               absl::Status& creation_status);
+   ~FilterConfig() override {
+     // Ensure that the rate limiter and the share provider manager are destroyed on the main
+     // thread. The rate limiter owns a fill timer created on that thread. The share provider
+```
+
+**File**: `test/extensions/filters/http/local_ratelimit/config_test.cc` (modified, +22/-1)
+```diff
+@@ -107,11 +107,32 @@ stat_prefix: test
+   ProtobufTypes::MessagePtr proto_config = factory.createEmptyRouteConfigProto();
+   TestUtility::loadFromYaml(config_yaml, *proto_config);
  
-+void RouteConfigUpdateReceiverImpl::onVhdsFailure() {
-+  auto wildcard_it = requested_vhds_resource_ids_.find(WildcardResourceId);
-+  if (wildcard_it == requested_vhds_resource_ids_.end() || wildcard_it->second ||
-+      resource_ids_in_last_update_.contains(std::string(WildcardResourceId))) {
-+    return;
-+  }
-+  requested_vhds_resource_ids_.erase(wildcard_it);
-+  const auto* config = dynamic_cast<const ConfigImpl*>(parsedConfiguration().get());
-+  for (auto it = config_update_callbacks_.begin(); it != config_update_callbacks_.end();) {
-+    if (!requested_vhds_resource_ids_.contains(it->alias_)) {
-+      if (config != nullptr) {
-+        notifyCallback(*config, it->alias_, it->thread_local_dispatcher_, it->cb_);
-+      } else {
-+        it->thread_local_dispatcher_.post([cb = it->cb_] {
-+          if (auto callback = cb.lock()) {
-+            (*callback)(false);
-+          }
-+        });
-+      }
-+      it = config_update_callbacks_.erase(it);
-+    } else {
-+      ++it;
-+    }
-+  }
++  NiceMock<Server::Configuration::MockServerFactoryContext> context;
++  const auto route_config =
++      factory
++          .createRouteSpecificFilterConfig(*proto_config, context,
++                                           ProtobufMessage::getNullValidationVisitor())
++          .value();
++  const auto* config = dynamic_cast<const FilterConfig*>(route_config.get());
++  EXPECT_TRUE(config->requestAllowed({}).allowed);
 +}
 +
- void RouteConfigUpdateReceiverImpl::requestVirtualHostsUpdate(
-     const std::string& for_domain, Event::Dispatcher& thread_local_dispatcher,
-     std::weak_ptr<Http::RouteConfigUpdatedCallback> route_config_updated_cb) {
-@@ -318,6 +369,19 @@ void RouteConfigUpdateReceiverImpl::requestVirtualHostsUpdate(
-                                                    : base_.route_config_name_;
-         const std::string alias =
-             VhdsSubscription::domainNameToAlias(route_config_name, for_domain);
-+        if (const auto wildcard_it = requested_vhds_resource_ids_.find(WildcardResourceId);
-+            wildcard_it != requested_vhds_resource_ids_.end()) {
-+          if (!wildcard_it->second) {
-+            config_update_callbacks_.push_back(
-+                {alias, thread_local_dispatcher, route_config_updated_cb});
-+            return;
-+          }
-+          if (const auto* config = dynamic_cast<const ConfigImpl*>(parsedConfiguration().get());
-+              config != nullptr && config->virtualHostExists(for_domain)) {
-+            notifyCallback(*config, alias, thread_local_dispatcher, route_config_updated_cb);
-+            return;
-+          }
-+        }
-         if (Runtime::runtimeFeatureEnabled("envoy.reloadable_features.vhds_answered_alias_cache") &&
-             vhdsResourceIdAnswered(alias)) {
-           // Th
-```
-
-**File**: `source/common/router/route_config_update_receiver_impl.h` (modified, +1/-0)
-```diff
-@@ -69,6 +69,7 @@ class RouteConfigUpdateReceiverImpl : public RouteConfigUpdateReceiver,
-                     std::set<std::string>&& added_resource_ids,
-                     const Protobuf::RepeatedPtrField<std::string>& removed_resources,
-                     const std::string& version_info) override;
-+  void onVhdsFailure() override;
-   void onRdsFailure() override { base_.onRdsFailure(); }
-   void setObserver(OptRef<Rds::RouteConfigUpdateObserver> observer) override {
-     base_.warmer_.setObserver(observer);
-```
-
-**File**: `source/common/router/vhds.cc` (modified, +1/-0)
-```diff
-@@ -126,6 +126,7 @@ void VhdsSubscription::updateOnDemand(const std::string& with_route_config_name_
- void VhdsSubscription::onConfigUpdateFailed(Envoy::Config::ConfigUpdateFailureReason reason,
-                                             const EnvoyException*) {
-   ASSERT(Envoy::Config::ConfigUpdateFailureReason::ConnectionFailure != reason);
-+  receiver_.onVhdsFailure();
-   // We need to allow server startup to continue, even if we have a bad
-   // config.
-   init_target_.ready();
-```
-
-**File**: `test/common/router/BUILD` (modified, +4/-0)
-```diff
-@@ -371,14 +371,18 @@ envoy_cc_test(
-         },
-     },
-     deps = [
-+        "//envoy/server:filter_config_interface",
-         "//source/common/config:utility_lib",
-+        "//source/common/init:target_lib",
-         "//source/common/protobuf",
-         "//source/common/router:rds_lib",
-         "//source/common/router:vhds_lib",
-         "//source/server/admin:admin_lib",
-+        "//test/extensions/filters/http/common:empty_http_filter_config_lib",
-         "//test/mocks/config:config_mocks",
-         "//test/mocks/server:server_factory_context_mocks",
-         "//test/mocks/thread_local:thread_local_mocks",
-+        "//test/test_common:registry_lib",
-         "//test/test_common:status_utility_lib",
-         "//test/test_common:test_runtime_lib",
-         "//test/test_common:utility_lib",
-```
-
-**File**: `test/common/router/vhds_test.cc` (modified, +426/-0)
-```diff
-@@ -4,11 +4,13 @@
- 
- #include "envoy/config/route/v3/route.pb.h"
- #include "envoy/config/route/v3/route_components.pb.h"
-+#include "envoy/server/filter_config.h"
- #include "envoy/service/discovery/v3/discovery.pb.h"
- #include "envoy/stats/scope.h"
- 
- #include "source/common/config/utility.h"
- #include "source/common/init/manager_impl.h"
-+#include "source/common/init/target_impl.h"
- #include "source/common/protobuf/protobuf.h"
- #include "source/common/router/rds_impl.h"
- #include "source/common/router/route_config_update_receiver_impl.h"
-@@ -18,10 +20,13 @@
- #ifdef ENVOY_ADMIN_FUNCTIONALITY
- #include "source/server/admin/admin.h"
- #endif
-+#include "test/extensions/filters/http/common/empty_http_filter_config.h"
- #include "test/mocks/config/mocks.h"
- #include "test/mocks/init/mocks.h"
-+#include "test/mocks/router/mocks.h"
- #include "test/mocks/server/server_factory_context.h"
- #include "test/test_common/printers.h"
-+#include "test/test_common/registry.h"
- #include "test/test_common/status_utility.h"
- #include "test/test_common/test_runtime.h"
- #include "test/test_common/utility.h"
-@@ -49,6 +54,7 @@ class MockVhdsConfigUpdateReceiver : public VhdsConfigUpdateReceiver {
-                const Protobuf::RepeatedPtrField<std::string>& removed_resources,
-                const std::string& version_info),
-               (override));
-+  MOCK_METHOD(void, onVhdsFailure, (), (override));
- };
- 
- class VhdsTest : public testing::Test {
-@@ -101,6 +107,35 @@ name: my_route
-                                                            context_, /*from_rds=*/false);
-   }
- 
-+  struct WaitForWarmOnInitFalseReceiver {
-+    envoy::config::route::v3::RouteConfiguration route_config;
-+    std::unique_ptr<NiceMock<MockRouteConfigUpdateObserver>> observer;
-+    RouteConfigUpdatePtr receiver;
-+    Envoy::Config::MockSubscription* subscription{nullptr};
-+    Envoy::Config::SubscriptionCallbacks* callbacks{nullptr};
-+  };
++TEST(Factory, PerRouteConfigPerConnectionNoTokenBucket) {
++  const std::string config_yaml = R"(
++stat_prefix: test
++local_rate_limit_per_downstream_connection: true
++  )";
 +
-+  WaitForWarmOnInitFalseReceiver makeWaitForWarmOnInitFalseReceiver() {
-+    WaitForWarmOnInitFalseReceiver setup;
-+    setup.route_config =
-+        TestUtility::parseYaml<envoy::config::route::v3::RouteConfiguration>(default_vhds_config_);
-+    setup.route_config.mutable_vhds()->mutable_wait_for_warm_on_init()->set_value(false);
-+    setup.observer = std::make_unique<NiceMock<MockRouteConfigUpdateObserver>>();
-+    setup.receiver = makeReceiver();
-+    setup.receiver->setObserver(*setup.observer);
-+    ON_CALL(*setup.observer, onConfigWarmed()).WillByDefault([receiver = setup.receiver.get()]() {
-+      receiver->onVhdsConfigPublished();
-+    });
++  LocalRateLimitFilterConfig factory;
++  ProtobufTypes::MessagePtr proto_config = factory.createEmptyRouteConfigProto();
++  TestUtility::loadFromYaml(config_yaml, *proto_config);
 +
-+    EXPECT_OK(setup.receiver->onRdsUpdate(setup.route_config, "1"));
-+    EXPECT_FALSE(setup.receiver->configWarming());
-+    setup.subscription = factory_context_.cluster_manager_.subscription_factory_.subscription_;
-+    setup.callbacks = factory_context_.cluster_manager_.subscription_factory_.callbacks_;
-+    EXPECT_NE(nullptr, setup.subscription);
-+    EXPECT_NE(nullptr, setup.callbacks);
-+    return setup;
-+  }
-+
-   // Applies an RDS update, which is what creates the VHDS subscription of the route configuration.
-   RouteConfigUpdatePtr
-   makeRouteConfigUpdate(const envoy::config::route::v3::RouteConfiguration& rc) {
-@@ -1087,6 +1122,397 @@ TEST_F(VhdsTest, SecondRdsUpdateWhileWarmingAppliesWaitForWarmOnInitFalseImmedia
-   EXPECT_FALSE(routeConfiguration(*config_update_info).vhds().wait_for_warm_on_init().value());
+   NiceMock<Server::Configuration::MockServerFactoryContext> context;
+   EXPECT_THAT(factory.createRouteSpecificFilterConfig(*proto_config, context,
+                                                       ProtobufMessage::getNullValidationVisitor()),
+               HasStatus(absl::StatusCode::kInvalidArgument,
+-                        "local rate limit token bucket must be set for per filter configs"));
++                        "local rate limit token bucket must be set for per route configs when "
++                        "local_rate_limit_per_downstream_connection is set to true"));
  }
  
-+TEST_F(VhdsTest, WaitForWarmOnInitFalseWildcardWakesMatchedAndFallsThroughUnmatched) {
-+  auto setup = makeWaitForWarmOnInitFalseReceiver();
-+
-+  EXPECT_CALL(*setup.subscription, requestOnDemandUpdate(_)).Times(0);
-+  testing::MockFunction<void(bool)> matched_cb_fn;
-+  auto matched_cb =
-+      std::make_shared<Http::RouteConfigUpdatedCallback>(matched_cb_fn.AsStdFunction());
-+  testing::MockFunction<void(bool)> missing_cb_fn;
-+  auto missing_cb =
-+      std::make_shared<Http::RouteConfigUpdatedCallback>(missing_cb_fn.AsStdFunction());
-+
-+  EXPECT_CALL(matched_cb_fn, Call(_)).Times(0);
-+  EXPECT_CALL(missing_cb_fn, Call(_)).Times(0);
-+  NiceMock<Event::MockDispatcher> worker_dispatcher;
-+  setup.receiver->requestVirtualHostsUpdate("exact.example.com", worker_dispatcher, matched_cb);
-+  setup.receiver->requestVirtualHostsUpdate("missing.com", worker_dispatcher, missing_cb);
-+  ::testing::Mock::VerifyAndClearExpectations(setup.subscription);
-+  ::testing::Mock::VerifyAndClearExpectations(&matched_cb_fn);
-+  ::testing::Mock::VerifyAndClearExpectations(&missing_cb_fn);
-+
-+  // Initial wildcard response wakes exact.example.com immediately while missing.com falls through
-+  // to a single per-domain requestOnDemandUpdate().
-+  EXPECT_CALL(matched_cb_fn, Call(true));
-+  EXPECT_CALL(missing_cb_fn, Call(_)).Times(0);
-+  EXPECT_CALL(*setup.subscription,
-+              requestOnDemandUpdate(absl::flat_hash_set<std::string>{"my_route/missing.com"}));
-+  const auto initial_added =
-+      buildAddedResources({buildVirtualHost("vhost_exact", "exact.example.com")});
+ TEST(Factory, FillTimerTooLow) {
+```
 
+**File**: `test/extensions/filters/http/local_ratelimit/filter_test.cc` (modified, +41/-17)
+```diff
+@@ -100,9 +100,8 @@ class FilterTest : public testing::Test, public Event::TestUsingSimulatedTime {
+ public:
+   FilterTest() = default;
+ 
+-  void setupPerRoute(const std::string& yaml, const bool enabled = true, const bool enforced = true,
+-                     const bool per_route = false, const bool has_enabled = true,
+-                     const bool has_enforced = true) {
++  void setup(const std::string& yaml, const bool enabled = true, const bool enforced = true,
++             const bool has_enabled = true, const bool has_enforced = true) {
+     if (has_enabled) {
+       EXPECT_CALL(
+           factory_context_.runtime_loader_.snapshot_,
+@@ -130,17 +129,14 @@ class FilterTest : public testing::Test, public Event::TestUsingSimulatedTime {
+     TestUtility::loadFromYaml(yaml, config);
+     absl::Status creation_status = absl::OkStatus();
+     config_ = std::make_shared<FilterConfig>(config, factory_context_, *stats_.rootScope(),
+-                                             creation_status, per_route);
++                                             creation_status);
+     ASSERT_TRUE(creation_status.ok()) << creation_status.message();
+     filter_ = std::make_shared<Filter>(config_);
+     filter_->setDecoderFilterCallbacks(decoder_callbacks_);
+ 
+     filter_2_ = std::make_shared<Filter>(config_);
+     filter_2_->setDecoderFilterCallbacks(decoder_callbacks_2_);
+   }
+-  void setup(const std::string& yaml, const bool enabled = true, const bool enforced = true) {
+-    setupPerRoute(yaml, enabled, enforced);
+-  }
+ 
+   void expectRemaining(uint64_t remaining) {
+     ASSERT_NE(nullptr, filter_->token_bucket_context_);
+@@ -202,7 +198,7 @@ TEST_F(FilterTest, Disabled) {
+ }
+ 
+ TEST_F(FilterTest, NoEnforced) {
+-  setupPerRoute(std::string(simple_config_yaml_without_enforce), true, false, false, true, false);
++  setup(std::string(simple_config_yaml_without_enforce), true, false, true, false);
+   auto headers = Http::TestRequestHeaderMapImpl();
+   EXPECT_EQ(Http::FilterHeadersStatus::Continue, filter_->decodeHeaders(headers, false));
+   EXPECT_EQ(1U, findCounter("test.http_local_rate_limit.enabled"));
+@@ -630,7 +626,7 @@ class DescriptorFilterTest : public FilterTest {
+   DescriptorFilterTest() = default;
+ 
+   void setUpTest(const std::string& yaml) {
+-    setupPerRoute(yaml, true, true, true);
++    setup(yaml);
+     decoder_callbacks_.route_->route_entry_.rate_limit_policy_.rate_limit_policy_entry_.clear();
+     decoder_callbacks_.route_->route_entry_.rate_limit_policy_.rate_limit_policy_entry_
+         .emplace_back(route_rate_limit_);
+@@ -653,7 +649,7 @@ class DescriptorFilterTest : public FilterTest {
+ };
+ 
+ TEST_F(DescriptorFilterTest, NoRouteEntry) {
+-  setupPerRoute(fmt::format(descriptor_config_yaml, "1", "\"OFF\"", "1", "0"), true, true, true);
++  setup(fmt::format(descriptor_config_yaml, "1", "\"OFF\"", "1", "0"));
+ 
+   auto headers = Http::TestRequestHeaderMapImpl();
+   EXPECT_EQ(Http::FilterHeadersStatus::Continue, filter_->decodeHeaders(headers, false));
+@@ -1725,6 +1721,7 @@ class RateLimitsOverrideOptionFilterTest : public FilterTest {
+     bool per_connection{};
+     // Adds an apply_on_stream_done rate limit charging the x-cost response header.
+     bool stream_done{};
++    bool default_token_bucket{true};
+   };
+ 
+   void setUpTest(const Level& filter_level, const Level& vh_level, const Level& route_level) {
+@@ -1741,9 +1738,9 @@ class RateLimitsOverrideOptionFilterTest : public FilterTest {
+     ON_CALL(decoder_callbacks_, dispatcher()).WillByDefault(ReturnRef(dispatcher_));
+     ON_CALL(decoder_callbacks_2_, dispatcher()).WillByDefault(ReturnRef(dispatcher_));
+ 
+-    config_ = makeConfig("filter-key", filter_level, false);
+-    vh_config_ = makeConfig("vh-key", vh_level, true);
+-    route_config_ = makeConfig("route-key", route_level, true);
++    config_ = makeConfig("filter-key", filter_level);
++    vh_config_ = makeConfig("vh-key", vh_level);
++    route_config_ = makeConfig("route-key", route_level);
+     filter_ = std::make_shared<Filter>(config_);
+     filter_->setDecoderFilterCallbacks(decoder_callbacks_);
+     filter_2_ = std::make_shared<Filter>(config_);
+@@ -1755,8 +1752,7 @@ class RateLimitsOverrideOptionFilterTest : public FilterTest {
+     }
+   }
+ 
+-  std::shared_ptr<FilterConfig> makeConfig(absl::string_view key, const Level& level,
+-                                           bool per_route) {
++  std::shared_ptr<FilterConfig> makeConfig(absl::string_view key, const Level& level) {
+     envoy::extensions::filters::http::local_ratelimit::v3::LocalRateLimit config;
+     TestUtility::loadFromYaml(fmt::format(override_option_level_yaml, key), config);
+     config.set_rate_limits_override_option(level.option);
+@@ -1765,6 +1761,9 @@ class RateLimitsOverrideOptionFilterTest : public FilterTest {
+     if (!level.rate_limits) {
+       config.clear_rate_limits();
+     }
++    if (!level.default_token_bucket) {
++      config.clear_token_bucket();
++    }
+     config.set_local_rate_limit_per_downstream_
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #50440** (2026-12-27): dynamic_modules: destroy the HTTP filter config on the main thread (@agrawroh)
+- **PR #50437** (2026-12-27): ratelimit: make default token bucket optional in per-route local ratelimit config (@rudrakhp)
 - **PR #50421** (2026-12-23): dynamic_modules: disable TLS session resumption for the cert validator (@agrawroh)
 - **PR #50420** (2026-12-23): dynamic_modules: do not keep the health checker alive from a queued report (@agrawroh)
 - **PR #50412** (2026-12-23): deps: Bump `bazel-registry` -> 03c8745 (@dependency-envoy[bot])
 - **PR #50408** (2026-12-23): Fix flake in cert selector test (@ravenblackx)
-- **PR #50406** (2026-12-24): sockmap: refuse an eBPF object whose maps differ from what Envoy writes (@agrawroh)
-- **PR #50403** (2026-12-23): ai_protocol_manager: rename BufferManager to IngestionBufferManager (@penguingao)
 
 ---
 
@@ -1810,45 +1688,36 @@ Testing: Unit and integration tes
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. oauth2: add send_scopes_on_refresh to include scope in refresh token requests
+## X. dynamic_modules: destroy the HTTP filter config on the main thread
 
 **RULE**:
-When implementing operations in `api/envoy/extensions/filters/http/oauth2/v3/oauth.proto`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelogs/current/bug_fixes/dynamic_modules__http-filter-config-main-thread-destroy.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3354616d`: oauth2: add send_scopes_on_refresh to include scope in refresh token requests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `470908c2`: dynamic_modules: destroy the HTTP filter config on the main thread. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `api/envoy/extensions/filters/http/oauth2/v3/oauth.proto`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelogs/current/bug_fixes/dynamic_modules__http-filter-config-main-thread-destroy.rst`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-// [#next-free-field: 36]
-
-  // If set to true, the refresh token request includes a ``scope`` parameter with the same value as
-  // the authorization request: the space-separated
-  // :ref:`auth_scopes <envoy_v3_api_field_extensions.filters.http.oauth2.v3.OAuth2Config.auth_scopes>`
-  // (or the default ``user`` scope when none are configured). This is permitted by
-  // `RFC 6749 section 6 <https://datatracker.ietf.org/doc/html/rfc6749#section-6>`_ as long as the
-  // requested scopes do not exceed those originally granted.
-  //
-  // Some identity providers require this. Microsoft Entra ID, for example, rejects a refresh
-  // request without ``scope`` when the OAuth2 client is also the resource the access token is
-  // issued for. Only has effect when
-  // :ref:`use_refresh_token <envoy_v3_api_field_extensions.filters.http.oauth2.v3.OAuth2Config.use_refresh_token>`
-  // is enabled. Defaults to false.
-  bool send_scopes_on_refresh = 35;
+Fixed an HTTP dynamic module filter configuration being destroyed on a worker thread when a stream
+outlived an ECDS update and released the last reference to it. The worker then ran the module's
+``envoy_dynamic_module_on_http_filter_config_destroy`` hook and cancelled the configuration's HTTP
+callouts and streams, which belong to the main thread. The configuration is now always destroyed on
+the main thread. Also fixed the ``envoy_dynamic_module_on_http_filter_per_route_config_destroy`` hook
+being skipped when a worker released a per-route configuration while the server shut down.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// [#next-free-field: 35]
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3354616d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `470908c2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

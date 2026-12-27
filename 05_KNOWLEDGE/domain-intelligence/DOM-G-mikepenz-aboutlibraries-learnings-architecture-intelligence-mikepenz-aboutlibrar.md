@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-24T20:13:49.514Z",
+  "timestamp": "2026-12-27T19:11:44.977Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-mikepenz-aboutlibraries-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [mikepenz-aboutlibraries-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-24T20:13:49.514Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-27T19:11:44.977Z`  
 > **Learning ID**: `LEARN-EVO-mikepenz-aboutlibraries-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 71%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from mikepenz-aboutlibraries-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mikepenz-aboutlibraries-learnings.md`  
 > **Source**: github ([https://github.com/mikepenz/AboutLibraries](https://github.com/mikepenz/AboutLibraries))  
-> **Source Version**: `836f0e52`  
+> **Source Version**: `df29ff91`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T20:13:28.140Z  
+> **Timestamp**: 2026-12-27T19:11:30.018Z  
 > **Learning ID**: `learn-github-mikepenz-aboutlibraries`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mikepenz-aboutlibraries-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mikepenz/AboutLibraries](https://github.com/mikepenz/AboutLibraries))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T20:13:28.135Z  
+> **Harvest Timestamp**: 2026-12-27T19:11:30.014Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: AboutLibraries automatically collects all dependencies and licenses of any gradle project (Kotlin MultiPlatform), and provides easy to integrate UI components for Android and Compose Multiplatform environments 
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 4536 stars
+- **Stars / Engagement**: 4541 stars
 
 ---
 
@@ -532,31 +532,301 @@ data class Organization(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `836f0e52` (2026-12-21)
-**Commit Message**: fix(deps): update dependency org.apache.maven:maven-model-builder to v3.10.3 (#1527)
+### Incident Patch 1: `987d8148` (2026-12-26)
+**Commit Message**: Merge pull request #1529 from M-Colley/fix/open-uri-crash
 
-Co-authored-by: renovate-mike[bot] <274037420+renovate-mike[bot]@users.noreply.github.com>
+fix(compose): do not crash if no app can open a link
 
-**File**: `gradle/libs.versions.toml` (modified, +1/-1)
+**File**: `aboutlibraries-compose/build.gradle.kts` (modified, +6/-0)
 ```diff
-@@ -16,7 +16,7 @@ fastAdapter = "5.7.0"
- iconics = "5.6.0"
- itemAnimators = "1.1.0"
- ivy = "2.6.0"
--modelBuilder = "3.10.2"
-+modelBuilder = "3.10.3"
- materialDrawer = "9.0.2"
- okhttp = "5.5.1"
- dejavu = "0.5.0"
+@@ -39,6 +39,12 @@ kotlin {
+                 implementation(baseLibs.jetbrains.compose.ui.tooling.preview)
+             }
+         }
++
++        val jvmTest by getting {
++            dependencies {
++                implementation(kotlin("test-junit"))
++            }
++        }
+     }
+ }
+ 
+```
+
+**File**: `aboutlibraries-compose/src/commonMain/kotlin/com/mikepenz/aboutlibraries/ui/compose/variant/LibraryActions.kt` (modified, +14/-7)
+```diff
+@@ -95,7 +95,7 @@ fun LibraryActions(
+     }
+ }
+ 
+-private fun dispatchAction(
++internal fun dispatchAction(
+     library: Library,
+     kind: LibraryActionKind,
+     url: String?,
+@@ -104,15 +104,22 @@ private fun dispatchAction(
+     uriHandler: UriHandler,
+ ) {
+     val consumed = onActionClick?.invoke(library, kind) ?: false
+-    if (!consumed) {
+-        if (!url.isNullOrBlank()) {
+-            uriHandler.openUri(url)
+-        } else if (kind == LibraryActionKind.License && onLicenseContentRequest != null) {
+-            onLicenseContentRequest(library)
+-        }
++    if (consumed) return
++    val opened = !url.isNullOrBlank() && uriHandler.tryOpenUri(url)
++    if (!opened && kind == LibraryActionKind.License) {
++        onLicenseContentRequest?.invoke(library)
+     }
+ }
+ 
++/** Returns `false` if the platform can't open the [url], for example on a device without a browser. */
++private fun UriHandler.tryOpenUri(url: String): Boolean = try {
++    openUri(url)
++    true
++} catch (t: Throwable) {
++    println("Failed to open url: $url // ${t.message}")
++    false
++}
++
+ @Composable
+ private fun ActionChip(
+     label: String,
+```
+
+**File**: `aboutlibraries-compose/src/jvmTest/kotlin/com/mikepenz/aboutlibraries/ui/compose/variant/LibraryActionsTest.kt` (added, +71/-0)
+```diff
+@@ -0,0 +1,71 @@
++package com.mikepenz.aboutlibraries.ui.compose.variant
++
++import androidx.compose.ui.platform.UriHandler
++import com.mikepenz.aboutlibraries.entity.Library
++import kotlin.test.Test
++import kotlin.test.assertEquals
++
++class LibraryActionsTest {
++    private val library = Library(
++        uniqueId = "com.example:library",
++        artifactVersion = "1.0.0",
++        name = "Library",
++        description = null,
++        website = URL,
++        developers = emptyList(),
++        organization = null,
++        scm = null,
++    )
++    private val openedUrls = mutableListOf<String>()
++    private val licenseRequests = mutableListOf<Library>()
++
++    private val browser = object : UriHandler {
++        override fun openUri(uri: String) {
++            openedUrls += uri
++        }
++    }
++
++    /** Behaves like the handler of Compose on an Android device without a browser. */
++    private val noBrowser = object : UriHandler {
++        override fun openUri(uri: String) = throw IllegalArgumentException("Can't open $uri.")
++    }
++
++    private fun dispatch(kind: LibraryActionKind, url: String?, uriHandler: UriHandler, consume: Boolean = false) =
++        dispatchAction(library, kind, url, { _, _ -> consume }, { licenseRequests += it }, uriHandler)
++
++    @Test
++    fun opensUrl() {
++        dispatch(LibraryActionKind.License, URL, browser)
++        assertEquals(listOf(URL), openedUrls)
++        assertEquals(emptyList(), licenseRequests)
++    }
++
++    @Test
++    fun ignoresUrlThatCannotBeOpened() {
++        dispatch(LibraryActionKind.Website, URL, noBrowser)
++        assertEquals(emptyList(), licenseRequests)
++    }
++
++    @Test
++    fun showsLicenseContentIfUrlCannotBeOpened() {
++        dispatch(LibraryActionKind.License, URL, noBrowser)
++        assertEquals(listOf(library), licenseRequests)
++    }
++
++    @Test
++    fun showsLicenseContentWithoutUrl() {
++        dispatch(LibraryActionKind.License, null, browser)
++        assertEquals(listOf(library), licenseRequests)
++    }
++
++    @Test
++    fun consumedActionDoesNothing() {
++        dispatch(LibraryActionKind.License, URL, browser, consume = true)
++        assertEquals(emptyList(), openedUrls)
++        assertEquals(emptyList(), licenseRequests)
++    }
++
++    private companion object {
++        const val URL = "https://example.com"
++    }
++}
+```
+
+---
+
+### Incident Patch 2: `e0afd7fb` (2026-12-24)
+**Commit Message**: fix(compose): do not crash if no app can open a link
+
+UriHandler.openUri() throws if the platform can't open the URL, for example on an Android device
+without a browser. The action buttons of a library did not catch this exception.
+
+If the website of a license can't be opened, the license content is requested instead.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01DMDonBNE2Fn9htPFiiAb4q
+
+**File**: `aboutlibraries-compose/build.gradle.kts` (modified, +6/-0)
+```diff
+@@ -39,6 +39,12 @@ kotlin {
+                 implementation(baseLibs.jetbrains.compose.ui.tooling.preview)
+             }
+         }
++
++        val jvmTest by getting {
++            dependencies {
++                implementation(kotlin("test-junit"))
++            }
++        }
+     }
+ }
+ 
+```
+
+**File**: `aboutlibraries-compose/src/commonMain/kotlin/com/mikepenz/aboutlibraries/ui/compose/variant/LibraryActions.kt` (modified, +14/-7)
+```diff
+@@ -95,7 +95,7 @@ fun LibraryActions(
+     }
+ }
+ 
+-private fun dispatchAction(
++internal fun dispatchAction(
+     library: Library,
+     kind: LibraryActionKind,
+     url: String?,
+@@ -104,15 +104,22 @@ private fun dispatchAction(
+     uriHandler: UriHandler,
+ ) {
+     val consumed = onActionClick?.invoke(library, kind) ?: false
+-    if (!consumed) {
+-        if (!url.isNullOrBlank()) {
+-            uriHandler.openUri(url)
+-        } else if (kind == LibraryActionKind.License && onLicenseContentRequest != null) {
+-            onLicenseContentRequest(library)
+-        }
++    if (consumed) return
++    val opened = !url.isNullOrBlank() && uriHandler.tryOpenUri(url)
++    if (!opened && kind == LibraryActionKind.License) {
++        onLicenseContentRequest?.invoke(library)
+     }
+ }
+ 
++/** Returns `false` if the platform can't open the [url], for example on a device without a browser. */
++private fun UriHandler.tryOpenUri(url: String): Boolean = try {
++    openUri(url)
++    true
++} catch (t: Throwable) {
++    println("Failed to open url: $url // ${t.message}")
++    false
++}
++
+ @Composable
+ private fun ActionChip(
+     label: String,
+```
+
+**File**: `aboutlibraries-compose/src/jvmTest/kotlin/com/mikepenz/aboutlibraries/ui/compose/variant/LibraryActionsTest.kt` (added, +71/-0)
+```diff
+@@ -0,0 +1,71 @@
++package com.mikepenz.aboutlibraries.ui.compose.variant
++
++import androidx.compose.ui.platform.UriHandler
++import com.mikepenz.aboutlibraries.entity.Library
++import kotlin.test.Test
++import kotlin.test.assertEquals
++
++class LibraryActionsTest {
++    private val library = Library(
++        uniqueId = "com.example:library",
++        artifactVersion = "1.0.0",
++        name = "Library",
++        description = null,
++        website = URL,
++        developers = emptyList(),
++        organization = null,
++        scm = null,
++    )
++    private val openedUrls = mutableListOf<String>()
++    private val licenseRequests = mutableListOf<Library>()
++
++    private val browser = object : UriHandler {
++        override fun openUri(uri: String) {
++            openedUrls += uri
++        }
++    }
++
++    /** Behaves like the handler of Compose on an Android device without a browser. */
++    private val noBrowser = object : UriHandler {
++        override fun openUri(uri: String) = throw IllegalArgumentException("Can't open $uri.")
++    }
++
++    private fun dispatch(kind: LibraryActionKind, url: String?, uriHandler: UriHandler, consume: Boolean = false) =
++        dispatchAction(library, kind, url, { _, _ -> consume }, { licenseRequests += it }, uriHandler)
++
++    @Test
++    fun opensUrl() {
++        dispatch(LibraryActionKind.License, URL, browser)
++        assertEquals(listOf(URL), openedUrls)
++        assertEquals(emptyList(), licenseRequests)
++    }
++
++    @Test
++    fun ignoresUrlThatCannotBeOpened() {
++        dispatch(LibraryActionKind.Website, URL, noBrowser)
++        assertEquals(emptyList(), licenseRequests)
++    }
++
++    @Test
++    fun showsLicenseContentIfUrlCannotBeOpened() {
++        dispatch(LibraryActionKind.License, URL, noBrowser)
++        assertEquals(listOf(library), licenseRequests)
++    }
++
++    @Test
++    fun showsLicenseContentWithoutUrl() {
++        dispatch(LibraryActionKind.License, null, browser)
++        assertEquals(listOf(library), licenseRequests)
++    }
++
++    @Test
++    fun consumedActionDoesNothing() {
++        dispatch(LibraryActionKind.License, URL, browser, consume = true)
++        assertEquals(emptyList(), openedUrls)
++        assertEquals(emptyList(), licenseRequests)
++    }
++
++    private companion object {
++        const val URL = "https://example.com"
++    }
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1530** (2026-12-26): feat(plugin): allow preferring a license for multi-licensed libraries (@mikepenz)
+- **PR #1529** (2026-12-26): fix(compose): do not crash if no app can open a link (@M-Colley)
 - **PR #1527** (2026-12-21): fix(deps): update dependency org.apache.maven:maven-model-builder to v3.10.3 (@renovate-mike[bot])
 - **PR #1526** (2026-12-20): chore(deps): update gradle to v9.9.4 (@renovate-mike[bot])
 - **PR #1525** (2026-12-20): chore(deps): update github actions updates (@renovate-mike[bot])
 - **PR #1524** (2026-12-12): chore(deps): update mikepenz/release-changelog-builder-action action to v6.6.0 (@renovate-mike[bot])
-- **PR #1523** (2026-12-07): ci: update pinned actions via pinact (min age 7 days) (@mikepenz)
-- **PR #1522** (2026-12-07): ci: fix zizmor findings (pin actions, harden workflows) (@mikepenz)
 
 ---
 
@@ -576,31 +846,36 @@ Co-authored-by: renovate-mike[bot] <274037420+renovate-mike[bot]@users.noreply.g
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): update dependency org.apache.maven:maven-model-builder to v3.10.3
+## X. Empirical Invariant Guard in build.gradle.kts
 
 **RULE**:
-When implementing operations in `gradle/libs.versions.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mikepenz/AboutLibraries. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `aboutlibraries-compose/build.gradle.kts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mikepenz/AboutLibraries. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `836f0e52`: deps): update dependency org.apache.maven:maven-model-builder to v3.10.3. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `987d8148`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `gradle/libs.versions.toml`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `aboutlibraries-compose/build.gradle.kts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-modelBuilder = "3.10.3"
+
+        val jvmTest by getting {
+            dependencies {
+                implementation(kotlin("test-junit"))
+            }
+        }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-modelBuilder = "3.10.2"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `836f0e52` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `987d8148` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

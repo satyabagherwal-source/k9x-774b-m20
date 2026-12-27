@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T18:57:42.264Z",
+  "last_updated": "2026-12-27T19:11:48.305Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-27T16:56:24.804Z",
@@ -228,7 +228,7 @@
       "staged_for_review": 0
     },
     "envoyproxy-envoy-learnings.md": {
-      "processed_at": "2026-12-26T03:39:28.785Z",
+      "processed_at": "2026-12-27T19:11:46.320Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -258,7 +258,7 @@
       "staged_for_review": 1
     },
     "mikepenz-aboutlibraries-learnings.md": {
-      "processed_at": "2026-12-24T20:13:48.654Z",
+      "processed_at": "2026-12-27T19:11:43.991Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2638,7 +2638,7 @@
       "staged_for_review": 0
     },
     "hf-zai-org-glm-5.3-learnings.md": {
-      "processed_at": "2026-12-24T19:57:03.957Z",
+      "processed_at": "2026-12-27T19:11:43.069Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5413,7 +5413,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 14184,
+  "total_dossiers_evaluated": 14187,
   "total_canonical_promoted": 1244,
-  "total_staged_for_review": 10467
+  "total_staged_for_review": 10469
 }

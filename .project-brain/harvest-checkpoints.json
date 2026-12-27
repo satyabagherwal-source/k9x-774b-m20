@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-27T18:57:30.287Z",
+  "last_updated": "2026-12-27T19:11:38.865Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1730,14 +1730,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-zai-org-glm-5-3",
-      "content_hash": "878d29796f3ef7ed2fb361978db98db98a53718bc01e8109f987c931da0c64de",
-      "verified_at": "2026-12-24T19:56:42.566Z",
+      "content_hash": "a17de00d43f7f3e852ba61eb5cd0eefa12f4191988a3689e0064d5394c3678e7",
+      "verified_at": "2026-12-27T19:11:23.579Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T19:56:42.566Z"
+      "last_updated": "2026-12-27T19:11:23.579Z"
     },
     "mudler/locate-anything.cpp-gguf": {
       "repository": "mudler/locate-anything.cpp-gguf",
@@ -4416,14 +4416,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-freenet-freenet-core",
-      "content_hash": "dc58e559de536b2390bd365903a79282597dbc16344aa0ef1101bdf8a792b3b4",
-      "verified_at": "2026-12-27T06:22:56.428Z",
+      "content_hash": "2d60aef914f384bc5b706f21a6ee6299331c9786fea54ad86a271a9de8ffe007",
+      "verified_at": "2026-12-27T19:11:37.388Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T06:22:56.428Z"
+      "last_updated": "2026-12-27T19:11:37.388Z"
     },
     "vearch/vearch": {
       "repository": "vearch/vearch",
@@ -9306,14 +9306,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dragonflydb-dragonfly",
-      "content_hash": "4d85e1addf416cac9111ef998e950b85af1153a0b5497c210af10880469e1a72",
-      "verified_at": "2026-12-26T05:50:57.177Z",
+      "content_hash": "a3e35597a6cbbddc7ba3345faf5466a246a30b644a2ba69e46bf7c93b9da4370",
+      "verified_at": "2026-12-27T19:11:38.864Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T05:50:57.177Z"
+      "last_updated": "2026-12-27T19:11:38.864Z"
     },
     "danielpetho/fancy": {
       "repository": "danielpetho/fancy",
@@ -9501,14 +9501,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-envoyproxy-envoy",
-      "content_hash": "2b6ffb1c4347065604124489a39cd383c5d5040b73078eff1ca56839cbbf8e1f",
-      "verified_at": "2026-12-26T03:39:16.711Z",
+      "content_hash": "c1377a08e52716fc23a05673092705fdbb016a1b687c83bea35c014ba15b1283",
+      "verified_at": "2026-12-27T19:11:34.809Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T03:39:16.711Z"
+      "last_updated": "2026-12-27T19:11:34.809Z"
     },
     "tursodatabase/turso": {
       "repository": "tursodatabase/turso",
@@ -10596,14 +10596,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mikepenz-aboutlibraries",
-      "content_hash": "f215c1623b7dc4ad284fd6f1997dd1391a44b42b891c55ba8ce868daae8abee4",
-      "verified_at": "2026-12-24T20:13:30.592Z",
+      "content_hash": "22591a65eafda728f65d908115bda9dcb968a3a2a49804740f447b1a32e7348c",
+      "verified_at": "2026-12-27T19:11:31.446Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T20:13:30.592Z"
+      "last_updated": "2026-12-27T19:11:31.446Z"
     },
     "flux-iac/tofu-controller": {
       "repository": "flux-iac/tofu-controller",

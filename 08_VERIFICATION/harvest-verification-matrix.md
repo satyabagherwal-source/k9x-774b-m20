@@ -22225,3 +22225,8 @@
 | `CYCLE-20261227-MW6O` | `2026-12-27T18:57:12.048Z` | `BAAI/bge-large-en-v1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-large-en-v1.5-learnings.md` | Yes (`1d5eb9c1...`) |
 | `CYCLE-20261227-N7S4` | `2026-12-27T18:57:27.076Z` | `RediSearch/RediSearch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16178` | Yes (`8d379de6...`) |
 | `CYCLE-20261227-NA8S` | `2026-12-27T18:57:30.268Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16179` | Yes (`2abf79f1...`) |
+| `CYCLE-20261227-557V` | `2026-12-27T19:11:23.563Z` | `zai-org/GLM-5.3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-zai-org-glm-5.3-learnings.md` | Yes (`a17de00d...`) |
+| `CYCLE-20261227-5BAD` | `2026-12-27T19:11:31.429Z` | `mikepenz/AboutLibraries` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13287` | Yes (`22591a65...`) |
+| `CYCLE-20261227-5DVR` | `2026-12-27T19:11:34.791Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16180` | Yes (`c1377a08...`) |
+| `CYCLE-20261227-5FVD` | `2026-12-27T19:11:37.369Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16181` | Yes (`2d60aef9...`) |
+| `CYCLE-20261227-5H0G` | `2026-12-27T19:11:38.848Z` | `dragonflydb/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16182` | Yes (`a3e35597...`) |

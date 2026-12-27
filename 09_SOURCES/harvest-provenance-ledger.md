@@ -22258,3 +22258,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-baai-bge-large-en-v1-5` | `https://huggingface.co/BAAI/bge-large-en-v1.5` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-27T18:57:12.054Z |
 | `learn-github-redisearch-redisearch` | `https://github.com/RediSearch/RediSearch` | `b5a86530` | Multi-dimensional audit evidence | 2026-12-27T18:57:27.084Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `ab0daeb1` | Multi-dimensional audit evidence | 2026-12-27T18:57:30.274Z |
+| `learn-huggingface-zai-org-glm-5-3` | `https://huggingface.co/zai-org/GLM-5.3` | `hf-zai-org` | Multi-dimensional audit evidence | 2026-12-27T19:11:23.570Z |
+| `learn-github-mikepenz-aboutlibraries` | `https://github.com/mikepenz/AboutLibraries` | `df29ff91` | Multi-dimensional audit evidence | 2026-12-27T19:11:31.436Z |
+| `learn-github-envoyproxy-envoy` | `https://github.com/envoyproxy/envoy` | `470908c2` | Multi-dimensional audit evidence | 2026-12-27T19:11:34.797Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `208018ab` | Multi-dimensional audit evidence | 2026-12-27T19:11:37.377Z |
+| `learn-github-dragonflydb-dragonfly` | `https://github.com/dragonflydb/dragonfly` | `d8d5a817` | Multi-dimensional audit evidence | 2026-12-27T19:11:38.854Z |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-27T18:57:41.109Z",
+  "last_updated": "2026-12-27T19:11:47.675Z",
   "total_records": 4902,
   "domains": {
     "A": {
@@ -10735,8 +10735,8 @@
       "title": "Technical Construction Intelligence: dragonflydb/dragonfly Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dragonflydb-dragonfly-technical-construction-intelligence-dragonflydb-dragonfly-.md",
       "repository": "dragonflydb/dragonfly",
-      "content_hash": "6427a21c0f3b020a8b38bacd0d6011080b5925e5e5799b5a8099bd4891fbf5a6",
-      "created_at": "2026-12-24T19:57:00.306Z"
+      "content_hash": "e379aec1a7bfca205ea3637f6c21d529403e6c374fb0d988f008b64d98257a22",
+      "created_at": "2026-12-27T19:11:39.644Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-supersoniclabs-julia-1-learnings-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-supersoniclabs-julia-1-learnings-core-invaria",
@@ -12268,8 +12268,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "a105281153af071378a34afc6775e85f5e75da91782e49ff979bfe37d94d0d56",
-      "created_at": "2026-12-27T06:22:57.458Z"
+      "content_hash": "1422d200af6f9787b485d8b1b0f7c195edd345a3d8d36c5dd3a42b222b76b17d",
+      "created_at": "2026-12-27T19:11:38.193Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -13354,8 +13354,8 @@
       "title": "Technical Construction Intelligence: envoyproxy/envoy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-envoyproxy-envoy-technical-construction-intelligence-envoyproxy-envoy-core-invar.md",
       "repository": "envoyproxy/envoy",
-      "content_hash": "513764d7da104fbace68b38071f966a9c51e0dfabb34d70952c4da41e9788ac2",
-      "created_at": "2026-12-26T03:39:17.707Z"
+      "content_hash": "067e675c33e1627c723f33661526332669b2f79dacdc0b892d9cda097d974095",
+      "created_at": "2026-12-27T19:11:35.626Z"
     },
     "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-core-invariants",
@@ -13474,8 +13474,8 @@
       "title": "Technical Construction Intelligence: envoyproxy-envoy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-envoyproxy-envoy-learnings-technical-construction-intelligence-envoyproxy-envoy-.md",
       "repository": "envoyproxy-envoy-learnings",
-      "content_hash": "0d2062a94319781becb2ce11afa7b395845e44dacc05f6704b3a2ac2d90cf736",
-      "created_at": "2026-12-26T03:39:30.947Z"
+      "content_hash": "ec8ac00aac2ab1c5fd8f8e04c4a10a8db031ffee428965f2f8276cea96a80a6c",
+      "created_at": "2026-12-27T19:11:47.675Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-bert-bert-base-uncased-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-bert-bert-base-uncased-core-invariants",
@@ -19133,8 +19133,8 @@
       "title": "Research & Knowledge Intelligence: zai-org/GLM-5.3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-zai-org-glm-5-3-research-knowledge-intelligence-zai-org-glm-5-3-core-invarian.md",
       "repository": "zai-org/GLM-5.3",
-      "content_hash": "f1de89d4fd28720f6ee21bf105a595f6eb9cd11db7a325ac10bc72526adf275a",
-      "created_at": "2026-12-24T19:56:43.130Z"
+      "content_hash": "592aaabb9cfe3bd48ee761c7dbf78ce36b8c8bc6d37c990314dbe75bd8e118da",
+      "created_at": "2026-12-27T19:11:23.980Z"
     },
     "domain_intelligence-architecture-intelligence-oxc-project-oxc-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-oxc-project-oxc-core-invariants",
@@ -19220,8 +19220,8 @@
       "title": "Research & Knowledge Intelligence: hf-zai-org-glm-5.3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-zai-org-glm-5-3-learnings-research-knowledge-intelligence-hf-zai-org-glm-5-3-.md",
       "repository": "hf-zai-org-glm-5.3-learnings",
-      "content_hash": "326779368fbcbd99c54c61901dce78df89eff655a3b9fadad49a3f15a6de35f3",
-      "created_at": "2026-12-24T19:57:04.607Z"
+      "content_hash": "954127d5a3a0c325b2c8e8d8c041561ee7de28bc89f28f049c2738e9c6e3f695",
+      "created_at": "2026-12-27T19:11:43.543Z"
     },
     "domain_intelligence-technical-construction-intelligence-agent-field-agentfield-learnings-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-agent-field-agentfield-learnings-core-invari",
@@ -21171,8 +21171,8 @@
       "title": "Architecture Intelligence: mikepenz/AboutLibraries Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mikepenz-aboutlibraries-architecture-intelligence-mikepenz-aboutlibraries-core-i.md",
       "repository": "mikepenz/AboutLibraries",
-      "content_hash": "205810957667c739dd48537abd85d924165d1868cb7ca41b500b9ec49088347f",
-      "created_at": "2026-12-24T20:13:31.635Z"
+      "content_hash": "9a467fd1bc352e7da06ace9794c898871fc460aa1e11f6ecd298bc3becc6be15",
+      "created_at": "2026-12-27T19:11:32.249Z"
     },
     "domain_intelligence-architecture-intelligence-bitterbot-ai-bitterbot-desktop-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-bitterbot-ai-bitterbot-desktop-core-invariants",
@@ -21207,8 +21207,8 @@
       "title": "Architecture Intelligence: mikepenz-aboutlibraries-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mikepenz-aboutlibraries-learnings-architecture-intelligence-mikepenz-aboutlibrar.md",
       "repository": "mikepenz-aboutlibraries-learnings",
-      "content_hash": "4f8b4512e19c9653a97a818ab83d7a79d17b724f4a66dd5ad7b81096f385dfd4",
-      "created_at": "2026-12-24T20:13:50.307Z"
+      "content_hash": "e8a347e7367c86eb591e353ba27fcb9e8b34b05154963a31a6b2fd4a14d755e8",
+      "created_at": "2026-12-27T19:11:45.590Z"
     },
     "domain_intelligence-research-knowledge-intelligence-speridlabs-iris-3b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-speridlabs-iris-3b-core-invariants",

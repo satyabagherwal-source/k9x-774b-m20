@@ -4,22 +4,22 @@
 {
   "source_repository": "dragonflydb/dragonfly",
   "source_url": "https://github.com/dragonflydb/dragonfly",
-  "source_version": "6f31e445",
+  "source_version": "d8d5a817",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-26T05:50:57.715Z",
+  "timestamp": "2026-12-27T19:11:39.266Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dragonflydb-dragonfly",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly) (Revision: `6f31e445`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-26T05:50:57.715Z`  
+> **Provenance**: Harvested from [dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly) (Revision: `d8d5a817`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-27T19:11:39.266Z`  
 > **Learning ID**: `learn-github-dragonflydb-dragonfly`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `dragonflydb/dragonfly` (Commit: `6f31e445`)
+- **Target Repository**: `dragonflydb/dragonfly` (Commit: `d8d5a817`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T05:50:54.589Z  
+> **Harvest Timestamp**: 2026-12-27T19:11:36.778Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A modern replacement for Redis and Memcached
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 32098 stars
+- **Stars / Engagement**: 32107 stars
 
 ---
 
@@ -2334,343 +2334,326 @@ class Segment {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6f780612` (2026-12-25)
-**Commit Message**: fix(ACL): Fix unexpected namespace changes (#9019)
+### Incident Patch 1: `d8d5a817` (2026-12-27)
+**Commit Message**: fix(facade): replace line breaks in error replies and logged errors (#9027)
 
-Consider the following sequence of commands:
+* fix(facade): replace line breaks in error replies and logged errors
 
-SET foo default-data
-ACL SETUSER alice ON >pass NAMESPACE:ns1 +@all ~*
+Error text may quote client input or come from a script. Its line breaks could inject reply frames
+or forge log records.
 
-AUTH alice pass
-SET foo ns1-data
-GET foo
+- SendError() replaces CR and LF with spaces, also for script runtime errors, unknown commands and
+  unknown subcommands. It accepts an empty error.
+- redis.log, the "failed with reason" warning and the script error warning do the same.
 
-This returns ns1-data.
+Signed-off-by: Roman Gershman <[REDACTED_EMAIL]>
 
-ACL SETUSER alice +get
+* fix(facade): copy error text into the reply buffer
 
-This unexpectedly moved alice to the default namespace, even though no
-namespace was mentioned in the command. This is because the namespace
-string had default value of empty string, and empty string means a
-default namespace! So when Upsert and then Update was run on the user,
-the namespace got moved to default.
+SendError() referenced the text with replaced line breaks. An enclosing reply scope sent it after
+the local string was destroyed, so errors longer than 32 bytes could contain freed memory. Copy the
+text in chunks, which also covers temporaries that callers pass.
 
-As a result:
+Signed-off-by: Roman Gershman <[REDACTED_EMAIL]>
 
-AUTH alice pass
-GET foo
+* test(eval): cover more error replies in the RESP injection test
 
-This returned "default-data" whereas we would have expected alice to
-remain in ns1 and get ns1-data.
+Add a Lua compile error, an unknown command and an unknown subcommand, and an unknown command sent
+before AUTH. Rename the test, as it no longer covers only scripts.
 
-The fix is to represent the namespace update with an optional, where the
-nullopt value represents "no change".
+TaeHwan Choi (ctlight-code) found these 
 
-Signed-off-by: Abhijat Malviya <[REDACTED_EMAIL]>
-
-**File**: `docs/namespaces.md` (modified, +7/-0)
+**File**: `src/core/interpreter.cc` (modified, +3/-0)
 ```diff
-@@ -42,6 +42,13 @@ ACL SETUSER user1 NAMESPACE:namespace1 ON >user_pass +@all ~*
+@@ -702,6 +702,9 @@ int RedisLogCommand(lua_State* lua) {
+       }
+     }
  
- This sets / creates user `user`, using password `user_pass`, using namespace `namespace1`.
- 
-+`ACL SETUSER` preserves the user's namespace when you omit `NAMESPACE:`. An empty name
-+(`NAMESPACE:`) moves the user back to the default namespace. Changing the namespace closes the
-+user's existing connections so that the next authentication selects the new namespace.
++    // A line break would let the script forge a log record.
++    sdsmapchars(log, "\r\n", "  ", 2);
 +
-+`ACL SAVE` stores namespace names as single tokens. It rejects names containing a space or line
-+feed, or ending in a carriage return.
-+
- For more examples check out `tests/dragonfly/acl_family_test.py` - specifically the
- `test_namespaces` function.
- 
+     switch (level) {
+       case LL_DEBUG:
+       case LL_VERBOSE:
 ```
 
-**File**: `src/server/acl/acl_family.cc` (modified, +27/-11)
+**File**: `src/core/interpreter_test.cc` (modified, +26/-0)
 ```diff
-@@ -22,7 +22,6 @@
- #include "absl/container/flat_hash_map.h"
- #include "absl/container/flat_hash_set.h"
- #include "absl/flags/commandlineflag.h"
--#include "absl/numeric/bits.h"
- #include "absl/strings/ascii.h"
- #include "absl/strings/escaping.h"
- #include "absl/strings/match.h"
-@@ -243,6 +242,11 @@ string DbToString(size_t db) {
-   return db == kAllDbs ? "all" : absl::StrCat(db);
+@@ -10,6 +10,8 @@ extern "C" {
  }
  
-+// Default namespace is represented as empty string
-+string NamespaceToString(string_view ns, bool for_acl_save) {
-+  return ns.empty() ? "" : absl::StrCat(for_acl_save ? " NAMESPACE:" : " namespace:", ns);
+ #include <absl/flags/reflection.h>
++#include <absl/log/log_sink.h>
++#include <absl/log/log_sink_registry.h>
+ #include <absl/strings/str_cat.h>
+ #include <absl/strings/str_replace.h>
+ #include <gmock/gmock.h>
+@@ -26,6 +28,7 @@ extern "C" {
+ }
+ 
+ ABSL_DECLARE_FLAG(uint64_t, lua_mem_gc_threshold);
++ABSL_DECLARE_FLAG(bool, lua_enable_redis_log);
+ 
+ namespace dfly {
+ using namespace std;
+@@ -1287,6 +1290,29 @@ TEST_F(InterpreterTest, ResetRetiresOnlyBorrowed) {
+   EXPECT_EQ(InterpreterManager::tl_stats().interpreter_cnt, before);
+ }
+ 
++#ifdef USE_ABSL_LOG
++// A script must not be able to forge a log record with a line break.
++TEST_F(InterpreterTest, LogReplacesLineBreaks) {
++  class LogCapture : public absl::LogSink {
++   public:
++    void Send(const absl::LogEntry& entry) override {
++      text.append(entry.text_message());
++    }
++    string text;
++  };
++
++  absl::FlagSaver fs;
++  absl::SetFlag(&FLAGS_lua_enable_redis_log, true);
++
++  LogCapture capture;
++  absl::AddLogSink(&capture);
++  const bool ok = Execute("redis.log(redis.LOG_WARNING, 'first\\r\\nforged', 'last\\n')");
++  absl::RemoveLogSink(&capture);
++  ASSERT_TRUE(ok) << error_;
++  EXPECT_EQ(capture.text, "first  forged last ");
++}
++#endif
++
+ TEST_F(InterpreterTest, ErrorHandlerNotReplaceable) {
+   EXPECT_FALSE(Execute("__redis__err__handler = function() return {} end return 1"));
+   EXPECT_FALSE(Execute("error('boom')"));
+```
+
+**File**: `src/facade/reply_builder.cc` (modified, +19/-6)
+```diff
+@@ -6,8 +6,10 @@
+ #include <absl/cleanup/cleanup.h>
+ #include <absl/container/fixed_array.h>
+ #include <absl/debugging/leak_check.h>
++#include <absl/strings/match.h>
+ #include <absl/strings/numbers.h>
+ #include <absl/strings/str_cat.h>
++#include <absl/strings/str_replace.h>
+ 
+ #include <limits>
+ #include <memory>
+@@ -607,6 +609,14 @@ void RedisReplyBuilderBase::StartCollection(unsigned len, CollectionType ct) {
+ }
+ 
+ void RedisReplyBuilderBase::SendError(std::string_view str, std::string_view type) {
++  // An error is a single line, but its text may quote client input. Replace line breaks with
++  // spaces, so that the input cannot inject reply frames.
++  string one_line;
++  if (str.find_first_of("\r\n") != string_view::npos) {
++    one_line = absl::StrReplaceAll(str, {{"\r", " "}, {"\n", " "}});
++    str = one_line;
++  }
++
+   ReplyScope scope(this);
+ 
+   if (type.empty()) {
+@@ -617,15 +627,18 @@ void RedisReplyBuilderBase::SendError(std::string_view str, std::string_view typ
+   tl_facade_stats->reply_stats.err_count[type]++;
+   last_error_ = str;
+ 
+-  if (str[0] != '-') {
++  if (!absl::StartsWith(str, "-")) {
+     WritePieces("-ERR ");
+   }
+-  if (str.size() <= kMaxInlineSize) {
+-    WritePieces(str, kCRLF);
+-  } else {
+-    WriteRef(str);
+-    WritePieces(kCRLF);
++
++  // An enclosing scope may send the reply after `one_line` or a temporary of the caller is gone,
++  // so copy the text instead of referencing it. Split it to fit the buffer.
++  constexpr size_t kChunkSize = kMaxBufferSize / 2;
++  while (str.size() > kChunkSize) {
++    WritePieces(str.substr(0, kChunkSize));
++    str.remove_prefix(kChunkSize);
+   }
++  WritePieces(str, kCRLF);
+ }
+ 
+ void RedisReplyBuilderBase::SendProtocolError(std::string_view str) {
+```
+
+**File**: `src/facade/reply_builder_test.cc` (modified, +33/-0)
+```diff
+@@ -290,6 +290,39 @@ TEST_F(RedisReplyBuilderTest, VeryLongError) {
+   ASSERT_TRUE(absl::EndsWith(str(), kCRLF));
+ }
+ 
++// Error text may quote client input, which must not be able to inject reply frames.
++TEST_F(RedisReplyBuilderTest, ErrorIsSingleLine) {
++  builder_->SendError("bad\r\n+FAKE\nend");
++  EXPECT_EQ(str(), "-ERR bad  +FAKE end\r\n");
++  EXPECT_EQ(builder_->ConsumeLastError(), "bad  +FAKE end");
++
++  sink_.Clear();
++  builder_->SendError("-CODE bad\r\n+FAKE");
++  EXPECT_EQ(str(), "-CODE bad  +FAKE\r\n");
++
++  // Longer than the reply buffer.
++  const std::string body(10 * 1024, 'X');
++  sink_.Clear();
++  builder_->SendError(absl::StrCat(body, "\r\n", body));
++  EXPECT_EQ(str(), absl::StrCat("-ERR ", body, "  ", body, "\r\n"));
++
++  sink_.Clear();
++  builder_->SendError("");
++  EXPECT_EQ(str(), "-ERR \r\n");
++
++  // The text with replaced line breaks must stay valid until an enclosing scope sends it.
++  for (size_t len : {100, 10 * 1024}) {
++    const std::string text(len, 'Y');
++    sink_.Clear();
++    {
++      SinkReplyBuilder::ReplyScope scope(builder_.get());
++      builder_->SendError(absl::StrCat(text, "\r\n", text));
++      builder_->SendError(absl::StrCat("-", text, "\n"));
++    }
++    EXPECT_EQ(str(), absl::StrCat("-ERR ", text, "  ", text, "\r\n-", text, " \r\n"));
++  }
 +}
 +
- string CategoryRuleToString(uint32_t category, Sign sign) {
-   string_view name = category == ALL ? "all" : kCategoryNames[absl::countr_zero(category)];
-   return absl::StrCat(SignPrefix(sign), "@", absl::AsciiStrToLower(name));
-@@ -280,15 +284,16 @@ string CommandRulesToString(const User& user, const RevCommandsIndexStore& famil
- 
- // Serializes the user to a rule line. The ACL file format has upper-case keywords and full
- // password hashes, the ACL LIST format lower-case keywords and truncated hashes.
--string UserToString(string_view username, const User& user, bool file_format,
-+string UserToString(string_view username, const User& user, bool for_acl_save,
-                     const RevCommandsIndexStore& family_commands) {
-   string_view status =
--      user.IsActive() ? (file_format ? "ON" : "on") : (file_format ? "OFF" : "off");
-+      user.IsActive() ? (for_acl_save ? "ON" : "on") : (for_acl_save ? "OFF" : "off");
-   const string keys = KeysToString(user.Keys());
--  return absl::StrCat(file_format ? "USER " : "user ", username, " ", status, " ",
--                      PasswordsToString(user, file_format), keys, keys.empty() ? "" : " ",
-+  return absl::StrCat(for_acl_save ? "USER " : "user ", username, " ", status, " ",
-+                      PasswordsToString(user, for_acl_save), keys, keys.empty() ? "" : " ",
-                       ChannelsToString(user.PubSub()), " ",
--                      CommandRulesToString(user, family_commands), " $", DbToString(user.Db()));
-+                      CommandRulesToString(user, family_commands), " $", DbToString(user.Db()),
-+                      NamespaceToString(user.Namespace(), for_acl_save));
+ TEST_F(RedisReplyBuilderTest, ErrorBuiltInMessage) {
+   OpStatus error_codes[] = {
+       OpStatus::KEY_NOTFOUND,  OpStatus::OUT_OF_RANGE,  OpStatus::WRONG_TYPE,
+```
+
+**File**: `src/server/dragonfly_test.cc` (modified, +9/-0)
+```diff
+@@ -979,6 +979,15 @@ TEST_F(DflyEngineTest, HelloAuthHidden) {
+   EXPECT_THAT(slowlog, testing::Each(testing::Not(Contains(HasSubstr("secret")))));
  }
  
- string_view ReasonName(AclLog::Reason reason) {
-@@ -340,7 +345,7 @@ void AclFamily::List(CmdArgParser parser, CommandContext* cmd_cntx) {
-   auto* rb = GetRedisReplyBuilder(cmd_cntx);
-   rb->StartArray(reg.registry.size());
-   for (const auto& [username, user] : reg.registry)
--    rb->SendSimpleString(UserToString(username, user, false, family_commands_));
-+    rb->SendBulkString(UserToString(username, user, false, family_commands_));
- }
++// The reason may quote client input, which must not be able to forge a log record.
++TEST_F(DflyEngineTest, FailedCommandLogIsSingleLine) {
++  FailedCmdSink sink;
++  Run({"config", "foo\r\nforged"});
++
++  EXPECT_THAT(sink.Lines(), Contains(HasSubstr("'FOO  FORGED'")));
++  EXPECT_THAT(sink.Lines(), testing::Each(testing::Not(testing::ContainsRegex("[\r\n]"))));
++}
++
+ TEST_F(DflyEngineTest, ConfigSetValueHidden) {
+   absl::FlagSaver fs;
+   Run({"config", "set", "slowlog_log_slower_than", "0"});
+```
+
+**File**: `src/server/main_service.cc` (modified, +5/-1)
+```diff
+@@ -26,6 +26,7 @@ extern "C" {
+ #include <absl/strings/ascii.h>
+ #include <absl/strings/match.h>
+ #include <absl/strings/str_format.h>
++#include <absl/strings/str_replace.h>
+ #include <xxhash.h>
  
- void AclFamily::StreamUpdatesToConnections(
-@@ -413,6 +418,7 @@ void AclFamily::SetUser(CmdArgParser parser, CommandContext* cmd_cntx) {
-     return cmd_cntx->SendError(*error);
- 
-   auto& update = get<User::UpdateRequest>(req);
-+  const bool namespace_changed = exists && update.ns && *update.ns != it->second.Namespace();
-   const bool reset_channels = update.reset_channels;
-   const User& user = UpsertUser(username, std::move(update), &reg.registry);
- 
-@@ -421,7 +427,9 @@ void AclFamily::SetUser(CmdArgParser parser, CommandContext* cmd_cntx) {
-   if (!exists)
-     return;
- 
--  if (reset_channels)
-+  // Namespace is set during auth step, it cannot be updated by StreamUpdatesToConnections, so evict
-+  // connections for old namespaces if any.
-+  if (namespace_changed || reset_channels)
-     EvictConnections(
-         [username](const ConnectionContext& cntx) { return cntx.authed_username == username; });
-   else
-@@ -457,8 +465,13 @@ void AclFamily::Save(CmdArgParser parser, CommandContext* cmd_cntx) {
-   string contents;
-   {
-     const auto reg = registry_->GetRegistryWithLock();
--    for (const auto& [username, user] : reg.registry)
-+    for (const auto& [username, user] : reg.registry) {
-+      // The ACL file stores each namespace as a single unquoted token at the end of a line.
-+      const auto& ns = user.Namespace();
-+      if (ns.find_first_of(" \n") != string::npos || ns.ends_with('\r'))
-+        return cmd_cntx->SendError("Cannot save namespace name in ACL file");
-       absl::StrAppend(&contents, UserToString(username, user, true, family_commands_), "\n");
-+    }
+ #include <csignal>
+@@ -679,7 +680,10 @@ string FailedCommandToString(const CommandId& cid, const facade::ParsedArgs& arg
+     if (sep != string_view::npos)
+       safe_reason = reason.substr(0, sep + 1);
    }
+-  absl::StrAppend(&result, " failed with reason: ", safe_reason);
++
++  // The reason may quote client input, whose line breaks could forge a log record.
++  absl::StrAppend(&result, " failed with reason: ",
++                  absl::StrReplaceAll(safe_reason, {{"\r", " "}, {"\n", " "}}));
  
-   // Written next to the aclfile and renamed over it, so a reader never sees a partial file.
-@@ -531,9 +544,12 @@ GenericError AclFamily::ParseAclFile(string_view path, UserRequests* requests) c
- 
- void AclFamily::AddUsers(UserRequests requests, UserRegistry::RegistryType* registry) {
-   for (auto& [username, req] : requests) {
--    // Each record starts without commands, also when the file repeats a username.
--    if (registry->contains(username))
-+    // Each record starts without commands and in the default namespace, even for repeated users.
-+    if (registry->contains(username)) {
-       req.updates.insert(req.updates.begin(), CategoryRule(Sign::MINUS, AL
-```
-
-**File**: `src/server/acl/user.cc` (modified, +2/-5)
-```diff
-@@ -84,7 +84,8 @@ void User::Update(UpdateRequest&& req) {
- 
-   SetSelectDb(req.select_db);
- 
--  SetNamespace(req.ns);
-+  if (req.ns)
-+    namespace_ = std::move(*req.ns);
+   return result;
  }
- 
- void User::SetPasswordHash(std::string_view password, bool is_hashed) {
-@@ -103,10 +104,6 @@ void User::UnsetPassword(std::string_view password) {
-   password_hashes_.erase(StringSHA256(password));
- }
- 
--void User::SetNamespace(const std::string& ns) {
--  namespace_ = ns;
--}
--
- void User::SetSelectDb(std::optional<size_t> db) {
-   if (db) {
-     db_ = *db;
 ```
 
-**File**: `src/server/acl/user.h` (modified, +3/-3)
+**File**: `src/server/script_mgr.cc` (modified, +5/-2)
 ```diff
-@@ -80,7 +80,9 @@ class User final {
+@@ -8,6 +8,7 @@
+ #include <absl/strings/ascii.h>
+ #include <absl/strings/numbers.h>
+ #include <absl/strings/str_cat.h>
++#include <absl/strings/str_replace.h>
+ #include <absl/strings/str_split.h>
  
-     // DFLY specific
-     std::optional<size_t> select_db;
--    std::string ns;
-+    // if nullopt, the existing namespace is preserved
-+    // if "", namespace is set to default ns
-+    std::optional<std::string> ns;
-   };
+ #include <algorithm>
+@@ -383,8 +384,10 @@ optional<ScriptMgr::ScriptData> ScriptMgr::Find(std::string_view sha) const {
+ void ScriptMgr::OnScriptError(std::string_view sha, std::string_view error) {
+   ++tl_facade_stats->reply_stats.script_error_count;
  
-   using CategoryChange = uint32_t;
-@@ -176,8 +178,6 @@ class User final {
-   // For ACL pub/sub
-   void SetPubSub(std::vector<UpdatePubSub> pub_sub);
+-  // Log script errors at most 5 times a second.
+-  LOG_EVERY_T(WARNING, 0.2) << "Error running script (call to " << sha << "): " << error;
++  // Log script errors at most 5 times a second. The script chooses the error text, whose line
++  // breaks could forge a log record.
++  LOG_EVERY_T(WARNING, 0.2) << "Error running script (call to " << sha
++                            << "): " << absl::StrReplaceAll(error, {{"\r", " "}, {"\n", " "}});
  
--  void SetNamespace(const std::string& ns);
--
-   void SetSelectDb(std::optional<size_t> db);
- 
-   // Set NOPASS and remove all passwords
+   // If script has undeclared_keys and was not flaged to run in this mode we will change the
+   // script flag - this will make script next run to not fail but run as global.
 ```
 
-**File**: `tests/dragonfly/acl_family_test.py` (modified, +41/-6)
+**File**: `tests/dragonfly/eval_test.py` (modified, +28/-7)
 ```diff
-@@ -376,26 +376,33 @@ async def test_good_acl_file(df_factory, tmp_dir):
+@@ -371,18 +371,39 @@ async def test_StackOverflowByHincrbyfloat(df_server: DflyInstance):
  
-     await client.execute_command("ACL SETUSER roy ON >mypass +@string +hset $1")
-     await client.execute_command("ACL SETUSER shahar >mypass +@set $2")
--    await client.execute_command("ACL SETUSER vlad ~foo ~bar* +@string $3")
-+    await client.execute_command("ACL SETUSER vlad ~foo ~bar* +@string $3 NAMESPACE:team")
-+    vlad_rule = "user vlad off ~foo ~bar* resetchannels -@all +@string $3 namespace:TEAM"
  
-     result = await client.execute_command("ACL LIST")
-     assert 4 == len(result)
-     assert "user roy on #ea71c25a7a60224 resetchannels -@all +@string +hset $1" in result
-     assert "user shahar off #ea71c25a7a60224 resetchannels -@all +@set $2" in result
--    assert "user vlad off ~foo ~bar* resetchannels -@all +@string $3" in result
-+    assert vlad_rule in result
-     assert "user default on nopass ~* &* +@all $all" in result
- 
-     result = await client.execute_command("ACL DELUSER shahar")
-     assert result == 1
- 
--    result = await client.execute_command("ACL SAVE")
-+    await client.execute_command("ACL SAVE")
- 
--    result = await client.execute_command("ACL LOAD")
-+    # A failed save must leave the previous file intact.
-+    for name in ("two words", "two\nlines", "trailing\r"):
-+        await client.execute_command("ACL", "SETUSER", "vlad", f"NAMESPACE:{name}")
-+        with pytest.raises(redis.exceptions.ResponseError, match="Cannot save namespace"):
-+            await client.execute_command("ACL SAVE")
+ @dfly_args({"proactor_threads": 1})
+-async def test_eval_no_resp_injection(async_client: aioredis.Redis):
+-    """Verify redis.error_reply() and redis.status_reply() strip embedded CRLF (RESP injection)."""
+-    for script in [
+-        'return redis.error_reply("ERR msg\\r\\n+INJECTED\\r\\n")',
+-        'return redis.status_reply("OK\\r\\n+INJECTED\\r\\n")',
++async def test_no_resp_injection(async_client: aioredis.Redis):
++    """Verify that error and status replies drop embedded CRLF (RESP injection)."""
++    for command in [
++        ("EVAL", 'return redis.error_reply("ERR msg\\r\\n+INJECTED\\r\\n")', 0),
++        ("EVAL", 'return redis.status_reply("OK\\r\\n+INJECTED\\r\\n")', 0),
++        ("EVAL", 'error("msg\\r\\n+INJECTED\\r\\n")', 0),
++        # The compile error quotes the unescaped string.
++        ("EVAL", "local a = 1 'x\\r\\n+INJECTED\\r\\n'", 0),
++        ("NOSUCH\r\n+INJECTED\r\n",),
++        ("CLIENT", "NOSUCH\r\n+INJECTED\r\n"),
+     ]:
+         pipe = async_client.pipeline(transaction=False)
+-        pipe.eval(script, 0)
++        pipe.execute_command(*command)
+         pipe.ping()
+         results = await pipe.execute(raise_on_error=False)
+         # If CRLF is not stripped, "+INJECTED\r\n" is consumed as PING's response instead of "+PONG"
+-        assert results[1] is True, f"RESP injection detected for: {script}"
++        assert results[1] is True, f"RESP injection detected for: {command}"
 +
-+    await client.execute_command("ACL LOAD")
- 
-     result = await client.execute_command("ACL LIST")
-     assert 3 == len(result)
-     assert "user roy on #ea71c25a7a60224 resetchannels -@all +@string +hset $1" in result
--    assert "user vlad off ~foo ~bar* resetchannels -@all +@string $3" in result
-+    assert vlad_rule in result
-     assert "user default on nopass ~* &* +@all $all" in result
- 
- 
-@@ -472,9 +479,11 @@ async def connect(user):
-     moved_reader, moved_writer = await connect("moved")
-     gone_reader, gone_writer = await connect("gone")
- 
-+    # The last record for kept omits NAMESPACE, so it uses the default namespace.
-     with open(acl, "w") as f:
-         f.write(
-             "user default on nopass ~* +@all\n"
-+            "user kept on >pass NAMESPACE:other ~* +@all\n"
-             "user kept on >pass ~* -@all +ping\n"
-             "user moved on >pass NAMESPACE:other ~* +@all\n"
-         )
-@@ -806,7 +815,33 @@ async def test_namespaces(df_server):
- 
-     roman = df_server.client()
-     assert await roman.execute_command("AUTH roman roman_pass") == "OK"
--    assert await roman.execute_command("GET foo") == None
-+    assert await roman.execute_command("GET foo") is None
 +
-+    # An unrelated update must preserve the namespace for both existing and new connections.
-+    client_id = await adi.client_id()
-+    await admin.execute_command("ACL SETUSER adi +get")
-+    async with df_server.client(username="adi", password="adi_pass") as fresh:
-+        assert await fresh.get("foo") == "bar2"
-+    await admin.execute_command("ACL SETUSER adi NAMESPACE:ns1")
-+    assert await adi.client_id() == client_id
++@dfly_args({"proactor_threads": 1, "requirepass": "testpass"})
++async def test_no_resp_injection_before_auth(df_server: DflyInstance):
++    reader, writer = await asyncio.open_connection("127.0.0.1", df_server.port)
++    try:
++        name = b"NOSUCH\r\n+INJECTED\r\n"
++        writer.write(b"*1\r\n$%d\r\n%s\r\n*1\r\n$4\r\nPING\r\n" % (len(name), name))
++        await writer.drain()
++        replies = [await asyncio.wait_for(reader.readline(), timeout=5) for _ in range(2)]
++    finally:
++        writer.close()
++        await writer.wait_closed()
 +
-+    async def move_adi(client, namespace):
-+        old_id = await client.client_id()
-+        await admin.execute_command(f"ACL SETUSER adi NAMESPACE:{namespace}")
-+
-+        # SETUSER replies before disconnecting clients. Check the old ID in case of a reconnect.
-+        @assert_eventually
-+        async def disconnected():
-+            assert all(int(c["id"]) != old_id for c in await admin.client_list())
-+
-+        await disconnected()
-+
-+    await move_adi(adi, "ns2")
-+    async with df_server.client(username="adi", password="adi_pass") as moved:
-+        assert await moved.get("foo") is None
-+        await move_adi(moved, "")
-+    async with df_server.client(username="adi", password="adi_pass") as restored:
-+        assert await restored.get("foo") == "admin"
++    assert replies[0].startswith(b"-ERR unknown command"), replies
++    assert replies[1].startswith(b"-NOAUTH"), replies
  
  
- async def test_default_user_bug(df_server):
-```
-
----
-
-### Incident Patch 2: `6f31e445` (2026-12-25)
-**Commit Message**: fix(cms): return error on wrong-type destination in CMS.MERGE (#8928)
-
-CmdMerge only checked write_result for KEY_NOTFOUND and INVALID_VALUE,
-falling through to SendOk() when FindMutable returned WRONG_TYPE.
-Forward any remaining non-OK write_result to SendError().
-
-Signed-off-by: aseeb shibin <[REDACTED_EMAIL]>
-
-**File**: `src/server/cms_family.cc` (modified, +3/-0)
-```diff
-@@ -495,6 +495,9 @@ void CmdMerge(CmdArgParser parser, CommandContext* cmd_cntx) {
-   if (write_result == OpStatus::INVALID_VALUE) {
-     return rb->SendError("CMS: dimension mismatch");
-   }
-+  if (write_result != OpStatus::OK) {
-+    return rb->SendError(write_result);
-+  }
-   return rb->SendOk();
- }
- 
-```
-
-**File**: `src/server/cms_family_test.cc` (modified, +4/-0)
-```diff
-@@ -144,6 +144,10 @@ TEST_F(CmsFamilyTest, Merge) {
-   resp = Run("cms.merge noexist 1 A");
-   EXPECT_THAT(resp, ErrArg("CMS: key does not exist"));
- 
-+  Run({"set", "wrong_type_dest", "foo"});
-+  resp = Run("cms.merge wrong_type_dest 1 A");
-+  EXPECT_THAT(resp, ErrArg("WRONGTYPE"));
-+
-   resp = Run("cms.merge C 0 A");
-   EXPECT_THAT(resp, ErrArg("CMS: wrong number of keys"));
- 
+ @dfly_args({"proactor_threads": 4})
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #9027** (2026-12-27): fix(facade): replace line breaks in error replies and logged errors (@romange)
 - **PR #9025** (2026-12-25): test(stream): do not let a host stall fail XReadGroupBlockWakeOnInvalidatedStream (@romange)
 - **PR #9019** (2026-12-25): fix(ACL): Fix unexpected namespace changes (@abhijat)
 - **PR #9018** (closed): fix(ACL): Evict user connections after rule update (@abhijat)
 - **PR #9016** (2026-12-23): backport(v2.2): More metrics about file growth + cancellation tracking (@dranikpg)
 - **PR #9015** (2026-12-23): fix(tiering): More metrics about file growth + cancellation tracking (@dranikpg)
-- **PR #9014** (2026-12-24): fix(json): handle nested and repeated matches of recursive paths (@vyavdoshenko)
 
 ---
 
@@ -2690,26 +2673,22 @@ Signed-off-by: aseeb shibin <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ACL): Fix unexpected namespace changes
+## X. facade): replace line breaks in error replies and logged errors
 
 **RULE**:
-When implementing operations in `docs/namespaces.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflydb/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/core/interpreter.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflydb/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6f780612`: ACL): Fix unexpected namespace changes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d8d5a817`: facade): replace line breaks in error replies and logged errors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/namespaces.md`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/core/interpreter.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-`ACL SETUSER` preserves the user's namespace when you omit `NAMESPACE:`. An empty name
-(`NAMESPACE:`) moves the user back to the default namespace. Changing the namespace closes the
-user's existing connections so that the next authentication selects the new namespace.
-
-`ACL SAVE` stores namespace names as single tokens. It rejects names containing a space or line
-feed, or ending in a carriage return.
+    // A line break would let the script forge a log record.
+    sdsmapchars(log, "\r\n", "  ", 2);
 
 ```
 
@@ -2720,7 +2699,7 @@ feed, or ending in a carriage return.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6f780612` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d8d5a817` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

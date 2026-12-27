@@ -65,8 +65,8 @@
     "sourceUrl": "https://huggingface.co/zai-org/GLM-5.3",
     "sourceVersion": "hf-zai-org-glm-5.3",
     "license": "Open-Source",
-    "contentHash": "878d29796f3ef7ed2fb361978db98db98a53718bc01e8109f987c931da0c64de",
-    "lastHarvestedAt": "2026-12-24T19:56:42.554Z",
+    "contentHash": "a17de00d43f7f3e852ba61eb5cd0eefa12f4191988a3689e0064d5394c3678e7",
+    "lastHarvestedAt": "2026-12-27T19:11:23.570Z",
     "learningId": "learn-huggingface-zai-org-glm-5-3"
   },
   "hf-mudler-locate-anything.cpp-gguf": {
@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "ebd94534",
+    "sourceVersion": "208018ab",
     "license": "NOASSERTION",
-    "contentHash": "dc58e559de536b2390bd365903a79282597dbc16344aa0ef1101bdf8a792b3b4",
-    "lastHarvestedAt": "2026-12-27T06:22:56.259Z",
+    "contentHash": "2d60aef914f384bc5b706f21a6ee6299331c9786fea54ad86a271a9de8ffe007",
+    "lastHarvestedAt": "2026-12-27T19:11:37.377Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -6123,10 +6123,10 @@
     "repository": "dragonflydb/dragonfly",
     "platform": "github",
     "sourceUrl": "https://github.com/dragonflydb/dragonfly",
-    "sourceVersion": "6f31e445",
+    "sourceVersion": "d8d5a817",
     "license": "NOASSERTION",
-    "contentHash": "4d85e1addf416cac9111ef998e950b85af1153a0b5497c210af10880469e1a72",
-    "lastHarvestedAt": "2026-12-26T05:50:57.164Z",
+    "contentHash": "a3e35597a6cbbddc7ba3345faf5466a246a30b644a2ba69e46bf7c93b9da4370",
+    "lastHarvestedAt": "2026-12-27T19:11:38.854Z",
     "learningId": "learn-github-dragonflydb-dragonfly"
   },
   "danielpetho-fancy": {
@@ -6253,10 +6253,10 @@
     "repository": "envoyproxy/envoy",
     "platform": "github",
     "sourceUrl": "https://github.com/envoyproxy/envoy",
-    "sourceVersion": "3354616d",
+    "sourceVersion": "470908c2",
     "license": "Apache-2.0",
-    "contentHash": "2b6ffb1c4347065604124489a39cd383c5d5040b73078eff1ca56839cbbf8e1f",
-    "lastHarvestedAt": "2026-12-26T03:39:16.701Z",
+    "contentHash": "c1377a08e52716fc23a05673092705fdbb016a1b687c83bea35c014ba15b1283",
+    "lastHarvestedAt": "2026-12-27T19:11:34.797Z",
     "learningId": "learn-github-envoyproxy-envoy"
   },
   "tursodatabase-limbo": {
@@ -7023,10 +7023,10 @@
     "repository": "mikepenz/AboutLibraries",
     "platform": "github",
     "sourceUrl": "https://github.com/mikepenz/AboutLibraries",
-    "sourceVersion": "836f0e52",
+    "sourceVersion": "df29ff91",
     "license": "Apache-2.0",
-    "contentHash": "f215c1623b7dc4ad284fd6f1997dd1391a44b42b891c55ba8ce868daae8abee4",
-    "lastHarvestedAt": "2026-12-24T20:13:30.580Z",
+    "contentHash": "22591a65eafda728f65d908115bda9dcb968a3a2a49804740f447b1a32e7348c",
+    "lastHarvestedAt": "2026-12-27T19:11:31.436Z",
     "learningId": "learn-github-mikepenz-aboutlibraries"
   },
   "tursodatabase-turso": {
