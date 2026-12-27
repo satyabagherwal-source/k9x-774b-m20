@@ -1255,8 +1255,8 @@
     "sourceUrl": "https://huggingface.co/BAAI/bge-base-en-v1.5",
     "sourceVersion": "hf-baai-bge-base-en-v1.5",
     "license": "Open-Source",
-    "contentHash": "24cacb2406c0918da03ae0c4bb143579c4dce03ea164e2c2b91debe6472fe7a1",
-    "lastHarvestedAt": "2026-12-24T18:16:07.850Z",
+    "contentHash": "66232015b1d2ad422b6792604d2ec49992a43936284c976427ab65883957d455",
+    "lastHarvestedAt": "2026-12-27T16:56:14.690Z",
     "learningId": "learn-huggingface-baai-bge-base-en-v1-5"
   },
   "hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {

@@ -22211,3 +22211,4 @@
 | `CYCLE-20261227-9LGU` | `2026-12-27T16:26:53.550Z` | `StarTrail-org/LEANN` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16170` | Yes (`abf65c85...`) |
 | `CYCLE-20261227-DEFO` | `2026-12-27T16:29:51.060Z` | `google/vit-base-patch16-224` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16171, Rule 16172` | Yes (`84703c05...`) |
 | `CYCLE-2026-12-27-PROJ-EVOLVE` | `2026-12-27T16:30:31.081Z` | `hf-google-vit-base-patch16-224` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-3CAA0D97` [Domain H] | Yes (`4e370382...`) |
+| `CYCLE-20261227-BCD8` | `2026-12-27T16:56:14.684Z` | `BAAI/bge-base-en-v1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-base-en-v1.5-learnings.md` | Yes (`66232015...`) |

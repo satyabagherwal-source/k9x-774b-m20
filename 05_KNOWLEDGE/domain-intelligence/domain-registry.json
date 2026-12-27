@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-27T16:30:39.680Z",
+  "last_updated": "2026-12-27T16:56:29.003Z",
   "total_records": 4900,
   "domains": {
     "A": {
@@ -10715,8 +10715,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "134d686f2bd1c00e5f57cc3e44a8e77b243c3d3124dd0d633bec59d914bf91af",
-      "created_at": "2026-12-27T14:17:41.480Z"
+      "content_hash": "c494720d32c09b6a7765fed2e223c2021bb7b73d7408333294d094f91a670519",
+      "created_at": "2026-12-27T16:56:26.095Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -18594,8 +18594,8 @@
       "title": "Research & Knowledge Intelligence: BAAI/bge-base-en-v1.5 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-base-en-v1-5-research-knowledge-intelligence-baai-bge-base-en-v1-5-c.md",
       "repository": "BAAI/bge-base-en-v1.5",
-      "content_hash": "03e63338399399fe94ff183bd42c87b309ce95b25cee8ada6eba72927d991758",
-      "created_at": "2026-12-24T18:16:08.244Z"
+      "content_hash": "07df3e1118fd5fc86ac11178cce9621979b4f4cb4905242251c7adc0d04d7420",
+      "created_at": "2026-12-27T16:56:15.187Z"
     },
     "DOM-D-641F7D27": {
       "record_id": "DOM-D-641F7D27",
@@ -18645,8 +18645,8 @@
       "title": "Research & Knowledge Intelligence: hf-baai-bge-base-en-v1.5-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-base-en-v1-5-learnings-research-knowledge-intelligence-hf-baai-bge-b.md",
       "repository": "hf-baai-bge-base-en-v1.5-learnings",
-      "content_hash": "272d4856afadef2712565c302612f65dccaea7b9cc1778aa7513bd80f6e5eedb",
-      "created_at": "2026-12-24T18:16:25.260Z"
+      "content_hash": "4f715c14a67a26a22fad5be29dda915e5016e0d758071b01f3cfb93b75e8c051",
+      "created_at": "2026-12-27T16:56:24.261Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-gemma-4-31b-it-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-gemma-4-31b-it-core-invariants",
@@ -26071,8 +26071,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "2960724505e1e44433f779d371fe82108a9e24d22e8b1b1470e57bd46bcb2368",
-      "created_at": "2026-12-27T12:59:24.069Z"
+      "content_hash": "3a53585df507eb8b71201e798506c5a8f146fdc79d1da3d41664c4281bac1ebf",
+      "created_at": "2026-12-27T16:56:29.003Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",

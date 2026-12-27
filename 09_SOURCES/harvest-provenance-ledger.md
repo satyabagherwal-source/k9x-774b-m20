@@ -22244,3 +22244,4 @@ Every entry in this ledger must capture:
 | `learn-github-startrail-org-leann` | `https://github.com/StarTrail-org/LEANN` | `f0a21188` | Multi-dimensional audit evidence | 2026-12-27T16:26:53.555Z |
 | `learn-huggingface-google-vit-base-patch16-224` | `https://huggingface.co/google/vit-base-patch16-224` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-27T16:29:51.066Z |
 | `learn-dom-h-3caa0d97` | `project://hf-google-vit-base-patch16-224` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-google-vit-base-patch16-224-learnings.md` | 2026-12-27T16:30:31.081Z |
+| `learn-huggingface-baai-bge-base-en-v1-5` | `https://huggingface.co/BAAI/bge-base-en-v1.5` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-27T16:56:14.690Z |
