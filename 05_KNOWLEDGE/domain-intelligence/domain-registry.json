@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-27T23:03:35.804Z",
-  "total_records": 4911,
+  "last_updated": "2026-12-27T23:18:29.711Z",
+  "total_records": 4913,
   "domains": {
     "A": {
       "total": 62,
@@ -2711,7 +2711,7 @@
       ]
     },
     "H": {
-      "total": 1333,
+      "total": 1335,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4045,7 +4045,9 @@
         "domain_intelligence-technical-construction-intelligence-chrispybacon-dev-dockflare-learnings-core-in",
         "DOM-H-E94E73EA",
         "domain_intelligence-technical-construction-intelligence-sc117-qwen3-8-flash-next-gsq-rco-abliterated",
-        "domain_intelligence-technical-construction-intelligence-hf-sc117-qwen3-8-flash-next-gsq-rco-ablitera"
+        "domain_intelligence-technical-construction-intelligence-hf-sc117-qwen3-8-flash-next-gsq-rco-ablitera",
+        "domain_intelligence-technical-construction-intelligence-oblador-react-native-vector-icons-core-invar",
+        "domain_intelligence-technical-construction-intelligence-oblador-react-native-vector-icons-learnings-"
       ]
     },
     "I": {
@@ -20552,8 +20554,8 @@
       "title": "Research & Knowledge Intelligence: hf-conwayresearch-underdog-saluki-27b-1.0-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-conwayresearch-underdog-saluki-27b-1-0-learnings-research-knowledge-intellige.md",
       "repository": "hf-conwayresearch-underdog-saluki-27b-1.0-learnings",
-      "content_hash": "a7cb2afd2af10c7494296ce6461884f242b203878b701e988243b6ec01a08ac8",
-      "created_at": "2026-12-24T23:43:14.761Z"
+      "content_hash": "b01d50b09e07865aefeb3dd427d8ada36618bb788992aec160e09d6d35e8bfb3",
+      "created_at": "2026-12-27T23:18:25.484Z"
     },
     "domain_intelligence-technical-construction-intelligence-zleap-ai-sag-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zleap-ai-sag-learnings-core-invariants",
@@ -49449,8 +49451,8 @@
       "title": "Research & Knowledge Intelligence: LoyalAI/Underdog-Saluki-27B-1.0 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-conwayresearch-underdog-saluki-27b-1-0-research-knowledge-intelligence-loyala.md",
       "repository": "LoyalAI/Underdog-Saluki-27B-1.0",
-      "content_hash": "3e33616ae78e0f284e00f6ab326f4e38bf670dc6e5a3ec7a0d955b384f0eb3e8",
-      "created_at": "2026-12-24T23:42:51.545Z"
+      "content_hash": "6ed232d831cfd89efd16ec860f282eab1e1b9a9aa84b83ba8b961264d052f279",
+      "created_at": "2026-12-27T23:17:34.069Z"
     },
     "domain_intelligence-quality-verification-intelligence-kividbio-kividb-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-kividbio-kividb-core-invariants",
@@ -72491,8 +72493,8 @@
       "title": "Content & Information Intelligence: ShayanAbbas1/dbdelve Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-shayanabbas1-dbdelve-content-information-intelligence-shayanabbas1-dbdelve-core-.md",
       "repository": "ShayanAbbas1/dbdelve",
-      "content_hash": "f7817216f11fbced7248cad845d0bd82ba6f892b2a50368206897d3097f7c934",
-      "created_at": "2026-12-23T07:42:37.340Z"
+      "content_hash": "0f1c8c208df0d4fe5dbaa5f8755f15482c3489e0c65c3deb972591de7612db83",
+      "created_at": "2026-12-27T23:18:09.234Z"
     },
     "domain_intelligence-content-information-intelligence-shayanabbas1-dbdelve-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-shayanabbas1-dbdelve-learnings-core-invariants",
@@ -72500,8 +72502,8 @@
       "title": "Content & Information Intelligence: shayanabbas1-dbdelve-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-shayanabbas1-dbdelve-learnings-content-information-intelligence-shayanabbas1-dbd.md",
       "repository": "shayanabbas1-dbdelve-learnings",
-      "content_hash": "db69c52376fcd36e0ce5ac6727bf84a742a0bfd8eb509ba757b7bb55e81ee769",
-      "created_at": "2026-12-23T07:42:43.798Z"
+      "content_hash": "d43c96429d0574a2547f28212866c7ba27a9fa3a3049ad1bc741a8b27c07fa78",
+      "created_at": "2026-12-27T23:18:29.711Z"
     },
     "DOM-H-77E79456": {
       "record_id": "DOM-H-77E79456",
@@ -89410,6 +89412,24 @@
       "repository": "datalevin-datalevin-learnings",
       "content_hash": "45f6759f16b0b6b00ff0b63c087021d55d0cbebb4ae78e672176fcd07e3092aa",
       "created_at": "2026-12-27T22:45:12.994Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-oblador-react-native-vector-icons-core-invar": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-oblador-react-native-vector-icons-core-invar",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: oblador/react-native-vector-icons Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oblador-react-native-vector-icons-technical-construction-intelligence-oblador-re.md",
+      "repository": "oblador/react-native-vector-icons",
+      "content_hash": "db39b5948fb1441fc1642705c112966b5e4f629c89939cfb5b8438dbec2dcc87",
+      "created_at": "2026-12-27T23:18:21.228Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-oblador-react-native-vector-icons-learnings-": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-oblador-react-native-vector-icons-learnings-",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: oblador-react-native-vector-icons-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oblador-react-native-vector-icons-learnings-technical-construction-intelligence-.md",
+      "repository": "oblador-react-native-vector-icons-learnings",
+      "content_hash": "12018bcaebed0a324621773397d58bde1b8008fa21476575335d5abd9cd753b1",
+      "created_at": "2026-12-27T23:18:27.491Z"
     }
   }
 }

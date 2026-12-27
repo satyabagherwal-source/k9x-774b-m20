@@ -1175,8 +1175,8 @@
     "sourceUrl": "https://huggingface.co/ConwayResearch/Underdog-Saluki-27B-1.0",
     "sourceVersion": "hf-conwayresearch-underdog-saluki-27b-1.0",
     "license": "Open-Source",
-    "contentHash": "b9cec0dd2e9ecb44b5b71251d334b2b3cf03eb9a758e8f9c1e82f33526dd40b0",
-    "lastHarvestedAt": "2026-12-24T23:42:51.146Z",
+    "contentHash": "79e16f5782dc3deabf5fae18387cec23f3aa212be06e3ef000d6d8cfe6405f50",
+    "lastHarvestedAt": "2026-12-27T23:17:33.556Z",
     "learningId": "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0"
   },
   "hf-google-gemma-4-26b-a4b-it": {
@@ -7513,10 +7513,10 @@
     "repository": "oblador/react-native-vector-icons",
     "platform": "github",
     "sourceUrl": "https://github.com/oblador/react-native-vector-icons",
-    "sourceVersion": "ef49367c",
+    "sourceVersion": "b5126e82",
     "license": "MIT",
-    "contentHash": "80680909ef40c4135a72847d0284cff6eb292485605da3eab027ed860054634a",
-    "lastHarvestedAt": "2026-12-17T17:24:27.577Z",
+    "contentHash": "3680b977dcf6590d9bfd700939d7238fdc4fc4bcc648de007db9083d40d0c14e",
+    "lastHarvestedAt": "2026-12-27T23:18:20.265Z",
     "learningId": "learn-github-oblador-react-native-vector-icons"
   },
   "oceanbase-oceanbase": {
@@ -14773,10 +14773,10 @@
     "repository": "ShayanAbbas1/dbdelve",
     "platform": "github",
     "sourceUrl": "https://github.com/ShayanAbbas1/dbdelve",
-    "sourceVersion": "49cab699",
+    "sourceVersion": "2efd16d5",
     "license": "GPL-3.0",
-    "contentHash": "84185d1ea94dd31cc3d3b5857a8fb4429f8b539a8da30771520549690afdcc24",
-    "lastHarvestedAt": "2026-12-24T23:43:05.681Z",
+    "contentHash": "ad108064159efff3fa7f93136272b125ba23d8670ebbce081a7185ae9987dac7",
+    "lastHarvestedAt": "2026-12-27T23:18:08.250Z",
     "learningId": "learn-github-shayanabbas1-dbdelve"
   },
   "hf-steelmanlabs-dexter-1-0.8b": {

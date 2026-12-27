@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T23:03:24.336Z",
-  "total_cycles_completed": 20888,
-  "total_learnings_persisted": 20888,
-  "total_rules_promoted": 17525,
+  "last_updated": "2026-12-27T23:18:20.272Z",
+  "total_cycles_completed": 20891,
+  "total_learnings_persisted": 20891,
+  "total_rules_promoted": 17527,
   "history": [
-    {
-      "timestamp": "2026-12-26T21:20:47.453Z",
-      "repository": "beclab/Olares",
-      "learningId": "learn-github-beclab-olares",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-26T21:34:20.686Z",
-      "repository": "Alissonerdx/BFS-Best-Face-Swap",
-      "learningId": "learn-huggingface-alissonerdx-bfs-best-face-swap",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-26T21:34:24.125Z",
-      "repository": "Orange-OpenSource/hurl",
-      "learningId": "learn-github-orange-opensource-hurl",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-26T21:49:52.332Z",
       "repository": "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-27T23:03:24.336Z",
       "repository": "linkwarden/linkwarden",
       "learningId": "learn-github-linkwarden-linkwarden",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T23:17:33.563Z",
+      "repository": "LoyalAI/Underdog-Saluki-27B-1.0",
+      "learningId": "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T23:18:08.257Z",
+      "repository": "ShayanAbbas1/dbdelve",
+      "learningId": "learn-github-shayanabbas1-dbdelve",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T23:18:20.272Z",
+      "repository": "oblador/react-native-vector-icons",
+      "learningId": "learn-github-oblador-react-native-vector-icons",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

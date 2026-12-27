@@ -77,8 +77,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-27T23:03:29.048Z",
-    "lastVerified": "2026-12-27T23:03:29.048Z",
+    "lastChecked": "2026-12-27T23:18:24.644Z",
+    "lastVerified": "2026-12-27T23:18:24.644Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -280,8 +280,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-27T22:09:39.856Z",
-    "lastVerified": "2026-12-27T22:09:39.856Z",
+    "lastChecked": "2026-12-27T23:17:44.304Z",
+    "lastVerified": "2026-12-27T23:17:44.304Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -677,9 +677,9 @@
   "devspace-sh-devspace": {
     "name": "devspace",
     "officialUrl": "https://github.com/devspace-sh/devspace",
-    "lastChecked": "2026-12-26T11:05:06.043Z",
+    "lastChecked": "2026-12-27T23:17:37.165Z",
     "revisionIdentifier": "8ff62607",
-    "lastVerified": "2026-12-26T11:05:06.043Z"
+    "lastVerified": "2026-12-27T23:17:37.165Z"
   },
   "bee-san-ciphey": {
     "name": "bee-san/Ciphey",
@@ -1974,9 +1974,9 @@
   "rosenpass-rosenpass": {
     "name": "rosenpass",
     "officialUrl": "https://github.com/rosenpass/rosenpass",
-    "lastChecked": "2026-12-27T12:13:06.755Z",
+    "lastChecked": "2026-12-27T23:17:39.389Z",
     "revisionIdentifier": "e8356f65",
-    "lastVerified": "2026-12-27T12:13:06.755Z"
+    "lastVerified": "2026-12-27T23:17:39.389Z"
   },
   "volcengine-minecontext": {
     "name": "MineContext",
@@ -6803,5 +6803,63 @@
     "lastChecked": "2026-12-27T23:03:25.434Z",
     "revisionIdentifier": "99ed9a2b",
     "lastVerified": "2026-12-27T23:03:25.434Z"
+  },
+  "bahdotsh-wrkflw": {
+    "name": "wrkflw",
+    "officialUrl": "https://github.com/bahdotsh/wrkflw",
+    "lastChecked": "2026-12-27T23:17:29.340Z",
+    "revisionIdentifier": "7234f173",
+    "lastVerified": "2026-12-27T23:17:29.340Z"
+  },
+  "hf-conwayresearch-underdog-saluki-27b-1.0": {
+    "name": "LoyalAI/Underdog-Saluki-27B-1.0",
+    "officialUrl": "https://huggingface.co/ConwayResearch/Underdog-Saluki-27B-1.0",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-27T23:17:32.351Z",
+    "lastVerified": "2026-12-27T23:17:32.351Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0",
+    "contentHash": "79e16f5782dc3deabf5fae18387cec23f3aa212be06e3ef000d6d8cfe6405f50",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "oblador-react-native-vector-icons": {
+    "name": "oblador/react-native-vector-icons",
+    "officialUrl": "https://github.com/oblador/react-native-vector-icons",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-27T23:18:18.119Z",
+    "lastVerified": "2026-12-27T23:18:18.119Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-oblador-react-native-vector-icons",
+    "contentHash": "3680b977dcf6590d9bfd700939d7238fdc4fc4bcc648de007db9083d40d0c14e",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "shayanabbas1-dbdelve": {
+    "name": "ShayanAbbas1/dbdelve",
+    "officialUrl": "https://github.com/ShayanAbbas1/dbdelve",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-27T23:18:06.135Z",
+    "lastVerified": "2026-12-27T23:18:06.135Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-shayanabbas1-dbdelve",
+    "contentHash": "ad108064159efff3fa7f93136272b125ba23d8670ebbce081a7185ae9987dac7",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 9,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

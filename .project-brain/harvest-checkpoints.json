@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-27T23:03:24.341Z",
+  "last_updated": "2026-12-27T23:18:20.277Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -11316,14 +11316,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-oblador-react-native-vector-icons",
-      "content_hash": "80680909ef40c4135a72847d0284cff6eb292485605da3eab027ed860054634a",
-      "verified_at": "2026-12-17T17:24:27.592Z",
+      "content_hash": "3680b977dcf6590d9bfd700939d7238fdc4fc4bcc648de007db9083d40d0c14e",
+      "verified_at": "2026-12-27T23:18:20.276Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T17:24:27.592Z"
+      "last_updated": "2026-12-27T23:18:20.276Z"
     },
     "oceanbase/oceanbase": {
       "repository": "oceanbase/oceanbase",
@@ -20541,14 +20541,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0",
-      "content_hash": "b9cec0dd2e9ecb44b5b71251d334b2b3cf03eb9a758e8f9c1e82f33526dd40b0",
-      "verified_at": "2026-12-24T23:42:51.156Z",
+      "content_hash": "79e16f5782dc3deabf5fae18387cec23f3aa212be06e3ef000d6d8cfe6405f50",
+      "verified_at": "2026-12-27T23:17:33.567Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T23:42:51.156Z"
+      "last_updated": "2026-12-27T23:17:33.567Z"
     },
     "oracle-devrel/oracle-ai-developer-hub": {
       "repository": "oracle-devrel/oracle-ai-developer-hub",
@@ -22371,14 +22371,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-shayanabbas1-dbdelve",
-      "content_hash": "84185d1ea94dd31cc3d3b5857a8fb4429f8b539a8da30771520549690afdcc24",
-      "verified_at": "2026-12-24T23:43:05.692Z",
+      "content_hash": "ad108064159efff3fa7f93136272b125ba23d8670ebbce081a7185ae9987dac7",
+      "verified_at": "2026-12-27T23:18:08.261Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T23:43:05.692Z"
+      "last_updated": "2026-12-27T23:18:08.261Z"
     },
     "SteelmanLabs/Dexter-1-0.8B": {
       "repository": "SteelmanLabs/Dexter-1-0.8B",

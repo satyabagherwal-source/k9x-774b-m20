@@ -22271,3 +22271,6 @@
 | `CYCLE-20261227-RVIJ` | `2026-12-27T22:45:01.387Z` | `SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16203, Rule 16204` | Yes (`7dd574fb...`) |
 | `CYCLE-20261227-FCOY` | `2026-12-27T23:03:16.738Z` | `Qwen/Qwen3-4B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-4b-learnings.md` | Yes (`a42caf78...`) |
 | `CYCLE-20261227-FIJK` | `2026-12-27T23:03:24.320Z` | `linkwarden/linkwarden` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16205` | Yes (`8fbf26d3...`) |
+| `CYCLE-20261227-XPTA` | `2026-12-27T23:17:33.550Z` | `LoyalAI/Underdog-Saluki-27B-1.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-conwayresearch-underdog-saluki-27b-1.0-learnings.md` | Yes (`79e16f57...`) |
+| `CYCLE-20261227-YGL0` | `2026-12-27T23:18:08.244Z` | `ShayanAbbas1/dbdelve` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16206` | Yes (`ad108064...`) |
+| `CYCLE-20261227-YPUR` | `2026-12-27T23:18:20.259Z` | `oblador/react-native-vector-icons` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16207` | Yes (`3680b977...`) |

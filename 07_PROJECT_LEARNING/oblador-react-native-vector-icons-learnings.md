@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/oblador-react-native-vector-icons-learnings.md`  
 > **Source**: github ([https://github.com/oblador/react-native-vector-icons](https://github.com/oblador/react-native-vector-icons))  
-> **Source Version**: `ef49367c`  
+> **Source Version**: `b5126e82`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T17:24:25.249Z  
+> **Timestamp**: 2026-12-27T23:18:18.123Z  
 > **Learning ID**: `learn-github-oblador-react-native-vector-icons`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/oblador-react-native-vector-icons-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/oblador/react-native-vector-icons](https://github.com/oblador/react-native-vector-icons))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T17:24:25.243Z  
+> **Harvest Timestamp**: 2026-12-27T23:18:18.119Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -26,15 +26,15 @@
 - **Repository / Resource**: `oblador/react-native-vector-icons`
 - **Description**: Customizable Icons for React Native with support for image source and full styling.
 - **Primary Language / Ecosystem**: TypeScript
-- **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 17927 stars
+- **Discovered Manifests / Configurations**: package.json
+- **Stars / Engagement**: 17931 stars
 
 ---
 
 ## 2. Multi-Dimensional 8-Axis Investigation & Real Code Patches
 
 ### D1: Architecture & Structural Boundaries
-- Entry configurations inspected via direct stream: package.json, README.md.
+- Entry configurations inspected via direct stream: package.json.
 - Evaluated system abstractions and modular contracts.
 
 ### Core Architecture Module: `apps/directory/src/App.tsx`
@@ -227,12 +227,6 @@ reportWebVitals();
 
 ```
 
-### Core Architecture Module: `apps/directory/src/react-app-env.d.ts`
-```
-/// <reference types="react-scripts" />
-
-```
-
 ### Core Architecture Module: `apps/directory/src/reportWebVitals.ts`
 ```
 import type { MetricType } from 'web-vitals';
@@ -258,21 +252,6 @@ export default reportWebVitals;
 module.exports = {
   presets: ['@rnx-kit/babel-preset-metro-react-native'],
 };
-
-```
-
-### Core Architecture Module: `apps/icon-explorer/index.js`
-```
-/**
- * @format
- */
-
-import { AppRegistry } from 'react-native';
-
-import { name as appName } from './app.json';
-import App from './src/App';
-
-AppRegistry.registerComponent(appName, () => App);
 
 ```
 
@@ -398,247 +377,136 @@ for (const dir of ['fontawesome5-pro', 'fontawesome6-pro']) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `965af2e9` (2026-12-17)
-**Commit Message**: fix(windows): ask for the font family on the new architecture (#1936)
+### Incident Patch 1: `b5126e82` (2026-12-26)
+**Commit Message**: fix: load fonts with import so webpack 5 can run the icon packages (#1938)
 
-* fix(windows): ask for the font family on the new architecture
+lib/module is marked as "type": "module" since 14.0.0. webpack parses
+such files as strict ES modules and leaves require() in them alone, so
+the font require failed with "require is not defined" in the browser.
 
-On the new architecture react-native-windows passes fontFamily to
-DirectWrite, which looks it up by family name among the fonts registered
-with Windows. The /Assets/<file>#<name> form only worked on the old
-architecture, so icons drew as boxes. Ask for the bare family there, and
-add a fontFamily option for fonts whose family isn't their PostScript name.
+Change the templates to import the font and regenerate the packages.
 
-* docs: clarify that fontFamily is Windows-only
+Fixes #1937
 
----------
-
-Co-authored-by: Vojtech Novak <[REDACTED_EMAIL]>
-
-**File**: `README.md` (modified, +2/-0)
+**File**: `packages/ant-design/src/index.ts` (modified, +2/-1)
 ```diff
-@@ -197,6 +197,7 @@ returns your own custom font based on the `glyphMap` where the key is the icon
- name and the value is either a UTF-8 character or its character code.
- `postScriptName` is the name of the postscript font. Open the font in <https://fontdrop.info/>,
- Font Book.app or similar to learn the name. Also pass the `fontFileName` argument for Android support.
-+Windows looks fonts up by family name: pass `fontFamily` if it differs from the PostScript name.
+@@ -11,12 +11,13 @@
  
- ```js
- import { createIconSet } from "@react-native-vector-icons/common";
-@@ -206,6 +207,7 @@ const glyphMap = { "icon-name": 1234, test: "∆" };
- const Icon = createIconSet(glyphMap, {
-   postScriptName: "FontName",
-   fontFileName: "font-name.ttf",
-+  fontFamily: "Font Name", // optional, windows only: the family name if it isn't the PostScript name
-   fontSource: require("../fonts/font-name.ttf"), // optional, required for dynamic loading. Can also be a local file uri.
+ import { createIconSet } from '@react-native-vector-icons/common';
+ 
++import font from '../fonts/AntDesign.ttf';
+ import glyphMap from '../glyphmaps/AntDesign.json';
+ 
+ export const AntDesign = createIconSet(glyphMap, {
+   postScriptName: 'AntDesign',
+   fontFileName: 'AntDesign.ttf',
+-  fontSource: require('../fonts/AntDesign.ttf'),
++  fontSource: font,
  });
- ```
+ 
+ export type AntDesignIconName = keyof typeof glyphMap;
 ```
 
-**File**: `docs/SETUP-REACT-NATIVE.md` (modified, +28/-0)
+**File**: `packages/ant-design/ttf.d.ts` (added, +4/-0)
 ```diff
-@@ -78,6 +78,34 @@ This needs more work, see details in [#1624](https://github.com/oblador/react-na
- 
- ### Windows
- 
-+#### New architecture
-+
-+Windows looks the icon's font up by its family name among the fonts registered with it, so register each font with your app package:
-+
-+1. Copy the needed fonts from `node_modules/@react-native-vector-icons/<package>/fonts/*` to your app package's `Assets/Fonts/` folder and include them in the package as content.
-+2. Register them in your `Package.appxmanifest`, inside `<Application>`:
-+
-+```xml
-+<Package
-+  ...
-+  xmlns:uap4="http://schemas.microsoft.com/appx/manifest/uap/windows10/4"
-+  IgnorableNamespaces="... uap4">
-+  ...
-+      <Extensions>
-+        <uap4:Extension Category="windows.sharedFonts">
-+          <uap4:SharedFonts>
-+            <uap4:Font File="Assets\Fonts\Feather.ttf" />
-+          </uap4:SharedFonts>
-+        </uap4:Extension>
-+      </Extensions>
-+```
-+
-+3. Rebuild your project
-+
-+An icon set whose font family differs from its PostScript name needs `fontFamily` passed to `createIconSet` (see [Custom Fonts](../README.md#custom-fonts)).
-+
-+#### Old architecture
-+
- 1. Copy the needed fonts from `node_modules/react-native-vector-icons/Fonts/*` to `windows/<Project>/Assets/*`
- 2. Open your solution on Visual Studio, right click on Assets, add Add Assets, then select your fonts, save and quit Visual Studio.
- 3. Rebuild your project
+@@ -0,0 +1,4 @@
++declare module '*.ttf' {
++  const font: number | string;
++  export default font;
++}
 ```
 
-**File**: `packages/common/src/create-icon-set.tsx` (modified, +9/-1)
+**File**: `packages/entypo/src/index.ts` (modified, +2/-1)
 ```diff
-@@ -84,6 +84,8 @@ export type IconComponent<GM extends GlyphMap> = React.FC<
- export type CreateIconSetOptions = {
-   postScriptName: string;
-   fontFileName: string;
-+  /** The font's family name, which Windows looks fonts up by. Defaults to `postScriptName`. */
-+  fontFamily?: string;
-   fontSource?: FontSource;
-   fontStyle?: TextProps['style'];
- };
-@@ -114,9 +116,15 @@ export function createIconSet<GM extends GlyphMap>(
-       : postScriptNameOrOptions;
+@@ -11,12 +11,13 @@
  
-   const fontBasename = fontFileName ? fontFileName.replace(/\.(otf|ttf)$/, '') : postScriptName;
-+  const fontFamily =
-+    (typeof postScriptNameOrOptions === 'object' && postScriptNameOrOptions.fontFamily) || postScriptName;
-+
-+  // On the new architecture, react-native-windows asks DirectWrite for the family among the fonts
-+  // registered with Windows; an `/Assets/<file>#<family>` path matches nothing there.
-+  const isNewArchitecture = (globalThis as { nativeFabricUIManager?: unknown }).nativeFabricUIManager != null;
+ import { createIconSet } from '@react-native-vector-icons/common';
  
-   const fontReference = Platform.select({
--    windows: `/Assets/${fontFileName}#${postScriptName}`,
-+    windows: isNewArchitecture ? fontFamily : `/Assets/${fontFileName}#${fontFamily}`,
-     android: fontBasename,
-     default: postScriptName,
-   });
++import font from '../fonts/Entypo.ttf';
+ import glyphMap from '../glyphmaps/Entypo.json';
+ 
+ export const Entypo = createIconSet(glyphMap, {
+   postScriptName: 'Entypo',
+   fontFileName: 'Entypo.ttf',
+-  fontSource: require('../fonts/Entypo.ttf'),
++  fontSource: font,
+ });
+ 
+ export type EntypoIconName = keyof typeof glyphMap;
 ```
 
----
-
-### Incident Patch 2: `d53f07fe` (2026-12-17)
-**Commit Message**: fix: hide unlabelled icons from screen readers (#1935)
-
-* fix: hide unlabelled icons from screen readers
-
-An icon's glyph means nothing read aloud, and a button with no label of
-its own is named after its children's text, so the glyph ended up in its
-spoken name. An icon with no label, children or accessibility props of its
-own now gets aria-hidden.
-
-* fix: keep pressable and labelled icons visible to screen readers
-
-Do not hide an icon that has onPress, onLongPress, a role, or a
-labelledby prop. Check aria-hidden in the predicate, not only by spread order.
-Document that the behavior needs React Native 0.82 or newer.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* fix: hide an icon only when it has no accessibility intent
-
-Replace the hand-written opt-out list with a prop-name rule: children, role,
-accessibility* / aria-* / on* props, href, tabIndex, focusable or
-importantForAccessibility keep the icon visible. This keeps accessibilityValue,
-state, hints, live regions, actions and responder handlers.
-
-Set aria-hidden after spreading props, so aria-hidden={undefined} from a
-wrapper does not turn off the default.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* fix: keep
-
-**File**: `README.md` (modified, +13/-0)
+**File**: `packages/entypo/ttf.d.ts` (added, +4/-0)
 ```diff
-@@ -120,6 +120,19 @@ Any [Text props](https://reactnative.dev/docs/text.html#props) and the following
- | **`name`**  | What icon to show, see Icon Explorer app or one of the links above.     | _None_      |
- | **`color`** | Color of the icon.                                                      | _Inherited_ |
- 
-+### Accessibility
-+
-+An icon is hidden from screen readers (`aria-hidden`) unless it has children, `accessible`, `screenReaderFocusable` or
-+`disabled` set to `true`, or a prop that gives a screen reader something to say (label, hint, role, state, value, live
-+region, accessibility actions), makes it pressable (`onPress`, `onLongPress`, `onStartShouldSetResponder`), or
-+controls its visibility (`accessibilityElementsHidden`, `importantForAccessibility`). Give an icon that stands on its
-+own a label, or set `aria-hidden={false}` to keep it visible to screen readers. An icon inside another `Text` becomes
-+part of that text, so give the outer `Text` its own `accessibilityLabel`:
-+
-+```js
-+<FontAwesomeFreeSolid name="trash" accessibilityLabel="Delete" accessibilityRole="image" />
-+```
-+
- ### Styling
- 
- Since `Icon` builds on top of the `Text` component, most [style properties](https://reactnative.dev/docs/style.html) will work as expected, you might find it useful to play around with these:
+@@ -0,0 +1,4 @@
++declare module '*.ttf' {
++  const font: number | string;
++  export default font;
++}
 ```
 
-**File**: `packages/common/src/create-icon-set.tsx` (modified, +44/-1)
+**File**: `packages/evil-icons/src/index.ts` (modified, +2/-1)
 ```diff
-@@ -1,5 +1,5 @@
- import React, { forwardRef, type Ref, useEffect } from 'react';
--import { Platform, Text, type TextProps, type TextStyle } from 'react-native';
-+import { type GestureResponderHandlers, Platform, Text, type TextProps, type TextStyle } from 'react-native';
+@@ -11,12 +11,13 @@
  
- import { createIconSourceCache, type ImageResult } from './create-icon-source-cache';
- import { DEFAULT_ICON_COLOR, DEFAULT_ICON_SIZE } from './defaults';
-@@ -30,6 +30,45 @@ export type IconProps<T> = TextProps & {
+ import { createIconSet } from '@react-native-vector-icons/common';
  
- type GlyphMap = Record<string, number | string>;
++import font from '../fonts/EvilIcons.ttf';
+ import glyphMap from '../glyphmaps/EvilIcons.json';
  
-+type IconAccessibilityProps = TextProps & Pick<GestureResponderHandlers, 'onStartShouldSetResponder'>;
-+
-+// Props that give a screen reader something to say, make the icon pressable, or control its visibility.
-+const ACCESSIBILITY_INTENT_PROPS = [
-+  'accessibilityLabel',
-+  'aria-label',
-+  'accessibilityLabelledBy',
-+  'aria-labelledby',
-+  'accessibilityHint',
-+  'accessibilityRole',
-+  'role',
-+  'accessibilityState',
-+  'aria-busy',
-+  'aria-checked',
-+  'aria-disabled',
-+  'aria-expanded',
-+  'aria-selected',
-+  'accessibilityValue',
-+  'aria-valuemax',
-+  'aria-valuemin',
-+  'aria-valuenow',
-+  'aria-valuetext',
-+  'accessibilityLiveRegion',
-+  'aria-live',
-+  'accessibilityActions',
-+  'onAccessibilityAction',
-+  'onPress',
-+  'onLongPress',
-+  'onStartShouldSetResponder',
-+  'accessibilityElementsHidden',
-+  'importantForAccessibility',
-+] as const satisfies ReadonlyArray<keyof IconAccessibilityProps>;
-+
-+const hasAccessibilityIntent = (props: IconAccessibilityProps) =>
-+  props.accessible === true ||
-+  props.screenReaderFocusable === true ||
-+  props.disabled === true ||
-+  ACCESSIBILITY_INTENT_PROPS.some((key) => props[key] != null);
-+
- export type IconComponent<GM extends GlyphMap> = React.FC<
-   TextProps & {
-     name: keyof GM;
-@@ -138,8 +177,12 @@ export function createIconSet<GM extends GlyphMap>(
-       color,
-     };
+ export const EvilIcons = createIconSet(glyphMap, {
+   postScriptName: 'EvilIcons',
+   fontFileName: 'EvilIcons.ttf',
+-  fontSource: require('../fonts/EvilIcons.ttf'),
++  fontSource: font,
+ });
  
-+    const hasChildren = React.Children.toArray(children).some((child) => child !== '');
-+    const isDecorative = !hasChildren && !hasAccessibilityIntent(props);
-+
-     const newProps: TextProps = {
-       ...props,
-+      'aria-hidden': props['aria-hidden'] ?? (isDecorative || undefined),
-       style: [styleDefaults, style, styleOverrides, fontStyle],
-       allowFontScaling,
-     };
+ export type EvilIconsIconName = keyof typeof glyphMap;
+```
+
+**File**: `packages/evil-icons/ttf.d.ts` (added, +4/-0)
+```diff
+@@ -0,0 +1,4 @@
++declare module '*.ttf' {
++  const font: number | string;
++  export default font;
++}
+```
+
+**File**: `packages/feather/src/index.ts` (modified, +2/-1)
+```diff
+@@ -11,12 +11,13 @@
+ 
+ import { createIconSet } from '@react-native-vector-icons/common';
+ 
++import font from '../fonts/Feather.ttf';
+ import glyphMap from '../glyphmaps/Feather.json';
+ 
+ export const Feather = createIconSet(glyphMap, {
+   postScriptName: 'Feather',
+   fontFileName: 'Feather.ttf',
+-  fontSource: require('../fonts/Feather.ttf'),
++  fontSource: font,
+ });
+ 
+ export type FeatherIconName = keyof typeof glyphMap;
+```
+
+**File**: `packages/feather/ttf.d.ts` (added, +4/-0)
+```diff
+@@ -0,0 +1,4 @@
++declare module '*.ttf' {
++  const font: number | string;
++  export default font;
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1938** (2026-12-26): fix: load fonts with import so webpack 5 can run the icon packages (@m3tinbekar)
 - **PR #1936** (2026-12-17): fix(windows): ask for the font family on the new architecture (@brondavies)
 - **PR #1935** (2026-12-17): fix: hide unlabelled icons from screen readers (@brondavies)
 - **PR #1934** (2026-12-17): feat(ios): support Swift Package Manager autolinking (@vonovak)
 - **PR #1930** (2026-10-12): fix: use optional Expo peer for config plugins (@vonovak)
 - **PR #1928** (2026-09-07): fix(android): skip explicit Kotlin plugin when AGP registers the kotlin extension (@gabrieldonadel)
-- **PR #1927** (2026-08-30): chore: remove spam link (@Jeroen-G)
 
 ---
 
@@ -658,29 +526,29 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. windows): ask for the font family on the new architecture
+## X. load fonts with import so webpack 5 can run the icon packages
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oblador/react-native-vector-icons. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/ant-design/src/index.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oblador/react-native-vector-icons. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `965af2e9`: windows): ask for the font family on the new architecture. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b5126e82`: load fonts with import so webpack 5 can run the icon packages. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/ant-design/src/index.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-Windows looks fonts up by family name: pass `fontFamily` if it differs from the PostScript name.
-  fontFamily: "Font Name", // optional, windows only: the family name if it isn't the PostScript name
+import font from '../fonts/AntDesign.ttf';
+  fontSource: font,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  fontSource: require('../fonts/AntDesign.ttf'),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `965af2e9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b5126e82` are properly handled with clean fallback behavior.

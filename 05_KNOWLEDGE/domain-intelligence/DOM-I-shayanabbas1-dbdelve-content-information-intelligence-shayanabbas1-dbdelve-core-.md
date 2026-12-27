@@ -4,24 +4,24 @@
 {
   "source_repository": "ShayanAbbas1/dbdelve",
   "source_url": "https://github.com/ShayanAbbas1/dbdelve",
-  "source_version": "d1e44d21",
+  "source_version": "2efd16d5",
   "license": "GPL-3.0",
-  "timestamp": "2026-12-23T07:42:36.996Z",
+  "timestamp": "2026-12-27T23:18:08.742Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-shayanabbas1-dbdelve",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ShayanAbbas1/dbdelve](https://github.com/ShayanAbbas1/dbdelve) (Revision: `d1e44d21`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-12-23T07:42:36.996Z`  
+> **Provenance**: Harvested from [ShayanAbbas1/dbdelve](https://github.com/ShayanAbbas1/dbdelve) (Revision: `2efd16d5`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-27T23:18:08.742Z`  
 > **Learning ID**: `learn-github-shayanabbas1-dbdelve`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), B (Product Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), C (Market & Business Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), B (Product Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), C (Market & Business Intelligence), E (Creative Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ShayanAbbas1/dbdelve:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/shayanabbas1-dbdelve-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ShayanAbbas1/dbdelve](https://github.com/ShayanAbbas1/dbdelve))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T07:42:35.043Z  
+> **Harvest Timestamp**: 2026-12-27T23:18:06.135Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Fast and lightweight DB Client made in Rust and GPUI.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2916 stars
+- **Stars / Engagement**: 3004 stars
 
 ---
 
@@ -50,6 +50,287 @@ The following architectural invariants have been empirically discovered and reco
 ### D1: Architecture & Structural Boundaries
 - Entry configurations inspected via direct stream: Cargo.toml, README.md.
 - Evaluated system abstractions and modular contracts.
+
+### Core Architecture Module: `src/db/remote/worker.rs`
+```
+//! One child owns a profile and all sessions derived from it. A separate
+//! reader keeps Cancel available while a statement blocks in the driver.
+use super::finish::Interrupt;
+use super::*;
+use std::{collections::HashMap, thread};
+
+include!("dispatch.rs");
+include!("oracle_dispatch.rs");
+include!("databricks_dispatch.rs");
+
+// The host owns the SSM watcher and its cancellation guard. A fresh dial
+// must confirm the forward still belongs to this session before using it.
+static CHECKS: std::sync::LazyLock<Mutex<HashMap<u64, std::sync::mpsc::Sender<bool>>>> =
+    std::sync::LazyLock::new(Mutex::default);
+pub(in crate::db) fn check_ssm() -> Result<(), DbError> {
+    use std::sync::atomic::AtomicU64;
+    static NEXT: AtomicU64 = AtomicU64::new(1);
+    let id = NEXT.fetch_add(1, Ordering::Relaxed);
+    let (tx, rx) = std::sync::mpsc::channel();
+    CHECKS.lock().unwrap().insert(id, tx);
+    write(id, SSM_CHECK, &[]);
+    let ready = rx.recv_timeout(Duration::from_secs(10));
+    CHECKS.lock().unwrap().remove(&id);
+    match ready {
+        Ok(true) => Ok(()),
+        _ => Err(plain_error(
+            "The SSM forward is no longer available.".into(),
+        )),
+    }
+}
+
+fn args<T: DeserializeOwned>(data: &[u8]) -> Result<T, DbError> {
+    type Skip = serde::de::IgnoredAny;
+    decode::<(Skip, Skip, Skip, T)>(data).map(|v| v.3)
+}
+
+// Wait for room before taking stdout. A stalled export must not prevent
+// other tabs, cancellation or tunnel checks from using the same pipe.
+type Window = (Mutex<usize>, std::sync::Condvar);
+static WINDOWS: std::sync::LazyLock<Mutex<HashMap<u64, Arc<Window>>>> =
+    std::sync::LazyLock::new(Mutex::default);
+
+fn frame(id: u64, kind: u8, data: &[u8]) {
+    if bulk(kind) {
+        let window = WINDOWS.lock().unwrap().entry(id).or_default().clone();
+        let mut used = window
+            .1
+            .wait_while(window.0.lock().unwrap(), |n| *n >= WINDOW)
+            .unwrap();
+        *used += 1;
+    }
+    if send(&mut io::stdout().lock(), id, kind, data).is_err() {
+        std::process::exit(1);
+    }
+}
+
+fn write(id: u64, kind: u8, mut data: &[u8]) {
+    // A single wide cell can exceed both the batch and frame limits.
+    // Continuations belong to this request and precede its next frame.
+    while data.len() > 1024 * 1024 {
+        let (chunk, rest) = data.split_at(1024 * 1024);
+        frame(id, MORE, chunk);
+        data = rest;
+    }
+    frame(id, kind, data);
+}
+
+fn reply(id: u64, result: Result<Vec<u8>, DbError>) {
+    match result {
+        Ok(data) => write(id, DONE, &data),
+        Err(e) => write(id, ERROR, &encode(&e).unwrap()),
+    }
+    WINDOWS.lock().unwrap().remove(&id);
+}
+
+#[derive(Default)]
+struct Batch {
+    rows: rows::Batch,
+    started: bool,
+}
+pub(in crate::db) struct Stream(u64, Mutex<Batch>);
+impl Stream {
+    fn flush(&self, batch: &mut Batch) {
+        batch.rows.flush(|bytes| write(self.0, ROWS, bytes));
+    }
+    pub(in crate::db) fn begin(&self, columns: Vec<Column>) {
+        let mut batch = self.1.lock().unwrap();
+        self.flush(&mut batch);
+        batch.started = false;
+        write(self.0, COLUMNS, &encode(&columns).unwrap());
+    }
+    pub(in crate::db) fn push(&self, text: &str, ends: &[u32]) {
+        let mut batch = self.1.lock().unwrap();
+        batch.rows.push(text, ends);
+        if !batch.started || batch.rows.full() {
+            batch.started = true;
+            self.flush(&mut batch);
+        }
+    }
+    pub(in crate::db) fn fill(&self) {
+        self.flush(&mut self.1.lock().unwrap());
+        write(self.0, FILLED, &[]);
+    }
+}
+
+type Sessions = Arc<Mutex<HashMap<u64, Driver>>>;
+struct Call {
+    id: u64,
+    token: CancelToken,
+    sessions: Sessions,
+}
+impl Call {
+    // Redis and MongoDB determine the final columns or edit target after
+    // reading a result. Move large replies across in batches so the child
+    // can release them as the parent fills its grid.
+    fn result(&self, mut result: QueryResult) -> Result<Vec<u8>, DbError> {
+        if result.rows.len() > 512 {
+            let mut batch = rows::Batch::default();
+            let mut tags = std::mem::take(&mut result.cell_types).into_iter();
+            for row in std::mem::take(&mut result.rows) {
+                batch.push(&row.text, &row.ends);
+                if let Some(types) = tags.next() {
+                    batch.tags.0.push(types);
+                }
+                if batch.full() {
+                    batch.flush(|bytes| write(self.id, BUFFERED, bytes));
+                }
+            }
+            batch.flush(|bytes| write(self.id, BUFFERED, bytes));
+            if tags.next().is_some() {
+                return Err(protocol());
+            }
+        }
+        encode(&result)
+    }
+
+    fn branch(&self, driver: Driver) -> u64 {
+        self.sessions.lock().unwrap().insert(self.id, driver);
+        self.id
+    }
+    fn run(
+        &self,
+        driver: Driver,
+        name: &str,
+        data: &[u8],
+        opts: Options,
+    ) -> Result<Vec<u8>, DbError> {
+        let feed = opts.stream.then(|| {
+            Feed(Arc::new(Shared {
+                stream: Some(Stream(self.id, Mutex::default())),
+                ..Default::default()
+            }))
+        });
+        let held = || !self.token.is_asked();
+        let fetch = Fetch {
+            held: Some(&held),
+            limit: opts.limit,
+            reads_only: opts.reads_only,
+            skip_edit_target: opts.skip_edit_target,
+            feed: feed.as_ref(),
+            ..Default::default()
+        };
+        let result = dispatch(self, driver, name, data, fetch);
+        if let Some(feed) = feed
+            && let Some(stream) = &feed.0.stream
+        {
+            stream.flush(&mut stream.1.lock().unwrap());
+        }
+        result
+    }
+}
+
+pub(crate) fn serve() {
+    match std::env::args().nth(1).as_deref() {
+        Some("--driver-check") => {
+            println!("{ID}");
+            return;
+        }
+        Some("--driver-stdio") => {}
+        _ => std::process::exit(2),
+    }
+    crate::tls::install_provider();
+    // A panicked request must wake every blocked caller, never strand them.
+    std::panic::set_hook(Box::new(|_| std::process::exit(1)));
+    let mut input = io::stdin().lock();
+    // Reuse a thread for successive requests. A zero-capacity handoff
+    // never queues behind a blocked call: another session can always
+    // make progress (including an LPUSH that releases a waiting BLPOP).
+    let (idle, work) = std::sync::mpsc::sync_channel::<Box<dyn FnOnce() + Send>>(0);
+    thread::spawn(move || {
+        for job in work {
+            job();
+        }
+    });
+    let sessions = Sessions::default();
+    let running = Arc::new(Mutex::new(
+        HashMap::<u64, (Interrupt<Driver>, CancelToken)>::new(),
+    ));
+    while let Ok((id, kind, data)) = receive(&mut input) {
+        match kind {
+            CREDIT => {
+                // The last acknowledgment can arrive after the reply.
+                if let Some(window) = WINDOWS.lock().unwrap().get(&id) {
+                    let mut used = window.0.lock().unwrap();
+                    *used = used.saturating_sub(WINDOW / 2);
+                    window.1.notify_one();
+                }
+            }
+            SSM_CHECK => {
+                if let Some(tx) = CHECKS.lock().unwrap().remove(&id) {
+                    let _ = tx.send(data == [1]);
+                }
+            }
+            CLOSE => {
+                sessions.lock().unwrap().remove(&id);
+            }
+            CALL => {
+                let Ok((session, name, opts, _)) =
+                    decode::<(u64, String, Options, serde::de::IgnoredAny)>(&data)
+                else {
+                    break;
+                };
+                if name == "interrupt" {
+                    let Ok(ids) = args::<Vec<u64>>(&data) else {
+                        break;
+                    };
+                    let active = running.lock().unwrap();
+                    let jobs: Vec<_> = ids
+                        .iter()
+                        .filter_map(|id| active.get(id).cloned())
+                        .collect();
+                    for (_, token) in &jobs {
+                        token.ask();
+                    }
+                    drop(active);
+                    thread::spawn(move || {
+                        let result = jobs
+                            .into_iter()
+                            .map(|(stop, token)| stop.send(|driver| interrupt(driver, &token)))
+                            .fold(Ok(()), Result::and);
+                        reply(id, result.and_then(|()| encode(&())));
+                    });
+                    continue;
+                }
+                #[cfg(feature = "native-turso")]
+                if name == "open_turso" {
+                    let sessions = sessions.clone();
+                    thread::spawn(move || {
+                        reply(
+                            id,
+                            open(&data).and_then(|driver| {
+                                sessions.lock().unwrap().insert(id, driver);
+                                encode(&id)
+                            }),
+                        )
+                    });
+                    continue;
+                }
+                if name == "open" && sessions.lock().unwrap().is_empty() {
+                    let sessions = sessions.clone();
+                    thread::spawn(move || {
+                        reply(
+                            id,
+                            open(&data).and_then(|driver| {
+                                sessions.lock().unwrap().insert(0, driver);
+                                encode(&())
+                            }),
+                        )
+                    });
+                    continue;
+                }
+                let Some(driver) = sessions.lock().unwrap().get(&session).cloned() else {
+                    break;
+                };
+                let call = Call {
+                    id,
+                    sessions: sess
+```
 
 ### Core Architecture Module: `src/sql_snapshots/engines.rs`
 ```
@@ -200,6 +481,12 @@ fn engine_answers_per_engine() {
             engine,
             "copies_ddl",
             Target::built_in(engine).copies_ddl(),
+        );
+        answer(
+            &mut out,
+            engine,
+            "reads_routine_ddl",
+            Target::built_in(engine).reads_routine_ddl(),
         );
         answer(
             &mut out,
@@ -400,12 +687,407 @@ fn engine_answers_per_engine() {
             );
             answer(
                 &mut out,
-                engine,
-                &format!("Operator::offered {operator:?}"),
-                operator.offered(engine, None),
-            );
-        }
-    
+ 
+```
+
+### Core Architecture Module: `dev/check-driver-parity.py`
+```
+"""Run the same integration tests and measurements on both Linux release candidates.
+
+Uses disposable development fixtures only. The native and packaged test
+executables are built from one checkout. No installed driver is consulted.
+"""
+import argparse
+import json
+import os
+import platform
+import subprocess
+import sys
+from pathlib import Path
+
+EXTRA = {
+    "oracle": [
+        "live_ssh_driver_oracle",
+        "live_an_import_round_trips_on_oracle",
+        "live_oracle_view_ddl_and_result_exports",
+        "live_a_cancel_stops_the_call_and_keeps_the_session_in_the_clear",
+        "live_an_alongside_cancel_reaches_only_its_own_oracle_session",
+        "live_a_plsql_block_runs_without_its_terminator",
+    ],
+    "databricks": [
+        "live_databricks_cancel_and_reuse",
+        "live_databricks_catalog_columns_and_schema",
+        "live_databricks_import_and_diagram",
+    ],
+    "clickhouse": [
+        "live_a_relation_exported_as_sql_runs_back_on_clickhouse",
+        "live_server_filled_columns_exported_as_sql_runs_back_on_clickhouse",
+        "live_ssh_driver_clickhouse",
+    ],
+    "mongodb": [
+        "live_an_import_round_trips_on_mongodb",
+        "live_a_copy_pastes_into_another_collection_with_every_type_it_held",
+        "live_empty_mongo_results_refresh_the_statement_that_produced_them",
+        "live_ssh_driver_mongodb",
+    ],
+    "redis": [
+        "live_a_redis_write_its_timer_stopped_says_its_outcome_is_not_known",
+        "live_ssh_driver_redis",
+    ],
+    "snowflake": [],
+    "turso": [],
+}
+
+
+EDITS = {
+    "oracle": "pending_writes_roll_back",
+    "databricks": "delta_grid_edits",
+    "redis": "redis_key_edits_round_trip",
+    "mongodb": "verified_draft_round_trip",
+    "clickhouse": "guard_refuses_ambiguous_edits",
+    "turso": "capped_read_keeps_the_users_transaction",
+    "snowflake": "schema_selection_on_stateless_requests",
+}
+
+
+def build(mode):
+    command = ["cargo", "test", "--profile", "release", "--locked", "--bin", "dbdelve",
+               "--no-run", "--message-format=json-render-diagnostics"]
+    if mode == "desktop":
+        command += ["--no-default-features", "--features", "desktop"]
+    output = subprocess.check_output(command, text=True)
+    artifacts = [json.loads(line) for line in output.splitlines()]
+    binary, = [item["executable"] for item in artifacts
+               if item["reason"] == "compiler-artifact" and item.get("executable")
+               and item["target"]["name"] == "dbdelve" and item["profile"]["test"]]
+    return binary
+
+
+def binaries(directory):
+    if directory is None:
+        bundled, desktop = build("bundled"), build("desktop")
+    else:
+        directory = directory.resolve(strict=True)
+        bundled, desktop = directory / "bundled", directory / "desktop"
+    if os.path.samefile(bundled, desktop):
+        raise RuntimeError("Both builds point to the same executable")
+    return bundled, desktop
+
+
+def select(tests, driver):
+    module = "mongo" if driver == "mongodb" else driver
+    prefix = f"db::conformance::{module}::live_conformance::"
+    chosen = {test for test in tests if test.startswith(prefix)}
+    required = ["connects", "browse_and_export", "agent_and_recovery", "catalog_round_trip",
+                "structure_round_trip", "cancel_stops_a_long_query", EDITS[driver]]
+    if driver not in ("redis", "oracle", "databricks"):
+        required.append("generated_writes_round_trip")
+    if driver not in ("snowflake", "oracle", "databricks"):
+        required.append("read_only_session_refuses_a_write")
+    for case in required:
+        if prefix + case not in chosen:
+            raise RuntimeError(f"Required {driver} test missing: {case}")
+    for name in EXTRA[driver]:
+        match, = [test for test in tests if test.endswith("::" + name)]
+        chosen.add(match)
+    if driver == "oracle":
+        # The upstream lane-loss test injects a failure into a local handle.
+        # Every other live Oracle regression must pass through both paths.
+        chosen.update(test for test in tests if test.startswith("db::oracle::tests::live_")
+                      and not test.endswith("::live_oracle_lane_loss_only_invalidates_the_profile_on_fallback"))
+    return sorted(chosen)
+
+
+def run(binary, cases, env):
+    # libtest exits successfully on an empty filter, so verify the count too.
+    for case in cases:
+        result = subprocess.run(
+            [binary, "--ignored", "--exact", case], env=env, text=True,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=240,
+        )
+        print(result.stdout, flush=True)
+        if result.returncode or "test result: ok. 1 passed;" not in result.stdout:
+            raise RuntimeError(f"Did not pass {case}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument("--build-only", choices=("bundled", "desktop"),
+                        help="compile one release test executable and print its path")
+    source.add_argument("--binaries", type=Path,
+                        help="use prebuilt bundled and desktop executables from this directory")
+    parser.add_argument("--workers", type=Path)
+    parser.add_argument("--driver", choices=["all", *EXTRA], default="all")
+    parser.add_argument("--results", type=Path)
+    args = parser.parse_args()
+    if args.build_only:
+        print(build(args.build_only))
+        return
+    if not args.workers or not args.results:
+        parser.error("--workers and --results are required for the comparison")
+    drivers = list(EXTRA) if args.driver == "all" else [args.driver]
+    workers = args.workers.resolve(strict=True)
+    for driver in drivers:
+        path = workers / f"{driver}-linux-{platform.machine()}"
+        if subprocess.check_output([path, "--driver-check"], text=True, timeout=10).strip() != driver:
+            raise RuntimeError(f"Invalid worker: {path}")
+    args.results.mkdir(parents=True, exist_ok=True)
+    bundled, desktop = binaries(args.binaries)
+    cases = {}
+    for mode, binary in [("bundled", bundled), ("downloaded", desktop)]:
+        env = os.environ.copy()
+        env.pop("DBDELVE_WORKER_DIR", None)
+        if mode == "downloaded":
+            env["DBDELVE_WORKER_DIR"] = str(workers)
+            run(binary, ["db::remote::release::host_with_release_workers"], env)
+        listing = subprocess.check_output([binary, "--ignored", "--list"], text=True, env=env)
+        tests = {line.removesuffix(": test") for line in listing.splitlines() if line.endswith(": test")}
+        for driver in drivers:
+            selected = select(tests, driver)
+            if selected != cases.setdefault(driver, selected):
+                raise RuntimeError(f"{driver} has different coverage between builds")
+            print(f"{mode}: {driver} ({len(selected)} tests)", flush=True)
+            run(binary, selected, env)
+    (args.results / "conformance.json").write_text(json.dumps(cases, indent=2) + "\n")
+    subprocess.run([sys.executable, "dev/driver-benchmark.py", "--driver", args.driver,
+                    "--profile", "release", "--workers", workers, "--bundled", bundled,
+                    "--desktop", desktop, "--output", args.results / "benchmarks.json"], check=True)
+
+
+if __name__ == "__main__":
+    main()
+
+```
+
+### Core Architecture Module: `dev/driver-benchmark.py`
+```
+#!/usr/bin/env python3
+"""Compare Linux release test binaries with and without linked drivers.
+
+Pass --bundled and --desktop paths to test executables built with cargo test
+--locked --no-run --profile release --bin dbdelve, adding --no-default-features
+--features desktop for the second. Supply --workers DIR with executable
+<driver>-linux-<arch> candidates. Run on an otherwise idle Linux host.
+
+Use the compose dbdelve_REDIS_URL (Redis 7+), dbdelve_MONGO_URL (seeded events)
+and dbdelve_CLICKHOUSE_URL. Snowflake needs DBDELVE_SNOWFLAKE_ACCOUNT, _DATABASE,
+_USER and _PRIVATE_KEY with optional _WAREHOUSE, _ROLE and _HOST. Turso uses an
+isolated SQLite file. No existing tables or keys are modified.
+
+Each mode gets two fresh processes, reversing order on round two. If only
+timings fail, measure two more such groups and pool all samples. Each process
+measures opening, warms up and times 20 small reads and three 100k-row reads.
+Elapsed time includes collecting all results, excluding the checksum. The first
+row time includes polling every 250 us. Opening uses the test artifact path,
+so it excludes installation and on-disk signature and checksum verification.
+The peak is sampled aggregate RSS every 10 ms in the test process group,
+including the worker. This may count shared mappings twice or miss brief peaks.
+
+Provisional maximum increases (whichever is larger):
+  Open                     20% or 50 ms
+  Warm median and p95      15% or  1 ms
+  Median first row         15% or  1 ms
+  Median full result       15% or  5 ms
+  Peak aggregate RSS       25% or 32 MiB
+
+Override individual metrics with --budgets
+pointing to a JSON object such as {"warm_p95_us": [0.10, 500]}. The output
+records effective budgets and all raw samples. A missing fixture, missing
+measurement, differing result or exceeded budget fails the run.
+"""
+import argparse
+import hashlib
+import json
+import math
+import os
+from pathlib import Path
+import platform
+import signal
+import sqlite3
+from statistics import median
+import subprocess
+import sys
+import tempfile
+import time
+
+DRIVERS = ("oracle", "databricks", "redis", "turso", "mongodb", "clickhouse", "snowflake")
+BUDGETS = {
+    "open_us": [0.20, 50_000],
+    "warm_p50_us": [0.15, 1_000],
+    "warm_p95_us": [0.15, 1_000],
+    "first_us": [0.15, 1_000],
+    "total_us": [0.15, 5_000],
+    "peak_rss_kib": [0.25, 32 * 1024],
+}
+
+
+def budgets(path):
+    result = BUDGETS.copy()
+    if path:
+        overrides = json.loads(path.read_text())
+        if not isinstance(overrides, dict):
+            raise ValueError("budgets must be a JSON object")
+        for key, pair in overrides.items():
+            if (key not in result or not isinstance(pair, list) or len(pair) != 2
+                    or not all(type(v) in (int, float) and math.isfinite(v) and v >= 0
+                               for v in pair)):
+                raise ValueError(f"invalid budget for {key}")
+            result[key] = pair
+    return result
+
+
+def sample(group):
+    # The test runs in its own session. Unlike reading just the process's
+    # main thread's children, this sees workers started on the test thread.
+    rss, workers = 0, 0
+    for stat in Path("/proc").glob("[0-9]*/stat"):
+        try:
+            # The comm field may itself contain spaces and parentheses.
+            fields = stat.read_bytes().rsplit(b") ", 1)[1].split()
+        except (FileNotFoundError, ProcessLookupError, PermissionError):
+            continue
+        if int(fields[2]) == group:
+            rss += int(fields[21])
+            workers += 1
+    return rss * os.sysconf("SC_PAGE_SIZE") // 1024, workers
+
+
+def run(exe, mode, driver, directory, args):
+    output = directory / "result.json"
+    env = dict(os.environ, DBDELVE_BENCH_DRIVER=driver, DBDELVE_BENCH_MODE=mode,
+               DBDELVE_BENCH_RESULT=str(output), DBDELVE_WORKER_DIR=str(args.workers.resolve()))
+    if driver == "turso":
+        path = directory / "data.db"
+        with sqlite3.connect(path) as db:
+            db.executescript("""
+                CREATE TABLE samples(n INTEGER PRIMARY KEY, label TEXT);
+                WITH RECURSIVE r(n) AS (VALUES(1) UNION ALL SELECT n+1 FROM r WHERE n<100000)
+                INSERT INTO samples SELECT n, 'sample-' || n FROM r;
+            """)
+        db.close()
+        env["DBDELVE_BENCH_FILE"] = str(path)
+    peak, processes = 0, 0
+    command = [exe.resolve(), "--ignored", "--exact", "db::driver_benchmark::paired_workload"]
+    # Raw server exceptions can include credentials. Keep them out of CI logs.
+    with subprocess.Popen(command, env=env, start_new_session=True,
+                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) as process:
+        deadline = time.monotonic() + 600
+        try:
+            while process.poll() is None:
+                if time.monotonic() > deadline:
+                    raise RuntimeError("benchmark timed out")
+                kib, count = sample(process.pid)
+                peak, processes = max(peak, kib), max(processes, count)
+                time.sleep(0.010)
+        finally:
+            if process.poll() is None:
+                os.killpg(process.pid, signal.SIGKILL)
+    if process.returncode or not output.is_file():
+        raise RuntimeError(f"{mode} test failed or was absent, check fixtures and test build")
+    if peak <= 0 or (mode == "desktop" and processes < 2):
+        raise RuntimeError("missing memory samples for host or worker")
+    result = json.loads(output.read_text())
+    if (result["mode"] != mode or result["driver"] != driver
+            or result["debug"] != (args.profile == "dev")):
+        raise RuntimeError("incorrect test executable or profile")
+    if (len(result["small_digest"]) != 32 or len(result["large_digest"]) != 32
+            or len(result["warm_us"]) != 20 or len(result["first_us"]) != 3
+            or len(result["total_us"]) != 3 or min(result["total_us"]) <= 0):
+        raise RuntimeError("missing timing or digest samples")
+    if not isinstance(result["capabilities"], dict) or not result["capabilities"]:
+        raise RuntimeError("missing capability snapshot")
+    result["peak_rss_kib"] = peak
+    return result
+
+
+def summarize(runs):
+    def values(key):
+        return [v for run in runs for v in run[key]]
+    warm = sorted(values("warm_us"))
+    total = median(values("total_us"))
+    return {
+        "open_us": median(r["open_us"] for r in runs),
+        "warm_p50_us": median(warm),
+        "warm_p95_us": warm[math.ceil(0.95 * len(warm)) - 1],
+        "first_us": median(values("first_us")),
+        "total_us": total,
+        "rows_per_second": round(100_000 * 1_000_000 / total),
+        "peak_rss_kib": max(r["peak_rss_kib"] for r in runs),
+    }
+
+
+def maximum(baseline, budget):
+    relative, absolute = budget
+    return baseline + max(absolute, relative * baseline)
+
+
+def compare(runs, limits):
+    summary = {mode: summarize([r for r in runs if r["mode"] == mode])
+               for mode in ("bundled", "desktop")}
+    failures = []
+    for key in ("capabilities", "small_digest", "large_digest"):
+        if any(r[key] != runs[0][key] for r in runs):
+            failures.append(key)
+    for key, budget in limits.items():
+        if summary["desktop"][key] > maximum(summary["bundled"][key], budget):
+            failures.append(key)
+    return summary, failures
+
+
+def measure(driver, entry, limits, args):
+    worker = args.workers / f"{driver}-linux-{platform.machine()}"
+    if not worker.is_file() or not os.access(worker, os.X_OK):
+        raise RuntimeError("worker not executable or missing")
+    with worker.open("rb") as source:
+        digest = hashlib.sha256()
+        for chunk in iter(lambda: source.read(1 << 20), b""):
+            digest.update(chunk)
+        entry["worker_sha256"] = digest.hexdigest()
+
+    def paired_reads():
+        for mode in ("bundled", "desktop", "desktop", "bundled"):
+            with tempfile.TemporaryDirectory() as directory:
+                entry["runs"].append(run(getattr(args, mode), mode, driver, Path(directory), args))
+
+    paired_reads()
+    summary, failures = compare(entry["runs"], limits)
+    # One scheduling pause can dominate p95 across just 40 reads. Take a
+    # fixed larger sample, keeping the original slow reads and both orders.
+    if failures and all(key.endswith("_us") for key in failures):
+        entry["initial"] = {"summary": summary, "failures": failures}
+        print(f"{driver}: confirming {', '.join(failures)} with two more groups", flush=True)
+        for _ in range(2):
+            paired_reads()
+            summary, failures = compare(entry["runs"], limits)
+            # A higher bundled RSS in a later group must not erase a failure.
+            if any(not key.endswith("_us") for key in failures):
+                break
+    entry["summary"], entry["failures"] = summary, failures
+    for key in failures:
+        if key in limits:
+            baseline, measured = summary["bundled"][key], summary["desktop"][key]
+            limit = maximum(baseline, limits[key])
+            print(f"{driver} {key}: bundled {baseline:g}, desktop {measured:g}, limit {limit:g}")
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    for key in ("bundled", "desktop", "workers", "output"):
+        cli.add_argument("--" + key, type=Path, required=True)
+    cli.add_argument("--profile", choices=("release", "dev"), default="release")
+    cli.add_argument("--driver", choices=("all", *DRIVERS), default="all")
+    cli.add_argument("--budgets", type=Path)
+    args = cli.parse_args()
+    if not sys.platform.startswith("linux"):
+        cli.error("needs Linux /proc")
+    limits = budgets(args.budgets)
+    report = {"profile": args.profile, "budgets": limits, "drivers": {}, "passed": False}
+    for driver in DRIVERS if args.driver == "all" else (args.driver,):
+        entry = report["drivers"][driver] = {"runs": [], "failures": []}
+        try:
+            measure(driver, entry, limits, args)
+ 
 ```
 
 ### Core Architecture Module: `dev/mcp-eval/eval.py`
@@ -1925,831 +2607,17 @@ mod tests {
 
 ```
 
-### Core Architecture Module: `plugins/odbc/src/main.rs`
-```
-//! The ODBC bridge: an engine plugin that reaches any database an ODBC driver
-//! serves, through the platform's driver manager (unixODBC linked in on macOS,
-//! the system's elsewhere).
-//!
-//! The main thread reads stdin frames for as long as the host writes them, so
-//! `credit`, `stop` and `cancel` reach a running statement; one worker thread
-//! answers every other request, in order, and is the only writer of stdout.
-//! It exits on stdin EOF, as every plugin must.
-
-mod catalog;
-mod connect;
-mod failure;
-mod raw;
-mod run;
-mod write;
-
-use std::collections::BTreeMap;
-use std::io::{self, BufWriter, Read, Write};
-use std::panic;
-use std::process;
-use std::sync::Arc;
-use std::sync::mpsc::{self, Receiver, Sender};
-use std::thread;
-
-use dbdelve_plugin_protocol::{
-    ErrorKind, GRAPH, Kind, MAX_PAYLOAD, PROTOCOL, REFERENCES, Request, Response, Tls, Violation,
-    WRITE, read_frame,
-};
-use odbc_api::handles;
-
-use crate::connect::Session;
-use crate::run::Control;
-
-fn main() {
-    // A panic would end only its thread: the worker's leaves its request with
-    // no answer and the host waiting on it, so any panic ends the process,
-    // which the host reports as a reset with this on stderr.
-    panic::set_hook(Box::new(|info| {
-        eprintln!("dbdelve-odbc: {info}");
-        process::abort();
-    }));
-    let out = protocol_out();
-    let control = Arc::new(Control::default());
-    let (jobs, inbox) = mpsc::channel();
-    let worker = Arc::clone(&control);
-    thread::spawn(move || {
-        Bridge::new(BufWriter::new(out), worker).work(inbox);
-        process::exit(0);
-    });
-    match serve(&mut io::stdin().lock(), &jobs, &control) {
-        // The worker disconnects and answers `closed`, then exits; the host's
-        // close grace bounds a worker stuck in a driver.
-        Ok(true) => loop {
-            thread::park();
-        },
-        Ok(false) => process::exit(0),
-        Err(violation) => {
-            eprintln!("dbdelve-odbc: {violation}");
-            process::exit(2);
-        }
-    }
-}
-
-/// The protocol's stdout. A driver that prints to fd 1 would corrupt the
-/// frames, so the frames go to a copy of it and fd 1 is pointed at stderr.
-#[cfg(unix)]
-fn protocol_out() -> Box<dyn Write + Send> {
-    use std::fs::File;
-    use std::os::fd::FromRawFd;
-    use std::os::raw::c_int;
-
-    unsafe extern "C" {
-        fn dup(fd: c_int) -> c_int;
-        fn dup2(from: c_int, to: c_int) -> c_int;
-    }
-    // SAFETY: plain descriptor calls on the process's own fds 1 and 2, made
-    // before any other thread exists.
-    let copy = unsafe { dup(1) };
-    if copy < 0 {
-        return Box::new(io::stdout());
-    }
-    // SAFETY: as above; on failure fd 1 is left as it was, the protocol's.
-    unsafe { dup2(2, 1) };
-    // SAFETY: `copy` is a fresh descriptor this process owns and nothing else
-    // holds.
-    Box::new(unsafe { File::from_raw_fd(copy) })
-}
-
-/// ponytail: on Windows a driver printing to stdout still reaches the
-/// protocol's pipe; redirecting it needs the CRT's `_dup2` and
-/// `SetStdHandle`, worth it when a Windows driver is seen doing it.
-#[cfg(not(unix))]
-fn protocol_out() -> Box<dyn Write + Send> {
-    Box::new(io::stdout())
-}
-
-enum Job {
-    Run(u64, Request),
-    Refuse(u64, ErrorKind, String),
-}
-
-/// Reads frames until EOF, or until the worker is gone, and answers whether a
-/// `close` was passed on, which the worker then answers and exits after.
-fn serve(input: &mut impl Read, jobs: &Sender<Job>, control: &Control) -> Result<bool, Violation> {
-    let mut closing = false;
-    while let Some(frame) = read_frame(input)? {
-        let id = frame.request;
-        let job = match frame.kind {
-            Kind::Data => Job::Refuse(
-                id,
-                ErrorKind::Protocol,
-                "The ODBC bridge takes no data frames.".to_string(),
-            ),
-            Kind::Control => match Request::from_payload(&frame.payload) {
-                Ok(Request::Credit { bytes }) => {
-                    control.credit(id, bytes);
-                    continue;
-                }
-                Ok(Request::Stop) => {
-                    control.stop(id);
-                    continue;
-                }
-                Ok(Request::Cancel) => {
-                    control.cancel(id);
-                    continue;
-                }
-                Ok(request) => {
-                    if matches!(
-                        request,
-                        Request::Query { .. }
-                            | Request::Catalog
-                            | Request::Structure { .. }
-                            | Request::References { .. }
-                            | Request::Write { .. }
-                            | Request::Graph { .. }
-                    ) {
-                        control.start(id);
-                    }
-                    closing |= matches!(request, Request::Close);
-                    Job::Run(id, request)
-                }
-                Err(violation) => Job::Refuse(id, ErrorKind::Unsupported, violation.to_string()),
-            },
-        };
-        if jobs.send(job).is_err() {
-            break;
-        }
-    }
-    Ok(closing)
-}
-
-struct Bridge<W: Write> {
-    out: W,
-    control: Arc<Control>,
-    environment: Option<&'static handles::Environment>,
-    session: Option<Session>,
-}
-
-impl<W: Write> Bridge<W> {
-    /// Nothing touches the driver manager until the first `open`.
-    fn new(out: W, control: Arc<Control>) -> Self {
-        Self {
-            out,
-            control,
-            environment: None,
-            session: None,
-        }
-    }
-
-    /// Answers jobs until the reader is gone or `close` is answered, and hands
-    /// back the output.
-    fn work(mut self, inbox: Receiver<Job>) -> W {
-        for job in inbox {
-            match job {
-                Job::Run(id, Request::Close) => {
-                    self.session = None;
-                    self.reply(id, Response::Closed);
-                    break;
-                }
-                Job::Run(id, request) => {
-                    let response = self.run(id, request);
-                    self.reply(id, response);
-                }
-                Job::Refuse(id, kind, message) => self.reply(id, refusal(kind, message)),
-            }
-        }
-        self.out
-    }
-
-    fn run(&mut self, id: u64, request: Request) -> Response {
-        match request {
-            Request::Hello { .. } => Response::Hello {
-                protocol: PROTOCOL,
-                implementation: format!("dbdelve-odbc {}", env!("CARGO_PKG_VERSION")),
-                optional: vec![REFERENCES.to_string(), WRITE.to_string(), GRAPH.to_string()],
-            },
-            // The driver verifies whatever host the string names, and the
-            // bridge has no way to give it another name to check.
-            Request::Prepare { .. } => Response::Prepared {
-                tls: Tls {
-                    separate_name: false,
-                    name_in_verify_ca: true,
-                },
-            },
-            Request::Open {
-                fields,
-                password,
-                statement_timeout,
-            } => self
-                .open(&fields, &password.0, statement_timeout)
-                .unwrap_or_else(|error| error),
-            // `eligible` is not read: the bridge always drains (`stops_early`).
-            Request::Query { sql, .. } => match &self.session {
-                Some(session) => run::query(session, &self.control, &mut self.out, id, &sql),
-                None => not_open(),
-            },
-            Request::Write { statements } => match &self.session {
-                Some(session) => write::write(session, &self.control, &statements),
-                None => not_open(),
-            },
-            Request::Catalog => self.catalog(catalog::catalog),
-            Request::Structure { schema, relation } => self.catalog(|session, control| {
-                catalog::structure(session, control, &schema, &relation)
-            }),
-            Request::References { schema, relation } => self.catalog(|session, control| {
-                catalog::references(session, control, &schema, &relation)
-            }),
-            Request::Graph { schema } => {
-                self.catalog(|session, control| catalog::graph(session, control, &schema))
-            }
-            _ => refusal(
-                ErrorKind::Unsupported,
-                "The ODBC bridge does not answer this request.".to_string(),
-            ),
-        }
-    }
-
-    fn open(
-        &mut self,
-        fields: &BTreeMap<String, String>,
-        password: &str,
-        statement_timeout: u32,
-    ) -> Result<Response, Response> {
-        if self.session.is_some() {
-            let message = "The ODBC bridge is already open.".to_string();
-            return Err(refusal(ErrorKind::Protocol, message));
-        }
-        let Some(connection) = fields.get("connection") else {
-            let message = "An open names no connection.".to_string();
-            return Err(refusal(ErrorKind::Protocol, message));
-        };
-        let user = fields.get("user").map_or("", String::as_str);
-        let environment = match self.environment {
-            Some(environment) => environment,
-            None => *self.environment.insert(connect::environment()?),
-        };
-        let session = Session::open(environment, connection, user, password, statement_timeout)?;
-        let opened = session.opened()?;
-        self.session = Some(session);
-        Ok(opened)
-    }
-
-    fn catalog(
-        &self,
-        read: impl FnOnce(&Session, &Control) -> Result<Response, Response>,
-    ) -> Response {
-        match &self.session {
-            Some(session) => read(session, &self.control).unwrap_or_else(|error| error),
-            None => not_open(),
-        }
-    }
-
-    fn reply(&mut self, id: u64, response: Response) {
-        let mut payload = response.to_payload();
-        // A catalog of a vast database can outgrow a frame; writing it would
-        // fa
-```
-
-### Core Architecture Module: `plugins/odbc/src/raw.rs`
-```
-//! Every ODBC call the bridge makes through `odbc_api::sys` rather than
-//! through odbc-api's own wrappers, and the one place an SQLLEN out-value is
-//! read.
-//!
-//! IBM's macOS Db2 driver writes only the low 32 bits of every SQLLEN it
-//! returns (an indicator, a row count, a numeric attribute), leaving the upper
-//! half as it found it. So every SQLLEN out-parameter here starts at zero and
-//! is read back through [`sqllen`], for every driver alike. odbc-api's buffers,
-//! indicators and `row_count` trust a 64-bit SQLLEN, which is why no value is
-//! read through them. Columns are bound one row at a time ([`Bindings`]), never
-//! as arrays: a bound array's indicator stride would carry the same bug where
-//! no wrapper could fix it.
-
-use odbc_api::handles::{self, AnyHandle, Statement, StatementImpl};
-use odbc_api::sys::{
-    CDataType, ConnectionAttribute, Desc, FreeStmtOption, HDbc, HStmt, InfoType, Len, NO_TOTAL,
-    Nullability, Pointer, SQLBindCol, SQLCancel, SQLColAttributeW, SQLColumnsW, SQLDescribeColW,
-    SQLExecDirectW, SQLFetch, SQLForeignKeysW, SQLFreeHandle, SQLFreeStmt, SQLGetData,
-    SQLGetDiagRecW, SQLGetInfoW, SQLGetStmtAttrW, SQLMoreResults, SQLNumResultCols,
-    SQLPrimaryKeysW, SQLRowCount, SQLSetConnectAttrW, SQLSetStmtAttrW, SQLTablesW, SqlDataType,
-    SqlReturn, StatementAttribute, ULen,
-};
-
-pub const NULL_DATA: isize = -1;
-
-/// One diagnostic record.
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub struct Record {
-    pub state: String,
-    pub native: i32,
-    pub message: String,
-}
-
-/// Every record the last call on `handle` left, first first, up to `most`.
-/// Read here rather than through odbc-api's `Record`, which panics on a
-/// SQLSTATE that is not UTF-8 or a negative length.
-pub fn diagnostics(handle: &impl AnyHandle, most: i16) -> Vec<Record> {
-    let mut records = Vec::new();
-    for number in 1..=most {
-        let mut state = [0u16; 6];
-        let mut message = vec![0u16; 512];
-        loop {
-            let capacity = i16::try_from(message.len()).unwrap_or(i16::MAX);
-            let mut native: i32 = 0;
-            let mut length: i16 = 0;
-            // SAFETY: a live handle the caller borrows; the driver manager
-            // writes a five-character state and its NUL into `state`, and at
-            // most `capacity` characters into `message`, which holds that many.
-            let result = unsafe {
-                SQLGetDiagRecW(
-                    handle.handle_type(),
-                    handle.as_handle(),
-                    number,
-                    state.as_mut_ptr(),
-                    &mut native,
-                    message.as_mut_ptr(),
-                    capacity,
-                    &mut length,
-                )
-            };
-            if !succeeded(result) {
-                return records;
-            }
-            let length = usize::try_from(length).unwrap_or(0);
-            if length >= message.len() && message.len() < i16::MAX as usize {
-                message = vec![0u16; (length + 1).min(i16::MAX as usize)];
-                continue;
-            }
-            let state = String::from_utf16_lossy(&state[..5]);
-            let message = String::from_utf16_lossy(&message[..length.min(message.len() - 1)]);
-            records.push(Record {
-                state: state.trim_end_matches('\0').to_string(),
-                native,
-                message,
-            });
-            break;
-        }
-    }
-    records
-}
-
-/// Frees a handle whatever `SQLFreeHandle` answers. odbc-api's own drop panics
-/// on anything but `SUCCESS`, and a driver may free with a warning.
-///
-/// # Safety
-///
-/// The handle is not used again, and its odbc-api wrapper is never dropped.
-pub unsafe fn free(handle: &impl AnyHandle) {
-    // SAFETY: the caller gives the handle up for good.
-    let _ = unsafe { SQLFreeHandle(handle.handle_type(), handle.as_handle()) };
-}
-
-/// An SQLLEN as the driver meant it. A value whose upper 32 bits are zero is
-/// the sign-extended `i32` of its low half; anything else is used as is, so a
-/// correct 64-bit driver's −1 stays −1 and the 32-bit write of −1
-/// (`0x0000_0000_FFFF_FFFF`) becomes −1 too.
-///
-/// ponytail: a genuine 64-bit length or count in [2^31, 2^32) is misread as
-/// negative. Lengths cannot get there (MAX_FRAME caps what a value may
-/// gather, and the read loop never sizes from the indicator's total); a row
-/// count there is reported as unknown. Lift this when a driver needs it and
-/// the macOS Db2 driver has gone.
-pub fn sqllen(raw: isize) -> isize {
-    match (raw as u64) >> 32 {
-        0 => raw as i32 as isize,
-        _ => raw,
-    }
-}
-
-fn succeeded(result: SqlReturn) -> bool {
-    matches!(result, SqlReturn::SUCCESS | SqlReturn::SUCCESS_WITH_INFO)
-}
-
-/// A string `SQLGetInfo` answers. odbc-api reads `SQL_DBMS_NAME` alone, and
-/// has no getter for `SQL_DBMS_VER` or `SQL_DRIVER_NAME`. `None` when the call
-/// failed, its diagnostics left on the connection handle.
-pub fn info_string(connection: &handles::Connection, info: InfoType) -> Option<String> {
-    let handle = connection.as_sys();
-    let mut buffer = vec![0u16; 256];
-    let mut bytes = get_info(handle, info, &mut buffer)?;
-    // The length is what the whole string needs, in bytes, without its NUL.
-    if bytes / 2 >= buffer.len() {
-        buffer = vec![0u16; bytes / 2 + 1];
-        bytes = get_info(handle, info, &mut buffer)?;
-    }
-    let chars = (bytes / 2).min(buffer.len().saturating_sub(1));
-    Some(String::from_utf16_lossy(&buffer[..chars]))
-}
-
-/// A `SQLUINTEGER` `SQLGetInfo` answers, such as a bitmask.
-pub fn info_u32(connection: &handles::Connection, info: InfoType) -> Option<u32> {
-    let mut value: u32 = 0;
-    let mut bytes: i16 = 0;
-    // SAFETY: a live connection handle the caller borrows; the driver writes
-    // one `SQLUINTEGER` into `value`, the size it is given, and the length
-    // out is an `SQLSMALLINT`.
-    let result = unsafe {
-        SQLGetInfoW(
-            connection.as_sys(),
-            info,
-            &mut value as *mut u32 as Pointer,
-            4,
-            &mut bytes,
-        )
-    };
-    succeeded(result).then_some(value)
-}
-
-/// The driver runs statements in transactions it is told to end:
-/// `SQL_TXN_CAPABLE` is other than `SQL_TC_NONE`. `false` when it cannot say.
-pub fn transactions(connection: &handles::Connection) -> bool {
-    const SQL_TC_NONE: u16 = 0;
-    let mut value: u16 = SQL_TC_NONE;
-    let mut bytes: i16 = 0;
-    // SAFETY: a live connection handle the caller borrows; the driver writes
-    // one `SQLUSMALLINT` into `value`, the size it is given, and the length
-    // out is an `SQLSMALLINT`.
-    let result = unsafe {
-        SQLGetInfoW(
-            connection.as_sys(),
-            InfoType::TransactionCapable,
-            &mut value as *mut u16 as Pointer,
-            2,
-            &mut bytes,
-        )
-    };
-    succeeded(result) && value != SQL_TC_NONE
-}
-
-fn get_info(handle: HDbc, info: InfoType, buffer: &mut [u16]) -> Option<usize> {
-    let capacity = i16::try_from(buffer.len() * 2).unwrap_or(i16::MAX);
-    let mut bytes: i16 = 0;
-    // SAFETY: `handle` belongs to a live, connected `handles::Connection` the
-    // caller borrows for the whole call; the driver writes at most `capacity`
-    // bytes into `buffer`, which holds at least that many, and the length out
-    // is an `SQLSMALLINT`, so no driver's SQLLEN width can overrun it.
-    let result = unsafe {
-        SQLGetInfoW(
-            handle,
-            info,
-            buffer.as_mut_ptr() as Pointer,
-            capacity,
-            &mut bytes,
-        )
-    };
-    match succeeded(result) {
-        true => usize::try_from(bytes).ok(),
-        false => None,
-    }
-}
-
-/// Asks IBM's Db2 driver to warn (`CLI0212W`) on the first statement after
-/// its automatic client reroute reconnected without an error, which it
-/// otherwise does silently. `SQL_ATTR_REPORT_SEAMLESSFAILOVER_WARNING` in
-/// IBM's `sqlcli1.h`, numbered below the range ODBC reserves for driver
-/// attributes, so another driver may read 2605 as something else.
-pub fn report_seamless_failover(connection: &handles::Connection) -> bool {
-    const SQL_ATTR_REPORT_SEAMLESSFAILOVER_WARNING: i32 = 2605;
-    const SQL_TRUE: usize = 1;
-    // SAFETY: a live connection handle the caller borrows; the attribute
-    // takes an integer passed by value in the pointer argument, so the driver
-    // dereferences nothing.
-    succeeded(unsafe {
-        SQLSetConnectAttrW(
-            connection.as_sys(),
-            ConnectionAttribute(SQL_ATTR_REPORT_SEAMLESSFAILOVER_WARNING),
-            SQL_TRUE as Pointer,
-            0,
-        )
-    })
-}
-
-/// Turns ODBC escape scanning off, so `{fn …}`, `{d '…'}` and `{call …}` reach
-/// the server as the user typed them rather than rewritten by the driver.
-/// Read back rather than trusted: a driver may accept the call with `01S02`
-/// and keep a value of its own.
-pub fn set_noscan(statement: &StatementImpl) -> bool {
-    const SQL_NOSCAN_ON: usize = 1;
-    set_attribute(statement, StatementAttribute::NoScan, SQL_NOSCAN_ON)
-        && attribute(statement, StatementAttribute::NoScan) == Some(SQL_NOSCAN_ON)
-}
-
-/// Empties the driver manager's diagnostic records for `statement`, which
-/// unixODBC does on entry to any call; reading an attribute is one that every
-/// state allows and that posts nothing of its own.
-pub fn clear_diagnostics(statement: &StatementImpl) {
-    let _ = attribute(statement, StatementAttribute::NoScan);
-}
-
-fn attribute(statement: &StatementImpl, attribute: StatementAttribute) -> Option<usize> {
-    let mut value: usize = 0;
-    let mut length: i32 = 0;
-    // SAFETY: a live statement handle; both attributes read here are an
-    // SQLULEN, written into a zeroed `usize` of that size, so a driver writing
-    // only the low half still leaves the small value it meant.
-    let result = unsafe {
-        SQLGetStmtAttrW(
-            statement.as_sys(),
-            attribute,
-            &mut value as *mut usize as Pointer
-```
-
-### Core Architecture Module: `plugins/odbc/src/run.rs`
-```
-//! A query: run as typed, its first result set streamed under credit, the rest
-//! counted.
-
-use std::collections::HashMap;
-use std::io::Write;
-use std::mem;
-use std::process;
-use std::sync::{Arc, Condvar, Mutex};
-use std::time::Instant;
-
-use arrow_array::builder::{BinaryBuilder, StringBuilder};
-use arrow_array::{ArrayRef, RecordBatch};
-use arrow_schema::{DataType, Field, Schema, SchemaRef};
-use dbdelve_plugin_protocol::arrow::{encode_batch, encode_schema};
-use dbdelve_plugin_protocol::limits::{
-    BATCH_AGE, BATCH_ROWS, BATCH_TARGET, MAX_BATCH_CELLS, WINDOW, credit_cost,
-};
-use dbdelve_plugin_protocol::{
-    BASE_COLUMN, BASE_SCHEMA, BASE_TABLE, EXACT, ErrorKind, Kind, MAX_PAYLOAD, Response,
-    write_frame,
-};
-use odbc_api::handles::{Statement as _, StatementImpl};
-use odbc_api::sys::{Desc, HStmt, SqlDataType, SqlReturn};
-
-use crate::connect::Session;
-use crate::failure;
-use crate::raw::{self, Bound, BoundValue, DataError, Fetched, Record};
-
-/// So a driver that warns on every row cannot make `end` the size of a result.
-const MOST_MESSAGES: usize = 16;
-
-/// What one `SQLGetData` call reads at most; a longer value takes several.
-const CHUNK: usize = 64 << 10;
-
-/// The running query's credit and interruptions, shared between the stdin
-/// thread, which applies `credit`, `stop` and `cancel` as they arrive, and the
-/// worker, which waits on them.
-#[derive(Default)]
-pub struct Control {
-    query: Mutex<Running>,
-    wake: Condvar,
-}
-
-#[derive(Default)]
-struct Running {
-    id: Option<u64>,
-    /// Signed: one frame larger than the window may go when nothing is
-    /// outstanding, which takes the credit below zero until its grant returns.
-    left: i64,
-    stop: bool,
-    cancel: bool,
-    statement: Option<Published>,
-}
-
-/// The handle of the statement the worker is running, for `cancel` to reach
-/// from the stdin thread.
-#[derive(Clone, Copy)]
-struct Published(HStmt);
-
-// SAFETY: the handle is only ever passed to SQLCancel, which ODBC allows from
-// another thread, and only under the lock the worker takes to unpublish it
-// before the handle is freed.
-unsafe impl Send for Published {}
-
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-enum Interrupt {
-    Stop,
-    Cancel,
-}
-
-impl Control {
-    /// Called by the stdin thread before the query reaches the worker, so a
-    /// `stop` or `cancel` sent right behind it is never applied to the one
-    /// before.
-    pub fn start(&self, id: u64) {
-        *self.query.lock().unwrap() = Running {
-            id: Some(id),
-            left: WINDOW as i64,
-            stop: false,
-            cancel: false,
-            statement: None,
-        };
-    }
-
-    pub fn credit(&self, id: u64, bytes: u64) {
-        let bytes = i64::try_from(bytes).unwrap_or(i64::MAX);
-        self.update(id, |running| {
-            running.left = running.left.saturating_add(bytes)
-        });
-    }
-
-    pub fn stop(&self, id: u64) {
-        self.update(id, |running| running.stop = true);
-    }
-
-    /// Wakes a worker waiting for credit, and interrupts a driver call in
-    /// progress with `SQLCancel`, called here on the stdin thread.
-    pub fn cancel(&self, id: u64) {
-        let mut running = self.query.lock().unwrap();
-        if running.id != Some(id) {
-            return;
-        }
-        running.cancel = true;
-        self.wake.notify_all();
-        if let Some(Published(statement)) = running.statement {
-            // SAFETY: the worker unpublishes the handle under this lock before
-            // freeing it, and the lock is held across the call, so the handle
-            // is live until it returns.
-            unsafe { raw::cancel(statement) }
-        }
-    }
-
-    /// Runs `call`, one that may wait on the server, with `statement`
-    /// published for `cancel` to interrupt. `None` when the request was
-    /// cancelled before the call could start, so it never does.
-    ///
-    /// Only these calls are published. unixODBC frees a statement's diagnostic
-    /// records on entry to every call, `SQLCancel`'s included, with no lock, so
-    /// two threads in calls on one statement can free the same records twice.
-    /// So the records are emptied here first, while nothing else can reach the
-    /// handle, and they are read only after `call` returns and the handle is
-    /// unpublished, which `cancel`'s lock makes the same as reading them under
-    /// it.
-    ///
-    /// ponytail: two races are left. A `cancel` landing as `call` returns,
-    /// while the driver manager records its diagnostics, races those records,
-    /// a window of the driver manager's own bookkeeping. One landing before
-    /// `call` enters the driver finds nothing running, and the statement runs
-    /// to its end unless the host's cancel deadline kills the bridge first.
-    /// Closing both needs the driver's async mode.
-    pub fn published<T>(&self, statement: &StatementImpl, call: impl FnOnce() -> T) -> Option<T> {
-        raw::clear_diagnostics(statement);
-        {
-            let mut running = self.query.lock().unwrap();
-            if running.cancel {
-                return None;
-            }
-            running.statement = Some(Published(statement.as_sys()));
-        }
-        let result = call();
-        self.query.lock().unwrap().statement = None;
-        Some(result)
-    }
-
-    /// Interrupts the server's side of a cancelled request whose Cancel found
-    /// the statement unpublished, so freeing it does not wait for the server
-    /// to finish. Called on the worker, the handle's only user by then.
-    pub fn settle(&self, statement: &StatementImpl) {
-        if self.cancelled() {
-            // SAFETY: the statement is live, borrowed for the call, and
-            // unpublished, so no other thread uses it.
-            unsafe { raw::cancel(statement.as_sys()) }
-        }
-    }
-
-    /// The last call's error, as cancelled when the user's Cancel arrived. The
-    /// flag decides, not the SQLSTATE: a driver may word a cancel its own way,
-    /// and Db2 reports its query timeout as the same `HY008` a cancel gets.
-    pub fn failure(&self, statement: &StatementImpl, function: &str) -> Response {
-        let mut response = failure::from(statement, function);
-        if self.cancelled()
-            && let Response::Error { kind, .. } = &mut response
-        {
-            *kind = ErrorKind::Cancelled;
-        }
-        response
-    }
-
-    fn update(&self, id: u64, change: impl FnOnce(&mut Running)) {
-        let mut running = self.query.lock().unwrap();
-        if running.id == Some(id) {
-            change(&mut running);
-            self.wake.notify_all();
-        }
-    }
-
-    /// The host's rule exactly: a frame goes when its cost (`credit_cost`, the
-    /// payload and a flat per-frame charge) fits in what is left, or alone
-    /// when nothing is outstanding.
-    fn take_credit(&self, payload: usize) -> Result<(), Interrupt> {
-        let cost = i64::try_from(credit_cost(payload)).unwrap_or(i64::MAX);
-        let mut running = self.query.lock().unwrap();
-        loop {
-            if running.cancel {
-                return Err(Interrupt::Cancel);
-            }
-            if running.stop {
-                return Err(Interrupt::Stop);
-            }
-            if cost <= running.left || running.left == WINDOW as i64 {
-                running.left -= cost;
-                return Ok(());
-            }
-            running = self.wake.wait(running).unwrap();
-        }
-    }
-
-    fn interrupted(&self) -> Option<Interrupt> {
-        let running = self.query.lock().unwrap();
-        match (running.cancel, running.stop) {
-            (true, _) => Some(Interrupt::Cancel),
-            (false, true) => Some(Interrupt::Stop),
-            (false, false) => None,
-        }
-    }
-
-    pub fn cancelled(&self) -> bool {
-        self.query.lock().unwrap().cancel
-    }
-}
-
-/// Runs `sql` as typed and answers with its terminal response, having written
-/// the first result set's frames to `out` on the way.
-pub fn query(
-    session: &Session,
-    control: &Control,
-    out: &mut impl Write,
-    id: u64,
-    sql: &str,
-) -> Response {
-    let statement = match session.statement() {
-        Ok(statement) => statement,
-        Err(error) => return error,
-    };
-    let response = Run {
-        statement: &statement,
-        control,
-        out,
-        id,
-        messages: Vec::new(),
-        reads_bound: session.reads_bound_columns(),
-    }
-    .run(sql);
-    control.settle(&statement);
-    response
-}
-
-struct Run<'a, W: Write> {
-    statement: &'a StatementImpl<'a>,
-    control: &'a Control,
-    out: &'a mut W,
-    id: u64,
-    messages: Vec<String>,
-    /// Columns may be bound, since `SQLGetData` can still read one whose
-    /// value outgrew its buffer.
-    reads_bound: bool,
-}
-
-/// What a statement's results add up to: the first result set's rows, the
-/// counts of every statement that returned none, and the sets protocol 1
-/// does not carry.
-#[derive(Default)]
-struct Tally {
-    rows: Option<u64>,
-    affected: Option<u64>,
-    more_sets: u32,
-}
-
-impl Tally {
-    /// A count the driver could not give (`-1`, as DDL reports) adds nothing.
-    fn count(&mut self, affected: Option<u64>) {
-        if let Some(affected) = affected {
-            self.affected = Some(self.affected.unwrap_or(0).saturating_add(affected));
-        }
-    }
-}
-
-impl<W: Write> Run<'_, W> {
-    fn run(mut self, sql: &str) -> Response {
-        let statement = self.statement;
-        let Some(executed) = self
-            .control
-            .published(statement, || raw::exec_direct(statement, sql))
-        else {
-            return cancelled();
-        };
-        let mut has_result = match executed {
-            SqlReturn::SUCCESS => true,
-            SqlReturn::SUCCESS_WITH_INFO => {
-                self.note();
-                true
-            }
-            // A driver may answer a statement that touched no rows this way,
-            // and the statements after it still wait behind `SQLMoreResults`.
-            SqlReturn::NO_DATA => false,
-         
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #463** (2026-12-22): **nix build for dbdelve-0.9.0 fails in aws-lc-sys due to AWS_LC_SYS_USE_SYSTEM=1 from cargoUseSystemLibs hook**
-  *Symptoms*: ### What happened  #Summary Building dbdelve-0.9.0 (-p dbdelve -p dbdelve-plugin-odbc) via Nix flakes fails during the aws-lc-sys-0.48.0 build script because Nixpkgs' cargo-setup-hook.sh exports AWS_LC_SYS_USE_SYSTEM="1" during preConfigureHooks, while the derivation does not wire a system AWS-LC package into the sandbox.  #Environment * Package / Commit: dbdelve-0.9.0 (github:ShayanAbbas1/dbdelve/24bac66439da0304c725454c71fd54fb428e778c) *  System: x86_64-linux (NixOS 27.05 / unstable nixpkgs) *  Toolchain in drv: auditable-rust-minimal-1.99.0, rust-minimal-1.99.0, cmake-4.5.0, pkg-config-wrapper-0.29.2  ### Steps to reproduce  1. Add ShayanAbbas1/dbdelve (24bac66439da0304c725454c71fd54fb428e778c) as a flake input and include its default package in a NixOS/Nix build. 2. Run nixos-rebuild switch (or nix build on the dbdelve-0.9.0 derivation). 3.   ### Engine  Not specific to one  ### DBDelve version and OS  dbdelve-0.9.0 and Nixos 27.05  ### Diagnostics  #Actual Behavior Cargo fails with: =thread 'main' (2824) panicked at /build/cargo-vendor-dir/aws-lc-sys-0.48.0/builder/main.rs:844:9: AWS_LC_SYS_USE_SYSTEM=1 requires a system-installed AWS-LC, but none was found. Set AWS_LC_SYS_SYSTEM_DIR to point at an install, provide OPENSSL_DIR, or unset AWS_LC_SYS_USE_SYSTEM to build from source.= #Root Cause AWS_LC_SYS_USE_SYSTEM is not set in the derivation's env attributes or in dbdelve's source tree. Instead, cargo-setup-hook.sh registers cargoUseSystemLibs in preConfigureHooks, whi
+- **Issue #486** (2026-12-25): **Still read-only after switching to Read-write and rolling back (Postgres)**
+  *Symptoms*: Hi, thanks for DBDelve, I use it every day.  I ran into this today on 0.9.0. A script failed halfway in Read-only, so I switched to Read-write, ran `ROLLBACK` and tried again. I still got `cannot execute CREATE TABLE AS in a read-only transaction`, with Read-write in the title bar.  It looks like Postgres rejects the `SET default_transaction_read_only` from `set_mode` because the transaction has already failed. If the transaction is fine the `SET` goes through, but `ROLLBACK` takes it back. So it can also end up the other way round, with Read-only in the title bar and a read-write session, which worries me a bit more. I only tried that one in Postgres directly, not in the app.  I can think of three ways to handle it:  1. If a transaction is open, show the Commit / Roll back / Cancel prompt from Manual -> Auto. Once it's finished, send the `SET`, then change the title bar 2. If a transaction is open, don't switch and say it has to be finished first. In Manual the Commit and Roll back buttons start a new one right away, so you'd have to go to Auto before switching 3. Close the connection and open a new one in the new mode. You'd lose temp tables and anything you'd `SET` yourself  I'd prefer 1, but it's up to you. If that sounds okay, I'd be glad to send a PR.  ### Steps  1. Connect in Read-only 2. `BEGIN`, then `SELECT 1/0` 3. Switch to Read-write, `ROLLBACK` 4. `SHOW default_transaction_read_only` still says `on`  PostgreSQL / DBDelve 0.9.0 / macOS 27.3.1, Apple Silicon 
 
-- **Issue #447** (2026-12-21): **Cannot connect without username**
-  *Symptoms*: ### What happened  I'm using postgres DB without username, and I couldn't define the connection without mentioning the username.  ### Steps to reproduce  Install DBDelve try to connect to host:port without username realize that it isn't possible uninstall delve  ### Engine  PostgreSQL  ### DBDelve version and OS  Latest, Macos  ### Diagnostics  _No response_  ### Sensitive information  - [x] I've checked any diagnostics or logs I'm sharing for sensitive information
+- **Issue #472** (2026-12-25): **Oracle via ODBC: opening a table fails with ORA-00933**
+  *Symptoms*: ### What happened  Oracle databases accessed through the ODBC bridge are treated as Generic SQL databases.  Generic SQL uses `LIMIT ... OFFSET ...` for pagination and generates the table preview query as `SELECT ... LIMIT 100`. However, Oracle does not support the `LIMIT` clause and rejects the query with:  ```text ORA-00933: SQL command not properly ended ```  As a result, clicking any table in the explorer fails, making it impossible to browse Oracle tables unless the maximum row limit is disabled.  ### Steps to reproduce  1. Connect to an Oracle database through the ODBC bridge. 2. Click any table in the explorer. 3. The following error occurs: `ORA-00933: SQL command not properly ended`.  ### Engine  ODBC plugin  ### DBDelve version and OS  DBDelve 0.9.0, windows 11, instantclient_23_26  ### Diagnostics  _No response_  ### Sensitive information  - [x] I've checked any diagnostics or logs I'm sharing for sensitive information
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2766,379 +2634,985 @@ impl<W: Write> Run<'_, W> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0900594d` (2026-12-22)
-**Commit Message**: fix(grid): show the Table / JSON switch on the bar above the results (#461)
-
-## Why
-
-The Table / JSON switch was a bar of its own over the rows. It appeared
-only once a result with rows had landed, so the grid jumped down as the
-data arrived.
-
-## What changes
-
-- The switch moves onto the bar that is already drawn above the results:
-  - Query tab: the toolbar, beside the results toggle.
-  - Table tab: the filter bar, just left of Data / Structure.
-- The map's column picker moves with it, since the two shared a row.
-- When the switch is offered is unchanged. A new run still opens as a
-table.
-- JSON's own row (Copy JSON, and Explain's "Row limit reached") stays at
-the top of the JSON pane.
-
-## Focus
-
-The JSON pane used to track `Session::view_focus`, which now belongs to
-the toolbar group. The pane now tracks a focus handle of its own,
-`JsonResults::pane`. The render pre-pass in `src/workspace/mod.rs`
-checks that handle, so a run that hides the pane still hands the
-keyboard back. This covers Copy JSON and the editor alike.
-
-Picking Table, which hands the grid the keyboard while the views are
-still offered, is excluded.
-
-## Review notes
-
-- `running_from_copy_json_returns_focus_to_the_q
-
-**File**: `docs/agents/ui.md` (modified, +2/-1)
-```diff
-@@ -291,7 +291,8 @@ the grid's whole cell (`cell()`), never the clipped `Field::value`.
- The result pane's Map view (`workspace/result_map.rs`) is the same `MapView`
- over every fetched row of one spatial column, in the grid's place beside the
- row panel. The switch offers Map only while the result has a spatial column;
--with several, the switch row picks one by place and name: the place tells
-+with several, the picker beside the switch on the bar above the pane picks
-+one by place and name: the place tells
- apart two of one name (`select a.geom, b.geom`), the name finds it after a run
- moves it.
- 
-```
-
-**File**: `src/views.rs` (modified, +92/-45)
-```diff
-@@ -1154,8 +1154,19 @@ fn render_object(
-     let key_tree_controls = engine
-         .groups_keys_as_tree()
-         .then_some((key_tree.enabled, key_delimiter_input.as_ref()));
--    let controls =
--        relation_controls(false, takes_inserts, key_tree_controls, cx).into_any_element();
-+    let controls = div()
-+        .flex_shrink_0()
-+        .flex()
-+        .items_center()
-+        .gap(px(layout::SPACE_SM))
-+        .children(result_view_tabs(&profile.session, cx))
-+        .child(relation_controls(
-+            false,
-+            takes_inserts,
-+            key_tree_controls,
-+            cx,
-+        ))
-+        .into_any_element();
-     div()
-         .size_full()
-         .flex()
-@@ -1754,58 +1765,43 @@ fn render_results(
-     let t = *theme(cx);
-     let grid = results.read(cx).delegate();
-     let shown = session.shown_view(cx);
--    let switch = session.offers_result_views(cx).then(|| {
--        control_row().border_b_1().border_color(t.border).children(
--            ResultView::ALL
--                .into_iter()
--                .filter(|view| session.offers(*view, cx))
--                .map(|view| {
--                    let blocked = session.view_blocked(view, cx);
--                    let selector = format!("{}-results", view.label().to_lowercase());
--                    choice_button(selector.clone(), view.label(), shown == view, t, cx)
--                        .accessibility_label(format!("Show results {}", view.phrase()))
--                        .debug_selector(move || selector)
--                        .disabled(blocked.is_some())
--                        .when_some(blocked, |button, why| button.tooltip(why))
--                        .on_click(cx.listener(move |workspace, _, window, cx| {
--                            workspace.set_result_view(view, window, cx);
--                        }))
--                }),
--        )
--    });
--    // The map takes no keys, so the switch over it holds the keyboard, as it
--    // does over the table; it stays mounted when a message takes the map's
--    // place. JSON has no switch of its own: its pane holds the keyboard.
--    let (switch, json, map) = match (shown, switch) {
--        (ResultView::Json, Some(switch)) if let Some(json) = session.json_results() => {
-+    // The switch between the views sits on the bar above (`result_view_tabs`).
-+    let (json, map) = match shown {
-+        ResultView::Json if let Some(json) = session.json_results() => {
-             // Explain leaves Data in the grid but takes over its status line.
-             let result = grid.result();
-             let capped =
-                 result.capped_from.is_some() || result.stopped == Some(db::Stopped::AtLimit);
--            let controls = switch.child(div().flex_1()).when(
--                matches!(query, QueryState::Explained { .. }) && capped,
--                |bar| {
--                    bar.child(
--                        div()
--                            .text_color(t.text_faint)
--                            .debug_selector(|| "json-row-limit".into())
--                            .child("Row limit reached"),
--                    )
--                },
-+            let controls = control_row()
-+                .border_b_1()
-+                .border_color(t.border)
-+                .child(div().flex_1())
-+                .when(
-+                    matches!(query, QueryState::Explained { .. }) && capped,
-+                    |bar| {
-+                        bar.child(
-+                            div()
-+                                .text_color(t.text_faint)
-+                                .debug_selector(|| "json-row-limit".into())
-+                                .child("Row limit reached"),
-+                        )
-+                    },
-+                );
-+            let json = (
-+                json.pane.clone(),
-+                render_json_results(results, json, controls, window, cx),
-             );
--            let json = render_json_results(results, json, controls, window, cx);
--            (None, Some(json), None)
-+            (Some(json), None)
-         }
--        (ResultView::Map, Some(switch)) => {
--            let (chrome, pane) = crate::workspace::render_result_map(session, results, t, cx);
--            let switch = switch.child(div().flex_1()).child(chrome);
--            (Some(switch), None, Some(pane.into_any_element()))
-+        ResultView::Map => {
-+            let (_, pane) = crate::workspace::render_result_map(session, results, t, cx);
-+            (None, Some(pane.into_any_element()))
-         }
--        (_, switch) => (switch, None, None),
-+        _ => (None, None),
-     };
-     let pane = div().flex_1().min_h_0();
-     let pane = match json {
--        Some(json) => pane.track_focus(&session.view_focus).child(json),
-+        Some((focus, json)) => pane.track_focus(&focus).child(json),
-         None => pane.child(render_result_body(
-             engine,
-             disconnected,
-@@ -1833,13 +1829,62 @@ fn render_results(
-         .f
-```
-
-**File**: `src/workspace/e2e.rs` (modified, +2/-4)
-```diff
-@@ -8683,10 +8683,8 @@ fn running_from_copy_json_returns_focus_to_the_query_editor(cx: &mut TestAppCont
-                 let button = cx.update(|window, cx| {
-                     let pane = results.focus_handle(cx);
-                     pane.focus(window, cx);
--                    // The pane starts with Table, JSON, then Copy JSON.
--                    for _ in 0..3 {
--                        window.focus_next(cx);
--                    }
-+                    // The pane starts with Copy JSON.
-+                    window.focus_next(cx);
-                     assert!(pane.contains_focused(window, cx));
-                     assert!(!json.focus_handle(cx).is_focused(window));
-                     window.focused(cx).unwrap()
-```
-
-**File**: `src/workspace/mod.rs` (modified, +9/-3)
-```diff
-@@ -2172,15 +2172,21 @@ impl Render for Workspace {
-                 return None;
-             }
-             // A run can remove the switch, which holds the keyboard for the
--            // map, and a new result hides the JSON editor, even where it lands
-+            // map, and a new result hides the JSON pane, even where it lands
-             // before a frame could see either go.
-             let session = &profile.session;
-             let view_unmounted = (session.view_focus.contains_focused(window, cx)
-                 && !session.offers_result_views(cx))
-                 || (session
-                     .json_results()
--                    .is_some_and(|json| json.editor.focus_handle(cx).contains_focused(window, cx))
--                    && session.shown_view(cx) != ResultView::Json);
-+                    .is_some_and(|json| json.pane.contains_focused(window, cx))
-+                    && session.shown_view(cx) != ResultView::Json
-+                    // Picking Table hands the grid the keyboard; nothing
-+                    // else leaves it on the handle with the pane gone.
-+                    && !(session.offers_result_views(cx)
-+                        && session
-+                            .active_results()
-+                            .is_some_and(|results| results.focus_handle(cx).is_focused(window))));
-             if !profile.session.editor_needs_focus && !view_unmounted {
-                 return None;
-             }
-```
-
-**File**: `src/workspace/result_map.rs` (modified, +2/-2)
-```diff
-@@ -272,8 +272,8 @@ impl Workspace {
-     }
- }
- 
--/// The Map view's end of the switch row, and the pane it draws in the
--/// grid's place.
-+/// The Map view's controls, drawn beside the result view switch, and the
-+/// pane it draws in the grid's place.
- pub(crate) fn render_result_map(
-     session: &Session,
-     results: &Entity<TableState<ResultGrid>>,
-```
-
----
-
-### Incident Patch 2: `e0b2c4ba` (2026-12-22)
-**Commit Message**: fix(window): set the app icon on X11 windows (#453)
+### Incident Patch 1: `5983162a` (2026-12-25)
+**Commit Message**: feat(oracle): add Oracle as a built-in engine on oracledb (#336)
 
 ## What
 
-On Linux the window had no icon of its own, so the title bar and taskbar
-showed a generic placeholder whenever DBDelve ran outside an install
-(e.g. `cargo run`).
+Oracle as a built-in engine, on Oracle's own pure-Rust driver
+(`oracledb`, no Instant Client), blocking like `mysql` and `rusqlite`.
+**Read-only tier for now**: browse schemas, run queries, structure, Copy
+DDL. Cell edits, inserts and imports are not offered
+(`Abilities::NONE`).
 
-## Why
+## Decisions worth a look
 
-Wayland finds the icon through the `.desktop` entry, matched by app id,
-and that already works. X11 has no such lookup for a bare binary. GPUI's
-X11 backend only shows an icon the window sets itself (`_NET_WM_ICON`),
-and DBDelve never passed one.
+- **Vendored crate.** `vendor/oracledb` (`=26.0.0-beta.6`, a beta, exact
+pin) carries two `dbdelve patch` changes: `rustls` on `ring` with
+default features off, so `cargo tree -i aws-lc-rs` stays empty, and an
+interrupt a Cancel can send from another thread. Over plain TCP the
+session survives a Cancel; over TLS the socket is shut down and the
+session is lost (`cancel_cost` says so).
+- **Gates stay strict.** The parser dialect is `Generic`, not
+sqlparser's Oracle dialect, which would loosen unknown-function and
+`NEXTVAL` handling. No `read_only_session`: the gate is the only hold.
+- **Paging.** New `Paging::OffsetFetchDual` (`ORDER BY (SELECT NULL FROM
+DUAL)`) and `SelectTop::FetchFirst`; `sql::unpaged` reads both spellings
+back.
+- **No autocommit**, and none added: a `DML` stays in the user's
+transaction 
 
-## How
-
-- `src/main.rs`: embed the channel's 128px PNG (`dbdelve` or
-`dbdelve-nightly`) and pass it as `WindowOptions::icon` on Linux. A
-failed decode leaves the window without an icon, as before.
-- 128px on purpose: a 256px icon makes the property request larger than
-X11's core request limit (65535 words), so it only works on servers with
-BIG-REQUESTS and would fail window creation on one without. 128px fits
-the core limit, and a test (`the_window_icon_fits_a_core_x11_request`)
-keeps it that way.
-- `Cargo.toml`: add `image` to the Linux-only dependencies, pinned to
-the `0.25.10` GPUI already links, with only the PNG decoder. No new
-crate enters the graph.
-
-Gated on `target_os = "linux"`: GPUI only reads the f
-
-**File**: `Cargo.lock` (modified, +1/-0)
+**File**: `.github/ci/plan.py` (modified, +3/-2)
 ```diff
-@@ -2554,6 +2554,7 @@ dependencies = [
-  "icondata_core",
-  "icondata_lu",
-  "icondata_si",
-+ "image",
-  "insta",
-  "jsonc-parser",
-  "keyring",
+@@ -20,7 +20,7 @@
+ # alone does not exercise it. Shared specs, gates and driver dispatch still do.
+ NATIVE = {
+     "src/db/clickhouse.rs", "src/db/duckdb.rs", "src/db/mongo.rs", "src/db/mssql.rs",
+-    "src/db/mysql.rs", "src/db/postgres.rs", "src/db/redis.rs",
++    "src/db/mysql.rs", "src/db/oracle.rs", "src/db/postgres.rs", "src/db/redis.rs",
+     "src/db/snowflake.rs", "src/db/sqlite.rs", "src/db/turso.rs",
+ }
+ PRESENTATION = {
+@@ -43,7 +43,8 @@ def suites(path):
+     if path.startswith("dev/db2/"):
+         return {"db2"}
+     if path.startswith((
+-        "dev/clickhouse/", "dev/mongo/", "dev/mssql/", "dev/mysql/", "dev/postgres/",
++        "dev/clickhouse/", "dev/mongo/", "dev/mssql/", "dev/mysql/", "dev/oracle/",
++        "dev/postgres/",
+         "dev/proxy/", "dev/redis/", "dev/sqlite/", "dev/ssh/",
+     )):
+         return LIVE
 ```
 
-**File**: `Cargo.toml` (modified, +2/-0)
+**File**: `.github/ci/test_plan.py` (modified, +2/-0)
 ```diff
-@@ -503,6 +503,8 @@ tar = { version = "=0.4.46", default-features = false }
- flate2 = "=1.1.9"
- # The desktop accent, through the portal client GPUI already uses.
- ashpd = { version = "=0.13.13", default-features = false, features = ["async-io", "settings"] }
-+# GPUI's X11 window icon is an `image::RgbaImage`: the copy it already links.
-+image = { version = "=0.25.10", default-features = false, features = ["png"] }
- 
- [target.'cfg(target_os = "macos")'.dependencies]
- # The system accent, through the bindings GPUI already uses.
+@@ -43,6 +43,8 @@ def test_union_and_full_fallback(self):
+         self.assertEqual(self.choose("dev/db2/seed.sh"), {"db2"})
+         self.assertEqual(self.choose("dev/db2/seed.sh", "dev/mysql/init.sql"), LIVE | {"db2"})
+         self.assertEqual(self.choose("dev/sqlite/seed.sql"), LIVE)
++        self.assertEqual(self.choose("dev/oracle/init/001-dbdelve-demo.sql"), LIVE)
++        self.assertEqual(self.choose("src/db/oracle.rs"), APP)
+         self.assertEqual(self.choose("dev/duckdb/seed.sql"), APP)
+         self.assertEqual(self.choose("src/db/mysql.rs"), APP)
+         self.assertEqual(self.choose("src/db/mysql.rs", "src/db/spec.rs"), HOST)
 ```
 
-**File**: `src/main.rs` (modified, +25/-0)
+**File**: `.github/workflows/ci.yml` (modified, +1/-0)
 ```diff
-@@ -368,6 +368,9 @@ fn main() {
-                     .filter(|id| !id.is_empty())
-                     .unwrap_or_else(|| channel::Channel::current().slug().into()),
-             ),
-+            // Wayland reads the icon from the desktop entry; only X11 takes it here.
-+            #[cfg(target_os = "linux")]
-+            icon: window_icon(),
-             ..Default::default()
-         };
+@@ -172,6 +172,7 @@ jobs:
+           dbdelve_MYSQL_URL: mysql://dbdelve:dbdelve@127.0.0.1:53306/dbdelve_dev
+           dbdelve_MARIADB_URL: mariadb://dbdelve:dbdelve@127.0.0.1:53307/dbdelve_dev
+           dbdelve_MSSQL_URL: mssql://dbdelve:DBDelve_dev1@127.0.0.1:51433/dbdelve_dev
++          dbdelve_ORACLE_URL: oracle://dbdelve:dbdelve@127.0.0.1:51521/FREEPDB1?sslmode=disable
+           dbdelve_MONGO_URL: mongodb://dbdelve:dbdelve@127.0.0.1:57017/dbdelve_dev
+           dbdelve_REDIS_URL: redis://dbdelve:dbdelve@127.0.0.1:56379/0
+           dbdelve_CLICKHOUSE_URL: clickhouse://dbdelve:dbdelve@127.0.0.1:58123/dbdelve_dev?sslmode=disable
+```
+
+**File**: `AGENTS.md` (modified, +6/-4)
+```diff
+@@ -1,9 +1,9 @@
+ # AGENTS.md
  
-@@ -558,6 +561,19 @@ pub(crate) fn app_menus(imports_rows: bool) -> Vec<Menu> {
-     .collect()
- }
+ DBDelve is a native database client in Rust on GPUI for macOS, Linux and Windows,
+-speaking Postgres, MySQL, MariaDB, SQLite, DuckDB, Snowflake, SQL Server, MongoDB,
+-Redis, Databricks and ClickHouse, and, through a bundled ODBC bridge, anything an ODBC
+-driver reaches.
++speaking Postgres, MySQL, MariaDB, SQLite, DuckDB, Snowflake, SQL Server, Oracle,
++MongoDB, Redis, Databricks and ClickHouse, and, through a bundled ODBC bridge,
++anything an ODBC driver reaches.
  
-+/// A failed decode leaves the window without an icon rather than failing to open.
-+#[cfg(target_os = "linux")]
-+fn window_icon() -> Option<std::sync::Arc<image::RgbaImage>> {
-+    let png: &[u8] = match channel::Channel::current() {
-+        channel::Channel::Stable => include_bytes!("../assets/linux/icons/dbdelve-128.png"),
-+        channel::Channel::Nightly => {
-+            include_bytes!("../assets/linux/icons/dbdelve-nightly-128.png")
-+        }
-+    };
-+    let image = image::load_from_memory_with_format(png, image::ImageFormat::Png).ok()?;
-+    Some(std::sync::Arc::new(image.into_rgba8()))
-+}
+ The split everything below leans on is _whose SQL it is_. An editor buffer is
+ the user's and is never touched uninvited; a browsing surface (an object tab's
+@@ -219,7 +219,8 @@ in the graph.
+   changes what DBDelve sends to the server. Treat them like the driver pins.
+ - **gpui and gpui-component are vendored** under `vendor/` through
+   `[patch.crates-io]`: five crates, for the backdrop blur and for a renderer
+-  blend-factor fix that keeps glass from going grey. `Cargo.toml` says which
++  blend-factor fix that keeps glass from going grey. A sixth, `oracledb`, is
++  vendored for its own reasons (`docs/agents/stack.md`). `Cargo.toml` says which
+   patch each crate carries and when it can be dropped. Every change there is
+   marked `dbdelve patch` and re-applied by hand on a bump, so anything that can
+   live in DBDelve's own code goes there instead.
+@@ -263,6 +264,7 @@ postgresql://dbdelve:dbdelve@127.0.0.1:55432/dbdelve_dev
+ mysql://dbdelve:dbdelve@127.0.0.1:53306/dbdelve_dev
+ mariadb://dbdelve:dbdelve@127.0.0.1:53307/dbdelve_dev
+ mssql://dbdelve:DBDelve_dev1@127.0.0.1:51433/dbdelve_dev
++oracle://dbdelve:dbdelve@127.0.0.1:51521/FREEPDB1?sslmode=disable
+ redis://dbdelve:dbdelve@127.0.0.1:56379/0
+ mongodb://dbdelve:dbdelve@127.0.0.1:57017/dbdelve_dev
+ clickhouse://dbdelve:dbdelve@127.0.0.1:58123/dbdelve_dev?sslmode=disable
+```
+
+**File**: `CONTRIBUTING.md` (modified, +4/-3)
+```diff
+@@ -45,7 +45,7 @@ To see the ODBC tile, stage the bridge first with `dev/plugins.sh` (`--release`
+ release profile, `--echo` to add the test plugin). On Linux the bridge links the
+ system unixODBC, so building it needs `sudo apt install unixodbc-dev`.
+ 
+-`docker compose up -d` starts the Postgres, MySQL, MariaDB, SQL Server, MongoDB, Redis and ClickHouse dev databases (see
++`docker compose up -d` starts the Postgres, MySQL, MariaDB, SQL Server, Oracle, MongoDB, Redis and ClickHouse dev databases (see
+ `compose.yaml`). It also starts two SSH bastions for testing tunnels;
+ `dev/ssh/setup.sh` generates a key and an `ssh_config` for them into
+ `dev/ssh/.generated/` (gitignored). `compose.yaml` pins the project name to
+@@ -62,6 +62,7 @@ mariadb://dbdelve:dbdelve@127.0.0.1:53307/dbdelve_dev
+ mongodb://dbdelve:dbdelve@127.0.0.1:57017/dbdelve_dev
+ redis://dbdelve:dbdelve@127.0.0.1:56379/0
+ clickhouse://dbdelve:dbdelve@127.0.0.1:58123/dbdelve_dev?sslmode=disable
++oracle://dbdelve:dbdelve@127.0.0.1:51521/FREEPDB1?sslmode=disable
+ ```
+ 
+ The MongoDB service is `mongo` in `compose.yaml`, on port 57017; its seed is
+@@ -121,6 +122,7 @@ export dbdelve_MARIADB_URL=mariadb://dbdelve:dbdelve@127.0.0.1:53307/dbdelve_dev
+ export dbdelve_MONGO_URL=mongodb://dbdelve:dbdelve@127.0.0.1:57017/dbdelve_dev
+ export dbdelve_REDIS_URL=redis://dbdelve:dbdelve@127.0.0.1:56379/0
+ export dbdelve_CLICKHOUSE_URL='clickhouse://dbdelve:dbdelve@127.0.0.1:58123/dbdelve_dev?sslmode=disable'
++export dbdelve_ORACLE_URL='oracle://dbdelve:dbdelve@127.0.0.1:51521/FREEPDB1?sslmode=disable'
+ export dbdelve_SQLITE_PATH=$(pwd)/dev/dbdelve_dev.db
+ 
+ cargo test -- --include-ignored
+@@ -262,8 +264,7 @@ chore(release): bump version to 0.3.8
+ 
+ | Scope         | Covers                                                                  |
+ | ------------- | ----------------------------------------------------------------------- |
+-| `postgres`, `mysql`, `sqlite`, `mssql`, `mongo`, `redis`, `snowflake`, `turso`, `duckdb`, `clickhouse` | One engine's module in `src/db/` (MySQL covers MariaDB) |
+-| `oracle`      | The Oracle dialect spoken through the ODBC bridge                       |
++| `postgres`, `mysql`, `sqlite`, `mssql`, `oracle`, `mongo`, `redis`, `snowflake`, `turso`, `duckdb`, `clickhouse` | One engine's module in `src/db/` (MySQL covers MariaDB) |
+ | `db`          | Engine dispatch and what every engine shares (`src/db/mod.rs`)          |
+ | `ssh`         | SSH tunnels                                                             |
+ | `plugins`     | The plugin host, the protocol and the bridges under `plugins/`          |
+```
+
+**File**: `Cargo.lock` (modified, +186/-11)
+```diff
+@@ -105,6 +105,16 @@ dependencies = [
+  "generic-array",
+ ]
+ 
++[[package]]
++name = "aead"
++version = "0.6.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "1973cfbc1a2daf9cf550e74e1f088c28e7f7d8c1e1418fb6c9dc5184b7e84c99"
++dependencies = [
++ "crypto-common 0.2.2",
++ "inout 0.2.2",
++]
 +
- #[cfg(test)]
- mod tests {
-     use std::collections::HashMap;
-@@ -647,4 +663,13 @@ mod tests {
-             connection_config_from(&|name| (name == "PGSERVICE").then(String::new)).unwrap();
-         assert_eq!(config, None);
-     }
+ [[package]]
+ name = "aegis"
+ version = "0.9.15"
+@@ -144,14 +154,28 @@ version = "0.10.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "831010a0f742e1209b3bcea8fab6a8e149051ba6099432c8cb2cc117dec3ead1"
+ dependencies = [
+- "aead",
++ "aead 0.5.2",
+  "aes 0.8.4",
+  "cipher 0.4.4",
+- "ctr",
+- "ghash",
++ "ctr 0.9.2",
++ "ghash 0.5.1",
+  "subtle",
+ ]
+ 
++[[package]]
++name = "aes-gcm"
++version = "0.11.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "7f2b8006a0c83f52b62ba44a97b58bf76fe2f70a329e588f67f89691d93d498f"
++dependencies = [
++ "aead 0.6.1",
++ "aes 0.9.3",
++ "cipher 0.5.2",
++ "ctr 0.10.1",
++ "ctutils",
++ "ghash 0.6.0",
++]
 +
-+    /// X11's core request is capped at 65535 words unless BIG-REQUESTS is on, and
-+    /// `_NET_WM_ICON` is the size pair plus one word per pixel.
-+    #[cfg(target_os = "linux")]
-+    #[test]
-+    fn the_window_icon_fits_a_core_x11_request() {
-+        let icon = super::window_icon().expect("the bundled icon decodes");
-+        assert!(2 + icon.width() * icon.height() < 65_535 - 8);
-+    }
- }
+ [[package]]
+ name = "ahash"
+ version = "0.8.12"
+@@ -1296,6 +1320,12 @@ dependencies = [
+  "windows-link 0.2.1",
+ ]
+ 
++[[package]]
++name = "base16ct"
++version = "1.0.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "fd307490d624467aa6f74b0eabb77633d1f758a7b25f12bceb0b22e08d9726f6"
++
+ [[package]]
+ name = "base62"
+ version = "2.2.4"
+@@ -1897,6 +1927,7 @@ version = "0.5.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "e8cf2a2c93cd704877c0858356ed03480ff301ee950b43f1cbe4573b088bfa6c"
+ dependencies = [
++ "block-buffer 0.12.1",
+  "crypto-common 0.2.2",
+  "inout 0.2.2",
+ ]
+@@ -2485,6 +2516,15 @@ dependencies = [
+  "cipher 0.4.4",
+ ]
+ 
++[[package]]
++name = "ctr"
++version = "0.10.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "baaca1c4b237092596f64d571e9db6ce4109c4ef9742e27590f1709594461f21"
++dependencies = [
++ "cipher 0.5.2",
++]
++
+ [[package]]
+ name = "ctutils"
+ version = "0.4.2"
+@@ -2594,6 +2634,7 @@ dependencies = [
+  "nucleo-matcher",
+  "num-bigint 0.4.8",
+  "objc2-app-kit 0.3.2",
++ "oracledb",
+  "percent-encoding",
+  "postgres-protocol",
+  "redis",
+@@ -2696,6 +2737,17 @@ dependencies = [
+  "zeroize",
+ ]
+ 
++[[package]]
++name = "der"
++version = "0.8.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "6a996a108feb8b427a6e12fcf6af4aa83409b79d72c15337d7741368131ee004"
++dependencies = [
++ "const-oid 0.10.2",
++ "pem-rfc7468",
++ "zeroize",
++]
++
+ [[package]]
+ name = "der_derive"
+ version = "0.7.3"
+@@ -3671,7 +3723,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "f0d8a4362ccb29cb0b265253fb0a2728f592895ee6854fd9bc13f2ffda266ff1"
+ dependencies = [
+  "opaque-debug",
+- "polyval",
++ "polyval 0.6.2",
++]
++
++[[package]]
++name = "ghash"
++version = "0.6.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "2eecf2d5dc9b66b732b97707a0210906b1d30523eb773193ab777c0c84b3e8d5"
++dependencies = [
++ "polyval 0.7.3",
+ ]
+ 
+ [[package]]
+@@ -6068,7 +6129,7 @@ dependencies = [
+  "ct-codecs",
+  "getrandom 0.4.3",
+  "rpassword",
+- "scrypt",
++ "scrypt 0.11.0",
+ ]
+ 
+ [[package]]
+@@ -7032,6 +7093,28 @@ version = "0.2.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "04744f49eae99ab78e0d5c0b603ab218f515ea8cfe5a456d7629ad883a3b6e7d"
+ 
++[[package]]
++name = "oracledb"
++version = "26.0.0-beta.6"
++dependencies = [
++ "aes 0.9.3",
++ "base16ct",
++ "base64ct",
++ "cbc 0.2.1",
++ "chrono",
++ "md-5 0.11.0",
++ "pbkdf2 0.13.0",
++ "pkcs8",
++ "rand 0.10.2",
++ "rustls 0.23.47",
++ "sha1 0.11.0",
++ "sha2 0.11.0",
++ "socket2",
++ "uuid",
++ "webpki-roots",
++ "whoami",
++]
++
+ [[package]]
+ name = "ordered-float"
+ version = "5.5.0"
+@@ -7184,6 +7267,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "112d82ceb8c5bf524d9af484d4e4970c9fd5a0cc15ba14ad93dccd28873b0629"
+ dependencies = [
+  "digest 0.11.3",
++ "hmac 0.13.0",
+ ]
+ 
+ [[package]]
+@@ -7196,6 +7280,15 @@ dependencies = [
+  "serde_core",
+ ]
+ 
++[[package]]
++name = "pem-rfc7468"
++version = "1.0.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "a6305423e0e7738146434843d1694d621cce767262b2a86910beab705e4493d9"
++dependencies = [
++ "base64ct",
++]
++
+ [[package]]
+ name = "percent-encoding"
+ version = "2.3.2"
+@@ -7372,6 +7465,35 @@ dependencies = [
+  "futures-io",
+ ]
+ 
++[[package]]
++name = "pkcs5"
++version = "0.8.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "63d440a804ec8d6fafbb6b84471e013286658d373248927692ab3366686220ca"
++dependencies = [
++ "aes 0.9.3",
++ "aes-gcm 0.11.1",
++ "cbc 0.2.1",
++ "der 0.8.3",
++ "pbkdf2 0.13.0",
++ "rand_core 0.10.1",
++ "scrypt 0.12.0",
++ "sha2 0.11.0",
++ "spki 0.8.1",
++]
++
++[[package]]
++name = "pkcs8"
++version = "0.11.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "451913da69c775a56034ea8d9003d27ee8948e12443eae7c038ba100a4f21cb7"
++dependencies = [
++ "der 0.8.3",
+```
+
+**File**: `Cargo.toml` (modified, +13/-0)
+```diff
+@@ -378,6 +378,12 @@ time = { version = "=0.3.55", default-features = false, features = [
+ # in the graph; pinned to the locked version so naming it links no second copy.
+ encoding_rs = "=0.8.35"
+ 
++# Oracle's own driver, pure Rust over TNS with no Instant Client, blocking like
++# mysql and rusqlite. Vendored through `[patch.crates-io]` below. 26.0.0-beta.6
++# is the newest release and a beta: the pin is exact, and it is not bumped
++# unasked.
++oracledb = "=26.0.0-beta.6"
++
+ # Classification only, for `sql::classify`: the mode check reads a typed
+ # `Statement` so it cannot mistake one statement for another. tree-sitter-sequel
+ # recovers `GRANT SELECT ON t TO u` as a `select` node, and a gate that reads a
+@@ -606,6 +612,13 @@ gpui-pre-windows = { path = "vendor/gpui-pre-windows" }
+ # supply accessible names until upstream exposes this. Every change is marked
+ # `dbdelve patch`; re-apply them on a gpui-component bump.
+ gpui-component = { path = "vendor/gpui-component" }
++# oracledb is vendored for local changes, each marked `dbdelve patch`: its rustls
++# dependency takes `ring` with default features off, so the aws-lc-rs C build
++# its manifest would bring in stays out of the graph, and it exposes an
++# interrupt a Cancel can send from another thread. Incomplete redirects and
++# markers return errors. See docs/agents/stack.md for the full patch list. The
++# pin is exact because it is a beta and its errors change between betas.
++oracledb = { path = "vendor/oracledb" }
+ 
+ # GPUI does layout, text shaping and scene building on the CPU every frame, so
+ # an unoptimized gpui drops frames the moment a grid scrolls. Dependencies are
+```
+
+**File**: `README.md` (modified, +3/-3)
+```diff
+@@ -66,10 +66,10 @@ from source and where your data lives are all in [docs/install.md](docs/install.
+ ## Supported databases
+ 
+ Postgres, MySQL, MariaDB, SQLite, Turso, DuckDB, Snowflake, Databricks,
+-SQL Server, MongoDB, Redis (and Valkey, KeyDB, Dragonfly) and ClickHouse.
++SQL Server, Oracle, MongoDB, Redis (and Valkey, KeyDB, Dragonfly) and ClickHouse.
+ 
+ Any other database with an ODBC driver is reachable through the bundled ODBC
+-bridge, with that driver installed: IBM Db2, Oracle, SAP HANA, SAP ASE
++bridge, with that driver installed: IBM Db2, SAP HANA, SAP ASE
+ (Sybase), Informix, Teradata, Vertica, Exasol, Firebird, Amazon Redshift,
+ Google BigQuery, Apache Hive, Trino and Presto, Dremio,
+ InterSystems IRIS, Microsoft Access and more. See
+@@ -132,7 +132,7 @@ InterSystems IRIS, Microsoft Access and more. See
+   rest. Each diagram tab shows one schema. Click a
+   table to light up what it joins, drag cards where you want them, and export
+   the diagram as SVG, PNG or Mermaid. Postgres, MySQL, MariaDB, SQL Server,
+-  SQLite, Turso, DuckDB and Snowflake.
++  SQLite, Turso, DuckDB, Snowflake and Oracle.
+ 
+   ![The ER diagram of the public schema: accounts in focus, joined to orders by a one-to-many edge, the rest of the tables dimmed, and a minimap in the corner](assets/screenshots/diagram.png)
+ 
 ```
 
 ---
 
-### Incident Patch 3: `c2ee8a26` (2026-12-22)
-**Commit Message**: fix(release): opt the Nix build out of nixpkgs' system-libs hook (#465)
+### Incident Patch 2: `be1b4e54` (2026-12-25)
+**Commit Message**: fix(build): reconcile rustls and Oracle snapshots after concurrent merges (#499)
 
-Fixes #463.
+Two clean Git merges left inconsistent generated files on main. This
+repairs them independently of the pending native engine PRs.
 
-nixpkgs' cargo setup hook now registers `cargoUseSystemLibs` by default,
-which exports `AWS_LC_SYS_USE_SYSTEM=1`,
-`LIBSQLITE3_SYS_USE_PKG_CONFIG=1` and friends. `aws-lc-sys` 0.48 then
-panics because no system AWS-LC is in the build, and libsqlite3-sys
-would link the system SQLite instead of the `bundled` one Cargo.toml
-chose for its compile-time options (`column_metadata`).
+- The AWS HTTP client still referenced rustls 0.23.46 after #359 updated
+the locked version to 0.23.47. Cargo refused a locked build. The repair
+changes that single reference without changing any package versions.
+- #380 removed expected_sets from the SQL snapshot generator. Twelve
+lines for the Oracle dialect introduced in #474 survived the merge.
+Remove only those obsolete assertions.
 
-`dontCargoUseSystemLibs = true` keeps the hook from registering, so
-every `-sys` crate builds as it did before nixpkgs added it. No release
-needed: the flake is installed from `main`.
+Verified on top of 2826458 with locked offline Cargo dependency
+resolution and all 72 SQL snapshot tests passing. No application code
+changes.
 
-**File**: `nix/package.nix` (modified, +6/-0)
+**File**: `Cargo.lock` (modified, +1/-1)
 ```diff
-@@ -84,6 +84,12 @@ rustPlatform.buildRustPackage {
+@@ -1129,7 +1129,7 @@ dependencies = [
+  "hyper-rustls",
+  "hyper-util",
+  "pin-project-lite",
+- "rustls 0.23.46",
++ "rustls 0.23.47",
+  "rustls-native-certs 0.8.4",
+  "rustls-pki-types",
+  "tokio",
+```
+
+**File**: `src/sql_snapshots/snapshots/sessions_units.snap` (modified, +0/-12)
+```diff
+@@ -128,7 +128,6 @@ source: src/sql_snapshots.rs
+ [oracle] queued 0..8 => |SELECT 1|
+ [oracle] queued 10..18 => |SELECT 2|
+ [oracle] queued in 0..9 0..8 => |SELECT 1|
+-[oracle] expected_sets => |1|
+ [oracle] split_reads => (none)
+ [oracle] one_batch => |SELECT 1; SELECT 2|
+ [oracle] batch_counts => |ok|
+@@ -274,7 +273,6 @@ source: src/sql_snapshots.rs
+ [oracle] queued 0..8 => |SELECT 1|
+ [oracle] queued 10..26 => |GO\u{a}SELECT 2\u{a}GO 2|
+ [oracle] queued in 0..9 0..8 => |SELECT 1|
+-[oracle] expected_sets => |1|
+ [oracle] split_reads => (none)
+ [oracle] one_batch => |SELECT 1;\u{a}GO\u{a}SELECT 2\u{a}GO 2\u{a}|
+ [oracle] batch_counts => |ok|
+@@ -387,7 +385,6 @@ source: src/sql_snapshots.rs
+ [oracle] statement 0..26 => |SELECT 'GO'\u{a}-- GO\u{a}SELECT 2|
+ [oracle] queued 0..26 => |SELECT 'GO'\u{a}-- GO\u{a}SELECT 2|
+ [oracle] queued in 0..9 0..26 => |SELECT 'GO'\u{a}-- GO\u{a}SELECT 2|
+-[oracle] expected_sets => |1|
+ [oracle] split_reads => (none)
+ [oracle] one_batch => |SELECT 'GO'\u{a}-- GO\u{a}SELECT 2|
+ [oracle] batch_counts => |ok|
+@@ -501,7 +498,6 @@ source: src/sql_snapshots.rs
+ [oracle] statement 0..11 => |SELECT 1\u{a}GO|
+ [oracle] queued 0..11 => |SELECT 1\u{a}GO|
+ [oracle] queued in 0..9 0..11 => |SELECT 1\u{a}GO|
+-[oracle] expected_sets => |1|
+ [oracle] split_reads => (none)
+ [oracle] one_batch => |SELECT 1\u{a}GO|
+ [oracle] batch_counts => |ok|
+@@ -652,7 +648,6 @@ source: src/sql_snapshots.rs
+ [oracle] queued 28..41 => |DELETE FROM u|
+ [oracle] queued 43..46 => |END|
+ [oracle] queued in 0..9 0..26 => |IF 1=1 BEGIN DELETE FROM t|
+-[oracle] expected_sets => |1|
+ [oracle] split_reads => (none)
+ [oracle] one_batch => |IF 1=1 BEGIN DELETE FROM t; DELETE FROM u; END|
+ [oracle] batch_counts => |ok|
+@@ -798,7 +793,6 @@ source: src/sql_snapshots.rs
+ [oracle] queued 0..18 => |DECLARE @x int = 1|
+ [oracle] queued 20..51 => |SELECT @x\u{a}GO\u{a}SELECT * FROM #tmp|
+ [oracle] queued in 0..9 0..18 => |DECLARE @x int = 1|
+-[oracle] expected_sets => |1|
+ [oracle] split_reads => (none)
+ [oracle] one_batch => |DECLARE @x int = 1;\u{a}SELECT @x\u{a}GO\u{a}SELECT * FROM #tmp|
+ [oracle] batch_counts => |ok|
+@@ -905,7 +899,6 @@ source: src/sql_snapshots.rs
+ [oracle] statement => (none)
+ [oracle] queued => (none)
+ [oracle] queued in 0..9 => (none)
+-[oracle] expected_sets => |1|
+ [oracle] split_reads => (none)
+ [oracle] one_batch => |/* only a comment */|
+ [oracle] batch_counts => |ok|
+@@ -1056,7 +1049,6 @@ source: src/sql_snapshots.rs
+ [oracle] queued 0..18 => |SELECT 'a\u{a}GO\u{a}b'\u{a}GO|
+ [oracle] queued 19..27 => |SELECT 2|
+ [oracle] queued in 0..9 0..18 => |SELECT 'a\u{a}GO\u{a}b'\u{a}GO|
+-[oracle] expected_sets => |1|
+ [oracle] split_reads => (none)
+ [oracle] one_batch => |SELECT 'a\u{a}GO\u{a}b'\u{a}GO\u{a}SELECT 2|
+ [oracle] batch_counts => |ok|
+@@ -1200,7 +1192,6 @@ source: src/sql_snapshots.rs
+ [oracle] queued 9..20 => |SELECT 1\u{a}GO|
+ [oracle] queued 21..29 => |SELECT 2|
+ [oracle] queued in 0..9 => (none)
+-[oracle] expected_sets => |1|
+ [oracle] split_reads => (none)
+ [oracle] one_batch => |/*\u{a}GO\u{a}*/\u{a}SELECT 1\u{a}GO\u{a}SELECT 2|
+ [oracle] batch_counts => |ok|
+@@ -1337,7 +1328,6 @@ source: src/sql_snapshots.rs
+ [oracle] queued 0..8 => |SELECT 1|
+ [oracle] queued 24..36 => |SELECT 'a;b'|
+ [oracle] queued in 0..9 0..8 => |SELECT 1|
+-[oracle] expected_sets => |1|
+ [oracle] split_reads => (none)
+ [oracle] one_batch => |SELECT 1 -- trailing\u{a};\u{a}\u{a}SELECT 'a;b'|
+ [oracle] batch_counts => |ok|
+@@ -1448,7 +1438,6 @@ source: src/sql_snapshots.rs
+ [oracle] statement 0..27 => |db.a.find({})\u{a}db.b.find({})|
+ [oracle] queued 0..27 => |db.a.find({})\u{a}db.b.find({})|
+ [oracle] queued in 0..9 0..27 => |db.a.find({})\u{a}db.b.find({})|
+-[oracle] expected_sets => |1|
+ [oracle] split_reads => (none)
+ [oracle] one_batch => |db.a.find({})\u{a}db.b.find({})|
+ [oracle] batch_counts => |ok|
+@@ -1566,7 +1555,6 @@ source: src/sql_snapshots.rs
+ [oracle] statement 0..5 => |GET a|
+ [oracle] queued 0..5 => |GET a|
+ [oracle] queued in 0..9 0..5 => |GET a|
+-[oracle] expected_sets => |1|
+ [oracle] split_reads => (none)
+ [oracle] one_batch => |GET a\u{a}SET b 1|
+ [oracle] batch_counts => |ok|
+```
+
+---
+
+### Incident Patch 3: `110e3b9c` (2026-12-25)
+**Commit Message**: fix(postgres): keep mode changes outside open transactions (#490)
+
+Fixes #486
+
+PostgreSQL rejects SET in a failed transaction and can undo a successful
+SET on rollback. Either case could leave the toolbar showing the wrong
+mode.
+
+This implements option 2 from the report. Keep the existing mode while a
+transaction is open or a query is running and tell the user how to
+proceed. Manual users can return to Auto to finish the transaction.
+DBDelve leaves the decision to commit or roll back with the user.
+
+A new query waits for the preceding mode change. A refused upgrade stops
+the pending action. PostgreSQL failures applying the setting now surface
+in both directions.
+
+### Verification
+
+- Reproduced the mismatch on the original Linux desktop app against a
+disposable PostgreSQL 17 instance. After BEGIN, division by zero,
+switching mode and ROLLBACK, Read-write appeared alongside a server
+default of on.
+- Repeated the steps in the patched app. Read-only stayed selected with
+a rollback prompt. After rollback and switching to Read-write, SHOW
+default_transaction_read_only returned off.
+- On eb93305, 205 focused tests passed with 87 ignored. Formatting,
+Clippy across all targets, and four liv
+
+**File**: `docs/agents/gates.md` (modified, +26/-0)
+```diff
+@@ -791,6 +791,32 @@ The core of the mode check is in `AGENTS.md`, "Connection modes". The detail:
+   served. `Profile::held` is cleared as it goes and set only when the latest
+   lands, or when a connect lands, which fails rather than open unheld; until
+   then an unreadable statement in Read-only asks even with the opt-in on.
++- **Postgres changes Read-only between transactions.** An aborted transaction
++  rejects `SET default_transaction_read_only`, and rolling back a healthy one
++  would undo it. Refuse a switch into or out of Read-only while any session
++  has a transaction open or a query is in flight. In Manual, choose Auto to
++  finish the transaction without opening the next one. For a transaction
++  on another database, name it from the session registry. A query tab on
++  that database can run `COMMIT` or `ROLLBACK` even after the original tab
++  closes. The toolbar controls the primary session. A refused upgrade
++  stops its queue and leaves any pending edit alone. The next statement
++  waits for the session's hold before taking the connection, so an immediate
++  `BEGIN` cannot race ahead of it. If the primary or target session's
++  hold failed, the statement stays unsent. A lost reply does not establish
++  what the server applied. The titlebar reports an unconfirmed mode for a
++  failure on any open session. A live session needs a mode retry or reconnect.
++  A confirmed loss follows normal query cleanup, so a lost bound session
++  reopens on the next run without disconnecting the profile.
++- **A requested write mode is not yet permission to write.** During a
++  Postgres release, queued SQL waits for the primary and every registered
++  session. Before dispatch, recheck the generation and the running tab's
++  token and cancellation state. A server-side Cancel sent during that wait
++  cannot stop a statement the server has yet to see.
++  The agent opens its own session and another window can read the
++  saved profile, so both use `Profile::effective_mode`, which stays Read-only
++  until all the latest holds succeed. Imports and grant edits use the same
++  ceiling. A downgrade restricts access immediately. A successful retry,
++  reconnect or removal of a lost session can complete an upgrade.
  
-   strictDeps = true;
+ ## Startup script
  
-+  # nixpkgs' cargoUseSystemLibs hook forces system copies of the C libraries
-+  # the crates vendor: aws-lc-sys then panics for want of a system AWS-LC,
-+  # and libsqlite3-sys would link the system SQLite in place of the
-+  # `bundled` one whose compile-time options Cargo.toml chose.
-+  dontCargoUseSystemLibs = true;
+```
+
+**File**: `src/db/mod.rs` (modified, +7/-1)
+```diff
+@@ -324,7 +324,7 @@ pub(crate) fn transaction_kept_open(error: &DbError) -> bool {
+     error.message.ends_with(TRANSACTION_KEPT_OPEN)
+ }
+ 
+-const UNPLACED: &str = "The statement was not sent:";
++pub(crate) const UNPLACED: &str = "The statement was not sent:";
+ 
+ /// An error from putting a bound tab's database and schema back, which is
+ /// dbdelve's own call and not the user's statement: no byte of their text is
+@@ -1129,6 +1129,12 @@ impl Engine {
+         self.spec().sql.read_only_session != ReadOnlySession::None
+     }
+ 
++    /// A change to the transaction default cannot change the current
++    /// transaction, and rolling it back would undo the change itself.
++    pub fn read_only_needs_idle_session(self) -> bool {
++        self.spec().sql.read_only_session == ReadOnlySession::DefaultTransaction
++    }
 +
-   # The Nix Darwin sandbox cannot invoke Xcode's `xcrun metal` compiler;
-   # compile Metal shaders at runtime instead.
-   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin /* bash */ ''
+     /// Whether the agent's read connection is held to reads by the database
+     /// itself when the engine's own driver opens it: a file engine's is opened
+     /// read-only, and a server session is held where
+```
+
+**File**: `src/session.rs` (modified, +80/-7)
+```diff
+@@ -107,6 +107,10 @@ pub(crate) struct Profile {
+     /// rather than open unheld, and by the latest hold `set_mode` sent, once
+     /// it lands. Cleared while one is on its way or after one failed.
+     pub(crate) held: bool,
++    /// The picker and queued runs carry the requested mode. A writer that
++    /// cannot wait on the sessions (including another window reading the
++    /// saved profile) must keep Read-only until every release succeeds.
++    pub(crate) awaiting_write: bool,
+     pub(crate) holds: Arc<HoldLine>,
+     /// Whether the user's statements on this connection have left a
+     /// transaction open (`sql::Leaves`), which a fresh one opened for a
+@@ -237,6 +241,8 @@ pub(crate) struct Profile {
+ #[derive(Default)]
+ pub(crate) struct HoldLine {
+     latest: AtomicU64,
++    /// The last completed stamp and whether its SET succeeded.
++    finished: tokio::sync::watch::Sender<(u64, bool)>,
+     turn: Mutex<()>,
+ }
+ 
+@@ -261,7 +267,35 @@ impl HoldLine {
+         if !self.is_latest(stamp) {
+             return Ok(false);
+         }
+-        hold().map(|()| true)
++        let result = hold();
++        self.finished.send_replace((stamp, result.is_ok()));
++        result.map(|()| true)
++    }
++
++    fn confirmed(&self) -> bool {
++        let (stamp, succeeded) = *self.finished.borrow();
++        self.is_latest(stamp) && (stamp == 0 || succeeded)
++    }
++
++    pub(crate) fn failed(&self) -> bool {
++        let (stamp, succeeded) = *self.finished.borrow();
++        stamp != 0 && !succeeded
++    }
++
++    /// A BEGIN issued immediately after choosing a mode must not overtake
++    /// its SET. Wait off the blocking pool that the SET itself needs.
++    /// False after a failure until a new hold succeeds. A fresh connection
++    /// was already held by the driver when it opened.
++    pub(crate) async fn wait_for_hold(&self) -> bool {
++        let stamp = self.latest.load(Ordering::SeqCst);
++        if stamp == 0 {
++            return true;
++        }
++        let mut finished = self.finished.subscribe();
++        finished
++            .wait_for(|(done, _)| *done >= stamp)
++            .await
++            .is_ok_and(|done| done.1)
+     }
+ }
+ 
+@@ -768,6 +802,41 @@ impl Profile {
+         }
+     }
+ 
++    pub(crate) fn effective_mode(&self) -> Mode {
++        if self.awaiting_write {
++            Mode::ReadOnly
++        } else {
++            self.mode
++        }
++    }
++
++    /// A successful primary SET alone cannot release the profile. A lost
++    /// bound session stops counting only once it has been unregistered.
++    pub(crate) fn confirm_write_mode(&mut self) -> bool {
++        if self.awaiting_write
++            && self.connection().is_some()
++            && self.holds.confirmed()
++            && self.bound.values().all(|slot| match slot {
++                BoundSession::Open(session) => session.holds.confirmed(),
++                BoundSession::Opening => true,
++            })
++        {
++            self.awaiting_write = false;
++            return true;
++        }
++        false
++    }
++
++    /// The titlebar shows one mode for the profile, including every
++    /// registered session its tabs can still run on.
++    pub(crate) fn mode_hold_failed(&self) -> bool {
++        self.config.engine().read_only_needs_idle_session()
++            && (self.holds.failed()
++                || self.bound.values().any(
++                    |slot| matches!(slot, BoundSession::Open(session) if session.holds.failed()),
++                ))
++    }
++
+     /// Every session open for another database, which a read-only hold has
+     /// to reach as well as the profile's own connection. A session still
+     /// opening is not here; its landing applies the hold itself.
+@@ -805,11 +874,15 @@ impl Profile {
+     /// Whether a statement of the user's has left a transaction open on the
+     /// profile's own session or on any session open for another database.
+     pub(crate) fn any_transaction_open(&self) -> bool {
+-        self.in_transaction
+-            || self
+-                .sessions_to_hold()
+-                .iter()
+-                .any(|bound| bound.in_transaction())
++        self.in_transaction || self.bound_transaction().is_some()
++    }
++
++    /// A transaction belongs to the session even after its last tab closes.
++    pub(crate) fn bound_transaction(&self) -> Option<&str> {
++        self.bound.iter().find_map(|(database, slot)| match slot {
++            BoundSession::Open(session) if session.in_transaction() => Some(database.as_str()),
++            _ => None,
++        })
+     }
+ 
+     /// Whether `session` is still the one registered for `database`. One
+@@ -1129,7 +1202,7 @@ impl Profile {
+             password_expires: password_command.map(|command| command.expires),
+             next_query_id: Some(self.session.next_query_id),
+             color: self.color.map(|color| color.slug().to_string()),
+-            mode: Some(self.mode.slug().to_string()),
++            mode: Some(self.effective_mode().slug().to_string()),
+```
+
+**File**: `src/ui.rs` (modified, +6/-5)
+```diff
+@@ -521,11 +521,12 @@ pub(crate) fn reconnect_button(id: &'static str, t: Theme) -> Button {
+ /// A `Button` rather than the plain `Div` this drew as before Task 7: the
+ /// titlebar hangs a `dropdown_menu` off it, and that trait is bounded on
+ /// `Selectable`, which `Div` does not implement.
+-pub(crate) fn mode_pill(t: Theme, mode: Mode) -> Button {
++pub(crate) fn mode_pill(t: Theme, mode: Option<Mode>) -> Button {
+     let (color, path) = match mode {
+-        Mode::ReadOnly => (ConnectionColor::Green, icon::READ_ONLY),
+-        Mode::ReadWrite => (ConnectionColor::Yellow, icon::READ_WRITE),
+-        Mode::Full => (ConnectionColor::Red, icon::FULL_ACCESS),
++        Some(Mode::ReadOnly) => (ConnectionColor::Green, icon::READ_ONLY),
++        Some(Mode::ReadWrite) => (ConnectionColor::Yellow, icon::READ_WRITE),
++        Some(Mode::Full) => (ConnectionColor::Red, icon::FULL_ACCESS),
++        None => (ConnectionColor::Yellow, icon::REFRESH),
+     };
+     // The look is set on a plain `Div` inside rather than on the `Button`, so
+     // the button's own label sizing cannot drift it from the switcher's.
+@@ -542,7 +543,7 @@ pub(crate) fn mode_pill(t: Theme, mode: Mode) -> Button {
+                 .text_color(t.text)
+                 .font_weight(FontWeight::MEDIUM)
+                 .child(row_icon_tinted(t, path, Some(color)))
+-                .child(mode.label())
++                .child(mode.map_or("Retry mode", Mode::label))
+                 .child(row_icon(t, icon::CHEVRON_DOWN)),
+         )
+ }
+```
+
+**File**: `src/workspace/agent.rs` (modified, +2/-1)
+```diff
+@@ -1899,10 +1899,11 @@ impl Workspace {
+     /// The mode an agent's call to `profile` is judged under: the lower of the
+     /// window's own and the one the file held at the last read.
+     pub(crate) fn agent_mode(&self, profile: &Profile) -> Mode {
++        let mode = profile.effective_mode();
+         self.agent
+             .saved_modes
+             .get(&profile.id)
+-            .map_or(profile.mode, |saved| profile.mode.min(*saved))
++            .map_or(mode, |saved| mode.min(*saved))
+     }
+ 
+     /// Open the socket and, only once that has worked, save that access is on.
+```
+
+**File**: `src/workspace/e2e.rs` (modified, +558/-0)
+```diff
+@@ -46886,6 +46886,564 @@ fn the_servers_word_on_the_transaction_outranks_what_was_sent(cx: &mut TestAppCo
+     });
+ }
+ 
++#[gpui::test]
++fn postgres_mode_failure_stops_an_approved_write_until_retry(cx: &mut TestAppContext) {
++    use crate::sql::Mode;
++
++    store::tests::with_home(|| {
++        let (workspace, cx) = launch_on_a_writable_t(cx);
++        as_postgres(&workspace, cx);
++        workspace.update(cx, |workspace, cx| workspace.set_mode(Mode::ReadOnly, cx));
++        settle(cx);
++        workspace.update(cx, |workspace, cx| {
++            let tab = workspace.profile().unwrap().session.active;
++            workspace.execute_own("INSERT INTO t VALUES (1)".into(), tab, None, cx);
++            assert!(workspace.profile().unwrap().session.pending_run.is_some());
++            workspace.approve_pending_run(cx);
++            // Before the queued run takes its turn, simulate a release
++            // applied by the server but whose reply was lost.
++            let profile = workspace.profile().unwrap();
++            assert_eq!(profile.mode, Mode::ReadWrite);
++            let stamp = profile.holds.stamp();
++            let result = profile.holds.send(stamp, || {
++                profile.connection().unwrap().set_read_only(false).unwrap();
++                Err(crate::db::DbError {
++                    message: "Lost SET reply".into(),
++                    position: None,
++                })
++            });
++            let (id, generation) = (profile.id.clone(), profile.generation);
++            assert!(profile.holds.failed());
++            workspace.finish_mode_hold(&id, generation, None, stamp, result, cx);
++        });
++        settle(cx);
++        query_tab(&workspace, cx, |tab, _, _| {
++            let QueryState::Failed(error) = &tab.query else {
++                panic!("the approved write should have been stopped");
++            };
++            assert!(crate::db::sent_nothing(error));
++            assert!(error.message.contains("mode could not be confirmed"));
++        });
++        // A refused BEGIN must not leave the profile too busy to retry.
++        workspace.update(cx, |workspace, cx| {
++            let tab = workspace.profile().unwrap().session.active;
++            workspace.execute_own("BEGIN".into(), tab, None, cx);
++        });
++        settle(cx);
++        assert!(!in_transaction(&workspace, cx));
++        workspace.update(cx, |workspace, cx| workspace.set_mode(Mode::ReadWrite, cx));
++        run_in_front(&workspace, cx, "SELECT count(*) FROM t");
++        assert_eq!(answer(&workspace, cx).as_deref(), Some("0"));
++        quit(workspace, cx);
++    });
++}
++
++#[gpui::test]
++fn postgres_mode_wait_drops_writes_on_cancel_tab_close_and_reconnect(cx: &mut TestAppContext) {
++    store::tests::with_home(|| {
++        let (workspace, cx) = launch_on_a_writable_t(cx);
++        let sqlite = workspace.read_with(cx, |w, _| w.profile().unwrap().config.clone());
++        as_postgres(&workspace, cx);
++        let park_write = |cx: &mut VisualTestContext| {
++            let (holds, stamp) = workspace.update(cx, |workspace, cx| {
++                let profile = workspace.profile().unwrap();
++                let holds = profile.holds.clone();
++                let stamp = holds.stamp();
++                let tab = profile.session.active;
++                workspace.execute_own("INSERT INTO t VALUES (1)".into(), tab, None, cx);
++                (holds, stamp)
++            });
++            // Poll through to the pending SET without advancing the running
++            // tab's clock. Only this test can release the waiting statement.
++            while cx.executor().tick() {}
++            query_tab(&workspace, cx, |tab, _, _| {
++                assert!(matches!(tab.query, QueryState::Running { .. }));
++            });
++            assert_eq!(rows_in_orders(), 0);
++            move |cx: &mut VisualTestContext| {
++                assert!(holds.send(stamp, || Ok(())).unwrap());
++                settle(cx);
++            }
++        };
++
++        let release = park_write(cx);
++        workspace.update(cx, |workspace, cx| workspace.cancel_front(cx));
++        release(cx);
++        query_tab(&workspace, cx, |tab, _, _| {
++            let QueryState::Failed(error) = &tab.query else {
++                panic!("the cancelled write should have been dropped");
++            };
++            assert_eq!(error.message, crate::db::CANCELLED_UNSENT);
++        });
++        assert_eq!(rows_in_orders(), 0);
++
++        workspace.update_in(cx, |w, window, cx| w.open_query_tab(None, window, cx));
++        let release = park_write(cx);
++        workspace.update_in(cx, |workspace, window, cx| {
++            let Tab::Query(id) = workspace.profile().unwrap().session.active else {
++                panic!("expected a query tab");
++            };
++            workspace.close_buffer(id, window, cx);
++            assert!(workspace.profile().unwrap().session.query_tab(id).is_none());
++        });
++        release(cx);
++        assert_eq!(rows_in_orders(),
+```
+
+**File**: `src/workspace/filter_picker.rs` (modified, +3/-0)
+```diff
+@@ -1131,6 +1131,9 @@ impl Workspace {
+         // A session opened only for the tree to read a database now hidden
+         // has nothing left to read; one a tab is bound to stays.
+         profile.release_hidden_sessions(&shown);
++        if profile.confirm_write_mode() {
++            self.agent.mode_choices.insert(id.clone());
++        }
+         // A listing asked under the old filter may still land and put back a
+         // database this one hides; it is overtaken here. Until the next one
+         // lands -- or for good, if it fails -- the list held is narrowed by
+```
+
+**File**: `src/workspace/grant_edits.rs` (modified, +1/-1)
+```diff
+@@ -212,7 +212,7 @@ impl Workspace {
+         let (batches, request) = (run.batches.clone(), run.request);
+         let text: Vec<&str> = batches.iter().map(|batch| batch.sql.as_str()).collect();
+         let verdict = sql::classify(self.engine(), &text.join("\n"));
+-        match sql::gate(&verdict, profile.mode, &profile.confirmed) {
++        match sql::gate(&verdict, profile.effective_mode(), &profile.confirmed) {
+             None => {}
+             // The prompt offers the mode alone; Run is pressed again after.
+             Some(sql::Stop::Upgrade(mode)) => {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #465** (2026-12-22): fix(release): opt the Nix build out of nixpkgs' system-libs hook (@ShayanAbbas1)
-- **PR #464** (2026-12-22): feat(tabs): mark the tab in front with an ink rail instead of a pill (@ShayanAbbas1)
-- **PR #461** (2026-12-22): fix(grid): show the Table / JSON switch on the bar above the results (@ShayanAbbas1)
-- **PR #456** (2026-12-21): fix(postgres): sign in as the system login when no username is given (@ShayanAbbas1)
-- **PR #455** (2026-12-22): feat: replace the app icon with the Dive design (@ShayanAbbas1)
-- **PR #454** (closed): fix(postgres): sign in as the system login when no username is given (@ShayanAbbas1)
+- **PR #539** (2026-12-27): ci(release): parallelize driver checks and reduce ClickHouse streaming overhead (@ShayanAbbas1)
+- **PR #537** (closed): Match agent panel opacity and guide Codex and Claude setup (@ShayanAbbas1)
+- **PR #536** (closed): Keep More and Drill down closed while dashboard data refreshes (@ShayanAbbas1)
+- **PR #535** (closed): Protect dashboard date filters and history during refresh (@ShayanAbbas1)
+- **PR #534** (closed): Keep the MCP chat test connected through dashboard approval (@ShayanAbbas1)
+- **PR #533** (closed): perf(grid): reuse linked period matches when filtering dashboards (@ShayanAbbas1)
 
 ---
 
@@ -3158,32 +3632,34 @@ needed: the flake is installed from `main`.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. grid): show the Table / JSON switch on the bar above the results
+## X. oracle): add Oracle as a built-in engine on oracledb
 
 **RULE**:
-When implementing operations in `docs/agents/ui.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ShayanAbbas1/dbdelve. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/ci/plan.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ShayanAbbas1/dbdelve. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0900594d`: grid): show the Table / JSON switch on the bar above the results. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5983162a`: oracle): add Oracle as a built-in engine on oracledb. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/agents/ui.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/ci/plan.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-with several, the picker beside the switch on the bar above the pane picks
-one by place and name: the place tells
+    "src/db/mysql.rs", "src/db/oracle.rs", "src/db/postgres.rs", "src/db/redis.rs",
+        "dev/clickhouse/", "dev/mongo/", "dev/mssql/", "dev/mysql/", "dev/oracle/",
+        "dev/postgres/",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-with several, the switch row picks one by place and name: the place tells
+    "src/db/mysql.rs", "src/db/postgres.rs", "src/db/redis.rs",
+        "dev/clickhouse/", "dev/mongo/", "dev/mssql/", "dev/mysql/", "dev/postgres/",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0900594d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5983162a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261225-6H5N",
-    "timestamp": "2026-12-25T01:53:19.451Z",
-    "repository": "pamburus/hl",
-    "learningId": "learn-github-pamburus-hl",
-    "contentHash": "772634e36d815980636e80b4e2ce128d436c3d1c3a757956df90523001f45d01",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261225-NAKF",
-    "timestamp": "2026-12-25T02:06:24.063Z",
-    "repository": "autotrust/AutoTrust-Decider-Pro-35B",
-    "learningId": "learn-huggingface-autotrust-jev-35b",
-    "contentHash": "6bcbe361e4e32c614bd6242ea73e431072b5886ef594812f40104a5bc8598855",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261225-NG2F",
-    "timestamp": "2026-12-25T02:06:31.191Z",
-    "repository": "pointfreeco/swift-composable-architecture",
-    "learningId": "learn-github-pointfreeco-swift-composable-architecture",
-    "contentHash": "f20aca37081e8a998a0495a74c8ae1c860404b7024996171d1bf08688e4b2fcd",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261225-NLWH",
     "timestamp": "2026-12-25T02:06:38.753Z",
     "repository": "topoteretes/cognee",
@@ -7490,6 +7445,51 @@
     "repository": "linkwarden/linkwarden",
     "learningId": "learn-github-linkwarden-linkwarden",
     "contentHash": "8fbf26d30e06cedf410f1d329d2eceeebb150e9db8a77eeba3372a87004ca7c8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-XPTA",
+    "timestamp": "2026-12-27T23:17:33.550Z",
+    "repository": "LoyalAI/Underdog-Saluki-27B-1.0",
+    "learningId": "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0",
+    "contentHash": "79e16f5782dc3deabf5fae18387cec23f3aa212be06e3ef000d6d8cfe6405f50",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-YGL0",
+    "timestamp": "2026-12-27T23:18:08.244Z",
+    "repository": "ShayanAbbas1/dbdelve",
+    "learningId": "learn-github-shayanabbas1-dbdelve",
+    "contentHash": "ad108064159efff3fa7f93136272b125ba23d8670ebbce081a7185ae9987dac7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-YPUR",
+    "timestamp": "2026-12-27T23:18:20.259Z",
+    "repository": "oblador/react-native-vector-icons",
+    "learningId": "learn-github-oblador-react-native-vector-icons",
+    "contentHash": "3680b977dcf6590d9bfd700939d7238fdc4fc4bcc648de007db9083d40d0c14e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
