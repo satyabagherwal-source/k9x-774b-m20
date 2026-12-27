@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-27T04:50:01.151Z",
+  "last_updated": "2026-12-27T05:04:56.616Z",
   "total_verified_learnings": 9427,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "321838896de09497a3a094debb9d110251963b1a8ab3ed87ecdadd1bf7cf4e6f",
+      "content_hash": "86b9ab37fa0b179ee9323178c55aa3635d44bbf76df74a737de079047ae1b197",
       "domain_letter": "D",
-      "persisted_at": "2026-12-27T04:11:26.944Z"
+      "persisted_at": "2026-12-27T05:04:56.241Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "3e1663808fd67e6eefd4e51500e34705ea0b0015c0568c3554255d7b03c4bb58",
+      "content_hash": "ad817afd88ac7aa417267c6b5ee0ebc2b3b24ac5978992edff3c4598d19ca10c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T04:11:27.330Z"
+      "persisted_at": "2026-12-27T05:04:56.616Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "1d4672506df733444f20621a10e72a9509363c574e3f39956b8924f276417f1f",
+      "content_hash": "208fd5cb612d58ab9382e1471c4e7741d7e7112722ca2b0876c15699a60d0556",
       "domain_letter": "G",
-      "persisted_at": "2026-12-27T02:08:19.416Z"
+      "persisted_at": "2026-12-27T05:04:53.161Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "280f8ad121419c065635f21370b99f5410344657a588fc6ba3f4923653c33af8",
+      "content_hash": "13be669d7899fc8957ab33418f34923ef529c515ad1501cb90411e48af7402bd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T02:08:19.876Z"
+      "persisted_at": "2026-12-27T05:04:53.608Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -228885,7 +228885,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/zai-org/GLM-5.2",
       "source_version": "hf-zai-org-glm-5.2",
-      "content_hash": "86b947ce25c1feb181e462c666c79e6640d2e484234ac904b6416e53e0180798",
+      "content_hash": "51fc97c91885d94f61a85d05c4a76b046bc34b5bfba64ffdb0207d838063fc67",
       "dossier_path": "07_PROJECT_LEARNING/hf-zai-org-glm-5.2-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-zai-org-glm-5.2-learnings.md",
       "promoted_rules": [],
@@ -228894,7 +228894,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T08:55:37.474Z",
+      "verified_at": "2026-12-27T05:04:39.044Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -228911,9 +228911,9 @@
       "title": "Research & Knowledge Intelligence: zai-org/GLM-5.2 Core Invariants",
       "repository": "zai-org/GLM-5.2",
       "source_version": "hf-zai-org-glm-5.2",
-      "content_hash": "36bbc03e6814e54ff51459ce66f7714eec52716d779339ccb577c891ae0f136d",
+      "content_hash": "af253bdbb51a6740dec2c89f91b6a7db698618e32762ef584c31f80af82c70f0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T08:55:38.535Z"
+      "persisted_at": "2026-12-27T05:04:40.046Z"
     },
     "learn-github-loft-sh-vcluster": {
       "learning_id": "learn-github-loft-sh-vcluster",
@@ -229259,9 +229259,9 @@
       "title": "Research & Knowledge Intelligence: hf-zai-org-glm-5.2-learnings Core Invariants",
       "repository": "hf-zai-org-glm-5.2-learnings",
       "source_version": "HEAD",
-      "content_hash": "ce7b6099aa7b15caf8e90c901e166b5a09687dff9b7e852abd86363fcf0a4c14",
+      "content_hash": "d8008f5e3cfb65a821b7e216e783125d336667fe5b0d79cd185f4d666bd8cca2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T08:55:51.606Z"
+      "persisted_at": "2026-12-27T05:04:51.463Z"
     },
     "candidate_directive-cli-deprecate-docker-login-instead-of-reading-image-pull-secrets": {
       "item_id": "candidate_directive-cli-deprecate-docker-login-instead-of-reading-image-pull-secrets",
@@ -275914,9 +275914,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "4cbd5608b417075938f080ee5347321e57f4cf70d83291002086389c601a72d9",
+      "content_hash": "2e91816752cee2d138d9e42ba173f3bdc9341a8b30e34c85d92d645124211cc4",
       "domain_letter": "D",
-      "persisted_at": "2026-12-27T04:11:26.502Z"
+      "persisted_at": "2026-12-27T05:04:55.837Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -573787,13 +573787,13 @@
       "item_id": "candidate_directive-index-skip-password-protected-pdfs-and-unsupported-security-handlers",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-ZSFC-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-WKT3-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
       "title": "index): skip password-protected PDFs and unsupported security handlers",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "33c9bc408bdc278cfad56940c3c7e3e1c019eb1e6e34ca8e31dfc71a11dd5f2e",
+      "content_hash": "937ada7f58b795124a59b1a779d0c7a3eeafc2109b4cdc91c48663dc932224aa",
       "domain_letter": "D",
-      "persisted_at": "2026-12-27T04:11:25.993Z"
+      "persisted_at": "2026-12-27T05:04:55.384Z"
     },
     "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes": {
       "item_id": "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes",
@@ -582532,13 +582532,13 @@
       "item_id": "candidate_directive-message_edit-message_delete-fix-time-limits-under-client-clock-skew",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-LGGA-message_edit-message_delete-fix-time-limits-under-client-clock-skew.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-WIR3-message_edit-message_delete-fix-time-limits-under-client-clock-skew.md",
       "title": "message_edit, message_delete: Fix time limits under client clock skew.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "df672417b084dbd6b1a7c434eed5ea0e89f24276f0351d7b94f5b4c7d47f3806",
+      "content_hash": "8279cd5411c15396f13fee3fa7ec28e7c8600b20882023273e99e546e12aee44",
       "domain_letter": "G",
-      "persisted_at": "2026-12-27T02:08:18.827Z"
+      "persisted_at": "2026-12-27T05:04:52.720Z"
     },
     "rule-16060": {
       "learning_id": "rule-16060",

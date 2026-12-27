@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-27T04:49:51.368Z",
+  "last_updated": "2026-12-27T05:04:39.593Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1205,14 +1205,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-zai-org-glm-5-2",
-      "content_hash": "86b947ce25c1feb181e462c666c79e6640d2e484234ac904b6416e53e0180798",
-      "verified_at": "2026-12-24T08:55:37.989Z",
+      "content_hash": "51fc97c91885d94f61a85d05c4a76b046bc34b5bfba64ffdb0207d838063fc67",
+      "verified_at": "2026-12-27T05:04:39.593Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T08:55:37.989Z"
+      "last_updated": "2026-12-27T05:04:39.593Z"
     },
     "stabilityai/stable-diffusion-3-medium": {
       "repository": "stabilityai/stable-diffusion-3-medium",

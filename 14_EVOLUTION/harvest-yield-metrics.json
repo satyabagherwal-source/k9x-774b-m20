@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T04:49:51.365Z",
-  "total_cycles_completed": 20756,
-  "total_learnings_persisted": 20756,
+  "last_updated": "2026-12-27T05:04:39.586Z",
+  "total_cycles_completed": 20757,
+  "total_learnings_persisted": 20757,
   "total_rules_promoted": 17432,
   "history": [
-    {
-      "timestamp": "2026-12-26T00:24:58.005Z",
-      "repository": "yshrsmz/BuildKonfig",
-      "learningId": "learn-github-yshrsmz-buildkonfig",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-26T00:25:09.343Z",
       "repository": "trinodb/trino",
@@ -1403,6 +1396,13 @@
       "repository": "czy0729/Bangumi",
       "learningId": "learn-github-czy0729-bangumi",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T05:04:39.586Z",
+      "repository": "zai-org/GLM-5.2",
+      "learningId": "learn-huggingface-zai-org-glm-5-2",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]
