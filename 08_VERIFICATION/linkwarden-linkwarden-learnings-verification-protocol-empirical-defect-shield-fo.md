@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-24T23:43:16.580Z",
+  "timestamp": "2026-12-27T23:03:31.725Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-linkwarden-linkwarden-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [linkwarden-linkwarden-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-24T23:43:16.580Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-27T23:03:31.725Z`  
 > **Learning ID**: `LEARN-EVO-linkwarden-linkwarden-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/linkwarden-linkwarden-learnings.md`  
 > **Source**: github ([https://github.com/linkwarden/linkwarden](https://github.com/linkwarden/linkwarden))  
-> **Source Version**: `03ef7b7f`  
+> **Source Version**: `8691bf1b`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T23:42:56.088Z  
+> **Timestamp**: 2026-12-27T23:03:21.898Z  
 > **Learning ID**: `learn-github-linkwarden-linkwarden`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/linkwarden-linkwarden-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/linkwarden/linkwarden](https://github.com/linkwarden/linkwarden))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T23:42:56.083Z  
+> **Harvest Timestamp**: 2026-12-27T23:03:21.892Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: ⚡️⚡️⚡️ Self-hosted collaborative bookmark manager to collect, read, annotate, and fully preserve what matters, all in one place.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 20817 stars
+- **Stars / Engagement**: 20868 stars
 
 ---
 
@@ -825,11 +825,11 @@ export default function useMediaQuery(query: string): boolean {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #1952** (2026-12-25): **Linkwarden iPhone app will not load**
+  *Symptoms*: **Describe the bug** After downloading the app from the App store, the app keeps hanging and will not load in order to log in.  **To Reproduce** Steps to reproduce the behavior: 1. Go to iPhone app store and download the app 2. Open the app 3. The screen keeps spinning 4. See error  **Expected behavior** The app loads and gives me the screen to log in.  **Screenshots** If applicable, add screenshots to help explain your problem.  <img width="645" height="1398" alt="Screenshot 2026-12-22 at 10 37 22 PM" src="https://github.com/user-attachments/assets/b5fe053b-4d61-4b27-b184-0254c4e06c98" />  **Smartphone (please complete the following information):**  - Device: iPhone  - OS: iOS 27.2.1 (24B156)  - Version [e.g. 22] 1.4.8  **Additional context** Add any other context about the problem here. 
+
 - **Issue #1912** (2026-12-24): **Deleting a collection with S3 storage deletes the archives of other collections (prefix match without trailing slash)**
   *Symptoms*: ### Describe the bug  With S3 storage (`SPACES_*`), deleting a collection also deletes the preserved files of every other collection whose ID **starts with** the deleted collection's ID.  `removeFolder({ filePath: "archives/13" })` calls `emptyS3Directory`, which lists objects with `Prefix: dir` and deletes everything it finds. S3 prefixes are plain string prefixes, so `archives/13` also matches `archives/130/…`, `archives/131/…`, `archives/1350/…`, and so on. The same happens for `archives/preview/<id>`.  https://github.com/linkwarden/linkwarden/blob/24adcc146ba356632859a1e8adb4bffae2874d11/packages/filesystem/removeFolder.ts#L12-L15  The callers pass the path without a trailing slash:  - `apps/web/lib/api/controllers/collections/collectionId/deleteCollectionById.ts`: for the collection and for every subcollection, `archives/${id}` and `archives/preview/${id}` - `apps/web/lib/api/controllers/users/userId/deleteUserById.ts`: the same pattern  The database rows of the affected links do not change. The links still look preserved in the UI, but their files return 404. Local-disk storage is not affected, because `fs.rmdirSync` takes an exact path.  ### To reproduce  1. Use S3 storage (we use a self-hosted S3-compatible server, but the behavior is plain S3 prefix semantics). 2. Have collections with IDs 13 and 130, each with at least one preserved link. 3. Delete collection 13. 4. Open a link in collection 130: its screenshot, PDF, readable and monolith files are gone. The bucket 
-
-- **Issue #1861** (2026-11-13): **[Movile App] Sharing via android sharing menu mostly not working**
-  *Symptoms*: **Describe the bug** WHEN I open a webpage on a arbitrary web browser AND I use the android native sharing feature, THEN most of the time i jump into the Linkwarden Homescreen without **any** action.  **To Reproduce** Steps to reproduce the behavior: 1. Clear App Cache and Data 2. Share a view links 3. Sharing stops after an uncertain amount of time (hours-days)  **Expected behavior** The process between using the android share feature and the link getting processed.  **Screenshots** N/A  **Smartphone (please complete the following information):**  - Device: Google Pixel 9 Pro XL  - OS: Android 17  - Browser: Firefox, Chrome  - Version N/A  **Additional context** - Manually adding a link in the app is working - When the sharing doesnt work, the server logs register nothing at all - Reming data and cache reliably solves the issue for a limited amount of time, but data emptying means configuring the server everytime in the app setup 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -846,523 +846,1268 @@ export default function useMediaQuery(query: string): boolean {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `20e18407` (2026-12-23)
-**Commit Message**: fix(worker): stop saving a cut-off page when monolith is killed before it finishes
+### Incident Patch 1: `7eaa39d6` (2026-12-25)
+**Commit Message**: fix(mobile): add a button that hides the iPhone keyboard, so it no longer blocks Save (fixes #1910)
 
-A killed process has no exit code, and that was let through as a success. When the timeout (or the system running out of memory) killed monolith while it was writing its output, the part it had written was saved as the link's archive.
-
-**File**: `apps/worker/lib/preservationScheme/handleMonolith.test.ts` (modified, +30/-0)
+**File**: `apps/mobile/.maestro/README.md` (modified, +2/-0)
 ```diff
-@@ -35,6 +35,8 @@ case "$FAKE_MONOLITH" in
-   fail) exit 1 ;;
-   quit) exit 0 ;;
-   partial) printf '<html>partial</html>'; exit 0 ;;
-+  stall) printf '<html>cut o'; echo wrote >> "$FAKE_MONOLITH_LOG"; exec sleep 30 ;;
-+  killed) printf '<html>cut o'; kill -KILL $$ ;;
-   env) cat > /dev/null; printf '%s|%s|%s' "$HTTPS_PROXY" "$TMPDIR" "$*" ;;
-   *) exec cat ;;
- esac
-@@ -208,6 +210,34 @@ describe("handleMonolith", () => {
-     expect(uncaught).not.toHaveBeenCalled();
-   });
+@@ -68,6 +68,8 @@ Pass them with `-e`, for example `yarn workspace @linkwarden/mobile e2e -e TEST_
  
-+  it("doesn't save the part of the page monolith had written when the timeout killed it", async () => {
-+    vi.stubEnv("FAKE_MONOLITH", "stall");
-+    const controller = new AbortController();
-+
-+    const result = handleMonolith(link, "<html>hi</html>", controller.signal);
-+    await vi.waitFor(async () => expect(await runs()).toContain("wrote"), {
-+      timeout: 5000,
-+    });
-+    controller.abort();
-+
-+    await expect(result).rejects.toThrow(/abort/i);
-+    await settle();
-+
-+    expect(createFile).not.toHaveBeenCalled();
-+    expect(prisma.link.update).not.toHaveBeenCalled();
-+  });
-+
-+  it("doesn't save the part of the page monolith had written when something else killed it, like running out of memory", async () => {
-+    vi.stubEnv("FAKE_MONOLITH", "killed");
-+
-+    await expect(
-+      handleMonolith(link, "<html>hi</html>", new AbortController().signal)
-+    ).rejects.toThrow("Monolith exited with SIGKILL");
-+
-+    expect(createFile).not.toHaveBeenCalled();
-+    expect(prisma.link.update).not.toHaveBeenCalled();
-+  });
-+
-   it("refuses output over MONOLITH_MAX_BUFFER", async () => {
-     vi.stubEnv("MONOLITH_MAX_BUFFER", "1");
+ `close-sheet` opens the Edit Link sheet, which reaches the top of the screen, closes it with its close button, and checks that the link list takes a long press again. On the iPhone Duo's cover display, a close button left under the status area along the right edge opens Control Center instead. The flow adds a link named `Maestro sheet <timestamp>` and deletes it at the end.
  
++`hide-keyboard` types a description in the Edit Link sheet, hides the keyboard, and checks that Save works. On iPhone it uses the app's "Hide keyboard" button. On Android it checks that the app doesn't add one, since the system has its own, and goes back instead. The flow adds a link named `Maestro keyboard <timestamp>` and deletes it at the end. The emulator only shows its keyboard after `adb shell settings put secure show_ime_with_hard_keyboard 1`.
++
+ ## Email verification flows
+ 
+ The flows in `email/` need a server with email enabled, so they aren't part of the default run. From the repo root, start the web e2e mail sink with an HTTP port, which the flows read the emailed codes from:
 ```
 
-**File**: `apps/worker/lib/preservationScheme/handleMonolith.ts` (modified, +6/-3)
+**File**: `apps/mobile/.maestro/hide-keyboard.yaml` (added, +70/-0)
 ```diff
-@@ -103,9 +103,12 @@ export default async function handleMonolith(
-       reject(err);
-     });
- 
--    child.on("close", async (code) => {
--      if (code !== 0 && code !== null) {
--        return reject(new Error(`Monolith exited with code ${code}`));
-+    child.on("close", async (code, killSignal) => {
-+      // The code is null when monolith was killed, which can cut the page short
-+      if (code !== 0) {
-+        return reject(
-+          new Error(`Monolith exited with ${killSignal ?? `code ${code}`}`)
-+        );
-       }
- 
-       const html = Buffer.concat(chunks);
+@@ -0,0 +1,70 @@
++appId: app.linkwarden
++name: Hide the keyboard to reach Save when editing a link
++onFlowComplete:
++  - runScript:
++      when:
++        true: ${!!output.linkId}
++      file: scripts/test-link.js
++      env:
++        BASE_URL: ${E2E_BASE_URL || "http://localhost:3000"}
++        USERNAME: ${TEST_USERNAME || "user1"}
++        PASSWORD: ${TEST_PASSWORD || "11111111"}
++        ACTION: delete
++        LINK_ID: ${output.linkId}
++---
++- evalScript: ${output.linkName = "Maestro keyboard " + Date.now()}
++- runScript:
++    file: scripts/test-link.js
++    env:
++      BASE_URL: ${E2E_BASE_URL || "http://localhost:3000"}
++      USERNAME: ${TEST_USERNAME || "user1"}
++      PASSWORD: ${TEST_PASSWORD || "11111111"}
++      ACTION: create
++      URL: https://example.com
++      NAME: ${output.linkName}
++- assertTrue: ${!!output.linkId}
++- runFlow: subflows/launch.yaml
++- runFlow: subflows/login.yaml
++# The dashboard's stats also have a "Links" label, so look inside the tab bar
++- runFlow:
++    when:
++      platform: iOS
++    commands:
++      - tapOn:
++          text: "Links"
++          childOf:
++            text: "Tab Bar|Toolbar"
++            containsDescendants:
++              - text: "Dashboard"
++- runFlow:
++    when:
++      platform: Android
++    commands:
++      - tapOn:
++          text: "Links"
++          id: ".*navigation_bar_item_.*_label_view"
++- longPressOn: "${output.linkName},.*"
++- tapOn: "Edit Link"
++- tapOn: "Description"
++- inputText: "Typed on the keyboard"
++- waitForAnimationToEnd
++# Enter only adds a line to a description, so it can't close the keyboard
++- runFlow:
++    when:
++      platform: iOS
++    commands:
++      - tapOn: "Hide keyboard"
++- runFlow:
++    when:
++      platform: Android
++    commands:
++      - assertNotVisible: "Hide keyboard"
++      - back
++- waitForAnimationToEnd
++- tapOn: "Save"
++- extendedWaitUntil:
++    notVisible: "Close Edit Link"
++    timeout: 5000
++- longPressOn: "${output.linkName},.*"
++- tapOn: "Edit Link"
++- assertVisible: "Typed on the keyboard"
 ```
 
----
-
-### Incident Patch 2: `03ef7b7f` (2026-12-24)
-**Commit Message**: Merge pull request #1966 from linkwarden/fix/flaky-ci-tests
-
-test: fix two tests that fail at random in CI
-
-**File**: `apps/web/e2e/tests/public/usage-analytics-privacy.spec.ts` (modified, +72/-30)
+**File**: `apps/mobile/components/ui/BaseTextInput.tsx` (added, +98/-0)
 ```diff
-@@ -1,19 +1,19 @@
-+import http from "http";
-+import { AddressInfo } from "net";
- import { gunzipSync } from "zlib";
--import { BrowserContext, Page, Request, Response } from "@playwright/test";
-+import { BrowserContext, Page, Response } from "@playwright/test";
- import { expect, test } from "../../index";
- import { auth, createCollection, createUser, TestUser } from "@/e2e/data/api";
- 
--const POSTHOG_HOST = "https://posthog-privacy.e2e.test";
--
- // A constant in posthog-js that Linkwarden's own code doesn't contain, so a
- // script that has it is posthog-js itself.
- const POSTHOG_JS_MARKER = "$posthog_cookieless";
- 
- type Captured = { event: string; properties: Record<string, any> };
-+type Received = { path: string; body: Buffer };
- 
--const decode = (request: Request): Captured[] => {
--  const body = request.postDataBuffer();
--  if (!body?.length) return [];
-+const decode = ({ body }: Received): Captured[] => {
-+  if (!body.length) return [];
- 
-   let text =
-     body[0] === 0x1f && body[1] === 0x8b
-@@ -29,8 +29,8 @@ const decode = (request: Request): Captured[] => {
-   return Array.isArray(parsed) ? parsed : parsed.batch ?? [parsed];
- };
- 
--const isEventRequest = (request: Request) =>
--  /^\/(e|i\/v0\/e|batch)\/?$/.test(new URL(request.url()).pathname);
-+const isEventRequest = ({ path }: Received) =>
-+  /^\/(e|i\/v0\/e|batch)\/?$/.test(path);
- 
- const actLikeARealBrowser = (target: Page | BrowserContext) =>
-   target.addInitScript(() => {
-@@ -42,33 +42,63 @@ const actLikeARealBrowser = (target: Page | BrowserContext) =>
-     });
-   });
- 
-+const servers: http.Server[] = [];
+@@ -0,0 +1,98 @@
++import { forwardRef, useId, useImperativeHandle, useRef } from "react";
++import {
++  InputAccessoryView,
++  Keyboard,
++  Platform,
++  Pressable,
++  TextInput,
++  TextInputProps,
++  TouchableOpacity,
++} from "react-native";
++import { GlassView, isLiquidGlassAvailable } from "expo-glass-effect";
++import { SymbolView } from "expo-symbols";
++import { useColorScheme } from "nativewind";
++import { rawTheme, ThemeName } from "@/lib/colors";
 +
-+// Stands in for PostHog
-+async function startPostHog(requests: Received[]) {
-+  const server = http.createServer((req, res) => {
-+    const path = (req.url ?? "").split("?")[0];
-+    const chunks: Uint8Array[] = [];
++const BUTTON_SIZE = 48;
 +
-+    req.on("data", (chunk) => chunks.push(chunk));
-+    req.on("end", () => {
-+      requests.push({ path, body: Buffer.concat(chunks) });
++function HideKeyboardButton({
++  inputID,
++  onReady,
++}: {
++  inputID: string;
++  onReady: () => void;
++}) {
++  const { colorScheme } = useColorScheme();
++  const theme = rawTheme[colorScheme as ThemeName];
 +
-+      const isScript = path.endsWith(".js");
-+      res.writeHead(200, {
-+        "access-control-allow-origin": "*",
-+        "access-control-allow-headers": "*",
-+        "content-type": isScript ? "text/javascript" : "application/json",
-+      });
-+      res.end(isScript ? "" : "{}");
-+    });
-+  });
-+
-+  servers.push(server);
-+  await new Promise<void>((resolve) =>
-+    server.listen(0, "127.0.0.1", () => resolve())
++  return (
++    <InputAccessoryView nativeID={inputID}>
++      {/* This row takes every tap over its full width, not just the button's */}
++      <Pressable
++        accessible={false}
++        className="shrink items-end px-4 pb-2"
++        onPress={Keyboard.dismiss}
++        onLayout={(event) => {
++          if (event.nativeEvent.layout.height > 0) onReady();
++        }}
++      >
++        <TouchableOpacity
++          activeOpacity={0.5}
++          accessibilityRole="button"
++          accessibilityLabel="Hide keyboard"
++          onPress={Keyboard.dismiss}
++        >
++          <GlassView
++            colorScheme={colorScheme}
++            style={{
++              width: BUTTON_SIZE,
++              height: BUTTON_SIZE,
++              borderRadius: BUTTON_SIZE / 2,
++              alignItems: "center",
++              justifyContent: "center",
++              backgroundColor: isLiquidGlassAvailable()
++                ? undefined
++                : theme["neutral-content"],
++            }}
++          >
++            <SymbolView
++              name="keyboard.chevron.compact.down"
++              tintColor={theme["base-content"]}
++              size={24}
++            />
++          </GlassView>
++        </TouchableOpacity>
++      </Pressable>
++    </InputAccessoryView>
 +  );
-+
-+  return `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
 +}
 +
- // Turns usage analytics on for this page or context, like on Linkwarden Cloud,
--// and catches everything sent to PostHog.
-+// and catches everything sent to PostHog. Without page.route, which loses what a
-+// page sends while it's being left, even when the route is for another URL.
- async function withAnalytics(target: Page | BrowserContext) {
--  const requests: Request[] = [];
-+  const requests: Received[] = [];
-+  const host = await startPostHog(requests);
- 
-   await actLikeARealBrowser(target);
- 
--  await target.route(
--    (url) => url.pathname === "/api/v1/config",
--    async (route) => {
--      const response = await route.fetch();
--      const json = await response.json();
-+  await target.addInitScript((POSTHOG_HOST) => {
-+    const originalFetch = window.fetch;
- 
--      json.response.POSTHOG_KEY = "phc_e2e_privacy";
--      json.response.POSTHOG_HOST = POSTHOG_HOST;
-+    window.fetch = async (...args) => {
-+      const response = await originalFetch(...args);
- 
--      await route.fulfill({ response, json });
--    }
--  );
-+      if (response.url.endsWith("/api/v1/config")) {
-+        const json = await response.json();
- 
--  await target.route(`${POSTHOG_HOST}/**`, async (route) => {
--    requests.push(route.request());
-+        json.response.POSTHOG_KEY = "phc_e2e_privacy";
-+        json.response.POSTHOG_HOST = POSTHOG_HOST;
- 
--    if (route.request().url().endsWith(".js"))
--      await route.fulfill({ contentType: "text/javascript", body: "" });
--    else await route.fulfill({ json: {} });
--  });
-+        response.json = async () => json;
-+      }
++const IPhoneTextInput = forwardRef<TextInput, TextInputProps>(
++  ({ autoFocus, ...props }, ref) => {
++    const inputID = useId();
++    const inputRef = useRef<TextInput>(null);
 +
-+      return response;
++    useImperativeHandle(ref, () => inputRef.current as TextInput);
++
++    // The native autoFocus opens the keyboard before the button is laid out, so
++    // the button is missing or sheets leave no room for it
++    const shouldFocus = useRef(autoFocus);
++    const focusOnce = () => {
++      if (!shouldFocus.current) return;
++      shouldFocus.current = false;
++      inputRef.current?.focus();
 +    };
-+  }, host);
- 
-   return {
-     requests,
-@@ -123,6 +153,13 @@ async function optOut(
- }
- 
- test.describe("Usage analytics privacy", () => {
-+  test.afterEach(() => {
-+    for (const server of servers.splice(0)) {
-+      server.close();
-+      server.closeAllConnections();
-+    }
-+  });
 +
-   test("Downloads no analytics code and contacts no analytics host without usage analytics", async ({
-     page,
-     request,
-@@ -188,15 +225,20 @@ test.describe("Usage analytics privacy", () => {
-     const collection = await createCollection(request, owner);
-     const analytics = await withAnalytics(page);
- 
-+    // Events from the pages before it can still arrive while this one is open
-+    const collectionEvents = () =>
-+      analytics
-+        .events()
-+        .filter((e) => /^\/collections\/[^/]+$/.test(e.properties.$pathname))
-+        .map((e) => e.event);
++    return (
++      <>
++        <TextInput {...props} ref={inputRef} inputAccessoryViewID={inputID} />
++        <HideKeyboardButton inputID={inputID} onReady={focusOnce} />
++      </>
++    );
++  }
++);
 +
-     await login(page, owner);
-     ana
++// Android and iPad keyboards already come with a key that hides them
++export default Platform.OS === "ios" && !Platform.isPad
++  ? IPhoneTextInput
++  : TextInput;
 ```
 
-**File**: `apps/worker/lib/protectPageRequests.integration.test.ts` (modified, +39/-16)
+**File**: `apps/mobile/components/ui/Input.tsx` (modified, +2/-1)
 ```diff
-@@ -34,6 +34,40 @@ const freePort = async () => {
-   return port;
- };
+@@ -1,11 +1,12 @@
+ import React, { forwardRef } from "react";
+ import { TextInput, TextInputProps } from "react-native";
+ import { cn } from "@linkwarden/lib/utils";
++import BaseTextInput from "./BaseTextInput";
  
-+// A port that's free for UDP can be taken for TCP, so this tries until both work
-+const listenOnUdpAndTcp = async (onTraffic: () => void) => {
-+  for (let attempt = 1; ; attempt++) {
-+    const udp = dgram.createSocket("udp4");
-+    udp.on("message", onTraffic);
-+    await new Promise<void>((resolve) => udp.bind(0, "127.0.0.1", resolve));
-+    const { port } = udp.address();
-+
-+    const tcp = net.createServer((socket) => {
-+      onTraffic();
-+      socket.destroy();
-+    });
-+
-+    try {
-+      await new Promise<void>((resolve, reject) => {
-+        tcp.once("error", reject);
-+        tcp.listen(port, "127.0.0.1", resolve);
-+      });
-+    } catch (error) {
-+      udp.close();
-+      if (attempt === 10) throw error;
-+      continue;
-+    }
-+
-+    return {
-+      port,
-+      close: async () => {
-+        udp.close();
-+        await new Promise<void>((resolve) => tcp.close(() => resolve()));
-+      },
-+    };
-+  }
-+};
-+
- const ARCHIVED_URL = "https://archived.example/";
+ const Input = forwardRef<TextInput, TextInputProps>(
+   ({ className, ...props }, ref) => {
+     return (
+-      <TextInput
++      <BaseTextInput
+         ref={ref}
+         className={cn(
+           "bg-base-200 text-base-content rounded-lg px-4 py-2",
+```
+
+**File**: `apps/mobile/components/ui/VerificationCodeInput.tsx` (modified, +3/-9)
+```diff
+@@ -1,19 +1,13 @@
+ import { useEffect, useRef, useState } from "react";
+-import {
+-  Animated,
+-  Platform,
+-  Text,
+-  TextInput,
+-  TextInputProps,
+-  View,
+-} from "react-native";
++import { Animated, Platform, Text, TextInputProps, View } from "react-native";
+ import { useColorScheme } from "nativewind";
+ import { cn } from "@linkwarden/lib/utils";
+ import { rawTheme, ThemeName } from "@/lib/colors";
+ import {
+   VERIFICATION_CODE_LENGTH,
+   verificationCodeFromInput,
+ } from "@linkwarden/lib/verificationCode";
++import BaseTextInput from "./BaseTextInput";
  
- // A dedicated, a module and a shared worker, each opening a WebSocket to `url`
-@@ -305,31 +339,20 @@ describe.each(setups)("protectPageRequests, $name", (setup) => {
-     async (ctx) => {
-       if (!browser) return ctx.skip();
-       let packets = 0;
--      const udp = dgram.createSocket("udp4");
--      udp.on("message", () => packets++);
--      await new Promise<void>((resolve) => udp.bind(0, "127.0.0.1", resolve));
--      const udpPort = udp.address().port;
--      // TURN over TCP on the same port
--      const tcp = net.createServer((socket) => {
--        packets++;
--        socket.destroy();
--      });
--      await new Promise<void>((resolve) =>
--        tcp.listen(udpPort, "127.0.0.1", resolve)
--      );
-+      // TURN also runs over TCP
-+      const target = await listenOnUdpAndTcp(() => packets++);
+ type Props = Omit<
+   TextInputProps,
+@@ -109,7 +103,7 @@ export default function VerificationCodeInput({
+         })}
+       </View>
  
-       try {
-         await openArchived(`<script>
--          for (const urls of ["stun:127.0.0.1:${udpPort}", "turn:127.0.0.1:${udpPort}?transport=udp", "turn:127.0.0.1:${udpPort}?transport=tcp"]) {
-+          for (const urls of ["stun:127.0.0.1:${target.port}", "turn:127.0.0.1:${target.port}?transport=udp", "turn:127.0.0.1:${target.port}?transport=tcp"]) {
-             const peer = new RTCPeerConnection({ iceServers: [{ urls, username: "u", credential: "p" }] });
-             peer.createDataChannel("x");
-             peer.createOffer().then((offer) => peer.setLocalDescription(offer));
-           }
--          try { new WebTransport("https://127.0.0.1:${udpPort}/").ready.catch(() => {}) } catch {}
-+          try { new WebTransport("https://127.0.0.1:${target.port}/").ready.catch(() => {}) } catch {}
-         </script>`);
-       } finally {
--        udp.close();
--        await new Promise<void>((resolve) => tcp.close(() => resolve()));
-+        await target.close();
-       }
+-      <TextInput
++      <BaseTextInput
+         {...props}
+         value={value}
+         onChangeText={(text) =>
+```
+
+**File**: `apps/mobile/package.json` (modified, +1/-0)
+```diff
+@@ -49,6 +49,7 @@
+     "expo-device": "~57.0.2",
+     "expo-file-system": "~57.0.7",
+     "expo-font": "~57.0.4",
++    "expo-glass-effect": "~57.0.4",
+     "expo-haptics": "~57.0.3",
+     "expo-iap": "~4.3.6",
+     "expo-image-picker": "~57.0.20",
+```
+
+**File**: `yarn.lock` (modified, +2/-1)
+```diff
+@@ -5048,6 +5048,7 @@ __metadata:
+     expo-device: "npm:~57.0.2"
+     expo-file-system: "npm:~57.0.7"
+     expo-font: "npm:~57.0.4"
++    expo-glass-effect: "npm:~57.0.4"
+     expo-haptics: "npm:~57.0.3"
+     expo-iap: "npm:~4.3.6"
+     expo-image-picker: "npm:~57.0.20"
+@@ -13041,7 +13042,7 @@ __metadata:
+   languageName: node
+   linkType: hard
  
-       expect(packets).toBe(0);
+-"expo-glass-effect@npm:^57.0.4":
++"expo-glass-effect@npm:^57.0.4, expo-glass-effect@npm:~57.0.4":
+   version: 57.0.4
+   resolution: "expo-glass-effect@npm:57.0.4"
+   peerDependencies:
 ```
 
 ---
 
-### Incident Patch 3: `0a8b8d18` (2026-12-23)
-**Commit Message**: Merge pull request #1958 from linkwarden/fix/main-ci-failures
+### Incident Patch 2: `66b94fc4` (2026-12-25)
+**Commit Message**: Merge pull request #1967 from linkwarden/fix/issue-1910-edit-link-keyboard
 
-fix: stop saving cut-off archives, and get CI passing on main
+fix(mobile): add a button that hides the iPhone keyboard, and restyle the sheets
 
-**File**: `apps/web/e2e/tests/public/search-query.spec.ts` (modified, +9/-3)
+**File**: `apps/mobile/.maestro/README.md` (modified, +4/-0)
 ```diff
-@@ -70,14 +70,18 @@ test.describe("Search query", () => {
-     await login(page, owner);
+@@ -68,6 +68,10 @@ Pass them with `-e`, for example `yarn workspace @linkwarden/mobile e2e -e TEST_
  
-     await page.goto("/search?q=" + encodeURIComponent("100%"));
--    await expect(page.getByText('Results for "100%"')).toBeVisible();
-+    await expect(
-+      page.getByText("Results for: 100%", { exact: true })
-+    ).toBeVisible();
-     await expect(
-       page.getByText("Discount 100% off", { exact: true }).first()
-     ).toBeVisible();
+ `close-sheet` opens the Edit Link sheet, which reaches the top of the screen, closes it with its close button, and checks that the link list takes a long press again. On the iPhone Duo's cover display, a close button left under the status area along the right edge opens Control Center instead. The flow adds a link named `Maestro sheet <timestamp>` and deletes it at the end.
  
-     // "%41" must not be read as "A".
-     await page.goto("/search?q=" + encodeURIComponent("%41"));
--    await expect(page.getByText('Results for "%41"')).toBeVisible();
-+    await expect(
-+      page.getByText("Results for: %41", { exact: true })
-+    ).toBeVisible();
-     await expect(
-       page.getByText("Code %41 sample", { exact: true }).first()
-     ).toBeVisible();
-@@ -102,7 +106,9 @@ test.describe("Search query", () => {
-     await page.getByPlaceholder("Search for Links").press("Enter");
++`hide-keyboard` first checks that the Self-hosted Server sheet has no "Hide keyboard" button. Then it types a description in the Edit Link sheet, hides the keyboard, and checks that Save works. On iPhone it uses the app's "Hide keyboard" button. On Android it checks that the app doesn't add one, since the system has its own, and goes back instead. The flow adds a link named `Maestro keyboard <timestamp>` and deletes it at the end. The emulator only shows its keyboard after `adb shell settings put secure show_ime_with_hard_keyboard 1`.
++
++`full-height-sheet` opens the Delete Account sheet and taps near the top of the screen, which would close a sheet that is only as tall as its content. It never submits the form.
++
+ ## Email verification flows
  
-     await expect(page).toHaveURL("/search?q=" + encodeURIComponent(query));
--    await expect(page.getByText(`Results for "${query}"`)).toBeVisible();
-+    await expect(
-+      page.getByText(`Results for: ${query}`, { exact: true })
-+    ).toBeVisible();
-     await expect(page.getByText(query, { exact: true }).first()).toBeVisible();
-     await expect(
-       page.getByText("c rust 1 at 100", { exact: true })
+ The flows in `email/` need a server with email enabled, so they aren't part of the default run. From the repo root, start the web e2e mail sink with an HTTP port, which the flows read the emailed codes from:
 ```
 
-**File**: `apps/worker/lib/preservationScheme/handleMonolith.test.ts` (modified, +30/-0)
+**File**: `apps/mobile/.maestro/full-height-sheet.yaml` (added, +58/-0)
 ```diff
-@@ -35,6 +35,8 @@ case "$FAKE_MONOLITH" in
-   fail) exit 1 ;;
-   quit) exit 0 ;;
-   partial) printf '<html>partial</html>'; exit 0 ;;
-+  stall) printf '<html>cut o'; echo wrote >> "$FAKE_MONOLITH_LOG"; exec sleep 30 ;;
-+  killed) printf '<html>cut o'; kill -KILL $$ ;;
-   env) cat > /dev/null; printf '%s|%s|%s' "$HTTPS_PROXY" "$TMPDIR" "$*" ;;
-   *) exec cat ;;
- esac
-@@ -208,6 +210,34 @@ describe("handleMonolith", () => {
-     expect(uncaught).not.toHaveBeenCalled();
-   });
- 
-+  it("doesn't save the part of the page monolith had written when the timeout killed it", async () => {
-+    vi.stubEnv("FAKE_MONOLITH", "stall");
-+    const controller = new AbortController();
-+
-+    const result = handleMonolith(link, "<html>hi</html>", controller.signal);
-+    await vi.waitFor(async () => expect(await runs()).toContain("wrote"), {
-+      timeout: 5000,
-+    });
-+    controller.abort();
-+
-+    await expect(result).rejects.toThrow(/abort/i);
-+    await settle();
-+
-+    expect(createFile).not.toHaveBeenCalled();
-+    expect(prisma.link.update).not.toHaveBeenCalled();
-+  });
-+
-+  it("doesn't save the part of the page monolith had written when something else killed it, like running out of memory", async () => {
-+    vi.stubEnv("FAKE_MONOLITH", "killed");
-+
-+    await expect(
-+      handleMonolith(link, "<html>hi</html>", new AbortController().signal)
-+    ).rejects.toThrow("Monolith exited with SIGKILL");
-+
-+    expect(createFile).not.toHaveBeenCalled();
-+    expect(prisma.link.update).not.toHaveBeenCalled();
-+  });
-+
-   it("refuses output over MONOLITH_MAX_BUFFER", async () => {
-     vi.stubEnv("MONOLITH_MAX_BUFFER", "1");
- 
+@@ -0,0 +1,58 @@
++appId: app.linkwarden
++name: Open a short form as a full height sheet
++---
++- runFlow: subflows/launch.yaml
++- runFlow: subflows/login.yaml
++- runFlow:
++    when:
++      platform: iOS
++    commands:
++      - tapOn:
++          text: "Settings"
++          childOf:
++            text: "Tab Bar|Toolbar"
++            containsDescendants:
++              - text: "Dashboard"
++- runFlow:
++    when:
++      platform: Android
++    commands:
++      - tapOn:
++          text: "Settings"
++          id: ".*navigation_bar_item_.*_label_view"
++- scrollUntilVisible:
++    element: "Delete Account"
++    timeout: 20000
++- tapOn: "Delete Account"
++- extendedWaitUntil:
++    visible: "Close Delete account"
++    timeout: 5000
++- waitForAnimationToEnd
++# If the sheet was only as tall as its content, this would land on the backdrop
++# and close it
++- tapOn:
++    point: "50%,14%"
++- waitForAnimationToEnd
++- assertVisible: "Close Delete account"
++# The sheet stays at the top while the keyboard is open
++- tapOn: "More information.*"
++- waitForAnimationToEnd
++- assertVisible: "Close Delete account"
++- runFlow:
++    when:
++      platform: iOS
++    commands:
++      - tapOn: "Hide keyboard"
++      - extendedWaitUntil:
++          notVisible: "Hide keyboard"
++          timeout: 5000
++- runFlow:
++    when:
++      platform: Android
++    commands:
++      - back
++- waitForAnimationToEnd
++- tapOn: "Close Delete account"
++- extendedWaitUntil:
++    notVisible: "Close Delete account"
++    timeout: 5000
 ```
 
-**File**: `apps/worker/lib/preservationScheme/handleMonolith.ts` (modified, +6/-3)
+**File**: `apps/mobile/.maestro/hide-keyboard.yaml` (added, +94/-0)
 ```diff
-@@ -103,9 +103,12 @@ export default async function handleMonolith(
-       reject(err);
-     });
- 
--    child.on("close", async (code) => {
--      if (code !== 0 && code !== null) {
--        return reject(new Error(`Monolith exited with code ${code}`));
-+    child.on("close", async (code, killSignal) => {
-+      // The code is null when monolith was killed, which can cut the page short
-+      if (code !== 0) {
-+        return reject(
-+          new Error(`Monolith exited with ${killSignal ?? `code ${code}`}`)
-+        );
-       }
- 
-       const html = Buffer.concat(chunks);
+@@ -0,0 +1,94 @@
++appId: app.linkwarden
++name: Hide the keyboard to reach Save when editing a link
++onFlowComplete:
++  - runScript:
++      when:
++        true: ${!!output.linkId}
++      file: scripts/test-link.js
++      env:
++        BASE_URL: ${E2E_BASE_URL || "http://localhost:3000"}
++        USERNAME: ${TEST_USERNAME || "user1"}
++        PASSWORD: ${TEST_PASSWORD || "11111111"}
++        ACTION: delete
++        LINK_ID: ${output.linkId}
++---
++- evalScript: ${output.linkName = "Maestro keyboard " + Date.now()}
++- runScript:
++    file: scripts/test-link.js
++    env:
++      BASE_URL: ${E2E_BASE_URL || "http://localhost:3000"}
++      USERNAME: ${TEST_USERNAME || "user1"}
++      PASSWORD: ${TEST_PASSWORD || "11111111"}
++      ACTION: create
++      URL: https://example.com
++      NAME: ${output.linkName}
++- assertTrue: ${!!output.linkId}
++- runFlow: subflows/launch.yaml
++# Nothing is covered in this sheet and Enter closes the keyboard, so it has no
++# button for that
++- tapOn:
++    id: "server-picker"
++- tapOn: "Self-hosted"
++- tapOn:
++    id: "self-hosted-server-url"
++- waitForAnimationToEnd
++- assertNotVisible: "Hide keyboard"
++- pressKey: Enter
++- waitForAnimationToEnd
++- tapOn: "Close Self-hosted Server"
++- extendedWaitUntil:
++    notVisible: "Close Self-hosted Server"
++    timeout: 5000
++- runFlow: subflows/login.yaml
++# The dashboard's stats also have a "Links" label, so look inside the tab bar
++- runFlow:
++    when:
++      platform: iOS
++    commands:
++      - tapOn:
++          text: "Links"
++          childOf:
++            text: "Tab Bar|Toolbar"
++            containsDescendants:
++              - text: "Dashboard"
++- runFlow:
++    when:
++      platform: Android
++    commands:
++      - tapOn:
++          text: "Links"
++          id: ".*navigation_bar_item_.*_label_view"
++- longPressOn: "${output.linkName},.*"
++- tapOn: "Edit Link"
++- tapOn: "Description"
++- inputText: "Typed on the keyboard"
++- waitForAnimationToEnd
++# Enter only adds a line to a description, so it can't close the keyboard
++- runFlow:
++    when:
++      platform: iOS
++    commands:
++      # iOS takes Maestro's typing for a hardware keyboard, so the keyboard
++      # closes and opens again, and the button can move away from a tap
++      - retry:
++          maxRetries: 2
++          commands:
++            - waitForAnimationToEnd
++            - tapOn: "Hide keyboard"
++            - extendedWaitUntil:
++                notVisible: "Hide keyboard"
++                timeout: 3000
++- runFlow:
++    when:
++      platform: Android
++    commands:
++      - assertNotVisible: "Hide keyboard"
++      - back
++- waitForAnimationToEnd
++- tapOn: "Save"
++- extendedWaitUntil:
++    notVisible: "Close Edit Link"
++    timeout: 5000
++- longPressOn: "${output.linkName},.*"
++- tapOn: "Edit Link"
++- assertVisible: "Typed on the keyboard"
 ```
 
-**File**: `dockerfile.test.ts` (modified, +9/-15)
+**File**: `apps/mobile/components/ActionSheets/AddLinkSheet.tsx` (modified, +18/-5)
 ```diff
-@@ -1,7 +1,6 @@
- import { spawn } from "child_process";
- import { promises as fs } from "fs";
- import http from "http";
--import net from "net";
- import os from "os";
- import path from "path";
- import { afterAll, beforeAll, describe, expect, it } from "vitest";
-@@ -12,9 +11,9 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
+@@ -16,6 +16,7 @@ import {
+   Folder,
+   ImageUp,
+   Plus,
++  Tag,
+ } from "lucide-react-native";
+ import Input from "@/components/ui/Input";
+ import { Button } from "@/components/ui/Button";
+@@ -32,7 +33,7 @@ import { rawTheme, ThemeName } from "@/lib/colors";
+ import { seedFormatCache } from "@/lib/cache";
+ import { useColorScheme } from "nativewind";
+ import { useSafeAreaInsets } from "react-native-safe-area-context";
+-import { useSideInsets } from "@/lib/sideInsets";
++import { useSheetStyle } from "@/lib/sheetStyle";
+ import SheetHeader from "./SheetHeader";
  
- // It logs what happens to it, exits with code 1 when "<name>-crash" appears in
- // its folder, and ignores SIGTERM if FAKE_STUBBORN is its name (as the worker
--// does once Playwright has a browser open). As "web" it serves HTTP and
--// handles SIGTERM like next start: it stops taking new connections and exits
--// once open requests are done.
-+// does once Playwright has a browser open). As "web" it serves HTTP on a free
-+// port, which it writes to its folder, and handles SIGTERM like next start: it
-+// stops taking new connections and exits once open requests are done.
- const FAKE = `
- const fs = require("fs");
- const http = require("http");
-@@ -40,7 +39,10 @@ if (name === "web") {
-       if (req.url === "/slow") return setTimeout(() => res.end("slow"), 1000);
-       res.end(String(process.pid));
-     })
--    .listen(Number(process.env.PORT), "127.0.0.1", () => log("listening"));
-+    .listen(0, "127.0.0.1", () => {
-+      fs.writeFileSync(dir + "/port", String(server.address().port));
-+      log("listening");
-+    });
-   let stopping = false;
-   process.on("SIGTERM", () => {
-     log("sigterm");
-@@ -77,14 +79,6 @@ afterAll(async () => {
+ const MIN_TAG_SEARCH_VERSION = "2.14.1";
+@@ -178,6 +179,7 @@ const Main = (props: SheetProps<"add-link-sheet">) => {
  
- const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+       <View className="px-8 pb-5">
+         <Input
++          hideKeyboardButton
+           testID="new-link-url"
+           placeholder="e.g. https://example.com"
+           className="mb-4 bg-base-100"
+@@ -188,6 +190,7 @@ const Main = (props: SheetProps<"add-link-sheet">) => {
  
--const freePort = () =>
--  new Promise<number>((resolve) => {
--    const server = net.createServer().listen(0, "127.0.0.1", () => {
--      const { port } = server.address() as net.AddressInfo;
--      server.close(() => resolve(port));
--    });
--  });
--
- const get = (port: number, urlPath = "/") =>
-   new Promise<string>((resolve, reject) => {
-     const req = http.get(
-@@ -135,11 +129,10 @@ const dockerCmd = async (dir: string) => {
+         {showName ? (
+           <Input
++            hideKeyboardButton
+             testID="new-link-name"
+             autoFocus
+             placeholder="Name"
+@@ -230,9 +233,16 @@ const Main = (props: SheetProps<"add-link-sheet">) => {
+               {link.tags.map((tag) => (
+                 <View
+                   key={tag.name}
+-                  className="bg-neutral rounded-md h-7 px-2 py-1"
++                  className="max-w-full flex-row items-center gap-1 rounded-lg bg-base-200 px-3 py-2"
+                 >
+-                  <Text numberOfLines={1} className="text-base-100">
++                  <Tag
++                    size={14}
++                    color={rawTheme[colorScheme as ThemeName]["neutral"]}
++                  />
++                  <Text
++                    numberOfLines={1}
++                    className="shrink text-sm text-base-content"
++                  >
+                     {tag.name}
+                   </Text>
+                 </View>
+@@ -247,6 +257,7 @@ const Main = (props: SheetProps<"add-link-sheet">) => {
  
- const startContainer = async (env: object = {}) => {
-   const dir = await fs.mkdtemp(path.join(tmp, "run-"));
--  const port = await freePort();
-   const child = spawn("sh", ["-c", await dockerCmd(dir)], {
-     detached: true,
-     stdio: "ignore",
--    env: { ...process.env, FAKE_DIR: dir, PORT: String(port), ...env },
-+    env: { ...process.env, FAKE_DIR: dir, ...env },
-   });
-   groups.push(child.pid!);
-   const exited = new Promise<number | string>((resolve) =>
-@@ -172,6 +165,7 @@ const startContainer = async (env: object = {}) => {
+         {showDescription ? (
+           <Input
++            hideKeyboardButton
+             autoFocus
+             multiline
+             textAlignVertical="top"
+@@ -402,6 +413,7 @@ const Collections = () => {
+         }
+       />
+       <Input
++        hideKeyboardButton
+         placeholder="Search collections"
+         className="mb-4 bg-base-100 mx-8"
+         value={searchQuery}
+@@ -542,6 +554,7 @@ const Tags = () => {
+         }
+       />
+       <Input
++        hideKeyboardButton
+         placeholder="Search tags"
+         className="mb-4 bg-base-100 mx-8"
+         value={searchQuery}
+@@ -619,7 +632,7 @@ export default function AddLinkSheet() {
+   const { colorScheme } = useColorScheme();
  
-   await waitFor("web", "listening");
-   await waitFor("worker", "start");
-+  const port = Number(await fs.readFile(path.join(dir, "port"), "utf8"));
-   return { child, port, exitWithin, readEvents, has, waitFor, crash };
+   const insets = useSafeAreaInsets();
+-  const sideInsets = useSideInsets();
++  const sheetStyle = useSheetStyle();
+ 
+   return (
+     <ActionSheet
+@@ -631,7 +644,7 @@ export default function AddLinkSheet() {
+       initialRoute="main"
+       containerStyle={{
+         backgroundColor: rawTheme[colorScheme as ThemeName]["base-200"],
+-        ...sideInsets,
++        ...sheetStyle,
+       }}
+       safeAreaInsets={insets}
+     />
+```
+
+**File**: `apps/mobile/components/ActionSheets/AddTagSheet.tsx` (modified, +3/-3)
+```diff
+@@ -8,7 +8,7 @@ import { rawTheme, ThemeName } from "@/lib/colors";
+ import { useColorScheme } from "nativewind";
+ import { useUpsertTags } from "@linkwarden/router/tags";
+ import { useSafeAreaInsets } from "react-native-safe-area-context";
+-import { useSideInsets } from "@/lib/sideInsets";
++import { useSheetStyle } from "@/lib/sheetStyle";
+ import SheetHeader from "./SheetHeader";
+ 
+ export default function AddTagSheet() {
+@@ -19,7 +19,7 @@ export default function AddTagSheet() {
+   const { colorScheme } = useColorScheme();
+ 
+   const insets = useSafeAreaInsets();
+-  const sideInsets = useSideInsets();
++  const sheetStyle = useSheetStyle();
+ 
+   const closeSheet = () => {
+     actionSheetRef.current?.hide();
+@@ -35,7 +35,7 @@ export default function AddTagSheet() {
+       }}
+       containerStyle={{
+         backgroundColor: rawTheme[colorScheme as ThemeName]["base-200"],
+-        ...sideInsets,
++        ...sheetStyle,
+       }}
+       safeAreaInsets={insets}
+       onClose={() => {
+```
+
+**File**: `apps/mobile/components/ActionSheets/DeleteAccountSheet.tsx` (modified, +6/-3)
+```diff
+@@ -6,7 +6,7 @@ import ActionSheet, {
+ } from "react-native-actions-sheet";
+ import { useColorScheme } from "nativewind";
+ import { useSafeAreaInsets } from "react-native-safe-area-context";
+-import { useSideInsets } from "@/lib/sideInsets";
++import { useSheetStyle } from "@/lib/sheetStyle";
+ import { useUser } from "@linkwarden/router/user";
+ import useAuthStore from "@/store/auth";
+ import { rawTheme, ThemeName } from "@/lib/colors";
+@@ -30,7 +30,7 @@ export default function DeleteAccountSheet() {
+   const { colorScheme } = useColorScheme();
+   const theme = rawTheme[colorScheme as ThemeName];
+   const insets = useSafeAreaInsets();
+-  const sideInsets = useSideInsets();
++  const sheetStyle = useSheetStyle({ fullHeight: true });
+ 
+   const { auth, signOut } = useAuthStore();
+   const { data: user } = useUser(auth);
+@@ -98,7 +98,7 @@ export default function DeleteAccountSheet() {
+       ref={actionSheetRef}
+       gestureEnabled
+       indicatorStyle={{ display: "none" }}
+-      containerStyle={{ backgroundColor: theme["base-100"], ...sideInsets }}
++      containerStyle={{ backgroundColor: theme["base-100"], ...sheetStyle }}
+       safeAreaInsets={insets}
+       onClose={reset}
+     >
+@@ -153,6 +153,7 @@ export default function DeleteAccountSheet() {
+               Confirm password
+             </Text>
+             <Input
++              hideKeyboardButton
+               placeholder="Password"
+               placeholderTextColor={theme.neutral}
+               className="bg-base-200"
+@@ -169,6 +170,7 @@ export default function DeleteAccountSheet() {
+               Type "confirm" below to delete your account
+             </Text>
+             <Input
++              hideKeyboardButton
+               placeholder="confirm"
+               placeholderTextColor={theme.neutral}
+               className="bg-base-200"
+@@ -219,6 +221,7 @@ export default function DeleteAccountSheet() {
+           </View>
+ 
+           <Input
++            hideKeyboardButton
+             placeholder="More information (optional)"
+             placeholderTextColor={theme.neutral}
+             className="mt-4 bg-base-200 min-h-20"
+```
+
+**File**: `apps/mobile/components/ActionSheets/EditLinkSheet.tsx` (modified, +22/-7)
+```diff
+@@ -31,6 +31,7 @@ import {
+   Check,
+   Plus,
+   ImageUp,
++  Tag,
+ } from "lucide-react-native";
+ import { formatAvailable } from "@linkwarden/lib/formatStats";
+ import {
+@@ -41,7 +42,7 @@ import {
+ import { customHeadersFor } from "@/lib/customHeaders";
+ import useTmpStore from "@/store/tmp";
+ import { useSafeAreaInsets } from "react-native-safe-area-context";
+-import { useSideInsets } from "@/lib/sideInsets";
++import { useFullSheetHeight, useSheetStyle } from "@/lib/sheetStyle";
+ import { useTags } from "@linkwarden/router/tags";
+ import { isAtLeastInstanceVersion, useConfig } from "@linkwarden/router/config";
+ import SheetHeader from "./SheetHeader";
+@@ -125,6 +126,7 @@ const Main = (props: SheetProps<"edit-link-sheet">) => {
+ 
+       <View className="px-8 pb-5">
+         <Input
++          hideKeyboardButton
+           placeholder="Name"
+           className="mb-4 bg-base-100"
+           value={link?.name || ""}
+@@ -133,6 +135,7 @@ const Main = (props: SheetProps<"edit-link-sheet">) => {
+ 
+         {props.payload?.link?.url && (
+           <Input
++            hideKeyboardButton
+             placeholder="URL"
+             autoCapitalize="none"
+             className="mb-4 bg-base-100"
+@@ -172,9 +175,16 @@ const Main = (props: SheetProps<"edit-link-sheet">) => {
+               {link.tags.map((tag) => (
+                 <View
+                   key={tag.id}
+-                  className="bg-neutral rounded-md h-7 px-2 py-1"
++                  className="max-w-full flex-row items-center gap-1 rounded-lg bg-base-200 px-3 py-2"
+                 >
+-                  <Text numberOfLines={1} className="text-base-100">
++                  <Tag
++                    size={14}
++                    color={rawTheme[colorScheme as ThemeName]["neutral"]}
++                  />
++                  <Text
++                    numberOfLines={1}
++                    className="shrink text-sm text-base-content"
++                  >
+                     {tag.name}
+                   </Text>
+                 </View>
+@@ -187,6 +197,7 @@ const Main = (props: SheetProps<"edit-link-sheet">) => {
+         </Button>
+ 
+         <Input
++          hideKeyboardButton
+           multiline
+           textAlignVertical="top"
+           placeholder="Description"
+@@ -265,6 +276,7 @@ const Main = (props: SheetProps<"edit-link-sheet">) => {
  };
  
+ const Collections = () => {
++  const maxHeight = useFullSheetHeight();
+   const { auth } = useAuthStore();
+   const [searchQuery, setSearchQuery] = useState("");
+   const router = useSheetRouter("edit-link-sheet");
+@@ -329,7 +341,7 @@ const Collections = () => {
+   );
+ 
+   return (
+-    <View className="max-h-[80vh]">
++    <View style={{ maxHeight }}>
+       <SheetHeader
+         title="Collection"
+         onClose={() => {
+@@ -352,6 +364,7 @@ const Collections = () => {
+         }
+       />
+       <Input
++        hideKeyboardButton
+         placeholder="Search collections"
+         className="mb-4 bg-base-100 mx-8"
+         value={searchQuery}
+@@ -377,6 +390,7 @@ const Collections = () => {
+ };
+ 
+ const Tags = () => {
++  const maxHeight = useFullSheetHeight();
+   const { auth } = useAuthStore();
+   const [searchQuery, setSearchQuery] = useState("");
+   const router = useSheetRouter("edit-link-sheet");
+@@ -482,7 +496,7 @@ const Tags = () => {
+   );
+ 
+   return (
+-    <View className="max-h-[80vh]">
++    <View style={{ maxHeight }}>
+       <SheetHeader
+         title="Tags"
+         onClose={() => {
+@@ -505,6 +519,7 @@ const Tags = () => {
+         }
+       />
+       <Input
++        hideKeyboardButton
+         placeholder="Search tags"
+         className="mb-4 bg-base-100 mx-8"
+         value={searchQuery}
+@@ -582,7 +597,7 @@ export default function EditLinkSheet() {
+   const { colorScheme } = useColorScheme();
+ 
+   const insets = useSafeAreaInsets();
+-  const sideInsets = useSideInsets();
++  const sheetStyle = useSheetStyle({ fullHeight: true });
+ 
+   return (
+     <ActionSheet
+@@ -594,7 +609,7 @@ export default function EditLinkSheet() {
+       initialRoute="main"
+       containerStyle={{
+         backgroundColor: rawTheme[colorScheme as ThemeName]["base-200"],
+-        ...sideInsets,
++        ...sheetStyle,
+       }}
+       safeAreaInsets={insets}
+     />
 ```
 
-**File**: `packages/filesystem/storagePathParity.win32.test.ts` (modified, +3/-0)
+**File**: `apps/mobile/components/ActionSheets/LinkDetailsSheet.tsx` (modified, +3/-3)
 ```diff
-@@ -93,6 +93,9 @@ for (const seed of [11, 12, 13]) {
-       const seen = process.env.STORAGE_FOLDER;
-       const want = oldPath(w, cwd, seen, fp);
-       const want2 = oldPath(w, cwd, seen, fp2);
-+      // Newer Node lets ".." climb past the drive of a "\\\\?\\C:\\" path. What's
-+      // left names no folder, and joining nothing to it drops a backslash.
-+      if ([want, want2].includes("\\\\?\\")) continue;
+@@ -16,7 +16,7 @@ import { decode } from "html-entities";
+ import { useRouter } from "expo-router";
+ import { useColorScheme } from "nativewind";
+ import { useSafeAreaInsets } from "react-native-safe-area-context";
+-import { useSideInsets } from "@/lib/sideInsets";
++import { useSheetStyle } from "@/lib/sheetStyle";
+ import {
+   CalendarDays,
+   ChevronRight,
+@@ -76,7 +76,7 @@ export default function LinkDetailsSheet(
+   const { data } = useDataStore();
+   const { colorScheme } = useColorScheme();
+   const insets = useSafeAreaInsets();
+-  const sideInsets = useSideInsets();
++  const sheetStyle = useSheetStyle();
+   const { height } = useWindowDimensions();
+   const router = useRouter();
+   const theme = rawTheme[colorScheme as ThemeName];
+@@ -171,7 +171,7 @@ export default function LinkDetailsSheet(
+       }}
+       containerStyle={{
+         backgroundColor: theme["base-200"],
+-        ...sideInsets,
++        ...sheetStyle,
+       }}
+       safeAreaInsets={insets}
+     >
+```
+
+---
+
+### Incident Patch 3: `6d49ac73` (2026-12-25)
+**Commit Message**: feat(mobile): give sheets rounded corners and a Liquid Glass close button, and open the taller ones at full height
+
+**File**: `apps/mobile/.maestro/README.md` (modified, +3/-1)
+```diff
+@@ -68,7 +68,9 @@ Pass them with `-e`, for example `yarn workspace @linkwarden/mobile e2e -e TEST_
  
-       calls.length = 0;
-       await createFile({ filePath: fp, data: "x" });
+ `close-sheet` opens the Edit Link sheet, which reaches the top of the screen, closes it with its close button, and checks that the link list takes a long press again. On the iPhone Duo's cover display, a close button left under the status area along the right edge opens Control Center instead. The flow adds a link named `Maestro sheet <timestamp>` and deletes it at the end.
+ 
+-`hide-keyboard` types a description in the Edit Link sheet, hides the keyboard, and checks that Save works. On iPhone it uses the app's "Hide keyboard" button. On Android it checks that the app doesn't add one, since the system has its own, and goes back instead. The flow adds a link named `Maestro keyboard <timestamp>` and deletes it at the end. The emulator only shows its keyboard after `adb shell settings put secure show_ime_with_hard_keyboard 1`.
++`hide-keyboard` first checks that the Self-hosted Server sheet has no "Hide keyboard" button. Then it types a description in the Edit Link sheet, hides the keyboard, and checks that Save works. On iPhone it uses the app's "Hide keyboard" button. On Android it checks that the app doesn't add one, since the system has its own, and goes back instead. The flow adds a link named `Maestro keyboard <timestamp>` and deletes it at the end. The emulator only shows its keyboard after `adb shell settings put secure show_ime_with_hard_keyboard 1`.
++
++`full-height-sheet` opens the Delete Account sheet and taps near the top of the screen, which would close a sheet that is only as tall as its content. It never submits the form.
+ 
+ ## Email verification flows
+ 
+```
+
+**File**: `apps/mobile/.maestro/full-height-sheet.yaml` (added, +58/-0)
+```diff
+@@ -0,0 +1,58 @@
++appId: app.linkwarden
++name: Open a short form as a full height sheet
++---
++- runFlow: subflows/launch.yaml
++- runFlow: subflows/login.yaml
++- runFlow:
++    when:
++      platform: iOS
++    commands:
++      - tapOn:
++          text: "Settings"
++          childOf:
++            text: "Tab Bar|Toolbar"
++            containsDescendants:
++              - text: "Dashboard"
++- runFlow:
++    when:
++      platform: Android
++    commands:
++      - tapOn:
++          text: "Settings"
++          id: ".*navigation_bar_item_.*_label_view"
++- scrollUntilVisible:
++    element: "Delete Account"
++    timeout: 20000
++- tapOn: "Delete Account"
++- extendedWaitUntil:
++    visible: "Close Delete account"
++    timeout: 5000
++- waitForAnimationToEnd
++# If the sheet was only as tall as its content, this would land on the backdrop
++# and close it
++- tapOn:
++    point: "50%,14%"
++- waitForAnimationToEnd
++- assertVisible: "Close Delete account"
++# The sheet stays at the top while the keyboard is open
++- tapOn: "More information.*"
++- waitForAnimationToEnd
++- assertVisible: "Close Delete account"
++- runFlow:
++    when:
++      platform: iOS
++    commands:
++      - tapOn: "Hide keyboard"
++      - extendedWaitUntil:
++          notVisible: "Hide keyboard"
++          timeout: 5000
++- runFlow:
++    when:
++      platform: Android
++    commands:
++      - back
++- waitForAnimationToEnd
++- tapOn: "Close Delete account"
++- extendedWaitUntil:
++    notVisible: "Close Delete account"
++    timeout: 5000
+```
+
+**File**: `apps/mobile/.maestro/hide-keyboard.yaml` (modified, +25/-1)
+```diff
+@@ -24,6 +24,21 @@ onFlowComplete:
+       NAME: ${output.linkName}
+ - assertTrue: ${!!output.linkId}
+ - runFlow: subflows/launch.yaml
++# Nothing is covered in this sheet and Enter closes the keyboard, so it has no
++# button for that
++- tapOn:
++    id: "server-picker"
++- tapOn: "Self-hosted"
++- tapOn:
++    id: "self-hosted-server-url"
++- waitForAnimationToEnd
++- assertNotVisible: "Hide keyboard"
++- pressKey: Enter
++- waitForAnimationToEnd
++- tapOn: "Close Self-hosted Server"
++- extendedWaitUntil:
++    notVisible: "Close Self-hosted Server"
++    timeout: 5000
+ - runFlow: subflows/login.yaml
+ # The dashboard's stats also have a "Links" label, so look inside the tab bar
+ - runFlow:
+@@ -53,7 +68,16 @@ onFlowComplete:
+     when:
+       platform: iOS
+     commands:
+-      - tapOn: "Hide keyboard"
++      # iOS takes Maestro's typing for a hardware keyboard, so the keyboard
++      # closes and opens again, and the button can move away from a tap
++      - retry:
++          maxRetries: 2
++          commands:
++            - waitForAnimationToEnd
++            - tapOn: "Hide keyboard"
++            - extendedWaitUntil:
++                notVisible: "Hide keyboard"
++                timeout: 3000
+ - runFlow:
+     when:
+       platform: Android
+```
+
+**File**: `apps/mobile/components/ActionSheets/AddLinkSheet.tsx` (modified, +10/-5)
+```diff
+@@ -32,7 +32,7 @@ import { rawTheme, ThemeName } from "@/lib/colors";
+ import { seedFormatCache } from "@/lib/cache";
+ import { useColorScheme } from "nativewind";
+ import { useSafeAreaInsets } from "react-native-safe-area-context";
+-import { useSideInsets } from "@/lib/sideInsets";
++import { useSheetStyle } from "@/lib/sheetStyle";
+ import SheetHeader from "./SheetHeader";
+ 
+ const MIN_TAG_SEARCH_VERSION = "2.14.1";
+@@ -178,6 +178,7 @@ const Main = (props: SheetProps<"add-link-sheet">) => {
+ 
+       <View className="px-8 pb-5">
+         <Input
++          hideKeyboardButton
+           testID="new-link-url"
+           placeholder="e.g. https://example.com"
+           className="mb-4 bg-base-100"
+@@ -188,6 +189,7 @@ const Main = (props: SheetProps<"add-link-sheet">) => {
+ 
+         {showName ? (
+           <Input
++            hideKeyboardButton
+             testID="new-link-name"
+             autoFocus
+             placeholder="Name"
+@@ -230,9 +232,9 @@ const Main = (props: SheetProps<"add-link-sheet">) => {
+               {link.tags.map((tag) => (
+                 <View
+                   key={tag.name}
+-                  className="bg-neutral rounded-md h-7 px-2 py-1"
++                  className="bg-base-200 rounded-md h-7 px-2 py-1"
+                 >
+-                  <Text numberOfLines={1} className="text-base-100">
++                  <Text numberOfLines={1} className="text-base-content">
+                     {tag.name}
+                   </Text>
+                 </View>
+@@ -247,6 +249,7 @@ const Main = (props: SheetProps<"add-link-sheet">) => {
+ 
+         {showDescription ? (
+           <Input
++            hideKeyboardButton
+             autoFocus
+             multiline
+             textAlignVertical="top"
+@@ -402,6 +405,7 @@ const Collections = () => {
+         }
+       />
+       <Input
++        hideKeyboardButton
+         placeholder="Search collections"
+         className="mb-4 bg-base-100 mx-8"
+         value={searchQuery}
+@@ -542,6 +546,7 @@ const Tags = () => {
+         }
+       />
+       <Input
++        hideKeyboardButton
+         placeholder="Search tags"
+         className="mb-4 bg-base-100 mx-8"
+         value={searchQuery}
+@@ -619,7 +624,7 @@ export default function AddLinkSheet() {
+   const { colorScheme } = useColorScheme();
+ 
+   const insets = useSafeAreaInsets();
+-  const sideInsets = useSideInsets();
++  const sheetStyle = useSheetStyle();
+ 
+   return (
+     <ActionSheet
+@@ -631,7 +636,7 @@ export default function AddLinkSheet() {
+       initialRoute="main"
+       containerStyle={{
+         backgroundColor: rawTheme[colorScheme as ThemeName]["base-200"],
+-        ...sideInsets,
++        ...sheetStyle,
+       }}
+       safeAreaInsets={insets}
+     />
+```
+
+**File**: `apps/mobile/components/ActionSheets/AddTagSheet.tsx` (modified, +3/-3)
+```diff
+@@ -8,7 +8,7 @@ import { rawTheme, ThemeName } from "@/lib/colors";
+ import { useColorScheme } from "nativewind";
+ import { useUpsertTags } from "@linkwarden/router/tags";
+ import { useSafeAreaInsets } from "react-native-safe-area-context";
+-import { useSideInsets } from "@/lib/sideInsets";
++import { useSheetStyle } from "@/lib/sheetStyle";
+ import SheetHeader from "./SheetHeader";
+ 
+ export default function AddTagSheet() {
+@@ -19,7 +19,7 @@ export default function AddTagSheet() {
+   const { colorScheme } = useColorScheme();
+ 
+   const insets = useSafeAreaInsets();
+-  const sideInsets = useSideInsets();
++  const sheetStyle = useSheetStyle();
+ 
+   const closeSheet = () => {
+     actionSheetRef.current?.hide();
+@@ -35,7 +35,7 @@ export default function AddTagSheet() {
+       }}
+       containerStyle={{
+         backgroundColor: rawTheme[colorScheme as ThemeName]["base-200"],
+-        ...sideInsets,
++        ...sheetStyle,
+       }}
+       safeAreaInsets={insets}
+       onClose={() => {
+```
+
+**File**: `apps/mobile/components/ActionSheets/DeleteAccountSheet.tsx` (modified, +6/-3)
+```diff
+@@ -6,7 +6,7 @@ import ActionSheet, {
+ } from "react-native-actions-sheet";
+ import { useColorScheme } from "nativewind";
+ import { useSafeAreaInsets } from "react-native-safe-area-context";
+-import { useSideInsets } from "@/lib/sideInsets";
++import { useSheetStyle } from "@/lib/sheetStyle";
+ import { useUser } from "@linkwarden/router/user";
+ import useAuthStore from "@/store/auth";
+ import { rawTheme, ThemeName } from "@/lib/colors";
+@@ -30,7 +30,7 @@ export default function DeleteAccountSheet() {
+   const { colorScheme } = useColorScheme();
+   const theme = rawTheme[colorScheme as ThemeName];
+   const insets = useSafeAreaInsets();
+-  const sideInsets = useSideInsets();
++  const sheetStyle = useSheetStyle({ fullHeight: true });
+ 
+   const { auth, signOut } = useAuthStore();
+   const { data: user } = useUser(auth);
+@@ -98,7 +98,7 @@ export default function DeleteAccountSheet() {
+       ref={actionSheetRef}
+       gestureEnabled
+       indicatorStyle={{ display: "none" }}
+-      containerStyle={{ backgroundColor: theme["base-100"], ...sideInsets }}
++      containerStyle={{ backgroundColor: theme["base-100"], ...sheetStyle }}
+       safeAreaInsets={insets}
+       onClose={reset}
+     >
+@@ -153,6 +153,7 @@ export default function DeleteAccountSheet() {
+               Confirm password
+             </Text>
+             <Input
++              hideKeyboardButton
+               placeholder="Password"
+               placeholderTextColor={theme.neutral}
+               className="bg-base-200"
+@@ -169,6 +170,7 @@ export default function DeleteAccountSheet() {
+               Type "confirm" below to delete your account
+             </Text>
+             <Input
++              hideKeyboardButton
+               placeholder="confirm"
+               placeholderTextColor={theme.neutral}
+               className="bg-base-200"
+@@ -219,6 +221,7 @@ export default function DeleteAccountSheet() {
+           </View>
+ 
+           <Input
++            hideKeyboardButton
+             placeholder="More information (optional)"
+             placeholderTextColor={theme.neutral}
+             className="mt-4 bg-base-200 min-h-20"
+```
+
+**File**: `apps/mobile/components/ActionSheets/EditLinkSheet.tsx` (modified, +14/-7)
+```diff
+@@ -41,7 +41,7 @@ import {
+ import { customHeadersFor } from "@/lib/customHeaders";
+ import useTmpStore from "@/store/tmp";
+ import { useSafeAreaInsets } from "react-native-safe-area-context";
+-import { useSideInsets } from "@/lib/sideInsets";
++import { useFullSheetHeight, useSheetStyle } from "@/lib/sheetStyle";
+ import { useTags } from "@linkwarden/router/tags";
+ import { isAtLeastInstanceVersion, useConfig } from "@linkwarden/router/config";
+ import SheetHeader from "./SheetHeader";
+@@ -125,6 +125,7 @@ const Main = (props: SheetProps<"edit-link-sheet">) => {
+ 
+       <View className="px-8 pb-5">
+         <Input
++          hideKeyboardButton
+           placeholder="Name"
+           className="mb-4 bg-base-100"
+           value={link?.name || ""}
+@@ -133,6 +134,7 @@ const Main = (props: SheetProps<"edit-link-sheet">) => {
+ 
+         {props.payload?.link?.url && (
+           <Input
++            hideKeyboardButton
+             placeholder="URL"
+             autoCapitalize="none"
+             className="mb-4 bg-base-100"
+@@ -172,9 +174,9 @@ const Main = (props: SheetProps<"edit-link-sheet">) => {
+               {link.tags.map((tag) => (
+                 <View
+                   key={tag.id}
+-                  className="bg-neutral rounded-md h-7 px-2 py-1"
++                  className="bg-base-200 rounded-md h-7 px-2 py-1"
+                 >
+-                  <Text numberOfLines={1} className="text-base-100">
++                  <Text numberOfLines={1} className="text-base-content">
+                     {tag.name}
+                   </Text>
+                 </View>
+@@ -187,6 +189,7 @@ const Main = (props: SheetProps<"edit-link-sheet">) => {
+         </Button>
+ 
+         <Input
++          hideKeyboardButton
+           multiline
+           textAlignVertical="top"
+           placeholder="Description"
+@@ -265,6 +268,7 @@ const Main = (props: SheetProps<"edit-link-sheet">) => {
+ };
+ 
+ const Collections = () => {
++  const maxHeight = useFullSheetHeight();
+   const { auth } = useAuthStore();
+   const [searchQuery, setSearchQuery] = useState("");
+   const router = useSheetRouter("edit-link-sheet");
+@@ -329,7 +333,7 @@ const Collections = () => {
+   );
+ 
+   return (
+-    <View className="max-h-[80vh]">
++    <View style={{ maxHeight }}>
+       <SheetHeader
+         title="Collection"
+         onClose={() => {
+@@ -352,6 +356,7 @@ const Collections = () => {
+         }
+       />
+       <Input
++        hideKeyboardButton
+         placeholder="Search collections"
+         className="mb-4 bg-base-100 mx-8"
+         value={searchQuery}
+@@ -377,6 +382,7 @@ const Collections = () => {
+ };
+ 
+ const Tags = () => {
++  const maxHeight = useFullSheetHeight();
+   const { auth } = useAuthStore();
+   const [searchQuery, setSearchQuery] = useState("");
+   const router = useSheetRouter("edit-link-sheet");
+@@ -482,7 +488,7 @@ const Tags = () => {
+   );
+ 
+   return (
+-    <View className="max-h-[80vh]">
++    <View style={{ maxHeight }}>
+       <SheetHeader
+         title="Tags"
+         onClose={() => {
+@@ -505,6 +511,7 @@ const Tags = () => {
+         }
+       />
+       <Input
++        hideKeyboardButton
+         placeholder="Search tags"
+         className="mb-4 bg-base-100 mx-8"
+         value={searchQuery}
+@@ -582,7 +589,7 @@ export default function EditLinkSheet() {
+   const { colorScheme } = useColorScheme();
+ 
+   const insets = useSafeAreaInsets();
+-  const sideInsets = useSideInsets();
++  const sheetStyle = useSheetStyle({ fullHeight: true });
+ 
+   return (
+     <ActionSheet
+@@ -594,7 +601,7 @@ export default function EditLinkSheet() {
+       initialRoute="main"
+       containerStyle={{
+         backgroundColor: rawTheme[colorScheme as ThemeName]["base-200"],
+-        ...sideInsets,
++        ...sheetStyle,
+       }}
+       safeAreaInsets={insets}
+     />
+```
+
+**File**: `apps/mobile/components/ActionSheets/LinkDetailsSheet.tsx` (modified, +3/-3)
+```diff
+@@ -16,7 +16,7 @@ import { decode } from "html-entities";
+ import { useRouter } from "expo-router";
+ import { useColorScheme } from "nativewind";
+ import { useSafeAreaInsets } from "react-native-safe-area-context";
+-import { useSideInsets } from "@/lib/sideInsets";
++import { useSheetStyle } from "@/lib/sheetStyle";
+ import {
+   CalendarDays,
+   ChevronRight,
+@@ -76,7 +76,7 @@ export default function LinkDetailsSheet(
+   const { data } = useDataStore();
+   const { colorScheme } = useColorScheme();
+   const insets = useSafeAreaInsets();
+-  const sideInsets = useSideInsets();
++  const sheetStyle = useSheetStyle();
+   const { height } = useWindowDimensions();
+   const router = useRouter();
+   const theme = rawTheme[colorScheme as ThemeName];
+@@ -171,7 +171,7 @@ export default function LinkDetailsSheet(
+       }}
+       containerStyle={{
+         backgroundColor: theme["base-200"],
+-        ...sideInsets,
++        ...sheetStyle,
+       }}
+       safeAreaInsets={insets}
+     >
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1969** (closed): fix: preserve collection members when editing collection info (@Pioneer113)
+- **PR #1968** (2026-12-25): chore(mobile): bump version to 1.4.9 (@daniel31x13)
+- **PR #1967** (2026-12-25): fix(mobile): add a button that hides the iPhone keyboard, and restyle the sheets (@daniel31x13)
 - **PR #1966** (2026-12-24): test: fix two tests that fail at random in CI (@daniel31x13)
+- **PR #1965** (2026-12-25): fix(mobile): offer a way out when the saved server doesn't answer (@daniel31x13)
 - **PR #1961** (2026-12-23): chore: remove the AI assistance and author verification sections from the PR template (@daniel31x13)
-- **PR #1960** (2026-12-23): fix(web): wrap long URLs in masonry card descriptions (@daniel31x13)
-- **PR #1959** (2026-12-23): New Crowdin updates (@daniel31x13)
-- **PR #1958** (2026-12-23): fix: stop saving cut-off archives, and get CI passing on main (@daniel31x13)
-- **PR #1957** (2026-12-23): ci: attach the install files to each release (@daniel31x13)
 
 ---
 
@@ -1382,49 +2127,21 @@ fix: stop saving cut-off archives, and get CI passing on main
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. worker): stop saving a cut-off page when monolith is killed before it finishes
+## X. mobile): add a button that hides the iPhone keyboard, so it no longer blocks Sav
 
 **RULE**:
-When implementing operations in `apps/worker/lib/preservationScheme/handleMonolith.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in linkwarden/linkwarden. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/mobile/.maestro/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in linkwarden/linkwarden. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `20e18407`: worker): stop saving a cut-off page when monolith is killed before it finishes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7eaa39d6`: mobile): add a button that hides the iPhone keyboard, so it no longer blocks Save (fixes #1910). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/worker/lib/preservationScheme/handleMonolith.test.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/mobile/.maestro/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  stall) printf '<html>cut o'; echo wrote >> "$FAKE_MONOLITH_LOG"; exec sleep 30 ;;
-  killed) printf '<html>cut o'; kill -KILL $$ ;;
-  it("doesn't save the part of the page monolith had written when the timeout killed it", async () => {
-    vi.stubEnv("FAKE_MONOLITH", "stall");
-    const controller = new AbortController();
-
-    const result = handleMonolith(link, "<html>hi</html>", controller.signal);
-    await vi.waitFor(async () => expect(await runs()).toContain("wrote"), {
-      timeout: 5000,
-    });
-    controller.abort();
-
-    await expect(result).rejects.toThrow(/abort/i);
-    await settle();
-
-    expect(createFile).not.toHaveBeenCalled();
-    expect(prisma.link.update).not.toHaveBeenCalled();
-  });
-
-  it("doesn't save the part of the page monolith had written when something else killed it, like running out of memory", async () => {
-    vi.stubEnv("FAKE_MONOLITH", "killed");
-
-    await expect(
-      handleMonolith(link, "<html>hi</html>", new AbortController().signal)
-    ).rejects.toThrow("Monolith exited with SIGKILL");
-
-    expect(createFile).not.toHaveBeenCalled();
-    expect(prisma.link.update).not.toHaveBeenCalled();
-  });
+`hide-keyboard` types a description in the Edit Link sheet, hides the keyboard, and checks that Save works. On iPhone it uses the app's "Hide keyboard" button. On Android it checks that the app doesn't add one, since the system has its own, and goes back instead. The flow adds a link named `Maestro keyboard <timestamp>` and deletes it at the end. The emulator only shows its keyboard after `adb shell settings put secure show_ime_with_hard_keyboard 1`.
 
 ```
 
@@ -1435,7 +2152,7 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `20e18407` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7eaa39d6` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

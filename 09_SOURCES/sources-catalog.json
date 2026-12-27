@@ -1035,8 +1035,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen3-4B",
     "sourceVersion": "hf-qwen-qwen3-4b",
     "license": "Open-Source",
-    "contentHash": "5c33cf13b1771f019d3ff17b25f9a64ad98aca7e9849ece8f69238256bf34273",
-    "lastHarvestedAt": "2026-12-24T23:29:44.079Z",
+    "contentHash": "a42caf787f6d39490921b3f92f392d6270ededc1c9bb156fd51b5f670adc87d6",
+    "lastHarvestedAt": "2026-12-27T23:03:16.746Z",
     "learningId": "learn-huggingface-qwen-qwen3-4b"
   },
   "hf-fermionresearch-phonon-2": {
@@ -7483,10 +7483,10 @@
     "repository": "linkwarden/linkwarden",
     "platform": "github",
     "sourceUrl": "https://github.com/linkwarden/linkwarden",
-    "sourceVersion": "03ef7b7f",
+    "sourceVersion": "8691bf1b",
     "license": "AGPL-3.0",
-    "contentHash": "29cf4379f6ac0394a7cc62939e9170d236a4b839a71cc43b361102057b17d81b",
-    "lastHarvestedAt": "2026-12-24T23:42:57.964Z",
+    "contentHash": "8fbf26d30e06cedf410f1d329d2eceeebb150e9db8a77eeba3372a87004ca7c8",
+    "lastHarvestedAt": "2026-12-27T23:03:24.328Z",
     "learningId": "learn-github-linkwarden-linkwarden"
   },
   "databendlabs-databend": {

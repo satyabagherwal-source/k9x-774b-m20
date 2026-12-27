@@ -22302,3 +22302,5 @@ Every entry in this ledger must capture:
 | `learn-github-zenbu-labs-terminal-browser` | `https://github.com/zenbu-labs/terminal-browser` | `ed1bf118` | Multi-dimensional audit evidence | 2026-12-27T22:41:18.221Z |
 | `learn-github-datalevin-datalevin` | `https://github.com/datalevin/datalevin` | `f22d0824` | Multi-dimensional audit evidence | 2026-12-27T22:41:31.154Z |
 | `learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf` | `https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF` | `hf-sc117-q` | Multi-dimensional audit evidence | 2026-12-27T22:45:01.393Z |
+| `learn-huggingface-qwen-qwen3-4b` | `https://huggingface.co/Qwen/Qwen3-4B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-27T23:03:16.746Z |
+| `learn-github-linkwarden-linkwarden` | `https://github.com/linkwarden/linkwarden` | `8691bf1b` | Multi-dimensional audit evidence | 2026-12-27T23:03:24.328Z |

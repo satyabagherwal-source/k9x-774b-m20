@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-27T22:45:01.403Z",
+  "last_updated": "2026-12-27T23:03:24.341Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1355,14 +1355,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-qwen-qwen3-4b",
-      "content_hash": "5c33cf13b1771f019d3ff17b25f9a64ad98aca7e9849ece8f69238256bf34273",
-      "verified_at": "2026-12-24T23:29:44.088Z",
+      "content_hash": "a42caf787f6d39490921b3f92f392d6270ededc1c9bb156fd51b5f670adc87d6",
+      "verified_at": "2026-12-27T23:03:16.759Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T23:29:44.088Z"
+      "last_updated": "2026-12-27T23:03:16.759Z"
     },
     "FermionResearch/Phonon-2": {
       "repository": "FermionResearch/Phonon-2",
@@ -11271,14 +11271,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-linkwarden-linkwarden",
-      "content_hash": "29cf4379f6ac0394a7cc62939e9170d236a4b839a71cc43b361102057b17d81b",
-      "verified_at": "2026-12-24T23:42:57.973Z",
+      "content_hash": "8fbf26d30e06cedf410f1d329d2eceeebb150e9db8a77eeba3372a87004ca7c8",
+      "verified_at": "2026-12-27T23:03:24.340Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T23:42:57.973Z"
+      "last_updated": "2026-12-27T23:03:24.340Z"
     },
     "databendlabs/databend": {
       "repository": "databendlabs/databend",

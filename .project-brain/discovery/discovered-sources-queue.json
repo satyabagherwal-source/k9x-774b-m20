@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-27T22:45:12.196Z",
+  "updated_at": "2026-12-27T23:03:30.883Z",
   "stats": {
-    "total_discovered": 23364,
-    "approved_pending_harvest": 22222,
+    "total_discovered": 23365,
+    "approved_pending_harvest": 22223,
     "harvested_count": 0,
     "rejected_count": 1142,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22178,
+      "COMMUNITY_AND_EXPERT": 22179,
       "OFFICIAL_DOCUMENTATION": 695,
       "STANDARDS_AND_SPECIFICATIONS": 269,
       "ENGINEERING_BLOGS": 16,
@@ -506046,6 +506046,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/datalevin-datalevin-learnings.md",
         "fileName": "datalevin-datalevin-learnings.md"
+      }
+    },
+    "SRC-6BE15AAD3AC2": {
+      "id": "SRC-6BE15AAD3AC2",
+      "url": "https://github.com/user-attachments/assets/b5fe053b-4d61-4b27-b184-0254c4e06c98",
+      "title": "https://github.com/user-attachments/assets/b5fe053b-4d61-4b27-b184-0254c4e06c98",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-27T23:03:30.883Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/linkwarden-linkwarden-learnings.md",
+        "fileName": "linkwarden-linkwarden-learnings.md"
       }
     }
   }

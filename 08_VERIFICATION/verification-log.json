@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261225-HYY2",
-    "timestamp": "2026-12-25T01:34:16.106Z",
-    "repository": "agent-of-empires/agent-of-empires",
-    "learningId": "learn-github-agent-of-empires-agent-of-empires",
-    "contentHash": "7347d45b3fcdf605debcb71a0ce88593b26f0affa7767e4c48900650edbe8bd1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261225-5Q42",
-    "timestamp": "2026-12-25T01:52:44.402Z",
-    "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
-    "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-quantized",
-    "contentHash": "354cfcf716f1c4d9264c7d50dc086cd91d0456e090cbb001c5176ba664d7e77b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261225-6H5N",
     "timestamp": "2026-12-25T01:53:19.451Z",
     "repository": "pamburus/hl",
@@ -7492,6 +7462,36 @@
     "contentHash": "7dd574fba1cd4252cb335da3325c4671970ba605f11e7659a2da74f7d7117119",
     "status": "VERIFIED",
     "promotedRulesCount": 2,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-FCOY",
+    "timestamp": "2026-12-27T23:03:16.738Z",
+    "repository": "Qwen/Qwen3-4B",
+    "learningId": "learn-huggingface-qwen-qwen3-4b",
+    "contentHash": "a42caf787f6d39490921b3f92f392d6270ededc1c9bb156fd51b5f670adc87d6",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-FIJK",
+    "timestamp": "2026-12-27T23:03:24.320Z",
+    "repository": "linkwarden/linkwarden",
+    "learningId": "learn-github-linkwarden-linkwarden",
+    "contentHash": "8fbf26d30e06cedf410f1d329d2eceeebb150e9db8a77eeba3372a87004ca7c8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -22269,3 +22269,5 @@
 | `CYCLE-20261227-N3BB` | `2026-12-27T22:41:18.215Z` | `zenbu-labs/terminal-browser` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16201` | Yes (`315f092f...`) |
 | `CYCLE-20261227-NDAK` | `2026-12-27T22:41:31.148Z` | `datalevin/datalevin` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16202` | Yes (`a6bb1691...`) |
 | `CYCLE-20261227-RVIJ` | `2026-12-27T22:45:01.387Z` | `SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16203, Rule 16204` | Yes (`7dd574fb...`) |
+| `CYCLE-20261227-FCOY` | `2026-12-27T23:03:16.738Z` | `Qwen/Qwen3-4B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-4b-learnings.md` | Yes (`a42caf78...`) |
+| `CYCLE-20261227-FIJK` | `2026-12-27T23:03:24.320Z` | `linkwarden/linkwarden` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16205` | Yes (`8fbf26d3...`) |

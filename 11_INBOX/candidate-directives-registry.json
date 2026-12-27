@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T22:45:12.659Z",
+  "last_updated": "2026-12-27T23:03:35.212Z",
   "directives": [
     {
       "id": "CD-001",
@@ -194922,11 +194922,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-S26M",
+      "id": "CD-FQY3",
       "directive_title": "panels): show and drag the layer panel's scrollbars",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-S26M-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-FQY3-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-27",
@@ -196894,6 +196894,37 @@
       "source_repo": "datalevin-datalevin",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-610110-a-close-race-crash.md",
+      "staged_date": "2026-12-27"
+    },
+    {
+      "id": "CD-FIYD",
+      "directive_title": "add a button that hides the iPhone keyboard, so it no longer blocks Sav",
+      "source_repo": "linkwarden/linkwarden",
+      "source_commit": "8691bf1b",
+      "staged_file": "11_INBOX/candidate-directives/CD-FIYD-add-a-button-that-hides-the-iphone-keyboard-so-it-no-longer-blocks-sav.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-27",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-FOFW",
+      "directive_title": "mobile): add a button that hides the iPhone keyboard, so it no longer blocks Sav",
+      "source_repo": "linkwarden-linkwarden-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-FOFW-mobile-add-a-button-that-hides-the-iphone-keyboard-so-it-no-longer-blocks-sav.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-27",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-C8153B",
+      "directive_title": "panels): show and drag the layer panel's scrollbars",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C8153B-panels-show-and-drag-the-layer-panel-s-s.md",
       "staged_date": "2026-12-27"
     }
   ]

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T22:45:01.400Z",
-  "total_cycles_completed": 20886,
-  "total_learnings_persisted": 20886,
-  "total_rules_promoted": 17524,
+  "last_updated": "2026-12-27T23:03:24.336Z",
+  "total_cycles_completed": 20888,
+  "total_learnings_persisted": 20888,
+  "total_rules_promoted": 17525,
   "history": [
-    {
-      "timestamp": "2026-12-26T21:02:39.095Z",
-      "repository": "1jehuang/jcode",
-      "learningId": "learn-github-1jehuang-jcode",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-26T21:20:37.735Z",
-      "repository": "orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF",
-      "learningId": "learn-huggingface-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-26T21:20:47.453Z",
       "repository": "beclab/Olares",
@@ -1403,6 +1389,20 @@
       "repository": "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
       "learningId": "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf",
       "promotedRulesCount": 2,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T23:03:16.755Z",
+      "repository": "Qwen/Qwen3-4B",
+      "learningId": "learn-huggingface-qwen-qwen3-4b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T23:03:24.336Z",
+      "repository": "linkwarden/linkwarden",
+      "learningId": "learn-github-linkwarden-linkwarden",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

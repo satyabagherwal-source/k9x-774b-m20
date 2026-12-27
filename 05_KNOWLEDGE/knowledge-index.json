@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-27T22:45:13.303Z",
+  "last_updated": "2026-12-27T23:03:36.303Z",
   "total_verified_learnings": 9429,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41744,
+  "total_items": 41747,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "877669e0b7ab93f0d5901b6a57aa9667a83a72fbf003deea327ae85faab1872f",
+      "content_hash": "f64605176eee7682d81b4aac4e31c9c57ebe6817b6ceec02e2311fae7b9d73cb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T19:29:13.544Z"
+      "persisted_at": "2026-12-27T23:03:36.303Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -252472,7 +252472,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Qwen/Qwen3-4B",
       "source_version": "hf-qwen-qwen3-4b",
-      "content_hash": "5c33cf13b1771f019d3ff17b25f9a64ad98aca7e9849ece8f69238256bf34273",
+      "content_hash": "a42caf787f6d39490921b3f92f392d6270ededc1c9bb156fd51b5f670adc87d6",
       "dossier_path": "07_PROJECT_LEARNING/hf-qwen-qwen3-4b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-qwen-qwen3-4b-learnings.md",
       "promoted_rules": [],
@@ -252481,7 +252481,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T23:29:43.666Z",
+      "verified_at": "2026-12-27T23:03:16.095Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -252498,9 +252498,9 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-4B Core Invariants",
       "repository": "Qwen/Qwen3-4B",
       "source_version": "hf-qwen-qwen3-4b",
-      "content_hash": "7d091d37f91bb4979db23e9590b1ba644aa05690f2b07a0e7a1ac4f1b7a24977",
+      "content_hash": "a14d11f80e0f7b943188ae8fae74ffd815550d0a9573320f955a6d60cd66ec81",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T23:29:44.487Z"
+      "persisted_at": "2026-12-27T23:03:17.273Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-4b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-4b-learnings-core-invariants",
@@ -252510,9 +252510,9 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-4b-learnings Core Invariants",
       "repository": "hf-qwen-qwen3-4b-learnings",
       "source_version": "HEAD",
-      "content_hash": "9363ae16ca1831d6293ca6a05161a02b15000bcd3afa5ef639bd7939b09bf3a0",
+      "content_hash": "ca6e2bb6ef9aa2b2c1115aeab6a5b9d56df42f63aafbb7ec428e55cd5cff8d84",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T23:30:05.270Z"
+      "persisted_at": "2026-12-27T23:03:29.962Z"
     },
     "candidate_directive-core-embed-structured-design-context-in-synthesized-templates-metadatacontext": {
       "item_id": "candidate_directive-core-embed-structured-design-context-in-synthesized-templates-metadatacontext",
@@ -419494,8 +419494,8 @@
       "slug": "linkwarden-linkwarden",
       "platform": "github",
       "source_url": "https://github.com/linkwarden/linkwarden",
-      "source_version": "03ef7b7f",
-      "content_hash": "29cf4379f6ac0394a7cc62939e9170d236a4b839a71cc43b361102057b17d81b",
+      "source_version": "8691bf1b",
+      "content_hash": "8fbf26d30e06cedf410f1d329d2eceeebb150e9db8a77eeba3372a87004ca7c8",
       "dossier_path": "07_PROJECT_LEARNING/linkwarden-linkwarden-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/linkwarden-linkwarden-learnings.md",
       "promoted_rules": [
@@ -419518,6 +419518,11 @@
           "number": 15826,
           "title": "stop saving a cut-off page when monolith is killed before it finishes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16205,
+          "title": "add a button that hides the iPhone keyboard, so it no longer blocks Sav",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -419525,7 +419530,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T23:42:57.549Z",
+      "verified_at": "2026-12-27T23:03:23.709Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -419567,10 +419572,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-linkwarden-linkwarden-architecture-intelligence-linkwarden-linkwarden-core-invar.md",
       "title": "Architecture Intelligence: linkwarden/linkwarden Core Invariants",
       "repository": "linkwarden/linkwarden",
-      "source_version": "9c83eff0",
-      "content_hash": "12aeb3aeb6feef99692136f284fc664dda0d05d650e7aafc66f80242163747a4",
+      "source_version": "8691bf1b",
+      "content_hash": "b62fbec5866ee7674980c26d2b5105fc36e330581ed370dc6c75118a8140d5af",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T03:22:16.622Z"
+      "persisted_at": "2026-12-27T23:03:25.443Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-linkwarden-linkwarden": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-linkwarden-linkwarden",
@@ -419579,10 +419584,10 @@
       "relative_path": "08_VERIFICATION/linkwarden-linkwarden-verification-protocol-empirical-defect-shield-for-linkward.md",
       "title": "Verification Protocol: Empirical Defect Shield for linkwarden/linkwarden",
       "repository": "linkwarden/linkwarden",
-      "source_version": "03ef7b7f",
-      "content_hash": "b1a601bba188ec98fad9e68182653e736cdf9e15dcab8828c35ce6d82a100bea",
+      "source_version": "8691bf1b",
+      "content_hash": "e14318ed7e9a2d1c1195c8d41d3cc3e6df81a7b90174e0791b0859b114680de9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T23:42:59.089Z"
+      "persisted_at": "2026-12-27T23:03:26.043Z"
     },
     "rule-11718": {
       "learning_id": "rule-11718",
@@ -419644,9 +419649,9 @@
       "title": "Architecture Intelligence: linkwarden-linkwarden-learnings Core Invariants",
       "repository": "linkwarden-linkwarden-learnings",
       "source_version": "HEAD",
-      "content_hash": "5c600cea91eef9551e791705f5dba99411f74d4e9425b4a5ae588b47bc312b8e",
+      "content_hash": "bbf699de84fe8ec0521fcd367ce00df18dd323d65d14453ed56f18e4b0bb5415",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T03:23:03.797Z"
+      "persisted_at": "2026-12-27T23:03:32.576Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-linkwarden-linkwarden-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-linkwarden-linkwarden-learning",
@@ -419656,9 +419661,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for linkwarden-linkwarden-learnings",
       "repository": "linkwarden-linkwarden-learnings",
       "source_version": "HEAD",
-      "content_hash": "c5ff09c7d00123e19714e5edc22db99cd58acf68f5a158eff29c1106199553ff",
+      "content_hash": "dbceacc86d12baeca852f25c0a150f72e15ab74c57a48a149683c48f4b2b9b06",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T23:43:17.444Z"
+      "persisted_at": "2026-12-27T23:03:33.053Z"
     },
     "rule-11720": {
       "learning_id": "rule-11720",
@@ -570786,9 +570791,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "eb84f177b86a9397e764bcc6ec21dc9b577d227ff7ba0954539ddf12777e01cc",
+      "content_hash": "ef29989c6225e9154d90910b47da62a9920f7ba91e5d3e044ea9655354b17f8f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T19:29:13.147Z"
+      "persisted_at": "2026-12-27T23:03:35.804Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -585153,13 +585158,13 @@
       "item_id": "candidate_directive-panels-show-and-drag-the-layer-panel-s-scrollbars",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-S26M-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-FQY3-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
       "title": "panels): show and drag the layer panel's scrollbars",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "f0d267881e30c3ecb2fed52cf87271447b73b86a6a47c82344fdb1aaa837d788",
+      "content_hash": "531d7f9b03d42f81c637e3e29765d54c8838a20782f5b66dc8b2bdf30d4c5a5f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T19:29:12.718Z"
+      "persisted_at": "2026-12-27T23:03:35.212Z"
     },
     "rule-16117": {
       "learning_id": "rule-16117",
@@ -588344,6 +588349,44 @@
       "content_hash": "45f6759f16b0b6b00ff0b63c087021d55d0cbebb4ae78e672176fcd07e3092aa",
       "domain_letter": "D",
       "persisted_at": "2026-12-27T22:45:12.994Z"
+    },
+    "rule-16205": {
+      "learning_id": "rule-16205",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16205,
+      "title": "add a button that hides the iPhone keyboard, so it no longer blocks Sav",
+      "source_url": "https://github.com/linkwarden/linkwarden",
+      "source_version": "8691bf1b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-27T23:03:23.709Z"
+    },
+    "candidate_directive-add-a-button-that-hides-the-iphone-keyboard-so-it-no-longer-blocks-sav": {
+      "item_id": "candidate_directive-add-a-button-that-hides-the-iphone-keyboard-so-it-no-longer-blocks-sav",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FIYD-add-a-button-that-hides-the-iphone-keyboard-so-it-no-longer-blocks-sav.md",
+      "title": "add a button that hides the iPhone keyboard, so it no longer blocks Sav",
+      "repository": "linkwarden/linkwarden",
+      "source_version": "8691bf1b",
+      "content_hash": "3d6841ccf0535e7fa37ff6726215980123be7ecb95d69dd6f2a43e39b9d1040c",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-27T23:03:24.855Z"
+    },
+    "candidate_directive-mobile-add-a-button-that-hides-the-iphone-keyboard-so-it-no-longer-blocks-sav": {
+      "item_id": "candidate_directive-mobile-add-a-button-that-hides-the-iphone-keyboard-so-it-no-longer-blocks-sav",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FOFW-mobile-add-a-button-that-hides-the-iphone-keyboard-so-it-no-longer-blocks-sav.md",
+      "title": "mobile): add a button that hides the iPhone keyboard, so it no longer blocks Sav",
+      "repository": "linkwarden-linkwarden-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b49151b3a010d4f599a222f95385d7b034b429ef2079282342ffc23b2fbf4c5b",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-27T23:03:31.964Z"
     }
   },
   "ai-builder-brain": {
