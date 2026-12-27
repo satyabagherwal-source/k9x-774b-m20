@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T18:08:10.656Z",
-  "total_cycles_completed": 20840,
-  "total_learnings_persisted": 20840,
-  "total_rules_promoted": 17494,
+  "last_updated": "2026-12-27T18:33:26.682Z",
+  "total_cycles_completed": 20842,
+  "total_learnings_persisted": 20842,
+  "total_rules_promoted": 17495,
   "history": [
-    {
-      "timestamp": "2026-12-26T14:36:15.247Z",
-      "repository": "Lightricks/LTX-2.5",
-      "learningId": "learn-huggingface-lightricks-ltx-2-5",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-26T15:02:39.883Z",
-      "repository": "Sauers/daughter-eim1",
-      "learningId": "learn-huggingface-sauers-daughter-eim1",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-26T15:02:42.517Z",
       "repository": "prism-ml/Ternary-Bonsai-2-27B-gguf",
@@ -1403,6 +1389,20 @@
       "repository": "Bingsu/adetailer",
       "learningId": "learn-huggingface-bingsu-adetailer",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T18:33:18.855Z",
+      "repository": "lilylilith/QI_2.1_AnyAngle",
+      "learningId": "learn-huggingface-lilylilith-qi_2-1_anyangle",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T18:33:26.682Z",
+      "repository": "onejs/one",
+      "learningId": "learn-github-onejs-one",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

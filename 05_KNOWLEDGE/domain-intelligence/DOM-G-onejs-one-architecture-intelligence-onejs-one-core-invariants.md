@@ -4,23 +4,23 @@
 {
   "source_repository": "onejs/one",
   "source_url": "https://github.com/onejs/one",
-  "source_version": "ab8fb99e",
+  "source_version": "91fae410",
   "license": "MIT",
-  "timestamp": "2026-12-10T05:52:31.807Z",
+  "timestamp": "2026-12-27T18:33:27.183Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-onejs-one",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [onejs/one](https://github.com/onejs/one) (Revision: `ab8fb99e`).  
-> **License**: MIT | **Timestamp**: `2026-12-10T05:52:31.807Z`  
+> **Provenance**: Harvested from [onejs/one](https://github.com/onejs/one) (Revision: `91fae410`).  
+> **License**: MIT | **Timestamp**: `2026-12-27T18:33:27.183Z`  
 > **Learning ID**: `learn-github-onejs-one`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), F (Design Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), C (Market & Business Intelligence), E (Creative Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence)
 - **Confidence Rating**: 50%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/onejs-one-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/onejs/one](https://github.com/onejs/one))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T05:52:30.265Z  
+> **Harvest Timestamp**: 2026-12-27T18:33:24.521Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The fastest cross-platform framework: native apps and the web from one binary.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 4723 stars
+- **Stars / Engagement**: 4925 stars
 
 ---
 
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 ```
 import { type CompilerPlugin } from "../../one-bundler/src/types.js";
 import type { NativeBundle, NativePlatform, NativeAotModule, NativeUpdate, Revision } from "./types.js";
-import type { BunPlugin } from 'bun';
+import type { BunPlugin } from "../../one-bundler/src/userBunPlugins.js";
 export interface NativeEngineOptions {
     root: string;
     entry: string;
@@ -75,6 +75,7 @@ export interface NativeEngineOptions {
     bunPlugins?: readonly BunPlugin[];
     assetUrl?: (file: string) => string;
     onUpdate?: (update: NativeUpdate) => void;
+    rebuildNativeHost?: () => Promise<void>;
 }
 export type WebEngineOptions = Omit<NativeEngineOptions, 'platform'> & {
     platform: 'web';
@@ -100,7 +101,7 @@ export declare function createNativeDevEngine(options: NativeEngineOptions): Pro
         sequence: number;
     }>;
     moduleIds: () => Promise<string[]>;
-    getBundle: () => Promise<NativeBundle>;
+    getBundle(): Promise<NativeBundle>;
     getModuleSource: (embeddedModule: (id: string) => string | undefined) => Promise<{
         code: string;
         map: string;
@@ -131,7 +132,7 @@ export declare function createWebDevEngine(options: WebEngineOptions): Promise<{
         sequence: number;
     }>;
     moduleIds: () => Promise<string[]>;
-    getBundle: () => Promise<NativeBundle>;
+    getBundle(): Promise<NativeBundle>;
     getModuleSource: (embeddedModule: (id: string) => string | undefined) => Promise<{
         code: string;
         map: string;
@@ -171,6 +172,7 @@ export declare function buildNativeModuleSource(options: Omit<NativeEngineOption
 ```
 import type { NativeBundle, Revision } from "./types.js";
 export declare const deferredRoutePath = "/__one/route.js";
+export declare const peachReleasePath = "/native.release";
 export declare const deferredRouteNativeRevisionParam = "nativeRevision";
 export declare const nativeSwiftInputsParam = "swiftInputs";
 export declare function serveDeferredRoute(query: URLSearchParams, bundle: (id: string, epoch: string | null, sequence: string | null, installed: string | null) => Promise<NativeBundle | {
@@ -181,9 +183,9 @@ export type NativeSocketData = {
     kind: 'native';
     epoch: string | null;
     sequence: string | null;
-    peach: boolean;
+    peach: 'ios' | 'android' | false;
 };
-export declare function nativeDevStatus(root: string): Response;
+export declare function nativeDevStatus(root: string, projectName?: string): Response;
 export declare function isNativeDevRequest({ pathname, searchParams }: URL): boolean;
 
 ```
@@ -220,7 +222,7 @@ export declare function createNativeDevRoutes(options: NativeEngineOptions & {
             sequence: number;
         }>;
         moduleIds: () => Promise<string[]>;
-        getBundle: () => Promise<import("./types.js").NativeBundle>;
+        getBundle(): Promise<import("./types.js").NativeBundle>;
         getModuleSource: (embeddedModule: (id: string) => string | undefined) => Promise<{
             code: string;
             map: string;
@@ -268,7 +270,7 @@ export declare function createNativeDevServer(options: Omit<Parameters<typeof cr
             sequence: number;
         }>;
         moduleIds: () => Promise<string[]>;
-        getBundle: () => Promise<import("./types.js").NativeBundle>;
+        getBundle(): Promise<import("./types.js").NativeBundle>;
         getModuleSource: (embeddedModule: (id: string) => string | undefined) => Promise<{
             code: string;
             map: string;
@@ -329,7 +331,6 @@ export type UpdateResult = {
     reason: string;
 };
 export interface NativeRuntime {
-    disconnect: () => void;
     start: (revision: Revision, modules: ModuleDefinition[], entry: string) => unknown;
     apply: (revision: Revision, modules: ModuleDefinition[], removed: string[]) => UpdateResult;
     register: (revision: Revision, modules: ModuleDefinition[]) => void;
@@ -343,6 +344,8 @@ export interface NativeDevHost {
     nativeRevision?: string;
     reload: () => void;
     error: (message: string) => void;
+    status?: (text?: string) => void;
+    clearError?: () => void;
     evaluateChunk?: (code: string) => Promise<void>;
     connectConsole?: (socket: WebSocket) => void;
     onConnect?: (disconnect: () => void) => void;
@@ -378,6 +381,8 @@ export type NativeUpdate = {
 } | {
     type: 'error';
     message: string;
+} | {
+    type: 'building';
 };
 
 
@@ -408,7 +413,7 @@ export declare function createWebDevServer(options: {
     request?: (request: Request) => Response | undefined | Promise<Response | undefined>;
     documentHeaders?: HeadersInit;
     native?: {
-        platform: 'ios' | 'macos';
+        platform: 'ios' | 'macos' | 'android';
         start(serverUrl: string): Promise<NativeDevRoutes>;
     };
 }): Promise<{
@@ -418,1103 +423,638 @@ export declare function createWebDevServer(options: {
 
 ```
 
-### Core Architecture Module: `packages/one/types/packages/one/native/apple/sdk/ios-types/BrowserEngineCore.d.ts`
+### Core Architecture Module: `packages/one/types/packages/one/native/android/sdk/types/android.app.appsearch.util.d.ts`
 ```
-// generated by bun run generate:ios-types; do not edit
-import { SDKHandle } from "../../../../src/platform/sdk/index.js";
-import type { AVAudioSession as _AVFAudio_AVAudioSession, AVAudioSessionPortDescription as _AVFAudio_AVAudioSessionPortDescription } from "../dist/ios-types/AVFAudio.js";
-type $SDK0 = (_AVFAudio_AVAudioSessionPortDescription) | null;
-/**
- * @objc(BEAudioSession) class BEAudioSession
- * @availability iOS 26.0+
- */
-export declare class BEAudioSession extends SDKHandle {
-    /**
-     * @objc(initWithAudioSession:) init(audioSession: AVAudioSession)
-     * @availability iOS 26.0+
-     */
-    static initAudioSession(audioSession: _AVFAudio_AVAudioSession): BEAudioSession;
-    /**
-     * @objc(setPreferredOutput:error:) func setPreferredOutput(_ outputPort: AVAudioSessionPortDescription?) throws
-     * @availability iOS 26.0+
-     */
-    setPreferredOutput(outputPort?: $SDK0): void;
-    /**
-     * @objc(availableOutputs) var availableOutputs: Array<AVAudioSessionPortDescription> { get }
-     * @availability iOS 26.0+
-     */
-    get availableOutputs(): Array<_AVFAudio_AVAudioSessionPortDescription>;
-    /**
-     * @objc(preferredOutput) var preferredOutput: AVAudioSessionPortDescription? { get }
-     * @availability iOS 26.0+
-     */
-    get preferredOutput(): $SDK0;
-    /**
-     * init(audioSession: AVAudioSession)
-     * @availability iOS 26.0+
-     */
-    static initAudioSession19121(audioSession: _AVFAudio_AVAudioSession): BEAudioSession;
-    /**
-     * func setPreferredOutput(_ outPort: AVAudioSessionPortDescription?) throws
-     * @availability iOS 26.0+
-     */
-    setPreferredOutput81081(outPort?: $SDK0): void;
-    /**
-     * var availableOutputs: [AVAudioSessionPortDescription]? { get }
-     * @availability iOS 26.0+
-     */
-    get availableOutputs52961(): (Array<_AVFAudio_AVAudioSessionPortDescription>) | null;
-    /**
-     * var preferredOutput: AVAudioSessionPortDescription? { get }
-     * @availability iOS 26.0+
-     */
-    get preferredOutput63622(): $SDK0;
-    readonly $type: {
-        "c:@M@BrowserEngineCore@objc(cs)BEAudioSession": true;
-        "c:objc(cs)NSObject": true;
-    };
-    readonly $observable: {
-        "availableOutputs52961": true;
-        "preferredOutput63622": true;
-    };
+// generated by native/android/sdk-generator/generate.ts; do not edit
+import type { GenericDocument as android_app_appsearch_GenericDocument } from "./android.app.appsearch.js"
+import type { Object as java_lang_Object } from "./java.lang.js"
+type $Implement<T> = T | Partial<T>
+export declare class DocumentIdUtil extends java_lang_Object {
+  protected constructor()
+  static createQualifiedId(packageName: string, databaseName: string, document: android_app_appsearch_GenericDocument) : string
+  static createQualifiedId(packageName: string, databaseName: string, namespace: string, id: string) : string
 }
-/**
- * func be_kevent(_ kq: Int32, _ changelist: UnsafePointer<kevent>!, _ nchanges: Int32, _ eventlist: UnsafeMutablePointer<kevent>!, _ nevents: Int32, _ be_flags: UInt32) -> Int32
- * @availability iOS 18.4+
- */
-export declare function be_kevent(kq: number, changelist: (SDKHandle) | null, nchanges: number, eventlist: (SDKHandle) | null, nevents: number, be_flags: number): number;
-/**
- * func be_kevent64(_ kq: Int32, _ changelist: UnsafePointer<kevent64_s>!, _ nchanges: Int32, _ eventlist: UnsafeMutablePointer<kevent64_s>!, _ nevents: Int32, _ flags: UInt32) -> Int32
- * @availability iOS 18.4+
- */
-export declare function be_kevent64(kq: number, changelist: (SDKHandle) | null, nchanges: number, eventlist: (SDKHandle) | null, nevents: number, flags: number): number;
-/** var BE_JIT_WRITE_PROTECT_TAG: Int { get } */
-export declare const BE_JIT_WRITE_PROTECT_TAG: number;
-/** var BE_KEVENT_NO_FLAGS: Int32 { get } */
-export declare const BE_KEVENT_NO_FLAGS: number;
-/** var BE_KEVENT_RETURN_IMMEDIATELY: Int32 { get } */
-export declare const BE_KEVENT_RETURN_IMMEDIATELY: number;
-export {};
 
 ```
 
-### Core Architecture Module: `packages/one/types/packages/one/native/apple/sdk/ios-types/BrowserEngineKit.d.ts`
+### Core Architecture Module: `packages/one/types/packages/one/native/android/sdk/types/android.icu.util.d.ts`
 ```
-// generated by bun run generate:ios-types; do not edit
-import { SDKHandle, type Implements, type NativeMap, type NativeError } from "../../../../src/platform/sdk/index.js";
-import type { AVCaptureSession as _AVFoundation_AVCaptureSession } from "../dist/ios-types/AVFoundation.js";
-import type { CVBuffer as _CoreVideo_CVBuffer } from "../dist/ios-types/CoreVideo.js";
-import type { Progress as _Foundation_Progress, NSAttributedString as _Foundation_NSAttributedString, NSValue as _Foundation_NSValue, NSAttributedString_Key as _Foundation_NSAttributedString_Key, NSXPCConnection as _Foundation_NSXPCConnection } from "../dist/ios-types/Foundation.js";
-import type { Selector as _ObjectiveC_Selector, NSObject as _ObjectiveC_NSObject } from "../dist/ios-types/ObjectiveC.js";
-import type { CALayer as _QuartzCore_CALayer } from "../dist/ios-types/QuartzCore.js";
-import type { UIAccessibility_Notification as _UIKit_UIAccessibility_Notification, UIAccessibilityTraits as _UIKit_UIAccessibilityTraits, UITextContentType as _UIKit_UITextContentType, UIContextMenuConfiguration as _UIKit_UIContextMenuConfiguration, UIDragInteraction as _UIKit_UIDragInteraction, UIDragItem as _UIKit_UIDragItem, UIDropOperation as _UIKit_UIDropOperation, UIKey as _UIKit_UIKey, UIScrollView as _UIKit_UIScrollView, UIView as _UIKit_UIView, UITextGranularity as _UIKit_UITextGranularity, UITextLayoutDirection as _UIKit_UITextLayoutDirection, UITextStorageDirection as _UIKit_UITextStorageDirection, UITextRange as _UIKit_UITextRange, UITextPosition as _UIKit_UITextPosition, NSWritingDirection as _UIKit_NSWritingDirection, UITextSelectionRect as _UIKit_UITextSelectionRect, UIEditMenuArrowDirection as _UIKit_UIEditMenuArrowDirection, UIGestureRecognizer_State as _UIKit_UIGestureRecognizer_State, UITextPlaceholder as _UIKit_UITextPlaceholder, UIContextMenuInteraction as _UIKit_UIContextMenuInteraction, UITextSelectionDisplayInteraction as _UIKit_UITextSelectionDisplayInteraction } from "../dist/ios-types/UIKit.js";
-import type { UTType as _UniformTypeIdentifiers_UTType } from "../dist/ios-types/UniformTypeIdentifiers.js";
-type $SDK0 = {
-    x: number;
-    y: number;
-    width: number;
-    height: number;
-};
-type $SDK1 = (BEAccessibilityTextMarker_Range) | null;
-type $SDK2 = (BEAccessibilityTextMarker) | null;
-type $SDK3 = {
-    x: number;
-    y: number;
-};
-type $SDK11 = (_Foundation_NSAttributedString) | null;
-type $SDK13 = Array<_UIKit_UITextSelectionRect>;
-type $SDK17 = {
-    width: number;
-    height: number;
-};
-type $SDK21 = ((arg0: boolean, arg1: (ArrayBuffer) | null) => void);
-type $SDK24 = ((arg0: SDKHandle, arg1: ArrayBuffer) => void);
-type $SDK29 = Array<RestrictedSandboxRevision>;
-/** struct BEAccessibility */
-export declare class BEAccessibility extends SDKHandle {
-    /**
-     * static var selectionChangedNotification: UIAccessibility.Notification
-     * @availability iOS 18.0+
-     */
-    static get selectionChangedNotification(): _UIKit_UIAccessibility_Notification;
-    static set selectionChangedNotification(value: _UIKit_UIAccessibility_Notification);
-    /**
-     * static var menuItem: UIAccessibilityTraits
-     * @availability iOS 18.0+
-     */
-    static get menuItem(): _UIKit_UIAccessibilityTraits;
-    static set menuItem(value: _UIKit_UIAccessibilityTraits);
-    /**
-     * static var popUpButton: UIAccessibilityTraits
-     * @availability iOS 18.0+
-     */
-    static get popUpButton(): _UIKit_UIAccessibilityTraits;
-    static set popUpButton(value: _UIKit_UIAccessibilityTraits);
-    /**
-     * static var radioButton: UIAccessibilityTraits
-     * @availability iOS 18.0+
-     */
-    static get radioButton(): _UIKit_UIAccessibilityTraits;
-    static set radioButton(value: _UIKit_UIAccessibilityTraits);
-    /**
-     * static var readOnly: UIAccessibilityTraits
-     * @availability iOS 18.0+
-     */
-    static get readOnly(): _UIKit_UIAccessibilityTraits;
-    static set readOnly(value: _UIKit_UIAccessibilityTraits);
-    /**
-     * static var visited: UIAccessibilityTraits
-     * @availability iOS 18.0+
-     */
-    static get visited(): _UIKit_UIAccessibilityTraits;
-    static set visited(value: _UIKit_UIAccessibilityTraits);
-    /**
-     * static var valueChangedNotification: UIAccessibility.Notification
-     * @availability iOS 18.0+
-     */
-    static get valueChangedNotification(): _UIKit_UIAccessibility_Notification;
-    static set valueChangedNotification(value: _UIKit_UIAccessibility_Notification);
-    readonly $type: {
-        "c:@S@BEAccessibility": true;
-    };
+// generated by native/android/sdk-generator/generate.ts; do not edit
+import type { BigDecimal as android_icu_math_BigDecimal } from "./android.icu.math.js"
+import type { DateFormat as android_icu_text_DateFormat } from "./android.icu.text.js"
+import type { Cloneable as java_lang_Cloneable, Enum as java_lang_Enum, Number as java_lang_Number, Object as java_lang_Object, RuntimeException as java_lang_RuntimeException, Throwable as java_lang_Throwable } from "./java.lang.js"
+import type { Collection as java_util_Collection, Currency as java_util_Currency, Date as java_util_Date, Iterator as java_util_Iterator, List as java_util_List, Locale as java_util_Locale, Set as java_util_Set } from "./java.util.js"
+type $Implement<T> = T | Partial<T>
+/** @since API 24 */ export declare class BuddhistCalendar extends GregorianCalendar {
+  constructor()
+  constructor(zone: TimeZone)
+  constructor(zone: TimeZone, locale: ULocale)
+  constructor(zone: TimeZone, aLocale: java_util_Locale)
+  constructor(locale: ULocale)
+  constructor(year: number, month: number, date: number)
+  constructor(year: number, month: number, date: number, hour: number, minute: number, second: number)
+  constructor(date: java_util_Date)
+  constructor(aLocale: java_util_Locale)
+  compareTo(that: Calendar) : number
+  compareTo(o: Calendar) : number
+  equals(obj: unknown) : boolean
+  getActualMaximum(field: number) : number
+  getActualMinimum(field: number) : number
+  getType() : string
+  hashCode() : number
+  isEquivalentTo(other: Calendar) : boolean
+  roll(field: number, amount: number) : void
+  roll(field: number, up: boolean) : void
+  toString() : string
+  static readonly BE: 0
 }
-/**
- * struct BEAccessibilityContainerType
- * @availability iOS 18.0+
- */
-export type BEAccessibilityContainerType = Array<"landmark" | "table" | "list" | "fieldset" | "dialog" | "tree" | "frame" | "article" | "semanticGroup" | "scrollArea" | "alert" | "descriptionList">;
-export declare const BEAccessibilityContainerType: {
-    /**
-     * static var alert: BEAccessibilityContainerType { get }
-     * @availability iOS 18.0+
-     */
-    readonly alert: BEAccessibilityContainerType;
-    /**
-     * static var article: BEAccessibilityContainerType { get }
-     * @availability iOS 18.0+
-     */
-    readonly article: BEAccessibilityContainerType;
-    /**
-     * static var descriptionList: BEAccessibilityContainerType { get }
-     * @availability iOS 18.0+
-     */
-    readonly descriptionList: BEAccessibilityContainerType;
-    /**
-     * static var dialog: BEAccessibilityContainerType { get }
-     * @availability iOS 18.0+
-     */
-    readonly dialog: BEAccessibilityContainerType;
-    /**
-     * static var fieldset: BEAccessibilityContainerType { get }
-     * @availability iOS 18.0+
-     */
-    readonly fieldset: BEAccessibilityContainerType;
-    /**
-     * static var frame: BEAccessibilityContainerType { get }
-     * @availability iOS 18.0+
-     */
-    readonly frame: BEAccessibilityContainerType;
-    /**
-     * static var landmark: BEAccessibilityContainerType { get }
-     * @availability iOS 18.0+
-     */
-    readonly landmark: BEAccessibilityContainerType;
-    /**
-     * static var list: BEAccessibilityContainerType { get }
-     * @availability iOS 18.0+
-     */
-    readonly list: BEAccessibilityContainerType;
-    /**
-     * static var scrollArea: BEAccessibilityContainerType { get }
-     * @availability iOS 18.0+
-     */
-    readonly scrollArea: BEAccessibilityContainerType;
-    /**
-     * static var semanticGroup: BEAccessibilityContainerType { get }
-     * @availability iOS 18.0+
-     */
-    readonly semanticGroup: BEAccessibilityContainerType;
-    /**
-     * static var table: BEAccessibilityContainerType { get }
-     * @availability iOS 18.0+
-     */
-    readonly table: BEAccessibilityContainerType;
-    /**
-     * static var tree: BEAccessibilityContainerType { get }
-     * @availability iOS 18.0+
-     */
-    readonly tree: BEAccessibilityContainerType;
-    /**
-     * init(rawValue: UInt)
-     * @availability iOS 18.0+
-     */
-    init(rawValue: number): BEAccessibilityContainerType;
-};
-/**
- * enum BEAccessibilityOrientation
- * @availability iOS 27.0+
- */
-export type BEAccessibilityOrientation = "unknown" | "vertical" | "horizontal";
-export declare const BEAccessibilityOrientation: {
-    /**
-     * init?(rawValue: Int)
-     * @availability iOS 27.0+
-     */
-    init(rawValue: number): (BEAccessibilityOrientation) | null;
-};
-/**
- * enum BEAccessibilityPressedState
- * @availability iOS 18.0+
- */
-export type BEAccessibilityPressedState = "undefined" | "false" | "true" | "mixed";
-export declare const BEAccessibilityPressedState: {
-    /**
-     * init?(rawValue: Int)
-     * @availability iOS 18.0+
-     */
-    init(rawValue: number): (BEAccessibilityPressedState) | null;
-};
-/**
- * class BEAccessibilityRemoteElement
- * @availability iOS 26.0+
- */
-export declare class BEAccessibilityRemoteElement extends SDKHandle {
-    /**
-     * init(identifier: String, hostPid: pid_t)
-     * @availability iOS 26.0+
-     */
-    static init(identifier: string, hostPid: SDKHandle): BEAccessibilityRemoteElement;
-    readonly $type: {
-        "c:objc(cs)BEAccessibilityRemoteElement": true;
-        "c:objc(cs)NSObject": true;
-    };
+/** @since API 24 */ export declare abstract class Calendar extends java_lang_Object {
+  protected constructor()
+  add(field: number, amount: number) : void
+  after(when: unknown) : boolean
+  before(when: unknown) : boolean
+  clear() : void
+  clear(field: number) : void
+  clone() : any
+  compareTo(that: Calendar) : number
+  compareTo(o: Calendar) : number
+  equals(obj: unknown) : boolean
+  fieldDifference(when: java_util_Date, field: number) : number
+  get(field: number) : number
+  getActualMaximum(field: number) : number
+  getActualMinimum(field: number) : number
+  getDateTimeFormat(dateStyle: number, timeStyle: number, loc: ULocale) : android_icu_text_DateFormat
+  getDateTimeFormat(dateStyle: number, timeStyle: number, loc: java_util_Locale) : android_icu_text_DateFormat
+  getDisplayName(loc: ULocale) : string
+  getDisplayName(loc: java_util_Locale) : string
+  getFieldCount() : number
+  getFirstDayOfWeek() : number
+  getGreatestMinimum(field: number) : number
+  getLeastMaximum(field: number) : number
+  getMaximum(field: number) : number
+  getMinimalDaysInFirstWeek() : number
+  getMinimum(field: number) : number
+  getRepeatedWallTimeOption() : number
+  getSkippedWallTimeOption() : number
+  /** @since API 36 */ getTemporalMonthCode() : string
+  getTime() : java_util_Date
+  getTimeInMillis() : number
+  getTimeZone() : TimeZone
+  getType() : string
+  getWeekData() : Calendar_WeekData
+  hashCode() : number
+  /** @since API 36 */ inTemporalLeapYear() : boolean
+  isEquivalentTo(other: Calendar) : boolean
+  isLenient() : boolean
+  isSet(field: number) : boolean
+  isWeekend() : boolean
+  isWeekend(date: java_util_Date) : boolean
+  roll(field: number, up: boolean) : void
+  roll(field: number, amount: number) : void
+  set(field: number, value: number) : void
+  set(year: number, month: number, date: number) : void
+  set(year: number, month: number, date: number, hour: number, minute: number) : void
+  set(year: number, month: number, date: number, hour: number, minute: number, second: number) : void
+  setFirstDayOfWeek(value: number) : void
+  setLenient(lenient: boolean) : void
+  setMinimalDaysInFirstWeek(value: number) : void
+  setRepeatedWallTimeOption(option: number) : void
+  setSkippedWallTimeOption(option: number) : void
+  /** @since API 36 */ setTemporalMonthCode(temporalMonth: string) : void
+  setTime(date: java_util_Date) : void
+  setTimeInMillis(millis: number) : void
+  setTimeZone(value: TimeZone) : void
+  setWeekData(wdata: Calendar_WeekData) : Calendar
+  toString() : string
+  static getAvailableLocales() : java_util_Locale[]
+  static getInstance() : Calendar
+  static getInstance(zone: TimeZone) : Calendar
+  static getInstance(zone: TimeZone, locale: ULocale) : Calendar
+  static getInstance(zone: TimeZone, aLocale: java_util_Locale) : Calendar
+  static getInstance(locale: ULocale) : Calendar
+  static getInstance(aLocale: java_util_Locale) : Calendar
+  static getKeywordValuesForLocale(key: string, locale: ULocale, commonlyUsed: boolean) : string[]
+  static getWeekDataForRegion(region: string) : Calendar_WeekData
+  static readonly AM: 0
+  static readonly AM_PM: 9
+  static readonly APRIL: 3
+  static readonly AUGUST: 7
+  static readonly DATE: 5
+  static readonly DAY_OF_MONTH: 5
+  static readonly DAY_OF_WEEK: 7
+  static readonly DAY_OF_WEEK_IN_MONTH: 8
+  static readonly DAY_OF_YEAR: 6
+  static readonly DECEMBER: 11
+  static readonly DOW_LOCAL: 18
+  static readonly DST_OFFSET: 16
+  static readonly ERA: 0
+  static readonly EXTENDED_YEAR: 19
+  static readonly FEBRUARY: 1
+  static readonly FRIDAY: 6
+  static readonly HOUR: 10
+  static readonly HOUR_OF_DAY: 11
+  static readonly IS_LEAP_MONTH: 22
+  static readonly JANUARY: 0
+  static readonly JULIAN_DAY: 20
+  static readonly JULY: 6
+  static readonly JUNE: 5
+  static readonly MARCH: 2
+  static readonly MAY: 4
+  static readonly MILLISECOND: 14
+  static readonly MILLISECONDS_IN_DAY: 21
+  static readonly MINUTE: 12
+  static readonly MONDAY: 2
+  static readonly MONTH: 2
+  static readonly NOVEMBER: 10
+  static readonly OCTOBER: 9
+  static /** @since API 36 */ readonly ORDINAL_MONTH: 23
+  static readonly PM: 1
+  static readonly SATURDAY: 7
+  static readonly SECOND: 13
+  static readonly SEPTEMBER: 8
+  static readonly SUNDAY: 1
+  static readonly THURSDAY: 5
+  static readonly TUESDAY: 3
+  static readonly UNDECIMBER: 12
+  static readonly WALLTIME_FIRST: 1
+  static readonly WALLTIME_LAST: 0
+  static readonly WALLTIME_NEXT_VALID: 2
+  static readonly WEDNESDAY: 4
+  static readonly WEEK_OF_MONTH: 4
+  static readonly WEEK_OF_YEAR: 3
+  static readonly YEAR: 1
+  static readonly YEAR_WOY: 17
+  static readonly ZONE_OFFSET: 15
 }
-/**
- * class BEAccessibilityRemoteHostElement
- * @availability iOS 26.0+
- */
-export declare class BEAccessibilityRemoteHostElement extends SDKHandle {
-    /**
-     * init(identifier: String, remotePid: pid_t)
-     * @availability iOS 26.0+
-     */
-    static init(identifier: string, remotePid: SDKHandle): BEAccessibilityRemoteHostElement;
-    /**
-     * weak var accessibilityContainer: AnyObject? { get set }
-     * @availability iOS 26.0+
-     */
-    get accessibilityContainer(): (unknown) | null;
-    set accessibilityContainer(value: (unknown) | null);
-    readonly $type: {
-        "c:objc(cs)BEAccessibilityRemoteHostElement": true;
-        "c:objc(cs)NSObject": true;
-    };
-    readonly $observable: {
-        "accessibilityContainer": true;
-    };
+/** @since API 24 */ export declare class Calendar_WeekData extends java_lang_Object {
+  constructor(fdow: number, mdifw: number, weekendOnset: number, weekendOnsetMillis: number, weekendCease: number, weekendCeaseMillis: number)
+  equals(other: unknown) : boolean
+  equals(obj: unknown) : boolean
+  hashCode() : number
+  toString() : string
+  readonly firstDayOfWeek: number
+  readonly minimalDaysInFirstWeek: number
+  readonly weekendCease: number
+  readonly weekendCeaseMillis: number
+  readonly weekendOnset: number
+  readonly weekendOnsetMillis: number
 }
-/**
- * class BEAccessibilityTextMarker
- * @availability iOS 18.2+
- */
-export declare class BEAccessibilityTextMarker extends SDKHandle {
-    /** init() */
-    static init(): BEAccessibilityTextMarker;
-    readonly $type: {
-        "c:objc(cs)BEAccessibilityTextMarker": true;
-        "c:objc(cs)NSObject": true;
-    };
+/** @since API 24 */ export declare class ChineseCalendar extends Calendar {
+  constructor()
+  constructor(zone: TimeZone)
+  constructor(zone: TimeZone, locale: ULocale)
+  constructor(zone: TimeZone, aLocale: java_util_Locale)
+  constructor(locale: ULocale)
+  constructor(year: number, month: number, isLeapMonth: number, date: number)
+  constructor(era: number, year: number, month: number, isLeapMonth: number, date: number)
+  constructor(year: number, month: number, isLeapMonth: number, date: number, hour: number, minute: number, second: number)
+  constructor(era: number, year: number, month: number, isLeapMonth: number, date: number, hour: number, minute: number, second: number)
+  constructor(date: java_util_Date)
+  constructor(aLocale: java_util_Locale)
+  add(field: number, amount: number) : void
+  compareTo(that: Calendar) : number
+  compareTo(o: Calendar) : number
+  equals(obj: unknown) : boolean
+  getActualMaximum(field: number) : number
+  getTemporalMonthCode() : string
+  getType() : string
+  hashCode() : number
+  inTemporalLeapYear() : boolean
+  roll(field: number, amount: number) : void
+  roll(field: number, up: boolean) : void
+  setTemporalMonthCode(temporalMonth: string) : void
+  toString() : string
 }
-/**
- * class Range
- * @availability iOS 18.2+
- */
-export declare class BEAccessibilityTextMarker_Range extends SDKHandle {
-    /** init() */
-    static init(): BEAccessibilityTextMarker_Range;
-    /**
-     * var endMarker: BEAccessibilityTextMarker { get set }
-     * @availability iOS 18.2+
-     */
-    get endMarker(): BEAccessibilityTextMarker;
-    set endMarker(value: BEAccessibilityTextMarker);
-    /**
-     * var startMarker: BEAccessibilityTextMarker { get set }
-     * @availability iOS 18.2+
-     */
-    get startMarker(): BEAccessibilityTextMarker;
-    set startMarker(value: BEAccessibilityTextMarker);
-    readonly $type: {
-        "c:objc(cs)BEAccessibilityTextMarkerRange": true;
-        "c:objc(cs)NSObject": true;
-    };
-    readonly $observable: {
-        "endMarker": true;
-        "startMarker": t
+/** @since API 24 */ export declare class CopticCalendar extends Calendar {
+  constructor()
+  constructor(zone: TimeZone)
+  constructor(zone: TimeZone, locale: ULocale)
+  constructor(zone: TimeZone, aLocale: java_util_Locale)
+  constructor(locale: ULocale)
+  constructor(year: number, month: number, date: number)
+  constructor(year: number, month: number, date: number, hour: number, minute: number, second: number)
+  constructor(date: java_util_Date)
+  constructor(aLocale: java_util_Locale)
+  compareTo(that: Calendar) : number
+  compareTo(o: Calendar) : number
+  equals(obj: unknown) : boolean
+  getTemporalMonthCode() : string
+  getType() : string
+  hashCode() : number
+  setTemporalMonthCode(temporalMonth: string) : void
+  toString() : string
+  static readonly AMSHIR: 5
+  static readonly BABA: 1
+  static readonly BARAMHAT: 6
+  static readonly BARAMOUDA: 7
+  static readonly BASHANS: 8
+  static readonly EPEP: 10
+  static readonly HATOR: 2
+  static readonly KIAHK: 3
+  static readonly MESRA: 11
+  static readonly NASIE: 12
+  static readonly PAONA: 9
+  static readonly TOBA: 4
+  static readonly TOUT: 0
+}
+/** @since API 24 */ export declare class Currency extends MeasureUnit {
+  protected constructor()
+  equals(rhs: unknown) : boolean
+  equals(obj: unknown) : boolean
+  getCurrencyCode() : string
+  getDefaultFractionDigits() : number
+  getDefaultFractionDigits(Usage: Currency_CurrencyUsage) : number
+  getDisplayName() : string
+  getDisplayName(locale: java_util_Locale) : string
+  getName(locale: ULocale, nameStyle: number, isChoiceFormat: boolean[]) : string
+  getName(locale: ULocale, nameStyle: number, pluralCount: string, isChoiceFormat: boolean[]) : string
+  getName(locale: java_util_Locale, nameStyle: number, isChoiceFormat: boolean[]) : string
+  getName(locale: java_util_Locale, nameStyle: number, pluralCount: string, isChoiceFormat: boolean[]) : string
+  getNumericCode() : number
+  g
 ```
 
-### Core Architecture Module: `packages/one/types/packages/one/native/apple/sdk/ios-types/CoreAudio.d.ts`
+### Core Architecture Module: `packages/one/types/packages/one/native/android/sdk/types/android.renderscript.d.ts`
 ```
-// generated by bun run generate:ios-types; do not edit
-import { SDKHandle } from "../../../../src/platform/sdk/index.js";
-import type { AudioBuffer as _CoreAudioTypes_AudioBuffer, AudioChannelDescription as _CoreAudioTypes_AudioChannelDescription, AudioChannelBitmap as _CoreAudioTypes_AudioChannelBitmap } from "../dist/ios-types/CoreAudioTypes.js";
-type $SDK0 = ((arg0: SDKHandle) => unknown);
-export declare class AudioBuffer extends SDKHandle {
-    /** init<Element>(_ typedBuffer: UnsafeMutableBufferPointer<Element>, numberOfChannels: Int) */
-    static init(typedBuffer: unknown[], numberOfChannels: number): _CoreAudioTypes_AudioBuffer;
-    readonly $type: {
-        "c:@S@AudioBuffer": true;
-    };
+// generated by native/android/sdk-generator/generate.ts; do not edit
+import type { Context as android_content_Context } from "./android.content.js"
+import type { Resources as android_content_res_Resources } from "./android.content.res.js"
+import type { Bitmap as android_graphics_Bitmap } from "./android.graphics.js"
+import type { Surface as android_view_Surface } from "./android.view.js"
+import type { Enum as java_lang_Enum, Object as java_lang_Object, RuntimeException as java_lang_RuntimeException } from "./java.lang.js"
+import type { ByteBuffer as java_nio_ByteBuffer } from "./java.nio.js"
+type $Implement<T> = T | Partial<T>
+/** @since API 11 @deprecated */ export declare class Allocation extends BaseObj {
+  protected constructor()
+  /** @since API 14 @deprecated */ copy1DRangeFrom(off: number, count: number, data: Allocation, dataOff: number) : void
+  /** @deprecated */ copy1DRangeFrom(off: number, count: number, d: number[]) : void
+  /** @since API 21 @deprecated */ copy1DRangeFrom(off: number, count: number, array: unknown) : void
+  /** @deprecated */ copy1DRangeFromUnchecked(off: number, count: number, d: number[]) : void
+  /** @since API 21 @deprecated */ copy1DRangeFromUnchecked(off: number, count: number, array: unknown) : void
+  /** @since API 23 @deprecated */ copy1DRangeTo(off: number, count: number, d: number[]) : void
+  /** @since API 23 @deprecated */ copy1DRangeTo(off: number, count: number, array: unknown) : void
+  /** @since API 23 @deprecated */ copy1DRangeToUnchecked(off: number, count: number, d: number[]) : void
+  /** @since API 23 @deprecated */ copy1DRangeToUnchecked(off: number, count: number, array: unknown) : void
+  /** @deprecated */ copy2DRangeFrom(xoff: number, yoff: number, data: android_graphics_Bitmap) : void
+  /** @since API 14 @deprecated */ copy2DRangeFrom(xoff: number, yoff: number, w: number, h: number, data: Allocation, dataXoff: number, dataYoff: number) : void
+  /** @deprecated */ copy2DRangeFrom(xoff: number, yoff: number, w: number, h: number, data: number[]) : void
+  /** @since API 21 @deprecated */ copy2DRangeFrom(xoff: number, yoff: number, w: number, h: number, array: unknown) : void
+  /** @since API 23 @deprecated */ copy2DRangeTo(xoff: number, yoff: number, w: number, h: number, data: number[]) : void
+  /** @since API 23 @deprecated */ copy2DRangeTo(xoff: number, yoff: number, w: number, h: number, array: unknown) : void
+  /** @since API 23 @deprecated */ copy3DRangeFrom(xoff: number, yoff: number, zoff: number, w: number, h: number, d: number, data: Allocation, dataXoff: number, dataYoff: number, dataZoff: number) : void
+  /** @since API 23 @deprecated */ copy3DRangeFrom(xoff: number, yoff: number, zoff: number, w: number, h: number, d: number, array: unknown) : void
+  /** @since API 23 @deprecated */ copy3DRangeTo(xoff: number, yoff: number, zoff: number, w: number, h: number, d: number, array: unknown) : void
+  /** @deprecated */ copyFrom(b: android_graphics_Bitmap) : void
+  /** @since API 18 @deprecated */ copyFrom(a: Allocation) : void
+  /** @deprecated */ copyFrom(d: BaseObj[]) : void
+  /** @deprecated */ copyFrom(d: number[]) : void
+  /** @since API 21 @deprecated */ copyFrom(array: unknown) : void
+  /** @deprecated */ copyFromUnchecked(d: number[]) : void
+  /** @since API 21 @deprecated */ copyFromUnchecked(array: unknown) : void
+  /** @deprecated */ copyTo(b: android_graphics_Bitmap) : void
+  /** @deprecated */ copyTo(d: number[]) : void
+  /** @since API 21 @deprecated */ copyTo(array: unknown) : void
+  /** @deprecated */ destroy() : void
+  equals(obj: unknown) : boolean
+  /** @deprecated */ generateMipmaps() : void
+  /** @since API 24 @deprecated */ getByteBuffer() : java_nio_ByteBuffer
+  /** @since API 16 @deprecated */ getBytesSize() : number
+  /** @since API 16 @deprecated */ getElement() : Element
+  /** @since API 24 @deprecated */ getStride() : number
+  /** @since API 16 @deprecated */ getSurface() : android_view_Surface
+  /** @since API 24 @deprecated */ getTimeStamp() : number
+  /** @deprecated */ getType() : Type
+  /** @since API 16 @deprecated */ getUsage() : number
+  hashCode() : number
+  /** @since API 16 @deprecated */ ioReceive() : void
+  /** @since API 16 @deprecated */ ioSend() : void
+  /** @deprecated */ resize(dimX: number) : void
+  /** @since API 23 @deprecated */ setAutoPadding(useAutoPadding: boolean) : void
+  /** @deprecated */ setFromFieldPacker(xoff: number, fp: FieldPacker) : void
+  /** @deprecated */ setFromFieldPacker(xoff: number, component_number: number, fp: FieldPacker) : void
+  /** @since API 23 @deprecated */ setFromFieldPacker(xoff: number, yoff: number, zoff: number, component_number: number, fp: FieldPacker) : void
+  /** @since API 19 @deprecated */ setOnBufferAvailableListener(callback: $Implement<Allocation_OnBufferAvailableListener> | ((a: Allocation) => void)) : void
+  /** @since API 16 @deprecated */ setSurface(sur: android_view_Surface) : void
+  /** @deprecated */ syncAll(srcLocation: number) : void
+  /** @since API 24 @deprecated */ static createAllocations(rs: RenderScript, t: Type, usage: number, numAlloc: number) : Allocation[]
+  /** @deprecated */ static createCubemapFromBitmap(rs: RenderScript, b: android_graphics_Bitmap) : Allocation
+  /** @deprecated */ static createCubemapFromBitmap(rs: RenderScript, b: android_graphics_Bitmap, mips: Allocation_MipmapControl, usage: number) : Allocation
+  /** @deprecated */ static createCubemapFromCubeFaces(rs: RenderScript, xpos: android_graphics_Bitmap, xneg: android_graphics_Bitmap, ypos: android_graphics_Bitmap, yneg: android_graphics_Bitmap, zpos: android_graphics_Bitmap, zneg: android_graphics_Bitmap) : Allocation
+  /** @deprecated */ static createCubemapFromCubeFaces(rs: RenderScript, xpos: android_graphics_Bitmap, xneg: android_graphics_Bitmap, ypos: android_graphics_Bitmap, yneg: android_graphics_Bitmap, zpos: android_graphics_Bitmap, zneg: android_graphics_Bitmap, mips: Allocation_MipmapControl, usage: number) : Allocation
+  /** @deprecated */ static createFromBitmap(rs: RenderScript, b: android_graphics_Bitmap) : Allocation
+  /** @deprecated */ static createFromBitmap(rs: RenderScript, b: android_graphics_Bitmap, mips: Allocation_MipmapControl, usage: number) : Allocation
+  /** @deprecated */ static createFromBitmapResource(rs: RenderScript, res: android_content_res_Resources, id: number) : Allocation
+  /** @deprecated */ static createFromBitmapResource(rs: RenderScript, res: android_content_res_Resources, id: number, mips: Allocation_MipmapControl, usage: number) : Allocation
+  /** @deprecated */ static createFromString(rs: RenderScript, str: string, usage: number) : Allocation
+  /** @deprecated */ static createSized(rs: RenderScript, e: Element, count: number) : Allocation
+  /** @deprecated */ static createSized(rs: RenderScript, e: Element, count: number, usage: number) : Allocation
+  /** @deprecated */ static createTyped(rs: RenderScript, type: Type) : Allocation
+  /** @deprecated */ static createTyped(rs: RenderScript, type: Type, mips: Allocation_MipmapControl, usage: number) : Allocation
+  /** @deprecated */ static createTyped(rs: RenderScript, type: Type, usage: number) : Allocation
+  static /** @deprecated */ readonly USAGE_GRAPHICS_CONSTANTS: 8
+  static /** @since API 14 @deprecated */ readonly USAGE_GRAPHICS_RENDER_TARGET: 16
+  static /** @deprecated */ readonly USAGE_GRAPHICS_TEXTURE: 2
+  static /** @deprecated */ readonly USAGE_GRAPHICS_VERTEX: 4
+  static /** @since API 16 @deprecated */ readonly USAGE_IO_INPUT: 32
+  static /** @since API 16 @deprecated */ readonly USAGE_IO_OUTPUT: 64
+  static /** @deprecated */ readonly USAGE_SCRIPT: 1
+  static /** @since API 18 @deprecated */ readonly USAGE_SHARED: 128
 }
-export declare class AudioBufferList extends SDKHandle {
-    /** static func sizeInBytes(maximumBuffers: Int) -> Int */
-    static sizeInBytes(maximumBuffers: number): number;
-    /** static func allocate(maximumBuffers: Int) -> UnsafeMutableAudioBufferListPointer */
-    static allocate(maximumBuffers: number): UnsafeMutableAudioBufferListPointer;
-    readonly $type: {
-        "c:@S@AudioBufferList": true;
-    };
+/** @since API 11 @deprecated */ export declare class Allocation_MipmapControl extends java_lang_Enum<Allocation_MipmapControl> {
+  protected constructor()
+  compareTo(o: Allocation_MipmapControl) : number
+  equals(other: unknown) : boolean
+  equals(obj: unknown) : boolean
+  hashCode() : number
+  toString() : string
+  static readonly MIPMAP_FULL: Allocation_MipmapControl
+  static readonly MIPMAP_NONE: Allocation_MipmapControl
+  static readonly MIPMAP_ON_SYNC_TO_TEXTURE: Allocation_MipmapControl
 }
-export declare class AudioChannelLayout extends SDKHandle {
-    /**
-     * static func sizeInBytes(maximumDescriptions: Int) -> Int
-     * @availability iOS 13.0+
-     */
-    static sizeInBytes(maximumDescriptions: number): number;
-    readonly $type: {
-        "c:@S@AudioChannelLayout": true;
-    };
+/** @since API 19 @deprecated */ export interface Allocation_OnBufferAvailableListener extends java_lang_Object {
+  /** @deprecated */ onBufferAvailable(a: Allocation) : void
 }
-/**
- * struct UnsafeMutablePointer
- * @availability iOS 13.0+
- */
-export declare class AudioChannelLayout_UnsafeMutablePointer extends SDKHandle {
-    /**
-     * var unsafePointer: UnsafePointer<AudioChannelLayout> { get }
-     * @availability iOS 13.0+
-     */
-    get unsafePointer(): SDKHandle;
-    /**
-     * var unsafeMutablePointer: UnsafeMutablePointer<AudioChannelLayout>
-     * @availability iOS 13.0+
-     */
-    get unsafeMutablePointer(): SDKHandle;
-    set unsafeMutablePointer(value: SDKHandle);
-    /**
-     * var startIndex: Int { get }
-     * @availability iOS 13.0+
-     */
-    get startIndex(): number;
-    /**
-     * var count: Int { get nonmutating set }
-     * @availability iOS 13.0+
-     */
-    get count(): number;
-    set count(value: number);
-    /**
-     * var endIndex: Int { get }
-     * @availability iOS 13.0+
-     */
-    get endIndex(): number;
-    /**
-     * init?(_ p: UnsafeMutablePointer<AudioChannelLayout>?)
-     * @availability iOS 13.0+
-     */
-    static init(p?: (SDKHandle) | null): (AudioChannelLayout_UnsafeMutablePointer) | null;
-    /**
-     * init(_ p: UnsafeMutablePointer<AudioChannelLayout>)
-     * @availability iOS 13.0+
-     */
-    static init253(p: SDKHandle): AudioChannelLayout_UnsafeMutablePointer;
-    /**
-     * subscript(index: AudioChannelLayout.UnsafeMutablePointer.Index) -> AudioChannelLayout.UnsafeMutablePointer.Element { get nonmutating set }
-     * @availability iOS 13.0+
-     */
-    subscript(index: number): _CoreAudioTypes_AudioChannelDescription;
-    readonly $type: {
-        "s:So18AudioChannelLayoutV04CoreA0E20UnsafeMutablePointerV": true;
-    };
+export declare const Allocation_OnBufferAvailableListener: {
+  [Symbol.hasInstance](value: unknown): value is Allocation_OnBufferAvailableListener
 }
-/**
- * typealias Element = AudioChannelDescription
- * @availability iOS 13.0+
- */
-export type AudioChannelLayout_UnsafeMutablePointer_Element = _CoreAudioTypes_AudioChannelDescription;
-/**
- * typealias Index = Int
- * @availability iOS 13.0+
- */
-export type AudioChannelLayout_UnsafeMutablePointer_Index = number;
-/**
- * typealias Indices = Range<Int>
- * @availability iOS 13.0+
- */
-export type AudioChannelLayout_UnsafeMutablePointer_Indices = SDKHandle;
-/**
- * typealias Iterator = IndexingIterator<AudioChannelLayout.UnsafeMutablePointer>
- * @availability iOS 13.0+
- */
-export type AudioChannelLayout_UnsafeMutablePointer_Iterator = unknown;
-/**
- * typealias SubSequence = Slice<AudioChannelLayout.UnsafeMutablePointer>
- * @availability iOS 13.0+
- */
-export type AudioChannelLayout_UnsafeMutablePointer_SubSequence = unknown;
-/**
- * struct UnsafePointer
- * @availability iOS 13.0+
- */
-export declare class AudioChannelLayout_UnsafePointer extends SDKHandle {
-    /**
-     * var unsafePointer: UnsafePointer<AudioChannelLayout>
-     * @availability iOS 13.0+
-     */
-    get unsafePointer(): SDKHandle;
-    set unsafePointer(value: SDKHandle);
-    /**
-     * var startIndex: Int { get }
-     * @availability iOS 13.0+
-     */
-    get startIndex(): number;
-    /**
-     * var count: Int { get }
-     * @availability iOS 13.0+
-     */
-    get count(): number;
-    /**
-     * var endIndex: Int { get }
-     * @availability iOS 13.0+
-     */
-    get endIndex(): number;
-    /**
-     * init(_ p: UnsafePointer<AudioChannelLayout>)
-     * @availability iOS 13.0+
-     */
-    static init(p: SDKHandle): AudioChannelLayout_UnsafePointer;
-    /**
-     * init?(_ p: UnsafePointer<AudioChannelLayout>?)
-     * @availability iOS 13.0+
-     */
-    static init69219(p?: (SDKHandle) | null): (AudioChannelLayout_UnsafePointer) | null;
-    /**
-     * subscript(index: AudioChannelLayout.UnsafePointer.Index) -> AudioChannelLayout.UnsafePointer.Element { get }
-     * @availability iOS 13.0+
-     */
-    subscript(index: number): _CoreAudioTypes_AudioChannelDescription;
-    readonly $type: {
-        "s:So18AudioChannelLayoutV04CoreA0E13UnsafePointerV": true;
-    };
+/** @since API 11 @deprecated */ export declare class AllocationAdapter extends Allocation {
+  protected constructor()
+  destroy() : void
+  equals(obj: unknown) : boolean
+  hashCode() : number
+  /** @deprecated */ resize(dimX: number) : void
+  /** @deprecated */ setFace(cf: Type_CubemapFace) : void
+  /** @deprecated */ setLOD(lod: number) : void
+  /** @since API 23 @deprecated */ setX(x: number) : void
+  /** @deprecated */ setY(y: number) : void
+  /** @deprecated */ setZ(z: number) : void
+  /** @since API 14 @deprecated */ static create1D(rs: RenderScript, a: Allocation) : AllocationAdapter
+  /** @deprecated */ static create2D(rs: RenderScript, a: Allocation) : AllocationAdapter
+  /** @since API 23 @deprecated */ static createTyped(rs: RenderScript, a: Allocation, t: Type) : AllocationAdapter
+  static createTyped(rs: RenderScript, type: Type) : Allocation
+  static createTyped(rs: RenderScript, type: Type, mips: Allocation_MipmapControl, usage: number) : Allocation
+  static createTyped(rs: RenderScript, type: Type, usage: number) : Allocation
 }
-/**
- * typealias Element = AudioChannelDescription
- * @availability iOS 13.0+
- */
-export type AudioChannelLayout_UnsafePointer_Element = _CoreAudioTypes_AudioChannelDescription;
-/**
- * typealias Index = Int
- * @availability iOS 13.0+
- */
-export type AudioChannelLayout_UnsafePointer_Index = number;
-/**
- * typealias Indices = Range<Int>
- * @availability iOS 13.0+
- */
-export type AudioChannelLayout_UnsafePointer_Indices = SDKHandle;
-/**
- * typealias Iterator = IndexingIterator<AudioChannelLayout.UnsafePointer>
- * @availability iOS 13.0+
- */
-export type AudioChannelLayout_UnsafePointer_Iterator = unknown;
-/**
- * typealias SubSequence = Slice<AudioChannelLayout.UnsafePointer>
- * @availability iOS 13.0+
- */
-export type AudioChannelLayout_UnsafePointer_SubSequence = unknown;
-/**
- * struct ManagedAudioChannelLayout
- * @availability iOS 13.0+
- */
-export declare class ManagedAudioChannelLayout extends SDKHandle {
-    /**
-     * var sizeInBytes: Int { get }
-     * @availability iOS 13.0+
-     */
-    get sizeInBytes(): number;
-    /**
-     * mutating func setAllToUnknown()
-     * @availability iOS 13.0+
-     */
-    setAllToUnknown(): void;
-    /**
-     * var numberOfChannels: Int { get }
-     * @availability iOS 13.0+
-     */
-    get numberOfChannels(): number;
-    /**
-     * func withUnsafePointer<Result>(_ body: (UnsafePointer<AudioChannelLayout>) throws -> Result) rethrows -> Result
-     * @availability iOS 13.0+
-     */
-    withUnsafePointer(body: $SDK0): unknown;
-    /**
-     * var channelDescriptions: ManagedAudioChannelLayout.ChannelDescriptions { get set }
-     * @availability iOS 13.0+
-     */
-    get channelDescriptions(): ManagedAudioChannelLayout_ChannelDescriptions;
-    set channelDescriptions(value: ManagedAudioChannelLayout_ChannelDescriptions);
-    /**
-     * init(channelDescriptions: [AudioChannelDescription])
-     * @availability iOS 13.0+
-     */
-    static initChannelDescriptions(channelDescriptions: Array<_CoreAudioTypes_AudioChannelDescription>): ManagedAudioChannelLayout;
-    /**
-     * init(maximumDescriptions: Int)
-     * @availability iOS 13.0+
-     */
-    static initMaximumDescriptions(maximumDescriptions: number): ManagedAudioChannelLayout;
-    /**
-     * mutating func withUnsafeMutablePointer<Result>(_ body: (UnsafeMutablePointer<AudioChannelLayout>) throws -> Result) rethrows -> Result
-     * @availability iOS 13.0+
-     */
-    withUnsafeMutablePointer(body: $SDK0): unknown;
-    /**
-     * init(tag: AudioChannelLayoutTag)
-     * @availability iOS 13.0+
-     */
-    static initTag(tag: number): ManagedAudioChannelLayout;
-    /**
-     * var tag: AudioChannelLayoutTag { get set }
-     * @availability iOS 13.0+
-     */
-    get tag(): number;
-    set tag(value: number);
-    /**
-     * var bitmap: AudioChannelBitmap { get set }
-     * @availability iOS 13.0+
-     */
-    get bitmap(): _CoreAudioTypes_AudioChannelBitmap;
-    set bitmap(value: _CoreAudioTypes_AudioChannelBitmap);
-    readonly $type: {
-        "s:9CoreAudio07ManagedB13ChannelLayoutV": true;
-    };
+/** @since API 11 @deprecated */ export declare class BaseObj extends java_lang_Object {
+  protected constructor()
+  /** @deprecated */ destroy() : void
+  /** @deprecated */ equals(obj: unknown) : boolean
+  /** @since API 14 @deprecated */ getName() : string
+  /** @deprecated */ hashCode() : number
+  /** @deprecated */ setName(name: string) : void
 }
-/**
- * struct ChannelDescriptions
- * @availability iOS 13.0+
- */
-export declare class ManagedAudioChannelLayout_ChannelDescriptions extends SDKHandle {
-    /**
-     * var startIndex: Int { get }
-     * @availability iOS 13.0+
-     */
-    get startIndex(): number;
-    /**
-     * var count: Int { get }
-     * @availability iOS 13.0+
-     */
-    get count(): number;
-    /**
-     * var endIndex: Int { get }
-     * @availability iOS 13.0+
-     */
-    get endIndex(): number;
-    /**
-     * subscript(index: ManagedAudioChannelLayout.ChannelDescriptions.Index) -> ManagedAudioChannelLayout.ChannelDescriptions.Element { get set }
-     * @availability iOS 13.0+
-     */
-    subscript(index: number): _CoreAudioTypes_AudioChannelDescription;
-    readonly $type: {
-        "s:9CoreAudio07ManagedB13ChannelLayoutV0D12DescriptionsV": true;
-    };
-}
-/**
- * typealias Element = AudioChannelDescription
- * @availability iOS 13.0+
- */
-export type ManagedAudioChannelLayout_ChannelDescriptions_Element = _CoreAudioTypes_AudioChannelDescription;
-/**
- * typealias Index = Int
- * @availability iOS 13.0+
- */
-export type ManagedAudioChannelLayout_ChannelDescriptions_Index = number;
-/**
- * typealias Indices = Range<Int>
- * @availability iOS 13.0+
- */
-export type ManagedAudioChannelLayout_ChannelDescriptions_Indices = SDKHandle;
-/**
- * typealias Iterator = IndexingIterator<ManagedAudioChannelLayout.ChannelDescriptions>
- * @availability iOS 13.0+
- */
-export type ManagedAudioChannelLayout_ChannelDescriptions_Iterator = SDKHandle;
-/**
- * typealias SubSequence = Slice<ManagedAudioChannelLayout.ChannelDescriptions>
- * @availability iOS 13.0+
- */
-export type ManagedAudioChannelLayout_ChannelDescriptions_SubSequence = SDKHandle;
-/** struct UnsafeMutableAudioBufferListP
+/** @since API 11 @deprecated */ export de
 ```
 
-### Core Architecture Module: `packages/one/types/packages/one/native/apple/sdk/ios-types/CoreAudioKit.d.ts`
+### Core Architecture Module: `packages/one/types/packages/one/native/android/sdk/types/android.text.util.d.ts`
 ```
-// generated by bun run generate:ios-types; do not edit
-import { SDKHandle } from "../../../../src/platform/sdk/index.js";
-import type { AudioComponentDescription as _AudioToolbox_AudioComponentDescription, AUAudioUnit as _AudioToolbox_AUAudioUnit } from "../dist/ios-types/AudioToolbox.js";
-import type { IndexSet as _Foundation_IndexSet, IndexPath as _Foundation_IndexPath, NSCoder as _Foundation_NSCoder } from "../dist/ios-types/Foundation.js";
-import type { UIViewController as _UIKit_UIViewController, UICollectionView as _UIKit_UICollectionView, UICollectionViewCell as _UIKit_UICollectionViewCell, UICollectionReusableView as _UIKit_UICollectionReusableView, UITraitCollection as _UIKit_UITraitCollection, UIView as _UIKit_UIView, UIFont as _UIKit_UIFont, UIColor as _UIKit_UIColor } from "../dist/ios-types/UIKit.js";
-type $SDK0 = (_UIKit_UIViewController) | null;
-type $SDK1 = (_AudioToolbox_AUAudioUnit) | null;
-/**
- * @objc class AUAppleCustomViewLoader
- * @availability iOS 17.0+
- */
-export declare class AUAppleCustomViewLoader extends SDKHandle {
-    /**
-     * @objc func customViewController(for componentDescription: AudioComponentDescription, audioUnit: AudioUnit, v3AU: AUAudioUnit? = nil) -> UIViewController?
-     * @availability iOS 17.0+
-     */
-    customViewController(componentDescription: _AudioToolbox_AudioComponentDescription, audioUnit: SDKHandle, v3AU?: $SDK1): $SDK0;
-    /**
-     * override dynamic init()
-     * @availability iOS 17.0+
-     */
-    static init(): AUAppleCustomViewLoader;
-    readonly $type: {
-        "c:@M@CoreAudioKit@objc(cs)AUAppleCustomViewLoader": true;
-        "c:objc(cs)NSObject": true;
-    };
+// generated by native/android/sdk-generator/generate.ts; do not edit
+import type { Spannable as android_text_Spannable } from "./android.text.js"
+import type { URLSpan as android_text_style_URLSpan } from "./android.text.style.js"
+import type { TextView as android_widget_TextView } from "./android.widget.js"
+import type { CharSequence as java_lang_CharSequence, Object as java_lang_Object } from "./java.lang.js"
+import type { Collection as java_util_Collection } from "./java.util.js"
+import type { Function as java_util_function_Function } from "./java.util.function.js"
+import type { Matcher as java_util_regex_Matcher, Pattern as java_util_regex_Pattern } from "./java.util.regex.js"
+type $Implement<T> = T | Partial<T>
+export declare class Linkify extends java_lang_Object {
+  constructor()
+  static addLinks(text: $Implement<android_text_Spannable>, mask: number) : boolean
+  /** @since API 29 */ static addLinks(text: $Implement<android_text_Spannable>, mask: number, urlSpanFactory: $Implement<java_util_function_Function<string, android_text_style_URLSpan>> | ((t: string) => android_text_style_URLSpan)) : boolean
+  static addLinks(text: $Implement<android_text_Spannable>, pattern: java_util_regex_Pattern, scheme: string) : boolean
+  static addLinks(spannable: $Implement<android_text_Spannable>, pattern: java_util_regex_Pattern, scheme: string, matchFilter: $Implement<Linkify_MatchFilter> | ((s: string | java_lang_CharSequence, start: number, end: number) => boolean), transformFilter: $Implement<Linkify_TransformFilter> | ((match: java_util_regex_Matcher, url: string) => string)) : boolean
+  /** @since API 24 */ static addLinks(spannable: $Implement<android_text_Spannable>, pattern: java_util_regex_Pattern, defaultScheme: string, schemes: string[], matchFilter: $Implement<Linkify_MatchFilter> | ((s: string | java_lang_CharSequence, start: number, end: number) => boolean), transformFilter: $Implement<Linkify_TransformFilter> | ((match: java_util_regex_Matcher, url: string) => string)) : boolean
+  /** @since API 29 */ static addLinks(spannable: $Implement<android_text_Spannable>, pattern: java_util_regex_Pattern, defaultScheme: string, schemes: string[], matchFilter: $Implement<Linkify_MatchFilter> | ((s: string | java_lang_CharSequence, start: number, end: number) => boolean), transformFilter: $Implement<Linkify_TransformFilter> | ((match: java_util_regex_Matcher, url: string) => string), urlSpanFactory: $Implement<java_util_function_Function<string, android_text_style_URLSpan>> | ((t: string) => android_text_style_URLSpan)) : boolean
+  static addLinks(text: android_widget_TextView, mask: number) : boolean
+  static addLinks(text: android_widget_TextView, pattern: java_util_regex_Pattern, scheme: string) : void
+  static addLinks(text: android_widget_TextView, pattern: java_util_regex_Pattern, scheme: string, matchFilter: $Implement<Linkify_MatchFilter> | ((s: string | java_lang_CharSequence, start: number, end: number) => boolean), transformFilter: $Implement<Linkify_TransformFilter> | ((match: java_util_regex_Matcher, url: string) => string)) : void
+  /** @since API 24 */ static addLinks(text: android_widget_TextView, pattern: java_util_regex_Pattern, defaultScheme: string, schemes: string[], matchFilter: $Implement<Linkify_MatchFilter> | ((s: string | java_lang_CharSequence, start: number, end: number) => boolean), transformFilter: $Implement<Linkify_TransformFilter> | ((match: java_util_regex_Matcher, url: string) => string)) : void
+  static /** @deprecated */ readonly ALL: 15
+  static readonly EMAIL_ADDRESSES: 2
+  static /** @deprecated */ readonly MAP_ADDRESSES: 8
+  static readonly PHONE_NUMBERS: 4
+  static readonly WEB_URLS: 1
+  static readonly sPhoneNumberMatchFilter: Linkify_MatchFilter
+  static readonly sPhoneNumberTransformFilter: Linkify_TransformFilter
+  static readonly sUrlMatchFilter: Linkify_MatchFilter
 }
-export declare class AUAudioUnit extends SDKHandle {
-    /**
-     * func requestViewController() async -> UIViewController?
-     * @availability iOS 9.0+
-     */
-    requestViewController(completionHandler: ((arg0: (_UIKit_UIViewController) | null) => void)): void;
-    /**
-     * func select(_ viewConfiguration: AUAudioUnitViewConfiguration)
-     * @availability iOS 11.0+
-     */
-    select(viewConfiguration: AUAudioUnitViewConfiguration): void;
-    /**
-     * func supportedViewConfigurations(_ availableViewConfigurations: [AUAudioUnitViewConfiguration]) -> IndexSet
-     * @availability iOS 11.0+
-     */
-    supportedViewConfigurations(availableViewConfigurations: Array<AUAudioUnitViewConfiguration>): _Foundation_IndexSet;
-    readonly $type: {
-        "c:objc(cs)AUAudioUnit": true;
-        "c:objc(cs)NSObject": true;
-    };
+export interface Linkify_MatchFilter extends java_lang_Object {
+  acceptMatch(s: string | java_lang_CharSequence, start: number, end: number) : boolean
 }
-/**
- * class AUAudioUnitViewConfiguration
- * @availability iOS 11.0+
- */
-export declare class AUAudioUnitViewConfiguration extends SDKHandle {
-    /**
-     * init(width: CGFloat, height: CGFloat, hostHasController: Bool)
-     * @availability iOS 11.0+
-     */
-    static init(width: number, height: number, hostHasController: boolean): AUAudioUnitViewConfiguration;
-    /**
-     * var height: CGFloat { get }
-     * @availability iOS 11.0+
-     */
-    get height(): number;
-    /**
-     * var hostHasController: Bool { get }
-     * @availability iOS 11.0+
-     */
-    get hostHasController(): boolean;
-    /**
-     * var width: CGFloat { get }
-     * @availability iOS 11.0+
-     */
-    get width(): number;
-    readonly $type: {
-        "c:objc(cs)AUAudioUnitViewConfiguration": true;
-        "c:objc(cs)NSObject": true;
-    };
-    readonly $observable: {
-        "height": true;
-        "hostHasController": true;
-        "width": true;
-    };
+export declare const Linkify_MatchFilter: {
+  [Symbol.hasInstance](value: unknown): value is Linkify_MatchFilter
 }
-/**
- * class AUGenericViewController
- * @availability iOS 16.0+
- */
-export declare class AUGenericViewController extends SDKHandle {
-    /** init() */
-    static init(): Promise<AUGenericViewController>;
-    /**
-     * var auAudioUnit: AUAudioUnit? { get set }
-     * @availability iOS 16.0+
-     */
-    get auAudioUnit(): Promise<$SDK1>;
-    setAuAudioUnit(value?: $SDK1): Promise<void>;
-    readonly $type: {
-        "c:objc(cs)AUGenericViewController": true;
-        "c:objc(cs)UIViewController": true;
-        "c:objc(cs)UIResponder": true;
-        "c:objc(cs)NSObject": true;
-    };
-    readonly $observable: {
-        "auAudioUnit": true;
-    };
+export interface Linkify_TransformFilter extends java_lang_Object {
+  transformUrl(match: java_util_regex_Matcher, url: string) : string
 }
-/**
- * @MainActor @objc @preconcurrency class AUGenericViewInternal
- * @availability iOS 14.0+
- */
-export declare class AUGenericViewInternal extends SDKHandle {
-    /**
-     * @MainActor @preconcurrency dynamic func collectionView(_ collectionView: UICollectionView, willDisplay item: UICollectionViewCell, forItemAt indexPath: IndexPath)
-     * @availability iOS 14.0+
-     */
-    collectionViewWillDisplayForItemAt(collectionView: _UIKit_UICollectionView, item: _UIKit_UICollectionViewCell, indexPath: _Foundation_IndexPath): Promise<void>;
-    /**
-     * @MainActor @preconcurrency dynamic func collectionView(_ collectionView: UICollectionView, willDisplaySupplementaryView view: UICollectionReusableView, forElementKind elementKind: StringLiteralType, at indexPath: IndexPath)
-     * @availability iOS 14.0+
-     */
-    collectionViewWillDisplaySupplementaryViewForElementKindAt(collectionView: _UIKit_UICollectionView, view: _UIKit_UICollectionReusableView, elementKind: SDKHandle, indexPath: _Foundation_IndexPath): Promise<void>;
-    /**
-     * @MainActor @preconcurrency required dynamic init?(coder: NSCoder)
-     * @availability iOS 14.0+
-     */
-    static initCoder(coder: _Foundation_NSCoder): Promise<(AUGenericViewInternal) | null>;
-    /**
-     * @MainActor @preconcurrency override dynamic init(frame: CGRect)
-     * @availability iOS 14.0+
-     */
-    static initFrame(frame: {
-        x: number;
-        y: number;
-        width: number;
-        height: number;
-    }): Promise<AUGenericViewInternal>;
-    /**
-     * @MainActor @preconcurrency override dynamic func removeFromSuperview()
-     * @availability iOS 14.0+
-     */
-    removeFromSuperview(): Promise<void>;
-    /**
-     * @MainActor @objc @preconcurrency func removeScheduledUpdatesTimer()
-     * @availability iOS 14.0+
-     */
-    removeScheduledUpdatesTimer(): Promise<void>;
-    /**
-     * @MainActor @preconcurrency override dynamic func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?)
-     * @availability iOS 14.0+
-     */
-    traitCollectionDidChange(previousTraitCollection?: (_UIKit_UITraitCollection) | null): Promise<void>;
-    /**
-     * @MainActor @objc @preconcurrency var auAudioUnit: AUAudioUnit? { get set }
-     * @availability iOS 14.0+
-     */
-    get auAudioUnit(): Promise<$SDK1>;
-    setAuAudioUnit(value?: $SDK1): Promise<void>;
-    /**
-     * @MainActor @objc @preconcurrency var owningController: UIViewController?
-     * @availability iOS 14.0+
-     */
-    get owningController(): Promise<$SDK0>;
-    setOwningController(value?: $SDK0): Promise<void>;
-    /**
-     * @MainActor @objc @preconcurrency var paramObserverToken: AUParameterObserverToken?
-     * @availability iOS 14.0+
-     */
-    get paramObserverToken(): Promise<(SDKHandle) | null>;
-    setParamObserverToken(value?: (SDKHandle) | null): Promise<void>;
-    /**
-     * @MainActor @preconcurrency var showSingleClumpIndex: Int? { get set }
-     * @availability iOS 14.0+
-     */
-    get showSingleClumpIndex(): Promise<(number) | null>;
-    setShowSingleClumpIndex(value?: (number) | null): Promise<void>;
-    readonly $type: {
-        "c:@M@CoreAudioKit@objc(cs)AUGenericViewInternal": true;
-        "c:objc(cs)UIView": true;
-        "c:objc(cs)UIResponder": true;
-        "c:objc(cs)NSObject": true;
-    };
+export declare const Linkify_TransformFilter: {
+  [Symbol.hasInstance](value: unknown): value is Linkify_TransformFilter
 }
-/** typealias AUGenericViewInternalBase = UIView */
-export type AUGenericViewInternalBase = _UIKit_UIView;
-/**
- * class AUViewController
- * @availability iOS 9.0+
- */
-export declare class AUViewController extends SDKHandle {
-    /** init() */
-    static init(): Promise<AUViewController>;
-    readonly $type: {
-        "c:objc(cs)AUViewController": true;
-        "c:objc(cs)UIViewController": true;
-        "c:objc(cs)UIResponder": true;
-        "c:objc(cs)NSObject": true;
-    };
+export declare class Rfc822Token extends java_lang_Object {
+  constructor(name: string, address: string, comment: string)
+  equals(o: unknown) : boolean
+  equals(obj: unknown) : boolean
+  getAddress() : string | null
+  getComment() : string | null
+  getName() : string | null
+  hashCode() : number
+  setAddress(address: string) : void
+  setComment(comment: string) : void
+  setName(name: string) : void
+  toString() : string
+  static quoteComment(comment: string) : string
+  static quoteName(name: string) : string
+  static quoteNameIfNecessary(name: string) : string
 }
-/**
- * class CABTMIDICentralViewController
- * @availability iOS 8.0+
- */
-export declare class CABTMIDICentralViewController extends SDKHandle {
-    /** init() */
-    static init(): Promise<CABTMIDICentralViewController>;
-    readonly $type: {
-        "c:objc(cs)CABTMIDICentralViewController": true;
-        "c:objc(cs)UITableViewController": true;
-        "c:objc(cs)UIViewController": true;
-        "c:objc(cs)UIResponder": true;
-        "c:objc(cs)NSObject": true;
-    };
+export declare class Rfc822Tokenizer extends java_lang_Object {
+  constructor()
+  findTokenEnd(text: string | java_lang_CharSequence, cursor: number) : number
+  findTokenStart(text: string | java_lang_CharSequence, cursor: number) : number
+  terminateToken(text: string | java_lang_CharSequence) : string
+  static tokenize(text: string | java_lang_CharSequence) : Rfc822Token[]
+  /** @since API 8 */ static tokenize(text: string | java_lang_CharSequence, out: $Implement<java_util_Collection<Rfc822Token>>) : void
 }
-/**
- * class CABTMIDILocalPeripheralViewController
- * @availability iOS 8.0+
- */
-export declare class CABTMIDILocalPeripheralViewController extends SDKHandle {
-    /** init() */
-    static init(): Promise<CABTMIDILocalPeripheralViewController>;
-    readonly $type: {
-        "c:objc(cs)CABTMIDILocalPeripheralViewController": true;
-        "c:objc(cs)UIViewController": true;
-        "c:objc(cs)UIResponder": true;
-        "c:objc(cs)NSObject": true;
-    };
-}
-/**
- * class CAInterAppAudioSwitcherView
- * @availability iOS 8.0+
- * @deprecated iOS 13.0
- */
-export declare class CAInterAppAudioSwitcherView extends SDKHandle {
-    /**
-     * func contentWidth() -> CGFloat
-     * @availability iOS 8.0+
-     * @deprecated iOS 13.0
-     */
-    contentWidth(): Promise<number>;
-    /** init() */
-    static init(): Promise<CAInterAppAudioSwitcherView>;
-    /**
-     * func setOutputAudioUnit(_ au: AudioUnit?)
-     * @availability iOS 8.0+
-     * @deprecated iOS 13.0
-     */
-    setOutputAudioUnit(au?: (SDKHandle) | null): Promise<void>;
-    /**
-     * var isShowingAppNames: Bool { get set }
-     * @availability iOS 8.0+
-     * @deprecated iOS 13.0
-     */
-    get isShowingAppNames(): Promise<boolean>;
-    setIsShowingAppNames(value: boolean): Promise<void>;
-    readonly $type: {
-        "c:objc(cs)CAInterAppAudioSwitcherView": true;
-        "c:objc(cs)UIView": true;
-        "c:objc(cs)UIResponder": true;
-        "c:objc(cs)NSObject": true;
-    };
-    readonly $observable: {
-        "isShowingAppNames": true;
-    };
-}
-/**
- * class CAInterAppAudioTransportView
- * @availability iOS 8.0+
- * @deprecated iOS 13.0
- */
-export decl
+
 ```
 
-### Core Architecture Module: `packages/one/types/packages/one/native/apple/sdk/ios-types/CoreAudioTypes.d.ts`
+### Core Architecture Module: `packages/one/types/packages/one/native/android/sdk/types/android.util.d.ts`
 ```
-// generated by bun run generate:ios-types; do not edit
-import { SDKHandle } from "../../../../src/platform/sdk/index.js";
-type $SDK0 = [SDKHandle, SDKHandle, SDKHandle];
-/** struct AudioBuffer */
-export declare class AudioBuffer extends SDKHandle {
-    /** var mData: UnsafeMutableRawPointer? */
-    get mData(): (SDKHandle) | null;
-    set mData(value: (SDKHandle) | null);
-    /** var mDataByteSize: UInt32 */
-    get mDataByteSize(): number;
-    set mDataByteSize(value: number);
-    /** var mNumberChannels: UInt32 */
-    get mNumberChannels(): number;
-    set mNumberChannels(value: number);
-    /** init(mNumberChannels: UInt32, mDataByteSize: UInt32, mData: UnsafeMutableRawPointer?) */
-    static initMNumberChannelsMDataByteSizeMData(mNumberChannels: number, mDataByteSize: number, mData?: (SDKHandle) | null): AudioBuffer;
-    /** init() */
-    static init(): AudioBuffer;
-    readonly $type: {
-        "c:@S@AudioBuffer": true;
-    };
+// generated by native/android/sdk-generator/generate.ts; do not edit
+import type { Parcel as android_os_Parcel, Parcelable_Creator as android_os_Parcelable_Creator } from "./android.os.js"
+import type { BufferedReader as java_io_BufferedReader, File as java_io_File, FileInputStream as java_io_FileInputStream, FileOutputStream as java_io_FileOutputStream, FilterInputStream as java_io_FilterInputStream, FilterOutputStream as java_io_FilterOutputStream, IOException as java_io_IOException, InputStream as java_io_InputStream, OutputStream as java_io_OutputStream, PrintStream as java_io_PrintStream, PrintWriter as java_io_PrintWriter, Reader as java_io_Reader, Writer as java_io_Writer } from "./java.io.js"
+import type { Class as java_lang_Class, Enum as java_lang_Enum, Exception as java_lang_Exception, Number as java_lang_Number, Object as java_lang_Object, RuntimeException as java_lang_RuntimeException, StringBuilder as java_lang_StringBuilder, Throwable as java_lang_Throwable } from "./java.lang.js"
+import type { LocalTime as java_time_LocalTime } from "./java.time.js"
+import type { Collection as java_util_Collection, Iterator as java_util_Iterator, List as java_util_List, Map as java_util_Map, Map_Entry as java_util_Map_Entry, Set as java_util_Set, Spliterator as java_util_Spliterator, TimeZone as java_util_TimeZone } from "./java.util.js"
+import type { BiConsumer as java_util_function_BiConsumer, BiFunction as java_util_function_BiFunction, Consumer as java_util_function_Consumer, Function as java_util_function_Function, IntFunction as java_util_function_IntFunction, Predicate as java_util_function_Predicate } from "./java.util.function.js"
+import type { Matcher as java_util_regex_Matcher, Pattern as java_util_regex_Pattern } from "./java.util.regex.js"
+import type { Stream as java_util_stream_Stream } from "./java.util.stream.js"
+import type { ContentHandler as org_xml_sax_ContentHandler } from "./org.xml.sax.js"
+import type { XmlPullParser as org_xmlpull_v1_XmlPullParser, XmlSerializer as org_xmlpull_v1_XmlSerializer } from "./org.xmlpull.v1.js"
+type $Implement<T> = T | Partial<T>
+export declare class AndroidException extends java_lang_Exception {
+  constructor()
+  constructor(cause: java_lang_Exception)
+  constructor(name: string)
+  /** @since API 11 */ constructor(name: string, cause: java_lang_Throwable)
+  toString() : string
 }
-/** struct AudioBufferList */
-export declare class AudioBufferList extends SDKHandle {
-    /** var mBuffers: AudioBuffer */
-    get mBuffers(): AudioBuffer;
-    set mBuffers(value: AudioBuffer);
-    /** var mNumberBuffers: UInt32 */
-    get mNumberBuffers(): number;
-    set mNumberBuffers(value: number);
-    /** init(mNumberBuffers: UInt32, mBuffers: AudioBuffer) */
-    static initMNumberBuffersMBuffers(mNumberBuffers: number, mBuffers: AudioBuffer): AudioBufferList;
-    /** init() */
-    static init(): AudioBufferList;
-    readonly $type: {
-        "c:@S@AudioBufferList": true;
-    };
+export declare class AndroidRuntimeException extends java_lang_RuntimeException {
+  constructor()
+  constructor(cause: java_lang_Exception)
+  constructor(name: string)
+  /** @since API 11 */ constructor(name: string, cause: java_lang_Throwable)
+  toString() : string
 }
-/** struct AudioChannelBitmap */
-export type AudioChannelBitmap = Array<"bit_Left" | "bit_Right" | "bit_Center" | "bit_LFEScreen" | "bit_LeftSurround" | "bit_RightSurround" | "bit_LeftCenter" | "bit_RightCenter" | "bit_CenterSurround" | "bit_LeftSurroundDirect" | "bit_RightSurroundDirect" | "bit_TopCenterSurround" | "bit_VerticalHeightLeft" | "bit_VerticalHeightCenter" | "bit_VerticalHeightRight" | "bit_TopBackLeft" | "bit_TopBackCenter" | "bit_TopBackRight" | "bit_LeftTopFront" | "bit_CenterTopFront" | "bit_RightTopFront" | "bit_LeftTopMiddle" | "bit_CenterTopMiddle" | "bit_RightTopMiddle" | "bit_LeftTopRear" | "bit_CenterTopRear" | "bit_RightTopRear">;
-export declare const AudioChannelBitmap: {
-    /** static var bit_Center: AudioChannelBitmap { get } */
-    readonly bit_Center: AudioChannelBitmap;
-    /** static var bit_CenterSurround: AudioChannelBitmap { get } */
-    readonly bit_CenterSurround: AudioChannelBitmap;
-    /** static var bit_CenterTopFront: AudioChannelBitmap { get } */
-    readonly bit_CenterTopFront: AudioChannelBitmap;
-    /** static var bit_CenterTopMiddle: AudioChannelBitmap { get } */
-    readonly bit_CenterTopMiddle: AudioChannelBitmap;
-    /** static var bit_CenterTopRear: AudioChannelBitmap { get } */
-    readonly bit_CenterTopRear: AudioChannelBitmap;
-    /** static var bit_LFEScreen: AudioChannelBitmap { get } */
-    readonly bit_LFEScreen: AudioChannelBitmap;
-    /** static var bit_Left: AudioChannelBitmap { get } */
-    readonly bit_Left: AudioChannelBitmap;
-    /** static var bit_LeftCenter: AudioChannelBitmap { get } */
-    readonly bit_LeftCenter: AudioChannelBitmap;
-    /** static var bit_LeftSurround: AudioChannelBitmap { get } */
-    readonly bit_LeftSurround: AudioChannelBitmap;
-    /** static var bit_LeftSurroundDirect: AudioChannelBitmap { get } */
-    readonly bit_LeftSurroundDirect: AudioChannelBitmap;
-    /** static var bit_LeftTopFront: AudioChannelBitmap { get } */
-    readonly bit_LeftTopFront: AudioChannelBitmap;
-    /** static var bit_LeftTopMiddle: AudioChannelBitmap { get } */
-    readonly bit_LeftTopMiddle: AudioChannelBitmap;
-    /** static var bit_LeftTopRear: AudioChannelBitmap { get } */
-    readonly bit_LeftTopRear: AudioChannelBitmap;
-    /** static var bit_Right: AudioChannelBitmap { get } */
-    readonly bit_Right: AudioChannelBitmap;
-    /** static var bit_RightCenter: AudioChannelBitmap { get } */
-    readonly bit_RightCenter: AudioChannelBitmap;
-    /** static var bit_RightSurround: AudioChannelBitmap { get } */
-    readonly bit_RightSurround: AudioChannelBitmap;
-    /** static var bit_RightSurroundDirect: AudioChannelBitmap { get } */
-    readonly bit_RightSurroundDirect: AudioChannelBitmap;
-    /** static var bit_RightTopFront: AudioChannelBitmap { get } */
-    readonly bit_RightTopFront: AudioChannelBitmap;
-    /** static var bit_RightTopMiddle: AudioChannelBitmap { get } */
-    readonly bit_RightTopMiddle: AudioChannelBitmap;
-    /** static var bit_RightTopRear: AudioChannelBitmap { get } */
-    readonly bit_RightTopRear: AudioChannelBitmap;
-    /** static var bit_TopBackCenter: AudioChannelBitmap { get } */
-    readonly bit_TopBackCenter: AudioChannelBitmap;
-    /** static var bit_TopBackLeft: AudioChannelBitmap { get } */
-    readonly bit_TopBackLeft: AudioChannelBitmap;
-    /** static var bit_TopBackRight: AudioChannelBitmap { get } */
-    readonly bit_TopBackRight: AudioChannelBitmap;
-    /** static var bit_TopCenterSurround: AudioChannelBitmap { get } */
-    readonly bit_TopCenterSurround: AudioChannelBitmap;
-    /** static var bit_VerticalHeightCenter: AudioChannelBitmap { get } */
-    readonly bit_VerticalHeightCenter: AudioChannelBitmap;
-    /** static var bit_VerticalHeightLeft: AudioChannelBitmap { get } */
-    readonly bit_VerticalHeightLeft: AudioChannelBitmap;
-    /** static var bit_VerticalHeightRight: AudioChannelBitmap { get } */
-    readonly bit_VerticalHeightRight: AudioChannelBitmap;
-    /** init(rawValue: UInt32) */
-    init(rawValue: number): AudioChannelBitmap;
-};
-/** enum AudioChannelCoordinateIndex */
-export type AudioChannelCoordinateIndex = "coordinates_LeftRight" | "coordinates_BackFront" | "coordinates_DownUp";
-export declare const AudioChannelCoordinateIndex: {
-    /** static var coordinates_Azimuth: AudioChannelCoordinateIndex { get } */
-    readonly coordinates_Azimuth: AudioChannelCoordinateIndex;
-    /** static var coordinates_Distance: AudioChannelCoordinateIndex { get } */
-    readonly coordinates_Distance: AudioChannelCoordinateIndex;
-    /** static var coordinates_Elevation: AudioChannelCoordinateIndex { get } */
-    readonly coordinates_Elevation: AudioChannelCoordinateIndex;
-    /** init?(rawValue: UInt32) */
-    init(rawValue: number): (AudioChannelCoordinateIndex) | null;
-};
-/** struct AudioChannelDescription */
-export declare class AudioChannelDescription extends SDKHandle {
-    /** var mChannelFlags: AudioChannelFlags */
-    get mChannelFlags(): AudioChannelFlags;
-    set mChannelFlags(value: AudioChannelFlags);
-    /** var mChannelLabel: AudioChannelLabel */
-    get mChannelLabel(): number;
-    set mChannelLabel(value: number);
-    /** var mCoordinates: (Float32, Float32, Float32) */
-    get mCoordinates(): $SDK0;
-    set mCoordinates(value: $SDK0);
-    /** init(mChannelLabel: AudioChannelLabel, mChannelFlags: AudioChannelFlags, mCoordinates: (Float32, Float32, Float32)) */
-    static initMChannelLabelMChannelFlagsMCoordinates(mChannelLabel: number, mChannelFlags: AudioChannelFlags, mCoordinates: $SDK0): AudioChannelDescription;
-    /** init() */
-    static init(): AudioChannelDescription;
-    readonly $type: {
-        "c:@S@AudioChannelDescription": true;
-    };
+/** @since API 19 */ export declare class ArrayMap<K = any, V = any> extends java_lang_Object {
+  constructor()
+  constructor(map: ArrayMap<K, V>)
+  constructor(capacity: number)
+  clear() : void
+  compute(key: K, remappingFunction: $Implement<java_util_function_BiFunction<any, any, V>> | ((t: any, u: any) => V)) : V | null
+  computeIfAbsent(key: K, mappingFunction: $Implement<java_util_function_Function<any, V>> | ((t: any) => V)) : V | null
+  computeIfPresent(key: K, remappingFunction: $Implement<java_util_function_BiFunction<any, any, V>> | ((t: any, u: any) => V)) : V | null
+  containsAll(collection: $Implement<java_util_Collection<any>>) : boolean
+  containsKey(key: unknown) : boolean
+  containsValue(value: unknown) : boolean
+  ensureCapacity(minimumCapacity: number) : void
+  entrySet() : java_util_Set<java_util_Map_Entry<K, V>>
+  equals(object: unknown) : boolean
+  equals(obj: unknown) : boolean
+  equals(o: unknown) : boolean
+  forEach(action: $Implement<java_util_function_BiConsumer<any, any>> | ((t: any, u: any) => void)) : void
+  get(key: unknown) : V
+  get(key: unknown) : V | null
+  getOrDefault(key: unknown, defaultValue: V) : V | null
+  hashCode() : number
+  /** @since API 21 */ indexOfKey(key: unknown) : number
+  /** @since API 29 */ indexOfValue(value: unknown) : number
+  isEmpty() : boolean
+  keyAt(index: number) : K
+  keySet() : java_util_Set<K>
+  merge(key: K, value: V, remappingFunction: $Implement<java_util_function_BiFunction<any, any, V>> | ((t: any, u: any) => V)) : V | null
+  put(key: K, value: V) : V
+  put(key: K, value: V) : V | null
+  putAll(array: ArrayMap<K, V>) : void
+  putAll(map: $Implement<java_util_Map<K, V>>) : void
+  putAll(m: $Implement<java_util_Map<K, V>>) : void
+  putIfAbsent(key: K, value: V) : V | null
+  remove(key: unknown) : V
+  remove(key: unknown) : V | null
+  remove(key: unknown, value: unknown) : boolean
+  removeAll(collection: $Implement<java_util_Collection<any>>) : boolean
+  removeAt(index: number) : V
+  replace(key: K, value: V) : V | null
+  replace(key: K, oldValue: V, newValue: V) : boolean
+  replaceAll(function_: $Implement<java_util_function_BiFunction<any, any, V>> | ((t: any, u: any) => V)) : void
+  retainAll(collection: $Implement<java_util_Collection<any>>) : boolean
+  setValueAt(index: number, value: V) : V
+  size() : number
+  toString() : string
+  valueAt(index: number) : V
+  values() : java_util_Collection<V>
 }
-/** struct AudioChannelFlags */
-export type AudioChannelFlags = Array<"rectangularCoordinates" | "sphericalCoordinates" | "meters">;
-export declare const AudioChannelFlags: {
-    /** static var meters: AudioChannelFlags { get } */
-    readonly meters: AudioChannelFlags;
-    /** static var rectangularCoordinates: AudioChannelFlags { get } */
-    readonly rectangularCoordinates: AudioChannelFlags;
-    /** static var sphericalCoordinates: AudioChannelFlags { get } */
-    readonly sphericalCoordinates: AudioChannelFlags;
-    /** init(rawValue: UInt32) */
-    init(rawValue: number): AudioChannelFlags;
-};
-/** typealias AudioChannelLabel = UInt32 */
-export type AudioChannelLabel = number;
-/** struct AudioChannelLayout */
-export declare class AudioChannelLayout extends SDKHandle {
-    /** var mChannelBitmap: AudioChannelBitmap */
-    get mChannelBitmap(): AudioChannelBitmap;
-    set mChannelBitmap(value: AudioChannelBitmap);
-    /** var mChannelDescriptions: AudioChannelDescription */
-    get mChannelDescriptions(): AudioChannelDescription;
-    set mChannelDescriptions(value: AudioChannelDescription);
-    /** var mChannelLayoutTag: AudioChannelLayoutTag */
-    get mChannelLayoutTag(): number;
-    set mChannelLayoutTag(value: number);
-    /** var mNumberChannelDescriptions: UInt32 */
-    get mNumberChannelDescriptions(): number;
-    set mNumberChannelDescriptions(value: number);
-    /** init(mChannelLayoutTag: AudioChannelLayoutTag, mChannelBitmap: AudioChannelBitmap, mNumberChannelDescriptions: UInt32, mChannelDescriptions: AudioChannelDescription) */
-    static initMChannelLayoutTagMChannelBitmapMNumberChannelDescriptionsMChannelDescriptions(mChannelLayoutTag: number, mChannelBitmap: AudioChannelBitmap, mNumberChannelDescriptions: number, mChannelDescriptions: AudioChannelDescription): AudioChannelLayout;
-    /** init() */
-    static init(): AudioChannelLayout;
-    readonly $type: {
-        "c:@S@AudioChannelLayout": true;
-    };
+/** @since API 23 */ export declare class ArraySet<E = any> extends java_lang_Object {
+  constructor()
+  constructor(set: ArraySet<E>)
+  /** @since API 30 */ constructor(array: E[])
+  constructor(capacity: number)
+  /** @since API 29 */ constructor(set: $Implement<java_util_Collection<E>>)
+  add(value: E) : boolean
+  add(e: E) : boolean
+  addAll(array: ArraySet<E>) : void
+  addAll(collection: $Implement<java_util_Collection<E>>) : boolean
+  addAll(c: $Implement<java_util_Collection<E>>) : boolean
+  clear() : void
+  contains(key: unknown) : boolean
+  contains(o: unknown) : boolean
+  containsAll(collection: $Implement<java_util_Collection<any>>) : boolean
+  containsAll(c: $Implement<java_util_Collection<any>>) : boolean
+  ensureCapacity(minimumCapacity: number) : void
+  equals(object: unknown) : boolean
+  equals(obj: unknown) : boolean
+  equals(o: unknown) : boolean
+  forEach(action: $Implement<java_util_function_Consumer<any>> | ((t: any) => void)) : void
+  hashCode() : number
+  indexOf(key: unknown) : number
+  isEmpty() : boolean
+  iterator() : java_util_Iterator<E>
+  parallelStream() : java_util_stream_Stream<E>
+  remove(object: unknown) : boolean
+  remove(o: unknown) : boolean
+  removeAll(array: ArraySet<E>) : boolean
+  removeAll(collection: $Implement<java_util_Collection<any>>) : boolean
+  removeAll(c: $Implement<java_util_Collection<any>>) : boolean
+  removeAt(index: number) : E
+  removeIf(filter: $Implement<java_util_function_Predicate<any>> | ((t: any) => boolean)) : boolean
+  retainAll(collection: $Implement<java_util_Collection<any>>) : boolean
+  retainAll(c: $Implement<java_util_Collection<any>>) : boolean
+  size() : number
+  spliterator() : java_util_Spliterator<E>
+  stream() : java_util_stream_Stream<E>
+  toArray() : any[]
+  toArray<T = any>(array: T[]) : T[]
+  toArray<T = any>(generator: $Implement<java_util_function_IntFunction<T[]>> | ((value: number) => T[])) : T[]
+  toArray<T = any>(a: T[]) : T[]
+  toString() : string
+  valueAt(index: number) : E
 }
-/** typealias AudioChannelLayoutTag = UInt32 */
-export type AudioChannelLayoutTag = number;
-/** struct AudioClassDescription */
-export declare class AudioClassDescription extends SDKHandle {
-    /** var mManufacturer: OSType */
-    get mManufacturer(): SDKHandle;
-    set mManufacturer(value: SDKHandle);
-    /** var mSubType: OSType */
-    get mSubType(): SDKHandle;
-    set mSubType(value: SDKHandle);
-    /** var mType: OSType */
-    get mType(): SDKHandle;
-    set mType(value: SDKHandle);
-    /** init(mType: OSType, mSubType: OSType, mManufacturer: OSType) */
-    static initMTypeMSubTypeMManufacturer(mType: SDKHandle, mSubType: SDKHandle, mManufacturer: SDKHandle): AudioClassDescription;
-    /** init() */
-    static init(): AudioClassDescription;
-    readonly $type: {
-        "c:@S@AudioClassDescription": 
+/** @since API 17 */ export declare class AtomicFile extends java_lang_Object {
+  constructor(baseName: java_io_File)
+  delete() : void
+  failWrite(str: java_io_FileOutputStream) : void
+  finishWrite(str: java_io_FileOutputStream) : void
+  getBaseFile() : java_io_File
+  /** @since API 31 */ getLastModifiedTime() : number
+  openRead() : java_io_FileInputStream
+  readFully() : number[]
+  startWrite() : java_io_FileOutputStream
+  toString() : string
+}
+export interface AttributeSet extends java_lang_Object {
+  getAttributeBooleanValue(index: number, defaultValue: boolean) : boolean
+  getAttributeBooleanValue(namespace: string, attribute: string, defaultValue: boolean) : boolean
+  getAttributeCount() : number
+  getAttributeFloatValue(index: number, defaultValue: number) : number
+  getAttributeFloatValue(namespace: string, attribute: string, defaultValue: number) : number
+  getAttributeIntValue(index: number, defaultValue: number) : number
+  getAttributeIntValue(namespace: string, attribute: string, defaultValue: number) : number
+  getAttributeListValue(index: number, options: string[], defaultValue: number) : number
+  getAttributeListValue(namespace: string, attribute: string, options: string[], defaultValue: number) : number
+  getAttributeName(index: number) : string
+  getAttributeNameResource(index: number) : number
+  /** @since API 28 */ getAttributeNamespace(index: number) : string
+  getAttributeResourceValue(index: number, defaultValue: number) : number
+  getAttributeResourceValue(namespace: string, attribute: string, defaultValue: number) : number
+  getAttributeUnsignedIntValue(index: number, defaultValue: number) : number
+  getAttributeUnsignedIntValue(namespace: string, attribute: string, defaultValue: number) : number
+  getAttributeValue(index: number) : string
+  getAttributeValue(namespace: string, name: string) : string
+  getClassAttribute() : string
+  getIdAttribute() : string
+  getIdAttributeResourceValue(defaultValue: number) : number
+  getPositionDescription() : string
+  getStyleAttribute() : number
+}
+export declare const AttributeSet: {
+  [Symbol.hasInstance](value: unknown): value is AttributeSet
+}
+/** @since API 8 */ export declare class Base64 extends java_lang_Object {
+  protected constructor()
+  static decode(input: number[], flags: number) : number[]
+  static decode(input: number[], offset: number, len: number, flags: number) : number[]
+  static decode(str: string, flags: number) : number[]
+  static encode(input: number[], flags: number) : number[]
+  static encode(input: number[], offset: number, len: number, flags: number) : number[]
+  static encodeToString(input: number[], flags: number) : string
+  static encodeToString(input: number[], offset: number, len: number, flags: number) : string
+  static readonly CRLF: 4
+  static readonly DEFAULT: 0
+  static readonly NO_CLOSE: 16
+  static readonly NO_PADDING: 1
+  static readonly NO_WRAP: 2
+  static readonly URL_SAFE: 8
+}
+/** @s
 ```
 
 
@@ -1549,254 +1089,49 @@ export declare class AudioClassDescription extends SDKHandle {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3092ad83` (2026-12-09)
-**Commit Message**: Merge pull request #1345 from onejs/oss-fixer/one-site-dark-flash
+### Incident Patch 1: `418aa180` (2026-12-27)
+**Commit Message**: fix(site): install from the host one upgrade uses, and report a failed download (#1705)
 
-fix(site): prevent dark-mode white flash during Safari load and hydration
+Some networks block the old download host. The version lookup also piped curl into tr, which hid the failure behind a version format error.
 
-**File**: `site/app/_layout.tsx` (modified, +10/-1)
+Team-Machine-Session: p366727
+Team-Machine-Model: claude-opus-5-6
+
+**File**: `site/features/install/installScript.ts` (modified, +2/-2)
 ```diff
-@@ -5,7 +5,11 @@ import { type ErrorBoundaryProps, Slot, usePathname } from 'one'
- import { CONSOLE_SQUARE_INLINE_CSS } from '~/features/brand/displayFont'
- import { CopyEdit } from '~/features/copyEdit/CopyEdit'
- import { SITE_CONFIG } from '~/features/siteConfig'
--import { MetaTheme, SchemeProvider } from '~/features/theme/scheme'
-+import {
-+  MetaTheme,
-+  SCHEME_BOOTSTRAP_SCRIPT,
-+  SchemeProvider,
-+} from '~/features/theme/scheme'
- import { ContainerSm } from '../features/site/Containers'
- import { Footer } from '../features/site/Footer'
+@@ -91,8 +91,8 @@ if [ "$PLATFORM" = "darwin" ] && [ "$ARCH" != "arm64" ]; then
+ fi
  
-@@ -33,6 +37,11 @@ export default function Layout() {
-     <html lang="en-US" data-hero-top={heroTop ? '' : undefined} suppressHydrationWarning>
-       <head>
-         <meta charSet="utf-8" />
-+        <meta name="color-scheme" content="light dark" />
-+        <script
-+          suppressHydrationWarning
-+          dangerouslySetInnerHTML={{ __html: SCHEME_BOOTSTRAP_SCRIPT }}
-+        />
-         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
-         <meta property="twitter:card" content="summary_large_image" />
-         <meta
+ if [ "$ONE_VERSION" = "latest" ]; then
+-  ONE_VERSION="$(curl -fsSL "$RELEASE_ORIGIN/channels/$ONE_CHANNEL" | tr -d '[:space:]')" ||
+-    fail "could not resolve the current one version for channel $ONE_CHANNEL"
++  ONE_VERSION="$(curl -fsSL "$RELEASE_ORIGIN/channels/$ONE_CHANNEL")" ||
++    fail "could not download $RELEASE_ORIGIN/channels/$ONE_CHANNEL (your network may be blocking it)"
+ fi
+ 
+ printf '%s' "$ONE_VERSION" | grep -Eq '^[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.-]+)?$' ||
 ```
 
-**File**: `site/app/app.css` (modified, +5/-0)
+**File**: `site/features/siteConfig.ts` (modified, +1/-1)
 ```diff
-@@ -317,6 +317,10 @@ body {
-   color: var(--color11);
+@@ -4,7 +4,7 @@ export const SITE_CONFIG = {
+   mode: 'public' as 'preview' | 'public',
+   defaultOrigin: 'https://onestack.dev',
+   releaseChannel: 'latest' as 'preview' | 'latest',
+-  cliOrigin: 'https://r2.rnxsim.com/one-cli',
++  cliOrigin: 'https://r2.peachsim.com/one-cli',
+   npmPublished: true,
  }
  
-+html {
-+  background: var(--bodyBg);
-+}
-+
- body {
-   margin: 0;
-   position: relative;
-@@ -2300,6 +2304,7 @@ dialog.one-sheet-viewport::backdrop {
- /* safari 26 tints its toolbars from the body background and ignores
-    theme-color, so the body carries the hero field on the homepage;
-    the page itself paints its own background over it */
-+:root[data-hero-top],
- :root[data-hero-top] body {
-   background: var(--hero-field) !important;
- }
-```
-
-**File**: `site/features/theme/scheme.tsx` (modified, +5/-12)
-```diff
-@@ -95,26 +95,19 @@ export function useSystemScheme(): Scheme {
-   return snap.value
- }
- 
--const BOOTSTRAP_SCRIPT = `(()=>{let e=null;try{e=localStorage.getItem(${JSON.stringify(SCHEME_KEY)})}catch{}const t=e==='dark'||e==='light'?e:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');const c=document.documentElement.classList;c.remove('t_light','t_dark');c.add(t==='dark'?'t_dark':'t_light')})()`
-+export const SCHEME_BOOTSTRAP_SCRIPT = `(()=>{let e=null;try{e=localStorage.getItem(${JSON.stringify(SCHEME_KEY)})}catch{}const t=e==='dark'||e==='light'?e:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');const c=document.documentElement.classList;c.remove('t_light','t_dark');c.add(t==='dark'?'t_dark':'t_light')})()`
- 
- export function SchemeProvider({ children }: { children?: ReactNode }) {
-   const { value } = useUserScheme()
- 
-   useLayoutEffect(() => {
-+    const live = getSnapshot().value
-     const classes = document.documentElement.classList
--    classes.remove(value === 'dark' ? 't_light' : 't_dark')
--    classes.add(value === 'dark' ? 't_dark' : 't_light')
-+    classes.remove(live === 'dark' ? 't_light' : 't_dark')
-+    classes.add(live === 'dark' ? 't_dark' : 't_light')
-   }, [value])
- 
--  return (
--    <>
--      <script
--        suppressHydrationWarning
--        dangerouslySetInnerHTML={{ __html: BOOTSTRAP_SCRIPT }}
--      />
--      {children}
--    </>
--  )
-+  return <>{children}</>
- }
- 
- const HERO_COLORS = { light: '#eeece6', dark: '#0a0a0a' } satisfies Record<Scheme, string>
-```
-
----
-
-### Incident Patch 2: `cc21b65a` (2026-12-09)
-**Commit Message**: fix(site): prevent dark-mode white flash during Safari load and hydration
-
-Read the live client scheme (getSnapshot().value) inside SchemeProvider's useLayoutEffect so React hydration never temporarily replaces t_dark with t_light from the server snapshot. Add <meta name="color-scheme" content="light dark">, run the scheme bootstrap script in <head> before styles, and set html background to match body.
-
-Team-Machine-Session: r400936
-Team-Machine-Model: gemini-4-neon
-
-**File**: `site/app/_layout.tsx` (modified, +10/-1)
-```diff
-@@ -5,7 +5,11 @@ import { type ErrorBoundaryProps, Slot, usePathname } from 'one'
- import { CONSOLE_SQUARE_INLINE_CSS } from '~/features/brand/displayFont'
- import { CopyEdit } from '~/features/copyEdit/CopyEdit'
- import { SITE_CONFIG } from '~/features/siteConfig'
--import { MetaTheme, SchemeProvider } from '~/features/theme/scheme'
-+import {
-+  MetaTheme,
-+  SCHEME_BOOTSTRAP_SCRIPT,
-+  SchemeProvider,
-+} from '~/features/theme/scheme'
- import { ContainerSm } from '../features/site/Containers'
- import { Footer } from '../features/site/Footer'
- 
-@@ -33,6 +37,11 @@ export default function Layout() {
-     <html lang="en-US" data-hero-top={heroTop ? '' : undefined} suppressHydrationWarning>
-       <head>
-         <meta charSet="utf-8" />
-+        <meta name="color-scheme" content="light dark" />
-+        <script
-+          suppressHydrationWarning
-+          dangerouslySetInnerHTML={{ __html: SCHEME_BOOTSTRAP_SCRIPT }}
-+        />
-         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
-         <meta property="twitter:card" content="summary_large_image" />
-         <meta
-```
-
-**File**: `site/app/app.css` (modified, +5/-0)
-```diff
-@@ -317,6 +317,10 @@ body {
-   color: var(--color11);
- }
- 
-+html {
-+  background: var(--bodyBg);
-+}
-+
- body {
-   margin: 0;
-   position: relative;
-@@ -2300,6 +2304,7 @@ dialog.one-sheet-viewport::backdrop {
- /* safari 26 tints its toolbars from the body background and ignores
-    theme-color, so the body carries the hero field on the homepage;
-    the page itself paints its own background over it */
-+:root[data-hero-top],
- :root[data-hero-top] body {
-   background: var(--hero-field) !important;
- }
-```
-
-**File**: `site/features/theme/scheme.tsx` (modified, +5/-12)
-```diff
-@@ -95,26 +95,19 @@ export function useSystemScheme(): Scheme {
-   return snap.value
- }
- 
--const BOOTSTRAP_SCRIPT = `(()=>{let e=null;try{e=localStorage.getItem(${JSON.stringify(SCHEME_KEY)})}catch{}const t=e==='dark'||e==='light'?e:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');const c=document.documentElement.classList;c.remove('t_light','t_dark');c.add(t==='dark'?'t_dark':'t_light')})()`
-+export const SCHEME_BOOTSTRAP_SCRIPT = `(()=>{let e=null;try{e=localStorage.getItem(${JSON.stringify(SCHEME_KEY)})}catch{}const t=e==='dark'||e==='light'?e:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');const c=document.documentElement.classList;c.remove('t_light','t_dark');c.add(t==='dark'?'t_dark':'t_light')})()`
- 
- export function SchemeProvider({ children }: { children?: ReactNode }) {
-   const { value } = useUserScheme()
- 
-   useLayoutEffect(() => {
-+    const live = getSnapshot().value
-     const classes = document.documentElement.classList
--    classes.remove(value === 'dark' ? 't_light' : 't_dark')
--    classes.add(value === 'dark' ? 't_dark' : 't_light')
-+    classes.remove(live === 'dark' ? 't_light' : 't_dark')
-+    classes.add(live === 'dark' ? 't_dark' : 't_light')
-   }, [value])
- 
--  return (
--    <>
--      <script
--        suppressHydrationWarning
--        dangerouslySetInnerHTML={{ __html: BOOTSTRAP_SCRIPT }}
--      />
--      {children}
--    </>
--  )
-+  return <>{children}</>
- }
- 
- const HERO_COLORS = { light: '#eeece6', dark: '#0a0a0a' } satisfies Record<Scheme, string>
-```
-
----
-
-### Incident Patch 3: `e592f357` (2026-12-08)
-**Commit Message**: fix(release): inspect packed tarball via tar in check.ts
-
-**File**: `scripts/check.ts` (modified, +19/-6)
-```diff
-@@ -1,5 +1,7 @@
- import { execFileSync } from 'node:child_process'
- import { existsSync } from 'node:fs'
-+import { mkdtemp, readdir, rm } from 'node:fs/promises'
-+import { tmpdir } from 'node:os'
- import { join, resolve } from 'node:path'
- import { readManifest } from './release'
- 
-@@ -35,15 +37,26 @@ for (const path of targets(pkg.bin))
- for (const path of [...targets(pkg.exports), ...targets(pkg.bin), ...pkg.files])
-   if (!path.includes('*') && !existsSync(join(root, path)))
-     failures.push(`packages/one is missing ${path}`)
--const packResult = JSON.parse(
--  execFileSync('npm', ['pack', '--dry-run', '--json', '--ignore-scripts'], {
-+const packDir = await mkdtemp(join(tmpdir(), 'one-check-pack-'))
-+let files: string[]
-+try {
-+  execFileSync('npm', ['pack', '--ignore-scripts', '--pack-destination', packDir], {
-     cwd: root,
-     encoding: 'utf8',
-     maxBuffer: 64 * 1024 * 1024,
--  }),
--)
--const packed = Array.isArray(packResult) ? packResult[0] : packResult
--const files: string[] = packed.files.map((file: { path: string }) => file.path)
-+  })
-+  const tarball = (await readdir(packDir)).find((entry) => entry.endsWith('.tgz'))
-+  if (!tarball) throw new Error('npm pack produced no tarball')
-+  files = execFileSync('tar', ['-tzf', join(packDir, tarball)], {
-+    encoding: 'utf8',
-+    maxBuffer: 64 * 1024 * 1024,
-+  })
-+    .trim()
-+    .split('\n')
-+    .map((entry) => entry.replace(/^package\//, ''))
-+} finally {
-+  await rm(packDir, { recursive: true, force: true })
-+}
- for (const file of files) if (file.endsWith('.map')) failures.push(`packs ${file}`)
- for (const peer of ['react', 'react-dom', 'scheduler'])
-   if (!files.includes(`dist-lib/node_modules/${peer}/package.json`))
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1345** (2026-12-09): fix(site): prevent dark-mode white flash during Safari load and hydration (@natew)
-- **PR #1331** (2026-12-07): fix(ci): retry hung axe describe-ui calls in warm-shortcuts (@natew)
-- **PR #1330** (2026-12-06): Remove One’s native Zero implementation (@natew)
-- **PR #1329** (2026-12-05): fix(deps): pin cross-spawn 7.1.1 and ws 8.23.0 for new audit advisories (@natew)
-- **PR #1328** (2026-12-05): fix(one-ios): lay out presented sheet content at its size before the first frame (@natew)
-- **PR #1317** (2026-11-27): Use precompiled One libraries in iOS native tests (@natew)
+- **PR #1705** (2026-12-27): fix(site): install from the host one upgrade uses, and report a failed download (@natew)
+- **PR #1699** (closed): fix(android): draw background-clip, blend modes and a clipped blur as CSS does (@YevheniiKotyrlo)
+- **PR #1697** (closed): fix(native): take a box's percentages of the size its container has (@YevheniiKotyrlo)
+- **PR #1695** (closed): fix(android): unmount far rows with a positioned label (@YevheniiKotyrlo)
+- **PR #1686** (closed): perf(ios): take a row with a native control off the screen (@YevheniiKotyrlo)
+- **PR #1677** (closed): perf(native): drop an SVG image's second raster and Java's whole-address hash (@YevheniiKotyrlo)
 
 ---
 
@@ -1816,40 +1151,33 @@ Team-Machine-Model: gemini-4-neon
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in _layout.tsx
+## X. site): install from the host one upgrade uses, and report a failed download
 
 **RULE**:
-When implementing operations in `site/app/_layout.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in onejs/one. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `site/features/install/installScript.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in onejs/one. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3092ad83`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `418aa180`: site): install from the host one upgrade uses, and report a failed download. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `site/app/_layout.tsx`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `site/features/install/installScript.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-import {
-  MetaTheme,
-  SCHEME_BOOTSTRAP_SCRIPT,
-  SchemeProvider,
-} from '~/features/theme/scheme'
-        <meta name="color-scheme" content="light dark" />
-        <script
-          suppressHydrationWarning
-          dangerouslySetInnerHTML={{ __html: SCHEME_BOOTSTRAP_SCRIPT }}
-        />
+  ONE_VERSION="$(curl -fsSL "$RELEASE_ORIGIN/channels/$ONE_CHANNEL")" ||
+    fail "could not download $RELEASE_ORIGIN/channels/$ONE_CHANNEL (your network may be blocking it)"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-import { MetaTheme, SchemeProvider } from '~/features/theme/scheme'
+  ONE_VERSION="$(curl -fsSL "$RELEASE_ORIGIN/channels/$ONE_CHANNEL" | tr -d '[:space:]')" ||
+    fail "could not resolve the current one version for channel $ONE_CHANNEL"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3092ad83` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `418aa180` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

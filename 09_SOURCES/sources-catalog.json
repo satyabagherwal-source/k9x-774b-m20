@@ -45,8 +45,8 @@
     "sourceUrl": "https://huggingface.co/lilylilith/QI_2.1_AnyAngle",
     "sourceVersion": "hf-lilylilith-qi_2.1_anyangle",
     "license": "Open-Source",
-    "contentHash": "de4d8ddeadfb05a4708e976e55319c9964c19c60c8133ce71a4ea8da2fd494c5",
-    "lastHarvestedAt": "2026-12-24T19:23:50.826Z",
+    "contentHash": "a05cadb5a5873af49e967e0050918e176412e04c064fd9438381334abf969936",
+    "lastHarvestedAt": "2026-12-27T18:33:18.848Z",
     "learningId": "learn-huggingface-lilylilith-qi_2-1_anyangle"
   },
   "hf-baai-bge-large-en-v1.5": {
@@ -6923,10 +6923,10 @@
     "repository": "onejs/one",
     "platform": "github",
     "sourceUrl": "https://github.com/onejs/one",
-    "sourceVersion": "52deb8f8",
+    "sourceVersion": "91fae410",
     "license": "MIT",
-    "contentHash": "6fa238f2670ca48652e8a93c88be2bd32ac990b63e657a4740d726566c2490e0",
-    "lastHarvestedAt": "2026-12-24T19:37:16.687Z",
+    "contentHash": "06f40ff96e1c43646e07473767b282d5890189ed3d5e307f953d4fc13642d68e",
+    "lastHarvestedAt": "2026-12-27T18:33:26.675Z",
     "learningId": "learn-github-onejs-one"
   },
   "influxdata-influxdb": {

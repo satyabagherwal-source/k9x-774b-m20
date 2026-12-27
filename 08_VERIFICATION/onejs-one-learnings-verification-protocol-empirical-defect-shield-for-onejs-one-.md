@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-24T19:37:32.382Z",
+  "timestamp": "2026-12-27T18:33:32.454Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-onejs-one-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [onejs-one-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-24T19:37:32.382Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-27T18:33:32.454Z`  
 > **Learning ID**: `LEARN-EVO-onejs-one-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/onejs-one-learnings.md`  
 > **Source**: github ([https://github.com/onejs/one](https://github.com/onejs/one))  
-> **Source Version**: `52deb8f8`  
+> **Source Version**: `91fae410`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T19:37:14.790Z  
+> **Timestamp**: 2026-12-27T18:33:24.526Z  
 > **Learning ID**: `learn-github-onejs-one`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/onejs-one-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/onejs/one](https://github.com/onejs/one))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T19:37:14.785Z  
+> **Harvest Timestamp**: 2026-12-27T18:33:24.521Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The fastest cross-platform framework: native apps and the web from one binary.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 4844 stars
+- **Stars / Engagement**: 4925 stars
 
 ---
 
@@ -86,7 +86,7 @@ export interface NativeEngineOptions {
     bunPlugins?: readonly BunPlugin[];
     assetUrl?: (file: string) => string;
     onUpdate?: (update: NativeUpdate) => void;
-    rebuildSwiftHost?: () => Promise<void>;
+    rebuildNativeHost?: () => Promise<void>;
 }
 export type WebEngineOptions = Omit<NativeEngineOptions, 'platform'> & {
     platform: 'web';
@@ -196,7 +196,7 @@ export type NativeSocketData = {
     sequence: string | null;
     peach: 'ios' | 'android' | false;
 };
-export declare function nativeDevStatus(root: string): Response;
+export declare function nativeDevStatus(root: string, projectName?: string): Response;
 export declare function isNativeDevRequest({ pathname, searchParams }: URL): boolean;
 
 ```
@@ -1100,633 +1100,49 @@ export declare const AttributeSet: {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `43216521` (2026-12-22)
-**Commit Message**: Merge pull request #1582 from onejs/oss-fixer/site-live-demo
+### Incident Patch 1: `418aa180` (2026-12-27)
+**Commit Message**: fix(site): install from the host one upgrade uses, and report a failed download (#1705)
 
-fix(site): build the live Tidekeep from the example on every publish
+Some networks block the old download host. The version lookup also piped curl into tr, which hid the failure behind a version format error.
 
-**File**: `.github/workflows/deploy-site.yml` (modified, +5/-4)
+Team-Machine-Session: p366727
+Team-Machine-Model: claude-opus-5-6
+
+**File**: `site/features/install/installScript.ts` (modified, +2/-2)
 ```diff
-@@ -1,8 +1,9 @@
- name: Deploy website
+@@ -91,8 +91,8 @@ if [ "$PLATFORM" = "darwin" ] && [ "$ARCH" != "arm64" ]; then
+ fi
  
- # onestack.dev production deploys to the Cloudflare Workers onestack-dev
--# worker (onestack.dev/*). every main push builds with the published One v3
--# CLI and deploys; use workflow_dispatch for a manual redeploy.
-+# worker (onestack.dev/*). every site change builds with the published One v3
-+# CLI and deploys. publish.ts dispatches it after each release, so the live game
-+# in public/demos runs on that version.
+ if [ "$ONE_VERSION" = "latest" ]; then
+-  ONE_VERSION="$(curl -fsSL "$RELEASE_ORIGIN/channels/$ONE_CHANNEL" | tr -d '[:space:]')" ||
+-    fail "could not resolve the current one version for channel $ONE_CHANNEL"
++  ONE_VERSION="$(curl -fsSL "$RELEASE_ORIGIN/channels/$ONE_CHANNEL")" ||
++    fail "could not download $RELEASE_ORIGIN/channels/$ONE_CHANNEL (your network may be blocking it)"
+ fi
  
- on:
-   push:
-@@ -59,8 +60,8 @@ jobs:
-           ONE_DEPLOY: cloudflare
-           ONE_SERVER_URL: https://onestack.dev
-         run: |
--          bun scripts/generate-og-images.tsx
--          ~/.local/bin/one build
-+          export PATH="$HOME/.local/bin:$PATH"
-+          bun run build:web
- 
-       - name: Deploy to Cloudflare Workers
-         working-directory: site
+ printf '%s' "$ONE_VERSION" | grep -Eq '^[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.-]+)?$' ||
 ```
 
-**File**: `site/.gitignore` (modified, +2/-0)
+**File**: `site/features/siteConfig.ts` (modified, +1/-1)
 ```diff
-@@ -1,2 +1,4 @@
- node_modules
- dist
-+# built from examples/tidekeep by scripts/build-demos.ts on every publish
-+/public/demos/tidekeep/
-```
-
-**File**: `site/app/app.css` (modified, +1/-1)
-```diff
-@@ -1380,7 +1380,7 @@ blockquote {
- 
- .clean-bar-fill {
-   height: 8px;
--  border-radius: 4px;
-+  border-radius: 0;
-   background: var(--bench-bar-rival);
+@@ -4,7 +4,7 @@ export const SITE_CONFIG = {
+   mode: 'public' as 'preview' | 'public',
+   defaultOrigin: 'https://onestack.dev',
+   releaseChannel: 'latest' as 'preview' | 'latest',
+-  cliOrigin: 'https://r2.rnxsim.com/one-cli',
++  cliOrigin: 'https://r2.peachsim.com/one-cli',
+   npmPublished: true,
  }
  
-```
-
-**File**: `site/data/docs/benchmarks.mdx` (modified, +18/-259)
-```diff
-@@ -1,275 +1,34 @@
- ---
- title: "Benchmarks"
--description: "Cross-platform benchmarks for One across native iOS, Android, macOS, Linux, Web, browser parity, and coding agents."
-+description: "Cross-platform benchmarks for One across desktop GUI frameworks, native iOS, Android, Web, browser parity, and coding agents."
- ---
- 
--These results compare One with UIKit, AppKit, Android Views, Jetpack Compose, Exact, React Native, Native Shell, NitroUI, Lynx, Next.js, and TanStack Start on the same apps and machines. Every table names its device, the builds compared, and the date it ran (UTC). All native iOS results below are unbaked signed Release builds with no pre-baked startup plans.
-+Matched release runs on the same apps and machines, comparing One against GPUI, Rune, Iced, zgui, UIKit, AppKit, Android Views, Jetpack Compose, Exact, React Native, Native Shell, NitroUI, Lynx, Next.js, and TanStack Start. Lower is better except where marked higher wins.
- 
--## Summary
-+## Desktop GUI (Apple M2, 60 Hz Metal)
- 
--<DenseBenchmarkShowcase showFooterLink={false} />
-+<DenseBenchmarkShowcase group="desktop" showFooterLink={false} />
- 
--Agent times are a coding agent's whole session building the app, not a test run; see [Coding-agent benchmarks](#coding-agent-benchmarks).
-+## Native iOS (iPad Pro 120 Hz and ShopBench)
- 
--## Native iOS
-+<DenseBenchmarkShowcase group="ios" showFooterLink={false} />
- 
--### Heavy list launch (11-inch iPad Pro, 120 Hz, unbaked)
-+## Native Android (90 Hz) and Linux
- 
--Signed unbaked Release builds on a physical 11-inch iPad Pro (`iPad8,1`, iPadOS 26.7.3, 834 × 1194 pt, 120 Hz) on 2026-12-06. Measured from process creation to the first full-resolution frame showing both photo tiles (verified visually on Frame 1), medians across forward and reverse run orders with the same native probe binary (`9DB6614B-BCE7-3710-B042-9CD907726633`) across all four arms. One `56522e5be066`; Exact, UIKit, and React Native (Expo) use the unchanged reference sources.
-+<DenseBenchmarkShowcase group="android" showFooterLink={false} />
- 
--| Heavy list on iPad Pro (fwd / rev) | One | Exact | UIKit | React Native |
--| --- | ---: | ---: | ---: | ---: |
--| Fresh launch, ms | 413.1 / 367.1 (390.1) | 519.2 / 513.8 (516.5) | 534.1 / 592.2 (563.2) | 1,707.6 / 1,657.2 (1,682.4) |
--| Warm relaunch, ms | 352.9 / 368.2 (360.5) | 590.0 / 437.1 (513.6) | 640.0 / 650.7 (645.4) | 1,432.3 / 1,442.2 (1,437.2) |
--| Fresh 1st-frame memory, MB | 43.86 / 44.55 (44.21) | 44.42 / 44.42 (44.42) | 51.05 / 51.00 (51.03) | 149.2 / 148.2 (148.69) |
--| Warm 1st-frame memory, MB | 44.16 / 44.57 (44.36) | 44.39 / 44.45 (44.42) | 50.92 / 50.91 (50.91) | 147.9 / 148.1 (148.01) |
-+## Web and browser parity
- 
--### Heavy-list fling at 120 Hz
-+<DenseBenchmarkShowcase group="web" showFooterLink={false} />
- 
--The 10,000-row heavy list flung at +24,000 and −24,000 pt/s by a shared native probe on the same physical 11-inch iPad Pro (iPadOS 26.7.3, 120 Hz) on 2026-12-04, forward / reverse run orders. One `d853286f9aad` (unbaked); Exact from reference source `aaab511afde3`.
-+## Coding agents
- 
--| Metric (fwd / rev) | One | Exact |
--| --- | ---: | ---: |
--| Forward display callbacks/s | 120.0 / 120.0 | 111.0 / 114.0 |
--| Backward display callbacks/s | 120.0 / 120.0 | 118.5 / 115.5 |
--| Forward callback p95, ms | 8.47 / 8.44 | 14.97 / 14.96 |
--| Backward callback p95, ms | 8.47 / 8.45 | 11.34 / 11.37 |
--| Forward app CPU, % of 1 core | 92.4 / 87.7 | 140.7 / 143.0 |
--| Backward app CPU, % of 1 core | 77.6 / 73.0 | 132.4 / 134.9 |
--| Peak memory, MB | 81.1 / 82.0 | 98.1 / 87.4 |
--| Memory after 5 s rest, MB | 43.6 / 41.3 | 39.6 / 39.0 |
-+<DenseBenchmarkShowcase group="agents" showFooterLink={false} />
- 
--### Crypto 5k launch
-+## Methodology and hardware
- 
--The 5,000-coin Markets fixture on the same physical 11-inch iPad Pro (iPadOS 26.7.3, 120 Hz), from process creation to the first frame showing both chart endpoints across both run orders. Four-arm matched run on 2026-12-03 (One `f0acede6bc94`, unbaked; Exact, UIKit, and React Native from reference source `aaab511afde3`):
--
--| Crypto 5k on iPad Pro | One | UIKit | Exact | React Native |
--| --- | ---: | ---: | ---: | ---: |
--| Fresh launch, ms | 214.53 | 243.10 | 482.27 | 985.19 |
--| Warm relaunch, ms | 149.72 | 214.91 | 508.07 | 651.12 |
--| Fresh memory, MB | 46.45 | 29.38 | 36.51 | 74.44 |
--| Warm memory, MB | 47.10 | 29.43 | 36.05 | 73.07 |
--
--A two-arm verification on 2026-12-04 (`94ba9f78d71b`) measured One `241.0 / 225.0 ms` fresh (`152.0 / 156.0 ms` warm) against Exact `581.0 / 564.0 ms` fresh (`460.0 / 461.0 ms` warm).
--
--### 10,000-message chat
--
--The public [rn-vs-exact-chat](https://github.com/magrinj/rn-vs-exact-chat) French conversation, unchanged data, on the physical 11-inch iPad Pro (iPadOS 26.7.3, 120 Hz). Three-arm 64-gesture scroll replay on 2026-12-03 (One `86a39bc93430`, Exact `42d63ec2d3c9`, React Native `548ce9c77fe6`, two interleaved repetitions):
--
--| App | Scroll callback p95 / p99, ms | Lat
-```
-
-**File**: `site/features/benchmarks/DenseBenchmarkShowcase.tsx` (modified, +155/-135)
-```diff
-@@ -27,8 +27,95 @@ export function benchmarkAnchorId(title: string) {
-   )
- }
- 
-+const DESKTOP_CHARTS: ChartSpec[] = [
-+  // Apple M2 (60 Hz Metal), zortax/gui-bench dashboard and 1M-row virtual list
-+  {
-+    title: 'Row hover (30 rows)',
-+    rows: [
-+      { name: 'One', value: 15.2, label: '15.2 ms', lead: true },
-+      { name: 'Iced', value: 16.4, label: '16.4 ms' },
-+      { name: 'zgui', value: 21.9, label: '21.9 ms' },
-+      { name: 'Rune', value: 36.6, label: '36.6 ms' },
-+      { name: 'GPUI', value: 70.1, label: '70.1 ms' },
-+    ],
-+  },
-+  {
-+    title: 'Chart toggle (30 rows)',
-+    rows: [
-+      { name: 'One', value: 25.0, label: '25.0 ms', lead: true },
-+      { name: 'Rune', value: 34.5, label: '34.5 ms' },
-+      { name: 'Iced', value: 35.2, label: '35.2 ms' },
-+      { name: 'zgui', value: 40.6, label: '40.6 ms' },
-+      { name: 'GPUI', value: 76.0, label: '76.0 ms' },
-+    ],
-+  },
-+  {
-+    title: 'Menu open (30 rows)',
-+    rows: [
-+      { name: 'One', value: 26.8, label: '26.8 ms', lead: true },
-+      { name: 'Iced', value: 37.8, label: '37.8 ms' },
-+      { name: 'zgui', value: 51.0, label: '51.0 ms' },
-+      { name: 'Rune', value: 59.5, label: '59.5 ms' },
-+      { name: 'GPUI', value: 66.8, label: '66.8 ms' },
-+    ],
-+  },
-+  {
-+    title: 'Dashboard memory (30 rows)',
-+    rows: [
-+      { name: 'One', value: 46.7, label: '46.7 MB', lead: true },
-+      { name: 'Rune', value: 97.2, label: '97.2 MB' },
-+      { name: 'GPUI', value: 112.3, label: '112.3 MB' },
-+      { name: 'Iced', value: 163.6, label: '163.6 MB' },
-+      { name: 'zgui', value: 309.4, label: '309.4 MB' },
-+    ],
-+  },
-+  {
-+    title: 'Chart toggle (3,000 rows)',
-+    rows: [
-+      { name: 'One', value: 32.5, label: '32.5 ms', lead: true },
-+      { name: 'Iced', value: 38.8, label: '38.8 ms' },
-+      { name: 'Rune', value: 48.0, label: '48.0 ms' },
-+      { name: 'zgui', value: 69.6, label: '69.6 ms' },
-+      { name: 'GPUI', value: 158.8, label: '158.8 ms' },
-+    ],
-+  },
-+  {
-+    title: '1M-row scroll CPU (60 Hz)',
-+    rows: [
-+      { name: 'One', value: 9.7, label: '9.7%', lead: true },
-+      { name: 'GPUI', value: 10.8, label: '10.8%' },
-+      { name: 'Iced', value: 13.4, label: '13.4%' },
-+      { name: 'zgui', value: 32.4, label: '32.4%' },
-+      { name: 'Rune', value: 32.4, label: '0.7 fps', failed: true },
-+    ],
-+  },
-+  // macOS Markdown and 500-row live Quote Table
-+  {
-+    title: 'macOS Markdown (2.4 MB)',
-+    rows: [
-+      { name: 'One', value: 252.4, label: '252 ms', lead: true },
-+      { name: 'Exact', value: 441.8, label: '442 ms' },
-+      { name: 'AppKit', value: 1301.9, label: '1,302 ms' },
-+    ],
-+  },
-+  {
-+    title: 'Mac quotes 200/s CPU',
-+    rows: [
-+      { name: 'One', value: 31.62, label: '31.6%', lead: true },
-+      { name: 'NSH', value: 85.96, label: '86.0%' },
-+    ],
-+  },
-+  {
-+    title: 'Mac quotes 1,000/s CPU',
-+    rows: [
-+      { name: 'One', value: 32.15, label: '32.2%', lead: true },
-+      { name: 'NSH', value: 84.82, label: '84.8%' },
-+    ],
-+  },
-+]
-+
- const IOS_CHARTS: ChartSpec[] = [
--  // Row 1: Heavy list (10k messages), physical 11-inch iPad Pro 120 Hz, unbaked Dec 6
-+  // Row 1: Heavy list (10k messages), physical 11-inch iPad Pro 120 Hz, unbaked
-   {
-     title: 'Heavy list fresh launch',
-     rows: [
-@@ -56,7 +143,6 @@ const IOS_CHARTS: ChartSpec[] = [
-       { name: 'RN', value: 148.69, label: '148.7 MB' },
-     ],
-   },
--
-   // Row 2: Crypto 5k (4 arms) + 10k chat scroll (3 arms), physical iPad Pro 120 Hz
-   {
-     title: 'Crypto 5k fresh launch',
-@@ -84,13 +170,12 @@ const IOS_CHARTS: ChartSpec[] = [
-       { name: 'Exact', value: 130.3, label: '130.3 ms' },
-     ],
-   },
--
--  // Row 3: 120 Hz heavy-list fling (physical iPad Pro, Dec 4 unbaked)
-+  // Row 3: 120 Hz heavy-list fling (physical iPad Pro, unbaked)
-   {
-     title: '120 Hz fling FPS',
-     higherWins: true,
-     rows: [
--      { name: 'One', value: 119.95, label: '120.0 fps', lead: true },
-+      { name: 'One', value: 120.0, label: '120.0 fps', lead: true },
-       { name: 'Exact', value: 114.5, label: '114.5 fps' },
-     ],
-   },
-@@ -108,8 +193,7 @@ const IOS_CHARTS: ChartSpec[] = [
-       { name: 'Exact', value: 137.8, label: '137.8%' },
-     ],
-   },
--
--  // Row 4: ShopBench Everbloom storefront (4 frameworks, Dec 6)
-+  // Row 4: ShopBench Everbloom storefront (4 frameworks)
-   {
-     title: 'ShopBench peak memory',
-     rows: [
-@@ -139,32 +223,7 @@ const IOS_CHARTS: ChartSpec[] = [
-   },
- ]
- 
--const DESKTOP_AND_ANDROID_CHARTS: ChartSpec[] = [
--  // Row 1: macOS native desktop (Markdown & 500-row Quote Table)
--  {
--    title: 'macOS Markdown (2.4 MB)',
--    rows: [
--      { name: 'One', value: 252.4, label: '252 ms', lead: true },
--      { name: 'Exact', value: 441.8, label: '442 ms' },
--      { name: 'AppKit', value: 1301.9, label: '1,302 ms' },
--    ],
--  },
--  {
--    title: 'Mac quotes 200/s CPU',
--    rows: [
--      { name: 'One', value: 31.62, label: '31.6%', lead
-```
-
-**File**: `site/package.json` (modified, +1/-1)
-```diff
-@@ -5,7 +5,7 @@
-   "type": "module",
-   "scripts": {
-     "generate:og": "bun scripts/generate-og-images.tsx",
--    "build:web": "bun scripts/generate-og-images.tsx && one build",
-+    "build:web": "bun scripts/build-demos.ts --only tidekeep && bun scripts/generate-og-images.tsx && one build",
-     "deploy": "bun scripts/deploy-site.ts",
-     "dev": "one dev",
-     "dev:clean": "one dev --clean",
-```
-
-**File**: `site/public/demos/tidekeep/assets/one-worker-0cf15051e7c685acdca6.js` (removed, +0/-1)
-```diff
-@@ -1 +0,0 @@
--var M=Math.sqrt(3);function m({tiles:t,center:e,tide:r,blocked:u}){let s=new Set(u),o=Array(t.length).fill(-1);o[e]=0;let n=[[0,e]];while(n.length){let c=0;for(let a=1;a<n.length;a++)if(n[a][0]<n[c][0])c=a;let[h,f]=n[c];if(n[c]=n[n.length-1],n.pop(),h>o[f])continue;for(let a of t[f].neighbors){let i=t[a];if(i.rock||s.has(a))continue;let d=!i.gate&&i.height<r,l=h+(d?0.7:1+Math.abs(i.height-t[f].height)*0.35);if(o[a]<0||l<o[a])o[a]=l,n.push([l,a])}}return o}async function b(t){return m(t)}async function g(t){for(;;){let e=await t();if(!e)return;try{let r=await b(e);if(r!==void 0)self.postMessage({ok:!0,value:r})}catch(r){self.postMessage({ok:!1,error:String(r)})}}}function p(t,e){let r,u;return async()=>{let s=await t();if(!s)return;let o=Math.round(e*s.displayHeight/s.displayWidth);if(r?.width!==e||r.height!==o)r=new OffscreenCanvas(e,o),u=r.getContext("2d",{willReadFrequently:!0});u.drawImage(s,0,0,e,o);let{timestamp:n}=s;s.close();let{data:c}=u.getImageData(0,0,e,o);return{width:e,height:o,format:"RGBA",bytesPerRow:e*4,data:new Uint8Array(c.buffer),timestamp:n}}}function x(t){let e=t.getReader();return async()=>(await e.read()).value}function y(){let t;return self.onmessage=({data:e})=>t?.(e.frame),()=>new Promise((e)=>{t=e,self.postMessage({ready:!0})})}self.onmessage=async({data:{id:t,args:e,frames:r,track:u,channel:s,posted:o,width:n}})=>{if(s)return g(()=>__peachNextFrame(s,n));if(u)r=new MediaStreamTrackProcessor({track:u,maxBufferSize:1}).readable;if(r)return g(p(x(r),n));if(o)return g(p(y(),n));try{let c=await b(...e);self.postMessage({id:t,ok:!0,value:c})}catch(c){self.postMessage({id:t,ok:!1,error:String(c)})}};
-```
-
-**File**: `site/public/demos/tidekeep/c/1gabcqhh.js` (removed, +0/-1)
-```diff
-@@ -1 +0,0 @@
--import{Zr,Pr}from"/demos/tidekeep/c/z8jqgcp7.js";export{Zr as ZoomLayer,Pr as ZoomPresentation};
-```
-
----
-
-### Incident Patch 2: `fa52487d` (2026-12-22)
-**Commit Message**: fix(site): build the live Tidekeep from the example on every publish
-
-The committed copy went stale, so onestack.dev served a month-old game. The build now exports examples/tidekeep with the published One. Carries over the Apple M2 desktop benchmarks and restored charts that had only landed in the old site repo.
-
-**File**: `.github/workflows/deploy-site.yml` (modified, +5/-4)
-```diff
-@@ -1,8 +1,9 @@
- name: Deploy website
- 
- # onestack.dev production deploys to the Cloudflare Workers onestack-dev
--# worker (onestack.dev/*). every main push builds with the published One v3
--# CLI and deploys; use workflow_dispatch for a manual redeploy.
-+# worker (onestack.dev/*). every site change builds with the published One v3
-+# CLI and deploys. publish.ts dispatches it after each release, so the live game
-+# in public/demos runs on that version.
- 
- on:
-   push:
-@@ -59,8 +60,8 @@ jobs:
-           ONE_DEPLOY: cloudflare
-           ONE_SERVER_URL: https://onestack.dev
-         run: |
--          bun scripts/generate-og-images.tsx
--          ~/.local/bin/one build
-+          export PATH="$HOME/.local/bin:$PATH"
-+          bun run build:web
- 
-       - name: Deploy to Cloudflare Workers
-         working-directory: site
-```
-
-**File**: `site/.gitignore` (modified, +2/-0)
-```diff
-@@ -1,2 +1,4 @@
- node_modules
- dist
-+# built from examples/tidekeep by scripts/build-demos.ts on every publish
-+/public/demos/tidekeep/
-```
-
-**File**: `site/app/app.css` (modified, +1/-1)
-```diff
-@@ -1380,7 +1380,7 @@ blockquote {
- 
- .clean-bar-fill {
-   height: 8px;
--  border-radius: 4px;
-+  border-radius: 0;
-   background: var(--bench-bar-rival);
- }
- 
-```
-
-**File**: `site/data/docs/benchmarks.mdx` (modified, +18/-259)
-```diff
-@@ -1,275 +1,34 @@
- ---
- title: "Benchmarks"
--description: "Cross-platform benchmarks for One across native iOS, Android, macOS, Linux, Web, browser parity, and coding agents."
-+description: "Cross-platform benchmarks for One across desktop GUI frameworks, native iOS, Android, Web, browser parity, and coding agents."
- ---
- 
--These results compare One with UIKit, AppKit, Android Views, Jetpack Compose, Exact, React Native, Native Shell, NitroUI, Lynx, Next.js, and TanStack Start on the same apps and machines. Every table names its device, the builds compared, and the date it ran (UTC). All native iOS results below are unbaked signed Release builds with no pre-baked startup plans.
-+Matched release runs on the same apps and machines, comparing One against GPUI, Rune, Iced, zgui, UIKit, AppKit, Android Views, Jetpack Compose, Exact, React Native, Native Shell, NitroUI, Lynx, Next.js, and TanStack Start. Lower is better except where marked higher wins.
- 
--## Summary
-+## Desktop GUI (Apple M2, 60 Hz Metal)
- 
--<DenseBenchmarkShowcase showFooterLink={false} />
-+<DenseBenchmarkShowcase group="desktop" showFooterLink={false} />
- 
--Agent times are a coding agent's whole session building the app, not a test run; see [Coding-agent benchmarks](#coding-agent-benchmarks).
-+## Native iOS (iPad Pro 120 Hz and ShopBench)
- 
--## Native iOS
-+<DenseBenchmarkShowcase group="ios" showFooterLink={false} />
- 
--### Heavy list launch (11-inch iPad Pro, 120 Hz, unbaked)
-+## Native Android (90 Hz) and Linux
- 
--Signed unbaked Release builds on a physical 11-inch iPad Pro (`iPad8,1`, iPadOS 26.7.3, 834 × 1194 pt, 120 Hz) on 2026-12-06. Measured from process creation to the first full-resolution frame showing both photo tiles (verified visually on Frame 1), medians across forward and reverse run orders with the same native probe binary (`9DB6614B-BCE7-3710-B042-9CD907726633`) across all four arms. One `56522e5be066`; Exact, UIKit, and React Native (Expo) use the unchanged reference sources.
-+<DenseBenchmarkShowcase group="android" showFooterLink={false} />
- 
--| Heavy list on iPad Pro (fwd / rev) | One | Exact | UIKit | React Native |
--| --- | ---: | ---: | ---: | ---: |
--| Fresh launch, ms | 413.1 / 367.1 (390.1) | 519.2 / 513.8 (516.5) | 534.1 / 592.2 (563.2) | 1,707.6 / 1,657.2 (1,682.4) |
--| Warm relaunch, ms | 352.9 / 368.2 (360.5) | 590.0 / 437.1 (513.6) | 640.0 / 650.7 (645.4) | 1,432.3 / 1,442.2 (1,437.2) |
--| Fresh 1st-frame memory, MB | 43.86 / 44.55 (44.21) | 44.42 / 44.42 (44.42) | 51.05 / 51.00 (51.03) | 149.2 / 148.2 (148.69) |
--| Warm 1st-frame memory, MB | 44.16 / 44.57 (44.36) | 44.39 / 44.45 (44.42) | 50.92 / 50.91 (50.91) | 147.9 / 148.1 (148.01) |
-+## Web and browser parity
- 
--### Heavy-list fling at 120 Hz
-+<DenseBenchmarkShowcase group="web" showFooterLink={false} />
- 
--The 10,000-row heavy list flung at +24,000 and −24,000 pt/s by a shared native probe on the same physical 11-inch iPad Pro (iPadOS 26.7.3, 120 Hz) on 2026-12-04, forward / reverse run orders. One `d853286f9aad` (unbaked); Exact from reference source `aaab511afde3`.
-+## Coding agents
- 
--| Metric (fwd / rev) | One | Exact |
--| --- | ---: | ---: |
--| Forward display callbacks/s | 120.0 / 120.0 | 111.0 / 114.0 |
--| Backward display callbacks/s | 120.0 / 120.0 | 118.5 / 115.5 |
--| Forward callback p95, ms | 8.47 / 8.44 | 14.97 / 14.96 |
--| Backward callback p95, ms | 8.47 / 8.45 | 11.34 / 11.37 |
--| Forward app CPU, % of 1 core | 92.4 / 87.7 | 140.7 / 143.0 |
--| Backward app CPU, % of 1 core | 77.6 / 73.0 | 132.4 / 134.9 |
--| Peak memory, MB | 81.1 / 82.0 | 98.1 / 87.4 |
--| Memory after 5 s rest, MB | 43.6 / 41.3 | 39.6 / 39.0 |
-+<DenseBenchmarkShowcase group="agents" showFooterLink={false} />
- 
--### Crypto 5k launch
-+## Methodology and hardware
- 
--The 5,000-coin Markets fixture on the same physical 11-inch iPad Pro (iPadOS 26.7.3, 120 Hz), from process creation to the first frame showing both chart endpoints across both run orders. Four-arm matched run on 2026-12-03 (One `f0acede6bc94`, unbaked; Exact, UIKit, and React Native from reference source `aaab511afde3`):
--
--| Crypto 5k on iPad Pro | One | UIKit | Exact | React Native |
--| --- | ---: | ---: | ---: | ---: |
--| Fresh launch, ms | 214.53 | 243.10 | 482.27 | 985.19 |
--| Warm relaunch, ms | 149.72 | 214.91 | 508.07 | 651.12 |
--| Fresh memory, MB | 46.45 | 29.38 | 36.51 | 74.44 |
--| Warm memory, MB | 47.10 | 29.43 | 36.05 | 73.07 |
--
--A two-arm verification on 2026-12-04 (`94ba9f78d71b`) measured One `241.0 / 225.0 ms` fresh (`152.0 / 156.0 ms` warm) against Exact `581.0 / 564.0 ms` fresh (`460.0 / 461.0 ms` warm).
--
--### 10,000-message chat
--
--The public [rn-vs-exact-chat](https://github.com/magrinj/rn-vs-exact-chat) French conversation, unchanged data, on the physical 11-inch iPad Pro (iPadOS 26.7.3, 120 Hz). Three-arm 64-gesture scroll replay on 2026-12-03 (One `86a39bc93430`, Exact `42d63ec2d3c9`, React Native `548ce9c77fe6`, two interleaved repetitions):
--
--| App | Scroll callback p95 / p99, ms | Lat
-```
-
-**File**: `site/features/benchmarks/DenseBenchmarkShowcase.tsx` (modified, +155/-135)
-```diff
-@@ -27,8 +27,95 @@ export function benchmarkAnchorId(title: string) {
-   )
- }
- 
-+const DESKTOP_CHARTS: ChartSpec[] = [
-+  // Apple M2 (60 Hz Metal), zortax/gui-bench dashboard and 1M-row virtual list
-+  {
-+    title: 'Row hover (30 rows)',
-+    rows: [
-+      { name: 'One', value: 15.2, label: '15.2 ms', lead: true },
-+      { name: 'Iced', value: 16.4, label: '16.4 ms' },
-+      { name: 'zgui', value: 21.9, label: '21.9 ms' },
-+      { name: 'Rune', value: 36.6, label: '36.6 ms' },
-+      { name: 'GPUI', value: 70.1, label: '70.1 ms' },
-+    ],
-+  },
-+  {
-+    title: 'Chart toggle (30 rows)',
-+    rows: [
-+      { name: 'One', value: 25.0, label: '25.0 ms', lead: true },
-+      { name: 'Rune', value: 34.5, label: '34.5 ms' },
-+      { name: 'Iced', value: 35.2, label: '35.2 ms' },
-+      { name: 'zgui', value: 40.6, label: '40.6 ms' },
-+      { name: 'GPUI', value: 76.0, label: '76.0 ms' },
-+    ],
-+  },
-+  {
-+    title: 'Menu open (30 rows)',
-+    rows: [
-+      { name: 'One', value: 26.8, label: '26.8 ms', lead: true },
-+      { name: 'Iced', value: 37.8, label: '37.8 ms' },
-+      { name: 'zgui', value: 51.0, label: '51.0 ms' },
-+      { name: 'Rune', value: 59.5, label: '59.5 ms' },
-+      { name: 'GPUI', value: 66.8, label: '66.8 ms' },
-+    ],
-+  },
-+  {
-+    title: 'Dashboard memory (30 rows)',
-+    rows: [
-+      { name: 'One', value: 46.7, label: '46.7 MB', lead: true },
-+      { name: 'Rune', value: 97.2, label: '97.2 MB' },
-+      { name: 'GPUI', value: 112.3, label: '112.3 MB' },
-+      { name: 'Iced', value: 163.6, label: '163.6 MB' },
-+      { name: 'zgui', value: 309.4, label: '309.4 MB' },
-+    ],
-+  },
-+  {
-+    title: 'Chart toggle (3,000 rows)',
-+    rows: [
-+      { name: 'One', value: 32.5, label: '32.5 ms', lead: true },
-+      { name: 'Iced', value: 38.8, label: '38.8 ms' },
-+      { name: 'Rune', value: 48.0, label: '48.0 ms' },
-+      { name: 'zgui', value: 69.6, label: '69.6 ms' },
-+      { name: 'GPUI', value: 158.8, label: '158.8 ms' },
-+    ],
-+  },
-+  {
-+    title: '1M-row scroll CPU (60 Hz)',
-+    rows: [
-+      { name: 'One', value: 9.7, label: '9.7%', lead: true },
-+      { name: 'GPUI', value: 10.8, label: '10.8%' },
-+      { name: 'Iced', value: 13.4, label: '13.4%' },
-+      { name: 'zgui', value: 32.4, label: '32.4%' },
-+      { name: 'Rune', value: 32.4, label: '0.7 fps', failed: true },
-+    ],
-+  },
-+  // macOS Markdown and 500-row live Quote Table
-+  {
-+    title: 'macOS Markdown (2.4 MB)',
-+    rows: [
-+      { name: 'One', value: 252.4, label: '252 ms', lead: true },
-+      { name: 'Exact', value: 441.8, label: '442 ms' },
-+      { name: 'AppKit', value: 1301.9, label: '1,302 ms' },
-+    ],
-+  },
-+  {
-+    title: 'Mac quotes 200/s CPU',
-+    rows: [
-+      { name: 'One', value: 31.62, label: '31.6%', lead: true },
-+      { name: 'NSH', value: 85.96, label: '86.0%' },
-+    ],
-+  },
-+  {
-+    title: 'Mac quotes 1,000/s CPU',
-+    rows: [
-+      { name: 'One', value: 32.15, label: '32.2%', lead: true },
-+      { name: 'NSH', value: 84.82, label: '84.8%' },
-+    ],
-+  },
-+]
-+
- const IOS_CHARTS: ChartSpec[] = [
--  // Row 1: Heavy list (10k messages), physical 11-inch iPad Pro 120 Hz, unbaked Dec 6
-+  // Row 1: Heavy list (10k messages), physical 11-inch iPad Pro 120 Hz, unbaked
-   {
-     title: 'Heavy list fresh launch',
-     rows: [
-@@ -56,7 +143,6 @@ const IOS_CHARTS: ChartSpec[] = [
-       { name: 'RN', value: 148.69, label: '148.7 MB' },
-     ],
-   },
--
-   // Row 2: Crypto 5k (4 arms) + 10k chat scroll (3 arms), physical iPad Pro 120 Hz
-   {
-     title: 'Crypto 5k fresh launch',
-@@ -84,13 +170,12 @@ const IOS_CHARTS: ChartSpec[] = [
-       { name: 'Exact', value: 130.3, label: '130.3 ms' },
-     ],
-   },
--
--  // Row 3: 120 Hz heavy-list fling (physical iPad Pro, Dec 4 unbaked)
-+  // Row 3: 120 Hz heavy-list fling (physical iPad Pro, unbaked)
-   {
-     title: '120 Hz fling FPS',
-     higherWins: true,
-     rows: [
--      { name: 'One', value: 119.95, label: '120.0 fps', lead: true },
-+      { name: 'One', value: 120.0, label: '120.0 fps', lead: true },
-       { name: 'Exact', value: 114.5, label: '114.5 fps' },
-     ],
-   },
-@@ -108,8 +193,7 @@ const IOS_CHARTS: ChartSpec[] = [
-       { name: 'Exact', value: 137.8, label: '137.8%' },
-     ],
-   },
--
--  // Row 4: ShopBench Everbloom storefront (4 frameworks, Dec 6)
-+  // Row 4: ShopBench Everbloom storefront (4 frameworks)
-   {
-     title: 'ShopBench peak memory',
-     rows: [
-@@ -139,32 +223,7 @@ const IOS_CHARTS: ChartSpec[] = [
-   },
- ]
- 
--const DESKTOP_AND_ANDROID_CHARTS: ChartSpec[] = [
--  // Row 1: macOS native desktop (Markdown & 500-row Quote Table)
--  {
--    title: 'macOS Markdown (2.4 MB)',
--    rows: [
--      { name: 'One', value: 252.4, label: '252 ms', lead: true },
--      { name: 'Exact', value: 441.8, label: '442 ms' },
--      { name: 'AppKit', value: 1301.9, label: '1,302 ms' },
--    ],
--  },
--  {
--    title: 'Mac quotes 200/s CPU',
--    rows: [
--      { name: 'One', value: 31.62, label: '31.6%', lead
-```
-
-**File**: `site/package.json` (modified, +1/-1)
-```diff
-@@ -5,7 +5,7 @@
-   "type": "module",
-   "scripts": {
-     "generate:og": "bun scripts/generate-og-images.tsx",
--    "build:web": "bun scripts/generate-og-images.tsx && one build",
-+    "build:web": "bun scripts/build-demos.ts --only tidekeep && bun scripts/generate-og-images.tsx && one build",
-     "deploy": "bun scripts/deploy-site.ts",
-     "dev": "one dev",
-     "dev:clean": "one dev --clean",
-```
-
-**File**: `site/public/demos/tidekeep/assets/one-worker-0cf15051e7c685acdca6.js` (removed, +0/-1)
-```diff
-@@ -1 +0,0 @@
--var M=Math.sqrt(3);function m({tiles:t,center:e,tide:r,blocked:u}){let s=new Set(u),o=Array(t.length).fill(-1);o[e]=0;let n=[[0,e]];while(n.length){let c=0;for(let a=1;a<n.length;a++)if(n[a][0]<n[c][0])c=a;let[h,f]=n[c];if(n[c]=n[n.length-1],n.pop(),h>o[f])continue;for(let a of t[f].neighbors){let i=t[a];if(i.rock||s.has(a))continue;let d=!i.gate&&i.height<r,l=h+(d?0.7:1+Math.abs(i.height-t[f].height)*0.35);if(o[a]<0||l<o[a])o[a]=l,n.push([l,a])}}return o}async function b(t){return m(t)}async function g(t){for(;;){let e=await t();if(!e)return;try{let r=await b(e);if(r!==void 0)self.postMessage({ok:!0,value:r})}catch(r){self.postMessage({ok:!1,error:String(r)})}}}function p(t,e){let r,u;return async()=>{let s=await t();if(!s)return;let o=Math.round(e*s.displayHeight/s.displayWidth);if(r?.width!==e||r.height!==o)r=new OffscreenCanvas(e,o),u=r.getContext("2d",{willReadFrequently:!0});u.drawImage(s,0,0,e,o);let{timestamp:n}=s;s.close();let{data:c}=u.getImageData(0,0,e,o);return{width:e,height:o,format:"RGBA",bytesPerRow:e*4,data:new Uint8Array(c.buffer),timestamp:n}}}function x(t){let e=t.getReader();return async()=>(await e.read()).value}function y(){let t;return self.onmessage=({data:e})=>t?.(e.frame),()=>new Promise((e)=>{t=e,self.postMessage({ready:!0})})}self.onmessage=async({data:{id:t,args:e,frames:r,track:u,channel:s,posted:o,width:n}})=>{if(s)return g(()=>__peachNextFrame(s,n));if(u)r=new MediaStreamTrackProcessor({track:u,maxBufferSize:1}).readable;if(r)return g(p(x(r),n));if(o)return g(p(y(),n));try{let c=await b(...e);self.postMessage({id:t,ok:!0,value:c})}catch(c){self.postMessage({id:t,ok:!1,error:String(c)})}};
-```
-
-**File**: `site/public/demos/tidekeep/c/1gabcqhh.js` (removed, +0/-1)
-```diff
-@@ -1 +0,0 @@
--import{Zr,Pr}from"/demos/tidekeep/c/z8jqgcp7.js";export{Zr as ZoomLayer,Pr as ZoomPresentation};
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1610** (2026-12-24): feat(site): serve the Windows installer at /install.ps1 (@natew)
-- **PR #1607** (closed): fix(ios): drop the debug files of old simulator builds (@dennytosp)
-- **PR #1606** (closed): fix(android): scroll a pressed tab's list to its top (@YevheniiKotyrlo)
-- **PR #1605** (closed): fix(android): keep the old skin until its ripple starts (@YevheniiKotyrlo)
-- **PR #1604** (closed): fix(android): keep a scroller's view while its content changes (@YevheniiKotyrlo)
-- **PR #1603** (closed): fix(android): bring back a still picture in a sheet or a dialog (@YevheniiKotyrlo)
+- **PR #1705** (2026-12-27): fix(site): install from the host one upgrade uses, and report a failed download (@natew)
+- **PR #1699** (closed): fix(android): draw background-clip, blend modes and a clipped blur as CSS does (@YevheniiKotyrlo)
+- **PR #1697** (closed): fix(native): take a box's percentages of the size its container has (@YevheniiKotyrlo)
+- **PR #1695** (closed): fix(android): unmount far rows with a positioned label (@YevheniiKotyrlo)
+- **PR #1686** (closed): perf(ios): take a row with a native control off the screen (@YevheniiKotyrlo)
+- **PR #1677** (closed): perf(native): drop an SVG image's second raster and Java's whole-address hash (@YevheniiKotyrlo)
 
 ---
 
@@ -1746,38 +1162,33 @@ The committed copy went stale, so onestack.dev served a month-old game. The buil
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in deploy-site.yml
+## X. site): install from the host one upgrade uses, and report a failed download
 
 **RULE**:
-When implementing operations in `.github/workflows/deploy-site.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in onejs/one. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `site/features/install/installScript.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in onejs/one. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `43216521`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `418aa180`: site): install from the host one upgrade uses, and report a failed download. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/deploy-site.yml`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `site/features/install/installScript.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-# worker (onestack.dev/*). every site change builds with the published One v3
-# CLI and deploys. publish.ts dispatches it after each release, so the live game
-# in public/demos runs on that version.
-          export PATH="$HOME/.local/bin:$PATH"
-          bun run build:web
+  ONE_VERSION="$(curl -fsSL "$RELEASE_ORIGIN/channels/$ONE_CHANNEL")" ||
+    fail "could not download $RELEASE_ORIGIN/channels/$ONE_CHANNEL (your network may be blocking it)"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-# worker (onestack.dev/*). every main push builds with the published One v3
-# CLI and deploys; use workflow_dispatch for a manual redeploy.
-          bun scripts/generate-og-images.tsx
-          ~/.local/bin/one build
+  ONE_VERSION="$(curl -fsSL "$RELEASE_ORIGIN/channels/$ONE_CHANNEL" | tr -d '[:space:]')" ||
+    fail "could not resolve the current one version for channel $ONE_CHANNEL"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `43216521` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `418aa180` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

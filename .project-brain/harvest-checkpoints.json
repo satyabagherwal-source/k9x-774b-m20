@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-27T18:08:10.661Z",
+  "last_updated": "2026-12-27T18:33:26.687Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1700,14 +1700,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-lilylilith-qi_2-1_anyangle",
-      "content_hash": "de4d8ddeadfb05a4708e976e55319c9964c19c60c8133ce71a4ea8da2fd494c5",
-      "verified_at": "2026-12-24T19:23:50.839Z",
+      "content_hash": "a05cadb5a5873af49e967e0050918e176412e04c064fd9438381334abf969936",
+      "verified_at": "2026-12-27T18:33:18.859Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T19:23:50.839Z"
+      "last_updated": "2026-12-27T18:33:18.859Z"
     },
     "BAAI/bge-large-en-v1.5": {
       "repository": "BAAI/bge-large-en-v1.5",
@@ -10446,14 +10446,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-onejs-one",
-      "content_hash": "6fa238f2670ca48652e8a93c88be2bd32ac990b63e657a4740d726566c2490e0",
-      "verified_at": "2026-12-24T19:37:16.697Z",
+      "content_hash": "06f40ff96e1c43646e07473767b282d5890189ed3d5e307f953d4fc13642d68e",
+      "verified_at": "2026-12-27T18:33:26.686Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T19:37:16.697Z"
+      "last_updated": "2026-12-27T18:33:26.686Z"
     },
     "influxdata/influxdb": {
       "repository": "influxdata/influxdb",

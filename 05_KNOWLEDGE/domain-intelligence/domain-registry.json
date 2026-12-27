@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-27T18:08:28.846Z",
+  "last_updated": "2026-12-27T18:33:36.943Z",
   "total_records": 4902,
   "domains": {
     "A": {
@@ -18908,8 +18908,8 @@
       "title": "Research & Knowledge Intelligence: lilylilith/QI_2.1_AnyAngle Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lilylilith-qi_2-1_anyangle-research-knowledge-intelligence-lilylilith-qi_2-1_.md",
       "repository": "lilylilith/QI_2.1_AnyAngle",
-      "content_hash": "6bdc537ff1c5d9921a0c5865722319b873896fae584213058c68caa022c35d78",
-      "created_at": "2026-12-24T19:23:51.405Z"
+      "content_hash": "1e661a29921ab92ade266ea12560bc1e1f7d730749ae8fbb602064b2e7e67ac5",
+      "created_at": "2026-12-27T18:33:19.351Z"
     },
     "domain_intelligence-architecture-intelligence-biomejs-biome-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-biomejs-biome-core-invariants",
@@ -21006,8 +21006,8 @@
       "title": "Architecture Intelligence: onejs/one Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-onejs-one-architecture-intelligence-onejs-one-core-invariants.md",
       "repository": "onejs/one",
-      "content_hash": "dad13abb76026852fcff15f660a4cf45091481b2cbf1065a70b8a6a987a07adc",
-      "created_at": "2026-12-10T05:52:32.121Z"
+      "content_hash": "62f2b34c519bd95c50448796ff4aba3532715fb5326ff68c16e28b50b9702345",
+      "created_at": "2026-12-27T18:33:27.703Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-nerkyor-qwen3-8-27b-coder390-efficientthink-o": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-nerkyor-qwen3-8-27b-coder390-efficientthink-o",
@@ -21066,8 +21066,8 @@
       "title": "Architecture Intelligence: onejs-one-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-onejs-one-learnings-architecture-intelligence-onejs-one-learnings-core-invariant.md",
       "repository": "onejs-one-learnings",
-      "content_hash": "356ae8fb74673922fb739c8bfde3ab7fcff2265fa168dc2aa00be72bb171da48",
-      "created_at": "2026-12-10T05:53:19.997Z"
+      "content_hash": "f62170bcce0cad59f82b47f4f2ddbfb9ff2187d6845352dd0b26f21ab44467da",
+      "created_at": "2026-12-27T18:33:33.136Z"
     },
     "domain_intelligence-architecture-intelligence-duckdb-duckdb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-duckdb-duckdb-learnings-core-invariants",
@@ -26073,8 +26073,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "9fc6950969e1447ae927d9c06860c6442f81a316d8ddf94a870d37d344e72e18",
-      "created_at": "2026-12-27T18:08:25.150Z"
+      "content_hash": "a736117bb4c3cc08a01d8b4f72a5619653e6aba8f27abcc53ee894d190fdc504",
+      "created_at": "2026-12-27T18:33:36.943Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -35573,8 +35573,8 @@
       "title": "Research & Knowledge Intelligence: hf-lilylilith-qi_2.1_anyangle-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lilylilith-qi_2-1_anyangle-learnings-research-knowledge-intelligence-hf-lilyl.md",
       "repository": "hf-lilylilith-qi_2.1_anyangle-learnings",
-      "content_hash": "9c9928d00cd0c7ab7ea0b53171b9070e526dbea811d51dbb501d22c42aee1102",
-      "created_at": "2026-12-24T19:24:17.300Z"
+      "content_hash": "2be94bbeeb632adac35ee7b2f9a2bf539a050cfa1f3ad85c400d053665fc1f9b",
+      "created_at": "2026-12-27T18:33:34.605Z"
     },
     "domain_intelligence-technical-construction-intelligence-genkit-ai-genkit-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-genkit-ai-genkit-learnings-core-invariants",

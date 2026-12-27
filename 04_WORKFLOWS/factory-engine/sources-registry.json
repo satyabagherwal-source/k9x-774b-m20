@@ -76,8 +76,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-27T18:08:21.422Z",
-    "lastVerified": "2026-12-27T18:08:21.422Z",
+    "lastChecked": "2026-12-27T18:33:31.107Z",
+    "lastVerified": "2026-12-27T18:33:31.107Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -218,9 +218,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-27T16:56:23.413Z",
+    "lastChecked": "2026-12-27T18:33:29.828Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-27T16:56:23.413Z"
+    "lastVerified": "2026-12-27T18:33:29.828Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -837,9 +837,9 @@
   "mimblewimble-grin": {
     "name": "grin",
     "officialUrl": "https://github.com/mimblewimble/grin",
-    "lastChecked": "2026-12-27T05:49:19.508Z",
+    "lastChecked": "2026-12-27T18:33:24.626Z",
     "revisionIdentifier": "f3cb6f80",
-    "lastVerified": "2026-12-27T05:49:19.508Z"
+    "lastVerified": "2026-12-27T18:33:24.626Z"
   },
   "chroma-core-chroma": {
     "name": "chroma",
@@ -5836,5 +5836,60 @@
     "lastChecked": "2026-12-27T18:08:18.962Z",
     "revisionIdentifier": "caf2b6cc",
     "lastVerified": "2026-12-27T18:08:18.962Z"
+  },
+  "ynqa-jnv": {
+    "name": "jnv",
+    "officialUrl": "https://github.com/ynqa/jnv",
+    "lastChecked": "2026-12-27T18:33:14.642Z",
+    "revisionIdentifier": "9871ba34",
+    "lastVerified": "2026-12-27T18:33:14.642Z"
+  },
+  "hf-lilylilith-qi_2.1_anyangle": {
+    "name": "lilylilith/QI_2.1_AnyAngle",
+    "officialUrl": "https://huggingface.co/lilylilith/QI_2.1_AnyAngle",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-27T18:33:17.611Z",
+    "lastVerified": "2026-12-27T18:33:17.611Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-lilylilith-qi_2-1_anyangle",
+    "contentHash": "a05cadb5a5873af49e967e0050918e176412e04c064fd9438381334abf969936",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "onejs-one": {
+    "name": "onejs/one",
+    "officialUrl": "https://github.com/onejs/one",
+    "sourceType": "github",
+    "technology": "C++",
+    "lastChecked": "2026-12-27T18:33:24.521Z",
+    "lastVerified": "2026-12-27T18:33:24.521Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-onejs-one",
+    "contentHash": "06f40ff96e1c43646e07473767b282d5890189ed3d5e307f953d4fc13642d68e",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "opentofu-opentofu": {
+    "name": "opentofu",
+    "officialUrl": "https://github.com/opentofu/opentofu",
+    "lastChecked": "2026-12-27T18:33:22.363Z",
+    "revisionIdentifier": "4a6a490e",
+    "lastVerified": "2026-12-27T18:33:22.363Z"
+  },
+  "genkit-ai-genkit": {
+    "name": "genkit",
+    "officialUrl": "https://github.com/genkit-ai/genkit",
+    "lastChecked": "2026-12-27T18:33:27.452Z",
+    "revisionIdentifier": "4522ec39",
+    "lastVerified": "2026-12-27T18:33:27.452Z"
   }
 }

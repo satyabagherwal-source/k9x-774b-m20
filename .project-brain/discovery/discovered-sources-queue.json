@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-27T17:42:58.513Z",
+  "updated_at": "2026-12-27T18:33:32.058Z",
   "stats": {
-    "total_discovered": 23325,
-    "approved_pending_harvest": 22186,
+    "total_discovered": 23327,
+    "approved_pending_harvest": 22188,
     "harvested_count": 0,
     "rejected_count": 1139,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22140,
+      "COMMUNITY_AND_EXPERT": 22142,
       "OFFICIAL_DOCUMENTATION": 694,
       "STANDARDS_AND_SPECIFICATIONS": 269,
       "ENGINEERING_BLOGS": 16,
@@ -505209,6 +505209,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
         "fileName": "bitterbot-ai-bitterbot-desktop-learnings.md"
+      }
+    },
+    "SRC-7FFDC05F76F0": {
+      "id": "SRC-7FFDC05F76F0",
+      "url": "https://r2.rnxsim.com/one-cli",
+      "title": "https://r2.rnxsim.com/one-cli",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-27T18:33:31.820Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/onejs-one-learnings.md",
+        "fileName": "onejs-one-learnings.md"
+      }
+    },
+    "SRC-F58CFD55F28D": {
+      "id": "SRC-F58CFD55F28D",
+      "url": "https://r2.peachsim.com/one-cli",
+      "title": "https://r2.peachsim.com/one-cli",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-27T18:33:32.058Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/onejs-one-learnings.md",
+        "fileName": "onejs-one-learnings.md"
       }
     }
   }

@@ -22253,3 +22253,5 @@ Every entry in this ledger must capture:
 | `learn-github-bee-san-ciphey` | `https://github.com/bee-san/Ciphey` | `3f3d9519` | Multi-dimensional audit evidence | 2026-12-27T17:42:43.511Z |
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `c55232c6` | Multi-dimensional audit evidence | 2026-12-27T17:42:48.784Z |
 | `learn-huggingface-bingsu-adetailer` | `https://huggingface.co/Bingsu/adetailer` | `hf-bingsu-` | Multi-dimensional audit evidence | 2026-12-27T18:08:10.647Z |
+| `learn-huggingface-lilylilith-qi_2-1_anyangle` | `https://huggingface.co/lilylilith/QI_2.1_AnyAngle` | `hf-lilylil` | Multi-dimensional audit evidence | 2026-12-27T18:33:18.848Z |
+| `learn-github-onejs-one` | `https://github.com/onejs/one` | `91fae410` | Multi-dimensional audit evidence | 2026-12-27T18:33:26.675Z |
