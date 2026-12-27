@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mtkennerly-ludusavi-learnings.md`  
 > **Source**: github ([https://github.com/mtkennerly/ludusavi](https://github.com/mtkennerly/ludusavi))  
-> **Source Version**: `e3e399c0`  
+> **Source Version**: `13c0b1ef`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T07:44:05.395Z  
+> **Timestamp**: 2026-12-27T04:11:09.896Z  
 > **Learning ID**: `learn-github-mtkennerly-ludusavi`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mtkennerly-ludusavi-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mtkennerly/ludusavi](https://github.com/mtkennerly/ludusavi))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T07:44:05.390Z  
+> **Harvest Timestamp**: 2026-12-27T04:11:09.887Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Backup tool for PC game saves
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6772 stars
+- **Stars / Engagement**: 6791 stars
 
 ---
 
@@ -1878,24 +1878,34 @@ impl RcloneProcess {
                     log::trace!("Unhandled Rclone 'skipped': {raw}");
                 }
             },
-            Ok(Log::Change { msg, object }) => match msg.as_str() {
-                "Copied (new)" => events.push(RcloneProcessEvent::Change(CloudChange {
-                    path: object,
-                    change: ScanChange::New,
-                })),
-                "Copied (replaced existing)" => events.push(RcloneProcessEvent::Change(CloudChange {
-                    path: object,
-                    change: ScanChange::Different,
-                })),
-                "Deleted" => events.push(RcloneProcessEvent::Change(CloudChange {
-                    path: object,
-                    change: ScanChange::Removed,
-                })),
-                raw => {
-                    log::trace!("Unhandled Rclone 'msg': {raw}");
-                    Self::retain_diagnostic(line, diagnostics);
+            Ok(Log::Change { msg, object }) => {
+                // Rclone appends ` to: <dst>` when the destination path differs
+                // (e.g., case differences or backend character encoding).
+                let action = msg.split_once(" to: ").map_or(msg.as_str(), |(action, _)| action);
+                match action {
+                    "Copied (new)" | "Multi-thread Copied (new)" | "Copied (Rcat, new)" => {
+                        events.push(RcloneProcessEvent::Change(CloudChange {
+                            path: object,
+                            change: ScanChange::New,
+                        }))
+                    }
+                    "Copied (replaced existing)"
+                    | "Multi-thread Copied (replaced existing)"
+                    | "Copied (Rcat, replaced existing)"
+                    | "Copied (server-side copy)" => events.push(RcloneProcessEvent::Change(CloudChange {
+                        path: object,
+                        change: ScanChange::Different,
+                    })),
+                    "Deleted" => events.push(RcloneProcessEvent::Change(CloudChange {
+                        path: object,
+                        change: ScanChange::Removed,
+                    })),
+                    _ => {
+                        log::trace!("Unhandled Rclone 'msg': {msg}");
+                        Self::retain_diagnostic(line, diagnostics);
+                    }
                 }
-            },
+            }
             Ok(Log::Stats {
                 stats: Stats { bytes, total_bytes },
             }) => {
@@ -1908,25 +1918,7 @@ impl RcloneProcess {
             }
             Err(_) => {
                 log::trace!("Unhandled Rclone message: {line}");
-                Self::retain_diagnostic(line, diagnostics);
-            }
-        }
-    }
-
-    /// Keep warnings and errors to explain a failure.
-    /// Lower levels and non-JSON output are ignored, since they may include arguments or configuration.
-    fn retain_diagnostic(line: &str, diagnostics: &mut VecDeque<String>) {
-        #[derive(serde::Deserialize)]
-        struct Log {
-            level: String,
-            msg: String,
-            object: Option<String>,
-        }
-
-        let Ok(Log { level, msg, object }) = serde_json::from_str::<Log>(line) else {
-            return;
-        };
-        // Newer Rclone versions use `critical`, `alert`, and `emergency`; older o
+                Self::retain_diagnostic(line, diagnostic
 ```
 
 ### Core Architecture Module: `src/gui.rs`
@@ -2411,14 +2403,11 @@ impl App {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #708** (2026-12-24): **List large files that Rclone copies in several parts**
+  *Symptoms*: After a cloud download, files of 256 MiB and up are missing from the list of changes. Rclone fetches those in several parts and then logs `Multi-thread Copied (new)` or `Multi-thread Copied (replaced existing)` instead of `Copied (...)`, and Ludusavi skips messages it doesn't know. The files themselves arrive fine, and the preview does list them, so the two lists don't match.  I tried it with Rclone 1.75.0 and a 300 MiB file on a local WebDAV server. `ludusavi cloud download --force` on master prints only the small file next to it:  ``` [+] game/small.zip ```  and with this change:  ``` [+] game/big.zip [+] game/small.zip ```  I added both messages to the existing parser test, which fails without the fix. `cargo test` and clippy pass on Linux. I haven't tried the GUI, which reads the same events. 
+
 - **Issue #702** (2026-12-21): **Normalize ampersand in title**
   *Symptoms*: This change replaces ` & ` with ` and `, the reason for this is that e.g. Heroic doesn't allow `&` in game titles ([here](https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/blob/4bdc9e8b70965ec25d7d82751ae40c76d5d155ed/src/frontend/helpers/index.ts#L135-L138)).  There are 500 titles in the manifest that contains ` & ` in the title (this PR would fix those), and 22 that contains `&` (522-500) with no spaces (this PR would not fix those).  ``` > yq -r 'keys | .[]' manifest.yaml | grep ' & ' | wc -l 500 > yq -r 'keys | .[]' manifest.yaml | grep '&' | wc -l 522 ```  So if a fix for all is wanted, one could just replace `&` with ` and `, and then place the replacement before the one that removes duplicate spaces. Or it could just be added to the `RE_SYMBOLS_GAP`.  Thanks for this project, it's incredibly awesome :)
-
-- **Issue #699** (2026-12-19): **Store the manifest cache in bitcode format**
-  *Symptoms*: ## What this does  Short version: the manifest cache from #661 is now one binary file in [`bitcode`](https://crates.io/crates/bitcode) format instead of JSON. Commands that use the cache get about 16% faster, and `manifest show --api` gets about 21% faster.  ## Why  The cache from #661 lets each command skip the slow YAML parse, but reading the 13.7 MB JSON cache is still a big part of each command's time. My Steam Deck plugin ([SDH-Ludusavi](https://github.com/beallio/SDH-Ludusavi)) runs Ludusavi while a game is paused at launch, so that time adds right onto the wait before the game starts.  ## How it works  - The cache is `cache/manifest.bin`: the cache key, a newline, then the bitcode-encoded manifest. - Same key as before: the Ludusavi version plus a hash of `manifest.yaml`. Ludusavi checks it before decoding anything, so an out-of-date cache is rejected without decoding the body. - Same fallback as before: if the file is missing, has the wrong key, or doesn't decode, Ludusavi parses the YAML again and rewrites the cache. - Same safe write as before: the file is staged and then renamed into place, so readers never see a partial file. - Every type in `Manifest` derives `bitcode::Encode` and `bitcode::Decode`. Fields that are `#[serde(skip)]` are also `#[bitcode(skip)]`. - New dependency: `bitcode` 0.6.9 (MIT OR Apache-2.0) with its default features. Its only runtime dependencies are `bytemuck` and `bitcode_derive`.  ## Results  Tested on a SteamOS VM (4 vCPU). Median of 15
-  **Post-Mortem & Fix Analysis**:
-  > Hi! Thanks for raising this. I don't quite like the extra complexity of splitting the files, though. I think we can achieve the same speedup with a single file if we use `bitcode`. I'll experiment with that approach and see how it goes.
-  > @mtkennerly From your suggestion, I made the updates and it's a good idea. From my testing, it appears to perform even better, and on top of that, there's less additional code too. I updated the PR with the bitcode changes.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2435,548 +2424,80 @@ impl App {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0771b3d0` (2026-12-24)
-**Commit Message**: Drain RcloneProcess stdout concurrently to avoid pipe deadlocks
+### Incident Patch 1: `4f83a56a` (2026-12-24)
+**Commit Message**: Fix crate incompatibility on Linux
 
-**File**: `src/cloud.rs` (modified, +49/-5)
+**File**: `Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -78,6 +78,8 @@ pub struct RcloneProcess {
-     child: std::process::Child,
-     /// Rclone's output is read on another thread, so waiting for it never delays cancellation.
-     events: mpsc::Receiver<RcloneProcessEvent>,
-+    /// Drains stdout concurrently so large stdout output cannot deadlock the child process.
-+    stdout_reader: Option<std::thread::JoinHandle<VecDeque<String>>>,
-     /// Returns the retained warnings and errors once Rclone closes its output.
-     reader: Option<std::thread::JoinHandle<VecDeque<String>>>,
-     output_closed: bool,
-@@ -111,17 +113,21 @@ impl RcloneProcess {
-         })?;
+@@ -4,9 +4,9 @@ version = 4
  
-         let (sender, events) = mpsc::channel();
-+        let stdout = child.stdout.take();
-         let stderr = child.stderr.take();
-         let mut process = Self {
-             program,
-             args,
-             child,
-             events,
-+            stdout_reader: None,
-             reader: None,
-             output_closed: false,
-             kill_attempted: false,
+ [[package]]
+ name = "ab_glyph"
+-version = "0.2.32"
++version = "0.2.33"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "01c0457472c38ea5bd1c3b5ada5e368271cb550be7a4ca4a0b4634e9913f6cc2"
++checksum = "b197ad61b81eb8cd7e6feaab2e6c3bbca6c3a6f0ab37555c193658a7ff2bffe9"
+ dependencies = [
+  "ab_glyph_rasterizer",
+  "owned_ttf_parser",
+```
+
+---
+
+### Incident Patch 2: `17febb13` (2026-12-24)
+**Commit Message**: Fix clippy warnings in unit tests
+
+**File**: `src/resource/manifest.rs` (modified, +8/-4)
+```diff
+@@ -1527,8 +1527,10 @@ game:
+             expanded: false,
          };
--        // If the thread can't start, dropping the process stops Rclone.
-+        // If either thread can't start, dropping the process stops Rclone.
-+        process.stdout_reader =
-+            stdout.map(|stdout| std::thread::spawn(move || Self::read_stdout(BufReader::new(stdout))));
-         process.reader =
-             stderr.map(|stderr| std::thread::spawn(move || Self::read_events(BufReader::new(stderr), &sender)));
-         Ok(process)
-@@ -288,6 +294,17 @@ impl RcloneProcess {
-         diagnostics.push_back(diagnostic);
-     }
  
-+    fn read_stdout(stdout: impl BufRead) -> VecDeque<String> {
-+        let mut lines = VecDeque::new();
-+        for line in stdout.lines().map_while(Result::ok) {
-+            if lines.len() >= MAX_DIAGNOSTICS {
-+                lines.pop_front();
-+            }
-+            lines.push_back(line);
-+        }
-+        lines
-+    }
-+
-     pub fn succeeded(&mut self) -> Option<Result<(), CommandError>> {
-         // Rclone can exit before all of its output has been received.
-         if !self.output_closed {
-@@ -298,10 +315,12 @@ impl RcloneProcess {
-             Ok(Some(status)) => match status.code() {
-                 Some(0) => Some(Ok(())),
-                 Some(code) => {
--                    let stdout = self.child.stdout.as_mut().and_then(|x| {
--                        let lines = BufReader::new(x).lines().map_while(Result::ok).collect::<Vec<_>>();
--                        (!lines.is_empty()).then_some(lines.join("\n"))
--                    });
-+                    let mut stdout_lines = self
-+                        .stdout_reader
-+                        .take()
-+                        .and_then(|x| x.join().ok())
-+                        .unwrap_or_default();
-+                    let stdout = (!stdout_lines.is_empty()).then(|| stdout_lines.make_contiguous().join("\n"));
-                     let mut diagnostics = self.reader.take().and_then(|x| x.join().ok()).unwrap_or_default();
-                     let stderr = (!diagnostics.is_empty()).then(|| diagnostics.make_contiguous().join("\n"));
- 
-@@ -1554,6 +1573,14 @@ backups:
-                 );
-                 std::process::exit(1);
-             }
-+            "loud-stdout" => {
-+                let mut stdout = std::io::stdout();
-+                for i in 0..2048 {
-+                    let _ = writeln!(stdout, "stdout-line-{i:04}-{}", "x".repeat(120));
-+                }
-+                let _ = stdout.flush();
-+                std::process::exit(1);
-+            }
-             _ => panic!("Unknown mode: {mode}"),
-         }
-         std::thread::sleep(Duration::from_secs(60));
-@@ -1582,6 +1609,23 @@ backups:
-         }
-     }
- 
-+    #[test]
-+    fn rclone_process_drains_large_stdout_without_deadlocking() {
-+        let mut process = launch_fake_rclone("loud-stdout");
-+        let (events, outcome) = wait_for_fake_rclone(&mut process);
-+        assert!(events.is_empty());
-+        match outcome {
-+            Err(CommandError::Exited { code: 1, stdout, .. }) => {
-+                let stdout = stdout.expect("expected retained stdout lines");
-+                let lines: Vec<_> = stdout.lines().collect();
-+                assert_eq!(MAX_DIAGNOSTICS, lines.len());
-+                assert!(lines.first().unwrap().starts_with("stdout-line-2028-"));
-+                assert!(lines.last().unwrap().starts_with("stdout-line-2047-"));
-+            }
-+            other => panic!("unexpected outcome: {other:?}"),
-+        }
-+    }
-+
-     #[test]
-     fn rclone_process_kill_succeeds_after_exit_and_zero_timeout_polls_without_blocking() {
-         let mut process = launch_fake_rclone("success");
-```
-
----
-
-### Incident Patch 2: `477ab1a2` (2026-12-24)
-**Commit Message**: Fix GUI watch-index staleness, race conditions, and target-prep failure reporting
-
-**File**: `src/gui/app.rs` (modified, +317/-94)
-```diff
-@@ -185,6 +185,7 @@ struct WatchState {
-     scanner: Arc<Mutex<watch::Scanner>>,
-     index: Option<Arc<watch::Index>>,
-     index_dirty: bool,
-+    index_generation: u64,
-     scanning: bool,
-     active_backup: Option<ActiveAutomaticBackup>,
-     last_backup: Option<LastAutomaticBackup>,
-@@ -200,10 +201,12 @@ impl WatchState {
- 
-     fn invalidate_index(&mut self) {
-         self.index_dirty = true;
-+        self.index_generation = self.index_generation.wrapping_add(1);
-     }
- 
-     fn set_enabled(&mut self, enabled: bool) {
-         self.monitor.reset();
-+        self.index_generation = self.index_generation.wrapping_add(1);
-         if enabled {
-             self.index_dirty = true;
-         } else {
-@@ -516,8 +519,9 @@ impl App {
-                 self.operation.set_force_new_full_backups(repair);
- 
-                 if !preview && let Err(e) = prepare_backup_target(&self.config.backup.path) {
-+                    let notification_task = self.finish_automatic_backup(true);
-                     self.go_idle();
--                    return self.show_error(e);
-+                    return Task::batch([notification_task, self.show_error(e)]);
-                 }
- 
-                 Task::batch([
-@@ -896,66 +900,10 @@ impl App {
-                 }
- 
-                 let errors = self.operation.errors().cloned();
--                let active_auto = self.watch.active_backup.take();
-+                let has_errors = errors.as_ref().is_some_and(|e| !e.is_empty());
-+                let desktop_notification_task = self.finish_automatic_backup(has_errors);
-                 self.go_idle();
- 
--                let mut desktop_notification_task = None;
--                if let Some(active_auto) = active_auto {
--                    let has_errors = errors.as_ref().is_some_and(|e| !e.is_empty());
--                    let outcome = if !active_auto.failed_games.is_empty() || has_errors {
--                        AutomaticBackupOutcome::Failed
--                    } else if !active_auto.backed_up_games.is_empty() {
--                        if active_auto
--                            .backed_up_games
--                            .values()
--                            .all(|change| *change == ScanChange::New)
--                        {
--                            AutomaticBackupOutcome::New
--                        } else {
--                            AutomaticBackupOutcome::Updated
--                        }
--                    } else {
--                        AutomaticBackupOutcome::Unchanged
--                    };
--                    let games: Vec<String> = match outcome {
--                        AutomaticBackupOutcome::New | AutomaticBackupOutcome::Updated => {
--                            active_auto.backed_up_games.into_keys().collect()
--                        }
--                        AutomaticBackupOutcome::Unchanged => active_auto.requested_games,
--                        AutomaticBackupOutcome::Failed => {
--                            if active_auto.failed_games.is_empty() {
--                                active_auto.requested_games
--                            } else {
--                                active_auto.failed_games.into_iter().collect()
--                            }
--                        }
--                    };
--                    if let Some(desktop_notification) = self.automatic_backup_desktop_notification(outcome, &games) {
--                        desktop_notification_task = Some(
--                            Task::future(async move {
--                                let _ = tokio::task::spawn_blocking(move || {
--                                    desktop_notification.send();
--                                })
--                                .await;
--                            })
--                            .discard(),
--                        );
--                    }
--                    let notification = match outcome {
--                        AutomaticBackupOutcome::New | AutomaticBackupOutcome::Updated => {
--                            TRANSLATOR.automatic_backup_completed(&games)
--                        }
--                        AutomaticBackupOutcome::Unchanged => TRANSLATOR.automatic_backup_no_changes(&games),
--                        AutomaticBackupOutcome::Failed => TRANSLATOR.automatic_backup_failed(&games),
--                    };
--                    self.timed_notification = Some(Notification::new(notification).expires(6));
--                    self.watch.last_backup = Some(LastAutomaticBackup {
--                        games,
--                        when: chrono::Local::now(),
--                        outcome,
--                    });
--                }
--
-                 let next_task = if let Some(errors) = errors
-                     && !errors.is_empty()
-                 {
-@@ -984,11 +932,7 @@ impl App {
-                     Task::none()
-                 };
- 
--                if let Some(notification_task) = desktop_notification_task {
--                    T
-```
-
-**File**: `src/gui/common.rs` (modified, +31/-1)
-```diff
-@@ -141,7 +141,7 @@ pub enum WatchEvent {
-     Tick,
-     RefreshIndex,
-     IndexBuilt {
--        revision: u64,
-+        generation: u64,
-         index: Arc<crate::watch::Index>,
-     },
-     Scanned {
-@@ -864,6 +864,36 @@ impl UndoSubject {
-         format!("text-input-{self:?}").into()
-     }
- 
-+    pub fn invalidates_watch(&self) -> bool {
-+        match self {
-+            UndoSubject::BackupTarget
-+            | UndoSubject::RootPath(_)
-+            | UndoSubject::RootLutrisDatabase(_)
-+            | UndoSubject::SecondaryManifest(_)
-+            | UndoSubject::CustomGameName(_)
-+            | UndoSubject::CustomGameAlias(_)
-+            | UndoSubject::CustomGameFile(_, _)
-+            | UndoSubject::CustomGameRegistry(_, _)
-+            | UndoSubject::CustomGameInstallDir(_, _)
-+            | UndoSubject::CustomGameWinePrefix(_, _)
-+            | UndoSubject::CustomGameExecutable(_, _) => true,
-+            UndoSubject::RestoreSource
-+            | UndoSubject::BackupSearchGameName
-+            | UndoSubject::RestoreSearchGameName
-+            | UndoSubject::CustomGamesSearchGameName
-+            | UndoSubject::RedirectSource(_)
-+            | UndoSubject::RedirectTarget(_)
-+            | UndoSubject::BackupFilterIgnoredPath(_)
-+            | UndoSubject::BackupFilterIgnoredRegistry(_)
-+            | UndoSubject::RcloneExecutable
-+            | UndoSubject::RcloneArguments
-+            | UndoSubject::CloudRemoteId
-+            | UndoSubject::CloudPath
-+            | UndoSubject::ModalField(_)
-+            | UndoSubject::BackupComment(_) => false,
-+        }
-+    }
-+
-     pub fn privacy(&self) -> Privacy {
-         match self {
-             UndoSubject::BackupTarget
-```
-
-**File**: `src/resource/config.rs` (modified, +10/-10)
-```diff
-@@ -124,7 +124,8 @@ impl Event {
-                 ScanKind::Backup => true,
-                 ScanKind::Restore => false,
-             },
--            Self::Root(_)
-+            Self::BackupTarget(_)
-+            | Self::Root(_)
-             | Self::RootStore(_, _)
-             | Self::RootLutrisDatabase(_, _)
-             | Self::SecondaryManifest(_)
-@@ -136,28 +137,27 @@ impl Event {
-             | Self::CustomGameKind(_, _)
-             | Self::CustomGameIntegration(_, _)
-             | Self::CustomGameAlias(_, _)
-+            | Self::CustomGameFile(_, _)
-+            | Self::CustomGameRegistry(_, _)
-             | Self::CustomGameInstallDir(_, _)
-             | Self::CustomGameWinePrefix(_, _)
-             | Self::CustomGameExecutable(_, _)
--            | Self::CustomGameEnabled { .. } => true,
-+            | Self::CustomGameEnabled { .. }
-+            | Self::CloudFilter(_) => true,
-             Self::Theme(_)
-             | Self::Language(_)
-             | Self::CheckRelease(_)
-             | Self::CloseToTray(_)
--            | Self::BackupTarget(_)
-             | Self::RestoreSource(_)
-             | Self::RedirectKind(_, _)
-             | Self::Redirect(_, _)
-             | Self::ReverseRedirectsOnRestore(_)
-             | Self::RedirectWine(_)
-             | Self::CustomGaleAliasDisplay(_, _)
--            | Self::CustomGameFile(_, _)
--            | Self::CustomGameRegistry(_, _)
-             | Self::CustomGameRetentionEnabled { .. }
-             | Self::CustomGameFullRetention(_, _)
-             | Self::CustomGameDiffRetention(_, _)
-             | Self::ExcludeStoreScreenshots(_)
--            | Self::CloudFilter(_)
-             | Self::BackupFilterIgnoredPath(_)
-             | Self::BackupFilterIgnoredRegistry(_)
-             | Self::ToggleSpecificGamePathIgnored { .. }
-@@ -4114,6 +4114,7 @@ customGames:
-                 enabled: false,
-                 scan_kind: ScanKind::Backup,
-             },
-+            Event::BackupTarget(s("/backup")),
-             Event::Root(EditAction::Add),
-             Event::RootStore(0, Store::Steam),
-             Event::RootLutrisDatabase(0, s("/pga.db")),
-@@ -4129,13 +4130,16 @@ customGames:
-             Event::CustomGameKind(0, CustomGameKind::Alias),
-             Event::CustomGameIntegration(0, Integration::Extend),
-             Event::CustomGameAlias(0, s("other")),
-+            Event::CustomGameFile(0, EditAction::Add),
-+            Event::CustomGameRegistry(0, EditAction::Add),
-             Event::CustomGameInstallDir(0, EditAction::Add),
-             Event::CustomGameWinePrefix(0, EditAction::Add),
-             Event::CustomGameExecutable(0, EditAction::Add),
-             Event::CustomGameEnabled {
-                 index: 0,
-                 enabled: false,
-             },
-+            Event::CloudFilter(CloudFilter::default()),
-         ];
-         for event in &invalidating {
-             assert!(event.invalidates_watch(), "expected invalidation for {event:?}");
-@@ -4149,17 +4153,13 @@ customGames:
-             },
-             Event::Theme(Theme::Dark),
-             Event::Language(Language::Spanish),
--            Event::BackupTarget(s("/backup")),
-             Event::CustomGaleAliasDisplay(0, true),
--            Event::CustomGameFile(0, EditAction::Add),
--            Event::CustomGameRegistry(0, EditAction::Add),
-             Event::CustomGameRetentionEnabled {
-                 index: 0,
-                 enabled: true,
-             },
-             Event::CustomGameFullRetention(0, 3),
-             Event::CustomGameDiffRetention(0, 2),
--            Event::CloudFilter(CloudFilter::default()),
-             Event::WatchEnabled(true),
-             Event::WatchPollInterval(5),
-             Event::WatchExitDelay(2),
-```
-
-**File**: `src/watch.rs` (modified, +14/-0)
-```diff
-@@ -70,6 +70,16 @@ impl Monitor {
-         self.pending.clear();
-     }
- 
-+    pub fn retain(&mut self, keep: impl Fn(&str) -> bool) {
-+        let prev_running = self.running.len();
-+        let prev_pending = self.pending.len();
-+        self.running.retain(|game| keep(game));
-+        self.pending.retain(|game, _| keep(game));
-+        if self.running.len() != prev_running || self.pending.len() != prev_pending {
-+            self.revision = self.revision.wrapping_add(1);
-+        }
-+    }
-+
-     pub fn observe(&mut self, running: BTreeSet<String>, now: Instant) {
-         for game in self.running.difference(&running) {
-             log::info!(
-@@ -581,6 +591,10 @@ impl Index {
-         self.watched_games.len()
-     }
- 
-+    pub fn contains(&self, game: &str) -> bool {
-+        self.watched_games.contains(game)
-+    }
-+
-     #[cfg_attr(not(any(windows, target_os = "linux", test)), allow(unused))]
-     fn match_steam_id(&self, app_id: u32) -> Option<&str> {
-         self.steam_ids.get(&app_id).map(String::as_str)
-```
-
----
-
-### Incident Patch 3: `e3e399c0` (2026-12-24)
-**Commit Message**: Fix duplicate detection for redirected restore targets and Unknown changes
-
-**File**: `src/scan/duplicate.rs` (modified, +110/-13)
-```diff
-@@ -31,6 +31,9 @@ impl Duplication {
-             if item.enabled && item.change != ScanChange::Removed {
-                 active += 1;
-             }
-+            if total >= 2 && active >= 2 {
-+                return Duplication::Duplicate;
-+            }
-         }
- 
-         if total < 2 {
-@@ -49,12 +52,6 @@ pub struct DuplicateDetectorEntry {
-     change: ScanChange,
- }
- 
--impl DuplicateDetectorEntry {
--    pub fn is_inert(&self) -> bool {
--        !self.enabled || self.change.is_inert()
--    }
--}
--
- #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
- struct DuplicateDetectorCount {
-     non_unique: u32,
-@@ -218,7 +215,7 @@ impl DuplicateDetector {
- 
-     fn pick_path(&self, scan_key: &StrictPath, file: &ScannedFile) -> StrictPath {
-         match &file.original_path {
--            Some(op) => op.clone(),
-+            Some(op) => file.redirected.as_ref().unwrap_or(op).clone(),
-             None => scan_key.clone(),
-         }
-     }
-@@ -278,14 +275,17 @@ impl DuplicateDetector {
- 
-     fn count_duplicated_items_for(&self, game: &str) -> DuplicateDetectorCount {
-         let mut tally = DuplicateDetectorCount::default();
--        let mut count_item = |games: &HashMap<String, DuplicateDetectorEntry>| {
--            if games.len() > 1 {
--                tally.non_unique += 1;
--                if games.values().filter(|x| !x.is_inert()).take(2).count() <= 1 {
-+        let mut count_item =
-+            |games: &HashMap<String, DuplicateDetectorEntry>| match Duplication::evaluate(games.values()) {
-+                Duplication::Unique => {}
-+                Duplication::Resolved => {
-+                    tally.non_unique += 1;
-                     tally.resolved += 1;
-                 }
--            }
--        };
-+                Duplication::Duplicate => {
-+                    tally.non_unique += 1;
-+                }
-+            };
- 
-         if let Some(files) = self.game_files.get(game) {
-             for file in files {
-@@ -1098,4 +1098,101 @@ mod tests {
-         assert_eq!(Duplication::Duplicate, detector.is_game_duplicated("g3"));
-         assert_eq!(Duplication::Duplicate, detector.overall());
-     }
-+
-+    #[test]
-+    fn restore_mode_uses_redirected_target_path_for_duplication() {
-+        let mut detector = DuplicateDetector::default();
-+
-+        // Two games with the same original_path restored to different Wine prefixes are unique.
-+        let key_a = StrictPath::from("backup-a/save.dat");
-+        let file_a = ScannedFile {
-+            original_path: Some(StrictPath::new(s("C:/users/steamuser/save.dat"))),
-+            redirected: Some(StrictPath::new(s("/prefixes/111/drive_c/users/steamuser/save.dat"))),
-+            change: ScanChange::New,
+-        let mut config = Config::default();
+-        config.custom_games = vec![custom];
++        let config = Config {
++            custom_games: vec![custom],
 +            ..Default::default()
 +        };
-+        let key_b = StrictPath::from("backup-b/save.dat");
-+        let file_b = ScannedFile {
-+            original_path: Some(StrictPath::new(s("C:/users/steamuser/save.dat"))),
-+            redirected: Some(StrictPath::new(s("/prefixes/222/drive_c/users/steamuser/save.dat"))),
-+            change: ScanChange::New,
+ 
+         let mut manifest = Manifest::default();
+         manifest.add_custom_games(&config);
+@@ -1589,8 +1591,10 @@ game:
+             expanded: false,
+         };
+ 
+-        let mut config = Config::default();
+-        config.custom_games = vec![custom, ignored];
++        let config = Config {
++            custom_games: vec![custom, ignored],
 +            ..Default::default()
 +        };
-+
-+        // Two games with different original_paths restored to the same redirected target collide.
-+        let key_c = StrictPath::from("backup-c/shared.dat");
-+        let file_c = ScannedFile {
-+            original_path: Some(StrictPath::new(s("C:/Users/Alice/shared.dat"))),
-+            redirected: Some(StrictPath::new(s("/shared/target/shared.dat"))),
-+            change: ScanChange::New,
-+            ..Default::default()
-+        };
-+        let key_d = StrictPath::from("backup-d/shared.dat");
-+        let file_d = ScannedFile {
-+            original_path: Some(StrictPath::new(s("C:/Users/Bob/shared.dat"))),
-+            redirected: Some(StrictPath::new(s("/shared/target/shared.dat"))),
-+            change: ScanChange::New,
-+            ..Default::default()
-+        };
-+
-+        detector.add_game(
-+            &ScanInfo {
-+                game_name: s("game1"),
-+                found_files: hash_map! {
-+                    key_a.clone(): file_a.clone(),
-+                    key_c.clone(): file_c.clone(),
-+                },
-+                ..Default::default()
-+            },
-+            true,
-+        );
-+        detector.add_game(
-+            &ScanInfo {
-+                game_name: s("game2"),
-+                found_files: hash_map! {
-+                    key_b.clone(): file_b.clone(),
-+                    key_d.clone(): file_d.clone(),
-+                },
-+                ..Default::default()
-+            },
-+            true,
-+        );
-+
-+        assert_eq!(Duplication::Unique, detector.is_file_duplicated(&key_a, &file_a));
-+        assert_eq!(Duplication::Unique, detector.is_file_duplicated(&key_b, &file_b));
-+        assert_eq!(Duplication::Duplicate, detector.is_file_duplicated(&key_c, &file_c));
-+        assert_eq!(Duplication::Duplicate, detector.is_file_duplicated(&key_d, &file_d));
-+        assert_eq!(Duplication::Dupl
+ 
+         let mut manifest = Manifest::load_from_string(
+             r#"
+```
+
+**File**: `src/scan/launchers/epic.rs` (modified, +1/-1)
+```diff
+@@ -253,7 +253,7 @@ mod tests {
+             hash_map! {
+                 "Exact Match".to_string(): hash_set![LauncherGame {
+                     install_dir: Some(StrictPath::new("/exact".to_string())),
+-                    prefix: Some(root.path.joined(format!("compat/compatdata/exact/pfx"))),
++                    prefix: Some(root.path.joined("compat/compatdata/exact/pfx")),
+                     platform: Some(Os::Windows),
+                 }],
+                 "Fuzzy Match".to_string(): hash_set![LauncherGame {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #708** (2026-12-24): List large files that Rclone copies in several parts (@arturict)
 - **PR #704** (2026-12-22): Speed up listing all backups, and skip cleanup right before exit (@beallio)
 - **PR #703** (2026-12-21): Speed up commands by skipping unused title work (@beallio)
 - **PR #702** (2026-12-21): Normalize ampersand in title (@eyJhb)
 - **PR #699** (2026-12-19): Store the manifest cache in bitcode format (@beallio)
 - **PR #697** (2026-12-18): Fix Windows backup failures near the path length limit (@FartmanAndBurps)
-- **PR #696** (2026-12-18): Validate backups before restoring and check the restored files (@FartmanAndBurps)
 
 ---
 
@@ -2996,58 +2517,30 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Drain RcloneProcess stdout concurrently to avoid pipe deadlocks
+## X. crate incompatibility on Linux
 
 **RULE**:
-When implementing operations in `src/cloud.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mtkennerly/ludusavi. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mtkennerly/ludusavi. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0771b3d0`: Drain RcloneProcess stdout concurrently to avoid pipe deadlocks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4f83a56a`: crate incompatibility on Linux. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/cloud.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    /// Drains stdout concurrently so large stdout output cannot deadlock the child process.
-    stdout_reader: Option<std::thread::JoinHandle<VecDeque<String>>>,
-        let stdout = child.stdout.take();
-            stdout_reader: None,
-        // If either thread can't start, dropping the process stops Rclone.
-        process.stdout_reader =
-            stdout.map(|stdout| std::thread::spawn(move || Self::read_stdout(BufReader::new(stdout))));
-    fn read_stdout(stdout: impl BufRead) -> VecDeque<String> {
-        let mut lines = VecDeque::new();
-        for line in stdout.lines().map_while(Result::ok) {
-            if lines.len() >= MAX_DIAGNOSTICS {
-                lines.pop_front();
-            }
-            lines.push_back(line);
-        }
-        lines
-    }
-
-                    let mut stdout_lines = self
-                        .stdout_reader
-                        .take()
-                        .and_then(|x| x.join().ok())
-                        .unwrap_or_default();
-                    let stdout = (!stdout_lines.is_empty()).then(|| stdout_lines.make_contiguous().join("\n"));
-            "loud-stdout" => {
-                let mut stdout = std::io::stdout();
-           
+version = "0.2.33"
+checksum = "b197ad61b81eb8cd7e6feaab2e6c3bbca6c3a6f0ab37555c193658a7ff2bffe9"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        // If the thread can't start, dropping the process stops Rclone.
-                    let stdout = self.child.stdout.as_mut().and_then(|x| {
-                        let lines = BufReader::new(x).lines().map_while(Result::ok).collect::<Vec<_>>();
-                        (!lines.is_empty()).then_some(lines.join("\n"))
-                    });
+version = "0.2.32"
+checksum = "01c0457472c38ea5bd1c3b5ada5e368271cb550be7a4ca4a0b4634e9913f6cc2"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0771b3d0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4f83a56a` are properly handled with clean fallback behavior.

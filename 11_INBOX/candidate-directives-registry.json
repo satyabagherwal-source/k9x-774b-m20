@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T03:55:01.594Z",
+  "last_updated": "2026-12-27T04:11:25.993Z",
   "directives": [
     {
       "id": "CD-001",
@@ -187861,11 +187861,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-EOUX",
+      "id": "CD-ZSFC",
       "directive_title": "index): skip password-protected PDFs and unsupported security handlers",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-EOUX-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZSFC-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-27",
@@ -194817,6 +194817,35 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-94B6A5-index-skip-password-protected-pdfs-and-u.md",
+      "staged_date": "2026-12-27"
+    },
+    {
+      "id": "CD-ZORX",
+      "directive_title": "crate incompatibility on Linux",
+      "source_repo": "mtkennerly-ludusavi-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZORX-crate-incompatibility-on-linux.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-27",
+      "domain_letter": "L"
+    },
+    {
+      "id": "CD-REV-818886",
+      "directive_title": "crate incompatibility on Linux",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "mtkennerly-ludusavi",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-818886-crate-incompatibility-on-linux.md",
+      "staged_date": "2026-12-27"
+    },
+    {
+      "id": "CD-REV-AEAEFB",
+      "directive_title": "index): skip password-protected PDFs and unsupported security handlers",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-AEAEFB-index-skip-password-protected-pdfs-and-u.md",
       "staged_date": "2026-12-27"
     }
   ]

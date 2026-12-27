@@ -22154,3 +22154,5 @@ Every entry in this ledger must capture:
 | `learn-github-aome510-spotify-player` | `https://github.com/aome510/spotify-player` | `15f47e79` | Multi-dimensional audit evidence | 2026-12-27T03:33:51.808Z |
 | `learn-huggingface-qwen-qwen3-8-flash-next` | `https://huggingface.co/Qwen/Qwen3.8-Flash-Next` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-27T03:54:41.065Z |
 | `learn-github-clastix-kamaji` | `https://github.com/clastix/kamaji` | `f03acf71` | Multi-dimensional audit evidence | 2026-12-27T03:54:50.641Z |
+| `learn-huggingface-deepseek-ai-deepseek-v4-pro` | `https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-27T04:11:08.930Z |
+| `learn-github-mtkennerly-ludusavi` | `https://github.com/mtkennerly/ludusavi` | `13c0b1ef` | Multi-dimensional audit evidence | 2026-12-27T04:11:12.664Z |

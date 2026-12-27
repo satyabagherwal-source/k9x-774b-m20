@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T03:54:50.650Z",
-  "total_cycles_completed": 20746,
-  "total_learnings_persisted": 20746,
-  "total_rules_promoted": 17426,
+  "last_updated": "2026-12-27T04:11:12.675Z",
+  "total_cycles_completed": 20748,
+  "total_learnings_persisted": 20748,
+  "total_rules_promoted": 17427,
   "history": [
-    {
-      "timestamp": "2026-12-25T23:34:27.685Z",
-      "repository": "CrawlCove/xml-sitemap-validator",
-      "learningId": "learn-github-crawlcove-xml-sitemap-validator",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-25T23:34:31.046Z",
-      "repository": "SimonSchubert/Kai",
-      "learningId": "learn-github-simonschubert-kai",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-25T23:34:38.538Z",
       "repository": "rqlite/rqlite",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-27T03:54:50.650Z",
       "repository": "clastix/kamaji",
       "learningId": "learn-github-clastix-kamaji",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T04:11:08.939Z",
+      "repository": "deepseek-ai/DeepSeek-V4-Pro",
+      "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-pro",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T04:11:12.675Z",
+      "repository": "mtkennerly/ludusavi",
+      "learningId": "learn-github-mtkennerly-ludusavi",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

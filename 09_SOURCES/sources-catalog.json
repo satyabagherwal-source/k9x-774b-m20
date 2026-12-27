@@ -885,8 +885,8 @@
     "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro",
     "sourceVersion": "hf-deepseek-ai-deepseek-v4-pro",
     "license": "Open-Source",
-    "contentHash": "f7019f4265d880b9be22274a66f98986d9a0f44473fab66497ed4ddb55762da6",
-    "lastHarvestedAt": "2026-12-24T07:31:02.418Z",
+    "contentHash": "b4d880c893a0012cecc978209e58ff46ee557dc2064685c9db84e7a1896714d1",
+    "lastHarvestedAt": "2026-12-27T04:11:08.930Z",
     "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-pro"
   },
   "hf-tongyi-mai-z-image-turbo": {
@@ -4943,10 +4943,10 @@
     "repository": "mtkennerly/ludusavi",
     "platform": "github",
     "sourceUrl": "https://github.com/mtkennerly/ludusavi",
-    "sourceVersion": "e3e399c0",
+    "sourceVersion": "13c0b1ef",
     "license": "MIT",
-    "contentHash": "5f2bf9e31f045ed6128a549ef5db3a07c20cd4859c788ca0e731a7f2da20001c",
-    "lastHarvestedAt": "2026-12-24T07:44:07.290Z",
+    "contentHash": "709b2c6308f2d3fadfd7683b97e1f413849c72282ce440b60a7cf92bd1c93856",
+    "lastHarvestedAt": "2026-12-27T04:11:12.664Z",
     "learningId": "learn-github-mtkennerly-ludusavi"
   },
   "nativewind-nativewind": {

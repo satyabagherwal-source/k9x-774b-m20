@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-27T03:54:50.655Z",
+  "last_updated": "2026-12-27T04:11:12.681Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1145,14 +1145,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-deepseek-ai-deepseek-v4-pro",
-      "content_hash": "f7019f4265d880b9be22274a66f98986d9a0f44473fab66497ed4ddb55762da6",
-      "verified_at": "2026-12-24T07:31:02.428Z",
+      "content_hash": "b4d880c893a0012cecc978209e58ff46ee557dc2064685c9db84e7a1896714d1",
+      "verified_at": "2026-12-27T04:11:08.944Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T07:31:02.428Z"
+      "last_updated": "2026-12-27T04:11:08.944Z"
     },
     "Tongyi-MAI/Z-Image-Turbo": {
       "repository": "Tongyi-MAI/Z-Image-Turbo",
@@ -7536,14 +7536,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mtkennerly-ludusavi",
-      "content_hash": "5f2bf9e31f045ed6128a549ef5db3a07c20cd4859c788ca0e731a7f2da20001c",
-      "verified_at": "2026-12-24T07:44:07.300Z",
+      "content_hash": "709b2c6308f2d3fadfd7683b97e1f413849c72282ce440b60a7cf92bd1c93856",
+      "verified_at": "2026-12-27T04:11:12.680Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T07:44:07.300Z"
+      "last_updated": "2026-12-27T04:11:12.680Z"
     },
     "nativewind/nativewind": {
       "repository": "nativewind/nativewind",

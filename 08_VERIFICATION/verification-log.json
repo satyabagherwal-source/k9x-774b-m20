@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261224-EK60",
-    "timestamp": "2026-12-24T13:23:46.968Z",
-    "repository": "gocd/gocd",
-    "learningId": "learn-github-gocd-gocd",
-    "contentHash": "8f317d855be471444e2beae486ecfcb039571bf1d5555b0fbb8fdb84b8b0c41c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-ANAI",
-    "timestamp": "2026-12-24T13:48:44.010Z",
-    "repository": "pablodawson/MiniMax-H3-360-Orbit-LoRA",
-    "learningId": "learn-huggingface-pablodawson-minimax-h3-360-orbit-lora",
-    "contentHash": "d8d3a87d8cd8d8f522ebba0bde398d53afbc84bc0981102e1a7b0b01be53948e",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261224-AY4J",
     "timestamp": "2026-12-24T13:48:58.051Z",
     "repository": "cilium/cilium",
@@ -7490,6 +7460,36 @@
     "repository": "clastix/kamaji",
     "learningId": "learn-github-clastix-kamaji",
     "contentHash": "8b5e40489eb3f3ab005ed97a78c19470a9866198888f963d01cd82ec014eb1ca",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-ZF97",
+    "timestamp": "2026-12-27T04:11:08.923Z",
+    "repository": "deepseek-ai/DeepSeek-V4-Pro",
+    "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-pro",
+    "contentHash": "b4d880c893a0012cecc978209e58ff46ee557dc2064685c9db84e7a1896714d1",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-ZI4V",
+    "timestamp": "2026-12-27T04:11:12.655Z",
+    "repository": "mtkennerly/ludusavi",
+    "learningId": "learn-github-mtkennerly-ludusavi",
+    "contentHash": "709b2c6308f2d3fadfd7683b97e1f413849c72282ce440b60a7cf92bd1c93856",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

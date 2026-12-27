@@ -66,8 +66,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-27T03:54:55.197Z",
-    "lastVerified": "2026-12-27T03:54:55.197Z",
+    "lastChecked": "2026-12-27T04:11:19.781Z",
+    "lastVerified": "2026-12-27T04:11:19.781Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -208,9 +208,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-27T03:01:10.456Z",
+    "lastChecked": "2026-12-27T04:11:19.771Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-27T03:01:10.456Z"
+    "lastVerified": "2026-12-27T04:11:19.771Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -342,9 +342,9 @@
   "smallstep-cli": {
     "name": "cli",
     "officialUrl": "https://github.com/smallstep/cli",
-    "lastChecked": "2026-12-26T20:25:48.974Z",
+    "lastChecked": "2026-12-27T04:11:15.480Z",
     "revisionIdentifier": "d64ac4a8",
-    "lastVerified": "2026-12-26T20:25:48.974Z"
+    "lastVerified": "2026-12-27T04:11:15.480Z"
   },
   "milvus-io-milvus": {
     "name": "milvus-io/milvus",
@@ -3805,5 +3805,60 @@
     "lastChecked": "2026-12-27T03:54:49.563Z",
     "revisionIdentifier": "4693b760",
     "lastVerified": "2026-12-27T03:54:49.563Z"
+  },
+  "mtkennerly-ludusavi": {
+    "name": "mtkennerly/ludusavi",
+    "officialUrl": "https://github.com/mtkennerly/ludusavi",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-27T04:11:09.887Z",
+    "lastVerified": "2026-12-27T04:11:09.887Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-mtkennerly-ludusavi",
+    "contentHash": "709b2c6308f2d3fadfd7683b97e1f413849c72282ce440b60a7cf92bd1c93856",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-deepseek-ai-deepseek-v4-pro": {
+    "name": "deepseek-ai/DeepSeek-V4-Pro",
+    "officialUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-27T04:11:07.556Z",
+    "lastVerified": "2026-12-27T04:11:07.556Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-pro",
+    "contentHash": "b4d880c893a0012cecc978209e58ff46ee557dc2064685c9db84e7a1896714d1",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "react-native-device-info-react-native-device-info": {
+    "name": "react-native-device-info",
+    "officialUrl": "https://github.com/react-native-device-info/react-native-device-info",
+    "lastChecked": "2026-12-27T04:11:10.288Z",
+    "revisionIdentifier": "06a9ed6d",
+    "lastVerified": "2026-12-27T04:11:10.288Z"
+  },
+  "nitrictech-nitric": {
+    "name": "nitric",
+    "officialUrl": "https://github.com/nitrictech/nitric",
+    "lastChecked": "2026-12-27T04:11:12.641Z",
+    "revisionIdentifier": "f70d26d0",
+    "lastVerified": "2026-12-27T04:11:12.641Z"
+  },
+  "qovery-replibyte": {
+    "name": "Replibyte",
+    "officialUrl": "https://github.com/Qovery/Replibyte",
+    "lastChecked": "2026-12-27T04:11:17.512Z",
+    "revisionIdentifier": "5504db91",
+    "lastVerified": "2026-12-27T04:11:17.512Z"
   }
 }
