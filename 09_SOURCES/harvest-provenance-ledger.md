@@ -22295,3 +22295,6 @@ Every entry in this ledger must capture:
 | `learn-dom-h-e94e73ea` | `project://projectdiscovery-nuclei` | `f55d458b` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md` | 2026-12-27T21:40:49.434Z |
 | `learn-huggingface-cactus-compute-whistle` | `https://huggingface.co/Cactus-Compute/whistle` | `hf-cactus-` | Multi-dimensional audit evidence | 2026-12-27T21:54:58.775Z |
 | `learn-github-arkivanov-decompose` | `https://github.com/arkivanov/Decompose` | `83babf42` | Multi-dimensional audit evidence | 2026-12-27T21:55:06.744Z |
+| `learn-huggingface-orcarouter-qwen3-8-flash-next-uncensored-gguf` | `https://huggingface.co/orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-27T22:09:28.417Z |
+| `learn-github-tw93-mole` | `https://github.com/tw93/Mole` | `ca6f5a30` | Multi-dimensional audit evidence | 2026-12-27T22:09:35.578Z |
+| `learn-github-kividbio-kividb` | `https://github.com/kividbio/kividb` | `3af10f5c` | Multi-dimensional audit evidence | 2026-12-27T22:09:44.082Z |

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kividbio-kividb-learnings.md`  
 > **Source**: github ([https://github.com/kividbio/kividb](https://github.com/kividbio/kividb))  
-> **Source Version**: `8476f7b3`  
+> **Source Version**: `3af10f5c`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T22:49:36.646Z  
+> **Timestamp**: 2026-12-27T22:09:42.086Z  
 > **Learning ID**: `learn-github-kividbio-kividb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kividbio-kividb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kividbio/kividb](https://github.com/kividbio/kividb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T22:49:36.638Z  
+> **Harvest Timestamp**: 2026-12-27T22:09:42.080Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A fast, multi-threaded Redis® and Valkey alternative written in Rust: drop-in compatible, with full-text and vector search built in
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 1111 stars
+- **Stars / Engagement**: 1097 stars
 
 ---
 
@@ -1509,11 +1509,14 @@ for size in SIZES:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #1249** (2026-12-27): **Redis compat: TS.DEL leaves deleted samples in compactions**
+  *Symptoms*: `TS.DEL` removes the raw samples but does not update the series that a compaction rule fills.  ``` TS.CREATE raw TS.CREATE hourly TS.CREATERULE raw hourly AGGREGATION sum 10 TS.ADD raw 1 100 TS.ADD raw 5 9 TS.ADD raw 12 4 TS.DEL raw 1 5 TS.RANGE hourly - + ```  Redis 8.12.2 returns an empty array. KiviDB returns `0 109`.  The TS.DEL page says that Redis recalculates the compacted value, or removes it when all samples of the bucket are deleted. `ts_del` in `src/commands/ts.rs` only changes the raw series.  Environment: KiviDB 1.3.0, default build, built from source at 2abf750, Linux.  An AI agent (Claude) found this with formal, a tool that compares code with a Lean specification: https://github.com/yamafaktory/formal 
+  **Post-Mortem & Fix Analysis**:
+  > Thanks, that matches the code: `ts_del` removes samples from the raw series only, and never looks at its rules. `TS.ADD`, `TS.MADD`, `TS.INCRBY` and `TS.DECRBY` go through `after_append`, which updates the destinations.  What the fix should do, for each rule on the series:  - a closed bucket with some samples left is recalculated from what remains; - a closed bucket with no samples left is removed from the destination, which gives the empty array in your example; - if the deletion takes the newest samples, so that an earlier bucket is the open one again, we'll compare with Redis 8.12 before choosing what to do.  The scope of 1.3.1 is already closed, so this is planned for the release after it. Tests will cover your sequence, partly deleted buckets, and ranges across several buckets. 
+  > This is on master now (#1252) and will be in the next release. `TS.DEL` recalculates or removes the buckets it deletes from, and your sequence gives an empty array. Thanks for the clear report.
+
 - **Issue #1111** (2026-11-30): **ZREMRANGEBYLEX scans the entire sorted set even for empty ranges**
   *Symptoms*: While benchmarking `ZREMRANGEBYLEX`, i checked that it scans the entire sorted set even when the requested lex range is empty.  The counted B+tree introduced in #1014 already supports efficient lex range lookups for equal-score sorted sets, but `ZREMRANGEBYLEX` still uses the full-scan path.  ### Benchmark results  Empty lex range (average latency):  | Members | KiviDB | Redis 8.10.3 | Slowdown | |---|---:|---:|---:| | 10K | 0.246 ms | 0.052 ms | 4.7× | | 100K | 0.969 ms | 0.141 ms | 6.9× | | 1M | 9.074 ms | 0.135 ms | 67.2× |  Removing 10 members from a 1M-member set (server-side time from SLOWLOG):  | KiviDB | Redis | Slowdown | |---:|---:|---:| | 7.320 ms | 0.056 ms | 130.7× |  These are individual local benchmark runs. All members had the same score and both servers returned the correct removal counts.  ### Root cause  In `src/commands/zset.rs`, `zremrangebylex()` calls:  ```rust let count = inner.remove_where(|member, _| lex_in_range(member)); ```  For large sorted sets, `remove_where()` in `src/zset_table.rs` scans the entire ordered index to find matching members.  This results in O(N) complexity while holding the write lock, even when no members match.  ### Possible improvement  I think we can reuse `one_score_lex_bounds()` and the existing indexed rank-range removal methods for equal-score sets.  For mixed-score sets, we can keep the current filtering behavior following the approach used in #1014 while preserving inclusive/exclusive bounds and removal semantics.  Tes
-
-- **Issue #1099** (2026-11-30): **Pipelined quoted-inline commands stall until the next socket read (regression after #917)**
-  *Symptoms*: ## Description  While testing quoted inline commands, i noticed that when a quoted command is followed by another command in the same query buffer, the remaining commands can get stuck until the client sends more data, unquoted inline commands and standard RESP pipelines worked as expected in my tests.  Tested on master at `6b8f59cd` using the Tokio backend.  ## Test results  | Server | Passed | Failed | |---|---:|---:| | KiviDB master (`6b8f59cd`) | 0 | 20 | | KiviDB before #917 (`d1a6712c`) | 10 | 0 | | Redis 8.10.3 | 20 | 0 |  The relevant source files remain unchanged on upstream master at `a1952a85`.  ## Bulk-import impact  I also tested 1,000 quoted inline SET commands using `redis-cli --pipe` against empty databases.  | Server | Errors | Replies | DBSIZE | |---|---:|---:|---:| | KiviDB master | 1 | 874 | 874 | | Before #917 | 0 | 1000 | 1000 | | Redis 8.10.3 | 0 | 1000 | 1000 |  On master the import times out before all commands are executed.  ## Root cause  `next_request()` converts quoted inline commands to RESP in place using `Vec::splice()`.  https://github.com/kividbio/kividb/blob/6b8f59cd885492b68efebd77fc1184095dfb893f/src/resp/parse.rs#L653-L668  This can expand the query buffer and shift the remaining commands forward.  PR #917 introduced a fixed `presented_end` boundary before the parsing loop.  https://github.com/kividbio/kividb/blob/6b8f59cd885492b68efebd77fc1184095dfb893f/src/server.rs#L1481-L1483  When the buffer expands `parse_offset` can move past the o
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1530,788 +1533,845 @@ for size in SIZES:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `15944046` (2026-12-24)
-**Commit Message**: Suite machines: the 8-CPU ones take only the suites that need more than 4 (#1245)
+### Incident Patch 1: `3af10f5c` (2026-12-27)
+**Commit Message**: Time series: a compaction gets every sample of its buckets, whatever the retention (#1253)
 
-**File**: `.github/workflows/regression-suite.yml` (modified, +6/-4)
+**File**: `CHANGELOG.md` (modified, +15/-0)
 ```diff
-@@ -101,12 +101,14 @@ jobs:
-         run: |
-           set -euo pipefail
-           [[ "$INPUT_SUITE" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::suite must look like 1.3.0"; exit 1; }
--          # Suite(..., min_cpus=N) with N >= 1 (the declaration README.md documents).
--          declared=$(grep -lE 'min_cpus *= *[1-9]' "benchmarks/$INPUT_SUITE/regressions/suites/"[0-9][0-9]-*.py 2>/dev/null || true)
-+          # Suite(..., min_cpus=N) with N above the 4 CPUs of the small machine
-+          # (the declaration README.md documents). It runs a suite with N up to
-+          # 4 itself, and such a suite is recorded on that size.
-+          declared=$(grep -lE '^[^#`]*min_cpus *= *([5-9]|[1-9][0-9])' "benchmarks/$INPUT_SUITE/regressions/suites/"[0-9][0-9]-*.py 2>/dev/null || true)
-           big=false
-           if [[ "$INPUT_BIG" == "true" && -n "$declared" ]]; then big=true; fi
-           if [[ "$INPUT_BIG" == "true" && -z "$declared" ]]; then
--            echo "No suite declares min_cpus: no Standard_D8s_v5 is made."
-+            echo "No suite declares min_cpus above 4: no Standard_D8s_v5 is made."
-           fi
-           echo "big=$big" >> "$GITHUB_OUTPUT"
-           if [[ "$big" == true ]]; then echo 'machines=["small","big","big2"]'; else echo 'machines=["small"]'; fi >> "$GITHUB_OUTPUT"
-@@ -119,7 +121,7 @@ jobs:
-           join() { local IFS=,; echo "$*"; }
-           echo "only_big=$(join "${nums[@]:0:half}")" >> "$GITHUB_OUTPUT"
-           echo "only_big2=$(join "${nums[@]:half}")" >> "$GITHUB_OUTPUT"
--          echo "suites that declare min_cpus: ${declared:-none}"
-+          echo "suites that declare min_cpus above 4: ${declared:-none}"
+@@ -104,6 +104,21 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
  
-   # ── The machine (Azure, infra/benchmark-azure) ─────────────────────────────
-   create:
+ ### Fixed
+ 
++- **A time series compaction gets every sample of its buckets, whatever the
++  series' `RETENTION`.** A bucket is aggregated before the series is trimmed,
++  and a series with compaction rules holds each bucket that reaches into its
++  retention whole, so a bucket's value is the same as without a retention:
++  with one shorter than the bucket, in a series quiet for longer than its
++  retention, and after a late sample. Readers see only what the retention
++  keeps. It takes the memory of at most one bucket more than the retention for
++  each series with rules: little when the retention is many buckets, and most
++  of it when it is shorter than one.
++  A sample a second kept for an hour and compacted by the day takes 1.4 MB
++  instead of 58 KB. Buckets closed by an earlier version keep the value they
++  have, so in a rolling upgrade a master and a replica of different versions
++  can hold different values.
++- **`WATCH` and client tracking see a compaction change** when a write to its
++  source changes it.
+ - **`TS.DEL` brings a series' compactions up to date.** A closed bucket
+   that samples are deleted from is aggregated again from those it has left,
+   and removed when it has none. When the newest samples are deleted, the
+```
+
+**File**: `COMMANDS.md` (modified, +2/-2)
+```diff
+@@ -737,7 +737,7 @@ KiviDB implements the RedisTimeSeries command surface. Time series are stored na
+ |---------|--------|-------------|
+ | `TS.CREATE` | `TS.CREATE key [RETENTION ms] [ENCODING COMPRESSED\|UNCOMPRESSED] [CHUNK_SIZE size] [DUPLICATE_POLICY BLOCK\|FIRST\|LAST\|MIN\|MAX\|SUM] [IGNORE maxTimeDiff maxValDiff] [LABELS label value ...]` | Create a new time series. ENCODING is accepted but ignored — storage is always BTreeMap. `CHUNK_SIZE` is a multiple of 8 from 48 to 1048576; it is reported by `TS.INFO`. Without `DUPLICATE_POLICY`, a series (made here or by `TS.ADD`) takes `ts-duplicate-policy`: `last` unless set; RedisTimeSeries's default is `block`. `IGNORE` suppresses duplicate/near-duplicate samples within the given time and value thresholds. See [Time series options](#time-series-options) |
+ | `TS.ALTER` | `TS.ALTER key [RETENTION ms] [CHUNK_SIZE size] [DUPLICATE_POLICY policy] [IGNORE maxTimeDiff maxValDiff] [LABELS label value ...]` | Update retention, chunk size, duplicate policy, ignore thresholds, or labels; what is given is set, `RETENTION 0` and `LABELS` with no pairs too. Updating labels atomically rebuilds the label index |
+-| `TS.DEL` | `TS.DEL key fromTimestamp toTimestamp` | Delete all samples in the inclusive timestamp range. Returns the count of deleted samples. The compactions of the series (`TS.CREATERULE`) follow: a bucket is aggregated again from the samples it has left, or removed when it has none. Refused when that needs samples the series' `RETENTION` has trimmed: for a bucket that starts before what the retention keeps, or when deleting the newest samples would open such a bucket again |
++| `TS.DEL` | `TS.DEL key fromTimestamp toTimestamp` | Delete all samples in the inclusive timestamp range. Returns the count of deleted samples. The compactions of the series (`TS.CREATERULE`) follow: a bucket is aggregated again from the samples it has left, or removed when it has none. Refused when a bucket it deletes from starts before what the series' `RETENTION` keeps, or when aggregating one again needs samples that were trimmed |
+ 
+ ### Adding samples
+ 
+@@ -778,7 +778,7 @@ KiviDB implements the RedisTimeSeries command surface. Time series are stored na
+ 
+ | Command | Syntax | Description |
+ |---------|--------|-------------|
+-| `TS.CREATERULE` | `TS.CREATERULE sourceKey destKey AGGREGATION agg bucketDuration [alignTimestamp]` | Create a compaction rule from source to destination. A bucket is written to the destination once it has closed (when the first sample of a later bucket arrives), and again if a sample is added to it after; the bucket still open is reported only with `LATEST`, as in RedisTimeSeries. A destination has one source |
++| `TS.CREATERULE` | `TS.CREATERULE sourceKey destKey AGGREGATION agg bucketDuration [alignTimestamp]` | Create a compaction rule from source to destination. A bucket is written to the destination once it has closed (when the first sample of a later bucket arrives), and again if a sample is added to it after; the bucket still open is reported only with `LATEST`, as in RedisTimeSeries. A destination has one source. A source holds the samples of every bucket that reaches into its `RETENTION`, and of the open one, so a retention shorter than the bucket takes the memory of a whole bucket; readers see what the retention keeps. They are let go of with the last rule (`TS.DELETERULE`): delete the rule before the destination |
+ | `TS.DELETERULE` | `TS.DELETERULE sourceKey destKey` | Delete a compaction rule |
+ 
+ ### Supported aggregation functions
+```
+
+**File**: `src/aof.rs` (modified, +13/-8)
+```diff
+@@ -7044,8 +7044,8 @@ mod ts_option_replay_tests {
+     }
+ 
+     /// `TS.DEL` as 1.3.1 logged it, where this version refuses it: the
+-    /// samples go, a bucket that starts before what the retention keeps
+-    /// stays as it is, and those after the newest sample left go (#1249).
++    /// samples go, and a bucket that starts before what the retention keeps
++    /// stays as it is, unless it is the open one again (#1249).
+     #[test]
+     fn a_ts_del_past_the_retention_replays() {
+         let mut records = vec![
+@@ -7075,19 +7075,24 @@ mod ts_option_replay_tests {
+         };
+         assert_eq!(samples(&records, "d"), [(10, 13.0), (20, 7.0)]);
+         records.push(vec!["TS.DEL", "s", "17", "17"]);
+-        assert_eq!(samples(&records, "s"), [(18, 2.0), (23, 7.0), (31, 8.0)]);
++        assert_eq!(
++            samples(&records, "s"),
++            [(12, 4.0), (15, 6.0), (18, 2.0), (23, 7.0), (31, 8.0)]
++        );
+         assert_eq!(samples(&records, "d"), [(10, 13.0), (20, 7.0)]);
+         records.push(vec!["TS.DEL", "s", "23", "31"]);
+-        assert_eq!(samples(&records, "s"), [(18, 2.0)]);
+-        assert_eq!(samples(&records, "d"), [(10, 13.0)]);
++        assert_eq!(samples(&records, "s"), [(12, 4.0), (15, 6.0), (18, 2.0)]);
++        assert_eq!(samples(&records, "d"), []);
++        records.push(vec!["TS.ADD", "s", "33", "1"]);
++        assert_eq!(samples(&records, "d"), [(10, 12.0)]);
+ 
+-        // With the window back before the bucket, the command did change the
+-        // compaction where it ran: here too, whatever was trimmed here.
++        // With the window back before the bucket, the command changes the
++        // compaction.
+         records.truncate(9);
+         records.push(vec!["TS.DEL", "s", "31", "31"]);
+         assert_eq!(samples(&records, "d"), [(10, 13.0)]);
+         records.push(vec!["TS.DEL", "s", "17", "17"]);
+-        assert_eq!(samples(&records, "d"), [(10, 2.0)]);
++        assert_eq!(samples(&records, "d"), [(10, 12.0)]);
+     }
+ 
+     #[test]
+```
+
+**File**: `src/cluster/migration.rs` (modified, +31/-14)
+```diff
+@@ -1800,11 +1800,13 @@ impl Captured {
+     /// it marked (`marked_there`: a `RESTORE ... REPLACE` keeps the mark of
+     /// the key it replaces); a `DEL` for one that is not there, if the
+     /// destination may hold a copy of it; nothing for a key the destination
+-    /// never had.
++    /// never had. `with_rules`: a time series whose compaction rules are
++    /// sent too ([`compaction_rules`]).
+     fn into_restore(
+         self,
+         commands: &mut Vec<Vec<Vec<u8>>>,
+         marked_there: &mut HashSet<Box<[u8]>>,
++        with_rules: bool,
+     ) -> std::io::Result<()> {
+         let key = self.key.as_bytes();
+         let bless = |sub: &[u8]| {
+@@ -1817,7 +1819,7 @@ impl Captured {
+         };
+         match &self.value {
+             Some(value) => {
+-                commands.push(restore_command(key, value, self.expires_at)?);
++                commands.push(restore_command(key, value, self.expires_at, with_rules)?);
+                 if self.blessed {
+                     commands.push(bless(b"SET"));
+                     marked_there.insert(Box::from(key));
+@@ -1839,12 +1841,19 @@ fn restore_command(
+     key: &[u8],
+     value: &crate::types::KiviDBValue,
+     expires_at: u64,
++    with_rules: bool,
+ ) -> std::io::Result<Vec<Vec<u8>>> {
++    // The samples a series holds for its compactions alone go with them.
++    let payload = if with_rules {
++        crate::snapshot::dump_payload_to_move(value)?
++    } else {
++        crate::snapshot::dump_payload(value)?
++    };
+     let mut restore = vec![
+         b"RESTORE".to_vec(),
+         key.to_vec(),
+         expires_at.to_string().into_bytes(),
+-        crate::snapshot::dump_payload(value)?,
++        payload,
+         b"REPLACE".to_vec(),
+     ];
+     if expires_at != 0 {
+@@ -2027,8 +2036,13 @@ impl Capture {
+ 
+     /// What makes `key` on the destination as it was at the cut, added to
+     /// `commands` ([`Captured::into_restore`]).
+-    fn restore(&mut self, key: Captured, commands: &mut Vec<Vec<Vec<u8>>>) -> std::io::Result<()> {
+-        key.into_restore(commands, &mut self.marked_there)
++    fn restore(
++        &mut self,
++        key: Captured,
++        commands: &mut Vec<Vec<Vec<u8>>>,
++        with_rules: bool,
++    ) -> std::io::Result<()> {
++        key.into_restore(commands, &mut self.marked_there, with_rules)
+     }
+ 
+     /// How many keys are pending.
+@@ -2525,9 +2539,12 @@ fn migrate_out(env: &Env, task: &Task) -> Result<u64, String> {
+         capture.round_done();
+         debug_assert!(!finish || capture.done());
+         let rules = compaction_rules(&round);
++        // Each is `TS.CREATERULE source ...`.
++        let sources: HashSet<&[u8]> = rules.iter().map(|rule| rule[1].as_slice()).collect();
+         for key in round {
++            let with_rules = sources.contains(key.key.as_bytes());
+             capture
+-                .restore(key, &mut commands)
++                .restore(key, &mut commands, with_rules)
+                 .map_err(|e| format!("could not serialise the slots' keys: {e}"))?;
+         }
+         commands.extend(rules);
+@@ -5910,27 +5927,27 @@ mod tests {
+         let mut commands = Vec::new();
+         for key in ["a", "b"] {
+             capture
+-                .restore(captured(key, false, false), &mut commands)
++                .restore(captured(key, false, false), &mut commands, false)
+                 .unwrap();
+             capture
+-                .restore(captured(key, false, true), &mut commands)
++                .restore(captured(key, false, true), &mut commands, false)
+                 .unwrap();
+         }
+         assert_eq!(commands.len(), 4);
+         assert!(blesses(&commands).is_empty());
+ 
+         let mut commands = Vec::new();
+         capture
+-            .restore(captured("m", true, false), &mut commands)
++            .restore(captured("m", true, false), &mut commands, false)
+             .unwrap();
+         capture
+-            .restore(captured("m", true, true), &mut commands)
++            .restore(captured("m", true, true), &mut commands, false)
+             .unwrap();
+         capture
+-            .restore(captured("m", false, true), &mut commands)
++            .restore(captured("m", false, true), &mut commands, false)
+             .unwrap();
+         capture
+-            .restore(captured("m", false, true), &mut commands)
++            .restore(captured("m", false, true), &mut commands, false)
+             .unwrap();
+         assert_eq!(blesses(&commands), ["SET m", "SET m", "CLEAR m"]);
+ 
+@@ -5942,10 +5959,10 @@ mod tests {
+             .collect();
+         capture.routed(&routed);
+         capture
+-            .restore(captured("r", false, true), &mut commands)
++            .restore(captured("r", false, true), &mut commands, false)
+             .unwrap();
+         capture
+-            .restore(captured("r", false, true), &mut commands)
++            .restore(captured("r", false, true), &mut commands, false)
+             .unwrap();
+         assert_eq!(blesses(&commands), [
+```
+
+**File**: `src/commands/handler.rs` (modified, +6/-0)
+```diff
+@@ -3345,6 +3345,12 @@ fn for_each_changed_key(
+             changed(key);
+         }
+     };
++    // The compactions a sample was written to or deleted from as well.
++    if name.starts_with("TS.") {
++        for compaction in crate::commands::ts::ts_compacted() {
++            tell(&compaction);
++        }
++    }
+     if keys.iter().nth(1).is_none() {
+         tell(ctx.cmd[first]);
+         return true;
+```
+
+**File**: `src/commands/ts.rs` (modified, +191/-64)
+```diff
+@@ -402,6 +402,19 @@ thread_local! {
+     static TS_MADD_IGNORED: std::cell::RefCell<Vec<usize>> = const { std::cell::RefCell::new(Vec::new()) };
+ }
+ 
++// The compactions the TS command that ran last on this thread changed, by
++// key: for `WATCH` and client tracking, which know a command's keys by its
++// arguments, and these are not among them (`handler::for_each_changed_key`,
++// on the same thread right after the command). Every TS command clears it
++// first ([`handle`]), and it is read for those alone.
++thread_local! {
++    static TS_COMPACTED: std::cell::RefCell<Vec<Vec<u8>>> = const { std::cell::RefCell::new(Vec::new()) };
++}
++
++pub(crate) fn ts_compacted() -> Vec<Vec<u8>> {
++    TS_COMPACTED.with_borrow(|v| v.clone())
++}
++
+ pub(crate) fn ts_changed_nothing() -> bool {
+     TS_CHANGED_NOTHING.get()
+ }
+@@ -715,6 +728,9 @@ pub(crate) fn renamed(ctx: &Ctx, from: &[u8], to: &[u8]) {
+ pub(crate) fn copied(ctx: &Ctx, to: &[u8], series: &Arc<RwLock<TsInner>>) {
+     let labels: Vec<(String, String)> = {
+         let mut series = series.write();
++        // What was held for its compactions alone goes with them.
++        let visible = series.visible_from();
++        series.trim_before(visible);
+         series.rules.clear();
+         series.source = None;
+         series
+@@ -742,12 +758,22 @@ pub(crate) fn copied(ctx: &Ctx, to: &[u8], series: &Arc<RwLock<TsInner>>) {
+ /// sample is added to it after; the bucket still open is reported only to
+ /// `LATEST` ([`ts_query::open_bucket`]). The open bucket was written as
+ /// samples came, so a reader saw partial values as final (#128).
+-fn after_append(ctx: &Ctx, key: &[u8], series: &Series, ts: u64) {
++///
++/// The series is then trimmed to its retention (`trim`: not for a record of
++/// 1.2.0's `TS.INCRBY`, which did not), and not before: the bucket this
++/// sample closed is aggregated from all its samples, however long ago the
++/// last of them was. A sample that took the place of one at its timestamp
++/// (`replaced`) closed nothing, and the bucket before the open one may have
++/// been trimmed since it closed.
++fn after_append(ctx: &Ctx, key: &[u8], series: &Series, ts: u64, replaced: bool, trim: bool) {
++    let mut has_rules = false;
+     let updates: Vec<BucketUpdate> = {
+         let source = series.read();
+         let Some(&newest) = source.samples.keys().next_back() else {
+             return;
+         };
++        let visible = source.visible_from();
++        has_rules |= !source.rules.is_empty();
+         source
+             .rules
+             .iter()
+@@ -759,8 +785,15 @@ fn after_append(ctx: &Ctx, key: &[u8], series: &Series, ts: u64) {
+                     |t: u64| ts_query::bucket_start(t, rule.align_timestamp, rule.bucket_duration);
+                 let (start, open) = (bucket_of(ts), bucket_of(newest));
+                 let closed = if start < open {
+-                    // A bucket that had closed, changed.
++                    // A bucket that had closed, changed. One that is past
++                    // the retention whole has been trimmed: the compaction
++                    // keeps what it has.
++                    if ts_query::bucket_bounds(start, rule.bucket_duration).1 < visible {
++                        return None;
++                    }
+                     start
++                } else if replaced {
++                    return None;
+                 } else {
+                     // The open one: if this is its first sample, the one
+                     // before it has just closed.
+@@ -782,9 +815,65 @@ fn after_append(ctx: &Ctx, key: &[u8], series: &Series, ts: u64) {
+             .collect()
+     };
+     update_compactions(ctx, key, updates);
++    if trim && has_rules {
++        trim_by_buckets(series, ts);
++    }
+     ctx.wait_table.notify_signal(key);
+ }
+ 
++/// Trim a series that has compactions to its retention, with `newest` its
++/// newest sample: up to the start of the first bucket that reaches into the
++/// retention's window, of any of its rules. A bucket is held whole until all
++/// of it is past the retention, the open one among them, whatever the
++/// retention, so it is always aggregated from all its samples. Readers are
++/// given what the retention keeps (`TsInner::visible_from`).
++fn trim_by_buckets(series: &Series, newest: u64) {
++    let (first, before) = {
++        let series = series.read();
++        let window = series.window_start(newest);
++        if window == 0 {
++            return;
++        }
++        let first = series
++            .rules
++            .iter()
++            .filter(|rule| rule.bucket_duration > 0)
++            .map(|rule| {
++                let start =
++                    ts_query::bucket_start(window, rule.align_timestamp, rule.bucket_duration);
++                start.max(0) as u64
++            })
++            .min()
++            .unwrap_or(window);
++        let mut older = series.samples.range(..first).rev();
++        let Some(last) = older.next() else {
++            return;
++        };
+```
+
+**File**: `src/commands/ts_query.rs` (modified, +22/-16)
+```diff
+@@ -225,15 +225,16 @@ pub(super) fn bucket_start(ts: u64, align: u64, bucket: u64) -> i128 {
+     ts as i128 - offset
+ }
+ 
+-/// The nearest sample with a real value strictly before `ts`.
+-fn sample_before(series: &TsInner, ts: i128) -> Option<(u64, f64)> {
+-    if ts <= 0 {
++/// The nearest sample with a real value strictly before `ts`, from `oldest`
++/// on.
++fn sample_before(series: &TsInner, ts: i128, oldest: u64) -> Option<(u64, f64)> {
++    if ts <= oldest as i128 {
+         return None;
+     }
+     let ts = ts.min(u64::MAX as i128) as u64;
+     series
+         .samples
+-        .range(..ts)
++        .range(oldest..ts)
+         .rev()
+         .find(|(_, v)| !v.is_nan())
+         .map(|(t, v)| (*t, *v))
+@@ -366,13 +367,15 @@ pub(super) fn reduce_values(agg: &TsAggregation, values: &[f64], empty_is_nan: b
+ }
+ 
+ /// `agg` over the samples of one bucket `[start, end)` of `series`.
+-/// `samples` may be empty (an `EMPTY` bucket).
+-pub(super) fn aggregate_bucket(
++/// `samples` may be empty (an `EMPTY` bucket). No sample before `oldest` is
++/// looked at: for a reader, `TsInner::visible_from`.
++fn aggregate_bucket(
+     agg: &TsAggregation,
+     samples: &[(u64, f64)],
+     series: &TsInner,
+     start: i128,
+     end: i128,
++    oldest: u64,
+ ) -> f64 {
+     if *agg == TsAggregation::Twa {
+         let points: Vec<(u64, f64)> = samples
+@@ -384,7 +387,7 @@ pub(super) fn aggregate_bucket(
+             &points,
+             start,
+             end,
+-            sample_before(series, start),
++            sample_before(series, start, oldest),
+             sample_from(series, end),
+         );
+     }
+@@ -395,7 +398,9 @@ pub(super) fn aggregate_bucket(
+             | TsAggregation::CountNan
+             | TsAggregation::CountAll => 0.0,
+             // The value still standing when the bucket began.
+-            TsAggregation::Last => sample_before(series, start).map_or(f64::NAN, |(_, v)| v),
++            TsAggregation::Last => {
++                sample_before(series, start, oldest).map_or(f64::NAN, |(_, v)| v)
++            }
+             _ => f64::NAN,
+         };
+     }
+@@ -428,7 +433,7 @@ pub(super) fn bucket_value(
+     let end = start + rule.bucket_duration as i128;
+     (
+         first,
+-        aggregate_bucket(&rule.aggregation, &samples, source, start, end),
++        aggregate_bucket(&rule.aggregation, &samples, source, start, end, 0),
+     )
+ }
+ 
+@@ -463,7 +468,8 @@ pub(super) fn query_series(
+     to: Option<u64>,
+     open: Option<(u64, f64)>,
+ ) -> Result<Vec<Row>, Vec<u8>> {
+-    let lo = from.unwrap_or(0);
++    let oldest = series.visible_from();
++    let lo = from.unwrap_or(0).max(oldest);
+     let hi = to.unwrap_or(u64::MAX);
+     if lo > hi {
+         return Ok(Vec::new());
+@@ -504,7 +510,7 @@ pub(super) fn query_series(
+     if opts.empty {
+         // Every bucket the query covers within the series' own lifetime —
+         // none before its first sample or after its last.
+-        let earliest = series.samples.keys().next().copied();
++        let earliest = series.samples.range(oldest..).next().map(|(&ts, _)| ts);
+         let latest = series.samples.keys().next_back().copied();
+         if let (Some(earliest), Some(latest)) = (earliest, latest) {
+             let (lo, hi) = (lo.max(earliest), hi.min(latest));
+@@ -538,7 +544,7 @@ pub(super) fn query_series(
+             .clamp(0, u64::MAX as i128) as u64;
+             let values = aggregators
+                 .iter()
+-                .map(|agg| aggregate_bucket(agg, &samples, series, start, end))
++                .map(|agg| aggregate_bucket(agg, &samples, series, start, end, oldest))
+                 .collect();
+             (reported, values)
+         })
+@@ -1228,7 +1234,7 @@ pub(super) fn ts_read(ctx: &mut Ctx) -> Option<Vec<u8>> {
+             let (earliest, latest) = series.as_ref().map_or((None, None), |s| {
+                 let s = s.read();
+                 (
+-                    s.samples.keys().next().copied(),
++                    s.samples.range(s.visible_from()..).next().map(|(&t, _)| t),
+                     s.samples.keys().next_back().copied(),
+                 )
+             });
+@@ -1252,9 +1258,9 @@ pub(super) fn ts_read(ctx: &mut Ctx) -> Option<Vec<u8>> {
+         let limit = max_count.unwrap_or(usize::MAX);
+         // One more than a blocked reader needs is never required, but the
+         // reply is capped by max_count, not by min_count.
+-        s.read()
+-            .samples
+-            .range(cursor..)
++        let s = s.read();
++        s.samples
++            .range(cursor.max(s.visible_from())..)
+             .take(limit)
+             .map(|(ts, v)| (*ts, *v))
+             .collect()
+```
+
+**File**: `src/snapshot.rs` (modified, +31/-2)
+```diff
+@@ -1317,8 +1317,16 @@ fn write_series(w: &mut impl Write, inner: &TsInner, links: &mut SeriesLinks) ->
+     } else {
+         TAG_TIMESERIES
+     }])?;
+-    w.write_all(&(inner.samples.len() as u32).to_le_bytes())?;
+-    for (ts, val) in inner.samples.iter() {
++    // What is held for the compactions alone goes where they go: not in a
++    // `DUMP`, but for a slot migration, which makes them again.
++    let whole = linked || WHOLE_SERIES.get();
++    let (from, held) = if whole {
++        (0, 0)
++    } else {
++        (inner.visible_from(), inner.held_back())
++    };
++    w.write_all(&((inner.samples.len() - held) as u32).to_le_bytes())?;
++    for (ts, val) in inner.samples.range(from..) {
+         w.write_all(&ts.to_le_bytes())?;
+         w.write_all(&val.to_bits().to_le_bytes())?;
+     }
+@@ -8001,6 +8009,27 @@ pub fn dump_payload(value: &KiviDBValue) -> io::Result<Vec<u8>> {
+     Ok(out)
+ }
+ 
++thread_local! {
++    /// Set while [`dump_payload_to_move`] writes a payload.
++    static WHOLE_SERIES: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
++}
++
++/// [`dump_payload`] for a time series an atomic slot migration moves with
++/// its compactions: it goes with the samples it holds for them alone
++/// (`TsInner::visible_from`), as the migration makes its rules again on the
++/// destination.
++pub fn dump_payload_to_move(value: &KiviDBValue) -> io::Result<Vec<u8>> {
++    struct Reset;
++    impl Drop for Reset {
++        fn drop(&mut self) {
++            WHOLE_SERIES.set(false);
++        }
++    }
++    WHOLE_SERIES.set(true);
++    let _reset = Reset;
++    dump_payload(value)
++}
++
+ /// Parse a `DUMP` payload back into a value. `None` if the payload is
+ /// truncated, fails its checksum, or does not decode.
+ ///
 ```
 
 ---
 
-### Incident Patch 2: `a6e9a5ac` (2026-12-23)
-**Commit Message**: Suite machines: install what the suites need, check it before the build, split the D8s_v5 suites (#1242)
+### Incident Patch 2: `e8de6b79` (2026-12-27)
+**Commit Message**: TS.DEL brings a series' compactions up to date (#1252)
 
-The machine script installs Garnet, the Redis modules and the tools the suites use, raises the open-file limit, and checks all of it before the build. The suites that need more CPUs run on two machines. Suites 26 and 44 use Cohere's Wikipedia embeddings, at a pinned revision, with recorded values.
+Fixes #1249.
 
-**File**: `.github/workflows/regression-suite.yml` (modified, +113/-18)
+**File**: `CHANGELOG.md` (modified, +8/-0)
 ```diff
-@@ -12,8 +12,12 @@ name: Regression suite
- # size baseline.json was recorded on (a gate against recorded values is
- # meaningful only on that size; run-all.sh marks a run on another size INVALID),
- # and, with `big` (the default), a second one, a Standard_D8s_v5, for the
--# suites that declare Suite(..., min_cpus=8) (`run-all.sh --min-cpus-only`;
--# on the D4s_v5 they are not run). The release gate needs both runs.
-+# suites that declare Suite(..., min_cpus=N) (on the D4s_v5 they are not run).
-+# Their measured times add up to about 6.7 hours with the setup, more than one
-+# job may take (355 minutes), so they run on TWO Standard_D8s_v5 machines, each
-+# with half of the suites (`run-all.sh --only <numbers>`, results <label>-a-d8s_v5
-+# and <label>-b-d8s_v5; the release gate counts `--only` runs of such suites on
-+# a machine that big). The release gate needs all the runs.
- #
- # Azure parts are the vector benchmark's: OIDC sign-in (azure/login with the
- # repository variables, no stored Azure secret), the kividb-benchmark resource
-@@ -40,7 +44,7 @@ on:
-         type: boolean
-         default: true
-       big:
--        description: "Also the suites that need 8 CPUs (min_cpus), on a second machine, a Standard_D8s_v5 (results <label> with -d8s_v5). The release gate requires them."
-+        description: "Also the suites that need more CPUs (min_cpus), on two more machines, Standard_D8s_v5, half of the suites each (results <label>-a-d8s_v5 and <label>-b-d8s_v5). The release gate requires them."
-         type: boolean
-         default: true
-       image:
-@@ -81,6 +85,8 @@ jobs:
-     outputs:
-       big: ${{ steps.plan.outputs.big }}
-       machines: ${{ steps.plan.outputs.machines }}
-+      only_big: ${{ steps.plan.outputs.only_big }}
-+      only_big2: ${{ steps.plan.outputs.only_big2 }}
-     steps:
-       - uses: actions/checkout@v4
-       - name: Does any suite need more CPUs?
-@@ -99,7 +105,16 @@ jobs:
-             echo "No suite declares min_cpus: no Standard_D8s_v5 is made."
-           fi
-           echo "big=$big" >> "$GITHUB_OUTPUT"
--          if [[ "$big" == true ]]; then echo 'machines=["small","big"]'; else echo 'machines=["small"]'; fi >> "$GITHUB_OUTPUT"
-+          if [[ "$big" == true ]]; then echo 'machines=["small","big","big2"]'; else echo 'machines=["small"]'; fi >> "$GITHUB_OUTPUT"
-+          # The suites of the two big machines: the declared suites in order of
-+          # their numbers, the first half and the rest (`--only` takes the numbers).
-+          nums=()
-+          for f in $declared; do b="$(basename "$f")"; nums+=("${b%%-*}"); done
-+          n=${#nums[@]}
-+          half=$(( (n + 1) / 2 ))
-+          join() { local IFS=,; echo "$*"; }
-+          echo "only_big=$(join "${nums[@]:0:half}")" >> "$GITHUB_OUTPUT"
-+          echo "only_big2=$(join "${nums[@]:half}")" >> "$GITHUB_OUTPUT"
-           echo "suites that declare min_cpus: ${declared:-none}"
+@@ -104,6 +104,14 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
  
-   # ── The machine (Azure, infra/benchmark-azure) ─────────────────────────────
-@@ -240,12 +255,82 @@ jobs:
-           echo "::error::SSH never came up on $HOST"
-           exit 1
+ ### Fixed
  
-+  # The third machine, the second for the suites that need more CPUs (the
-+  # same as create_big; its RUN_ID ends in -big2).
-+  create_big2:
-+    # Its secrets live in the `benchmark` environment, which only runs from
-+    # master may use.
-+    environment: benchmark
-+    needs: plan
-+    if: needs.plan.outputs.big == 'true'
-+    runs-on: ubuntu-latest
-+    timeout-minutes: 30
-+    # Only this job signs in to Azure (and the destroy job below).
-+    permissions:
-+      contents: read
-+      id-token: write
-+    outputs:
-+      host: ${{ steps.create.outputs.server_public_ip }}
-+    steps:
-+      - uses: actions/checkout@v4
-+
-+      - uses: azure/login@v2
-+        with:
-+          client-id: ${{ vars.AZURE_CLIENT_ID }}
-+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
-+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
-+
-+      - name: Write SSH private key and derive its public half
-+        id: ssh
-+        env:
-+          BENCHMARK_SSH_PRIVATE_KEY: ${{ secrets.BENCHMARK_SSH_PRIVATE_KEY }}
-+        run: |
-+          set -euo pipefail
-+          if [[ -z "$BENCHMARK_SSH_PRIVATE_KEY" ]]; then
-+            echo "::error::secrets.BENCHMARK_SSH_PRIVATE_KEY is not set."
-+            exit 1
-+          fi
-+          umask 077
-+          printf '%s\n' "$BENCHMARK_SSH_PRIVATE_KEY" > "$SSH_KEY_PATH"
-+          chmod 600 "$SSH_KEY_PATH"
-+          echo "public_key=$(ssh-keygen -y -f "$SSH_KEY_PATH")" >> "$GITHUB_OUTPUT"
-+
-+      - name: Create the machine
-+        id: create
-+        env:
-+          # The attempt number keeps a re-run's machine apart from what an
-+          # earlier attempt may have left; destroy clears every attempt.
-+          RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}-big2
-+          SSH_PUBLIC_KEY: ${{ steps.ssh.outputs.public_key }}
-+          LOCATION: ${{ inputs.location }}
-+          SERVER_SIZE: ${{ env.BIG_VM_SIZE }}
-+  
++- **`TS.DEL` brings a series' compactions up to date.** A closed bucket
++  that samples are deleted from is aggregated again from those it has left,
++  and removed when it has none. When the newest samples are deleted, the
++  bucket that is open again leaves the compaction until it closes. This is
++  as in Redis 8.12. A command that needs samples the series' retention has
++  trimmed, to aggregate a bucket again, is refused. A range that ends before
++  it starts deletes nothing, and the reply is 0
++  ([#1249](https://github.com/kividbio/kividb/issues/1249)).
+ - **Vector sets: `VSIM`'s scores and attributes in full.** Over RESP2,
+   `WITHSCORES` gives each score in full (`0.8535534143447876`, `1`) rather than
+   with six decimals, and `WITHATTRIBS` a null for an element without attributes
 ```
 
-**File**: `benchmarks/1.3.0/regressions/README.md` (modified, +60/-47)
+**File**: `COMMANDS.md` (modified, +1/-1)
 ```diff
-@@ -43,7 +43,7 @@ and why.
- | `27-ratelimit-restarted` | #894 | envoyproxy/ratelimit's checks (`INCRBY` + `EXPIRE` on two keys, four commands in one write, 65 connections with 2 ms of the limiter's own time after each) beside 100 connections of pipelined `INCRBY` + `EXPIRE` pairs at 0, 50k and 100k commands a second, on a server restarted from its own snapshot of 100,000 keys (KiviDB keeps the replication backlog then: `repl_backlog_active` is kept in the raw data); of the 4 vCPUs the server on 0 and 2 (`--threads 2`), the checks on 1, the load on 3: checks a second and their p99, every row gated; recorded on a D4s_v5 (`results/pr-894-d4s_v5`). Needs a C compiler (`lib/ratelimit_load.c`). The issue's own shape, with the clients on CPUs of their own up to 300k, needs 8 CPUs: run the suite's load by hand as the PR describes |
- | `24-snapshot-size` | #879 | `SAVE` of #879's dataset (`DEBUG POPULATE 6000000 k 150`) and of a collections mix (200,000 hashes of 10 fields, 50,000 each of sets, sorted sets and lists of 20), each twice: `-default` (the candidate as it starts, `rdbcompression no`) and `-yes` (the suite sets `CONFIG SET rdbcompression yes` on the candidate): the snapshot's size, the `SAVE` time (median of 3 after a warm-up) and the time a new server takes to load it (best of 2). Gates: `-yes` keeps 60 % of the size gain over v1.2.2 and #879's dataset within 1.5x of Redis's `dump.rdb`; `-default` within 1 % of v1.2.2's size; the save at most 2.5x v1.2.2's time, the load 1.5x |
- | `25-centrifuge-scripts-publish` | #900 | centrifuge v0.40.1's history scripts with the arguments its broker sends (30-day meta TTL), whose 2-3 keys carry no hash tag (each runs alone, on the script-runner thread): `EVALSHA` of `broker_history_list.lua` and `broker_history_add_list.lua` from 16 connections (`scripts`, the `lua,tls` builds); `PUBLISH` to 1,000 channels nobody subscribes to, beside 4 idle subscribers, from 1 connection and from 8, pipeline 16 (`publish`): calls a second counted by the server; a round with any error reply, or a history list of the wrong length, fails the suite. Gates: 10 % and at most 1.05x worse than v1.2.2 in the same session (for now 1.08x for the 8-connection `PUBLISH`, where master is behind v1.2.2 with matching compilers; to go back to 1.05x when that gap is fixed) |
--| `26-vector-sets-ann` | #627 | Vector sets on real embeddings (glove-100, and LAION image embeddings at 768 dimensions; 100,000 vectors, and 1,000,000 with `VSET_1M=1`), `Q8` on every server, cosine: `VADD` a second (pipelined, 4 clients), `used_memory` and RSS a vector, then `VSIM ... COUNT 10 EF <ef>` at the first EF whose recall@10 against exact results is at least 0.95 (matched recall, not matched parameters): queries a second and p99 at 1, 16 and 100 connections. Redis 8.10.2 measured the same way, and Garnet v2.2.13 (`$GARNET_SERVER`, `--enable-vector-set-preview`, a preview) in Redis's run, kept in `raw["garnet"]`, not in rows. Gates: `VADD` at least 10x Redis, bytes a vector at most 0.8x, recall at least 0.95, q/s within 25 % of recorded |
-+| `26-vector-sets-ann` | #627 | Vector sets on real embeddings (glove-100, and Cohere's Wikipedia text embeddings at 768 dimensions; 100,000 vectors, and 1,000,000 with `VSET_1M=1`), `Q8` on every server, cosine: `VADD` a second (pipelined, 4 clients), `used_memory` and RSS a vector, then `VSIM ... COUNT 10 EF <ef>` at the first EF whose recall@10 against exact results is at least 0.95 (matched recall, not matched parameters): queries a second and p99 at 1, 16 and 100 connections. Redis 8.10.2 measured the same way, and Garnet v2.2.13 (`$GARNET_SERVER`, `--enable-vector-set-preview`, a preview) in Redis's run, kept in `raw["garnet"]`, not in rows. Gates: `VADD` at least 10x Redis, bytes a vector at most 0.8x, recall at least 0.95, q/s within 25 % of recorded |
- | `28-ft-hnsw` | #760 | `FT.CREATE ... VECTOR HNSW` (384-d, COSINE, M 16, EF_CONSTRUCTION 200) and 50,000 random documents written by one client in pipelines of 1,000: documents a second until all are in the graph (FT.INFO `hnsw_backlog` 0); recall@10 against exact and one client's KNN q/s and p99 at `EF_RUNTIME 100`; RSS a document. `pipeline`: the candidate as it starts (`search-index-threads auto`: no helper on the D4s_v5, below 8 CPUs), build within 10 % and at most 1.05x slower than v1.2.2 in the same session. `pipeline-n3`: the candidate with `--search-index-threads 3` (`auto` on 8 CPUs), build within 10 %, 60 % of the gain over v1.2.2 and at most 1.5x Redis's time when `REGRESS_REDISEARCH_SO` points at the query engine module. Both: q/s within 10 %, recall within 2 %, RSS 5 %. `beside` (`--threads 2`, the server on CPUs 0 and 2, so `auto` starts no helper; memtier GET/SET on 1, the loading client and a KNN probe over 8 connections on 3; 20,000 documents, then five rounds of 20 s): GET/SET p99 beside the build and the probe's fastest connection's KNN p50 beside the ingest, each at most 2x v1.2.2's in the same session and
+@@ -737,7 +737,7 @@ KiviDB implements the RedisTimeSeries command surface. Time series are stored na
+ |---------|--------|-------------|
+ | `TS.CREATE` | `TS.CREATE key [RETENTION ms] [ENCODING COMPRESSED\|UNCOMPRESSED] [CHUNK_SIZE size] [DUPLICATE_POLICY BLOCK\|FIRST\|LAST\|MIN\|MAX\|SUM] [IGNORE maxTimeDiff maxValDiff] [LABELS label value ...]` | Create a new time series. ENCODING is accepted but ignored — storage is always BTreeMap. `CHUNK_SIZE` is a multiple of 8 from 48 to 1048576; it is reported by `TS.INFO`. Without `DUPLICATE_POLICY`, a series (made here or by `TS.ADD`) takes `ts-duplicate-policy`: `last` unless set; RedisTimeSeries's default is `block`. `IGNORE` suppresses duplicate/near-duplicate samples within the given time and value thresholds. See [Time series options](#time-series-options) |
+ | `TS.ALTER` | `TS.ALTER key [RETENTION ms] [CHUNK_SIZE size] [DUPLICATE_POLICY policy] [IGNORE maxTimeDiff maxValDiff] [LABELS label value ...]` | Update retention, chunk size, duplicate policy, ignore thresholds, or labels; what is given is set, `RETENTION 0` and `LABELS` with no pairs too. Updating labels atomically rebuilds the label index |
+-| `TS.DEL` | `TS.DEL key fromTimestamp toTimestamp` | Delete all samples in the inclusive timestamp range. Returns the count of deleted samples |
++| `TS.DEL` | `TS.DEL key fromTimestamp toTimestamp` | Delete all samples in the inclusive timestamp range. Returns the count of deleted samples. The compactions of the series (`TS.CREATERULE`) follow: a bucket is aggregated again from the samples it has left, or removed when it has none. Refused when that needs samples the series' `RETENTION` has trimmed: for a bucket that starts before what the retention keeps, or when deleting the newest samples would open such a bucket again |
+ 
+ ### Adding samples
+ 
 ```
 
-**File**: `benchmarks/1.3.0/regressions/lib/f32data.py` (added, +82/-0)
+**File**: `src/aof.rs` (modified, +47/-0)
 ```diff
-@@ -0,0 +1,82 @@
-+"""The 768-dimension text embeddings of suites 26 and 44 (`cohere768`).
+@@ -7043,6 +7043,53 @@ mod ts_option_replay_tests {
+         assert_eq!(series("b").samples.get(&0), Some(&1.0));
+     }
+ 
++    /// `TS.DEL` as 1.3.1 logged it, where this version refuses it: the
++    /// samples go, a bucket that starts before what the retention keeps
++    /// stays as it is, and those after the newest sample left go (#1249).
++    #[test]
++    fn a_ts_del_past_the_retention_replays() {
++        let mut records = vec![
++            vec!["TS.CREATE", "s", "RETENTION", "15"],
++            vec!["TS.CREATE", "d"],
++            vec!["TS.CREATERULE", "s", "d", "AGGREGATION", "sum", "10"],
++            vec!["TS.ADD", "s", "12", "4"],
++            vec!["TS.ADD", "s", "15", "6"],
++            vec!["TS.ADD", "s", "17", "1"],
++            vec!["TS.ADD", "s", "18", "2"],
++            vec!["TS.ADD", "s", "23", "7"],
++            vec!["TS.ADD", "s", "31", "8"],
++        ];
++        let samples = |records: &[Vec<&str>], key: &str| {
++            let store = replayed(records);
++            let shard = crate::store::get_shard(&store[0], key);
++            let map = shard.read();
++            match map.get(key.as_bytes()) {
++                Some(ValueRef::TimeSeries(inner)) => inner
++                    .read()
++                    .samples
++                    .iter()
++                    .map(|(t, v)| (*t, *v))
++                    .collect::<Vec<_>>(),
++                _ => panic!("{key} is not a series"),
++            }
++        };
++        assert_eq!(samples(&records, "d"), [(10, 13.0), (20, 7.0)]);
++        records.push(vec!["TS.DEL", "s", "17", "17"]);
++        assert_eq!(samples(&records, "s"), [(18, 2.0), (23, 7.0), (31, 8.0)]);
++        assert_eq!(samples(&records, "d"), [(10, 13.0), (20, 7.0)]);
++        records.push(vec!["TS.DEL", "s", "23", "31"]);
++        assert_eq!(samples(&records, "s"), [(18, 2.0)]);
++        assert_eq!(samples(&records, "d"), [(10, 13.0)]);
 +
-+YoKONCy/Cohere-1M-wikipedia-768d on Hugging Face (Apache-2.0): 1,000,000
-+embeddings of English Wikipedia passages made by Cohere's multilingual-22-12
-+model, as headerless row-major float32 (`cohere_train.f32`), and 1,000 query
-+vectors of the same kind (`cohere_test.f32`). The files are fetched at a fixed
-+repository revision and every byte that is used is checked against a SHA-256
-+pinned here:
++        // With the window back before the bucket, the command did change the
++        // compaction where it ran: here too, whatever was trimmed here.
++        records.truncate(9);
++        records.push(vec!["TS.DEL", "s", "31", "31"]);
++        assert_eq!(samples(&records, "d"), [(10, 13.0)]);
++        records.push(vec!["TS.DEL", "s", "17", "17"]);
++        assert_eq!(samples(&records, "d"), [(10, 2.0)]);
++    }
 +
-+  - up to 100,000 vectors: the first 307,200,000 bytes of cohere_train.f32,
-+    fetched with an HTTP range request (`PARTS`), 307 MB;
-+  - more (the 1,000,000-vector configurations): the whole file, 3.07 GB;
-+  - the queries: the whole of cohere_test.f32, 3 MB.
-+
-+The vectors are stored as they come (their norms are about 14, not 1); every
-+server is given cosine distance, which does not depend on it.
-+"""
-+import hashlib
-+import os
-+import shutil
-+import urllib.error
-+import urllib.request
-+
-+REVISION = "25ad59fd88a30aec3370cbc4c46dcbfc1e19591f"
-+BASE = "https://huggingface.co/datasets/YoKONCy/Cohere-1M-wikipedia-768d/resolve/" + REVISION
-+DIM = 768
-+TRAIN = "cohere_train.f32"
-+TRAIN_SHA256 = "d4bd7224f525ff1722ef4a77d0437a01c5f2c624857ead009f0a9c0e8e167961"
-+TEST = "cohere_test.f32"
-+TEST_SHA256 = "03139cf22783b7bac9278264cfc515682a268ca14162e0c850618eebfb811ab3"
-+# vectors in the prefix: SHA-256 of its first vectors * DIM * 4 bytes
-+PARTS = {100_000: "dedeeb3ed5b475c4c34632f44e4802c5e8ed4e1106abe224b9c1b6021b8853a1"}
-+URLS = (BASE + "/" + TRAIN, BASE + "/" + TEST)
-+
-+
-+def _sha256(path):
-+    h = hashlib.sha256()
-+    with open(path, "rb") as f:
-+        for block in iter(lambda: f.read(1 << 20), b""):
-+            h.update(block)
-+    return h.hexdigest()
-+
-+
-+def _download(url, path, nbytes=None):
-+    part = path + ".part"
-+    headers = {"User-Agent": "kividb-regress"}
-+    if nbytes is not None:
-+        headers["Range"] = "bytes=0-%d" % (nbytes - 1)
-+    req = urllib.request.Request(url, headers=headers)
-+    try:
-+        with urllib.request.urlopen(req, timeout=60) as r, open(part, "wb") as f:
-+            shutil.copyfileobj(r, f, 1 << 20)
-+    except (urllib.error.URLError, OSError) as e:
-+        raise RuntimeError("dataset host does not answer: %s (%s)" % (url, e))
-+    os.replace(part, path)
-+
-+
-+def _file(directory, name, url, sha256, nbytes=None):
-+    path = os.path.join(directory, name)
-+    if not os.path.exists(path):
-+        _download(url, path, nbytes)
-+    got = _sha256(path)
-+    if got != sha256:
-+        raise RuntimeError("%s: SHA-256 %s, want %s (delete it to fetch it again)" % (path, got, sha256))
-+    return path
-+
-+
-+def load(directory, n, nq):
-+    """(path of the vectors' file, n vectors, nq queries), numpy float32."""
-+    import numpy as np
-+    prefix = next((v for v in sorted(PARTS) if n <= v), None)
-+    if prefix is not None:
-+        path = _file(directory, "cohere_train.first%d.f32" % prefix, BASE + "/" + TRAIN,
-+                     PARTS[prefix], prefix * DIM * 4)
-+    else:
-+        path = _file(directory, TRAIN, BASE + "/" + TRAIN, TRAIN_SHA256)
-+        if n > 1_000_000:
-+            raise RuntimeError("cohere768 holds 1,000,000 vectors, not %d" % n)
-+    qpath = _file(directory, TEST, BASE + "/" + TEST, TEST_SHA256)
-+    data = np.fromfile(path, dtype="<f4", count=n * DIM).reshape(n, DIM)
-+    queries = np.fromfile(qpath, dtype="<f4", count=nq * DIM).reshape(nq, DIM)
-+    return path, np.ascontiguousarray(data), np.ascontiguousarray(queries)
+     #[test]
+     fn options_replay_as_they_ran() {
+         let (store, index) = replayed_with_index(&[
 ```
 
-**File**: `benchmarks/1.3.0/regressions/results/v1.3.0-cohere768-44-judge-d8s_v5/env.json` (added, +156/-0)
+**File**: `src/commands/ctx.rs` (modified, +3/-1)
 ```diff
-@@ -0,0 +1,156 @@
-+{
-+ "label": "v1.3.0-cohere768-44-judge-d8s_v5",
-+ "date": "2026-12-23",
-+ "vm": "Standard_D8s_v5",
-+ "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
-+ "nproc": 8,
-+ "cpu_count": 8,
-+ "calib_ms": 105.0,
-+ "kernel": "7.0.0-1027-azure",
-+ "glibc": "2.39",
-+ "python": "3.12.3",
-+ "redis_py": "5.2.1",
-+ "candidate_commit": "8ab0b5e57104c0b77e1320bcf9d559d1ac6f12f6",
-+ "candidate_allocator": "glibc",
-+ "suite_seconds": {
-+  "44-vector-sets-hnsw": 2021
-+ },
-+ "scale": "1",
-+ "full": "1",
-+ "only": "44",
-+ "engines_selected": [
-+  "v1_2_2",
-+  "candidate",
-+  "redis"
-+ ],
-+ "failures": [],
-+ "expected": [
-+  {
-+   "suite": "44-vector-sets-hnsw",
-+   "config": "glove100_100k",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  },
-+  {
-+   "suite": "44-vector-sets-hnsw",
-+   "config": "cohere768_100k",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  },
-+  {
-+   "suite": "44-vector-sets-hnsw",
-+   "config": "sift128_10k",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  },
-+  {
-+   "suite": "44-vector-sets-hnsw",
-+   "config": "sift128_100k",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  },
-+  {
-+   "suite": "44-vector-sets-hnsw",
-+   "config": "sift128_1m",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  },
-+  {
-+   "suite": "44-vector-sets-hnsw",
-+   "config": "sift128_100k_noquant",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  },
-+  {
-+   "suite": "44-vector-sets-hnsw",
-+   "config": "cohere768_100k_noquant",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  },
-+  {
-+   "suite": "44-vector-sets-hnsw",
-+   "config": "sift128_100k_default",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  }
-+ ],
-+ "engines": {
-+  "v1_2_2": {
-+   "path": "/home/ubuntu/.cache/kividb-regress/releases/v1.2.2/default/kividb",
-+   "sha256": "38fc2cea40c131e041f4914527a98719e5d34dffdfe2abdc1f07ecb86aa6723e",
-+   "version": "kividb 1.2.2",
-+   "rustc": "1.100.0"
-+  },
-+  "candidate": {
-+   "path": "/home/ubuntu/.cache/kividb-regress/releases/v1.3.0/default/kividb",
-+   "sha256": "ce0920200528678adf1aa79993e36cfdbf4b060ec41037495a7a49cc94672868",
-+   "version": "kividb 1.3.0 (default build: no Lua, no TLS)",
-+   "rustc": "1.100.1"
-+  },
-+  "redis": {
-+   "path": "/home/ubuntu/.cache/kividb-regress/redis/redis-8.10.2/src/redis-server",
-+   "sha256": "84d6c3b50da5b0ddb098d948f8aced10d0aac5d1ac970e780c0c10ed8af841c3",
-+   "version": "Redis server v=8.10.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=1ff820f2eaecc261",
-+   "rustc": null
-+  },
-+  "v1_2_2_full": {
-+   "path": "/home/ubuntu/.cache/kividb-regress/releases/v1.2.2/full/kividb",
-+   "sha256": "ac5e05fe1274fd1167780e512bc03aa103340f42525a2cef4a2a762e47317ad5",
-+   "version": "kividb 1.2.2",
-+   "rustc": "1.100.0"
-+  },
-+  "candidate_full": {
-+   "path": "/home/ubuntu/.cache/kividb-regress/releases/v1.3.0/full/kividb",
-+   "sha256": "c7af8f389216909871603bc931b599e746d437acd2dcad22b49b8ddc78ca976c",
-+   "version": "kividb 1.3.0 (full build: Lua, TLS)",
-+   "rustc": "1.100.1"
-+  }
-+ },
-+ "skipped_configs": [],
-+ "rustc_override": false,
-+ "allow_vm_change": false,
-+ "redis_source_sha256": "b9ffee226b5eecdba98a679260dad764b2a4ebd90dce4ad5ac9e9f3eef9c02b3",
-+ "needs_more_cpus": {},
-+ "ran_below_min_cpus": {},
-+ "suite_min_cpus": {
-+  "44-vector-sets-hnsw": 8
-+ },
-+ "min_cpus_only": false,
-+ "run_failed": false,
-+ "ci_image": {
-+  "image_reference": {
-+   "id": "",
-+   "offer": "ubuntu-24_04-lts",
-+   "publisher": "Canonical",
-+   "sku": "server",
-+   "version": "latest"
-+  },
-+  "os": "Ubuntu 24.04.5 LTS",
-+  "kernel": "7.0.0-1027-azure",
-+  "glibc": "ldd (Ubuntu GLIBC 2.39-0ubuntu8.13) 2.39"
-+ }
+@@ -121,7 +121,9 @@ pub struct Ctx<'a> {
+     /// When true, skip the cluster slot ownership check. Set to true only
+     /// by the replica applier — incoming writes from the master are
+     /// already-validated, so the replica must apply them regardless of
+-    /// what it locally thinks the slot ownership is.
++    /// what it locally thinks the slot ownership is — and by a slot import
++    /// for the writes its source sends (`syncslots_apply`), which the source
++    /// has applied: a command that may refuse them asks this.
+     pub bypass_cluster_check: bool,
+     /// True only when applying replicated commands from the master stream.
+     /// Normal clients attached to a replica must not mutate data (read-only replica).
+```
+
+**File**: `src/commands/handler.rs` (modified, +3/-2)
+```diff
+@@ -3030,8 +3030,9 @@ fn changed_nothing(name: &str, cmd: &[&[u8]], result: &[u8]) -> bool {
+         // reply is a timestamp (an array of them), which does not say so.
+         "TS.ADD" | "TS.MADD" => crate::commands::ts::ts_changed_nothing(),
+         // `BLESS SET` of a key kept out of eviction already, `BLESS CLEAR`
+-        // of one that is not.
+-        "BLESS" => zero,
++        // of one that is not. `TS.DEL` of no sample: 1.3.1 and earlier
++        // cannot apply one whose range ends before it starts.
++        "BLESS" | "TS.DEL" => zero,
+         _ => popped_nothing(name, result),
+     }
+ }
+```
+
+**File**: `src/commands/ts.rs` (modified, +164/-34)
+```diff
+@@ -743,7 +743,7 @@ pub(crate) fn copied(ctx: &Ctx, to: &[u8], series: &Arc<RwLock<TsInner>>) {
+ /// `LATEST` ([`ts_query::open_bucket`]). The open bucket was written as
+ /// samples came, so a reader saw partial values as final (#128).
+ fn after_append(ctx: &Ctx, key: &[u8], series: &Series, ts: u64) {
+-    let updates: Vec<(String, u64, f64)> = {
++    let updates: Vec<BucketUpdate> = {
+         let source = series.read();
+         let Some(&newest) = source.samples.keys().next_back() else {
+             return;
+@@ -772,33 +772,64 @@ fn after_append(ctx: &Ctx, key: &[u8], series: &Series, ts: u64) {
+                     bucket_of(before)
+                 };
+                 let (first, value) = ts_query::bucket_value(&source, rule, closed);
+-                Some((rule.dest_key.clone(), first, value))
++                Some(BucketUpdate {
++                    dest: rule.dest_key.clone(),
++                    set: vec![(first, value)],
++                    remove: Vec::new(),
++                    reopened: None,
++                })
+             })
+             .collect()
+     };
+-    // A rule whose destination is gone, or names another source (it was
+-    // replaced, by `RESTORE … REPLACE` among others), is dead: passed over,
+-    // and left in the list (see `live_links`) (#593).
++    update_compactions(ctx, key, updates);
++    ctx.wait_table.notify_signal(key);
 +}
-\ No newline at end of file
-```
-
-**File**: `benchmarks/1.3.0/regressions/results/v1.3.0-cohere768-44-judge-d8s_v5/summary.md` (added, +144/-0)
-```diff
-@@ -0,0 +1,144 @@
-+# Regression suite: v1.3.0-cohere768-44-judge-d8s_v5
 +
-+Verdict: **ok**
-+
-+- WARN: candidate was built by rustc 1.100.1 and v1_2_2 by rustc 1.100.0: a newer compiler may account for part of a difference against v1.2.2
-+- WARN: candidate_full was built by rustc 1.100.1 and v1_2_2_full by rustc 1.100.0: a newer compiler may account for part of a difference against v1.2.2
-+
-+- Machine: Standard_D8s_v5, 8 vCPU, Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz, kernel 7.0.0-1027-azure, glibc 2.39
-+- CPU: recorded on INTEL(R) XEON(R) PLATINUM 8573C / Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz / Intel(R) Xeon(R) Platinum 8473C; now Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
-+- calibration (indicative only): 105.0 ms for a fixed sha256 loop, 8 cores
-+- Client: Python 3.12.3, redis-py 5.2.1
-+- v1_2_2: `kividb 1.2.2`, sha256 `38fc2cea40c131e041f4914527a98719e5d34dffdfe2abdc1f07ecb86aa6723e`, rustc 1.100.0
-+- candidate: `kividb 1.3.0 (default build: no Lua, no TLS)`, sha256 `ce0920200528678adf1aa79993e36cfdbf4b060ec41037495a7a49cc94672868`, rustc 1.100.1
-+- redis: `Redis server v=8.10.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=1ff820f2eaecc261`, sha256 `84d6c3b50da5b0ddb098d948f8aced10d0aac5d1ac970e780c0c10ed8af841c3`
-+- v1_2_2_full: `kividb 1.2.2`, sha256 `ac5e05fe1274fd1167780e512bc03aa103340f42525a2cef4a2a762e47317ad5`, rustc 1.100.0
-+- candidate_full: `kividb 1.3.0 (full build: Lua, TLS)`, sha256 `c7af8f389216909871603bc931b599e746d437acd2dcad22b49b8ddc78ca976c`, rustc 1.100.1
-+- candidate commit: `8ab0b5e57104c0b77e1320bcf9d559d1ac6f12f6`
-+- date: 2026-12-23; FULL=1, SCALE=1
-+- run time: 44-vector-sets-hnsw 2021s
-+
-+Host speed (this host vs the recorded one; 1.00 = same, below 1 = slower), from v1.2.2 measured in both sessions: global 1.01x over 40 metrics
-+- 44-vector-sets-hnsw/cohere768_100k: 1.00x (5 metrics)
-+- 44-vector-sets-hnsw/cohere768_100k_noquant: 1.00x (5 metrics)
-+- 44-vector-sets-hnsw/glove100_100k: 1.04x (5 metrics)
-+- 44-vector-sets-hnsw/sift128_100k: 1.05x (5 metrics)
-+- 44-vector-sets-hnsw/sift128_100k_default: 1.03x (5 metrics)
-+- 44-vector-sets-hnsw/sift128_100k_noquant: 1.02x (5 metrics)
-+- 44-vector-sets-hnsw/sift128_10k: 0.99x (5 metrics)
-+- 44-vector-sets-hnsw/sift128_1m: 1.01x (5 metrics)
-+- recorded on Standard_D8s_v5 / Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz: 1.01x (40 metrics)
-+
-+## 44-vector-sets-hnsw
-+
-+| config | metric | unit | v1.2.2 | candidate | Redis | recorded | gate | result |
-+|---|---|---|---:|---:|---:|---:|---|---|
-+| cohere768_100k | bytes_per_vector | B | 3,168 | 1,254 | 1,525 | 1,253 | rel: <= 1,316 (5% over 1,253)<br>vs_redis: 0.82x Redis <= 1x | pass<br>pass |
-+| cohere768_100k | graph_ready_s | s | 0.0001 | 0.313 | 0.0001 | 0.313 | info | info |
-+| cohere768_100k | recall_at_10 | ratio | 1 | 0.947 | 0.938 | 0.947 | rel: >= 0.928 (2% under 0.947)<br>vs_redis: 0.99x Redis <= 1.0101x | pass<br>pass |
-+| cohere768_100k | vadd_per_s | VADD/s | 144,240 | 11,082 | 1,602 | 11,269 | rel: >= 10,142 (10% under 11,269, host speed 1.00x (group)) | pass |
-+| cohere768_100k | vsim_p50_ms_c1 | ms | 37.59 | 0.442 | 0.738 | 0.432 | info | info |
-+| cohere768_100k | vsim_p50_ms_c50 | ms | 484.8 | 4.72 | 7.93 | 4.56 | info | info |
-+| cohere768_100k | vsim_p50_ms_c8 | ms | 78.33 | 0.798 | 1.3 | 0.778 | info | info |
-+| cohere768_100k | vsim_p99_ms_c1 | ms | 39.85 | 0.649 | 1.3 | 0.691 | info | info |
-+| cohere768_100k | vsim_p99_ms_c50 | ms | 537.5 | 5.44 | 14.13 | 5.63 | info | info |
-+| cohere768_100k | vsim_p99_ms_c8 | ms | 122.8 | 1.34 | 2.62 | 1.27 | info | info |
-+| cohere768_100k | vsim_qps_c1 | q/s | 26.52 | 2,223 | 1,315 | 2,259 | rel: >= 1,920 (15% under 2,259, host speed 1.00x (group))<br>vs_redis: 0.59x Redis <= 1.2x | pass<br>pass |
-+| cohere768_100k | vsim_qps_c50 | q/s | 100.9 | 10,781 | 6,164 | 10,842 | rel: >= 9,215 (15% under 10,842, host speed 1.00x (group))<br>vs_redis: 0.57x Redis <= 1.15x | pass<br>pass |
-+| cohere768_100k | vsim_qps_c8 | q/s | 101.7 | 9,349 | 5,582 | 9,692 | rel: >= 8,238 (15% under 9,692, host speed 1.00x (group))<br>vs_redis: 0.60x Redis <= 1.15x | pass<br>pass |
-+| cohere768_100k_noquant | bytes_per_vector | B | 3,168 | 3,564 | 3,829 | 3,564 | rel: <= 3,743 (5% over 3,564)<br>vs_redis: 0.93x Redis <= 1x | pass<br>pass |
-+| cohere768_100k_noquant | graph_ready_s | s | 0.0001 | 0.888 | 0.0001 | 0.879 | info | info |
-+| cohere768_100k_noquant | recall_at_10 | ratio | 1 | 0.98 | 0.974 | 0.983 | rel: >= 0.963 (2% under 0.983)<br>vs_redis: 0.99x Redis <= 1.0101x | pass<br>pass |
-+| cohere768_100k_noquant | vadd_per_s | VADD/s | 134,025 | 4,335 | 809.5 | 4,328 | rel: >= 3,896 (10% under 4,328, host speed 1.00x (group)) | pass |
-+| cohere768_100k_noquant | vsim_p50_ms_c1 | ms | 39.25 | 0.849 | 1.01 | 0.929 | info | info |
-+| cohere768_100k_noquant | vsim_p50_ms_c50 | ms | 505.9 | 10.35 | 11.22 | 9.94 | info | info |
-+| cohere768_100k_noquant | vsim_p50_ms_c8 | ms | 79.90 | 1.64 | 1.87 | 1.71 | info | info |
-+| coh
-```
-
-**File**: `benchmarks/1.3.0/regressions/results/v1.3.0-cohere768-44-record-d8s_v5/env.json` (added, +156/-0)
-```diff
-@@ -0,0 +1,156 @@
-+{
-+ "label": "v1.3.0-cohere768-44-record-d8s_v5",
-+ "date": "2026-12-23",
-+ "vm": "Standard_D8s_v5",
-+ "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
-+ "nproc": 8,
-+ "cpu_count": 8,
-+ "calib_ms": 110.2,
-+ "kernel": "7.0.0-1027-azure",
-+ "glibc": "2.39",
-+ "python": "3.12.3",
-+ "redis_py": "5.2.1",
-+ "candidate_commit": "8ab0b5e57104c0b77e1320bcf9d559d1ac6f12f6",
-+ "candidate_allocator": "glibc",
-+ "suite_seconds": {
-+  "44-vector-sets-hnsw": 2042
-+ },
-+ "scale": "1",
-+ "full": "1",
-+ "only": "44",
-+ "engines_selected": [
-+  "v1_2_2",
-+  "candidate",
-+  "redis"
-+ ],
-+ "failures": [],
-+ "expected": [
-+  {
-+   "suite": "44-vector-sets-hnsw",
-+   "config": "glove100_100k",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  },
-+  {
-+   "suite": "44-vector-sets-hnsw",
-+   "config": "cohere768_100k",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  },
-+  {
-+   "suite": "44-vector-sets-hnsw",
-+   "config": "sift128_10k",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  },
-+  {
-+   "suite": "44-vector-sets-hnsw",
-+   "config": "sift128_100k",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  },
-+  {
-+   "suite": "44-vector-sets-hnsw",
-+   "config": "sift128_1m",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  },
-+  {
-+   "suite": "44-vector-sets-hnsw",
-+   "config": "sift128_100k_noquant",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  },
-+  {
-+   "suite": "44-vector-sets-hnsw",
-+   "config": "cohere768_100k_noquant",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  },
-+  {
-+   "suite": "44-vector-sets-hnsw",
-+   "config": "sift128_100k_default",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  }
-+ ],
-+ "engines": {
-+  "v1_2_2": {
-+   "path": "/home/ubuntu/.cache/kividb-regress/releases/v1.2.2/default/kividb",
-+   "sha256": "38fc2cea40c131e041f4914527a98719e5d34dffdfe2abdc1f07ecb86aa6723e",
-+   "version": "kividb 1.2.2",
-+   "rustc": "1.100.0"
-+  },
-+  "candidate": {
-+   "path": "/home/ubuntu/.cache/kividb-regress/releases/v1.3.0/default/kividb",
-+   "sha256": "ce0920200528678adf1aa79993e36cfdbf4b060ec41037495a7a49cc94672868",
-+   "version": "kividb 1.3.0 (default build: no Lua, no TLS)",
-+   "rustc": "1.100.1"
-+  },
-+  "redis": {
-+   "path": "/home/ubuntu/.cache/kividb-regress/redis/redis-8.10.2/src/redis-server",
-+   "sha256": "84d6c3b50da5b0ddb098d948f8aced10d0aac5d1ac970e780c0c10ed8af841c3",
-+   "version": "Redis server v=8.10.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=1ff820f2eaecc261",
-+   "rustc": null
-+  },
-+  "v1_2_2_full": {
-+   "path": "/home/ubuntu/.cache/kividb-regress/releases/v1.2.2/full/kividb",
-+   "sha256": "ac5e05fe1274fd1167780e512bc03aa103340f42525a2cef4a2a762e47317ad5",
-+   "version": "kividb 1.2.2",
-+   "rustc": "1.100.0"
-+  },
-+  "candidate_full": {
-+   "path": "/home/ubuntu/.cache/kividb-regress/releases/v1.3.0/full/kividb",
-+   "sha256": "c7af8f389216909871603bc931b599e746d437acd2dcad22b49b8ddc78ca976c",
-+   "version": "kividb 1.3.0 (full build: Lua, TLS)",
-+   "rustc": "1.100.1"
-+  }
-+ },
-+ "skipped_configs": [],
-+ "rustc_override": false,
-+ "allow_vm_change": false,
-+ "redis_source_sha256": "b9ffee226b5eecdba98a679260dad764b2a4ebd90dce4ad5ac9e9f3eef9c02b3",
-+ "needs_more_cpus": {},
-+ "ran_below_min_cpus": {},
-+ "suite_min_cpus": {
-+  "44-vector-sets-hnsw": 8
-+ },
-+ "min_cpus_only": false,
-+ "run_failed": false,
-+ "ci_image": {
-+  "image_reference": {
-+   "id": "",
-+   "offer": "ubuntu-24_04-lts",
-+   "publisher": "Canonical",
-+   "sku": "server",
-+   "version": "latest"
-+  },
-+  "os": "Ubuntu 24.04.5 LTS",
-+  "kernel": "7.0.0-1027-azure",
-+  "glibc": "ldd (Ubuntu GLIBC 2.39-0ubuntu8.13) 2.39"
-+ }
++/// What one compaction (`dest`, by name) takes from a change to its source.
++struct BucketUpdate {
++    dest: String,
++    /// Closed buckets, by their first timestamp, and their values.
++    set: Vec<(u64, f64)>,
++    /// Buckets with no samples left.
++    remove: Vec<u64>,
++    /// The first timestamp of the source's open bucket, when an earlier
++    /// bucket became the open one: it and all after it leave the compaction.
++    reopened: Option<u64>,
 +}
-\ No newline at end of file
++
++/// Write `updates` to the compactions of the series at `key`, and wake who
++/// waits in `TS.READ` on one that was given a bucket.
++///
++/// A rule whose destination is gone, or names another source (it was
++/// replaced, by `RESTORE … REPLACE` among others), is dead: passed over,
++/// and left in the list (see `live_links`) (#593).
++fn update_compactions(ctx: &Ctx, key: &[u8], updates: Vec<BucketUpdate>) {
+     let name = crate::key_bytes::text_of(key);
+-    for (rule_dest, bucket, value) in updates {
+-        // A rule names its destination (`key_bytes::text_of`).
+-        let dest_key = crate::key_bytes::bytes_of(&rule_dest);
+-        let Some(dest) = series_named(ctx, &rule_dest) else {
++    for update in updates {
++        let Some(dest) = series_named(ctx, &update.dest) else {
+             continue;
+         };
+         if dest.read().source.as_deref() != Some(&*name) {
+             continue;
+         }
++        let wrote = !update.set.is_empty();
+         {
+             let mut dest = dest.write();
+-            dest.samples.insert(bucket, value);
+-            if dest.last_ts.is_none_or(|last| bucket > last) {
+-                dest.last_ts = Some(bucket);
++            for at in update.remove {
++                dest.samples.remove(&at);
+             }
++            if let Some(from) = update.reopened {
++                dest.samples.split_off(&from);
++            }
++            dest.samples.extend(update.set);
++            dest.last_ts = dest.samples.keys().next_back().copied();
++        }
++        if wrote {
++            // A rule names its destination (`key_bytes::text_of`).
++            ctx.wait_table
++                .notify_signal(&crate::key_bytes::bytes_of(&update.dest));
+         }
+-        ctx.wait_table.notify_signal(&dest_key);
+     }
+-    ctx.wait_table.notify_signal(key);
+ }
+ 
+ // ── Main dispatcher ───────────────────────────────────────────────────────────
+@@ -1211,6 +1242,19 @@ fn ts_incrby(ctx: &mut Ctx, sign: f64) -> Option<Vec<u8>> {
+ 
+ // ── TS.DEL ────────────────────────────────────────────────────────────────────
+ 
++/// `TS.DEL key from to`. The series' compactions follow, as in
++/// RedisTimeSeries (#1249): each closed bucket samples were deleted from is
++/// aggregated again from those it has left, or removed when it has none. If
++/// the newest samples went, the bucket that holds the newest one left is
++/// open again: it leaves the compaction until it closes.
++///
++/// A bucket that reaches back past the retention cannot be aggregated again,
++/// its older samples being gone: a command that deletes from one, or would
++/// open one again, is refused. RedisTimeSeries refuses the first; the second
++/// it can do while it still holds the samples past the retention, which are
++/// not kept here. A record of a version that did not refuse it (from the
++/// AOF, a master, or the source of a slot migration) is applied, and leaves
++/// such a bucket as it is, as that version did.
+ fn ts_del(ctx: &mut Ctx) -> Option<Vec<u8>> {
+     let cmd = &ctx.cmd;
+     if cmd.len() != 4 {
+@@ -1234,31 +1278,117 @@ fn ts_del(ctx: &mut Ctx) -> Option<Vec<u8>> {
+         None => retur
 ```
 
-**File**: `benchmarks/1.3.0/regressions/results/v1.3.0-cohere768-44-record-d8s_v5/summary.md` (added, +142/-0)
+**File**: `src/types.rs` (modified, +12/-0)
 ```diff
-@@ -0,0 +1,142 @@
-+# Regression suite: v1.3.0-cohere768-44-record-d8s_v5
+@@ -617,6 +617,14 @@ pub struct TsInner {
+     /// Max timestamp ever seen (for TS.GET and INCRBY/DECRBY).
+     pub last_ts: Option<u64>,
+ 
++    /// Just after the newest sample the retention has trimmed: it stays when
++    /// `TS.DEL` of the newest samples or a longer retention moves the
++    /// retention's window back. 0 if none was, and for a series that was
++    /// loaded (snapshot, full sync, `RESTORE`): the window alone says it
++    /// then. So a replica's can differ from its master's, and it decides
++    /// only what a client's command may do.
++    pub trimmed_to: u64,
 +
-+Verdict: **ok**
-+
-+- WARN: candidate was built by rustc 1.100.1 and v1_2_2 by rustc 1.100.0: a newer compiler may account for part of a difference against v1.2.2
-+- WARN: candidate_full was built by rustc 1.100.1 and v1_2_2_full by rustc 1.100.0: a newer compiler may account for part of a difference against v1.2.2
-+
-+- Machine: Standard_D8s_v5, 8 vCPU, Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz, kernel 7.0.0-1027-azure, glibc 2.39
-+- CPU: recorded on INTEL(R) XEON(R) PLATINUM 8573C / Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz / Intel(R) Xeon(R) Platinum 8473C; now Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
-+- calibration (indicative only): 110.2 ms for a fixed sha256 loop, 8 cores
-+- Client: Python 3.12.3, redis-py 5.2.1
-+- v1_2_2: `kividb 1.2.2`, sha256 `38fc2cea40c131e041f4914527a98719e5d34dffdfe2abdc1f07ecb86aa6723e`, rustc 1.100.0
-+- candidate: `kividb 1.3.0 (default build: no Lua, no TLS)`, sha256 `ce0920200528678adf1aa79993e36cfdbf4b060ec41037495a7a49cc94672868`, rustc 1.100.1
-+- redis: `Redis server v=8.10.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=1ff820f2eaecc261`, sha256 `84d6c3b50da5b0ddb098d948f8aced10d0aac5d1ac970e780c0c10ed8af841c3`
-+- v1_2_2_full: `kividb 1.2.2`, sha256 `ac5e05fe1274fd1167780e512bc03aa103340f42525a2cef4a2a762e47317ad5`, rustc 1.100.0
-+- candidate_full: `kividb 1.3.0 (full build: Lua, TLS)`, sha256 `c7af8f389216909871603bc931b599e746d437acd2dcad22b49b8ddc78ca976c`, rustc 1.100.1
-+- candidate commit: `8ab0b5e57104c0b77e1320bcf9d559d1ac6f12f6`
-+- date: 2026-12-23; FULL=1, SCALE=1
-+- run time: 44-vector-sets-hnsw 2042s
-+
-+Host speed (this host vs the recorded one; 1.00 = same, below 1 = slower), from v1.2.2 measured in both sessions: global 1.00x over 30 metrics
-+- 44-vector-sets-hnsw/glove100_100k: 1.08x (5 metrics)
-+- 44-vector-sets-hnsw/sift128_100k: 1.05x (5 metrics)
-+- 44-vector-sets-hnsw/sift128_100k_default: 1.02x (5 metrics)
-+- 44-vector-sets-hnsw/sift128_100k_noquant: 1.00x (5 metrics)
-+- 44-vector-sets-hnsw/sift128_10k: 1.00x (5 metrics)
-+- 44-vector-sets-hnsw/sift128_1m: 1.01x (5 metrics)
-+- recorded on Standard_D8s_v5 / Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz: 1.00x (30 metrics)
-+
-+## 44-vector-sets-hnsw
-+
-+| config | metric | unit | v1.2.2 | candidate | Redis | recorded | gate | result |
-+|---|---|---|---:|---:|---:|---:|---|---|
-+| cohere768_100k | bytes_per_vector | B | 3,168 | 1,253 | 1,525 | - | rel: rel 5%: nothing recorded<br>vs_redis: 0.82x Redis <= 1x | new<br>pass |
-+| cohere768_100k | graph_ready_s | s | 0.0001 | 0.313 | 0.0001 | - | info | info |
-+| cohere768_100k | recall_at_10 | ratio | 1 | 0.947 | 0.939 | - | rel: rel 2%: nothing recorded<br>vs_redis: 0.99x Redis <= 1.0101x | new<br>pass |
-+| cohere768_100k | vadd_per_s | VADD/s | 148,365 | 11,269 | 1,592 | - | rel: rel 10%: nothing recorded | new |
-+| cohere768_100k | vsim_p50_ms_c1 | ms | 39.12 | 0.432 | 0.747 | - | info | info |
-+| cohere768_100k | vsim_p50_ms_c50 | ms | 496.0 | 4.56 | 7.86 | - | info | info |
-+| cohere768_100k | vsim_p50_ms_c8 | ms | 77.91 | 0.778 | 1.3 | - | info | info |
-+| cohere768_100k | vsim_p99_ms_c1 | ms | 41.60 | 0.691 | 1.34 | - | info | info |
-+| cohere768_100k | vsim_p99_ms_c50 | ms | 1,065 | 5.63 | 13.87 | - | info | info |
-+| cohere768_100k | vsim_p99_ms_c8 | ms | 82.69 | 1.27 | 2.64 | - | info | info |
-+| cohere768_100k | vsim_qps_c1 | q/s | 25.43 | 2,259 | 1,299 | - | rel: rel 15%: nothing recorded<br>vs_redis: 0.57x Redis <= 1.2x | new<br>pass |
-+| cohere768_100k | vsim_qps_c50 | q/s | 100.1 | 10,842 | 6,205 | - | rel: rel 15%: nothing recorded<br>vs_redis: 0.57x Redis <= 1.15x | new<br>pass |
-+| cohere768_100k | vsim_qps_c8 | q/s | 102.2 | 9,692 | 5,601 | - | rel: rel 15%: nothing recorded<br>vs_redis: 0.58x Redis <= 1.15x | new<br>pass |
-+| cohere768_100k_noquant | bytes_per_vector | B | 3,168 | 3,564 | 3,829 | - | rel: rel 5%: nothing recorded<br>vs_redis: 0.93x Redis <= 1x | new<br>pass |
-+| cohere768_100k_noquant | graph_ready_s | s | 0.0001 | 0.879 | 0.0001 | - | info | info |
-+| cohere768_100k_noquant | recall_at_10 | ratio | 1 | 0.983 | 0.973 | - | rel: rel 2%: nothing recorded<br>vs_redis: 0.99x Redis <= 1.0101x | new<br>pass |
-+| cohere768_100k_noquant | vadd_per_s | VADD/s | 133,558 | 4,328 | 837.7 | - | rel: rel 10%: nothing recorded | new |
-+| cohere768_100k_noquant | vsim_p50_ms_c1 | ms | 37.67 | 0.929 | 1.01 | - | info | info |
-+| cohere768_100k_noquant | vsim_p50_ms_c50 | ms | 515.4 | 9.94 | 11.15 | - | info | info |
-+| cohere768_100k_noquant | vsim_p50_ms_c8 | ms | 78.75 | 1.71 | 1.86 | - | info | info |
-+| cohere768_100k_noquant | vsim_p99_ms_c1 | ms | 40.03 | 1.34 | 1.72 | - | info | info |
-+| cohere768_100k_noquant | vsim_p99_ms_c50 | ms | 553.8 | 11.27 | 20.14 | - | info | info |
-+| cohere768_100k_noquant | vsim_p99_ms_c8 | ms | 124.4 | 2.96 | 3.59 | - | info | info |
-+| cohere768_100k_noquant | vsim_qps_c1 | q/s | 26.42 | 1,073 | 969.2 | - | rel
+     /// The series this one is a compaction of (`TS.CREATERULE`): `sourceKey`
+     /// in `TS.INFO`, and where `LATEST` finds the bucket still open (#128).
+     /// By name: `key_bytes::text_of` of its key.
+@@ -639,6 +647,7 @@ impl TsInner {
+             labels: Labels::default(),
+             rules: Vec::new(),
+             last_ts: None,
++            trimmed_to: 0,
+             source: None,
+             ignore_max_time_diff: 0,
+             ignore_max_val_diff: 0.0,
+@@ -707,6 +716,9 @@ impl TsInner {
+                 // split_off gives us O(log N) to find the cutoff point,
+                 // then we discard the left side
+                 let keep = self.samples.split_off(&(cutoff + 1));
++                if let Some((&newest, _)) = self.samples.last_key_value() {
++                    self.trimmed_to = self.trimmed_to.max(newest + 1);
++                }
+                 self.samples = keep;
+             }
+         }
 ```
 
-**File**: `benchmarks/1.3.0/regressions/results/v1.3.0-cohere768-judge-d4s_v5/summary.md` (added, +56/-0)
+**File**: `tests/packed_hashes.rs` (modified, +7/-6)
 ```diff
-@@ -0,0 +1,56 @@
-+# Regression suite: v1.3.0-cohere768-judge-d4s_v5
-+
-+Verdict: **ok**
-+
-+- WARN: candidate was built by rustc 1.100.1 and v1_2_2 by rustc 1.100.0: a newer compiler may account for part of a difference against v1.2.2
-+- WARN: candidate_full was built by rustc 1.100.1 and v1_2_2_full by rustc 1.100.0: a newer compiler may account for part of a difference against v1.2.2
-+
-+- Machine: Standard_D4s_v5, 4 vCPU, Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz, kernel 7.0.0-1027-azure, glibc 2.39
-+- CPU: recorded on INTEL(R) XEON(R) PLATINUM 8573C / Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz / Intel(R) Xeon(R) Platinum 8473C; now Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
-+- calibration (indicative only): 110.0 ms for a fixed sha256 loop, 4 cores
-+- Client: Python 3.12.3, redis-py 5.2.1
-+- v1_2_2: `kividb 1.2.2`, sha256 `38fc2cea40c131e041f4914527a98719e5d34dffdfe2abdc1f07ecb86aa6723e`, rustc 1.100.0
-+- candidate: `kividb 1.3.0 (default build: no Lua, no TLS)`, sha256 `ce0920200528678adf1aa79993e36cfdbf4b060ec41037495a7a49cc94672868`, rustc 1.100.1
-+- redis: `Redis server v=8.10.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=7f398dfd989bdfca`, sha256 `c08dfee9be503dff63c8f2d67b7a5b28e248f66ebe4d0d7c462f2a3a2c1ec6b5`
-+- v1_2_2_full: `kividb 1.2.2`, sha256 `ac5e05fe1274fd1167780e512bc03aa103340f42525a2cef4a2a762e47317ad5`, rustc 1.100.0
-+- candidate_full: `kividb 1.3.0 (full build: Lua, TLS)`, sha256 `c7af8f389216909871603bc931b599e746d437acd2dcad22b49b8ddc78ca976c`, rustc 1.100.1
-+- candidate commit: `8ab0b5e57104c0b77e1320bcf9d559d1ac6f12f6`
-+- date: 2026-12-23; FULL=0, SCALE=1
-+- run time: 26-vector-sets-ann 592s
-+
-+Host speed (this host vs the recorded one; 1.00 = same, below 1 = slower), from v1.2.2 measured in both sessions: global 0.98x over 8 metrics
-+- 26-vector-sets-ann/cohere768_100k: 0.95x (4 metrics)
-+- 26-vector-sets-ann/glove100_100k: 0.99x (4 metrics)
-+- recorded on Standard_D4s_v5 / Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz: 0.98x (8 metrics)
-+
-+## 26-vector-sets-ann
-+
-+| config | metric | unit | v1.2.2 | candidate | Redis | recorded | gate | result |
-+|---|---|---|---:|---:|---:|---:|---|---|
-+| cohere768_100k | bytes_per_vector | B | 3,168 | 1,251 | 1,525 | 1,252 | rel: <= 1,315 (5% over 1,252)<br>vs_redis: 0.82x Redis <= 1x | pass<br>pass |
-+| cohere768_100k | ef | EF | 10.00 | 160.0 | 320.0 | 160.0 | info | info |
-+| cohere768_100k | recall_at_10 | ratio | 1 | 0.952 | 0.953 | 0.951 | bound: >= 0.95 | pass |
-+| cohere768_100k | rss_per_vector | B | 3,186 | 1,367 | 1,555 | 1,362 | info | info |
-+| cohere768_100k | vadd_per_s | VADD/s | 107,450 | 4,814 | 1,381 | 4,805 | rel: >= 4,093 (10% under 4,548, recorded 4,805 scaled by host speed 0.95x (group))<br>vs_redis: 0.29x Redis <= 0.5x | pass<br>pass |
-+| cohere768_100k | vsim_p99_ms_c1 | ms | 44.40 | 0.811 | 2.02 | 0.829 | info | info |
-+| cohere768_100k | vsim_p99_ms_c100 | ms | 2,178 | 32.00 | 124.7 | 36.04 | info | info |
-+| cohere768_100k | vsim_p99_ms_c16 | ms | 324.7 | 5.9 | 20.41 | 5.33 | info | info |
-+| cohere768_100k | vsim_qps_c1 | q/s | 24.11 | 1,524 | 652.0 | 1,535 | rel: >= 1,090 (25% under 1,453, recorded 1,535 scaled by host speed 0.95x (group)) | pass |
-+| cohere768_100k | vsim_qps_c100 | q/s | 64.46 | 4,508 | 1,617 | 4,424 | rel: >= 3,141 (25% under 4,188, recorded 4,424 scaled by host speed 0.95x (group)) | pass |
-+| cohere768_100k | vsim_qps_c16 | q/s | 70.57 | 4,329 | 1,625 | 4,465 | rel: >= 3,170 (25% under 4,227, recorded 4,465 scaled by host speed 0.95x (group)) | pass |
-+| glove100_100k | bytes_per_vector | B | 495.8 | 546.8 | 868.9 | 546.7 | rel: <= 574.0 (5% over 546.7)<br>vs_redis: 0.63x Redis <= 1x | pass<br>pass |
-+| glove100_100k | ef | EF | 10.00 | 320.0 | 640.0 | 320.0 | info | info |
-+| glove100_100k | recall_at_10 | ratio | 1 | 0.96 | 0.971 | 0.958 | bound: >= 0.95 | pass |
-+| glove100_100k | rss_per_vector | B | 514.9 | 614.7 | 888.6 | 615.8 | info | info |
-+| glove100_100k | vadd_per_s | VADD/s | 190,860 | 7,273 | 2,280 | 6,608 | rel: >= 5,859 (10% under 6,509, recorded 6,608 scaled by host speed 0.99x (group))<br>vs_redis: 0.31x Redis <= 0.5x | pass<br>pass |
-+| glove100_100k | vsim_p99_ms_c1 | ms | 13.29 | 0.769 | 2.56 | 0.877 | info | info |
-+| glove100_100k | vsim_p99_ms_c100 | ms | 1,054 | 34.00 | 154.2 | 36.15 | info | info |
-+| glove100_100k | vsim_p99_ms_c16 | ms | 105.4 | 5.29 | 24.80 | 7.01 | info | info |
-+| glove100_100k | vsim_qps_c1 | q/s | 81.94 | 1,619 | 563.1 | 1,325 | rel: >= 978.6 (25% under 1,305, recorded 1,325 scaled by host speed 0.99x (group)) | pass |
-+| glove100_100k | vsim_qps_c100 | q/s | 195.3 | 4,213 | 1,329 | 3,873 | rel: >= 2,861 (25% under 3,815, recorded 3,873 scaled by host speed 0.99x (group)) | pass |
-+| glove100_100k | vsim_qps_c16 | q/s | 195.5 | 4,240 | 1,302 | 3,803 | rel: >= 2,810 (25% under 3,746, recorded 3,803 scaled by host speed 0.99x (group)) | pass |
-+
-+## Not run this time
-+
-+`01-scan-match/default/dbsize`, `01-scan-match/default/hsca
-```
-
----
-
-### Incident Patch 3: `f4103719` (2026-12-23)
-**Commit Message**: Release gate: build only redis-server from the Redis tarball (#1241)
-
-**File**: `benchmarks/1.3.0/regressions/lib/engines.sh` (modified, +3/-1)
-```diff
-@@ -133,7 +133,9 @@ engines_resolve_redis() {
-     rm -f "$dir/redis-$REDIS_VERSION.tar.gz"; return 1
-   fi
-   tar -xzf "$dir/redis-$REDIS_VERSION.tar.gz" -C "$dir" || return 1
--  make -C "$dir/redis-$REDIS_VERSION" -j"$(nproc)" BUILD_TLS=no >"$dir/redis-build.log" 2>&1 || { engines_log "Redis build failed: $dir/redis-build.log"; return 1; }
-+  # In src: the tarball also holds the bundled modules, which `make` at its top
-+  # builds too, with tools this machine lacks. The server has vector sets built in.
-+  make -C "$dir/redis-$REDIS_VERSION/src" -j"$(nproc)" BUILD_TLS=no >"$dir/redis-build.log" 2>&1 || { engines_log "Redis build failed: $dir/redis-build.log"; return 1; }
-   echo "$got" > "$dir/redis-$REDIS_VERSION/SOURCE_SHA256"
-   bin=$dir/redis-$REDIS_VERSION/src/redis-server
-   engines_redis_ok "$bin" && echo "$bin"
+@@ -1416,17 +1416,18 @@ fn a_hash_that_gets_its_first_field_ttl_mid_growth_is_still_finished() {
+         let reply = c.read();
+         assert!(!matches!(reply, Resp::Error(_)), "{cmd}: {reply:?}");
+         assert_eq!(c.encoding(key), "hashtable");
+-        let mid = c.cmd(&["MEMORY", "USAGE", key]).int();
+-        // The old array of 2^15 groups is 2 MiB: it goes within seconds.
++        // 16.5 MB with both arrays, 13.9 MB once the old one is gone, which
++        // takes seconds at most and may be before this looks first.
++        let finished = 15_000_000;
+         let deadline = Instant::now() + Duration::from_secs(20);
+-        let mut now = mid;
+-        while now > mid - (1 << 20) && Instant::now() < deadline {
++        let mut now = c.cmd(&["MEMORY", "USAGE", key]).int();
++        while now > finished && Instant::now() < deadline {
+             thread::sleep(Duration::from_millis(100));
+             now = c.cmd(&["MEMORY", "USAGE", key]).int();
+         }
+         assert!(
+-            now <= mid - (1 << 20),
+-            "{cmd}: MEMORY USAGE {mid} after the growth began, still {now} 20 s later"
++            now <= finished,
++            "{cmd}: MEMORY USAGE still {now} 20 s after the growth began"
+         );
+         assert_eq!(c.cmd(&["HLEN", key]).int(), (n + 1) as i64);
+     }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1253** (2026-12-27): Time series: a compaction gets every sample of its buckets, whatever the retention (@murtazayusuf)
+- **PR #1252** (2026-12-27): TS.DEL brings a series' compactions up to date (@murtazayusuf)
+- **PR #1250** (2026-12-27): 1.3.1 on master: version, changelog, results; release steps for the operator and docs (@murtazayusuf)
+- **PR #1248** (2026-12-25): Vector index: searches stay on the workers beside transactions that write to a FLAT index (@murtazayusuf)
 - **PR #1246** (2026-12-24): Scripts and MGET: fewer instructions a command (@murtazayusuf)
 - **PR #1245** (2026-12-24): Suite machines: the 8-CPU ones take only the suites that need more than 4 (@murtazayusuf)
-- **PR #1244** (2026-12-24): 1.3.1: scripts, search, large values, replication and cluster changes (@murtazayusuf)
-- **PR #1243** (2026-12-24): Release gate: a failed row is judged again beside the previous release (@murtazayusuf)
-- **PR #1242** (2026-12-23): Suite machines: install what the suites need, check it before the build, split the D8s_v5 suites (@murtazayusuf)
-- **PR #1241** (2026-12-23): Release gate: build only redis-server from the Redis tarball (@murtazayusuf)
 
 ---
 
@@ -2331,36 +2391,42 @@ The machine script installs Garnet, the Redis modules and the tools the suites u
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Suite machines: the 8-CPU ones take only the suites that need more than 4
+## X. Time series: a compaction gets every sample of its buckets, whatever the retenti
 
 **RULE**:
-When implementing operations in `.github/workflows/regression-suite.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kividbio/kividb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kividbio/kividb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `15944046`: Suite machines: the 8-CPU ones take only the suites that need more than 4. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3af10f5c`: Time series: a compaction gets every sample of its buckets, whatever the retention. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/regression-suite.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-          # Suite(..., min_cpus=N) with N above the 4 CPUs of the small machine
-          # (the declaration README.md documents). It runs a suite with N up to
-          # 4 itself, and such a suite is recorded on that size.
-          declared=$(grep -lE '^[^#`]*min_cpus *= *([5-9]|[1-9][0-9])' "benchmarks/$INPUT_SUITE/regressions/suites/"[0-9][0-9]-*.py 2>/dev/null || true)
-            echo "No suite declares min_cpus above 4: no Standard_D8s_v5 is made."
-          echo "suites that declare min_cpus above 4: ${declared:-none}"
+- **A time series compaction gets every sample of its buckets, whatever the
+  series' `RETENTION`.** A bucket is aggregated before the series is trimmed,
+  and a series with compaction rules holds each bucket that reaches into its
+  retention whole, so a bucket's value is the same as without a retention:
+  with one shorter than the bucket, in a series quiet for longer than its
+  retention, and after a late sample. Readers see only what the retention
+  keeps. It takes the memory of at most one bucket more than the retention for
+  each series with rules: little when the retention is many buckets, and most
+  of it when it is shorter than one.
+  A sample a second kept for an hour and compacted by the day takes 1.4 MB
+  instead of 58 KB. Buckets closed by an earlier version keep the value they
+  have, so in a rolling upgrade a master and a replica of different versions
+  can hold different values.
+- **`WATCH` and client tracking see a compaction change** when a write to its
+  source changes it.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-          # Suite(..., min_cpus=N) with N >= 1 (the declaration README.md documents).
-          declared=$(grep -lE 'min_cpus *= *[1-9]' "benchmarks/$INPUT_SUITE/regressions/suites/"[0-9][0-9]-*.py 2>/dev/null || true)
-            echo "No suite declares min_cpus: no Standard_D8s_v5 is made."
-          echo "suites that declare min_cpus: ${declared:-none}"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `15944046` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3af10f5c` are properly handled with clean fallback behavior.

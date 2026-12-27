@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T21:55:06.752Z",
-  "total_cycles_completed": 20879,
-  "total_learnings_persisted": 20879,
-  "total_rules_promoted": 17518,
+  "last_updated": "2026-12-27T22:09:44.090Z",
+  "total_cycles_completed": 20882,
+  "total_learnings_persisted": 20882,
+  "total_rules_promoted": 17520,
   "history": [
-    {
-      "timestamp": "2026-12-26T19:51:41.315Z",
-      "repository": "Ontos-AI/knowhere",
-      "learningId": "learn-github-ontos-ai-knowhere",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-26T20:08:44.144Z",
-      "repository": "deepseek-ai/DeepSeek-V4.1-Flash",
-      "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-26T20:08:54.599Z",
-      "repository": "karmada-io/karmada",
-      "learningId": "learn-github-karmada-io-karmada",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-26T20:25:42.829Z",
       "repository": "akatz-ai/MiniMax-H3-Character-Swap-LoRA",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-27T21:55:06.752Z",
       "repository": "arkivanov/Decompose",
       "learningId": "learn-github-arkivanov-decompose",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T22:09:28.424Z",
+      "repository": "orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
+      "learningId": "learn-huggingface-orcarouter-qwen3-8-flash-next-uncensored-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T22:09:35.585Z",
+      "repository": "tw93/Mole",
+      "learningId": "learn-github-tw93-mole",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T22:09:44.090Z",
+      "repository": "kividbio/kividb",
+      "learningId": "learn-github-kividbio-kividb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -77,8 +77,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-27T21:55:11.199Z",
-    "lastVerified": "2026-12-27T21:55:11.199Z",
+    "lastChecked": "2026-12-27T22:09:47.999Z",
+    "lastVerified": "2026-12-27T22:09:47.999Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -276,12 +276,12 @@
     "lastVerified": "2026-12-26T08:10:45.182Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "NucleoidAI/Nucleoid",
+    "name": "Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-27T21:04:57.958Z",
-    "lastVerified": "2026-12-27T21:04:57.958Z",
+    "lastChecked": "2026-12-27T22:09:39.856Z",
+    "lastVerified": "2026-12-27T22:09:39.856Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -290,7 +290,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "7fd6401c"
   },
   "lapce-lapce": {
     "name": "lapce/lapce",
@@ -418,9 +419,9 @@
   "open-policy-agent-gatekeeper": {
     "name": "gatekeeper",
     "officialUrl": "https://github.com/open-policy-agent/gatekeeper",
-    "lastChecked": "2026-12-26T09:22:05.415Z",
+    "lastChecked": "2026-12-27T22:09:32.356Z",
     "revisionIdentifier": "6b00df1f",
-    "lastVerified": "2026-12-26T09:22:05.415Z"
+    "lastVerified": "2026-12-27T22:09:32.356Z"
   },
   "nolabs-ai-nono": {
     "name": "nono",
@@ -1756,9 +1757,9 @@
   "tailscale-tailscale": {
     "name": "tailscale",
     "officialUrl": "https://github.com/tailscale/tailscale",
-    "lastChecked": "2026-12-27T10:40:36.789Z",
+    "lastChecked": "2026-12-27T22:09:34.855Z",
     "revisionIdentifier": "b3c6c817",
-    "lastVerified": "2026-12-27T10:40:36.789Z"
+    "lastVerified": "2026-12-27T22:09:34.855Z"
   },
   "oceanbase-oceanbase": {
     "name": "oceanbase",
@@ -6599,5 +6600,63 @@
     "lastChecked": "2026-12-27T21:55:07.266Z",
     "revisionIdentifier": "2feb1f59",
     "lastVerified": "2026-12-27T21:55:07.266Z"
+  },
+  "str4d-rage": {
+    "name": "rage",
+    "officialUrl": "https://github.com/str4d/rage",
+    "lastChecked": "2026-12-27T22:09:24.863Z",
+    "revisionIdentifier": "39ca692d",
+    "lastVerified": "2026-12-27T22:09:24.863Z"
+  },
+  "hf-orcarouter-qwen3.8-flash-next-uncensored-gguf": {
+    "name": "orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
+    "officialUrl": "https://huggingface.co/orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-27T22:09:27.374Z",
+    "lastVerified": "2026-12-27T22:09:27.374Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-orcarouter-qwen3-8-flash-next-uncensored-gguf",
+    "contentHash": "352e91a53cef6046b749509fc7a073782412ef3fcad320aa7850c8d59c93436b",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "tw93-mole": {
+    "name": "tw93/Mole",
+    "officialUrl": "https://github.com/tw93/Mole",
+    "sourceType": "github",
+    "technology": "Shell",
+    "lastChecked": "2026-12-27T22:09:33.664Z",
+    "lastVerified": "2026-12-27T22:09:33.664Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-tw93-mole",
+    "contentHash": "09264a21994f1f7864e52bddf6ed946e3a2cce603fa39fac6dd5451c79cdb8ea",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 12,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "kividbio-kividb": {
+    "name": "kividbio/kividb",
+    "officialUrl": "https://github.com/kividbio/kividb",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-27T22:09:42.080Z",
+    "lastVerified": "2026-12-27T22:09:42.080Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-kividbio-kividb",
+    "contentHash": "1f7d7fc999616a72f8f32aaf5cd24f664c8858005b419f43dad1664a06bbf49e",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

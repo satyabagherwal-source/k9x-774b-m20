@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261225-I8Z6",
-    "timestamp": "2026-12-25T01:06:29.490Z",
-    "repository": "facebook/sam3",
-    "learningId": "learn-huggingface-facebook-sam3",
-    "contentHash": "b0757c7556a8ca964ce25a89b09c2ec59a6c7272f7e2a26fafd690784f8429cc",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261225-IETC",
-    "timestamp": "2026-12-25T01:06:37.056Z",
-    "repository": "msasikanth/twine",
-    "learningId": "learn-github-msasikanth-twine",
-    "contentHash": "824092cdc9dca9be37c801c995f3f9a9a670558a0be9e14d1058552dce658d01",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261225-IKWE",
-    "timestamp": "2026-12-25T01:06:44.942Z",
-    "repository": "milvus-io/milvus",
-    "learningId": "learn-github-milvus-io-milvus",
-    "contentHash": "49d5d325f1a918b50780415b6847023471a6b22818cb56ecf31f7ec8ebcbb47e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261225-04EU",
     "timestamp": "2026-12-25T01:20:23.382Z",
     "repository": "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
@@ -7490,6 +7445,51 @@
     "repository": "arkivanov/Decompose",
     "learningId": "learn-github-arkivanov-decompose",
     "contentHash": "09fe97a75caa406368dfe8097c2a78400f4bbbdb14946f70b466e66918a3474f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-I5P6",
+    "timestamp": "2026-12-27T22:09:28.410Z",
+    "repository": "orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
+    "learningId": "learn-huggingface-orcarouter-qwen3-8-flash-next-uncensored-gguf",
+    "contentHash": "352e91a53cef6046b749509fc7a073782412ef3fcad320aa7850c8d59c93436b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-IB83",
+    "timestamp": "2026-12-27T22:09:35.571Z",
+    "repository": "tw93/Mole",
+    "learningId": "learn-github-tw93-mole",
+    "contentHash": "09264a21994f1f7864e52bddf6ed946e3a2cce603fa39fac6dd5451c79cdb8ea",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-IHSC",
+    "timestamp": "2026-12-27T22:09:44.076Z",
+    "repository": "kividbio/kividb",
+    "learningId": "learn-github-kividbio-kividb",
+    "contentHash": "1f7d7fc999616a72f8f32aaf5cd24f664c8858005b419f43dad1664a06bbf49e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

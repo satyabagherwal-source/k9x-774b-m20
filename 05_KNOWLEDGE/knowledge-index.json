@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-27T21:55:17.756Z",
+  "last_updated": "2026-12-27T22:09:52.755Z",
   "total_verified_learnings": 9429,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41725,
+  "total_items": 41730,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -250961,7 +250961,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
       "source_version": "hf-orcarouter-qwen3.8-flash-next-uncensored-gguf",
-      "content_hash": "f89e50641a475be9b4906731fcdf64458138d1e335f529fd2884b3c9e1bb8e34",
+      "content_hash": "352e91a53cef6046b749509fc7a073782412ef3fcad320aa7850c8d59c93436b",
       "dossier_path": "07_PROJECT_LEARNING/hf-orcarouter-qwen3.8-flash-next-uncensored-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-orcarouter-qwen3.8-flash-next-uncensored-gguf-learnings.md",
       "promoted_rules": [],
@@ -250970,7 +250970,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T22:49:21.436Z",
+      "verified_at": "2026-12-27T22:09:27.987Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -250987,9 +250987,9 @@
       "title": "Research & Knowledge Intelligence: orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF Core Invariants",
       "repository": "orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
       "source_version": "hf-orcarouter-qwen3.8-flash-next-uncensored-gguf",
-      "content_hash": "c920af0e11e8a4ee8116ae3f299e39a0ee3af89143fbc324e5634eac27c7e162",
+      "content_hash": "c3aac2365544e372a6b720c49d006c75f69a8326e21cd32b96242abb651fa55e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T22:49:22.489Z"
+      "persisted_at": "2026-12-27T22:09:28.827Z"
     },
     "learn-github-tw93-pake": {
       "learning_id": "learn-github-tw93-pake",
@@ -251487,9 +251487,9 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-qwen3.8-flash-next-uncensored-gguf-learnings Core Invariants",
       "repository": "hf-orcarouter-qwen3.8-flash-next-uncensored-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "a46f94a5d0e50f0c44bc7e549f5fcc0011282ede2b61a5ea79dc4a2d5e4e3b4d",
+      "content_hash": "198dab9472d5675fa80a93ce29b0c96837deaade8313a82567806b605c4df8ec",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T22:49:48.871Z"
+      "persisted_at": "2026-12-27T22:09:48.735Z"
     },
     "candidate_directive-misconf-use-tls_1_2-as-the-default-security-policy-for-api-gateway-domain-name": {
       "item_id": "candidate_directive-misconf-use-tls_1_2-as-the-default-security-policy-for-api-gateway-domain-name",
@@ -260539,8 +260539,8 @@
       "slug": "tw93-mole",
       "platform": "github",
       "source_url": "https://github.com/tw93/Mole",
-      "source_version": "2b025016",
-      "content_hash": "85f7d13c8e172c75d707928d71dfe3b960667523c0a85d05aebfa22ec1893a99",
+      "source_version": "ca6f5a30",
+      "content_hash": "09264a21994f1f7864e52bddf6ed946e3a2cce603fa39fac6dd5451c79cdb8ea",
       "dossier_path": "07_PROJECT_LEARNING/tw93-mole-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tw93-mole-learnings.md",
       "promoted_rules": [
@@ -260628,6 +260628,11 @@
           "number": 15822,
           "title": "stop on Ctrl-C during the Homebrew autoremove preview",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16199,
+          "title": "match whitelist entries across the /private links",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -260635,7 +260640,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T23:03:30.772Z",
+      "verified_at": "2026-12-27T22:09:35.161Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -260677,10 +260682,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tw93-mole-architecture-intelligence-tw93-mole-core-invariants.md",
       "title": "Architecture Intelligence: tw93/Mole Core Invariants",
       "repository": "tw93/Mole",
-      "source_version": "2b025016",
-      "content_hash": "6dc2e08d49fde69204b807c1e50e17ad70c6993c3d7ec795513c64dc5b992474",
+      "source_version": "ca6f5a30",
+      "content_hash": "db35a127bc674b0c34800a5e96b5e9ee1f3f88ad606892b152905147d38afd6b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-24T23:03:32.208Z"
+      "persisted_at": "2026-12-27T22:09:36.355Z"
     },
     "agent_contract-agent-contract-tw93-mole-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-tw93-mole-autonomous-specialist-persona",
@@ -260689,10 +260694,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/tw93-mole-agent-contract-tw93-mole-autonomous-specialist-persona.md",
       "title": "Agent Contract: tw93/Mole Autonomous Specialist Persona",
       "repository": "tw93/Mole",
-      "source_version": "2b025016",
-      "content_hash": "7be5dda6531e505fe7d0369bb6829c2fb48546b89b106d6136fd8cbd4a856dbb",
+      "source_version": "ca6f5a30",
+      "content_hash": "f5522fd52e981512934f74bff248f0742444230704111d4996e08a417d7e951b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-24T23:03:32.644Z"
+      "persisted_at": "2026-12-27T22:09:36.734Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-mole": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-mole",
@@ -260701,10 +260706,10 @@
       "relative_path": "08_VERIFICATION/tw93-mole-verification-protocol-empirical-defect-shield-for-tw93-mole.md",
       "title": "Verification Protocol: Empirical Defect Shield for tw93/Mole",
       "repository": "tw93/Mole",
-      "source_version": "2b025016",
-      "content_hash": "8b3899d729b15536cef2cec7ef9b916afe2781a8f76247ebf0270cb1732f2364",
+      "source_version": "ca6f5a30",
+      "content_hash": "74c165aee072743549e67c3edadaa6d0ca47052e4d19d11c39b1ad8267e9e317",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T23:03:33.077Z"
+      "persisted_at": "2026-12-27T22:09:37.018Z"
     },
     "rule-8569": {
       "learning_id": "rule-8569",
@@ -260957,9 +260962,9 @@
       "title": "Architecture Intelligence: tw93-mole-learnings Core Invariants",
       "repository": "tw93-mole-learnings",
       "source_version": "HEAD",
-      "content_hash": "a65e14e7f461aff6216abb7278207ea7eafc33d787db79af3820fbd4c9efbe86",
+      "content_hash": "d973ed618180658c5180aa6661f7d7fed1a7137677e561bbeb4b57d070e146c1",
       "domain_letter": "G",
-      "persisted_at": "2026-12-24T23:03:38.674Z"
+      "persisted_at": "2026-12-27T22:09:50.074Z"
     },
     "agent_contract-agent-contract-tw93-mole-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-tw93-mole-learnings-autonomous-specialist-persona",
@@ -260969,9 +260974,9 @@
       "title": "Agent Contract: tw93-mole-learnings Autonomous Specialist Persona",
       "repository": "tw93-mole-learnings",
       "source_version": "HEAD",
-      "content_hash": "ef39d64402ff2159f33817ecc7d984a4dd3200e6834050794b6edbaf47ce6a35",
+      "content_hash": "fcad313e50b3df0850299950e28eb2f37bf858a6e9dc37b9aa8500770a075129",
       "domain_letter": "G",
-      "persisted_at": "2026-12-24T23:03:39.108Z"
+      "persisted_at": "2026-12-27T22:09:50.401Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-mole-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-mole-learnings",
@@ -260981,9 +260986,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tw93-mole-learnings",
       "repository": "tw93-mole-learnings",
       "source_version": "HEAD",
-      "content_hash": "63654b83ddad84b92469e5a5970e71df323c599dcf931bcc8ca578ee8add7637",
+      "content_hash": "9b37938367680bb1d267df756381fcd37cdb8913ec0797d090380221df0e9fcb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T23:03:39.503Z"
+      "persisted_at": "2026-12-27T22:09:50.683Z"
     },
     "candidate_directive-ci-retry-transient-package-download-failures": {
       "item_id": "candidate_directive-ci-retry-transient-package-download-failures",
@@ -379304,8 +379309,8 @@
       "slug": "kividbio-kividb",
       "platform": "github",
       "source_url": "https://github.com/kividbio/kividb",
-      "source_version": "8476f7b3",
-      "content_hash": "fc10381b8d4a53cba19c1b57c9d4294131f5fb6cf519ceef2ba43efd8923ec6a",
+      "source_version": "3af10f5c",
+      "content_hash": "1f7d7fc999616a72f8f32aaf5cd24f664c8858005b419f43dad1664a06bbf49e",
       "dossier_path": "07_PROJECT_LEARNING/kividbio-kividb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kividbio-kividb-learnings.md",
       "promoted_rules": [
@@ -379403,6 +379408,11 @@
           "number": 15820,
           "title": "Suite machines: the 8-CPU ones take only the suites that need more than 4",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16200,
+          "title": "Time series: a compaction gets every sample of its buckets, whatever the retenti",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -379410,7 +379420,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T22:49:38.506Z",
+      "verified_at": "2026-12-27T22:09:43.592Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -379452,10 +379462,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-kividbio-kividb-design-intelligence-kividbio-kividb-core-invariants.md",
       "title": "Design Intelligence: kividbio/kividb Core Invariants",
       "repository": "kividbio/kividb",
-      "source_version": "b21d8866",
-      "content_hash": "024890752a5653140d822c58261e8f986f9fae97d58ba989f408506ce5d5518e",
+      "source_version": "3af10f5c",
+      "content_hash": "322c64f03465876be4811682020d2967b4ce0dd7bbc06aaf95ea51e596166daf",
       "domain_letter": "F",
-      "persisted_at": "2026-12-23T06:44:36.492Z"
+      "persisted_at": "2026-12-27T22:09:44.851Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kividbio-kividb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kividbio-kividb",
@@ -379464,10 +379474,10 @@
       "relative_path": "08_VERIFICATION/kividbio-kividb-verification-protocol-empirical-defect-shield-for-kividbio-kivid.md",
       "title": "Verification Protocol: Empirical Defect Shield for kividbio/kividb",
       "repository": "kividbio/kividb",
-      "source_version": "8476f7b3",
-      "content_hash": "8334bae4a311497f93414ad56ae6084516d8d7442a0db0bce527365dd02a618e",
+      "source_version": "3af10f5c",
+      "content_hash": "6aea9cb633ca88576fbcb1247325d95e4f835669c340d432997a4964b76d6a44",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T22:49:40.707Z"
+      "persisted_at": "2026-12-27T22:09:45.180Z"
     },
     "rule-10660": {
       "learning_id": "rule-10660",
@@ -379553,9 +379563,9 @@
       "title": "Design Intelligence: kividbio-kividb-learnings Core Invariants",
       "repository": "kividbio-kividb-learnings",
       "source_version": "HEAD",
-      "content_hash": "fa7cb66754c32c7b4de6ba6d26958625f197fe2ee8d08befb87b3ae2027719ad",
+      "content_hash": "dfa8515ac6484b7a608e57122af180cbcc26f878c9b1309cd92311e97a656eff",
       "domain_letter": "F",
-      "persisted_at": "2026-12-23T06:44:42.715Z"
+      "persisted_at": "2026-12-27T22:09:52.434Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kividbio-kividb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kividbio-kividb-learnings",
@@ -379565,9 +379575,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kividbio-kividb-learnings",
       "repository": "kividbio-kividb-learnings",
       "source_version": "HEAD",
-      "content_hash": "775b67098be15e6e27472b7f464052e489675ba05f3cfca186cf868e883c0a16",
+      "content_hash": "ef95c2dbb4d675b573776fa2146b856fdf126c809a92c17b27a33e976c37ffad",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T22:49:51.746Z"
+      "persisted_at": "2026-12-27T22:09:52.755Z"
     },
     "candidate_directive-wasm-rust-preserve-sse-events-with-crlf-line-endings": {
       "item_id": "candidate_directive-wasm-rust-preserve-sse-events-with-crlf-line-endings",
@@ -588074,6 +588084,70 @@
       "content_hash": "7eddfef7eaf4a575b1c18f0a142fe9acfc7b3a13726ae037051c3feeb3f47f92",
       "domain_letter": "H",
       "persisted_at": "2026-12-27T21:40:50.649Z"
+    },
+    "rule-16199": {
+      "learning_id": "rule-16199",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16199,
+      "title": "match whitelist entries across the /private links",
+      "source_url": "https://github.com/tw93/Mole",
+      "source_version": "ca6f5a30",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-27T22:09:35.161Z"
+    },
+    "candidate_directive-match-whitelist-entries-across-the-private-links": {
+      "item_id": "candidate_directive-match-whitelist-entries-across-the-private-links",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IBJL-match-whitelist-entries-across-the-private-links.md",
+      "title": "match whitelist entries across the /private links",
+      "repository": "tw93/Mole",
+      "source_version": "ca6f5a30",
+      "content_hash": "7b51181b6dec645dd5a332d7f2f8f7b233995fd508055c1ea1c4d0c64c330b2c",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-27T22:09:35.987Z"
+    },
+    "rule-16200": {
+      "learning_id": "rule-16200",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16200,
+      "title": "Time series: a compaction gets every sample of its buckets, whatever the retenti",
+      "source_url": "https://github.com/kividbio/kividb",
+      "source_version": "3af10f5c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-27T22:09:43.592Z"
+    },
+    "candidate_directive-time-series-a-compaction-gets-every-sample-of-its-buckets-whatever-the-retenti": {
+      "item_id": "candidate_directive-time-series-a-compaction-gets-every-sample-of-its-buckets-whatever-the-retenti",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-INXX-time-series-a-compaction-gets-every-sample-of-its-buckets-whatever-the-retenti.md",
+      "title": "Time series: a compaction gets every sample of its buckets, whatever the retenti",
+      "repository": "kividbio-kividb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bb30889878f87aa6ea5f93f35e933cd3a1701be4eb9ca0d81dd3e6b58ba82c7e",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-27T22:09:52.054Z"
+    },
+    "candidate_directive-clean-match-whitelist-entries-across-the-private-links": {
+      "item_id": "candidate_directive-clean-match-whitelist-entries-across-the-private-links",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IM4X-clean-match-whitelist-entries-across-the-private-links.md",
+      "title": "clean): match whitelist entries across the /private links",
+      "repository": "tw93-mole-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3e4efad7e67756efec4a7fb764ee8480602e67f97fe9118c4e2f68ee2d847f32",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-27T22:09:49.714Z"
     }
   },
   "ai-builder-brain": {

@@ -4,24 +4,24 @@
 {
   "source_repository": "kividbio/kividb",
   "source_url": "https://github.com/kividbio/kividb",
-  "source_version": "b21d8866",
+  "source_version": "3af10f5c",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-23T06:44:36.042Z",
+  "timestamp": "2026-12-27T22:09:44.485Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kividbio-kividb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kividbio/kividb](https://github.com/kividbio/kividb) (Revision: `b21d8866`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-23T06:44:36.042Z`  
+> **Provenance**: Harvested from [kividbio/kividb](https://github.com/kividbio/kividb) (Revision: `3af10f5c`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-27T22:09:44.485Z`  
 > **Learning ID**: `learn-github-kividbio-kividb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain F (Design Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from kividbio/kividb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kividbio-kividb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kividbio/kividb](https://github.com/kividbio/kividb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T06:44:33.292Z  
+> **Harvest Timestamp**: 2026-12-27T22:09:42.080Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A fast, multi-threaded Redis® and Valkey alternative written in Rust: drop-in compatible, with full-text and vector search built in
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 1118 stars
+- **Stars / Engagement**: 1097 stars
 
 ---
 
@@ -1523,11 +1523,14 @@ for size in SIZES:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #1249** (2026-12-27): **Redis compat: TS.DEL leaves deleted samples in compactions**
+  *Symptoms*: `TS.DEL` removes the raw samples but does not update the series that a compaction rule fills.  ``` TS.CREATE raw TS.CREATE hourly TS.CREATERULE raw hourly AGGREGATION sum 10 TS.ADD raw 1 100 TS.ADD raw 5 9 TS.ADD raw 12 4 TS.DEL raw 1 5 TS.RANGE hourly - + ```  Redis 8.12.2 returns an empty array. KiviDB returns `0 109`.  The TS.DEL page says that Redis recalculates the compacted value, or removes it when all samples of the bucket are deleted. `ts_del` in `src/commands/ts.rs` only changes the raw series.  Environment: KiviDB 1.3.0, default build, built from source at 2abf750, Linux.  An AI agent (Claude) found this with formal, a tool that compares code with a Lean specification: https://github.com/yamafaktory/formal 
+  **Post-Mortem & Fix Analysis**:
+  > Thanks, that matches the code: `ts_del` removes samples from the raw series only, and never looks at its rules. `TS.ADD`, `TS.MADD`, `TS.INCRBY` and `TS.DECRBY` go through `after_append`, which updates the destinations.  What the fix should do, for each rule on the series:  - a closed bucket with some samples left is recalculated from what remains; - a closed bucket with no samples left is removed from the destination, which gives the empty array in your example; - if the deletion takes the newest samples, so that an earlier bucket is the open one again, we'll compare with Redis 8.12 before choosing what to do.  The scope of 1.3.1 is already closed, so this is planned for the release after it. Tests will cover your sequence, partly deleted buckets, and ranges across several buckets. 
+  > This is on master now (#1252) and will be in the next release. `TS.DEL` recalculates or removes the buckets it deletes from, and your sequence gives an empty array. Thanks for the clear report.
+
 - **Issue #1111** (2026-11-30): **ZREMRANGEBYLEX scans the entire sorted set even for empty ranges**
   *Symptoms*: While benchmarking `ZREMRANGEBYLEX`, i checked that it scans the entire sorted set even when the requested lex range is empty.  The counted B+tree introduced in #1014 already supports efficient lex range lookups for equal-score sorted sets, but `ZREMRANGEBYLEX` still uses the full-scan path.  ### Benchmark results  Empty lex range (average latency):  | Members | KiviDB | Redis 8.10.3 | Slowdown | |---|---:|---:|---:| | 10K | 0.246 ms | 0.052 ms | 4.7× | | 100K | 0.969 ms | 0.141 ms | 6.9× | | 1M | 9.074 ms | 0.135 ms | 67.2× |  Removing 10 members from a 1M-member set (server-side time from SLOWLOG):  | KiviDB | Redis | Slowdown | |---:|---:|---:| | 7.320 ms | 0.056 ms | 130.7× |  These are individual local benchmark runs. All members had the same score and both servers returned the correct removal counts.  ### Root cause  In `src/commands/zset.rs`, `zremrangebylex()` calls:  ```rust let count = inner.remove_where(|member, _| lex_in_range(member)); ```  For large sorted sets, `remove_where()` in `src/zset_table.rs` scans the entire ordered index to find matching members.  This results in O(N) complexity while holding the write lock, even when no members match.  ### Possible improvement  I think we can reuse `one_score_lex_bounds()` and the existing indexed rank-range removal methods for equal-score sets.  For mixed-score sets, we can keep the current filtering behavior following the approach used in #1014 while preserving inclusive/exclusive bounds and removal semantics.  Tes
-
-- **Issue #1099** (2026-11-30): **Pipelined quoted-inline commands stall until the next socket read (regression after #917)**
-  *Symptoms*: ## Description  While testing quoted inline commands, i noticed that when a quoted command is followed by another command in the same query buffer, the remaining commands can get stuck until the client sends more data, unquoted inline commands and standard RESP pipelines worked as expected in my tests.  Tested on master at `6b8f59cd` using the Tokio backend.  ## Test results  | Server | Passed | Failed | |---|---:|---:| | KiviDB master (`6b8f59cd`) | 0 | 20 | | KiviDB before #917 (`d1a6712c`) | 10 | 0 | | Redis 8.10.3 | 20 | 0 |  The relevant source files remain unchanged on upstream master at `a1952a85`.  ## Bulk-import impact  I also tested 1,000 quoted inline SET commands using `redis-cli --pipe` against empty databases.  | Server | Errors | Replies | DBSIZE | |---|---:|---:|---:| | KiviDB master | 1 | 874 | 874 | | Before #917 | 0 | 1000 | 1000 | | Redis 8.10.3 | 0 | 1000 | 1000 |  On master the import times out before all commands are executed.  ## Root cause  `next_request()` converts quoted inline commands to RESP in place using `Vec::splice()`.  https://github.com/kividbio/kividb/blob/6b8f59cd885492b68efebd77fc1184095dfb893f/src/resp/parse.rs#L653-L668  This can expand the query buffer and shift the remaining commands forward.  PR #917 introduced a fixed `presented_end` boundary before the parsing loop.  https://github.com/kividbio/kividb/blob/6b8f59cd885492b68efebd77fc1184095dfb893f/src/server.rs#L1481-L1483  When the buffer expands `parse_offset` can move past the o
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1544,532 +1547,845 @@ for size in SIZES:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4d6c666d` (2026-12-22)
-**Commit Message**: Fix replica-announce-ip reporting in replication (#1164)
+### Incident Patch 1: `3af10f5c` (2026-12-27)
+**Commit Message**: Time series: a compaction gets every sample of its buckets, whatever the retention (#1253)
 
-* Fix replica-announce-ip reporting in replication
-
-* Address replica-announce-ip review feedback
-
----------
-
-Co-authored-by: murtazayusuf <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +11/-0)
+**File**: `CHANGELOG.md` (modified, +15/-0)
 ```diff
-@@ -240,6 +240,17 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+@@ -104,6 +104,21 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
  
  ### Fixed
  
-+- **`replica-announce-ip` takes effect.** The replica sends the address to
-+  its master when it connects (`REPLCONF ip-address`), and `INFO replication`
-+  and `ROLE` list the replica by it, so Sentinel reaches a replica behind NAT
-+  or port mapping (#1157). A `replica-announce-ip` already in a configuration
-+  file takes effect with this version. After a `CONFIG SET`, the new address
-+  is sent when the replica next connects. The master refuses an address of
-+  256 bytes or more, as Redis does, and one with a comma or a control
-+  character, which Redis takes; the replica then replicates all the same,
-+  listed by the address it connects from. `CLUSTER FAILOVER` finds the
-+  replica's link by its node id.
-+
- - **A hash given its first field TTL keeps every field for the commands that read it.**
-   `HEXPIRE`, `HPEXPIRE`, `HEXPIREAT`, `HPEXPIREAT`, `HSETEX`, and `HGETEX` with a TTL,
-   on a hash without field TTLs, move its fields into the hash with field TTLs that
++- **A time series compaction gets every sample of its buckets, whatever the
++  series' `RETENTION`.** A bucket is aggregated before the series is trimmed,
++  and a series with compaction rules holds each bucket that reaches into its
++  retention whole, so a bucket's value is the same as without a retention:
++  with one shorter than the bucket, in a series quiet for longer than its
++  retention, and after a late sample. Readers see only what the retention
++  keeps. It takes the memory of at most one bucket more than the retention for
++  each series with rules: little when the retention is many buckets, and most
++  of it when it is shorter than one.
++  A sample a second kept for an hour and compacted by the day takes 1.4 MB
++  instead of 58 KB. Buckets closed by an earlier version keep the value they
++  have, so in a rolling upgrade a master and a replica of different versions
++  can hold different values.
++- **`WATCH` and client tracking see a compaction change** when a write to its
++  source changes it.
+ - **`TS.DEL` brings a series' compactions up to date.** A closed bucket
+   that samples are deleted from is aggregated again from those it has left,
+   and removed when it has none. When the newest samples are deleted, the
 ```
 
-**File**: `docs/CONFIGURATION.md` (modified, +1/-0)
+**File**: `COMMANDS.md` (modified, +2/-2)
 ```diff
-@@ -138,6 +138,7 @@ is logged for the directive it overrides. A flag given twice counts once, the la
- | `--aclfile <path>` | none | ACL file to load users from. Not together with `user` lines in the config file |
- | `--replicaof <HOST> <PORT>` | none | Replicate from a primary |
- | `--replica-announced-port <port>` | server port (the TLS port with `--tls-replication yes` or `--port 0`) | Port announced to the primary via `REPLCONF listening-port` |
-+| `--replica-announce-ip <addr>` | none | Address announced to the primary via `REPLCONF ip-address`: the primary lists the replica by it in `INFO replication` and `ROLE`. Unset, it lists the address the replica connects from. Changeable with `CONFIG SET` (empty unsets); the primary sees it when the replica next connects |
- | `--replica-priority <n>` | `100` | Sentinel promotes the replica of lowest priority first, and never one of `0`. New in 1.2.1: 1.2.0 has no such flag, and ignores the setting in the file |
- | `--replica-announced <yes\|no>` | `yes` | Whether Sentinel lists this replica. New in 1.2.1, as above |
- | `--slowlog-log-slower-than <us>` | off | Slowlog threshold in microseconds (`0` logs every command) |
+@@ -737,7 +737,7 @@ KiviDB implements the RedisTimeSeries command surface. Time series are stored na
+ |---------|--------|-------------|
+ | `TS.CREATE` | `TS.CREATE key [RETENTION ms] [ENCODING COMPRESSED\|UNCOMPRESSED] [CHUNK_SIZE size] [DUPLICATE_POLICY BLOCK\|FIRST\|LAST\|MIN\|MAX\|SUM] [IGNORE maxTimeDiff maxValDiff] [LABELS label value ...]` | Create a new time series. ENCODING is accepted but ignored — storage is always BTreeMap. `CHUNK_SIZE` is a multiple of 8 from 48 to 1048576; it is reported by `TS.INFO`. Without `DUPLICATE_POLICY`, a series (made here or by `TS.ADD`) takes `ts-duplicate-policy`: `last` unless set; RedisTimeSeries's default is `block`. `IGNORE` suppresses duplicate/near-duplicate samples within the given time and value thresholds. See [Time series options](#time-series-options) |
+ | `TS.ALTER` | `TS.ALTER key [RETENTION ms] [CHUNK_SIZE size] [DUPLICATE_POLICY policy] [IGNORE maxTimeDiff maxValDiff] [LABELS label value ...]` | Update retention, chunk size, duplicate policy, ignore thresholds, or labels; what is given is set, `RETENTION 0` and `LABELS` with no pairs too. Updating labels atomically rebuilds the label index |
+-| `TS.DEL` | `TS.DEL key fromTimestamp toTimestamp` | Delete all samples in the inclusive timestamp range. Returns the count of deleted samples. The compactions of the series (`TS.CREATERULE`) follow: a bucket is aggregated again from the samples it has left, or removed when it has none. Refused when that needs samples the series' `RETENTION` has trimmed: for a bucket that starts before what the retention keeps, or when deleting the newest samples would open such a bucket again |
++| `TS.DEL` | `TS.DEL key fromTimestamp toTimestamp` | Delete all samples in the inclusive timestamp range. Returns the count of deleted samples. The compactions of the series (`TS.CREATERULE`) follow: a bucket is aggregated again from the samples it has left, or removed when it has none. Refused when a bucket it deletes from starts before what the series' `RETENTION` keeps, or when aggregating one again needs samples that were trimmed |
+ 
+ ### Adding samples
+ 
+@@ -778,7 +778,7 @@ KiviDB implements the RedisTimeSeries command surface. Time series are stored na
+ 
+ | Command | Syntax | Description |
+ |---------|--------|-------------|
+-| `TS.CREATERULE` | `TS.CREATERULE sourceKey destKey AGGREGATION agg bucketDuration [alignTimestamp]` | Create a compaction rule from source to destination. A bucket is written to the destination once it has closed (when the first sample of a later bucket arrives), and again if a sample is added to it after; the bucket still open is reported only with `LATEST`, as in RedisTimeSeries. A destination has one source |
++| `TS.CREATERULE` | `TS.CREATERULE sourceKey destKey AGGREGATION agg bucketDuration [alignTimestamp]` | Create a compaction rule from source to destination. A bucket is written to the destination once it has closed (when the first sample of a later bucket arrives), and again if a sample is added to it after; the bucket still open is reported only with `LATEST`, as in RedisTimeSeries. A destination has one source. A source holds the samples of every bucket that reaches into its `RETENTION`, and of the open one, so a retention shorter than the bucket takes the memory of a whole bucket; readers see what the retention keeps. They are let go of with the last rule (`TS.DELETERULE`): delete the rule before the destination |
+ | `TS.DELETERULE` | `TS.DELETERULE sourceKey destKey` | Delete a compaction rule |
+ 
+ ### Supported aggregation functions
 ```
 
-**File**: `docs/SENTINEL.md` (modified, +16/-5)
+**File**: `src/aof.rs` (modified, +13/-8)
 ```diff
-@@ -96,8 +96,9 @@ See [CONFIGURATION.md](CONFIGURATION.md).
- ## Addresses
+@@ -7044,8 +7044,8 @@ mod ts_option_replay_tests {
+     }
  
- Sentinel learns each replica's address from its master's `INFO
--replication`, which gives the address the replica connected from. Sentinel
--and the clients must be able to reach each replica at that address.
-+replication`, which gives the address the replica connected from, or the
-+one it announces with `replica-announce-ip`. Sentinel and the clients must
-+be able to reach each replica at that address.
+     /// `TS.DEL` as 1.3.1 logged it, where this version refuses it: the
+-    /// samples go, a bucket that starts before what the retention keeps
+-    /// stays as it is, and those after the newest sample left go (#1249).
++    /// samples go, and a bucket that starts before what the retention keeps
++    /// stays as it is, unless it is the open one again (#1249).
+     #[test]
+     fn a_ts_del_past_the_retention_replays() {
+         let mut records = vec![
+@@ -7075,19 +7075,24 @@ mod ts_option_replay_tests {
+         };
+         assert_eq!(samples(&records, "d"), [(10, 13.0), (20, 7.0)]);
+         records.push(vec!["TS.DEL", "s", "17", "17"]);
+-        assert_eq!(samples(&records, "s"), [(18, 2.0), (23, 7.0), (31, 8.0)]);
++        assert_eq!(
++            samples(&records, "s"),
++            [(12, 4.0), (15, 6.0), (18, 2.0), (23, 7.0), (31, 8.0)]
++        );
+         assert_eq!(samples(&records, "d"), [(10, 13.0), (20, 7.0)]);
+         records.push(vec!["TS.DEL", "s", "23", "31"]);
+-        assert_eq!(samples(&records, "s"), [(18, 2.0)]);
+-        assert_eq!(samples(&records, "d"), [(10, 13.0)]);
++        assert_eq!(samples(&records, "s"), [(12, 4.0), (15, 6.0), (18, 2.0)]);
++        assert_eq!(samples(&records, "d"), []);
++        records.push(vec!["TS.ADD", "s", "33", "1"]);
++        assert_eq!(samples(&records, "d"), [(10, 12.0)]);
  
- - **They can** on one network, with host networking, or with Sentinel and
-   the clients inside the same Kubernetes cluster (pod IPs).
-@@ -106,9 +107,19 @@ and the clients must be able to reach each replica at that address.
-   `replica-announced-port` gives, for example `172.22.0.3:17602`, and no
-   one outside reaches that.
+-        // With the window back before the bucket, the command did change the
+-        // compaction where it ran: here too, whatever was trimmed here.
++        // With the window back before the bucket, the command changes the
++        // compaction.
+         records.truncate(9);
+         records.push(vec!["TS.DEL", "s", "31", "31"]);
+         assert_eq!(samples(&records, "d"), [(10, 13.0)]);
+         records.push(vec!["TS.DEL", "s", "17", "17"]);
+-        assert_eq!(samples(&records, "d"), [(10, 2.0)]);
++        assert_eq!(samples(&records, "d"), [(10, 12.0)]);
+     }
  
--KiviDB accepts `replica-announce-ip` but does not act on it, so there is no
--setting that fixes this yet. Run the nodes with host networking, or on
--addresses everyone can reach.
-+Behind NAT or port mapping, set `replica-announce-ip` and
-+`replica-announced-port` on each replica to the address and port the others
-+reach it on. The replica sends them to its master when it connects; after a
-+`CONFIG SET replica-announce-ip`, the master lists the new address once the
-+replica reconnects, as in Redis. An address with a comma or a control
-+character in it is refused, which Redis does not do: the replica logs the
-+refusal and replicates all the same, listed by the address it connects from.
-+
-+`replica-announced-port` (or `replica-announce-port`, Redis's name for it)
-+is read only when the server starts. `CONFIG SET replica-announce-port`
-+answers `OK` but does not change the port the replica announces, even when
-+it reconnects. To change it, set it in the configuration file, or run
-+`CONFIG REWRITE` after the `CONFIG SET`, and restart the replica.
- 
- ## Clients
- 
+     #[test]
 ```
 
-**File**: `src/client_registry.rs` (modified, +6/-0)
+**File**: `src/cluster/migration.rs` (modified, +31/-14)
 ```diff
-@@ -645,6 +645,9 @@ pub struct ClientInfo {
-     /// connection turns into a replica link, so the master can list the
-     /// replica by the port it serves clients on.
-     pub replica_listening_port: u16,
-+    /// Address announced with `REPLCONF ip-address`, empty if none: what the
-+    /// master lists the replica by in place of this connection's address.
-+    pub replica_ip_address: String,
-     /// The cluster node id given with `REPLCONF node-id`, if any: read when
-     /// the connection turns into a replica link.
-     pub replica_node_id: Option<String>,
-@@ -714,6 +717,7 @@ impl ClientInfo {
-             glide: false,
-             resp: 2,
-             replica_listening_port: 0,
-+            replica_ip_address: String::new(),
-             replica_node_id: None,
-             replica_run_id: None,
-             replica_takes_digest: false,
-@@ -1317,6 +1321,7 @@ impl ClientRegistryInner {
-                 glide: c.glide,
-                 resp: c.resp,
-                 replica_listening_port: c.replica_listening_port,
-+                replica_ip_address: c.replica_ip_address.clone(),
-                 replica_node_id: c.replica_node_id.clone(),
-                 replica_run_id: c.replica_run_id.clone(),
-                 replica_takes_digest: c.replica_takes_digest,
-@@ -1365,6 +1370,7 @@ impl ClientRegistryInner {
-             glide: c.glide,
-             resp: c.resp,
-             replica_listening_port: c.replica_listening_port,
-+            replica_ip_address: c.replica_ip_address.clone(),
-             replica_node_id: c.replica_node_id.clone(),
-             replica_run_id: c.replica_run_id.clone(),
-             replica_takes_digest: c.replica_takes_digest,
-```
-
-**File**: `src/cluster/bus/heartbeat.rs` (modified, +82/-17)
-```diff
-@@ -17,6 +17,7 @@ use crate::cluster::bus::BusMessage;
- use crate::cluster::bus::dialer;
- use crate::cluster::node::{NodeFlags, NodeId, node_id_str};
- use crate::cpus::BuilderExt as _;
-+use crate::replication::{ReplState, ReplicaWanted, links_of_replicas};
- use std::sync::Arc;
- use std::sync::atomic::Ordering;
- use std::time::Duration;
-@@ -948,6 +949,22 @@ pub const MANUAL_FAILOVER_TIMEOUT: Duration = Duration::from_secs(5);
- /// until it knows: see `ClusterState::hold_writes_until_confirmed`.
- const MANUAL_FAILOVER_PAUSE: Duration = Duration::from_secs(10);
- 
-+/// The newest link of `replica_id`, matched as [`links_of_replicas`] does.
-+fn link_of_replica(
-+    repl_state: &ReplState,
-+    replica_id: &NodeId,
-+    ip: String,
-+    port: u16,
-+) -> Option<u64> {
-+    let wanted = ReplicaWanted {
-+        node_id: node_id_str(replica_id).to_string(),
-+        ips: vec![ip],
-+        ports: vec![port],
+@@ -1800,11 +1800,13 @@ impl Captured {
+     /// it marked (`marked_there`: a `RESTORE ... REPLACE` keeps the mark of
+     /// the key it replaces); a `DEL` for one that is not there, if the
+     /// destination may hold a copy of it; nothing for a key the destination
+-    /// never had.
++    /// never had. `with_rules`: a time series whose compaction rules are
++    /// sent too ([`compaction_rules`]).
+     fn into_restore(
+         self,
+         commands: &mut Vec<Vec<Vec<u8>>>,
+         marked_there: &mut HashSet<Box<[u8]>>,
++        with_rules: bool,
+     ) -> std::io::Result<()> {
+         let key = self.key.as_bytes();
+         let bless = |sub: &[u8]| {
+@@ -1817,7 +1819,7 @@ impl Captured {
+         };
+         match &self.value {
+             Some(value) => {
+-                commands.push(restore_command(key, value, self.expires_at)?);
++                commands.push(restore_command(key, value, self.expires_at, with_rules)?);
+                 if self.blessed {
+                     commands.push(bless(b"SET"));
+                     marked_there.insert(Box::from(key));
+@@ -1839,12 +1841,19 @@ fn restore_command(
+     key: &[u8],
+     value: &crate::types::KiviDBValue,
+     expires_at: u64,
++    with_rules: bool,
+ ) -> std::io::Result<Vec<Vec<u8>>> {
++    // The samples a series holds for its compactions alone go with them.
++    let payload = if with_rules {
++        crate::snapshot::dump_payload_to_move(value)?
++    } else {
++        crate::snapshot::dump_payload(value)?
 +    };
-+    let found = links_of_replicas(&[wanted], &repl_state.replica_links());
-+    found[0].ids.iter().copied().max()
+     let mut restore = vec![
+         b"RESTORE".to_vec(),
+         key.to_vec(),
+         expires_at.to_string().into_bytes(),
+-        crate::snapshot::dump_payload(value)?,
++        payload,
+         b"REPLACE".to_vec(),
+     ];
+     if expires_at != 0 {
+@@ -2027,8 +2036,13 @@ impl Capture {
+ 
+     /// What makes `key` on the destination as it was at the cut, added to
+     /// `commands` ([`Captured::into_restore`]).
+-    fn restore(&mut self, key: Captured, commands: &mut Vec<Vec<Vec<u8>>>) -> std::io::Result<()> {
+-        key.into_restore(commands, &mut self.marked_there)
++    fn restore(
++        &mut self,
++        key: Captured,
++        commands: &mut Vec<Vec<Vec<u8>>>,
++        with_rules: bool,
++    ) -> std::io::Result<()> {
++        key.into_restore(commands, &mut self.marked_there, with_rules)
+     }
+ 
+     /// How many keys are pending.
+@@ -2525,9 +2539,12 @@ fn migrate_out(env: &Env, task: &Task) -> Result<u64, String> {
+         capture.round_done();
+         debug_assert!(!finish || capture.done());
+         let rules = compaction_rules(&round);
++        // Each is `TS.CREATERULE source ...`.
++        let sources: HashSet<&[u8]> = rules.iter().map(|rule| rule[1].as_slice()).collect();
+         for key in round {
++            let with_rules = sources.contains(key.key.as_bytes());
+             capture
+-                .restore(key, &mut commands)
++                .restore(key, &mut commands, with_rules)
+                 .map_err(|e| format!("could not serialise the slots' keys: {e}"))?;
+         }
+         commands.extend(rules);
+@@ -5910,27 +5927,27 @@ mod tests {
+         let mut commands = Vec::new();
+         for key in ["a", "b"] {
+             capture
+-                .restore(captured(key, false, false), &mut commands)
++                .restore(captured(key, false, false), &mut commands, false)
+                 .unwrap();
+             capture
+-                .restore(captured(key, false, true), &mut commands)
++                .restore(captured(key, false, true), &mut commands, false)
+                 .unwrap();
+         }
+         assert_eq!(commands.len(), 4);
+         assert!(blesses(&commands).is_empty());
+ 
+         let mut commands = Vec::new();
+         capture
+-            .restore(captured("m", true, false), &mut commands)
++            .restore(captured("m", true, false), &mut commands, false)
+             .unwrap();
+         capture
+-            .restore(captured("m", true, true), &mut commands)
++            .restore(captured("m", true, true), &mut commands, false)
+             .unwrap();
+         capture
+-            .restore(captured("m", false, true), &mut commands)
++            .restore(captured("m", false, true), &mut commands, false)
+             .unwrap();
+         capture
+-            .restore(captured("m", false, true), &mut commands)
++            .restore(captured("m", false, true), &mut commands, false)
+             .unwrap();
+         assert_eq!(blesses(&commands), ["SET m", "SET m", "CLEAR m"]);
+ 
+@@ -5942,10 +5959,10 @@ mod tests {
+             .collect();
+         capture.routed(&routed);
+         capture
+-            .restore(captured("r", false, true), &mut commands)
++            .restore(captured("r", false, true), &mut commands, false)
+             .unwrap();
+         capture
+-            .restore(captured("r", false, true), &mut commands)
++            .restore(captured("r", false, true), &mut commands, false)
+             .unwrap();
+         assert_eq!(blesses(&commands), [
+```
+
+**File**: `src/commands/handler.rs` (modified, +6/-0)
+```diff
+@@ -3345,6 +3345,12 @@ fn for_each_changed_key(
+             changed(key);
+         }
+     };
++    // The compactions a sample was written to or deleted from as well.
++    if name.starts_with("TS.") {
++        for compaction in crate::commands::ts::ts_compacted() {
++            tell(&compaction);
++        }
++    }
+     if keys.iter().nth(1).is_none() {
+         tell(ctx.cmd[first]);
+         return true;
+```
+
+**File**: `src/commands/ts.rs` (modified, +191/-64)
+```diff
+@@ -402,6 +402,19 @@ thread_local! {
+     static TS_MADD_IGNORED: std::cell::RefCell<Vec<usize>> = const { std::cell::RefCell::new(Vec::new()) };
+ }
+ 
++// The compactions the TS command that ran last on this thread changed, by
++// key: for `WATCH` and client tracking, which know a command's keys by its
++// arguments, and these are not among them (`handler::for_each_changed_key`,
++// on the same thread right after the command). Every TS command clears it
++// first ([`handle`]), and it is read for those alone.
++thread_local! {
++    static TS_COMPACTED: std::cell::RefCell<Vec<Vec<u8>>> = const { std::cell::RefCell::new(Vec::new()) };
 +}
 +
- /// The master's side of `CLUSTER FAILOVER`: stop accepting writes, and tell
- /// the replica how far it has to read to have everything.
- ///
-@@ -1010,21 +1027,9 @@ pub(crate) async fn answer_mfstart(
-         let _ = barrier_rx.await;
-     }
- 
--    // Find this replica's replication link. The master lists a replica by the
--    // IP its connection came from and the port it announced; the cluster
--    // knows it by the address it advertises. Those agree on the port, and
--    // usually on the IP — but not behind NAT or an announce address, so an
--    // exact match is preferred and a port match accepted.
--    let target = {
--        let peers: Vec<(u64, String, u16)> = repl_state.replica_peers.lock().clone();
--        let progress = repl_state.replica_progress.lock();
--        let same_port = || peers.iter().filter(|(_, _, port)| *port == replica_addr.1);
--        same_port()
--            .find(|(_, ip, _)| *ip == replica_addr.0)
--            .or_else(|| same_port().next())
--            .and_then(|(id, _, _)| progress.get(id))
--            .map(|p| p.base + p.sent.load(Ordering::Relaxed))
--    };
-+    let target = link_of_replica(repl_state, &replica_id, replica_addr.0, replica_addr.1)
-+        .and_then(|link| repl_state.replica(link))
-+        .map(|p| p.base + p.sent.load(Ordering::Relaxed));
-     let Some(target_offset) = target else {
-         // The replica is not attached; there is nothing to hand over.
-         if !already_held {
-@@ -1340,8 +1345,10 @@ fn now_ms_local() -> u64 {
- 
- #[cfg(test)]
- mod tests {
--    use super::{Answer, data_too_old, stand_refusal, still_owner};
--    use crate::cluster::node::{NODE_ID_ZERO, NodeId};
-+    use super::{Answer, data_too_old, link_of_replica, stand_refusal, still_owner};
-+    use crate::cluster::node::{NODE_ID_ZERO, NodeId, node_id_str};
-+    use crate::replication::{HubMsg, ReplState, start_hub};
-+    use std::sync::Arc;
- 
-     fn id(n: u8) -> NodeId {
-         let mut id = NODE_ID_ZERO;
-@@ -1447,4 +1454,62 @@ mod tests {
-         // Factor 0 lets such a replica stand, as in Redis.
-         assert_eq!(stand_refusal(false, 0, now, timeout, ping, 0), None);
-     }
++pub(crate) fn ts_compacted() -> Vec<Vec<u8>> {
++    TS_COMPACTED.with_borrow(|v| v.clone())
++}
 +
-+    fn attach(state: &ReplState, link: u64, node: Option<u8>, ip: &str) {
-+        state.note_replica_node_id(link, node.map(|n| node_id_str(&id(n)).to_string()));
-+        state.register_replica(link, ip.to_string(), 7001, 0);
-+    }
-+
-+    fn link_of(state: &ReplState, node: u8) -> Option<u64> {
-+        link_of_replica(state, &id(node), format!("10.0.0.{node}"), 7001)
-+    }
-+
-+    #[tokio::test]
-+    async fn a_manual_failover_finds_a_replicas_link_by_its_node_id() {
-+        for order in [[11, 12], [12, 11]] {
-+            let state = Arc::new(ReplState::new_master());
-+            let hub = start_hub(Arc::clone(&state));
-+            for link in order {
-+                match link {
-+                    11 => attach(&state, 11, Some(1), "203.0.113.1"),
-+                    _ => attach(&state, 12, Some(2), "10.0.0.1"),
-+                }
-+            }
-+            assert_eq!(link_of(&state, 1), Some(11), "{order:?}");
-+            assert_eq!(link_of(&state, 2), Some(12), "{order:?}");
-+            assert_eq!(link_of(&state, 3), None, "{order:?}");
-+
-+            hub.send(HubMsg::Deregister(11)).unwrap();
-+            let (done, settled) = tokio::sync::oneshot::channel();
-+            hub.send(HubMsg::Barrier(done)).unwrap();
-+            settled.await.unwrap();
-+            assert_eq!(link_of(&state, 1), None, "{order:?}");
-+            assert_eq!(link_of(&state, 2), Some(12), "{order:?}");
-+        }
-+        // A reconnected replica reads only its newest link, whichever registered first.
-+        let state = ReplState::new_master();
-+        attach(&state, 22, Some(1), "203.0.113.1");
-+        attach(&state, 21, Some(1), "203.0.113.1");
-+        assert_eq!(link_of(&state, 1), Some(22));
-+    }
-+
-+    #[test]
-+    fn a_manual_failover_finds_a_link_without_a_node_id_
-```
-
-**File**: `src/commands/server.rs` (modified, +30/-1)
-```diff
-@@ -119,6 +119,8 @@ fn replication_and_cluster_config(ctx: &Ctx) -> Vec<(&'static str, String)> {
-             "replica-announced",
-             yes_no(rs.replica_announced.load(Relaxed)),
-         ),
-+        ("replica-announce-ip", rs.replica_announce_ip()),
-+        ("slave-announce-ip", rs.replica_announce_ip()),
-         (
-             "replica-full-sync-guard",
-             rs.full_sync_guard().as_str().to_string(),
-@@ -945,6 +947,11 @@ fn config_set_one(ctx: &mut Ctx, param: &str, value: &str, restoring: bool) -> V
-                 }
-                 _ => Some(resp_error("ERR argument must be 'yes' or 'no'")),
-             },
-+            // Takes effect at the next handshake, as in Redis; the current link stays.
-+            "replica-announce-ip" | "slave-announce-ip" => {
-+                ctx.repl_state.set_replica_announce_ip(value);
-+                Some(resp_simple("OK"))
-+            }
-             "repl-timeout" => match value.parse::<u64>() {
-                 Ok(v) if v >= 1 => {
-                     ctx.repl_state
-@@ -6519,7 +6526,8 @@ pub fn handle(ctx: &mut Ctx, name: &str) -> Option<Vec<u8>> {
-             // Replica sends: REPLCONF listening-port <port>
-             //                REPLCONF capa psync2
-             //                REPLCONF ACK <offset>  (periodic heartbeat)
--            // We accept all subcommands and respond OK. ACKs are read off the
-+            // We accept all subcommands and respond OK, except an
-+            // `ip-address` too long or not fit for `INFO`. ACKs are read off the
-             // replica link itself once the connection has been handed over.
-             // A replica in its handshake from here on: `timeout` leaves it
-             // alone (`ClientRegistry::close_idle`).
-@@ -6537,6 +6545,27 @@ pub fn handle(ctx: &mut Ctx, name: &str) -> Option<Vec<u8>> {
-                         info.replica_listening_port = port;
-                     });
-                 }
-+                if cmd[i].eq_ignore_ascii_case(b"ip-address") {
-+                    let ip = cmd[i + 1];
-+                    if ip.len() >= 256 {
-+                        return Some(resp_error(&format!(
-+                            "ERR REPLCONF ip-address provided by replica instance is too long: \
-+                             {} bytes",
-+                            ip.len()
-+                        )));
+ pub(crate) fn ts_changed_nothing() -> bool {
+     TS_CHANGED_NOTHING.get()
+ }
+@@ -715,6 +728,9 @@ pub(crate) fn renamed(ctx: &Ctx, from: &[u8], to: &[u8]) {
+ pub(crate) fn copied(ctx: &Ctx, to: &[u8], series: &Arc<RwLock<TsInner>>) {
+     let labels: Vec<(String, String)> = {
+         let mut series = series.write();
++        // What was held for its compactions alone goes with them.
++        let visible = series.visible_from();
++        series.trim_before(visible);
+         series.rules.clear();
+         series.source = None;
+         series
+@@ -742,12 +758,22 @@ pub(crate) fn copied(ctx: &Ctx, to: &[u8], series: &Arc<RwLock<TsInner>>) {
+ /// sample is added to it after; the bucket still open is reported only to
+ /// `LATEST` ([`ts_query::open_bucket`]). The open bucket was written as
+ /// samples came, so a reader saw partial values as final (#128).
+-fn after_append(ctx: &Ctx, key: &[u8], series: &Series, ts: u64) {
++///
++/// The series is then trimmed to its retention (`trim`: not for a record of
++/// 1.2.0's `TS.INCRBY`, which did not), and not before: the bucket this
++/// sample closed is aggregated from all its samples, however long ago the
++/// last of them was. A sample that took the place of one at its timestamp
++/// (`replaced`) closed nothing, and the bucket before the open one may have
++/// been trimmed since it closed.
++fn after_append(ctx: &Ctx, key: &[u8], series: &Series, ts: u64, replaced: bool, trim: bool) {
++    let mut has_rules = false;
+     let updates: Vec<BucketUpdate> = {
+         let source = series.read();
+         let Some(&newest) = source.samples.keys().next_back() else {
+             return;
+         };
++        let visible = source.visible_from();
++        has_rules |= !source.rules.is_empty();
+         source
+             .rules
+             .iter()
+@@ -759,8 +785,15 @@ fn after_append(ctx: &Ctx, key: &[u8], series: &Series, ts: u64) {
+                     |t: u64| ts_query::bucket_start(t, rule.align_timestamp, rule.bucket_duration);
+                 let (start, open) = (bucket_of(ts), bucket_of(newest));
+                 let closed = if start < open {
+-                    // A bucket that had closed, changed.
++                    // A bucket that had closed, changed. One that is past
++                    // the retention whole has been trimmed: the compaction
++                    // keeps what it has.
++                    if ts_query::bucket_bounds(start, rule.bucket_duration).1 < visible {
++                        return None;
 +                    }
-+                    let ip = String::from_utf8_lossy(ip).into_owned();
-+                    // Redis takes these, but they would break the `slaveN` line of `INFO`.
-+                    if ip.contains(|c: char| c == ',' || c.is_control()) {
-+                        return Some(resp_error(
-+                            "ERR REPLCONF ip-address provided by replica instance contains a \
-+                             comma or a control character",
-+                        ));
-+                    }
-+                    ctx.client_registry.update(ctx.client_id, |info| {
-+                        info.replica_ip_address = ip;
-+                    });
-+                }
-                 // A cluster replica's node id: its link is told apart by it
-                 // (`replication::links_of_replicas`).
-                 if cmd[i].eq_ignore_ascii_case(b"node-id")
-```
-
-**File**: `src/config.rs` (modified, +27/-4)
-```diff
-@@ -382,6 +382,12 @@ pub struct Config {
-     #[arg(long, default_value_t = 0)]
-     pub replica_announced_port: u16,
- 
-+    /// This replica's announced address (for REPLCONF ip-address), listed by
-+    /// the master in `INFO replication` and `ROLE`. Empty = the address it
-+    /// connects from.
-+    #[arg(long, alias = "slave-announce-ip", default_value = "")]
-+    pub replica_announce_ip: String,
-+
-     /// Where this replica stands when Sentinel picks one to promote (Redis
-     /// `replica-priority`, reported as `slave_priority` by `INFO
-     /// replication`): a lower one goes first, and 0 is never promoted.
-@@ -833,6 +839,7 @@ impl Default for Config {
-             io_model: IoModel::default(),
-             replicaof: None,
-             replica_announced_port: 0,
-+            replica_announce_ip: String::new(),
-             replica_priority: 100,
-             replica_announced: true,
-             requirepass: "".into(),
-@@ -999,6 +1006,7 @@ impl Config {
-             io_model: IoModel::Tokio,
-             replicaof: None,
-             replica_announced_port: 0,
-+            replica_announce_ip: String::new(),
-             replica_priority: 100,
-             replica_announced: true,
-             requirepass: "".to_string(),
-@@ -1350,13 +1358,16 @@ impl Config {
-     pub fn with_values(&self, values: &[(String, String)]) -> Config {
-         let mut config = self.clone();
-         for (name, value) in values {
--            // A password or a user name is taken whole, spaces, quotes and
--            // all; empty unsets it.
-+            // A password, a user name or an announced replica address is
-+            // taken whole, spaces, quotes and all; empty unsets it.
-             let secret = match name.to_ascii_lowercase().as_str() {
-                 "requirepass" => Some(&mut config.requirepass),
-                 "masterauth" | "primaryauth" => Some(&mut config.masterauth),
-                 "masteruser" | "primaryuser" => Some(&mut config.masteruser),
-                 "cluster-bus-secret" => Some(&mut config.cluster_bus_secret),
-+                "replica-announce-ip" | "slave-announce-ip" => {
-+                    Some(&mut config.replica_announce_ip)
-+                }
-                 _ => None,
-             };
-             if let Some(field) = secret {
-@@ -1779,6 +1790,12 @@ impl Config {
-                 self.replica_announced_port
-             ));
-         }
-+        if !self.replica_announce_ip.is_empty() {
-+            out.push_str(&format!(
-+                "replica-announce-ip {}\n",
-+                quote(&self.replica_announce_ip)
-+            ));
-+        }
-         // Read on every start, so kept as the file had it.
-         if !self.preload_file.is_empty() {
-             out.push_str(&format!("preload-file {}\n", quote(&self.preload_file)));
-@@ -2324,6 +2341,9 @@ impl Config {
-             "replica-announced-port" | "replica-announce-port" | "slave-announce-port" => {
-                 set!(replica_announced_port, number(key, one()?)?)
-             }
-+            "replica-announce-ip" | "slave-announce-ip" => {
-+                set!(replica_announce_ip, one()?.to_string())
-+            }
-             "replica-priority" | "slave-priority" => {
-                 let priority: u32 = number(key, one()?)?;
-                 if priority > i32::MAX as u32 {
-@@ -3535,8 +3555,8 @@ mod config_file_tests {
-             repl-backlog-size 1mb\nrepl-backlog-ttl 1\nrepl-diskless-load swapdb\n\
-             hll-write-format redis\n\
-             replica-full-sync-guard off\nreplica-full-sync-guard-ratio 1\n\
--            replica-announced-port 1\nreplica-priority 1\nreplica-announced no\n\
--            replicaof h 1\nstream-idmp-duration 1\n\
-+            replica-announced-port 1\nreplica-announce-ip a\nreplica-priority 1\n\
-+            replica-announced no\nreplicaof h 1\nstream-idmp-duration 1\n\
-             stream-idmp-maxsize 1\nbackupdirname b\nbackup-sealed-ttl 1\npreload-file f\n\
-             tls-port 1\ntls-cert-file f\ntls-key-file f\ntls-ca-cert-file f\n\
-             tls-cluster no\ntls-replication no\ntls-client-cert-file f\ntls-client-key-file f\n\
-@@ -3631,6 +3651,7 @@ mod config_file_tests {
-             dir: tmp.path().join("data dir").to_string_lossy().into_owned(),
-             io_model: IoModel::Tokio,
-             replica_announced_port: 7100,
-+            replica_announce_ip: "10.9.8.7".into(),
-             preload_file: "/backups/seed.kdb".into(),
-             tls_port: 6390,
-             tls_cert_file: "/etc/kividb/server.crt".into(),
-@@ -3651,6 +3672,7 @@ mod config_file_tests {
-         assert_eq!(back.dir, config.dir, "{written}");
-         assert_eq!(back.io_model, IoModel::Tokio, "{written}");
-         assert_eq!(back.replica_announced_port, 7100, "{written}");
-+        assert_eq!(back.replica_announce_ip, "10.9.8.7", "{written}");
-         assert_eq!(back.preload_file, config.preload_file, "{written}");
-         assert_eq!(back.tls_port, 6390, "{written}");
-         assert_
-```
-
-**File**: `src/replication/mod.rs` (modified, +31/-16)
-```diff
-@@ -220,6 +220,8 @@ pub struct ReplState {
-     /// promoted, and `replica_announced`).
-     pub replica_priority: AtomicU32,
-     pub replica_announced: AtomicBool,
-+    /// `replica-announce-ip`, sent to the master with `REPLCONF ip-address`.
-+    replica_announce_ip: RwLock<String>,
-     /// Set by a shutdown once no command runs: nothing more goes into the
-     /// write stream, not even the replica `PING` or a key that expires. See
-     /// [`end_stream_for_shutdown`].
-@@ -855,6 +857,7 @@ impl ReplState {
-             shutdown_timeout_secs: AtomicU64::new(10),
-             replica_priority: AtomicU32::new(100),
-             replica_announced: AtomicBool::new(true),
-+            replica_announce_ip: RwLock::new(String::new()),
-             stream_closed: AtomicBool::new(false),
-             hll_write_redis: AtomicBool::new(false),
-             min_replicas_to_write: AtomicU32::new(0),
-@@ -1254,6 +1257,21 @@ impl ReplState {
+                     start
++                } else if replaced {
++                    return None;
+                 } else {
+                     // The open one: if this is its first sample, the one
+                     // before it has just closed.
+@@ -782,9 +815,65 @@ fn after_append(ctx: &Ctx, key: &[u8], series: &Series, ts: u64) {
              .collect()
-     }
+     };
+     update_compactions(ctx, key, updates);
++    if trim && has_rules {
++        trim_by_buckets(series, ts);
++    }
+     ctx.wait_table.notify_signal(key);
+ }
  
-+    /// The replica links attached now, for [`links_of_replicas`].
-+    pub fn replica_links(&self) -> Vec<LinkSeen> {
-+        let ids = self.replica_node_ids.lock();
-+        self.replica_peers
-+            .lock()
++/// Trim a series that has compactions to its retention, with `newest` its
++/// newest sample: up to the start of the first bucket that reaches into the
++/// retention's window, of any of its rules. A bucket is held whole until all
++/// of it is past the retention, the open one among them, whatever the
++/// retention, so it is always aggregated from all its samples. Readers are
++/// given what the retention keeps (`TsInner::visible_from`).
++fn trim_by_buckets(series: &Series, newest: u64) {
++    let (first, before) = {
++        let series = series.read();
++        let window = series.window_start(newest);
++        if window == 0 {
++            return;
++        }
++        let first = series
++            .rules
 +            .iter()
-+            .map(|(id, ip, port)| LinkSeen {
-+                id: *id,
-+                ip: ip.clone(),
-+                port: *port,
-+                node_id: ids.get(id).cloned(),
++            .filter(|rule| rule.bucket_duration > 0)
++            .map(|rule| {
++                let start =
++                    ts_query::bucket_start(window, rule.align_timestamp, rule.bucket_duration);
++                start.max(0) as u64
 +            })
-+            .collect()
-+    }
-+
-     /// On a thread that may block (off the runtime, holding no gate or
-     /// lock): wait until each replica in `required` has a link to this
-     /// master, online, that has acknowledged everything written before now,
-@@ -1275,19 +1293,6 @@ impl ReplState {
-         deadline: std::time::Instant,
-     ) -> Result<(), ReplicaBehind> {
-         let pause = || std::thread::sleep(std::time::Duration::from_millis(1));
--        let seen_links = || -> Vec<LinkSeen> {
--            let ids = self.replica_node_ids.lock();
--            self.replica_peers
--                .lock()
--                .iter()
--                .map(|(id, ip, port)| LinkSeen {
--                    id: *id,
--                    ip: ip.clone(),
--                    port: *port,
--                    node_id: ids.get(id).cloned(),
--                })
--                .collect()
--        };
-         let attached_from = |links: &[LinkSeen]| {
-             links
++            .min()
++            .unwrap_or(window);
++        let mut older = series.samples.range(..first).rev();
++        let Some(last) = older.next() else {
++            return;
++        };
+```
+
+**File**: `src/commands/ts_query.rs` (modified, +22/-16)
+```diff
+@@ -225,15 +225,16 @@ pub(super) fn bucket_start(ts: u64, align: u64, bucket: u64) -> i128 {
+     ts as i128 - offset
+ }
+ 
+-/// The nearest sample with a real value strictly before `ts`.
+-fn sample_before(series: &TsInner, ts: i128) -> Option<(u64, f64)> {
+-    if ts <= 0 {
++/// The nearest sample with a real value strictly before `ts`, from `oldest`
++/// on.
++fn sample_before(series: &TsInner, ts: i128, oldest: u64) -> Option<(u64, f64)> {
++    if ts <= oldest as i128 {
+         return None;
+     }
+     let ts = ts.min(u64::MAX as i128) as u64;
+     series
+         .samples
+-        .range(..ts)
++        .range(oldest..ts)
+         .rev()
+         .find(|(_, v)| !v.is_nan())
+         .map(|(t, v)| (*t, *v))
+@@ -366,13 +367,15 @@ pub(super) fn reduce_values(agg: &TsAggregation, values: &[f64], empty_is_nan: b
+ }
+ 
+ /// `agg` over the samples of one bucket `[start, end)` of `series`.
+-/// `samples` may be empty (an `EMPTY` bucket).
+-pub(super) fn aggregate_bucket(
++/// `samples` may be empty (an `EMPTY` bucket). No sample before `oldest` is
++/// looked at: for a reader, `TsInner::visible_from`.
++fn aggregate_bucket(
+     agg: &TsAggregation,
+     samples: &[(u64, f64)],
+     series: &TsInner,
+     start: i128,
+     end: i128,
++    oldest: u64,
+ ) -> f64 {
+     if *agg == TsAggregation::Twa {
+         let points: Vec<(u64, f64)> = samples
+@@ -384,7 +387,7 @@ pub(super) fn aggregate_bucket(
+             &points,
+             start,
+             end,
+-            sample_before(series, start),
++            sample_before(series, start, oldest),
+             sample_from(series, end),
+         );
+     }
+@@ -395,7 +398,9 @@ pub(super) fn aggregate_bucket(
+             | TsAggregation::CountNan
+             | TsAggregation::CountAll => 0.0,
+             // The value still standing when the bucket began.
+-            TsAggregation::Last => sample_before(series, start).map_or(f64::NAN, |(_, v)| v),
++            TsAggregation::Last => {
++                sample_before(series, start, oldest).map_or(f64::NAN, |(_, v)| v)
++            }
+             _ => f64::NAN,
+         };
+     }
+@@ -428,7 +433,7 @@ pub(super) fn bucket_value(
+     let end = start + rule.bucket_duration as i128;
+     (
+         first,
+-        aggregate_bucket(&rule.aggregation, &samples, source, start, end),
++        aggregate_bucket(&rule.aggregation, &samples, source, start, end, 0),
+     )
+ }
+ 
+@@ -463,7 +468,8 @@ pub(super) fn query_series(
+     to: Option<u64>,
+     open: Option<(u64, f64)>,
+ ) -> Result<Vec<Row>, Vec<u8>> {
+-    let lo = from.unwrap_or(0);
++    let oldest = series.visible_from();
++    let lo = from.unwrap_or(0).max(oldest);
+     let hi = to.unwrap_or(u64::MAX);
+     if lo > hi {
+         return Ok(Vec::new());
+@@ -504,7 +510,7 @@ pub(super) fn query_series(
+     if opts.empty {
+         // Every bucket the query covers within the series' own lifetime —
+         // none before its first sample or after its last.
+-        let earliest = series.samples.keys().next().copied();
++        let earliest = series.samples.range(oldest..).next().map(|(&ts, _)| ts);
+         let latest = series.samples.keys().next_back().copied();
+         if let (Some(earliest), Some(latest)) = (earliest, latest) {
+             let (lo, hi) = (lo.max(earliest), hi.min(latest));
+@@ -538,7 +544,7 @@ pub(super) fn query_series(
+             .clamp(0, u64::MAX as i128) as u64;
+             let values = aggregators
                  .iter()
-@@ -1312,7 +1317,7 @@ impl ReplState {
-                         return Err(ReplicaBehind {
-                             index: 0,
-                             linked: None,
--                            attached_from: attached_from(&seen_links()),
-+                            attached_from: attached_from(&self.replica_links()),
-                         });
-                     }
-                     pause();
-@@ -1323,7 +1328,7 @@ impl ReplState {
-         let mut targets: std::collections::HashMap<u64, (Arc<ReplicaProgress>, u64)> =
-             std::collections::HashMap::new();
-         loop {
--            let mut links = seen_links();
-+            let mut links = self.replica_links();
-             {
-                 let live = self.replica_progress.lock();
-                 targets.retain(|id, _| live.contains_key(id));
-@@ -1353,7 +1358,7 @@ impl ReplState {
-                 return Err(ReplicaBehind {
-                     index,
-                     linked: Some(!of[index].ids.is_empty()),
--                    attached_from: attached_from(&seen_links()),
-+                    attached_from: attached_from(&self.replica_links()),
-                 });
-             }
-             pause();
-@@ -1540,6 +1545,15 @@ impl ReplState {
-         *self.requirepass.write() = password.to_string();
+-                .map(|agg| aggregate_bucket(agg, &samples, series, start, end))
++                .map(|agg| aggregate_bucket(agg, &samples, series, start, end, oldest))
+                 .collect();
+             (reported, values)
+         })
+@@ -1228,7 +1234,7 @@ pub(super) fn ts_read(ctx: &mut Ctx) -> Option<Vec<u8>> {
+             let (earliest, latest) = series.as_ref().map_or((None, None), |s| {
+                 let s = s.read();
+                 (
+-                    s.samples.keys().next().copied(),
++                    s.samples.range(s.visible_from()..).next().map(|(&t, _)| t),
+                     s.samples.keys().next_back().copied(),
+                 )
+             });
+@@ -1252,9 +1258,9 @@ pub(super) fn ts_read(ctx: &mut Ctx) -> Option<Vec<u8>> {
+         let limit = max_count.unwrap_or(usize::MAX);
+         // One more than a blocked reader needs is never required, but the
+         // reply is capped by max_count, not by min_count.
+-        s.read()
+-            .samples
+-            .range(cursor..)
++        let s = s.read();
++        s.samples
++            .range(cursor.max(s.visible_from())..)
+             .take(limit)
+             .map(|(ts, v)| (*ts, *v))
+             .collect()
+```
+
+**File**: `src/snapshot.rs` (modified, +31/-2)
+```diff
+@@ -1317,8 +1317,16 @@ fn write_series(w: &mut impl Write, inner: &TsInner, links: &mut SeriesLinks) ->
+     } else {
+         TAG_TIMESERIES
+     }])?;
+-    w.write_all(&(inner.samples.len() as u32).to_le_bytes())?;
+-    for (ts, val) in inner.samples.iter() {
++    // What is held for the compactions alone goes where they go: not in a
++    // `DUMP`, but for a slot migration, which makes them again.
++    let whole = linked || WHOLE_SERIES.get();
++    let (from, held) = if whole {
++        (0, 0)
++    } else {
++        (inner.visible_from(), inner.held_back())
++    };
++    w.write_all(&((inner.samples.len() - held) as u32).to_le_bytes())?;
++    for (ts, val) in inner.samples.range(from..) {
+         w.write_all(&ts.to_le_bytes())?;
+         w.write_all(&val.to_bits().to_le_bytes())?;
+     }
+@@ -8001,6 +8009,27 @@ pub fn dump_payload(value: &KiviDBValue) -> io::Result<Vec<u8>> {
+     Ok(out)
+ }
+ 
++thread_local! {
++    /// Set while [`dump_payload_to_move`] writes a payload.
++    static WHOLE_SERIES: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
++}
++
++/// [`dump_payload`] for a time series an atomic slot migration moves with
++/// its compactions: it goes with the samples it holds for them alone
++/// (`TsInner::visible_from`), as the migration makes its rules again on the
++/// destination.
++pub fn dump_payload_to_move(value: &KiviDBValue) -> io::Result<Vec<u8>> {
++    struct Reset;
++    impl Drop for Reset {
++        fn drop(&mut self) {
++            WHOLE_SERIES.set(false);
++        }
++    }
++    WHOLE_SERIES.set(true);
++    let _reset = Reset;
++    dump_payload(value)
++}
++
+ /// Parse a `DUMP` payload back into a value. `None` if the payload is
+ /// truncated, fails its checksum, or does not decode.
+ ///
+```
+
+---
+
+### Incident Patch 2: `e8de6b79` (2026-12-27)
+**Commit Message**: TS.DEL brings a series' compactions up to date (#1252)
+
+Fixes #1249.
+
+**File**: `CHANGELOG.md` (modified, +8/-0)
+```diff
+@@ -104,6 +104,14 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+ 
+ ### Fixed
+ 
++- **`TS.DEL` brings a series' compactions up to date.** A closed bucket
++  that samples are deleted from is aggregated again from those it has left,
++  and removed when it has none. When the newest samples are deleted, the
++  bucket that is open again leaves the compaction until it closes. This is
++  as in Redis 8.12. A command that needs samples the series' retention has
++  trimmed, to aggregate a bucket again, is refused. A range that ends before
++  it starts deletes nothing, and the reply is 0
++  ([#1249](https://github.com/kividbio/kividb/issues/1249)).
+ - **Vector sets: `VSIM`'s scores and attributes in full.** Over RESP2,
+   `WITHSCORES` gives each score in full (`0.8535534143447876`, `1`) rather than
+   with six decimals, and `WITHATTRIBS` a null for an element without attributes
+```
+
+**File**: `COMMANDS.md` (modified, +1/-1)
+```diff
+@@ -737,7 +737,7 @@ KiviDB implements the RedisTimeSeries command surface. Time series are stored na
+ |---------|--------|-------------|
+ | `TS.CREATE` | `TS.CREATE key [RETENTION ms] [ENCODING COMPRESSED\|UNCOMPRESSED] [CHUNK_SIZE size] [DUPLICATE_POLICY BLOCK\|FIRST\|LAST\|MIN\|MAX\|SUM] [IGNORE maxTimeDiff maxValDiff] [LABELS label value ...]` | Create a new time series. ENCODING is accepted but ignored — storage is always BTreeMap. `CHUNK_SIZE` is a multiple of 8 from 48 to 1048576; it is reported by `TS.INFO`. Without `DUPLICATE_POLICY`, a series (made here or by `TS.ADD`) takes `ts-duplicate-policy`: `last` unless set; RedisTimeSeries's default is `block`. `IGNORE` suppresses duplicate/near-duplicate samples within the given time and value thresholds. See [Time series options](#time-series-options) |
+ | `TS.ALTER` | `TS.ALTER key [RETENTION ms] [CHUNK_SIZE size] [DUPLICATE_POLICY policy] [IGNORE maxTimeDiff maxValDiff] [LABELS label value ...]` | Update retention, chunk size, duplicate policy, ignore thresholds, or labels; what is given is set, `RETENTION 0` and `LABELS` with no pairs too. Updating labels atomically rebuilds the label index |
+-| `TS.DEL` | `TS.DEL key fromTimestamp toTimestamp` | Delete all samples in the inclusive timestamp range. Returns the count of deleted samples |
++| `TS.DEL` | `TS.DEL key fromTimestamp toTimestamp` | Delete all samples in the inclusive timestamp range. Returns the count of deleted samples. The compactions of the series (`TS.CREATERULE`) follow: a bucket is aggregated again from the samples it has left, or removed when it has none. Refused when that needs samples the series' `RETENTION` has trimmed: for a bucket that starts before what the retention keeps, or when deleting the newest samples would open such a bucket again |
+ 
+ ### Adding samples
+ 
+```
+
+**File**: `src/aof.rs` (modified, +47/-0)
+```diff
+@@ -7043,6 +7043,53 @@ mod ts_option_replay_tests {
+         assert_eq!(series("b").samples.get(&0), Some(&1.0));
      }
  
-+    /// The current `replica-announce-ip` (empty: none).
-+    pub fn replica_announce_ip(&self) -> String {
-+        self.replica_announce_ip.read().clone()
++    /// `TS.DEL` as 1.3.1 logged it, where this version refuses it: the
++    /// samples go, a bucket that starts before what the retention keeps
++    /// stays as it is, and those after the newest sample left go (#1249).
++    #[test]
++    fn a_ts_del_past_the_retention_replays() {
++        let mut records = vec![
++            vec!["TS.CREATE", "s", "RETENTION", "15"],
++            vec!["TS.CREATE", "d"],
++            vec!["TS.CREATERULE", "s", "d", "AGGREGATION", "sum", "10"],
++            vec!["TS.ADD", "s", "12", "4"],
++            vec!["TS.ADD", "s", "15", "6"],
++            vec!["TS.ADD", "s", "17", "1"],
++            vec!["TS.ADD", "s", "18", "2"],
++            vec!["TS.ADD", "s", "23", "7"],
++            vec!["TS.ADD", "s", "31", "8"],
++        ];
++        let samples = |records: &[Vec<&str>], key: &str| {
++            let store = replayed(records);
++            let shard = crate::store::get_shard(&store[0], key);
++            let map = shard.read();
++            match map.get(key.as_bytes()) {
++                Some(ValueRef::TimeSeries(inner)) => inner
++                    .read()
++                    .samples
++                    .iter()
++                    .map(|(t, v)| (*t, *v))
++                    .collect::<Vec<_>>(),
++                _ => panic!("{key} is not a series"),
++            }
++        };
++        assert_eq!(samples(&records, "d"), [(10, 13.0), (20, 7.0)]);
++        records.push(vec!["TS.DEL", "s", "17", "17"]);
++        assert_eq!(samples(&records, "s"), [(18, 2.0), (23, 7.0), (31, 8.0)]);
++        assert_eq!(samples(&records, "d"), [(10, 13.0), (20, 7.0)]);
++        records.push(vec!["TS.DEL", "s", "23", "31"]);
++        assert_eq!(samples(&records, "s"), [(18, 2.0)]);
++        assert_eq!(samples(&records, "d"), [(10, 13.0)]);
++
++        // With the window back before the bucket, the command did change the
++        // compaction where it ran: here too, whatever was trimmed here.
++        records.truncate(9);
++        records.push(vec!["TS.DEL", "s", "31", "31"]);
++        assert_eq!(samples(&records, "d"), [(10, 13.0)]);
++        records.push(vec!["TS.DEL", "s", "17", "17"]);
++        assert_eq!(samples(&records, "d"), [(10, 2.0)]);
 +    }
 +
-+    pub fn set_replica_announce_ip(&self, ip: &str) {
-+        *self.replica_announce_ip.write() = ip.to_string();
-+    }
+     #[test]
+     fn options_replay_as_they_ran() {
+         let (store, index) = replayed_with_index(&[
+```
+
+**File**: `src/commands/ctx.rs` (modified, +3/-1)
+```diff
+@@ -121,7 +121,9 @@ pub struct Ctx<'a> {
+     /// When true, skip the cluster slot ownership check. Set to true only
+     /// by the replica applier — incoming writes from the master are
+     /// already-validated, so the replica must apply them regardless of
+-    /// what it locally thinks the slot ownership is.
++    /// what it locally thinks the slot ownership is — and by a slot import
++    /// for the writes its source sends (`syncslots_apply`), which the source
++    /// has applied: a command that may refuse them asks this.
+     pub bypass_cluster_check: bool,
+     /// True only when applying replicated commands from the master stream.
+     /// Normal clients attached to a replica must not mutate data (read-only replica).
+```
+
+**File**: `src/commands/handler.rs` (modified, +3/-2)
+```diff
+@@ -3030,8 +3030,9 @@ fn changed_nothing(name: &str, cmd: &[&[u8]], result: &[u8]) -> bool {
+         // reply is a timestamp (an array of them), which does not say so.
+         "TS.ADD" | "TS.MADD" => crate::commands::ts::ts_changed_nothing(),
+         // `BLESS SET` of a key kept out of eviction already, `BLESS CLEAR`
+-        // of one that is not.
+-        "BLESS" => zero,
++        // of one that is not. `TS.DEL` of no sample: 1.3.1 and earlier
++        // cannot apply one whose range ends before it starts.
++        "BLESS" | "TS.DEL" => zero,
+         _ => popped_nothing(name, result),
+     }
+ }
+```
+
+**File**: `src/commands/ts.rs` (modified, +164/-34)
+```diff
+@@ -743,7 +743,7 @@ pub(crate) fn copied(ctx: &Ctx, to: &[u8], series: &Arc<RwLock<TsInner>>) {
+ /// `LATEST` ([`ts_query::open_bucket`]). The open bucket was written as
+ /// samples came, so a reader saw partial values as final (#128).
+ fn after_append(ctx: &Ctx, key: &[u8], series: &Series, ts: u64) {
+-    let updates: Vec<(String, u64, f64)> = {
++    let updates: Vec<BucketUpdate> = {
+         let source = series.read();
+         let Some(&newest) = source.samples.keys().next_back() else {
+             return;
+@@ -772,33 +772,64 @@ fn after_append(ctx: &Ctx, key: &[u8], series: &Series, ts: u64) {
+                     bucket_of(before)
+                 };
+                 let (first, value) = ts_query::bucket_value(&source, rule, closed);
+-                Some((rule.dest_key.clone(), first, value))
++                Some(BucketUpdate {
++                    dest: rule.dest_key.clone(),
++                    set: vec![(first, value)],
++                    remove: Vec::new(),
++                    reopened: None,
++                })
+             })
+             .collect()
+     };
+-    // A rule whose destination is gone, or names another source (it was
+-    // replaced, by `RESTORE … REPLACE` among others), is dead: passed over,
+-    // and left in the list (see `live_links`) (#593).
++    update_compactions(ctx, key, updates);
++    ctx.wait_table.notify_signal(key);
++}
 +
-     /// A master-role state carrying the replication settings from `config`.
-     pub fn from_config(config: &crate::config::Config) -> Self {
-         let state = Self::new_master();
-@@ -1574,6 +1588,7 @@ impl ReplState {
-         state.set_master_user(&config.masteruser);
-         state.set_master_auth(&config.masterauth);
-         state.set_requirepass(&config.requirepass);
-+        state.set_replica_announce_ip(&config.replica_announce_ip);
-         state
-             .backlog_size
-             .store(config.repl_backlog_size, Ordering::Relaxed);
++/// What one compaction (`dest`, by name) takes from a change to its source.
++struct BucketUpdate {
++    dest: String,
++    /// Closed buckets, by their first timestamp, and their values.
++    set: Vec<(u64, f64)>,
++    /// Buckets with no samples left.
++    remove: Vec<u64>,
++    /// The first timestamp of the source's open bucket, when an earlier
++    /// bucket became the open one: it and all after it leave the compaction.
++    reopened: Option<u64>,
++}
++
++/// Write `updates` to the compactions of the series at `key`, and wake who
++/// waits in `TS.READ` on one that was given a bucket.
++///
++/// A rule whose destination is gone, or names another source (it was
++/// replaced, by `RESTORE … REPLACE` among others), is dead: passed over,
++/// and left in the list (see `live_links`) (#593).
++fn update_compactions(ctx: &Ctx, key: &[u8], updates: Vec<BucketUpdate>) {
+     let name = crate::key_bytes::text_of(key);
+-    for (rule_dest, bucket, value) in updates {
+-        // A rule names its destination (`key_bytes::text_of`).
+-        let dest_key = crate::key_bytes::bytes_of(&rule_dest);
+-        let Some(dest) = series_named(ctx, &rule_dest) else {
++    for update in updates {
++        let Some(dest) = series_named(ctx, &update.dest) else {
+             continue;
+         };
+         if dest.read().source.as_deref() != Some(&*name) {
+             continue;
+         }
++        let wrote = !update.set.is_empty();
+         {
+             let mut dest = dest.write();
+-            dest.samples.insert(bucket, value);
+-            if dest.last_ts.is_none_or(|last| bucket > last) {
+-                dest.last_ts = Some(bucket);
++            for at in update.remove {
++                dest.samples.remove(&at);
+             }
++            if let Some(from) = update.reopened {
++                dest.samples.split_off(&from);
++            }
++            dest.samples.extend(update.set);
++            dest.last_ts = dest.samples.keys().next_back().copied();
++        }
++        if wrote {
++            // A rule names its destination (`key_bytes::text_of`).
++            ctx.wait_table
++                .notify_signal(&crate::key_bytes::bytes_of(&update.dest));
+         }
+-        ctx.wait_table.notify_signal(&dest_key);
+     }
+-    ctx.wait_table.notify_signal(key);
+ }
+ 
+ // ── Main dispatcher ───────────────────────────────────────────────────────────
+@@ -1211,6 +1242,19 @@ fn ts_incrby(ctx: &mut Ctx, sign: f64) -> Option<Vec<u8>> {
+ 
+ // ── TS.DEL ────────────────────────────────────────────────────────────────────
+ 
++/// `TS.DEL key from to`. The series' compactions follow, as in
++/// RedisTimeSeries (#1249): each closed bucket samples were deleted from is
++/// aggregated again from those it has left, or removed when it has none. If
++/// the newest samples went, the bucket that holds the newest one left is
++/// open again: it leaves the compaction until it closes.
++///
++/// A bucket that reaches back past the retention cannot be aggregated again,
++/// its older samples being gone: a command that deletes from one, or would
++/// open one again, is refused. RedisTimeSeries refuses the first; the second
++/// it can do while it still holds the samples past the retention, which are
++/// not kept here. A record of a version that did not refuse it (from the
++/// AOF, a master, or the source of a slot migration) is applied, and leaves
++/// such a bucket as it is, as that version did.
+ fn ts_del(ctx: &mut Ctx) -> Option<Vec<u8>> {
+     let cmd = &ctx.cmd;
+     if cmd.len() != 4 {
+@@ -1234,31 +1278,117 @@ fn ts_del(ctx: &mut Ctx) -> Option<Vec<u8>> {
+         None => retur
+```
+
+**File**: `src/types.rs` (modified, +12/-0)
+```diff
+@@ -617,6 +617,14 @@ pub struct TsInner {
+     /// Max timestamp ever seen (for TS.GET and INCRBY/DECRBY).
+     pub last_ts: Option<u64>,
+ 
++    /// Just after the newest sample the retention has trimmed: it stays when
++    /// `TS.DEL` of the newest samples or a longer retention moves the
++    /// retention's window back. 0 if none was, and for a series that was
++    /// loaded (snapshot, full sync, `RESTORE`): the window alone says it
++    /// then. So a replica's can differ from its master's, and it decides
++    /// only what a client's command may do.
++    pub trimmed_to: u64,
++
+     /// The series this one is a compaction of (`TS.CREATERULE`): `sourceKey`
+     /// in `TS.INFO`, and where `LATEST` finds the bucket still open (#128).
+     /// By name: `key_bytes::text_of` of its key.
+@@ -639,6 +647,7 @@ impl TsInner {
+             labels: Labels::default(),
+             rules: Vec::new(),
+             last_ts: None,
++            trimmed_to: 0,
+             source: None,
+             ignore_max_time_diff: 0,
+             ignore_max_val_diff: 0.0,
+@@ -707,6 +716,9 @@ impl TsInner {
+                 // split_off gives us O(log N) to find the cutoff point,
+                 // then we discard the left side
+                 let keep = self.samples.split_off(&(cutoff + 1));
++                if let Some((&newest, _)) = self.samples.last_key_value() {
++                    self.trimmed_to = self.trimmed_to.max(newest + 1);
++                }
+                 self.samples = keep;
+             }
+         }
+```
+
+**File**: `tests/packed_hashes.rs` (modified, +7/-6)
+```diff
+@@ -1416,17 +1416,18 @@ fn a_hash_that_gets_its_first_field_ttl_mid_growth_is_still_finished() {
+         let reply = c.read();
+         assert!(!matches!(reply, Resp::Error(_)), "{cmd}: {reply:?}");
+         assert_eq!(c.encoding(key), "hashtable");
+-        let mid = c.cmd(&["MEMORY", "USAGE", key]).int();
+-        // The old array of 2^15 groups is 2 MiB: it goes within seconds.
++        // 16.5 MB with both arrays, 13.9 MB once the old one is gone, which
++        // takes seconds at most and may be before this looks first.
++        let finished = 15_000_000;
+         let deadline = Instant::now() + Duration::from_secs(20);
+-        let mut now = mid;
+-        while now > mid - (1 << 20) && Instant::now() < deadline {
++        let mut now = c.cmd(&["MEMORY", "USAGE", key]).int();
++        while now > finished && Instant::now() < deadline {
+             thread::sleep(Duration::from_millis(100));
+             now = c.cmd(&["MEMORY", "USAGE", key]).int();
+         }
+         assert!(
+-            now <= mid - (1 << 20),
+-            "{cmd}: MEMORY USAGE {mid} after the growth began, still {now} 20 s later"
++            now <= finished,
++            "{cmd}: MEMORY USAGE still {now} 20 s after the growth began"
+         );
+         assert_eq!(c.cmd(&["HLEN", key]).int(), (n + 1) as i64);
+     }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1240** (2026-12-22): A full sync from Redis waits for as long as the snapshot takes (@murtazayusuf)
-- **PR #1238** (2026-12-22): Replies compared with Redis 8.12: vector sets, search, ACL and a few commands (part of #1200, #1135, #1139) (@murtazayusuf)
-- **PR #1237** (2026-12-22): Replication: role changes inside EXEC during a full sync or a save; hashes: the first field TTL (@murtazayusuf)
-- **PR #1236** (2026-12-21): AOF: the turn-over moves the log aside before the new log takes its name; a start stops on a new log without its old log (@murtazayusuf)
-- **PR #1235** (2026-12-21): Add a GitHub Action at the root: uses: kividbio/kividb@<ref> (@murtazayusuf)
-- **PR #1234** (2026-12-21): Tests: the chosen-slowly tests send their command on eight connections (@murtazayusuf)
+- **PR #1253** (2026-12-27): Time series: a compaction gets every sample of its buckets, whatever the retention (@murtazayusuf)
+- **PR #1252** (2026-12-27): TS.DEL brings a series' compactions up to date (@murtazayusuf)
+- **PR #1250** (2026-12-27): 1.3.1 on master: version, changelog, results; release steps for the operator and docs (@murtazayusuf)
+- **PR #1248** (2026-12-25): Vector index: searches stay on the workers beside transactions that write to a FLAT index (@murtazayusuf)
+- **PR #1246** (2026-12-24): Scripts and MGET: fewer instructions a command (@murtazayusuf)
+- **PR #1245** (2026-12-24): Suite machines: the 8-CPU ones take only the suites that need more than 4 (@murtazayusuf)
 
 ---
 
@@ -2089,13 +2405,13 @@ Co-authored-by: murtazayusuf <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. replica-announce-ip reporting in replication
+## X. Time series: a compaction gets every sample of its buckets, whatever the retenti
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kividbio/kividb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4d6c666d`: replica-announce-ip reporting in replication. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3af10f5c`: Time series: a compaction gets every sample of its buckets, whatever the retention. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2103,17 +2419,21 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- **`replica-announce-ip` takes effect.** The replica sends the address to
-  its master when it connects (`REPLCONF ip-address`), and `INFO replication`
-  and `ROLE` list the replica by it, so Sentinel reaches a replica behind NAT
-  or port mapping (#1157). A `replica-announce-ip` already in a configuration
-  file takes effect with this version. After a `CONFIG SET`, the new address
-  is sent when the replica next connects. The master refuses an address of
-  256 bytes or more, as Redis does, and one with a comma or a control
-  character, which Redis takes; the replica then replicates all the same,
-  listed by the address it connects from. `CLUSTER FAILOVER` finds the
-  replica's link by its node id.
-
+- **A time series compaction gets every sample of its buckets, whatever the
+  series' `RETENTION`.** A bucket is aggregated before the series is trimmed,
+  and a series with compaction rules holds each bucket that reaches into its
+  retention whole, so a bucket's value is the same as without a retention:
+  with one shorter than the bucket, in a series quiet for longer than its
+  retention, and after a late sample. Readers see only what the retention
+  keeps. It takes the memory of at most one bucket more than the retention for
+  each series with rules: little when the retention is many buckets, and most
+  of it when it is shorter than one.
+  A sample a second kept for an hour and compacted by the day takes 1.4 MB
+  instead of 58 KB. Buckets closed by an earlier version keep the value they
+  have, so in a rolling upgrade a master and a replica of different versions
+  can hold different values.
+- **`WATCH` and client tracking see a compaction change** when a write to its
+  source changes it.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2123,7 +2443,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4d6c666d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3af10f5c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

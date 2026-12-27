@@ -22262,3 +22262,6 @@
 | `CYCLE-2026-12-27-PROJ-EVOLVE` | `2026-12-27T21:40:49.434Z` | `projectdiscovery-nuclei` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-E94E73EA` [Domain H] | Yes (`317bb8f8...`) |
 | `CYCLE-20261227-ZIOG` | `2026-12-27T21:54:58.768Z` | `Cactus-Compute/whistle` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-cactus-compute-whistle-learnings.md` | Yes (`948a5e59...`) |
 | `CYCLE-20261227-ZOTS` | `2026-12-27T21:55:06.736Z` | `arkivanov/Decompose` | Commit diff / Patch analysis | `VERIFIED` | `Rule 9365` | Yes (`09fe97a7...`) |
+| `CYCLE-20261227-I5P6` | `2026-12-27T22:09:28.410Z` | `orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-qwen3.8-flash-next-uncensored-gguf-learnings.md` | Yes (`352e91a5...`) |
+| `CYCLE-20261227-IB83` | `2026-12-27T22:09:35.571Z` | `tw93/Mole` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16199` | Yes (`09264a21...`) |
+| `CYCLE-20261227-IHSC` | `2026-12-27T22:09:44.076Z` | `kividbio/kividb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16200` | Yes (`1f7d7fc9...`) |

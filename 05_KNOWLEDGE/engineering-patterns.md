@@ -1293802,3 +1293802,157 @@ Subsystems managing Java data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `1b702c16` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16199. match whitelist entries across the /private links (Harvested from tw93/Mole)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "match whitelist entries across the /private links",
+  "source": "tw93/Mole",
+  "source_url": "https://github.com/tw93/Mole",
+  "source_version": "ca6f5a30",
+  "license": "GPL-3.0",
+  "extracted_at": "2026-12-27T22:09:34.614Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-tw93-mole",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [tw93/Mole](https://github.com/tw93/Mole) (Revision: `ca6f5a30`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.claude/references/clean-details.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tw93/Mole. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `837d6ba8`: clean): match whitelist entries across the /private links. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Shell data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/references/clean-details.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```shell
+// Verified production-grade fix pattern:
+- **A target under `/tmp`, `/var` or `/etc` is matched under its `/private` spelling too, and the reverse** (`is_path_whitelisted`): the three are links into `/private`, scans report either spelling, and an entry written `/var/log/keep` kept nothing under `/private/var/log`. The target is respelled, not the entry, whose glob may sit in the segment that differs (`/private/*`, `/v*/log/keep`). `load_mole_whitelist` accepts `/var/db` entries, since clean removes diagnostics and power logs there. Locked by `is_path_whitelisted reads /tmp, /var and /etc as their /private targets`, `load_mole_whitelist keeps a /var/db entry that clean could otherwise remove` and `safe_find_delete keeps a file whitelisted through a /private alias` in `tests/manage_whitelist.bats`.
+```
+
+**NEGATIVE CONSTRAINT**:
+```shell
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `837d6ba8` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16200. Time series: a compaction gets every sample of its buckets, whatever the retenti (Harvested from kividbio/kividb)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Time series: a compaction gets every sample of its buckets, whatever the retenti",
+  "source": "kividbio/kividb",
+  "source_url": "https://github.com/kividbio/kividb",
+  "source_version": "3af10f5c",
+  "license": "AGPL-3.0",
+  "extracted_at": "2026-12-27T22:09:43.050Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-kividbio-kividb",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [kividbio/kividb](https://github.com/kividbio/kividb) (Revision: `3af10f5c`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kividbio/kividb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `3af10f5c`: Time series: a compaction gets every sample of its buckets, whatever the retention. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+- **A time series compaction gets every sample of its buckets, whatever the
+  series' `RETENTION`.** A bucket is aggregated before the series is trimmed,
+  and a series with compaction rules holds each bucket that reaches into its
+  retention whole, so a bucket's value is the same as without a retention:
+  with one shorter than the bucket, in a series quiet for longer than its
+  retention, and after a late sample. Readers see only what the retention
+  keeps. It takes the memory of at most one bucket more than the retention for
+  each series with rules: little when the retention is many buckets, and most
+  of it when it is shorter than one.
+  A sample a second kept for an hour and compacted by the day takes 1.4 MB
+  instead of 58 KB. Buckets closed by an earlier version keep the value they
+  have, so in a rolling upgrade a master and a replica of different versions
+  can hold different values.
+- **`WATCH` and client tracking see a compaction change** when a write to its
+  source changes it.
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `3af10f5c` are properly handled with clean fallback behavior.

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tw93-mole-learnings.md`  
 > **Source**: github ([https://github.com/tw93/Mole](https://github.com/tw93/Mole))  
-> **Source Version**: `2b025016`  
+> **Source Version**: `ca6f5a30`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T23:03:29.266Z  
+> **Timestamp**: 2026-12-27T22:09:33.669Z  
 > **Learning ID**: `learn-github-tw93-mole`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tw93-mole-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tw93/Mole](https://github.com/tw93/Mole))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T23:03:29.261Z  
+> **Harvest Timestamp**: 2026-12-27T22:09:33.664Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: 🐹 Open-source Mac and PC cleaner. Keep your machine clean, light, and running like new. Fast CLI, plus native Mac and Windows apps.
 - **Primary Language / Ecosystem**: Shell
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 78994 stars
+- **Stars / Engagement**: 79245 stars
 
 ---
 
@@ -2083,11 +2083,13 @@ func jsonFileEntriesFromFileEntries(files []fileEntry) []jsonFileEntry {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2644** (2026-12-22): **[Mac App Bug]**
-  *Symptoms*: ### Mole Mac app version  1.25.0 (432)  ### macOS version  27.3.0  ### Mac model  Mac14,10 (Apple M2 Pro)  ### Affected area  Uninstall  ### What happened?  On Apps> Uninstall Teamviewer  'uninstall instructions' button doesn't do anything  <img width="1058" height="172" alt="Screenshot 2026-12-22 at 12 40 16 AM" src="https://github.com/user-attachments/assets/bda913a9-58a8-4055-9ad8-b4fd8b9e3f28" />  ### Steps to reproduce  Apps> Uninstall Teamviewer  'uninstall instructions' button doesn't do anything  ### Expected behavior  show instructions  ### Screenshots or safe logs  _No response_  ### Before submitting  - [x] I updated to the latest stable Mole Mac app, reopened it, and reproduced this problem (or this report explains why I cannot update). - [x] I did not include license keys, order numbers, or private data.
+- **Issue #2751** (2026-12-27): **macOS 15.8.5 更新后 M2 Pro 电池充电保护不可用，重装助手提示异常**
+  *Symptoms*: ### Mole Mac app version  1.26.2 (450)  ### macOS version  15.8.5 (Sequoia)  ### Mac model  Mac14,10 (Apple M2 Pro)  ### Affected area  Other  ### What happened?  MacBook Pro（Apple M2 Pro，Mac14,10）更新到 macOS Sequoia 15.8.5 后，Mole 1.26.2（450）的“电池充电保护”选项不再显示开关，而显示“当前系统没有开放 Mole 可用的充电控制接口”。固件版本为 mBoot-20457.61.4。  已尝试在“风扇与充电助手 → 管理”中重新安装，界面曾提示“失败：没有获得管理员权限”。系统日志显示后续管理员授权实际成功，后台助手正常运行并能与 Mole 通信，签名验证通过；但重启 Mac、重新打开 Mole 后仍然无法控制充电。重启后应用的 SMC 检测日志明确显示 CHTE、CH0B、CH0C、BCLM 均不可读。  注意到 #1569 中已确认 Sequoia 15.8 固件导致部分机型充电接口不可用。这里补充 M2 Pro + 15.8.5 + 1.26.2 的复现数据，同时希望确认“重装助手失败/没有管理员权限”是否是独立的提示问题，或只是接口不可用所致。  ### Steps to reproduce  1. 在 M2 Pro MacBook Pro 上更新至 macOS 15.8.5（当前固件 mBoot-20457.61.4）。 2. 打开 Mole 1.26.2（450）→ 设置 → 工具 → 电池充电保护，看到“当前系统没有开放 Mole 可用的充电控制接口”。 3. 打开风扇与充电助手 → 管理 → 重新安装，按系统要求进行管理员授权。 4. 重新打开 Mole；重启 Mac 后再次检查，问题依旧，电池充电保护不可用。  ### Expected behavior  如果新固件仍有可用的充电控制接口，希望 Mole 能识别并恢复充电限制。若 Apple 固件已彻底移除相关接口，希望界面明确说明是固件兼容性限制（并在适用情况下提示 macOS 26.4+ 的系统原生充电上限），同时区分助手安装/授权错误与充电接口不可用，避免误导用户反复重装。谢谢！  ### Screenshots or safe logs  重启后 Mole 的 battery-care 日志，仅保留与问题相关、已脱敏的接口检测结果：  ```text availability mode=unsupported smc=open CHTE=unreadable,kernel:0x00000000,result:132,reply:80,size:0 CH0B=unreadable,kernel:0x00000000,result:132,reply:80,size:0 CH0C=unreadable,kernel:0x00000000,result:132,reply:80,size:0 BCLM=unreadable,kernel:0x00000000,result:132,reply:80,size:0 quit-restore-sync result=writeFailed("battery charge limit unsupported") ```  系统日志另确认管理员授权成功、后台助手处于运行状态，旧、新助手签名均有效。未附完整
 
-- **Issue #2643** (2026-12-22): **[Mac App Bug] 外设低电量提醒，无法正常推送**
-  *Symptoms*: ### Mole Mac app version  1.25.0  ### macOS version  macOS 27.3.1  ### Mac model  Macbook pro M3  ### Affected area  Status  ### What happened?  连接一个支持电量数据回传到蓝牙鼠标，开启Mole菜单栏，在提醒中开启蓝牙配件低电量提醒，当外设电量低于20%时，应当出现低电量提醒，但实际上没有出现。  注：之前没有关注这项功能的行为是什么，但如果这个提醒功能使用系统原生通知实现，则可能是通知权限问题，目前Mole没有通知权限，且Mole似乎并没有请求通知权限。系统设置-通知中没有Mole，在启动Mole时，Mole似乎也不检查自己是否获得了通知权限。 个人建议如果用户开启提醒功能，且该功能需要系统通知权限进行实现，应在App启动时检查是否拥有权限。并在未能获得权限时，给用户相关提示，允许用户手动让Mole请求权限，并赋予权限，以保证功能正常。  ### Steps to reproduce  1.开启Mole，并开启菜单栏常驻 2.开启提醒中的，蓝牙配件低电量提醒。 3.连接支持电量回传的蓝牙配件 4.在Mole状态页，系统小组件中可看到蓝牙外设电量 5.蓝牙外设电量低于20%，未能有效提醒。  ### Expected behavior  当受支持的蓝牙设备电量低于20%时，应当提醒。  ### Screenshots or safe logs  _No response_  ### Before submitting  - [x] I updated to the latest stable Mole Mac app, reopened it, and reproduced this problem (or this report explains why I cannot update). - [x] I did not include license keys, order numbers, or private data.
+- **Issue #2736** (2026-12-26): **[Mac App Bug]**
+  *Symptoms*: ### Mole Mac app version  1.26.1 (449)  ### macOS version  27.3.1  ### Mac model  Mac17,3 (Apple M5)  ### Affected area  Other  ### What happened?  在Mac右上角状态栏中右键图标打开“设置”时闪退  ### Steps to reproduce  1. 打开mole 2. 右键右上角状态栏mole图标 3. 点击“设置” 4. 触发闪退  ### Expected behavior  修复闪退  ### Screenshots or safe logs  _No response_  ### Before submitting  - [x] I updated to the latest stable Mole Mac app, reopened it, and reproduced this problem (or this report explains why I cannot update). - [x] I did not include license keys, order numbers, or private data.
+  **Post-Mortem & Fix Analysis**:
+  > @hoshinora22 感谢反馈，这是 1.26.1 状态栏右键菜单的崩溃问题，已在 1.26.2 修复发布，请通过应用内检查更新或前往 mole.fit 升级到 1.26.2，如升级后仍有问题欢迎随时重新打开。
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2104,422 +2106,995 @@ func jsonFileEntriesFromFileEntries(files []fileEntry) []jsonFileEntry {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fdf48058` (2026-12-24)
-**Commit Message**: fix(clean): stop on Ctrl-C during the Homebrew autoremove preview (#2677)
+### Incident Patch 1: `837d6ba8` (2026-12-27)
+**Commit Message**: fix(clean): match whitelist entries across the /private links
 
-Use run_with_interruptible_timeout in run_brew_autoremove_preview and propagate signal cancellations so Ctrl-C stops clean immediately without writing the cleanup stamp, while keeping timeouts and ordinary failures local.
+/tmp, /var and /etc are links into /private and scans report either spelling, so an entry written /var/log/keep kept nothing under /private/var/log. A target under one spelling is now also asked under the other. The loader also refused /var/db entries as protected, although clean removes diagnostics and power logs there; it accepts them now.
 
-**File**: `lib/clean/brew.sh` (modified, +27/-34)
+Verified: check.sh --no-format and the full test.sh; the new tests fail on the old code. Independent review of the diff.
+Rollback: git revert this commit; the change only keeps more.
+
+**File**: `.claude/references/clean-details.md` (modified, +1/-0)
 ```diff
-@@ -131,12 +131,32 @@ brew_cleanup_ran_recently() {
-     return 0
- }
+@@ -20,4 +20,5 @@
  
-+# Both cleanup modes only preview autoremove. Once brew owns the terminal
-+# its exit status can be the only indication that the user pressed Ctrl-C.
- run_brew_autoremove_preview() {
--    local timeout_seconds="$1"
--    local preview_file="$2"
--
--    HOMEBREW_NO_ENV_HINTS=1 HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_COLOR=1 NONINTERACTIVE=1 \
--        run_with_timeout "$timeout_seconds" brew autoremove --dry-run > "$preview_file" 2>&1
-+    local preview_file preview_rc=0
-+    if preview_file=$(create_temp_file); then
-+        if [[ -t 1 ]]; then MOLE_SPINNER_PREFIX="  " start_inline_spinner "Checking Homebrew dependencies..."; fi
-+        HOMEBREW_NO_ENV_HINTS=1 HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_COLOR=1 NONINTERACTIVE=1 \
-+            run_with_interruptible_timeout "${MOLE_TIMEOUT_PKG_LIST_SEC:-10}" brew autoremove --dry-run > "$preview_file" 2>&1 || preview_rc=$?
-+        if [[ -t 1 ]]; then stop_inline_spinner; fi
-+    else
-+        preview_rc=$?
-+    fi
-+    if mole_rc_signal "$preview_rc"; then
-+        _mole_record_clean_cancellation "$preview_rc" "Homebrew autoremove preview"
-+        return "$preview_rc"
-+    elif mole_rc_timeout "$preview_rc"; then
-+        echo -e "  ${GRAY}${ICON_WARNING}${NC} Autoremove preview timed out · run ${GRAY}brew autoremove --dry-run${NC} manually"
-+        note_activity
-+    elif [[ $preview_rc -ne 0 ]]; then
-+        [[ "${DRY_RUN:-false}" == "true" ]] && return 0
-+        echo -e "  ${GRAY}${ICON_WARNING}${NC} Autoremove preview failed · run ${GRAY}brew autoremove --dry-run${NC} manually"
-+        note_activity
-+    elif brew_autoremove_preview_has_items "$preview_file"; then
-+        show_brew_autoremove_preview "$preview_file"
-+        note_activity
-+    fi
- }
- 
- # Resolve an existing path through any symlink chain without requiring GNU
-@@ -319,7 +339,6 @@ clean_homebrew() {
-     # of it the cabal_cache a source build left). It gets the 120s mo update
-     # gives brew, interruptible so Ctrl-C need not wait that out (#2121).
-     local cleanup_timeout=120
--    local autoremove_preview_timeout="${MOLE_TIMEOUT_PKG_LIST_SEC:-10}"
-     local brew_cache_file="${HOME}/.cache/mole/brew_last_cleanup"
-     if [[ "${DRY_RUN:-false}" == "true" ]]; then
-         # Check if Homebrew cache is whitelisted
-@@ -349,17 +368,7 @@ clean_homebrew() {
-                     note_activity
-                 fi
-                 # Autoremove sits after the window check in the real run too.
--                local dry_run_autoremove_file
--                dry_run_autoremove_file=$(create_temp_file)
--                local dry_run_autoremove_exit=0
--                if [[ -t 1 ]]; then MOLE_SPINNER_PREFIX="  " start_inline_spinner "Checking Homebrew dependencies..."; fi
--                run_brew_autoremove_preview "$autoremove_preview_timeout" "$dry_run_autoremove_file" || dry_run_autoremove_exit=$?
--                if [[ -t 1 ]]; then stop_inline_spinner; fi
--                if [[ $dry_run_autoremove_exit -eq 0 ]] && brew_autoremove_preview_has_items "$dry_run_autoremove_file"; then
--                    show_brew_autoremove_preview "$dry_run_autoremove_file"
--                elif mole_rc_timeout "$dry_run_autoremove_exit"; then
--                    echo -e "  ${GRAY}${ICON_WARNING}${NC} Autoremove preview timed out · run ${GRAY}brew autoremove --dry-run${NC} manually"
--                fi
-+                run_brew_autoremove_preview || return $?
-             fi
-         fi
-         return 0
-@@ -433,23 +442,7 @@ clean_homebrew() {
-         echo -e "  ${GRAY}${ICON_WARNING}${NC} Homebrew cleanup timed out · run ${GRAY}brew cleanup${NC} manually"
-         note_activity
-     fi
--    local autoremove_preview_file
--    autoremove_preview_file=$(create_temp_file)
--    local autoremove_preview_exit=0
--    if [[ -t 1 ]]; then MOLE_SPINNER_PREFIX="  " start_inline_spinner "Checking Homebrew dependencies..."; fi
--    run_brew_autoremove_preview "$autoremove_preview_timeout" "$autoremove_preview_file" || autoremove_preview_exit=$?
--    if [[ -t 1 ]]; then stop_inline_spinner; fi
--    if mole_rc_timeout "$autoremove_preview_exit"; then
--        echo -e "  ${GRAY}${ICON_WARNING}${NC} Autoremove preview timed out · run ${GRAY}brew autoremove --dry-run${NC} manually"
--        # Keep the manual-action guidance visible past the idle-section erase.
--        note_activity
--    elif [[ $autoremove_preview_exit -ne 0 ]]; then
--        echo -e "  ${GRAY}${ICON_WARNING}${NC} Autoremove preview failed · run ${GRAY}brew autoremove --dry-run${NC} manually"
--        note_activity
--    elif brew_autoremove_preview_has_items "$autoremove_preview_file"; then
--        show_brew_autoremove_preview "$autoremove_preview_file"
--        note_activity
--    fi
-+    run_brew_autoremove_preview || return $?
-     # Stamp only a finished cleanup; a timed-out one resumes on the next run.
-     if [[ "$brew_success" == "true" ]]; then
-         ensure_user_file "$brew_cache_fi
+ - **Flutter and Next.js caches print one row per repository** (#2506): `_project_cache_clean_repository_rows` queues each path under its nearest Git repository, or under the package folder outside one, and cleans a row in one call named `Flutter build cache · <folder>`. A repository that holds `HOME` (dotfiles) is ignored, or every project would share one row. Rows are formed per scan root. They are cleaned before the Python groups, because a Python size timeout cancels the run and must not keep the caches found before it. The grouping only decides rows: every path keeps its own checks, and a refused one does not stop the rest of its repository. Locked by `clean_project_caches prints one Flutter and one Next.js row per repository`, `clean_project_caches ignores a dotfiles repository when HOME ends with a slash` and `clean_project_caches keeps a refused package and still cleans the rest of its repository` in `tests/clean_system_caches.bats`, and `project cache processing stops after a Python size timeout` in `tests/clean_dev_caches.bats`.
+ - **A whitelist entry protects what it matches, everything below it, and every folder above it, globbed or not** (`is_path_whitelisted`, #2307). Deleting an ancestor would delete the protected path, so `/Users/*/Library/Caches/com.example.app` also keeps `/Users/alice/Library` and `/`, and a globbed segment keeps the folders it matches (`Xcode/* DeviceSupport/*/...` keeps `iOS DeviceSupport/17.4`). Siblings stay cleanable: a sibling prefix (`com.example.app-other`), a `*` that would have to span a slash, and a file beside the match that the last segment does not match (`cache/*.gem` does not keep `cache/readme.txt`). `**` matches zero or more segments and still requires its trailing suffix. An entry that is not a path (a bare `*`, `com.example.*`, `FINDER_METADATA`) never matches an absolute path, and extglob tokens and backslash escapes never widen a match. Locked by `is_path_whitelisted protects parent directories of whitelisted nested paths`, `is_path_whitelisted protects parent dirs of globbed Xcode DeviceSupport pattern`, `is_path_whitelisted protects both parents and children for mid-path glob patterns` and `is_path_whitelisted guards non-path globs, sibling prefixes, and caller variables` in `tests/manage_whitelist.bats`.
++- **A target under `/tmp`, `/var` or `/etc` is matched under its `/private` spelling too, and the reverse** (`is_path_whitelisted`): the three are links into `/private`, scans report either spelling, and an entry written `/var/log/keep` kept nothing under `/private/var/log`. The target is respelled, not the entry, whose glob may sit in the segment that differs (`/private/*`, `/v*/log/keep`). `load_mole_whitelist` accepts `/var/db` entries, since clean removes diagnostics and power logs there. Locked by `is_path_whitelisted reads /tmp, /var and /etc as their /private targets`, `load_mole_whitelist keeps a /var/db entry that clean could otherwise remove` and `safe_find_delete keeps a file whitelisted through a /private alias` in `tests/manage_whitelist.bats`.
+ - **Whitelist matching ignores ASCII letter case** (as `should_protect_path` does, I-158): APFS is case-insensitive, so an entry and a scanned path can spell one folder differently (an entry written with Mole's default spelling `~/Code`, a path reached under another spelling) and the entry must still keep it. In an entry with a bracket expression, each folder without one is folded and each folder with one matches exactly, since folding `[!A-Z]` or `[[:upper:]]` changes what it matches (so `~/Cod[e]/...` does not keep an on-disk `~/code`). The folded copy of `WHITELIST_PATTERNS` is keyed on the array's contents, because callers assign it directly. Locked by `is_path_whitelisted matches an entry spelled in a different letter case` and `is_path_whitelisted ignores letter case in the folders of a bracket entry that have no bracket` in `tests/manage_whitelist.bats`, and `clean_project_caches keeps a whitelisted cache found under a differently cased root` and `clean_project_caches keeps a cache whitelisted by a bracket entry spelled with another root case` in `tests/clean_system_caches.bats`.
 ```
 
-**File**: `tests/clean_system_maintenance.bats` (modified, +53/-0)
+**File**: `lib/core/app_protection.sh` (modified, +20/-0)
 ```diff
-@@ -1426,6 +1426,59 @@ EOF
-     printf "%s\n" "$output" | grep -Fxq "DRY=false BREW=130 RC=130 CANCEL=130 budget=120 bin= args=brew cleanup --prune=30" || { echo "$output"; return 1; }
+@@ -1092,7 +1092,27 @@ _mole_fold_whitelist_patterns() {
+ # Check if a path is protected by whitelist patterns
+ # Args: $1 - path to check
+ # Returns: 0 if whitelisted, 1 if not
++#
++# /tmp, /var and /etc are links into /private, and scans report either
++# spelling, so such a target is asked under both. The target is respelled
++# rather than the entry, whose glob may sit in the very segment that differs
++# (/private/*, /v*/log/keep).
+ is_path_whitelisted() {
++    _mole_spelling_whitelisted "$1" && return 0
++    case "$1" in
++        /[Tt][Mm][Pp] | /[Tt][Mm][Pp]/* | /[Vv][Aa][Rr] | /[Vv][Aa][Rr]/* | /[Ee][Tt][Cc] | /[Ee][Tt][Cc]/*)
++            _mole_spelling_whitelisted "/private$1"
++            ;;
++        /[Pp][Rr][Ii][Vv][Aa][Tt][Ee]/[Tt][Mm][Pp] | /[Pp][Rr][Ii][Vv][Aa][Tt][Ee]/[Tt][Mm][Pp]/* | \
++            /[Pp][Rr][Ii][Vv][Aa][Tt][Ee]/[Vv][Aa][Rr] | /[Pp][Rr][Ii][Vv][Aa][Tt][Ee]/[Vv][Aa][Rr]/* | \
++            /[Pp][Rr][Ii][Vv][Aa][Tt][Ee]/[Ee][Tt][Cc] | /[Pp][Rr][Ii][Vv][Aa][Tt][Ee]/[Ee][Tt][Cc]/*)
++            _mole_spelling_whitelisted "${1:8}"
++            ;;
++        *) return 1 ;;
++    esac
++}
++
++_mole_spelling_whitelisted() {
+     local target_path="$1"
+     [[ -z "$target_path" ]] && return 1
+ 
+```
+
+**File**: `lib/core/base.sh` (modified, +3/-1)
+```diff
+@@ -629,8 +629,10 @@ load_mole_whitelist() {
+                 continue
+             fi
+ 
++            # /var/db is not refused: clean removes diagnostics and power logs
++            # below it, so an entry there has something to keep.
+             case "$line" in
+-                / | /System | /System/* | /bin | /bin/* | /sbin | /sbin/* | /usr/bin | /usr/bin/* | /usr/sbin | /usr/sbin/* | /etc | /etc/* | /var/db | /var/db/*)
++                / | /System | /System/* | /bin | /bin/* | /sbin | /sbin/* | /usr/bin | /usr/bin/* | /usr/sbin | /usr/sbin/* | /etc | /etc/*)
+                     WHITELIST_WARNINGS+=("Protected system path: $line")
+                     continue
+                     ;;
+```
+
+**File**: `tests/manage_whitelist.bats` (modified, +76/-0)
+```diff
+@@ -936,6 +936,82 @@ EOF
+     }
  }
  
-+@test "clean_homebrew stops on an interrupted autoremove preview but keeps advisory failures local" {
-+    run env HOME="$HOME" PROJECT_ROOT="$PROJECT_ROOT" MOLE_CURRENT_COMMAND=clean \
-+        /bin/bash --noprofile --norc <<'EOF'
++@test "is_path_whitelisted reads /tmp, /var and /etc as their /private targets" {
++    run env HOME="$HOME" PROJECT_ROOT="$PROJECT_ROOT" /bin/bash --noprofile --norc << 'EOF'
 +set -euo pipefail
 +source "$PROJECT_ROOT/lib/core/common.sh"
-+source "$PROJECT_ROOT/lib/clean/dev.sh"
-+source "$PROJECT_ROOT/lib/clean/brew.sh"
-+snapshot_homebrew_active_links() { :; }
-+restore_homebrew_active_links() { :; }
-+note_activity() { :; }
-+brew() { return 0; }
-+later_step() { later=ran; }
-+run_with_timeout() {
-+    shift
-+    if [[ "$*" == "brew autoremove --dry-run" ]]; then
-+        printf 'timeout_bin=%s\n' "${MO_TIMEOUT_BIN-unset}" >> "$BREW_PREVIEW_TRACE"
-+        return "$BREW_AUTOREMOVE_RC"
-+    fi
-+    "$@"
++kept() {
++    WHITELIST_PATTERNS=("$1")
++    is_path_whitelisted "$2" || { echo "not kept: rule $1 target $2"; exit 1; }
 +}
-+MO_TIMEOUT_BIN=/usr/bin/timeout
-+BREW_PREVIEW_TRACE="$HOME/autoremove-interrupt.trace"
-+for DRY_RUN in true false; do
-+    for BREW_AUTOREMOVE_RC in 130 143 124 1 0; do
-+        rm -f "$HOME/.cache/mole/brew_last_cleanup"
-+        : > "$BREW_PREVIEW_TRACE"
-+        MOLE_CLEAN_CANCEL_STATUS=0
-+        MOLE_CLEAN_CANCEL_SOURCE=""
-+        rc=0
-+        clean_homebrew > /dev/null || rc=$?
-+        # Even a caller that ignored the return code must not resume cleanup.
-+        later=skipped
-+        _run_developer_cleanup_step later_step || true
-+        stamped=no
-+        [[ -s "$HOME/.cache/mole/brew_last_cleanup" ]] && stamped=yes
-+        printf 'dry=%s preview=%s rc=%s cancel=%s later=%s stamp=%s %s\n' \
-+            "$DRY_RUN" "$BREW_AUTOREMOVE_RC" "$rc" "$MOLE_CLEAN_CANCEL_STATUS" "$later" "$stamped" "$(cat "$BREW_PREVIEW_TRACE")"
-+    done
-+done
++cleaned() {
++    WHITELIST_PATTERNS=("$1")
++    ! is_path_whitelisted "$2" || { echo "kept: rule $1 target $2"; exit 1; }
++}
++kept /var/log/keep /private/var/log/keep/a.log
++kept /var/log/keep /private/var/log
++kept '/var/log/*.log' /private/var/log/app.log
++kept '/var/folders/**/keep' /private/var/folders/zz/x/keep
++kept '/var/log/ke[e]p' /private/var/log/keep
++kept '/Var/log/ke[e]p' /private/var/log/keep
++kept /VAR/log/keep /private/var/log/keep
++kept /tmp /private/tmp/a
++kept /tmp/keep/ /private/tmp/keep
++kept /private/tmp/keep /tmp/keep/a
++kept /private/tmp/keep /private/tmp/keep/a
++kept /etc/keep /private/etc/keep
++kept /private /var/log/x
++kept '/private/*' /var/log/x
++kept '/private/**/keep' /var/log/keep
++kept '/private/v*/log/keep' /var/log/keep
++kept '/v*/log/keep' /private/var/log/keep
++kept '/[v]ar/log/keep' /private/var/log/keep
++kept /var/log/keep /Private/VAR/log/keep
++cleaned /tmp/keep /private/tmp/keep-other
++cleaned /tmpfoo /private/tmpfoo
++cleaned /variant/keep /private/variant/keep
++cleaned /private/other/keep /other/keep
++cleaned '/var/log/*.log' /private/var/log/app.txt
 +EOF
 +    [ "$status" -eq 0 ] || { echo "$output"; return 1; }
-+    for dry in true false; do
-+        for rc in 130 143; do
-+            grep -Fxq "dry=$dry preview=$rc rc=$rc cancel=$rc later=skipped stamp=no timeout_bin=" <<< "$output" || { echo "$output"; return 1; }
-+        done
-+        stamped=no
-+        [[ $dry == false ]] && stamped=yes
-+        for rc in 124 1 0; do
-+            grep -Fxq "dry=$dry preview=$rc rc=0 cancel=0 later=ran stamp=$stamped timeout_bin=" <<< "$output" || { echo "$output"; return 1; }
-+        done
-+    done
 +}
 +
- @test "clean_homebrew prevents cleanup from implicitly autoremoving formulae" {
-     run /bin/bash --noprofile --norc << 'EOF'
- set -euo pipefail
++@test "load_mole_whitelist keeps a /var/db entry that clean could otherwise remove" {
++    mkdir -p "$HOME/.config/mole"
++    printf '%s\n' '/var/db/powerlog/keep' '/etc/hosts' > "$HOME/.config/mole/whitelist"
++    run env HOME="$HOME" PROJECT_ROOT="$PROJECT_ROOT" /bin/bash --noprofile --norc << 'EOF'
++set -euo pipefail
++source "$PROJECT_ROOT/lib/core/common.sh"
++load_mole_whitelist "$HOME"
++is_path_whitelisted /private/var/db/powerlog/keep/a || { echo "not kept"; exit 1; }
++! is_path_whitelisted /private/var/db/powerlog/other || { echo "kept too much"; exit 1; }
++printf '%s\n' "${WHITELIST_WARNINGS[@]}"
++EOF
++    [ "$status" -eq 0 ] || { echo "$output"; return 1; }
++    [ "$output" = "Protected system path: /etc/hosts" ]
++}
++
++@test "safe_find_delete keeps a file whitelisted through a /private alias" {
++    # mktemp paths under /var/folders resolve to /private/var/folders.
++    local real
++    real="$(cd "$(mktemp -d "${TMPDIR:-/tmp}/mole-alias.XXXXXX")" && pwd -P)"
++    [[ "$real" == /private/* ]] || skip "temporary folder is not behind /private"
++    touch -t 202001010000 "$real/keep.log" "$real/old.log"
++    run env HOME="$HOME" PROJECT_ROOT="$PROJECT_ROOT" REAL="$real" MOLE_TEST_NO_AUTH=1 /bin/bash --noprofile --norc << 'EOF'
++set -euo pipefail
++source "$PROJECT_ROOT/lib/core/common.sh"
++WHITELIST_PATTERNS=("${REAL#/private}/keep.log")
++safe_find_delete "$REAL" "*.log" 1 f
++EOF
++    local kept=0 gone=0
++    [[ -f "$real/keep.log" ]] && kept=1
++    [[ ! -e "$real/old.log" ]] && gone=1
++    rm -rf "$real"
++    [ "$status" -eq 0 ] || { echo "$output"; return 1; }
++    [ "$kept" -eq 1 ] || return 1
++    [ "$gone" -eq 1 ]
++}
++
+ @test "is_path_whitelisted collapses slashes in whitelist entries too (#724)" {
+     local status
+     if HOME="$HOME" /bin/bash --noprofile --norc -c "
 ```
 
 ---
 
-### Incident Patch 2: `4dd5c5a7` (2026-12-23)
-**Commit Message**: test: give the Trash deadline fixtures room on a busy machine
+### Incident Patch 2: `b786e41a` (2026-12-26)
+**Commit Message**: fix(clean,uninstall): protect Siri caches and password managers, match ByHost exactly, and sync Dock removals
 
-The 1s deadline covers every step, so under load an earlier step timed out and the case stopped in the wrong place, which failed three full runs on 2026-12-23. The deadline is 3s and the stall 7s, past the 2s kill grace; the assertions are unchanged. Verified: all eight cases pass idle and with 54 busy loops running.
+Sync five safety fixes across Clean, Whitelist, and Uninstall:
+- Protect ~/Library/Caches/com.apple.siri.* caches so Apple Intelligence / Siri caches stay untouched during cleanup.
+- Add Buttercup, Enpass, Strongbox, and ProtonPass to password-manager data protection and orphan never-delete lists.
+- Match ~/Library/Preferences/ByHost/<bundle_id>.<host_id>.plist by exact owner instead of bundle-ID prefix so com.x.app never claims com.x.app.ce.<UUID>.plist.
+- Protect parent folders of literal bracketed directory whitelist entries across APFS letter case.
+- Continue Dock tile removal past entries without tile-type, normalize file://localhost and /System/Volumes/Data URLs, and sync com.apple.dock via defaults import before restarting Dock.
 
-**File**: `tests/file_ops_mole_delete.bats` (modified, +5/-3)
+**File**: `lib/clean/apps.sh` (modified, +3/-0)
 ```diff
-@@ -34,8 +34,10 @@ source "$PROJECT_ROOT/lib/core/common.sh"
- EOF
- }
- 
-+# Every step runs under the deadline, so it leaves room for the ones that must
-+# finish on a busy machine; the stall outlasts it by far.
- run_privileged_trash_deadline_fixture() {
--    run env PROJECT_ROOT="$PROJECT_ROOT" STALL_AT="$1" MOLE_TIMEOUT_DISK_VERIFY_SEC=1 /bin/bash --noprofile --norc <<'EOF'
-+    run env PROJECT_ROOT="$PROJECT_ROOT" STALL_AT="$1" MOLE_TIMEOUT_DISK_VERIFY_SEC=3 /bin/bash --noprofile --norc <<'EOF'
- set -euo pipefail
- export HOME="$SANDBOX/home"
- mkdir -p "$HOME/.Trash" "$SANDBOX/bin" "$SANDBOX/victim" "$SANDBOX/stage"
-@@ -52,7 +54,7 @@ for arg in "$@"; do
-     case "$arg" in /*) [[ "$arg" == "$SANDBOX/"* ]] || exit 98 ;; esac
- done
- printf '%s %s\n' "$command_name" "$*" >> "$SANDBOX/sudo-trace"
--stall() { /usr/bin/perl -e '$SIG{TERM} = "IGNORE"; sleep 5;'; }
-+stall() { /usr/bin/perl -e '$SIG{TERM} = "IGNORE"; sleep 7;'; }
- case "$command_name" in
-     /bin/mv)
-         [[ "$STALL_AT" == stage-before ]] && stall
-@@ -75,7 +77,7 @@ cat > "$SANDBOX/bin/mv" <<'MOCK'
- [[ "$1" == -n && "$2" == "$SANDBOX/stage/item" && "$3" == "$HOME/.Trash/victim" ]] || exit 97
- printf 'final\n' >> "$SANDBOX/final-trace"
- if [[ "$STALL_AT" == final ]]; then
--    /usr/bin/perl -e '$SIG{TERM} = "IGNORE"; sleep 5;'
-+    /usr/bin/perl -e '$SIG{TERM} = "IGNORE"; sleep 7;'
- fi
- exec /bin/mv "$@"
- MOCK
+@@ -912,6 +912,9 @@ readonly ORPHAN_NEVER_DELETE_PATTERNS=(
+     "*keepass*" "*KeePass*"
+     "*dashlane*" "*Dashlane*"
+     "*enpass*" "*Enpass*"
++    "*buttercup*" "*Buttercup*"
++    "*strongbox*" "*Strongbox*"
++    "*protonpass*" "*ProtonPass*" "*proton.pass*"
+     "*ssh*" "*gpg*" "*gnupg*"
+     "com.apple.keychain*"
+ )
 ```
 
-**File**: `tests/uninstall_timeout.bats` (modified, +3/-2)
+**File**: `lib/core/app_protection.sh` (modified, +41/-3)
 ```diff
-@@ -78,8 +78,9 @@ SCRIPT
+@@ -801,7 +801,8 @@ should_protect_path() {
+             */library/caches/familycircle | */library/caches/familycircle/* | \
+             */library/caches/com.apple.homekit | */library/caches/com.apple.homekit/* | \
+             */library/caches/com.apple.workflowkit.backgroundshortcutrunner.shortcutssandboxcache | */library/caches/com.apple.workflowkit.backgroundshortcutrunner.shortcutssandboxcache/* | \
+-            */library/caches/com.apple.siriactionsd.shortcutssandboxcache | */library/caches/com.apple.siriactionsd.shortcutssandboxcache/*)
++            */library/caches/com.apple.siriactionsd.shortcutssandboxcache | */library/caches/com.apple.siriactionsd.shortcutssandboxcache/* | \
++            */library/caches/com.apple.siri.*)
+             return 0
+             ;;
+         # Google ID store and Clearcut queue. Deleting them while Gemini runs
+@@ -1165,6 +1166,16 @@ is_path_whitelisted() {
+                 if ((target_is_abs)); then
+                     [[ "$check_pattern" == /* ]] || continue
+                     if [[ "$pattern" == *\[* ]]; then
++                        # A folder literally named with brackets (e.g.
++                        # "<root>/[client] work/keep") must still protect its
++                        # parents and itself even when APFS letter case differs.
++                        local folded_literal_pattern
++                        mole_ascii_lowercase folded_literal_pattern "$check_pattern"
++                        if [[ "$folded_literal_pattern" == "$folded_target" ||
++                            "$folded_literal_pattern" == "$folded_target"/* ||
++                            "$folded_target" == "$folded_literal_pattern"/* ]]; then
++                            return 0
++                        fi
+                         # Folders without a bracket expression ignore case, as
+                         # in a plain entry. The plain folders before the first
+                         # wildcard are compared as one prefix, so fold them and
+@@ -1989,6 +2000,31 @@ JXA
+     printf '%s\n' "$probe_out"
+ }
  
- # Keep the production batch, direct mover and timeout wrapper. Only the
- # external mv executable and the live-owner probes are fixture seams.
-+# The deadline leaves room for the first move on a busy machine.
- check_direct_trash_deadline() {
--    run env TIMEOUT_BACKEND="$1" MOLE_TIMEOUT_DISK_VERIFY_SEC=1 /bin/bash --noprofile --norc <<'SCRIPT'
-+    run env TIMEOUT_BACKEND="$1" MOLE_TIMEOUT_DISK_VERIFY_SEC=3 /bin/bash --noprofile --norc <<'SCRIPT'
- set -euo pipefail
- source "$PROJECT_ROOT/bin/uninstall.sh"
- source "$PROJECT_ROOT/tests/helpers/uninstall.bash"
-@@ -95,7 +96,7 @@ cat > "$SANDBOX/bin/mv" <<'MOCK'
- [[ "$1" == -n && "$2" == "$HOME/"* && "$3" == "$HOME/.Trash/"* ]] || exit 97
- printf '%s\n' "$2" >> "$SANDBOX/direct-moves"
- if [[ "$2" == "$HOME/stalled" ]]; then
--    /usr/bin/perl -e '$SIG{TERM} = "IGNORE"; sleep 5;'
-+    /usr/bin/perl -e '$SIG{TERM} = "IGNORE"; sleep 7;'
- fi
- exec /bin/mv "$@"
- MOCK
++# Match a ~/Library/Preferences/ByHost/<bundle_id>.<HOST_ID>.plist file only
++# when its owner prefix before the trailing host UUID/MAC segment equals the
++# exact bundle ID (case-insensitively), preventing prefix overlap such as
++# com.x.app claiming com.x.app.ce.<UUID>.plist.
++_mole_byhost_plist_matches_bundle_id() {
++    local path="$1"
++    local bundle_id="$2"
++    [[ -n "$bundle_id" ]] || return 1
++    local base="${path##*/}"
++    [[ "$base" == *.plist ]] || return 1
++    local stem="${base%.plist}"
++    local host_suffix="${stem##*.}"
++    [[ "$host_suffix" != "$stem" ]] || return 1
++    local owner="${stem%.*}"
++    # Host identifier is a hardware UUID (or hex MAC / fixture hex id), never
++    # a product word such as "helper" or "pro".
++    if [[ ! "$host_suffix" =~ ^[0-9A-Fa-f-]+$ ]]; then
++        return 1
++    fi
++    local lower_owner lower_id
++    mole_ascii_lowercase lower_owner "$owner"
++    mole_ascii_lowercase lower_id "$bundle_id"
++    [[ "$lower_owner" == "$lower_id" ]]
++}
++
+ find_app_files() {
+     local bundle_id="$1"
+     local app_name="$2"
+@@ -2345,7 +2381,7 @@ find_app_files() {
+                 return "$discovery_scan_rc"
+             fi
+             while IFS= read -r -d '' pref; do
+-                if mole_name_starts_with_bundle_id_boundary "$pref" "$bundle_id"; then
++                if _mole_byhost_plist_matches_bundle_id "$pref" "$bundle_id"; then
+                     files_to_clean+=("$pref")
+                 fi
+             done < "$discovery_scan_file"
+@@ -2514,7 +2550,9 @@ find_app_files() {
+                     return "$discovery_scan_rc"
+                 fi
+                 while IFS= read -r -d '' embedded_candidate; do
+-                    files_to_clean+=("$embedded_candidate")
++                    if _mole_byhost_plist_matches_bundle_id "$embedded_candidate" "$embedded_id"; then
++                        files_to_clean+=("$embedded_candidate")
++                    fi
+                 done < "$discovery_scan_file"
+             fi
+         done <<< "$embedded_ids_output"
+```
+
+**File**: `lib/core/app_protection_data.sh` (modified, +9/-0)
+```diff
+@@ -258,6 +258,15 @@ readonly DATA_PROTECTED_BUNDLES=(
+     "com.keepassx.*"
+     "org.keepassx.*"
+     "org.keepassxc.*"
++    "pw.buttercup.*"
++    "in.sinew.Enpass*"
++    "in.sinew.enpass*"
++    "com.enpass.*"
++    "com.strongbox.*"
++    "com.strongboxsafe.*"
++    "com.markmcguill.strongbox*"
++    "ch.protonmail.pass*"
++    "me.proton.pass*"
+     "com.authy.*"
+     "com.yubico.*"
+ 
+```
+
+**File**: `lib/core/common.sh` (modified, +31/-9)
+```diff
+@@ -331,6 +331,30 @@ update_via_homebrew() {
+ }
+ 
+ # Remove applications from Dock
++_mole_dock_sync_cfprefsd() {
++    local plist="$1"
++    [[ -z "${BATS_TEST_TMPDIR:-}" && "${MOLE_TEST_MODE:-0}" != "1" && "${MOLE_TEST_NO_AUTH:-0}" != "1" ]] || return 0
++    [[ -x /usr/bin/defaults ]] || return 0
++    /usr/bin/defaults import com.apple.dock "$plist" 2> /dev/null || true
++}
++
++_mole_normalize_dock_path() {
++    local path="$1"
++    path="${path%/}"
++    if [[ "$path" == file://localhost/* ]]; then
++        path="/${path#file://localhost/}"
++        printf -v path '%b' "${path//\%/\\x}"
++    elif [[ "$path" == file://* ]]; then
++        path="${path#file://}"
++        printf -v path '%b' "${path//\%/\\x}"
++    fi
++    path="${path%/}"
++    if [[ "$path" == /System/Volumes/Data/* ]]; then
++        path="/${path#/System/Volumes/Data/}"
++    fi
++    printf '%s' "$path"
++}
++
+ remove_apps_from_dock() {
+     if [[ $# -eq 0 ]]; then
+         return 0
+@@ -383,27 +407,23 @@ remove_apps_from_dock() {
+             esac
+         fi
+ 
++        full_path=$(_mole_normalize_dock_path "$full_path")
+         [[ -z "$full_path" ]] && continue
+ 
+         local dock_array
+         for dock_array in persistent-apps persistent-others recent-apps; do
+             local i=0
+             while true; do
+-                local tile_type
+-                tile_type=$(/usr/libexec/PlistBuddy -c "Print :$dock_array:$i:tile-type" "$plist" 2> /dev/null || echo "")
+-                [[ -z "$tile_type" ]] && break
++                /usr/libexec/PlistBuddy -c "Print :$dock_array:$i" "$plist" > /dev/null 2>&1 || break
+ 
+                 local url dock_bundle_id
+                 url=$(/usr/libexec/PlistBuddy -c "Print :$dock_array:$i:tile-data:file-data:_CFURLString" "$plist" 2> /dev/null || echo "")
+                 dock_bundle_id=$(/usr/libexec/PlistBuddy -c "Print :$dock_array:$i:tile-data:bundle-identifier" "$plist" 2> /dev/null || echo "")
+ 
+                 # Compare whole paths: /Applications/Foo.app is also a substring
+                 # of ~/Applications/Foo.app. Dock stores percent-encoded URLs.
+-                local tile_path="${url%/}"
+-                if [[ "$tile_path" == file://* ]]; then
+-                    tile_path="${tile_path#file://}"
+-                    printf -v tile_path '%b' "${tile_path//\%/\\x}"
+-                fi
++                local tile_path
++                tile_path=$(_mole_normalize_dock_path "$url")
+ 
+                 # A bundle ID match covers a tile left at an older location, but
+                 # not one that still opens another installed copy of the app.
+@@ -423,7 +443,9 @@ remove_apps_from_dock() {
+     done
+ 
+     if [[ "$changed" == "true" ]]; then
+-        # Restart Dock to apply changes from the plist
++        # Push the updated plist into cfprefsd before restarting Dock so its
++        # in-memory cache does not resurrect deleted tiles.
++        _mole_dock_sync_cfprefsd "$plist"
+         killall Dock 2> /dev/null || true
+     fi
+ }
+```
+
+**File**: `tests/manage_whitelist.bats` (modified, +17/-0)
+```diff
+@@ -1976,3 +1976,20 @@ SH
+     [ "$status" -eq 0 ] || { echo "$output"; return 1; }
+     [[ "$output" == *"E2E_PROTECTED_OK"* ]] || { echo "$output"; return 1; }
+ }
++
++@test "is_path_whitelisted protects parent folders of a literal bracketed directory entry across case" {
++    run env HOME="$HOME" PROJECT_ROOT="$PROJECT_ROOT" /bin/bash --noprofile --norc <<'SH'
++set -euo pipefail
++source "$PROJECT_ROOT/lib/core/base.sh"
++source "$PROJECT_ROOT/lib/core/app_protection.sh"
++
++WHITELIST_PATTERNS=("/Users/alice/[Client] Work/keep")
++is_path_whitelisted "/Users/alice/[Client] Work" || exit 11
++is_path_whitelisted "/Users/alice/[client] work" || exit 12
++is_path_whitelisted "/Users/alice/[client] work/keep" || exit 13
++is_path_whitelisted "/Users/alice/[client] work/keep/sub" || exit 14
++is_path_whitelisted "/Users/alice" || exit 15
++! is_path_whitelisted "/Users/alice/[client] work/other" || exit 16
++SH
++    [ "$status" -eq 0 ] || { echo "status $status: $output"; return 1; }
++}
+```
+
+**File**: `tests/uninstall_safety.bats` (modified, +59/-0)
+```diff
+@@ -2260,3 +2260,62 @@ EOF
+     [[ "$output" == *"$HOME/Library/Caches/Writer/Studio"* ]] || { echo "$output"; return 1; }
+     [[ "$output" != *"/Acme/Studio"* ]] || { echo "$output"; return 1; }
+ }
++
++@test "should_protect_path protects Siri caches and expanded password managers" {
++    run env HOME="$HOME" PROJECT_ROOT="$PROJECT_ROOT" /bin/bash --noprofile --norc <<'EOF'
++set -euo pipefail
++source "$PROJECT_ROOT/lib/core/common.sh"
++
++should_protect_path "$HOME/Library/Caches/com.apple.siri.flowtools" || exit 11
++should_protect_path "$HOME/Library/Caches/com.apple.siri.flowtools/sub" || exit 12
++should_protect_data "pw.buttercup.desktop" || exit 13
++should_protect_data "in.sinew.Enpass-Desktop" || exit 14
++should_protect_data "com.strongboxsafe.Strongbox" || exit 15
++should_protect_data "ch.protonmail.pass.mac" || exit 16
++EOF
++    [ "$status" -eq 0 ] || { echo "status $status: $output"; return 1; }
++}
++
++@test "find_app_files matches ByHost preferences by exact owner instead of bundle id prefix" {
++    mkdir -p "$HOME/Library/Preferences/ByHost"
++    touch "$HOME/Library/Preferences/ByHost/com.x.app.12345678-1234-1234-1234-1234567890AB.plist"
++    touch "$HOME/Library/Preferences/ByHost/com.x.app.001122334455.plist"
++    touch "$HOME/Library/Preferences/ByHost/com.x.app.ce.12345678-1234-1234-1234-1234567890AB.plist"
++
++    run env HOME="$HOME" PROJECT_ROOT="$PROJECT_ROOT" /bin/bash --noprofile --norc <<'EOF'
++set -euo pipefail
++source "$PROJECT_ROOT/lib/core/common.sh"
++find_app_files "com.x.app" "AppX"
++EOF
++    [ "$status" -eq 0 ] || { echo "$output"; return 1; }
++    [[ "$output" == *"com.x.app.12345678-1234-1234-1234-1234567890AB.plist"* ]] || { echo "$output"; return 1; }
++    [[ "$output" == *"com.x.app.001122334455.plist"* ]] || { echo "$output"; return 1; }
++    [[ "$output" != *"com.x.app.ce.12345678-1234-1234-1234-1234567890AB.plist"* ]] || { echo "$output"; return 1; }
++}
++
++@test "dock cleanup continues past entries without tile-type, normalizes Data volume URLs, and syncs cfprefsd" {
++    mkdir -p "$HOME/Library/Preferences"
++    local dock="$HOME/Library/Preferences/com.apple.dock.plist"
++    rm -f "$dock"
++    /usr/libexec/PlistBuddy -c "Add :persistent-apps array" "$dock" > /dev/null
++    /usr/libexec/PlistBuddy -c "Add :persistent-apps:0 dict" \
++        -c "Add :persistent-apps:0:GUID integer 1" \
++        "$dock" > /dev/null
++    /usr/libexec/PlistBuddy -c "Add :persistent-apps:1:tile-type string file-tile" \
++        -c "Add :persistent-apps:1:tile-data:bundle-identifier string company.thebrowser.Browser" \
++        -c "Add :persistent-apps:1:tile-data:file-data:_CFURLString string file:///System/Volumes/Data/Applications/Arc.app" \
++        "$dock" > /dev/null
++
++    run env HOME="$HOME" PROJECT_ROOT="$PROJECT_ROOT" /bin/bash --noprofile --norc <<'EOF'
++set -euo pipefail
++source "$PROJECT_ROOT/lib/core/common.sh"
++_mole_dock_sync_cfprefsd() { echo "SYNCED:$1"; }
++killall() { echo "KILLED:$*"; }
++remove_apps_from_dock "/Applications/Arc.app|company.thebrowser.Browser"
++/usr/bin/plutil -p "$HOME/Library/Preferences/com.apple.dock.plist"
++EOF
++    [ "$status" -eq 0 ] || { echo "$output"; return 1; }
++    [[ "$output" == *"SYNCED:$HOME/Library/Preferences/com.apple.dock.plist"* ]] || { echo "$output"; return 1; }
++    [[ "$output" == *"KILLED:Dock"* ]] || { echo "$output"; return 1; }
++    [[ "$output" != *"Arc.app"* ]] || { echo "$output"; return 1; }
++}
 ```
 
 ---
 
-### Incident Patch 3: `1b3fed8f` (2026-12-24)
-**Commit Message**: fix(status): confirm zero CPU before skipping idle threads (#2683)
+### Incident Patch 3: `8a084904` (2026-12-27)
+**Commit Message**: fix(status): read GPU usage from the driver on Apple Silicon (#2746)
 
-Require two consecutive zero-CPU samples before putting a process into idle skip state in libprocReader.
-
-**File**: `cmd/status/metrics_process_darwin.go` (modified, +33/-9)
+**File**: `cmd/status/metrics.go` (modified, +2/-2)
 ```diff
-@@ -103,7 +103,8 @@ type libprocReader struct {
- 	usage   [sizeofCoalitionUsage]byte
- 	// idle holds the processes whose threads summed to zero usage in the
- 	// last sample, and idleNext collects them for the next one.
--	idle, idleNext map[int32]idleProcess
-+	idle, idleNext map[int32]idleSample
-+	sampleAt       time.Time
- 	// others holds other users' rows that ps printed at zero pcpu in the
- 	// last sample, with the CPU time of their coalition then; othersNext
- 	// collects them for the next sample.
-@@ -127,10 +128,7 @@ type idleOtherProcess struct {
- 	row ProcessInfo
- }
+@@ -257,8 +257,6 @@ type Collector struct {
+ 	defaultNetInterface string
+ 	lastGPUAt           time.Time
+ 	cachedGPU           []GPUStatus
+-	lastGPUUsageAt      time.Time
+-	cachedGPUUsage      float64
+ 	prevDiskIO          map[string]disk.IOCountersStat
+ 	lastDiskAt          time.Time
  
--// idleProcess identifies a process and the CPU time it had used when its
--// threads last summed to zero usage. pth_cpu_usage only grows while a thread
--// runs and decays otherwise, so while that CPU time stands still the sum
--// stays zero and the thread walk, most of a sample's cost, can be skipped.
-+// idleProcess identifies one process and its cumulative CPU time.
- type idleProcess struct {
- 	startSec, startUsec uint64
- 	cpuTime             uint64
-@@ -146,11 +144,36 @@ func idleKey(info []byte) idleProcess {
- 	}
+@@ -271,6 +269,7 @@ type Collector struct {
+ 	hasProcessData    bool
+ 	readDesktopPower  func() float64
+ 	readFans          func() (count, rpm int)
++	readGPUUsage      func() float64
+ 	skipTUIUnused     bool
+ 	diskTotals        diskTotalCache
  }
+@@ -336,6 +335,7 @@ func NewCollector(options ProcessWatchOptions) *Collector {
  
-+// A task's CPU time can advance before pth_cpu_usage reflects the burst.
-+// Recheck a zero after one process refresh interval before reusing it.
-+// A full collection can follow a process-only one much sooner than that.
-+type idleSample struct {
-+	key       idleProcess
-+	confirmAt time.Time // zero once confirmed
-+}
-+
-+// idleCandidate returns what to remember if usage is zero and whether the
-+// last sample already confirmed it, in which case no thread walk is needed.
-+func (r *libprocReader) idleCandidate(pid int32, key idleProcess) (idleSample, bool) {
-+	last, ok := r.idle[pid]
-+	if !ok || last.key != key {
-+		return idleSample{key: key, confirmAt: r.sampleAt.Add(processWatchInterval)}, false
-+	}
-+	if last.confirmAt.IsZero() {
-+		return last, true
-+	}
-+	if !r.sampleAt.Before(last.confirmAt) {
-+		last.confirmAt = time.Time{}
-+	}
-+	return last, false
-+}
-+
- // beginSample makes the idle processes found by the last sample the ones
- // this sample may skip.
- func (r *libprocReader) beginSample() {
-+	r.sampleAt = time.Now()
- 	if r.idle == nil {
--		r.idle, r.idleNext = make(map[int32]idleProcess), make(map[int32]idleProcess)
-+		r.idle, r.idleNext = make(map[int32]idleSample), make(map[int32]idleSample)
+ 		readDesktopPower: readSMCDesktopPower,
+ 		readFans:         readSMCFans,
++		readGPUUsage:     readGPUUsage,
  	}
- 	r.idle, r.idleNext = r.idleNext, r.idle
- 	clear(r.idleNext)
-@@ -237,15 +260,16 @@ func (r *libprocReader) readOwn(pid int32) (ProcessInfo, bool) {
- 	ppid := binary.LittleEndian.Uint32(info[taskAllInfoPPIDOff:])
- 	resident := binary.LittleEndian.Uint64(info[taskAllInfoResidentOff:])
- 	threadCount := int(int32(binary.LittleEndian.Uint32(info[taskAllInfoThreadNumOff:])))
--	key := idleKey(info)
-+	next, skip := r.idleCandidate(pid, idleKey(info))
- 	var usage int64
--	if last, ok := r.idle[pid]; !ok || last != key {
-+	if !skip {
-+		var ok bool
- 		if usage, ok = r.cpuUsage(pid, threadCount); !ok {
- 			return ProcessInfo{}, false
- 		}
- 	}
- 	if usage == 0 && r.idleNext != nil {
--		r.idleNext[pid] = key
-+		r.idleNext[pid] = next
- 	}
- 	return ProcessInfo{
- 		PID:         int(pid),
+ 	c.primeNetworkCounters(time.Now())
+ 	return c
 ```
 
-**File**: `cmd/status/metrics_process_darwin_test.go` (modified, +51/-3)
+**File**: `cmd/status/metrics_gpu.go` (modified, +11/-66)
 ```diff
-@@ -10,6 +10,8 @@ import (
+@@ -4,8 +4,6 @@ import (
+ 	"context"
+ 	"encoding/json"
+ 	"errors"
+-	"os"
+-	"regexp"
+ 	"runtime"
  	"strconv"
- 	"testing"
- 	"time"
-+
-+	"github.com/ebitengine/purego"
+ 	"strings"
+@@ -16,14 +14,6 @@ import (
+ const (
+ 	systemProfilerTimeout = 4 * time.Second
+ 	macGPUInfoTTL         = 10 * time.Minute
+-	macGPUUsageTTL        = 5 * time.Second
+-	powermetricsTimeout   = 2 * time.Second
+-)
+-
+-// Regex for GPU usage parsing.
+-var (
+-	gpuActiveResidencyRe = regexp.MustCompile(`GPU HW active residency:\s+([\d.]+)%`)
+-	gpuIdleResidencyRe   = regexp.MustCompile(`GPU idle residency:\s+([\d.]+)%`)
  )
  
- // The C expressions ps uses for pcpu and pmem, printed with %.1f and parsed
-@@ -112,6 +114,52 @@ func TestNativeProcessSampleMatchesPS(t *testing.T) {
- 	}
- }
+ type displaysProfilerReader struct {
+@@ -94,12 +84,11 @@ func (c *Collector) collectGPUWith(now time.Time, dp *displaysProfilerReader) ([
  
-+// The process time can stop changing before the last burst appears in
-+// pth_cpu_usage. Two close samples can both see zero before the update.
-+func TestReadOwnRechecksZeroBeforeSkippingThreads(t *testing.T) {
-+	r := &libprocReader{memsize: 1 << 30}
-+	var usage uint32
-+	var walked bool
-+	cpuTime := uint64(123)
-+	r.pidInfoFn = purego.NewCallback(func(_, flavor, _, _, size uintptr) uintptr {
-+		switch flavor {
-+		case procPIDTaskAllInfo:
-+			binary.LittleEndian.PutUint64(r.info[taskAllInfoUserTimeOff:], cpuTime)
-+		case procPIDListThreads:
-+			walked = true
-+			return 8 // one thread
-+		case procPIDThreadInfo:
-+			binary.LittleEndian.PutUint32(r.thread[threadInfoCPUUsageOff:], usage)
-+		}
-+		return size
-+	})
+ 		// Real-time GPU usage.
+ 		if len(c.cachedGPU) > 0 {
+-			usage := c.getMacGPUUsage(now)
+ 			result := make([]GPUStatus, len(c.cachedGPU))
+ 			copy(result, c.cachedGPU)
+ 			// Apply usage to first GPU (Apple Silicon).
+-			if len(result) > 0 {
+-				result[0].Usage = usage
++			if c.readGPUUsage != nil {
++				result[0].Usage = c.readGPUUsage()
+ 			}
+ 			return result, nil
+ 		}
+@@ -110,8 +99,9 @@ func (c *Collector) collectGPUWith(now time.Time, dp *displaysProfilerReader) ([
+ 
+ 	if !commandExists("nvidia-smi") {
+ 		return []GPUStatus{{
+-			Name: "No GPU metrics available",
+-			Note: "Install nvidia-smi or use platform-specific metrics",
++			Name:  "No GPU metrics available",
++			Usage: -1,
++			Note:  "Install nvidia-smi or use platform-specific metrics",
+ 		}}, nil
+ 	}
+ 
+@@ -141,8 +131,9 @@ func (c *Collector) collectGPUWith(now time.Time, dp *displaysProfilerReader) ([
+ 
+ 	if len(gpus) == 0 {
+ 		return []GPUStatus{{
+-			Name: "GPU read failed",
+-			Note: "Verify nvidia-smi availability",
++			Name:  "GPU read failed",
++			Usage: -1,
++			Note:  "Verify nvidia-smi availability",
+ 		}}, nil
+ 	}
+ 
+@@ -207,57 +198,11 @@ func readMacGPUInfoWith(dp *displaysProfilerReader) ([]GPUStatus, error) {
+ 
+ 	if len(gpus) == 0 {
+ 		return []GPUStatus{{
+-			Name: "GPU info unavailable",
+-			Note: "Unable to parse system_profiler output",
++			Name:  "GPU info unavailable",
++			Usage: -1,
++			Note:  "Unable to parse system_profiler output",
+ 		}}, nil
+ 	}
+ 
+ 	return gpus, nil
+ }
+-
+-func (c *Collector) getMacGPUUsage(now time.Time) float64 {
+-	if !c.lastGPUUsageAt.IsZero() && now.Sub(c.lastGPUUsageAt) < macGPUUsageTTL {
+-		return c.cachedGPUUsage
+-	}
+-
+-	usage := getMacGPUUsage()
+-	c.cachedGPUUsage = usage
+-	c.lastGPUUsageAt = now
+-	return usage
+-}
+-
+-// getMacGPUUsage reads GPU active residency from powermetrics.
+-func getMacGPUUsage() float64 {
+-	// powermetrics requires root privileges; avoid spawning a doomed subprocess.
+-	if os.Geteuid() != 0 {
+-		return -1
+-	}
+-	ctx, cancel := context.WithTimeout(context.Background(), powermetricsTimeout)
+-	defer cancel()
+-
+-	// powermetrics may require root.
+-	out, err := runCmd(ctx, "powermetrics", "--samplers", "gpu_power", "-i", "500", "-n", "1")
+-	if err != nil {
+-		return -1
+-	}
+-
+-	// Parse "GPU HW active residency: X.XX%".
+-	matches := gpuActiveResidencyRe.FindStringSubmatch(out)
+-	if len(matches) >= 2 {
+-		usage, err := strconv.ParseFloat(matches[1], 64)
+-		if err == nil {
+-			return usage
+-		}
+-	}
+-
+-	// Fallback: parse idle residency and derive active.
+-	matchesIdle := gpuIdleResidencyRe.FindStringSubmatch(out)
+-	if len(matchesIdle) >= 2 {
+-		idle, err := strconv.ParseFloat(matchesIdle[1], 64)
+-		if err == nil {
+-			return 100.0 - idle
+-		}
+-	}
+-
+-	return -1
+-}
+```
+
+**File**: `cmd/status/metrics_gpu_darwin_arm64.go` (added, +91/-0)
+```diff
+@@ -0,0 +1,91 @@
++package main
 +
-+	start := time.Now()
-+	check := func(at time.Duration, wantCPU float64, wantWalk bool) {
-+		t.Helper()
-+		r.beginSample()
-+		r.sampleAt = start.Add(at)
-+		walked = false
-+		row, ok := r.readOwn(42)
-+		if !ok || row.CPU != wantCPU || walked != wantWalk {
-+			t.Fatalf("at %v: CPU = %g, walked = %t, ok = %t, want %g, %t", at, row.CPU, walked, ok, wantCPU, wantWalk)
-+		}
-+	}
-+	check(0, 0, true)
-+	check(75*time.Millisecond, 0, true)
-+	usage = 75
-+	check(150*time.Millisecond, 7.5, true)
++import "sync"
 +
-+	usage = 0
-+	check(processWatchInterval, 0, true)
-+	check(2*processWatchInterval-time.Nanosecond, 0, true)
-+	check(2*processWatchInterval, 0, true)
-+	check(3*processWatchInterval, 0, false)
-+	cpuTime++
-+	usage = 50
-+	check(4*processWatchInterval, 5, true)
++// gpuAPI is the part of IOKit and CoreFoundation needed to read one number
++// from the GPU driver's PerformanceStatistics dictionary.
++type gpuAPI struct {
++	matching func(string) uintptr
++	service  func(uint32, uintptr) uint32
++	release  func(uint32) int32
++	property func(uint32, uintptr, uintptr, uint32) uintptr
++
++	newString    func(uintptr, string, uint32) uintptr
++	typeID       func(uintptr) uintptr
++	dictTypeID   func() uintptr
++	numberTypeID func() uintptr
++	dictValue    func(uintptr, uintptr) uintptr
++	numberValue  func(uintptr, int, *int64) bool
++	cfRelease    func(uintptr)
++
++	// CFString keys, created once and kept for the life of the process.
++	statsKey, utilizationKey uintptr
 +}
 +
- // A process skipped as idle must be one whose threads still sum to zero, or
- // the skip would show 0.0% for a process ps shows as busy. This walks every
- // skipped process anyway and compares.
-@@ -137,20 +185,20 @@ func TestIdleProcessSkipMatchesThreadWalk(t *testing.T) {
- 			if pid <= 0 || r.pidInfo(pid, procPIDTaskAllInfo, 0, info) != len(info) {
- 				continue
- 			}
--			key := idleKey(info)
-+			next, skip := r.idleCandidate(pid, idleKey(info))
- 			threadCount := int(int32(binary.LittleEndian.Uint32(info[taskAllInfoThreadNumOff:])))
- 			usage, ok := r.cpuUsage(pid, threadCount)
- 			if !ok {
- 				continue
- 			}
--			if last, ok := r.idle[pid]; ok && last == key {
-+			if skip {
- 				skipped++
- 				if usage != 0 {
- 					t.Errorf("pid %d would be skipped as idle, but its threads sum to %d", pid, usage)
- 				}
- 			}
- 			if usage == 0 {
--				r.idleNext[pid] = key
-+				r.idleNext[pid] = next
- 			}
- 		}
++var loadGPUAPI = sync.OnceValue(func() *gpuAPI {
++	const utf8 = 0x08000100 // kCFStringEncodingUTF8
++	api := new(gpuAPI)
++	if !bindFramework("/System/Library/Frameworks/IOKit.framework/IOKit", map[string]any{
++		"IOServiceMatching":               &api.matching,
++		"IOServiceGetMatchingService":     &api.service,
++		"IOObjectRelease":                 &api.release,
++		"IORegistryEntryCreateCFProperty": &api.property,
++	}) || !bindFramework("/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation", map[string]any{
++		"CFStringCreateWithCString": &api.newString,
++		"CFGetTypeID":               &api.typeID,
++		"CFDictionaryGetTypeID":     &api.dictTypeID,
++		"CFNumberGetTypeID":         &api.numberTypeID,
++		"CFDictionaryGetValue":      &api.dictValue,
++		"CFNumberGetValue":          &api.numberValue,
++		"CFRelease":                 &api.cfRelease,
++	}) {
++		return nil
++	}
++	api.statsKey = api.newString(0, "PerformanceStatistics", utf8)
++	api.utilizationKey = api.newString(0, "Device Utilization %", utf8)
++	if api.statsKey == 0 || api.utilizationKey == 0 {
++		return nil
++	}
++	return api
++})
++
++func readGPUUsage() float64 {
++	api := loadGPUAPI()
++	if api == nil {
++		return -1
++	}
++	return api.usage()
++}
++
++// usage returns the GPU's utilization in percent, or -1 when the driver does
++// not report a valid one. 0 is a real reading: the GPU is idle. Apple Silicon
++// has a single accelerator, so the first match is the GPU.
++func (api *gpuAPI) usage() float64 {
++	const sint64 = 4 // kCFNumberSInt64Type
++	matching := api.matching("IOAccelerator")
++	if matching == 0 {
++		return -1
++	}
++	service := api.service(0, matching) // consumes matching
++	if service == 0 {
++		return -1
++	}
++	defer api.release(service)
++	stats := api.property(service, api.statsKey, 0, 0)
++	if stats == 0 {
++		return -1
++	}
++	defer api.cfRelease(stats)
++	if api.typeID(stats) != api.dictTypeID() {
++		return -1
++	}
++	number := api.dictValue(stats, api.utilizationKey) // borrowed from stats
++	if number == 0 || api.typeID(number) != api.numberTypeID() {
++		return -1
++	}
++	var percent int64
++	if !api.numberValue(number, sint64, &percent) || percent < 0 || percent > 100 {
++		return -1
++	}
++	return float64(percent)
++}
+```
+
+**File**: `cmd/status/metrics_gpu_darwin_arm64_test.go` (added, +128/-0)
+```diff
+@@ -0,0 +1,128 @@
++package main
++
++import "testing"
++
++// fakeGPU serves one PerformanceStatistics value and records which references
++// usage still holds. A map is a dictionary, an int64 is a number, and any other
++// value has a type usage does not expect. Wrong names, keys, references or
++// number types get no answer, as from the real frameworks.
++func fakeGPU(hasService bool, stats any) (api *gpuAPI, held map[string]int) {
++	const matchingRef, serviceRef, statsRef, valueRef = 1, 2, 3, 4
++	const dictType, numberType, otherType = 10, 11, 12
++	const statsKey, utilizationKey = 20, 21
++	held = map[string]int{}
++	value, hasValue := any(nil), false
++	if dict, ok := stats.(map[string]any); ok {
++		value, hasValue = dict["Device Utilization %"]
++	}
++	return &gpuAPI{
++		statsKey:       statsKey,
++		utilizationKey: utilizationKey,
++		matching: func(class string) uintptr {
++			if class != "IOAccelerator" {
++				return 0
++			}
++			return matchingRef
++		},
++		service: func(_ uint32, matching uintptr) uint32 {
++			if !hasService || matching != matchingRef {
++				return 0
++			}
++			held["service"]++
++			return serviceRef
++		},
++		release: func(ref uint32) int32 {
++			if ref == serviceRef {
++				held["service"]--
++			}
++			return 0
++		},
++		property: func(service uint32, key, _ uintptr, _ uint32) uintptr {
++			if stats == nil || service != serviceRef || key != statsKey {
++				return 0
++			}
++			held["stats"]++
++			return statsRef
++		},
++		cfRelease: func(ref uintptr) {
++			if ref == statsRef {
++				held["stats"]--
++			} else {
++				held["borrowed"]--
++			}
++		},
++		dictTypeID:   func() uintptr { return dictType },
++		numberTypeID: func() uintptr { return numberType },
++		typeID: func(ref uintptr) uintptr {
++			current := stats
++			if ref == valueRef {
++				current = value
++			}
++			switch current.(type) {
++			case map[string]any:
++				return dictType
++			case int64, float64:
++				return numberType
++			}
++			return otherType
++		},
++		dictValue: func(dict, key uintptr) uintptr {
++			if !hasValue || dict != statsRef || key != utilizationKey {
++				return 0
++			}
++			return valueRef
++		},
++		numberValue: func(ref uintptr, numberType int, out *int64) bool {
++			number, ok := value.(int64)
++			if !ok || ref != valueRef || numberType != 4 { // kCFNumberSInt64Type
++				return false
++			}
++			*out = number
++			return true
++		},
++	}, held
++}
++
++func TestGPUUsage(t *testing.T) {
++	utilization := func(value any) any { return map[string]any{"Device Utilization %": value} }
++	for _, tc := range []struct {
++		name      string
++		noService bool
++		stats     any
++		want      float64
++	}{
++		{name: "busy", stats: utilization(int64(59)), want: 59},
++		{name: "idle", stats: utilization(int64(0)), want: 0},
++		{name: "full", stats: utilization(int64(100)), want: 100},
++		{name: "above range", stats: utilization(int64(101)), want: -1},
++		{name: "negative", stats: utilization(int64(-1)), want: -1},
++		{name: "number does not convert", stats: utilization(59.5), want: -1},
++		{name: "value is not a number", stats: utilization("59"), want: -1},
++		{name: "no utilization key", stats: map[string]any{"Tiler Utilization %": int64(59)}, want: -1},
++		{name: "statistics are not a dictionary", stats: "59", want: -1},
++		{name: "no statistics", want: -1},
++		{name: "no accelerator", noService: true, want: -1},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			api, held := fakeGPU(!tc.noService, tc.stats)
++			if got := api.usage(); got != tc.want {
++				t.Errorf("usage = %v, want %v", got, tc.want)
++			}
++			for ref, count := range held {
++				if count != 0 {
++					t.Errorf("%s reference count is %d after the read, want 0", ref, count)
++				}
++			}
++		})
++	}
++}
++
++// The driver may be absent in a VM, but the frameworks and symbols are not.
++func TestLoadGPUAPI(t *testing.T) {
++	if loadGPUAPI() == nil {
++		t.Fatal("IOKit or CoreFoundation symbols did not resolve")
++	}
++	if got := readGPUUsage(); got < -1 || got > 100 {
++		t.Errorf("usage = %v, want -1 to 100", got)
++	}
++}
+```
+
+**File**: `cmd/status/metrics_gpu_other.go` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++//go:build !darwin || !arm64
++
++package main
++
++func readGPUUsage() float64 { return -1 }
+```
+
+**File**: `cmd/status/metrics_gpu_test.go` (modified, +51/-0)
+```diff
+@@ -2,7 +2,10 @@ package main
+ 
+ import (
+ 	"context"
++	"runtime"
++	"slices"
+ 	"testing"
++	"time"
+ )
+ 
+ func TestReadMacGPUInfoUsesReadableVendor(t *testing.T) {
+@@ -36,3 +39,51 @@ func TestReadMacGPUInfoUsesReadableVendor(t *testing.T) {
+ 		})
  	}
+ }
++
++func TestCollectGPUReadsUsageEveryTime(t *testing.T) {
++	if runtime.GOOS != "darwin" {
++		t.Skip("GPU usage is only read on darwin")
++	}
++	now := time.Now()
++	usage := 0.0
++	c := &Collector{
++		cachedGPU:    []GPUStatus{{Name: "Apple M3 Max", Usage: -1, CoreCount: 40}},
++		lastGPUAt:    now,
++		readGPUUsage: func() float64 { return usage },
++	}
++	for _, usage = range []float64{0, 59, -1} {
++		gpus, err := c.collectGPUWith(now, nil)
++		if err != nil || len(gpus) != 1 || gpus[0].Usage != usage || gpus[0].CoreCount != 40 {
++			t.Fatalf("GPUs = %+v, %v, want usage %v", gpus, err, usage)
++		}
++	}
++}
++
++func TestGPUPlaceholdersReportNoUsage(t *testing.T) {
++	origRunCmd, origCommandExists := runCmd, commandExists
++	t.Cleanup(func() {
++		runCmd, commandExists = origRunCmd, origCommandExists
++	})
++	for _, tc := range []struct {
++		name     string
++		tools    []string
++		profiler string
++	}{
++		{name: "No GPU metrics available"},
++		{name: "GPU read failed", tools: []string{"nvidia-smi"}},
++		{name: "GPU info unavailable", tools: []string{"system_profiler"}, profiler: `{}`},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			if tc.profiler != "" && runtime.GOOS != "darwin" {
++				t.Skip("system_profiler is only read on darwin")
++			}
++			commandExists = func(name string) bool { return slices.Contains(tc.tools, name) }
++			runCmd = func(context.Context, string, ...string) (string, error) { return tc.profiler, nil }
++
++			gpus, err := new(Collector).collectGPUWith(time.Now(), nil)
++			if err != nil || len(gpus) != 1 || gpus[0].Name != tc.name || gpus[0].Usage != -1 {
++				t.Fatalf("GPUs = %+v, %v, want %q with usage -1", gpus, err, tc.name)
++			}
++		})
++	}
++}
+```
+
+**File**: `cmd/status/metrics_power_darwin_arm64.go` (modified, +20/-12)
+```diff
+@@ -36,28 +36,36 @@ type smcPowerAPI struct {
+ 	call     func(uint32, uint32, *smcKeyData, uintptr, *smcKeyData, *uintptr) int32
+ }
+ 
+-// Bind the system framework once. The release build has CGO_ENABLED=0.
+-var loadSMCPowerAPI = sync.OnceValue(func() *smcPowerAPI {
+-	lib, err := purego.Dlopen("/System/Library/Frameworks/IOKit.framework/IOKit", purego.RTLD_LAZY|purego.RTLD_LOCAL)
++// bindFramework points each function at its symbol in a system framework, and
++// reports whether all of them exist. The release build has CGO_ENABLED=0.
++func bindFramework(path string, funcs map[string]any) bool {
++	lib, err := purego.Dlopen(path, purego.RTLD_LAZY|purego.RTLD_LOCAL)
+ 	if err != nil {
+-		return nil
++		return false
+ 	}
++	for name, fn := range funcs {
++		addr, err := purego.Dlsym(lib, name)
++		if err != nil {
++			_ = purego.Dlclose(lib)
++			return false
++		}
++		purego.RegisterFunc(fn, addr)
++	}
++	return true
++}
++
++var loadSMCPowerAPI = sync.OnceValue(func() *smcPowerAPI {
+ 	api := new(smcPowerAPI)
+-	for name, fn := range map[string]any{
++	if !bindFramework("/System/Library/Frameworks/IOKit.framework/IOKit", map[string]any{
+ 		"IOServiceMatching":           &api.matching,
+ 		"IOServiceGetMatchingService": &api.service,
+ 		"IOObjectRelease":             &api.release,
+ 		"mach_task_self":              &api.taskSelf,
+ 		"IOServiceOpen":               &api.open,
+ 		"IOServiceClose":              &api.close,
+ 		"IOConnectCallStructMethod":   &api.call,
+-	} {
+-		addr, err := purego.Dlsym(lib, name)
+-		if err != nil {
+-			_ = purego.Dlclose(lib)
+-			return nil
+-		}
+-		purego.RegisterFunc(fn, addr)
++	}) {
++		return nil
+ 	}
+ 	return api
+ })
+```
+
+**File**: `docs/incidents.md` (modified, +1/-0)
+```diff
+@@ -317,3 +317,4 @@ when it was confirmed by reading the history, otherwise `unknown`.
+ | I-280 | 2026-12-25 | `mo status` reported `fan_count` 0 and `fan_speed` 0 on an Apple Silicon MacBook Pro with both fans running, because `system_profiler` lists no fan there | unknown | 31323017 | field | `TestSMCFans`, `TestApplyFansKeepsProfilerSpeedWithoutSMCFans` |
+ | I-281 | 2026-12-26 | `mo uninstall` missed `netbird.plist` when reviewing NetBird, leaving a loaded system daemon whose executable symlink led into the removed app (#2731) | unknown | 9eca57dc | unit | `find_app_system_files reviews case variants of the exact launchd name (#2731)`, `uninstall warns only for a loaded reviewed daemon pointing into the removed app (#2731)` |
+ | I-282 | 2026-12-27 | A whitelist entry written as `/tmp/...`, `/var/...` or `/etc/...` did not protect the same item when a cleaner reached it as `/private/...`, and `/var/db` entries were refused, so `mo clean` could remove something the user asked to keep | unknown | 837d6ba8 | unit | `is_path_whitelisted reads /tmp, /var and /etc as their /private targets`, `load_mole_whitelist keeps a /var/db entry that clean could otherwise remove` |
++| I-283 | 2026-12-26 | `mo status --json` always reported GPU `usage` -1 on Apple Silicon, because the value came from `powermetrics`, which needs root, and `mo` refuses to run as root | 6e70669f | 1ac2d25c | field | `TestGPUUsage`, `TestCollectGPUReadsUsageEveryTime` |
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2684** (2026-12-24): test(clean): isolate package manager probes from the host (@taogezhizun)
-- **PR #2683** (2026-12-24): fix(status): confirm zero CPU before skipping idle threads (@taogezhizun)
-- **PR #2682** (2026-12-24): fix(status): keep APFS usage within the corrected disk capacity (@taogezhizun)
-- **PR #2681** (2026-12-24): fix(status): size the XDG Trash by allocated blocks and count hard links once (@r266-tech)
-- **PR #2680** (2026-12-24): fix(analyze): count a bind-mounted folder once (@rodrigomcps)
-- **PR #2678** (2026-12-24): fix(whitelist): keep paths copied whole from the dry-run file list (@karthikodes)
+- **PR #2750** (2026-12-27): fix(status): keep GPU clock counters out of process memory (@Kelpy2004)
+- **PR #2749** (2026-12-27): fix(completion): keep paths with spaces in one word in Bash (@lorenzespinosa)
+- **PR #2748** (2026-12-27): fix(status): keep Linux hardware capacities in sync with the dashboard (@taogezhizun)
+- **PR #2746** (2026-12-27): fix(status): read GPU usage from the driver on Apple Silicon (@jsiu93)
+- **PR #2744** (2026-12-27): fix(status): ignore send-only system tunnels (@r266-tech)
+- **PR #2743** (2026-12-27): perf(status): rank the top five processes in one allocation (@ningy904-debug)
 
 ---
 
@@ -2539,63 +3114,28 @@ Require two consecutive zero-CPU samples before putting a process into idle skip
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. clean): stop on Ctrl-C during the Homebrew autoremove preview
+## X. clean): match whitelist entries across the /private links
 
 **RULE**:
-When implementing operations in `lib/clean/brew.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tw93/Mole. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/references/clean-details.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tw93/Mole. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fdf48058`: clean): stop on Ctrl-C during the Homebrew autoremove preview. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `837d6ba8`: clean): match whitelist entries across the /private links. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Shell data structures, boundary deserialization, API parsing, or resource lifecycles matching `lib/clean/brew.sh`.
+Subsystems managing Shell data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/references/clean-details.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```shell
 // Verified production-grade fix pattern:
-# Both cleanup modes only preview autoremove. Once brew owns the terminal
-# its exit status can be the only indication that the user pressed Ctrl-C.
-    local preview_file preview_rc=0
-    if preview_file=$(create_temp_file); then
-        if [[ -t 1 ]]; then MOLE_SPINNER_PREFIX="  " start_inline_spinner "Checking Homebrew dependencies..."; fi
-        HOMEBREW_NO_ENV_HINTS=1 HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_COLOR=1 NONINTERACTIVE=1 \
-            run_with_interruptible_timeout "${MOLE_TIMEOUT_PKG_LIST_SEC:-10}" brew autoremove --dry-run > "$preview_file" 2>&1 || preview_rc=$?
-        if [[ -t 1 ]]; then stop_inline_spinner; fi
-    else
-        preview_rc=$?
-    fi
-    if mole_rc_signal "$preview_rc"; then
-        _mole_record_clean_cancellation "$preview_rc" "Homebrew autoremove preview"
-        return "$preview_rc"
-    elif mole_rc_timeout "$preview_rc"; then
-        echo -e "  ${GRAY}${ICON_WARNING}${NC} Autoremove preview timed out · run ${GRAY}brew autoremove --dry-run${NC} manually"
-        note_activity
-    elif [[ $preview_rc -ne 0 ]]; then
-        [[ "${DRY_RUN:-false}" == "true" ]] && return 0
-        echo -e "  ${GRAY}${ICON_WARNING}${NC} Autoremove preview failed · ru
+- **A target under `/tmp`, `/var` or `/etc` is matched under its `/private` spelling too, and the reverse** (`is_path_whitelisted`): the three are links into `/private`, scans report either spelling, and an entry written `/var/log/keep` kept nothing under `/private/var/log`. The target is respelled, not the entry, whose glob may sit in the segment that differs (`/private/*`, `/v*/log/keep`). `load_mole_whitelist` accepts `/var/db` entries, since clean removes diagnostics and power logs there. Locked by `is_path_whitelisted reads /tmp, /var and /etc as their /private targets`, `load_mole_whitelist keeps a /var/db entry that clean could otherwise remove` and `safe_find_delete keeps a file whitelisted through a /private alias` in `tests/manage_whitelist.bats`.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```shell
 // Induced defect failure mode:
-    local timeout_seconds="$1"
-    local preview_file="$2"
-
-    HOMEBREW_NO_ENV_HINTS=1 HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_COLOR=1 NONINTERACTIVE=1 \
-        run_with_timeout "$timeout_seconds" brew autoremove --dry-run > "$preview_file" 2>&1
-    local autoremove_preview_timeout="${MOLE_TIMEOUT_PKG_LIST_SEC:-10}"
-                local dry_run_autoremove_file
-                dry_run_autoremove_file=$(create_temp_file)
-                local dry_run_autoremove_exit=0
-                if [[ -t 1 ]]; then MOLE_SPINNER_PREFIX="  " start_inline_spinner "Checking Homebrew dependencies..."; fi
-                run_brew_autoremove_preview "$autoremove_preview_timeout" "$dry_run_autoremove_file" || dry_run_autoremove_exit=$?
-                if [[ -t 1 ]]; then stop_inline_spinner; fi
-                if [[ $dry_run_autoremove_exit -eq 0 ]] && brew_autoremove_preview_has_items "$dry_run_autoremove_file"; then
-                    show_brew_autoremove_preview "$dry_run_autoremove_file"
-                elif mole_rc_timeout "$dry_run_autoremove_exit"; then
-                    echo -e "  ${GRAY}${ICON_WARNING}${NC} Autoremove preview timed out · run ${GRAY}brew autoremove --dry-run${NC} manually"
- 
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fdf48058` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `837d6ba8` are properly handled with clean fallback behavior.

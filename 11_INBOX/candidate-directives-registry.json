@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T21:55:16.816Z",
+  "last_updated": "2026-12-27T22:09:52.054Z",
   "directives": [
     {
       "id": "CD-001",
@@ -196754,6 +196754,57 @@
       "source_repo": "zseven-w-op-studio",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-76FF97-agent-give-the-darwin-x64-plugin-smoke-a.md",
+      "staged_date": "2026-12-27"
+    },
+    {
+      "id": "CD-IBJL",
+      "directive_title": "match whitelist entries across the /private links",
+      "source_repo": "tw93/Mole",
+      "source_commit": "ca6f5a30",
+      "staged_file": "11_INBOX/candidate-directives/CD-IBJL-match-whitelist-entries-across-the-private-links.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-27",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-INXX",
+      "directive_title": "Time series: a compaction gets every sample of its buckets, whatever the retenti",
+      "source_repo": "kividbio-kividb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-INXX-time-series-a-compaction-gets-every-sample-of-its-buckets-whatever-the-retenti.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-27",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-REV-322A49",
+      "directive_title": "Forensic Learning Record (Deep Inspection): orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-orcarouter-qwen3.8-flash-next-uncensored-gguf",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-322A49-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-27"
+    },
+    {
+      "id": "CD-IM4X",
+      "directive_title": "clean): match whitelist entries across the /private links",
+      "source_repo": "tw93-mole-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-IM4X-clean-match-whitelist-entries-across-the-private-links.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-27",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-DE7AEF",
+      "directive_title": "Time series: a compaction gets every sample of its buckets, whatever the retenti",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "kividbio-kividb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-DE7AEF-time-series-a-compaction-gets-every-samp.md",
       "staged_date": "2026-12-27"
     }
   ]
