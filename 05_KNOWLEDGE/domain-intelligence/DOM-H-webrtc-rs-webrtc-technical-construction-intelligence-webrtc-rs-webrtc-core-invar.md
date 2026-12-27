@@ -4,24 +4,24 @@
 {
   "source_repository": "webrtc-rs/webrtc",
   "source_url": "https://github.com/webrtc-rs/webrtc",
-  "source_version": "4b49caf4",
+  "source_version": "5c59549b",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-24T11:44:34.213Z",
+  "timestamp": "2026-12-27T06:06:01.617Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-webrtc-rs-webrtc",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [webrtc-rs/webrtc](https://github.com/webrtc-rs/webrtc) (Revision: `4b49caf4`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T11:44:34.213Z`  
+> **Provenance**: Harvested from [webrtc-rs/webrtc](https://github.com/webrtc-rs/webrtc) (Revision: `5c59549b`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-27T06:06:01.617Z`  
 > **Learning ID**: `learn-github-webrtc-rs-webrtc`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 82%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 80%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from webrtc-rs/webrtc:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/webrtc-rs-webrtc-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/webrtc-rs/webrtc](https://github.com/webrtc-rs/webrtc))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T11:44:32.651Z  
+> **Harvest Timestamp**: 2026-12-27T06:05:58.435Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Async-friendly WebRTC implementation in Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 5215 stars
+- **Stars / Engagement**: 5219 stars
 
 ---
 
@@ -2568,306 +2568,1214 @@ fn read_description() -> anyhow::Result<RTCSessionDescription> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4b49caf4` (2026-12-24)
-**Commit Message**: Merge pull request #1055 from webrtc-rs/fix/final-review-bugs
+### Incident Patch 1: `b17dc640` (2026-12-27)
+**Commit Message**: fix(rtp_transceiver): unbind the sender's track when the transceiver stops (#1070)
 
-Update rtc for two fixes, and correct the changelog and README
+* fix(rtp_transceiver): unbind the sender's track when the transceiver stops
 
-**File**: `CHANGELOG.md` (modified, +13/-19)
+* fix(rtp_transceiver)!: unbind a track only from what it is bound to
+
+A track that was added again lost its new binding when its former transceiver stopped or its former sender was removed.
+
+TrackLocalContext includes the receiver of the track's events, which identifies the binding. TrackLocal::bind takes only the context, and unbind takes the same one.
+
+* fix(rtp_transceiver): complete an unbinding that was cancelled
+
+A cancelled stop() was taken for a completed one, so that the track stayed bound.
+
+* fix(peer_connection): unbind the track of a stopped transceiver before forgetting it
+
+get_transceivers() could drop it while the description that stopped it was still being applied, and its track stayed bound.
+
+* fix(rtp_transceiver): do not bind the sender of a transceiver that is being stopped
+
+stop() could come between the check of a new sender and the binding of its track, which then stayed bound.
+
+---------
+
+Co-authored-by: Rusty Rain <[REDACTED_EMAIL]>
+
+**File**: `CHANGELOG.md` (modified, +8/-0)
 ```diff
-@@ -48,19 +48,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
-   environment variables name one. CI compiles it but runs no TURN server, so there it skips.
- - **TCP multiplexing: many peer connections over one shared ICE-TCP listener** — the TCP
-   sibling of the UDP mux: new `webrtc::peer_connection::transport::tcp_mux` module with a
--  `TCPMux` trait, the built-in `TCPMuxDefault`, and `PeerConnectionBuilder::with_tcp_mux`.
-+  `TcpMux` trait, the built-in `TcpMuxDefault`, and `PeerConnectionBuilder::with_tcp_mux`.
-   The mux accepts on one listener and dispatches each stream to its connection by the ufrag in
-   the first framed STUN message (replaying the peeked frame), so a whole deployment can share
-   one passive ICE-TCP port. Only the passive side is multiplexed; active dials need no mux.
-   A connection may use both muxes; one credential pair is registered on each and rotates on
-   both at an ICE restart. Streams awaiting their first frame are bounded, and a failing
--  `accept` backs off. Custom muxes build their handles with `TCPMuxConnHandle::new` and
-+  `accept` backs off. Custom muxes build their handles with `TcpMuxConnHandle::new` and
-   `TcpMuxedConn::channel`. `tests/tcp_mux.rs` runs two connections on one fixed TCP port end
-   to end (ICE-TCP-only peers, data-channel echo), an ICE restart, and one connection on both
-   muxes.
- - **UDP multiplexing: many peer connections over one shared UDP socket** — new
--  `webrtc::peer_connection::transport::udp_mux` module with a `UDPMux` trait and the built-in
--  `UDPMuxDefault`. Handing one mux to every `PeerConnectionBuilder::with_udp_mux` serves any
-+  `webrtc::peer_connection::transport::udp_mux` module with a `UdpMux` trait and the built-in
-+  `UdpMuxDefault`. Handing one mux to every `PeerConnectionBuilder::with_udp_mux` serves any
-   number of connections from a single fixed UDP port (the SRS/mediamtx deployment shape),
-   where a pinned `with_udp_addrs` port fails the second connection's bind with `EADDRINUSE`.
-   The mux's reader demultiplexes inbound datagrams by the local ICE ufrag in each STUN check,
-@@ -75,17 +75,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
-   default). A fully pinned pair is registered at `build`, so a duplicate pinned ufrag
-   fails `build`. An ICE restart replaces pinned credentials as well.
-   The mux verifies STUN checks with the crypto provider the application passes to
--  `UDPMuxDefault::new`. Socket readiness wakes all waiting senders. `tests/udp_mux.rs` runs two connections on one
-+  `UdpMuxDefault::new`. Socket readiness wakes all waiting senders. `tests/udp_mux.rs` runs two connections on one
-   fixed port end to end, including an ICE restart.
- - **Crypto provider selection** ([webrtc#839](https://github.com/webrtc-rs/webrtc/issues/839),
-   [rtc#128](https://github.com/webrtc-rs/rtc/issues/128)). New `crypto-ring` (default) and `crypto-aws-lc-rs`
-   Cargo features forward to `rtc`. They are additive: enabling both compiles both providers and
-   `ring` remains the resolved default, so a dependency enabling `crypto-aws-lc-rs` cannot silently change
-   what an application runs. Building with neither compiles no provider, and the application
-   supplies its own.
--- `webrtc::peer_connection::crypto` re-exports the provider API. Without it
--  `SettingEngine::set_crypto_provider` was uncallable from this crate — its signature names
--  `Arc<dyn RTCCryptoProvider>`, which a user had no way to spell.
-+- `webrtc::peer_connection::crypto` re-exports the provider API, such as the `RTCCryptoProvider` that
-+  `SettingEngineBuilder::with_crypto_provider` takes, so an application needs no `rtc-crypto` dependency.
- - Provider selection is per peer connection, so two connections in one process can use different
-   providers. `tests/crypto_provider_integration.rs` covers same-provider, cross-provider, and
-   application-supplied pairings end to end — ICE/STUN integrity, the DTLS handshake, and SRTP
-@@ -94,8 +93,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - `rtp::Header::padding_size`, from `rtc` ([rtc#327](https://github.com/webrtc-rs/rtc/issues/327)).
-   Packets read from a `TrackRemote` say how much padding they carried, and packets written to a
-   `TrackLocal` are sent with the padding size the application chooses, for example 255 octets in a
--  bandwidth probe. **This breaks struct literals** of `Header` that name every field instead of
--  using `..Default::default()`.
-+  bandwidth probe. Set it with `Header::with_padding_size`.
+@@ -93,6 +93,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  
  ### Changed
  
-@@ -207,8 +205,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
-   re-exported as `webrtc::peer_connection::RTCIceCandidateErrorCause`), read from the W3C
-   fields: `error_code` is the server's STUN error code for a rejected allocation
-   (`AllocationRejected`) and 701 otherwise, and `error_text` is the server's reason phrase for 
++- **Breaking:** `TrackLocal::bind` takes only a `TrackLocalContext`, which includes the receiver of the track's events, and
++  `TrackLocal::unbind` takes the one that the track was bound with. It does nothing if the track has been bound again since.
+ - The driver takes up to 64 queued RTP and RTCP packets per pass instead of one, so that they are sent
+   together. This saves CPU time when many tracks are sent at once.
+ - A UDP GSO batch is at most 65507 bytes, the most that IPv4 allows. Linux refused larger ones, up to 65535 bytes, so
+@@ -257,6 +259,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+   gathering before it had made the offer.
+ - Packets dropped because the application does not poll a track are counted and logged at most every
+   10 seconds per track, and when it ends or is unbound. Every one of them was logged as an error, with its payload.
++- A transceiver that stops unbinds the track of its sender, whether the application stopped it or a
++  description rejected its media section. `write_rtp` kept returning `Ok` for packets that were then
++  dropped with an error in the log, and `TrackLocal::poll` never ended.
++- A track that has been added again, or to another connection, stays bound when its former transceiver
++  stops or its former sender is removed. `remove_track` with the sender of a stopped transceiver does nothing,
++  as in W3C webrtc-pc.
+ - ICE-TCP works without a TCP listener ([webrtc#1038](https://github.com/webrtc-rs/webrtc/issues/1038)): a
+   connection without `with_tcp_addrs` dials the remote's passive TCP candidates, so that it reaches a public
+   server when UDP is blocked. **Behavior change:** every connection now gathers an active TCP candidate for
 ```
 
-**File**: `README.md` (modified, +14/-3)
+**File**: `src/media_stream/track_local/mod.rs` (modified, +17/-7)
 ```diff
-@@ -284,9 +284,20 @@ goes to `Failed`, and its data channels get `OnError` and then `OnClose`.
- Packets read from a remote track say how much padding they carried, and packets written to a local track are sent
- with the padding the application chooses, up to 255 octets, as a bandwidth prober needs.
+@@ -67,12 +67,21 @@ pub mod static_rtp;
+ /// Local track implementation that accepts raw media samples and packetizes them.
+ pub mod static_sample;
  
--⚠️ **Breaking changes** — a `Header` struct literal that names every field needs `padding_size: 0`, or
--`..Default::default()`. A received packet with the padding bit set and a padding count of 0, which RFC 3550 does
--not allow, is dropped.
-+⚠️ **Breaking changes** — those that most applications meet:
+-/// TrackLocalContext is the Context passed when a TrackLocal has been Binded/Unbinded from a PeerConnection, and used
+-/// in Interceptors.
++/// What binds a [`TrackLocal`] to a sender of a peer connection: where the track writes to, and where
++/// its events come from. Each binding has its own.
+ #[derive(Clone)]
+ pub struct TrackLocalContext {
+     pub(crate) rtp_sender_id: RTCRtpSenderId,
+     pub(crate) driver_event_tx: Sender<PeerConnectionDriverEvent>,
++    /// Delivers RTCP feedback received about the track.
++    pub(crate) evt_rx: Receiver<TrackLocalEvent>,
++}
 +
-+- Every public struct and enum is `#[non_exhaustive]`. A configuration type is not built with a struct literal any
-+  more, not even with `..Default::default()`: write `RTCIceServer::default().with_urls(urls)`. A `match` on an enum
-+  needs a `_` arm.
-+- `PeerConnectionBuilder` has no type parameter: `PeerConnectionBuilder::new()`.
-+- `RtpSender::track` and `RtpReceiver::track` are `async` and return an `Arc`.
-+- `Track`, `TrackLocal` and `TrackRemote` are sealed. Keep a track of the library in your type instead.
-+- Optional members of W3C webrtc-pc and webrtc-stats are `Option`s. The timestamps in the JSON of the statistics are
-+  in milliseconds, not in seconds, which the compiler does not tell.
-+- `RTCDataChannelId` and `RTCRtpTransceiverId` are types of their own instead of `usize`.
-+- A received packet with the padding bit set and a padding count of 0, which RFC 3550 does not allow, is dropped.
-+
-+See the [changelog](CHANGELOG.md) for all of them.
++impl TrackLocalContext {
++    /// Whether both are of the same binding.
++    pub(crate) fn is_same_binding(&self, other: &Self) -> bool {
++        self.evt_rx.same_channel(&other.evt_rx)
++    }
+ }
  
- Track the remaining work in [The path to webrtc 1.0](https://github.com/webrtc-rs/webrtc/issues/836).
- 
-```
-
-**File**: `rtc` (modified, +1/-1)
-```diff
-@@ -1 +1 @@
--Subproject commit edf7d82b61ce793000a20e319d99cf33a03f8741
-+Subproject commit 6cf91169cab64e383fd46937aa3fefb2334a59bc
-```
-
-**File**: `src/media_stream/mod.rs` (modified, +1/-1)
-```diff
-@@ -77,7 +77,7 @@ pub trait Track: crate::sealed::Sealed + Send + Sync + 'static {
-     async fn get_constraints(&self) -> MediaTrackConstraints;
-     /// Returns the settings applied to this media track.
-     async fn get_settings(&self) -> MediaTrackSettings;
--    /// Applies constraints to this media track.
-+    /// Applies constraints to this media track, or removes them if `None`.
-     async fn apply_constraints(&self, constraints: Option<MediaTrackConstraints>);
-     /// Returns the RTP encoding parameters (codings) configured for this track.
-     async fn codings(&self) -> Vec<RTCRtpEncodingParameters>;
-```
-
-**File**: `src/peer_connection/transport/udp_mux.rs` (modified, +1/-1)
-```diff
-@@ -400,7 +400,7 @@ impl UdpMuxDefault {
+ /// A local media track that can be sent to a remote peer.
+@@ -88,12 +97,13 @@ pub trait TrackLocal: Track {
+     /// Binds the track to the peer connection context.
      ///
-     /// `crypto_provider` verifies the `MESSAGE-INTEGRITY` of inbound STUN checks before their
-     /// ufrag is trusted. Pass the provider the muxed connections use (the one given to
--    /// `SettingEngine::set_crypto_provider`), so the application runs one provider throughout.
-+    /// `SettingEngineBuilder::with_crypto_provider`), so the application runs one provider throughout.
-     pub fn new(
-         runtime: Arc<dyn Runtime>,
-         socket: std::net::UdpSocket,
-```
-
-**File**: `tests/crypto_provider_features.rs` (modified, +1/-1)
-```diff
-@@ -58,7 +58,7 @@ fn both_built_ins_are_available_together() {
+     /// This will be called internally after signaling is complete and the list of available
+-    /// codecs has been determined. `evt_rx` delivers events for this track (see
+-    /// [`TrackLocal::poll`]).
+-    async fn bind(&self, ctx: TrackLocalContext, evt_rx: Receiver<TrackLocalEvent>);
++    /// codecs has been determined. It takes the track away from the context that it was bound to
++    /// before, whose events end (see [`TrackLocal::poll`]).
++    async fn bind(&self, ctx: TrackLocalContext);
  
- /// With no built-in compiled, resolution fails with a diagnosable error rather than panicking.
- /// An application in this configuration supplies its own provider through
--/// `SettingEngine::set_crypto_provider`.
-+/// `SettingEngineBuilder::with_crypto_provider`.
- #[cfg(not(any(feature = "crypto-ring", feature = "crypto-aws-lc-rs")))]
- #[test]
- fn no_built_in_reports_an_actionable_error() {
+-    /// Unbinds the track from the peer connection context, cleaning up any resources.
+-    async fn unbind(&self);
++    /// Unbinds the track from the peer connection context that it was bound to with
++    /// [`bind`](Self::bind). Does nothing if it has been bound to another one since.
++    async fn unbind(&self, ctx: &TrackLocalContext);
+ 
+     /// Writes an RTP packet to the track.
+     ///
 ```
 
-**File**: `tests/crypto_provider_integration.rs` (modified, +1/-1)
+**File**: `src/media_stream/track_local/static_rtp.rs` (modified, +13/-15)
 ```diff
-@@ -1,7 +1,7 @@
- //! End-to-end validation of crypto-provider selection through the public async API.
- //!
- //! Every combination below is driven entirely through `PeerConnectionBuilder` and
--//! `SettingEngine::set_crypto_provider` — no reaching into `rtc` internals — and each run
-+//! `SettingEngineBuilder::with_crypto_provider` — no reaching into `rtc` internals — and each run
- //! exercises the whole crypto surface of a connection:
- //!
- //! * **ICE / STUN** — connectivity checks are authenticated with MESSAGE-INTEGRITY (HMAC-SHA1),
+@@ -42,7 +42,7 @@ use crate::error::{Error, Result};
+ use crate::media_stream::Track;
+ use crate::media_stream::track_local::{TrackLocal, TrackLocalContext, TrackLocalEvent};
+ use crate::peer_connection::driver::PeerConnectionDriverEvent;
+-use crate::runtime::{Mutex, Receiver};
++use crate::runtime::Mutex;
+ use bytes::{Bytes, BytesMut};
+ use rtc::media_stream::{
+     MediaStreamId, MediaStreamTrack, MediaStreamTrackId, MediaStreamTrackState,
+@@ -61,8 +61,6 @@ use std::borrow::Cow;
+ pub struct TrackLocalStaticRTP {
+     pub(crate) track: Mutex<MediaStreamTrack>,
+     pub(crate) ctx: Mutex<Option<TrackLocalContext>>,
+-    /// Delivers RTCP feedback received about this sent track (set on bind).
+-    pub(crate) evt_rx: Mutex<Option<Receiver<TrackLocalEvent>>>,
+ }
+ 
+ impl TrackLocalStaticRTP {
+@@ -71,7 +69,6 @@ impl TrackLocalStaticRTP {
+         Self {
+             track: Mutex::new(track),
+             ctx: Mutex::new(None),
+-            evt_rx: Mutex::new(None),
+         }
+     }
+ 
+@@ -242,14 +239,17 @@ impl TrackLocal for TrackLocalStaticRTP {
+         track.clone()
+     }
+ 
+-    async fn bind(&self, ctx: TrackLocalContext, evt_rx: Receiver<TrackLocalEvent>) {
+-        *self.ctx.lock().await = Some(ctx);
+-        *self.evt_rx.lock().await = Some(evt_rx);
++    async fn bind(&self, ctx: TrackLocalContext) {
++        if let Some(old) = self.ctx.lock().await.replace(ctx) {
++            old.evt_rx.close();
++        }
+     }
+ 
+-    async fn unbind(&self) {
+-        *self.ctx.lock().await = None;
+-        *self.evt_rx.lock().await = None;
++    async fn unbind(&self, ctx: &TrackLocalContext) {
++        self.ctx
++            .lock()
++            .await
++            .take_if(|current| current.is_same_binding(ctx));
+     }
+ 
+     async fn write_rtp(&self, packet: rtp::Packet) -> Result<()> {
+@@ -275,10 +275,8 @@ impl TrackLocal for TrackLocalStaticRTP {
+     }
+ 
+     async fn poll(&self) -> Option<TrackLocalEvent> {
+-        let mut guard = self.evt_rx.lock().await;
+-        match guard.as_mut() {
+-            Some(rx) => rx.recv().await,
+-            None => None,
+-        }
++        // Not under the lock, for which `bind`, `unbind` and the writes would wait.
++        let mut evt_rx = self.ctx.lock().await.as_ref()?.evt_rx.clone();
++        evt_rx.recv().await
+     }
+ }
+```
+
+**File**: `src/media_stream/track_local/static_sample.rs` (modified, +4/-5)
+```diff
+@@ -66,7 +66,6 @@
+ use crate::error::{Error, Result};
+ use crate::media_stream::track_local::static_rtp::TrackLocalStaticRTP;
+ use crate::media_stream::track_local::{TrackLocal, TrackLocalContext, TrackLocalEvent};
+-use crate::runtime::Receiver;
+ use rtc::media::Sample;
+ use rtc::media_stream::{
+     MediaStreamId, MediaStreamTrack, MediaStreamTrackId, MediaStreamTrackState,
+@@ -321,12 +320,12 @@ impl TrackLocal for TrackLocalStaticSample {
+         self.rtp_track.track().await
+     }
+ 
+-    async fn bind(&self, ctx: TrackLocalContext, evt_rx: Receiver<TrackLocalEvent>) {
+-        self.rtp_track.bind(ctx, evt_rx).await;
++    async fn bind(&self, ctx: TrackLocalContext) {
++        self.rtp_track.bind(ctx).await;
+     }
+ 
+-    async fn unbind(&self) {
+-        self.rtp_track.unbind().await;
++    async fn unbind(&self, ctx: &TrackLocalContext) {
++        self.rtp_track.unbind(ctx).await;
+     }
+ 
+     async fn write_rtp(&self, packet: rtp::Packet) -> Result<()> {
+```
+
+**File**: `src/peer_connection/driver.rs` (modified, +1/-1)
+```diff
+@@ -2330,7 +2330,7 @@ impl PeerConnectionDriver {
+                 drop(track_remotes);
+ 
+                 let mut track_locals = self.inner.track_local_events_tx.lock().await;
+-                if let Some(events) = track_locals.get_mut(&track_id) {
++                if let Some((_, events)) = track_locals.get_mut(&track_id) {
+                     // overflow: DROPS — inherent; counted by E3-01. The only send site on
+                     // the track-local channel, and `OnRtcpPacket` is that event type's only
+                     // variant, so this queue has no lifecycle traffic to starve.
+```
+
+**File**: `src/peer_connection/mod.rs` (modified, +92/-8)
+```diff
+@@ -95,7 +95,7 @@ use rtc::ice::tcp_type::TcpType;
+ use rtc::peer_connection::RTCPeerConnectionBuilder;
+ use rtc::peer_connection::configuration::setting_engine::{IceCandidateFilters, MulticastDNS};
+ use rtc::rtp_transceiver::rtp_sender::RtpCodecKind;
+-use rtc::rtp_transceiver::{RTCRtpTransceiverId, RTCRtpTransceiverInit};
++use rtc::rtp_transceiver::{RTCRtpSenderId, RTCRtpTransceiverId, RTCRtpTransceiverInit};
+ use rtc::sansio::Protocol;
+ use rtc::sdp::description::media::MediaDescription;
+ use rtc::sdp::description::session::SessionDescription;
+@@ -949,9 +949,10 @@ pub(crate) struct PeerConnectionRef {
+     #[allow(clippy::type_complexity)]
+     pub(crate) track_remote_events_tx:
+         Mutex<HashMap<MediaStreamTrackId, (TrackEvents<TrackRemoteEvent>, Arc<dyn TrackRemote>)>>,
+-    /// Channels for delivering RTCP feedback to local (sent) tracks, keyed by track id.
++    /// Channels for delivering RTCP feedback to local (sent) tracks, keyed by track id, with the
++    /// sender that the track is bound to.
+     pub(crate) track_local_events_tx:
+-        Mutex<HashMap<MediaStreamTrackId, TrackEvents<TrackLocalEvent>>>,
++        Mutex<HashMap<MediaStreamTrackId, (RTCRtpSenderId, TrackEvents<TrackLocalEvent>)>>,
+     /// Set while the driver is holding data-channel events the application's queue had no room
+     /// for. Read by [`DataChannel::poll`] to decide whether draining is worth a wake.
+     ///
+@@ -1128,6 +1129,15 @@ impl PeerConnectionRef {
+         self.track_local_events_tx.lock().await.clear();
+     }
+ 
++    /// Unbinds the tracks of the transceivers that a description has stopped by rejecting their
++    /// media section, so that their writes fail and their event streams end.
++    pub(crate) async fn unbind_stopped_tracks(&self) {
++        let rtp_transceivers = self.rtp_transceivers.lock().await;
++        for rtp_transceiver in rtp_transceivers.values() {
++            rtp_transceiver.unbind_if_stopped(self).await;
++        }
++    }
++
+     /// Marks that the next gathering pass must rebind the UDP sockets.
+     ///
+     /// A no-op unless the application asked for it through
+@@ -1442,6 +1452,8 @@ impl PeerConnection for PeerConnectionImpl {
+             }
+         }
+ 
++        self.inner.unbind_stopped_tracks().await;
++
+         // Wake the driver with MessageInner::IceGathering. Without this
+         // notify the driver would sleep until its previous (possibly 1-day default)
+         // timer expired and never send STUN binding requests.
+@@ -1493,6 +1505,7 @@ impl PeerConnection for PeerConnectionImpl {
+             };
+             tcp_passive = remote_tcp_passive_candidates(&desc, &after.or(new));
+         }
++        self.inner.unbind_stopped_tracks().await;
+         if remote_restarted || !tcp_passive.is_empty() {
+             // overflow: awaited — producer is the application in `set_remote_description`. One
+             // event per description; see `RemoteIceTcpPassiveCandidates`.
+@@ -1693,7 +1706,17 @@ impl PeerConnection for PeerConnectionImpl {
+         let current_ids: HashSet<_> = ids.iter().copied().collect();
+ 
+         let mut rtp_transceivers = self.inner.rtp_transceivers.lock().await;
+-        rtp_transceivers.retain(|id, _| current_ids.contains(id));
++        // A description may have stopped one just now, without its track being unbound yet. And one
++        // that is not stopped has been added since the ids were read.
++        let mut stopped_ids = vec![];
++        for (id, rtp_transceiver) in rtp_transceivers.iter() {
++            if !current_ids.contains(id) && rtp_transceiver.unbind_if_stopped(&self.inner).await {
++                stopped_ids.push(*id);
++            }
++        }
++        for id in stopped_ids {
++            rtp_transceivers.remove(&id);
++        }
+         ids.into_iter()
+             .map(|id| {
+                 let rtp_transceiver = rtp_transceivers.entry(id).or_insert_with(|| {
+@@ -1740,10 +1763,11 @@ impl PeerConnection for PeerConnectionImpl {
+         }
+ 
+         let rtp_transceivers = self.inner.rtp_transceivers.lock().await;
+-        let rtp_transceiver = rtp_transceivers
+-            .get(&sender.id().into())
+-            .ok_or(Error::ErrRTPTransceiverNotExisted)?;
+-        rtp_transceiver.set_sender(None).await?;
++        // Without one the transceiver has stopped, which leaves nothing to do (W3C webrtc-pc,
++        // `removeTrack`). The core knows the sender.
++        if let Some(rtp_transceiver) = rtp_transceivers.get(&sender.id().into()) {
++            rtp_transceiver.set_sender(None).await?;
++        }
+ 
+         Ok(())
+     }
+@@ -1931,6 +1955,66 @@ mod tests {
+         (inner, driver_event_rx)
+     }
+ 
++    /// `get_transceivers` may be the first to find that a description has stopped a transceiver, while
++    /// the task that applies the description has yet to unbind the track.
++    #[test]
++    fn get_transceivers_unbinds_the_track_of_a_stopped_one() {
++        use rtc::media_stream::MediaStreamTrack;
++        use rtc::rtp_transceiver:
+```
+
+**File**: `src/rtp_transceiver/mod.rs` (modified, +114/-24)
+```diff
+@@ -284,6 +284,8 @@ pub(crate) struct RtpTransceiverImpl {
+     /// Lock order: this one, then the core's or the sender's track. Neither of those is held
+     /// while waiting for this one.
+     sender: Mutex<Option<Arc<RtpSenderImpl>>>,
++    /// The track that is bound, and what to. Changes only while `sender` is locked.
++    binding: Mutex<Option<(Arc<dyn TrackLocal>, TrackLocalContext)>>,
+     receiver: Mutex<Option<Arc<dyn RtpReceiver>>>,
+ }
+ 
+@@ -300,6 +302,7 @@ impl RtpTransceiverImpl {
+             id,
+             inner: Arc::downgrade(&inner),
+             sender: Mutex::new(None),
++            binding: Mutex::new(None),
+             receiver: Mutex::new(None),
+         }
+     }
+@@ -314,14 +317,14 @@ impl RtpTransceiverImpl {
+     ///   keeps the sender it had rather than being left with none.
+     pub(crate) async fn set_sender(&self, rtp_sender: Option<Arc<RtpSenderImpl>>) -> Result<()> {
+         let pc = self.peer_connection()?;
++        let mut sender = self.sender.lock().await;
++        // Under the lock, for which `stop()` waits before it unbinds the track.
+         if let Some(rtp_sender) = &rtp_sender {
+             rtp_sender.get_parameters().await?;
+         }
+ 
+-        let mut sender = self.sender.lock().await;
+-        if let Some(old_sender) = sender.take() {
+-            Self::unbind_track(&pc, &old_sender.track().await).await;
+-        }
++        self.unbind_track(&pc).await;
++        *sender = None;
+ 
+         if let Some(rtp_sender) = rtp_sender {
+             self.bind_track(&pc, &rtp_sender.track().await).await;
+@@ -353,7 +356,7 @@ impl RtpTransceiverImpl {
+                 .replace_track(media_stream_track)?;
+         }
+ 
+-        Self::unbind_track(&pc, &sender.track().await).await;
++        self.unbind_track(&pc).await;
+         self.bind_track(&pc, &track).await;
+         sender.set_track(track).await;
+         Ok(())
+@@ -365,31 +368,60 @@ impl RtpTransceiverImpl {
+     async fn bind_track(&self, pc: &PeerConnectionRef, track: &Arc<dyn TrackLocal>) {
+         let track_id = track.track_id().await;
+         let (evt_tx, evt_rx) = channel(DRIVER_TO_TRACK_LOCAL_EVENT_CHANNEL_CAPACITY);
++        let ctx = TrackLocalContext {
++            rtp_sender_id: self.id.into(),
++            driver_event_tx: pc.driver_event_tx.clone(),
++            evt_rx,
++        };
++        *self.binding.lock().await = Some((Arc::clone(track), ctx.clone()));
+         {
+             let mut track_locals = pc.track_local_events_tx.lock().await;
+             // Checked under the map's lock; see `PeerConnectionRef::end_event_streams`.
+             if !pc.is_closing() {
+                 let events = TrackEvents::new(track_id.clone(), evt_tx);
+-                track_locals.insert(track_id, events);
++                track_locals.insert(track_id, (self.id.into(), events));
+             }
+         }
+-        track
+-            .bind(
+-                TrackLocalContext {
+-                    rtp_sender_id: self.id.into(),
+-                    driver_event_tx: pc.driver_event_tx.clone(),
+-                },
+-                evt_rx,
+-            )
+-            .await;
++        track.bind(ctx).await;
+     }
+ 
+     /// Undoes [`bind_track`](Self::bind_track): the track can no longer write, and its event
+-    /// stream ends.
+-    async fn unbind_track(pc: &PeerConnectionRef, track: &Arc<dyn TrackLocal>) {
++    /// stream ends. A track that is bound to another sender by now stays so.
++    async fn unbind_track(&self, pc: &PeerConnectionRef) {
++        let mut binding = self.binding.lock().await;
++        let Some((track, ctx)) = binding.as_ref() else {
++            return;
++        };
+         let track_id = track.track_id().await;
+-        pc.track_local_events_tx.lock().await.remove(&track_id);
+-        track.unbind().await;
++        {
++            let mut track_locals = pc.track_local_events_tx.lock().await;
++            if track_locals
++                .get(&track_id)
++                .is_some_and(|(sender_id, _)| *sender_id == self.id.into())
++            {
++                track_locals.remove(&track_id);
++            }
++        }
++        track.unbind(ctx).await;
++        // Last, so that a call that is cancelled can be repeated.
++        *binding = None;
++    }
++
++    /// Unbinds the sender's track if the transceiver has stopped: nothing it writes can be sent any
++    /// more. It can be called again, also to complete a call that was cancelled. Returns whether the
++    /// transceiver has stopped.
++    pub(crate) async fn unbind_if_stopped(&self, pc: &PeerConnectionRef) -> bool {
++        let _sender = self.sender.lock().await;
++        let stopped = pc
++            .core
++            .lock()
++            .await
++            .rtp_transceiver(self.id)
++            .is_none_or(|transceiver| transceiver.stopped());
++        if stopped {
++            self.unbind_track(pc).await;
++        }
++        stopped
+     }
+ 
+     pub(crate) async fn set_receiver(&self, rtp_receiver: Option<Arc<dyn RtpReceiver>>) {
+@@ -484,
+```
+
+**File**: `src/runtime/primitives.rs` (modified, +10/-0)
+```diff
+@@ -284,6 +284,16 @@ impl<T> Receiver<T> {
+     pub fn is_closed(&self) -> bool {
+         self.0.is_closed()
+     }
++
++    /// Closes the channel for all of its senders and receivers.
++    pub(crate) fn close(&self) {
++        self.0.close();
++    }
++
++    /// Whether both receive from the same channel.
++    pub(crate) fn same_channel(&self, other: &Self) -> bool {
++        self.0.same_channel(&other.0)
++    }
+ }
+ 
+ /// Create a bounded channel with room for `capacity` messages.
 ```
 
 ---
 
-### Incident Patch 2: `4793e941` (2026-12-23)
-**Commit Message**: Describe the builder, the names and the re-exports in the changelog
+### Incident Patch 2: `165bd0fe` (2026-12-27)
+**Commit Message**: fix(driver): count packets dropped for an unread track instead of logging each one (#1069)
 
-**File**: `CHANGELOG.md` (modified, +15/-0)
+* fix(driver): count packets dropped for an unread track instead of logging each one
+
+* fix(driver): count dropped packets per binding of a track, and log the rest at its end
+
+The count of a local track stayed after it was removed, and a new track with its id went on with it.
+A burst of drops was only ever logged as one packet.
+
+---------
+
+Co-authored-by: Rusty Rain <[REDACTED_EMAIL]>
+
+**File**: `CHANGELOG.md` (modified, +2/-0)
 ```diff
-@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+@@ -248,6 +248,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  
- ### Added
+ ### Fixed
  
-+- `webrtc::rtc` is the core in the version this crate uses, so an application needs no `rtc` dependency of
-+  its own. `webrtc::{rtp, rtcp, interceptor}` are there too, and the modules re-export all types that their
-+  API takes and returns, such as `RTCOfferOptions`, `RTCRtpCodec` and `Sample`.
- - **DTLS 1.3 (RFC 9147) with the post-quantum key exchange X25519MLKEM768**
-   ([webrtc#801](https://github.com/webrtc-rs/webrtc/issues/801)), without resumption and 0-RTT. It
-   is on by default: a connection uses it if the peer has it, and DTLS 1.2 otherwise.
-@@ -96,6 +99,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
++- Packets dropped because the application does not poll a track are counted and logged at most every
++  10 seconds per track, and when it ends or is unbound. Every one of them was logged as an error, with its payload.
+ - ICE-TCP works without a TCP listener ([webrtc#1038](https://github.com/webrtc-rs/webrtc/issues/1038)): a
+   connection without `with_tcp_addrs` dials the remote's passive TCP candidates, so that it reaches a public
+   server when UDP is blocked. **Behavior change:** every connection now gathers an active TCP candidate for
+```
+
+**File**: `src/peer_connection/driver.rs` (modified, +66/-42)
+```diff
+@@ -16,6 +16,7 @@ use crate::media_stream::track_remote::static_rtp::TrackRemoteStaticRTP;
+ use crate::media_stream::track_remote::{TrackRemote, TrackRemoteEvent};
+ use crate::peer_connection::PeerConnectionRef;
+ use crate::peer_connection::ice_credentials;
++use crate::peer_connection::track_events::TrackEvents;
+ use crate::peer_connection::transport::tcp_mux::{TcpMux, TcpMuxConnHandle, TcpMuxedConn};
+ use crate::peer_connection::transport::tcp_transport::{
+     self, ActiveTcp, RTCTcpTransport, TcpPassiveDialer,
+@@ -2159,7 +2160,10 @@ impl PeerConnectionDriver {
+                                 if !self.inner.is_closing() {
+                                     track_remotes.insert(
+                                         track_id.clone(),
+-                                        (evt_tx, Arc::clone(&track_remote)),
++                                        (
++                                            TrackEvents::new(track_id.clone(), evt_tx),
++                                            Arc::clone(&track_remote),
++                                        ),
+                                     );
+                                     pending_on_track = Some(track_remote);
+                                 }
+@@ -2174,7 +2178,7 @@ impl PeerConnectionDriver {
+                     .lock()
+                     .await
+                     .get(track_id)
+-                    .map(|(evt_tx, track_remote)| (evt_tx.clone(), Arc::clone(track_remote)));
++                    .map(|(events, track_remote)| (events.tx.clone(), Arc::clone(track_remote)));
  
- ### Changed
+                 if let Some((evt_tx, track_remote)) = track_remote_entry {
+                     // overflow: DROPS — four lifecycle sends. This is the *accepted residual*:
+@@ -2280,22 +2284,17 @@ impl PeerConnectionDriver {
+                 .await;
+             }
+             RTCMessage::RtpPacket(track_id, packet) => {
+-                let track_remotes = self.inner.track_remote_events_tx.lock().await;
+-                if let Some(evt_tx) = track_remotes.get(&track_id) {
++                let mut track_remotes = self.inner.track_remote_events_tx.lock().await;
++                if let Some((events, _)) = track_remotes.get_mut(&track_id) {
+                     // overflow: DROPS — inherent, not a bug. UDP has no flow control, so
+                     // there is nothing upstream to push back to; refusing to drop would
+                     // mean buffering until the process dies. E3-01 makes the loss *counted*
+                     // (`RTCInboundRtpStreamStats::packets_discarded`) rather than merely
+-                    // logged, and E3-02 rate-limits the log. The eviction *policy* — which
+-                    // packet to shed — belongs in the jitter buffer (#846), which knows
+-                    // playout deadlines; deciding it here would discard packets NACK had
+-                    // just recovered.
+-                    if let Err(err) = evt_tx.0.try_send(TrackRemoteEvent::OnRtpPacket(packet)) {
+-                        error!(
+-                            "Failed to send RtpPacket to track remote {}: {:?}",
+-                            track_id, err
+-                        );
+-                    }
++                    // logged. The eviction *policy* — which packet to shed — belongs in the
++                    // jitter buffer (#846), which knows playout deadlines; deciding it here
++                    // would discard packets NACK had just recovered.
++                    let now = self.inner.runtime.now();
++                    events.send_packet(TrackRemoteEvent::OnRtpPacket(packet), now);
+                 } else {
+                     error!("Failed to get track_remote: {} for RtpPacket", track_id);
+                 }
+@@ -2304,41 +2303,21 @@ impl PeerConnectionDriver {
+                 // RTCP about a *received* track goes to its TrackRemote; RTCP about a *sent*
+                 // track (feedback from the remote — RR/PLI/FIR — tagged with the sender's
+                 // track id) goes to its TrackLocal.
+-                let remote_tx = self
+-                    .inner
+-                    .track_remote_events_tx
+-                    .lock()
+-                    .await
+-                    .get(&track_id)
+-                    .map(|(evt_tx, _)| evt_tx.clone());
+-                if let Some(evt_tx) = remote_tx {
++                let now = self.inner.runtime.now();
++                let mut track_remotes = self.inner.track_remote_events_tx.lock().await;
++                if let Some((events, _)) = track_remotes.get_mut(&track_id) {
+                     // overflow: DROPS — inherent, as for RTP above; counted by E3-01.
+-                    if let Err(err) = evt_tx.try_send(TrackRemoteEvent::OnRtcpPacket(packets)) {
+-                        error!(
+-                            "Failed to send RtcpPacket to track remote {}: {:?}",
+-                            track_id, err
+-                        );
+-                    }
++                    events.send_packet(Tra
+```
+
+**File**: `src/peer_connection/mod.rs` (modified, +7/-4)
+```diff
+@@ -65,6 +65,7 @@
+ //! connection uses.
  
-+- **BREAKING:** `PeerConnectionBuilder` has no type parameter any more, so write
-+  `PeerConnectionBuilder::new()` instead of `PeerConnectionBuilder::<String>::new()`. `with_udp_addrs` and
-+  `with_tcp_addrs` each take any type that implements `ToSocketAddrs`. The addresses are still looked up
-+  on each bind.
-+- **BREAKING:** The types of the shared sockets are now called `UdpMux`, `UdpMuxDefault`, `UdpMuxConnHandle`,
-+  `TcpMux`, `TcpMuxDefault` and `TcpMuxConnHandle`, instead of `UDPMux…` and `TCPMux…`.
-+- **BREAKING:** `webrtc::peer_connection` no longer re-exports `RTCPeerConnection`, `RTCPeerConnectionEvent`,
-+  `RTCDataChannelEvent` and `RTCTrackEvent` of rtc, which no API of this crate uses. They are in
-+  `webrtc::rtc::peer_connection`.
-+- **BREAKING:** From rtc: `with_ice_disconnected_timeout`, `with_ice_failed_timeout` and
-+  `with_ice_keepalive_interval` replace `with_ice_timeouts`, `MediaEngine::get_header_extension_id` returns an
-+  `Option`, and `configure_nack` and `configure_rtcp_reports` return a `Result`.
- - **BREAKING:** `get_stats` of `PeerConnection`, `RtpSender` and `RtpReceiver` has no `now` any more and
-   uses the clock of the runtime. That of `PeerConnection` returns a `Result`, as the other two do.
- - **BREAKING:** `RTCDataChannelId` and `RTCRtpTransceiverId` are types of their own instead of `usize`. The
+ pub(crate) mod driver;
++pub(crate) mod track_events;
+ pub mod transport;
+ 
+ use crate::peer_connection::transport::{SctpTransport, SctpTransportImpl};
+@@ -86,6 +87,7 @@ use driver::{
+     DRIVER_TO_DATA_CHANNEL_EVENT_CHANNEL_CAPACITY, DriverTask, PeerConnectionDriver,
+     is_polling_driver,
+ };
++use track_events::TrackEvents;
+ 
+ use rtc::data_channel::{RTCDataChannelId, RTCDataChannelInit};
+ use rtc::ice::candidate::Candidate;
+@@ -946,9 +948,10 @@ pub(crate) struct PeerConnectionRef {
+     /// Channels for incoming track remote events
+     #[allow(clippy::type_complexity)]
+     pub(crate) track_remote_events_tx:
+-        Mutex<HashMap<MediaStreamTrackId, (Sender<TrackRemoteEvent>, Arc<dyn TrackRemote>)>>,
++        Mutex<HashMap<MediaStreamTrackId, (TrackEvents<TrackRemoteEvent>, Arc<dyn TrackRemote>)>>,
+     /// Channels for delivering RTCP feedback to local (sent) tracks, keyed by track id.
+-    pub(crate) track_local_events_tx: Mutex<HashMap<MediaStreamTrackId, Sender<TrackLocalEvent>>>,
++    pub(crate) track_local_events_tx:
++        Mutex<HashMap<MediaStreamTrackId, TrackEvents<TrackLocalEvent>>>,
+     /// Set while the driver is holding data-channel events the application's queue had no room
+     /// for. Read by [`DataChannel::poll`] to decide whether draining is worth a wake.
+     ///
+@@ -1110,15 +1113,15 @@ impl PeerConnectionRef {
+         // Closing the connection ends every remote track (W3C webrtc-pc, "stop sending and
+         // receiving", which fires an event); the driver stops before it would relay the core's
+         // `OnClose`, so say it here. Best effort, as for the driver's own lifecycle sends.
+-        for (evt_tx, _) in self
++        for (events, _) in self
+             .track_remote_events_tx
+             .lock()
+             .await
+             .drain()
+             .map(|(_, v)| v)
+         {
+             // overflow: DROPS — best effort on the way out; the stream ends either way.
+-            let _ = evt_tx.try_send(TrackRemoteEvent::OnEnded);
++            let _ = events.tx.try_send(TrackRemoteEvent::OnEnded);
+         }
+         self.track_local_events_tx.lock().await.clear();
+     }
+```
+
+**File**: `src/peer_connection/track_events.rs` (added, +155/-0)
+```diff
+@@ -0,0 +1,155 @@
++//! The queue that hands the events of one track to the application.
++
++use crate::runtime::{Sender, TrySendError};
++use log::warn;
++use rtc::media_stream::MediaStreamTrackId;
++use std::time::{Duration, Instant};
++
++/// How often the packets dropped for one track are logged.
++const DROPPED_PACKETS_LOG_INTERVAL: Duration = Duration::from_secs(10);
++
++/// The driver's side of a track's event queue. It is dropped when the track ends or is unbound.
++pub(crate) struct TrackEvents<E> {
++    pub(crate) tx: Sender<E>,
++    dropped: DroppedPackets,
++}
++
++impl<E> TrackEvents<E> {
++    pub(crate) fn new(track_id: MediaStreamTrackId, tx: Sender<E>) -> Self {
++        Self {
++            tx,
++            dropped: DroppedPackets {
++                track_id,
++                count: 0,
++                logged: 0,
++                logged_at: None,
++            },
++        }
++    }
++
++    /// Queues the event of a received packet, or drops it if the application is too slow.
++    pub(crate) fn send_packet(&mut self, event: E, now: Instant) {
++        // overflow: DROPS — counted. A disconnected queue belongs to a track being unbound.
++        if let Err(TrySendError::Full(_)) = self.tx.try_send(event) {
++            self.dropped.add(now);
++        }
++    }
++}
++
++/// Counts the packets that the queue had no room for, and logs the count at most once per
++/// [`DROPPED_PACKETS_LOG_INTERVAL`] and at the end: a track that the application does not poll
++/// drops every packet from then on.
++struct DroppedPackets {
++    track_id: MediaStreamTrackId,
++    count: u64,
++    /// The count that was logged last, and when.
++    logged: u64,
++    logged_at: Option<Instant>,
++}
++
++impl DroppedPackets {
++    fn add(&mut self, now: Instant) {
++        self.count += 1;
++        if self
++            .logged_at
++            .is_none_or(|at| now.duration_since(at) >= DROPPED_PACKETS_LOG_INTERVAL)
++        {
++            self.logged = self.count;
++            self.logged_at = Some(now);
++            warn!(
++                "Dropped {} RTP/RTCP packets of track {} so far: \
++                 the application does not poll the track fast enough",
++                self.count, self.track_id
++            );
++        }
++    }
++}
++
++impl Drop for DroppedPackets {
++    fn drop(&mut self) {
++        if self.count > self.logged {
++            warn!(
++                "Dropped {} RTP/RTCP packets of track {} in all: \
++                 the application did not poll the track fast enough",
++                self.count, self.track_id
++            );
++        }
++    }
++}
++
++#[cfg(test)]
++pub(crate) mod tests {
++    use super::*;
++    use crate::runtime::channel;
++    use std::sync::{Mutex, Once};
++
++    static LINES: Mutex<Vec<String>> = Mutex::new(Vec::new());
++
++    struct Log;
++
++    impl log::Log for Log {
++        fn enabled(&self, _: &log::Metadata<'_>) -> bool {
++            true
++        }
++        fn log(&self, record: &log::Record<'_>) {
++            let line = record.args().to_string();
++            if line.starts_with("Dropped ") {
++                LINES.lock().unwrap().push(line);
++            }
++        }
++        fn flush(&self) {}
++    }
++
++    /// Starts to keep the lines about dropped packets. There is one logger for all tests.
++    pub(crate) fn keep_log() {
++        static ONCE: Once = Once::new();
++        ONCE.call_once(|| {
++            log::set_logger(&Log).unwrap();
++            log::set_max_level(log::LevelFilter::Warn);
++        });
++    }
++
++    /// The counts logged for a track since the last call, each with whether it is the final one.
++    /// The id has to be one that no other test uses.
++    pub(crate) fn take_logged(track_id: &str) -> Vec<(u64, bool)> {
++        let track = format!(" of track {track_id} ");
++        let mut lines = LINES.lock().unwrap();
++        lines
++            .extract_if(.., |line| line.contains(&track))
++            .map(|line| {
++                assert!(line.len() < 200, "the line has no payload: {line}");
++                let count = line.split(' ').nth(1).unwrap().parse().unwrap();
++                (count, line.contains(" in all"))
++            })
++            .collect()
++    }
++
++    #[test]
++    fn dropped_packets_are_logged_at_intervals_and_at_the_end() {
++        const ID: &str = "interval-track";
++        keep_log();
++        let (tx, _rx) = channel(1);
++        let mut events = TrackEvents::new(ID.to_owned(), tx);
++        let start = Instant::now();
++        events.send_packet((), start);
++        assert_eq!(take_logged(ID), []);
++        for ms in [0, 1, 9_999, 10_000, 10_001] {
++            events.send_packet((), start + Duration::from_millis(ms));
++        }
++        assert_eq!(take_logged(ID), [(1, false), (4, false)]);
++        drop(events);
++        assert_eq!(take_logged(ID), [(5, true)]);
++
++        // Nothing is left to say if the last one was logged, or nothing was dropped.
++        let (tx, _rx) = channel(1);
++        let mut events = TrackEvents::new(ID.to_owned(), tx)
+```
+
+**File**: `src/rtp_transceiver/mod.rs` (modified, +51/-1)
+```diff
+@@ -45,6 +45,7 @@ use crate::media_stream::track_local::TrackLocalContext;
+ use crate::media_stream::{track_local::TrackLocal, track_remote::TrackRemote};
+ use crate::peer_connection::PeerConnectionRef;
+ use crate::peer_connection::driver::DRIVER_TO_TRACK_LOCAL_EVENT_CHANNEL_CAPACITY;
++use crate::peer_connection::track_events::TrackEvents;
+ use crate::peer_connection::transport::DtlsTransport;
+ use crate::rtp_transceiver::rtp_sender::RtpSenderImpl;
+ use crate::runtime::Mutex;
+@@ -368,7 +369,8 @@ impl RtpTransceiverImpl {
+             let mut track_locals = pc.track_local_events_tx.lock().await;
+             // Checked under the map's lock; see `PeerConnectionRef::end_event_streams`.
+             if !pc.is_closing() {
+-                track_locals.insert(track_id, evt_tx);
++                let events = TrackEvents::new(track_id.clone(), evt_tx);
++                track_locals.insert(track_id, events);
+             }
+         }
+         track
+@@ -625,6 +627,54 @@ mod tests {
+         }));
+     }
+ 
++    // The count of a local track's unread feedback belongs to one binding: it goes with it, and the
++    // same track, or another with its id, starts anew.
++    #[test]
++    fn dropped_feedback_is_counted_per_binding() {
++        use crate::media_stream::track_local::TrackLocalEvent;
++        use crate::peer_connection::track_events::tests::{keep_log, take_logged};
++        const ID: &str = "unread-local-track";
++        keep_log();
++        let rt = default_runtime().expect("test requires a runtime feature");
++        rt.block_on(Box::pin(async {
++            let (inner, _driver_event_rx) = new_test_peer_connection().await;
++            let (id, track) = core_transceiver(&inner).await;
++            let transceiver = RtpTransceiverImpl::new(id, Arc::clone(&inner));
++            let track = MediaStreamTrack::new(
++                "stream".to_owned(),
++                ID.to_owned(),
++                "label".to_owned(),
++                RtpCodecKind::Video,
++                track.codings().to_vec(),
++            );
++            let new_track = || Arc::new(TrackLocalStaticRTP::new(track.clone()));
++            let overflow_by = async |dropped| {
++                let mut track_locals = inner.track_local_events_tx.lock().await;
++                let events = track_locals.get_mut(ID).expect("the track is bound");
++                for _ in 0..DRIVER_TO_TRACK_LOCAL_EVENT_CHANNEL_CAPACITY + dropped {
++                    events.send_packet(TrackLocalEvent::OnRtcpPacket(vec![]), Instant::now());
++                }
++            };
++
++            let sender = RtpSenderImpl::new(id.into(), Arc::clone(&inner), new_track());
++            transceiver
++                .set_sender(Some(Arc::new(sender)))
++                .await
++                .unwrap();
++            overflow_by(3).await;
++            assert_eq!(take_logged(ID), [(1, false)]);
++
++            transceiver.replace_track(new_track()).await.unwrap();
++            assert_eq!(take_logged(ID), [(3, true)]);
++            overflow_by(2).await;
++            assert_eq!(take_logged(ID), [(1, false)]);
++
++            transceiver.set_sender(None).await.unwrap();
++            assert_eq!(take_logged(ID), [(2, true)]);
++            assert!(inner.track_local_events_tx.lock().await.is_empty());
++        }));
++    }
++
+     // The back-reference is `Weak` (webrtc#906): once the connection is gone, attaching or
+     // detaching a sender is an error rather than a silent no-op.
+     #[test]
 ```
 
 ---
 
-### Incident Patch 3: `87ad2460` (2026-12-23)
-**Commit Message**: Update rtc, which has a setter for each ICE timeout
+### Incident Patch 3: `92c6dfb5` (2026-12-25)
+**Commit Message**: Include loopback when a wildcard is bound, if configured (#1060)
+
+* Include loopback when a wildcard is bound, if configured (#1040)
+
+with_include_loopback_candidate(true) did nothing, because the addresses that
+a wildcard stands for always left out loopback. Filters still apply to it.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* Do not use loopback for a remote STUN or TURN server
+
+A loopback socket cannot send to a remote server, so gathering reported error 701
+for a TURN server that another address reached. Loopback is still tried if no other
+address of the family is bound.
+
+* Update rtc to the merged commit
+
+---------
+
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
+Co-authored-by: Rusty Rain <[REDACTED_EMAIL]>
+
+**File**: `CHANGELOG.md` (modified, +4/-0)
+```diff
+@@ -248,6 +248,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ 
+ ### Fixed
+ 
++- `SettingEngineBuilder::with_include_loopback_candidate(true)` makes a wildcard address include the
++  loopback interface. It did nothing ([webrtc#1040](https://github.com/webrtc-rs/webrtc/issues/1040)).
++- A loopback address is not used to reach a remote STUN or TURN server if another address of its family
++  is bound. It cannot, and `on_ice_candidate_error` reported a TURN server that worked.
+ - The H.265 payloader skips a NAL unit that is shorter than its two-byte header. It panicked.
+ - `apply_constraints(None)` of a track removes the constraints. It did nothing.
+ - In the statistics, `jitter` is in seconds, `packets_received` of `remote-inbound-rtp` is the number of
+```
 
 **File**: `rtc` (modified, +1/-1)
 ```diff
 @@ -1 +1 @@
--Subproject commit 955207ba61803f931ed2d318a7a9cd5676b3099c
-+Subproject commit ffe5fde4bbe49a4c733b7e2722cf9c5a4a1d396a
+-Subproject commit 766fb40ddeee1bbb589e3c7cf4865ac4497abe59
++Subproject commit e8b888735aab6520d2885b846c8fbb3d43502163
 ```
 
-**File**: `tests/configuration_test.rs` (modified, +15/-25)
+**File**: `src/peer_connection/driver.rs` (modified, +38/-1)
 ```diff
-@@ -67,11 +67,9 @@ fn test_setting_engine_ice_timeouts() {
+@@ -488,7 +488,7 @@ fn select_bind_addrs(
+             // A wildcard means every usable host address of its family.
+             // Link-local IPv6 addresses would lose their scope ID in SDP.
+             if local.is_ipv4() != addr.is_ipv4()
+-                || ip.is_loopback()
++                || (ip.is_loopback() && !filters.includes_loopback())
+                 || ip.is_unspecified()
+                 || is_link_local(&ip)
+                 || !filters.allows_interface(&interface.name)
+@@ -3984,6 +3984,43 @@ mod tests {
+         );
+     }
  
-         // Configure ICE timeouts
-         let setting_engine = SettingEngineBuilder::new()
--            .with_ice_timeouts(
--                Some(Duration::from_secs(5)),  // disconnect timeout
--                Some(Duration::from_secs(10)), // failed timeout
--                Some(Duration::from_secs(1)),  // keepalive interval
--            )
-+            .with_ice_disconnected_timeout(Some(Duration::from_secs(5)))
-+            .with_ice_failed_timeout(Some(Duration::from_secs(10)))
-+            .with_ice_keepalive_interval(Some(Duration::from_secs(1)))
-             .build();
- 
-         let config = RTCConfigurationBuilder::new().build();
-@@ -136,11 +134,9 @@ fn test_combined_configuration() {
-             .expect("Failed to register codecs");
- 
-         let setting_engine = SettingEngineBuilder::new()
--            .with_ice_timeouts(
--                Some(Duration::from_secs(7)),
--                Some(Duration::from_secs(15)),
--                Some(Duration::from_secs(2)),
--            )
-+            .with_ice_disconnected_timeout(Some(Duration::from_secs(7)))
-+            .with_ice_failed_timeout(Some(Duration::from_secs(15)))
-+            .with_ice_keepalive_interval(Some(Duration::from_secs(2)))
-             .with_srtp_replay_protection_window(256)
-             .build();
- 
-@@ -186,19 +182,15 @@ fn test_peer_connection_with_full_configuration() {
-             .expect("Failed to register codecs");
- 
-         let setting_engine_a = SettingEngineBuilder::new()
--            .with_ice_timeouts(
--                Some(Duration::from_secs(5)),
--                Some(Duration::from_secs(10)),
--                Some(Duration::from_secs(1)),
--            )
-+            .with_ice_disconnected_timeout(Some(Duration::from_secs(5)))
-+            .with_ice_failed_timeout(Some(Duration::from_secs(10)))
-+            .with_ice_keepalive_interval(Some(Duration::from_secs(1)))
-             .build();
- 
-         let setting_engine_b = SettingEngineBuilder::new()
--            .with_ice_timeouts(
--                Some(Duration::from_secs(5)),
--                Some(Duration::from_secs(10)),
--                Some(Duration::from_secs(1)),
--            )
-+            .with_ice_disconnected_timeout(Some(Duration::from_secs(5)))
-+            .with_ice_failed_timeout(Some(Duration::from_secs(10)))
-+            .with_ice_keepalive_interval(Some(Duration::from_secs(1)))
-             .build();
- 
-         let config_a = RTCConfigurationBuilder::new().build();
-@@ -525,11 +517,9 @@ fn test_all_configuration_options_combined() {
-             .expect("Failed to register codecs");
- 
-         let setting_engine = SettingEngineBuilder::new()
--            .with_ice_timeouts(
--                Some(Duration::from_secs(5)),
--                Some(Duration::from_secs(10)),
--                Some(Duration::from_secs(1)),
--            )
-+            .with_ice_disconnected_timeout(Some(Duration::from_secs(5)))
-+            .with_ice_failed_timeout(Some(Duration::from_secs(10)))
-+            .with_ice_keepalive_interval(Some(Duration::from_secs(1)))
-             .build();
- 
-         let ice_servers = vec![
++    #[test]
++    fn wildcard_includes_loopback_only_if_asked_to() {
++        use rtc::peer_connection::configuration::setting_engine::SettingEngineBuilder;
++        use rtc::shared::ifaces::Kind;
++        let interfaces = [
++            ("lo", Kind::Ipv4, "127.0.0.1:0"),
++            ("lo", Kind::Ipv6, "[::1]:0"),
++            ("eth0", Kind::Ipv4, "192.0.2.1:0"),
++        ]
++        .map(|(name, kind, addr)| {
++            Interface::new(name.into(), kind, Some(addr.parse().unwrap()), None, None)
++        });
++        let wildcards = ["0.0.0.0:4000", "[::]:5000"].map(|a| a.parse().unwrap());
++        let select = |settings: SettingEngineBuilder| {
++            let settings = settings.build();
++            select_bind_addrs(&wildcards, &interfaces, settings.ice_candidate_filters())
++                .iter()
++                .map(|bind| bind.addr.to_string())
++                .collect::<Vec<_>>()
++        };
++
++        assert_eq!(
++            select(SettingEngineBuilder::new()),
++            ["192.0.2.1:4000", "[::]:5000"]
++        );
++        let included = || SettingEngineBuilder::new().with_include_loopback_candidate(true);
++        assert_eq!(
++            select(included()),
++            ["127.0.0.1:4000", "192.0.2.1:4000", "[::1]:5000"]
++        );
++        assert_eq!(
++            select(included().with_interface_filter(|name| name != "lo")),
++            ["192.0.2.1:4000"],
++            "the filters still apply to loopback"
++        );
++    }
++
+     #[test]
+     fn resolve_bind_addrs_keeps_concrete_addresses_and_deduplicates() {
+         let resolved = resolve_bind_addrs(
 ```
 
-**File**: `tests/data_channel_opens_without_keepalive_tick.rs` (modified, +1/-1)
+**File**: `src/peer_connection/mod.rs` (modified, +2/-1)
 ```diff
-@@ -261,7 +261,7 @@ async fn build_peer(
-     };
+@@ -318,7 +318,8 @@ impl PeerConnectionBuilder {
+     ///
+     /// A wildcard address (`0.0.0.0:port`, `[::]:port`) is not bound verbatim: it means *every
+     /// local interface of that family*, and one socket is bound per interface address that
+-    /// exists at bind time, skipping loopback and link-local. This is what produces usable host
++    /// exists at bind time, skipping link-local, and loopback unless the setting engine has
++    /// `with_include_loopback_candidate(true)`. This is what produces usable host
+     /// candidates — a wildcard socket's local address is `0.0.0.0`, which no peer can dial — and
+     /// what lets an ICE restart after a network handover pick up the interfaces the device has
+     /// *now* rather than the ones it had when the connection was built. Pass a concrete address
+```
+
+**File**: `src/peer_connection/transport/mod.rs` (modified, +11/-0)
+```diff
+@@ -261,6 +261,17 @@ pub(crate) fn is_retryable_socket_recv_error(err: &io::Error) -> bool {
+     )
+ }
  
-     let setting_engine = SettingEngineBuilder::new()
--        .with_ice_timeouts(None, None, Some(LONG_KEEP_ALIVE))
-+        .with_ice_keepalive_interval(Some(LONG_KEEP_ALIVE))
-         .build();
++/// Whether gathering from `server` skips `local`: a loopback socket cannot send to a remote
++/// server, and its failure would be reported as the server's. It is still tried if no other
++/// address of the family is bound, as this host may be the server.
++pub(crate) fn skips_server(local: SocketAddr, server: SocketAddr, bound: &[SocketAddr]) -> bool {
++    local.ip().is_loopback()
++        && !server.ip().is_loopback()
++        && bound
++            .iter()
++            .any(|addr| addr.is_ipv4() == local.is_ipv4() && !addr.ip().is_loopback())
++}
++
+ #[cfg(test)]
+ mod gro_buf_tests {
+     use super::{GRO_RECV_SEGMENT_LEN, MAX_GRO_SEGMENTS, UDP_RECV_BUF_LEN, gro_recv_buf_len};
+```
+
+**File**: `src/peer_connection/transport/stun_gatherer.rs` (modified, +45/-5)
+```diff
+@@ -280,6 +280,7 @@ impl RTCStunGatherer {
+                 match RTCStunGatherer::gather_from_stun_server(
+                     &*runtime,
+                     *local_addr,
++                    &self.local_addrs,
+                     &resolved_addrs,
+                 ) {
+                     Ok(Some(stun_client)) => {
+@@ -341,6 +342,7 @@ impl RTCStunGatherer {
+     fn gather_from_stun_server(
+         runtime: &dyn Runtime,
+         local_addr: SocketAddr,
++        bound_addrs: &[SocketAddr],
+         resolved_addrs: &[SocketAddr],
+     ) -> Result<Option<StunClient>, Error> {
+         let Some(stun_server_addr) = resolved_addrs
+@@ -350,6 +352,9 @@ impl RTCStunGatherer {
+         else {
+             return Ok(None);
+         };
++        if super::skips_server(local_addr, stun_server_addr, bound_addrs) {
++            return Ok(None);
++        }
  
-     let mut cfg_builder = RTCConfigurationBuilder::new();
+         debug!(
+             "STUN server {} selected for {}",
+@@ -539,8 +544,9 @@ mod tests {
+             (local_v4, vec![server_v6, server_v4], Some(server_v4)),
+             (local_v6, vec![server_v4, server_v6], Some(server_v6)),
+         ] {
+-            let client = RTCStunGatherer::gather_from_stun_server(&runtime, local, &servers)
+-                .expect("an unavailable address family is not an error");
++            let client =
++                RTCStunGatherer::gather_from_stun_server(&runtime, local, &[local], &servers)
++                    .expect("an unavailable address family is not an error");
+             assert_eq!(client.as_ref().map(|client| client.peer_addr()), expected);
+             if let Some(mut client) = client {
+                 assert_eq!(client.local_addr(), local);
+@@ -558,9 +564,10 @@ mod tests {
+         let server: SocketAddr = "192.0.2.2:3478".parse().unwrap();
+ 
+         let transaction_id = || {
+-            let mut client = RTCStunGatherer::gather_from_stun_server(&runtime, local, &[server])
+-                .unwrap()
+-                .expect("STUN client created");
++            let mut client =
++                RTCStunGatherer::gather_from_stun_server(&runtime, local, &[local], &[server])
++                    .unwrap()
++                    .expect("STUN client created");
+             let request = client.poll_write().expect("binding request queued");
+             // RFC 8489 section 5: the 96-bit transaction ID follows the 4-byte magic cookie.
+             request.message[8..20].to_vec()
+@@ -617,6 +624,39 @@ mod tests {
+         }
+     }
+ 
++    #[test]
++    fn loopback_is_not_used_for_a_remote_server_if_another_address_is_bound() {
++        let clients = |local_addrs: &[&str], url: &str| {
++            let mut gatherer = RTCStunGatherer::new(
++                local_addrs.iter().map(|a| a.parse().unwrap()).collect(),
++                vec![RTCIceServer::default().with_urls(vec![url.to_owned()])],
++                RTCIceTransportPolicy::All,
++                Arc::new(MockRuntime::new()),
++            );
++            futures::executor::block_on(gatherer.gather()).unwrap();
++            let mut used: Vec<_> = gatherer
++                .stun_clients
++                .keys()
++                .map(|key| key.local_addr.to_string())
++                .collect();
++            used.sort();
++            used
++        };
++        let (loopback, lan) = ("127.0.0.1:5000", "192.0.2.1:5000");
++        let remote = "stun:192.0.2.2:3478";
++        assert_eq!(clients(&[loopback, lan], remote), [lan]);
++        assert_eq!(clients(&[loopback], remote), [loopback]);
++        assert_eq!(
++            clients(&[loopback, "[2001:db8::1]:5000"], remote),
++            [loopback],
++            "an address of the other family cannot take its place"
++        );
++        assert_eq!(
++            clients(&[loopback, lan], "stun:127.0.0.1:3478"),
++            [loopback, lan]
++        );
++    }
++
+     #[test]
+     fn unmatched_server_completes_without_transactions() {
+         let mut gatherer = RTCStunGatherer::new(
+```
+
+**File**: `src/peer_connection/transport/turn_relayer.rs` (modified, +23/-0)
+```diff
+@@ -797,6 +797,9 @@ impl RTCTurnRelayer {
+                     );
+                     continue;
+                 };
++                if super::skips_server(local_addr, peer_addr, &self.local_addrs) {
++                    continue;
++                }
+ 
+                 let key = FiveTuple::new(local_addr, peer_addr, TransportProtocol::UDP);
+                 if self.clients.contains_key(&key) {
+@@ -3080,6 +3083,26 @@ pub(crate) mod tests {
+         SocketAddr::new(IpAddr::V4(Ipv4Addr::LOCALHOST), 50000)
+     }
+ 
++    /// A loopback socket cannot send to a remote server, which would be reported as an error of
++    /// the server although another address reaches it.
++    #[test]
++    fn loopback_is_not_used_for_a_remote_server_if_another_address_is_bound() {
++        let lan: SocketAddr = "192.0.2.1:50001".parse().unwrap();
++        let remote = || Resolution::Resolved(vec!["192.0.2.2:3478".parse().unwrap()]);
++        let clients = |local_addrs: Vec<SocketAddr>, server: fn() -> Resolution| {
++            let mut relayer = turn_relayer_with(local_addrs, &[&udp_url()]);
++            gather_resolving_to(&mut relayer, server);
++            let mut used: Vec<_> = relayer.clients.keys().map(|key| key.local_addr).collect();
++            used.sort();
++            used
++        };
++        let loopback = local_udp_addr();
++        assert_eq!(clients(vec![loopback, lan], remote), [lan]);
++        assert_eq!(clients(vec![loopback], remote), [loopback]);
++        let local = || Resolution::Resolved(vec![turn_server()]);
++        assert_eq!(clients(vec![loopback, lan], local), [loopback, lan]);
++    }
++
+     fn turn_relayer_with(local_addrs: Vec<SocketAddr>, urls: &[&str]) -> RTCTurnRelayer {
+         RTCTurnRelayer::new(
+             local_addrs,
+```
+
+**File**: `tests/wildcard_bind_expands_interfaces.rs` (modified, +32/-2)
+```diff
+@@ -21,7 +21,7 @@ use webrtc::peer_connection::{
+ };
+ use webrtc::runtime::{Sender, channel};
+ 
+-use rtc::peer_connection::configuration::setting_engine::SettingEngineBuilder;
++use rtc::peer_connection::configuration::setting_engine::{SettingEngine, SettingEngineBuilder};
+ use rtc::shared::ifaces::ifaces;
+ 
+ mod common;
+@@ -95,12 +95,17 @@ fn udp_host_candidates(sdp: &str) -> Vec<(IpAddr, u16)> {
+ 
+ /// Gather on a wildcard and return the UDP host candidate addresses it produced.
+ async fn gather_on(udp_addr: &str) -> Result<BTreeSet<IpAddr>> {
++    gather_with(udp_addr, SettingEngineBuilder::new().build()).await
++}
++
++/// [`gather_on`] with the given settings.
++async fn gather_with(udp_addr: &str, settings: SettingEngine) -> Result<BTreeSet<IpAddr>> {
+     let (gather_tx, mut gather_rx) = channel::<()>(1);
+ 
+     let pc = PeerConnectionBuilder::new()
+         .with_handler(Arc::new(Handler { gather_tx }))
+         .with_runtime(runtime())
+-        .with_setting_engine(SettingEngineBuilder::new().build())
++        .with_setting_engine(settings)
+         .with_udp_addrs(vec![udp_addr.to_string()])
+         .build()
+         .await?;
+@@ -240,6 +245,26 @@ async fn concrete_address_binds_only_itself() -> Result<()> {
+     Ok(())
+ }
+ 
++/// `with_include_loopback_candidate(true)` makes a wildcard gather loopback too (webrtc#1040).
++async fn wildcard_gathers_loopback_if_included() -> Result<()> {
++    let loopback: IpAddr = "127.0.0.1".parse().unwrap();
++    let included = || SettingEngineBuilder::new().with_include_loopback_candidate(true);
++
++    let gathered = gather_with("0.0.0.0:0", included().build()).await?;
++    assert!(gathered.contains(&loopback), "no loopback in {gathered:?}");
++    assert!(
++        gathered.is_superset(&usable_ipv4_interfaces()),
++        "loopback comes on top of the other interfaces: {gathered:?}"
++    );
++
++    let only_loopback = included().with_ip_filter(move |ip| ip == loopback).build();
++    assert_eq!(
++        gather_with("0.0.0.0:0", only_loopback).await?,
++        BTreeSet::from([loopback])
++    );
++    Ok(())
++}
++
+ #[test]
+ fn test_wildcard_gathers_interface_host_candidates() {
+     block_on(wildcard_gathers_interface_host_candidates()).unwrap();
+@@ -250,6 +275,11 @@ fn test_ice_restart_re_enumerates_interfaces() {
+     block_on(ice_restart_re_enumerates_interfaces()).unwrap();
+ }
+ 
++#[test]
++fn test_wildcard_gathers_loopback_if_included() {
++    block_on(wildcard_gathers_loopback_if_included()).unwrap();
++}
++
+ #[test]
+ fn test_concrete_address_binds_only_itself() {
+     block_on(concrete_address_binds_only_itself()).unwrap();
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1055** (2026-12-24): Update rtc for two fixes, and correct the changelog and README (@rainliu)
-- **PR #1054** (2026-12-24): Test TURN over TLS with both crypto providers (@rainliu)
-- **PR #1053** (2026-12-24): Settle features and the minimum Rust version (@rainliu)
-- **PR #1052** (2026-12-24): Pass an H26xCodec in the H.26x examples (@rainliu)
-- **PR #1051** (2026-12-24): Pass server addresses to the TURN client (@rainliu)
-- **PR #1050** (2026-12-23): PeerConnectionBuilder without a type parameter, TcpMux and UdpMux names, and re-exports (@rainliu)
+- **PR #1071** (2026-12-27): perf(driver): send the RTP packets that are queued together (@patrick-immometrica)
+- **PR #1070** (2026-12-27): fix(rtp_transceiver): unbind the sender's track when the transceiver stops (@patrick-immometrica)
+- **PR #1069** (2026-12-27): fix(driver): count packets dropped for an unread track instead of logging each one (@patrick-immometrica)
+- **PR #1068** (2026-12-27): [v0.17.x] sctp: refuse a write that the reset of its stream overtook (@matmen)
+- **PR #1067** (2026-12-27): [v0.17.x] sctp: follow a held stream reset with this side's own reset (@matmen)
+- **PR #1066** (2026-12-25): Open ICE-TCP connections without a TCP listener (@rainliu)
 
 ---
 
@@ -2887,13 +3795,13 @@ Update rtc for two fixes, and correct the changelog and README
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in CHANGELOG.md
+## X. rtp_transceiver): unbind the sender's track when the transceiver stops
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in webrtc-rs/webrtc. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4b49caf4`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b17dc640`: rtp_transceiver): unbind the sender's track when the transceiver stops. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2901,33 +3809,24 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  `TcpMux` trait, the built-in `TcpMuxDefault`, and `PeerConnectionBuilder::with_tcp_mux`.
-  `accept` backs off. Custom muxes build their handles with `TcpMuxConnHandle::new` and
-  `webrtc::peer_connection::transport::udp_mux` module with a `UdpMux` trait and the built-in
-  `UdpMuxDefault`. Handing one mux to every `PeerConnectionBuilder::with_udp_mux` serves any
-  `UdpMuxDefault::new`. Socket readiness wakes all waiting senders. `tests/udp_mux.rs` runs two connections on one
-- `webrtc::peer_connection::crypto` re-exports the provider API, such as the `RTCCryptoProvider` that
-  `SettingEngineBuilder::with_crypto_provider` takes, so an application needs no `rtc-crypto` dependency.
-  bandwidth probe. Set it with `Header::with_padding_size`.
+- **Breaking:** `TrackLocal::bind` takes only a `TrackLocalContext`, which includes the receiver of the track's events, and
+  `TrackLocal::unbind` takes the one that the track was bound with. It does nothing if the track has been bound again since.
+- A transceiver that stops unbinds the track of its sender, whether the application stopped it or a
+  description rejected its media section. `write_rtp` kept returning `Ok` for packets that were then
+  dropped with an error in the log, and `TrackLocal::poll` never ended.
+- A track that has been added again, or to another connection, stays bound when its former transceiver
+  stops or its former sender is removed. `remove_track` with the sender of a stopped transceiver does nothing,
+  as in W3C webrtc-pc.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  `TCPMux` trait, the built-in `TCPMuxDefault`, and `PeerConnectionBuilder::with_tcp_mux`.
-  `accept` backs off. Custom muxes build their handles with `TCPMuxConnHandle::new` and
-  `webrtc::peer_connection::transport::udp_mux` module with a `UDPMux` trait and the built-in
-  `UDPMuxDefault`. Handing one mux to every `PeerConnectionBuilder::with_udp_mux` serves any
-  `UDPMuxDefault::new`. Socket readiness wakes all waiting senders. `tests/udp_mux.rs` runs two connections on one
-- `webrtc::peer_connection::crypto` re-exports the provider API. Without it
-  `SettingEngine::set_crypto_provider` was uncallable from this crate — its signature names
-  `Arc<dyn RTCCryptoProvider>`, which a user had no way to spell.
-  bandwidth probe. **This breaks struct literals** of `Header` that name every field instead of
-  using `..Default::default()`.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4b49caf4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b17dc640` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

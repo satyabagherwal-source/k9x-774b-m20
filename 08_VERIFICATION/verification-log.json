@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261224-EAI6",
-    "timestamp": "2026-12-24T15:15:32.910Z",
-    "repository": "TencentCloud/Octop",
-    "learningId": "learn-github-tencentcloud-octop",
-    "contentHash": "006323f3f4272f52946d3ebf8827c3f7899bb79171408cac1b57dbe86e5e039b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-EARA",
-    "timestamp": "2026-12-24T15:15:33.238Z",
-    "repository": "BAAI/bge-reranker-v2-m3",
-    "learningId": "learn-huggingface-baai-bge-reranker-v2-m3",
-    "contentHash": "f78a6a71c009f5ceecf5320267c271c975f2b86472bd66f276f99cdf0bc9b847",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261224-EIZQ",
     "timestamp": "2026-12-24T15:15:43.910Z",
     "repository": "octodns/octodns",
@@ -7492,6 +7462,36 @@
     "contentHash": "ea606861732d2705f586160b944b5a267aff6d3ef8e8fad718ac5c64edb7c35d",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-3399",
+    "timestamp": "2026-12-27T06:05:58.461Z",
+    "repository": "meta-llama/Llama-2-7b-chat-hf",
+    "learningId": "learn-huggingface-meta-llama-llama-2-7b-chat-hf",
+    "contentHash": "77c5afd830b2dbd23682ea3d15bad738386df17f08fb7f5804b06089ac2a9fcf",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-35A0",
+    "timestamp": "2026-12-27T06:06:01.080Z",
+    "repository": "webrtc-rs/webrtc",
+    "learningId": "learn-github-webrtc-rs-webrtc",
+    "contentHash": "79599b4e773bd396bcd81a51bfffbea52a5e74bf9860e111c4aa89cde25a837c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

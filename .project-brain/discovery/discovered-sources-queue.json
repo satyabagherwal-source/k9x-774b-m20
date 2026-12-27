@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-27T05:21:07.508Z",
+  "updated_at": "2026-12-27T06:06:11.132Z",
   "stats": {
-    "total_discovered": 23233,
-    "approved_pending_harvest": 22102,
+    "total_discovered": 23235,
+    "approved_pending_harvest": 22104,
     "harvested_count": 0,
     "rejected_count": 1131,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22053,
+      "COMMUNITY_AND_EXPERT": 22055,
       "OFFICIAL_DOCUMENTATION": 694,
       "STANDARDS_AND_SPECIFICATIONS": 264,
       "ENGINEERING_BLOGS": 16,
@@ -503241,6 +503241,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bee-san-ciphey-learnings.md",
         "fileName": "bee-san-ciphey-learnings.md"
+      }
+    },
+    "SRC-08CCED9E50CA": {
+      "id": "SRC-08CCED9E50CA",
+      "url": "https://github.com/webrtc-rs/webrtc/issues/1038",
+      "title": "https://github.com/webrtc-rs/webrtc/issues/1038",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-27T06:06:10.831Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrtc-rs-webrtc-learnings.md",
+        "fileName": "webrtc-rs-webrtc-learnings.md"
+      }
+    },
+    "SRC-D18631E01BE1": {
+      "id": "SRC-D18631E01BE1",
+      "url": "https://github.com/webrtc-rs/webrtc/issues/1040",
+      "title": "https://github.com/webrtc-rs/webrtc/issues/1040",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-27T06:06:11.132Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrtc-rs-webrtc-learnings.md",
+        "fileName": "webrtc-rs-webrtc-learnings.md"
       }
     }
   }

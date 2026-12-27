@@ -22173,3 +22173,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-bigscience-bloom` | `https://huggingface.co/bigscience/bloom` | `hf-bigscie` | Multi-dimensional audit evidence | 2026-12-27T05:35:09.376Z |
 | `learn-github-embassy-rs-embassy` | `https://github.com/embassy-rs/embassy` | `81c866f6` | Multi-dimensional audit evidence | 2026-12-27T05:35:12.308Z |
 | `learn-huggingface-stabilityai-stable-diffusion-3-medium` | `https://huggingface.co/stabilityai/stable-diffusion-3-medium` | `hf-stabili` | Multi-dimensional audit evidence | 2026-12-27T05:49:13.335Z |
+| `learn-huggingface-meta-llama-llama-2-7b-chat-hf` | `https://huggingface.co/meta-llama/Llama-2-7b-chat-hf` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-27T06:05:58.469Z |
+| `learn-github-webrtc-rs-webrtc` | `https://github.com/webrtc-rs/webrtc` | `5c59549b` | Multi-dimensional audit evidence | 2026-12-27T06:06:01.087Z |

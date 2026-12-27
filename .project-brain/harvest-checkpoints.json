@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-27T05:49:13.347Z",
+  "last_updated": "2026-12-27T06:06:01.101Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1265,14 +1265,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-meta-llama-llama-2-7b-chat-hf",
-      "content_hash": "8d99efb715c70e438a4c31e9aae2d9b005dd692fd7d3c93b1c842f83e3cc23de",
-      "verified_at": "2026-12-24T10:39:20.539Z",
+      "content_hash": "77c5afd830b2dbd23682ea3d15bad738386df17f08fb7f5804b06089ac2a9fcf",
+      "verified_at": "2026-12-27T06:05:58.485Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T10:39:20.539Z"
+      "last_updated": "2026-12-27T06:05:58.485Z"
     },
     "meta-llama/Llama-2-7b": {
       "repository": "meta-llama/Llama-2-7b",
@@ -7686,14 +7686,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-webrtc-rs-webrtc",
-      "content_hash": "461f55593e6aa8615a20de1927315516cec81ad4dbc926aa31588cf4f6a44a3f",
-      "verified_at": "2026-12-24T11:44:33.834Z",
+      "content_hash": "79599b4e773bd396bcd81a51bfffbea52a5e74bf9860e111c4aa89cde25a837c",
+      "verified_at": "2026-12-27T06:06:01.100Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T11:44:33.834Z"
+      "last_updated": "2026-12-27T06:06:01.100Z"
     },
     "midudev/preguntas-entrevista-react": {
       "repository": "midudev/preguntas-entrevista-react",

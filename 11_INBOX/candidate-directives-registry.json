@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T05:49:29.731Z",
+  "last_updated": "2026-12-27T06:06:16.280Z",
   "directives": [
     {
       "id": "CD-001",
@@ -187861,11 +187861,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-ZSI5",
+      "id": "CD-3H06",
       "directive_title": "index): skip password-protected PDFs and unsupported security handlers",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-ZSI5-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-3H06-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-27",
@@ -195079,6 +195079,37 @@
       "source_repo": "zseven-w-op-studio",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-0432E3-agent-give-the-darwin-x64-plugin-smoke-a.md",
+      "staged_date": "2026-12-27"
+    },
+    {
+      "id": "CD-35OX",
+      "directive_title": "unbind the sender's track when the transceiver stops",
+      "source_repo": "webrtc-rs/webrtc",
+      "source_commit": "5c59549b",
+      "staged_file": "11_INBOX/candidate-directives/CD-35OX-unbind-the-sender-s-track-when-the-transceiver-stops.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-27",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-3DP0",
+      "directive_title": "rtp_transceiver): unbind the sender's track when the transceiver stops",
+      "source_repo": "webrtc-rs-webrtc-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-3DP0-rtp_transceiver-unbind-the-sender-s-track-when-the-transceiver-stops.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-27",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-659A0A",
+      "directive_title": "index): skip password-protected PDFs and unsupported security handlers",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-659A0A-index-skip-password-protected-pdfs-and-u.md",
       "staged_date": "2026-12-27"
     }
   ]

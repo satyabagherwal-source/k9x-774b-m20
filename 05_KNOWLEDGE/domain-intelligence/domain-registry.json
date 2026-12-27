@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-27T05:49:30.274Z",
+  "last_updated": "2026-12-27T06:06:16.830Z",
   "total_records": 4879,
   "domains": {
     "A": {
@@ -15916,8 +15916,8 @@
       "title": "Research & Knowledge Intelligence: meta-llama/Llama-2-7b-chat-hf Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-llama-2-7b-chat-hf-research-knowledge-intelligence-meta-llama-llam.md",
       "repository": "meta-llama/Llama-2-7b-chat-hf",
-      "content_hash": "1e4db4daadc6a33b3efc2db6ab68b4fb3d9b167a069711fe9b40124106502b3c",
-      "created_at": "2026-12-19T12:51:24.075Z"
+      "content_hash": "0ed2e5ba354bf99094a6515815f294a77500137a692ffcb498942b0446db6929",
+      "created_at": "2026-12-27T06:05:59.047Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-chatrlabs-qwen-image-2-1-uncensored-omni-quan": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-chatrlabs-qwen-image-2-1-uncensored-omni-quan",
@@ -15982,8 +15982,8 @@
       "title": "Research & Knowledge Intelligence: hf-meta-llama-llama-2-7b-chat-hf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-llama-2-7b-chat-hf-learnings-research-knowledge-intelligence-hf-me.md",
       "repository": "hf-meta-llama-llama-2-7b-chat-hf-learnings",
-      "content_hash": "f48b6025cce41296d09ed3419e6926fecb97b6a70fc1d3e9cfbcb3fe7179be55",
-      "created_at": "2026-12-19T12:51:45.741Z"
+      "content_hash": "f42942a1ab6301fec36a42fcfc212376d27fd354edea41503a9fcfa0277f0dce",
+      "created_at": "2026-12-27T06:06:14.095Z"
     },
     "domain_intelligence-research-knowledge-intelligence-mistralai-mixtral-8x7b-instruct-v0-1-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-mistralai-mixtral-8x7b-instruct-v0-1-core-invari",
@@ -26050,8 +26050,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "80b494fe0491d9672b895dc7900163e107923292f1f4502a666c0e99fd1205f3",
-      "created_at": "2026-12-27T05:35:25.452Z"
+      "content_hash": "94bcc2f2a33b83621ff76626f8f33b63b2abe5aa6537d2c90e058f1ca60cbd0d",
+      "created_at": "2026-12-27T06:06:16.830Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -53232,8 +53232,8 @@
       "title": "Technical Construction Intelligence: webrtc-rs/webrtc Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-webrtc-rs-webrtc-technical-construction-intelligence-webrtc-rs-webrtc-core-invar.md",
       "repository": "webrtc-rs/webrtc",
-      "content_hash": "b57d3162432cf4ca6ff476f3f94b9e106a19c2b9d13dba818ca4d0a8600a4eb3",
-      "created_at": "2026-12-24T11:44:34.556Z"
+      "content_hash": "1e0a44e713acca8874699afbe9fa4e03ed877e6430c2cca149a95bfadea9a5a8",
+      "created_at": "2026-12-27T06:06:02.207Z"
     },
     "domain_intelligence-technical-construction-intelligence-webrtc-rs-webrtc-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-webrtc-rs-webrtc-learnings-core-invariants",
@@ -53241,8 +53241,8 @@
       "title": "Technical Construction Intelligence: webrtc-rs-webrtc-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-webrtc-rs-webrtc-learnings-technical-construction-intelligence-webrtc-rs-webrtc-.md",
       "repository": "webrtc-rs-webrtc-learnings",
-      "content_hash": "54fd86d86d969a5eb8bb2d06e40a839f48c0a0ab58d77e5fccd7a8d23847d1dd",
-      "created_at": "2026-12-24T11:44:48.144Z"
+      "content_hash": "0d6dd329e99dc3dee6fe242e99de1351743caa485624c7011e9dabb4600d592d",
+      "created_at": "2026-12-27T06:06:12.550Z"
     },
     "DOM-D-D07C6E5F": {
       "record_id": "DOM-D-D07C6E5F",
