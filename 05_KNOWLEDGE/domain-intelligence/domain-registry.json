@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-27T19:29:13.147Z",
+  "last_updated": "2026-12-27T19:45:42.121Z",
   "total_records": 4902,
   "domains": {
     "A": {
@@ -10903,8 +10903,8 @@
       "title": "Technical Construction Intelligence: ClickHouse/ClickHouse Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-clickhouse-clickhouse-technical-construction-intelligence-clickhouse-clickhouse-.md",
       "repository": "ClickHouse/ClickHouse",
-      "content_hash": "ee368a88d1fbe9643c18938a333bdc523904b86b6b8ed76afabca63f88e5bb9f",
-      "created_at": "2026-12-26T06:26:00.364Z"
+      "content_hash": "ec06f331374785c5f05916fce45f8f09735fb508ac538b68c5793af11cd45f79",
+      "created_at": "2026-12-27T19:45:35.303Z"
     },
     "DOM-D-303E5CE5": {
       "record_id": "DOM-D-303E5CE5",
@@ -13648,8 +13648,8 @@
       "title": "Content & Information Intelligence: prometheus/prometheus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-prometheus-prometheus-content-information-intelligence-prometheus-prometheus-cor.md",
       "repository": "prometheus/prometheus",
-      "content_hash": "2bfa0719288fab3f5e525e80cb1a2cc88ab64d78aca9c81b80e08a5df7a87372",
-      "created_at": "2026-12-26T04:07:02.215Z"
+      "content_hash": "98135680aeb84836bcbfe3af256e1d9dc011f466ce1d9e0a3bd68fc48fbe49f4",
+      "created_at": "2026-12-27T19:45:29.017Z"
     },
     "domain_intelligence-content-information-intelligence-lancedb-lancedb-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-lancedb-lancedb-core-invariants",
@@ -19316,8 +19316,8 @@
       "title": "Research & Knowledge Intelligence: jialinyyzz/humanizer Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-jialinyyzz-humanizer-research-knowledge-intelligence-jialinyyzz-humanizer-cor.md",
       "repository": "jialinyyzz/humanizer",
-      "content_hash": "e9203d7ba526532afb28ecaf0e5552a4f1c9cb6c34717ccbf5f9bc9c26758f2f",
-      "created_at": "2026-12-24T20:25:01.002Z"
+      "content_hash": "fd9ba48a53a029dcce9c95cb815b11fb20d794a34a80ff01869230da2655ebae",
+      "created_at": "2026-12-27T19:45:19.290Z"
     },
     "domain_intelligence-quality-verification-intelligence-astral-sh-ruff-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-astral-sh-ruff-core-invariants",
@@ -19394,8 +19394,8 @@
       "title": "Research & Knowledge Intelligence: hf-jialinyyzz-humanizer-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-jialinyyzz-humanizer-learnings-research-knowledge-intelligence-hf-jialinyyzz-.md",
       "repository": "hf-jialinyyzz-humanizer-learnings",
-      "content_hash": "fa2afe2c2c672c465901409ca471081fdc8cc2b6466a6b5b5425c37bfd85623b",
-      "created_at": "2026-12-24T20:25:22.327Z"
+      "content_hash": "e67d7c26bb83f0594db15732f3002b6eda4bec8f6ec8fd6c6daf1b629550fd50",
+      "created_at": "2026-12-27T19:45:40.815Z"
     },
     "DOM-H-305CEBA3": {
       "record_id": "DOM-H-305CEBA3",
@@ -25869,8 +25869,8 @@
       "title": "Architecture Intelligence: topgrade-rs/topgrade Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-topgrade-rs-topgrade-architecture-intelligence-topgrade-rs-topgrade-core-invaria.md",
       "repository": "topgrade-rs/topgrade",
-      "content_hash": "7771a6efec30dfeb4f117c450f097aa184226bf1aa3ab7016527af78bf4859b0",
-      "created_at": "2026-12-24T22:13:16.788Z"
+      "content_hash": "ed7e7d8a346cefbca1c73cbbb3e58918f24bedddf1c8b035718813328d056d23",
+      "created_at": "2026-12-27T19:45:21.310Z"
     },
     "domain_intelligence-architecture-intelligence-topgrade-rs-topgrade-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-topgrade-rs-topgrade-learnings-core-invariants",
@@ -25878,8 +25878,8 @@
       "title": "Architecture Intelligence: topgrade-rs-topgrade-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-topgrade-rs-topgrade-learnings-architecture-intelligence-topgrade-rs-topgrade-le.md",
       "repository": "topgrade-rs-topgrade-learnings",
-      "content_hash": "1badecff4bea19beba9432be896ea7a742202b2947824a9f7121eb81845356f2",
-      "created_at": "2026-12-24T22:13:35.595Z"
+      "content_hash": "b25d892f10939b15c09b5a7d1cc3a0bef18191028f4f9dc431864922b4a0fbbe",
+      "created_at": "2026-12-27T19:45:39.741Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-relayvsr-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-relayvsr-core-invariants",
@@ -26965,8 +26965,8 @@
       "title": "Content & Information Intelligence: prometheus-prometheus-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-prometheus-prometheus-learnings-content-information-intelligence-prometheus-prom.md",
       "repository": "prometheus-prometheus-learnings",
-      "content_hash": "673f167959af5a366d0dc1923f5d9afe7be2de6f3d19a3489417228a1d55d2bb",
-      "created_at": "2026-12-26T04:07:10.041Z"
+      "content_hash": "15c307df530b73b12f6474fcf1ffe7c8b26b042c43d3309f42326274ca324df7",
+      "created_at": "2026-12-27T19:45:42.121Z"
     },
     "domain_intelligence-technical-construction-intelligence-stakater-reloader-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-stakater-reloader-core-invariants",

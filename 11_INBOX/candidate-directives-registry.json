@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T19:29:12.718Z",
+  "last_updated": "2026-12-27T19:45:41.734Z",
   "directives": [
     {
       "id": "CD-001",
@@ -196423,6 +196423,59 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-C0C63A-panels-show-and-drag-the-layer-panel-s-s.md",
       "staged_date": "2026-12-27"
+    },
+    {
+      "id": "CD-D7IC",
+      "directive_title": "docs(config): note that use_sudo for yarn and viteplus is Linux-only",
+      "source_repo": "topgrade-rs-topgrade-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-D7IC-docs-config-note-that-use_sudo-for-yarn-and-viteplus-is-linux-only.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-27",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-CZ8E",
+      "directive_title": "return an error for an empty alertmanagers entry",
+      "source_repo": "prometheus/prometheus",
+      "source_commit": "af9983c9",
+      "staged_file": "11_INBOX/candidate-directives/CD-CZ8E-return-an-error-for-an-empty-alertmanagers-entry.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-27",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-D432",
+      "directive_title": "Empirical Invariant Guard in arrayIntersect.cpp",
+      "source_repo": "ClickHouse/ClickHouse",
+      "source_commit": "d6938504",
+      "staged_file": "11_INBOX/candidate-directives/CD-D432-empirical-invariant-guard-in-arrayintersect-cpp.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-27",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-BF7655",
+      "directive_title": "docs(config): note that use_sudo for yarn and viteplus is Linux-only",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "topgrade-rs-topgrade",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-BF7655-docs-config-note-that-use-sudo-for-yarn-.md",
+      "staged_date": "2026-12-27"
+    },
+    {
+      "id": "CD-D9BA",
+      "directive_title": "config: return an error for an empty alertmanagers entry",
+      "source_repo": "prometheus-prometheus-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-D9BA-config-return-an-error-for-an-empty-alertmanagers-entry.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-27",
+      "domain_letter": "I"
     }
   ]
 }

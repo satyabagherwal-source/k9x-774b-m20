@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md`  
 > **Source**: github ([https://github.com/ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse))  
-> **Source Version**: `b014e72f`  
+> **Source Version**: `d6938504`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-26T06:25:56.987Z  
+> **Timestamp**: 2026-12-27T19:45:32.660Z  
 > **Learning ID**: `learn-github-clickhouse-clickhouse`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T06:25:56.850Z  
+> **Harvest Timestamp**: 2026-12-27T19:45:32.655Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: ClickHouse® is a real-time analytics database management system
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 51772 stars
+- **Stars / Engagement**: 51798 stars
 
 ---
 
@@ -1480,11 +1480,11 @@ namespace Util
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #146693** (2026-12-25): **`DirectKeyValueJoin::convertBlockStructure` skips `applyNegatedNullMap` for `LowCardinality(Nullable(T))`, returning `''`/`0` instead of `NULL` on `LEFT JOIN` with `join_use_nulls = 1`**
-  *Symptoms*: ### Describe what's wrong  In `DirectKeyValueJoin`, a `LEFT JOIN` with `join_use_nulls = 1` silently returns the type's non-`NULL` default value (`''`, `0`, etc., with `isNull = 0`) instead of `NULL` for `LowCardinality(T)` columns on unmatched rows.  This affects `EmbeddedRocksDB` under the default `join_algorithm = 'default'` (which selects `DirectKeyValueJoin`), as well as `MergeTree` with `join_algorithm = 'direct'` (`DirectJoinMergeTreeEntity`), `KeeperMap`, and `Redis`.  ### Root cause  In `src/Interpreters/DirectJoin.cpp`, `convertBlockStructure` casts storage columns to the joined output type (converting `LowCardinality(T)` to `LowCardinality(Nullable(T))` when `join_use_nulls = 1`), and then checks:  ```cpp if (result_columns.back()->isNullable()) {     assert_cast<ColumnNullable *>(result_columns.back().get())->applyNegatedNullMap(null_map); } ```  `ColumnLowCardinality::isNullable` returns `false` even when the dictionary is `Nullable` (`LowCardinality(Nullable(T))`). As a result, `applyNegatedNullMap` is skipped and unmatched rows keep the storage's non-`NULL` default value instead of `NULL`.  ### How to reproduce  ```sql CREATE TABLE rdb (id UInt64, v LowCardinality(String)) ENGINE = EmbeddedRocksDB PRIMARY KEY id; INSERT INTO rdb VALUES (1, 'one');  CREATE TABLE l (id UInt64) ENGINE = Memory; INSERT INTO l VALUES (1), (2);  -- DirectKeyValueJoin (default join_algorithm): SELECT l.id, rdb.v, isNull(rdb.v) FROM l LEFT JOIN rdb ON l.id = rdb.id ORDER BY l.id SETTIN
+- **Issue #147013** (2026-12-27): **`Parquet` progress totals make `file` and `url` queries exceed `max_rows_to_read` after page pruning**
+  *Symptoms*: Queries that prune most pages of a `Parquet` row group can throw `TOO_MANY_ROWS` even though they read fewer rows than `max_rows_to_read`. The total published by `file` and `url` counts every row in the surviving row groups, including pages eliminated by the column index. Another source, such as `numbers`, checks that total against the read limit.  Reproduced through `file` with the `Build (arm_release)` binary of the master/base commit `6105008740be99be47d5d65aff6ac32afbf02f2e` (`27.1.1.1995`). The matching `url` path also passes `getApproxTotalRowsToRead` to `RowsToReadCounter::countFile`.  ```sql INSERT INTO FUNCTION file('review_146373_pages.parquet', 'Parquet', 'x UInt64') SELECT number FROM numbers(1000000) SETTINGS output_format_parquet_row_group_size = 1000000,          output_format_parquet_data_page_size = 4096,          engine_file_truncate_on_insert = 1;  SELECT sum(x) FROM numbers(1) CROSS JOIN (     SELECT x     FROM file('review_146373_pages.parquet', 'Parquet', 'x UInt64')     WHERE x < 100 ) SETTINGS max_threads = 1, max_rows_to_read = 5000,          join_algorithm = 'hash', query_plan_join_swap_table = 'false'; -- Expected: 4950; only 1024 Parquet rows and one numbers row need reading. -- Actual: Code: 158. Limit for rows or bytes to read exceeded, --         max rows: 5.00 thousand, current rows: 1.00 million: --         While executing NumbersRange. (TOO_MANY_ROWS) ```  Without the read limit, the file read reports `read_rows=1024` and `total_rows_to_read=
 
-- **Issue #146573** (2026-12-25): **`StorageBuffer::writeBlockToDestination` silently drops destination `EPHEMERAL` columns on flush, causing silent `DEFAULT` corruption or 100% row loss**
-  *Symptoms*: ### Describe the bug  When a `Buffer` table flushes rows to a destination table that defines `EPHEMERAL` columns, `StorageBuffer::writeBlockToDestination` silently strips those `EPHEMERAL` columns from the flushed block: - If other non-ephemeral columns exist, destination `DEFAULT`/`MATERIALIZED` columns derived from the `EPHEMERAL` column silently evaluate against its zero/empty default (silent data corruption). - If the destination table is fed only via `EPHEMERAL` columns, the flushed block becomes empty (`block_to_write.columns() == 0`) and **100% of flushed rows are silently discarded**.  ### How to reproduce  Tested with default settings on `v26.11.1.551` and current `master` (`39694e5bb19fe3a6c6dcf321fa42774f6cc6a27a`):  ```sql -- Case A: silent corruption of DEFAULT derived from EPHEMERAL CREATE TABLE dst_eph (id UInt64, e String EPHEMERAL, h UInt64 DEFAULT length(e)) ENGINE = MergeTree ORDER BY id; CREATE TABLE buf_eph (id UInt64, e String)     ENGINE = Buffer(currentDatabase(), dst_eph, 1, 100, 100, 10000, 10000, 1000000, 1000000); INSERT INTO buf_eph (id, e) VALUES (1, 'hello_world'); OPTIMIZE TABLE buf_eph; SELECT 'CASE_A', id, h FROM dst_eph;  -- Case B: 100% silent data loss CREATE TABLE dst_eph2 (e String EPHEMERAL, h UInt64 DEFAULT length(e)) ENGINE = MergeTree ORDER BY h; CREATE TABLE buf_eph2 (e String)     ENGINE = Buffer(currentDatabase(), dst_eph2, 1, 100, 100, 10000, 10000, 1000000, 1000000); INSERT INTO buf_eph2 (e) VALUES ('hello_world'); OPTIMIZE TABL
+- **Issue #146898** (2026-12-27): **Dictionary `Nullable(String)` attribute with `DEFAULT ''` or `DEFAULT 'null'` returns `NULL` for a missing key**
+  *Symptoms*: ### Describe what's wrong  A dictionary attribute of type `Nullable(String)` with `DEFAULT ''` or `DEFAULT 'null'` returns `NULL` for a missing key instead of the default. The docs say: "If the key is not found, returns the content of the `<null_value>` element specified for the attribute". All layouts are affected.  The DDL `DEFAULT` literal is converted to the XML `null_value` text (`getDictionaryConfigurationFromAST.cpp`), and `DictionaryStructure.cpp` maps an empty `null_value` to the type default (`NULL` for `Nullable`) and parses the text with `deserializeWholeText`, where `null` reads as `NULL`.  ### How to reproduce  ```sql CREATE TABLE s (k UInt64, a Nullable(String), b Nullable(String), c Nullable(String)) ENGINE = Memory; CREATE DICTIONARY d (k UInt64, a Nullable(String) DEFAULT '', b Nullable(String) DEFAULT 'null', c Nullable(String) DEFAULT 'x') PRIMARY KEY k SOURCE(CLICKHOUSE(TABLE 's')) LAYOUT(HASHED()) LIFETIME(0); SELECT dictGet('d', 'a', 1), dictGet('d', 'b', 1), dictGet('d', 'c', 1); -- \N  \N  x, expected ''  'null'  x ```  ### Expected behavior  `''`, `'null'` and `'x'`.  ### Affected versions  Master 27.1.1.1962 and 26.6.1.307.  Found by a property-based testing harness (Ephyra, https://github.com/ClickHouse/ClickHouse/pull/146395).  @groeneai could you please fix this?   <!-- ch-version-info:start --> ### Version info - Resolved by: #147130 - Merged into: `27.1.1.2395-master` (included in `27.1` and later) <!-- ch-version-info:end -->
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1501,678 +1501,1108 @@ namespace Util
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2da68c49` (2026-12-26)
-**Commit Message**: Merge pull request #146614 from groeneai/fix-orc-filter-push-down-wide-conjunction
+### Incident Patch 1: `d6938504` (2026-12-27)
+**Commit Message**: Merge pull request #122698 from groeneai/fix-array-intersect-composite-overflow-mask
 
-Fix stack overflow in ORC filter push down with thousands of conditions
+Fix `arrayIntersect` matching different values due to overflowing casts
 
-**File**: `src/Processors/Formats/Impl/NativeORCBlockInputFormat.cpp` (modified, +23/-11)
+**File**: `src/Functions/array/arrayIntersect.cpp` (modified, +128/-20)
 ```diff
-@@ -772,6 +772,8 @@ static void buildORCSearchArgumentImpl(
-     /// True under an odd number of NOTs.
-     bool negated)
- {
-+    checkStackSize();
-+
-     if (rpn_stack.empty())
-         throw Exception(ErrorCodes::LOGICAL_ERROR, "Empty rpn stack in buildORCSearchArgumentImpl");
+@@ -19,6 +19,7 @@
+ #include <Columns/ColumnDecimal.h>
+ #include <Columns/ColumnNullable.h>
+ #include <Columns/ColumnTuple.h>
++#include <Columns/ColumnsCommon.h>
+ #include <Common/Arena.h>
+ #include <Common/HashTable/ClearableHashMap.h>
+ #include <Common/assert_cast.h>
+@@ -395,6 +396,121 @@ static ColumnPtr callFunctionNotEquals(ColumnWithTypeAndName first, ColumnWithTy
+     return eq_func->execute(args, eq_func->getResultType(), args.front().column->size(), /* dry_run = */ false);
+ }
  
-@@ -1057,20 +1059,30 @@ static void buildORCSearchArgumentImpl(
-             break;
-         }
-         case KeyCondition::RPNElement::FUNCTION_AND:
--        {
--            builder.startAnd();
--            rpn_stack.pop_back();
--            buildORCSearchArgumentImpl(key_condition, header, schema, rpn_stack, builder, format_settings, negated);
--            buildORCSearchArgumentImpl(key_condition, header, schema, rpn_stack, builder, format_settings, negated);
--            builder.end();
--            break;
--        }
-         case KeyCondition::RPNElement::FUNCTION_OR:
-         {
--            builder.startOr();
-+            const auto function = curr.function;
-+            if (function == KeyCondition::RPNElement::FUNCTION_AND)
-+                builder.startAnd();
-+            else
-+                builder.startOr();
-             rpn_stack.pop_back();
--            buildORCSearchArgumentImpl(key_condition, header, schema, rpn_stack, builder, format_settings, negated);
--            buildORCSearchArgumentImpl(key_condition, header, schema, rpn_stack, builder, format_settings, negated);
-+
-+            /// In the RPN, `and(x1, ..., xn)` is n - 1 nested binary operators, so its depth grows with n.
-+            size_t operands = 2;
-+            while (operands > 0)
-+            {
-+                if (!rpn_stack.empty() && rpn_stack.back().function == function)
-+                {
-+                    rpn_stack.pop_back();
-+                    ++operands;
-+                }
-+                else
-+                {
-+                    buildORCSearchArgumentImpl(key_condition, header, schema, rpn_stack, builder, format_settings, negated);
-+                    --operands;
-+                }
-+            }
-             builder.end();
-             break;
-         }
-```
-
-**File**: `tests/queries/0_stateless/06442_orc_filter_push_down_wide_conjunction.reference` (added, +3/-0)
-```diff
-@@ -0,0 +1,3 @@
-+2000
-+5000
-+3000
-```
-
-**File**: `tests/queries/0_stateless/06442_orc_filter_push_down_wide_conjunction.sh` (added, +27/-0)
-```diff
-@@ -0,0 +1,27 @@
-+#!/usr/bin/env bash
-+# Tags: no-fasttest
-+# - no-fasttest: ORC is not built in fasttest
-+
-+CUR_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-+# shellcheck source=../shell_config.sh
-+. "$CUR_DIR"/../shell_config.sh
-+
-+# Filter push down of a condition with thousands of operands: https://github.com/ClickHouse/ClickHouse/issues/146047
-+# `count()` under `indexHint` is the number of rows read, 1000 per row group.
-+
-+DATA_FILE="${CLICKHOUSE_TMP}/${CLICKHOUSE_TEST_UNIQUE_NAME}.orc"
-+trap 'rm -f "${DATA_FILE}"' EXIT
-+
-+$CLICKHOUSE_LOCAL -q "
-+    INSERT INTO FUNCTION file('${DATA_FILE}', ORC) SELECT number::Int64 AS x FROM numbers(10000)
-+    SETTINGS output_format_orc_row_index_stride = 1000, engine_file_truncate_on_insert = 1, max_insert_threads = 1"
-+
-+# The query is passed to stdin, as the length of one command line argument is limited.
-+function rows_read()
++static bool isIntegerOrDate(const DataTypePtr & type)
 +{
-+    echo "SELECT count() FROM file('${DATA_FILE}', ORC, 'x Nullable(Int64)') WHERE indexHint($1) SETTINGS input_format_orc_filter_push_down = 1" | $CLICKHOUSE_LOCAL
++    return isInteger(type) || isDate(type) || isDateTime(type) || isDateTime64(type);
 +}
 +
-+rows_read "and(x < 1500, $(seq -s ', ' -f 'sin(x) < %.0f' 1 5000))"
-+rows_read "or($(seq -s ', ' -f 'x < %.0f' 1 5000))"
-+rows_read "(x < 500 AND sin(x) < 1) OR x = 4200 OR (x >= 9500 AND (sin(x) < 1 OR sin(x) < 2))"
-```
-
----
-
-### Incident Patch 2: `da56f949` (2026-12-26)
-**Commit Message**: Merge pull request #123694 from groeneai/fix-refused-drop-database-keeps-tables
-
-Keep the tables and the replication usable when `DROP DATABASE` is refused
-
-**File**: `src/Interpreters/Context.cpp` (modified, +15/-2)
-```diff
-@@ -9577,6 +9577,13 @@ const AzureSettingsByEndpoint & Context::getStorageAzureSettings() const
-     return *shared->storage_azure_settings;
- }
- 
-+static thread_local size_t force_drop_flag_consumptions_in_current_thread = 0;
-+
-+size_t Context::getForceDropFlagConsumptionsInCurrentThread()
++static ColumnPtr getOverflowMask(
++    const IColumn & cast, const DataTypePtr & cast_type, const IColumn & initial, const DataTypePtr & initial_type,
++    const FunctionOverloadResolverPtr & not_equals_func)
 +{
-+    return force_drop_flag_consumptions_in_current_thread;
-+}
++    if (cast_type->getName() == initial_type->getName())
++        return nullptr;
 +
- void Context::checkCanBeDropped(const String & database, const String & table, const size_t & size, const size_t & max_size_to_drop) const
- {
-     if (!max_size_to_drop || size <= max_size_to_drop)
-@@ -9589,8 +9596,14 @@ void Context::checkCanBeDropped(const String & database, const String & table, c
-     {
-         try
-         {
--            fs::remove(force_file);
--            return;
-+            /// The flag permits a single drop: only the check that actually removed the file may pass.
-+            if (fs::remove(force_file))
-+            {
-+                ++force_drop_flag_consumptions_in_current_thread;
-+                return;
-+            }
-+            /// A concurrent check has consumed the flag.
-+            force_file_exists = false;
-         }
-         catch (...)
-         {
-```
-
-**File**: `src/Interpreters/Context.h` (modified, +3/-0)
-```diff
-@@ -2223,6 +2223,9 @@ class Context: public ContextData, public std::enable_shared_from_this<Context>
-     size_t getMaxPartitionSizeToDrop() const;
-     void checkPartitionCanBeDropped(const String & database, const String & table, const size_t & partition_size) const;
-     void checkPartitionCanBeDropped(const String & database, const String & table, const size_t & partition_size, const size_t & max_partition_size_to_drop) const;
-+    /// How many size checks on the current thread have passed by consuming the `force_drop_table` flag.
-+    /// Comparing the value before and after a check tells whether that particular check consumed the flag.
-+    static size_t getForceDropFlagConsumptionsInCurrentThread();
-     /// Only for system.server_settings, actual value is stored in ConfigReloader
-     void setConfigReloaderInterval(size_t value_ms);
-     size_t getConfigReloaderInterval() const;
-```
-
-**File**: `src/Interpreters/InterpreterDropQuery.cpp` (modified, +107/-33)
-```diff
-@@ -16,6 +16,7 @@
- #include <Parsers/ASTIdentifier.h>
- #include <Parsers/ASTSetQuery.h>
- #include <Storages/IStorage.h>
-+#include <Storages/MaterializedView/RefreshSet.h>
- #include <Storages/MergeTree/MergeTreeSettings.h>
- #include <Storages/MergeTree/MergeTreeSettingsDisks.h>
- #include <Storages/StorageFactory.h>
-@@ -33,6 +34,8 @@
- #include <Common/re2.h>
- #include <Common/setThreadName.h>
- #include <Common/threadPoolCallbackRunner.h>
-+#include <Common/UnorderedSetWithMemoryTracking.h>
-+#include <Common/VectorWithMemoryTracking.h>
- #include <Common/ZooKeeper/KeeperException.h>
- #include <Core/Settings.h>
- #include <Core/UUID.h>
-@@ -232,6 +235,15 @@ BlockIO InterpreterDropQuery::executeToTable(ASTDropQuery & query)
-     return res;
- }
- 
-+static AccessType getDropAccessType(const IStorage & table)
-+{
-+    if (table.isView())
-+        return AccessType::DROP_VIEW;
-+    if (table.isDictionary())
-+        return AccessType::DROP_DICTIONARY;
-+    return AccessType::DROP_TABLE;
-+}
-+
- static void checkTableIsEmpty(const StoragePtr & table, const String & table_name, const ContextPtr & context)
- {
-     auto rows = table->totalRows(context);
-@@ -333,14 +345,7 @@ BlockIO InterpreterDropQuery::executeToTableImpl(
-         if (query.if_empty)
-             checkTableIsEmpty(table, table_id.table_name, getContext());
- 
--        AccessFlags drop_storage;
--
--        if (table->isView())
--            drop_storage = AccessType::DROP_VIEW;
--        else if (table->isDictionary())
--            drop_storage = AccessType::DROP_DICTIONARY;
--        else
--            drop_storage = AccessType::DROP_TABLE;
-+        AccessFlags drop_storage = getDropAccessType(*table);
- 
-         /// Authorize before asking whether the table supports transactions: for a lazily loaded table
-         /// (see the `lazy_load_tables` database setting) that loads the table and reveals its engine.
-@@ -555,7 +560,7 @@ BlockIO InterpreterDropQuery::executeToTableImpl(
-                 if (!query.is_dictionary)
-                     table->checkTableCanBeDropped(context_);
-             }
--            else
-+            else if (!tables_with_checked_size.contains(resolveStorageProxy(table)))
-                 table->checkTableCanBeDropped(context_);
- 
-             /// Check dependencies before shutting table down
-@@ -862,6 +867,8 @@ BlockIO InterpreterDropQuery::executeToDatabaseImpl(const ASTDropQuery & query,
- 
-     bool drop = query.kind == ASTDropQuery::Kind::Drop;
-     bool truncate = query.kind == ASTDropQuery::Kind::Truncate;
-+    /// Stopped below after `check_tables`, so that a refused drop leaves the replication running.
-+    bool stop_replication = false;
- 
-     getContext()->checkAccess(AccessType::DROP_DATABASE, database_name);
- 
-@@ -895,23 +902,7 @@ BlockIO InterpreterDropQuery::executeToDatabaseImpl(const ASTDropQuery & query,
- 
-     getContext()->onQueryExecutionStarted();
-     if (!truncate && database->hasReplicationThread())
--    {
--        try
--        {
--            database->stopReplication();
--        }
--        catch (Coordination::Exception & e)
--        {
--            /// A DROP does not need replication stopped cleanly: the database is going away, and the
--            /// ephemeral nodes it holds are released when the Keeper session expires. A DETACH keeps
--            /// the database on disk to be reattached, so there the error still matters.
--            if (!drop || !Coordination::isHardwareError(e.code))
--                throw;
--            tryLogCurrentException(
--                getLogger("InterpreterDropQuery"),
--                fmt::format("Failed to stop replication of database {} before dropping it", backQuoteIfNeed(database_name)));
--        }
--    }
-+        stop_replication = true;
- 
-     if (database->shouldBeEmptyOnDetach())
-     {
-@@ -995,19 +986,100 @@ BlockIO InterpreterDropQuery::executeToDatabaseImpl(const ASTDropQuery & query,
-                 tables.clear(); // don't hold extra shared pointers
-             };
- 
--            collect_tables();
-+            /// Preparing a table for shutdown cannot be undone, so every check that can refuse the drop runs for all tables first.
-+            auto check_tables = [&](const UnorderedSetWithMemoryTracking<String> & skip_size_check)
-+            {
-+                const auto & settings = getContext()->getSettingsRef();
-+                bool check_ref_deps = settings[Setting::check_referential_table_dependencies];
-+                bool check_loading_deps = !check_ref_deps && settings[Setting::check_table_dependencies];
-+                VectorWithMemoryTracking<StoragePtr> tables_to_check_size;
-+                for (const auto & [table_id, _] : tables_to_drop)
-+                {
-+                    /// Not `DatabaseCatalog::tryGetTable`: it would pin the name to this storage for the rest of the query.
-+                    auto table = database->tryGetTable(table_id.table_name, table_context);
-+                    if (!table)
-+                        continue;
-+               
-```
-
-**File**: `src/Interpreters/InterpreterDropQuery.h` (modified, +5/-1)
-```diff
-@@ -1,13 +1,14 @@
- #pragma once
- 
-+#include <Common/SetWithMemoryTracking.h>
- #include <Databases/IDatabase.h>
- #include <Interpreters/IInterpreter.h>
- #include <Parsers/ASTDropQuery.h>
- #include <Parsers/IAST_fwd.h>
- 
-+#include <memory>
- #include <unordered_set>
- 
--
- namespace DB
- {
- class Context;
-@@ -56,6 +57,9 @@ class InterpreterDropQuery : public IInterpreter, WithMutableContext
-     ASTPtr current_query_ptr;
-     /// Is this a step of another statement rather than a DROP the user issued.
-     bool internal = false;
-+    /// Storages whose size check in `executeToDatabaseImpl` consumed `force_drop_table`; a second check would fail without the flag.
-+    /// Keyed by `resolveStorageProxy`: the database replaces a loaded lazy proxy by its storage.
-+    SetWithMemoryTracking<std::weak_ptr<IStorage>, std::owner_less<>> tables_with_checked_size;
- 
-     BlockIO executeSingleDropQuery(const ASTPtr & drop_query_ptr);
-     BlockIO executeToDatabase(const ASTDropQuery & query);
-```
-
-**File**: `src/Storages/MaterializedView/RefreshTask.cpp` (modified, +3/-0)
-```diff
-@@ -1693,6 +1693,7 @@ std::optional<UUID> RefreshTask::executeRefreshUnlocked(int32_t root_znode_versi
-     ContextMutablePtr refresh_context = view->getContext();
-     ProcessList::EntryPtr process_list_entry;
-     std::optional<StorageID> table_to_drop;
-+    SCOPE_EXIT({ execution.temp_table_created.store(false); });
-     auto new_table_id = StorageID::createEmpty();
- 
-     std::optional<QueryLogElement> query_log_elem;
-@@ -1752,6 +1753,8 @@ std::optional<UUID> RefreshTask::executeRefreshUnlocked(int32_t root_znode_versi
-             QueryScope query_scope;
-             std::tie(refresh_query, query_scope) = view->prepareRefresh(refresh_mode, refresh_context, table_to_drop, stream_cursor);
-             new_table_id = refresh_query->table_id;
-+            if (table_to_drop.has_value())
-+                execution.temp_table_created.store(true);
- 
-             /// Add the query to system.processes and allow it to be killed with KILL QUERY.
-             query_for_logging = refresh_query->formatForLogging(
-```
-
-**File**: `src/Storages/MaterializedView/RefreshTask.h` (modified, +3/-0)
-```diff
-@@ -188,6 +188,8 @@ class RefreshTask : public std::enable_shared_from_this<RefreshTask>
-     bool isAppend() const { return refresh_mode != RefreshMode::Replace; }
- 
-     bool canCreateOrDropOtherTables() const;
-+    /// Whether the refresh in progress has created its temporary table, which it drops itself, also when interrupted.
-+    bool hasRefreshTemporaryTable() const { return execution.temp_table_created.load(); }
- 
-     /// Methods to pause/unpause refreshing on this replica or all replicas.
-     /// The per-replica pause and global pause are two separate flags; if either of them is set,
-@@ -344,6 +346,7 @@ class RefreshTask : public std::enable_shared_from_this<RefreshTask>
-         /// Should be writtent to zookeeper only if the refresh succeeds.
-         AllDependenciesInfo dependencies;
-         bool out_of_schedule = false;
-+        std::atomic_bool temp_table_created {false};
-     };
- 
-     struct SchedulingState
-```
-
-**File**: `src/Storages/NATS/StorageNATS.h` (modified, +1/-1)
-```diff
-@@ -139,7 +139,7 @@ class StorageNATS final : public IStreamingStorage, WithContext
-     /// and claimed via the CAS overload of `StreamingBackgroundControl::claimCycle`.
-     std::atomic<UInt64> last_seen_refresh_epoch = 0;
- 
--    mutable bool drop_table = false;
-+    mutable std::atomic<bool> drop_table = false;
-     bool throw_on_startup_failure;
-     bool fresh_definition;
- 
-```
-
-**File**: `src/Storages/RabbitMQ/StorageRabbitMQ.h` (modified, +1/-1)
-```diff
-@@ -148,7 +148,7 @@ class StorageRabbitMQ final: public IStreamingStorage, WithContext
-     void scheduleStreamingTasksImpl() override;
- 
-     size_t read_attempts = 0;
--    mutable bool drop_table = false;
-+    mutable std::atomic<bool> drop_table = false;
- 
-     RabbitMQConsumerPtr createConsumer();
-     std::atomic<bool> initialized = false;
-```
-
----
-
-### Incident Patch 3: `ae988d93` (2026-12-26)
-**Commit Message**: Merge pull request #146177 from murphy-4o/unique-key/fix/ignore-insert-visibility
-
-UNIQUE KEY: fix INSERTs that return too early or are wrongly deduplicated
-
-**File**: `src/Common/FailPoint.cpp` (modified, +1/-0)
-```diff
-@@ -545,6 +545,7 @@ namespace DB
-     PAUSEABLE_ONCE(smt_check_part_pause_after_check_data) \
-     PAUSEABLE_ONCE(smt_check_part_pause_in_check_data) \
-     REGULAR(transaction_force_unknown_state_after_commit) \
-+    REGULAR(transaction_hold_snapshot) \
-     REGULAR(transaction_hold_unknown_state) \
-     PAUSEABLE_ONCE(unique_key_delete_pause_before_commit) \
-     PAUSEABLE_ONCE(unique_key_insert_pause_before_commit) \
-```
-
-**File**: `src/Interpreters/TransactionManager.cpp` (modified, +5/-0)
-```diff
-@@ -52,6 +52,7 @@ namespace FailPoints
-     extern const char transaction_force_unknown_state_after_commit[];
-     extern const char smt_force_txn_rollback_invalidation[];
-     extern const char transaction_hold_unknown_state[];
-+    extern const char transaction_hold_snapshot[];
- }
- 
- static void tryWriteEventToSystemLog(LoggerPtr log, ContextPtr context,
-@@ -215,6 +216,10 @@ void TransactionManager::publishLoadedSnapshot(std::optional<CSN> new_snapshot)
- {
-     if (!new_snapshot)
-         return;
-+
-+    /// Test-only: commits stay invisible until one lands after its release. No pause: lost replies must still resolve.
-+    fiu_do_on(FailPoints::transaction_hold_snapshot, { return; });
-+
-     std::lock_guard lock{running_list_mutex};
-     txn_log.publishSnapshot(*new_snapshot);
-     local_tid_counter = Tx::MaxReservedLocalTID;
-```
-
-**File**: `src/Storages/MergeTree/MergeTreeData.cpp` (modified, +5/-4)
-```diff
-@@ -3995,7 +3995,7 @@ static bool isCreationRolledBack(IMergeTreeDataPart & part, LoggerPtr log)
-     }
- }
- 
--void MergeTreeData::loadDataParts(bool skip_sanity_checks, std::optional<std::unordered_set<std::string>> expected_parts)
-+MergeTreeData::MutableDataPartsVector MergeTreeData::loadDataParts(bool skip_sanity_checks, std::optional<std::unordered_set<std::string>> expected_parts)
- {
-     auto component_guard = Coordination::setCurrentComponent("MergeTreeData::loadDataParts");
-     Stopwatch watch;
-@@ -4138,6 +4138,7 @@ void MergeTreeData::loadDataParts(bool skip_sanity_checks, std::optional<std::un
- 
-     MutableDataPartsVector broken_parts_to_detach;
-     MutableDataPartsVector duplicate_parts_to_remove;
-+    MutableDataPartsVector broken_rolled_back_parts;
- 
-     size_t suspicious_broken_parts = 0;
-     size_t suspicious_broken_parts_bytes = 0;
-@@ -4164,9 +4165,7 @@ void MergeTreeData::loadDataParts(bool skip_sanity_checks, std::optional<std::un
-                 const bool part_storage_is_writable = !is_static_storage && !is_table_readonly && !res.part->isStoredOnReadonlyDisk();
-                 if (hasUniqueKey() && part_storage_is_writable && isCreationRolledBack(*res.part, log.load()))
-                 {
--                    LOG_WARNING(log, "Removing broken part {}, which a transaction that did not commit created",
--                        res.part->getDataPartStorage().getFullPath());
--                    res.part->remove();
-+                    broken_rolled_back_parts.push_back(res.part);
-                     continue;
-                 }
- 
-@@ -4421,6 +4420,8 @@ void MergeTreeData::loadDataParts(bool skip_sanity_checks, std::optional<std::un
-         if (!leader_election_follower_refresh)
-             refresh_parts_task->scheduleAfter(refresh_parts_interval);
-     }
-+
-+    return broken_rolled_back_parts;
- }
- 
- bool MergeTreeData::mayRetirePartsFromMemory(bool strict_takeover) const
-```
-
-**File**: `src/Storages/MergeTree/MergeTreeData.h` (modified, +2/-1)
-```diff
-@@ -818,7 +818,8 @@ class MergeTreeData : public WithMutableContext, public IStorage, public IBackgr
-     void discardSharedStorageSnapshot(const ContextPtr & query_context) const;
- 
-     /// Load the set of data parts from disk. Call once - immediately after the object is created.
--    void loadDataParts(bool skip_sanity_checks, std::optional<std::unordered_set<std::string>> expected_parts);
-+    /// Returns the broken parts of rolled back transactions: the caller removes them, after their deduplication entries.
-+    MutableDataPartsVector loadDataParts(bool skip_sanity_checks, std::optional<std::unordered_set<std::string>> expected_parts);
- 
-     /// Check the set of data parts on disk and load if needed, assuming the data on disk can change under the hood.
-     /// This method allows read-only replicas of tables on a shared storage.
-```
-
-**File**: `src/Storages/MergeTree/UniqueKey/BlockAllocation.cpp` (modified, +21/-16)
-```diff
-@@ -1,5 +1,6 @@
- #include <Storages/MergeTree/UniqueKey/BlockAllocation.h>
- 
-+#include <Interpreters/MergeTreeTransaction.h>
- #include <Storages/MergeTree/IMergeTreeDataPart.h>
- #include <Storages/MergeTree/MergeTreeDeduplicationLog.h>
- #include <Common/Exception.h>
-@@ -8,6 +9,11 @@
- namespace DB
- {
- 
-+namespace ErrorCodes
-+{
-+    extern const int LOGICAL_ERROR;
-+}
-+
- BlockAllocation::BlockAllocation(
-     LoggerPtr log,
-     std::unique_ptr<PlainCommittingBlockHolder> block_holder_,
-@@ -16,39 +22,38 @@ BlockAllocation::BlockAllocation(
-     const std::vector<DeduplicationHash> & deduplication_hashes)
-     : block_holder(std::move(block_holder_))
-     , deduplication_log(deduplication_log_)
-+    , block_ids(getDeduplicationBlockIds(deduplication_hashes))
- {
-     part.info.min_block = block_holder->block.number;
-     part.info.max_block = block_holder->block.number;
-     part.setName(part.getNewName(part.info));
-     part_info = part.info;
- 
--    if (deduplication_hashes.empty())
-+    if (block_ids.empty())
-         return;
- 
-     chassert(deduplication_log);
--    auto result = deduplication_log->addPart(getDeduplicationBlockIds(deduplication_hashes), part_info);
--    for (const auto & res : result)
-+    for (const auto & block_id : block_ids)
-     {
--        LOG_INFO(log, "Block with ID {} already exists as part {}; ignoring it",
--            res.block_id, res.part_info.getPartNameForLogs());
--        dedup_conflicts.push_back(res.block_id);
-+        if (!deduplication_log->containsAny({block_id}))
-+            continue;
-+        LOG_INFO(log, "Block with ID {} already exists; ignoring it", block_id);
-+        dedup_conflicts.push_back(block_id);
-     }
--    registered = dedup_conflicts.empty();
- }
- 
--BlockAllocation::~BlockAllocation()
-+void BlockAllocation::registerBlock(const MergeTreeTransactionPtr & txn)
- {
--    if (!registered || committed)
-+    if (block_ids.empty())
-         return;
- 
--    try
--    {
-+    if (!deduplication_log->addPart(block_ids, part_info).empty())
-+        throw Exception(ErrorCodes::LOGICAL_ERROR,
-+            "UNIQUE KEY INSERT: the block of part {} was deduplicated after its lookup", part_info.getPartNameForLogs());
-+
-+    /// A rollback from outside may have run before the ids were added.
-+    if (txn->getState() == MergeTreeTransaction::ROLLED_BACK)
-         deduplication_log->dropPart(part_info);
--    }
--    catch (...)
--    {
--        tryLogCurrentException(__PRETTY_FUNCTION__);
--    }
- }
- 
- }
-```
-
-**File**: `src/Storages/MergeTree/UniqueKey/BlockAllocation.h` (modified, +3/-6)
-```diff
-@@ -1,6 +1,7 @@
- #pragma once
- 
- #include <Interpreters/InsertDeduplication.h>
-+#include <Interpreters/MergeTreeTransactionHolder.h>
- #include <Storages/MergeTree/MergeTreeCommittingBlock.h>
- #include <Storages/MergeTree/MergeTreePartInfo.h>
- #include <Common/Logger.h>
-@@ -15,7 +16,6 @@ namespace DB
- class IMergeTreeDataPart;
- class MergeTreeDeduplicationLog;
- 
--/// An INSERT's block number and its entry in the dedup log, from allocation until the part commits.
- class BlockAllocation
- {
- public:
-@@ -26,20 +26,17 @@ class BlockAllocation
-         IMergeTreeDataPart & part,
-         const std::vector<DeduplicationHash> & deduplication_hashes);
- 
--    ~BlockAllocation();
--
-     /// Block ids already in the dedup log: the block is a replay, and nothing is published.
-     [[nodiscard]] const std::vector<std::string> & dedupConflicts() const { return dedup_conflicts; }
- 
--    void commit() { committed = true; }
-+    void registerBlock(const MergeTreeTransactionPtr & txn);
- 
- private:
-     std::unique_ptr<PlainCommittingBlockHolder> block_holder;
-     MergeTreeDeduplicationLog * deduplication_log;
-     MergeTreePartInfo part_info;
-+    std::vector<std::string> block_ids;
-     std::vector<std::string> dedup_conflicts;
--    bool registered = false;
--    bool committed = false;
- };
- 
- }
-```
-
-**File**: `src/Storages/MergeTree/UniqueKey/UniqueKeyTxn.cpp` (modified, +23/-0)
-```diff
-@@ -33,6 +33,7 @@ namespace ErrorCodes
-     extern const int ABORTED;
-     extern const int SUPPORT_IS_DISABLED;
-     extern const int UNKNOWN_STATUS_OF_TRANSACTION;
-+    extern const int VIOLATED_CONSTRAINT;
- }
- 
- class PartitionWriteGuard
-@@ -144,6 +145,9 @@ CSN UniqueKeyTxnManager::commitTransaction(
-             LOG_DEBUG(log, "UNIQUE KEY {} (partition {}): staged nothing, rolling back tid {}",
-                 kind, partition_id, txn->tid);
-             rollbackTransaction(txn);
-+
-+            /// The rows this write lost to, or the block it repeats, may be committed but not visible yet.
-+            waitForCommittedPartsVisible(partition_id, write_guard);
-             return INVALID_CSN;
-         }
- 
-@@ -187,6 +191,10 @@ CSN UniqueKeyTxnManager::commitTransaction(
-         if (registered_holder && txn && txn->getState() == MergeTreeTransaction::ROLLED_BACK)
-             deleteBitmapStore().removeStagedBitmaps(*registered_holder, staged->allTargets());
- 
-+        /// `abort` refused a key: the client must be able to read it, as above.
-+        if (getCurrentExceptionCode() == ErrorCodes::VIOLATED_CONSTRAINT)
-+            waitForCommittedPartsVisible(partition_id, write_guard);
-+
-         throw;
-     }
- 
-@@ -210,4 +218,19 @@ void UniqueKeyTxnManager::throwIfUnresolvedPart(const String & partition_id, std
-             "UNIQUE KEY {} (partition {}): part {} has no creation csn yet; retry the query", kind, partition_id, (*it)->name);
- }
- 
-+void UniqueKeyTxnManager::waitForCommittedPartsVisible(
-+    const String & partition_id, std::optional<PartitionWriteGuard> & write_guard) const
-+{
-+    CSN newest = Tx::NonTransactionalCSN;
-+    for (const auto & part : data.getDataPartsVectorInPartitionForInternalUsage(MergeTreeData::DataPartState::Active, partition_id))
++    /// `equals` ignores custom names, but a cast of `UInt8` to `Bool` turns 2 into `true`, also in a `Map` or `JSON`.
++    if (cast_type->equals(*initial_type))
 +    {
-+        const CSN csn = part->version->getInfo().creation_csn;
-+        if (csn != Tx::UnknownCSN && csn != Tx::RolledBackCSN)
-+            newest = std::max(newest, csn);
++        auto mask = ColumnUInt8::create(cast.size());
++        auto & mask_data = mask->getData();
++        for (size_t row = 0; row < cast.size(); ++row)
++            mask_data[row] = cast.compareAt(row, row, initial, /* nan_direction_hint = */ 1) != 0;
++        return mask;
 +    }
 +
-+    write_guard.reset();
-+    TransactionManager::instance().waitForCSNLoaded(newest);
++    const auto * cast_nullable = typeid_cast<const ColumnNullable *>(&cast);
++    const auto * initial_nullable = typeid_cast<const ColumnNullable *>(&initial);
++    if (cast_nullable || initial_nullable)
++    {
++        const IColumn & cast_nested = cast_nullable ? cast_nullable->getNestedColumn() : cast;
++        const IColumn & initial_nested = initial_nullable ? initial_nullable->getNestedColumn() : initial;
++        const auto cast_nested_type = removeNullable(cast_type);
++        const auto initial_nested_type = removeNullable(initial_type);
++        if (cast_nested_type->getName() == initial_nested_type->getName())
++            return nullptr;
++
++        /// The cast can replace the value under a NULL with the default one (an array in it becomes empty),
++        /// so only the rows that are not NULL on either side are compared.
++        IColumn::Filter not_null(cast.size(), 1);
++        for (const auto * nullable : {cast_nullable, initial_nullable})
++        {
++            const auto null_map = nullable ? nullable->tryGetNullMapData() : std::nullopt;
++            if (!null_map)
++                continue;
++            for (size_t i = 0; i < not_null.size(); ++i)
++                if ((*null_map)[i])
++                    not_null[i] = 0;
++        }
++        const size_t rows_without_nulls = countBytesInFilter(not_null);
++        if (rows_without_nulls == not_null.size())
++            return getOverflowMask(cast_nested, cast_nested_type, initial_nested, initial_nested_type, not_equals_func);
++
++        ColumnPtr nested_mask = getOverflowMask(
++            *cast_nested.filter(not_null, rows_without_nulls), cast_nested_type,
++            *initial_nested.filter(not_null, rows_without_nulls), initial_nested_type,
++            not_equals_func);
++        if (!nested_mask)
++            return nullptr;
++
++        auto mask = IColumn::mutate(std::move(nested_mask));
++        mask->expand(not_null, /* inverted = */ false);
++        return mask;
++    }
++
++    const auto * cast_tuple = typeid_cast<const ColumnTuple *>(&cast);
++    const auto * initial_tuple = typeid_cast<const ColumnTuple *>(&initial);
++    if (cast_tuple && initial_tuple)
++    {
++        const auto & cast_elements = typeid_cast<const DataTypeTuple &>(*cast_type).getElements();
++        const auto & initial_elements = typeid_cast<const DataTypeTuple &>(*initial_type).getElements();
++        MutableColumnPtr mask;
++        for (size_t i = 0; i < cast_elements.size(); ++i)
++        {
++            ColumnPtr element_mask = getOverflowMask(
++                cast_tuple->getColumn(i), cast_elements[i], initial_tuple->getColumn(i), initial_elements[i], not_equals_func);
++            if (!element_mask)
++                continue;
++            if (!mask)
++            {
++                mask = IColumn::mutate(std::move(element_mask));
++                continue;
++            }
++            auto & mask_data = typeid_cast<ColumnUInt8 &>(*mask).getData();
++            const auto & element_mask_data = typeid_cast<const ColumnUInt8 &>(*element_mask).getData();
++            for (size_t row = 0; row < mask_data.size(); ++row)
++                mask_data[row] |= element_mask_data[row];
++        }
++        return mask;
++    }
++
++    const auto * cast_array = typeid_cast<const ColumnArray *>(&cast);
++    const auto * initial_array = typeid_cast<const ColumnArray *>(&initial);
++    if (cast_array && initial_array)
++    {
++        ColumnPtr nested_mask = getOverflowMask(
++            cast_array->getData(), typeid_cast<const DataTypeArray &>(*cast_type).getNestedType(),
++            initial_array->getData
+```
+
+**File**: `tests/queries/0_stateless/05291_array_intersect_tuple_array_element_overflow.reference` (added, +43/-0)
+```diff
+@@ -0,0 +1,43 @@
++[(2,2)]
++[(2,2)]
++[(3,3)]
++[(2,'b')]
++[[2]]
++[[2]]
++[[3,3]]
++[[]]
++[((2,2),'b')]
++[[(2,2)]]
++[('2025-01-02',2)]
++[('2025-01-02',2)]
++[]	[]	0
++[]	[]
++[]	[]	0
++[({false:1},1)]	[]
++[]	[]	0
++[]	['{"a":true,"x":1}']
++[(5,2)]
++[(2,2)]
++[[7]]
++[(NULL,1),(7,2)]
++[[NULL],[7]]
++[NULL,([7])]
++[(NULL,1),(([7]),3)]
++[(2,0),(1,0)]
++[(3,0),(1,0)]
++[(2,2)]
++[]
++[(5,5)]
++[(2,2)]
++[({1:2},2)]
++[('b',2)]
++0.33
++[(0.2,1)]
++[(44,1),(300,1)]	[(44,1),(300,1)]
++[([7]),([300]),NULL]	[([7]),([300]),NULL]
++[('a',1),(1,NULL)]	[('a',2),(1,2)]
++[]	[('a',1)]
++[(1,1),(NULL,1)]	[('a',1),(1,1),(NULL,1)]
++[(NULL,1)]	[('a',1),(NULL,1)]
++[('2262-04-11 23:47:16.854775807')]	[['2262-04-11 23:47:16.854775807']]
++['{"a":true,"x":1}','{"a":true,"x":2}']	['{"a":true,"x":1}','{"a":true,"x":2}']
+```
+
+**File**: `tests/queries/0_stateless/05291_array_intersect_tuple_array_element_overflow.sql` (added, +54/-0)
+```diff
+@@ -0,0 +1,54 @@
++-- An element of type `Tuple` or `Array` is not in the intersection when the cast to the common element type
++-- changes a value in it, as for a scalar element: the changed value can coincide with an element that is really there.
++
++SELECT arrayIntersect([(300, 1), (2, 2)], [(44, 1), (2, 2)]);
++SELECT arrayIntersect([(44, 1), (2, 2)], [(300, 1), (2, 2)]);
++SELECT arrayIntersect([(300, 3), (3, 300), (3, 3)], [(44, 3), (3, 44), (3, 3)]);
++SELECT arrayIntersect([(-1, 'a'), (2, 'b')], [(toUInt8(255), 'a'), (toUInt8(2), 'b')]);
++SELECT arrayIntersect([[300], [2]], [[44], [2]]);
++SELECT arrayIntersect([[300, 2], [2]], [[44, 2], [2]]);
++SELECT arrayIntersect([[2, 300], [3, 3]], [[2, 44], [3, 3]]);
++SELECT arrayIntersect([[]::Array(UInt16), [300]], [[]::Array(UInt8), [44]]);
++SELECT arrayIntersect([((300, 1), 'a'), ((2, 2), 'b')], [((44, 1), 'a'), ((2, 2), 'b')]);
++SELECT arrayIntersect([[(300, 1)], [(2, 2)]], [[(44, 1)], [(2, 2)]]);
++SELECT arrayIntersect([(toDateTime('2025-01-01 12:00:00', 'UTC'), 1), (toDateTime('2025-01-02 00:00:00', 'UTC'), 2)], [(toDate('2025-01-01'), 1), (toDate('2025-01-02'), 2)]);
++SELECT arrayIntersect([(toDateTime64('2025-01-01 12:00:00.123', 3, 'UTC'), 1), (toDateTime64('2025-01-02 00:00:00', 3, 'UTC'), 2)], [(toDate('2025-01-01'), 1), (toDate('2025-01-02'), 2)]);
++-- `Bool` and `UInt8` are equal types, but the cast of the tuple turns 2 into `true`, also in a `Map` or `JSON` component
++WITH [(true, toUInt8(0))] AS a, [(toUInt8(2), toUInt16(0))] AS b SELECT arrayIntersect(a, b), arrayIntersect(b, a), arrayJaccardIndex(a, b);
++SELECT arrayIntersect([(true, toUInt8(0))], [(toNullable(toUInt8(2)), toUInt16(0))]), arrayIntersect([([true], toUInt8(0))], [([toUInt8(2)], toUInt16(0))]);
++WITH [(map('k', true), toUInt8(0))] AS a, [(map('k', toUInt8(2)), toUInt16(0))] AS b SELECT arrayIntersect(a, b), arrayIntersect(b, a), arrayJaccardIndex(a, b);
++SELECT arrayIntersect([(map(true, 1), toUInt8(0)), (map(false, 1), toUInt8(1))], [(map(toUInt8(2), 1), toUInt16(0)), (map(toUInt8(0), 1), toUInt16(1))]), arrayIntersect([([map('k', true)], toUInt8(0))], [([map('k', toUInt8(2))], toUInt16(0))]);
++WITH [('{"a":true}'::JSON(a Bool), toUInt8(0))] AS a, [('{"a":2}'::JSON(a UInt8), toUInt16(0))] AS b SELECT arrayIntersect(a, b), arrayIntersect(b, a), arrayJaccardIndex(a, b);
++SELECT arrayIntersect([CAST('{"a":true,"x":1}' AS Nullable(JSON(a Bool)))], ['{"a":2,"x":1}'::JSON(a UInt8)]), arrayIntersect([CAST('{"a":true,"x":1}' AS Nullable(JSON(a Bool)))], ['{"a":1,"x":1}'::JSON(a UInt8)]);
++
++SELECT arrayIntersect(CAST([(300, 1), (5, 2)] AS Array(Tuple(UInt16, UInt8))), CAST([(44, 1), (5, 2)] AS Array(Tuple(Nullable(UInt8), UInt8))));
++SELECT arrayIntersect(CAST([(300, 1), (2, 2)] AS Array(Nullable(Tuple(UInt16, UInt8)))), CAST([(44, 1), (2, 2)] AS Array(Nullable(Tuple(UInt8, UInt8)))));
++SELECT arrayIntersect([[toNullable(toUInt16(300))], [7]], CAST([[44], [7]] AS Array(Array(Nullable(UInt8)))));
++-- a NULL is a member whatever value is stored under it (here 300, which does not fit)
++SELECT arrayIntersect([tuple(nullIf(materialize(toUInt16(300)), 300), 1), (7, 2)], CAST([(NULL, 1), (7, 2)] AS Array(Tuple(Nullable(UInt8), UInt8))));
++SELECT arrayIntersect([[nullIf(materialize(toUInt16(300)), 300)], [7]], CAST([[NULL], [7]] AS Array(Array(Nullable(UInt8)))));
++-- the cast empties the array stored under a NULL
++WITH [nullIf(materialize(tuple([toUInt16(300)])), tuple([toUInt16(300)])), tuple([toUInt16(300)]), tuple([toUInt16(7)])] AS a SELECT arrayIntersect(a, [NULL, tuple([toUInt8(44)]), tuple([toUInt8(7)])]);
++WITH [tuple(nullIf(materialize(tuple([toUInt16(300)])), tuple([toUInt16(300)])), 1), tuple(tuple([toUInt16(300)]), 2), tuple(tuple([toUInt16(7)]), 3)] AS a SELECT arrayIntersect(a, [tuple(NULL, 1), tuple(tuple([toUInt8(44)]), 2), tuple(tuple([toUInt8(7)]), 3)]);
++
++-- the result keeps the order of the first array, which is longer, then shorter than the second one
++SELECT arrayIntersect(CAST([(257, 0), (2, 0), (1, 0)] AS Array(Tuple(UInt16, UInt8))), CAST([(1, 0), (2, 0)] AS Array(Tuple(UInt8, UInt8))));
++SELECT arrayIntersect(CAST([(257, 0), (3, 0), (1, 0)] AS Array(Tuple(UInt16, UInt8))), CAST([(1, 0), (2, 0), (3, 0), (4, 0), (5, 0)] AS Array(Tuple(UInt8, UInt8))));
++
++SELECT arrayIntersect(a, b) FROM values('a Array(Tuple(UInt16, UInt8)), b Array(Tuple(UInt8, UInt8))', ([(300, 1), (2, 2)], [(44, 1), (2, 2)]), ([(256, 0)], [(0, 0)]), ([(5, 5)], [(5, 5)]));
++SELECT arrayIntersect([(300, 1), (2, 2)], [(44, 1), (2, 2)], [(44, 1), (2, 2), (3, 3)]);
++SELECT arrayIntersect([(map(1, 2), 300), (map(1, 2), 2)], [(map(1, 2), toUInt8(44)), (map(1, 2), toUInt8(2))]);
++SELECT arrayIntersect([(toLowCardinality('a'), 300), (toLowCardinality('b'), 2)], [('a', toUInt8(44)), ('b', toUInt8(2))]);
++SELECT round(arrayJaccardIndex([(300, 1), (2, 2)], [(44, 1), (2, 2)]), 2);
++
++-- unchanged: a cast to a narrower floating-point type rounds, and the rounded value is a member
++SELECT arrayIntersect([(0.2, 1)], CA
+```
+
+---
+
+### Incident Patch 2: `51d06ff3` (2026-12-27)
+**Commit Message**: GPU: the device memory of each query, shown by the client next to its RAM
+
+`QueryDeviceMemory` counts each allocation from the device's memory pool to the query of the thread group of the thread
+that makes it, and its free to the same query from whatever thread: of `DeviceBuffer`, and of cuDF, cuco and thrust
+through the RMM resource, which is now `QueryCountedMemoryResource` over the pool.
+
+The server sends what a query holds and its peak in the `ProfileEvents` packets, as the gauges `GPUMemoryUsage` and
+`GPUMemoryPeakUsage`, only of a query that took device memory. The client shows `X VRAM` next to `X RAM` in the
+progress, and `peak VRAM usage` after `Peak memory usage`. The peak is also the profile event `GPUQueryMemoryPeakBytes`
+of the query in `system.query_log`.
+
+**File**: `src/Client/ClientBase.cpp` (modified, +6/-0)
+```diff
+@@ -2725,6 +2725,12 @@ void ClientBase::onProfileEvents(Block & block)
+             /// Keep the literal in sync with TemporaryDataOnDiskScope::USAGE_EVENT_NAME.
+             else if (event_name == "TemporaryDataOnDiskUsage")
+                 thread_times[host_name].temp_data_on_disk_usage = std::max(thread_times[host_name].temp_data_on_disk_usage, static_cast<UInt64>(value));
++            /// Of the device memory of a query on the GPU, see `dumpDeviceMemory` of the server. The literals are kept in sync
++            /// with it, as a client is built without the GPU too.
++            else if (event_name == "GPUMemoryUsage")
++                thread_times[host_name].gpu_memory_usage = std::max(thread_times[host_name].gpu_memory_usage, static_cast<UInt64>(value));
++            else if (event_name == "GPUMemoryPeakUsage")
++                thread_times[host_name].gpu_peak_memory_usage = std::max(thread_times[host_name].gpu_peak_memory_usage, static_cast<UInt64>(value));
+         }
+         progress_indication.updateThreadEventData(thread_times);
+         progress_table.updateTable(block);
+```
+
+**File**: `src/Common/ProfileEvents.cpp` (modified, +1/-0)
+```diff
+@@ -575,6 +575,7 @@
+     M(GPUAggregationMicroseconds, "Total time spent transferring batches of rows to a GPU and aggregating them there.", ValueType::Microseconds) \
+     M(GPUDecompressionBytes, "Compressed bytes sent to a GPU to be expanded there by the experimental GPU aggregation.", ValueType::Bytes) \
+     M(GPUDecompressionHostBytes, "Bytes the host expanded for the experimental GPU aggregation, of blocks of a codec the GPU does not expand, as a part written before an `ALTER` of the codec of a column holds.", ValueType::Bytes) \
++    M(GPUQueryMemoryPeakBytes, "The most device memory that a query of the experimental GPU aggregation held at once. Of the server, the sum of those of its queries.", ValueType::Bytes) \
+     M(ExternalJoinWritePart, "Number of times a temporary file was written to disk for JOIN in external memory.", ValueType::Number) \
+     M(ExternalJoinMerge, "Number of times temporary files were merged for JOIN in external memory.", ValueType::Number) \
+     M(ExternalJoinCompressedBytes, "Number of compressed bytes written for JOIN in external memory.", ValueType::Bytes) \
+```
+
+**File**: `src/Common/ProgressIndication.cpp` (modified, +16/-6)
+```diff
+@@ -90,7 +90,12 @@ ProgressIndication::MemoryUsage ProgressIndication::sumMemoryUsage(const HostToT
+         [](MemoryUsage const & acc, auto const & host_data)
+         {
+             UInt64 host_usage = host_data.second.memory_usage;
+-            return MemoryUsage{.total = acc.total + host_usage, .max = std::max(acc.max, host_usage), .peak = std::max(acc.peak, host_data.second.peak_memory_usage)};
++            return MemoryUsage{
++                .total = acc.total + host_usage,
++                .max = std::max(acc.max, host_usage),
++                .peak = std::max(acc.peak, host_data.second.peak_memory_usage),
++                .gpu_total = acc.gpu_total + host_data.second.gpu_memory_usage,
++                .gpu_peak = std::max(acc.gpu_peak, host_data.second.gpu_peak_memory_usage)};
+         });
+ }
+ 
+@@ -148,13 +153,16 @@ void ProgressIndication::writeFinalProgress(WriteBuffer & out)
+     else
+         out << ". ";
+ 
+-    auto peak_memory_usage = getMemoryUsage().peak;
+-    if (peak_memory_usage >= 0)
++    const MemoryUsage memory_usage = getMemoryUsage();
++    if (memory_usage.peak >= 0)
+     {
+         /// The line is complete: it is flushed, like every line of a message. It was so with `std::cout` on a terminal,
+         /// and what the caller draws before it finishes the next line (the progress table) is below this one.
+         out << "\n" << flush;
+-        out << "Peak memory usage: " << formatReadableSizeWithBinarySuffix(peak_memory_usage) << ".";
++        out << "Peak memory usage: " << formatReadableSizeWithBinarySuffix(memory_usage.peak);
++        if (memory_usage.gpu_peak > 0)
++            out << ", peak VRAM usage: " << formatReadableSizeWithBinarySuffix(memory_usage.gpu_peak);
++        out << ".";
+     }
+ }
+ 
+@@ -220,13 +228,13 @@ void ProgressIndication::writeProgress(WriteBufferFromFileDescriptor & message,
+     double waited = std::max(profile.waited, 0.);
+     /// A small rate is mostly the progress packets themselves, so it is not shown.
+     double io_rate = profile.io_rate >= 1'000'000 ? profile.io_rate : 0;
+-    auto [memory_usage, max_host_usage, peak_usage] = profile.memory;
++    auto [memory_usage, max_host_usage, peak_usage, gpu_memory_usage, gpu_peak_usage] = profile.memory;
+     auto [temp_data_on_disk_usage, max_host_temp_data_on_disk_usage] = profile.temp_data_on_disk;
+ 
+     /// Mostly waiting instead of working: yellow instead of green.
+     bool stalled = waited > cpu_usage;
+ 
+-    if (cpu_usage > 0 || waited > 0 || memory_usage > 0 || temp_data_on_disk_usage > 0 || io_rate > 0)
++    if (cpu_usage > 0 || waited > 0 || memory_usage > 0 || gpu_memory_usage > 0 || temp_data_on_disk_usage > 0 || io_rate > 0)
+     {
+         WriteBufferFromOwnString profiling_msg_builder;
+ 
+@@ -238,6 +246,8 @@ void ProgressIndication::writeProgress(WriteBufferFromFileDescriptor & message,
+             profiling_msg_builder << ", " << formatReadableSizeWithDecimalSuffix(memory_usage) << " RAM";
+         if (max_host_usage < memory_usage)
+             profiling_msg_builder << ", " << formatReadableSizeWithDecimalSuffix(max_host_usage) << " max/host";
++        if (gpu_memory_usage > 0)
++            profiling_msg_builder << ", " << formatReadableSizeWithDecimalSuffix(gpu_memory_usage) << " VRAM";
+         if (temp_data_on_disk_usage > 0)
+             profiling_msg_builder << ", " << formatReadableSizeWithDecimalSuffix(temp_data_on_disk_usage) << " disk";
+         if (max_host_temp_data_on_disk_usage < temp_data_on_disk_usage)
+```
+
+**File**: `src/Common/ProgressIndication.h` (modified, +6/-0)
+```diff
+@@ -26,6 +26,9 @@ struct ThreadEventData
+     UInt64 waited_us    = 0;
+     UInt64 memory_usage = 0;
+     UInt64 temp_data_on_disk_usage = 0;
++    /// Of the device memory of a query on the GPU, zeros of one that has taken none.
++    UInt64 gpu_memory_usage = 0;
++    UInt64 gpu_peak_memory_usage = 0;
+ 
+     /// Per-packet IO byte deltas.
+     UInt64 io_bytes = 0;
+@@ -89,6 +92,9 @@ class ProgressIndication
+         UInt64 total = 0;
+         UInt64 max   = 0;
+         Int64 peak  = -1;
++        /// Of the device memory of the GPU, of all the hosts.
++        UInt64 gpu_total = 0;
++        UInt64 gpu_peak = 0;
+     };
+ 
+     MemoryUsage getMemoryUsage() const;
+```
+
+**File**: `src/GPU/Cudf.cu` (modified, +66/-1)
+```diff
+@@ -20,11 +20,76 @@
+ namespace DB::GPU
+ {
+ 
++namespace
++{
++
++/// The memory resource of cuDF and thrust: the device's memory pool, of which each allocation is counted to the query of
++/// the thread that makes it, see `QueryDeviceMemory`.
++class QueryCountedMemoryResource
++{
++public:
++    explicit QueryCountedMemoryResource(cudaMemPool_t pool) : upstream(pool) { }
++
++    __host__ void * allocate(cuda::stream_ref stream, size_t bytes, size_t alignment = rmm::CUDA_ALLOCATION_ALIGNMENT)
++    {
++        void * memory = upstream.allocate(stream, bytes, alignment);
++        try
++        {
++            deviceMemoryAllocated(memory, bytes);
++        }
++        catch (...)
++        {
++            upstream.deallocate(stream, memory, bytes, alignment);
++            throw;
++        }
++        return memory;
++    }
++
++    __host__ void deallocate(cuda::stream_ref stream, void * memory, size_t bytes, size_t alignment = rmm::CUDA_ALLOCATION_ALIGNMENT) noexcept
++    {
++        deviceMemoryFreed(memory);
++        upstream.deallocate(stream, memory, bytes, alignment);
++    }
++
++    __host__ void * allocate_sync(size_t bytes, size_t alignment = rmm::CUDA_ALLOCATION_ALIGNMENT)
++    {
++        void * memory = upstream.allocate_sync(bytes, alignment);
++        try
++        {
++            deviceMemoryAllocated(memory, bytes);
++        }
++        catch (...)
++        {
++            upstream.deallocate_sync(memory, bytes, alignment);
++            throw;
++        }
++        return memory;
++    }
++
++    __host__ void deallocate_sync(void * memory, size_t bytes, size_t alignment = rmm::CUDA_ALLOCATION_ALIGNMENT) noexcept
++    {
++        deviceMemoryFreed(memory);
++        upstream.deallocate_sync(memory, bytes, alignment);
++    }
++
++    __host__ bool operator==(const QueryCountedMemoryResource & other) const noexcept { return upstream == other.upstream; }
++    __host__ bool operator!=(const QueryCountedMemoryResource & other) const noexcept { return !(*this == other); }
++
++    friend void get_property(const QueryCountedMemoryResource &, cuda::mr::device_accessible) noexcept { }
++
++private:
++    rmm::mr::cuda_async_view_memory_resource upstream;
++};
++
++static_assert(cuda::mr::resource<QueryCountedMemoryResource>);
++
 +}
++
+ __host__ void setCudfMemoryPool(cudaMemPool_t pool)
+ {
+     guarded("making cuDF allocate from the device's memory pool", [&]
+     {
+-        rmm::mr::set_current_device_resource(rmm::mr::cuda_async_view_memory_resource{pool});
++        rmm::mr::set_current_device_resource(QueryCountedMemoryResource{pool});
+     });
+ }
+ 
+```
+
+**File**: `src/GPU/GPUMemory.cpp` (modified, +89/-0)
+```diff
+@@ -5,12 +5,19 @@
+ #include <GPU/GPUDevice.h>
+ 
+ #include <Common/CurrentMemoryTracker.h>
++#include <Common/CurrentThread.h>
+ #include <Common/Exception.h>
++#include <Common/ProfileEvents.h>
+ 
+ #include <algorithm>
+ #include <cstring>
+ #include <utility>
+ 
++namespace ProfileEvents
++{
++    extern const Event GPUQueryMemoryPeakBytes;
++}
++
+ namespace DB::ErrorCodes
+ {
+     extern const int LOGICAL_ERROR;
+@@ -84,6 +91,81 @@ uint64_t poolAttribute(cudaMemPool_t pool, cudaMemPoolAttr attribute, const char
+ }
+ 
+ 
++QueryDeviceMemory & QueryDeviceMemory::instance()
++{
++    static QueryDeviceMemory instance;
++    return instance;
++}
++
++void QueryDeviceMemory::allocated(void * memory, size_t bytes)
++{
++    const ThreadGroupPtr group = CurrentThread::getGroup();
++    if (!group || memory == nullptr || bytes == 0)
++        return;
++
++    std::shared_ptr<Counters> counters;
++    {
++        std::lock_guard lock(mutex);
++        Group & entry = groups[group.get()];
++        if (entry.group.lock() != group)
++        {
++            entry = Group{.group = group, .counters = std::make_shared<Counters>()};
++            /// The groups that are gone, whose allocations keep their counters until they are freed.
++            std::erase_if(groups, [](const auto & other) { return other.second.group.expired(); });
++        }
++        counters = entry.counters;
++        if (!allocations.emplace(memory, Allocation{.counters = counters, .bytes = static_cast<Int64>(bytes)}).second)
++            throw Exception(ErrorCodes::LOGICAL_ERROR, "Device memory at {} is allocated again before it is freed", reinterpret_cast<uintptr_t>(memory));
++    }
++
++    const Int64 current = counters->current.fetch_add(static_cast<Int64>(bytes), std::memory_order_relaxed) + static_cast<Int64>(bytes);
++    Int64 peak = counters->peak.load(std::memory_order_relaxed);
++    while (current > peak)
++    {
++        if (counters->peak.compare_exchange_weak(peak, current, std::memory_order_relaxed))
++        {
++            ProfileEvents::increment(ProfileEvents::GPUQueryMemoryPeakBytes, current - peak);
++            break;
++        }
++    }
++}
++
++void QueryDeviceMemory::freed(void * memory) noexcept
++{
++    std::shared_ptr<Counters> counters;
++    Int64 bytes = 0;
++    {
++        std::lock_guard lock(mutex);
++        const auto it = allocations.find(memory);
++        if (it == allocations.end())
++            return;
++        counters = std::move(it->second.counters);
++        bytes = it->second.bytes;
++        allocations.erase(it);
++    }
++    counters->current.fetch_sub(bytes, std::memory_order_relaxed);
++}
++
++QueryDeviceMemoryUsage QueryDeviceMemory::usageOf(const ThreadGroup & group) const
++{
++    std::lock_guard lock(mutex);
++    const auto it = groups.find(&group);
++    if (it == groups.end() || it->second.group.lock().get() != &group)
++        return {};
++    return {.current = it->second.counters->current.load(std::memory_order_relaxed), .peak = it->second.counters->peak.load(std::memory_order_relaxed)};
++}
++
++void deviceMemoryAllocated(void * memory, size_t bytes)
++{
++    QueryDeviceMemory::instance().allocated(memory, bytes);
++}
++
++void deviceMemoryFreed(void * memory) noexcept
++{
++    QueryDeviceMemory::instance().freed(memory);
++}
++
++
+ void * PinnedAllocator::alloc(size_t size, size_t alignment)
+ {
+     if (alignment > cuda::mr::default_cuda_malloc_alignment)
+@@ -161,7 +243,10 @@ void appendFromDevice(PinnedBuffer & buffer, const char * device_bytes, size_t b
+ DeviceBuffer::~DeviceBuffer()
+ {
+     if (memory != nullptr)
++    {
++        QueryDeviceMemory::instance().freed(memory);
+         cudaFreeAsync(memory, stream.get());
++    }
+ }
+ 
+ DeviceBuffer::DeviceBuffer(DeviceBuffer && other) noexcept
+@@ -177,7 +262,10 @@ DeviceBuffer & DeviceBuffer::operator=(DeviceBuffer && other) noexcept
+     if (this != &other)
+     {
+         if (memory != nullptr)
++        {
++            QueryDeviceMemory::instance().freed(memory);
+             cudaFreeAsync(memory, stream.get());
++        }
+         stream = other.stream;
+         memory = std::exchange(other.memory, nullptr);
+         capacity = std::exchange(other.capacity, 0);
+@@ -199,6 +287,7 @@ void DeviceBuffer::reserve(size_t bytes)
+         cudaMallocFromPoolAsync(&fresh, grown.capacity, GPUResources::get().memory_pool, stream.get()),
+         "Cannot allocate device memory");
+     grown.memory = static_cast<char *>(fresh);
++    QueryDeviceMemory::instance().allocated(grown.memory, grown.capacity);
+ 
+     if (used != 0)
+         checkCuda(
+```
+
+**File**: `src/GPU/GPUMemory.h` (modified, +60/-0)
+```diff
+@@ -5,6 +5,7 @@
+ #if USE_GPU
+ 
+ #include <Common/PODArray.h>
++#include <Common/UnorderedMapWithMemoryTracking.h>
+ 
+ #include <base/defines.h>
+ 
+@@ -20,17 +21,76 @@
+ #include <boost/noncopyable.hpp>
+ 
+ #include <cstddef>
++#include <atomic>
+ #include <memory>
++#include <mutex>
+ #include <optional>
+ #include <string_view>
+ #include <type_traits>
+ 
++namespace DB
++{
++class ThreadGroup;
++}
++
+ namespace DB::GPU
+ {
+ 
+ /// Of `pool`, the value of `attribute`, one of bytes, such as `cudaMemPoolAttrUsedMemCurrent`.
+ uint64_t poolAttribute(cudaMemPool_t pool, cudaMemPoolAttr attribute, const char * message);
+ 
++/// The device memory of a query, in bytes: what it holds, and the most it held at once.
++struct QueryDeviceMemoryUsage
++{
++    Int64 current = 0;
++    Int64 peak = 0;
++};
++
++/// The device memory of each query, as the memory tracker counts its host memory: an allocation is of the query of the thread
++/// group of the thread that makes it, and its free is of the same query, from whatever thread. The memory of a thread of no
++/// group is of no query. It is only counted, no limit of a query applies to it.
++///
++/// Its peak is also the profile event `GPUQueryMemoryPeakBytes` of the query, which grows by as much as the peak does.
++class QueryDeviceMemory : private boost::noncopyable
++{
++public:
++    static QueryDeviceMemory & instance();
++
++    void allocated(void * memory, size_t bytes);
++
++    /// Of `memory` that `allocated` took, or of a query that has none.
++    void freed(void * memory) noexcept;
++
++    /// Zeros of a group that has allocated nothing.
++    QueryDeviceMemoryUsage usageOf(const ThreadGroup & group) const;
++
++private:
++    QueryDeviceMemory() = default;
++
++    struct Counters
++    {
++        std::atomic<Int64> current = 0;
++        std::atomic<Int64> peak = 0;
++    };
++
++    /// The weak pointer tells a group from another one at the same address once the first is gone.
++    struct Group
++    {
++        std::weak_ptr<ThreadGroup> group;
++        std::shared_ptr<Counters> counters;
++    };
++
++    struct Allocation
++    {
++        std::shared_ptr<Counters> counters;
++        Int64 bytes = 0;
++    };
++
++    mutable std::mutex mutex;
++    UnorderedMapWithMemoryTracking<const ThreadGroup *, Group> groups;
++    UnorderedMapWithMemoryTracking<void *, Allocation> allocations;
++};
++
+ /// Pinned host memory from a CUDA memory pool of host memory, `cuda::pinned_memory_pool` of CCCL, as `cudaHostAlloc`
+ /// is slow. The pool keeps the memory freed into it for reuse, up to its release threshold, so a large query does not
+ /// keep its peak of unswappable memory after it ends.
+```
+
+**File**: `src/GPU/GPUResources.cuh` (modified, +7/-0)
+```diff
+@@ -2,6 +2,8 @@
+ 
+ #include <cuda_runtime_api.h>
+ 
++#include <cstddef>
++
+ namespace DB::GPU
+ {
+ 
+@@ -25,4 +27,9 @@ __host__ void setCudfMemoryPool(cudaMemPool_t pool);
+ 
+ __host__ void resetCudfMemoryPool();
+ 
++/// Of the memory resource of cuDF: an allocation from the device's memory pool of the query of the current thread, and its
++/// free, see `QueryDeviceMemory`. The first throws when the memory to count it is not given.
++__host__ void deviceMemoryAllocated(void * memory, size_t bytes);
++__host__ void deviceMemoryFreed(void * memory) noexcept;
 +
  }
 ```
 
-**File**: `src/Storages/MergeTree/UniqueKey/UniqueKeyTxn.h` (modified, +6/-1)
+---
+
+### Incident Patch 3: `dc798493` (2026-12-27)
+**Commit Message**: Merge pull request #147408 from ClickHouse/gpu-memory-metrics
+
+GPU: the VRAM of each query in the client next to its RAM, and asynchronous metrics of the GPU memory
+
+**File**: `src/Client/ClientBase.cpp` (modified, +6/-0)
 ```diff
-@@ -36,7 +36,8 @@ class PartitionWriteGuard;
- ///      committing transaction, so this precedes the commit;
- ///   4. commit. A lost Keeper reply is waited out here, so the next writer never stages beside a part that
- ///      may be live.
--/// Then wait for `latest_snapshot` to reach the csn, so the writer reads its own write.
-+/// Then wait for `latest_snapshot` to reach the csn, so the writer reads its own write. A write that staged nothing, or
-+/// that `abort` refused, waits for the newest committed part instead, so it reads the rows it lost to.
- /// A throw at any step rolls the transaction back. `UniqueKeyTxnManager` drives the steps; the implementation supplies
- /// `stage` and `publish`, and optionally `prepare`.
- class IUniqueKeyCommit
-@@ -112,6 +113,10 @@ class UniqueKeyTxnManager
-     /// Throws ABORTED if an Active part in @partition_id is unresolved
-     void throwIfUnresolvedPart(const String & partition_id, std::string_view kind) const;
+@@ -2807,6 +2807,12 @@ void ClientBase::onProfileEvents(Block & block)
+             /// Keep the literal in sync with TemporaryDataOnDiskScope::USAGE_EVENT_NAME.
+             else if (event_name == "TemporaryDataOnDiskUsage")
+                 thread_times[host_name].temp_data_on_disk_usage = std::max(thread_times[host_name].temp_data_on_disk_usage, static_cast<UInt64>(value));
++            /// Of the device memory of a query on the GPU, see `dumpDeviceMemory` of the server. The literals are kept in sync
++            /// with it, as a client is built without the GPU too.
++            else if (event_name == "GPUMemoryUsage")
++                thread_times[host_name].gpu_memory_usage = std::max(thread_times[host_name].gpu_memory_usage, static_cast<UInt64>(value));
++            else if (event_name == "GPUMemoryPeakUsage")
++                thread_times[host_name].gpu_peak_memory_usage = std::max(thread_times[host_name].gpu_peak_memory_usage, static_cast<UInt64>(value));
+         }
+         progress_indication.updateThreadEventData(thread_times);
+         progress_table.updateTable(block);
+```
+
+**File**: `src/Common/ProfileEvents.cpp` (modified, +1/-0)
+```diff
+@@ -575,6 +575,7 @@
+     M(GPUAggregationMicroseconds, "Total time spent transferring batches of rows to a GPU and aggregating them there.", ValueType::Microseconds) \
+     M(GPUDecompressionBytes, "Compressed bytes sent to a GPU to be expanded there by the experimental GPU aggregation.", ValueType::Bytes) \
+     M(GPUDecompressionHostBytes, "Bytes the host expanded for the experimental GPU aggregation, of blocks of a codec the GPU does not expand, as a part written before an `ALTER` of the codec of a column holds.", ValueType::Bytes) \
++    M(GPUQueryMemoryPeakBytes, "The most device memory that a query of the experimental GPU aggregation held at once. Of the server, the sum of those of its queries.", ValueType::Bytes) \
+     M(ExternalJoinWritePart, "Number of times a temporary file was written to disk for JOIN in external memory.", ValueType::Number) \
+     M(ExternalJoinMerge, "Number of times temporary files were merged for JOIN in external memory.", ValueType::Number) \
+     M(ExternalJoinCompressedBytes, "Number of compressed bytes written for JOIN in external memory.", ValueType::Bytes) \
+```
+
+**File**: `src/Common/ProgressIndication.cpp` (modified, +16/-6)
+```diff
+@@ -90,7 +90,12 @@ ProgressIndication::MemoryUsage ProgressIndication::sumMemoryUsage(const HostToT
+         [](MemoryUsage const & acc, auto const & host_data)
+         {
+             UInt64 host_usage = host_data.second.memory_usage;
+-            return MemoryUsage{.total = acc.total + host_usage, .max = std::max(acc.max, host_usage), .peak = std::max(acc.peak, host_data.second.peak_memory_usage)};
++            return MemoryUsage{
++                .total = acc.total + host_usage,
++                .max = std::max(acc.max, host_usage),
++                .peak = std::max(acc.peak, host_data.second.peak_memory_usage),
++                .gpu_total = acc.gpu_total + host_data.second.gpu_memory_usage,
++                .gpu_peak = std::max(acc.gpu_peak, host_data.second.gpu_peak_memory_usage)};
+         });
+ }
  
-+    /// Waits until the committed Active parts are visible. Their csn is read under the guard, as a merge in flight could hide
-+    /// the winner's part afterwards; the wait is outside it, so it blocks no other writer.
-+    void waitForCommittedPartsVisible(const String & partition_id, std::optional<PartitionWriteGuard> & write_guard) const;
+@@ -148,13 +153,16 @@ void ProgressIndication::writeFinalProgress(WriteBuffer & out)
+     else
+         out << ". ";
+ 
+-    auto peak_memory_usage = getMemoryUsage().peak;
+-    if (peak_memory_usage >= 0)
++    const MemoryUsage memory_usage = getMemoryUsage();
++    if (memory_usage.peak >= 0)
+     {
+         /// The line is complete: it is flushed, like every line of a message. It was so with `std::cout` on a terminal,
+         /// and what the caller draws before it finishes the next line (the progress table) is below this one.
+         out << "\n" << flush;
+-        out << "Peak memory usage: " << formatReadableSizeWithBinarySuffix(peak_memory_usage) << ".";
++        out << "Peak memory usage: " << formatReadableSizeWithBinarySuffix(memory_usage.peak);
++        if (memory_usage.gpu_peak > 0)
++            out << ", peak VRAM usage: " << formatReadableSizeWithBinarySuffix(memory_usage.gpu_peak);
++        out << ".";
+     }
+ }
+ 
+@@ -220,13 +228,13 @@ void ProgressIndication::writeProgress(WriteBufferFromFileDescriptor & message,
+     double waited = std::max(profile.waited, 0.);
+     /// A small rate is mostly the progress packets themselves, so it is not shown.
+     double io_rate = profile.io_rate >= 1'000'000 ? profile.io_rate : 0;
+-    auto [memory_usage, max_host_usage, peak_usage] = profile.memory;
++    auto [memory_usage, max_host_usage, peak_usage, gpu_memory_usage, gpu_peak_usage] = profile.memory;
+     auto [temp_data_on_disk_usage, max_host_temp_data_on_disk_usage] = profile.temp_data_on_disk;
+ 
+     /// Mostly waiting instead of working: yellow instead of green.
+     bool stalled = waited > cpu_usage;
+ 
+-    if (cpu_usage > 0 || waited > 0 || memory_usage > 0 || temp_data_on_disk_usage > 0 || io_rate > 0)
++    if (cpu_usage > 0 || waited > 0 || memory_usage > 0 || gpu_memory_usage > 0 || temp_data_on_disk_usage > 0 || io_rate > 0)
+     {
+         WriteBufferFromOwnString profiling_msg_builder;
+ 
+@@ -238,6 +246,8 @@ void ProgressIndication::writeProgress(WriteBufferFromFileDescriptor & message,
+             profiling_msg_builder << ", " << formatReadableSizeWithDecimalSuffix(memory_usage) << " RAM";
+         if (max_host_usage < memory_usage)
+             profiling_msg_builder << ", " << formatReadableSizeWithDecimalSuffix(max_host_usage) << " max/host";
++        if (gpu_memory_usage > 0)
++            profiling_msg_builder << ", " << formatReadableSizeWithDecimalSuffix(gpu_memory_usage) << " VRAM";
+         if (temp_data_on_disk_usage > 0)
+             profiling_msg_builder << ", " << formatReadableSizeWithDecimalSuffix(temp_data_on_disk_usage) << " disk";
+         if (max_host_temp_data_on_disk_usage < temp_data_on_disk_usage)
+```
+
+**File**: `src/Common/ProgressIndication.h` (modified, +6/-0)
+```diff
+@@ -26,6 +26,9 @@ struct ThreadEventData
+     UInt64 waited_us    = 0;
+     UInt64 memory_usage = 0;
+     UInt64 temp_data_on_disk_usage = 0;
++    /// Of the device memory of a query on the GPU, zeros of one that has taken none.
++    UInt64 gpu_memory_usage = 0;
++    UInt64 gpu_peak_memory_usage = 0;
+ 
+     /// Per-packet IO byte deltas.
+     UInt64 io_bytes = 0;
+@@ -89,6 +92,9 @@ class ProgressIndication
+         UInt64 total = 0;
+         UInt64 max   = 0;
+         Int64 peak  = -1;
++        /// Of the device memory of the GPU, of all the hosts.
++        UInt64 gpu_total = 0;
++        UInt64 gpu_peak = 0;
+     };
+ 
+     MemoryUsage getMemoryUsage() const;
+```
+
+**File**: `src/GPU/Cudf.cu` (modified, +66/-1)
+```diff
+@@ -20,11 +20,76 @@
+ namespace DB::GPU
+ {
+ 
++namespace
++{
 +
-     /// The pessimistic write lock for a partition
-     std::mutex & partitionLock(const String & partition_id);
++/// The memory resource of cuDF and thrust: the device's memory pool, of which each allocation is counted to the query of
++/// the thread that makes it, see `QueryDeviceMemory`.
++class QueryCountedMemoryResource
++{
++public:
++    explicit QueryCountedMemoryResource(cudaMemPool_t pool) : upstream(pool) { }
++
++    __host__ void * allocate(cuda::stream_ref stream, size_t bytes, size_t alignment = rmm::CUDA_ALLOCATION_ALIGNMENT)
++    {
++        void * memory = upstream.allocate(stream, bytes, alignment);
++        try
++        {
++            deviceMemoryAllocated(memory, bytes);
++        }
++        catch (...)
++        {
++            upstream.deallocate(stream, memory, bytes, alignment);
++            throw;
++        }
++        return memory;
++    }
++
++    __host__ void deallocate(cuda::stream_ref stream, void * memory, size_t bytes, size_t alignment = rmm::CUDA_ALLOCATION_ALIGNMENT) noexcept
++    {
++        deviceMemoryFreed(memory);
++        upstream.deallocate(stream, memory, bytes, alignment);
++    }
++
++    __host__ void * allocate_sync(size_t bytes, size_t alignment = rmm::CUDA_ALLOCATION_ALIGNMENT)
++    {
++        void * memory = upstream.allocate_sync(bytes, alignment);
++        try
++        {
++            deviceMemoryAllocated(memory, bytes);
++        }
++        catch (...)
++        {
++            upstream.deallocate_sync(memory, bytes, alignment);
++            throw;
++        }
++        return memory;
++    }
++
++    __host__ void deallocate_sync(void * memory, size_t bytes, size_t alignment = rmm::CUDA_ALLOCATION_ALIGNMENT) noexcept
++    {
++        deviceMemoryFreed(memory);
++        upstream.deallocate_sync(memory, bytes, alignment);
++    }
++
++    __host__ bool operator==(const QueryCountedMemoryResource & other) const noexcept { return upstream == other.upstream; }
++    __host__ bool operator!=(const QueryCountedMemoryResource & other) const noexcept { return !(*this == other); }
++
++    friend void get_property(const QueryCountedMemoryResource &, cuda::mr::device_accessible) noexcept { }
++
++private:
++    rmm::mr::cuda_async_view_memory_resource upstream;
++};
++
++static_assert(cuda::mr::resource<QueryCountedMemoryResource>);
++
++}
++
+ __host__ void setCudfMemoryPool(cudaMemPool_t pool)
+ {
+     guarded("making cuDF allocate from the device's memory pool", [&]
+     {
+-        rmm::mr::set_current_device_resource(rmm::mr::cuda_async_view_memory_resource{pool});
++        rmm::mr::set_current_device_resource(QueryCountedMemoryResource{pool});
+     });
+ }
  
+```
+
+**File**: `src/GPU/GPUDevice.cpp` (modified, +17/-0)
+```diff
+@@ -126,6 +126,23 @@ std::shared_ptr<StreamPtr> GPUDevice::nextStream()
+     return pooled_streams[next_pooled_stream.fetch_add(1, std::memory_order_relaxed) % pooled_streams.size()];
+ }
+ 
++GPUMemoryUsage GPUDevice::memoryUsage() const
++{
++    GPUMemoryUsage usage;
++    usage.pool_used = poolAttribute(gpu_resources.memory_pool, cudaMemPoolAttrUsedMemCurrent, "Cannot tell the device memory in use");
++    usage.pool_reserved
++        = poolAttribute(gpu_resources.memory_pool, cudaMemPoolAttrReservedMemCurrent, "Cannot tell the device memory of the pool");
++
++    size_t free = 0;
++    size_t total = 0;
++    checkCuda(cudaMemGetInfo(&free, &total), "Cannot tell the free memory of the device");
++    usage.device_free = free;
++    usage.device_total = total;
++
++    std::tie(usage.pinned_used, usage.pinned_reserved) = PinnedMemoryPool::instance().usedAndReservedBytes();
++    return usage;
++}
++
+ GPUDevice & GPUDevice::instance()
+ {
+     const ContextPtr context = Context::getGlobalContextInstance();
+```
+
+**File**: `src/GPU/GPUDevice.h` (modified, +19/-0)
+```diff
+@@ -49,6 +49,23 @@ struct GPUDeviceSettings
+     static GPUDeviceSettings fromServerSettings(const ServerSettings & server_settings);
+ };
+ 
++/// The memory the server holds on the device and of pinned host memory, in bytes, for the asynchronous metrics.
++struct GPUMemoryUsage
++{
++    /// Of the device's default memory pool, which all the device memory of the queries is from: what they hold, and
++    /// what the pool took from the driver, which is that and the freed memory it keeps, up to its release threshold.
++    uint64_t pool_used = 0;
++    uint64_t pool_reserved = 0;
++
++    /// Of the whole device, which other processes and the modules of the kernels take memory of as well.
++    uint64_t device_free = 0;
++    uint64_t device_total = 0;
++
++    /// Of the `PinnedMemoryPool`, as of the device's pool.
++    uint64_t pinned_used = 0;
++    uint64_t pinned_reserved = 0;
++};
++
+ /// The GPU the server runs queries on and what is shared by all of them: the `GPUResources`, which are the device's memory
+ /// pool that cuDF allocates from as well, the streams of the pool, and the pinned host memory. It is made at the start of
+ /// the server when `enable_gpu` is set, from the `gpu_*` server settings, held in the global `Context`, and waits for
+@@ -74,6 +91,8 @@ class GPUDevice : private boost::noncopyable
+     /// their work then runs in the order queued.
+     std::shared_ptr<StreamPtr> nextStream();
+ 
++    GPUMemoryUsage memoryUsage() const;
++
+ private:
+     /// Its pool is taken first, which checks that there is a device.
+     GPUResources gpu_resources;
+```
+
+**File**: `src/GPU/GPUMemory.cpp` (modified, +108/-0)
+```diff
+@@ -5,12 +5,19 @@
+ #include <GPU/GPUDevice.h>
+ 
+ #include <Common/CurrentMemoryTracker.h>
++#include <Common/CurrentThread.h>
+ #include <Common/Exception.h>
++#include <Common/ProfileEvents.h>
+ 
+ #include <algorithm>
+ #include <cstring>
+ #include <utility>
+ 
++namespace ProfileEvents
++{
++    extern const Event GPUQueryMemoryPeakBytes;
++}
++
+ namespace DB::ErrorCodes
+ {
+     extern const int LOGICAL_ERROR;
+@@ -65,6 +72,100 @@ void PinnedMemoryPool::release(char * buffer, size_t bytes) noexcept
+ }
+ 
+ 
++std::pair<size_t, size_t> PinnedMemoryPool::usedAndReservedBytes() const
++{
++    if (!pool)
++        return {0, 0};
++
++    return {
++        poolAttribute(pool->get(), cudaMemPoolAttrUsedMemCurrent, "Cannot tell the pinned memory in use"),
++        poolAttribute(pool->get(), cudaMemPoolAttrReservedMemCurrent, "Cannot tell the pinned memory of the pool")};
++}
++
++
++uint64_t poolAttribute(cudaMemPool_t pool, cudaMemPoolAttr attribute, const char * message)
++{
++    uint64_t value = 0;
++    checkCuda(cudaMemPoolGetAttribute(pool, attribute, &value), message);
++    return value;
++}
++
++
++QueryDeviceMemory & QueryDeviceMemory::instance()
++{
++    static QueryDeviceMemory instance;
++    return instance;
++}
++
++void QueryDeviceMemory::allocated(void * memory, size_t bytes)
++{
++    const ThreadGroupPtr group = CurrentThread::getGroup();
++    if (!group || memory == nullptr || bytes == 0)
++        return;
++
++    std::shared_ptr<Counters> counters;
++    {
++        std::lock_guard lock(mutex);
++        Group & entry = groups[group.get()];
++        if (entry.group.lock() != group)
++        {
++            entry = Group{.group = group, .counters = std::make_shared<Counters>()};
++            /// The groups that are gone, whose allocations keep their counters until they are freed.
++            std::erase_if(groups, [](const auto & other) { return other.second.group.expired(); });
++        }
++        counters = entry.counters;
++        if (!allocations.emplace(memory, Allocation{.counters = counters, .bytes = static_cast<Int64>(bytes)}).second)
++            throw Exception(ErrorCodes::LOGICAL_ERROR, "Device memory at {} is allocated again before it is freed", reinterpret_cast<uintptr_t>(memory));
++    }
++
++    const Int64 current = counters->current.fetch_add(static_cast<Int64>(bytes), std::memory_order_relaxed) + static_cast<Int64>(bytes);
++    Int64 peak = counters->peak.load(std::memory_order_relaxed);
++    while (current > peak)
++    {
++        if (counters->peak.compare_exchange_weak(peak, current, std::memory_order_relaxed))
++        {
++            ProfileEvents::increment(ProfileEvents::GPUQueryMemoryPeakBytes, current - peak);
++            break;
++        }
++    }
++}
++
++void QueryDeviceMemory::freed(void * memory) noexcept
++{
++    std::shared_ptr<Counters> counters;
++    Int64 bytes = 0;
++    {
++        std::lock_guard lock(mutex);
++        const auto it = allocations.find(memory);
++        if (it == allocations.end())
++            return;
++        counters = std::move(it->second.counters);
++        bytes = it->second.bytes;
++        allocations.erase(it);
++    }
++    counters->current.fetch_sub(bytes, std::memory_order_relaxed);
++}
++
++QueryDeviceMemoryUsage QueryDeviceMemory::usageOf(const ThreadGroup & group) const
++{
++    std::lock_guard lock(mutex);
++    const auto it = groups.find(&group);
++    if (it == groups.end() || it->second.group.lock().get() != &group)
++        return {};
++    return {.current = it->second.counters->current.load(std::memory_order_relaxed), .peak = it->second.counters->peak.load(std::memory_order_relaxed)};
++}
++
++void deviceMemoryAllocated(void * memory, size_t bytes)
++{
++    QueryDeviceMemory::instance().allocated(memory, bytes);
++}
++
++void deviceMemoryFreed(void * memory) noexcept
++{
++    QueryDeviceMemory::instance().freed(memory);
++}
++
++
+ void * PinnedAllocator::alloc(size_t size, size_t alignment)
+ {
+     if (alignment > cuda::mr::default_cuda_malloc_alignment)
+@@ -142,7 +243,10 @@ void appendFromDevice(PinnedBuffer & buffer, const char * device_bytes, size_t b
+ DeviceBuffer::~DeviceBuffer()
+ {
+     if (memory != nullptr)
++    {
++        QueryDeviceMemory::instance().freed(memory);
+         cudaFreeAsync(memory, stream.get());
++    }
+ }
+ 
+ DeviceBuffer::DeviceBuffer(DeviceBuffer && other) noexcept
+@@ -158,7 +262,10 @@ DeviceBuffer & DeviceBuffer::operator=(DeviceBuffer && other) noexcept
+     if (this != &other)
+     {
+         if (memory != nullptr)
++        {
++            QueryDeviceMemory::instance().freed(memory);
+             cudaFreeAsync(memory, stream.get());
++        }
+         stream = other.stream;
+         memory = std::exchange(other.memory, nullptr);
+         capacity = std::exchange(other.capacity, 0);
+@@ -180,6 +287,7 @@ void DeviceBuffer::reserve(size_t bytes)
+         cudaMallocFromPoolAsync(&fresh, grown.capacity, GPUResources::get().memory_pool, stream.get()),
+         "Cannot allocate device memory");
+     grown.memory = static_cast<char *>(fresh);
++    QueryDeviceMemory::in
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #146975** (2026-12-26): Backport #136880 to 26.11: Fix hangs and extra evictions in memory reservation scheduling (@robot-clickhouse)
-- **PR #146950** (2026-12-26): Pin the part layout of the `group_by_multi_low_cardinality` performance test (@groeneai)
-- **PR #146945** (2026-12-26): Backport #136880 to 26.10: Fix hangs and extra evictions in memory reservation scheduling (@robot-clickhouse)
-- **PR #146935** (2026-12-26): Backport #136926 to 26.12: Fix a crash in the workload scheduler after changing workload priorities (@robot-ch-test-poll)
-- **PR #146934** (2026-12-26): Backport #136926 to 26.11: Fix a crash in the workload scheduler after changing workload priorities (@robot-ch-test-poll)
-- **PR #146932** (2026-12-26): Cherry pick #136926 to 26.8: Fix a crash in the workload scheduler after changing workload priorities (@robot-ch-test-poll)
+- **PR #147513** (closed): Allow day and week RANGE frames for time zones with a fixed offset across DateTime values (@loglapa)
+- **PR #147408** (2026-12-27): GPU: the VRAM of each query in the client next to its RAM, and asynchronous metrics of the GPU memory (@scanhex12)
+- **PR #147407** (2026-12-27): Throw `CORRUPTED_DATA` instead of `LOGICAL_ERROR` on a Compact part with a damaged `columns_substreams.txt` (@groeneai)
+- **PR #147406** (2026-12-27): Allow aggregate 64-bit types on device (@scanhex12)
+- **PR #147387** (2026-12-27): Update version_date.tsv and changelog after v26.8.78.4-lts (@robot-clickhouse)
+- **PR #147384** (2026-12-27): Mirror documentation searches to Docsearch before rollout (@alexey-milovidov)
 
 ---
 
@@ -2192,60 +2622,55 @@ UNIQUE KEY: fix INSERTs that return too early or are wrongly deduplicated
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in NativeORCBlockInputFormat.cpp
+## X. Empirical Invariant Guard in arrayIntersect.cpp
 
 **RULE**:
-When implementing operations in `src/Processors/Formats/Impl/NativeORCBlockInputFormat.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/Functions/array/arrayIntersect.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2da68c49`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d6938504`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/Processors/Formats/Impl/NativeORCBlockInputFormat.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/Functions/array/arrayIntersect.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-    checkStackSize();
+#include <Columns/ColumnsCommon.h>
+static bool isIntegerOrDate(const DataTypePtr & type)
+{
+    return isInteger(type) || isDate(type) || isDateTime(type) || isDateTime64(type);
+}
 
-            const auto function = curr.function;
-            if (function == KeyCondition::RPNElement::FUNCTION_AND)
-                builder.startAnd();
-            else
-                builder.startOr();
+static ColumnPtr getOverflowMask(
+    const IColumn & cast, const DataTypePtr & cast_type, const IColumn & initial, const DataTypePtr & initial_type,
+    const FunctionOverloadResolverPtr & not_equals_func)
+{
+    if (cast_type->getName() == initial_type->getName())
+        return nullptr;
 
-            /// In the RPN, `and(x1, ..., xn)` is n - 1 nested binary operators, so its depth grows with n.
-            size_t operands = 2;
-            while (operands > 0)
-            {
-                if (!rpn_stack.empty() && rpn_stack.back().function == function)
-                {
-                    rpn_stack.pop_back();
-                    ++operands;
-                }
-                else
-                {
-                    buildORCSearchArgumentImpl(key_condition, header, schema, rpn_stack, builder, format_settings, negated);
-                    --operands;
-                }
-            }
+    /// `equals` ignores custom names, but a cast of `UInt8` to `Bool` turns 2 into `true`, also in a `Map` or `JSON`.
+    if (cast_type->equals(*initial_type))
+    {
+        auto mask = ColumnUInt8::create(cast.size());
+        auto & mask_data = mask->getData();
+        for (size_t row = 0; row < cast.size(); ++row)
+            mask_data[row] = cast.compareAt(row, row, initial, /* nan_direction_hint = */ 1) != 0;
+        return mask;
+    }
+
+    const auto * cast_nullable = typeid_cast<const ColumnNullable *>(&cast);
+    const auto * initial_nullable = typeid_cast<const ColumnNullable *>(&initial);
+    if (cast_nullable || initial_nullable)
+    {
+        const IColumn & cast_nested = cast_nullable ? cast_nullable->getN
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-        {
-            builder.startAnd();
-            rpn_stack.pop_back();
-            buildORCSearchArgumentImpl(key_condition, header, schema, rpn_stack, builder, format_settings, negated);
-            buildORCSearchArgumentImpl(key_condition, header, schema, rpn_stack, builder, format_settings, negated);
-            builder.end();
-            break;
-        }
-            builder.startOr();
-            buildORCSearchArgumentImpl(key_condition, header, schema, rpn_stack, builder, format_settings, negated);
-            buildORCSearchArgumentImpl(key_condition, header, schema, rpn_stack, builder, format_settings, negated);
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2da68c49` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d6938504` are properly handled with clean fallback behavior.

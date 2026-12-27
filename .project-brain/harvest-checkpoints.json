@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-27T19:28:56.003Z",
+  "last_updated": "2026-12-27T19:45:34.579Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1760,14 +1760,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-jialinyyzz-humanizer",
-      "content_hash": "4f84630252593641f9e47bdbb34112fd9c391ba3139317adf52294d61287218b",
-      "verified_at": "2026-12-24T20:25:00.599Z",
+      "content_hash": "a4478f16b2e3ada4aa3006fe4589565334ab339c01b1a3f5122e4880e715f143",
+      "verified_at": "2026-12-27T19:45:18.868Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T20:25:00.599Z"
+      "last_updated": "2026-12-27T19:45:18.868Z"
     },
     "autotrust/JEV-27B-VL": {
       "repository": "autotrust/JEV-27B-VL",
@@ -9231,14 +9231,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-clickhouse-clickhouse",
-      "content_hash": "c544e4aa05cb5d696f852b9b75e765179012edf90f031cf21db2b6e32c7b92c0",
-      "verified_at": "2026-12-26T06:25:59.285Z",
+      "content_hash": "7e0296660e54810b05b7722689c29201bbc5ab2213eb049c6545707c9117c449",
+      "verified_at": "2026-12-27T19:45:34.579Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T06:25:59.285Z"
+      "last_updated": "2026-12-27T19:45:34.579Z"
     },
     "dockview/dockview": {
       "repository": "dockview/dockview",
@@ -9711,14 +9711,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-prometheus-prometheus",
-      "content_hash": "5181b42d5db14acb1542fee2b1c7de370c9484953d5440433a34f5b06a86fda9",
-      "verified_at": "2026-12-26T04:07:01.350Z",
+      "content_hash": "02501d29da5acf57d2c12387473159a445e67b29b1b3a51f966d5fbe0bfa7167",
+      "verified_at": "2026-12-27T19:45:28.281Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T04:07:01.350Z"
+      "last_updated": "2026-12-27T19:45:28.281Z"
     },
     "meilisearch/meilisearch": {
       "repository": "meilisearch/meilisearch",
@@ -10356,14 +10356,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-topgrade-rs-topgrade",
-      "content_hash": "20ac3ca049bf9d048c552ae2035e7ce3a5ee2fa9e4b186bea88ec4e861323f8c",
-      "verified_at": "2026-12-24T22:13:15.680Z",
+      "content_hash": "3dbbb56461a0a9863c878d94691fec7442bbdcf167405e5c261ebd003765f145",
+      "verified_at": "2026-12-27T19:45:20.573Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T22:13:15.680Z"
+      "last_updated": "2026-12-27T19:45:20.573Z"
     },
     "lucide-icons/lucide": {
       "repository": "lucide-icons/lucide",

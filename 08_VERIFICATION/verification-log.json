@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261224-LYB2",
-    "timestamp": "2026-12-24T22:49:24.206Z",
-    "repository": "restatedev/restate",
-    "learningId": "learn-github-restatedev-restate",
-    "contentHash": "b1aa9ec77256b1897c99102500d2bf78338daf9e6a5629296d8bf0d490ab1fea",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-M9SI",
-    "timestamp": "2026-12-24T22:49:39.090Z",
-    "repository": "kividbio/kividb",
-    "learningId": "learn-github-kividbio-kividb",
-    "contentHash": "fc10381b8d4a53cba19c1b57c9d4294131f5fb6cf519ceef2ba43efd8923ec6a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-MAIA",
-    "timestamp": "2026-12-24T22:49:40.018Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "afe17d91285e73725559a4ead11846f4d75fee47e4dddd311c877a46105240b8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-3YH0",
-    "timestamp": "2026-12-24T23:03:24.228Z",
-    "repository": "autotrust/GEV-26B-Decide-NVFP4",
-    "learningId": "learn-huggingface-autotrust-gev-26b-decide-nvfp4",
-    "contentHash": "4a61c518170b3638697861ede567e34a24d623a0cf04622319a017d612a42b78",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261224-43X5",
     "timestamp": "2026-12-24T23:03:31.289Z",
     "repository": "tw93/Mole",
@@ -7492,6 +7432,66 @@
     "contentHash": "703da35dfdaed1a98ac06abd3f45520a55ca2d699b6ef457a3632451ea2a58dc",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-CRNL",
+    "timestamp": "2026-12-27T19:45:18.849Z",
+    "repository": "jialinyyzz/humanizer",
+    "learningId": "learn-huggingface-jialinyyzz-humanizer",
+    "contentHash": "a4478f16b2e3ada4aa3006fe4589565334ab339c01b1a3f5122e4880e715f143",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-CSZ1",
+    "timestamp": "2026-12-27T19:45:20.557Z",
+    "repository": "topgrade-rs/topgrade",
+    "learningId": "learn-github-topgrade-rs-topgrade",
+    "contentHash": "3dbbb56461a0a9863c878d94691fec7442bbdcf167405e5c261ebd003765f145",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-CYX5",
+    "timestamp": "2026-12-27T19:45:28.265Z",
+    "repository": "prometheus/prometheus",
+    "learningId": "learn-github-prometheus-prometheus",
+    "contentHash": "02501d29da5acf57d2c12387473159a445e67b29b1b3a51f966d5fbe0bfa7167",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-D3S3",
+    "timestamp": "2026-12-27T19:45:34.563Z",
+    "repository": "ClickHouse/ClickHouse",
+    "learningId": "learn-github-clickhouse-clickhouse",
+    "contentHash": "7e0296660e54810b05b7722689c29201bbc5ab2213eb049c6545707c9117c449",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

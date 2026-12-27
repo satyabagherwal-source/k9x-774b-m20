@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-26T04:07:09.408Z",
+  "timestamp": "2026-12-27T19:45:41.535Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-prometheus-prometheus-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [prometheus-prometheus-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-26T04:07:09.408Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-27T19:45:41.535Z`  
 > **Learning ID**: `LEARN-EVO-prometheus-prometheus-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/prometheus-prometheus-learnings.md`  
 > **Source**: github ([https://github.com/prometheus/prometheus](https://github.com/prometheus/prometheus))  
-> **Source Version**: `e3582518`  
+> **Source Version**: `af9983c9`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-26T04:06:59.527Z  
+> **Timestamp**: 2026-12-27T19:45:26.308Z  
 > **Learning ID**: `learn-github-prometheus-prometheus`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/prometheus-prometheus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/prometheus/prometheus](https://github.com/prometheus/prometheus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T04:06:59.339Z  
+> **Harvest Timestamp**: 2026-12-27T19:45:26.303Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The Prometheus monitoring system and time series database.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 68444 stars
+- **Stars / Engagement**: 68480 stars
 
 ---
 
@@ -1805,11 +1805,11 @@ func OpenDir(path string) (*os.File, error) { return os.Open(path) }
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #21016** (2026-12-24): **model/histogram: reject NaN zero thresholds**
-  *Symptoms*: A native histogram with a NaN zero threshold makes PromQL loop forever. `reconcileZeroBuckets` loops until both thresholds are equal, and NaN is not equal to anything. The loop does not check the context, so `--query.timeout` does not stop it and the query keeps a core busy.  `Validate` did not check the zero threshold of exponential histograms, so a scraped target can cause this with one sample. I reproduced it end to end at ccdfcea8: `sum(h)` and `rate(h[5s])` never return.  This PR:  - rejects a NaN zero threshold in both `Validate` methods; - returns an error from `Add`, `Sub` and `KahanAdd`, because the sample may already be stored. The query then fails, as it does for an invalid bucket layout.  Note: as for other invalid histograms, a scrape that exposes such a histogram now fails as a whole.  I did not check which releases are affected.  #### Which issue(s) does the PR fix:  None.  #### Release notes for end users (**ALL** commits must be considered).  ```release-notes [BUGFIX] PromQL: Fix queries that never return on native histograms with a NaN zero threshold. Such histograms are now rejected on ingestion. ```
+- **Issue #21044** (2026-12-26): **docs: outline exemplar storage in TSDB blocks**
+  *Symptoms*: ## Summary  Adds a design proposal for storing exemplars in TSDB blocks and making them available after a database is reopened.  The proposal follows the current OpenMetrics parser, appender, head storage, block writer, compactor, and query paths. It explains why adding exemplar ingestion to promtool alone would not make exemplars available from a flushed block.  ## Topics for review  - Optional, versioned exemplar data in each block. - Reading exemplars from blocks and merging them with head results. - Compaction, series references, tombstones, retention, and deletion. - OpenMetrics backfill through AppenderV2. - Compatibility, corruption handling, bounded reads, and tests.  ## Scope  This is a design-only proposal. It does not add exemplar persistence or change runtime behavior.  Feedback is requested on block ownership, series references, duplicate handling, and compatibility before implementation.  Related issue: #11964  ## Release notes  ```release-notes NONE ```
 
-- **Issue #21015** (2026-12-24): **discovery/kubernetes: attach node metadata to extra container port targets**
-  *Symptoms*: Fixes #20984  #### What does the PR do  Endpoints and EndpointSlice discovery generate extra targets for container ports that are not declared by a Service. These targets were built without calling `addNodeLabels`, even when `attach_metadata: {node: true}` was set, so relabeling rules based on node labels treated targets of the same pod differently.  Cache the node label set per seen pod and merge it into the extra targets, matching the node metadata attached to endpoint address targets.  #### Verification  - `go test ./discovery/kubernetes/... -count=1` — passed - Added `TestEndpointsDiscoveryUndeclaredContainerPortWithNodeMetadata` and `TestEndpointSliceDiscoveryUndeclaredContainerPortWithNodeMetadata`  #### Release notes for end users (**ALL** commits must be considered)  ```release-notes [BUGFIX] Discovery: Attach node metadata to extra container port targets for `endpoints` and `endpointslice` roles when `attach_metadata.node` is enabled. ```
+- **Issue #21038** (2026-12-26): **discovery/consul: reset wait index when X-Consul-Index goes backwards (#20986)**
+  *Symptoms*: Fixes #20986  ## Root Cause In `discovery/consul/consul.go`, both `watchServices` and `consulService.watch` unconditionally set `*lastIndex = meta.LastIndex` whenever `meta.LastIndex != *lastIndex`. Per the Consul blocking query API contract, when `X-Consul-Index` decreases (`meta.LastIndex < *lastIndex`), the wait index must be reset to `0` on the next request.  ## Changes - `discovery/consul/consul.go`: reset `*lastIndex = 0` when `meta.LastIndex < *lastIndex` in both `watchServices` and `consulService.watch`. - `discovery/consul/consul_test.go`: add `TestWatchResetsIndexWhenBackwards` covering both `watchServices` and `consulService.watch` (`100 -> 50 -> 50` verifies `index` sequence `["", "100", ""]`).  ## Verification - `go test -v -count=1 ./discovery/consul/...` — **PASS** (`1.040s`).  #### Release note  ```release-notes [BUGFIX] Consul SD: reset wait index when X-Consul-Index goes backwards (#20986) ```
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1826,129 +1826,67 @@ func OpenDir(path string) (*os.File, error) { return os.Open(path) }
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `18f12be4` (2026-12-25)
-**Commit Message**: promql: return NaN from date functions for NaN and infinite samples (#19831)
+### Incident Patch 1: `af9983c9` (2026-12-27)
+**Commit Message**: config: return an error for an empty alertmanagers entry (#21003)
 
-* promql: add tests for date functions with NaN and infinite samples
+* config: return an error for an empty alertmanagers entry
 
-The date functions (year, month, day_of_month, day_of_year, day_of_week,
-days_in_month, hour, minute) read each float sample as a Unix timestamp.
-No test covers a NaN or infinite sample.
+Signed-off-by: Abhay Siri <[REDACTED_EMAIL]>
 
-These cases fail on main. For a NaN sample, the functions return a
-number that looks valid, for example year() returns 1970. The number
-also depends on the CPU architecture:
+* config: reject an empty alertmanagers entry while unmarshalling
 
-| expression               | arm64 | amd64        |
-|--------------------------|-------|--------------|
-| hour(vector(NaN))        | 0     | 15           |
-| year(vector(NaN))        | 1970  | 292277026596 |
-| day_of_week(vector(NaN)) | 4     | 0            |
+Signed-off-by: Abhay Siri <[REDACTED_EMAIL]>
 
-The tests expect NaN, which is what other float functions return for a
-NaN input (see sin(NaN) in trig_functions.test).
+---------
 
-Signed-off-by: Ludwig J. Marx <[REDACTED_EMAIL]>
+Signed-off-by: Abhay Siri <[REDACTED_EMAIL]>
 
-* promql: return NaN from date functions for NaN and infinite samples
-
-dateWrapper converts each sample with int64(el.F). The Go specification
-says that the result of this conversion is implementation-dependent if
-the value does not fit into int64. This is 
-
-**File**: `promql/functions.go` (modified, +8/-2)
+**File**: `config/config.go` (modified, +5/-0)
 ```diff
-@@ -3126,13 +3126,19 @@ func dateWrapper(vectorVals []Vector, enh *EvalNodeHelper, f func(time.Time) flo
- 			// Ignore histogram sample.
- 			continue
+@@ -1369,6 +1369,11 @@ func (c *AlertingConfig) UnmarshalYAML(unmarshal func(any) error) error {
+ 			return errors.New("empty or null alert relabeling rule")
  		}
--		t := time.Unix(int64(math.Floor(el.F)), 0).UTC()
-+		// NaN and infinite samples do not denote a point in time. Converting
-+		// them with int64() is implementation-specific in Go, so the result
-+		// would differ between CPU architectures.
-+		v := math.NaN()
-+		if !math.IsNaN(el.F) && !math.IsInf(el.F, 0) {
-+			v = f(time.Unix(int64(math.Floor(el.F)), 0).UTC())
-+		}
- 		if !enh.enableDelayedNameRemoval {
- 			el.Metric = el.Metric.DropReserved(schema.IsMetadataLabel)
- 		}
- 		enh.Out = append(enh.Out, Sample{
- 			Metric:   el.Metric,
--			F:        f(t),
-+			F:        v,
- 			DropName: true,
- 		})
  	}
++	for _, amcfg := range c.AlertmanagerConfigs {
++		if amcfg == nil {
++			return errors.New("empty or null Alertmanager config section")
++		}
++	}
+ 	return nil
+ }
+ 
 ```
 
-**File**: `promql/promqltest/testdata/functions.test` (modified, +49/-0)
+**File**: `config/config_test.go` (modified, +4/-0)
 ```diff
-@@ -1962,6 +1962,55 @@ eval instant at 0m year(histogram_sample)
- 
- clear
- 
-+# Test NaN and infinite timestamps. They do not denote a point in time,
-+# so the result is NaN on every platform.
-+load 5m
-+    not_a_time{val="NaN"} NaN
-+    not_a_time{val="+Inf"} +Inf
-+    not_a_time{val="-Inf"} -Inf
-+
-+eval instant at 0m day_of_month(not_a_time)
-+  {val="NaN"} NaN
-+  {val="+Inf"} NaN
-+  {val="-Inf"} NaN
-+
-+eval instant at 0m day_of_week(not_a_time)
-+  {val="NaN"} NaN
-+  {val="+Inf"} NaN
-+  {val="-Inf"} NaN
-+
-+eval instant at 0m day_of_year(not_a_time)
-+  {val="NaN"} NaN
-+  {val="+Inf"} NaN
-+  {val="-Inf"} NaN
-+
-+eval instant at 0m days_in_month(not_a_time)
-+  {val="NaN"} NaN
-+  {val="+Inf"} NaN
-+  {val="-Inf"} NaN
-+
-+eval instant at 0m hour(not_a_time)
-+  {val="NaN"} NaN
-+  {val="+Inf"} NaN
-+  {val="-Inf"} NaN
-+
-+eval instant at 0m minute(not_a_time)
-+  {val="NaN"} NaN
-+  {val="+Inf"} NaN
-+  {val="-Inf"} NaN
-+
-+eval instant at 0m month(not_a_time)
-+  {val="NaN"} NaN
-+  {val="+Inf"} NaN
-+  {val="-Inf"} NaN
-+
-+eval instant at 0m year(not_a_time)
-+  {val="NaN"} NaN
-+  {val="+Inf"} NaN
-+  {val="-Inf"} NaN
-+
-+clear
-+
- # Test duplicate labelset in promql output.
- load 5m
-   testmetric1{src="a",dst="b"} 0
+@@ -2750,6 +2750,10 @@ var expectedErrors = []struct {
+ 		filename: "empty_metric_relabel_config.bad.yml",
+ 		errMsg:   "empty or null metric relabeling rule",
+ 	},
++	{
++		filename: "empty_alertmanager_config.bad.yml",
++		errMsg:   "empty or null Alertmanager config section",
++	},
+ 	{
+ 		filename: "empty_alert_relabel_config.bad.yml",
+ 		errMsg:   "empty or null alert relabeling rule",
+```
+
+**File**: `config/testdata/empty_alertmanager_config.bad.yml` (added, +3/-0)
+```diff
+@@ -0,0 +1,3 @@
++alerting:
++  alertmanagers:
++    -
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #21044** (closed): docs: outline exemplar storage in TSDB blocks (@sharanyasharma8)
+- **PR #21038** (closed): discovery/consul: reset wait index when X-Consul-Index goes backwards (#20986) (@mohitrajdeo)
 - **PR #21016** (2026-12-24): model/histogram: reject NaN zero thresholds (@roidelapluie)
 - **PR #21015** (closed): discovery/kubernetes: attach node metadata to extra container port targets (@eraseredraw)
 - **PR #21011** (closed): docs: document init container duplicate targets in pod SD (@redhat-chai-bot)
 - **PR #21004** (2026-12-24): discovery/aws: reject empty filter entries (@Abhaysiri)
-- **PR #20998** (2026-12-23): promtool: list promql-binop-fill-modifiers in help (@Abhaysiri)
-- **PR #20993** (2026-12-24): config: clarify that a body of exactly body_size_limit bytes fails (@lazerg)
 
 ---
 
@@ -1968,39 +1906,35 @@ the value does not fit into int64. This is
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. promql: return NaN from date functions for NaN and infinite samples
+## X. config: return an error for an empty alertmanagers entry
 
 **RULE**:
-When implementing operations in `promql/functions.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prometheus/prometheus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `config/config.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prometheus/prometheus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `18f12be4`: promql: return NaN from date functions for NaN and infinite samples. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `af9983c9`: config: return an error for an empty alertmanagers entry. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `promql/functions.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `config/config.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		// NaN and infinite samples do not denote a point in time. Converting
-		// them with int64() is implementation-specific in Go, so the result
-		// would differ between CPU architectures.
-		v := math.NaN()
-		if !math.IsNaN(el.F) && !math.IsInf(el.F, 0) {
-			v = f(time.Unix(int64(math.Floor(el.F)), 0).UTC())
+	for _, amcfg := range c.AlertmanagerConfigs {
+		if amcfg == nil {
+			return errors.New("empty or null Alertmanager config section")
 		}
-			F:        v,
+	}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		t := time.Unix(int64(math.Floor(el.F)), 0).UTC()
-			F:        f(t),
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `18f12be4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `af9983c9` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

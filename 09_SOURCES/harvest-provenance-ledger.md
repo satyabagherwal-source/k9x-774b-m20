@@ -22265,3 +22265,7 @@ Every entry in this ledger must capture:
 | `learn-github-dragonflydb-dragonfly` | `https://github.com/dragonflydb/dragonfly` | `d8d5a817` | Multi-dimensional audit evidence | 2026-12-27T19:11:38.854Z |
 | `learn-huggingface-mudler-locate-anything-cpp-gguf` | `https://huggingface.co/mudler/locate-anything.cpp-gguf` | `hf-mudler-` | Multi-dimensional audit evidence | 2026-12-27T19:28:54.021Z |
 | `learn-github-domcyrus-rustnet` | `https://github.com/domcyrus/rustnet` | `366760d7` | Multi-dimensional audit evidence | 2026-12-27T19:28:55.897Z |
+| `learn-huggingface-jialinyyzz-humanizer` | `https://huggingface.co/jialinyyzz/humanizer` | `hf-jialiny` | Multi-dimensional audit evidence | 2026-12-27T19:45:18.856Z |
+| `learn-github-topgrade-rs-topgrade` | `https://github.com/topgrade-rs/topgrade` | `6c896780` | Multi-dimensional audit evidence | 2026-12-27T19:45:20.563Z |
+| `learn-github-prometheus-prometheus` | `https://github.com/prometheus/prometheus` | `af9983c9` | Multi-dimensional audit evidence | 2026-12-27T19:45:28.271Z |
+| `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `d6938504` | Multi-dimensional audit evidence | 2026-12-27T19:45:34.569Z |

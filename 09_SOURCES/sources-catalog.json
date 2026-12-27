@@ -85,8 +85,8 @@
     "sourceUrl": "https://huggingface.co/jialinyyzz/humanizer",
     "sourceVersion": "hf-jialinyyzz-humanizer",
     "license": "Open-Source",
-    "contentHash": "4f84630252593641f9e47bdbb34112fd9c391ba3139317adf52294d61287218b",
-    "lastHarvestedAt": "2026-12-24T20:25:00.590Z",
+    "contentHash": "a4478f16b2e3ada4aa3006fe4589565334ab339c01b1a3f5122e4880e715f143",
+    "lastHarvestedAt": "2026-12-27T19:45:18.856Z",
     "learningId": "learn-huggingface-jialinyyzz-humanizer"
   },
   "hf-autotrust-jev-27b-vl": {
@@ -6073,10 +6073,10 @@
     "repository": "ClickHouse/ClickHouse",
     "platform": "github",
     "sourceUrl": "https://github.com/ClickHouse/ClickHouse",
-    "sourceVersion": "b014e72f",
+    "sourceVersion": "d6938504",
     "license": "Apache-2.0",
-    "contentHash": "c544e4aa05cb5d696f852b9b75e765179012edf90f031cf21db2b6e32c7b92c0",
-    "lastHarvestedAt": "2026-12-26T06:25:59.273Z",
+    "contentHash": "7e0296660e54810b05b7722689c29201bbc5ab2213eb049c6545707c9117c449",
+    "lastHarvestedAt": "2026-12-27T19:45:34.569Z",
     "learningId": "learn-github-clickhouse-clickhouse"
   },
   "dockview-dockview": {
@@ -6413,10 +6413,10 @@
     "repository": "prometheus/prometheus",
     "platform": "github",
     "sourceUrl": "https://github.com/prometheus/prometheus",
-    "sourceVersion": "e3582518",
+    "sourceVersion": "af9983c9",
     "license": "Apache-2.0",
-    "contentHash": "5181b42d5db14acb1542fee2b1c7de370c9484953d5440433a34f5b06a86fda9",
-    "lastHarvestedAt": "2026-12-26T04:07:01.341Z",
+    "contentHash": "02501d29da5acf57d2c12387473159a445e67b29b1b3a51f966d5fbe0bfa7167",
+    "lastHarvestedAt": "2026-12-27T19:45:28.271Z",
     "learningId": "learn-github-prometheus-prometheus"
   },
   "meilisearch-meilisearch": {
@@ -6863,10 +6863,10 @@
     "repository": "topgrade-rs/topgrade",
     "platform": "github",
     "sourceUrl": "https://github.com/topgrade-rs/topgrade",
-    "sourceVersion": "7d07771d",
+    "sourceVersion": "6c896780",
     "license": "GPL-3.0",
-    "contentHash": "20ac3ca049bf9d048c552ae2035e7ce3a5ee2fa9e4b186bea88ec4e861323f8c",
-    "lastHarvestedAt": "2026-12-24T22:13:15.667Z",
+    "contentHash": "3dbbb56461a0a9863c878d94691fec7442bbdcf167405e5c261ebd003765f145",
+    "lastHarvestedAt": "2026-12-27T19:45:20.563Z",
     "learningId": "learn-github-topgrade-rs-topgrade"
   },
   "lucide-icons-lucide": {

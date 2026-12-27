@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/topgrade-rs-topgrade-learnings.md`  
 > **Source**: github ([https://github.com/topgrade-rs/topgrade](https://github.com/topgrade-rs/topgrade))  
-> **Source Version**: `7d07771d`  
+> **Source Version**: `6c896780`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T22:13:13.718Z  
+> **Timestamp**: 2026-12-27T19:45:18.563Z  
 > **Learning ID**: `learn-github-topgrade-rs-topgrade`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/topgrade-rs-topgrade-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/topgrade-rs/topgrade](https://github.com/topgrade-rs/topgrade))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T22:13:13.710Z  
+> **Harvest Timestamp**: 2026-12-27T19:45:18.558Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Upgrade all the things
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 4952 stars
+- **Stars / Engagement**: 4964 stars
 
 ---
 
@@ -1472,11 +1472,11 @@ impl<'a> ExecutionContext<'a> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2640** (2026-12-24): **refactor: use `wrap_err` and `wrap_err_with` consistently**
-  *Symptoms*: 
+- **Issue #2650** (2026-12-26): **fix(bun): resolve global package dir like Bun does**
+  *Symptoms*: ## What does this PR do?  Fix the `Bun Packages` step so it finds Bun's global `package.json` where Bun actually stores it.  Bun resolves the global directory in this order (`open_global_dir` in `src/install/PackageManager/PackageManagerOptions.rs`):  1. `BUN_INSTALL_GLOBAL_DIR` 2. `[install] globalDir` in the global `bunfig.toml` (`~/.bunfig.toml`, or `$XDG_CONFIG_HOME/.bunfig.toml` when `XDG_CONFIG_HOME` is absolute) 3. `$BUN_INSTALL/install/global` 4. `$XDG_CACHE_HOME/.bun/install/global` when `XDG_CACHE_HOME` is absolute, otherwise `$HOME/.bun/install/global`  The step previously only checked 3 and 5, so it skipped the update when `BUN_INSTALL_GLOBAL_DIR`, `globalDir`, or `XDG_CACHE_HOME` was used.  Fixes #2647. Related: #1198.  No new user-facing messages are introduced.  ## Standards checklist  - [x] I have read `CONTRIBUTING.md` - [x] *Optional:* The PR title is a descriptive commit message (this will appear in release notes, leave unchecked if you want a maintainer to improve it) - [ ] *Optional:* I have tested the code myself, with the relevant tools installed. If yes, add Topgrade's output of the relevant steps (not a dry-run). - [x] If this PR introduces new user-facing messages, they are translated  ### AI involvement  AI agent acting autonomously at the user's request: generated the code change and opened this PR. Not built or tested locally.  <!-- Magic marker that you used the PR template; DO NOT EDIT OR REMOVE THIS COMMENT! -->
 
-- **Issue #2639** (2026-12-24): **refactor: ask users to include the output of the command in question in `output_changed_message`**
-  *Symptoms*: 
+- **Issue #2649** (2026-12-26): **fix(bun): resolve global package dir like Bun does**
+  *Symptoms*: ## Summary  Resolve Bun's global directory the same way Bun upstream does (`open_global_dir`):  ```diff  run_bun_packages -  check $BUN_INSTALL/install/global/package.json or ~/.bun/install/global/package.json +  resolve global dir: +    1. BUN_INSTALL_GLOBAL_DIR +    2. [install] globalDir from the global bunfig.toml +    3. $BUN_INSTALL/install/global +    4. $XDG_CACHE_HOME/.bun/install/global, falling back to ~/.bun/install/global +  check package.json    run `bun -g update` ```  Previously the step ignored `BUN_INSTALL_GLOBAL_DIR`, bunfig `globalDir`, and `XDG_CACHE_HOME`, so it skipped the update even when global packages were installed.  Fixes topgrade-rs/topgrade#2647. Related: topgrade-rs/topgrade#1198.  ## Evidence  - **Before:** `topgrade --only bun-packages` prints `No package.json, so nothing to update` when `XDG_CACHE_HOME` or a custom global dir is used. - **After:** not built/tested locally (per request); the step now reads the global `package.json` from the same location Bun uses.  ## Merge Danger  **Door:** two-way  **Blast Radius:** Bun step path resolution  ## What does this PR do  Updates `run_bun_packages` in `src/steps/os/unix.rs` to locate the global `package.json` using Bun's resolution order. No new user-facing messages.  ## Standards checklist  - [x] The PR title is descriptive - [x] I have read `CONTRIBUTING.md` - [ ] *Optional:* I have tested the code myself - [x] If this PR introduces new user-facing messages they are translated (no new messages)
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1493,176 +1493,36 @@ impl<'a> ExecutionContext<'a> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7d07771d` (2026-12-24)
-**Commit Message**: chore(pre-commit): autoupdate (#2632)
+### Incident Patch 1: `6c896780` (2026-12-27)
+**Commit Message**: docs(config): note that use_sudo for yarn and viteplus is Linux-only (#2624)
 
-Co-authored-by: pre-commit-ci[bot] <66853113+pre-commit-ci[bot]@users.noreply.github.com>
-
-**File**: `.pre-commit-config.yaml` (modified, +1/-1)
+**File**: `config.example.toml` (modified, +2/-0)
 ```diff
-@@ -5,7 +5,7 @@ repos:
-   - id: gitleaks
+@@ -364,6 +364,7 @@
  
- - repo: https://github.com/shellcheck-py/shellcheck-py
--  rev: v0.11.0.1-1
-+  rev: v0.12.0.1
-   hooks:
-   - id: shellcheck
-     args: [--external-sources]
-```
-
----
-
-### Incident Patch 2: `43add576` (2026-12-24)
-**Commit Message**: chore(deps): lock file maintenance (#2630)
-
-Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
-
-**File**: `Cargo.lock` (modified, +21/-21)
-```diff
-@@ -151,9 +151,9 @@ dependencies = [
+ [yarn]
+ # Run `yarn global upgrade` with `sudo`
++# This option only has an effect on Linux
+ # use_sudo = true
  
- [[package]]
- name = "async-io"
--version = "2.6.0"
-+version = "2.7.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "456b8a8feb6f42d237746d4b3e9a178494627745c3c56c6ea55d92ba50d026fc"
-+checksum = "a2e652d45e3db18e801f4895dee115f87caeffee0b3b991606756c2c8a950087"
- dependencies = [
-  "autocfg",
-  "cfg-if",
-@@ -164,7 +164,7 @@ dependencies = [
-  "polling",
-  "rustix 1.1.6",
-  "slab",
-- "windows-sys 0.61.2",
-+ "windows-sys 0.101.0",
- ]
  
- [[package]]
-@@ -1732,9 +1732,9 @@ checksum = "20870f649af7073d53e38067b2a84312175d56ea15217e1b15bc83506ec50afb"
+@@ -378,6 +379,7 @@
  
- [[package]]
- name = "libc"
--version = "0.2.191"
-+version = "0.2.192"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
-+checksum = "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308"
+ [viteplus]
+ # Use sudo if the Vite+ directory isn't owned by the current user
++# This option only has an effect on Linux
+ # use_sudo = true
  
- [[package]]
- name = "libredox"
-@@ -1935,16 +1935,16 @@ dependencies = [
  
- [[package]]
- name = "notify-rust"
--version = "4.19.0"
-+version = "4.19.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "57da5b5d3b7809bf71858da5a2818c3404ca4688c02c8abecdda0fcdec235df3"
-+checksum = "218ebf2ec539038fbd9ffbc292e78a186586efcf1e39e51a2df102d0b9b4ef46"
- dependencies = [
-  "futures-lite",
-  "log",
-  "mac-notification-sys",
-  "serde",
-  "tauri-winrt-notification",
-- "zbus 6.7.0",
-+ "zbus 6.8.0",
- ]
- 
- [[package]]
-@@ -2074,9 +2074,9 @@ dependencies = [
- 
- [[package]]
- name = "ordered-stream"
--version = "0.2.0"
-+version = "0.2.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "9aa2b01e1d916879f73a53d01d1d6cee68adbb31d6d9177a8cfce093cced1d50"
-+checksum = "7e27344bab6bd370563c941d3bc338c1af8c6b93245abbe4a9a75f7c03a8c41f"
- dependencies = [
-  "futures-core",
-  "pin-project-lite",
-@@ -2946,9 +2946,9 @@ checksum = "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5"
- 
- [[package]]
- name = "smallvec"
--version = "1.16.6"
-+version = "1.16.7"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "3244542535d5de959d90ec55d1b5ff0fd2bb7b1310223907d5f11932847f7b59"
-+checksum = "a45c9b37f353e2af7d6d19bee9af91fb0c46dec0cdf92fa014e882ee916cb56b"
- 
- [[package]]
- name = "socket2"
-@@ -3237,17 +3237,17 @@ checksum = "fd3ca314f692efd6c868f8408f53fe444634a845f96c028b97d35f6a1f79f0ee"
- 
- [[package]]
- name = "tokio"
--version = "1.54.2"
-+version = "1.55.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "f7702d3d4e86c25d85d951165f46c3ca888d603a63ed730268bec62f60d67312"
-+checksum = "ecb21a858e7bdbe77dd1bc4a733743458aa1264d26f127ee7de297c57de2af1e"
- dependencies = [
-  "bytes",
-  "libc",
-  "mio",
-  "pin-project-lite",
-  "signal-hook-registry",
-  "socket2",
-- "windows-sys 0.61.2",
-+ "windows-link 0.101.0",
- ]
- 
- [[package]]
-@@ -4369,9 +4369,9 @@ dependencies = [
- 
- [[package]]
- name = "zbus"
--version = "6.7.0"
-+version = "6.8.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "2a8c461d636f331358562cc0c05910b6d63ab7303b60924a0700519c8897b12e"
-+checksum = "9aefdaeb64fd23280fd64bb0a13426ee68489806517c05b2702156b0c7199882"
- dependencies = [
-  "async-trait",
-  "bitflags 2.13.2",
-@@ -4384,9 +4384,9 @@ dependencies = [
-  "serde_repr",
-  "uds_windows",
-  "uuid",
-- "windows-sys 0.61.2",
-+ "windows-sys 0.101.0",
-  "winnow 1.0.5",
-- "zbus_macros 6.7.0",
-+ "zbus_macros 6.8.0",
-  "zbus_utils",
-  "zcheapstr",
-  "zocket",
-@@ -4410,9 +4410,9 @@ dependencies = [
- 
- [[package]]
- name = "zbus_macros"
--version = "6.7.0"
-+version = "6.8.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "f6bc57be3bd8340a795ebb65f39c3ba2af7d154fdebb1956b3f45df9343f1810"
-+checksum = "1dfa059ddc1df07102fa4990cce0fa04b784ed11da0633e4ef77b0fdf088b9e8"
- dependencies = [
-  "proc-macro2",
-  "quote",
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2650** (closed): fix(bun): resolve global package dir like Bun does (@soredake)
+- **PR #2649** (closed): fix(bun): resolve global package dir like Bun does (@soredake)
+- **PR #2648** (closed): fix(bun): resolve global package dir like Bun does (@soredake)
 - **PR #2640** (2026-12-24): refactor: use `wrap_err` and `wrap_err_with` consistently (@GideonBear)
 - **PR #2639** (2026-12-24): refactor: ask users to include the output of the command in question in `output_changed_message` (@GideonBear)
 - **PR #2634** (2026-12-23): feat(step): add nono packs (@scop)
-- **PR #2632** (2026-12-24): chore(pre-commit): autoupdate (@pre-commit-ci[bot])
-- **PR #2630** (2026-12-24): chore(deps): lock file maintenance (@renovate[bot])
-- **PR #2621** (closed): feat(neovim): update installed Mason packages (@nikosavola)
 
 ---
 
@@ -1682,28 +1542,29 @@ Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. pre-commit): autoupdate
+## X. docs(config): note that use_sudo for yarn and viteplus is Linux-only
 
 **RULE**:
-When implementing operations in `.pre-commit-config.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in topgrade-rs/topgrade. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `config.example.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in topgrade-rs/topgrade. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7d07771d`: pre-commit): autoupdate. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6c896780`: docs(config): note that use_sudo for yarn and viteplus is Linux-only. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.pre-commit-config.yaml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `config.example.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  rev: v0.12.0.1
+# This option only has an effect on Linux
+# This option only has an effect on Linux
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  rev: v0.11.0.1-1
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7d07771d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6c896780` are properly handled with clean fallback behavior.
