@@ -22115,3 +22115,5 @@
 | `CYCLE-20261227-HCB0` | `2026-12-27T03:01:06.060Z` | `wix/react-native-ui-lib` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16108` | Yes (`aee4b533...`) |
 | `CYCLE-20261227-HHW7` | `2026-12-27T03:01:13.303Z` | `authelia/authelia` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16109` | Yes (`c0a5ad6a...`) |
 | `CYCLE-2026-12-27-PROJ-EVOLVE` | `2026-12-27T03:02:12.364Z` | `wix-react-native-ui-lib` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-C7664336` [Domain H] | Yes (`9e133e68...`) |
+| `CYCLE-20261227-57AN` | `2026-12-27T03:19:39.311Z` | `black-forest-labs/FLUX.1-schnell` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-black-forest-labs-flux.1-schnell-learnings.md` | Yes (`a7421dc7...`) |
+| `CYCLE-20261227-5K5L` | `2026-12-27T03:19:55.977Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16110` | Yes (`2e536c9e...`) |

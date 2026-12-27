@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261224-L3V6",
-    "timestamp": "2026-12-24T12:32:53.202Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "66549bdc1bca25d5c53d7ecb9e98198dedfed0ac96969070bb42a1295dee0e53",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-PD0G",
-    "timestamp": "2026-12-24T12:36:11.680Z",
-    "repository": "bridgecrewio/checkov",
-    "learningId": "learn-github-bridgecrewio-checkov",
-    "contentHash": "f3555f8bc688783b2f4cd7f0ee3da10325d4a5d8ba582023685e8ab1fb778e7a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261224-QIUX",
     "timestamp": "2026-12-24T12:37:05.913Z",
     "repository": "Aleph-Alpha/Bienenelfe-1",
@@ -7490,6 +7460,36 @@
     "repository": "authelia/authelia",
     "learningId": "learn-github-authelia-authelia",
     "contentHash": "c0a5ad6a00c95f4f885b684adefb35615b317cf9dff24fa42cfda461f9822755",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-57AN",
+    "timestamp": "2026-12-27T03:19:39.311Z",
+    "repository": "black-forest-labs/FLUX.1-schnell",
+    "learningId": "learn-huggingface-black-forest-labs-flux-1-schnell",
+    "contentHash": "a7421dc7f130dcbddde217edcaeb0fce939de8480194c622b1bf0c6e7cf06d04",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-5K5L",
+    "timestamp": "2026-12-27T03:19:55.977Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "2e536c9ec176a2aa3906c9c7098f1090dc40a24c9301b112ed8cc4f945f61303",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
