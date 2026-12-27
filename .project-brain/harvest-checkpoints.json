@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-27T15:59:17.782Z",
+  "last_updated": "2026-12-27T16:29:51.078Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1625,14 +1625,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-google-vit-base-patch16-224",
-      "content_hash": "4cca3ab0fc52505d1382fa703c77d90b422dec72b5a303d9b110d2dda00987e8",
-      "verified_at": "2026-12-24T18:02:51.953Z",
+      "content_hash": "84703c05eee0c9d40a8293f475110b9550e32353dae46ef6a25d060e8182c14e",
+      "verified_at": "2026-12-27T16:29:51.077Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T18:02:51.953Z"
+      "last_updated": "2026-12-27T16:29:51.077Z"
     },
     "google/gemma-4-31B-it": {
       "repository": "google/gemma-4-31B-it",
@@ -8631,14 +8631,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-startrail-org-leann",
-      "content_hash": "e147e9842961e65e5fb467b3943ccf552ddf87056ed22dda0f4e367d4e285cd2",
-      "verified_at": "2026-12-26T04:07:04.605Z",
+      "content_hash": "abf65c85da21718993df34eb3fab1e8e14aa9c67e47b8b5bdf414137ef98f131",
+      "verified_at": "2026-12-27T16:26:53.566Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T04:07:04.605Z"
+      "last_updated": "2026-12-27T16:26:53.566Z"
     },
     "adonisjs/core": {
       "repository": "adonisjs/core",
@@ -10101,14 +10101,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sqldelight-sqldelight",
-      "content_hash": "427ad75cd3f56cd143175f3d3a29234bba5eea708283232f2aed354b7fb07751",
-      "verified_at": "2026-12-24T18:16:16.364Z",
+      "content_hash": "3e334752fa08c59285db9be9cf119aecc0e6b03af6509803aa21fdf2c4c8a13f",
+      "verified_at": "2026-12-27T16:26:45.481Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T18:16:16.364Z"
+      "last_updated": "2026-12-27T16:26:45.481Z"
     },
     "kubernetes-sigs/aws-load-balancer-controller": {
       "repository": "kubernetes-sigs/aws-load-balancer-controller",

@@ -66,8 +66,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-27T15:59:29.181Z",
-    "lastVerified": "2026-12-27T15:59:29.181Z",
+    "lastChecked": "2026-12-27T16:29:55.691Z",
+    "lastVerified": "2026-12-27T16:29:55.691Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -126,12 +126,12 @@
     "lastVerified": "2026-12-26T07:36:32.283Z"
   },
   "dathere-qsv": {
-    "name": "dathere/qsv",
+    "name": "qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-27T13:43:36.703Z",
-    "lastVerified": "2026-12-27T13:43:36.703Z",
+    "lastChecked": "2026-12-27T16:26:49.332Z",
+    "lastVerified": "2026-12-27T16:26:49.332Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -140,7 +140,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "404d7c34"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -475,9 +476,9 @@
   "hashicorp-boundary": {
     "name": "boundary",
     "officialUrl": "https://github.com/hashicorp/boundary",
-    "lastChecked": "2026-12-27T04:37:37.422Z",
+    "lastChecked": "2026-12-27T16:26:44.182Z",
     "revisionIdentifier": "eeb38a1a",
-    "lastVerified": "2026-12-27T04:37:37.422Z"
+    "lastVerified": "2026-12-27T16:26:44.182Z"
   },
   "qdrant-qdrant": {
     "name": "qdrant",
@@ -5560,5 +5561,70 @@
     "lastChecked": "2026-12-27T15:59:26.669Z",
     "revisionIdentifier": "f8a71333",
     "lastVerified": "2026-12-27T15:59:26.669Z"
+  },
+  "silasmarvin-lsp-ai": {
+    "name": "lsp-ai",
+    "officialUrl": "https://github.com/SilasMarvin/lsp-ai",
+    "lastChecked": "2026-12-27T16:26:34.153Z",
+    "revisionIdentifier": "1e910a8c",
+    "lastVerified": "2026-12-27T16:26:34.153Z"
+  },
+  "hf-google-vit-base-patch16-224": {
+    "name": "google/vit-base-patch16-224",
+    "officialUrl": "https://huggingface.co/google/vit-base-patch16-224",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-27T16:26:37.100Z",
+    "lastVerified": "2026-12-27T16:26:37.100Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-google-vit-base-patch16-224",
+    "contentHash": "84703c05eee0c9d40a8293f475110b9550e32353dae46ef6a25d060e8182c14e",
+    "promotedRulesCount": 2,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "sqldelight-sqldelight": {
+    "name": "sqldelight/sqldelight",
+    "officialUrl": "https://github.com/sqldelight/sqldelight",
+    "sourceType": "github",
+    "technology": "Kotlin",
+    "lastChecked": "2026-12-27T16:26:43.336Z",
+    "lastVerified": "2026-12-27T16:26:43.336Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-sqldelight-sqldelight",
+    "contentHash": "3e334752fa08c59285db9be9cf119aecc0e6b03af6509803aa21fdf2c4c8a13f",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "rook-rook": {
+    "name": "rook",
+    "officialUrl": "https://github.com/rook/rook",
+    "lastChecked": "2026-12-27T16:26:41.673Z",
+    "revisionIdentifier": "0625b642",
+    "lastVerified": "2026-12-27T16:26:41.673Z"
+  },
+  "startrail-org-leann": {
+    "name": "StarTrail-org/LEANN",
+    "officialUrl": "https://github.com/StarTrail-org/LEANN",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-27T16:26:51.512Z",
+    "lastVerified": "2026-12-27T16:26:51.512Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-startrail-org-leann",
+    "contentHash": "abf65c85da21718993df34eb3fab1e8e14aa9c67e47b8b5bdf414137ef98f131",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 14,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

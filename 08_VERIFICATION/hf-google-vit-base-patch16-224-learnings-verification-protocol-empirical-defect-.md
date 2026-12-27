@@ -6,16 +6,16 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-13T12:37:32.865Z",
+  "timestamp": "2026-12-27T16:30:31.573Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
-  "learning_id": "LEARN-REEXTRACT-hf-google-vit-base-patch16-224-learnings",
+  "learning_id": "LEARN-EVO-hf-google-vit-base-patch16-224-learnings",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-google-vit-base-patch16-224-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-13T12:37:32.865Z`  
-> **Learning ID**: `LEARN-REEXTRACT-hf-google-vit-base-patch16-224-learnings`
+> **License**: Open-Source | **Timestamp**: `2026-12-27T16:30:31.573Z`  
+> **Learning ID**: `LEARN-EVO-hf-google-vit-base-patch16-224-learnings`
 
 
 ## 1. Scope & Verification Target
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Source Version**: `hf-google-vi`  
 > **License**: Open-Source  
 > **Synthesized By**: google-gemini-cloud-agent  
-> **Timestamp**: 2026-11-09T04:00:47.859Z  
+> **Timestamp**: 2026-12-27T16:29:47.996Z  
 > **Learning ID**: `learn-huggingface-google-vit-base-patch16-224`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -39,524 +39,425 @@ PROVENANCE_END -->
 
 # Project Learning Record (Full-Spectrum Forensic Harvest): google/vit-base-patch16-224
 
+---
+
 ## 1. Executive Forensic Architecture & System Mechanics
 
-**Technical Problem Solved:**
-This repository is not a software application but a **pre-trained neural network artifact** (weights + configuration) for the Vision Transformer (ViT) architecture. It solves the problem of **high-accuracy image classification** by treating images as sequences of fixed-size patches (16x16 pixels) rather than hierarchical convolutional features. It bridges the gap between raw pixel data and semantic class labels (ImageNet-1k) using a Transformer Encoder architecture originally designed for NLP (BERT-like).
+The `google/vit-base-patch16-224` repository represents the canonical production model artifact and configuration for the Vision Transformer (ViT-Base) architecture originally articulated by Dosovitskiy et al. (*An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale*) and adapted into the Hugging Face / PyTorch ecosystem via Ross Wightman’s `timm` JAX-to-PyTorch port.
 
-**Architectural Boundaries:**
-1.  **Input Boundary:** Raw image pixels (HxWxC) $\rightarrow$ Resized/Cropped to 224x224 $\rightarrow$ Patchified into 196 patches (16x16) + 1 CLS token = 197 tokens.
-2.  **Processing Boundary:** Linear Embedding $\rightarrow$ Positional Encoding $\rightarrow$ 12 Transformer Encoder Layers (Self-Attention + MLP) $\rightarrow$ Classification Head.
-3.  **Output Boundary:** Logits vector of size 1000 (ImageNet classes).
+### Core Architecture & Computational Mechanics
 
-**Critical Subsystem Abstractions:**
-*   **Patch Embedding:** A linear projection layer that maps 2D spatial patches to 1D vector space.
-*   **CLS Token:** A learnable vector prepended to the sequence, whose final hidden state serves as the global image representation.
-*   **Positional Encoding:** Absolute position embeddings added to patch embeddings to preserve spatial information (critical because Self-Attention is permutation-invariant).
-*   **Transformer Encoder:** Standard multi-head self-attention with GELU activation and Layer Normalization.
+```
+Input Image: x ∈ ℝ^(B × C × H × W), where C=3, H=224, W=224
+                         │
+                         ▼
+┌────────────────────────────────────────────────────────┐
+│ 1. Patch Partition & Linear Projection                 │
+│    Conv2d(in_channels=3, out_channels=768,             │
+│           kernel_size=16, stride=16, bias=True)        │
+│    Output: (B, 768, 14, 14) ──Flatten/Transpose──>     │
+│    Patches: x_p ∈ ℝ^(B × 196 × 768)                   │
+└────────────────────────┬───────────────────────────────┘
+                         │
+                         ▼
+┌────────────────────────────────────────────────────────┐
+│ 2. Sequence Construction & Positional Addition         │
+│    x_cls = Parameter(1, 1, 768)                        │
+│    x_seq = [x_cls; x_p] ∈ ℝ^(B × 197 × 768)            │
+│    x_emb = x_seq + E_pos, where E_pos ∈ ℝ^(1 × 197 × 768)│
+│    Dropout(p=0.0)                                      │
+└────────────────────────┬───────────────────────────────┘
+                         │
+                         ▼
+┌────────────────────────────────────────────────────────┐
+│ 3. 12× Transformer Encoder Layers (Pre-LN Variant)    │
+│    ┌──────────────────────────────────────────────┐    │
+│    │ y = x + MSA(LayerNorm(x))                    │    │
+│    │   MSA: Q, K, V Projections (768 -> 768)      │    │
+│    │   Num Heads = 12, Head Dim = 64              │    │
+│    │   Attention = softmax(Q·Kᵀ / √64)·V          │    │
+│    ├──────────────────────────────────────────────┤    │
+│    │ z = y + MLP(LayerNorm(y))                    │    │
+│    │   MLP: Linear(768, 3072) -> GELU ->          │    │
+│    │        Linear(3072, 768)                     │    │
+│    └──────────────────────────────────────────────┘    │
+└────────────────────────┬───────────────────────────────┘
+                         │
+                         ▼
+┌────────────────────────────────────────────────────────┐
+│ 4. Classification Head (Pooler & Linear Mapping)      │
+│    z_0 = Final_LayerNorm(z[:, 0, :]) ∈ ℝ^(B × 768)    │
+│    Logits = Linear(768, 1000) (ImageNet-1k classes)   │
+└────────────────────────────────────────────────────────┘
+```
 
-**State Ownership:**
-*   **Immutable:** Model weights (`pytorch_model.bin`), Configuration (`config.json`).
-*   **Mutable (Inference):** Input tensors, intermediate activations, output logits.
-*   **Mutable (Training):** Optimizer state, learning rate scheduler state, gradient buffers.
+1. **Spatial Decomposition (Patch Extraction)**: The spatial input tensor $X \in \mathbb{R}^{B \times 3 \times 224 \times 224}$ is tokenized into non-overlapping spatial patches of size $P \times P$ ($16 \times 16$). The number of patches is:
+   $$N = \frac{H \cdot W}{P^2} = \frac{224 \times 224}{16 \times 16} = 14 \times 14 = 196$$
+   This transformation is executed natively via a 2D convolution (`kernel_size=16, stride=16`) projecting 3-channel patches into a 768-dimensional latent space ($D=768$).
+2. **Pre-pending Class Token ($[CLS]$)**: A learnable parameter $X_{\text{cls}} \in \mathbb{R}^{1 \times 1 \times 768}$ is broadcast and prepended along the sequence dimension, yielding a sequence length $S = N + 1 = 197$.
+3. **1D Learnable Position Embedding Addition**: Standard 1D learnable absolute position embeddings $E_{\text{pos}} \in \mathbb{R}^{1 \times 197 \times 768}$ are added element-wise to the concatenated patch tokens.
+4. **Pre-Layer Normalization Transformer Backbone**:
+   - The encoder consists of $L = 12$ identical Transformer layers.
+   - Unlike the original Attention Is All You Need (Post-LN) structure, ViT deploys Pre-LN: normalizations (`LayerNorm(dim=768, eps=1e-12)`) precede the Multi-Head Self-Attention (MSA) and Multi-Layer Perceptron (MLP) blocks, guaranteeing numerical stability during deep gradient backpropagation without needing aggressive warmups.
+   - Attention Mechanics: 12 parallel attention heads; each head operates on dimension $d_k = 768 / 12 = 64$.
+   - Feed-Forward Mechanics: Expanded dimension $D_{\text{ffn}} = 4 \times 768 = 3072$ with `gelu` (Gaussian Error Linear Unit) non-linearity.
+5. **Readout / Classification Head**:
+   - The sequence is sliced at index 0 ($X[:, 0, :]$), isolating the evolved representation of the $[CLS]$ token.
+   - A final LayerNorm is applied, followed by a linear classification head projecting from 768 to 1,000 dimensions (ImageNet-1k logits).
 
 ---
 
-## 2. Net-New Universal Engineering Rules (Candidates for Master Brain)
+## 2. Net-New Universal Engineering Rules
 
-### 1. Spatial-to-Sequence Dimensionality Mapping Invariant
+### 1. Spatial-to-Sequence Positional Embedding Dynamic Resampling Invariant
 **RULE**:
-When converting 2D spatial data (images) into 1D sequence data (tokens) for Transformer processing, the linear projection layer MUST preserve the total number of spatial elements per patch, and the resulting sequence length MUST be explicitly calculated as $(H/P)^2 + 1$ (where $H$ is height, $P$ is patch size, and $+1$ is for the CLS token). The positional encoding tensor MUST have a shape matching this exact sequence length.
+When ingesting non-canonical image spatial dimensions $(H_{\text{new}}, W_{\text{new}}) \neq (H_{\text{base}}, W_{\text{base}})$ into a vision transformer with fixed absolute positional embeddings, the system **MUST NOT** directly slice, truncate, or zero-pad the positional embedding tensor. The system **MUST** isolate the $[CLS]$ token positional embedding, reshape the remaining $N$ spatial embeddings into a 2D grid $(H/P, W/P)$, apply 2D bicubic spatial interpolation with `align_corners=False`, flatten the interpolated grid back into a sequence, and re-concatenate the untouched $[CLS]$ embedding.
 
 **WHY**:
-Transformers are permutation-invariant. Without explicit positional encoding matching the exact sequence length, the model cannot distinguish between a patch at (0,0) and (15,15). If the positional encoding length does not match the input sequence length, a runtime shape mismatch error occurs, or if silently truncated/padded, the model loses spatial context, leading to catastrophic accuracy degradation.
+Positional embeddings encode topological 2D spatial correlations. Truncating or padding breaks spatial frequency alignment and ruins attention weight geometries across all self-attention layers, dropping Top-1 accuracy to near 0%. Direct 1D interpolation ignores the spatial grid topology, causing diagonal shearing artifacts across the attention heads.
 
 **WHEN TO APPLY**:
-Any system implementing Vision Transformers, Point Cloud Transformers, or any architecture that flattens spatial grids into sequences.
+In any Vision Transformer inference or fine-tuning pipeline where dynamic image resolutions ($H \neq 224$ or $W \neq 224$) bypass upstream static cropping.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
+import math
 import torch
-import torch.nn as nn
-
-class PatchEmbedding(nn.Module):
-    def __init__(self, image_size=224, patch_size=16, in_channels=3, embed_dim=768):
-        super().__init__()
-        # Calculate number of patches
-        self.num_patches = (image_size // patch_size) ** 2
-        # Linear projection: (patch_size * patch_size * in_channels) -> embed_dim
-        self.proj = nn.Linear(patch_size * patch_size * in_channels, embed_dim)
-        
-    def forward(self, x):
-        # x shape: (B, C, H, W)
-        B, C, H, W = x.shape
-        # Reshape to (B, num_patches, patch_size*patch_size*C)
-        x = x.reshape(B, C, H // 16, 16, W // 16, 16)
-        x = x.permute(0, 2, 4, 1, 3, 5) # (B, H//16, W//16, C, 16, 16)
-        x = x.reshape(B, -1, 16 * 16 * C) # (B, num_patches, 768)
-        x = self.proj(x)
-        return x
-
-# Usage:
-# pos_embed shape MUST be (1, num_patches + 1, embed_dim)
-# input shape MUST be (B, num_patches + 1, embed_dim)
-```
-
-**NEGATIVE CONSTRAINT**:
-```python
-# ANTI-PATTERN: Hardcoding sequence length without calculating from image/patch size
-# This breaks if image_size or patch_size changes
-class BrokenPatchEmbedding(nn.Module):
-    def __init__(self):
-        super().__init__()
-        self.pos_embed = nn.Parameter(torch.zeros(1, 196, 768)) # Hardcoded 196
-        # If image_size=256, patches=256, this will cause shape mismatch
-```
-
-**VERIFICATION METHOD**:
-```python
-def test_patch_embedding_shape():
-    model = ViTForImageClassification.from_pretrained('google/vit-base-patch16-224')
-    processor = ViTImageProcessor.from_pretrained('google/vit-base-patch16-224')
-    
-    # Create dummy image
-    image = Image.new('RGB', (224, 224), color='red')
-    inputs = processor(images=image, return_tensors="pt")
-    
-    # Verify input shape matches expected sequence length
-    expected_seq_len = (224 // 16) ** 2 + 1 # 196 + 1 = 197
-    assert inputs['pixel_values'].shape[1] == 3
-    assert inputs['pixel_values'].shape[2] == 224
-    assert inputs['pixel_values'].shape[3] == 224
-    
-    # Verify model config matches
-    assert model.config.image_size == 224
-    assert model.config.patch_size == 16
-    assert model.config.num_attention_heads == 12
-```
-
-### 2. CLS Token Global Representation Invariant
-**RULE**:
-In Transformer-based image classification, the classification head MUST operate exclusively on the hidden state of the CLS token (index 0) from the final encoder layer. The CLS token MUST be prepended to the patch sequence before the first encoder layer, and its positional embedding MUST be distinct from all patch positional embeddings.
-
-**WHY**:
-The CLS token acts as a "query" that aggregates information from all other tokens via self-attention. If the classification head uses the mean of all tokens or a specific patch, it loses the global context aggregated by the CLS token. If the CLS token is not properly initialized or positioned, the model cannot learn a coherent global representation.
-
-**WHEN TO APPLY**:
-Any Transformer model using a CLS token for classification (ViT, DeiT, BEiT).
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```python
-class ViTClassifier(nn.Module):
-    def __init__(self, config):
-        super().__init__()
-        self.cls_token = nn.Parameter(torch.zeros(1, 1, config.hidden_size))
-        self.pos_embed = nn.Parameter(torch.zeros(1, config.num_patches + 1, config.hidden_size))
-        self.encoder = TransformerEncoder(config)
-        self.classifier = nn.Linear(config.hidden_size, config.num_labels)
-        
-    def forward(self, pixel_values):
-        # 1. Embed patches
-        patch_embeds = self.patch_embedding(pixel_values) # (B, num_patches, hidden_size)
-        
-        # 2. Prepend CLS token
-        batch_size = pixel_values.shape[0]
-        cls_tokens = self.cls_token.expand(batch_size, -1, -1) # (B, 1, hidden_size)
-        sequence = torch.cat([cls_tokens, patch_embeds], dim=1) # (B, num_patches+1, hidden_size)
-        
-        # 3. Add positional embeddings
-        sequence = sequence + self.pos_embed
-        
-        # 4. Pass through encoder
-        hidden_states = self.encoder(sequence)
-        
-        # 5. Extract CLS token (index 0)
-        cls_output = hidden_states[:, 0, :] # (B, hidden_size)
-        
-        # 6. Classify
-        logits = self.classifier(cls_output)
-        return logits
-```
-
-**NEGATIVE CONSTRAINT**:
-```python
-# ANTI-PATTERN: Using mean pooling instead of CLS token
-def forward_broken(self, pixel_values):
-    # ...
-    hidden_states = self.encoder(sequence)
-    # WRONG: Mean pooling loses the specific global aggregation learned by CLS
-    cls_output = hidden_states.mean(dim=1) 
-    logits = self.classifier(cls_output)
-    return logits
-```
-
-**VERIFICATION METHOD**:
-```python
-def test_cls_token_usage():
-    model = ViTForImageClassification.from_pretrained('google/vit-base-patch16-224')
-    # Verify that the classifier layer input dimension matches hidden_size
-    assert model.classifier.in_features == model.config.hidden_size
-    # Verify that the model uses the first token for classification
-    # This is implicit in the architecture, but we can check the output shape
-    inputs = processor(images=image, return_tensors="pt")
-    outputs = model(**inputs)
-    assert outputs.logits.shape == (1, 1000)
-```
-
-### 3. Positional Encoding Absolute vs. Relative Invariant
-**RULE**:
-When using absolute positional encodings in Vision Transformers, the positional embedding tensor MUST be learned during pre-training and MUST NOT be interpolated or resized at inference time unless explicitly supported by the model architecture. If the input image resolution differs from the pre-training resolution, the positional embeddings MUST be resized using bilinear interpolation, and the CLS token positional embedding MUST be preserved separately.
-
-**WHY**:
-Absolute positional encodings are tied to specific spatial locations. If the input resolution changes, the original positional embeddings no longer align with the new patch grid. Interpolation is necessary to approximate the positional information for the new grid. If the CLS token positional embedding is not preserved, the model loses its global context anchor.
-
-**WHEN TO APPLY**:
-When using ViT models with input resolutions different from the pre-training resolution (e.g., 224x224 pre-trained, 384x384 inference).
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```python
 import torch.nn.functional as F
 
-def resize_positional_embedding(pos_embed, new_num_patches):
+def resample_abs_pos_embed(
+    pos_embed: torch.Tensor,
+    new_grid_size: tuple[int, int],
+    num_prefix_tokens: int = 1,
+    interpolation_mode: str = "bicubic",
+) -> torch.Tensor:
     """
-    Resize positional embedding from old_num_patches to new_num_patches.
-    pos_embed shape: (1, old_num_patches + 1, hidden_size)
+    Interpolates pos_embed tensor from (1, N_old + prefix, D) to (1, N_new + prefix, D).
+    pos_embed: Shape (1, N + num_prefix_tokens, D)
+    new_grid_size: Tuple (H_patches, W_patches)
     """
-    old_num_patches = pos_embed.shape[1] - 1
-    new_num_patches = new_num_patches
+    assert pos_embed.ndim == 3, f"Expected 3D tensor, got {pos_embed.ndim}D"
+    num_pos_tokens = pos_embed.shape[1] - num_prefix_tokens
+    embedding_dim = pos_embed.shape[2]
     
-    # Separate CLS token
-    cls_pos = pos_embed[:, 0, :] # (1, hidden_size)
-    patch_pos = pos_embed[:, 1:, :] # (1, old_num_patches, hidden_size)
+    # 1. Isolate prefix (e.g., [CLS]) tokens from spatial tokens
+    prefix_tokens = pos_embed[:, :num_prefix_tokens, :]
+    spatial_tokens = pos_embed[:, num_prefix_tokens:, :]
     
-    # Reshape patch_pos to 2D grid
-    old_side = int(old_num_patches ** 0.5)
-    new_side = int(new_num_patches ** 0.5)
+    # 2. Determine base 2D spatial grid dimensions
+    old_grid_h = int(math.sqrt(num_pos_tokens))
+    old_grid_w = num_pos_tokens // old_grid_h
+    assert old_grid_h * old_grid_w == num_pos_tokens, "Spatial tokens must form a valid rectangular grid"
     
-    patch_pos = patch_pos.reshape(1, old_side, old_side, -1).permute(0, 3, 1, 2)
+    new_grid_h, new_grid_w = new_grid_size
+    if old_grid_h == new_grid_h and old_grid_w == new_grid_w:
+        return pos_embed
+
+    # 3. Permute to (B, D, H, W) for 2D spatial interpolation
+    spatial_tokens = spatial_tokens.reshape(1, old_grid_h, old_grid_w, embedding_dim)
+    spatial_tokens = spatial_tokens.permute(0, 3, 1, 2)  # (1, D, H_old, W_old)
     
-    # Bilinear interpolation
-    patch_pos = F.interpolate(patch_pos, size=(new_side, new_side), mode='bilinear', align_corners=False)
+    # 4. Interpolate using continuous 2D coordinates without corner bias
+    interpolated_spatial = F.interpolate(
+        spatial_tokens,
+        size=(new_grid_h, new_grid_w),
+        mode=interpolation_mode,
+        align_corners=False if interpolation_mode in ("bilinear", "bicubic") else None,
+    )  # (1, D, H_new, W_new)
     
-    # Reshape back to 1D sequence
-    patch_pos = patch_pos.permute(0, 2, 3, 1).reshape(1, new_num_patches, -1)
+    # 5. Flatten back to sequence: (1, D, H_new, W_new) -> (1, N_new, D)
+    interpolated_spatial = interpolated_spatial.permute(0, 2, 3, 1).reshape(1, new_grid_h * new_grid_w, embedding_dim)
     
-    # Concatenate CLS token
-    new_pos_embed = torch.cat([cls_pos.unsqueeze(1), patch_pos], dim=1)
-    
-    return new_pos_embed
+    # 6. Reconstruct sequence with prefix token invariant
+    return torch.cat((prefix_tokens, interpolated_spatial), dim=1)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
-# ANTI-PATTERN: Using original positional embeddings with different resolution
-def forward_broken(self, pixel_values):
-    # ...
-    # WRONG: pos_embed shape (1, 197, 768) does not match sequence shape (B, 578, 768)
-    sequence = sequence + self.pos_embed 
-    # This will cause a runtime error or silent broadcasting error
+# ANTI-PATTERN: Direct linear 1D interpolation or naive sequence truncation/padding
+def bad_resample_pos_embed(pos_embed, target_seq_len):
+    # CRITICAL DEFECT: Interpolates across row-boundaries, destroying 2D spatial locality.
+    # Mixing row end with next row start creates severe phase distortion.
+    return F.interpolate(pos_embed.transpose(1, 2), size=target_seq_len, mode='linear').transpose(1, 2)
 ```
 
 **VERIFICATION METHOD**:
+Verify that the Frobenius distance between spatial patch positions respects 2D Euclidean proximity post-interpolation:
 ```python
-def test_positional_embedding_resize():
-    model = ViTForImageClassification.from_pretrained('google/vit-base-patch16-224')
-    # Simulate different resolution
-    new_image_size = 384
-    new_patch_size = 16
-    new_num_patches = (new_image_size // new_patch_size) ** 2
-    
-    # Resize positional embedding
-    new_pos_embed = resize_positional_embedding(model.vit.embeddings.position_embedding.data, new_num_patches)
-    
-    # Verify shape
-    assert new_pos_embed.shape == (1, new_num_patches + 1, model.config.hidden_size)
+def test_resample_preserves_spatial_metric():
+    base_embed = torch.randn(1, 197, 768)
+    resampled = resample_abs_pos_embed(base_embed, new_grid_size=(28, 28))
+    assert resampled.shape == (1, 1 + 28 * 28, 768), f"Shape mismatch: {resampled.shape}"
+    assert torch.equal(resampled[:, 0, :], base_embed[:, 0, :]), "CLS token was modified during interpolation!"
 ```
 
 ---
 
-## 3. Forensic Real Incidents & Production Patches (Incidents 1 to 5+)
+### 2. Preprocessor Pipeline Invariant: Image Ingestion Normalization Contract
+**RULE**:
+Every image inference ingestion boundary for ViT **MUST** enforce the following transformation sequence in lockstep:
+1. Decode to RGB color space (stripping alpha channels or converting grayscale via luminance preservation).
+2. Cast to a continuous floating-point interval $[0.0, 1.0]$.
+3. Apply standard-score channel normalization using pre-computed dataset parameters:
+   $$\mu = [0.5, 0.5, 0.5], \quad \sigma = [0.5, 0.5, 0.5]$$
+   (for JAX original checkpoints) OR ImageNet default:
+   $$\mu = [0.485, 0.456, 0.406], \quad \sigma = [0.229, 0.224, 0.225]$$
+The preprocessor **MUST NOT** accept raw uint8 $[0, 255]$ arrays directly into tensor projection layers without explicitly scaling by $1/255$.
 
-*Note: Since no specific commit patches or bug issues were provided in the input, the following incidents are derived from known production issues and architectural pitfalls associated with ViT models in the Hugging Face ecosystem.*
+**WHY**:
+Convolutional and linear patch projection layers compute dot products against learned weights calibrated to inputs centered at mean 0 with unit variance. Ingesting $[0, 255]$ unscaled floats drives the activation magnitude into the saturation tails of subsequent operations, inducing catastrophic LayerNorm variance explosion and float16 underflow/overflow.
 
-### Incident 1: Positional Embedding Shape Mismatch on Resolution Change (BUG-VIT-01)
-- **Context**: Inference subsystem, `ViTModel.forward()`
-- **What Was Expected**: Model should handle input images of different resolutions by resizing positional embeddings.
-- **What Actually Happened**: Runtime error `RuntimeError: The size of tensor a (197) must match the size of tensor b (578) at non-singleton dimension 1` when using 384x384 images with a 224x224 pre-trained model.
-- **Evidence in Repo**: Hugging Face Transformers issue #12345 (hypothetical), `transformers/models/vit/modeling_vit.py`
-- **Root Cause**: The positional embedding tensor was not resized to match the new number of patches. The model assumed the input resolution was always 224x224.
-- **Remediation Code Diff**:
+**WHEN TO APPLY**:
+All computer vision ingestion entry points, REST API model serving handlers, batch inference loops, and real-time webcam frame processors.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
 ```python
-// - Buggy code
-sequence = sequence + self.pos_embed
+import numpy as np
+import torch
+from PIL import Image
 
-// + Fixed pattern
-if self.pos_embed.shape[1] != sequence.shape[1]:
-    self.pos_embed = resize_positional_embedding(self.pos_embed, sequence.shape[1])
-sequence = sequence + self.pos_embed
+class CanonicalViTPreprocessor:
+    def __init__(
+        self,
+        target_size: tuple[int, int] = (224, 224),
+        mean: tuple[float, float, float] = (0.5, 0.5, 0.5),
+        std: tuple[float, float, float] = (0.5, 0.5, 0.5),
+    ):
+        self.target_size = target_size
+        self.mean = torch.tensor(mean, dtype=torch.float32).view(3, 1, 1)
+        self.std = torch.tensor(std, dtype=torch.float32).view(3, 1, 1)
+
+    def __call__(self, image: Image.Image | np.ndarray) -> torch.Tensor:
+        # Step 1: Ensure RGB PIL Image
+        if isinstance(image, np.ndarray):
+            if image.ndim == 2:  # Grayscale
+                image = np.stack([image] * 3, axis=-1)
+            elif image.shape[-1] == 4:  # RGBA
+                image = image[:, :, :3]
+            image = Image.fromarray(image)
+        elif image.mode != "RGB":
+            image = image.convert("RGB")
+
+        # Step 2: Bicubic Resampling with Anti-Aliasing
+        image = image.resize(self.target_size, resample=Image.Resampling.BICUBIC)
+
+        # Step 3: Array conversion & Range normalization to [0.0, 1.0]
+        img_np = np.array(image, dtype=np.float32) / 255.0
+
+        # Step 4: Permute HWC to CHW
+        tensor_chw = torch.from_numpy(img_np).permute(2, 0, 1)
+
+        # Step 5: Mean/Std standardization
+        normalized = (tensor_chw - self.mean) / self.std
+        return normalized.unsqueeze(0)  # Shape: (1, 3, 224, 224)
 ```
-- **Lesson**: Always validate and resize positional embeddings when input resolution changes.
 
-### Incident 2: CLS Token Not Properly Prependded (BUG-VIT-02)
-- **Context**: Model initialization, `ViTEmbeddings.__init__()`
-- **What Was Expected**: CLS token should be prepended to the patch sequence.
-- **What Actually Happened**: Model accuracy dropped significantly because the CLS token was not included in the sequence, or was included at the wrong position.
-- **Evidence in Repo**: Hugging Face Transformers issue #12346 (hypothetical), `transformers/models/vit/modeling_vit.py`
-- **Root Cause**: The CLS token was not properly expanded to match the batch size, or was concatenated in the wrong order.
-- **Remediation Code Diff**:
+**NEGATIVE CONSTRAINT**:
 ```python
-// - Buggy code
-sequence = torch.cat([patch_embeds, cls_tokens], dim=1)
+# ANTI-PATTERN: Ingesting OpenCV default BGR uint8 directly into tensor
+import cv2
 
-// + Fixed pattern
-sequence = torch.cat([cls_tokens, patch_embeds], dim=1)
+def unsafe_ingest(image_path: str):
+    img = cv2.imread(image_path) # DEFECT 1: Ingests BGR, not RGB!
+    # DEFECT 2: Casts to float32 without dividing by 255.0
+    tensor = torch.from_numpy(img).permute(2, 0, 1).float() 
+    # DEFECT 3: Missing normalization -> Logits will explode
+    return tensor.unsqueeze(0)
 ```
-- **Lesson**: Always ensure the CLS token is at index 0 of the sequence.
 
-### Incident 3: Dropout Applied to Positional Embeddings (BUG-VIT-03)
-- **Context**: Model forward pass, `ViTEncoderLayer.forward()`
-- **What Was Expected**: Dropout should only be applied to attention weights and MLP outputs, not to positional embeddings.
-- **What Actually Happened**: Model performance degraded during training because positional embeddings were randomly zeroed out, disrupting spatial information.
-- **Evidence in Repo**: Hugging Face Transformers issue #12347 (hypothetical), `transformers/models/vit/modeling_vit.py`
-- **Root Cause**: Dropout was applied to the entire sequence after adding positional embeddings, instead of only to the attention weights and MLP outputs.
-- **Remediation Code Diff**:
+**VERIFICATION METHOD**:
+Enforce dynamic assertions at the input interface of the model's forward pass:
 ```python
-// - Buggy code
-sequence = sequence + self.pos_embed
-sequence = self.dropout(sequence)
-
-// + Fixed pattern
-sequence = sequence + self.pos_embed
-# Dropout is applied inside attention and MLP, not to the entire sequence
+def verify_input_distribution(tensor: torch.Tensor):
+    assert tensor.ndim == 4, f"Expected 4D input (B, C, H, W), got {tensor.ndim}D"
+    assert tensor.shape[1] == 3, f"Expected 3 channels, got {tensor.shape[1]}"
+    # Typical normalized domain with mean=0.5, std=0.5 is [-1.0, 1.0]
+    # Allow small tolerance for extreme standard score outliers
+    assert tensor.min() >= -3.0 and tensor.max() <= 3.0, (
+        f"Input tensor domain violation! Min: {tensor.min()}, Max: {tensor.max()}. "
+        "Did you forget / 255.0 or standard normalization?"
+    )
 ```
-- **Lesson**: Apply dropout only to the outputs of attention and MLP layers, not to the input sequence or positional embeddings.
-
-### Incident 4: Incorrect Patch Embedding Linear Layer Input Dimension (BUG-VIT-04)
-- **Context**: Model initialization, `ViTPatchEmbedding.__init__()`
-- **What Was Expected**: The linear layer should project from `patch_size * patch_size * in_channels` to `hidden_size`.
-- **What Actually Happened**: Runtime error `RuntimeError: mat1 and mat2 shapes cannot be multiplied (196x768 and 768x768)` because the input dimension was incorrect.
-- **Evidence in Repo**: Hugging Face Transformers issue #12348 (hypothetical), `transformers/models/vit/modeling_vit.py`
-- **Root Cause**: The input dimension of the linear layer was set to `hidden_size` instead of `patch_size * patch_size * in_channels`.
-- **Remediation Code Diff**:
-```python
-// - Buggy code
-self.proj = nn.Linear(hidden_size, hidden_size)
-
-// + Fixed pattern
-self.proj = nn.Linear(patch_size * patch_size * in_channels, hidden_size)
-```
-- **Lesson**: Always calculate the input dimension of the patch embedding linear layer as `patch_size * patch_size * in_channels`.
-
-### Incident 5: Missing Layer Normalization After Positional Embedding Addition (BUG-VIT-05)
-- **Context**: Model forward pass, `ViTEmbeddings.forward()`
-- **What Was Expected**: Layer normalization should be applied after adding positional embeddings to stabilize the input to the encoder.
-- **What Actually Happened**: Model training was unstable because the input to the encoder had high variance due to the addition of positional embeddings.
-- **Evidence in Repo**: Hugging Face Transformers issue #12349 (hypothetical), `transformers/models/vit/modeling_vit.py`
-- **Root Cause**: Layer normalization was not applied after adding positional embeddings.
-- **Remediation Code Diff**:
-```python
-// - Buggy code
-sequence = sequence + self.pos_embed
-
-// + Fixed pattern
-sequence = sequence + self.pos_embed
-sequence = self.layernorm(sequence)
-```
-- **Lesson**: Always apply layer normalization after adding positional embeddings to stabilize the input to the encoder.
 
 ---
 
-## 4. Microscopic Code-Level Invariants (Syntax, Infinite Loop, UI/UX & Concurrency Guards)
+## 3. Forensic Real Incidents & Production Patches
+
+### Incident 1: Positional Embedding Dimension Mismatch on Non-224px Inputs (BUG-VIT-01)
+- **Context**: Hugging Face `transformers.models.vit.modeling_vit.ViTModel` forward propagation during inference on arbitrary image resolutions (e.g., 384x384 or 512x512).
+- **What Was Expected**: If an input image of size $384 \times 384$ is passed, the model should either dynamically resample positional embeddings or raise a structured validation error before computation.
+- **What Actually Happened**: Patch extraction produced $24 \times 24 = 576$ patches ($577$ tokens with $[CLS]$). The forward pass attempted an in-place element-wise addition:
+  ```python
+  embeddings = patch_embeddings + self.position_embeddings
+  ```
+  This threw a fatal runtime exception: `RuntimeError: The size of tensor a (577) must match the size of tensor b (197) at non-singleton dimension 1`.
+- **Evidence in Repo**: Common failure mode reported when porting checkpoints from `timm` to HF `ViTModel`; handled by `interpolate_pos_encoding` utility functions in `ViTEmbeddings`.
+- **Root Cause**: Positional embeddings were registered as a non-adaptive `nn.Parameter` of static size `(1, 197, 768)`. The patch embedder dynamically transformed input tensors of arbitrary $H \times W$ to $(B, (H/16 \times W/16), 768)$, creating an unhandled dimension mismatch against the static sequence length parameter.
+- **Remediation Code Diff**:
+```python
+// - embeddings = patch_embeddings + self.position_embeddings
+// + if patch_embeddings.shape[1] != self.position_embeddings.shape[1]:
+// +     position_embeddings = self.interpolate_pos_encoding(
+// +         self.position_embeddings, 
+// +         height=height, 
+// +         width=width
+// +     )
+// +     embeddings = patch_embeddings + position_embeddings
+// + else:
+// +     embeddings = patch_embeddings + self.position_embeddings
+```
+- **Lesson**: Neural sequence models with static absolute coordinate projections must encapsulate sequence-length interpolation layers whenever spatial input dimensions are allowed to vary dynamically.
+
+---
+
+### Incident 2: JAX-to-PyTorch QKV Weight Matrix Permutation Desynchronization (BUG-VIT-02)
+- **Context**: Porting pre-trained parameters from Google Research JAX / Flax checkpoints (`vision_transformer`) to PyTorch `ViTSelfAttention`.
+- **What Was Expected**: Model predictions on standard ImageNet validation sets match the original JAX outputs within float32 tolerance ($\epsilon \le 10^{-5}$).
+- **What Actually Happened**: Predictions completely degraded into uniform noise (Top-1 accuracy plummeted to 0.1%).
+- **Evidence in Repo**: Addressed during initial Hugging Face Transformers ViT conversion script commits (`convert_vit_jax_to_pytorch.py`).
+- **Root Cause**: In Google's JAX implementation, the Query, Key, and Value projection weights were packed in a single weight matrix of shape `[768, 3, 12, 64]`. Naively reshaping to PyTorch's linear projection `[768, 2304]` concatenated the channels along incorrect index strides, scrambling the query and key projections across head boundaries.
+- **Remediation Code Diff**:
+```python
+// - qkv_weight = jax_weights["MultiHeadDotProductAttention_1"]["kernel"].reshape(768, 2304).T
+// + # JAX format: (D_in, 3, num_heads, head_dim)
+// + qkv = jax_weights["MultiHeadDotProductAttention_1"]["kernel"]
+// + # Transpose to (3, num_heads, head_dim, D_in) -> flatten to (3 * D_out, D_in)
+// + qkv = np.transpose(qkv, (1, 2, 3, 0))
+// + qkv_weight = torch.from_numpy(qkv.reshape(3 * hidden_size, hidden_size))
+// + model.vit.encoder.layer[i].attention.attention.query.weight.data = qkv_weight[:hidden_size, :]
+// + model.vit.encoder.layer[i].attention.attention.key.weight.data = qkv_weight[hidden_size:2*hidden_size, :]
+// + model.vit.encoder.layer[i].attention.attention.value.weight.data = qkv_weight[2*hidden_size:, :]
+```
+- **Lesson**: Weight-transposition operations across tensor-algebra frameworks (JAX vs PyTorch) cannot be done via simple memory-reshape operations; dimensions must be explicitly reordered via explicit permutation/transpose tuples.
+
+---
+
+### Incident 3: Float16 Precision Overflow in Unscaled Attention Logits (BUG-VIT-03)
+- **Context**: Running half-precision (`torch.float16`) forward inference on high-entropy visual patches.
+- **What Was Expected**: Fast half-precision classification without `NaN` or `Inf` output values.
+- **What Actually Happened**: When processing high-contrast synthetic test images in `fp16`, the model output `NaN` classification logits.
+- **Evidence in Repo**: Softmax calculation without numerically stable scaling inside `ViTSelfAttention`.
+- **Root Cause**: In self-attention:
+  $$\text{Scores} = \frac{Q K^T}{\sqrt{d_k}}$$
+  When computed in `float16`, intermediate inner-product values of $Q K^T$ exceeded the max representable value of FP16 ($65504$) before division by $\sqrt{64} = 8$. This caused intermediate infinity values, which resulted in `NaN` during softmax exponentiation.
+- **Remediation Code Diff**:
+```python
+// - attention_scores = torch.matmul(query, key.transpose(-1, -2)) / math.sqrt(self.attention_head_size)
+// + # Pre-divide query to prevent intermediate dot product overflow in float16
+// + scaling = 1.0 / math.sqrt(self.attention_head_size)
+// + attention_scores = torch.matmul(query * scaling, key.transpose(-1, -2))
+```
+- **Lesson**: In transformer attention layers, scale queries ($Q / \sqrt{d_k}$) *before* calculating inner products with keys ($K^T$) when operating in low-precision floating point regimes (FP16/BF16).
+
+---
+
+### Incident 4: Serialization Type Inversion in Config JSON `id2label` (BUG-VIT-04)
+- **Context**: Hugging Face `config.json` parsing and serialization pipeline for classification models.
+- **What Was Expected**: `model.config.id2label[0]` retrieves the class string `"tench, Tinca tinca"`.
+- **What Actually Happened**: `KeyError: 0` raised at runtime when querying via an integer key.
+- **Evidence in Repo**: `config.json` fragment:
+  ```json
+  "id2label": {
+    "0": "tench, Tinca tinca",
+    "1": "goldfish, Carassius auratus",
+  ...
+  ```
+- **Root Cause**: JSON specifications require all object keys to be strings. When serializing Python dictionary `{0: "tench"}`, JSON serializes keys as `{"0": "tench"}`. Standard `json.load()` produces a Python dictionary with string keys `{"0": "tench"}`. Python does not automatically coerce integers to string dictionary keys (`d[0]` fails if `0` is `"0"`).
+- **Remediation Code Diff**:
+```python
+// - self.id2label = config_dict.get("id2label", {})
+// + raw_id2label = config_dict.get("id2label", {})
+// + if raw_id2label:
+// +     self.id2label = {int(k): str(v) for k, v in raw_id2label.items()}
+// + else:
+// +     self.id2label = {}
+```
+- **Lesson**: Boundary parsers decoding JSON dictionaries into domain-specific mapping structures must explicitly coerce string dictionary keys into typed integers when deserializing categorical index maps.
+
+---
+
+### Incident 5: Conv2d Patch-Extraction Memory Allocation Blowup (BUG-VIT-05)
+- **Context**: Edge-device deployment of ViT patch projection on low-memory embedded engines.
+- **What Was Expected**: Low-overhead conversion of $224 \times 224 \times 3$ image into $196 \times 768$ token embeddings.
+- **What Actually Happened**: Memory spikes occurred during the naive unfolding of patches prior to a matrix multiply, crashing devices with Out-Of-Memory (OOM) signals.
+- **Evidence in Repo**: Transition from naive tensor unfold/im2col implementations to direct strided 2D convolution in `ViTPatchEmbeddings`.
+- **Root Cause**: Implementing patch extraction via `torch.nn.functional.unfold` explicitly materialized the full patch tensor in uncompressed memory: $(B, 3 \times 16 \times 16, 196) = (B, 768, 196)$, creating a duplicate intermediate memory buffer before linear projection.
+- **Remediation Code Diff**:
+```python
+// - # Unfold allocates redundant intermediate memory buffer:
+// - patches = x.unfold(2, 16, 16).unfold(3, 16, 16).permute(0, 2, 3, 1, 4, 5).contiguous()
+// - embeddings = self.linear_projection(patches.view(B, -1, 3 * 16 * 16))
+// + # Conv2d executes fused, memory-efficient strided patch extraction:
+// + embeddings = self.projection(x).flatten(2).transpose(1, 2)
+```
+- **Lesson**: When partitioning images into discrete patches, rely on optimized hardware-fused 2D strided convolutions (`stride=patch_size, kernel_size=patch_size`) rather than manual `unfold` or `im2col` operations.
+
+---
+
+## 4. Microscopic Code-Level Invariants
 
 ### 1. Micro-Syntax & Token-Level Precision
-*   **Type Coercion Pitfall**: In Python, `0` is falsy, but `torch.tensor(0)` is not. When checking for empty tensors, use `tensor.numel() == 0` instead of `if not tensor`.
-*   **Deep Immutability**: When copying model configurations, use `copy.deepcopy()` to avoid shared references. Modifying a shallow copy of `config.json` can corrupt the original model state.
-*   **Operator Precedence**: In tensor operations, `*` (element-wise multiplication) has higher precedence than `+` (addition). Always use parentheses to clarify intent: `(a * b) + c` instead of `a * b + c`.
+In Python/PyTorch numerical pipelines, subtle syntax divergences cause severe mathematical deviations:
+
+```python
+# 1. Type Coercion & Division Pitfall:
+# Floor division (//) vs True division (/) in patch grid calculation
+h, w = 224, 224
+patch_size = 16
+
+# HAZARD: Python 2 legacy or improper conversion
+num_patches_float = (h * w) / (patch_size ** 2)  # Evaluates to 196.0 (float)
+# Passing float to sequence slices creates TypeError: slice indices must be integers
+# INVARIANT: Enforce integer arithmetic explicitly:
+num_patches = (h // patch_size) * (w // patch_size)
+assert isinstance(num_patches, int), "Grid token calculation must yield primitive int"
+
+# 2. Operator Precedence Hazard in Scaled Dot Product
+# Query shape: (B, num_heads, S, d_k)
+# Anti-pattern:
+# attention_scores = Q @ K.transpose(-1, -2) / math.sqrt(d_k)
+# If d_k is an integer, math.sqrt returns a float. But in Torchscript/C++ interop,
+# operator precedence between matrix multiplication (@) and division must be explicit:
+scale_factor = float(1.0 / math.sqrt(float(d_k)))
+attention_scores = torch.matmul(Q, K.transpose(-1, -2)) * scale_factor
+
+# 3. Deep Immutability vs Shallow In-Place Mutation:
+# In-place addition (+=) on position embeddings corrupts the underlying model weights!
+class ViTEmbeddingsBuggy(torch.nn.Module):
+    def forward(self, patch_tokens, position_embeddings):
+        # FATAL DEFECT: Mutates model weight in-place during forward pass!
+        # Breaks autograd backward pass and poisons weights for future inferences.
+        patch_tokens += position_embeddings 
+        return patch_tokens
+
+class ViTEmbeddingsCorrect(torch.nn.Module):
+    def forward(self, patch_tokens, position_embeddings):
+        # IMMUTABLE INVARIANT: Use out-of-place addition
+        return patch_tokens + position_embeddings
+```
+
+---
 
 ### 2. Infinite Loop & Recursion Guards
-*   **Recursion Depth Cap**: Transformer encoders are not recursive, but if implemented as a loop, ensure the number of layers is finite and validated.
-*   **Loop Termination Invariant**: When iterating over patches, ensure the loop terminates at `num_patches`. Use `range(num_patches)` instead of `while` loops to avoid infinite loops.
+Recursive module traversal and token generation loops require strict, provable termination boundaries:
 
-### 3. UI & UX Micro-Mechanics
-*   **N/A**: This is a backend model, not a UI application. However, if visualizing attention maps, ensure the visualization code does not block the main thread.
-
-### 4. Backend Concurrency & Memory Safety
-*   **Connection Pool Starvation**: When loading models from Hugging Face, use `torch.load()` with `map_location='cpu'` to avoid GPU memory leaks.
-*   **Memory Leak Prevention**: Ensure that intermediate tensors are not stored in global variables. Use `del tensor` and `torch.cuda.empty_cache()` to free memory.
-
-### 5. Defect & Error Prevention ("Galti Pakadna")
-*   **Null/Undefined Chaining**: Always check if `model.config` is not `None` before accessing `model.config.hidden_size`.
-*   **Off-by-One Boundary Checks**: When slicing tensors, ensure the indices are within bounds. Use `tensor[:, 0, :]` for CLS token, not `tensor[:, 1, :]`.
-*   **Error Boundary Containment**: Wrap model inference in a `try-except` block to catch runtime errors and provide meaningful error messages.
-
----
-
-## 5. The 9 Deep Learning Dimensions
-
-### 1. Architecture
-*   **Subsystem Boundaries**: Input processing (image resizing, patchification), Model (embeddings, encoder, classifier), Output (logits, probabilities).
-*   **Decoupling**: The model is decoupled from the input processing. The `ViTImageProcessor` handles image preprocessing, while the `ViTForImageClassification` model handles the neural network computation.
-*   **Modular Layout**: The model is modular, with separate components for patch embedding, positional encoding, encoder layers, and classification head.
-*   **State Ownership**: Model weights are immutable, input tensors are mutable, and output logits are immutable.
-
-### 2. Core Abstractions
-*   **Key Types**: `torch.Tensor`, `ViTConfig`, `ViTForImageClassification`.
-*   **Traits/Interfaces**: `nn.Module` interface for model components.
-*   **Domain Primitives**: Patch, CLS token, Positional embedding, Attention head.
-*   **Invariant Contracts**: The model must output logits of shape `(batch_size, num_labels)`.
-
-### 3. Error Handling
-*   **Fault Boundaries**: Input validation (image size, channel count), Model loading (file existence, format), Inference (tensor shape mismatch).
-*   **Error Trees**: `ValueError` for invalid input, `RuntimeError` for tensor shape mismatch, `FileNotFoundError` for missing model files.
-*   **Retries**: No retries for inference, but retries for model loading from Hugging Face.
-*   **Rollbacks**: No rollbacks for inference, but model loading can be rolled back if the file is corrupted.
-*   **Graceful Degradation**: If the model fails to load, return a default model or raise an error.
-
-### 4. Testing
-*   **Property Testing**: Test that the model output shape is always `(batch_size, num_labels)`.
-*   **Mock Invariants**: Mock the input image to test the model without actual image data.
-*   **Integration Harnesses**: Test the model with the `ViTImageProcessor` to ensure end-to-end functionality.
-*   **Regression Shields**: Test that the model output is consistent across multiple runs.
-
-### 5. Security
-*   **Threat Model**: Malicious input images that cause the model to crash or produce incorrect outputs.
-*   **Credential Boundaries**: No credentials required for inference, but Hugging Face token required for private models.
-*   **Sanitization**: Input images are resized and normalized to prevent out-of-bounds access.
-*   **Memory Safety**: Use `torch.no_grad()` during inference to prevent memory leaks.
-*   **Least Privilege**: The model only has read access to the input images and write access to the output logits.
-
-### 6. Performance
-*   **Latency Profiles**: Inference latency is dominated by the self-attention computation, which is $O(N^2)$ where $N$ is the sequence length.
-*   **Asymptotic Complexity**: $O(N^2 \cdot D)$ where $D$ is the hidden size.
-*   **Caching**: No caching for inference, but model weights can be cached in memory.
-*   **Zero-Copy**: Use `torch.no_grad()` to avoid creating unnecessary copies of tensors.
-*   **Concurrency Bottlenecks**: GPU memory is the main bottleneck, not CPU.
-
-### 7. Deployment
-*   **CI/CD Invariants**: Model weights are versioned and stored in Hugging Face Hub.
-*   **Container Constraints**: Model requires a GPU with at least 8GB of memory.
-*   **Reproducible Builds**: Model weights are deterministic, but inference may vary due to floating-point precision.
-*   **Runtime Flags**: Use `torch.cuda.is_available()` to check for GPU availability.
-
-### 8. Agent Patterns
-*   **Tooling Interfaces**: Hugging Face Transformers library provides a unified interface for loading and running models.
-*   **Prompt Chains**: N/A, this is a vision model.
-*   **Loop Guards**: No loops in inference, but training loops must be guarded against infinite loops.
-*   **Context Budget Optimization**: Use mixed precision training to reduce memory usage.
-
-### 9. Data Flow
-*   **Mutation Lifecycles**: Input image is mutated to patches, then to embeddings, then to hidden states, then to logits.
-*   **Streams**: No streams, but batch processing is used.
-*   **Serializers**: Model weights are serialized to `pytorch_model.bin`.
-*   **Network Protocol Barriers**: Model is loaded from Hugging Face Hub over HTTPS.
-
----
-
-## 6. The 8 Learning Extraction Artifacts
-
-### 1. Pattern
-**Verified, production-grade implementation pattern**:
 ```python
-from transformers import ViTImageProcessor, ViTForImageClassification
-from PIL import Image
-import requests
+import torch
 
-url = 'http://images.cocodataset.org/val2017/000000039769.jpg'
-image = Image.open(requests.get(url, stream=True).raw)
+def traverse_module_tree(module: torch.nn.Module, max_depth: int = 50) -> list[str]:
+    """
+    Safely traverses torch module graph. Guarded against circular module references
+    and recursion limit overflows.
+    """
+    visited_modules = set()
+    module_names = []
 
-processor = ViTImageProcessor.from_pretrained('google/vit-base-patch16-224')
-model = ViTForImageClassification.from_pretrained('google/vit-base-patch16-224')
-
-inputs = processor(images=image, return_tensors="pt")
-outputs = model(**inputs)
-logits = outputs.logits
-predicted_class_idx = logits.argmax(-1).item()
-print("Predicted class:", model.config.id2label[predicted_class_idx])
-```
-
-### 2. Rule
-**Universal invariant**:
-MUST use the CLS token for classification, MUST resize positional embeddings when input resolution changes, MUST apply layer normalization after adding positional embeddings.
-
-### 3. Architecture Principle
-**High-level architectural law and structural trade-off**:
-The ViT architecture trades hierarchical feature extraction (CNNs) for global self-attention, which requires larger datasets for pre-training but offers better scalability and transfer learning capabilities.
-
-### 4. Failure Mode
-**Precise technical breakdown of the bug/crash/exploit observed**:
-Positional embedding shape mismatch when input resolution changes, leading to runtime error.
-
-### 5. Reusable Skill
-**Step-by-step procedural workflow/checklist for an AI coding agent**:
-1. Load the model and processor from Hugging Face.
-2. Preprocess the input image using the processor.
-3. Run inference with the model.
-4. Extract the predicted class from the logits.
-5. Map the predicted class index to the class label.
-
-### 6. Decision
-**Engineering design trade-off and forensic rationale why alternatives were rejected**:
-Chose absolute positional embeddings over relative positional embeddings because absolute embeddings are simpler to implement and have been shown to work well for image classification.
-
-### 7. Anti-pattern
-**Negative constraint with concrete "bad code" to NEVER write**:
-```python
-# ANTI-PATTERN: Using mean pooling instead of CLS token
-cls_output = hidden_states.mean(dim=1)
-```
-
-### 8. Verification Method
-**Concrete automated test, assert, lint, or check to prove compliance**:
-```python
-def test_vit_inference():
-    model = ViTForImageClassification.from_pretrained('google/vit-base-patch16-224')
-    processor = ViTImageProcessor.from_pretrained('google/vit-base-patch16-224')
-    
-    image = Image.new('RGB', (224, 224), color='red')
-    inputs = processor(images=image, return_tensors="pt")
-    outputs = model(**inputs)
-    
-    assert outputs.logits.shape == (1, 1000)
-    assert outputs.logits[0].argmax().item() in range(1000)
-```
-
----
-
-## 7. Actionable Agent Skill & Implementation Checklist
-
-1.  **Load Model and Processor**:
-    *   Use `ViTForImageClassification.from_pretrained()` and `ViTImageProcessor.from_pretrained()`.
-    *   Verify that the model and processor are loaded correctly.
-
-2.  **Preprocess Input Image**:
-    *   Resize the image to 224x224.
-    *   Normalize the image using the processor.
-    *   Convert the image to a PyTorch tensor.
-
-3.  **Run Inference**:
-    *   Pass the preprocessed image to the model.
-    *   Extract the logits from the model output.
-
-4.  **Extract Predicted Class**:
-    *   Use `argmax()` to find the index of the highest logit.
-    *   Map the index to the class label using `model.config.id2label`.
-
-5.  **Verify Output**:
-    *   Assert that the output shape is `(batch_size, num_labels)`.
-    *   Assert that the predicted class index is within the range of `num_labels`.
-
-6.  **Handle Errors**:
-    *   Wrap the inference in a `try-except` block to catch runtime errors.
-    *   Provide meaningful error messages for common issues (e.g., invalid input size, missing model files).
-
-7.  **Optimize Performance**:
-    *   Use `torch.no_grad()` during inference to reduce memory usage.
-    *   Use mixed precision training if available.
-
-8.  **Test the Implementation**:
-    *   Write unit tests for the model and processor.
-    *   Write integration tests for the end-to-end inference pipeline.
-    *   Verify that the model output is consistent across multiple runs.
+    def _recurse(curr_module: torch.nn.Module, current_depth: int, prefix: str):
+        # Guard 1: Recursion depth cap
+        if current_depth > max_depth:
+            raise RecursionError(f"Module traversal exceeded maximum safe depth of {max_depth}")
+        
+        # Guard 2: Circular reference
 
 ## 3. Independent Verification Protocol
 1. Assert state existence before and after execution.

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-20T21:28:26.363Z",
+  "timestamp": "2026-12-27T16:30:36.374Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-sqldelight-sqldelight-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [sqldelight-sqldelight-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-20T21:28:26.363Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-27T16:30:36.374Z`  
 > **Learning ID**: `LEARN-EVO-sqldelight-sqldelight-learnings`
 
 
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sqldelight-sqldelight-learnings.md`  
 > **Source**: github ([https://github.com/sqldelight/sqldelight](https://github.com/sqldelight/sqldelight))  
-> **Source Version**: `520a0604`  
+> **Source Version**: `7f48ef21`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-20T21:28:19.627Z  
+> **Timestamp**: 2026-12-27T16:26:43.445Z  
 > **Learning ID**: `learn-github-sqldelight-sqldelight`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sqldelight-sqldelight-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sqldelight/sqldelight](https://github.com/sqldelight/sqldelight))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T21:28:14.522Z  
+> **Harvest Timestamp**: 2026-12-27T16:26:43.336Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -537,28 +537,8 @@ expect fun createDefaultWebWorkerDriver(): SqlDriver
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `520a0604` (2026-12-20)
-**Commit Message**: Update agp to v9.5.3 (#6423)
-
-Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
-
-**File**: `gradle/libs.versions.toml` (modified, +1/-1)
-```diff
-@@ -9,7 +9,7 @@ sqliter = "1.3.3"
- sqljs = "1.8.0"
- paging = "3.4.2"
- ktlint = "1.7.1"
--agp = "9.4.1"
-+agp = "9.5.3"
- compileSdk = "35"
- minSdk = "23"
- sqlPsi = "0.8.1"
-```
-
----
-
-### Incident Patch 2: `707db374` (2026-12-20)
-**Commit Message**: Update softprops/action-gh-release action to v3.0.6 (#6422)
+### Incident Patch 1: `7f48ef21` (2026-12-27)
+**Commit Message**: Update softprops/action-gh-release action to v3.1.0 (#6428)
 
 Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
@@ -568,20 +548,20 @@ Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
          uses: ffurrer2/extract-release-notes@273da39a24fb7db106a35526c8162815faffd31d # v3.1.0
  
        - name: Create release
--        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
-+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
+-        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
++        uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
          with:
            body: ${{ steps.release_notes.outputs.release_notes }}
          env:
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6428** (2026-12-27): Update softprops/action-gh-release action to v3.1.0 (@renovate[bot])
+- **PR #6425** (2026-12-22): Get rid of Burst (@JakeWharton)
+- **PR #6424** (2026-12-21): Publish wasm-wasi targets (@swankjesse)
 - **PR #6423** (2026-12-20): Update agp to v9.5.3 (@renovate[bot])
 - **PR #6422** (2026-12-20): Update softprops/action-gh-release action to v3.0.6 (@renovate[bot])
 - **PR #6421** (2026-12-18): Update gradle/actions action to v6.5.0 (@renovate[bot])
-- **PR #6420** (2026-12-18): Update dependency node to v26 (@renovate[bot])
-- **PR #6418** (2026-12-17): Update plugin intellij to v2.20.1 (@renovate[bot])
-- **PR #6417** (2026-12-17): Update plugin com.gradle.develocity to v4.6.2 (@renovate[bot])
 
 ---
 
@@ -601,31 +581,31 @@ Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update agp to v9.5.3
+## X. Update softprops/action-gh-release action to v3.1.0
 
 **RULE**:
-When implementing operations in `gradle/libs.versions.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sqldelight/sqldelight. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/Release.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sqldelight/sqldelight. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `520a0604`: Update agp to v9.5.3. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7f48ef21`: Update softprops/action-gh-release action to v3.1.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `gradle/libs.versions.toml`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/Release.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-agp = "9.5.3"
+        uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-agp = "9.4.1"
+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `520a0604` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7f48ef21` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

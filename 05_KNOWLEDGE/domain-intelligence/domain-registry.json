@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-27T15:59:33.486Z",
-  "total_records": 4897,
+  "last_updated": "2026-12-27T16:30:39.680Z",
+  "total_records": 4900,
   "domains": {
     "A": {
       "total": 62,
@@ -2708,7 +2708,7 @@
       ]
     },
     "H": {
-      "total": 1325,
+      "total": 1328,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4034,7 +4034,10 @@
         "DOM-H-D01602FA",
         "domain_intelligence-technical-construction-intelligence-runanywhereai-runanywhere-sdks-learnings-cor",
         "DOM-H-C7664336",
-        "domain_intelligence-technical-construction-intelligence-hf-openai-clip-vit-base-patch32-learnings-co"
+        "domain_intelligence-technical-construction-intelligence-hf-openai-clip-vit-base-patch32-learnings-co",
+        "domain_intelligence-technical-construction-intelligence-google-vit-base-patch16-224-core-invariants",
+        "DOM-H-3CAA0D97",
+        "domain_intelligence-technical-construction-intelligence-hf-google-vit-base-patch16-224-learnings-cor"
       ]
     },
     "I": {
@@ -20574,8 +20577,8 @@
       "title": "Architecture Intelligence: sqldelight/sqldelight Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sqldelight-sqldelight-architecture-intelligence-sqldelight-sqldelight-core-invar.md",
       "repository": "sqldelight/sqldelight",
-      "content_hash": "32dd7dab80827c95e4bfd0ef55832f12b7604503d01ebb1d022a56a15f65e170",
-      "created_at": "2026-12-20T21:28:21.979Z"
+      "content_hash": "e76b17dfbb63fa44d3425c99fecf35609c8a4ca8bac1020fcab6a769ca85ad98",
+      "created_at": "2026-12-27T16:26:46.469Z"
     },
     "domain_intelligence-architecture-intelligence-vespa-engine-vespa-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-vespa-engine-vespa-core-invariants",
@@ -20644,8 +20647,8 @@
       "title": "Architecture Intelligence: sqldelight-sqldelight-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sqldelight-sqldelight-learnings-architecture-intelligence-sqldelight-sqldelight-.md",
       "repository": "sqldelight-sqldelight-learnings",
-      "content_hash": "695b360c3384b5e8091c2e467461aa427a669be7d3a0e26dac3991e153a712df",
-      "created_at": "2026-12-20T21:28:27.036Z"
+      "content_hash": "38dea278cfc4f6fa9a6e23bfe92862827f0101a1631ec7c02ad81cedb709cc2f",
+      "created_at": "2026-12-27T16:30:37.115Z"
     },
     "domain_intelligence-architecture-intelligence-vespa-engine-vespa-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-vespa-engine-vespa-learnings-core-invariants",
@@ -30316,8 +30319,8 @@
       "title": "Technical Construction Intelligence: StarTrail-org/LEANN Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-startrail-org-leann-technical-construction-intelligence-startrail-org-leann-core.md",
       "repository": "StarTrail-org/LEANN",
-      "content_hash": "dba6fe27070ce9ab2b0d9fdc292dbf18d9c42e1e75eee551ae728a6febcf273c",
-      "created_at": "2026-12-26T04:07:05.384Z"
+      "content_hash": "1d708d8ab89453ccd42b88acd1801799f2e7f0cda9a1f0e4b66ab5eeb6a20709",
+      "created_at": "2026-12-27T16:26:54.541Z"
     },
     "domain_intelligence-technical-construction-intelligence-startrail-org-leann-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-startrail-org-leann-learnings-core-invariant",
@@ -30325,8 +30328,8 @@
       "title": "Technical Construction Intelligence: startrail-org-leann-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-startrail-org-leann-learnings-technical-construction-intelligence-startrail-org-.md",
       "repository": "startrail-org-leann-learnings",
-      "content_hash": "1a46deac25154dc72cc03458caccacf9937b0e7e89d6f6b61b0554161bb14e41",
-      "created_at": "2026-12-26T04:07:12.026Z"
+      "content_hash": "53f6c79a5c3092e08cd0ddb18a44685c3b1c902ba2eaf444240a41a8749faada",
+      "created_at": "2026-12-27T16:30:39.680Z"
     },
     "domain_intelligence-technical-construction-intelligence-nitrojs-nitro-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nitrojs-nitro-core-invariants",
@@ -89146,6 +89149,58 @@
       "confidence": 0.75,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-27T14:40:19.565Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-google-vit-base-patch16-224-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-google-vit-base-patch16-224-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: google/vit-base-patch16-224 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-google-vit-base-patch16-224-technical-construction-intelligence-google-vit-ba.md",
+      "repository": "google/vit-base-patch16-224",
+      "content_hash": "50c0ddca10ad23a0c426c36261f59e27f9f1d631df5b8f3adedd9d46f1e4071e",
+      "created_at": "2026-12-27T16:29:51.861Z"
+    },
+    "DOM-H-3CAA0D97": {
+      "record_id": "DOM-H-3CAA0D97",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "JAX-to-PyTorch QKV Weight Matrix Permutation Desynchronization (BUG-VIT-02)",
+      "content": "Weight-transposition operations across tensor-algebra frameworks (JAX vs PyTorch) cannot be done via simple memory-reshape operations; dimensions must be explicitly reordered via explicit permutation/transpose tuples.",
+      "content_hash": "4e37038223b9873da007e8c3892637610f67558bd2968d7e6d5f8dc4ed7e15d3",
+      "summary": "In Google's JAX implementation, the Query, Key, and Value projection weights were packed in a single weight matrix of shape `[768, 3, 12, 64 -> Weight-transposition operations across tensor-algebra frameworks (JAX vs PyTorch) cannot be done via simple memory-reshape operations; dimen",
+      "provenance": {
+        "source_uri": "project://hf-google-vit-base-patch16-224/hf-google-vit-base-patch16-224-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-27T16:29:55.915Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-google-vit-base-patch16-224)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Addressed during initial Hugging Face Transformers ViT conversion script commits (`convert_vit_jax_to_pytorch.py`)."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-27T16:30:30.980Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-google-vit-base-patch16-224-learnings-cor": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-google-vit-base-patch16-224-learnings-cor",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-google-vit-base-patch16-224-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-google-vit-base-patch16-224-learnings-technical-construction-intelligence-hf-.md",
+      "repository": "hf-google-vit-base-patch16-224-learnings",
+      "content_hash": "18a0458d9bb49795b49560576f0dac21e351ecd89c53e3301cb064b800afe54f",
+      "created_at": "2026-12-27T16:30:32.900Z"
     }
   }
 }

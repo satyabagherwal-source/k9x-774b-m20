@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T15:59:33.128Z",
+  "last_updated": "2026-12-27T16:30:39.139Z",
   "directives": [
     {
       "id": "CD-001",
@@ -196077,6 +196077,70 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-8C158C-docs-fix-typos-in-readme.md",
       "staged_date": "2026-12-27"
+    },
+    {
+      "id": "CD-EDJO",
+      "directive_title": "Update softprops/action-gh-release action to v3.1.0",
+      "source_repo": "sqldelight-sqldelight-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-EDJO-update-softprops-action-gh-release-action-to-v3-1-0.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-27",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-9LUH",
+      "directive_title": "read messages from official Claude exports",
+      "source_repo": "StarTrail-org/LEANN",
+      "source_commit": "f0a21188",
+      "staged_file": "11_INBOX/candidate-directives/CD-9LUH-read-messages-from-official-claude-exports.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-27",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-E9UH",
+      "directive_title": "Spatial-to-Sequence Positional Embedding Dynamic Resampling Invariant",
+      "source_repo": "hf-google-vit-base-patch16-224-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-E9UH-spatial-to-sequence-positional-embedding-dynamic-resampling-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-27",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-E9UI",
+      "directive_title": "Preprocessor Pipeline Invariant: Image Ingestion Normalization Contract",
+      "source_repo": "hf-google-vit-base-patch16-224-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-E9UI-preprocessor-pipeline-invariant-image-ingestion-normalization-contract.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-27",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-38E470",
+      "directive_title": "Update softprops/action-gh-release action to v3.1.0",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "sqldelight-sqldelight",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-38E470-update-softprops-action-gh-release-actio.md",
+      "staged_date": "2026-12-27"
+    },
+    {
+      "id": "CD-EFJ6",
+      "directive_title": "apps): read messages from official Claude exports",
+      "source_repo": "startrail-org-leann-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-EFJ6-apps-read-messages-from-official-claude-exports.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-27",
+      "domain_letter": "H"
     }
   ]
 }

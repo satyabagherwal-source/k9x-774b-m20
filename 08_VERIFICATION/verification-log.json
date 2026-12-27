@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261224-Z0VD",
-    "timestamp": "2026-12-24T20:39:35.977Z",
-    "repository": "prometheus/prometheus",
-    "learningId": "learn-github-prometheus-prometheus",
-    "contentHash": "0aca2af636061737eaaf931a810092f8925070017364226ce5d5e475c759dfd0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-IUY9",
-    "timestamp": "2026-12-24T20:55:01.425Z",
-    "repository": "autotrust/GEV-26B-Decide",
-    "learningId": "learn-huggingface-autotrust-gev-26b-decide",
-    "contentHash": "af5f1f949fb6d64597dea71ba9c1b176c1ae917b7f40b1f35f2ae4f4b2f1800e",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-J9KT",
-    "timestamp": "2026-12-24T20:55:20.381Z",
-    "repository": "fabio-rovai/open-ontologies",
-    "learningId": "learn-github-fabio-rovai-open-ontologies",
-    "contentHash": "624d03bb92e2aeddc844efd9542cbab373acb24cb07e1585ea84d3d173188e18",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261224-KPK7",
     "timestamp": "2026-12-24T20:56:27.751Z",
     "repository": "tursodatabase/turso",
@@ -7492,6 +7447,51 @@
     "contentHash": "110cfbb2daedece56cbb36a249ea0d39f790bd992a02d05af0ba3b81d26fd2ad",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-9F88",
+    "timestamp": "2026-12-27T16:26:45.464Z",
+    "repository": "sqldelight/sqldelight",
+    "learningId": "learn-github-sqldelight-sqldelight",
+    "contentHash": "3e334752fa08c59285db9be9cf119aecc0e6b03af6509803aa21fdf2c4c8a13f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-9LGU",
+    "timestamp": "2026-12-27T16:26:53.550Z",
+    "repository": "StarTrail-org/LEANN",
+    "learningId": "learn-github-startrail-org-leann",
+    "contentHash": "abf65c85da21718993df34eb3fab1e8e14aa9c67e47b8b5bdf414137ef98f131",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-DEFO",
+    "timestamp": "2026-12-27T16:29:51.060Z",
+    "repository": "google/vit-base-patch16-224",
+    "learningId": "learn-huggingface-google-vit-base-patch16-224",
+    "contentHash": "84703c05eee0c9d40a8293f475110b9550e32353dae46ef6a25d060e8182c14e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 2,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -1235,8 +1235,8 @@
     "sourceUrl": "https://huggingface.co/google/vit-base-patch16-224",
     "sourceVersion": "hf-google-vit-base-patch16-224",
     "license": "Open-Source",
-    "contentHash": "4cca3ab0fc52505d1382fa703c77d90b422dec72b5a303d9b110d2dda00987e8",
-    "lastHarvestedAt": "2026-12-24T18:02:51.945Z",
+    "contentHash": "84703c05eee0c9d40a8293f475110b9550e32353dae46ef6a25d060e8182c14e",
+    "lastHarvestedAt": "2026-12-27T16:29:51.066Z",
     "learningId": "learn-huggingface-google-vit-base-patch16-224"
   },
   "hf-google-gemma-4-31b-it": {
@@ -5673,10 +5673,10 @@
     "repository": "StarTrail-org/LEANN",
     "platform": "github",
     "sourceUrl": "https://github.com/StarTrail-org/LEANN",
-    "sourceVersion": "82a5d83b",
+    "sourceVersion": "f0a21188",
     "license": "MIT",
-    "contentHash": "e147e9842961e65e5fb467b3943ccf552ddf87056ed22dda0f4e367d4e285cd2",
-    "lastHarvestedAt": "2026-12-26T04:07:04.501Z",
+    "contentHash": "abf65c85da21718993df34eb3fab1e8e14aa9c67e47b8b5bdf414137ef98f131",
+    "lastHarvestedAt": "2026-12-27T16:26:53.555Z",
     "learningId": "learn-github-startrail-org-leann"
   },
   "adonisjs-core": {
@@ -6693,10 +6693,10 @@
     "repository": "sqldelight/sqldelight",
     "platform": "github",
     "sourceUrl": "https://github.com/sqldelight/sqldelight",
-    "sourceVersion": "20a8d09f",
+    "sourceVersion": "7f48ef21",
     "license": "Apache-2.0",
-    "contentHash": "427ad75cd3f56cd143175f3d3a29234bba5eea708283232f2aed354b7fb07751",
-    "lastHarvestedAt": "2026-12-24T18:16:16.355Z",
+    "contentHash": "3e334752fa08c59285db9be9cf119aecc0e6b03af6509803aa21fdf2c4c8a13f",
+    "lastHarvestedAt": "2026-12-27T16:26:45.470Z",
     "learningId": "learn-github-sqldelight-sqldelight"
   },
   "kubernetes-sigs-aws-load-balancer-controller": {

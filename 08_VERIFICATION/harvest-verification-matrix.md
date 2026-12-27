@@ -22207,3 +22207,7 @@
 | `CYCLE-20261227-FJGR` | `2026-12-27T14:39:32.427Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16168` | Yes (`ad4cbfd8...`) |
 | `CYCLE-2026-12-27-PROJ-EVOLVE` | `2026-12-27T14:40:19.660Z` | `argoproj-argo-workflows` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-735ECAC1` [Domain L] | Yes (`e7aa952b...`) |
 | `CYCLE-20261227-A3UT` | `2026-12-27T15:59:17.765Z` | `Qwen/Qwen3-8B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-8b-learnings.md` | Yes (`110cfbb2...`) |
+| `CYCLE-20261227-9F88` | `2026-12-27T16:26:45.464Z` | `sqldelight/sqldelight` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16169` | Yes (`3e334752...`) |
+| `CYCLE-20261227-9LGU` | `2026-12-27T16:26:53.550Z` | `StarTrail-org/LEANN` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16170` | Yes (`abf65c85...`) |
+| `CYCLE-20261227-DEFO` | `2026-12-27T16:29:51.060Z` | `google/vit-base-patch16-224` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16171, Rule 16172` | Yes (`84703c05...`) |
+| `CYCLE-2026-12-27-PROJ-EVOLVE` | `2026-12-27T16:30:31.081Z` | `hf-google-vit-base-patch16-224` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-3CAA0D97` [Domain H] | Yes (`4e370382...`) |

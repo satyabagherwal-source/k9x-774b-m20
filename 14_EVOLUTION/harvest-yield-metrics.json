@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T15:59:17.779Z",
-  "total_cycles_completed": 20828,
-  "total_learnings_persisted": 20828,
-  "total_rules_promoted": 17485,
+  "last_updated": "2026-12-27T16:29:51.073Z",
+  "total_cycles_completed": 20831,
+  "total_learnings_persisted": 20831,
+  "total_rules_promoted": 17489,
   "history": [
-    {
-      "timestamp": "2026-12-26T12:54:13.382Z",
-      "repository": "tursodatabase/turso",
-      "learningId": "learn-github-tursodatabase-turso",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-26T12:54:16.189Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-26T13:11:41.993Z",
-      "repository": "Qwen/Qwen-Image-2.1",
-      "learningId": "learn-huggingface-qwen-qwen-image-2-1",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-26T13:11:49.434Z",
       "repository": "maotoumao/MusicFree",
@@ -1403,6 +1382,27 @@
       "repository": "Qwen/Qwen3-8B",
       "learningId": "learn-huggingface-qwen-qwen3-8b",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T16:26:45.477Z",
+      "repository": "sqldelight/sqldelight",
+      "learningId": "learn-github-sqldelight-sqldelight",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T16:26:53.562Z",
+      "repository": "StarTrail-org/LEANN",
+      "learningId": "learn-github-startrail-org-leann",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T16:29:51.073Z",
+      "repository": "google/vit-base-patch16-224",
+      "learningId": "learn-huggingface-google-vit-base-patch16-224",
+      "promotedRulesCount": 2,
       "status": "PROMOTED"
     }
   ]

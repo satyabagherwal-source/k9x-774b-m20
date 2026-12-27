@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/startrail-org-leann-learnings.md`  
 > **Source**: github ([https://github.com/StarTrail-org/LEANN](https://github.com/StarTrail-org/LEANN))  
-> **Source Version**: `82a5d83b`  
+> **Source Version**: `f0a21188`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-26T04:07:03.588Z  
+> **Timestamp**: 2026-12-27T16:26:51.518Z  
 > **Learning ID**: `learn-github-startrail-org-leann`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/startrail-org-leann-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/StarTrail-org/LEANN](https://github.com/StarTrail-org/LEANN))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T04:07:03.583Z  
+> **Harvest Timestamp**: 2026-12-27T16:26:51.512Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -534,6 +534,26 @@ _HYBRID_POOL = 50
 
 _CJK_CHARACTERS = "\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\u3040-\u30ff\uac00-\ud7af"
 _CJK_RUN = re.compile(f"[{_CJK_CHARACTERS}]+")
+# Letters and marks of Thai, Lao, Burmese and Khmer, which put no spaces between words.
+_UNSPACED_CHARACTERS = (
+    "\u0e01-\u0e3a\u0e40-\u0e4e\u0e81-\u0ece\u1000-\u103f\u1050-\u108f\u1780-\u17d3"
+)
+_UNSPACED_RUN = re.compile(f"[{_UNSPACED_CHARACTERS}]+")
+# Characters that do not change which word is meant: Hebrew points, Arabic vowel signs and
+# tatweel, the zero-width joiner, variation selectors, and zero-width spaces in unspaced text.
+_FTS5_IGNORED = re.compile(
+    "[\u0591-\u05bd\u05bf\u05c1\u05c2\u05c4\u05c5\u05c7"
+    "\u0610-\u061a\u0640\u064b-\u0652\u0656-\u065f\u0670"
+    "\u06d6-\u06dc\u06df-\u06e4\u06e7\u06e8\u06ea-\u06ed"
+    "\u200d\ufe00-\ufe0f]"
+    f"|(?<=[{_UNSPACED_CHARACTERS}])\u200b+(?=[{_UNSPACED_CHARACTERS}])"
+)
+
+# How passages were written to an FTS5 index, stored in its PRAGMA user_version. A search has
+# to read an index the way it was written, so older indexes keep their format until a rebuild.
+_FTS5_FORMAT_PLAIN = 0
+_FTS5_FORMAT_CJK = 1  # CJK n-grams
+_FTS5_FORMAT_MARKS = 2  # also whole words with combining marks, and n-grams for unspaced scripts
 
 
 def _fts5_cjk_ngrams(match: re.Match[str]) -> str:
@@ -550,15 +570,77 @@ def _fts5_cjk_query(query: str) -> str:
     query = unicodedata.normalize("NFC", query)
     # Unicode \w includes CJK, so exclude it from the non-CJK alternative.
     tokens = re.findall(rf"[{_CJK_CHARACTERS}]+|[^\W{_CJK_CHARACTERS}]+", query.lower())
-    terms = []
-    for token in tokens:
-        if _CJK_RUN.fullmatch(token):
-            ngrams = (
-                [token] if len(token) == 1 else [token[i : i + 2] for i in range(len(token) - 1)]
-            )
-            terms.append("(" + " AND ".join(f'"{ngram}"' for ngram in ngrams) + ")")
+    return " OR ".join(_fts5_term(token) for token in tokens)
+
+
+def _fts5_term(token: str) -> str:
+    """Quote a query token, requiring every bigram of a CJK one."""
+    if not _CJK_RUN.fullmatch(token):
+        return f'"{token}"'
+    ngrams = [token] if len(token) == 1 else [token[i : i + 2] for i in range(len(token) - 1)]
+    return "(" + " AND ".join(f'"{ngram}"' for ngram in ngrams) + ")"
+
+
+def _is_combining_mark(char: str) -> bool:
+    return unicodedata.category(char) in ("Mn", "Mc")
+
+
+def _fts5_normalize(text: str) -> str:
+    return _FTS5_IGNORED.sub("", unicodedata.normalize("NFC", text))
+
+
+def _split_letters(text: str) -> list[str]:
+    """Split text into letters, each with the marks that follow it."""
+    letters: list[str] = []
+    for char in text:
+        if letters and _is_combining_mark(char):
+            letters[-1] += char
         else:
-            terms.append(f'"{token}"')
+            letters.append(char)
+    return letters
+
+
+def _fts5_unspaced_ngrams(match: re.Match[str]) -> str:
+    """Expand a run of unspaced text into tokens of one and two letters."""
+    letters = _split_letters(match.group())
+    return f" {' '.join(letters + _letter_pairs(letters))} "
+
+
+def _letter_pairs(letters: list[str]) -> list[str]:
+    return [first + second for first, second in zip(letters, letters[1:])]
+
+
+def _fts5_passage(text: str, text_format: int) -> str:
+    """Prepare a passage for an FTS5 index of the given format."""
+    if text_format >= _FTS5_FORMAT_MARKS:
+        text = _UNSPACED_RUN.sub(_fts5_unspaced_ngrams, _fts5_normalize(text))
+    if text_format >= _FTS5_FORMAT_CJK:
+        text = _CJK_RUN.sub(_fts5_cjk_ngrams, text)
+    return text
+
+
+def _fts5_query(query: str, text_format: int) -> str:
+    """Build a safe FTS5 query for an index of the given format."""
+    if text_format == _FTS5_FORMAT_PLAIN:
+        return " OR ".join(re.sub(r"[^\w\s]", "", query).lower().split())
+    if text_format == _FTS5_FORMAT_CJK:
+        return _fts5_cjk_query(query)
+    # \w does not match combining marks, so blank out everything else here and split on spaces.
+    query = "".join(
+        char if char.isalnum() or char == "_" or _is_combining_mark(char) else " "
+        for char in _fts5_normalize(query).lower()
+    )
+    terms = []
+    ngram_scripts = _CJK_CHARACTERS + _UNSPACED_CHARACTERS
+    for token in re.findall(
+        rf"[{_CJK_CHARACTERS}]+|[{_UNSPACED_CHARACTERS}]+|[^\s{ngram_scripts}]+", query
+    ):
+        if _UNSPACED_RUN.fullmatch(token):
+            # A run can be a whole sentence, so match any of its pairs and let BM25 rank them.
+            letters = _split_letters(token)
+            terms.extend(f'"{pair}"' for pair in _letter_pairs(letters) or letters)
+        else:
+            terms.append(_fts5_term(token))
     return " OR ".join(terms)
 
 
@@ -616,106 +698,7 @@ def compute_embeddings(
             raise ValueError("port is required when use_server is True")
         return compute_embeddings_via_server(chunks, model_name, port=port)
     else:
-        # Use direct computation (for build_index)
-        from .embedding_compute import (
-            compute_embeddings as compute_embeddings_direct,
-        )
-
-        return compute_embeddings_direct(
-            chunks,
-            model_name,
-            mode=mode,
-            is_build=is_build,
-            provider_options=provider_options,
-        )
-
-
-def compute_embeddings_via_server(chunks: list[str], model_name: str, port: int) -> np.ndarray:
-    """Computes embeddings using sentence-transformers.
-
-    Args:
-        chunks: List of text chunks to embed
-        model_name: Name of the sentence transformer model
-    """
-    logger.info(
-        f"Computing embeddings for {len(chunks)} chunks using SentenceTransformer model '{model_name}' (via embedding server)..."
-    )
-    import msgpack
-    import numpy as np
-    import zmq
-
-    # Connect to embedding server
-    context = zmq.Context()
-    socket = context.socket(zmq.REQ)
-    socket.connect(f"tcp://localhost:{port}")
-
-    # Send chunks to server for embedding computation
-    request = chunks
-    socket.send(msgpack.packb(request))
-
-    # Receive embeddings from server
-    response = socket.recv()
-    embeddings_list = msgpack.unpackb(response)
-
-    # Convert back to numpy array
-    embeddings = np.array(embeddings_list, dtype=np.float32)
-
-    socket.close()
-    context.term()
-
-    return embeddings
-
-
-@dataclass
-class SearchResult:
-    id: str
-    score: float
-    text: str
-    metadata: dict[str, Any] = field(default_factory=dict)
-
-
-class PassageManager:
-    def __init__(
-        self, passage_sources: list[dict[str, Any]], metadata_file_path: Optional[str] = None
-    ):
-        self.offset_maps: dict[str, dict[str, int]] = {}
-        self.passage_files: dict[str, str] = {}
-        # Avoid materializing a single gigantic global map to reduce memory
-        # footprint on very large corpora (e.g., 60M+ passages). Instead, keep
-        # per-shard maps and do a lightweight per-shard lookup on demand.
-        self._total_count: int = 0
-        self.filter_engine = MetadataFilterEngine()  # Initialize filter engine
-
-        # Derive index base name for standard sibling fallbacks, e.g., <index_name>.passages.*
-        index_name_base = None
-        if metadata_file_path:
-            meta_name = Path(metadata_file_path).name
-            if meta_name.endswith(".meta.json"):
-                index_name_base = meta_name[: -len(".meta.json")]
-
-        for source in passage_sources:
-            assert source["type"] == "jsonl", "only jsonl is supported"
-            passage_file = source.get("path", "")
-            index_file = source.get("index_path", "")  # .idx file
-
-            # Fix path resolution - relative paths should be relative to metadata file directory
-            def _resolve_candidates(
-                primary: str,
-                relative_key: str,
-                default_name: Optional[str],
-                source_dict: dict[str, Any],
-            ) -> list[Path]:
-                """
-                Build an ordered list of candidate paths. For relative paths specified in
-                metadata, prefer resolution relative to the metadata file directory first,
-                then fall back to CWD-based resolution, and finally to conventional
-                sibling defaults (e.g., <index_base>.passages.idx / .jsonl).
-                """
-                candidates: list[Path] = []
-                # 1) Primary path
-                if primary:
-                    p = Path(primary)
-       
+        # Use direct computation (for
 ```
 
 ### Core Architecture Module: `packages/leann-core/src/leann/chat.py`
@@ -1316,7 +1299,12 @@ from .settings import (
     resolve_openai_api_key,
     resolve_openai_base_url,
 )
-from .sync import DEFAULT_INDEX_EXTENSIONS, FileSynchronizer, parse_include_extensions
+from .sync import (
+    DEFAULT_INDEX_EXTENSIONS,
+    FileSynchronizer,
+    MerkleTree,
+    parse_include_extensions,
+)
 
 
 class MetadataFilterError(ValueError):
@@ -1419,6 +1407,12 @@ def _normalize_path(path: str) -> str:
     if not path:
         return path
     return str(Path(path).resolve())
+
+
+def _file_list_snapshot_path(index_dir: Path, explicit_files: list[str]) -> str:
+    """Return the sync snapshot path for the files named one by one on --docs."""
+    tag = hashlib.sha256("|".join(explicit_files).encode()).hexdigest()[:12]
+    return str(index_dir / f"sync_files_{tag}.pickle")
 
 
 def _cleanup_path(path: Path) -> None:
@@ -1548,17 +1542,7 @@ def suppress_cpp_output(suppress: bool = True):
         # 5. Restore everything
         #    sys.stderr goes before the handlers: a logging._StderrHandler (dill has one, and torch
         #    imports dill if it is installed) always uses sys.stderr and refuses another stream.
-        sys.stdout = old_sys_stdout
-        sys.stderr = old_sys_stderr
-        for handler in stderr_handlers:
-            handler.setStream(old_sys_stderr)
-
-        #    Flush the wrappers while the saved fds are still open
-        py_stdout.flush()
-        py_stderr.flush()
-
-        os.dup2(saved_stdout_fd, 1)
-        os.dup2(saved_stderr_
+        sys.st
 ```
 
 ### Core Architecture Module: `packages/leann-core/src/leann/embedding_compute.py`
@@ -2216,91 +2200,531 @@ class EmbeddingServerManager:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `82a5d83b` (2026-12-25)
-**Commit Message**: fix(tests): put the repo root on sys.path for pytest (#605)
+### Incident Patch 1: `50a7d918` (2026-12-26)
+**Commit Message**: fix(apps): read messages from official Claude exports (#603)
 
-* fix(tests): put the repo root on sys.path for pytest
+* fix(apps): read messages from official Claude exports
 
-tests/test_emlx_reader.py imports apps.email_data.LEANN_email_reader at
-module level, which only resolves when the repository root is on
-sys.path. CI runs the `pytest` console script, which -- unlike
-`python -m pytest` -- does not add the working directory, so collection
-aborted with "ModuleNotFoundError: No module named 'apps'" and the suite
-exited before running a single test. Every ubuntu-22.04 and
-ubuntu-22.04-arm job failed on every branch, turning unrelated pull
-requests red.
+A claude.ai export keeps messages under `chat_messages`, which ClaudeReader
+did not look for, so every export loaded zero conversations. Read that key,
+and index the text of content-block lists instead of their Python repr.
 
-macOS and Windows passed only through an editable-install side effect
-that puts the root on sys.path, which is why the break looked
-platform-specific rather than general.
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-Set pythonpath = ["."], mirroring the extra-paths that
-[tool.ty.environment] already declares for the type checker. Collection
-goes from 519 tests / 48 errors to 523 tests / 47 errors: the four .emlx
-tests, and no new errors. No top-level directory shadows an installed
-dependency's import name.
+* fix(apps): skip placeholder text in Claude tool-only messages
 
-Co-Authored-By: Claude Opus 5 <[REDACTED_EMAIL]>
+When a message has only thinking or tool blocks, its `text` field can hold
+"This block is not supported on your current device yet". Use `text` only
+when `content` is empty.
 
-* fix(tests): derive the iMessage timestamp expectation instead of hard-codi
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-**File**: `docs/changelog.d/2026-12-23-pytest-pythonpath.md` (added, +6/-0)
+---------
+
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `apps/claude_data/claude_reader.py` (modified, +31/-2)
+```diff
+@@ -125,7 +125,10 @@ def _extract_conversation_from_json(self, conv_data: dict) -> dict | None:
+ 
+         # Look for messages in various possible structures
+         message_sources = []
+-        if "messages" in conv_data:
++        if "chat_messages" in conv_data:
++            # The official claude.ai export. The key can hold null instead of a list.
++            message_sources = conv_data["chat_messages"] or []
++        elif "messages" in conv_data:
+             message_sources = conv_data["messages"]
+         elif "chat" in conv_data:
+             message_sources = conv_data["chat"]
+@@ -150,6 +153,30 @@ def _extract_conversation_from_json(self, conv_data: dict) -> dict | None:
+ 
+         return {"title": title, "messages": messages, "timestamp": timestamp}
+ 
++    @staticmethod
++    def _content_to_text(value: Any) -> str:
++        """
++        Convert a message field to plain text.
++
++        Args:
++            value: A string, or a list of content blocks such as {"type": "text", "text": "..."}
++
++        Returns:
++            The text. For a list, only text blocks count: thinking and tool blocks are left out
++        """
++        if not value:
++            return ""
++        if not isinstance(value, list):
++            return str(value)
++
++        parts = []
++        for block in value:
++            if isinstance(block, str):
++                parts.append(block)
++            elif isinstance(block, dict) and block.get("type") == "text":
++                parts.append(block.get("text") or "")
++        return "\n\n".join(part for part in parts if part.strip())
++
+     def _extract_message_from_json(self, msg_data: dict) -> dict | None:
+         """
+         Extract message data from a JSON message object.
+@@ -168,7 +195,9 @@ def _extract_message_from_json(self, msg_data: dict) -> dict | None:
+         content_fields = ["content", "text", "message", "body"]
+         for field in content_fields:
+             if msg_data.get(field):
+-                content = str(msg_data[field])
++                # Stop even if there is no text: when a message has only tool blocks, the
++                # export's "text" field can hold a "block is not supported" placeholder.
++                content = self._content_to_text(msg_data[field])
+                 break
+ 
+         if not content or len(content.strip()) < 3:
+```
+
+**File**: `docs/changelog.d/2026-12-22-claude-export-reader.md` (added, +6/-0)
 ```diff
 @@ -0,0 +1,6 @@
-+## 2026-12-23: Fix pytest collection failing on every CI runner
++## 2026-12-22: Claude exports load in `leann index-claude` and `apps.claude_rag`
 +
-+- `tests/test_emlx_reader.py` imports `apps.email_data.LEANN_email_reader` at module level, which only resolves when the repository root is on `sys.path`. CI runs the `pytest` console script, which — unlike `python -m pytest` — does not put the working directory there, so collection aborted with `ModuleNotFoundError: No module named 'apps'` and the suite exited before running a single test. Every job on every platform (`ubuntu-22.04`, `ubuntu-22.04-arm`, `macos-15`, `windows-2022`) failed this way on every branch, turning unrelated pull requests red.
-+- Set `pythonpath = ["."]` in `[tool.pytest.ini_options]`, mirroring the `extra-paths` that `[tool.ty.environment]` already declares for the type checker. Collection goes from 519 tests / 48 errors to 523 tests / 47 errors — the four `.emlx` tests, and no new errors.
-+- With collection repaired, `windows-2022` ran the suite for the first time since the break and surfaced a real failure in `tests/test_apple_readers.py::test_apps_imessage_cocoa_timestamp_uses_utc_epoch`: `assert '2020-07-02 00:00:00' == '2020-07-01 20:00:00'`. The test sets `TZ=America/New_York` only when `time.tzset` exists, but it then compared against a hard-coded `"2020-07-01 20:00:00"`. `time.tzset` is Unix-only, so on Windows the timezone never took effect and the reader rendered the runner's own UTC. It now derives the expected string with `datetime.fromtimestamp(...)` at runtime, as the sibling `test_imessage_cocoa_timestamp_uses_utc_epoch` above it already did. Where `TZ` does apply the assertion is unchanged, and still fails if the reader goes back to a naive `datetime(2001, 1, 1)` epoch.
-+- Main's own CI never reported any of this: its runs are cancelled by the concurrency group as commits land, so the break was only ever visible on pull requests.
++- The conversations in a claude.ai export keep their messages under `chat_messages`, a key the
++  reader did not look for, so every export ended with "No conversations found in JSON content".
++- Message content stored as a list of blocks is now indexed as its text. Before, the Python
++  representation of the list was indexed. Thinking and tool blocks are left out.
 ```
 
-**File**: `pyproject.toml` (modified, +7/-0)
+**File**: `tests/test_claude_reader.py` (added, +131/-0)
 ```diff
-@@ -188,6 +188,13 @@ unresolved-import = "ignore"  # Many optional dependencies
+@@ -0,0 +1,131 @@
++"""Regression tests for the Claude reader that `leann index-claude` and `apps.claude_rag` run."""
++
++import json
++import sys
++import zipfile
++from pathlib import Path
++
++import pytest
++
++# Add the parent directory to the path so we can import from apps
++sys.path.append(str(Path(__file__).parent.parent))
++
++from apps.claude_data.claude_reader import ClaudeReader
++
++
++def _message(sender, content, text=""):
++    return {
++        "uuid": f"{sender}-message",
++        "sender": sender,
++        "text": text,
++        "content": content,
++        "created_at": "2026-12-01T10:00:00Z",
++        "attachments": [],
++        "files": [],
++    }
++
++
++def _conversation(*messages, name="Python dicts"):
++    """A conversation as claude.ai writes it to conversations.json."""
++    return {
++        "uuid": "conversation-1",
++        "name": name,
++        "summary": "",
++        "created_at": "2026-12-01T10:00:00Z",
++        "updated_at": "2026-12-01T10:01:00Z",
++        "account": {"uuid": "account-1"},
++        "chat_messages": list(messages),
++    }
++
++
++EXPORT = [
++    _conversation(
++        _message("human", [{"type": "text", "text": "How do I merge two dicts?"}]),
++        _message("assistant", [{"type": "text", "text": "Use the | operator."}]),
++    )
++]
++
++
++def _load(tmp_path, data, **reader_kwargs):
++    export = tmp_path / "conversations.json"
++    export.write_text(json.dumps(data), encoding="utf-8")
++    return ClaudeReader(**reader_kwargs).load_data(str(export))
++
++
++def test_official_export_loads_messages_with_roles_and_plain_text(tmp_path):
++    docs = _load(tmp_path, EXPORT)
++
++    assert len(docs) == 1
++    assert "[You] (2026-12-01T10:00:00Z): How do I merge two dicts?" in docs[0].text
++    assert "[Claude] (2026-12-01T10:00:00Z): Use the | operator." in docs[0].text
++    assert docs[0].metadata["title"] == "Python dicts"
++    assert docs[0].metadata["message_count"] == 2
++
++
++def test_official_export_zip_ignores_the_other_json_files(tmp_path):
++    export = tmp_path / "claude_export.zip"
++    with zipfile.ZipFile(export, "w") as archive:
++        archive.writestr("conversations.json", json.dumps(EXPORT))
++        archive.writestr("users.json", json.dumps([{"uuid": "account-1", "full_name": "A"}]))
++        archive.writestr("projects.json", json.dumps([]))
++
++    docs = ClaudeReader().load_data(str(export))
++
++    assert [doc.metadata["title"] for doc in docs] == ["Python dicts"]
++
++
++def test_separate_messages_keep_their_own_role(tmp_path):
++    docs = _load(tmp_path, EXPORT, concatenate_conversations=False)
++
++    assert [doc.metadata["role"] for doc in docs] == ["user", "assistant"]
++
++
++def test_only_text_blocks_are_indexed(tmp_path):
++    blocks = [
++        {"type": "thinking", "thinking": "private reasoning"},
++        {"type": "text", "text": "First part."},
++        {"type": "tool_use", "name": "search", "input": {"query": "tool input"}},
++        {"type": "tool_result", "content": [{"type": "text", "text": "tool output"}]},
++        {"type": "text", "text": "Second part."},
++    ]
++    docs = _load(tmp_path, [_conversation(_message("assistant", blocks))])
++
++    assert "First part.\n\nSecond part." in docs[0].text
++    for hidden in ("private reasoning", "tool input", "tool output", "'type'"):
++        assert hidden not in docs[0].text
++
++
++def test_message_without_text_blocks_falls_back_to_the_text_field(tmp_path):
++    docs = _load(tmp_path, [_conversation(_message("human", [], text="An older message"))])
++
++    assert "An older message" in docs[0].text
++
++
++def test_message_with_only_tool_blocks_does_not_index_the_text_placeholder(tmp_path):
++    placeholder = "This block is not supported on your current device yet."
++    data = [
++        _conversation(
++            _message("human", [{"type": "text", "text": "Look this up"}]),
++            _message("assistant", [{"type": "tool_use", "name": "search"}], text=placeholder),
++        )
++    ]
++    docs = _load(tmp_path, data)
++
++    assert docs[0].metadata["message_count"] == 1
++    assert placeholder not in docs[0].text
++
++
++@pytest.mark.parametrize("chat_messages", [[], None])
++def test_empty_conversation_does_not_hide_the_others(tmp_path, chat_messages):
++    empty = {**_conversation(name="Empty"), "chat_messages": chat_messages}
++    docs = _load(tmp_path, [empty, *EXPORT])
++
++    assert [doc.metadata["title"] for doc in docs] == ["Python dicts"]
++
++
++@pytest.mark.parametrize("key", ["messages", "chat", "conversation"])
++def test_other_supported_layouts_still_load(tmp_path, key):
++    data = [{"title": "Other", key: [{"role": "user", "content": "A plain string"}]}]
++    docs = _load(tmp_path, data)
++
++    assert "[You]: A plain string" in docs[0].text
+```
+
+---
+
+### Incident Patch 2: `49851fa0` (2026-12-26)
+**Commit Message**: fix(cli): do not index every file again when the --docs list changes (#600)
+
+* fix(cli): keep the snapshot when the --docs file list changes
+
+* test(cli): pass the backend name as a fixture
+
+---------
+
+Co-authored-by: Aakash Suresh <[REDACTED_EMAIL]>
+
+**File**: `docs/changelog.d/2026-12-23-changed-file-list.md` (added, +9/-0)
+```diff
+@@ -0,0 +1,9 @@
++## 2026-12-23: Do not index every file again when the --docs file list changes
++
++- `leann build my-project --docs $(git ls-files)` looked for a snapshot named after the exact
++  file list. After a file was added or deleted there was none, so every file counted as new and
++  its passages were added a second time, and a deleted file stayed in the index.
++- The build now continues from the last list's snapshot when the new list only lacks files that
++  are gone from disk, so only the files that changed are processed.
++- An IVF update also removes the old passages of a file that an earlier build indexed under
++  another scope, such as `--docs src` followed by `--docs src/a.py`.
+```
+
+**File**: `packages/leann-core/src/leann/cli.py` (modified, +41/-5)
+```diff
+@@ -39,7 +39,12 @@
+     resolve_openai_api_key,
+     resolve_openai_base_url,
+ )
+-from .sync import DEFAULT_INDEX_EXTENSIONS, FileSynchronizer, parse_include_extensions
++from .sync import (
++    DEFAULT_INDEX_EXTENSIONS,
++    FileSynchronizer,
++    MerkleTree,
++    parse_include_extensions,
++)
  
- [tool.pytest.ini_options]
- testpaths = ["tests"]
-+# Tests import from apps/ (e.g. apps.email_data.LEANN_email_reader), which only
-+# resolves when the repo root is on sys.path. The `pytest` console script does
-+# not put it there -- only `python -m pytest` does -- so without this, collection
-+# of tests/test_emlx_reader.py fails with "No module named 'apps'". It happened
-+# to work on macOS and Windows runners through an editable-install side effect
-+# and broke on every Linux runner. Mirrors [tool.ty.environment] extra-paths.
-+pythonpath = ["."]
- python_files = ["test_*.py"]
- python_classes = ["Test*"]
- python_functions = ["test_*"]
+ 
+ class MetadataFilterError(ValueError):
+@@ -144,6 +149,12 @@ def _normalize_path(path: str) -> str:
+     return str(Path(path).resolve())
+ 
+ 
++def _file_list_snapshot_path(index_dir: Path, explicit_files: list[str]) -> str:
++    """Return the sync snapshot path for the files named one by one on --docs."""
++    tag = hashlib.sha256("|".join(explicit_files).encode()).hexdigest()[:12]
++    return str(index_dir / f"sync_files_{tag}.pickle")
++
++
+ def _cleanup_path(path: Path) -> None:
+     if path.is_dir():
+         import shutil
+@@ -2251,20 +2262,44 @@ def _create_synchronizers(
+             except Exception as exc:
+                 print(f"Warning: Failed to init synchronizer for {root}: {exc}")
+         if explicit_files:
+-            tag = hashlib.sha256("|".join(explicit_files).encode()).hexdigest()[:12]
+-            snapshot_path = str(index_dir / f"sync_files_{tag}.pickle")
++            snapshot_path = _file_list_snapshot_path(index_dir, explicit_files)
+             try:
+                 fs = FileSynchronizer(
+                     explicit_files=explicit_files,
+                     include_extensions=include_extensions,
+                     include_hidden=include_hidden,
+                     snapshot_path=snapshot_path,
+                 )
++                previous_tree = self._previous_file_list_tree(
++                    index_dir, directories, explicit_files
++                )
++                if previous_tree is not None:
++                    fs.tree = previous_tree
+                 synchronizers.append(fs)
+             except Exception as exc:
+                 print(f"Warning: Failed to init synchronizer for explicit files: {exc}")
+         return synchronizers
+ 
++    def _previous_file_list_tree(
++        self, index_dir: Path, directories: list[str], explicit_files: list[str]
++    ) -> Optional[MerkleTree]:
++        """Return the last build's snapshot of its file list, if this list continues it.
++
++        Snapshots are named after the file list, so `--docs $(git ls-files)` looks for a new
++        one as soon as a file is added or deleted, and would take every file for a new one.
++        The list continues the last one when it only lacks files that are gone from disk.
++        """
++        old_directories, old_files, _, _ = self._load_sync_scope(index_dir)
++        if not old_files or old_files == explicit_files:
++            return None
++        if not set(old_directories) <= set(directories):
++            return None
++        if any(Path(path).exists() for path in set(old_files) - set(explicit_files)):
++            return None
++        return FileSynchronizer(
++            explicit_files=old_files, snapshot_path=_file_list_snapshot_path(index_dir, old_files)
++        ).tree
++
+     def _build_synchronizers(
+         self,
+         docs_paths: list[str],
+@@ -2490,11 +2525,12 @@ def _incremental_ivf_update(
+             else {}
+         )
+ 
+-        # Collect old chunk IDs to remove (modified + removed files)
++        # Collect old chunk IDs to remove (modified + removed files, and files that are new to
++        # this --docs scope but that an earlier build with another scope already indexed)
+         # Try all path variations: same file can have different path formats in passages
+         ids_to_remove: list[str] = []
+         seen_ids: set[str] = set()
+-        for p in modified_paths | removed_paths:
++        for p in new_paths | modified_paths | removed_paths:
+             for key in self._path_lookup_keys(p, sync_roots):
+                 for pid in chunk_ids_by_file.get(key, []):
+                     if pid not in seen_ids:
 ```
 
-**File**: `tests/test_apple_readers.py` (modified, +9/-1)
+**File**: `tests/test_build_changed_file_list.py` (added, +83/-0)
 ```diff
-@@ -81,7 +81,15 @@ def test_apps_imessage_cocoa_timestamp_uses_utc_epoch(monkeypatch):
-         monkeypatch.setenv("TZ", "America/New_York")
-         time.tzset()
-     try:
--        assert reader._convert_cocoa_timestamp(cocoa_ns) == "2020-07-01 20:00:00"
-+        # Derive the expectation instead of hard-coding the America/New_York
-+        # rendering: time.tzset() does not exist on Windows, so TZ never takes
-+        # effect there and the reader renders in the runner's own UTC. The
-+        # hard-coded "2020-07-01 20:00:00" therefore failed on every Windows job
-+        # as soon as the suite could be collected at all.
-+        expected = datetime.fromtimestamp(
-+            datetime(2020, 7, 2, tzinfo=timezone.utc).timestamp()
-+        ).strftime("%Y-%m-%d %H:%M:%S")
-+        assert reader._convert_cocoa_timestamp(cocoa_ns) == expected
-     finally:
-         if hasattr(time, "tzset"):
-             monkeypatch.undo()
+@@ -0,0 +1,83 @@
++"""`leann build my-project --docs $(git ls-files)` after a file was added or deleted.
++
++The snapshot of the files named on --docs is stored under a hash of the whole list, so a
++changed list found no snapshot, every file counted as added, and an incremental update
++indexed all of them a second time next to their old passages.
++"""
++
++import asyncio
++import hashlib
++import json
++
++import numpy as np
++import pytest
++from leann.cli import LeannCLI
++
++
++def _fake_embeddings(texts, *_args, **_kwargs):
++    seeds = [int.from_bytes(hashlib.sha256(t.encode()).digest()[:4], "big") for t in texts]
++    return np.stack([np.random.default_rng(seed).random(8, dtype=np.float32) for seed in seeds])
++
++
++@pytest.fixture(params=["ivf", "hnsw"])
++def backend(request):
++    pytest.importorskip(f"leann_backend_{request.param}")
++    return request.param
++
++
++@pytest.fixture
++def build(backend, tmp_path, monkeypatch):
++    """Run `leann build proj --docs <paths>` and return the indexed texts, sorted."""
++    monkeypatch.chdir(tmp_path)
++    monkeypatch.setattr("leann.api.compute_embeddings", _fake_embeddings)
++    cli = LeannCLI()
++    monkeypatch.setattr(cli, "register_project_dir", lambda: None)
++
++    def run(*paths):
++        command = ["build", "proj", f"--backend-name={backend}", "--no-recompute"]
++        args = cli.create_parser().parse_args([*command, "--docs", *map(str, paths)])
++        asyncio.run(cli.build_index(args))
++        passages = cli.indexes_dir / "proj" / "documents.leann.passages.jsonl"
++        lines = passages.read_text(encoding="utf-8").splitlines()
++        return sorted(json.loads(line)["text"] for line in lines)
++
++    return run
++
++
++def _write(directory, **texts):
++    paths = []
++    for name, text in texts.items():
++        paths.append(directory / f"{name}.md")
++        paths[-1].write_text(text, encoding="utf-8")
++    return paths
++
++
++def test_a_file_added_to_the_list_is_the_only_one_indexed(build, tmp_path, capsys):
++    a, b, c = _write(tmp_path, a="alpha", b="bravo", c="charlie")
++    assert build(a, b) == ["alpha", "bravo"]
++    capsys.readouterr()
++
++    assert build(a, b, c) == ["alpha", "bravo", "charlie"]
++    assert "Changes: +1 added\n" in capsys.readouterr().out
++
++
++def test_a_deleted_file_leaves_the_index(build, tmp_path):
++    a, b, c = _write(tmp_path, a="alpha", b="bravo", c="charlie")
++    build(a, b)
++    build(a, b, c)
++    c.unlink()
++
++    # The first list again: its own old snapshot does not know c.md.
++    assert build(a, b) == ["alpha", "bravo"]
++
++
++def test_an_edited_file_named_alone_replaces_its_old_passages(build, backend, tmp_path):
++    if backend != "ivf":
++        pytest.skip("HNSW cannot remove passages in place")
++    docs = tmp_path / "docs"
++    docs.mkdir()
++    a, _b = _write(docs, a="alpha", b="bravo")
++    build(docs)
++    a.write_text("alpha edited", encoding="utf-8")
++
++    assert build(a) == ["alpha edited", "bravo"]
+```
+
+---
+
+### Incident Patch 3: `c4e5230d` (2026-12-26)
+**Commit Message**: fix(hnsw): write the format flag when an index is pruned (#620)
+
+* fix(hnsw): write the format flag when an index is pruned
+
+FAISS stores one byte in front of the graph that says whether it is
+compact. A file without it is read by looking at the next byte, which is
+taken for the flag if it is 0x00: the low byte of passages + 1, for every
+multiple of 256. Pruned indexes of 255, 511, 767, ... passages could not
+be opened, or opened without their graph.
+
+* docs: add a changelog entry for the pruned index flag
+
+---------
+
+Co-authored-by: Aakash Suresh <[REDACTED_EMAIL]>
+
+**File**: `docs/changelog.d/2026-12-23-hnsw-pruned-index-flag.md` (added, +8/-0)
+```diff
+@@ -0,0 +1,8 @@
++## 2026-12-23: Open HNSW indexes of 255, 511, 767, ... passages again
++
++- `leann build` reported success for an index with 255, 511, 767, ... passages (one less than a
++  multiple of 256), but `leann search` stopped with `RuntimeError: Error in ... faiss::read_vector`,
++  and so did the next `leann build` that had a new file to add.
++- Dropping the embeddings after a build left out the byte that tells FAISS how the graph is stored.
++  It is written now.
++- An index that already fails to open needs one rebuild with `leann build --force`.
+```
+
+**File**: `packages/leann-backend-hnsw/leann_backend_hnsw/convert_to_csr.py` (modified, +4/-0)
+```diff
+@@ -391,6 +391,10 @@ def write_original_format(
+     write_numpy_vector(f_out, cum_nneighbor_per_level_np, "i")
+     write_numpy_vector(f_out, levels_np, "i")
+ 
++    # Write compact format flag, as FAISS does. Without it, FAISS takes the next byte for the flag
++    # if that byte is 0x00: the low byte of len(offsets_np), whenever ntotal + 1 is a multiple of 256.
++    f_out.write(struct.pack("<?", False))  # storage_is_compact = False
++
+     write_numpy_vector(f_out, offsets_np, "Q")
+     write_numpy_vector(f_out, neighbors_np, "i")
+ 
+```
+
+**File**: `tests/test_hnsw_pruned_index_sizes.py` (added, +30/-0)
+```diff
+@@ -0,0 +1,30 @@
++"""A pruned HNSW index must open again whatever its number of passages.
++
++``leann build`` writes a non-compact index and then prunes its embeddings. The pruned file left out
++the format flag that FAISS keeps in front of the graph. For every 256th number of passages (255,
++511, 767, ...) FAISS then took the first byte of the graph's size, 0x00, for that flag: it could not
++read the file, or it read a graph without edges.
++"""
++
++import numpy as np
++import pytest
++from leann.api import LeannBuilder
++
++pytest.importorskip("leann_backend_hnsw")
++
++
++@pytest.mark.parametrize("num_passages", [255, 256, 511, 767])
++def test_a_pruned_index_opens_with_its_whole_graph(tmp_path, num_passages):
++    from leann_backend_hnsw.hnsw_backend import HNSWSearcher
++
++    index_path = str(tmp_path / "docs.leann")
++    vectors = np.random.default_rng(0).standard_normal((num_passages, 8)).astype(np.float32)
++    # What `leann build` uses by default.
++    builder = LeannBuilder(backend_name="hnsw", dimensions=8, is_compact=False, is_recompute=True)
++    builder.build_index_from_arrays(index_path, list(range(num_passages)), vectors)
++
++    searcher = HNSWSearcher(index_path)
++    graph = searcher._index.hnsw
++
++    assert graph.offsets.size() == num_passages + 1
++    assert graph.neighbors.size() == graph.offsets.at(num_passages)
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #605** (2026-12-25): fix(tests): put the repo root on sys.path for pytest (@ASuresh0524)
-- **PR #601** (2026-12-23): fix(cli): index files named on --docs whatever their extension (@arturict)
-- **PR #596** (2026-12-23): fix(core): keep decomposed accents inside FTS5 query terms (@leo-chen-ai)
-- **PR #592** (2026-12-23): fix(chat): keep the question when HFChat truncates a long prompt (@pcbeingused33)
-- **PR #591** (2026-12-23): fix(email): decode non-ASCII Apple Mail messages (@pcbeingused33)
-- **PR #590** (2026-12-23): fix(apps): use a UTC Cocoa epoch and keep NULL-date messages in the iMessage reader (@pcbeingused33)
+- **PR #638** (closed): fix(tests): assert search positionals after "--", not by index (@ASuresh0524)
+- **PR #633** (2026-12-26): fix(tests): check MCP search encoding with the CLI parser (@leo-chen-ai)
+- **PR #623** (closed): docs: list MartLLM under cloud providers (@al-global-tech)
+- **PR #622** (2026-12-26): fix(core): keep words with combining marks whole in BM25 search (@alialrikabi313)
+- **PR #620** (2026-12-26): fix(hnsw): write the format flag when an index is pruned (@tanmaythanvi)
+- **PR #619** (2026-12-26): fix(apps): keep every line of multi-line Slack messages (@xfurqan0)
 
 ---
 
@@ -2320,32 +2744,59 @@ Co-Authored-By: Claude Opus 5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. tests): put the repo root on sys.path for pytest
+## X. apps): read messages from official Claude exports
 
 **RULE**:
-When implementing operations in `docs/changelog.d/2026-12-23-pytest-pythonpath.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarTrail-org/LEANN. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/claude_data/claude_reader.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarTrail-org/LEANN. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `82a5d83b`: tests): put the repo root on sys.path for pytest. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `50a7d918`: apps): read messages from official Claude exports. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/changelog.d/2026-12-23-pytest-pythonpath.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/claude_data/claude_reader.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-## 2026-12-23: Fix pytest collection failing on every CI runner
+        if "chat_messages" in conv_data:
+            # The official claude.ai export. The key can hold null instead of a list.
+            message_sources = conv_data["chat_messages"] or []
+        elif "messages" in conv_data:
+    @staticmethod
+    def _content_to_text(value: Any) -> str:
+        """
+        Convert a message field to plain text.
 
-- `tests/test_emlx_reader.py` imports `apps.email_data.LEANN_email_reader` at module level, which only resolves when the repository root is on `sys.path`. CI runs the `pytest` console script, which — unlike `python -m pytest` — does not put the working directory there, so collection aborted with `ModuleNotFoundError: No module named 'apps'` and the suite exited before running a single test. Every job on every platform (`ubuntu-22.04`, `ubuntu-22.04-arm`, `macos-15`, `windows-2022`) failed this way on every branch, turning unrelated pull requests red.
-- Set `pythonpath = ["."]` in `[tool.pytest.ini_options]`, mirroring the `extra-paths` that `[tool.ty.environment]` already declares for the type checker. Collection goes from 519 tests / 48 errors to 523 tests / 47 errors — the four `.emlx` tests, and no new errors.
-- With collection repaired, `windows-2022` ran the suite for the first time since the break and surfaced a real failure in `tests/test_apple_readers.py::test_apps_imessage_cocoa_timestamp_uses_utc_epoch`: `assert '2020-07-02 00:00:00' == '2020-07-01 20:00:00'`. The test sets `TZ=America/New_York` only when `t
+        Args:
+            value: A string, or a list of content blocks such as {"type": "text", "text": "..."}
+
+        Returns:
+            The text. For a list, only text blocks count: thinking and tool blocks are left out
+        """
+        if not value:
+            return ""
+        if not isinstance(value, list):
+            return str(value)
+
+        parts = []
+        for block in value:
+            if isinstance(block, str):
+                parts.append(block)
+            elif isinstance(block, dict) and block.get("type") == "text":
+                parts.append(block.get("text") or "")
+        return "\n\n".join(part for part in parts if part.strip())
+
+                # Stop even if there is no text: when a message has only tool blocks, the
+                # export's "text" field can hold a "block is not supported" placeholder.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        if "messages" in conv_data:
+                content = str(msg_data[field])
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `82a5d83b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `50a7d918` are properly handled with clean fallback behavior.

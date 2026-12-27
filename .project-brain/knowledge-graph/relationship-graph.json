@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-27T14:40:19.652Z",
+  "updated_at": "2026-12-27T16:30:31.072Z",
   "statistics": {
-    "total_nodes": 1259,
+    "total_nodes": 1260,
     "total_edges": 441,
     "domain_distribution": {
       "D": 593,
       "M": 1,
-      "H": 340,
+      "H": 341,
       "J": 43,
       "K": 115,
       "L": 36,
@@ -28067,6 +28067,28 @@
       ],
       "created_at": "2026-12-27T14:40:19.651Z",
       "updated_at": "2026-12-27T14:40:19.651Z"
+    },
+    "DOM-H-3CAA0D97": {
+      "id": "DOM-H-3CAA0D97",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "JAX-to-PyTorch QKV Weight Matrix Permutation Desynchronization (BUG-VIT-02)",
+      "summary": "In Google's JAX implementation, the Query, Key, and Value projection weights were packed in a single weight matrix of shape `[768, 3, 12, 64 -> Weight-transposition operations across tensor-algebra frameworks (JAX vs PyTorch) cannot be done via simple memory-reshape operations; dimen",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-google-vit-base-patch16-224/hf-google-vit-base-patch16-224-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-27T16:29:55.915Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-google-vit-base-patch16-224)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-27T16:30:31.072Z",
+      "updated_at": "2026-12-27T16:30:31.072Z"
     }
   },
   "edges": [
