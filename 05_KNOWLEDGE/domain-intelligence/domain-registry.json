@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-27T21:05:10.479Z",
-  "total_records": 4904,
+  "last_updated": "2026-12-27T21:22:54.849Z",
+  "total_records": 4906,
   "domains": {
     "A": {
       "total": 62,
@@ -4044,7 +4044,7 @@
       ]
     },
     "I": {
-      "total": 293,
+      "total": 295,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -4338,7 +4338,9 @@
         "domain_intelligence-content-information-intelligence-karakeep-app-karakeep-learnings-core-invariants",
         "domain_intelligence-content-information-intelligence-authelia-authelia-core-invariants",
         "domain_intelligence-content-information-intelligence-authelia-authelia-learnings-core-invariants",
-        "DOM-I-DB272CA8"
+        "DOM-I-DB272CA8",
+        "domain_intelligence-content-information-intelligence-volcengine-openviking-core-invariants",
+        "domain_intelligence-content-information-intelligence-volcengine-openviking-learnings-core-invariants"
       ]
     },
     "J": {
@@ -10674,8 +10676,8 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zvec-ai-zvec-grep-learnings-technical-construction-intelligence-zvec-ai-zvec-gre.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "9b2ad12a1759dc65723766896d2403e199898509960914c4bb4d5f25109a8734",
-      "created_at": "2026-12-17T06:57:00.972Z"
+      "content_hash": "2d3e9511fe5a4b39a1bd665cd0b859529af510d06652bf36f580c1ced1727d9c",
+      "created_at": "2026-12-27T21:22:49.733Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -16777,8 +16779,8 @@
       "title": "Technical Construction Intelligence: zvec-ai/zvec-grep Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zvec-ai-zvec-grep-technical-construction-intelligence-zvec-ai-zvec-grep-core-inv.md",
       "repository": "zvec-ai/zvec-grep",
-      "content_hash": "a0f2abc0036329300d3b7e6a8fa44c0fdd9d89d3ca3b7d172515ad031640ed1a",
-      "created_at": "2026-12-15T20:54:38.394Z"
+      "content_hash": "5b0b56b7d3c2d21a20d604bdf052d1baba5d9aaa98164c71d8a00f8e6079ab1a",
+      "created_at": "2026-12-27T21:22:29.746Z"
     },
     "domain_intelligence-architecture-intelligence-openbmb-minicpm-ocr-1-0-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-openbmb-minicpm-ocr-1-0-core-invariants",
@@ -19969,8 +19971,8 @@
       "title": "Research & Knowledge Intelligence: autotrust/GLM5.3-Flash-E224-DGX-Spark Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-glm5-3-flash-e224-dgx-spark-research-knowledge-intelligence-autotru.md",
       "repository": "autotrust/GLM5.3-Flash-E224-DGX-Spark",
-      "content_hash": "6d47923e9656c3a76479c06a484ed342a3186e9be63058a4da83152cf0e10fc1",
-      "created_at": "2026-12-24T21:56:37.189Z"
+      "content_hash": "2c922929406620cffcca9c313e53d88a21b506392072395e1d6430c9a83e272c",
+      "created_at": "2026-12-27T21:22:26.000Z"
     },
     "domain_intelligence-architecture-intelligence-meta-folly-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-meta-folly-core-invariants",
@@ -20056,8 +20058,8 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-glm5-3-flash-e224-dgx-spark-learnings-research-knowledge-intelligen.md",
       "repository": "hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings",
-      "content_hash": "36e95b367d12aa8893d90e9e4657af6fbc8ef95bd34e6e03df5083a7b409e288",
-      "created_at": "2026-12-24T21:56:58.747Z"
+      "content_hash": "5ad398ba70265402edc6adaff4a083fbae6ad979732679e341c4142116906cc0",
+      "created_at": "2026-12-27T21:22:51.754Z"
     },
     "domain_intelligence-architecture-intelligence-gkd-kit-gkd-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-gkd-kit-gkd-learnings-core-invariants",
@@ -89307,6 +89309,24 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-27T20:04:28.284Z"
+    },
+    "domain_intelligence-content-information-intelligence-volcengine-openviking-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-volcengine-openviking-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: volcengine/OpenViking Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-volcengine-openviking-content-information-intelligence-volcengine-openviking-cor.md",
+      "repository": "volcengine/OpenViking",
+      "content_hash": "ea236b2a72cf74f6cdd3f95d26de0ba5bc6dd3be313d33d5de95b07ef495e9d1",
+      "created_at": "2026-12-27T21:22:42.541Z"
+    },
+    "domain_intelligence-content-information-intelligence-volcengine-openviking-learnings-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-volcengine-openviking-learnings-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: volcengine-openviking-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-volcengine-openviking-learnings-content-information-intelligence-volcengine-open.md",
+      "repository": "volcengine-openviking-learnings",
+      "content_hash": "c92a8eba8c8b6db04c1d376a41a89208af3dd603e0087a0bf3cbe5bcd098e7ff",
+      "created_at": "2026-12-27T21:22:54.849Z"
     }
   }
 }

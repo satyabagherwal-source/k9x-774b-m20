@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261225-EJH1",
-    "timestamp": "2026-12-25T00:07:37.237Z",
-    "repository": "Phocinae/Phocinae-Largha-150M-v1",
-    "learningId": "learn-huggingface-phocinae-phocinae-largha-150m-v1",
-    "contentHash": "199cbd326eacc2764d730961b540731946a2130085becd5a543f67f479c20124",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261225-EP7I",
-    "timestamp": "2026-12-25T00:07:44.670Z",
-    "repository": "microsoft/react-native-windows",
-    "learningId": "learn-github-microsoft-react-native-windows",
-    "contentHash": "1c2ca3734c33cd22cf24599536abd1882b06aaa15f1ba152c0a07ef38aab24d7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261225-EV5X",
-    "timestamp": "2026-12-25T00:07:52.389Z",
-    "repository": "Mintplex-Labs/anything-llm",
-    "learningId": "learn-github-mintplex-labs-anything-llm",
-    "contentHash": "0cf242b808c179e08cef77ad25f75c89b9e51d8d6fbfbb4d706b497c9937ec6c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261225-YPPX",
     "timestamp": "2026-12-25T00:23:18.453Z",
     "repository": "microsoft/FrogNano-4B-2609",
@@ -7490,6 +7445,51 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "16df3fb7f2e8285333c8fe3c2c0dd7c19f83cfa80766dc2a212f10a1c1238596",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-TNHW",
+    "timestamp": "2026-12-27T21:22:25.460Z",
+    "repository": "autotrust/GLM5.3-Flash-E224-DGX-Spark",
+    "learningId": "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark",
+    "contentHash": "943e84dac589f3c4a8620156cb114c3b60459579a39a77e04d752d30479779cd",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-TPZ0",
+    "timestamp": "2026-12-27T21:22:28.668Z",
+    "repository": "zvec-ai/zvec-grep",
+    "learningId": "learn-github-zvec-ai-zvec-grep",
+    "contentHash": "eae116c482cacb1e3955dd8d45964146dd0478e724452b74569480f0e95cf2a4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-TZUL",
+    "timestamp": "2026-12-27T21:22:41.469Z",
+    "repository": "volcengine/OpenViking",
+    "learningId": "learn-github-volcengine-openviking",
+    "contentHash": "71fb82985ab3b2c8bcefa580c4f5f48965e4e035afcbf188d12b67b3e6020589",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

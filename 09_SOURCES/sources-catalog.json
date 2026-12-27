@@ -175,8 +175,8 @@
     "sourceUrl": "https://huggingface.co/autotrust/GLM5.3-Flash-E224-DGX-Spark",
     "sourceVersion": "hf-autotrust-glm5.3-flash-e224-dgx-spark",
     "license": "Open-Source",
-    "contentHash": "7b65c995301f694bb862cfeebfb6d568f2c9b4add11ac6ce445f687dc15bfee3",
-    "lastHarvestedAt": "2026-12-24T21:56:36.771Z",
+    "contentHash": "943e84dac589f3c4a8620156cb114c3b60459579a39a77e04d752d30479779cd",
+    "lastHarvestedAt": "2026-12-27T21:22:25.468Z",
     "learningId": "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark"
   },
   "hf-liquidai-d1-3b": {
@@ -1603,10 +1603,10 @@
     "repository": "volcengine/OpenViking",
     "platform": "github",
     "sourceUrl": "https://github.com/volcengine/OpenViking",
-    "sourceVersion": "f0b6cdcd",
+    "sourceVersion": "a5b735a4",
     "license": "AGPL-3.0",
-    "contentHash": "7d461121633d7d132204db9dfcc3d17941d4130a7797a76abc58fd6489d716cd",
-    "lastHarvestedAt": "2026-12-24T21:56:51.266Z",
+    "contentHash": "71fb82985ab3b2c8bcefa580c4f5f48965e4e035afcbf188d12b67b3e6020589",
+    "lastHarvestedAt": "2026-12-27T21:22:41.476Z",
     "learningId": "learn-github-volcengine-openviking"
   },
   "saffsanity-sill": {
@@ -7133,10 +7133,10 @@
     "repository": "zvec-ai/zvec-grep",
     "platform": "github",
     "sourceUrl": "https://github.com/zvec-ai/zvec-grep",
-    "sourceVersion": "00fc6507",
+    "sourceVersion": "7b5514b2",
     "license": "Apache-2.0",
-    "contentHash": "86e4ff703d2fe58f825007b281fca3e3a1b7ecb6e2e4ace0ce80ef630296ed7e",
-    "lastHarvestedAt": "2026-12-24T23:42:53.435Z",
+    "contentHash": "eae116c482cacb1e3955dd8d45964146dd0478e724452b74569480f0e95cf2a4",
+    "lastHarvestedAt": "2026-12-27T21:22:28.676Z",
     "learningId": "learn-github-zvec-ai-zvec-grep"
   },
   "jetbrains-kotlinconf-app": {

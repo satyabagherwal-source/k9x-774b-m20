@@ -59,8 +59,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-27T20:17:57.562Z",
-    "lastVerified": "2026-12-27T20:17:57.562Z",
+    "lastChecked": "2026-12-27T21:22:36.382Z",
+    "lastVerified": "2026-12-27T21:22:36.382Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -77,8 +77,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-27T21:05:04.240Z",
-    "lastVerified": "2026-12-27T21:05:04.240Z",
+    "lastChecked": "2026-12-27T21:22:45.968Z",
+    "lastVerified": "2026-12-27T21:22:45.968Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -198,9 +198,9 @@
   "actions-actions-runner-controller": {
     "name": "actions-runner-controller",
     "officialUrl": "https://github.com/actions/actions-runner-controller",
-    "lastChecked": "2026-12-26T07:52:49.151Z",
+    "lastChecked": "2026-12-27T21:22:29.409Z",
     "revisionIdentifier": "177dda4d",
-    "lastVerified": "2026-12-26T07:52:49.151Z"
+    "lastVerified": "2026-12-27T21:22:29.409Z"
   },
   "microsoft-agent-governance-toolkit": {
     "name": "agent-governance-toolkit",
@@ -1537,12 +1537,12 @@
     "lastVerified": "2026-12-26T16:01:53.939Z"
   },
   "cilium-cilium": {
-    "name": "cilium/cilium",
+    "name": "cilium",
     "officialUrl": "https://github.com/cilium/cilium",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-27T08:51:50.762Z",
-    "lastVerified": "2026-12-27T08:51:50.762Z",
+    "lastChecked": "2026-12-27T21:22:31.971Z",
+    "lastVerified": "2026-12-27T21:22:31.971Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cilium-cilium",
@@ -1551,7 +1551,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "a6620aa8"
   },
   "zilliztech-claude-context": {
     "name": "claude-context",
@@ -6434,5 +6435,63 @@
     "lastChecked": "2026-12-27T21:04:50.564Z",
     "revisionIdentifier": "53c6382b",
     "lastVerified": "2026-12-27T21:04:50.564Z"
+  },
+  "zvec-ai-zvec-grep": {
+    "name": "zvec-ai/zvec-grep",
+    "officialUrl": "https://github.com/zvec-ai/zvec-grep",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-27T21:22:26.136Z",
+    "lastVerified": "2026-12-27T21:22:26.136Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-zvec-ai-zvec-grep",
+    "contentHash": "eae116c482cacb1e3955dd8d45964146dd0478e724452b74569480f0e95cf2a4",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 4,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-autotrust-glm5.3-flash-e224-dgx-spark": {
+    "name": "autotrust/GLM5.3-Flash-E224-DGX-Spark",
+    "officialUrl": "https://huggingface.co/autotrust/GLM5.3-Flash-E224-DGX-Spark",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-27T21:22:24.088Z",
+    "lastVerified": "2026-12-27T21:22:24.088Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark",
+    "contentHash": "943e84dac589f3c4a8620156cb114c3b60459579a39a77e04d752d30479779cd",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "mobilenativefoundation-store": {
+    "name": "Store",
+    "officialUrl": "https://github.com/MobileNativeFoundation/Store",
+    "lastChecked": "2026-12-27T21:22:26.754Z",
+    "revisionIdentifier": "4f97cb02",
+    "lastVerified": "2026-12-27T21:22:26.754Z"
+  },
+  "volcengine-openviking": {
+    "name": "volcengine/OpenViking",
+    "officialUrl": "https://github.com/volcengine/OpenViking",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-27T21:22:39.038Z",
+    "lastVerified": "2026-12-27T21:22:39.038Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-volcengine-openviking",
+    "contentHash": "71fb82985ab3b2c8bcefa580c4f5f48965e4e035afcbf188d12b67b3e6020589",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 13,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

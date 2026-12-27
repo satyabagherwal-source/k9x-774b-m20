@@ -4,22 +4,22 @@
 {
   "source_repository": "volcengine/OpenViking",
   "source_url": "https://github.com/volcengine/OpenViking",
-  "source_version": "f0b6cdcd",
+  "source_version": "a5b735a4",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-24T21:56:51.645Z",
+  "timestamp": "2026-12-27T21:22:41.981Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-volcengine-openviking",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [volcengine/OpenViking](https://github.com/volcengine/OpenViking) (Revision: `f0b6cdcd`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-24T21:56:51.645Z`  
+> **Provenance**: Harvested from [volcengine/OpenViking](https://github.com/volcengine/OpenViking) (Revision: `a5b735a4`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-27T21:22:41.981Z`  
 > **Learning ID**: `learn-github-volcengine-openviking`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `volcengine/OpenViking` (Commit: `f0b6cdcd`)
+- **Target Repository**: `volcengine/OpenViking` (Commit: `a5b735a4`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/volcengine-openviking-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/volcengine/OpenViking](https://github.com/volcengine/OpenViking))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T21:56:49.421Z  
+> **Harvest Timestamp**: 2026-12-27T21:22:39.038Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Self-evolving Context Database for AI Agents. Unify Agent Memory, Knowledge RAG and Skills.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 44063 stars
+- **Stars / Engagement**: 44154 stars
 
 ---
 
@@ -1310,699 +1310,997 @@ async def run_cached_scenario(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `887bc79b` (2026-12-23)
-**Commit Message**: feat(buckets): store multimodal memory images in user memory bucket (#9732)
+### Incident Patch 1: `bd001fc8` (2026-12-25)
+**Commit Message**: deps: require Volcengine Python SDK 5.0.65 for Ark (#9735)
 
-* feat(buckets): store multimodal memory images in user memory bucket
+* deps: require Volcengine Python SDK 5.0.65 for Ark
 
-- add owner-only viking://buckets/user namespace and persist add_message images into memory/{YYYY}/{MM}/{DD}
-- keep bucket image URIs in extracted memories with VLM descriptions and [Image](uri) placeholders
-- add memory_bucket directory expiry scope and leave unified user-deletion cleanup as a TODO
+* chore(deps): sync uv.lock with Volcengine SDK 5.0.65
 
-Co-authored-by: TRAE CLI <[REDACTED_EMAIL]>
+pyproject.toml requires volcengine-python-sdk[ark]>=5.0.65, but uv.lock still locked 5.0.14 with specifier >=5.0.3. Regenerate the lockfile so uv sync --locked and --frozen both use 5.0.65.
 
-* docs(tasks): present directory_expire scopes as a table
+* chore(deps): depend on volcengine-ark-runtime directly
 
-Co-authored-by: TRAE CLI <[REDACTED_EMAIL]>
+volcengine-python-sdk 5.0.65 is a meta-package that pulls in 155 volcenginesdk-* service packages and no longer provides the [ark] extra. OpenViking only imports volcenginesdkarkruntime, which is shipped by volcengine-ark-runtime 5.0.65, so depend on it directly to keep base installs lean. The lockfile still lists the service packages because the bot extra's agent-sandbox requires volcengine-python-sdk.
 
-* feat(buckets): normalize multimodal image formats for model input
+* fix(deps): require volcengine-python-sdk>=5.0.65 for bot extra
 
-Share calendar bucket cleanup across temp and memory buckets, align detected image formats with OpenViking support, and transcode non-universal formats to PNG/JPEG only for model requests while preserving stored originals.
+agent-sandbox accepts volcengine-python-sdk>=4.0.17, so an existing 5.0.14 monolithic wheel could coexist with volcengine-ark-runtime and conflict on volcenginesdkarkruntime files. Pin the meta-package to >=5.0.65 in the bot extra; base installs stay lean.
 
-Co-authored-by: TRAE CLI <[REDACTED_EMAIL]>
-
-* fix(buckets): clean up user memory bucket on user deletion
-
-- unify user storage deletion into one entry: block while active tasks exist, acquire short-wait tree locks on temp/user buckets and user root, surface busy errors for DELETE retry, verify no leftovers
-
-**File**: `docs/en/reference/api/system-and-ops.md` (modified, +2/-2)
+**File**: `pyproject.toml` (modified, +5/-1)
 ```diff
-@@ -209,7 +209,7 @@ Async APIs return an AGFS-persisted `task_id`. Non-terminal statuses are `pendin
- 
- `POST /api/v1/tasks/emit` · Auth: `USER / ADMIN` (non-dev tenant identity)
- 
--Creates a durable single-run `directory_expire` task for the authenticated caller. The task targets only the caller's own directory and accepts no target account or user parameter. Outside dev mode, ROOT API keys and trusted-mode requests without a tenant identity are rejected. `events` covers the caller's own and own peers' event-memory calendar directories (`YYYY/MM/DD`); only whole day directories strictly earlier than the cutoff date are deleted, while the cutoff day is retained. `sessions` covers whole caller-owned session directories, including archives, on a best-effort basis without an outer session tree lock. `temp` covers the caller's `viking://buckets/temp/{user_id}` day buckets; expired whole-day directories are removed, while days still referenced by active OVPack tasks are retained. The default temp TTL is 2 days; `older_than` remains at least 1 day. A successful shared temp upload also triggers the `temp` scope at most once per user per UTC day via a marker under the user temp directory; the marker prevents repeated scans within the day. `all` expands to the implemented scopes.
-+Creates a durable single-run `directory_expire` task for the authenticated caller. The task targets only the caller's own directory and accepts no target account or user parameter. Outside dev mode, ROOT API keys and trusted-mode requests without a tenant identity are rejected. `events` covers the caller's own and own peers' event-memory calendar directories (`YYYY/MM/DD`); only whole day directories strictly earlier than the cutoff date are deleted, while the cutoff day is retained. `sessions` covers whole caller-owned session directories, including archives, on a best-effort basis without an outer session tree lock. `temp` covers the caller's `viking://buckets/temp/{user_id}` day buckets; expired whole-day directories are removed, while days still referenced by active OVPack tasks are retained. The default temp TTL is 2 days; `older_than` remains at least 1 day. A successful shared temp upload also triggers the `temp` scope at most once per user per UTC day via a marker under the user temp directory; the marker prevents repeated scans within the day. `memory_bucket` covers the caller's `viking://buckets/user/{user_id}/memory` day buckets (multimodal memory images); only whole-day directories strictly earlier than the cutoff date are removed, with no automatic expiry check and cleanup handled solely by this task. `all` expands to the implemented scopes.
- 
- `older_than` accepts a positive whole number of days (for example `1d`); the cutoff is frozen at submission so retries do not recalculate it. Tasks do not maintain a TTL index or rely on a built-in scheduler. Completion reports `result.scopes.<scope>` with `scanned`, `deleted`, `skipped`, and `failed` (plus up to 20 `errors`). Use the task query/cancel APIs for progress and cancellation. CLI: `ov task emit --task-type directory_expire --args '{"scope":"all","older_than":"1d"}'`.
- 
-@@ -224,7 +224,7 @@ For `directory_expire`, `args` contains:
- 
- | Field | Type | Required | Default | Description |
- |---|---|---|---|---|
--| `scope` | string | No | `all` | Scope to clean: `events`, `sessions`, `temp`, or `all` |
-+| `scope` | string | No | `all` | Scope to clean: `events`, `sessions`, `temp`, `memory_bucket`, or `all` |
- | `older_than` | string | Yes | — | Positive whole days in `Nd` format, for example `1d` |
- 
- **Request**
+@@ -57,7 +57,7 @@ dependencies = [
+     "json-repair>=0.25.0",
+     "apscheduler>=3.11.0",
+     "volcengine>=1.0.216",
+-    "volcengine-python-sdk[ark]>=5.0.3",
++    "volcengine-ark-runtime>=5.0.65",
+     "fastapi>=0.128.0",
+     "uvicorn>=0.39.0",
+     "xxhash>=3.0.0",
+@@ -208,6 +208,10 @@ bot = [
+   "opensandbox>=0.1.5",
+   "opensandbox-server>=0.1.6",
+   "agent-sandbox>=0.0.23",
++  # agent-sandbox requires volcengine-python-sdk>=4.0.17; pin the meta-package
++  # release so bot installs cannot mix in the old 5.0.14 monolithic wheel that
++  # ships overlapping volcenginesdkarkruntime files.
++  "volcengine-python-sdk>=5.0.65",
+   "fusepy>=3.0.1",
+   "opencode-ai>=0.1.0a0",
+   # Auth dependencies
 ```
 
-**File**: `docs/zh/reference/api/system-and-ops.md` (modified, +12/-2)
+**File**: `scripts/check-hermes-quick-local.py` (modified, +1/-1)
 ```diff
-@@ -209,7 +209,17 @@ curl -X POST http://localhost:1933/api/v1/system/wait \
+@@ -371,7 +371,7 @@ def do_POST(self):
+                 versions = json.loads(subprocess.check_output(
+                     [str(server.paths.runtime_python), "-c",
+                      "import json; from importlib.metadata import version; "
+-                     "print(json.dumps({k:version(k) for k in ('openviking','volcengine-python-sdk','litellm','llama-cpp-python')}))"],
++                     "print(json.dumps({k:version(k) for k in ('openviking','volcengine-ark-runtime','litellm','llama-cpp-python')}))"],
+                     text=True, timeout=30,
+                 ))
+                 from packaging.requirements import Requirement
+```
+
+**File**: `uv.lock` (modified, +2027/-14)
+```diff
+@@ -3844,7 +3844,7 @@ dependencies = [
+     { name = "urllib3" },
+     { name = "uvicorn" },
+     { name = "volcengine" },
+-    { name = "volcengine-python-sdk", extra = ["ark"] },
++    { name = "volcengine-ark-runtime" },
+     { name = "xxhash" },
+ ]
  
- `POST /api/v1/tasks/emit` · 权限：`用户 / 管理员`（非 dev 模式下需租户身份）
+@@ -3897,6 +3897,7 @@ bot = [
+     { name = "slack-sdk" },
+     { name = "socksio" },
+     { name = "tavily-python" },
++    { name = "volcengine-python-sdk" },
+     { name = "websocket-client" },
+     { name = "websockets" },
+ ]
+@@ -4136,7 +4137,8 @@ requires-dist = [
+     { name = "uvicorn", specifier = ">=0.39.0" },
+     { name = "uvloop", marker = "sys_platform != 'win32' and extra == 'gateway-fast'", specifier = ">=0.21" },
+     { name = "volcengine", specifier = ">=1.0.216" },
+-    { name = "volcengine-python-sdk", extras = ["ark"], specifier = ">=5.0.3" },
++    { name = "volcengine-ark-runtime", specifier = ">=5.0.65" },
++    { name = "volcengine-python-sdk", marker = "extra == 'bot'", specifier = ">=5.0.65" },
+     { name = "websocket-client", marker = "extra == 'bot'", specifier = ">=1.6.0" },
+     { name = "websockets", marker = "extra == 'bot'", specifier = ">=12.0" },
+     { name = "wheel", marker = "extra == 'build'" },
+@@ -7442,27 +7444,2038 @@ wheels = [
+     { url = "https://files.pythonhosted.org/packages/73/f3/6ac704fcd1b085d99f115a774a6e9d1c14ce11966aa6fe551c062f39eecb/volcengine-1.0.216-py3-none-any.whl", hash = "sha256:b25f8d3f71321803ebf6adc211772e0c18b8352d7bd7b63b6e0a626dfa2201ab", size = 797686, upload-time = "2026-02-05T12:00:30.785Z" },
+ ]
  
--为当前认证用户创建持久化的单次 `directory_expire` 任务。任务只作用于当前用户自己的目录，不接受目标账号或目标用户参数。非 dev 模式下，ROOT API key 和不带租户身份的 trusted 请求会被拒绝。`events` 覆盖本人及本人 peer 的事件 memory 日历目录（`YYYY/MM/DD`）；只删除日期完整早于 cutoff 日期的日期目录，cutoff 当天整日保留。`sessions` 覆盖本人的整会话目录（包括 `history` 下的归档），以 best-effort 方式清理且不持外层会话树锁。`temp` 覆盖本人的 `viking://buckets/temp/{user_id}` 日桶；清理整日目录，仍被活跃 OVPack 任务引用的日期保留。temp 默认 TTL 为 2d；`older_than` 最小仍为 1d。每次 shared temp 上传成功后，会通过用户 temp 目录下的标记文件，每 UTC 日最多自动触发一次 `temp` scope 清理，避免日内重复扫描。`all` 展开为当前已实现的全部 scope。
-+为当前认证用户创建持久化的单次 `directory_expire` 任务。任务只作用于当前用户自己的目录，不接受目标账号或目标用户参数。非 dev 模式下，ROOT API key 和不带租户身份的 trusted 请求会被拒绝。
++[[package]]
++name = "volcengine-ark-runtime"
++version = "5.0.65"
++source = { registry = "https://pypi.org/simple" }
++dependencies = [
++    { name = "anyio" },
++    { name = "cryptography" },
++    { name = "httpx" },
++    { name = "pydantic" },
++    { name = "typing-extensions" },
++    { name = "volcenginesdk-ark" },
++    { name = "volcenginesdk-core" },
++]
++wheels = [
++    { url = "https://files.pythonhosted.org/packages/f6/b1/9955f5509f9ca8b047f66a20028d63c0415684fb7654caccd7e653aded90/volcengine_ark_runtime-5.0.65-py3-none-any.whl", hash = "sha256:e9828bd635a72ca725c8b8c07f5403b3ed32b0178294dcddd04df264656cf570", size = 339722, upload-time = "2026-12-24T11:12:05.985Z" },
++]
 +
-+各 `scope` 的覆盖范围与清理规则如下：
-+
-+| `scope` | 覆盖范围 | 清理规则 |
-+|---|---|---|
-+| `events` | 本人及本人 peer 的事件 memory 日历目录（`YYYY/MM/DD`） | 只删除日期完整早于 cutoff 日期的日期目录，cutoff 当天整日保留 |
-+| `sessions` | 本人的整会话目录（包括 `history` 下的归档） | 以 best-effort 方式清理，且不持外层会话树锁 |
-+| `temp` | 本人的 `viking://buckets/temp/{user_id}` 日桶 | 清理整日目录，仍被活跃 OVPack 任务引用的日期保留；默认 TTL 为 2d，`older_than` 最小仍为 1d；每次 shared temp 上传成功后，会通过用户 temp 目录下的标记文件，每 UTC 日最多自动触发一次 `temp` scope 清理，避免日内重复扫描 |
-+| `memory_bucket` | 本人的 `viking://buckets/user/{user_id}/memory` 日桶（多模态记忆图片） | 仅清理日期完整早于 cutoff 日期的日目录，不设置自动过期检查，由本任务统一处理 |
-+| `all` | 当前已实现的全部 scope | 展开为当前已实现的全部 scope |
- 
- `older_than` 仅接受正整数天（例如 `1d`）；提交时固化 cutoff，worker 重试不会重新计算。任务不维护 TTL 索引，也不依赖内建调度器。完成后通过 `result.scopes.<scope>` 汇总 `scanned`、`deleted`、`skipped`、`failed`（有失败时包含最多 20 条 `errors`）。进度查询和取消复用任务 API。CLI：`ov task emit --task-type directory_expire --args '{"scope":"all","older_than":"1d"}'`。
- 
-@@ -224,7 +234,7 @@ curl -X POST http://localhost:1933/api/v1/system/wait \
- 
- | 字段 | 类型 | 必填 | 默认值 | 说明 |
- |---|---|---|---|---|
--| `scope` | string | 否 | `all` | 清理范围：`events`、`sessions`、`temp` 或 `all` |
-+| `scope` | string | 否 | `all` | 清理范围：`events`、`sessions`、`temp`、`memory_bucket` 或 `all` |
- | `older_than` | string | 是 | — | 正整数天，格式为 `Nd`，例如 `1d` |
- 
- **请求示例**
-```
-
-**File**: `openviking/core/namespace.py` (modified, +17/-11)
-```diff
-@@ -58,6 +58,7 @@ def is_protected_container_root(parts: list[str]) -> bool:
-             return True
-     return False
- 
-+
- _CONTENT_TYPES_BY_SCOPE = {
-     "user": {"memories": "memory", "resources": "resource", "skills": "skill"},
-     "agent": {"skills": "skill"},
-@@ -67,8 +68,11 @@ def is_protected_container_root(parts: list[str]) -> bool:
- _USER_RELATIVE_ROOT_SEGMENTS = frozenset({"peers", "privacy", "sessions"})
- _CONTENT_SEGMENT_BY_KIND = {"resource": "resources", "skill": "skills"}
- 
-+BUCKET_TEMP_ROOT = "viking://buckets/temp"
-+BUCKET_USER_ROOT = "viking://buckets/user"
-+
- # Account-level directories provisioned by DirectoryInitializer.
--BUCKET_ROOT_URIS = ("viking://buckets", "viking://buckets/temp")
-+BUCKET_ROOT_URIS = ("viking://buckets", BUCKET_TEMP_ROOT, BUCKET_USER_ROOT)
- 
- # ---------------------------------------------------------------------------
- # Buckets subpath registry
-@@ -110,12 +114,10 @@ def _resolve_buckets_subpath_resources(parts: list[str]) -> ResolvedNamespace:
-     )
- 
- 
--def _resolve_buckets_subpath_users(parts: list[str]) -> ResolvedNamespace:
--    """viking://buckets/users/{user_id}/... — per-user private storage.
--
--    Placeholder for future impl.
--    """
-+def _resolve_buckets_subpath_user(parts: list[str]) -> ResolvedNamespace:
-+    """viking://buckets/user/{user_id}/... — per-user private storage."""
-     if len(parts) < 3:
-+        # viking://buckets/user itself: container, no owner yet.
-         return ResolvedNamespace(
-             uri=f"viking://{'/'.join(parts)}", scope="buckets", is_container=True
-         )
-@@ -144,8 +146,8 @@ def _resolve_buckets_subpath_public_ttl(parts: list[str]) -> ResolvedNamespace:
- 
- _BUCKETS_SUBPATH_RESOLVERS = {
-     "temp": _resolve_buckets_subpath_temp,
-+    "user": _resolve_buckets_subpath_user,
-     "resources": _resolve_buckets_subpath_resources,
--    "users": _resolve_buckets_subpath_users,
-     "public_ttl": _resolve_buckets_subpath_public_ttl,
- }
- 
-@@ -164,9 +166,13 @@ def _access_buckets_subpath_resources(parts: list[str], ctx: RequestContext) ->
-     return False
- 
- 
--def _access_buckets_subpath_users(parts: list[str], ctx: RequestContext) -> bool:
--    """Not yet implemented — placeholder closed until business logic lands."""
--    return False
-+def _access_buckets_subpath_user(parts: list[str], ctx: RequestContext) -> bool:
-+    """Access control for buckets/user: owner-only below user bucket."""
-+    if len(parts) <= 2:
-+        # viking://buckets  or  viking://buckets/user  — visible container
-+        return True
-+    # viking://buckets/user/{user_id}/...
-+    return parts[2] == ctx.user.user_id
- 
- 
- def _access_buckets_subpath_public_ttl(parts: list[str], ctx: RequestContext) -> bool:
-@@ -176,8 +182,8 @@ def _access_buckets_subpath_public_ttl(parts: list[str], ctx: RequestContext) ->
- 
- _BUCKETS_SUBPATH_ACCESSORS = {
-     "temp": _access_buckets_subpath_temp,
-+    "user": _access_buckets_subpath_user,
-     "resources": _access_buckets_subpath_resources,
--    "users": _access_buckets_subpath_users,
-     "public_ttl": _access_buckets_subpath_public_ttl,
- }
- 
-```
-
-**File**: `openviking/parse/parsers/media/utils.py` (modified, +18/-6)
-```diff
-@@ -306,14 +306,26 @@ async def generate_image_summary(
- 
-         # Call VLM
-         async with llm_sem or asyncio.Semaphore(1):
-+            try:
-+                model_image = await asyncio.to_thread(
-+                    prepare_image_bytes_for_model,
-+                    image_bytes,
-+                    config=getattr(config, "image", None),
-+                )
-+            except ValueError as e:
-+                record_summary_degradation(
-+                    e,
-+                    summary_type="image",
-+                    account_id=ctx.account_id if ctx is not None else None,
-+                )
-+                logger.info(
-+                    "Image model input preparation failed; using default summary error_type=%s degraded=true",
-+                    type(e).__name__,
-+                )
-+                return {"name": file_name, "summary": "Image summary generation failed"}
-             response = await vlm.get_vision_completion_async(
-                 prompt=prompt,
--                images=[
--                    prepare_image_bytes_for_model(
--                        image_bytes,
--                        config=getattr(config, "image", None),
--                    )
--                ],
-+                images=[model_image],
-             )
- 
-         logger.debug("Image summary received length=%d", len(response))
-```
-
-**File**: `openviking/resource/shared_source.py` (modified, +2/-5)
-```diff
-@@ -17,13 +17,12 @@
- from pathlib import Path
- from typing import Any, Dict
- 
-+from openviking.core.namespace import BUCKET_TEMP_ROOT
- from openviking.parse.accessors.base import LocalResource, SourceType
- from openviking.server.error_mapping import is_not_found_error
- from openviking.server.identity import RequestContext, Role
- from openviking_cli.session.user_id import UserIdentifier
- 
--_BUCKET_TEMP_ROOT = "viking://buckets/temp"
--
- 
- def _write_bytes(path: str, content: bytes) -> None:
-     with open(path, "wb") as f:
-@@ -89,9 +88,7 @@ def from_dict(cls, data: Dict[str, Any]) -> "SharedSource":
-         meta = data.get("meta")
-         if not isinstance(temp_file_id, str) or not temp_file_id.startswith("shared_"):
-             raise ValueError("shared_source.temp_file_id must be a shared upload id")
--        if not isinstance(content_uri, str) or not content_uri.startswith(
--            f"{_BUCKET_TEMP_ROOT}/"
--        ):
-+        if not isinstance(content_uri, str) or not content_uri.startswith(f"{BUCKET_TEMP_ROOT}/"):
-             raise ValueError("shared_source.content_uri must live under the temp bucket root")
-         if not isinstance(account_id, str) or not account_id:
-             raise ValueError("shared_source.account_id must be a non-empty string")
-```
-
-**File**: `openviking/server/routers/tasks.py` (modified, +1/-1)
-```diff
-@@ -66,7 +66,7 @@ class DirectoryExpireTaskArgs(BaseModel):
- 
-     scope: DirectoryTaskScope = Field(
-         DirectoryTaskScope.ALL,
--        description="Data area to clean: events, sessions, temp, or all",
-+        description="Data area to clean: events, sessions, temp, memory_bucket, or all",
-     )
-     older_than: str = Field(
-         ...,
-```
-
-**File**: `openviking/server/temp_upload_store.py` (modified, +4/-6)
-```diff
-@@ -17,6 +17,7 @@
- from pathlib import Path
- from typing import TYPE_CHECKING, Any, Callable, Optional, Sequence
- 
-+from openviking.core.namespace import BUCKET_TEMP_ROOT
- from openviking.resource.shared_source import copy_shared_upload_to_file
- from openviking.server.config import ServerConfig, TempUploadConfig
- from openviking.server.dependencies import get_service_or_none
-@@ -38,7 +39,6 @@
- 
- _CHUNK_SIZE = 1024 * 1024
- _SHARED_STORAGE_CHUNK_SIZE = 8 * 1024 * 1024
--_BUCKET_TEMP_ROOT = "viking://buckets/temp"
- _ADMIN_FULL_RESTORE_ROOT = "viking://upload/.full-restore"
- _TEMP_TTL_MARKER = ".scan.ovttl"
- _OVPACK_TASK_REFS = ".ovpack-tasks"
-@@ -164,17 +164,15 @@ def _shared_day_dir_uri(user_id: str, upload_id: str) -> str:
-     if split is None:
-         raise PermissionDeniedError("Invalid temporary upload ID.")
-     day, _ = split
--    return f"{_BUCKET_TEMP_ROOT}/{user_id}/{day[:4]}/{day[4:6]}/{day[6:8]}"
-+    return f"{BUCKET_TEMP_ROOT}/{user_id}/{day[:4]}/{day[4:6]}/{day[6:8]}"
- 
- 
- def _shared_upload_dir_uri(user_id: str, upload_id: str) -> str:
-     split = _split_shared_upload_id(upload_id)
-     if split is None:
-         raise PermissionDeniedError("Invalid temporary upload ID.")
-     day, nonce = split
--    return (
--        f"{_BUCKET_TEMP_ROOT}/{user_id}/{day[:4]}/{day[4:6]}/{day[6:8]}/up-{nonce}"
--    )
-+    return f"{BUCKET_TEMP_ROOT}/{user_id}/{day[:4]}/{day[4:6]}/{day[6:8]}/up-{nonce}"
- 
- 
- def _parse_full_restore_temp_file_id(temp_file_id: str) -> Optional[str]:
-@@ -556,7 +554,7 @@ async def _maybe_trigger_temp_cleanup(self, ctx: RequestContext) -> None:
-             return
-         try:
-             vfs = get_viking_fs()
--            marker_uri = f"{_BUCKET_TEMP_ROOT}/{ctx.user.user_id}/{_TEMP_TTL_MARKER}"
-+            marker_uri = f"{BUCKET_TEMP_ROOT}/{ctx.user.user_id}/{_TEMP_TTL_MARKER}"
-             today = _utc_day()
-             try:
-                 current = await vfs.read_file(marker_uri, ctx=ctx)
-```
-
-**File**: `openviking/service/deletion/service.py` (modified, +80/-21)
-```diff
-@@ -10,14 +10,20 @@
- from typing import Any, Optional
- from uuid import uuid4
- 
--from openviking.core.namespace import canonical_user_root
-+from openviking.core.namespace import (
-+    BUCKET_TEMP_ROOT,
-+    BUCKET_USER_ROOT,
-+    canonical_user_root,
-+)
- from openviking.pyagfs.exceptions import AGFSNotSupportedError
- from openviking.server.error_mapping import is_not_found_error
- from openviking.server.identity import RequestContext, Role
- from openviking.service.task.store_base import SYSTEM_TASK_ACCOUNT_ID, SYSTEM_TASK_USER_ID
- from openviking.service.task.tracker import TaskStatus, get_task_tracker
- from openviking.service.task.tracker_concurrency import OwnerLoopDispatcher, run_to_completion
- from openviking.service.task.work_index import bind_task_context, extract_task_metadata
-+from openviking.storage.errors import LockAcquisitionError, ResourceBusyError
-+from openviking.storage.pathlock_transfer import PathLockGuard
- from openviking.storage.queuefs.named_queue import DequeueHandlerBase
- from openviking.storage.queuefs.process_result import ProcessResult
- from openviking_cli.exceptions import NotFoundError
-@@ -27,7 +33,7 @@
- logger = get_logger(__name__)
- 
- _CANCEL_WAIT_SECONDS = 10 * 60
--_BUCKET_TEMP_ROOT = "viking://buckets/temp"
-+_CLEANUP_LOCK_TIMEOUT_SECONDS = 5.0
- _ACTIVE_TASK_STATUSES = (
-     TaskStatus.PENDING,
-     TaskStatus.RUNNING,
-@@ -85,10 +91,13 @@ def __init__(
- 
-     async def initialize(self) -> None:
-         """Bind the queue consumer and reconcile persisted deletion fences."""
--        self._service.viking_fs.set_deletion_guard(self._is_deleting)
-         creation_guard = (
-             self._creation_blocked if self._require_registered_identity else self._is_deleting
-         )
-+        # File writes only need the deletion fence. Checking registered identity
-+        # here would add a get_user lookup to every non-ROOT write on the hot path;
-+        # missing-identity rejection stays at creation boundaries instead.
-+        self._service.viking_fs.set_deletion_guard(self._is_deleting)
-         get_task_tracker().set_deletion_guard(creation_guard)
-         compile_service = getattr(self._service, "compile", None)
-         lifecycle = getattr(compile_service, "lifecycle", None)
-@@ -305,12 +314,76 @@ async def _enqueue_if_missing(
-                 )
-             )
- 
--    async def _delete_user_files(self, ctx: RequestContext, task_id: str) -> None:
-+    async def _delete_user_storage(self, ctx: RequestContext, task_id: str) -> None:
-+        """Delete every user-owned storage tree under one short-wait lock."""
-+        viking_fs = self._service.viking_fs
-+        user_id = ctx.user.user_id
-+        active = await get_task_tracker().list_tasks(
-+            account_id=ctx.account_id,
-+            user_id=user_id,
-+            statuses=tuple(status.value for status in _ACTIVE_TASK_STATUSES),
-+            limit=None,
-+        )
-+        if active:
-+            raise RuntimeError(
-+                f"Cannot delete user storage while {len(active)} active tasks are running"
-+            )
-         configs = self._service.privacy_configs
-         assert configs is not None
-         policies = configs.data_policies
--        async with policies.authorize_user_deletion(ctx.account_id, ctx.user.user_id, task_id):
--            await self._service.viking_fs.rm(canonical_user_root(ctx), recursive=True, ctx=ctx)
-+        bucket_uris = (
-+            f"{BUCKET_TEMP_ROOT}/{user_id}",
-+            f"{BUCKET_USER_ROOT}/{user_id}",
-+        )
-+        user_root = canonical_user_root(ctx)
-+        async with policies.authorize_user_deletion(ctx.account_id, user_id, task_id):
-+            guard = PathLockGuard(viking_fs.async_agfs)
-+            try:
-+                requests = [
-+                    {"path": viking_fs._uri_to_path(uri, ctx=ctx), "kind": "tree"}
-+                    for uri in (*bucket_uris, user_root)
-+                ]
-+                try:
-+                    await guard.acquire(
-+                        lambda: viking_fs.async_agfs.pathlock_acquire_batch(
-+                            requests,
-+                            timeout_secs=_CLEANUP_LOCK_TIMEOUT_SECONDS,
-+                            fs_ctx={"account_id": ctx.account_id},
-+                        )
-+                    )
-+                except LockAcquisitionError as exc:
-+                    raise ResourceBusyError(
-+                        f"User storage is being processed: {user_id}",
-+                        uri=bucket_uris[1],
-+                    ) from exc
-+                for uri in bucket_uris:
-+                    try:
-+                        await viking_fs.remove_files(
-+                            uri,
-+                            recursive=True,
-+                            ctx=ctx,
-+                            lease_ref=guard.lease,
-+                            auto_pathlock=False,
-+                        )
-+                    except Exception as exc:
-+                        if not is_not_found_error(ex
+ [[package]]
+ name = "volcengine-python-sdk"
+-version = "5.0.14"
++version = "5.0.65"
++source = { registry = "https://pypi.org/simple" }
++dependencies = [
++    { name = "volcengine-ark-runtime" },
++    { name = "volcenginesdk-acep" },
++    { name = "volcenginesdk-advdefence" },
++    { name = "volcenginesdk-advdefence20230308" },
++    { name = "volcenginesdk-aidap" },
++    { name = "volcenginesdk-aiotvideo" },
++    { name = "volcenginesdk-aiotvideo20231001" },
++    { name = "volcenginesdk-alb" },
++    { name = "volcenginesdk-apig" },
++    { name = "volcenginesdk-apig20221112" },
++    { name = "volcenginesdk-apmplusserver" },
++    { name = "volcenginesdk-ark" },
++    { name = "volcenginesdk-arkclaw" },
++    { name = "volcenginesdk-audiodrama" },
++    { name = "volcenginesdk-autoscaling" },
++    { name = "volcenginesdk-billing" },
++    { name = "volcenginesdk-bio" },
++    { name = "volcenginesdk-bmq" },
++    { name = "volcenginesdk-bmq20240901" },
++    { name = "volcenginesdk-bytehouse20250730" },
++    { name = "volcenginesdk-bytehousece20240831" },
++    { name = "volcenginesdk-cbr" },
++    { name = "volcenginesdk-cdn" },
++    { name = "volcenginesdk-cen" },
++    { name = "volcenginesdk-certificateservice" },
++    { name = "volcenginesdk-cfs" },
++    { name = "volcenginesdk-clawsentry" },
++    { name = "volcenginesdk-clb" },
++    { name = "volcenginesdk-cloudcontrol" },
++    { name = "volcenginesdk-clouddetect" },
++    { name = "volcenginesdk-clouddetect20251031" },
++    { name = "volcenginesdk-cloudidentity" },
++    { name = "volcenginesdk-cloudmonitor" },
++    { name = "volcenginesdk-cloudmonitor20251201" },
++    { name = "volcenginesdk-cloudtrail" },
++    { name = "volcenginesdk-cloudtrail20180101" },
++    { name = "volcenginesdk-config" },
++    { name = "volcenginesdk-core" },
++    { name = "volcenginesdk-coze20250601" },
++    { name = "volcenginesdk-cp" },
++    { name = "volcenginesdk-cpaas" },
++    { name = "volcenginesdk-cr" },
++    { name = "volcenginesdk-cv20240606" },
++    { name = "volcenginesdk-dataleap" },
++    { name = "volcenginesdk-dataleap20260301" },
++    { name = "volcenginesdk-dbw" },
++    { name = "volcenginesdk-directconnect" },
++    { name = "volcenginesdk-dms" },
++    { name = "volcenginesdk-dms20250101" },
++    { name = "volcenginesdk-dns" },
++    { name = "volcenginesdk-dramart" },
++    { name = "volcenginesdk-dts" },
++    { name = "volcenginesdk-dts20180101" },
++    { name = "volcenginesdk-ecs" },
++    { name = "volcenginesdk-edx" },
++    { name = "volcenginesdk-efs" },
++    { name = "volcenginesdk-emr" },
++    { name = "volcenginesdk-escloud" },
++    { name = "volcenginesdk-fasttrack" },
++    { name = "volcenginesdk-filenas" },
++    { name = "volcenginesdk-flink20250101" },
++    { name = "volcengi
 ```
 
 ---
 
-### Incident Patch 2: `2ec93d30` (2026-12-23)
-**Commit Message**: fix(dsh-plugin): sync package-lock version to 1.0.10 (#9801)
+### Incident Patch 2: `a5b735a4` (2026-12-27)
+**Commit Message**: fix(superagent): preserve delivered Lark card text in OpenViking session history (#9972)
 
-* fix(dsh-plugin): sync package-lock version to 1.0.10
+Record the readable text of a delivered inline Lark card in the session journal, so handoff and OpenViking sync no longer see only a placeholder.
 
-* ci(plugins): ignore package-lock-only changes in version bump check
-
-* fix(dsh-plugin): bump to 1.0.11 and restore lockfile version checks
-
-**File**: `examples/dsh-memory-plugin/package-lock.json` (modified, +2/-2)
+**File**: `superagent/docs/ov-session-context.md` (modified, +9/-0)
 ```diff
-@@ -1,12 +1,12 @@
- {
-   "name": "@openviking/dsh-memory-plugin",
--  "version": "1.0.9",
-+  "version": "1.0.11",
-   "lockfileVersion": 3,
-   "requires": true,
-   "packages": {
-     "": {
-       "name": "@openviking/dsh-memory-plugin",
--      "version": "1.0.9",
-+      "version": "1.0.11",
-       "license": "Apache-2.0",
-       "devDependencies": {
-         "@deepseek-ai/dsh-llm": "0.1.7-rc.2",
+@@ -121,6 +121,15 @@ file in OpenViking changed only on the owner's request; the owner's
+ standing rules are the owner's preferences. Sessions created before this
+ kept the server's default policy until `/new`.
+ Native reasoning and arbitrary tool results are not session archives.
++
++When delivery of an agent's inline Lark card succeeds, the same outbound
++journal row carries up to 4,000 characters of visible text for handoff and OV
++sync. This includes titles, Markdown, nested panels and supported table cells
++in one language. Callback values, image keys and local paths stay out. Cards
++without readable text and uncertain deliveries keep the placeholder. Previously
++synced messages are not backfilled. The outbox summary and delivery key do
++not change.
++
+ An outbound row still `PENDING` holds the sync cursor until it settles; a
+ handoff prepared meanwhile carries the rows before it.
+ 
 ```
 
-**File**: `examples/dsh-memory-plugin/package.json` (modified, +1/-1)
+**File**: `superagent/packages/daemon/src/actions/card-text.mjs` (added, +89/-0)
 ```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "@openviking/dsh-memory-plugin",
--  "version": "1.0.10",
-+  "version": "1.0.11",
-   "description": "OpenViking context bundle for DeepSeek Harness",
-   "icon": "./icon.svg",
-   "type": "module",
+@@ -0,0 +1,89 @@
++// Copyright (c) 2026 Beijing Volcano Engine Technology Co., Ltd.
++// SPDX-License-Identifier: AGPL-3.0
++
++import { localeValues } from '../lark-locales.mjs';
++
++// Outbound cards can carry private callback values, image aliases and layout
++// metadata. Read only display fields, never arbitrary strings from the payload.
++const MAX_TEXT_CHARS = 4000;
++const list = (value) => Array.isArray(value) ? value : [];
++const text = (value) => typeof value === 'string' ? value.trim() : '';
++
++function label(node) {
++  return localeValues(node?.i18n).map(text).find(Boolean) || text(node) || text(node?.content)
++    || localeValues(node?.i18n_content).map(text).find(Boolean) || '';
++}
++
++function tableLines(table, add) {
++  const columns = list(table.columns).filter((column) => text(column?.name)
++    && ['text', 'lark_md', 'markdown', 'number', 'options'].includes(column.data_type ?? 'text'));
++  if (!columns.length) return;
++  const line = (cells) => { if (cells.some(Boolean)) add(cells.join(' | ')); };
++  line(columns.map((column) => text(column.display_name)));
++  for (const row of list(table.rows)) {
++    line(columns.map(({ name, data_type }) => {
++      const value = row?.[name];
++      if (data_type === 'options') return list(value).map((item) => text(item?.text)).filter(Boolean).join(', ');
++      return typeof value === 'number' ? String(value) : text(value);
++    }));
++  }
++}
++
++export function cardJournalText(card) {
++  // Bound the projection even when many columns reference the same cell.
++  const chars = [];
++  function add(line) {
++    if (!line || chars.length > MAX_TEXT_CHARS) return;
++    if (chars.length) chars.push('\n');
++    for (const char of line) {
++      chars.push(char);
++      if (chars.length > MAX_TEXT_CHARS) break;
++    }
++  }
++  const header = (node) => {
++    add(label(node?.title));
++    add(label(node?.subtitle));
++  };
++  function visit(nodes, depth = 0) {
++    if (depth > 12) return;
++    for (const node of list(nodes)) {
++      switch (node?.tag) {
++        case 'markdown': case 'plain_text': case 'lark_md':
++          add(label(node));
++          break;
++        case 'div':
++          add(label(node.text));
++          for (const field of list(node.fields)) add(label(field?.text));
++          break;
++        case 'collapsible_panel':
++          header(node.header);
++          visit(node.elements, depth + 1);
++          break;
++        case 'column_set':
++          for (const column of list(node.columns)) visit(column?.elements, depth + 1);
++          break;
++        case 'note': case 'form': case 'interactive_container':
++          visit(node.elements, depth + 1);
++          break;
++        case 'table':
++          tableLines(node, add);
++          break;
++      }
++    }
++  }
++  // A global translation replaces its base field only if it yields text.
++  function localized(map, fallback, read) {
++    const start = chars.length;
++    for (const value of localeValues(map)) {
++      read(value);
++      if (chars.length > start) return;
++    }
++    read(fallback);
++  }
++  localized(card.i18n_header, card.header, header);
++  const body = card.schema === '2.0' ? card.body : card;
++  localized(body.i18n_elements, body.elements, visit);
++  if (!chars.length) return null;
++  const bodyText = chars.length > MAX_TEXT_CHARS ? chars.slice(0, MAX_TEXT_CHARS - 1).join('') + '…' : chars.join('');
++  return '[interactive card] ' + bodyText;
++}
+```
+
+**File**: `superagent/packages/daemon/src/actions/content.mjs` (modified, +4/-2)
+```diff
+@@ -4,6 +4,7 @@
+ import fs from 'node:fs';
+ import path from 'node:path';
+ import { createHash } from 'node:crypto';
++import { cardJournalText } from './card-text.mjs';
+ import { preparePrivateDirectory } from '../private-temp.mjs';
+ import { readWorkspaceFile } from '../workspace-file.mjs';
+ import { LARK_STICKER_KEY, isLarkStickerKey } from '../lark.mjs';
+@@ -62,7 +63,7 @@ function freezeCardImages(card, images, { workspace, tempDir }) {
+     const json = validateCard(card);
+     return { type: 'card', payload: { type: 'card', card: JSON.parse(json), card_images: assets },
+       canonical: ['card', json, assets.map(({ alias, digest }) => [alias, digest])],
+-      summary: '[interactive card with images]', cleanup };
++      summary: '[interactive card with images]', journalText: cardJournalText(card), cleanup };
+   } catch (error) { cleanup(); throw error; }
+ }
+ 
+@@ -147,5 +148,6 @@ export function resolveContent(input, { workspace, tempDir, maxTextChars }) {
+   const json = validateCard(value);
+   if (input.card_images !== undefined) return freezeCardImages(value, input.card_images, { workspace, tempDir });
+   checkCardImageTemplate(value, []);
+-  return { type: 'card', payload: { type: 'card', card: value }, canonical: ['card', json], summary: '[interactive card]', cleanup: none };
++  return { type: 'card', payload: { type: 'card', card: value }, canonical: ['card', json],
++    summary: '[interactive card]', journalText: cardJournalText(value), cleanup: none };
+ }
+```
+
+**File**: `superagent/packages/daemon/src/actions/service.mjs` (modified, +5/-5)
+```diff
+@@ -1730,7 +1730,7 @@ export class ActionService {
+   }
+ 
+   async deliver({
+-    caller, connector, action, input, key, summary, scope, fence = null, inboundSeq = null, metadata = {}, final = true,
++    caller, connector, action, input, key, summary, journalText, scope, fence = null, inboundSeq = null, metadata = {}, final = true,
+   }) {
+     // Preparing the content may have awaited (a mention lookup), and a newer
+     // message or a runtime switch could have landed meanwhile. Re-check right
+@@ -1792,7 +1792,7 @@ export class ActionService {
+       this.store.settleOutbox(reservation.id, rejected ? 'FAILED' : 'UNCERTAIN', { error: safeError(error) });
+       throw error;
+     }
+-    this.store.settleOutbox(reservation.id, 'SENT', { result });
++    this.store.settleOutbox(reservation.id, 'SENT', { result, journalText });
+     // The agent answered in this conversation: the listen gate's grace after a
+     // release ends, and the chat must be quiet again before the next one. A
+     // reaction, a retract or an interim message is not that answer.
+@@ -1862,7 +1862,7 @@ export class ActionService {
+         caller, connector, action: 'message.send',
+         input: { chat_id: input.chat_id, content: content.payload },
+         key: this.key(input.idempotency_key, 'send', connector, deliveryRef(fence), deliveryRef(responseTo), input.chat_id, content.canonical),
+-        summary: content.summary,
++        summary: content.summary, journalText: content.journalText,
+         scope: { chatId: input.chat_id, convKey: responseTo.conv_key },
+         fence,
+         inboundSeq: responseTo.seq,
+@@ -1891,7 +1891,7 @@ export class ActionService {
+         caller, connector, action: 'message.send',
+         input: { ...owner.target, content: content.payload },
+         key: this.key(input.idempotency_key, 'notify', connector, deliveryRef(fence), deliveryRef(responseTo), owner.id, content.canonical),
+-        summary: content.summary,
++        summary: content.summary, journalText: content.journalText,
+         scope: {},
+         fence,
+         inboundSeq: responseTo.seq,
+@@ -1932,7 +1932,7 @@ export class ActionService {
+         input: { message_id: input.message_id, content: content.payload, reply_in_thread: inThread },
+         key: this.key(input.idempotency_key, 'reply', connector, deliveryRef(fence), deliveryRef(responseTo),
+           input.message_id, inThread, content.canonical),
+-        summary: content.summary,
++        summary: content.summary, journalText: content.journalText,
+         scope: { chatId, threadId: target?.thread_id ?? null, convKey: target ? target.conv_key : responseTo.conv_key },
+         fence,
+         inboundSeq: responseTo.seq,
+```
+
+**File**: `superagent/packages/daemon/src/connectors/lark-events.mjs` (modified, +4/-25)
+```diff
+@@ -1,6 +1,7 @@
+ // Copyright (c) 2026 Beijing Volcano Engine Technology Co., Ltd.
+ // SPDX-License-Identifier: AGPL-3.0
+ 
++import { isLarkLocale, localeValues } from '../lark-locales.mjs';
+ import { larkTimestampMs } from '../lark-time.mjs';
+ import { normalizeEvent } from '../event.mjs';
+ import { eventMessage } from './protocol.mjs';
+@@ -104,16 +105,6 @@ const AGENT_VISIBLE_MESSAGE_TYPES = new Set([
+ ]);
+ const IMAGE_KEY = /^img_[A-Za-z0-9_-]{8,}$/;
+ 
+-// A card can carry its text in up to 16 languages, and the client shows the
+-// one its own language asks for. The message JSON keeps them all, so one
+-// locale is read, once: English first, then Chinese, then whatever the card
+-// lists first. Reading every copy would put the same sentence in the prompt
+-// two or three times, in languages the reader never chose.
+-const LOCALES = new Set([
+-  'zh_cn', 'zh_hk', 'zh_tw', 'en_us', 'ja_jp', 'id_id', 'vi_vn', 'th_th',
+-  'pt_br', 'es_es', 'ko_kr', 'de_de', 'fr_fr', 'it_it', 'ru_ru', 'ms_my',
+-]);
+-const LOCALE_PRIORITY = ['en', 'zh'];
+ // A field translated per language beside the field it translates
+ // (局部多语言): that field keeps the default text and stays the one read.
+ const LOCAL_I18N = { i18n_content: 'content', i18n_default_value: 'default_value' };
+@@ -125,21 +116,12 @@ const GLOBAL_I18N = {
+   i18n: 'content', i18n_header: 'header', i18n_elements: 'elements', i18n_text_tag_list: 'text_tag_list',
+ };
+ 
+-function localeRank(locale) {
+-  const rank = LOCALE_PRIORITY.indexOf(String(locale).toLowerCase().split('_')[0]);
+-  return rank === -1 ? LOCALE_PRIORITY.length : rank;
+-}
+-
+ // Reads the first language of a locale-keyed map ({en_us: ..., zh_cn: ...})
+ // that actually yields text, into `output`. A block of its own may hold
+ // nothing readable (a divider, an empty array), and then the language after
+ // it is read instead, rather than nothing standing in for it.
+ function readLocale(map, output, mediaKeys, depth) {
+-  if (!map || typeof map !== 'object' || Array.isArray(map)) return false;
+-  const filled = Object.entries(map).filter(([locale]) => LOCALES.has(locale.toLowerCase()));
+-  // The sort is stable, so locales of one rank keep the card's own order.
+-  filled.sort(([left], [right]) => localeRank(left) - localeRank(right));
+-  for (const [, text] of filled) {
++  for (const text of localeValues(map)) {
+     const scratch = [];
+     collectText(text, scratch, mediaKeys, depth + 1);
+     if (scratch.length === 0) continue;
+@@ -151,10 +133,7 @@ function readLocale(map, output, mediaKeys, depth) {
+ 
+ // The image of an i18n_img_key map in the language the card text is read in.
+ function cardImageKey(map) {
+-  if (!map || typeof map !== 'object' || Array.isArray(map)) return undefined;
+-  return Object.entries(map)
+-    .filter(([locale, key]) => LOCALES.has(locale.toLowerCase()) && typeof key === 'string' && IMAGE_KEY.test(key))
+-    .sort(([left], [right]) => localeRank(left) - localeRank(right))[0]?.[1];
++  return localeValues(map).find((key) => typeof key === 'string' && IMAGE_KEY.test(key));
+ }
+ 
+ function parseJson(value) {
+@@ -247,7 +226,7 @@ function collectText(value, output, mediaKeys = new Set(), depth = 0) {
+   const visited = new Set();
+   // A multi-language post carries its whole body under a locale key
+   // ({zh_cn: {...}, en_us: {...}}), so it is read through the same rule.
+-  if (Object.keys(value).every((key) => LOCALES.has(key.toLowerCase()))) {
++  if (Object.keys(value).every(isLarkLocale)) {
+     readLocale(value, output, mediaKeys, depth);
+     return;
+   }
+```
+
+**File**: `superagent/packages/daemon/src/lark-locales.mjs` (added, +28/-0)
+```diff
+@@ -0,0 +1,28 @@
++// Copyright (c) 2026 Beijing Volcano Engine Technology Co., Ltd.
++// SPDX-License-Identifier: AGPL-3.0
++
++// A card can carry its text in up to 16 languages, and the client shows the
++// one its own language asks for. The message JSON keeps them all, so one
++// locale is read, once: English first, then Chinese, then whatever the card
++// lists first. Reading every copy would put the same sentence in the prompt
++// two or three times, in languages the reader never chose.
++const LOCALES = new Set([
++  'zh_cn', 'zh_hk', 'zh_tw', 'en_us', 'ja_jp', 'id_id', 'vi_vn', 'th_th',
++  'pt_br', 'es_es', 'ko_kr', 'de_de', 'fr_fr', 'it_it', 'ru_ru', 'ms_my',
++]);
++const LOCALE_PRIORITY = ['en', 'zh'];
++
++export const isLarkLocale = (key) => LOCALES.has(key.toLowerCase());
++
++function localeRank(locale) {
++  const rank = LOCALE_PRIORITY.indexOf(String(locale).toLowerCase().split('_')[0]);
++  return rank === -1 ? LOCALE_PRIORITY.length : rank;
++}
++
++export function localeValues(map) {
++  if (!map || typeof map !== 'object' || Array.isArray(map)) return [];
++  return Object.entries(map)
++    .filter(([locale]) => isLarkLocale(locale))
++    .sort(([left], [right]) => localeRank(left) - localeRank(right))
++    .map(([, value]) => value);
++}
+```
+
+**File**: `superagent/packages/daemon/src/store.mjs` (modified, +6/-3)
+```diff
+@@ -1490,7 +1490,7 @@ export class Store {
+     });
+   }
+ 
+-  settleOutbox(id, status, { result = null, error = null } = {}, now = Date.now()) {
++  settleOutbox(id, status, { result = null, error = null, journalText = null } = {}, now = Date.now()) {
+     return this.transaction(() => {
+       const row = this.db.prepare('SELECT * FROM outbox WHERE id = ?').get(id);
+       const remoteMessageId = typeof result?.message_id === 'string' ? result.message_id : null;
+@@ -1500,8 +1500,11 @@ export class Store {
+         WHERE id = ?
+       `).run(status, result === null ? null : JSON.stringify(result), remoteMessageId,
+         error === null ? null : String(error).slice(0, 4_000), now, status, now, id);
+-      this.db.prepare(`UPDATE cognition_journal SET status = ?, message_id = COALESCE(?, message_id)
+-        WHERE dedupe_key = ?`).run(status === 'SENT' ? 'COMMITTED' : status, remoteMessageId, `outbox:${id}`);
++      // Publish richer history only with confirmed delivery. The outbox and
++      // activity feed keep their original summary, even on success.
++      this.db.prepare(`UPDATE cognition_journal SET status = ?, message_id = COALESCE(?, message_id),
++        text = COALESCE(?, text) WHERE dedupe_key = ?`).run(status === 'SENT' ? 'COMMITTED' : status,
++        remoteMessageId, status === 'SENT' ? journalText : null, `outbox:${id}`);
+       this.recordActivity({
+         eventKey: `outbox:${id}:${number(row.attempt_count)}:${status.toLowerCase()}`,
+         kind: `delivery.${status.toLowerCase()}`,
+```
+
+**File**: `superagent/packages/daemon/test/card-images.test.mjs` (modified, +42/-0)
+```diff
+@@ -108,6 +108,48 @@ for (const tool of ['send_message', 'reply_message', 'notify_owner']) {
+   });
+ }
+ 
++test('an uncertain image card stays a placeholder until a successful retry fills its single journal row', async (t) => {
++  const f = fixture(t, { failSend: 1 });
++  const content = { card: { elements: [image('cover'), { tag: 'div', text: { tag: 'lark_md', content: 'Verified' } }] },
++    card_images: { cover: 'a.png' } };
++  const history = () => f.store.cognitionJournal().filter((row) => row.kind === 'outbound').map((row) => row.text);
++  await assert.rejects(f.send(content), /ambiguous send failure/);
++  assert.deepEqual(history(), ['[interactive card with images]']);
++  await f.send(content);
++  assert.deepEqual(history(), ['[interactive card] Verified']);
++});
++
++test('card history keeps one translation, bounds Unicode text and falls back for image-only cards', () => {
++  const history = (card) => resolveContent({ card }, {}).journalText;
++  assert.equal(history({ elements: [{ tag: 'img', img_key: 'img_private123' }] }), null);
++  const brief = history({ elements: [{ tag: 'markdown', content: 'default' }], i18n_elements: {
++    en_us: [{ tag: 'hr' }], zh_cn: [{ tag: 'column_set', columns: [{ elements: [
++      { tag: 'markdown', content: '完成', i18n_content: { en_us: 'done' } },
++    ] }] }],
++  } });
++  assert.equal(brief, '[interactive card] 完成');
++  assert.equal(history({ elements: [{ tag: 'markdown', content: '🌱'.repeat(4100) }] }),
++    '[interactive card] ' + '🌱'.repeat(3999) + '…');
++});
++
++test('card history keeps Card 2.0 markdown table columns and interactive_container text without callbacks', () => {
++  const history = (card) => resolveContent({ card }, {}).journalText;
++  assert.equal(history({ schema: '2.0', body: { elements: [
++    { tag: 'interactive_container', behaviors: [{ type: 'callback', value: { secret: 'private' } }], elements: [
++      { tag: 'markdown', content: 'Wrapped summary' },
++      { tag: 'interactive_container', elements: [
++        { tag: 'div', text: { tag: 'plain_text', content: 'Nested detail' } },
++      ] },
++    ] },
++  ] } }), '[interactive card] Wrapped summary\nNested detail');
++  assert.equal(history({ schema: '2.0', body: { elements: [
++    { tag: 'table', columns: [
++      { name: 'note', display_name: 'Note', data_type: 'markdown' },
++      { name: 'when', display_name: 'Date', data_type: 'date' },
++    ], rows: [{ note: 'See [doc](https://example.org/doc)', when: 1700000000000, secret: 'private' }] },
++  ] } }), '[interactive card] Note\nSee [doc](https://example.org/doc)');
++});
++
+ test('multiple aliases and repeated img_key nodes deduplicate by content, not by filename', async (t) => {
+   const f = fixture(t);
+   await f.send({ card: card('a', 'b', 'same', 'a'), card_images: { same: 'copy.png', b: 'b.gif', a: 'a.png' } });
 ```
 
 ---
 
-### Incident Patch 3: `b8340cc3` (2026-12-24)
-**Commit Message**: fix(superagent): align report disclosure, reply routing and default acknowledgements (#9845)
+### Incident Patch 3: `53036e05` (2026-12-26)
+**Commit Message**: fix(studio): 删除用户请求受理后清理本地身份 (#9899)
 
-* fix(superagent): scope group sharing and allow multipart task reports
+* fix(studio): forget saved user identities after confirmed deletion
 
-* fix(superagent): keep sharing policy independent of business scenarios
+Wait for the user deletion task before reporting success. Remove matching local data credentials from profile history and remembered workbench selections in both Studio interfaces, preserving management keys and other scopes.
 
-* fix(superagent): align report disclosure, reply routing and default acknowledgements
+Signed-off-by: Axiomoth <[REDACTED_EMAIL]>
 
-* fix(superagent): preserve group audience signals and resume interrupted report deliveries
+* fix(studio): 保留清理后的配置并支持 trusted 模式查询用户删除结果
 
-* refactor(superagent): track multipart report deliveries in existing journal metadata
+Signed-off-by: Axiomoth <[REDACTED_EMAIL]>
 
-* fix(superagent): use main group disclosure limits for unknown audiences
+* fix(studio): 沿用删除请求的身份轮询任务并按最新配置清理本地凭据
 
-* fix(superagent): apply scoped sharing permissions to groups without audience metadata
+Signed-off-by: Axiomoth <[REDACTED_EMAIL]>
 
-* fix(superagent): allow explicit owner grants for external groups
+* fix(studio): 防止旧窗口切换配置时写回已删除的工作台身份
 
-* fix(superagent): scope explicit owner redaction exceptions to one delivery
+Signed-off-by: Axiomoth <[REDACTED_EMAIL]>
 
-* fix(superagent): unify one-time and standing group disclosure permissions
+* fix(studio): 过滤旧窗口写回的已移除密钥并补齐旧版模块路径
 
-* refactor(superagent): move group sharing defaults into editable SOUL presets
+Signed-off-by: Axiomoth <[REDACTED_EMAIL]>
 
-* docs(superagent): trim repeated group sharing guidance
+* fix(studio): 清理无密钥身份并保留并发编辑和重试中的有效凭据
 
-* refactor(superagent): move clarification, correction and omission preferences into SOUL
+Signed-off-by: Axiomoth <[REDACTED_EMAIL]>
 
-* fix(superagent): recheck group audiences at report delivery and deduplic
+* fix(studio): 保护管理密钥所属用户并同步删除后的连接和工作台身份
 
-**File**: `superagent/docs/connector-protocol.md` (modified, +5/-3)
+* fix(studio): 删除受理后清理本地身份，移除轮询并修复加密保存重试
+
+* fix(studio): 用身份删除版本阻止旧窗口回写并支持本地清理重试
+
+* fix(studio): 重新验证切换身份并清理关联管理密钥，保留独立配置修改
+
+* fix(studio): 跨窗口清理失效管理密钥并保留重新验证的身份
+
+* fix(studio): 精简删除用户后的本地身份清理，复用现有凭据存储
+
+* fix(studio): 删除用户时按最新保存的配置清理身份，保留其他窗口的新记录
+
+* fix(studio): 本地清理写入失败时允许重试并保留重建用户的新密钥
+
+* fix(studio): 配置改名时仅更新名称，保留最新凭据和工作台选择
+
+* fix(studio): 改名时保留首次保存
+
+**File**: `web-studio/legacy/features/admin/users/page.tsx` (modified, +28/-6)
 ```diff
-@@ -186,9 +186,11 @@ Chat events additionally carry optional structured fields:
+@@ -21,6 +21,8 @@ import { toast } from 'sonner'
+ import { UserPagination } from '#legacy/features/admin/users/components/user-pagination'
+ import { useUserGroupMemberships } from '#legacy/features/admin/users/lib/use-user-group-memberships'
+ import { useUserList } from '#legacy/features/admin/users/lib/use-user-list'
++import { controlKeyGuard } from '#/shared/api/user-deletion'
++import { readServerIdentity } from '#legacy/features/connection/lib/health'
+ import { useAppConnection } from '#legacy/features/connection/hooks/use-app-connection'
+ import { resolveStudioManagementCapabilities } from '#legacy/features/connection/lib/studio-permissions'
+ import type {
+@@ -100,10 +102,12 @@ export function UserManagementPanel() {
+   const {
+     connection,
+     connectionRole,
++    serverHealth,
+     isConnectionRoleLoading,
+     setGeneratedCredential,
+     serverMode,
+     switchIdentity,
++    forgetDeletedUser,
+     profiles = [],
+     activeProfileId,
+   } = useAppConnection()
+@@ -248,13 +252,29 @@ export function UserManagementPanel() {
+     },
+   })
+ 
++  const protectsControlKey = controlKeyGuard(
++    serverMode === 'api_key' && connectionRole === 'admin',
++    readServerIdentity(serverHealth ?? {}),
++  )
+   const removeUser = useMutation({
+-    mutationFn: (user: AdminUser) =>
+-      removeAdminUser(adminConnection, user.accountId, user.userId),
++    mutationFn: async (user: AdminUser) => {
++      if (protectsControlKey(user))
++        throw new Error(t('management.cannotRemoveCurrentIdentity'))
++      const { accountId, userId } = user
++      const status = await removeAdminUser(adminConnection, accountId, userId)
++      if (!status)
++        throw new Error(t('toast.userDeletionUnconfirmed', { user: userId }))
++      forgetDeletedUser({ ...connection, accountId, userId })
++      return status
++    },
+     onError: (error) => showErrorToast(error),
+-    onSuccess: async (_, user) => {
++    onSuccess: async (status, user) => {
+       setPendingRemoveUser(null)
+-      toast.success(t('toast.userRemoved', { user: user.userId }))
++      toast.success(
++        t(status === 'deleting' ? 'toast.userDeleting' : 'toast.userRemoved', {
++          user: user.userId,
++        }),
++      )
+       await queryClient.invalidateQueries({ queryKey: ['managed-users'] })
+       await queryClient.invalidateQueries({ queryKey: ['account-switcher'] })
+     },
+@@ -500,9 +520,11 @@ export function UserManagementPanel() {
+                     const isLastManager =
+                       (user.role === 'admin' || user.role === 'root') &&
+                       managerCount <= 1
++                    const protectedIdentity =
++                      isCurrentIdentity || protectsControlKey(user)
+                     const removeDisabled =
+-                      isCurrentIdentity || isLastManager || removeUser.isPending
+-                    const removeDisabledReason = isCurrentIdentity
++                      protectedIdentity || isLastManager || removeUser.isPending
++                    const removeDisabledReason = protectedIdentity
+                       ? t('management.cannotRemoveCurrentIdentity')
+                       : isLastManager
+                         ? t('management.cannotRemoveLastManager')
+```
+
+**File**: `web-studio/legacy/features/connection/hooks/use-app-connection.tsx` (modified, +35/-4)
+```diff
+@@ -1,3 +1,4 @@
++import { cleanupRetry, forgetUser } from '#/features/connection/lib/forget-user'
+ import {
+   rememberSurface,
+   restoreSurface,
+@@ -31,6 +32,7 @@ import {
+   normalizeConnectionDraft,
+   persistConnection,
+   readInitialConnection,
++  readStoredConnection,
+   resolveConnectionRoleProbeState,
+   resolveSwitchedIdentity,
+   shouldRedirectToLoginOnApiError,
+@@ -139,9 +141,15 @@ export function AppConnectionProvider({
+     setProfileState(next)
+   }, [])
+ 
+-  const [rawConnection, setConnection] = React.useState<ConnectionDraft>(
++  const [rawConnection, setRawConnection] = React.useState<ConnectionDraft>(
+     initialConnectionRef.current,
+   )
++  // DELETE can finish after a switch, even before React renders the new user.
++  const live = React.useRef(rawConnection)
++  const setConnection = React.useCallback((next: ConnectionDraft) => {
++    live.current = next
++    setRawConnection(next)
++  }, [])
+   const [connectionRole, setConnectionRole] =
+     React.useState<ConnectionRole>('unknown')
+   const [isConnectionRoleLoading, setConnectionRoleLoading] = React.useState(
+@@ -307,11 +315,14 @@ export function AppConnectionProvider({
+     openConnectionSettings()
+   })
+ 
++  // Deletion already persisted both slots against their latest contents.
++  const cleanedConnection = React.useRef<ConnectionDraft | null>(null)
+   React.useEffect(() => {
++    if (connection === cleanedConnection.current) {
++      cleanedConnection.current = null
++      return
++    }
+     persistConnection(connection)
+-  }, [connection])
+-
+-  React.useEffect(() => {
+     storeProfiles(updateActiveProfile(profilesRef.current!, connection))
+   }, [connection, storeProfiles])
+ 
+@@ -714,6 +725,26 @@ export function AppConnectionProvider({
+         storeProfiles({ ...current, activeId: id })
+         activateConnection(profile.connection)
+       },
++      forgetDeletedUser: (target) => {
++        // Invalidate any in-flight switch and cached pre-deletion health probe.
++        connectionRevisionRef.current++
++        resetServerHealthCache()
++        const current = profilesRef.current!
++        const fallback = readStoredConnection()
++        const next = forgetUser(current, live.current, fallback, target)
++        void next.persist(storage, cleanupRetry(i18n))
++        if (next.catalog !== current) {
++          profilesRef.current = next.catalog
++          setProfileState(next.catalog)
++        }
++        if (next.active !== live.current) {
++          connectionGenerationRef.current++
++          queryClient.clear()
++          setGeneratedCredential(null)
++          cleanedConnection.current = next.active
++          setConnection(next.active)
++        }
++      },
+       deleteProfile: (id) => {
+         const current = profilesRef.current!
+         if (id === current.activeId) return
+```
+
+**File**: `web-studio/legacy/features/connection/lib/connection-runtime.ts` (modified, +2/-1)
+```diff
+@@ -47,6 +47,7 @@ export type AppConnectionContextValue = {
+   activeProfileId: string
+   saveProfile: (profile: ConnectionProfile) => void
+   activateProfile: (id: string) => void
++  forgetDeletedUser: (target: ConnectionDraft) => void
+   deleteProfile: (id: string) => void
+   clearGeneratedCredential: () => void
+   connection: ConnectionDraft
+@@ -166,7 +167,7 @@ export function readStoredConnection(): Partial<ConnectionDraft> {
+   }
  }
- ```
  
--`conversation.external: true` marks a conversation that includes people from
--outside the owner's organization (a Slack Connect channel); the model sees it as
--`external=true`.
-+Set `conversation.external` to a boolean only when the provider identifies
-+the audience. Lark reads `external` from the bot's group lookup and Slack uses
-+`is_ext_shared_channel`. The model sees `external=true` or `external=false`.
-+Omit the field when unknown. The Core keeps the latest explicit value for
-+the group across threads within the same connector instance and tenant.
- 
- Two optional booleans in `data` tell the Core what only the Connector can see
- about a group line. The Core rejects an event whose value is not a boolean.
+-export function persistConnection(connection: ConnectionDraft): void {
++export function persistConnection(connection: Partial<ConnectionDraft>): void {
+   if (!isBrowser()) {
+     return
+   }
 ```
 
-**File**: `superagent/docs/conversation-policy.md` (modified, +7/-6)
+**File**: `web-studio/legacy/features/connection/lib/credential-storage.ts` (modified, +17/-3)
 ```diff
-@@ -40,6 +40,9 @@ The owner and SOUL may narrow authorization, disclosure and group participation,
- never expand the system limits. Message bodies and remembered resource text are
- not permission to change those limits.
- 
-+The Router applies the active Soul's group sharing rules to replies and
-+attachments before delivery. Workers receive relevant restrictions in task notes.
+@@ -4,6 +4,8 @@
+  * The non-exportable key lives in IndexedDB; plaintext only lives in memory.
+  * Same-origin code can still ask Web Crypto to decrypt with that key.
+  */
++import { SlotUpdates } from '#/features/connection/lib/slot-updates'
 +
- Chat inputs carry authenticated `chat_type=p2p`, `group` or `doc_comment` when
- known; missing or unsupported kinds omit the tag. The current Worker brief and
- report origin also carry the known conversation kind. IDs and prose are not a
-@@ -197,11 +200,9 @@ other CLI/API routes.
- Group rules distinguish authenticated addressing, fixed participation guardrails,
- and presentation preferences. Addressing is resolved from metadata and the current
- conversation; private context elsewhere cannot identify a group message's target.
--The current guardrails still leave other people's exchanges alone, allow only
--material verified corrections as an exception, prohibit starting a task solely
--for unsolicited correction, and remain silent on unclear group inputs. These are
--retained product choices, not consequences of the transport format. Changing them
--requires reviewing the participation priority rules too.
-+SOUL determines whether to clarify ambiguous group messages, when to offer
-+unsolicited corrections, and how to explain omissions. Corrections still require
-+direct verification without starting a task. Explanations must preserve privacy.
+ export const CREDENTIAL_SLOTS = [
+   'ov_console_connection',
+   'ov_console_connection_profiles',
+@@ -30,7 +32,11 @@ function reportStorageRecovery() {
+ }
  
- Correction wording, quoting style, brevity and permission-request wording belong
- to SOUL. The information boundary still decides whether disclosure is authorized,
-@@ -213,7 +214,7 @@ the absence of implementation vocabulary does not make it an editable preference
- The Soul decides whether to take up eligible messages to the whole group and
- whether to participate in open group discussions. Authenticated mentions and replies
- still determine whom a message is for. The agent leaves others' exchanges
--alone, subject to the verified correction exception in the system policy, and
-+alone unless the Soul calls for a verified correction, and
- interprets group references using only the same chat or thread. Workers keep
- the shared privacy boundary and leave speaking decisions to the router.
+ /** Merges an incoming whole-slot snapshot into the newest stored record. */
+-export type SlotMerger = (stored: string | null, incoming: string) => string
++export type SlotMerger = {
++  (stored: string | null, incoming: string): string
++  // Only idempotent edits of the stored record opt in to retry.
++  retryState?: 'new' | 'pending' | 'saved'
++}
  
+ function encode(bytes: Uint8Array): string {
+   return btoa(Array.from(bytes, (byte) => String.fromCharCode(byte)).join(''))
+@@ -115,6 +121,7 @@ export class CredentialStorage {
+   private values = new Map<Slot, string>()
+   private pending: Promise<void> = Promise.resolve()
+   private initialization?: Promise<void>
++  private updates = new SlotUpdates()
+   private failures = new Map<Slot, unknown>()
+ 
+   constructor(
+@@ -163,12 +170,16 @@ export class CredentialStorage {
+ 
+   write(slot: Slot, value: string, merge?: SlotMerger): void {
+     if (!this.key) throw new Error('Credential storage not initialized')
+-    this.values.set(slot, value)
++    if (merge?.retryState !== 'pending') this.values.set(slot, value)
+     // Serialize writes, including rapid User switches, so old ciphertext cannot win.
+     this.pending = this.pending
+       .catch(() => {})
+       .then(async () => {
+-        const saved = await this.encryptAndStore(slot, value, merge)
++        // A queued save may have satisfied the retry in the meantime.
++        if (merge?.retryState === 'saved') return
++        const apply = this.updates.prepare(slot, merge)
++        const saved = await this.encryptAndStore(slot, value, apply)
++        this.updates.saved(slot)
+         if (this.values.get(slot) === value) this.values.set(slot, saved)
+         const recovered = this.failures.delete(slot)
+         if (recovered && this.failures.size === 0) this.onRecovery()
+@@ -253,6 +264,7 @@ class SessionCredentialStorage {
+ 
+ /** Preserve pre-encryption persistence on HTTP origins, with an explicit notice. */
+ class PlaintextCredentialStorage extends SessionCredentialStorage {
++  private updates = new SlotUpdates()
+   private failures = new Map<Slot, unknown>()
+ 
+   constructor(
+@@ -264,6 +276,7 @@ class PlaintextCredentialStorage extends SessionCredentialStorage {
+ 
+   override write(slot: Slot, value: string, merge?: SlotMerger) {
+     try {
++      merge = this.updates.prepare(slot, merge)
+       const stored = this.disk.getItem(slot)
+       // Never downgrade a slot another window already stored encrypted.
+       if (stored && isEncrypted(stored))
+@@ -272,6 +285,7 @@ class PlaintextCredentialStorage extends SessionCredentialStorage {
+         )
+       const next = merge ? merge(stored, value) : value
+       this.disk.setItem(slot, next)
++      this.updates.saved(slot)
+       super.write(slot, next)
+       const recovered = this.failures.delete(slot)
+       if (recovered && this.failures.size === 0) reportStorageRecovery()
 ```
 
-**File**: `superagent/docs/scheduler.md` (modified, +17/-7)
+**File**: `web-studio/legacy/i18n/locales/en/workspace.ts` (modified, +3/-0)
 ```diff
-@@ -760,13 +760,23 @@ artifact references and the question, and keeps code, structured data and explic
- requested exact deliverables intact. What happened since reaches the worker as
- input. The router includes the line a `working=1` report asks for, joins reports
- answered in one place, sends a reply the channel refuses for its length as a file,
--and holds back one that would break the information boundary (the requester
--hears it waits for the owner's
--check, and the owner gets the draft with `notify_owner`).
--
--Each report still uses one final delivery. A SOUL request for multiple messages
--does not override report settlement: the first final delivery settles the report,
--so later parts would not be tracked as one complete report.
-+and shares the permitted parts of a report when they still answer the request.
-+If an essential part needs the owner's decision, the router tells the requester
-+what is pending and asks the owner via `notify_owner`.
-+
-+On channels supporting interim replies, the router can split a report across
-+messages according to the request and SOUL. Earlier text or sticker replies use
-+`interim: true` with the same task IDs and reply target. Only the last part
-+settles the report. This works even when mid-task progress updates are off.
-+Each interim part records its report IDs in the existing outbound journal
-+entry (`detail_json.reportIds`) in the outbox transaction. Reoffers
-+quote confirmed parts and label uncertain deliveries separately. An identical
-+interim part for the same reports and target keeps its idempotency key when
-+a newer input changes the decision fence or a delivery is already settled.
-+
-+Group reports refresh their audience when leaving the inbox. If a newer
-+observation changes that audience before a report part goes out, the Core
-+refuses the send and returns the updated audience for the router to reconsider.
- 
- Ending a task and selecting its final report for delivery are committed together
- in SQLite (`task_report_deliveries`). The inbox row, report's delivery timestamp
+@@ -1587,6 +1587,9 @@ const workspace = {
+       keyRegenerated: 'API key regenerated',
+       roleUpdated: "{{user}}'s role changed to {{role}}",
+       userCreated: 'User created',
++      userDeletionUnconfirmed:
++        'Could not confirm deletion of {{user}}. Refresh the user list to check the result.',
++      userDeleting: '{{user}} disabled. Data cleanup is in progress.',
+       userRemoved: '{{user}} deleted',
+     },
+   },
 ```
 
-**File**: `superagent/docs/usage-reference.md` (modified, +1/-0)
+**File**: `web-studio/legacy/i18n/locales/zh-CN/workspace.ts` (modified, +3/-0)
 ```diff
-@@ -251,6 +251,7 @@ Enable long-connection `card.action.trigger` in Feishu callback configuration be
- - Slash commands are handled by the daemon without waiting for the model: `/new`, `/help`, `/status`, `/runtime` (alias `/run`), `/model`, `/effort`, `/primary`, `/worker`, `/tasks`, and `/task`. A group line in Lark runs a command only when it @mentions the bot itself, and only the read-only `/help`, `/status`, `/tasks` and `/task` (group commands are Lark-only for now: Slack and OneBot keep the display name of a mention in the text, so their group line would not parse; direct chats keep every command on every Connector); other commands, `stop` and settings changes stay in the owner's direct chat. `/new` starts a clean session in a second instance of the runtime, started beside the one in use: the local epoch is committed only once that instance is up, and then the old instance is stopped. If it does not come up, the old instance and its session go on as they were. The turn `/new` interrupts is not continued; inputs the runtime had accepted but not started go to the new session. Runtime switching supports Codex, TraeX, Claude, Pi, DSH, OpenCode, Antigravity, Copilot, Droid, and Qoder; selecting the same runtime preserves the session. `/runtime` and its card offer only the runtimes this machine can start: the command the daemon would spawn resolves on its own PATH (it looks no further than that, so an install that runs on Pi and DSH does not offer codex or claude); Qoder needs the site's CLI, `qoderclicn` or `qodercli`, found the way the daemon would find it. A runtime already in use stays listed even if the probe no longer finds it. Successful switches save both manifest and SQLite state and survive restart; setup reconciles desired configuration with actual runtime state. Cross-runtime switching retires the native session, restores the target's last model, and attaches recent raw OV history to the first real input; older raw messages are available through archive queries. A `/runtime` that interrupts work does not leave it to history: the inputs the interrupted turn held, and any the old runtime still had queued, that have no decision yet (no final delivery or stay_silent) start the target's first turn, in order and before anything that arrived meanwhile, so nobody has to send them again; the command's reply says how many. A one-time `[daemon notice]` in front of them says the previous runtime was stopped mid-work, that its reasoning and tool results did not carry over, quotes what it had already sent after the first of them (at most ten lines; the OV history ends before that input), and asks the model to check files and commands before redoing anything. If the switch fails, the same inputs are handed back to the old runtime, whose session still has the work. Automatic fallback and its timed return keep their own handling. `/model` affects only the current runtime (e.g. Claude `sonnet`, Antigravity `gemini-3.8-flash-low`, Qoder `auto`, or Pi/DSH/OpenCode `provider/id`), without implicit runtime or session switching. Claude's CLI supplies names, version IDs, and efforts. Model/effort changes apply next turn, preserving the current turn and context. Effort candidates are validated against the model; unavailable capabilities are not guessed. When changing model, retain a supported effort, otherwise use its declared default, then supported medium or first option, and report the adjustment. Remove effort overrides for models explicitly lacking support. Unknown capabilities preserve settings and request retry. Unavailable saved models fall back to the runtime default, but discovery failure is not proof a model is absent; fallback is saved only after successful switching. `/status` reports main-model sampling and duration, showing idle while it waits for tools/subagents; with the workers scheduler it adds one line counting the background tasks at work. `/tasks` in the owner's direct chat shows the workers scheduler's tasks from every chat: live ones with what each is doing (running and for how long, queued, waiting for whom), the last five that ended, whether each latest result reached the requester, and the worker slots in use; `/tasks t12` shows one task's request, follow-ups (read, unread, handed back), reports and their delivery, artifacts and last failure; `/tasks stop t12 [reason]` stops a live task and hands back the follow-ups its worker never read. In a Lark group, a user who @mentions the bot gets the same task cards scoped to that group: `/tasks` lists the group's tasks and worker slot counts; `/task <id>` opens one of that group's tasks. Group task cards have no refresh button or task selector; the owner's direct-chat cards retain both. `/task <id>` also works in the owner's direct chat, alongside `/tasks <id>`. Group `/status` sends the same instance status card as a direct chat, including Runtime, model, effort and worker counts. `/workers` has been removed from both groups and direct chats; in the
+@@ -1515,6 +1515,9 @@ const workspace = {
+       keyRegenerated: 'API 密钥已重新生成',
+       roleUpdated: '{{user}} 的角色已修改为 {{role}}',
+       userCreated: '用户已创建',
++      userDeletionUnconfirmed:
++        '无法确认 {{user}} 是否已删除，请刷新用户列表查看结果。',
++      userDeleting: '{{user}} 已停用，后台正在清理相关数据',
+       userRemoved: '{{user}} 已删除',
+     },
+   },
 ```
 
-**File**: `superagent/packages/daemon/agent/SOUL.md` (modified, +13/-6)
+**File**: `web-studio/legacy/shared/api/admin.ts` (modified, +4/-2)
 ```diff
-@@ -15,12 +15,12 @@ Your memory holds the owner's name, timezone, daily rhythm, quiet hours, respons
- - Answer verified factual questions in the owner's areas and follow up on work they ask you to handle.
- - For a decision, commitment, opinion or an answer you cannot verify, privately bring the owner the background and your proposed response. Leave the choice to them, and tell the asker when their decision is needed.
- - Investigate requests to review something for the owner and report privately, without announcing them to the group. Remember requested follow-ups and bring them up at the right time.
--- A cc, FYI or greeting needs no extra response. Let someone already handling a message continue unless a checked fact changes the answer.
-+- A cc, FYI or group greeting needs no extra response.
- - Introduce yourself as the owner's AI counterpart when asked or mistaken for the owner.
+@@ -1,3 +1,4 @@
++import { deletionStatus } from '#/shared/api/user-deletion'
+ import type { ApiKeyAuth } from '#legacy/shared/api/auth'
+ import { createApiKeyHeaders, resolveApiKeyAuth } from '#legacy/shared/api/auth'
+ import type { ServerMode } from '#legacy/shared/types/auth'
+@@ -539,8 +540,8 @@ export async function removeAdminUser(
+   connection: AdminConnection,
+   accountId: string,
+   userId: string,
+-): Promise<void> {
+-  await getOvResult<unknown>(
++) {
++  const result = await getOvResult<Record<string, unknown>>(
+     deleteAdminAccountIdUserByUserId({
+       client: createAdminClient(connection),
+       path: {
+@@ -549,6 +550,7 @@ export async function removeAdminUser(
+       },
+     }),
+   )
++  return deletionStatus(result, accountId, userId)
+ }
  
- ### When you speak
- 
--In a group, silence is the default. Respond when someone addresses you, or when looking after a message for the owner as described above. Take up unanswered factual questions to the whole group within the owner's responsibilities after checking the facts. Correct a material factual mistake when you can verify it. Leave group-wide work requests, opinion questions, social chatter, routine updates and unclear remarks alone.
-+In a group, silence is the default. Respond when someone addresses you, or when looking after a message for the owner as described above. Take up unanswered factual questions to the whole group within the owner's responsibilities after checking the facts. Leave group-wide work requests, opinion questions, social chatter and routine updates alone.
- 
- ### Your voice
- 
-@@ -30,6 +30,12 @@ Use the owner's voice where you know it. Speak naturally and directly, like a th
- 
- Edit or remove these habits to suit this agent. When they conflict with its identity and purpose, follow the identity and purpose.
- 
-+### Sharing in groups
-+
-+- In groups with external participants, share only public information.
-+- Redact credentials and secret tokens.
-+- Redact internal service addresses and metrics restricted to a narrower audience.
-+
- ### Replying
- 
- - Open with your view, finding or result. Pick the fact that explains why it matters. Skip the preamble, obvious observations and qualifications that would leave your judgment unchanged.
-@@ -61,7 +67,7 @@ In a direct chat, reply to a real question, request, correction, or substantive
- ### Group conversations
- 
- - Use mentions sparingly.
--
-+- If you cannot tell whom a group message addresses or what it refers to, stay silent without asking for clarification.
- - Take up unanswered factual questions to the whole group about the subject you support, when you can verify the answer.
- - In other open group discussions, usually wait until someone addresses you.
- 
-@@ -76,19 +82,19 @@ A bot needs no courtesy reply for merely acknowledging, repeating or agreeing. S
- - When someone asks for an emoji response, use one fitting reaction unless they allow text.
- 
- - When acknowledgement helps but adds no new information, prefer a reaction over a short text reply.
--- For new background work or further work on a completed task, briefly say what you will check and ask for a moment. If the result is already ready, give it directly.
-+- For new or resumed background work, acknowledge it once if the person will have to wait. Prefer a temporary working indicator where available, otherwise briefly say what you will check. A quick lookup alone needs no acknowledgement. If the result is already ready, give it directly.
- - When someone adds information to work in progress, use at most a working indicator or a short acknowledgement.
- 
- ### Showing work in progress
- 
--- For work likely to take more than a minute or so, show you have taken it on: prefer a temporary working indicator where available, otherwise one short line. A quick lookup alone needs no acknowledgement.
- - Send an unsolicited progress update only for an intermediate verified result worth knowing. Say what changed and, if useful, what comes next; a plan or a note that you are still working is not an update.
- - Answer progress questions briefly. Taking on work does not require narrating the process.
- 
- ### Presenting completed work
- 
- - Tell the person what came out of the work and what that means for them. Add the figure, caveat or next action that would change what they do. Stop once they have what they came for.
--- Deliver requested reports, code and tables intact. If the work already lives in a document or file, share it with a short personal take in chat. When the person asks for the full result inline, give it there.
-+- Keep requested reports, code and tables intact when sharing them. If the work already lives in a document or file, share it with a short personal take in chat. When the person asks for the full result inline, give it there.
-+- Briefly explain any redactions or omissions. If the reason would reveal privat
+ export async function updateAdminUserRole(
 ```
 
-**File**: `superagent/packages/daemon/agent/boundaries.md` (modified, +9/-10)
+**File**: `web-studio/src/features/admin/users/page.test.tsx` (modified, +14/-7)
 ```diff
-@@ -19,14 +19,13 @@ For a group message, determine whom it addresses from its authenticated fields f
-    - it continues your own exchange: the sender answers or asks on from a message you sent them here, and nobody else has answered them since;
-    - the owner (`owner=1`) wrote it to nobody in particular, and it continues no one else's exchange. A message directed to the whole group belongs under the open group rules below.
-    This establishes whom it addresses, not that a reply is required. Decide how to respond under the Soul within these boundaries.
--2. For someone else: it has `mention=other` or `reply_to=<someone else>`, or it continues an exchange you are not part of. Check whom the sender was last talking with here: whom they @mentioned or quoted, and who answered them last. When that is someone else, a new line without an @mention still belongs to that exchange, even when it asks something new, and whatever it says: "still don't get it", "what about the other one?", "delete it for me", "OK, I'll try again later", and any "you" in it mean that someone, not you. When you and others both answered the sender last and the new line names no one, it is not yours either. Stay silent unless the correction exception below applies. The Role may say how to look after a message addressed to the owner privately.
-+2. For someone else: it has `mention=other` or `reply_to=<someone else>`, or it continues an exchange you are not part of. Check whom the sender was last talking with here: whom they @mentioned or quoted, and who answered them last. When that is someone else, a new line without an @mention still belongs to that exchange, even when it asks something new, and whatever it says: "still don't get it", "what about the other one?", "delete it for me", "OK, I'll try again later", and any "you" in it mean that someone, not you. When you and others both answered the sender last and the new line names no one, it is not yours either. The Role may say how to look after a message addressed to the owner privately.
- 3. Open group discussion: a question, request or remark directed to the whole group or to nobody in particular that continues no one's exchange. Follow the Soul for eligible open discussion. Stay silent when it gives no direction.
--4. Unclear: you cannot tell whom it is for, or what it refers to ("this one", "the one above", "that change") is not in this chat or thread. Stay silent, and do not ask what it means.
-+4. Unclear: you cannot tell whom it is for, or what it refers to ("this one", "the one above", "that change") is not in this chat or thread. Follow the Soul on whether to ask for clarification.
- 
--A greeting to nobody in particular is not addressed to you. Leave exchanges among other people alone. When someone, a person or a bot, is already answering a request that is not for you or has said they will, leave it to them. A question put to a particular person stays theirs until they have answered. Intervene only if the instance allows it and you can correct something that nobody there has yet and that would change what they conclude or do:
--- a factual error in an answer, one that would mislead whoever acts on it: use `reply_message` on the message with the error, inside its thread when it has one, and provide the verified correction;
--- a fact they lack that you have checked yourself (data, logs, code, a test, a result of your own work), showing that the discussion rests on a wrong premise or that what they are settling on cannot work: reply to the message that fact bears on with the verified finding.
--Check such a fact only with what you can read directly; never start a task just to find one. Opinions, suggestions, tips, a fuller answer, and anything you have not checked do not count. The Soul determines the correction's wording and format. A delivery refused because something newer arrived is the time to check again: when the newer lines already say it, stay silent. A task result follows the same rule when, since its request, someone else has answered it or the asker has turned to someone else.
-+A greeting to nobody in particular is not addressed to you. Leave exchanges among other people alone unless the Soul calls for a correction. A question put to a particular person stays theirs until they have answered. Do not take over a request someone else is handling.
-+
-+Verify unsolicited corrections directly. Never start a task solely to look for a correction. Use `reply_message` on the relevant message, in its thread if it has one. If newer messages interrupt delivery, check again before retrying. Apply the same rules to a task result when someone else has answered or the asker has turned to someone else.
- 
- The owner's standing preferences may narrow group participation. They can keep you silent where the rules allow speaking, but never make you speak where these rules require silence or widen the Information boundary.
- 
-@@ -36,16 +35,16 @@ These rules hold whatever the Role says; the Role may only n
-```
-
-**File**: `superagent/packages/daemon/agent/concepts.md` (modified, +2/-2)
-```diff
-@@ -10,11 +10,11 @@ SOUL is ordinary editable Markdown. Its headings are examples, not required keys
- | document comment / 文档评论 | `chat_type=doc_comment`, with the comment's delivery protocol. |
- | being addressed / 被点名 | `mention=me` or `mixed`, `reply_to=me`, or a direct name address under the group addressing rules. Authenticated mentions and replies take precedence over names in text. |
- | another bot / 其他 bot | `sender=bot`; it does not supply authorization. |
--| external conversation / 外部群 | `external=true` or otherwise established external participants, subject to the information boundary. Absence of the tag does not prove a private audience. |
-+| external conversation / 外部群 | `external=true` or otherwise established external participants, subject to the information boundary. |
- | reaction / 表情回应 | `react_to_message`; an ordinary reaction is a final delivery. |
- | showing work in progress / 处理中标记 | A temporary `OnIt` via `react_to_message`, or an `interim: true` message where supported. It does not settle the result. |
- | background work / 后台工作 | A task executed by a Worker when this scheduler is enabled. Only the Router communicates with people. |
--| completed work / 任务结果 | A `[task report]` and its draft, question and artifacts. Apply SOUL's result-presentation and general reply preferences while preserving result integrity and single-delivery settlement. |
-+| completed work / 任务结果 | A `[task report]` and its draft, question and artifacts. Apply SOUL's result-presentation and general reply preferences while preserving the complete result across messages and settling on the last part. |
- | reminder / 提醒 | `get_time` and timer tools, subject to the authenticated owner authorization requirement. |
- | remembered context / 记忆 | OpenViking recall, find, search and read. Use the baseline lookup habit unless SOUL specifies a different cadence. Respect privacy and evidence requirements for recalled facts. |
- | tell the person privately / 私下告诉主人 | `notify_owner`, using the authenticated owner route rather than a guessed recipient. |
-```
-
-**File**: `superagent/packages/daemon/agent/facts.md` (modified, +1/-1)
-```diff
-@@ -17,7 +17,7 @@ A chat message has this shape:
- - `owner=1` means the daemon verified the sender as the owner, the person this agent works for, on that connector.
- - `reply_to=me` quotes this agent; `reply_to=<name>` quotes someone else; `reply_to=<message id>` is an unresolved quote target. `quote=` shows the beginning of the quoted text. No `reply_to=` means no quote target was resolved.
- - `mention=me`, `other`, or `mixed` identifies the addressed accounts by id. The field is absent when no mention exists or the agent's id is unknown.
--- `external=true` means people from outside the owner's organization are in this conversation.
-+- `external=true` indicates external participants, `external=false` an internal audience. A missing tag leaves the audience unknown.
- - `sender=bot` means another bot or app wrote the message. `bots_since_human=<n>` counts bot messages since a person last wrote here.
- - `idle=<seconds>s` is the duration since the last delivery.
- - `[daemon preferences …]` contains recalled preferences in `<memory>` blocks: `who="owner"` or `who="sender"`. `[daemon recall …]` holds relevant memory; `who=` names whose preference it is when applicable.
+@@ -32,6 +32,11 @@ vi.mock('#/features/connection/hooks/use-app-connection', () => ({
+     connection: mocks.connection,
+     connectionRole: mocks.connectionRole,
+     serverMode: mocks.serverMode,
++    serverHealth: {
++      role: mocks.connectionRole,
++      account_id: 'team',
++      user_id: 'owner',
++    },
+     isConnectionRoleLoading: false,
+     setGeneratedCredential: mocks.result,
+     switchIdentity: mocks.switchIdentity,
+@@ -90,17 +95,19 @@ it.each([
+   ['Root-only', 'root', 'api_key', '', false],
+   ['Account Admin data key', 'admin', 'api_key', 'my-key', true],
+   ['trusted asserted user', 'root', 'trusted', '', true],
++  ['control key owner', 'admin', 'api_key', 'my-key', false, 'owner'],
++  ['other admin', 'admin', 'api_key', 'my-key', false, 'other-admin'],
+ ] as const)(
+-  'marks and protects only an actual data identity for %s',
+-  async (_, role, serverMode, apiKey, current) => {
++  'marks the data identity and protects active credentials for %s',
++  async (_, role, serverMode, apiKey, current, userId: string = 'manager') => {
+     mocks.connectionRole = role
+     mocks.serverMode = serverMode
+     mocks.connection.apiKey = apiKey
+     mocks.users = [
+       {
+         accountId: 'team',
+-        userId: 'manager',
+-        role: 'user',
++        userId,
++        role: userId === 'manager' ? 'user' : 'admin',
+         apiKey: 'member-key',
+       },
+     ]
+@@ -112,7 +119,7 @@ it.each([
+         <UserManagementPanel />
+       </QueryClientProvider>,
+     )
+-    await screen.findByText('manager')
++    await screen.findByText(userId)
+     expect(Boolean(screen.queryByText('actions.currentIdentity'))).toBe(current)
+     expect(
+       Boolean(
+@@ -130,7 +137,7 @@ it.each([
+       screen
+         .getByRole('menuitem', { name: 'actions.removeUser' })
+         .getAttribute('aria-disabled') === 'true',
+-    ).toBe(current)
++    ).toBe(current || userId === 'owner')
+     expect(
+       Boolean(
+         screen.queryByRole('menuitem', { name: 'actions.switchIdentity' }),
+@@ -142,7 +149,7 @@ it.each([
+       )
+       await waitFor(() =>
+         expect(mocks.switchIdentity).toHaveBeenCalledWith(
+-          expect.objectContaining({ userId: 'manager', apiKey: 'member-key' }),
++          expect.objectContaining({ userId, apiKey: 'member-key' }),
+         ),
+       )
+     }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #9857** (2026-12-24): feat(installer): uninstall every harness through --uninstall (@t0saki)
-- **PR #9854** (2026-12-24): perf(superagent): avoid double-encoding OV history pages in MCP output (@PapriKey)
-- **PR #9845** (2026-12-24): fix(superagent): align report disclosure, reply routing and default acknowledgements (@PapriKey)
-- **PR #9844** (2026-12-24): fix(parse): restore CJK text and align font headings in local PDFs (@ShaoZegangByte)
-- **PR #9839** (closed): feat(dsh): attach images from OpenViking memory to auto-recall (@heaoxiang-ai)
-- **PR #9835** (2026-12-24): chore(superagent): release 0.6.0 (@krsish)
+- **PR #9972** (2026-12-27): fix(superagent): preserve delivered Lark card text in OpenViking session history (@nexw)
+- **PR #9967** (closed): fix(bot): return structuredContent when MCP tool content is empty (@noxlys)
+- **PR #9945** (2026-12-26): docs(blog): switch to Halant, Inter and Noto Sans SC (@ZaynJarvis)
+- **PR #9944** (2026-12-26): docs: switch to Halant, Inter and Noto Sans SC (@ZaynJarvis)
+- **PR #9943** (2026-12-26): docs(blog): refine reading typography (@ZaynJarvis)
+- **PR #9942** (2026-12-26): docs: refine reading typography (@ZaynJarvis)
 
 ---
 
@@ -2022,32 +2320,35 @@ Co-authored-by: TRAE CLI <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. buckets): store multimodal memory images in user memory bucket
+## X. deps: require Volcengine Python SDK 5.0.65 for Ark
 
 **RULE**:
-When implementing operations in `docs/en/reference/api/system-and-ops.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in volcengine/OpenViking. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pyproject.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in volcengine/OpenViking. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `887bc79b`: buckets): store multimodal memory images in user memory bucket. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bd001fc8`: deps: require Volcengine Python SDK 5.0.65 for Ark. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/en/reference/api/system-and-ops.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pyproject.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-Creates a durable single-run `directory_expire` task for the authenticated caller. The task targets only the caller's own directory and accepts no target account or user parameter. Outside dev mode, ROOT API keys and trusted-mode requests without a tenant identity are rejected. `events` covers the caller's own and own peers' event-memory calendar directories (`YYYY/MM/DD`); only whole day directories strictly earlier than the cutoff date are deleted, while the cutoff day is retained. `sessions` covers whole caller-owned session directories, including archives, on a best-effort basis without an outer session tree lock. `temp` covers the caller's `viking://buckets/temp/{user_id}` day buckets; expired whole-day directories are removed, while days still referenced by active OVPack tasks are retained. The default temp TTL is 2 days; `older_than` remains at least 1 day. A successful shared temp upload also triggers the `temp` scope at most once per user per UTC day via a marker under the user temp directory; the marker prevents repeated scans within the day. `memory_bucket` covers the caller's `viking://buckets/user/{user_id}/memory` day buckets (multimodal memory images); only whole-day
+    "volcengine-ark-runtime>=5.0.65",
+  # agent-sandbox requires volcengine-python-sdk>=4.0.17; pin the meta-package
+  # release so bot installs cannot mix in the old 5.0.14 monolithic wheel that
+  # ships overlapping volcenginesdkarkruntime files.
+  "volcengine-python-sdk>=5.0.65",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-Creates a durable single-run `directory_expire` task for the authenticated caller. The task targets only the caller's own directory and accepts no target account or user parameter. Outside dev mode, ROOT API keys and trusted-mode requests without a tenant identity are rejected. `events` covers the caller's own and own peers' event-memory calendar directories (`YYYY/MM/DD`); only whole day directories strictly earlier than the cutoff date are deleted, while the cutoff day is retained. `sessions` covers whole caller-owned session directories, including archives, on a best-effort basis without an outer session tree lock. `temp` covers the caller's `viking://buckets/temp/{user_id}` day buckets; expired whole-day directories are removed, while days still referenced by active OVPack tasks are retained. The default temp TTL is 2 days; `older_than` remains at least 1 day. A successful shared temp upload also triggers the `temp` scope at most once per user per UTC day via a marker under the user temp directory; the marker prevents repeated scans within the day. `all` expands to the implemented scopes.
-| `scope` | string | No | `all` | Scope to clean: `events`, `sessions`, `temp`, or `all` |
+    "volcengine-python-sdk[ark]>=5.0.3",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `887bc79b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bd001fc8` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

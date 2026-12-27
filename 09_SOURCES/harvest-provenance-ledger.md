@@ -22285,3 +22285,6 @@ Every entry in this ledger must capture:
 | `learn-github-tickernelz-opencode-mem` | `https://github.com/tickernelz/opencode-mem` | `531e860c` | Multi-dimensional audit evidence | 2026-12-27T20:51:04.229Z |
 | `learn-huggingface-unsloth-embeddinggemma-2-gguf` | `https://huggingface.co/unsloth/embeddinggemma-2-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-27T21:04:41.925Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `7fd6401c` | Multi-dimensional audit evidence | 2026-12-27T21:04:59.922Z |
+| `learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark` | `https://huggingface.co/autotrust/GLM5.3-Flash-E224-DGX-Spark` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-27T21:22:25.468Z |
+| `learn-github-zvec-ai-zvec-grep` | `https://github.com/zvec-ai/zvec-grep` | `7b5514b2` | Multi-dimensional audit evidence | 2026-12-27T21:22:28.676Z |
+| `learn-github-volcengine-openviking` | `https://github.com/volcengine/OpenViking` | `a5b735a4` | Multi-dimensional audit evidence | 2026-12-27T21:22:41.476Z |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-27T21:04:59.933Z",
+  "last_updated": "2026-12-27T21:22:41.491Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -155,14 +155,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark",
-      "content_hash": "7b65c995301f694bb862cfeebfb6d568f2c9b4add11ac6ce445f687dc15bfee3",
-      "verified_at": "2026-12-24T21:56:36.781Z",
+      "content_hash": "943e84dac589f3c4a8620156cb114c3b60459579a39a77e04d752d30479779cd",
+      "verified_at": "2026-12-27T21:22:25.480Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T21:56:36.781Z"
+      "last_updated": "2026-12-27T21:22:25.480Z"
     },
     "LiquidAI/d1-3B": {
       "repository": "LiquidAI/d1-3B",
@@ -2541,14 +2541,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-volcengine-openviking",
-      "content_hash": "7d461121633d7d132204db9dfcc3d17941d4130a7797a76abc58fd6489d716cd",
-      "verified_at": "2026-12-24T21:56:51.276Z",
+      "content_hash": "71fb82985ab3b2c8bcefa580c4f5f48965e4e035afcbf188d12b67b3e6020589",
+      "verified_at": "2026-12-27T21:22:41.490Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T21:56:51.276Z"
+      "last_updated": "2026-12-27T21:22:41.490Z"
     },
     "Saffsanity/sill": {
       "repository": "Saffsanity/sill",
@@ -10746,14 +10746,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zvec-ai-zvec-grep",
-      "content_hash": "86e4ff703d2fe58f825007b281fca3e3a1b7ecb6e2e4ace0ce80ef630296ed7e",
-      "verified_at": "2026-12-24T23:42:53.445Z",
+      "content_hash": "eae116c482cacb1e3955dd8d45964146dd0478e724452b74569480f0e95cf2a4",
+      "verified_at": "2026-12-27T21:22:28.688Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T23:42:53.445Z"
+      "last_updated": "2026-12-27T21:22:28.688Z"
     },
     "JetBrains/kotlinconf-app": {
       "repository": "JetBrains/kotlinconf-app",

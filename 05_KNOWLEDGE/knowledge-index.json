@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-27T21:05:11.102Z",
+  "last_updated": "2026-12-27T21:22:55.325Z",
   "total_verified_learnings": 9429,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41711,
+  "total_items": 41719,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112071,9 +112071,9 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "9b2ad12a1759dc65723766896d2403e199898509960914c4bb4d5f25109a8734",
+      "content_hash": "2d3e9511fe5a4b39a1bd665cd0b859529af510d06652bf36f580c1ced1727d9c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T06:57:00.972Z"
+      "persisted_at": "2026-12-27T21:22:49.733Z"
     },
     "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona",
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "9baeac491cf43675f7c15ba06c2d0d269bac5700026446b1be6c62813ef40355",
-      "domain_letter": "D",
-      "persisted_at": "2026-12-27T21:05:10.813Z"
+      "content_hash": "72c57fea17be14077b4ff2858e724066e2cafe035718e232c03c1ed29a2d4e2e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-27T21:22:50.217Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "4f74258be3a1584d648b53847fb759542e62d27bc9c8dc5d3df31d762c3b4c63",
+      "content_hash": "3cb53f2aa034acb07f60bc5f1efc6367be3b443b4dd1203c4b241ad37def6b06",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T21:05:11.102Z"
+      "persisted_at": "2026-12-27T21:22:50.683Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -113558,10 +113558,10 @@
       "relative_path": "08_VERIFICATION/volcengine-openviking-verification-protocol-empirical-defect-shield-for-volcengi.md",
       "title": "Verification Protocol: Empirical Defect Shield for volcengine/OpenViking",
       "repository": "volcengine/OpenViking",
-      "source_version": "f0b6cdcd",
-      "content_hash": "26fb112a20846b7e3da752d1004092fe8746ff31bc942f0101c4f1bf57f72c8a",
+      "source_version": "a5b735a4",
+      "content_hash": "7d2fd3b43f4052912be925657ae66d77614d8200243ab4d2eca6c72e2b87ac32",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T21:56:52.295Z"
+      "persisted_at": "2026-12-27T21:22:43.005Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-qwen-image-2-1-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-qwen-image-2-1-learnings-core-invar",
@@ -113619,9 +113619,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for volcengine-openviking-learnings",
       "repository": "volcengine-openviking-learnings",
       "source_version": "HEAD",
-      "content_hash": "40b8744ff789cfcf7e33586b296bcd49d8bb21466a488ea2999ad9cdfe565266",
+      "content_hash": "abdb190ff7eb92176d0210dd4fb50c737003bd333b9726986ac3d9afe371014b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T21:57:31.260Z"
+      "persisted_at": "2026-12-27T21:22:55.325Z"
     },
     "domain_intelligence-research-knowledge-intelligence-akhilaaa3-jev-omni-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-akhilaaa3-jev-omni-core-invariants",
@@ -235034,8 +235034,8 @@
       "slug": "zvec-ai-zvec-grep",
       "platform": "github",
       "source_url": "https://github.com/zvec-ai/zvec-grep",
-      "source_version": "00fc6507",
-      "content_hash": "86e4ff703d2fe58f825007b281fca3e3a1b7ecb6e2e4ace0ce80ef630296ed7e",
+      "source_version": "7b5514b2",
+      "content_hash": "eae116c482cacb1e3955dd8d45964146dd0478e724452b74569480f0e95cf2a4",
       "dossier_path": "07_PROJECT_LEARNING/zvec-ai-zvec-grep-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zvec-ai-zvec-grep-learnings.md",
       "promoted_rules": [
@@ -235158,6 +235158,11 @@
           "number": 15825,
           "title": "skip password-protected PDFs and unsupported security handlers",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16194,
+          "title": "build watcher index requests from file changes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -235165,7 +235170,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T23:42:52.975Z",
+      "verified_at": "2026-12-27T21:22:28.010Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -235207,10 +235212,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zvec-ai-zvec-grep-technical-construction-intelligence-zvec-ai-zvec-grep-core-inv.md",
       "title": "Technical Construction Intelligence: zvec-ai/zvec-grep Core Invariants",
       "repository": "zvec-ai/zvec-grep",
-      "source_version": "b750627e",
-      "content_hash": "a0f2abc0036329300d3b7e6a8fa44c0fdd9d89d3ca3b7d172515ad031640ed1a",
+      "source_version": "7b5514b2",
+      "content_hash": "5b0b56b7d3c2d21a20d604bdf052d1baba5d9aaa98164c71d8a00f8e6079ab1a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T20:54:38.394Z"
+      "persisted_at": "2026-12-27T21:22:29.746Z"
     },
     "agent_contract-agent-contract-zvec-ai-zvec-grep-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-zvec-ai-zvec-grep-autonomous-specialist-persona",
@@ -235219,10 +235224,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/zvec-ai-zvec-grep-agent-contract-zvec-ai-zvec-grep-autonomous-specialist-persona.md",
       "title": "Agent Contract: zvec-ai/zvec-grep Autonomous Specialist Persona",
       "repository": "zvec-ai/zvec-grep",
-      "source_version": "00fc6507",
-      "content_hash": "1f63283e7c7325d85f9e5303d9be738aca7fc2fa3b42a4201745c1228cfb6790",
-      "domain_letter": "D",
-      "persisted_at": "2026-12-24T23:42:54.516Z"
+      "source_version": "7b5514b2",
+      "content_hash": "64457b0232f89337087d38cb7e879074d5e797e16f921fc68b6ce6c4c6138c41",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-27T21:22:30.225Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep",
@@ -235231,10 +235236,10 @@
       "relative_path": "08_VERIFICATION/zvec-ai-zvec-grep-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec.md",
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai/zvec-grep",
       "repository": "zvec-ai/zvec-grep",
-      "source_version": "00fc6507",
-      "content_hash": "dd7e18b5fcdc017b2ae0db912a52f05e7f94c488cccb8373ed1c7ba0972cb16a",
+      "source_version": "7b5514b2",
+      "content_hash": "c9e2e60180588643b2462bf2f2b7f77320db1325f2b2b187fdf71f6c5b7b8838",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T23:42:54.802Z"
+      "persisted_at": "2026-12-27T21:22:30.689Z"
     },
     "learn-huggingface-openbmb-minicpm-ocr-1-0": {
       "learning_id": "learn-huggingface-openbmb-minicpm-ocr-1-0",
@@ -249618,7 +249623,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/autotrust/GLM5.3-Flash-E224-DGX-Spark",
       "source_version": "hf-autotrust-glm5.3-flash-e224-dgx-spark",
-      "content_hash": "7b65c995301f694bb862cfeebfb6d568f2c9b4add11ac6ce445f687dc15bfee3",
+      "content_hash": "943e84dac589f3c4a8620156cb114c3b60459579a39a77e04d752d30479779cd",
       "dossier_path": "07_PROJECT_LEARNING/hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings.md",
       "promoted_rules": [
@@ -249653,7 +249658,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T21:56:36.336Z",
+      "verified_at": "2026-12-27T21:22:24.852Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -249670,9 +249675,9 @@
       "title": "Research & Knowledge Intelligence: autotrust/GLM5.3-Flash-E224-DGX-Spark Core Invariants",
       "repository": "autotrust/GLM5.3-Flash-E224-DGX-Spark",
       "source_version": "hf-autotrust-glm5.3-flash-e224-dgx-spark",
-      "content_hash": "6d47923e9656c3a76479c06a484ed342a3186e9be63058a4da83152cf0e10fc1",
+      "content_hash": "2c922929406620cffcca9c313e53d88a21b506392072395e1d6430c9a83e272c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T21:56:37.189Z"
+      "persisted_at": "2026-12-27T21:22:26.000Z"
     },
     "learn-github-meta-folly": {
       "learning_id": "learn-github-meta-folly",
@@ -250225,9 +250230,9 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings Core Invariants",
       "repository": "hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings",
       "source_version": "HEAD",
-      "content_hash": "36e95b367d12aa8893d90e9e4657af6fbc8ef95bd34e6e03df5083a7b409e288",
+      "content_hash": "5ad398ba70265402edc6adaff4a083fbae6ad979732679e341c4142116906cc0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T21:56:58.747Z"
+      "persisted_at": "2026-12-27T21:22:51.754Z"
     },
     "domain_intelligence-architecture-intelligence-gkd-kit-gkd-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-gkd-kit-gkd-learnings-core-invariants",
@@ -258050,8 +258055,8 @@
       "slug": "volcengine-openviking",
       "platform": "github",
       "source_url": "https://github.com/volcengine/OpenViking",
-      "source_version": "f0b6cdcd",
-      "content_hash": "7d461121633d7d132204db9dfcc3d17941d4130a7797a76abc58fd6489d716cd",
+      "source_version": "a5b735a4",
+      "content_hash": "71fb82985ab3b2c8bcefa580c4f5f48965e4e035afcbf188d12b67b3e6020589",
       "dossier_path": "07_PROJECT_LEARNING/volcengine-openviking-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/volcengine-openviking-learnings.md",
       "promoted_rules": [
@@ -258194,6 +258199,11 @@
           "number": 15815,
           "title": "store multimodal memory images in user memory bucket",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16195,
+          "title": "require Volcengine Python SDK 5.0.65 for Ark",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -258201,7 +258211,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T21:56:50.832Z",
+      "verified_at": "2026-12-27T21:22:40.809Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -587878,6 +587888,106 @@
       "content_hash": "71f8e905c1bbbf32f1872c8bcad678241ec696a7f968f64a5e3a212c40af9778",
       "domain_letter": "H",
       "persisted_at": "2026-12-27T21:05:07.493Z"
+    },
+    "rule-16194": {
+      "learning_id": "rule-16194",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16194,
+      "title": "build watcher index requests from file changes",
+      "source_url": "https://github.com/zvec-ai/zvec-grep",
+      "source_version": "7b5514b2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-27T21:22:28.010Z"
+    },
+    "candidate_directive-build-watcher-index-requests-from-file-changes": {
+      "item_id": "candidate_directive-build-watcher-index-requests-from-file-changes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TQED-build-watcher-index-requests-from-file-changes.md",
+      "title": "build watcher index requests from file changes",
+      "repository": "zvec-ai/zvec-grep",
+      "source_version": "7b5514b2",
+      "content_hash": "9eea6f5b57e47aa0b509d4170b3d89857d70c7c924e3d3afaba90e81f6296161",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-27T21:22:29.223Z"
+    },
+    "rule-16195": {
+      "learning_id": "rule-16195",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16195,
+      "title": "require Volcengine Python SDK 5.0.65 for Ark",
+      "source_url": "https://github.com/volcengine/OpenViking",
+      "source_version": "a5b735a4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-27T21:22:40.809Z"
+    },
+    "candidate_directive-require-volcengine-python-sdk-5-0-65-for-ark": {
+      "item_id": "candidate_directive-require-volcengine-python-sdk-5-0-65-for-ark",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-U08S-require-volcengine-python-sdk-5-0-65-for-ark.md",
+      "title": "require Volcengine Python SDK 5.0.65 for Ark",
+      "repository": "volcengine/OpenViking",
+      "source_version": "a5b735a4",
+      "content_hash": "16b201b6389e40916cb03b52d6b13524e0307c033333516edce6ee6fca3f5493",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-27T21:22:41.982Z"
+    },
+    "domain_intelligence-content-information-intelligence-volcengine-openviking-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-volcengine-openviking-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-volcengine-openviking-content-information-intelligence-volcengine-openviking-cor.md",
+      "title": "Content & Information Intelligence: volcengine/OpenViking Core Invariants",
+      "repository": "volcengine/OpenViking",
+      "source_version": "a5b735a4",
+      "content_hash": "ea236b2a72cf74f6cdd3f95d26de0ba5bc6dd3be313d33d5de95b07ef495e9d1",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-27T21:22:42.541Z"
+    },
+    "candidate_directive-daemon-build-watcher-index-requests-from-file-changes": {
+      "item_id": "candidate_directive-daemon-build-watcher-index-requests-from-file-changes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-U5SR-daemon-build-watcher-index-requests-from-file-changes.md",
+      "title": "daemon): build watcher index requests from file changes",
+      "repository": "zvec-ai-zvec-grep-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9dd6aa75cf6de1d36b654606ec5eaf03f83176640d1c4a781eaab8b73e7c63c4",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-27T21:22:49.181Z"
+    },
+    "candidate_directive-deps-require-volcengine-python-sdk-5-0-65-for-ark": {
+      "item_id": "candidate_directive-deps-require-volcengine-python-sdk-5-0-65-for-ark",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-U9R9-deps-require-volcengine-python-sdk-5-0-65-for-ark.md",
+      "title": "deps: require Volcengine Python SDK 5.0.65 for Ark",
+      "repository": "volcengine-openviking-learnings",
+      "source_version": "HEAD",
+      "content_hash": "50d9c28e24ea042ca19ff3331aa1b6b510fa4fa09618c02c12b45685a8bc3df1",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-27T21:22:54.310Z"
+    },
+    "domain_intelligence-content-information-intelligence-volcengine-openviking-learnings-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-volcengine-openviking-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-volcengine-openviking-learnings-content-information-intelligence-volcengine-open.md",
+      "title": "Content & Information Intelligence: volcengine-openviking-learnings Core Invariants",
+      "repository": "volcengine-openviking-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c92a8eba8c8b6db04c1d376a41a89208af3dd603e0087a0bf3cbe5bcd098e7ff",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-27T21:22:54.849Z"
     }
   },
   "ai-builder-brain": {

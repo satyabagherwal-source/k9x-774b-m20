@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zvec-ai-zvec-grep-learnings.md`  
 > **Source**: github ([https://github.com/zvec-ai/zvec-grep](https://github.com/zvec-ai/zvec-grep))  
-> **Source Version**: `00fc6507`  
+> **Source Version**: `7b5514b2`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T23:42:51.500Z  
+> **Timestamp**: 2026-12-27T21:22:26.146Z  
 > **Learning ID**: `learn-github-zvec-ai-zvec-grep`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zvec-ai-zvec-grep-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zvec-ai/zvec-grep](https://github.com/zvec-ai/zvec-grep))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T23:42:51.494Z  
+> **Harvest Timestamp**: 2026-12-27T21:22:26.136Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Local-first search across your workspace, built for humans and AI agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 4437 stars
+- **Stars / Engagement**: 4449 stars
 
 ---
 
@@ -1126,2002 +1126,1132 @@ def render_report(report: dict[str, Any]) -> str:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1296b5a5` (2026-12-24)
-**Commit Message**: fix(index): skip password-protected PDFs and unsupported security handlers (#565)
+### Incident Patch 1: `6d113246` (2026-12-25)
+**Commit Message**: refactor(daemon): build watcher index requests from file changes (#471)
 
-**File**: `rust/crates/zg-cli/tests/implicit_index.rs` (modified, +89/-0)
+* refactor(daemon): build watcher index requests from file changes
+
+* test(daemon): extract manual watcher reconfiguration fixture
+
+**File**: `rust/crates/zg-daemon/src/workspace_runtime.rs` (modified, +181/-269)
 ```diff
-@@ -329,6 +329,95 @@ fn status_check_ready_keeps_direct_and_server_exit_semantics() {
-     check(Some("needs update"), false);
+@@ -24,7 +24,7 @@ use zg_engine::{
+         definitions::{DefinitionOptions, DefinitionResult},
+         index::{
+             IndexOptions, IndexResult,
+-            options::{ScanRules, ScanRulesUpdate, WorkspaceChange as IndexChange},
++            options::{ScanRules, WorkspaceChange as IndexChange},
+         },
+         info::{DropResult, InfoOptions, InfoResult, result::IndexStatusSnapshot},
+         relationships::{Direction, RelationshipOptions, RelationshipResult},
+@@ -67,8 +67,8 @@ struct RuntimeManagerInner {
+ struct WorkspaceRuntime {
+     lifecycle: Mutex<RuntimeLifecycle>,
+     canonical_root: PathBuf,
+-    index_template: Mutex<IndexOptions>,
+-    pending_watcher_configuration: Mutex<Option<(uuid::Uuid, IndexOptions)>>,
++    index_dir: PathBuf,
++    pending_watcher_configuration: Mutex<Option<uuid::Uuid>>,
+     index_status: Mutex<CachedIndexStatus>,
+     status_inspection: tokio::sync::Mutex<()>,
+     watcher: tokio::sync::Mutex<Option<WatcherHandle>>,
+@@ -138,6 +138,19 @@ impl CachedIndexStatus {
  }
  
-+// A single blank page. Only the trailer varies, keeping the xref offsets fixed.
-+fn protected_pdf(handler: &str) -> String {
-+    format!(
-+        "%PDF-1.4\n\
-+         1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n\
-+         2 0 obj\n<< /Type /Pages /Count 1 /Kids [3 0 R] >>\nendobj\n\
-+         3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 100 100] >>\nendobj\n\
-+         xref\n0 4\n0000000000 65535 f \n0000000009 00000 n \n\
-+         0000000058 00000 n \n0000000115 00000 n \n\
-+         trailer\n<< /Size 4 /Root 1 0 R /ID [<00><00>] /Encrypt << {handler} >> >>\n\
-+         startxref\n186\n%%EOF\n"
-+    )
-+}
-+
-+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-+async fn encrypted_pdfs_are_skipped_without_blocking_readiness() {
-+    let embedding = GatedEmbedding::start().await;
-+    for mode in ["direct", "server"] {
-+        let mut fixture = Fixture::new();
-+        let root = fixture.root.path();
-+        fs::write(root.join("good.txt"), "searchable orchard").expect("text fixture");
-+        fs::write(
-+            root.join("password.pdf"),
-+            protected_pdf(
-+                "/Filter /Standard /V 1 /R 2 /P -4 \
-+                 /U (00000000000000000000000000000000) /O (00000000000000000000000000000000)",
-+            ),
-+        )
-+        .expect("password fixture");
-+        fs::write(root.join("key.pdf"), protected_pdf("/Filter /Unsupported"))
-+            .expect("security handler fixture");
-+        if mode == "server" {
-+            fixture.start_server();
+ impl WorkspaceRuntime {
++    // Saved workspace settings are authoritative for watch jobs. Starting from
++    // defaults keeps one-operation consent and configuration patches out of them.
++    fn watch_options(&self) -> IndexOptions {
++        IndexOptions {
++            root: Some(self.canonical_root.clone()),
++            expected_index_dir: Some(self.index_dir.clone()),
++            // Watchers run unattended and can be activated by an MCP request after
++            // a status check has already created the workspace runtime.
++            configured_endpoints_only: true,
++            ..IndexOptions::default()
 +        }
-+        let index = || {
-+            let output = fixture.success(&[
-+                "--index",
-+                "--mode",
-+                mode,
-+                "--debug",
-+                "--embedding",
-+                "qwen/text-embedding-v4",
-+                "--endpoint",
-+                &embedding.endpoint,
-+                "--allow-remote",
-+                "--api-key",
-+                "local-test-key",
-+            ]);
-+            let stderr = String::from_utf8(output.stderr).expect("index output");
-+            let diagnostics = stderr
-+                .lines()
-+                .find_map(|line| line.strip_prefix("Index diagnostics: "))
-+                .expect("index diagnostics");
-+            let result =
-+                serde_json::from_str::<serde_json::Value>(diagnostics).expect("index JSON");
-+            (result, stderr)
-+        };
-+        let (first, stderr) = index();
-+        assert_eq!(first["files_failed"], 0, "{mode}: {first}");
-+        let skips = first["skipped"].as_array().expect("skip samples");
-+        assert_eq!(skips.len(), 2, "{first}");
-+        for (path, reason, message) in [
-+            ("password.pdf", "pdf_password_required", "password required"),
-+            (
-+                "key.pdf",
-+                "pdf_unsupported_security_handler",
-+                "unsupported security handler",
-+            ),
-+        ] {
-+            assert!(
-+                stderr.contains(&format!("Warning: {path}: skipped PDF: {message}")),
-+                "{mode}: {stderr}"
-+            );
-+            assert_eq!(first["skipped_counts"][reason], 1, "{first}");
-+            assert!(skips.iter().any(|file| {
-+                file["path"].as_str().is_some_and(|p| p.ends_with(path)) && file["reason"] == reason
-+            }));
-+        }
-+        let status = fixture.status_after_index(mode);
-+        assert_ready_coverage(&String::from_utf8_lossy(&status.stdout));
-+        let hit = fixture.success(&["--mode", mode, "--fts", "orchard", "--refresh", "off"]);
-+        assert!(String::from_utf8_lossy(&hit.stdout).contains("good.txt"));
-+        let (again, stderr) = index();
-+        assert_eq!(again["files_unchanged"], 3, "{again}");
-+        assert_eq!(again["skipped"], json!([]), "{again}");
-+        assert!(!stderr.contains("skipped PDF"), "{mode}: {stderr}");
 +    }
-+}
 +
- fn with_closed_stdout(mut command: Command) -> Output {
-     let (reader, writer) = std::io::pipe().expect("stdout pipe");
-     drop(reader);
-```
-
-**File**: `rust/crates/zg-engine/src/api/index.rs` (modified, +3/-2)
-```diff
-@@ -865,8 +865,7 @@ pub mod result {
-         pub entities_created: usize,
-         pub duration_micros: u64,
-         pub timings: Vec<TimingEntry>,
--        /// Bounded samples of paths whose content holds no indexable text,
--        /// covering both scan-time rejects and preparation-time decode failures.
-+        /// Bounded samples of files skipped during scanning or source preparation.
-         pub skipped: Vec<SkippedFile>,
-         /// Full skip counts, independent of the bounded diagnostic samples.
-         #[serde(default)]
-@@ -889,6 +888,8 @@ pub mod result {
-         Unsupported,
-         /// The bytes hold binary content rather than text.
-         Binary,
-+        PdfPasswordRequired,
-+        PdfUnsupportedSecurityHandler,
+     fn invalidate_status(&self) {
+         lock(&self.index_status).invalidate();
      }
- 
-     #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
-```
-
-**File**: `rust/crates/zg-engine/src/extraction/extractors/pdf/README.md` (modified, +4/-2)
-```diff
-@@ -35,8 +35,10 @@ dimensions by page without exposing internal block identifiers.
- 
- PP-S loading or inference failures and page-rendering failures warn and fall
- back to native text. Invalid predictions are discarded before text filtering.
--PDFium is still required for native parsing. A file commits its complete
--extraction or fails; other files continue indexing.
-+PDFium is still required for native parsing. If it reports a required password
-+or an unsupported security handler, indexing skips the PDF and reports its
-+path and reason. The skip does not block index readiness. Other parsing errors
-+still fail the file, and indexing continues with the remaining files.
- 
- See [native builds](../../../../../../docs/development/building.md#native-runtime-downloads-and-overrides)
- for PDFium preparation and [validation](../../../../../../docs/development/validation.md)
-```
-
-**File**: `rust/crates/zg-engine/src/extraction/extractors/pdf/render.rs` (modified, +6/-1)
-```diff
-@@ -14,6 +14,7 @@ use std::{
- };
- use tokio::sync::mpsc::Sender;
- use tokio_util::sync::CancellationToken;
-+use zg_pdfium::PdfiumError;
- 
- pub(super) struct RenderedPage {
-     pub page: Page,
-@@ -46,7 +47,11 @@ fn with_native_pages<T>(
-     check(signal)?;
-     let document = library
-         .load_document_from_bytes(bytes, None)
--        .map_err(document_error)?;
-+        .map_err(|error| match error {
-+            PdfiumError::PasswordRequired => PdfExtractionError::PasswordRequired,
-+            PdfiumError::UnsupportedSecurity => PdfExtractionError::UnsupportedSecurityHandler,
-+            other => document_error(other),
-+        })?;
-     let outline = stages::outline(&document);
-     let extracted = stages::extract(&document, &parser.extract_request(None, usize::MAX))
-         .map_err(document_error)?;
-```
-
-**File**: `rust/crates/zg-engine/src/extraction/extractors/pdf/service.rs` (modified, +2/-18)
-```diff
-@@ -13,6 +13,8 @@ use tokio_util::sync::CancellationToken;
- 
- #[derive(Debug)]
- pub(crate) enum PdfExtractionError {
-+    PasswordRequired,
-+    UnsupportedSecurityHandler,
-     Document(EngineError),
-     Runtime(EngineError),
- }
-@@ -21,24 +23,6 @@ impl From<EngineError> for PdfExtractionError {
-         Self::Document(e)
-     }
- }
--impl PdfExtractionError {
--    pub(crate) fn should_abort(&self) -> bool {
--        match self {
--            Self::Document(e) | Self::Runtime(e) => e.code() == EngineError::CANCELLED,
--        }
--    }
--    pub(crate) fn disables_pdf(&self) -> bool {
--        match self {
--            Self::Runtime(_) => !self.should_abort(),
--            Self::Document(_) => false,
--        }
--    }
--    pub(crate) fn into_engine_error(self) -> EngineError {
--        match self {
--            Self::Document(e) | Self::Runtime(e) => e,
--        }
--    }
--}
- 
- #[async_trait]
- pub(crate) trait PdfExtractionPort: Send + Sync {
-```
-
-**File**: `rust/crates/zg-engine/src/extraction/extractors/pdf/tests.rs` (modified, +8/-13)
-```diff
-@@ -16,13 +16,10 @@ async fn pdf_conversion_honors_cancellation_before_native_work() {
-             None,
-         )
-         .await;
--    assert_eq!(
--        result
--            .expect_err("expected failure")
--            .into_engine_error()
--            .code(),
--        EngineError::CANCELLED
--    );
-+    assert!(matches!(
-+        result,
-+        Err(PdfExtractionError::Document(error)) if error.code() == EngineError::CANCELLED
-+    ));
-     assert_eq!(models.snapshot().cached_runtimes, 0);
- }
- 
-@@ -39,12 +36,10 @@ async fn pdf_corruption_does_not_download_or_load_models() {
-             None,
-         )
-         .await;
--    let error = result.expect_err("expected failure");
--    assert!(!error.should_abort());
--    assert_eq!(
--        error.into_engine_error().code(),
--        EngineError::INVALID_ARGUMENT
--    );
-+    assert!(matches!(
-+        result,
-+        Err(PdfExtractionError::Document(error)) if error.code() == EngineError::INVALID_ARGUMENT
-+    ));
-     assert_eq!(models.snapshot().cached_runtimes, 0);
- }
- 
-```
-
-**File**: `rust/crates/zg-engine/src/extraction/mod.rs` (modified, +1/-0)
-```diff
-@@ -14,6 +14,7 @@ mod types;
- pub(crate) use service::ExtractionOperation;
- pub(crate) use service::ExtractionRequest;
- pub(crate) use service::ExtractionService;
-+pub(crate) use service::Preparation;
- pub(crate) use service::preview_fragments;
- pub(crate) use service::supports;
- 
-```
-
-**File**: `rust/crates/zg-engine/src/extraction/service/mod.rs` (modified, +50/-25)
-```diff
-@@ -9,6 +9,7 @@ use super::{
- };
- use crate::{
-     EngineError, ErrorReport,
-+    api::index::result::SkippedFileReason,
-     domain::{FileCategory, FileFormat, ImageContent, SourcePath, model::ModelProgress},
-     models::{LayoutModelConfig, ModelRuntimeManager},
-     utils::{DecodeFailure, decode_index_text},
-@@ -29,16 +30,22 @@ pub(crate) fn preview_fragments(
-     bytes: Vec<u8>,
-     signal: &CancellationToken,
- ) -> Result<Vec<super::ExtractedEntity>, EngineError> {
--    let source = match source_kind(formats) {
-+    let prepared = match source_kind(formats) {
-         Some(SourceKind::Text) => prepare_text(path, formats, bytes)?,
-         Some(SourceKind::Image) => prepare_image(bytes)?,
--        Some(SourceKind::Pdf) => Some(PreparedSource::Pdf(
--            super::extractors::pdf::native_text(&bytes, signal)
--                .map_err(PdfExtractionError::into_engine_error)?,
--        )),
--        None => None,
-+        Some(SourceKind::Pdf) => match super::extractors::pdf::native_text(&bytes, signal) {
-+            Ok(pdf) => Preparation::Ready(PreparedSource::Pdf(pdf)),
-+            Err(
-+                PdfExtractionError::PasswordRequired
-+                | PdfExtractionError::UnsupportedSecurityHandler,
-+            ) => return Ok(Vec::new()),
-+            Err(PdfExtractionError::Document(error) | PdfExtractionError::Runtime(error)) => {
-+                return Err(error);
-+            }
-+        },
-+        None => return Ok(Vec::new()),
-     };
--    let Some(source) = source else {
-+    let Preparation::Ready(source) = prepared else {
-         return Ok(Vec::new());
-     };
-     Ok(source
-@@ -89,13 +96,16 @@ pub(crate) struct ExtractionOperation<'a> {
-     warnings: Vec<String>,
- }
- 
-+pub(crate) enum Preparation {
-+    Ready(PreparedSource),
-+    Skipped(SkippedFileReason),
-+}
-+
- impl ExtractionOperation<'_> {
--    /// Prepares a source for extraction. Returns `Ok(None)` for binary content
--    /// at a text-typed path or for an empty or unsupported image.
-     pub(crate) async fn prepare(
-         &mut self,
-         request: ExtractionRequest<'_>,
--    ) -> Result<Option<PreparedSource>, EngineError> {
-+    ) -> Result<Preparation, EngineError> {
-         let ExtractionRequest {
-             path,
-             formats,
-@@ -120,10 +130,7 @@ impl ExtractionOperation<'_> {
-             SourceKind::Image => {
-                 super::image::run_image_task(Some(signal), move || prepare_image(bytes)).await
-             }
--            SourceKind::Pdf => self
--                .prepare_pdf(path, bytes, signal, on_progress)
--                .await
--                .map(Some),
-+            SourceKind::Pdf => self.prepare_pdf(path, bytes, signal, on_progress).await,
-         }
-     }
- 
-@@ -137,18 +144,33 @@ impl ExtractionOperation<'_> {
-         bytes: Vec<u8>,
-         signal: CancellationToken,
-         on_progress: Option<Arc<dyn Fn(ModelProgress) + Send + Sync>>,
--    ) -> Result<PreparedSource, EngineError> {
-+    ) -> Result<Preparation, EngineError> {
-         let mut pdf = match self
-             .service
-             .pdf
-             .convert(path, bytes, signal, on_progress)
-             .await
+@@ -383,17 +396,16 @@ impl WorkspaceRuntimeManager {
+         options = zg_engine::workspace_location::prepare_index_request(options).await?;
+         let canonical_root = canonical_root(options.root.as_deref())?;
+         options.root = Some(canonical_root.clone());
+-        let runtime = self.runtime(canonical_root, &options)?;
++        let runtime =
++            self.runtime_with_storage(canonical_root, options.expected_index_dir.as_deref(), None)?;
+         let reconfigure = has_selection_update(&options);
+-        let template = index_template(&options);
+         runtime.require_reconciliation();
+         let target_revision = runtime.dirty_revision.load(Ordering::Acquire);
+         let submitted =
+             runtime.submit_tracked(&self.inner.scheduler, options, JobReason::Manual)?;
          {
-             Ok(pdf) => pdf,
--            Err(error) => {
--                let disables_pdf = error.disables_pdf();
--                let error = error.into_engine_error();
--                if disables_pdf {
-+            Err(PdfExtractionError::PasswordRequired) => {
-+                self.record_warning(format!(
-+                    "{}: skipped PDF: password required",
-+                    path.display()
-+                ));
-+                return Ok(Preparation::Skipped(SkippedFileReason::PdfPasswordRequired));
-+            }
-+            Err(PdfExtractionError::UnsupportedSecurityHandler) => {
-+                self.record_warning(format!(
-+                    "{}: skipped PDF: unsupported security handler",
-+                    path.display()
-+                ));
-+                return Ok(Preparation::Skipped(
-+                    SkippedFileReason::PdfUnsupportedSecurityHandler,
-+                ));
-+            }
-+            Err(PdfExtractionError::Document(error)) => return Err(error),
-+            Err(PdfExtractionError::Runtime(error)) => {
-+                if error.code() != EngineError::CANCELLED {
-                     self.failed.insert(SourceKind::Pdf, error.report());
-                 }
-                 return Err(error);
-@@ -163,7 +185,7 @@ impl ExtractionOperation<'_> {
-                 path.display()
-             ));
-         }
--        Ok(PreparedSource::Pdf(pdf))
-+        Ok(Preparation::Ready(PreparedSource::Pdf(pdf)))
-     }
- 
-     fn record_warning(&mut self, warning: String) {
-@@ -230,19 +252,22 @@ fn prepare_text(
-     path: &SourcePath,
-     formats: &[FileFormat],
-     bytes: Vec<u8>,
--) -> Result<Option<PreparedSource>, EngineError> {
-+) -> Result<Preparation, EngineError> {
-     match decode_index_text(formats, bytes) {
--        Ok(text) => Ok(Some(PreparedSourc
+             let manager = self.clone();
+             let job_id = submitted.job.id;
+-            let template = template.clone();
+             let activity = runtime.continuation();
+             tokio::spawn(async move {
+                 let Ok(completed) = manager.inner.scheduler.wait(job_id).await else {
+@@ -407,7 +419,6 @@ impl WorkspaceRuntimeManager {
+                             Arc::clone(&activity),
+                             completed.job.id,
+                             target_revision,
+-                            template,
+                             reconfigure,
+                         )
+                         .await;
+@@ -434,7 +445,6 @@ impl WorkspaceRuntimeManager {
+                     Arc::clone(&runtime),
+                     completed.job.id,
+                     target_revision,
+-                    template,
+                     reconfigure,
+                 )
+                 .await
+@@ -474,8 +484,9 @@ impl WorkspaceRuntimeManager {
+     ) -> Result<bool, EngineError> {
+         let root = canonical_root(options.root.as_deref())
+             .map_err(WorkspaceRuntimeError::into_engine_error)?;
+-        let runtime = self.runtime(root, &options)?;
+-        options.expected_index_dir = lock(&runtime.index_template).expected_index_dir.clone();
++        let runtime =
++            self.runtime_with_storage(root, options.expected_index_dir.as_deref(), None)?;
++        options.expected_index_dir = Some(runtime.index_dir.clone());
+         zg_engine::workspace_location::prepare_index(&mut options)?;
+         if let Some(scan) = scan {
+             runtime.observe_scan_for_refresh(scan);
+@@ -586,7 +597,7 @@ impl WorkspaceRuntimeManager {
+                 .map_err(|error| WorkspaceRuntimeError::from(error).into_engine_error())?;
+             if matches!(mode, RefreshMode::BackgroundRepair) {
+                 // Later recovery epochs belong to the watcher, even across worker retries.
+-                *options = index_template(options);
++                *options = runtime.watch_options();
+             }
+             scheduled = true;
+             {
+@@ -670,14 +681,8 @@ impl WorkspaceRuntimeManager {
+                 include_counts: false,
+             })
+             .await?;
+-        let runtime = self.runtime_with_storage(
+-            metadata.root.clone(),
+-            &IndexOptions {
+-                root: Some(metadata.root.clone()),
+-                ..Inde
 ```
 
----
-
-### Incident Patch 2: `0662cf64` (2026-12-23)
-**Commit Message**: fix(cli): preserve user edits when updating integrations (#525)
-
-* fix(cli): publish guidance only after MCP configuration succeeds
-
-* fix(cli): stage integration updates and preserve concurrent saves
-
-* fix(cli): recheck shared dependencies and isolate optional cleanup
-
-* fix(cli): keep integration files visible on fallback filesystems
-
-* fix(cli): recognize unsupported rename flags on macOS
-
-* fix(cli): skip redundant chmod and close directory handles before cleanup
-
-**File**: `rust/Cargo.lock` (modified, +2/-0)
+**File**: `rust/crates/zg-daemon/src/workspace_runtime/tests/freshness.rs` (modified, +26/-62)
 ```diff
-@@ -6793,6 +6793,7 @@ dependencies = [
-  "llama-cpp-sys-2",
-  "ripgrep",
-  "rustix",
-+ "same-file",
-  "serde",
-  "serde_json",
-  "sha2 0.11.0",
-@@ -6806,6 +6807,7 @@ dependencies = [
-  "unicode-width",
-  "uuid",
-  "winapi-util",
-+ "windows-sys 0.61.2",
-  "zg-app",
-  "zg-daemon",
-  "zg-daemon-protocol",
-```
-
-**File**: `rust/crates/zg-cli/Cargo.toml` (modified, +6/-2)
-```diff
-@@ -23,10 +23,12 @@ llama-cpp-sys-2 = { workspace = true, optional = true }
- clap.workspace = true
- crossterm = { workspace = true, features = ["bracketed-paste"] }
- ripgrep.workspace = true
-+same-file.workspace = true
- serde = { workspace = true, features = ["derive"] }
- # Configuration objects can contain first-match rules whose order must survive edits.
- serde_json = { workspace = true, features = ["preserve_order"] }
- sha2.workspace = true
-+tempfile.workspace = true
- thiserror.workspace = true
- tokio = { workspace = true, features = ["rt-multi-thread", "signal", "process"] }
- tokio-util.workspace = true
-@@ -42,8 +44,11 @@ zg-engine = { path = "../zg-engine" }
- zvec-rust.workspace = true
- 
- [target.'cfg(windows)'.dependencies]
--tempfile.workspace = true
- winapi-util = "0.1.11"
-+windows-sys = { version = "0.61.2", features = ["Win32_Storage_FileSystem"] }
-+
-+[target.'cfg(unix)'.dependencies]
-+rustix = { version = "1.1", features = ["fs"] }
- 
- [build-dependencies]
- cc = "1.4.4"
-@@ -54,7 +59,6 @@ tempfile.workspace = true
- zvec-rust-build.workspace = true
- 
- [dev-dependencies]
--tempfile.workspace = true
- unicode-width = { workspace = true, features = ["cjk"] }
- zg-testkit = { path = "../zg-testkit" }
- 
-```
-
-**File**: `rust/crates/zg-cli/src/install.rs` (modified, +407/-418)
-```diff
-@@ -13,7 +13,6 @@ use crossterm::{
+@@ -7,7 +7,7 @@ use zg_engine::{
+             ContextOptions,
+             options::{ContextRoute, ContextRouteMode, RefreshPolicy},
+         },
+-        index::options::{Device, EmbeddingModelSpec},
++        index::options::{Device, EmbeddingModelSpec, ScanRulesUpdate},
+         info::result::IndexStats,
+     },
  };
- use serde_json::{Map, Value, json};
- use thiserror::Error;
--use uuid::Uuid;
- 
- use crate::{
-     ColorMode, InstallArgs, McpInstallTransport, McpToolset, MessageKind, UninstallArgs,
-@@ -22,7 +21,10 @@ use crate::{
- };
- 
- mod antigravity;
-+mod file_plan;
- mod upgrade;
-+
-+use file_plan::{FileUpdatePlan, Kind};
- pub use upgrade::{
-     IntegrationLaunch, IntegrationUpgradeEntry, IntegrationUpgradeEntryKind,
-     IntegrationUpgradeReport, IntegrationUpgradeSummary, execute_upgrade_installed,
-@@ -85,12 +87,15 @@ impl InstallOutcome {
-     /// Returns an error when the guidance file cannot be updated.
-     pub fn compact_claude_guidance(&self) -> Result<(), InstallError> {
-         if let Some(path) = &self.claude_guidance {
--            write_claude_guidance(
-+            let mut plan = FileUpdatePlan::default();
-+            write_guidance(
-+                &mut plan,
-                 path,
-                 &format!(
-                     "{GUIDANCE_START}\n## zvec-grep\n\nFollow the connected zvec-grep MCP server instructions and the zvec_grep_search tool description for workspace retrieval, search routing, and index lifecycle.\n{GUIDANCE_END}"
-                 ),
-             )?;
-+            plan.commit()?;
-         }
-         Ok(())
-     }
-@@ -231,8 +236,16 @@ pub fn execute_install(args: &InstallArgs) -> Result<InstallOutcome, InstallErro
-     };
- 
-     writeln!(crate::stdout(), "Installing integrations\n")?;
-+    let mut plan = FileUpdatePlan::default();
-+    let mut results = Vec::new();
-     for agent in &agents {
--        let result = install_agent(*agent, &options)?;
-+        results.push(install_agent(&mut plan, *agent, &options)?);
-+    }
-+    plan.commit()?;
-+    for (agent, result) in agents.iter().zip(results) {
-+        if let Some(warning) = result.warning {
-+            install_warning(&warning);
-+        }
-         write_installed(
-             &mut crate::stdout(),
-             agent.label(),
-@@ -274,8 +287,12 @@ pub fn execute_uninstall(args: &UninstallArgs) -> Result<(), InstallError> {
- 
-     writeln!(crate::stdout(), "Removing integrations\n")?;
-     let theme = install_theme();
-+    let mut plan = FileUpdatePlan::default();
-+    for agent in &agents {
-+        uninstall_agent(&mut plan, *agent)?;
-+    }
-+    plan.commit()?;
-     for agent in agents {
--        uninstall_agent(agent)?;
-         writeln!(
-             crate::stdout(),
-             "{} {} removed",
-@@ -771,46 +788,52 @@ fn qoder_ide_windows_candidates(
- 
- #[derive(Default)]
- struct AgentInstallResult {
-+    warning: Option<String>,
-     config_path: Option<PathBuf>,
-     config_note: Option<String>,
+@@ -35,25 +35,6 @@ fn fixture(
+     )
  }
  
--fn install_agent(agent: Agent, options: &AgentOptions) -> Result<AgentInstallResult, InstallError> {
-+fn install_agent(
-+    plan: &mut FileUpdatePlan,
-+    agent: Agent,
-+    options: &AgentOptions,
-+) -> Result<AgentInstallResult, InstallError> {
-     match agent {
--        Agent::Claude => install_claude(options),
--        Agent::Codex => install_codex(options),
--        Agent::OpenCode => return install_opencode(options),
--        Agent::Cursor => install_cursor(options),
--        Agent::Qwen => install_qwen(options),
--        Agent::Qoder => install_qoder(options),
-+        Agent::Claude => install_claude(plan, options),
-+        Agent::Codex => install_codex(plan, options),
-+        Agent::OpenCode => return install_opencode(plan, options),
-+        Agent::Cursor => install_cursor(plan, options),
-+        Agent::Qwen => return install_qwen(plan, options),
-+        Agent::Qoder => return install_qoder(plan, options),
-         Agent::Copilot => {
--            install_copilot(options)?;
-+            install_copilot(plan, options)?;
-             return Ok(AgentInstallResult {
-+                warning: None,
-                 config_path: Some(copilot_config_path()),
-                 config_note: None,
-             });
-         }
--        Agent::VsCode => return install_vscode(options),
--        Agent::Grok => return install_grok(options),
--        Agent::Pi => return install_pi(options),
--        Agent::Antigravity => return antigravity::install(options),
-+        Agent::VsCode => return install_vscode(plan, options),
-+        Agent::Grok => return install_grok(plan, options),
-+        Agent::Pi => return install_pi(plan, options),
-+        Agent::Antigravity => return antigravity::install(plan, options),
-     }?;
-     Ok(AgentInstallResult::default())
- }
- 
--fn uninstall_agent(agent: Agent) -> Result<(), InstallError> {
-+fn uninstall_agent(plan: &mut FileUpdatePlan, agent: Agent) -> Result<(), InstallError> {
-     match agent {
--        Agent::Claude => uninstall_claude(),
--        Agent::Codex => uninstall_codex(),
--        Agent::OpenCode => uninstall_opencode(),
--        Agent::Cursor => uninstall_cursor(),
--        Agent::Qwen => uninstall_qwen(),
--        Agent::Qoder => uninstall_qoder(),
--        Agent::Copilot => uninstall_copilot(),
--        Agent::VsCode => uninstall_vscode
-```
-
-**File**: `rust/crates/zg-cli/src/install/antigravity.rs` (modified, +102/-46)
-```diff
-@@ -1,16 +1,11 @@
--use std::{
--    collections::HashSet,
--    fs, io,
--    path::{Path, PathBuf},
--};
-+use std::path::{Path, PathBuf};
- 
- use serde_json::{Map, Value, json};
- 
- use super::{
--    AgentInstallResult, AgentOptions, InstallError, McpInstallTransport, atomic_write,
-+    AgentInstallResult, AgentOptions, FileUpdatePlan, InstallError, Kind, McpInstallTransport,
-     ensure_newline, guidance_body, home_dir, jsonc_remove_path, jsonc_set_path, object_field_mut,
--    parse_jsonc_object_options, read_if_exists, remove_jsonc_container, resolve_atomic_target,
--    resolve_server_url, stdio_args,
-+    parse_jsonc_object_options, remove_jsonc_container, resolve_server_url, stdio_args,
- };
- 
- const MANAGED_KEY: &str = "x-zvec-grep-managed";
-@@ -25,23 +20,32 @@ fn is_managed(server: &Value) -> bool {
-     server.get(MANAGED_KEY).and_then(Value::as_bool) == Some(true)
- }
- 
--pub(super) fn install(options: &AgentOptions) -> Result<AgentInstallResult, InstallError> {
-+pub(super) fn install(
-+    plan: &mut FileUpdatePlan,
-+    options: &AgentOptions,
-+) -> Result<AgentInstallResult, InstallError> {
-     let path = config_path();
-     let body = guidance_body(
-         "",
-         false,
-         "\nUse the tool names below with `call_mcp_tool` on the `zvec_grep` server when tools are lazy-loaded.\n",
+-async fn deliver(
+-    manager: &WorkspaceRuntimeManager,
+-    sender: &mpsc::Sender<WorkspaceChangeBatch>,
+-    root: &std::path::Path,
+-    change: WorkspaceChange,
+-) {
+-    sender
+-        .send(WorkspaceChangeBatch {
+-            changes: vec![change],
+-        })
+-        .await
+-        .expect("event");
+-    let runtime = manager
+-        .runtime(root.to_path_buf(), &IndexOptions::default())
+-        .expect("runtime");
+-    manager.flush_watcher(&runtime).await.expect("flush");
+-    runtime.settle_jobs(&manager.inner.scheduler, None).await;
+-}
+-
+ async fn empty_search_engine(root: &Path) -> Arc<ZvecGrep> {
+     let engine = Arc::new(ZvecGrep::new());
+     engine
+@@ -304,7 +285,7 @@ async fn only_unindexed_file_notifications_make_unmatched_searches_stale() {
+         .await
+         .expect("initial reconciliation");
+     jobs.recv().await.expect("initial job");
+-    let runtime = manager.runtime(root.clone(), &options).expect("runtime");
++    let runtime = manager.runtime(root.clone()).expect("runtime");
+     for (change, expected_freshness, expected_state) in [
+         (WorkspaceChange::Rescan, "fresh", None),
+         (
+@@ -481,7 +462,7 @@ async fn a_new_recovery_epoch_cannot_be_cleared_by_an_older_full_refresh() {
+     });
+     jobs.recv().await.expect("first refresh");
+     manager
+-        .runtime(root, &IndexOptions::default())
++        .runtime(root)
+         .expect("runtime")
+         .require_reconciliation();
+     executor.release.add_permits(1);
+@@ -553,7 +534,7 @@ async fn a_successful_narrow_job_does_not_cover_an_earlier_failed_batch() {
      );
-     let block = format!("{GUIDANCE_START}\n{body}\n{GUIDANCE_END}");
--    update_files(Some(&block), || install_server(&path, options))?;
-+    plan_guidance(plan, &home_dir().join(".gemini/AGENTS.md"), Some(&block))?;
-+    install_server(plan, &path, options)?;
-     Ok(AgentInstallResult {
-+        warning: None,
-         config_path: Some(path),
-         config_note: None,
-     })
- }
+     assert!(
+         !manager
+-            .runtime(root.clone(), &options)
++            .runtime(root.clone())
+             .expect("runtime")
+             .is_reconciled()
+     );
+@@ -599,7 +580,7 @@ async fn a_read_retains_changes_discovered_and_indexed_during_reconciliation() {
+         root: Some(root.clone()),
+         ..Default::default()
+     };
+-    let runtime = manager.runtime(root.clone(), &options).expect("runtime");
++    let runtime = manager.runtime(root.clone()).expect("runtime");
+     let before = runtime.search_freshness();
+     let mut read = engine
+         .context(lexical_search(&root, RefreshPolicy::Off))
+@@ -639,7 +620,7 @@ async fn inspected_drift_is_evidence_but_pending_or_failed_counts_alone_are_not(
+         .refresh_index(options.clone(), true)
+         .await
+         .expect("initial reconciliation");
+-    let runtime = manager.runtime(root.clone(), &options).expect("runtime");
++    let runtime = manager.runtime(root.clone()).expect("runtime");
+     let mut info = engine
+         .info(InfoOptions {
+             root: Some(root.clone()),
+@@ -706,7 +687,7 @@ async fn inspected_drift_is_evidence_but_pending_or_failed_counts_alone_are_not(
  
--fn install_server(path: &Path, options: &AgentOptions) -> Result<(), InstallError> {
--    let source = read_if_exists(path)?;
-+fn install_server(
-+    plan: &mut FileUpdatePlan,
-+    path: &Path,
-+    options: &AgentOptions,
-+) -> Result<(), InstallError> {
-+    let source = plan.read(path, Kind::Config)?;
-     let source = if source.trim().is_empty() {
-         "{}\n"
-     } else {
-@@ -75,7 +79,7 @@ fn install_server(path: &Path, options: &AgentOptions) -> Result<(), InstallErro
+ fn simulate_previous_scan_rules(runtime: &super::super::WorkspaceRuntime) {
+     // Model a watcher still registered under the previous manifest's rules.
+-    let previous_scan = super::super::ScanRulesUpdate {
++    let previous_scan = ScanRulesUpdate {
+         include_hidden: Some(true),
+         ..Default::default()
      }
-     if next != source {
-         parse_jsonc_object_options(path, &next, "Antigravity", true)?;
--        atomic_write(path, &ensure_newline(next))?;
-+        plan.write(path, Kind::Config, ensure_newline(next))?;
-     }
-     Ok(())
- }
-@@ -112,48 +116,34 @@ fn server_settings(
-     Ok(server)
- }
- 
--pub(super) fn uninstall() -> Result<(), InstallError> {
--    update_files(None, || {
--        remove_jsonc_container(
--            &config_path(),
--            "Antigravity",
--            is_managed,
--            "mcpServers",
--            true,
--        )
--    })
-+pub(super) fn uninstall(plan: &mut FileUpdatePlan) -> Result<(), InstallError> {
-+    plan_guidance(plan, &home_dir().join(".gemini/AGENTS.md"), None)?;
-+    remove_jsonc_container(
-+        plan,
-+        &config_path(),
-+        "Antigravity",
-+        is_managed,
-+        "mcpServers",
-+        true,
-+    )
+@@ -809,7 +790,7 @@ async fn background_scan_repair_limits_remote_consent_to_one_job() {
+         .await
+         .expect("warm watcher");
+     jobs.recv().await.expect("initial scan");
+-    let runtime = manager.runtime(root.clone(), &options).expect("runtime");
++    let runtime = manager.runtime(root.clone()).expect("runtime");
+     simulate_previous_scan_rules(&runtime);
+     options.allow_remote = true;
+     options
+@@ -840,6 +821,8 @@ async fn background_scan_repair_limits_remote_consent_to_one_job() {
+     executor.release.add_permits(1);
+     assert!(!next.allow_remote);
+     assert!(next.authorized_remote.is_empty());
++    assert!(next.configured_endpoints_only);
++    assert_eq!(next.expected_index_dir, first.expected_index_dir);
+     manager.shutdown_all().await.expect("shutdown");
  }
  
--fn update_files(
-+fn plan_guidance(
-+    plan: &mut FileUpdatePlan,
-+    path: &Path,
-     block: Option<&str>,
--    write_config: impl FnOnce() -> Result<(), InstallError>,
- ) -> Result<(), InstallError> {
--    let path = resolve_atomic_target(&home_dir().join(".gemini/AGENTS.md"), &mut HashSet::new())?;
--    let original = match fs::read_to_string(&path) {
--        Ok(source) => Some(source),
--        Err(err) if err.kind() == io::ErrorKind::NotFound => None,
--        Err(err) => return Err(err.into()),
+@@ -914,7 +897,7 @@ async fn restarting_a_watcher_requires_a_new_reconciliation() {
+         .refresh_index(options.clone(), true)
+         .await
+         .expect("initial refresh");
+-    let runtime = manager.runtime(root.clone(), &options).expect("runtime");
++    let runtime = manager.runtime(root.clone()).expect("runtime");
+     let before = runtime.search_freshness();
+     assert!(before.watcher_reconciled_since(before, &root));
+     manager.stop_watching(&root).await.expect("watcher stopped");
+@@ -1026,7 +1009,7 @@ async fn failed_health_repairs_keep_cli_warnings_until_full_repair() {
+         .refresh_index(options.clone(), true)
+         .await
+         .expect("initial reconciliation");
+-    let
+```
+
+**File**: `rust/crates/zg-daemon/src/workspace_runtime/tests/lifecycle.rs` (modified, +9/-30)
+```diff
+@@ -39,11 +39,7 @@ async fn disabled_idle_timeout_keeps_inactive_runtimes() {
+         SchedulerConfig::default(),
+         None,
+     );
+-    let options = IndexOptions {
+-        root: Some(root.clone()),
+-        ..IndexOptions::default()
 -    };
--    let source = original.as_deref().unwrap_or_default();
--    let next = updated_guidance(source, block).ok_or_else(|| {
-+    let source = plan.read(path, Kind::Guidance)?;
-+    let next = updated_guidance(&source, block).ok_or_else(|| {
-         InstallError::Message(format!(
-             "Unpaired zvec-grep guidance markers in {}",
-             path.display()
-         ))
-     })?;
--    if next == source {
--        return write_config();
--    }
--    atomic_write(&path, &next)?;
--    if let Err(err) = write_config() {
--        // Restore only our own write if another process edited the rules in the meantime.
--        if read_if_exists(&path)? == next {
--            match original {
--                Some(original) => atomic_write(&path, &original)?,
--                None => fs::remove_file(&path)?,
--            }
--        }
--        return Err(err);
-+    // Keep guidance private until the config succeeds. A failed config must never
-+    // require restoring or deleting a path that an editor could have replaced.
-+    if next != source {
-+        plan.write(path, Kind::Guidance, next)?;
-     }
-     Ok(())
- }
-@@ -184,3 +174,69 @@ fn updated_guidance(source: &str, block: Option<&str>) -> Option<String> {
-     }
-     (!inside).then_some(result)
- }
-+
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
-+    use std::fs;
-+
-+    #[test]
-+    fn failed_config_never_publishes_guid
-```
-
-**File**: `rust/crates/zg-cli/src/install/file_plan.rs` (added, +973/-0)
-```diff
-@@ -0,0 +1,973 @@
-+//! Collect edits before publishing any configuration, then publish guidance last.
-+use std::{
-+    collections::HashSet,
-+    fs::{self, File, Permissions},
-+    io::{self, Read, Write},
-+    path::{Path, PathBuf},
-+};
-+
-+use same_file::Handle;
-+use tempfile::TempPath;
-+use uuid::Uuid;
-+
-+use super::{InstallError, install_warning, resolve_atomic_target};
-+
-+#[cfg(unix)]
-+mod portable;
-+
-+#[derive(Default)]
-+pub(super) struct FileUpdatePlan {
-+    files: Vec<PlannedFile>,
-+}
-+
-+struct PlannedFile {
-+    paths: Vec<PathBuf>,
-+    target: PathBuf,
-+    original: Option<Snapshot>,
-+    kind: Kind,
-+    change: Option<Change>,
-+}
-+
-+struct Snapshot {
-+    handle: Handle,
-+    permissions: Permissions,
-+    text: String,
-+}
-+
-+#[derive(Clone, Copy, PartialEq, Eq)]
-+pub(super) enum Kind {
-+    Config,
-+    Guidance,
-+    OptionalGuidance,
-+}
-+
-+enum Change {
-+    Write(String),
-+    Remove,
-+}
-+
-+enum StagedChange {
-+    Write(TempPath),
-+    Remove,
-+}
-+
-+#[derive(Default)]
-+struct CreatedDirs(Vec<(PathBuf, Handle)>);
-+
-+impl CreatedDirs {
-+    fn ensure(&mut self, path: &Path) -> io::Result<()> {
-+        if path.is_dir() {
-+            return Ok(());
-+        }
-+        if let Some(parent) = path.parent() {
-+            self.ensure(parent)?;
-+        }
-+        match fs::create_dir(path) {
-+            Ok(()) => self.0.push((path.to_owned(), Handle::from_path(path)?)),
-+            Err(err) if err.kind() == io::ErrorKind::AlreadyExists && path.is_dir() => {}
-+            Err(err) => return Err(err),
-+        }
-+        Ok(())
-+    }
-+}
-+
-+impl Drop for CreatedDirs {
-+    fn drop(&mut self) {
-+        // Never recurse or remove directories another process replaced or populated.
-+        while let Some((path, original)) = self.0.pop() {
-+            if Handle::from_path(&path).is_ok_and(|current| current == original) {
-+                drop(original);
-+                let _ = fs::remove_dir(path);
-+            }
-+        }
-+    }
-+}
-+
-+struct PreparedPlan<'a> {
-+    pending: Vec<(&'a PlannedFile, StagedChange)>,
-+    dependencies: Vec<&'a PlannedFile>,
-+    // Drop staged files before attempting to remove empty directories.
-+    _directories: CreatedDirs,
-+}
-+
-+impl FileUpdatePlan {
-+    pub(super) fn read(&mut self, path: &Path, kind: Kind) -> Result<String, InstallError> {
-+        let file = self.entry(path, kind)?;
-+        Ok(match &file.change {
-+            Some(Change::Write(text)) => text.clone(),
-+            Some(Change::Remove) => String::new(),
-+            None => file
-+                .original
-+                .as_ref()
-+                .map(|s| s.text.clone())
-+                .unwrap_or_default(),
-+        })
-+    }
-+
-+    pub(super) fn write(
-+        &mut self,
-+        path: &Path,
-+        kind: Kind,
-+        text: String,
-+    ) -> Result<(), InstallError> {
-+        self.entry(path, kind)?.change = Some(Change::Write(text));
-+        Ok(())
-+    }
-+
-+    // Only for dedicated, fully managed files. Never unlink a symlink or its referent.
-+    pub(super) fn delete_guidance(&mut self, path: &Path) -> Result<(), InstallError> {
-+        let file = self.entry(path, Kind::Guidance)?;
-+        file.change = Some(if fs::symlink_metadata(path)?.is_symlink() {
-+            Change::Write(String::new())
-+        } else {
-+            Change::Remove
-+        });
-+        Ok(())
-+    }
-+
-+    fn entry(&mut self, path: &Path, kind: Kind) -> Result<&mut PlannedFile, InstallError> {
-+        if let Some(index) = self
-+            .files
-+            .iter()
-+            .position(|file| file.paths.iter().any(|p| p == path))
-+        {
-+            return self.files[index].require_kind(kind);
-+        }
-+        let target = resolve_target(path).map_err(|err| {
-+            InstallError::Message(format!("Cannot resolve {}: {err}", path.display()))
-+        })?;
-+        if let Some(index) = self.files.iter().position(|file| file.target == target) {
-+            let file = self.files[index].require_kind(kind)?;
-+            file.paths.push(path.to_owned());
-+            return Ok(file);
-+        }
-+        let original = Snapshot::read(&target).map_err(|err| {
-+            InstallError::Message(format!("Cannot read {}: {err}", path.display()))
-+        })?;
-+        for file in &self.files {
-+            if let (Some(old), Some(new)) = (&file.original, &original)
-+                && old.handle == new.handle
-+            {
-+                return Err(InstallError::Message(format!(
-+                    "Conflicting file aliases: {} and {}",
-+                    file.target.display(),
-+                    path.display()
-+                )));
-+            }
-+            #[cfg(any(windows, target_os = "macos"))]
-+            if original.is_none()
-+                && file.original.is_none()
-+                && file
-+                    .target
-+                    .as_os_str()
-+                    .eq_ignore_ascii_case(target.as_os_str())
-+            {
-+                return Err(InstallError
-```
-
-**File**: `rust/crates/zg-cli/src/install/file_plan/portable.rs` (added, +238/-0)
-```diff
-@@ -0,0 +1,238 @@
-+//! Unix filesystems can support ordinary rename without supporting rename flags.
-+use std::{
-+    fs::{self, File, OpenOptions},
-+    io,
-+    os::unix::fs::OpenOptionsExt,
-+    path::Path,
-+};
-+
-+use rustix::io::Errno;
-+use tempfile::TempPath;
-+use uuid::Uuid;
-+
-+use super::{InstallError, PlannedFile, Snapshot, StagedChange};
-+
-+pub(super) fn unsupported(error: &io::Error) -> bool {
-+    // Darwin assigns different error numbers to ENOTSUP and EOPNOTSUPP.
-+    error.kind() == io::ErrorKind::Unsupported
-+        || [Errno::INVAL, Errno::NOSYS, Errno::NOTSUP, Errno::OPNOTSUPP]
-+            .iter()
-+            .any(|errno| Some(errno.raw_os_error()) == error.raw_os_error())
-+}
-+
-+pub(super) fn cannot_link(error: &io::Error) -> bool {
-+    unsupported(error) || error.raw_os_error() == Some(Errno::PERM.raw_os_error())
-+}
-+
-+// The exclusive open is the last resort when neither no-replace rename nor
-+// hard links are available. Never truncate or unlink a path after a failed copy.
-+pub(super) fn copy_exclusive(staged: &Path, target: &Path) -> io::Result<()> {
-+    let mut source = File::open(staged)?;
-+    let metadata = source.metadata()?;
-+    let mut output = OpenOptions::new()
-+        .write(true)
-+        .create_new(true)
-+        .mode(0o600)
-+        .open(target)?;
-+    let mut copy = || -> io::Result<()> {
-+        if io::copy(&mut source, &mut output)? != metadata.len() {
-+            return Err(io::Error::other("Staged file changed during copy"));
-+        }
-+        if output.metadata()?.permissions() != metadata.permissions() {
-+            output.set_permissions(metadata.permissions())?;
-+        }
-+        output.sync_all()
-+    };
-+    copy().map_err(|err| {
-+        io::Error::other(format!(
-+            "New file {} may be incomplete: {err}",
-+            target.display()
-+        ))
-+    })
-+}
-+
-+fn remove(target: &Path, original: &Snapshot) -> Result<(), InstallError> {
-+    // Only move into a freshly reserved directory. A recursive tempdir cleanup
-+    // could otherwise delete the displaced file on a conflict or an I/O error.
-+    let directory = tempfile::Builder::new()
-+        .prefix(".zg-removed-")
-+        .tempdir_in(target.parent().expect("absolute file path"))?
-+        .keep();
-+    let saved = directory.join("original");
-+    let result = match fs::rename(target, &saved) {
-+        Ok(()) => original.finish(target, &saved, true),
-+        Err(error) if saved.try_exists().unwrap_or(true) => Err(InstallError::Message(format!(
-+            "Removal failed: {error}. Check the recovery path {}",
-+            saved.display()
-+        ))),
-+        Err(error) => Err(error.into()),
-+    };
-+    let _ = fs::remove_dir(directory);
-+    result
-+}
-+
-+fn replace(
-+    file: &PlannedFile,
-+    original: &Snapshot,
-+    mut staged: TempPath,
-+    link: impl FnOnce(&Path, &Path) -> io::Result<()>,
-+) -> Result<(), InstallError> {
-+    let target = &file.target;
-+    let saved = target.with_file_name(format!(".zg-replaced-{}", Uuid::new_v4()));
-+    // Keep the live name in place. A link captures in-place edits, but cannot
-+    // capture another rename between these two filesystem operations.
-+    match link(target, &saved) {
-+        Ok(()) => {
-+            if let Err(error) = fs::rename(&staged, target) {
-+                if same_file::is_same_file(&saved, target).unwrap_or(false)
-+                    && fs::remove_file(&saved).is_ok()
-+                {
-+                    return Err(error.into());
-+                }
-+                return Err(InstallError::Message(format!(
-+                    "Replacement failed: {error}. Check the recovery path {}",
-+                    saved.display()
-+                )));
-+            }
-+            staged.disable_cleanup(true);
-+            original.finish(target, &saved, false)
-+        }
-+        Err(error) if cannot_link(&error) => {
-+            // With no exchange or links, recheck immediately before atomic replacement.
-+            file.validate()?;
-+            fs::rename(&staged, target)?;
-+            staged.disable_cleanup(true);
-+            Ok(())
-+        }
-+        Err(error) => Err(error.into()),
-+    }
-+}
-+
-+pub(super) fn publish(
-+    file: &PlannedFile,
-+    original: &Snapshot,
-+    staged: StagedChange,
-+) -> Result<(), InstallError> {
-+    match staged {
-+        StagedChange::Remove => remove(&file.target, original),
-+        StagedChange::Write(staged) => {
-+            replace(file, original, staged, |from, to| fs::hard_link(from, to))
-+        }
-+    }
-+}
-+
-+#[cfg(test)]
-+mod tests {
-+    use super::super::{FileUpdatePlan, Kind};
-+    use super::*;
-+
-+    #[test]
-+    fn fallback_is_limited_to_unsupported_operations() {
-+        for errno in [Errno::INVAL, Errno::NOSYS, Errno::NOTSUP, Errno::OPNOTSUPP] {
-+            assert!(unsupported(&errno.into()), "{errno}");
-+        }
-+        for errno in [Errno::EXIST, Errno::ACCESS, Errno::NOENT, Errno::IO] {
-+            assert!(!cannot_link(&errno.into()));
-```
-
-**File**: `rust/crates/zg-cli/src/install/upgrade.rs` (modified, +72/-71)
-```diff
-@@ -1,19 +1,18 @@
- use std::{
--    collections::{BTreeMap, HashSet},
--    env, fs,
-+    collections::BTreeMap,
-+    env,
-     io::{self, Write},
-     path::{Path, PathBuf},
- };
+-    drop(manager.runtime(root, &options).expect("runtime"));
++    drop(manager.runtime(root).expect("runtime"));
  
- use serde::Deserialize;
- use serde_json::{Map, Value, json};
--use uuid::Uuid;
- 
- use super::{
--    InstallError, antigravity, atomic_write, copilot_config_path, env_path, env_path_non_empty,
--    grok_home, home_dir, install_theme, jsonc_set_path, parse_json_object,
--    parse_jsonc_object_options, qoder_ide_path, resolve_atomic_target, resolve_opencode_config,
--    resolve_pi_home, resolve_qwen_home, vscode_config_paths,
-+    FileUpdatePlan, InstallError, Kind, antigravity, copilot_config_path, env_path,
-+    env_path_non_empty, file_plan::resolve_target, grok_home, home_dir, install_theme,
-+    jsonc_set_path, parse_json_object, parse_jsonc_object_options, qoder_ide_path,
-+    resolve_opencode_config, resolve_pi_home, resolve_qwen_home, vscode_config_paths,
- };
- use crate::{
-     ColorMode, InstallArgs, MessageKind,
-@@ -164,21 +163,31 @@ pub fn upgrade_installed(
-         ));
-     }
-     let mut report = IntegrationUpgradeReport::default();
--    let mut visited = HashSet::new();
-+    // Preserve discovery order and migrate all containers of a shared file together.
-+    let mut groups: Vec<(PathBuf, Vec<ConfigFile>)> = Vec::new();
-     for candidate in configuration_files() {
--        let result = candidate.and_then(|file| {
--            (|| {
--                let target = resolve_atomic_target(&file.path, &mut HashSet::new())?;
--                if !visited.insert((target.clone(), file.container)) {
--                    return Ok(());
--                }
--                upgrade_file(&file, &target, dry_run, launcher, &mut report)
--            })()
--            .map_err(|error: InstallError| {
-+        let resolved = candidate.and_then(|file| {
-+            let target = resolve_target(&file.path).map_err(|error| {
-                 InstallError::Message(format!("{}: {error}", file.path.display()))
--            })
-+            })?;
-+            Ok((target, file))
-         });
--        if let Err(error) = result {
-+        match resolved {
-+            Ok((target, file)) => {
-+                if let Some((_, files)) = groups.iter_mut().find(|(path, _)| *path == target) {
-+                    files.push(file);
-+                } else {
-+                    groups.push((target, vec![file]));
-+                }
-+            }
-+            Err(error) => {
-+                report.summary.failed += 1;
-+                report.entry(IntegrationUpgradeEntryKind::Failed, error.to_string());
-+            }
-+        }
-+    }
-+    for (target, files) in groups {
-+        if let Err(error) = upgrade_file(&files, &target, dry_run, launcher, &mut report) {
-             report.summary.failed += 1;
-             report.entry(IntegrationUpgradeEntryKind::Failed, error.to_string());
-         }
-@@ -365,78 +374,70 @@ fn configuration_files() -> Vec<Result<ConfigFile, InstallError>> {
- }
- 
- fn upgrade_file(
--    file: &ConfigFile,
-+    files: &[ConfigFile],
-     target: &Path,
-     dry_run: bool,
-     launcher: Option<&Path>,
-     report: &mut IntegrationUpgradeReport,
- ) -> Result<(), InstallError> {
--    let source = match fs::read_to_string(target) {
--        Ok(source) => source,
--        Err(error) if error.kind() == io::ErrorKind::NotFound => return Ok(()),
--        Err(error) => return Err(error.into()),
--    };
-+    let mut plan = FileUpdatePlan::default();
-+    let source = plan.read(target, Kind::Config)?;
-     if source.trim().is_empty() {
-         return Ok(());
-     }
--    let (next, changes) = if matches!(file.format, Format::Toml) {
--        upgrade_toml(&source, &file.path, launcher, report)?
--    } else {
--        upgrade_json(&source, file, launcher, report)?
--    };
--    if next != source {
--        if !dry_run {
--            write_upgrade(target, &source, &next, report)?;
-+    let mut changes = Vec::new();
-+    let mut visited = std::collections::HashSet::new();
-+    for file in files {
-+        let for_file = |error: InstallError| {
-+            InstallError::Message(format!("{}: {error}", file.path.display()))
-+        };
-+        if resolve_target(&file.path).map_err(for_file)? != target {
-+            return Err(for_file(InstallError::Message(
-+                "Configuration target changed; retry.".to_owned(),
-+            )));
-         }
--        report.summary.updated += changes;
-+        let current = plan.read(&file.path, Kind::Config)?;
-+        if !visited.insert(file.container) {
-+            continue;
-+        }
-+        let (next, count) = if matches!(file.format, Format::Toml) {
-+            upgrade_toml(&current, &file.path, launcher, report)
-+        } else {
-+            upgrade_json(&current, file, launcher, report)
-+        }
-+        .map_err(for_file)?;
-+        if next != current {
-+            plan.write(&file.path, Kind::Config, next)?;
-+            changes.push((&file.path, count));
-+        }
-+    }
-+    if chan
-```
-
-**File**: `rust/crates/zg-cli/tests/install.rs` (modified, +170/-0)
-```diff
-@@ -386,6 +386,28 @@ fn codex_http_install_rejects_invalid_global_config_before_writing() {
-     assert!(!codex_home.join("AGENTS.md").exists());
- }
- 
-+#[test]
-+fn context_warning_is_only_shown_after_guidance_is_installed() {
-+    let temporary = TempDir::new().expect("tempdir");
-+    let home = temporary.path();
-+    let settings = home.join("settings.json");
-+    let original = r#"{"context":{"fileName":"custom.md"}}"#;
-+    fs::write(&settings, original).expect("settings");
-+    fs::write(home.join("QWEN.md"), [0xff]).expect("invalid guidance");
-+    let mut command = zg();
-+    command
-+        .args(["--install", "--target", "qwen", "--yes"])
-+        .env("QWEN_HOME", home);
-+    let failed = command.output().expect("run");
-+    assert!(!failed.status.success());
-+    assert!(!String::from_utf8_lossy(&failed.stderr).contains("context.fileName"));
-+    assert_eq!(fs::read_to_string(settings).expect("settings"), original);
-+    fs::write(home.join("QWEN.md"), "user notes").expect("guidance");
-+    let installed = command.output().expect("run");
-+    assert!(installed.status.success());
-+    assert!(String::from_utf8_lossy(&installed.stderr).contains("context.fileName"));
-+}
-+
- #[test]
- fn qwen_jsonc_install_is_comment_preserving_and_idempotent() {
-     let temporary = TempDir::new().expect("tempdir");
-@@ -1146,6 +1168,154 @@ fn vscode_command(action: &str, root: &Path) -> Command {
-     command
- }
- 
-+#[test]
-+fn later_invalid_guidance_prevents_all_install_writes() {
-+    let temporary = TempDir::new().expect("tempdir");
-+    let root = temporary.path();
-+    let copilot = root.join("copilot");
-+    fs::create_dir(&copilot).expect("mkdir");
-+    let guidance = copilot.join("copilot-instructions.md");
-+    fs::write(&guidance, [0xff]).expect("invalid text");
-+    let output = zg()
-+        .args(["--install", "--target", "codex,copilot", "--yes"])
-+        .env("HOME", root)
-+        .env("USERPROFILE", root)
-+        .env("CODEX_HOME", root.join("codex"))
-+        .env("COPILOT_HOME", &copilot)
-+        .output()
-+        .expect("run");
-+    assert!(!output.status.success());
-+    assert!(String::from_utf8_lossy(&output.stderr).contains("copilot-instructions.md"));
-+    assert_eq!(fs::read(guidance).expect("unchanged"), [0xff]);
-+    assert!(!copilot.join("mcp-config.json").exists());
-+    assert!(!root.join("codex/config.toml").exists());
-+    assert!(!root.join("codex/AGENTS.md").exists());
-+}
-+
-+#[test]
-+fn invalid_shared_config_preserves_guidance_and_profiles_on_uninstall() {
-+    for (command, instructions) in [
-+        (
-+            copilot_command as fn(&str, &Path) -> Command,
-+            "copilot-instructions.md",
-+        ),
-+        (vscode_command, "instructions/zvec-grep.instructions.md"),
-+    ] {
-+        let temporary = TempDir::new().expect("tempdir");
-+        let root = temporary.path();
-+        run_ok(&mut command("--install", root));
-+        let guidance = root.join("copilot").join(instructions);
-+        let original = fs::read(&guidance).expect("guidance");
-+        let profile = root.join("profile/mcp.json");
-+        let installed = fs::read(&profile).ok();
-+        let shared = root.join("copilot/mcp-config.json");
-+        fs::write(&shared, "{broken").expect("invalid config");
-+        let output = command("--uninstall", root).output().expect("run");
-+        assert!(!output.status.success());
-+        assert_eq!(fs::read(&guidance).expect("guidance"), original);
-+        assert_eq!(fs::read(&profile).ok(), installed);
-+        assert_eq!(fs::read_to_string(shared).expect("config"), "{broken");
-+    }
-+}
-+
-+#[test]
-+fn uninstall_leaves_unmarked_dedicated_files_untouched() {
-+    let temporary = TempDir::new().expect("tempdir");
-+    let root = temporary.path();
-+    let rules = root.join("grok/rules/zvec-grep.md");
-+    let instructions = root.join("copilot/instructions/zvec-grep.instructions.md");
-+    let originals = [
-+        (&rules, " \t\r\n"),
-+        (&instructions, "---\napplyTo: '**'\n---\n"),
-+    ];
-+    for (path, text) in originals {
-+        fs::create_dir_all(path.parent().expect("parent")).expect("mkdir");
-+        fs::write(path, text).expect("custom file");
-+    }
-+    run_ok(
-+        zg().args(["--uninstall", "--target", "grok,vscode", "--yes"])
-+            .env("HOME", root)
-+            .env("USERPROFILE", root)
-+            .env("GROK_HOME", root.join("grok"))
-+            .env("VSCODE_USER_DIR", root.join("profile"))
-+            .env("COPILOT_HOME", root.join("copilot")),
-+    );
-+    for (path, text) in originals {
-+        assert_eq!(fs::read_to_string(path).expect("custom file"), text);
-+    }
-+}
-+
-+#[test]
-+fn unchanged_config_cannot_be_used_as_guidance() {
-+    let temporary = TempDir::new().expect("tempdir");
-+    let root = temporary.path();
-+    let path = root.join("config/AGENTS.md");
-+    let mut install = opencode_command("--install", root);
-+    install.env("OPENCODE_CONFIG", &path);
-+    run_ok(&mut opencode_command("--install", 
+     manager
+         .retire_idle(tokio::time::Instant::now() + Duration::from_hours(365 * 24))
+@@ -70,12 +66,9 @@ async fn idle_retirement_closes_watcher_forgets_history_and_rejects_stale_callba
+         root: Some(root.clone()),
+         ..IndexOptions::default()
+     };
+-    let submitted = manager
+-        .submit_index(options.clone(), true)
+-        .await
+-        .expect("index");
++    let submitted = manager.submit_index(options, true).await.expect("index");
+     drain_runtime_callbacks().await;
+-    let activity = manager.runtime(root.clone(), &options).expect("runtime");
++    let activity = manager.runtime(root.clone()).expect("runtime");
+     let old = Arc::clone(&activity);
+     drop(activity);
+     tokio::time::advance(WorkspaceRuntimeManager::DEFAULT_IDLE_TTL).await;
+@@ -91,15 +84,13 @@ async fn idle_retirement_closes_watcher_forgets_history_and_rejects_stale_callba
+             .await
+             .is_err()
+     );
+-    let replacement = manager
+-        .runtime(root.clone(), &options)
+-        .expect("reactivated");
++    let replacement = manager.runtime(root).expect("reactivated");
+     manager
+         .ensure_watching(Arc::clone(&replacement))
+         .await
+         .expect("watch");
+     manager
+-        .on_index_succeeded(old, submitted.job.id, 99, options, true)
++        .on_index_succeeded(old, submitted.job.id, 99, true)
+         .await
+         .expect("stale completion");
+     assert_eq!(replacement.indexed_revision.load(Ordering::Acquire), 0);
+@@ -115,11 +106,7 @@ async fn foreground_activity_protects_subdirectory_queries_and_renews_idle_deadl
+     let child = root.join("src");
+     std::fs::create_dir(&child).expect("subdirectory");
+     let (manager, _, _sender) = idle_fixture();
+-    drop(
+-        manager
+-            .runtime(root.clone(), &IndexOptions::default())
+-            .expect("runtime"),
+-    );
++    drop(manager.runtime(root.clone()).expect("runtime"));
+     let activity = manager
+         .existing_activity(Some(&child))
+         .expect("query admission")
+@@ -142,9 +129,7 @@ async fn background_activity_blocks_retirement_without_renewing_idle_deadline()
+     let workspace = tempdir().expect("workspace");
+     let root = workspace.path().canonicalize().expect("root");
+     let (manager, _, _sender) = idle_fixture();
+-    let foreground = manager
+-        .runtime(root, &IndexOptions::default())
+-        .expect("runtime");
++    let foreground = manager.runtime(root).expect("runtime");
+     let background = foreground.continuation();
+     drop(foreground);
+     tokio::time::advance(WorkspaceRuntimeManager::DEFAULT_IDLE_TTL).await;
+@@ -161,9 +146,7 @@ async fn cancelled_activity_releases_retirement_protection() {
+     let workspace = tempdir().expect("workspace");
+     let root = workspace.path().canonicalize().expect("root");
+     let (manager, _, _sender) = idle_fixture();
+-    let activity = manager
+-        .runtime(root, &IndexOptions::default())
+-        .expect("runtime");
++    let activity = manager.runtime(root).expect("runtime");
+     let pending = tokio::spawn(async move {
+         let _activity = activity;
+         std::future::pending::<()>().await;
+@@ -241,11 +224,7 @@ async fn idle_maintenance_does_not_retain_a_dropped_manager() {
+     let workspace = tempdir().expect("workspace");
+     let root = workspace.path().canonicalize().expect("root");
+     let (manager, _, _sender) = idle_fixture();
+-    drop(
+-        manager
+-            .runtime(root, &IndexOptions::default())
+-            .expect("runtime"),
+-    );
++    drop(manager.runtime(root).expect("runtime"));
+     let weak = Arc::downgrade(&manager.inner);
+     drop(manager);
+     drain_runtime_callbacks().await;
 ```
 
 ---
 
-### Incident Patch 3: `164cf22a` (2026-12-24)
-**Commit Message**: fix(benchmarks): tolerate presentation changes in retrieval-only output (#520)
+### Incident Patch 2: `992a8791` (2026-12-25)
+**Commit Message**: refactor(graph): build resolution snapshots from in-memory projections (#560)
 
-* fix(benchmarks): tolerate presentation changes in retrieval-only output
-
-Parse public ranks and locations without requiring a specific diagnostic layout. Keep source alignment and route checks, and preserve known PDF geometry for replay while treating it as optional for page ranking.
-
-* fix(benchmarks): preserve retrieval paths and distinguish ranks from previews
-
-Recognize only legacy header fields when a route is present. Keep literal filename prefixes, distinguish outline text from numbered source, and parse padded results without treating quoted hits as ranks. Prefer exact PDF manifest paths before removing display padding.
-
-* fix(benchmarks): match complete PDF detail field names consistently
-
-Split labels from values at the first colon so extra statistics do not replace page references. Normalize label casing and padding before checking coverage, file counts and stale results. Preserve filename whitespace and reject malformed Matched references.
-
-**File**: `benchmarks/zg-retrieval/engines/zg/parse.mjs` (modified, +84/-183)
+**File**: `rust/crates/zg-engine/src/domain/mod.rs` (modified, +1/-0)
 ```diff
-@@ -1,4 +1,5 @@
- import assert from "node:assert/strict";
-+import { stripVTControlCharacters } from "node:util";
- import {
-   scoreResponse as evaluateResponse,
-   VisibleFormatError,
-@@ -67,16 +68,17 @@ function fail(message) {
- }
+@@ -7,6 +7,7 @@ mod graph;
+ mod index;
+ mod metadata;
+ pub(crate) mod model;
++pub(crate) mod resolution;
+ mod source;
+ mod workspace;
  
- function visibleText(response) {
-+  const content = response?.content;
-   if (
--    !response ||
--    !Array.isArray(response.content) ||
--    response.content.length !== 1 ||
--    response.content[0]?.type !== "text" ||
--    typeof response.content[0].text !== "string"
-+    !Array.isArray(content) ||
-+    !content.length ||
-+    !content.every(
-+      (block) => block?.type === "text" && typeof block.text === "string",
-+    )
-   ) {
--    fail("Expected the public search response's single text content block.");
-+    fail("Expected public search text content.");
-   }
--  return response.content[0].text;
-+  return content.map((block) => block.text).join("\n");
- }
- 
- function parseRange(text) {
-@@ -97,154 +99,76 @@ function parseRange(text) {
-   fail(`Unknown range: ${text}`);
- }
- 
--function parseCompactResponse(text, lines, freshness) {
--  while (lines.at(-1) === "") lines.pop();
--  if (lines[0] === "status: possibly_stale") {
--    if (freshness === "fresh")
--      fail("Global diagnostics conflict with freshness.");
--    lines.shift();
--    if (lines[0] === "results: served_from_current_index") {
--      lines.shift();
--      if (!/^background_refresh: \S.*$/.test(lines.shift() ?? ""))
--        fail("Missing background refresh status.");
--    }
--    while (lines[0] === "") lines.shift();
--  } else {
--    const status = lines.lastIndexOf("status: possibly_stale");
--    if (status >= 0) {
--      const diagnostics = lines.slice(status);
--      if (
--        diagnostics.length === 1 ||
--        (diagnostics.length === 3 &&
--          diagnostics[1] === "results: served_from_current_index" &&
--          /^background_refresh: \S.*$/.test(diagnostics[2]))
--      ) {
--        if (freshness === "fresh")
--          fail("Global diagnostics conflict with freshness.");
--        lines.splice(status);
--      }
--    }
--  }
--  // An empty string is not a successful empty search. The product has explicit empty labels.
--  if (lines[0] === "No matches." || lines[0] === "No searchable files.") {
--    const emptyReason =
--      lines.shift() === "No matches." ? "no_matches" : "no_searchable_files";
--    if (lines[0]?.startsWith("missing: ")) lines.shift();
--    if (lines.some((line) => line !== ""))
--      fail("Unexpected text after empty result.");
--    return { text, items: [], freshness, empty_reason: emptyReason };
--  }
--  const header =
--    /^#([1-9]\d*) (?!matchedBy=)(.+?):((?:[1-9]\d*(?:-[1-9]\d*)?)|file|page:[1-9]\d*|bytes:\d+-\d+)$/;
--  const items = [];
--  let item;
--  let sourceStarted = false;
--  for (const line of lines) {
--    const match = header.exec(line);
--    if (match) {
--      const rank = Number(match[1]);
--      if (!Number.isSafeInteger(rank) || rank !== items.length + 1 || rank > 10)
--        fail("Expected consecutive native top-10 ranks.");
--      if (!relativePath(match[2]))
--        fail("Expected an unambiguous repository-relative path.");
--      item = {
--        rank,
--        path: match[2],
--        range: parseRange(match[3]),
--        matched_by: null,
--        header: line,
--        metadata: [],
--        outline: [],
--        source_lines: [],
--        unnumbered_source: [],
--        raw_lines: [line],
--        matched_range: null,
--      };
--      items.push(item);
--      sourceStarted = false;
--      continue;
--    }
--    if (!item) {
--      if (line === "") continue;
--      fail("Unknown public search output before the first ranked item.");
--    }
--    item.raw_lines.push(line);
--    if (line === "" || line === "  …") continue;
--    if (
--      !sourceStarted &&
--      /^(?:status: possibly_stale$|symbol: |heading: |heading_level: \d+$|scope: )/.test(
--        line,
--      )
--    ) {
--      item.metadata.push(line);
--      continue;
--    }
--    const source = /^ {2}([1-9]\d*): (.*)$/.exec(line);
--    if (source && item.range.kind === "text") {
--      const number = Number(source[1]);
--      if (
--        !Number.isSafeInteger(number) ||
--        number <= (item.source_lines.at(-1)?.line ?? 0)
--      )
--        fail("Repeated or unordered visible source lines.");
--      if (number < item.range.start_line || number > item.range.end_line)
--        fail("Visible source falls outside the item's public range.");
--      item.source_lines.push({ line: number, text: source[2] });
--      sourceStarted = true;
--      continue;
--    }
--    if (line.startsWith("  ") && item.range.kind === "other") {
--      item.unnumbered_source.push(line.slice(2));
--      sourceStarted = true;
--      continue;
--    }
--    fail(`Unknown line in result #${item.rank}: ${line.slice(0, 80)}`);
-+// Only a legacy matchedBy prefix identifies header fields. In compact output
-+// even "score=0.1 " can be part of the filename.
-+function parseHeader(line) {
-+  const match =
-+    /^#\s*([1-9]\d*)\s(
 ```
 
-**File**: `benchmarks/zg-retrieval/pdf/box.mjs` (modified, +68/-12)
+**File**: `rust/crates/zg-engine/src/domain/resolution.rs` (renamed, +175/-376)
 ```diff
-@@ -1,14 +1,70 @@
--import assert from "node:assert/strict";
-+const number = "[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?";
-+const pointPageRecord = new RegExp(
-+  `^ {4}Page (\\d+): width: (${number}) {2}height: (${number})$`,
-+);
-+const pointBoxRecord = new RegExp(
-+  `^ {6}x: (${number}) {2}y: (${number}) {2}width: (${number}) {2}height: (${number})$`,
-+);
+@@ -1,34 +1,12 @@
+-//! Per-operation resolver access; no store lock escapes these methods.
+-//!
+-//! The indexing service must recover unfinished files and retain its workspace
+-//! write lock from the first reference/candidate read through the last writeback.
+-//! Individual calls do not protect a resolution from intervening file updates.
+-//!
+-//! Entity names, ownership and paths are read from zvec, the canonical store;
+-//! graph.sqlite holds edges alone. One sweep reads them into
+-//! [`ResolutionSnapshot`] instead of maintaining duplicate SQLite tables, and
+-//! answers every writeback visibility check from that same snapshot: the
+-//! caller's workspace write lock freezes visibility for the whole sweep, so
+-//! re-reading endpoints from zvec per page would only repeat the snapshot.
++//! In-memory workspace facts used for one cross-file resolution sweep.
  
--/** Validate normalized CLI box metadata without interpreting relevance. */
--export function validateBox(box) {
--  assert.ok(
--    Array.isArray(box) && box.length === 4,
--    "box must have four coordinates",
--  );
--  assert.ok(
--    box.every((n) => Number.isFinite(n) && n >= 0 && n <= 1),
--    "box outside normalized page",
--  );
--  assert.ok(box[0] < box[2] && box[1] < box[3], "empty or reversed box");
-+// Historical replay hashes include the displayed geometry. Keep known formats
-+// intact, but never require boxes to derive or validate page rankings.
-+export function parseBoxes(lines, pages) {
-+  const [heading, ...records] = lines;
-+  if (heading === "Boxes: [x0, y0, x1, y1]; top-left; normalized 0..1") {
-+    const boxes = [];
-+    for (const line of records) {
-+      const match =
-+        /^ {4}page: (\d+) {2}block: (\d+) {2}box: (\[[^\]]+\])$/.exec(line);
-+      if (!match || !pages.includes(Number(match[1]))) return;
-+      let box;
-+      try {
-+        box = JSON.parse(match[3]);
-+      } catch {
-+        return;
-+      }
-+      if (
-+        box.length !== 4 ||
-+        !box.every((n) => Number.isFinite(n) && n >= 0 && n <= 1) ||
-+        box[0] >= box[2] ||
-+        box[1] >= box[3]
-+      )
-+        return;
-+      boxes.push({ page: Number(match[1]), block: Number(match[2]), box });
-+    }
-+    return { boxes };
-+  }
-+  if (heading !== "Boxes:") return;
-+  const point_boxes = [];
-+  const seen = new Set();
-+  let dimensions;
-+  for (const line of records) {
-+    const group = pointPageRecord.exec(line);
-+    if (group) {
-+      const [page, page_width, page_height] = group.slice(1).map(Number);
-+      if (
-+        !pages.includes(page) ||
-+        seen.has(page) ||
-+        ![page_width, page_height].every((n) => Number.isFinite(n) && n > 0)
-+      )
-+        return;
-+      seen.add(page);
-+      dimensions = { page, page_width, page_height };
-+      continue;
-+    }
-+    const rect = pointBoxRecord.exec(line);
-+    if (!rect || !dimensions) return;
-+    const [x, y, width, height] = rect.slice(1).map(Number);
-+    if (
-+      ![x, y, width, height].every(Number.isFinite) ||
-+      width < 0 ||
-+      height < 0
-+    )
-+      return;
-+    point_boxes.push({ ...dimensions, bbox: { x, y, width, height } });
-+  }
-+  if (
-+    point_boxes.length &&
-+    new Set(point_boxes.map((b) => b.page)).size === seen.size
-+  )
-+    return { point_boxes };
+ use std::collections::{HashMap, HashSet};
+ 
+-use tokio_util::sync::CancellationToken;
+-
+-use super::{IndexStore, StoreState, graph_disabled, graph_error};
+-use crate::{
+-    EngineError, EngineResult,
+-    domain::{FileFormat, FileId, SymbolType, formats_for_path},
+-    storage::{
+-        graph::{
+-            DeclaredBinding, EntityRecord, ImportReference, NameIndexEntry, PendingRefPage,
+-            Resolution, ResolutionStats, parse_file_endpoint,
+-        },
+-        types::ResolutionCandidate,
+-    },
++use super::{
++    CodeMetadata, FileFormat, FileId, FileRecord, MemberAlias, SymbolType, formats_for_path,
+ };
+ 
+-/// Resolver-facing state of one workspace instant, read from zvec.
++/// Resolver-facing state of one workspace instant.
+ ///
+ /// A sweep builds this once and answers every name, ownership, path and
+ /// import-scope question from memory, so all of its rules reason over one
+@@ -52,6 +30,33 @@ pub(crate) struct ResolutionSnapshot {
  }
+ 
+ impl ResolutionSnapshot {
++    pub(crate) fn new(
++        paths: PathIndex,
++        symbols: SymbolIndex,
++        resolved_imports: Vec<(u32, String)>,
++    ) -> Self {
++        let hidden_names = symbols
++            .names
++            .iter()
++            .filter(|(_, candidates)| {
++                candidates
++                    .iter()
++                    .any(|candidate| !paths.indexed.contains(&candidate.file_id))
++            })
++            .map(|(name, _)| name.clone())
++            .collect();
++        let imports = import_scopes(resolved_imports, &symbols.owners, &paths.indexed);
++        Self {
++            names: symbols.names,
++            hidden_names,
++            records: symbols.records,
++            owners: symbols.owners,
++            conditional_entities: symbols.conditional_entities,
++            paths,
++            imports,
++        }
++    }
++
+     pub(crate) fn is_conditional(&self, entity_id: &str) -> bool {
+         self.conditional_entities.contains(entity_id)
+     }
+@@ -188,7 +193,7 @@ impl ResolutionSnapshot {
+ 
+ /// Path spellings of every file snapshot, partitioned by publication state.
+ #[derive(Default)]
+-struct PathIndex {
++pub(crate) struct PathIndex {
+     /// IDs of files that finished indexing.
+     indexed: HashSet<u32>,
+     /// Path of every Indexed file, by ID.
+@@ -207,9 +212,9 @@ struct IndexedPath {
+ }
+ 
+ impl PathIndex {
+-    fn read(state: &StoreState) -> EngineResult<Self> {
++    pub(crate) fn from_files(files: Vec<FileRecord>) -> Self {
+         let mut index = Self::default();
+-        for file in state.files.list()? {
++        for file in files {
+             let path = file
+                 .relative_path()
+                 .as_path()
+@@ -229,24 +234,100 @@ impl PathIndex {
+             }
+             index.known.insert(path);
+         }
+-        Ok(index)
++        index
+     }
+ }
+ 
++/// One workspace name-index hit for a symbol name.
++// Each flag is one extracted fact a resolver rule reads on its own.
++#[expect(
++    clippy::struct_excessive_bools,
++    reason = "each flag is a separate extracted fact read by a different rule"
++)]
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub(crate) struct NameIndexEntry {
++    pub entity_id: String,
++    pub file_id: u32,
++    pub qualified_name: String,
++    /// What the entity declares. Read through a qualified name's owner: a
++    /// class scope holds members, while any other scope holds lexical
++    /// bindings that shadow an import of the same name.
++    pub symbol_type: Option<SymbolType>,
++    pub is_exported: bool,
++    pub arity: Option<u32>,
++    /// Pure declaration without a body (C/C++ prototypes).
++    pub is_declaration: bool,
++    /// Java constructor signature, distinct from a method named after its class.
++    /// Derived for the in-memory snapshot; no extra persisted field.
++    pub is_constructor: bool,
++    /// C# `partial` type declaration, distinct from unrelated same-named types
++    /// in other files. Derived for the in-memory snapshot; no extra persisted
++    /// field.
++    pub is_partial: bool,
++    pub is_csharp_struct: bool,
++    /// C# generic type-parameter count (`class C`
 ```
 
-**File**: `benchmarks/zg-retrieval/pdf/parse.mjs` (modified, +99/-157)
+**File**: `rust/crates/zg-engine/src/pipelines/indexing/graph_resolver.rs` (modified, +3/-4)
 ```diff
-@@ -1,15 +1,26 @@
- import assert from "node:assert/strict";
- import { stripVTControlCharacters } from "node:util";
- import { posix, win32 } from "node:path";
--import { validateBox } from "./box.mjs";
-+import { parseBoxes } from "./box.mjs";
+@@ -34,14 +34,13 @@ use tokio_util::sync::CancellationToken;
  
--const number = "[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?";
--const pointPageRecord = new RegExp(
--  `^ {4}Page (\\d+): width: (${number}) {2}height: (${number})$`,
--);
--const pointBoxRecord = new RegExp(
--  `^ {6}x: (${number}) {2}y: (${number}) {2}width: (${number}) {2}height: (${number})$`,
--);
-+function parsePages(value, count, matched) {
-+  assert.match(
-+    value,
-+    /^\d+(?:\s*,\s*\d+)*$/,
-+    matched ? "invalid matched page metadata" : "invalid PDF pages",
-+  );
-+  const pages = value.split(",").map(Number);
-+  assert.equal(
-+    new Set(pages).size,
-+    pages.length,
-+    matched ? "duplicate matched page reference" : "duplicate pages",
-+  );
-+  assert.ok(
-+    pages.every((p) => Number.isSafeInteger(p) && p >= 1 && p <= count),
-+    matched ? "matched page out of file bounds" : "page out of file bounds",
-+  );
-+  return pages;
+ use super::pipeline::throw_if_cancelled;
+ use super::preprocessor::MacroTimeline;
++use crate::domain::resolution::{NameIndexEntry, ResolutionSnapshot};
+ use crate::domain::{
+     EdgeProvenance, FileFormat, GraphEdgeKind, SymbolType, reference_compatible_with,
+ };
+ use crate::extraction::{PYTHON_NONE_TYPE, PYTHON_UNBOUND_TYPE};
+-use crate::storage::graph::{
+-    DeclaredBinding, ImportReference, NameIndexEntry, Resolution, StoredPendingRef,
+-};
+-use crate::storage::{IndexStore, ResolutionSnapshot};
++use crate::storage::IndexStore;
++use crate::storage::graph::{DeclaredBinding, ImportReference, Resolution, StoredPendingRef};
+ 
+ /// Outcome of one resolution sweep.
+ #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
+```
+
+**File**: `rust/crates/zg-engine/src/pipelines/indexing/graph_resolver/csharp.rs` (modified, +3/-2)
+```diff
+@@ -16,9 +16,10 @@ use tokio_util::sync::CancellationToken;
+ 
+ use super::{Outcome, Rule, RuleCaches, compatible_candidates, importing_dir, member_resolution};
+ use super::{containing_entity, entry_by_id};
++use crate::domain::resolution::{NameIndexEntry, ResolutionSnapshot};
+ use crate::domain::{FileFormat, GraphEdgeKind, SymbolType, formats_for_path};
+-use crate::storage::graph::{NameIndexEntry, Resolution, StoredPendingRef};
+-use crate::storage::{IndexStore, ResolutionSnapshot};
++use crate::storage::IndexStore;
++use crate::storage::graph::{Resolution, StoredPendingRef};
+ 
+ const PROJECT_LAYOUT_KEY: &str = "csharp_projects";
+ 
+```
+
+**File**: `rust/crates/zg-engine/src/pipelines/indexing/preprocessor.rs` (modified, +2/-1)
+```diff
+@@ -16,8 +16,9 @@
+ 
+ use std::collections::{HashMap, HashSet};
+ 
++use crate::domain::resolution::ResolutionSnapshot;
+ use crate::domain::{PreprocessorDirective, PreprocessorKind};
+-use crate::storage::{IndexStore, ResolutionSnapshot};
++use crate::storage::IndexStore;
+ 
+ use super::graph_resolver::import_target_file;
+ 
+```
+
+**File**: `rust/crates/zg-engine/src/storage/graph/mod.rs` (modified, +0/-1)
+```diff
+@@ -14,7 +14,6 @@ mod schema;
+ mod types;
+ mod writer;
+ 
+-pub(crate) use reader::parse_file_endpoint;
+ use rusqlite::{Connection, OpenFlags};
+ use std::{path::Path, time::Duration};
+ pub(crate) use types::*;
+```
+
+**File**: `rust/crates/zg-engine/src/storage/graph/reader.rs` (modified, +0/-10)
+```diff
+@@ -226,16 +226,6 @@ impl SqliteGraphStorage {
+     }
+ }
+ 
+-/// A file endpoint `f{file_id}`. Entity IDs are long hex digests whose
+-/// digits-only tails of bounded length never collide with this shape.
+-pub(crate) fn parse_file_endpoint(target: &str) -> Option<u32> {
+-    let digits = target.strip_prefix('f')?;
+-    if digits.is_empty() || digits.len() > 10 || !digits.bytes().all(|byte| byte.is_ascii_digit()) {
+-        return None;
+-    }
+-    digits.parse().ok()
+-}
+-
+ fn edge_from_row(row: &Row<'_>) -> rusqlite::Result<FileEdge> {
+     Ok(FileEdge {
+         kind: decode_enum(row.get(0)?)?,
+```
+
+**File**: `rust/crates/zg-engine/src/storage/graph/types.rs` (modified, +1/-77)
+```diff
+@@ -1,7 +1,7 @@
+ use serde_json::Value;
+ use std::collections::BTreeMap;
+ 
+-use crate::domain::{EdgeProvenance, MemberAlias, PendingRef, SymbolType};
++use crate::domain::{EdgeProvenance, PendingRef};
+ 
+ /// Extensible evidence attached to edges and unresolved references.
+ pub(crate) type Metadata = BTreeMap<String, Value>;
+@@ -25,82 +25,6 @@ pub(crate) struct StoredPendingRef {
+     pub name_tail: String,
+ }
+ 
+-/// One workspace name-index hit for a symbol name.
+-// Each flag is one extracted fact a resolver rule reads on its own.
+-#[expect(
+-    clippy::struct_excessive_bools,
+-    reason = "each flag is a separate extracted fact read by a different rule"
+-)]
+-#[derive(Clone, Debug, Eq, PartialEq)]
+-pub(crate) struct NameIndexEntry {
+-    pub entity_id: String,
+-    pub file_id: u32,
+-    pub qualified_name: String,
+-    /// What the entity declares. Read through a qualified name's owner: a
+-    /// class scope holds members, while any other scope holds lexical
+-    /// bindings that shadow an import of the same name.
+-    pub symbol_type: Option<SymbolType>,
+-    pub is_exported: bool,
+-    pub arity: Option<u32>,
+-    /// Pure declaration without a body (C/C++ prototypes).
+-    pub is_declaration: bool,
+-    /// Java constructor signature, distinct from a method named after its class.
+-    /// Derived for the in-memory snapshot; no extra persisted field.
+-    pub is_constructor: bool,
+-    /// C# `partial` type declaration, distinct from unrelated same-named types
+-    /// in other files. Derived for the in-memory snapshot; no extra persisted
+-    /// field.
+-    pub is_partial: bool,
+-    pub is_csharp_struct: bool,
+-    /// C# generic type-parameter count (`class C` → `Some(0)`, `class C<T>` →
+-    /// `Some(1)`, `void Parse<T>()` → `Some(1)`). Derived for the in-memory
+-    /// snapshot; `None` for other languages.
+-    pub csharp_generic_arity: Option<u32>,
+-    /// Required parameter count and whether a trailing C# `params` accepts
+-    /// additional arguments. Absent for fixed-arity declarations.
+-    pub csharp_variable_arity: Option<(u32, bool)>,
+-    /// The parameter list the declared signature states, whitespace and
+-    /// pointer/reference spacing normalized; `None` when the signature carries
+-    /// no parameter list. An equal count can describe a different C++ overload,
+-    /// so this is the evidence that pairs a declaration with its definition.
+-    pub parameters: Option<String>,
+-    /// The Java `package` the declaring file states, empty for the default
+-    /// package; `None` for other languages and for indexes written before the
+-    /// field existed. A Java name carries no package, so import binding reads
+-    /// the package from here rather than from the name.
+-    pub package: Option<String>,
+-    /// Whether the declaring C/C++ entity has internal linkage (unnamed
+-    /// namespace or file-scope `static`), so only its own translation unit can
+-    /// address it by name.
+-    pub has_internal_linkage: bool,
+-    /// Whether this entity introduces a type's name rather than carrying it
+-    /// over from the type it belongs to (`impl Target`, a Rust `impl` block).
+-    pub declares_type: bool,
+-    /// Name this entity is another spelling of, when its initializer is a bare
+-    /// name (`export const dispatch = send`). A call bound to this entity
+-    /// reaches the aliased one, so import binding follows the link instead of
+-    /// settling on the alias.
+-    pub alias_of: Option<String>,
+-    /// Properties this entity's object literal initializer binds
+-    /// (`{ run: right }`), a later property replacing an earlier one of its
+-    /// key. A member call on the entity reaches the value its key last named.
+-    pub object_members: Vec<MemberAlias>,
+-    /// Value a later property of the same key replaces this declaration with.
+-    pub overwritten_by: Option<String>,
+-}
+-
+-/// Name-index record for one entity. Entities without a symbol name are
+-/// omitted; `name` shares the namespace with the pending-ref `name_tail`.
+-#[derive(Clone, Debug, Eq, PartialEq)]
+-pub(crate) struct EntityRecord {
+-    pub entity_id: String,
+-    pub name: String,
+-    pub qualified_name: String,
+-    pub is_exported: bool,
+-    pub arity: Option<u32>,
+-    pub is_declaration: bool,
+-}
+-
+ /// One import statement of a file as the resolver sees it: the extracted
+ /// module specifier plus the statement text, which carries the `as` alias
+ /// bindings the specifier alone loses.
+```
+
+---
+
+### Incident Patch 3: `9cd83a49` (2026-12-25)
+**Commit Message**: fix(rg): align hidden Git traversal and embedded CLI output with ripgrep (#567)
+
+**File**: `rust/Cargo.lock` (modified, +10/-10)
+```diff
+@@ -2264,7 +2264,7 @@ checksum = "e4eba85ea1d0a966a983acd07deee566e67395d2d96b6fb39e62b5a833f1eb0b"
+ [[package]]
+ name = "globset"
+ version = "0.4.22"
+-source = "git+https://github.com/zvec-ai/ripgrep.git?rev=d4036f6bc1a8eb72c86f138aca0d0e781b03b8be#d4036f6bc1a8eb72c86f138aca0d0e781b03b8be"
++source = "git+https://github.com/zvec-ai/ripgrep.git?rev=933f73f0d4426b9422784cab550f11e561452680#933f73f0d4426b9422784cab550f11e561452680"
+ dependencies = [
+  "aho-corasick",
+  "bstr",
+@@ -2276,7 +2276,7 @@ dependencies = [
+ [[package]]
+ name = "grep"
+ version = "0.4.2"
+-source = "git+https://github.com/zvec-ai/ripgrep.git?rev=d4036f6bc1a8eb72c86f138aca0d0e781b03b8be#d4036f6bc1a8eb72c86f138aca0d0e781b03b8be"
++source = "git+https://github.com/zvec-ai/ripgrep.git?rev=933f73f0d4426b9422784cab550f11e561452680#933f73f0d4426b9422784cab550f11e561452680"
+ dependencies = [
+  "grep-cli",
+  "grep-matcher",
+@@ -2289,7 +2289,7 @@ dependencies = [
+ [[package]]
+ name = "grep-cli"
+ version = "0.1.13"
+-source = "git+https://github.com/zvec-ai/ripgrep.git?rev=d4036f6bc1a8eb72c86f138aca0d0e781b03b8be#d4036f6bc1a8eb72c86f138aca0d0e781b03b8be"
++source = "git+https://github.com/zvec-ai/ripgrep.git?rev=933f73f0d4426b9422784cab550f11e561452680#933f73f0d4426b9422784cab550f11e561452680"
+ dependencies = [
+  "bstr",
+  "globset",
+@@ -2302,15 +2302,15 @@ dependencies = [
+ [[package]]
+ name = "grep-matcher"
+ version = "0.1.10"
+-source = "git+https://github.com/zvec-ai/ripgrep.git?rev=d4036f6bc1a8eb72c86f138aca0d0e781b03b8be#d4036f6bc1a8eb72c86f138aca0d0e781b03b8be"
++source = "git+https://github.com/zvec-ai/ripgrep.git?rev=933f73f0d4426b9422784cab550f11e561452680#933f73f0d4426b9422784cab550f11e561452680"
+ dependencies = [
+  "memchr",
+ ]
+ 
+ [[package]]
+ name = "grep-pcre2"
+ version = "0.1.11"
+-source = "git+https://github.com/zvec-ai/ripgrep.git?rev=d4036f6bc1a8eb72c86f138aca0d0e781b03b8be#d4036f6bc1a8eb72c86f138aca0d0e781b03b8be"
++source = "git+https://github.com/zvec-ai/ripgrep.git?rev=933f73f0d4426b9422784cab550f11e561452680#933f73f0d4426b9422784cab550f11e561452680"
+ dependencies = [
+  "grep-matcher",
+  "log",
+@@ -2320,7 +2320,7 @@ dependencies = [
+ [[package]]
+ name = "grep-printer"
+ version = "0.3.2"
+-source = "git+https://github.com/zvec-ai/ripgrep.git?rev=d4036f6bc1a8eb72c86f138aca0d0e781b03b8be#d4036f6bc1a8eb72c86f138aca0d0e781b03b8be"
++source = "git+https://github.com/zvec-ai/ripgrep.git?rev=933f73f0d4426b9422784cab550f11e561452680#933f73f0d4426b9422784cab550f11e561452680"
+ dependencies = [
+  "bstr",
+  "grep-matcher",
+@@ -2334,7 +2334,7 @@ dependencies = [
+ [[package]]
+ name = "grep-regex"
+ version = "0.1.15"
+-source = "git+https://github.com/zvec-ai/ripgrep.git?rev=d4036f6bc1a8eb72c86f138aca0d0e781b03b8be#d4036f6bc1a8eb72c86f138aca0d0e781b03b8be"
++source = "git+https://github.com/zvec-ai/ripgrep.git?rev=933f73f0d4426b9422784cab550f11e561452680#933f73f0d4426b9422784cab550f11e561452680"
+ dependencies = [
+  "bstr",
+  "grep-matcher",
+@@ -2346,7 +2346,7 @@ dependencies = [
+ [[package]]
+ name = "grep-searcher"
+ version = "0.1.18"
+-source = "git+https://github.com/zvec-ai/ripgrep.git?rev=d4036f6bc1a8eb72c86f138aca0d0e781b03b8be#d4036f6bc1a8eb72c86f138aca0d0e781b03b8be"
++source = "git+https://github.com/zvec-ai/ripgrep.git?rev=933f73f0d4426b9422784cab550f11e561452680#933f73f0d4426b9422784cab550f11e561452680"
+ dependencies = [
+  "bstr",
+  "encoding_rs",
+@@ -2670,7 +2670,7 @@ dependencies = [
+ [[package]]
+ name = "ignore"
+ version = "0.4.35"
+-source = "git+https://github.com/zvec-ai/ripgrep.git?rev=d4036f6bc1a8eb72c86f138aca0d0e781b03b8be#d4036f6bc1a8eb72c86f138aca0d0e781b03b8be"
++source = "git+https://github.com/zvec-ai/ripgrep.git?rev=933f73f0d4426b9422784cab550f11e561452680#933f73f0d4426b9422784cab550f11e561452680"
+ dependencies = [
+  "crossbeam-deque",
+  "globset",
+@@ -4438,7 +4438,7 @@ dependencies = [
+ [[package]]
+ name = "ripgrep"
+ version = "16.0.0"
+-source = "git+https://github.com/zvec-ai/ripgrep.git?rev=d4036f6bc1a8eb72c86f138aca0d0e781b03b8be#d4036f6bc1a8eb72c86f138aca0d0e781b03b8be"
++source = "git+https://github.com/zvec-ai/ripgrep.git?rev=933f73f0d4426b9422784cab550f11e561452680#933f73f0d4426b9422784cab550f11e561452680"
+ dependencies = [
+  "anyhow",
+  "bstr",
+```
+
+**File**: `rust/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -25,7 +25,7 @@ publish = false
+ 
+ [workspace.dependencies]
+ # Use the same ripgrep core for the process CLI and structured searches.
+-ripgrep = { git = "https://github.com/zvec-ai/ripgrep.git", rev = "d4036f6bc1a8eb72c86f138aca0d0e781b03b8be", features = ["pcre2"] }
++ripgrep = { git = "https://github.com/zvec-ai/ripgrep.git", rev = "933f73f0d4426b9422784cab550f11e561452680", features = ["pcre2"] }
+ # Use the exact unmodified upstream revision validated by the PDF PoC.
+ liteparse = { git = "https://github.com/run-llama/liteparse.git", rev = "89735b9fe99dfa493008a21706b48e3309792da8", default-features = false }
+ liteparse-pdfium = { git = "https://github.com/run-llama/liteparse.git", rev = "89735b9fe99dfa493008a21706b48e3309792da8" }
+```
+
+**File**: `rust/crates/zg-cli/lite/tests/cli.rs` (modified, +104/-15)
+```diff
+@@ -23,6 +23,21 @@ impl Fixture {
+         })
+     }
+ 
++    fn register_storage(&self, name: &str) -> Result<(), Box<dyn Error>> {
++        let root = self.root.path().canonicalize()?;
++        let storage = root.join(name).canonicalize()?;
++        let config = self.home.path().join(".zvec-grep");
++        fs::create_dir(&config)?;
++        fs::write(
++            config.join("config.json"),
++            serde_json::to_vec(&serde_json::json!({
++                "version": 1,
++                "workspaceStorage": {root.to_str().expect("UTF-8 root"): storage}
++            }))?,
++        )?;
++        Ok(())
++    }
++
+     fn run(&self, program: &str, args: &[&str], status: i32) -> Output {
+         self.run_in(self.root.path(), program, args, status)
+     }
+@@ -85,7 +100,29 @@ fn only_a_route_flag_selects_rg() -> Result<(), Box<dyn Error>> {
+ }
+ 
+ #[test]
+-fn directory_search_without_a_home_still_excludes_internal_files() -> Result<(), Box<dyn Error>> {
++fn embedded_help_and_version_use_the_release_number() -> Result<(), Box<dyn Error>> {
++    let fixture = Fixture::new()?;
++    let short = String::from_utf8(fixture.run(ZG, &["--rg", "-V"], 0).stdout)?;
++    let version = short
++        .trim_end()
++        .strip_prefix("ripgrep ")
++        .expect("rg version");
++    assert_eq!(version.split('.').count(), 3);
++    assert!(version.split('.').all(|part| part.parse::<u32>().is_ok()));
++    for flag in ["--version", "-h", "--help"] {
++        let output = fixture.run(ZG, &["--rg", flag], 0);
++        assert!(output.stdout.starts_with(short.as_bytes()), "{flag}");
++        assert!(output.stderr.is_empty());
++    }
++    let man = String::from_utf8(fixture.run(ZG, &["--rg", "--generate", "man"], 0).stdout)?;
++    assert!(man.contains(&format!("\"{version}\"")));
++    assert!(!man.contains(" (rev "));
++    Ok(())
 +}
- 
- /** Parse only public CLI detail metadata; never interpret Source text as fields. */
- export function parseDetail(
-@@ -18,151 +29,94 @@ export function parseDetail(
- ) {
-   const paths = platform === "win32" ? win32 : posix;
-   const text = stripVTControlCharacters(stdout).replaceAll("\r\n", "\n");
--  assert.match(
--    text,
--    /^Context: .+ (?:workspace )?index$/m,
--    "missing detail context header",
--  );
--  assert.match(
--    text,
--    /^Coverage: ranked_sample$/m,
--    "unexpected search coverage",
--  );
--  const files = /^Files: (\d+)$/m.exec(text);
--  assert.ok(files, "missing file count");
-   const docMap = new Map(documents.map((d) => [d.path, d]));
--  let path, item, pointPage;
-   const items = [];
--  for (const line of text.split("\n")) {
--    let m;
--    if (line.startsWith("    ") && !item?.inBoxes) continue;
--    if ((m = /^File: (.+)$/.exec(line))) {
--      path = m[1];
--      if (paths.isAbsolute(path))
--        path = paths.relative(root, paths.resolve(path));
--      path = path.replaceAll("\\", "/");
--      assert.ok(docMap.has(path), `unrecognized result file: ${path}`);
--    } else if ((m = /^ {2}#(\d+) (.*)$/.exec(line))) {
-+  let path, item, files, boxLines;
-+  let empty = false;
-+  for (const raw of text.split("\n")) {
-+    // Source and box bodies are nested below the result fields. A printed
-+    // snippet must never introduce its own hit, page, or empty reason.
-+    if (raw.startsWith("    ")) {
-+      if (boxLines && raw.trim()) boxLines.push(raw);
-+      continue;
-+    }
-+    const line = raw.trim();
-+    if (!line) continue;
-+    boxLines = undefined;
-+    if (/^#\s*\d/.test(line)) {
-       assert.ok(path, "result without file");
--      item = { rank: Number(m[1]), path, summary: m[2], pages: [], boxes: [] };
--      pointPage = undefined;
-+      // Preserve the exact summary for replay of earlier metadata hashes.
-+      const m = /^#\s*(\d+)(?:\s(.*))?$/.exec(raw.trimStart());
-+      assert.ok(m, "invalid native rank");
-+      item = {
-+        rank: Number(m[1]),
-+        path,
-+        summary: m[2] ?? "",
-+        pages: [],
-+        boxes: [],
-+      };
-       items.push(item);
--    } else if ((m = /^ {2}Pages: ([\d, ]+)$/.exec(line))) {
-+      continue;
-+    }
 +
-+    // Split once so a label like "Pages scanned" cannot supply entity pages.
-+    // The CLI prints one separator space. Further spaces may belong to a path.
-+    const field = /^([^:]+): ?(.*)$/.exec(line);
-+    if (!field) {
-+      if (/^No matches\.?$/i.test(line)) empty = true;
-+      if (/^Matched\b/i.test(line))
-+        assert.fail("invalid matched page metadata");
-+      continue;
++#[test]
++fn unrestricted_search_includes_git_but_excludes_storage_without_a_home()
++-> Result<(), Box<dyn Error>> {
+     let fixture = Fixture::new()?;
+     let root = fixture.root.path();
+     for name in [".git", ".zvec-grep"] {
+@@ -97,10 +134,21 @@ fn directory_search_without_a_home_still_excludes_internal_files() -> Result<(),
+         .current_dir(root)
+         .env_remove("HOME")
+         .env_remove("USERPROFILE")
+-        .args(["--rg", "--no-config", "-uu", "-l", "needle"])
++        .args([
++            "--rg",
++            "--no-config",
++            "-uu",
++            "--sort",
++            "path",
++            "-l",
++            "needle",
++        ])
+         .output()?;
+     assert!(output.status.success(), "{output:?}");
+-    assert_eq!(output.stdout, b"visible\n");
++    assert_eq!(
++        String::from_utf8(output.stdout)?.replace('\\', "/"),
++        ".git/private\nvisible\n"
++    );
+     assert!(output.stderr.is_empty());
+ 
+     let config = fixture.home.path().join(".zvec-grep");
+@@ -139,28 +187,69 @@ fn raw_pdf_search_uses_pcre2_without_opening_an_index() -> Result<(), Box<dyn Er
+ #[test]
+ fn hidden_files_do_not_expose_workspace_storage() -> Result<(), Box<dyn Error>> {
+     let fixture = Fixture::new()?;
+-    let root = fixture.root.path().canonicalize()?;
++    let root = fixture.root.path();
+     fs::write(root.join(".visible"), "needle")?;
+     for name in [".git", ".zvec-grep", "store"] {
+         fs::create_dir(root.join(name))?;
+         fs::write(root.join(name).join("private"), "needle")?;
+     }
+-    let config = fixture.home.path().join(".zvec-grep");
+-    fs::create_dir(&config)?;
+-    fs::write(
+-        config.join("config.json"),
+-        serde_json::to_vec(&serde_json::json!({
+-            "version": 1,
+-            "workspaceStorage": {root.to_str().expect("UTF-8 root"): root.join("store")}
+-        }))?,
+-    )?;
+-    let output = fixture.run(ZG, &["--rg", "--hidden", "--files"], 0);
+-    assert_eq!(output.stdout, b".visible\n");
++    fixture.register_storage("store")?;
++    for mode in ["direct", "server"] {
++        let output = fixture.run(
++            ZG,
++            &[
++                "--mode", mode, "--rg", "--hidden", "--files", "--sort", "path",
++            ],
++            0,
++        );
++        assert_eq!(
++            String::from_utf8(output.stdout)?.replace('\\', "/"),
++            ".git/private\n.visible\n"
++        );
++        let ordinary = fixture.run(ZG, &["--mode", mode, "--rg", "--files"], 1);
++        assert!(ordinary.stdout.is_empty());
 +    }
-+    const key = field[1].trimEnd().toLowerCase();
-+    const value = field[2].trimStart();
-+    if (key === "file") {
-+      assert.ok(!path || item, "file without results");
-+      path = field[2].replaceAll("\\", "/");
-+      if (!docMap.has(path)) path = path.trimStart();
-+      assert.ok(path, "missing result file");
-+      if (paths.isAbsolute(path))
-+        path = paths.relative(root, paths.resolve(path)).replaceAll("\\", "/");
-+      assert.ok(docMap.has(path), `unrecognized result file: ${path}`);
-+      item = undefined;
-+    } else if (key === "pages") {
-       assert.ok(item && item.pages.length === 0, "ambiguous pages");
--      item.pages = m[1].split(",").map(Number);
--      assert.equal(
--        new Set(item.pages).size,
--        item.pages.length,
--        "duplicate pages",
--      );
--      assert.ok(
--        item.pages.every(
--          (p) =>
--            Number.isInteger(p) && p >= 1 && p <= docMap.get(item.path).pages,
--        ),
--        "page out of file bounds",
--      );
--    } else if (/^ {2}Matched(?=:|\s|$)/.test(line)) {
-+      item.pages = parsePages(value, docMap.get(path).pages, false);
-+    } else if (key === "matched") {
-       assert.ok(item, "matched pages without result");
--      asser
+     let named = fixture.run(ZG, &["--rg", "needle", "store/private"], 0);
+     assert_eq!(named.stdout, b"needle\n");
+     Ok(())
+ }
+ 
++#[test]
++fn git_aliases_still_exclude_registered_storage() -> Result<(), Box<dyn Error>> {
++    let fixture = Fixture::new()?;
++    let root = fixture.root.path();
++    fs::create_dir_all(root.join(".git/store"))?;
++    fs::create_dir_all(root.join("src/store"))?;
++    fs::write(root.join(".git/HEAD"), "needle")?;
++    fs::write(root.join(".git/store/private"), "needle")?;
++    fs::write(root.join("src/store/public"), "needle")?;
++    fixture.register_storage(".git/
 ```
 
-**File**: `benchmarks/zg-retrieval/test/pdf-page-run.test.mjs` (modified, +1/-1)
+**File**: `rust/crates/zg-cli/src/help.rs` (modified, +3/-1)
 ```diff
-@@ -447,7 +447,7 @@ test("malformed successful CLI output is a harness failure, never an ordinary ze
-     dep = dependencies(f, () => "not the public detail protocol\n");
-   await assert.rejects(
-     () => executePageRun(f.options, dep.injected),
--    /header|context/i,
-+    /unexplained empty/i,
-   );
-   const report = await json(join(f.output, "report.json"));
-   assert.equal(report.status, "harness_failure");
+@@ -241,7 +241,9 @@ Use zg --rg --help for ripgrep's full flag list, including -P (PCRE2),
+ With no path, ripgrep searches piped input or the current directory.
+ Use -e for a pattern beginning with a dash and -- before literal paths.
+ For file listings, use -0/--null for NUL separators or --sort path for
+-sorted output. Recursive discovery skips .git and workspace storage.
++sorted output. Recursive discovery skips workspace storage.
++Ripgrep treats .git as hidden. Use --hidden to include hidden paths
++or -uu to also disable ignore rules.
+ Exit codes are 0 for matches, 1 for no matches and 2 for errors.
+ 
+ In a Git worktree, use --rev <rev> to search files tracked at a local commit.
 ```
 
-**File**: `benchmarks/zg-retrieval/test/pdf.test.mjs` (modified, +137/-93)
+**File**: `rust/crates/zg-cli/tests/cli_help.rs` (modified, +2/-0)
 ```diff
-@@ -50,6 +50,105 @@ test("detail with workspace status hidden preserves the same PDF result", () =>
-     /missing PDF pages/,
-   );
- });
-+test("only native locations are required for PDF page ranking", () => {
-+  const text = [
-+    "# Search results",
-+    "File: manual.pdf",
-+    "  #1",
-+    "  Pages:  2, 4",
-+    "  Matched: pages: 4, 2",
-+    "  Extra metadata: value",
-+    "  Boxes: new display format",
-+    "    Region on page 1",
-+    "  Source:",
-+    "    Matched: pages:1",
-+  ].join("\r\n");
-+  const [hit] = parseDetail(text, pointContext);
-+  assert.equal(hit.rank, 1);
-+  assert.equal(hit.path, "manual.pdf");
-+  assert.deepEqual(hit.pages, [2, 4]);
-+  assert.deepEqual(hit.matched_pages, [4, 2]);
-+  assert.deepEqual(parseDetail("Reason: No matches\n", context), []);
-+  assert.deepEqual(
-+    parseDetail(detail.replace(head, ""), context),
-+    parseDetail(detail, context),
-+  );
-+});
-+
-+test("PDF fields tolerate padding and ignore unrelated statistics", () => {
-+  const decorated = pointDetail
-+    .replace("File:", "FILE :")
-+    .replace(
-+      "  Pages: 2,4",
-+      "  Pages scanned: 100\n  pages : 2, 4\n  Matched terms: 3",
-+    )
-+    .replace("  Boxes:", "  BOXES :");
-+  const [original] = parseDetail(pointDetail, pointContext);
-+  assert.deepEqual(parseDetail(decorated, pointContext), [original]);
-+  const matched = decorated.replace(
-+    "  Status:",
-+    "  MATCHED : Pages : 4\n  Status:",
-+  );
-+  assert.deepEqual(parseDetail(matched, pointContext), [
-+    { ...original, matched_pages: [4] },
-+  ]);
-+  assert.deepEqual(parseDetail("REASON : No matches.", context), []);
-+});
-+
-+test("field spacing and case cannot hide contradictory PDF evidence", () => {
-+  for (const [field, changed, error] of [
-+    [
-+      "Coverage: ranked_sample",
-+      "Coverage : rg_exhaustive",
-+      /unexpected search coverage/,
-+    ],
-+    [
-+      "Coverage: ranked_sample",
-+      "coverage:\tRG_TRUNCATED",
-+      /unexpected search coverage/,
-+    ],
-+    ["Files: 1", "FILES : 2", /file count mismatch/],
-+    ["Status: fresh", "status : possibly_stale", /stale PDF status/],
-+  ]) {
-+    assert.throws(
-+      () => parseDetail(pointDetail.replace(field, changed), pointContext),
-+      error,
-+      changed,
-+    );
-+  }
-+});
-+
-+test("PDF replay prefers exact file names over display padding", () => {
-+  const documents = [
-+    ...pointContext.documents,
-+    { path: " manual.pdf", pages: 4 },
-+  ];
-+  const parse = (value) =>
-+    parseDetail(pointDetail.replace("File: manual.pdf", `File: ${value}`), {
-+      ...pointContext,
-+      documents,
-+    });
-+  const [plain] = parseDetail(pointDetail, pointContext);
-+  const spaced = { ...plain, path: " manual.pdf" };
-+  assert.deepEqual(parse(" manual.pdf"), [spaced]);
-+  assert.deepEqual(parse("   manual.pdf"), [plain]);
-+  assert.deepEqual(parse("   /tmp/corpus/ manual.pdf"), [spaced]);
-+});
-+
-+test("PDF replay preserves the original summary whitespace and normalized boxes", () => {
-+  const [hit] = parseDetail(
-+    detail.replace("#1 paragraph score=0.5", "#1  paragraph "),
-+    context,
-+  );
-+  assert.deepEqual(hit, {
-+    rank: 1,
-+    path: "a.pdf",
-+    summary: " paragraph ",
-+    pages: [1],
-+    boxes: [{ page: 1, block: 1, box: [0.1, 0.1, 0.2, 0.2] }],
-+  });
-+});
-+
- test("Matched pages stay separate from full entity pages and geometry", () => {
-   const [original] = parseDetail(pointDetail, pointContext);
-   assert.equal(Object.hasOwn(original, "matched_pages"), false);
-@@ -75,11 +174,13 @@ test("Matched pages stay separate from full entity pages and geometry", () => {
- });
- test("Matched metadata rejects malformed, duplicate, and invalid page references", () => {
-   const cases = [
-+    ["  Matched", /invalid matched page metadata/],
-+    ["  Matched :", /invalid matched page metadata/],
-+    ["  Matched : 2", /invalid matched page metadata/],
-     ["  Matched: pages:", /invalid matched page metadata/],
-     ["  Matched: pages:2,", /invalid matched page metadata/],
-     ["  Matched: pages:,2", /invalid matched page metadata/],
-     ["  Matched: pages:2,,4", /invalid matched page metadata/],
--    ["  Matched: pages:2, 4", /invalid matched page metadata/],
-     ["  Matched: pages:2-4", /invalid matched page metadata/],
-     ["  Matched: pages:2.5", /invalid matched page metadata/],
-     ["  Matched: pages:-1", /invalid matched page metadata/],
-@@ -191,77 +292,28 @@ test("current native detail preserves raw point boxes without normalizing or inv
-     height: 0,
-   });
- });
--test("point box metadata rejects malformed records and invalid page associations", () => {
--  const cases = [
--    [
--      "missing page dimensions",
--      pointDetail.replace("    Page 2: width: 612  height: 792\n", ""),
--      /without page dimensions/,
--    ],
--    [
--      "zero page dimension",
--      pointDetail.replace("width: 612", "width: 0"),
--      /page dimensions/,
--    ],
--    [
--      "nonfinite page dimension",
--      pointDetail.replace("width: 612", "width: 
+@@ -116,6 +116,8 @@ fn search_help_describes_preview_modes_and_stable_defaults() {
+     assert!(help.contains("-0/--null"));
+     assert!(help.contains("zg --rg --help"));
+     assert!(help.contains("--sort path"));
++    assert!(help.contains("Recursive discovery skips workspace storage"));
++    assert!(help.contains("Ripgrep treats .git as hidden"));
+     assert!(help.contains("default: short"));
+     assert!(help.contains("Image hits show one ranked path per line by default"));
+     assert!(help.contains("--preview detail for image format and byte count"));
 ```
 
-**File**: `benchmarks/zg-retrieval/test/scoring.test.mjs` (modified, +120/-13)
+**File**: `rust/crates/zg-cli/tests/rg_files.rs` (modified, +21/-21)
 ```diff
-@@ -165,15 +165,16 @@ test("compact empty results and global CLI diagnostics remain explicit public ev
-   ]);
- });
+@@ -99,8 +99,8 @@ fn size_limited_scans_exclude_storage_unless_files_are_named() -> Result<(), Box
+     ];
+     let directories = ["keep.txt", ".git", ".zvec-grep", "registered-storage"];
+     let cases: &[(&[&str], &[&str])] = &[
+-        (&[], &["keep.txt"]),
+-        (&directories, &["keep.txt"]),
++        (&[], &[".git/private.txt", "keep.txt"]),
++        (&directories, &[".git/private.txt", "keep.txt"]),
+         (&explicit, &explicit),
+     ];
+     for &(inputs, expected) in cases {
+@@ -145,27 +145,27 @@ fn recursive_search_prunes_aliases_of_internal_directories() -> Result<(), Box<d
  
--test("compact output keeps the required freshness header and accepts leading global diagnostics", () => {
-+test("freshness and refresh diagnostics are optional for both hits and misses", () => {
-   for (const body of [
-     "No matches.\n",
-     "#1 pkg/main.py:20-40\n  20: def wanted():\n",
-   ]) {
--    assert.throws(
--      () => parseVisibleResponse({ content: [{ type: "text", text: body }] }),
--      /Missing public MCP freshness header/,
--    );
-+    const bare = parseVisibleResponse({
-+      content: [{ type: "text", text: body }],
-+    });
-+    assert.equal(bare.freshness, null);
-+    assert.equal(bare.items.length, body.startsWith("#1") ? 1 : 0);
-     const parsed = parseVisibleResponse(
-       compactResponse(
-         `status: possibly_stale\nresults: served_from_current_index\nbackground_refresh: running (2/3)\n\n${body}`,
-@@ -185,17 +186,121 @@ test("compact output keeps the required freshness header and accepts leading glo
-   }
- });
+     let root = TempDir::new()?;
+     fs::write(root.path().join("public.txt"), "needle")?;
+-    for (name, alias) in [(".git", "vcs"), (".zvec-grep", "index")] {
+-        let dir = root.path().join(name);
+-        fs::create_dir_all(dir.join("nested"))?;
+-        fs::write(dir.join("private.txt"), "needle")?;
+-        fs::write(dir.join("nested/doc"), "needle")?;
+-        symlink(name, root.path().join(alias))?;
+-        for threads in ["-j1", "-j4"] {
+-            for (base, input) in [(root.path(), alias), (dir.as_path(), ".")] {
+-                let output = list_files(base, &["-uu", threads, input]);
+-                assert_eq!(output.status.code(), Some(1), "{input:?}: {output:?}");
+-                assert!(output.stdout.is_empty() && output.stderr.is_empty());
+-            }
+-            let upper = name.to_ascii_uppercase();
+-            if root.path().join(&upper).is_dir() {
+-                let output = list_files(root.path(), &["-uu", threads, &upper]);
+-                assert_eq!(output.status.code(), Some(1), "{upper}: {output:?}");
+-            }
++    let name = ".zvec-grep";
++    let alias = "index";
++    let dir = root.path().join(name);
++    fs::create_dir_all(dir.join("nested"))?;
++    fs::write(dir.join("private.txt"), "needle")?;
++    fs::write(dir.join("nested/doc"), "needle")?;
++    symlink(name, root.path().join(alias))?;
++    for threads in ["-j1", "-j4"] {
++        for (base, input) in [(root.path(), alias), (dir.as_path(), ".")] {
++            let output = list_files(base, &["-uu", threads, input]);
++            assert_eq!(output.status.code(), Some(1), "{input:?}: {output:?}");
++            assert!(output.stdout.is_empty() && output.stderr.is_empty());
++        }
++        let upper = name.to_ascii_uppercase();
++        if root.path().join(&upper).is_dir() {
++            let output = list_files(root.path(), &["-uu", threads, &upper]);
++            assert_eq!(output.status.code(), Some(1), "{upper}: {output:?}");
+         }
+-        let explicit = format!("{alias}/private.txt");
+-        assert_files(&list_files(root.path(), &[&explicit]), &[&explicit]);
+     }
++    let explicit = format!("{alias}/private.txt");
++    assert_files(&list_files(root.path(), &[&explicit]), &[&explicit]);
+     assert_files(&list_files(root.path(), &["-uuL"]), &["public.txt"]);
+     Ok(())
+ }
+```
+
+**File**: `rust/crates/zg-engine/pattern/src/cli.rs` (modified, +3/-2)
+```diff
+@@ -4,7 +4,7 @@ use std::{ffi::OsString, path::Path, process::ExitCode};
  
--test("compact framing rejects malformed ranks, source coordinates and diagnostics", () => {
-+test("presentation changes preserve public ranking, visible source and raw output", () => {
-+  for (const body of ["#1 pkg/main.py:20-40\n  20: def wanted():", item(1)]) {
-+    const original = scoreResponse(response(body), gold());
-+    const [header, ...lines] = body.split("\n");
-+    const blocks = [
-+      "Search results\r\nbackground_refresh: running",
-+      [
-+        "\x1b[36m" + header + "\x1b[0m",
-+        "new field: value",
-+        ...lines,
-+        "extra footer",
-+      ].join("\r\n"),
-+    ];
-+    const changed = { content: blocks.map((text) => ({ type: "text", text })) };
-+    const score = scoreResponse(changed, gold());
-+    assert.equal(score.status, "scored");
-+    assert.equal(score.ranking_sha256, original.ranking_sha256);
-+    assert.equal(score.visible_output_sha256, sha(blocks.join("\n")));
-+    assert.equal(parseVisibleResponse(changed).text, blocks.join("\n"));
-+    assert.deepEqual(
-+      score.items[0].source_lines,
-+      original.items[0].source_lines,
-+    );
-+    assert.equal(score.items[0].matched_by, original.items[0].matched_by);
-+  }
-+});
+ use crate::{
+     modified::{in_modified_range, parse_modified_time},
+-    selection::{StorageExclusions, workspace_filter},
++    selection::{StorageExclusions, filter_entries},
+ };
+ 
+ /// Run native rg once, before installing a process logger. Only a worktree
+@@ -35,7 +35,8 @@ pub fn run_pattern_cli(
+         );
+         let paths = plan.selection().paths;
+         if after.is_some() || before.is_some() || paths.len() != 1 || paths[0].is_dir() {
+-            let include = workspace_filter(&root, paths, storage(&root)?);
++            // Let rg handle .git like any other hidden directory.
++            let include = filter_entries(&root, paths, storage(&root)?, &[".zvec-grep"]);
+             plan.filter_entry(move |entry| {
+                 include(entry)
+                     && (entry.is_stdin()
+```
+
+**File**: `rust/crates/zg-engine/pattern/src/selection.rs` (modified, +31/-18)
+```diff
+@@ -2,6 +2,7 @@
+ 
+ use std::{
+     collections::HashSet,
++    ffi::OsStr,
+     fs, io,
+     path::{Component, Path, PathBuf},
+ };
+@@ -206,14 +207,37 @@ pub fn resolve_match_path(root: &Path, path: &Path) -> PathBuf {
+     resolved
+ }
+ 
+-/// The walker bypasses its filter for explicit roots. Resolve aliases once
+-/// per directory argument and prune their children. Explicit files still win.
++/// Structured searches always skip Git metadata and workspace storage.
+ pub fn workspace_filter(
+     root: &Path,
+     inputs: &[PathBuf],
+     storage: StorageExclusions,
+ ) -> impl Fn(&ignore::DirEntry) -> bool + Send + Sync + 'static {
+-    let internal = move |path: &Path| is_hard_ignored_path(path) || storage.contains(path, false);
++    filter_entries(root, inputs, storage, &HARD_IGNORED_DIRECTORIES)
++}
 +
-+test("header annotations can move without changing paths or hiding a route mismatch", () => {
-+  const { items } = parseVisibleResponse(
-+    response(
-+      [
-+        "#1 score=0.91 matchedBy=vector src/a file.py:2",
-+        "#2 docs/lang=en example.md:file",
-+        "  #3 fake.py:2",
-+        "  No matches.",
-+      ].join("\n"),
-+    ),
-+  );
-+  assert.deepEqual(
-+    items.map((hit) => hit.path),
-+    ["src/a file.py", "docs/lang=en example.md"],
-+  );
-+  assert.throws(() => validateSearchRoute(items, "fts"), /matchedBy=vector/);
-+  assert.doesNotThrow(() => validateSearchRoute(items, "vector"));
-+  assert.deepEqual(items[1].unnumbered_source, ["#3 fake.py:2", "No matches."]);
-+});
-+
-+test("header-like filename prefixes remain part of the scored path", () => {
-+  for (const [prefix, path] of [
-+    ["matchedBy=fts ", "lang=en status.py"],
-+    ["score=0.91 matchedBy=vector ", "confidence=high src/a file.py"],
-+    ["score=0.91 matchedBy=vector ", "score=0.1 status.py"],
-+    ["[global_fill] matchedBy=fts score=0.5 ", "lang=en status.py"],
-+    ["", "score=0.1 status.py"],
-+    ["", "[global_fill] status.py"],
-+    ["", " status.py"],
-+  ]) {
-+    const { items } = parseVisibleResponse(
-+      response("#1 " + prefix + path + ":20-21"),
-+    );
-+    assert.equal(items[0].path, path);
-+    assert.equal(scoreFileRetrieval(items, [{ path }]).hit_at_1, 1, path);
-+  }
-+});
-+
-+test("legacy outline text cannot supply source coordinates", () => {
-+  const body = [
-+    "outline:",
-+    "def status(code):",
-+    "    200: OK",
-+    "    #2 fake.py:1",
-+    "matched: 21",
-+    "source:",
-+    "20\tdef status(code):",
-+    "21\t    return str(code)",
-+  ];
-+  const [hit] = parseVisibleResponse(response(item(1, body.join("\n")))).items;
-+  assert.deepEqual(hit.outline, body.slice(1, 4));
-+  assert.equal(hit.matched_range.start_line, 21);
-+  assert.deepEqual(
-+    hit.source_lines.map(({ line }) => line),
-+    [20, 21],
-+  );
-+});
-+
-+test("a padded final rank still counts toward file retrieval", () => {
-+  for (const body of [
-+    "#1 other.py:1\n  1: x\n #2 wanted.md:file",
-+    "#1 matchedBy=fts other.py:1\noutline:\ndef other():\n# 2 matchedBy=fts wanted.md:file",
-+  ]) {
-+    const { items } = parseVisibleResponse(response(body));
-+    assert.equal(
-+      scoreFileRetrieval(items, [{ path: "wanted.md" }]).first_hit_rank,
-+      2,
-+    );
-+  }
-+});
-+
-+test("compact framing rejects malformed ranks, source coordinates and mixed results", () => {
-   for (const body of [
-     "",
-     "#2 pkg/main.py:20-40\n  20: def wanted():\n",
-     "#1 ../main.py:20-40\n  20: def wanted():\n",
-     "#1 pkg/main.py:20-40\n  19: def wanted():\n",
-     "#1 pkg/main.py:20-40\n  20: def wanted():\n  
++/// The walker bypasses its filter for explicit roots. Prune children of
++/// excluded directory arguments while keeping explicitly named files.
++pub(crate) fn filter_entries(
++    root: &Path,
++    inputs: &[PathBuf],
++    storage: StorageExclusions,
++    excluded: &'static [&str],
++) -> impl Fn(&ignore::DirEntry) -> bool + Send + Sync + 'static {
++    // A parent path or symlink can change the spelling of a storage path,
++    // but directory traversal still yields its actual final component.
++    let storage_names = storage
++        .0
++        .iter()
++        .filter_map(|path| path.file_name())
++        .map(OsStr::to_os_string)
++        .collect::<HashSet<_>>();
++    let ignored = move |name: &OsStr| excluded.iter().any(|dir| name == *dir);
++    let internal = move |path: &Path| {
++        path.components()
++            .any(|c| matches!(c, Component::Normal(name) if ignored(name)))
++            || storage.contains(path, false)
++    };
+     let mut blocked = HashSet::new();
+     let root = root.to_path_buf();
+     let roots = inputs
+@@ -243,27 +267,16 @@ pub fn workspace_filter(
+         // The parent already passed the filter. No allocation or metadata
+         // lookup is needed for an ordinary file.
+         if !entry.path_is_symlink() && entry.file_type().is_some_and(|kind| kind.is_file()) {
+-            return !HARD_IGNORED_DIRECTORIES
+-                .iter()
+-                .any(|name| entry.file_name() == *name);
++            return !ignored(entry.file_name());
+         }
+         let full = root.join(path);
++        let may_alias_storage =
++            entry.path_is_symlink() || storage_names.contains(entry.file_name());
+         !(internal(&full)
+-            || (entry.path_is_symlink() && full.canonicalize().is_ok_and(|real| internal(&real))))
++            || (may_alias_storage && full.canonicalize().is_ok_and(|real| internal(&real))))
+     }
+ }
+ 
+-fn is_hard_ignored_path(path: &Path) -> bool {
+-    path.components().any(|component| {
+-        let Component::Normal(name) = component else {
+-            return false;
+-        };
+-        HARD_IGNORED_DIRECTORIES
+-            .iter()
+-            .any(|directory| name == *directory)
+-    })
+-}
+-
+ #[cfg(test)]
+ mod tests {
+     use super::*;
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #567** (2026-12-25): fix(rg): align hidden Git traversal and embedded CLI output with ripgrep (@zhourrr)
 - **PR #565** (2026-12-24): fix(index): skip protected PDFs without blocking readiness (@feihongxu0824)
+- **PR #560** (2026-12-25): refactor(graph): build resolution snapshots from in-memory projections (@zhanglei1949)
 - **PR #559** (2026-12-23): chore: add Gitleaks to pre-commit (@feihongxu0824)
 - **PR #558** (2026-12-23): feat(cli): add a standalone Lite build for zg --rg (@zhourrr)
 - **PR #557** (2026-12-22): ci: scan pull request commits for secrets (@feihongxu0824)
-- **PR #556** (2026-12-24): feat(indexing): add structured indexing for Ruby (@lzh-boop-cn)
-- **PR #552** (2026-12-23): feat: find symbol definitions with or without an index (@zhanglei1949)
 
 ---
 
@@ -3141,53 +2271,64 @@ Split labels from values at the first colon so extra statistics do not replace p
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. index): skip password-protected PDFs and unsupported security handlers
+## X. daemon): build watcher index requests from file changes
 
 **RULE**:
-When implementing operations in `rust/crates/zg-cli/tests/implicit_index.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zvec-ai/zvec-grep. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `rust/crates/zg-daemon/src/workspace_runtime.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zvec-ai/zvec-grep. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1296b5a5`: index): skip password-protected PDFs and unsupported security handlers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6d113246`: daemon): build watcher index requests from file changes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust/crates/zg-cli/tests/implicit_index.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust/crates/zg-daemon/src/workspace_runtime.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-// A single blank page. Only the trailer varies, keeping the xref offsets fixed.
-fn protected_pdf(handler: &str) -> String {
-    format!(
-        "%PDF-1.4\n\
-         1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n\
-         2 0 obj\n<< /Type /Pages /Count 1 /Kids [3 0 R] >>\nendobj\n\
-         3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 100 100] >>\nendobj\n\
-         xref\n0 4\n0000000000 65535 f \n0000000009 00000 n \n\
-         0000000058 00000 n \n0000000115 00000 n \n\
-         trailer\n<< /Size 4 /Root 1 0 R /ID [<00><00>] /Encrypt << {handler} >> >>\n\
-         startxref\n186\n%%EOF\n"
-    )
-}
+            options::{ScanRules, WorkspaceChange as IndexChange},
+    index_dir: PathBuf,
+    pending_watcher_configuration: Mutex<Option<uuid::Uuid>>,
+    // Saved workspace settings are authoritative for watch jobs. Starting from
+    // defaults keeps one-operation consent and configuration patches out of them.
+    fn watch_options(&self) -> IndexOptions {
+        IndexOptions {
+            root: Some(self.canonical_root.clone()),
+            expected_index_dir: Some(self.index_dir.clone()),
+            // Watchers run unattended and can be activated by an MCP request after
+            // a status check has already created the workspace runtime.
+            configured_endpoints_only: true,
+            ..IndexOptions::default()
+        }
+    }
 
-#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-async fn encrypted_pdfs_are_skipped_without_blocking_readiness() {
-    let embedding = GatedEmbedding::start().await;
-    for mode in ["direct", "server"] {
-        let mut fixture = Fixture::new();
-        let root = fixture.root.path();
-        fs::write(root.join("good.txt"), "searchable orchard").expect("text fixture");
-        fs::write(
-            root.join("password.pdf"),
-            protected_pdf(
-                "/Filter /Standard /V 1 /R 2 /P -4 \
-                 /U (000000000000000000000000000000
+        let runtime =
+            self.runtime_with_storage(canonical_root, options.expected_index_dir.as_deref(), None)?;
+        let runtime =
+            self.runtime_with_storage(root, options.expected_index_dir.as_deref(), None)?;
+        options.expected_index_dir = Some(runtime.index_dir.clone());
+                *options = runtime.watch_options();
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+            options::{ScanRules, ScanRulesUpdate, WorkspaceChange as IndexChange},
+    index_template: Mutex<IndexOptions>,
+    pending_watcher_configuration: Mutex<Option<(uuid::Uuid, IndexOptions)>>,
+        let runtime = self.runtime(canonical_root, &options)?;
+        let template = index_template(&options);
+            let template = template.clone();
+                            template,
+                    template,
+        let runtime = self.runtime(root, &options)?;
+        options.expected_index_dir = lock(&runtime.index_template).expected_index_dir.clone();
+                *options = index_template(options);
+        let runtime = self.runtime_with_storage(
+            metadata.root.clone(),
+            &IndexOptions {
+                root: Some(metadata.root.clone()),
+                ..Inde
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1296b5a5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6d113246` are properly handled with clean fallback behavior.
