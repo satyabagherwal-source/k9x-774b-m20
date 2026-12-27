@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261224-XLEJ",
-    "timestamp": "2026-12-24T15:30:33.499Z",
-    "repository": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
-    "learningId": "learn-huggingface-jonatasgrosman-wav2vec2-large-xlsr-53-japanese",
-    "contentHash": "59e52ef1aab7025b40d35dc46b7593d95f0c69b6f1149979a9999b09cc2c2e42",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-VRMK",
-    "timestamp": "2026-12-24T15:57:07.868Z",
-    "repository": "FacebookAI/xlm-roberta-base",
-    "learningId": "learn-huggingface-facebookai-xlm-roberta-base",
-    "contentHash": "ce4fd837bd8dbe58afdda69e166e589e0d63fe4ad0bed78ed234cafcb0ad04ab",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261224-W53H",
     "timestamp": "2026-12-24T15:57:25.325Z",
     "repository": "yugabyte/yugabyte-db",
@@ -7490,6 +7460,36 @@
     "repository": "XiaochangXu/AVBox",
     "learningId": "learn-github-xiaochangxu-avbox",
     "contentHash": "4abb37d7172921cab005aa76db53011deb90ff18acbb217ffd1d2aeddf00409e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-7JBH",
+    "timestamp": "2026-12-27T06:37:25.517Z",
+    "repository": "meta-llama/Llama-2-7b",
+    "learningId": "learn-huggingface-meta-llama-llama-2-7b",
+    "contentHash": "cc0f8e3033158c13d1b18e17cc654aeaa7a05440ebe09f8a8f168bb09516ada6",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-7UHH",
+    "timestamp": "2026-12-27T06:37:39.989Z",
+    "repository": "sfu-db/connector-x",
+    "learningId": "learn-github-sfu-db-connector-x",
+    "contentHash": "741b5543ceb86f6f8e2e9c254dc1c447e851418e2c6f8db2b252e7d85d441c02",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

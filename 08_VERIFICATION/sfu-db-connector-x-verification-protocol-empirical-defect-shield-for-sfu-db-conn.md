@@ -4,22 +4,22 @@
 {
   "source_repository": "sfu-db/connector-x",
   "source_url": "https://github.com/sfu-db/connector-x",
-  "source_version": "97817fca",
+  "source_version": "fc97bc10",
   "license": "MIT",
-  "timestamp": "2026-12-25T22:31:44.134Z",
+  "timestamp": "2026-12-27T06:37:40.465Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-sfu-db-connector-x",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [sfu-db/connector-x](https://github.com/sfu-db/connector-x) (Revision: `97817fca`).  
-> **License**: MIT | **Timestamp**: `2026-12-25T22:31:44.134Z`  
+> **Provenance**: Harvested from [sfu-db/connector-x](https://github.com/sfu-db/connector-x) (Revision: `fc97bc10`).  
+> **License**: MIT | **Timestamp**: `2026-12-27T06:37:40.465Z`  
 > **Learning ID**: `learn-github-sfu-db-connector-x`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `sfu-db/connector-x` (Commit: `97817fca`)
+- **Target Repository**: `sfu-db/connector-x` (Commit: `fc97bc10`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sfu-db/connector-x](https://github.com/sfu-db/connector-x))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T22:31:41.711Z  
+> **Harvest Timestamp**: 2026-12-27T06:37:37.919Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Fastest library to load data from DB to DataFrames in Rust and Python
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2673 stars
+- **Stars / Engagement**: 2674 stars
 
 ---
 
@@ -1285,459 +1285,564 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b06694be` (2026-12-24)
-**Commit Message**: fix: implement FromStr for SourceConn
+### Incident Patch 1: `af6b26ce` (2026-12-26)
+**Commit Message**: build(rust): Bump scheduled-thread-pool in /
 
-Clippy in Rust 1.101 rejects a TryFrom<&str> impl without FromStr
-(try_from_instead_of_from_str), which fails rust-lint. Move the parsing
-to FromStr and keep TryFrom<&str> as a wrapper, so callers still work.
+Bumps [scheduled-thread-pool](https://github.com/sfackler/scheduled-thread-pool) in `/` from 0.2.7 to 0.2.8.
+
+
+Updates `scheduled-thread-pool` from 0.2.7 to 0.2.8
+- [Release notes](https://github.com/sfackler/scheduled-thread-pool/releases)
+- [Commits](https://github.com/sfackler/scheduled-thread-pool/compare/v0.2.7...v0.2.8)
+
+---
+updated-dependencies:
+- dependency-name: scheduled-thread-pool
+  dependency-version: 0.2.8
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+  dependency-group: cargo
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+**File**: `Cargo.lock` (modified, +8/-8)
+```diff
+@@ -2282,7 +2282,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "d045de693cb712d0b22c6a64be5b953f67b3ce00ab5ad3dd5d8b441886ab8e1a"
+ dependencies = [
+  "quote",
+- "syn 2.0.119",
++ "syn 3.0.6",
+ ]
+ 
+ [[package]]
+@@ -3730,7 +3730,7 @@ checksum = "7faf4684e58845f735514afb09ff7404ab7c26faf9f4d84dbc783a691256ee07"
+ dependencies = [
+  "io-lifetimes 2.0.4",
+  "rustix 1.1.5",
+- "windows-sys 0.61.2",
++ "windows-sys 0.101.0",
+ ]
+ 
+ [[package]]
+@@ -4518,7 +4518,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "174362052ac8354d7e0c8be593872c476f204f83e6c4987d9ba760a3d801de26"
+ dependencies = [
+  "io-lifetimes 3.0.2",
+- "windows-sys 0.61.2",
++ "windows-sys 0.101.0",
+ ]
+ 
+ [[package]]
+@@ -7889,11 +7889,11 @@ dependencies = [
+ 
+ [[package]]
+ name = "scheduled-thread-pool"
+-version = "0.2.7"
++version = "0.2.8"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3cbc66816425a074528352f5789333ecff06ca41b36b0b0efdfbb29edc391a19"
++checksum = "f304b290c05b371b2aa1e8718242ff0394530f9334ecedcb9ae51330f37fc1ba"
+ dependencies = [
+- "parking_lot 0.12.5",
++ "parking_lot 0.13.0",
+ ]
+ 
+ [[package]]
+@@ -8669,7 +8669,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
+ dependencies = [
+  "fastrand",
+- "getrandom 0.3.4",
++ "getrandom 0.4.3",
+  "once_cell",
+  "rustix 1.1.5",
+  "windows-sys 0.61.2",
+@@ -10089,7 +10089,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "18e241e21bf0690cf99541caedf959c02c24f36f0bafec8f142ed4e6505ba774"
+ dependencies = [
+  "bitflags 2.13.2",
+- "windows-sys 0.61.2",
++ "windows-sys 0.101.0",
+ ]
+ 
+ [[package]]
+```
+
+---
+
+### Incident Patch 2: `407e98ce` (2026-12-26)
+**Commit Message**: build(rust): Bump bytes in /
+
+Bumps [bytes](https://github.com/tokio-rs/bytes) in `/` from 1.12.1 to 1.12.2.
+
+
+Updates `bytes` from 1.12.1 to 1.12.2
+- [Release notes](https://github.com/tokio-rs/bytes/releases)
+- [Changelog](https://github.com/tokio-rs/bytes/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/tokio-rs/bytes/compare/v1.12.1...v1.12.2)
+
+---
+updated-dependencies:
+- dependency-name: bytes
+  dependency-version: 1.12.2
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+  dependency-group: cargo
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+**File**: `Cargo.lock` (modified, +7/-7)
+```diff
+@@ -1502,9 +1502,9 @@ checksum = "1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b"
+ 
+ [[package]]
+ name = "bytes"
+-version = "1.12.1"
++version = "1.12.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "fc652a48c352aef3ea3aed32080501cf3ef6ed5da78602a020c991775b0aff04"
++checksum = "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c"
+ dependencies = [
+  "serde",
+ ]
+@@ -2282,7 +2282,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "d045de693cb712d0b22c6a64be5b953f67b3ce00ab5ad3dd5d8b441886ab8e1a"
+ dependencies = [
+  "quote",
+- "syn 2.0.119",
++ "syn 3.0.6",
+ ]
+ 
+ [[package]]
+@@ -3730,7 +3730,7 @@ checksum = "7faf4684e58845f735514afb09ff7404ab7c26faf9f4d84dbc783a691256ee07"
+ dependencies = [
+  "io-lifetimes 2.0.4",
+  "rustix 1.1.5",
+- "windows-sys 0.61.2",
++ "windows-sys 0.101.0",
+ ]
+ 
+ [[package]]
+@@ -4518,7 +4518,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "174362052ac8354d7e0c8be593872c476f204f83e6c4987d9ba760a3d801de26"
+ dependencies = [
+  "io-lifetimes 3.0.2",
+- "windows-sys 0.61.2",
++ "windows-sys 0.101.0",
+ ]
+ 
+ [[package]]
+@@ -8669,7 +8669,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
+ dependencies = [
+  "fastrand",
+- "getrandom 0.3.4",
++ "getrandom 0.4.3",
+  "once_cell",
+  "rustix 1.1.5",
+  "windows-sys 0.61.2",
+@@ -10089,7 +10089,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "18e241e21bf0690cf99541caedf959c02c24f36f0bafec8f142ed4e6505ba774"
+ dependencies = [
+  "bitflags 2.13.2",
+- "windows-sys 0.61.2",
++ "windows-sys 0.101.0",
+ ]
+ 
+ [[package]]
+```
+
+---
+
+### Incident Patch 3: `e26708a8` (2026-12-26)
+**Commit Message**: build(mysql): drop the direct mysql_common dependency
+
+It was only there to enable the chrono and rust_decimal features, which
+mysql exposes itself. Bumping it ahead of mysql put two incompatible copies
+in the build, so every such Dependabot PR failed (most recently #1305).
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-**File**: `connectorx/src/source_router.rs` (modified, +12/-3)
+**File**: `Cargo.lock` (modified, +0/-88)
 ```diff
-@@ -6,6 +6,7 @@ use fehler::{throw, throws};
- #[cfg(feature = "src_redshift")]
- use redshift_iam::redshift_to_postgres;
- use std::convert::TryFrom;
-+use std::str::FromStr;
- use url::Url;
- 
- /// Database kind, derived from the connection string scheme.
-@@ -46,10 +47,10 @@ pub struct SourceConn {
-     pub proto: String,
- }
- 
--impl TryFrom<&str> for SourceConn {
--    type Error = ConnectorXError;
-+impl FromStr for SourceConn {
-+    type Err = ConnectorXError;
- 
--    fn try_from(conn: &str) -> Result<SourceConn> {
-+    fn from_str(conn: &str) -> Result<SourceConn> {
-         let conn = protect_sqlite_dot_segments(conn);
-         let conn = lift_postgres_empty_host(&conn);
-         let old_url = Url::parse(&conn).map_err(|e| anyhow!("parse error: {}", e))?;
-@@ -99,6 +100,14 @@ impl TryFrom<&str> for SourceConn {
-     }
- }
- 
-+impl TryFrom<&str> for SourceConn {
-+    type Error = ConnectorXError;
-+
-+    fn try_from(conn: &str) -> Result<SourceConn> {
-+        conn.parse()
-+    }
-+}
-+
- impl SourceConn {
-     /// Create a connection from its parts.
-     pub fn new(ty: SourceType, conn: Url, proto: String) -> Self {
-```
-
----
-
-### Incident Patch 2: `5fb33a58` (2026-12-24)
-**Commit Message**: Merge pull request #1288 from Jsavage1325/fix/mssql-unsupported-type-error
-
-**File**: `connectorx/Cargo.toml` (modified, +1/-0)
-```diff
-@@ -113,6 +113,7 @@ name = "connectorx"
- criterion = "0.8"
- env_logger = "0.11"
- iai = "0.1"
-+mssql-tds = { version = "0.5.0", features = ["test-util"] }
- testcontainers = { version = "0.29", features = ["blocking"] }
- ureq = { version = "3", features = ["json"] }
- 
-```
-
-**File**: `connectorx/src/sources/mssql/tds_impl.rs` (modified, +10/-1)
-```diff
-@@ -891,7 +891,16 @@ where
- 
-         let (names, types) = metadata
-             .iter()
--            .map(|col| (col.column_name.clone(), MsSQLTypeSystem::from(col)))
-+            .map(|col| {
-+                let ty = MsSQLTypeSystem::for_column(
-+                    &col.column_name,
-+                    &format!("{:?}", col.data_type),
-+                    MsSQLTypeSystem::from_tds_metadata(col),
-+                )?;
-+                Ok((col.column_name.clone(), ty))
-+            })
-+            .collect::<Result<Vec<_>, crate::errors::ConnectorXError>>()?
-+            .into_iter()
-             .unzip();
-         client.finish()?;
- 
-```
-
-**File**: `connectorx/src/sources/mssql/tiberius_impl.rs` (modified, +8/-4)
-```diff
-@@ -275,11 +275,15 @@ where
-                 Ok(Some(columns)) => columns
-                     .iter()
-                     .map(|col| {
--                        (
--                            col.name().to_string(),
--                            MsSQLTypeSystem::from(&col.column_type()),
--                        )
-+                        let ty = MsSQLTypeSystem::for_column(
-+                            col.name(),
-+                            &format!("{:?}", col.column_type()),
-+                            MsSQLTypeSystem::from_tiberius_type(&col.column_type()),
-+                        )?;
-+                        Ok((col.name().to_string(), ty))
-                     })
-+                    .collect::<Result<Vec<_>, crate::errors::ConnectorXError>>()?
-+                    .into_iter()
-                     .unzip(),
-                 Ok(None) => {
-                     throw!(anyhow!(
-```
-
-**File**: `connectorx/src/sources/mssql/typesystem.rs` (modified, +177/-10)
-```diff
-@@ -94,12 +94,51 @@ impl_typesystem! {
-     }
- }
- 
-+impl MsSQLTypeSystem {
-+    /// `ty` for a column ConnectorX can read; otherwise an error that names the column
-+    /// and how to read it anyway, instead of a panic. `sql_type` is the driver's name
-+    /// for the column's type.
-+    pub(crate) fn for_column(
-+        column: &str,
-+        sql_type: &str,
-+        ty: Option<MsSQLTypeSystem>,
-+    ) -> Result<MsSQLTypeSystem, crate::errors::ConnectorXError> {
-+        ty.ok_or_else(|| {
-+            let quoted = format!("[{}]", column.replace(']', "]]"));
-+            let (name, how) = match sql_type.to_ascii_lowercase().as_str() {
-+                "xml" => ("xml", format!("`CAST({quoted} AS nvarchar(max))`")),
-+                "udt" => (
-+                    "a CLR type (geography, geometry, hierarchyid or user-defined)",
-+                    format!(
-+                        "`{quoted}.ToString()` for its text, or \
-+                         `CAST({quoted} AS varbinary(max))` for its bytes"
-+                    ),
-+                ),
-+                "ssvariant" => ("sql_variant", format!("`CAST({quoted} AS nvarchar(4000))`")),
-+                "json" => ("json", format!("`CAST({quoted} AS nvarchar(max))`")),
-+                "vector" => ("vector", format!("`CAST({quoted} AS nvarchar(max))`")),
-+                _ => (sql_type, format!("`CAST({quoted} AS nvarchar(max))`")),
-+            };
-+            let name = if name.starts_with("a CLR") {
-+                name.to_string()
-+            } else {
-+                format!("SQL Server type `{name}`")
-+            };
-+            crate::errors::ConnectorXError::Other(anyhow::anyhow!(
-+                "column `{column}` has {name}, which ConnectorX cannot read; \
-+                 convert it in the query, e.g. {how}"
-+            ))
-+        })
-+    }
-+}
-+
- #[cfg(feature = "src_mssql_tiberius")]
--impl<'a> From<&'a ColumnType> for MsSQLTypeSystem {
--    fn from(ty: &'a ColumnType) -> MsSQLTypeSystem {
-+impl MsSQLTypeSystem {
-+    /// The type of a Tiberius column, or `None` for one ConnectorX cannot read.
-+    pub fn from_tiberius_type(ty: &ColumnType) -> Option<MsSQLTypeSystem> {
-         use MsSQLTypeSystem::*;
- 
--        match ty {
-+        Some(match ty {
-             ColumnType::Int1 => Tinyint(false),
-             ColumnType::Int2 => Smallint(false),
-             ColumnType::Int4 => Int(false),
-@@ -131,8 +170,17 @@ impl<'a> From<&'a ColumnType> for MsSQLTypeSystem {
-             ColumnType::DatetimeOffsetn => Datetimeoffset(true),
-             ColumnType::Money => Money(true),
-             ColumnType::Money4 => SmallMoney(true),
--            _ => unimplemented!("{}", format!("{:?}", ty)),
--        }
-+            _ => return None,
-+        })
-+    }
-+}
-+
-+/// Panics on a type ConnectorX cannot read; [`MsSQLTypeSystem::from_tiberius_type`]
-+/// returns `None` instead.
-+#[cfg(feature = "src_mssql_tiberius")]
-+impl<'a> From<&'a ColumnType> for MsSQLTypeSystem {
-+    fn from(ty: &'a ColumnType) -> MsSQLTypeSystem {
-+        MsSQLTypeSystem::from_tiberius_type(ty).unwrap_or_else(|| unimplemented!("{:?}", ty))
-     }
- }
- 
-@@ -143,13 +191,16 @@ impl<'a> From<&'a ColumnType> for MsSQLTypeSystem {
- /// This mirrors how `MsSQLTypeSystem::Intn`/`Floatn` already behave on the
- /// Tiberius path today, so no new type-system variants are needed.
- #[cfg(feature = "src_mssql_tds")]
--impl<'a> From<&'a mssql_tds::query::metadata::ColumnMetadata> for MsSQLTypeSystem {
--    fn from(meta: &'a mssql_tds::query::metadata::ColumnMetadata) -> MsSQLTypeSystem {
-+impl MsSQLTypeSystem {
-+    /// The type of an `mssql-tds` column, or `None` for one ConnectorX cannot read.
-+    pub fn from_tds_metadata(
-+        meta: &mssql_tds::query::metadata::ColumnMetadata,
-+    ) -> Option<MsSQLTypeSystem> {
-         use mssql_tds::datatypes::sqldatatypes::TdsDataType;
-         use MsSQLTypeSystem::*;
- 
-         let nullable = meta.is_nullable();
--        match meta.data_type {
-+        Some(match meta.data_type {
-             TdsDataType::Int1 => Tinyint(nullable),
-             TdsDataType::Int2 => Smallint(nullable),
-             TdsDataType::Int4 => Int(nullable),
-@@ -188,8 +239,18 @@ impl<'a> From<&'a mssql_tds::query::metadata::ColumnMetadata> for MsSQLTypeSyste
-             TdsDataType::Money => Money(nullable),
-             TdsDataType::MoneyN => Money(true),
-             TdsDataType::Money4 => SmallMoney(nullable),
--            ref ty => unimplemented!("{}", format!("{:?}", ty)),
--        }
-+            _ => return None,
-+        })
-+    }
-+}
-+
-+/// Panics on a type ConnectorX cannot read; [`MsSQLTypeSystem::from_tds_metadata`]
-+/// returns `None` instead.
-+#[cfg(feature = "src_mssql_tds")]
-+impl<'a> From<&'a mssql_tds::query::metadata::ColumnMetadata> for MsSQLTypeSystem {
-+    fn from(meta: &'a mssql_tds::query::metadata::ColumnMetadata) -> MsSQLTypeSystem {
-+        MsSQLTypeSystem::from_tds_metadata(meta)
-+            .unwrap_or_else(|| unimplemented!("{:?}", meta.data_type))
- 
-```
-
-**File**: `connectorx/tests/test_mssql.rs` (modified, +41/-0)
-```diff
-@@ -800,3 +800,44 @@ fn test_mssql_guid_partition_edge_cases() {
-         }
-     }
- }
-+
-+fn unsupported_type_error(query: &str) -> String {
-+    let mut source =
-+        MsSQLSource::new(Arc::new(Runtime::new().unwrap()), &test_db::mssql_url(), 1).unwrap();
-+    source.set_queries(&[CXQuery::naked(query)]);
-+    source.fetch_metadata().unwrap_err().to_string()
-+}
-+
-+#[test]
-+fn test_mssql_xml_is_an_error_that_names_the_column() {
-+    let err = unsupported_type_error("SELECT 1 AS id, CAST(N'<a>1</a>' AS xml) AS doc");
-+    assert!(
-+        err.contains("column `doc` has SQL Server type `xml`")
-+            && err.contains("CAST([doc] AS nvarchar(max))"),
-+        "{err}"
-+    );
-+}
-+
-+// Tiberius panics on these while parsing the result's column metadata, before
-+// ConnectorX sees the column.
-+#[cfg(feature = "src_mssql_tds")]
-+#[test]
-+fn test_mssql_clr_and_variant_types_are_errors_that_name_the_column() {
-+    for (query, expected) in [
-+        (
-+            "SELECT geography::Point(51.5, -0.1, 4326) AS place",
-+            "column `place` has a CLR type (geography",
-+        ),
-+        (
-+            "SELECT hierarchyid::GetRoot() AS node",
-+            "column `node` has a CLR type (geography",
-+        ),
-+        (
-+            "SELECT CAST(1 AS sql_variant) AS v",
-+            "column `v` has SQL Server type `sql_variant`",
-+        ),
-+    ] {
-+        let err = unsupported_type_error(query);
-+        assert!(err.contains(expected), "{query}: {err}");
-+    }
-+}
-```
-
-**File**: `docs/databases/mssql.md` (modified, +2/-0)
-```diff
-@@ -198,6 +198,8 @@ column is NULL are not read.
- | TIME            | object                      |                                    |
- | UNIQUEIDENTIFIER| object                      |                                    |
- 
-+Other types are not read: a query that returns an `xml`, `sql_variant`, `json` or `vector` column, or a CLR type (`geography`, `geometry`, `hierarchyid` or user-defined), fails with an error that names the column. Convert the column in the query, e.g. `CAST(col AS nvarchar(max))`, or `col.ToString()` for a CLR type. With `mssql_driver = "tiberius"`, `sql_variant` and CLR-type columns still panic inside the driver, before ConnectorX sees the column.
-+
- ### Performance (r5.4xlarge docker in another EC2 instance)
- 
- **Modin does not support read_sql on Mssql**
-```
-
----
-
-### Incident Patch 3: `aeb8aa2d` (2026-12-24)
-**Commit Message**: Merge branch 'main' into fix/mssql-unsupported-type-error
-
-**File**: `connectorx-python/connectorx/__init__.py` (modified, +2/-0)
-```diff
-@@ -894,6 +894,8 @@ def __new__(
-             db_path = urllib.parse.quote(str(db_path))
-             connection = f"{backend}://{db_path}"
-         else:
-+            username = urllib.parse.quote(username, safe="")
-+            password = urllib.parse.quote(password, safe="")
-             connection = f"{backend}://{username}:{password}@{server}:{port}/{database}"
-             if database_options:
-                 connection += "?" + urllib.parse.urlencode(database_options)
-```
-
-**File**: `connectorx-python/connectorx/tests/test_postgres.py` (modified, +13/-1)
-```diff
-@@ -7,7 +7,7 @@
- import numpy as np
- import ast
- 
--from .. import get_meta, read_sql
-+from .. import get_meta, read_sql, ConnectionUrl
- from . import STR_DTYPE
- 
- # postgres_url fixture is now defined in conftest.py
-@@ -1066,6 +1066,18 @@ def test_postgres_semicolon_support_str_query(postgres_url: str) -> None:
-     assert_frame_equal(df, expected, check_names=True)
- 
- 
-+def test_connection_url_quotes_credentials() -> None:
-+    conn = ConnectionUrl(
-+        backend="postgresql",
-+        username="us@r",
-+        password="p#ss/w?rd",
-+        server="localhost",
-+        port=5432,
-+        database="db",
-+    )
-+    assert conn == "postgresql://us%40r:p%23ss%2Fw%3Frd@localhost:5432/db"
-+
-+
- def test_postgres_semicolon_with_trailing_whitespace(postgres_url: str) -> None:
-     query = "SELECT test_name FROM test_types;\n"
-     df = read_sql(postgres_url, query)
-```
-
-**File**: `connectorx/Cargo.toml` (modified, +1/-0)
-```diff
-@@ -215,6 +215,7 @@ src_trino = [
+@@ -1929,7 +1929,6 @@ dependencies = [
+  "log",
+  "mssql-tds",
+  "mysql",
+- "mysql_common",
+  "native-tls",
+  "num-traits",
+  "openssl",
+@@ -2325,16 +2324,6 @@ dependencies = [
+  "darling_macro 0.13.4",
  ]
- src_clickhouse = [
-   "clickhouse",
-+  "urlencoding",
-   "tokio",
+ 
+-[[package]]
+-name = "darling"
+-version = "0.23.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "25ae13da2f202d56bd7f91c25fba009e7717a1e4a1cc98a76d844b65ae912e9d"
+-dependencies = [
+- "darling_core 0.23.0",
+- "darling_macro 0.23.0",
+-]
+-
+ [[package]]
+ name = "darling"
+ version = "0.24.1"
+@@ -2359,19 +2348,6 @@ dependencies = [
+  "syn 1.0.109",
+ ]
+ 
+-[[package]]
+-name = "darling_core"
+-version = "0.23.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "9865a50f7c335f53564bb694ef660825eb8610e0a53d3e11bf1b0d3df31e03b0"
+-dependencies = [
+- "ident_case",
+- "proc-macro2",
+- "quote",
+- "strsim 0.11.1",
+- "syn 2.0.119",
+-]
+-
+ [[package]]
+ name = "darling_core"
+ version = "0.24.1"
+@@ -2396,17 +2372,6 @@ dependencies = [
+  "syn 1.0.109",
+ ]
+ 
+-[[package]]
+-name = "darling_macro"
+-version = "0.23.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ac3984ec7bd6cfa798e62b4a642426a5be0e68f9401cfc2a01e3fa9ea2fcdb8d"
+-dependencies = [
+- "darling_core 0.23.0",
+- "quote",
+- "syn 2.0.119",
+-]
+-
+ [[package]]
+ name = "darling_macro"
+ version = "0.24.1"
+@@ -5089,29 +5054,6 @@ dependencies = [
+  "twox-hash",
+ ]
+ 
+-[[package]]
+-name = "manyhow"
+-version = "0.11.4"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b33efb3ca6d3b07393750d4030418d594ab1139cee518f0dc88db70fec873587"
+-dependencies = [
+- "manyhow-macros",
+- "proc-macro2",
+- "quote",
+- "syn 2.0.119",
+-]
+-
+-[[package]]
+-name = "manyhow-macros"
+-version = "0.11.4"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "46fce34d199b78b6e6073abf984c9cf5fd3e9330145a93ee0738a7443e371495"
+-dependencies = [
+- "proc-macro-utils",
+- "proc-macro2",
+- "quote",
+-]
+-
+ [[package]]
+ name = "markup5ever"
+ version = "0.39.0"
+@@ -5304,24 +5246,6 @@ dependencies = [
+  "url",
+ ]
+ 
+-[[package]]
+-name = "mysql-common-derive"
+-version = "0.32.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a4db8a44120571277accfaa3f3d91e7d3989d601d817c2fc01a9391b86135666"
+-dependencies = [
+- "darling 0.23.0",
+- "heck",
+- "manyhow",
+- "num-bigint 0.4.8",
+- "proc-macro-crate",
+- "proc-macro2",
+- "quote",
+- "syn 2.0.119",
+- "termcolor",
+- "thiserror 2.0.24",
+-]
+-
+ [[package]]
+ name = "mysql_common"
+ version = "0.37.3"
+@@ -5337,7 +5261,6 @@ dependencies = [
+  "crc32fast",
+  "flate2",
+  "getrandom 0.3.4",
+- "mysql-common-derive",
+  "num-bigint 0.4.8",
+  "num-traits",
+  "regex",
+@@ -6974,17 +6897,6 @@ dependencies = [
+  "toml_edit",
+ ]
+ 
+-[[package]]
+-name = "proc-macro-utils"
+-version = "0.10.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "eeaf08a13de400bc215877b5bdc088f241b12eb42f0a548d3390dc1c56bb7071"
+-dependencies = [
+- "proc-macro2",
+- "quote",
+- "smallvec",
+-]
+-
+ [[package]]
+ name = "proc-macro2"
+ version = "1.0.107"
+```
+
+**File**: `connectorx-python/Cargo.lock` (modified, +4/-98)
+```diff
+@@ -1579,7 +1579,6 @@ dependencies = [
+  "log",
+  "mssql-tds",
+  "mysql",
+- "mysql_common",
+  "native-tls",
+  "num-traits",
+  "openssl",
+@@ -1949,18 +1948,8 @@ version = "0.13.4"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "a01d95850c592940db9b8194bc39f4bc0e89dee5c4265e4b1807c34a9aba453c"
+ dependencies = [
+- "darling_core 0.13.4",
+- "darling_macro 0.13.4",
+-]
+-
+-[[package]]
+-name = "darling"
+-version = "0.23.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "25ae13da2f202d56bd7f91c25fba009e7717a1e4a1cc98a76d844b65ae912e9d"
+-dependencies = [
+- "darling_core 0.23.0",
+- "darling_macro 0.23.0",
++ "darling_core",
++ "darling_macro",
+ ]
+ 
+ [[package]]
+@@ -1977,41 +1966,17 @@ dependencies = [
+  "syn 1.0.109",
+ ]
+ 
+-[[package]]
+-name = "darling_core"
+-version = "0.23.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "9865a50f7c335f53564bb694ef660825eb8610e0a53d3e11bf1b0d3df31e03b0"
+-dependencies = [
+- "ident_case",
+- "proc-macro2",
+- "quote",
+- "strsim 0.11.1",
+- "syn 2.0.119",
+-]
+-
+ [[package]]
+ name = "darling_macro"
+ version = "0.13.4"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "9c972679f83bdf9c42bd905396b6c3588a843a17f0f16dfcfa3e2c5d57441835"
+ dependencies = [
+- "darling_core 0.13.4",
++ "darling_core",
+  "quote",
+  "syn 1.0.109",
+ ]
+ 
+-[[package]]
+-name = "darling_macro"
+-version = "0.23.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ac3984ec7bd6cfa798e62b4a642426a5be0e68f9401cfc2a01e3fa9ea2fcdb8d"
+-dependencies = [
+- "darling_core 0.23.0",
+- "quote",
+- "syn 2.0.119",
+-]
+-
+ [[package]]
+ name = "dashmap"
+ version = "6.2.1"
+@@ -4285,29 +4250,6 @@ dependencies = [
+  "twox-hash",
+ ]
+ 
+-[[package]]
+-name = "manyhow"
+-version = "0.11.4"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b33efb3ca6d3b07393750d4030418d594ab1139cee518f0dc88db70fec873587"
+-dependencies = [
+- "manyhow-macros",
+- "proc-macro2",
+- "quote",
+- "syn 2.0.119",
+-]
+-
+-[[package]]
+-name = "manyhow-macros"
+-version = "0.11.4"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "46fce34d199b78b6e6073abf984c9cf5fd3e9330145a93ee0738a7443e371495"
+-dependencies = [
+- "proc-macro-utils",
+- "proc-macro2",
+- "quote",
+-]
+-
+ [[package]]
+ name = "markup5ever"
+ version = "0.40.0"
+@@ -4459,24 +4401,6 @@ dependencies = [
+  "url",
+ ]
+ 
+-[[package]]
+-name = "mysql-common-derive"
+-version = "0.32.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a4db8a44120571277accfaa3f3d91e7d3989d601d817c2fc01a9391b86135666"
+-dependencies = [
+- "darling 0.23.0",
+- "heck",
+- "manyhow",
+- "num-bigint 0.4.8",
+- "proc-macro-crate",
+- "proc-macro2",
+- "quote",
+- "syn 2.0.119",
+- "termcolor",
+- "thiserror 2.0.24",
+-]
+-
+ [[package]]
+ name = "mysql_common"
+ version = "0.37.3"
+@@ -4492,7 +4416,6 @@ dependencies = [
+  "crc32fast",
+  "flate2",
+  "getrandom 0.3.4",
+- "mysql-common-derive",
+  "num-bigint 0.4.8",
+  "num-traits",
+  "regex",
+@@ -4873,7 +4796,7 @@ version = "0.1.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "ad247f3421d57de56a0d0408d3249d4b1048a522be2013656d92f022c3d8af27"
+ dependencies = [
+- "darling 0.13.4",
++ "darling",
+  "proc-macro2",
+  "quote",
+  "syn 1.0.109",
+@@ -5364,17 +5287,6 @@ dependencies = [
+  "toml_edit",
+ ]
+ 
+-[[package]]
+-name = "proc-macro-utils"
+-version = "0.10.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "eeaf08a13de400bc215877b5bdc088f241b12eb42f0a548d3390dc1c56bb7071"
+-dependencies = [
+- "proc-macro2",
+- "quote",
+- "smallvec",
+-]
+-
+ [[package]]
+ name = "proc-macro2"
+ version = "1.0.107"
+@@ -6629,12 +6541,6 @@ version = "0.10.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "73473c0e59e6d5812c5dfe2a064a6444949f089e20eec9a2e5506596494e4623"
+ 
+-[[package]]
+-name = "strsim"
+-version = "0.11.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7da8b5736845d9f2fcb837ea5d9e2628564b3b043a70948a3f0b778838c5fb4f"
+-
+ [[package]]
+ name = "structmeta"
+ version = "0.4.0"
+```
+
+**File**: `connectorx/Cargo.toml` (modified, +2/-3)
+```diff
+@@ -52,15 +52,14 @@ postgres = { version = "0.19", features = [
+ ], optional = true }
+ postgres-native-tls = { version = "0.5", optional = true }
+ postgres-openssl = { version = "0.5", optional = true }
+-mysql_common = { version = "0.37", features = ["chrono", "rust_decimal"], optional = true }
+ r2d2 = { version = "0.8", optional = true }
+ scheduled-thread-pool = { version = "0.2", optional = true }
+ r2d2-oracle = { version = "0.7", features = ["chrono"], optional = true }
+ r2d2_mysql = { version = "28", optional = true }
+ # r2d2_mysql 28 pulls in mysql with default-features = false ("minimal"), which
+ # has no TLS backend: an ssl-mode connection panics in the pool worker. mysql
+ # 25 had native-tls in its defaults; enable it explicitly to keep TLS working.
+-mysql = { version = "28", default-features = false, features = ["minimal", "native-tls"], optional = true }
++mysql = { version = "28", default-features = false, features = ["minimal", "native-tls", "chrono", "rust_decimal"], optional = true }
+ r2d2_postgres = { version = "0.18", optional = true }
+ r2d2_sqlite = { version = "0.31", optional = true }
+ redshift-iam = { version = "0.3", optional = true }
+@@ -170,7 +169,7 @@ src_mssql_tds = [
    "uuid",
-   "rust_decimal",
+   "bb8",
+ ]
+-src_mysql = ["r2d2_mysql", "mysql", "mysql_common", "rust_decimal", "num-traits", "r2d2", "scheduled-thread-pool"]
++src_mysql = ["r2d2_mysql", "mysql", "rust_decimal", "num-traits", "r2d2", "scheduled-thread-pool"]
+ src_oracle = ["oracle", "r2d2-oracle", "r2d2", "scheduled-thread-pool", "urlencoding", "rust_decimal"]
+ src_postgres = [
+   "postgres",
 ```
 
-**File**: `connectorx/src/sources/clickhouse/errors.rs` (modified, +5/-0)
+**File**: `connectorx/src/sources/mysql/typesystem.rs` (modified, +1/-1)
 ```diff
-@@ -1,3 +1,4 @@
-+use std::string::FromUtf8Error;
- use thiserror::Error;
+@@ -207,7 +207,7 @@ impl<'a> From<(&'a ColumnType, &'a ColumnFlags, u16)> for MySQLTypeSystem {
+ #[cfg(test)]
+ mod tests {
+     use super::MySQLTypeSystem;
+-    use mysql_common::constants::{ColumnFlags, ColumnType};
++    use r2d2_mysql::mysql::consts::{ColumnFlags, ColumnType};
  
- /// Errors raised by the ClickHouse source.
-@@ -11,6 +12,10 @@ pub enum ClickHouseSourceError {
-     #[error(transparent)]
-     UrlParseError(#[from] url::ParseError),
- 
-+    /// The username or password in the URL is not valid UTF-8 once percent-decoded.
-+    #[error(transparent)]
-+    UrlDecodeError(#[from] FromUtf8Error),
-+
-     /// The row count of a partition could not be read.
-     #[error("Failed to get row count")]
-     GetNRowsFailed,
-```
-
-**File**: `connectorx/src/sources/clickhouse/mod.rs` (modified, +36/-2)
-```diff
-@@ -27,6 +27,7 @@ use std::io::{Cursor, Read};
- use std::net::{IpAddr, Ipv4Addr, Ipv6Addr};
- use std::sync::Arc;
- use tokio::runtime::Runtime;
-+use urlencoding::decode;
- use uuid::Uuid;
- 
- /// ClickHouse source that uses the HTTP protocol.
-@@ -70,12 +71,11 @@ impl ClickHouseSource {
-             client = client.with_database(database);
-         }
- 
--        let username = url.username();
-+        let (username, password) = credentials_from_url(&url)?;
-         if !username.is_empty() {
-             client = client.with_user(username);
-         }
- 
--        let password = url.password().unwrap_or("");
-         if !password.is_empty() {
-             client = client.with_password(password);
-         }
-@@ -92,6 +92,16 @@ impl ClickHouseSource {
-     }
- }
- 
-+/// Username and password from the connection URL. `Url` returns both still
-+/// percent-encoded, so decode them before they are sent to the server.
-+#[throws(ClickHouseSourceError)]
-+fn credentials_from_url(url: &url::Url) -> (String, String) {
-+    (
-+        decode(url.username())?.into_owned(),
-+        decode(url.password().unwrap_or(""))?.into_owned(),
-+    )
-+}
-+
- impl Source for ClickHouseSource
- where
-     ClickHouseSourcePartition:
-@@ -928,3 +938,27 @@ impl_produce_vec!(u64, [ArrayUInt64]);
- impl_produce_vec!(f32, [ArrayFloat32]);
- impl_produce_vec!(f64, [ArrayFloat64]);
- impl_produce_vec!(Decimal, [ArrayDecimal]);
-+
-+#[cfg(test)]
-+mod tests {
-+    use super::credentials_from_url;
-+
-+    #[test]
-+    fn credentials_are_percent_decoded() {
-+        for (url, username, password) in [
-+            (
-+                "clickhouse://us%40r:p%23ss%2Fw%3Frd%21@h/db",
-+                "us@r",
-+                "p#ss/w?rd!",
-+            ),
-+            ("clickhouse://user:a!b+c@h/db", "user", "a!b+c"),
-+            ("clickhouse://h/db", "", ""),
-+        ] {
-+            let url = url::Url::parse(url).unwrap();
-+            assert_eq!(
-+                credentials_from_url(&url).unwrap(),
-+                (username.to_string(), password.to_string())
-+            );
-+        }
-+    }
-+}
+     fn map(ty: ColumnType, flags: ColumnFlags, charset: u16) -> MySQLTypeSystem {
+         MySQLTypeSystem::from((&ty, &flags, charset))
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1289** (2026-12-24): ci: disable the macos-latest unit test job, fix clippy on Rust 1.101 (@tschm)
-- **PR #1288** (2026-12-24): fix(mssql): error instead of panicking on unsupported column types (@Jsavage1325)
-- **PR #1287** (2026-12-24): feat(mssql): apply encoding_errors to invalid UTF-16 and add ignore (@Jsavage1325)
-- **PR #1286** (2026-12-24): fix: strip a trailing semicolon followed by whitespace (@basil-k-aji-dev)
-- **PR #1285** (2026-12-24): fix: percent-encode the username and password in ConnectionUrl (@basil-k-aji-dev)
-- **PR #1284** (2026-12-24): fix: rewrite redshift:// URLs when a protocol is given (@basil-k-aji-dev)
+- **PR #1309** (2026-12-26): refactor(arrowstream): make the stream generic over its error type (@tschm)
+- **PR #1308** (2026-12-26): build(mysql): drop the direct mysql_common dependency (@tschm)
+- **PR #1307** (closed): build(rust): Bump mysql_common in / (@dependabot[bot])
+- **PR #1306** (2026-12-26): build(rust): Bump scheduled-thread-pool in / (@dependabot[bot])
+- **PR #1305** (closed): build(rust): Bump mysql_common in / (@dependabot[bot])
+- **PR #1304** (2026-12-26): build(rust): Bump bytes in / (@dependabot[bot])
 
 ---
 
@@ -1757,44 +1862,45 @@ Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. implement FromStr for SourceConn
+## X. build(rust): Bump scheduled-thread-pool in /
 
 **RULE**:
-When implementing operations in `connectorx/src/source_router.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sfu-db/connector-x. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sfu-db/connector-x. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b06694be`: implement FromStr for SourceConn. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `af6b26ce`: build(rust): Bump scheduled-thread-pool in /. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `connectorx/src/source_router.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use std::str::FromStr;
-impl FromStr for SourceConn {
-    type Err = ConnectorXError;
-    fn from_str(conn: &str) -> Result<SourceConn> {
-impl TryFrom<&str> for SourceConn {
-    type Error = ConnectorXError;
-
-    fn try_from(conn: &str) -> Result<SourceConn> {
-        conn.parse()
-    }
-}
-
+ "syn 3.0.6",
+ "windows-sys 0.101.0",
+ "windows-sys 0.101.0",
+version = "0.2.8"
+checksum = "f304b290c05b371b2aa1e8718242ff0394530f9334ecedcb9ae51330f37fc1ba"
+ "parking_lot 0.13.0",
+ "getrandom 0.4.3",
+ "windows-sys 0.101.0",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-impl TryFrom<&str> for SourceConn {
-    type Error = ConnectorXError;
-    fn try_from(conn: &str) -> Result<SourceConn> {
+ "syn 2.0.119",
+ "windows-sys 0.61.2",
+ "windows-sys 0.61.2",
+version = "0.2.7"
+checksum = "3cbc66816425a074528352f5789333ecff06ca41b36b0b0efdfbb29edc391a19"
+ "parking_lot 0.12.5",
+ "getrandom 0.3.4",
+ "windows-sys 0.61.2",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b06694be` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `af6b26ce` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

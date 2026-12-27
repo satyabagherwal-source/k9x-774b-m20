@@ -57,17 +57,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-27T05:35:20.278Z",
+    "lastChecked": "2026-12-27T06:37:36.735Z",
     "revisionIdentifier": "a397b067",
-    "lastVerified": "2026-12-27T05:35:20.278Z"
+    "lastVerified": "2026-12-27T06:37:36.735Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-27T06:23:21.606Z",
-    "lastVerified": "2026-12-27T06:23:21.606Z",
+    "lastChecked": "2026-12-27T06:37:44.405Z",
+    "lastVerified": "2026-12-27T06:37:44.405Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1043,9 +1043,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-12-26T23:19:41.139Z",
+    "lastChecked": "2026-12-27T06:37:31.749Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-12-26T23:19:41.139Z"
+    "lastVerified": "2026-12-27T06:37:31.749Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -4353,6 +4353,61 @@
     "contentHash": "4abb37d7172921cab005aa76db53011deb90ff18acbb217ffd1d2aeddf00409e",
     "promotedRulesCount": 1,
     "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "smol-rs-smol": {
+    "name": "smol",
+    "officialUrl": "https://github.com/smol-rs/smol",
+    "lastChecked": "2026-12-27T06:37:21.767Z",
+    "revisionIdentifier": "41579301",
+    "lastVerified": "2026-12-27T06:37:21.767Z"
+  },
+  "hf-meta-llama-llama-2-7b": {
+    "name": "meta-llama/Llama-2-7b",
+    "officialUrl": "https://huggingface.co/meta-llama/Llama-2-7b",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-27T06:37:24.298Z",
+    "lastVerified": "2026-12-27T06:37:24.298Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-meta-llama-llama-2-7b",
+    "contentHash": "cc0f8e3033158c13d1b18e17cc654aeaa7a05440ebe09f8a8f168bb09516ada6",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "lingodotdev-lingo.dev": {
+    "name": "lingo.dev",
+    "officialUrl": "https://github.com/lingodotdev/lingo.dev",
+    "lastChecked": "2026-12-27T06:37:26.970Z",
+    "revisionIdentifier": "3d3c3ecf",
+    "lastVerified": "2026-12-27T06:37:26.970Z"
+  },
+  "crossplane-crossplane": {
+    "name": "crossplane",
+    "officialUrl": "https://github.com/crossplane/crossplane",
+    "lastChecked": "2026-12-27T06:37:29.282Z",
+    "revisionIdentifier": "4c7e56e0",
+    "lastVerified": "2026-12-27T06:37:29.282Z"
+  },
+  "sfu-db-connector-x": {
+    "name": "sfu-db/connector-x",
+    "officialUrl": "https://github.com/sfu-db/connector-x",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-27T06:37:37.919Z",
+    "lastVerified": "2026-12-27T06:37:37.919Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-sfu-db-connector-x",
+    "contentHash": "741b5543ceb86f6f8e2e9c254dc1c447e851418e2c6f8db2b252e7d85d441c02",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 13,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

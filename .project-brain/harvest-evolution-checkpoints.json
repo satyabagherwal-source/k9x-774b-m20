@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T06:23:28.687Z",
+  "last_updated": "2026-12-27T06:37:52.551Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-27T05:04:51.993Z",
@@ -8,7 +8,7 @@
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2026-12-27T06:06:14.728Z",
+      "processed_at": "2026-12-27T06:37:49.391Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2398,7 +2398,7 @@
       "staged_for_review": 1
     },
     "hf-meta-llama-llama-2-7b-learnings.md": {
-      "processed_at": "2026-12-24T11:23:38.744Z",
+      "processed_at": "2026-12-27T06:37:44.652Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -3088,7 +3088,7 @@
       "staged_for_review": 0
     },
     "sfu-db-connector-x-learnings.md": {
-      "processed_at": "2026-12-25T22:31:47.917Z",
+      "processed_at": "2026-12-27T06:37:45.765Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5408,7 +5408,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 14100,
+  "total_dossiers_evaluated": 14103,
   "total_canonical_promoted": 1239,
-  "total_staged_for_review": 10408
+  "total_staged_for_review": 10410
 }

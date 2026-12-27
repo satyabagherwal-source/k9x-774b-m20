@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-27T06:23:28.317Z",
+  "last_updated": "2026-12-27T06:37:52.120Z",
   "total_verified_learnings": 9428,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41521,
+  "total_items": 41523,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "88bf9667179189d0e6e3a2b0bdc8712e64a3058dcdfcd1f0588b8e14546d299c",
+      "content_hash": "0c5cef620160412cf9ddd77258c357b1d4d019c7c1ce5ec76e27c28a9eb362bf",
       "domain_letter": "D",
-      "persisted_at": "2026-12-27T06:06:17.318Z"
+      "persisted_at": "2026-12-27T06:37:51.719Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "84ae7cc20a3a74b55cba7d17da27acf36e619a990ca159de2781cf36d59ff726",
+      "content_hash": "7a32ba889abf73dc7641ae02e821c497307e5789cbe3563df668c6ff6ddb3289",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T06:06:17.758Z"
+      "persisted_at": "2026-12-27T06:37:52.120Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -232754,7 +232754,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/meta-llama/Llama-2-7b",
       "source_version": "hf-meta-llama-llama-2-7b",
-      "content_hash": "b39cec0375e974bfd5626a34fadb307411d725d92271d28aaf0cf6f64645891c",
+      "content_hash": "cc0f8e3033158c13d1b18e17cc654aeaa7a05440ebe09f8a8f168bb09516ada6",
       "dossier_path": "07_PROJECT_LEARNING/hf-meta-llama-llama-2-7b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-meta-llama-llama-2-7b-learnings.md",
       "promoted_rules": [
@@ -232794,7 +232794,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T11:19:52.440Z",
+      "verified_at": "2026-12-27T06:37:24.962Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -272744,8 +272744,8 @@
       "slug": "sfu-db-connector-x",
       "platform": "github",
       "source_url": "https://github.com/sfu-db/connector-x",
-      "source_version": "97817fca",
-      "content_hash": "bd46ce8b64a0c8cbbf03ce0ebd0bdad74fa9bf9b311c965158eb907f6f4a7871",
+      "source_version": "fc97bc10",
+      "content_hash": "741b5543ceb86f6f8e2e9c254dc1c447e851418e2c6f8db2b252e7d85d441c02",
       "dossier_path": "07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md",
       "promoted_rules": [
@@ -272838,6 +272838,11 @@
           "number": 15967,
           "title": "implement FromStr for SourceConn",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16125,
+          "title": "build(rust): Bump scheduled-thread-pool in /",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -272845,7 +272850,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T22:31:43.282Z",
+      "verified_at": "2026-12-27T06:37:39.478Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -272949,10 +272954,10 @@
       "relative_path": "08_VERIFICATION/sfu-db-connector-x-verification-protocol-empirical-defect-shield-for-sfu-db-conn.md",
       "title": "Verification Protocol: Empirical Defect Shield for sfu-db/connector-x",
       "repository": "sfu-db/connector-x",
-      "source_version": "97817fca",
-      "content_hash": "fa12a05e41226fa30197bad84c6b6acc876a55b1885bcb7d2e003b6e03eaa9f4",
+      "source_version": "fc97bc10",
+      "content_hash": "7d58b3e0729af223147f88d695d8722422085a2760816d4ca0a8ea47ee8849ae",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T22:31:44.828Z"
+      "persisted_at": "2026-12-27T06:37:41.424Z"
     },
     "domain_intelligence-technical-construction-intelligence-sfu-db-connector-x-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-sfu-db-connector-x-learnings-core-invariants",
@@ -272998,9 +273003,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sfu-db-connector-x-learnings",
       "repository": "sfu-db-connector-x-learnings",
       "source_version": "HEAD",
-      "content_hash": "9c01767df95effdce67d6f233cebd3e5a041ea0e7eb6278a22f29e3b47dfde4a",
+      "content_hash": "0dda7526dcfc6d78907c15b792e56ea9f86303259503d3619e37cace6ab85db8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T22:31:49.505Z"
+      "persisted_at": "2026-12-27T06:37:48.896Z"
     },
     "learn-huggingface-webai-official-twil-8b": {
       "learning_id": "learn-huggingface-webai-official-twil-8b",
@@ -275934,9 +275939,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "94bcc2f2a33b83621ff76626f8f33b63b2abe5aa6537d2c90e058f1ca60cbd0d",
+      "content_hash": "ab0ab58f25d10b08078b95e78931b6c03a6c6cc30e1d9658a2f97a4c058bb8c0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-27T06:06:16.830Z"
+      "persisted_at": "2026-12-27T06:37:51.267Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -319715,9 +319720,9 @@
       "title": "Research & Knowledge Intelligence: meta-llama/Llama-2-7b Core Invariants",
       "repository": "meta-llama/Llama-2-7b",
       "source_version": "hf-meta-llama-llama-2-7b",
-      "content_hash": "26be2cfdec00dcbf4eb26ef8f72aa1d466cfb6e0d007968070eebe86a2638f16",
+      "content_hash": "e975bac140e380ad49af6bed26159930887ecc3f516e89237149a4c3b110c4a3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T11:19:53.245Z"
+      "persisted_at": "2026-12-27T06:37:26.019Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-llama-2-7b-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-llama-2-7b-learnings-core-invarian",
@@ -319727,9 +319732,9 @@
       "title": "Research & Knowledge Intelligence: hf-meta-llama-llama-2-7b-learnings Core Invariants",
       "repository": "hf-meta-llama-llama-2-7b-learnings",
       "source_version": "HEAD",
-      "content_hash": "d6a664b97a4f8841312182aab421145675fe436525368686b66990c1d92cc446",
+      "content_hash": "a5187648b9c576e030b67fef25ef4f8fd2c740eea267e4a1271feb571eee2e45",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T11:23:39.297Z"
+      "persisted_at": "2026-12-27T06:37:45.236Z"
     },
     "rule-9292": {
       "learning_id": "rule-9292",
@@ -340689,10 +340694,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-sfu-db-connector-x-research-knowledge-intelligence-sfu-db-connector-x-core-invar.md",
       "title": "Research & Knowledge Intelligence: sfu-db/connector-x Core Invariants",
       "repository": "sfu-db/connector-x",
-      "source_version": "97817fca",
-      "content_hash": "25a93bc8e02bd4535f3797e547d061a5ac561b192c9c56360aeb78d532f971cf",
+      "source_version": "fc97bc10",
+      "content_hash": "3b6df3c5a64113ad4e584f30bd9873fe145ffe343b89607ac105bfcbebfd550d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T22:31:44.504Z"
+      "persisted_at": "2026-12-27T06:37:40.978Z"
     },
     "rule-9748": {
       "learning_id": "rule-9748",
@@ -348540,9 +348545,9 @@
       "title": "Research & Knowledge Intelligence: sfu-db-connector-x-learnings Core Invariants",
       "repository": "sfu-db-connector-x-learnings",
       "source_version": "HEAD",
-      "content_hash": "c5a320ad752bfad286cbc9f99e1cb2396fb9c8edba71f241e5779d736a4832b5",
+      "content_hash": "a699bcf44157c87b0dad969f3b8be2b564a8c7837dcd12e2f181046207334d68",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T22:31:49.186Z"
+      "persisted_at": "2026-12-27T06:37:48.454Z"
     },
     "rule-9926": {
       "learning_id": "rule-9926",
@@ -573817,13 +573822,13 @@
       "item_id": "candidate_directive-index-skip-password-protected-pdfs-and-unsupported-security-handlers",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-3H06-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-82RQ-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
       "title": "index): skip password-protected PDFs and unsupported security handlers",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "e914322f9903c9402ffa5fb75787eb75ca7ae5376841adc805dd8e1f6ebf9e8a",
+      "content_hash": "4ffdeaab4cc40ecd1a0b6b462ca310a6eb2a0567ab71c926b004c72d13ffad35",
       "domain_letter": "D",
-      "persisted_at": "2026-12-27T06:06:16.280Z"
+      "persisted_at": "2026-12-27T06:37:50.728Z"
     },
     "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes": {
       "item_id": "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes",
@@ -585119,6 +585124,32 @@
       "content_hash": "6e86d232c3fca312382d63a2c2c4580d61060a04eadd7c2896d3e2c6cdced951",
       "domain_letter": "G",
       "persisted_at": "2026-12-27T06:23:27.056Z"
+    },
+    "rule-16125": {
+      "learning_id": "rule-16125",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16125,
+      "title": "build(rust): Bump scheduled-thread-pool in /",
+      "source_url": "https://github.com/sfu-db/connector-x",
+      "source_version": "fc97bc10",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-27T06:37:39.478Z"
+    },
+    "candidate_directive-build-rust-bump-scheduled-thread-pool-in": {
+      "item_id": "candidate_directive-build-rust-bump-scheduled-thread-pool-in",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-80N1-build-rust-bump-scheduled-thread-pool-in.md",
+      "title": "build(rust): Bump scheduled-thread-pool in /",
+      "repository": "sfu-db-connector-x-learnings",
+      "source_version": "HEAD",
+      "content_hash": "55ce178b9a26e68dda6b06e3d12382b5d79e7e892ae7892cf75f7834411a54fe",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-27T06:37:47.968Z"
     }
   },
   "ai-builder-brain": {

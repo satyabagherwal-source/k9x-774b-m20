@@ -22179,3 +22179,5 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `bfa7d17e` | Multi-dimensional audit evidence | 2026-12-27T06:22:38.033Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `ebd94534` | Multi-dimensional audit evidence | 2026-12-27T06:22:56.259Z |
 | `learn-github-xiaochangxu-avbox` | `https://github.com/XiaochangXu/AVBox` | `e2b69b60` | Multi-dimensional audit evidence | 2026-12-27T06:23:17.225Z |
+| `learn-huggingface-meta-llama-llama-2-7b` | `https://huggingface.co/meta-llama/Llama-2-7b` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-27T06:37:25.523Z |
+| `learn-github-sfu-db-connector-x` | `https://github.com/sfu-db/connector-x` | `fc97bc10` | Multi-dimensional audit evidence | 2026-12-27T06:37:39.995Z |

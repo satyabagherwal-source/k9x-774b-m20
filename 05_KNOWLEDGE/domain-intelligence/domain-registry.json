@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-27T06:23:27.537Z",
+  "last_updated": "2026-12-27T06:37:51.267Z",
   "total_records": 4881,
   "domains": {
     "A": {
@@ -26052,8 +26052,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "94bcc2f2a33b83621ff76626f8f33b63b2abe5aa6537d2c90e058f1ca60cbd0d",
-      "created_at": "2026-12-27T06:06:16.830Z"
+      "content_hash": "ab0ab58f25d10b08078b95e78931b6c03a6c6cc30e1d9658a2f97a4c058bb8c0",
+      "created_at": "2026-12-27T06:37:51.267Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -35000,8 +35000,8 @@
       "title": "Research & Knowledge Intelligence: meta-llama/Llama-2-7b Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-llama-2-7b-research-knowledge-intelligence-meta-llama-llama-2-7b-c.md",
       "repository": "meta-llama/Llama-2-7b",
-      "content_hash": "26be2cfdec00dcbf4eb26ef8f72aa1d466cfb6e0d007968070eebe86a2638f16",
-      "created_at": "2026-12-24T11:19:53.245Z"
+      "content_hash": "e975bac140e380ad49af6bed26159930887ecc3f516e89237149a4c3b110c4a3",
+      "created_at": "2026-12-27T06:37:26.019Z"
     },
     "DOM-J-3CA866B9": {
       "record_id": "DOM-J-3CA866B9",
@@ -35057,8 +35057,8 @@
       "title": "Research & Knowledge Intelligence: hf-meta-llama-llama-2-7b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-llama-2-7b-learnings-research-knowledge-intelligence-hf-meta-llama.md",
       "repository": "hf-meta-llama-llama-2-7b-learnings",
-      "content_hash": "d6a664b97a4f8841312182aab421145675fe436525368686b66990c1d92cc446",
-      "created_at": "2026-12-24T11:23:39.297Z"
+      "content_hash": "a5187648b9c576e030b67fef25ef4f8fd2c740eea267e4a1271feb571eee2e45",
+      "created_at": "2026-12-27T06:37:45.236Z"
     },
     "DOM-H-DAFF8DAE": {
       "record_id": "DOM-H-DAFF8DAE",
@@ -40151,8 +40151,8 @@
       "title": "Research & Knowledge Intelligence: sfu-db/connector-x Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-sfu-db-connector-x-research-knowledge-intelligence-sfu-db-connector-x-core-invar.md",
       "repository": "sfu-db/connector-x",
-      "content_hash": "25a93bc8e02bd4535f3797e547d061a5ac561b192c9c56360aeb78d532f971cf",
-      "created_at": "2026-12-25T22:31:44.504Z"
+      "content_hash": "3b6df3c5a64113ad4e584f30bd9873fe145ffe343b89607ac105bfcbebfd550d",
+      "created_at": "2026-12-27T06:37:40.978Z"
     },
     "domain_intelligence-design-intelligence-openai-clip-vit-large-patch14-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-openai-clip-vit-large-patch14-core-invariants",
@@ -42117,8 +42117,8 @@
       "title": "Research & Knowledge Intelligence: sfu-db-connector-x-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-sfu-db-connector-x-learnings-research-knowledge-intelligence-sfu-db-connector-x-.md",
       "repository": "sfu-db-connector-x-learnings",
-      "content_hash": "c5a320ad752bfad286cbc9f99e1cb2396fb9c8edba71f241e5779d736a4832b5",
-      "created_at": "2026-12-25T22:31:49.186Z"
+      "content_hash": "a699bcf44157c87b0dad969f3b8be2b564a8c7837dcd12e2f181046207334d68",
+      "created_at": "2026-12-27T06:37:48.454Z"
     },
     "domain_intelligence-human-need-intelligence-tw93-mole-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-tw93-mole-core-invariants",

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T06:23:17.235Z",
-  "total_cycles_completed": 20771,
-  "total_learnings_persisted": 20771,
-  "total_rules_promoted": 17440,
+  "last_updated": "2026-12-27T06:37:40.002Z",
+  "total_cycles_completed": 20773,
+  "total_learnings_persisted": 20773,
+  "total_rules_promoted": 17441,
   "history": [
-    {
-      "timestamp": "2026-12-26T02:29:22.700Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-26T02:45:58.553Z",
-      "repository": "ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
-      "learningId": "learn-huggingface-ista-daslab-nemochonk-nano-95b-a7b-preview-gsq-rco-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-26T02:46:09.474Z",
       "repository": "joreilly/Confetti",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-27T06:23:17.235Z",
       "repository": "XiaochangXu/AVBox",
       "learningId": "learn-github-xiaochangxu-avbox",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T06:37:25.530Z",
+      "repository": "meta-llama/Llama-2-7b",
+      "learningId": "learn-huggingface-meta-llama-llama-2-7b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T06:37:40.002Z",
+      "repository": "sfu-db/connector-x",
+      "learningId": "learn-github-sfu-db-connector-x",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
