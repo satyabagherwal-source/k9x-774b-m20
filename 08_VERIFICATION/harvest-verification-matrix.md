@@ -22106,3 +22106,7 @@
 | `CYCLE-20261227-3P1P` | `2026-12-27T02:22:29.773Z` | `mitmproxy/mitmproxy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16104` | Yes (`21c60257...`) |
 | `CYCLE-20261227-IKND` | `2026-12-27T02:34:03.913Z` | `hexgrad/Kokoro-82M` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-hexgrad-kokoro-82m-learnings.md` | Yes (`3bdce029...`) |
 | `CYCLE-20261227-IQSD` | `2026-12-27T02:34:11.869Z` | `midudev/preguntas-entrevista-react` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16105` | Yes (`9e4dffb2...`) |
+| `CYCLE-20261227-XMP5` | `2026-12-27T02:45:46.409Z` | `meta-llama/Meta-Llama-3-8B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-llama-meta-llama-3-8b-learnings.md` | Yes (`833eceeb...`) |
+| `CYCLE-20261227-XN0K` | `2026-12-27T02:45:46.820Z` | `nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-bf16-learnings.md` | Yes (`1fccaf89...`) |
+| `CYCLE-20261227-XYGK` | `2026-12-27T02:46:01.652Z` | `MaterializeInc/materialize` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16106` | Yes (`d5b6abc4...`) |
+| `CYCLE-2026-12-27-PROJ-EVOLVE` | `2026-12-27T02:46:38.543Z` | `hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-bf16` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-41FD5FA9` [Domain D] | Yes (`9f6950ff...`) |

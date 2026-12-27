@@ -22139,3 +22139,7 @@ Every entry in this ledger must capture:
 | `learn-github-mitmproxy-mitmproxy` | `https://github.com/mitmproxy/mitmproxy` | `6525b82a` | Multi-dimensional audit evidence | 2026-12-27T02:22:29.779Z |
 | `learn-huggingface-hexgrad-kokoro-82m` | `https://huggingface.co/hexgrad/Kokoro-82M` | `hf-hexgrad` | Multi-dimensional audit evidence | 2026-12-27T02:34:03.918Z |
 | `learn-github-midudev-preguntas-entrevista-react` | `https://github.com/midudev/preguntas-entrevista-react` | `a763dddb` | Multi-dimensional audit evidence | 2026-12-27T02:34:11.874Z |
+| `learn-huggingface-meta-llama-meta-llama-3-8b` | `https://huggingface.co/meta-llama/Meta-Llama-3-8B` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-27T02:45:46.414Z |
+| `learn-huggingface-nvidia-nvidia-nemotron-labs-dory2-0-4b-bf16` | `https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-27T02:45:46.825Z |
+| `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `ef5b940d` | Multi-dimensional audit evidence | 2026-12-27T02:46:01.657Z |
+| `learn-dom-d-41fd5fa9` | `project://hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-bf16` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-bf16-learnings.md` | 2026-12-27T02:46:38.543Z |

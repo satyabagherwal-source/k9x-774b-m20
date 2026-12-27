@@ -25192,5 +25192,17 @@
     "downloads": 0,
     "qualityScore": 2460,
     "discoveredAt": "2026-12-26T19:34:03.237Z"
+  },
+  {
+    "name": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+    "fullName": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+    "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16 (273 likes, 5417 downloads)",
+    "likes": 273,
+    "downloads": 5417,
+    "qualityScore": 4730,
+    "discoveredAt": "2026-12-27T02:43:29.031Z"
   }
 ]

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-27T02:34:11.883Z",
+  "last_updated": "2026-12-27T02:46:01.666Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1055,14 +1055,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-meta-llama-meta-llama-3-8b",
-      "content_hash": "02bfdc4c08e04fcb7f003ba9d4485a4fbb76f71e41fe3bd087a908307027fad0",
-      "verified_at": "2026-12-24T06:18:00.592Z",
+      "content_hash": "833eceeb07bc67f40e46f5870dac2fa25736f2fbe1fad91f337ee83334ee9ac9",
+      "verified_at": "2026-12-27T02:45:46.424Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T06:18:00.592Z"
+      "last_updated": "2026-12-27T02:45:46.424Z"
     },
     "hexgrad/Kokoro-82M": {
       "repository": "hexgrad/Kokoro-82M",
@@ -6006,14 +6006,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-materializeinc-materialize",
-      "content_hash": "b084e1bbb1674a5a500940c5e9183478a2e095391a1ee64413aceea90e318ea6",
-      "verified_at": "2026-12-25T18:37:21.872Z",
+      "content_hash": "d5b6abc49615889b291a66476342ca7388eb0fcd4102bf1ff758c0da4d6081a0",
+      "verified_at": "2026-12-27T02:46:01.665Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T18:37:21.872Z"
+      "last_updated": "2026-12-27T02:46:01.665Z"
     },
     "react-bootstrap/react-bootstrap": {
       "repository": "react-bootstrap/react-bootstrap",
@@ -23669,6 +23669,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-26T19:36:18.402Z"
+    },
+    "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16": {
+      "repository": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-labs-dory2-0-4b-bf16",
+      "content_hash": "1fccaf890d39aae2948b4d71c467b7a7b6f02f7d546a20bcb551958c81c43e77",
+      "verified_at": "2026-12-27T02:45:46.835Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-27T02:45:46.835Z"
     }
   },
   "repos": {

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T02:34:20.039Z",
+  "last_updated": "2026-12-27T02:46:47.375Z",
   "directives": [
     {
       "id": "CD-001",
@@ -194661,6 +194661,28 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-084C6F-index-skip-password-protected-pdfs-and-u.md",
       "staged_date": "2026-12-27"
+    },
+    {
+      "id": "CD-XYRO",
+      "directive_title": "update cargo-root simple",
+      "source_repo": "MaterializeInc/materialize",
+      "source_commit": "ef5b940d",
+      "staged_file": "11_INBOX/candidate-directives/CD-XYRO-update-cargo-root-simple.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-27",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-YXQN",
+      "directive_title": "deps): update cargo-root simple",
+      "source_repo": "materializeinc-materialize-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-YXQN-deps-update-cargo-root-simple.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-27",
+      "domain_letter": "D"
     }
   ]
 }

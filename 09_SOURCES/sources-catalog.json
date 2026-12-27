@@ -815,8 +815,8 @@
     "sourceUrl": "https://huggingface.co/meta-llama/Meta-Llama-3-8B",
     "sourceVersion": "hf-meta-llama-meta-llama-3-8b",
     "license": "Open-Source",
-    "contentHash": "02bfdc4c08e04fcb7f003ba9d4485a4fbb76f71e41fe3bd087a908307027fad0",
-    "lastHarvestedAt": "2026-12-24T06:18:00.579Z",
+    "contentHash": "833eceeb07bc67f40e46f5870dac2fa25736f2fbe1fad91f337ee83334ee9ac9",
+    "lastHarvestedAt": "2026-12-27T02:45:46.414Z",
     "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b"
   },
   "hf-microsoft-frognano-4b-2609": {
@@ -3923,10 +3923,10 @@
     "repository": "MaterializeInc/materialize",
     "platform": "github",
     "sourceUrl": "https://github.com/MaterializeInc/materialize",
-    "sourceVersion": "fc2c8986",
+    "sourceVersion": "ef5b940d",
     "license": "NOASSERTION",
-    "contentHash": "b084e1bbb1674a5a500940c5e9183478a2e095391a1ee64413aceea90e318ea6",
-    "lastHarvestedAt": "2026-12-25T18:37:21.860Z",
+    "contentHash": "d5b6abc49615889b291a66476342ca7388eb0fcd4102bf1ff758c0da4d6081a0",
+    "lastHarvestedAt": "2026-12-27T02:46:01.657Z",
     "learningId": "learn-github-materializeinc-materialize"
   },
   "react-bootstrap-react-bootstrap": {
@@ -15638,5 +15638,15 @@
     "contentHash": "21441e3dcca0d82f583aee08f4d2449bcd470d7a48582d3a0662487ad95b6140",
     "lastHarvestedAt": "2026-12-26T19:36:18.389Z",
     "learningId": "learn-huggingface-telegrammessenger-tinyasr"
+  },
+  "hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-bf16": {
+    "repository": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+    "sourceVersion": "hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-bf16",
+    "license": "Open-Source",
+    "contentHash": "1fccaf890d39aae2948b4d71c467b7a7b6f02f7d546a20bcb551958c81c43e77",
+    "lastHarvestedAt": "2026-12-27T02:45:46.825Z",
+    "learningId": "learn-huggingface-nvidia-nvidia-nemotron-labs-dory2-0-4b-bf16"
   }
 }

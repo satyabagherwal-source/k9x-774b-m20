@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-27T02:34:20.372Z",
-  "total_records": 4871,
+  "last_updated": "2026-12-27T02:46:47.793Z",
+  "total_records": 4874,
   "domains": {
     "A": {
       "total": 62,
@@ -151,7 +151,7 @@
       ]
     },
     "D": {
-      "total": 1560,
+      "total": 1563,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1712,7 +1712,10 @@
         "DOM-D-8D5A0191",
         "domain_intelligence-research-knowledge-intelligence-hf-telegrammessenger-tinyasr-learnings-core-inva",
         "DOM-D-B5AB2259",
-        "DOM-D-8045AACC"
+        "DOM-D-8045AACC",
+        "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-bf16-core",
+        "DOM-D-41FD5FA9",
+        "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-labs-dory2-0-4b-bf16-l"
       ]
     },
     "E": {
@@ -14376,8 +14379,8 @@
       "title": "Research & Knowledge Intelligence: meta-llama/Meta-Llama-3-8B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-meta-llama-3-8b-research-knowledge-intelligence-meta-llama-meta-ll.md",
       "repository": "meta-llama/Meta-Llama-3-8B",
-      "content_hash": "d4f1a499664766cc8a10ae3231d0f20ecb59cc72276c9fcd6253ad1d44d0baa9",
-      "created_at": "2026-12-24T06:18:01.146Z"
+      "content_hash": "cf411a970cdb9be62807f5545626c594b63c21f051242434f85fb9d16c16e466",
+      "created_at": "2026-12-27T02:45:46.865Z"
     },
     "domain_intelligence-architecture-intelligence-ontos-ai-knowhere-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ontos-ai-knowhere-core-invariants",
@@ -14442,8 +14445,8 @@
       "title": "Research & Knowledge Intelligence: hf-meta-llama-meta-llama-3-8b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-meta-llama-3-8b-learnings-research-knowledge-intelligence-hf-meta-.md",
       "repository": "hf-meta-llama-meta-llama-3-8b-learnings",
-      "content_hash": "17b11ae9688453cb7cfb2ecd23280eb260bcf1482eb072b166b32ce03f1f9990",
-      "created_at": "2026-12-24T06:18:21.747Z"
+      "content_hash": "17c86442d588f02a79e54b39d5ddf84aa9ff716dbf920ea7fe944dbc11abe485",
+      "created_at": "2026-12-27T02:46:40.304Z"
     },
     "domain_intelligence-architecture-intelligence-ontos-ai-knowhere-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ontos-ai-knowhere-learnings-core-invariants",
@@ -28451,8 +28454,8 @@
       "title": "Research & Knowledge Intelligence: MaterializeInc/materialize Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-materializeinc-materialize-research-knowledge-intelligence-materializeinc-materi.md",
       "repository": "MaterializeInc/materialize",
-      "content_hash": "8f8c8a58477ce0a0281065c0f2f690d307a834b1a148195acea94e09cf89cbe2",
-      "created_at": "2026-12-24T06:18:16.960Z"
+      "content_hash": "361a1e1b9fc735dccbc6fd31f6bf986fbd61ccb678c0b2218b391323f54a4099",
+      "created_at": "2026-12-27T02:46:02.438Z"
     },
     "domain_intelligence-market-business-intelligence-mfontanini-presenterm-learnings-core-invariants": {
       "record_id": "domain_intelligence-market-business-intelligence-mfontanini-presenterm-learnings-core-invariants",
@@ -28478,8 +28481,8 @@
       "title": "Research & Knowledge Intelligence: materializeinc-materialize-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-materializeinc-materialize-learnings-research-knowledge-intelligence-materialize.md",
       "repository": "materializeinc-materialize-learnings",
-      "content_hash": "ac4b7a4fe64b36cc62615e004128d5dd583922b546a1f40afce2a5c10bce2f8d",
-      "created_at": "2026-12-24T06:18:25.421Z"
+      "content_hash": "99e5b64d5e834f32d917b4ed67bf02c86a987a716d9691daa2d290a0e6195253",
+      "created_at": "2026-12-27T02:46:47.793Z"
     },
     "domain_intelligence-architecture-intelligence-solidjs-solid-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-solidjs-solid-core-invariants",
@@ -88712,6 +88715,66 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-26T23:21:27.514Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-bf16-core": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-bf16-core",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nvidia-nemotron-labs-dory2-0-4b-bf16-research-knowledge-intelligence-n.md",
+      "repository": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+      "content_hash": "53a0365bbc9afe771f207cced65f435939d0f6b0cb7d78d081aa90ff5a5fe397",
+      "created_at": "2026-12-27T02:45:47.304Z"
+    },
+    "DOM-D-41FD5FA9": {
+      "record_id": "DOM-D-41FD5FA9",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-bf16-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16))  \n> **Source Ver",
+      "content_hash": "9f6950ff5894eb6d838dd6800cff2d8fbe080aa33ed084a04113890863e94b2f",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-bf16-learnings.md`  \n> **Source**: hugging -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-bf16-learnings.md`  \n> **Source**: hugging",
+      "provenance": {
+        "source_uri": "project://hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-bf16/hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-bf16-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-27T02:46:06.377Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-bf16)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-bf16"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-27T02:46:38.465Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-labs-dory2-0-4b-bf16-l": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-labs-dory2-0-4b-bf16-l",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-bf16-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nvidia-nemotron-labs-dory2-0-4b-bf16-learnings-research-knowledge-inte.md",
+      "repository": "hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-bf16-learnings",
+      "content_hash": "a63eca6e7570b92d45dfb7bcaaef0e57037d6f8c661c0548a921838e89071c46",
+      "created_at": "2026-12-27T02:46:39.289Z"
     }
   }
 }
