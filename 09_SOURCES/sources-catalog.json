@@ -1205,8 +1205,8 @@
     "sourceUrl": "https://huggingface.co/intfloat/multilingual-e5-small",
     "sourceVersion": "hf-intfloat-multilingual-e5-small",
     "license": "Open-Source",
-    "contentHash": "513ef95eb3e6773236d00cd22336dd422c9c38a0c23f2e960694d1f2ea458c0f",
-    "lastHarvestedAt": "2026-12-24T17:16:07.148Z",
+    "contentHash": "5f4acb374399acbe13f16f9c7f26f8da1c69f0db8f5e875ce9532c8eb0b2d6be",
+    "lastHarvestedAt": "2026-12-27T14:17:31.904Z",
     "learningId": "learn-huggingface-intfloat-multilingual-e5-small"
   },
   "hf-argmaxinc-whisperkit-coreml": {

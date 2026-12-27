@@ -22200,3 +22200,4 @@
 | `CYCLE-20261227-FBAG` | `2026-12-27T13:43:22.600Z` | `google/gemma-4-26B-A4B-it` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-gemma-4-26b-a4b-it-learnings.md` | Yes (`3578bb68...`) |
 | `CYCLE-20261227-FCA1` | `2026-12-27T13:43:23.881Z` | `yvgude/lean-ctx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16164` | Yes (`3f35f9e1...`) |
 | `CYCLE-20261227-FNR9` | `2026-12-27T13:43:38.757Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16165` | Yes (`08401720...`) |
+| `CYCLE-20261227-N8JE` | `2026-12-27T14:17:31.898Z` | `intfloat/multilingual-e5-small` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-intfloat-multilingual-e5-small-learnings.md` | Yes (`5f4acb37...`) |

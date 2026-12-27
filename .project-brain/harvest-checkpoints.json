@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-27T13:43:38.773Z",
+  "last_updated": "2026-12-27T14:17:31.917Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1580,14 +1580,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-intfloat-multilingual-e5-small",
-      "content_hash": "513ef95eb3e6773236d00cd22336dd422c9c38a0c23f2e960694d1f2ea458c0f",
-      "verified_at": "2026-12-24T17:16:07.160Z",
+      "content_hash": "5f4acb374399acbe13f16f9c7f26f8da1c69f0db8f5e875ce9532c8eb0b2d6be",
+      "verified_at": "2026-12-27T14:17:31.916Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T17:16:07.160Z"
+      "last_updated": "2026-12-27T14:17:31.916Z"
     },
     "argmaxinc/whisperkit-coreml": {
       "repository": "argmaxinc/whisperkit-coreml",

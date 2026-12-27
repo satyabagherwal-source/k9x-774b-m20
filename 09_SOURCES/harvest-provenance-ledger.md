@@ -22233,3 +22233,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-google-gemma-4-26b-a4b-it` | `https://huggingface.co/google/gemma-4-26B-A4B-it` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-27T13:43:22.606Z |
 | `learn-github-yvgude-lean-ctx` | `https://github.com/yvgude/lean-ctx` | `63e2a9ba` | Multi-dimensional audit evidence | 2026-12-27T13:43:23.887Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `404d7c34` | Multi-dimensional audit evidence | 2026-12-27T13:43:38.762Z |
+| `learn-huggingface-intfloat-multilingual-e5-small` | `https://huggingface.co/intfloat/multilingual-e5-small` | `hf-intfloa` | Multi-dimensional audit evidence | 2026-12-27T14:17:31.904Z |

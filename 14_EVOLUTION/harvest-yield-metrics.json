@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T13:43:38.769Z",
-  "total_cycles_completed": 20822,
-  "total_learnings_persisted": 20822,
+  "last_updated": "2026-12-27T14:17:31.913Z",
+  "total_cycles_completed": 20823,
+  "total_learnings_persisted": 20823,
   "total_rules_promoted": 17482,
   "history": [
-    {
-      "timestamp": "2026-12-26T12:30:06.327Z",
-      "repository": "meta-llama/Llama-3.1-8B-Instruct",
-      "learningId": "learn-huggingface-meta-llama-llama-3-1-8b-instruct",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-26T12:53:58.294Z",
       "repository": "XingChen-AGI/TeleOCR",
@@ -1403,6 +1396,13 @@
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T14:17:31.913Z",
+      "repository": "intfloat/multilingual-e5-small",
+      "learningId": "learn-huggingface-intfloat-multilingual-e5-small",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]
