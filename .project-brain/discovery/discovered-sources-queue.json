@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-27T01:51:03.412Z",
+  "updated_at": "2026-12-27T02:22:38.138Z",
   "stats": {
-    "total_discovered": 23107,
-    "approved_pending_harvest": 21978,
+    "total_discovered": 23116,
+    "approved_pending_harvest": 21985,
     "harvested_count": 0,
-    "rejected_count": 1129,
+    "rejected_count": 1131,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21928,
+      "COMMUNITY_AND_EXPERT": 21937,
       "OFFICIAL_DOCUMENTATION": 693,
       "STANDARDS_AND_SPECIFICATIONS": 264,
       "ENGINEERING_BLOGS": 16,
@@ -500483,6 +500483,190 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md",
         "fileName": "dathere-qsv-learnings.md"
+      }
+    },
+    "SRC-CBE81E4EE41A": {
+      "id": "SRC-CBE81E4EE41A",
+      "url": "https://raw.githubusercontent.com/SICG1/mitmproxy/pr-flow-list-images/flow-list-before.png",
+      "title": "https://raw.githubusercontent.com/SICG1/mitmproxy/pr-flow-list-images/flow-list-before.png",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-27T02:22:36.156Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mitmproxy-mitmproxy-learnings.md",
+        "fileName": "mitmproxy-mitmproxy-learnings.md"
+      }
+    },
+    "SRC-40B94FD94AA3": {
+      "id": "SRC-40B94FD94AA3",
+      "url": "https://raw.githubusercontent.com/SICG1/mitmproxy/pr-flow-list-images/flow-list-after.png",
+      "title": "https://raw.githubusercontent.com/SICG1/mitmproxy/pr-flow-list-images/flow-list-after.png",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-27T02:22:36.392Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mitmproxy-mitmproxy-learnings.md",
+        "fileName": "mitmproxy-mitmproxy-learnings.md"
+      }
+    },
+    "SRC-2A57173F4DB1": {
+      "id": "SRC-2A57173F4DB1",
+      "url": "https://github.com/mitmproxy/mitmproxy/pull/8739",
+      "title": "https://github.com/mitmproxy/mitmproxy/pull/8739",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-27T02:22:36.655Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mitmproxy-mitmproxy-learnings.md",
+        "fileName": "mitmproxy-mitmproxy-learnings.md"
+      }
+    },
+    "SRC-649FA814778B": {
+      "id": "SRC-649FA814778B",
+      "url": "https://github.com/mitmproxy/mitmproxy/pull/8740",
+      "title": "https://github.com/mitmproxy/mitmproxy/pull/8740",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-27T02:22:36.920Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mitmproxy-mitmproxy-learnings.md",
+        "fileName": "mitmproxy-mitmproxy-learnings.md"
+      }
+    },
+    "SRC-40B7AF2E1A4B": {
+      "id": "SRC-40B7AF2E1A4B",
+      "url": "https://example.com/dns-query",
+      "title": "https://example.com/dns-query",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-27T02:22:37.146Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mitmproxy-mitmproxy-learnings.md",
+        "fileName": "mitmproxy-mitmproxy-learnings.md"
+      }
+    },
+    "SRC-475A78827ADF": {
+      "id": "SRC-475A78827ADF",
+      "url": "https://github.com/mitmproxy/mitmproxy/pull/8717",
+      "title": "https://github.com/mitmproxy/mitmproxy/pull/8717",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-27T02:22:37.428Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mitmproxy-mitmproxy-learnings.md",
+        "fileName": "mitmproxy-mitmproxy-learnings.md"
+      }
+    },
+    "SRC-4CC90EEC0C34": {
+      "id": "SRC-4CC90EEC0C34",
+      "url": "https://github.com/mitmproxy/mitmproxy/pull/8753",
+      "title": "https://github.com/mitmproxy/mitmproxy/pull/8753",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-27T02:22:37.674Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mitmproxy-mitmproxy-learnings.md",
+        "fileName": "mitmproxy-mitmproxy-learnings.md"
+      }
+    },
+    "SRC-5368187D8241": {
+      "id": "SRC-5368187D8241",
+      "url": "http://address:22/path?a=foo&a=bar&b=baz",
+      "title": "http://address:22/path?a=foo&a=bar&b=baz",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-27T02:22:37.912Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mitmproxy-mitmproxy-learnings.md",
+        "fileName": "mitmproxy-mitmproxy-learnings.md"
+      }
+    },
+    "SRC-7CD1A19E7B99": {
+      "id": "SRC-7CD1A19E7B99",
+      "url": "http://address:22{path",
+      "title": "http://address:22{path",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-27T02:22:38.138Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mitmproxy-mitmproxy-learnings.md",
+        "fileName": "mitmproxy-mitmproxy-learnings.md"
       }
     }
   }

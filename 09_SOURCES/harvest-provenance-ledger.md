@@ -22135,3 +22135,5 @@ Every entry in this ledger must capture:
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `bbbba8dd` | Multi-dimensional audit evidence | 2026-12-27T01:50:52.419Z |
 | `learn-huggingface-timm-mobilenetv3_small_100-lamb_in1k` | `https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k` | `hf-timm-mo` | Multi-dimensional audit evidence | 2026-12-27T02:08:03.331Z |
 | `learn-github-mufeedvh-code2prompt` | `https://github.com/mufeedvh/code2prompt` | `5cb2732c` | Multi-dimensional audit evidence | 2026-12-27T02:08:06.707Z |
+| `learn-huggingface-compvis-stable-diffusion-v1-4` | `https://huggingface.co/CompVis/stable-diffusion-v1-4` | `hf-compvis` | Multi-dimensional audit evidence | 2026-12-27T02:22:17.245Z |
+| `learn-github-mitmproxy-mitmproxy` | `https://github.com/mitmproxy/mitmproxy` | `6525b82a` | Multi-dimensional audit evidence | 2026-12-27T02:22:29.779Z |

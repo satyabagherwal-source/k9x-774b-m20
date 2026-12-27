@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-27T02:08:06.721Z",
+  "last_updated": "2026-12-27T02:22:29.792Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1040,14 +1040,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-compvis-stable-diffusion-v1-4",
-      "content_hash": "9c7e35a836cd2137cf47242f26b31a109bdf9cc94127eca2c3de3794d29f6561",
-      "verified_at": "2026-12-24T05:44:31.291Z",
+      "content_hash": "6ee67f8f0f88219a65f22b1b93c9e321939373fb0bc7b684359f3771bda72308",
+      "verified_at": "2026-12-27T02:22:17.257Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T05:44:31.291Z"
+      "last_updated": "2026-12-27T02:22:17.257Z"
     },
     "meta-llama/Meta-Llama-3-8B": {
       "repository": "meta-llama/Meta-Llama-3-8B",
@@ -5226,14 +5226,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mitmproxy-mitmproxy",
-      "content_hash": "15038cbb284fccdf98c9005fd6a89611fc5a1704cee6f8a48203e5008e04ece2",
-      "verified_at": "2026-12-18T20:35:33.010Z",
+      "content_hash": "21c602574359097db6f4c8f65c18dbe14ecd767b560821ffe55d803298d987ad",
+      "verified_at": "2026-12-27T02:22:29.791Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T20:35:33.010Z"
+      "last_updated": "2026-12-27T02:22:29.791Z"
     },
     "parthsarthi03/raptor": {
       "repository": "parthsarthi03/raptor",

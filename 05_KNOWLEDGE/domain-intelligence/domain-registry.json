@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-27T02:08:19.416Z",
+  "last_updated": "2026-12-27T02:22:42.038Z",
   "total_records": 4871,
   "domains": {
     "A": {
@@ -10863,8 +10863,8 @@
       "title": "Architecture Intelligence: mitmproxy/mitmproxy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mitmproxy-mitmproxy-architecture-intelligence-mitmproxy-mitmproxy-core-invariant.md",
       "repository": "mitmproxy/mitmproxy",
-      "content_hash": "cb1dd28f8e13c77c410d77452ba401497344306a424dda800c00584519132104",
-      "created_at": "2026-12-18T20:35:33.838Z"
+      "content_hash": "24fa25bf66223894b2b303664d311dd84d3fb17df9458b5c2891660fa0f423e9",
+      "created_at": "2026-12-27T02:22:30.723Z"
     },
     "domain_intelligence-technical-construction-intelligence-clickhouse-clickhouse-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-clickhouse-clickhouse-core-invariants",
@@ -10941,8 +10941,8 @@
       "title": "Architecture Intelligence: mitmproxy-mitmproxy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mitmproxy-mitmproxy-learnings-architecture-intelligence-mitmproxy-mitmproxy-lear.md",
       "repository": "mitmproxy-mitmproxy-learnings",
-      "content_hash": "2afd8c8c4c9ec9c1c6d27ae57e61876ec4361324049eafd33c50e53bea4fe544",
-      "created_at": "2026-12-18T20:35:39.288Z"
+      "content_hash": "2cce01f50b4a0bedc8f5c7bf33782bd15637d67983456e5de243ffc5bf490ee0",
+      "created_at": "2026-12-27T02:22:39.303Z"
     },
     "domain_intelligence-research-knowledge-intelligence-fastino-gliner2-5-decide-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-fastino-gliner2-5-decide-core-invariants",
@@ -26042,8 +26042,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "45a04b00e69d9b910079ba905fc754d923591ee4335602c9c63713687b7f416b",
-      "created_at": "2026-12-27T01:21:06.225Z"
+      "content_hash": "f67884679168cbd1922e567be2c22b11e9d116c74e0abdd06b03d661d081e6c7",
+      "created_at": "2026-12-27T02:22:42.038Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -34573,8 +34573,8 @@
       "title": "Research & Knowledge Intelligence: CompVis/stable-diffusion-v1-4 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-compvis-stable-diffusion-v1-4-research-knowledge-intelligence-compvis-stable-.md",
       "repository": "CompVis/stable-diffusion-v1-4",
-      "content_hash": "a5205f80260fa68cd28917220c291fd858d7b60c5071277c2a36aeb8046423e3",
-      "created_at": "2026-12-24T05:44:31.849Z"
+      "content_hash": "db6f7efe55bed5c96b07e88c6074239dc3c0c687443b7ee090eb2df3714723a9",
+      "created_at": "2026-12-27T02:22:17.746Z"
     },
     "domain_intelligence-content-information-intelligence-erkamyaman-rust-anything-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-erkamyaman-rust-anything-core-invariants",
@@ -34642,8 +34642,8 @@
       "title": "Research & Knowledge Intelligence: hf-compvis-stable-diffusion-v1-4-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-compvis-stable-diffusion-v1-4-learnings-research-knowledge-intelligence-hf-co.md",
       "repository": "hf-compvis-stable-diffusion-v1-4-learnings",
-      "content_hash": "3f3517294212f53109505860b1952ac1974275a661ff8c548d86f06c0bf0ac9d",
-      "created_at": "2026-12-24T05:44:54.044Z"
+      "content_hash": "8206697b041ace34af882c7033c80871880502cb0e4358becf00d8b2eeb30997",
+      "created_at": "2026-12-27T02:22:35.106Z"
     },
     "domain_intelligence-architecture-intelligence-agent-field-agentfield-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-field-agentfield-core-invariants",

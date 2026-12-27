@@ -805,8 +805,8 @@
     "sourceUrl": "https://huggingface.co/CompVis/stable-diffusion-v1-4",
     "sourceVersion": "hf-compvis-stable-diffusion-v1-4",
     "license": "Open-Source",
-    "contentHash": "9c7e35a836cd2137cf47242f26b31a109bdf9cc94127eca2c3de3794d29f6561",
-    "lastHarvestedAt": "2026-12-24T05:44:31.279Z",
+    "contentHash": "6ee67f8f0f88219a65f22b1b93c9e321939373fb0bc7b684359f3771bda72308",
+    "lastHarvestedAt": "2026-12-27T02:22:17.245Z",
     "learningId": "learn-huggingface-compvis-stable-diffusion-v1-4"
   },
   "hf-meta-llama-meta-llama-3-8b": {
@@ -3403,10 +3403,10 @@
     "repository": "mitmproxy/mitmproxy",
     "platform": "github",
     "sourceUrl": "https://github.com/mitmproxy/mitmproxy",
-    "sourceVersion": "484d8a5b",
+    "sourceVersion": "6525b82a",
     "license": "MIT",
-    "contentHash": "15038cbb284fccdf98c9005fd6a89611fc5a1704cee6f8a48203e5008e04ece2",
-    "lastHarvestedAt": "2026-12-18T20:35:32.999Z",
+    "contentHash": "21c602574359097db6f4c8f65c18dbe14ecd767b560821ffe55d803298d987ad",
+    "lastHarvestedAt": "2026-12-27T02:22:29.779Z",
     "learningId": "learn-github-mitmproxy-mitmproxy"
   },
   "parthsarthi03-raptor": {

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261224-Z7YJ",
-    "timestamp": "2026-12-24T11:19:52.843Z",
-    "repository": "meta-llama/Llama-2-7b",
-    "learningId": "learn-huggingface-meta-llama-llama-2-7b",
-    "contentHash": "b39cec0375e974bfd5626a34fadb307411d725d92271d28aaf0cf6f64645891c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-ZFB3",
-    "timestamp": "2026-12-24T11:20:02.367Z",
-    "repository": "encoredev/encore",
-    "learningId": "learn-github-encoredev-encore",
-    "contentHash": "87927a5b80ce7e5d9ac47598d685a7ec13c300f81c7c73fedc9f56a7413ad0c8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261224-ZHDN",
     "timestamp": "2026-12-24T11:20:05.051Z",
     "repository": "RustCrypto/hashes",
@@ -7490,6 +7460,36 @@
     "repository": "mufeedvh/code2prompt",
     "learningId": "learn-github-mufeedvh-code2prompt",
     "contentHash": "9c82ee94401a8a7b3cae63b9aa662f58e229bcae331147cf57981d232b4a71ba",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-3FDK",
+    "timestamp": "2026-12-27T02:22:17.240Z",
+    "repository": "CompVis/stable-diffusion-v1-4",
+    "learningId": "learn-huggingface-compvis-stable-diffusion-v1-4",
+    "contentHash": "6ee67f8f0f88219a65f22b1b93c9e321939373fb0bc7b684359f3771bda72308",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-3P1P",
+    "timestamp": "2026-12-27T02:22:29.773Z",
+    "repository": "mitmproxy/mitmproxy",
+    "learningId": "learn-github-mitmproxy-mitmproxy",
+    "contentHash": "21c602574359097db6f4c8f65c18dbe14ecd767b560821ffe55d803298d987ad",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

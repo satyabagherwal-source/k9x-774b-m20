@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T02:08:06.716Z",
-  "total_cycles_completed": 20729,
-  "total_learnings_persisted": 20729,
-  "total_rules_promoted": 17417,
+  "last_updated": "2026-12-27T02:22:29.787Z",
+  "total_cycles_completed": 20731,
+  "total_learnings_persisted": 20731,
+  "total_rules_promoted": 17418,
   "history": [
-    {
-      "timestamp": "2026-12-25T21:06:14.969Z",
-      "repository": "inclusionAI/Ling-3.3-flash",
-      "learningId": "learn-huggingface-inclusionai-ling-3-3-flash",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-25T21:06:26.103Z",
-      "repository": "thebaselab/codeapp",
-      "learningId": "learn-github-thebaselab-codeapp",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-25T21:06:34.731Z",
       "repository": "NucleoidAI/Nucleoid",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-27T02:08:06.716Z",
       "repository": "mufeedvh/code2prompt",
       "learningId": "learn-github-mufeedvh-code2prompt",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T02:22:17.253Z",
+      "repository": "CompVis/stable-diffusion-v1-4",
+      "learningId": "learn-huggingface-compvis-stable-diffusion-v1-4",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T02:22:29.787Z",
+      "repository": "mitmproxy/mitmproxy",
+      "learningId": "learn-github-mitmproxy-mitmproxy",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
