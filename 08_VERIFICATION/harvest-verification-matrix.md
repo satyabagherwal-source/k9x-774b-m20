@@ -22274,3 +22274,7 @@
 | `CYCLE-20261227-XPTA` | `2026-12-27T23:17:33.550Z` | `LoyalAI/Underdog-Saluki-27B-1.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-conwayresearch-underdog-saluki-27b-1.0-learnings.md` | Yes (`79e16f57...`) |
 | `CYCLE-20261227-YGL0` | `2026-12-27T23:18:08.244Z` | `ShayanAbbas1/dbdelve` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16206` | Yes (`ad108064...`) |
 | `CYCLE-20261227-YPUR` | `2026-12-27T23:18:20.259Z` | `oblador/react-native-vector-icons` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16207` | Yes (`3680b977...`) |
+| `CYCLE-20261227-GXLN` | `2026-12-27T23:32:30.107Z` | `Qwen/Qwen-Image-2.1-Turbo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen-image-2.1-turbo-learnings.md` | Yes (`bb4192c3...`) |
+| `CYCLE-20261227-GZ93` | `2026-12-27T23:32:32.247Z` | `agent-of-empires/agent-of-empires` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md` | Yes (`66920f82...`) |
+| `CYCLE-20261227-H29L` | `2026-12-27T23:32:36.153Z` | `microsoft/react-native-windows` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/microsoft-react-native-windows-learnings.md` | Yes (`13a1483e...`) |
+| `CYCLE-2026-12-27-PROJ-EVOLVE` | `2026-12-27T23:33:22.738Z` | `microsoft-react-native-windows` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-086D40A8` [Domain H] | Yes (`d4717019...`) |

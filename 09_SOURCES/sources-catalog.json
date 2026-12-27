@@ -375,8 +375,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo",
     "sourceVersion": "hf-qwen-qwen-image-2.1-turbo",
     "license": "Open-Source",
-    "contentHash": "d22a2161213a04d8a256c13c9050be254879f9078db8fc19611f24a062b3c7f0",
-    "lastHarvestedAt": "2026-12-24T23:54:57.458Z",
+    "contentHash": "bb4192c36b2aa6540775f2414597d9a3138082a23df851af177071a11086e5a6",
+    "lastHarvestedAt": "2026-12-27T23:32:30.113Z",
     "learningId": "learn-huggingface-qwen-qwen-image-2-1-turbo"
   },
   "hf-xingchen-agi-xing4.0-29b-a4b": {
@@ -7443,10 +7443,10 @@
     "repository": "agent-of-empires/agent-of-empires",
     "platform": "github",
     "sourceUrl": "https://github.com/agent-of-empires/agent-of-empires",
-    "sourceVersion": "92550d28",
+    "sourceVersion": "86f4feb3",
     "license": "MIT",
-    "contentHash": "7347d45b3fcdf605debcb71a0ce88593b26f0affa7767e4c48900650edbe8bd1",
-    "lastHarvestedAt": "2026-12-25T01:34:16.113Z",
+    "contentHash": "66920f827b19c424a21d0165d9445a8ade23fa78148bb439bd4ef9cb1ef26d93",
+    "lastHarvestedAt": "2026-12-27T23:32:32.253Z",
     "learningId": "learn-github-agent-of-empires-agent-of-empires"
   },
   "nativescript-nativescript": {
@@ -7533,10 +7533,10 @@
     "repository": "microsoft/react-native-windows",
     "platform": "github",
     "sourceUrl": "https://github.com/microsoft/react-native-windows",
-    "sourceVersion": "066bceae",
+    "sourceVersion": "15112f25",
     "license": "NOASSERTION",
-    "contentHash": "1c2ca3734c33cd22cf24599536abd1882b06aaa15f1ba152c0a07ef38aab24d7",
-    "lastHarvestedAt": "2026-12-25T00:07:44.675Z",
+    "contentHash": "13a1483e0d235cc8a6bb35e27697eff0055a9b31c5a24071b41d26049a35e9f0",
+    "lastHarvestedAt": "2026-12-27T23:32:36.159Z",
     "learningId": "learn-github-microsoft-react-native-windows"
   },
   "paradedb-paradedb": {

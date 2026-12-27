@@ -50,17 +50,17 @@
   "mintplex-labs-anything-llm": {
     "name": "anything-llm",
     "officialUrl": "https://github.com/Mintplex-Labs/anything-llm",
-    "lastChecked": "2026-12-26T07:20:28.130Z",
+    "lastChecked": "2026-12-27T23:32:39.073Z",
     "revisionIdentifier": "14df84ad",
-    "lastVerified": "2026-12-26T07:20:28.130Z"
+    "lastVerified": "2026-12-27T23:32:39.073Z"
   },
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-27T22:25:36.917Z",
-    "lastVerified": "2026-12-27T22:25:36.917Z",
+    "lastChecked": "2026-12-27T23:32:41.340Z",
+    "lastVerified": "2026-12-27T23:32:41.340Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -77,8 +77,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-27T23:18:24.644Z",
-    "lastVerified": "2026-12-27T23:18:24.644Z",
+    "lastChecked": "2026-12-27T23:32:41.349Z",
+    "lastVerified": "2026-12-27T23:32:41.349Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -759,9 +759,9 @@
   "kong-kubernetes-ingress-controller": {
     "name": "kubernetes-ingress-controller",
     "officialUrl": "https://github.com/Kong/kubernetes-ingress-controller",
-    "lastChecked": "2026-12-26T11:36:21.478Z",
+    "lastChecked": "2026-12-27T23:32:34.180Z",
     "revisionIdentifier": "d543d21a",
-    "lastVerified": "2026-12-26T11:36:21.478Z"
+    "lastVerified": "2026-12-27T23:32:34.180Z"
   },
   "rustls-rustls": {
     "name": "rustls",
@@ -2024,12 +2024,12 @@
     "lastVerified": "2026-12-26T18:55:29.196Z"
   },
   "authelia-authelia": {
-    "name": "authelia/authelia",
+    "name": "authelia",
     "officialUrl": "https://github.com/authelia/authelia",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-27T12:41:12.023Z",
-    "lastVerified": "2026-12-27T12:41:12.023Z",
+    "lastChecked": "2026-12-27T23:32:36.607Z",
+    "lastVerified": "2026-12-27T23:32:36.607Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-authelia-authelia",
@@ -2038,7 +2038,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "f55c051f"
   },
   "infiniflow-infinity": {
     "name": "infinity",
@@ -6858,6 +6859,57 @@
     "contentHash": "ad108064159efff3fa7f93136272b125ba23d8670ebbce081a7185ae9987dac7",
     "promotedRulesCount": 1,
     "recentFixesCount": 9,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "agent-of-empires-agent-of-empires": {
+    "name": "agent-of-empires/agent-of-empires",
+    "officialUrl": "https://github.com/agent-of-empires/agent-of-empires",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-27T23:32:30.913Z",
+    "lastVerified": "2026-12-27T23:32:30.913Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-agent-of-empires-agent-of-empires",
+    "contentHash": "66920f827b19c424a21d0165d9445a8ade23fa78148bb439bd4ef9cb1ef26d93",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 14,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-qwen-qwen-image-2.1-turbo": {
+    "name": "Qwen/Qwen-Image-2.1-Turbo",
+    "officialUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-27T23:32:28.925Z",
+    "lastVerified": "2026-12-27T23:32:28.925Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-qwen-qwen-image-2-1-turbo",
+    "contentHash": "bb4192c36b2aa6540775f2414597d9a3138082a23df851af177071a11086e5a6",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "microsoft-react-native-windows": {
+    "name": "microsoft/react-native-windows",
+    "officialUrl": "https://github.com/microsoft/react-native-windows",
+    "sourceType": "github",
+    "technology": "C++",
+    "lastChecked": "2026-12-27T23:32:35.111Z",
+    "lastVerified": "2026-12-27T23:32:35.111Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-microsoft-react-native-windows",
+    "contentHash": "13a1483e0d235cc8a6bb35e27697eff0055a9b31c5a24071b41d26049a35e9f0",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

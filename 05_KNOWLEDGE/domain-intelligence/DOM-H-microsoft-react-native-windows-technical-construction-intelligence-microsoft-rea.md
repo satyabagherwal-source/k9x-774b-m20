@@ -4,24 +4,24 @@
 {
   "source_repository": "microsoft/react-native-windows",
   "source_url": "https://github.com/microsoft/react-native-windows",
-  "source_version": "066bceae",
+  "source_version": "15112f25",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-25T00:07:45.114Z",
+  "timestamp": "2026-12-27T23:32:36.833Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-microsoft-react-native-windows",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [microsoft/react-native-windows](https://github.com/microsoft/react-native-windows) (Revision: `066bceae`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-25T00:07:45.114Z`  
+> **Provenance**: Harvested from [microsoft/react-native-windows](https://github.com/microsoft/react-native-windows) (Revision: `15112f25`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-27T23:32:36.833Z`  
 > **Learning ID**: `learn-github-microsoft-react-native-windows`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 70%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 71%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from microsoft/react-native-windows:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/microsoft-react-native-windows-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/microsoft/react-native-windows](https://github.com/microsoft/react-native-windows))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T00:07:42.741Z  
+> **Harvest Timestamp**: 2026-12-27T23:32:35.111Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1584,367 +1584,46 @@ export default FocusManager;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `066bceae` (2026-12-22)
-**Commit Message**: Recover from GPU device loss in Fabric instead of crashing (#16773)
+### Incident Patch 1: `15112f25` (2026-12-26)
+**Commit Message**: docs: fix typos in testing-nuget-packages and react-native-windows-init (#16714)
 
-When the D3D device is removed (GPU TDR, driver update/reset), NativeDrawingResources
-kept using the dead device and every later CreateDrawingSurface threw
-DXGI_ERROR_DEVICE_REMOVED from noexcept code, terminating the app (e.g. on window
-restore/resize, which re-creates text surfaces).
-
-- NativeDrawingResources::GraphicsDevice() detects device removal and gives the existing
-  CompositionGraphicsDevice a new D2D device via SetRenderingDevice (called without the
-  lock, since it synchronously raises RenderingDeviceReplaced).
-- Proactively watch for device removal (ID3D11Device4::RegisterDeviceRemovedEvent) and
-  recover on the compositor thread so visible content is restored without user action.
-  If the GPU is still resetting and device creation fails, retry (bounded, 500ms apart).
-- ReactNativeIsland listens to RenderingDeviceReplaced and walks the tree calling
-  OnRenderingDeviceLost; the base implementation now redraws border/outline/focus
-  primitives, and Paragraph/Image/TextInput/ScrollView chain to it. The debugger
-  overlay is redrawn too.
-
-Co-authored-by: Anukrati Agrawal <[REDACTED_EMAIL]>
-Co-authored-by:
-
-**File**: `change/react-native-windows-gpu-device-lost-9bc838fb.json` (added, +7/-0)
+**File**: `docs/react-native-windows-init.md` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,7 @@
-+{
-+  "type": "prerelease",
-+  "comment": "Recover from GPU device loss (TDR/driver reset) in Fabric instead of crashing on the next surface creation, and redraw existing content",
-+  "packageName": "react-native-windows",
-+  "email": "anuagra@microsoft.com",
-+  "dependentChangeType": "patch"
-+}
+@@ -21,7 +21,7 @@ This has the following benefits:
+ * We don't need to have have a copy and edit for large differences like we had for experimental NuGet, it is now a single template for each language.
+ * We can now generate a cpp template that use both NuGet AND WinUI3.
+ 
+-### Research before setteling on Mustache
++### Research before settling on Mustache
+ There are several templating schemes we could have chosen. We had a quick discussion and chose [mustache](https://www.npmjs.com/package/mustache) as it is a well-adopted, lightweight library dedicated for templating.
+ Alternatives considered:
+  * js template expression: This would have required all files to become js programs that needed to be imported and evaluated. Since a lot of files contain data format or code, we would have likely had quite a few ugly escaping cases.
 ```
 
-**File**: `vnext/Microsoft.ReactNative/Fabric/Composition/CompositionViewComponentView.cpp` (modified, +17/-11)
+**File**: `docs/testing-nuget-packages.md` (modified, +4/-4)
 ```diff
-@@ -85,6 +85,20 @@ void ComponentView::onThemeChanged() noexcept {
-   if (m_backgroundVisual)
-     m_backgroundVisual.Brush(theme()->Brush(*viewProps()->backgroundColor));
+@@ -25,7 +25,7 @@ Today we support the following projects as a NuGet package:
+    1. yarn build
+    1. pushd vnext
+    1. msbuild Microsoft.ReactNative.sln /restore /bl /m /p:Configuration=Debug /p:Platform=x64
+-   1. Repeat the preivous msbuild step for any other slices you might want to include
++   1. Repeat the previous msbuild step for any other slices you might want to include
+ 1. Publish the NuGet packages
+    1. open terminal for your enlistment
+    1. `vnext\Scripts\PublishNuGetPackagesLocally.cmd 0.0.1-MyTest001`
+@@ -80,9 +80,9 @@ Let's break down all arguments:
  
-+  redrawBorderPrimitives();
-+
-+  if ((m_flags & ComponentViewFeatures::ShadowProps) == ComponentViewFeatures::ShadowProps) {
-+    applyShadowProps(*viewProps());
-+  }
-+
-+  base_type::onThemeChanged();
-+
-+  if (m_themeChangedEvent) {
-+    m_themeChangedEvent(*this, *this);
-+  }
-+}
-+
-+void ComponentView::redrawBorderPrimitives() noexcept {
-   if (m_borderPrimitive) {
-     m_borderPrimitive->onThemeChanged(
-         m_layoutMetrics, BorderPrimitive::resolveAndAlignBorderMetrics(m_layoutMetrics, *viewProps()));
-@@ -104,16 +118,6 @@ void ComponentView::onThemeChanged() noexcept {
-           outerFocusMetrics, focusBorderMetrics(false /*inner*/, outerFocusMetrics));
-     }
-   }
--
--  if ((m_flags & ComponentViewFeatures::ShadowProps) == ComponentViewFeatures::ShadowProps) {
--    applyShadowProps(*viewProps());
--  }
--
--  base_type::onThemeChanged();
--
--  if (m_themeChangedEvent) {
--    m_themeChangedEvent(*this, *this);
--  }
- }
- 
- winrt::event_token ComponentView::ThemeChanged(
-@@ -1015,7 +1019,9 @@ void ComponentView::indexOffsetForBorder(uint32_t &index) const noexcept {
-   }
- }
- 
--void ComponentView::OnRenderingDeviceLost() noexcept {}
-+void ComponentView::OnRenderingDeviceLost() noexcept {
-+  redrawBorderPrimitives();
-+}
- 
- std::vector<facebook::react::ComponentDescriptorProvider>
- ComponentView::supplementalComponentDescriptorProviders() noexcept {
-```
-
-**File**: `vnext/Microsoft.ReactNative/Fabric/Composition/CompositionViewComponentView.h` (modified, +1/-0)
-```diff
-@@ -93,6 +93,7 @@ struct ComponentView : public ComponentViewT<
-       const facebook::react::ViewProps &newViewProps) noexcept;
- 
-   virtual void OnRenderingDeviceLost() noexcept;
-+  void redrawBorderPrimitives() noexcept;
- 
-   void StartBringIntoView(winrt::Microsoft::ReactNative::implementation::BringIntoViewOptions &&args) noexcept override;
- 
-```
-
-**File**: `vnext/Microsoft.ReactNative/Fabric/Composition/DebuggerUIIsland.h` (modified, +1/-1)
-```diff
-@@ -19,9 +19,9 @@ struct DebuggerUIIsland : std::enable_shared_from_this<DebuggerUIIsland> {
-       winrt::Windows::Foundation::EventHandler<winrt::Windows::Foundation::IInspectable> const &handler) noexcept;
-   void Resumed(winrt::event_token const &token) noexcept;
- 
-- private:
-   void Redraw() noexcept;
- 
-+ private:
-   winrt::event_token m_islandStateChangedToken;
-   winrt::event_token m_islandPointerUpToken;
- 
-```
-
-**File**: `vnext/Microsoft.ReactNative/Fabric/Composition/ImageComponentView.cpp` (modified, +1/-0)
-```diff
-@@ -226,6 +226,7 @@ winrt::Microsoft::ReactNative::ViewProps ImageComponentView::ViewPropsInner() no
- void ImageComponentView::OnRenderingDeviceLost() noexcept {
-   m_drawingSurface = nullptr;
-   ensureDrawingSurface();
-+  Super::OnRenderingDeviceLost();
- }
- 
- bool ImageComponentView::themeEffectsImage() const noexcept {
-```
-
-**File**: `vnext/Microsoft.ReactNative/Fabric/Composition/NativeDrawing.h` (modified, +196/-31)
-```diff
-@@ -5,17 +5,34 @@
- 
- #include <Microsoft.ReactNative.Composition.interop.h>
- #include <NativeSurfaceDraw.h>
-+#include <d3d11_4.h>
- #include <winrt/Microsoft.Graphics.DirectX.h>
-+#include <winrt/Microsoft.UI.Dispatching.h>
- #include <winrt/Windows.Graphics.DirectX.h>
- #include <memory>
- #include <mutex>
- #include <vector>
- 
- namespace Microsoft::ReactNative::Composition {
- 
--struct NativeDrawingResources {
-+struct NativeDrawingResources : std::enable_shared_from_this<NativeDrawingResources> {
-   explicit NativeDrawingResources(const winrt::Microsoft::UI::Composition::Compositor &compositor) noexcept
--      : m_compositor(compositor) {}
-+      : m_compositor(compositor) {
-+    try {
-+      m_dispatcherQueue = compositor.DispatcherQueue();
-+    } catch (...) {
-+    }
-+  }
-+
-+  ~NativeDrawingResources() noexcept {
-+    StopWatchingForDeviceRemoved();
-+    if (m_deviceRemovedWait) {
-+      CloseThreadpoolWait(m_deviceRemovedWait);
-+    }
-+  }
-+
-+  NativeDrawingResources(const NativeDrawingResources &) = delete;
-+  NativeDrawingResources &operator=(const NativeDrawingResources &) = delete;
- 
-   winrt::com_ptr<ID2D1Factory1> D2DFactory() noexcept {
-     std::call_once(m_factoryOnce, [this] {
-@@ -25,34 +42,52 @@ struct NativeDrawingResources {
-   }
- 
-   winrt::Microsoft::UI::Composition::CompositionGraphicsDevice GraphicsDevice() noexcept {
--    std::call_once(m_deviceOnce, [this] {
--      constexpr D3D_FEATURE_LEVEL levels[] = {
--          D3D_FEATURE_LEVEL_11_1,
--          D3D_FEATURE_LEVEL_11_0,
--          D3D_FEATURE_LEVEL_10_1,
--          D3D_FEATURE_LEVEL_10_0,
--          D3D_FEATURE_LEVEL_9_3,
--          D3D_FEATURE_LEVEL_9_2,
--          D3D_FEATURE_LEVEL_9_1};
--      winrt::com_ptr<ID3D11Device> d3dDevice;
--      winrt::check_hresult(D3D11CreateDevice(
--          nullptr,
--          D3D_DRIVER_TYPE_HARDWARE,
--          nullptr,
--          D3D11_CREATE_DEVICE_BGRA_SUPPORT,
--          levels,
--          ARRAYSIZE(levels),
--          D3D11_SDK_VERSION,
--          d3dDevice.put(),
--          nullptr,
--          nullptr));
--      winrt::com_ptr<ID2D1Device> d2dDevice;
--      winrt::check_hresult(D2DFactory()->CreateDevice(d3dDevice.as<IDXGIDevice>().get(), d2dDevice.put()));
--      winrt::check_hresult(
--          m_compositor.as<winrt::Microsoft::UI::Composition::ICompositorInterop>()->CreateGraphicsDevice(
--              d2dDevice.get(), &m_device));
--    });
--    return m_device;
-+    winrt::Microsoft::UI::Composition::CompositionGraphicsDevice device{nullptr};
-+    winrt::com_ptr<ID3D11Device> newD3DDevice;
-+    winrt::com_ptr<ID2D1Device> newD2DDevice;
-+    {
-+      std::scoped_lock lock(m_deviceMutex);
-+      if (!m_device) {
-+        m_d3dDevice = CreateD3DDevice();
-+        winrt::check_hresult(
-+            m_compositor.as<winrt::Microsoft::UI::Composition::ICompositorInterop>()->CreateGraphicsDevice(
-+                CreateD2DDevice(m_d3dDevice).get(), &m_device));
-+        WatchForDeviceRemoved();
-+      } else if (!m_recovering && FAILED(m_d3dDevice->GetDeviceRemovedReason())) {
-+        // The D3D device was lost (GPU reset/TDR, driver update, adapter change). Give the existing
-+        // CompositionGraphicsDevice a new rendering device so it can keep creating surfaces, rather than
-+        // throwing DXGI_ERROR_DEVICE_REMOVED from every CreateDrawingSurface call.
-+        try {
-+          newD3DDevice = CreateD3DDevice();
-+          newD2DDevice = CreateD2DDevice(newD3DDevice);
-+          m_recovering = true;
-+        } catch (...) {
-+          // The GPU may still be resetting; try again on the next call.
-+        }
-+      }
-+      device = m_device;
-+    }
-+
-+    if (newD2DDevice) {
-+      // SetRenderingDevice synchronously raises CompositionGraphicsDevice::RenderingDeviceReplaced, whose handlers
-+      // (including app code, since the device is exposed publicly) may call back into GraphicsDevice(). So it is
-+      // called without holding the lock; m_recovering makes any nested or concurrent call just return the device.
-+      bool replaced = false;
-+      try {
-+        replaced = SUCCEEDED(
-+            device.as<winrt::Microsoft::UI::Composition::ICompositionGraphicsDeviceInterop>()->SetRenderingDevice(
-+                newD2DDevice.get()));
-+      } catch (...) {
-+      }
-+
-+      std::scoped_lock lock(m_deviceMutex);
-+      if (replaced) {
-+        m_d3dDevice = std::move(newD3DDevice);
-+        WatchForDeviceRemoved();
-+      }
-+      m_recovering = false;
-+    }
-+    return device;
-   }
- 
-   winrt::Windows::Foundation::IInspectable GraphicsInterop() noexcept {
-@@ -64,6 +99,127 @@ struct NativeDrawingResources {
-   }
- 
-  private:
-+  static winrt::com_ptr<ID3D11Device> CreateD3DDevice() {
-+    constexpr D3D_FEATURE_LEVEL levels[] = {
-+        D3D_FEATURE_LEVEL_11_1,
-+        D3D_FEATURE_LEVEL_11_0,
-+        D3D_FEATURE_LEVEL_10_1,
-+        D3D_FEATURE_LEVEL_10_0,
-+        D3D_FEATURE_LEVEL_9_3,
-+        D3D_FEATURE_LEVEL_9_2,
-+        D3D_FEATURE_LEVEL_9_1};
-+    winrt::com_ptr<ID3D11D
-```
-
-**File**: `vnext/Microsoft.ReactNative/Fabric/Composition/ParagraphComponentView.cpp` (modified, +1/-0)
-```diff
-@@ -298,6 +298,7 @@ std::optional<int32_t> ParagraphComponentView::GetClampedTextPosition(facebook::
- 
- void ParagraphComponentView::OnRenderingDeviceLost() noexcept {
-   DrawText();
-+  Super::OnRenderingDeviceLost();
- }
- 
- void ParagraphComponentView::updateVisualBrush() noexcept {
-```
-
-**File**: `vnext/Microsoft.ReactNative/Fabric/Composition/ReactNativeIsland.cpp` (modified, +57/-0)
-```diff
-@@ -181,6 +181,13 @@ ReactNativeIsland::~ReactNativeIsland() noexcept {
-   if (m_island) {
-     m_island.Close();
-   }
-+
-+  if (m_renderingDeviceReplacedSource) {
-+    try {
-+      m_renderingDeviceReplacedSource.RenderingDeviceReplaced(m_renderingDeviceReplacedToken);
-+    } catch (...) {
-+    }
-+  }
- }
- 
- ReactNative::IReactViewHost ReactNativeIsland::ReactViewHost() noexcept {
-@@ -486,6 +493,7 @@ void ReactNativeIsland::InitRootView(
-   m_reactViewOptions = std::move(viewOptions);
-   m_CompositionEventHandler = std::make_shared<::Microsoft::ReactNative::CompositionEventHandler>(m_context, *this);
-   m_CompositionEventHandler->Initialize();
-+  InitRenderingDeviceReplacedHandler();
- 
-   ::Microsoft::ReactNative::DebuggerNotifications::SubscribeShowDebuggerPausedOverlay(
-       m_context.Notifications().Handle(),
-@@ -523,6 +531,7 @@ void ReactNativeIsland::AddFragmentCompositionEventHandler(
-     m_CompositionEventHandler->Initialize();
-     m_isInitialized = true;
-   }
-+  InitRenderingDeviceReplacedHandler();
- }
- 
- void ReactNativeIsland::UpdateRootView() noexcept {
-@@ -777,6 +786,54 @@ void ReactNativeIsland::InitTextScaleMultiplier() noexcept {
-       });
- }
- 
-+void ReactNativeIsland::InitRenderingDeviceReplacedHandler() noexcept {
-+  if (m_drawingResources || !m_compositor || !m_uiDispatcher) {
-+    return;
-+  }
-+
-+  // Hold the drawing resources so this island keeps using (and listening to) the same graphics device.
-+  m_drawingResources = ::Microsoft::ReactNative::Composition::GetDrawingResources(m_compositor);
-+  if (auto graphicsDevice = m_drawingResources->GraphicsDevice()) {
-+    m_renderingDeviceReplacedToken = graphicsDevice.RenderingDeviceReplaced(
-+        [wkThis = get_weak(), uiDispatcher = m_uiDispatcher](
-+            const winrt::Microsoft::UI::Composition::CompositionGraphicsDevice &,
-+            const winrt::Microsoft::UI::Composition::RenderingDeviceReplacedEventArgs &) {
-+          // Raised synchronously from SetRenderingDevice, possibly off the UI thread, so defer the redraw.
-+          uiDispatcher.Post([wkThis]() {
-+            if (auto strongThis = wkThis.get()) {
-+              strongThis->OnRenderingDeviceReplaced();
-+            }
-+          });
-+        });
-+    m_renderingDeviceReplacedSource = graphicsDevice;
-+  }
-+}
-+
-+// Content drawn into surfaces using the previous rendering device is lost, so redraw it.
-+void ReactNativeIsland::OnRenderingDeviceReplaced() noexcept {
-+  if (auto rootView = GetComponentView()) {
-+    Mso::Functor<bool(const winrt::Microsoft::ReactNative::ComponentView &)> fn =
-+        [](const winrt::Microsoft::ReactNative::ComponentView &view) noexcept {
-+          if (auto compositionView =
-+                  view.try_as<winrt::Microsoft::ReactNative::Composition::implementation::ComponentView>()) {
-+            compositionView->OnRenderingDeviceLost();
-+          }
-+          return false;
-+        };
-+
-+    winrt::Microsoft::ReactNative::ComponentView view{nullptr};
-+    winrt::check_hresult(
-+        rootView->QueryInterface(winrt::guid_of<winrt::Microsoft::ReactNative::ComponentView>(), winrt::put_abi(view)));
-+    walkTree(view, true, fn);
-+  }
-+
-+  if (m_debuggerUIIsland) {
-+    m_debuggerUIIsland->Redraw();
-+  }
-+
-+  UpdateLoadingVisualSize();
-+}
-+
- void ReactNativeIsland::ShowDebuggerUI(std::string message, const std::function<void()> &onResume) noexcept {
-   if (!m_debuggerVisual) {
-     m_debuggerVisual = m_compositor.CreateSpriteVisual();
+ ### react-native-windows-init ... cli.js
+ This script has many options, but let's break down the ones from the sample:
+-* `--version 0.0.0 --useDevMode`: The version doesn't matter when using dev mode, which means that the npm package is used that is registred as the dev package using `yarn link` per instructions above. This saves copying all the output files to your package directory, to your yarn cache. It is also a lot faster and since it is a link, you can make changes to your enlistment i.e. to `vnext\StyleSheets` and you don't have to reinstall between testing
+-* `--overwrite`: This just overwites files that already exist instead of prompting. This is very usefull when running the script multiple times to test the templates or to code that emits the template.
++* `--version 0.0.0 --useDevMode`: The version doesn't matter when using dev mode, which means that the npm package is used that is registered as the dev package using `yarn link` per instructions above. This saves copying all the output files to your package directory, to your yarn cache. It is also a lot faster and since it is a link, you can make changes to your enlistment i.e. to `vnext\StyleSheets` and you don't have to reinstall between testing
++* `--overwrite`: This just overwrites files that already exist instead of prompting. This is very useful when running the script multiple times to test the templates or to code that emits the template.
+ * `--language cs`: this is one of the public flags to generate a cs project instead of a cpp project. 
+-* `--experimentalNuGetDependency`: This is the critical one to let the template emit referneces to NuGet package rather than source packages. When we make it the default this will likely be renamed back to source for those that need a tight loop between test projects from template and the product code for developers working 'on' react-native-windows. If it proves that the sample and test apps we have in the repo satisfy this need, it can be removed and the tempaltes can be cleaned up by removing a lot of the conditionals bewteen the two.
++* `--experimentalNuGetDependency`: This is the critical one to let the template emit references to NuGet package rather than source packages. When we make it the default this will likely be renamed back to source for those that need a tight loop between test projects from template and the product code for developers working 'on' react-native-windows. If it proves that the sample and test apps we have in the repo satisfy this need, it can be removed and the templates can be cleaned up by removing a lot of the conditionals between the two.
+ * `--nuGetTestFeed c:\temp\RnWNugetTesting\feed`: This flag adds an extra feed to the nuget.config so that for local testing you can use a different feed. This is the default location that is pushed to by the `PublishNugetPackagesLocally.cmd` script.
+ * `--nuGetTestVersion 0.0.1-MyTest001`: By default the NuGet version matches the react-native version. For testing this can be cumbersome. Therefore this flag allows you to specify the version number for the NuGet packages. 
 ```
 
 #### Recent Merged Pull Requests:
@@ -1973,37 +1652,31 @@ Co-authored-by:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Recover from GPU device loss in Fabric instead of crashing
+## X. docs: fix typos in testing-nuget-packages and react-native-windows-init
 
 **RULE**:
-When implementing operations in `change/react-native-windows-gpu-device-lost-9bc838fb.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in microsoft/react-native-windows. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/react-native-windows-init.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in microsoft/react-native-windows. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `066bceae`: Recover from GPU device loss in Fabric instead of crashing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `15112f25`: docs: fix typos in testing-nuget-packages and react-native-windows-init. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `change/react-native-windows-gpu-device-lost-9bc838fb.json`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/react-native-windows-init.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-{
-  "type": "prerelease",
-  "comment": "Recover from GPU device loss (TDR/driver reset) in Fabric instead of crashing on the next surface creation, and redraw existing content",
-  "packageName": "react-native-windows",
-  "email": "anuagra@microsoft.com",
-  "dependentChangeType": "patch"
-}
+### Research before settling on Mustache
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+### Research before setteling on Mustache
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `066bceae` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `15112f25` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

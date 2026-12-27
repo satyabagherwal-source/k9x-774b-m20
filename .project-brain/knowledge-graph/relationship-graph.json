@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-27T21:40:49.426Z",
+  "updated_at": "2026-12-27T23:33:22.731Z",
   "statistics": {
-    "total_nodes": 1263,
-    "total_edges": 442,
+    "total_nodes": 1264,
+    "total_edges": 443,
     "domain_distribution": {
       "D": 594,
       "M": 1,
-      "H": 342,
+      "H": 343,
       "J": 43,
       "K": 115,
       "L": 36,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 427,
+      "CONSTRAINED_BY_ARCHITECTURE": 428,
       "VERIFIED_BY_TEST": 10,
       "STYLED_BY_DESIGN": 5
     }
@@ -28156,6 +28156,29 @@
       ],
       "created_at": "2026-12-27T21:40:49.425Z",
       "updated_at": "2026-12-27T21:40:49.425Z"
+    },
+    "DOM-H-086D40A8": {
+      "id": "DOM-H-086D40A8",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "docs: fix typos in testing-nuget-packages and react-native-windows-init",
+      "summary": "Prevents defects observed in production commit `15112f25`: docs: fix typos in testing-nuget-packages and react-native-windows-init. Unvalida -> When implementing operations in `docs/react-native-windows-init.md`, engineers MUST enforce rigorous boundary validation, safe state transit",
+      "confidence": 0.86,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://microsoft-react-native-windows/microsoft-react-native-windows-learnings.md",
+        "source_version": "15112f25",
+        "observed_at": "2026-12-27T23:32:35.117Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (microsoft-react-native-windows)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence",
+        "G"
+      ],
+      "created_at": "2026-12-27T23:33:22.731Z",
+      "updated_at": "2026-12-27T23:33:22.731Z"
     }
   },
   "edges": [
@@ -32578,6 +32601,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-H-E94E73EA [H] with Domain G",
       "created_at": "2026-12-27T21:40:49.426Z"
+    },
+    {
+      "id": "EDGE-6B38A0E961A3",
+      "sourceId": "DOM-H-086D40A8",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-H-086D40A8 [H] with Domain G",
+      "created_at": "2026-12-27T23:33:22.731Z"
     }
   ]
 }

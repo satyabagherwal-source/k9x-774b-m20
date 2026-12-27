@@ -22307,3 +22307,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-conwayresearch-underdog-saluki-27b-1-0` | `https://huggingface.co/ConwayResearch/Underdog-Saluki-27B-1.0` | `hf-conwayr` | Multi-dimensional audit evidence | 2026-12-27T23:17:33.556Z |
 | `learn-github-shayanabbas1-dbdelve` | `https://github.com/ShayanAbbas1/dbdelve` | `2efd16d5` | Multi-dimensional audit evidence | 2026-12-27T23:18:08.250Z |
 | `learn-github-oblador-react-native-vector-icons` | `https://github.com/oblador/react-native-vector-icons` | `b5126e82` | Multi-dimensional audit evidence | 2026-12-27T23:18:20.265Z |
+| `learn-huggingface-qwen-qwen-image-2-1-turbo` | `https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-27T23:32:30.113Z |
+| `learn-github-agent-of-empires-agent-of-empires` | `https://github.com/agent-of-empires/agent-of-empires` | `86f4feb3` | Multi-dimensional audit evidence | 2026-12-27T23:32:32.253Z |
+| `learn-github-microsoft-react-native-windows` | `https://github.com/microsoft/react-native-windows` | `15112f25` | Multi-dimensional audit evidence | 2026-12-27T23:32:36.159Z |
+| `learn-dom-h-086d40a8` | `project://microsoft-react-native-windows` | `15112f25` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/microsoft-react-native-windows-learnings.md` | 2026-12-27T23:33:22.738Z |
