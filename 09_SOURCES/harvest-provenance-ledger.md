@@ -22186,3 +22186,5 @@ Every entry in this ledger must capture:
 | `learn-github-rustcrypto-hashes` | `https://github.com/RustCrypto/hashes` | `894cab35` | Multi-dimensional audit evidence | 2026-12-27T06:53:56.872Z |
 | `learn-huggingface-baidu-unlimited-ocr` | `https://huggingface.co/baidu/Unlimited-OCR` | `hf-baidu-u` | Multi-dimensional audit evidence | 2026-12-27T07:07:24.758Z |
 | `learn-github-salvo-rs-salvo` | `https://github.com/salvo-rs/salvo` | `905b16c8` | Multi-dimensional audit evidence | 2026-12-27T07:07:27.038Z |
+| `learn-huggingface-aleph-alpha-kolibri-1` | `https://huggingface.co/Aleph-Alpha/Kolibri-1` | `hf-aleph-a` | Multi-dimensional audit evidence | 2026-12-27T07:21:28.591Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `c3a4cea1` | Multi-dimensional audit evidence | 2026-12-27T07:21:45.581Z |

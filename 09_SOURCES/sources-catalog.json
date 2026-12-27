@@ -1015,8 +1015,8 @@
     "sourceUrl": "https://huggingface.co/Aleph-Alpha/Kolibri-1",
     "sourceVersion": "hf-aleph-alpha-kolibri-1",
     "license": "Open-Source",
-    "contentHash": "80a8dd0fc7edd608c705a4f49aca374f7c06413780b3bbc84a1859cf35552398",
-    "lastHarvestedAt": "2026-12-24T12:37:05.919Z",
+    "contentHash": "e36e42d39afa7302da2714943c5aacd790f16d0c9de884d100a3dabffa62a092",
+    "lastHarvestedAt": "2026-12-27T07:21:28.591Z",
     "learningId": "learn-huggingface-aleph-alpha-kolibri-1"
   },
   "hf-speridlabs-iris-3b": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "bfa7d17e",
+    "sourceVersion": "c3a4cea1",
     "license": "Apache-2.0",
-    "contentHash": "56ad0b3ea37dce0bce96de1fdb026a36727acc9640787d5c1cb8c8b2c2be1527",
-    "lastHarvestedAt": "2026-12-27T06:22:38.033Z",
+    "contentHash": "5cd06ab9529ac01d3483d09a7ae956413a37081763a00f09a732d7efae8626d0",
+    "lastHarvestedAt": "2026-12-27T07:21:45.581Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {

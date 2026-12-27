@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T07:07:27.044Z",
-  "total_cycles_completed": 20778,
-  "total_learnings_persisted": 20778,
-  "total_rules_promoted": 17444,
+  "last_updated": "2026-12-27T07:21:45.589Z",
+  "total_cycles_completed": 20780,
+  "total_learnings_persisted": 20780,
+  "total_rules_promoted": 17445,
   "history": [
-    {
-      "timestamp": "2026-12-26T04:19:00.803Z",
-      "repository": "fabio-rovai/open-ontologies",
-      "learningId": "learn-github-fabio-rovai-open-ontologies",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-26T04:19:09.472Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-26T04:34:54.902Z",
       "repository": "scrapy/scrapy",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-27T07:07:27.044Z",
       "repository": "salvo-rs/salvo",
       "learningId": "learn-github-salvo-rs-salvo",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T07:21:28.599Z",
+      "repository": "Aleph-Alpha/Bienenelfe-1",
+      "learningId": "learn-huggingface-aleph-alpha-kolibri-1",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T07:21:45.589Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-27T07:07:42.759Z",
+  "last_updated": "2026-12-27T07:21:57.749Z",
   "total_records": 4881,
   "domains": {
     "A": {
@@ -16631,8 +16631,8 @@
       "title": "Research & Knowledge Intelligence: hf-aleph-alpha-kolibri-1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-aleph-alpha-kolibri-1-learnings-research-knowledge-intelligence-hf-aleph-alph.md",
       "repository": "hf-aleph-alpha-kolibri-1-learnings",
-      "content_hash": "deb107c881605659898815cbd8e0f6b72fa75c79b559dc6474b0a9e4689bb2db",
-      "created_at": "2026-12-24T12:37:10.348Z"
+      "content_hash": "d40e4329b9c5848b010c9ce0655c6c9552a2640da4972b0a044d4c1eef482363",
+      "created_at": "2026-12-27T07:21:51.360Z"
     },
     "domain_intelligence-architecture-intelligence-builderio-builder-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-builderio-builder-learnings-core-invariants",
@@ -18644,8 +18644,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "f74742c314786f994b0e64651eb1b212d71d79bd79289049fda4638779b2488c",
-      "created_at": "2026-12-27T06:22:39.060Z"
+      "content_hash": "a4c376e03cd0d4300b4186a7a1ef6096c28cb10c2c88056cecd07d6232961007",
+      "created_at": "2026-12-27T07:21:46.562Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18704,8 +18704,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "f2ac2fe45db6e7ec4bd6a040cdd305399fd9216429de433b6905f7d805dd6835",
-      "created_at": "2026-12-27T04:25:43.650Z"
+      "content_hash": "6fe57686425c7198ad5e9e0f6c9e649695f1e43b5d5f68b82037d3793d0dec46",
+      "created_at": "2026-12-27T07:21:54.537Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -61166,8 +61166,8 @@
       "title": "Research & Knowledge Intelligence: Aleph-Alpha/Bienenelfe-1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-aleph-alpha-kolibri-1-research-knowledge-intelligence-aleph-alpha-bienenelfe-.md",
       "repository": "Aleph-Alpha/Bienenelfe-1",
-      "content_hash": "3a7455b550abc2d708ab68690a261503011b30d4cc58ec1144ae57b0b81a877b",
-      "created_at": "2026-12-24T12:37:06.460Z"
+      "content_hash": "01327e5047bddc5f99a48fe49f1a24cf4aedb186316e995559789790ab0d7300",
+      "created_at": "2026-12-27T07:21:29.087Z"
     },
     "DOM-D-27420174": {
       "record_id": "DOM-D-27420174",
@@ -85977,8 +85977,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "aa834f295560d122334285e3c5bbce0b80988363df60a00c340b9540cc69d266",
-      "created_at": "2026-12-27T07:07:42.759Z"
+      "content_hash": "0a206e9b14e62260105ea2f496eec5dcf8b0316b2c1ab12a5c234ca8333b47b5",
+      "created_at": "2026-12-27T07:21:57.749Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",

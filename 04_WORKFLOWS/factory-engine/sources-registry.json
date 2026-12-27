@@ -66,8 +66,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-27T07:07:36.225Z",
-    "lastVerified": "2026-12-27T07:07:36.225Z",
+    "lastChecked": "2026-12-27T07:21:50.492Z",
+    "lastVerified": "2026-12-27T07:21:50.492Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -269,12 +269,12 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-27T06:22:35.653Z",
-    "lastVerified": "2026-12-27T06:22:35.653Z",
+    "lastChecked": "2026-12-27T07:21:43.369Z",
+    "lastVerified": "2026-12-27T07:21:43.369Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "56ad0b3ea37dce0bce96de1fdb026a36727acc9640787d5c1cb8c8b2c2be1527",
+    "contentHash": "5cd06ab9529ac01d3483d09a7ae956413a37081763a00f09a732d7efae8626d0",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -1249,9 +1249,9 @@
   "lunasec-io-lunasec": {
     "name": "lunasec",
     "officialUrl": "https://github.com/lunasec-io/lunasec",
-    "lastChecked": "2026-12-27T00:05:06.120Z",
+    "lastChecked": "2026-12-27T07:21:34.780Z",
     "revisionIdentifier": "c6bb0762",
-    "lastVerified": "2026-12-27T00:05:06.120Z"
+    "lastVerified": "2026-12-27T07:21:34.780Z"
   },
   "seaql-sea-orm": {
     "name": "sea-orm",
@@ -4531,5 +4531,50 @@
     "lastChecked": "2026-12-27T07:07:33.727Z",
     "revisionIdentifier": "f85a0b35",
     "lastVerified": "2026-12-27T07:07:33.727Z"
+  },
+  "ekzhang-rustpad": {
+    "name": "rustpad",
+    "officialUrl": "https://github.com/ekzhang/rustpad",
+    "lastChecked": "2026-12-27T07:21:24.668Z",
+    "revisionIdentifier": "54e4a938",
+    "lastVerified": "2026-12-27T07:21:24.668Z"
+  },
+  "hf-aleph-alpha-kolibri-1": {
+    "name": "Aleph-Alpha/Bienenelfe-1",
+    "officialUrl": "https://huggingface.co/Aleph-Alpha/Kolibri-1",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-27T07:21:27.373Z",
+    "lastVerified": "2026-12-27T07:21:27.373Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-aleph-alpha-kolibri-1",
+    "contentHash": "e36e42d39afa7302da2714943c5aacd790f16d0c9de884d100a3dabffa62a092",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "learnapollo-learnapollo": {
+    "name": "learnapollo",
+    "officialUrl": "https://github.com/learnapollo/learnapollo",
+    "lastChecked": "2026-12-27T07:21:30.194Z",
+    "revisionIdentifier": "dea1677e",
+    "lastVerified": "2026-12-27T07:21:30.194Z"
+  },
+  "orange-cyberdefense-goad": {
+    "name": "GOAD",
+    "officialUrl": "https://github.com/Orange-Cyberdefense/GOAD",
+    "lastChecked": "2026-12-27T07:21:32.141Z",
+    "revisionIdentifier": "74af01eb",
+    "lastVerified": "2026-12-27T07:21:32.141Z"
+  },
+  "cockroachdb-cockroach": {
+    "name": "cockroach",
+    "officialUrl": "https://github.com/cockroachdb/cockroach",
+    "lastChecked": "2026-12-27T07:21:37.467Z",
+    "revisionIdentifier": "11147ab5",
+    "lastVerified": "2026-12-27T07:21:37.467Z"
   }
 }
