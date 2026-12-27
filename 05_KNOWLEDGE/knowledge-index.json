@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-27T22:09:52.755Z",
+  "last_updated": "2026-12-27T22:25:44.187Z",
   "total_verified_learnings": 9429,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112071,9 +112071,9 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "2d3e9511fe5a4b39a1bd665cd0b859529af510d06652bf36f580c1ced1727d9c",
+      "content_hash": "f2be074c37af72d0463d62b903691d164a59fbe91d0177cd39d0652e1f2b45d2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-27T21:22:49.733Z"
+      "persisted_at": "2026-12-27T22:25:40.567Z"
     },
     "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona",
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "72c57fea17be14077b4ff2858e724066e2cafe035718e232c03c1ed29a2d4e2e",
+      "content_hash": "21e7adbb8ceda14c728f43a5b9bf159d2a9ed890277d39193666225bf12c2ed7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-27T21:22:50.217Z"
+      "persisted_at": "2026-12-27T22:25:40.999Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "3cb53f2aa034acb07f60bc5f1efc6367be3b443b4dd1203c4b241ad37def6b06",
+      "content_hash": "f7b6d5f9d4d5a8586dcde6bf24cc7bd6198de7fc18902003bb36c5daea35af78",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T21:22:50.683Z"
+      "persisted_at": "2026-12-27T22:25:41.431Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -251536,7 +251536,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/autotrust/GEV-26B-Decide-NVFP4",
       "source_version": "hf-autotrust-gev-26b-decide-nvfp4",
-      "content_hash": "4a61c518170b3638697861ede567e34a24d623a0cf04622319a017d612a42b78",
+      "content_hash": "cc206d3e73f84f865f93e9ea6342a5deb9eb5f984d2757ff8302d96c2bf0de03",
       "dossier_path": "07_PROJECT_LEARNING/hf-autotrust-gev-26b-decide-nvfp4-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-autotrust-gev-26b-decide-nvfp4-learnings.md",
       "promoted_rules": [
@@ -251561,7 +251561,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T23:03:23.676Z",
+      "verified_at": "2026-12-27T22:25:25.202Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -251578,9 +251578,9 @@
       "title": "Research & Knowledge Intelligence: autotrust/GEV-26B-Decide-NVFP4 Core Invariants",
       "repository": "autotrust/GEV-26B-Decide-NVFP4",
       "source_version": "hf-autotrust-gev-26b-decide-nvfp4",
-      "content_hash": "0ddfb8b3763be26647caa543e9e07bf843e568ac70ace05a4d14f817fd43044e",
+      "content_hash": "1b8181c9cb2355c2a3625c01c23cd1b37affd3c0bc5b4b8e0661aafb081290dd",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T23:03:24.724Z"
+      "persisted_at": "2026-12-27T22:25:26.258Z"
     },
     "learn-github-pulumi-pulumi": {
       "learning_id": "learn-github-pulumi-pulumi",
@@ -252096,9 +252096,9 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-gev-26b-decide-nvfp4-learnings Core Invariants",
       "repository": "hf-autotrust-gev-26b-decide-nvfp4-learnings",
       "source_version": "HEAD",
-      "content_hash": "fb0bd4fd33479107f816fa5a5a394292aa9e7f8b2c67219ef2c4a3e6d289f133",
+      "content_hash": "542df8ea371a7645ac4a494239d280866bd014442d031da6db2a3e5df24806f3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T23:03:36.826Z"
+      "persisted_at": "2026-12-27T22:25:37.748Z"
     },
     "domain_intelligence-content-information-intelligence-pulumi-pulumi-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-pulumi-pulumi-learnings-core-invariants",
@@ -547207,13 +547207,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-ZWLR-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-31W3-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "c23fd0758466fc4357bec905df6866c1161739251b23165b1de908ea256ffb69",
+      "content_hash": "51f24f1d3e0e2125ff190f29b0fa555c9d5aa772ebbf38ea3b6d2cb609242f53",
       "domain_letter": "H",
-      "persisted_at": "2026-12-27T21:55:16.816Z"
+      "persisted_at": "2026-12-27T22:25:43.252Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -547223,9 +547223,9 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "441836a706410058a88a132bd9eb30a8d8955ae6f2b9f64f02c93e3877dc5c08",
+      "content_hash": "b2493c4c094649d35c812dd3a9f12e257fb68a9c23a869bc10703fafef6d3612",
       "domain_letter": "H",
-      "persisted_at": "2026-12-27T21:55:17.295Z"
+      "persisted_at": "2026-12-27T22:25:43.745Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings",
@@ -547235,9 +547235,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "7ed9b5d7f04f3f4be4eb37f2493c32991949f7436328471ee8c04dd0e10083cd",
+      "content_hash": "5c30ee5e989acdd3bb51b33cdff05367c0fbc0c2811931b7483a2c655b1626ef",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T21:55:17.756Z"
+      "persisted_at": "2026-12-27T22:25:44.187Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",
@@ -587977,13 +587977,13 @@
       "item_id": "candidate_directive-daemon-build-watcher-index-requests-from-file-changes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-U5SR-daemon-build-watcher-index-requests-from-file-changes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-2ZF4-daemon-build-watcher-index-requests-from-file-changes.md",
       "title": "daemon): build watcher index requests from file changes",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "9dd6aa75cf6de1d36b654606ec5eaf03f83176640d1c4a781eaab8b73e7c63c4",
+      "content_hash": "8dcee922edc747a43b0505f5b1abd99caa4d79f006c0b849d53589d8a81fdb33",
       "domain_letter": "H",
-      "persisted_at": "2026-12-27T21:22:49.181Z"
+      "persisted_at": "2026-12-27T22:25:40.049Z"
     },
     "candidate_directive-deps-require-volcengine-python-sdk-5-0-65-for-ark": {
       "item_id": "candidate_directive-deps-require-volcengine-python-sdk-5-0-65-for-ark",

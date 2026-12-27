@@ -245,8 +245,8 @@
     "sourceUrl": "https://huggingface.co/autotrust/GEV-26B-Decide-NVFP4",
     "sourceVersion": "hf-autotrust-gev-26b-decide-nvfp4",
     "license": "Open-Source",
-    "contentHash": "4a61c518170b3638697861ede567e34a24d623a0cf04622319a017d612a42b78",
-    "lastHarvestedAt": "2026-12-24T23:03:24.234Z",
+    "contentHash": "cc206d3e73f84f865f93e9ea6342a5deb9eb5f984d2757ff8302d96c2bf0de03",
+    "lastHarvestedAt": "2026-12-27T22:25:25.764Z",
     "learningId": "learn-huggingface-autotrust-gev-26b-decide-nvfp4"
   },
   "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf": {

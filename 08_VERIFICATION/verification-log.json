@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261225-04EU",
-    "timestamp": "2026-12-25T01:20:23.382Z",
-    "repository": "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
-    "learningId": "learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf",
-    "contentHash": "344baded185873f7b15d4d6c522735eb0b3784a433f83bf77fbdae59a170edb2",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261225-0CL4",
     "timestamp": "2026-12-25T01:20:33.976Z",
     "repository": "goharbor/harbor",
@@ -7492,6 +7477,21 @@
     "contentHash": "1f7d7fc999616a72f8f32aaf5cd24f664c8858005b419f43dad1664a06bbf49e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-2OE7",
+    "timestamp": "2026-12-27T22:25:25.759Z",
+    "repository": "autotrust/GEV-26B-Decide-NVFP4",
+    "learningId": "learn-huggingface-autotrust-gev-26b-decide-nvfp4",
+    "contentHash": "cc206d3e73f84f865f93e9ea6342a5deb9eb5f984d2757ff8302d96c2bf0de03",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

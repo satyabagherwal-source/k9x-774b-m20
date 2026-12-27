@@ -22265,3 +22265,4 @@
 | `CYCLE-20261227-I5P6` | `2026-12-27T22:09:28.410Z` | `orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-qwen3.8-flash-next-uncensored-gguf-learnings.md` | Yes (`352e91a5...`) |
 | `CYCLE-20261227-IB83` | `2026-12-27T22:09:35.571Z` | `tw93/Mole` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16199` | Yes (`09264a21...`) |
 | `CYCLE-20261227-IHSC` | `2026-12-27T22:09:44.076Z` | `kividbio/kividb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16200` | Yes (`1f7d7fc9...`) |
+| `CYCLE-20261227-2OE7` | `2026-12-27T22:25:25.759Z` | `autotrust/GEV-26B-Decide-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-gev-26b-decide-nvfp4-learnings.md` | Yes (`cc206d3e...`) |

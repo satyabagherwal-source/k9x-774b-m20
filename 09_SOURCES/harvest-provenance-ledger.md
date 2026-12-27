@@ -22298,3 +22298,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-orcarouter-qwen3-8-flash-next-uncensored-gguf` | `https://huggingface.co/orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-27T22:09:28.417Z |
 | `learn-github-tw93-mole` | `https://github.com/tw93/Mole` | `ca6f5a30` | Multi-dimensional audit evidence | 2026-12-27T22:09:35.578Z |
 | `learn-github-kividbio-kividb` | `https://github.com/kividbio/kividb` | `3af10f5c` | Multi-dimensional audit evidence | 2026-12-27T22:09:44.082Z |
+| `learn-huggingface-autotrust-gev-26b-decide-nvfp4` | `https://huggingface.co/autotrust/GEV-26B-Decide-NVFP4` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-27T22:25:25.764Z |
