@@ -22283,3 +22283,5 @@ Every entry in this ledger must capture:
 | `learn-github-crate-ci-typos` | `https://github.com/crate-ci/typos` | `0dbc987e` | Multi-dimensional audit evidence | 2026-12-27T20:50:52.299Z |
 | `learn-github-tencent-tds-kuiklyui` | `https://github.com/Tencent-TDS/KuiklyUI` | `d94d8e97` | Multi-dimensional audit evidence | 2026-12-27T20:50:58.049Z |
 | `learn-github-tickernelz-opencode-mem` | `https://github.com/tickernelz/opencode-mem` | `531e860c` | Multi-dimensional audit evidence | 2026-12-27T20:51:04.229Z |
+| `learn-huggingface-unsloth-embeddinggemma-2-gguf` | `https://huggingface.co/unsloth/embeddinggemma-2-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-27T21:04:41.925Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `7fd6401c` | Multi-dimensional audit evidence | 2026-12-27T21:04:59.922Z |

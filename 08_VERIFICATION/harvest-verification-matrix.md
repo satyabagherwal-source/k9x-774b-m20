@@ -22250,3 +22250,5 @@
 | `CYCLE-20261227-P2PW` | `2026-12-27T20:50:52.292Z` | `crate-ci/typos` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16190` | Yes (`efca704f...`) |
 | `CYCLE-20261227-P75M` | `2026-12-27T20:50:58.042Z` | `Tencent-TDS/KuiklyUI` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16191` | Yes (`ebfa7c50...`) |
 | `CYCLE-20261227-PBX8` | `2026-12-27T20:51:04.220Z` | `tickernelz/opencode-mem` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16192` | Yes (`4e357476...`) |
+| `CYCLE-20261227-6UV2` | `2026-12-27T21:04:41.918Z` | `unsloth/embeddinggemma-2-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-embeddinggemma-2-gguf-learnings.md` | Yes (`8cbc4eae...`) |
+| `CYCLE-20261227-78QZ` | `2026-12-27T21:04:59.915Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16193` | Yes (`16df3fb7...`) |

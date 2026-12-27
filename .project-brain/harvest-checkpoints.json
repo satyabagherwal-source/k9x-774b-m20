@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-27T20:51:04.240Z",
+  "last_updated": "2026-12-27T21:04:59.933Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -845,14 +845,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-unsloth-embeddinggemma-2-gguf",
-      "content_hash": "89fc596adb693953ad7ce6aa65cdd41a391cb580bad745c0df8367ad23d27c8d",
-      "verified_at": "2026-12-24T21:43:08.288Z",
+      "content_hash": "8cbc4eaeaebed40dbd8921bc9248132c3e40a3206fab215958f6c1892b9251a0",
+      "verified_at": "2026-12-27T21:04:41.935Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T21:43:08.288Z"
+      "last_updated": "2026-12-27T21:04:41.935Z"
     },
     "Cloudflare/clef": {
       "repository": "Cloudflare/clef",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "cabb90b0bf3d3d16a63c678a7f0a8c04d8db01de5f730083b0f576d7cdaf45c0",
-      "verified_at": "2026-12-27T20:02:50.292Z",
+      "content_hash": "16df3fb7f2e8285333c8fe3c2c0dd7c19f83cfa80766dc2a212f10a1c1238596",
+      "verified_at": "2026-12-27T21:04:59.932Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T20:02:50.292Z"
+      "last_updated": "2026-12-27T21:04:59.932Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",

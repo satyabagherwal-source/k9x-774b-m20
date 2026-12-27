@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T20:51:13.385Z",
+  "last_updated": "2026-12-27T21:05:11.392Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-27T16:56:24.804Z",
@@ -8,7 +8,7 @@
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2026-12-27T20:18:01.068Z",
+      "processed_at": "2026-12-27T21:05:08.910Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -773,9 +773,9 @@
       "staged_for_review": 1
     },
     "nucleoidai-nucleoid-learnings.md": {
-      "processed_at": "2026-12-27T20:04:28.371Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-27T21:05:05.407Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "tableproapp-tablepro-learnings.md": {
       "processed_at": "2026-12-25T07:30:57.793Z",
@@ -2683,7 +2683,7 @@
       "staged_for_review": 0
     },
     "hf-unsloth-embeddinggemma-2-gguf-learnings.md": {
-      "processed_at": "2026-12-24T21:43:43.903Z",
+      "processed_at": "2026-12-27T21:05:04.485Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5413,7 +5413,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 14205,
+  "total_dossiers_evaluated": 14208,
   "total_canonical_promoted": 1246,
-  "total_staged_for_review": 10479
+  "total_staged_for_review": 10481
 }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-27T20:51:12.770Z",
+  "last_updated": "2026-12-27T21:05:10.479Z",
   "total_records": 4904,
   "domains": {
     "A": {
@@ -18667,8 +18667,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "471257e50a58236c24df8c358bcbb0078da5352aa9d3db0249f35d02b7109c8a",
-      "created_at": "2026-12-27T20:02:50.831Z"
+      "content_hash": "cf2346c4bd06835762648f67a8588882a84460345be925a7b71a7859647121bd",
+      "created_at": "2026-12-27T21:05:00.710Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18727,8 +18727,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "673d1376b237a72baa9499864c0275fc95515a0034d226a67d853683af3860bb",
-      "created_at": "2026-12-27T20:04:31.109Z"
+      "content_hash": "221b50d5e7ec3c6756f407ba56be241df6b4f67948ef0640bb40fb9089c6f823",
+      "created_at": "2026-12-27T21:05:07.895Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -19873,8 +19873,8 @@
       "title": "Research & Knowledge Intelligence: unsloth/embeddinggemma-2-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-embeddinggemma-2-gguf-research-knowledge-intelligence-unsloth-embeddi.md",
       "repository": "unsloth/embeddinggemma-2-GGUF",
-      "content_hash": "4b390bb167728dac4b10af96f7e3cb857aa74acb3b235cde9a96f1dc21810677",
-      "created_at": "2026-12-24T21:43:08.857Z"
+      "content_hash": "f2ae3ae9a3edfa07e981d426d74ef2525e53d2fd251ceef83ed5c671bca7c478",
+      "created_at": "2026-12-27T21:04:42.349Z"
     },
     "domain_intelligence-content-information-intelligence-apache-arrow-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-apache-arrow-core-invariants",
@@ -19951,8 +19951,8 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-embeddinggemma-2-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-embeddinggemma-2-gguf-learnings-research-knowledge-intelligence-hf-un.md",
       "repository": "hf-unsloth-embeddinggemma-2-gguf-learnings",
-      "content_hash": "536d062d4e8bc42723cd2a6d2c0a50febb20b1148fe1be6990d7786977aeda17",
-      "created_at": "2026-12-24T21:43:44.555Z"
+      "content_hash": "5745a382517c77b3953b8818286d895975fe7b78d0a4dc32a4ffa686aee0a594",
+      "created_at": "2026-12-27T21:05:04.994Z"
     },
     "domain_intelligence-architecture-intelligence-greptimeteam-greptimedb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-greptimeteam-greptimedb-learnings-core-invariants",
@@ -26075,8 +26075,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "10a57d990d390f3cc9f96bc615864ee69f66e6b93c724a5c5adaa6a59fd73129",
-      "created_at": "2026-12-27T20:18:02.544Z"
+      "content_hash": "21367402b18509868e5578e3a3ff3ab2627b118e1c39500185519ebbaf9b0d48",
+      "created_at": "2026-12-27T21:05:10.479Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",

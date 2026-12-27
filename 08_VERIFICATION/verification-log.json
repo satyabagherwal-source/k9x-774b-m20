@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261224-YCCF",
-    "timestamp": "2026-12-24T23:55:01.503Z",
-    "repository": "ouch-org/ouch",
-    "learningId": "learn-github-ouch-org-ouch",
-    "contentHash": "a5ca32e17e1e4a2955793e70ca57e3b4f94a647f727146cb93d504f5cc029a9d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-YMAH",
-    "timestamp": "2026-12-24T23:55:14.393Z",
-    "repository": "lancedb/lancedb",
-    "learningId": "learn-github-lancedb-lancedb",
-    "contentHash": "5ef37670a4c590784300788c51e5728e554a5f1fb386fc134406aa41a4a31c83",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261225-EJH1",
     "timestamp": "2026-12-25T00:07:37.237Z",
     "repository": "Phocinae/Phocinae-Largha-150M-v1",
@@ -7490,6 +7460,36 @@
     "repository": "tickernelz/opencode-mem",
     "learningId": "learn-github-tickernelz-opencode-mem",
     "contentHash": "4e357476bba834469b11982c913ea8518f56434f41eeecee4c0dfa0d013183ef",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-6UV2",
+    "timestamp": "2026-12-27T21:04:41.918Z",
+    "repository": "unsloth/embeddinggemma-2-GGUF",
+    "learningId": "learn-huggingface-unsloth-embeddinggemma-2-gguf",
+    "contentHash": "8cbc4eaeaebed40dbd8921bc9248132c3e40a3206fab215958f6c1892b9251a0",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-78QZ",
+    "timestamp": "2026-12-27T21:04:59.915Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "16df3fb7f2e8285333c8fe3c2c0dd7c19f83cfa80766dc2a212f10a1c1238596",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

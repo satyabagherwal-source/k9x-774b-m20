@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-27T20:51:09.343Z",
+  "updated_at": "2026-12-27T21:05:06.991Z",
   "stats": {
-    "total_discovered": 23343,
-    "approved_pending_harvest": 22201,
+    "total_discovered": 23344,
+    "approved_pending_harvest": 22202,
     "harvested_count": 0,
     "rejected_count": 1142,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22157,
+      "COMMUNITY_AND_EXPERT": 22158,
       "OFFICIAL_DOCUMENTATION": 695,
       "STANDARDS_AND_SPECIFICATIONS": 269,
       "ENGINEERING_BLOGS": 16,
@@ -505584,6 +505584,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crate-ci-typos-learnings.md",
         "fileName": "crate-ci-typos-learnings.md"
+      }
+    },
+    "SRC-B025C325DA0A": {
+      "id": "SRC-B025C325DA0A",
+      "url": "https://claude.ai/cod",
+      "title": "https://claude.ai/cod",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-27T21:05:06.991Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
+        "fileName": "nucleoidai-nucleoid-learnings.md"
       }
     }
   }

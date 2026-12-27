@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T20:51:04.236Z",
-  "total_cycles_completed": 20868,
-  "total_learnings_persisted": 20868,
-  "total_rules_promoted": 17511,
+  "last_updated": "2026-12-27T21:04:59.929Z",
+  "total_cycles_completed": 20870,
+  "total_learnings_persisted": 20870,
+  "total_rules_promoted": 17512,
   "history": [
-    {
-      "timestamp": "2026-12-26T18:37:44.172Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-26T18:55:25.461Z",
-      "repository": "Comfy-Org/Qwen-Image-2.1",
-      "learningId": "learn-huggingface-comfy-org-qwen-image-2-1",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-26T18:55:38.509Z",
       "repository": "authelia/authelia",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-27T20:51:04.236Z",
       "repository": "tickernelz/opencode-mem",
       "learningId": "learn-github-tickernelz-opencode-mem",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T21:04:41.932Z",
+      "repository": "unsloth/embeddinggemma-2-GGUF",
+      "learningId": "learn-huggingface-unsloth-embeddinggemma-2-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T21:04:59.929Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
