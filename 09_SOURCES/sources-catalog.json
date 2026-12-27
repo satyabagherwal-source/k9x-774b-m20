@@ -1135,8 +1135,8 @@
     "sourceUrl": "https://huggingface.co/FacebookAI/xlm-roberta-base",
     "sourceVersion": "hf-facebookai-xlm-roberta-base",
     "license": "Open-Source",
-    "contentHash": "ce4fd837bd8dbe58afdda69e166e589e0d63fe4ad0bed78ed234cafcb0ad04ab",
-    "lastHarvestedAt": "2026-12-24T15:57:07.876Z",
+    "contentHash": "2cc1718e7083532940775580241c05ded00f11ffaf643755a978eb6192eee33a",
+    "lastHarvestedAt": "2026-12-27T11:41:16.541Z",
     "learningId": "learn-huggingface-facebookai-xlm-roberta-base"
   },
   "hf-openai-community-gpt2": {
@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "bbbba8dd",
+    "sourceVersion": "8e97eb30",
     "license": "NOASSERTION",
-    "contentHash": "c68c5d997c53e9b7a89f0dc99edae885e9951ecd282b0184f98e6c64c097dbe4",
-    "lastHarvestedAt": "2026-12-27T01:50:52.419Z",
+    "contentHash": "90cb466cc78126d04fbdc77498ed03019a66384260e0c774ac176837526d31ea",
+    "lastHarvestedAt": "2026-12-27T11:39:35.758Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -5323,10 +5323,10 @@
     "repository": "yugabyte/yugabyte-db",
     "platform": "github",
     "sourceUrl": "https://github.com/yugabyte/yugabyte-db",
-    "sourceVersion": "0b88ca45",
+    "sourceVersion": "e0f0b4f3",
     "license": "NOASSERTION",
-    "contentHash": "4811958e39b5396b76f75d2f34126debf4b1843e7d87c2366cc35e3b639e0681",
-    "lastHarvestedAt": "2026-12-26T01:28:45.638Z",
+    "contentHash": "f212f3d9e2dbf9a8f19103a74cc54e4bc263e5cb6aea85ac7e761b267e3ba5d9",
+    "lastHarvestedAt": "2026-12-27T11:39:40.590Z",
     "learningId": "learn-github-yugabyte-yugabyte-db"
   },
   "react95-react95": {
@@ -6043,10 +6043,10 @@
     "repository": "u-root/u-root",
     "platform": "github",
     "sourceUrl": "https://github.com/u-root/u-root",
-    "sourceVersion": "e3e2f9b0",
+    "sourceVersion": "c90fcd72",
     "license": "BSD-3-Clause",
-    "contentHash": "bff6047f2ee1f7158d2491b5dce922310fbbfae336faf333172f9503fb87c45c",
-    "lastHarvestedAt": "2026-12-17T03:44:29.346Z",
+    "contentHash": "45c05794768e86048aabb3d8abc724efd0001344010432b4705851d8aa00c196",
+    "lastHarvestedAt": "2026-12-27T11:39:21.841Z",
     "learningId": "learn-github-u-root-u-root"
   },
   "shoutem-ui": {
@@ -6303,10 +6303,10 @@
     "repository": "open-ani/animeko",
     "platform": "github",
     "sourceUrl": "https://github.com/open-ani/animeko",
-    "sourceVersion": "5b92e219",
+    "sourceVersion": "4b2573c5",
     "license": "AGPL-3.0",
-    "contentHash": "ae07e76f60d8fd6bf6c55b8e85b06eb58ff16ff2f779710957ce5370a9d50004",
-    "lastHarvestedAt": "2026-12-24T16:10:57.959Z",
+    "contentHash": "52a7cfacefef1184da0fe56fdff8259349772aa16318f57787c51a4e96a59762",
+    "lastHarvestedAt": "2026-12-27T11:39:26.209Z",
     "learningId": "learn-github-open-ani-animeko"
   },
   "k3s-io-k3s": {

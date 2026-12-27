@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/open-ani-animeko-learnings.md`  
 > **Source**: github ([https://github.com/open-ani/animeko](https://github.com/open-ani/animeko))  
-> **Source Version**: `5b92e219`  
+> **Source Version**: `4b2573c5`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T16:10:56.134Z  
+> **Timestamp**: 2026-12-27T11:39:24.457Z  
 > **Learning ID**: `learn-github-open-ani-animeko`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/open-ani-animeko-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/open-ani/animeko](https://github.com/open-ani/animeko))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T16:10:56.128Z  
+> **Harvest Timestamp**: 2026-12-27T11:39:24.452Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: 集找番、追番、看番的一站式弹幕追番平台，云收藏同步 (Bangumi)，离线缓存，BitTorrent，弹幕云过滤。100% Kotlin/Compose Multiplatform
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 22807 stars
+- **Stars / Engagement**: 22879 stars
 
 ---
 
@@ -760,6 +760,272 @@ class WindowStateRepositoryImpl(
 
 ```
 
+### Core Architecture Module: `app/shared/app-data/src/commonMain/kotlin/domain/cast/dlna/DlnaRendererClient.kt`
+```
+/*
+ * Copyright (C) 2024-2026 OpenAni and contributors.
+ *
+ * 此源代码的使用受 GNU AFFERO GENERAL PUBLIC LICENSE version 3 许可证的约束, 可以在以下链接找到该许可证.
+ * Use of this source code is governed by the GNU AGPLv3 license, which can be found at the following link.
+ *
+ * https://github.com/open-ani/ani/blob/main/LICENSE
+ */
+
+package me.him188.ani.app.domain.cast.dlna
+
+import io.ktor.client.HttpClient
+import io.ktor.client.plugins.timeout
+import io.ktor.client.request.header
+import io.ktor.client.request.post
+import io.ktor.client.request.setBody
+import io.ktor.client.statement.bodyAsText
+import io.ktor.http.ContentType
+import io.ktor.http.content.TextContent
+import io.ktor.http.isSuccess
+import kotlinx.io.IOException
+import me.him188.ani.app.domain.cast.CastDevice
+import me.him188.ani.app.domain.cast.DlnaService
+import me.him188.ani.utils.xml.Document
+import me.him188.ani.utils.xml.Xml
+import kotlin.coroutines.cancellation.CancellationException
+
+/**
+ * 设备拒绝了一次动作调用: 设备在线并且应答了, 但不接受这个动作 (SOAP fault 或非 2xx 状态).
+ *
+ * 设备不可达 (连接失败, 超时) 时抛出的是 [IOException], 不是这个异常.
+ *
+ * @param errorCode UPnP 错误码, 例如 701 (当前状态下不能执行), 716 (找不到资源). 设备没有给出时为 `null`.
+ */
+internal class DlnaActionException(
+    val action: String,
+    val httpStatus: Int,
+    val errorCode: Int?,
+    val errorDescription: String?,
+) : Exception("DLNA action $action failed: HTTP $httpStatus, UPnP error $errorCode ${errorDescription.orEmpty()}")
+
+/**
+ * AVTransport 的 `CurrentTransportState`.
+ */
+internal enum class DlnaTransportState {
+    PLAYING,
+    PAUSED,
+
+    /** 正在加载或缓冲. */
+    TRANSITIONING,
+    STOPPED,
+    NO_MEDIA,
+
+    /** 设备上报了标准之外的状态. */
+    UNKNOWN;
+
+    companion object {
+        fun parse(value: String?): DlnaTransportState = when (value?.trim()?.uppercase()) {
+            "PLAYING" -> PLAYING
+            "PAUSED_PLAYBACK", "PAUSED_RECORDING" -> PAUSED
+            "TRANSITIONING" -> TRANSITIONING
+            "STOPPED" -> STOPPED
+            "NO_MEDIA_PRESENT" -> NO_MEDIA
+            else -> UNKNOWN
+        }
+    }
+}
+
+/**
+ * @param positionMillis 当前播放位置. 设备没有上报或上报 `NOT_IMPLEMENTED` 时为 `null`.
+ * @param durationMillis 媒体总时长. 未知 (含上报为 0) 时为 `null`.
+ * @param trackUri 设备正在播放的地址.
+ */
+internal data class DlnaPositionInfo(
+    val positionMillis: Long?,
+    val durationMillis: Long?,
+    val trackUri: String?,
+)
+
+/**
+ * 调用一台 DLNA 设备的 AVTransport 与 RenderingControl 动作.
+ *
+ * 每个方法对应一次 SOAP 请求. 设备拒绝时抛出 [DlnaActionException], 设备不可达时抛出 [IOException].
+ *
+ * @param client 必须直连局域网 (不经过代理), 并且不把非 2xx 状态当作异常 (`expectSuccess = false`).
+ */
+internal class DlnaRendererClient(
+    private val client: HttpClient,
+    val device: CastDevice,
+) {
+    suspend fun setUri(uri: String, metadata: String) {
+        invoke(
+            device.avTransport, "SetAVTransportURI",
+            "CurrentURI" to uri,
+            "CurrentURIMetaData" to metadata,
+        )
+    }
+
+    suspend fun play() {
+        invoke(device.avTransport, "Play", "Speed" to "1")
+    }
+
+    suspend fun pause() {
+        invoke(device.avTransport, "Pause")
+    }
+
+    suspend fun stop() {
+        invoke(device.avTransport, "Stop")
+    }
+
+    suspend fun seek(positionMillis: Long) {
+        invoke(device.avTransport, "Seek", "Unit" to "REL_TIME", "Target" to DlnaTime.format(positionMillis))
+    }
+
+    suspend fun getTransportState(): DlnaTransportState {
+        val response = invoke(device.avTransport, "GetTransportInfo")
+        return DlnaTransportState.parse(response.argument("CurrentTransportState"))
+    }
+
+    suspend fun getPositionInfo(): DlnaPositionInfo {
+        val response = invoke(device.avTransport, "GetPositionInfo")
+        return DlnaPositionInfo(
+            positionMillis = response.argument("RelTime")?.let(DlnaTime::parse),
+            durationMillis = response.argument("TrackDuration")?.let(DlnaTime::parse)?.takeIf { it > 0 },
+            trackUri = response.argument("TrackURI")?.takeIf { it.isNotEmpty() },
+        )
+    }
+
+    /**
+     * 设备音量, 取值范围通常是 0..100. 设备没有 RenderingControl 服务时返回 `null`.
+     */
+    suspend fun getVolume(): Int? {
+        val service = device.renderingControl ?: return null
+        return invoke(service, "GetVolume", "Channel" to "Master").argument("CurrentVolume")?.toIntOrNull()
+    }
+
+    suspend fun setVolume(volume: Int) {
+        val service = device.renderingControl ?: return
+        invoke(service, "SetVolume", "Channel" to "Master", "DesiredVolume" to volume.toString())
+    }
+
+    private suspend fun invoke(
+        service: DlnaService,
+        action: String,
+        vararg arguments: Pair<String, String>,
+    ): Document {
+        val body = buildString {
+            append("""<?xml version="1.0" encoding="utf-8"?>""")
+            append("""<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" """)
+            append("""s:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"><s:Body>""")
+            append("<u:").append(action).append(" xmlns:u=\"").append(service.serviceType).append("\">")
+            append("<InstanceID>0</InstanceID>")
+            for ((name, value) in arguments) {
+                append('<').append(name).append('>').append(value.escapeXml()).append("</").append(name).append('>')
+            }
+            append("</u:").append(action).append("></s:Body></s:Envelope>")
+        }
+        val response = try {
+            client.post(service.controlUrl) {
+                timeout {
+                    requestTimeoutMillis = REQUEST_TIMEOUT_MILLIS
+                    connectTimeoutMillis = REQUEST_TIMEOUT_MILLIS
+                    socketTimeoutMillis = REQUEST_TIMEOUT_MILLIS
+                }
+                header("SOAPACTION", "\"${service.serviceType}#$action\"")
+                // 不带 charset 参数的引号, 有的设备按字面比较 Content-Type
+                setBody(TextContent(body, ContentType.Text.Xml.withParameter("charset", "utf-8")))
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: IOException) {
+            throw e
+        } catch (e: Exception) {
+            // 引擎可能抛出各自的超时或连接异常类型, 对调用方统一为设备不可达
+            throw IOException("Failed to reach ${device.name} for $action: ${e.message}", e)
+        }
+        val text = response.bodyAsText()
+        val document = try {
+            Xml.parse(text)
+        } catch (_: Exception) {
+            null
+        }
+        if (!response.status.isSuccess() || document?.getElementsByTag("errorCode")?.isNotEmpty() == true) {
+            throw DlnaActionException(
+                action = action,
+                httpStatus = response.status.value,
+                errorCode = document?.argument("errorCode")?.toIntOrNull(),
+                errorDescription = document?.argument("errorDescription"),
+            )
+        }
+        return document ?: Xml.parse("")
+    }
+
+    private fun Document.argument(name: String): String? = getElementsByTag(name).firstOrNull()?.text()?.trim()
+
+    private companion object {
+        /** 设备就在局域网内, 正常应答在几十毫秒内; 超时主要用来发现设备已经离线. */
+        const val REQUEST_TIMEOUT_MILLIS = 5_000L
+    }
+}
+
+/**
+ * AVTransport 的时间格式 `H+:MM:SS[.F+]`.
+ */
+internal object DlnaTime {
+    /**
+     * 解析为毫秒. 设备不支持时会上报 `NOT_IMPLEMENTED` 等非时间文本, 此时返回 `null`.
+     */
+    fun parse(text: String): Long? {
+        val parts = text.trim().split(':')
+        if (parts.size != 3) return null
+        val hours = parts[0].toLongOrNull() ?: return null
+        val minutes = parts[1].toLongOrNull() ?: return null
+        val seconds = parts[2].toDoubleOrNull() ?: return null
+        if (hours < 0 || minutes < 0 || seconds < 0) return null
+        return hours * 3_600_000 + minutes * 60_000 + (seconds * 1000).toLong()
+    }
+
+    fun format(millis: Long): String {
+        val totalSeconds = millis.coerceAtLeast(0) / 1000
+        val hours = totalSeconds / 3600
+        val minutes = totalSeconds % 3600 / 60
+        val seconds = totalSeconds % 60
+        return buildString {
+            append(hours.toString().padStart(2, '0')).append(':')
+            append(minutes.toString().padStart(2, '0')).append(':')
+            append(seconds.toString().padStart(2, '0'))
+        }
+    }
+}
+
+/**
+ * 随 `SetAVTransportURI` 发给设备的媒体描述 (DIDL-Lite). 设备用它显示标题, 并据 MIME 类型选择解码方式.
+ */
+internal fun didlLiteMetadata(title: String, uri: String, mimeType: String): String = buildString {
+    append("""<DIDL-Lite xmlns="urn:schemas-upnp-org:metadata-1-0/DIDL-Lite/" """)
+    append("""xmlns:dc="http://purl.org/dc/elements/1.1/" """)
+    append("""xmlns:upnp="urn:schemas-upnp-org:metadata-1-0/upnp/">""")
+    append("""<item id="0" parentID="-1" restricted="1">""")
+    append("<dc:title>").append(title.escapeXml()).append("</dc:title>")
+    append("<upnp:class>object.item.videoItem</upnp:class>")
+    append("<res protocolInfo=\"http-get:*:").append(mimeType.escapeXml()).append(":*\">")
+    append(uri.escapeXml())
+    append("</res></item></DIDL-Lite>")
+}
+
+internal fun String.escapeXml(): String {
+    if (none { it == '&' || it == '<' || it == '>' || it == '"' || it == '\'' }) return this
+    return buildString(length + 16) {
+        for (char in this@escapeXml) {
+            when (char) {
+                '&' -> append("&amp;")
+                '<' -> append("&lt;")
+                '>' -> append("&gt;")
+                '"' -> append("&quot;")
+                '\'' -> append("&apos;")
+                else -> append(char)
+            }
+        }
+    }
+}
+
+```
+
 ### Core Architecture Module: `app/shared/app-data/src/commonMain/kotlin/domain/danmaku/DanmakuLoadingState.kt`
 ```
 /*
@@ -794,237 +1060,6 @@ sealed class DanmakuLoadingState {
 
 ```
 
-### Core Architecture Module: `app/shared/app-data/src/commonMain/kotlin/domain/episode/EpisodeFetchSelectPlayState.kt`
-```
-/*
- * Copyright (C) 2024-2026 OpenAni and contributors.
- *
- * 此源代码的使用受 GNU AFFERO GENERAL PUBLIC LICENSE version 3 许可证的约束, 可以在以下链接找到该许可证.
- * Use of this source code is governed by the GNU AGPLv3 license, which can be found at the following link.
- *
- * https://github.com/open-ani/ani/blob/main/LICENSE
- */
-
-package me.him188.ani.app.domain.episode
-
-import kotlinx.coroutines.CompletableDeferred
-import kotlinx.coroutines.CoroutineName
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.CoroutineStart
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.NonCancellable
-import kotlinx.coroutines.cancelAndJoin
-import kotlinx.coroutines.currentCoroutineContext
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.flow.filterNotNull
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.flatMapLatest
-import kotlinx.coroutines.flow.flowOf
-import kotlinx.coroutines.flow.getAndUpdate
-import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.isActive
-import kotlinx.coroutines.job
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
-import kotlinx.coroutines.withContext
-import me.him188.ani.app.data.repository.media.SelectorMediaSourceEpisodeCacheRepository
-import me.him188.ani.app.data.repository.player.EpisodePlayHistoryRepository
-import me.him188.ani.app.domain.foundation.LoadError
-import me.him188.ani.app.domain.media.fetch.MediaFetchSession
-import me.him188.ani.app.domain.media.fetch.MediaSourceManager
-import me.him188.ani.app.domain.media.fetch.createFetchFetchSession
-import me.him188.ani.app.domain.media.resolver.toEpisodeMetadata
-import me.him188.ani.app.domain.media.selector.MediaSelector
-import me.him188.ani.app.domain.media.selector.MediaSelectorSourceTiers
-import me.him188.ani.app.domain.mediasource.GetMediaSelectorSourceTiersUseCase
-import me.him188.ani.app.domain.player.ExtensionException
-import me.him188.ani.app.domain.player.PlayerExtensionManager
-import me.him188.ani.app.domain.player.analytics.EpisodeFlowExtension
-import me.him188.ani.app.domain.player.analytics.PlayFlowFetchObserver
-import me.him188.ani.app.domain.player.analytics.PlayFlowMediaLoadListener
-import me.him188.ani.app.domain.player.analytics.PlayFlowRecorder
-import me.him188.ani.app.domain.player.analytics.PlayFlowStep
-import me.him188.ani.app.domain.player.analytics.PlaybackFlowExtension
-import me.him188.ani.app.domain.player.extension.EpisodePlayerExtensionFactory
-import me.him188.ani.app.domain.player.extension.ExtensionBackgroundTaskScope
-import me.him188.ani.app.domain.player.extension.PlayerExtension
-import me.him188.ani.app.domain.player.extension.PlayerExtensionEvent
-import me.him188.ani.app.domain.usecase.GlobalKoin
-import me.him188.ani.app.domain.watchtogether.PlaybackAutomationGate
-import me.him188.ani.utils.analytics.Analytics
-import me.him188.ani.utils.analytics.AnalyticsEvent.Companion.EpisodeSwitch
-import me.him188.ani.utils.logging.info
-import me.him188.ani.utils.logging.logger
-import me.him188.ani.utils.logging.warn
-import org.koin.core.Koin
-import org.openani.mediamp.MediampPlayer
-import kotlin.coroutines.AbstractCoroutineContextElement
-import kotlin.coroutines.CoroutineContext
-import kotlin.coroutines.cancellation.CancellationException
-
-
-/**
- * 用于管理单个番剧集数（episode）的数据获取、媒体资源选择与播放流程，并在内部协调这些流程的切换和更新。
- *
- * 要查看有关剧集 查询-选择-播放 架构的详细信息，请参阅 PR 文档 [#1439](https://github.com/open-ani/animeko/pull/1439).
- *
- * ### 主要功能
- * - **获取与维护 Episode 数据**：通过 [EpisodeSession] 提供 [SubjectEpisodeInfoBundle]、[MediaFetchSession]、[MediaSelector] 等播放时需要的数据.
- * - **播放器扩展管理**：可在播放流程中加载多个 [EpisodePlayerExtensionFactory] 提供的扩展, 例如自动连播. 详见 [PlayerExtension]
- * - **切换 Episode**：调用 [switchEpisode] 切换到新的 `episodeId`，会关闭旧的 [EpisodeSession] 并重置播放器状态。
- * - **UI 生命周期对接**：在 [onUIReady] 时机启动需要依赖 UI 就绪的后台任务，例如部分扩展初始化。
- *
- * ### 生命周期
- * 1. **初始化**：初始化提供 [isInitialized], 将会为它创建一个 [EpisodeSession]. 但不会立即启动任何后台任务. 需要等待 [onUIReady] 时才会启动.
- * 2. **切换 episode**：在需要切换到新的 episode 时调用 [switchEpisode]。旧的 [EpisodeSession] 及其所有后台协程会被停止，新的 episode 会重新开始资源加载与播放流程。
- *
- * ### 注意 [UnsafeEpisodeSessionApi]
- * 如果在 `combine` 多个 flow 时（例如 [episodeSessionFlow]、[infoBundleFlow]、[mediaFetchSessionFlow] 等），要注意可能会出现数据不一致的情况。
- * 当 [switchEpisode] 被调用后，一些 Flow 可能仍在处理旧的数据或在协程中引用旧的 `episodeId`。若要安全地组合多个 Flow，请务必在同一个 [EpisodeSession] 上进行或参照注解文档 [UnsafeEpisodeSessionApi]。
- */
-class EpisodeFetchSelectPlayState(
-    val subjectId: Int,
-    initialEpisodeId: Int,
-    player: MediampPlayer,
-    private val backgroundScope: CoroutineScope,
-    extensions: List<EpisodePlayerExtensionFactory<*>>,
-    private val koin: Koin = GlobalKoin,
-    private val sharingStarted: SharingStarted = SharingStarted.WhileSubscribed(),
-    private val mainDispatcher: CoroutineContext = Dispatchers.Main.immediate,
-    private val analyticsContext: AnalyticsContext = object : AnalyticsContext {},
-    /**
-     * 本播放页的加载流程埋点记录器. 页面 (ViewModel) 创建它并在进入页面时记录 `enter`; 这里为每个 [EpisodeSession] 分配剧集尝试.
-     */
-    val playFlow: PlayFlowRecorder = PlayFlowRecorder(subjectId),
-) {
-    interface AnalyticsContext {
-        suspend fun isFullscreen(): Boolean? = false
-    }
-
-    private val selectorCacheRepo by koin.inject<SelectorMediaSourceEpisodeCacheRepository>()
-    private val mediaSourceManager by koin.inject<MediaSourceManager>()
-    private val playHistoryRepository by koin.inject<EpisodePlayHistoryRepository>()
-    private val automationGate by koin.inject<PlaybackAutomationGate>()
-    private val getSourceTiers: GetMediaSelectorSourceTiersUseCase? by lazy { koin.getOrNull<GetMediaSelectorSourceTiersUseCase>() }
-
-    /**
-     * 最新的数据源阶级, 供埋点读取. 从 [onUIReady] 起收集.
-     */
-    private val latestSourceTiers = MutableStateFlow<MediaSelectorSourceTiers?>(null)
-
-    /**
-     * 观察条目级查询会话, 记录每轮查询的逐源结果.
-     */
-    private val fetchObserver = PlayFlowFetchObserver(playFlow, backgroundScope)
-
-    /**
-     * 条目级查询会话, 各集共用: 切集只重建选择器, 不重新查询.
-     */
-    private val fetchSessions = SubjectMediaFetchSessions(
-        backgroundScope,
-        createSession = { request -> mediaSourceManager.createFetchFetchSession(flowOf(request)) },
-        onSessionCreated = fetchObserver::onSessionCreated,
-        onSessionReused = fetchObserver::onSessionReused,
-    )
-
-    private val _episodeSessionFlow = MutableStateFlow(
-        newEpisodeSession(initialEpisodeId, EpisodeSwitchTrigger.ENTER),
-    )
-
-    /**
-     * A flow of [EpisodeSession].
-     * TODO Document
-     */
-    val episodeSessionFlow: StateFlow<EpisodeSession> = _episodeSessionFlow.asStateFlow()
-
-    val playerSession = PlayerSession(
-        player,
-        koin,
-        backgroundScope,
-        mainDispatcher,
-    )
-
-    private val extensionManager by lazy {
-        val intrinsicExtensions = listOf(
-            EpisodePlayerExtensionFactory { context, _ ->
-                LoadMediaOnSelectExtension { episodeId ->
-                    backgroundScope.launch { context.broadcast(MediaLoadedEvent(episodeId)) }
-                }
-            },
-            EpisodeFlowExtension.Factory(fetchObserver::describeSearchStart) { latestSourceTiers.value },
-            PlaybackFlowExtension,
-        )
-
-        PlayerExtensionManager(
-            intrinsicExtensions + extensions,
-            this, koin,
-        ) // leaking 'this', but should be fine
-    }
-
-    private val switchEpisodeLock = Mutex()
-
-    /**
-     * Switch to a new episode.
-     *
-     * This function flushes all background tasks and starts new ones.
-     *
-     * @param trigger 切集的发起方, 记入埋点. 目标与当前集相同时视为重试 ([EpisodeSwitchTrigger.RETRY]).
-     */
-    suspend fun switchEpisode(episodeId: Int, trigger: EpisodeSwitchTrigger = EpisodeSwitchTrigger.MANUAL) {
-        val leaving = _episodeSessionFlow.value
-        val isFullscreen = analyticsContext.isFullscreen()
-        Analytics.recordEvent(
-            EpisodeSwitch,
-            buildMap {
-                put("subject_id", subjectId)
-                put("episode_id", episodeId)
-                put("is_fullscreen", isFullscreen)
-                putAll(playFlow.legacyProperties(leaving.playFlowEpisode))
-            },
-        )
-
-        currentCoroutineContext()[InSwitchEpisode]?.let { element ->
-            error(
-                "Recursive switchEpisode call detected. " +
-                        "You wanted to switch to $episodeId, while you are already switching to ${element.newEpisodeId}.",
-            )
-        }
-
-        /**
-         * Caution: switchEpisode maybe called from a session scope task that was launched from [PlayerExtension.onStart].
-         *
-         * At step 1 we close the scope. This will cancel all session scope tasks, including the current one running this line of code.
-         *
-         * So we launch a new coroutine to do the actual work.
-         */
-        backgroundScope.launch {
-            switchEpisodeLock.withLock {
-                withContext(InSwitchEpisode(episodeId)) {
-                    // 1. 停止上一个 episode 生命周期内的所有后台任务.
-                    logger.info { "SwitchEpisode($episodeId): Stopping previous scope" }
-                    _episodeSessionFlow.value.sessionScope.coroutineContext.job.cancelAndJoin()
-
-                    // 2. 暂停播放, '冻结'播放器状态. 此时还不能 stop, 因为要调用扩展.
-                    logger.info { "SwitchEpisode($episodeId): Pausing player" }
-                    withContext(mainDispatcher) {
-                        // 按播放意图判断: 缓冲中也应当暂停 (v1 只在 PLAYING 时暂停, 是个缺陷)
-                        if (player.state.value.playWhenReady) {
-                            player.pause()
-                        }
-                    }
-
-                    // 3. 调用扩展, 使用旧播放器的状态.
-                    logger.info { "SwitchEpisode($episodeId): Calling extension onBeforeSwitchEpisode" }
-                    extensionManager.cal
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -1034,8 +1069,8 @@ class EpisodeFetchSelectPlayState(
 - **Issue #3802** (2026-12-24): **fix(ios): update Haze for Compose graphics compatibility**
   *Symptoms*: Closes #3799  Update Haze from 1.7.2 to 1.7.3, which includes the [Compose 1.12+ Skiko compatibility fixes](https://github.com/chrisbanes/haze/pull/1267). Haze 1.7.2 calls `BlurEffect.Companion.convertRadiusToSigma`, whose old signature is unavailable with the app's Compose 1.13 dependency. Rendering frosted glass therefore fails on iOS with `IrLinkageError`. Haze 1.7.3 uses its own radius conversion and updates the other affected graphics interop calls.  Add a shared desktop/iOS rendering regression test using the app's actual frosted-glass modifiers. It captures rendered pixels and checks that changing the backdrop updates the chrome.  ### Verification  - Regression reproduced with Haze 1.7.2: the desktop test fails with `NoSuchMethodError: BlurEffect$Companion.convertRadiusToSigma(float)`. - The same test passes with Haze 1.7.3 on desktop and `iosSimulatorArm64`:   ```sh   ./gradlew :app:shared:ui-foundation:desktopTest --tests '*AppChromeFrostedGlassTest'   ./gradlew :app:shared:ui-foundation:iosSimulatorArm64Test -Pani.enable.ios=true --tests '*AppChromeFrostedGlassTest'   ``` - Built the macOS distributable and built/installed Android using JBR 25: `:app:desktop:createDistributable :app:android:installDefaultDebug -Pani.android.abis=arm64-v8a`. - **Android runtime, `android-ui-verify`:** Pixel 8 Pro emulator, Android 15 / API 35, 1344×2992 at 480 dpi. Enabled “Frosted Glass Top and Navigation Bars,” scrolled Theme & Colors, returned to Explore, and scrolled the recommen
 
-- **Issue #3799** (2026-12-24): **6.5.0-beta01 在 iOS 崩溃**
-  *Symptoms*: ```log Exception Type:  EXC_CRASH (SIGABRT) Exception Codes: 0x0000000000000000, 0x0000000000000000 Termination Reason: SIGNAL 6 Abort trap: 6 Terminating Process: Animeko [12701]  Triggered by Thread:  0  Last Exception Backtrace: 0   application                   	0x10a4c99ec kfun:kotlin.internal#throwIrLinkageError(kotlin.String?){}kotlin.Nothing + 104 (IrLinkageError.kt:12) 1   application                   	0x10a4d1fb8 kfun:dev.chrisbanes.haze.createBlurImageFilter#internal + 80 (RenderEffect.skiko.kt:203) 2   application                   	0x1078655c8 kfun:dev.chrisbanes.haze#createRenderEffect__at__androidx.compose.ui.node.CompositionLocalConsumerModifierNode(dev.chrisbanes.haze.RenderEffectParams){}androidx.compose.ui.graphics.RenderEffect? + 6556 (RenderEffect.skiko.kt:53) 3   application                   	0x10785b818 kfun:dev.chrisbanes.haze#getOrCreateRenderEffect$default__at__dev.chrisbanes.haze.HazeEffectNode(kotlin.Float;androidx.compose.ui.unit.Dp;kotlin.Float;kotlin.collections.List<dev.chrisbanes.haze.Ha... + 2304 (HazeEffectNode.kt:783) 4   application                   	0x107862ba8 kfun:dev.chrisbanes.haze.RenderEffectBlurEffect.RenderEffectBlurEffect$drawEffect$1.$<bridge-DNNN>invoke(androidx.compose.ui.graphics.drawscope.DrawScope;androidx.compose.ui.graphics.layer.Graphics... + 368 (RenderEffectBlurEffect.kt:25) 5   application                   	0x107847fac kfun:dev.chrisbanes.haze.createAndDrawScaledContentLayer$1.$<bridge-DNN>invoke(androidx.compose.
+- **Issue #3801** (2026-12-27): **feat(player): 支持 DLNA 投屏到局域网内的电视**
+  *Symptoms*: ## 背景  应用没有投屏功能. 装不了 APK 的电视只能用系统的镜像投屏, 分辨率和清晰度损耗大; 也有用户想在手机充电时用电视追番. 相关 issue: #827, #3693, #3201.  本 PR 在播放页实现 DLNA (UPnP AV) 投屏: 把正在播放的剧集交给局域网内的电视或盒子播放, 手机或电脑当遥控器.  ## 改动  ### 使用  - 播放页顶栏新增投屏按钮, 点开是设备列表 (全屏时在侧边栏, 竖屏时是底部弹窗). 列表打开期间持续搜索设备, 选中即投. - 投屏从本机当前的进度接着播; 退出投屏后本机从电视播到的位置继续. - 投屏期间, 进度条、播放暂停、跳转、换源、自动下一集、记忆进度、标记看过都作用在电视上. 用电视遥控器暂停或继续, 本机的状态跟着变. 设备列表里可以调电视音量. - 画面的位置显示 "正在投屏到 X", 带 "换设备" 和 "退出投屏". 依赖本机画面的控件 (截图、画质增强、倍速、音轨与字幕、小窗) 在投屏期间隐藏, 弹幕层也不显示. - 电视自己取得到的地址直接交给电视 (直连); 本地文件、BT、数据源要求请求头的地址、要移除广告的 HLS 由本机转发, 这时界面提示 "视频由本机转发, 投屏期间请保持应用运行". 设备列表里的 "由本机转发视频" 开关把所有媒体都改为转发, 用于源站拒绝电视直接访问的情况. - 设备没有应答时显示 "投屏设备无响应". 它不是资源的问题, 所以不触发 "播放失败自动换源", 也不自动回到本机播放.  ### 平台  | 平台 | 状态 | |------|------| | Android 手机与平板 | 提供. Android 17 起访问局域网需要 `ACCESS_LOCAL_NETWORK` 运行时权限, 打开设备列表时请求; 被拒绝后引导到系统设置 | | 桌面 | 提供. macOS 的 `Info.plist` 增加 `NSLocalNetworkUsageDescription` | | iOS | 没有入口. 向组播地址发包需要 `com.apple.developer.networking.multicast` 授权, 它要向 Apple 单独申请, 自签名安装的包拿不到 | | Android TV | 没有入口 |  ### 实现  - **播放路由**: `EpisodeViewModel` 的播放器是 `RoutedMediampPlayer` (`video-player/api`), 它包着本机播放器, 自己也是 `MediampPlayer`; `routeTo` 一个远端播放器后, 状态流和命令落在远端. 各 `PlayerExtension` 观察到的 "播放器" 在投屏时就是电视, 播放页不需要为投屏另写逻辑. 需要本机后端的地方 (视频 surface、iOS 小窗) 用 `localBackend()` 取出本机播放器. - **切换路由是在新路由上重新加载当前资源**, 走换源时的同一条路径 (`LoadMediaOnSelectExtension`): 起播位置取切换前一刻的位置, `PlayerSession.loadMedia(reuseResolved = true)` 复用上一次的解析结果, 网页数据源不用重新解析. - **DLNA** (`app-data` 的 `domain/cast`): SSDP 搜索 (从每张可用的 IPv4 网卡各发一份), 设备描述解析, AVTranspo
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1052,14 +1087,51 @@ class EpisodeFetchSelectPlayState(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5b92e219` (2026-12-24)
-**Commit Message**: fix(ios): update Haze for Compose graphics compatibility (#3802)
+### Incident Patch 1: `4b2573c5` (2026-12-27)
+**Commit Message**: feat(player): 支持 DLNA 投屏到局域网内的电视 (#3801)
 
-Co-authored-by: openanibot <[REDACTED_EMAIL]>
+播放页顶栏新增投屏按钮, 把正在播放的剧集交给局域网内的 DLNA 设备播放, 本机变成遥控器.
 
-**File**: `app/shared/ui-foundation/src/skikoTest/kotlin/ui/foundation/theme/AppChromeFrostedGlassTest.kt` (added, +54/-0)
+- RoutedMediampPlayer 包着本机播放器, 投屏时把状态与命令路由到远端播放器,
+  进度条、记忆进度、自动下一集、换源等播放页逻辑原样作用在电视上.
+- DlnaMediampPlayer 用 SSDP 搜索设备, 用 AVTransport / RenderingControl 控制播放.
+- CastMediaPublisher 决定给电视的地址: 电视自己取得到的直连, 本地文件、BT、
+  需要请求头的地址和要移除广告的 HLS 由本机转发.
+- Android 手机/平板与桌面提供; iOS 与 Android TV 没有入口.
+
+设计说明见 docs/contributing/code/cast.md.
+
+Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
+
+**File**: `app/android/src/default/AndroidManifest.xml` (modified, +2/-0)
 ```diff
-@@ -0,0 +1,54 @@
+@@ -24,6 +24,8 @@
+             android:name="android.hardware.camera.autofocus"
+             android:required="false" />
+     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
++    <!-- 投屏: 搜索局域网内的电视并向它提供视频. Android 17 起访问局域网需要这项运行时权限 -->
++    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
+     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+```
+
+**File**: `app/desktop/build.gradle.kts` (modified, +2/-0)
+```diff
+@@ -341,6 +341,8 @@ val macOSExtraPlistKeys: String
+                 </array>
+             </dict>
+         </array>
++        <key>NSLocalNetworkUsageDescription</key>
++        <string>Animeko uses the local network to find TVs and cast videos to them.</string>
+     """.trimIndent()
+ 
+ // workaround for CMP resources bug
+```
+
+**File**: `app/shared/app-data/src/appleMain/kotlin/domain/cast/dlna/SsdpTransport.apple.kt` (added, +38/-0)
+```diff
+@@ -0,0 +1,38 @@
 +/*
 + * Copyright (C) 2024-2026 OpenAni and contributors.
 + *
@@ -1069,131 +1141,245 @@ Co-authored-by: openanibot <[REDACTED_EMAIL]>
 + * https://github.com/open-ani/ani/blob/main/LICENSE
 + */
 +
-+package me.him188.ani.app.ui.foundation.theme
++package me.him188.ani.app.domain.cast.dlna
 +
-+import androidx.compose.foundation.background
-+import androidx.compose.foundation.layout.Box
-+import androidx.compose.foundation.layout.fillMaxSize
-+import androidx.compose.foundation.layout.size
-+import androidx.compose.runtime.CompositionLocalProvider
-+import androidx.compose.runtime.mutableStateOf
-+import androidx.compose.ui.Modifier
-+import androidx.compose.ui.graphics.Color
-+import androidx.compose.ui.graphics.toPixelMap
-+import androidx.compose.ui.platform.testTag
-+import androidx.compose.ui.test.captureToImage
-+import androidx.compose.ui.test.onNodeWithTag
-+import androidx.compose.ui.unit.dp
-+import dev.chrisbanes.haze.HazeState
-+import me.him188.ani.app.data.models.preference.ThemeSettings
-+import me.him188.ani.app.ui.framework.runAniComposeUiTest
-+import kotlin.test.Test
-+import kotlin.test.assertNotEquals
++import io.ktor.network.selector.SelectorManager
++import io.ktor.network.sockets.InetSocketAddress
++import io.ktor.network.sockets.aSocket
++import kotlinx.coroutines.Dispatchers
++import me.him188.ani.utils.coroutines.IO_
++import kotlin.coroutines.cancellation.CancellationException
 +
-+class AppChromeFrostedGlassTest {
-+    @Test
-+    fun `frosted chrome renders and updates its backdrop`() = runAniComposeUiTest {
-+        val backdrop = mutableStateOf(Color.Red)
-+        val hazeState = HazeState()
-+        setContent {
-+            CompositionLocalProvider(
-+                LocalThemeSettings provides ThemeSettings(enableFrostedGlassEffect = true),
-+                LocalAppChromeHazeState provides hazeState,
-+            ) {
-+                Box(Modifier.size(100.dp).testTag("chrome")) {
-+                    Box(Modifier.fillMaxSize().appChromeHazeSource(Color.White).background(backdrop.value))
-+                    Box(Modifier.fillMaxSize().appChromeFrostedGlass(enabled = true, containerColor = Color.White))
++internal actual val PlatformSsdpTransport: SsdpTransport get() = KtorNetworkSsdpTransport
++
++internal actual suspend fun localAddressFor(remoteHost: String): String? {
++    val selector = SelectorManager(Dispatchers.IO_)
++    return try {
++        // UDP 的 connect 不发包, 只让系统按路由表选出本地地址
++        val socket = aSocket(selector).udp().connect(InetSocketAddress(remoteHost, Ssdp.PORT))
++        try {
++            (socket.localAddress as? InetSocketAddress)?.hostname?.takeUnless { it == "0.0.0.0" || it == "::" }
++        } finally {
++            socket.close()
++        }
++    } catch (e: CancellationException) {
++        throw e
++    } catch (_: Throwable) {
++        null
++    } finally {
++        selector.close()
++    }
++}
+```
+
+**File**: `app/shared/app-data/src/commonMain/kotlin/data/models/preference/VideoScaffoldConfig.kt` (modified, +9/-0)
+```diff
+@@ -219,6 +219,15 @@ data class VideoScaffoldConfig @SerializationOnly constructor(
+      * @since 5.0
+      */
+     val backgroundBehavior: BackgroundBehavior = BackgroundBehavior.AUTO_PICTURE_IN_PICTURE,
++    /**
++     * 投屏时一律由本机转发媒体给设备, 而不是让设备直接访问源站.
++     *
++     * 默认只在必要时转发 (本地文件, BT, 需要请求头的地址, 要移除广告的 HLS). 设备自己访问不了源站时
++     * (例如源站需要代理) 打开这个选项. 转发期间本应用必须保持运行.
++     *
++     * @since 6.6
++     */
++    val castAlwaysRelay: Boolean = false,
+     // WARNING: if you add new property here, review Companion properties.
+     @Suppress("PropertyName") @Transient val _placeholder: Int = 0,
+ ) {
+```
+
+**File**: `app/shared/app-data/src/commonMain/kotlin/domain/cast/CastDevice.kt` (added, +39/-0)
+```diff
+@@ -0,0 +1,39 @@
++/*
++ * Copyright (C) 2024-2026 OpenAni and contributors.
++ *
++ * 此源代码的使用受 GNU AFFERO GENERAL PUBLIC LICENSE version 3 许可证的约束, 可以在以下链接找到该许可证.
++ * Use of this source code is governed by the GNU AGPLv3 license, which can be found at the following link.
++ *
++ * https://github.com/open-ani/ani/blob/main/LICENSE
++ */
++
++package me.him188.ani.app.domain.cast
++
++/**
++ * 局域网内可以接收投屏的设备, 即一个 DLNA MediaRenderer.
++ *
++ * @param id 设备的 UDN, 设备重启或地址变化后保持不变.
++ * @param name 设备自己上报的名称, 例如 "客厅的小米电视".
++ * @param model 厂商与型号, 用来区分同名设备. 设备没有上报时为 `null`.
++ * @param host 设备的局域网地址.
++ */
++data class CastDevice(
++    val id: String,
++    val name: String,
++    val model: String?,
++    val host: String,
++    val avTransport: DlnaService,
++    val renderingControl: DlnaService?,
++)
++
++/**
++ * 设备上的一个 UPnP 服务.
++ *
++ * @param serviceType 设备描述里的服务类型, 例如 `urn:schemas-upnp-org:service:AVTransport:1`. 调用动作时原样使用,
++ * 设备按它声明的版本校验 `SOAPACTION`.
++ * @param controlUrl 接收动作调用的绝对地址.
++ */
++data class DlnaService(
++    val serviceType: String,
++    val controlUrl: String,
++)
+```
+
+**File**: `app/shared/app-data/src/commonMain/kotlin/domain/cast/CastDeviceDiscovery.kt` (added, +181/-0)
+```diff
+@@ -0,0 +1,181 @@
++/*
++ * Copyright (C) 2024-2026 OpenAni and contributors.
++ *
++ * 此源代码的使用受 GNU AFFERO GENERAL PUBLIC LICENSE version 3 许可证的约束, 可以在以下链接找到该许可证.
++ * Use of this source code is governed by the GNU AGPLv3 license, which can be found at the following link.
++ *
++ * https://github.com/open-ani/ani/blob/main/LICENSE
++ */
++
++package me.him188.ani.app.domain.cast
++
++import io.ktor.client.HttpClient
++import io.ktor.client.plugins.timeout
++import io.ktor.client.request.get
++import io.ktor.client.statement.bodyAsText
++import io.ktor.http.isSuccess
++import kotlinx.coroutines.CoroutineScope
++import kotlinx.coroutines.channels.Channel
++import kotlinx.coroutines.delay
++import kotlinx.coroutines.flow.Flow
++import kotlinx.coroutines.flow.SharingStarted
++import kotlinx.coroutines.flow.channelFlow
++import kotlinx.coroutines.flow.shareIn
++import kotlinx.coroutines.launch
++import me.him188.ani.app.domain.cast.dlna.DlnaDeviceDescription
++import me.him188.ani.app.domain.cast.dlna.PlatformSsdpTransport
++import me.him188.ani.app.domain.cast.dlna.Ssdp
++import me.him188.ani.app.domain.cast.dlna.SsdpTransport
++import me.him188.ani.utils.logging.info
++import me.him188.ani.utils.logging.logger
++import me.him188.ani.utils.logging.warn
++import kotlin.coroutines.cancellation.CancellationException
++import kotlin.time.Duration
++import kotlin.time.Duration.Companion.seconds
++import kotlin.time.TimeMark
++import kotlin.time.TimeSource
++
++/**
++ * 搜索局域网内可以接收投屏的设备.
++ */
++interface CastDeviceDiscovery {
++    /**
++     * 当前能找到的设备, 按发现的先后排序.
++     *
++     * 有订阅者时才搜索, 并持续更新: 新设备出现时加入, 一段时间搜不到的设备移除. 重新订阅时先给出上次的结果.
++     */
++    val devices: Flow<List<CastDevice>>
++}
++
++/**
++ * 用 SSDP 搜索 DLNA MediaRenderer.
++ *
++ * 每隔 [SEARCH_INTERVAL] 发一轮搜索. 设备的应答只带描述文档的地址, 取回并解析文档后才得到 [CastDevice];
++ * 同一个地址只取一次.
++ *
++ * @param httpClient 用来取设备描述文档, 必须直连局域网 (不经过代理).
++ */
++internal class DlnaCastDeviceDiscovery(
++    private val httpClient: () -> HttpClient,
++    scope: CoroutineScope,
++    private val transport: SsdpTransport = PlatformSsdpTransport,
++    private val timeSource: TimeSource = TimeSource.Monotonic,
++) : CastDeviceDiscovery {
++    private class Entry(val device: CastDevice, var lastSeen: TimeMark)
++
++    /** 描述文档地址 -> 设备. 只在 [search] 的协程里访问; 停止搜索后保留, 下次搜索时沿用. */
++    private val known = LinkedHashMap<String, Entry>()
++
++    override val devices: Flow<List<CastDevice>> = search().shareIn(
++        scope,
++        // 选择设备的界面关掉又立刻打开时不重启搜索
++        SharingStarted.WhileSubscribed(stopTimeoutMillis = 3_000),
++        replay = 1,
++    )
++
++    private sealed interface Event {
++        class Response(val location: String) : Event
++        class Described(val location: String, val device: CastDevice?) : Event
++        data object Tick : Event
++    }
++
++    private fun search(): Flow<List<CastDevice>> = channelFlow {
++        val events = Channel<Event>(Channel.UNLIMITED)
++        // 沿用上次结果的设备从现在起计时, 搜不到再移除
++        known.values.forEach { it.lastSeen = timeSource.markNow() }
++        send(currentDevices())
++
++        launch {
++            val requests = Ssdp.SEARCH_TARGETS.map { Ssdp.searchRequest(it) }
++            while (true) {
++                try {
++                    transport.search(requests, SEARCH_INTERVAL).collect { text ->
++                        Ssdp.parseSearchResponse(text)?.let { events.send(Event.Response(it.location)) }
++                    }
++                } catch (e: CancellationException) {
++                    throw e
++                } catch (e: Exception) {
++                    // 没有可用的网络, 或系统不允许访问局域网
++                    logger.warn(e) { "SSDP search failed, retrying" }
 +                }
++                delay(SEARCH_INTERVAL)
++            }
++        }
++        launch {
++            while (true) {
++                delay(SEARCH_INTERVAL)
++                events.send(Event.Tick)
 +            }
 +        }
 +
-+        // Pixel capture exercises the native blur renderer, including its Compose and Skiko linkage.
-+        val first = onNodeWithTag("chrome").captureToImage().toPixelMap()
-+        runOnIdle { backdrop.value = Color.Blue }
-+        val second = onNodeWithTag("chrome").captureToImage().toPixelMap()
-+        assertNotEquals(first[first.width / 2, first.height / 2], second[second.width / 2, second.height / 2])
-+    }
-+}
++        val describing = HashSet<String>()
++        val failedAt = HashMap<String, TimeMark>()
++        for (event in events) {
++            when (event) {
++                is Event.Response -> {
++                    val location = event.location
++                    val entry = known[location]
++                    if (entry != null) {
++                        entry.lastSeen = timeSource.markNow()
++                        continue
++                    }
++                    if (location in describing) continue
++                    if (failedAt[location]?.let { it.elapsedNow() < DESCRIBE_RETRY_INTERVAL } == true) continue
++                    describing += location
++                    launch { events.send(Event.Described(location, describe(location))) }
++                }
++
++                is Event.Described -> {
++                    describing -= event.location
++                    val device = event.device
++                    if (device == null) {
++                        failedAt[event.location] = timeSource.markNow()
++                    } else {
++                        logger.info { "Found cast device ${device.n
 ```
 
-**File**: `gradle/libs.versions.toml` (modified, +2/-1)
+**File**: `app/shared/app-data/src/commonMain/kotlin/domain/cast/CastMediaPublisher.kt` (added, +456/-0)
 ```diff
-@@ -97,7 +97,8 @@ sokkuri = "0.2.1" # 简繁转换 (OpenCC 的 KMP 移植, group: com.generalk1ng.
- libass-android = "0.5.0-beta01"
- compose-native-tray = "2.1.1"
- kmpalette = "4.0.0-beta02"
--haze = "1.7.2"
-+# 1.7.3 supports the Compose 1.12+ Skiko graphics API used by iOS and desktop.
-+haze = "1.7.3"
- aboutlibraries = "15.0.4" # https://github.com/mikepenz/AboutLibraries/releases
- 
- [plugins]
-```
-
----
-
-### Incident Patch 2: `e5e1d4f6` (2026-12-24)
-**Commit Message**: fix(xml): use public jsoup selector API (#3797)
-
-Co-authored-by: openanibot <[REDACTED_EMAIL]>
-
-**File**: `gradle/libs.versions.toml` (modified, +1/-1)
-```diff
-@@ -68,7 +68,7 @@ log4j-core = "2.20.0"
- ktor = "3.1.1" # https://github.com/ktorio/ktor/releases
- koin = "3.5.6" # https://github.com/InsertKoinIO/koin/releases
- slf4j = "2.0.16"
--jsoup = "1.18.1" # https://github.com/jhy/jsoup/releases
-+jsoup = "1.21.2" # https://github.com/jhy/jsoup/releases
- snakeyaml = "2.2"
- sketch = "4.6.0" # https://github.com/panpf/sketch/releases
- zoomimage = "1.6.0" # https://github.com/panpf/zoomimage/releases. 需与 sketch 版本匹配
-```
-
-**File**: `utils/xml/src/jvmMain/kotlin/Xml.jvm.kt` (modified, +5/-4)
-```diff
-@@ -1,5 +1,5 @@
- /*
-- * Copyright (C) 2024 OpenAni and contributors.
-+ * Copyright (C) 2024-2026 OpenAni and contributors.
-  *
-  * 此源代码的使用受 GNU AFFERO GENERAL PUBLIC LICENSE version 3 许可证的约束, 可以在以下链接找到该许可证.
-  * Use of this source code is governed by the GNU AGPLv3 license, which can be found at the following link.
-@@ -13,9 +13,10 @@ import kotlinx.io.Source
- import kotlinx.io.asInputStream
- import org.jsoup.Jsoup
- import org.jsoup.parser.Parser
-+import org.jsoup.select.Selector
- 
- actual object Xml {
--    actual fun parse(string: String, baseUrl: String): org.jsoup.nodes.Document =
-+    actual fun parse(string: String, baseUrl: String): Document =
-         Jsoup.parse(string, baseUrl, Parser.xmlParser())
- 
-     actual fun parse(source: Source, baseUrl: String): Document =
-@@ -33,7 +34,7 @@ actual object Xml {
- actual object QueryParser {
-     @Throws(IllegalStateException::class)
-     actual fun parseSelector(selector: String): Evaluator {
--        return org.jsoup.select.QueryParser.parse(selector)
-+        return Selector.evaluatorOf(selector)
-     }
- }
- 
-@@ -53,4 +54,4 @@ actual object Html {
-     actual fun parse(source: Source, baseUrl: String): Document {
-         return Jsoup.parse(source.asInputStream(), "UTF-8", baseUrl)
-     }
--}
-\ No newline at end of file
-+}
-```
-
-**File**: `utils/xml/src/jvmTest/kotlin/QueryParserTest.kt` (added, +73/-0)
-```diff
-@@ -0,0 +1,73 @@
+@@ -0,0 +1,456 @@
 +/*
-+ * Copyright (C) 2026 OpenAni and contributors.
++ * Copyright (C) 2024-2026 OpenAni and contributors.
 + *
 + * 此源代码的使用受 GNU AFFERO GENERAL PUBLIC LICENSE version 3 许可证的约束, 可以在以下链接找到该许可证.
 + * Use of this source code is governed by the GNU AGPLv3 license, which can be found at the following link.
@@ -1201,79 +1387,215 @@ Co-authored-by: openanibot <[REDACTED_EMAIL]>
 + * https://github.com/open-ani/ani/blob/main/LICENSE
 + */
 +
-+package me.him188.ani.utils.xml
++package me.him188.ani.app.domain.cast
 +
-+import kotlin.test.Test
-+import kotlin.test.assertEquals
-+import kotlin.test.assertFailsWith
-+import kotlin.test.assertNotNull
-+import kotlin.test.assertNull
++import io.ktor.client.plugins.HttpTimeoutConfig
++import io.ktor.client.plugins.expectSuccess
++import io.ktor.client.plugins.timeout
++import io.ktor.client.request.header
++import io.ktor.client.request.prepareGet
++import io.ktor.client.statement.bodyAsChannel
++import io.ktor.http.HttpHeaders
++import io.ktor.http.contentLength
++import io.ktor.http.contentType
++import io.ktor.http.isSuccess
++import io.ktor.utils.io.readAvailable
++import kotlinx.coroutines.Dispatchers
++import kotlinx.coroutines.sync.Mutex
++import kotlinx.coroutines.sync.withLock
++import kotlinx.coroutines.withContext
++import kotlinx.coroutines.withTimeoutOrNull
++import me.him188.ani.app.domain.foundation.HttpClientProvider
++import me.him188.ani.app.domain.foundation.ScopedHttpClientUserAgent
++import me.him188.ani.app.domain.foundation.get
++import me.him188.ani.app.domain.media.hls.HlsPlaybackOptions
++import me.him188.ani.app.domain.media.hls.HlsPlaybackPreparer
++import me.him188.ani.app.domain.media.hls.HlsProxyEndpoint
++import me.him188.ani.app.domain.media.hls.HlsProxyRequest
++import me.him188.ani.app.domain.media.hls.HlsProxyResponseSink
++import me.him188.ani.app.domain.media.hls.HlsProxyServerFactory
++import me.him188.ani.app.domain.media.hls.PlatformHlsProxyServerFactory
++import me.him188.ani.app.domain.media.hls.parseByteRange
++import me.him188.ani.app.domain.media.player.data.filenameOrNull
++import me.him188.ani.utils.coroutines.IO_
++import me.him188.ani.utils.ktor.ScopedHttpClient
++import me.him188.ani.utils.logging.info
++import me.him188.ani.utils.logging.logger
++import me.him188.ani.utils.logging.warn
++import org.openani.mediamp.io.SeekableInput
++import org.openani.mediamp.source.MediaData
++import org.openani.mediamp.source.SeekableInputMediaData
++import org.openani.mediamp.source.UriMediaData
++import kotlin.concurrent.Volatile
++import kotlin.coroutines.cancellation.CancellationException
++import kotlin.time.Duration.Companion.seconds
++import kotlin.uuid.ExperimentalUuidApi
++import kotlin.uuid.Uuid
 +
-+class QueryParserTest {
-+    @Test
-+    fun compiledSelectorExtractsSubjectLinks() {
-+        val document = Html.parse(
-+            """
-+            <ul class="results">
-+                <li><a href="/subject/1">First subject</a></li>
-+                <li class="advert"><a href="/ad">Advertisement</a></li>
-+                <li><a href="/subject/2">Second subject</a></li>
-+            </ul>
-+            """.trimIndent(),
-+            "https://example.com/search",
-+        )
-+        val evaluator = QueryParser.parseSelector(".results > li:not(.advert) > a[href^=/subject/]")
++/**
++ * 一次投屏的媒体参数.
++ *
++ * @param title 显示在设备上的标题.
++ * @param filterHlsAds 移除 HLS 播放列表里的插播广告, 与本机播放时的广告过滤一致. 有广告可移除的播放列表改由本机提供.
++ * @param alwaysRelay 一律由本机转发媒体, 而不是让设备直接访问源站.
++ */
++data class CastMediaOptions(
++    val title: String? = null,
++    val filterHlsAds: Boolean = false,
++    val alwaysRelay: Boolean = false,
++)
 +
-+        val subjects = document.select(evaluator)
-+
-+        assertEquals(listOf("First subject", "Second subject"), subjects.map { it.text() })
-+        assertEquals(
-+            listOf("https://example.com/subject/1", "https://example.com/subject/2"),
-+            subjects.map { it.absUrl("href") },
-+        )
-+    }
-+
-+    @Test
-+    fun compiledSelectorCanBeReusedAcrossDocuments() {
-+        val evaluator = assertNotNull(QueryParser.parseSelectorOrNull(".episodes > a:nth-child(2)"))
-+
-+        for (channel in listOf("Primary", "Backup")) {
-+            val document = Html.parse(
-+                """<div class="episodes"><a>$channel 1</a><a>$channel 2</a></div>""",
-+            )
-+
-+            assertEquals(listOf("$channel 2"), document.select(evaluator).map { it.text() })
-+        }
-+    }
-+
-+    @Test
-+    fun invalidSelectorThrowsIllegalStateException() {
-+        assertFailsWith<IllegalStateException> {
-+            QueryParser.parseSelector("a:unknown-pseudo")
-+        }
-+    }
-+
-+    @Test
-+    fun invalidSelectorReturnsNull() {
-+        assertNull(QueryParser.parseSelectorOrNull("a:unknown-pseudo"))
-+        assertNull(QueryParser.parseSelectorOrNull("a["))
-+    }
-+
-+    @Test
-+    fun blankSelectorReturnsNull() {
-+        assertNull(QueryParser.parseSelectorOrNull(""))
-+        assertNull(QueryParser.parseSelectorOrNull(" \t\n"))
++/**
++ * 设备可以直接取用的媒体地址.
++ *
++ * @param isRelayed 地址指向本机: 设备经由本机取得媒体, 播放期间本应用必须保持运行. 为 `false` 时设备直接访问源站.
++ */
++internal class PublishedCastMedia(
++    val uri: String,
++    val mimeType: String,
++    val isRelayed: Boolean,
++    private val resource: AutoCloseable? = null,
++) : AutoCloseable {
++    override fun close() {
++        resource?.close()
 +    }
 +}
++
++/**
++ * 这个媒体无法投屏, 例如地址不是设备能访问的协议.
++ */
++internal class UnsupportedCastMediaException(message: String) : Exception(message)
++
++/**
++ * 把播放器要播放的 [MediaData] 变成投屏设备能取到的地址.
++ *
++ * 设备自己去取媒体, 它带不上数据源要求的请求头, 也访问不到本机的文件和 BT 下载. 所以分两种方式:
++ *
++ * - **直连**: 把源站地址原样交给设备. 设备独立播放, 本应用退到后台甚至关闭都不影响.
++ *   只用于不需要请求头就能访问的 HTTP 地址.
++ * - **转发**: 在本机的局域网地址上起一个 HTTP 服务, 设备从本机取, 本机再从源站或本地存储读.
++ *   用于本地文件, BT, 需要请求头的地址, 以及要移除广告的 HLS. 播放期间本应用必须保持运行.
++ */
++internal class CastMediaPublisher(
++    private val relayClient: ScopedHttpClient,
++    private val probeClient: ScopedHttpClient,
++    private val hlsPlaybackPreparer: HlsPlaybackPreparer,
++    private val serverFactory: HlsProxyServerFactory = PlatformHlsProxyServerFactory,
++) {
++    constructor(
++        httpClientProvider: HttpClientProvider,
++        hlsPlaybackPreparer: HlsPlaybackPreparer,
++    ) : this(
++        relayClient = httpClientProvider.get(ScopedHttpClientUserAgent.BROWSER),
++        probeClient = httpClientProvider.get(ScopedHttpClientUserAgent.NONE),
++        hlsPlaybackPreparer = hlsPlaybackPreparer,
++    )
++
++    /**
++     * @param localAddress 本机在设备所在局域网内的地址, 转发时设备用它连回本机.
++     * @param startPositionMillis 起播位置, 只用于转发 HLS 时预先下载那里的分片.
++     * @throws UnsupportedCastMediaException [data] 无法投屏
++     */
++    suspend fun publish(
++        data: MediaData,
++        localAddress: String,
++        options: CastMediaOptions,
++        startPositionMillis: Long = 0L,
++    ): PublishedCastMedia = when (data) {
++        is UriMediaData -> publishUri(data, localAddress, options, startPositionMillis)
++        is SeekableInputMediaData -> publishSeekableInput(data, localAddress)
++    }
++
++    private suspend fun publishUri(
++        data: UriMediaData,
++        localAddress: String,
++        options: CastMediaOptions,
++        startPositionMillis: Long,
++    ): PublishedCastMedia {
++        val uri = data.uri
++        val scheme = uri.substringBefore("://", 
+```
+
+**File**: `app/shared/app-data/src/commonMain/kotlin/domain/cast/CastMediampPlayer.kt` (added, +68/-0)
+```diff
+@@ -0,0 +1,68 @@
++/*
++ * Copyright (C) 2024-2026 OpenAni and contributors.
++ *
++ * 此源代码的使用受 GNU AFFERO GENERAL PUBLIC LICENSE version 3 许可证的约束, 可以在以下链接找到该许可证.
++ * Use of this source code is governed by the GNU AGPLv3 license, which can be found at the following link.
++ *
++ * https://github.com/open-ani/ani/blob/main/LICENSE
++ */
++
++package me.him188.ani.app.domain.cast
++
++import kotlinx.coroutines.flow.StateFlow
++import org.openani.mediamp.InternalForInheritanceMediampApi
++import org.openani.mediamp.MediampPlayer
++import org.openani.mediamp.PlaybackException
++import kotlin.coroutines.CoroutineContext
++
++/**
++ * 在一台投屏设备上播放的 [MediampPlayer]: [setMediaData] 让设备加载并播放媒体, 状态与进度来自设备.
++ *
++ * 一个实例对应一次投屏, [close] 后不能再用.
++ */
++@OptIn(InternalForInheritanceMediampApi::class)
++interface CastMediampPlayer : MediampPlayer {
++    val device: CastDevice
++
++    /**
++     * 下一次 [setMediaData] 使用的参数. 在调用 [setMediaData] 之前设置.
++     */
++    var mediaOptions: CastMediaOptions
++
++    /**
++     * 当前媒体是否由本机转发给设备 (见 [CastMediaPublisher]). 转发期间本应用必须保持运行.
++     */
++    val isRelaying: StateFlow<Boolean>
++
++    /**
++     * 设备的音量, 范围 `0..100`. 设备不支持调节音量或尚未取得时为 `null`.
++     */
++    val volume: StateFlow<Int?>
++
++    /**
++     * 设置设备的音量, 超出 `0..100` 的值会被限制到范围内. 设备不支持时什么也不做.
++     */
++    fun setVolume(volume: Int)
++}
++
++fun interface CastPlayerFactory {
++    /**
++     * @param parentCoroutineContext 播放器的生命周期随其中的 Job 结束.
++     */
++    fun create(device: CastDevice, parentCoroutineContext: CoroutineContext): CastMediampPlayer
++}
++
++/**
++ * 投屏设备没有应答: 设备已关机, 离开了网络, 或系统不允许本应用访问局域网.
++ *
++ * 作为 [PlaybackException.cause] 出现. 与设备拒绝播放某个媒体不同, 这时换一个资源也同样会失败.
++ */
++class CastDeviceUnreachableException(
++    message: String,
++    cause: Throwable? = null,
++) : Exception(message, cause)
++
++/**
++ * 这次播放失败是否因为投屏设备不可达, 见 [CastDeviceUnreachableException].
++ */
++val PlaybackException.isCastDeviceUnreachable: Boolean get() = cause is CastDeviceUnreachableException
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #3802** (2026-12-24): fix(ios): update Haze for Compose graphics compatibility (@openanibot)
+- **PR #3801** (2026-12-27): feat(player): 支持 DLNA 投屏到局域网内的电视 (@Him188)
 - **PR #3797** (2026-12-24): fix(xml): use public jsoup selector API (@openanibot)
 - **PR #3791** (2026-12-22): feat(comment): 可以删除自己发的评论 (@Him188)
 - **PR #3769** (2026-12-12): feat(media-selector): 手动查找预填数据源的搜索关键字, 修正关键字的切分 (@Him188)
 - **PR #3766** (2026-12-13): fix(danmaku): 修复弹幕直连回退延迟、错集缓存和发送失败处理 (@GeneralK1ng)
-- **PR #3764** (2026-12-11): fix(desktop): macOS 异常退出后不再残留阻止显示器休眠的 caffeinate 子进程 (@Him188)
 
 ---
 
@@ -1293,52 +1615,22 @@ Co-authored-by: openanibot <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ios): update Haze for Compose graphics compatibility
+## X. player): 支持 DLNA 投屏到局域网内的电视
 
 **RULE**:
-When implementing operations in `app/shared/ui-foundation/src/skikoTest/kotlin/ui/foundation/theme/AppChromeFrostedGlassTest.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in open-ani/animeko. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `app/android/src/default/AndroidManifest.xml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in open-ani/animeko. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5b92e219`: ios): update Haze for Compose graphics compatibility. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4b2573c5`: player): 支持 DLNA 投屏到局域网内的电视. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `app/shared/ui-foundation/src/skikoTest/kotlin/ui/foundation/theme/AppChromeFrostedGlassTest.kt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `app/android/src/default/AndroidManifest.xml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-/*
- * Copyright (C) 2024-2026 OpenAni and contributors.
- *
- * 此源代码的使用受 GNU AFFERO GENERAL PUBLIC LICENSE version 3 许可证的约束, 可以在以下链接找到该许可证.
- * Use of this source code is governed by the GNU AGPLv3 license, which can be found at the following link.
- *
- * https://github.com/open-ani/ani/blob/main/LICENSE
- */
-
-package me.him188.ani.app.ui.foundation.theme
-
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.size
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.toPixelMap
-import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.test.captureToImage
-import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.unit.dp
-import dev.chrisbanes.haze.HazeState
-import me.him188.ani.app.data.models.preference.ThemeSettings
-import me.him188.ani.app.ui.framework.runAniComposeUiTest
-import kotlin.test.Test
-import kotlin.test.assertNotEquals
-
-class AppChromeFrostedGlassTest {
- 
+    <!-- 投屏: 搜索局域网内的电视并向它提供视频. Android 17 起访问局域网需要这项运行时权限 -->
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1348,4 +1640,4 @@ class AppChromeFrostedGlassTest {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5b92e219` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4b2573c5` are properly handled with clean fallback behavior.

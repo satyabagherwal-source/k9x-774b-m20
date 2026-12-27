@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-27T11:23:14.006Z",
-  "total_records": 4887,
+  "last_updated": "2026-12-27T11:41:26.480Z",
+  "total_records": 4889,
   "domains": {
     "A": {
       "total": 62,
@@ -1733,7 +1733,7 @@
       ]
     },
     "F": {
-      "total": 240,
+      "total": 242,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1974,7 +1974,9 @@
         "domain_intelligence-design-intelligence-flohoeller-affectui-core-invariants",
         "domain_intelligence-design-intelligence-flohoeller-affectui-learnings-core-invariants",
         "DOM-F-1DE03D6C",
-        "domain_intelligence-design-intelligence-openai-clip-vit-base-patch32-core-invariants"
+        "domain_intelligence-design-intelligence-openai-clip-vit-base-patch32-core-invariants",
+        "domain_intelligence-design-intelligence-facebookai-xlm-roberta-base-core-invariants",
+        "domain_intelligence-design-intelligence-hf-facebookai-xlm-roberta-base-learnings-core-invariants"
       ]
     },
     "G": {
@@ -14296,8 +14298,8 @@
       "title": "Technical Construction Intelligence: u-root/u-root Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-u-root-u-root-technical-construction-intelligence-u-root-u-root-core-invariants.md",
       "repository": "u-root/u-root",
-      "content_hash": "14190ddeb7d109c7785f91d659061cadf680c07779d4645fbb526a691a4c5c4c",
-      "created_at": "2026-12-17T03:44:30.292Z"
+      "content_hash": "beedddec94e25284bcf6ff0133da9db6d688239e687ab967457b05efaa9a195e",
+      "created_at": "2026-12-27T11:39:22.678Z"
     },
     "domain_intelligence-technical-construction-intelligence-openreplay-openreplay-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-openreplay-openreplay-core-invariants",
@@ -14323,8 +14325,8 @@
       "title": "Technical Construction Intelligence: u-root-u-root-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-u-root-u-root-learnings-technical-construction-intelligence-u-root-u-root-learni.md",
       "repository": "u-root-u-root-learnings",
-      "content_hash": "7972d3e9a5b05f51b0931f40c336ee80469ae0093bb9a78833b868bec5dca734",
-      "created_at": "2026-12-17T03:44:48.827Z"
+      "content_hash": "79764cd6e867c816cbe7ddf23e8d30914862f5445e3785d699e312c35a6806a6",
+      "created_at": "2026-12-27T11:41:21.995Z"
     },
     "DOM-D-AB4CCCBB": {
       "record_id": "DOM-D-AB4CCCBB",
@@ -14944,8 +14946,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "e09d886ce8aeeb68a046dfaacfbd93c6cda03425f3bab173d79eca7187c3661f",
-      "created_at": "2026-12-27T01:50:53.473Z"
+      "content_hash": "64399867b35d888dd52ca927847b29858a5a3843fd6cb4242b92fe18d3031443",
+      "created_at": "2026-12-27T11:39:36.575Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -19778,8 +19780,8 @@
       "title": "Content & Information Intelligence: yugabyte/yugabyte-db Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-yugabyte-yugabyte-db-content-information-intelligence-yugabyte-yugabyte-db-core-.md",
       "repository": "yugabyte/yugabyte-db",
-      "content_hash": "ebf076c23d2bcc17403f2bb85612bcb750daf88cfcb4fe2183d49413649db44e",
-      "created_at": "2026-12-12T05:57:41.601Z"
+      "content_hash": "1536fa0f2395c1d24a17ed90eb2586ed8950aedc030f896aff93ecb960af0ca9",
+      "created_at": "2026-12-27T11:39:41.372Z"
     },
     "domain_intelligence-architecture-intelligence-pola-rs-polars-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-pola-rs-polars-learnings-core-invariants",
@@ -20075,8 +20077,8 @@
       "title": "Technical Construction Intelligence: open-ani/animeko Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-open-ani-animeko-technical-construction-intelligence-open-ani-animeko-core-invar.md",
       "repository": "open-ani/animeko",
-      "content_hash": "684a6a47e976951961179a8e92d06f4129bd3b8902bdec01ba58077e1bff1919",
-      "created_at": "2026-12-24T16:10:58.716Z"
+      "content_hash": "9c860a36d87fcc20c662524e444610a925294451eb29780b727e89650b76c3cb",
+      "created_at": "2026-12-27T11:39:27.005Z"
     },
     "domain_intelligence-technical-construction-intelligence-google-tcmalloc-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-google-tcmalloc-learnings-core-invariants",
@@ -20144,8 +20146,8 @@
       "title": "Technical Construction Intelligence: open-ani-animeko-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-open-ani-animeko-learnings-technical-construction-intelligence-open-ani-animeko-.md",
       "repository": "open-ani-animeko-learnings",
-      "content_hash": "472aad23667101a6481e08eaf721a73c90b00fc0d415d85f8323fe05429512ee",
-      "created_at": "2026-12-24T16:11:16.027Z"
+      "content_hash": "c3300c13cfa96b341a4c99e90baa1a8468e4a796688f9cc1be9382bf14000bf2",
+      "created_at": "2026-12-27T11:41:26.480Z"
     },
     "domain_intelligence-research-knowledge-intelligence-cactus-compute-whistle-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-cactus-compute-whistle-core-invariants",
@@ -88988,6 +88990,24 @@
       "repository": "nezhahq-nezha-learnings",
       "content_hash": "41ff6764f812c6326b980b2546b571c7b5cf585315023ee30a81b1350538539c",
       "created_at": "2026-12-27T11:23:10.800Z"
+    },
+    "domain_intelligence-design-intelligence-facebookai-xlm-roberta-base-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-facebookai-xlm-roberta-base-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: FacebookAI/xlm-roberta-base Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-hf-facebookai-xlm-roberta-base-design-intelligence-facebookai-xlm-roberta-base-c.md",
+      "repository": "FacebookAI/xlm-roberta-base",
+      "content_hash": "f83640de64388dd955e739b343869ce7ef6e701983a9df5d50b0b364268e51d5",
+      "created_at": "2026-12-27T11:41:17.193Z"
+    },
+    "domain_intelligence-design-intelligence-hf-facebookai-xlm-roberta-base-learnings-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-hf-facebookai-xlm-roberta-base-learnings-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: hf-facebookai-xlm-roberta-base-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-hf-facebookai-xlm-roberta-base-learnings-design-intelligence-hf-facebookai-xlm-r.md",
+      "repository": "hf-facebookai-xlm-roberta-base-learnings",
+      "content_hash": "516c6cf68ce5d022c470fdae51dd03f316d40e7dd61dc13ae2480a602edd1f3e",
+      "created_at": "2026-12-27T11:41:24.080Z"
     }
   }
 }

@@ -4,22 +4,22 @@
 {
   "source_repository": "yugabyte/yugabyte-db",
   "source_url": "https://github.com/yugabyte/yugabyte-db",
-  "source_version": "0b88ca45",
+  "source_version": "e0f0b4f3",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-26T01:28:46.029Z",
+  "timestamp": "2026-12-27T11:39:40.989Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-yugabyte-yugabyte-db",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db) (Revision: `0b88ca45`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-26T01:28:46.029Z`  
+> **Provenance**: Harvested from [yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db) (Revision: `e0f0b4f3`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-27T11:39:40.989Z`  
 > **Learning ID**: `learn-github-yugabyte-yugabyte-db`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `yugabyte/yugabyte-db` (Commit: `0b88ca45`)
+- **Target Repository**: `yugabyte/yugabyte-db` (Commit: `e0f0b4f3`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T01:28:43.875Z  
+> **Harvest Timestamp**: 2026-12-27T11:39:38.786Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1274,6 +1274,10 @@ class GcpMetadata():
         return GcpMetadata._query_endpoint("instance/network-interfaces/0/network")
 
     @staticmethod
+    def private_ip():
+        return GcpMetadata._query_endpoint("instance/network-interfaces/0/ip")
+
+    @staticmethod
     def zone():
         # Of the form projects/PROJECT_NUMBER/zones/ZONE.
         zone = GcpMetadata._query_endpoint("instance/zone")
@@ -1373,10 +1377,7 @@ class NetworkManager():
         output_region_to_subnet_map = {}
         for region in self.per_region_meta.keys():
             output_region_to_subnet_map[region] = self.per_region_meta.get(
-                region, {}).get("subnetId")
-
-        if output_region_to_subnet_map:
-            return self.network_info_as_json(network_
+                re
 ```
 
 ### Core Architecture Module: `managed/devops/opscli/ybops/cloud/oci/utils.py`
@@ -2252,11 +2253,11 @@ class _SshRemoteShell(object):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #41839** (2026-12-26): **[#41701] DocDB: Fix DISTINCT with a pushed-down hash column IN list**
+  *Symptoms*: ## Summary  Fixes #41701  A DISTINCT over the hash columns and at least one range column of an index, with an IN list on the hash columns and no other condition on the key, fails:  ```sql CREATE TABLE t (k int, v text); CREATE INDEX ON t (k HASH, v ASC); SELECT DISTINCT k, v FROM t WHERE k IN (1, 2, 6); ERROR:  Wrong number of columns in scan target 0, while at least 2 required: 2 vs 0 ```  It needs at least two of the listed keys in the same tablet, so it can come and go with the data and with tablet splits. A batched nested loop join with such an inner scan fails the same way.  This is a regression from 6bd64a90890/D58130 (#31618), which sends the IN list to DocDB as `column_lists`. Such a request has no `condition_expr`, so the lower bound of the scan had no range components. With DISTINCT, `prefix_length` makes `HybridScanChoices` cover range columns too, and `SkipTargetsUpTo` failed to decode them from that bound.  Workaround: `SET yb_push_hash_column_lists_to_docdb = off`.  ## Fix  In `DocPgsqlScanSpec::CalculateBounds`, add kLowest to the lower bound for every range column when the hash keys come without a condition.  The `-Inf, +Inf` bound of the permutation path is not enough here: without a condition the unconstrained columns get inclusive ranges, so `SkipTargetsUpTo` decodes all the columns it covers instead of stopping at the first unconstrained one.  The issue also reports the error with a range-sharded inner index. I could not reproduce that on a build without t
+
 - **Issue #41834** (2026-12-25): **[#41833] DocDB: Fix QLTabletTest.LeaderLeaseRevocation ignoring a rejected step down**
   *Symptoms*: ## Summary  The test asked the newly elected intermediate leader to step down before that leader had heard back from the final leader, so `RaftConsensus::StepDown` could reject the request with `LEADER_NOT_READY_TO_STEP_DOWN`. That error is returned in the response while the call itself returns OK, and the test checked only the call, so the intermediate leader stayed in place, acquired a lease once the old leader's lease expired, and failed the assertion that `statuses[1]` is not `HAS_LEASE`. The test now uses the `StepDown` helper from `mini_cluster.cc`, which retries while the leader is not ready and returns any other error; the step down is still not forced and the lease assertions are unchanged. `QLTabletTest.LeaderChange` ignored the step down response in the same way, so it now uses the helper too.  --- _Produced fully automatically by csi-fix.py: Claude Opus (5.6) analyzed the failure logs, wrote the change, and verified it locally._  ## Test plan  ./yb_build.sh tsan --clang21 --cxx-test ql-tablet-test --gtest-filter QLTabletTest.LeaderLeaseRevocation -n 100 --stop-at-failure -- -p 6 ./yb_build.sh asan --clang21 --cxx-test ql-tablet-test --gtest-filter QLTabletTest.LeaderLeaseRevocation -n 180 --stop-at-failure -- -p 6 ./yb_build.sh tsan --clang21 --cxx-test ql-tablet-test --gtest-filter QLTabletTest.LeaderHtLeaseRevocation -n 20 --stop-at-failure -- -p 6 ./yb_build.sh asan --clang21 --cxx-test ql-tablet-test --gtest-filter QLTabletTest.LeaderHtLeaseRevocation -n 20 --
-
-- **Issue #41795** (2026-12-25): **[#41794] DocDB: Fix PgVectorIndexColocationOnlyTest.ReAddIndexWaitsForPendingDestroy/Colocated early re-add race**
-  *Symptoms*: ## Summary  `Tablet::RemoveTable` removes the index from the tablet metadata and flushes the metadata before it queues the destroy of the index storage, but the test waited only for the metadata to stop listing the index. Its direct `Tablet::AddTable` call could therefore run before the destroy was queued, so `PrepareAddIndex` had nothing to wait for and the re-add completed while the test expected it to block. This is a race in the test only, since Raft applies a re-add only after the whole removal. The test now waits until the destroy of this replica's storage reaches the `VectorLSM::CompleteShutdown:RegistriesStopped` sync point that holds it, then checks that the metadata no longer lists the index before re-adding it.  --- _Produced fully automatically by csi-fix.py: Claude Opus (5.6) analyzed the failure logs, wrote the change, and verified it locally._  ## Test plan  ./yb_build.sh asan --clang21 --cxx-test pg_vector_index_snapshot-test --gtest-filter PgVectorIndexColocationOnlyTest.ReAddIndexWaitsForPendingDestroy/Colocated -n 180 --stop-at-failure -- -p 6 Ran the above locally with no failures. Before the fix, this test reproduced locally (same test command and -p / env as above, without --stop-at-failure) -- with the CSI dashboard rate for reference: - clang21-asan: 1/60 iterations failed locally; CSI 1/50 Machine: GCP n2-standard-16, AlmaLinux 8.10 (Cerulean Leopard) x86_64, 16 vCPU, 63 GiB RAM, Intel(R) Xeon(R) CPU @ 2.80GHz 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2273,115 +2274,361 @@ class _SshRemoteShell(object):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6d4668f3` (2026-12-25)
-**Commit Message**: [#41794] DocDB: Fix PgVectorIndexColocationOnlyTest.ReAddIndexWaitsForPendingDestroy/Colocated early re-add race (#41795)
+### Incident Patch 1: `21381243` (2026-12-26)
+**Commit Message**: [#41701] DocDB: Fix DISTINCT with a pushed-down hash column IN list (#41839)
 
 ## Summary
 
-`Tablet::RemoveTable` removes the index from the tablet metadata and flushes the metadata before it queues the destroy of the index storage, but the test waited only for the metadata to stop listing the index. Its direct `Tablet::AddTable` call could therefore run before the destroy was queued, so `PrepareAddIndex` had nothing to wait for and the re-add completed while the test expected it to block. This is a race in the test only, since Raft applies a re-add only after the whole removal. The test now waits until the destroy of this replica's storage reaches the `VectorLSM::CompleteShutdown:RegistriesStopped` sync point that holds it, then checks that the metadata no longer lists the index before re-adding it.
+Fixes #41701
 
----
-_Produced fully automatically by csi-fix.py: Claude Opus (5.6) analyzed the failure logs, wrote the change, and verified it locally._
+A DISTINCT over the hash columns and at least one range column of an
+index, with an IN list on the hash columns and no other condition on the
+key, fails:
 
-## Test plan
-
-./yb_build.sh asan --clang21 --cxx-test pg_vector_index_snapshot-test --gtest-filter PgVectorIndexColocationOnlyTest.ReAddIndexWaitsForPendingDestroy/Colocated -n 180 --stop-at-failure -- -p 
-
-**File**: `src/yb/yql/pgwrapper/pg_vector_index_snapshot-test.cc` (modified, +10/-4)
-```diff
-@@ -1631,11 +1631,16 @@ TEST_P(PgVectorIndexColocationOnlyTest, ReAddIndexWaitsForPendingDestroy) {
-   tablet::TableInfoPB index_table_pb;
-   index_table->ToPB(&index_table_pb);
- 
-+  CountDownLatch destroy_pending{1};
-   CountDownLatch destroys_held{1};
-   std::atomic<bool> re_add_waiting{false};
-   auto* sync_point = SyncPoint::GetInstance();
-   sync_point->SetCallBack(
--      "VectorLSM::CompleteShutdown:RegistriesStopped", [&destroys_held](void*) {
-+      "VectorLSM::CompleteShutdown:RegistriesStopped",
-+      [&storage_dir, &destroy_pending, &destroys_held](void* arg) {
-+    if (*static_cast<const std::string*>(arg) == storage_dir) {
-+      destroy_pending.CountDown();
-+    }
-     destroys_held.Wait();
-   });
-   sync_point->SetCallBack(
-@@ -1650,9 +1655,10 @@ TEST_P(PgVectorIndexColocationOnlyTest, ReAddIndexWaitsForPendingDestroy) {
-   });
- 
-   ASSERT_OK(conn.Execute("DROP INDEX " + kVectorIndexName));
--  ASSERT_OK(WaitFor([&tablet, &index_table_id] {
--    return !tablet->metadata()->GetTableInfo(index_table_id).ok();
--  }, 30s * kTimeMultiplier, "Index removed from the tablet"));
-+  // Not just for the metadata to stop listing the index: the removal schedules the destroy after
-+  // that, and Raft applies a re-add only after the whole removal.
-+  ASSERT_TRUE(destroy_pending.WaitFor(30s * kTimeMultiplier)) << "Destroy did not start";
-+  ASSERT_FALSE(tablet->metadata()->HasTable(index_table_id));
- 
-   std::atomic<bool> created{false};
-   TestThreadHolder threads;
+```sql
+CREATE TABLE t (k int, v text);
+CREATE INDEX ON t (k HASH, v ASC);
+SELECT DISTINCT k, v FROM t WHERE k IN (1, 2, 6);
+ERROR:  Wrong number of columns in scan target 0, while at least 2 required: 2 vs 0
 ```
 
----
+It needs at least two of the listed keys in the same tablet, so it can
+come and go with the data and with tablet splits. A batched nested loop
+join with such an inner scan fails the same way.
 
-### Incident Patch 2: `4c6f3a04` (2026-12-25)
-**Commit Message**: [#41833] DocDB: Fix QLTabletTest.LeaderLeaseRevocation ignoring a rejected step down (#41834)
+This is a regression from 6bd64a90890/D58130 (#31618), which sends the
+IN list to DocDB as `column_lists`. Such a request has no
+`condition_expr`, so the lower bound of the scan had no range
+components. With DISTINCT, `prefix_length` makes `HybridScanChoices`
+cover range columns too, and `SkipTargetsUpTo` failed to decode them
+from that bound.
 
-## Summary
+Workaround: `SET yb_push_hash_column_lists_to_docdb = off`.
 
-The test asked the newly elected intermediate leader to step down before that leader had heard back from the final leader, so `RaftConsensus::StepDown` could reject the request with `LEADER_NOT_READY_TO_STEP_DOWN`.
-That error is returned in the response while the call itself returns OK, and the test checked only the call, so the intermediate leader stayed in place, acquired a lease once the old leader's lease expired, and failed the assertion that `statuses[1]` is not `HAS_LEASE`.
-The test now uses the `StepDown` helper from `mini_cluster.cc`, which retries while the leader is not ready and returns any other error; the step down is still not forced and the lease assertions are unchanged.
-`QLTabletTest.LeaderChange` ignored the step down response in the same way, so it now uses the helper too.
+## Fix
 
----
-_Produced fully automatically by csi-fix.py: Claude Opus (5.6) analyzed the failure logs, wrote the change, and verified it locally._
+In `DocPgsqlScanSpec::CalculateBounds`, add kLowest to the lower bound
+for every range column when the hash keys come w
 
-## Test plan
-
-./yb_build.sh tsan --clang21 --cxx-test ql-tablet-test --gtest-filter QLTabletTest.LeaderLeaseRevocation -n 100 --stop-at-failure -- -p
-
-**File**: `src/yb/client/ql-tablet-test.cc` (modified, +5/-10)
+**File**: `src/postgres/src/test/regress/expected/yb.orig.hash_in_queries.out` (modified, +165/-0)
 ```diff
-@@ -1044,11 +1044,7 @@ TEST_F(QLTabletTest, LeaderChange) {
-     for (const auto& peer : peers) {
-       if (peer->LeaderStatus() != consensus::LeaderStatus::NOT_LEADER) {
-         LOG(INFO) << "Request step down: " << server->permanent_uuid() << " => " << leader_id;
--        consensus::LeaderStepDownRequestPB stepdown_request;
--        stepdown_request.set_tablet_id(peer->tablet_id());
--        stepdown_request.set_new_leader_uuid(leader_id);
--        consensus::LeaderStepDownResponsePB resp;
--        ASSERT_OK(ASSERT_RESULT(peer->GetConsensus())->StepDown(&stepdown_request, &resp));
-+        ASSERT_OK(StepDown(peer, leader_id, ForceStepDown::kFalse, 10s * kTimeMultiplier));
-         found = true;
-         break;
+@@ -1794,3 +1794,168 @@ set yb_fetch_row_limit = 37;
+ 
+ reset yb_fetch_row_limit;
+ DROP TABLE test_hash_in_chunks;
++-- GHI #41701
++-- DISTINCT on a prefix that includes range columns, with an IN list on the hash
++-- columns and no other condition. The error needs two listed keys in one tablet,
++-- so the indexes have one tablet. Both settings must return the same rows.
++CREATE TABLE test_distinct_hash_in (h1 int, h2 int, r1 int, r2 int, r3 int);
++CREATE INDEX test_distinct_hash_in_h1 ON test_distinct_hash_in (h1 HASH, r1 ASC, r2 DESC, r3 ASC) SPLIT INTO 1 TABLETS;
++CREATE INDEX test_distinct_hash_in_h1_h2 ON test_distinct_hash_in ((h1, h2) HASH, r1 ASC) SPLIT INTO 1 TABLETS;
++INSERT INTO test_distinct_hash_in SELECT i % 4, i % 3, (i / 4) % 2, i % 5, i % 7 FROM generate_series(1, 840) i;
++CREATE TABLE test_distinct_hash_in_outer (k int);
++INSERT INTO test_distinct_hash_in_outer VALUES (1), (2), (9);
++\set H1 '/*+ IndexOnlyScan(test_distinct_hash_in test_distinct_hash_in_h1) */'
++\set H2 '/*+ IndexOnlyScan(test_distinct_hash_in test_distinct_hash_in_h1_h2) */'
++\set BNL '/*+ Leading((o i)) YbBatchedNL(o i) IndexOnlyScan(i test_distinct_hash_in_h1) */'
++\set Q1 'SELECT DISTINCT h1, r1 FROM test_distinct_hash_in WHERE h1 IN (1, 2, 3) ORDER BY h1, r1;'
++\set Q2 'SELECT count(*), sum(h1 * 1000 + r1 * 100 + r2 * 10 + r3) FROM (SELECT DISTINCT h1, r1, r2, r3 FROM test_distinct_hash_in WHERE h1 IN (1, 2, 3)) s;'
++\set Q3 'SELECT DISTINCT h1, h2, r1 FROM test_distinct_hash_in WHERE h1 IN (1, 2) AND h2 IN (0, 1) ORDER BY h1, h2, r1;'
++\set Q4 'SELECT DISTINCT o.k, i.h1, i.r1 FROM test_distinct_hash_in_outer o LEFT JOIN test_distinct_hash_in i ON o.k = i.h1 ORDER BY o.k, i.r1;'
++:H1 EXPLAIN (COSTS OFF) :Q1
++                                       QUERY PLAN                                       
++----------------------------------------------------------------------------------------
++ Sort
++   Sort Key: h1, r1
++   ->  Distinct Index Only Scan using test_distinct_hash_in_h1 on test_distinct_hash_in
++         Index Cond: (h1 = ANY ('{1,2,3}'::integer[]))
++         Distinct Keys: h1, r1
++(5 rows)
++
++:H1 EXPLAIN (COSTS OFF) :Q2
++                                                          QUERY PLAN                                                           
++-------------------------------------------------------------------------------------------------------------------------------
++ Aggregate
++   ->  Distinct Index Only Scan using test_distinct_hash_in_h1 on test_distinct_hash_in
++         Index Cond: (h1 = ANY ('{1,2,3}'::integer[]))
++         Distinct Keys: test_distinct_hash_in.h1, test_distinct_hash_in.r1, test_distinct_hash_in.r2, test_distinct_hash_in.r3
++(4 rows)
++
++:H2 EXPLAIN (COSTS OFF) :Q3
++                                        QUERY PLAN                                         
++-------------------------------------------------------------------------------------------
++ Sort
++   Sort Key: h1, h2, r1
++   ->  Distinct Index Only Scan using test_distinct_hash_in_h1_h2 on test_distinct_hash_in
++         Index Cond: ((h1 = ANY ('{1,2}'::integer[])) AND (h2 = ANY ('{0,1}'::integer[])))
++         Distinct Keys: h1, h2, r1
++(5 rows)
++
++:BNL EXPLAIN (COSTS OFF) :Q4
++                                              QUERY PLAN                                              
++------------------------------------------------------------------------------------------------------
++ Sort
++   Sort Key: o.k, i.r1
++   ->  HashAggregate
++         Group Key: o.k, i.r1, i.h1
++         ->  YB Batched Nested Loop Left Join
++               Join Filter: (o.k = i.h1)
++               ->  Seq Scan on test_distinct_hash_in_outer o
++               ->  Distinct Index Only Scan using test_distinct_hash_in_h1 on test_distinct_hash_in i
++                     Index Cond: (h1 = ANY (ARRAY[o.k, $1, $2, ..., $1023]))
++                     Distinct Keys: i.h1, i.r1
++(10 rows)
++
++set yb_push_hash_column_lists_to_docdb = false;
++:H1 :Q1
++ h1 | r1 
++----+----
++  1 |  0
++  1 |  1
++  2 |  0
++  2 |  1
++  3 |  0
++  3 |  1
++(6 rows)
++
++:H1 :Q2
++ count |  sum   
++-------+--------
++   210 | 435330
++(1 row)
++
++:H2 :Q3
++ h1 | h2 | r1 
++----+----+----
++  1 |  0 |  0
++  1 |  0 |  1
++  1 |  1 |  0
++  1 |  1 |  1
++  2 |  0 |  0
++  2 |  0 |  1
++  2 |  1 |  0
++  2 |  1 |  1
++(8 rows)
++
++:BNL :Q4
++ k | h1 | r1 
++---+----+----
++ 1 |  1 |  0
++ 1 |  1 |  1
++ 2 |  2 |  0
++ 2 |  2 |  1
++ 9 |    |   
++(5 rows)
++
++set yb_push_hash_column_lists_to_docdb = true;
++:H1 :Q1
++ h1 | r1 
++----+----
++  1 |  0
++  1 |  1
++  2 |  0
++  2 |  1
++  3 |  0
++  3 |  1
++(6 rows)
++
++:H1 :Q2
++ count |  sum   
++-------+--------
++   210 | 435330
++(1 row)
++
++:H2 :Q3
++ h1 | h2 | r1 
++----+----+----
++  1 |  0 |  0
++  1 |  0 |  1
++  1 |  1 |  0
++  1 |  1 |  1
++  2 |  0 |  0
++  2 |  0 |  1
++  2 |  1 |  0
++  2 |  1 |  1
++(8 rows)
++
++:BNL :Q4
++ k | h1 | r1 
++---+----+----
++ 1 |  1 |  0
++ 1 |  1 |  1
++ 2 |  2 |  0
++ 2 |  2 |  1
++ 9 |    |   
++(5 rows)
++
++-- Later pages resume from a row key instead of the low
+```
+
+**File**: `src/postgres/src/test/regress/sql/yb.orig.hash_in_queries.sql` (modified, +39/-0)
+```diff
+@@ -382,3 +382,42 @@ set yb_fetch_row_limit = 37;
+ :H :Q
+ reset yb_fetch_row_limit;
+ DROP TABLE test_hash_in_chunks;
++
++-- GHI #41701
++-- DISTINCT on a prefix that includes range columns, with an IN list on the hash
++-- columns and no other condition. The error needs two listed keys in one tablet,
++-- so the indexes have one tablet. Both settings must return the same rows.
++CREATE TABLE test_distinct_hash_in (h1 int, h2 int, r1 int, r2 int, r3 int);
++CREATE INDEX test_distinct_hash_in_h1 ON test_distinct_hash_in (h1 HASH, r1 ASC, r2 DESC, r3 ASC) SPLIT INTO 1 TABLETS;
++CREATE INDEX test_distinct_hash_in_h1_h2 ON test_distinct_hash_in ((h1, h2) HASH, r1 ASC) SPLIT INTO 1 TABLETS;
++INSERT INTO test_distinct_hash_in SELECT i % 4, i % 3, (i / 4) % 2, i % 5, i % 7 FROM generate_series(1, 840) i;
++CREATE TABLE test_distinct_hash_in_outer (k int);
++INSERT INTO test_distinct_hash_in_outer VALUES (1), (2), (9);
++\set H1 '/*+ IndexOnlyScan(test_distinct_hash_in test_distinct_hash_in_h1) */'
++\set H2 '/*+ IndexOnlyScan(test_distinct_hash_in test_distinct_hash_in_h1_h2) */'
++\set BNL '/*+ Leading((o i)) YbBatchedNL(o i) IndexOnlyScan(i test_distinct_hash_in_h1) */'
++\set Q1 'SELECT DISTINCT h1, r1 FROM test_distinct_hash_in WHERE h1 IN (1, 2, 3) ORDER BY h1, r1;'
++\set Q2 'SELECT count(*), sum(h1 * 1000 + r1 * 100 + r2 * 10 + r3) FROM (SELECT DISTINCT h1, r1, r2, r3 FROM test_distinct_hash_in WHERE h1 IN (1, 2, 3)) s;'
++\set Q3 'SELECT DISTINCT h1, h2, r1 FROM test_distinct_hash_in WHERE h1 IN (1, 2) AND h2 IN (0, 1) ORDER BY h1, h2, r1;'
++\set Q4 'SELECT DISTINCT o.k, i.h1, i.r1 FROM test_distinct_hash_in_outer o LEFT JOIN test_distinct_hash_in i ON o.k = i.h1 ORDER BY o.k, i.r1;'
++:H1 EXPLAIN (COSTS OFF) :Q1
++:H1 EXPLAIN (COSTS OFF) :Q2
++:H2 EXPLAIN (COSTS OFF) :Q3
++:BNL EXPLAIN (COSTS OFF) :Q4
++set yb_push_hash_column_lists_to_docdb = false;
++:H1 :Q1
++:H1 :Q2
++:H2 :Q3
++:BNL :Q4
++set yb_push_hash_column_lists_to_docdb = true;
++:H1 :Q1
++:H1 :Q2
++:H2 :Q3
++:BNL :Q4
++-- Later pages resume from a row key instead of the lower bound.
++set yb_fetch_row_limit = 2;
++:H1 :Q1
++:H1 :Q2
++reset yb_fetch_row_limit;
++DROP TABLE test_distinct_hash_in_outer;
++DROP TABLE test_distinct_hash_in;
+```
+
+**File**: `src/yb/docdb/doc_pgsql_scanspec.cc` (modified, +10/-1)
+```diff
+@@ -511,9 +511,18 @@ qlexpr::ScanBounds DocPgsqlScanSpec::CalculateBounds(
+         single_hash = single_hash && (option.front() == option.back());
        }
-@@ -2051,11 +2047,10 @@ void QLTabletTest::TestLeaderLeaseRevocation(bool ht_lease) {
-       return intermediate_leader_consensus->GetLeaderLeaseStatusIfLeader(nullptr) !=
-                  consensus::LeaderLeaseStatus::NO_MAJORITY_REPLICATED_LEASE;
-     }, 10s, "Intermediate leader replicated lease"));
--    consensus::LeaderStepDownRequestPB req;
--    consensus::LeaderStepDownResponsePB resp;
--    req.set_tablet_id(intermediate_leader_consensus->tablet_id());
--    req.set_new_leader_uuid(final_leader_ts->server()->permanent_uuid());
--    ASSERT_OK(intermediate_leader_consensus->StepDown(&req, &resp));
-+    // Step down is rejected until the intermediate leader hears from the final one, so retry.
-+    ASSERT_OK(StepDown(
-+        peers[1], final_leader_ts->server()->permanent_uuid(), ForceStepDown::kFalse,
-+        10s * kTimeMultiplier));
-   }
-   peers = ListTabletPeers(cluster_.get(), ListPeersFilter::kAll);
-   ASSERT_EQ(peers.size(), 3);
+     }
++    auto lower_range_components =
++        DoRangeComponents(qlexpr::BoundType::kLower, nullptr, &lower_trivial);
++    if (append_hashed_component && !range_bounds()) {
++      // DoRangeComponents returns no unconstrained columns without a condition, which only
++      // encoded_hash_keys allows here. HybridScanChoices decodes a component of the lower bound for
++      // every column it covers, and prefix_length can make it cover any of the range columns.
++      lower_range_components.resize(
++          schema.num_range_key_columns(), KeyEntryValue(KeyEntryType::kLowest));
++    }
+     lower_bound_encoder.
+         Hash(hash_code, hashed_components).
+-        Range(DoRangeComponents(qlexpr::BoundType::kLower, nullptr, &lower_trivial));
++        Range(lower_range_components);
+ 
+     if (append_hashed_component) {
+       hashed_components.clear();
+```
+
+**File**: `src/yb/docdb/scan_choices-test.cc` (modified, +52/-2)
+```diff
+@@ -142,6 +142,10 @@ class ScanChoicesTest : public YBTest {
+  protected:
+   void SetupCondition(PgsqlConditionPB *cond_ptr, const std::vector<TestCondition> &conds);
+   void InitializeScanChoicesInstance(const Schema& schema, const PgsqlConditionPB& cond);
++  void InitializeScanChoicesInstance(const Schema& schema, const DocPgsqlScanSpec& spec);
++
++  // What PrepareIterator does with the scan's lower bound.
++  Result<bool> SkipTargetsUpToLowerBound();
+ 
+   bool IsScanChoicesFinished();
+   void AdjustForRangeConstraints();
+@@ -225,18 +229,27 @@ void ScanChoicesTest::SetupCondition(
+ // Initializes an instance of ScanChoices in choices_
+ void ScanChoicesTest::InitializeScanChoicesInstance(
+     const Schema& schema, const PgsqlConditionPB& cond) {
+-  auto doc_read_context = DocReadContext::TEST_Create(schema);
+-  current_schema_ = &schema;
+   dockv::KeyEntryValues empty_components;
+   DocPgsqlScanSpec spec(
+       schema, rocksdb::kDefaultQueryId, nullptr, {}, empty_components,
+       PgsqlConditionPBPtr(&cond), std::nullopt /* hash_code */, std::nullopt /* max_hash_code */,
+       DocKey(), true);
++  InitializeScanChoicesInstance(schema, spec);
++}
++
++void ScanChoicesTest::InitializeScanChoicesInstance(
++    const Schema& schema, const DocPgsqlScanSpec& spec) {
++  auto doc_read_context = DocReadContext::TEST_Create(schema);
++  current_schema_ = &schema;
+   const auto& bounds = spec.bounds();
+   choices_ = down_pointer_cast<HybridScanChoices>(CHECK_RESULT(ScanChoices::Create(
+       doc_read_context, spec, bounds, {}, AllowVariableBloomFilter::kFalse)));
+ }
+ 
++Result<bool> ScanChoicesTest::SkipTargetsUpToLowerBound() {
++  return choices_->SkipTargetsUpTo(choices_->lower_doc_key_);
++}
++
+ bool ScanChoicesTest::IsScanChoicesFinished() {
+   return choices_->Finished() ||
+          choices_->scan_target_.AsSlice() >= choices_->upper_doc_key_;
+@@ -545,6 +558,43 @@ TEST_F(ScanChoicesTest, HashColumnListsNoPermutationInTablet) {
+             in_range.request->encoded_hash_keys().ShortDebugString());
+ }
+ 
++// prefix_length (DISTINCT) makes scan choices cover range columns that encoded_hash_keys does not
++// constrain. The scan starts at its lower bound, so the bound needs a component for each of them.
++TEST_F(ScanChoicesTest, HashColumnListsDistinctPrefix) {
++  const Schema schema(
++      {ColumnSchema("h", DataType::INT32, ColumnKind::HASH),
++       ColumnSchema("r1", DataType::INT32, ColumnKind::RANGE_ASC_NULL_FIRST),
++       ColumnSchema("r2", DataType::INT32, ColumnKind::RANGE_DESC_NULL_FIRST),
++       ColumnSchema("r3", DataType::INT32, ColumnKind::RANGE_ASC_NULL_FIRST)},
++      {10_ColId, 11_ColId, 12_ColId, 13_ColId});
++
++  ThreadSafeArena arena;
++  LWPgsqlReadRequestPB request(&arena);
++  auto* list = request.mutable_column_lists()->add_column_list()->mutable_list_value();
++  for (int32_t value : {1, 2}) {
++    list->add_elems()->set_int32_value(value);
++  }
++  const auto expanded = ASSERT_RESULT(ExpandHashColumnListChunk(
++      schema, request, HashColumnListChunk(), arena));
++  ASSERT_NE(expanded.request, nullptr);
++  ASSERT_EQ(HashColumnListChunkKeyCount(*expanded.request), 2U);
++  const auto hash_key_options = ASSERT_RESULT(HashKeyOptions::Decode(
++      expanded.request->encoded_hash_keys(), schema, /* is_forward_scan= */ true));
++
++  dockv::KeyEntryValues empty_components;
++  const DocKey empty_key;
++  for (size_t prefix_length = 0; prefix_length <= schema.num_key_columns(); ++prefix_length) {
++    SCOPED_TRACE(Format("prefix_length: $0", prefix_length));
++    DocPgsqlScanSpec spec(
++        schema, rocksdb::kDefaultQueryId, SharedSmallArena(), {}, empty_components,
++        nullptr /* condition */, std::nullopt /* hash_code */, std::nullopt /* max_hash_code */,
++        empty_key, /* is_forward_scan= */ true, empty_key, empty_key, prefix_length,
++        &hash_key_options);
++    InitializeScanChoicesInstance(schema, spec);
++    ASSERT_TRUE(ASSERT_RESULT(SkipTargetsUpToLowerBound()));
++  }
++}
++
+ // A growing chunk stops after kHashColumnListVisitCap permutations even when few of them hash into
+ // the range, and the following chunks still find every permutation in the range.
+ TEST_F(ScanChoicesTest, HashColumnListsVisitCap) {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #41839** (2026-12-26): [#41701] DocDB: Fix DISTINCT with a pushed-down hash column IN list (@muralivemulapati)
 - **PR #41834** (2026-12-25): [#41833] DocDB: Fix QLTabletTest.LeaderLeaseRevocation ignoring a rejected step down (@csi-fix)
+- **PR #41831** (2026-12-27): [#41830] Agents: Flag binary strings printed as raw bytes in reviews (@spolitov)
 - **PR #41795** (2026-12-25): [#41794] DocDB: Fix PgVectorIndexColocationOnlyTest.ReAddIndexWaitsForPendingDestroy/Colocated early re-add race (@csi-fix)
+- **PR #41783** (closed): [#28346] YSQL: Run local reads in the tserver thread of the session (prototype) (@pao214)
 - **PR #41761** (2026-12-25): [#41760] DocDB: Wait for tablet leaders before dumping or compacting tablets in vector index test helpers (@csi-fix)
-- **PR #41756** (2026-12-24): [BACKPORT 2026.1][PLAT-24480] YBA: Run the Perf Advisor memory precheck on Kubernetes without kube-state-metrics (#41603) (@anmalysh-yb)
-- **PR #41755** (2026-12-24): [BACKPORT 2026.2][PLAT-24480] YBA: Run the Perf Advisor memory precheck on Kubernetes without kube-state-metrics (#41603) (@anmalysh-yb)
-- **PR #41728** (2026-12-25): [BACKPORT 2026.2][#33312] CDC: Remove tables dropped from a publication from its bound slots (#40919) (@devansh5398)
 
 ---
 
@@ -2401,43 +2648,45 @@ _Produced fully automatically by csi-fix.py: Claude Opus (5.6) analyzed the fail
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [#41794] DocDB: Fix PgVectorIndexColocationOnlyTest.ReAddIndexWaitsForPendingDes
+## X. [#41701] DocDB: Fix DISTINCT with a pushed-down hash column IN list
 
 **RULE**:
-When implementing operations in `src/yb/yql/pgwrapper/pg_vector_index_snapshot-test.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/postgres/src/test/regress/expected/yb.orig.hash_in_queries.out`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6d4668f3`: [#41794] DocDB: Fix PgVectorIndexColocationOnlyTest.ReAddIndexWaitsForPendingDestroy/Colocated early re-add race. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `21381243`: [#41701] DocDB: Fix DISTINCT with a pushed-down hash column IN list. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/yb/yql/pgwrapper/pg_vector_index_snapshot-test.cc`.
+Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/postgres/src/test/regress/expected/yb.orig.hash_in_queries.out`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c
 // Verified production-grade fix pattern:
-  CountDownLatch destroy_pending{1};
-      "VectorLSM::CompleteShutdown:RegistriesStopped",
-      [&storage_dir, &destroy_pending, &destroys_held](void* arg) {
-    if (*static_cast<const std::string*>(arg) == storage_dir) {
-      destroy_pending.CountDown();
-    }
-  // Not just for the metadata to stop listing the index: the removal schedules the destroy after
-  // that, and Raft applies a re-add only after the whole removal.
-  ASSERT_TRUE(destroy_pending.WaitFor(30s * kTimeMultiplier)) << "Destroy did not start";
-  ASSERT_FALSE(tablet->metadata()->HasTable(index_table_id));
+-- GHI #41701
+-- DISTINCT on a prefix that includes range columns, with an IN list on the hash
+-- columns and no other condition. The error needs two listed keys in one tablet,
+-- so the indexes have one tablet. Both settings must return the same rows.
+CREATE TABLE test_distinct_hash_in (h1 int, h2 int, r1 int, r2 int, r3 int);
+CREATE INDEX test_distinct_hash_in_h1 ON test_distinct_hash_in (h1 HASH, r1 ASC, r2 DESC, r3 ASC) SPLIT INTO 1 TABLETS;
+CREATE INDEX test_distinct_hash_in_h1_h2 ON test_distinct_hash_in ((h1, h2) HASH, r1 ASC) SPLIT INTO 1 TABLETS;
+INSERT INTO test_distinct_hash_in SELECT i % 4, i % 3, (i / 4) % 2, i % 5, i % 7 FROM generate_series(1, 840) i;
+CREATE TABLE test_distinct_hash_in_outer (k int);
+INSERT INTO test_distinct_hash_in_outer VALUES (1), (2), (9);
+\set H1 '/*+ IndexOnlyScan(test_distinct_hash_in test_distinct_hash_in_h1) */'
+\set H2 '/*+ IndexOnlyScan(test_distinct_hash_in test_distinct_hash_in_h1_h2) */'
+\set BNL '/*+ Leading((o i)) YbBatchedNL(o i) IndexOnlyScan(i test_distinct_hash_in_h1) */'
+\set Q1 'SELECT DISTINCT h1, r1 FROM test_distinct_hash_in WHERE h1 IN (1, 2, 3) ORDER BY h1, r1;'
+\set Q2 'SELECT count(*), sum(h1 * 1000 + r1 * 100 + r2 * 10 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c
 // Induced defect failure mode:
-      "VectorLSM::CompleteShutdown:RegistriesStopped", [&destroys_held](void*) {
-  ASSERT_OK(WaitFor([&tablet, &index_table_id] {
-    return !tablet->metadata()->GetTableInfo(index_table_id).ok();
-  }, 30s * kTimeMultiplier, "Index removed from the tablet"));
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6d4668f3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `21381243` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

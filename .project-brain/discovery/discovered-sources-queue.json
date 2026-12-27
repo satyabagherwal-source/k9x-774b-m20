@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-27T11:23:13.034Z",
+  "updated_at": "2026-12-27T11:41:25.571Z",
   "stats": {
-    "total_discovered": 23295,
+    "total_discovered": 23298,
     "approved_pending_harvest": 22159,
     "harvested_count": 0,
-    "rejected_count": 1136,
+    "rejected_count": 1139,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22111,
+      "COMMUNITY_AND_EXPERT": 22114,
       "OFFICIAL_DOCUMENTATION": 694,
       "STANDARDS_AND_SPECIFICATIONS": 268,
       "ENGINEERING_BLOGS": 16,
@@ -504570,6 +504570,51 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mitmproxy-mitmproxy-learnings.md",
         "fileName": "mitmproxy-mitmproxy-learnings.md"
+      }
+    },
+    "SRC-67D0709EC2A0": {
+      "id": "SRC-67D0709EC2A0",
+      "url": "http://schemas.xmlsoap.org/soap/envelope",
+      "title": "http://schemas.xmlsoap.org/soap/envelope",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-27T11:41:25.183Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-ani-animeko-learnings.md",
+        "fileName": "open-ani-animeko-learnings.md"
+      }
+    },
+    "SRC-CEB6CDD9A8FF": {
+      "id": "SRC-CEB6CDD9A8FF",
+      "url": "http://schemas.xmlsoap.org/soap/encoding",
+      "title": "http://schemas.xmlsoap.org/soap/encoding",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-27T11:41:25.383Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-ani-animeko-learnings.md",
+        "fileName": "open-ani-animeko-learnings.md"
+      }
+    },
+    "SRC-2AEB059B1809": {
+      "id": "SRC-2AEB059B1809",
+      "url": "http://purl.org/dc/elements/1.1",
+      "title": "http://purl.org/dc/elements/1.1",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-27T11:41:25.571Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-ani-animeko-learnings.md",
+        "fileName": "open-ani-animeko-learnings.md"
       }
     }
   }

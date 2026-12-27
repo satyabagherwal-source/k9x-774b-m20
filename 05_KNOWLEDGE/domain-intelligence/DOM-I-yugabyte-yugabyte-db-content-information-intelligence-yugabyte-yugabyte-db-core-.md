@@ -4,24 +4,24 @@
 {
   "source_repository": "yugabyte/yugabyte-db",
   "source_url": "https://github.com/yugabyte/yugabyte-db",
-  "source_version": "c6680ca7",
+  "source_version": "e0f0b4f3",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-12T05:57:41.594Z",
+  "timestamp": "2026-12-27T11:39:40.989Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-yugabyte-yugabyte-db",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db) (Revision: `c6680ca7`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-12T05:57:41.594Z`  
+> **Provenance**: Harvested from [yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db) (Revision: `e0f0b4f3`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-27T11:39:40.989Z`  
 > **Learning ID**: `learn-github-yugabyte-yugabyte-db`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), C (Market & Business Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from yugabyte/yugabyte-db:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T05:57:40.654Z  
+> **Harvest Timestamp**: 2026-12-27T11:39:38.786Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: YugabyteDB - the cloud native distributed SQL database for mission-critical applications.
 - **Primary Language / Ecosystem**: C
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10692 stars
+- **Stars / Engagement**: 10710 stars
 
 ---
 
@@ -1277,6 +1277,10 @@ class GcpMetadata():
         return GcpMetadata._query_endpoint("instance/network-interfaces/0/network")
 
     @staticmethod
+    def private_ip():
+        return GcpMetadata._query_endpoint("instance/network-interfaces/0/ip")
+
+    @staticmethod
     def zone():
         # Of the form projects/PROJECT_NUMBER/zones/ZONE.
         zone = GcpMetadata._query_endpoint("instance/zone")
@@ -1376,10 +1380,7 @@ class NetworkManager():
         output_region_to_subnet_map = {}
         for region in self.per_region_meta.keys():
             output_region_to_subnet_map[region] = self.per_region_meta.get(
-                region, {}).get("subnetId")
-
-        if output_region_to_subnet_map:
-            return self.network_info_as_json(network_
+                re
 ```
 
 ### Core Architecture Module: `managed/devops/opscli/ybops/cloud/oci/utils.py`
@@ -1393,6 +1394,7 @@ class NetworkManager():
 # https://github.com/YugaByte/yugabyte-db/blob/master/licenses/POLYFORM-FREE-TRIAL-LICENSE-1.0.0.txt
 
 import base64
+import hashlib
 import json
 import logging
 import os
@@ -1549,6 +1551,7 @@ AARCH64_ARCHITECTURES = ("aarch64", "arm64")
 
 # Max length of a single DNS label per RFC 1035.
 MAX_DNS_LABEL_LENGTH = 63
+DNS_LABEL_HASH_LENGTH = 8
 
 
 def oci_instance_action_conflict_handler(e):
@@ -1560,13 +1563,17 @@ def oci_instance_action_conflict_retry(fn):
     return request_retry_decorator(fn, oci_instance_action_conflict_handler)
 
 
-def sanitize_dns_label(name, max_length=MAX_DNS_LABEL_LENGTH):
+def sanitize_dns_label(name):
     """Convert an arbitrary instance name into a valid OCI VNIC hostname label.
 
     OCI hostname labels back the VCN-internal DNS records and must comply with
     RFC 952/1123: only alphanumeric characters and hyphens, must start with a
     letter, must not end with a hyphen, and be at most 63 characters long.
     Returns None if no valid label can be derived from the given name.
+
+    Hostname labels must be unique within a subnet, and the part of a node name
+    that tells nodes apart (-n1, -n2, ...) is at its end, so a longer label is
+    not just cut: it keeps its start and ends with a hash of the whole label.
     """
     if not name:
         return None
@@ -1578,7 +1585,11 @@ def sanitize_dns_label(name, max_length=MAX_DNS_LABEL_LENGTH):
     # Labels must begin with a letter.
     if not label[0].isalpha():
         label = "h" + label
-    return label[:max_length].rstrip("-") or None
+    if len(label) <= MAX_DNS_LABEL_LENGTH:
+        return label
+    digest = hashlib.sha256(label.encode("utf-8")).hexdigest()[:DNS_LABEL_HASH_LENGTH]
+    head = label[:MAX_DNS_LABEL_LENGTH - DNS_LABEL_HASH_LENGTH - 1].rstrip("-")
+    return "{}-{}".format(head, digest)
 
 
 def uses_instance_principal():
@@ -1674,19 +1685,7 @@ class OciCloudAdmin:
 
     @property
     def compute_management_client(self):
-        if self._compute_management_client is None:
-            self._compute_management_client = self._build_client(ComputeManagementClient)
-        return self._compute_management_client
-
-    @property
-    def network_client(self):
-        if self._network_client is None:
-            self._network_client = self._build_client(VirtualNetworkClient)
-        return self._network_client
-
-    @property
-    def blockstorage_client(self):
-        if self._blockstorage_clien
+     
 ```
 
 ### Core Architecture Module: `managed/devops/opscli/ybops/utils/__init__.py`
@@ -2257,13 +2256,11 @@ class _SshRemoteShell(object):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #40871** (2026-12-11): **[YSQL] Derive key access conditions from simple integer CASE filters**
-  *Symptoms*: Jira Link: [DB-27644](https://yugabyte.atlassian.net/browse/DB-27644) ### Description  ## Version  Tested on YugabyteDB 2026.1.3.2-b0, using the official `yugabytedb/yugabyte:2026.1.3.2-b1` image, on a three-node RF3 cluster. The table has four tablets. This is an optimization enhancement; results are correct.  ## Reproduction  ```sql CREATE TABLE yh_a (     id INT NOT NULL,     k SMALLINT NOT NULL CHECK (k BETWEEN 0 AND 255),     j INT,     v INT,     PRIMARY KEY (k HASH, id ASC) ) SPLIT INTO 4 TABLETS;  INSERT INTO yh_a SELECT k + 1,        k::smallint,        CASE WHEN k % 7 = 0 THEN NULL ELSE k % 3 END,        k % 5 FROM generate_series(0, 255) AS g(k);  ANALYZE yh_a;  EXPLAIN (ANALYZE, DIST, COSTS OFF, TIMING OFF, SUMMARY OFF) SELECT id, k FROM yh_a WHERE CASE WHEN k = 10 THEN 1 ELSE 0 END = 1;  EXPLAIN (ANALYZE, DIST, COSTS OFF, TIMING OFF, SUMMARY OFF) SELECT id, k FROM yh_a WHERE CASE k WHEN 10 THEN 1 ELSE 0 END = 1;  EXPLAIN (ANALYZE, DIST, COSTS OFF, TIMING OFF, SUMMARY OFF) SELECT id, k FROM yh_a WHERE CASE WHEN k = 10 THEN 1 END = 1;  -- Retain the original expression and add its necessary key condition. EXPLAIN (ANALYZE, DIST, COSTS OFF, TIMING OFF, SUMMARY OFF) SELECT id, k FROM yh_a WHERE CASE WHEN k = 10 THEN 1 ELSE 0 END = 1   AND k = 10; ```  Each query returns `(11, 10)`. The first three scan all four tablets. For the first query:  ```text Seq Scan on yh_a (actual rows=1 loops=1)   Storage Filter: (CASE WHEN (k = 10) THEN 1 ELSE 0 END = 1)   Storage Table 
-  **Post-Mortem & Fix Analysis**:
-  > ai-spam, see https://github.com/yugabyte/yugabyte-db/issues/40870#issuecomment-7615364815
+- **Issue #41839** (2026-12-26): **[#41701] DocDB: Fix DISTINCT with a pushed-down hash column IN list**
+  *Symptoms*: ## Summary  Fixes #41701  A DISTINCT over the hash columns and at least one range column of an index, with an IN list on the hash columns and no other condition on the key, fails:  ```sql CREATE TABLE t (k int, v text); CREATE INDEX ON t (k HASH, v ASC); SELECT DISTINCT k, v FROM t WHERE k IN (1, 2, 6); ERROR:  Wrong number of columns in scan target 0, while at least 2 required: 2 vs 0 ```  It needs at least two of the listed keys in the same tablet, so it can come and go with the data and with tablet splits. A batched nested loop join with such an inner scan fails the same way.  This is a regression from 6bd64a90890/D58130 (#31618), which sends the IN list to DocDB as `column_lists`. Such a request has no `condition_expr`, so the lower bound of the scan had no range components. With DISTINCT, `prefix_length` makes `HybridScanChoices` cover range columns too, and `SkipTargetsUpTo` failed to decode them from that bound.  Workaround: `SET yb_push_hash_column_lists_to_docdb = off`.  ## Fix  In `DocPgsqlScanSpec::CalculateBounds`, add kLowest to the lower bound for every range column when the hash keys come without a condition.  The `-Inf, +Inf` bound of the permutation path is not enough here: without a condition the unconstrained columns get inclusive ranges, so `SkipTargetsUpTo` decodes all the columns it covers instead of stopping at the first unconstrained one.  The issue also reports the error with a range-sharded inner index. I could not reproduce that on a build without t
 
-- **Issue #40870** (2026-12-11): **[YSQL] Derive hash-key equality from identical inclusive bounds**
-  *Symptoms*: Jira Link: [DB-27643](https://yugabyte.atlassian.net/browse/DB-27643) ### Description  ## Version  Tested on YugabyteDB 2026.1.3.2-b0, using the official `yugabytedb/yugabyte:2026.1.3.2-b1` image, on a three-node RF3 cluster. The table has four tablets. This is an optimization enhancement; results are correct.  ## Reproduction  ```sql CREATE TABLE yh_a (     id INT NOT NULL,     k SMALLINT NOT NULL CHECK (k BETWEEN 0 AND 255),     j INT,     v INT,     PRIMARY KEY (k HASH, id ASC) ) SPLIT INTO 4 TABLETS;  INSERT INTO yh_a SELECT k + 1,        k::smallint,        CASE WHEN k % 7 = 0 THEN NULL ELSE k % 3 END,        k % 5 FROM generate_series(0, 255) AS g(k);  ANALYZE yh_a;  EXPLAIN (ANALYZE, DIST, COSTS OFF, TIMING OFF, SUMMARY OFF) SELECT id, k FROM yh_a WHERE k BETWEEN 10 AND 10;  EXPLAIN (ANALYZE, DIST, COSTS OFF, TIMING OFF, SUMMARY OFF) SELECT id, k FROM yh_a WHERE k >= 10   AND k <= 10;  -- Equivalent control. EXPLAIN (ANALYZE, DIST, COSTS OFF, TIMING OFF, SUMMARY OFF) SELECT id, k FROM yh_a WHERE k = 10; ```  All three return `(11, 10)`. The BETWEEN plan is:  ```text Seq Scan on yh_a (actual rows=1 loops=1)   Storage Filter: ((k >= 10) AND (k <= 10))   Storage Table Read Requests: 1   Storage Table Read Ops: 4   Storage Table Rows Scanned: 256 ```  The equality control is:  ```text Index Scan using yh_a_pkey on yh_a (actual rows=1 loops=1)   Index Cond: (k = 10)   Storage Table Read Requests: 1   Storage Table Read Ops: 1   Storage Table Rows Scanned: 1 ```  The explic
+- **Issue #41834** (2026-12-25): **[#41833] DocDB: Fix QLTabletTest.LeaderLeaseRevocation ignoring a rejected step down**
+  *Symptoms*: ## Summary  The test asked the newly elected intermediate leader to step down before that leader had heard back from the final leader, so `RaftConsensus::StepDown` could reject the request with `LEADER_NOT_READY_TO_STEP_DOWN`. That error is returned in the response while the call itself returns OK, and the test checked only the call, so the intermediate leader stayed in place, acquired a lease once the old leader's lease expired, and failed the assertion that `statuses[1]` is not `HAS_LEASE`. The test now uses the `StepDown` helper from `mini_cluster.cc`, which retries while the leader is not ready and returns any other error; the step down is still not forced and the lease assertions are unchanged. `QLTabletTest.LeaderChange` ignored the step down response in the same way, so it now uses the helper too.  --- _Produced fully automatically by csi-fix.py: Claude Opus (5.6) analyzed the failure logs, wrote the change, and verified it locally._  ## Test plan  ./yb_build.sh tsan --clang21 --cxx-test ql-tablet-test --gtest-filter QLTabletTest.LeaderLeaseRevocation -n 100 --stop-at-failure -- -p 6 ./yb_build.sh asan --clang21 --cxx-test ql-tablet-test --gtest-filter QLTabletTest.LeaderLeaseRevocation -n 180 --stop-at-failure -- -p 6 ./yb_build.sh tsan --clang21 --cxx-test ql-tablet-test --gtest-filter QLTabletTest.LeaderHtLeaseRevocation -n 20 --stop-at-failure -- -p 6 ./yb_build.sh asan --clang21 --cxx-test ql-tablet-test --gtest-filter QLTabletTest.LeaderHtLeaseRevocation -n 20 --
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2280,521 +2277,361 @@ class _SshRemoteShell(object):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `eb19b59d` (2026-12-11)
-**Commit Message**: [#37096,#39376] Docs: Revert AES-256 encryption at rest docs not yet in a release (#40824)
+### Incident Patch 1: `21381243` (2026-12-26)
+**Commit Message**: [#41701] DocDB: Fix DISTINCT with a pushed-down hash column IN list (#41839)
 
 ## Summary
 
-Reverts the documentation part of eaa2d75f7bd ([#37096,#39376]). The
-code is unchanged.
+Fixes #41701
 
-The stable docs describe the latest release, but AES-256 data keys,
-`yb-admin set_encryption_algorithm`, and the
-`/api/v1/encryption-key-report` endpoint are not in any current release.
-So the stable encryption at rest page currently describes behavior users
-don't have.
+A DISTINCT over the hash columns and at least one range column of an
+index, with an IN list on the hash columns and no other condition on the
+key, fails:
 
-- `secure/encryption-at-rest.md`: removes the AES-256 introduction and
-the "Migrate an existing cluster to AES-256" section, and puts the
-universe key instructions back to the 32/40/48-byte wording.
-- `admin/yb-admin.md`: removes `set_encryption_algorithm`.
-
-The docs can be restored in a separate PR, by reapplying the docs part
-of eaa2d75f7bd, when the feature is in a release (ie, 2027.1)
-
-## Test plan
-
-- [x] Docs-only. The reverse patch applied cleanly, and no other docs
-page links to the removed section or command (checked with grep).
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `docs/content/stable/admin/yb-admin.md` (modified, +0/-16)
-```diff
-@@ -2097,22 +2097,6 @@ yb-admin \
- * *master-addresses*: Comma-separated list of YB-Master hosts and ports. Default is `localhost:7100`.
- * *key-id*: Universe-unique identifier (can be any string, such as a string of a UUID) that will be associated to the universe key contained in the contents of *key-path* as a byte[].
- 
--#### set_encryption_algorithm
--
--Sets the encryption algorithm for newly written data files. With `AES_256_CTR`, new data files use 256-bit (AES-256) data keys. Existing files keep their keys until compaction rewrites them. Encryption at rest must be enabled, and any upgrade of the cluster must be finalized.
--
--Clusters that enable encryption at rest for the first time already use `AES_256_CTR`. Use this command to [migrate a cluster](../../secure/encryption-at-rest/#migrate-an-existing-cluster-to-aes-256) that enabled encryption at rest earlier.
--
--**Syntax**
--
--```sh
--yb-admin \
--    --master_addresses <master-addresses> set_encryption_algorithm <algorithm>
--```
--
--* *master-addresses*: Comma-separated list of YB-Master hosts and ports. Default is `localhost:7100`.
--* *algorithm*: `AES_256_CTR` or `AES_128_CTR`.
--
- #### disable_encryption_in_memory
- 
- Disables the in-memory encryption at rest for newly-written data files.
+```sql
+CREATE TABLE t (k int, v text);
+CREATE INDEX ON t (k HASH, v ASC);
+SELECT DISTINCT k, v FROM t WHERE k IN (1, 2, 6);
+ERROR:  Wrong number of columns in scan target 0, while at least 2 required: 2 vs 0
 ```
 
-**File**: `docs/content/stable/secure/encryption-at-rest.md` (modified, +5/-49)
+It needs at least two of the listed keys in the same tablet, so it can
+come and go with the data and with tablet splits. A batched nested loop
+join with such an inner scan fails the same way.
+
+This is a regression from 6bd64a90890/D58130 (#31618), which sends the
+IN list to DocDB as `column_lists`. Such a request has no
+`condition_expr`, so the lower bound of the scan had no range
+components. With DISTINCT, `prefix_length` makes `HybridScanChoices`
+cover range columns too, and `SkipTargetsUpTo` failed to decode them
+from that bound.
+
+Workaround: `SET yb_push_hash_column_lists_to_docdb = off`.
+
+## Fix
+
+In `DocPgsqlScanSpec::CalculateBounds`, add kLowest to the lower bound
+for every range column when the hash keys come w
+
+**File**: `src/postgres/src/test/regress/expected/yb.orig.hash_in_queries.out` (modified, +165/-0)
 ```diff
-@@ -22,10 +22,6 @@ type: docs
+@@ -1794,3 +1794,168 @@ set yb_fetch_row_limit = 37;
  
- You can enable and disable encryption at rest in a YugabyteDB cluster with a self-generated key.
- 
--YugabyteDB uses two layers of keys. Each data file (SST file or WAL segment) is encrypted with its own randomly generated data key, using AES in CTR mode. The data key is stored in the file header, encrypted with the cluster-wide _universe key_ that you supply. The strength of the universe key depends on the length of the key file you generate, as described in the following section.
--
--The data key size is recorded when encryption at rest is enabled for the first time. Clusters that enable encryption at rest for the first time use 256-bit (AES-256) data keys. Clusters that enabled it earlier keep 128-bit (AES-128) data keys, including after an upgrade, until you [migrate them to AES-256](#migrate-an-existing-cluster-to-aes-256).
--
- Note that encryption can be applied at the following levels:
- 
- - At the database layer, in which case the encryption process and its associated capabilities, such as key rotation, are cluster-wide.
-@@ -39,13 +35,13 @@ Note that encryption can be applied at the following levels:
- 
- You enable encryption as follows:
- 
--1. Generate a 48-byte universe key by executing the following command on your local file system:
-+1. Generate the universe key data of length 32, 40, or 48 by executing the following command on your local file system:
- 
-     ```sh
--    openssl rand -out /path/to/universe_key 48
-+    openssl rand -out /path/to/universe_key [ 32 | 40 | 48 ]
-     ```
- 
--    The first 16 bytes of the key file are used as the nonce and counter, and the rest is the AES key. A 48-byte file is therefore an AES-256 key. Key files of 32 and 40 bytes are also accepted, and give AES-128 and AES-192 respectively.
-+    Note that larger keys are more secure with slightly worse performance.
- 
- 1. Copy the key to master nodes. In the following example, assume a 3-node RF=3 cluster with `MASTER_ADDRESSES=ip1:7100,ip2:7100,ip3:7100`. Choose any string `<key_id>` for this key and use yb-admin to copy the key to each of the masters:
- 
-@@ -88,7 +84,7 @@ You can rotate the new key as follows:
- 1. Create the key to be rotated by executing the following command:
- 
-     ```sh
--    openssl rand -out /path_to_universe_key_2 48
-+    openssl rand -out /path_to_universe_key_2 [ 32 | 40 | 48 ]
-     ```
- 
-     Make sure to use a different key path to avoid overwriting the previous key file.
-@@ -108,7 +104,7 @@ You can rotate the new key as follows:
-     yb-admin --master_addresses $MASTER_ADDRESSES rotate_universe_key_in_memory <key_id_2>
-     ```
- 
--    The new universe key encrypts new data. Existing files stay under the previous universe key until compaction rewrites them. The [encryption key report](#migrate-an-existing-cluster-to-aes-256) on each YB-TServer shows how many files are still under each universe key. Keep every rotated universe key; the cluster needs it to read that data.
-+    The new universe key encrypts new data. Existing files stay under the previous universe key until compaction rewrites them. There is no indicator of how much data is still under an earlier universe key. Keep every rotated universe key; the cluster needs it to read that data.
- 
- 1. Verify the new key. To do this, check that the new key is encrypting the cluster, as follows:
- 
-@@ -124,46 +120,6 @@ You can rotate the new key as follows:
- 
-     `<key_id_2>` must be different from the previous `<key_id>`.
- 
--## Migrate an existing cluster to AES-256
--
--Clusters that enabled encryption at rest before AES-256 became the default, or with a 32-byte universe key, have data protected by 128-bit keys. They remain supported. You can move such a cluster to AES-256 in place, without downtime, as follows. If you are upgrading the cluster, finalize the upgrade first.
--
--1. Rotate to a 48-byte universe key by following the steps in [Rotate new key](#rotate-new-key).
--
--1. Switch new data files to 256-bit data keys:
--
--    ```sh
--    yb-admin --master_addresses $MASTER_ADDRESSES set_encryption_algorithm AES_256_CTR
--    ```
--
--    YB-TServers pick up the change on their next heartbeat to the YB-Master leader.
--
--1. Perform a rolling restart of the YB-TServers, one node at a time.
--
--    The restart is not needed for the new key size: after the previous step, new data files, including those written by compaction, already use 256-bit keys. It is needed for each tablet's RocksDB `MANIFEST` file, which records the key range of every data file. A tablet keeps appending to the same `MANIFEST`, under the key it was created with, until the tablet is reopened, so without a restart the `MANIFEST` stays on its 128-bit key after every data file has been rewritten.
--
--1. Rewrite existing data by running a full compaction of every table, including indexes. For example:
--
--    ```sh
--    yb-admin --master_addresses $MASTER_ADDRESSES compact_table ysql.yugabyte table_name 3600
--    ```
--
--    Compaction rewrites every data file u
+ reset yb_fetch_row_limit;
+ DROP TABLE test_hash_in_chunks;
++-- GHI #41701
++-- DISTINCT on a prefix that includes range columns, with an IN list on the hash
++-- columns and no other condition. The error needs two listed keys in one tablet,
++-- so the indexes have one tablet. Both settings must return the same rows.
++CREATE TABLE test_distinct_hash_in (h1 int, h2 int, r1 int, r2 int, r3 int);
++CREATE INDEX test_distinct_hash_in_h1 ON test_distinct_hash_in (h1 HASH, r1 ASC, r2 DESC, r3 ASC) SPLIT INTO 1 TABLETS;
++CREATE INDEX test_distinct_hash_in_h1_h2 ON test_distinct_hash_in ((h1, h2) HASH, r1 ASC) SPLIT INTO 1 TABLETS;
++INSERT INTO test_distinct_hash_in SELECT i % 4, i % 3, (i / 4) % 2, i % 5, i % 7 FROM generate_series(1, 840) i;
++CREATE TABLE test_distinct_hash_in_outer (k int);
++INSERT INTO test_distinct_hash_in_outer VALUES (1), (2), (9);
++\set H1 '/*+ IndexOnlyScan(test_distinct_hash_in test_distinct_hash_in_h1) */'
++\set H2 '/*+ IndexOnlyScan(test_distinct_hash_in test_distinct_hash_in_h1_h2) */'
++\set BNL '/*+ Leading((o i)) YbBatchedNL(o i) IndexOnlyScan(i test_distinct_hash_in_h1) */'
++\set Q1 'SELECT DISTINCT h1, r1 FROM test_distinct_hash_in WHERE h1 IN (1, 2, 3) ORDER BY h1, r1;'
++\set Q2 'SELECT count(*), sum(h1 * 1000 + r1 * 100 + r2 * 10 + r3) FROM (SELECT DISTINCT h1, r1, r2, r3 FROM test_distinct_hash_in WHERE h1 IN (1, 2, 3)) s;'
++\set Q3 'SELECT DISTINCT h1, h2, r1 FROM test_distinct_hash_in WHERE h1 IN (1, 2) AND h2 IN (0, 1) ORDER BY h1, h2, r1;'
++\set Q4 'SELECT DISTINCT o.k, i.h1, i.r1 FROM test_distinct_hash_in_outer o LEFT JOIN test_distinct_hash_in i ON o.k = i.h1 ORDER BY o.k, i.r1;'
++:H1 EXPLAIN (COSTS OFF) :Q1
++                                       QUERY PLAN                                       
++----------------------------------------------------------------------------------------
++ Sort
++   Sort Key: h1, r1
++   ->  Distinct Index Only Scan using test_distinct_hash_in_h1 on test_distinct_hash_in
++         Index Cond: (h1 = ANY ('{1,2,3}'::integer[]))
++         Distinct Keys: h1, r1
++(5 rows)
++
++:H1 EXPLAIN (COSTS OFF) :Q2
++                                                          QUERY PLAN                                                           
++-------------------------------------------------------------------------------------------------------------------------------
++ Aggregate
++   ->  Distinct Index Only Scan using test_distinct_hash_in_h1 on test_distinct_hash_in
++         Index Cond: (h1 = ANY ('{1,2,3}'::integer[]))
++         Distinct Keys: test_distinct_hash_in.h1, test_distinct_hash_in.r1, test_distinct_hash_in.r2, test_distinct_hash_in.r3
++(4 rows)
++
++:H2 EXPLAIN (COSTS OFF) :Q3
++                                        QUERY PLAN                                         
++-------------------------------------------------------------------------------------------
++ Sort
++   Sort Key: h1, h2, r1
++   ->  Distinct Index Only Scan using test_distinct_hash_in_h1_h2 on test_distinct_hash_in
++         Index Cond: ((h1 = ANY ('{1,2}'::integer[])) AND (h2 = ANY ('{0,1}'::integer[])))
++         Distinct Keys: h1, h2, r1
++(5 rows)
++
++:BNL EXPLAIN (COSTS OFF) :Q4
++                                              QUERY PLAN                                              
++------------------------------------------------------------------------------------------------------
++ Sort
++   Sort Key: o.k, i.r1
++   ->  HashAggregate
++         Group Key: o.k, i.r1, i.h1
++         ->  YB Batched Nested Loop Left Join
++               Join Filter: (o.k = i.h1)
++               ->  Seq Scan on test_distinct_hash_in_outer o
++               ->  Distinct Index Only Scan using test_distinct_hash_in_h1 on test_distinct_hash_in i
++                     Index Cond: (h1 = ANY (ARRAY[o.k, $1, $2, ..., $1023]))
++                     Distinct Keys: i.h1, i.r1
++(10 rows)
++
++set yb_push_hash_column_lists_to_docdb = false;
++:H1 :Q1
++ h1 | r1 
++----+----
++  1 |  0
++  1 |  1
++  2 |  0
++  2 |  1
++  3 |  0
++  3 |  1
++(6 rows)
++
++:H1 :Q2
++ count |  sum   
++-------+--------
++   210 | 435330
++(1 row)
++
++:H2 :Q3
++ h1 | h2 | r1 
++----+----+----
++  1 |  0 |  0
++  1 |  0 |  1
++  1 |  1 |  0
++  1 |  1 |  1
++  2 |  0 |  0
++  2 |  0 |  1
++  2 |  1 |  0
++  2 |  1 |  1
++(8 rows)
++
++:BNL :Q4
++ k | h1 | r1 
++---+----+----
++ 1 |  1 |  0
++ 1 |  1 |  1
++ 2 |  2 |  0
++ 2 |  2 |  1
++ 9 |    |   
++(5 rows)
++
++set yb_push_hash_column_lists_to_docdb = true;
++:H1 :Q1
++ h1 | r1 
++----+----
++  1 |  0
++  1 |  1
++  2 |  0
++  2 |  1
++  3 |  0
++  3 |  1
++(6 rows)
++
++:H1 :Q2
++ count |  sum   
++-------+--------
++   210 | 435330
++(1 row)
++
++:H2 :Q3
++ h1 | h2 | r1 
++----+----+----
++  1 |  0 |  0
++  1 |  0 |  1
++  1 |  1 |  0
++  1 |  1 |  1
++  2 |  0 |  0
++  2 |  0 |  1
++  2 |  1 |  0
++  2 |  1 |  1
++(8 rows)
++
++:BNL :Q4
++ k | h1 | r1 
++---+----+----
++ 1 |  1 |  0
++ 1 |  1 |  1
++ 2 |  2 |  0
++ 2 |  2 |  1
++ 9 |    |   
++(5 rows)
++
++-- Later pages resume from a row key instead of the low
 ```
 
----
-
-### Incident Patch 2: `88f9b4f2` (2026-12-10)
-**Commit Message**: [PLAT-24438] YBA: Gate the multi-provider create-universe UI behind a runtime config (#40712)
-
-The multi-provider create-universe UI was gated by a source constant,
-`ENABLE_MULTI_PROVIDER_CREATE = false`, so enabling it meant editing
-code and rebuilding. This moves the gate to a runtime config, so it can
-be turned on per YBA while the feature is in development.
-
-## What changed
-
-- New runtime config `yb.ui.feature_flags.enable_multi_provider_ui`:
-GLOBAL scope, `INTERNAL` tag (so it is not listed in
-`RUNTIME-FLAGS.md`), default `false` in `reference.conf`. It gates
-display only; the universe API is unaffected.
-- `useRuntimeConfigValues` returns a new `enableMultiProviderUi`. The
-customer-scope fetch it already does uses `includeInherited=true`, which
-also returns GLOBAL keys, so no new request is added.
-- The nine components and hooks that read `ENABLE_MULTI_PROVIDER_CREATE`
-now read that value, and the constant is deleted rather than kept as a
-second gate.
-- `isMultiProviderPlacement` (and its deprecated alias
-`isMultiProviderGuided`) is a plain function, so it takes the flag as an
-explicit first argument. Its two callers, `ResilienceAndRegions` and
-`RegionSelection`, pass the hook
-
-**File**: `managed/src/main/java/com/yugabyte/yw/common/config/GlobalConfKeys.java` (modified, +9/-0)
+**File**: `src/postgres/src/test/regress/sql/yb.orig.hash_in_queries.sql` (modified, +39/-0)
 ```diff
-@@ -2247,6 +2247,15 @@ public class GlobalConfKeys extends RuntimeConfigKeysModule {
-               + " or storage config that already has it set keeps working regardless.",
-           ConfDataType.BooleanType,
-           ImmutableList.of(ConfKeyTags.PUBLIC));
-+  public static final ConfKeyInfo<Boolean> enableMultiProviderUi =
-+      new ConfKeyInfo<>(
-+          "yb.ui.feature_flags.enable_multi_provider_ui",
-+          ScopeType.GLOBAL,
-+          "Enable Multi-Provider Universe Creation UI",
-+          "Shows the multi-provider selection and per-provider placement and hardware steps in the"
-+              + " create universe wizard. Display only; the universe API is unaffected.",
-+          ConfDataType.BooleanType,
-+          ImmutableList.of(ConfKeyTags.INTERNAL));
-   public static final ConfKeyInfo<Boolean> enableS3BackupProxy =
-       new ConfKeyInfo<>(
-           "yb.ui.feature_flags.enable_s3_backup_proxy",
+@@ -382,3 +382,42 @@ set yb_fetch_row_limit = 37;
+ :H :Q
+ reset yb_fetch_row_limit;
+ DROP TABLE test_hash_in_chunks;
++
++-- GHI #41701
++-- DISTINCT on a prefix that includes range columns, with an IN list on the hash
++-- columns and no other condition. The error needs two listed keys in one tablet,
++-- so the indexes have one tablet. Both settings must return the same rows.
++CREATE TABLE test_distinct_hash_in (h1 int, h2 int, r1 int, r2 int, r3 int);
++CREATE INDEX test_distinct_hash_in_h1 ON test_distinct_hash_in (h1 HASH, r1 ASC, r2 DESC, r3 ASC) SPLIT INTO 1 TABLETS;
++CREATE INDEX test_distinct_hash_in_h1_h2 ON test_distinct_hash_in ((h1, h2) HASH, r1 ASC) SPLIT INTO 1 TABLETS;
++INSERT INTO test_distinct_hash_in SELECT i % 4, i % 3, (i / 4) % 2, i % 5, i % 7 FROM generate_series(1, 840) i;
++CREATE TABLE test_distinct_hash_in_outer (k int);
++INSERT INTO test_distinct_hash_in_outer VALUES (1), (2), (9);
++\set H1 '/*+ IndexOnlyScan(test_distinct_hash_in test_distinct_hash_in_h1) */'
++\set H2 '/*+ IndexOnlyScan(test_distinct_hash_in test_distinct_hash_in_h1_h2) */'
++\set BNL '/*+ Leading((o i)) YbBatchedNL(o i) IndexOnlyScan(i test_distinct_hash_in_h1) */'
++\set Q1 'SELECT DISTINCT h1, r1 FROM test_distinct_hash_in WHERE h1 IN (1, 2, 3) ORDER BY h1, r1;'
++\set Q2 'SELECT count(*), sum(h1 * 1000 + r1 * 100 + r2 * 10 + r3) FROM (SELECT DISTINCT h1, r1, r2, r3 FROM test_distinct_hash_in WHERE h1 IN (1, 2, 3)) s;'
++\set Q3 'SELECT DISTINCT h1, h2, r1 FROM test_distinct_hash_in WHERE h1 IN (1, 2) AND h2 IN (0, 1) ORDER BY h1, h2, r1;'
++\set Q4 'SELECT DISTINCT o.k, i.h1, i.r1 FROM test_distinct_hash_in_outer o LEFT JOIN test_distinct_hash_in i ON o.k = i.h1 ORDER BY o.k, i.r1;'
++:H1 EXPLAIN (COSTS OFF) :Q1
++:H1 EXPLAIN (COSTS OFF) :Q2
++:H2 EXPLAIN (COSTS OFF) :Q3
++:BNL EXPLAIN (COSTS OFF) :Q4
++set yb_push_hash_column_lists_to_docdb = false;
++:H1 :Q1
++:H1 :Q2
++:H2 :Q3
++:BNL :Q4
++set yb_push_hash_column_lists_to_docdb = true;
++:H1 :Q1
++:H1 :Q2
++:H2 :Q3
++:BNL :Q4
++-- Later pages resume from a row key instead of the lower bound.
++set yb_fetch_row_limit = 2;
++:H1 :Q1
++:H1 :Q2
++reset yb_fetch_row_limit;
++DROP TABLE test_distinct_hash_in_outer;
++DROP TABLE test_distinct_hash_in;
 ```
 
-**File**: `managed/src/main/resources/reference.conf` (modified, +2/-0)
+**File**: `src/yb/docdb/doc_pgsql_scanspec.cc` (modified, +10/-1)
 ```diff
-@@ -295,6 +295,8 @@ yb {
-       enable_signing_region=false
-       # Cross-cloud federated IAM is in preview; hide its fields until explicitly enabled.
-       enable_cross_cloud_federated_iam=false
-+      # Multi-provider create-universe UI is in development; hidden until explicitly enabled.
-+      enable_multi_provider_ui=false
-       enable_s3_backup_proxy=false
-       enable_new_perf_advisor_ui=true
-       enable_new_universe_experience=true
+@@ -511,9 +511,18 @@ qlexpr::ScanBounds DocPgsqlScanSpec::CalculateBounds(
+         single_hash = single_hash && (option.front() == option.back());
+       }
+     }
++    auto lower_range_components =
++        DoRangeComponents(qlexpr::BoundType::kLower, nullptr, &lower_trivial);
++    if (append_hashed_component && !range_bounds()) {
++      // DoRangeComponents returns no unconstrained columns without a condition, which only
++      // encoded_hash_keys allows here. HybridScanChoices decodes a component of the lower bound for
++      // every column it covers, and prefix_length can make it cover any of the range columns.
++      lower_range_components.resize(
++          schema.num_range_key_columns(), KeyEntryValue(KeyEntryType::kLowest));
++    }
+     lower_bound_encoder.
+         Hash(hash_code, hashed_components).
+-        Range(DoRangeComponents(qlexpr::BoundType::kLower, nullptr, &lower_trivial));
++        Range(lower_range_components);
+ 
+     if (append_hashed_component) {
+       hashed_components.clear();
 ```
 
-**File**: `managed/ui/src/redesign/features-v2/universe/create-universe/CreateUniverse.tsx` (modified, +3/-2)
+**File**: `src/yb/docdb/scan_choices-test.cc` (modified, +52/-2)
 ```diff
-@@ -7,6 +7,7 @@
-  * http://github.com/YugaByte/yugabyte-db/blob/master/licenses/POLYFORM-FREE-TRIAL-LICENSE-1.0.0.txt
-  */
+@@ -142,6 +142,10 @@ class ScanChoicesTest : public YBTest {
+  protected:
+   void SetupCondition(PgsqlConditionPB *cond_ptr, const std::vector<TestCondition> &conds);
+   void InitializeScanChoicesInstance(const Schema& schema, const PgsqlConditionPB& cond);
++  void InitializeScanChoicesInstance(const Schema& schema, const DocPgsqlScanSpec& spec);
++
++  // What PrepareIterator does with the scan's lower bound.
++  Result<bool> SkipTargetsUpToLowerBound();
  
-+import { useRuntimeConfigValues } from './helpers/utils';
- import { useEffect, useMemo, useRef, useState } from 'react';
- import { useSelector } from 'react-redux';
- import { useMethods } from 'react-use';
-@@ -42,7 +43,6 @@ import YBLogo from '../../../assets/yb_logo.svg';
- import Close from '../../../assets/close rounded.svg';
- import { CircularProgress } from '@material-ui/core';
- import {
--  ENABLE_MULTI_PROVIDER_CREATE,
-   getPrimaryProvider,
-   isMultiProvider
- } from './helpers/providerConfigurations';
-@@ -111,9 +111,10 @@ export function CreateUniverse() {
-   const isK8s =
-     generalSettings?.cloud === CloudType.kubernetes ||
-     getPrimaryProvider(generalSettings)?.code === CloudType.kubernetes;
-+  const { enableMultiProviderUi } = useRuntimeConfigValues();
-   const multiHardwareIncomplete =
-     activeStep === CreateUniverseSteps.INSTANCE &&
--    ENABLE_MULTI_PROVIDER_CREATE &&
-+    enableMultiProviderUi &&
-     isMultiProvider(generalSettings) &&
-     !areAllProvidersInstanceConfigured(
-       generalSettings?.providerConfigurations ?? [],
-```
-
-**File**: `managed/ui/src/redesign/features-v2/universe/create-universe/helpers/placementsByProvider.test.ts` (modified, +9/-9)
-```diff
-@@ -13,7 +13,6 @@ import {
-   stampRegionProviderUuid
- } from './placementsByProvider';
- import { ResilienceFormMode } from '../steps/resilence-regions/dtos';
--import { ENABLE_MULTI_PROVIDER_CREATE } from './providerConfigurations';
- 
- function provider(uuid: string, code: CloudType = CloudType.aws): ProviderType {
-   return { uuid, code } as ProviderType;
-@@ -80,16 +79,17 @@ describe('placementsByProvider helpers', () => {
-     expect(stampRegionProviderUuid(region('r1'), 'p1').providerUuid).toBe('p1');
-   });
- 
--  it('isMultiProviderPlacement includes Guided and Expert when flag on and count >= 2', () => {
-+  it('isMultiProviderPlacement includes Guided and Expert only when enabled and count >= 2', () => {
-     const multi = { providerConfigurations: [provider('a'), provider('b')] };
--    expect(isMultiProviderPlacement(multi, ResilienceFormMode.GUIDED)).toBe(
--      ENABLE_MULTI_PROVIDER_CREATE
--    );
--    expect(isMultiProviderPlacement(multi, ResilienceFormMode.EXPERT_MODE)).toBe(
--      ENABLE_MULTI_PROVIDER_CREATE
--    );
-+    expect(isMultiProviderPlacement(true, multi, ResilienceFormMode.GUIDED)).toBe(true);
-+    expect(isMultiProviderPlacement(true, multi, ResilienceFormMode.EXPERT_MODE)).toBe(true);
-+    expect(isMultiProviderPlacement(false, multi, ResilienceFormMode.GUIDED)).toBe(false);
-     expect(
--      isMultiProviderPlacement({ providerConfigurations: [provider('a')] }, ResilienceFormMode.EXPERT_MODE)
-+      isMultiProviderPlacement(
-+        true,
-+        { providerConfigurations: [provider('a')] },
-+        ResilienceFormMode.EXPERT_MODE
-+      )
-     ).toBe(false);
-   });
- });
-```
-
-**File**: `managed/ui/src/redesign/features-v2/universe/create-universe/helpers/placementsByProvider.ts` (modified, +5/-3)
-```diff
-@@ -14,7 +14,7 @@ import {
-   RESILIENCE_FORM_MODE,
-   RESILIENCE_TYPE
- } from '../fields/FieldNames';
--import { ENABLE_MULTI_PROVIDER_CREATE, isMultiProvider } from './providerConfigurations';
-+import { isMultiProvider } from './providerConfigurations';
- 
- /** Form/context map: provider uuid → selected regions (stamped with providerUuid). */
- export type RegionsByProvider = Record<string, Region[]>;
-@@ -33,11 +33,12 @@ const emptyPlacementSlice = (): ResilienceAndRegionsProps => ({
-  * Guided: PLAT-22500. Expert: PLAT-22501.
-  */
- export function isMultiProviderPlacement(
-+  enabled: boolean,
-   generalSettings?: Pick<GeneralSettingsProps, 'providerConfigurations'> | null,
-   formMode?: ResilienceFormMode | null
- ): boolean {
-   return (
--    ENABLE_MULTI_PROVIDER_CREATE &&
-+    enabled &&
-     isMultiProvider(generalSettings) &&
-     (formMode == null ||
-       formMode === ResilienceFormMode.GUIDED ||
-@@ -47,10 +48,11 @@ export function isMultiProviderPlacement(
- 
- /** @deprecated Prefer {@link isMultiProviderPlacement} (includes Expert multi). */
- export function isMultiProviderGuided(
-+  enabled: boolean,
-   generalSettings?: Pick<GeneralSettingsProps, 'providerConfigurations'> | null,
-   formMode?: ResilienceFormMode | null
- ): boolean {
--  return isMultiProviderPlacement(generalSettings, formMode);
-+  return isMultiProviderPlacement(enabled, generalSettings, formMode);
+   bool IsScanChoicesFinished();
+   void AdjustForRangeConstraints();
+@@ -225,18 +229,27 @@ void ScanChoicesTest::SetupCondition(
+ // Initializes an instance of ScanChoices in choices_
+ void ScanChoicesTest::InitializeScanChoicesInstance(
+     const Schema& schema, const PgsqlConditionPB& cond) {
+-  auto doc_read_context = DocReadContext::TEST_Create(schema);
+-  current_schema_ = &schema;
+   dockv::KeyEntryValues empty_components;
+   DocPgsqlScanSpec spec(
+       schema, rocksdb::kDefaultQueryId, nullptr, {}, empty_components,
+       PgsqlConditionPBPtr(&cond), std::nullopt /* hash_code */, std::nullopt /* max_hash_code */,
+       DocKey(), true);
++  InitializeScanChoicesInstance(schema, spec);
++}
++
++void ScanChoicesTest::InitializeScanChoicesInstance(
++    const Schema& schema, const DocPgsqlScanSpec& spec) {
++  auto doc_read_context = DocReadContext::TEST_Create(schema);
++  current_schema_ = &schema;
+   const auto& bounds = spec.bounds();
+   choices_ = down_pointer_cast<HybridScanChoices>(CHECK_RESULT(ScanChoices::Create(
+       doc_read_context, spec, bounds, {}, AllowVariableBloomFilter::kFalse)));
  }
  
- export function stampRegionProviderUuid(region: Region, providerUuid: string): Region {
-```
-
-**File**: `managed/ui/src/redesign/features-v2/universe/create-universe/helpers/providerConfigurations.ts` (modified, +0/-6)
-```diff
-@@ -4,12 +4,6 @@ import { GeneralSettingsProps, ProviderType } from '../steps/general-settings/dt
- /** Max selected provider configs in create-universe (multi-provider). */
- export const MAX_PROVIDER_CONFIGURATIONS = 3;
++Result<bool> ScanChoicesTest::SkipTargetsUpToLowerBound() {
++  return choices_->SkipTargetsUpTo(choices_->lower_doc_key_);
++}
++
+ bool ScanChoicesTest::IsScanChoicesFinished() {
+   return choices_->Finished() ||
+          choices_->scan_target_.AsSlice() >= choices_->upper_doc_key_;
+@@ -545,6 +558,43 @@ TEST_F(ScanChoicesTest, HashColumnListsNoPermutationInTablet) {
+             in_range.request->encoded_hash_keys().ShortDebugString());
+ }
  
--/**
-- * Code-only gate for General Settings multi-provider UI (PLAT-22499).
-- * Flip to true in source to enable; not an ops runtime config.
-- */
--export const ENABLE_MULTI_PROVIDER_CREATE = false;
--
- /**
-  * Code-only gate for Add / Edit / Remove Infrastructure Provider on the Edit Universe
-  * Placement tab. Stays false until the backend can (a) add provider_specs to a legacy
-```
-
-**File**: `managed/ui/src/redesign/features-v2/universe/create-universe/helpers/utils.ts` (modified, +4/-0)
-```diff
-@@ -40,6 +40,9 @@ export const useRuntimeConfigValues = (providerUUID?: string) => {
- 
-   const enableAzOverridesK8s = getConfigValue(RuntimeConfigKey.ENABLE_AZ_OVERRIDES_K8S) === 'true';
- 
-+  const enableMultiProviderUi =
-+    getConfigValue(RuntimeConfigKey.ENABLE_MULTI_PROVIDER_UI) === 'true';
++// prefix_length (DISTINCT) makes scan choices cover range columns that encoded_hash_keys does not
++// constrain. The scan starts at its lower bound, so the bound needs a component for each of them.
++TEST_F(ScanChoicesTest, HashColumnListsDistinctPrefix) {
++  const Schema schema(
++      {ColumnSchema("h", DataType::INT32, ColumnKind::HASH),
++       ColumnSchema("r1", DataType::INT32, ColumnKind::RANGE_ASC_NULL_FIRST),
++       ColumnSchema("r2", DataType::INT32, ColumnKind::RANGE_DESC_NULL_FIRST),
++       ColumnSchema("r3", DataType::INT32, ColumnKind::RANGE_ASC_NULL_FIRST)},
++      {10_ColId, 11_ColId, 12_ColId, 13_ColId});
 +
-   const enablePrimaryRf9 = getConfigValue(RuntimeConfigKey.ENABLE_PRIMARY_RF_9) === 'true';
- 
-   // Memoized so effects depending on it run only when the config changes.
-@@ -64,6 +67,7 @@ export const useRuntimeConfigValues = (providerUUID?: string) => {
-     ebsVolumeEnabled,
-     enableAzOverridesK8s,
-     enablePrimaryRf9,
-+    enableMultiProviderUi,
-     devUserTags
-   };
- };
-```
-
-**File**: `managed/ui/src/redesign/features-v2/universe/create-universe/steps/general-settings/GeneralSettings.tsx` (modified, +4/-3)
-```diff
-@@ -8,6 +8,7 @@
-  * http://github.com/YugaByte/yugabyte-db/blob/master/licenses/POLYFORM-FREE-TRIAL-LICENSE-1.0.0.txt
-  */
- 
-+import { useRuntimeConfigValues } from '../../helpers/utils';
- import { forwardRef, useContext, useEffect, useImperativeHandle, useMemo, useRef } from 'react';
- import { FormProvider, useForm } from 'react-hook-form';
- import { useQuery } from 'react-query';
-@@ -53,7 +54,6 @@ import { Box } from '@material-ui/core';
- import {
-   cloudCodes,
-   crossedProviderCountBoundary,
--  ENABLE_MULTI_PROVIDER_CREATE,
-   includesKubernetesCloud
- } from '../../helpers/providerConfigurations';
- import { providerUuidSetKey } from '../../helpers/instanceByProvider';
-@@ -118,7 +118,8 @@ export const GeneralSettings = forwardRef<StepsRef>((_, forwardRef) => {
-   const { errors } = methods.formState;
-   const cloud = methods.watch(CLOUD);
-   // Library toggle stores multi mode as a cloud array.
--  const multiUi = ENABLE_MULTI_PROVIDER_CREATE && Array.isArray(cloud);
-+  const { enableMultiProviderUi } = useRuntimeConfigValues();
-+  const multiUi = enableMultiProviderUi && Array.isArray(cloud);
-   const selectedClouds = cloudCodes(cloud);
-   const providerConfigurations = methods.watch(PROVIDER_CONFIGURATIONS);
-   const primaryProviderUuid = providerConfigurations?.[0]?.uuid;
-@@ -205,7 +206,7 @@ export const GeneralSettings = forwardRef<StepsRef>((_, forwardRef) => {
-             <CloudField<GeneralSettingsProps>
-               name={CLOUD}
-               label={t('cloudProvider')}
--              showMultiToggle={ENABLE_MULTI_PROVIDER_CREATE}
-+              showMultiToggle={enableMultiProviderUi}
-               multiToggleLabel={t('spanAcrossProviders')}
-               disableKubernetes={multiUi}
-             />
-```
-
----
-
-### Incident Patch 3: `986f0fb2` (2026-12-11)
-**Commit Message**: [docs] GUI Client: Draxlr (#39484)
-
-[docs] GUI Client: Draxlr
-
-Adds a page for Draxlr to the GUI clients tools index, plus the matching
-pill entry and the row in the GUI clients compatibility table.
-
-Draxlr is a hosted business intelligence tool for building queries and
-dashboards, asking questions about data with AI, setting up automations,
-and embedding dashboards in other applications. It has a built-in
-YugabyteDB connector for YSQL: users pick YugabyteDB from its data
-source
-list rather than PostgreSQL. I work on Draxlr.
-
-The page follows libredb-studio.md as its template (before you begin,
-connection steps, what's next), with a sign-up line in place of an
-install
-section since Draxlr is hosted. Two things differ from the desktop
-clients:
-
-- Draxlr connects from its own servers, so the page says the cluster
-must
-accept connections from Draxlr's IP (54.205.255.226), through the Aeon
-IP
-allow list or a firewall rule or SSH tunnel for self-managed clusters.
-It
-also says a local cluster that listens only on localhost is not
-reachable.
-- Draxlr only runs read queries, so the page recommends a read-only
-  database user.
-
-The connection steps and field names match Draxlr's YugabyteDB 
-
-**File**: `docs/content/stable/integrations/_index.md` (modified, +1/-0)
-```diff
-@@ -82,6 +82,7 @@ Version refers to the latest tested version of the integration.
- | DBeaver         | 23.2.2  | Full    | [DBeaver](tools/dbeaver-ysql/) |
- | DBine           |         | Community | [DBine](tools/dbine/) |
- | DbSchema        |         | Full    | [DbSchema](tools/dbschema/) |
-+| Draxlr          |         | Community | [Draxlr](tools/draxlr/) |
- | LibreDB Studio  |         | Community | [LibreDB Studio](tools/libredb-studio/) |
- | Metabase        |         | Full    | [Metabase](tools/metabase/) |
- | pgAdmin         |         | Full    | [pgAdmin](tools/pgadmin/) |
-```
-
-**File**: `docs/content/stable/integrations/tools/_index.md` (modified, +7/-0)
-```diff
-@@ -93,6 +93,13 @@ The following integration guides were contributed by members of the YugabyteDB c
-     </a>
-   </li>
- 
-+  <li>
-+    <a href="draxlr/">
-+      <img src="/images/develop/tools/draxlr/draxlr-icon.png">
-+      Draxlr
-+    </a>
-+  </li>
++  ThreadSafeArena arena;
++  LWPgsqlReadRequestPB request(&arena);
++  auto* list = request.mutable_column_lists()->add_column_list()->mutable_list_value();
++  for (int32_t value : {1, 2}) {
++    list->add_elems()->set_int32_value(value);
++  }
++  const auto expanded = ASSERT_RESULT(ExpandHashColumnListChunk(
++      schema, request, HashColumnListChunk(), arena));
++  ASSERT_NE(expanded.request, nullptr);
++  ASSERT_EQ(HashColumnListChunkKeyCount(*expanded.request), 2U);
++  const auto hash_key_options = ASSERT_RESULT(HashKeyOptions::Decode(
++      expanded.request->encoded_hash_keys(), schema, /* is_forward_scan= */ true));
 +
-   <li>
-     <a href="libredb-studio/">
-       <img src="/images/develop/tools/libredb-studio/libredb-studio-icon.png">
-```
-
-**File**: `docs/content/stable/integrations/tools/draxlr.md` (added, +54/-0)
-```diff
-@@ -0,0 +1,54 @@
-+---
-+title: Use Draxlr with YugabyteDB YSQL
-+headerTitle: Draxlr
-+linkTitle: Draxlr
-+description: Use Draxlr to explore YugabyteDB YSQL data and build dashboards.
-+menu:
-+  stable_integrations:
-+    identifier: draxlr
-+    parent: tools
-+    weight: 62
-+tags:
-+  feature: community
-+type: docs
-+---
++  dockv::KeyEntryValues empty_components;
++  const DocKey empty_key;
++  for (size_t prefix_length = 0; prefix_length <= schema.num_key_columns(); ++prefix_length) {
++    SCOPED_TRACE(Format("prefix_length: $0", prefix_length));
++    DocPgsqlScanSpec spec(
++        schema, rocksdb::kDefaultQueryId, SharedSmallArena(), {}, empty_components,
++        nullptr /* condition */, std::nullopt /* hash_code */, std::nullopt /* max_hash_code */,
++        empty_key, /* is_forward_scan= */ true, empty_key, empty_key, prefix_length,
++        &hash_key_options);
++    InitializeScanChoicesInstance(schema, spec);
++    ASSERT_TRUE(ASSERT_RESULT(SkipTargetsUpToLowerBound()));
++  }
++}
 +
-+{{< readfile "/stable/integrations/tools/include-community-note.md" >}}
-+
-+[Draxlr](https://www.draxlr.com/databases/yugabytedb/) is a hosted business intelligence tool. You can browse and filter tables, build queries and dashboards, ask questions about your data with AI, set up automations, and embed dashboards in your own application. Draxlr has a built-in YugabyteDB connector that uses the YSQL API.
-+
-+![Draxlr dashboard with charts, a pivot table, and filters](/images/develop/tools/draxlr/draxlr-dashboard.png)
-+
-+## Before you begin
-+
-+Your YugabyteDB cluster should be up and running. Refer to [YugabyteDB prerequisites](../#yugabytedb-prerequisites).
-+
-+Draxlr runs in the cloud, so your cluster must accept connections from Draxlr's IP address. For the current address, refer to [Allow Draxlr's IP Address](https://docs.draxlr.com/docs/database-credentials/yugabyte#allow-draxlrs-ip-address) in the Draxlr documentation.
-+
-+- For YugabyteDB Aeon clusters, add the address to the [cluster IP allow list](/stable/yugabyte-cloud/cloud-secure-clusters/add-connections/).
-+- For self-managed clusters, allow the address on port 5433 in your firewall, or connect through an SSH tunnel.
-+
-+A cluster that listens only on `localhost` is not reachable from Draxlr.
-+
-+Draxlr needs only read access, so connect with a read-only database user rather than an administrator.
-+
-+## Create a connection
-+
-+Sign up at [app.draxlr.com](https://app.draxlr.com). There is nothing to install.
-+
-+To connect Draxlr to a YugabyteDB cluster:
-+
-+1. On the **Add Database** page, click **Connect Database**.
-+1. Under **Select Data Source**, select **YugabyteDB**.
-+1. Under **Database Credentials**, enter a **Connection Name**, and fill in **Host**, **Port**, **User**, **Password**, and **Database** using the [connection parameters](../#connection-parameters). Use port 5433 for YSQL, not the PostgreSQL default of 5432. Draxlr connects over TLS automatically and doesn't need the cluster CA certificate, so there is no SSL mode or certificate to set.
-+1. To connect through a bastion host, turn on **Connect with SSH** and enter the SSH host, port, user, and key file.
-+1. Click **Next**. Draxlr tests the connection.
-+1. Under **Select Schemas**, choose the schemas to use and click **Next**.
-+
-+Draxlr syncs the tables and columns of the selected schemas. You can then browse tables, build queries and dashboards, and ask questions with AI.
-+
-+## What's next
-+
-+For details on using Draxlr, refer to the [Draxlr documentation](https://docs.draxlr.com/docs/database-credentials/yugabyte).
-+
-+YugabyteDB includes sample databases for you to explore. Refer to [Sample datasets](/stable/develop/sample-data/).
+ // A growing chunk stops after kHashColumnListVisitCap permutations even when few of them hash into
+ // the range, and the following chunks still find every permutation in the range.
+ TEST_F(ScanChoicesTest, HashColumnListsVisitCap) {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #40864** (closed): [#30737] YSQL: Estimate the rows that a ybgin index scan fetches for a text search prefix (@mtakahar)
-- **PR #40837** (2026-12-10): [DOC-1612] Docs: Correct yb_parallel_range_size default to 16MB in stable docs (@ddhodge)
-- **PR #40824** (2026-12-11): [#37096,#39376] Docs: Revert AES-256 encryption at rest docs not yet in a release (@ddhodge)
-- **PR #40817** (2026-12-11): [BACKPORT 2026.2][PLAT-24356] YBA: Persist per-process disk size on Kubernetes disk-only resize (#40790) (@kv83821-yb)
-- **PR #40790** (2026-12-10): [PLAT-24356] YBA: Persist per-process disk size on Kubernetes disk-only resize (@kv83821-yb)
-- **PR #40784** (2026-12-10): [BACKPORT 2024.2.12][PLAT-17963] YBA: Identify whether to use use_sudo to run ansible runbooks from a more deterministic way (@ankit-yb)
+- **PR #41839** (2026-12-26): [#41701] DocDB: Fix DISTINCT with a pushed-down hash column IN list (@muralivemulapati)
+- **PR #41834** (2026-12-25): [#41833] DocDB: Fix QLTabletTest.LeaderLeaseRevocation ignoring a rejected step down (@csi-fix)
+- **PR #41831** (2026-12-27): [#41830] Agents: Flag binary strings printed as raw bytes in reviews (@spolitov)
+- **PR #41795** (2026-12-25): [#41794] DocDB: Fix PgVectorIndexColocationOnlyTest.ReAddIndexWaitsForPendingDestroy/Colocated early re-add race (@csi-fix)
+- **PR #41783** (closed): [#28346] YSQL: Run local reads in the tserver thread of the session (prototype) (@pao214)
+- **PR #41761** (2026-12-25): [#41760] DocDB: Wait for tablet leaders before dumping or compacting tablets in vector index test helpers (@csi-fix)
 
 ---
 
@@ -2808,6 +2645,51 @@ The connection steps and field names match Draxlr's YugabyteDB
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. [#41701] DocDB: Fix DISTINCT with a pushed-down hash column IN list
+
+**RULE**:
+When implementing operations in `src/postgres/src/test/regress/expected/yb.orig.hash_in_queries.out`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `21381243`: [#41701] DocDB: Fix DISTINCT with a pushed-down hash column IN list. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/postgres/src/test/regress/expected/yb.orig.hash_in_queries.out`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```c
+// Verified production-grade fix pattern:
+-- GHI #41701
+-- DISTINCT on a prefix that includes range columns, with an IN list on the hash
+-- columns and no other condition. The error needs two listed keys in one tablet,
+-- so the indexes have one tablet. Both settings must return the same rows.
+CREATE TABLE test_distinct_hash_in (h1 int, h2 int, r1 int, r2 int, r3 int);
+CREATE INDEX test_distinct_hash_in_h1 ON test_distinct_hash_in (h1 HASH, r1 ASC, r2 DESC, r3 ASC) SPLIT INTO 1 TABLETS;
+CREATE INDEX test_distinct_hash_in_h1_h2 ON test_distinct_hash_in ((h1, h2) HASH, r1 ASC) SPLIT INTO 1 TABLETS;
+INSERT INTO test_distinct_hash_in SELECT i % 4, i % 3, (i / 4) % 2, i % 5, i % 7 FROM generate_series(1, 840) i;
+CREATE TABLE test_distinct_hash_in_outer (k int);
+INSERT INTO test_distinct_hash_in_outer VALUES (1), (2), (9);
+\set H1 '/*+ IndexOnlyScan(test_distinct_hash_in test_distinct_hash_in_h1) */'
+\set H2 '/*+ IndexOnlyScan(test_distinct_hash_in test_distinct_hash_in_h1_h2) */'
+\set BNL '/*+ Leading((o i)) YbBatchedNL(o i) IndexOnlyScan(i test_distinct_hash_in_h1) */'
+\set Q1 'SELECT DISTINCT h1, r1 FROM test_distinct_hash_in WHERE h1 IN (1, 2, 3) ORDER BY h1, r1;'
+\set Q2 'SELECT count(*), sum(h1 * 1000 + r1 * 100 + r2 * 10 
+```
+
+**NEGATIVE CONSTRAINT**:
+```c
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `21381243` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

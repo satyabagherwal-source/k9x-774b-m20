@@ -22215,3 +22215,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-jonatasgrosman-wav2vec2-large-xlsr-53-japanese` | `https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese` | `hf-jonatas` | Multi-dimensional audit evidence | 2026-12-27T11:22:55.425Z |
 | `learn-github-nezhahq-nezha` | `https://github.com/nezhahq/nezha` | `1ca064a6` | Multi-dimensional audit evidence | 2026-12-27T11:22:58.422Z |
 | `learn-github-mitmproxy-mitmproxy` | `https://github.com/mitmproxy/mitmproxy` | `701873ff` | Multi-dimensional audit evidence | 2026-12-27T11:23:05.559Z |
+| `learn-github-u-root-u-root` | `https://github.com/u-root/u-root` | `c90fcd72` | Multi-dimensional audit evidence | 2026-12-27T11:39:21.841Z |
+| `learn-github-open-ani-animeko` | `https://github.com/open-ani/animeko` | `4b2573c5` | Multi-dimensional audit evidence | 2026-12-27T11:39:26.209Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `8e97eb30` | Multi-dimensional audit evidence | 2026-12-27T11:39:35.758Z |
+| `learn-github-yugabyte-yugabyte-db` | `https://github.com/yugabyte/yugabyte-db` | `e0f0b4f3` | Multi-dimensional audit evidence | 2026-12-27T11:39:40.590Z |
+| `learn-huggingface-facebookai-xlm-roberta-base` | `https://huggingface.co/FacebookAI/xlm-roberta-base` | `hf-faceboo` | Multi-dimensional audit evidence | 2026-12-27T11:41:16.541Z |

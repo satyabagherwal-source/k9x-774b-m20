@@ -66,8 +66,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-27T11:23:09.596Z",
-    "lastVerified": "2026-12-27T11:23:09.596Z",
+    "lastChecked": "2026-12-27T11:41:20.719Z",
+    "lastVerified": "2026-12-27T11:41:20.719Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -126,22 +126,21 @@
     "lastVerified": "2026-12-26T07:36:32.283Z"
   },
   "dathere-qsv": {
-    "name": "qsv",
+    "name": "dathere/qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-27T10:07:37.333Z",
-    "lastVerified": "2026-12-27T10:07:37.333Z",
+    "lastChecked": "2026-12-27T11:39:33.992Z",
+    "lastVerified": "2026-12-27T11:39:33.992Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
-    "contentHash": "c68c5d997c53e9b7a89f0dc99edae885e9951ecd282b0184f98e6c64c097dbe4",
+    "contentHash": "90cb466cc78126d04fbdc77498ed03019a66384260e0c774ac176837526d31ea",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "bbbba8dd"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -1877,9 +1876,9 @@
   "aleo-labs-protocol-snarkos": {
     "name": "snarkOS",
     "officialUrl": "https://github.com/aleo-labs-protocol/snarkOS",
-    "lastChecked": "2026-12-27T02:34:09.370Z",
+    "lastChecked": "2026-12-27T11:39:25.219Z",
     "revisionIdentifier": "1432af00",
-    "lastVerified": "2026-12-27T02:34:09.370Z"
+    "lastVerified": "2026-12-27T11:39:25.219Z"
   },
   "paradedb-paradedb": {
     "name": "paradedb/paradedb",
@@ -5101,5 +5100,80 @@
     "lastChecked": "2026-12-27T11:23:02.632Z",
     "revisionIdentifier": "8e91311a",
     "lastVerified": "2026-12-27T11:23:02.632Z"
+  },
+  "u-root-u-root": {
+    "name": "u-root/u-root",
+    "officialUrl": "https://github.com/u-root/u-root",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-27T11:39:19.926Z",
+    "lastVerified": "2026-12-27T11:39:19.926Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-u-root-u-root",
+    "contentHash": "45c05794768e86048aabb3d8abc724efd0001344010432b4705851d8aa00c196",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-facebookai-xlm-roberta-base": {
+    "name": "FacebookAI/xlm-roberta-base",
+    "officialUrl": "https://huggingface.co/FacebookAI/xlm-roberta-base",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-27T11:39:17.554Z",
+    "lastVerified": "2026-12-27T11:39:17.554Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-facebookai-xlm-roberta-base",
+    "contentHash": "2cc1718e7083532940775580241c05ded00f11ffaf643755a978eb6192eee33a",
+    "promotedRulesCount": 2,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "open-ani-animeko": {
+    "name": "open-ani/animeko",
+    "officialUrl": "https://github.com/open-ani/animeko",
+    "sourceType": "github",
+    "technology": "Kotlin",
+    "lastChecked": "2026-12-27T11:39:24.452Z",
+    "lastVerified": "2026-12-27T11:39:24.452Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-open-ani-animeko",
+    "contentHash": "52a7cfacefef1184da0fe56fdff8259349772aa16318f57787c51a4e96a59762",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "architect-architect": {
+    "name": "architect",
+    "officialUrl": "https://github.com/architect/architect",
+    "lastChecked": "2026-12-27T11:39:22.681Z",
+    "revisionIdentifier": "a2f53ff0",
+    "lastVerified": "2026-12-27T11:39:22.681Z"
+  },
+  "yugabyte-yugabyte-db": {
+    "name": "yugabyte/yugabyte-db",
+    "officialUrl": "https://github.com/yugabyte/yugabyte-db",
+    "sourceType": "github",
+    "technology": "C",
+    "lastChecked": "2026-12-27T11:39:38.786Z",
+    "lastVerified": "2026-12-27T11:39:38.786Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-yugabyte-yugabyte-db",
+    "contentHash": "f212f3d9e2dbf9a8f19103a74cc54e4bc263e5cb6aea85ac7e761b267e3ba5d9",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

@@ -22182,3 +22182,8 @@
 | `CYCLE-20261227-EOU4` | `2026-12-27T11:22:55.420Z` | `jonatasgrosman/wav2vec2-large-xlsr-53-japanese` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings.md` | Yes (`833ae5d0...`) |
 | `CYCLE-20261227-ER5E` | `2026-12-27T11:22:58.418Z` | `nezhahq/nezha` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16149` | Yes (`f382de2c...`) |
 | `CYCLE-20261227-EWNN` | `2026-12-27T11:23:05.555Z` | `mitmproxy/mitmproxy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16150` | Yes (`269616ae...`) |
+| `CYCLE-20261227-ZTYL` | `2026-12-27T11:39:21.837Z` | `u-root/u-root` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16151` | Yes (`45c05794...`) |
+| `CYCLE-20261227-ZXBX` | `2026-12-27T11:39:26.205Z` | `open-ani/animeko` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16152` | Yes (`52a7cfac...`) |
+| `CYCLE-20261227-04P5` | `2026-12-27T11:39:35.753Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16153` | Yes (`90cb466c...`) |
+| `CYCLE-20261227-08FD` | `2026-12-27T11:39:40.585Z` | `yugabyte/yugabyte-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16154` | Yes (`f212f3d9...`) |
+| `CYCLE-20261227-2AGP` | `2026-12-27T11:41:16.537Z` | `FacebookAI/xlm-roberta-base` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16155, Rule 16156` | Yes (`2cc1718e...`) |

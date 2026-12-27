@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-27T11:23:05.569Z",
+  "last_updated": "2026-12-27T11:41:16.551Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1505,14 +1505,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-facebookai-xlm-roberta-base",
-      "content_hash": "ce4fd837bd8dbe58afdda69e166e589e0d63fe4ad0bed78ed234cafcb0ad04ab",
-      "verified_at": "2026-12-24T15:57:07.888Z",
+      "content_hash": "2cc1718e7083532940775580241c05ded00f11ffaf643755a978eb6192eee33a",
+      "verified_at": "2026-12-27T11:41:16.550Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T15:57:07.888Z"
+      "last_updated": "2026-12-27T11:41:16.550Z"
     },
     "openai-community/gpt2": {
       "repository": "openai-community/gpt2",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "c68c5d997c53e9b7a89f0dc99edae885e9951ecd282b0184f98e6c64c097dbe4",
-      "verified_at": "2026-12-27T01:50:52.432Z",
+      "content_hash": "90cb466cc78126d04fbdc77498ed03019a66384260e0c774ac176837526d31ea",
+      "verified_at": "2026-12-27T11:39:35.767Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T01:50:52.432Z"
+      "last_updated": "2026-12-27T11:39:35.767Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -8106,14 +8106,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-yugabyte-yugabyte-db",
-      "content_hash": "4811958e39b5396b76f75d2f34126debf4b1843e7d87c2366cc35e3b639e0681",
-      "verified_at": "2026-12-26T01:28:45.647Z",
+      "content_hash": "f212f3d9e2dbf9a8f19103a74cc54e4bc263e5cb6aea85ac7e761b267e3ba5d9",
+      "verified_at": "2026-12-27T11:39:40.599Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T01:28:45.647Z"
+      "last_updated": "2026-12-27T11:39:40.599Z"
     },
     "React95/React95": {
       "repository": "React95/React95",
@@ -9186,14 +9186,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-u-root-u-root",
-      "content_hash": "bff6047f2ee1f7158d2491b5dce922310fbbfae336faf333172f9503fb87c45c",
-      "verified_at": "2026-12-17T03:44:29.357Z",
+      "content_hash": "45c05794768e86048aabb3d8abc724efd0001344010432b4705851d8aa00c196",
+      "verified_at": "2026-12-27T11:39:21.849Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T03:44:29.357Z"
+      "last_updated": "2026-12-27T11:39:21.849Z"
     },
     "shoutem/ui": {
       "repository": "shoutem/ui",
@@ -9576,14 +9576,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-open-ani-animeko",
-      "content_hash": "ae07e76f60d8fd6bf6c55b8e85b06eb58ff16ff2f779710957ce5370a9d50004",
-      "verified_at": "2026-12-24T16:10:57.968Z",
+      "content_hash": "52a7cfacefef1184da0fe56fdff8259349772aa16318f57787c51a4e96a59762",
+      "verified_at": "2026-12-27T11:39:26.218Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T16:10:57.968Z"
+      "last_updated": "2026-12-27T11:39:26.218Z"
     },
     "k3s-io/k3s": {
       "repository": "k3s-io/k3s",

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-27T11:23:14.379Z",
+  "last_updated": "2026-12-27T11:41:26.854Z",
   "total_verified_learnings": 9428,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41586,
+  "total_items": 41603,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112142,10 +112142,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "bbbba8dd",
-      "content_hash": "5f607141cf5c872f90009c0cd44aedc6556d6eae7462b5b1b2b63fa04d78e3d5",
+      "source_version": "8e97eb30",
+      "content_hash": "e2f36d962824c83ce780ec33aadc27d45270a3424eb52de025f23c137655bf50",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T01:50:53.989Z"
+      "persisted_at": "2026-12-27T11:39:37.043Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -223448,8 +223448,8 @@
       "slug": "u-root-u-root",
       "platform": "github",
       "source_url": "https://github.com/u-root/u-root",
-      "source_version": "e3e2f9b0",
-      "content_hash": "bff6047f2ee1f7158d2491b5dce922310fbbfae336faf333172f9503fb87c45c",
+      "source_version": "c90fcd72",
+      "content_hash": "45c05794768e86048aabb3d8abc724efd0001344010432b4705851d8aa00c196",
       "dossier_path": "07_PROJECT_LEARNING/u-root-u-root-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/u-root-u-root-learnings.md",
       "promoted_rules": [
@@ -223502,6 +223502,11 @@
           "number": 14526,
           "title": "sftp and net security updates",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16151,
+          "title": "pkg/memio: go fix unsafefuncs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223509,7 +223514,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T03:44:28.791Z",
+      "verified_at": "2026-12-27T11:39:21.344Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223551,10 +223556,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-u-root-u-root-technical-construction-intelligence-u-root-u-root-core-invariants.md",
       "title": "Technical Construction Intelligence: u-root/u-root Core Invariants",
       "repository": "u-root/u-root",
-      "source_version": "e3e2f9b0",
-      "content_hash": "14190ddeb7d109c7785f91d659061cadf680c07779d4645fbb526a691a4c5c4c",
+      "source_version": "c90fcd72",
+      "content_hash": "beedddec94e25284bcf6ff0133da9db6d688239e687ab967457b05efaa9a195e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T03:44:30.292Z"
+      "persisted_at": "2026-12-27T11:39:22.678Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-u-root-u-root": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-u-root-u-root",
@@ -223563,10 +223568,10 @@
       "relative_path": "08_VERIFICATION/u-root-u-root-verification-protocol-empirical-defect-shield-for-u-root-u-root.md",
       "title": "Verification Protocol: Empirical Defect Shield for u-root/u-root",
       "repository": "u-root/u-root",
-      "source_version": "e3e2f9b0",
-      "content_hash": "977cdb0a54a7d05a49a4fa2fbc292b7076e41f4a513fe5ceffe2a7b780e9bcc9",
+      "source_version": "c90fcd72",
+      "content_hash": "16dcf64cec7c67c26d34da585d58f0f6237d4c794e7d405506d7a1dfeda8a651",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T03:44:30.809Z"
+      "persisted_at": "2026-12-27T11:39:23.187Z"
     },
     "learn-github-openreplay-openreplay": {
       "learning_id": "learn-github-openreplay-openreplay",
@@ -223934,9 +223939,9 @@
       "title": "Technical Construction Intelligence: u-root-u-root-learnings Core Invariants",
       "repository": "u-root-u-root-learnings",
       "source_version": "HEAD",
-      "content_hash": "7972d3e9a5b05f51b0931f40c336ee80469ae0093bb9a78833b868bec5dca734",
+      "content_hash": "79764cd6e867c816cbe7ddf23e8d30914862f5445e3785d699e312c35a6806a6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T03:44:48.827Z"
+      "persisted_at": "2026-12-27T11:41:21.995Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-u-root-u-root-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-u-root-u-root-learnings",
@@ -223946,9 +223951,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for u-root-u-root-learnings",
       "repository": "u-root-u-root-learnings",
       "source_version": "HEAD",
-      "content_hash": "5fdfe1d6829f6f23e7b48b1b108e14a3024a2630466b5746c54ee1b9532f2d67",
+      "content_hash": "b6f469dd7361c4c9754335a20c1b142f241c70a074c3aca627a955e3b4975f23",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T03:44:49.250Z"
+      "persisted_at": "2026-12-27T11:41:22.367Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-hexgrad-kokoro-82m-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-hexgrad-kokoro-82m-learnings-core-invariants",
@@ -224808,8 +224813,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "d9cd21ba",
-      "content_hash": "0bb259f7a56e47dbbd2e785a649ca144b4eb76f9fb77844524dbeb33631b9d92",
+      "source_version": "8e97eb30",
+      "content_hash": "90cb466cc78126d04fbdc77498ed03019a66384260e0c774ac176837526d31ea",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -225457,6 +225462,11 @@
           "number": 16055,
           "title": "bump proc-macro2",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16153,
+          "title": "don't read `$.50` as 50.00 in currencytonum",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225464,7 +225474,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-26T19:18:01.965Z",
+      "verified_at": "2026-12-27T11:39:35.249Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227272,10 +227282,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "bbbba8dd",
-      "content_hash": "e09d886ce8aeeb68a046dfaacfbd93c6cda03425f3bab173d79eca7187c3661f",
+      "source_version": "8e97eb30",
+      "content_hash": "64399867b35d888dd52ca927847b29858a5a3843fd6cb4242b92fe18d3031443",
       "domain_letter": "G",
-      "persisted_at": "2026-12-27T01:50:53.473Z"
+      "persisted_at": "2026-12-27T11:39:36.575Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -238239,16 +238249,27 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/FacebookAI/xlm-roberta-base",
       "source_version": "hf-facebookai-xlm-roberta-base",
-      "content_hash": "ce4fd837bd8dbe58afdda69e166e589e0d63fe4ad0bed78ed234cafcb0ad04ab",
+      "content_hash": "2cc1718e7083532940775580241c05ded00f11ffaf643755a978eb6192eee33a",
       "dossier_path": "07_PROJECT_LEARNING/hf-facebookai-xlm-roberta-base-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-facebookai-xlm-roberta-base-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 16155,
+          "title": "RoBERTa-Style Position Index Padding Offset Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16156,
+          "title": "Large Vocabulary Memory Footprint and Tied Weight Matrix Transposition Guard",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T15:57:07.278Z",
+      "verified_at": "2026-12-27T11:41:16.100Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -248589,8 +248610,8 @@
       "slug": "yugabyte-yugabyte-db",
       "platform": "github",
       "source_url": "https://github.com/yugabyte/yugabyte-db",
-      "source_version": "0b88ca45",
-      "content_hash": "4811958e39b5396b76f75d2f34126debf4b1843e7d87c2366cc35e3b639e0681",
+      "source_version": "e0f0b4f3",
+      "content_hash": "f212f3d9e2dbf9a8f19103a74cc54e4bc263e5cb6aea85ac7e761b267e3ba5d9",
       "dossier_path": "07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md",
       "promoted_rules": [
@@ -248758,6 +248779,11 @@
           "number": 15988,
           "title": "[#41794] DocDB: Fix PgVectorIndexColocationOnlyTest.ReAddIndexWaitsForPendingDes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16154,
+          "title": "[#41701] DocDB: Fix DISTINCT with a pushed-down hash column IN list",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -248765,7 +248791,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-26T01:28:45.128Z",
+      "verified_at": "2026-12-27T11:39:40.063Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -248807,10 +248833,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-yugabyte-yugabyte-db-content-information-intelligence-yugabyte-yugabyte-db-core-.md",
       "title": "Content & Information Intelligence: yugabyte/yugabyte-db Core Invariants",
       "repository": "yugabyte/yugabyte-db",
-      "source_version": "c6680ca7",
-      "content_hash": "ebf076c23d2bcc17403f2bb85612bcb750daf88cfcb4fe2183d49413649db44e",
+      "source_version": "e0f0b4f3",
+      "content_hash": "1536fa0f2395c1d24a17ed90eb2586ed8950aedc030f896aff93ecb960af0ca9",
       "domain_letter": "I",
-      "persisted_at": "2026-12-12T05:57:41.601Z"
+      "persisted_at": "2026-12-27T11:39:41.372Z"
     },
     "agent_contract-agent-contract-yugabyte-yugabyte-db-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-yugabyte-yugabyte-db-autonomous-specialist-persona",
@@ -248831,10 +248857,10 @@
       "relative_path": "08_VERIFICATION/yugabyte-yugabyte-db-verification-protocol-empirical-defect-shield-for-yugabyte-.md",
       "title": "Verification Protocol: Empirical Defect Shield for yugabyte/yugabyte-db",
       "repository": "yugabyte/yugabyte-db",
-      "source_version": "0b88ca45",
-      "content_hash": "7a71441b4fe3d5d6a407f0c0e7dc6a9b717fe4d93efe298c7149b4de67a23f00",
+      "source_version": "e0f0b4f3",
+      "content_hash": "17f42bc488bc8d3faf3b44f8a4dde9ea82d4ca973e4ce676688378d46769c27b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T01:28:46.784Z"
+      "persisted_at": "2026-12-27T11:39:41.738Z"
     },
     "domain_intelligence-architecture-intelligence-pola-rs-polars-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-pola-rs-polars-learnings-core-invariants",
@@ -250391,8 +250417,8 @@
       "slug": "open-ani-animeko",
       "platform": "github",
       "source_url": "https://github.com/open-ani/animeko",
-      "source_version": "5b92e219",
-      "content_hash": "ae07e76f60d8fd6bf6c55b8e85b06eb58ff16ff2f779710957ce5370a9d50004",
+      "source_version": "4b2573c5",
+      "content_hash": "52a7cfacefef1184da0fe56fdff8259349772aa16318f57787c51a4e96a59762",
       "dossier_path": "07_PROJECT_LEARNING/open-ani-animeko-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/open-ani-animeko-learnings.md",
       "promoted_rules": [
@@ -250440,6 +250466,11 @@
           "number": 15776,
           "title": "update Haze for Compose graphics compatibility",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16152,
+          "title": "支持 DLNA 投屏到局域网内的电视",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -250447,7 +250478,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T16:10:57.507Z",
+      "verified_at": "2026-12-27T11:39:25.766Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -250489,10 +250520,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-open-ani-animeko-technical-construction-intelligence-open-ani-animeko-core-invar.md",
       "title": "Technical Construction Intelligence: open-ani/animeko Core Invariants",
       "repository": "open-ani/animeko",
-      "source_version": "5b92e219",
-      "content_hash": "684a6a47e976951961179a8e92d06f4129bd3b8902bdec01ba58077e1bff1919",
+      "source_version": "4b2573c5",
+      "content_hash": "9c860a36d87fcc20c662524e444610a925294451eb29780b727e89650b76c3cb",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T16:10:58.716Z"
+      "persisted_at": "2026-12-27T11:39:27.005Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-open-ani-animeko": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-open-ani-animeko",
@@ -250501,10 +250532,10 @@
       "relative_path": "08_VERIFICATION/open-ani-animeko-verification-protocol-empirical-defect-shield-for-open-ani-anim.md",
       "title": "Verification Protocol: Empirical Defect Shield for open-ani/animeko",
       "repository": "open-ani/animeko",
-      "source_version": "5b92e219",
-      "content_hash": "dde7a574ed0f6b6cb83a6035ac8b4a41128c624b7c31b2bad62530015d9ffc02",
+      "source_version": "4b2573c5",
+      "content_hash": "a7afe1d6810f3a9be839fc44f87972ae531ef9495fdb09b8374e70cf65b00e35",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T16:10:59.037Z"
+      "persisted_at": "2026-12-27T11:39:27.407Z"
     },
     "candidate_directive-redundant_clone": {
       "item_id": "candidate_directive-redundant_clone",
@@ -250574,9 +250605,9 @@
       "title": "Technical Construction Intelligence: open-ani-animeko-learnings Core Invariants",
       "repository": "open-ani-animeko-learnings",
       "source_version": "HEAD",
-      "content_hash": "472aad23667101a6481e08eaf721a73c90b00fc0d415d85f8323fe05429512ee",
+      "content_hash": "c3300c13cfa96b341a4c99e90baa1a8468e4a796688f9cc1be9382bf14000bf2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T16:11:16.027Z"
+      "persisted_at": "2026-12-27T11:41:26.480Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-open-ani-animeko-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-open-ani-animeko-learnings",
@@ -250586,9 +250617,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for open-ani-animeko-learnings",
       "repository": "open-ani-animeko-learnings",
       "source_version": "HEAD",
-      "content_hash": "dcbf78ab8d563a23885a28ec1f538488223e3bad044354a337df2853322a8a3f",
+      "content_hash": "c8f90cacda15a44f6c8817efe766153fb624e83a87511c026c88e7d78fae92df",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T16:11:16.328Z"
+      "persisted_at": "2026-12-27T11:41:26.854Z"
     },
     "learn-huggingface-cactus-compute-whistle": {
       "learning_id": "learn-huggingface-cactus-compute-whistle",
@@ -586067,6 +586098,222 @@
       "content_hash": "41ff6764f812c6326b980b2546b571c7b5cf585315023ee30a81b1350538539c",
       "domain_letter": "J",
       "persisted_at": "2026-12-27T11:23:10.800Z"
+    },
+    "rule-16151": {
+      "learning_id": "rule-16151",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16151,
+      "title": "pkg/memio: go fix unsafefuncs",
+      "source_url": "https://github.com/u-root/u-root",
+      "source_version": "c90fcd72",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-27T11:39:21.344Z"
+    },
+    "candidate_directive-pkg-memio-go-fix-unsafefuncs": {
+      "item_id": "candidate_directive-pkg-memio-go-fix-unsafefuncs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2EE6-pkg-memio-go-fix-unsafefuncs.md",
+      "title": "pkg/memio: go fix unsafefuncs",
+      "repository": "u-root-u-root-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e9752fd1c0ba17b77665590fb0d3263f60c26c36ef45f43b4e1dc94cf7848b2f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-27T11:41:21.631Z"
+    },
+    "rule-16152": {
+      "learning_id": "rule-16152",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16152,
+      "title": "支持 DLNA 投屏到局域网内的电视",
+      "source_url": "https://github.com/open-ani/animeko",
+      "source_version": "4b2573c5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-27T11:39:25.766Z"
+    },
+    "candidate_directive-dlna": {
+      "item_id": "candidate_directive-dlna",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZXNC-dlna.md",
+      "title": "支持 DLNA 投屏到局域网内的电视",
+      "repository": "open-ani/animeko",
+      "source_version": "4b2573c5",
+      "content_hash": "862c7a6bf7d1ba5644d6a5c49cae533154575eebec497944aaf83c86f591d601",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-27T11:39:26.617Z"
+    },
+    "rule-16153": {
+      "learning_id": "rule-16153",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16153,
+      "title": "don't read `$.50` as 50.00 in currencytonum",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "8e97eb30",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-27T11:39:35.249Z"
+    },
+    "candidate_directive-don-t-read-50-as-50-00-in-currencytonum": {
+      "item_id": "candidate_directive-don-t-read-50-as-50-00-in-currencytonum",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0503-don-t-read-50-as-50-00-in-currencytonum.md",
+      "title": "don't read `$.50` as 50.00 in currencytonum",
+      "repository": "dathere/qsv",
+      "source_version": "8e97eb30",
+      "content_hash": "732f1d9126b65c9328fd5fd9385f6f8e0e91feb4bfe634e6ceca9763db21e49a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-27T11:39:36.148Z"
+    },
+    "rule-16154": {
+      "learning_id": "rule-16154",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16154,
+      "title": "[#41701] DocDB: Fix DISTINCT with a pushed-down hash column IN list",
+      "source_url": "https://github.com/yugabyte/yugabyte-db",
+      "source_version": "e0f0b4f3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-27T11:39:40.063Z"
+    },
+    "candidate_directive-41701-docdb-fix-distinct-with-a-pushed-down-hash-column-in-list": {
+      "item_id": "candidate_directive-41701-docdb-fix-distinct-with-a-pushed-down-hash-column-in-list",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-08QL-41701-docdb-fix-distinct-with-a-pushed-down-hash-column-in-list.md",
+      "title": "[#41701] DocDB: Fix DISTINCT with a pushed-down hash column IN list",
+      "repository": "yugabyte/yugabyte-db",
+      "source_version": "e0f0b4f3",
+      "content_hash": "22fe85eb8256659fde0c16cac53c947b8ec79f616184baea4cbe4178b23f0988",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-27T11:39:40.990Z"
+    },
+    "rule-16155": {
+      "learning_id": "rule-16155",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16155,
+      "title": "RoBERTa-Style Position Index Padding Offset Invariant",
+      "source_url": "https://huggingface.co/FacebookAI/xlm-roberta-base",
+      "source_version": "hf-facebookai-xlm-roberta-base",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-27T11:41:16.100Z"
+    },
+    "rule-16156": {
+      "learning_id": "rule-16156",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16156,
+      "title": "Large Vocabulary Memory Footprint and Tied Weight Matrix Transposition Guard",
+      "source_url": "https://huggingface.co/FacebookAI/xlm-roberta-base",
+      "source_version": "hf-facebookai-xlm-roberta-base",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-27T11:41:16.100Z"
+    },
+    "domain_intelligence-design-intelligence-facebookai-xlm-roberta-base-core-invariants": {
+      "item_id": "domain_intelligence-design-intelligence-facebookai-xlm-roberta-base-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-hf-facebookai-xlm-roberta-base-design-intelligence-facebookai-xlm-roberta-base-c.md",
+      "title": "Design Intelligence: FacebookAI/xlm-roberta-base Core Invariants",
+      "repository": "FacebookAI/xlm-roberta-base",
+      "source_version": "hf-facebookai-xlm-roberta-base",
+      "content_hash": "f83640de64388dd955e739b343869ce7ef6e701983a9df5d50b0b364268e51d5",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-27T11:41:17.193Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-facebookai-xlm-roberta-base": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-facebookai-xlm-roberta-base",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-facebookai-xlm-roberta-base-verification-protocol-empirical-defect-shield-for.md",
+      "title": "Verification Protocol: Empirical Defect Shield for FacebookAI/xlm-roberta-base",
+      "repository": "FacebookAI/xlm-roberta-base",
+      "source_version": "hf-facebookai-xlm-roberta-base",
+      "content_hash": "aeb0559aba9d63a15bf5861c8701524e4466c0110adbeb4a5ddf55c0c24f7064",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-27T11:41:17.623Z"
+    },
+    "candidate_directive-roberta-style-position-index-padding-offset-invariant": {
+      "item_id": "candidate_directive-roberta-style-position-index-padding-offset-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2FO5-roberta-style-position-index-padding-offset-invariant.md",
+      "title": "RoBERTa-Style Position Index Padding Offset Invariant",
+      "repository": "hf-facebookai-xlm-roberta-base-learnings",
+      "source_version": "HEAD",
+      "content_hash": "aab6e57498a587db26e6ab2828afe47d8abfac425fb8847210ecfa00846b10c3",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-27T11:41:23.286Z"
+    },
+    "candidate_directive-large-vocabulary-memory-footprint-and-tied-weight-matrix-transposition-guard": {
+      "item_id": "candidate_directive-large-vocabulary-memory-footprint-and-tied-weight-matrix-transposition-guard",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2FO5-large-vocabulary-memory-footprint-and-tied-weight-matrix-transposition-guard.md",
+      "title": "Large Vocabulary Memory Footprint and Tied Weight Matrix Transposition Guard",
+      "repository": "hf-facebookai-xlm-roberta-base-learnings",
+      "source_version": "HEAD",
+      "content_hash": "52c75e7480b18a4b3da9a3ee0b3bf50edc68763f7e9a4ebb78ce2e24ed6fa358",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-27T11:41:23.667Z"
+    },
+    "domain_intelligence-design-intelligence-hf-facebookai-xlm-roberta-base-learnings-core-invariants": {
+      "item_id": "domain_intelligence-design-intelligence-hf-facebookai-xlm-roberta-base-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-hf-facebookai-xlm-roberta-base-learnings-design-intelligence-hf-facebookai-xlm-r.md",
+      "title": "Design Intelligence: hf-facebookai-xlm-roberta-base-learnings Core Invariants",
+      "repository": "hf-facebookai-xlm-roberta-base-learnings",
+      "source_version": "HEAD",
+      "content_hash": "516c6cf68ce5d022c470fdae51dd03f316d40e7dd61dc13ae2480a602edd1f3e",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-27T11:41:24.080Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-facebookai-xlm-roberta-base": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-facebookai-xlm-roberta-base",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-facebookai-xlm-roberta-base-learnings-verification-protocol-empirical-defect-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-facebookai-xlm-roberta-base-learnings",
+      "repository": "hf-facebookai-xlm-roberta-base-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0e8bdd9971aaef9cba4c89e376034b9c49f328f5bcffbf3277cbd04cdd9b85b2",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-27T11:41:24.479Z"
+    },
+    "candidate_directive-player-dlna": {
+      "item_id": "candidate_directive-player-dlna",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2HUU-player-dlna.md",
+      "title": "player): 支持 DLNA 投屏到局域网内的电视",
+      "repository": "open-ani-animeko-learnings",
+      "source_version": "HEAD",
+      "content_hash": "01c63e2beba159e67fc1cd66065066399c02e6fe5777205029e7d8166183189e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-27T11:41:26.119Z"
     }
   },
   "ai-builder-brain": {
