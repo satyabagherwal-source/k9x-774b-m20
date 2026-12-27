@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-27T06:06:11.132Z",
+  "updated_at": "2026-12-27T06:23:26.242Z",
   "stats": {
-    "total_discovered": 23235,
-    "approved_pending_harvest": 22104,
+    "total_discovered": 23238,
+    "approved_pending_harvest": 22107,
     "harvested_count": 0,
     "rejected_count": 1131,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22055,
+      "COMMUNITY_AND_EXPERT": 22058,
       "OFFICIAL_DOCUMENTATION": 694,
       "STANDARDS_AND_SPECIFICATIONS": 264,
       "ENGINEERING_BLOGS": 16,
@@ -503285,6 +503285,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrtc-rs-webrtc-learnings.md",
         "fileName": "webrtc-rs-webrtc-learnings.md"
+      }
+    },
+    "SRC-5D7C1CCC9446": {
+      "id": "SRC-5D7C1CCC9446",
+      "url": "https://github.com/XiaochangXu/AVBox",
+      "title": "https://github.com/XiaochangXu/AVBox",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-27T06:23:22.154Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xiaochangxu-avbox-learnings.md",
+        "fileName": "xiaochangxu-avbox-learnings.md"
+      }
+    },
+    "SRC-ED9AA7300555": {
+      "id": "SRC-ED9AA7300555",
+      "url": "https://github.com/user-attachments/assets/8cfaa257-2300-4b64-bb74-667f907c0067",
+      "title": "https://github.com/user-attachments/assets/8cfaa257-2300-4b64-bb74-667f907c0067",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-27T06:23:22.427Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xiaochangxu-avbox-learnings.md",
+        "fileName": "xiaochangxu-avbox-learnings.md"
+      }
+    },
+    "SRC-33CF285C404F": {
+      "id": "SRC-33CF285C404F",
+      "url": "https://h`/",
+      "title": "https://h`/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-27T06:23:26.242Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
+        "fileName": "freenet-freenet-core-learnings.md"
       }
     }
   }

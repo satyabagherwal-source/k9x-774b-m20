@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T06:06:16.280Z",
+  "last_updated": "2026-12-27T06:23:27.056Z",
   "directives": [
     {
       "id": "CD-001",
@@ -195111,6 +195111,59 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-659A0A-index-skip-password-protected-pdfs-and-u.md",
       "staged_date": "2026-12-27"
+    },
+    {
+      "id": "CD-OIYJ",
+      "directive_title": "Add ARC dataset for puzzle 9dfd6313",
+      "source_repo": "NucleoidAI/Nucleoid",
+      "source_commit": "bfa7d17e",
+      "staged_file": "11_INBOX/candidate-directives/CD-OIYJ-add-arc-dataset-for-puzzle-9dfd6313.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-27",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-OX5D",
+      "directive_title": "get the newer state from the peer that answers a subscribe",
+      "source_repo": "freenet/freenet-core",
+      "source_commit": "ebd94534",
+      "staged_file": "11_INBOX/candidate-directives/CD-OX5D-get-the-newer-state-from-the-peer-that-answers-a-subscribe.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-27",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-PHBD",
+      "directive_title": "Update bug_report.yml",
+      "source_repo": "xiaochangxu-avbox-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-PHBD-update-bug_report-yml.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-27",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-8A53EB",
+      "directive_title": "Update bug_report.yml",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "xiaochangxu-avbox",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-8A53EB-update-bug-report-yml.md",
+      "staged_date": "2026-12-27"
+    },
+    {
+      "id": "CD-PKCV",
+      "directive_title": "subscribe): get the newer state from the peer that answers a subscribe",
+      "source_repo": "freenet-freenet-core-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-PKCV-subscribe-get-the-newer-state-from-the-peer-that-answers-a-subscribe.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-27",
+      "domain_letter": "G"
     }
   ]
 }

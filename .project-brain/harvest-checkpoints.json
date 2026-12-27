@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-27T06:06:01.101Z",
+  "last_updated": "2026-12-27T06:23:17.240Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1295,14 +1295,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-mistralai-mixtral-8x7b-instruct-v0-1",
-      "content_hash": "d9e50231fc3c67502ea11ba6c2a1b5e55829172218061431757f5996aba1543f",
-      "verified_at": "2026-12-24T11:03:02.258Z",
+      "content_hash": "fc34594303567ed83ab69bd151844588121c1aa30d1e34634077677200d74a59",
+      "verified_at": "2026-12-27T06:22:19.100Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T11:03:02.258Z"
+      "last_updated": "2026-12-27T06:22:19.100Z"
     },
     "deepseek-ai/DeepSeek-V3": {
       "repository": "deepseek-ai/DeepSeek-V3",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "cba4e492704a9b7207da19b6a4c74e2ff330e9ac33cfa1fe796e8a46f04d3ebd",
-      "verified_at": "2026-12-27T05:20:57.496Z",
+      "content_hash": "56ad0b3ea37dce0bce96de1fdb026a36727acc9640787d5c1cb8c8b2c2be1527",
+      "verified_at": "2026-12-27T06:22:38.046Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T05:20:57.496Z"
+      "last_updated": "2026-12-27T06:22:38.046Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -4416,14 +4416,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-freenet-freenet-core",
-      "content_hash": "090a3ab5b161539fd14a2ff165a5a9a228bf3bbf9eccf09495795a619d364a92",
-      "verified_at": "2026-12-26T23:05:35.320Z",
+      "content_hash": "dc58e559de536b2390bd365903a79282597dbc16344aa0ef1101bdf8a792b3b4",
+      "verified_at": "2026-12-27T06:22:56.428Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T23:05:35.320Z"
+      "last_updated": "2026-12-27T06:22:56.428Z"
     },
     "vearch/vearch": {
       "repository": "vearch/vearch",
@@ -23684,6 +23684,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-27T02:45:46.835Z"
+    },
+    "XiaochangXu/AVBox": {
+      "repository": "XiaochangXu/AVBox",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-xiaochangxu-avbox",
+      "content_hash": "4abb37d7172921cab005aa76db53011deb90ff18acbb217ffd1d2aeddf00409e",
+      "verified_at": "2026-12-27T06:23:17.239Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-27T06:23:17.239Z"
     }
   },
   "repos": {

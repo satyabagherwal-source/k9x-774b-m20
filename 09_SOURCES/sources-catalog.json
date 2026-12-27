@@ -985,8 +985,8 @@
     "sourceUrl": "https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1",
     "sourceVersion": "hf-mistralai-mixtral-8x7b-instruct-v0.1",
     "license": "Open-Source",
-    "contentHash": "d9e50231fc3c67502ea11ba6c2a1b5e55829172218061431757f5996aba1543f",
-    "lastHarvestedAt": "2026-12-24T11:03:02.247Z",
+    "contentHash": "fc34594303567ed83ab69bd151844588121c1aa30d1e34634077677200d74a59",
+    "lastHarvestedAt": "2026-12-27T06:22:19.088Z",
     "learningId": "learn-huggingface-mistralai-mixtral-8x7b-instruct-v0-1"
   },
   "hf-deepseek-ai-deepseek-v3": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "c426e451",
+    "sourceVersion": "bfa7d17e",
     "license": "Apache-2.0",
-    "contentHash": "cba4e492704a9b7207da19b6a4c74e2ff330e9ac33cfa1fe796e8a46f04d3ebd",
-    "lastHarvestedAt": "2026-12-27T05:20:57.484Z",
+    "contentHash": "56ad0b3ea37dce0bce96de1fdb026a36727acc9640787d5c1cb8c8b2c2be1527",
+    "lastHarvestedAt": "2026-12-27T06:22:38.033Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "6b3c02fc",
+    "sourceVersion": "ebd94534",
     "license": "NOASSERTION",
-    "contentHash": "090a3ab5b161539fd14a2ff165a5a9a228bf3bbf9eccf09495795a619d364a92",
-    "lastHarvestedAt": "2026-12-26T23:05:35.308Z",
+    "contentHash": "dc58e559de536b2390bd365903a79282597dbc16344aa0ef1101bdf8a792b3b4",
+    "lastHarvestedAt": "2026-12-27T06:22:56.259Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -15648,5 +15648,15 @@
     "contentHash": "1fccaf890d39aae2948b4d71c467b7a7b6f02f7d546a20bcb551958c81c43e77",
     "lastHarvestedAt": "2026-12-27T02:45:46.825Z",
     "learningId": "learn-huggingface-nvidia-nvidia-nemotron-labs-dory2-0-4b-bf16"
+  },
+  "xiaochangxu-avbox": {
+    "repository": "XiaochangXu/AVBox",
+    "platform": "github",
+    "sourceUrl": "https://github.com/XiaochangXu/AVBox",
+    "sourceVersion": "e2b69b60",
+    "license": "AGPL-3.0",
+    "contentHash": "4abb37d7172921cab005aa76db53011deb90ff18acbb217ffd1d2aeddf00409e",
+    "lastHarvestedAt": "2026-12-27T06:23:17.225Z",
+    "learningId": "learn-github-xiaochangxu-avbox"
   }
 }

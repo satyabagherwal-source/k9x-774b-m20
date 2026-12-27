@@ -25204,5 +25204,20 @@
     "downloads": 5417,
     "qualityScore": 4730,
     "discoveredAt": "2026-12-27T02:43:29.031Z"
+  },
+  {
+    "name": "AVBox",
+    "fullName": "XiaochangXu/AVBox",
+    "url": "https://github.com/XiaochangXu/AVBox",
+    "type": "github",
+    "domain": "mobile-cross-platform",
+    "description": "使用 Material Design 3 全新设计的多平台 TVBox",
+    "stars": 1001,
+    "forks": 226,
+    "openIssues": 0,
+    "language": "Kotlin",
+    "qualityScore": 718,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-27T06:20:05.471Z"
   }
 ]

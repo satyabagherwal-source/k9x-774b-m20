@@ -22142,3 +22142,7 @@
 | `CYCLE-20261227-HJOX` | `2026-12-27T05:49:13.329Z` | `stabilityai/stable-diffusion-3-medium` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-stabilityai-stable-diffusion-3-medium-learnings.md` | Yes (`ea606861...`) |
 | `CYCLE-20261227-3399` | `2026-12-27T06:05:58.461Z` | `meta-llama/Llama-2-7b-chat-hf` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-llama-llama-2-7b-chat-hf-learnings.md` | Yes (`77c5afd8...`) |
 | `CYCLE-20261227-35A0` | `2026-12-27T06:06:01.080Z` | `webrtc-rs/webrtc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16122` | Yes (`79599b4e...`) |
+| `CYCLE-20261227-O3WP` | `2026-12-27T06:22:19.081Z` | `mistralai/Mixtral-8x7B-Instruct-v0.1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mistralai-mixtral-8x7b-instruct-v0.1-learnings.md` | Yes (`fc345943...`) |
+| `CYCLE-20261227-OIIZ` | `2026-12-27T06:22:38.027Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16123` | Yes (`56ad0b3e...`) |
+| `CYCLE-20261227-OWL8` | `2026-12-27T06:22:56.252Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md` | Yes (`dc58e559...`) |
+| `CYCLE-20261227-PCRN` | `2026-12-27T06:23:17.219Z` | `XiaochangXu/AVBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16124` | Yes (`4abb37d7...`) |

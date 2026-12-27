@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source**: github ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
-> **Source Version**: `6b3c02fc`  
+> **Source Version**: `ebd94534`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-26T23:05:32.938Z  
+> **Timestamp**: 2026-12-27T06:22:54.995Z  
 > **Learning ID**: `learn-github-freenet-freenet-core`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T23:05:32.931Z  
+> **Harvest Timestamp**: 2026-12-27T06:22:54.984Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -26,250 +26,16 @@
 - **Repository / Resource**: `freenet/freenet-core`
 - **Description**: Declare your digital independence
 - **Primary Language / Ecosystem**: Rust
-- **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3232 stars
+- **Discovered Manifests / Configurations**: Cargo.toml
+- **Stars / Engagement**: 3242 stars
 
 ---
 
 ## 2. Multi-Dimensional 8-Axis Investigation & Real Code Patches
 
 ### D1: Architecture & Structural Boundaries
-- Entry configurations inspected via direct stream: Cargo.toml, README.md.
+- Entry configurations inspected via direct stream: Cargo.toml.
 - Evaluated system abstractions and modular contracts.
-
-### Core Architecture Module: `crates/core/benches/transport/allocation_overhead.rs`
-```
-//! Allocation overhead microbenchmarks
-//!
-//! Measures the specific allocation patterns we're optimizing:
-//! 1. Arc<[u8]> vs Box<[u8]> for packet data
-//! 2. Vec::split_off vs Bytes::slice for stream fragmentation
-
-use bytes::Bytes;
-use criterion::{BenchmarkId, Criterion, Throughput};
-use std::hint::black_box;
-use std::sync::Arc;
-
-/// Maximum packet data size (same as transport layer MAX_PACKET_SIZE)
-const MAX_PACKET_SIZE: usize = 1200;
-
-/// Largest payload one packet carries: MAX_PACKET_SIZE minus the packet-type
-/// byte, the 12-byte nonce and the 16-byte tag (the transport's MAX_DATA_SIZE).
-const MAX_PAYLOAD_SIZE: usize = MAX_PACKET_SIZE - 1 - 12 - 16;
-
-/// Fragment size for stream tests (same as MAX_DATA_SIZE - overhead)
-const FRAGMENT_SIZE: usize = 1130;
-
-/// Benchmark Arc<[u8]> vs Box<[u8]> creation from a buffer
-///
-/// This simulates what happens in `prepared_send()`:
-/// - Current: `self.data[..self.size].into()` creates Arc<[u8]>
-/// - Proposed: Same but creates Box<[u8]>
-pub fn bench_packet_allocation(c: &mut Criterion) {
-    let mut group = c.benchmark_group("allocation/packet_data");
-
-    // Pre-allocate a buffer like PacketData does
-    let buffer: [u8; MAX_PACKET_SIZE] = [0xAB; MAX_PACKET_SIZE];
-    let sizes = [64, 256, 1024, MAX_PACKET_SIZE];
-
-    for &size in &sizes {
-        group.throughput(Throughput::Elements(1));
-
-        // Current: Arc<[u8]>
-        group.bench_with_input(BenchmarkId::new("arc", size), &size, |b, &sz| {
-            b.iter(|| {
-                let arc: Arc<[u8]> = buffer[..sz].into();
-                black_box(arc)
-            });
-        });
-
-        // Proposed: Box<[u8]>
-        group.bench_with_input(BenchmarkId::new("box", size), &size, |b, &sz| {
-            b.iter(|| {
-                let boxed: Box<[u8]> = buffer[..sz].into();
-                black_box(boxed)
-            });
-        });
-
-        // Alternative: Vec<u8>
-        group.bench_with_input(BenchmarkId::new("vec", size), &size, |b, &sz| {
-            b.iter(|| {
-                let vec: Vec<u8> = buffer[..sz].to_vec();
-                black_box(vec)
-            });
-        });
-    }
-
-    group.finish();
-}
-
-/// Benchmark Vec::split_off vs Bytes::slice for stream fragmentation
-///
-/// This simulates what happens in send_stream():
-/// - Current: `stream_to_send.split_off(MAX_DATA_SIZE)` allocates a new Vec
-/// - Proposed: `stream_to_send.slice(..MAX_DATA_SIZE)` is zero-copy
-pub fn bench_fragmentation(c: &mut Criterion) {
-    let mut group = c.benchmark_group("allocation/fragmentation");
-
-    // Test with various stream sizes (number of fragments)
-    let stream_sizes: [(usize, &str); 4] = [
-        (4 * 1024, "4KB"),     // ~3 fragments
-        (64 * 1024, "64KB"),   // ~45 fragments
-        (256 * 1024, "256KB"), // ~180 fragments
-        (1024 * 1024, "1MB"),  // ~720 fragments
-    ];
-
-    for (size, label) in stream_sizes {
-        let num_fragments = size.div_ceil(FRAGMENT_SIZE);
-        group.throughput(Throughput::Elements(num_fragments as u64));
-
-        // Current: Vec::split_off (allocates per fragment)
-        group.bench_with_input(BenchmarkId::new("vec_split_off", label), &size, |b, &sz| {
-            b.iter(|| {
-                let mut stream = vec![0xABu8; sz];
-                let mut fragments = Vec::new();
-
-                while !stream.is_empty() {
-                    let split_at = stream.len().min(FRAGMENT_SIZE);
-                    let rest = if stream.len() > split_at {
-                        let mut rest = stream.split_off(split_at);
-                        std::mem::swap(&mut stream, &mut rest);
-                        rest
-                    } else {
-                        std::mem::take(&mut stream)
-                    };
-                    fragments.push(rest);
-                }
-
-                black_box(fragments)
-            });
-        });
-
-        // Proposed: Bytes::slice (zero-copy)
-        group.bench_with_input(BenchmarkId::new("bytes_slice", label), &size, |b, &sz| {
-            b.iter(|| {
-                let stream = Bytes::from(vec![0xABu8; sz]);
-                let mut fragments = Vec::new();
-                let mut offset = 0;
-
-                while offset < stream.len() {
-                    let end = (offset + FRAGMENT_SIZE).min(stream.len());
-                    fragments.push(stream.slice(offset..end));
-                    offset = end;
-                }
-
-                black_box(fragments)
-            });
-        });
-
-        // Also test pre-allocated Bytes (simulates if caller provides Bytes)
-        group.bench_with_input(
-            BenchmarkId::new("bytes_slice_preallocated", label),
-            &size,
-            |b, &sz| {
-                // Pre-allocate outside the benchmark loop
-                let stream = Bytes::from(vec![0xABu8; sz]);
-
-                b.iter(|| {
-                    let mut fragments = Vec::new();
-                    let mut offset = 0;
-
-                    while offset < stream.len() {
-                        let end = (offset + FRAGMENT_SIZE).min(stream.len());
-                        fragments.push(stream.slice(offset..end));
-                        offset = end;
-                    }
-
-                    black_box(fragments)
-                });
-            },
-        );
-    }
-
-    group.finish();
-}
-
-/// Benchmark the full packet preparation path
-///
-/// Simulates the complete flow: serialize -> encrypt -> prepare for send
-/// This helps measure the relative contribution of allocation overhead.
-pub fn bench_packet_preparation(c: &mut Criterion) {
-    use aes_gcm::{Aes128Gcm, KeyInit, aead::AeadInPlace};
-
-    let mut group = c.benchmark_group("allocation/packet_preparation");
-
-    let key: [u8; 16] = [0x42u8; 16];
-    let cipher = Aes128Gcm::new(&key.into());
-    let nonce: [u8; 12] = [0u8; 12];
-
-    let sizes = [64, 256, 1024, MAX_PAYLOAD_SIZE];
-
-    for &size in &sizes {
-        group.throughput(Throughput::Bytes(size as u64));
-
-        // Current path: encrypt in place, then create Arc
-        group.bench_with_input(
-            BenchmarkId::new("encrypt_then_arc", size),
-            &size,
-            |b, &sz| {
-                let mut buffer = [0u8; MAX_PACKET_SIZE];
-                buffer[12..12 + sz].fill(0xAB);
-
-                b.iter(|| {
-                    // Reset buffer
-                    buffer[12..12 + sz].fill(0xAB);
-
-                    // Encrypt in place
-                    let tag = cipher
-                        .encrypt_in_place_detached((&nonce).into(), &[], &mut buffer[12..12 + sz])
-                        .unwrap();
-
-                    // Copy nonce and tag
-                    buffer[..12].copy_from_slice(&nonce);
-                    buffer[12 + sz..12 + sz + 16].copy_from_slice(&tag);
-
-                    // Create Arc (current behavior)
-                    let packet_size = 12 + sz + 16;
-                    let arc: Arc<[u8]> = buffer[..packet_size].into();
-                    black_box(arc)
-                });
-            },
-        );
-
-        // Proposed path: encrypt in place, then create Box
-        group.bench_with_input(
-            BenchmarkId::new("encrypt_then_box", size),
-            &size,
-            |b, &sz| {
-                let mut buffer = [0u8; MAX_PACKET_SIZE];
-                buffer[12..12 + sz].fill(0xAB);
-
-                b.iter(|| {
-                    // Reset buffer
-                    buffer[12..12 + sz].fill(0xAB);
-
-                    // Encrypt in place
-                    let tag = cipher
-                        .encrypt_in_place_detached((&nonce).into(), &[], &mut buffer[12..12 + sz])
-                        .unwrap();
-
-                    // Copy nonce and tag
-                    buffer[..12].copy_from_slice(&nonce);
-                    buffer[12 + sz..12 + sz + 16].copy_from_slice(&tag);
-
-                    // Create Box (proposed behavior)
-                    let packet_size = 12 + sz + 16;
-                    let boxed: Box<[u8]> = buffer[..packet_size].into();
-                    black_box(boxed)
-                });
-            },
-        );
-    }
-
-    group.finish();
-}
-
-```
 
 ### Core Architecture Module: `crates/core/benches/transport/blackbox.rs`
 ```
@@ -1738,13 +1504,11 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6958** (2026-12-26): **docs: rank install, update and service failures high in triage**
-  *Symptoms*: ## Problem  Issue #5125 (the installer needs systemd) sat for four months. The auto-labeler tagged it a question because of how it was worded, and it was then assessed as low impact because the installer fell back to a warning and few people were thought to be affected. The real cost was missed: without a service, a node exits when it detects a new release and nothing restarts it.  Nothing in the repository told whoever triages issues that this kind of failure matters.  ## Approach  Add a "WHEN triaging or ranking an issue" section to `AGENTS.md`, which both Claude Code and Codex read. Failures to install, update or run as a service on a stock Linux, macOS or Windows setup get `A-installer` and `P-high` by default, and ranking one lower needs a comment saying why. The section answers the three arguments that got #5125 ranked low, and lists what it does not cover.  `P-high` sets the rank only. The policy that features need an approved issue is unchanged.  The `P-high` label exists, and open installer, updater and service issues have already been labeled by this rule.  ## Testing  Documentation only, so there are no tests. Reviewers checked each factual claim against `scripts/install.sh`, `crates/core/src/bin/freenet.rs`, `crates/core/Cargo.toml` and the history of #5125.  ## Fixes  No issue is closed. #5125 stays open until the remaining init system support ships.  [AI-assisted - Claude] 
+- **Issue #6962** (2026-12-27): **fix(subscribe): get the newer state from the peer that answers a subscribe**
+  *Symptoms*: ## Problem  When a peer that already holds an old copy of a contract subscribes to a peer holding a newer state, the `Subscribed` reply does not bring that state. The subscriber kept its old copy until the next update or the interest heartbeat, about 4 to 5 minutes later in simulation.  This is the first of the two gaps recorded in #6841 when #6943 added the simulation tests. It is not shown to be the cause of the slow live updates reported in that issue.  ## Solution  After each subscribe or renewal answered over the ring, the subscriber sends the answering peer one digest of its state summary. The peer's existing `SummaryDigests` handling does the rest:  - **Digests match:** nothing more is sent, so renewals do not resend large states. - **Digests differ:** the peer asks for the summary and, if the subscriber is behind, sends it the newer state or a delta through the existing targeted heal, with its existing limits. - **Peer not known to decode digests:** no check is sent, and the heartbeat remains the repair. Falling back to full summary bytes would ship a summary on every renewal (about every 6 minutes).  The check is spawned and best effort, so it does not delay the subscribe. Subscribe routing and the wire format are unchanged.  The removed `#[ignore]` comment said this needed a maintainer decision, because it changes what happens after a SUBSCRIBE. @sanity approved fixing it after 1.0 (Dec 25).  ## Testing  - `test_subscribe_to_a_host_with_newer_state_brings_that_state
 
-- **Issue #6955** (2026-12-26): **docker macvlan support**
-  *Symptoms*: my environment strictly requires containers to be on a docker macvlan network, but freenet-core seems to not work in this configuration
-  **Post-Mortem & Fix Analysis**:
-  > my bad, all was working, the dashboard binds to loopback by default so set FREENET_WS_API_ADDRESS is all it was needed
+- **Issue #6961** (2026-12-27): **fix(server): require own origin and JSON content type on pull-import**
+  *Symptoms*: ## Problem  The node's state-changing JSON endpoints `bandwidth-limit` and `telemetry` require the node's own exact origin and a JSON content type. `POST /v{1,2}/hosted/pull-import` did not have the same two checks, and three endpoints each carried their own copy of the content type check.  ## Solution  - `pull-import` now requires the node's own origin (403 otherwise) and `Content-Type: application/json` (415 otherwise), as `bandwidth-limit` and `telemetry` do. Both checks run before the body is read. - One shared `is_json_content_type` helper replaces the copies in `bandwidth_limit`, `telemetry` and `app_grants`. - Doc comments now say what the shared import gate checks and what each endpoint adds.  The `/hosted/import` confirmation page already sends both headers, so it works as before. `/v1/import` is unchanged.  Compatibility: a local proxy that rewrites `Host` while the browser uses a different address now gets a 403 on this endpoint. The docs already ask proxies to pass `Host` through.  ## Testing  - New router tests cover origin and content type on the v1 and v2 paths, the confirmation page's own request, and a node behind a TLS proxy. The two refusal tests fail without the change and pass with it. - A new Playwright test sends the confirmation page's real request to the node. All 6 `playwright_shell` tests passed in Chromium, Firefox and WebKit on the first commit; the second changes only tests and comments. - `cargo fmt`, `cargo clippy --all-targets -- -D warnings` 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1761,750 +1525,1364 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c8cbe9aa` (2026-12-26)
-**Commit Message**: fix(macos): stop and uninstall the running Freenet.app (#6948)
+### Incident Patch 1: `ebd94534` (2026-12-27)
+**Commit Message**: fix(subscribe): get the newer state from the peer that answers a subscribe (#6962)
 
-**File**: `.github/workflows/ci.yml` (modified, +3/-2)
+**File**: `.claude/rules/operations.md` (modified, +11/-0)
 ```diff
-@@ -1427,7 +1427,7 @@ jobs:
-         run: bash scripts/check-no-testing-feature.sh --run target/debug/freenet
+@@ -963,6 +963,17 @@ The INFO summary's per-contract lines are the top 8 by update activity, so a
+ contract can fall into the "...and N others" rollup behind busier ones; the
+ node-wide line and the `prop_*` telemetry fields still count it.
  
-       - name: Test service commands
--        run: cargo nextest run -p freenet --bin freenet --profile ci -E 'test(commands::service) | test(commands::url_handler) | test(commands::open_link)'
-+        run: cargo nextest run -p freenet --bin freenet --profile ci -E 'test(commands::service) | test(commands::uninstall) | test(commands::url_handler) | test(commands::open_link)'
++### State check after a subscribe (`node::spawn_subscribe_state_check`)
++
++`Subscribed` carries no state, so `finalize_originator_subscribe` ends every
++subscribe and renewal answered over the ring by sending the upstream one digest
++of our summary (#6841). The upstream's `SummaryDigests` arm does the rest: equal
++digests send nothing, and a subscriber found behind gets the targeted heal. Keep
++it digest-only (a full-bytes fallback would ship a summary on every ~6 min
++renewal), spawned (it must not delay the subscribe's completion), and never
++replace it with an unconditional state send. A relay that forwarded a subscribe
++sends none: it fetches the state from the responder.
++
+ ## Plumtree broadcast-tree pruning (`operations/update/broadcast_tree.rs`)
  
-       # QUIC is on by default on macOS (`prefer`, #5940), and its crash-loop
-       # breaker reads kern.boottime there: run the real-binary shutdown tests on
-@@ -1446,7 +1446,8 @@ jobs:
-       # menu-bar wrapper handled them, including the instance launchd starts at
-       # login. It also checks that the menu bar icon is really on screen, which
-       # needs macOS 26 or later to mean anything (#6093), and that Launch at
--      # Login registers and repairs old agents. The app starts a real node, so
-+      # Login registers and repairs old agents, and that the service and
-+      # uninstall commands really stop the app. The app starts a real node, so
-       # the binary must be built with FREENET_GIT_IS_DIRTY=1 (auto-update off;
-       # set job-wide above, so this `cargo build` is a no-op).
-       # Last step on purpose, since it changes target/debug/freenet.
+ Co-hosts discovered through `NeighborHostingManager` start eager. When a
 ```
 
-**File**: `crates/core/src/bin/commands/service.rs` (modified, +29/-6)
+**File**: `crates/core/src/message.rs` (modified, +4/-0)
 ```diff
-@@ -20,6 +20,7 @@
- //! - `linux` – Linux/systemd service management
- //! - `runit` – Linux/runit service management (Void Linux and others)
- //! - `openrc` – Linux/OpenRC service management (Alpine, Gentoo and others)
-+//! - `mac_service` – macOS: find and stop every running Freenet, app or agent
- //! - `macos` – macOS/launchd service management
- //! - `windows` – Windows registry/task service management
- 
-@@ -28,6 +29,8 @@ mod disable_marker;
- mod launch_at_login;
- mod linux;
- mod log_utils;
-+#[cfg(any(target_os = "macos", all(test, unix)))]
-+mod mac_service;
- mod macos;
- #[cfg(target_os = "linux")]
- mod openrc;
-@@ -199,6 +202,22 @@ impl ServiceCommand {
-         named_config_dir: Option<PathBuf>,
-         build_config_dirs: impl FnOnce() -> Result<Arc<ConfigPaths>>,
-     ) -> Result<()> {
-+        // Before anything below touches the user's config directory as root.
-+        #[cfg(target_os = "macos")]
-+        if matches!(
-+            self,
-+            ServiceCommand::Install { .. }
-+                | ServiceCommand::Uninstall { .. }
-+                | ServiceCommand::Status { .. }
-+                | ServiceCommand::Start { .. }
-+                | ServiceCommand::Stop { .. }
-+                | ServiceCommand::Restart { .. }
-+                | ServiceCommand::Disable { .. }
-+                | ServiceCommand::Enable { .. }
-+                | ServiceCommand::Doctor { .. }
-+        ) {
-+            macos::refuse_root()?;
-+        }
-         let system_marker = self.system_marker_site(named_config_dir.as_deref());
-         // Not for the system service: root's own directories have no part in
-         // it, and building them would create them.
-@@ -707,19 +726,23 @@ pub(crate) use linux::{
- #[cfg(all(test, target_os = "linux"))]
- use linux::{host_unit_memory_max, unit_memory_max};
- 
-+#[cfg(target_os = "macos")]
-+pub(crate) use cli_symlinks::{is_app_cli_link, remove_installed_cli_symlinks};
- #[cfg(target_os = "macos")]
- pub use macos::generate_wrapper_script;
- #[cfg(target_os = "macos")]
-+pub(crate) use macos::installed_app;
-+#[cfg(target_os = "macos")]
- pub use macos::stop_and_remove_service;
- 
- // Re-exports for tray.rs (Launch at Login toggle and state query).
- #[cfg(target_os = "macos")]
- pub(crate) use launch_at_login::{
-     ToggleLaunchAtLoginOutcome, disable_launch_at_login, enable_launch_at_login,
--    is_launch_at_login_enabled, macos_app_bundle_path, toggle_launch_at_login_outcome,
-+    is_launch_at_login_enabled, toggle_launch_at_login_outcome,
- };
--// For freenet.rs, which has to run on every platform.
--pub(crate) use launch_at_login::is_macos_app_launch;
-+// For freenet.rs and uninstall.rs, which have to run on every platform.
-+pub(crate) use launch_at_login::{is_macos_app_launch, macos_app_bundle_path};
- 
- // Re-exports for update.rs (macOS plist generation).
- #[cfg(target_os = "macos")]
-@@ -6310,7 +6333,7 @@ echo "RC=$?"
+@@ -813,6 +813,10 @@ pub enum SummariesEmitter {
+     /// per-emitter arms must SUM to `interest_sync_summaries`; an untagged
+     /// message would open a gap between the split and the arm it splits.
+     SummaryRequest,
++    /// `node::spawn_subscribe_state_check`: one digest entry, sent to the peer
++    /// that answered our SUBSCRIBE (first subscribe and every renewal), so that
++    /// it sends us its state if ours is older (#6841). Digest form only.
++    SubscribeCheck,
+     /// Residual: no emitter claimed this message. The `Default`, so it is also
+     /// what a decoded inbound message carries.
+     ///
+```
+
+**File**: `crates/core/src/node.rs` (modified, +140/-4)
+```diff
+@@ -4098,6 +4098,69 @@ pub(crate) fn summaries_reply_in_form(
      }
- 
-     /// Regression test for the #4290 bug *site* (not just the leaf helper):
--    /// `stop_and_remove_service` must clean up the wrapper artifacts even when
-+    /// `remove_service_files_at` must clean up the wrapper artifacts even when
-     /// the launchd plist is already gone. The original bug was a missing call
-     /// at the uninstall edge; a follow-up review found the cleanup was placed
-     /// AFTER an early `return Ok(false)` taken when the plist is absent, so a
-@@ -6319,7 +6342,7 @@ echo "RC=$?"
-     /// with the plist absent and asserts the artifacts are removed anyway.
-     #[cfg(target_os = "macos")]
-     #[test]
--    fn stop_and_remove_service_cleans_wrapper_when_plist_absent() {
-+    fn remove_service_files_cleans_wrapper_when_plist_absent() {
-         use std::fs;
- 
-         let tmp = tempfile::TempDir::new().expect("create temp dir");
-@@ -6340,7 +6363,7 @@ echo "RC=$?"
-         let plist_path = home.join("Library/LaunchAgents/org.freenet.node.plist");
-         assert!(!plist_path.exists(), "plist must be absent for this case");
- 
--        let found = stop_and_remove_service_at(home).expect("uninstall should succeed");
-+        let found = remove_service_files_at(home).expect("uninstall should succeed");
- 
-         assert!(
-             !found,
-```
-
-**File**: `crates/core/src/bin/commands/service/cli_symlinks.rs` (modified, +134/-0)
-```diff
-@@ -258,6 +258,65 @@ pub(super) fn is_translocated_path(path: &Path) -> bool {
-     path.to_string_lossy().contains("/AppTranslocation/")
  }
  
-+/// Whether `link` is one this module made: `freenet` or `fdev`, pointing at the
-+/// matching binary inside a Freenet.app. The app may be gone already, or have
-+/// been renamed by Finder (`Freenet 2.app`). Any other link, such as Homebrew's
-+/// or one into another vendor's app, is not ours to delete.
-+#[cfg(any(target_os = "macos", all(test, unix)))]
-+pub(crate) fn is_app_cli_link(link: &Path) -> bool {
-+    let Ok(target) = std::fs::read_link(link) else {
-+        return false; // absent, or a regular file
-+    };
-+    MANAGED_TOOLS.iter().any(|tool| {
-+        link.file_name().is_some_and(|name| name == tool.link_name)
-+            && target
-+                .file_name()
-+                .is_some_and(|name| name == tool.bundle_binary_name)
-+    }) && target
-+        .parent()
-+        .filter(|dir| dir.ends_with("Contents/MacOS"))
-+        .and_then(|dir| dir.ancestors().nth(2))
-+        .and_then(|bundle| bundle.file_name()?.to_str())
-+        .is_some_and(|name| name.starts_with("Freenet") && name.ends_with(".app"))
-+}
-+
-+/// Remove the links [`macos_ensure_cli_symlinks`] made. Returns those removed
-+/// and those that need an administrator.
-+#[cfg(any(target_os = "macos", all(test, unix)))]
-+fn remove_cli_symlinks(bin_dir: &Path) -> (Vec<PathBuf>, Vec<PathBuf>) {
-+    MANAGED_TOOLS
-+        .iter()
-+        .map(|tool| bin_dir.join(tool.link_name))
-+        .filter(|link| is_app_cli_link(link))
-+        .partition(|link| std::fs::remove_file(link).is_ok())
-+}
-+
-+/// The Terminal command that removes `links` with administrator rights.
-+#[cfg(any(target_os = "macos", all(test, unix)))]
-+fn manual_removal_command(links: &[PathBuf]) -> String {
-+    let mut command = "sudo rm".to_string();
-+    for link in links {
-+        command.push(' ');
-+        command.push_str(&shell_quote(&link.to_string_lossy()));
++/// After `upstream` answered our SUBSCRIBE for `key`, tell it which state we
++/// hold, so that it sends us its own if ours is older (#6841).
++///
++/// A `Subscribed` reply carries no state. Without this check a subscriber that
++/// already had an old copy kept it until the next update or the ~5 min
++/// interest heartbeat. The check is one digest of our summary, and the peer
++/// handles it in its unchanged `SummaryDigests` arm: equal digests end it there,
++/// so a renewal between converged peers sends no state and no summary bytes. A
++/// different digest makes the peer ask for our summary and, if we are behind,
++/// send a targeted `SyncStateToPeer` (a delta where it can).
++///
++/// Only for a peer known to decode digests. The full-bytes fallback would ship
++/// a whole summary on every ~6 min lease renewal; such a peer keeps the heartbeat
++/// as its only repair. (A refusal still counts in `hash_first_declined_*`.)
++///
++/// Best effort and spawned: the summarize runs on the contract handler's
++/// background lane and must not delay the subscribe's own completion. A check
++/// that is shed or dropped is made up for by the heartbeat or the next renewal.
++pub(crate) fn spawn_subscribe_state_check(
++    op_manager: &Arc<OpManager>,
++    key: freenet_stdlib::prelude::ContractKey,
++    upstream: std::net::SocketAddr,
++) {
++    let form = summary_reply_form(op_manager, upstream);
++    if !matches!(form, SummaryReplyForm::Digests) {
++        return;
 +    }
-+    command
-+}
-+
-+/// Remove `/usr/local/bin/freenet` and `fdev` if they are links into
-+/// Freenet.app. Returns whether any was removed, and the command to run for any
-+/// that needs an administrator password.
-+#[cfg(target_os = "macos")]
-+pub(crate) fn remove_installed_cli_symlinks() -> (bool, Option<String>) {
-+    let (removed, denied) = remove_cli_symlinks(Path::new(CLI_BIN_DIR));
-+    for link in &removed {
-+        println!("Removed {}", link.display());
-+    }
-+    (
-+        !removed.is_empty(),
-+        (!denied.is_empty()).then(|| manual_removal_command(&denied)),
-+    )
-+}
-+
- // ── macOS-only execution ────────────────────────────────────────────────────
- 
- /// Desktop notification for the declined/failed elevated-install case,
-@@ -897,4 +956,79 @@ mod tests {
-         assert_eq!(outcome.prompts, 0, "{outcome:?}");
-         assert!(!setup.marker.exists());
-     }
-+
-+    #[cfg(unix)]
-+    #[test]
-+    fn uninstall_removes_only_our_links() {
-+        use std::os::unix::fs::symlink;
-+        let ours = "/Applications/Freenet.app/Contents/MacOS";
-+        // Every target here is dangling, as it is once the app is in the Trash.
-+        for (name, target, removed) in [
-+            ("freenet", format!("{ours}/freenet-bin"), true),
-+            ("fdev", format!("{ours}/fdev"), true),
-+            (
-+                "freenet",
-+                "/Users/a/Freenet 2.app/Contents/MacOS/freenet-bin".into(),
-+                true,
-+            ),
-+            ("freenet", format!("{ours}/fdev"), false),
-+            ("other", format!("{ours}/fdev"), false),
-+            (
-+                "fdev",
-+                "/Applications/Other.app/Contents/MacOS/fdev".into(),
-+                false,
-+            ),
-+            (
-+                "fdev",
-+                "/Freenet.app/Other.app/Contents/MacOS/fdev".into(),
-+                false,
-+            ),
-+            (
-+                "freenet",
-+                "/opt/homebrew/Cellar/freenet/1/bin/freenet".into(),
-+                false,
-+            ),
-+        ] {
-+            let bin = tempfile::tempdir().unwrap();
-+            let link = bin.path().join(name);
-+            symlink(&target, &link).unwrap();
-+            let (gone, denied) = remove_cli_symlinks(bin.path());
-+            assert_eq!(!gone.is_empty(), removed, "{name} -> {target}");
-+            assert_eq!(link.symlink_metadata().is_err(), removed, "{target}");
-+            assert!(denied.is_empty());
-+        }
-+        // A real binary is never a link of ours.
-+        let bin = tempfile::tempdir().unwrap();
-+        std::fs::write(bin.path().join("freenet"), b"binary").unwrap();
-+        assert_eq!(remove_cli_symlinks(bin.path()), (vec![], vec![]));
-+        assert!(bin.path().join("freenet").exists());
-+    }
-+
-+    #[cfg(unix)]
-+    #[test]
-+    fn links_that_need_an_administrator_get_an_exact_command() {
-+        use std::os::unix::fs::{PermissionsExt, symlink};
-+        // SAFETY: geteuid touches no memory.
-+        if unsafe { li
-```
-
-**File**: `crates/core/src/bin/commands/service/launch_at_login.rs` (modified, +2/-2)
-```diff
-@@ -33,13 +33,13 @@ use super::{
- 
- /// Identifier that also serves as the plist filename and launchd label.
- #[allow(dead_code)]
--const LAUNCH_AT_LOGIN_LABEL: &str = "org.freenet.Freenet";
-+pub(super) const LAUNCH_AT_LOGIN_LABEL: &str = "org.freenet.Freenet";
- 
- /// Legacy plist label written by the old `install.sh` / `freenet service
- /// install` path. We log a warning when we detect it so users know to
- /// clean up the duplicate before it races for port 7509.
- #[allow(dead_code)]
--const LEGACY_SERVICE_LAUNCHD_LABEL: &str = "org.freenet.node";
-+pub(super) const LEGACY_SERVICE_LAUNCHD_LABEL: &str = "org.freenet.node";
- 
- /// Absolute path of the user LaunchAgent plist, if `$HOME` is resolvable.
- #[allow(dead_code)]
-```
-
-**File**: `crates/core/src/bin/commands/service/mac_service.rs` (added, +555/-0)
-```diff
-@@ -0,0 +1,555 @@
-+//! macOS: find, stop and report every way Freenet can be running.
-+//!
-+//! `freenet service` used to know only the launchd agent the old `install.sh`
-+//! path writes (`org.freenet.node`). Most Macs run Freenet.app instead, which
-+//! registers a different agent (`org.freenet.Freenet`) and, when opened from
-+//! Finder, is not a launchd job of ours at all. Every command then reported
-+//! success about an agent that did not exist while the node kept running.
-+//!
-+//! So success here is decided by looking at the process table, never by what
-+//! `launchctl` returned. A process is Freenet's if its executable is, whatever
-+//! its arguments: when in doubt, a command fails and names the pid. The logic
-+//! takes a [`MacServiceOps`] and is compiled for unit tests on every Unix, so it
-+//! is tested without a Mac or a real process.
-+
-+use super::launch_at_login::{
-+    LAUNCH_AT_LOGIN_LABEL, LEGACY_SERVICE_LAUNCHD_LABEL, macos_app_bundle_path,
-+};
-+use super::purge::{
-+    ORPHAN_REAP_POLL_INTERVAL, OrphanReapOps, PsRow, UnixOrphanReapOps, has_custom_instance_flag,
-+    is_freenet_comm, is_freenet_network_command, is_zombie_stat, parse_ps_table,
-+};
-+use anyhow::{Context, Result};
-+use std::path::{Path, PathBuf};
-+use std::time::Duration;
-+
-+/// Both launchd agents Freenet has ever registered for a user.
-+pub(super) const AGENT_LABELS: [&str; 2] = [LEGACY_SERVICE_LAUNCHD_LABEL, LAUNCH_AT_LOGIN_LABEL];
-+
-+/// How long launchd may take to finish stopping an agent. Its own limit before
-+/// it kills the job is 20s by default.
-+const AGENT_STOP_WAIT: Duration = Duration::from_secs(30);
-+
-+/// How long Freenet.app may take to stop its node and exit. It gives the node
-+/// 12s (`WRAPPER_CHILD_STOP_TIMEOUT`) before killing it.
-+const APP_STOP_WAIT: Duration = Duration::from_secs(25);
-+
-+/// How long another Freenet command, such as `freenet open`, may take to exit
-+/// by itself before it is reported as still running.
-+const COMMAND_EXIT_WAIT: Duration = Duration::from_secs(5);
-+
-+/// How long a freshly opened app may take to appear in the process table.
-+const APP_START_WAIT: Duration = Duration::from_secs(20);
-+
-+const UPDATING: &str = "An update of Freenet.app is being installed. Try again in a minute.";
-+
-+/// What the commands need from the operating system. `None` from a listing means
-+/// that it failed.
-+pub(super) trait MacServiceOps {
-+    /// Every process, with its command line.
-+    fn list_processes(&self) -> Option<Vec<PsRow>>;
-+    /// Every process, with its state and executable, separated by whitespace, in
-+    /// place of the command line.
-+    fn list_executables(&self) -> Option<Vec<PsRow>>;
-+    fn send_sigterm(&self, pid: u32);
-+    fn sleep_step(&self, duration: Duration);
-+    /// Whether launchd has this agent loaded for the user, in any session.
-+    fn agent_loaded(&self, label: &str) -> bool;
-+    /// Ask launchd to stop and unload the agent. The caller checks the result.
-+    fn boot_out(&self, label: &str);
-+    /// `open <bundle>`; the error is what `open` printed.
-+    fn open_app(&self, bundle: &Path) -> Result<(), String>;
-+}
-+
-+/// A process that runs a Freenet executable, or the script that replaces
-+/// Freenet.app during an update and reopens it.
-+#[derive(Debug, Clone, PartialEq, Eq)]
-+pub(super) struct Running {
-+    pub pid: u32,
-+    ppid: u32,
-+    uid: u32,
-+    exe: String,
-+    /// Empty if `ps` did not say.
-+    command: String,
-+}
-+
-+impl Running {
-+    /// The command line, or else the executable.
-+    fn description(&self) -> &str {
-+        if self.command.is_empty() {
-+            &self.exe
-+        } else {
-+            &self.command
-+        }
-+    }
-+
-+    fn is_updater(&self) -> bool {
-+        !is_freenet_comm(&self.exe)
-+    }
-+
-+    /// The Freenet.app this executable is in.
-+    fn bundle(&self) -> Option<PathBuf> {
-+        let bundle = self.exe.strip_suffix("/Contents/MacOS/freenet-bin")?;
-+        bundle.ends_with(".app").then(|| PathBuf::from(bundle))
-+    }
-+
-+    /// The menu bar app, which starts and restarts its node, exactly as macOS
-+    /// starts it. Only this is ever signalled, so anything else in the bundle
-+    /// must not match: it may be a node someone started by hand.
-+    fn is_app(&self) -> bool {
-+        self.ppid == 1
-+            && self.bundle().is_some()
-+            && self
-+                .command
-+                .strip_prefix(&self.exe)
-+                .is_some_and(|args| matches!(args, "" | " service run-wrapper"))
-+    }
-+
-+    /// A node started with its own port or directories is a separate instance
-+    /// that the service commands have never touched.
-+    fn is_separate_instance(&self) -> bool {
-+        has_custom_instance_flag(&self.command)
-+    }
-+}
-+
-+/// Under `sudo` we would look for root's processes and agents, find none, and
-+/// report success, or purge the user's data (macOS `sudo` keeps `$HOME`) while
-+/// their node runs.
-+pub(super) fn refuse_root(self_uid: u32) -> Result<()> {
-+    a
-```
-
-**File**: `crates/core/src/bin/commands/service/mac_service/tests.rs` (added, +747/-0)
-```diff
-@@ -0,0 +1,747 @@
-+//! A pretend Mac: processes and launchd agents, so stopping Freenet can be
-+//! tested on Linux CI. `scripts/macos-url-scheme-e2e.sh` runs the same commands
-+//! against a real Freenet.app.
-+
-+use super::*;
-+use std::cell::{Cell, RefCell};
-+
-+const UID: u32 = 501;
-+const SELF: u32 = 999;
-+const APP: &str = "/Applications/Freenet.app/Contents/MacOS/freenet-bin";
-+const UPDATER: &str = "/bin/bash /Users/a/Library/Caches/Freenet/updater/macos-bundle-updater.sh /Applications/Freenet.app /x /y";
-+
-+#[derive(Clone)]
-+struct Process {
-+    uid: u32,
-+    pid: u32,
-+    ppid: u32,
-+    stat: &'static str,
-+    exe: String,
-+    command: String,
-+    /// How long it takes to exit on SIGTERM; `None` if it never does.
-+    stops_in: Option<Duration>,
-+    exits_in: Option<Duration>,
-+}
-+
-+#[derive(Default)]
-+struct FakeMac {
-+    processes: RefCell<Vec<Process>>,
-+    /// Loaded agents, with the pid of the job each runs, if any.
-+    agents: RefCell<Vec<(&'static str, Option<u32>)>>,
-+    /// launchd never unloads an agent.
-+    stuck_agent: bool,
-+    /// How long launchd takes to stop an agent's job and unload it.
-+    unload_delay: Duration,
-+    unloading: RefCell<Vec<(String, Duration)>>,
-+    /// What the two process listings return instead, if set.
-+    executables: Option<Option<Vec<PsRow>>>,
-+    commands: Option<Option<Vec<PsRow>>>,
-+    /// The app starts an update when it is told to stop.
-+    update_on_sigterm: bool,
-+    signals: RefCell<Vec<String>>,
-+    open_errors: RefCell<Vec<&'static str>>,
-+    opened: Cell<usize>,
-+    open_does_nothing: bool,
-+}
-+
-+impl FakeMac {
-+    /// `exe` is the command up to its first space.
-+    fn add(&self, pid: u32, ppid: u32, command: &str) {
-+        self.processes.borrow_mut().push(Process {
-+            uid: UID,
-+            pid,
-+            ppid,
-+            stat: "S",
-+            exe: command.split(' ').next().unwrap().to_string(),
-+            command: command.to_string(),
-+            stops_in: Some(Duration::ZERO),
-+            exits_in: None,
-+        });
-+    }
-+
-+    /// Freenet.app as Finder starts it: no arguments, and not our launchd job.
-+    fn with_app() -> Self {
-+        let mac = Self::default();
-+        mac.add(100, 1, APP);
-+        mac.add(101, 100, &format!("{APP} network"));
-+        mac
-+    }
-+
-+    /// The old install.sh agent: a shell script that runs a node.
-+    fn add_install_sh_agent(&self) {
-+        self.add(
-+            50,
-+            1,
-+            "/bin/bash /Users/a/.local/bin/freenet-service-wrapper.sh",
++    let op_manager = op_manager.clone();
++    crate::config::GlobalExecutor::spawn(async move {
++        let SummaryProbeOutcome::Available(summary) =
++            summary_if_hosted_or_in_use(&op_manager, &key).await
++        else {
++            return;
++        };
++        let entry = crate::message::SummaryEntry::from_summary(
++            crate::ring::interest::contract_hash(&key),
++            Some(&summary),
 +        );
-+        self.add(51, 50, "/Users/a/.local/bin/freenet network");
-+        self.agents
-+            .borrow_mut()
-+            .push((LEGACY_SERVICE_LAUNCHD_LABEL, Some(50)));
-+    }
-+
-+    fn change(&self, pid: u32, change: impl Fn(&mut Process)) {
-+        let mut processes = self.processes.borrow_mut();
-+        change(processes.iter_mut().find(|p| p.pid == pid).unwrap());
-+    }
-+
-+    fn unload(&self, label: &str) {
-+        let mut agents = self.agents.borrow_mut();
-+        let jobs: Vec<_> = agents.extract_if(.., |(l, _)| *l == label).collect();
-+        for pid in jobs.into_iter().filter_map(|(_, job)| job) {
-+            self.exit_with_children(pid);
++        let message = summaries_reply_in_form(
++            form,
++            vec![entry],
++            crate::message::SummariesEmitter::SubscribeCheck,
++        );
++        let queued =
++            op_manager.try_notify_node_event(crate::message::NodeEvent::SendInterestMessage {
++                target: upstream,
++                message,
++            });
++        #[cfg(any(test, feature = "testing"))]
++        if queued.is_ok() {
++            stale_peer_heal_observations::record_subscribe_check(&key);
 +        }
++        if let Err(error) = queued {
++            tracing::debug!(
++                contract = %key,
++                %upstream,
++                %error,
++                "Failed to queue the state check after a subscribe (best-effort)"
++            );
++        }
++    });
++}
++
+ /// Build a full-bytes [`InterestMessage::Summaries`] and record the summary
+ /// payload it puts on the wire (#4965).
+ ///
+@@ -4306,6 +4369,11 @@ pub mod stale_peer_heal_observations {
+         pub peers_converged: u64,
+         /// `SyncStateToPeer` heals queued by `emit_stale_peer_syncs`.
+         pub heals_emitted: u64,
++        /// State checks queued to the peer that answered a subscribe.
++        pub subscribe_checks: u64,
++        /// Sends of the contract's state to one peer, full or delta, whether a
++        /// broadcast leg or a targeted heal.
++        pub state_sends: u64,
+         /// Verify-soon `SummaryRequest`s queued, per target address.
+         pub verify_requests_to: std::collections::BTreeMap<std::net::SocketAddr, u64>,
+         /// Verify-soon replies that found the peer stale (including
+@@ -4411,6 +4479,14 @@ pub mod stale_peer_heal_observations {
+         }
+     }
+ 
++    pub(crate) fn record_subscribe_check(key: &ContractKey) {
++        state().entry(*key).or_default().subscribe_checks += 1;
 +    }
 +
-+    fn exit_with_children(&self, pid: u32) {
-+        self.processes
-+            .borrow_mut()
-+            .retain(|p| p.pid != pid && p.ppid != pid);
++    pub(crate) fn record_state_send(key: &ContractKey) {
++        state().entry(*key).or_default().state_sends += 1;
 +    }
 +
-+    fn pids(&self) -> Vec<u32> {
-+        self.processes.borrow().iter().map(|p| p.pid).collect()
+     pub(crate) fn record_heal_emitted(key: &ContractKey) {
+         state().entry(*key).or_default().heals_emitted += 1;
+     }
+@@ -5059,7 +5135,8 @@ async fn handle_interest_sync_message(
+                 // the fleet is past the floor, so 95-99% of its sends arrive
+                 // here. Meanwhile a notification ships full bytes
+                 // unconditionally (`send_proactive_summary_notification`), so a
+-                // single-entry observation on the digest leg is churn-leg BY
++                // single-entry observation on the digest leg is churn-leg or a
++                // check after a subscribe (`SubscribeCheck`, #6841) BY
+                 // CONSTRUCTION and is not the R4b population at all — which is
+                 // why `SummaryObservation::digest` keeps it in separate buckets
+                 // rather than folding it into `*_single`. Do not read this flag
+@@ -5324,7 +5401,8 @@ async fn handle_interest_sync_message(
+                                     // from the full-bytes one: a notification
+     
+```
+
+**File**: `crates/core/src/node/network_bridge/broadcast_queue.rs` (modified, +2/-0)
+```diff
+@@ -6244,6 +6244,8 @@ fn record_delivery_to_interest<T: crate::util::time_source::TimeSource + Sync>(
+     payload_size: usize,
+ ) {
+     // Track delta vs full state sends for testing (PR #2763)
++    #[cfg(any(test, feature = "testing"))]
++    crate::node::stale_peer_heal_observations::record_state_send(key);
+     if sent_delta {
+         interest_manager.record_delta_send(state_size, payload_size);
+         crate::config::GlobalTestMetrics::record_delta_send(payload_size);
+```
+
+**File**: `crates/core/src/node/network_bridge/outbound_message_mix.rs` (modified, +20/-12)
+```diff
+@@ -134,7 +134,7 @@ pub(crate) enum SummaryObservation {
+     SingleEntryFullBytes,
+     /// Single-entry `SummaryDigests`. Counted SEPARATELY and deliberately: it
+     /// cannot be notification traffic while notifications ship full bytes, so it
+-    /// is churn-leg, and merging it into the full-bytes bucket would buy
++    /// is churn-leg or a check after a subscribe (#6841), and merging it into the full-bytes bucket would buy
+     /// post-R4b series continuity by corrupting the pre-R4b measurement.
+     SingleEntryDigest,
+ }
+@@ -471,7 +471,7 @@ const SUMMARIES_WIRE_FORMS: [SummariesWireForm; 2] =
+ /// # `request_leg` is EXCLUDED, deliberately
+ ///
+ /// `SummaryRequest` carries bare 32-bit hashes and no summary entries, so it is
+-/// never observed as a comparison. Summing all seven census arms would put a
++/// never observed as a comparison. Summing all census arms would put a
+ /// population in the denominator that the numerator structurally cannot contain,
+ /// inflating it and understating notification's share. [`Self::from_census`]
+ /// drops it; asserted by `census_denominator_excludes_the_request_leg`.
+@@ -517,6 +517,7 @@ impl FleetSingleEntryTotals {
+                 | SummariesEmitter::ChangeInterestsReply
+                 | SummariesEmitter::Rejection
+                 | SummariesEmitter::SummaryRequestReply
++                | SummariesEmitter::SubscribeCheck
+                 | SummariesEmitter::Other => {
+                     other_msgs = other_msgs.saturating_add(n);
+                 }
+@@ -602,7 +603,7 @@ pub(crate) struct SummariesDetail {
+ /// Kept here rather than on [`SummariesEmitter`] itself: the enum is a
+ /// protocol-adjacent type, the index and the field stem are facts about this
+ /// rollup's wire-to-telemetry shape.
+-const SUMMARIES_ARMS: [SummariesEmitter; 7] = [
++const SUMMARIES_ARMS: [SummariesEmitter; 8] = [
+     SummariesEmitter::Notification,
+     SummariesEmitter::InterestsReply,
+     SummariesEmitter::ChangeInterestsReply,
+@@ -613,6 +614,8 @@ const SUMMARIES_ARMS: [SummariesEmitter; 7] = [
+     SummariesEmitter::SummaryRequestReply,
+     SummariesEmitter::SummaryRequest,
+     SummariesEmitter::Other,
++    // Appended for the same reason (#6841).
++    SummariesEmitter::SubscribeCheck,
+ ];
+ 
+ const fn summaries_index(emitter: SummariesEmitter) -> usize {
+@@ -624,6 +627,7 @@ const fn summaries_index(emitter: SummariesEmitter) -> usize {
+         SummariesEmitter::SummaryRequestReply => 4,
+         SummariesEmitter::SummaryRequest => 5,
+         SummariesEmitter::Other => 6,
++        SummariesEmitter::SubscribeCheck => 7,
+     }
+ }
+ 
+@@ -642,6 +646,7 @@ const fn summaries_stem(emitter: SummariesEmitter) -> &'static str {
+         // the request arm. Free to fix now, breaking once emitted.
+         SummariesEmitter::SummaryRequest => "interest_sync_summaries_request_leg",
+         SummariesEmitter::Other => "interest_sync_summaries_other",
++        SummariesEmitter::SubscribeCheck => "interest_sync_summaries_subscribe_check",
+     }
+ }
+ 
+@@ -879,8 +884,8 @@ struct Window {
+     /// notification ships full bytes unconditionally today
+     /// (`operations/update.rs::send_proactive_summary_notification`), while
+     /// `ChangeInterestsReply` does route through the version gate — so a
+-    /// single-entry observation arriving on the digest leg is churn-leg by
+-    /// construction. Folding these into `*_single` would have bought post-R4b
++    /// single-entry observation arriving on the digest leg is churn-leg, or a
++    /// check after a subscribe (`SubscribeCheck`, #6841), by construction. Folding these into `*_single` would have bought post-R4b
+     /// series continuity by corrupting the pre-R4b measurement, which is the one
+     /// the build/no-build decision rests on.
+     ///
+@@ -1561,7 +1566,7 @@ fn outbound_mix_json(w: &Window, window_secs: u64) -> serde_json::Value {
+         w.summary_entries_one_sided_single.into(),
+     );
+     // Digest-leg siblings, kept as separate keys rather than merged: today they
+-    // are churn-leg traffic and NOT notifications, and after R4b ships the
++    // are churn-leg traffic and subscribe checks, NOT notifications, and after R4b ships the
+     // notification population moves onto this leg. Emitting both makes that
+     // migration visible in the data instead of something an analyst has to
+     // assume happened.
+@@ -2684,6 +2689,7 @@ mod tests {
+         record_summaries(&mix, SummariesEmitter::SummaryRequestReply, 2, 1600);
+         record_summaries(&mix, SummariesEmitter::SummaryRequest, 5, 3200);
+         record_summaries(&mix, SummariesEmitter::Other, 1, 6400);
++        record_summaries(&mix, SummariesEmitter::SubscribeCheck, 1, 12_800);
+ 
+         let w = mix.take_window();
+         let bytes_of = |e| w.summaries_bytes[summaries_index(e)];
+@@ -2694,6 +2700,7 @@ mod tests {
+         assert_eq!(bytes_of(SummariesEmitter::SummaryRequestReply), 1600);
+         assert_eq!(bytes_of(SummariesEmitter::SummaryRequest), 3200);
+      
+```
+
+**File**: `crates/core/src/node/network_bridge/p2p_protoc/broadcast.rs` (modified, +2/-0)
+```diff
+@@ -1669,6 +1669,8 @@ impl P2pConnManager {
+                     PropagationEvent::SentFull
+                 });
+                 // Track delta vs full state sends for testing (PR #2763)
++                #[cfg(any(test, feature = "testing"))]
++                crate::node::stale_peer_heal_observations::record_state_send(&key);
+                 if sent_delta {
+                     op_manager
+                         .interest_manager
+```
+
+**File**: `crates/core/src/operations/subscribe.rs` (modified, +9/-1)
+```diff
+@@ -818,7 +818,7 @@ pub(super) async fn fetch_contract_if_missing(
+ /// explicit `subscribe=true` GETs now route through the ordinary subscribe
+ /// driver, which reaches this helper.)
+ pub(super) async fn finalize_originator_subscribe(
+-    op_manager: &OpManager,
++    op_manager: &std::sync::Arc<OpManager>,
+     key: ContractKey,
+     upstream_addr: std::net::SocketAddr,
+     is_renewal: bool,
+@@ -855,6 +855,7 @@ pub(super) async fn finalize_originator_subscribe(
+     // the same as on main (which never retries early); proving registration
+     // would need a wire-level registration ack (#2524).
+     let provisional = via_bootstrap_gateway || upstream.is_none();
++    let answered_over_ring = upstream.is_some();
+     if let Some(pkl) = upstream {
+         let peer_key = crate::ring::interest::PeerKey::from(pkl.pub_key);
+         // Refresh-if-present, register-if-absent. A bare `register_peer_interest`
+@@ -961,6 +962,13 @@ pub(super) async fn finalize_originator_subscribe(
+     }
+ 
+     take_subscribe_interest(op_manager, key, interest, is_renewal).await;
++
++    // `Subscribed` carries no state, so if the upstream already held a newer
++    // one we would not hear of it (#6841). Only a ring peer can act on the
++    // check: the upstream resolves us among its own ring connections.
++    if have_body && answered_over_ring {
++        crate::node::spawn_subscribe_state_check(op_manager, key, upstream_addr);
++    }
+ }
+ 
+ /// Who owns the local interest a completed subscribe takes.
+```
+
+**File**: `crates/core/src/operations/subscribe/tests.rs` (modified, +12/-0)
+```diff
+@@ -354,6 +354,18 @@ fn finalize_originator_subscribe_contains_all_required_side_effects() {
+     ] {
+         assert!(take_body.contains(arm), "take_subscribe_interest: {why}");
+     }
++    // (7) the state check (#6841): last, on first subscribes and renewals alike,
++    // and only with a body to compare and a ring peer to compare it with.
++    assert!(
++        strip(body).ends_with(
++            "take_subscribe_interest(op_manager,key,interest,is_renewal).await;\
++             ifhave_body&&answered_over_ring{\
++             crate::node::spawn_subscribe_state_check(op_manager,key,upstream_addr);}}"
++        ),
++        "finalize_originator_subscribe must end with the state check, gated only \
++         on `have_body && answered_over_ring`: `Subscribed` carries no state, so \
++         without it a newer state at the upstream waits for the heartbeat (#6841)"
++    );
+ }
+ 
+ /// Pin: the task-per-tx subscribe driver's `ReplyClass::Subscribed`
+```
+
+---
+
+### Incident Patch 2: `8f3f0e8c` (2026-12-27)
+**Commit Message**: fix(hosted): raise per-contract subscriber cap to 4096 with 256 per-user cap (#6956)
+
+**File**: `.claude/rules/code-style.md` (modified, +3/-2)
+```diff
+@@ -157,8 +157,9 @@ CPU (WASM execution), and executor time. Per-key caps prevent
+ amplification; per-client caps prevent resource spreading attacks.
+ 
+ See: executor.rs constants (MAX_SUBSCRIBERS_PER_CONTRACT,
+-SUBSCRIBER_NOTIFICATION_CHANNEL_SIZE, MAX_DELTA_COMPUTATIONS_PER_FANOUT,
+-FANOUT_WARNING_THRESHOLD, MAX_SUBSCRIPTIONS_PER_CLIENT)
++MAX_HOSTED_SUBSCRIBERS_PER_CONTRACT, SUBSCRIBER_NOTIFICATION_CHANNEL_SIZE,
++MAX_DELTA_COMPUTATIONS_PER_FANOUT, FANOUT_WARNING_THRESHOLD,
++HOSTED_FANOUT_WARNING_THRESHOLD, MAX_SUBSCRIPTIONS_PER_CLIENT)
+ and hosting.rs (MAX_DOWNSTREAM_SUBSCRIBERS_PER_CONTRACT)
+ ```
+ 
+```
+
+**File**: `crates/core/src/client_events.rs` (modified, +292/-31)
+```diff
+@@ -41,7 +41,10 @@ pub(crate) use error::{Error, ensure_peer_ready};
+ pub(crate) use proxy::BoxedClient;
+ pub use proxy::ClientEventsProxy;
+ pub(crate) use types::HostIncomingMsg;
+-pub use types::{AuthToken, ClientId, ConnectionScope, HostResult, OpenRequest, RequestId};
++pub use types::{
++    AuthToken, ClientId, ConnectionScope, HostNotification, HostResult, OpenRequest, RequestId,
++    SharedNotification,
++};
+ 
+ use either::Either;
+ use freenet_stdlib::{
+@@ -131,7 +134,8 @@ async fn register_subscription_listener(
+     op_manager: &Arc<OpManager>,
+     instance_id: ContractInstanceId,
+     client_id: ClientId,
+-    subscription_listener: mpsc::Sender<HostResult>,
++    subscription_listener: mpsc::Sender<HostNotification>,
++    user: Option<crate::wasm_runtime::UserId>,
+     operation_type: &str,
+ ) -> Result<bool, Error> {
+     // The client's `Disconnect` may already have been handled: requests run as
+@@ -160,6 +164,7 @@ async fn register_subscription_listener(
+                 client_id,
+                 summary: None, // No summary for GET/PUT-based subscriptions
+                 subscriber_listener: subscription_listener,
++                user,
+             },
+             crate::contract::Priority::ClientLocal,
+         )
+@@ -197,14 +202,19 @@ async fn register_subscription_listener(
+         // Forward the underlying RequestError so the client sees the real
+         // reason instead of a generic "unexpected op state".
+         Ok(ContractHandlerEvent::RegisterSubscriberListenerResponse { result: Err(e) }) => {
+-            tracing::error!(
+-                client_id = %client_id,
+-                contract = %instance_id,
+-                operation = operation_type,
+-                error = %e,
+-                phase = "registration_failed",
+-                "Subscriber listener registration rejected"
+-            );
++            static REJECTED_LOG: crate::util::log_limiter::LogLimiter =
++                crate::util::log_limiter::LogLimiter::once_a_minute();
++            if let Some(suppressed) = REJECTED_LOG.permit() {
++                tracing::error!(
++                    client_id = %client_id,
++                    contract = %instance_id,
++                    operation = operation_type,
++                    error = %e,
++                    suppressed,
++                    phase = "registration_failed",
++                    "Subscriber listener registration rejected (logged at most once a minute)"
++                );
++            }
+             Err(Error::Registration(e))
+         }
+         _ => {
+@@ -1078,8 +1088,9 @@ async fn process_open_request(
+     let fut = async move {
+         let client_id = request.client_id;
+         let request_id = request.request_id;
++        let subscriber_user = request.user_context.as_ref().map(|u| *u.user_id());
+ 
+-        let subscription_listener: Option<mpsc::Sender<HostResult>> =
++        let subscription_listener: Option<mpsc::Sender<HostNotification>> =
+             request.notification_channel.take();
+ 
+         match *request.request {
+@@ -1148,6 +1159,7 @@ async fn process_open_request(
+                                     *contract_key.id(),
+                                     client_id,
+                                     sl,
++                                    subscriber_user,
+                                     "PUT",
+                                 )
+                                 .await?;
+@@ -1740,6 +1752,7 @@ async fn process_open_request(
+                                         *full_key.id(),
+                                         client_id,
+                                         subscription_listener,
++                                        subscriber_user,
+                                         "local GET",
+                                     )
+                                     .await?
+@@ -1872,6 +1885,7 @@ async fn process_open_request(
+                                     key,
+                                     client_id,
+                                     sl,
++                                    subscriber_user,
+                                     "GET",
+                                 )
+                                 .await?;
+@@ -2043,6 +2057,7 @@ async fn process_open_request(
+                                     client_id,
+                                     summary,
+                                     subscriber_listener,
++                                    user: subscriber_user,
+                                 },
+                                 crate::contract::Priority::ClientLocal,
+                             )
+@@ -2092,14 +2107,20 @@ async fn process_open_request(
+                             Ok(ContractHandlerEvent::RegisterSubscriberListenerResponse {
+                                 result: Err(e),
+                             }) => {
+-                                tracing::error!(
+-                                    client_id = %client_id,
+-                                    request_id =
+```
+
+**File**: `crates/core/src/client_events/test.rs` (modified, +1/-1)
+```diff
+@@ -28,7 +28,7 @@ pub struct MemoryEventsGen<R = rand::rngs::SmallRng> {
+     /// Keeps subscription notification receivers alive so the sender half
+     /// (passed as `notification_channel`) isn't immediately broken.
+     #[allow(dead_code)]
+-    subscription_receivers: Vec<tokio::sync::mpsc::Receiver<HostResult>>,
++    subscription_receivers: Vec<tokio::sync::mpsc::Receiver<HostNotification>>,
+ }
+ 
+ impl<R> MemoryEventsGen<R>
+```
+
+**File**: `crates/core/src/client_events/types.rs` (modified, +201/-3)
+```diff
+@@ -1,7 +1,9 @@
+ use std::cell::Cell;
+ use std::fmt::Display;
+-use std::sync::Arc;
++use std::ops::Deref;
++use std::sync::{Arc, OnceLock};
+ 
++use bytes::Bytes;
+ use freenet_stdlib::{
+     client_api::{ClientError, ClientRequest, HostResponse},
+     prelude::ContractInstanceId,
+@@ -14,6 +16,136 @@ use crate::wasm_runtime::UserSecretContext;
+ 
+ pub type HostResult = Result<HostResponse, ClientError>;
+ 
++/// A notification payload shared across multiple subscribers via `Arc`.
++///
++/// The inner wire encodings (Flatbuffers and Native bincode) are computed lazily
++/// at most once per fan-out and cached as reference-counted [`Bytes`], so
++/// fan-outs to up to `MAX_HOSTED_SUBSCRIBERS_PER_CONTRACT` (4096) subscribers do
++/// not clone contract state or re-serialize the inner payload per recipient.
++/// Payloads larger than `CHUNK_THRESHOLD` (512 KiB) still encode `StreamChunk`
++/// envelopes per connection because `stream_id` is connection-local.
++///
++/// Because both cached encodings live inside the `Arc` until every recipient
++/// drops it, a single stalled client on a mixed-encoding node can retain the
++/// original `HostResult` plus both cached wire buffers per distinct queued
++/// update, while aggregate memory across many subscribers stays O(1) per update.
++#[derive(Debug)]
++pub struct SharedNotification {
++    result: HostResult,
++    fbs_bytes: OnceLock<Result<Bytes, Box<ClientError>>>,
++    native_bytes: OnceLock<Result<Bytes, String>>,
++}
++
++impl SharedNotification {
++    /// Wrap a [`HostResult`] in a shared notification with empty wire caches.
++    pub fn new(result: HostResult) -> Arc<Self> {
++        Arc::new(Self {
++            result,
++            fbs_bytes: OnceLock::new(),
++            native_bytes: OnceLock::new(),
++        })
 +    }
 +
-+    fn list(&self, last_column: impl Fn(&Process) -> String) -> Vec<PsRow> {
-+        let row = |p: &Process| PsRow {
-+            uid: p.uid,
-+            pid: p.pid,
-+            ppid: p.ppid,
-+            command: last_column(p),
-+        };
-+        let launchd = PsRow {
-+            uid: 0,
-+            pid: 1,
-+            ppid: 0,
-+            command: "S /sbin/launchd".into(),
-+        };
-+        let processes = self.processes.borrow();
-+        processes.iter().map(row).chain([launchd]).collect()
++    /// Borrow the underlying [`HostResult`].
++    pub fn result(&self) -> &HostResult {
++        &self.result
 +    }
 +
-+    fn stop(&self) -> Result<bool> {
-+        stop_everything(self, UID, SELF)
++    /// Return the Flatbuffers wire encoding for this notification, computing
++    /// and caching it on first access.
++    ///
++    /// Only the first caller's `encode_err` closure runs when `self.result` is
++    /// `Err`; all callers must pass the same deterministic error encoder
++    /// (`encode_client_error_fbs`).
++    pub fn fbs_bytes(
++        &self,
++        encode_err: impl FnOnce(&ClientError) -> Vec<u8>,
++    ) -> Result<Bytes, Box<ClientError>> {
++        self.fbs_bytes
++            .get_or_init(|| match &self.result {
++                Ok(res) => res.clone().into_fbs_bytes().map(Bytes::from),
++                Err(err) => Ok(Bytes::from(encode_err(err))),
++            })
++            .clone()
 +    }
 +
-+    /// The error of a `stop` that must fail.
-+    fn stop_error(&self) -> String {
-+        self.stop().unwrap_err().to_string()
-+    }
-+
-+    fn check_data_unused(&self) -> Result<()> {
-+        ensure_data_unused(self, UID, SELF)
-+    }
-+
-+    fn running(&self) -> Vec<Running> {
-+        running_processes(self, UID, SELF).unwrap()
++    /// Return the Native (bincode) wire encoding for this notification,
++    /// computing and caching it on first access.
++    pub fn native_bytes(&self) -> Result<Bytes, String> {
++        self.native_bytes
++            .get_or_init(|| {
++                bincode::serialize(&self.result)
++                    .map(Bytes::from)
++                    .map_err(|err| err.to_string())
++            })
++            .clone()
 +    }
 +}
 +
-+impl MacServiceOps for FakeMac {
-+    fn list_processes(&self) -> Option<Vec<PsRow>> {
-+        self.commands
-+            .clone()
-+            .unwrap_or_else(|| Some(self.list(|p| p.command.clone())))
++/// Message carried over a subscriber notification channel.
++///
++/// Both variants are pointer-sized (`Box` and `Arc`) so bounded notification
++/// channels stay compact while full-state fan-outs share one allocation across
++/// every full-state subscriber.
++#[derive(Debug, Clone)]
++pub enum HostNotification {
++    /// Per-subscriber notification (computed delta, error, or single recipient).
++    Unique(Box<HostResult>),
++    /// Shared notification across a multi-subscriber fan-out.
++    Shared(Arc<SharedNotification>),
++}
++
++impl HostNotification {
++    /// Wrap a per-recipient notification without shared wire caching.
++    pub fn unique(result: HostResult) -> Self {
++        Self::Unique(Box::new(result))
 +    }
-+    fn list_executables(&self) -> Option<Vec<PsRow>> {
-+        self.executables
-+            .clone()
-+            .unwrap_or_else(|| Some(self.list(|p| format!("{}   {}", p.stat, p.exe))))
++
++    /// Wrap a notification in a fresh [`Arc<SharedNotification>`].
++    pub fn shared(result: HostResult) -> Self {
++        Self::Shared(SharedNotification::new(result))
 +    }
-+    fn send_sigterm(&self, pid: u32) {
-+        self.signals.borrow_mut().push(format!("TERM {pid}
++
++    /// Construct a notification from an existing [`Arc<SharedNotification>`].
++    pub fn from_shared(shared: Arc<SharedNotification>) -> Self {
++        Self::Shared(shared)
++    }
++
++    /// Borrow the underlying [`HostResult`].
++    pub fn as_result(&self) -> &HostResult {
++        match self {
++            Self::Unique(res) => res,
++            Self::Shared(shared) => shared.result(),
++        }
++    }
++
++    /// Consume this notification and return the owned [`HostResult`], cloning
++    /// only if other [`Arc`] handles still reference a shared payload.
++    pub fn into_result(self) -> HostResult {
++        match self {
++            Self::Unique(res) => *res,
++            Self::Shared(shared) => match Arc::try_unwrap(shared) {
++                Ok(inner) => inner.result,
++                Err(arc) => arc.result.clone(),
++            },
++        }
++    }
++}
++
++impl From<HostResult> for HostNotification {
++    fn from(result: HostResult) -> Self {
++        Self::unique(result)
++    }
++}
++
++impl Deref for HostNot
 ```
 
-**File**: `crates/core/src/bin/commands/service/macos.rs` (modified, +170/-84)
+**File**: `crates/core/src/client_events/unregister_dispatch_tests.rs` (modified, +26/-12)
 ```diff
-@@ -1,8 +1,8 @@
- #[cfg(target_os = "macos")]
--use anyhow::Context;
--#[cfg(target_os = "macos")]
--use anyhow::Result;
--#[cfg(target_os = "macos")]
-+use super::mac_service::{self, StartTarget, UnixMacServiceOps};
-+#[cfg(any(target_os = "macos", all(test, unix)))]
-+use anyhow::{Context, Result};
-+#[cfg(any(target_os = "macos", all(test, unix)))]
- use std::path::{Path, PathBuf};
+@@ -16,7 +16,9 @@ use freenet_stdlib::client_api::{
+ use freenet_stdlib::prelude::*;
+ use tokio::sync::mpsc;
  
- // macOS implementation using launchd
-@@ -22,7 +22,7 @@ pub(super) fn install_service(system: bool) -> Result<()> {
- /// directory. Single source of truth shared by the install path (which
- /// writes the script), the update path, and the uninstall path (which
- /// removes it). Keep this in sync with `update.rs`'s wrapper derivation.
--#[cfg(target_os = "macos")]
-+#[cfg(any(target_os = "macos", all(test, unix)))]
- pub(super) fn wrapper_script_path(home_dir: &Path) -> PathBuf {
-     home_dir.join(".local/bin/freenet-service-wrapper.sh")
+-use super::{ClientId, ConnectionScope, Error, HostResult, OpenRequest, process_open_request};
++use super::{
++    ClientId, ConnectionScope, Error, HostNotification, OpenRequest, process_open_request,
++};
+ use crate::config::{ConfigArgs, GlobalExecutor};
+ use crate::contract::OperationMode;
+ use crate::contract::delegate_app_registry;
+@@ -109,7 +111,7 @@ impl Node {
+         client_id: ClientId,
+         req: DelegateRequest<'static>,
+         scope: ConnectionScope,
+-        notification: Option<mpsc::Sender<HostResult>>,
++        notification: Option<mpsc::Sender<HostNotification>>,
+     ) -> Result<(), Error> {
+         self.send_as(client_id, req, scope, notification, None)
+             .await
+@@ -121,7 +123,7 @@ impl Node {
+         client_id: ClientId,
+         req: DelegateRequest<'static>,
+         app: ContractInstanceId,
+-        notification: Option<mpsc::Sender<HostResult>>,
++        notification: Option<mpsc::Sender<HostNotification>>,
+     ) -> Result<(), Error> {
+         let mut open = OpenRequest::new(client_id, Box::new(ClientRequest::DelegateOp(req)))
+             .with_connection_scope(ConnectionScope::Local)
+@@ -142,7 +144,7 @@ impl Node {
+         client_id: ClientId,
+         req: DelegateRequest<'static>,
+         scope: ConnectionScope,
+-        notification: Option<mpsc::Sender<HostResult>>,
++        notification: Option<mpsc::Sender<HostNotification>>,
+         user: Option<UserSecretContext>,
+     ) -> Result<(), Error> {
+         let mut open = OpenRequest::new(client_id, Box::new(ClientRequest::DelegateOp(req)))
+@@ -165,7 +167,7 @@ struct Registered {
+     key: DelegateKey,
+     params: Vec<u8>,
+     app: ClientId,
+-    app_rx: mpsc::Receiver<HostResult>,
++    app_rx: mpsc::Receiver<HostNotification>,
  }
-@@ -36,7 +36,7 @@ pub(super) fn wrapper_script_path(home_dir: &Path) -> PathBuf {
- ///
- /// Regression target for #4290: install wrote three files, uninstall
- /// removed zero, leaving stale wrapper artifacts in `~/.local/bin`.
--#[cfg(target_os = "macos")]
-+#[cfg(any(target_os = "macos", all(test, unix)))]
- pub(super) fn remove_wrapper_files(wrapper_path: &Path) -> Result<()> {
-     use std::fs;
  
-@@ -895,59 +895,96 @@ fn check_no_system_flag(system: bool) -> Result<()> {
+ async fn register_delegate_and_app(node: &Node, params: &[u8]) -> Registered {
+@@ -221,7 +223,8 @@ async fn register_delegate_and_app_as(
+     .await
+     .expect("the delegate answers");
+     // That request's own reply arrives on the channel; drain it.
+-    let reply = app_rx.recv().await.expect("the reply").expect("a success");
++    let reply = app_rx.recv().await.expect("the reply");
++    let reply = reply.as_result().as_ref().expect("a success");
+     assert!(
+         matches!(reply, HostResponse::DelegateResponse { .. }),
+         "got {reply:?}"
+@@ -253,7 +256,10 @@ fn assert_push_delivered(r: &mut Registered, after: &str) {
+         "{after}: the app's push registration must still deliver"
+     );
+     let pushed = r.app_rx.try_recv().expect("the push reached the app");
+-    assert!(matches!(pushed, Ok(HostResponse::Ok)), "got {pushed:?}");
++    assert!(
++        matches!(pushed.as_result(), Ok(HostResponse::Ok)),
++        "got {pushed:?}"
++    );
+ }
+ 
+ /// A non-local `UnregisterDelegate` sent through the client dispatch is
+@@ -392,7 +398,7 @@ async fn register_app_as(
+     key: &DelegateKey,
+     params: &[u8],
+     user: &UserSecretContext,
+-) -> (ClientId, mpsc::Receiver<HostResult>) {
++) -> (ClientId, mpsc::Receiver<HostNotification>) {
+     let client = ClientId::next();
+     let (tx, mut rx) = mpsc::channel(16);
+     node.send_as(
+@@ -404,7 +410,8 @@ async fn register_app_as(
+     )
+     .await
+     .expect("the delegate answers");
+-    let reply = rx.recv().await.expect("the reply").expect("a success");
++    let reply = rx.recv().await.expect("the reply");
++    let reply = reply.as_result().as_ref().expect("a success");
+     assert!(
+         matches!(reply, HostResponse::DelegateResponse { .. }),
+         "got {reply:?}"
+@@ -455,12 +462,18 @@ async fn a_hosted_users_unregister_leaves_other_users_registration_and_delegate(
+         "the other two users still receive pushes"
+     );
+     let pushed = b_rx.try_recv().expect("the push reached the other user");
+-    assert!(matches!(pushed, Ok(HostResponse::Ok)), "got {pushed:?}");
++    assert!(
++        matches!(pushed.as_result(), Ok(HostResponse::Ok)),
++        "got {pushed:?}"
++    );
+     let pushed = r
+         .app_rx
+         .try_recv()
+         .expect("the push reached the third user");
+-    assert!(matches!(pushed, Ok(HostResponse::Ok)), "got {pushed:?}");
++    assert!(
++        matches!(pushed.as_result(), Ok(HostResponse::Ok)),
++        "got {pushed:?}"
++    );
+     node.send_as(
+         ClientId::next(),
+         ask(&r.key, PARAMS),
+@@ -603,7 +616,8 @@ async fn an_apps_unregister_removes_only_its_own_registration() {
+     node.send_from_app(app_client, ask(&r.key, PARAMS), app, Some(tx))
+         .await
+         .expect("the delegate answers the app");
+-    let reply = app_rx.recv().await.expect("the reply").expect("a success");
++    let reply = app_rx.recv().await.expect("the reply");
++    let reply = reply.as_result().as_ref().expect("a success");
+     assert!(
+         matches!(reply, HostResponse::DelegateResponse { .. }),
+         "got {reply:?}"
+```
+
+**File**: `crates/core/src/client_events/websocket.rs` (modified, +381/-47)
+```diff
+@@ -445,7 +445,9 @@ use crate::{
+ };
+ 
+ use super::chunk_reassembly::{BoundedReassembly, ReassemblyBudget};
+-use super::{ClientError, ClientEventsProxy, ClientId, ConnectionScope, HostResult, OpenRequest};
++use super::{
++    ClientError, ClientEventsProxy, ClientId, ConnectionScope, HostNotification, OpenRequest,
++};
+ use crate::client_events::user_op_rate_limit::UserOpRateLimiter;
+ use crate::contract::delegate_capabilities::is_extension_origin;
+ use crate::server::client_api::OriginContractMap;
+@@ -2333,37 +2335,60 @@ async fn websocket_interface(
+             // `None`, the pattern does not match, and select! just disables this
+             // branch for the current pass: a closed listener never ends the
+             // connection.
+-            Some(response) = listeners.next(), if !listeners.is_empty() => {
++            Some(notification) = listeners.next(), if !listeners.is_empty() => {
+                 // `ApplicationMessages` successes arrive via the per-app
+                 // notification listener rather than `process_host_response`.
+                 // Decay any prior backoff streak on success so recovered
+                 // delegates do not remain penalized on long-lived connections.
+-                if let Ok(HostResponse::DelegateResponse { key, .. }) = &response {
++                let response_ref = notification.as_result();
++                if let Ok(HostResponse::DelegateResponse { key, .. }) = response_ref {
+                     delegate_rate_limiter.record_success(key.bytes());
+                 }
+-                match &response {
++                match response_ref {
+                     Ok(res) => tracing::debug!(response = %res, cli_id = %client_id, "sending notification"),
+                     Err(err) => tracing::debug!(response = %err, cli_id = %client_id, "sending notification error"),
+                 }
+-                let stream_content = extract_stream_content(&response);
+-                let serialized_res = match conn_state.encoding_protoc {
+-                    EncodingProtocol::Flatbuffers => match response {
+-                        Ok(res) => match res.into_fbs_bytes() {
++                let stream_content = extract_stream_content(response_ref);
++                let serialized_res: bytes::Bytes = match (conn_state.encoding_protoc, notification) {
++                    (EncodingProtocol::Flatbuffers, HostNotification::Shared(shared)) => {
++                        match shared.fbs_bytes(encode_client_error_fbs) {
+                             Ok(b) => b,
+                             Err(err) => {
+                                 notify_disconnect(&request_sender, client_id, &auth_token, connection_scope, api_version).await;
+                                 return Err(err.into());
+                             }
+-                        },
+-                        Err(err) => encode_client_error_fbs(&err),
+-                    },
+-                    EncodingProtocol::Native => match bincode::serialize(&response) {
+-                        Ok(b) => b,
+-                        Err(err) => {
+-                            notify_disconnect(&request_sender, client_id, &auth_token, connection_scope, api_version).await;
+-                            return Err(err.into());
+                         }
+-                    },
++                    }
++                    (EncodingProtocol::Native, HostNotification::Shared(shared)) => {
++                        match shared.native_bytes() {
++                            Ok(b) => b,
++                            Err(err) => {
++                                notify_disconnect(&request_sender, client_id, &auth_token, connection_scope, api_version).await;
++                                return Err(anyhow::anyhow!(err));
++                            }
++                        }
++                    }
++                    (EncodingProtocol::Flatbuffers, HostNotification::Unique(response)) => {
++                        match *response {
++                            Ok(res) => match res.into_fbs_bytes() {
++                                Ok(b) => bytes::Bytes::from(b),
++                                Err(err) => {
++                                    notify_disconnect(&request_sender, client_id, &auth_token, connection_scope, api_version).await;
++                                    return Err(err.into());
++                                }
++                            },
++                            Err(err) => bytes::Bytes::from(encode_client_error_fbs(&err)),
++                        }
++                    }
++                    (EncodingProtocol::Native, HostNotification::Unique(response)) => {
++                        match bincode::serialize(&*response) {
++                            Ok(b) => bytes::Bytes::from(b),
++                            Err(err) => {
++                                notify_disconnect(&request_sender, client_id, &auth_token, connection_scope, api_version).await;
++                                return Err(err.into());
++ 
+```
+
+**File**: `crates/core/src/contract.rs` (modified, +134/-14)
+```diff
+@@ -8310,6 +8310,7 @@ where
+             client_id,
+             summary,
+             subscriber_listener,
++            user,
+         } => {
+             // #4681: surface a registration failure to the client instead of
+             // returning a success response that client_events.rs would convert
+@@ -8320,15 +8321,21 @@ where
+                 client_id,
+                 subscriber_listener,
+                 summary,
++                user,
+             );
+             if let Err(err) = &result {
+-                tracing::warn!(
+-                    contract = %key,
+-                    client = %client_id,
+-                    error = %err,
+-                    phase = "registration_failed",
+-                    "Error registering subscriber listener"
+-                );
++                static REG_ERR_LOG: crate::util::log_limiter::LogLimiter =
++                    crate::util::log_limiter::LogLimiter::once_a_minute();
++                if let Some(suppressed) = REG_ERR_LOG.permit() {
++                    tracing::warn!(
++                        contract = %key,
++                        client = %client_id,
++                        error = %err,
++                        suppressed,
++                        phase = "registration_failed",
++                        "Error registering subscriber listener (logged at most once a minute)"
++                    );
++                }
+             }
+ 
+             // If the caller disconnected, just log and continue.
+@@ -11235,6 +11242,7 @@ mod tests {
+                 client_id: crate::client_events::ClientId::next(),
+                 summary: None,
+                 subscriber_listener: tokio::sync::mpsc::channel(64).0,
++                user: None,
+             },
+         )
+         .await;
+@@ -13439,6 +13447,7 @@ mod hol_4391_tests {
+     /// success response, which `client_events.rs` converted into a fake
+     /// successful subscribe.
+     #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++    #[serial_test::serial(subscriber_logs)]
+     async fn register_subscriber_listener_surfaces_registration_failure() {
+         use crate::contract::executor::{ContractExecutor, MAX_SUBSCRIBERS_PER_CONTRACT};
+ 
+@@ -13458,6 +13467,7 @@ mod hol_4391_tests {
+                     crate::client_events::ClientId::next(),
+                     tx,
+                     None,
++                    None,
+                 )
+                 .expect("registration within limit should succeed");
+         }
+@@ -13470,6 +13480,7 @@ mod hol_4391_tests {
+             client_id: crate::client_events::ClientId::next(),
+             summary: None,
+             subscriber_listener: tx,
++            user: None,
+         };
+         let send_fut = send_halve.send_to_handler(event);
+         let recv_fut = async {
+@@ -13502,6 +13513,115 @@ mod hol_4391_tests {
+         }
+     }
+ 
++    /// Verify that `handle_contract_event` forwards `RegisterSubscriberListener.user`
++    /// verbatim into `executor().register_contract_notifier`: after saturating
++    /// one hosted user's 256 slots, a different hosted user succeeds through the
++    /// handler hop, while the same hosted user hits the per-user cap and a
++    /// tokenless (`user: None`) caller hits the non-hosted 256 cap.
++    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++    #[serial_test::serial(subscriber_logs)]
++    async fn register_subscriber_listener_forwards_hosted_user_to_executor() {
++        use crate::contract::executor::{ContractExecutor, MAX_SUBSCRIBERS_PER_CONTRACT};
++        use crate::wasm_runtime::UserSecretContext;
++
++        let (mut send_halve, rcv_halve, _) = handler::contract_handler_channel();
++        let mut handler =
++            MockWasmContractHandler::new_test(rcv_halve, None, "reg_hosted_hop").await;
++        let instance_id = *make_contract(b"reg_hosted_hop").key().id();
++
++        let user_a = *UserSecretContext::from_token(b"handler-hop-user-a").user_id();
++        let user_b = *UserSecretContext::from_token(b"handler-hop-user-b").user_id();
++
++        let mut receivers = Vec::with_capacity(MAX_SUBSCRIBERS_PER_CONTRACT + 1);
++        for _ in 0..MAX_SUBSCRIBERS_PER_CONTRACT {
++            let (tx, rx) = tokio::sync::mpsc::channel(64);
++            handler
++                .executor()
++                .register_contract_notifier(
++                    instance_id,
++                    crate::client_events::ClientId::next(),
++                    tx,
++                    None,
++                    Some(user_a),
++                )
++                .expect("registration within user_a cap should succeed");
++            receivers.push(rx);
++        }
++
++        async fn dispatch_reg(
++            send_halve: &mut handler::ContractHandlerChannel<handler::SenderHalve>,
++            handler: &mut MockWasmContractHandler,
++            instance_id: freenet_stdlib::prelude::ContractInstanceId,
++            user: Option<crate::wasm_runtime::UserId>,
++        ) -> (
++            Result<(), Box<freenet_stdlib
+```
+
+**File**: `crates/core/src/contract/capability_loop_tests.rs` (modified, +10/-9)
+```diff
+@@ -3973,7 +3973,7 @@ fn listen(
+     app: Option<ContractInstanceId>,
+ ) -> (
+     crate::client_events::ClientId,
+-    tokio::sync::mpsc::Receiver<crate::client_events::HostResult>,
++    tokio::sync::mpsc::Receiver<crate::client_events::HostNotification>,
+ ) {
+     let client = crate::client_events::ClientId::next();
+     let (tx, rx) = tokio::sync::mpsc::channel(8);
+@@ -3992,16 +3992,17 @@ fn listen(
+ }
+ 
+ fn payloads(
+-    rx: &mut tokio::sync::mpsc::Receiver<crate::client_events::HostResult>,
++    rx: &mut tokio::sync::mpsc::Receiver<crate::client_events::HostNotification>,
+ ) -> Vec<Vec<u8>> {
+     let mut out = Vec::new();
+-    while let Ok(Ok(freenet_stdlib::client_api::HostResponse::DelegateResponse {
+-        values, ..
+-    })) = rx.try_recv()
+-    {
+-        for v in values {
+-            if let OutboundDelegateMsg::ApplicationMessage(m) = v {
+-                out.push(m.payload);
++    while let Ok(msg) = rx.try_recv() {
++        if let Ok(freenet_stdlib::client_api::HostResponse::DelegateResponse { values, .. }) =
++            msg.as_result()
++        {
++            for v in values {
++                if let OutboundDelegateMsg::ApplicationMessage(m) = v {
++                    out.push(m.payload.clone());
++                }
+             }
+         }
+     }
+```
+
+---
+
+### Incident Patch 3: `4f8de139` (2026-12-27)
+**Commit Message**: fix(server): require own origin and JSON content type on pull-import (#6961)
+
+**File**: `crates/core/src/server/client_api/app_grants.rs` (modified, +3/-11)
+```diff
+@@ -222,8 +222,8 @@ use tokio_util::sync::CancellationToken;
+ 
+ use super::hosted_export::ExportOpManagerHandle;
+ use super::permission_prompts::{
+-    host_is_loopback, html_escape, origin_is_exactly_same_origin, peer_is_loopback,
+-    refuse_when_hosted,
++    host_is_loopback, html_escape, is_json_content_type, origin_is_exactly_same_origin,
++    peer_is_loopback, refuse_when_hosted,
+ };
+ use crate::client_events::AuthToken;
+ use crate::contract::delegate_capabilities::{
+@@ -1035,15 +1035,7 @@ fn parse_json_body<T: serde::de::DeserializeOwned>(
+     headers: &HeaderMap,
+     body: &[u8],
+ ) -> Result<T, Box<Response>> {
+-    let is_json = headers
+-        .get(axum::http::header::CONTENT_TYPE)
+-        .and_then(|v| v.to_str().ok())
+-        .is_some_and(|v| {
+-            v.split(';')
+-                .next()
+-                .is_some_and(|m| m.trim().eq_ignore_ascii_case("application/json"))
+-        });
+-    if !is_json {
++    if !is_json_content_type(headers) {
+         return Err(Box::new(refuse(
+             StatusCode::UNSUPPORTED_MEDIA_TYPE,
+             "expected application/json",
+```
+
+**File**: `crates/core/src/server/client_api/bandwidth_limit.rs` (modified, +2/-10)
+```diff
+@@ -16,15 +16,15 @@
+ use std::net::SocketAddr;
+ 
+ use axum::extract::{ConnectInfo, DefaultBodyLimit};
+-use axum::http::{HeaderMap, StatusCode};
++use axum::http::StatusCode;
+ use axum::response::{IntoResponse, Response};
+ use axum::routing::post;
+ use axum::{Json, Router};
+ use serde::{Deserialize, Deserializer, Serialize};
+ 
+ use super::hosted_export::ExportOpManagerHandle;
+ use super::hosted_import::{import_gate_or_reject, refuse_on_hosted_node};
+-use super::permission_prompts::origin_is_exactly_same_origin;
++use super::permission_prompts::{is_json_content_type, origin_is_exactly_same_origin};
+ use super::{ApiVersion, OriginContractMap};
+ use crate::server::{AllowedHosts, AllowedSourceCidrs};
+ use crate::transport::live_bandwidth::LiveBandwidthError;
+@@ -71,14 +71,6 @@ pub(super) fn routes(version: ApiVersion) -> Router {
+         .layer(DefaultBodyLimit::max(MAX_REQUEST_BYTES))
+ }
+ 
+-fn is_json_content_type(headers: &HeaderMap) -> bool {
+-    headers
+-        .get(axum::http::header::CONTENT_TYPE)
+-        .and_then(|v| v.to_str().ok())
+-        .and_then(|v| v.split(';').next())
+-        .is_some_and(|media| media.trim().eq_ignore_ascii_case("application/json"))
+-}
+-
+ async fn set_bandwidth_limit_handler(req: axum::extract::Request) -> Response {
+     if refuse_on_hosted_node(req.extensions()).is_some() {
+         return (
+```
+
+**File**: `crates/core/src/server/client_api/hosted_import.rs` (modified, +19/-9)
+```diff
+@@ -30,10 +30,10 @@
+ //! HTTP API. The receiving node is a NORMAL single-user node (hosted mode OFF)
+ //! importing into [`crate::wasm_runtime::secrets_store::SecretScope::Local`], so
+ //! it does NOT reuse the hosted-export token gate (which needs hosted ON + a
+-//! per-user token). Instead it must be reachable ONLY from the node's own
+-//! dashboard/shell origin over loopback — NEVER from a per-contract `AuthToken`
+-//! origin or a sandboxed contract iframe. The gate ([`import_gate_or_reject`])
+-//! enforces, in order:
++//! per-user token). Instead it must be reachable ONLY over loopback, from a
++//! trusted origin and with the bundle key header — NEVER from a per-contract
++//! `AuthToken` origin or a sandboxed contract iframe. The gate
++//! ([`import_gate_or_reject`]) enforces, in order:
+ //!
+ //! 1. **Loopback source IP**, read from the kernel-set `ConnectInfo<SocketAddr>`
+ //!    (not spoofable off-host). A MISSING `ConnectInfo` (only in unit tests that
+@@ -180,8 +180,15 @@ pub(crate) fn refuse_on_hosted_node(extensions: &axum::http::Extensions) -> Opti
+ ///
+ /// `pub(crate)` so the magic-link migration's local `pull-import` endpoint
+ /// (`hosted_migrate`) — which also WRITES secrets into the local store from a
+-/// same-origin dashboard POST — reuses this EXACT gate rather than duplicating
++/// same-origin dashboard POST — starts from this gate rather than duplicating
+ /// (and drifting from) the loopback + trusted-origin + no-contract-token checks.
++///
++/// The origin check here accepts any trusted origin, not only the node's own.
++/// `POST /import` also requires the [`BUNDLE_KEY_HEADER`] header. An endpoint
++/// with no such header must add
++/// [`super::permission_prompts::origin_is_exactly_same_origin`] and
++/// [`super::permission_prompts::is_json_content_type`] after this gate, as
++/// `pull-import`, `bandwidth_limit` and `telemetry` do.
+ pub(crate) fn import_gate_or_reject(
+     headers: &HeaderMap,
+     source_ip: Option<IpAddr>,
+@@ -243,8 +250,9 @@ pub(crate) fn import_gate_or_reject(
+     // `freenet secrets import --live` CLI, curl in a migration script) omits it
+     // entirely. "Reject when missing" would break those clients; "enforce only
+     // when present" is weaker and needs a deliberate call. Left as a follow-up
+-    // decision rather than a silent default. Until then the Origin gate (#2) is
+-    // the CSRF boundary.
++    // decision rather than a silent default. Until then the CSRF boundary is the
++    // Origin gate (#2) plus what each endpoint requires after it (see the doc
++    // comment above).
+ 
      Ok(())
  }
+@@ -541,8 +549,8 @@ mod tests {
  
--/// Stop and remove the Freenet launchd agent. Does not purge data.
--/// Returns true if a service was found and removed.
-+/// The operating system, and this process's uid and pid, for [`mac_service`].
- #[cfg(target_os = "macos")]
--pub fn stop_and_remove_service(_system: bool) -> Result<bool> {
--    let home_dir = dirs::home_dir().context("Failed to get home directory")?;
--    stop_and_remove_service_at(&home_dir)
-+fn with_mac_ops<T>(run: impl FnOnce(&UnixMacServiceOps<'_>, u32, u32) -> T) -> T {
-+    let log_dir = super::purge::doctor_log_dir();
-+    let never_abort = || false;
-+    let ops = UnixMacServiceOps {
-+        processes: super::purge::UnixOrphanReapOps::new(&log_dir, &never_abort),
-+        launchctl: std::ffi::OsStr::new("launchctl"),
-+    };
-+    // SAFETY: libc::getuid is always safe; it touches no memory.
-+    let uid = unsafe { libc::getuid() };
-+    run(&ops, uid, std::process::id())
- }
+     /// On a hosted node the live import and the migration pull-import are
+     /// refused, from a request that would otherwise pass their gate (loopback
+-    /// source, localhost origin). On a node that is not hosted the same
+-    /// request is not refused by this rule.
++    /// source, the node's own origin, JSON). On a node that is not hosted the
++    /// same request is not refused by this rule.
+     ///
+     /// FALSIFY by removing the `refuse_on_hosted_node` call from either
+     /// handler: that route answers with something else.
+@@ -553,7 +561,9 @@ mod tests {
  
--/// Core of macOS uninstall, parametrized on the home directory so the
--/// cleanup-ordering invariant is unit-testable without touching the real
--/// `$HOME` or shelling out to `launchctl` (which only runs when the plist is
--/// present).
- #[cfg(target_os = "macos")]
--pub(super) fn stop_and_remove_service_at(home_dir: &Path) -> Result<bool> {
--    use std::fs;
-+pub(super) fn refuse_root() -> Result<()> {
-+    with_mac_ops(|_, uid, _| mac_service::refuse_root(uid))
-+}
- 
--    let plist_path = home_dir.join("Library/LaunchAgents/org.freenet.node.plist");
-+#[cfg(target_os = "macos")]
-+fn stop_everything() -> Result<bool> {
-+    with_mac_ops(|ops, uid, pid| mac_service::stop_everything(ops, uid, pid))
-+}
- 
-+/// If this fails, what it did stop stays stopped, so say so.
-+#[cfg(target_os = "macos")]
-+fn stop_for_restart() -> Result<()> {
-+    stop_everything().map(|_| ()).map_err(|e| {
-+        anyhow::anyhow!(
-+            "{e}\nFreenet was not restarted. If it is stopped now, start it with \
-+             `freenet service start`."
-+        )
-+    })
-+}
-+
-+/// Refuse to continue with a purge while a node may be using the data.
-+#[cfg(target_os = "macos")]
-+pub(super) fn ensure_data_unused() -> Result<()> {
-+    with_mac_ops(|ops, uid, pid| mac_service::ensure_data_unused(ops, uid, pid))
-+}
-+
-+/// Stop Freenet and remove both launchd agents. Does not purge data. Fails if a
-+/// node is still running afterwards.
-+/// Returns true if a service was found and removed.
-+#[cfg(target_os = "macos")]
-+pub fn stop_and_remove_service(system: bool) -> Result<bool> {
-+    check_no_system_flag(system)?;
-+    let home_dir = dirs::home_dir().context("Failed to get home directory")?;
-+    with_mac_ops(|ops, uid, pid| {
-+        mac_service::stop_and_remove(ops, uid, pid, || remove_service_files_at(&home_dir))
-+    })
-+}
-+
-+/// Remove both launchd agents' plists and the `install.sh` wrapper script.
-+/// Returns whether either plist existed. Touches only files, so it can be
-+/// tested without `launchctl`.
-+#[cfg(any(target_os = "macos", all(test, unix)))]
-+pub(super) fn remove_service_files_at(home_dir: &Path) -> Result<bool> {
-     // Remove the auto-update wrapper script and its sidecar/backup files
-     // (#4290). install writes `*.sh` + `*.sh.hash`; `freenet update` may
--    // leave a `*.sh.bak`. Missing files are not an error (idempotent), so we
--    // run this BEFORE the plist early-return: a partial or repeated uninstall
--    // can leave the plist already gone while the wrapper artifacts remain, and
--    // those must still be cleaned up.
-+    // leave a `*.sh.bak`. A partial or repeated uninstall can leave them
-+    // behi
+         let request = |path: &str| {
+             axum::http::Request::post(path)
++                .header("host", "localhost")
+                 .header("origin", "http://localhost")
++                .header("content-type", "application/json")
+                 .extension(ConnectInfo(SocketAddr::from(([127, 0, 0, 1], 40000))))
+                 .body(Body::empty())
+                 .unwrap()
 ```
 
-**File**: `crates/core/src/bin/commands/service/purge.rs` (modified, +28/-4)
+**File**: `crates/core/src/server/client_api/hosted_migrate.rs` (modified, +190/-11)
 ```diff
-@@ -1183,14 +1183,23 @@ pub(super) fn service_doctor(system: bool) -> Result<()> {
-     //    no_linger=false: preserve the default linger behaviour when
-     //    re-templating a user service so a recovered headless install keeps
-     //    auto-updating across logout (linger enabling is idempotent).
--    println!("  - Re-templating service wrapper/unit to the current binary...");
--    super::install_service(system, false)?;
-+    //    Not for a Mac that runs Freenet.app: installing the agent there would
-+    //    add a second Freenet competing for the same port at every login.
-+    #[cfg(target_os = "macos")]
-+    let app_only = super::macos::is_app_only_install()?;
-+    #[cfg(not(target_os = "macos"))]
-+    let app_only = false;
-+    if !app_only {
-+        println!("  - Re-templating service wrapper/unit to the current binary...");
-+        super::install_service(system, false)?;
-+    }
+@@ -25,11 +25,13 @@
+ //!    defeating drive-by / CSRF navigation to the link.
+ //!
+ //! 4. **Local PULL-IMPORT** — `POST /v{1,2}/hosted/pull-import` (on the user's
+-//!    own peer). Gated by the SAME loopback + trusted-origin gate as the live
+-//!    import (`hosted_import`), so only the node's own dashboard/confirmation
+-//!    page can drive it. Fetches the bundle over HTTPS from an ALLOWLISTED
+-//!    source (`web.freenet.org` or `try.freenet.org`, https, default port) — a strict SSRF
+-//!    guard — then imports it into `Local` with `overwrite=false`
++//!    own peer). Passes the live import's gate (`hosted_import`: loopback,
++//!    trusted origin, no per-contract token), then requires the node's own exact
++//!    origin and a JSON content type, as `bandwidth_limit` and `telemetry` do,
++//!    so in a browser only a page on the node's own origin can drive it.
++//!    Fetches the bundle over HTTPS from an ALLOWLISTED source
++//!    (`web.freenet.org` or `try.freenet.org`, https, default port) — a strict SSRF guard — then
++//!    imports it into `Local` with `overwrite=false`
+ //!    (NON-DESTRUCTIVE: a secret already present locally is kept and reported
+ //!    in `skipped`, never clobbered; a delegate's own list of what it holds is
+ //!    combined with the bundle's instead, so the app can find the moved data).
+@@ -83,6 +85,7 @@ use super::hosted_import::{
+     BUNDLE_KEY_HEADER, BUNDLE_KEY_KIND_HEADER, MAX_IMPORT_BUNDLE_BYTES, import_gate_or_reject,
+     run_import,
+ };
++use super::permission_prompts::{is_json_content_type, origin_is_exactly_same_origin};
+ use super::{ApiVersion, OriginContractMap};
  
-     // 2. Stop the managed service (best-effort: a wedged install may show the
-     //    agent as not-running, in which case stop is a no-op we don't want to
-     //    abort on).
-     println!("  - Stopping the managed service...");
--    if let Err(e) = super::stop_service(system) {
-+    let stopped = super::stop_service(system);
-+    if let Err(e) = &stopped {
-         println!("    (stop reported: {e} — continuing; the service may already be down)");
+ /// How long a minted migration pull token stays valid. A focused "do it now"
+@@ -590,9 +593,9 @@ struct PullImportRequest {
+ }
+ 
+ /// `POST /v{1,2}/hosted/pull-import` — the local peer fetches the bundle from
+-/// the allowlisted hosting node and imports it (non-destructively). Gated by the
+-/// SAME loopback + trusted-origin gate as the live import, so only the node's
+-/// own confirmation page can drive it.
++/// the allowlisted hosting node and imports it (non-destructively). Requires the
++/// live import's gate, the node's own exact origin and a JSON content type, all
++/// before the body is read or anything is fetched.
+ async fn pull_import_handler(req: axum::extract::Request) -> Response {
+     // The pull-import writes the node-local scope, like the live import.
+     if let Some(refused) = super::hosted_import::refuse_on_hosted_node(req.extensions()) {
+@@ -609,9 +612,9 @@ async fn pull_import_handler(req: axum::extract::Request) -> Response {
+     let allowed_source_cidrs = parts.extensions.get::<AllowedSourceCidrs>();
+     let origin_contracts = parts.extensions.get::<OriginContractMap>();
+ 
+-    // Reuse the live-import gate verbatim: loopback + trusted first-party origin
+-    // + no per-contract token. This is what makes the pull-import CSRF-safe (a
+-    // sandboxed contract iframe presents Origin: null and is rejected).
++    // The live-import gate: loopback + trusted origin + no per-contract token (a
++    // sandboxed contract iframe presents Origin: null and is rejected). The two
++    // checks after it narrow this to the node's own origin.
+     if let Err((status, reason)) = import_gate_or_reject(
+         headers,
+         source_ip,
+@@ -624,6 +627,28 @@ async fn pull_import_handler(req: axum::extract::Request) -> Response {
+         return (status, reason).into_response();
      }
  
-@@ -1218,11 +1227,21 @@ pub(super) fn service_doctor(system: bool) -> Result<()> {
-         super::wrapper::kill_stale_freenet_processes(&doctor_log_dir(), None);
++    // The live import also needs a bundle key header; this endpoint does not, so
++    // it requires the exact origin and a JSON body, as `bandwidth_limit` and
++    // `telemetry` do.
++    if !origin_is_exactly_same_origin(headers) {
++        tracing::warn!(
++            source_ip = ?source_ip,
++            "Rejected migration pull-import: Origin is not the node's own"
++        );
++        return (
++            StatusCode::FORBIDDEN,
++            "import must come from this node's own import page",
++        )
++            .into_response();
++    }
++    if !is_json_content_type(headers) {
++        return (
++            StatusCode::UNSUPPORTED_MEDIA_TYPE,
++            "Content-Type must be application/json",
++        )
++            .into_response();
++    }
++
+     let op_manager = parts
+         .extensions
+         .get::<ExportOpManagerHandle>()
+@@ -823,6 +848,160 @@ mod tests {
+         UserId::new([tag; 32])
      }
  
-+    // Starting would find an app that is still running and call that a restart.
-+    // An orphan can be what stopped the first try.
-+    if app_only && stopped.is_err() {
-+        super::stop_service(system)?;
-+    }
-+
-     // 4. Start fresh so the new wrapper text loads on a clean port.
-     println!("  - Starting the service...");
-     super::start_service(system)?;
++    /// POST a well-formed pull-import body through the `version` router from a
++    /// loopback connection, returning the status and body text.
++    ///
++    /// No node is registered behind this router, so a request that passes every
++    /// check answers 503 from the readiness step. That step runs before the body
++    /// is read and before any fetch, so a 403 or 415 here was decided earlier
++    /// than both.
++    async fn post_pull_import(
++        version: ApiVersion,
++        host: &str,
++        origin: Option<&str>,
++        content_type: Option<&str>,
++    ) -> (StatusCode, Stri
+```
+
+**File**: `crates/core/src/server/client_api/permission_prompts.rs` (modified, +18/-4)
+```diff
+@@ -1336,10 +1336,14 @@ fn origin_matches_allowed_host(
+ /// True iff the request carries an `Origin` whose authority is byte-equal
+ /// (case-insensitively) to its `Host` header — i.e. exact same-origin.
+ ///
+-/// This is STRICTER than [`is_caller_trusted`] and exists solely for the
+-/// permission-event WebSocket. `is_origin_trusted` accepts any localhost
+-/// origin on ANY port, and on the SSE path that leniency was harmless because
+-/// the trusted branch deliberately sets no `Access-Control-Allow-Origin` (see
++/// This is STRICTER than [`is_caller_trusted`]. It was written for the
++/// permission-event WebSocket, which the rest of this comment describes; the
++/// node's own state-changing JSON endpoints (`bandwidth_limit`, `telemetry` and
++/// the pull-import in `hosted_migrate`) and the approve and revoke actions in
++/// `app_grants` require it too.
++///
++/// `is_origin_trusted` accepts any localhost origin on ANY port, and on the SSE
++/// path that leniency was harmless because the trusted branch deliberately sets no `Access-Control-Allow-Origin` (see
+ /// the rationale on [`pending_prompts`]): a page on `http://localhost:3000`
+ /// passed the server gate but the BROWSER withheld the body. CORS was doing
+ /// the real enforcement.
+@@ -1392,6 +1396,16 @@ pub(super) fn origin_is_exactly_same_origin(headers: &HeaderMap) -> bool {
+     origin_scheme_matches_forwarded_proto(headers, origin)
+ }
  
--    println!("freenet service doctor: done. The service has been re-templated and restarted.");
-+    if app_only {
-+        println!("freenet service doctor: done. Freenet.app has been restarted.");
-+    } else {
-+        println!("freenet service doctor: done. The service has been re-templated and restarted.");
-+    }
-     println!(
-         "If the dashboard still shows an old version, hard-refresh the page to clear cached assets."
-     );
-@@ -1319,6 +1338,11 @@ pub fn purge_data(home_override: Option<&Path>) -> Result<()> {
- /// removed; `None` (always, off Linux) purges the invoking user's
- /// `ProjectDirs`.
- pub(super) fn purge_data_dirs(home_override: Option<&Path>) -> Result<()> {
-+    // Checked here, right before deleting, because the user may have answered
-+    // the purge prompt long after the service was stopped.
-+    #[cfg(target_os = "macos")]
-+    super::macos::ensure_data_unused()?;
++/// True iff the request declares its body as `application/json` (parameters such
++/// as `charset` are allowed). A missing `Content-Type` is not JSON.
++pub(super) fn is_json_content_type(headers: &HeaderMap) -> bool {
++    headers
++        .get(axum::http::header::CONTENT_TYPE)
++        .and_then(|v| v.to_str().ok())
++        .and_then(|v| v.split(';').next())
++        .is_some_and(|media| media.trim().eq_ignore_ascii_case("application/json"))
++}
 +
-     // If we have a home override (system mode on Linux), purge the service
-     // user's XDG dirs via the manually-constructed paths. Otherwise use
-     // ProjectDirs, which resolves from the current user.
+ /// The `Host` header carries no scheme, so an authority comparison alone treats
+ /// `http://h` and `https://h` as the same origin. They are NOT the same origin,
+ /// and on the reverse-proxy deployment `config.rs` documents as supported the
+```
+
+**File**: `crates/core/src/server/client_api/telemetry.rs` (modified, +2/-10)
+```diff
+@@ -16,15 +16,15 @@
+ use std::net::SocketAddr;
+ 
+ use axum::extract::{ConnectInfo, DefaultBodyLimit};
+-use axum::http::{HeaderMap, StatusCode};
++use axum::http::StatusCode;
+ use axum::response::{IntoResponse, Response};
+ use axum::routing::post;
+ use axum::{Json, Router};
+ use serde::{Deserialize, Serialize};
+ 
+ use super::hosted_export::ExportOpManagerHandle;
+ use super::hosted_import::{import_gate_or_reject, refuse_on_hosted_node};
+-use super::permission_prompts::origin_is_exactly_same_origin;
++use super::permission_prompts::{is_json_content_type, origin_is_exactly_same_origin};
+ use super::{ApiVersion, OriginContractMap};
+ use crate::server::{AllowedHosts, AllowedSourceCidrs};
+ 
+@@ -53,14 +53,6 @@ pub(super) fn routes(version: ApiVersion) -> Router {
+         .layer(DefaultBodyLimit::max(MAX_REQUEST_BYTES))
+ }
+ 
+-fn is_json_content_type(headers: &HeaderMap) -> bool {
+-    headers
+-        .get(axum::http::header::CONTENT_TYPE)
+-        .and_then(|v| v.to_str().ok())
+-        .and_then(|v| v.split(';').next())
+-        .is_some_and(|media| media.trim().eq_ignore_ascii_case("application/json"))
+-}
+-
+ async fn set_telemetry_preference_handler(req: axum::extract::Request) -> Response {
+     if refuse_on_hosted_node(req.extensions()).is_some() {
+         return (
+```
+
+**File**: `crates/core/tests/playwright/tests/hosted-import-page.spec.ts` (modified, +19/-3)
+```diff
+@@ -1,9 +1,9 @@
+ import { test, expect, type Page } from "@playwright/test";
+ 
+ // The "Move to my peer" confirmation page, `/hosted/import`: what it tells the
+-// user after the import. The import itself is stubbed, because the node pulls
+-// only from the public hosting node. What the node does with a bundle is
+-// covered by the `secret_export` unit tests.
++// user after the import. The import itself is stubbed (except in the last test),
++// because the node pulls only from the public hosting node. What the node does
++// with a bundle is covered by the `secret_export` unit tests.
+ 
+ const shellUrl = process.env.FREENET_SHELL_URL;
+ 
+@@ -68,4 +68,20 @@ test.describe("hosted import page", () => {
+     await expect(status).toHaveText("node is busy; retry the import shortly");
+     await expect(page.locator("#import-btn")).toBeEnabled();
+   });
++
++  // Not stubbed: the node answers. It checks the source only after the origin
++  // and content type, so this reason means the page's own request passed both.
++  // The source is not a hosting node, so nothing is fetched.
++  test("the page's own request passes the node's request checks", async ({
++    page,
++  }) => {
++    const url = new URL("/hosted/import", shellUrl!);
++    url.searchParams.set("source", "https://example.com");
++    url.searchParams.set("pt", "abc123");
++    await page.goto(url.href);
++    await page.locator("#import-btn").click();
++    await expect(page.locator("#status")).toHaveText(
++      "migration source is not an allowed origin",
++    );
++  });
+ });
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6962** (2026-12-27): fix(subscribe): get the newer state from the peer that answers a subscribe (@sanity)
+- **PR #6961** (2026-12-27): fix(server): require own origin and JSON content type on pull-import (@sanity)
+- **PR #6960** (2026-12-26): fix(server): back off and pause hidden fallback permission polling (@sanity)
 - **PR #6958** (2026-12-26): docs: rank install, update and service failures high in triage (@sanity)
+- **PR #6956** (2026-12-27): fix(hosted): raise per-contract subscriber cap to 4096 with 256 per-user cap (@sanity)
 - **PR #6953** (2026-12-26): fix(hosting): keep contracts until relayed subscribers register (@sanity)
-- **PR #6951** (2026-12-26): fix(fdev): accept updates before the subscribe confirmation (@sanity)
-- **PR #6950** (2026-12-26): fix(hosted): serve more than 64 tabs and 128 app clients (@sanity)
-- **PR #6948** (2026-12-26): fix(macos): stop and uninstall the running Freenet.app (@sanity)
-- **PR #6946** (2026-12-25): build: sync main to 1.0.0 after release (@sanity)
 
 ---
 
@@ -2524,31 +2902,38 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. macos): stop and uninstall the running Freenet.app
+## X. subscribe): get the newer state from the peer that answers a subscribe
 
 **RULE**:
-When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/rules/operations.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c8cbe9aa`: macos): stop and uninstall the running Freenet.app. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ebd94534`: subscribe): get the newer state from the peer that answers a subscribe. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/operations.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        run: cargo nextest run -p freenet --bin freenet --profile ci -E 'test(commands::service) | test(commands::uninstall) | test(commands::url_handler) | test(commands::open_link)'
-      # Login registers and repairs old agents, and that the service and
-      # uninstall commands really stop the app. The app starts a real node, so
+### State check after a subscribe (`node::spawn_subscribe_state_check`)
+
+`Subscribed` carries no state, so `finalize_originator_subscribe` ends every
+subscribe and renewal answered over the ring by sending the upstream one digest
+of our summary (#6841). The upstream's `SummaryDigests` arm does the rest: equal
+digests send nothing, and a subscriber found behind gets the targeted heal. Keep
+it digest-only (a full-bytes fallback would ship a summary on every ~6 min
+renewal), spawned (it must not delay the subscribe's completion), and never
+replace it with an unconditional state send. A relay that forwarded a subscribe
+sends none: it fetches the state from the responder.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        run: cargo nextest run -p freenet --bin freenet --profile ci -E 'test(commands::service) | test(commands::url_handler) | test(commands::open_link)'
-      # Login registers and repairs old agents. The app starts a real node, so
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c8cbe9aa` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ebd94534` are properly handled with clean fallback behavior.

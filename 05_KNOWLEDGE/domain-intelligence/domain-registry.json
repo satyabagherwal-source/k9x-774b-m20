@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-27T06:06:16.830Z",
-  "total_records": 4879,
+  "last_updated": "2026-12-27T06:23:27.537Z",
+  "total_records": 4881,
   "domains": {
     "A": {
       "total": 62,
@@ -151,7 +151,7 @@
       ]
     },
     "D": {
-      "total": 1565,
+      "total": 1567,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1717,7 +1717,9 @@
         "DOM-D-41FD5FA9",
         "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-labs-dory2-0-4b-bf16-l",
         "domain_intelligence-research-knowledge-intelligence-pimalaya-himalaya-core-invariants",
-        "domain_intelligence-research-knowledge-intelligence-pimalaya-himalaya-learnings-core-invariants"
+        "domain_intelligence-research-knowledge-intelligence-pimalaya-himalaya-learnings-core-invariants",
+        "domain_intelligence-research-knowledge-intelligence-xiaochangxu-avbox-core-invariants",
+        "domain_intelligence-research-knowledge-intelligence-xiaochangxu-avbox-learnings-core-invariants"
       ]
     },
     "E": {
@@ -12245,8 +12247,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "29b88d0569b690cc8af9297109eb4f7f5e7ddd2f0457f0136708ad9beaffcea0",
-      "created_at": "2026-12-26T23:05:36.221Z"
+      "content_hash": "a105281153af071378a34afc6775e85f5e75da91782e49ff979bfe37d94d0d56",
+      "created_at": "2026-12-27T06:22:57.458Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -12323,8 +12325,8 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-learnings-technical-construction-intelligence-freenet-freen.md",
       "repository": "freenet-freenet-core-learnings",
-      "content_hash": "b236b5787ec4355d8c7480964edab054206a05f71546c9bd81f1e95e2e87a90f",
-      "created_at": "2026-12-25T20:49:36.208Z"
+      "content_hash": "410bd86233c8958078250816a31b6d30c0981f3f8daae222859e191d6b38bf47",
+      "created_at": "2026-12-27T06:23:27.537Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -15991,8 +15993,8 @@
       "title": "Research & Knowledge Intelligence: mistralai/Mixtral-8x7B-Instruct-v0.1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-mixtral-8x7b-instruct-v0-1-research-knowledge-intelligence-mistrala.md",
       "repository": "mistralai/Mixtral-8x7B-Instruct-v0.1",
-      "content_hash": "87af1e6400d10e435bdcca4fbfa3eca091fe17d5737c4c6a1ff7587dd9a2b2bd",
-      "created_at": "2026-12-24T11:03:02.736Z"
+      "content_hash": "e17b2f9d90499e558a55879f1317b0880250f181456b0772a70f9331296fd1c6",
+      "created_at": "2026-12-27T06:22:19.666Z"
     },
     "domain_intelligence-product-intelligence-domcyrus-rustnet-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-domcyrus-rustnet-core-invariants",
@@ -16069,8 +16071,8 @@
       "title": "Research & Knowledge Intelligence: hf-mistralai-mixtral-8x7b-instruct-v0.1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-mixtral-8x7b-instruct-v0-1-learnings-research-knowledge-intelligenc.md",
       "repository": "hf-mistralai-mixtral-8x7b-instruct-v0.1-learnings",
-      "content_hash": "1f8adb738bd06f393e1d8b0714b75110cf69211bd7632b165aa8753da1b1da4a",
-      "created_at": "2026-12-24T11:03:24.335Z"
+      "content_hash": "923143db7e03134570a3f18bc7d96ade2c1acf469e487a6ff45b02f9c2e12305",
+      "created_at": "2026-12-27T06:23:25.079Z"
     },
     "DOM-K-F74DEC74": {
       "record_id": "DOM-K-F74DEC74",
@@ -18642,8 +18644,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "67e9d85f9d0e009e219118eb9648b05eb8c644ffc9a0e7802f16dc62c4babdb3",
-      "created_at": "2026-12-27T04:25:30.654Z"
+      "content_hash": "f74742c314786f994b0e64651eb1b212d71d79bd79289049fda4638779b2488c",
+      "created_at": "2026-12-27T06:22:39.060Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -88858,6 +88860,24 @@
       "repository": "wix-react-native-ui-lib-learnings",
       "content_hash": "a2a948b0b0e0e7f632645c1c75628da6e64e231f85032208f92812ce7628d54b",
       "created_at": "2026-12-27T03:02:14.078Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-xiaochangxu-avbox-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-xiaochangxu-avbox-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: XiaochangXu/AVBox Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-xiaochangxu-avbox-research-knowledge-intelligence-xiaochangxu-avbox-core-invaria.md",
+      "repository": "XiaochangXu/AVBox",
+      "content_hash": "70fd88714f0c41a75fca92e260e167b550ed5cfd51527cbeaf9f82f7eac7808a",
+      "created_at": "2026-12-27T06:23:18.246Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-xiaochangxu-avbox-learnings-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-xiaochangxu-avbox-learnings-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: xiaochangxu-avbox-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-xiaochangxu-avbox-learnings-research-knowledge-intelligence-xiaochangxu-avbox-le.md",
+      "repository": "xiaochangxu-avbox-learnings",
+      "content_hash": "622ec2cc8af412bba3bc1c1e95848c1e37b8bc1e13100b9a98ecafae01ddde44",
+      "created_at": "2026-12-27T06:23:23.610Z"
     }
   }
 }

@@ -22175,3 +22175,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-stabilityai-stable-diffusion-3-medium` | `https://huggingface.co/stabilityai/stable-diffusion-3-medium` | `hf-stabili` | Multi-dimensional audit evidence | 2026-12-27T05:49:13.335Z |
 | `learn-huggingface-meta-llama-llama-2-7b-chat-hf` | `https://huggingface.co/meta-llama/Llama-2-7b-chat-hf` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-27T06:05:58.469Z |
 | `learn-github-webrtc-rs-webrtc` | `https://github.com/webrtc-rs/webrtc` | `5c59549b` | Multi-dimensional audit evidence | 2026-12-27T06:06:01.087Z |
+| `learn-huggingface-mistralai-mixtral-8x7b-instruct-v0-1` | `https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1` | `hf-mistral` | Multi-dimensional audit evidence | 2026-12-27T06:22:19.088Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `bfa7d17e` | Multi-dimensional audit evidence | 2026-12-27T06:22:38.033Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `ebd94534` | Multi-dimensional audit evidence | 2026-12-27T06:22:56.259Z |
+| `learn-github-xiaochangxu-avbox` | `https://github.com/XiaochangXu/AVBox` | `e2b69b60` | Multi-dimensional audit evidence | 2026-12-27T06:23:17.225Z |
