@@ -4,22 +4,22 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "8e97eb30",
+  "source_version": "404d7c34",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-27T11:39:36.147Z",
+  "timestamp": "2026-12-27T13:43:39.234Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `8e97eb30`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-27T11:39:36.147Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `404d7c34`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-27T13:43:39.234Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `dathere/qsv` (Commit: `8e97eb30`)
+- **Target Repository**: `dathere/qsv` (Commit: `404d7c34`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T11:39:33.992Z  
+> **Harvest Timestamp**: 2026-12-27T13:43:36.703Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2236,31 +2236,29 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8e97eb30` (2026-12-27)
-**Commit Message**: fix(apply): don't read `$.50` as 50.00 in currencytonum (#5256)
+### Incident Patch 1: `f2b403e6` (2026-12-27)
+**Commit Message**: fix(searchset): report total_matches in --json without --flag (#5257)
 
-* fix(apply): don't read `$.50` as 50.00 in currencytonum
+* fix(searchset): report total_matches in --json without --flag
 
-In default mode, the regex that extracts the number starts at a digit, so
-a leading decimal point was dropped and the amount came out up to 100x
-too big. Include it, unless it is part of the symbol ("Rs.500", "S/.50").
+`searchset --json` always printed `"total_matches":0` unless `--flag` was
+also given, because matches were only counted for the flag column. Count
+them for `--json` too, in both the sequential and the parallel path.
 
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* fix(apply): treat a comma after letters as a decimal separator
-
-A comma is never part of a currency symbol, so `kr,50` is 0.50. A dot
-after letters stays ambiguous (`Pts.500`), so that behavior is unchanged.
+The parallel path now counts in the workers, so `--flag` with
+`--invert-match` gives the same total with and without an index.
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-* docs(changelog): add currencytonum leading decimal fix
+* docs: add PR number to CHANGELOG entry
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ---------
 
+Co-authored-by: dayfarer <[REDACTED_EMAIL]>
 Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
+Co-authored-by: Joel Natividad <[REDACTED_EMAIL]>
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
@@ -2268,118 +2266,199 @@ Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
  ### Fixed
  
  - `apply operations currencytonum` no longer drops the sign of a negative amount when the `-` or `(` starts the cell, or is separated from the number by at most a currency symbol and spaces. In the default mode, `-$5.00`, `(£5)`, `$(5.00)` and `USD -$5.00` came out as `5.00` instead of `-5.00`; `--formatstr strict` was not affected. A bare `(5.00)` now becomes `-5.00` too. Other hyphens and parentheses, as in `pre-tax $5` and `(Refund) $5`, are still not treated as a sign ([#5254](https://github.com/dathere/qsv/pull/5254)).
-+- `apply operations currencytonum` no longer inflates amounts with no digit before the decimal point. In the default mode, `$.50` came out as `50.00` instead of `0.50`; `--formatstr strict` was not affected. A `.` that is part of the currency symbol, as in `Rs.500` and `S/.50`, is still not treated as a decimal point ([#5256](https://github.com/dathere/qsv/pull/5256)).
++- `searchset --json` reports the real `total_matches` without `--flag`. It was always `0` unless `--flag` was also given. With an index, `--flag` and `--invert-match` together also reported `0`, and now give the same count as without an index ([#5257](https://github.com/dathere/qsv/pull/5257)).
+ - `apply operations currencytonum` no longer inflates amounts with no digit before the decimal point. In the default mode, `$.50` came out as `50.00` instead of `0.50`; `--formatstr strict` was not affected. A `.` that is part of the currency symbol, as in `Rs.500` and `S/.50`, is still not treated as a decimal point ([#5256](https://github.com/dathere/qsv/pull/5256)).
  - `stats` cache fixes ([#5237](https://github.com/dathere/qsv/pull/5237)):
    - `--output` naming the cached stats CSV by another path (`stats data.csv -o ./data.stats.csv`) no longer empties it. Later runs then returned nothing. With `--jsonl` or `--pretty-json`, that output is now an error, because the JSON would be served as cached stats. So is writing `--weight` stats over the unweighted cache, or the reverse.
-   - The input is no longer destroyed when it is linked with its own cache files. A `data.stats.csv.json` linking to `data.csv` truncated the CSV, and a `data.csv` linking to `data.stats.csv`, `data.stats.csv.json` or `data.stats.csv.data.jsonl` had its data deleted or overwritten. Linking the input to a cache file is now an error.
 ```
 
-**File**: `src/cmd/apply.rs` (modified, +14/-2)
+**File**: `src/cmd/searchset.rs` (modified, +17/-4)
 ```diff
-@@ -1645,8 +1645,20 @@ fn apply_operations(
-                             regex_oncelock!(r"-?(?:\d{1,3}(?:[,. ]\d{3})+|(?:\d+))(?:[,.]\d+)?");
- 
-                         if let Some(numparts) = numparts_re.find(cell) {
-+                            // the regex starts at a digit, so for cells like "$.50", include the
-+                            // decimal point. The '.' in "Rs.500" & "S/.50" is part of the symbol
-+                            let leading_decimal_re: &'static Regex = regex_oncelock!(
-+                                r"(?:^|[^\p{L}\d/.,]|ƒ|\b[A-Z]{3})\.$|(?:^|[^\d.,]),$"
-+                            );
-+                            let num_start =
-+                                if leading_decimal_re.is_match(&cell[..numparts.start()]) {
-+                                    numparts.start() - 1
-+                                } else {
-+                                    numparts.start()
-+                                };
-+
-                             // use the same workaround as above to handle 3 decimal places
--                            let numparts_str = numparts.as_str();
-+                            let numparts_str = &cell[num_start..numparts.end()];
-                             let mut numparts_val = if fract_3digits.is_match(numparts_str) {
-                                 format!("{numparts_str}0")
-                             } else {
-@@ -1660,7 +1672,7 @@ fn apply_operations(
-                             let sign_before_num_re: &'static Regex =
-                                 regex_oncelock!(r"[-(]\s*[\p{Sc}ƒ]?\s*$");
-                             if (cell.trim_start().starts_with(['-', '('])
--                                || sign_before_num_re.is_match(&cell[..numparts.start()]))
-+                                || sign_before_num_re.is_match(&cell[..num_start]))
-                                 && *currency_val.value() < 0.into()
-                                 && !numparts_val.starts_with('-')
-                             {
-```
-
-**File**: `tests/test_apply.rs` (modified, +46/-0)
-```diff
-@@ -2176,6 +2176,30 @@ fn apply_ops_currencytonum() {
-             svec!["-$0.00"],
-             svec!["pre-tax $5"],
-             svec!["(Refund) $5"],
-+            // no digit before the decimal point
-+            svec!["$.50"],
-+            svec![".5"],
-+            svec!["$ .05"],
-+            svec!["€,50"],
-+            svec!["$.777"],
-+            svec!["$.0777"],
-+            svec!["ƒ.50"],
-+            svec!["USD .50"],
-+            svec!["USD.50"],
-+            svec!["kr,50"],
-+            svec![".50 $"],
-+            svec!["-$.50"],
-+            svec!["$-.50"],
-+            svec!["-.50"],
-+            svec!["($.50)"],
-+            svec!["(.50)"],
-+            svec!["USD -$.50"],
-+            // the '.' is part of the currency symbol, not a decimal point
-+            svec!["Rs.500"],
-+            svec!["Pts.500"],
-+            svec!["Rs.50"],
-+            svec!["S/.50"],
-+            svec!["Rs. 1,234.50"],
-         ],
-     );
-     let mut cmd = wrk.command("apply");
-@@ -2252,6 +2276,28 @@ fn apply_ops_currencytonum() {
-         svec!["0.00"],
-         svec!["5.00"],
-         svec!["5.00"],
-+        svec!["0.50"],
-+        svec!["0.50"],
-+        svec!["0.05"],
-+        svec!["0.50"],
-+        svec!["0.78"],
-+        svec!["0.08"],
-+        svec!["0.50"],
-+        svec!["0.50"],
-+        svec!["0.50"],
-+        svec!["0.50"],
-+        svec!["0.50"],
-+        svec!["-0.50"],
-+        svec!["-0.50"],
-+        svec!["-0.50"],
-+        svec!["-0.50"],
-+        svec!["-0.50"],
-+        svec!["-0.50"],
-+        svec!["500.00"],
-+        svec!["500.00"],
-+        svec!["50.00"],
-+        svec!["50.00"],
-+        svec!["1234.50"],
-     ];
-     assert_eq!(got, expected);
+@@ -170,11 +170,13 @@ struct SearchSetResult {
+ // ChunkOutput is what each parallel worker sends back over the channel.
+ // In --quick mode, `results` is empty and only `first_match_row` is populated.
+ // In normal mode, `first_match_row` is None; `results` holds the rows the worker
+-// retained for writing, and `match_row_count` is the worker's tally of matched rows.
++// retained for writing, `match_row_count` is the worker's tally of matched rows, and
++// `total_matches` is its tally of regex matches (only counted for --flag and --json).
+ struct ChunkOutput {
+     chunk_index:     usize,
+     results:         Vec<SearchSetResult>,
+     match_row_count: u64,
++    total_matches:   u64,
+     first_match_row: Option<u64>,
  }
+ 
+@@ -285,6 +287,9 @@ impl Args {
+             true
+         });
+ 
++        // --json reports total_matches, even without --flag
++        let count_matches = do_match_list || self.flag_json;
++
+         if !rconfig.no_headers && !flag_quick {
+             wtr.write_record(&headers)?;
+         }
+@@ -337,7 +342,7 @@ impl Args {
+             }
+             m = sel.select(&record).any(|f| {
+                 matched = pattern.is_match(f);
+-                if matched && do_match_list {
++                if matched && count_matches {
+                     matches = pattern.matches(f).into_iter().collect();
+                     total_matches += matches.len() as u64;
+                     for j in &mut matches {
+@@ -467,6 +472,9 @@ impl Args {
+             true
+         });
+ 
++        // --json reports total_matches, even without --flag
++        let count_matches = do_match_list || self.flag_json;
++
+         // Decide whether non-matched rows must be retained by workers:
+         //   - flag mode without --flag-matches-only: every row is written to the main output (with
+         //     the flag column), so non-matched are needed.
+@@ -557,6 +565,7 @@ impl Args {
+                                     chunk_index,
+                                     results: Vec::new(),
+                                     match_row_count: 1,
++                                    total_matches: 0,
+                                     first_match_row: Some(row_number),
+                                 });
+                             }
+@@ -565,25 +574,28 @@ impl Args {
+                             chunk_index,
+                             results: Vec::new(),
+                             match_row_count: 0,
++                            total_matches: 0,
+                             first_match_row: None,
+                         });
+                     }
+ 
+                     // Normal mode: only retain records that need to be written.
+                     let mut results: Vec<SearchSetResult> = Vec::new();
+                     let mut match_row_count: u64 = 0;
++                    let mut total_matches: u64 = 0;
+                     for (row_number, record_result) in (start_row..).zip(it) {
+                         let record = record_result?;
+                         let mut match_list = Vec::with_capacity(pattern.len());
+                         let row_matched = sel.select(&record).any(|f| {
+                             let is_match = pattern.is_match(f);
+-                            if is_match && do_match_list {
++                            if is_match && count_matches {
+                                 for m in pattern.matches(f) {
+                                     match_list.push(m + 1); // 1-based for human readability
+                                 }
+                             }
+                             is_match
+                         });
++                        total_matches += match_list.len() as u64;
+                         let final_matched = if invert_match {
+                             !row_matched
+                         } else {
+@@ -605,6 +617,7 @@ impl Args {
+                         chunk_index,
+                         results,
+                         match_row_count,
++                        total_matches,
+                         first_match_row: None,
+                     })
+                 })();
+@@ -675,6 +688,7 @@ impl Args {
+ 
+             while let Some(chunk) = pending.remove(&next_chunk) {
+                 match_row_ctr += chunk.match_row_count;
++                total_matches += chunk.total_matches;
+                 for result in chunk.results {
+                     let mut record = result.record;
+                     let matched = result.matched;
+@@ -688,7 +702,6 @@ impl Args {
+                             if self.flag_invert_match {
+                                 matched_rows.as_bytes().to_vec()
+                             } else {
+-                                total_matches += match_list.len() as u64;
+                                 // builds format!("{matched_rows};{match_list}")
+                                 // without intermediate Vec allocation
+                                 match_list_with_row.clear();
+```
+
+**File**: `tests/test_searchset.rs` (modified, +59/-0)
+```diff
+@@ -211,6 +211,65 @@ fn searchset_indexed_parallel_quick_json() {
+     );
+ }
+ 
++fn searchset_json_summary(wrk: &Workdir, extra: &[&str]) -> String {
++    let mut cmd = wrk.command("searchset");
++    cmd.args(["regexset.txt", "data.csv", "--json"]).args(extra);
++    wrk.stderr_on_success(&mut cmd).trim().to_string()
++}
++
++#[test]
++fn searchset_json_total_matches_without_flag() {
++    // regression: total_matches was always 0 unless --flag was also given
++    let wrk = Workdir::new("searchset_json_total_matches_without_flag");
++    wrk.create("data.csv", data(true));
++    wrk.create("regexset.txt", regexset_file());
++
++    // "foobar" matches both ^foo and bar$, so there are more matches than matching rows
++    let expected = r#"{"rows_with_matches":3,"total_matches":5,"record_count":6}"#;
++
++    // sequential (no index yet)
++    assert_eq!(searchset_json_summary(&wrk, &[]), expected);
++    assert_eq!(searchset_json_summary(&wrk, &["--flag", "f"]), expected);
++
++    let mut idx_cmd = wrk.command("index");
++    idx_cmd.arg("data.csv");
++    wrk.assert_success(&mut idx_cmd);
++
++    // parallel
++    let jobs = ["--jobs", "4"];
++    assert_eq!(searchset_json_summary(&wrk, &jobs), expected);
++    assert_eq!(
++        searchset_json_summary(&wrk, &[&jobs[..], &["--flag", "f"]].concat()),
++        expected
++    );
++}
++
++#[test]
++fn searchset_json_total_matches_flag_invert_match() {
++    // regression: with an index, --flag --invert-match reported 0 total_matches,
++    // unlike the same run without an index
++    let wrk = Workdir::new("searchset_json_total_matches_flag_invert_match");
++    wrk.create("data.csv", data(true));
++    wrk.create(
++        "regexset.txt",
++        vec![svec!["^foo"], svec!["bar$"], svec!["oob"]],
++    );
++
++    // 2 rows match all 3 regexes, and the 4 other rows are written
++    let expected = r#"{"rows_with_matches":4,"total_matches":6,"record_count":6}"#;
++    let args = ["--flag", "f", "--invert-match", "--jobs", "4"];
++
++    // sequential (no index yet)
++    assert_eq!(searchset_json_summary(&wrk, &args), expected);
++
++    let mut idx_cmd = wrk.command("index");
++    idx_cmd.arg("data.csv");
++    wrk.assert_success(&mut idx_cmd);
++
++    // parallel
++    assert_eq!(searchset_json_summary(&wrk, &args), expected);
++}
++
+ #[test]
+ fn searchset_indexed_parallel_invert_match() {
+     // covers: the parallel filter-mode optimization that drops non-matched
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5257** (2026-12-27): fix(searchset): report total_matches in --json without --flag (@dayfarer)
 - **PR #5256** (2026-12-27): fix(apply): don't read `$.50` as 50.00 in currencytonum (@jqnatividad)
 - **PR #5254** (2026-12-27): fix(apply): keep the sign of `-$5` and `(£5)` in currencytonum (@dayfarer)
 - **PR #5253** (2026-12-26): deps: bump mimalloc to 3.7.3 (@jqnatividad)
 - **PR #5252** (2026-12-25): deps: bump polars to dd45107 (41 commits past fb0949a) (@jqnatividad)
 - **PR #5251** (2026-12-25): deps: bump calamine to 0.41 (@jqnatividad)
-- **PR #5250** (2026-12-25): fix(rename): keep an existing output file when the new names are invalid (@jqnatividad)
 
 ---
 
@@ -2399,13 +2478,13 @@ Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. apply): don't read `$.50` as 50.00 in currencytonum
+## X. searchset): report total_matches in --json without --flag
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8e97eb30`: apply): don't read `$.50` as 50.00 in currencytonum. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f2b403e6`: searchset): report total_matches in --json without --flag. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2413,7 +2492,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `apply operations currencytonum` no longer inflates amounts with no digit before the decimal point. In the default mode, `$.50` came out as `50.00` instead of `0.50`; `--formatstr strict` was not affected. A `.` that is part of the currency symbol, as in `Rs.500` and `S/.50`, is still not treated as a decimal point ([#5256](https://github.com/dathere/qsv/pull/5256)).
+- `searchset --json` reports the real `total_matches` without `--flag`. It was always `0` unless `--flag` was also given. With an index, `--flag` and `--invert-match` together also reported `0`, and now give the same count as without an index ([#5257](https://github.com/dathere/qsv/pull/5257)).
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2423,7 +2502,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8e97eb30` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f2b403e6` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

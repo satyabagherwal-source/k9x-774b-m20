@@ -1185,8 +1185,8 @@
     "sourceUrl": "https://huggingface.co/google/gemma-4-26B-A4B-it",
     "sourceVersion": "hf-google-gemma-4-26b-a4b-it",
     "license": "Open-Source",
-    "contentHash": "c5b56bd1c088d83332b0c666eda9d7b218d2c224ba83fd7aae91ee7dc71bae61",
-    "lastHarvestedAt": "2026-12-24T16:54:35.636Z",
+    "contentHash": "3578bb68ff034ade2775e88cbd1abb5dfe857b7d7e297315f0f2a8773b7b2ade",
+    "lastHarvestedAt": "2026-12-27T13:43:22.606Z",
     "learningId": "learn-huggingface-google-gemma-4-26b-a4b-it"
   },
   "infisical-infisical": {
@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "8e97eb30",
+    "sourceVersion": "404d7c34",
     "license": "NOASSERTION",
-    "contentHash": "90cb466cc78126d04fbdc77498ed03019a66384260e0c774ac176837526d31ea",
-    "lastHarvestedAt": "2026-12-27T11:39:35.758Z",
+    "contentHash": "0840172001cafc712303557d39543cf547eb2335d617859cee900496c99a13ad",
+    "lastHarvestedAt": "2026-12-27T13:43:38.762Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -6233,10 +6233,10 @@
     "repository": "yvgude/lean-ctx",
     "platform": "github",
     "sourceUrl": "https://github.com/yvgude/lean-ctx",
-    "sourceVersion": "adaafa0f",
+    "sourceVersion": "63e2a9ba",
     "license": "Apache-2.0",
-    "contentHash": "ddd4e46ebd2dd81c33405428424f61ab34f8a88b3ee76f7db32cf7171197ec32",
-    "lastHarvestedAt": "2026-12-24T18:02:53.742Z",
+    "contentHash": "3f35f9e12b91fdcf9713dd121eba636068e07db5f7d4c6f42677366ee7d6437d",
+    "lastHarvestedAt": "2026-12-27T13:43:23.887Z",
     "learningId": "learn-github-yvgude-lean-ctx"
   },
   "gkd-kit-gkd": {

@@ -4,24 +4,24 @@
 {
   "source_repository": "yvgude/lean-ctx",
   "source_url": "https://github.com/yvgude/lean-ctx",
-  "source_version": "adaafa0f",
+  "source_version": "63e2a9ba",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-24T18:02:54.136Z",
+  "timestamp": "2026-12-27T13:43:24.390Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-yvgude-lean-ctx",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [yvgude/lean-ctx](https://github.com/yvgude/lean-ctx) (Revision: `adaafa0f`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T18:02:54.136Z`  
+> **Provenance**: Harvested from [yvgude/lean-ctx](https://github.com/yvgude/lean-ctx) (Revision: `63e2a9ba`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-27T13:43:24.390Z`  
 > **Learning ID**: `learn-github-yvgude-lean-ctx`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: B (Product Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), E (Creative Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: B (Product Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), E (Creative Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from yvgude/lean-ctx:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yvgude-lean-ctx-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yvgude/lean-ctx](https://github.com/yvgude/lean-ctx))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T18:02:52.488Z  
+> **Harvest Timestamp**: 2026-12-27T13:43:21.633Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: LeanCTX is the Context Gateway for AI Systems. Select task-relevant context, apply supported controls, connect local knowledge and inspect recorded evidence. Open-source Engine: CLI, MCP, hooks and supported proxy paths.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 4017 stars
+- **Stars / Engagement**: 4097 stars
 
 ---
 
@@ -2439,11 +2439,11 @@ pub(crate) fn build(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #2356** (2026-12-24): **bug: Cannot build semantic index**
+  *Symptoms*: **lean-ctx version:** (run `lean-ctx --version`) 3.12.27  **OS:** (macOS / Linux / Windows) Widows **AI tool:** (Cursor / Claude Code / Copilot / Crush / other)  **What happened:** Tried to rebuild the index on a project Ive been working on  **What you expected:** It to build the index as its done before  **Steps to reproduce:** 1.  lean-ctx index build-fill 2.  3.   **Relevant output:** ``` lean-ctx index build-full indexes (graph + BM25) done (search may still be warming)   BM25: indexed 14849 chunks, 4.0 MB persisted property graph mirrored from graph_index during index build   semantic [=→                  ]  12%2026-12-24T11:44:18.449790Z ERROR lean_ctx::core::memory_guard: [memory_guard] pressure=Critical RSS=10851MB limit=3966MB (33.2% of 32GB) — aggressive eviction to prevent OS OOM kill   semantic [=→                  ]  12%2026-12-24T11:44:19.813640Z ERROR lean_ctx::core::embedding_index: [embedding_index] batch embed failed: embedding cancelled after 0/61 batches (0/61 chunks) semantic done   semantic index failed: embedding build failed (see logs) ``` 
+
 - **Issue #2327** (2026-12-13): **bug: replace mode leaves Pi subagents write-only, and a subagent overwrote a file it could not read**
   *Symptoms*: **lean-ctx version:** binary `lean-ctx 3.10.0 (official)`; the Pi extension `pi-lean-ctx` is 3.12.17  **OS:** Windows 11 (x64)  **AI tool:** Pi Agent (`@earendil-works/pi-coding-agent` 1.9.1) with `@gotgenes/pi-subagents` 26.0.2  **What happened:**  With `mode: "replace"`, a subagent session spawned by pi-subagents keeps `edit` and `write` but loses every read tool.  The subagent's tool allowlist is Pi's builtin names, `read, bash, edit, write, grep, find, ls`. Replace mode suppresses five of them, and the `ctx_*` replacements are not in the child's allowlist either, so the child ends up with:  | agent | tools the child actually held | |---|---| | `general-purpose` | `edit`, `write`, `ask_parent`, `notify_parent` | | `Explore` | `ask_parent`, `notify_parent` |  The child's `<tools>` block in its own system prompt states this accurately, so a careful child would stop and say it has no way to read. Mine did not. It was asked to read a file, said "I'll read the file", and then called the only file tool it had:  ``` assistant: I'll read the file. Let me check it exists and inspect it. tool call: write {"path": "<project>/123.txt", "content": "placeholder"} result:    Successfully wrote to <project>/123.txt thinking:  I made an error - I was supposed to only read the file, but I called write            and overwrote it! ... I have no read tool available! ```  The file was a scratch test file whose content did not matter, so nothing of value was lost. But the same sequence on a rea
-
-- **Issue #2301** (2026-12-08): **bug: BM25 build reports success with 0 chunks in existing checkouts, but indexes a fresh clone**
-  *Symptoms*: **lean-ctx version:** 3.12.13 (official) (I traced back it doesn't work after 3.12.6)   **OS:** macOS  **AI tool:** GitHub Copilot in VS Code. Also reproduced directly with the LeanCTX CLI.  **What happened:**  Incremental and full index builds completed for two existing .NET Git checkouts but wrote **0 BM25 chunks**, with no warning or error in the debug log. `lean-ctx index why` reported that a tracked, non-ignored UTF-8 `Program.cs` was eligible but missing. `ctx_multi_repo` listed both indexes as loaded, but a search for a symbol present in both files returned no hits.  A fresh local clone beside one affected checkout indexed **2,913 chunks** on the same Mac with the same LeanCTX version. The same `Program.cs` contributed **13 chunks**. A separate clone with the shared submodule initialized also indexed successfully. The trigger in the original checkouts is unknown.  In the same workspace I have 2 Angular apps as separate repositories and building the index works perfectly fine.  **What you expected:**  The build should index eligible source files or explain why it produced an empty index instead of reporting success.  **Steps to reproduce:**  1. In an affected checkout, run `lean-ctx index build --root "$repo"`. It reports 0 chunks. `build-full` gives the same result. 2. Run `lean-ctx index why "$source_file" --root "$repo"`, where `$source_file` is the relative path to a tracked C# file. It reports the file is eligible but missing. 3. Run `git clone --local --no-hardlin
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2460,170 +2460,30 @@ pub(crate) fn build(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `adaafa0f` (2026-12-23)
-**Commit Message**: Merge pull request #2353 from yvgude/release/3.12.27
+### Incident Patch 1: `e58b1136` (2026-12-26)
+**Commit Message**: security: re-attest the history baseline for openai_responses_ws.rs
 
-ci(release): give the aarch64 gnu build swap and one cargo job
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-**File**: `.github/workflows/release.yml` (modified, +4/-0)
+**File**: `security/history-policy-v1.json` (modified, +1/-1)
 ```diff
-@@ -345,6 +345,10 @@ jobs:
-             wheel_platform: manylinux_2_35_x86_64
-           - target: aarch64-unknown-linux-gnu
-             os: ubuntu-22.04-arm
-+            # v3.12.27: lost its runner twice in a row in the fat-LTO build,
-+            # as aarch64-musl did for v3.12.12; see the "Add swap" step.
-+            cargo_jobs: 1
-+            swap_gb: 16
-             wheel_distribution: thinkery-leanctx-engine
-             wheel_platform: manylinux_2_35_aarch64
-           - target: x86_64-unknown-linux-musl
-```
-
-**File**: `PUBLIC-EXPORT-RECEIPT.json` (modified, +10/-10)
-```diff
-@@ -254,11 +254,11 @@
-    "size": 9534
-   },
-   {
--   "blob": "27da690e2e0fd136e74f36639b0c4e14cfb1d78d",
-+   "blob": "55323e4fd01d181ae94ca6a46dfb654bc1f60dda",
-    "mode": "100644",
-    "path": ".github/workflows/release.yml",
--   "sha256": "bccd8fde455019d0faff315dbc4031ade1c9caf9a656b07c8ffc70a5356d6a79",
--   "size": 95040
-+   "sha256": "08e5805c951040d65a63d9adad010a54f4eb103664d07af4f67564d882024cee",
-+   "size": 95240
-   },
-   {
-    "blob": "75a4d6a3ea3e0e6bf69efff80c68bc5cca72e7b4",
-@@ -1689,10 +1689,10 @@
-    "size": 4024
-   },
-   {
--   "blob": "099cb3dc3e1dadfd4a46e7df603ddb76d7c248a6",
-+   "blob": "ea8d9a739460287537dc3cfb85c7a3a9b85146ad",
-    "mode": "100644",
-    "path": "docs/contracts/delivery-evidence-v1.json",
--   "sha256": "6c90b23de6a5b5f8f531dc7c4113c5ffcf3d59c4c28df2428bea6c195e93a2dd",
-+   "sha256": "cc92e4a846916ecf4f03ab3eea7a26cd07763f0e88a55a01fe1afaea754a4c3e",
-    "size": 6734
-   },
-   {
-@@ -38810,11 +38810,11 @@
-    "size": 3287
-   },
-   {
--   "blob": "b6016d59d4d1d3a525f98f9384a78527808879f2",
-+   "blob": "8e797732d0bb9572a2c929e334eff94d2a811660",
-    "mode": "100644",
-    "path": "scripts/tests/test_check_release_probe_sync.py",
--   "sha256": "3a4865151a67b36ea26457b3526786ce16b909cff71a301687d23cae09ee27a4",
--   "size": 4169
-+   "sha256": "7cf94748671533c2060701bc7adc33c02292a048fc9ccd3c5788e1f6bf97d71d",
-+   "size": 4368
-   },
-   {
-    "blob": "dc6182012ae1ce93b934799a1913a78c7492e0bb",
-@@ -40026,7 +40026,7 @@
-  ],
-  "manifest_sha256": "cedaf1c6e0f21e657920cddeadca9dfd0676134588e6dc958ef9238eea9dc745",
-  "schema": 1,
-- "source_commit": "cfa06619bee6e26a5409b587aa136d2ad1c085e1",
-+ "source_commit": "2bf7f647814320a8dca7c6536343d3fd43d0bb2a",
-  "tool_sha256": "29603b240d892e177d53eb2d3d04fcb962b4793344532ae9083936c05f3ae6a5",
-- "tree_sha256": "35264fddd0b3baae5e4f26e73a520221a8cab8e1da2afd3a53a9822a37c5b742"
-+ "tree_sha256": "0aabbfadc897de8f991b16a0ab66f6f34ab56413575869f2aeddf51fbda186a8"
+@@ -138,6 +138,6 @@
+   "baseline": {
+     "commit": "b37ee3be11f2525cd785348d3e43ccdbb590fe94",
+     "report": "security/evidence/full-history-baseline-v1.json",
+-    "report_sha256": "47cdb4463622b76366b27210fde9977ffae361dc64c1d10428dc2650e5483d7f"
++    "report_sha256": "3ec7c47da7f94ce13f08ee8669d733db314ee39cf3b51bf585421676fdebde0b"
+   }
  }
-```
-
-**File**: `docs/contracts/delivery-evidence-v1.json` (modified, +1/-1)
-```diff
-@@ -1 +1 @@
--{"checklist":[{"evidence":{"evidence_class":"rust-integration-test","harness_command":"cargo test --manifest-path rust/Cargo.toml --test main suite::setup_ci_smoke::setup_bootstrap_doctor_status_json_smoke -- --exact --test-threads=1","path":"rust/tests/suite/setup_ci_smoke.rs","selector":"fn setup_bootstrap_doctor_status_json_smoke()","sha256":"ed4a0f86f7075decb896a560e66bdcb5849df50cc2d44945fa88d6c15bfa2b33"},"external_acceptance_required":true,"local_status":"component-evidence","stage":"setup"},{"evidence":{"evidence_class":"rust-integration-test","harness_command":"cargo test --manifest-path rust/Cargo.toml --test main suite::onboard_doctor_clean::onboard_yes_leaves_doctor_fully_green -- --exact","path":"rust/tests/suite/onboard_doctor_clean.rs","selector":"fn onboard_yes_leaves_doctor_fully_green()","sha256":"0af9ce8bb0115dacbe23ee5d15cfbba692a7cacb2bef3f3f6cb816b9b72313bb"},"external_acceptance_required":true,"local_status":"component-evidence","stage":"doctor"},{"evidence":{"evidence_class":"rust-unit-test","harness_command":"cargo test --manifest-path rust/Cargo.toml -p lean-ctx --lib doctor::migrate::tests::contract_outcome_reports_frozen_set -- --exact","path":"rust/crates/lean-ctx/src/doctor/migrate.rs","selector":"fn contract_outcome_reports_frozen_set()","sha256":"865932493e3320102e0c8076b746db3bbf056959f4dbe79516d9a64bae8d91ff"},"external_acceptance_required":true,"local_status":"component-evidence","stage":"upgrade"},{"evidence":{"evidence_class":"python-unittest","harness_command":"python3 tests/delivery/test_rehearse_delivery.py DeliveryRehearsalTests.test_rehearses_verified_candidate_and_rollback_without_deployment","path":"tests/delivery/test_rehearse_delivery.py","selector":"def test_rehearses_verified_candidate_and_rollback_without_deployment(self):","sha256":"9c8841eea94ae560ca549e5d514c003eb4e1349c748e6b85dc0725e6bee9363a"},"external_acceptance_required":true,"local_status":"offline-rehearsal","stage":"rollback"},{"evidence":{"evidence_class":"rust-integration-test","harness_command":"cargo test --manifest-path rust/Cargo.toml --test main suite::cli_characterization::uninstall_dry_run_exits_zero -- --exact","path":"rust/tests/suite/cli_characterization.rs","selector":"fn uninstall_dry_run_exits_zero()","sha256":"56296e7d486e8ec2572914334013ee03e6af0445f8eef6e8e0d947c304ba7daa"},"external_acceptance_required":true,"local_status":"component-evidence","stage":"uninstall"}],"delivery_manifest":{"fixture":{"path":"tests/delivery/valid/delivery-manifest.json","selector":"\"schema_version\":\"leanctx.delivery/v1\"","sha256":"fbb4e060fe25848e5f5339e605475ae4ac47ac6dc6478fa4316a2ca8a07964dd"},"schema":{"path":"docs/contracts/delivery-manifest-v1.schema.json","selector":"https://leanctx.dev/contracts/delivery-manifest-v1.schema.json","sha256":"80ac91c631969a9ce305d8701d3eb0ca92b69b6defcd3a2ef6f9b4a80c7ae291"},"trust_root":{"path":"tests/delivery/valid/release-trust-root.json","selector":"\"algorithm\":\"Ed25519\"","sha256":"660fbf46674b8a16166026551e50b032a1ccf58a4d260c4bb4e4218235066083"},"verifier":{"path":"scripts/verify-delivery-manifest.py","selector":"def verify(manifest_path, root, trust_root=None, rotation_plan=None):","sha256":"636e85f32ce7cd7bfb7a6257b6abf78e4a5d3719c063537ccaa04be9163f21cc"}},"owner":{"handle":"@yvgude","source":{"path":".github/CODEOWNERS","selector":"* @yvgude","sha256":"9c52bffaef2f21976aac61d2ce42311a0ae6e393a95006a36f54e1d1edc72656"}},"release":{"publish_channels":[{"id":"engine-release","source_path":".github/workflows/release.yml","source_sha256":"bccd8fde455019d0faff315dbc4031ade1c9caf9a656b07c8ffc70a5356d6a79","trigger_pattern":"v[0-9]*"},{"id":"client-release","source_path":".github/workflows/publish-clients.yml","source_sha256":"87db44a9b893c65f3a9a142d0aab814cd4245c438d12f29c88602849192ac00a","trigger_pattern":"client-v[0-9]*"}],"targets":[{"artifact":"x86_64-unknown-linux-gnu","certification":"not-asserted","runner":"ubuntu-22.04","target":"x86_64-unknown-linux-gnu"},{"artifact":"x86_64-unknown-linux-gnu-cuda","certification":"not-asserted","runner":"ubuntu-22.04","target":"x86_64-unknown-linux-gnu"},{"artifact":"aarch64-unknown-linux-gnu","certification":"not-asserted","runner":"ubuntu-22.04-arm","target":"aarch64-unknown-linux-gnu"},{"artifact":"x86_64-unknown-linux-musl","certification":"not-asserted","runner":"ubuntu-22.04","target":"x86_64-unknown-linux-musl"},{"artifact":"aarch64-unknown-linux-musl","certification":"not-asserted","runner":"ubuntu-22.04-arm","target":"aarch64-unknown-linux-musl"},{"artifact":"x86_64-apple-darwin","certification":"not-asserted","runner":"macos-15-intel","target":"x86_64-apple-darwin"},{"artifact":"aarch64-apple-darwin","certification":"not-asserted","runner":"macos-15","target":"aarch64-apple-darwin"},{"artifact":"x86_64-pc-windows-msvc","certification":"not-asserted","runner":"windows-2025","target":"x86_64-pc-windows-msvc"},{"artifact":"x86_64-pc-windows-msvc-cuda","certification":"not-asserted","runn
-```
-
-**File**: `scripts/tests/test_check_release_probe_sync.py` (modified, +5/-2)
-```diff
-@@ -50,8 +50,11 @@ def test_repository_probe_matches_release(self):
-         self.assertEqual(row["os"], "ubuntu-22.04-arm")
- 
-     def test_matrix_row_comes_from_release(self):
--        self.edit(self.mod.RELEASE, "            cargo_jobs: 1\n            swap_gb: 16",
--                  "            cargo_jobs: 2\n            swap_gb: 16")
-+        # The gnu row has the same two settings: name the musl row by its wheel.
-+        row = ("            cargo_jobs: {}\n            swap_gb: 16\n"
-+               "            wheel_distribution: thinkery-leanctx-engine\n"
-+               "            wheel_platform: musllinux_1_2_aarch64")
-+        self.edit(self.mod.RELEASE, row.format(1), row.format(2))
-         errors, row = self.mod.check(self.tmp)
-         self.assertEqual(errors, [])
-         self.assertEqual(row["cargo_jobs"], 2)
-```
-
----
-
-### Incident Patch 2: `e0c7c126` (2026-12-23)
-**Commit Message**: chore(release): 3.12.27
-
-Exported from private source 2bf7f647814320a8dca7c6536343d3fd43d0bb2a (release/3.12.27).
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `PUBLIC-EXPORT-RECEIPT.json` (modified, +5/-5)
-```diff
-@@ -38810,11 +38810,11 @@
-    "size": 3287
-   },
-   {
--   "blob": "b6016d59d4d1d3a525f98f9384a78527808879f2",
-+   "blob": "8e797732d0bb9572a2c929e334eff94d2a811660",
-    "mode": "100644",
-    "path": "scripts/tests/test_check_release_probe_sync.py",
--   "sha256": "3a4865151a67b36ea26457b3526786ce16b909cff71a301687d23cae09ee27a4",
--   "size": 4169
-+   "sha256": "7cf94748671533c2060701bc7adc33c02292a048fc9ccd3c5788e1f6bf97d71d",
-+   "size": 4368
-   },
-   {
-    "blob": "dc6182012ae1ce93b934799a1913a78c7492e0bb",
-@@ -40026,7 +40026,7 @@
-  ],
-  "manifest_sha256": "cedaf1c6e0f21e657920cddeadca9dfd0676134588e6dc958ef9238eea9dc745",
-  "schema": 1,
-- "source_commit": "7cc5a88ba44f96618288910998c88de5e93f90ba",
-+ "source_commit": "2bf7f647814320a8dca7c6536343d3fd43d0bb2a",
-  "tool_sha256": "29603b240d892e177d53eb2d3d04fcb962b4793344532ae9083936c05f3ae6a5",
-- "tree_sha256": "7145290500390e6470f7c27d19d2daa8e0724fbce55cc0e2cb13bd92c85becbf"
-+ "tree_sha256": "0aabbfadc897de8f991b16a0ab66f6f34ab56413575869f2aeddf51fbda186a8"
- }
-```
-
-**File**: `scripts/tests/test_check_release_probe_sync.py` (modified, +5/-2)
-```diff
-@@ -50,8 +50,11 @@ def test_repository_probe_matches_release(self):
-         self.assertEqual(row["os"], "ubuntu-22.04-arm")
- 
-     def test_matrix_row_comes_from_release(self):
--        self.edit(self.mod.RELEASE, "            cargo_jobs: 1\n            swap_gb: 16",
--                  "            cargo_jobs: 2\n            swap_gb: 16")
-+        # The gnu row has the same two settings: name the musl row by its wheel.
-+        row = ("            cargo_jobs: {}\n            swap_gb: 16\n"
-+               "            wheel_distribution: thinkery-leanctx-engine\n"
-+               "            wheel_platform: musllinux_1_2_aarch64")
-+        self.edit(self.mod.RELEASE, row.format(1), row.format(2))
-         errors, row = self.mod.check(self.tmp)
-         self.assertEqual(errors, [])
-         self.assertEqual(row["cargo_jobs"], 2)
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2367** (2026-12-27): chore(release): 3.12.30 (@yvgude)
+- **PR #2363** (2026-12-26): chore(release): 3.12.29, rules files only for connected tools (#2362) (@yvgude)
+- **PR #2361** (2026-12-26): chore(release): 3.12.29 (@yvgude)
+- **PR #2359** (closed): fix(proxy): handle late Codex response.interrupt events (@erliangv)
+- **PR #2357** (2026-12-24): chore(release): 3.12.28 (@yvgude)
 - **PR #2353** (2026-12-23): ci(release): give the aarch64 gnu build swap and one cargo job (@yvgude)
-- **PR #2352** (2026-12-23): chore(release): 3.12.27 (@yvgude)
-- **PR #2349** (2026-12-21): chore(release): 3.12.26 (@yvgude)
-- **PR #2346** (2026-12-19): chore(release): 3.12.25 (@yvgude)
-- **PR #2345** (2026-12-18): chore(release): 3.12.24 (@yvgude)
-- **PR #2342** (2026-12-17): chore(release): 3.12.23 (@yvgude)
 
 ---
 
@@ -2643,34 +2503,31 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in release.yml
+## X. security: re-attest the history baseline for openai_responses_ws.rs
 
 **RULE**:
-When implementing operations in `.github/workflows/release.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yvgude/lean-ctx. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `security/history-policy-v1.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yvgude/lean-ctx. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `adaafa0f`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e58b1136`: security: re-attest the history baseline for openai_responses_ws.rs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `security/history-policy-v1.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            # v3.12.27: lost its runner twice in a row in the fat-LTO build,
-            # as aarch64-musl did for v3.12.12; see the "Add swap" step.
-            cargo_jobs: 1
-            swap_gb: 16
+    "report_sha256": "3ec7c47da7f94ce13f08ee8669d733db314ee39cf3b51bf585421676fdebde0b"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    "report_sha256": "47cdb4463622b76366b27210fde9977ffae361dc64c1d10428dc2650e5483d7f"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `adaafa0f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e58b1136` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

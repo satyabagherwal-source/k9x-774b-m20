@@ -22197,3 +22197,6 @@
 | `CYCLE-20261227-7GP3` | `2026-12-27T12:41:17.127Z` | `ydb-platform/ydb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16161` | Yes (`713ede25...`) |
 | `CYCLE-20261227-TVT5` | `2026-12-27T12:58:43.145Z` | `nomic-ai/nomic-embed-text-v1.5` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16162, Rule 16163` | Yes (`38588bbc...`) |
 | `CYCLE-2026-12-27-PROJ-EVOLVE` | `2026-12-27T12:59:18.801Z` | `hf-nomic-ai-nomic-embed-text-v1.5` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-6297908E` [Domain F] | Yes (`c45e2795...`) |
+| `CYCLE-20261227-FBAG` | `2026-12-27T13:43:22.600Z` | `google/gemma-4-26B-A4B-it` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-gemma-4-26b-a4b-it-learnings.md` | Yes (`3578bb68...`) |
+| `CYCLE-20261227-FCA1` | `2026-12-27T13:43:23.881Z` | `yvgude/lean-ctx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16164` | Yes (`3f35f9e1...`) |
+| `CYCLE-20261227-FNR9` | `2026-12-27T13:43:38.757Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16165` | Yes (`08401720...`) |

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-27T12:41:27.796Z",
+  "updated_at": "2026-12-27T13:43:48.435Z",
   "stats": {
-    "total_discovered": 23316,
-    "approved_pending_harvest": 22177,
+    "total_discovered": 23318,
+    "approved_pending_harvest": 22179,
     "harvested_count": 0,
     "rejected_count": 1139,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22131,
+      "COMMUNITY_AND_EXPERT": 22133,
       "OFFICIAL_DOCUMENTATION": 694,
       "STANDARDS_AND_SPECIFICATIONS": 269,
       "ENGINEERING_BLOGS": 16,
@@ -505011,6 +505011,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authelia-authelia-learnings.md",
         "fileName": "authelia-authelia-learnings.md"
+      }
+    },
+    "SRC-06E96C5794BE": {
+      "id": "SRC-06E96C5794BE",
+      "url": "https://github.com/dathere/qsv/pull/5257",
+      "title": "https://github.com/dathere/qsv/pull/5257",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-27T13:43:48.147Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md",
+        "fileName": "dathere-qsv-learnings.md"
+      }
+    },
+    "SRC-AF6C0A0B78BE": {
+      "id": "SRC-AF6C0A0B78BE",
+      "url": "https://github.com/dathere/qsv/pull/5256",
+      "title": "https://github.com/dathere/qsv/pull/5256",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-27T13:43:48.435Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md",
+        "fileName": "dathere-qsv-learnings.md"
       }
     }
   }

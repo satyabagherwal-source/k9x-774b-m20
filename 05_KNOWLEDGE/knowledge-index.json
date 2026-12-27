@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-27T12:59:27.216Z",
+  "last_updated": "2026-12-27T13:43:50.212Z",
   "total_verified_learnings": 9428,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41628,
+  "total_items": 41634,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112142,10 +112142,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "8e97eb30",
-      "content_hash": "e2f36d962824c83ce780ec33aadc27d45270a3424eb52de025f23c137655bf50",
+      "source_version": "404d7c34",
+      "content_hash": "39ec069eb23e3b32fcfb4913abdf843425354b2f19234a11665a3284093889ee",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T11:39:37.043Z"
+      "persisted_at": "2026-12-27T13:43:40.272Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -112179,9 +112179,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dathere-qsv-learnings",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "b8f34740ff83a9806c72d65bb500cbeca297025d7751cca22f0742e8d1abbbad",
+      "content_hash": "5a091bbfb1bb62b583d6b64f49fed1e84e61a537dc4c089d4248813e15d498d5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T01:51:04.985Z"
+      "persisted_at": "2026-12-27T13:43:50.212Z"
     },
     "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels": {
       "item_id": "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels",
@@ -224813,8 +224813,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "8e97eb30",
-      "content_hash": "90cb466cc78126d04fbdc77498ed03019a66384260e0c774ac176837526d31ea",
+      "source_version": "404d7c34",
+      "content_hash": "0840172001cafc712303557d39543cf547eb2335d617859cee900496c99a13ad",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -225467,6 +225467,11 @@
           "number": 16153,
           "title": "don't read `$.50` as 50.00 in currencytonum",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16165,
+          "title": "report total_matches in --json without --flag",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225474,7 +225479,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T11:39:35.249Z",
+      "verified_at": "2026-12-27T13:43:38.238Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -225616,8 +225621,8 @@
       "slug": "yvgude-lean-ctx",
       "platform": "github",
       "source_url": "https://github.com/yvgude/lean-ctx",
-      "source_version": "adaafa0f",
-      "content_hash": "ddd4e46ebd2dd81c33405428424f61ab34f8a88b3ee76f7db32cf7171197ec32",
+      "source_version": "63e2a9ba",
+      "content_hash": "3f35f9e12b91fdcf9713dd121eba636068e07db5f7d4c6f42677366ee7d6437d",
       "dossier_path": "07_PROJECT_LEARNING/yvgude-lean-ctx-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/yvgude-lean-ctx-learnings.md",
       "promoted_rules": [
@@ -225660,6 +225665,11 @@
           "number": 12196,
           "title": "unix-only helpers in pipeline_savings_tests for 3.12.12",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16164,
+          "title": "re-attest the history baseline for openai_responses_ws.rs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225667,7 +225677,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T18:02:53.289Z",
+      "verified_at": "2026-12-27T13:43:23.208Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -225719,10 +225729,10 @@
       "relative_path": "08_VERIFICATION/yvgude-lean-ctx-verification-protocol-empirical-defect-shield-for-yvgude-lean-ct.md",
       "title": "Verification Protocol: Empirical Defect Shield for yvgude/lean-ctx",
       "repository": "yvgude/lean-ctx",
-      "source_version": "adaafa0f",
-      "content_hash": "fc9ac0e72c55194447ea18ab1bb63ee608c6f09349f08363f0d68b994c27ca2c",
+      "source_version": "63e2a9ba",
+      "content_hash": "a545402a4df9d783fc214613334edd83998aa9ca2482f1a47276154cc01f7ef7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T18:02:54.960Z"
+      "persisted_at": "2026-12-27T13:43:25.314Z"
     },
     "learn-github-invertase-react-native-firebase": {
       "learning_id": "learn-github-invertase-react-native-firebase",
@@ -226578,9 +226588,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for yvgude-lean-ctx-learnings",
       "repository": "yvgude-lean-ctx-learnings",
       "source_version": "HEAD",
-      "content_hash": "c0e8ff755fe9a4fce10492afd7451e5b6f9121ea5a1820b4e8cd3cb4729ade44",
+      "content_hash": "18de5e80a1e7794124c9f9561ee1ac12bbe77a89d041bea4bcfac0997bf8fdf0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T18:03:12.003Z"
+      "persisted_at": "2026-12-27T13:43:45.125Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ricursiveai-ripple-65b-preview-learnings-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ricursiveai-ripple-65b-preview-learnings-core",
@@ -227282,10 +227292,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "8e97eb30",
-      "content_hash": "64399867b35d888dd52ca927847b29858a5a3843fd6cb4242b92fe18d3031443",
+      "source_version": "404d7c34",
+      "content_hash": "607a2768033c4b9d09fa2aeb737c56893b37ae08b487df9812d166b1f7916225",
       "domain_letter": "G",
-      "persisted_at": "2026-12-27T11:39:36.575Z"
+      "persisted_at": "2026-12-27T13:43:39.751Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -227355,9 +227365,9 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "edc19fe1e169bd70b4f9107871f665d22cc811549cd9f9e314565afc683ee440",
+      "content_hash": "f17edc427d8227a486f1ba8bc5a48a9b650961716494e8b004d44efd7898f3fb",
       "domain_letter": "G",
-      "persisted_at": "2026-12-27T01:51:04.560Z"
+      "persisted_at": "2026-12-27T13:43:49.767Z"
     },
     "learn-huggingface-qwen-qwen3-8-flash-next": {
       "learning_id": "learn-huggingface-qwen-qwen3-8-flash-next",
@@ -241014,7 +241024,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/google/gemma-4-26B-A4B-it",
       "source_version": "hf-google-gemma-4-26b-a4b-it",
-      "content_hash": "c5b56bd1c088d83332b0c666eda9d7b218d2c224ba83fd7aae91ee7dc71bae61",
+      "content_hash": "3578bb68ff034ade2775e88cbd1abb5dfe857b7d7e297315f0f2a8773b7b2ade",
       "dossier_path": "07_PROJECT_LEARNING/hf-google-gemma-4-26b-a4b-it-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-google-gemma-4-26b-a4b-it-learnings.md",
       "promoted_rules": [],
@@ -241023,7 +241033,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T16:54:35.091Z",
+      "verified_at": "2026-12-27T13:43:22.034Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241570,9 +241580,9 @@
       "title": "Research & Knowledge Intelligence: hf-google-gemma-4-26b-a4b-it-learnings Core Invariants",
       "repository": "hf-google-gemma-4-26b-a4b-it-learnings",
       "source_version": "HEAD",
-      "content_hash": "832b8dab52eaa19f4fbca31a9c65c3f2ca12ad8e30bca188bc721b244aa118e2",
+      "content_hash": "b0a7f229a078eaa5b6603c28841e9ce0a344dcb08bd514a957c088cee10f7478",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T16:54:47.691Z"
+      "persisted_at": "2026-12-27T13:43:46.106Z"
     },
     "domain_intelligence-technical-construction-intelligence-czy0729-bangumi-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-czy0729-bangumi-learnings-core-invariants",
@@ -355635,10 +355645,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yvgude-lean-ctx-technical-construction-intelligence-yvgude-lean-ctx-core-invaria.md",
       "title": "Technical Construction Intelligence: yvgude/lean-ctx Core Invariants",
       "repository": "yvgude/lean-ctx",
-      "source_version": "adaafa0f",
-      "content_hash": "1dba31724790c03df9c5bd805e52930bdb0832fdbb8cd84e66f85112713a64c6",
+      "source_version": "63e2a9ba",
+      "content_hash": "37f89d0442b053d0abc6d16b04e8dd04483592a795c529d4d6f841c76c6cfb30",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T18:02:54.551Z"
+      "persisted_at": "2026-12-27T13:43:24.905Z"
     },
     "candidate_directive-release-prep-windows-and-linux-0-6-0-android-0-6-0": {
       "item_id": "candidate_directive-release-prep-windows-and-linux-0-6-0-android-0-6-0",
@@ -355698,9 +355708,9 @@
       "title": "Technical Construction Intelligence: yvgude-lean-ctx-learnings Core Invariants",
       "repository": "yvgude-lean-ctx-learnings",
       "source_version": "HEAD",
-      "content_hash": "7c1adf75739850ee7e94d763d3dd6b94d9844441b61305ef9addc1bf4d8ef4bb",
+      "content_hash": "be071cc7386651fbb56f55a653565492ebba9ac944d992ea474fe50ad7999b38",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T18:03:11.664Z"
+      "persisted_at": "2026-12-27T13:43:44.689Z"
     },
     "rule-10084": {
       "learning_id": "rule-10084",
@@ -586664,6 +586674,82 @@
       "content_hash": "7ac05d4c7d9d5dfefcf8eb84c1effeb014c0246ae0015ba028f5010791e2d2e5",
       "domain_letter": "K",
       "persisted_at": "2026-12-27T12:59:20.670Z"
+    },
+    "rule-16164": {
+      "learning_id": "rule-16164",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16164,
+      "title": "re-attest the history baseline for openai_responses_ws.rs",
+      "source_url": "https://github.com/yvgude/lean-ctx",
+      "source_version": "63e2a9ba",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-27T13:43:23.208Z"
+    },
+    "candidate_directive-re-attest-the-history-baseline-for-openai_responses_ws-rs": {
+      "item_id": "candidate_directive-re-attest-the-history-baseline-for-openai_responses_ws-rs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FCO6-re-attest-the-history-baseline-for-openai_responses_ws-rs.md",
+      "title": "re-attest the history baseline for openai_responses_ws.rs",
+      "repository": "yvgude/lean-ctx",
+      "source_version": "63e2a9ba",
+      "content_hash": "282c51ac7d0f5b391a39cb071b2c111e7db7090e8a07d402234574f19b782262",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-27T13:43:24.391Z"
+    },
+    "rule-16165": {
+      "learning_id": "rule-16165",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16165,
+      "title": "report total_matches in --json without --flag",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "404d7c34",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-27T13:43:38.238Z"
+    },
+    "candidate_directive-report-total_matches-in-json-without-flag": {
+      "item_id": "candidate_directive-report-total_matches-in-json-without-flag",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FO4H-report-total_matches-in-json-without-flag.md",
+      "title": "report total_matches in --json without --flag",
+      "repository": "dathere/qsv",
+      "source_version": "404d7c34",
+      "content_hash": "dc8757d51dbdda050ca5d454a283133fd96f319b02487ea7588df509acd2c09e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-27T13:43:39.235Z"
+    },
+    "candidate_directive-security-re-attest-the-history-baseline-for-openai_responses_ws-rs": {
+      "item_id": "candidate_directive-security-re-attest-the-history-baseline-for-openai_responses_ws-rs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FRY0-security-re-attest-the-history-baseline-for-openai_responses_ws-rs.md",
+      "title": "security: re-attest the history baseline for openai_responses_ws.rs",
+      "repository": "yvgude-lean-ctx-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bc5b97699c89220eb0eceb9ff4428b8329598b11980aa84e65a639076def2a3e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-27T13:43:44.186Z"
+    },
+    "candidate_directive-searchset-report-total_matches-in-json-without-flag": {
+      "item_id": "candidate_directive-searchset-report-total_matches-in-json-without-flag",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FVT6-searchset-report-total_matches-in-json-without-flag.md",
+      "title": "searchset): report total_matches in --json without --flag",
+      "repository": "dathere-qsv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "94574657d16d4ea6cbf4061ea4eec20ff9c337e2e3168b1a1c66199f1f7d02aa",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-27T13:43:49.196Z"
     }
   },
   "ai-builder-brain": {

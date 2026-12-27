@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261224-19M4",
-    "timestamp": "2026-12-24T20:13:21.004Z",
-    "repository": "axoviq-ai/synthadoc",
-    "learningId": "learn-github-axoviq-ai-synthadoc",
-    "contentHash": "48d430d8a0a18c3289a90aa62a201869feab6166c8fa5c181e6d709566ebdb3c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-1BTS",
-    "timestamp": "2026-12-24T20:13:23.872Z",
-    "repository": "mudler/locate-anything.cpp-gguf",
-    "learningId": "learn-huggingface-mudler-locate-anything-cpp-gguf",
-    "contentHash": "2947728ea6f72f06d8b3c3ca83ad06f45dc301deb09a7480a7876a3f407ca758",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-1GZX",
-    "timestamp": "2026-12-24T20:13:30.573Z",
-    "repository": "mikepenz/AboutLibraries",
-    "learningId": "learn-github-mikepenz-aboutlibraries",
-    "contentHash": "f215c1623b7dc4ad284fd6f1997dd1391a44b42b891c55ba8ce868daae8abee4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261224-1JN1",
     "timestamp": "2026-12-24T20:13:33.997Z",
     "repository": "envoyproxy/envoy",
@@ -7492,6 +7447,51 @@
     "contentHash": "38588bbc8fe5173c0ebffd3b54da7709c05704d3630c6612d0e42bc8077e7499",
     "status": "VERIFIED",
     "promotedRulesCount": 2,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-FBAG",
+    "timestamp": "2026-12-27T13:43:22.600Z",
+    "repository": "google/gemma-4-26B-A4B-it",
+    "learningId": "learn-huggingface-google-gemma-4-26b-a4b-it",
+    "contentHash": "3578bb68ff034ade2775e88cbd1abb5dfe857b7d7e297315f0f2a8773b7b2ade",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-FCA1",
+    "timestamp": "2026-12-27T13:43:23.881Z",
+    "repository": "yvgude/lean-ctx",
+    "learningId": "learn-github-yvgude-lean-ctx",
+    "contentHash": "3f35f9e12b91fdcf9713dd121eba636068e07db5f7d4c6f42677366ee7d6437d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-FNR9",
+    "timestamp": "2026-12-27T13:43:38.757Z",
+    "repository": "dathere/qsv",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "0840172001cafc712303557d39543cf547eb2335d617859cee900496c99a13ad",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

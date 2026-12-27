@@ -22230,3 +22230,6 @@ Every entry in this ledger must capture:
 | `learn-github-ydb-platform-ydb` | `https://github.com/ydb-platform/ydb` | `047aae2c` | Multi-dimensional audit evidence | 2026-12-27T12:41:17.132Z |
 | `learn-huggingface-nomic-ai-nomic-embed-text-v1-5` | `https://huggingface.co/nomic-ai/nomic-embed-text-v1.5` | `hf-nomic-a` | Multi-dimensional audit evidence | 2026-12-27T12:58:43.152Z |
 | `learn-dom-f-6297908e` | `project://hf-nomic-ai-nomic-embed-text-v1.5` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-nomic-ai-nomic-embed-text-v1.5-learnings.md` | 2026-12-27T12:59:18.801Z |
+| `learn-huggingface-google-gemma-4-26b-a4b-it` | `https://huggingface.co/google/gemma-4-26B-A4B-it` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-27T13:43:22.606Z |
+| `learn-github-yvgude-lean-ctx` | `https://github.com/yvgude/lean-ctx` | `63e2a9ba` | Multi-dimensional audit evidence | 2026-12-27T13:43:23.887Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `404d7c34` | Multi-dimensional audit evidence | 2026-12-27T13:43:38.762Z |

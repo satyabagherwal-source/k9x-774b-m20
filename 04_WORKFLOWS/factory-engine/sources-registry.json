@@ -66,8 +66,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-27T12:58:47.343Z",
-    "lastVerified": "2026-12-27T12:58:47.343Z",
+    "lastChecked": "2026-12-27T13:43:43.161Z",
+    "lastVerified": "2026-12-27T13:43:43.161Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -130,12 +130,12 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-27T11:39:33.992Z",
-    "lastVerified": "2026-12-27T11:39:33.992Z",
+    "lastChecked": "2026-12-27T13:43:36.703Z",
+    "lastVerified": "2026-12-27T13:43:36.703Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
-    "contentHash": "90cb466cc78126d04fbdc77498ed03019a66384260e0c774ac176837526d31ea",
+    "contentHash": "0840172001cafc712303557d39543cf547eb2335d617859cee900496c99a13ad",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
@@ -193,9 +193,9 @@
   "microsoft-agent-governance-toolkit": {
     "name": "agent-governance-toolkit",
     "officialUrl": "https://github.com/microsoft/agent-governance-toolkit",
-    "lastChecked": "2026-12-27T03:33:56.335Z",
+    "lastChecked": "2026-12-27T13:43:28.782Z",
     "revisionIdentifier": "fff735d1",
-    "lastVerified": "2026-12-27T03:33:56.335Z"
+    "lastVerified": "2026-12-27T13:43:28.782Z"
   },
   "pathwaycom-llm-app": {
     "name": "llm-app",
@@ -5350,5 +5350,60 @@
     "lastChecked": "2026-12-27T12:57:44.543Z",
     "revisionIdentifier": "2046b05e",
     "lastVerified": "2026-12-27T12:57:44.543Z"
+  },
+  "yvgude-lean-ctx": {
+    "name": "yvgude/lean-ctx",
+    "officialUrl": "https://github.com/yvgude/lean-ctx",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-27T13:43:21.633Z",
+    "lastVerified": "2026-12-27T13:43:21.633Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-yvgude-lean-ctx",
+    "contentHash": "3f35f9e12b91fdcf9713dd121eba636068e07db5f7d4c6f42677366ee7d6437d",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-google-gemma-4-26b-a4b-it": {
+    "name": "google/gemma-4-26B-A4B-it",
+    "officialUrl": "https://huggingface.co/google/gemma-4-26B-A4B-it",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-27T13:43:21.329Z",
+    "lastVerified": "2026-12-27T13:43:21.329Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-google-gemma-4-26b-a4b-it",
+    "contentHash": "3578bb68ff034ade2775e88cbd1abb5dfe857b7d7e297315f0f2a8773b7b2ade",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "resocoder-flutter-tdd-clean-architecture-course": {
+    "name": "flutter-tdd-clean-architecture-course",
+    "officialUrl": "https://github.com/ResoCoder/flutter-tdd-clean-architecture-course",
+    "lastChecked": "2026-12-27T13:43:24.258Z",
+    "revisionIdentifier": "6c515614",
+    "lastVerified": "2026-12-27T13:43:24.258Z"
+  },
+  "someengineering-fixinventory": {
+    "name": "fixinventory",
+    "officialUrl": "https://github.com/someengineering/fixinventory",
+    "lastChecked": "2026-12-27T13:43:26.466Z",
+    "revisionIdentifier": "298d940a",
+    "lastVerified": "2026-12-27T13:43:26.466Z"
+  },
+  "olric-data-olric": {
+    "name": "olric",
+    "officialUrl": "https://github.com/olric-data/olric",
+    "lastChecked": "2026-12-27T13:43:31.282Z",
+    "revisionIdentifier": "f38ce84e",
+    "lastVerified": "2026-12-27T13:43:31.282Z"
   }
 }

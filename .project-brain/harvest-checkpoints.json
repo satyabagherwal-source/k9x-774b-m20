@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-27T12:58:43.162Z",
+  "last_updated": "2026-12-27T13:43:38.773Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1565,14 +1565,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-google-gemma-4-26b-a4b-it",
-      "content_hash": "c5b56bd1c088d83332b0c666eda9d7b218d2c224ba83fd7aae91ee7dc71bae61",
-      "verified_at": "2026-12-24T16:54:35.646Z",
+      "content_hash": "3578bb68ff034ade2775e88cbd1abb5dfe857b7d7e297315f0f2a8773b7b2ade",
+      "verified_at": "2026-12-27T13:43:22.617Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T16:54:35.646Z"
+      "last_updated": "2026-12-27T13:43:22.617Z"
     },
     "intfloat/multilingual-e5-small": {
       "repository": "intfloat/multilingual-e5-small",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "90cb466cc78126d04fbdc77498ed03019a66384260e0c774ac176837526d31ea",
-      "verified_at": "2026-12-27T11:39:35.767Z",
+      "content_hash": "0840172001cafc712303557d39543cf547eb2335d617859cee900496c99a13ad",
+      "verified_at": "2026-12-27T13:43:38.773Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T11:39:35.767Z"
+      "last_updated": "2026-12-27T13:43:38.773Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -9471,14 +9471,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-yvgude-lean-ctx",
-      "content_hash": "ddd4e46ebd2dd81c33405428424f61ab34f8a88b3ee76f7db32cf7171197ec32",
-      "verified_at": "2026-12-24T18:02:53.750Z",
+      "content_hash": "3f35f9e12b91fdcf9713dd121eba636068e07db5f7d4c6f42677366ee7d6437d",
+      "verified_at": "2026-12-27T13:43:23.898Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T18:02:53.750Z"
+      "last_updated": "2026-12-27T13:43:23.898Z"
     },
     "gkd-kit/gkd": {
       "repository": "gkd-kit/gkd",
