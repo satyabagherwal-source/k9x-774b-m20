@@ -22243,3 +22243,6 @@
 | `CYCLE-2026-12-27-PROJ-EVOLVE` | `2026-12-27T20:04:28.371Z` | `nucleoidai-nucleoid` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-C1BB1715` [Domain D] | Yes (`df7c2178...`) |
 | `CYCLE-20261227-II8W` | `2026-12-27T20:17:46.208Z` | `autotrust/GEV-26B-Decide` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-gev-26b-decide-learnings.md` | Yes (`b03b4a5b...`) |
 | `CYCLE-20261227-IJUT` | `2026-12-27T20:17:48.293Z` | `restatedev/restate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16187` | Yes (`4e3eebf1...`) |
+| `CYCLE-20261227-555G` | `2026-12-27T20:35:22.324Z` | `google/embeddinggemma-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-embeddinggemma-2-learnings.md` | Yes (`06a47ec7...`) |
+| `CYCLE-20261227-5DPE` | `2026-12-27T20:35:33.410Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16188` | Yes (`808ab832...`) |
+| `CYCLE-20261227-5H3K` | `2026-12-27T20:35:37.808Z` | `Open-Source-Legal/OpenContracts` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16189` | Yes (`cdbb4d6e...`) |

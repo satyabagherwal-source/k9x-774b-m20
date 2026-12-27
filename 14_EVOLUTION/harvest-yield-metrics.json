@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T20:17:48.306Z",
-  "total_cycles_completed": 20861,
-  "total_learnings_persisted": 20861,
-  "total_rules_promoted": 17506,
+  "last_updated": "2026-12-27T20:35:37.819Z",
+  "total_cycles_completed": 20864,
+  "total_learnings_persisted": 20864,
+  "total_rules_promoted": 17508,
   "history": [
-    {
-      "timestamp": "2026-12-26T17:24:21.907Z",
-      "repository": "fjall-rs/fjall",
-      "learningId": "learn-github-fjall-rs-fjall",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-26T17:24:34.936Z",
-      "repository": "databendlabs/databend",
-      "learningId": "learn-github-databendlabs-databend",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-26T18:23:26.547Z",
-      "repository": "orcarouter/OrcaSAQ-2-27B",
-      "learningId": "learn-huggingface-orcarouter-orcasaq-2-27b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-26T18:23:28.798Z",
       "repository": "fallow-rs/fallow",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-27T20:17:48.306Z",
       "repository": "restatedev/restate",
       "learningId": "learn-github-restatedev-restate",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T20:35:22.335Z",
+      "repository": "google/embeddinggemma-2",
+      "learningId": "learn-huggingface-google-embeddinggemma-2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T20:35:33.420Z",
+      "repository": "dosco/deeporg",
+      "learningId": "learn-github-dosco-deeporg",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T20:35:37.819Z",
+      "repository": "Open-Source-Legal/OpenContracts",
+      "learningId": "learn-github-open-source-legal-opencontracts",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

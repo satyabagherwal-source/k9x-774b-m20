@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-27T20:18:02.544Z",
+  "last_updated": "2026-12-27T20:35:47.006Z",
   "total_records": 4904,
   "domains": {
     "A": {
@@ -19672,8 +19672,8 @@
       "title": "Research & Knowledge Intelligence: google/embeddinggemma-2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-embeddinggemma-2-research-knowledge-intelligence-google-embeddinggemma.md",
       "repository": "google/embeddinggemma-2",
-      "content_hash": "96ea58dafb88d32535bc5331cc73f3f78d6af2da200709557b088492cf822589",
-      "created_at": "2026-12-24T21:07:50.297Z"
+      "content_hash": "65e6b579f621feee4caf4257e2e92dfd9a5464239062b3268551fc0209cdf3e2",
+      "created_at": "2026-12-27T20:35:22.728Z"
     },
     "domain_intelligence-architecture-intelligence-astral-sh-uv-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-astral-sh-uv-core-invariants",
@@ -19759,8 +19759,8 @@
       "title": "Research & Knowledge Intelligence: hf-google-embeddinggemma-2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-embeddinggemma-2-learnings-research-knowledge-intelligence-hf-google-e.md",
       "repository": "hf-google-embeddinggemma-2-learnings",
-      "content_hash": "c268c160dc2db9f652dba17f871006d25d571a8207477c5bc2019f1458cedf7a",
-      "created_at": "2026-12-24T21:08:10.159Z"
+      "content_hash": "abf25b40d91bfb006b355d3694410325fac9ca7dab28d5e3958ee0f29d231203",
+      "created_at": "2026-12-27T20:35:42.899Z"
     },
     "domain_intelligence-technical-construction-intelligence-callstack-agent-device-learnings-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-callstack-agent-device-learnings-core-invari",
@@ -38745,8 +38745,8 @@
       "title": "Search & Distribution Intelligence: Open-Source-Legal/OpenContracts Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-open-source-legal-opencontracts-search-distribution-intelligence-open-source-leg.md",
       "repository": "Open-Source-Legal/OpenContracts",
-      "content_hash": "c2f4ed35598cb1a2189998c4505b30ab859b54c2160dc61eca7e3fdd440c978e",
-      "created_at": "2026-12-24T21:08:06.199Z"
+      "content_hash": "500f614c48343c4cc873817aba16cdbf121d9504fba035b05b9d997f03ba0bfc",
+      "created_at": "2026-12-27T20:35:38.580Z"
     },
     "domain_intelligence-search-distribution-intelligence-open-source-legal-opencontracts-learnings-core-": {
       "record_id": "domain_intelligence-search-distribution-intelligence-open-source-legal-opencontracts-learnings-core-",
@@ -38754,8 +38754,8 @@
       "title": "Search & Distribution Intelligence: open-source-legal-opencontracts-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-open-source-legal-opencontracts-learnings-search-distribution-intelligence-open-.md",
       "repository": "open-source-legal-opencontracts-learnings",
-      "content_hash": "c2730f5d04441b2bfc2c0df4a6985f01c59a0766dcbfb04a240cd635f460ef20",
-      "created_at": "2026-12-24T21:08:45.922Z"
+      "content_hash": "8a3104cbab71e3ff90f4f1d8ea3397ba2cf1fe21a9d30681f844e2ed5f5176f5",
+      "created_at": "2026-12-27T20:35:47.006Z"
     },
     "domain_intelligence-architecture-intelligence-sentinel7-h3-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-sentinel7-h3-core-invariants",
@@ -41606,10 +41606,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "repository": "dosco/deeporg",
-      "content_hash": "a30bd59b84cb048c353798401370351e198361c5018e4a603beae7d703283d05",
-      "created_at": "2026-12-27T00:21:13.604Z"
+      "content_hash": "954e1f067b4566ca0220e07b3c4e931d22050f98fb64c3fed025e34f85ef7e3e",
+      "created_at": "2026-12-27T20:35:34.239Z"
     },
     "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants",
@@ -41834,8 +41834,8 @@
       "title": "Research & Knowledge Intelligence: dosco-deeporg-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-learnings-research-knowledge-intelligence-dosco-deeporg-learnings-.md",
       "repository": "dosco-deeporg-learnings",
-      "content_hash": "b7da22c9e3004b0ecf18b0cddc1fbaa9a14afa7b082222016742bb7a2febdf8f",
-      "created_at": "2026-12-26T04:49:53.344Z"
+      "content_hash": "f7c8432fafc8b45403b7bd12a145b72a3a14d86eed0966317e76e094bf237bb0",
+      "created_at": "2026-12-27T20:35:44.370Z"
     },
     "domain_intelligence-research-knowledge-intelligence-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensor": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensor",

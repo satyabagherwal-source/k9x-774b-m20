@@ -665,8 +665,8 @@
     "sourceUrl": "https://huggingface.co/google/embeddinggemma-2",
     "sourceVersion": "hf-google-embeddinggemma-2",
     "license": "Open-Source",
-    "contentHash": "3ac0bbe7e2889bd7f10320fff964fa6ee6d19e74803db01dd9ed6668fda2b9d2",
-    "lastHarvestedAt": "2026-12-24T21:07:49.903Z",
+    "contentHash": "06a47ec795ab7aad63b356b6a83080f9cb6711543bd43ad89cf6aef0ed4d22d7",
+    "lastHarvestedAt": "2026-12-27T20:35:22.329Z",
     "learningId": "learn-huggingface-google-embeddinggemma-2"
   },
   "hf-unsloth-embeddinggemma-2-gguf": {
@@ -6323,10 +6323,10 @@
     "repository": "Open-Source-Legal/OpenContracts",
     "platform": "github",
     "sourceUrl": "https://github.com/Open-Source-Legal/OpenContracts",
-    "sourceVersion": "cf89d14b",
+    "sourceVersion": "ac8e7494",
     "license": "MIT",
-    "contentHash": "2bba00fb822da27c8fa24b65fb2771866e9cf389a14fe7dc96346273d730d9ed",
-    "lastHarvestedAt": "2026-12-24T21:08:05.464Z",
+    "contentHash": "cdbb4d6e14153b8ebde34d5532f014f51037523d17b4d273677940fd1137ae1e",
+    "lastHarvestedAt": "2026-12-27T20:35:37.813Z",
     "learningId": "learn-github-open-source-legal-opencontracts"
   },
   "fastapi-fastapi": {
@@ -13123,10 +13123,10 @@
     "repository": "dosco/deeporg",
     "platform": "github",
     "sourceUrl": "https://github.com/dosco/deeporg",
-    "sourceVersion": "e25520d8",
+    "sourceVersion": "f628a5ae",
     "license": "Apache-2.0",
-    "contentHash": "a3a68cfdd40210c24238d926b61e24a53352ba3ba46cf17f0af7f431313b3790",
-    "lastHarvestedAt": "2026-12-26T04:49:47.028Z",
+    "contentHash": "808ab832779577e0e0daeb908ce8bc53d0bdd494940ae81974ed58372f018d72",
+    "lastHarvestedAt": "2026-12-27T20:35:33.414Z",
     "learningId": "learn-github-dosco-deeporg"
   },
   "hf-openai-clip-vit-large-patch14": {

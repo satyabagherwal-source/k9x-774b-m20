@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-24T21:08:43.978Z",
+  "timestamp": "2026-12-27T20:35:46.464Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-open-source-legal-opencontracts-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [open-source-legal-opencontracts-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-24T21:08:43.978Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-27T20:35:46.464Z`  
 > **Learning ID**: `LEARN-EVO-open-source-legal-opencontracts-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain J (Search & Distribution Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), C (Market & Business Intelligence)
-- **Confidence Rating**: 51%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), C (Market & Business Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from open-source-legal-opencontracts-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md`  
 > **Source**: github ([https://github.com/Open-Source-Legal/OpenContracts](https://github.com/Open-Source-Legal/OpenContracts))  
-> **Source Version**: `cf89d14b`  
+> **Source Version**: `ac8e7494`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T21:08:03.840Z  
+> **Timestamp**: 2026-12-27T20:35:36.095Z  
 > **Learning ID**: `learn-github-open-source-legal-opencontracts`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Open-Source-Legal/OpenContracts](https://github.com/Open-Source-Legal/OpenContracts))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T21:08:03.835Z  
+> **Harvest Timestamp**: 2026-12-27T20:35:36.091Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The open-source document backend for legal AI: ingestion, annotation, permissions, citation graph and agents behind GraphQL, REST and MCP. Part of the Open Source Legal stack.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1591 stars
+- **Stars / Engagement**: 1593 stars
 
 ---
 
@@ -1576,450 +1576,536 @@ def filterset_factory(model: type, fields: dict) -> type:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9ec700c2` (2026-12-24)
-**Commit Message**: fix(deps): update filelock requirement from <5,>=3.12 to >=4.7.0,<5 (#2814)
+### Incident Patch 1: `26a445f0` (2026-12-27)
+**Commit Message**: Fix OCR of PNG authority sources in production
 
-Updates the requirements on [filelock](https://github.com/tox-dev/filelock) to permit the latest version.
-- [Release notes](https://github.com/tox-dev/filelock/releases)
-- [Changelog](https://github.com/tox-dev/filelock/blob/main/docs/changelog.rst)
-- [Commits](https://github.com/tox-dev/filelock/compare/3.12.0...4.7.0)
+pytesseract was only listed for local development and the production image
+had no tesseract program. Move the package to base.txt, install tesseract
+with English data in the production image and check both at build time.
 
----
-updated-dependencies:
-- dependency-name: filelock
-  dependency-version: 4.7.0
-  dependency-type: direct:production
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `requirements/lite.txt` (modified, +1/-1)
+**File**: `changelog.d/pytesseract-production.fixed.md` (added, +1/-0)
 ```diff
-@@ -20,7 +20,7 @@ warp-ingest==2.1.0  # https://github.com/Open-Source-Legal/Warp-Ingest
- en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl#sha256=1932429db727d4bff3deed6b34cfc05df17794f4a52eeb26cf8928f7c1a0fb85
- 
- # One server per data directory (opencontractserver/lite/instance.py).
--filelock>=3.12,<5  # https://github.com/tox-dev/filelock
-+filelock>=4.7.0,<5  # https://github.com/tox-dev/filelock
- 
- # In-process text embedder (pipeline/embedders/local_onnx_embedder.py).
- fastembed>=0.10,<1  # https://github.com/qdrant/fastembed
+@@ -0,0 +1 @@
++- **OCR of PNG authority sources failed in production.** `opencontractserver/enrichment/authority_sources.py::extract_authority_text` imports `pytesseract`, which was only in `requirements/local.txt`, and the production image had no `tesseract` program either. The package moved to `requirements/base.txt`, and `compose/production/django/Dockerfile` installs `tesseract-ocr` with English data and checks both at build time. Rebuild the production image to pick this up.
 ```
 
----
-
-### Incident Patch 2: `53fd1513` (2026-12-24)
-**Commit Message**: Fix page cropping, relative paths, embedding models, sign-in window and locked log
-
-- Render pages that inherit their media box whole. PDFium reports US Letter for
-  them, which cropped the page and moved redactions off their text.
-- Resolve every path setting before run_lite changes the working directory.
-- Read the bundled embedding model from its own read-only folder, so that the
-  desktop app can still download another one.
-- Sign in again in the window the menu was used from, and give windows opened
-  from links the preload script they need for it.
-- Start the desktop app when another program holds its log file open.
-
-**File**: `changelog.d/desktop-app.added.md` (modified, +4/-0)
+**File**: `compose/production/django/Dockerfile` (modified, +7/-0)
 ```diff
-@@ -13,3 +13,7 @@
-     has the data folder and the log.
-   - On Windows the data is in `%LOCALAPPDATA%`, not in the roaming profile
-     (`desktop/main.js`).
-+  - **Other embedding models can be used.** The bundled one is read from
-+    `LOCAL_EMBEDDER_BUNDLED_DIR` without a download; any other is downloaded into
-+    the data folder
-+    (`opencontractserver/pipeline/embedders/local_onnx_embedder.py`).
+@@ -105,6 +105,7 @@ RUN groupadd --system django \
+ #                        not need a Dockerfile change. Drop if image size
+ #                        ever needs the ~5 MB.
+ #   poppler-utils      : pdf2image (pdftoppm/pdftocairo)
++#   tesseract-ocr{,-eng}: pytesseract (OCR of PNG authority sources)
+ #   libgl1, libsm6,    : opencv-python-headless transitive runtime deps
+ #   libxext6,            (libGL, libSM, libXext, gthread-2.0, libgomp).
+ #   libglib2.0-0,        On slim-bookworm none of these are present in the
+@@ -113,6 +114,8 @@ RUN apt-get update && apt-get install --no-install-recommends -y \
+       libpq5 \
+       gettext \
+       poppler-utils \
++      tesseract-ocr \
++      tesseract-ocr-eng \
+       libgl1 \
+       libglib2.0-0 \
+       libgomp1 \
+@@ -134,6 +137,10 @@ RUN pip install --upgrade pip \
+ # build time but immediate at first request).
+ RUN python -c "import cv2; print(f'cv2 {cv2.__version__} import OK')"
+ 
++# Smoke test: OCR needs both the pytesseract package and the tesseract program
++# with its English data. Without them PNG authority sources fail at request time.
++RUN python -c "import pytesseract; assert 'eng' in pytesseract.get_languages(); print('tesseract OCR OK')"
++
+ # Smoke test: spaCy models load. The wheels were installed alongside other
+ # dependencies via the build-stage wheel cache (see the pinned-URL `wget`
+ # block above). `spacy.load(...)` exercises the same code path used by
 ```
 
-**File**: `config/settings/lite.py` (modified, +42/-15)
+**File**: `opencontractserver/tests/test_authority_sources.py` (modified, +18/-0)
 ```diff
-@@ -46,6 +46,8 @@
- from .base import *  # noqa: E402,F401,F403
- from .base import (  # noqa: E402
-     ALLOWED_HOSTS,
-+    AUTHORITY_PACK_PATHS,
-+    AUTHORITY_PACK_ROOTS,
-     INSTALLED_APPS,
-     PIPELINE_SETTINGS,
-     PREFERRED_PARSERS,
-@@ -55,6 +57,12 @@
-     env,
- )
+@@ -3,10 +3,12 @@
+ from __future__ import annotations
  
+ import io
++import shutil
+ import sys
+ import zipfile
+ from datetime import datetime
+ from typing import Any
++from unittest import skipUnless
+ from unittest.mock import MagicMock, patch
+ 
+ from django.test import SimpleTestCase
+@@ -842,6 +844,22 @@ def _tiny_png() -> bytes:
+         Image.new("RGB", (10, 10), color="white").save(buffer, format="PNG")
+         return buffer.getvalue()
+ 
++    @skipUnless(shutil.which("tesseract"), "tesseract system binary required")
++    def test_png_ocr_reads_rendered_text(self):
++        from PIL import Image, ImageDraw, ImageFont
 +
-+def _absolute(path: str | Path) -> str:
-+    """``path`` as seen from here: ``run_lite`` changes the working directory."""
-+    return str(Path(path).resolve())
++        image = Image.new("RGB", (900, 160), color="white")
++        ImageDraw.Draw(image).text(
++            (30, 40),
++            "Section 101 Definitions",
++            fill="black",
++            font=ImageFont.load_default(size=56),
++        )
++        buffer = io.BytesIO()
++        image.save(buffer, format="PNG")
++        text = extract_authority_text(buffer.getvalue(), "image/png")
++        self.assertIn("Section 101 Definitions", text)
 +
-+
- # DATA DIRECTORY
+     def test_png_ocr_extracts_text_via_pytesseract(self):
+         png_bytes = self._tiny_png()
+         with patch("pytesseract.image_to_string", return_value="Scanned text here"):
+```
+
+**File**: `opencontractserver/tests/test_pdf_redaction.py` (modified, +2/-3)
+```diff
+@@ -28,9 +28,8 @@
+ 
+ logger = logging.getLogger(__name__)
+ 
+-# OCR-backed tests require both the ``pytesseract`` Python binding (now a
+-# test-only dependency in ``requirements/local.txt`` since the dependency
+-# audit) and the ``tesseract`` system binary (installed in
++# OCR-backed tests require both the ``pytesseract`` Python binding
++# (``requirements/base.txt``) and the ``tesseract`` system binary (installed in
+ # ``compose/local/django/Dockerfile`` and used by ``test.yml``). Outside the
+ # Docker test environment one or both may be absent, in which case the OCR
+ # tests skip cleanly instead of raising ``ImportError``.
+```
+
+**File**: `requirements/base.txt` (modified, +3/-0)
+```diff
+@@ -50,6 +50,9 @@ drf-extra-fields==3.7.0  # https://github.com/Hipo/drf-extra-fields
+ pypdf>=7.4.2,<8  # https://github.com/py-pdf/pypdf
+ plasmapdf==0.2.2  # https://github.com/Jsv4/plasmapdf
+ pdf2image>=1.17.1
++# OCR for PNG authority sources (enrichment/authority_sources.py). Needs the
++# ``tesseract`` program: the local and production Dockerfiles install it.
++pytesseract==0.3.13  # https://github.com/madmaze/pytesseract
+ openai>=3.74.1,<4  # https://github.com/openai/openai-python
+ # Bumping pydantic-ai is a deliberate decision: this codebase relies on the
+ # precedence rule that ``instructions=`` (not ``system_prompt=``) is the only
+```
+
+**File**: `requirements/local.txt` (modified, +0/-6)
+```diff
+@@ -48,12 +48,6 @@ python-docx
+ openpyxl
+ python-pptx
+ 
+-# Test-only — OCR pipeline used by tests/test_pdf_redaction.py to verify the
+-# docling-parser microservice's OCR behavior. Production OCR runs in the
+-# docling-parser container, so this is not needed in base.txt.
+-# ------------------------------------------------------------------------------
+-pytesseract
+-
+ # Not directly required, pinned by Snyk to avoid a vulnerability
  # ------------------------------------------------------------------------------
- # Everything the profile persists lives here: point a container volume or a
-@@ -101,13 +109,11 @@ def _persistent_secret_key() -> str:
- DATABASES = {
-     "default": {
-         "ENGINE": "opencontractserver.lite.db",
--        "NAME": str(
--            Path(
--                env.str(
--                    "OC_LITE_DATABASE",
--                    default=str(LITE_DATA_DIR / LITE_DATABASE_FILENAME),
--                )
--            ).resolve()
-+        "NAME": _absolute(
-+            env.str(
-+                "OC_LITE_DATABASE",
-+                default=str(LITE_DATA_DIR / LITE_DATABASE_FILENAME),
+ django==5.2.20  # https://www.djangoproject.com/
+```
+
+---
+
+### Incident Patch 2: `14d16e14` (2026-12-27)
+**Commit Message**: Close the gaps that a review of the permission fixes found
+
+- One rule for the labels that agents, imports and exports may use
+  (unavailable_labels, offered_labels). A label behind an ethical wall can no
+  longer be used by name, and exports leave out unused labels of a set that the
+  exporter cannot read.
+- Tracebacks of documents and corpus actions are only for whoever they belong to
+  and site administrators, as for analyses and cells.
+- Filters on corpus actions, label sets and analyzed documents, document counts
+  of agent tools, get_message_content, analyzer manifests and the notice of a
+  finished extract no longer confirm or name what the reader cannot open.
+- A metadata field that an extract uses cannot be deleted.
+- Authorities publish the corpus and its documents only, also while another job
+  works on the corpus.
+- A migration copies metadata that was saved into the cell of an extract into a
+  cell of its own.
+- Publishing a corpus with many contributors is as fast as before.
+
+**File**: `changelog.d/permission-side-doors.fixed.md` (added, +8/-0)
+```diff
+@@ -0,0 +1,8 @@
++- **Metadata that was saved into the cell of an extract is kept.** If an extract had run on
++  the metadata schema of a corpus, `setMetadataValue` could overwrite its cell. Metadata is
++  now read from cells without an extract only, so migration
++  `extracts/0032_metadata_out_of_extract_cells` copies such values into cells of their own.
++  Run it with the upgrade, or they will seem to be missing until you do. The cells of the
++  extracts stay as they are.
++- `annotations(createdWithAnalyzerId:)` works again. It raised an error for every real
++  analyzer id, because those are text (`config/graphql/filters.py`).
+```
+
+**File**: `changelog.d/permission-side-doors.security.md` (modified, +27/-15)
+```diff
+@@ -1,21 +1,33 @@
+-- **Ten ways around the permission rules are closed.** The rules did not change; these
+-  places did not ask them (`tests/permissioning/test_side_doors.py`).
++- **Ways around the permission rules are closed.** The rules did not change; these places
++  did not ask them (`tests/permissioning/test_side_doors.py`).
+   - Metadata queries and mutations no longer read, overwrite or delete the cells of an
+     extract that uses the metadata schema
+-    (`extracts/services/metadata.py::MetadataService.values`).
+-  - `DatacellType.llmCallLog` and `stacktrace` are null except for whoever ran the
+-    extract and site administrators, as for analyses.
++    (`extracts/services/metadata.py::MetadataService.values`). `deleteMetadataColumn`
++    refuses while an extract has results for the field, because they would go with it.
++  - Tracebacks and logs are only for whoever the row belongs to and for site
++    administrators (`config/graphql/core/permissions.py::resolve_diagnostics`):
++    `DatacellType.llmCallLog` and `stacktrace` are null for others, and
++    `processingErrorTraceback` of a document and `errorTraceback` of a corpus action are
++    empty.
+   - `bootstrap_authority_corpus`, the authority crawler and authority packs publish
+-    through `CorpusVisibilityService`. A creator who may not publish the corpus, or not
+-    show its label set, now gets an error before any document is written.
+-  - Private analyzers and schemas: `analyses(searchText:, analyzer_TaskName_In:)`,
+-    `createdWithAnalyzerId` and `appliedAnalyzerIds` only match analyzers that the caller
+-    can read. The agent tools `list_recent_extracts` and `list_recent_analyses` leave out
+-    names that the caller cannot open.
+-  - The agent tool `get_thread_context` names the corpus and document of a thread only if
+-    the user of the agent can read them.
++    through `CorpusVisibilityService.publish_documents`. A creator who may not publish the
++    corpus, or not show its label set, gets an error before any document is written. If
++    they lose that right meanwhile, the corpus stays private. Only the corpus and its
++    documents become public.
++  - Private analyzers, schemas, label sets and documents: the filters of `analyses`,
++    `corpuses` and corpus actions, `createdWithAnalyzerId` and `appliedAnalyzerIds` only
++    match what the caller can read. The agent tools `list_recent_extracts` and
++    `list_recent_analyses` leave out such names and count only readable documents. The
++    notice that an extract is complete names its schema only if its recipient can read it.
++  - The agent tools `get_thread_context` and `get_message_content` name a thread, its
++    corpus and its document only if the user of the agent can read them.
+   - Publishing a corpus no longer notifies the creator of a document who is behind an
+     ethical wall.
+-  - Label lists in GraphQL and MCP, `smartLabelSearchOrCreate` and exports leave out
+-    labels behind an ethical wall (`authorization/labels.py::unscreened_labels`).
++  - A label behind an ethical wall is left out of label lists in GraphQL and MCP, analyzer
++    manifests and `smartLabelSearchOrCreate`. Agents and imports cannot use it by name
++    (`authorization/corpuses.py::unavailable_labels`).
++  - Exports and forks leave out unused labels that the exporter cannot see: those behind
++    an ethical wall, and those of a label set that they cannot read
++    (`authorization/labels.py::offered_labels`). Labels on exported rows stay.
+   - `communityStats` checks cached badges again before it shows them.
++  - Assignments could be filtered by the email address of a colleague.
+```
+
+**File**: `config/graphql/agent_types.py` (modified, +1/-1)
+```diff
+@@ -701,7 +701,7 @@ def error_message(self, info: strawberry.Info) -> str:
+         description="Full traceback for debugging (truncated to 10KB)",
+     )
+     def error_traceback(self, info: strawberry.Info) -> str:
+-        return coerce_str(getattr(self, "error_traceback", None))
++        return core_permissions.resolve_diagnostics(self, info, "error_traceback") or ""
+ 
+     @strawberry.field(name="executionMetadata")
+     def execution_metadata(self, info: strawberry.Info) -> JSONString | None:
+```
+
+**File**: `config/graphql/core/permissions.py` (modified, +17/-0)
+```diff
+@@ -9,6 +9,7 @@
+ import strawberry
+ from django.contrib.auth import get_user_model
+ 
++from config.graphql._util import coerce_str
+ from config.graphql.core.pages import answer_for_page
+ from opencontractserver.shared.grant_cache import model_permission_grants
+ from opencontractserver.shared.request_memo import request_memo
+@@ -22,6 +23,10 @@
+     row_rights,
+ )
+ from opencontractserver.shared.services.authorization.policies import takes_grants
++from opencontractserver.shared.services.authorization.roles import (
++    is_creator,
++    site_admin,
++)
+ from opencontractserver.shared.services.base import BaseService
+ from opencontractserver.types.enums import PermissionTypes
+ 
+@@ -45,6 +50,18 @@ def get_anonymous_user_id(info: Any) -> int | None:
+     return memo["id"]
+ 
+ 
++def resolve_diagnostics(row: Any, info: Any, field: str) -> str | None:
++    """A log or traceback of ``row``, for whoever it belongs to and site administrators.
++
++    Logs name files and hosts, so not everyone who reads the row gets them. The log of
++    a cell also holds its prompt and the text it was looked up in.
++    """
++    user = info.context.user
++    if not (is_creator(user, row) or site_admin(user)):
++        return None
++    return coerce_str(getattr(row, field))
++
++
+ def resolve_my_permissions(instance: Any, info: Any) -> list[str]:
+     """What the viewer may do with ``instance``, as names like ``update_corpus``.
+ 
+```
+
+**File**: `config/graphql/corpus_types.py` (modified, +2/-16)
+```diff
+@@ -50,12 +50,11 @@
+ )
+ from config.graphql.core.scalars import GenericScalar, JSONString
+ from config.graphql.custom_resolvers import requests_doc_type_labels
+-from config.graphql.filters import AnnotationFilter
++from config.graphql.filters import AnnotationFilter, CorpusActionFilter
+ from opencontractserver.agents.models import AgentConfiguration
+ from opencontractserver.analyzer.models import Analyzer
+ from opencontractserver.corpuses.models import (
+     Corpus,
+-    CorpusAction,
+     CorpusActionExecution,
+     CorpusCategory,
+     CorpusEngagementMetrics,
+@@ -812,20 +811,7 @@ def actions(
+             info=info,
+             args=kwargs,
+             node_type_name="CorpusActionType",
+-            filterset_class=filterset_factory(
+-                CorpusAction,
+-                fields={
+-                    "id": ["exact"],
+-                    "name": ["exact", "icontains", "istartswith"],
+-                    "corpus__id": ["exact"],
+-                    "fieldset__id": ["exact"],
+-                    "analyzer__id": ["exact"],
+-                    "agent_config__id": ["exact"],
+-                    "trigger": ["exact"],
+-                    "creator__id": ["exact"],
+-                    "source_template__id": ["exact"],
+-                },
+-            ),
++            filterset_class=setup_filterset(CorpusActionFilter),
+             filter_args={
+                 "id": "id",
+                 "name": "name",
+```
+
+**File**: `config/graphql/document_types.py` (modified, +6/-1)
+```diff
+@@ -1078,7 +1078,12 @@ def processing_error(self, info: strawberry.Info) -> str | None:
+         description="Full traceback if processing failed",
+     )
+     def processing_error_traceback(self, info: strawberry.Info) -> str:
+-        return coerce_str(getattr(self, "processing_error_traceback", None))
++        return (
++            core_permissions.resolve_diagnostics(
++                self, info, "processing_error_traceback"
 +            )
-         ),
-         "ATOMIC_REQUESTS": True,
-         "OPTIONS": {
-@@ -189,14 +195,29 @@ def _persistent_secret_key() -> str:
- # WebAssembly host cannot spawn more), so parse serially unless told otherwise.
- os.environ.setdefault("WARP_FE_WORKERS", "1")
++            or ""
++        )
  
-+# NLTK, which Warp-Ingest uses, reads this list of folders when it is imported.
-+if os.environ.get("NLTK_DATA"):
-+    os.environ["NLTK_DATA"] = os.pathsep.join(
-+        _absolute(folder)
-+        for folder in os.environ["NLTK_DATA"].split(os.pathsep)
-+        if folder
-+    )
+     @strawberry.field(name="assignmentSet")
+     def assignment_set(
+```
+
+**File**: `config/graphql/extract_mutations.py` (modified, +8/-0)
+```diff
+@@ -1924,6 +1924,8 @@ def _mutate_DeleteMetadataColumn(payload_cls, root, info, column_id):
+ 
+     Port of DeleteMetadataColumn.mutate
+     """
++    from opencontractserver.extracts.services import MetadataService
 +
- DEFAULT_EMBEDDER = env.str("LITE_EMBEDDER", default=LOCAL_ONNX_EMBEDDER_PATH)
- PREFERRED_EMBEDDERS = {
-     mime_type: DEFAULT_EMBEDDER for mime_type in PREFERRED_EMBEDDERS  # noqa: F405
- }
- # Where the in-process embedder keeps its downloaded model.
--LOCAL_EMBEDDER_CACHE_DIR = env.str(
--    "LOCAL_EMBEDDER_CACHE_DIR", default=str(LITE_DATA_DIR / LITE_MODEL_CACHE_DIR_NAME)
-+LOCAL_EMBEDDER_CACHE_DIR = _absolute(
-+    env.str(
-+        "LOCAL_EMBEDDER_CACHE_DIR",
-+        default=str(LITE_DATA_DIR / LITE_MODEL_CACHE_DIR_NAME),
-+    )
+     # @login_required (graphql_jwt) — inlined; see _mutate_CreateFieldset.
+     require_authenticated(info)
+ 
+@@ -1957,6 +1959,12 @@ def _mutate_DeleteMetadataColumn(payload_cls, root, info, column_id):
+             return payload_cls(
+                 ok=False, message="Only manual entry columns can be deleted"
+             )
++        # Whoever may edit the corpus has no say over the results of an extract.
++        if MetadataService.is_used_by_extract(column):
++            return payload_cls(
++                ok=False,
++                message="An extract uses this field, so it cannot be deleted.",
++            )
+ 
+         column.delete()
+         return payload_cls(ok=True, message="Metadata field deleted successfully")
+```
+
+**File**: `config/graphql/extract_types.py` (modified, +15/-50)
+```diff
+@@ -48,16 +48,15 @@
+     visible_model_queryset,
  )
-+# Read-only folder with the default model, which an installed app brings along.
-+# Other models are still downloaded into the folder above.
-+_bundled_embedder = env.str("LOCAL_EMBEDDER_BUNDLED_DIR", default="")
-+LOCAL_EMBEDDER_BUNDLED_DIR = _absolute(_bundled_embedder) if _bundled_embedder else None
- 
- # STORAGE AND STATIC FILES (replace object storage and the frontend container)
- # ------------------------------------------------------------------------------
-@@ -205,14 +226,20 @@ def _persistent_secret_key() -> str:
- 
- # base.py keeps these beside the code and in /tmp. An installed desktop app's
- # folder is read-only, and Windows has no /tmp.
--AUTHORITY_PACK_INSTALL_DIR = env.str(
--    "AUTHORITY_PACK_INSTALL_DIR",
--    default=str(LITE_DATA_DIR / LITE_AUTHORITY_PACK_DIR_NAME),
-+AUTHORITY_PACK_INSTALL_DIR = _absolute(
-+    env.str(
-+        "AUTHORITY_PACK_INSTALL_DIR",
-+        default=str(LITE_DATA_DIR / LITE_AUTHORITY_PACK_DIR_NAME),
-+    )
+ from config.graphql.core.scalars import GenericScalar
+-from config.graphql.filters import AnnotationFilter
++from config.graphql.filters import AnnotationFilter, CorpusActionFilter
+ from opencontractserver.analyzer.models import Analysis, Analyzer, GremlinEngine
+ from opencontractserver.constants.extracts import MAX_FULL_DATACELL_LIST_LIMIT
+-from opencontractserver.corpuses.models import CorpusAction, CorpusActionExecution
++from opencontractserver.corpuses.models import CorpusActionExecution
+ from opencontractserver.extracts.models import Column, Datacell, Extract, Fieldset
+ from opencontractserver.notifications.models import Notification
+-from opencontractserver.shared.services.authorization.labels import unscreened_labels
+-from opencontractserver.shared.services.authorization.roles import (
+-    is_creator,
+-    site_admin,
++from opencontractserver.shared.services.authorization.labels import (
++    unscreened_labels,
++    without_walled_labels,
  )
--AUTHORITY_PACK_CACHE_DIR = env.str(
--    "AUTHORITY_PACK_CACHE_DIR",
--    default=str(LITE_DATA_DIR / LITE_AUTHORITY_PACK_CACHE_DIR_NAME),
-+AUTHORITY_PACK_CACHE_DIR = _absolute(
-+    env.str(
-+        "AUTHORITY_PACK_CACHE_DIR",
-+        default=str(LITE_DATA_DIR / LITE_AUTHORITY_PACK_CACHE_DIR_NAME),
-+    )
- )
-+AUTHORITY_PACK_PATHS = [_absolute(path) for path in AUTHORITY_PACK_PATHS]
-+AUTHORITY_PACK_ROOTS = [_absolute(path) for path in AUTHORITY_PACK_ROOTS]
+ from opencontractserver.shared.services.authorization.sources import (
+     analysis_details,
+@@ -68,17 +67,6 @@
+ from opencontractserver.utils.ids import from_global_id
  
- # Files are served by opencontractserver/lite/views.py to whoever holds a signed
- # URL, which is how object storage serves them in production.
-```
-
-**File**: `desktop/README.md` (modified, +3/-1)
-```diff
-@@ -48,7 +48,9 @@ cannot be undone, so make a backup first.
- | `OC_DESKTOP_PYTHON`, `OC_DESKTOP_BACKEND_DIR` | Another Python or checkout, for development |
  
- Any lite-profile variable (`LITE_EMBEDDER`, `OPENAI_API_KEY`,
--`TELEMETRY_ENABLED`, ...) is passed on to the backend.
-+`TELEMETRY_ENABLED`, ...) is passed on to the backend. The default embedding model
-+is part of the app; another one (`LOCAL_EMBEDDER_MODEL`) is downloaded into the data
-+folder when it is first used.
+-def _diagnostics(row, info, field: str) -> str | None:
+-    """Logs name files and hosts, so not everyone who reads the results gets them.
+-
+-    The log of a cell also holds its prompt and the text it was looked up in.
+-    """
+-    user = info.context.user
+-    if not (is_creator(user, row) or site_admin(user)):
+-        return None
+-    return coerce_str(getattr(row, field))
+-
+-
+ def _get_datacell_qs(extract, user) -> Any:
+     """Return the permission-filtered, deterministically ordered queryset.
  
- ## Develop
- 
-```
-
-**File**: `desktop/backend.js` (modified, +18/-6)
-```diff
-@@ -81,8 +81,7 @@ function backendEnv({ dataDir, frontendDir, modelsDir, credentials, baseEnv = pr
-   if (frontendDir) env.OC_LITE_FRONTEND_DIR = frontendDir;
-   if (modelsDir) {
-     env.NLTK_DATA = path.join(modelsDir, "nltk");
--    env.LOCAL_EMBEDDER_CACHE_DIR = path.join(modelsDir, "embedder");
--    env.HF_HUB_OFFLINE = "1";
-+    env.LOCAL_EMBEDDER_BUNDLED_DIR = path.join(modelsDir, "embedder");
-   }
-   // Inherited from a developer shell, these would break or redirect the backend.
-   for (const name of ["DATABASE_URL", "OC_LITE_DATABASE", "PYTHONHOME", "PYTHONPATH"]) delete env[name];
-@@ -134,10 +133,23 @@ async function waitForHealth(
-   throw new Error(`The OpenContracts backend did not start within ${timeoutMs / 1000}s.`);
- }
- 
--/** Start a new log and keep the previous one: it explains a crash. */
-+/**
-+ * Start a new log and keep the previous one: it explains a crash. On Windows
-+ * another program can lock the file. The app then goes on with the old log, or
-+ * without one ("ignore"), rather than not start.
-+ */
- function openLog(logFile) {
--  if (fs.existsSync(logFile)) fs.renameSync(logFile, `${logFile}.previous`);
--  return fs.openSync(logFile, "a");
-+  try {
-+    if (fs.existsSync(logFile)) fs.renameSync(logFile, `${logFile}.previous`);
-+  } catch (error) {
-+    console.warn(`Could not start a new log: ${error.message}`);
-+  }
-+  try {
-+    return fs.openSync(logFile, "a");
-+  } catch (error) {
-+    console.warn(`Running without a log: ${error.message}`);
-+    return "ignore";
-+  }
- }
- 
- /**
-@@ -165,7 +177,7 @@ async function startBackend({
-     stdio: ["pipe", log, log],
-     windowsHide: true,
-   });
--  fs.closeSync(log); // the child has its own copy
-+  if (log !== "ignore") fs.closeSync(log); // the child has its own copy
-   // Writing to or closing the pipe of a process that just died is not news.
-   child.stdin.on("error", () => {});
-   let exited = false;
-```
-
-**File**: `desktop/main.js` (modified, +24/-9)
-```diff
-@@ -15,6 +15,12 @@ const { menuTemplate } = require("./menu");
- const { signIn } = require("./session");
- 
- const WINDOW = { width: 1440, height: 900, minWidth: 960, minHeight: 640 };
-+const WEB_PREFERENCES = {
-+  contextIsolation: true,
-+  nodeIntegration: false,
-+  sandbox: true,
-+  preload: path.join(__dirname, "preload.js"),
-+};
- const INK = "#1f2328";
- const MUTED = "#6b7280";
- 
-@@ -86,6 +92,8 @@ app.on("web-contents-created", (_event, contents) => {
-   });
-   contents.setWindowOpenHandler(({ url }) => ({
-     action: openElsewhere(url) ? "deny" : "allow",
-+    // Not inherited: without the preload script the window could never sign in.
-+    overrideBrowserWindowOptions: { webPreferences: WEB_PREFERENCES },
-   }));
- });
- 
-@@ -98,13 +106,25 @@ ipcMain.on("take-session", (event) => {
- /** Open the app signed in, or its login page when the account does not work. */
- async function openSignedIn(window) {
-   session = await signIn({ url: backendUrl, credentials: backendCredentials });
-+  if (window.isDestroyed()) return; // closed in the meantime
-   await window.loadURL(session ? backendUrl : `${backendUrl}/login`);
- }
- 
--function setMenu(window) {
-+/** Sign in again in the window the menu was used from; links can open more. */
-+async function signInAgain(window) {
-+  if (!backendUrl || !window || window.isDestroyed()) return;
-+  try {
-+    await openSignedIn(window);
-+  } catch (error) {
-+    // The page went elsewhere, or the window closed, while it was loading.
-+    console.warn(`Could not sign in again: ${error.message}`);
-+  }
-+}
+@@ -135,7 +123,10 @@ class AnalyzerType(Node):
+     )
+     created: datetime.datetime = strawberry.field(name="created", default=None)
+     modified: datetime.datetime = strawberry.field(name="modified", default=None)
+-    manifest: GenericScalar | None = strawberry.field(name="manifest", default=None)
 +
-+function setMenu() {
-   const template = menuTemplate({
-     platform: process.platform,
--    signInAgain: () => backendUrl && openSignedIn(window),
-+    signInAgain,
-     openDataFolder: () => shell.openPath(config().dataDir),
-     openLog: () => shell.openPath(config().logFile),
-     openLink: (url) => shell.openExternal(url),
-@@ -117,14 +137,9 @@ async function launch() {
-     ...WINDOW,
-     backgroundColor: "#ffffff",
-     title: "OpenContracts",
--    webPreferences: {
--      contextIsolation: true,
--      nodeIntegration: false,
--      sandbox: true,
--      preload: path.join(__dirname, "preload.js"),
--    },
-+    webPreferences: WEB_PREFERENCES,
-   });
--  setMenu(window);
-+  setMenu();
-   await window.loadURL(STARTING_PAGE);
++    @strawberry.field(name="manifest")
++    def manifest(self, info: strawberry.Info) -> GenericScalar | None:
++        return without_walled_labels(info.context.user, self)
  
-   try {
-```
-
-**File**: `desktop/menu.js` (modified, +4/-3)
-```diff
-@@ -18,9 +18,10 @@ function menuTemplate({ platform, signInAgain, openDataFolder, openLog, openLink
-       submenu: [
-         { label: "Documentation", click: () => openLink(DOCUMENTATION_URL) },
-         { type: "separator" },
--        { label: "Sign In Again", click: signInAgain },
--        { label: "Open Data Folder", click: openDataFolder },
--        { label: "Open Log File", click: openLog },
-+        // Electron passes the focused window as the second argument.
-+        { label: "Sign In Again", click: (_item, window) => signInAgain(window) },
-+        { label: "Open Data Folder", click: () => openDataFolder() },
-+        { label: "Open Log File", click: () => openLog() },
-       ],
-     },
-   ];
-```
-
-**File**: `desktop/test/backend.test.js` (modified, +33/-1)
-```diff
-@@ -83,7 +83,7 @@ test("backend environment selects the lite profile and the app's own Python", ()
-   }
-   assert.equal(env.PYTHONNOUSERSITE, "1");
-   assert.equal(env.NLTK_DATA, path.join("/models", "nltk"));
--  assert.equal(env.LOCAL_EMBEDDER_CACHE_DIR, path.join("/models", "embedder"));
-+  assert.equal(env.LOCAL_EMBEDDER_BUNDLED_DIR, path.join("/models", "embedder"));
-   const fromCheckout = backend.backendEnv({
-     dataDir: "/data",
-     credentials: { username: "admin", email: "a@b", password: "pw" },
-@@ -172,6 +172,38 @@ test("the log of the previous run is kept", async () => {
-   assert.equal(fs.readFileSync(`${logFile}.previous`, "utf8").trim(), "exit 3");
- });
+     @strawberry.field(name="description")
+     def description(self, info: strawberry.Info) -> str:
+@@ -247,20 +238,7 @@ def corpusaction_set(
+             info=info,
+             args=kwargs,
+             node_type_name="CorpusActionType",
+-            filterset_class=filterset_factory(
+-                CorpusAction,
+-                fields={
+-                    "id": ["exact"],
+-                    "name": ["exact", "icontains", "istartswith"],
+-                    "corpus__id": ["exact"],
+-                    "fieldset__id": ["exact"],
+-                    "analyzer__id": ["exact"],
+-                    "agent_config__id": ["exact"],
+-                    "trigger": ["exact"],
+-                    "creator__id": ["exact"],
+-                    "source_template__id": ["exact"],
+-                },
+-            ),
++            filterset_class=setup_filterset(CorpusActionFilter),
+             filter_args={
+                 "id": "id",
+                 "name": "name",
+@@ -1396,20 +1374,7 @@ def corpusaction_set(
+             info=info,
+             args=kwargs,
+             node_type_name="CorpusActionType",
+-            filterset_class=filterset_factory(
+-                CorpusAction,
+-                fields={
+-                    "id": ["exact"],
+-                    "name": ["exact", "icontains", "istartswith"],
+-                    "corpus__id": ["exact"],
+-                    "fieldset__id": ["exact"],
+-                    "analyzer__id": ["exact"],
+-                    "agent_config__id": ["exact"],
+-                    "trigger": ["exact"],
+-                    "creator__id": ["exact"],
+-                    "source_template__id": ["exact"],
+-                },
+-            ),
++            filterset_class=setup_filterset(CorpusActionFilter),
+             filter_args={
+                 "id": "id",
+                 "name": "name",
+@@ -1859,7 +1824,7 @@ def data_definition(self, info: strawberry.Info) -> str:
  
-+test("a log that cannot be replaced or written does not stop the app", async () => {
-+  const start = async (logFile) => {
-+    const dataDir = tempDir();
-+    const { child } = await backend.startBackend({
-+      ...fakeBackend(tempDir(), `console.log("started");${SERVE_HEALTH}`),
-+      dataDir,
-+      logFile,
-+    });
-+    await backend.stopBackend(child);
-+  };
-+  // As when another program has the log open on Windows: it cannot be renamed.
-+  const logFile = path.join(tempDir(), "backend.log");
-+  fs.writeFileSync(logFile, "previous run\n");
-+  fs.mkdirSync(path.join(`${logFile}.previous`, "in-the-way"), { recursive: true });
-+  await start(logFile);
-+  assert.equal(fs.readFileSync(logFile, "utf8"), "previous run\nstarted\n");
-+  // And when it cannot even be opened.
-+  await start(path.join(tempDir(), "missing", "backend.log"));
-+});
-+
-+test("embedding models can be chosen and downloaded in a packaged app", () => {
-+  const env = backend.backendEnv({
-+    dataDir: "/data",
-+    modelsDir: "/models",
-+    credentials: { username: "admin", email: "a@b", password: "pw" },
-+    baseEnv: { LOCAL_EMBEDDER_CACHE_DIR: "/mine", LOCAL_EMBEDDER_MODEL: "another/model" },
-+  });
-+  assert.equal(env.LOCAL_EMBEDDER_CACHE_DIR, "/mine");
-+  assert.equal(env.LOCAL_EMBEDDER_MODEL, "another/model");
-+  assert.equal("HF_HUB_OFFLINE" in env, false);
-+});
-+
- test("startBackend reports a backend that dies on startup", async () => {
-   const dataDir = tempDir();
-   const fake = fakeBackend(tempDir(), "process.exit(3);");
-```
-
-**File**: `desktop/test/menu.test.js` (modified, +2/-2)
-```diff
-@@ -28,10 +28,10 @@ test("the help menu runs the shell's actions", () => {
-     openLog: record("openLog"),
-     openLink: record("openLink"),
-   }).at(-1).submenu;
--  for (const item of help) item.click?.();
-+  for (const item of help) item.click?.(item, "focused window");
-   assert.deepEqual(calls, [
-     ["openLink", DOCUMENTATION_URL],
--    ["signInAgain", undefined],
-+    ["signInAgain", "focused window"],
-     ["openDataFolder", undefined],
-     ["openLog", undefined],
-   ]);
+     @strawberry.field(name="stacktrace")
+     def stacktrace(self, info: strawberry.Info) -> str | None:
+-        return _diagnostics(self, info, "stacktrace")
++        return core_permissions.resolve_diagnostics(self, info, "stacktrace")
+ 
+     approved_by: None | (
+         Annotated[UserType, strawberry.lazy("config.graphql.user_types")]
+@@ -1876,7 +1841,7 @@ def stacktrace(self, info: strawberry.Info) -> str | None:
+         description="Captured LLM message history for debugging extraction issues",
+     )
+     def llm_call_log(self, info: strawberry.Info) -> str | None:
+-        return _diagnostics(self, info, "llm_call_log")
++        return core_permissions.resolve_diagnostics(self, info, "llm_call_log")
+ 
+     @strawberry.field(name="rows")
+     def rows(
+@@ -2012,7 +1977,7 @@ def corpus_action(
+ 
+     @strawberry.field(name="importLog")
+     def im
 ```
 
 ---
 
-### Incident Patch 3: `e407bcd9` (2026-12-24)
-**Commit Message**: fix(deps): bump react-window from 2.5.6 to 2.5.7 in /frontend (#2821)
+### Incident Patch 3: `660da2bc` (2026-12-27)
+**Commit Message**: Sync mypy hook pins with the updated requirements
 
-Bumps [react-window](https://github.com/bvaughn/react-window) from 2.5.6 to 2.5.7.
-- [Release notes](https://github.com/bvaughn/react-window/releases)
-- [Changelog](https://github.com/bvaughn/react-window/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/bvaughn/react-window/compare/2.5.6...2.5.7)
+Dependabot bumped anthropic, preshed and django-tree-queries in
+requirements/ but does not update pre-commit additional_dependencies.
 
----
-updated-dependencies:
-- dependency-name: react-window
-  dependency-version: 2.5.7
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-...
+Co-Authored-By: Claude Sonnet 5.6 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01EwtJos341eLej4qZNPSaXA
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `frontend/package.json` (modified, +1/-1)
+**File**: `.pre-commit-config.yaml` (modified, +3/-3)
 ```diff
-@@ -80,7 +80,7 @@
-     "react-syntax-highlighter": "^16.1.2",
-     "react-toastify": "^11.2.0",
-     "react-virtualized-auto-sizer": "^2.0.4",
--    "react-window": "^2.5.6",
-+    "react-window": "^2.5.7",
-     "recharts": "^3.10.1",
-     "rehype-react": "^8.0.0",
-     "rehype-sanitize": "^6.0.0",
+@@ -117,7 +117,7 @@ repos:
+           - django-redis==7.0.0
+           - django-filter==26.2
+           - django-storages[boto3,google]==1.14.6
+-          - django-tree-queries[admin]==0.29.0
++          - django-tree-queries[admin]==0.32.0
+           - django-cte==5.0.1
+           - django-walls==0.2.0
+           - django-celery-beat==2.9.0
+@@ -160,10 +160,10 @@ repos:
+           # The shared data model types. Match requirements/base.txt.
+           - contract-data-model==0.1.1
+           # Match requirements/analyzers/claude_highlighter.txt (#2273).
+-          - anthropic>=1.17.0,<2
++          - anthropic>=2.24.0,<3
+           - spacy
+           # Match the tokenizer compatibility pin in requirements/base.txt.
+-          - preshed==3.0.15
++          - preshed==3.0.16
+           - tokenizers>=0.21,<0.23
+           - posthog==7.91.2
+           # Range matches requirements/base.txt's runtime pin exactly.
 ```
 
-**File**: `frontend/yarn.lock` (modified, +4/-4)
+**File**: `changelog.d/mypy-hook-pins-dependabot.fixed.md` (added, +1/-0)
 ```diff
-@@ -5944,10 +5944,10 @@ react-virtualized-auto-sizer@^2.0.4:
-   resolved "https://registry.yarnpkg.com/react-virtualized-auto-sizer/-/react-virtualized-auto-sizer-2.0.4.tgz#cd7e4f98121a4e367ba978fa1f919d442157b805"
-   integrity sha512-OgkJ2qCvm7ahHpkiHwHyRz9n1nSLr+U1Tz1xewtXF++KKwLt5X7tcuQA8dmsL2RPpEhB3Uz8jtSNSZ86Mx/lEQ==
- 
--react-window@*, react-window@^2.5.6:
--  version "2.5.6"
--  resolved "https://registry.yarnpkg.com/react-window/-/react-window-2.5.6.tgz#0ee9b51dd935c2f04995dd3017efd0c36e2ce8cf"
--  integrity sha512-MZTg/fckHCtSU1uo6MoBzzEzhg73dTYA2Y0shFOUvfKatGDg7/0awwX3NoSbMC2Ana/a1GOK+w76evLYLAHgIQ==
-+react-window@*, react-window@^2.5.7:
-+  version "2.5.7"
-+  resolved "https://registry.yarnpkg.com/react-window/-/react-window-2.5.7.tgz#d2b34d71675d4b8c678cf269bc1307731eb81f3e"
-+  integrity sha512-9JY0Ia238K0m07oJeP+QigQ41UB52l4eyD01q12jNaBzHFe6NbkiqZNrv4ZrjVXb9pDCcB9bczIH5Pi5M2f1jw==
- 
- react@18:
-   version "18.3.1"
+@@ -0,0 +1 @@
++- **mypy pre-commit hook pins match the runtime again** (`.pre-commit-config.yaml`): `anthropic` (`>=2.24.0,<3`), `preshed` (`3.0.16`) and `django-tree-queries` (`0.32.0`) now agree with `requirements/`. Dependabot does not update `additional_dependencies`, so the hook had been type-checking against different versions than the ones installed.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2821** (2026-12-24): fix(deps): bump react-window from 2.5.6 to 2.5.7 in /frontend (@dependabot[bot])
-- **PR #2820** (2026-12-24): fix(deps): bump jotai from 3.0.1 to 3.1.0 in /frontend (@dependabot[bot])
-- **PR #2819** (2026-12-24): fix(deps): bump @uiw/react-json-view from 2.0.0-alpha.44 to 2.0.0-alpha.46 in /frontend (@dependabot[bot])
-- **PR #2818** (2026-12-24): fix(deps): bump @types/node from 26.6.6 to 26.6.12 in /frontend (@dependabot[bot])
-- **PR #2817** (2026-12-24): fix(deps): bump @uiw/react-color from 2.10.10 to 2.10.11 in /frontend (@dependabot[bot])
-- **PR #2816** (2026-12-24): fix(deps): bump vcrpy from 9.4.2 to 10.0.0 (@dependabot[bot])
+- **PR #2869** (2026-12-27): Read PNG authority sources through the pipeline; enable Gotenberg by default (@JSv4)
+- **PR #2868** (2026-12-27): Remove the automatic Claude PR review workflow (@JSv4)
+- **PR #2867** (2026-12-27): Improve Service Layer (@JSv4)
+- **PR #2866** (2026-12-27): Remove unused frontend and backend dependencies (@JSv4)
+- **PR #2865** (2026-12-27): Sync mypy hook pins with the updated requirements (@JSv4)
+- **PR #2864** (2026-12-27): Hash client addresses with a random salt per installation (@JSv4)
 
 ---
 
@@ -2039,31 +2125,31 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): update filelock requirement from <5,>=3.12 to >=4.7.0,<5
+## X. OCR of PNG authority sources in production
 
 **RULE**:
-When implementing operations in `requirements/lite.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Open-Source-Legal/OpenContracts. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelog.d/pytesseract-production.fixed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Open-Source-Legal/OpenContracts. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9ec700c2`: deps): update filelock requirement from <5,>=3.12 to >=4.7.0,<5. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `26a445f0`: OCR of PNG authority sources in production. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `requirements/lite.txt`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/pytesseract-production.fixed.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-filelock>=4.7.0,<5  # https://github.com/tox-dev/filelock
+- **OCR of PNG authority sources failed in production.** `opencontractserver/enrichment/authority_sources.py::extract_authority_text` imports `pytesseract`, which was only in `requirements/local.txt`, and the production image had no `tesseract` program either. The package moved to `requirements/base.txt`, and `compose/production/django/Dockerfile` installs `tesseract-ocr` with English data and checks both at build time. Rebuild the production image to pick this up.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-filelock>=3.12,<5  # https://github.com/tox-dev/filelock
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9ec700c2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `26a445f0` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

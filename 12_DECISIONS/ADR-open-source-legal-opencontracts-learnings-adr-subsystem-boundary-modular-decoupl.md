@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T22:22:28.203Z",
+  "timestamp": "2026-12-27T20:35:46.464Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-open-source-legal-opencontracts-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [open-source-legal-opencontracts-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T22:22:28.203Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-27T20:35:46.464Z`  
 > **Learning ID**: `LEARN-EVO-open-source-legal-opencontracts-learnings`
 
 
@@ -27,10 +27,10 @@ During deep inspection of open-source-legal-opencontracts-learnings, modular bou
 ## Decision
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md`  
 > **Source**: github ([https://github.com/Open-Source-Legal/OpenContracts](https://github.com/Open-Source-Legal/OpenContracts))  
-> **Source Version**: `86e76534`  
+> **Source Version**: `ac8e7494`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T22:22:17.072Z  
+> **Timestamp**: 2026-12-27T20:35:36.095Z  
 > **Learning ID**: `learn-github-open-source-legal-opencontracts`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -44,17 +44,17 @@ During deep inspection of open-source-legal-opencontracts-learnings, modular bou
 > **Canonical Artifact**: `07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Open-Source-Legal/OpenContracts](https://github.com/Open-Source-Legal/OpenContracts))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T22:22:17.067Z  
+> **Harvest Timestamp**: 2026-12-27T20:35:36.091Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `Open-Source-Legal/OpenContracts`
-- **Description**: The open document intelligence platform for builders and hackers - DMS for the agentic world
+- **Description**: The open-source document backend for legal AI: ingestion, annotation, permissions, citation graph and agents behind GraphQL, REST and MCP. Part of the Open Source Legal stack.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1573 stars
+- **Stars / Engagement**: 1593 stars
 
 ---
 
@@ -1283,6 +1283,17 @@ def strip_unset(kwargs: dict) -> dict:
     return out
 
 
+def ordered(queryset, requested: str | None, fields: tuple[str, ...], default: str):
+    """Order by one of ``fields`` (``-`` reverses), else by ``default``.
+
+    A client's sort key reaches SQL as a lookup path, so each query names the
+    columns that it offers.
+    """
+    if requested and requested.removeprefix("-") in fields:
+        return queryset.order_by(requested)
+    return queryset.order_by(default)
+
+
 def coerce_str(value: Any):
     """graphene String coercion (str() on anything non-null)."""
     if value is None:
@@ -1352,6 +1363,7 @@ from functools import wraps
 from typing import Any, Callable
 
 from config.jwt_auth.exceptions import JSONWebTokenError, PermissionDenied  # noqa: F401
+from opencontractserver.shared.services.authorization.roles import site_admin
 
 
 def user_passes_test(
@@ -1377,7 +1389,13 @@ def user_passes_test(
 
 login_required = user_passes_test(lambda u: u.is_authenticated)
 staff_member_required = user_passes_test(lambda u: u.is_staff)
-superuser_required = user_passes_test(lambda u: u.is_superuser)
+superuser_required = user_passes_test(site_admin)
+
+
+def require_authenticated(info: Any) -> None:
+    """Check at the original resolver boundary, preserving rate-limit order."""
+    if not info.context.user.is_authenticated:
+        raise PermissionDenied()
 
 ```
 
@@ -1536,11 +1554,11 @@ def filterset_factory(model: type, fields: dict) -> type:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2200** (2026-07-25): **Deep research report double-renders and cite spans self-quote (regression from citation fixes)**
-  *Symptoms*: ## Regression introduced by the citation-pipeline fixes (#2192/#2193)  Verified on a post-merge run (ResearchReport 8, same 192-doc SEC corpus/task used to validate #2180–#2189):  1. **The composed report renders twice.** `## Executive Summary` appears 2×: the full report is emitted first with inline `<cite ids="...">` spans, then — after a stub `## Sources` line reading "(All claims above are cited inline...)" — the ENTIRE report renders again in footnote form with `<...>` bracket markers and a real footnote table. Reads like an intermediate representation escaping into the final document.  2. **Cite spans self-quote.** Every `<cite ids="...">...</cite>` span's inner text is a verbatim copy of the claim sentence it decorates — not source text. This is what re-doubles each bullet inside the first rendering (the successor of the old #2183 sentence-doubling), and it means the quotation-verification path from #2193 has nothing real to check against the cited annotations.  Predecessor issue #2183 is closed; this is the new shape of the problem after the fix. Fix direction: emit exactly one rendering (the footnote form), and make the cite-span content either empty (pure marker) or actual quoted source text that #2193's guard then verifies. 
+- **Issue #2734** (2026-12-22): **MCP cannot address a corpus whose slug another visible corpus shares**
+  *Symptoms*: ## Problem  MCP addresses a corpus by slug alone, but corpus slugs are unique per creator only (`uniq_corpus_slug_per_creator_cs`, `opencontractserver/corpuses/models.py`). When a caller can see two corpuses with the same slug, `.get(slug=corpus_slug)` raises `MultipleObjectsReturned`, and neither corpus can be used over MCP by that caller.  Any user who can publish a corpus can cause this for somebody else's corpus, by accident or on purpose, because a public corpus is visible to everyone. It lasts until one of the two is renamed or hidden. No data is exposed: the lookup fails instead of picking one.  ## What the client sees  - **Tools**, global and scoped: an `isError` result with Django's raw text, `get() returned more than one Corpus -- it returned 2!`. The dispatchers turn `ObjectDoesNotExist` into a readable `{"error": ...}`, but `MultipleObjectsReturned` is not a subclass of it. - **Resource reads**: a generic internal error, because `_on_read_resource` handles the same exceptions. - **`resources/list` on a scoped endpoint**: fails, because `get_scoped_resource_definitions` catches only `Corpus.DoesNotExist`. - **The scoped endpoint** still accepts the connection, because its access check uses `.filter(...).exists()`. Every call after that fails.  From #2729 on, the scoped handshake says that the memory could not be read, and `get_corpus_memory` fails like the other tools.  ## Where  Every `filter_visible(Corpus, user).get(slug=corpus_slug)` in:  - `opencontractserver/
 
-- **Issue #2189** (2026-07-24): **Deep research fabricates quotations when steered to quote cited passages**
-  *Symptoms*: ## Problem — severity above the other deep-research citation issues  When steered to quote the passages it cites ("every footnote must anchor the exact passage — quote that passage"), the deep-research agent produced **fabricated quotations**: quotation-marked strings that do not occur anywhere in the corpus, attached to real (and even well-placed) annotation anchors.  Live evidence (ResearchReport 6, 192-doc SEC corpus): exact-substring search across every document's text layer for the report's six quoted strings returned **0 matches for all six**, e.g.:  - "Prices for these raw materials can be volatile" — 0 docs - "We do not generally hedge our raw material purchases" — 0 docs - "On fixed-price contracts, we take the risk of cost overruns, **including those due to increases in raw material costs**" — 0 docs (real text: "when we enter into fixed-price contracts with some of our customers, we take the risk of cost overruns" — the tail is invented) - "We are subject to risks from changes in U.S. and foreign government trade policies, including **tariffs, quotas**..." — 0 docs  The same run followed the other citation rules well (no header anchors, no forced cite on prompt-derived background, MAE clause pinned exactly) — which makes the fabricated quotes MORE dangerous: the report *looks* rigorously cited.  Baseline: the previous run (ResearchReport 4) with no quote-steering paraphrased honestly and fabricated nothing. So the failure is specifically "quote on demand" → synthes
+- **Issue #2610** (2026-12-21): **Global agent corpus actions run against the action's home corpus, not the triggering corpus**
+  *Symptoms*: ## Problem  A `CorpusAction` with `run_on_all_corpuses=True` fires for documents and threads in any corpus. Agent actions still run against the action's **home corpus** (`action.corpus`), not the corpus that triggered them.  `process_corpus_action` and `process_thread_corpus_action` know the triggering corpus (`corpus_id`). They don't pass it on to the agent tasks, and the agent tasks fall back to `action.corpus`:  - `opencontractserver/tasks/corpus_tasks.py::process_corpus_action` calls `run_agent_corpus_action.delay(corpus_action_id, document_id, user_id, execution_id)` without a corpus id. - `opencontractserver/tasks/agent_tasks.py::_run_agent_corpus_action_async` builds the document agent with `agents.for_document(document=..., corpus=action.corpus, ...)`. - `opencontractserver/tasks/agent_tasks.py::_build_document_action_system_prompt` tells the agent which corpus it is working in using `action.corpus.title`. - `opencontractserver/tasks/agent_tasks.py::_run_agent_thread_action_async` builds the thread agent with `agents.for_corpus(corpus=action.corpus, ...)`.  Related: `opencontractserver/corpuses/models.py::CorpusActionExecution.bulk_queue` records every execution with `corpus_id=corpus_action.corpus_id`. Executions of a global action are therefore filed under the home corpus too.  ## Impact  When a document in corpus B triggers a global agent action that lives in corpus A:  - **Wrong corpus in the prompt.** The system prompt says the agent is working in corpus A. - **W
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1557,221 +1575,536 @@ def filterset_factory(model: type, fields: dict) -> type:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `18bc5d6a` (2026-12-05)
-**Commit Message**: fix(deps): update pdf2image requirement from >=1.17.0 to >=1.17.1 (#2614)
+### Incident Patch 1: `26a445f0` (2026-12-27)
+**Commit Message**: Fix OCR of PNG authority sources in production
 
-* fix(deps): update pdf2image requirement from >=1.17.0 to >=1.17.1
+pytesseract was only listed for local development and the production image
+had no tesseract program. Move the package to base.txt, install tesseract
+with English data in the production image and check both at build time.
 
-Updates the requirements on [pdf2image](https://github.com/Belval/pdf2image) to permit the latest version.
-- [Release notes](https://github.com/Belval/pdf2image/releases)
-- [Commits](https://github.com/Belval/pdf2image/compare/v1.17.0...v1.17.1)
-
----
-updated-dependencies:
-- dependency-name: pdf2image
-  dependency-version: 1.17.1
-  dependency-type: direct:production
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-
-* Require pdfredact>=0.0.7 so pdf2image>=1.17.1 resolves
-
-pdfredact 0.0.6 pinned pdf2image==1.17.0 exactly. 0.0.7 loosens the pin
-to >=1.17.0, which unblocks the pdf2image floor bump.
-
----------
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-Co-authored-by: JSv4 <[REDACTED_EMAIL]>
-
-**File**: `changelog.d/2614-pdfredact-0.0.7.changed.md` (added, +1/-0)
+**File**: `changelog.d/pytesseract-production.fixed.md` (added, +1/-0)
 ```diff
 @@ -0,0 +1 @@
-+- **Raised the `pdfredact` floor to 0.0.7** (`requirements/postprocessors/redact.txt`, #2614). `pdfredact` 0.0.6 pinned `pdf2image==1.17.0` exactly, which made the `pdf2image>=1.17.1` bump in `requirements/base.txt` unresolvable (pip `ResolutionImpossible`, Docker build failure). 0.0.7 relaxes that to `pdf2image>=1.17.0`; the OpenContracts-side `pdf2image` floor is now 1.17.1.
++- **OCR of PNG authority sources failed in production.** `opencontractserver/enrichment/authority_sources.py::extract_authority_text` imports `pytesseract`, which was only in `requirements/local.txt`, and the production image had no `tesseract` program either. The package moved to `requirements/base.txt`, and `compose/production/django/Dockerfile` installs `tesseract-ocr` with English data and checks both at build time. Rebuild the production image to pick this up.
 ```
 
-**File**: `requirements/base.txt` (modified, +1/-1)
+**File**: `compose/production/django/Dockerfile` (modified, +7/-0)
 ```diff
-@@ -47,7 +47,7 @@ drf-extra-fields==3.7.0  # https://github.com/Hipo/drf-extra-fields
- # ------------------------------------------------------------------------------
- pypdf>=7.2.0,<8  # https://github.com/py-pdf/pypdf
- plasmapdf==0.2.1  # https://github.com/Jsv4/plasmapdf
--pdf2image>=1.17.0
-+pdf2image>=1.17.1
- openai>=3.62.2,<4  # https://github.com/openai/openai-python (pydantic-ai 1.x requires >=2.11.0)
+@@ -105,6 +105,7 @@ RUN groupadd --system django \
+ #                        not need a Dockerfile change. Drop if image size
+ #                        ever needs the ~5 MB.
+ #   poppler-utils      : pdf2image (pdftoppm/pdftocairo)
++#   tesseract-ocr{,-eng}: pytesseract (OCR of PNG authority sources)
+ #   libgl1, libsm6,    : opencv-python-headless transitive runtime deps
+ #   libxext6,            (libGL, libSM, libXext, gthread-2.0, libgomp).
+ #   libglib2.0-0,        On slim-bookworm none of these are present in the
+@@ -113,6 +114,8 @@ RUN apt-get update && apt-get install --no-install-recommends -y \
+       libpq5 \
+       gettext \
+       poppler-utils \
++      tesseract-ocr \
++      tesseract-ocr-eng \
+       libgl1 \
+       libglib2.0-0 \
+       libgomp1 \
+@@ -134,6 +137,10 @@ RUN pip install --upgrade pip \
+ # build time but immediate at first request).
+ RUN python -c "import cv2; print(f'cv2 {cv2.__version__} import OK')"
+ 
++# Smoke test: OCR needs both the pytesseract package and the tesseract program
++# with its English data. Without them PNG authority sources fail at request time.
++RUN python -c "import pytesseract; assert 'eng' in pytesseract.get_languages(); print('tesseract OCR OK')"
++
+ # Smoke test: spaCy models load. The wheels were installed alongside other
+ # dependencies via the build-stage wheel cache (see the pinned-URL `wget`
+ # block above). `spacy.load(...)` exercises the same code path used by
+```
+
+**File**: `opencontractserver/tests/test_authority_sources.py` (modified, +18/-0)
+```diff
+@@ -3,10 +3,12 @@
+ from __future__ import annotations
+ 
+ import io
++import shutil
+ import sys
+ import zipfile
+ from datetime import datetime
+ from typing import Any
++from unittest import skipUnless
+ from unittest.mock import MagicMock, patch
+ 
+ from django.test import SimpleTestCase
+@@ -842,6 +844,22 @@ def _tiny_png() -> bytes:
+         Image.new("RGB", (10, 10), color="white").save(buffer, format="PNG")
+         return buffer.getvalue()
+ 
++    @skipUnless(shutil.which("tesseract"), "tesseract system binary required")
++    def test_png_ocr_reads_rendered_text(self):
++        from PIL import Image, ImageDraw, ImageFont
++
++        image = Image.new("RGB", (900, 160), color="white")
++        ImageDraw.Draw(image).text(
++            (30, 40),
++            "Section 101 Definitions",
++            fill="black",
++            font=ImageFont.load_default(size=56),
++        )
++        buffer = io.BytesIO()
++        image.save(buffer, format="PNG")
++        text = extract_authority_text(buffer.getvalue(), "image/png")
++        self.assertIn("Section 101 Definitions", text)
++
+     def test_png_ocr_extracts_text_via_pytesseract(self):
+         png_bytes = self._tiny_png()
+         with patch("pytesseract.image_to_string", return_value="Scanned text here"):
+```
+
+**File**: `opencontractserver/tests/test_pdf_redaction.py` (modified, +2/-3)
+```diff
+@@ -28,9 +28,8 @@
+ 
+ logger = logging.getLogger(__name__)
+ 
+-# OCR-backed tests require both the ``pytesseract`` Python binding (now a
+-# test-only dependency in ``requirements/local.txt`` since the dependency
+-# audit) and the ``tesseract`` system binary (installed in
++# OCR-backed tests require both the ``pytesseract`` Python binding
++# (``requirements/base.txt``) and the ``tesseract`` system binary (installed in
+ # ``compose/local/django/Dockerfile`` and used by ``test.yml``). Outside the
+ # Docker test environment one or both may be absent, in which case the OCR
+ # tests skip cleanly instead of raising ``ImportError``.
+```
+
+**File**: `requirements/base.txt` (modified, +3/-0)
+```diff
+@@ -50,6 +50,9 @@ drf-extra-fields==3.7.0  # https://github.com/Hipo/drf-extra-fields
+ pypdf>=7.4.2,<8  # https://github.com/py-pdf/pypdf
+ plasmapdf==0.2.2  # https://github.com/Jsv4/plasmapdf
+ pdf2image>=1.17.1
++# OCR for PNG authority sources (enrichment/authority_sources.py). Needs the
++# ``tesseract`` program: the local and production Dockerfiles install it.
++pytesseract==0.3.13  # https://github.com/madmaze/pytesseract
+ openai>=3.74.1,<4  # https://github.com/openai/openai-python
  # Bumping pydantic-ai is a deliberate decision: this codebase relies on the
  # precedence rule that ``instructions=`` (not ``system_prompt=``) is the only
 ```
 
-**File**: `requirements/postprocessors/redact.txt` (modified, +1/-1)
+**File**: `requirements/local.txt` (modified, +0/-6)
 ```diff
-@@ -1 +1 @@
--pdfredact>=0.0.6  # https://github.com/JSv4/pdfredact
-+pdfredact>=0.0.7  # https://github.com/JSv4/pdfredact
-```
-
----
-
-### Incident Patch 2: `cbbc6c6d` (2026-12-05)
-**Commit Message**: fix(deps): update pypdf requirement from <7,>=6.21.2 to >=7.2.0,<8 (#2613)
-
-Updates the requirements on [pypdf](https://github.com/py-pdf/pypdf) to permit the latest version.
-- [Release notes](https://github.com/py-pdf/pypdf/releases)
-- [Changelog](https://github.com/py-pdf/pypdf/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/py-pdf/pypdf/compare/6.21.2...7.2.0)
-
----
-updated-dependencies:
-- dependency-name: pypdf
-  dependency-version: 7.2.0
-  dependency-type: direct:production
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `requirements/base.txt` (modified, +1/-1)
-```diff
-@@ -45,7 +45,7 @@ drf-extra-fields==3.7.0  # https://github.com/Hipo/drf-extra-fields
+@@ -48,12 +48,6 @@ python-docx
+ openpyxl
+ python-pptx
  
- # Doc Analysis (NLP dependencies, placeholder) - WARNING, these are all in same environment... not ideal.
+-# Test-only — OCR pipeline used by tests/test_pdf_redaction.py to verify the
+-# docling-parser microservice's OCR behavior. Production OCR runs in the
+-# docling-parser container, so this is not needed in base.txt.
+-# ------------------------------------------------------------------------------
+-pytesseract
+-
+ # Not directly required, pinned by Snyk to avoid a vulnerability
  # ------------------------------------------------------------------------------
--pypdf>=6.21.2,<7  # https://github.com/py-pdf/pypdf
-+pypdf>=7.2.0,<8  # https://github.com/py-pdf/pypdf
- plasmapdf==0.2.1  # https://github.com/Jsv4/plasmapdf
- pdf2image>=1.17.0
- openai>=3.62.2,<4  # https://github.com/openai/openai-python (pydantic-ai 1.x requires >=2.11.0)
+ django==5.2.20  # https://www.djangoproject.com/
 ```
 
 ---
 
-### Incident Patch 3: `c689ec83` (2026-12-05)
-**Commit Message**: fix(deps): bump @vitejs/plugin-react-swc in /frontend (#2596)
+### Incident Patch 2: `14d16e14` (2026-12-27)
+**Commit Message**: Close the gaps that a review of the permission fixes found
 
-Bumps [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/tree/HEAD/packages/plugin-react-swc) from 3.11.0 to 4.3.3.
-- [Release notes](https://github.com/vitejs/vite-plugin-react/releases)
-- [Changelog](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc/CHANGELOG.md)
-- [Commits](https://github.com/vitejs/vite-plugin-react/commits/v4.3.3/packages/plugin-react-swc)
+- One rule for the labels that agents, imports and exports may use
+  (unavailable_labels, offered_labels). A label behind an ethical wall can no
+  longer be used by name, and exports leave out unused labels of a set that the
+  exporter cannot read.
+- Tracebacks of documents and corpus actions are only for whoever they belong to
+  and site administrators, as for analyses and cells.
+- Filters on corpus actions, label sets and analyzed documents, document counts
+  of agent tools, get_message_content, analyzer manifests and the notice of a
+  finished extract no longer confirm or name what the reader cannot open.
+- A metadata field that an extract uses cannot be deleted.
+- Authorities publish the corpus and its documents only, also while another job
+  works on the corpus.
+- A migration copies metadata that was saved into the cell of an extract into a
+  cell of its own.
+- Publishing a corpus with many contributors is as fast as before.
 
----
-updated-dependencies:
-- dependency-name: "@vitejs/plugin-react-swc"
-  dependency-version: 4.3.3
-  dependency-type: direct:production
-  update-type: version-update:semver-major
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-Co-authored-by: JSIV <[REDACTED_EMAIL]>
-
-**File**: `frontend/package.json` (modified, +1/-1)
+**File**: `changelog.d/permission-side-doors.fixed.md` (added, +8/-0)
 ```diff
-@@ -44,7 +44,7 @@
-     "@types/react-window": "^2.0.0",
-     "@uiw/react-color": "^2.10.3",
-     "@uiw/react-json-view": "^2.0.0-alpha.44",
--    "@vitejs/plugin-react-swc": "^3.9.0",
-+    "@vitejs/plugin-react-swc": "^4.3.3",
-     "axios": "^1.20.0",
-     "d3": "^7.9.0",
-     "date-fns": "^4.4.0",
+@@ -0,0 +1,8 @@
++- **Metadata that was saved into the cell of an extract is kept.** If an extract had run on
++  the metadata schema of a corpus, `setMetadataValue` could overwrite its cell. Metadata is
++  now read from cells without an extract only, so migration
++  `extracts/0032_metadata_out_of_extract_cells` copies such values into cells of their own.
++  Run it with the upgrade, or they will seem to be missing until you do. The cells of the
++  extracts stay as they are.
++- `annotations(createdWithAnalyzerId:)` works again. It raised an error for every real
++  analyzer id, because those are text (`config/graphql/filters.py`).
 ```
 
-**File**: `frontend/yarn.lock` (modified, +88/-86)
+**File**: `changelog.d/permission-side-doors.security.md` (modified, +27/-15)
 ```diff
-@@ -1098,17 +1098,7 @@
-   resolved "https://registry.yarnpkg.com/@rolldown/binding-win32-x64-msvc/-/binding-win32-x64-msvc-1.3.1.tgz#258312eab38459805b36da9c22252d6415b34b33"
-   integrity sha512-9mPxCYnOQ/Cu+YW/P18Ldxu9rmLFhRIxr8kSHjYwolgpUlzfAHoe+ykHP1WupPRR11+R9erOdxG7LIE8gd9YpA==
+@@ -1,21 +1,33 @@
+-- **Ten ways around the permission rules are closed.** The rules did not change; these
+-  places did not ask them (`tests/permissioning/test_side_doors.py`).
++- **Ways around the permission rules are closed.** The rules did not change; these places
++  did not ask them (`tests/permissioning/test_side_doors.py`).
+   - Metadata queries and mutations no longer read, overwrite or delete the cells of an
+     extract that uses the metadata schema
+-    (`extracts/services/metadata.py::MetadataService.values`).
+-  - `DatacellType.llmCallLog` and `stacktrace` are null except for whoever ran the
+-    extract and site administrators, as for analyses.
++    (`extracts/services/metadata.py::MetadataService.values`). `deleteMetadataColumn`
++    refuses while an extract has results for the field, because they would go with it.
++  - Tracebacks and logs are only for whoever the row belongs to and for site
++    administrators (`config/graphql/core/permissions.py::resolve_diagnostics`):
++    `DatacellType.llmCallLog` and `stacktrace` are null for others, and
++    `processingErrorTraceback` of a document and `errorTraceback` of a corpus action are
++    empty.
+   - `bootstrap_authority_corpus`, the authority crawler and authority packs publish
+-    through `CorpusVisibilityService`. A creator who may not publish the corpus, or not
+-    show its label set, now gets an error before any document is written.
+-  - Private analyzers and schemas: `analyses(searchText:, analyzer_TaskName_In:)`,
+-    `createdWithAnalyzerId` and `appliedAnalyzerIds` only match analyzers that the caller
+-    can read. The agent tools `list_recent_extracts` and `list_recent_analyses` leave out
+-    names that the caller cannot open.
+-  - The agent tool `get_thread_context` names the corpus and document of a thread only if
+-    the user of the agent can read them.
++    through `CorpusVisibilityService.publish_documents`. A creator who may not publish the
++    corpus, or not show its label set, gets an error before any document is written. If
++    they lose that right meanwhile, the corpus stays private. Only the corpus and its
++    documents become public.
++  - Private analyzers, schemas, label sets and documents: the filters of `analyses`,
++    `corpuses` and corpus actions, `createdWithAnalyzerId` and `appliedAnalyzerIds` only
++    match what the caller can read. The agent tools `list_recent_extracts` and
++    `list_recent_analyses` leave out such names and count only readable documents. The
++    notice that an extract is complete names its schema only if its recipient can read it.
++  - The agent tools `get_thread_context` and `get_message_content` name a thread, its
++    corpus and its document only if the user of the agent can read them.
+   - Publishing a corpus no longer notifies the creator of a document who is behind an
+     ethical wall.
+-  - Label lists in GraphQL and MCP, `smartLabelSearchOrCreate` and exports leave out
+-    labels behind an ethical wall (`authorization/labels.py::unscreened_labels`).
++  - A label behind an ethical wall is left out of label lists in GraphQL and MCP, analyzer
++    manifests and `smartLabelSearchOrCreate`. Agents and imports cannot use it by name
++    (`authorization/corpuses.py::unavailable_labels`).
++  - Exports and forks leave out unused labels that the exporter cannot see: those behind
++    an ethical wall, and those of a label set that they cannot read
++    (`authorization/labels.py::offered_labels`). Labels on exported rows stay.
+   - `communityStats` checks cached badges again before it shows them.
++  - Assignments could be filtered by the email address of a colleague.
+```
+
+**File**: `config/graphql/agent_types.py` (modified, +1/-1)
+```diff
+@@ -701,7 +701,7 @@ def error_message(self, info: strawberry.Info) -> str:
+         description="Full traceback for debugging (truncated to 10KB)",
+     )
+     def error_traceback(self, info: strawberry.Info) -> str:
+-        return coerce_str(getattr(self, "error_traceback", None))
++        return core_permissions.resolve_diagnostics(self, info, "error_traceback") or ""
  
--"@rolldown/pluginutils@1.0.0-beta.27":
--  version "1.0.0-beta.27"
--  resolved "https://registry.yarnpkg.com/@rolldown/pluginutils/-/pluginutils-1.0.0-beta.27.tgz#47d2bf4cef6d470b22f5831b420f8964e0bf755f"
--  integrity sha512-+d0F4MKMCbeVUJwG96uQ4SgAznZNSq93I3V+9NHA4OpvqG8mRCpGdKmK8l/dl02h2CCDHwW2FqilnTyDcAnqjA==
--
--"@rolldown/pluginutils@^1.0.0":
--  version "1.0.1"
--  resolved "https://registry.yarnpkg.com/@rolldown/pluginutils/-/pluginutils-1.0.1.tgz#e3fcee093fbb5ce765e1ad088ff4de2889f6f9be"
--  integrity sha512-2j9bGt5Jh8hj+vPtgzPtl72j0yRxHAyumoo6TNfAjsLB04UtpSvPbPcDcBMxz7n+9CYB0c1GxQFxYRg2jimqGw==
--
--"@rolldown/pluginutils@^1.0.1":
-+"@rolldown/pluginutils@^1.0.0", "@rolldown/pluginutils@^1.0.1":
-   version "1.1.1"
-   resolved "https://registry.yarnpkg.com/@rolldown/pluginutils/-/pluginutils-1.1.1.tgz#bdb13954851dc43ef5b03992618e0ed5e03c0598"
-   integrity sha512-glFIJDvLNDtJhT9qrMFWLPbvS+skxgt4L0K8Ei2YtnhPysAJnsI7nyxSJxKj4ADeKX0OLjC4ntRkwpLOoS3rwA==
-@@ -1340,84 +1330,96 @@
-     "@svgr/hast-util-to-babel-ast" "8.0.0"
-     svg-parser "^2.0.4"
+     @strawberry.field(name="executionMetadata")
+     def execution_metadata(self, info: strawberry.Info) -> JSONString | None:
+```
+
+**File**: `config/graphql/core/permissions.py` (modified, +17/-0)
+```diff
+@@ -9,6 +9,7 @@
+ import strawberry
+ from django.contrib.auth import get_user_model
  
--"@swc/core-darwin-arm64@1.15.1":
--  version "1.15.1"
--  resolved "https://registry.yarnpkg.com/@swc/core-darwin-arm64/-/core-darwin-arm64-1.15.1.tgz#3e47fd61aec6ec3ede76c0e7eff8b206b9bcd727"
--  integrity sha512-vEPrVxegWIjKEz+1VCVuKRY89jhokhSmQ/YXBWLnmLj9cI08G61RTZJvdsIcjYUjjTu7NgZlYVK+b2y0fbh11g==
++from config.graphql._util import coerce_str
+ from config.graphql.core.pages import answer_for_page
+ from opencontractserver.shared.grant_cache import model_permission_grants
+ from opencontractserver.shared.request_memo import request_memo
+@@ -22,6 +23,10 @@
+     row_rights,
+ )
+ from opencontractserver.shared.services.authorization.policies import takes_grants
++from opencontractserver.shared.services.authorization.roles import (
++    is_creator,
++    site_admin,
++)
+ from opencontractserver.shared.services.base import BaseService
+ from opencontractserver.types.enums import PermissionTypes
+ 
+@@ -45,6 +50,18 @@ def get_anonymous_user_id(info: Any) -> int | None:
+     return memo["id"]
+ 
+ 
++def resolve_diagnostics(row: Any, info: Any, field: str) -> str | None:
++    """A log or traceback of ``row``, for whoever it belongs to and site administrators.
++
++    Logs name files and hosts, so not everyone who reads the row gets them. The log of
++    a cell also holds its prompt and the text it was looked up in.
++    """
++    user = info.context.user
++    if not (is_creator(user, row) or site_admin(user)):
++        return None
++    return coerce_str(getattr(row, field))
++
++
+ def resolve_my_permissions(instance: Any, info: Any) -> list[str]:
+     """What the viewer may do with ``instance``, as names like ``update_corpus``.
+ 
+```
+
+**File**: `config/graphql/corpus_types.py` (modified, +2/-16)
+```diff
+@@ -50,12 +50,11 @@
+ )
+ from config.graphql.core.scalars import GenericScalar, JSONString
+ from config.graphql.custom_resolvers import requests_doc_type_labels
+-from config.graphql.filters import AnnotationFilter
++from config.graphql.filters import AnnotationFilter, CorpusActionFilter
+ from opencontractserver.agents.models import AgentConfiguration
+ from opencontractserver.analyzer.models import Analyzer
+ from opencontractserver.corpuses.models import (
+     Corpus,
+-    CorpusAction,
+     CorpusActionExecution,
+     CorpusCategory,
+     CorpusEngagementMetrics,
+@@ -812,20 +811,7 @@ def actions(
+             info=info,
+             args=kwargs,
+             node_type_name="CorpusActionType",
+-            filterset_class=filterset_factory(
+-                CorpusAction,
+-                fields={
+-                    "id": ["exact"],
+-                    "name": ["exact", "icontains", "istartswith"],
+-                    "corpus__id": ["exact"],
+-                    "fieldset__id": ["exact"],
+-                    "analyzer__id": ["exact"],
+-                    "agent_config__id": ["exact"],
+-                    "trigger": ["exact"],
+-                    "creator__id": ["exact"],
+-                    "source_template__id": ["exact"],
+-                },
+-            ),
++            filterset_class=setup_filterset(CorpusActionFilter),
+             filter_args={
+                 "id": "id",
+                 "name": "name",
+```
+
+**File**: `config/graphql/document_types.py` (modified, +6/-1)
+```diff
+@@ -1078,7 +1078,12 @@ def processing_error(self, info: strawberry.Info) -> str | None:
+         description="Full traceback if processing failed",
+     )
+     def processing_error_traceback(self, info: strawberry.Info) -> str:
+-        return coerce_str(getattr(self, "processing_error_traceback", None))
++        return (
++            core_permissions.resolve_diagnostics(
++                self, info, "processing_error_traceback"
++            )
++            or ""
++        )
+ 
+     @strawberry.field(name="assignmentSet")
+     def assignment_set(
+```
+
+**File**: `config/graphql/extract_mutations.py` (modified, +8/-0)
+```diff
+@@ -1924,6 +1924,8 @@ def _mutate_DeleteMetadataColumn(payload_cls, root, info, column_id):
+ 
+     Port of DeleteMetadataColumn.mutate
+     """
++    from opencontractserver.extracts.services import MetadataService
++
+     # @login_required (graphql_jwt) — inlined; see _mutate_CreateFieldset.
+     require_authenticated(info)
+ 
+@@ -1957,6 +1959,12 @@ def _mutate_DeleteMetadataColumn(payload_cls, root, info, column_id):
+             return payload_cls(
+                 ok=False, message="Only manual entry columns can be deleted"
+             )
++        # Whoever may edit the corpus has no say over the results of an extract.
++        if MetadataService.is_used_by_extract(column):
++            return payload_cls(
++                ok=False,
++                message="An extract uses this field, so it cannot be deleted.",
++            )
+ 
+         column.delete()
+         return payload_cls(ok=True, message="Metadata field deleted successfully")
+```
+
+**File**: `config/graphql/extract_types.py` (modified, +15/-50)
+```diff
+@@ -48,16 +48,15 @@
+     visible_model_queryset,
+ )
+ from config.graphql.core.scalars import GenericScalar
+-from config.graphql.filters import AnnotationFilter
++from config.graphql.filters import AnnotationFilter, CorpusActionFilter
+ from opencontractserver.analyzer.models import Analysis, Analyzer, GremlinEngine
+ from opencontractserver.constants.extracts import MAX_FULL_DATACELL_LIST_LIMIT
+-from opencontractserver.corpuses.models import CorpusAction, CorpusActionExecution
++from opencontractserver.corpuses.models import CorpusActionExecution
+ from opencontractserver.extracts.models import Column, Datacell, Extract, Fieldset
+ from opencontractserver.notifications.models import Notification
+-from opencontractserver.shared.services.authorization.labels import unscreened_labels
+-from opencontractserver.shared.services.authorization.roles import (
+-    is_creator,
+-    site_admin,
++from opencontractserver.shared.services.authorization.labels import (
++    unscreened_labels,
++    without_walled_labels,
+ )
+ from opencontractserver.shared.services.authorization.sources import (
+     analysis_details,
+@@ -68,17 +67,6 @@
+ from opencontractserver.utils.ids import from_global_id
+ 
+ 
+-def _diagnostics(row, info, field: str) -> str | None:
+-    """Logs name files and hosts, so not everyone who reads the results gets them.
 -
--"@swc/core-darwin-x64@1.15.1":
--  version "1.15.1"
--  resolved "https://registry.yarnpkg.com/@swc/core-darwin-x64/-/core-darwin-x64-1.15.1.tgz#7e4b866057208abb4629fb2e95a4eb901ce330e6"
--  integrity sha512-z9QguKxE3aldvwKHHDg5OlKehasbJBF1lacn5CnN6SlrHbdwokXHFA3nIoO3Bh1Tw7bCgFtdIR4jKlTTn3kBZA==
+-    The log of a cell also holds its prompt and the text it was looked up in.
+-    """
+-    user = info.context.user
+-    if not (is_creator(user, row) or site_admin(user)):
+-        return None
+-    return coerce_str(getattr(row, field))
 -
--"@swc/core-linux-arm-gnueabihf@1.15.1":
--  version "1.15.1"
--  resolved "https://registry.yarnpkg.com/@swc/core-linux-arm-gnueabihf/-/core-linux-arm-gnueabihf-1.15.1.tgz#0bcb201e5acf9966c72739bcbd3934a43e12bfd9"
--  integrity sha512-yS2FHA8E4YeiPG9YeYk/6mKiCWuXR5RdYlCmtlGzKcjWbI4GXUVe7+p9C0M6myRt3zdj3M1knmJxk52MQA9EZQ==
 -
--"@swc/core-linux-arm64-gnu@1.15.1":
--  version "1.15.1"
--  resolved "https://registry.yarnpkg.com/@swc/core-linux-arm64-gnu/-/core-linux-arm64-gnu-1.15.1.tgz#cf10e46b5a4c66d6f4efcb3f640ad4d6f62460c2"
--  integrity sha512-IFrjDu7+5Y61jLsUqBVXlXutDoPBX10eEeNTjW6C1yzm+cSTE7ayiKXMIFri4gEZ4VpXS6MUgkwjxtDpIXTh+w==
--
--"@swc/core-linux-arm64-musl@1.15.1":
--  version "1.15.1"
--  resolved "https://registry.yarnpkg.com/@swc/core-linux-arm64-musl/-/core-linux-arm64-musl-1.15.1.tgz#7d4688f7f9f2aa7196b8d7e1661ebdd206bbd758"
--  integrity sha512-fKzP9mRQGbhc5QhJPIsqKNNX/jyWrZgBxmo3Nz1SPaepfCUc7RFmtcJQI5q8xAun3XabXjh90wqcY/OVyg2+Kg==
--
--"@swc/core-linux-x64-gnu@1.15.1":
--  version "1.15.1"
--  resolved "https://registry.yarnpkg.com/@swc/core-linux-x64-gnu/-/core-linux-x64-gnu-1.15.1.tgz#028fdb1e419d6bc1d422fb27e95928d0b9d7b782"
--  integrity sha512-ZLjMi138uTJxb+1wzo4cB8mIbJbAsSLWRNeHc1g1pMvkERPWOGlem+LEYkkzaFzCNv1J8aKcL653Vtw8INHQeg==
--
--"@swc/core-linux-x64-musl@1.15.1":
--  version "1.15.1"
--  resolved "https://registry.yarnpkg.com/@swc/core-linux-x64-musl/-/core-linux-x64-musl-1.15.1.tgz#7d9e481293dd2542a0479d7ae4929f6f57c7ed2a"
--  integrity sha512-jvSI1IdsIYey5kOITzyajjofXOOySVitmLxb45OPUjoNojql4sDojvlW5zoHXXFePdA6qAX4Y6KbzAOV3T3ctA==
--
--"@swc/core-win32-arm64-msvc@1.15.1":
--  version "1.15.1"
--  resolved "https://registry.yarnpkg.com/@swc/core-win32-arm64-msvc/-/core-win32-arm64-msvc-1.15.1.tgz#5b17333f912942c22e4e619e2cc9450649f402f2"
--  integrity sha512-X/FcDtNrDdY9r4FcXHt9QxUqC/2FbQdvZobCKHlHe8vTSKhUHOilWl5EBtkFVfsEs4D5/yAri9e3bJbwyBhhBw==
--
--"@swc/core-win32-ia32-msvc@1.15.1":
--  version "1.15.1"
--  resolved "https://registry.yarnpkg.com/@swc/core-win32-ia32-msvc/-/core-win32-ia32-msvc-1.15.1.tgz#d8eaa08300093ffef28f5f33c0f72d9e30ba8bfb"
--  integrity sha512-vfheiWBux8PpC87oy1cshcqzgH7alWYpnVq5jWe7xuVkjqjGGDbBUKuS84eJCdsWcVaB5EXIWLKt+11W3/BOwA==
--
--"@swc/core-win32-x64-msvc@1.15.1":
--  version "1.15.1"
--  resolved "https://registry.yarnpkg.com/@swc/core-win32-x64-msvc/-/core-win32-x64-msvc-1.15.1.tgz#ae48e151b5230abc3015af4063c8f7a7a79b5f48"
--  integrity sha512-n3Ppn0LSov/IdlANq+8kxHqENuJRX5XtwQqPgQsgwKIcFq22u17NKfDs9vL5PwRsEHY6Xd67pnOqQX0h4AvbuQ==
--
--"@swc/core@^1.12.11":
--  version "1.15.1"
--  resolved "https://registry.yarnpkg.com/@swc/core/-/core-1.15.1.tgz#57eec6c405518875b30062861e6f4a93292b51b5"
--  integrity sha512-s9GN3M2jA32k+StvuS9uGe4ztf5KVGBdlJMMC6LR6Ah23Lq/CWKVcC3WeQi8qaAcLd+DiddoNCNMUWymLv+wWQ==
-+"@swc/core-darwin-arm64@1.16.22":
-+  version "1.16.22"
-+  resolved "https://registry.yarnpkg.com/@swc/core-darwin-arm64/-/core-darwin-arm64-1.16.22.tgz#5d4553d871b08df1bfd98d7dc8d61d352928163a"
-+  integrity sha512-PddkOjOK3MK01AVOvqG309iAJ0hn5vK37ug9g5Zt5e2aWF3IhVLdDLjMePXts1zi8yc4ild2h
+ def _get_datacell_qs(extract, user) -> Any:
+     """Return the permission-filtered, deterministically ordered queryset.
+ 
+@@ -135,7 +123,10 @@ class AnalyzerType(Node):
+     )
+     created: datetime.datetime = strawberry.field(name="created", default=None)
+     modified: datetime.datetime = strawberry.field(name="modified", default=None)
+-    manifest: GenericScalar | None = strawberry.field(name="manifest", default=None)
++
++    @strawberry.field(name="manifest")
++    def manifest(self, info: strawberry.Info) -> GenericScalar | None:
++        return without_walled_labels(info.context.user, self)
+ 
+     @strawberry.field(name="description")
+     def description(self, info: strawberry.Info) -> str:
+@@ -247,20 +238,7 @@ def corpusaction_set(
+             info=info,
+             args=kwargs,
+             node_type_name="CorpusActionType",
+-            filterset_class=filterset_factory(
+-                CorpusAction,
+-                fields={
+-                    "id": ["exact"],
+-                    "name": ["exact", "icontains", "istartswith"],
+-                    "corpus__id": ["exact"],
+-                    "fieldset__id": ["exact"],
+-                    "analyzer__id": ["exact"],
+-                    "agent_config__id": ["exact"],
+-                    "trigger": ["exact"],
+-                    "creator__id": ["exact"],
+-                    "source_template__id": ["exact"],
+-                },
+-            ),
++            filterset_class=setup_filterset(CorpusActionFilter),
+             filter_args={
+                 "id": "id",
+                 "name": "name",
+@@ -1396,20 +1374,7 @@ def corpusaction_set(
+             info=info,
+             args=kwargs,
+             node_type_name="CorpusActionType",
+-            filterset_class=filterset_factory(
+-                CorpusAction,
+-                fields={
+-                    "id": ["exact"],
+-                    "name": ["exact", "icontains", "istartswith"],
+-                    "corpus__id": ["exact"],
+-                    "fieldset__id": ["exact"],
+-                    "analyzer__id": ["exact"],
+-                    "agent_config__id": ["exact"],
+-                    "trigger": ["exact"],
+-                    "creator__id": ["exact"],
+-                    "source_template__id": ["exact"],
+-                },
+-            ),
++            filterset_class=setup_filterset(CorpusActionFilter),
+             filter_args={
+                 "id": "id",
+                 "name": "name",
+@@ -1859,7 +1824,7 @@ def data_definition(self, info: strawberry.Info) -> str:
+ 
+     @strawberry.field(name="stacktrace")
+     def stacktrace(self, info: strawberry.Info) -> str | None:
+-        return _diagnostics(self, info, "stacktrace")
++        return core_permissions.resolve_diagnostics(self, info, "stacktrace")
+ 
+     approved_by: None | (
+         Annotated[UserType, strawberry.lazy("config.graphql.user_types")]
+@@ -1876,7 +1841,7 @@ def stacktrace(self, info: strawberry.Info) -> str | None:
+         description="Captured LLM message history for debugging extraction issues",
+     )
+     def llm_call_log(self, info: strawberry.Info) -> str | None:
+-        return _diagnostics(self, info, "llm_call_log")
++        return core_permissions.resolve_diagnostics(self, info, "llm_call_log")
+ 
+     @strawberry.field(name="rows")
+     def rows(
+@@ -2012,7 +1977,7 @@ def corpus_action(
+ 
+     @strawberry.field(name="importLog")
+     def im
+```
+
+---
+
+### Incident Patch 3: `660da2bc` (2026-12-27)
+**Commit Message**: Sync mypy hook pins with the updated requirements
+
+Dependabot bumped anthropic, preshed and django-tree-queries in
+requirements/ but does not update pre-commit additional_dependencies.
+
+Co-Authored-By: Claude Sonnet 5.6 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01EwtJos341eLej4qZNPSaXA
+
+**File**: `.pre-commit-config.yaml` (modified, +3/-3)
+```diff
+@@ -117,7 +117,7 @@ repos:
+           - django-redis==7.0.0
+           - django-filter==26.2
+           - django-storages[boto3,google]==1.14.6
+-          - django-tree-queries[admin]==0.29.0
++          - django-tree-queries[admin]==0.32.0
+           - django-cte==5.0.1
+           - django-walls==0.2.0
+           - django-celery-beat==2.9.0
+@@ -160,10 +160,10 @@ repos:
+           # The shared data model types. Match requirements/base.txt.
+           - contract-data-model==0.1.1
+           # Match requirements/analyzers/claude_highlighter.txt (#2273).
+-          - anthropic>=1.17.0,<2
++          - anthropic>=2.24.0,<3
+           - spacy
+           # Match the tokenizer compatibility pin in requirements/base.txt.
+-          - preshed==3.0.15
++          - preshed==3.0.16
+           - tokenizers>=0.21,<0.23
+           - posthog==7.91.2
+           # Range matches requirements/base.txt's runtime pin exactly.
+```
+
+**File**: `changelog.d/mypy-hook-pins-dependabot.fixed.md` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++- **mypy pre-commit hook pins match the runtime again** (`.pre-commit-config.yaml`): `anthropic` (`>=2.24.0,<3`), `preshed` (`3.0.16`) and `django-tree-queries` (`0.32.0`) now agree with `requirements/`. Dependabot does not update `additional_dependencies`, so the hook had been type-checking against different versions than the ones installed.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2627** (2026-12-05): Pin Doc Chipper and hold it to the in-tree pipeline output (@JSv4)
-- **PR #2624** (2026-12-05): fix(deps): update openai requirement from <4,>=3.57.0 to >=3.62.2,<4 (@dependabot[bot])
-- **PR #2623** (2026-12-05): fix(deps): bump coverage from 7.17.3 to 7.18.0 (@dependabot[bot])
-- **PR #2622** (2026-12-05): fix(deps): bump cross-spawn from 7.0.6 to 7.1.2 in /frontend (@dependabot[bot])
-- **PR #2621** (2026-12-05): fix(deps): bump dompurify from 3.4.18 to 3.5.0 in /frontend (@dependabot[bot])
-- **PR #2620** (2026-12-05): Bump PlasmaPDF to 0.2.1 and fold look-alikes across text-layer versions (@JSv4)
+- **PR #2869** (2026-12-27): Read PNG authority sources through the pipeline; enable Gotenberg by default (@JSv4)
+- **PR #2868** (2026-12-27): Remove the automatic Claude PR review workflow (@JSv4)
+- **PR #2867** (2026-12-27): Improve Service Layer (@JSv4)
+- **PR #2866** (2026-12-27): Remove unused frontend and backend dependencies (@JSv4)
+- **PR #2865** (2026-12-27): Sync mypy hook pins with the updated requirements (@JSv4)
+- **PR #2864** (2026-12-27): Hash client addresses with a random salt per installation (@JSv4)
 
 ---
 
@@ -1791,21 +2124,21 @@ Co-authored-by: JSIV <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): update pdf2image requirement from >=1.17.0 to >=1.17.1
+## X. OCR of PNG authority sources in production
 
 **RULE**:
-When implementing operations in `changelog.d/2614-pdfredact-0.0.7.changed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Open-Source-Legal/OpenContracts. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelog.d/pytesseract-production.fixed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Open-Source-Legal/OpenContracts. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `18bc5d6a`: deps): update pdf2image requirement from >=1.17.0 to >=1.17.1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `26a445f0`: OCR of PNG authority sources in production. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/2614-pdfredact-0.0.7.changed.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/pytesseract-production.fixed.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-- **Raised the `pdfredact` floor to 0.0.7** (`requirements/postprocessors/redact.txt`, #2614). `pdfredact` 0.0.6 pinned `pdf2image==1.17.0` exactly, which made the `pdf2image>=1.17.1` bump in `requirements/base.txt` unresolvable (pip `ResolutionImpossible`, Docker build failure). 0.0.7 relaxes that to `pdf2image>=1.17.0`; the OpenContracts-side `pdf2image` floor is now 1.17.1.
+- **OCR of PNG authority sources failed in production.** `opencontractserver/enrichment/authority_sources.py::extract_authority_text` imports `pytesseract`, which was only in `requirements/local.txt`, and the production image had no `tesseract` program either. The package moved to `requirements/base.txt`, and `compose/production/django/Dockerfile` installs `tesseract-ocr` with English data and checks both at build time. Rebuild the production image to pick this up.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1815,7 +2148,7 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `18bc5d6a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `26a445f0` are properly handled with clean fallback behavior.
 
 
 ## Consequences

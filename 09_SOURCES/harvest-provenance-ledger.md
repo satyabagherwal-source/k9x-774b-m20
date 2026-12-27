@@ -22276,3 +22276,6 @@ Every entry in this ledger must capture:
 | `learn-dom-d-c1bb1715` | `project://nucleoidai-nucleoid` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | 2026-12-27T20:04:28.371Z |
 | `learn-huggingface-autotrust-gev-26b-decide` | `https://huggingface.co/autotrust/GEV-26B-Decide` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-27T20:17:46.216Z |
 | `learn-github-restatedev-restate` | `https://github.com/restatedev/restate` | `5e92593b` | Multi-dimensional audit evidence | 2026-12-27T20:17:48.299Z |
+| `learn-huggingface-google-embeddinggemma-2` | `https://huggingface.co/google/embeddinggemma-2` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-27T20:35:22.329Z |
+| `learn-github-dosco-deeporg` | `https://github.com/dosco/deeporg` | `f628a5ae` | Multi-dimensional audit evidence | 2026-12-27T20:35:33.414Z |
+| `learn-github-open-source-legal-opencontracts` | `https://github.com/Open-Source-Legal/OpenContracts` | `ac8e7494` | Multi-dimensional audit evidence | 2026-12-27T20:35:37.813Z |
