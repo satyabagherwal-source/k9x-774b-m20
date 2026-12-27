@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261224-QIUX",
-    "timestamp": "2026-12-24T12:37:05.913Z",
-    "repository": "Aleph-Alpha/Bienenelfe-1",
-    "learningId": "learn-huggingface-aleph-alpha-kolibri-1",
-    "contentHash": "80a8dd0fc7edd608c705a4f49aca374f7c06413780b3bbc84a1859cf35552398",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-PXAK",
-    "timestamp": "2026-12-24T13:04:37.580Z",
-    "repository": "FermionResearch/Phonon-2",
-    "learningId": "learn-huggingface-fermionresearch-phonon-2",
-    "contentHash": "f88eda6a0bc63ed5072490731692102f30faa5fd394d8db2cdc74085b5937ec1",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261224-E7DB",
     "timestamp": "2026-12-24T13:23:30.383Z",
     "repository": "Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
@@ -7490,6 +7460,36 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "2e536c9ec176a2aa3906c9c7098f1090dc40a24c9301b112ed8cc4f945f61303",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-NFVH",
+    "timestamp": "2026-12-27T03:33:50.237Z",
+    "repository": "MiniMaxAI/MiniMax-H3",
+    "learningId": "learn-huggingface-minimaxai-minimax-h3",
+    "contentHash": "187f0a936bcc137ef6e04821c9cb5a26c5dbd2cbf5c1fdfeb19c0753fe303c33",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-NH2Z",
+    "timestamp": "2026-12-27T03:33:51.803Z",
+    "repository": "aome510/spotify-player",
+    "learningId": "learn-github-aome510-spotify-player",
+    "contentHash": "fbd2292106609c0749093cea4c8c6deeab691bab66df1b131224239b58429031",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-27T03:02:12.940Z",
+  "updated_at": "2026-12-27T03:34:02.798Z",
   "stats": {
-    "total_discovered": 23205,
-    "approved_pending_harvest": 22074,
+    "total_discovered": 23207,
+    "approved_pending_harvest": 22076,
     "harvested_count": 0,
     "rejected_count": 1131,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22026,
+      "COMMUNITY_AND_EXPERT": 22028,
       "OFFICIAL_DOCUMENTATION": 693,
       "STANDARDS_AND_SPECIFICATIONS": 264,
       "ENGINEERING_BLOGS": 16,
@@ -502625,6 +502625,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/wix-react-native-ui-lib-learnings.md",
         "fileName": "wix-react-native-ui-lib-learnings.md"
+      }
+    },
+    "SRC-5ACB0A98746A": {
+      "id": "SRC-5ACB0A98746A",
+      "url": "https://github.com/aome510/spotify-player/pull/1118",
+      "title": "https://github.com/aome510/spotify-player/pull/1118",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-27T03:34:02.565Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aome510-spotify-player-learnings.md",
+        "fileName": "aome510-spotify-player-learnings.md"
+      }
+    },
+    "SRC-BD779A5E5FC1": {
+      "id": "SRC-BD779A5E5FC1",
+      "url": "https://github.com/benjajaja/rat",
+      "title": "https://github.com/benjajaja/rat",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-27T03:34:02.798Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aome510-spotify-player-learnings.md",
+        "fileName": "aome510-spotify-player-learnings.md"
       }
     }
   }

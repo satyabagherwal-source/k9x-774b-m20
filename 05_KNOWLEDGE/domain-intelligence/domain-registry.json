@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-27T03:20:07.744Z",
+  "last_updated": "2026-12-27T03:34:07.709Z",
   "total_records": 4879,
   "domains": {
     "A": {
@@ -14918,8 +14918,8 @@
       "title": "Research & Knowledge Intelligence: MiniMaxAI/MiniMax-H3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-minimaxai-minimax-h3-research-knowledge-intelligence-minimaxai-minimax-h3-cor.md",
       "repository": "MiniMaxAI/MiniMax-H3",
-      "content_hash": "12b685176522dad3713a5a80eb57d174c0dcc9849feae24730cafc56ce689d29",
-      "created_at": "2026-12-24T07:01:30.242Z"
+      "content_hash": "e4e8dc05f02a34e39472d89e4fc959cc92f9a86a0e1092abee1ed7cbaecf1f8a",
+      "created_at": "2026-12-27T03:33:50.750Z"
     },
     "domain_intelligence-content-information-intelligence-pingcap-tidb-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-pingcap-tidb-core-invariants",
@@ -14987,8 +14987,8 @@
       "title": "Research & Knowledge Intelligence: hf-minimaxai-minimax-h3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-minimaxai-minimax-h3-learnings-research-knowledge-intelligence-hf-minimaxai-m.md",
       "repository": "hf-minimaxai-minimax-h3-learnings",
-      "content_hash": "ba0387df224088d5718f7a0b0c1b21c1b89d519daab9a36aa1345e4f0eeb2483",
-      "created_at": "2026-12-24T07:01:41.395Z"
+      "content_hash": "38332623fc1bd27169712cc7e44980124a1fcffc4fa02e288855d5103067235c",
+      "created_at": "2026-12-27T03:34:05.323Z"
     },
     "domain_intelligence-content-information-intelligence-pingcap-tidb-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-pingcap-tidb-learnings-core-invariants",
@@ -26050,8 +26050,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "b7613113698217e71e1e40528786e789886cc0d0d08f30d431119ad3d932f91f",
-      "created_at": "2026-12-27T02:34:20.372Z"
+      "content_hash": "f0ea93bd91f8b463d9e31488858ba7e1204272be040f71040d501346eb06002d",
+      "created_at": "2026-12-27T03:34:07.709Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -34815,8 +34815,8 @@
       "title": "Architecture Intelligence: aome510/spotify-player Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aome510-spotify-player-architecture-intelligence-aome510-spotify-player-core-inv.md",
       "repository": "aome510/spotify-player",
-      "content_hash": "77d07a4ed0d24e6bebe27c96ee271adf7a40be3593246100f541b7d5b6bef835",
-      "created_at": "2026-12-26T07:03:51.009Z"
+      "content_hash": "7cc6d8ff2315a07ddce513a62c6ad24b97569e4444a2f6e995b3f3848692c093",
+      "created_at": "2026-12-27T03:33:52.740Z"
     },
     "domain_intelligence-architecture-intelligence-aome510-spotify-player-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-aome510-spotify-player-learnings-core-invariants",
@@ -34824,8 +34824,8 @@
       "title": "Architecture Intelligence: aome510-spotify-player-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aome510-spotify-player-learnings-architecture-intelligence-aome510-spotify-playe.md",
       "repository": "aome510-spotify-player-learnings",
-      "content_hash": "d6533802acf1c2e0cdf1dacbb3c82ebf05e48473032e72ce2ee54b1ad8b6a1e1",
-      "created_at": "2026-12-26T07:04:24.425Z"
+      "content_hash": "1cb7841026bc2516aee71c51bd1adf5594ce142d8fac82b001a3e4e2f6386ecc",
+      "created_at": "2026-12-27T03:34:03.864Z"
     },
     "domain_intelligence-quality-verification-intelligence-clastix-kamaji-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-clastix-kamaji-core-invariants",

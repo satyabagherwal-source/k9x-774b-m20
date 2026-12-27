@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T03:20:08.620Z",
+  "last_updated": "2026-12-27T03:34:08.954Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-27T02:08:18.011Z",
@@ -8,7 +8,7 @@
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2026-12-27T02:34:19.022Z",
+      "processed_at": "2026-12-27T03:34:05.870Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2293,7 +2293,7 @@
       "staged_for_review": 0
     },
     "hf-minimaxai-minimax-h3-learnings.md": {
-      "processed_at": "2026-12-24T07:01:40.852Z",
+      "processed_at": "2026-12-27T03:34:04.761Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -3468,9 +3468,9 @@
       "staged_for_review": 1
     },
     "aome510-spotify-player-learnings.md": {
-      "processed_at": "2026-12-26T07:04:22.435Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-27T03:34:01.684Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "nezhahq-nezha-learnings.md": {
       "processed_at": "2026-12-24T16:40:59.482Z",
@@ -5403,7 +5403,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 14064,
+  "total_dossiers_evaluated": 14067,
   "total_canonical_promoted": 1239,
-  "total_staged_for_review": 10384
+  "total_staged_for_review": 10386
 }

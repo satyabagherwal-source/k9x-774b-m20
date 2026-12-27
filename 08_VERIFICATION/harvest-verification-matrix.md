@@ -22117,3 +22117,5 @@
 | `CYCLE-2026-12-27-PROJ-EVOLVE` | `2026-12-27T03:02:12.364Z` | `wix-react-native-ui-lib` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-C7664336` [Domain H] | Yes (`9e133e68...`) |
 | `CYCLE-20261227-57AN` | `2026-12-27T03:19:39.311Z` | `black-forest-labs/FLUX.1-schnell` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-black-forest-labs-flux.1-schnell-learnings.md` | Yes (`a7421dc7...`) |
 | `CYCLE-20261227-5K5L` | `2026-12-27T03:19:55.977Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16110` | Yes (`2e536c9e...`) |
+| `CYCLE-20261227-NFVH` | `2026-12-27T03:33:50.237Z` | `MiniMaxAI/MiniMax-H3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-learnings.md` | Yes (`187f0a93...`) |
+| `CYCLE-20261227-NH2Z` | `2026-12-27T03:33:51.803Z` | `aome510/spotify-player` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16111` | Yes (`fbd22921...`) |

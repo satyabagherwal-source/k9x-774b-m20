@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T03:19:55.993Z",
-  "total_cycles_completed": 20742,
-  "total_learnings_persisted": 20742,
-  "total_rules_promoted": 17424,
+  "last_updated": "2026-12-27T03:33:51.816Z",
+  "total_cycles_completed": 20744,
+  "total_learnings_persisted": 20744,
+  "total_rules_promoted": 17425,
   "history": [
-    {
-      "timestamp": "2026-12-25T22:57:12.573Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-25T23:20:31.792Z",
-      "repository": "ratatui/ratatui",
-      "learningId": "learn-github-ratatui-ratatui",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-25T23:20:33.352Z",
       "repository": "CrawlCove/robots-txt-tester",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-27T03:19:55.993Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T03:33:50.251Z",
+      "repository": "MiniMaxAI/MiniMax-H3",
+      "learningId": "learn-huggingface-minimaxai-minimax-h3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T03:33:51.816Z",
+      "repository": "aome510/spotify-player",
+      "learningId": "learn-github-aome510-spotify-player",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

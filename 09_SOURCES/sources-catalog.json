@@ -865,8 +865,8 @@
     "sourceUrl": "https://huggingface.co/MiniMaxAI/MiniMax-H3",
     "sourceVersion": "hf-minimaxai-minimax-h3",
     "license": "Open-Source",
-    "contentHash": "1da874a731c34a4f9de8789c69d50060b2aa75514dc2b71eebe65740a5c64233",
-    "lastHarvestedAt": "2026-12-24T07:01:29.766Z",
+    "contentHash": "187f0a936bcc137ef6e04821c9cb5a26c5dbd2cbf5c1fdfeb19c0753fe303c33",
+    "lastHarvestedAt": "2026-12-27T03:33:50.244Z",
     "learningId": "learn-huggingface-minimaxai-minimax-h3"
   },
   "hf-qwen-qwen3.8-flash-next": {
@@ -4843,10 +4843,10 @@
     "repository": "aome510/spotify-player",
     "platform": "github",
     "sourceUrl": "https://github.com/aome510/spotify-player",
-    "sourceVersion": "9bf5323b",
+    "sourceVersion": "15f47e79",
     "license": "MIT",
-    "contentHash": "6e86cc8fc41693c37c7e14f9c351abc7e1ab3ea435d77fc157a94c2c60cb85e9",
-    "lastHarvestedAt": "2026-12-26T07:03:49.425Z",
+    "contentHash": "fbd2292106609c0749093cea4c8c6deeab691bab66df1b131224239b58429031",
+    "lastHarvestedAt": "2026-12-27T03:33:51.808Z",
     "learningId": "learn-github-aome510-spotify-player"
   },
   "react-native-device-info-react-native-device-info": {

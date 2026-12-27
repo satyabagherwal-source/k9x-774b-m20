@@ -22150,3 +22150,5 @@ Every entry in this ledger must capture:
 | `learn-dom-h-c7664336` | `project://wix-react-native-ui-lib` | `2b621ee5` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/wix-react-native-ui-lib-learnings.md` | 2026-12-27T03:02:12.364Z |
 | `learn-huggingface-black-forest-labs-flux-1-schnell` | `https://huggingface.co/black-forest-labs/FLUX.1-schnell` | `hf-black-f` | Multi-dimensional audit evidence | 2026-12-27T03:19:39.318Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `11c17b9a` | Multi-dimensional audit evidence | 2026-12-27T03:19:55.985Z |
+| `learn-huggingface-minimaxai-minimax-h3` | `https://huggingface.co/MiniMaxAI/MiniMax-H3` | `hf-minimax` | Multi-dimensional audit evidence | 2026-12-27T03:33:50.244Z |
+| `learn-github-aome510-spotify-player` | `https://github.com/aome510/spotify-player` | `15f47e79` | Multi-dimensional audit evidence | 2026-12-27T03:33:51.808Z |

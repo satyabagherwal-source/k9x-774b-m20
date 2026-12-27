@@ -57,17 +57,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-27T02:34:14.446Z",
+    "lastChecked": "2026-12-27T03:34:01.333Z",
     "revisionIdentifier": "a397b067",
-    "lastVerified": "2026-12-27T02:34:14.446Z"
+    "lastVerified": "2026-12-27T03:34:01.333Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-27T03:20:00.839Z",
-    "lastVerified": "2026-12-27T03:20:00.839Z",
+    "lastChecked": "2026-12-27T03:34:01.340Z",
+    "lastVerified": "2026-12-27T03:34:01.340Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -194,9 +194,9 @@
   "microsoft-agent-governance-toolkit": {
     "name": "agent-governance-toolkit",
     "officialUrl": "https://github.com/microsoft/agent-governance-toolkit",
-    "lastChecked": "2026-12-26T19:51:33.165Z",
+    "lastChecked": "2026-12-27T03:33:56.335Z",
     "revisionIdentifier": "fff735d1",
-    "lastVerified": "2026-12-26T19:51:33.165Z"
+    "lastVerified": "2026-12-27T03:33:56.335Z"
   },
   "pathwaycom-llm-app": {
     "name": "llm-app",
@@ -3695,5 +3695,60 @@
     "lastChecked": "2026-12-27T03:19:48.072Z",
     "revisionIdentifier": "ae92e5f9",
     "lastVerified": "2026-12-27T03:19:48.072Z"
+  },
+  "aome510-spotify-player": {
+    "name": "aome510/spotify-player",
+    "officialUrl": "https://github.com/aome510/spotify-player",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-27T03:33:49.608Z",
+    "lastVerified": "2026-12-27T03:33:49.608Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-aome510-spotify-player",
+    "contentHash": "fbd2292106609c0749093cea4c8c6deeab691bab66df1b131224239b58429031",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-minimaxai-minimax-h3": {
+    "name": "MiniMaxAI/MiniMax-H3",
+    "officialUrl": "https://huggingface.co/MiniMaxAI/MiniMax-H3",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-27T03:33:48.985Z",
+    "lastVerified": "2026-12-27T03:33:48.985Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-minimaxai-minimax-h3",
+    "contentHash": "187f0a936bcc137ef6e04821c9cb5a26c5dbd2cbf5c1fdfeb19c0753fe303c33",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "fangwei716-30-days-of-react-native": {
+    "name": "30-days-of-react-native",
+    "officialUrl": "https://github.com/fangwei716/30-days-of-react-native",
+    "lastChecked": "2026-12-27T03:33:51.836Z",
+    "revisionIdentifier": "66af6134",
+    "lastVerified": "2026-12-27T03:33:51.836Z"
+  },
+  "gocrane-crane": {
+    "name": "crane",
+    "officialUrl": "https://github.com/gocrane/crane",
+    "lastChecked": "2026-12-27T03:33:54.215Z",
+    "revisionIdentifier": "2b0ddae8",
+    "lastVerified": "2026-12-27T03:33:54.215Z"
+  },
+  "malisper-pgrust": {
+    "name": "pgrust",
+    "officialUrl": "https://github.com/malisper/pgrust",
+    "lastChecked": "2026-12-27T03:33:58.813Z",
+    "revisionIdentifier": "df8a9bb4",
+    "lastVerified": "2026-12-27T03:33:58.813Z"
   }
 }
