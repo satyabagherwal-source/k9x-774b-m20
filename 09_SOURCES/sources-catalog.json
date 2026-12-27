@@ -255,8 +255,8 @@
     "sourceUrl": "https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
     "sourceVersion": "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf",
     "license": "Open-Source",
-    "contentHash": "706c75ba2c5be10b24efe74c80af6cd4f02e6ac6dba16cf0ffac5884a0e4b2ac",
-    "lastHarvestedAt": "2026-12-24T23:16:40.008Z",
+    "contentHash": "7dd574fba1cd4252cb335da3325c4671970ba605f11e7659a2da74f7d7117119",
+    "lastHarvestedAt": "2026-12-27T22:45:01.393Z",
     "learningId": "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf"
   },
   "hf-deepseek-ai-deepseek-r1": {
@@ -7303,10 +7303,10 @@
     "repository": "zenbu-labs/terminal-browser",
     "platform": "github",
     "sourceUrl": "https://github.com/zenbu-labs/terminal-browser",
-    "sourceVersion": "083e8c1e",
+    "sourceVersion": "ed1bf118",
     "license": "MIT",
-    "contentHash": "fc2c6f1d9d380c5149d06282b0a75629ee0309845929917acd8cdd7ab616890c",
-    "lastHarvestedAt": "2026-12-25T00:51:06.982Z",
+    "contentHash": "315f092ff6f37e2fbef1e07c4f6cacd83d1f24467b4c45714b2eceef8a353c65",
+    "lastHarvestedAt": "2026-12-27T22:41:18.221Z",
     "learningId": "learn-github-zenbu-labs-terminal-browser"
   },
   "kosi-libs-kodein": {
@@ -14063,10 +14063,10 @@
     "repository": "datalevin/datalevin",
     "platform": "github",
     "sourceUrl": "https://github.com/datalevin/datalevin",
-    "sourceVersion": "6d0b822b",
+    "sourceVersion": "f22d0824",
     "license": "EPL-2.0",
-    "contentHash": "79b85d0e793c4ebab144793dbcd82f858deafe516aa0e8eba2b47fc1e2552bd6",
-    "lastHarvestedAt": "2026-12-18T02:20:57.788Z",
+    "contentHash": "a6bb1691e902ae3c7f933ab3aa8cf1129f5a62b6640f17a0660a24f012ac45ff",
+    "lastHarvestedAt": "2026-12-27T22:41:31.154Z",
     "learningId": "learn-github-datalevin-datalevin"
   },
   "hf-google-medgemma-2-26b-a4b-it": {

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-27T22:25:43.745Z",
-  "total_records": 4907,
+  "last_updated": "2026-12-27T22:45:12.994Z",
+  "total_records": 4911,
   "domains": {
     "A": {
       "total": 62,
@@ -152,7 +152,7 @@
       ]
     },
     "D": {
-      "total": 1568,
+      "total": 1570,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1721,7 +1721,9 @@
         "domain_intelligence-research-knowledge-intelligence-pimalaya-himalaya-learnings-core-invariants",
         "domain_intelligence-research-knowledge-intelligence-xiaochangxu-avbox-core-invariants",
         "domain_intelligence-research-knowledge-intelligence-xiaochangxu-avbox-learnings-core-invariants",
-        "DOM-D-C1BB1715"
+        "DOM-D-C1BB1715",
+        "domain_intelligence-research-knowledge-intelligence-datalevin-datalevin-core-invariants",
+        "domain_intelligence-research-knowledge-intelligence-datalevin-datalevin-learnings-core-invariants"
       ]
     },
     "E": {
@@ -2709,7 +2711,7 @@
       ]
     },
     "H": {
-      "total": 1331,
+      "total": 1333,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4041,7 +4043,9 @@
         "domain_intelligence-technical-construction-intelligence-hf-google-vit-base-patch16-224-learnings-cor",
         "domain_intelligence-technical-construction-intelligence-chrispybacon-dev-dockflare-core-invariants",
         "domain_intelligence-technical-construction-intelligence-chrispybacon-dev-dockflare-learnings-core-in",
-        "DOM-H-E94E73EA"
+        "DOM-H-E94E73EA",
+        "domain_intelligence-technical-construction-intelligence-sc117-qwen3-8-flash-next-gsq-rco-abliterated",
+        "domain_intelligence-technical-construction-intelligence-hf-sc117-qwen3-8-flash-next-gsq-rco-ablitera"
       ]
     },
     "I": {
@@ -77464,8 +77468,8 @@
       "title": "Technical Construction Intelligence: zenbu-labs/terminal-browser Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zenbu-labs-terminal-browser-technical-construction-intelligence-zenbu-labs-termi.md",
       "repository": "zenbu-labs/terminal-browser",
-      "content_hash": "18a4130604fa84e9949da5efe4a7bcc78219618e3f40362e2eeccc2b7bc5c3a8",
-      "created_at": "2026-12-17T11:43:30.803Z"
+      "content_hash": "d06f9db3029043cfdc170340958e9b818cb0c71b93272e0171f4d9980f203ac7",
+      "created_at": "2026-12-27T22:41:18.935Z"
     },
     "domain_intelligence-technical-construction-intelligence-zenbu-labs-terminal-browser-learnings-core-i": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zenbu-labs-terminal-browser-learnings-core-i",
@@ -77473,8 +77477,8 @@
       "title": "Technical Construction Intelligence: zenbu-labs-terminal-browser-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zenbu-labs-terminal-browser-learnings-technical-construction-intelligence-zenbu-.md",
       "repository": "zenbu-labs-terminal-browser-learnings",
-      "content_hash": "d36a578abc7ff0bf20d6530ac26649ae3e93b0c911be53cc4f92b89ded02f802",
-      "created_at": "2026-12-17T11:43:50.949Z"
+      "content_hash": "7897a6eeaa054974bb80553744a98295203ad7192ce8a1030aa902c4ecfc4102",
+      "created_at": "2026-12-27T22:45:07.323Z"
     },
     "domain_intelligence-content-information-intelligence-agent-of-empires-agent-of-empires-core-invarian": {
       "record_id": "domain_intelligence-content-information-intelligence-agent-of-empires-agent-of-empires-core-invarian",
@@ -89370,6 +89374,42 @@
       "confidence": 0.81,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-27T21:40:49.336Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-datalevin-datalevin-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-datalevin-datalevin-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: datalevin/datalevin Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-datalevin-datalevin-research-knowledge-intelligence-datalevin-datalevin-core-inv.md",
+      "repository": "datalevin/datalevin",
+      "content_hash": "041ca11196f7241d6c1be2af4eccbb0e02ebc16d2122b40d4f3b39169fa5e986",
+      "created_at": "2026-12-27T22:41:31.872Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-sc117-qwen3-8-flash-next-gsq-rco-abliterated": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-sc117-qwen3-8-flash-next-gsq-rco-abliterated",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf-technical-construction-inte.md",
+      "repository": "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
+      "content_hash": "ccf3f444c633bc0ced1066e1bfad97799355d52d0f175e35a0b3c0e129215b3d",
+      "created_at": "2026-12-27T22:45:02.095Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-sc117-qwen3-8-flash-next-gsq-rco-ablitera": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-sc117-qwen3-8-flash-next-gsq-rco-ablitera",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf-learnings-technical-constru.md",
+      "repository": "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings",
+      "content_hash": "f4e3dd5b59db9e396547bf1ad36f66366e7043a95da7e2a2d1195f89a60a7d37",
+      "created_at": "2026-12-27T22:45:09.132Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-datalevin-datalevin-learnings-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-datalevin-datalevin-learnings-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: datalevin-datalevin-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-datalevin-datalevin-learnings-research-knowledge-intelligence-datalevin-datalevi.md",
+      "repository": "datalevin-datalevin-learnings",
+      "content_hash": "45f6759f16b0b6b00ff0b63c087021d55d0cbebb4ae78e672176fcd07e3092aa",
+      "created_at": "2026-12-27T22:45:12.994Z"
     }
   }
 }

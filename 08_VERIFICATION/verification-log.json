@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261225-0CL4",
-    "timestamp": "2026-12-25T01:20:33.976Z",
-    "repository": "goharbor/harbor",
-    "learningId": "learn-github-goharbor-harbor",
-    "contentHash": "1660e936b004f19fd4d784a9c1cf188be4b0c95cc2ffa1f4d40de0efce257e0d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261225-0ECB",
-    "timestamp": "2026-12-25T01:20:36.251Z",
-    "repository": "bee-san/Ciphey",
-    "learningId": "learn-github-bee-san-ciphey",
-    "contentHash": "1d5a3a76b6a584e577cda7947d89e391e2f62eab52c9fc3fd5eb1839617e65b0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261225-HWPH",
-    "timestamp": "2026-12-25T01:34:13.205Z",
-    "repository": "speridlabs/iris-3b",
-    "learningId": "learn-huggingface-speridlabs-iris-3b",
-    "contentHash": "48aabcdede4d341219e1313cc35dcd3638dc2b02922d6dfb43b8c857cf4b94b8",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261225-HYY2",
     "timestamp": "2026-12-25T01:34:16.106Z",
     "repository": "agent-of-empires/agent-of-empires",
@@ -7492,6 +7447,51 @@
     "contentHash": "cc206d3e73f84f865f93e9ea6342a5deb9eb5f984d2757ff8302d96c2bf0de03",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-N3BB",
+    "timestamp": "2026-12-27T22:41:18.215Z",
+    "repository": "zenbu-labs/terminal-browser",
+    "learningId": "learn-github-zenbu-labs-terminal-browser",
+    "contentHash": "315f092ff6f37e2fbef1e07c4f6cacd83d1f24467b4c45714b2eceef8a353c65",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-NDAK",
+    "timestamp": "2026-12-27T22:41:31.148Z",
+    "repository": "datalevin/datalevin",
+    "learningId": "learn-github-datalevin-datalevin",
+    "contentHash": "a6bb1691e902ae3c7f933ab3aa8cf1129f5a62b6640f17a0660a24f012ac45ff",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-RVIJ",
+    "timestamp": "2026-12-27T22:45:01.387Z",
+    "repository": "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
+    "learningId": "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf",
+    "contentHash": "7dd574fba1cd4252cb335da3325c4671970ba605f11e7659a2da74f7d7117119",
+    "status": "VERIFIED",
+    "promotedRulesCount": 2,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -22299,3 +22299,6 @@ Every entry in this ledger must capture:
 | `learn-github-tw93-mole` | `https://github.com/tw93/Mole` | `ca6f5a30` | Multi-dimensional audit evidence | 2026-12-27T22:09:35.578Z |
 | `learn-github-kividbio-kividb` | `https://github.com/kividbio/kividb` | `3af10f5c` | Multi-dimensional audit evidence | 2026-12-27T22:09:44.082Z |
 | `learn-huggingface-autotrust-gev-26b-decide-nvfp4` | `https://huggingface.co/autotrust/GEV-26B-Decide-NVFP4` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-27T22:25:25.764Z |
+| `learn-github-zenbu-labs-terminal-browser` | `https://github.com/zenbu-labs/terminal-browser` | `ed1bf118` | Multi-dimensional audit evidence | 2026-12-27T22:41:18.221Z |
+| `learn-github-datalevin-datalevin` | `https://github.com/datalevin/datalevin` | `f22d0824` | Multi-dimensional audit evidence | 2026-12-27T22:41:31.154Z |
+| `learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf` | `https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF` | `hf-sc117-q` | Multi-dimensional audit evidence | 2026-12-27T22:45:01.393Z |

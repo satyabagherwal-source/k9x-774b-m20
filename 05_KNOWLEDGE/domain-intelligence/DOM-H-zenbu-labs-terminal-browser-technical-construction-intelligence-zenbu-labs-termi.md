@@ -4,24 +4,24 @@
 {
   "source_repository": "zenbu-labs/terminal-browser",
   "source_url": "https://github.com/zenbu-labs/terminal-browser",
-  "source_version": "53032be0",
+  "source_version": "ed1bf118",
   "license": "MIT",
-  "timestamp": "2026-12-17T11:43:30.494Z",
+  "timestamp": "2026-12-27T22:41:18.600Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zenbu-labs-terminal-browser",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser) (Revision: `53032be0`).  
-> **License**: MIT | **Timestamp**: `2026-12-17T11:43:30.494Z`  
+> **Provenance**: Harvested from [zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser) (Revision: `ed1bf118`).  
+> **License**: MIT | **Timestamp**: `2026-12-27T22:41:18.600Z`  
 > **Learning ID**: `learn-github-zenbu-labs-terminal-browser`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 51%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), I (Content & Information Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from zenbu-labs/terminal-browser:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T11:43:28.396Z  
+> **Harvest Timestamp**: 2026-12-27T22:41:16.261Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A real browser inside your terminal
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5423 stars
+- **Stars / Engagement**: 5513 stars
 
 ---
 
@@ -850,7 +850,7 @@ mod tests {
 ### Core Architecture Module: `pixel/engine/crates/pixel-bridge/src/events.rs`
 ```
 use pixel_core::{
-    Engine, EngineEvent, Key, KeyEvent, KeyKind, MarkRef, Mods, MouseButton, MouseKind, NodeId,
+    Engine, EngineEvent, Key, KeyEvent, KeyKind, MarkRef, MenuEntry, Mods, MouseButton, MouseKind, NodeId,
     ProfileData, PxRect,
 };
 use serde_json::json;
@@ -1046,6 +1046,7 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
             max,
             offset_x,
             max_x,
+            following,
         } => json!({
             "type": "scroll",
             "view": view,
@@ -1055,6 +1056,7 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
             "max": max,
             "offsetX": offset_x,
             "maxX": max_x,
+            "following": following,
         }),
         EngineEvent::Stick {
             view,
@@ -1074,6 +1076,7 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
             height,
             cell,
             base_px,
+            display_scale,
         } => json!({
             "type": "resize",
             "view": view,
@@ -1082,6 +1085,7 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
             "cellWidth": cell.0,
             "cellHeight": cell.1,
             "basePx": base_px,
+            "displayScale": display_scale,
         }),
         EngineEvent::Colors { colors } => json!({
             "type": "colors",
@@ -1090,6 +1094,24 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
         EngineEvent::HostClosed => json!({ "type": "hostClosed" }),
         EngineEvent::Visible { visible } => json!({ "type": "visible", "visible": *visible }),
         EngineEvent::Message(message) => message.clone(),
+        EngineEvent::Menu { view, entries, x, y } => json!({
+            "type": "menu",
+            "view": view,
+            "x": x,
+            "y": y,
+            "items": entries
+                .iter()
+                .map(|entry| match entry {
+                    MenuEntry::Item(item) => json!({
+                        "key": item.key,
+                        "label": item.label,
+                        "shortcut": item.shortcut,
+                        "enabled": item.enabled,
+                    }),
+                    MenuEntry::Separator => json!({ "separator": true }),
+                })
+                .collect::<Vec<_>>(),
+        }),
         EngineEvent::Inspect {
             view,
             node,
@@ -1153,32 +1175,7 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
         }),
         EngineEvent::Key { view, event, token } => key_json(*view, event, *token),
         EngineEvent::NodeKey { view, path, event, token } => {
-            let mut value = key_json(*view, event, *token);
-            value["type"] = json!("nodeKey");
-            value["targets"] = held_nodes_json(ids.get(*view)?, path, *token)?;
-            value
-        }
-        EngineEvent::Paste { view, node, key, token, text, path } => json!({
-            "type": "paste",
-            "view": view,
-            "node": match node {
-                Some(node) => Some(ids.get(*view)?.ext(*node)?),
-                None => None,
-            },
-            "key": key,
-            "token": token,
-            "text": text,
-            "path": path,
-        }),
-        EngineEvent::Focus { focused } => json!({
-            "type": "focus",
-            "focused": focused,
-        }),
-        EngineEvent::PasteImage {
-            view,
-            node,
-            key,
-        
+            let mut value 
 ```
 
 ### Core Architecture Module: `pixel/engine/crates/pixel-bridge/src/highlight.rs`
@@ -1408,7 +1405,9 @@ mod mend;
 pub mod ops;
 pub mod shader;
 
-use pixel_core::{Engine, EngineEvent, HostColors, fontdue};
+use pixel_core::face::FontFace;
+use pixel_core::fonts::{Face, REGULAR};
+use pixel_core::{Engine, EngineEvent, HostColors};
 use serde_json::json;
 
 pub use events::event_json;
@@ -1419,34 +1418,52 @@ pub const PROTOCOL_VERSION: u32 = 1;
 static UI_FONT_BYTES: &[u8] = include_bytes!("../../../assets/fonts/InterVariable.ttf");
 static MONO_FONT_BYTES: &[u8] = include_bytes!("../../../assets/fonts/JetBrainsMono-Regular.ttf");
 
-const SYSTEM_UI_FONTS: &[&str] = &[
-    "/System/Library/Fonts/SFNSRounded.ttf",
-    "/System/Library/Fonts/SFNS.ttf",
-];
+const SYSTEM_UI_FONT: &str = "/System/Library/Fonts/SFNS.ttf";
+const SYSTEM_UI_ITALIC_FONT: &str = "/System/Library/Fonts/SFNSItalic.ttf";
+const UI_WEIGHTS: [u16; 4] = [400, 500, 600, 700];
 
-fn load_font(candidates: &[&str], fallback: &'static [u8]) -> fontdue::Font {
-    let parse = |bytes: &[u8]| fontdue::Font::from_bytes(bytes, fontdue::FontSettings::default());
-    if cfg!(target_os = "macos") {
-        for path in candidates {
-            if let Ok(bytes) = std::fs::read(path)
-                && let Ok(font) = parse(&bytes)
-            {
-                return font;
-            }
-        }
+fn system_font(path: &str) -> Option<&'static [u8]> {
+    if !cfg!(target_os = "macos") {
+        return None;
     }
-    parse(fallback).expect("bundled font parses")
+    Some(Box::leak(std::fs::read(path).ok()?.into_boxed_slice()))
 }
 
-static DEFAULT_FONTS: std::sync::OnceLock<(fontdue::Font, fontdue::Font)> = std::sync::OnceLock::new();
+struct UiFace {
+    weight: u16,
+    italic: bool,
+    face: Face,
+}
 
-fn parsed_default_fonts() -> &'static (fontdue::Font, fontdue::Font) {
-    DEFAULT_FONTS.get_or_init(|| (load_font(&[], MONO_FONT_BYTES), load_font(SYSTEM_UI_FONTS, UI_FONT_BYTES)))
+struct DefaultFonts {
+    mono: Face,
+    ui: Vec<UiFace>,
+}
+
+fn ui_faces() -> Vec<UiFace> {
+    let upright = system_font(SYSTEM_UI_FONT).filter(|bytes| FontFace::system(bytes, REGULAR).is_some());
+    let italic = upright.and_then(|_| system_font(SYSTEM_UI_ITALIC_FONT));
+    [(Some(upright.unwrap_or(UI_FONT_BYTES)), false), (italic, true)]
+        .into_iter()
+        .filter_map(|(bytes, italic)| Some((bytes?, italic)))
+        .flat_map(|(bytes, italic)| UI_WEIGHTS.into_iter().filter_map(move |weight| Some(UiFace { weight, italic, face: Face::new(FontFace::system(bytes, weight)?) })))
+        .collect()
+}
+
+static DEFAULT_FONTS: std::sync::OnceLock<DefaultFonts> = std::sync::OnceLock::new();
+
+fn parsed_default_fonts() -> &'static DefaultFonts {
+    DEFAULT_FONTS.get_or_init(|| DefaultFonts { mono: Face::new(FontFace::parse(MONO_FONT_BYTES).expect("bundled font parses")), ui: ui_faces() })
 }
 
 pub fn default_fonts() -> pixel_core::fonts::FontRegistry {
-    let (mono, ui) = parsed_default_fonts();
-    pixel_core::fonts::FontRegistry::new(mono.clone(), ui.clone())
+    let fonts = parsed_default_fonts();
+    let (first, rest) = fonts.ui.split_first().expect("the bundled font has weights");
+    let mut registry = pixel_core::fonts::FontRegistry::new(fonts.mono.clone(), first.face.clone());
+    for ui in rest {
+        registry.add_face(pixel_core::fonts::SANS_SERIF, ui.weight, ui.italic, ui.face.clone(), "system:sans-serif");
+    }
+    registry
 }
 
 pub fn prepare_default_fonts() {
@@ -1462,6 +1479,7 @@ pub fn engine_info(engine: &Engine) -> serde_json::Value {
         "cellWidth": cell_w,
         "cellHeight": cell_h,
         "basePx": engine.base_px,
+        "displayScale": engine.display_scale,
         "device": device_json(&engine.device),
         "colors": colors_json(&engine.colors),
         "protocol": PROTOCOL_VERSION,
@@ -1541,338 +1559,472 @@ impl Bridge {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `23dca7d5` (2026-12-16)
-**Commit Message**: Let Markdown take layout sizes, list markers, copy labels and block renderers (#499)
+### Incident Patch 1: `11724b90` (2026-12-27)
+**Commit Message**: Return to the shell without a blank frame when an app quits (#564)
 
-* Let Markdown take layout sizes, list markers, copy labels and block renderers
-
-* Keep Markdown defaults for undefined layout values, draw text from renderBlock, and rerender blocks that move
-
-* Key plain text from renderBlock like the block it replaces
-
-**File**: `pixel/AGENT-DOCS.md` (modified, +1/-1)
+**File**: `pixel/engine/crates/pixel-kitty/src/lib.rs` (modified, +4/-11)
 ```diff
-@@ -229,7 +229,7 @@ Props: `packages/pixel/src/react/reconciler-config.ts`. Definitions: `packages/p
- | `Path` | `PathProps` `:144`. SVG path data. `d`, `viewBox`, `stroke: { width, color, cap?, join? }`, `onClick`, `onDrag`, `glyph` (the character a device that draws text, not paths, shows, e.g. `"›"`; without it nothing is drawn there) |
- | `MarkedText` | `MarkedTextProps` `:255`. `text`, `marks`, `renderMark`, `serializeMark` |
- | `Link` | `packages/pixel/src/react/link.tsx`. `href`, `children`, `style`, `onClick(ClickEvent)`. Opens `href` in the default browser on click (`onClick` replaces that), shows the pointer cursor on hover. String children render as `Text` with `style`; use `style.hoverColor` for a hover state |
--| `Markdown` | `packages/pixel/src/react/markdown.tsx:25`. `text`, `theme: MarkdownTheme`, `rem`, `streaming`, `codeFamily` (code blocks, default `"monospace"`), `onLinkClick(href)`, `linkUnderline` (`"always"`, the default, or `"hover"` to underline a link only while the pointer is over it), `onImageClick(src)` (a click on an image block, given the path or url as written), `highlight`, `highlightBg`, `id` (starts the key of every text node it renders: block `i` is `${id}:${i}`, table cell `r`, `c` of block `i` is `${id}:${i}:${r}:${c}`; defaults to an id unique to the instance, so selection and copy parts always say which Markdown they came from), `shaders: MarkdownShader[]` (`{ key, start, end, shader }`: a span shader on bytes `start`..`end` of the text node `key`, the same keys and byte ranges `SelectionPart`s and `CopyEvent` parts report, so a copy's parts can be handed straight back; a range across blocks is one entry per block with the same shader `id`) |
-+| `Markdown` | `packages/pixel/src/react/markdown.tsx:25`. `text`, `theme: MarkdownTheme`, `rem`, `streaming`, `codeFamily` (code blocks, default `"monospace"`), `onLinkClick(href)`, `linkUnderline` (`"always"`, the default, or `"hover"` to underline a link only while the pointer is over it), `onImageClick(src)` (a click on an image block, given the path or url as written), `highlight`, `highlightBg`, `id` (starts the key of every text node it renders: block `i` is `${id}:${i}`, table cell `r`, `c` of block `i` is `${id}:${i}:${r}:${c}`; defaults to an id unique to the instance, so selection and copy parts always say which Markdown they came from), `shaders: MarkdownShader[]` (`{ key, start, end, shader }`: a span shader on bytes `start`..`end` of the text node `key`, the same keys and byte ranges `SelectionPart`s and `CopyEvent` parts report, so a copy's parts can be handed straight back; a range across blocks is one entry per block with the same shader `id`), `layout: Partial<MarkdownLayout>` (sizes in multiples of `rem`, merged over `MARKDOWN_LAYOUT`: `blockGap`, `quoteGap`, `quoteBarWidth`, `listIndent`, `markerWidth`, `codePaddingX`, `codePaddingY`, `codeRadius`, `cellPaddingX`, `cellPaddingY`, `imageMaxHeight`, `imageRadius`, `headingScale`), `marker(block)` (the text before a list item), `labels: { copy, copied }` (the code block copy button), `renderBlock(block, index, draw)` (draws a block in place of the default; `undefined` keeps the default and `draw()` returns it for wrapping; list markers, indents and the search highlight still surround the result) |
- | `WebView` | see WebView |
- | `Video` | `packages/pixel/src/video.tsx`. `src`, `fit: "contain" \| "cover" \| "fill"`, `muted`, `loop`, `rate`, `volume`, `range`, `onReady`, `onTime`, `onState`, `ref` → `VideoHandle`, plus `Box` props except `surface` and `children`. See Video |
- | `DevTools` | `packages/pixel/src/devtools.tsx:100`. `target: RefObject<WebViewHandle> \| WebViewHandle`, `dock: "bottom" \| "right"`, `panel`, `onAction("close" \| "dock-bottom" \| "dock-right")`, `style`, `keepFrame` |
+@@ -266,23 +266,16 @@ impl Kitty {
+         }
+     }
+ 
+-    pub fn close(&mut self, on_screen: bool) {
++    pub fn close(&mut self, on_screen: bool) -> Vec<u8> {
+         if self.embedded {
+             if self.transport == FrameTransport::Host {
+                 self.payloads.remove_all();
+-                return;
++                return Vec::new();
+             }
+-            let _ = self.io.out().write_all(&crate::kitty::kitty_delete_one(self.image_id));
+-            let _ = self.io.out().flush();
+-            return;
++            return crate::kitty::kitty_delete_one(self.image_id);
+         }
+         self.payloads.remove_all();
+-        if !on_screen {
+-            return;
+-        }
+-        let delete = crate::kitty::kitty_delete(self.image_id, self.wrapper);
+-        let _ = self.io.out().write_all(&delete);
+-        let _ = self.io.out().flush();
++        if on_screen { crate::kitty::kitty_delete(self.image_id, self.wrapper) } else { Vec::new() }
+     }
+ 
+     fn probe_transport(&mut self, tty: &mut dyn Tty, env: &dyn Vars) -> io::Result<FrameTransport> {
 ```
 
-**File**: `pixel/packages/pixel/src/index.ts` (modified, +3/-0)
+**File**: `pixel/engine/crates/pixel-terminal/src/presenter.rs` (modified, +2/-2)
 ```diff
-@@ -45,6 +45,7 @@ export {
-   Path,
-   PasteEvent,
-   Markdown,
-+  MARKDOWN_LAYOUT,
-   Link,
-   appLog,
-   useTerminalColors,
-@@ -143,6 +144,8 @@ export type {
-   CaptureStats,
-   CaptureFrameMeta,
-   CaptureIndex,
-+  MarkdownLabels,
-+  MarkdownLayout,
-   MarkdownProps,
-   MarkdownShader,
-   MarkdownTheme,
+@@ -133,7 +133,7 @@ impl Presenter for KittyPresenter {
+     }
+ 
+     fn close(&mut self, term: &mut Terminal) {
+-        self.kitty.close(term.on_screen());
++        term.write_on_leave(&self.kitty.close(term.on_screen()));
+     }
+ 
+     fn present(&mut self, term: &mut Terminal, frame: Frame<'_>) -> io::Result<usize> {
+@@ -310,7 +310,7 @@ impl Presenter for CellsPresenter {
+ 
+     fn close(&mut self, term: &mut Terminal) {
+         if term.on_screen() {
+-            let _ = term.write(b"\x1b[0m\x1b[0 q\x1b[H\x1b[2J");
++            term.write_on_leave(b"\x1b[0m\x1b[0 q\x1b[H\x1b[2J");
+         }
+     }
+ 
 ```
 
-**File**: `pixel/packages/pixel/src/react/core.ts` (modified, +2/-2)
+**File**: `pixel/engine/crates/pixel-terminal/src/terminal.rs` (modified, +18/-18)
 ```diff
-@@ -142,8 +142,8 @@ export type {
-   CaptureFrameMeta,
-   CaptureIndex,
- } from "./surface";
--export { Markdown } from "./markdown";
--export type { MarkdownProps, MarkdownShader, MarkdownTheme } from "./markdown";
-+export { Markdown, MARKDOWN_LAYOUT } from "./markdown";
-+export type { MarkdownLabels, MarkdownLayout, MarkdownProps, MarkdownShader, MarkdownTheme } from "./markdown";
- export { openDevtools, closeDevtools, toggleDevtools, requestLayout, engineOp };
- 
- export function requestClipboardImage(): void {
-```
-
-**File**: `pixel/packages/pixel/src/react/markdown.tsx` (modified, +117/-54)
-```diff
-@@ -26,6 +26,50 @@ export interface MarkdownTheme {
-   syntax: Record<string, Color | undefined>;
+@@ -200,6 +200,7 @@ pub struct Terminal {
+     kitty_keyboard: bool,
+     pixel_mouse: bool,
+     on_screen: bool,
++    on_leave: Vec<u8>,
+     key_event_types: bool,
  }
  
-+// fixme: placeholder copy
-+/** Sizes and spacing of a Markdown render, each a multiple of `rem`. */
-+export interface MarkdownLayout {
-+  /** Space between blocks, and between blocks inside a quote. */
-+  blockGap: number;
-+  /** Space between a quote's bars and its text. */
-+  quoteGap: number;
-+  quoteBarWidth: number;
-+  /** Indent added per level of list nesting. */
-+  listIndent: number;
-+  /** Width of the column that holds a list item's marker. */
-+  markerWidth: number;
-+  codePaddingX: number;
-+  codePaddingY: number;
-+  codeRadius: number;
-+  cellPaddingX: number;
-+  cellPaddingY: number;
-+  imageMaxHeight: number;
-+  imageRadius: number;
-+  /** Font size of headings by level, starting at level 1. */
-+  headingScale: readonly number[];
-+}
-+
-+export const MARKDOWN_LAYOUT: MarkdownLayout = {
-+  blockGap: 0.55,
-+  quoteGap: 0.6,
-+  quoteBarWidth: 0.18,
-+  listIndent: 1.3,
-+  markerWidth: 1.4,
-+  codePaddingX: 0.75,
-+  codePaddingY: 0.5,
-+  codeRadius: 0.35,
-+  cellPaddingX: 0.6,
-+  cellPaddingY: 0.35,
-+  imageMaxHeight: 20,
-+  imageRadius: 0.4,
-+  headingScale: [1.7, 1.4, 1.2, 1.05, 1, 1],
-+};
-+
-+export interface MarkdownLabels {
-+  copy: string;
-+  copied: string;
-+}
-+
- export interface MarkdownProps {
-   text: string;
-   theme: MarkdownTheme;
-@@ -50,6 +94,18 @@ export interface MarkdownProps {
-   id?: string;
-   /** Span shaders on ranges of the rendered text, in the same keys and byte ranges selection parts report. */
-   shaders?: MarkdownShader[];
-+  // fixme: placeholder copy
-+  /** Overrides any of the sizes in `MARKDOWN_LAYOUT`. */
-+  layout?: Partial<MarkdownLayout>;
-+  // fixme: placeholder copy
-+  /** The marker drawn before a list item. Defaults to "•", "1." for ordered items and "☑"/"□" for tasks. */
-+  marker?: (block: MarkdownBlock) => string;
-+  // fixme: placeholder copy
-+  /** Text of the copy button on code blocks. */
-+  labels?: MarkdownLabels;
-+  // fixme: placeholder copy
-+  /** Draws a block in place of the default. Return `undefined` to keep the default, or call `draw()` to wrap it. List markers, indents and the search highlight still surround what it returns. */
-+  renderBlock?: (block: MarkdownBlock, index: number, draw: () => ReactNode) => ReactNode | undefined;
- }
+@@ -470,6 +471,7 @@ impl Terminal {
+             kitty_keyboard: false,
+             pixel_mouse: false,
+             on_screen: true,
++            on_leave: Vec::new(),
+             key_event_types: false,
+         }
+     }
+@@ -478,6 +480,10 @@ impl Terminal {
+         self.on_screen
+     }
  
- /** A span shader on bytes `start`..`end` of the text node `key`, as a selection part names them. */
-@@ -60,12 +116,11 @@ export interface MarkdownShader {
-   shader: ShaderUse;
- }
++    pub fn write_on_leave(&mut self, bytes: &[u8]) {
++        self.on_leave.extend_from_slice(bytes);
++    }
++
+     pub fn enter_screen(&mut self) -> Vec<u8> {
+         if std::mem::replace(&mut self.on_screen, true) {
+             return Vec::new();
+@@ -1048,12 +1054,6 @@ impl Terminal {
+         self.io.out().flush()
+     }
  
--const CODE_COPY = { copy: "copy", copied: "copied" };
-+// fixme: placeholder copy
-+const CODE_COPY: MarkdownLabels = { copy: "copy", copied: "copied" };
- const COPIED_MS = 1200;
- const DRAG_SLOP_REM = 0.5;
- 
--const HEADING_SCALE = [1.7, 1.4, 1.2, 1.05, 1, 1] as const;
+-    fn restore_pointer_shape(&mut self) {
+-        if self.pointer_shape_written {
+-            let _ = self.io.out().write_all(b"\x1b]22;text\x1b\\");
+-        }
+-    }
 -
- type Anchors = MutableRefObject<Map<string, NodeHandle>>;
- 
- interface Nav {
-@@ -81,6 +136,7 @@ interface Nav {
-   copy: (code: string) => void;
-   imageClick: MutableRefObject<((src: string) => void) | undefined>;
-   renderImage: (src: string, alt: string) => ReactNode | null;
-+  renderBlock?: MarkdownProps["renderBlock"];
- }
- 
- export function Markdown({
-@@ -102,7 +158,13 @@ export function Markdown({
-   highlightBg,
-   id,
-   shaders,
-+  layout: layoutOverrides,
-+  marker = defaultMarker,
-+  labels = CODE_COPY,
-+  renderBlock,
- }: MarkdownProps) {
-+  const overrides = definedLayout(layoutOverrides);
-+  const layout = useMemo(() => ({ ...MARKDOWN_LAYOUT, ...overrides }), [JSON.stringify(overrides)]);
-   const ownId = useId();
-   const prefix = id ?? ownId;
-   const blocks = useMemo(() => parseMarkdown(text, streaming), [text, streaming]);
-@@ -168,8 +230,9 @@ export function Markdown({
-       copy: (code) => copyCode.current?.(code),
-       imageClick,
-       renderImage: (src, alt) => renderImage?.(src, alt) ?? null,
-+      renderBlock,
-     };
--  }, [contextEnabled, dragEnabled, renderImage, linkUnderline]);
-+  }, [contextEnabled, dragEnabled, renderImage, renderBlock, linkUnderline]);
-   const highlighted = (block: MarkdownBlock) =>
-     highlight != null && block.sourceEnd > highlight.start && block.sourceStart < highlight.end;
-   const firstHighlighted = useRef<NodeHandle | null>(null);
-@@ -184,6 +247,10 @@ export function Markdown({
-     const key = textKey(prefix, index);
-     return {
-       block,
-+      index,
-+      layout,
-+      marker,
-+      labels,
-       textKey: key,
-       shaders: shaders?.filter((s) => s.key === key || s.key.startsWith(`${key}:`)),
-       slug: slugs.get(index),
-@@ -197,17 +264,17 @@ export function Markdown({
-     };
-   };
-   return (
--    <Box style={{ flexDirection: "column", gap: rem * 0.55 }}>
-+    <Box style={{ flexDirection: "column", gap: rem * layout.blockGap }}>
-       {groups.map((group, i) =>
-         group.quote > 0 ? (
--          <Box key={i} style={{ gap: rem * 0.6 }}>
-+          <Box key={i} style={{ gap: rem * layout.quoteGap }}>
-             {Array.from({ length: group.quote }, (_, bar) => (
-             
+     pub fn set_title(&mut self, text: &str) -> io::Result<()> {
+         if self.hosted.is_some() {
+             return self.host_send(crate::hosted::title(text));
+@@ -1319,31 +1319,31 @@ impl Drop for Terminal {
+         if let Some(slot) = self.resize_slot.take() {
+             RESIZE_WAKE_FDS[slot].store(-1, std::sync::atomic::Ordering::Release);
+         }
++        let mut out = std::mem::take(&mut self.on_leave);
++        if self.pointer_shape_written {
++            out.extend_from_slice(b"\x1b]22;text\x1b\\");
++        }
+         if self.is_embedded() {
+-            self.restore_pointer_shape();
+-            let _ = self.io.out().flush();
++            let _ = self.write(&out);
+             return;
+         }
+         if !self.kitty_keyboard {
+-            let _ = self.io.out().write_all(b"\x1b[>4;0m");
++            out.extend_from_slice(b"\x1b[>4;0m");
+         }
+         if self.color_scheme_updates {
+-            let _ = self.io.out().write_all(b"\x1b[?2031l");
++            out.extend_from_slice(b"\x1b[?2031l");
+         }
+         if self.paste_events {
+-            let _ = self.io.out().write_all(b"\x1b[?5522l");
++            out.extend_from_slice(b"\x1b[?5522l");
+         }
+-        self.restore_pointer_shape();
+         if self.status_written {
+-            let _ = self.io.out().write_all(&self.wrapper.wrap(b"\x1b]7501;state=clear\x1b\\"));
++            out.extend_from_slice(&self.wrapper.wrap(b"\x1b]7501;state=clear\x1b\\"));
+         }
+-        let _ = self.io.out().write_all(
+-            b"\x1b[?2033l\x1b[<u\x1b[?2048l\x1b[?2004l\x1b[?1004l\x1b[?1016l\x1b[?1006l\x1b[?1003l\x1b[?25h",
+-        );
++        out.extend_from_slice(b"\x1b[?2033l\x1b[<u\x1b[?2048l\x1b[?2004l\x1b[?1004l\x1b[?1016l\x1b[?1006l\x1b[?1003l\x1b[?25h");
+         if self.on_screen {
+-            let _ = self.io.out().write_all(b"\x1b[?1049l");
++            out = [b"\x1b[?2026h", out.as_slice(), b"\x1b[?1049l\x1b[?2026l"].concat();
+         }
+-        let _ = self.io.out().flush();
++        let _ = self.write(&out);
+         if let Some(saved) = &self.saved {
+             let _ = retry_intr(|| {
+                 termios::tcsetattr(self.io.read_fd(), OptionalActions::Flush, saved)
 ```
 
-**File**: `pixel/packages/pixel/test/markdown.test.js` (added, +128/-0)
+**File**: `pixel/packages/pixel/src/bin.ts` (modified, +18/-10)
 ```diff
-@@ -0,0 +1,128 @@
-+const test = require("node:test");
-+const assert = require("node:assert/strict");
-+const React = require("react");
+@@ -6,7 +6,7 @@ import os from "node:os";
+ import path from "node:path";
+ 
+ import { appSettings } from "./app-settings";
+-import { RELAUNCH_FD, RELAUNCH_FD_ENV, parseRelaunchRequest, type RelaunchRequest } from "./relaunch";
++import { RELAUNCH_FD, RELAUNCH_FD_ENV, readReport, type RelaunchRequest } from "./relaunch";
+ import { RESUME_LAUNCHER_ENV, RESUME_TOKEN_ENV, type ResumeLauncher } from "./resume";
+ import { PASSTHROUGH_CONFIG_LINE, RENDERER_ENV, checkTerminal, detect } from "./terminal";
+ import type { GraphicsSupport } from "./terminal";
+@@ -156,24 +156,32 @@ async function main(): Promise<number> {
+       env,
+     });
+     child = spawned;
+-    let requested = "";
+-    spawned.stdio[RELAUNCH_FD]?.on("data", (chunk: Buffer) => (requested += chunk.toString("utf8")));
++    let reported = "";
+     const code = await new Promise<number>((resolve) => {
++      let ended = false;
++      const end = (code: number) => {
++        if (ended) return;
++        ended = true;
++        if (code && !terminalClosed) process.stderr.write(`pixel crashed (exit code ${code}). Full logs: ${log}\n`);
++        resolve(code);
++      };
++      spawned.stdio[RELAUNCH_FD]?.on("data", (chunk: Buffer) => {
++        reported += chunk.toString("utf8");
++        const { relaunch, exited } = readReport(reported);
++        if (exited !== null && !relaunch) end(exited);
++      });
+       spawned.on("error", (error) => {
+         process.stderr.write(`pixel: could not start app: ${error.message}\n`);
+         resolve(1);
+       });
+       spawned.on("close", (code, signal) => {
+-        if (terminalClosed) return resolve(code ?? 128);
+-        if (signal && !streamed && !process.env.PIXEL_EMBED) resetTerminal(tty);
+-        if (code) {
+-          process.stderr.write(`pixel crashed (exit code ${code}). Full logs: ${log}\n`);
+-        }
+-        resolve(code ?? (signal ? 128 : 0));
++        if (signal && !terminalClosed && !streamed && !process.env.PIXEL_EMBED) resetTerminal(tty);
++        if (signal) resolve(128);
++        else end(code ?? 0);
+       });
+     });
+     fs.closeSync(stderr);
+-    return { code, relaunch: requested ? parseRelaunchRequest(requested) : null };
++    return { code, relaunch: readReport(reported).relaunch };
+   };
+ 
+   let run = await launch(appArgs, {});
+```
+
+**File**: `pixel/packages/pixel/src/react/core.ts` (modified, +1/-1)
+```diff
+@@ -1008,12 +1008,12 @@ export function createEngineRoot(options: EngineRootOptions, platform: RootPlatf
+       return bridge.engine.framesPresented?.() ?? 0;
+     },
+     stop() {
++      bridge.engine.stop();
+       reconciler.flushSyncFromReconciler(() => {
+         reconciler.updateContainer(null, root, null, null);
+       });
+       if (devtoolsBridge() === bridge) unmountDevtools();
+       clearInterval(videoTimer);
+-      bridge.engine.stop();
+       stopRequeryingWhenShown();
+       stopForwardingResize();
+       stopRestoringOnExit();
+```
+
+**File**: `pixel/packages/pixel/src/relaunch.ts` (modified, +24/-7)
+```diff
+@@ -8,15 +8,32 @@ export interface RelaunchRequest {
+ 
+ const strings = (value: unknown): value is string[] => Array.isArray(value) && value.every((item) => typeof item === "string");
+ 
+-export function parseRelaunchRequest(text: string): RelaunchRequest | null {
+-  let parsed: { args?: unknown; env?: unknown };
+-  try {
+-    parsed = JSON.parse(text) as { args?: unknown; env?: unknown };
+-  } catch {
+-    return null;
+-  }
++function relaunchRequest(parsed: { args?: unknown; env?: unknown }): RelaunchRequest | null {
+   if (!strings(parsed.args)) return null;
+   const env = parsed.env ?? {};
+   if (typeof env !== "object" || env === null || !strings(Object.values(env))) return null;
+   return { args: parsed.args, env: env as Record<string, string> };
+ }
 +
-+require("../dist/react/node-binding.js");
-+const { createRoot, Box, Text, Markdown, MARKDOWN_LAYOUT } = require("../dist/core.js");
-+
-+const h = React.createElement;
-+const THEME = { fg: "#ffffff", muted: "#888888", link: "#5555ff", inlineCode: "#ffcc00", codeBg: "#222222", separator: "#444444", syntax: {} };
-+
-+function fakeEngine() {
-+  const engine = {
-+    ops: [],
-+    send: null,
-+    info: () =>
-+      JSON.stringify({
-+        width: 800,
-+        height: 600,
-+        cellWidth: 8,
-+        cellHeight: 16,
-+        basePx: 14,
-+        device: { name: "pixels", lattice: [1, 1], colors: "truecolor", pointer: "fine" },
-+        kittyKeyboard: false,
-+        hosted: false,
-+        colors: { foreground: null, background: null, palette: [] },
-+      }),
-+    applyOps(json) {
-+      engine.ops.push(...JSON.parse(json).ops);
-+    },
-+    updateSurface() {},
-+    removeSurface() {},
-+    surfaceStats: () => "{}",
-+    setKeyEventTypes() {},
-+    start(callback) {
-+      engine.send = (event) => callback(null, JSON.stringify(event));
-+    },
-+    stop() {},
-+  };
-+  return engine;
++export interface AppReport {
++  relaunch: RelaunchRequest | null;
++  exited: number | null;
 +}
 +
-+const settle = () => new Promise((resolve) => setTimeout(resolve, 5));
++export const relaunchLine = (request: RelaunchRequest) => `${JSON.stringify(request)}\n`;
++export const exitedLine = (code: number) => `${JSON.stringify({ exited: code })}\n`;
 +
-+async function until(check) {
-+  for (let i = 0; i < 200 && !check(); i++) await settle();
-+  assert.ok(check(), "timed out");
++export function readReport(text: string): AppReport {
++  const report: AppReport = { relaunch: null, exited: null };
++  for (const line of text.split("\n").slice(0, -1)) {
++    let parsed: { args?: unknown; env?: unknown; exited?: unknown };
++    try {
++      parsed = JSON.parse(line) as typeof parsed;
++    } catch {
++      continue;
++    }
++    if (typeof parsed.exited === "number") report.exited = parsed.exited;
++    else report.relaunch ??= relaunchRequest(parsed);
++  }
++  return report;
++}
+```
+
+**File**: `pixel/packages/pixel/src/root.tsx` (modified, +11/-2)
+```diff
+@@ -10,7 +10,7 @@ import { browserHost } from "./web/provider";
+ 
+ import { debug } from "./debug";
+ import { takeLaunchEnv } from "./launch";
+-import type { RelaunchRequest } from "./relaunch";
++import { exitedLine, relaunchLine, type RelaunchRequest } from "./relaunch";
+ import { RESUME_LAUNCHER_ENV, RESUME_TOKEN_ENV, createResumeReporter, parseResumeLauncher } from "./resume";
+ import type { ResumeLauncher, ResumeResult } from "./resume";
+ import { createRoot as createEngineRoot } from "./react";
+@@ -76,6 +76,7 @@ function ownTty(): string | undefined {
+ 
+ const liveRoots = new Set<{ stop(code: number, options: { terminalClosed: boolean }): void }>();
+ let signalsInstalled = false;
++let reportsExit = false;
+ 
+ function zoomPages(registry: ViewRegistry, ratio: number, pageZoom: number) {
+   registry.pageZoom = pageZoom;
+@@ -272,7 +273,7 @@ export function createRoot(options: RootOptions = {}): Root {
+     },
+     relaunch: relaunchFd != null
+       ? (request) => {
+-          fs.writeSync(relaunchFd, JSON.stringify(request));
++          fs.writeSync(relaunchFd, relaunchLine(request));
+           shutdown(0, true);
+         }
+       : null,
+@@ -285,6 +286,14 @@ export function createRoot(options: RootOptions = {}): Root {
+     if (hz > 0) engineRoot.setRender({ maxFps: hz });
+   } catch {}
+   liveRoots.add(root);
++  if (relaunchFd != null && !reportsExit) {
++    reportsExit = true;
++    process.on("exit", (code) => {
++      try {
++        fs.writeSync(relaunchFd, exitedLine(code));
++      } catch {}
++    });
++  }
+   const screenSocket = launched[SCREEN_SOCKET_ENV];
+   if (screenSocket) stopServingScreen = serveScreen(screenSocket, () => engineRoot.queryLayout());
+   return root;
+```
+
+**File**: `pixel/packages/pixel/test/e2e/quit.tt.mjs` (added, +40/-0)
+```diff
+@@ -0,0 +1,40 @@
++import path from "node:path";
++import { test, expect } from "testingterm";
++
++const PIXEL = path.resolve(import.meta.dirname, "../../dist/bin.js");
++const APP = path.resolve(import.meta.dirname, "first-frame");
++const SHELL = "typed in the shell";
++
++async function start(launch) {
++  const term = launch(["/bin/sh", "-c", `echo ${SHELL}; "$@"; echo "exit $?"; sleep 30`, "sh", "node", PIXEL, APP], { cols: 80, rows: 24, timeout: 30000 });
++  await expect(term).toHaveTitle("measured");
++  await term.waitForGone(SHELL);
++  await term.waitForStable();
++  return term;
 +}
 +
-+const created = (engine) => engine.ops.filter((op) => op.op === "create");
-+const texts = (engine) => created(engine).flatMap((op) => (typeof op.props.text === "string" ? [op.props.text] : []));
-+
-+test("layout overrides the default sizes and keeps the rest", async () => {
-+  const engine = fakeEngine();
-+  const root = createRoot({ engine, onEngineExit() {} });
-+  root.render(h(Markdown, { text: "first\n\n- item", theme: THEME, rem: 10, layout: { blockGap: 1.2, markerWidth: 2 } }));
-+  await until(() => texts(engine).includes("item"));
-+  const styles = created(engine).map((op) => op.props.style);
-+  assert.ok(styles.some((style) => style.flexDirection === "column" && style.gap === 12));
-+  assert.ok(styles.some((style) => style.minWidth === 20));
-+  assert.ok(styles.some((style) => style.margin?.left === 0));
-+  assert.equal(MARKDOWN_LAYOUT.blockGap, 0.55);
-+  root.stop();
-+});
-+
-+test("marker draws the list item markers", async () => {
-+  const engine = fakeEngine();
-+  const root = createRoot({ engine, onEngineExit() {} });
-+  root.render(h(Markdown, { text: "- one\n- two\n\n1. three", theme: THEME, rem: 10, marker: (block) => (block.ordinal != null ? `${block.ordinal})` : "▪") }));
-+  await until(() => texts(engine).includes("three"));
-+  const markers = texts(engine).filter((text) => !["one", "two", "three"].includes(text));
-+  assert.deepEqual(markers.sort(), ["1)", "▪", "▪"]);
-+  root.stop();
-+});
-+
-+test("renderBlock replaces or wraps a block, and undefined keeps the default", async () => {
-+  const engine = fakeEngine();
-+  const root = createRoot({ engine, onEngineExit() {} });
++test("quitting switches from the app to the shell without a blank frame", async ({ launch }) => {
++  const term = await start(launch);
++  const { frames } = await term.frames(
++    async () => {
++      await term.press("ctrl+c");
++      await term.waitForText("exit 0");
++    },
++    { pixels: { cursor: false } },
++  );
 +  const seen = [];
-+  const renderBlock = (block, index, draw) => {
-+    seen.push([block.kind, index]);
-+    if (block.text === "swap") return h(Text, {}, "swapped");
-+    if (block.text === "wrap") return h(Box, { id: "wrapper" }, draw(), h(Text, {}, "after"));
-+    return undefined;
-+  };
-+  root.render(h(Markdown, { text: "swap\n\nwrap\n\n- keep", theme: THEME, rem: 10, renderBlock }));
-+  await until(() => texts(engine).includes("keep"));
-+  const drawn = texts(engine);
-+  assert.ok(drawn.includes("swapped"));
-+  assert.ok(!drawn.includes("swap"));
-+  assert.ok(drawn.includes("wrap") && drawn.includes("after"));
-+  assert.ok(drawn.includes("•"), "a list item keeps its marker around the default body");
-+  assert.deepEqual(seen.slice(0, 3), [["paragraph", 0], ["paragraph", 1], ["paragraph", 2]]);
-+  root.stop();
++  for (const frame of frames) {
++    const pixels = await frame.pixels();
++    const app = pixels.at(Math.round(pixels.width / 2), Math.round(pixels.height / 4))[0] === 255;
++    seen.push(app ? "app" : frame.text.includes(SHELL) ? "shell" : "blank");
++  }
++  expect(seen.filter((each) => each === "blank")).toEqual([]);
 +});
 +
-+test("a layout value left undefined keeps its default", async () => {
-+  const engine = fakeEngine();
-+  const root = createRoot({ engine, onEngineExit() {} });
-+  root.render(h(Markdown, { text: "# Title", theme: THEME, rem: 10, layout: { headingScale: undefined, blockGap: undefined } }));
-+  await until(() => texts(engine).includes("Title"));
-+  assert.ok(created(engine).some((op) => op.props.style.fontSize === 17));
-+  root.stop();
++test("an app that is killed still gives the terminal back", async ({ launch }) => {
++  const term = await start(launch);
++  const app = (await term.processes()).filter((each) => /node/.test(each.name)).at(-1);
++  process.kill(app.pid, "SIGKILL");
++  await term.waitForText("exit 128");
++  expect(await term.text()).toMatch(new RegExp(`^${SHELL}\\s+exit 128`));
 +});
+```
+
+---
+
+### Incident Patch 2: `d2ebb9eb` (2026-12-27)
+**Commit Message**: Keep the shell's images when an app quits before its first frame (#563)
+
+**File**: `pixel/engine/crates/pixel-kitty/src/lib.rs` (modified, +4/-1)
+```diff
+@@ -266,7 +266,7 @@ impl Kitty {
+         }
+     }
+ 
+-    pub fn close(&mut self) {
++    pub fn close(&mut self, on_screen: bool) {
+         if self.embedded {
+             if self.transport == FrameTransport::Host {
+                 self.payloads.remove_all();
+@@ -277,6 +277,9 @@ impl Kitty {
+             return;
+         }
+         self.payloads.remove_all();
++        if !on_screen {
++            return;
++        }
+         let delete = crate::kitty::kitty_delete(self.image_id, self.wrapper);
+         let _ = self.io.out().write_all(&delete);
+         let _ = self.io.out().flush();
+```
+
+**File**: `pixel/engine/crates/pixel-terminal/src/hosted.rs` (modified, +1/-1)
+```diff
+@@ -570,7 +570,7 @@ mod tests {
+         // macOS rounds a shared-memory object up to whole pages
+         assert!(rustix::fs::fstat(&object).unwrap().st_size >= 25 * 30 * 4);
+ 
+-        kitty.close();
++        kitty.close(true);
+         drop(term);
+         assert_eq!(std::fs::read(&tty).unwrap(), b"", "nothing may be written to the host's tty");
+         assert!(
+```
+
+**File**: `pixel/engine/crates/pixel-terminal/src/presenter.rs` (modified, +2/-2)
+```diff
+@@ -132,8 +132,8 @@ impl Presenter for KittyPresenter {
+         false
+     }
+ 
+-    fn close(&mut self, _term: &mut Terminal) {
+-        self.kitty.close();
++    fn close(&mut self, term: &mut Terminal) {
++        self.kitty.close(term.on_screen());
+     }
+ 
+     fn present(&mut self, term: &mut Terminal, frame: Frame<'_>) -> io::Result<usize> {
+```
+
+**File**: `pixel/packages/pixel/test/e2e/first-frame.tt.mjs` (modified, +11/-0)
+```diff
+@@ -33,3 +33,14 @@ test("the shell stays on screen until the app has drawn its first complete frame
+   await term.waitForText("after");
+   expect(await term.text()).toMatch(new RegExp(`^${SHELL}\\s+after`));
+ });
 +
-+test("renderBlock can return plain text", async () => {
-+  const engine = fakeEngine();
-+  const root = createRoot({ engine, onEngineExit() {} });
-+  root.render(h(Markdown, { id: "doc", text: "# Title", theme: THEME, rem: 10, renderBlock: (block) => block.text.toUpperCase() }));
-+  await until(() => texts(engine).includes("TITLE"));
-+  assert.equal(created(engine).find((op) => op.props.text === "TITLE").props.key, "doc:0");
-+  root.stop();
++test("an app that quits before its first frame leaves the shell's images alone", async ({ launch }) => {
++  const image = "\\033_Ga=T,f=32,s=1,v=1,c=10,r=5,q=2;/wAA/w==\\033\\\\";
++  const script = `printf '${image}'; printf '\\n\\n'; "$@"; echo after; sleep 30`;
++  const term = launch(["/bin/sh", "-c", script, "sh", "node", PIXEL, APP, "--", "--quit"], { cols: 80, rows: 24, timeout: 30000 });
++  await term.waitForText("after");
++  await term.waitForStable();
++  const { padding, cellWidth, cellHeight } = await term.info();
++  const pixels = await term.pixels({ cursor: false });
++  expect(pixels.at(Math.round(padding + cellWidth * 5), Math.round(padding + cellHeight * 2)).slice(0, 3)).toEqual([255, 0, 0]);
 +});
-+
-+test("renderBlock sees a block's new source range after earlier text grows", async () => {
-+  const engine = fakeEngine();
-+  const root = createRoot({ engine, onEngineExit() {} });
-+  const starts 
+```
+
+**File**: `pixel/packages/pixel/test/e2e/first-frame/main.js` (modified, +1/-1)
+```diff
+@@ -24,4 +24,4 @@ function App() {
+   );
+ }
+ 
+-setTimeout(() => root.render(h(App)), 300);
++setTimeout(() => (process.argv.includes("--quit") ? root.stop() : root.render(h(App))), 300);
+```
+
+---
+
+### Incident Patch 3: `f194b41f` (2026-12-26)
+**Commit Message**: e2e: start the app inside a nested tmux only once
+
+**File**: `pixel/packages/pixel/test/e2e/once-background-known.mjs` (modified, +3/-1)
+```diff
+@@ -8,9 +8,11 @@ const asking = setInterval(ask, 50);
+ ask();
+ 
+ let replies = "";
++let known = false;
+ process.stdin.on("data", (chunk) => {
+   replies += chunk;
+-  if (!/\x1b\]11;rgb:[^\x07\x1b]*(\x07|\x1b\\)/.test(replies)) return;
++  if (known || !/\x1b\]11;rgb:[^\x07\x1b]*(\x07|\x1b\\)/.test(replies)) return;
++  known = true;
+   clearInterval(asking);
+   setTimeout(() => {
+     process.stdin.setRawMode(false);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #505** (2026-12-16): Keep three layout cache entries per slot (@RobPruzan)
-- **PR #500** (2026-12-16): Return the first frame for video stills requested before it (@RobPruzan)
-- **PR #499** (2026-12-16): Let Markdown take layout sizes, list markers, copy labels and block renderers (@RobPruzan)
-- **PR #498** (2026-12-16): Let markdown links be dragged (@RobPruzan)
-- **PR #497** (2026-12-16): fix table rendering inside list (@RobPruzan)
-- **PR #496** (2026-12-15): Paint an input edit together with the app's onChange update (@RobPruzan)
+- **PR #571** (2026-12-27): Add Copy image and other missing items to the right-click menu (@RobPruzan)
+- **PR #570** (2026-12-27): Keep scrollable tabs wide enough to read (@RobPruzan)
+- **PR #569** (2026-12-27): Draw the scrollbar as a solid bar in terminals without graphics (@RobPruzan)
+- **PR #568** (2026-12-27): Show text from an input method at the caret (@RobPruzan)
+- **PR #567** (2026-12-27): pixel: migrate to skrifa for font drawing (@RobPruzan)
+- **PR #566** (2026-12-27): Remove the error left on screen after quitting on macOS (@RobPruzan)
 
 ---
 
@@ -1892,31 +2044,44 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Let Markdown take layout sizes, list markers, copy labels and block renderers
+## X. Return to the shell without a blank frame when an app quits
 
 **RULE**:
-When implementing operations in `pixel/AGENT-DOCS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zenbu-labs/terminal-browser. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pixel/engine/crates/pixel-kitty/src/lib.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zenbu-labs/terminal-browser. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `23dca7d5`: Let Markdown take layout sizes, list markers, copy labels and block renderers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `11724b90`: Return to the shell without a blank frame when an app quits. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixel/AGENT-DOCS.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixel/engine/crates/pixel-kitty/src/lib.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| `Markdown` | `packages/pixel/src/react/markdown.tsx:25`. `text`, `theme: MarkdownTheme`, `rem`, `streaming`, `codeFamily` (code blocks, default `"monospace"`), `onLinkClick(href)`, `linkUnderline` (`"always"`, the default, or `"hover"` to underline a link only while the pointer is over it), `onImageClick(src)` (a click on an image block, given the path or url as written), `highlight`, `highlightBg`, `id` (starts the key of every text node it renders: block `i` is `${id}:${i}`, table cell `r`, `c` of block `i` is `${id}:${i}:${r}:${c}`; defaults to an id unique to the instance, so selection and copy parts always say which Markdown they came from), `shaders: MarkdownShader[]` (`{ key, start, end, shader }`: a span shader on bytes `start`..`end` of the text node `key`, the same keys and byte ranges `SelectionPart`s and `CopyEvent` parts report, so a copy's parts can be handed straight back; a range across blocks is one entry per block with the same shader `id`), `layout: Partial<MarkdownLayout>` (sizes in multiples of `rem`, merged over `MARKDOWN_LAYOUT`: `blockGap`, `quoteGap`, `quoteBarWidth`, `listIndent`, `markerWidth`, `codePaddingX`, `codePaddingY`, `codeRadius`, `cellPaddingX
+    pub fn close(&mut self, on_screen: bool) -> Vec<u8> {
+                return Vec::new();
+            return crate::kitty::kitty_delete_one(self.image_id);
+        if on_screen { crate::kitty::kitty_delete(self.image_id, self.wrapper) } else { Vec::new() }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-| `Markdown` | `packages/pixel/src/react/markdown.tsx:25`. `text`, `theme: MarkdownTheme`, `rem`, `streaming`, `codeFamily` (code blocks, default `"monospace"`), `onLinkClick(href)`, `linkUnderline` (`"always"`, the default, or `"hover"` to underline a link only while the pointer is over it), `onImageClick(src)` (a click on an image block, given the path or url as written), `highlight`, `highlightBg`, `id` (starts the key of every text node it renders: block `i` is `${id}:${i}`, table cell `r`, `c` of block `i` is `${id}:${i}:${r}:${c}`; defaults to an id unique to the instance, so selection and copy parts always say which Markdown they came from), `shaders: MarkdownShader[]` (`{ key, start, end, shader }`: a span shader on bytes `start`..`end` of the text node `key`, the same keys and byte ranges `SelectionPart`s and `CopyEvent` parts report, so a copy's parts can be handed straight back; a range across blocks is one entry per block with the same shader `id`) |
+    pub fn close(&mut self, on_screen: bool) {
+                return;
+            let _ = self.io.out().write_all(&crate::kitty::kitty_delete_one(self.image_id));
+            let _ = self.io.out().flush();
+            return;
+        if !on_screen {
+            return;
+        }
+        let delete = crate::kitty::kitty_delete(self.image_id, self.wrapper);
+        let _ = self.io.out().write_all(&delete);
+        let _ = self.io.out().flush();
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `23dca7d5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `11724b90` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

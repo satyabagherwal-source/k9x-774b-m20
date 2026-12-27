@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-27T22:25:44.187Z",
+  "last_updated": "2026-12-27T22:45:13.303Z",
   "total_verified_learnings": 9429,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41730,
+  "total_items": 41744,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -239224,8 +239224,8 @@
       "slug": "zenbu-labs-terminal-browser",
       "platform": "github",
       "source_url": "https://github.com/zenbu-labs/terminal-browser",
-      "source_version": "083e8c1e",
-      "content_hash": "fc2c6f1d9d380c5149d06282b0a75629ee0309845929917acd8cdd7ab616890c",
+      "source_version": "ed1bf118",
+      "content_hash": "315f092ff6f37e2fbef1e07c4f6cacd83d1f24467b4c45714b2eceef8a353c65",
       "dossier_path": "07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md",
       "promoted_rules": [
@@ -239353,6 +239353,11 @@
           "number": 15835,
           "title": "keep a video playing when its size arrives after playback starts",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16201,
+          "title": "Return to the shell without a blank frame when an app quits",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -239360,7 +239365,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T00:51:06.485Z",
+      "verified_at": "2026-12-27T22:41:17.772Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239414,10 +239419,10 @@
       "relative_path": "08_VERIFICATION/zenbu-labs-terminal-browser-verification-protocol-empirical-defect-shield-for-ze.md",
       "title": "Verification Protocol: Empirical Defect Shield for zenbu-labs/terminal-browser",
       "repository": "zenbu-labs/terminal-browser",
-      "source_version": "083e8c1e",
-      "content_hash": "64dbc888c22880905b1920b2b766f917db4cc204f043452527062752b548a1e5",
+      "source_version": "ed1bf118",
+      "content_hash": "23acc203992d464e4738ad894e834199d9fda5199c95373956368415a3e81aca",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T00:51:08.109Z"
+      "persisted_at": "2026-12-27T22:41:19.241Z"
     },
     "learn-github-okteto-okteto": {
       "learning_id": "learn-github-okteto-okteto",
@@ -240968,9 +240973,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zenbu-labs-terminal-browser-learnings",
       "repository": "zenbu-labs-terminal-browser-learnings",
       "source_version": "HEAD",
-      "content_hash": "9bf57fa5237004fa3176f3e18110e496a5df8615a2da03a568d792be6ae9487e",
+      "content_hash": "c5a50972fef129149b80b13b7a19195b53d6f4acae63d087a566abac9b413ed0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T00:51:12.776Z"
+      "persisted_at": "2026-12-27T22:45:07.634Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-vl-8b-instruct-learnings-core-inva": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-vl-8b-instruct-learnings-core-inva",
@@ -252157,7 +252162,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
       "source_version": "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf",
-      "content_hash": "706c75ba2c5be10b24efe74c80af6cd4f02e6ac6dba16cf0ffac5884a0e4b2ac",
+      "content_hash": "7dd574fba1cd4252cb335da3325c4671970ba605f11e7659a2da74f7d7117119",
       "dossier_path": "07_PROJECT_LEARNING/hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings.md",
       "promoted_rules": [
@@ -252170,6 +252175,16 @@
           "number": 13692,
           "title": "Quantization Scale and Codebook Alignment Invariant for Weight Surgery",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16203,
+          "title": "In-Place Binary Tensor Transplant Memory-Alignment Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16204,
+          "title": "Strict Blake2b Integrity Ledger Verification Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -252177,7 +252192,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T23:16:39.585Z",
+      "verified_at": "2026-12-27T22:45:00.988Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -434718,8 +434733,8 @@
       "slug": "datalevin-datalevin",
       "platform": "github",
       "source_url": "https://github.com/datalevin/datalevin",
-      "source_version": "6d0b822b",
-      "content_hash": "79b85d0e793c4ebab144793dbcd82f858deafe516aa0e8eba2b47fc1e2552bd6",
+      "source_version": "f22d0824",
+      "content_hash": "a6bb1691e902ae3c7f933ab3aa8cf1129f5a62b6640f17a0660a24f012ac45ff",
       "dossier_path": "07_PROJECT_LEARNING/datalevin-datalevin-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/datalevin-datalevin-learnings.md",
       "promoted_rules": [
@@ -434757,6 +434772,11 @@
           "number": 14710,
           "title": "#398 and update docs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16202,
+          "title": "a close race crash",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -434764,7 +434784,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T02:20:57.418Z",
+      "verified_at": "2026-12-27T22:41:30.764Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -434818,10 +434838,10 @@
       "relative_path": "08_VERIFICATION/datalevin-datalevin-verification-protocol-empirical-defect-shield-for-datalevin-.md",
       "title": "Verification Protocol: Empirical Defect Shield for datalevin/datalevin",
       "repository": "datalevin/datalevin",
-      "source_version": "6d0b822b",
-      "content_hash": "012e48283675c11a03203ab9a42b0a7ba71f704e00c1d21cd9445c325c03a44d",
+      "source_version": "f22d0824",
+      "content_hash": "9dd00e32235cf574dae457a50eece649415799859c2a1b7942117003c87c7d4e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T02:20:58.806Z"
+      "persisted_at": "2026-12-27T22:41:32.230Z"
     },
     "rule-12125": {
       "learning_id": "rule-12125",
@@ -434921,9 +434941,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for datalevin-datalevin-learnings",
       "repository": "datalevin-datalevin-learnings",
       "source_version": "HEAD",
-      "content_hash": "0d32c15a3cfdfced6ade4e112260edeeaec0dabf4823799e7d4625d0442fb1ff",
+      "content_hash": "02be533b01fa85d178a1ffeea4dc17a769ec1d0d1c89449d6a4d468051cec059",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T02:21:03.694Z"
+      "persisted_at": "2026-12-27T22:45:13.303Z"
     },
     "candidate_directive-cli-return-instead-of-null-for-vcluster-list-output-json-with-no-cl": {
       "item_id": "candidate_directive-cli-return-instead-of-null-for-vcluster-list-output-json-with-no-cl",
@@ -495006,9 +495026,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
       "repository": "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
       "source_version": "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf",
-      "content_hash": "1d82a2b5f552a5f024b2caf02910ebfe1d83655a2101bef1a594ed36a4a730d7",
+      "content_hash": "0b2d8da16b56c38e38a32527a01619b7bb951a12f881ea294dd59cf8955b0d0c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T12:36:14.179Z"
+      "persisted_at": "2026-12-27T22:45:02.730Z"
     },
     "candidate_directive-zero-collateral-binary-tensor-splicing-invariant": {
       "item_id": "candidate_directive-zero-collateral-binary-tensor-splicing-invariant",
@@ -495054,9 +495074,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings",
       "repository": "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "005a3c7352f9ebea6cbc9dd530369fe8cadaaea6aab5c545ea0ff6037e84af22",
+      "content_hash": "237f26c9550651adf055499334aa630f0378aac69ac8dc2c695561b5b0094d4d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T12:36:19.505Z"
+      "persisted_at": "2026-12-27T22:45:09.703Z"
     },
     "candidate_directive-ios-detach-tabview-more-controllers-from-their-tab-bar-controller": {
       "item_id": "candidate_directive-ios-detach-tabview-more-controllers-from-their-tab-bar-controller",
@@ -529121,10 +529141,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zenbu-labs-terminal-browser-technical-construction-intelligence-zenbu-labs-termi.md",
       "title": "Technical Construction Intelligence: zenbu-labs/terminal-browser Core Invariants",
       "repository": "zenbu-labs/terminal-browser",
-      "source_version": "53032be0",
-      "content_hash": "18a4130604fa84e9949da5efe4a7bcc78219618e3f40362e2eeccc2b7bc5c3a8",
+      "source_version": "ed1bf118",
+      "content_hash": "d06f9db3029043cfdc170340958e9b818cb0c71b93272e0171f4d9980f203ac7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T11:43:30.803Z"
+      "persisted_at": "2026-12-27T22:41:18.935Z"
     },
     "rule-14593": {
       "learning_id": "rule-14593",
@@ -529186,9 +529206,9 @@
       "title": "Technical Construction Intelligence: zenbu-labs-terminal-browser-learnings Core Invariants",
       "repository": "zenbu-labs-terminal-browser-learnings",
       "source_version": "HEAD",
-      "content_hash": "d36a578abc7ff0bf20d6530ac26649ae3e93b0c911be53cc4f92b89ded02f802",
+      "content_hash": "7897a6eeaa054974bb80553744a98295203ad7192ce8a1030aa902c4ecfc4102",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T11:43:50.949Z"
+      "persisted_at": "2026-12-27T22:45:07.323Z"
     },
     "rule-14595": {
       "learning_id": "rule-14595",
@@ -588148,6 +588168,182 @@
       "content_hash": "3e4efad7e67756efec4a7fb764ee8480602e67f97fe9118c4e2f68ee2d847f32",
       "domain_letter": "G",
       "persisted_at": "2026-12-27T22:09:49.714Z"
+    },
+    "rule-16201": {
+      "learning_id": "rule-16201",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16201,
+      "title": "Return to the shell without a blank frame when an app quits",
+      "source_url": "https://github.com/zenbu-labs/terminal-browser",
+      "source_version": "ed1bf118",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-27T22:41:17.772Z"
+    },
+    "candidate_directive-return-to-the-shell-without-a-blank-frame-when-an-app-quits": {
+      "item_id": "candidate_directive-return-to-the-shell-without-a-blank-frame-when-an-app-quits",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RZTR-return-to-the-shell-without-a-blank-frame-when-an-app-quits.md",
+      "title": "Return to the shell without a blank frame when an app quits",
+      "repository": "zenbu-labs-terminal-browser-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ce5901f4b7f520107821106132e9e5a603929c79ba93fa2f6ff17fb8fa8a6f9d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-27T22:45:06.976Z"
+    },
+    "rule-16202": {
+      "learning_id": "rule-16202",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16202,
+      "title": "a close race crash",
+      "source_url": "https://github.com/datalevin/datalevin",
+      "source_version": "f22d0824",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-27T22:41:30.764Z"
+    },
+    "candidate_directive-a-close-race-crash": {
+      "item_id": "candidate_directive-a-close-race-crash",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-S47M-a-close-race-crash.md",
+      "title": "a close race crash",
+      "repository": "datalevin-datalevin-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8d63885ff4ff10ec45c8cd80577657fa8672c2409c9f01bfa50726aefc3a068b",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-27T22:45:12.659Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-datalevin-datalevin-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-datalevin-datalevin-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-datalevin-datalevin-research-knowledge-intelligence-datalevin-datalevin-core-inv.md",
+      "title": "Research & Knowledge Intelligence: datalevin/datalevin Core Invariants",
+      "repository": "datalevin/datalevin",
+      "source_version": "f22d0824",
+      "content_hash": "041ca11196f7241d6c1be2af4eccbb0e02ebc16d2122b40d4f3b39169fa5e986",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-27T22:41:31.872Z"
+    },
+    "rule-16203": {
+      "learning_id": "rule-16203",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16203,
+      "title": "In-Place Binary Tensor Transplant Memory-Alignment Invariant",
+      "source_url": "https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
+      "source_version": "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-27T22:45:00.988Z"
+    },
+    "rule-16204": {
+      "learning_id": "rule-16204",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16204,
+      "title": "Strict Blake2b Integrity Ledger Verification Invariant",
+      "source_url": "https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
+      "source_version": "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-27T22:45:00.988Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-sc117-qwen3-8-flash-next-gsq-rco-abliterated": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-sc117-qwen3-8-flash-next-gsq-rco-abliterated",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf-technical-construction-inte.md",
+      "title": "Technical Construction Intelligence: SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF Core Invariants",
+      "repository": "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
+      "source_version": "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf",
+      "content_hash": "ccf3f444c633bc0ced1066e1bfad97799355d52d0f175e35a0b3c0e129215b3d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-27T22:45:02.095Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-sc117-qwen3-8-flash-next-gsq-rco-ab": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-sc117-qwen3-8-flash-next-gsq-rco-ab",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-hf-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf-adr-subsystem-boundary-modu.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
+      "repository": "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
+      "source_version": "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf",
+      "content_hash": "c195873009d52849dac1176a0dd752a87b5ead06549574065474e17cc30a53fd",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-27T22:45:02.464Z"
+    },
+    "candidate_directive-in-place-binary-tensor-transplant-memory-alignment-invariant": {
+      "item_id": "candidate_directive-in-place-binary-tensor-transplant-memory-alignment-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-S0YJ-in-place-binary-tensor-transplant-memory-alignment-invariant.md",
+      "title": "In-Place Binary Tensor Transplant Memory-Alignment Invariant",
+      "repository": "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e70d4bcd2f3331a3f6332dfd3a5e203b83a72288f67d912acdae7a6828b76a26",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-27T22:45:08.444Z"
+    },
+    "candidate_directive-strict-blake2b-integrity-ledger-verification-invariant": {
+      "item_id": "candidate_directive-strict-blake2b-integrity-ledger-verification-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-S0YK-strict-blake2b-integrity-ledger-verification-invariant.md",
+      "title": "Strict Blake2b Integrity Ledger Verification Invariant",
+      "repository": "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c20358d03325cac29a32f8923699641323d81ef5b3ca150789409ceb4a23668f",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-27T22:45:08.789Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-sc117-qwen3-8-flash-next-gsq-rco-ablitera": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-sc117-qwen3-8-flash-next-gsq-rco-ablitera",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf-learnings-technical-constru.md",
+      "title": "Technical Construction Intelligence: hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings Core Invariants",
+      "repository": "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f4e3dd5b59db9e396547bf1ad36f66366e7043a95da7e2a2d1195f89a60a7d37",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-27T22:45:09.132Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hf-sc117-qwen3-8-flash-next-gsq-rco": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hf-sc117-qwen3-8-flash-next-gsq-rco",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-hf-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf-learnings-adr-subsystem-bou.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings",
+      "repository": "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "07d31011812ff43d831df20aacaa51791fff87f55065f9d190dce9e788ff311a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-27T22:45:09.438Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-datalevin-datalevin-learnings-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-datalevin-datalevin-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-datalevin-datalevin-learnings-research-knowledge-intelligence-datalevin-datalevi.md",
+      "title": "Research & Knowledge Intelligence: datalevin-datalevin-learnings Core Invariants",
+      "repository": "datalevin-datalevin-learnings",
+      "source_version": "HEAD",
+      "content_hash": "45f6759f16b0b6b00ff0b63c087021d55d0cbebb4ae78e672176fcd07e3092aa",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-27T22:45:12.994Z"
     }
   },
   "ai-builder-brain": {

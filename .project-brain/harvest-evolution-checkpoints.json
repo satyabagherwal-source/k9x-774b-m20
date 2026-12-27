@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T22:25:44.627Z",
+  "last_updated": "2026-12-27T22:45:13.568Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-27T16:56:24.804Z",
@@ -1353,7 +1353,7 @@
       "staged_for_review": 1
     },
     "zenbu-labs-terminal-browser-learnings.md": {
-      "processed_at": "2026-12-25T00:51:11.264Z",
+      "processed_at": "2026-12-27T22:45:06.143Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2723,7 +2723,7 @@
       "staged_for_review": 1
     },
     "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings.md": {
-      "processed_at": "2026-12-24T23:16:51.387Z",
+      "processed_at": "2026-12-27T22:45:07.974Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4338,7 +4338,7 @@
       "staged_for_review": 1
     },
     "datalevin-datalevin-learnings.md": {
-      "processed_at": "2026-12-18T02:21:02.556Z",
+      "processed_at": "2026-12-27T22:45:10.070Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5413,7 +5413,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 14223,
+  "total_dossiers_evaluated": 14226,
   "total_canonical_promoted": 1247,
-  "total_staged_for_review": 10491
+  "total_staged_for_review": 10494
 }

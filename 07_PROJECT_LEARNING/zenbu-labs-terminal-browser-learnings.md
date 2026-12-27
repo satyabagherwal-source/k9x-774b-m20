@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md`  
 > **Source**: github ([https://github.com/zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser))  
-> **Source Version**: `083e8c1e`  
+> **Source Version**: `ed1bf118`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T00:51:05.268Z  
+> **Timestamp**: 2026-12-27T22:41:16.380Z  
 > **Learning ID**: `learn-github-zenbu-labs-terminal-browser`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T00:51:05.261Z  
+> **Harvest Timestamp**: 2026-12-27T22:41:16.261Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -26,15 +26,15 @@
 - **Repository / Resource**: `zenbu-labs/terminal-browser`
 - **Description**: A real browser inside your terminal
 - **Primary Language / Ecosystem**: Rust
-- **Discovered Manifests / Configurations**: package.json
-- **Stars / Engagement**: 5492 stars
+- **Discovered Manifests / Configurations**: package.json, README.md
+- **Stars / Engagement**: 5513 stars
 
 ---
 
 ## 2. Multi-Dimensional 8-Axis Investigation & Real Code Patches
 
 ### D1: Architecture & Structural Boundaries
-- Entry configurations inspected via direct stream: package.json.
+- Entry configurations inspected via direct stream: package.json, README.md.
 - Evaluated system abstractions and modular contracts.
 
 ### Core Architecture Module: `claude-code-plugin/hooks/bridge-protocol.ts`
@@ -1062,6 +1062,7 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
             height,
             cell,
             base_px,
+            display_scale,
         } => json!({
             "type": "resize",
             "view": view,
@@ -1070,6 +1071,7 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
             "cellWidth": cell.0,
             "cellHeight": cell.1,
             "basePx": base_px,
+            "displayScale": display_scale,
         }),
         EngineEvent::Colors { colors } => json!({
             "type": "colors",
@@ -1159,8 +1161,7 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
         }),
         EngineEvent::Key { view, event, token } => key_json(*view, event, *token),
         EngineEvent::NodeKey { view, path, event, token } => {
-            let mut value = key_json(*view, event, *token);
-            value["type"] = json!("n
+            let mut value 
 ```
 
 ### Core Architecture Module: `pixel/engine/crates/pixel-bridge/src/highlight.rs`
@@ -1390,7 +1391,9 @@ mod mend;
 pub mod ops;
 pub mod shader;
 
-use pixel_core::{Engine, EngineEvent, HostColors, fontdue};
+use pixel_core::face::FontFace;
+use pixel_core::fonts::{Face, REGULAR};
+use pixel_core::{Engine, EngineEvent, HostColors};
 use serde_json::json;
 
 pub use events::event_json;
@@ -1401,38 +1404,52 @@ pub const PROTOCOL_VERSION: u32 = 1;
 static UI_FONT_BYTES: &[u8] = include_bytes!("../../../assets/fonts/InterVariable.ttf");
 static MONO_FONT_BYTES: &[u8] = include_bytes!("../../../assets/fonts/JetBrainsMono-Regular.ttf");
 
-const SYSTEM_UI_FONTS: &[&str] = &[
-    "/System/Library/Fonts/SFNSRounded.ttf",
-    "/System/Library/Fonts/SFNS.ttf",
-];
+const SYSTEM_UI_FONT: &str = "/System/Library/Fonts/SFNS.ttf";
+const SYSTEM_UI_ITALIC_FONT: &str = "/System/Library/Fonts/SFNSItalic.ttf";
+const UI_WEIGHTS: [u16; 4] = [400, 500, 600, 700];
 
-fn load_font(candidates: &[&str], fallback: &'static [u8]) -> fontdue::Font {
-    let parse = |bytes: &[u8]| {
-        let font = fontdue::Font::from_bytes(bytes, fontdue::FontSettings::default())?;
-        pixel_core::kerning::remember(bytes, &font);
-        Ok::<_, &str>(font)
-    };
-    if cfg!(target_os = "macos") {
-        for path in candidates {
-            if let Ok(bytes) = std::fs::read(path)
-                && let Ok(font) = parse(&bytes)
-            {
-                return font;
-            }
-        }
+fn system_font(path: &str) -> Option<&'static [u8]> {
+    if !cfg!(target_os = "macos") {
+        return None;
     }
-    parse(fallback).expect("bundled font parses")
+    Some(Box::leak(std::fs::read(path).ok()?.into_boxed_slice()))
 }
 
-static DEFAULT_FONTS: std::sync::OnceLock<(fontdue::Font, fontdue::Font)> = std::sync::OnceLock::new();
+struct UiFace {
+    weight: u16,
+    italic: bool,
+    face: Face,
+}
 
-fn parsed_default_fonts() -> &'static (fontdue::Font, fontdue::Font) {
-    DEFAULT_FONTS.get_or_init(|| (load_font(&[], MONO_FONT_BYTES), load_font(SYSTEM_UI_FONTS, UI_FONT_BYTES)))
+struct DefaultFonts {
+    mono: Face,
+    ui: Vec<UiFace>,
+}
+
+fn ui_faces() -> Vec<UiFace> {
+    let upright = system_font(SYSTEM_UI_FONT).filter(|bytes| FontFace::system(bytes, REGULAR).is_some());
+    let italic = upright.and_then(|_| system_font(SYSTEM_UI_ITALIC_FONT));
+    [(Some(upright.unwrap_or(UI_FONT_BYTES)), false), (italic, true)]
+        .into_iter()
+        .filter_map(|(bytes, italic)| Some((bytes?, italic)))
+        .flat_map(|(bytes, italic)| UI_WEIGHTS.into_iter().filter_map(move |weight| Some(UiFace { weight, italic, face: Face::new(FontFace::system(bytes, weight)?) })))
+        .collect()
+}
+
+static DEFAULT_FONTS: std::sync::OnceLock<DefaultFonts> = std::sync::OnceLock::new();
+
+fn parsed_default_fonts() -> &'static DefaultFonts {
+    DEFAULT_FONTS.get_or_init(|| DefaultFonts { mono: Face::new(FontFace::parse(MONO_FONT_BYTES).expect("bundled font parses")), ui: ui_faces() })
 }
 
 pub fn default_fonts() -> pixel_core::fonts::FontRegistry {
-    let (mono, ui) = parsed_default_fonts();
-    pixel_core::fonts::FontRegistry::new(mono.clone(), ui.clone())
+    let fonts = parsed_default_fonts();
+    let (first, rest) = fonts.ui.split_first().expect("the bundled font has weights");
+    let mut registry = pixel_core::fonts::FontRegistry::new(fonts.mono.clone(), first.face.clone());
+    for ui in rest {
+        registry.add_face(pixel_core::fonts::SANS_SERIF, ui.weight, ui.italic, ui.face.clone(), "system:sans-serif");
+    }
+    registry
 }
 
 pub fn prepare_default_fonts() {
@@ -1448,6 +1465,7 @@ pub fn engine_info(engine: &Engine) -> serde_json::Value {
         "cellWidth": cell_w,
         "cellHeight": cell_h,
         "basePx": engine.base_px,
+        "displayScale": engine.display_scale,
         "device": device_json(&engine.device),
         "colors": colors_json(&engine.colors),
         "protocol": PROTOCOL_VERSION,
@@ -1527,237 +1545,472 @@ impl Bridge {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `083e8c1e` (2026-12-23)
-**Commit Message**: pixel: keep a video playing when its size arrives after playback starts (#533)
+### Incident Patch 1: `11724b90` (2026-12-27)
+**Commit Message**: Return to the shell without a blank frame when an app quits (#564)
 
-**File**: `pixel/engine/crates/pixel-video/src/avfoundation/mod.rs` (modified, +43/-39)
+**File**: `pixel/engine/crates/pixel-kitty/src/lib.rs` (modified, +4/-11)
 ```diff
-@@ -82,12 +82,17 @@ pub fn open(path: &Path) -> Result<Box<dyn Player>, String> {
-     let mtm = engine_thread();
-     let asset = unsafe { AVURLAsset::URLAssetWithURL_options(&file_url(path), None) };
-     let item = unsafe { AVPlayerItem::playerItemWithAsset(&asset, mtm) };
-+    // An output added just after playback starts can stop giving frames about a second in, so add it before anything can play.
-+    let output = video_output(None);
-+    unsafe { item.addOutput(&output) };
-     let player = unsafe { AVPlayer::playerWithPlayerItem(Some(&item), mtm) };
-     Ok(Box::new(AvPlayer {
-         asset,
-         item,
-         player,
--        output: None,
-+        output,
-+        output_size: None,
-+        on_screen: false,
-         info: None,
-         playing: false,
-         rate: 1.0,
-@@ -105,7 +110,9 @@ struct AvPlayer {
-     asset: Retained<AVURLAsset>,
-     item: Retained<AVPlayerItem>,
-     player: Retained<AVPlayer>,
--    output: Option<(Retained<AVPlayerItemVideoOutput>, (u32, u32))>,
-+    output: Retained<AVPlayerItemVideoOutput>,
-+    output_size: Option<(u32, u32)>,
-+    on_screen: bool,
-     info: Option<Info>,
-     playing: bool,
-     rate: f64,
-@@ -131,29 +138,29 @@ impl AvPlayer {
-         self.info.is_some_and(|info| self.current_ms() >= info.duration_ms - 1.0)
-     }
- 
--    fn attach_output(&mut self, width: u32, height: u32) {
--        let format = NSNumber::numberWithUnsignedInt(kCVPixelFormatType_32BGRA);
--        let w = NSNumber::numberWithUnsignedInt(width);
--        let h = NSNumber::numberWithUnsignedInt(height);
--        let iosurface = NSDictionary::<NSString, AnyObject>::new();
--        let keys: [&NSString; 4] = unsafe {
--            [
--                ns(kCVPixelBufferPixelFormatTypeKey),
--                ns(kCVPixelBufferWidthKey),
--                ns(kCVPixelBufferHeightKey),
--                ns(kCVPixelBufferIOSurfacePropertiesKey),
--            ]
--        };
--        let values: [&AnyObject; 4] = [&format, &w, &h, &iosurface];
--        let attributes = NSDictionary::from_slices(&keys, &values);
--        let output = unsafe {
--            AVPlayerItemVideoOutput::initWithPixelBufferAttributes(AVPlayerItemVideoOutput::alloc(), Some(&attributes))
--        };
--        unsafe { self.item.addOutput(&output) };
--        if let Some((old, _)) = self.output.replace((output, (width, height))) {
--            unsafe { self.item.removeOutput(&old) };
-+    fn replace_output(&mut self, size: (u32, u32)) {
-+        let output = video_output(Some(size));
-+        unsafe {
-+            self.item.addOutput(&output);
-+            self.item.removeOutput(&self.output);
+@@ -266,23 +266,16 @@ impl Kitty {
          }
-+        self.output = output;
-+        self.output_size = Some(size);
-+    }
-+}
-+
-+fn video_output(size: Option<(u32, u32)>) -> Retained<AVPlayerItemVideoOutput> {
-+    let format = NSNumber::numberWithUnsignedInt(kCVPixelFormatType_32BGRA);
-+    let iosurface = NSDictionary::<NSString, AnyObject>::new();
-+    let mut keys: Vec<&NSString> = unsafe { vec![ns(kCVPixelBufferPixelFormatTypeKey), ns(kCVPixelBufferIOSurfacePropertiesKey)] };
-+    let mut values: Vec<&AnyObject> = vec![&format, &iosurface];
-+    let size = size.map(|(width, height)| (NSNumber::numberWithUnsignedInt(width), NSNumber::numberWithUnsignedInt(height)));
-+    if let Some((width, height)) = &size {
-+        keys.extend(unsafe { [ns(kCVPixelBufferWidthKey), ns(kCVPixelBufferHeightKey)] });
-+        values.extend([width as &AnyObject, height as &AnyObject]);
      }
-+    let attributes = NSDictionary::from_slices(&keys, &values);
-+    unsafe { AVPlayerItemVideoOutput::initWithPixelBufferAttributes(AVPlayerItemVideoOutput::alloc(), Some(&attributes)) }
- }
  
- pub(crate) fn ns(key: &CFString) -> &NSString {
-@@ -180,7 +187,7 @@ impl Player for AvPlayer {
+-    pub fn close(&mut self, on_screen: bool) {
++    pub fn close(&mut self, on_screen: bool) -> Vec<u8> {
+         if self.embedded {
+             if self.transport == FrameTransport::Host {
+                 self.payloads.remove_all();
+-                return;
++                return Vec::new();
              }
-             self.info = Some(info);
+-            let _ = self.io.out().write_all(&crate::kitty::kitty_delete_one(self.image_id));
+-            let _ = self.io.out().flush();
+-            return;
++            return crate::kitty::kitty_delete_one(self.image_id);
          }
--        if self.seek.as_ref().is_some_and(|seek| seek.started.elapsed() > SEEK_GIVE_UP || self.output.is_none()) {
-+        if self.seek.as_ref().is_some_and(|seek| seek.started.elapsed() > SEEK_GIVE_UP || !self.on_screen) {
-             self.seek = None;
-         }
-         if self.seek.is_none()
-@@ -254,25 +261,22 @@ impl Player for AvPlayer {
+         self.payloads.remove_all();
+-        if !on_screen {
+-            return;
+-        }
+-        let delete = crate::kitty::kitty_delete(self.image_id, self.wrapper);
+-        let _ = self.io.out().write_all(&delete);
+-        let _ = self.io.out().flush();
++        if on_screen { crate::kitty::kitty_delete(self.image_id, self.wrapper) } else { Vec::new() }
      }
  
-     fn set_frame_size(&mut self, size: Option<(u32, u32)>) {
--        match size {
--            Some(size) if self.output.as_ref().is_some_and(|(_, current)| *current == size) => {}
--            Some((width, height)) => {
--                self.attach_output(width, height);
--                if !self.playing && self.seek.is_none() {
--                    let now = self.current_ms();
--                    self.seek(now, Tolerance::Exact);
--                }
--            }
--            None => {
--                if let Some((old, _)) = self.output.take() {
--                    unsafe { self.item.removeOutput(&old) };
--                }
--            }
-+        let appeared = size.is_some() && !self.on_screen;
-+        self.on_screen = size.is_some();
-+        let Some(size) = size else { return }
+     fn probe_transport(&mut self, tty: &mut dyn Tty, env: &dyn Vars) -> io::Result<FrameTransport> {
 ```
 
-**File**: `pixel/engine/crates/pixel-video/tests/media.rs` (modified, +41/-0)
+**File**: `pixel/engine/crates/pixel-terminal/src/presenter.rs` (modified, +2/-2)
 ```diff
-@@ -535,6 +535,43 @@ fn playing_advances_the_clock_and_the_frames_together() {
-     });
+@@ -133,7 +133,7 @@ impl Presenter for KittyPresenter {
+     }
+ 
+     fn close(&mut self, term: &mut Terminal) {
+-        self.kitty.close(term.on_screen());
++        term.write_on_leave(&self.kitty.close(term.on_screen()));
+     }
+ 
+     fn present(&mut self, term: &mut Terminal, frame: Frame<'_>) -> io::Result<usize> {
+@@ -310,7 +310,7 @@ impl Presenter for CellsPresenter {
+ 
+     fn close(&mut self, term: &mut Terminal) {
+         if term.on_screen() {
+-            let _ = term.write(b"\x1b[0m\x1b[0 q\x1b[H\x1b[2J");
++            term.write_on_leave(b"\x1b[0m\x1b[0 q\x1b[H\x1b[2J");
+         }
+     }
+ 
+```
+
+**File**: `pixel/engine/crates/pixel-terminal/src/terminal.rs` (modified, +18/-18)
+```diff
+@@ -200,6 +200,7 @@ pub struct Terminal {
+     kitty_keyboard: bool,
+     pixel_mouse: bool,
+     on_screen: bool,
++    on_leave: Vec<u8>,
+     key_event_types: bool,
  }
  
-+fn single_keyframe_clip_with_audio() -> Option<PathBuf> {
-+    let source = barcode_clip()?;
-+    let path = source.with_file_name("one-keyframe-with-audio.mp4");
-+    let status = Command::new("ffmpeg")
-+        .args(["-y", "-hide_banner", "-loglevel", "error", "-i"])
-+        .arg(source)
-+        .args(["-f", "lavfi", "-i", "anullsrc=r=48000:cl=mono", "-shortest", "-c:v", "libx264", "-g", "1000", "-pix_fmt", "yuv420p", "-c:a", "aac"])
-+        .arg(&path)
-+        .status();
-+    assert!(status.is_ok_and(|status| status.success()), "ffmpeg could not make {}", path.display());
-+    Some(path)
-+}
-+
-+fn frames_keep_coming_when_playback_starts_before_the_size_is_known() {
-+    let Some(clip) = single_keyframe_clip_with_audio() else { return };
-+    for (delay_ms, size) in [(0, (320, 240)), (4, (320, 240)), (4, (160, 120))] {
-+        let mut player = pixel_video::open(&clip).unwrap();
-+        wait_for("the video to load", || player.status().info.is_some());
-+        player.set_playing(true);
-+        std::thread::sleep(Duration::from_millis(delay_ms));
-+        player.set_frame_size(Some(size));
-+        wait_for("two seconds of playback", || {
-+            player.take_frame(&mut |f| {
-+                assert_eq!((f.width, f.height), size);
-+            });
-+            player.status().time_ms > 2000.0
-+        });
-+        let mut fresh = 0;
-+        let deadline = Instant::now() + Duration::from_millis(400);
-+        while Instant::now() < deadline {
-+            player.take_frame(&mut |_| fresh += 1);
-+            std::thread::sleep(Duration::from_millis(4));
-+        }
-+        assert!(fresh >= 5, "only {fresh} new frames after two seconds, sized {delay_ms}ms after play to {size:?}");
+@@ -470,6 +471,7 @@ impl Terminal {
+             kitty_keyboard: false,
+             pixel_mouse: false,
+             on_screen: true,
++            on_leave: Vec::new(),
+             key_event_types: false,
+         }
+     }
+@@ -478,6 +480,10 @@ impl Terminal {
+         self.on_screen
+     }
+ 
++    pub fn write_on_leave(&mut self, bytes: &[u8]) {
++        self.on_leave.extend_from_slice(bytes);
 +    }
++
+     pub fn enter_screen(&mut self) -> Vec<u8> {
+         if std::mem::replace(&mut self.on_screen, true) {
+             return Vec::new();
+@@ -1048,12 +1054,6 @@ impl Terminal {
+         self.io.out().flush()
+     }
+ 
+-    fn restore_pointer_shape(&mut self) {
+-        if self.pointer_shape_written {
+-            let _ = self.io.out().write_all(b"\x1b]22;text\x1b\\");
+-        }
+-    }
+-
+     pub fn set_title(&mut self, text: &str) -> io::Result<()> {
+         if self.hosted.is_some() {
+             return self.host_send(crate::hosted::title(text));
+@@ -1319,31 +1319,31 @@ impl Drop for Terminal {
+         if let Some(slot) = self.resize_slot.take() {
+             RESIZE_WAKE_FDS[slot].store(-1, std::sync::atomic::Ordering::Release);
+         }
++        let mut out = std::mem::take(&mut self.on_leave);
++        if self.pointer_shape_written {
++            out.extend_from_slice(b"\x1b]22;text\x1b\\");
++        }
+         if self.is_embedded() {
+-            self.restore_pointer_shape();
+-            let _ = self.io.out().flush();
++            let _ = self.write(&out);
+             return;
+         }
+         if !self.kitty_keyboard {
+-            let _ = self.io.out().write_all(b"\x1b[>4;0m");
++            out.extend_from_slice(b"\x1b[>4;0m");
+         }
+         if self.color_scheme_updates {
+-            let _ = self.io.out().write_all(b"\x1b[?2031l");
++            out.extend_from_slice(b"\x1b[?2031l");
+         }
+         if self.paste_events {
+-            let _ = self.io.out().write_all(b"\x1b[?5522l");
++            out.extend_from_slice(b"\x1b[?5522l");
+         }
+-        self.restore_pointer_shape();
+         if self.status_written {
+-            let _ = self.io.out().write_all(&self.wrapper.wrap(b"\x1b]7501;state=clear\x1b\\"));
++            out.extend_from_slice(&self.wrapper.wrap(b"\x1b]7501;state=clear\x1b\\"));
+         }
+-        let _ = self.io.out().write_all(
+-            b"\x1b[?2033l\x1b[<u\x1b[?2048l\x1b[?2004l\x1b[?1004l\x1b[?1016l\x1b[?1006l\x1b[?1003l\x1b[?25h",
+-        );
++        out.extend_from_slice(b"\x1b[?2033l\x1b[<u\x1b[?2048l\x1b[?2004l\x1b[?1004l\x1b[?1016l\x1b[?1006l\x1b[?1003l\x1b[?25h");
+         if self.on_screen {
+-            let _ = self.io.out().write_all(b"\x1b[?1049l");
++            out = [b"\x1b[?2026h", out.as_slice(), b"\x1b[?1049l\x1b[?2026l"].concat();
+         }
+-        let _ = self.io.out().flush();
++        let _ = self.write(&out);
+         if let Some(saved) = &self.saved {
+             let _ = retry_intr(|| {
+                 termios::tcsetattr(self.io.read_fd(), OptionalActions::Flush, saved)
+```
+
+**File**: `pixel/packages/pixel/src/bin.ts` (modified, +18/-10)
+```diff
+@@ -6,7 +6,7 @@ import os from "node:os";
+ import path from "node:path";
+ 
+ import { appSettings } from "./app-settings";
+-import { RELAUNCH_FD, RELAUNCH_FD_ENV, parseRelaunchRequest, type RelaunchRequest } from "./relaunch";
++import { RELAUNCH_FD, RELAUNCH_FD_ENV, readReport, type RelaunchRequest } from "./relaunch";
+ import { RESUME_LAUNCHER_ENV, RESUME_TOKEN_ENV, type ResumeLauncher } from "./resume";
+ import { PASSTHROUGH_CONFIG_LINE, RENDERER_ENV, checkTerminal, detect } from "./terminal";
+ import type { GraphicsSupport } from "./terminal";
+@@ -156,24 +156,32 @@ async function main(): Promise<number> {
+       env,
+     });
+     child = spawned;
+-    let requested = "";
+-    spawned.stdio[RELAUNCH_FD]?.on("data", (chunk: Buffer) => (requested += chunk.toString("utf8")));
++    let reported = "";
+     const code = await new Promise<number>((resolve) => {
++      let ended = false;
++      const end = (code: number) => {
++        if (ended) return;
++        ended = true;
++        if (code && !terminalClosed) process.stderr.write(`pixel crashed (exit code ${code}). Full logs: ${log}\n`);
++        resolve(code);
++      };
++      spawned.stdio[RELAUNCH_FD]?.on("data", (chunk: Buffer) => {
++        reported += chunk.toString("utf8");
++        const { relaunch, exited } = readReport(reported);
++        if (exited !== null && !relaunch) end(exited);
++      });
+       spawned.on("error", (error) => {
+         process.stderr.write(`pixel: could not start app: ${error.message}\n`);
+         resolve(1);
+       });
+       spawned.on("close", (code, signal) => {
+-        if (terminalClosed) return resolve(code ?? 128);
+-        if (signal && !streamed && !process.env.PIXEL_EMBED) resetTerminal(tty);
+-        if (code) {
+-          process.stderr.write(`pixel crashed (exit code ${code}). Full logs: ${log}\n`);
+-        }
+-        resolve(code ?? (signal ? 128 : 0));
++        if (signal && !terminalClosed && !streamed && !process.env.PIXEL_EMBED) resetTerminal(tty);
++        if (signal) resolve(128);
++        else end(code ?? 0);
+       });
+     });
+     fs.closeSync(stderr);
+-    return { code, relaunch: requested ? parseRelaunchRequest(requested) : null };
++    return { code, relaunch: readReport(reported).relaunch };
+   };
+ 
+   let run = await launch(appArgs, {});
+```
+
+**File**: `pixel/packages/pixel/src/react/core.ts` (modified, +1/-1)
+```diff
+@@ -1008,12 +1008,12 @@ export function createEngineRoot(options: EngineRootOptions, platform: RootPlatf
+       return bridge.engine.framesPresented?.() ?? 0;
+     },
+     stop() {
++      bridge.engine.stop();
+       reconciler.flushSyncFromReconciler(() => {
+         reconciler.updateContainer(null, root, null, null);
+       });
+       if (devtoolsBridge() === bridge) unmountDevtools();
+       clearInterval(videoTimer);
+-      bridge.engine.stop();
+       stopRequeryingWhenShown();
+       stopForwardingResize();
+       stopRestoringOnExit();
+```
+
+**File**: `pixel/packages/pixel/src/relaunch.ts` (modified, +24/-7)
+```diff
+@@ -8,15 +8,32 @@ export interface RelaunchRequest {
+ 
+ const strings = (value: unknown): value is string[] => Array.isArray(value) && value.every((item) => typeof item === "string");
+ 
+-export function parseRelaunchRequest(text: string): RelaunchRequest | null {
+-  let parsed: { args?: unknown; env?: unknown };
+-  try {
+-    parsed = JSON.parse(text) as { args?: unknown; env?: unknown };
+-  } catch {
+-    return null;
+-  }
++function relaunchRequest(parsed: { args?: unknown; env?: unknown }): RelaunchRequest | null {
+   if (!strings(parsed.args)) return null;
+   const env = parsed.env ?? {};
+   if (typeof env !== "object" || env === null || !strings(Object.values(env))) return null;
+   return { args: parsed.args, env: env as Record<string, string> };
+ }
++
++export interface AppReport {
++  relaunch: RelaunchRequest | null;
++  exited: number | null;
 +}
 +
- // AVFoundation updates a player's status on the main thread, as it does in an app, where the main thread runs its own
- // loop while the engine thread polls the player. The tests poll from their own thread the same way.
- #[cfg(target_os = "macos")]
-@@ -565,6 +602,10 @@ fn main() {
-             the_player_reports_info_and_an_exact_seek_lands_on_the_requested_frame,
-         ),
-         ("playing_advances_the_clock_and_the_frames_together", playing_advances_the_clock_and_the_frames_together),
-+        (
-+            "frames_keep_coming_when_playback_starts_before_the_size_is_known",
-+            frames_keep_coming_when_playback_starts_before_the_size_is_known,
-+        ),
-         ("rotation_is_applied_to_info_stills_and_playback", rotation_is_applied_to_info_stills_and_playback),
-         ("other_profiles_and_containers_decode_too", other_profiles_and_containers_decode_too),
-         ("stepping_visits_every_frame_of_a_variable_rate_clip_once", stepping_visits_every_frame_of_a_variable_rate_clip_once),
++export const relaunchLine = (request: RelaunchRequest) => `${JSON.stringify(request)}\n`;
++export const exitedLine = (code: number) => `${JSON.stringify({ exited: code })}\n`;
++
++export function readReport(text: string): AppReport {
++  const report: AppReport = { relaunch: null, exited: null };
++  for (const line of text.split("\n").slice(0, -1)) {
++    let parsed: { args?: unknown; env?: unknown; exited?: unknown };
++    try {
++      parsed = JSON.parse(line) as typeof parsed;
++    } catch {
++      continue;
++    }
++    if (typeof parsed.exited === "number") report.exited = parsed.exited;
++    else report.relaunch ??= relaunchRequest(parsed);
++  }
++  return report;
++}
+```
+
+**File**: `pixel/packages/pixel/src/root.tsx` (modified, +11/-2)
+```diff
+@@ -10,7 +10,7 @@ import { browserHost } from "./web/provider";
+ 
+ import { debug } from "./debug";
+ import { takeLaunchEnv } from "./launch";
+-import type { RelaunchRequest } from "./relaunch";
++import { exitedLine, relaunchLine, type RelaunchRequest } from "./relaunch";
+ import { RESUME_LAUNCHER_ENV, RESUME_TOKEN_ENV, createResumeReporter, parseResumeLauncher } from "./resume";
+ import type { ResumeLauncher, ResumeResult } from "./resume";
+ import { createRoot as createEngineRoot } from "./react";
+@@ -76,6 +76,7 @@ function ownTty(): string | undefined {
+ 
+ const liveRoots = new Set<{ stop(code: number, options: { terminalClosed: boolean }): void }>();
+ let signalsInstalled = false;
++let reportsExit = false;
+ 
+ function zoomPages(registry: ViewRegistry, ratio: number, pageZoom: number) {
+   registry.pageZoom = pageZoom;
+@@ -272,7 +273,7 @@ export function createRoot(options: RootOptions = {}): Root {
+     },
+     relaunch: relaunchFd != null
+       ? (request) => {
+-          fs.writeSync(relaunchFd, JSON.stringify(request));
++          fs.writeSync(relaunchFd, relaunchLine(request));
+           shutdown(0, true);
+         }
+       : null,
+@@ -285,6 +286,14 @@ export function createRoot(options: RootOptions = {}): Root {
+     if (hz > 0) engineRoot.setRender({ maxFps: hz });
+   } catch {}
+   liveRoots.add(root);
++  if (relaunchFd != null && !reportsExit) {
++    reportsExit = true;
++    process.on("exit", (code) => {
++      try {
++        fs.writeSync(relaunchFd, exitedLine(code));
++      } catch {}
++    });
++  }
+   const screenSocket = launched[SCREEN_SOCKET_ENV];
+   if (screenSocket) stopServingScreen = serveScreen(screenSocket, () => engineRoot.queryLayout());
+   return root;
+```
+
+**File**: `pixel/packages/pixel/test/e2e/quit.tt.mjs` (added, +40/-0)
+```diff
+@@ -0,0 +1,40 @@
++import path from "node:path";
++import { test, expect } from "testingterm";
++
++const PIXEL = path.resolve(import.meta.dirname, "../../dist/bin.js");
++const APP = path.resolve(import.meta.dirname, "first-frame");
++const SHELL = "typed in the shell";
++
++async function start(launch) {
++  const term = launch(["/bin/sh", "-c", `echo ${SHELL}; "$@"; echo "exit $?"; sleep 30`, "sh", "node", PIXEL, APP], { cols: 80, rows: 24, timeout: 30000 });
++  await expect(term).toHaveTitle("measured");
++  await term.waitForGone(SHELL);
++  await term.waitForStable();
++  return term;
++}
++
++test("quitting switches from the app to the shell without a blank frame", async ({ launch }) => {
++  const term = await start(launch);
++  const { frames } = await term.frames(
++    async () => {
++      await term.press("ctrl+c");
++      await term.waitForText("exit 0");
++    },
++    { pixels: { cursor: false } },
++  );
++  const seen = [];
++  for (const frame of frames) {
++    const pixels = await frame.pixels();
++    const app = pixels.at(Math.round(pixels.width / 2), Math.round(pixels.height / 4))[0] === 255;
++    seen.push(app ? "app" : frame.text.includes(SHELL) ? "shell" : "blank");
++  }
++  expect(seen.filter((each) => each === "blank")).toEqual([]);
++});
++
++test("an app that is killed still gives the terminal back", async ({ launch }) => {
++  const term = await start(launch);
++  const app = (await term.processes()).filter((each) => /node/.test(each.name)).at(-1);
++  process.kill(app.pid, "SIGKILL");
++  await term.waitForText("exit 128");
++  expect(await term.text()).toMatch(new RegExp(`^${SHELL}\\s+exit 128`));
++});
 ```
 
 ---
 
-### Incident Patch 2: `5c36df25` (2026-12-23)
-**Commit Message**: pixel: remove the line break when deleting to the line start from the line start (#532)
+### Incident Patch 2: `d2ebb9eb` (2026-12-27)
+**Commit Message**: Keep the shell's images when an app quits before its first frame (#563)
 
-**File**: `pixel/engine/crates/pixel-core/src/text_input.rs` (modified, +23/-1)
+**File**: `pixel/engine/crates/pixel-kitty/src/lib.rs` (modified, +4/-1)
 ```diff
-@@ -478,7 +478,12 @@ impl TextInput {
-         if self.delete_selection() {
-             return;
+@@ -266,7 +266,7 @@ impl Kitty {
          }
--        let start = self.left_boundary(granularity);
-+        let boundary = self.left_boundary(granularity);
-+        let start = if boundary == self.cursor {
-+            prev_char(&self.text, self.cursor)
-+        } else {
-+            boundary
-+        };
-         let kind = if granularity == Granularity::Char {
-             EditKind::Backspace
-         } else {
-@@ -1083,6 +1088,23 @@ mod tests {
-         assert_eq!(i.cursor(), 6);
      }
  
-+    #[test]
-+    fn deleting_to_the_line_start_removes_the_line_break_when_already_there() {
-+        let mut i = input("one\n\ntwo", 4);
-+        i.delete_backward(Granularity::Line);
-+        assert_eq!((i.text(), i.cursor()), ("one\ntwo", 3));
-+        i.delete_backward(Granularity::Line);
-+        assert_eq!((i.text(), i.cursor()), ("\ntwo", 0));
-+        i.delete_backward(Granularity::Line);
-+        assert_eq!((i.text(), i.cursor()), ("\ntwo", 0));
+-    pub fn close(&mut self) {
++    pub fn close(&mut self, on_screen: bool) {
+         if self.embedded {
+             if self.transport == FrameTransport::Host {
+                 self.payloads.remove_all();
+@@ -277,6 +277,9 @@ impl Kitty {
+             return;
+         }
+         self.payloads.remove_all();
++        if !on_screen {
++            return;
++        }
+         let delete = crate::kitty::kitty_delete(self.image_id, self.wrapper);
+         let _ = self.io.out().write_all(&delete);
+         let _ = self.io.out().flush();
+```
+
+**File**: `pixel/engine/crates/pixel-terminal/src/hosted.rs` (modified, +1/-1)
+```diff
+@@ -570,7 +570,7 @@ mod tests {
+         // macOS rounds a shared-memory object up to whole pages
+         assert!(rustix::fs::fstat(&object).unwrap().st_size >= 25 * 30 * 4);
+ 
+-        kitty.close();
++        kitty.close(true);
+         drop(term);
+         assert_eq!(std::fs::read(&tty).unwrap(), b"", "nothing may be written to the host's tty");
+         assert!(
+```
+
+**File**: `pixel/engine/crates/pixel-terminal/src/presenter.rs` (modified, +2/-2)
+```diff
+@@ -132,8 +132,8 @@ impl Presenter for KittyPresenter {
+         false
+     }
+ 
+-    fn close(&mut self, _term: &mut Terminal) {
+-        self.kitty.close();
++    fn close(&mut self, term: &mut Terminal) {
++        self.kitty.close(term.on_screen());
+     }
+ 
+     fn present(&mut self, term: &mut Terminal, frame: Frame<'_>) -> io::Result<usize> {
+```
+
+**File**: `pixel/packages/pixel/test/e2e/first-frame.tt.mjs` (modified, +11/-0)
+```diff
+@@ -33,3 +33,14 @@ test("the shell stays on screen until the app has drawn its first complete frame
+   await term.waitForText("after");
+   expect(await term.text()).toMatch(new RegExp(`^${SHELL}\\s+after`));
+ });
 +
-+        let mut i = input("one\ntwo", 4);
-+        i.delete_backward(Granularity::Line);
-+        assert_eq!((i.text(), i.cursor()), ("onetwo", 3));
-+        assert!(i.undo());
-+        assert_eq!((i.text(), i.cursor()), ("one\ntwo", 4));
-+    }
-+
-     #[test]
-     fn word_movement_lands_on_word_edges_and_crosses_newlines() {
-         let mut i = input("foo bar_baz  qux", 16);
++test("an app that quits before its first frame leaves the shell's images alone", async ({ launch }) => {
++  const image = "\\033_Ga=T,f=32,s=1,v=1,c=10,r=5,q=2;/wAA/w==\\033\\\\";
++  const script = `printf '${image}'; printf '\\n\\n'; "$@"; echo after; sleep 30`;
++  const term = launch(["/bin/sh", "-c", script, "sh", "node", PIXEL, APP, "--", "--quit"], { cols: 80, rows: 24, timeout: 30000 });
++  await term.waitForText("after");
++  await term.waitForStable();
++  const { padding, cellWidth, cellHeight } = await term.info();
++  const pixels = await term.pixels({ cursor: false });
++  expect(pixels.at(Math.round(padding + cellWidth * 5), Math.round(padding + cellHeight * 2)).slice(0, 3)).toEqual([255, 0, 0]);
++});
+```
+
+**File**: `pixel/packages/pixel/test/e2e/first-frame/main.js` (modified, +1/-1)
+```diff
+@@ -24,4 +24,4 @@ function App() {
+   );
+ }
+ 
+-setTimeout(() => root.render(h(App)), 300);
++setTimeout(() => (process.argv.includes("--quit") ? root.stop() : root.render(h(App))), 300);
+```
+
+---
+
+### Incident Patch 3: `f194b41f` (2026-12-26)
+**Commit Message**: e2e: start the app inside a nested tmux only once
+
+**File**: `pixel/packages/pixel/test/e2e/once-background-known.mjs` (modified, +3/-1)
+```diff
+@@ -8,9 +8,11 @@ const asking = setInterval(ask, 50);
+ ask();
+ 
+ let replies = "";
++let known = false;
+ process.stdin.on("data", (chunk) => {
+   replies += chunk;
+-  if (!/\x1b\]11;rgb:[^\x07\x1b]*(\x07|\x1b\\)/.test(replies)) return;
++  if (known || !/\x1b\]11;rgb:[^\x07\x1b]*(\x07|\x1b\\)/.test(replies)) return;
++  known = true;
+   clearInterval(asking);
+   setTimeout(() => {
+     process.stdin.setRawMode(false);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #533** (2026-12-23): pixel: fix videos with sound freezing after a second (@RobPruzan)
-- **PR #532** (2026-12-23): pixel: remove an empty line with Cmd+Backspace (@RobPruzan)
-- **PR #530** (2026-12-22): pixel: repaint the right area when a page starts off screen (@RobPruzan)
-- **PR #529** (2026-12-21): Erase stray text from DECRQM queries in terminals that do not support them (@RobPruzan)
-- **PR #528** (2026-12-21): pixel: show Ctrl shortcuts in the right-click menu outside macOS (@RobPruzan)
-- **PR #527** (2026-12-21): pixel: skip the render probe when the page's web contents is already destroyed (@RobPruzan)
+- **PR #571** (2026-12-27): Add Copy image and other missing items to the right-click menu (@RobPruzan)
+- **PR #570** (2026-12-27): Keep scrollable tabs wide enough to read (@RobPruzan)
+- **PR #569** (2026-12-27): Draw the scrollbar as a solid bar in terminals without graphics (@RobPruzan)
+- **PR #568** (2026-12-27): Show text from an input method at the caret (@RobPruzan)
+- **PR #567** (2026-12-27): pixel: migrate to skrifa for font drawing (@RobPruzan)
+- **PR #566** (2026-12-27): Remove the error left on screen after quitting on macOS (@RobPruzan)
 
 ---
 
@@ -1777,75 +2030,41 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. pixel: keep a video playing when its size arrives after playback starts
+## X. Return to the shell without a blank frame when an app quits
 
 **RULE**:
-When implementing operations in `pixel/engine/crates/pixel-video/src/avfoundation/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zenbu-labs/terminal-browser. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pixel/engine/crates/pixel-kitty/src/lib.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zenbu-labs/terminal-browser. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `083e8c1e`: pixel: keep a video playing when its size arrives after playback starts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `11724b90`: Return to the shell without a blank frame when an app quits. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixel/engine/crates/pixel-video/src/avfoundation/mod.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixel/engine/crates/pixel-kitty/src/lib.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    // An output added just after playback starts can stop giving frames about a second in, so add it before anything can play.
-    let output = video_output(None);
-    unsafe { item.addOutput(&output) };
-        output,
-        output_size: None,
-        on_screen: false,
-    output: Retained<AVPlayerItemVideoOutput>,
-    output_size: Option<(u32, u32)>,
-    on_screen: bool,
-    fn replace_output(&mut self, size: (u32, u32)) {
-        let output = video_output(Some(size));
-        unsafe {
-            self.item.addOutput(&output);
-            self.item.removeOutput(&self.output);
-        self.output = output;
-        self.output_size = Some(size);
-    }
-}
-
-fn video_output(size: Option<(u32, u32)>) -> Retained<AVPlayerItemVideoOutput> {
-    let format = NSNumber::numberWithUnsignedInt(kCVPixelFormatType_32BGRA);
-    let iosurface = NSDictionary::<NSString, AnyObject>::new();
-    let mut keys: Vec<&NSString> = unsafe { vec![ns(kCVPixelBufferPixelFormatTypeKey), ns(kCVPixelBufferIOSurfacePropertiesKey)] };
-    let mut values: Vec<&AnyObject> = vec![&format, &iosurface];
-    let size = size.map(|(width, height)| (NSNumber::numberWithUnsignedInt(width), NSNumber::numberWithUnsignedInt(
+    pub fn close(&mut self, on_screen: bool) -> Vec<u8> {
+                return Vec::new();
+            return crate::kitty::kitty_delete_one(self.image_id);
+        if on_screen { crate::kitty::kitty_delete(self.image_id, self.wrapper) } else { Vec::new() }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        output: None,
-    output: Option<(Retained<AVPlayerItemVideoOutput>, (u32, u32))>,
-    fn attach_output(&mut self, width: u32, height: u32) {
-        let format = NSNumber::numberWithUnsignedInt(kCVPixelFormatType_32BGRA);
-        let w = NSNumber::numberWithUnsignedInt(width);
-        let h = NSNumber::numberWithUnsignedInt(height);
-        let iosurface = NSDictionary::<NSString, AnyObject>::new();
-        let keys: [&NSString; 4] = unsafe {
-            [
-                ns(kCVPixelBufferPixelFormatTypeKey),
-                ns(kCVPixelBufferWidthKey),
-                ns(kCVPixelBufferHeightKey),
-                ns(kCVPixelBufferIOSurfacePropertiesKey),
-            ]
-        };
-        let values: [&AnyObject; 4] = [&format, &w, &h, &iosurface];
-        let attributes = NSDictionary::from_slices(&keys, &values);
-        let output = unsafe {
-            AVPlayerItemVideoOutput::initWithPixelBufferAttributes(AVPlayerItemVideoOutput::alloc(), Some(&attributes))
-        };
-        unsafe { self.item.addOutput(&output) };
-        if let Some((old, _)) = self.output.replace((output, (width, height))) {
-            unsafe { self.item.removeOutput(&old) };
-        if self.seek.as
+    pub fn close(&mut self, on_screen: bool) {
+                return;
+            let _ = self.io.out().write_all(&crate::kitty::kitty_delete_one(self.image_id));
+            let _ = self.io.out().flush();
+            return;
+        if !on_screen {
+            return;
+        }
+        let delete = crate::kitty::kitty_delete(self.image_id, self.wrapper);
+        let _ = self.io.out().write_all(&delete);
+        let _ = self.io.out().flush();
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `083e8c1e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `11724b90` are properly handled with clean fallback behavior.

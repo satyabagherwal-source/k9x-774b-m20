@@ -22266,3 +22266,6 @@
 | `CYCLE-20261227-IB83` | `2026-12-27T22:09:35.571Z` | `tw93/Mole` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16199` | Yes (`09264a21...`) |
 | `CYCLE-20261227-IHSC` | `2026-12-27T22:09:44.076Z` | `kividbio/kividb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16200` | Yes (`1f7d7fc9...`) |
 | `CYCLE-20261227-2OE7` | `2026-12-27T22:25:25.759Z` | `autotrust/GEV-26B-Decide-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-gev-26b-decide-nvfp4-learnings.md` | Yes (`cc206d3e...`) |
+| `CYCLE-20261227-N3BB` | `2026-12-27T22:41:18.215Z` | `zenbu-labs/terminal-browser` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16201` | Yes (`315f092f...`) |
+| `CYCLE-20261227-NDAK` | `2026-12-27T22:41:31.148Z` | `datalevin/datalevin` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16202` | Yes (`a6bb1691...`) |
+| `CYCLE-20261227-RVIJ` | `2026-12-27T22:45:01.387Z` | `SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16203, Rule 16204` | Yes (`7dd574fb...`) |

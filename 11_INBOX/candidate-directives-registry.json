@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T22:25:43.252Z",
+  "last_updated": "2026-12-27T22:45:12.659Z",
   "directives": [
     {
       "id": "CD-001",
@@ -196823,6 +196823,77 @@
       "source_repo": "zseven-w-op-studio",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-F83C5E-agent-give-the-darwin-x64-plugin-smoke-a.md",
+      "staged_date": "2026-12-27"
+    },
+    {
+      "id": "CD-RZTR",
+      "directive_title": "Return to the shell without a blank frame when an app quits",
+      "source_repo": "zenbu-labs-terminal-browser-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-RZTR-return-to-the-shell-without-a-blank-frame-when-an-app-quits.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-27",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-S47M",
+      "directive_title": "a close race crash",
+      "source_repo": "datalevin-datalevin-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-S47M-a-close-race-crash.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-27",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-D4CBFE",
+      "directive_title": "Return to the shell without a blank frame when an app quits",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zenbu-labs-terminal-browser",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D4CBFE-return-to-the-shell-without-a-blank-fram.md",
+      "staged_date": "2026-12-27"
+    },
+    {
+      "id": "CD-REV-437A4E",
+      "directive_title": "Tensor Stride Invalidation via Quantization Type Drift (BUG-QWEN-GGUF-01)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-437A4E-tensor-stride-invalidation-via-quantizat.md",
+      "staged_date": "2026-12-27"
+    },
+    {
+      "id": "CD-S0YJ",
+      "directive_title": "In-Place Binary Tensor Transplant Memory-Alignment Invariant",
+      "source_repo": "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-S0YJ-in-place-binary-tensor-transplant-memory-alignment-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-27",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-S0YK",
+      "directive_title": "Strict Blake2b Integrity Ledger Verification Invariant",
+      "source_repo": "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-S0YK-strict-blake2b-integrity-ledger-verification-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-27",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-610110",
+      "directive_title": "a close race crash",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "datalevin-datalevin",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-610110-a-close-race-crash.md",
       "staged_date": "2026-12-27"
     }
   ]

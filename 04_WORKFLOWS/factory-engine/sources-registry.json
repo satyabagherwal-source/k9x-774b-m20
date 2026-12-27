@@ -77,8 +77,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-27T22:25:36.926Z",
-    "lastVerified": "2026-12-27T22:25:36.926Z",
+    "lastChecked": "2026-12-27T22:45:05.850Z",
+    "lastVerified": "2026-12-27T22:45:05.850Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -141,8 +141,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-27T21:39:54.043Z",
-    "lastVerified": "2026-12-27T21:39:54.043Z",
+    "lastChecked": "2026-12-27T22:41:28.065Z",
+    "lastVerified": "2026-12-27T22:41:28.065Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -543,9 +543,9 @@
   "kube-rs-kube": {
     "name": "kube",
     "officialUrl": "https://github.com/kube-rs/kube",
-    "lastChecked": "2026-12-26T10:15:59.978Z",
+    "lastChecked": "2026-12-27T22:41:20.747Z",
     "revisionIdentifier": "3dfbbd50",
-    "lastVerified": "2026-12-26T10:15:59.978Z"
+    "lastVerified": "2026-12-27T22:41:20.747Z"
   },
   "defguard-defguard": {
     "name": "defguard",
@@ -1817,12 +1817,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "mitmproxy-mitmproxy": {
-    "name": "mitmproxy/mitmproxy",
+    "name": "mitmproxy",
     "officialUrl": "https://github.com/mitmproxy/mitmproxy",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-27T11:23:03.808Z",
-    "lastVerified": "2026-12-27T11:23:03.808Z",
+    "lastChecked": "2026-12-27T22:41:23.026Z",
+    "lastVerified": "2026-12-27T22:41:23.026Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mitmproxy-mitmproxy",
@@ -1831,7 +1831,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "701873ff"
   },
   "databendlabs-databend": {
     "name": "databendlabs/databend",
@@ -6696,5 +6697,63 @@
     "lastChecked": "2026-12-27T22:25:34.435Z",
     "revisionIdentifier": "b93959d2",
     "lastVerified": "2026-12-27T22:25:34.435Z"
+  },
+  "zenbu-labs-terminal-browser": {
+    "name": "zenbu-labs/terminal-browser",
+    "officialUrl": "https://github.com/zenbu-labs/terminal-browser",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-27T22:41:16.261Z",
+    "lastVerified": "2026-12-27T22:41:16.261Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-zenbu-labs-terminal-browser",
+    "contentHash": "315f092ff6f37e2fbef1e07c4f6cacd83d1f24467b4c45714b2eceef8a353c65",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 4,
+    "closedIssuesCount": 1,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf": {
+    "name": "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
+    "officialUrl": "https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-27T22:41:15.528Z",
+    "lastVerified": "2026-12-27T22:41:15.528Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf",
+    "contentHash": "7dd574fba1cd4252cb335da3325c4671970ba605f11e7659a2da74f7d7117119",
+    "promotedRulesCount": 2,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "nativescript-nativescript": {
+    "name": "NativeScript",
+    "officialUrl": "https://github.com/NativeScript/NativeScript",
+    "lastChecked": "2026-12-27T22:41:18.048Z",
+    "revisionIdentifier": "cfc46817",
+    "lastVerified": "2026-12-27T22:41:18.048Z"
+  },
+  "datalevin-datalevin": {
+    "name": "datalevin/datalevin",
+    "officialUrl": "https://github.com/datalevin/datalevin",
+    "sourceType": "github",
+    "technology": "Clojure",
+    "lastChecked": "2026-12-27T22:41:29.266Z",
+    "lastVerified": "2026-12-27T22:41:29.266Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-datalevin-datalevin",
+    "contentHash": "a6bb1691e902ae3c7f933ab3aa8cf1129f5a62b6640f17a0660a24f012ac45ff",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 15,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }
