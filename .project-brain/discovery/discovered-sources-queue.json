@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-27T08:57:19.001Z",
+  "updated_at": "2026-12-27T10:10:09.012Z",
   "stats": {
-    "total_discovered": 23284,
-    "approved_pending_harvest": 22148,
+    "total_discovered": 23288,
+    "approved_pending_harvest": 22152,
     "harvested_count": 0,
     "rejected_count": 1136,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22104,
+      "COMMUNITY_AND_EXPERT": 22108,
       "OFFICIAL_DOCUMENTATION": 694,
       "STANDARDS_AND_SPECIFICATIONS": 264,
       "ENGINEERING_BLOGS": 16,
@@ -504328,6 +504328,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
         "fileName": "nucleoidai-nucleoid-learnings.md"
+      }
+    },
+    "SRC-C3F51D25420D": {
+      "id": "SRC-C3F51D25420D",
+      "url": "https://github.com/callstack/agent-device/issues/5758",
+      "title": "https://github.com/callstack/agent-device/issues/5758",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-27T10:10:08.150Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/callstack-agent-device-learnings.md",
+        "fileName": "callstack-agent-device-learnings.md"
+      }
+    },
+    "SRC-850A80C960C2": {
+      "id": "SRC-850A80C960C2",
+      "url": "https://github.com/callstack/agent-device/pull/5370",
+      "title": "https://github.com/callstack/agent-device/pull/5370",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-27T10:10:08.431Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/callstack-agent-device-learnings.md",
+        "fileName": "callstack-agent-device-learnings.md"
+      }
+    },
+    "SRC-A0CE45DC337B": {
+      "id": "SRC-A0CE45DC337B",
+      "url": "https://github.com/callstack/agent-device/issues/5367",
+      "title": "https://github.com/callstack/agent-device/issues/5367",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-27T10:10:08.735Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/callstack-agent-device-learnings.md",
+        "fileName": "callstack-agent-device-learnings.md"
+      }
+    },
+    "SRC-8F0EF8D1EE56": {
+      "id": "SRC-8F0EF8D1EE56",
+      "url": "https://github.com/callstack/agent-device/issues/5533",
+      "title": "https://github.com/callstack/agent-device/issues/5533",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-27T10:10:09.012Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/callstack-agent-device-learnings.md",
+        "fileName": "callstack-agent-device-learnings.md"
       }
     }
   }

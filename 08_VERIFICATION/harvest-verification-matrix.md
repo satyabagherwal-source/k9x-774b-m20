@@ -22169,3 +22169,7 @@
 | `CYCLE-20261227-AG96` | `2026-12-27T09:27:39.210Z` | `trinodb/trino` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16138` | Yes (`e0d59b56...`) |
 | `CYCLE-20261227-F6U7` | `2026-12-27T09:31:20.287Z` | `NaiveAI/Naive-N0.5-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-naiveai-naive-n0.5-flash-learnings.md` | Yes (`ca621b82...`) |
 | `CYCLE-20261227-HMZG` | `2026-12-27T09:33:14.524Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16139` | Yes (`f6b83a21...`) |
+| `CYCLE-20261227-POA0` | `2026-12-27T10:07:29.064Z` | `ntex-rs/ntex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16140` | Yes (`4d6c2836...`) |
+| `CYCLE-20261227-PRXX` | `2026-12-27T10:07:33.813Z` | `callstack/agent-device` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16141` | Yes (`04ae8fd5...`) |
+| `CYCLE-20261227-PTUY` | `2026-12-27T10:07:36.298Z` | `DNSControl/dnscontrol` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16142` | Yes (`5a51070d...`) |
+| `CYCLE-20261227-SU2C` | `2026-12-27T10:09:56.532Z` | `openai/clip-vit-base-patch32` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16143, Rule 16144, Rule 16145` | Yes (`0a89d5dc...`) |

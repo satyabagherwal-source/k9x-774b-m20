@@ -4,22 +4,22 @@
 {
   "source_repository": "ntex-rs/ntex",
   "source_url": "https://github.com/ntex-rs/ntex",
-  "source_version": "bad1ad2b",
+  "source_version": "cb064322",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-22T03:06:00.148Z",
+  "timestamp": "2026-12-27T10:07:29.676Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-ntex-rs-ntex",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ntex-rs/ntex](https://github.com/ntex-rs/ntex) (Revision: `bad1ad2b`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T03:06:00.148Z`  
+> **Provenance**: Harvested from [ntex-rs/ntex](https://github.com/ntex-rs/ntex) (Revision: `cb064322`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-27T10:07:29.676Z`  
 > **Learning ID**: `learn-github-ntex-rs-ntex`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `ntex-rs/ntex` (Commit: `bad1ad2b`)
+- **Target Repository**: `ntex-rs/ntex` (Commit: `cb064322`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ntex-rs/ntex](https://github.com/ntex-rs/ntex))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T03:05:58.146Z  
+> **Harvest Timestamp**: 2026-12-27T10:07:26.398Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: framework for composable networking services 
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2584 stars
+- **Stars / Engagement**: 2587 stars
 
 ---
 
@@ -297,7 +297,7 @@ fn module_root_from_file(mod_sep: &str, file_path: &str) -> (String, path::PathB
     let m = path
         .parent()
         .and_then(|p| p.file_name())
-        .map_or_else(|| Cow::Borrowed("crate"), |p| p.to_string_lossy());
+        .map_or(Cow::Borrowed("crate"), |p| p.to_string_lossy());
 
     (format!("{m}{mod_sep}"), path)
 }
@@ -380,7 +380,7 @@ mod tests {
     /// HOW:
     /// - Convert `lib.rs`, `main.rs`, `mod.rs`, nested and degenerate paths; expect the
     ///   documented module names, including the `crate` fallback.
- 
+    /// -
 ```
 
 ### Core Architecture Module: `ntex-io/src/io/state.rs`
@@ -393,6 +393,7 @@ use ntex_bytes::BytesTracker;
 use ntex_bytes::{BytePageSize, BytesMut};
 use ntex_service::cfg::Cfg;
 
+use crate::buf::DiscardedOutput;
 #[cfg(feature = "tracker")]
 use crate::cfg::BufTracker;
 use crate::cfg::IoConfig;
@@ -515,8 +516,7 @@ impl IoState {
         self.set_error(err);
         if self.flags.begin_terminate(force) {
             log::trace!("{}: Terminate io", self.cfg().tag());
-            // buffers held by the transport are gone with it
-            self.wr_inflight.set(0);
+            self.discard_inflight();
             self.wake_read_task();
             self.wake_write_task();
             self.wake_dispatch_task();
@@ -549,10 +549,27 @@ impl IoState {
     /// Frees output that can no longer be delivered, see
     /// [`is_output_discarded`](Self::is_output_discarded).
     fn discard_output(&self) {
-        self.wr_inflight.set(0);
+        self.discard_inflight();
+        let res = self.buffer.discard_write();
+        if res != DiscardedOutput::Empty {
+            // see `discard_inflight`
+            self.flags.unset_write_flush();
+        }
         // with a buffer in use, its user updates the buffered size afterwards
-        if self.buffer.discard_write() {
+        if res != DiscardedOutput::InUse {
             self.sync_write_buffered();
+        }
+    }
+
+    /// Drops the accounting of buffers held by the transport, they are gone
+    /// with it.
+    ///
+    /// A full flush waiting for that output has failed. The flush flag is
+    /// cleared, otherwise `Io::poll_flush` takes the missing output for a
+    /// flush that completed before the connection ended.
+    fn discard_inflight(&self) {
+        if self.wr_inflight.replace(0) != 0 {
+            self.flags.unset_write_flush();
         }
     }
 
@@ -560,6 +577,19 @@ impl IoState {
     /// transport is gone or aborts the connection.
     pub(crate) fn is_output_discarded(&self) -> bool {
         self.flags.is_closed() || self.flags.is_force_closing()
+    }
+
+    /// Records that the local side closes the connection.
+    ///
+    /// Does nothing if the connection is already closing or the peer closed it
+    /// first.
+    pub(crate) fn set_closed_locally(&self) {
+        if matches!(self.close.get(), Close::Unset)
+            && self.flags.is_active()
+            && !self.flags.is_read_eof()
+        {
+            self.close.set(Close::Local);
+        }
     }
 
     /// Starts a graceful shutdown with the filter chain and wakes the read
@@ -644,28 +674,7 @@ impl IoState {
         self.rd_size.get()
     }
 
-    /// Resets the read page size to the configured min.
-    pub(super) fn reset_read_size(&self) {
-        self.rd_size.set(self.cfg().read_size_min());
-        self.rd_batch.set(0);
-        self.rd_small.set(0);
-    }
-
-    /// Adapts the read page size to a transport read of `nbytes`.
-    ///
-    /// A read that fills its buffer likely leaves more input behind, so it
-    /// forms one batch with the reads that follow, up to and including the
-    /// first one that does not fill its buffer. A batch larger than the page
-    /// grows the page size to fit it, up to the configured max. After
-    /// [`RD_SHRINK_BATCHES`] batches in a row that fit in half of the next
-    /// smaller page, the page size shrinks by one step, down to the configured
-    /// min.
-    pub(crate) fn track_read(&self, nbytes: usize, full: bool) {
-        let batch = self.rd_batch.get().saturating_add(as_u32(nbytes));
-        let size = self.rd_size.get();
-        if full {
-            self.rd_batch.set(batch);
-            if batch as us
+    /// Res
 ```
 
 ### Core Architecture Module: `ntex-io/src/utils.rs`
@@ -2412,155 +2421,730 @@ pub(crate) mod testing {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6bee78ed` (2026-12-21)
-**Commit Message**: Expect both responses in the HTTP/2 graceful shutdown tests
+### Incident Patch 1: `acab845e` (2026-12-24)
+**Commit Message**: Keep other polling streams open when a filter panics during a write
 
-ntex-h2 4.10 sends the final response of the last active stream before
-a graceful disconnect closes the connection. Both requests in flight
-when the server stops now get 200 responses, so the second request no
-longer fails and the old assertion panicked.
+The polling reactor takes the stream slab out of its cell while it writes,
+and a filter can run at that point. If the filter panicked and the
+application caught the panic, the slab was dropped: all connections of the
+worker were closed, and the worker stopped at the next access.
 
-The assertions ran inside spawned tasks. Under tokio the panic was
-swallowed and the test passed; under neon runtimes it failed. Send the
-request results back to the test body and assert there that both
-requests got 200 OK.
+Put the slab back while unwinding too, so only the connection of the failed
+filter is closed.
 
-**File**: `ntex/tests/http_openssl.rs` (modified, +19/-16)
+io-uring and IOCP still abort the process in this case, note that in the
+ntex-io changelog.
+
+**File**: `ntex-io/CHANGES.md` (modified, +1/-1)
 ```diff
-@@ -14,7 +14,7 @@ use ntex::service::cfg::SharedCfg;
- use ntex::time::{Millis, Seconds, sleep, timeout};
- use ntex::util::{Bytes, BytesMut, Either, select};
- use ntex::ws::{self, handshake_response};
--use ntex::{channel::oneshot, client, rt, web::error::InternalError};
-+use ntex::{channel::oneshot, rt, web::error::InternalError};
- use ntex_tls::TlsConfig;
+@@ -16,7 +16,7 @@
  
- async fn load_body<S>(stream: S) -> Result<BytesMut, PayloadError>
-@@ -765,11 +765,13 @@ async fn test_ws_transport() {
-     assert_eq!(item, ws::Frame::Close(Some(ws::CloseCode::Away.into())));
+ * A filter or transport that panics during a write terminates its own
+   connection. Previously other connections with scheduled writes could stop
+-  sending
++  sending. With io-uring and IOCP the panic can still abort the process
+ 
+ ## [4.10.5] - 2026-12-18
+ 
+```
+
+**File**: `ntex-net/CHANGES.md` (modified, +4/-0)
+```diff
+@@ -21,6 +21,10 @@
+ * io-uring: Report the cause when a worker ends because the kernel dropped
+   completions. The panic said only "Invalid request descriptor"
+ 
++* polling: A filter that panics during a write closes only its own connection
++  if the application catches the panic. Previously all connections of the
++  worker were closed and the worker stopped
++
+ ## [4.15.2] - 2026-12-17
+ 
+ * io-uring: Batch provided buffer ring tail updates once per reactor tick
+```
+
+**File**: `ntex-net/src/polling/stream.rs` (modified, +99/-30)
+```diff
+@@ -113,6 +113,9 @@ pub(super) struct StreamItem {
+     generation: u16,
  }
  
--/// STATEMENT: Graceful HTTP/2 shutdown waits for active handlers to finish through OpenSSL.
-+/// STATEMENT: Graceful HTTP/2 shutdown waits for active handlers to finish and sends their
-+/// responses through OpenSSL.
- ///
- /// HOW:
- /// - Start two delayed requests and assert both handlers are active before `stop(true)`.
--/// - Assert the client tasks observe their expected success and HTTP/2 error outcomes, and the active-handler counter is `0` after shutdown.
-+/// - Assert the active-handler counter is `0` after shutdown and both requests receive
-+///   `200` responses.
- #[ntex::test]
- async fn test_h2_graceful_shutdown() -> io::Result<()> {
-     let count = Arc::new(AtomicUsize::new(0));
-@@ -795,19 +797,16 @@ async fn test_h2_graceful_shutdown() -> io::Result<()> {
-         )
-     });
++/// The slab of all streams, `None` while it is in use or after cleanup.
++type Streams = Option<Box<Slab<StreamItem>>>;
++
+ pub(crate) struct StreamOps(Rc<StreamOpsInner>);
  
--    let req = srv.srequest(Method::GET, "/");
--    rt::spawn(async move {
--        assert!(req.send().await.is_ok());
--        sleep(Millis(100000)).await;
--    });
--    let req = srv.srequest(Method::GET, "/");
--    rt::spawn(async move {
--        assert!(matches!(
--            req.send().await.err().unwrap().into_error(),
--            client::error::ClientError::H2 { .. }
--        ));
--        sleep(Millis(100000)).await;
--    });
-+    // the outcomes are checked here, a panic in a spawned task may not fail the test
-+    let mut responses = Vec::new();
-+    for _ in 0..2 {
-+        let req = srv.srequest(Method::GET, "/");
-+        let (tx, rx) = oneshot::channel();
-+        rt::spawn(async move {
-+            let _ = tx.send(req.send().await.ok().map(|res| res.status()));
+ struct StreamOpsHandler {
+@@ -125,7 +128,7 @@ struct StreamOpsInner {
+     /// `DELETE_ON_EOF`, tests enable it on every poller
+     delete_on_eof: Cell<bool>,
+     delayed_feed: Queue<IdType>,
+-    streams: Cell<Option<Box<Slab<StreamItem>>>>,
++    streams: Cell<Streams>,
+     /// Generation of the next registered stream
+     generation: Cell<u16>,
+ }
+@@ -386,6 +389,16 @@ impl Handler for StreamOpsHandler {
+     }
+ }
+ 
++/// Puts the slab back when dropped, unwinding included. A filter that panics
++/// would otherwise close all streams.
++struct PutBack<'a>(&'a Cell<Streams>, Streams);
++
++impl Drop for PutBack<'_> {
++    fn drop(&mut self) {
++        self.0.set(self.1.take());
++    }
++}
++
+ impl StreamOpsInner {
+     fn with<F, R>(&self, f: F) -> R
+     where
+@@ -401,20 +414,18 @@ impl StreamOpsInner {
+     where
+         F: FnOnce(&mut Slab<StreamItem>) -> R,
+     {
+-        let mut streams = self.streams.take()?;
+-        let result = f(&mut streams);
+-        self.streams.set(Some(streams));
+-        Some(result)
++        let mut taken = PutBack(&self.streams, self.streams.take());
++        taken.1.as_deref_mut().map(f)
+     }
+ 
+     /// Initiate write operation for the stream
+     fn write_stream(&self, id: u32) {
+-        if let Some(mut streams) = self.streams.take() {
++        let written = self.try_with(|streams| {
+             if let Some(item) = streams.get_mut(id as usize) {
+                 self.write_item(id, item);
+             }
+-            self.streams.set(Some(streams));
+-        } else {
 +        });
-+        responses.push(rx);
-+    }
-     let _ = rx.await;
-     assert_eq!(count.load(Ordering::Relaxed), 2);
++        if written.is_none() {
+             // Write is initiated while `StreamOps` is handling an event
+             // (e.g. a filter generated data during read processing).
+             // Delay the write until the streams slab is released,
+@@ -541,21 +552,20 @@ impl StreamOpsInner {
+     }
  
-@@ -819,5 +818,9 @@ async fn test_h2_graceful_shutdown() -> io::Result<()> {
+     fn check_delayed_feed(&self) {
+-        if !self.delayed_feed.is_empty()
+-            && let Some(mut streams) = self.streams.take()
+-        {
+-            while let Some(id) = self.delayed_feed.pop() {
+-                match id {
+-                    IdType::Stream(id) => self.drop_stream(id, &mut streams),
+-                    IdType::Weak(id) => StreamOpsInner::drop_weak_stream(id, &mut streams),
+-                    IdType::Write(id) => {
+-                        if let Some(item) = streams.get_mut(id as usize) {
+-                            self.write_item(id, item);
++        if !self.delayed_feed.is_empty() {
++            self.try_with(|streams| {
++                while let Some(id) = self.delayed_feed.pop() {
++                    match id {
++                        IdType::Stream(id) => self.drop_stream(id, streams),
++                        IdType::Weak(id) => StreamOpsInner::drop_weak_stream(id, streams),
++                        IdType::Write(id) => {
++                            if let Some(item) = streams.get_mut(id as usize) {
++                                self.write_item(id, item);
++                            }
+                         }
+                     }
+                 }
+-            }
+-            self.streams.set(Some(streams));
++            });
+         }
+     }
  
-     let _ = rx.await;
-     assert_eq!(count.load(Ordering::Relaxed), 0);
-+    for rx in responses {
-+        let status = timeout(Millis(5000), rx).await.unwrap().unwrap();
-+        assert_eq!(status, Some(StatusCode::OK));
+@@ -669,10 +679,10 @@ impl StreamCtl {
+ 
+ impl Drop for StreamCtl {
+     fn drop(&mut self) {
+-        if let Some(mut streams) = self.inner.streams.take() {
+-            self.inner.drop_stream(self.id, &mut streams);
+-            self.inner.streams.set(Some(streams));
+-        } else {
++        let dropped = self
++            .inner
++            .try_with(|streams| self.inner.drop_stream(self.id, streams));
++        if dropped.is_none() {
+             self.inner.delayed_feed.push(IdType::Stream(self.id));
+         }
+     }
+@@ -698,10 +708,10 @@ impl WeakStreamCtl {
+ 
+ impl Drop for WeakStreamCtl {
+     fn drop(&mut self) {
+-        if let Some(mut streams) = self.inner.streams.take() {
+-            StreamOpsInner::drop_weak_stream(self.id, &mut streams);
+-            self.inner.streams.set(Some(streams));
+-        } else {
++        let dropped = self
++            .inner
++            .try_with(|streams| StreamOpsInner::drop_weak_stream(self.id, streams));
++        if dropped.is_none() {
+             self.inner.delayed_feed.push(IdType::Weak(self.id));
+         }
+     }
+@@ -904,10 +914,11 @@ fn write_pages(fd: os::fd::RawFd, _tag: &str, wrt: &mut BytePages) -> io::Result
+ 
+ #[cfg(test)]
+ mod tests {
+-    use std::mem;
+     use std::os::{fd::FromRawFd, unix::net::UnixStream};
++    use std::panic::{AssertUnwindSafe, catch_unwind};
++    use std::{io::Read, mem, time::Duration};
+ 
+-    use ntex_io::{Handle, Io, IoStream};
++    use ntex_io::{FilterBuf, FilterLayer, Handle, Io, IoStream};
+     use ntex_service::cfg::SharedCfg;
+ 
+     use super::*;
+@@ -964,6 +975,64 
+```
+
+---
+
+### Incident Patch 2: `27b35d26` (2026-12-23)
+**Commit Message**: Hide credentials in HTTP Debug output and fix small http issues
+
+- Redact `Authorization`, `Proxy-Authorization`, `Cookie` and `Set-Cookie`
+  values in the `Debug` output of all request and response types
+- Shut down the application service of a connection if its control service
+  cannot be created
+- Show the stream error in the message of `PayloadError::Http2Payload`
+- Add `Response::Locked`, deprecate the misspelled `Response::Locaked`
+
+**File**: `ntex/CHANGES.md` (modified, +10/-0)
+```diff
+@@ -44,6 +44,16 @@
+   unfinished or malformed request, so the client does not lose the response to a
+   connection reset, see RFC 9112 section 9.6
+ 
++* http: Shut down the application service of a connection if its control service
++  cannot be created
++
++* http: Hide `Authorization`, `Proxy-Authorization`, `Cookie` and `Set-Cookie`
++  values in the `Debug` output of requests and responses
++
++* http: Show the stream error in the message of `PayloadError::Http2Payload`
++
++* http: Add `Response::Locked`, deprecate the misspelled `Response::Locaked`
++
+ ## [4.13.4] - 2026-12-21
+ 
+ * client: Wait for a free HTTP/2 stream when the server lowers its stream limit
+```
+
+**File**: `ntex/src/client/request.rs` (modified, +2/-9)
+```diff
+@@ -9,6 +9,7 @@ use urly::Url;
+ use crate::error::Error;
+ use crate::http::error::HttpError;
+ use crate::http::header::{self, HeaderMap, HeaderName, HeaderValue};
++use crate::http::helpers::fmt_headers;
+ use crate::http::{ConnectionType, Method, Version, body::Body};
+ use crate::{Cfg, PipelineBinding, time::Millis, util::Bytes, util::Stream};
+ 
+@@ -573,15 +574,7 @@ impl fmt::Debug for ClientRequest {
+             "\nClientRequest {:?} {}:{}",
+             self.request.head.version, self.request.head.method, self.request.head.uri
+         )?;
+-        writeln!(f, "  headers:")?;
+-        for (key, val) in &self.request.head.headers {
+-            if key == header::AUTHORIZATION {
+-                writeln!(f, "    {key:?}: <REDACTED>")?;
+-            } else {
+-                writeln!(f, "    {key:?}: {val:?}")?;
+-            }
+-        }
+-        Ok(())
++        fmt_headers(f, &self.request.head.headers)
+     }
+ }
+ 
+```
+
+**File**: `ntex/src/client/response.rs` (modified, +14/-6)
+```diff
+@@ -11,7 +11,7 @@ use crate::Cfg;
+ use crate::error::Error;
+ use crate::http::header::{AsName, CONTENT_LENGTH, HeaderValue};
+ use crate::http::{HeaderMap, HttpMessage, Payload, ResponseHead, StatusCode, Version};
+-use crate::http::{error::PayloadError, helpers::take_trimmed};
++use crate::http::{error::PayloadError, helpers::fmt_headers, helpers::take_trimmed};
+ use crate::time::{Deadline, Millis};
+ use crate::util::{Bytes, BytesMut, Extensions, Stream};
+ 
+@@ -245,11 +245,7 @@ impl From<ServiceResponse> for ClientResponse {
+ impl fmt::Debug for ClientResponse {
+     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+         writeln!(f, "\nClientResponse {:?} {}", self.version(), self.status())?;
+-        writeln!(f, "  headers:")?;
+-        for (key, val) in self.headers() {
+-            writeln!(f, "    {key:?}: {val:?}")?;
+-        }
+-        Ok(())
++        fmt_headers(f, self.headers())
+     }
+ }
+ 
+@@ -594,6 +590,18 @@ mod tests {
+     use crate::client::{error::ClientPayloadError, test::TestResponse};
+     use crate::http::header;
+ 
++    /// STATEMENT: `ClientResponse` debug output redacts cookies.
++    ///
++    /// HOW:
++    /// - Format a response with a `Set-Cookie` header.
++    /// - Assert the header is printed with its value redacted.
++    #[test]
++    fn test_debug_redacts_cookies() {
++        let res = TestResponse::with_header(header::SET_COOKIE, "sid=secret").build();
++        let dbg = format!("{res:?}");
++        assert!(dbg.contains("\"set-cookie\": <REDACTED>"), "{dbg}");
 +    }
-     Ok(())
++
+     /// STATEMENT: Body collection validates length and size limits and returns a compact payload.
+     ///
+     /// HOW:
+```
+
+**File**: `ntex/src/http/error.rs` (modified, +6/-4)
+```diff
+@@ -191,7 +191,7 @@ pub enum PayloadError {
+     #[error("The payload has already been taken.")]
+     AlreadyTaken,
+     /// Http2 payload error
+-    #[error("")]
++    #[error("{0}")]
+     Http2Payload(
+         #[from]
+         #[source]
+@@ -420,11 +420,12 @@ mod tests {
+         assert!(matches!(DecodeError::from(err), DecodeError::Utf8));
+     }
+ 
+-    /// STATEMENT: Cloned payload errors retain their display information across all exercised variants.
++    /// STATEMENT: Every payload error has a display message, and its clone has the same one.
+     ///
+     /// HOW:
+-    /// - Clone incomplete, encoding, size, unknown-length, already-taken, HTTP/2, decode, and I/O failures
+-    ///   and compare formatted messages.
++    /// - Format incomplete, encoding, size, unknown-length, already-taken, HTTP/2, decode, and I/O failures
++    ///   and check that no message is empty.
++    /// - Clone each error and compare the messages.
+     #[test]
+     fn test_payload_error_clone() {
+         let errs = [
+@@ -439,6 +440,7 @@ mod tests {
+             PayloadError::Io(io::Error::other("io")),
+         ];
+         for err in &errs {
++            assert!(!err.to_string().is_empty(), "{err:?}");
+             assert_eq!(err.to_string(), err.clone().to_string());
+         }
+     }
+```
+
+**File**: `ntex/src/http/h1/service.rs` (modified, +2/-5)
+```diff
+@@ -1,6 +1,6 @@
+ use crate::error::IntoFailure;
+ use crate::http::error::{DispatchError, ResponseError};
+-use crate::http::{Request, Response, config::DispatcherConfig};
++use crate::http::{Request, Response, config::DispatcherConfig, service::create_control};
+ use crate::io::{Filter, Io, types};
+ use crate::service::pipeline::{Pipeline, PipelineFactory};
+ use crate::service::{Ctx, IntoServiceFactory, RequestState, Service, ServiceFactory};
+@@ -99,10 +99,7 @@ where
+         let (st, io) = req.unpack();
+ 
+         let svc = self.sf.create(st.clone()).await?;
+-        let ctl = match &self.ctl {
+-            Some(ctl) => Some(ctl.create(st).await?),
+-            None => None,
+-        };
++        let ctl = create_control(self.ctl.as_ref(), st, &svc).await?;
+ 
+         let id = self.config.next_id();
+         let (_guard, inflight) = self.config.insert_io(io.get_ref());
+```
+
+**File**: `ntex/src/http/h2/service.rs` (modified, +2/-4)
+```diff
+@@ -10,6 +10,7 @@ use crate::http::error::{DispatchError, H2Error, ResponseError};
+ use crate::http::header::{self, HeaderMap, HeaderName, HeaderValue};
+ use crate::http::helpers::{TargetPolicy, is_host_bytes, process_request_target};
+ use crate::http::message::{CurrentIo, ResponseHead};
++use crate::http::service::create_control;
+ use crate::http::{DateService, Method, Request, Response, StatusCode, Version};
+ use crate::io::{Filter, Io, IoBoxed, IoRef, types};
+ use crate::service::cfg::Configuration;
+@@ -108,10 +109,7 @@ where
+         let (st, io) = req.unpack();
+ 
+         let svc = self.sf.create(st.clone()).await?;
+-        let ctl = match &self.ctl {
+-            Some(ctl) => Some(ctl.create(st).await?),
+-            None => None,
+-        };
++        let ctl = create_control(self.ctl.as_ref(), st, &svc).await?;
+ 
+         let id = self.config.next_id();
+         let (_guard, inflight) = self.config.insert_io(io.get_ref());
+```
+
+**File**: `ntex/src/http/helpers.rs` (modified, +54/-0)
+```diff
+@@ -1,5 +1,28 @@
++use std::fmt;
++
++use super::header::{self, HeaderMap};
+ use crate::util::{Bytes, BytesMut};
+ 
++/// Writes `headers` for the `Debug` output of a message, without credentials.
++pub(crate) fn fmt_headers(f: &mut fmt::Formatter<'_>, headers: &HeaderMap) -> fmt::Result {
++    writeln!(f, "  headers:")?;
++    for (key, val) in headers {
++        if [
++            header::AUTHORIZATION,
++            header::PROXY_AUTHORIZATION,
++            header::COOKIE,
++            header::SET_COOKIE,
++        ]
++        .contains(key)
++        {
++            writeln!(f, "    {key:?}: <REDACTED>")?;
++        } else {
++            writeln!(f, "    {key:?}: {val:?}")?;
++        }
++    }
++    Ok(())
++}
++
+ /// Checks target syntax and the method/protocol's target form without rewriting it.
+ pub(crate) fn is_valid_target(
+     method: &super::Method,
+@@ -141,6 +164,37 @@ pub(crate) fn push_cookie(buf: &mut Vec<u8>, name: &str, value: &str) {
+ #[cfg(test)]
+ mod tests {
+     use super::*;
++    use crate::http::{Request, header::HeaderValue};
++
++    /// STATEMENT: Debug output of headers hides the values of credential headers only.
++    ///
++    /// HOW:
++    /// - Format a request with `Authorization`, `Proxy-Authorization`, `Cookie`, `Set-Cookie`
++    ///   and `Host` headers.
++    /// - Check the first four are printed as redacted and the `Host` value is printed.
++    #[test]
++    fn debug_hides_credentials() {
++        let secret = [
++            header::AUTHORIZATION,
++            header::PROXY_AUTHORIZATION,
++            header::COOKIE,
++            header::SET_COOKIE,
++        ];
++        let mut req = Request::new();
++        for name in secret.clone() {
++            req.headers_mut()
++                .insert(name, HeaderValue::from_static("secret"));
++        }
++        req.headers_mut()
++            .insert(header::HOST, HeaderValue::from_static("localhost"));
++
++        let dbg = format!("{req:?}");
++        for name in secret {
++            assert!(dbg.contains(&format!("{name:?}: <REDACTED>")), "{dbg}");
++        }
++        assert!(!dbg.contains("secret"), "{dbg}");
++        assert!(dbg.contains("\"host\": \"localhost\""), "{dbg}");
++    }
+ 
+     /// STATEMENT: Body extraction copies only when retaining the buffer would waste excessive capacity.
+     ///
+```
+
+**File**: `ntex/src/http/httpcodes.rs` (modified, +7/-1)
+```diff
+@@ -60,7 +60,13 @@ impl Response {
+     STATIC_RESP!(ExpectationFailed, StatusCode::EXPECTATION_FAILED);
+     STATIC_RESP!(MisdirectedRequest, StatusCode::MISDIRECTED_REQUEST);
+     STATIC_RESP!(UnprocessableEntity, StatusCode::UNPROCESSABLE_ENTITY);
+-    STATIC_RESP!(Locaked, StatusCode::LOCKED);
++    STATIC_RESP!(Locked, StatusCode::LOCKED);
++    #[doc(hidden)]
++    #[deprecated(since = "4.13.5", note = "use `Response::Locked`")]
++    #[allow(non_snake_case)]
++    pub fn Locaked() -> ResponseBuilder {
++        Response::Locked()
++    }
+     STATIC_RESP!(FailedDependency, StatusCode::FAILED_DEPENDENCY);
+     STATIC_RESP!(TooEarly, StatusCode::TOO_EARLY);
+     STATIC_RESP!(UpgradeRequired, StatusCode::UPGRADE_REQUIRED);
+```
+
+---
+
+### Incident Patch 3: `ae90c024` (2026-12-25)
+**Commit Message**: Fix clippy warnings reported by Rust 1.101
+
+Pin futures in tests with pin! instead of Box::pin, and simplify two
+expressions in ntex-error and ntex-util. No change in behavior.
+
+**File**: `ntex-error/src/utils.rs` (modified, +1/-1)
+```diff
+@@ -245,7 +245,7 @@ fn module_root_from_file(mod_sep: &str, file_path: &str) -> (String, path::PathB
+     let m = path
+         .parent()
+         .and_then(|p| p.file_name())
+-        .map_or_else(|| Cow::Borrowed("crate"), |p| p.to_string_lossy());
++        .map_or(Cow::Borrowed("crate"), |p| p.to_string_lossy());
+ 
+     (format!("{m}{mod_sep}"), path)
  }
 ```
 
-**File**: `ntex/tests/http_schannel.rs` (modified, +18/-15)
+**File**: `ntex-service/tests/unit/binding.rs` (modified, +23/-23)
 ```diff
-@@ -720,11 +720,13 @@ async fn test_h2_not_graceful_shutdown() -> io::Result<()> {
-     Ok(())
+@@ -739,7 +739,7 @@ fn raw_and_mixed_aggregates_reject_invalidated_sibling_success() {
+         };
+         let service = crate::and_then::AndThen::new(a.clone(), second);
+         service.bind(BindCtx::new(waiters.scope()));
+-        let mut ready = Box::pin(ctx.ready(&service));
++        let mut ready = pin!(ctx.ready(&service));
+         let counter = Arc::new(Counter::default());
+         let waker = Waker::from(counter.clone());
+         let mut cx = Context::from_waker(&waker);
+@@ -864,11 +864,11 @@ fn waiting_child_calls_observe_cache_success_before_an_unrelated_check_finishes(
+         ));
+         pair.bind(BindCtx::new(waiters.scope()));
+         erased.bind(BindCtx::new(waiters.scope()));
+-        let mut owner = Box::pin(owner_ctx.ready(&pair));
++        let mut owner = pin!(owner_ctx.ready(&pair));
+         let mut cx = Context::from_waker(Waker::noop());
+         assert!(owner.as_mut().poll(&mut cx).is_pending());
+         b.0.changed.notify();
+-        let mut call = Box::pin(async {
++        let mut call = pin!(async {
+             match path {
+                 0 => caller_ctx.call(&pair.b, 1).await,
+                 1 => pair.b.call(1, caller_ctx.cast()).await,
+@@ -967,7 +967,7 @@ fn aggregate_rechecks_completed_children_without_restarting_pending_siblings() {
+             pending.0.available.set(false);
+             let parent = ReadyBinding::new(compose_probes(a.clone(), b.clone(), use_then));
+             parent.bind(BindCtx::new(waiters.scope()));
+-            let mut ready = Box::pin(ctx.ready(&parent));
++            let mut ready = pin!(ctx.ready(&parent));
+             let mut cx = Context::from_waker(Waker::noop());
+             assert!(ready.as_mut().poll(&mut cx).is_pending());
+             assert_eq!((completed.0.starts.get(), pending.0.starts.get()), (1, 1));
+@@ -1014,7 +1014,7 @@ fn aggregate_success_revalidates_a_child_changed_by_a_later_poll() {
+         }));
+         let parent = ReadyBinding::new(compose_probes(a.clone(), b.clone(), use_then));
+         parent.bind(BindCtx::new(waiters.scope()));
+-        let mut ready = Box::pin(ctx.ready(&parent));
++        let mut ready = pin!(ctx.ready(&parent));
+         let counter = Arc::new(Counter::default());
+         let waker = Waker::from(counter.clone());
+         let mut cx = Context::from_waker(&waker);
+@@ -1056,7 +1056,7 @@ fn aggregate_cancellation_and_errors_release_each_child_checker() {
+         service.bind(BindCtx::new(waiters.scope()));
+         service.bind(BindCtx::new(other_waiters.scope()));
+         let mut first = Box::pin(ctx.ready(&service));
+-        let mut second = Box::pin(other_ctx.ready(&service));
++        let mut second = pin!(other_ctx.ready(&service));
+         let counter = Arc::new(Counter::default());
+         let waker = Waker::from(counter.clone());
+         let mut cx = Context::from_waker(&waker);
+@@ -1114,7 +1114,7 @@ fn combinators_recheck_second_child_errors_after_awaiting_the_first_call() {
+         };
+         let pl = Pipeline::new(State(10), service);
+         let (tx, rx) = oneshot::channel();
+-        let mut call = Box::pin(pl.call((1, rx)));
++        let mut call = pin!(pl.call((1, rx)));
+         let mut cx = Context::from_waker(Waker::noop());
+         assert!(call.as_mut().poll(&mut cx).is_pending());
+         assert_eq!(b.0.starts.get(), 1);
+@@ -1199,7 +1199,7 @@ fn apply_calls_reuse_readiness_until_the_inner_service_notifies() {
+     assert_eq!(probe.0.starts.get(), 1);
+     assert_eq!(probe.0.calls.get(), 3);
+     probe.0.invalidate_call.set(true);
+-    let mut next = Box::pin(pl.call(2));
++    let mut next = pin!(pl.call(2));
+     let mut cx = Context::from_waker(Waker::noop());
+     assert!(next.as_mut().poll(&mut cx).is_pending());
+     assert_eq!(probe.0.calls.get(), 4);
+@@ -1235,8 +1235,8 @@ fn pipeline_raw_roots_cache_all_call_entry_points_until_notification() {
+         "root dispatch must not raw-check again"
+     );
+ 
+-    let mut owned = Box::pin(pl.call_static(6));
+-    let mut bound_owned = Box::pin(binding.call_static(7));
++    let mut owned = pin!(pl.call_static(6));
++    let mut bound_owned = pin!(binding.call_static(7));
+     probe.0.invalidate_call.set(true);
+     assert_eq!(run(pl.call(8)), Ok(18));
+     let mut cx = Context::from_waker(Waker::noop());
+@@ -1312,7 +1312,7 @@ fn service_call_task_wakers_still_support_remote_wakes() {
+     let pl = Pipeline::new((), service);
+     let counter = Arc::new(Counter::default());
+     let waker = Waker::from(counter.clone());
+-    let mut call = Box::pin(pl.call(()));
++    let mut call = pin!(pl.call(()));
+     assert!(
+         call.as_mut()
+             .poll(&mut Context::from_waker(&waker))
+@@ -1335,7 +1335,7 @@ fn pipeline_callers_cancel_and_restart_one_checker_with_independent_observers()
+     let pl = Pipeline::new(State(0), probe.clone());
+     let binding = pl.bind();
+     let mut first = Box::pin(pl.ready());
+-    let mut second = Box::pin(pl.ready());
++    let mut second = pin!(pl.ready());
+     let mut ca
+```
+
+**File**: `ntex-service/tests/unit/ctx.rs` (modified, +4/-4)
+```diff
+@@ -537,10 +537,10 @@ async fn test_ready_after_panic() {
+ 
+     // the panicked check must not keep ownership of later checks
+     changed.notify();
+-    let mut fut = Box::pin(b.ready());
++    let mut fut = std::pin::pin!(b.ready());
+     assert_eq!(fut.as_mut().poll(&mut cx), Poll::Ready(Ok(())));
+     changed.notify();
+-    let mut fut = Box::pin(srv.ready());
++    let mut fut = std::pin::pin!(srv.ready());
+     assert_eq!(fut.as_mut().poll(&mut cx), Poll::Ready(Ok(())));
+     assert_eq!(b.call("ok").await, Ok("ok"));
  }
+@@ -941,14 +941,14 @@ async fn call_check_yields_when_waking_owner_invalidates_it() {
+     let mut noop = Context::from_waker(Waker::noop());
  
--/// STATEMENT: Graceful HTTP/2 shutdown waits for active handlers to finish through Schannel.
-+/// STATEMENT: Graceful HTTP/2 shutdown waits for active handlers to finish and sends their
-+/// responses through Schannel.
- ///
- /// HOW:
- /// - Start two delayed requests and assert both handlers are active before `stop(true)`.
--/// - Assert the client tasks observe their expected success and HTTP/2 error outcomes, and the active-handler counter is `0` after shutdown.
-+/// - Assert the active-handler counter is `0` after shutdown and both requests receive
-+///   `200` responses.
- #[ntex::test]
- async fn test_h2_graceful_shutdown() -> io::Result<()> {
-     let count = Arc::new(AtomicUsize::new(0));
-@@ -750,19 +752,16 @@ async fn test_h2_graceful_shutdown() -> io::Result<()> {
-         )
-     });
+     let caller = pl.bind();
+-    let mut call = Box::pin(caller.call(()));
++    let mut call = std::pin::pin!(caller.call(()));
+     assert!(call.as_mut().poll(&mut noop).is_pending());
  
--    let req = srv.srequest(Method::GET, "/");
--    rt::spawn(async move {
--        assert!(req.send().await.is_ok());
--        sleep(Millis(100000)).await;
--    });
--    let req = srv.srequest(Method::GET, "/");
--    rt::spawn(async move {
--        assert!(matches!(
--            req.send().await.err().unwrap().into_error(),
--            client::error::ClientError::H2 { .. }
--        ));
--        sleep(Millis(100000)).await;
--    });
-+    // the outcomes are checked here, a panic in a spawned task may not fail the test
-+    let mut responses = Vec::new();
-+    for _ in 0..2 {
-+        let req = srv.srequest(Method::GET, "/");
-+        let (tx, rx) = oneshot::channel();
-+        rt::spawn(async move {
-+            let _ = tx.send(req.send().await.ok().map(|res| res.status()));
-+        });
-+        responses.push(rx);
-+    }
-     let _ = rx.await;
-     assert_eq!(count.load(Ordering::Relaxed), 2);
+     // The owner's waker invalidates the call's nested check on every wake.
+     gate_h.close();
+     WAKE_NOTIFIER.with(|n| *n.borrow_mut() = Some(inner_h.0.2.clone()));
+     let owner = pl.bind();
+-    let mut ready = Box::pin(owner.ready());
++    let mut ready = std::pin::pin!(owner.ready());
+     let wakes = Arc::new(NotifyingWaker(AtomicUsize::new(0)));
+     let waker = Waker::from(wakes.clone());
+     assert!(
+```
+
+**File**: `ntex-util/src/services/buffer.rs` (modified, +4/-4)
+```diff
+@@ -924,7 +924,7 @@ mod tests {
+         second.ready().await.unwrap();
+         let mut cx = Context::from_waker(std::task::Waker::noop());
  
-@@ -774,5 +773,9 @@ async fn test_h2_graceful_shutdown() -> io::Result<()> {
+-        let mut active = Box::pin(first.call(()));
++        let mut active = pin::pin!(first.call(()));
+         assert!(active.as_mut().poll(&mut cx).is_pending());
+         let mut queued = Box::pin(second.call(()));
+         assert!(queued.as_mut().poll(&mut cx).is_pending());
+@@ -967,7 +967,7 @@ mod tests {
+         assert!(buffer.shared.buf.borrow().is_empty());
+         assert_eq!(srv.poll_ready(&mut cx), Poll::Ready(Ok(())));
  
-     let _ = rx.await;
-     assert_eq!(count.load(Ordering::Relaxed), 0);
-+    for rx in responses {
-+        let status = timeout(Millis(5000), rx).await.unwrap().unwrap();
-+        assert_eq!(status, Some(StatusCode::OK));
-+    }
-     Ok(())
- }
+-        let mut queued = Box::pin(srv.call(()));
++        let mut queued = pin::pin!(srv.call(()));
+         assert!(queued.as_mut().poll(&mut cx).is_pending());
+         panic_once.set(true);
+         assert!(catch_unwind(AssertUnwindSafe(|| drop(active))).is_err());
+@@ -994,9 +994,9 @@ mod tests {
+         );
+         let srv = Pipeline::new((), buffer.clone());
+         let mut cx = Context::from_waker(std::task::Waker::noop());
+-        let mut active = Box::pin(srv.call(()));
++        let mut active = pin::pin!(srv.call(()));
+         assert!(active.as_mut().poll(&mut cx).is_pending());
+-        let mut queued = Box::pin(srv.call(()));
++        let mut queued = pin::pin!(srv.call(()));
+         assert!(queued.as_mut().poll(&mut cx).is_pending());
+         srv.on_notify(&ReadyCallback::new(|_| panic!("shutdown notification")));
+ 
+```
+
+**File**: `ntex-util/src/services/mod.rs` (modified, +4/-4)
+```diff
+@@ -24,7 +24,7 @@ pub use self::extensions::Extensions;
+ mod tests {
+     use std::sync::{Arc, atomic::AtomicUsize, atomic::Ordering};
+     use std::task::{Context, Poll, Wake};
+-    use std::{cell::Cell, future::Future, future::poll_fn, rc::Rc};
++    use std::{cell::Cell, future::Future, future::poll_fn, pin::pin, rc::Rc};
+     use std::{panic::AssertUnwindSafe, panic::catch_unwind};
+ 
+     use ntex_service::{BindCtx, Ctx, Pipeline, ReadyCallback, ReadyNotifier, Service};
+@@ -244,7 +244,7 @@ mod tests {
+ 
+             let mut active = Box::pin(first.call(()));
+             assert!(active.as_mut().poll(&mut cx1).is_pending());
+-            let mut waiting = Box::pin(second.call(()));
++            let mut waiting = pin!(second.call(()));
+             assert!(waiting.as_mut().poll(&mut cx2).is_pending());
+             assert_eq!(probe.active.get(), 1);
+             assert!(first.poll_ready(&mut cx1).is_pending());
+@@ -290,7 +290,7 @@ mod tests {
+             assert!(active.as_mut().poll(&mut cx).is_pending());
+             assert_eq!(probe.checks.get(), 1);
+             assert_eq!(probe.active.get(), 0);
+-            let mut waiting = Box::pin(second.call(()));
++            let mut waiting = pin!(second.call(()));
+             assert!(waiting.as_mut().poll(&mut cx).is_pending());
+             drop(active);
+ 
+@@ -353,7 +353,7 @@ mod tests {
+             let mut cx = Context::from_waker(&waker);
+             let mut active = Box::pin(first.call(()));
+             assert!(active.as_mut().poll(&mut cx).is_pending());
+-            let mut waiting = Box::pin(second.call(()));
++            let mut waiting = pin!(second.call(()));
+             assert!(waiting.as_mut().poll(&mut cx).is_pending());
+             let before = wakes.0.load(Ordering::Relaxed);
+ 
+```
+
+**File**: `ntex-util/src/services/retry.rs` (modified, +3/-7)
+```diff
+@@ -102,13 +102,9 @@ where
+     Req: Clone,
+ {
+     async fn retry(&mut self, _: &Req, res: &Result<S::Res, S::Error>) -> bool {
+-        if res.is_err() {
+-            if self.0 == 0 {
+-                false
+-            } else {
+-                self.0 -= 1;
+-                true
+-            }
++        if res.is_err() && self.0 > 0 {
++            self.0 -= 1;
++            true
+         } else {
+             false
+         }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1296** (2026-12-25): io-uring: wait for completions without iowait accounting (@emmettlu)
+- **PR #1295** (2026-12-25): Http fixes (@fafhrd91)
 - **PR #1294** (2026-12-21): Bump macros version (@fafhrd91)
 - **PR #1293** (2026-12-21): Various fixes (@fafhrd91)
 - **PR #1292** (2026-12-20): Prepare release (@fafhrd91)
 - **PR #1291** (2026-12-19): rt improvements (@fafhrd91)
-- **PR #1290** (2026-12-18): Various fixes (@fafhrd91)
-- **PR #1289** (2026-12-18): Use only the in-memory store for Schannel identity chains (@fafhrd91)
 
 ---
 
@@ -2580,64 +3164,31 @@ requests got 200 OK.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Expect both responses in the HTTP/2 graceful shutdown tests
+## X. Keep other polling streams open when a filter panics during a write
 
 **RULE**:
-When implementing operations in `ntex/tests/http_openssl.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ntex-rs/ntex. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ntex-io/CHANGES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ntex-rs/ntex. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6bee78ed`: Expect both responses in the HTTP/2 graceful shutdown tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `acab845e`: Keep other polling streams open when a filter panics during a write. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ntex/tests/http_openssl.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ntex-io/CHANGES.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use ntex::{channel::oneshot, rt, web::error::InternalError};
-/// STATEMENT: Graceful HTTP/2 shutdown waits for active handlers to finish and sends their
-/// responses through OpenSSL.
-/// - Assert the active-handler counter is `0` after shutdown and both requests receive
-///   `200` responses.
-    // the outcomes are checked here, a panic in a spawned task may not fail the test
-    let mut responses = Vec::new();
-    for _ in 0..2 {
-        let req = srv.srequest(Method::GET, "/");
-        let (tx, rx) = oneshot::channel();
-        rt::spawn(async move {
-            let _ = tx.send(req.send().await.ok().map(|res| res.status()));
-        });
-        responses.push(rx);
-    }
-    for rx in responses {
-        let status = timeout(Millis(5000), rx).await.unwrap().unwrap();
-        assert_eq!(status, Some(StatusCode::OK));
-    }
+  sending. With io-uring and IOCP the panic can still abort the process
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use ntex::{channel::oneshot, client, rt, web::error::InternalError};
-/// STATEMENT: Graceful HTTP/2 shutdown waits for active handlers to finish through OpenSSL.
-/// - Assert the client tasks observe their expected success and HTTP/2 error outcomes, and the active-handler counter is `0` after shutdown.
-    let req = srv.srequest(Method::GET, "/");
-    rt::spawn(async move {
-        assert!(req.send().await.is_ok());
-        sleep(Millis(100000)).await;
-    });
-    let req = srv.srequest(Method::GET, "/");
-    rt::spawn(async move {
-        assert!(matches!(
-            req.send().await.err().unwrap().into_error(),
-            client::error::ClientError::H2 { .. }
-        ));
-        sleep(Millis(100000)).await;
-    });
+  sending
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6bee78ed` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `acab845e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

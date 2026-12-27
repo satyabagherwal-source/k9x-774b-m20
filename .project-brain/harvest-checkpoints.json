@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-27T09:33:14.544Z",
+  "last_updated": "2026-12-27T10:09:56.552Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1445,14 +1445,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openai-clip-vit-base-patch32",
-      "content_hash": "4a1f74be8fa520ee7ed937017e73cb9b887ba94cf9960b8993e513f7108fe69c",
-      "verified_at": "2026-12-24T14:42:07.120Z",
+      "content_hash": "0a89d5dc26b4c018ae69a36b91af5e74a9221ba12f719cb39f01a7d22f75b2b8",
+      "verified_at": "2026-12-27T10:09:56.551Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T14:42:07.120Z"
+      "last_updated": "2026-12-27T10:09:56.551Z"
     },
     "sentence-transformers/all-mpnet-base-v2": {
       "repository": "sentence-transformers/all-mpnet-base-v2",
@@ -8241,14 +8241,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dnscontrol-dnscontrol",
-      "content_hash": "0f48e51002a7daf8c801b0edb0d511cccef8dedddda06f9ab7734e308db6f24c",
-      "verified_at": "2026-12-24T15:00:14.509Z",
+      "content_hash": "5a51070d6869154232b2fd85887cbd27beab99c5b23a9b20f4eab182db3f3c28",
+      "verified_at": "2026-12-27T10:07:36.317Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T15:00:14.509Z"
+      "last_updated": "2026-12-27T10:07:36.317Z"
     },
     "ydb-platform/ydb": {
       "repository": "ydb-platform/ydb",
@@ -8811,14 +8811,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ntex-rs-ntex",
-      "content_hash": "37bb11455fddc56e32a17b2ed736130ac4fe7d3b4ecc024196e72939f71ca2e3",
-      "verified_at": "2026-12-22T03:05:59.782Z",
+      "content_hash": "4d6c28366bfda7a08be2d58043f99c9490e13e0943dffa4b130c1cd3b20bddba",
+      "verified_at": "2026-12-27T10:07:29.088Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T03:05:59.782Z"
+      "last_updated": "2026-12-27T10:07:29.088Z"
     },
     "learnapollo/learnapollo": {
       "repository": "learnapollo/learnapollo",
@@ -9276,14 +9276,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-callstack-agent-device",
-      "content_hash": "e13092bc734056da03061de8d0d1dadbeb202844072a6880c8363d165e68f4dc",
-      "verified_at": "2026-12-24T15:00:12.679Z",
+      "content_hash": "04ae8fd5291743174dec471732810c503e5e588db8e6fc16c106914c4f825c1e",
+      "verified_at": "2026-12-27T10:07:33.834Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T15:00:12.679Z"
+      "last_updated": "2026-12-27T10:07:33.834Z"
     },
     "open-policy-agent/opa": {
       "repository": "open-policy-agent/opa",

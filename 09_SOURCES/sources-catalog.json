@@ -1095,8 +1095,8 @@
     "sourceUrl": "https://huggingface.co/openai/clip-vit-base-patch32",
     "sourceVersion": "hf-openai-clip-vit-base-patch32",
     "license": "Open-Source",
-    "contentHash": "4a1f74be8fa520ee7ed937017e73cb9b887ba94cf9960b8993e513f7108fe69c",
-    "lastHarvestedAt": "2026-12-24T14:42:07.110Z",
+    "contentHash": "0a89d5dc26b4c018ae69a36b91af5e74a9221ba12f719cb39f01a7d22f75b2b8",
+    "lastHarvestedAt": "2026-12-27T10:09:56.538Z",
     "learningId": "learn-huggingface-openai-clip-vit-base-patch32"
   },
   "hf-sentence-transformers-all-mpnet-base-v2": {
@@ -5413,10 +5413,10 @@
     "repository": "DNSControl/dnscontrol",
     "platform": "github",
     "sourceUrl": "https://github.com/DNSControl/dnscontrol",
-    "sourceVersion": "4ae6a72a",
+    "sourceVersion": "4239503d",
     "license": "MIT",
-    "contentHash": "0f48e51002a7daf8c801b0edb0d511cccef8dedddda06f9ab7734e308db6f24c",
-    "lastHarvestedAt": "2026-12-24T15:00:14.494Z",
+    "contentHash": "5a51070d6869154232b2fd85887cbd27beab99c5b23a9b20f4eab182db3f3c28",
+    "lastHarvestedAt": "2026-12-27T10:07:36.304Z",
     "learningId": "learn-github-dnscontrol-dnscontrol"
   },
   "ydb-platform-ydb": {
@@ -5793,10 +5793,10 @@
     "repository": "ntex-rs/ntex",
     "platform": "github",
     "sourceUrl": "https://github.com/ntex-rs/ntex",
-    "sourceVersion": "bad1ad2b",
+    "sourceVersion": "cb064322",
     "license": "Apache-2.0",
-    "contentHash": "37bb11455fddc56e32a17b2ed736130ac4fe7d3b4ecc024196e72939f71ca2e3",
-    "lastHarvestedAt": "2026-12-22T03:05:59.774Z",
+    "contentHash": "4d6c28366bfda7a08be2d58043f99c9490e13e0943dffa4b130c1cd3b20bddba",
+    "lastHarvestedAt": "2026-12-27T10:07:29.073Z",
     "learningId": "learn-github-ntex-rs-ntex"
   },
   "learnapollo-learnapollo": {
@@ -6103,10 +6103,10 @@
     "repository": "callstack/agent-device",
     "platform": "github",
     "sourceUrl": "https://github.com/callstack/agent-device",
-    "sourceVersion": "2fc626a0",
+    "sourceVersion": "feb52af8",
     "license": "MIT",
-    "contentHash": "e13092bc734056da03061de8d0d1dadbeb202844072a6880c8363d165e68f4dc",
-    "lastHarvestedAt": "2026-12-24T15:00:12.668Z",
+    "contentHash": "04ae8fd5291743174dec471732810c503e5e588db8e6fc16c106914c4f825c1e",
+    "lastHarvestedAt": "2026-12-27T10:07:33.820Z",
     "learningId": "learn-github-callstack-agent-device"
   },
   "open-policy-agent-opa": {

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-27T09:33:24.807Z",
+  "last_updated": "2026-12-27T10:10:10.981Z",
   "total_verified_learnings": 9428,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41555,
+  "total_items": 41569,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -220876,8 +220876,8 @@
       "slug": "ntex-rs-ntex",
       "platform": "github",
       "source_url": "https://github.com/ntex-rs/ntex",
-      "source_version": "bad1ad2b",
-      "content_hash": "37bb11455fddc56e32a17b2ed736130ac4fe7d3b4ecc024196e72939f71ca2e3",
+      "source_version": "cb064322",
+      "content_hash": "4d6c28366bfda7a08be2d58043f99c9490e13e0943dffa4b130c1cd3b20bddba",
       "dossier_path": "07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md",
       "promoted_rules": [
@@ -220965,6 +220965,11 @@
           "number": 15380,
           "title": "Expect both responses in the HTTP/2 graceful shutdown tests",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16140,
+          "title": "Keep other polling streams open when a filter panics during a write",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -220972,7 +220977,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T03:05:59.357Z",
+      "verified_at": "2026-12-27T10:07:28.442Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -221014,10 +221019,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ntex-rs-ntex-architecture-intelligence-ntex-rs-ntex-core-invariants.md",
       "title": "Architecture Intelligence: ntex-rs/ntex Core Invariants",
       "repository": "ntex-rs/ntex",
-      "source_version": "bad1ad2b",
-      "content_hash": "bc524e64158fb2304650263295c1e779f448dc00cb62d3ea9e7f227467aec6c5",
+      "source_version": "cb064322",
+      "content_hash": "b80a0312610bec917cc8e04d95243f374a62f2d88356b25488a259d7e67a1e3e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T03:06:00.517Z"
+      "persisted_at": "2026-12-27T10:07:30.164Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ntex-rs-ntex": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ntex-rs-ntex",
@@ -221026,10 +221031,10 @@
       "relative_path": "08_VERIFICATION/ntex-rs-ntex-verification-protocol-empirical-defect-shield-for-ntex-rs-ntex.md",
       "title": "Verification Protocol: Empirical Defect Shield for ntex-rs/ntex",
       "repository": "ntex-rs/ntex",
-      "source_version": "bad1ad2b",
-      "content_hash": "625da97451368b735c703410e7f7002876c67c81cfb91ff2dd62fbcd4a19bf8b",
+      "source_version": "cb064322",
+      "content_hash": "a932edf8fd77f3fd660d4b0d7248973bc4365dfb93e1aad5c2bae02458938151",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T03:06:00.805Z"
+      "persisted_at": "2026-12-27T10:07:30.628Z"
     },
     "learn-github-callstack-react-native-paper": {
       "learning_id": "learn-github-callstack-react-native-paper",
@@ -221491,9 +221496,9 @@
       "title": "Architecture Intelligence: ntex-rs-ntex-learnings Core Invariants",
       "repository": "ntex-rs-ntex-learnings",
       "source_version": "HEAD",
-      "content_hash": "310070fb7dea5c2f3aaea622a0d40d9684a66850a27f30d98cba993ebd74573b",
+      "content_hash": "3ee46dbf93c0f2cb443eeb12f4686ee366d5b235bdf0fce814da2ad798b5d318",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T03:06:10.428Z"
+      "persisted_at": "2026-12-27T10:10:03.927Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ntex-rs-ntex-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ntex-rs-ntex-learnings",
@@ -221503,9 +221508,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ntex-rs-ntex-learnings",
       "repository": "ntex-rs-ntex-learnings",
       "source_version": "HEAD",
-      "content_hash": "c8270dc14034e9080962efe32da55c40571ab6acd7696d2f2d5dfe4670b06ca3",
+      "content_hash": "f57aad2e782cfd091890e74632edfa9ddf2d538329bec1a9b45c1bbea6c6f850",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T03:06:10.702Z"
+      "persisted_at": "2026-12-27T10:10:04.351Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-t5-t5-small-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-t5-t5-small-learnings-core-invariants",
@@ -237061,7 +237066,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/openai/clip-vit-base-patch32",
       "source_version": "hf-openai-clip-vit-base-patch32",
-      "content_hash": "4a1f74be8fa520ee7ed937017e73cb9b887ba94cf9960b8993e513f7108fe69c",
+      "content_hash": "0a89d5dc26b4c018ae69a36b91af5e74a9221ba12f719cb39f01a7d22f75b2b8",
       "dossier_path": "07_PROJECT_LEARNING/hf-openai-clip-vit-base-patch32-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-openai-clip-vit-base-patch32-learnings.md",
       "promoted_rules": [
@@ -237074,6 +237079,21 @@
           "number": 13612,
           "title": "Strict Causal Index Slicing for Target Token Pooling",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16143,
+          "title": "Dual-Tower Representation Normalization & Clamped Scale Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16144,
+          "title": "Sequence Sentinel Extraction (EOS Dynamic Slicing Invariant)",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16145,
+          "title": "Approximate Fast-Math Invariant (Quick-GELU Numerical Safety)",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -237081,7 +237101,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T14:42:06.695Z",
+      "verified_at": "2026-12-27T10:09:56.031Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -247814,8 +247834,8 @@
       "slug": "callstack-agent-device",
       "platform": "github",
       "source_url": "https://github.com/callstack/agent-device",
-      "source_version": "2fc626a0",
-      "content_hash": "e13092bc734056da03061de8d0d1dadbeb202844072a6880c8363d165e68f4dc",
+      "source_version": "feb52af8",
+      "content_hash": "04ae8fd5291743174dec471732810c503e5e588db8e6fc16c106914c4f825c1e",
       "dossier_path": "07_PROJECT_LEARNING/callstack-agent-device-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/callstack-agent-device-learnings.md",
       "promoted_rules": [
@@ -247903,6 +247923,11 @@
           "number": 15769,
           "title": "report a confirmed app exit after initial snapshot failure",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16141,
+          "title": "name both bar titles when back cannot confirm a pop",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -247910,7 +247935,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T15:00:12.192Z",
+      "verified_at": "2026-12-27T10:07:33.170Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -247964,10 +247989,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/callstack-agent-device-agent-contract-callstack-agent-device-autonomous-speciali.md",
       "title": "Agent Contract: callstack/agent-device Autonomous Specialist Persona",
       "repository": "callstack/agent-device",
-      "source_version": "2fc626a0",
-      "content_hash": "5e0793b99e5d4153af48aab90709fe1dfd3b9a7dcd25f64a78c436d76d8d7af2",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-24T15:00:14.007Z"
+      "source_version": "feb52af8",
+      "content_hash": "0bc9b5b51fd6d11571c79ee4696b274632043c5bf0c2a2163ae628b044406adf",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-27T10:07:35.386Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-agent-device": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-agent-device",
@@ -247976,10 +248001,10 @@
       "relative_path": "08_VERIFICATION/callstack-agent-device-verification-protocol-empirical-defect-shield-for-callsta.md",
       "title": "Verification Protocol: Empirical Defect Shield for callstack/agent-device",
       "repository": "callstack/agent-device",
-      "source_version": "2fc626a0",
-      "content_hash": "0ed4aef669042509834ab519b41fe4b0b4364511d4fd13ec4282ac97c79fc22e",
+      "source_version": "feb52af8",
+      "content_hash": "3dcf4716a0146d64738716ac25b9db5f27c5f87ffa5e2e6a4d081ad626405c0f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T15:00:14.460Z"
+      "persisted_at": "2026-12-27T10:07:35.833Z"
     },
     "learn-github-apache-pinot": {
       "learning_id": "learn-github-apache-pinot",
@@ -248272,9 +248297,9 @@
       "title": "Agent Contract: callstack-agent-device-learnings Autonomous Specialist Persona",
       "repository": "callstack-agent-device-learnings",
       "source_version": "HEAD",
-      "content_hash": "d701af5f21f3f4c054ee70da5f8542c2536a4b73abf69583b22daa2b45aee835",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-24T15:00:26.714Z"
+      "content_hash": "18fdc83ef9043df9ca3d001e3a42ea9b0a989b6b60d785a39f8ec479f3efb119",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-27T10:10:10.613Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-agent-device-learnin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-agent-device-learnin",
@@ -248284,9 +248309,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for callstack-agent-device-learnings",
       "repository": "callstack-agent-device-learnings",
       "source_version": "HEAD",
-      "content_hash": "da0809bcfd637a0febe5f84190138a8424a5add6c02c9f0e671fb6269078f773",
+      "content_hash": "d197840ea19a454af8406ed319d044c765145b6f4fe918852c0cb6570b00d409",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T15:00:27.121Z"
+      "persisted_at": "2026-12-27T10:10:10.981Z"
     },
     "learn-huggingface-canberkkkkkk-ema-lightning": {
       "learning_id": "learn-huggingface-canberkkkkkk-ema-lightning",
@@ -256937,10 +256962,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dnscontrol-dnscontrol-architecture-intelligence-dnscontrol-dnscontrol-core-invar.md",
       "title": "Architecture Intelligence: DNSControl/dnscontrol Core Invariants",
       "repository": "DNSControl/dnscontrol",
-      "source_version": "80d41e00",
-      "content_hash": "9e9d20f4045f1f6e1c5581b97a6ae9ce0328579ba00bdf5c0ee71fc4fe7146f9",
+      "source_version": "4239503d",
+      "content_hash": "e2f4d023b9361c42bde36e756d8285c6ee1efbd1409e0887227981b176d4e05d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T01:41:16.747Z"
+      "persisted_at": "2026-12-27T10:07:37.372Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dnscontrol-dnscontrol": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dnscontrol-dnscontrol",
@@ -256949,10 +256974,10 @@
       "relative_path": "08_VERIFICATION/dnscontrol-dnscontrol-verification-protocol-empirical-defect-shield-for-dnscontr.md",
       "title": "Verification Protocol: Empirical Defect Shield for DNSControl/dnscontrol",
       "repository": "DNSControl/dnscontrol",
-      "source_version": "80d41e00",
-      "content_hash": "62467c58ad87cede15940c37401f9ca4d981a5f5bfe3fea720ccea3b36baf89d",
+      "source_version": "4239503d",
+      "content_hash": "dda2556837d67b9daa14fd1deb3e469a76cf31865c922391362728d2e797c936",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T01:41:17.271Z"
+      "persisted_at": "2026-12-27T10:07:37.804Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-uncensored-quantized": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-uncensored-quantized",
@@ -491425,9 +491450,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for openai/clip-vit-base-patch32",
       "repository": "openai/clip-vit-base-patch32",
       "source_version": "hf-openai-clip-vit-base-patch32",
-      "content_hash": "f991eba49f280e638ce0368fe30674bd7e2345285d98a2d39c3085036d6517de",
+      "content_hash": "51846251bfddae39ca47e802702ffd83a4468ef2bbea1f2c1b34d236b5eb410e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T05:14:29.184Z"
+      "persisted_at": "2026-12-27T10:09:58.143Z"
     },
     "candidate_directive-clamped-logit-scale-invariant-in-contrastive-multimodal-systems": {
       "item_id": "candidate_directive-clamped-logit-scale-invariant-in-contrastive-multimodal-systems",
@@ -491473,9 +491498,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for hf-openai-clip-vit-base-patch32-learnings",
       "repository": "hf-openai-clip-vit-base-patch32-learnings",
       "source_version": "HEAD",
-      "content_hash": "00c84f2eca7dd03fa4af660475eaaabc5bfe9846774a0957f189f4538f371fc1",
+      "content_hash": "c57047343dab40534725c572867a14138a67a8c4154b1323b9dae1271fea42d8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T05:15:07.995Z"
+      "persisted_at": "2026-12-27T10:10:07.265Z"
     },
     "candidate_directive-cli-clear-human-errors-for-cloud-account-blockers": {
       "item_id": "candidate_directive-cli-clear-human-errors-for-cloud-account-blockers",
@@ -550238,10 +550263,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-callstack-agent-device-architecture-intelligence-callstack-agent-device-core-inv.md",
       "title": "Architecture Intelligence: callstack/agent-device Core Invariants",
       "repository": "callstack/agent-device",
-      "source_version": "48d8f580",
-      "content_hash": "4c5dbb165357c530361dac022ba4e2f5c7366ba4e81305a828aefc07c66e6523",
+      "source_version": "feb52af8",
+      "content_hash": "af5e09ccdeade2c040e154f7cfc1bbbb957404b5f336d23a346214d82042c5cd",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T18:37:37.197Z"
+      "persisted_at": "2026-12-27T10:07:34.949Z"
     },
     "candidate_directive-android-report-partial-touch-injection-refusals-without-replay": {
       "item_id": "candidate_directive-android-report-partial-touch-injection-refusals-without-replay",
@@ -550263,9 +550288,9 @@
       "title": "Architecture Intelligence: callstack-agent-device-learnings Core Invariants",
       "repository": "callstack-agent-device-learnings",
       "source_version": "HEAD",
-      "content_hash": "c5e4b1a8bf32ea526899aa6d6a769d3d913693965622864a909eceb057fd5c3c",
+      "content_hash": "6ffca362a426b6ad4dc8cc5b744ceddeb5e3dc576479aa81274f261e16762472",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T18:37:42.417Z"
+      "persisted_at": "2026-12-27T10:10:10.185Z"
     },
     "learn-github-patrickdevivo-askgit": {
       "learning_id": "learn-github-patrickdevivo-askgit",
@@ -585625,6 +585650,184 @@
       "content_hash": "93f82c5df6d54fd9bb44b601795751c0df1611fb1e91220019263f95b389bab8",
       "domain_letter": "G",
       "persisted_at": "2026-12-27T09:33:20.985Z"
+    },
+    "rule-16140": {
+      "learning_id": "rule-16140",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16140,
+      "title": "Keep other polling streams open when a filter panics during a write",
+      "source_url": "https://github.com/ntex-rs/ntex",
+      "source_version": "cb064322",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-27T10:07:28.442Z"
+    },
+    "candidate_directive-keep-other-polling-streams-open-when-a-filter-panics-during-a-write": {
+      "item_id": "candidate_directive-keep-other-polling-streams-open-when-a-filter-panics-during-a-write",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SZDR-keep-other-polling-streams-open-when-a-filter-panics-during-a-write.md",
+      "title": "Keep other polling streams open when a filter panics during a write",
+      "repository": "ntex-rs-ntex-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1a35a0fff6bfd4761f835654e57fb4fbca0e8e0059bc025b597c5a3ddf8d0b82",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-27T10:10:03.425Z"
+    },
+    "rule-16141": {
+      "learning_id": "rule-16141",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16141,
+      "title": "name both bar titles when back cannot confirm a pop",
+      "source_url": "https://github.com/callstack/agent-device",
+      "source_version": "feb52af8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-27T10:07:33.170Z"
+    },
+    "candidate_directive-name-both-bar-titles-when-back-cannot-confirm-a-pop": {
+      "item_id": "candidate_directive-name-both-bar-titles-when-back-cannot-confirm-a-pop",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PSF6-name-both-bar-titles-when-back-cannot-confirm-a-pop.md",
+      "title": "name both bar titles when back cannot confirm a pop",
+      "repository": "callstack/agent-device",
+      "source_version": "feb52af8",
+      "content_hash": "fa9a06b10513a8ce809195c5c0d6b1aff6f5b513f32ccc2a026e285121fa1fcb",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-27T10:07:34.436Z"
+    },
+    "candidate_directive-p-gcore-list-all-zones-not-only-the-first-100": {
+      "item_id": "candidate_directive-p-gcore-list-all-zones-not-only-the-first-100",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PUB4-p-gcore-list-all-zones-not-only-the-first-100.md",
+      "title": "p/GCORE): list all zones, not only the first 100",
+      "repository": "DNSControl/dnscontrol",
+      "source_version": "4239503d",
+      "content_hash": "329f0fa576e8f605baab61a60a46eabb961daa058e22ccc81b6bb44e23d812f0",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-27T10:07:36.882Z"
+    },
+    "rule-16143": {
+      "learning_id": "rule-16143",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16143,
+      "title": "Dual-Tower Representation Normalization & Clamped Scale Invariant",
+      "source_url": "https://huggingface.co/openai/clip-vit-base-patch32",
+      "source_version": "hf-openai-clip-vit-base-patch32",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-27T10:09:56.031Z"
+    },
+    "rule-16144": {
+      "learning_id": "rule-16144",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16144,
+      "title": "Sequence Sentinel Extraction (EOS Dynamic Slicing Invariant)",
+      "source_url": "https://huggingface.co/openai/clip-vit-base-patch32",
+      "source_version": "hf-openai-clip-vit-base-patch32",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-27T10:09:56.031Z"
+    },
+    "rule-16145": {
+      "learning_id": "rule-16145",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16145,
+      "title": "Approximate Fast-Math Invariant (Quick-GELU Numerical Safety)",
+      "source_url": "https://huggingface.co/openai/clip-vit-base-patch32",
+      "source_version": "hf-openai-clip-vit-base-patch32",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-27T10:09:56.031Z"
+    },
+    "domain_intelligence-design-intelligence-openai-clip-vit-base-patch32-core-invariants": {
+      "item_id": "domain_intelligence-design-intelligence-openai-clip-vit-base-patch32-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-hf-openai-clip-vit-base-patch32-design-intelligence-openai-clip-vit-base-patch32.md",
+      "title": "Design Intelligence: openai/clip-vit-base-patch32 Core Invariants",
+      "repository": "openai/clip-vit-base-patch32",
+      "source_version": "hf-openai-clip-vit-base-patch32",
+      "content_hash": "2e9ab4fe6f71817854941af11d96da5c00519f63124e61a76856526ead3c3d3b",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-27T10:09:57.652Z"
+    },
+    "candidate_directive-dual-tower-representation-normalization-clamped-scale-invariant": {
+      "item_id": "candidate_directive-dual-tower-representation-normalization-clamped-scale-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-T0W5-dual-tower-representation-normalization-clamped-scale-invariant.md",
+      "title": "Dual-Tower Representation Normalization & Clamped Scale Invariant",
+      "repository": "hf-openai-clip-vit-base-patch32-learnings",
+      "source_version": "HEAD",
+      "content_hash": "26299a4d95f33a81fe208546114f108d0a2e52db97a542061eb93937f48df576",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-27T10:10:05.383Z"
+    },
+    "candidate_directive-sequence-sentinel-extraction-eos-dynamic-slicing-invariant": {
+      "item_id": "candidate_directive-sequence-sentinel-extraction-eos-dynamic-slicing-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-T0W5-sequence-sentinel-extraction-eos-dynamic-slicing-invariant.md",
+      "title": "Sequence Sentinel Extraction (EOS Dynamic Slicing Invariant)",
+      "repository": "hf-openai-clip-vit-base-patch32-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a25f5ad89313c94c3bd0d952d52d597f6fa8d9f79355e2c927178e23fa26ec9a",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-27T10:10:05.876Z"
+    },
+    "candidate_directive-approximate-fast-math-invariant-quick-gelu-numerical-safety": {
+      "item_id": "candidate_directive-approximate-fast-math-invariant-quick-gelu-numerical-safety",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-T0W6-approximate-fast-math-invariant-quick-gelu-numerical-safety.md",
+      "title": "Approximate Fast-Math Invariant (Quick-GELU Numerical Safety)",
+      "repository": "hf-openai-clip-vit-base-patch32-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8ec38e81984d4ee8cd0f49607db70a40070a44feee4b93d43f818fc0aee46f36",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-27T10:10:06.352Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-openai-clip-vit-base-patch32-learnings-co": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-openai-clip-vit-base-patch32-learnings-co",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-openai-clip-vit-base-patch32-learnings-technical-construction-intelligence-hf.md",
+      "title": "Technical Construction Intelligence: hf-openai-clip-vit-base-patch32-learnings Core Invariants",
+      "repository": "hf-openai-clip-vit-base-patch32-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2e88a38448d80fd7a8dda583db084cd73c386877e9386c682ea4d0dce86d8d56",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-27T10:10:06.842Z"
+    },
+    "candidate_directive-ios-runner-name-both-bar-titles-when-back-cannot-confirm-a-pop": {
+      "item_id": "candidate_directive-ios-runner-name-both-bar-titles-when-back-cannot-confirm-a-pop",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-T487-ios-runner-name-both-bar-titles-when-back-cannot-confirm-a-pop.md",
+      "title": "ios-runner): name both bar titles when back cannot confirm a pop",
+      "repository": "callstack-agent-device-learnings",
+      "source_version": "HEAD",
+      "content_hash": "932f06f3c1977dafe38100ed6cb57f1b99b9e135a6616353f85d3793550b730d",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-27T10:10:09.705Z"
     }
   },
   "ai-builder-brain": {

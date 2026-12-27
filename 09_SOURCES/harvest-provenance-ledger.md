@@ -22202,3 +22202,7 @@ Every entry in this ledger must capture:
 | `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `90cc627b` | Multi-dimensional audit evidence | 2026-12-27T09:27:39.216Z |
 | `learn-huggingface-naiveai-naive-n0-5-flash` | `https://huggingface.co/NaiveAI/Naive-N0.5-Flash` | `hf-naiveai` | Multi-dimensional audit evidence | 2026-12-27T09:31:20.293Z |
 | `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `d115e10d` | Multi-dimensional audit evidence | 2026-12-27T09:33:14.530Z |
+| `learn-github-ntex-rs-ntex` | `https://github.com/ntex-rs/ntex` | `cb064322` | Multi-dimensional audit evidence | 2026-12-27T10:07:29.073Z |
+| `learn-github-callstack-agent-device` | `https://github.com/callstack/agent-device` | `feb52af8` | Multi-dimensional audit evidence | 2026-12-27T10:07:33.820Z |
+| `learn-github-dnscontrol-dnscontrol` | `https://github.com/DNSControl/dnscontrol` | `4239503d` | Multi-dimensional audit evidence | 2026-12-27T10:07:36.304Z |
+| `learn-huggingface-openai-clip-vit-base-patch32` | `https://huggingface.co/openai/clip-vit-base-patch32` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-27T10:09:56.538Z |

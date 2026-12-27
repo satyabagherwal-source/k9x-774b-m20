@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-27T09:33:24.199Z",
-  "total_records": 4883,
+  "last_updated": "2026-12-27T10:10:10.185Z",
+  "total_records": 4885,
   "domains": {
     "A": {
       "total": 62,
@@ -1733,7 +1733,7 @@
       ]
     },
     "F": {
-      "total": 239,
+      "total": 240,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1973,7 +1973,8 @@
         "DOM-F-86B26974",
         "domain_intelligence-design-intelligence-flohoeller-affectui-core-invariants",
         "domain_intelligence-design-intelligence-flohoeller-affectui-learnings-core-invariants",
-        "DOM-F-1DE03D6C"
+        "DOM-F-1DE03D6C",
+        "domain_intelligence-design-intelligence-openai-clip-vit-base-patch32-core-invariants"
       ]
     },
     "G": {
@@ -2700,7 +2701,7 @@
       ]
     },
     "H": {
-      "total": 1324,
+      "total": 1325,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4025,7 +4026,8 @@
         "domain_intelligence-technical-construction-intelligence-runanywhereai-runanywhere-sdks-core-invarian",
         "DOM-H-D01602FA",
         "domain_intelligence-technical-construction-intelligence-runanywhereai-runanywhere-sdks-learnings-cor",
-        "DOM-H-C7664336"
+        "DOM-H-C7664336",
+        "domain_intelligence-technical-construction-intelligence-hf-openai-clip-vit-base-patch32-learnings-co"
       ]
     },
     "I": {
@@ -13854,8 +13856,8 @@
       "title": "Architecture Intelligence: ntex-rs/ntex Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ntex-rs-ntex-architecture-intelligence-ntex-rs-ntex-core-invariants.md",
       "repository": "ntex-rs/ntex",
-      "content_hash": "bc524e64158fb2304650263295c1e779f448dc00cb62d3ea9e7f227467aec6c5",
-      "created_at": "2026-12-22T03:06:00.517Z"
+      "content_hash": "b80a0312610bec917cc8e04d95243f374a62f2d88356b25488a259d7e67a1e3e",
+      "created_at": "2026-12-27T10:07:30.164Z"
     },
     "domain_intelligence-design-intelligence-callstack-react-native-paper-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-callstack-react-native-paper-core-invariants",
@@ -13890,8 +13892,8 @@
       "title": "Architecture Intelligence: ntex-rs-ntex-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ntex-rs-ntex-learnings-architecture-intelligence-ntex-rs-ntex-learnings-core-inv.md",
       "repository": "ntex-rs-ntex-learnings",
-      "content_hash": "310070fb7dea5c2f3aaea622a0d40d9684a66850a27f30d98cba993ebd74573b",
-      "created_at": "2026-12-22T03:06:10.428Z"
+      "content_hash": "3ee46dbf93c0f2cb443eeb12f4686ee366d5b235bdf0fce814da2ad798b5d318",
+      "created_at": "2026-12-27T10:10:03.927Z"
     },
     "DOM-D-B528111D": {
       "record_id": "DOM-D-B528111D",
@@ -21293,8 +21295,8 @@
       "title": "Architecture Intelligence: DNSControl/dnscontrol Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dnscontrol-dnscontrol-architecture-intelligence-dnscontrol-dnscontrol-core-invar.md",
       "repository": "DNSControl/dnscontrol",
-      "content_hash": "9e9d20f4045f1f6e1c5581b97a6ae9ce0328579ba00bdf5c0ee71fc4fe7146f9",
-      "created_at": "2026-12-22T01:41:16.747Z"
+      "content_hash": "e2f4d023b9361c42bde36e756d8285c6ee1efbd1409e0887227981b176d4e05d",
+      "created_at": "2026-12-27T10:07:37.372Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-uncensored-quantized": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-uncensored-quantized",
@@ -81935,8 +81937,8 @@
       "title": "Architecture Intelligence: callstack/agent-device Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-callstack-agent-device-architecture-intelligence-callstack-agent-device-core-inv.md",
       "repository": "callstack/agent-device",
-      "content_hash": "4c5dbb165357c530361dac022ba4e2f5c7366ba4e81305a828aefc07c66e6523",
-      "created_at": "2026-12-20T18:37:37.197Z"
+      "content_hash": "af5e09ccdeade2c040e154f7cfc1bbbb957404b5f336d23a346214d82042c5cd",
+      "created_at": "2026-12-27T10:07:34.949Z"
     },
     "domain_intelligence-architecture-intelligence-callstack-agent-device-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-callstack-agent-device-learnings-core-invariants",
@@ -81944,8 +81946,8 @@
       "title": "Architecture Intelligence: callstack-agent-device-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-callstack-agent-device-learnings-architecture-intelligence-callstack-agent-devic.md",
       "repository": "callstack-agent-device-learnings",
-      "content_hash": "c5e4b1a8bf32ea526899aa6d6a769d3d913693965622864a909eceb057fd5c3c",
-      "created_at": "2026-12-20T18:37:42.417Z"
+      "content_hash": "6ffca362a426b6ad4dc8cc5b744ceddeb5e3dc576479aa81274f261e16762472",
+      "created_at": "2026-12-27T10:10:10.185Z"
     },
     "domain_intelligence-content-information-intelligence-patrickdevivo-askgit-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-patrickdevivo-askgit-core-invariants",
@@ -88948,6 +88950,24 @@
       "confidence": 0.9,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-27T08:57:18.651Z"
+    },
+    "domain_intelligence-design-intelligence-openai-clip-vit-base-patch32-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-openai-clip-vit-base-patch32-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: openai/clip-vit-base-patch32 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-hf-openai-clip-vit-base-patch32-design-intelligence-openai-clip-vit-base-patch32.md",
+      "repository": "openai/clip-vit-base-patch32",
+      "content_hash": "2e9ab4fe6f71817854941af11d96da5c00519f63124e61a76856526ead3c3d3b",
+      "created_at": "2026-12-27T10:09:57.652Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-openai-clip-vit-base-patch32-learnings-co": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-openai-clip-vit-base-patch32-learnings-co",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-openai-clip-vit-base-patch32-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-openai-clip-vit-base-patch32-learnings-technical-construction-intelligence-hf.md",
+      "repository": "hf-openai-clip-vit-base-patch32-learnings",
+      "content_hash": "2e88a38448d80fd7a8dda583db084cd73c386877e9386c682ea4d0dce86d8d56",
+      "created_at": "2026-12-27T10:10:06.842Z"
     }
   }
 }
