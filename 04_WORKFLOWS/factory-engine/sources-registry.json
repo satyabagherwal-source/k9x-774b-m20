@@ -59,8 +59,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-27T19:11:35.119Z",
-    "lastVerified": "2026-12-27T19:11:35.119Z",
+    "lastChecked": "2026-12-27T20:17:57.562Z",
+    "lastVerified": "2026-12-27T20:17:57.562Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -77,8 +77,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-27T20:02:54.188Z",
-    "lastVerified": "2026-12-27T20:02:54.188Z",
+    "lastChecked": "2026-12-27T20:17:57.571Z",
+    "lastVerified": "2026-12-27T20:17:57.571Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1271,9 +1271,9 @@
   "lunasec-io-lunasec": {
     "name": "lunasec",
     "officialUrl": "https://github.com/lunasec-io/lunasec",
-    "lastChecked": "2026-12-27T07:21:34.780Z",
+    "lastChecked": "2026-12-27T20:17:52.362Z",
     "revisionIdentifier": "c6bb0762",
-    "lastVerified": "2026-12-27T07:21:34.780Z"
+    "lastVerified": "2026-12-27T20:17:52.362Z"
   },
   "seaql-sea-orm": {
     "name": "sea-orm",
@@ -6208,5 +6208,60 @@
     "lastChecked": "2026-12-27T20:02:41.860Z",
     "revisionIdentifier": "ebdb7b6d",
     "lastVerified": "2026-12-27T20:02:41.860Z"
+  },
+  "restatedev-restate": {
+    "name": "restatedev/restate",
+    "officialUrl": "https://github.com/restatedev/restate",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-27T20:17:46.146Z",
+    "lastVerified": "2026-12-27T20:17:46.146Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-restatedev-restate",
+    "contentHash": "4e3eebf1cb040bdc36494d84bd7f361a9afcff0b7b6221e7792e14b03ef240e7",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-autotrust-gev-26b-decide": {
+    "name": "autotrust/GEV-26B-Decide",
+    "officialUrl": "https://huggingface.co/autotrust/GEV-26B-Decide",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-27T20:17:45.076Z",
+    "lastVerified": "2026-12-27T20:17:45.076Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-autotrust-gev-26b-decide",
+    "contentHash": "b03b4a5b36ea044d75fd73117e77b753ab7a9cacb3269386992339640b9eff08",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "necolas-react-native-web": {
+    "name": "react-native-web",
+    "officialUrl": "https://github.com/necolas/react-native-web",
+    "lastChecked": "2026-12-27T20:17:47.380Z",
+    "revisionIdentifier": "711aeea6",
+    "lastVerified": "2026-12-27T20:17:47.380Z"
+  },
+  "aquasecurity-trivy-operator": {
+    "name": "trivy-operator",
+    "officialUrl": "https://github.com/aquasecurity/trivy-operator",
+    "lastChecked": "2026-12-27T20:17:49.834Z",
+    "revisionIdentifier": "afd392c9",
+    "lastVerified": "2026-12-27T20:17:49.834Z"
+  },
+  "tursodatabase-limbo": {
+    "name": "limbo",
+    "officialUrl": "https://github.com/tursodatabase/limbo",
+    "lastChecked": "2026-12-27T20:17:54.571Z",
+    "revisionIdentifier": "c1021adc",
+    "lastVerified": "2026-12-27T20:17:54.571Z"
   }
 }

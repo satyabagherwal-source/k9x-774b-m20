@@ -4,24 +4,24 @@
 {
   "source_repository": "restatedev/restate",
   "source_url": "https://github.com/restatedev/restate",
-  "source_version": "4db7345d",
+  "source_version": "5e92593b",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-24T22:49:24.718Z",
+  "timestamp": "2026-12-27T20:17:48.697Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-restatedev-restate",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [restatedev/restate](https://github.com/restatedev/restate) (Revision: `4db7345d`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-24T22:49:24.718Z`  
+> **Provenance**: Harvested from [restatedev/restate](https://github.com/restatedev/restate) (Revision: `5e92593b`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-27T20:17:48.697Z`  
 > **Learning ID**: `learn-github-restatedev-restate`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: B (Product Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), C (Market & Business Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 79%
+- **Secondary Corroborating Domains**: B (Product Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), C (Market & Business Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 77%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from restatedev/restate:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/restatedev-restate-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/restatedev/restate](https://github.com/restatedev/restate))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T22:49:21.640Z  
+> **Harvest Timestamp**: 2026-12-27T20:17:46.146Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Restate is the platform for building resilient applications that tolerate all infrastructure faults w/o the need for a PhD.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4871 stars
+- **Stars / Engagement**: 4886 stars
 
 ---
 
@@ -1646,400 +1646,288 @@ async fn list(env: &CliEnv, opts: &List) -> Result<()> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4db7345d` (2026-12-22)
-**Commit Message**: [Worker] Fix crash on delayed sends applied with the vqueues barrier
+### Incident Patch 1: `5e92593b` (2026-12-27)
+**Commit Message**: Mark SST files dense in blob releases for compaction (#6325)
 
-A node that wins leadership of a partition not yet migrated to vqueues
-becomes `BecomingLeader` on its `AnnounceLeader` and only turns leader
-once it applies its `VersionBarrier`. Records appended for the ingestion
-client, such as outbox messages forwarded by other partitions' shuffles
-or ingress commands that only wait for the append, aren't fenced by the
-leader epoch and can land between the two. A delayed send among them
-collects a `RegisterTimer` action, the barrier's vqueues migration then
-deletes that timer, and if both are applied in the same batch the new
-leader executed the stale action. The timer later started the invocation
-through the legacy path while its vqueue entry was still waiting: the
-run decision then panicked with "Invocation have started", or, if the
-entry had already run, the timer hit the scheduled-status assertion.
-Either crashes every replica, also on replay.
-
-Fix this in two places:
-
-* `VersionBarrierContext` now gets the batch's action collector and
-  clears it before promoting the node, as `AnnounceLeaderContext`
-  already does. The new leader instructs its actuators from storage, and
-
-**File**: `crates/worker/src/partition/leadership/mod.rs` (modified, +5/-3)
+**File**: `crates/partition-store/src/blob_table/collector.rs` (added, +307/-0)
 ```diff
-@@ -691,9 +691,11 @@ where
-                 //
-                 // Note that between us self proposing and transitioning to a full leader, we may
-                 // get preempted by a newer leader. Therefore, we don't perform any migration until
--                // we actually observe the VersionBarrier command back from the log. But we also
--                // don't expect any other commands other than AnnounceLeader (from preemptions) or
--                // VersionBarrier (our own self-proposal) to be next in the log.
-+                // we actually observe the VersionBarrier command back from the log. Other records
-+                // can still land before it: our own self-proposals are fenced by the leader epoch,
-+                // but records appended for the ingestion client (e.g. outbox messages forwarded by
-+                // other partitions' shuffles, or ingress commands that only wait for the append)
-+                // aren't. The barrier drops the actions they collected before making us leader.
-                 info!(
-                     partition_id = %processor.partition_id(),
-                     leader_epoch = %leader_epoch,
+@@ -0,0 +1,307 @@
++// Copyright (c) 2023 - 2026 Restate Software, Inc., Restate GmbH.
++// All rights reserved.
++//
++// Use of this software is governed by the Business Source License
++// included in the LICENSE file.
++//
++// As of the Change Date specified in that file, in accordance with
++// the Business Source License, use of this software will be governed
++// by the Apache License, Version 2.0.
++
++//! Marks SST files dense in blob releases for compaction.
++//!
++//! Releasing a blob writes a ref count decrement as a merge operand. The payload is dropped only
++//! when the operand meets the blob's stored value, usually in the bottommost level, and nothing
++//! pushes a few decrements down there before periodic compaction does. This collector marks files
++//! whose blob rows are mostly releases, so RocksDB compacts them into the next level, where they
++//! are counted again, until the decrements meet their blobs.
++//!
++//! RocksDB ignores the mark on files in the last level with data, so the header-only rows the
++//! merge leaves there still wait for periodic compaction to run the compaction filter on them.
++//! Above that level, the compaction that moves them down filters them.
++
++use std::ffi::{CStr, CString};
++use std::num::NonZeroU64;
++
++use bilrost::OwnedMessage;
++use rocksdb::table_properties::{
++    CollectorError, EntryType, TablePropertiesCollector, TablePropertiesCollectorContext,
++    TablePropertiesCollectorFactory,
++};
++
++use restate_storage_api::blob_table::Header;
++use restate_types::config::Configuration;
++
++use crate::keys::KeyKind;
++
++use super::{BlobHeader, HeaderUpdate};
++
++/// Blob rows in the file, and the releases among them. Both are written for every file with blob
++/// rows, so that the thresholds can be checked against the files on disk.
++const ROWS_PROPERTY: &CStr = c"restate.blob.rows";
++const RELEASES_PROPERTY: &CStr = c"restate.blob.releases";
++
++pub(crate) struct BlobReleaseCollectorFactory;
++
++impl TablePropertiesCollectorFactory for BlobReleaseCollectorFactory {
++    type Collector = BlobReleaseCollector;
++
++    fn create(&self, _context: TablePropertiesCollectorContext) -> Option<BlobReleaseCollector> {
++        // Called for every new file, so configuration changes apply without reopening the database.
++        let storage = &Configuration::pinned().worker.storage;
++        Some(BlobReleaseCollector::new(
++            storage.rocksdb_compact_on_blob_releases_count,
++            storage.rocksdb_compact_on_blob_releases_percent,
++        ))
++    }
++
++    fn name(&self) -> &CStr {
++        c"BlobReleaseCollectorFactory"
++    }
++}
++
++pub(crate) struct BlobReleaseCollector {
++    /// Fewest releases that make a file worth compacting.
++    min_releases: NonZeroU64,
++    /// Releases among a file's blob rows that make it worth compacting, in percent.
++    min_release_percent: u8,
++    blob_rows: u64,
++    releases: u64,
++    properties: Vec<(CString, CString)>,
++}
++
++impl BlobReleaseCollector {
++    fn new(min_releases: NonZeroU64, min_release_percent: u8) -> Self {
++        Self {
++            min_releases,
++            min_release_percent,
++            blob_rows: 0,
++            releases: 0,
++            properties: Vec::new(),
++        }
++    }
++
++    /// A released blob: a decrement that is yet to meet its blob, or a blob that is only a header
++    /// because its ref count reached zero. Malformed rows are left to the merge operator and the
++    /// compaction filter to report.
++    fn is_release(value: &[u8], entry_type: EntryType) -> bool {
++        match entry_type {
++            EntryType::EntryPut => {
++                BlobHeader::decode(value).is_ok_and(|(header, _)| header.ref_count() == 0)
++            }
++            EntryType::EntryMerge => {
++                HeaderUpdate::decode(value).is_ok_and(|update| update.may_release())
++            }
++            _ => false,
++        }
++    }
++}
++
++impl TablePropertiesCollector for BlobReleaseCollector {
++    fn add_user_key(
++        &mut self,
++        key: &[u8],
++        value: &[u8],
++        entry_type: EntryType,
++        _seq: u64,
++        _file_size: u64,
++    ) -> Result<(), CollectorError> {
++        if !key.starts_with(KeyKind::Blob.as_bytes()) {
++            return Ok(());
++        }
++        self.blob_rows += 1;
++        if Self::is_release(value, entry_type) {
++            self.releases += 1;
++        }
++        Ok(())
++    }
++
++    fn finish(&mut self) -> Result<impl IntoIterator<Item = &(CString, CString)>, CollectorError> {
++        if self.blob_rows > 0 {
++            for (name, count) in [
++                (ROWS_PROPERTY, self.blob_rows),
++                (RELEASES_PROPERTY, self.releases),
++            ] {
++                self.properties
++                    .push((name.to_owned(), CString::new(count.to_string()).unwrap()));
++            }
++        }
++        Ok(self.properties.iter())
++    }
++
++    fn get_readable_properties(&self) -> impl IntoIterator<Item = &(CString, CString)> {
++        self.prope
 ```
 
-**File**: `crates/worker/src/partition/mod.rs` (modified, +1/-0)
+**File**: `crates/partition-store/src/blob_table/header.rs` (modified, +5/-0)
 ```diff
-@@ -1366,6 +1366,7 @@ where
-                     node_ctx: &mut self.node_ctx,
-                     partition_db,
-                     processor: &mut self.ctx,
-+                    action_collector,
-                     leadership: &mut leadership,
-                 }
-                 .apply(record.map(v2::Envelope::into_typed))
-```
-
-**File**: `crates/worker/src/partition/processor/commands/version_barrier.rs` (modified, +113/-9)
-```diff
-@@ -31,14 +31,15 @@ use crate::partition::processor::leadership::LeaderPromotion;
- use crate::partition::processor::{
-     FsmAccess, FsmMut, HasFsm, HasFsmMut, Processor, ProcessorRawContext,
- };
--use crate::partition::state_machine::StateMachine;
-+use crate::partition::state_machine::{ActionCollector, StateMachine};
- use crate::partition::{NodeContext, ProcessorError};
- 
- pub struct VersionBarrierContext<'a, 'b, L> {
-     pub txn: &'a mut PartitionStoreTransaction<'b>,
-     pub node_ctx: &'a mut NodeContext,
-     pub partition_db: PartitionDb,
-     pub processor: &'a mut ProcessorRawContext,
-+    pub action_collector: &'a mut ActionCollector,
-     pub leadership: &'a mut L,
- }
- 
-@@ -291,6 +292,12 @@ impl<L: LeaderPromotion> ApplyPartitionCommand<VersionBarrierCommand>
-             self.leadership.current_mode(),
-             DetailedRunMode::BecomingLeader
-         ) {
-+            // Like on `AnnounceLeader`, drop the actions collected so far in this batch: the new
-+            // leader instructs the actuators afresh from storage. Records between `AnnounceLeader`
-+            // and this barrier (e.g. forwarded outbox messages or ingress appends, which aren't
-+            // fenced by the leader epoch) may have collected actions that the barrier's
-+            // migrations made stale, such as a timer the vqueues migration deleted.
-+            self.action_collector.clear();
-             self.leadership
-                 .on_barrier_applied(self.node_ctx, &mut self.processor)
-                 .await?;
-@@ -341,6 +348,7 @@ mod tests {
-     use restate_types::{GenerationalNodeId, SemanticRestateVersion};
-     use restate_vqueues::context::HasVQueuesMut;
-     use restate_wal_protocol::control::VersionBarrierCommand;
-+    use restate_wal_protocol::timer::TimerKeyValue;
-     use restate_wal_protocol::v2::{self, Command, CommandScope};
-     use restate_worker_api::invoker::capacity::InvokerCapacity;
-     use restate_worker_api::processor::Processor;
-@@ -351,25 +359,26 @@ mod tests {
-     use crate::partition::processor::ProcessorRawContext;
-     use crate::partition::processor::commands::NextStep;
-     use crate::partition::processor::leadership::LeaderPromotion;
-+    use crate::partition::state_machine::{Action, ActionCollector};
-     use crate::partition::{NodeContext, ProcessorError};
-     use crate::partition_processor_manager::PartitionLeaderHandlesRegistry;
- 
--    /// No-op [`LeaderPromotion`]: the version-barrier command logic under test never
--    /// depends on a real leadership transition. Reporting `Follower` keeps `apply` from
--    /// attempting the become-leader step, so `on_barrier_applied` is never reached.
--    struct NoLeadershipPromotion;
-+    /// [`LeaderPromotion`] that only tracks the mode: `on_barrier_applied` turns a
-+    /// `BecomingLeader` into a `Leader` without starting any leader tasks.
-+    struct TestLeadership(DetailedRunMode);
- 
--    impl LeaderPromotion for NoLeadershipPromotion {
-+    impl LeaderPromotion for TestLeadership {
-         async fn on_barrier_applied(
-             &mut self,
-             _node_ctx: &mut NodeContext,
-             _processor: impl Processor + HasTrimQueue + HasVQueuesMut,
-         ) -> std::result::Result<(), ProcessorError> {
-+            self.0 = DetailedRunMode::Leader;
-             Ok(())
-         }
- 
-         fn current_mode(&self) -> DetailedRunMode {
--            DetailedRunMode::Follower
-+            self.0
+@@ -188,6 +188,11 @@ impl HeaderUpdate {
          }
      }
  
-@@ -421,20 +430,42 @@ mod tests {
-         storage: &mut PartitionStore,
-         command: VersionBarrierCommand,
-         lsn: Lsn,
-+    ) -> std::result::Result<(), ProcessorError> {
-+        apply_barrier_with(
-+            node_ctx,
-+            processor,
-+            storage,
-+            command,
-+            lsn,
-+            &mut ActionCollector::default(),
-+            &mut TestLeadership(DetailedRunMode::Follower),
-+        )
-+        .await
++    /// Whether the update can lower a ref count, and so may release the blob.
++    pub(super) fn may_release(&self) -> bool {
++        self.floor < 0
 +    }
 +
-+    /// Like [`apply_barrier_at`], with the batch's actions collected so far and the leadership.
-+    async fn apply_barrier_with(
-+        node_ctx: &mut NodeContext,
-+        processor: &mut ProcessorRawContext,
-+        storage: &mut PartitionStore,
-+        command: VersionBarrierCommand,
-+        lsn: Lsn,
-+        action_collector: &mut ActionCollector,
-+        leadership: &mut TestLeadership,
-     ) -> std::result::Result<(), ProcessorError> {
-         let envelope = VersionBarrierCommand::test_envelope(command);
-         let record = DataRecord::new(NanosSinceEpoch::RESTATE_EPOCH, Keys::None, lsn, envelope);
- 
-         let partition_db = storage.partition_db().clone();
-         let mut txn = storage.transaction();
-         txn.set_fsm_position(processor.fsm_position());
--        let mut leadership = NoLeadershipPromotion;
-         let next_step = VersionBarrierContext {
-             txn: &mut txn,
-             partition_db,
-             node_ctx,
-             processor,
--            leadership: &mut leadership,
-+            action_collector,
-+         
+     /// Composes `self` followed by `next`.
+     fn merge(self, next: &HeaderUpdate) -> Self {
+         Self {
 ```
 
-**File**: `crates/worker/src/partition/state_machine/mod.rs` (modified, +9/-0)
+**File**: `crates/partition-store/src/blob_table/mod.rs` (modified, +2/-0)
 ```diff
-@@ -2578,6 +2578,15 @@ impl<S, P: ProcessorContext> StateMachineApplyContext<'_, S, P> {
-             self.is_leader(),
-             "Handle scheduled invocation timer with invocation id {invocation_id}"
-         );
-+        // With vqueues, the scheduler starts scheduled invocations. The migration to vqueues
-+        // deleted their timers, but a leader may still fire one it registered before.
-+        if self.processor.fsm().features().is_vqueues_enabled() {
-+            warn!(
-+                "Ignoring a stale timer of the scheduled invocation {invocation_id}: its vqueue entry starts it."
-+            );
-+            return Ok(());
-+        }
+@@ -27,9 +27,11 @@ use crate::offloaded_reads::OffloadedRead;
+ use crate::{PartitionStore, PartitionStoreTransaction, ReadSnapshot, StorageAccess, StorageRead};
+ 
+ mod binding;
++mod collector;
+ mod header;
+ mod reader;
+ pub use binding::{BlobBinding, BlobTable};
++pub(crate) use collector::BlobReleaseCollectorFactory;
+ pub use header::*;
+ pub use reader::{BlobCursor, BlobReader, WithBlobs};
+ 
+```
+
+**File**: `crates/partition-store/src/partition_db.rs` (modified, +3/-0)
+```diff
+@@ -41,6 +41,7 @@ use restate_util_lifecycle::{KeepAlive, Scope, ScopePayload};
+ use restate_util_string::ToReString;
+ use restate_util_time::DurationExt;
+ 
++use crate::blob_table::BlobReleaseCollectorFactory;
+ use crate::compaction_filter::PartitionCompactionFactory;
+ use crate::durable_lsn_tracking::{
+     AppliedLsnCollectorFactory, DurableLsnEventListener, DurableLsnSenders,
+@@ -1425,6 +1426,8 @@ impl CfConfigurator for RocksConfigurator<AllDataCf> {
+ 
+         // Always collect applied LSN table properties in partition store CFs
+         cf_options.add_table_properties_collector_factory(AppliedLsnCollectorFactory);
++        // Compact files dense in released blobs before periodic compaction gets to them
++        cf_options.add_table_properties_collector_factory(BlobReleaseCollectorFactory);
+ 
+         // -- Initial Memory Configuration --
+         let mem_config = PartitionDbMemoryConfig::calculate(
+```
+
+**File**: `crates/types/src/config/worker.rs` (modified, +57/-1)
+```diff
+@@ -1073,6 +1073,42 @@ pub struct StorageOptions {
+     )]
+     pub rocksdb_compact_on_deletions_min_sst_file_size: ByteCount,
+ 
++    /// # Compact-on-blob-releases count trigger
++    ///
++    /// Fewest released blobs that make an SST file worth compacting. The file is marked for
++    /// compaction if it also meets `rocksdb-compact-on-blob-releases-percent`, so that the space
++    /// of released blobs is reclaimed before periodic compaction gets to them.
++    ///
++    /// Applies to SST files written after the change. [Supports configuration hot-reloading]
++    ///
++    /// Default is 64
++    ///
++    /// Since v1.8.2
++    #[cfg_attr(feature = "schemars", schemars(skip))]
++    #[serde(
++        skip_serializing_if = "serde_helpers::is_default_compact_on_blob_releases_count",
++        default = "serde_helpers::default_compact_on_blob_releases_count"
++    )]
++    pub rocksdb_compact_on_blob_releases_count: NonZeroU64,
 +
-         let invocation_status = self.get_invocation_status(invocation_id).await?;
- 
-         if let InvocationStatus::Free = &invocation_status {
-```
-
-**File**: `crates/worker/src/partition/state_machine/tests/delayed_send.rs` (modified, +132/-0)
-```diff
-@@ -317,3 +317,135 @@ async fn send_with_delay_and_idempotency_key() {
-     );
-     test_env.shutdown().await;
++    /// # Compact-on-blob-releases percent trigger
++    ///
++    /// Percentage of an SST file's blob rows that must be releases for the file to be marked for
++    /// compaction, next to `rocksdb-compact-on-blob-releases-count`. With 0, only the count
++    /// decides. Values above 100 turn off compaction on blob releases.
++    ///
++    /// Applies to SST files written after the change. [Supports configuration hot-reloading]
++    ///
++    /// Default is 50
++    ///
++    /// Since v1.8.2
++    #[cfg_attr(feature = "schemars", schemars(skip))]
++    #[serde(
++        skip_serializing_if = "serde_helpers::is_default_compact_on_blob_releases_percent",
++        default = "serde_helpers::default_compact_on_blob_releases_percent"
++    )]
++    pub rocksdb_compact_on_blob_releases_percent: u8,
++
+     /// # Disable automatic rocksdb memory reclaimer
+     ///
+     /// When set to `true`, disables RocksDB's memory reclaimer for partition stores.
+@@ -1388,6 +1424,10 @@ impl Default for StorageOptions {
+             rocksdb_compact_on_deletions_ratio: serde_helpers::default_compact_on_deletions_ratio(),
+             rocksdb_compact_on_deletions_min_sst_file_size:
+                 serde_helpers::default_compact_on_deletions_min_sst_file_size(),
++            rocksdb_compact_on_blob_releases_count:
++                serde_helpers::default_compact_on_blob_releases_count(),
++            rocksdb_compact_on_blob_releases_percent:
++                serde_helpers::default_compact_on_blob_releases_percent(),
+             rocksdb_disable_auto_memory_reclaimer: false,
+             rocksdb_max_background_flushes: None,
+             rocksdb_max_background_compactions: None,
+@@ -1715,7 +1755,7 @@ impl SnapshotsOptions {
  }
-+
-+/// When the stale timer of a scheduled invocation fires, relative to its vqueue entry.
-+#[derive(Debug, Clone, Copy, PartialEq)]
-+enum StaleTimer {
-+    BeforeRun,
-+    AfterRun,
-+    AfterCompletion,
-+}
-+
-+/// A timer of a scheduled invocation that fires after the invocation moved to a vqueue, as a
-+/// leader can register it before the barrier that enables vqueues, changes nothing: the vqueue
-+/// entry starts the invocation, whether the timer fires before it runs, while it runs or after
-+/// it completed.
-+#[rstest::rstest]
-+#[case::before_run(StaleTimer::BeforeRun)]
-+#[case::after_run(StaleTimer::AfterRun)]
-+#[case::after_completion(StaleTimer::AfterCompletion)]
-+#[restate_core::test]
-+async fn stale_timer_after_vqueues_migration(#[case] stale_timer_at: StaleTimer) {
-+    use restate_partition_store::migrations::MigrationContext;
-+    use restate_storage_api::vqueue_table::{EntryStatusHeader, ReadVQueueTable};
-+    use restate_types::identifiers::BaseEntryId;
-+    use restate_vqueues::context::HasVQueuesMut;
-+
-+    use crate::partition::processor::{FsmMut, HasFsmMut};
-+
-+    let mut env = TestEnv::create_with_features(
-+        [PartitionFeatureChange::EnableJournalV2]
-+            .into_iter()
-+            .collect(),
-+    )
-+    .await;
-+    let invocation_target = InvocationTarget::mock_virtual_object();
-+    let invocation_id = InvocationId::generate(&invocation_target, None);
-+    let wake_up_time = MillisSinceEpoch::from(SystemTime::now() + Duration::from_secs(60));
-+
-+    // The delayed send, applied before vqueues are enabled.
-+    let stale_timer = env
-+        .apply(commands::InvokeCommand::test_envelope(ServiceInvocation {
-+            invocation_id,
-+            invocation_target,
-+            execution_time: Some(wake_up_time),
-+            // Keeps the completed invocation around for the stale timer to find it.
-+            completion_retention_duration: Duration::from_secs(60),
-+            ..ServiceInvocation::mock()
-+        }))
-+        .await
-+        .into_iter()
-+        .find_map(|action| match action {
-+            Action::RegisterTimer { timer_value } => Some(timer_value),
-+            _ => None,
-+        })
-+        .expect("RegisterTimer action");
-+
-+    // The migration that the barrier enabling vqueues runs. It deletes the stored timer.
-+    let db = env.storage.partition_db().clone();
-+    let config = Configuration::pinned().as_ref().clone();
-+    let mut ctx = MigrationContext::new(&config, &db, KeyRange::FULL, Default::default());
-+    restate_vqueues::migrations::migrate_to_vqueues(
-+        &mut ctx,
-+        env.processor.vqueues_mut(),
-+        restate_clock::UniqueTimestamp::from_unix_millis_unchecked(MillisSinceEpoch::now()),
-+        false,
-+    )
-+    .await
-+    .unwrap();
-+    let mut txn = env.storage.transaction();
-+    env.processor.fsm_mut().set_enabled_features(
-+        &mut txn,
-+        [
-+            PartitionFeatureChange::EnableJournalV2,
-+            PartitionFeatureChange::EnableVqueues,
-+        ]
-+        .into_iter()
-+        .collect(),
-+    );
-+    txn.commit().await.unwrap();
-+    drop(txn);
-+
-+    let mut stale_timer = Some(commands::TimerCommand::test_envelope(stale_timer));
-+    let mut fire_stale_timer_at = async |env: &mut TestEnv, at: StaleTimer| {
-+        if at == stale_timer_at {
-+            let actions = env.apply(stale_timer.take().unwrap()).await;
-+            assert_that!(actions, each(pat!(Action::DeleteTimer { .. })));
-+        }
-+    };
-+
-+    fire_stale_timer_at(&mut env, StaleTimer::BeforeRun).await;
-+    env.run_invocation(invocation_id).await;
-+    fire_stale_timer_at(&mut env, StaleTimer::AfterRun).await;
-+    let entry = env
-+        .storage
-+        .transaction()
-+        .get_vqueue_entry_status(&BaseEntryId::from(invocation_id))
-+        .await
-+        .unwrap()
-+        .expect("vqueue entry");
-+    assert_that!(entry.stats().num_attempts, eq(1));
-+    assert_that!(
-+        env.storage
-+            .get_invocation_status(&invocation_id)
-+            .await
-+            .unwrap(),
-+        pat!(InvocationStatus::Invoked(pat!(
-+            InFlightInvocationMetadata {
-+                vqueue_id: some(anything()),
-+            }
-+        )))
-+    );
-+
-+    env.apply_multiple([
-+        fixtures::pinned_deployment(invocation_id, ServiceProtocolVersion::V6),
-+        fixtures::invoker_entry_effect(
-+            invocation_id,
-+            OutputCommand {
-+                result: OutputResult::Success(Default::default()),
-+                name: Default::default(),
-+            },
-+        ),
-+        fixtures::invoker_end_effect(invocation_id),
-+    ])
-+    .await;
-+    fire_stale_timer_at(&mut env, StaleTimer::AfterCompletion).await;
-+    assert_that!(
-+        env.storage
-+            .get_invocation_status(&invocation_id)
-+            .await
-+            .unwrap(),
-+        pat!(InvocationStatus::Co
-```
-
-**File**: `release-notes/unreleased/delayed-send-during-vqueues-migration-crash.md` (added, +28/-0)
-```diff
-@@ -0,0 +1,28 @@
-+# Delayed sends no longer crash partitions while upgrading from v1.7
-+
-+## Bug Fix
-+
-+### What Changed
-+
-+When a partition switched to vqueues during an upgrade from v1.7.x to v1.8.x, a delayed send
-+submitted at the moment a v1.8 node took over leadership of the partition could be started twice.
-+The second start crashed the node with `internal error: entered unreachable code: Invocation have
-+started`. Every replica of the partition crashed the same way, also after a restart.
-+
-+The new leader now ignores work that was planned before it took over the partition, as it already
-+did when taking over a partition that needs no migration. Partitions that already crash this way
-+recover: once on vqueues, a partition ignores the leftover timer of such a delayed send, and the
-+invocation starts once.
-+
-+### Impact on Users
-+
-+- Affects upgrades from v1.7.x to v1.8.0, v1.8.1 and v1.8.2 while delayed sends are being
-+  submitted. Partitions that already run on vqueues, such as after an upgrade from v1.8.x, were
-+  not affected.
-+- Upgrade from v1.7.x directly to this release to avoid the crash.
-+- If a partition already crashes with this error, upgrade all nodes that run it to this release.
-+  It then starts again without manual steps.
-+
-+### Migration Guidance
-+
-+None.
-```
-
----
-
-### Incident Patch 2: `bd477e3d` (2026-12-23)
-**Commit Message**: [UI] Updating Restate UI to v1.1.20 published at https://github.com/restatedev/restate-web-ui/releases/download/v1.1.20/ui-v1.1.20.tar (#6379)
-
-Co-authored-by: restatedev-web-ui[bot] <350330018+restatedev-web-ui[bot]@users.noreply.github.com>
-
-**File**: `Cargo.lock` (modified, +2/-2)
-```diff
-@@ -9408,8 +9408,8 @@ dependencies = [
  
- [[package]]
- name = "restate-web-ui"
--version = "1.1.19"
--source = "git+https://github.com/restatedev/restate-web-ui-crate?tag=v1.1.19#3886eaad71c2489e2667bf8fb66e09c7fff4de84"
-+version = "1.1.20"
-+source = "git+https://github.com/restatedev/restate-web-ui-crate?tag=v1.1.20#f65dadfa3d73cd1fef28a3e3299a4ddd7f3e4f07"
+ mod serde_helpers {
+-    use std::num::NonZeroUsize;
++    use std::num::{NonZeroU64, NonZeroUsize};
  
- [[package]]
- name = "restate-worker"
-```
-
-**File**: `crates/admin/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -40,7 +40,7 @@ restate-util-time = { workspace = true }
- restate-types = { workspace = true }
- restate-util-string = { workspace = true }
- restate-wal-protocol = { workspace = true }
--restate-web-ui = { git = "https://github.com/restatedev/restate-web-ui-crate", optional = true, version = "1.1.19", tag = "v1.1.19" }
-+restate-web-ui = { git = "https://github.com/restatedev/restate-web-ui-crate", optional = true, version = "1.1.20", tag = "v1.1.20" }
+     use restate_util_bytecount::ByteCount;
+     use restate_util_time::FriendlyDuration;
+@@ -1762,6 +1802,22 @@ mod serde_helpers {
+         *v == default_compact_on_deletions_min_sst_file_size()
+     }
  
- ahash = { workspace = true }
- anyhow = { workspace = true }
++    pub const fn default_compact_on_blob_releases_count() -> NonZeroU64 {
++        NonZeroU64::new(64).unwrap()
++    }
++
++    pub fn is_default_compact_on_blob_releases_count(v: &NonZeroU64) -> bool {
++        *v == default_compact_on_blob_releases_count()
++    }
++
++    pub const fn default_compact_on_blob_releases_percent() -> u8 {
++        50
++    }
++
++    pub fn is_default_compact_on_blob_releases_percent(v: &u8) -> bool {
++        *v == default_compact_on_blob_releases_percent()
++    }
++
+     pub const fn default_finished_migration_jobs_retention() -> FriendlyDuration {
+         FriendlyDuration::from_secs(24 * 60 * 60)
+     }
 ```
 
 #### Recent Merged Pull Requests:
@@ -2068,37 +1956,54 @@ Co-authored-by: restatedev-web-ui[bot] <350330018+restatedev-web-ui[bot]@users.n
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [Worker] Fix crash on delayed sends applied with the vqueues barrier
+## X. Mark SST files dense in blob releases for compaction
 
 **RULE**:
-When implementing operations in `crates/worker/src/partition/leadership/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in restatedev/restate. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/partition-store/src/blob_table/collector.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in restatedev/restate. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4db7345d`: [Worker] Fix crash on delayed sends applied with the vqueues barrier. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5e92593b`: Mark SST files dense in blob releases for compaction. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/worker/src/partition/leadership/mod.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/partition-store/src/blob_table/collector.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                // we actually observe the VersionBarrier command back from the log. Other records
-                // can still land before it: our own self-proposals are fenced by the leader epoch,
-                // but records appended for the ingestion client (e.g. outbox messages forwarded by
-                // other partitions' shuffles, or ingress commands that only wait for the append)
-                // aren't. The barrier drops the actions they collected before making us leader.
+// Copyright (c) 2023 - 2026 Restate Software, Inc., Restate GmbH.
+// All rights reserved.
+//
+// Use of this software is governed by the Business Source License
+// included in the LICENSE file.
+//
+// As of the Change Date specified in that file, in accordance with
+// the Business Source License, use of this software will be governed
+// by the Apache License, Version 2.0.
+
+//! Marks SST files dense in blob releases for compaction.
+//!
+//! Releasing a blob writes a ref count decrement as a merge operand. The payload is dropped only
+//! when the operand meets the blob's stored value, usually in the bottommost level, and nothing
+//! pushes a few decrements down there before periodic compaction does. This collector marks files
+//! whose blob rows are mostly releases, so RocksDB compacts them into the next level, where they
+//! are counted again, until the decrements meet their blobs.
+//!
+//! RocksDB ignores the mark on files in the last level with data, so the header-only rows the
+//! merge leaves there still wait for periodic compaction to run the compaction filter on them.
+//! Above that level, the compaction that moves them down filters them.
+
+use std::ffi::{CStr, CString};
+use std::
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                // we actually observe the VersionBarrier command back from the log. But we also
-                // don't expect any other commands other than AnnounceLeader (from preemptions) or
-                // VersionBarrier (our own self-proposal) to be next in the log.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4db7345d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5e92593b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

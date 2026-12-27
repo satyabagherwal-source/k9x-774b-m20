@@ -22241,3 +22241,5 @@
 | `CYCLE-20261227-ZAXS` | `2026-12-27T20:02:50.272Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`cabb90b0...`) |
 | `CYCLE-2026-12-27-PROJ-EVOLVE` | `2026-12-27T20:03:36.239Z` | `fabio-rovai-open-ontologies` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-I-DB272CA8` [Domain I] | Yes (`46023db7...`) |
 | `CYCLE-2026-12-27-PROJ-EVOLVE` | `2026-12-27T20:04:28.371Z` | `nucleoidai-nucleoid` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-C1BB1715` [Domain D] | Yes (`df7c2178...`) |
+| `CYCLE-20261227-II8W` | `2026-12-27T20:17:46.208Z` | `autotrust/GEV-26B-Decide` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-gev-26b-decide-learnings.md` | Yes (`b03b4a5b...`) |
+| `CYCLE-20261227-IJUT` | `2026-12-27T20:17:48.293Z` | `restatedev/restate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16187` | Yes (`4e3eebf1...`) |

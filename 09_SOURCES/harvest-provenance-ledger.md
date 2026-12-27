@@ -22274,3 +22274,5 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `e8481f42` | Multi-dimensional audit evidence | 2026-12-27T20:02:50.279Z |
 | `learn-dom-i-db272ca8` | `project://fabio-rovai-open-ontologies` | `7805bf34` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md` | 2026-12-27T20:03:36.239Z |
 | `learn-dom-d-c1bb1715` | `project://nucleoidai-nucleoid` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | 2026-12-27T20:04:28.371Z |
+| `learn-huggingface-autotrust-gev-26b-decide` | `https://huggingface.co/autotrust/GEV-26B-Decide` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-27T20:17:46.216Z |
+| `learn-github-restatedev-restate` | `https://github.com/restatedev/restate` | `5e92593b` | Multi-dimensional audit evidence | 2026-12-27T20:17:48.299Z |

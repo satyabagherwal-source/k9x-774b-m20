@@ -105,8 +105,8 @@
     "sourceUrl": "https://huggingface.co/autotrust/GEV-26B-Decide",
     "sourceVersion": "hf-autotrust-gev-26b-decide",
     "license": "Open-Source",
-    "contentHash": "af5f1f949fb6d64597dea71ba9c1b176c1ae917b7f40b1f35f2ae4f4b2f1800e",
-    "lastHarvestedAt": "2026-12-24T20:55:01.432Z",
+    "contentHash": "b03b4a5b36ea044d75fd73117e77b753ab7a9cacb3269386992339640b9eff08",
+    "lastHarvestedAt": "2026-12-27T20:17:46.216Z",
     "learningId": "learn-huggingface-autotrust-gev-26b-decide"
   },
   "hf-convaiinnovations-laya": {
@@ -6983,10 +6983,10 @@
     "repository": "restatedev/restate",
     "platform": "github",
     "sourceUrl": "https://github.com/restatedev/restate",
-    "sourceVersion": "4db7345d",
+    "sourceVersion": "5e92593b",
     "license": "NOASSERTION",
-    "contentHash": "b1aa9ec77256b1897c99102500d2bf78338daf9e6a5629296d8bf0d490ab1fea",
-    "lastHarvestedAt": "2026-12-24T22:49:24.214Z",
+    "contentHash": "4e3eebf1cb040bdc36494d84bd7f361a9afcff0b7b6221e7792e14b03ef240e7",
+    "lastHarvestedAt": "2026-12-27T20:17:48.299Z",
     "learningId": "learn-github-restatedev-restate"
   },
   "kong-kubernetes-ingress-controller": {

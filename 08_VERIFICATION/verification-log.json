@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261224-1ZHZ",
-    "timestamp": "2026-12-24T23:29:51.863Z",
-    "repository": "NativeScript/NativeScript",
-    "learningId": "learn-github-nativescript-nativescript",
-    "contentHash": "73631a7869e046ff192b2da1696bc4603d471412ee14db8ded7b1917c781033f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-269X",
-    "timestamp": "2026-12-24T23:30:00.645Z",
-    "repository": "rerun-io/rerun",
-    "learningId": "learn-github-rerun-io-rerun",
-    "contentHash": "41f01381908e8147ed3c9c20a20b0e723165e9fdbb5aaa1cb7a3f25eca173170",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261224-IOSJ",
     "timestamp": "2026-12-24T23:42:51.139Z",
     "repository": "LoyalAI/Underdog-Saluki-27B-1.0",
@@ -7492,6 +7462,36 @@
     "contentHash": "cabb90b0bf3d3d16a63c678a7f0a8c04d8db01de5f730083b0f576d7cdaf45c0",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-II8W",
+    "timestamp": "2026-12-27T20:17:46.208Z",
+    "repository": "autotrust/GEV-26B-Decide",
+    "learningId": "learn-huggingface-autotrust-gev-26b-decide",
+    "contentHash": "b03b4a5b36ea044d75fd73117e77b753ab7a9cacb3269386992339640b9eff08",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-IJUT",
+    "timestamp": "2026-12-27T20:17:48.293Z",
+    "repository": "restatedev/restate",
+    "learningId": "learn-github-restatedev-restate",
+    "contentHash": "4e3eebf1cb040bdc36494d84bd7f361a9afcff0b7b6221e7792e14b03ef240e7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-27T20:04:31.580Z",
+  "last_updated": "2026-12-27T20:18:03.308Z",
   "total_verified_learnings": 9429,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41695,
+  "total_items": 41697,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "1ea67ae44847faa16463283bd72f5c63052277bcd78c755184b9c19c67a9d200",
+      "content_hash": "2c35ab3cdb1196be5f39c7ad39454659609b1e040411bdb154089413541aae98",
       "domain_letter": "D",
-      "persisted_at": "2026-12-27T18:33:37.392Z"
+      "persisted_at": "2026-12-27T20:18:02.937Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "3fc62008044db915558aa29a005ea74994bb39838377fc236af09b5d31216a69",
+      "content_hash": "f429ec849f173fcb9b44e2a767b968d99628ff1017ce229926ffd0e5cacb97d7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T18:33:37.809Z"
+      "persisted_at": "2026-12-27T20:18:03.308Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -233639,8 +233639,8 @@
       "slug": "restatedev-restate",
       "platform": "github",
       "source_url": "https://github.com/restatedev/restate",
-      "source_version": "4db7345d",
-      "content_hash": "b1aa9ec77256b1897c99102500d2bf78338daf9e6a5629296d8bf0d490ab1fea",
+      "source_version": "5e92593b",
+      "content_hash": "4e3eebf1cb040bdc36494d84bd7f361a9afcff0b7b6221e7792e14b03ef240e7",
       "dossier_path": "07_PROJECT_LEARNING/restatedev-restate-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/restatedev-restate-learnings.md",
       "promoted_rules": [
@@ -233793,6 +233793,11 @@
           "number": 15819,
           "title": "[Worker] Fix crash on delayed sends applied with the vqueues barrier",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16187,
+          "title": "Mark SST files dense in blob releases for compaction",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -233800,7 +233805,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T22:49:23.581Z",
+      "verified_at": "2026-12-27T20:17:47.783Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -233894,10 +233899,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-restatedev-restate-architecture-intelligence-restatedev-restate-core-invariants.md",
       "title": "Architecture Intelligence: restatedev/restate Core Invariants",
       "repository": "restatedev/restate",
-      "source_version": "4db7345d",
-      "content_hash": "c6344c4e0ff44347fdc35af7637c5b8523bd28832d8bb85f4a0fa8ffecd335f6",
+      "source_version": "5e92593b",
+      "content_hash": "ad978a316cae7df2900970c6fd6c9fdf39b310ec526b92c98e77f829bf3d95de",
       "domain_letter": "G",
-      "persisted_at": "2026-12-24T22:49:25.307Z"
+      "persisted_at": "2026-12-27T20:17:49.145Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-restatedev-restate": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-restatedev-restate",
@@ -233918,10 +233923,10 @@
       "relative_path": "08_VERIFICATION/restatedev-restate-verification-protocol-empirical-defect-shield-for-restatedev-.md",
       "title": "Verification Protocol: Empirical Defect Shield for restatedev/restate",
       "repository": "restatedev/restate",
-      "source_version": "4db7345d",
-      "content_hash": "c2c8f6b79506011e95e989903db08deb7db8307bc2fc8065e8cdaad3ff9a6d43",
+      "source_version": "5e92593b",
+      "content_hash": "4821e5b1be0ed90f20daec7a6ea199642fcf6b1013ad5348751dcb3516de1f01",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T22:49:25.879Z"
+      "persisted_at": "2026-12-27T20:17:49.543Z"
     },
     "domain_intelligence-architecture-intelligence-restatedev-restate-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-restatedev-restate-learnings-core-invariants",
@@ -233931,9 +233936,9 @@
       "title": "Architecture Intelligence: restatedev-restate-learnings Core Invariants",
       "repository": "restatedev-restate-learnings",
       "source_version": "HEAD",
-      "content_hash": "33d4da2d6e2cb237144c84c53588311737b6b0a571bca3bb6aeb311212adfc9a",
+      "content_hash": "cbb17ffee5303b07370d0d706f887df1b35939cdd4cbe016abffb728ef500337",
       "domain_letter": "G",
-      "persisted_at": "2026-12-24T22:49:47.289Z"
+      "persisted_at": "2026-12-27T20:17:59.356Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-restatedev-restate-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-restatedev-restate-learnings",
@@ -233955,9 +233960,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for restatedev-restate-learnings",
       "repository": "restatedev-restate-learnings",
       "source_version": "HEAD",
-      "content_hash": "2e34c173f1b4f06c9d1cff1a456134752cc5df4984cb11040fdbe6f1be062f1e",
+      "content_hash": "90839cb025d8487844f5f7a38f658fcb713e1f12bd32cb195f7e73865b402f4c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T22:49:47.762Z"
+      "persisted_at": "2026-12-27T20:17:59.753Z"
     },
     "candidate_directive-dual-ar-state-decoupling-invariant": {
       "item_id": "candidate_directive-dual-ar-state-decoupling-invariant",
@@ -247609,7 +247614,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/autotrust/GEV-26B-Decide",
       "source_version": "hf-autotrust-gev-26b-decide",
-      "content_hash": "af5f1f949fb6d64597dea71ba9c1b176c1ae917b7f40b1f35f2ae4f4b2f1800e",
+      "content_hash": "b03b4a5b36ea044d75fd73117e77b753ab7a9cacb3269386992339640b9eff08",
       "dossier_path": "07_PROJECT_LEARNING/hf-autotrust-gev-26b-decide-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-autotrust-gev-26b-decide-learnings.md",
       "promoted_rules": [
@@ -247634,7 +247639,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T20:55:00.931Z",
+      "verified_at": "2026-12-27T20:17:45.715Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -247651,9 +247656,9 @@
       "title": "Research & Knowledge Intelligence: autotrust/GEV-26B-Decide Core Invariants",
       "repository": "autotrust/GEV-26B-Decide",
       "source_version": "hf-autotrust-gev-26b-decide",
-      "content_hash": "35bd6b61c4f65d56fd74a060aaa05638e0963686ef8d456db61777d6d7d8ebde",
+      "content_hash": "58008066bcbab7b777fd22215ea38e27e616beec7895249b5e3e7102d57819c4",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T20:55:01.990Z"
+      "persisted_at": "2026-12-27T20:17:46.662Z"
     },
     "domain_intelligence-technical-construction-intelligence-oven-sh-bun-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-oven-sh-bun-learnings-core-invariants",
@@ -247687,9 +247692,9 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-gev-26b-decide-learnings Core Invariants",
       "repository": "hf-autotrust-gev-26b-decide-learnings",
       "source_version": "HEAD",
-      "content_hash": "413f396fd6286c006c5d5ffcc32092eeab7935c5ebca7ac3baabdf65f0468239",
+      "content_hash": "7b47efa797371ef17f4d62c75ee15afe43673cab33c1b6e4b492cc9ffb01817d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T20:56:33.079Z"
+      "persisted_at": "2026-12-27T20:18:00.603Z"
     },
     "learn-huggingface-google-embeddinggemma-2": {
       "learning_id": "learn-huggingface-google-embeddinggemma-2",
@@ -276192,9 +276197,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "a736117bb4c3cc08a01d8b4f72a5619653e6aba8f27abcc53ee894d190fdc504",
+      "content_hash": "10a57d990d390f3cc9f96bc615864ee69f66e6b93c724a5c5adaa6a59fd73129",
       "domain_letter": "D",
-      "persisted_at": "2026-12-27T18:33:36.943Z"
+      "persisted_at": "2026-12-27T20:18:02.544Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -574105,13 +574110,13 @@
       "item_id": "candidate_directive-index-skip-password-protected-pdfs-and-unsupported-security-handlers",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-SJX5-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-IUJH-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
       "title": "index): skip password-protected PDFs and unsupported security handlers",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "01a99a7615cc6f51872a2690f3fe267468ff4ec67f8b9310fbf693971eb0870c",
+      "content_hash": "783d28a5ecf8609a30c3ad76c69649cd416f93c636ee6731d983b34a88fceee5",
       "domain_letter": "D",
-      "persisted_at": "2026-12-27T18:33:36.474Z"
+      "persisted_at": "2026-12-27T20:18:02.142Z"
     },
     "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes": {
       "item_id": "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes",
@@ -587637,6 +587642,32 @@
       "content_hash": "42025571d5e2ce1da6dfde9f8415c563f7ead92bfdc11204c8be0499ce346e85",
       "domain_letter": "I",
       "persisted_at": "2026-12-27T20:03:39.077Z"
+    },
+    "rule-16187": {
+      "learning_id": "rule-16187",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16187,
+      "title": "Mark SST files dense in blob releases for compaction",
+      "source_url": "https://github.com/restatedev/restate",
+      "source_version": "5e92593b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-27T20:17:47.783Z"
+    },
+    "candidate_directive-mark-sst-files-dense-in-blob-releases-for-compaction": {
+      "item_id": "candidate_directive-mark-sst-files-dense-in-blob-releases-for-compaction",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IS3W-mark-sst-files-dense-in-blob-releases-for-compaction.md",
+      "title": "Mark SST files dense in blob releases for compaction",
+      "repository": "restatedev-restate-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9d4334539fdd2891c4aea51cf1a248a3c9f39ba3c0e272fa3a2751fedd37322d",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-27T20:17:58.990Z"
     }
   },
   "ai-builder-brain": {

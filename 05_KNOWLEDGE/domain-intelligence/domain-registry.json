@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-27T20:04:31.109Z",
+  "last_updated": "2026-12-27T20:18:02.544Z",
   "total_records": 4904,
   "domains": {
     "A": {
@@ -16362,8 +16362,8 @@
       "title": "Architecture Intelligence: restatedev/restate Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-restatedev-restate-architecture-intelligence-restatedev-restate-core-invariants.md",
       "repository": "restatedev/restate",
-      "content_hash": "c6344c4e0ff44347fdc35af7637c5b8523bd28832d8bb85f4a0fa8ffecd335f6",
-      "created_at": "2026-12-24T22:49:25.307Z"
+      "content_hash": "ad978a316cae7df2900970c6fd6c9fdf39b310ec526b92c98e77f829bf3d95de",
+      "created_at": "2026-12-27T20:17:49.145Z"
     },
     "DOM-H-948029CF": {
       "record_id": "DOM-H-948029CF",
@@ -16439,8 +16439,8 @@
       "title": "Architecture Intelligence: restatedev-restate-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-restatedev-restate-learnings-architecture-intelligence-restatedev-restate-learni.md",
       "repository": "restatedev-restate-learnings",
-      "content_hash": "33d4da2d6e2cb237144c84c53588311737b6b0a571bca3bb6aeb311212adfc9a",
-      "created_at": "2026-12-24T22:49:47.289Z"
+      "content_hash": "cbb17ffee5303b07370d0d706f887df1b35939cdd4cbe016abffb728ef500337",
+      "created_at": "2026-12-27T20:17:59.356Z"
     },
     "DOM-H-C33FF226": {
       "record_id": "DOM-H-C33FF226",
@@ -19561,8 +19561,8 @@
       "title": "Research & Knowledge Intelligence: autotrust/GEV-26B-Decide Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-gev-26b-decide-research-knowledge-intelligence-autotrust-gev-26b-de.md",
       "repository": "autotrust/GEV-26B-Decide",
-      "content_hash": "35bd6b61c4f65d56fd74a060aaa05638e0963686ef8d456db61777d6d7d8ebde",
-      "created_at": "2026-12-24T20:55:01.990Z"
+      "content_hash": "58008066bcbab7b777fd22215ea38e27e616beec7895249b5e3e7102d57819c4",
+      "created_at": "2026-12-27T20:17:46.662Z"
     },
     "DOM-D-23D3BE33": {
       "record_id": "DOM-D-23D3BE33",
@@ -19663,8 +19663,8 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-gev-26b-decide-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-gev-26b-decide-learnings-research-knowledge-intelligence-hf-autotru.md",
       "repository": "hf-autotrust-gev-26b-decide-learnings",
-      "content_hash": "413f396fd6286c006c5d5ffcc32092eeab7935c5ebca7ac3baabdf65f0468239",
-      "created_at": "2026-12-24T20:56:33.079Z"
+      "content_hash": "7b47efa797371ef17f4d62c75ee15afe43673cab33c1b6e4b492cc9ffb01817d",
+      "created_at": "2026-12-27T20:18:00.603Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-embeddinggemma-2-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-embeddinggemma-2-core-invariants",
@@ -26075,8 +26075,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "a736117bb4c3cc08a01d8b4f72a5619653e6aba8f27abcc53ee894d190fdc504",
-      "created_at": "2026-12-27T18:33:36.943Z"
+      "content_hash": "10a57d990d390f3cc9f96bc615864ee69f66e6b93c724a5c5adaa6a59fd73129",
+      "created_at": "2026-12-27T20:18:02.544Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
