@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-27T17:14:54.007Z",
+  "last_updated": "2026-12-27T17:42:59.681Z",
   "total_records": 4902,
   "domains": {
     "A": {
@@ -13306,11 +13306,11 @@
     "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-paraphrase-multilingual": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-paraphrase-multilingual",
       "domain_letter": "D",
-      "title": "Research & Knowledge Intelligence: hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings-researc.md",
-      "repository": "hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings",
-      "content_hash": "04e45fcf5da6d005c6fae20c6ec6dd521842b4f44f5039c2af5f4b6203f9fc32",
-      "created_at": "2026-12-27T00:05:19.791Z"
+      "title": "Research & Knowledge Intelligence: hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings-researc.md",
+      "repository": "hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings",
+      "content_hash": "2bbed6bb234b0bacd5502dd6b3bc72d7ecfc88ac147aaa1fecb827e6f4f3472e",
+      "created_at": "2026-12-27T17:42:54.625Z"
     },
     "domain_intelligence-content-information-intelligence-temporalio-temporal-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-temporalio-temporal-learnings-core-invariants",
@@ -18734,8 +18734,8 @@
       "title": "Research & Knowledge Intelligence: sentence-transformers/paraphrase-multilingual-mpnet-base-v2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-research-knowledg.md",
       "repository": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
-      "content_hash": "462feec8b6b15d5083c3be9da0eb8aab00fafd74368720ab4c253a4acb6e215d",
-      "created_at": "2026-12-24T18:49:23.608Z"
+      "content_hash": "adcf601fa7325b7cc7f1559f270672ad2b77dd3cd37c6e15ee45075ac0a431a3",
+      "created_at": "2026-12-27T17:42:32.377Z"
     },
     "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-core-invariants",
@@ -21180,8 +21180,8 @@
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "content_hash": "0f49ac0551cc9a548aca211f8377043c8f936b0e3cc12f3938c2d744a257f9ae",
-      "created_at": "2026-12-23T02:32:22.112Z"
+      "content_hash": "11c15488e1b686d5affe7ff6e556332fe83a54eb79fa293b717b51107aec20dc",
+      "created_at": "2026-12-27T17:42:49.827Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -30792,8 +30792,8 @@
       "title": "Architecture Intelligence: bitterbot-ai-bitterbot-desktop-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-learnings-architecture-intelligence-bitterbot-ai-.md",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
-      "content_hash": "5dfc6ba4bdcdd0b9d1eef483a3b8eb3bec676f7e9a08d361299696707fed555a",
-      "created_at": "2026-12-23T02:32:29.747Z"
+      "content_hash": "2200fdb21f198a4e618bea97b2b1410a2914e9ff226a75b075417991eb97c257",
+      "created_at": "2026-12-27T17:42:59.681Z"
     },
     "domain_intelligence-research-knowledge-intelligence-lodestones-kromoss-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-lodestones-kromoss-core-invariants",
@@ -82803,8 +82803,8 @@
       "title": "Architecture Intelligence: bee-san/Ciphey Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bee-san-ciphey-architecture-intelligence-bee-san-ciphey-core-invariants.md",
       "repository": "bee-san/Ciphey",
-      "content_hash": "d2bdcd390c9b30ccb14cab3b71640a9da9c781e657e538c05b611103592b16b0",
-      "created_at": "2026-12-27T05:20:52.678Z"
+      "content_hash": "e8e3fce27cf2833d2c9a9e6fdf0d40191c17382f494956ee8cd656e411fa40c1",
+      "created_at": "2026-12-27T17:42:44.548Z"
     },
     "domain_intelligence-architecture-intelligence-bee-san-ciphey-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-bee-san-ciphey-learnings-core-invariants",
@@ -82812,8 +82812,8 @@
       "title": "Architecture Intelligence: bee-san-ciphey-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bee-san-ciphey-learnings-architecture-intelligence-bee-san-ciphey-learnings-core.md",
       "repository": "bee-san-ciphey-learnings",
-      "content_hash": "14fe4e7d24ea0aaf63cf0f62d939e44108e818d4ba70ed0fa1128594cb10c8c6",
-      "created_at": "2026-12-27T05:21:08.681Z"
+      "content_hash": "111c2da816c56861459897c3449b00a6c1173d2c59bbef22a900ffb238f69736",
+      "created_at": "2026-12-27T17:42:56.834Z"
     },
     "DOM-L-969D98A4": {
       "record_id": "DOM-L-969D98A4",

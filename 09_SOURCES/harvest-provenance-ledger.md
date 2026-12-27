@@ -22249,3 +22249,6 @@ Every entry in this ledger must capture:
 | `learn-github-kotest-kotest` | `https://github.com/kotest/kotest` | `92c1a305` | Multi-dimensional audit evidence | 2026-12-27T17:14:32.087Z |
 | `learn-github-chrispybacon-dev-dockflare` | `https://github.com/ChrispyBacon-dev/DockFlare` | `e0f1f0b2` | Multi-dimensional audit evidence | 2026-12-27T17:14:36.140Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `4ba0a5a7` | Multi-dimensional audit evidence | 2026-12-27T17:14:42.410Z |
+| `learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2` | `https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2` | `hf-sentenc` | Multi-dimensional audit evidence | 2026-12-27T17:42:31.798Z |
+| `learn-github-bee-san-ciphey` | `https://github.com/bee-san/Ciphey` | `3f3d9519` | Multi-dimensional audit evidence | 2026-12-27T17:42:43.511Z |
+| `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `c55232c6` | Multi-dimensional audit evidence | 2026-12-27T17:42:48.784Z |

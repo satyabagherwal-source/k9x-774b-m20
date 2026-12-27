@@ -22216,3 +22216,6 @@
 | `CYCLE-20261227-YV4H` | `2026-12-27T17:14:32.081Z` | `kotest/kotest` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16173` | Yes (`06e8a050...`) |
 | `CYCLE-20261227-YY92` | `2026-12-27T17:14:36.134Z` | `ChrispyBacon-dev/DockFlare` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8545` | Yes (`4517556f...`) |
 | `CYCLE-20261227-Z338` | `2026-12-27T17:14:42.404Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16174` | Yes (`eae506be...`) |
+| `CYCLE-20261227-YV73` | `2026-12-27T17:42:31.791Z` | `sentence-transformers/paraphrase-multilingual-mpnet-base-v2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings.md` | Yes (`0e2c0a9a...`) |
+| `CYCLE-20261227-Z48H` | `2026-12-27T17:42:43.505Z` | `bee-san/Ciphey` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16175` | Yes (`3eb52135...`) |
+| `CYCLE-20261227-Z8AY` | `2026-12-27T17:42:48.778Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16176` | Yes (`312af47f...`) |

@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261224-FXCI",
-    "timestamp": "2026-12-24T21:20:44.178Z",
-    "repository": "canberkkkkkk/ema-lightning",
-    "learningId": "learn-huggingface-canberkkkkkk-ema-lightning",
-    "contentHash": "571dd7d1e817952758f86a58fa32bc420299af13a871c2921b53e47c786560a7",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-G8KR",
-    "timestamp": "2026-12-24T21:20:58.731Z",
-    "repository": "tickernelz/opencode-mem",
-    "learningId": "learn-github-tickernelz-opencode-mem",
-    "contentHash": "3a6e0b28c42d25b6db1234165e00b24ed775e1a52987126a141b3a464d35ba68",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-8QGC",
-    "timestamp": "2026-12-24T21:43:08.268Z",
-    "repository": "unsloth/embeddinggemma-2-GGUF",
-    "learningId": "learn-huggingface-unsloth-embeddinggemma-2-gguf",
-    "contentHash": "89fc596adb693953ad7ce6aa65cdd41a391cb580bad745c0df8367ad23d27c8d",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261224-93CC",
     "timestamp": "2026-12-24T21:43:24.972Z",
     "repository": "Tencent-TDS/KuiklyUI",
@@ -7490,6 +7445,51 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "eae506be8929759d3cf714269d71aeb597b766a420d2f168a43f1def8250c080",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-YV73",
+    "timestamp": "2026-12-27T17:42:31.791Z",
+    "repository": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+    "learningId": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
+    "contentHash": "0e2c0a9ac3a6b5394713c689934a612592daa31db6f916b11911d79aefbc01fc",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-Z48H",
+    "timestamp": "2026-12-27T17:42:43.505Z",
+    "repository": "bee-san/Ciphey",
+    "learningId": "learn-github-bee-san-ciphey",
+    "contentHash": "3eb52135cbac07fb43d8e490cb4eb45b93905ac8c749687565c058f2caa47f22",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-Z8AY",
+    "timestamp": "2026-12-27T17:42:48.778Z",
+    "repository": "Bitterbot-AI/bitterbot-desktop",
+    "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+    "contentHash": "312af47fafcecd814e77f61648e37e91de5d389a6f6f1696c6654fbfb4f72329",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

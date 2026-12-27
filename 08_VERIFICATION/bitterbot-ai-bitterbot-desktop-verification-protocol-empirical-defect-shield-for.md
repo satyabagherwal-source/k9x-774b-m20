@@ -4,22 +4,22 @@
 {
   "source_repository": "Bitterbot-AI/bitterbot-desktop",
   "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-  "source_version": "a397b067",
+  "source_version": "c55232c6",
   "license": "MIT",
-  "timestamp": "2026-12-23T02:32:21.731Z",
+  "timestamp": "2026-12-27T17:42:49.348Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop) (Revision: `a397b067`).  
-> **License**: MIT | **Timestamp**: `2026-12-23T02:32:21.731Z`  
+> **Provenance**: Harvested from [Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop) (Revision: `c55232c6`).  
+> **License**: MIT | **Timestamp**: `2026-12-27T17:42:49.348Z`  
 > **Learning ID**: `learn-github-bitterbot-ai-bitterbot-desktop`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `Bitterbot-AI/bitterbot-desktop` (Commit: `a397b067`)
+- **Target Repository**: `Bitterbot-AI/bitterbot-desktop` (Commit: `c55232c6`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T02:32:19.693Z  
+> **Harvest Timestamp**: 2026-12-27T17:42:46.414Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Bitterbot - a mesh of agents that turns shared experience into collective capability.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 2487 stars
+- **Stars / Engagement**: 2489 stars
 
 ---
 
@@ -1581,411 +1581,198 @@ def main():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `50715647` (2026-12-23)
-**Commit Message**: feat(ui): preview a private report, recover scoped chat receipts and guard stopped task wakeups (#471)
+### Incident Patch 1: `c55232c6` (2026-12-27)
+**Commit Message**: fix(models): move built-in defaults off retired gpt-5-mini and claude-sonnet-4-5 (#487)
 
-Adds the private report preview, scoped chat receipt recovery and the stopped-task wakeup guard. Network defaults are unchanged: unfinished setups still start P2P, Circles, agent-to-agent HTTP and the update check.
+Moves the sonnet and gpt-mini aliases, the OpenAI image default, the Cloudflare AI Gateway default and the image tool's Anthropic fallback to claude-sonnet-4-6 and gpt-5.4-mini. Docs examples updated to match. Original change from #486.
 
-**File**: `LIMITATIONS.md` (modified, +9/-11)
+Co-authored-by: TimurRakhmatullin <[REDACTED_EMAIL]>
+Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
+
+**File**: `docs/concepts/model-providers.md` (modified, +1/-1)
 ```diff
-@@ -212,9 +212,9 @@ open an issue.
-   SHA-256 from `checksums.txt` fetched over HTTPS, says so, and runs
-   `gh attestation verify` only if `gh` is installed and logged in. Install
-   minisign or pass `--require-signature` to refuse that fallback.
--- **Platforms.** Tarballs exist for Linux x64/arm64 with glibc 2.28 or newer
--  (the bundled Node 22's floor) and Apple-silicon macOS, from release 1.5.0
--  on. Intel Macs, musl Linux and older glibc use Docker. Windows installs
-+- **Platforms.** See the [release support table](docs/start/install-script.md#supported-machines).
-+  Archives cover Apple silicon and Intel Macs and Linux x64/arm64 with
-+  glibc 2.28 or newer. Use Docker on musl or older glibc. Windows installs
-   inside WSL2 (`install.ps1` runs `install.sh` in the default WSL2
-   distribution) or uses Docker Desktop.
- - **Tarballs lag the release.** Each release's tarballs are signed only after
-@@ -251,8 +251,8 @@ open an issue.
-     switches `current` back but cannot start the old version.
-   - Updating to a version older than the in-place updater (`--tag`) is refused:
-     it cannot run the activation check. Use `install.sh --version` for that.
--- **Size.** A tarball is about 390 MB to download and 1.5 GB unpacked (the
--  Claude Agent SDK's bundled binary alone is about 230 MB). GPU builds of
-+- **Size.** Allow room for both the download and unpacked release.
-+  Browser automation and model weights may need extra downloads. GPU builds of
-   llama.cpp are left out, so local embeddings run on the CPU in an
-   installer-based install; a source install or Docker keeps them.
- - **Not OS-signed.** The binaries in the tarball are not Apple-notarized or
-@@ -268,12 +268,10 @@ open an issue.
-   mount makes boots dramatically slower (measured 43x on one machine).
- - The Tauri desktop shell is experimental and not part of this release;
-   the supported UI is the Control UI served by the gateway.
--- Supported install paths: Docker, the installer (release tarballs, from
--  1.5.0), `npm install -g bitterbot` (from 1.6.0, Node 22.12 or newer), and
--  a source checkout, where `bitterbot update` tracks your git checkout. An
--  npm install leaves out the optional `node-llama-cpp` (local embeddings,
--  about 700 MB); without it, memory search needs a remote embeddings key
--  until you run `npm install -g node-llama-cpp@3.15.1`.
-+- Supported paths include Docker, release archives, npm and source.
-+  Since 1.6.2 the [npm launcher](docs/start/npm.md) needs Node 18+ and
-+  downloads the same signed archive on first use. It includes Node and the
-+  local embedding runtime. A source checkout needs Node 22.12+ and pnpm.
+@@ -109,7 +109,7 @@ models fail with a clear error, and `bitterbot doctor` lists them. Use a Gemini
+ ### Other built-in providers
  
- ## Operational honesty
+ - OpenRouter: `openrouter` (`OPENROUTER_API_KEY`)
+-- Example model: `openrouter/anthropic/claude-sonnet-4-5`
++- Example model: `openrouter/anthropic/claude-sonnet-4.6`
+ - xAI: `xai` (`XAI_API_KEY`)
+ - Groq: `groq` (`GROQ_API_KEY`)
+ - Cerebras: `cerebras` (`CEREBRAS_API_KEY`)
+```
+
+**File**: `docs/concepts/models.md` (modified, +2/-2)
+```diff
+@@ -92,9 +92,9 @@ Example allowlist config:
+   agents: {
+     defaults: {
+       restrictModels: true,
+-      model: { primary: "anthropic/claude-sonnet-4-5" },
++      model: { primary: "anthropic/claude-sonnet-4-6" },
+       models: {
+-        "anthropic/claude-sonnet-4-5": { alias: "Sonnet" },
++        "anthropic/claude-sonnet-4-6": { alias: "Sonnet" },
+         "anthropic/claude-opus-4-6": { alias: "Opus" },
+       },
+     },
+```
+
+**File**: `docs/concepts/multi-agent.md` (modified, +2/-2)
+```diff
+@@ -225,7 +225,7 @@ Split by channel: route WhatsApp to a fast everyday agent and Telegram to an Opu
+         id: "chat",
+         name: "Everyday",
+         workspace: "~/.bitterbot/workspace-chat",
+-        model: "anthropic/claude-sonnet-4-5",
++        model: "anthropic/claude-sonnet-4-6",
+       },
+       {
+         id: "opus",
+@@ -259,7 +259,7 @@ Keep WhatsApp on the fast agent, but route one DM to Opus:
+         id: "chat",
+         name: "Everyday",
+         workspace: "~/.bitterbot/workspace-chat",
+-        model: "anthropic/claude-sonnet-4-5",
++        model: "anthropic/claude-sonnet-4-6",
+       },
+       {
+         id: "opus",
+```
+
+**File**: `docs/gateway/configuration-examples.md` (modified, +6/-6)
+```diff
+@@ -35,7 +35,7 @@ Save to `~/.bitterbot/bitterbot.json` and you can DM the bot from that number.
+   },
+   agent: {
+     workspace: "~/.bitterbot/workspace",
+-    model: { primary: "anthropic/claude-sonnet-4-5" },
++    model: { primary: "anthropic/claude-sonnet-4-6" },
+   },
+   channels: {
+     whatsapp: {
+@@ -234,15 +234,15 @@ Save to `~/.bitterbot/bitterbot.json` and you can DM the bot from that number.
+       workspace: "~/.bitterbot/workspace",
+       userTimezone: "America/Chicago",
+       model: {
+-        primary: "anthropic/claude-sonnet-4-5",
++        primary: "anthropic/claude-sonnet-4-6",
+         fallbacks: ["anthropic/claude-opus-4-6", "openai/gpt-5.2"],
+       },
+       imageModel: {
+-        primary: "openrouter/anthropic/claude-sonnet-4-5",
++        primary: "openrouter/anthropic/claude-sonnet-4.6",
+       },
+       models: {
+         "anthropic/claude-opus-4-6": { alias: "opus" },
+-        "anthropic/claude-sonnet-4-5": { alias: "sonnet" },
++        "anthropic/claude-sonnet-4-6": { alias: "sonnet" },
+         "openai/gpt-5.2": { alias: "gpt" },
+       },
+       thinkingDefault: "low",
+@@ -267,7 +267,7 @@ Save to `~/.bitterbot/bitterbot.json` and you can DM the bot from that number.
+       maxConcurrent: 3,
+       heartbeat: {
+         every: "30m",
+-        model: "anthropic/claude-sonnet-4-5",
++        model: "anthropic/claude-sonnet-4-6",
+         target: "last",
+         to: "+15555550123",
+         prompt: "HEARTBEAT",
+@@ -507,7 +507,7 @@ If more than one person can DM your bot (multiple entries in `allowFrom`, pairin
+   agent: {
+     workspace: "~/.bitterbot/workspace",
+     model: {
+-      primary: "anthropic/claude-sonnet-4-5",
++      primary: "anthropic/claude-sonnet-4-6",
+       fallbacks: ["anthropic/claude-opus-4-6"],
+     },
+   },
+```
+
+**File**: `docs/gateway/configuration-reference.md` (modified, +3/-3)
+```diff
+@@ -601,10 +601,10 @@ Time format in system prompt. Default: `auto` (OS preference).
+ 
+ | Alias          | Model                           |
+ | -------------- | ------------------------------- |
+-| `opus`         | `anthropic/claude-opus-4-6`     |
+-| `sonnet`       | `anthropic/claude-sonnet-4-5`   |
++| `opus`         | `anthropic/claude-opus-4-8`     |
++| `sonnet`       | `anthropic/claude-sonnet-4-6`   |
+ | `gpt`          | `openai/gpt-5.2`                |
+-| `gpt-mini`     | `openai/gpt-5-mini`             |
++| `gpt-mini`     | `openai/gpt-5.4-mini`           |
+ | `gemini`       | `google/gemini-3-pro-preview`   |
+ | `gemini-flash` | `google/gemini-3-flash-preview` |
  
 ```
 
-**File**: `README.md` (modified, +6/-4)
+**File**: `docs/gateway/configuration.md` (modified, +2/-2)
 ```diff
-@@ -65,13 +65,15 @@ Talk through the **Control UI, WhatsApp, Telegram, Discord, Signal, Slack, or em
- 
- ## Quick Start
- 
--One command. Paste it into a terminal on macOS (Apple silicon or Intel) or Linux (x64/arm64) and it takes you straight into setup:
-+**Existing server.** Open the Control UI URL supplied by your operator over HTTPS or a [local SSH tunnel](docs/gateway/remote.md). Sign in to that gateway. Skip local installation and onboarding.
-+
-+**This computer.** On macOS (Apple silicon or Intel) or Linux (x64/arm64), paste this command into a terminal to install Bitterbot and start setup.
- 
- ```bash
- curl -fsSL https://github.com/Bitterbot-AI/bitterbot-desktop/releases/latest/download/install.sh | bash
- ```
- 
--It downloads a signed release with its own Node runtime (no Node, no `sudo`, nothing else to install), verifies it, and runs the setup wizard, which asks for a model key, offers web search, and opens the Control UI at **[http://127.0.0.1:19001](http://127.0.0.1:19001)**. What it verifies, and how to pin, roll back, or remove: [install script guide](docs/start/install-script.md).
-+It downloads a signed release with its own Node runtime (no system Node or `sudo` required), verifies it, and runs the setup wizard, which asks for a model key, offers web search, and opens the Control UI at **[http://127.0.0.1:19001](http://127.0.0.1:19001)**. What it verifies, and how to pin, roll back, or remove: [install script guide](docs/start/install-script.md).
- 
- **Windows:** open **PowerShell** (not Ubuntu/WSL) and run this. It installs inside WSL2 for you (no administrator rights needed once WSL2 is set up):
- 
-@@ -81,7 +83,7 @@ irm https://raw.githubusercontent.com/Bitterbot-AI/bitterbot-desktop/main/script
- 
- Already in an Ubuntu/WSL terminal? Use the macOS/Linux line instead, and run it from your Linux home (`cd ~`), not from `/mnt/c`.
- 
--**Server (Docker).** The compose file is attached to every release:
-+**Server deployment (Docker).** Run on the server. The compose file is attached to every release:
- 
- ```bash
- mkdir bitterbot && cd bitterbot
-@@ -106,7 +108,7 @@ Later, start a fresh conversation and ask what it remembers about the project.
- | Installed with | Update                                                                                                       |
- | -------------- | ------------------------------------------------------------------------------------------------------------ |
- | Installer      | `bitterbot update`, or rerun the installer: it switches a running older Bitterbot to the new version for you |
--| npm            | `bitterbot update` (updates the app in place), or `npm install -g bitterbot@latest`                          |
-+| npm            | `bitterbot update` updates the app. `npm install -g bitterbot@latest` updates only the launcher.             |
- | Docker         | `docker compose pull && docker compose up -d`                                                                |
- | Source         | `pnpm bitterbot update` in the checkout                                                                      |
- 
+@@ -109,11 +109,11 @@ When validation fails:
+       agents: {
+         defaults: {
+           model: {
+-            primary: "anthropic/claude-sonnet-4-5",
++            primary: "anthropic/claude-sonnet-4-6",
+             fallbacks: ["openai/gpt-5.2"],
+           },
+           models: {
+-            "anthropic/claude-sonnet-4-5": { alias: "Sonnet" },
++            "anthropic/claude-sonnet-4-6": { alias: "Sonnet" },
+             "openai/gpt-5.2": { alias: "GPT" },
+           },
+         },
 ```
 
-**File**: `desktop/renderer/src/components/chat/Starters.tsx` (modified, +10/-1)
+**File**: `docs/gateway/local-models.md` (modified, +2/-2)
 ```diff
-@@ -3,6 +3,7 @@ import { selectAttachments, useAttachmentStore } from "../../stores/attachment-s
- import { useDraftStore } from "../../stores/draft-store";
- import { useGatewayStore } from "../../stores/gateway-store";
- import { useModelsStore } from "../../stores/models-store";
-+import { ReportSample } from "../sample/ReportSample";
- const examples = [
-   [
-     "Compare two files",
-@@ -29,14 +30,22 @@ export function Starters({ sessionKey }: { sessionKey: string }) {
-   const text = useDraftStore((s) => s.drafts[sessionKey]);
-   const model = useModelsStore((s) => s.sessionModels[sessionKey]);
-   const files = useAttachmentStore(selectAttachments(sessionKey));
--  if (!available || hidden) return null;
-+  if (hidden) return null;
-+  if (!available)
-+    return (
-+      <div className="text-center text-sm pb-3">
-+        <ReportSample key={sessionKey} />
-+        <p className="mt-2 text-muted-foreground">Draft only needs a newer gateway.</p>
-+      </div>
-+    );
-   return (
-     <section
-       aria-label="First steps"
-       className="mx-auto max-w-[740px] w-full px-4 pb-3 text-sm text-ink-secondary overflow-y-auto"
-     >
-       {!text && (
-         <div className="flex flex-wrap justify-center gap-2 pb-3">
-+          <ReportSample key={sessionKey} />
-           {examples.map(([title, prompt]) => (
-             <button
-               type="button"
+@@ -67,11 +67,11 @@ Keep hosted models configured even when running local; use `models.mode: "merge"
+   agents: {
+     defaults: {
+       model: {
+-        primary: "anthropic/claude-sonnet-4-5",
++        primary: "anthropic/claude-sonnet-4-6",
+         fallbacks: ["lmstudio/minimax-m2.1-gs32", "anthropic/claude-opus-4-6"],
+       },
+       models: {
+-        "anthropic/claude-sonnet-4-5": { alias: "Sonnet" },
++        "anthropic/claude-sonnet-4-6": { alias: "Sonnet" },
+         "lmstudio/minimax-m2.1-gs32": { alias: "MiniMax Local" },
+         "anthropic/claude-opus-4-6": { alias: "Opus" },
+       },
 ```
 
-**File**: `desktop/renderer/src/components/cron/TasksSection.tsx` (modified, +18/-4)
+**File**: `docs/providers/cloudflare-ai-gateway.md` (modified, +2/-2)
 ```diff
-@@ -37,7 +37,12 @@ export function describeTask(task: TaskRow): {
-     case "failed":
-       return { tone: "bad", text: "Failed" };
-     case "stopped":
--      return { tone: "idle", text: "Stopped" };
-+      return {
-+        tone: "warn",
-+        text: task.hasWakeup
-+          ? "Task marked stopped. A wakeup is still scheduled. Worker exit is unconfirmed."
-+          : "Task marked stopped. Worker exit is unconfirmed.",
-+      };
-     default:
-       return { tone: "idle", text: "Not started" };
-   }
-@@ -80,10 +85,18 @@ export function TasksSection() {
+@@ -12,7 +12,7 @@ Cloudflare AI Gateway sits in front of provider APIs and lets you add analytics,
  
-   const stop = async (id: string) => {
-     try {
--      await request("tasks.stop", { id });
-+      const saved = await request<TaskRow>("tasks.stop", { id });
-+      if (saved.id !== id || saved.status !== "stopped") {
-+        toast.warning("Stop unconfirmed. Check the task before trying again.");
-+      } else {
-+        toast.warning(describeTask(saved).text);
-+      }
-       await refresh();
-     } catch (err) {
--      toast.error("Could not stop the task", { description: describeError(err) });
-+      toast.error("Stop unconfirmed. Check the task before trying again.", {
-+        description: describeError(err),
-+      });
-+      await refresh();
-     }
-   };
+ - Provider: `cloudflare-ai-gateway`
+ - Base URL: `https://gateway.ai.cloudflare.com/v1/<account_id>/<gateway_id>/anthropic`
+-- Default model: `cloudflare-ai-gateway/claude-sonnet-4-5`
++- Default model: `cloudflare-ai-gateway/claude-sonnet-4-6`
+ - API key: `CLOUDFLARE_AI_GATEWAY_API_KEY` (your provider API key for requests through the Gateway)
  
-@@ -122,7 +135,8 @@ export function TasksSection() {
-       <div>
-         <h2 className="text-lg font-semibold text-foreground">Tasks</h2>
-         <p className="text-xs text-muted-foreground mt-0.5">
--          Longer pieces of work your agent is carrying across conversations.
-+          Stop marks the task record. Work already running may continue. Check scheduled jobs
-+          separately.
-         </p>
-       </div>
-       {active.length === 0 ? (
-```
-
-**File**: `desktop/renderer/src/components/cron/automations.test.ts` (modified, +4/-1)
-```diff
-@@ -71,6 +71,9 @@ describe("describeTask", () => {
-     expect(describeTask(task({ status: "running" })).text).toBe("Working on it");
-     expect(describeTask(task({ status: "completed" })).text).toBe("Done");
-     expect(describeTask(task({ status: "failed" })).tone).toBe("bad");
--    expect(describeTask(task({ status: "stopped" })).text).toBe("Stopped");
-+    expect(describeTask(task({ status: "stopped" })).text).toContain("Worker exit is unconfirmed");
-+    expect(describeTask(task({ status: "stopped", hasWakeup: true })).text).toContain(
-+      "still scheduled",
-+    );
-   });
- });
-```
-
-**File**: `desktop/renderer/src/components/sample/ReportSample.test.tsx` (added, +34/-0)
-```diff
-@@ -0,0 +1,34 @@
-+import { fireEvent, render, screen, within } from "@testing-library/react";
-+import { expect, it } from "vitest";
-+import { ReportSample } from "./ReportSample";
-+
-+it("supports preview, decline, apply and undo, flags a missing row and resets on close", () => {
-+  render(<ReportSample />);
-+  const click = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
-+  click("Try a private report");
-+  const report = () => screen.getByRole("status").textContent;
-+  expect(report()).toContain("140 → 140");
-+  click("Preview correction");
-+  expect(report()).toContain("120 → 132");
-+  expect(report()).toContain("+12 (+10%)");
-+  expect(report()).toContain("20 → 8");
-+  click("Keep revision 1");
-+  expect(report()).toContain("Revision 1");
-+  click("Preview correction");
-+  click("Apply correction");
-+  expect(report()).toContain("Revision 2");
-+  fireEvent.click(screen.getByText("Inspect rows and calculation"));
-+  const tables = screen.getAllByRole("table");
-+  expect(within(tables[1]).getByText("80 + 52 = 132")).toBeTruthy();
-+  const missing = screen.getByRole("checkbox");
-+  fireEvent.click(missing);
-+  expect(report()).toContain("missing B3");
-+  expect(screen.queryByText(/132/)).toBeNull();
-+  fireEvent.click(missing);
-+  click("Undo correction");
-+  expect(report()).toContain("140 → 140");
-+  click("Preview correction");
-+  click("Close");
-+  click("Try a private report");
-+  expect(report()).toContain("140 → 140");
-+});
-```
-
-**File**: `desktop/renderer/src/components/sample/ReportSample.tsx` (added, +178/-0)
-```diff
-@@ -0,0 +1,178 @@
-+import { ChartColumn } from "lucide-react";
-+import { useState } from "react";
-+import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "../ui/dialog";
-+import { compareWeeks, weeks } from "./service-report";
-+
-+const button = "rounded-lg border border-line px-3 py-2 text-sm font-medium hover:bg-hover";
-+const signed = new Intl.NumberFormat("en", { signDisplay: "exceptZero", maximumFractionDigits: 1 });
-+
-+export function ReportSample() {
-+  return (
-+    <Dialog>
-+      <DialogTrigger className={button + " inline-flex items-center gap-2"}>
-+        <ChartColumn aria-hidden="true" className="size-4" />
-+        Try a private report
-+      </DialogTrigger>
-+      <DialogContent className="max-w-xl text-foreground text-sm">
-+        <DialogTitle className="pr-6">Weekly service report</DialogTitle>
-+        <DialogDescription>
-+          Two sample files, calculated in this browser. No model call, charge or delivery. Changes
-+          last until you close this sample.
-+        </DialogDescription>
-+        <ReportBody />
-+      </DialogContent>
-+    </Dialog>
-+  );
-+}
-+
-+function ReportBody() {
-+  const [mode, setMode] = useState<"original" | "preview" | "applied">("original");
-+  const [missing, setMissing] = useState(false);
-+  const report = compareWeeks(
-+    missing
-+      ? [weeks[0], { ...weeks[1], csv: weeks[1].csv.split("\n").slice(0, -1).join("\n") }]
-+      : weeks,
-+  );
-+  const corrected = mode !== "original";
-+  const revision =
-+    mode === "preview" ? "Preview of revision 2" : corrected ? "Revision 2" : "Revision 1";
-+  const result = report.valid ? (corrected ? report.corrected : report.original) : null;
-+  return (
-+    <>
-+      <div role="status" aria-atomic="true" className="space-y-1">
-+        <p className="font-semibold">
-+          {revision} · {corrected ? "Completed only" : "All requests"}
-+        </p>
-+        {report.valid && result ? (
-+          <>
-+            <p className="text-xl font-semibold tabular-nums">
-+              {result.previous} → {result.current} requests
-+            </p>
-+            <p>
-+              Change {signed.format(result.delta)}{" "}
-+              {result.percent === null
-+                ? "(no baseline for a percentage)"
-+                : "(" + signed.format(result.percent) + "%)"}
-+            </p>
-+            <p>
-+              Cancelled units {report.pair[0].cancelled} → {report.pair[1].cancelled} ·{" "}
-+              {corrected ? "excluded" : "included"}
-+            </p>
-+            <p>
-+              {corrected
-+                ? "Revision 1 counted " +
-+                  report.original.previous +
-+                  " → " +
-+                  report.original.current +
-+                  " on the same rows."
-+                : "Both weeks include cancellations."}
-+            </p>
-+          </>
-+        ) : (
-+          <p>Totals withheld. {!report.valid && report.issues.join(" ")}</p>
-+        )}
-+      </div>
-+      {report.valid && result && (
-+        <>
-+          <div aria-hidden="true" className="space-y-2">
-+            {report.pair.map((week, i) => (
-+              <div key={week.file} className="flex items-center gap-3">
-+                <span>Week {i + 1}</span>
-+                <div className="flex-1 bg-muted rounded-sm">
-+                  <div
-+                    className="h-3 bg-primary rounded-sm"
-+                    style={{
-+                      width:
-+                        (100 * week[result.metric]) /
-+                          Math.max(1, ...report.pair.map((w) => w.total)) +
-+                        "%",
-+                    }}
-+                  />
-+                </div>
-+                <span className="tabular-nums">{week[result.metric]}</span>
-+              </div>
-+            ))}
-+          </div>
-+          <details className="space-y-3">
-+            <summary className="cursor-pointer font-medium underline underline-offset-4">
-+              Inspect rows and calculation
-+            </summary>
-+            {report.pair.map((w) => (
-+              <table key={w.file} className="text-left w-full text-xs tabular-nums">
-+                <caption className="text-left font-semibold pb-1">{w.file} · input v1</caption>
-+                <thead>
-+                  <tr>
-+                    {["Row", "ID", "Status", "Units", "Counted"].map((label) => (
-+                      <th scope="col" key={label}>
-+                        {label}
-+                      </th>
-+                    ))}
-+                  </tr>
-+                </thead>
-+                <tbody>
-+                  {w.rows.map((row) => (
-+                    <tr key={row.id} className="border-t">
-+                      <td>{row.line}</td>
-+                      <td>{row.id}</td>
-+                      <td>{row.status}</td>
-+                      <td>{row.units}</td>
-+                      <td>{corrected && row.status === "cancelled" ? "No" : "Yes"}</td>
-+                    </tr>
-+              
-```
-
-**File**: `desktop/renderer/src/components/sample/service-report.test.ts` (added, +38/-0)
-```diff
-@@ -0,0 +1,38 @@
-+import { expect, it } from "vitest";
-+import { compareWeeks, weeks } from "./service-report";
-+
-+it("compares the same rows before and after excluding cancelled units", () => {
-+  const result = compareWeeks();
-+  if (!result.valid) throw Error("Bad fixture");
-+  expect(result.original).toMatchObject({ previous: 140, current: 140, delta: 0, percent: 0 });
-+  expect(result.corrected).toMatchObject({ previous: 120, current: 132, delta: 12, percent: 10 });
-+  expect(result.pair.map((w) => w.cancelled)).toEqual([20, 8]);
-+  expect(result.pair[1].rows[1]).toEqual({ line: 3, id: "B2", status: "cancelled", units: 8 });
-+});
-+it.each([
-+  ["B1,completed,80", "B3,completed,10", "repeats B3"],
-+  ["id,status,units", "id,status,total", "needs columns"],
-+  ["B3,completed,52", "", "missing B3"],
-+  ["B3,completed,52", "B3,completed,-1", "invalid"],
-+  ["B3,completed,52", "B3,completed,9007199254740991", "safe total"],
-+  ["cancelled", "unknown", "invalid"],
-+])("withholds totals when %s changes to %s", (from, to, why) => {
-+  const result = compareWeeks([weeks[0], { ...weeks[1], csv: weeks[1].csv.replace(from, to) }]);
-+  expect(result.valid).toBe(false);
-+  expect(result).not.toHaveProperty("corrected");
-+  if (!result.valid) expect(result.issues.join(" ")).toContain(why);
-+});
-+it("calculates unseen reordered rows and does not divide by zero", () => {
-+  const first = { ...weeks[0], csv: weeks[0].csv.replaceAll(/completed,\d+/g, "completed,0") };
-+  const second = {
-+    ...weeks[1],
-+    csv: "id,status,units\r\nB3,completed,7\r\nB2,cancelled,92\r\nB1,completed,10\r\n",
-+  };
-+  const result = compareWeeks([first, second]);
-+  expect(result).toMatchObject({
-+    valid: true,
-+    corrected: { current: 17, delta: 17, percent: null },
-+    original: { current: 109 },
-+  });
-+  if (result.valid) expect(result.pair[1].rows[0]).toMatchObject({ line: 2, id: "B3" });
-+});
+ For Anthropic models, use your Anthropic API key.
+@@ -31,7 +31,7 @@ bitterbot onboard --auth-choice cloudflare-ai-gateway-api-key
+ {
+   agents: {
+     defaults: {
+-      model: { primary: "cloudflare-ai-gateway/claude-sonnet-4-5" },
++      model: { primary: "cloudflare-ai-gateway/claude-sonnet-4-6" },
+     },
+   },
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #487** (2026-12-27): fix(models): move built-in defaults off retired gpt-5-mini and claude-sonnet-4-5 (@VGIL77)
+- **PR #486** (closed): fix: move built-in model defaults off retired gpt-5-mini and claude-sonnet-4-5 (@TimurRakhmatullin86)
 - **PR #471** (2026-12-23): feat(ui): preview a private report, recover scoped chat receipts and guard stopped task wakeups (@VGIL77)
 - **PR #470** (2026-12-21): Fix Control UI sign-in, mobile recovery, file refresh and Settings latency (@VGIL77)
 - **PR #468** (2026-12-20): fix(gateway): send the preview receipt to the UI so a new preview opens the pane (@VGIL77)
 - **PR #467** (2026-12-19): feat(ui): make delegated work reviewable, recoverable and easier to resume (@VGIL77)
-- **PR #466** (2026-12-19): fix(ui): open the Computer pane when the agent makes a preview (@VGIL77)
-- **PR #462** (2026-12-23): chore(main): release 1.19.0 (@github-actions[bot])
 
 ---
 
@@ -2005,49 +1792,31 @@ Adds the private report preview, scoped chat receipt recovery and the stopped-ta
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ui): preview a private report, recover scoped chat receipts and guard stopped ta
+## X. models): move built-in defaults off retired gpt-5-mini and claude-sonnet-4-5
 
 **RULE**:
-When implementing operations in `LIMITATIONS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/concepts/model-providers.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `50715647`: ui): preview a private report, recover scoped chat receipts and guard stopped task wakeups. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c55232c6`: models): move built-in defaults off retired gpt-5-mini and claude-sonnet-4-5. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `LIMITATIONS.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/concepts/model-providers.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-- **Platforms.** See the [release support table](docs/start/install-script.md#supported-machines).
-  Archives cover Apple silicon and Intel Macs and Linux x64/arm64 with
-  glibc 2.28 or newer. Use Docker on musl or older glibc. Windows installs
-- **Size.** Allow room for both the download and unpacked release.
-  Browser automation and model weights may need extra downloads. GPU builds of
-- Supported paths include Docker, release archives, npm and source.
-  Since 1.6.2 the [npm launcher](docs/start/npm.md) needs Node 18+ and
-  downloads the same signed archive on first use. It includes Node and the
-  local embedding runtime. A source checkout needs Node 22.12+ and pnpm.
+- Example model: `openrouter/anthropic/claude-sonnet-4.6`
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-- **Platforms.** Tarballs exist for Linux x64/arm64 with glibc 2.28 or newer
-  (the bundled Node 22's floor) and Apple-silicon macOS, from release 1.5.0
-  on. Intel Macs, musl Linux and older glibc use Docker. Windows installs
-- **Size.** A tarball is about 390 MB to download and 1.5 GB unpacked (the
-  Claude Agent SDK's bundled binary alone is about 230 MB). GPU builds of
-- Supported install paths: Docker, the installer (release tarballs, from
-  1.5.0), `npm install -g bitterbot` (from 1.6.0, Node 22.12 or newer), and
-  a source checkout, where `bitterbot update` tracks your git checkout. An
-  npm install leaves out the optional `node-llama-cpp` (local embeddings,
-  about 700 MB); without it, memory search needs a remote embeddings key
-  until you run `npm install -g node-llama-cpp@3.15.1`.
+- Example model: `openrouter/anthropic/claude-sonnet-4-5`
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `50715647` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c55232c6` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

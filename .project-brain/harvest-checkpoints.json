@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-27T17:14:42.421Z",
+  "last_updated": "2026-12-27T17:42:48.798Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1670,14 +1670,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
-      "content_hash": "ee91250e2c4bb177911f011bd6f181d7cecbda8bb02fdd1960075f1528f6a6d6",
-      "verified_at": "2026-12-24T18:49:23.140Z",
+      "content_hash": "0e2c0a9ac3a6b5394713c689934a612592daa31db6f916b11911d79aefbc01fc",
+      "verified_at": "2026-12-27T17:42:31.811Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T18:49:23.140Z"
+      "last_updated": "2026-12-27T17:42:31.811Z"
     },
     "Bingsu/adetailer": {
       "repository": "Bingsu/adetailer",
@@ -3591,14 +3591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "content_hash": "9ff64d6c87dd615e0a6b8f7ef2e3b730438a66502ecace1b711995195daafd94",
-      "verified_at": "2026-12-23T02:32:21.357Z",
+      "content_hash": "312af47fafcecd814e77f61648e37e91de5d389a6f6f1696c6654fbfb4f72329",
+      "verified_at": "2026-12-27T17:42:48.797Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T02:32:21.358Z"
+      "last_updated": "2026-12-27T17:42:48.797Z"
     },
     "adobe/react-spectrum": {
       "repository": "adobe/react-spectrum",
@@ -4086,14 +4086,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-bee-san-ciphey",
-      "content_hash": "c5377f742f995f6892b4c722e6c61cd00e0fc640d9b0d08259ec74903b9aab3f",
-      "verified_at": "2026-12-27T05:20:51.594Z",
+      "content_hash": "3eb52135cbac07fb43d8e490cb4eb45b93905ac8c749687565c058f2caa47f22",
+      "verified_at": "2026-12-27T17:42:43.524Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T05:20:51.594Z"
+      "last_updated": "2026-12-27T17:42:43.524Z"
     },
     "pingcap/autoflow": {
       "repository": "pingcap/autoflow",

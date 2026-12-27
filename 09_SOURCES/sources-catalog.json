@@ -1265,8 +1265,8 @@
     "sourceUrl": "https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
     "sourceVersion": "hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
     "license": "Open-Source",
-    "contentHash": "ee91250e2c4bb177911f011bd6f181d7cecbda8bb02fdd1960075f1528f6a6d6",
-    "lastHarvestedAt": "2026-12-24T18:49:23.129Z",
+    "contentHash": "0e2c0a9ac3a6b5394713c689934a612592daa31db6f916b11911d79aefbc01fc",
+    "lastHarvestedAt": "2026-12-27T17:42:31.798Z",
     "learningId": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2"
   },
   "autonomous-ai-openharness": {
@@ -2303,10 +2303,10 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "sourceVersion": "a397b067",
+    "sourceVersion": "c55232c6",
     "license": "MIT",
-    "contentHash": "9ff64d6c87dd615e0a6b8f7ef2e3b730438a66502ecace1b711995195daafd94",
-    "lastHarvestedAt": "2026-12-23T02:32:21.348Z",
+    "contentHash": "312af47fafcecd814e77f61648e37e91de5d389a6f6f1696c6654fbfb4f72329",
+    "lastHarvestedAt": "2026-12-27T17:42:48.784Z",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop"
   },
   "adobe-react-spectrum": {
@@ -2633,10 +2633,10 @@
     "repository": "bee-san/Ciphey",
     "platform": "github",
     "sourceUrl": "https://github.com/bee-san/Ciphey",
-    "sourceVersion": "257d4c7a",
+    "sourceVersion": "3f3d9519",
     "license": "MIT",
-    "contentHash": "c5377f742f995f6892b4c722e6c61cd00e0fc640d9b0d08259ec74903b9aab3f",
-    "lastHarvestedAt": "2026-12-27T05:20:51.582Z",
+    "contentHash": "3eb52135cbac07fb43d8e490cb4eb45b93905ac8c749687565c058f2caa47f22",
+    "lastHarvestedAt": "2026-12-27T17:42:43.511Z",
     "learningId": "learn-github-bee-san-ciphey"
   },
   "pingcap-autoflow": {

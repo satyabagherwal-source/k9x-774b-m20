@@ -55,19 +55,29 @@
     "lastVerified": "2026-12-26T07:20:28.130Z"
   },
   "bitterbot-ai-bitterbot-desktop": {
-    "name": "bitterbot-desktop",
+    "name": "Bitterbot-AI/bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-27T15:59:29.174Z",
-    "revisionIdentifier": "a397b067",
-    "lastVerified": "2026-12-27T15:59:29.174Z"
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-27T17:42:46.414Z",
+    "lastVerified": "2026-12-27T17:42:46.414Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+    "contentHash": "312af47fafcecd814e77f61648e37e91de5d389a6f6f1696c6654fbfb4f72329",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-27T17:14:47.164Z",
-    "lastVerified": "2026-12-27T17:14:47.164Z",
+    "lastChecked": "2026-12-27T17:42:53.584Z",
+    "lastVerified": "2026-12-27T17:42:53.584Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -674,14 +684,14 @@
     "officialUrl": "https://github.com/bee-san/Ciphey",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-27T05:20:49.177Z",
-    "lastVerified": "2026-12-27T05:20:49.177Z",
+    "lastChecked": "2026-12-27T17:42:41.147Z",
+    "lastVerified": "2026-12-27T17:42:41.147Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bee-san-ciphey",
-    "contentHash": "c5377f742f995f6892b4c722e6c61cd00e0fc640d9b0d08259ec74903b9aab3f",
+    "contentHash": "3eb52135cbac07fb43d8e490cb4eb45b93905ac8c749687565c058f2caa47f22",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5736,5 +5746,50 @@
     "lastChecked": "2026-12-27T17:14:33.713Z",
     "revisionIdentifier": "d38f9793",
     "lastVerified": "2026-12-27T17:14:33.713Z"
+  },
+  "alexpasmantier-television": {
+    "name": "television",
+    "officialUrl": "https://github.com/alexpasmantier/television",
+    "lastChecked": "2026-12-27T17:42:27.939Z",
+    "revisionIdentifier": "d91ab5b6",
+    "lastVerified": "2026-12-27T17:42:27.939Z"
+  },
+  "hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
+    "name": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+    "officialUrl": "https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-27T17:42:30.503Z",
+    "lastVerified": "2026-12-27T17:42:30.503Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
+    "contentHash": "0e2c0a9ac3a6b5394713c689934a612592daa31db6f916b11911d79aefbc01fc",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "futurice-pepperoni-app-kit": {
+    "name": "pepperoni-app-kit",
+    "officialUrl": "https://github.com/futurice/pepperoni-app-kit",
+    "lastChecked": "2026-12-27T17:42:33.507Z",
+    "revisionIdentifier": "f58c1410",
+    "lastVerified": "2026-12-27T17:42:33.507Z"
+  },
+  "kubeshark-kubeshark": {
+    "name": "kubeshark",
+    "officialUrl": "https://github.com/kubeshark/kubeshark",
+    "lastChecked": "2026-12-27T17:42:35.477Z",
+    "revisionIdentifier": "b0543976",
+    "lastVerified": "2026-12-27T17:42:35.477Z"
+  },
+  "vespa-engine-vespa": {
+    "name": "vespa",
+    "officialUrl": "https://github.com/vespa-engine/vespa",
+    "lastChecked": "2026-12-27T17:42:40.507Z",
+    "revisionIdentifier": "c8ddfca2",
+    "lastVerified": "2026-12-27T17:42:40.507Z"
   }
 }
