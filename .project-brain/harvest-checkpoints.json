@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-27T05:20:57.497Z",
+  "last_updated": "2026-12-27T05:35:12.321Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1235,14 +1235,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-bigscience-bloom",
-      "content_hash": "495dc573a7289f8a6bae1b6cc8cf1c55db75d517cc01456b3a6dc0cf91481514",
-      "verified_at": "2026-12-24T09:39:38.103Z",
+      "content_hash": "1a92ed5825cb5c36acb11656865a83a7b2e552b8878b770ea5ac6025b9f5bae6",
+      "verified_at": "2026-12-27T05:35:09.387Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T09:39:38.103Z"
+      "last_updated": "2026-12-27T05:35:09.387Z"
     },
     "openai/gpt-oss-20b": {
       "repository": "openai/gpt-oss-20b",
@@ -8136,14 +8136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-embassy-rs-embassy",
-      "content_hash": "90c2e2bd08ddae91fce867ff3654b09ddd08ea06a6c26826fb04a8dabd59ff87",
-      "verified_at": "2026-12-24T10:37:45.668Z",
+      "content_hash": "0943a65f6ab523df40deafd35aac9472d2588eb9711e1fd5050c513316f509de",
+      "verified_at": "2026-12-27T05:35:12.320Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T10:37:45.668Z"
+      "last_updated": "2026-12-27T05:35:12.320Z"
     },
     "jpush/aurora-imui": {
       "repository": "jpush/aurora-imui",

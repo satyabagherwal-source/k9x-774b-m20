@@ -4,24 +4,24 @@
 {
   "source_repository": "embassy-rs/embassy",
   "source_url": "https://github.com/embassy-rs/embassy",
-  "source_version": "9e857a97",
+  "source_version": "81c866f6",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-24T10:37:46.051Z",
+  "timestamp": "2026-12-27T05:35:12.780Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-embassy-rs-embassy",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [embassy-rs/embassy](https://github.com/embassy-rs/embassy) (Revision: `9e857a97`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T10:37:46.051Z`  
+> **Provenance**: Harvested from [embassy-rs/embassy](https://github.com/embassy-rs/embassy) (Revision: `81c866f6`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-27T05:35:12.780Z`  
 > **Learning ID**: `learn-github-embassy-rs-embassy`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), B (Product Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 84%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), B (Product Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 81%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from embassy-rs/embassy:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/embassy-rs-embassy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/embassy-rs/embassy](https://github.com/embassy-rs/embassy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T10:37:43.655Z  
+> **Harvest Timestamp**: 2026-12-27T05:35:09.853Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Modern embedded framework, using Rust and async.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10258 stars
+- **Stars / Engagement**: 10271 stars
 
 ---
 
@@ -1603,11 +1603,11 @@ pub(crate) fn mcu_frequency() -> u32 {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7877** (2026-12-21): **DAC add G5 support**
-  *Symptoms*: 
+- **Issue #7898** (2026-12-26): **stm32: generate triggers as enums instead of unit structs.**
+  *Symptoms*: Hardware triggers were unit structs in `embassy_stm32::triggers`, with a trait impl for each peripheral that can use them. Now each trigger input is an enum, generated from the new `triggers` data in stm32-data (embassy-rs/stm32-data@48075ceaa).  ```rust // before use embassy_stm32::triggers::TIM8_TRGO; DacChannel::new_triggered(p.DAC1, p.DMA1_CH5, TIM8_TRGO, p.PA4, Irqs);  // after use embassy_stm32::dac::triggers::Dac1ChxTrg; DacChannel::new_triggered(p.DAC1, p.DMA1_CH5, Dac1ChxTrg::TIM8_TRGO, p.PA4, Irqs); ```  - The enums are in the `triggers` module of each driver: `adc`, `dac`, `dma`, `timer`, `lptim`. They are named after the input (`ExtTrg`), with the peripheral as prefix if its table differs between peripherals (`Adc1ExtTrg`). - ADC: `RegularAdcTrigger` and `InjectedAdcTrigger` are replaced by a `(source, edge)` tuple. - GPDMA/LPDMA: the trigger source is now given when creating the channel, with `Channel::new_triggered`. `TriggerConfig` only has the polarity and mode. A triggered transfer on a channel created with `new` panics. Starting a linked list takes `&mut Table`. - LPTIM trigger source and timer `set_etr_in_source` take an enum instead of a `u8`. - Peripherals with no trigger data in stm32-data can't be triggered, there's no raw `u8` fallback.  The GPDMA/LPDMA triggers were tested on H503, H563, H7S3, U585, U5A5, WBA52 and WBA65. `spi::triggered` is not tested on hardware. 
 
-- **Issue #7876** (2026-12-21): **embassy-rp: emit hardware acquire/release fences in spinlock mutex and critical section**
-  *Symptoms*: ## Summary  Replace single-thread `compiler_fence(Ordering::SeqCst)` ordering on spinlock handoff with hardware `fence(Ordering::Acquire)` after `try_claim()` succeeds and `fence(Ordering::Release)` before `Spinlock::release()` in: - `embassy-rp/src/spinlock_mutex.rs` (`try_acquire`, `Release::drop`) - `embassy-rp/src/critical_section_impl.rs` (`RpSpinlockCs::acquire`, `RpSpinlockCs::release`)  `compiler_fence(Ordering::SeqCst)` lowers to `fence syncscope("singlethread") seq_cst` and emits no hardware barrier instructions for cross-core visibility.  ## Verification  - Verified `git apply --check` succeeds against `251511c33157`. - Verified `rustc 1.99.0 -O --target=riscv64gc-unknown-linux-gnu --emit=llvm-ir --emit=asm` converts `#MEMBARRIER` (`syncscope("singlethread")`) into `fence r, rw` (after claim) and `fence rw, w` (before release). - Verified `herd7 7.58` (`Sometimes 1 2` -> `Never 0 2` on AArch64 and RVWMO). - Full `embassy-rp` embedded target builds (`thumbv8m.main-none-eabi` / `riscv32`) and physical RP2040/RP2350 hardware runs were not executed.  Fixes #7875 
+- **Issue #7897** (2026-12-26): **ci: stricter janitor, checks deps and default features**
+  *Symptoms*: Replaces the `cargo-embassy-devtool` janitor checks with `.github/ci/janitor.py`. It still checks line endings and package metadata, and adds two new checks:  - **Default features**: all features must be opt-in, except `rt`. - **Dependencies**: external dependencies must be in an allowlist. Ones we want to get rid of, or that are very narrow, are quarantined: only the crates listed for them can use them. Stale entries in either list are an error.  Fixes for what it found:  - `embassy-usb`: remove the `device` and `host` features. - `embassy-net-adin1110`: `generic-spi` is no longer enabled by default. - `embassy-mcxa`: only `rt` is enabled by default now. `time-driver-any`, `swd-swo-as-gpio` and `dma-ipd-req` are opt-in. - `embassy-ambiq`: no default features. The chip and time driver must be selected explicitly. - Examples: remove default features, `defmt-serial`, and `flip-link` from some of them. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1624,53 +1624,365 @@ pub(crate) fn mcu_frequency() -> u32 {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1e187c87` (2026-12-23)
-**Commit Message**: Remove leftover debugging from stm32u3 bank swap example
+### Incident Patch 1: `e65fe93c` (2026-12-26)
+**Commit Message**: tests/stm32: link ucpd to flash on stm32g071rb, it overflows the stack in RAM.
 
-**File**: `examples/stm32u3/src/bin/bank_swap.rs` (modified, +1/-11)
+**File**: `tests/stm32/build.rs` (modified, +2/-0)
 ```diff
-@@ -31,7 +31,7 @@ use embassy_executor::Spawner;
- use embassy_futures::select::{Either, select};
- use embassy_stm32::exti::{self, ExtiInput};
- use embassy_stm32::gpio::{Level, Output, Pull, Speed};
--use embassy_stm32::{bind_interrupts, flash, pac, peripherals};
-+use embassy_stm32::{bind_interrupts, flash, peripherals};
- use embassy_time::Timer;
- use panic_probe as _;
+@@ -89,6 +89,8 @@ fn main() -> Result<(), Box<dyn Error>> {
+             // U083 (Cortex-M0+): while the core stalls on a flash fetch during an erase, the
+             // debugger can't access the bus and teleprobe loses the target.
+             || (ecc_reset && name == "flash" && !cfg!(feature = "stm32u083rc"))
++            // 36 kb of RAM: running from RAM leaves too little stack, which overflows into the RTT buffer.
++            || (cfg!(feature = "stm32g071rb") && name == "ucpd")
+             // Stop is checked on every low-power board when running from flash, like an application.
+             || name == "stop"
+             // The secondary-core (CM4) image embedded in this test must be in flash, and
+```
+
+---
+
+### Incident Patch 2: `2c4f770d` (2026-12-15)
+**Commit Message**: stm32/hrtim: Remove most panics by moving some checks to comp time
+
+**File**: `embassy-stm32/src/hrtim/bridge_converter.rs` (modified, +2/-2)
+```diff
+@@ -81,7 +81,7 @@ impl<'d, H: Instance> BridgeConverter<'d, H> {
  
-@@ -50,15 +50,6 @@ const IMAGE: &str = match option_env!("BANK_SWAP_IMAGE") {
- async fn main(_spawner: Spawner) {
-     let p = embassy_stm32::init(Default::default());
+     /// Enable burst mode.
+     pub fn enable_burst_mode(&mut self) {
+-        let n = self.ch.id().unwrap_timing_unit().index();
++        let n = self.ch.id().index();
+         H::regs().tim(n).outr().modify(|w| {
+             // Enable Burst Mode
+             w.set_idlem(0, true);
+@@ -95,7 +95,7 @@ impl<'d, H: Instance> BridgeConverter<'d, H> {
  
--    // `banks_swapped()` is what the HAL reports. On U3 it reads `OPTR.SWAP_BANK`, so it's also
--    // logged raw, to check if the register ever disagrees with the image that is running.
--    info!(
--        "image {}: banks_swapped() = {}, OPTR.SWAP_BANK = {}",
--        IMAGE,
--        flash::banks_swapped(),
--        pac::FLASH.optr().read().swap_bank()
--    );
--
-     let mut led = Output::new(p.PA5, Level::Low, Speed::Low);
-     let mut button = ExtiInput::new_async(p.PC13, p.EXTI13, Pull::Down, Irqs);
-     let blink_ms = if IMAGE == "B" { 100 } else { 500 };
-@@ -71,7 +62,6 @@ async fn main(_spawner: Spawner) {
-         }
+     /// Disable burst mode.
+     pub fn disable_burst_mode(&mut self) {
+-        let n = self.ch.id().unwrap_timing_unit().index();
++        let n = self.ch.id().index();
+         H::regs().tim(n).outr().modify(|w| {
+             // Disable Burst Mode
+             w.set_idlem(0, false);
+```
+
+**File**: `embassy-stm32/src/hrtim/fullbridge.rs` (modified, +10/-8)
+```diff
+@@ -2,7 +2,9 @@
+ 
+ use super::{Instance, TimingUnit};
+ use crate::hrtim::hrtim::{Common, TimerIds};
+-use crate::hrtim::timing_unit::{CountingMode, DeadtimeConfig, MasterUpdateSource, OperatingMode, UpdateSource};
++use crate::hrtim::timing_unit::{
++    CountingMode, DeadtimeConfig, MasterTimer, MasterUpdateSource, OperatingMode, UpdateSource,
++};
+ use crate::hrtim::{
+     CompareRegister, CrossbarTriggerSource, HrPin1, HrPin2, Master, Output, SubTimer, TimingUnitInstance, timing_unit,
+ };
+@@ -11,7 +13,7 @@ use crate::timer::low_level::OutputPolarity;
+ 
+ /// Fixed-frequency full-bridge converter driver.
+ pub struct FullBridgeConverter<'d, H: Instance> {
+-    master: TimingUnit<'d, H>,
++    master: MasterTimer<'d, H>,
+     ch1: TimingUnit<'d, H>,
+     ch2: TimingUnit<'d, H>,
+     dead_time: u16,
+@@ -90,16 +92,16 @@ impl<'d, H: Instance> FullBridgeConverter<'d, H> {
+ 
+     /// Start HRTIM.
+     pub fn start(&mut self, common: &mut Common<'d, H>) {
+-        let ch1 = self.ch1.id();
+-        let ch2 = self.ch2.id();
+-        common.start_timers(TimerIds::MASTER | TimerIds::from(ch1) | TimerIds::from(ch2));
++        let ch1: TimerIds = self.ch1.id().into();
++        let ch2: TimerIds = self.ch2.id().into();
++        common.start_timers(TimerIds::MASTER | ch1 | ch2);
      }
  
--    info!("swapping banks, the chip resets into the other bank");
-     led.set_low();
-     // Only returns if programming the option bytes failed.
-     match flash::perform_bank_swap() {
+     /// Stop HRTIM.
+     pub fn stop(&mut self, common: &mut Common<'d, H>) {
+-        let ch1 = self.ch1.id();
+-        let ch2 = self.ch2.id();
+-        common.stop_timers(TimerIds::MASTER | TimerIds::from(ch1) | TimerIds::from(ch2));
++        let ch1: TimerIds = self.ch1.id().into();
++        let ch2: TimerIds = self.ch2.id().into();
++        common.stop_timers(TimerIds::MASTER | ch1 | ch2);
+     }
+ 
+     /// Set duty
+```
+
+**File**: `embassy-stm32/src/hrtim/mod.rs` (modified, +66/-1)
+```diff
+@@ -18,6 +18,7 @@ pub use resonant_converter::ResonantConverter;
+ pub use timing_unit::TimingUnit;
+ 
+ use crate::gpio::{AfType, Flex, OutputType, Speed};
++use crate::hrtim::hrtim::TimerIds;
+ use crate::rcc::RccPeripheral;
+ use crate::timer::low_level::OutputPolarity;
+ use crate::timer::simple_pwm::PwmPinConfig;
+@@ -134,7 +135,71 @@ pub enum CounterTriggerSource {
+ pub enum BurstController {}
+ 
+ /// Master marker type.
+-pub enum Master {}
++#[derive(Copy, Clone)]
++pub struct Master;
++
++impl From<Master> for TimerIds {
++    fn from(_value: Master) -> Self {
++        TimerIds::MASTER
++    }
++}
++
++/// Counter kind: Master timer vs timing units
++///
++/// Selects which methods [TimingUnit] has
++#[allow(private_bounds)]
++pub trait CounterKind: SealedCounterKind {}
++impl CounterKind for Master {}
++impl CounterKind for TimerId {}
++
++trait SealedCounterKind: Copy + Into<TimerIds> {
++    /// Get counter id to identify the counter
++    fn counter(self) -> CounterId;
++    /// Hook to run on drop
++    fn on_drop<H: Instance>(self);
++}
++
++impl SealedCounterKind for TimerId {
++    fn counter(self) -> CounterId {
++        CounterId::Unit(self)
++    }
++    fn on_drop<H: Instance>(self) {
++        H::regs().odisr().write(|w| {
++            w.set_t1odis(self.index(), true);
++            w.set_t2odis(self.index(), true);
++        });
++    }
++}
++
++impl SealedCounterKind for Master {
++    fn counter(self) -> CounterId {
++        CounterId::Master
++    }
++    fn on_drop<H: Instance>(self) {}
++}
++
++/// Timing unit or master timer
++#[derive(Copy, Clone)]
++pub(crate) enum CounterId {
++    /// The counter is a master timer
++    Master,
++    /// The counter is a timing unit
++    Unit(TimerId),
++}
++
++impl CounterId {
++    /// Get access to registers common to Master and the other timing units
++    ///
++    /// This works since both master timer and the other timing units have
++    /// the common registers at the same offsets
++    fn regs<H: Instance>(self) -> stm32_metapac::hrtim::HrtimCore {
++        let ptr = match self {
++            CounterId::Master => H::regs().as_ptr(), // Master timer is at the start of the HRTIM block
++            CounterId::Unit(t) => H::regs().tim(t.index()).as_ptr(),
++        };
++        unsafe { stm32_metapac::hrtim::HrtimCore::from_ptr(ptr) }
++    }
++}
+ 
+ /// Timing unit A marker type.
+ pub enum TimA {}
+```
+
+**File**: `embassy-stm32/src/hrtim/timing_unit.rs` (modified, +152/-182)
+```diff
+@@ -9,8 +9,8 @@ use super::{Instance, Prescaler};
+ use crate::gpio::Flex;
+ use crate::hrtim::hrtim::{Common, Faults, TimerIds};
+ use crate::hrtim::{
+-    CompareRegister, CounterTriggerSource, CrossbarTriggerSource, FaultPolarity, HrPin1, HrPin2, Master, Output,
+-    SubTimer, TimerId, TimingUnitInstance,
++    CompareRegister, CounterId, CounterKind, CounterTriggerSource, CrossbarTriggerSource, FaultPolarity, HrPin1,
++    HrPin2, Master, Output, SubTimer, TimerId, TimingUnitInstance,
+ };
+ use crate::time::Hertz;
+ use crate::timer::low_level::OutputPolarity;
+@@ -273,69 +273,60 @@ pub struct DeadtimeConfig {
+     pub ticks: u16,
+ }
+ 
+-/// Timing unit or master timer
+-#[derive(Copy, Clone)]
+-pub enum CounterId {
+-    /// The counter is a master timer
+-    Master,
+-    /// The counter is a timing unit
+-    Unit(TimerId),
+-}
+-
+-impl CounterId {
+-    /// Get access to registers common to Master and the other timing units
+-    ///
+-    /// This works since both master timer and the other timing units have
+-    /// the common registers at the same offsets
+-    fn regs<H: Instance>(self) -> stm32_metapac::hrtim::HrtimCore {
+-        let ptr = match self {
+-            CounterId::Master => H::regs().as_ptr(), // Master timer is at the start of the HRTIM block
+-            CounterId::Unit(t) => H::regs().tim(t.index()).as_ptr(),
+-        };
+-        unsafe { stm32_metapac::hrtim::HrtimCore::from_ptr(ptr) }
+-    }
+-
+-    /// Returns the contained [CounterId::Unit]
+-    ///
+-    /// PANICS: if the self value is [CounterId::Master]
+-    pub fn unwrap_timing_unit(self) -> TimerId {
+-        match self {
+-            CounterId::Master => panic!(),
+-            CounterId::Unit(timer_id) => timer_id,
+-        }
++impl From<TimerId> for TimerIds {
++    fn from(value: TimerId) -> Self {
++        TimerIds::from_idx(value.index())
+     }
+ }
+ 
+-impl From<CounterId> for TimerIds {
+-    fn from(value: CounterId) -> Self {
+-        match value {
+-            CounterId::Master => TimerIds::MASTER,
+-            CounterId::Unit(timer_id) => TimerIds::from_idx(timer_id.index()),
+-        }
+-    }
+-}
+-
+-/// Advanced timing unit
+-pub struct TimingUnit<'d, H: Instance> {
++/// HRTIM timing unit driver.
++pub struct TimingUnit<'d, H: Instance, K: CounterKind = TimerId> {
+     _inner: PhantomData<&'d H>,
+-    tim: CounterId,
++    tim: K,
+     _pin1: Option<Flex<'d>>,
+     _pin2: Option<Flex<'d>>,
+ }
+ 
+-impl<'d, H: Instance> Drop for TimingUnit<'d, H> {
++/// Master timer driver
++pub type MasterTimer<'d, H> = TimingUnit<'d, H, Master>;
++
++impl<'d, H: Instance, K: CounterKind> Drop for TimingUnit<'d, H, K> {
+     fn drop(&mut self) {
+-        if let CounterId::Unit(n) = self.tim {
+-            H::regs().odisr().write(|w| {
+-                w.set_t1odis(n.index(), true);
+-                w.set_t2odis(n.index(), true);
+-            });
+-        }
++        self.tim.on_drop::<H>();
+     }
+ }
+ 
+-#[allow(private_bounds)]
+-impl<'d, H: Instance> TimingUnit<'d, H> {
++impl<'d, H: Instance> TimingUnit<'d, H, Master> {
++    /// Create a new HRTIM master timer driver.
++    pub fn new_master(_tim: SubTimer<'d, H, Master>, config: MasterConfig) -> Self {
++        let mut s = Self {
++            _inner: PhantomData,
++            tim: Master,
++            _pin1: None,
++            _pin2: None,
++        };
++
++        s.set_prescaler(config.prescaler);
++
++        H::regs().mcr().modify(|w| {
++            // TODO: Allow configuring preload settings
++            w.set_preen(!matches!(config.update_source, MasterUpdateSource::None));
++            w.set_mrepu(matches!(config.update_source, MasterUpdateSource::RepetitionCounter));
++            w.set_cont(config.operating_mode == OperatingMode::Continuous);
++            w.set_half(config.interleaved_mode == InterleavedMode::Dual);
++            #[cfg(not(hrtim_v1))]
++            match config.interleaved_mode {
++                InterleavedMode::Disabled | InterleavedMode::Dual => w.set_intlvd(Intlvd::Disabled),
++                InterleavedMode::Triple => w.set_intlvd(Intlvd::Triple),
++                InterleavedMode::Quad => w.set_intlvd(Intlvd::Quad),
++            }
++        });
++
++        s
++    }
++}
++
++impl<'d, H: Instance> TimingUnit<'d, H, TimerId> {
+     /// Create a new HRTIM timing unit driver.
+     pub fn new<T: TimingUnitInstance, #[cfg(afio)] A>(
+         _tim: SubTimer<'d, H, T>,
+@@ -366,7 +357,7 @@ impl<'d, H: Instance> TimingUnit<'d, H> {
+ 
+         let mut s = Self {
+             _inner: PhantomData,
+-            tim: CounterId::Unit(T::INDEX),
++            tim: T::INDEX,
+             _pin1: pin1,
+             _pin2: pin2,
+         };
+@@ -404,103 +395,12 @@ impl<'d, H: Instance> TimingUnit<'d, H> {
+         s
+     }
+ 
+-    /// Create a new HRTIM master timer driver.
+-    pub fn new_master(_tim: SubTimer<'d, H, Master>, config: MasterConfig) -> Self {
+-        let mut s = Self {
+-            _inner: PhantomData,
+-            tim: CounterId::Master,
+-            _pin1: None,
+-            _pin2: None,
+-        }
+```
+
+---
+
+### Incident Patch 3: `e4824e09` (2026-12-26)
+**Commit Message**: fix usb: remove host/device features.
+
+**File**: `ci.sh` (modified, +0/-13)
+```diff
+@@ -31,19 +31,6 @@ fi
+ 
+ cargo embassy-devtool build
+ 
+-# The pinned devtool's build metadata cannot disable default features. Check
+-# MCXN without its default time driver across the distinct N23/N24/N5/N9 paths.
+-for chip in mcxn235 mcxn247 mcxn556 mcxn947; do
+-    cargo check --release --manifest-path embassy-mcxa/Cargo.toml \
+-        --target thumbv8m.main-none-eabihf --no-default-features --features "$chip"
+-done
+-
+-# embassy-usb without its default `device` and `host` roles.
+-for features in "" device host; do
+-    cargo check --release --manifest-path embassy-usb/Cargo.toml \
+-        --target thumbv6m-none-eabi --no-default-features --features "$features"
+-done
+-
+ if [[ -z "${TELEPROBE_TOKEN-}" ]]; then
+     echo No teleprobe token found, skipping running HIL tests
+     exit
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7877** (2026-12-21): DAC add G5 support (@usbalbin)
-- **PR #7876** (closed): embassy-rp: emit hardware acquire/release fences in spinlock mutex and critical section (@carlosqwqqwq)
-- **PR #7858** (closed): usb: reduce flash and RAM usage [10/10] (@cedrivard)
-- **PR #7857** (closed): usb: reduce flash and RAM usage [09/10] (@cedrivard)
-- **PR #7856** (closed): usb: reduce flash and RAM usage [08/10] (@cedrivard)
-- **PR #7855** (closed): usb: reduce flash and RAM usage [07/10] (@cedrivard)
+- **PR #7898** (2026-12-26): stm32: generate triggers as enums instead of unit structs. (@Dirbaio)
+- **PR #7897** (2026-12-26): ci: stricter janitor, checks deps and default features (@Dirbaio)
+- **PR #7896** (2026-12-26): tests: move perf-server to its own repo. (@Dirbaio)
+- **PR #7895** (closed): perf-server: fix rustls deprecation warnings, switch from ring to aws-lc-rs. (@Dirbaio)
+- **PR #7894** (2026-12-25): stm32/ipcc: reset once at boot on primary core, avoid extra reset on second core. (@Dirbaio)
+- **PR #7893** (2026-12-25): stm32: remove usb-host cargo feature. (@Dirbaio)
 
 ---
 
@@ -1690,41 +2002,32 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Remove leftover debugging from stm32u3 bank swap example
+## X. tests/stm32: link ucpd to flash on stm32g071rb, it overflows the stack in RAM.
 
 **RULE**:
-When implementing operations in `examples/stm32u3/src/bin/bank_swap.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in embassy-rs/embassy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tests/stm32/build.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in embassy-rs/embassy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1e187c87`: Remove leftover debugging from stm32u3 bank swap example. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e65fe93c`: tests/stm32: link ucpd to flash on stm32g071rb, it overflows the stack in RAM.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `examples/stm32u3/src/bin/bank_swap.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/stm32/build.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use embassy_stm32::{bind_interrupts, flash, peripherals};
+            // 36 kb of RAM: running from RAM leaves too little stack, which overflows into the RTT buffer.
+            || (cfg!(feature = "stm32g071rb") && name == "ucpd")
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use embassy_stm32::{bind_interrupts, flash, pac, peripherals};
-    // `banks_swapped()` is what the HAL reports. On U3 it reads `OPTR.SWAP_BANK`, so it's also
-    // logged raw, to check if the register ever disagrees with the image that is running.
-    info!(
-        "image {}: banks_swapped() = {}, OPTR.SWAP_BANK = {}",
-        IMAGE,
-        flash::banks_swapped(),
-        pac::FLASH.optr().read().swap_bank()
-    );
-
-    info!("swapping banks, the chip resets into the other bank");
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1e187c87` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e65fe93c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

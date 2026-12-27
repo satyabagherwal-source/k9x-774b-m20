@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261224-UKFO",
-    "timestamp": "2026-12-24T15:00:12.660Z",
-    "repository": "callstack/agent-device",
-    "learningId": "learn-github-callstack-agent-device",
-    "contentHash": "e13092bc734056da03061de8d0d1dadbeb202844072a6880c8363d165e68f4dc",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-ULUC",
-    "timestamp": "2026-12-24T15:00:14.484Z",
-    "repository": "DNSControl/dnscontrol",
-    "learningId": "learn-github-dnscontrol-dnscontrol",
-    "contentHash": "0f48e51002a7daf8c801b0edb0d511cccef8dedddda06f9ab7734e308db6f24c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261224-UPA9",
     "timestamp": "2026-12-24T15:00:18.945Z",
     "repository": "citusdata/citus",
@@ -7490,6 +7460,36 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "cba4e492704a9b7207da19b6a4c74e2ff330e9ac33cfa1fe796e8a46f04d3ebd",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-ZGHK",
+    "timestamp": "2026-12-27T05:35:09.368Z",
+    "repository": "bigscience/bloom",
+    "learningId": "learn-huggingface-bigscience-bloom",
+    "contentHash": "1a92ed5825cb5c36acb11656865a83a7b2e552b8878b770ea5ac6025b9f5bae6",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-ZIR0",
+    "timestamp": "2026-12-27T05:35:12.300Z",
+    "repository": "embassy-rs/embassy",
+    "learningId": "learn-github-embassy-rs-embassy",
+    "contentHash": "0943a65f6ab523df40deafd35aac9472d2588eb9711e1fd5050c513316f509de",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

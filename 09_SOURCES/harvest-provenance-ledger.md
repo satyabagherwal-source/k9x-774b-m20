@@ -22170,3 +22170,5 @@ Every entry in this ledger must capture:
 | `learn-github-bee-san-ciphey` | `https://github.com/bee-san/Ciphey` | `257d4c7a` | Multi-dimensional audit evidence | 2026-12-27T05:20:51.582Z |
 | `learn-github-slatedb-slatedb` | `https://github.com/slatedb/slatedb` | `be746d75` | Multi-dimensional audit evidence | 2026-12-27T05:20:53.791Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `c426e451` | Multi-dimensional audit evidence | 2026-12-27T05:20:57.484Z |
+| `learn-huggingface-bigscience-bloom` | `https://huggingface.co/bigscience/bloom` | `hf-bigscie` | Multi-dimensional audit evidence | 2026-12-27T05:35:09.376Z |
+| `learn-github-embassy-rs-embassy` | `https://github.com/embassy-rs/embassy` | `81c866f6` | Multi-dimensional audit evidence | 2026-12-27T05:35:12.308Z |

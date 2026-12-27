@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T05:20:57.492Z",
-  "total_cycles_completed": 20762,
-  "total_learnings_persisted": 20762,
-  "total_rules_promoted": 17436,
+  "last_updated": "2026-12-27T05:35:12.316Z",
+  "total_cycles_completed": 20764,
+  "total_learnings_persisted": 20764,
+  "total_rules_promoted": 17437,
   "history": [
-    {
-      "timestamp": "2026-12-26T01:15:58.814Z",
-      "repository": "o2sh/onefetch",
-      "learningId": "learn-github-o2sh-onefetch",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-26T01:28:31.947Z",
-      "repository": "GitoxideLabs/gitoxide",
-      "learningId": "learn-github-gitoxidelabs-gitoxide",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-26T01:28:45.644Z",
       "repository": "yugabyte/yugabyte-db",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-27T05:20:57.492Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T05:35:09.384Z",
+      "repository": "bigscience/bloom",
+      "learningId": "learn-huggingface-bigscience-bloom",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T05:35:12.316Z",
+      "repository": "embassy-rs/embassy",
+      "learningId": "learn-github-embassy-rs-embassy",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

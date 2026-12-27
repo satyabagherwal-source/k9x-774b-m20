@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-27T05:21:09.097Z",
+  "last_updated": "2026-12-27T05:35:26.308Z",
   "total_verified_learnings": 9427,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41505,
+  "total_items": 41507,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "86b9ab37fa0b179ee9323178c55aa3635d44bbf76df74a737de079047ae1b197",
+      "content_hash": "fc802d3c252f077c3783b4bd24c4b925e921a9671fe2e2fe880c80bca6cf88df",
       "domain_letter": "D",
-      "persisted_at": "2026-12-27T05:04:56.241Z"
+      "persisted_at": "2026-12-27T05:35:25.904Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "ad817afd88ac7aa417267c6b5ee0ebc2b3b24ac5978992edff3c4598d19ca10c",
+      "content_hash": "211f4aefdec6373b3ce3083e7f6a31252f566e576282f805b19b96f7907e1aad",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T05:04:56.616Z"
+      "persisted_at": "2026-12-27T05:35:26.308Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -213606,8 +213606,8 @@
       "slug": "embassy-rs-embassy",
       "platform": "github",
       "source_url": "https://github.com/embassy-rs/embassy",
-      "source_version": "9e857a97",
-      "content_hash": "90c2e2bd08ddae91fce867ff3654b09ddd08ea06a6c26826fb04a8dabd59ff87",
+      "source_version": "81c866f6",
+      "content_hash": "0943a65f6ab523df40deafd35aac9472d2588eb9711e1fd5050c513316f509de",
       "dossier_path": "07_PROJECT_LEARNING/embassy-rs-embassy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/embassy-rs-embassy-learnings.md",
       "promoted_rules": [
@@ -213735,6 +213735,11 @@
           "number": 15740,
           "title": "Remove leftover debugging from stm32u3 bank swap example",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16121,
+          "title": "tests/stm32: link ucpd to flash on stm32g071rb, it overflows the stack in RAM.",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -213742,7 +213747,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T10:37:45.173Z",
+      "verified_at": "2026-12-27T05:35:11.635Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -213784,10 +213789,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-embassy-rs-embassy-architecture-intelligence-embassy-rs-embassy-core-invariants.md",
       "title": "Architecture Intelligence: embassy-rs/embassy Core Invariants",
       "repository": "embassy-rs/embassy",
-      "source_version": "9e857a97",
-      "content_hash": "f8d370eb59790e516a5cd6c5b4758d38ae013d6e76b49d8f010a297245aa7777",
+      "source_version": "81c866f6",
+      "content_hash": "40fdf4e57ffade6fddfa009e5917421eef000de898f1c4bdb5f7c63a1d1924ff",
       "domain_letter": "G",
-      "persisted_at": "2026-12-24T10:37:46.408Z"
+      "persisted_at": "2026-12-27T05:35:13.306Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-embassy-rs-embassy": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-embassy-rs-embassy",
@@ -213796,10 +213801,10 @@
       "relative_path": "08_VERIFICATION/embassy-rs-embassy-verification-protocol-empirical-defect-shield-for-embassy-rs-.md",
       "title": "Verification Protocol: Empirical Defect Shield for embassy-rs/embassy",
       "repository": "embassy-rs/embassy",
-      "source_version": "9e857a97",
-      "content_hash": "cbdb17f00af769804170f5ea37f06a6b7c05813d3d8278eac62c13962021da6e",
+      "source_version": "81c866f6",
+      "content_hash": "6457e5b52190c97af3ce80b6f5ebcb295b2d156468c085b9a920b52cab94febc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T10:37:46.727Z"
+      "persisted_at": "2026-12-27T05:35:13.796Z"
     },
     "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf": {
       "learning_id": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf",
@@ -214924,9 +214929,9 @@
       "title": "Architecture Intelligence: embassy-rs-embassy-learnings Core Invariants",
       "repository": "embassy-rs-embassy-learnings",
       "source_version": "HEAD",
-      "content_hash": "b7dbf982165eea3368236fbbecd24db26de08102c5738f8ffdaf454d995cb656",
+      "content_hash": "1beb492914ab247230d0c44dec3f96c6aad12b2b3ba21efbae22c7a45c99d40a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-24T10:39:26.059Z"
+      "persisted_at": "2026-12-27T05:35:21.642Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-embassy-rs-embassy-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-embassy-rs-embassy-learnings",
@@ -214936,9 +214941,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for embassy-rs-embassy-learnings",
       "repository": "embassy-rs-embassy-learnings",
       "source_version": "HEAD",
-      "content_hash": "8a54db3c100ed2107d26e9a0d785519e7cf47e911b1977ebf789bd4a871ec9c8",
+      "content_hash": "13eb2f1a37ea2ed089af28f2bc939c3c34ccd2c567f83c1540bc55a0880f8ec4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T10:39:26.371Z"
+      "persisted_at": "2026-12-27T05:35:22.112Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-l": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-l",
@@ -230470,7 +230475,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/bigscience/bloom",
       "source_version": "hf-bigscience-bloom",
-      "content_hash": "495dc573a7289f8a6bae1b6cc8cf1c55db75d517cc01456b3a6dc0cf91481514",
+      "content_hash": "1a92ed5825cb5c36acb11656865a83a7b2e552b8878b770ea5ac6025b9f5bae6",
       "dossier_path": "07_PROJECT_LEARNING/hf-bigscience-bloom-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-bigscience-bloom-learnings.md",
       "promoted_rules": [],
@@ -230479,7 +230484,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T09:39:37.612Z",
+      "verified_at": "2026-12-27T05:35:08.774Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -230496,9 +230501,9 @@
       "title": "Research & Knowledge Intelligence: bigscience/bloom Core Invariants",
       "repository": "bigscience/bloom",
       "source_version": "hf-bigscience-bloom",
-      "content_hash": "5a98e59641f4ea1edeb61fd8239316581a66175720234e01db3a4e8d8163f01e",
+      "content_hash": "2192457894166f7bf375edf583eb2cb904d5a468f70872928916593648813751",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T09:39:38.546Z"
+      "persisted_at": "2026-12-27T05:35:09.839Z"
     },
     "learn-github-moby-buildkit": {
       "learning_id": "learn-github-moby-buildkit",
@@ -231210,9 +231215,9 @@
       "title": "Research & Knowledge Intelligence: hf-bigscience-bloom-learnings Core Invariants",
       "repository": "hf-bigscience-bloom-learnings",
       "source_version": "HEAD",
-      "content_hash": "ebf304de594843186383bae4bfc72699379409312af407f7e0e36cfc7b3df4ed",
+      "content_hash": "acd15db0ce9d7fe45043c908ee8e2e7345aa7aa6cdf10e68e094079d26f51d84",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T09:39:45.322Z"
+      "persisted_at": "2026-12-27T05:35:23.083Z"
     },
     "candidate_directive-session-allow-large-filesync-pattern-lists": {
       "item_id": "candidate_directive-session-allow-large-filesync-pattern-lists",
@@ -275924,9 +275929,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "2e91816752cee2d138d9e42ba173f3bdc9341a8b30e34c85d92d645124211cc4",
+      "content_hash": "80b494fe0491d9672b895dc7900163e107923292f1f4502a666c0e99fd1205f3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-27T05:04:55.837Z"
+      "persisted_at": "2026-12-27T05:35:25.452Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -573802,13 +573807,13 @@
       "item_id": "candidate_directive-index-skip-password-protected-pdfs-and-unsupported-security-handlers",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-WKT3-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZSI5-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
       "title": "index): skip password-protected PDFs and unsupported security handlers",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "937ada7f58b795124a59b1a779d0c7a3eeafc2109b4cdc91c48663dc932224aa",
+      "content_hash": "aba64be90ed6a020d38a5c837cb9723f0b7b44bb6b00e43f1df7865c8464d9aa",
       "domain_letter": "D",
-      "persisted_at": "2026-12-27T05:04:55.384Z"
+      "persisted_at": "2026-12-27T05:35:24.942Z"
     },
     "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes": {
       "item_id": "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes",
@@ -584883,6 +584888,32 @@
       "content_hash": "6dd1623027e6c8a233e24c9e63e3e0c3d4fb7d6ebe8f6c99d5f6ce8aea2804e4",
       "domain_letter": "G",
       "persisted_at": "2026-12-27T05:21:08.206Z"
+    },
+    "rule-16121": {
+      "learning_id": "rule-16121",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16121,
+      "title": "tests/stm32: link ucpd to flash on stm32g071rb, it overflows the stack in RAM.",
+      "source_url": "https://github.com/embassy-rs/embassy",
+      "source_version": "81c866f6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-27T05:35:11.636Z"
+    },
+    "candidate_directive-tests-stm32-link-ucpd-to-flash-on-stm32g071rb-it-overflows-the-stack-in-ram": {
+      "item_id": "candidate_directive-tests-stm32-link-ucpd-to-flash-on-stm32g071rb-it-overflows-the-stack-in-ram",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZPLF-tests-stm32-link-ucpd-to-flash-on-stm32g071rb-it-overflows-the-stack-in-ram.md",
+      "title": "tests/stm32: link ucpd to flash on stm32g071rb, it overflows the stack in RAM.",
+      "repository": "embassy-rs-embassy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "710d5dc77e124a6f1d27634286d124f6ebbe7d9b8c11a3697668c1ae6bb43850",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-27T05:35:21.174Z"
     }
   },
   "ai-builder-brain": {

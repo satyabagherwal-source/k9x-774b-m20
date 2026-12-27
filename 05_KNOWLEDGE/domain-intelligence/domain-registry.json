@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-27T05:21:08.681Z",
+  "last_updated": "2026-12-27T05:35:25.452Z",
   "total_records": 4879,
   "domains": {
     "A": {
@@ -12692,8 +12692,8 @@
       "title": "Architecture Intelligence: embassy-rs/embassy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-embassy-rs-embassy-architecture-intelligence-embassy-rs-embassy-core-invariants.md",
       "repository": "embassy-rs/embassy",
-      "content_hash": "f8d370eb59790e516a5cd6c5b4758d38ae013d6e76b49d8f010a297245aa7777",
-      "created_at": "2026-12-24T10:37:46.408Z"
+      "content_hash": "40fdf4e57ffade6fddfa009e5917421eef000de898f1c4bdb5f7c63a1d1924ff",
+      "created_at": "2026-12-27T05:35:13.306Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-core": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-core",
@@ -12737,8 +12737,8 @@
       "title": "Architecture Intelligence: embassy-rs-embassy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-embassy-rs-embassy-learnings-architecture-intelligence-embassy-rs-embassy-learni.md",
       "repository": "embassy-rs-embassy-learnings",
-      "content_hash": "b7dbf982165eea3368236fbbecd24db26de08102c5738f8ffdaf454d995cb656",
-      "created_at": "2026-12-24T10:39:26.059Z"
+      "content_hash": "1beb492914ab247230d0c44dec3f96c6aad12b2b3ba21efbae22c7a45c99d40a",
+      "created_at": "2026-12-27T05:35:21.642Z"
     },
     "DOM-D-4AA06C1E": {
       "record_id": "DOM-D-4AA06C1E",
@@ -15715,8 +15715,8 @@
       "title": "Research & Knowledge Intelligence: bigscience/bloom Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-bigscience-bloom-research-knowledge-intelligence-bigscience-bloom-core-invari.md",
       "repository": "bigscience/bloom",
-      "content_hash": "5a98e59641f4ea1edeb61fd8239316581a66175720234e01db3a4e8d8163f01e",
-      "created_at": "2026-12-24T09:39:38.546Z"
+      "content_hash": "2192457894166f7bf375edf583eb2cb904d5a468f70872928916593648813751",
+      "created_at": "2026-12-27T05:35:09.839Z"
     },
     "domain_intelligence-architecture-intelligence-moby-buildkit-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-moby-buildkit-core-invariants",
@@ -15775,8 +15775,8 @@
       "title": "Research & Knowledge Intelligence: hf-bigscience-bloom-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-bigscience-bloom-learnings-research-knowledge-intelligence-hf-bigscience-bloo.md",
       "repository": "hf-bigscience-bloom-learnings",
-      "content_hash": "ebf304de594843186383bae4bfc72699379409312af407f7e0e36cfc7b3df4ed",
-      "created_at": "2026-12-24T09:39:45.322Z"
+      "content_hash": "acd15db0ce9d7fe45043c908ee8e2e7345aa7aa6cdf10e68e094079d26f51d84",
+      "created_at": "2026-12-27T05:35:23.083Z"
     },
     "domain_intelligence-architecture-intelligence-moby-buildkit-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-moby-buildkit-learnings-core-invariants",
@@ -26050,8 +26050,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "2e91816752cee2d138d9e42ba173f3bdc9341a8b30e34c85d92d645124211cc4",
-      "created_at": "2026-12-27T05:04:55.837Z"
+      "content_hash": "80b494fe0491d9672b895dc7900163e107923292f1f4502a666c0e99fd1205f3",
+      "created_at": "2026-12-27T05:35:25.452Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",

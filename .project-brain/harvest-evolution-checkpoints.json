@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T05:21:09.460Z",
+  "last_updated": "2026-12-27T05:35:26.675Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-27T05:04:51.993Z",
@@ -8,7 +8,7 @@
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2026-12-27T05:04:54.070Z",
+      "processed_at": "2026-12-27T05:35:23.634Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -908,7 +908,7 @@
       "staged_for_review": 0
     },
     "embassy-rs-embassy-learnings.md": {
-      "processed_at": "2026-12-24T10:39:25.262Z",
+      "processed_at": "2026-12-27T05:35:20.618Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2363,7 +2363,7 @@
       "staged_for_review": 1
     },
     "hf-bigscience-bloom-learnings.md": {
-      "processed_at": "2026-12-24T09:39:44.769Z",
+      "processed_at": "2026-12-27T05:35:22.551Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5403,7 +5403,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 14088,
+  "total_dossiers_evaluated": 14091,
   "total_canonical_promoted": 1239,
-  "total_staged_for_review": 10400
+  "total_staged_for_review": 10402
 }

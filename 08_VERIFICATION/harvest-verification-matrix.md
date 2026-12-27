@@ -22137,3 +22137,5 @@
 | `CYCLE-20261227-H2M0` | `2026-12-27T05:20:51.576Z` | `bee-san/Ciphey` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16119` | Yes (`c5377f74...`) |
 | `CYCLE-20261227-H4BC` | `2026-12-27T05:20:53.784Z` | `slatedb/slatedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11145` | Yes (`e825bcf8...`) |
 | `CYCLE-20261227-H75Y` | `2026-12-27T05:20:57.478Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16120` | Yes (`cba4e492...`) |
+| `CYCLE-20261227-ZGHK` | `2026-12-27T05:35:09.368Z` | `bigscience/bloom` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-bigscience-bloom-learnings.md` | Yes (`1a92ed58...`) |
+| `CYCLE-20261227-ZIR0` | `2026-12-27T05:35:12.300Z` | `embassy-rs/embassy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16121` | Yes (`0943a65f...`) |

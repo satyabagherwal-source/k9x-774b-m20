@@ -945,8 +945,8 @@
     "sourceUrl": "https://huggingface.co/bigscience/bloom",
     "sourceVersion": "hf-bigscience-bloom",
     "license": "Open-Source",
-    "contentHash": "495dc573a7289f8a6bae1b6cc8cf1c55db75d517cc01456b3a6dc0cf91481514",
-    "lastHarvestedAt": "2026-12-24T09:39:38.092Z",
+    "contentHash": "1a92ed5825cb5c36acb11656865a83a7b2e552b8878b770ea5ac6025b9f5bae6",
+    "lastHarvestedAt": "2026-12-27T05:35:09.376Z",
     "learningId": "learn-huggingface-bigscience-bloom"
   },
   "hf-openai-gpt-oss-20b": {
@@ -5343,10 +5343,10 @@
     "repository": "embassy-rs/embassy",
     "platform": "github",
     "sourceUrl": "https://github.com/embassy-rs/embassy",
-    "sourceVersion": "9e857a97",
+    "sourceVersion": "81c866f6",
     "license": "Apache-2.0",
-    "contentHash": "90c2e2bd08ddae91fce867ff3654b09ddd08ea06a6c26826fb04a8dabd59ff87",
-    "lastHarvestedAt": "2026-12-24T10:37:45.658Z",
+    "contentHash": "0943a65f6ab523df40deafd35aac9472d2588eb9711e1fd5050c513316f509de",
+    "lastHarvestedAt": "2026-12-27T05:35:12.308Z",
     "learningId": "learn-github-embassy-rs-embassy"
   },
   "jpush-aurora-imui": {
