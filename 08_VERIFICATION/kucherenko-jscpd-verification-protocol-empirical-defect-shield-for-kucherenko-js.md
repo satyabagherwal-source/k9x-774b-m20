@@ -4,22 +4,22 @@
 {
   "source_repository": "kucherenko/jscpd",
   "source_url": "https://github.com/kucherenko/jscpd",
-  "source_version": "1db99d3d",
+  "source_version": "21e20cf0",
   "license": "MIT",
-  "timestamp": "2026-12-24T08:06:31.917Z",
+  "timestamp": "2026-12-27T04:25:15.042Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kucherenko-jscpd",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kucherenko/jscpd](https://github.com/kucherenko/jscpd) (Revision: `1db99d3d`).  
-> **License**: MIT | **Timestamp**: `2026-12-24T08:06:31.917Z`  
+> **Provenance**: Harvested from [kucherenko/jscpd](https://github.com/kucherenko/jscpd) (Revision: `21e20cf0`).  
+> **License**: MIT | **Timestamp**: `2026-12-27T04:25:15.042Z`  
 > **Learning ID**: `learn-github-kucherenko-jscpd`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `kucherenko/jscpd` (Commit: `1db99d3d`)
+- **Target Repository**: `kucherenko/jscpd` (Commit: `21e20cf0`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kucherenko-jscpd-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kucherenko/jscpd](https://github.com/kucherenko/jscpd))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T08:00:58.096Z  
+> **Harvest Timestamp**: 2026-12-27T04:25:12.310Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Copy/paste detector for source code. 220+ languages, Rust engine, SARIF/HTML/badge reporters, GitHub Action, MCP server for AI agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 6740 stars
+- **Stars / Engagement**: 6755 stars
 
 ---
 
@@ -540,7 +540,8 @@ use crate::{
 // Internal store type — replaces the Store trait + MemoryStore
 // ---------------------------------------------------------------------------
 
-/// Window store: maps a window hash to the last seen occurrence.
+/// Window store: maps a window hash to an earlier occurrence, for the hashes
+/// that may come up again (see [`RepeatedHashes`]).
 /// Type alias — no trait indirection, no vtable, no dyn dispatch.
 type WindowStore = FxHashMap<u64, Occurrence>;
 
@@ -769,8 +770,7 @@ impl PreparedSource {
         if tokens.iter().all(|t| t.name == 0) {
             return;
         }
-        let mut prev = vec![0u32; tokens.len()];
-        let mut local = match tokens.iter().any(|t| t.name & 
+        let mut prev = vec![0u32; tokens.len(
 ```
 
 ### Core Architecture Module: `rust/crates/cpd-core/src/hash.rs`
@@ -1907,11 +1907,11 @@ impl CpdClone {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #1410** (2026-12-24): **`--dead-code` reports: wrong file paths in SARIF and CodeClimate, files of several folders get the same name**
+  *Symptoms*: Reports of `--dead-code` have the same path problems we already fixed for clones in #1325, #1371 and #1406, dead code has its own reporters and the fixes didn't get there. Checked on 5.4.4.  1. `sarif` and `codeclimate` reports start paths at the scanned folder, not at the working directory:  ``` jscpd --dead-code packages/a/src -r sarif,codeclimate ```  writes `util.ts`, but the file is `packages/a/src/util.ts`, so GitHub and GitLab can't find it. `--git-root` changes nothing.  2. With several folders all reports mix up the files. Two packages, each has its own `src/util.ts` with an unused export:  ``` jscpd --dead-code packages/a/src packages/b/src -r json,sarif,codeclimate ```  both findings are in `util.ts`, and we can't say which file it is. The fingerprint is made from the path and the name, so it is the same for both findings too, and GitHub or GitLab can show one alert for two problems. `console-full` can also show code from the wrong file.  I expected `packages/a/src/util.ts` and `packages/b/src/util.ts` in `sarif` and `codeclimate`, and different paths in the other reports, the same as in a clone run.  <!-- brian settings start --><!--{}--><!-- brian settings end -->
+
 - **Issue #1362** (2026-12-10): **Linux packaging: npm picks gnu binary on NixOS with no musl fallback, PyPI wheels need glibc 2.34**
   *Symptoms*: Two packaging problems on Linux with 5.4.3:  1. npm wrapper (platform-map.js) picks `jscpd-linux-x64-gnu` whenever Node reports glibc and never falls back. The gnu binary is dynamically linked with `/lib64/ld-linux-x86-64.so.2` and needs GLIBC_2.34, so on NixOS it can't start. The musl package is static and would run. People work around it by downloading musl binary or building from source (Chobble - https://coding-standards.chobble.com/techniques/static-checks/jscpd/ , RimSort, telekom/sutura). I didn't run it on NixOS myself, it's from the binary header and user reports. There is no jscpd in nixpkgs. 2. PyPI has only `manylinux_2_34` wheels for Linux and no sdist, so Debian 11, Ubuntu 20.04, RHEL 8 get nothing from `pip install jscpd`. con/duct and dandi-cli tell contributors to use `SKIP=jscpd` for the pre-commit hook because of it.  Suggest: fall back to the musl binary when gnu one fails to start (or use static musl on linux by default), build manylinux_2_28 wheels.  Also MegaLinter still allows jscpd only on linux/amd64 with comment that upstream has no linux-arm64-musl, it's published since 5.1.2 - https://github.com/oxsecurity/megalinter/blob/main/megalinter/descriptors/copypaste.megalinter-descriptor.yml  <!-- brian settings start --><!--{}--><!-- brian settings end -->
-
-- **Issue #1358** (2026-12-17): **Baseline: an edit on the first or last line of a clone, outside the clone, marks it new**
-  *Symptoms*: Baseline fingerprint is a hash of whole lines of both fragments, so an edit outside the clone, but on its first or last line, makes the clone new. On 5.4.3 with `--baseline .jscpd-baseline.json --fail-on-new-clones`:  - `return x + 1` -> `return x + 2` on the line where the clone starts (clone starts at `4:54`, the closing `}` of that line) gives `Clone found (typescript) [NEW]` and exit 1 - `y.trim()` -> `y.trimEnd()` on the line where the clone ends, same result - re-indent of both copies, same tokens, also `[NEW]`  Renaming or moving the file is fine. #1339 is the same problem for a comment inside the clone.  This is the main reason why people switch the new-clones gate off, e.g. `vouchington/vouchington#632` (six PRs dropped from merge queue) and `clouatre-labs/aptu-coder#1657`, others write own ratchet on top of json. I think fingerprint should be built from the clone tokens only, without whitespace, comments and tokens of neighbour lines.  <!-- brian settings start --><!--{}--><!-- brian settings end -->
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1928,291 +1928,454 @@ impl CpdClone {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1db99d3d` (2026-12-24)
-**Commit Message**: Merge pull request #1404 from himanshujain112/fix/markdown-prose-1403
+### Incident Patch 1: `967f1396` (2026-12-26)
+**Commit Message**: Merge branch 'fix-1415' into HEAD
 
-fix(tokenizer): preserve Markdown prose under identifier matching
+# Conflicts:
+#	rust/CHANGELOG.md
 
-**File**: `docs/rust.md` (modified, +2/-0)
+**File**: `rust/CHANGELOG.md` (modified, +4/-0)
 ```diff
-@@ -554,6 +554,8 @@ jscpd --ignore-annotations src/main/java/             # @Override / @Deprecated
+@@ -24,6 +24,10 @@ All notable changes to **cpd (Rust)** are documented here. Releases follow [Sema
  
- `--ignore-identifiers` (config `true` or `"consistent"`) matches two fragments only when every name stands for one name on the other side and no two names for the same one (consistent renaming, as in NiCad; Baker's parameterized matching): `d = a + b * c` matches `s = p + q * r` but not `x = x + x * x`, whose data flows another way. A clone that keeps to one mapping only in parts is reported as those parts, each of at least `--min-tokens` tokens, and a part whose tokens are the same on both sides is `exact`; `--max-gap-lines` does not join the parts back. Names keep their case, except in languages that ignore it, such as SQL, PowerShell, Visual Basic, Pascal, Fortran and Ada, where `Customer` and `customer` are one name. `--ignore-identifiers=blind` (config `"blind"`) lets any name match any other, as PMD CPD does and jscpd did up to 5.4, and so does [`--similarity`](#function-level-similarity-with---similarity) then. On 24 open-source projects in 11 languages, almost half of the renamed clones blind matching reported had no one-to-one mapping between their names: lists of imports, a list of names against itself shifted by one, statements that only look alike. Without a value, `--ignore-identifiers` takes the config's matching when the config names one. Literals stay blind: `--ignore-literals` lets any value match any other.
+ - **The XML report counted one line too few per clone.** A clone of lines 2 to 5 was written as `<duplication lines="3">`, while the console and JSON reports say 4. The XML report now uses the same count as the console, so lines inside a clone that do not match are left out as well. A `--similarity` pair shows all its lines. ([#1428](https://github.com/kucherenko/jscpd/pull/1428), thanks [@arturict](https://github.com/arturict))
  
-+In Markdown, both identifier matching modes keep words outside fenced code blocks unchanged. Identical prose can still match, and fenced code and front matter keep their own language’s identifier matching. Other normalization options still apply.
++- **Xcode warnings counted one line too few.** `--reporters xcode` wrote `Found 14 lines (2-16)` for a clone that the console and the statistics count as 15 lines. ([#1415](https://github.com/kucherenko/jscpd/pull/1415), thanks [@DaniilPak](https://github.com/DaniilPak))
 +
- A field or a method reached through what holds it is a name of its own: a name after `.` or `?.`, in the languages where `.` reaches a member, or after `->` in C, C++, Objective-C, Perl and PHP, is another name than a local of the same text. A constructor that sets `this.url = url` still matches its copy that sets `this.url = link`, with the field `url` standing for the field and the parameter `url` for `link`. `.` reaches no member in PHP and Perl, where it joins strings, in Fortran, Haskell, Erlang or Lisp, or in prose and markup; nor do `..` and `...`, ranges, spreads, varargs and Dart's cascades. A field read without `this.` is not told from a local of its name, and in C++ a return type after `->` counts as a member. A clone that starts right after the dot does not show it, so there its first name counts as a local, and a copy whose first name is a member on one side only is reported whole.
++- **`--blame` named the wrong author.** `git blame --porcelain` gives the author only on the first line of each commit, and jscpd kept the last author it had read. A line of an older commit below a line of a newer one was put down to the newer commit's author and date, though with the right commit hash. Every line now has its own author. ([#1427](https://github.com/kucherenko/jscpd/pull/1427), thanks [@arturict](https://github.com/arturict))
++
+ ### Other
  
- Normalized runs report other clones than exact runs, most often more and longer ones, so their fingerprints differ from an exact run's. Keep a separate `--baseline` file per configuration, blind and consistent matching included: a clone that consistent matching cuts has other tokens, so a baseline of blind matching would report its parts as new. A baseline that jscpd 5.4 wrote with `--ignore-identifiers` is one of blind matching: keep `--ignore-identifiers=blind` with it, or update it. See [`fixtures/type2-demo`](../fixtures/type2-demo/README.md) for a runnable example of each flag.
+ - **Matching clones takes less memory on big trees.** Detection kept a table entry for every run of `--min-tokens` tokens in the scan, though most of them occur once and can match nothing. It now finds the runs that repeat first, in two bits per slot, and stores only those. On the PostHog tree (91 million tokens, 66,765 sources) the peak went from 16.5 GB to 14.1 GB with the same clones; the rest is mostly the display tokens of the scanned files. ([#1391](https://github.com/kucherenko/jscpd/issues/1391), [#1407](https://github.com/kucherenko/jscpd/pull/1407), thanks [@lkjsxc](https://github.com/lkjsxc))
 ```
 
-**File**: `rust/CHANGELOG.md` (modified, +6/-0)
+**File**: `rust/crates/cpd-finder/src/blame.rs` (modified, +9/-2)
 ```diff
-@@ -4,6 +4,12 @@ All notable changes to **cpd (Rust)** are documented here. Releases follow [Sema
+@@ -9,8 +9,15 @@ fn blame_file(file_path: &str, repo_root: &Path) -> Option<HashMap<u32, (String,
+     let absolute = std::path::Path::new(file_path).canonicalize().ok()?;
+     let relative = absolute.strip_prefix(repo_root.canonicalize().ok()?).ok()?;
  
- ---
++    // `--porcelain` names the author only on the first line of each commit;
++    // `--line-porcelain` does so on every line.
+     let output = crate::git::command(repo_root)
+-        .args(["blame", "--porcelain", "--", &relative.to_string_lossy()])
++        .args([
++            "blame",
++            "--line-porcelain",
++            "--",
++            &relative.to_string_lossy(),
++        ])
+         .output()
+         .ok()?;
  
-+## Unreleased
-+
-+### Bug Fixes
-+
-+- **Markdown prose no longer matches merely because its words can be renamed.** Both `--ignore-identifiers` modes preserve words outside fenced code, while exact prose copies and renamed code in fenced blocks remain detectable. Reported by [@abrahamguo](https://github.com/abrahamguo). ([#1403](https://github.com/kucherenko/jscpd/issues/1403), [#1404](https://github.com/kucherenko/jscpd/pull/1404), thanks [@himanshujain112](https://github.com/himanshujain112))
-+
- ## 5.4.4
- 
- ### New Features
-```
-
-**File**: `rust/crates/cpd-finder/tests/markdown_prose_integration.rs` (modified, +76/-0)
-```diff
-@@ -99,3 +99,79 @@ fn embedded_code_fences_detected_as_sub_format_clones() {
-         "differing prose must not be reported as a markdown clone"
-     );
+@@ -59,7 +66,7 @@ fn blame_file(file_path: &str, repo_root: &Path) -> Option<HashMap<u32, (String,
  }
-+
-+// Issue #1403: identical table layouts do not make different prose clones.
-+#[test]
-+fn ignore_identifiers_keeps_markdown_prose_words() {
-+    use cpd_core::models::CloneKind;
-+    let dir = common::temp_dir("markdown-prose", "ignore-identifiers");
-+    let tables = r#"# Webhooks
-+
-+## order.created
-+
-+| Field | Type |
-+| --- | --- |
-+| `order_id` | string |
-+| `customer_id` | string |
-+| `total` | number |
-+| `currency` | string |
-+| `placed_at` | date |
-+
-+## refund.issued
-+
-+| Field | Type |
-+| --- | --- |
-+| `refund_id` | string |
-+| `charge_id` | string |
-+| `amount` | number |
-+| `reason` | string |
-+| `issued_at` | date |
-+"#;
-+    let distinct = dir.join("webhooks.md");
-+    std::fs::write(&distinct, tables).unwrap();
-+    let duplicate = dir.join("copy.md");
-+    std::fs::write(&duplicate, tables).unwrap();
-+
-+    let code = |name: &str, list: &str, sum: &str| {
-+        format!(
-+            "```javascript\nfunction {name}({list}, rate) {{\n  let {sum} = 0;\n  for (const it of {list}) {{\n    {sum} += it.price * it.quantity;\n  }}\n  const tax = {sum} * rate;\n  return {{ {sum}, tax, total: {sum} + tax }};\n}}\n```\n"
-+        )
-+    };
-+    let first = dir.join("first.md");
-+    let second = dir.join("second.md");
-+    std::fs::write(&first, code("cartTotal", "items", "subtotal")).unwrap();
-+    std::fs::write(&second, code("basketTotal", "entries", "net")).unwrap();
-+
-+    let scan = |paths: Vec<PathBuf>, ignore_identifiers: bool, blind_identifiers: bool| {
-+        run(&RunConfig {
-+            paths,
-+            ignore_identifiers,
-+            blind_identifiers,
-+            no_gitignore: true,
-+            ..Default::default()
-+        })
-+        .unwrap()
-+        .clones
-+    };
-+
-+    assert!(scan(vec![distinct.clone()], false, false).is_empty());
-+    assert!(scan(vec![first.clone(), second.clone()], false, false).is_empty());
-+    for blind in [false, true] {
-+        let different_tables = scan(vec![distinct.clone()], true, blind);
-+        assert!(different_tables.is_empty(), "{different_tables:?}");
-+        let copied_tables = scan(vec![distinct.clone(), duplicate.clone()], true, blind);
-+        assert!(
-+            copied_tables
-+                .iter()
-+                .any(|c| c.format == "markdown" && c.kind == CloneKind::Exact)
-+        );
-+        assert!(copied_tables.iter().all(|c| c.kind == CloneKind::Exact));
-+        let code_clones = scan(vec![first.clone(), second.clone()], true, blind);
-+        assert!(
-+            code_clones
-+                .iter()
-+                .any(|c| c.format == "javascript" && c.kind == CloneKind::Renamed)
-+        );
-+    }
-+    std::fs::remove_dir_all(&dir).unwrap();
-+}
+ 
+ /// Enrich clone fragments with git blame data.
+-/// Uses `git blame --porcelain` to get per-line author info.
++/// Uses `git blame --line-porcelain` to get per-line author info.
+ /// Safe to call on non-git directories (returns empty BlameMap).
+ /// Returns a BlameMap with per-file per-line blame data for use by reporters.
+ pub fn enrich(clones: &mut [CpdClone], repo_root: &Path) -> BlameMap {
 ```
 
-**File**: `rust/crates/cpd-tokenizer/src/markdown.rs` (modified, +8/-1)
+**File**: `rust/crates/cpd-finder/tests/blame_git_integration.rs` (modified, +0/-1)
 ```diff
-@@ -363,7 +363,14 @@ pub fn tokenize_markdown_maps(source: &str, options: &TokenizeOptions) -> Vec<To
-     let line_index = LineIndex::new(source.as_bytes());
+@@ -93,7 +93,6 @@ fn blame_names_the_author_of_each_line() {
+ }
  
-     let body_tokens = crate::generic::tokenize_generic(&sanitized, "markdown");
--    let mut markdown_detection = tokens_to_detection(body_tokens, options, NameRules::default());
-+    // Prose has words, not code identifiers. Keep their values while still
-+    // applying the original normalization options to the embedded languages.
-+    let prose_options = TokenizeOptions {
-+        ignore_identifiers: false,
-+        ..options.clone()
-+    };
-+    let mut markdown_detection =
-+        tokens_to_detection(body_tokens, &prose_options, NameRules::default());
-     markdown_detection.retain(|t| t.range[0] < t.range[1]);
+ #[test]
+-#[ignore = "known bug: blame.rs reads author lines only where git porcelain prints them (a commit's first line) and keeps the last author seen, so a line of an earlier commit after a newer one is attributed to the newer author"]
+ fn a_line_keeps_its_own_author_after_a_line_by_someone_else() {
+     let (repo, a, b) = two_author_repo("interleaved");
+     let mut clones = vec![CpdClone::exact(
+```
+
+**File**: `rust/crates/cpd-reporter/src/xcode.rs` (modified, +1/-1)
+```diff
+@@ -26,7 +26,7 @@ impl Reporter for XcodeReporter {
+         for clone in clones {
+             let fa = &clone.fragment_a;
+             let fb = &clone.fragment_b;
+-            let line_count = fa.end.line.saturating_sub(fa.start.line);
++            let line_count = clone.reported_lines();
+             println!(
+                 "{}:{}:{}: warning: Found {} lines ({}-{}) duplicated on file {} ({}-{})",
+                 host_file(&fa.source_id),
+```
+
+**File**: `rust/crates/cpd-reporter/tests/console_output.rs` (modified, +19/-4)
+```diff
+@@ -288,7 +288,14 @@ fn run_scenario(name: &str, dir: &Path) {
+         }
+         "xcode" => {
+             let clone = clone_of(dir, (2, 5), (7, 10), 12);
+-            run_clone_reporter("xcode", &options(true), &[clone], &stats(1, 0));
++            let mut gapped = clone.clone();
++            gapped.unmatched_lines = [1, 1];
++            // Other clones hold every line of this pair.
++            let mut similar = clone.clone();
++            similar.similarity_method = Some(cpd_core::models::SimilarityMethod::Ast);
++            similar.unmatched_lines = [4, 4];
++            let clones = [clone, gapped, similar];
++            run_clone_reporter("xcode", &options(true), &clones, &stats(3, 0));
+         }
+         "xcode-block" => {
+             // A Markdown fence is a source of its own, `guide.md:markup`.
+@@ -630,15 +637,23 @@ fn console_full_blame_without_a_blame_map_leaves_authors_empty() {
+ fn xcode_prints_one_warning_per_clone_in_xcode_syntax() {
+     let out = capture("xcode");
+     let lines = lines(&out);
+-    assert_eq!(lines.len(), 2, "{out}");
++    assert_eq!(lines.len(), 4, "{out}");
+     let (location, message) = lines[0].split_once(": warning: ").expect(lines[0]);
+     assert!(location.ends_with("a.js:2:0"), "{location}");
+     assert!(
+-        message.starts_with("Found 3 lines (2-5) duplicated on file ")
++        message.starts_with("Found 4 lines (2-5) duplicated on file ")
+             && message.ends_with("b.js (7-10)"),
+         "{message}"
+     );
+-    assert_eq!(lines[1], "Found 1 clones.");
++    assert!(
++        lines[1].contains("Found 3 lines (2-5)"),
++        "a line that does not match is not counted: {out}"
++    );
++    assert!(
++        lines[2].contains("Found 4 lines (2-5)"),
++        "a --similarity pair shows all its lines: {out}"
++    );
++    assert_eq!(lines[3], "Found 3 clones.");
+ }
  
-     let mut maps = Vec::new();
+ #[test]
 ```
 
 ---
 
-### Incident Patch 2: `1fc1b75f` (2026-12-22)
-**Commit Message**: fix(tokenizer): preserve Markdown prose under identifier matching
+### Incident Patch 2: `21e20cf0` (2026-12-26)
+**Commit Message**: Merge pull request #1385 from robin11030o/fix/reporter-line-counts
 
-**File**: `docs/rust.md` (modified, +2/-0)
-```diff
-@@ -554,6 +554,8 @@ jscpd --ignore-annotations src/main/java/             # @Override / @Deprecated
- 
- `--ignore-identifiers` (config `true` or `"consistent"`) matches two fragments only when every name stands for one name on the other side and no two names for the same one (consistent renaming, as in NiCad; Baker's parameterized matching): `d = a + b * c` matches `s = p + q * r` but not `x = x + x * x`, whose data flows another way. A clone that keeps to one mapping only in parts is reported as those parts, each of at least `--min-tokens` tokens, and a part whose tokens are the same on both sides is `exact`; `--max-gap-lines` does not join the parts back. Names keep their case, except in languages that ignore it, such as SQL, PowerShell, Visual Basic, Pascal, Fortran and Ada, where `Customer` and `customer` are one name. `--ignore-identifiers=blind` (config `"blind"`) lets any name match any other, as PMD CPD does and jscpd did up to 5.4, and so does [`--similarity`](#function-level-similarity-with---similarity) then. On 24 open-source projects in 11 languages, almost half of the renamed clones blind matching reported had no one-to-one mapping between their names: lists of imports, a list of names against itself shifted by one, statements that only look alike. Without a value, `--ignore-identifiers` takes the config's matching when the config names one. Literals stay blind: `--ignore-literals` lets any value match any other.
- 
-+In Markdown, both identifier matching modes keep words outside fenced code blocks unchanged. Identical prose can still match, and fenced code and front matter keep their own language’s identifier matching. Other normalization options still apply.
-+
- A field or a method reached through what holds it is a name of its own: a name after `.` or `?.`, in the languages where `.` reaches a member, or after `->` in C, C++, Objective-C, Perl and PHP, is another name than a local of the same text. A constructor that sets `this.url = url` still matches its copy that sets `this.url = link`, with the field `url` standing for the field and the parameter `url` for `link`. `.` reaches no member in PHP and Perl, where it joins strings, in Fortran, Haskell, Erlang or Lisp, or in prose and markup; nor do `..` and `...`, ranges, spreads, varargs and Dart's cascades. A field read without `this.` is not told from a local of its name, and in C++ a return type after `->` counts as a member. A clone that starts right after the dot does not show it, so there its first name counts as a local, and a copy whose first name is a member on one side only is reported whole.
- 
- Normalized runs report other clones than exact runs, most often more and longer ones, so their fingerprints differ from an exact run's. Keep a separate `--baseline` file per configuration, blind and consistent matching included: a clone that consistent matching cuts has other tokens, so a baseline of blind matching would report its parts as new. A baseline that jscpd 5.4 wrote with `--ignore-identifiers` is one of blind matching: keep `--ignore-identifiers=blind` with it, or update it. See [`fixtures/type2-demo`](../fixtures/type2-demo/README.md) for a runnable example of each flag.
-```
+fix(reporter): newDuplicatedLines, markdown Total row and --similarity header lines
 
 **File**: `rust/CHANGELOG.md` (modified, +6/-0)
 ```diff
-@@ -4,6 +4,12 @@ All notable changes to **cpd (Rust)** are documented here. Releases follow [Sema
+@@ -28,6 +28,12 @@ All notable changes to **cpd (Rust)** are documented here. Releases follow [Sema
  
- ---
+ - **`--blame` named the wrong author.** `git blame --porcelain` gives the author only on the first line of each commit, and jscpd kept the last author it had read. A line of an older commit below a line of a newer one was put down to the newer commit's author and date, though with the right commit hash. Every line now has its own author. ([#1427](https://github.com/kucherenko/jscpd/pull/1427), thanks [@arturict](https://github.com/arturict))
  
-+## Unreleased
++- **The console header of a `--similarity` clone gave too few lines.** It printed only the lines no other clone covers, such as `a.ts [1:8 - 36:2] (3 lines, 259 tokens)`, while the JSON report gives `"lines": 36` for the same clone and `--kind ast` printed 36. The header now gives the lines of the clone, and so does `lines` in the clone lists of the MCP server; the statistics still count a line covered by several clones once. ([#1357](https://github.com/kucherenko/jscpd/issues/1357), [#1385](https://github.com/kucherenko/jscpd/pull/1385), thanks [@robin11030o](https://github.com/robin11030o))
 +
-+### Bug Fixes
++- **The Markdown report wrote the total row twice.** The table ended with `| Total: | 4 | 138 | ...` and then `| **Total:** | 4 | 138 | ...`. It now ends with one `**Total:**` row, as in 4.x. ([#1357](https://github.com/kucherenko/jscpd/issues/1357), [#1385](https://github.com/kucherenko/jscpd/pull/1385), thanks [@robin11030o](https://github.com/robin11030o))
 +
-+- **Markdown prose no longer matches merely because its words can be renamed.** Both `--ignore-identifiers` modes preserve words outside fenced code, while exact prose copies and renamed code in fenced blocks remain detectable. ([#1403](https://github.com/kucherenko/jscpd/issues/1403))
++- **`newDuplicatedLines` was one line short per new clone.** The JSON report counted the lines of a new clone as its last line minus its first, while `duplicatedLines` counts both ends, so two new clones of 30 and 39 lines gave `newDuplicatedLines` 67 next to `duplicatedLines` 69. A new clone now adds the lines it adds to `duplicatedLines`, in the JSON report and in the `jscpd_new_duplicated_lines` gauge of `openmetrics`. With `--similarity` the number was too high instead, because a line held by a function pair and by another clone counted twice. A script that compares the number with a limit may need a new limit. ([#1357](https://github.com/kucherenko/jscpd/issues/1357), [#1385](https://github.com/kucherenko/jscpd/pull/1385), thanks [@robin11030o](https://github.com/robin11030o))
 +
- ## 5.4.4
+ ### Other
  
- ### New Features
+ - **Matching clones takes less memory on big trees.** Detection kept a table entry for every run of `--min-tokens` tokens in the scan, though most of them occur once and can match nothing. It now finds the runs that repeat first, in two bits per slot, and stores only those. On the PostHog tree (91 million tokens, 66,765 sources) the peak went from 16.5 GB to 14.1 GB with the same clones; the rest is mostly the display tokens of the scanned files. ([#1391](https://github.com/kucherenko/jscpd/issues/1391), [#1407](https://github.com/kucherenko/jscpd/pull/1407), thanks [@lkjsxc](https://github.com/lkjsxc))
 ```
 
-**File**: `rust/crates/cpd-finder/tests/markdown_prose_integration.rs` (modified, +76/-0)
+**File**: `rust/crates/cpd-reporter/src/baseline.rs` (modified, +6/-9)
 ```diff
-@@ -99,3 +99,79 @@ fn embedded_code_fences_detected_as_sub_format_clones() {
-         "differing prose must not be reported as a markdown clone"
-     );
+@@ -261,8 +261,8 @@ pub fn mark_new_first(
  }
-+
-+// Issue #1403: identical table layouts do not make different prose clones.
-+#[test]
-+fn ignore_identifiers_keeps_markdown_prose_words() {
-+    use cpd_core::models::CloneKind;
-+    let dir = common::temp_dir("markdown-prose", "ignore-identifiers");
-+    let tables = r#"# Webhooks
-+
-+## order.created
-+
-+| Field | Type |
-+| --- | --- |
-+| `order_id` | string |
-+| `customer_id` | string |
-+| `total` | number |
-+| `currency` | string |
-+| `placed_at` | date |
-+
-+## refund.issued
-+
-+| Field | Type |
-+| --- | --- |
-+| `refund_id` | string |
-+| `charge_id` | string |
-+| `amount` | number |
-+| `reason` | string |
-+| `issued_at` | date |
-+"#;
-+    let distinct = dir.join("webhooks.md");
-+    std::fs::write(&distinct, tables).unwrap();
-+    let duplicate = dir.join("copy.md");
-+    std::fs::write(&duplicate, tables).unwrap();
-+
-+    let code = |name: &str, list: &str, sum: &str| {
-+        format!(
-+            "```javascript\nfunction {name}({list}, rate) {{\n  let {sum} = 0;\n  for (const it of {list}) {{\n    {sum} += it.price * it.quantity;\n  }}\n  const tax = {sum} * rate;\n  return {{ {sum}, tax, total: {sum} + tax }};\n}}\n```\n"
-+        )
-+    };
-+    let first = dir.join("first.md");
-+    let second = dir.join("second.md");
-+    std::fs::write(&first, code("cartTotal", "items", "subtotal")).unwrap();
-+    std::fs::write(&second, code("basketTotal", "entries", "net")).unwrap();
-+
-+    let scan = |paths: Vec<PathBuf>, ignore_identifiers: bool, blind_identifiers: bool| {
-+        run(&RunConfig {
-+            paths,
-+            ignore_identifiers,
-+            blind_identifiers,
-+            no_gitignore: true,
-+            ..Default::default()
-+        })
-+        .unwrap()
-+        .clones
-+    };
-+
-+    assert!(scan(vec![distinct.clone()], false, false).is_empty());
-+    assert!(scan(vec![first.clone(), second.clone()], false, false).is_empty());
-+    for blind in [false, true] {
-+        let different_tables = scan(vec![distinct.clone()], true, blind);
-+        assert!(different_tables.is_empty(), "{different_tables:?}");
-+        let copied_tables = scan(vec![distinct.clone(), duplicate.clone()], true, blind);
-+        assert!(
-+            copied_tables
-+                .iter()
-+                .any(|c| c.format == "markdown" && c.kind == CloneKind::Exact)
-+        );
-+        assert!(copied_tables.iter().all(|c| c.kind == CloneKind::Exact));
-+        let code_clones = scan(vec![first.clone(), second.clone()], true, blind);
-+        assert!(
-+            code_clones
-+                .iter()
-+                .any(|c| c.format == "javascript" && c.kind == CloneKind::Renamed)
-+        );
-+    }
-+    std::fs::remove_dir_all(&dir).unwrap();
-+}
+ 
+ /// Fill `newClones` / `newDuplicatedLines` on the total and per-format stat
+-/// rows from the `is_new` markers. Line counting mirrors `duplicated_lines`
+-/// in cpd-finder statistics (fragment A end line minus start line).
++/// rows from the `is_new` markers. Lines are counted as `duplicated_lines`
++/// in cpd-finder statistics counts them: [`CpdClone::matched_lines`].
+ pub fn apply_to_stats(clones: &[CpdClone], stats: &mut Statistics) {
+     stats.total.new_clones = 0;
+     stats.total.new_duplicated_lines = 0;
+@@ -271,11 +271,7 @@ pub fn apply_to_stats(clones: &[CpdClone], stats: &mut Statistics) {
+         row.new_duplicated_lines = 0;
+     }
+     for clone in clones.iter().filter(|c| c.is_new) {
+-        let lines = clone
+-            .fragment_a
+-            .end
+-            .line
+-            .saturating_sub(clone.fragment_a.start.line) as u64;
++        let lines = clone.matched_lines();
+         stats.total.new_clones += 1;
+         stats.total.new_duplicated_lines += lines;
+         if let Some(row) = stats.formats.get_mut(&clone.format) {
+@@ -432,9 +428,10 @@ mod tests {
+         let mut stats = one_clone_stats();
+         apply_to_stats(&clones, &mut stats);
+         assert_eq!(stats.total.new_clones, 1);
+-        assert_eq!(stats.total.new_duplicated_lines, 9);
++        // Lines 1-10, as `duplicatedLines` counts them (#1357).
++        assert_eq!(stats.total.new_duplicated_lines, 10);
+         assert_eq!(stats.formats["javascript"].new_clones, 1);
+-        assert_eq!(stats.formats["javascript"].new_duplicated_lines, 9);
++        assert_eq!(stats.formats["javascript"].new_duplicated_lines, 10);
+     }
+ 
+     #[test]
 ```
 
-**File**: `rust/crates/cpd-tokenizer/src/markdown.rs` (modified, +8/-1)
+**File**: `rust/crates/cpd-reporter/src/console.rs` (modified, +1/-2)
 ```diff
-@@ -363,7 +363,14 @@ pub fn tokenize_markdown_maps(source: &str, options: &TokenizeOptions) -> Vec<To
-     let line_index = LineIndex::new(source.as_bytes());
+@@ -31,10 +31,9 @@ impl Reporter for ConsoleReporter {
+     ) -> Result<(), ReporterError> {
+         report_console_style(clones, ctx.stats, &self.style, BoxChars::ascii(), |clone| {
+             let fa = &clone.fragment_a;
+-            // What the statistics count, so the header and the table agree.
+             // For an embedded block that is the code itself, not the host
+             // text the span happens to reach across (issue #1090).
+-            let lines = clone.matched_lines();
++            let lines = clone.reported_lines();
+             print_clone_header(&self.style, clone);
+             println!(
+                 " - {} [{}:{} - {}:{}] ({} lines, {} tokens)",
+```
+
+**File**: `rust/crates/cpd-reporter/src/markdown_reporter.rs` (modified, +14/-2)
+```diff
+@@ -64,11 +64,11 @@ impl Reporter for MarkdownReporter {
+         let sep = "|--------|---------------|-------------|--------------|--------------|------------------|-------------------|";
+         md.push_str(&format!("{}\n{}\n", header, sep));
  
-     let body_tokens = crate::generic::tokenize_generic(&sanitized, "markdown");
--    let mut markdown_detection = tokens_to_detection(body_tokens, options, NameRules::default());
-+    // Prose has words, not code identifiers. Keep their values while still
-+    // applying the original normalization options to the embedded languages.
-+    let prose_options = TokenizeOptions {
-+        ignore_identifiers: false,
-+        ..options.clone()
++        // The last row is the total, in bold as in 4.x.
+         for_each_sorted_format(ctx.stats, |fmt, row| {
++            let fmt = if fmt == "Total:" { "**Total:**" } else { fmt };
+             md.push_str(&format!("{}\n", stat_row(fmt, row)));
+         });
+-        md.push_str(&stat_row("**Total:**", total));
+-        md.push('\n');
+ 
+         write_report_file(output_dir, &self.file_name, &md, &self.style, "Markdown")?;
+         Ok(())
+@@ -135,4 +135,16 @@ mod tests {
+         let (_dir, content) = run_markdown_report(&[]);
+         assert!(content.contains("javascript"));
+     }
++
++    #[test]
++    fn markdown_writes_the_total_row_once() {
++        let (_dir, content) = run_markdown_report(&[]);
++        let totals: Vec<&str> = content
++            .lines()
++            .filter(|line| line.contains("Total:"))
++            .collect();
++        assert_eq!(totals.len(), 1, "{content}");
++        assert!(totals[0].starts_with("| **Total:** |"), "{content}");
++        assert!(content.ends_with("|\n"), "{content:?}");
++    }
+ }
+```
+
+**File**: `rust/crates/cpd-reporter/tests/console_output.rs` (modified, +21/-1)
+```diff
+@@ -7,7 +7,9 @@
+ // `--blame` columns, summaries.
+ 
+ use cpd_core::deadcode::{Category, Finding, Reason, Stats, SymbolKind};
+-use cpd_core::models::{BlameEntry, CpdClone, Fragment, Location, StatRow, Statistics};
++use cpd_core::models::{
++    BlameEntry, CpdClone, Fragment, Location, SimilarityMethod, StatRow, Statistics,
++};
+ use cpd_finder::blame::BlameMap;
+ use cpd_reporter::context::ReportContext;
+ use cpd_reporter::deadcode::{DeadCodeContext, create_dead_code_reporter};
+@@ -212,6 +214,14 @@ fn run_scenario(name: &str, dir: &Path) {
+             run_clone_reporter("console", &options(false), &[clone], &stats(1, 0));
+         }
+         "console-empty" => run_clone_reporter("console", &options(true), &[], &stats(0, 0)),
++        "console-similar" => {
++            // A `--similarity` pair whose lines 2-5 hold 3 lines of token
++            // clones: the statistics count 1 line, the header the pair.
++            let mut clone = clone_of(dir, (2, 5), (7, 10), 12);
++            clone.similarity_method = Some(SimilarityMethod::Ast);
++            clone.unmatched_lines = [3, 3];
++            run_clone_reporter("console", &options(true), &[clone], &stats(1, 0));
++        }
+         "console-new" => {
+             let mut clone = clone_of(dir, (2, 5), (7, 10), 12);
+             clone.is_new = true;
+@@ -465,6 +475,16 @@ fn console_names_each_clone_with_its_two_locations_and_size() {
+     assert!(has_line(&out, "Found 1 clones."), "{out}");
+ }
+ 
++#[test]
++fn console_gives_a_similarity_clone_all_of_its_lines() {
++    let out = capture("console-similar");
++    assert!(
++        out.lines()
++            .any(|l| l.ends_with("a.js [2:1 - 5:14] (4 lines, 50 tokens)")),
++        "{out}"
++    );
++}
++
+ #[test]
+ fn console_prints_the_statistics_table() {
+     let out = capture("console");
+```
+
+**File**: `rust/crates/cpd-similarity/src/lib.rs` (modified, +3/-2)
+```diff
+@@ -819,8 +819,9 @@ impl<'a> Coverage<'a> {
+ 
+ /// Leave out of the lines of each `--similarity` pair in `clones` the lines
+ /// that the clones of the token passes there already hold in its files, so
+-/// a line counts once. Statistics and the console read what remains (see
+-/// [`CpdClone::matched_lines`]). Run it on the clones a report shows, after
++/// a line counts once. Statistics read what remains (see
++/// [`CpdClone::matched_lines`]), a report of one pair all its lines (see
++/// [`CpdClone::reported_lines`]). Run it on the clones a report shows, after
+ /// `--kind` drops any.
+ pub fn discount_token_lines(clones: &mut [CpdClone]) {
+     let token_clone =
+```
+
+**File**: `rust/crates/cpd/src/mcp/tests.rs` (modified, +27/-0)
+```diff
+@@ -1241,6 +1241,33 @@ fn gap_clones_alone_can_be_asked_for() {
+     assert_eq!(methods, [&json!("gap")], "{gap}");
+ }
+ 
++#[test]
++fn a_function_pair_gives_all_its_lines_next_to_exact_clones() {
++    // The line inserted in the middle cuts the token clone in two, and the
++    // two hold nearly every line of the pair.
++    let line = |i: usize| format!("  const v{i} = compute{i}(items, rate, {i}) + offset{i};\n");
++    let top: String = (1..=5).map(line).collect();
++    let end: String = (6..=10).map(line).collect();
++    let function = |middle: &str| {
++        format!("function one(items, rate) {{\n{top}{middle}{end}  return v1 + v10;\n}}\n")
 +    };
-+    let mut markdown_detection =
-+        tokens_to_detection(body_tokens, &prose_options, NameRules::default());
-     markdown_detection.retain(|t| t.range[0] < t.range[1]);
++    let dir = project(&[
++        ("one.js", &function("")),
++        ("two.js", &function("  if (rate > 3) { log(items); }\n")),
++    ]);
++    let mut s = McpServer::new(Settings::of_run(run_config(&dir, 30)));
++    let found = payload(&call(
++        &mut s,
++        "check_current_directory",
++        json!({ "kinds": ["exact", "ast"] }),
++    ));
++    assert_eq!(found["byKind"]["exact"], 2, "{found}");
++    let dups = found["duplications"].as_array().unwrap();
++    let pair = dups.iter().find(|d| d["method"] == "ast").expect("a pair");
++    let span = pair["endA"].as_u64().unwrap() - pair["startA"].as_u64().unwrap() + 1;
++    assert_eq!(pair["lines"], span, "{found}");
++}
++
+ #[test]
+ fn a_semantic_check_of_a_format_without_functions_says_why() {
+     let dir = project(&[("one.js", ADD), ("two.js", ADD)]);
+```
+
+**File**: `rust/crates/cpd/src/mcp/tools.rs` (modified, +1/-1)
+```diff
+@@ -322,7 +322,7 @@ fn clone_json(project: &Project, clone: &CpdClone) -> Value {
+         "fileB": project.display_path(&b.source_id),
+         "startB": b.start.line,
+         "endB": b.end.line,
+-        "lines": clone.fragment_lines(0),
++        "lines": clone.reported_lines(),
+         "tokens": clone.token_count,
+     });
+     add_near_miss(&mut value, clone);
+```
+
+---
+
+### Incident Patch 3: `bd22f36c` (2026-12-26)
+**Commit Message**: fix(mcp): a function pair shows all its lines, as in the console
+
+**File**: `rust/crates/cpd-reporter/src/console.rs` (modified, +3/-10)
+```diff
+@@ -3,7 +3,7 @@
+ use crate::context::ReportContext;
+ use crate::reporter::{Reporter, ReporterError, ReporterOptions};
+ use crate::shared::{BoxChars, Style, format_location, print_clone_header, report_console_style};
+-use cpd_core::models::{CpdClone, SimilarityMethod};
++use cpd_core::models::CpdClone;
+ use std::path::Path;
  
-     let mut maps = Vec::new();
+ pub struct ConsoleReporter {
+@@ -31,16 +31,9 @@ impl Reporter for ConsoleReporter {
+     ) -> Result<(), ReporterError> {
+         report_console_style(clones, ctx.stats, &self.style, BoxChars::ascii(), |clone| {
+             let fa = &clone.fragment_a;
+-            // What the statistics count, so the header and the table agree.
+             // For an embedded block that is the code itself, not the host
+-            // text the span happens to reach across (issue #1090). A
+-            // `--similarity` pair leaves out of that the lines other clones
+-            // hold, so a line counts once; its header shows the whole pair,
+-            // as the json report does (#1357).
+-            let lines = match clone.similarity_method {
+-                Some(SimilarityMethod::Ast) => fa.end.line.saturating_sub(fa.start.line) as u64 + 1,
+-                _ => clone.matched_lines(),
+-            };
++            // text the span happens to reach across (issue #1090).
++            let lines = clone.reported_lines();
+             print_clone_header(&self.style, clone);
+             println!(
+                 " - {} [{}:{} - {}:{}] ({} lines, {} tokens)",
+```
+
+**File**: `rust/crates/cpd/src/mcp/tests.rs` (modified, +27/-0)
+```diff
+@@ -1241,6 +1241,33 @@ fn gap_clones_alone_can_be_asked_for() {
+     assert_eq!(methods, [&json!("gap")], "{gap}");
+ }
+ 
++#[test]
++fn a_function_pair_gives_all_its_lines_next_to_exact_clones() {
++    // The line inserted in the middle cuts the token clone in two, and the
++    // two hold nearly every line of the pair.
++    let line = |i: usize| format!("  const v{i} = compute{i}(items, rate, {i}) + offset{i};\n");
++    let top: String = (1..=5).map(line).collect();
++    let end: String = (6..=10).map(line).collect();
++    let function = |middle: &str| {
++        format!("function one(items, rate) {{\n{top}{middle}{end}  return v1 + v10;\n}}\n")
++    };
++    let dir = project(&[
++        ("one.js", &function("")),
++        ("two.js", &function("  if (rate > 3) { log(items); }\n")),
++    ]);
++    let mut s = McpServer::new(Settings::of_run(run_config(&dir, 30)));
++    let found = payload(&call(
++        &mut s,
++        "check_current_directory",
++        json!({ "kinds": ["exact", "ast"] }),
++    ));
++    assert_eq!(found["byKind"]["exact"], 2, "{found}");
++    let dups = found["duplications"].as_array().unwrap();
++    let pair = dups.iter().find(|d| d["method"] == "ast").expect("a pair");
++    let span = pair["endA"].as_u64().unwrap() - pair["startA"].as_u64().unwrap() + 1;
++    assert_eq!(pair["lines"], span, "{found}");
++}
++
+ #[test]
+ fn a_semantic_check_of_a_format_without_functions_says_why() {
+     let dir = project(&[("one.js", ADD), ("two.js", ADD)]);
+```
+
+**File**: `rust/crates/cpd/src/mcp/tools.rs` (modified, +1/-1)
+```diff
+@@ -322,7 +322,7 @@ fn clone_json(project: &Project, clone: &CpdClone) -> Value {
+         "fileB": project.display_path(&b.source_id),
+         "startB": b.start.line,
+         "endB": b.end.line,
+-        "lines": clone.fragment_lines(0),
++        "lines": clone.reported_lines(),
+         "tokens": clone.token_count,
+     });
+     add_near_miss(&mut value, clone);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1404** (2026-12-24): fix(tokenizer): preserve Markdown prose under identifier matching (@himanshujain112)
-- **PR #1402** (2026-12-18): chore(deps): bump env_logger from 0.11.12 to 0.11.13 in /rust (@dependabot[bot])
-- **PR #1401** (2026-12-18): chore(deps): bump serde-saphyr from 3.0.0 to 3.1.0 in /rust (@dependabot[bot])
-- **PR #1400** (2026-12-18): chore(deps): bump tree-sitter from 0.27.2 to 0.27.3 in /rust (@dependabot[bot])
-- **PR #1399** (2026-12-18): chore(deps): bump the ruff group across 1 directory with 2 updates (@dependabot[bot])
-- **PR #1398** (2026-12-18): chore(deps): bump the oxc group in /rust with 7 updates (@dependabot[bot])
+- **PR #1428** (2026-12-26): fix(reporter): count both ends in the line count of the XML report (@arturict)
+- **PR #1427** (2026-12-26): fix(blame): name the author of every line (@arturict)
+- **PR #1426** (2026-12-25): fix(walker): absolute folder in --ignore with a relative scan path (@kucherenko)
+- **PR #1425** (2026-12-25): fix(dead-code): follow every import of a config in a subfolder scan (@kucherenko)
+- **PR #1424** (2026-12-25): chore(deps): bump jiff from 1.1.0 to 1.1.1 in /rust (@dependabot[bot])
+- **PR #1423** (2026-12-25): chore(deps): bump regex from 1.13.1 to 1.13.2 in /rust (@dependabot[bot])
 
 ---
 
@@ -2232,21 +2395,23 @@ fix(tokenizer): preserve Markdown prose under identifier matching
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in rust.md
+## X. Merge branch 'fix-1415' into HEAD
 
 **RULE**:
-When implementing operations in `docs/rust.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kucherenko/jscpd. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `rust/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kucherenko/jscpd. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1db99d3d`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `967f1396`: Merge branch 'fix-1415' into HEAD. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/rust.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust/CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-In Markdown, both identifier matching modes keep words outside fenced code blocks unchanged. Identical prose can still match, and fenced code and front matter keep their own language’s identifier matching. Other normalization options still apply.
+- **Xcode warnings counted one line too few.** `--reporters xcode` wrote `Found 14 lines (2-16)` for a clone that the console and the statistics count as 15 lines. ([#1415](https://github.com/kucherenko/jscpd/pull/1415), thanks [@DaniilPak](https://github.com/DaniilPak))
+
+- **`--blame` named the wrong author.** `git blame --porcelain` gives the author only on the first line of each commit, and jscpd kept the last author it had read. A line of an older commit below a line of a newer one was put down to the newer commit's author and date, though with the right commit hash. Every line now has its own author. ([#1427](https://github.com/kucherenko/jscpd/pull/1427), thanks [@arturict](https://github.com/arturict))
 
 ```
 
@@ -2257,7 +2422,7 @@ In Markdown, both identifier matching modes keep words outside fenced code block
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1db99d3d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `967f1396` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

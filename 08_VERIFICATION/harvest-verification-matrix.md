@@ -22123,3 +22123,6 @@
 | `CYCLE-20261227-EGEH` | `2026-12-27T03:54:50.633Z` | `clastix/kamaji` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`8b5e4048...`) |
 | `CYCLE-20261227-ZF97` | `2026-12-27T04:11:08.923Z` | `deepseek-ai/DeepSeek-V4-Pro` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4-pro-learnings.md` | Yes (`b4d880c8...`) |
 | `CYCLE-20261227-ZI4V` | `2026-12-27T04:11:12.655Z` | `mtkennerly/ludusavi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16112` | Yes (`709b2c63...`) |
+| `CYCLE-20261227-HHRG` | `2026-12-27T04:25:11.980Z` | `Tongyi-MAI/Z-Image-Turbo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tongyi-mai-z-image-turbo-learnings.md` | Yes (`1890bcba...`) |
+| `CYCLE-20261227-HJQS` | `2026-12-27T04:25:14.548Z` | `kucherenko/jscpd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16113` | Yes (`ad25f90c...`) |
+| `CYCLE-20261227-HVG1` | `2026-12-27T04:25:29.713Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16114` | Yes (`3a65d9e0...`) |

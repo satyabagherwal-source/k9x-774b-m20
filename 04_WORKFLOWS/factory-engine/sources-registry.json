@@ -66,8 +66,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-27T04:11:19.781Z",
-    "lastVerified": "2026-12-27T04:11:19.781Z",
+    "lastChecked": "2026-12-27T04:25:34.428Z",
+    "lastVerified": "2026-12-27T04:25:34.428Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -269,14 +269,14 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-27T03:19:53.776Z",
-    "lastVerified": "2026-12-27T03:19:53.776Z",
+    "lastChecked": "2026-12-27T04:25:27.577Z",
+    "lastVerified": "2026-12-27T04:25:27.577Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "2e536c9ec176a2aa3906c9c7098f1090dc40a24c9301b112ed8cc4f945f61303",
+    "contentHash": "3a65d9e056d6a6770db61a9e4513d25303b257d5a330a886cea5c9ae29e0f0e1",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -414,9 +414,9 @@
   "nolabs-ai-nono": {
     "name": "nono",
     "officialUrl": "https://github.com/nolabs-ai/nono",
-    "lastChecked": "2026-12-26T20:40:05.862Z",
+    "lastChecked": "2026-12-27T04:25:18.395Z",
     "revisionIdentifier": "d51bd46b",
-    "lastVerified": "2026-12-26T20:40:05.862Z"
+    "lastVerified": "2026-12-27T04:25:18.395Z"
   },
   "vectifyai-pageindex": {
     "name": "PageIndex",
@@ -3860,5 +3860,60 @@
     "lastChecked": "2026-12-27T04:11:17.512Z",
     "revisionIdentifier": "5504db91",
     "lastVerified": "2026-12-27T04:11:17.512Z"
+  },
+  "kucherenko-jscpd": {
+    "name": "kucherenko/jscpd",
+    "officialUrl": "https://github.com/kucherenko/jscpd",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-27T04:25:12.310Z",
+    "lastVerified": "2026-12-27T04:25:12.310Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-kucherenko-jscpd",
+    "contentHash": "ad25f90c5597917fb92bced3335a3f8ac12630fd0c78cb9dca5f647d7564e145",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 19,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-tongyi-mai-z-image-turbo": {
+    "name": "Tongyi-MAI/Z-Image-Turbo",
+    "officialUrl": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-27T04:25:10.789Z",
+    "lastVerified": "2026-12-27T04:25:10.789Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-tongyi-mai-z-image-turbo",
+    "contentHash": "1890bcba6e0c68c5b7dda1cdabee2be3e16f046cd5249363d50cdd695298b74e",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "ivpusic-react-native-image-crop-picker": {
+    "name": "react-native-image-crop-picker",
+    "officialUrl": "https://github.com/ivpusic/react-native-image-crop-picker",
+    "lastChecked": "2026-12-27T04:25:13.678Z",
+    "revisionIdentifier": "a18a50d4",
+    "lastVerified": "2026-12-27T04:25:13.678Z"
+  },
+  "vinceanalytics-vince": {
+    "name": "vince",
+    "officialUrl": "https://github.com/vinceanalytics/vince",
+    "lastChecked": "2026-12-27T04:25:16.214Z",
+    "revisionIdentifier": "fc06f7a2",
+    "lastVerified": "2026-12-27T04:25:16.214Z"
+  },
+  "skyzh-mini-lsm": {
+    "name": "mini-lsm",
+    "officialUrl": "https://github.com/skyzh/mini-lsm",
+    "lastChecked": "2026-12-27T04:25:20.686Z",
+    "revisionIdentifier": "4c10ba4b",
+    "lastVerified": "2026-12-27T04:25:20.686Z"
   }
 }

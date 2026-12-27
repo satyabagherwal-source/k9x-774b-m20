@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T04:11:27.717Z",
+  "last_updated": "2026-12-27T04:25:44.908Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-27T02:08:18.011Z",
@@ -773,7 +773,7 @@
       "staged_for_review": 1
     },
     "nucleoidai-nucleoid-learnings.md": {
-      "processed_at": "2026-12-27T03:20:02.244Z",
+      "processed_at": "2026-12-27T04:25:40.890Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -858,7 +858,7 @@
       "staged_for_review": 0
     },
     "kucherenko-jscpd-learnings.md": {
-      "processed_at": "2026-12-24T08:06:36.183Z",
+      "processed_at": "2026-12-27T04:25:34.765Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2323,7 +2323,7 @@
       "staged_for_review": 0
     },
     "hf-tongyi-mai-z-image-turbo-learnings.md": {
-      "processed_at": "2026-12-24T07:44:19.141Z",
+      "processed_at": "2026-12-27T04:25:39.806Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5403,7 +5403,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 14073,
+  "total_dossiers_evaluated": 14076,
   "total_canonical_promoted": 1239,
-  "total_staged_for_review": 10390
+  "total_staged_for_review": 10392
 }

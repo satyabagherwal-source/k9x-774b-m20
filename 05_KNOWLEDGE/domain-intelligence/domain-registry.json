@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-27T04:11:26.502Z",
+  "last_updated": "2026-12-27T04:25:43.650Z",
   "total_records": 4879,
   "domains": {
     "A": {
@@ -12341,8 +12341,8 @@
       "title": "Technical Construction Intelligence: kucherenko/jscpd Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kucherenko-jscpd-technical-construction-intelligence-kucherenko-jscpd-core-invar.md",
       "repository": "kucherenko/jscpd",
-      "content_hash": "cdbe38adeeebf949add767e5ae7daedbc902b10ce1a183e039fe5b16888ea1a8",
-      "created_at": "2026-12-24T08:06:32.434Z"
+      "content_hash": "d7c179325ce55019e7d7abca0ed5b692a2bbce584f6fede318d776db4e7700e5",
+      "created_at": "2026-12-27T04:25:15.560Z"
     },
     "domain_intelligence-technical-construction-intelligence-expo-expo-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-expo-expo-core-invariants",
@@ -12359,8 +12359,8 @@
       "title": "Technical Construction Intelligence: kucherenko-jscpd-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kucherenko-jscpd-learnings-technical-construction-intelligence-kucherenko-jscpd-.md",
       "repository": "kucherenko-jscpd-learnings",
-      "content_hash": "fc8cf77066f13b689795354dec7fe1ca345aaec3bf896dae3d87dbd4a260bdda",
-      "created_at": "2026-12-24T08:06:38.598Z"
+      "content_hash": "4089e1282ef1cf0df4c0f3375d868bc23bf03e9fa85f3714b4137a736b06850f",
+      "created_at": "2026-12-27T04:25:38.897Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcasaq-2-cyber-27b-uncensored-ggu": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcasaq-2-cyber-27b-uncensored-ggu",
@@ -15215,8 +15215,8 @@
       "title": "Research & Knowledge Intelligence: Tongyi-MAI/Z-Image-Turbo Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tongyi-mai-z-image-turbo-research-knowledge-intelligence-tongyi-mai-z-image-t.md",
       "repository": "Tongyi-MAI/Z-Image-Turbo",
-      "content_hash": "6f0e9272aef61500ba896dd708ee5db66a1c8d6f7e5c01f2bbe699e3eba9c6ff",
-      "created_at": "2026-12-24T07:44:05.717Z"
+      "content_hash": "19f38040fb1a0c0f7ffa547457b33593e2b405858fccc959b0f17c8c642939ba",
+      "created_at": "2026-12-27T04:25:12.503Z"
     },
     "DOM-D-38E3B6C2": {
       "record_id": "DOM-D-38E3B6C2",
@@ -15266,8 +15266,8 @@
       "title": "Research & Knowledge Intelligence: hf-tongyi-mai-z-image-turbo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tongyi-mai-z-image-turbo-learnings-research-knowledge-intelligence-hf-tongyi-.md",
       "repository": "hf-tongyi-mai-z-image-turbo-learnings",
-      "content_hash": "8b2e26e498ebd73ec302773d46ecfc84f697dcee7eed133164b013f165afd83c",
-      "created_at": "2026-12-24T07:44:19.589Z"
+      "content_hash": "66800673760374a71fefeaacf92cfc48f085f752721a5698f6f011970ce18298",
+      "created_at": "2026-12-27T04:25:40.377Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meituan-longcat-longcat-2-5-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meituan-longcat-longcat-2-5-core-invariants",
@@ -18642,8 +18642,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "320dc437dbb8ccfcbfabc7fc390cb2d2dad5b68cb3258229de0c2afede7ada2c",
-      "created_at": "2026-12-27T03:19:56.970Z"
+      "content_hash": "67e9d85f9d0e009e219118eb9648b05eb8c644ffc9a0e7802f16dc62c4babdb3",
+      "created_at": "2026-12-27T04:25:30.654Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18702,8 +18702,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "886c3a0d8f09b421b110f95629a57710920a7e708c42568baef886dd09fa90b7",
-      "created_at": "2026-12-27T03:20:04.687Z"
+      "content_hash": "f2ac2fe45db6e7ec4bd6a040cdd305399fd9216429de433b6905f7d805dd6835",
+      "created_at": "2026-12-27T04:25:43.650Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",

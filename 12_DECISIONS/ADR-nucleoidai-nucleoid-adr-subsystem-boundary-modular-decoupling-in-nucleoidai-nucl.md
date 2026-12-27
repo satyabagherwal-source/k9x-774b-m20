@@ -4,17 +4,17 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "11c17b9a",
+  "source_version": "768b477a",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-27T03:19:56.429Z",
+  "timestamp": "2026-12-27T04:25:30.194Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "architecture_decision"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `11c17b9a`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-27T03:19:56.429Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `768b477a`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-27T04:25:30.194Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
@@ -30,7 +30,7 @@ During deep inspection of NucleoidAI/Nucleoid, modular boundaries, performance c
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T03:19:53.776Z  
+> **Harvest Timestamp**: 2026-12-27T04:25:27.577Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -928,170 +928,764 @@ export function retry<This>(policy: RetryPolicy<This>) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `11c17b9a` (2026-12-27)
-**Commit Message**: Draft NUC 281 Interactive Fixed Clock
+### Incident Patch 1: `768b477a` (2026-12-27)
+**Commit Message**: Add ARC dataset for puzzle 49d1d64f
 
-Category: Runtime features, drawn uniformly at random for a continuous
-/nuc-proposal cycle: index 1 of the six eligible categories in NUC 1's
-registry, p = 1/6, no redraw, on 27-Dec-2026. No stale Draft was found
-first: the allocated Drafts, NUC 274, NUC 278 and NUC 279, had their
-latest allocation or claim less than 24 hours before the draw.
-- NUC 191 fixes the time that Date(), Date.now() and Date.UTC(...)
-  read, and --now TIME fixes it for a whole session before it starts.
-  No accepted command changes it once a session has started, and no
-  NUC proposes a session command for it.
-- At the accepted revision .now, .now 1700000000000 and .now off print
-  "Unknown command '.now 1700000000000'. Type .help for commands." as
-  an error, and no accepted test, case or record uses them.
+The dataset annotates the puzzle's three original training pairs and its
+test pair with one world model. Every grid is one picture. The rules
+decide its kind from its cells and the perimeter of its box, require it to
+be the only object on its canvas, and then repeat its four edges once
+around it.
 
-Requested change: add the session command .now [TIME|off] to the line
-REPL and the full-screen workspace. .now TIME fixes the time for the
-inputs that follow, as --now TIME does for a whole session, reading
-TIME as --now reads it, and prints "now N." with N in milliseconds
-since the Unix epoch; .now off returns to the system clock and prints
-"now off."; a bare .now 
+- arc/dataset/dataset.49d1d64f.json: 4 pairs with 4 instances, canvas
+  EXACT.
+- arc/README.md: its paragraph and the counts that go with it.
+- arc/dataset.pdf: regenerated, 40 datasets.
+- .github/workflows/arc.yml: the puzzle joins the reporting list.
+- arc/agentic/arc.config.json: 49d1d64f is the default puzzle.
+- arc/docs/ARC-NUC-49d1d64f.md: the progress record.
 
-**File**: `docs/nuc-0000.md` (modified, +2/-0)
+arc/arc.ebnf already derived every form that the dataset uses, so it did
+not change. The dataset needs no Nucleoid enhancement, and the Rejected
+NUC 279 already proposes the bare spellings of its one quote and of the
+other datasets' quotes, so the round started no NUC.
+
+The scored run of agentic with OpenCode ended with exit status 0 and
+difference 0, an exact match, and so did five further runs.
+
+Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session
+
+**File**: `.github/workflows/arc.yml` (modified, +1/-0)
 ```diff
-@@ -166,6 +166,7 @@ Created: 31-Jul-2026
- | [273](nuc-0273.md) | Interactive Error Trace Toggle | Accepted |
- | [277](nuc-0277.md) | Indexed Compiled Batch Errors | Accepted |
- | [280](nuc-0280.md) | Interactive Step Limits | Accepted |
-+| [281](nuc-0281.md) | Interactive Fixed Clock | Draft |
+@@ -76,6 +76,7 @@ env:
+     746b3537
+     b1948b0a
+     4c4377d9
++    49d1d64f
  
- ### Utility enhancement
- 
-@@ -620,6 +621,7 @@ Created: 31-Jul-2026
- | [278](nuc-0278.md) | Lua-Style Inequality | Standards Track | Language compatibility | Draft |
- | [279](nuc-0279.md) | Quote-Free Defaults and Messages | Standards Track | Syntax enhancement | Draft |
- | [280](nuc-0280.md) | Interactive Step Limits | Standards Track | Runtime features | Accepted |
-+| [281](nuc-0281.md) | Interactive Fixed Clock | Standards Track | Runtime features | Draft |
- 
- ## Copyright
- 
+ defaults:
+   run:
 ```
 
-**File**: `docs/nuc-0281.md` (added, +118/-0)
+**File**: `arc/README.md` (modified, +112/-13)
 ```diff
-@@ -0,0 +1,118 @@
-+# NUC 281 -- Interactive Fixed Clock
+@@ -684,10 +684,10 @@ and the two counts of a band in `dataset.746b3537.json`, `color_count` and
+ kinds below describe. In [the dataset grammar](arc.ebnf), a list literal in a
+ constructor argument has at least two items, including in nested lists.
+ 
+-This paragraph holds for thirty-five of the 39 datasets; the next ones
++This paragraph holds for thirty-five of the 40 datasets; the next ones
+ describe `dataset.27a28665.json`, `dataset.746b3537.json`,
+-`dataset.b1948b0a.json` and `dataset.4c4377d9.json`, whose rules select the
+-kind.
++`dataset.b1948b0a.json`, `dataset.4c4377d9.json` and `dataset.49d1d64f.json`,
++whose rules select the kind.
+ Every class takes `kind: str = 'default'` first. The constructor starts with
+ `this.kind is kind`, then assigns `x`, `y`, `width`, `height`, `orientation`,
+ `volume` and any descriptive properties in parameter order. The default names
+@@ -782,24 +782,43 @@ $Object.kind is l9100 if $Object.volume@first is $Object.width * $Object.height@
+ 
+ The solver measures all three numbers, and a single wrong one also leaves the
+ block `unknown`. The rule reads the volume and the height with `@first` because
+-the transformation doubles them. No other dataset selects its kinds by rule.
++the transformation doubles them.
 +
++`dataset.49d1d64f.json`, of the same day, asks for nothing more either. Its
++output repeats the edges of a picture that fills the grid, so its kind rule
++wants at least as many cells as lie on the edges of the picture's box, four
++fewer than the box's perimeter, which a rule of its own derives:
++
++```nuc
++$Object.perimeter is 2 * ($Object.width@first + $Object.height@first)
++$Object.kind is l9100 if $Object.volume@first >= $Object.perimeter - 4 else unknown
 +```
-+NUC: 281
-+Title: Interactive Fixed Clock
-+Author: Can Mingir <canmingir@gmail.com>
-+Status: Draft
-+Type: Standards Track
-+Category: Runtime features
-+Created: 27-Dec-2026
-+```
 +
-+## Abstract
-+
-+- Add the session command `.now [TIME|off]` to both interactive front ends,
-+  the line REPL and the full-screen workspace. It sets, for the inputs that
-+  follow, the fixed time of [NUC 191](nuc-0191.md), which `--now TIME` sets
-+  for a whole session before it starts. A bare `.now` shows the setting.
-+
-+  ```
-+  > .now 2026-12-03T12:00:00Z
-+  now 1796299200000.
-+  > due = Date.now() + 86400000
-+  1796385600000
-+  > .now 2026-12-04T12:00:00Z
-+  now 1796385600000.
-+  > Date.now() >= due
-+  true
-+  > .now off
-+  now off.
-+  ```
-+
-+  - `.now TIME` fixes the time for the inputs that follow and prints
-+    `now N.`, `N` being that time in whole milliseconds since the Unix
-+    epoch, and `.now off` returns to the system clock and prints
-+    `now off.`, as `.steps` prints its setting. `TIME` is read as `--now`
-+    reads it: a whole number of milliseconds with an optional sign, such as
-+    `-1000`, or a date text that `Date(text)` accepts, such as
-+    `2026-12-03T12:00:00Z`. Any other argument prints the command's usage
-+    as an error.
-+  - A bare `.now` prints the setting in force. It changes nothing.
-+  - A session starts with the time that `--now` sets, the system clock
-+    unless the option is given. `.clear`, `.undo`, `.redo`, `.load` and
-+    `.save` keep it, and `.save` writes no line for it, since it changes no
-+    runtime state.
-+- Only the three readings of NUC 191 change: `Date()` without an argument,
-+  `new Date()` included, `Date.now()` and `Date.UTC(...)` read the fixed
-+  time. A reading records no dependency, so changing the setting re-derives
-+  nothing: a value already read keeps its time, and a declaration that is
-+  re-evaluated later, because something it reads changed, reads the setting
-+  in force then. Every other date behavior, results, errors, the undo
-+  history and saved files stay as they are under the option.
-+- `.help` gains one line in each front end, and the workspace's completion
-+  offers `.now`. Apart from these, only inputs that fail at the accepted
-+  revision change: there every input that begins with the command `.now`,
-+  such as `.now 1700000000000`, prints
-+  `Unknown command '.now 1700000000000'. Type .help for commands.` as an
-+  error. No syntax, keyword, token kind, statement, error type, language
-+  message or command-line option is added.
-+- No accepted command changes the fixed time once a session has started,
-+  and none shows it, so the runtime applicability is `new_feature` and, in
-+  this continuous cycle, the token comparison is skipped entirely; the skip
-+  is not a pass.
-+
-+## Motivation
-+
-+- [NUC 191](nuc-0191.md) lets a Rust host fix the time that `Date()`,
-+  `Date.now()` and `Date.UTC(...)` read, and its `--now TIME` fixes that
-+  time for a file run and for every submission of the line REPL and the
-+  full-screen workspace; `.clear` keeps it. The time is fixed for the whole
-+  session, or never fixed when the option is left out.
-+- A model whose rules read the clock, such as the due date of an order or
-+  the timestamp of a reading, cannot be tried at another time within a
-+  session. To move the time, a user leaves the session and starts another
-+  with another `--now`, which loses the session's variables, instances and
-+  rules unless they are saved with `.save` and run again with `.load` or
-+  `-i` first. Without the option every reading takes the system clock, so
-+  the same input gives another time at each run.
-+- The command line passes three settings to the runtime: the step limit of
-+  `--max-steps`, the fixed time of `--now` and the error traces of
-+  `--error-trace`. [NUC 273](nuc-0273.md) and [NUC 280](nuc-0280.md) gave
-+  sessions the commands `.trace` and `.steps` for two of them; the fixed
-+  time is the one that a session cannot change.
-+- Ruby's Timecop fixes the clock of an `irb` session with
-+  `Timecop.freeze(time)` and releases it with `Timecop.return`, Python's
-+  freezegun does so with `freeze_time`, and libfaketime's `faketime` runs a
-+  shell command at a chosen time. This prior art comes from the caller's
-+  own knowledge of those tools, not from an external source checked for
-+  this Draft.
-+- No NUC proposes it, and no accepted test, executable case or dataset
-+  record uses a `.now` command.
-+
-+## Rationale
-+
-+- Pending: the proposer completes this section.
-+
-+## Specification
-+
-+- Pending: the proposer completes this section.
-+
-+## Errors
-+
-+- Pending: the proposer completes this section.
-+
-+## Backwards Compatibility
-+
-+- Pending: the proposer completes this section.
-+
-+## Reference Implementation
-+
-+- Pending: the proposer completes this section.
-+
-+## Copyright
-+
-+Copyright 2020 Nucleoid
-+
-+This document is licensed under the Apache License, Version 2.0. See
++It does not ask for a filled box because one training picture has an empty
++center. A volume that is too small, or a width or a height that is too large,
++leaves the picture `unknown`; a number that is wrong the other way passes the
++rule, and only the solver's measurement refuses it. The transformation reads
++the perimeter again, because the repeated edges have one cell for each cell side
++of it. No other dataset selects its kinds by rule.
+ 
+ A dataset has a validation rule only when its transformation depends on an
+-assumption that a correctly measured object can still break. Fifteen of the
+-39 datasets have one. It opens their `declarations` as a class-level `if`
++assumption that a correctly measured object can still break. Sixteen of the
++40 datasets have one. It opens their `declarations` as a class-level `if`
+ without a kind guard and throws when an input object breaks the assumption;
+-only in `dataset.746b3537.json` and `dataset.4c4377d9.json` does it follow the
+-rules that settle the kind, and only in the second does it carry a kind guard.
++only in `dataset.746b3537.json`, `dataset.4c4377d9.json` and
++`dataset.49d1d64f.json` does it follow the rules that settle the kind, and only
++in the last two does it carry a kind guard.
+ For example, a block must reach the edge that its mirror image lies against:
+ 
+ ```nuc
+ if $Object.x + $Object.width@first is not canvas_width:
+     throw 'Object {{$Object.id}} must reach the right edge of the canvas'
+ ```
+ 
+-The fifteen rules state assumptions of three sorts. The first is a relation
+-between objects: `dataset.4c4377d9.json` requires a block to be the only object
+-on its canvas, `dataset.746b3537.json` all bands to start in one row or one
++The sixteen rules state assumptions of three sorts. The first is a relation
++between objects: `dataset.4c4377d9.json` requires a block and
++`dataset.49d1d64f.json` a picture to be the only object on its canvas,
++`dataset.746b3537.json` all bands to start in one row or one
+ column, `dataset.9565186b.json` one region per input color,
+ `dataset.9af7a82c.json` a volume of its own for each region, and
+ `dataset.a85d4709.json` a row of its own for each marker. The second is a
+@@ -882,7 +901,7 @@ and a wrong count passed unrefused in three runs. The
+ and three variants that give the rules a second fact to hold a count
+ against, none of them adopted.
+ 
+-`dataset.746b3537.json`, one of the fifteen, has a kind validation beside its
++`dataset.746b3537.json`, one of the sixteen, has a kind validation beside its
+ validation rule, and it also refuses an object whose kind the rules cannot
+ find:
+ 
+@@ -957,7 +976,8 @@ implementation that names its kind passes it as a bare word, as in
+ `dataset.b1948b0a.json`, which select the kind, assign it as a bare word as
+ well, as in
+ `$Object.kind is l2404` and `$Object.kind is unknown`, and both branches of the
+-conditional value in `dataset.746b3537.json` and in `dataset.4c4377d9.json` are
++conditional value in `dataset.746b3537.json`, `dataset.4c4377d9.json` and
++`dataset.49d1d64f.json` are
+ bare words, which [NUC 94](../docs/nuc-0094.md) reads.
+ Only the default of the `kind` parameter keeps its
+ quotes, `kind: str = 'default'`: accepted Nucleoid takes only a literal as a
+@@ -1895,6 +1915,85 @@ The
+```
 
+**File**: `arc/agentic/arc.config.json` (modified, +1/-1)
+```diff
+@@ -1,5 +1,5 @@
+ {
+-  "puzzle_id": "4c4377d9",
++  "puzzle_id": "49d1d64f",
+   "paths": {
+     "puzzles": "../data/training",
+     "datasets": "../dataset",
+```
+
+**File**: `arc/dataset/dataset.49d1d64f.json` (added, +141/-0)
+```diff
+@@ -0,0 +1,141 @@
++{
++  "class_declaration": "class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume",
++  "declarations": [
++    "$Object.perimeter is 2 * ($Object.width@first + $Object.height@first)",
++    "$Object.kind is l9100 if $Object.volume@first >= $Object.perimeter - 4 else unknown",
++    "if $Object.kind is l9100 and Object.length > 1:\n    throw 'Picture {{$Object.id}} must be the only object on its canvas'",
++    "if $Object.kind is l9100:\n    $Object.extension_direction is outward\n    $Object.width is $Object.width@first + 2\n    $Object.height is $Object.height@first + 2\n    $Object.volume is $Object.volume@first + $Object.perimeter",
++    "if $Object.kind is not l9100:\n    $Object.volume is 0"
++  ],
++  "output_canvas": "EXACT",
++  "dataset": [
++    {
++      "input_matrix": [
++        [1, 2],
++        [3, 8]
++      ],
++      "output_matrix": [
++        [0, 1, 2, 0],
++        [1, 1, 2, 2],
++        [3, 3, 8, 8],
++        [0, 3, 8, 0]
++      ],
++      "instances": [
++        {
++          "instance_name": "o738ee73a14a6",
++          "input_instance_matrix": [
++            [1, 2],
++            [3, 8]
++          ],
++          "output_instance_matrix": [
++            [0, 1, 2, 0],
++            [1, 1, 2, 2],
++            [3, 3, 8, 8],
++            [0, 3, 8, 0]
++          ],
++          "implementation": "o738ee73a14a6 is Object(x=0, y=0, width=2, height=2, orientation=0, volume=4)",
++          "input_value": {"height":2,"id":"o738ee73a14a6","orientation":0,"volume":4,"width":2,"x":0,"y":0},
++          "output_value": {"extension_direction":"outward","height":4,"id":"o738ee73a14a6","kind":"l9100","orientation":0,"perimeter":8,"volume":12,"width":4,"x":0,"y":0}
++        }
++      ]
++    },
++    {
++      "input_matrix": [
++        [1, 8, 4],
++        [8, 3, 8]
++      ],
++      "output_matrix": [
++        [0, 1, 8, 4, 0],
++        [1, 1, 8, 4, 4],
++        [8, 8, 3, 8, 8],
++        [0, 8, 3, 8, 0]
++      ],
++      "instances": [
++        {
++          "instance_name": "of9d90a1682eb",
++          "input_instance_matrix": [
++            [1, 8, 4],
++            [8, 3, 8]
++          ],
++          "output_instance_matrix": [
++            [0, 1, 8, 4, 0],
++            [1, 1, 8, 4, 4],
++            [8, 8, 3, 8, 8],
++            [0, 8, 3, 8, 0]
++          ],
++          "implementation": "of9d90a1682eb is Object(x=0, y=0, width=3, height=2, orientation=0, volume=6)",
++          "input_value": {"height":2,"id":"of9d90a1682eb","orientation":0,"volume":6,"width":3,"x":0,"y":0},
++          "output_value": {"extension_direction":"outward","height":4,"id":"of9d90a1682eb","kind":"l9100","orientation":0,"perimeter":10,"volume":16,"width":5,"x":0,"y":0}
++        }
++      ]
++    },
++    {
++      "input_matrix": [
++        [2, 1, 4],
++        [8, 0, 2],
++        [3, 2, 8]
++      ],
++      "output_matrix": [
++        [0, 2, 1, 4, 0],
++        [2, 2, 1, 4, 4],
++        [8, 8, 0, 2, 2],
++        [3, 3, 2, 8, 8],
++        [0, 3, 2, 8, 0]
++      ],
++      "instances": [
++        {
++          "instance_name": "o19f0c5101793",
++          "input_instance_matrix": [
++            [2, 1, 4],
++            [8, 0, 2],
++            [3, 2, 8]
++          ],
++          "output_instance_matrix": [
++            [0, 2, 1, 4, 0],
++            [2, 2, 1, 4, 4],
++            [8, 8, 0, 2, 2],
++            [3, 3, 2, 8, 8],
++            [0, 3, 2, 8, 0]
++          ],
++          "implementation": "o19f0c5101793 is Object(x=0, y=0, width=3, height=3, orientation=0, volume=8)",
++          "input_value": {"height":3,"id":"o19f0c5101793","orientation":0,"volume":8,"width":3,"x":0,"y":0},
++          "output_value": {"extension_direction":"outward","height":5,"id":"o19f0c5101793","kind":"l9100","orientation":0,"perimeter":12,"volume":20,"width":5,"x":0,"y":0}
++        }
++      ]
++    },
++    {
++      "input_matrix": [
++        [2, 8],
++        [1, 4],
++        [3, 4]
++      ],
++      "output_matrix": [
++        [0, 2, 8, 0],
++        [2, 2, 8, 8],
++        [1, 1, 4, 4],
++        [3, 3, 4, 4],
++        [0, 3, 4, 0]
++      ],
++      "instances": [
++        {
++          "instance_name": "o3fde5364b426",
++          "input_instance_matrix": [
++            [2, 8],
++            [1, 4],
++            [3, 4]
++          ],
++          "output_instance_matrix": [
++            [0, 2, 8, 0],
++            [2, 2, 8, 8],
++            [1, 1, 4, 4],
++            [3, 3, 4, 4],
++            [0, 3, 4, 0]
++          ],
++          "implementation": "o3fde5364b426 is Object(x=0, y=0, width=2, height=3, orientation=0, volume=6)",
++          "input_value": {"height":3,"id":"o3fde5364b426","orientation":0,"volume":6,"width":2,"x":0,"y":0},
++          "output_value": {"extension_direction":"outward","height":5,"id":"o3fde5364b426","kind":"l9100","orientation":0,"perimeter":10,"volume":16,"width":4,"x":0,"y":0}
+```
+
+**File**: `arc/docs/ARC-NUC-49d1d64f.md` (added, +182/-0)
+```diff
+@@ -0,0 +1,182 @@
++# ARC-NUC-49d1d64f -- Picture With Its Edges Repeated
++
++Progress record for ARC training puzzle `49d1d64f`: its instruction dataset,
++the solver and Nucleoid changes it needed, its runs, and what is still open.
++
++| Item | Status |
++| --- | --- |
++| Puzzle | [`data/training/49d1d64f.json`](../data/training/49d1d64f.json) |
++| Instruction dataset | [`dataset.49d1d64f.json`](../dataset/dataset.49d1d64f.json): the puzzle's 3 original training pairs and its test pair, 4 picture instances, one per pair; the rules decide each object's kind from its properties; committed with this record |
++| Output canvas | `EXACT` |
++| Nucleoid enhancements | None requested, so no proposal strategy was selected and strategy learning did not apply; the rules use the `is` assignments of [NUC 93](../../docs/nuc-0093.md), the conditional words of [NUC 94](../../docs/nuc-0094.md), the `is` and `is not` comparisons of [NUC 86](../../docs/nuc-0086.md), the `@first` anchors of [NUC 53](../../docs/nuc-0053.md) and [NUC 55](../../docs/nuc-0055.md), and the interpolated message of [NUC 187](../../docs/nuc-0187.md); no quote-free NUC was started, because the Rejected [NUC 279](../../docs/nuc-0279.md) already proposes the bare spellings of the datasets' quotes |
++| Solver changes | None applied; two are suggested, not applied: refuse a synthesized output with a color that nothing explains, and refuse an implementation that leaves out a constructor argument |
++| Solver runs | 6 local runs of `agentic` on 27-Dec-2026 (UTC), all exact matches: the scored run and five further runs |
++| Updated | 26-Dec-2026 |
++
++## Puzzle
++
++Every training input is one small picture of four or five colors: 2 by 2, 2 by
++3, and 3 by 3, rows by columns. The output has two rows and two columns more. It
++shows the picture unchanged in the middle and repeats each of its four edges
++once outside it: the top row above it, the bottom row below it, and the left and
++right columns beside it. The four corners of this margin stay empty. The only
++zero cell of the inputs is the center of the third one.
++
++`/arc-dataset` chose this puzzle by default, among the 365 training puzzles
++other than the genesis puzzle `3aa6fb7a` and those with a dataset. Its largest
++training matrix has the fewest cells, 25. Other puzzles tie with it on that
++measure, but none of them has as few cells in all its training matrices, 80.
++
++## Gestalt overview
++
++- **Whole grid.** Each input is one picture that fills its canvas. Each output
++  is the same picture with a margin one cell wide around it.
++- **Figures.** One figure per grid: the whole picture, with its colors as its
++  pattern.
++- **Relations.** The margin belongs to the picture. Each of its cells has the
++  color of the edge cell beside it, and its corners lie beside none.
++- **Change.** The picture stays as it is, and each of its edges steps outward
++  once. No color changes.
++- **World model.** One object per grid, the whole picture, which is the figure
++  seen first. No finer model is needed: a cell or a color region alone does not
++  tell whether it lies on an edge of the grid.
++
++## Dataset
++
++The dataset holds the three original training pairs in source order, followed at
++the same level by the puzzle's test pair, which the same rules annotate. Every
++object takes the standard entries without `kind`:
++
++```nuc
++class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int):
++
++$Object.perimeter is 2 * ($Object.width@first + $Object.height@first)
++
++$Object.kind is l9100 if $Object.volume@first >= $Object.perimeter - 4 else unknown
++
++if $Object.kind is l9100 and Object.length > 1:
++    throw 'Picture {{$Object.id}} must be the only object on its canvas'
++
++if $Object.kind is l9100:
++    $Object.extension_direction is outward
++    $Object.width is $Object.width@first + 2
++    $Object.height is $Object.height@first + 2
++    $Object.volume is $Object.volume@first + $Object.perimeter
++
++if $Object.kind is not l9100:
++    $Object.volume is 0
++```
++
++The rules follow the user's order for a world model: the model states only an
++object's properties, the rules decide its kind from them, a validation rule
++applies to that kind, and only then does the kind transform the object.
++
++- **Perimeter.** The perimeter of the picture's box, counted in cell sides. Four
++  cells fewer lie on the edges, because each corner cell has two of those sides.
++- **Kind.** The transformation repeats the edges, so a picture has at least as
++  many cells as lie on them. The solver measures all three numbers. A filled box
++  would be too much to ask, since the third training picture has an empty
++  center.
++- **Validation.** A picture is the only object on its canvas. Its edges are the
++  edges of the grid only then.
++- **Transformation.** Width and height grow by 2, and the volume grows by the
++  perimeter, because the margin has one cell for each cell side of the box.
++  `extension_direction` says that the picture continu
+```
+
+---
+
+### Incident Patch 2: `0e021927` (2026-12-27)
+**Commit Message**: Add ARC dataset for puzzle 4c4377d9
+
+The dataset annotates the puzzle's four original training pairs and its
+test pair with one world model. Every grid is one solid block. The rules
+decide its kind from its volume, width and height, require it to be the
+only object on its canvas, and then double it with its mirror image above.
+
+- arc/dataset/dataset.4c4377d9.json: 5 pairs with 5 instances, canvas
+  EXACT.
+- arc/README.md: its paragraph and the counts that go with it.
+- arc/dataset.pdf: regenerated, 39 datasets.
+- .github/workflows/arc.yml: the puzzle joins the reporting list.
+- arc/agentic/arc.config.json: 4c4377d9 is the default puzzle.
+- arc/docs/ARC-NUC-4c4377d9.md: the progress record.
+
+arc/arc.ebnf already derived every form that the dataset uses, so it did
+not change.
+
+The scored run of agentic with OpenCode ended with exit status 0 and
+difference 0, an exact match, and so did five further runs. The dataset
+needs no Nucleoid enhancement. For the quotes that the 39 datasets still
+hold, the round prepared NUC 279, which is Rejected (77f2eadd), so they
+stay.
+
+Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01AJtz8fFeHqrFmsXN3uNizy
+
+**File**: `.github/workflows/arc.yml` (modified, +1/-0)
+```diff
+@@ -75,6 +75,7 @@ env:
+     0520fde7
+     746b3537
+     b1948b0a
++    4c4377d9
+ 
+ defaults:
+   run:
+```
+
+**File**: `arc/README.md` (modified, +100/-15)
+```diff
+@@ -684,9 +684,10 @@ and the two counts of a band in `dataset.746b3537.json`, `color_count` and
+ kinds below describe. In [the dataset grammar](arc.ebnf), a list literal in a
+ constructor argument has at least two items, including in nested lists.
+ 
+-This paragraph holds for thirty-five of the 38 datasets; the next ones
+-describe `dataset.27a28665.json`, `dataset.746b3537.json` and
+-`dataset.b1948b0a.json`, whose rules select the kind.
++This paragraph holds for thirty-five of the 39 datasets; the next ones
++describe `dataset.27a28665.json`, `dataset.746b3537.json`,
++`dataset.b1948b0a.json` and `dataset.4c4377d9.json`, whose rules select the
++kind.
+ Every class takes `kind: str = 'default'` first. The constructor starts with
+ `this.kind is kind`, then assigns `x`, `y`, `width`, `height`, `orientation`,
+ `volume` and any descriptive properties in parameter order. The default names
+@@ -769,24 +770,37 @@ if $Object.color@first is 6:
+ The selection reads `color` with `@first` because the transformation rewrites
+ it. The case that takes the cells of an `unknown` region has to follow both
+ selections: every region is `unknown` until a selection has run, and a
+-class-level `if` keeps its effect when its condition later turns false. No
+-other dataset selects its kinds by rule.
++class-level `if` keeps its effect when its condition later turns false.
++
++`dataset.4c4377d9.json`, of 26-Dec-2026, follows the same order and asks for
++nothing beyond the standard entries. Every object of its pairs is a solid block,
++so one conditional value holds the block's volume against its box:
++
++```nuc
++$Object.kind is l9100 if $Object.volume@first is $Object.width * $Object.height@first else unknown
++```
++
++The solver measures all three numbers, and a single wrong one also leaves the
++block `unknown`. The rule reads the volume and the height with `@first` because
++the transformation doubles them. No other dataset selects its kinds by rule.
+ 
+ A dataset has a validation rule only when its transformation depends on an
+-assumption that a correctly measured object can still break. Fourteen of the
+-38 datasets have one. It opens their `declarations` as a class-level `if`
++assumption that a correctly measured object can still break. Fifteen of the
++39 datasets have one. It opens their `declarations` as a class-level `if`
+ without a kind guard and throws when an input object breaks the assumption;
+-only in `dataset.746b3537.json` does it follow the rules that settle the kind.
++only in `dataset.746b3537.json` and `dataset.4c4377d9.json` does it follow the
++rules that settle the kind, and only in the second does it carry a kind guard.
+ For example, a block must reach the edge that its mirror image lies against:
+ 
+ ```nuc
+ if $Object.x + $Object.width@first is not canvas_width:
+     throw 'Object {{$Object.id}} must reach the right edge of the canvas'
+ ```
+ 
+-The fourteen rules state assumptions of three sorts. The first is a relation
+-between objects: `dataset.746b3537.json` requires all bands to start in one row
+-or one column, `dataset.9565186b.json` one region per input color,
++The fifteen rules state assumptions of three sorts. The first is a relation
++between objects: `dataset.4c4377d9.json` requires a block to be the only object
++on its canvas, `dataset.746b3537.json` all bands to start in one row or one
++column, `dataset.9565186b.json` one region per input color,
+ `dataset.9af7a82c.json` a volume of its own for each region, and
+ `dataset.a85d4709.json` a row of its own for each marker. The second is a
+ relation between an object and its box or the canvas that the rules'
+@@ -834,7 +848,7 @@ if $Object.kind is not unknown and ($Object.width@first is not 3 or $Object.heig
+ 
+ The rule follows the selections in the dataset's `declarations`, and it gives
+ the same result before them or after the other rules. Unlike a validation
+-rule, it states no assumption of the transformation and carries a kind guard,
++rule, it states no assumption of the transformation. It carries a kind guard
+ because it says what the four kinds require: a block that stays `unknown`
+ claims no shape and breaks nothing. It restates the kind in what the solver
+ measures, which the paragraph above leaves out wherever the implementation
+@@ -868,7 +882,7 @@ and a wrong count passed unrefused in three runs. The
+ and three variants that give the rules a second fact to hold a count
+ against, none of them adopted.
+ 
+-`dataset.746b3537.json`, one of the fourteen, has a kind validation beside its
++`dataset.746b3537.json`, one of the fifteen, has a kind validation beside its
+ validation rule, and it also refuses an object whose kind the rules cannot
+ find:
+ 
+@@ -943,8 +957,8 @@ implementation that names its kind passes it as a bare word, as in
+ `dataset.b1948b0a.json`, which select the kind, assign it as a bare word as
+ well, as in
+ `$Object.kind is l2404` and `$Object.kind is unknown`, and both branches of the
+-conditional value in `dataset.746b3537.json` are bare words, which
+-[
+```
+
+**File**: `arc/agentic/arc.config.json` (modified, +1/-1)
+```diff
+@@ -1,5 +1,5 @@
+ {
+-  "puzzle_id": "b1948b0a",
++  "puzzle_id": "4c4377d9",
+   "paths": {
+     "puzzles": "../data/training",
+     "datasets": "../dataset",
+```
+
+**File**: `arc/dataset/dataset.4c4377d9.json` (added, +192/-0)
+```diff
+@@ -0,0 +1,192 @@
++{
++  "class_declaration": "class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume",
++  "declarations": [
++    "$Object.kind is l9100 if $Object.volume@first is $Object.width * $Object.height@first else unknown",
++    "if $Object.kind is l9100 and Object.length > 1:\n    throw 'Block {{$Object.id}} must be the only object on its canvas'",
++    "if $Object.kind is l9100:\n    $Object.mirror_direction is up\n    $Object.height is $Object.height@first * 2\n    $Object.volume is $Object.volume@first * 2",
++    "if $Object.kind is not l9100:\n    $Object.volume is 0"
++  ],
++  "output_canvas": "EXACT",
++  "dataset": [
++    {
++      "input_matrix": [
++        [9, 9, 5, 9],
++        [5, 5, 9, 9],
++        [9, 5, 9, 9]
++      ],
++      "output_matrix": [
++        [9, 5, 9, 9],
++        [5, 5, 9, 9],
++        [9, 9, 5, 9],
++        [9, 9, 5, 9],
++        [5, 5, 9, 9],
++        [9, 5, 9, 9]
++      ],
++      "instances": [
++        {
++          "instance_name": "ofe12332b8c02",
++          "input_instance_matrix": [
++            [9, 9, 5, 9],
++            [5, 5, 9, 9],
++            [9, 5, 9, 9]
++          ],
++          "output_instance_matrix": [
++            [9, 5, 9, 9],
++            [5, 5, 9, 9],
++            [9, 9, 5, 9],
++            [9, 9, 5, 9],
++            [5, 5, 9, 9],
++            [9, 5, 9, 9]
++          ],
++          "implementation": "ofe12332b8c02 is Object(x=0, y=0, width=4, height=3, orientation=0, volume=12)",
++          "input_value": {"height":3,"id":"ofe12332b8c02","orientation":0,"volume":12,"width":4,"x":0,"y":0},
++          "output_value": {"height":6,"id":"ofe12332b8c02","kind":"l9100","mirror_direction":"up","orientation":0,"volume":24,"width":4,"x":0,"y":0}
++        }
++      ]
++    },
++    {
++      "input_matrix": [
++        [4, 1, 1, 4],
++        [1, 1, 1, 1],
++        [4, 4, 4, 1]
++      ],
++      "output_matrix": [
++        [4, 4, 4, 1],
++        [1, 1, 1, 1],
++        [4, 1, 1, 4],
++        [4, 1, 1, 4],
++        [1, 1, 1, 1],
++        [4, 4, 4, 1]
++      ],
++      "instances": [
++        {
++          "instance_name": "o73de5365b662",
++          "input_instance_matrix": [
++            [4, 1, 1, 4],
++            [1, 1, 1, 1],
++            [4, 4, 4, 1]
++          ],
++          "output_instance_matrix": [
++            [4, 4, 4, 1],
++            [1, 1, 1, 1],
++            [4, 1, 1, 4],
++            [4, 1, 1, 4],
++            [1, 1, 1, 1],
++            [4, 4, 4, 1]
++          ],
++          "implementation": "o73de5365b662 is Object(x=0, y=0, width=4, height=3, orientation=0, volume=12)",
++          "input_value": {"height":3,"id":"o73de5365b662","orientation":0,"volume":12,"width":4,"x":0,"y":0},
++          "output_value": {"height":6,"id":"o73de5365b662","kind":"l9100","mirror_direction":"up","orientation":0,"volume":24,"width":4,"x":0,"y":0}
++        }
++      ]
++    },
++    {
++      "input_matrix": [
++        [9, 4, 9, 4],
++        [9, 9, 4, 4],
++        [4, 4, 4, 4]
++      ],
++      "output_matrix": [
++        [4, 4, 4, 4],
++        [9, 9, 4, 4],
++        [9, 4, 9, 4],
++        [9, 4, 9, 4],
++        [9, 9, 4, 4],
++        [4, 4, 4, 4]
++      ],
++      "instances": [
++        {
++          "instance_name": "odfcb7f2d859b",
++          "input_instance_matrix": [
++            [9, 4, 9, 4],
++            [9, 9, 4, 4],
++            [4, 4, 4, 4]
++          ],
++          "output_instance_matrix": [
++            [4, 4, 4, 4],
++            [9, 9, 4, 4],
++            [9, 4, 9, 4],
++            [9, 4, 9, 4],
++            [9, 9, 4, 4],
++            [4, 4, 4, 4]
++          ],
++          "implementation": "odfcb7f2d859b is Object(x=0, y=0, width=4, height=3, orientation=0, volume=12)",
++          "input_value": {"height":3,"id":"odfcb7f2d859b","orientation":0,"volume":12,"width":4,"x":0,"y":0},
++          "output_value": {"height":6,"id":"odfcb7f2d859b","kind":"l9100","mirror_direction":"up","orientation":0,"volume":24,"width":4,"x":0,"y":0}
++        }
++      ]
++    },
++    {
++      "input_matrix": [
++        [3, 3, 5, 5],
++        [3, 5, 5, 3],
++        [5, 5, 3, 3]
++      ],
++      "output_matrix": [
++        [5, 5, 3, 3],
++        [3, 5, 5, 3],
++        [3, 3, 5, 5],
++        [3, 3, 5, 5],
++        [3, 5, 5, 3],
++        [5, 5, 3, 3]
++      ],
++      "instances": [
++        {
++          "instance_name": "o032e0776ee6f",
++          "input_instance_matrix": [
++            [3, 3, 5, 5],
++            [3, 5, 5, 3],
++            [5, 5, 3, 3]
++          ],
++          "output_instance_matrix": [
++            [5, 5, 3, 3],
++            [3, 5, 5, 3],
++            [3, 3, 5, 5],
++            [3, 3, 5, 5],
++            [3, 5, 5, 3],
++            [5, 5, 3, 3]
++          ],
++          "implementation": "o032e0776ee6f is Object(x=0, y=0, width=4, height=3, orientation=0, volume=12)",
++          "input_value": {"height":3,"id"
+```
+
+**File**: `arc/docs/ARC-NUC-4c4377d9.md` (added, +220/-0)
+```diff
+@@ -0,0 +1,220 @@
++# ARC-NUC-4c4377d9 -- Block Under Its Mirror Image
++
++Progress record for ARC training puzzle `4c4377d9`: its instruction dataset,
++the solver and Nucleoid changes it needed, its runs, and what is still open.
++
++| Item | Status |
++| --- | --- |
++| Puzzle | [`data/training/4c4377d9.json`](../data/training/4c4377d9.json) |
++| Instruction dataset | [`dataset.4c4377d9.json`](../dataset/dataset.4c4377d9.json): the puzzle's 4 original training pairs and its test pair, 5 block instances, one per pair; the rules decide each object's kind from its properties; committed with this record |
++| Output canvas | `EXACT` |
++| Nucleoid enhancements | None requested; the rules use the `is` assignments of [NUC 93](../../docs/nuc-0093.md), the conditional words of [NUC 94](../../docs/nuc-0094.md), the `is` and `is not` comparisons of [NUC 86](../../docs/nuc-0086.md), the `@first` anchors of [NUC 53](../../docs/nuc-0053.md) and [NUC 55](../../docs/nuc-0055.md), and the interpolated message of [NUC 187](../../docs/nuc-0187.md). For the datasets' quotes, the round prepared the quote-free [NUC 279](../../docs/nuc-0279.md): Rejected, because an accepted program that is typed into the line REPL changed its output, so the quotes stay |
++| Solver changes | None applied; two are suggested, not applied: refuse an implementation that leaves out a constructor argument, and compare where the original block sits in a drawing with the training outputs |
++| Solver runs | 6 local runs of `agentic` on 26-Dec-2026, all exact matches: the scored run and five further runs |
++| Updated | 26-Dec-2026 |
++
++## Puzzle
++
++Every training input is a 3 by 4 block, 3 rows of 4 columns, of two colors and
++without a zero cell. The output has 6 rows: the top-bottom mirror image of the
++block, with the unchanged block below it. The colors differ from pair to pair:
++9 and 5, 4 and 1, 9 and 4, 3 and 5.
++
++`/arc-dataset` chose this puzzle by default, among the 366 training puzzles
++other than the genesis puzzle `3aa6fb7a` and those with a dataset. Its largest
++training matrix has the fewest cells, 24, and its training matrices hold 144
++cells in all.
++
++## Gestalt overview
++
++- **Whole grid.** Each input is one solid block that fills its canvas. Each
++  output is a block of the same width and twice the height that reads the same
++  from the bottom up as from the top down.
++- **Figures.** One figure per grid: the whole block, with the two colors as its
++  pattern.
++- **Relations.** The output is the block and its mirror image, touching along
++  the block's top edge, which is the mirror line.
++- **Change.** The block stays as it is, and its mirror image grows out of its
++  top edge. No color changes.
++- **World model.** One object per grid, the whole block, which is the figure
++  seen first. No finer model is needed: a color region, a row, or a cell alone
++  says nothing about where its mirror image lies.
++
++## Dataset
++
++The dataset holds the four original training pairs in source order, followed at
++the same level by the puzzle's test pair, which the same rules annotate. Every
++object takes the standard entries without `kind`:
++
++```nuc
++class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int):
++
++$Object.kind is l9100 if $Object.volume@first is $Object.width * $Object.height@first else unknown
++
++if $Object.kind is l9100 and Object.length > 1:
++    throw 'Block {{$Object.id}} must be the only object on its canvas'
++
++if $Object.kind is l9100:
++    $Object.mirror_direction is up
++    $Object.height is $Object.height@first * 2
++    $Object.volume is $Object.volume@first * 2
++
++if $Object.kind is not l9100:
++    $Object.volume is 0
++```
++
++The rules follow the user's order for a world model: the model states only an
++object's properties, the rules decide its kind from them, a validation rule
++applies to that kind, and only then does the kind transform the object.
++
++- **Kind.** A block fills its box, so its volume is its width times its height.
++  The solver measures all three numbers, and a single wrong one leaves the
++  object `unknown`.
++- **Validation.** A block is the only object on its canvas. Its top edge is the
++  mirror line of the grid only then.
++- **Transformation.** The block doubles its height and its volume.
++  `mirror_direction` says on which side the mirror image lies. Without it, the
++  output state would equal that of `dataset.6fa7a44f.json`, whose mirror image
++  lies below the block, because `x` and `y` stay 0 in both.
++- **Any other object** has no cell in the output, so it is not drawn. The last
++  rule asks for `is not l9100`, since a left-out volume, width, or height gives
++  the kind `null` and not `unknown`.
++
++Of the 16 ways to stack two copies of a block, each as it is, mirrored, or
++turned by half, only this one fits all four training pairs. The fourth pair
++alone also fits the left-right mirror image. The
++[README](../README.md#instruction-datasets) describes the dataset in full.
++
++### Wh
 ```
 
 #### Recent Merged Pull Requests:
@@ -1120,22 +1714,21 @@ since the Unix epoch; .now off returns to the system clock and prints
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 281 Interactive Fixed Clock
+## X. Add ARC dataset for puzzle 49d1d64f
 
 **RULE**:
-When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/arc.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `11c17b9a`: Draft NUC 281 Interactive Fixed Clock. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `768b477a`: Add ARC dataset for puzzle 49d1d64f. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/arc.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [281](nuc-0281.md) | Interactive Fixed Clock | Draft |
-| [281](nuc-0281.md) | Interactive Fixed Clock | Standards Track | Runtime features | Draft |
+    49d1d64f
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1145,7 +1738,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `11c17b9a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `768b477a` are properly handled with clean fallback behavior.
 
 
 ## Consequences

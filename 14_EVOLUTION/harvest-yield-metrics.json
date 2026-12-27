@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T04:11:12.675Z",
-  "total_cycles_completed": 20748,
-  "total_learnings_persisted": 20748,
-  "total_rules_promoted": 17427,
+  "last_updated": "2026-12-27T04:25:29.726Z",
+  "total_cycles_completed": 20751,
+  "total_learnings_persisted": 20751,
+  "total_rules_promoted": 17429,
   "history": [
-    {
-      "timestamp": "2026-12-25T23:34:38.538Z",
-      "repository": "rqlite/rqlite",
-      "learningId": "learn-github-rqlite-rqlite",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-25T23:36:46.014Z",
-      "repository": "1jehuang/jcode",
-      "learningId": "learn-github-1jehuang-jcode",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-25T23:53:01.381Z",
-      "repository": "michaelbull/kotlin-result",
-      "learningId": "learn-github-michaelbull-kotlin-result",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-25T23:53:08.393Z",
       "repository": "apple/foundationdb",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-27T04:11:12.675Z",
       "repository": "mtkennerly/ludusavi",
       "learningId": "learn-github-mtkennerly-ludusavi",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T04:25:11.993Z",
+      "repository": "Tongyi-MAI/Z-Image-Turbo",
+      "learningId": "learn-huggingface-tongyi-mai-z-image-turbo",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T04:25:14.561Z",
+      "repository": "kucherenko/jscpd",
+      "learningId": "learn-github-kucherenko-jscpd",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T04:25:29.726Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

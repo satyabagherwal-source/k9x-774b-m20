@@ -895,8 +895,8 @@
     "sourceUrl": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo",
     "sourceVersion": "hf-tongyi-mai-z-image-turbo",
     "license": "Open-Source",
-    "contentHash": "32b7b31c0768da4e40ae5a62ddd2da14b861825985e51595b05d38f404f33234",
-    "lastHarvestedAt": "2026-12-24T07:44:05.299Z",
+    "contentHash": "1890bcba6e0c68c5b7dda1cdabee2be3e16f046cd5249363d50cdd695298b74e",
+    "lastHarvestedAt": "2026-12-27T04:25:11.986Z",
     "learningId": "learn-huggingface-tongyi-mai-z-image-turbo"
   },
   "hf-meta-llama-meta-llama-3-8b-instruct": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "11c17b9a",
+    "sourceVersion": "768b477a",
     "license": "Apache-2.0",
-    "contentHash": "2e536c9ec176a2aa3906c9c7098f1090dc40a24c9301b112ed8cc4f945f61303",
-    "lastHarvestedAt": "2026-12-27T03:19:55.985Z",
+    "contentHash": "3a65d9e056d6a6770db61a9e4513d25303b257d5a330a886cea5c9ae29e0f0e1",
+    "lastHarvestedAt": "2026-12-27T04:25:29.719Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -4983,10 +4983,10 @@
     "repository": "kucherenko/jscpd",
     "platform": "github",
     "sourceUrl": "https://github.com/kucherenko/jscpd",
-    "sourceVersion": "1db99d3d",
+    "sourceVersion": "21e20cf0",
     "license": "MIT",
-    "contentHash": "4a7f7328ee5888d9a2b45256ba562880f51b7ef1b5004163a9df6efaeb65a6fa",
-    "lastHarvestedAt": "2026-12-24T08:06:31.455Z",
+    "contentHash": "ad25f90c5597917fb92bced3335a3f8ac12630fd0c78cb9dca5f647d7564e145",
+    "lastHarvestedAt": "2026-12-27T04:25:14.553Z",
     "learningId": "learn-github-kucherenko-jscpd"
   },
   "akveo-kittentricks": {

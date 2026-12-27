@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-27T04:11:12.681Z",
+  "last_updated": "2026-12-27T04:25:29.730Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1160,14 +1160,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-tongyi-mai-z-image-turbo",
-      "content_hash": "32b7b31c0768da4e40ae5a62ddd2da14b861825985e51595b05d38f404f33234",
-      "verified_at": "2026-12-24T07:44:05.308Z",
+      "content_hash": "1890bcba6e0c68c5b7dda1cdabee2be3e16f046cd5249363d50cdd695298b74e",
+      "verified_at": "2026-12-27T04:25:11.996Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T07:44:05.308Z"
+      "last_updated": "2026-12-27T04:25:11.996Z"
     },
     "meta-llama/Meta-Llama-3-8B-Instruct": {
       "repository": "meta-llama/Meta-Llama-3-8B-Instruct",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "2e536c9ec176a2aa3906c9c7098f1090dc40a24c9301b112ed8cc4f945f61303",
-      "verified_at": "2026-12-27T03:19:55.996Z",
+      "content_hash": "3a65d9e056d6a6770db61a9e4513d25303b257d5a330a886cea5c9ae29e0f0e1",
+      "verified_at": "2026-12-27T04:25:29.729Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T03:19:55.996Z"
+      "last_updated": "2026-12-27T04:25:29.729Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -7596,14 +7596,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kucherenko-jscpd",
-      "content_hash": "4a7f7328ee5888d9a2b45256ba562880f51b7ef1b5004163a9df6efaeb65a6fa",
-      "verified_at": "2026-12-24T08:06:31.467Z",
+      "content_hash": "ad25f90c5597917fb92bced3335a3f8ac12630fd0c78cb9dca5f647d7564e145",
+      "verified_at": "2026-12-27T04:25:14.565Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T08:06:31.467Z"
+      "last_updated": "2026-12-27T04:25:14.565Z"
     },
     "akveo/kittenTricks": {
       "repository": "akveo/kittenTricks",
