@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T08:25:16.928Z",
+  "last_updated": "2026-12-27T08:57:24.350Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-27T08:25:14.574Z",
@@ -398,7 +398,7 @@
       "staged_for_review": 1
     },
     "cilium-cilium-learnings.md": {
-      "processed_at": "2026-12-24T13:49:07.482Z",
+      "processed_at": "2026-12-27T08:56:41.032Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -773,9 +773,9 @@
       "staged_for_review": 1
     },
     "nucleoidai-nucleoid-learnings.md": {
-      "processed_at": "2026-12-27T07:21:51.896Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-27T08:57:18.737Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "tableproapp-tablepro-learnings.md": {
       "processed_at": "2026-12-25T07:30:57.793Z",
@@ -2468,7 +2468,7 @@
       "staged_for_review": 1
     },
     "hf-venastine-research-xing4.0-29b-a4b-gguf-learnings.md": {
-      "processed_at": "2026-12-24T14:14:30.774Z",
+      "processed_at": "2026-12-27T08:56:39.969Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5408,7 +5408,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 14121,
-  "total_canonical_promoted": 1240,
-  "total_staged_for_review": 10423
+  "total_dossiers_evaluated": 14124,
+  "total_canonical_promoted": 1241,
+  "total_staged_for_review": 10424
 }

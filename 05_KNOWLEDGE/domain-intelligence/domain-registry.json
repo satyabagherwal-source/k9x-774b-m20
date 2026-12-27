@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-27T08:25:15.985Z",
-  "total_records": 4882,
+  "last_updated": "2026-12-27T08:57:21.166Z",
+  "total_records": 4883,
   "domains": {
     "A": {
       "total": 62,
@@ -4437,7 +4437,7 @@
       ]
     },
     "K": {
-      "total": 415,
+      "total": 416,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -4853,7 +4853,8 @@
         "domain_intelligence-quality-verification-intelligence-vasu-devs-justhireme-core-invariants",
         "domain_intelligence-quality-verification-intelligence-vasu-devs-justhireme-learnings-core-invariants",
         "domain_intelligence-quality-verification-intelligence-gitoxidelabs-gitoxide-core-invariants",
-        "domain_intelligence-quality-verification-intelligence-gitoxidelabs-gitoxide-learnings-core-invariant"
+        "domain_intelligence-quality-verification-intelligence-gitoxidelabs-gitoxide-learnings-core-invariant",
+        "DOM-K-2B8C990F"
       ]
     },
     "L": {
@@ -10625,8 +10626,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "173ee7f5d3578816fff1cd1e8e5b39b7521e487fd88bd7fb486ed6ddab51a026",
-      "created_at": "2026-12-24T13:48:59.140Z"
+      "content_hash": "ac68d39330c3a8f691b025983a6932afe482b462335de7c022c750f0bb70034e",
+      "created_at": "2026-12-27T08:51:59.108Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -10643,8 +10644,8 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-learnings-product-intelligence-cilium-cilium-learnings-core-invari.md",
       "repository": "cilium-cilium-learnings",
-      "content_hash": "7727431c322a5708e3cf5479b61178134aa2d3a35ba6a05cfc4915680da11d22",
-      "created_at": "2026-12-24T13:49:09.179Z"
+      "content_hash": "0b4a09e8edd6484d24a1e64f317509fc35661951b1d87ca348e9ca661486eefb",
+      "created_at": "2026-12-27T08:56:44.318Z"
     },
     "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -17109,8 +17110,8 @@
       "title": "Research & Knowledge Intelligence: Venastine-Research/Xing4.0-29B-A4B-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-venastine-research-xing4-0-29b-a4b-gguf-research-knowledge-intelligence-venas.md",
       "repository": "Venastine-Research/Xing4.0-29B-A4B-GGUF",
-      "content_hash": "807e1af291cd5c9305b9ec6b2141a0f9f2736cfa451dc3780b20e64478127dd7",
-      "created_at": "2026-12-24T14:13:57.061Z"
+      "content_hash": "ea9af5c38fe349a8c85eac2fafe59d1bc8765d9bb35f19c883fb8c56003b16ad",
+      "created_at": "2026-12-27T08:51:43.349Z"
     },
     "domain_intelligence-architecture-intelligence-helixdb-helix-db-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-helixdb-helix-db-core-invariants",
@@ -17169,8 +17170,8 @@
       "title": "Research & Knowledge Intelligence: hf-venastine-research-xing4.0-29b-a4b-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-venastine-research-xing4-0-29b-a4b-gguf-learnings-research-knowledge-intellig.md",
       "repository": "hf-venastine-research-xing4.0-29b-a4b-gguf-learnings",
-      "content_hash": "ed290d03360e48cd41ccc3b04d8b86129455e20147eb884f3c89befe24f3c3a0",
-      "created_at": "2026-12-24T14:14:31.425Z"
+      "content_hash": "5c3b571b604b776a8ae5e990ff178be1fd7140cd639285a35532c8db4cfa0ecd",
+      "created_at": "2026-12-27T08:56:40.537Z"
     },
     "domain_intelligence-architecture-intelligence-helixdb-helix-db-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-helixdb-helix-db-learnings-core-invariants",
@@ -18645,8 +18646,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "a4c376e03cd0d4300b4186a7a1ef6096c28cb10c2c88056cecd07d6232961007",
-      "created_at": "2026-12-27T07:21:46.562Z"
+      "content_hash": "f45dfb74a4ee7b3092b060767cc9fee37f081471b4a229d9a08554b97acacb53",
+      "created_at": "2026-12-27T08:56:35.628Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18705,8 +18706,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "6fe57686425c7198ad5e9e0f6c9e649695f1e43b5d5f68b82037d3793d0dec46",
-      "created_at": "2026-12-27T07:21:54.537Z"
+      "content_hash": "785fd0e33523631d2418f17e0fd7baf20926d18b8285ff426a90f152ae91faa6",
+      "created_at": "2026-12-27T08:57:21.166Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -88913,6 +88914,40 @@
       "confidence": 0.75,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-27T08:25:06.344Z"
+    },
+    "DOM-K-2B8C990F": {
+      "record_id": "DOM-K-2B8C990F",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [],
+      "title": "Incomplete Backward Chaining in Goal Verification (BUG-REASON-02)",
+      "content": "A complete neuro-symbolic engine requires dual-mode graph traversal: forward propagation for invariant maintenance and backward subgoal expansion (`|> ways`) for abduction and counterfactual goal planning.",
+      "content_hash": "7b1a03668972187f56c34591c4c3455f5a4039244157017697cd01dfa1b30efb",
+      "summary": "Architectural coupling between the dependency DAG's execution direction and query evaluation. Forward propagation cannot identify disjunctiv -> A complete neuro-symbolic engine requires dual-mode graph traversal: forward propagation for invariant maintenance and backward subgoal expa",
+      "provenance": {
+        "source_uri": "project://nucleoidai-nucleoid/nucleoidai-nucleoid-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-27T08:56:45.133Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (nucleoidai-nucleoid)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `f0db3bae` (\"Draft NUC 282 Backward Chaining Goal Queries\")."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.9,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-27T08:57:18.651Z"
     }
   }
 }

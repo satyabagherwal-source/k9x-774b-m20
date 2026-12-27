@@ -22195,3 +22195,7 @@ Every entry in this ledger must capture:
 | `learn-github-rqlite-rqlite` | `https://github.com/rqlite/rqlite` | `a20f3d5c` | Multi-dimensional audit evidence | 2026-12-27T07:50:42.092Z |
 | `learn-huggingface-pablodawson-minimax-h3-360-orbit-lora` | `https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA` | `hf-pabloda` | Multi-dimensional audit evidence | 2026-12-27T08:24:25.664Z |
 | `learn-dom-b-687b6d13` | `project://hf-pablodawson-minimax-h3-360-orbit-lora` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-pablodawson-minimax-h3-360-orbit-lora-learnings.md` | 2026-12-27T08:25:06.444Z |
+| `learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf` | `https://huggingface.co/Venastine-Research/Xing4.0-29B-A4B-GGUF` | `hf-venasti` | Multi-dimensional audit evidence | 2026-12-27T08:51:42.882Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `a6620aa8` | Multi-dimensional audit evidence | 2026-12-27T08:51:58.249Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `fe06cb46` | Multi-dimensional audit evidence | 2026-12-27T08:56:33.699Z |
+| `learn-dom-k-2b8c990f` | `project://nucleoidai-nucleoid` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | 2026-12-27T08:57:18.736Z |

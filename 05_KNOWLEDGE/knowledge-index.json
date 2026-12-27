@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-27T08:25:16.473Z",
+  "last_updated": "2026-12-27T08:57:23.912Z",
   "total_verified_learnings": 9428,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41544,
+  "total_items": 41550,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -111998,10 +111998,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "repository": "cilium/cilium",
-      "source_version": "7fd225f7",
-      "content_hash": "173ee7f5d3578816fff1cd1e8e5b39b7521e487fd88bd7fb486ed6ddab51a026",
+      "source_version": "a6620aa8",
+      "content_hash": "ac68d39330c3a8f691b025983a6932afe482b462335de7c022c750f0bb70034e",
       "domain_letter": "B",
-      "persisted_at": "2026-12-24T13:48:59.140Z"
+      "persisted_at": "2026-12-27T08:51:59.108Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium",
@@ -112010,10 +112010,10 @@
       "relative_path": "08_VERIFICATION/cilium-cilium-verification-protocol-empirical-defect-shield-for-cilium-cilium.md",
       "title": "Verification Protocol: Empirical Defect Shield for cilium/cilium",
       "repository": "cilium/cilium",
-      "source_version": "7fd225f7",
-      "content_hash": "1ecf8f1df3a29264e8ab69be6f36d60d77388e50297465c7bd2cb4bf8b7f856d",
+      "source_version": "a6620aa8",
+      "content_hash": "beeaaeee5954b79b4bfc3bf59197bd4bcce562a20f5c4ee68fe2f60699fd1e37",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T13:48:59.589Z"
+      "persisted_at": "2026-12-27T08:51:59.615Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -112035,9 +112035,9 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "7727431c322a5708e3cf5479b61178134aa2d3a35ba6a05cfc4915680da11d22",
+      "content_hash": "0b4a09e8edd6484d24a1e64f317509fc35661951b1d87ca348e9ca661486eefb",
       "domain_letter": "B",
-      "persisted_at": "2026-12-24T13:49:09.179Z"
+      "persisted_at": "2026-12-27T08:56:44.318Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings",
@@ -112047,9 +112047,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for cilium-cilium-learnings",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "33b9013529c0d1198bb0bdc758f4e99169aedc25050443c2847897d77eea2224",
+      "content_hash": "b351f9b393116af1ff602c0c011e97d853527c12a9b3180377e92c96ae7967ba",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T13:49:09.590Z"
+      "persisted_at": "2026-12-27T08:56:44.743Z"
     },
     "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394": {
       "item_id": "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394",
@@ -215574,8 +215574,8 @@
       "slug": "cilium-cilium",
       "platform": "github",
       "source_url": "https://github.com/cilium/cilium",
-      "source_version": "7fd225f7",
-      "content_hash": "456741ac20732df0d3e202e1d36c1abde285a33e1398cbcd88e3d6100096cce3",
+      "source_version": "a6620aa8",
+      "content_hash": "e7159d1aa212099fe1c2c6d968ea0de50614ec241902de40c20e42f77a2a2d33",
       "dossier_path": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "promoted_rules": [
@@ -216025,7 +216025,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T13:48:57.450Z",
+      "verified_at": "2026-12-27T08:51:57.709Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236428,7 +236428,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Venastine-Research/Xing4.0-29B-A4B-GGUF",
       "source_version": "hf-venastine-research-xing4.0-29b-a4b-gguf",
-      "content_hash": "ee6c00daf89ef51da902f18505347bf08c6350f249d3199ada23fc4ae1c5e990",
+      "content_hash": "236f839e3b764de8838e015baafa81ee593cbecea1cf93477f3dca541a31e8a4",
       "dossier_path": "07_PROJECT_LEARNING/hf-venastine-research-xing4.0-29b-a4b-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-venastine-research-xing4.0-29b-a4b-gguf-learnings.md",
       "promoted_rules": [],
@@ -236437,7 +236437,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T14:13:55.986Z",
+      "verified_at": "2026-12-27T08:51:42.358Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236454,9 +236454,9 @@
       "title": "Research & Knowledge Intelligence: Venastine-Research/Xing4.0-29B-A4B-GGUF Core Invariants",
       "repository": "Venastine-Research/Xing4.0-29B-A4B-GGUF",
       "source_version": "hf-venastine-research-xing4.0-29b-a4b-gguf",
-      "content_hash": "807e1af291cd5c9305b9ec6b2141a0f9f2736cfa451dc3780b20e64478127dd7",
+      "content_hash": "ea9af5c38fe349a8c85eac2fafe59d1bc8765d9bb35f19c883fb8c56003b16ad",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T14:13:57.061Z"
+      "persisted_at": "2026-12-27T08:51:43.349Z"
     },
     "learn-github-helixdb-helix-db": {
       "learning_id": "learn-github-helixdb-helix-db",
@@ -236664,9 +236664,9 @@
       "title": "Research & Knowledge Intelligence: hf-venastine-research-xing4.0-29b-a4b-gguf-learnings Core Invariants",
       "repository": "hf-venastine-research-xing4.0-29b-a4b-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "ed290d03360e48cd41ccc3b04d8b86129455e20147eb884f3c89befe24f3c3a0",
+      "content_hash": "5c3b571b604b776a8ae5e990ff178be1fd7140cd639285a35532c8db4cfa0ecd",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T14:14:31.425Z"
+      "persisted_at": "2026-12-27T08:56:40.537Z"
     },
     "candidate_directive-docs-fix-audit-findings-across-helixdb-cloud-cli-and-foundry": {
       "item_id": "candidate_directive-docs-fix-audit-findings-across-helixdb-cloud-cli-and-foundry",
@@ -239697,8 +239697,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "c3a4cea1",
-      "content_hash": "5cd06ab9529ac01d3483d09a7ae956413a37081763a00f09a732d7efae8626d0",
+      "source_version": "fe06cb46",
+      "content_hash": "0ca9994dac48cac3697630d9e7e2693da05d2989e76496b0caa04a2a1da8afd1",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -240751,6 +240751,21 @@
           "number": 16129,
           "title": "Add ARC dataset for puzzle d23f8c26",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16135,
+          "title": "Multi-Argument Weak-Identity Trie Memoization",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16136,
+          "title": "Microtask-Chained Promise Serializer for HTTP/IPC Gateways",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16137,
+          "title": "Explicit Defensive Fail-Fast Tool Discovery Handshake",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -240758,7 +240773,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T07:21:44.922Z",
+      "verified_at": "2026-12-27T08:56:33.196Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240812,10 +240827,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "c3a4cea1",
-      "content_hash": "dbc9047e5724a2fb478ad2e67725b5995efd7dea9022d87e94f6e6620d95fdb9",
+      "source_version": "fe06cb46",
+      "content_hash": "33daf239e1b47a5f71829d42e963590c65ff61fa060ab9898a1fb03a58b61f36",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T07:21:47.481Z"
+      "persisted_at": "2026-12-27T08:56:36.761Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -242505,9 +242520,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "4bd2d39c27b1321757c38ea609c6b3440d9a32e9c95b065c39a284e64be00acb",
+      "content_hash": "043bb389c2fcf8277188c95fab29c87ff80a28b9b1aacb9db3a432a004e28bed",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T07:21:55.390Z"
+      "persisted_at": "2026-12-27T08:57:23.912Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -243086,10 +243101,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "c3a4cea1",
-      "content_hash": "a4c376e03cd0d4300b4186a7a1ef6096c28cb10c2c88056cecd07d6232961007",
+      "source_version": "fe06cb46",
+      "content_hash": "f45dfb74a4ee7b3092b060767cc9fee37f081471b4a229d9a08554b97acacb53",
       "domain_letter": "H",
-      "persisted_at": "2026-12-27T07:21:46.562Z"
+      "persisted_at": "2026-12-27T08:56:35.628Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -243111,9 +243126,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "6fe57686425c7198ad5e9e0f6c9e649695f1e43b5d5f68b82037d3793d0dec46",
+      "content_hash": "785fd0e33523631d2418f17e0fd7baf20926d18b8285ff426a90f152ae91faa6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-27T07:21:54.537Z"
+      "persisted_at": "2026-12-27T08:57:21.166Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -281086,13 +281101,13 @@
       "item_id": "candidate_directive-update-cilium-runtime-builder",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-A2AE-update-cilium-runtime-builder.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-0KMZ-update-cilium-runtime-builder.md",
       "title": "update cilium-{runtime,builder}",
       "repository": "cilium/cilium",
-      "source_version": "900caa80",
-      "content_hash": "ed729534362e6ada54f6c7037019ff33cfb2c00a1a9932f8912b3e9623426cc2",
+      "source_version": "a6620aa8",
+      "content_hash": "1d5d60b2bc9c313815e08f756ab88c5d84310adb3df0a65760639a405f591f84",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T14:27:33.783Z"
+      "persisted_at": "2026-12-27T08:51:58.716Z"
     },
     "learn-github-weaviate-weaviate": {
       "learning_id": "learn-github-weaviate-weaviate",
@@ -346011,10 +346026,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/nucleoidai-nucleoid-agent-contract-nucleoidai-nucleoid-autonomous-specialist-per.md",
       "title": "Agent Contract: NucleoidAI/Nucleoid Autonomous Specialist Persona",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "d954a592",
-      "content_hash": "b592580935e88e659be7760bedd74f43afa6e4efb3d089a061340d24efadaa06",
+      "source_version": "fe06cb46",
+      "content_hash": "f0cb17a45125bf73f56a4fac3029b519089df7177d9ee63d1f3e1351a9ea6b4d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T01:40:39.873Z"
+      "persisted_at": "2026-12-27T08:56:36.371Z"
     },
     "agent_contract-agent-contract-nucleoidai-nucleoid-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-nucleoidai-nucleoid-learnings-autonomous-specialist-persona",
@@ -346024,9 +346039,9 @@
       "title": "Agent Contract: nucleoidai-nucleoid-learnings Autonomous Specialist Persona",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "4f3e92f9d5fd72b0ad8775aff33c88f9f32e064af7b439977866dc4a0bd06f29",
+      "content_hash": "65a528995739599f3c67b6be45c979fbf77831e5e77c17b6f28d3c226d2b5718",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T01:40:54.700Z"
+      "persisted_at": "2026-12-27T08:57:23.499Z"
     },
     "rule-9878": {
       "learning_id": "rule-9878",
@@ -350075,13 +350090,13 @@
       "item_id": "candidate_directive-images-update-cilium-runtime-builder",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-AKCZ-images-update-cilium-runtime-builder.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-6ONT-images-update-cilium-runtime-builder.md",
       "title": "images: update cilium-{runtime,builder}",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "b2bb41ba1cb4ee234e1f34c2cc4f7ea2261df668ad3adbaa436c80718b42c740",
+      "content_hash": "211d4b689b440b81f1a611e0eb290570b1cd41f64a78bbd077afbaf7fc6bf68e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T14:27:57.204Z"
+      "persisted_at": "2026-12-27T08:56:43.865Z"
     },
     "rule-9965": {
       "learning_id": "rule-9965",
@@ -376373,10 +376388,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "c3a4cea1",
-      "content_hash": "aee70bb6e6eb578812093e512eea1af511b841d517b7da1b490f19c64e749ef9",
+      "source_version": "fe06cb46",
+      "content_hash": "56b95e73fa88c9be792cbf375277f9483de8f156d9868bde700abd57ac358a73",
       "domain_letter": "H",
-      "persisted_at": "2026-12-27T07:21:47.049Z"
+      "persisted_at": "2026-12-27T08:56:36.053Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -546777,9 +546792,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "6fbb1c4edc688fa4943f3b6c098d8408d5142c45b59a436a27dba5dade2cd4a2",
+      "content_hash": "05755b4518c56b06c1ec7c42e3993c07325e3952b7b672fe5243c81ad386dd88",
       "domain_letter": "H",
-      "persisted_at": "2026-12-27T07:21:54.985Z"
+      "persisted_at": "2026-12-27T08:57:21.624Z"
     },
     "learn-github-zseven-w-op-studio": {
       "learning_id": "learn-github-zseven-w-op-studio",
@@ -585458,6 +585473,84 @@
       "content_hash": "fea17bc577cef82baf5e2dffa297bbead170b891667012ef4ed1eae2ce798958",
       "domain_letter": "G",
       "persisted_at": "2026-12-27T08:25:08.336Z"
+    },
+    "rule-16135": {
+      "learning_id": "rule-16135",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16135,
+      "title": "Multi-Argument Weak-Identity Trie Memoization",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "fe06cb46",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-27T08:56:33.196Z"
+    },
+    "rule-16136": {
+      "learning_id": "rule-16136",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16136,
+      "title": "Microtask-Chained Promise Serializer for HTTP/IPC Gateways",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "fe06cb46",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-27T08:56:33.196Z"
+    },
+    "rule-16137": {
+      "learning_id": "rule-16137",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16137,
+      "title": "Explicit Defensive Fail-Fast Tool Discovery Handshake",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "fe06cb46",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-27T08:56:33.196Z"
+    },
+    "candidate_directive-multi-argument-weak-identity-trie-memoization": {
+      "item_id": "candidate_directive-multi-argument-weak-identity-trie-memoization",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7GB0-multi-argument-weak-identity-trie-memoization.md",
+      "title": "Multi-Argument Weak-Identity Trie Memoization",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "deeeb28aaa6aaeef4d05b160c4dffa9bc6f5e790d28582e7b5c137f5a56fffde",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-27T08:57:19.694Z"
+    },
+    "candidate_directive-microtask-chained-promise-serializer-for-http-ipc-gateways": {
+      "item_id": "candidate_directive-microtask-chained-promise-serializer-for-http-ipc-gateways",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7GB1-microtask-chained-promise-serializer-for-http-ipc-gateways.md",
+      "title": "Microtask-Chained Promise Serializer for HTTP/IPC Gateways",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "88037a308fe134e148b5f171fa5ee183d0340aa8197c0cf1ac36a928620e0f30",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-27T08:57:20.177Z"
+    },
+    "candidate_directive-explicit-defensive-fail-fast-tool-discovery-handshake": {
+      "item_id": "candidate_directive-explicit-defensive-fail-fast-tool-discovery-handshake",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7GB1-explicit-defensive-fail-fast-tool-discovery-handshake.md",
+      "title": "Explicit Defensive Fail-Fast Tool Discovery Handshake",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5835e79c8c510d44ab4d9c04aaf1d264f7302437110285fe8eb7079c6aed8127",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-27T08:57:20.622Z"
     }
   },
   "ai-builder-brain": {

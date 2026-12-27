@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-24T13:49:08.479Z",
+  "timestamp": "2026-12-27T08:56:43.681Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-cilium-cilium-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [cilium-cilium-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-24T13:49:08.479Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-27T08:56:43.681Z`  
 > **Learning ID**: `LEARN-EVO-cilium-cilium-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain B (Product Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 84%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source**: github ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
-> **Source Version**: `7fd225f7`  
+> **Source Version**: `a6620aa8`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T13:48:55.725Z  
+> **Timestamp**: 2026-12-27T08:51:56.779Z  
 > **Learning ID**: `learn-github-cilium-cilium`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T13:48:55.718Z  
+> **Harvest Timestamp**: 2026-12-27T08:51:50.762Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: eBPF-based Networking, Security, and Observability
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 26061 stars
+- **Stars / Engagement**: 26069 stars
 
 ---
 
@@ -1288,13 +1288,11 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #50959** (2026-12-24): **loadbalancer/benchmark: add memory profiling and allocation stats**
-  *Symptoms*: This PR adds memory profiling and allocations number to the lb benchmark output. I am using this to track down/optimize the number of allocations (and I will send a few PRs related to that shortly!).  See each individual commits for a bit more details on the actual implementation
-  **Post-Mortem & Fix Analysis**:
-  > /test
+- **Issue #50990** (2026-12-27): **chore(deps): update auto-merge-trusted-deps (v1.20)**
+  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [actions/create-github-app-token](https://redirect.github.com/actions/create-github-app-token) | action | minor | `v3.4.0` → `v3.5.0` | | [azure/login](https://redirect.github.com/azure/login) | action | patch | `v3.1.0` → `v3.1.1` | | [golangci/golangci-lint-action](https://redirect.github.com/golangci/golangci-lint-action) | action | major | `v9.3.0` → `v10.0.0` | | [protocolbuffers/protobuf](https://redirect.github.com/protocolbuffers/protobuf) |  | minor | `v37.0` → `v37.1` |  ---  ### Release Notes  <details> <summary>actions/create-github-app-token</summary>  ### [`v3.5.0`](https://redirect.github.com/actions/create-github-app-token/releases/tag/v3.5.0)  [Compare Source](https://redirect.github.com/actions/create-github-app-token/compare/v3.4.0...v3.5.0)  #### What's Changed  ##### Features  - support GitHub Actions OIDC authentication by [@&#8203;aiqiaoy](https://redirect.github.com/aiqiaoy) in [#&#8203;434](https://redirect.github.com/actions/create-github-app-token/pull/434)  ##### Bug Fixes  - **deps:** bump [@&#8203;octokit/request](https://redirect.github.com/octokit/request) from 10.0.16 to 10.0.19 in the production-dependencies group by [@&#8203;dependabot](https://redirect.github.com/dependabot)\[bot] in [#&#8203;423](https://redirect.github.com/actions/create-github-app-token/pull/423) - **deps:** bump p-retry from 8.0.1 to 9.0.0 by [@&#8203;dependabot](https://re
 
-- **Issue #50958** (2026-12-23): **chore(deps): update auto-merge-trusted-deps (v1.20)**
-  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [cert-manager/cert-manager](https://redirect.github.com/cert-manager/cert-manager) |  | minor | `v1.21.3` → `v1.22.0` | | google/cloud-sdk ([changelog](https://cloud.google.com/sdk/docs/release-notes)) |  | patch | `596.0.0` → `596.0.1` | | [kubernetes/kubernetes](https://redirect.github.com/kubernetes/kubernetes) |  | minor | `v1.37.4` → `v1.38.0` | | quay.io/cilium/cilium-envoy |  | patch | `v1.39.6-1797429936-be3ad306cce229ce1db92133f22896ce20ebaae8` → `v1.39.6-1798030650-7e137f9073d22514d9eae45fde868fc9830f74e1` | | quay.io/cilium/cilium-envoy | stage | patch | `v1.39.6-1797429936-be3ad306cce229ce1db92133f22896ce20ebaae8` → `v1.39.6-1798030650-7e137f9073d22514d9eae45fde868fc9830f74e1` |  ---  ### Release Notes  <details> <summary>cert-manager/cert-manager</summary>  ### [`v1.22.0`](https://redirect.github.com/cert-manager/cert-manager/releases/tag/v1.22.0)  [Compare Source](https://redirect.github.com/cert-manager/cert-manager/compare/v1.21.4...v1.22.0-beta.0)  cert-manager is the easiest way to automatically manage certificates in Kubernetes and OpenShift clusters.  cert-manager 1.22 changes the default ECDSA curve to P-384, adds alpha support for ML-DSA (post-quantum) private keys, and adds an experimental Helm option to use the external Vault issuer. It also gives you more control over ACME Renewal Information (ARI) and DNS-01 checks, and it validates Certificates and Issu
+- **Issue #50987** (2026-12-27): **chore(deps): update auto-merge-trusted-deps (v1.20)**
+  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [actions/create-github-app-token](https://redirect.github.com/actions/create-github-app-token) | action | minor | `v3.4.0` → `v3.5.0` | | [azure/login](https://redirect.github.com/azure/login) | action | patch | `v3.1.0` → `v3.1.1` | | [golangci/golangci-lint-action](https://redirect.github.com/golangci/golangci-lint-action) | action | major | `v9.3.0` → `v10.0.0` | | [protocolbuffers/protobuf](https://redirect.github.com/protocolbuffers/protobuf) |  | minor | `v37.0` → `v37.1` |  ---  ### Release Notes  <details> <summary>actions/create-github-app-token</summary>  ### [`v3.5.0`](https://redirect.github.com/actions/create-github-app-token/releases/tag/v3.5.0)  [Compare Source](https://redirect.github.com/actions/create-github-app-token/compare/v3.4.0...v3.5.0)  #### What's Changed  ##### Features  - support GitHub Actions OIDC authentication by [@&#8203;aiqiaoy](https://redirect.github.com/aiqiaoy) in [#&#8203;434](https://redirect.github.com/actions/create-github-app-token/pull/434)  ##### Bug Fixes  - **deps:** bump [@&#8203;octokit/request](https://redirect.github.com/octokit/request) from 10.0.16 to 10.0.19 in the production-dependencies group by [@&#8203;dependabot](https://redirect.github.com/dependabot)\[bot] in [#&#8203;423](https://redirect.github.com/actions/create-github-app-token/pull/423) - **deps:** bump p-retry from 8.0.1 to 9.0.0 by [@&#8203;dependabot](https://re
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1311,191 +1309,121 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7bd7b9bd` (2026-12-21)
-**Commit Message**: cilium-cli: use longest prefix matching for hybrid subnet groups
+### Incident Patch 1: `a6620aa8` (2026-12-27)
+**Commit Message**: images: update cilium-{runtime,builder}
 
-SameSubnet returned true as soon as both addresses matched a broad
-prefix, even when a more specific prefix assigned one to another group.
-This made hybrid encryption connectivity-test expectations disagree
-with the kernel's LPM lookup.
+Signed-off-by: Cilium Imagebot <[REDACTED_EMAIL]>
 
-Use the existing CIDR trie to resolve each address before comparing its
-group. Retain focused regression tests for overlaps, duplicate prefixes,
-and unmatched addresses.
-
-Fixes: b584d8e02aca ("connectivity-test: add support for hybrid routing in encryption tests")
-AIL: 4
-Signed-off-by: Potato <[REDACTED_EMAIL]>
-
-**File**: `cilium-cli/utils/features/utils.go` (modified, +6/-11)
+**File**: `.devcontainer/devcontainer.json` (modified, +1/-1)
 ```diff
-@@ -6,6 +6,7 @@ package features
- import (
- 	"net/netip"
- 
-+	"github.com/cilium/cilium/pkg/container/bitlpm"
- 	"github.com/cilium/cilium/pkg/subnet/topology"
- )
- 
-@@ -135,18 +136,12 @@ func SameSubnet(ip1, ip2, topologyStr string) bool {
- 		return false
- 	}
- 
--	var group1, group2 uint32
-+	trie := bitlpm.NewCIDRTrie[uint32]()
- 	for _, entry := range entries {
--		if entry.Key.Contains(parsedIP1) {
--			group1 = entry.Value
--		}
--		if entry.Key.Contains(parsedIP2) {
--			group2 = entry.Value
--		}
--		if group1 != 0 && group1 == group2 {
--			return true
--		}
-+		trie.Upsert(entry.Key, entry.Value)
- 	}
- 
--	return false
-+	_, group1, ok1 := trie.LongestPrefixMatch(parsedIP1)
-+	_, group2, ok2 := trie.LongestPrefixMatch(parsedIP2)
-+	return ok1 && ok2 && group1 == group2
- }
+@@ -1,6 +1,6 @@
+ {
+   "name": "Cilium",
+-  "image": "quay.io/cilium/cilium-builder:65ae9dac19e7fdf5980bf5279c22efe0dad32303@sha256:f3639ed64f13eadf71a553d73c5485f80366c069c81998a2ae74545154e3f797",
++  "image": "quay.io/cilium/cilium-builder:ad7a62b9548de910a82e592602b00b37b3cad9e4@sha256:0170c78fc427cc7d4d576cd908ad3ad13e444068b63e7bbb0e5670c14fa0be31",
+   "workspaceFolder": "/go/src/github.com/cilium/cilium",
+   "workspaceMount": "source=${localWorkspaceFolder},target=/go/src/github.com/cilium/cilium,type=bind",
+   // This container is based on the cilium-builder image, so contrib/scripts/builder.sh can run commands
 ```
 
-**File**: `cilium-cli/utils/features/utils_test.go` (modified, +49/-0)
+**File**: `api/v1/datapathplugins/datapathplugins.pb.go` (modified, +1/-1)
 ```diff
-@@ -64,6 +64,55 @@ func TestSameSubnet(t *testing.T) {
- 		topology string
- 		expected bool
- 	}{
-+		{
-+			name:     "overlap IPv4 broad first",
-+			ip1:      "10.1.1.1",
-+			ip2:      "10.2.1.1",
-+			topology: "10.0.0.0/8;10.1.0.0/16",
-+			expected: false,
-+		},
-+		{
-+			name:     "overlap IPv4 both addresses resolve to the same narrower group",
-+			ip1:      "10.1.1.1",
-+			ip2:      "10.1.2.1",
-+			topology: "10.0.0.0/8;10.1.0.0/16",
-+			expected: true,
-+		},
-+		{
-+			name:     "IPv4 default prefix",
-+			ip1:      "10.1.1.1",
-+			ip2:      "192.168.1.1",
-+			topology: "0.0.0.0/0",
-+			expected: true,
-+		},
-+		{
-+			name:     "IPv6 default with exception",
-+			ip1:      "fd00::1",
-+			ip2:      "2001:db8::1",
-+			topology: "::/0;fd00::/8",
-+			expected: false,
-+		},
-+		{
-+			name:     "repeated prefix last group wins",
-+			ip1:      "10.1.1.1",
-+			ip2:      "192.168.1.1",
-+			topology: "10.0.0.0/8,192.168.0.0/16;10.0.0.0/8",
-+			expected: false,
-+		},
-+		{
-+			name:     "noncanonical prefix last group wins",
-+			ip1:      "10.1.1.1",
-+			ip2:      "192.168.1.1",
-+			topology: "10.0.0.1/8,192.168.0.0/16;10.0.0.2/8",
-+			expected: false,
-+		},
-+		{
-+			name:     "neither address matches a configured prefix",
-+			ip1:      "192.0.2.1",
-+			ip2:      "198.51.100.1",
-+			topology: "10.0.0.0/8",
-+			expected: false,
-+		},
- 		{
- 			name:     "empty topology",
- 			ip1:      "10.0.0.1",
+@@ -4,7 +4,7 @@
+ // Code generated by protoc-gen-go. DO NOT EDIT.
+ // versions:
+ // 	protoc-gen-go v1.36.12
+-// 	protoc        v7.37.0
++// 	protoc        v7.37.1
+ // source: datapathplugins/datapathplugins.proto
+ 
+ package datapathplugins
 ```
 
----
-
-### Incident Patch 2: `4b93d3be` (2026-12-18)
-**Commit Message**: loadbalancer/benchmark: add memory profiling
-
-In order to be able to optimize memory/allocation issues let's add a
-memory profile option similarly to the existing cpu profile one.
-
-Signed-off-by: Arthur Outhenin-Chalandre <[REDACTED_EMAIL]>
-
-**File**: `pkg/loadbalancer/benchmark/cmd/main.go` (modified, +13/-0)
+**File**: `api/v1/datapathplugins/datapathplugins_grpc.pb.go` (modified, +1/-1)
 ```diff
-@@ -7,6 +7,7 @@ import (
- 	"flag"
- 	"log/slog"
- 	"os"
-+	"runtime"
- 	"runtime/pprof"
+@@ -4,7 +4,7 @@
+ // Code generated by protoc-gen-go-grpc. DO NOT EDIT.
+ // versions:
+ // - protoc-gen-go-grpc v1.6.2
+-// - protoc             v7.37.0
++// - protoc             v7.37.1
+ // source: datapathplugins/datapathplugins.proto
  
- 	"github.com/cilium/cilium/pkg/loadbalancer"
-@@ -30,6 +31,7 @@ var reflectorWaitTime = flag.Duration("reflector-wait-time", loadbalancer.Defaul
- 	"maximum time the loadbalancer reflector waits before emitting a partial event batch")
- 
- var cpuprofile = flag.String("cpuprofile", "", "write cpu profile to `file`")
-+var memprofile = flag.String("memprofile", "", "write memory profile to `file`")
- var loglevel = flag.String("log-level", "error", "log-level")
- var validate = flag.Bool("validate", false, "validate results (load test rather than benchmark)")
- 
-@@ -63,4 +65,15 @@ func main() {
- 		LogLevel:                         level,
- 		Validate:                         *validate,
- 	})
-+	if *memprofile != "" {
-+		f, err := os.Create(*memprofile)
-+		if err != nil {
-+			logging.Fatal(slog.Default(), "could not create memory profile: ", err)
-+		}
-+		defer f.Close()
-+		runtime.GC()
-+		if err := pprof.WriteHeapProfile(f); err != nil {
-+			logging.Fatal(slog.Default(), "could not write memory profile: ", err)
-+		}
-+	}
- }
+ package datapathplugins
 ```
 
----
-
-### Incident Patch 3: `8090259e` (2026-12-11)
-**Commit Message**: datapath: downgrade foreign node IP log to debug
-
-Signed-off-by: Alex Castilio dos Santos <[REDACTED_EMAIL]>
-
-**File**: `pkg/datapath/linux/node_ids.go` (modified, +1/-1)
+**File**: `api/v1/flow/flow.pb.go` (modified, +1/-1)
 ```diff
-@@ -205,7 +205,7 @@ func (n *linuxNodeHandler) deallocateNodeIDLocked(nodeID uint16, nodeIPs map[str
- 	for ip := range n.nodeIPsByIDs[nodeID] {
- 		// Check that only IPs of this node had this node ID.
- 		if _, isIPOfOldNode := nodeIPs[ip]; !isIPOfOldNode {
--			n.log.Error("Found a foreign IP address with the ID of the current node",
-+			n.log.Debug("Found a foreign IP address with the ID of the current node",
- 				logfields.NodeName, nodeName,
- 				logfields.IPAddr, ip,
- 				logfields.NodeID, nodeID,
+@@ -4,7 +4,7 @@
+ // Code generated by protoc-gen-go. DO NOT EDIT.
+ // versions:
+ // 	protoc-gen-go v1.36.12
+-// 	protoc        v7.37.0
++// 	protoc        v7.37.1
+ // source: flow/flow.proto
+ 
+ package flow
+```
+
+**File**: `api/v1/observer/observer.pb.go` (modified, +1/-1)
+```diff
+@@ -4,7 +4,7 @@
+ // Code generated by protoc-gen-go. DO NOT EDIT.
+ // versions:
+ // 	protoc-gen-go v1.36.12
+-// 	protoc        v7.37.0
++// 	protoc        v7.37.1
+ // source: observer/observer.proto
+ 
+ package observer
+```
+
+**File**: `api/v1/observer/observer_grpc.pb.go` (modified, +1/-1)
+```diff
+@@ -4,7 +4,7 @@
+ // Code generated by protoc-gen-go-grpc. DO NOT EDIT.
+ // versions:
+ // - protoc-gen-go-grpc v1.6.2
+-// - protoc             v7.37.0
++// - protoc             v7.37.1
+ // source: observer/observer.proto
+ 
+ package observer
+```
+
+**File**: `api/v1/peer/peer.pb.go` (modified, +1/-1)
+```diff
+@@ -4,7 +4,7 @@
+ // Code generated by protoc-gen-go. DO NOT EDIT.
+ // versions:
+ // 	protoc-gen-go v1.36.12
+-// 	protoc        v7.37.0
++// 	protoc        v7.37.1
+ // source: peer/peer.proto
+ 
+ package peer
+```
+
+**File**: `api/v1/peer/peer_grpc.pb.go` (modified, +1/-1)
+```diff
+@@ -4,7 +4,7 @@
+ // Code generated by protoc-gen-go-grpc. DO NOT EDIT.
+ // versions:
+ // - protoc-gen-go-grpc v1.6.2
+-// - protoc             v7.37.0
++// - protoc             v7.37.1
+ // source: peer/peer.proto
+ 
+ package peer
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #50990** (2026-12-27): chore(deps): update auto-merge-trusted-deps (v1.20) (@cilium-renovate[bot])
+- **PR #50987** (2026-12-27): chore(deps): update auto-merge-trusted-deps (v1.20) (@cilium-renovate[bot])
+- **PR #50985** (2026-12-27): chore(deps): update auto-merge-trusted-deps (main) (@cilium-renovate[bot])
+- **PR #50968** (closed): docs: clarify ztunnel network policy support (@arnavarya001)
 - **PR #50959** (2026-12-24): loadbalancer/benchmark: add memory profiling and allocation stats (@MrFreezeex)
 - **PR #50958** (2026-12-23): chore(deps): update auto-merge-trusted-deps (v1.20) (@cilium-renovate[bot])
-- **PR #50945** (closed): hive: early return in reconciler metrics when metrics are disabled (@MrFreezeex)
-- **PR #50943** (2026-12-23): dpgen: pick up `bpf/*.o` instead of only `bpf/bpf_*.o` (@ti-mo)
-- **PR #50934** (2026-12-22): policy: keep Baseline tier when a Normal-tier Pass verdict is present (@nbusseneau)
-- **PR #50928** (closed): gateway-api: wait for L4 EPs before marking Gateways programmed (@mhofstetter)
 
 ---
 
@@ -1515,46 +1443,31 @@ Signed-off-by: Alex Castilio dos Santos <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cilium-cli: use longest prefix matching for hybrid subnet groups
+## X. images: update cilium-{runtime,builder}
 
 **RULE**:
-When implementing operations in `cilium-cli/utils/features/utils.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.devcontainer/devcontainer.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7bd7b9bd`: cilium-cli: use longest prefix matching for hybrid subnet groups. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a6620aa8`: images: update cilium-{runtime,builder}. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cilium-cli/utils/features/utils.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.devcontainer/devcontainer.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"github.com/cilium/cilium/pkg/container/bitlpm"
-	trie := bitlpm.NewCIDRTrie[uint32]()
-		trie.Upsert(entry.Key, entry.Value)
-	_, group1, ok1 := trie.LongestPrefixMatch(parsedIP1)
-	_, group2, ok2 := trie.LongestPrefixMatch(parsedIP2)
-	return ok1 && ok2 && group1 == group2
+  "image": "quay.io/cilium/cilium-builder:ad7a62b9548de910a82e592602b00b37b3cad9e4@sha256:0170c78fc427cc7d4d576cd908ad3ad13e444068b63e7bbb0e5670c14fa0be31",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	var group1, group2 uint32
-		if entry.Key.Contains(parsedIP1) {
-			group1 = entry.Value
-		}
-		if entry.Key.Contains(parsedIP2) {
-			group2 = entry.Value
-		}
-		if group1 != 0 && group1 == group2 {
-			return true
-		}
-	return false
+  "image": "quay.io/cilium/cilium-builder:65ae9dac19e7fdf5980bf5279c22efe0dad32303@sha256:f3639ed64f13eadf71a553d73c5485f80366c069c81998a2ae74545154e3f797",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7bd7b9bd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a6620aa8` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

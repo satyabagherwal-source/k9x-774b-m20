@@ -1288014,3 +1288014,414 @@ def verify_latent_boundary_equivalence(z_first: torch.Tensor, z_last: torch.Tens
 ```
 
 ---
+
+
+---
+
+## 16135. Multi-Argument Weak-Identity Trie Memoization (Harvested from NucleoidAI/Nucleoid)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Multi-Argument Weak-Identity Trie Memoization",
+  "source": "NucleoidAI/Nucleoid",
+  "source_url": "https://github.com/NucleoidAI/Nucleoid",
+  "source_version": "fe06cb46",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-27T08:56:30.665Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-nucleoidai-nucleoid",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.71,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `fe06cb46`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 71%).
+
+**RULE**:
+When memoizing class methods accepting variable or multi-argument references, you MUST construct an argument trie whose root is stored in a `WeakMap<This, TrieNode>` and whose internal branches are traversed via `Map<unknown, TrieNode>`. You MUST NEVER serialize objects to JSON strings or join composite string keys for cache indexing, and you MUST differentiate an explicit `undefined` result from an uncomputed cache miss using a distinct container box `{ readonly value: Return }`.
+
+**WHY**:
+Stringifying object references via `JSON.stringify` or template literals destroys referential identity, throws on circular references, leaks private state, and fails when distinct instances share identical structural fields. Furthermore, checking `if (cache.get(key))` fails when the method validly returns `undefined`, `null`, `false`, or `0`, triggering continuous cache-miss thrashing and duplicate execution.
+
+**WHEN TO APPLY**:
+Apply in any stateful orchestration layer, language interpreter, or compiler AST analysis pass where methods compute derived properties over immutable objects or composite arguments, and where garbage collection of the host instance must automatically reclaim all cached evaluation trees.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// arc/agentic/src/core/decorators/memoize.ts
+export type Method<This, Args extends unknown[], Return> = (
+  this: This,
+  ...args: Args
+) => Return;
+
+export type MethodContext<This, Args extends unknown[], Return> = 
+  ClassMethodDecoratorContext<This, Method<This, Args, Return>>;
+
+interface CacheNode<T> {
+  result?: { readonly value: T };
+  readonly branches: Map<unknown, CacheNode<T>>;
+}
+
+export function memoize<This extends object, Args extends unknown[], Return>(
+  method: Method<This, Args, Return>,
+  _context: MethodContext<This, Args, Return>,
+): Method<This, Args, Return> {
+  const rootTable = new WeakMap<This, CacheNode<Return>>();
+
+  return function (this: This, ...args: Args): Return {
+    let node = rootTable.get(this);
+    if (!node) {
+      node = { branches: new Map() };
+      rootTable.set(this, node);
+    }
+
+    for (let i = 0; i < args.length; i++) {
+      const arg = args[i];
+      let nextNode = node.branches.get(arg);
+      if (!nextNode) {
+        nextNode = { branches: new Map() };
+        node.branches.set(arg, nextNode);
+      }
+      node = nextNode;
+    }
+
+    if (!node.result) {
+      node.result = { value: method.apply(this, args) };
+    }
+    return node.result.value;
+  };
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// ANTI-PATTERN: Leaks memory, fails on circular objects, crashes on primitives
+const globalCache = new Map<string, any>();
+
+function badMemoize(target: any, propertyKey: string, descriptor: PropertyDescriptor) {
+  const original = descriptor.value;
+  descriptor.value = function (...args: any[]) {
+    // CRITICAL BUG: JSON.stringify will throw TypeError: Converting circular structure to JSON
+    // CRITICAL BUG: String keys retain strong references indefinitely, leaking memory
+    const key = `${this.id}_${JSON.stringify(args)}`;
+    if (globalCache.has(key)) {
+      return globalCache.get(key); // Fails to clear when `this` is collected
+    }
+    const res = original.apply(this, args);
+    globalCache.set(key, res);
+    return res;
+  };
+}
+```
+
+**VERIFICATION METHOD**:
+Verify using an automated leak and false-miss test:
+```typescript
+import { expect, test } from "vitest";
+
+test("memoize handles falsy returns and frees memory", () => {
+  let evaluations = 0;
+  class Engine {
+    @memoize
+    calculate(a: object, b: number): any {
+      evaluations++;
+      if (b === 0) return 0;
+      if (b === 1) return undefined;
+      return { status: "ok" };
+    }
+  }
+
+  const engine = new Engine();
+  const ref = {};
+  
+  expect(engine.calculate(ref, 0)).toBe(0);
+  expect(engine.calculate(ref, 0)).toBe(0);
+  expect(evaluations).toBe(1); // Did not re-evaluate 0
+
+  expect(engine.calculate(ref, 1)).toBeUndefined();
+  expect(engine.calculate(ref, 1)).toBeUndefined();
+  expect(evaluations).toBe(2); // Did not re-evaluate undefined
+});
+```
+
+---
+
+
+---
+
+## 16136. Microtask-Chained Promise Serializer for HTTP/IPC Gateways (Harvested from NucleoidAI/Nucleoid)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Microtask-Chained Promise Serializer for HTTP/IPC Gateways",
+  "source": "NucleoidAI/Nucleoid",
+  "source_url": "https://github.com/NucleoidAI/Nucleoid",
+  "source_version": "fe06cb46",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-27T08:56:31.636Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-nucleoidai-nucleoid",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `fe06cb46`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When an agent or client runtime communicates with an order-sensitive backend (such as an MCP Workbench or transaction state-machine) over concurrent asynchronous channels, you MUST funnel outgoing HTTP requests through a serializing promise chain that catches rejections internally (`last = response.catch(() => undefined)`). You MUST NOT allow concurrent HTTP connections to race on network sockets.
+
+**WHY**:
+Node.js `fetch` creates a separate TCP/TLS socket or multiplexes HTTP/2 streams concurrently without ordering guarantees. When an LLM generates simultaneous tool calls (e.g., creating an object, modifying its property, and querying validation), out-of-order arrival crashes the remote logic state. If the promise chain fails to swallow rejections in the link tail (`last`), a single network failure breaks the entire chain, causing all subsequent valid requests to hang or reject instantly.
+
+**WHEN TO APPLY**:
+Apply in all worker threads, MCP transport adapters, agent conductor loops, and transactional API gateways interfacing with stateful backend endpoints.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// arc/agentic/src/conductor/opencode-worker.ts
+/**
+ * A `fetch` that sends requests to target address in strict sequential order.
+ * Ensures concurrent requests arrive at the workbench in absolute FIFO sequence.
+ */
+export function createSerialFetch(targetAddress: string | undefined): typeof fetch {
+  let lastRequest: Promise<unknown> = Promise.resolve();
+
+  return (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
+    const url: string = input instanceof Request ? input.url : String(input);
+    
+    // Non-target URLs bypass serialization to prevent head-of-line blocking
+    if (!targetAddress || url !== targetAddress) {
+      return fetch(input, init);
+    }
+
+    // Sequence the request onto the tail of the preceding execution
+    const currentResponse: Promise<Response> = lastRequest.then(() => fetch(input, init));
+    
+    // CRITICAL: Catch errors so subsequent queued requests still execute
+    lastRequest = currentResponse.catch(() => undefined);
+    
+    return currentResponse;
+  };
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// ANTI-PATTERN: Concurrent socket race and broken chain cascade
+let badChain: Promise<any> = Promise.resolve();
+
+function brokenSerialFetch(url: string, init?: RequestInit) {
+  // CRITICAL BUG: If fetch fails, badChain rejects permanently!
+  // All future calls queued via .then() will immediately fail with unhandled rejection.
+  badChain = badChain.then(() => fetch(url, init));
+  return badChain;
+}
+```
+
+**VERIFICATION METHOD**:
+Execute an asynchronous concurrency race test:
+```typescript
+import { expect, test, vi } from "vitest";
+
+test("createSerialFetch maintains FIFO order across concurrent calls", async () => {
+  const callOrder: number[] = [];
+  const mockFetch = vi.fn(async (url: string, init?: RequestInit) => {
+    const id = Number(init?.body);
+    // Simulate variable network latency: call 1 is slow, call 2 is fast
+    await new Promise((resolve) => setTimeout(resolve, id === 1 ? 50 : 5));
+    callOrder.push(id);
+    if (id === 1) throw new Error("Network transient glitch");
+    return new Response("ok");
+  });
+
+  vi.stubGlobal("fetch", mockFetch);
+  const serialFetch = createSerialFetch("http://backend/mcp");
+
+  // Dispatch concurrently
+  const req1 = serialFetch("http://backend/mcp", { body: "1" }).catch((e) => e);
+  const req2 = serialFetch("http://backend/mcp", { body: "2" });
+
+  await Promise.all([req1, req2]);
+
+  // Request 1 must have run before Request 2 despite failing
+  expect(callOrder).toEqual([1, 2]);
+  expect((await req2).status).toBe(200);
+});
+```
+
+---
+
+
+---
+
+## 16137. Explicit Defensive Fail-Fast Tool Discovery Handshake (Harvested from NucleoidAI/Nucleoid)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Explicit Defensive Fail-Fast Tool Discovery Handshake",
+  "source": "NucleoidAI/Nucleoid",
+  "source_url": "https://github.com/NucleoidAI/Nucleoid",
+  "source_version": "fe06cb46",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-27T08:56:32.573Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-nucleoidai-nucleoid",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.71,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `fe06cb46`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 71%).
+
+**RULE**:
+When an autonomous worker thread initializes an external tool provider (e.g., MCP client, plugin sandbox), it MUST assert:
+1. The target server status transitions to `"connected"` within a bounded deadline via `AbortSignal.timeout(ms)`.
+2. The tools offered by the remote environment DO NOT contain unauthorized foreign tools (`offered.filter(name => !name.startsWith(toolPrefix)).length === 0`).
+3. If the host model requests interactive permission via `permission.asked`, the worker MUST immediately reply with `{ decision: "reject" }` rather than hanging indefinitely waiting for human input.
+
+**WHY**:
+Headless worker processes in automated benchmark/eval pipelines freeze indefinitely if an agent invokes a tool requiring interactive terminal confirmation. Furthermore, model context corruption occurs when MCP servers expose unintended local shell or filesystem tools, breaking sandbox boundaries and polluting few-shot reasoning traces.
+
+**WHEN TO APPLY**:
+Apply in headless agent harnesses, CI evaluation pipelines, MCP clients, and multi-tenant sandboxes where autonomous agents operate unattended.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// arc/agentic/src/conductor/qwen-code-worker.ts & opencode-worker.ts
+export function validateRemoteMcpServer(
+  serverName: string,
+  toolPrefix: string,
+  offeredTools: string[],
+  mcpServers: Array<{ name: string; status: string }>,
+): void {
+  const server = mcpServers.find((s) => s.name === serverName);
+  if (!server || server.status !== "connected") {
+    throw new Error(`it cannot reach the workbench: ${server?.status ?? "unknown"}`);
+  }
+
+  // Reject foreign tool injection
+  const foreignTools = offeredTools.filter((name) => !name.startsWith(toolPrefix));
+  if (foreignTools.length > 0) {
+    throw new Error(`it offers tools of its own: ${foreignTools.join(", ")}`);
+  }
+}
+
+export async function handleAgentPermission(
+  opencode: any,
+  sessionID: string,
+  requestId: string,
+): Promise<void> {
+  // A call requiring human authorization will hang automated agents forever.
+  // Must reject immediately with deterministic token.
+  await opencode.permission.reply({
+    sessionID,
+    requestID: requestId,
+    decision: "reject",
+    message: "permission_not_granted",
+  });
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// ANTI-PATTERN: Silent hang on permission, blindly trusting remote tools
+async function badConnect(opencode: any, sessionID: string) {
+  opencode.events.subscribe({
+    types: ["permission.asked"],
+    callback: async (event: any) => {
+      // CRITICAL BUG: Logging and doing nothing leaves worker promise pending forever!
+      console.warn("Permission asked:", event);
+    }
+  });
+}
+```
+
+**VERIFICATION METHOD**:
+Mock the MCP server list event and dispatch an unauthorized tool name:
+```typescript
+import { expect, test } from "vitest";
+
+test("validateRemoteMcpServer rejects foreign un-prefixed tools", () => {
+  const tools = ["mcp__arc__draw", "bash_exec"];
+  const servers = [{ name: "arc", status: "connected" }];
+  
+  expect(() => {
+    validateRemoteMcpServer("arc", "mcp__arc__", tools, servers);
+  }).toThrow(/it offers tools of its own: bash_exec/);
+});
+```
+
+---

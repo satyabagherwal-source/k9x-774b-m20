@@ -1075,8 +1075,8 @@
     "sourceUrl": "https://huggingface.co/Venastine-Research/Xing4.0-29B-A4B-GGUF",
     "sourceVersion": "hf-venastine-research-xing4.0-29b-a4b-gguf",
     "license": "Open-Source",
-    "contentHash": "ee6c00daf89ef51da902f18505347bf08c6350f249d3199ada23fc4ae1c5e990",
-    "lastHarvestedAt": "2026-12-24T14:13:56.490Z",
+    "contentHash": "236f839e3b764de8838e015baafa81ee593cbecea1cf93477f3dca541a31e8a4",
+    "lastHarvestedAt": "2026-12-27T08:51:42.882Z",
     "learningId": "learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf"
   },
   "hf-naiveai-naive-n0.5-flash": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "c3a4cea1",
+    "sourceVersion": "fe06cb46",
     "license": "Apache-2.0",
-    "contentHash": "5cd06ab9529ac01d3483d09a7ae956413a37081763a00f09a732d7efae8626d0",
-    "lastHarvestedAt": "2026-12-27T07:21:45.581Z",
+    "contentHash": "0ca9994dac48cac3697630d9e7e2693da05d2989e76496b0caa04a2a1da8afd1",
+    "lastHarvestedAt": "2026-12-27T08:56:33.699Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -3343,10 +3343,10 @@
     "repository": "cilium/cilium",
     "platform": "github",
     "sourceUrl": "https://github.com/cilium/cilium",
-    "sourceVersion": "7fd225f7",
+    "sourceVersion": "a6620aa8",
     "license": "Apache-2.0",
-    "contentHash": "456741ac20732df0d3e202e1d36c1abde285a33e1398cbcd88e3d6100096cce3",
-    "lastHarvestedAt": "2026-12-24T13:48:58.058Z",
+    "contentHash": "e7159d1aa212099fe1c2c6d968ea0de50614ec241902de40c20e42f77a2a2d33",
+    "lastHarvestedAt": "2026-12-27T08:51:58.249Z",
     "learningId": "learn-github-cilium-cilium"
   },
   "seekstorm-seekstorm": {
