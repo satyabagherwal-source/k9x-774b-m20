@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261224-72BO",
-    "timestamp": "2026-12-24T14:13:56.484Z",
-    "repository": "Venastine-Research/Xing4.0-29B-A4B-GGUF",
-    "learningId": "learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf",
-    "contentHash": "ee6c00daf89ef51da902f18505347bf08c6350f249d3199ada23fc4ae1c5e990",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-7LBH",
-    "timestamp": "2026-12-24T14:14:21.101Z",
-    "repository": "projectdiscovery/nuclei",
-    "learningId": "learn-github-projectdiscovery-nuclei",
-    "contentHash": "475e99fe4619a6a19af50021d26e3efb8b85cd76321d3cfa5ffa735d3088db0c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-7LDO",
-    "timestamp": "2026-12-24T14:14:21.180Z",
-    "repository": "arangodb/arangodb",
-    "learningId": "learn-github-arangodb-arangodb",
-    "contentHash": "909ef8b054fac5a92e9ad1524d59c3562912f4aa7112fd62db75fc9802ebce31",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261224-7OVU",
     "timestamp": "2026-12-24T14:14:25.722Z",
     "repository": "NucleoidAI/Nucleoid",
@@ -7490,6 +7445,51 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "3a65d9e056d6a6770db61a9e4513d25303b257d5a330a886cea5c9ae29e0f0e1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-XBRH",
+    "timestamp": "2026-12-27T04:37:30.701Z",
+    "repository": "openai/gpt-oss-120b",
+    "learningId": "learn-huggingface-openai-gpt-oss-120b",
+    "contentHash": "3e242c14f944c8a24c901d7e921a294a44ba78e804398c283bacf24e96b4e0b8",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-XDYG",
+    "timestamp": "2026-12-27T04:37:33.544Z",
+    "repository": "actix/actix-web",
+    "learningId": "learn-github-actix-actix-web",
+    "contentHash": "4b4086deab4d7f0ce7c27b950d657d8cd6186ec2a362a1b73f946eacf227385e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-XISV",
+    "timestamp": "2026-12-27T04:37:39.823Z",
+    "repository": "ZSeven-W/op-studio",
+    "learningId": "learn-github-zseven-w-op-studio",
+    "contentHash": "47278faaf38ed559c46a3a506e3d740a8769ccf90b6c18925e6a0bc34ece7fbd",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

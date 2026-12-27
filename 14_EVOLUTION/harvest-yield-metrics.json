@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T04:25:29.726Z",
-  "total_cycles_completed": 20751,
-  "total_learnings_persisted": 20751,
-  "total_rules_promoted": 17429,
+  "last_updated": "2026-12-27T04:37:39.833Z",
+  "total_cycles_completed": 20754,
+  "total_learnings_persisted": 20754,
+  "total_rules_promoted": 17431,
   "history": [
-    {
-      "timestamp": "2026-12-25T23:53:08.393Z",
-      "repository": "apple/foundationdb",
-      "learningId": "learn-github-apple-foundationdb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-25T23:53:11.373Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-26T00:08:08.502Z",
-      "repository": "Orange-OpenSource/hurl",
-      "learningId": "learn-github-orange-opensource-hurl",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-26T00:08:14.225Z",
       "repository": "prof18/feed-flow",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-27T04:25:29.726Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T04:37:30.711Z",
+      "repository": "openai/gpt-oss-120b",
+      "learningId": "learn-huggingface-openai-gpt-oss-120b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T04:37:33.554Z",
+      "repository": "actix/actix-web",
+      "learningId": "learn-github-actix-actix-web",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T04:37:39.833Z",
+      "repository": "ZSeven-W/op-studio",
+      "learningId": "learn-github-zseven-w-op-studio",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

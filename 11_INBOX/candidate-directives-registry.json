@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T04:25:43.218Z",
+  "last_updated": "2026-12-27T04:37:49.409Z",
   "directives": [
     {
       "id": "CD-001",
@@ -194887,6 +194887,50 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-2C9C32-add-arc-dataset-for-puzzle-49d1d64f.md",
       "staged_date": "2026-12-27"
+    },
+    {
+      "id": "CD-XE94",
+      "directive_title": "release WebSocket dispatcher slots when service futures panic",
+      "source_repo": "actix/actix-web",
+      "source_commit": "f5e1c513",
+      "staged_file": "11_INBOX/candidate-directives/CD-XE94-release-websocket-dispatcher-slots-when-service-futures-panic.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-27",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-XJ3V",
+      "directive_title": "show and drag the layer panel's scrollbars",
+      "source_repo": "ZSeven-W/op-studio",
+      "source_commit": "08571b93",
+      "staged_file": "11_INBOX/candidate-directives/CD-XJ3V-show-and-drag-the-layer-panel-s-scrollbars.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-27",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-XNQN",
+      "directive_title": "actix-http): release WebSocket dispatcher slots when service futures panic",
+      "source_repo": "actix-actix-web-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-XNQN-actix-http-release-websocket-dispatcher-slots-when-service-futures-panic.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-27",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-XQ74",
+      "directive_title": "panels): show and drag the layer panel's scrollbars",
+      "source_repo": "zseven-w-openpencil-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-XQ74-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-27",
+      "domain_letter": "K"
     }
   ]
 }

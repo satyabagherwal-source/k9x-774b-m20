@@ -22159,3 +22159,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-tongyi-mai-z-image-turbo` | `https://huggingface.co/Tongyi-MAI/Z-Image-Turbo` | `hf-tongyi-` | Multi-dimensional audit evidence | 2026-12-27T04:25:11.986Z |
 | `learn-github-kucherenko-jscpd` | `https://github.com/kucherenko/jscpd` | `21e20cf0` | Multi-dimensional audit evidence | 2026-12-27T04:25:14.553Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `768b477a` | Multi-dimensional audit evidence | 2026-12-27T04:25:29.719Z |
+| `learn-huggingface-openai-gpt-oss-120b` | `https://huggingface.co/openai/gpt-oss-120b` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-27T04:37:30.705Z |
+| `learn-github-actix-actix-web` | `https://github.com/actix/actix-web` | `f5e1c513` | Multi-dimensional audit evidence | 2026-12-27T04:37:33.548Z |
+| `learn-github-zseven-w-op-studio` | `https://github.com/ZSeven-W/openpencil` | `08571b93` | Multi-dimensional audit evidence | 2026-12-27T04:37:39.827Z |

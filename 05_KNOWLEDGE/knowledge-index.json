@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-27T04:25:44.483Z",
+  "last_updated": "2026-12-27T04:37:50.115Z",
   "total_verified_learnings": 9427,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41490,
+  "total_items": 41496,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "edae45ff029e2974338394b795be759a94ca485f13c01d733bfeaeb6d08aa819",
+      "content_hash": "f4aced5186ad4cb07130436f201dd9b48cdd3562e4a7df0718c38bd31e7dd2a3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T03:20:08.199Z"
+      "persisted_at": "2026-12-27T04:37:50.115Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -114950,10 +114950,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-actix-actix-web-technical-construction-intelligence-actix-actix-web-core-invaria.md",
       "title": "Technical Construction Intelligence: actix/actix-web Core Invariants",
       "repository": "actix/actix-web",
-      "source_version": "dbf21340",
-      "content_hash": "d0e96bec70c7e2651d7eabeb9a65361b42ca7f83a855aa83a5366a9b707a449d",
+      "source_version": "f5e1c513",
+      "content_hash": "639f7e5fb289120e6bdf6677d8a571e2d68d0e9257bf959c25cd882cee120701",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T23:05:15.401Z"
+      "persisted_at": "2026-12-27T04:37:34.378Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-actix-actix-web": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-actix-actix-web",
@@ -114962,10 +114962,10 @@
       "relative_path": "08_VERIFICATION/actix-actix-web-verification-protocol-empirical-defect-shield-for-actix-actix-we.md",
       "title": "Verification Protocol: Empirical Defect Shield for actix/actix-web",
       "repository": "actix/actix-web",
-      "source_version": "dbf21340",
-      "content_hash": "93079821af1eb18a483eb629a3cd99e5d1de9307ac5c9536963624e171cba590",
+      "source_version": "f5e1c513",
+      "content_hash": "75d7defa03040a4b87605f0b79c2b9521d6c1c985df0cdc20b9a4ce8b928261e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T23:05:15.912Z"
+      "persisted_at": "2026-12-27T04:37:34.776Z"
     },
     "candidate_directive-update-yt-music-now-a-native-swiftui-app-2523": {
       "item_id": "candidate_directive-update-yt-music-now-a-native-swiftui-app-2523",
@@ -115047,9 +115047,9 @@
       "title": "Technical Construction Intelligence: actix-actix-web-learnings Core Invariants",
       "repository": "actix-actix-web-learnings",
       "source_version": "HEAD",
-      "content_hash": "8b5a0bff396b95b1908750e91e4ac61cc0a4e76bb3f04626da7633095761a351",
+      "content_hash": "9888864e1c26e75185fc3ae79d3f2fdf0e2bc11d4102e71d5ab3d52320b886b2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T08:35:32.531Z"
+      "persisted_at": "2026-12-27T04:37:46.623Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-actix-actix-web-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-actix-actix-web-learnings",
@@ -115059,9 +115059,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for actix-actix-web-learnings",
       "repository": "actix-actix-web-learnings",
       "source_version": "HEAD",
-      "content_hash": "c5d6b19ef40dd558c030ab29b08d2376e8e8f121adeabdecd57f75cb8555e164",
+      "content_hash": "a2517ba201d817b73e73555c6ceb13d0e19a205a04adadc4b95a16ec4683889b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T08:35:33.051Z"
+      "persisted_at": "2026-12-27T04:37:47.005Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-core-i",
@@ -228523,7 +228523,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/openai/gpt-oss-120b",
       "source_version": "hf-openai-gpt-oss-120b",
-      "content_hash": "ff193b67eba370e6ca85d3e9d70fab5e25b070becebafd409f12627228249df4",
+      "content_hash": "3e242c14f944c8a24c901d7e921a294a44ba78e804398c283bacf24e96b4e0b8",
       "dossier_path": "07_PROJECT_LEARNING/hf-openai-gpt-oss-120b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-openai-gpt-oss-120b-learnings.md",
       "promoted_rules": [],
@@ -228532,7 +228532,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T08:01:00.080Z",
+      "verified_at": "2026-12-27T04:37:30.282Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -228549,9 +228549,9 @@
       "title": "Research & Knowledge Intelligence: openai/gpt-oss-120b Core Invariants",
       "repository": "openai/gpt-oss-120b",
       "source_version": "hf-openai-gpt-oss-120b",
-      "content_hash": "7b41f916336de8b7a5a8e68db54a9c66ab341208118b5ebb865d63e9e155567a",
+      "content_hash": "a3713bba7707ba7b4e612b0b2ca4b4a132a6a9a8cec36cc6adef159d3a108e7b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T08:01:01.051Z"
+      "persisted_at": "2026-12-27T04:37:31.108Z"
     },
     "learn-github-nats-io-nats-server": {
       "learning_id": "learn-github-nats-io-nats-server",
@@ -228781,9 +228781,9 @@
       "title": "Research & Knowledge Intelligence: hf-openai-gpt-oss-120b-learnings Core Invariants",
       "repository": "hf-openai-gpt-oss-120b-learnings",
       "source_version": "HEAD",
-      "content_hash": "bdaa28f9ddbdf9b79f15b83baa1c58daf109a60205c95f8963fa632ceaa1b328",
+      "content_hash": "8077889fffe48ed2ea7daabd6845a4213242f7ae65a61f1a3a04a7c595d10460",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T08:06:40.031Z"
+      "persisted_at": "2026-12-27T04:37:47.831Z"
     },
     "domain_intelligence-technical-construction-intelligence-nats-io-nats-server-learnings-core-invariant": {
       "item_id": "domain_intelligence-technical-construction-intelligence-nats-io-nats-server-learnings-core-invariant",
@@ -268959,8 +268959,8 @@
       "slug": "actix-actix-web",
       "platform": "github",
       "source_url": "https://github.com/actix/actix-web",
-      "source_version": "6c27a38e",
-      "content_hash": "1dbb910ca6626dd4c2eec36135c5aabf5c438eec138bb55f3f213e3d61c9ef7b",
+      "source_version": "f5e1c513",
+      "content_hash": "4b4086deab4d7f0ce7c27b950d657d8cd6186ec2a362a1b73f946eacf227385e",
       "dossier_path": "07_PROJECT_LEARNING/actix-actix-web-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/actix-actix-web-learnings.md",
       "promoted_rules": [
@@ -269068,6 +269068,11 @@
           "number": 15730,
           "title": "docs(actix-web): advise callers to stop reading after `Readlines` overflow",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16115,
+          "title": "release WebSocket dispatcher slots when service futures panic",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -269075,7 +269080,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T08:35:20.448Z",
+      "verified_at": "2026-12-27T04:37:33.011Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -546709,8 +546714,8 @@
       "slug": "zseven-w-openpencil",
       "platform": "github",
       "source_url": "https://github.com/ZSeven-W/openpencil",
-      "source_version": "108718ec",
-      "content_hash": "d041895bf75ba12353dc2334219fb80d8fc994615a28c76cdd359c66458ab696",
+      "source_version": "08571b93",
+      "content_hash": "47278faaf38ed559c46a3a506e3d740a8769ccf90b6c18925e6a0bc34ece7fbd",
       "dossier_path": "07_PROJECT_LEARNING/zseven-w-openpencil-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zseven-w-openpencil-learnings.md",
       "promoted_rules": [
@@ -546723,6 +546728,11 @@
           "number": 15732,
           "title": "avoid panicking design-system timer outside tokio time driver",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16116,
+          "title": "show and drag the layer panel's scrollbars",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -546730,7 +546740,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T08:35:24.840Z",
+      "verified_at": "2026-12-27T04:37:39.386Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -546784,10 +546794,10 @@
       "relative_path": "08_VERIFICATION/zseven-w-openpencil-verification-protocol-empirical-defect-shield-for-zseven-w-o.md",
       "title": "Verification Protocol: Empirical Defect Shield for ZSeven-W/op-studio",
       "repository": "ZSeven-W/op-studio",
-      "source_version": "108718ec",
-      "content_hash": "ddc883c4978bd0cad71d4c2db3ca4bb394daeadaf031bffb008a54ada5897d3e",
+      "source_version": "08571b93",
+      "content_hash": "0bdc149b3dec198a90b3d39a57658501f5945f28381de8593162c1ba02e528cb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T08:35:27.081Z"
+      "persisted_at": "2026-12-27T04:37:40.914Z"
     },
     "rule-15075": {
       "learning_id": "rule-15075",
@@ -570343,10 +570353,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-quality-verification-intelligence-zseven-w-op-studio-core-in.md",
       "title": "Quality & Verification Intelligence: ZSeven-W/op-studio Core Invariants",
       "repository": "ZSeven-W/op-studio",
-      "source_version": "108718ec",
-      "content_hash": "8ec9e4355722c574d796386c06a69513c3566232645d03d5aa3a7dca7d12aaf6",
+      "source_version": "08571b93",
+      "content_hash": "69506615d184f88ea65ec5a3c2c322b715f0f30794e6eef776de07bfc2138f0e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T08:35:26.526Z"
+      "persisted_at": "2026-12-27T04:37:40.557Z"
     },
     "candidate_directive-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver": {
       "item_id": "candidate_directive-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver",
@@ -570368,9 +570378,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "16587ceeef826e29c1d953e934367994daa631f6ad7387da5999c2c55de02371",
+      "content_hash": "f84d118f6989e7b07b3e8519df4b7a7bd7757d957bec9b27caa6eab5eb30004f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T03:20:07.744Z"
+      "persisted_at": "2026-12-27T04:37:49.762Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -584661,6 +584671,82 @@
       "content_hash": "c66ac365b0e2b76aea4e3f1322a08ce5bb0f3c330dbca235b2876e6145d0395e",
       "domain_letter": "H",
       "persisted_at": "2026-12-27T04:25:43.218Z"
+    },
+    "rule-16115": {
+      "learning_id": "rule-16115",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16115,
+      "title": "release WebSocket dispatcher slots when service futures panic",
+      "source_url": "https://github.com/actix/actix-web",
+      "source_version": "f5e1c513",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-27T04:37:33.011Z"
+    },
+    "candidate_directive-release-websocket-dispatcher-slots-when-service-futures-panic": {
+      "item_id": "candidate_directive-release-websocket-dispatcher-slots-when-service-futures-panic",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XE94-release-websocket-dispatcher-slots-when-service-futures-panic.md",
+      "title": "release WebSocket dispatcher slots when service futures panic",
+      "repository": "actix/actix-web",
+      "source_version": "f5e1c513",
+      "content_hash": "91943937f8d92706c6e3390b9282f67289bd8a149e604decb0a6a7370f4c84d9",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-27T04:37:33.929Z"
+    },
+    "rule-16116": {
+      "learning_id": "rule-16116",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16116,
+      "title": "show and drag the layer panel's scrollbars",
+      "source_url": "https://github.com/ZSeven-W/openpencil",
+      "source_version": "08571b93",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-27T04:37:39.386Z"
+    },
+    "candidate_directive-show-and-drag-the-layer-panel-s-scrollbars": {
+      "item_id": "candidate_directive-show-and-drag-the-layer-panel-s-scrollbars",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XJ3V-show-and-drag-the-layer-panel-s-scrollbars.md",
+      "title": "show and drag the layer panel's scrollbars",
+      "repository": "ZSeven-W/op-studio",
+      "source_version": "08571b93",
+      "content_hash": "0ec9b6c648b93277e1504a11267a7dfe0bb6cd198acc918f613147f62e13bd8a",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-27T04:37:40.220Z"
+    },
+    "candidate_directive-actix-http-release-websocket-dispatcher-slots-when-service-futures-panic": {
+      "item_id": "candidate_directive-actix-http-release-websocket-dispatcher-slots-when-service-futures-panic",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XNQN-actix-http-release-websocket-dispatcher-slots-when-service-futures-panic.md",
+      "title": "actix-http): release WebSocket dispatcher slots when service futures panic",
+      "repository": "actix-actix-web-learnings",
+      "source_version": "HEAD",
+      "content_hash": "574241a61f354769368d4864fcb672dd4aa0d4313a4c5f76f86a01379a6ce96e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-27T04:37:46.226Z"
+    },
+    "candidate_directive-panels-show-and-drag-the-layer-panel-s-scrollbars": {
+      "item_id": "candidate_directive-panels-show-and-drag-the-layer-panel-s-scrollbars",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XQ74-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
+      "title": "panels): show and drag the layer panel's scrollbars",
+      "repository": "zseven-w-openpencil-learnings",
+      "source_version": "HEAD",
+      "content_hash": "dc5fcfe44ab63c65f4f0b4cf2c11721a03ad997d883ee670eae192b2f908464b",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-27T04:37:49.409Z"
     }
   },
   "ai-builder-brain": {

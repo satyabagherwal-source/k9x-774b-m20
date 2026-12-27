@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-27T04:25:29.730Z",
+  "last_updated": "2026-12-27T04:37:39.837Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1190,14 +1190,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openai-gpt-oss-120b",
-      "content_hash": "ff193b67eba370e6ca85d3e9d70fab5e25b070becebafd409f12627228249df4",
-      "verified_at": "2026-12-24T08:01:00.602Z",
+      "content_hash": "3e242c14f944c8a24c901d7e921a294a44ba78e804398c283bacf24e96b4e0b8",
+      "verified_at": "2026-12-27T04:37:30.714Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T08:01:00.602Z"
+      "last_updated": "2026-12-27T04:37:30.714Z"
     },
     "zai-org/GLM-5.2": {
       "repository": "zai-org/GLM-5.2",
@@ -7911,14 +7911,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-actix-actix-web",
-      "content_hash": "1dbb910ca6626dd4c2eec36135c5aabf5c438eec138bb55f3f213e3d61c9ef7b",
-      "verified_at": "2026-12-24T08:35:21.181Z",
+      "content_hash": "4b4086deab4d7f0ce7c27b950d657d8cd6186ec2a362a1b73f946eacf227385e",
+      "verified_at": "2026-12-27T04:37:33.557Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T08:35:21.182Z"
+      "last_updated": "2026-12-27T04:37:33.557Z"
     },
     "wix/react-native-ui-lib": {
       "repository": "wix/react-native-ui-lib",
@@ -22971,14 +22971,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zseven-w-op-studio",
-      "content_hash": "d041895bf75ba12353dc2334219fb80d8fc994615a28c76cdd359c66458ab696",
-      "verified_at": "2026-12-24T08:35:25.420Z",
+      "content_hash": "47278faaf38ed559c46a3a506e3d740a8769ccf90b6c18925e6a0bc34ece7fbd",
+      "verified_at": "2026-12-27T04:37:39.836Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T08:35:25.421Z"
+      "last_updated": "2026-12-27T04:37:39.836Z"
     },
     "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF": {
       "repository": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",

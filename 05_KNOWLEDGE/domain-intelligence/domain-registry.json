@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-27T04:25:43.650Z",
+  "last_updated": "2026-12-27T04:37:49.762Z",
   "total_records": 4879,
   "domains": {
     "A": {
@@ -12395,8 +12395,8 @@
       "title": "Technical Construction Intelligence: actix/actix-web Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-actix-actix-web-technical-construction-intelligence-actix-actix-web-core-invaria.md",
       "repository": "actix/actix-web",
-      "content_hash": "ba0d613f2aef319a49841167d0915b5bedd22560b9bd5dc23a54044cc28fe663",
-      "created_at": "2026-12-24T08:35:22.241Z"
+      "content_hash": "639f7e5fb289120e6bdf6677d8a571e2d68d0e9257bf959c25cd882cee120701",
+      "created_at": "2026-12-27T04:37:34.378Z"
     },
     "domain_intelligence-architecture-intelligence-dkhamsing-open-source-ios-apps-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dkhamsing-open-source-ios-apps-core-invariants",
@@ -12464,8 +12464,8 @@
       "title": "Technical Construction Intelligence: actix-actix-web-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-actix-actix-web-learnings-technical-construction-intelligence-actix-actix-web-le.md",
       "repository": "actix-actix-web-learnings",
-      "content_hash": "8b5a0bff396b95b1908750e91e4ac61cc0a4e76bb3f04626da7633095761a351",
-      "created_at": "2026-12-24T08:35:32.531Z"
+      "content_hash": "9888864e1c26e75185fc3ae79d3f2fdf0e2bc11d4102e71d5ab3d52320b886b2",
+      "created_at": "2026-12-27T04:37:46.623Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-core-i": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-core-i",
@@ -15284,8 +15284,8 @@
       "title": "Research & Knowledge Intelligence: openai/gpt-oss-120b Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-gpt-oss-120b-research-knowledge-intelligence-openai-gpt-oss-120b-core-.md",
       "repository": "openai/gpt-oss-120b",
-      "content_hash": "7b41f916336de8b7a5a8e68db54a9c66ab341208118b5ebb865d63e9e155567a",
-      "created_at": "2026-12-24T08:01:01.051Z"
+      "content_hash": "a3713bba7707ba7b4e612b0b2ca4b4a132a6a9a8cec36cc6adef159d3a108e7b",
+      "created_at": "2026-12-27T04:37:31.108Z"
     },
     "domain_intelligence-technical-construction-intelligence-nats-io-nats-server-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nats-io-nats-server-core-invariants",
@@ -15395,8 +15395,8 @@
       "title": "Research & Knowledge Intelligence: hf-openai-gpt-oss-120b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-gpt-oss-120b-learnings-research-knowledge-intelligence-hf-openai-gpt-o.md",
       "repository": "hf-openai-gpt-oss-120b-learnings",
-      "content_hash": "bdaa28f9ddbdf9b79f15b83baa1c58daf109a60205c95f8963fa632ceaa1b328",
-      "created_at": "2026-12-24T08:06:40.031Z"
+      "content_hash": "8077889fffe48ed2ea7daabd6845a4213242f7ae65a61f1a3a04a7c595d10460",
+      "created_at": "2026-12-27T04:37:47.831Z"
     },
     "domain_intelligence-technical-construction-intelligence-nats-io-nats-server-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nats-io-nats-server-learnings-core-invariant",
@@ -85966,8 +85966,8 @@
       "title": "Quality & Verification Intelligence: ZSeven-W/op-studio Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-quality-verification-intelligence-zseven-w-op-studio-core-in.md",
       "repository": "ZSeven-W/op-studio",
-      "content_hash": "8ec9e4355722c574d796386c06a69513c3566232645d03d5aa3a7dca7d12aaf6",
-      "created_at": "2026-12-24T08:35:26.526Z"
+      "content_hash": "69506615d184f88ea65ec5a3c2c322b715f0f30794e6eef776de07bfc2138f0e",
+      "created_at": "2026-12-27T04:37:40.557Z"
     },
     "domain_intelligence-quality-verification-intelligence-zseven-w-openpencil-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-zseven-w-openpencil-learnings-core-invariants",
@@ -85975,8 +85975,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "16587ceeef826e29c1d953e934367994daa631f6ad7387da5999c2c55de02371",
-      "created_at": "2026-12-27T03:20:07.744Z"
+      "content_hash": "f84d118f6989e7b07b3e8519df4b7a7bd7757d957bec9b27caa6eab5eb30004f",
+      "created_at": "2026-12-27T04:37:49.762Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",

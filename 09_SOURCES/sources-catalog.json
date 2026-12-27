@@ -915,8 +915,8 @@
     "sourceUrl": "https://huggingface.co/openai/gpt-oss-120b",
     "sourceVersion": "hf-openai-gpt-oss-120b",
     "license": "Open-Source",
-    "contentHash": "ff193b67eba370e6ca85d3e9d70fab5e25b070becebafd409f12627228249df4",
-    "lastHarvestedAt": "2026-12-24T08:01:00.592Z",
+    "contentHash": "3e242c14f944c8a24c901d7e921a294a44ba78e804398c283bacf24e96b4e0b8",
+    "lastHarvestedAt": "2026-12-27T04:37:30.705Z",
     "learningId": "learn-huggingface-openai-gpt-oss-120b"
   },
   "hf-zai-org-glm-5.2": {
@@ -5193,10 +5193,10 @@
     "repository": "actix/actix-web",
     "platform": "github",
     "sourceUrl": "https://github.com/actix/actix-web",
-    "sourceVersion": "6c27a38e",
+    "sourceVersion": "f5e1c513",
     "license": "Apache-2.0",
-    "contentHash": "1dbb910ca6626dd4c2eec36135c5aabf5c438eec138bb55f3f213e3d61c9ef7b",
-    "lastHarvestedAt": "2026-12-24T08:35:21.168Z",
+    "contentHash": "4b4086deab4d7f0ce7c27b950d657d8cd6186ec2a362a1b73f946eacf227385e",
+    "lastHarvestedAt": "2026-12-27T04:37:33.548Z",
     "learningId": "learn-github-actix-actix-web"
   },
   "wix-react-native-ui-lib": {
@@ -5253,10 +5253,10 @@
     "repository": "ZSeven-W/op-studio",
     "platform": "github",
     "sourceUrl": "https://github.com/ZSeven-W/openpencil",
-    "sourceVersion": "108718ec",
+    "sourceVersion": "08571b93",
     "license": "MIT",
-    "contentHash": "d041895bf75ba12353dc2334219fb80d8fc994615a28c76cdd359c66458ab696",
-    "lastHarvestedAt": "2026-12-24T08:35:25.406Z",
+    "contentHash": "47278faaf38ed559c46a3a506e3d740a8769ccf90b6c18925e6a0bc34ece7fbd",
+    "lastHarvestedAt": "2026-12-27T04:37:39.827Z",
     "learningId": "learn-github-zseven-w-op-studio"
   },
   "diggerhq-digger": {

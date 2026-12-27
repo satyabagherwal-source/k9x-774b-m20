@@ -22126,3 +22126,6 @@
 | `CYCLE-20261227-HHRG` | `2026-12-27T04:25:11.980Z` | `Tongyi-MAI/Z-Image-Turbo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tongyi-mai-z-image-turbo-learnings.md` | Yes (`1890bcba...`) |
 | `CYCLE-20261227-HJQS` | `2026-12-27T04:25:14.548Z` | `kucherenko/jscpd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16113` | Yes (`ad25f90c...`) |
 | `CYCLE-20261227-HVG1` | `2026-12-27T04:25:29.713Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16114` | Yes (`3a65d9e0...`) |
+| `CYCLE-20261227-XBRH` | `2026-12-27T04:37:30.701Z` | `openai/gpt-oss-120b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-gpt-oss-120b-learnings.md` | Yes (`3e242c14...`) |
+| `CYCLE-20261227-XDYG` | `2026-12-27T04:37:33.544Z` | `actix/actix-web` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16115` | Yes (`4b4086de...`) |
+| `CYCLE-20261227-XISV` | `2026-12-27T04:37:39.823Z` | `ZSeven-W/op-studio` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16116` | Yes (`47278faa...`) |

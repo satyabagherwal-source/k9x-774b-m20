@@ -4,24 +4,24 @@
 {
   "source_repository": "ZSeven-W/op-studio",
   "source_url": "https://github.com/ZSeven-W/openpencil",
-  "source_version": "108718ec",
+  "source_version": "08571b93",
   "license": "MIT",
-  "timestamp": "2026-12-24T08:35:25.979Z",
+  "timestamp": "2026-12-27T04:37:40.219Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zseven-w-op-studio",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ZSeven-W/op-studio](https://github.com/ZSeven-W/openpencil) (Revision: `108718ec`).  
-> **License**: MIT | **Timestamp**: `2026-12-24T08:35:25.979Z`  
+> **Provenance**: Harvested from [ZSeven-W/op-studio](https://github.com/ZSeven-W/openpencil) (Revision: `08571b93`).  
+> **License**: MIT | **Timestamp**: `2026-12-27T04:37:40.219Z`  
 > **Learning ID**: `learn-github-zseven-w-op-studio`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), E (Creative Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ZSeven-W/op-studio:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zseven-w-openpencil-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ZSeven-W/openpencil](https://github.com/ZSeven-W/openpencil))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T08:35:07.715Z  
+> **Harvest Timestamp**: 2026-12-27T04:37:38.183Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: OP Studio (formerly OpenPencil) is an open-source AI-native editor for vector design, prototypes and editable 3D scenes. Built with Rust and Jian, with a built-in MCP server and GLB export.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7955 stars
+- **Stars / Engagement**: 8092 stars
 
 ---
 
@@ -1825,6 +1825,7 @@ pub(super) async fn run_anthropic_agent_loop_inner(
   *Symptoms*: ### Version  0.10.0  ### Platform  macOS (native desktop)  ### Bug Description  <img width="2952" height="1152" alt="image" src="https://github.com/user-attachments/assets/6532c6c2-ca6d-4ade-8a0e-82150e687774" /> 渲染图层多了，文件比较大时候，一拖动或者缩放，CPU100% 后一直下不了，假死了。用 V0.8.6和 V0.8.5打开同一文件，同样的拖动和缩放操作对比没有任何问题。审计渲染引擎后的新问题。  ### Steps to Reproduce  1. 打开 0.10.0版本 2.打开一个 100 个层左右的大文件 3.在画布上拖动对象，或者缩放画布  ### Expected Behavior  正常渲染并响应  ### Screenshots / Recordings  _No response_  ### Additional Context  _No response_
   **Post-Mortem & Fix Analysis**:
   > 感谢提供截图和版本对比。针对大文件拖动、缩放后卡住的问题，修复已推到 `main`，还没有包含在你使用的 0.10.0 安装包里。  - 拖动单个图层时复用未变化的画板、图层列表和拖放目标，自动配图扫描推迟到松手后。遇到遮挡或蒙版时保留原有绘制顺序。 - 连续缩放时复用已有画面，缩小时缓存新露出的边缘。停止操作后按最终比例精确重绘一次，随后停止为这次手势请求新帧。  在 macOS 上用 100 个画板、共 10,100 个节点的测试文档跑了拖动、连续放大和缩小。停稳后没有遗留的动画唤醒。独立桌面测试中，停止输入约 2 秒后进程 CPU 回落到 0%。[拖动和缓存修复](https://github.com/ZSeven-W/op-studio/commit/2c48f178c29ddbf9296187be0ce4b4e5a3b68955) · [局部布局更新](https://github.com/ZSeven-W/op-studio/commit/268da4e52b9c6c5f99c4a5badeed1a8c36afb12e) · [可复现的渲染测试](https://github.com/ZSeven-W/op-studio/blob/ce7d0a296287152e547332e439cd74682046a871/crates/op-host-native/tests/large_doc_frame_probe.rs)  目前还没有原始文件，我先保留这个 issue。方便时请用 `main` 构建或下一版安装包复测同一个文件。如果仍会卡住，希望能提供一份脱敏后仍可复现的 `.op`，或者在卡住时用 macOS「活动监视器 → OP Studio → 取样进程」保存一份记录，便于继续定位。 
+  > v0.10.1 和 v0.10.2 用同一个大文稿实测已经解决此问题。
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1841,805 +1842,398 @@ pub(super) async fn run_anthropic_agent_loop_inner(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6890c484` (2026-12-23)
-**Commit Message**: fix(agent): avoid panicking design-system timer outside tokio time driver
+### Incident Patch 1: `deaaddb2` (2026-12-27)
+**Commit Message**: fix(panels): show and drag the layer panel's scrollbars (#404)
 
-tokio::time::timeout panics when generate_design_system runs under
-futures::executor::block_on or on a Tokio runtime without enable_time.
-Construct the sleep defensively at each loop iteration and fall back to
-direct polling with wall-clock elapsed budget and abort checks, so neither
-environment panics and stalled tails still respect the budget.
+The pages and layers sections scroll with the wheel once their rows overflow, but nothing showed that they did, and there was no bar to grab. Each overflowing section now paints the scrollbar the slides list got in #354: a thin thumb at its right edge that widens while hovered or dragged. On desktop a press on its track drags the thumb, and a press beside the thumb centres it there first; with rows that fit, a press there stays a press on the row. As on the slides list, while a section overflows its track takes the right edge of the row's delete and lock targets, and hovering it leaves the row unhovered. Touch chrome paints the thumb and keeps scrolling by dragging the rows. The track stops 5 px short of the panel's edge, clear of the width-resize grip, which keeps its earlier press tier.
 
-**File**: `crates/op-orchestrator/src/abort_stall_tests.rs` (modified, +64/-0)
+The slides list's track, thumb and drag geometry move to a rail_scrollbar module both rails share, so the two bars look and behave the same. Both hosts drive one shared flow (layer_scrollbar_flow): the track joins press_flow::layer_panel_press right after the pages / layers divider and ahead of a page drag, so a press on the thumb ov
+
+**File**: `crates/CLAUDE.md` (modified, +3/-2)
 ```diff
-@@ -248,3 +248,67 @@ async fn design_system_abort_mid_stream_stops_before_pending_next_chunk() {
-     .expect("abort must break the loop before awaiting the stalled chunk");
-     assert_eq!(ds, *default_design_system());
- }
+@@ -317,7 +317,7 @@ Build & size gate: `tools/check-wasm-bundle.sh` runs `cargo build -p op-host-web
+ 7. `press_property_overlay_tiers` → `press_panel_dispatch_tiers` → `press_property_panel_tier`
+ 8. `press_git_and_chat_tiers`
+ 9. `press_toolbar_tiers`
+-10. `press_layer_and_click_tiers` — the LayerPanel's Pages / Layers divider (`press_flow::layer_panel_press`), then LayerPanel section headers (fold / unfold) / rows / Page rows + chat-defocus
++10. `press_layer_and_click_tiers` — the LayerPanel's Pages / Layers divider, then its scrollbar tracks (`press_flow::layer_panel_press`), then LayerPanel section headers (fold / unfold) / rows / Page rows + chat-defocus
+ 11. `press_canvas_tier` → `press_canvas_select_tier` — empty-canvas press clears selection (collapsing the right rail) and starts the pan / marquee drag
+ 
+ The motion timeline docks *inside* the canvas area: `canvas_region` excludes its strip (`motion_timeline_rect`), so every canvas hit-test, the StatusBar, the toolbar and the chat sit above it. Its hit-test also claims a 3 px band above its top edge (height drag) and, while open, its screen dropdown, which rises over the canvas. A timeline drag keeps the pointer (native tier 3b, web right after the VariablesPanel resize; Alt turns snapping off), release writes it as one undo step, Escape cancels it first thing in both escape ladders (`host_escape_transitions::escape_motion_timeline`), and Delete / Backspace take selected timeline keyframes before the canvas selection. A press on a lane selects its node, so the Inspector's Motion section follows; a selected keyframe of that node turns the section into keyframe-values mode, which is why presses inside the property panel keep the keyframe selection. Cursors come from `motion_timeline_flow::{drag_cursor, hover_cursor}` (native `cursor_hint`, web `motion_timeline_cursor_css` → the canvas element's `style.cursor`).
+@@ -361,7 +361,7 @@ touch devices cannot edit it, and shared sessions refuse the edits.
+ 
+ Web's `apply_press` runs the same order with two extra tiers split out (`press_import_locale_tiers`, `press_variables_tiers`, `press_font_and_picker_tiers`) because its overlay set differs; the relative priority is identical.
+ 
+-`apply_cursor_move` (native `widget_host/input.rs`) runs its own 10-tier ladder: modals → floating panels → a live rail-resize drag (and the LayerPanel's Pages / Layers divider drag, for the same reason) → a motion timeline drag → in-flight property/text/crop/node/pen drags (pointer capture) → menus + Git panel → property-panel popovers → StatusBar/align/model-picker → TopBar → the left rail's slides tab → the single-shot chat probe (deliberately non-consuming, so the late drags still run) → late pointer-capture drags → base hover. The rail resize sits with the early pointer-capture drags rather than the late ones because its pointer travels back *over* the rail it is resizing, where the slides-tab hover tier would otherwise claim the move — which is exactly why the left rail could once be dragged wider but never narrower. It keeps one owned `PropertyPanel` snapshot per event in `CursorMoveCtx::property_panel_probe` so the expensive snapshot/i18n work happens at most once.
++`apply_cursor_move` (native `widget_host/input.rs`) runs its own 10-tier ladder: modals → floating panels → a live rail-resize drag (and the LayerPanel's Pages / Layers divider and scrollbar drags, for the same reason) → a motion timeline drag → in-flight property/text/crop/node/pen drags (pointer capture) → menus + Git panel → property-panel popovers → StatusBar/align/model-picker → TopBar → the left rail's slides tab → the single-shot chat probe (deliberately non-consuming, so the late drags still run) → late pointer-capture drags → base hover. The rail resize sits with the early pointer-capture drags rather than the late ones because its pointer travels back *over* the rail it is resizing, where the slides-tab hover tier would otherwise claim the move — which is exactly why the left rail could once be dragged wider but never narrower. It keeps one owned `PropertyPanel` snapshot per event in `CursorMoveCtx::property_panel_probe` so the expensive snapshot/i18n work happens at most once.
+ 
+ ### Coordinate invariant
+ 
+@@ -468,6 +468,7 @@ Widget-typed shared logic lives in **`op-editor-ui/src/widgets/`**:
+ | `image_popover_input_flow.rs`                              | Mouse selection in the image Search / Generate text inputs                         |
+ | `scroll_flow.rs`                                           | Panel wheel / trackpad-pan scrolling                                               |
+ | `layer_split_flow.rs`                                      | Pages / Layers divider: press, drag, release, cursor; double-click resets          |
++| `layer_scrollbar_flow.rs`                                  | Pages / Layers scrollbars (look shared with the slides list in `rail_scrollbar.rs`): track press, drag, release, hover |
+ | `cursor_hover_flow.rs`            
+```
+
+**File**: `crates/op-editor-core/src/editor_ui_state.rs` (modified, +1/-0)
+```diff
+@@ -19,6 +19,7 @@ pub mod git_panel;
+ pub mod groups;
+ pub mod home;
+ pub mod home_example_draft;
++pub mod layer_scrollbar;
+ pub mod layer_sections;
+ pub mod layer_split;
+ mod methods;
+```
+
+**File**: `crates/op-editor-core/src/editor_ui_state/defaults.rs` (modified, +1/-0)
+```diff
+@@ -69,6 +69,7 @@ impl Default for EditorUiState {
+             layer_layers_scroll: Default::default(),
+             layer_pages_h_scroll: Default::default(),
+             layer_layers_h_scroll: Default::default(),
++            layer_scrollbar: Default::default(),
+             import_menu_open: false,
+             import_menu: jian_widgets::components::select::SelectState::default(),
+             figma_import_open: false,
+```
+
+**File**: `crates/op-editor-core/src/editor_ui_state/exports.rs` (modified, +1/-0)
+```diff
+@@ -22,6 +22,7 @@ pub use super::home::{
+     AppPages, EntrySurface, HomeDevice, HomeFamily, HomeHit, HomeState, InfoKind, SlideRatio,
+     TaskDraft,
+ };
++pub use super::layer_scrollbar::{LayerScrollRegion, LayerScrollbarDrag, LayerScrollbarState};
+ pub use super::layer_sections::{LayerPanelSection, LayerSectionsCollapsed};
+ pub use super::layer_split::{LayerSplitDrag, LayerSplitState};
+ pub use super::motion_timeline::{
+```
+
+**File**: `crates/op-editor-core/src/editor_ui_state/layer_scrollbar.rs` (added, +136/-0)
+```diff
+@@ -0,0 +1,136 @@
++//! The LayerPanel's Pages / Layers scrollbars: which one the pointer is
++//! over (its thumb widens) and a thumb drag in flight.
++//!
++//! View-only chrome state, never part of the document or the undo history.
++//! `clear_document_derived` drops it: a drag's captured content height
++//! belongs to the replaced document.
 +
-+#[test]
-+fn generate_design_system_under_futures_block_on_never_panics() {
-+    use crate::test_support::{ScriptResponse, ScriptedLlm};
++use jian_core::scroll::ScrollState;
 +
-+    let mut expected: DesignSystem = default_design_system().clone();
-+    expected.aesthetic = "custom neon violet".into();
-+    let llm = ScriptedLlm::new(vec![ScriptResponse::Text(custom_ds_json())]);
-+    let ds = futures::executor::block_on(generate_design_system(
-+        "prompt",
-+        &llm,
-+        None,
-+        None,
-+        &AbortFlag::new(),
-+    ));
-+    assert_eq!(ds.aesthetic, expected.aesthetic);
-+    assert_eq!(ds.palette, expected.palette);
++/// Which LayerPanel row viewport a scrollbar scrolls.
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub enum LayerScrollRegion {
++    Pages,
++    Layers,
 +}
 +
-+#[test]
-+fn generate_design_system_under_timerless_tokio_runtime_never_panics() {
-+    use crate::test_support::{ScriptResponse, ScriptedLlm};
-+
-+    let llm = ScriptedLlm::new(vec![ScriptResponse::Text(custom_ds_json())]);
-+    let rt = tokio::runtime::Builder::new_current_thread()
-+        .build()
-+        .expect("runtime without enable_time");
-+    let ds = rt.block_on(generate_design_system(
-+        "prompt",
-+        &llm,
-+        None,
-+        None,
-+        &AbortFlag::new(),
-+    ));
-+    assert_eq!(ds.aesthetic, "custom neon violet");
++/// A scrollbar thumb drag in flight. The track geometry is captured at
++/// press time so pointer moves need no panel geometry.
++#[derive(Debug, Clone, Copy, PartialEq)]
++pub struct LayerScrollbarDrag {
++    pub region: LayerScrollRegion,
++    /// Pointer y minus the thumb top at press time.
++    pub grab_y: f32,
++    /// Screen y of the track top; the track spans the region's viewport.
++    pub track_top: f32,
++    pub track_len: f32,
++    /// Row content height of the region.
++    pub content: f32,
++    pub min_thumb: f32,
 +}
 +
-+#[test]
-+fn generate_design_system_without_timer_still_enforces_wall_clock_budget() {
-+    struct SlowTailLlm;
-+    impl LlmClient for SlowTailLlm {
-+        fn call(&self, _req: CallRequest) -> BoxStream<'static, Result<LlmChunk, LlmError>> {
-+            Box::pin(stream::unfold(0, |step| async move {
-+                match step {
-+                    0 => Some((Ok(LlmChunk::Text(custom_ds_json())), 1)),
-+                    1 => {
-+                        std::thread::sleep(Duration::from_millis(40));
-+                        Some((Ok(LlmChunk::Thinking("late".into())), 2))
-+                    }
-+                    _ => None,
-+                }
-+            }))
++impl LayerScrollbarDrag {
++    /// Scroll `scroll` so the thumb follows a pointer at `y`. Returns
++    /// whether the offset changed.
++    pub fn scroll_to(&self, scroll: &mut ScrollState, y: f32) -> bool {
++        let before = scroll.offset;
++        scroll.set_from_thumb(
++            y - self.track_top - self.grab_y,
++            self.track_len,
++            self.content,
++            self.track_len,
++            self.min_thumb,
++        );
++        scroll.offset != before
++    }
++}
++
++/// Pointer state of the Pages / Layers scrollbars.
++#[derive(Debug, Clone, Copy, Default, PartialEq)]
++pub struct LayerScrollbarState {
++    /// Scrollbar track under the pointer, if any.
++    pub hover: Option<LayerScrollRegion>,
++    /// Thumb drag in flight, if any.
++    pub drag: Option<LayerScrollbarDrag>,
++}
++
++impl LayerScrollbarState {
++    /// Whether `region`'s thumb is widened: hovered or being dragged.
++    pub fn is_active(&self, region: LayerScrollRegion) -> bool {
++        self.hover == Some(region) || self.drag.is_some_and(|drag| drag.region == region)
++    }
++}
++
++impl super::EditorUiState {
++    /// Vertical scroll state of a LayerPanel row viewport.
++    pub fn layer_scroll_mut(&mut self, region: LayerScrollRegion) -> &mut ScrollState {
++        match region {
++            LayerScrollRegion::Pages => &mut self.layer_pages_scroll,
++            LayerScrollRegion::Layers => &mut self.layer_layers_scroll,
 +        }
 +    }
-+    let ds = futures::executor::block_on(generate_design_system_with_budget(
-+        "prompt",
-+        &SlowTailLlm,
-+        None,
-+        None,
-+        &AbortFlag::new(),
-+        Duration::from_millis(10),
-+    ));
-+    assert_eq!(ds, *default_design_system());
++
++    /// Follow the in-flight scrollbar drag to pointer `y`. Returns whether
++    /// a drag is in flight (the host repaints).
++    pub fn drag_layer_scrollbar(&mut self, y: f32) -> bool {
++        let Some(drag) = self.layer_scrollbar.drag else {
++            return false;
++        };
++        drag.scroll_to(self.layer_scroll_mut(drag.region), y);
++        true
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use crate::editor_ui_state::EditorUiState;
++
++    fn drag(region: LayerScrollRegion, grab_y: f32) -> LayerScrollbarDrag {
++        // 100 px track over a 100 px viewport of 400 px content: the
++        // thumb is 25 px long and travels 75 px for 300 px of scroll.
++        LayerScrollbarDrag {
++            region,
++            grab_y,
++            track_top: 50.0,
++            track_len: 100.0,
++            content: 400.0,
++            min_thumb: 24.0,
++        }
++    }
++
++    #[test]
++    fn thumb_follows_the_pointer_and_clamps_to_the_content() {
++        let d = drag(LayerScrollRegion::Layers, 10.0);
++        let mut scroll = ScrollState::default();
++        assert!(d.scroll_to(&mut scroll, 50.0 + 10.0 + 37.5));
++        assert!((scroll.offset - 150.0).abs() < 0.01);
++        d.scroll_to(&mut scroll, 1_000.0);
++        assert_eq!(scroll.offset, 300.0);
++        d.scroll_to(&mut scroll, -1_000.0);
++        assert_eq!(scroll.offset, 0.0);
++        assert!(!d.scroll_to(&mut scroll, 0.0), "no change reports false");
++    }
++
++    #[test]
++    fn drag_moves_only_its_own_region() {
++        let mut ui = EditorUiState::default();
++        assert!(!ui.drag_layer_scrollbar(120.0), "no drag in flight");
++        ui.layer_scrollbar.drag = Some(drag(LayerScrollRegion::Pages, 0.0));
++        assert!(ui.drag_layer_scrollbar(50.0 + 75.0));
++        assert_eq!(ui.layer_pages_scroll.offset, 300.0);
++        assert_eq!(ui.layer_layers_scroll.offset, 0.0);
++    }
++
++    #[test]
++    fn a_hovered_or_dragged_thumb_is_active() {
++        let mut bars = LayerScrollbarState::default();
++        assert!(!bars.is_active(LayerScrollRegion::Pages));
++        bars.hover = Some(LayerScrollRegion::Pages);
++        assert!(bars.is_active(LayerScrollRegion::Pages));
++        assert!(!bars.is_active(LayerScrollRegion::Layers));
++        bars.hover = None;
++        bars.drag = Some(drag(LayerScrollRegion::Layers, 0.0));
++        assert!(bars.is_active(LayerScrollRegion::Layers));
++    }
 +}
 ```
 
-**File**: `crates/op-orchestrator/src/design_system.rs` (modified, +30/-13)
+**File**: `crates/op-editor-core/src/editor_ui_state/methods.rs` (modified, +1/-0)
 ```diff
-@@ -405,28 +405,45 @@ pub(crate) async fn generate_design_system_with_budget(
-         first_text_timeout: None,
-     };
- 
--    // Collect text chunks under one overall deadline plus per-chunk timeout
--    // and abort checks so a stream that yields once and then stalls cannot
--    // park this future forever.
-+    // Collect text chunks under one overall wall-clock deadline plus per-chunk
-+    // timeout (when a Tokio time driver is available) and abort checks.
-     let mut stream = llm.call(req);
-     let mut text = String::new();
--    let deadline = tokio::time::Instant::now() + budget;
-+    let started = std::time::Instant::now();
-+    let mut use_tokio_timer = true;
-     loop {
-         if abort.is_set() {
-             return default_design_system().clone();
-         }
--        let remaining = deadline.saturating_duration_since(tokio::time::Instant::now());
-+        let remaining = budget.saturating_sub(started.elapsed());
-         if remaining.is_zero() {
-             return default_design_system().clone();
-         }
--        match tokio::time::timeout(remaining, stream.next()).await {
--            Ok(Some(item)) => match item {
--                Ok(LlmChunk::Text(t)) => text.push_str(&t),
--                Ok(LlmChunk::Thinking(_)) => {}
--                Err(_) => break,
--            },
--            Ok(None) => break,
--            Err(_) => return default_design_system().clone(),
-+        let item = if use_tokio_timer {
-+            // `tokio::time::sleep` constructs its `Sleep` synchronously and
-+            // panics when called under `futures::executor::block_on` or inside
-+            // a Tokio runtime built without `enable_time()`. Catch that at
-+            // construction (before `stream.next()` is ever polled) and fall
-+            // back to direct polling with wall-clock checks between chunks.
-+            match std::panic::catch_unwind(|| tokio::time::sleep(remaining)) {
-+                Ok(timer) => {
-+                    tokio::select! {
-+                        item = stream.next() => item,
-+                        _ = timer => return default_design_system().clone(),
-+                    }
-+                }
-+                Err(_) => {
-+                    use_tokio_timer = false;
-+                    stream.next().await
-+                }
-+            }
-+        } else {
-+            stream.next().await
-+        };
-+        match item {
-+            Some(Ok(LlmChunk::Text(t))) => text.push_str(&t),
-+            Some(Ok(LlmChunk::Thinking(_))) => {}
-+            Some(Err(_)) | None => break,
-         }
-     }
-     if abort.is_set() {
+@@ -621,6 +621,7 @@ impl EditorUiState {
+         self.layer_layers_scroll.offset = 0.0;
+         self.layer_pages_h_scroll.offset = 0.0;
+         self.layer_layers_h_scroll.offset = 0.0;
++        self.layer_scrollbar = Default::default();
+         self.collapsed_layers.clear();
+         self.last_revealed_layer_anchor = None;
+         self.last_layer_click = None;
+```
+
+**File**: `crates/op-editor-core/src/editor_ui_state/state.rs` (modified, +5/-5)
+```diff
+@@ -183,6 +183,8 @@ pub struct EditorUiState {
+     /// Horizontal scroll offset (px, ≥ 0) of the LayerPanel's 图层
+     /// tree content. Needed for deeply nested layer trees.
+     pub layer_layers_h_scroll: jian_core::scroll::ScrollState,
++    /// LayerPanel Pages / Layers scrollbars: the hovered one and a thumb drag.
++    pub layer_scrollbar: super::layer_scrollbar::LayerScrollbarState,
+     /// Top-bar import dropdown (`从 Figma 导入` / `从 HTML 导入`).
+     pub import_menu_open: bool,
+     /// Shared `Select` scroll / hover state for that dropdown.
+@@ -690,11 +692,9 @@ pub struct EditorUiState {
+     pub layer_sections_collapsed: LayerSectionsCollapsed,
+     /// LayerPanel Pages / Layers divider: chosen Pages height + live drag; kept across documents.
+     pub layer_split: LayerSplitState,
+-    /// Last selection anchor that was expanded and revealed in the layers
+-    /// panel. Compared each frame to auto-reveal when the user changes the
+-    /// selection. Cleared in `clear_document_derived` on document replacement.
+-    /// View-only transient state: never serialized, never part of the undo
+-    /// snapshot.
++    /// Last selection anchor expanded and revealed in the layers panel, compared each frame to
++    /// auto-reveal a new selection. Cleared in `clear_document_derived` on document replacement.
++    /// View-only transient state: never serialized, never part of the undo snapshot.
+     pub last_revealed_layer_anchor: Option<NodeId>,
+     /// Last LayerPanel click target + ms; 400 ms re-press → rename.
+     pub last_layer_click: Option<(LayerContextTarget, u64)>,
+```
+
+**File**: `crates/op-editor-core/src/host_escape_transitions.rs` (modified, +1/-0)
+```diff
+@@ -388,6 +388,7 @@ impl EditorUiState {
+         self.chat_style_chip_hover_since_ms = None;
+         self.hovered_layer_id = None;
+         self.hovered_page_index = None;
++        self.layer_scrollbar.hover = None;
+         self.last_layer_click = None;
+         self.last_canvas_click = None;
+         self.last_variable_name_click = None;
 ```
 
 ---
 
-### Incident Patch 2: `8698418c` (2026-12-23)
-**Commit Message**: fix(desktop): guard pending drafts and Open Recent reorder on replace
+### Incident Patch 2: `12b8bfcc` (2026-12-24)
+**Commit Message**: fix(ci): prefetch pinned Codeberg archives before evaluating Nix (#380)
 
-Commit layer/page rename and inline text drafts before dirty checks so
-drops and replacement prompts never discard uncommitted renames. Capture
-the selected recent path before draining background saves so a finishing
-Save As reordering recents cannot open a different file. Lock the global
-indicator registry around the idle Wait assertion.
+Verify the unpacked source against the existing lockfile hashes and keep the original Git fallback.
 
-**File**: `crates/op-host-desktop/src/app_handler/scheduling.rs` (modified, +7/-1)
+**File**: `.github/workflows/nix-check.yml` (modified, +23/-0)
 ```diff
-@@ -361,7 +361,13 @@ mod tests {
-         let future = animation_wake_instant(clock_start, now, 10_050);
-         assert_eq!(future, clock_start + Duration::from_millis(10_050));
+@@ -55,6 +55,29 @@ jobs:
+       - name: Enable Nix cache
+         uses: DeterminateSystems/magic-nix-cache-action@908b263ff629f4cc17666315b7fd3ec127c6244d # v14
  
--        // Idle app with no animation deadline schedules plain Wait.
-+        // Idle app with no animation deadline schedules plain Wait. Guard
-+        // with the global indicator test lock so concurrent reveal/indicator
-+        // tests cannot leave a deadline pending during this assertion.
-+        let _guard = crate::agent_indicator_test_lock::LOCK
-+            .lock()
-+            .unwrap_or_else(|e| e.into_inner());
-+        op_editor_core::agent_indicators::clear();
-         let mut app = crate::DesktopApp::new(None);
-         app.last_painted_page = Some(app.active_page_paint_identity());
-         assert!(matches!(app.next_wake_control_flow(), ControlFlow::Wait));
-```
-
-**File**: `crates/op-host-desktop/src/app_state.rs` (modified, +26/-5)
-```diff
-@@ -474,13 +474,34 @@ impl DesktopApp {
-         action: op_editor_core::editor_ui_state::FileAction,
-     ) -> op_host_services::doc_io::ActionOutcome {
-         use op_editor_core::editor_ui_state::FileAction;
-+        if let FileAction::OpenRecent(index) = action {
-+            // Capture the target recent path BEFORE draining background
-+            // saves: a finishing Save As moves its own path to the front of
-+            // `recent_files`, so resolving `index` after the drain could
-+            // open a different file than the one the user chose.
-+            let target = self
-+                .host
-+                .editor_state()
-+                .editor_ui
-+                .recent_files
-+                .get(index)
-+                .map(|entry| PathBuf::from(&entry.path));
-+            let Some(target) = target else {
-+                return op_host_services::doc_io::ActionOutcome::Noop;
-+            };
-+            if !crate::persistence_replace_guard::drain_before_replace_for_app(self) {
-+                return op_host_services::doc_io::ActionOutcome::Noop;
-+            }
-+            return persistence::open_recent_path(
-+                &mut self.host,
-+                &mut self.current_path,
-+                self.window.as_ref(),
-+                &target,
-+            );
-+        }
-         if matches!(
-             action,
--            FileAction::New
--                | FileAction::Open
--                | FileAction::OpenRecent(_)
--                | FileAction::Save
--                | FileAction::SaveAs
-+            FileAction::New | FileAction::Open | FileAction::Save | FileAction::SaveAs
-         ) && !crate::persistence_replace_guard::drain_before_replace_for_app(self)
-         {
-             return op_host_services::doc_io::ActionOutcome::Noop;
-```
-
-**File**: `crates/op-host-desktop/src/persistence.rs` (modified, +46/-27)
-```diff
-@@ -369,6 +369,44 @@ fn export_editor_state_to_path(
- /// matching dialog flow. The returned [`ActionOutcome`] tells the
- /// runner which post-action bookkeeping to run — see its variant
- /// docs.
-+/// Open a recent file whose path was already resolved by the caller.
-+/// `DesktopApp::run_file_action` captures the path BEFORE draining background
-+/// saves (a finishing Save As reorders `recent_files` via `touch_recent`), so
-+/// a reordered list can never redirect the selection to another entry.
-+pub(crate) fn open_recent_path(
-+    host: &mut WidgetHostNative,
-+    current_path: &mut Option<PathBuf>,
-+    window: Option<&winit::window::Window>,
-+    path: &std::path::Path,
-+) -> ActionOutcome {
-+    if !crate::persistence_replace_guard::confirm_replace(host, current_path, window) {
-+        return ActionOutcome::Noop;
-+    }
-+    match load_into_host(host, path) {
-+        Ok(Some(bound_path)) => {
-+            fit_loaded_document(host, window);
-+            crate::settings_io::touch_recent(host, &bound_path);
-+            *current_path = Some(bound_path);
-+            refresh_title(current_path, window);
-+            ActionOutcome::Saved
-+        }
-+        Ok(None) => ActionOutcome::Noop,
-+        Err(e) => {
-+            // File missing / parse failure → tell the user and
-+            // drop the stale entry from recents.
-+            eprintln!("[open-recent] {e}; pruning {}", path.display());
-+            show_error_dialog(host, ErrorKind::Open, Some(path), &e.to_string());
-+            let path_s = path.to_string_lossy();
-+            host.editor_state_mut()
-+                .editor_ui
-+                .recent_files
-+                .retain(|r| r.path != path_s.as_ref());
-+            host.mark_editor_state_dirty();
-+            ActionOutcome::Noop
-+        }
-+    }
-+}
++      # Codeberg's Git transport can return 504s even when commit archives
++      # are healthy. Populate the normal source paths with the exact NARs
++      # from the lock file. A missing archive still gets the normal Git fetch.
++      - name: Prefetch locked Codeberg inputs over HTTPS
++        shell: bash
++        run: |
++          set -euo pipefail
++          jq -r '
++            [.nodes[].locked | select(.type == "git")
++              | select(.url | test("^https://codeberg[.]org/caniko/[a-z0-9-]+[.]git$"))
++              | select(.rev | test("^[a-f0-9]{40}$"))
++              | [(.url | rtrimstr(".git")) + "/archive/" + .rev + ".tar.gz", .narHash]]
++            | unique[] | @tsv
++          ' flake.lock > "$RUNNER_TEMP/codeberg-inputs"
++          while IFS=$'\t' read -r url hash; do
++            archive="$RUNNER_TEMP/${url##*/}"
++            if curl -fsSL --proto '=https' --retry 3 --retry-all-errors --max-time 90 -o "$archive" "$url"; then
++              nix store prefetch-file --unpack --name source --expected-hash "$hash" "file://$archive"
++            else
++              echo "::warning::Could not prefetch $url, falling back to the locked Git input"
++            fi
++          done < "$RUNNER_TEMP/codeberg-inputs"
 +
- pub fn run_action(
-     action: op_editor_core::editor_ui_state::FileAction,
-     host: &mut WidgetHostNative,
-@@ -534,35 +572,16 @@ pub fn run_action(
-             ActionOutcome::Noop
-         }
-         FileAction::OpenRecent(i) => {
--            let Some(entry) = host.editor_state().editor_ui.recent_files.get(i).cloned() else {
-+            let Some(path) = host
-+                .editor_state()
-+                .editor_ui
-+                .recent_files
-+                .get(i)
-+                .map(|entry| PathBuf::from(&entry.path))
-+            else {
-                 return ActionOutcome::Noop;
-             };
--            if !crate::persistence_replace_guard::confirm_replace(host, current_path, window) {
--                return ActionOutcome::Noop;
--            }
--            let path = std::path::PathBuf::from(&entry.path);
--            match load_into_host(host, &path) {
--                Ok(Some(bound_path)) => {
--                    fit_loaded_document(host, window);
--                    crate::settings_io::touch_recent(host, &bound_path);
--                    *current_path = Some(bound_path);
--                    refresh_title(current_path, window);
--                    ActionOutcome::Saved
--                }
--                Ok(None) => ActionOutcome::Noop,
--                Err(e) => {
--                    // File missing / parse failure → tell the user and
--                    // drop the stale entry from recents.
--                    eprintln!("[open-recent] {e}; pruning {}", entry.path);
--                    show_error_dialog(host, ErrorKind::Open, Some(&path), &e.to_string());
--                    host.editor_state_mut()
--                        .editor_ui
--                        .recent_files
--                        .retain(|r| r.path != entry.path);
--                    host.mark_editor_state_dirty();
--                    ActionOutcome::Noop
--                }
--            }
-+            open_recent_path(host, current_path, window, &path)
-         }
-         FileAction::ClearRecent => {
-             host.editor_state_mut().editor_ui.recent_files.clear();
-```
-
-**File**: `crates/op-host-desktop/src/persistence_replace_guard.rs` (modified, +197/-2)
-```diff
-@@ -57,8 +57,9 @@ pub(crate) fn confirm_external_open_for_app(
-     })
- }
- 
--/// Drain in-flight background saves (and commit pending text drafts) before
--/// a document replacement checks dirtiness or performs a synchronous save.
-+/// Drain in-flight background saves (and commit pending inline drafts such
-+/// as layer/page rename, text edit, and property inputs) before a document
-+/// replacement checks dirtiness or performs a synchronous save.
- pub(crate) fn drain_before_replace_for_app(app: &mut crate::DesktopApp) -> bool {
-     app.host.commit_pending_input_pub();
-     if app.save_session.is_active() && !app.finish_background_saves() {
-@@ -288,6 +289,7 @@ mod tests {
- mod app_replace_tests {
-     use super::*;
-     use crate::save_session::EnqueueOutcome;
-+    use op_editor_core::pen_node_ext::PenNodeExt as _;
- 
-     fn temp_op_path(tag: &str) -> PathBuf {
-         let nanos = std::time::SystemTime::now()
-@@ -468,4 +470,197 @@ mod app_replace_tests {
- 
-         let _ = std::fs::remove_dir_all(&dir);
-     }
-+
-+    fn clean_fixture_state() -> EditorState {
-+        let doc = jian_ops_schema::load_str(
-+            r#"{"version":"1.0.0","children":[{"type":"rectangle","id":"n1","name":"Original","x":0,"y":0,"width":40,"height":40}]}"#,
-+        )
-+        .expect("fixture doc parses")
-+        .value;
-+        let mut state = EditorState::from_document(doc);
-+        state.mark_saved_revision();
-+        state
-+    }
-+
-+    fn clean_host_with_fixture() -> WidgetHostNative {
-+        let mut host = WidgetHostNative::new();
-+        assert!(host.replace_editor_state(clean_fixture_state()));
-+        assert!(!host.editor_state().is_dirty(), "fixture starts clean");
-+        host
-+    }
-+
-+    #[test]
-+    fn dropped_import_while_layer_rename_active_prompts_and_keeps_rename() {
-+        let mut app = crate::DesktopApp::new(None);
-+        assert!(app.host.replace_editor_state(clean_fixture_state()));
-+        let node_id = op_editor_core::NodeId::new("n1");
-+        assert!(app
-+            .host
-+            .editor_state_mut()
-+            .start_rename_layer(node_id.clone()));
-+        assert!(app.host.editor_state_mut().rename_append(" Draft"));
-+        assert!(
-+            !app.host.editor_state().is_dirty(),
-+            "uncommitted draft is not yet dirty"
-+        );
-+
-+        let target = temp_op_path("rename-drop-target");
-+        let mut prompted = false;
-+        let outcome = confirm_external_open_for_app_with(&mut app, &target, |_, _| {
-+            prompted = true;
-+            Some(Choice::Cancel)
-+        });
-+
-+        assert!(
-+            prompted,
-+            "active layer rename must make the document dirty and prompt"
-+        );
-+        assert_eq!(outcome, ExternalOpen::Keep);
-+        assert!(app.host.editor_state().ui.layer_rename.is_none());
-+        let node =
-+            op_editor_core::walkers::find_node(app.host.editor_state().active_children(), &node_id)
-+                .expect("renamed node present");
-+        assert_eq!(node.base().name.as_deref(), Some("Original Draft"));
-+        assert!(
-+            app.host.editor_state().is_dirty(),
-+            "committed rename is preserved"
-+        );
-+    }
-+
-+    #[test]
-+    fn confirm_replace_commits_page_rename_before_dirty_check() {
-+        let mut host = clean_host_with_fixture();
-+        assert!(host
-+            .editor_state_mut()
-+            .add_page_with_name(Some("Second".into()))
-+            .is_some());
-+        assert!(host.editor_state_mut().start_rename_page(0));
-+        assert!(host.editor_state_mut().rename_append("-Renamed"));
-+        host.editor_state_mut().mark_saved_revision();
-+
-+        let mut path = Some(PathBuf::from("/tmp/current.op"));
-+        let mut prompted = false;
-+        let ok = confirm_replace_with(&mut host, &mut path, None, |_, _| {
-+            prompted = true;
-+            Some(Choice::Cancel)
-+        });
-+        assert!(!ok, "Cancel aborts replacement");
-+        assert!(
-+            prompted,
-+            "uncommitted page rename prompts before replacement"
-+        );
-+        assert!(host.editor_state().ui.layer_rename.is_none());
-+        let page_name = &host.editor_state().doc.pages.as_ref().unwrap()[0].name;
-+        assert!(
-+            page_name.contains("-Renamed"),
-+            "page rename landed, got {page_name:?}"
-+        );
-+    }
-+
-+    #[test]
-+    fn confirm_replace_closes_inline_text_edit_before_dirty_check() {
-+        let doc = jian_ops_schema::load_str(
-+            r#"{"version":"1.0.0","children":[{"type":"text","id":"t1","name":"Title","x":0,"y":0,"width":100,"height":24,"content":"Hello"}]}"#,
-+        )
-+        .expect("text fixture parses")
-+        .value;
-+        let mut state = EditorState::from_document(doc);
-+        state.mark_saved_revision();
-+        let mut host = WidgetHostNative::new();
-+        assert!(host.replace_editor_state(state));
-+        assert!(host
-+            .editor_state_mut()
-+            .start_text_edit(op_ed
-```
-
-**File**: `crates/op-host-native/src/widget_host/shortcuts.rs` (modified, +43/-6)
-```diff
-@@ -595,14 +595,51 @@ impl WidgetHostNative {
-         self.commit_variable_row_focus_if_any();
-     }
- 
--    /// Public proxy: commit every pending text-input draft — a
--    /// half-typed property-panel field or variable-row value — into
--    /// the document. The desktop binary calls this before a
--    /// reload-style git op (pull / branch switch / merge) so an
--    /// in-progress edit is captured by dirty-detection instead of
--    /// being silently dropped by the reload. `commit_property_focus_if_any`
-+    /// Public proxy: commit every pending inline draft — layer/page rename,
-+    /// canvas text edit, half-typed property-panel field or variable-row
-+    /// value — into the document. The desktop binary calls this before
-+    /// persistence, document-replace / reload, or template-save actions so
-+    /// an in-progress edit is captured by dirty-detection and snapshots
-+    /// instead of being silently dropped. `commit_property_focus_if_any`
-     /// already chains the variable-row commit.
-     pub fn commit_pending_input_pub(&mut self) {
-+        let now_ms = self.now_ms;
-+        if let Some(rename) = self.editor_state.ui.layer_rename.as_mut() {
-+            rename.input.commit_composition(now_ms);
-+        }
-+        let rename_mutation =
-+            self.editor_state
-+                .ui
-+                .layer_rename
-+                .as_ref()
-+                .map(|rename| match &rename.target {
-+                    op_editor_core::ui_draft::LayerContextTarget::Layer(_) => {
-+                        op_editor_core::CollabDocumentMutation::NodeProperty(
-+                            op_editor_core::CollabNodeField::Name,
-+                        )
-+                    }
-+                    op_editor_core::ui_draft::LayerContextTarget::Page(_) => {
-+                        op_editor_core::CollabDocumentMutation::Unsupported(
-+                            op_editor_core::CollabUnsupportedFeature::PageStructure,
-+                        )
-+                    }
-+                });
-+        let rename_closed = match rename_mutation {
-+            Some(mutation) if !self.collab_allows_document_mutation(mutation) => {
-+                self.editor_state.rename_cancel()
-+            }
-+            Some(_) => self.editor_state.rename_commit(),
-+            None => false,
-+        };
-+        if rename_closed {
-+            self.mark_dirty();
-+        }
-+        if self.editor_state.text_edit_commit_composition(now_ms) {
-+            self.mark_dirty();
-+        }
-+        if self.editor_state.text_edit_commit() {
-+            self.mark_dirty();
-+        }
-         self.commit_property_focus_if_any();
-     }
- 
+       # The flake pins its vendor inputs as github revs while the repository
+       # pins the same code as submodules; the two drift the moment a submodule
+       # bump forgets the flake (this broke the whole workflow when jian gained
 ```
 
 ---
 
-### Incident Patch 3: `f138ae89` (2026-12-23)
-**Commit Message**: fix(editor): keep collab guest pending txns consistent and clear satisfied edits
+### Incident Patch 3: `d89a1bb8` (2026-12-25)
+**Commit Message**: fix(mcp): restore session state when persistence fails (#393)
 
-Carry-over updated before/desired_after/changes without updating submitted_txn,
-leaving a txn that could no longer be applied over before. Store the rebased
-txn except when a resume replay must resend the exact original wire Submit to
-avoid ClientOpReuse. Resolve non-replay AlreadySatisfied pendings instead of
-leaving them latched and blocking document_mutation_allowed indefinitely.
-
-**File**: `crates/op-collab/src/guest_pending.rs` (modified, +43/-13)
+**File**: `crates/op-host-services/src/mcp_serve.rs` (modified, +4/-0)
 ```diff
-@@ -214,14 +214,11 @@ impl GuestSessionCore {
-                     txn,
-                 }))])
+@@ -146,6 +146,9 @@ fn process_message_with_auto_finalize(
+     // and deliberately ignored here.
+     let response =
+         process_message_with_applier_profiled(state, line, profile, |tool, state, cmd| {
++            // File-backed sessions retain this state for the next request.
++            // Roll back history and metadata as well as the document on I/O failure.
++            let checkpoint = state.clone();
+             // `EditorState::apply` runs the pre-validate-then-mutate
+             // discipline; `false` means the command rejected and the
+             // document was NOT changed.
+@@ -158,6 +161,7 @@ fn process_message_with_auto_finalize(
+                 run_write_repairs_after_apply(state, &repair_scope);
              }
--            PendingRebase::AlreadySatisfied { desired } => {
--                self.displayed_document = Some(Arc::new(desired));
--                Ok(vec![GuestEffect::PendingCancelled {
--                    client_op_id: pending.client_op_id,
--                    reason: PendingCancelReason::AlreadySatisfied,
--                    changes: pending.changes,
--                }])
--            }
-+            PendingRebase::AlreadySatisfied { .. } => self.stage_pending_rollback(
-+                pending.client_op_id,
-+                PendingCancelReason::AlreadySatisfied,
-+                pending.changes,
-+            ),
-             PendingRebase::Conflict(reason) => {
-                 self.stage_pending_rollback(pending.client_op_id, reason, pending.changes)
+             if let Err(e) = save_editor_state(state, path) {
++                *state = checkpoint;
+                 applier_failed = Some(format!("save failed: {e}"));
+                 return false;
              }
-@@ -386,26 +383,59 @@ fn property_conflict(
-     Ok(PendingCancelReason::StructuralConflict)
+```
+
+**File**: `crates/op-host-services/src/mcp_serve/tests_dispatch.rs` (modified, +45/-0)
+```diff
+@@ -530,3 +530,48 @@ fn motion_tools_render_native_mcp_images_and_export_the_same_clip() {
+         .unwrap();
+     assert!(gif.starts_with(b"GIF89a"));
  }
- 
-+/// Re-project an in-flight pending edit onto a newer confirmed document for
-+/// optimistic display. `resume_verdict_pending` is true only when the caller
-+/// will immediately replay the pending Submit after this install to fetch a
-+/// cached owner verdict.
- pub(crate) fn carry_pending_over_confirmed(
-     pending: &PendingEdit,
-     confirmed: &Arc<PenDocument>,
-     policy: &RebasePolicy,
-+    resume_verdict_pending: bool,
- ) -> Result<CarriedPending, GuestError> {
-     match rebase_pending(pending, confirmed, policy)? {
-         PendingRebase::Rebased {
--            desired, changes, ..
-+            desired,
-+            txn,
-+            changes,
-         } => {
-             let mut rebased = pending.clone();
-             rebased.before = confirmed.clone();
-             rebased.desired_after = Arc::new(desired);
-             rebased.changes = changes;
-+            if !resume_verdict_pending {
-+                rebased.submitted_txn = txn;
-+            }
-+            // When a resume replay is about to run, keep the ORIGINAL wire
-+            // `submitted_txn` for that replay: the owner deduplicates by
-+            // `client_op_id` and rejects a changed `txn` with `ClientOpReuse`.
-+            // Its StaleBase verdict then re-enters `retry_stale_pending`, which
-+            // submits the rebased txn under a fresh counter and `base_seq`.
-             Ok((rebased.desired_after.clone(), Some(rebased), None))
-         }
-         PendingRebase::AlreadySatisfied { desired } => {
--            let mut rebased = pending.clone();
--            rebased.before = confirmed.clone();
--            rebased.desired_after = Arc::new(desired);
--            Ok((rebased.desired_after.clone(), Some(rebased), None))
-+            if resume_verdict_pending && pending.status == PendingEditStatus::Submitted {
-+                // Keep the original `submitted_txn` untouched for this one
-+                // replay: the cached Commit carries the owner's committed
-+                // txn, and matching it recovers `seq` for the undo index.
-+                let mut rebased = pending.clone();
-+                rebased.before = confirmed.clone();
-+                rebased.desired_after = Arc::new(desired);
-+                return Ok((rebased.desired_after.clone(), Some(rebased), None));
-+            }
-+            // The authoritative document already contains this edit's values.
-+            // Keeping it pending without an upcoming replay would block
-+            // `document_mutation_allowed` indefinitely waiting for a verdict
-+            // that may never arrive. Resolve it silently via `AlreadySatisfied`.
-+            Ok((
-+                confirmed.clone(),
-+                None,
-+                Some(crate::CancelledPendingEdit {
-+                    client_op_id: pending.client_op_id.clone(),
-+                    reason: PendingCancelReason::AlreadySatisfied,
-+                    changes: pending.changes.clone(),
-+                }),
-+            ))
-         }
-         PendingRebase::Conflict(reason) => Ok((
-             confirmed.clone(),
-```
-
-**File**: `crates/op-collab/src/guest_sync.rs` (modified, +15/-3)
-```diff
-@@ -142,9 +142,15 @@ impl GuestSessionCore {
-         } else {
-             GuestInstallReason::Snapshot
-         };
-+        let resume_verdict_pending = self.replay_pending_after_resume && !self.pending_replay_sent;
-         let unresolved = self.pending.as_ref().filter(|_| accepted.is_none());
-         let (displayed, pending, pending_cancel) = if let Some(pending) = unresolved {
--            carry_pending_over_confirmed(pending, &confirmed, &self.rebase_policy())?
-+            carry_pending_over_confirmed(
-+                pending,
-+                &confirmed,
-+                &self.rebase_policy(),
-+                resume_verdict_pending,
-+            )?
-         } else {
-             (confirmed.clone(), None, None)
-         };
-@@ -267,8 +273,14 @@ impl GuestSessionCore {
-                 )
-             }
-         } else if let Some(pending) = &self.pending {
--            let (displayed, pending, cancel) =
--                carry_pending_over_confirmed(pending, &candidate_confirmed, &self.rebase_policy())?;
-+            let resume_verdict_pending =
-+                self.replay_pending_after_resume && !self.pending_replay_sent;
-+            let (displayed, pending, cancel) = carry_pending_over_confirmed(
-+                pending,
-+                &candidate_confirmed,
-+                &self.rebase_policy(),
-+                resume_verdict_pending,
-+            )?
-             (
-                 displayed,
-                 pending,
-```
-
-**File**: `crates/op-collab/tests/pending_rebase.rs` (added, +207/-0)
-```diff
-@@ -0,0 +1,207 @@
-+use jian_ops_schema::{node::PenNode, PenDocument};
-+use op_collab::{
-+    apply_txn, canonical_document_hash, diff_supported, ApplyContext, ClientOpId, CollabMessage,
-+    Commit, CommitAuthor, CommitSeq, DiffContext, Epoch, FrameEnvelope, GuestConnectionState,
-+    GuestEffect, GuestSessionConfig, GuestSessionCore, Participant, ParticipantId, PeerId,
-+    PeerNamespace, PendingCancelReason, Role, SessionId, Snapshot, Submit, Welcome, WireLimits,
-+    CANONICAL_HASH_VERSION,
-+};
 +
-+fn initial_document() -> PenDocument {
-+    serde_json::from_str(
-+        r#"{"version":"1.0","children":[{"type":"rectangle","id":"base","x":0,"y":0}]}"#,
-+    )
-+    .unwrap()
-+}
-+
-+fn set_position(document: &PenDocument, x: f64, y: f64) -> PenDocument {
-+    let mut document = document.clone();
-+    let PenNode::Rectangle(rectangle) = &mut document.children[0] else {
-+        panic!("fixture is a rectangle");
-+    };
-+    rectangle.base.x = Some(x);
-+    rectangle.base.y = Some(y);
-+    document
-+}
-+
-+fn guest() -> GuestSessionCore {
-+    GuestSessionCore::new(
-+        SessionId::from("session"),
-+        Epoch(7),
-+        Welcome {
-+            participant_id: ParticipantId::from("participant-guest"),
-+            peer_id: PeerId::from("guest"),
-+            role: Role::Editor,
-+            seq: CommitSeq(0),
-+            peer_namespace: "guest".into(),
-+            document_schema_version: "1.0".into(),
-+            hash_version: CANONICAL_HASH_VERSION,
-+            limits: WireLimits::default(),
-+            participants: vec![
-+                Participant {
-+                    participant_id: ParticipantId::from("participant-owner"),
-+                    peer_id: PeerId::from("owner"),
-+                    role: Role::Owner,
-+                    display_name: None,
-+                    avatar_url: None,
-+                },
-+                Participant {
-+                    participant_id: ParticipantId::from("participant-guest"),
-+                    peer_id: PeerId::from("guest"),
-+                    role: Role::Editor,
-+                    display_name: None,
-+                    avatar_url: None,
-+                },
-+            ],
-+        },
-+        GuestSessionConfig::default(),
-+    )
-+    .unwrap()
-+}
-+
-+fn frame(message: CollabMessage) -> FrameEnvelope {
-+    FrameEnvelope::new(SessionId::from("session"), Epoch(7), message)
-+}
-+
-+fn snapshot(document: &PenDocument, seq: CommitSeq) -> Snapshot {
-+    Snapshot {
-+        seq,
-+        document: document.clone(),
-+        doc_hash: canonical_document_hash(document).unwrap(),
-+    }
-+}
-+
-+fn take_install(effects: Vec<GuestEffect>) -> op_collab::PreparedGuestInstall {
-+    effects
-+        .into_iter()
-+        .find_map(|effect| match effect {
-+            GuestEffect::PrepareInstall(prepared) => Some(*prepared),
-+            _ => None,
-+        })
-+        .expect("effects contain an install")
-+}
-+
-+fn finalize(
-+    core: &mut GuestSessionCore,
-+    prepared: op_collab::PreparedGuestInstall,
-+) -> Vec<GuestEffect> {
-+    let hash = prepared.candidate_hash();
-+    core.finalize_install(prepared, hash).unwrap()
-+}
-+
-+fn install_initial(core: &mut GuestSessionCore, document: &PenDocument) {
-+    assert_eq!(core.state(), GuestConnectionState::AwaitingSnapshot);
-+    let effects = core
-+        .accept_frame(frame(CollabMessage::Snapshot(Box::new(snapshot(
-+            document,
-+            CommitSeq(0),
-+        )))))
-+        .unwrap();
-+    finalize(core, take_install(effects));
-+}
-+
-+fn extract_submit(effect: GuestEffect) -> Submit {
-+    let GuestEffect::Send(CollabMessage::Submit(submit)) = effect else {
-+        panic!("local edit emits Submit");
-+    };
-+    submit
-+}
-+
-+fn owner_commit(seq: u64, counter: u64, before: &PenDocument, after: &PenDocument) -> Commit {
-+    let supported = diff_supported(
-+        before,
-+        after,
-+        &DiffContext::new(
-+            PeerNamespace::try_from("owner").unwrap(),
-+            Role::Owner,
-+            Some(0),
-+        ),
++#[test]
++fn failed_persistence_cannot_leak_into_an_unrelated_write() {
++    let root = std::env::temp_dir().join(format!("mcp-save-rollback-{}", std::process::id()));
++    std::fs::create_dir_all(&root).unwrap();
++    let path = root.join("main.op");
++    std::fs::write(
++        &path,
++        r#"{"version":"1.0","children":[
++        {"type":"rectangle","id":"a","name":"Blue"},
++        {"type":"rectangle","id":"b","name":"Label"}]}"#,
 +    )
 +    .unwrap();
-+    Commit {
-+        client_op_id: ClientOpId {
-+            peer_id: PeerId::from("owner"),
-+            local_counter: counter,
-+        },
-+        seq: CommitSeq(seq),
-+        author: CommitAuthor {
-+            participant_id: ParticipantId::from("participant-owner"),
-+            peer_id: PeerId::from("owner"),
-+        },
-+        txn: supported.txn,
-+        doc_hash: canonical_document_hash(after).unwrap(),
-+    }
++    let mut state = load_editor_state(&path).unwrap();
++    let before = state.doc.clone();
++    let token = state.undo_history_token();
++    let update = |node: &str, name: &str| {
++        serde_json::json!({
++            "jsonrpc":"2.0","id":4,"method":"tools/call",
++            "params":{"name":"update_node","arguments":{"nodeId":node,"name":name}}
++        })
++        .to_string()
++    };
++    // A directory as destination reliably rejects replacement, even as root.
++    let response = process_message(&mut state, &root, &update("a", "rejected"))
++        .unwrap()
++        .unwrap();
++    assert!(!mcp_response_succeeded(&response));
++    assert_eq!(state.doc, before);
++    assert_eq!(state.undo_history_token(), token);
++    let ok = process_message(&mut state, &path, &update("b", "new"))
++        .unwrap()
++        .unwrap();
++    assert!(mcp_response_succeeded(&ok));
++    let saved = load_editor_state(&path).unwrap();
++    assert_eq!(
++        saved.active_children()[0].base().name.as_deref(),
++        Some("Blue")
++    );
++    assert_eq!(
++        saved.active_children()[1].base().name.as_deref(),
++        Some("new")
++    );
++    std::fs::remove_dir_all(root).unwrap();
 +}
-+
-+#[test]
-+fn carried_pending_keeps_rebased_txn_matching_before_and_desired() {
-+    let initial = initial_document();
-+    let mut core = guest();
-+    install_initial(&mut core, &initial);
-+    let local = set_position(&initial, 10.0, 0.0);
-+    let first = extract_submit(core.begin_local_edit(&local).unwrap());
-+
-+    // Remote changes y on the same node: the old ReplaceExact expected_hash
-+    // (and pre-remote node payload) no longer matches confirmed.
-+    let mut remote = initial.clone();
-+    let PenNode::Rect
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #378** (2026-12-24): feat(editor): refresh OP Studio brand logo and repository banner (@finiking)
-- **PR #377** (closed): fix(security): harden codegen sanitization, import budgets, and agent bounds (@finiking)
-- **PR #376** (2026-12-24): fix(i18n): interpolate count in git _one templates and fix locale typos (@finiking)
-- **PR #375** (closed): fix(web): pass the widget boundary check and pin merged jian (@Kayshen-X)
-- **PR #374** (2026-12-24): fix(web): restore the widget boundary for timeline videos (@Kayshen-X)
-- **PR #373** (2026-12-24): feat(editor): import videos and cut them on the timeline (@Kayshen-X)
+- **PR #413** (2026-12-27): fix(editor): keep the pencil cursor and cursor swarm settings across documents (@wilderchavezl)
+- **PR #411** (2026-12-27): fix(agent): stop routing missing Windows CLIs through cmd /c (@wilderchavezl)
+- **PR #410** (2026-12-27): docs: list the missing crates in the crate layout (@wilderchavezl)
+- **PR #409** (2026-12-27): fix(i18n): translate Portuguese strings still left in English (@AstralunaProject)
+- **PR #407** (2026-12-26): feat(web-studio): add independent copy handoff, board-by-name focus, and browser export (@finiking)
+- **PR #405** (2026-12-26): feat(panels): fold the layer panel's pages and layers sections (@wilderchavezl)
 
 ---
 
@@ -2659,69 +2253,33 @@ leaving them latched and blocking document_mutation_allowed indefinitely.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. agent): avoid panicking design-system timer outside tokio time driver
+## X. panels): show and drag the layer panel's scrollbars
 
 **RULE**:
-When implementing operations in `crates/op-orchestrator/src/abort_stall_tests.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ZSeven-W/op-studio. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/CLAUDE.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ZSeven-W/op-studio. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6890c484`: agent): avoid panicking design-system timer outside tokio time driver. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `deaaddb2`: panels): show and drag the layer panel's scrollbars. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/op-orchestrator/src/abort_stall_tests.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/CLAUDE.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-
-#[test]
-fn generate_design_system_under_futures_block_on_never_panics() {
-    use crate::test_support::{ScriptResponse, ScriptedLlm};
-
-    let mut expected: DesignSystem = default_design_system().clone();
-    expected.aesthetic = "custom neon violet".into();
-    let llm = ScriptedLlm::new(vec![ScriptResponse::Text(custom_ds_json())]);
-    let ds = futures::executor::block_on(generate_design_system(
-        "prompt",
-        &llm,
-        None,
-        None,
-        &AbortFlag::new(),
-    ));
-    assert_eq!(ds.aesthetic, expected.aesthetic);
-    assert_eq!(ds.palette, expected.palette);
-}
-
-#[test]
-fn generate_design_system_under_timerless_tokio_runtime_never_panics() {
-    use crate::test_support::{ScriptResponse, ScriptedLlm};
-
-    let llm = ScriptedLlm::new(vec![ScriptResponse::Text(custom_ds_json())]);
-    let rt = tokio::runtime::Builder::new_current_thread()
-        .build()
-        .expect("runtime without enable_time");
-    let ds = rt.block_on(generate_design_system(
-        "prompt",
-        &llm,
-        None,
-        None,
-        &AbortFlag::new(),
-    ));
-    assert_eq!(ds.aesthetic, "custom neon violet");
-}
-
-#[test]
-fn generate_design_system_without_timer_still_enforc
+10. `press_layer_and_click_tiers` — the LayerPanel's Pages / Layers divider, then its scrollbar tracks (`press_flow::layer_panel_press`), then LayerPanel section headers (fold / unfold) / rows / Page rows + chat-defocus
+`apply_cursor_move` (native `widget_host/input.rs`) runs its own 10-tier ladder: modals → floating panels → a live rail-resize drag (and the LayerPanel's Pages / Layers divider and scrollbar drags, for the same reason) → a motion timeline drag → in-flight property/text/crop/node/pen drags (pointer capture) → menus + Git panel → property-panel popovers → StatusBar/align/model-picker → TopBar → the left rail's slides tab → the single-shot chat probe (deliberately non-consuming, so the late drags still run) → late pointer-capture drags → base hover. The rail resize sits with the early pointer-capture drags rather than the late ones because its pointer travels back *over* the rail it is resizing, where the slides-tab hover tier would otherwise claim the move — which is exactly why the left rail could once be dragged wider but never narrower. It keeps one owned `PropertyPanel` snapshot per event in `CursorMoveCtx::property_panel_probe` so the expensive snapshot/i18n work
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+10. `press_layer_and_click_tiers` — the LayerPanel's Pages / Layers divider (`press_flow::layer_panel_press`), then LayerPanel section headers (fold / unfold) / rows / Page rows + chat-defocus
+`apply_cursor_move` (native `widget_host/input.rs`) runs its own 10-tier ladder: modals → floating panels → a live rail-resize drag (and the LayerPanel's Pages / Layers divider drag, for the same reason) → a motion timeline drag → in-flight property/text/crop/node/pen drags (pointer capture) → menus + Git panel → property-panel popovers → StatusBar/align/model-picker → TopBar → the left rail's slides tab → the single-shot chat probe (deliberately non-consuming, so the late drags still run) → late pointer-capture drags → base hover. The rail resize sits with the early pointer-capture drags rather than the late ones because its pointer travels back *over* the rail it is resizing, where the slides-tab hover tier would otherwise claim the move — which is exactly why the left rail could once be dragged wider but never narrower. It keeps one owned `PropertyPanel` snapshot per event in `CursorMoveCtx::property_panel_probe` so the expensive snapshot/i18n work happens at most once.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6890c484` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `deaaddb2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
