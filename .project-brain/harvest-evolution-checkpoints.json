@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T03:34:08.954Z",
+  "last_updated": "2026-12-27T03:55:03.598Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-27T02:08:18.011Z",
@@ -8,7 +8,7 @@
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2026-12-27T03:34:05.870Z",
+      "processed_at": "2026-12-27T03:54:59.961Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -943,7 +943,7 @@
       "staged_for_review": 1
     },
     "clastix-kamaji-learnings.md": {
-      "processed_at": "2026-12-25T16:59:41.670Z",
+      "processed_at": "2026-12-27T03:54:56.710Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2298,7 +2298,7 @@
       "staged_for_review": 0
     },
     "hf-qwen-qwen3.8-flash-next-learnings.md": {
-      "processed_at": "2026-12-24T07:15:19.473Z",
+      "processed_at": "2026-12-27T03:54:55.498Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5403,7 +5403,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 14067,
+  "total_dossiers_evaluated": 14070,
   "total_canonical_promoted": 1239,
-  "total_staged_for_review": 10386
+  "total_staged_for_review": 10388
 }

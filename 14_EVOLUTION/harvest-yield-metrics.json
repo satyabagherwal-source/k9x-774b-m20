@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T03:33:51.816Z",
-  "total_cycles_completed": 20744,
-  "total_learnings_persisted": 20744,
-  "total_rules_promoted": 17425,
+  "last_updated": "2026-12-27T03:54:50.650Z",
+  "total_cycles_completed": 20746,
+  "total_learnings_persisted": 20746,
+  "total_rules_promoted": 17426,
   "history": [
-    {
-      "timestamp": "2026-12-25T23:20:33.352Z",
-      "repository": "CrawlCove/robots-txt-tester",
-      "learningId": "learn-github-crawlcove-robots-txt-tester",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-25T23:20:40.351Z",
-      "repository": "tailscale/tailscale",
-      "learningId": "learn-github-tailscale-tailscale",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-25T23:34:27.685Z",
       "repository": "CrawlCove/xml-sitemap-validator",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-27T03:33:51.816Z",
       "repository": "aome510/spotify-player",
       "learningId": "learn-github-aome510-spotify-player",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T03:54:41.074Z",
+      "repository": "Qwen/Qwen3.8-Flash-Next",
+      "learningId": "learn-huggingface-qwen-qwen3-8-flash-next",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T03:54:50.650Z",
+      "repository": "clastix/kamaji",
+      "learningId": "learn-github-clastix-kamaji",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

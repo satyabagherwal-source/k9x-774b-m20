@@ -22152,3 +22152,5 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `11c17b9a` | Multi-dimensional audit evidence | 2026-12-27T03:19:55.985Z |
 | `learn-huggingface-minimaxai-minimax-h3` | `https://huggingface.co/MiniMaxAI/MiniMax-H3` | `hf-minimax` | Multi-dimensional audit evidence | 2026-12-27T03:33:50.244Z |
 | `learn-github-aome510-spotify-player` | `https://github.com/aome510/spotify-player` | `15f47e79` | Multi-dimensional audit evidence | 2026-12-27T03:33:51.808Z |
+| `learn-huggingface-qwen-qwen3-8-flash-next` | `https://huggingface.co/Qwen/Qwen3.8-Flash-Next` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-27T03:54:41.065Z |
+| `learn-github-clastix-kamaji` | `https://github.com/clastix/kamaji` | `f03acf71` | Multi-dimensional audit evidence | 2026-12-27T03:54:50.641Z |

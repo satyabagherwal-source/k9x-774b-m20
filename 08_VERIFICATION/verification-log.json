@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261224-E7DB",
-    "timestamp": "2026-12-24T13:23:30.383Z",
-    "repository": "Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
-    "learningId": "learn-huggingface-infatoshi-glm-5-3-uncensored-exl3-3-0bpw",
-    "contentHash": "30dc91bf21954c22e2313ef5d113dfd486f70871e3957ab6b6ea501abdd1540a",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-EILW",
-    "timestamp": "2026-12-24T13:23:44.948Z",
-    "repository": "rqlite/rqlite",
-    "learningId": "learn-github-rqlite-rqlite",
-    "contentHash": "446b6cab96ade2b97bffad8d870f3b1f537fa1f804761c86d1a146d285407ea8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261224-EK60",
     "timestamp": "2026-12-24T13:23:46.968Z",
     "repository": "gocd/gocd",
@@ -7490,6 +7460,36 @@
     "repository": "aome510/spotify-player",
     "learningId": "learn-github-aome510-spotify-player",
     "contentHash": "fbd2292106609c0749093cea4c8c6deeab691bab66df1b131224239b58429031",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-E90I",
+    "timestamp": "2026-12-27T03:54:41.058Z",
+    "repository": "Qwen/Qwen3.8-Flash-Next",
+    "learningId": "learn-huggingface-qwen-qwen3-8-flash-next",
+    "contentHash": "08f436fb4cd9502cd4d3adc56aa57cc198d80104cb9f03fa82dd50bc653dc577",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-EGEH",
+    "timestamp": "2026-12-27T03:54:50.633Z",
+    "repository": "clastix/kamaji",
+    "learningId": "learn-github-clastix-kamaji",
+    "contentHash": "8b5e40489eb3f3ab005ed97a78c19470a9866198888f963d01cd82ec014eb1ca",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

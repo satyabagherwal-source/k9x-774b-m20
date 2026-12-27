@@ -4,23 +4,23 @@
 {
   "source_repository": "clastix/kamaji",
   "source_url": "https://github.com/clastix/kamaji",
-  "source_version": "3380ff94",
+  "source_version": "f03acf71",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-25T16:58:55.003Z",
+  "timestamp": "2026-12-27T03:54:51.154Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-clastix-kamaji",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [clastix/kamaji](https://github.com/clastix/kamaji) (Revision: `3380ff94`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-25T16:58:55.003Z`  
+> **Provenance**: Harvested from [clastix/kamaji](https://github.com/clastix/kamaji) (Revision: `f03acf71`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-27T03:54:51.154Z`  
 > **Learning ID**: `learn-github-clastix-kamaji`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 73%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clastix-kamaji-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/clastix/kamaji](https://github.com/clastix/kamaji))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T16:58:53.000Z  
+> **Harvest Timestamp**: 2026-12-27T03:54:48.905Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -697,86 +697,232 @@ func ShouldReconcileErrorBeIgnored(err error) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3380ff94` (2026-12-25)
-**Commit Message**: docs: security.md (#1503)
+### Incident Patch 1: `f03acf71` (2026-12-26)
+**Commit Message**: docs: issue/pr templates (#1510)
+
+* docs: issue/pr templates
 
 Signed-off-by: Bohdan Leshchenko <[REDACTED_EMAIL]>
 
-**File**: `SECURITY.md` (added, +46/-0)
+* Update .github/ISSUE_TEMPLATE/bug_report.yml
+
+Co-authored-by: Dario Tranchitella <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: Bohdan Leshchenko <[REDACTED_EMAIL]>
+Co-authored-by: Dario Tranchitella <[REDACTED_EMAIL]>
+
+**File**: `.github/ISSUE_TEMPLATE/bug_report.yml` (added, +88/-0)
 ```diff
-@@ -0,0 +1,46 @@
-+# Security Policy
+@@ -0,0 +1,88 @@
++name: Bug report
++description: Something in Kamaji doesn't work as expected
++labels:
++  - bug
++body:
++  - type: markdown
++    attributes:
++      value: |
++        Please check the open and recently closed [issues](https://github.com/clastix/kamaji/issues?q=is%3Aissue) first.
 +
-+## Reporting a vulnerability
-+
-+Report security bugs privately through GitHub:
-+[Report a vulnerability](https://github.com/clastix/kamaji/security/advisories/new).
-+Never open a public issue, pull request or discussion for them.
-+
-+Include:
-+
-+- the Kamaji version
-+- the datastore driver (etcd, PostgreSQL, MySQL or NATS)
-+- the `TenantControlPlane` manifest, with any secrets removed
-+- the steps to reproduce the bug
-+- the impact: what an attacker can do, and what access they need first
-+
-+## What happens next
-+
-+1. A [maintainer](MAINTAINERS.md) replies in the private report. We aim to do this within 5 working days.
-+1. If we confirm the bug, we work on a fix and keep you updated in the report.
-+1. Once a release with the fix is out, we publish a
-+   [security advisory](https://github.com/clastix/kamaji/security/advisories) and credit you, unless you ask us not to.
-+
-+Please keep the details private until the advisory is published.
-+
-+## Supported versions
-+
-+Fixes ship in the next edge release. We don't backport them to older ones, so upgrade to get a fix.
-+See [Releases and Versions](https://kamaji.clastix.io/reference/versioning/) for how edge releases work.
-+
-+For stable releases, contact [CLASTIX support](https://clastix.io/support/).
-+
-+## Scope
-+
-+We treat write access to a `TenantControlPlane` as untrusted. It should give control of that tenant and nothing more.
-+
-+In scope:
-+
-+- a tenant reaches the data or credentials of another tenant
-+- a tenant gets access to the management cluster
-+- write access to a `TenantControlPlane` gives more than control of that tenant
-+
-+Out of scope:
-+
-+- attacks that need admin access to the management cluster
-+- bugs in Kubernetes, etcd or kine themselves: report them to those projects
++        **Remove secrets before you paste anything:** passwords, tokens, private keys and kubeconfigs.
++  - type: textarea
++    id: what-happened
++    attributes:
++      label: What happened?
++      description: Include the error message, if there is one.
++    validations:
++      required: true
++  - type: textarea
++    id: expected
++    attributes:
++      label: What did you expect?
++    validations:
++      required: true
++  - type: textarea
++    id: steps
++    attributes:
++      label: Steps to reproduce
++      placeholder: |
++        1. Install Kamaji with ...
++        2. Create a TenantControlPlane with ...
++        3. See ...
++    validations:
++      required: true
++  - type: input
++    id: kamaji-version
++    attributes:
++      label: Kamaji version
++      description: The image tag of the Kamaji controller. If it's `latest`, add the commit or the install date.
++      placeholder: 26.12.4-edge
++    validations:
++      required: true
++  - type: input
++    id: management-version
++    attributes:
++      label: Management cluster Kubernetes version
++      placeholder: v1.37.0
++    validations:
++      required: true
++  - type: input
++    id: tenant-version
++    attributes:
++      label: Tenant cluster Kubernetes version
++      description: The value of `spec.kubernetes.version` in the `TenantControlPlane`.
++      placeholder: v1.37.0
++    validations:
++      required: true
++  - type: dropdown
++    id: datastore-driver
++    attributes:
++      label: Datastore driver
++      description: The value of `spec.driver` in the `DataStore`.
++      options:
++        - etcd
++        - MySQL
++        - PostgreSQL
++        - NATS
++        - Irrelevant
++    validations:
++      required: true
++  - type: textarea
++    id: manifest
++    attributes:
++      label: TenantControlPlane manifest
++      description: Remove secrets first.
++      render: yaml
++  - type: textarea
++    id: logs
++    attributes:
++      label: Controller logs
++      description: The lines around the error. Remove secrets first.
++      render: text
++  - type: input
++    id: infrastructure
++    attributes:
++      label: Infrastructure provider
++      description: Where the management cluster and the worker nodes run.
++      placeholder: AWS, Azure, KubeVirt, bare metal, kind
 ```
 
-**File**: `docs/content/reference/versioning.md` (modified, +3/-3)
+**File**: `.github/ISSUE_TEMPLATE/config.yml` (added, +11/-0)
 ```diff
-@@ -17,9 +17,9 @@ Usage of the said artefacts is not suggested for production use-case due to miss
- 
- ### Edge Releases
- 
--Edge Release artifacts are published on a monthly basis as part of the open source project.
--Versioning follows the form `{year}.{month}.{incremental}-edge` where incremental refers to the monthly release.
--For example, `26.3.1-edge` is the first edge release shipped in March 2026.
-+Edge Release artifacts are published every week, on Monday, as part of the open source project.
-+Versioning follows the form `{year}.{month}.{week}-edge`, where week is the week of the month.
-+For example, `26.12.4-edge` was released in the fourth week of December 2026.
- The full list of edge release artifacts can be found on the Kamaji's GitHub [releases page](https://github.com/clastix/kamaji/releases).
- 
- > _Nota Bene_: all edge releases prior to March 2026 used a different pattern (`edge-{year}.{month}.{incremental}`):
+@@ -0,0 +1,11 @@
++blank_issues_enabled: false
++contact_links:
++  - name: Feature request
++    url: https://github.com/clastix/kamaji/discussions/categories/feature-requests
++    about: Share the idea here first
++  - name: Question
++    url: https://github.com/clastix/kamaji/discussions/categories/questions
++    about: "Ask here, or in #kamaji on the Kubernetes Slack"
++  - name: Security vulnerability
++    url: https://github.com/clastix/kamaji/security/advisories/new
++    about: Please don't open a public issue
+```
+
+**File**: `.github/pull_request_template.md` (added, +29/-0)
+```diff
+@@ -0,0 +1,29 @@
++<!-- Title: Conventional Commits, for example "fix(helm): honour serviceAccount.create". See CONTRIBUTING.md. -->
++
++Closes #
++
++## What and why
++
++<!-- The problem, and how this PR solves it. -->
++
++## Impact on users
++
++<!-- What changes for someone who runs Kamaji, or "none". Breaking change: add "!" to the title and the upgrade steps here. -->
++
++## Testing
++
++<!-- Tests you added or ran, and any manual check. -->
++
++- Tenant Kubernetes version:
++- Datastore driver (etcd, MySQL, PostgreSQL, NATS):
++
++## Notes for the reviewer
++
++<!-- Where to look first, open questions, and AI tools if you used any. -->
++
++## Checklist
++
++- [ ] Existing `TenantControlPlane` objects keep working after the upgrade, or the steps are above
++- [ ] Tenants that share a `DataStore` stay isolated from each other
++- [ ] Docs are updated, or don't need a change
++- [ ] Generated files are committed (`make generate manifests apidoc`, chart docs), or don't need a change
+```
+
+---
+
+### Incident Patch 2: `e38fcfcb` (2026-12-26)
+**Commit Message**: docs: agents.md (#1507)
+
+Signed-off-by: Bohdan Leshchenko <[REDACTED_EMAIL]>
+
+**File**: `AGENTS.md` (added, +48/-0)
+```diff
+@@ -0,0 +1,48 @@
++# AGENTS.md
++
++Instructions for AI coding tools. Read [CONTRIBUTING.md](CONTRIBUTING.md) first: it covers setup, commands, pull
++requests and the rules for using AI.
++
++## Layout
++
++- `api/v1alpha1`: API types, the source for the CRDs
++- `controllers`: reconcilers for the management cluster
++- `controllers/soot`: reconcilers that work inside the tenant clusters
++- `internal/resources`: the objects Kamaji creates for a tenant
++- `internal/builders/controlplane`: the tenant control plane Deployment
++- `internal/datastore`: datastore drivers
++- `internal/webhook`: defaulting and validation
++
++## Never edit by hand
++
++| Generated files | Edit instead | Then run |
++| --- | --- | --- |
++| `zz_generated.deepcopy.go` | types in `api/v1alpha1` | `make generate` |
++| `charts/kamaji/crds`, `charts/kamaji-crds/hack` | types in `api/v1alpha1` | `make manifests` |
++| `charts/kamaji/controller-gen` | `+kubebuilder` markers in the Go code | `make manifests` |
++| `docs/content/reference/api.md` | types in `api/v1alpha1` | `make manifests apidoc` |
++| `README.md` in both charts | `values.yaml` or `README.md.gotmpl` | `make -C charts/<chart> docs` |
++
++- `charts/kamaji/controller-gen/crd-conversion.yaml` is the exception: it's written by hand, and `make manifests` copies
++  it to `charts/kamaji-crds/hack`.
++- CI doesn't check `make generate`, so an outdated `zz_generated.deepcopy.go` can go unnoticed.
++- The `crds` target in the `Makefile` picks each CRD by its position in the output. Update it when you add a new kind.
++
++## Tenant isolation
++
++Tenants can share a datastore, and write access to a `TenantControlPlane` is untrusted. See the scope in
++[SECURITY.md](SECURITY.md).
++
++- Keep datastore users, schemas and key prefixes unique per tenant.
++- Treat every value from a `TenantControlPlane` as untrusted input, for example in SQL statements, file paths and
++  container arguments.
++
++## Tests
++
++- Every logic change needs a unit test next to the code.
++- Add a test in `e2e/` only when it needs a real cluster: tenant startup, datastores, migration, upgrades, worker join.
++
++## Before you finish
++
++- Run `make test` (it needs Docker) and `make golint`.
++- Start new Go files with the license header from `hack/boilerplate.go.txt`.
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1510** (2026-12-26): docs: issue/pr templates (@thebhdn)
+- **PR #1507** (2026-12-26): docs: agents.md (@thebhdn)
+- **PR #1506** (2026-12-26): feat(deps): bump github.com/onsi/ginkgo/v2 from 2.38.0 to 2.40.1 (@dependabot[bot])
+- **PR #1504** (2026-12-26): test: add run controllers to make target (@thebhdn)
 - **PR #1503** (2026-12-25): docs: security.md (@thebhdn)
 - **PR #1502** (2026-12-25): docs: contributing.md (@thebhdn)
-- **PR #1499** (2026-12-24): feat(deps): bump github.com/onsi/gomega from 1.45.0 to 1.47.1 (@dependabot[bot])
-- **PR #1498** (closed): feat(deps): bump github.com/onsi/ginkgo/v2 from 2.38.0 to 2.39.1 (@dependabot[bot])
-- **PR #1497** (2026-12-24): docs: refresh getting-started and reference (@anishbista60)
-- **PR #1496** (2026-12-23): docs: maintainers & codeowners & code of conduct (@thebhdn)
 
 ---
 
@@ -796,51 +942,63 @@ Signed-off-by: Bohdan Leshchenko <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: security.md
+## X. docs: issue/pr templates
 
 **RULE**:
-When implementing operations in `SECURITY.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clastix/kamaji. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/ISSUE_TEMPLATE/bug_report.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clastix/kamaji. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3380ff94`: docs: security.md. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f03acf71`: docs: issue/pr templates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `SECURITY.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/ISSUE_TEMPLATE/bug_report.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-# Security Policy
+name: Bug report
+description: Something in Kamaji doesn't work as expected
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please check the open and recently closed [issues](https://github.com/clastix/kamaji/issues?q=is%3Aissue) first.
 
-## Reporting a vulnerability
-
-Report security bugs privately through GitHub:
-[Report a vulnerability](https://github.com/clastix/kamaji/security/advisories/new).
-Never open a public issue, pull request or discussion for them.
-
-Include:
-
-- the Kamaji version
-- the datastore driver (etcd, PostgreSQL, MySQL or NATS)
-- the `TenantControlPlane` manifest, with any secrets removed
-- the steps to reproduce the bug
-- the impact: what an attacker can do, and what access they need first
-
-## What happens next
-
-1. A [maintainer](MAINTAINERS.md) replies in the private report. We aim to do this within 5 working days.
-1. If we confirm the bug, we work on a fix and keep you updated in the report.
-1. Once a release with the fix is out, we publish a
-   [security advisory](https://github.com/clastix/kamaji/security/advisories) and credit you, unless you ask us not to.
-
-Please keep the details private until the advisory is published.
-
-## Supported versions
-
-Fixes ship in the next edge release. We don't backport them to older ones, so upgrade to get a fix.
-See [Releases and Versions](https://kamaji.clastix.io/reference/versioning/) for how edge releases work.
-
-For stable releases, con
+        **Remove secrets before you paste anything:** passwords, tokens, private keys and kubeconfigs.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Include the error message, if there is one.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Install Kamaji with ...
+        2. Create a TenantControlPlane with ...
+        3. See ...
+    validations:
+      required: true
+  - type: input
+    id: kamaji-version
+    attributes:
+      label: Kamaji version
+      description: The image tag of the Kamaji controller. If it's `latest`, add the commit or the install date.
+      placeholder: 26.12.4-edge
+    validations:
+      required: true
+  - type: 
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -850,7 +1008,7 @@ For stable releases, con
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3380ff94` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f03acf71` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

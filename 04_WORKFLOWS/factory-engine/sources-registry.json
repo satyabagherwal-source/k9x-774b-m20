@@ -66,8 +66,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-27T03:34:01.340Z",
-    "lastVerified": "2026-12-27T03:34:01.340Z",
+    "lastChecked": "2026-12-27T03:54:55.197Z",
+    "lastVerified": "2026-12-27T03:54:55.197Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -130,8 +130,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-27T02:45:57.636Z",
-    "lastVerified": "2026-12-27T02:45:57.636Z",
+    "lastChecked": "2026-12-27T03:54:52.780Z",
+    "lastVerified": "2026-12-27T03:54:52.780Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -253,9 +253,9 @@
   "openziti-zrok": {
     "name": "zrok",
     "officialUrl": "https://github.com/openziti/zrok",
-    "lastChecked": "2026-12-26T20:08:50.103Z",
+    "lastChecked": "2026-12-27T03:54:46.996Z",
     "revisionIdentifier": "0cd93b9d",
-    "lastVerified": "2026-12-26T20:08:50.103Z"
+    "lastVerified": "2026-12-27T03:54:46.996Z"
   },
   "run-llama-llama_index": {
     "name": "llama_index",
@@ -3750,5 +3750,60 @@
     "lastChecked": "2026-12-27T03:33:58.813Z",
     "revisionIdentifier": "df8a9bb4",
     "lastVerified": "2026-12-27T03:33:58.813Z"
+  },
+  "sharkdp-pastel": {
+    "name": "pastel",
+    "officialUrl": "https://github.com/sharkdp/pastel",
+    "lastChecked": "2026-12-27T03:54:36.981Z",
+    "revisionIdentifier": "01d4252a",
+    "lastVerified": "2026-12-27T03:54:36.981Z"
+  },
+  "hf-qwen-qwen3.8-flash-next": {
+    "name": "Qwen/Qwen3.8-Flash-Next",
+    "officialUrl": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-27T03:54:39.617Z",
+    "lastVerified": "2026-12-27T03:54:39.617Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-qwen-qwen3-8-flash-next",
+    "contentHash": "08f436fb4cd9502cd4d3adc56aa57cc198d80104cb9f03fa82dd50bc653dc577",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "software-mansion-react-native-gesture-handler": {
+    "name": "react-native-gesture-handler",
+    "officialUrl": "https://github.com/software-mansion/react-native-gesture-handler",
+    "lastChecked": "2026-12-27T03:54:42.272Z",
+    "revisionIdentifier": "64dc5f61",
+    "lastVerified": "2026-12-27T03:54:42.272Z"
+  },
+  "clastix-kamaji": {
+    "name": "clastix/kamaji",
+    "officialUrl": "https://github.com/clastix/kamaji",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-27T03:54:48.905Z",
+    "lastVerified": "2026-12-27T03:54:48.905Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-clastix-kamaji",
+    "contentHash": "8b5e40489eb3f3ab005ed97a78c19470a9866198888f963d01cd82ec014eb1ca",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "typedb-typedb": {
+    "name": "typedb",
+    "officialUrl": "https://github.com/typedb/typedb",
+    "lastChecked": "2026-12-27T03:54:49.563Z",
+    "revisionIdentifier": "4693b760",
+    "lastVerified": "2026-12-27T03:54:49.563Z"
   }
 }
