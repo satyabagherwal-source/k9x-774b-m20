@@ -4,22 +4,22 @@
 {
   "source_repository": "meshery/meshery",
   "source_url": "https://github.com/meshery/meshery",
-  "source_version": "3d527731",
+  "source_version": "343efd96",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-25T20:33:21.264Z",
+  "timestamp": "2026-12-27T06:53:55.392Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-meshery-meshery",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [meshery/meshery](https://github.com/meshery/meshery) (Revision: `3d527731`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-25T20:33:21.264Z`  
+> **Provenance**: Harvested from [meshery/meshery](https://github.com/meshery/meshery) (Revision: `343efd96`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-27T06:53:55.392Z`  
 > **Learning ID**: `learn-github-meshery-meshery`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `meshery/meshery` (Commit: `3d527731`)
+- **Target Repository**: `meshery/meshery` (Commit: `343efd96`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T20:33:18.691Z  
+> **Harvest Timestamp**: 2026-12-27T06:53:52.365Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Meshery, the cloud native manager
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 12676 stars
+- **Stars / Engagement**: 12704 stars
 
 ---
 
@@ -815,11 +815,11 @@ if __name__ == "__main__":
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #26917** (2026-12-25): **fix(server): handle ignored errors in RemoteProvider.GetConnections**
-  *Symptoms*: Fixes #26913  RemoteProvider.GetConnections ignored errors from url.Parse, http.NewRequest and io.ReadAll. These are now returned as MeshKit errors. Non-200 responses are still reported with their status code.  <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Bug Fixes**   * Connection retrieval now reports URL, request-construction, and response-body read errors instead of silently ignoring them.   * Non-successful responses continue to report the HTTP status and response details.  <!-- end of auto-generated comment: release notes by coderabbit.ai -->
+- **Issue #27074** (2026-12-27): **[mesheryctl] Reject whitespace-only component search queries**
+  *Symptoms*: Fixes #24911  `mesheryctl component search "   "` passed argument validation and sent a whitespace-only query to the server. This trims the query with `strings.TrimSpace`, rejects it if empty after trimming, and sends the trimmed value otherwise.  Added two test cases: whitespace-only query throws invalid argument error, and a name with surrounding spaces is trimmed before search. `TestSearchComponent` passes locally.  Signed-off commit included.  <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Bug Fixes**   * Component searches now reject blank or whitespace-only queries and ignore surrounding whitespace when processing search terms.  <!-- end of auto-generated comment: release notes by coderabbit.ai -->
 
-- **Issue #26914** (2026-12-25): **fix(server): handle errors in GetConnections request creation and body reading**
-  *Symptoms*: Fixes #26913 ## What Changed  - Added error handling when creating the HTTP request in `GetConnections`. - Added error handling when reading the response body in `GetConnections`, distinguishing between HTTP OK and error status codes. - Added unit tests covering error scenarios for `GetConnections` request creation, body reading, and JSON parsing.  ✅ Low: The change is a well-bounded bug fix that improves error handling and robustness in GetConnections along with thorough test coverage.  Updates from [git push no-mistakes](https://github.com/kunchenguid/no-mistakes)  <!-- no-mistakes-pipeline-attestation:v1 {"head_sha":"ca229413ee33a6f5f2df97874310c87c5080aa3d","steps":[{"step":"intent","status":"skipped"},{"step":"rebase","status":"completed"},{"step":"review","status":"completed"},{"step":"test","status":"completed"},{"step":"document","status":"completed"},{"step":"lint","status":"completed"},{"step":"push","status":"completed"},{"step":"pr","status":"running"},{"step":"ci","status":"pending"}],"live_validation":{"verdict":"go","live":3,"total":3}} -->  <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Bug Fixes**   * Connection retrieval now reports failures to construct a request instead of silently continuing.   * Response body read failures now return an error for both successful and unsuccessful server responses. Errors for unsuccessful responses include t
+- **Issue #27068** (2026-12-27): **test(mesheryctl): update workspace environment error expectations**
+  *Symptoms*: ## Problem  `mesheryctl Unit tests` fails on `master` in `TestWorkspaceEnvironment` (package `mesheryctl/internal/cli/root/workspaces`). Fixes #27060.  After #26861 (`c5c4cba2a7`, `0f8c0694ab`), `MakeRequest` parses Meshery Server's error JSON and wraps the result to keep the server's advice. The workspace environment expectations were not updated:  1. `remove_failure_keeps_the_server's_message`: the error now carries the parsed server message `Unable to remove an environment from workspace: environment not found (meshery-server-1457)` instead of the raw JSON body. 2. `a_login_or_server_failure_keeps_its_own_error`: the HTTP 500 error is wrapped by `WithServerAdvice`, so `AssertMeshkitErrorsEqual`'s `reflect.TypeOf(got)` check saw `*utils.serverError` instead of `*meshkiterrors.Error`, and the expected message was still the raw JSON body.  ## Change  - Update `testdata/workspace.environment.remove.error.golden` to the parsed server message. - Expect the parsed message for the HTTP 500 case in `environment_test.go`. - `AssertMeshkitErrorsEqual` now compares the MeshKit error an error carries (via `errors.As`) instead of the outer wrapper type, so commands that keep the server's advice can be asserted the same way as before.  ## Verification  ``` go test --short ./mesheryctl/internal/cli/root/workspaces/ -run 'TestWorkspaceEnvironment$' -count=1 go test --short ./mesheryctl/... -count=1 go vet ./mesheryctl/pkg/utils ./mesheryctl/internal/cli/root/workspaces ```  - `TestWorkspac
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -836,795 +836,810 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `29a0adcf` (2026-12-25)
-**Commit Message**: fix(server): return 400 Bad Request for malformed client patternFile
+### Incident Patch 1: `343efd96` (2026-12-27)
+**Commit Message**: Merge pull request #26571 from sameerk4525-gif/fix/25966-final
 
-Return http.StatusBadRequest instead of http.StatusInternalServerError in PatternFileHandler when client-supplied patternFile fails IsDesignInAlpha2Format parsing, while preserving the structured MeshKit JSON error response via writeMeshkitError. Add TestPatternFileHandler_RejectsMalformedPatternFile regression test.
+fix(mesheryctl): preserve design export extension and classify OCI image archives
 
-Signed-off-by: zeroCache05 <[REDACTED_EMAIL]>
-
-**File**: `server/handlers/design_engine_handler.go` (modified, +1/-1)
+**File**: `docs/content/en/guides/configuration-management/import-export-designs.md` (modified, +12/-2)
 ```diff
-@@ -110,7 +110,7 @@ func (h *Handler) PatternFileHandler(
- 		event := events.NewEvent().ActedUpon(payload.PatternID).FromSystem(*h.SystemID).FromOwner(userID).WithCategory("pattern").WithAction("view").WithDescription("Failed to parse design").WithMetadata(patternErrorEventMetadata(r, payload.PatternID, "", "", err)).Build()
- 		h.persistAndPublish(provider, token, userID, event)
- 		h.log.Error(err)
--		writeMeshkitError(rw, err, http.StatusInternalServerError)
-+		writeMeshkitError(rw, err, http.StatusBadRequest)
+@@ -257,10 +257,14 @@ mesheryctl design export <design-name-or-ID> [--type <type>] [-o <directory>]
+ 
+ - `--type` is one of:
+     - `current` (default): the design as Meshery stores it now.
+-    - `original`: the file you originally imported, such as the Helm chart or manifest.
++    - `original`: the file you originally imported, such as a Helm chart, a manifest, or an OCI image archive.
+     - `oci`: the design as an OCI image.
+ - `-o` is the directory to save the file in. The default is the current directory.
+ 
++For `--type original`, `mesheryctl` saves the original OCI archive bytes as a `.tar` file when Meshery Server responds with `application/tar` or `application/x-tar`. Both `--type original` and `--type oci` use numbered `.tar` filenames such as `my-app_ef1234567890(1).tar` when a name is already taken. Long design names may be shortened in the filename so you can reimport the archive directly.
++
++If an older Meshery Server reports the archive as YAML, `mesheryctl` saves the same bytes with a `.yaml` extension. Rename the file to a short `.tar` filename such as `source.tar` before reimporting it.
++
+ Run the command for the format you need:
+ 
+ ```bash
+@@ -274,7 +278,13 @@ mesheryctl design export my-app --type oci
+ mesheryctl design export my-helm-design --type original
+ ```
+ 
+-To generate a Helm chart or a Kubernetes manifest from your current design, use the Meshery UI.
++To reimport a numbered export, put single quotes around the path. Use the same quoting for numbered Helm (`.tar.gz`) and YAML (`.yaml`) exports.
++
++```bash
++mesheryctl design import -f './exports/my-app_ef1234567890(1).tar'
++```
++
++To export a design as a Helm chart or a Kubernetes manifest, use Meshery UI.
+ {{< /tabs >}}
+ 
+ ## See also
+```
+
+**File**: `mesheryctl/internal/cli/root/design/export.go` (modified, +63/-36)
+```diff
+@@ -16,20 +16,24 @@ package design
+ 
+ import (
+ 	"bytes"
++	"errors"
+ 	"fmt"
+ 	"io"
++	"mime"
+ 	"net/http"
+ 	"net/url"
+ 	"os"
+ 	"path/filepath"
+ 	"strings"
++	"unicode/utf8"
+ 
+ 	"github.com/manifoldco/promptui"
+ 	"github.com/meshery/meshery/mesheryctl/internal/cli/root/config"
+ 	"github.com/meshery/meshery/mesheryctl/pkg/utils"
+ 	"github.com/meshery/meshery/server/models"
+ 	encoding "github.com/meshery/meshkit/encoding"
+ 	meshkitutils "github.com/meshery/meshkit/utils"
++	"github.com/meshery/schemas/models/core"
+ 	"github.com/spf13/cobra"
+ 	"github.com/spf13/pflag"
+ 	"github.com/spf13/viper"
+@@ -182,15 +186,8 @@ func exportDesign(baseUrl, design, designType string) error {
+ 		return utils.ErrReadFromBody(err)
+ 	}
+ 
+-	filename := generateFilename(pattern.Name, design, designType, pattern.Type.String)
+-	outputFilePath := filepath.Join(outputDir, filename)
+-	outputFilePath = getUniqueFilename(outputFilePath)
+-
+-	if err = os.MkdirAll(filepath.Dir(outputFilePath), 0o755); err != nil {
+-		return models.ErrMakeDir(err, outputFilePath)
+-	}
+-
+-	return writeToFile(outputFilePath, buf)
++	ext := exportFileExtension(designType, pattern.Type.String, resp.Header.Get("Content-Type"))
++	return writeExportFile(outputDir, pattern.Name, design, ext, buf.Bytes())
+ }
+ 
+ func fetchPatternData(dataURL string) (*models.MesheryPattern, error) {
+@@ -225,37 +222,36 @@ func makeRequest(method, url string) (*http.Response, error) {
+ 	return utils.MakeRequest(req)
+ }
+ 
+-// generateFilename names the exported file after what the server sends back:
++// exportFileExtension matches the exported file to what the server sends back:
+ // an OCI image tarball for "oci", the uploaded source for "original" (a
+-// packaged chart for Helm, YAML for Kubernetes manifests and Docker Compose),
++// packaged chart for Helm, tar for OCI archives, or YAML for text designs),
+ // and a Meshery design YAML for "current".
+-func generateFilename(patternName, design, designType, sourceType string) string {
+-	lastPartOfID := strings.Split(design, "-")[len(strings.Split(design, "-"))-1]
+-	// The design name comes from the server and may contain path separators
+-	// or "..", so sanitize it to keep the file inside the output directory.
+-	filename := fmt.Sprintf("%s_%s", utils.SanitizeFileName(patternName), lastPartOfID)
++func exportFileExtension(designType, sourceType, contentType string) string {
+ 	switch designType {
+ 	case "oci":
+-		filename += ".tar"
++		return ".tar"
+ 	case "original":
+-		if models.DesignType(sourceType) == models.HelmChart {
+-			filename += ".tar.gz"
+-		} else {
+-			filename += ".yaml"
++		switch models.DesignType(sourceType) {
++		case models.HelmChart, "helmchart", models.DesignType(core.HelmChart):
++			return ".tar.gz"
++		}
++		mediaType, _, _ := mime.ParseMediaType(contentType)
++		if (sourceType == string(core.MesheryDesign) || sourceType == string(models.Design)) &&
++			(mediaType == "application/tar" || mediaType == "application/x-tar") {
++			return ".tar"
+ 		}
+-	default:
+-		filename += ".yaml"
+ 	}
+-	return filename
++	return ".yaml"
+ }
+ 
+-func writeToFile(outputFilePath string, buf *bytes.Buffer) error {
+-	err := meshkitutils.WriteToFile(outputFilePath, buf.String())
+-	if err != nil {
+-		return err
++func truncateExportName(name string, limit int) string {
++	if len(name) <= limit {
++		return name
++	}
++	for !utf8.RuneStart(name[limit]) {
++		limit--
+ 	}
+-	utils.Log.Info("Design exported to ", outputFilePath)
+-	return nil
++	return name[:limit]
+ }
+ 
+ func centerAlign(text string, width int) string {
+@@ -354,15 +350,46 @@ func selectPatternPrompt(patterns []models.MesheryPattern, baseURL string) (mode
+ 	}
+ }
+ 
+-func getUniqueFilename(filename string) string {
+-	base, ext := filepath.Split(strings.TrimSuffix(filename, filepath.Ext(filename)))
++func writeExportFile(dir, patternName, design, ext string, content []byte) error {
++	const maxFilenameBytes = 255
++	const importTempSuffixBytes = 10
++
++	idSuffix := "_" + design[strings.LastIndexByte(design, '-')+1:]
++	nameLimit := maxFilenameBytes - len(idSuffix) - len(ext)
++	if ext == ".tar" || ext == ".tar.gz" {
++		nameLimit -= importTempSuffixBytes
++	}
++	// The design name comes from the server and may contain path separators
++	// or "..", so sanitize it to keep the file inside the output directory.
++	name := truncateExportName(utils.SanitizeFileName(patternName), nameLimit)
++	filename := filepath.Join(dir, name+idSuffix+ext)
++	if err := os.MkdirAll(filepath.Dir(filename), 0o755); err != nil {
++		return models.ErrMakeDir(err, filename)
++	}
++
+ 	for i := 1; ; i++ {
+-		if _, err := os.Stat(filename); os.IsNotExist(err) {
+-			break
++		file, err := os.OpenFile(filename, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o666)
++		if errors.Is(err, os.ErrExist) {
++			number := fmt.Sprintf("(%d)", i)
++			stem := truncateExportName(name, nameLimit-len(number)) + idSuffix
++			if ext == ".tar" {
++				filename = filepath.Join(dir, stem+number+ext)
++			} else {
++				filename = filepath.Join(dir, number+stem+ext)
++			}
++			continue
+ 		}
+-	
+```
+
+**File**: `mesheryctl/internal/cli/root/design/export_test.go` (modified, +268/-24)
+```diff
+@@ -1,19 +1,27 @@
+ package design
+ 
+ import (
++	"bytes"
+ 	"encoding/json"
+ 	"fmt"
+ 	"net/http"
+ 	"net/url"
+ 	"os"
+ 	"path/filepath"
++	"strings"
+ 	"testing"
+ 
+ 	"github.com/gofrs/uuid"
+ 	"github.com/jarcoal/httpmock"
+ 	"github.com/meshery/meshery/mesheryctl/pkg/utils"
+ 	"github.com/meshery/meshery/server/models"
+ 	meshkiterrors "github.com/meshery/meshkit/errors"
++	"github.com/meshery/meshkit/files"
++	"github.com/meshery/meshkit/models/oci"
++	"github.com/meshery/schemas/models/core"
++	"github.com/stretchr/testify/require"
++	"helm.sh/helm/v3/pkg/chart"
++	"helm.sh/helm/v3/pkg/chartutil"
+ )
+ 
+ // TestErrDoRequestNilError ensures ErrDoRequest does not panic when err is nil.
+@@ -272,21 +280,20 @@ func TestFetchPatternIDByName(t *testing.T) {
+ 	}
+ }
+ 
+-func TestGenerateFilename(t *testing.T) {
+-	const id = "a12b3c4d-5e6f-4890-abcd-ef1234567890"
++func TestExportFileExtension(t *testing.T) {
+ 	tests := []struct {
+ 		designType, sourceType, want string
+ 	}{
+-		{"current", "", "my-design_ef1234567890.yaml"},
+-		{"oci", "", "my-design_ef1234567890.tar"},
+-		{"original", string(models.HelmChart), "my-design_ef1234567890.tar.gz"},
+-		{"original", string(models.K8sManifest), "my-design_ef1234567890.yaml"},
+-		{"original", string(models.DockerCompose), "my-design_ef1234567890.yaml"},
++		{"current", "", ".yaml"},
++		{"oci", "", ".tar"},
++		{"original", string(models.HelmChart), ".tar.gz"},
++		{"original", string(models.K8sManifest), ".yaml"},
++		{"original", string(models.DockerCompose), ".yaml"},
+ 	}
+ 	for _, tt := range tests {
+ 		t.Run(tt.designType+"/"+tt.sourceType, func(t *testing.T) {
+-			if got := generateFilename("my-design", id, tt.designType, tt.sourceType); got != tt.want {
+-				t.Fatalf("generateFilename(%q, %q) = %q, want %q", tt.designType, tt.sourceType, got, tt.want)
++			if got := exportFileExtension(tt.designType, tt.sourceType, ""); got != tt.want {
++				t.Fatalf("exportFileExtension(%q, %q) = %q, want %q", tt.designType, tt.sourceType, got, tt.want)
+ 			}
+ 		})
+ 	}
+@@ -301,45 +308,282 @@ func TestExportDesignFileExtension(t *testing.T) {
+ 	utils.TokenFlag = utils.GetToken(t)
+ 
+ 	const design = "a12b3c4d-5e6f-4890-abcd-ef1234567890"
++
++	archive := exportOCIArchive(t, "0.0.1")
++	longName := strings.Repeat("é", 119)
++	longFirst := strings.Repeat("é", 114) + "_ef1234567890.tar"
++	longRepeated := strings.Repeat("é", 112) + "_ef1234567890(%d).tar"
+ 	tests := []struct {
+-		name, designType, sourceType, downloadPath, wantFile string
++		name, designType, sourceType, downloadPath, wantFile, contentType, repeatFormat, displayName string
+ 	}{
+-		{"oci image is a tar", "oci", string(models.Design), "?oci=true", "my-design_ef1234567890.tar"},
+-		{"original kubernetes manifest is yaml", "original", string(models.K8sManifest), "/Kubernetes%20Manifest", "my-design_ef1234567890.yaml"},
+-		{"original helm chart is a gzipped tar", "original", string(models.HelmChart), "/Helm%20Chart", "my-design_ef1234567890.tar.gz"},
++		{"current design is yaml", "current", "meshery-design", "", "my-design_ef1234567890.yaml", "", "(%d)my-design_ef1234567890.yaml", ""},
++		{"generated OCI archive is a tar", "oci", string(models.Design), "?oci=true", "my-design_ef1234567890.tar", "application/tar", "my-design_ef1234567890(%d).tar", ""},
++		{"original kubernetes manifest is yaml", "original", string(models.K8sManifest), "/Kubernetes%20Manifest", "my-design_ef1234567890.yaml", "", "(%d)my-design_ef1234567890.yaml", ""},
++		{"original kubernetes manifest with tar media type is yaml", "original", string(models.K8sManifest), "/Kubernetes%20Manifest", "my-design_ef1234567890.yaml", "application/x-tar", "(%d)my-design_ef1234567890.yaml", ""},
++		{"original docker compose with tar media type is yaml", "original", string(models.DockerCompose), "/Docker%20Compose", "my-design_ef1234567890.yaml", "application/x-tar", "(%d)my-design_ef1234567890.yaml", ""},
++		{"original helm chart is a gzipped tar", "original", string(models.HelmChart), "/Helm%20Chart", "my-design_ef1234567890.tar.gz", "application/x-tar", "(%d)my-design_ef1234567890.tar.gz", ""},
++		{"original OCI archive is a tar", "original", "meshery-design", "/meshery-design", "my-design_ef1234567890.tar", "application/tar", "my-design_ef1234567890(%d).tar", ""},
++		{"original Design archive is a tar", "original", string(models.Design), "/Design", "my-design_ef1234567890.tar", "application/x-tar", "my-design_ef1234567890(%d).tar", ""},
++		{"original text design is yaml", "original", "meshery-design", "/meshery-design", "my-design_ef1234567890.yaml", "application/x-yaml", "(%d)my-design_ef1234567890.yaml", ""},
++		{"original legacy text design is yaml", "original", string(models.Design), "/Design", "my-design_ef1234567890.yaml", "application/x-yaml", "(%d)my-design_ef1234567890.yaml", ""},
++		{"long original OCI archive can be reimported", "original", "meshery-design", "/meshery-design", longFirst, "application/tar", longRepeated, longName},
++		{"long generated OCI archive can be reimported", "oci"
+```
+
+**File**: `server/handlers/design_roundtrip_test.go` (modified, +147/-0)
+```diff
+@@ -8,9 +8,11 @@ import (
+ 	"encoding/json"
+ 	"fmt"
+ 	"io"
++	"mime"
+ 	"net/http"
+ 	"net/http/httptest"
+ 	"path/filepath"
++	"strings"
+ 	"testing"
+ 
+ 	"github.com/gofrs/uuid"
+@@ -414,3 +416,148 @@ func TestPackagedDesignYAMLCollectionAliases(t *testing.T) {
+ 		})
+ 	}
+ }
++
++// TestOriginalOCIExportImportRoundtrip covers importing an OCI image tarball,
++// downloading its original source, and reimporting the unchanged archive.
++// The CLI's file extension and byte preservation are tested separately in
++// TestExportDesignFileExtension.
++func TestOriginalOCIExportImportRoundtrip(t *testing.T) {
++	archive := legacyOCIExport(t)
++	t.Run("regular archive members", func(t *testing.T) {
++		checkOriginalOCIExportImportRoundtrip(t, archive)
++	})
++	t.Run("linked archive members", func(t *testing.T) {
++		checkOriginalOCIExportImportRoundtrip(t, linkedOCIArchive(t, archive))
++	})
++	t.Run("GNU sparse archive members", func(t *testing.T) {
++		checkOriginalOCIExportImportRoundtrip(t, sparseOCIArchive(t, archive))
++	})
++}
++
++func checkOriginalOCIExportImportRoundtrip(t *testing.T, archive []byte) {
++	t.Helper()
++	fixture := newPatternPOSTFixture(t)
++	user := &models.User{ID: uuid.Must(uuid.NewV4())}
++	provider := &identityImportProvider{fixture.provider}
++
++	importArchive := func(name, filename string, content []byte) uuid.UUID {
++		t.Helper()
++		var body pattern.MesheryPatternImportRequestBody
++		require.NoError(t, body.FromMesheryPatternImportFilePayload(pattern.MesheryPatternImportFilePayload{
++			Name: &name, FileName: filename, File: content,
++		}))
++		data, err := json.Marshal(body)
++		require.NoError(t, err)
++		req := httptest.NewRequest(http.MethodPost, "/api/pattern/import", bytes.NewReader(data))
++		rec := httptest.NewRecorder()
++		fixture.h.DesignFileImportHandler(rec, req, nil, user, provider)
++		require.Equal(t, http.StatusOK, rec.Code, rec.Body.String())
++		var imported []models.MesheryPattern
++		require.NoError(t, json.Unmarshal(rec.Body.Bytes(), &imported))
++		require.Len(t, imported, 1)
++		require.NotNil(t, imported[0].ID)
++		return *imported[0].ID
++	}
++
++	originalID := importArchive("original-oci", "source.tar", archive)
++	saved := fixture.load(t, originalID)
++	require.Equal(t, archive, saved.SourceContent)
++	require.True(t, saved.Type.Valid)
++	id := originalID.String()
++
++	req := httptest.NewRequest(http.MethodGet, "/api/pattern/download/"+id+"/"+saved.Type.String, nil)
++	req = mux.SetURLVars(req, map[string]string{"id": id, "sourcetype": saved.Type.String})
++	rec := httptest.NewRecorder()
++	fixture.h.GetMesheryPatternSourceHandler(rec, req, nil, user, provider)
++	require.Equal(t, http.StatusOK, rec.Code, rec.Body.String())
++	require.Equal(t, "application/tar", rec.Header().Get("Content-Type"))
++	require.Equal(t, archive, rec.Body.Bytes())
++
++	kind, params, err := mime.ParseMediaType(rec.Header().Get("Content-Disposition"))
++	require.NoError(t, err)
++	require.Equal(t, "attachment", kind)
++	require.Equal(t, id+".tar", params["filename"])
++
++	reimportedID := importArchive("reimported-oci", params["filename"], rec.Body.Bytes())
++	require.NotEqual(t, originalID, reimportedID)
++	original := fixture.load(t, originalID)
++	reimported := fixture.load(t, reimportedID)
++	require.Equal(t, "original-oci", original.Name)
++	require.Equal(t, "reimported-oci", reimported.Name)
++	require.Equal(t, archive, original.SourceContent)
++	require.Equal(t, archive, reimported.SourceContent)
++}
++
++func linkedOCIArchive(t *testing.T, archive []byte) []byte {
++	t.Helper()
++	reader := tar.NewReader(bytes.NewReader(archive))
++	var linked bytes.Buffer
++	writer := tar.NewWriter(&linked)
++	for {
++		header, err := reader.Next()
++		if err == io.EOF {
++			break
++		}
++		require.NoError(t, err)
++		require.Equal(t, byte(tar.TypeReg), header.Typeflag)
++		require.Equal(t, filepath.Base(header.Name), header.Name)
++		name := header.Name
++		require.NoError(t, writer.WriteHeader(&tar.Header{
++			Name: name, Typeflag: tar.TypeLink, Linkname: "links/" + name, Mode: 0o644,
++		}))
++		require.NoError(t, writer.WriteHeader(&tar.Header{
++			Name: "links/" + name, Typeflag: tar.TypeSymlink, Linkname: "../members/" + name, Mode: 0o644,
++		}))
++		header.Name = "members/" + name
++		require.NoError(t, writer.WriteHeader(header))
++		_, err = io.Copy(writer, reader)
++		require.NoError(t, err)
++	}
++	require.NoError(t, writer.Close())
++	return linked.Bytes()
++}
++
++func sparseOCIArchive(t *testing.T, archive []byte) []byte {
++	t.Helper()
++	reader := tar.NewReader(bytes.NewReader(archive))
++	var sparse bytes.Buffer
++	writer := tar.NewWriter(&sparse)
++	for {
++		header, err := reader.Next()
++		if err == io.EOF {
++			break
++		}
++		require.NoError(t, err)
++		payload, err := io.ReadAll(reader)
++		require.NoError(t, err)
++		require.NotEmpty(t, payload)
++		logicalSize := len(payload)
++		if strings.HasSuffix(header.Name, ".tar.gz") {
++			require.Zero(t, payload[logicalSize-1])
++			payload = payload[:logicalSize-1]
++		}
++		header.Format = tar.FormatGNU
++		header.Size = int64(len(p
+```
+
+**File**: `server/handlers/meshery_pattern_handler.go` (modified, +92/-6)
+```diff
+@@ -1,6 +1,7 @@
+ package handlers
+ 
+ import (
++	"archive/tar"
+ 	"bytes"
+ 	"context"
+ 	"database/sql"
+@@ -11,12 +12,14 @@ import (
+ 	"mime"
+ 	"net/http"
+ 	"os"
++	"path"
+ 	"path/filepath"
+ 	"slices"
+ 	"strconv"
+ 	"strings"
+ 
+ 	"github.com/gofrs/uuid"
++	"github.com/google/go-containerregistry/pkg/v1/tarball"
+ 	"github.com/gorilla/mux"
+ 	helpers "github.com/meshery/meshery/server/helpers/utils"
+ 	"github.com/meshery/meshery/server/meshes"
+@@ -2383,6 +2386,88 @@ func (h *Handler) GetMesheryDesignTypesHandler(
+ 	}
+ }
+ 
++func isDesignImageArchive(data []byte) bool {
++	reader := tar.NewReader(bytes.NewReader(data))
++	members := make(map[string]*tar.Header)
++	for {
++		header, err := reader.Next()
++		if err == io.EOF {
++			break
++		}
++		if err != nil {
++			return false
++		}
++		if _, ok := members[header.Name]; !ok {
++			var firstByte [1]byte
++			n, err := reader.Read(firstByte[:])
++			if err != nil && err != io.EOF {
++				return false
++			}
++			members[header.Name] = nil
++			if n > 0 || header.Typeflag == tar.TypeLink || header.Typeflag == tar.TypeSymlink {
++				members[header.Name] = header
++			}
++		}
++	}
++
++	manifestName := resolveImageArchiveMember(members, "manifest.json")
++	if manifestName == "" {
++		return false
++	}
++	reader = tar.NewReader(bytes.NewReader(data))
++	var manifest tarball.Manifest
++	for {
++		header, err := reader.Next()
++		if err != nil {
++			return false
++		}
++		if header.Name == manifestName {
++			if json.NewDecoder(reader).Decode(&manifest) != nil {
++				return false
++			}
++			break
++		}
++	}
++	if len(manifest) != 1 || len(manifest[0].Layers) == 0 || resolveImageArchiveMember(members, manifest[0].Config) == "" {
++		return false
++	}
++	for _, layer := range manifest[0].Layers {
++		if resolveImageArchiveMember(members, layer) == "" {
++			return false
++		}
++	}
++	return true
++}
++
++func resolveImageArchiveMember(members map[string]*tar.Header, name string) string {
++	seen := make(map[string]struct{})
++	for {
++		header := members[name]
++		if _, repeated := seen[name]; header == nil || repeated {
++			return ""
++		}
++		switch header.Typeflag {
++		case tar.TypeLink, tar.TypeSymlink:
++			seen[name] = struct{}{}
++			if header.Typeflag == tar.TypeLink {
++				// A tar hard link stores its target as an archive-root-relative
++				// path, so resolve it from the root. Joining it with the link's
++				// own directory would double the prefix for a link nested in a
++				// subdirectory (e.g. the OCI blobs/sha256/ layout) and lose it.
++				name = path.Clean(header.Linkname)
++			} else {
++				// A symlink's target is relative to the link's own directory.
++				name = path.Join(filepath.Dir(name), path.Clean(header.Linkname))
++			}
++		default:
++			for link := range seen {
++				members[link] = header
++			}
++			return header.Name
++		}
++	}
++}
++
+ // GetMesheryPatternSourceHandler fetches the design using the given id and sourcetype
+ func (h *Handler) GetMesheryPatternSourceHandler(
+ 	rw http.ResponseWriter,
+@@ -2430,23 +2515,24 @@ func (h *Handler) GetMesheryPatternSourceHandler(
  		return
  	}
  
-```
-
-**File**: `server/handlers/design_engine_handler_test.go` (modified, +62/-0)
-```diff
-@@ -1022,3 +1022,65 @@ func TestExtractWaitTimeout(t *testing.T) {
- 		})
- 	}
- }
-+
-+// TestPatternFileHandler_RejectsMalformedPatternFile verifies that malformed
-+// client-supplied patternFile content returns HTTP 400 with the structured
-+// MeshKit error envelope rather than HTTP 500.
-+func TestPatternFileHandler_RejectsMalformedPatternFile(t *testing.T) {
-+	log, err := logger.New("design-engine-malformed-test", logger.Options{})
-+	if err != nil {
-+		t.Fatalf("failed to build a logger: %v", err)
-+	}
-+
-+	systemID := uuid.Must(uuid.NewV4())
-+	h := &Handler{
-+		log:      log,
-+		SystemID: &systemID,
-+	}
-+
-+	body, err := json.Marshal(models.MesheryPatternFileDeployPayload{
-+		PatternFile: "invalid: [",
-+	})
-+	if err != nil {
-+		t.Fatalf("failed to encode payload: %v", err)
-+	}
-+
-+	req := httptest.NewRequest(http.MethodPost, "/api/pattern/deploy", bytes.NewReader(body))
-+	req = req.WithContext(context.WithValue(req.Context(), models.TokenCtxKey, "test-token"))
-+	rw := httptest.NewRecorder()
-+
-+	h.PatternFileHandler(rw, req, &models.Preference{}, &models.User{ID: uuid.Must(uuid.NewV4())}, nil)
-+
-+	if rw.Code != http.StatusBadRequest {
-+		t.Fatalf("status = %d, want %d; body: %s", rw.Code, http.StatusBadRequest, rw.Body.String())
-+	}
-+
-+	if ct := rw.Header().Get("Content-Type"); !strings.HasPrefix(ct, "application/json") {
-+		t.Errorf("Content-Type = %q, want application/json", ct)
-+	}
-+
-+	var resp struct {
-+		Error                string   `json:"error"`
-+		Code                 string   `json:"code"`
-+		Severity             string   `json:"severity"`
-+		ProbableCause        []string `json:"probableCause"`
-+		SuggestedRemediation []string `json:"suggestedRemediation"`
-+		LongDescription      []string `json:"longDescription"`
-+	}
-+	if err := json.Unmarshal(rw.Body.Bytes(), &resp); err != nil {
-+		t.Fatalf("response is not valid JSON: %v; body: %s", err, rw.Body.String())
-+	}
-+
-+	if resp.Code != ErrPatternFileCode {
-+		t.Errorf("code = %q, want %q", resp.Code, ErrPatternFileCode)
-+	}
-+	if resp.Error == "" {
-+		t.Errorf("expected non-empty error field; body: %s", rw.Body.String())
-+	}
-+	if resp.Severity == "" {
-+		t.Errorf("expected non-empty severity field; body: %s", rw.Body.String())
-+	}
-+	if len(resp.ProbableCause) == 0 || len(resp.SuggestedRemediation) == 0 || len(resp.LongDescription) == 0 {
-+		t.Errorf("expected MeshKit metadata slices to be populated, got %+v", resp)
-+	}
-+}
-```
-
----
-
-### Incident Patch 2: `9daadaea` (2026-12-25)
-**Commit Message**: Merge pull request #26690 from Medhansh-741/fix/windows-docker-kubeconfig
-
-[mesheryctl] Mount the user's kubeconfig on Windows with Docker
-
-**File**: `docs/content/en/installation/docker/_index.md` (modified, +3/-1)
-```diff
-@@ -23,7 +23,7 @@ Start Meshery:
+-	var mimeType string
++	mimeType := "application/x-yaml"
+ 	sourcetype := mux.Vars(r)["sourcetype"]
  
- ### Customizing Kubernetes Configuration Location
- 
--By default, Meshery Server looks for Kubernetes configuration in the `$HOME/.kube` directory of the user it runs as, and `mesheryctl` mounts your `$HOME/.kube` there read-only. To use a different location, set the `KUBECONFIG_FOLDER` environment variable and mount the folder into the `meshery` container.
-+By default, Meshery Server looks for Kubernetes configuration in the `$HOME/.kube` directory of the user it runs as, and `mesheryctl` mounts your `$HOME/.kube` there read-only. On Windows, it mounts `%USERPROFILE%\.kube`, or `%HOME%\.kube` if `HOME` is set and that folder has a `config` file. To connect a minikube cluster on Windows, follow the [Minikube]({{< ref "installation/kubernetes/minikube/index.md" >}}) guide, including its steps for the Docker driver. Its `mesheryctl connection create --type minikube` command reads `%USERPROFILE%\.kube\config` unless `KUBECONFIG` is set. To use a different location, set the `KUBECONFIG_FOLDER` environment variable and mount the folder into the `meshery` container.
- 
- `mesheryctl system start` rewrites the `meshery` service in `~/.meshery/meshery.yaml` each time it starts, so edits to that file do not persist. To use a custom kubeconfig location, run Meshery with Docker Compose directly, using a copy of [`install/docker/docker-compose.yaml`](https://github.com/meshery/meshery/blob/master/install/docker/docker-compose.yaml), and change the `meshery` service:
- 
-@@ -34,6 +34,8 @@ By default, Meshery Server looks for Kubernetes configuration in the `$HOME/.kub
-     volumes:
-       - /custom/path/to/.kube:/custom/path/to/.kube:ro` >}}
- 
-+On Windows, also remove the `$HOME/.kube` and `$HOME/.minikube` volumes from your copy.
-+
- Then start it with `docker compose up -d`. A custom location is useful when you are:
- 
- - Providing a Meshery deployment with a predefined Kubernetes context
-```
-
-**File**: `mesheryctl/internal/cli/root/system/start.go` (modified, +1/-0)
-```diff
-@@ -311,6 +311,7 @@ func configureDockerServices(currCtx *config.Context, mesheryImageVersion, callb
- 	}
- 
- 	for name, service := range allowedServices {
-+		service.Volumes = utils.HostVolumes(service.Volumes)
- 		utils.ViperCompose.Set(fmt.Sprintf("services.%s", name), service)
- 		if err := utils.ViperCompose.WriteConfig(); err != nil {
- 			return "", "", ErrWriteConfig(err)
-```
-
-**File**: `mesheryctl/internal/cli/root/system/start_volume_test.go` (modified, +57/-0)
-```diff
-@@ -5,6 +5,7 @@ import (
- 	"maps"
- 	"os"
- 	"path/filepath"
-+	"runtime"
- 	"slices"
- 	"testing"
- 
-@@ -101,3 +102,59 @@ volumes:
- 		})
- 	}
- }
-+
-+// TestConfigureDockerServicesMountsKubeconfig verifies that the compose file
-+// mesheryctl writes on start mounts the user's .kube folder. Windows normally
-+// has no HOME, but some shells there set it, so both are covered.
-+func TestConfigureDockerServicesMountsKubeconfig(t *testing.T) {
-+	for _, homeSet := range []bool{true, false} {
-+		name := "HOME set"
-+		if !homeSet {
-+			name = "HOME not set"
+ 	switch models.DesignType(sourcetype) {
+ 	case models.HelmChart, "helmchart", "helm-chart":
+ 		mimeType = "application/x-tar"
+-	default: // docker-compose, k8smanifest
+-		mimeType = "application/x-yaml"
++	case models.Design, models.DesignType(core.MesheryDesign):
++		if isDesignImageArchive(resp) {
++			mimeType = "application/tar"
++			rw.Header().Set("Content-Disposition", attachmentDisposition(designID+".tar"))
 +		}
-+		t.Run(name, func(t *testing.T) {
-+			if !homeSet && runtime.GOOS != "windows" {
-+				t.Skip("only Windows finds the home folder without HOME")
-+			}
-+			isolateComposeGlobals(t)
-+
-+			home := t.TempDir()
-+			require.NoError(t, os.Mkdir(filepath.Join(home, ".kube"), 0o700))
-+			require.NoError(t, os.WriteFile(filepath.Join(home, ".kube", "config"), nil, 0o600))
-+			t.Setenv("HOMEDRIVE", "")
-+			t.Setenv("HOMEPATH", "")
-+			t.Setenv("USERPROFILE", home)
-+			t.Setenv("HOME", home)
-+			if !homeSet {
-+				require.NoError(t, os.Unsetenv("HOME"))
-+			}
-+
-+			composeFile := filepath.Join(t.TempDir(), "meshery.yaml")
-+			require.NoError(t, os.WriteFile(composeFile, []byte("services:\n  meshery:\n    image: meshery/meshery:stable-latest\n"), 0o600))
-+			utils.ViperCompose.SetConfigFile(composeFile)
-+			require.NoError(t, utils.ViperCompose.ReadInConfig())
-+
-+			_, _, err := configureDockerServices(&config.Context{
-+				Endpoint: "http://localhost:9081",
-+				Channel:  "stable",
-+			}, "latest", "")
-+			require.NoError(t, err)
-+
-+			project, err := utils.LoadProject(context.Background(), composeFile)
-+			require.NoError(t, err)
-+
-+			mounts := map[string]string{}
-+			for _, mount := range project.Services["meshery"].Volumes {
-+				mounts[mount.Target] = filepath.Clean(mount.Source)
-+			}
-+			want := map[string]string{
-+				"/home/appuser/.kube":           filepath.Join(home, ".kube"),
-+				"/home/appuser/.meshery/config": "meshery-config",
-+			}
-+			if runtime.GOOS != "windows" {
-+				want[filepath.Join(home, ".minikube")] = filepath.Join(home, ".minikube")
-+			}
-+			require.Equal(t, want, mounts)
-+		})
-+	}
-+}
+ 	}
+ 
+ 	reader := bytes.NewReader(resp)
+ 	rw.Header().Set("Content-Type", mimeType)
+ 	_, err = io.Copy(rw, reader)
+ 	if err != nil {
+-		// Headers were committed above (Content-Type: application/x-tar or
+-		// application/x-yaml), so a fresh JSON error response cannot be
+-		// sent. Log only.
++		// The download may have already committed the response headers.
+ 		if h.log != nil {
+ 			h.log.Error(ErrApplicationSourceContent(err, "download"))
+ 		}
 ```
 
-**File**: `mesheryctl/pkg/utils/compose.go` (modified, +43/-0)
+**File**: `server/handlers/meshery_pattern_source_test.go` (modified, +109/-0)
 ```diff
-@@ -18,6 +18,7 @@ import (
- 	"context"
- 	"fmt"
- 	"io"
-+	"runtime"
- 	"sort"
- 	"strings"
- 	"sync"
-@@ -31,6 +32,7 @@ import (
- 	"github.com/docker/compose/v2/pkg/compose"
- 	"github.com/docker/docker/api/types/container"
- 	"github.com/docker/docker/api/types/filters"
-+	"k8s.io/client-go/util/homedir"
- )
- 
- // ComposeClient is a wrapper around the docker compose library
-@@ -65,6 +67,47 @@ func NewComposeClient() (*ComposeClient, error) {
- 	}, nil
- }
- 
-+// HostVolumes returns the volumes of a built-in service in a form Docker can
-+// mount on this machine. Only Windows needs a change, see windowsVolumes.
-+func HostVolumes(volumes []string) []string {
-+	if runtime.GOOS != "windows" {
-+		return volumes
-+	}
-+	return windowsVolumes(homedir.HomeDir(), volumes)
-+}
-+
-+// windowsVolumes puts the home folder into volumes that start with $HOME.
-+// Windows normally does not set HOME, and compose then mounts an empty folder
-+// instead of the user's .kube folder. HostVolumes finds the home folder the way
-+// kubectl does. As on other systems, KUBECONFIG is not read.
-+//
-+// A volume with $HOME on both sides is left out. That is the .minikube mount: it
-+// repeats the host path because a minikube kubeconfig holds absolute certificate
-+// paths, but a Windows path cannot exist inside a Linux container and Docker
-+// refuses to start one with such a mount.
-+func windowsVolumes(home string, volumes []string) []string {
-+	// Not expected in practice: HomeDir falls back to USERPROFILE, and mesheryctl
-+	// exits at startup when that is not set (SetFileLocation). There is no folder
-+	// to put in, so the volumes stay as they are.
-+	if home == "" {
-+		return volumes
-+	}
-+	// compose reads a single $ as the start of a variable
-+	home = strings.ReplaceAll(home, "$", "$$")
-+
-+	converted := make([]string, 0, len(volumes))
-+	for _, volume := range volumes {
-+		if path, ok := strings.CutPrefix(volume, "$HOME/"); ok {
-+			if strings.Contains(path, ":$HOME/") {
-+				continue
-+			}
-+			volume = home + "/" + path
-+		}
-+		converted = append(converted, volume)
-+	}
-+	return converted
-+}
-+
- // LoadProject loads a compose project from the given file path
- func LoadProject(ctx context.Context, composefile string) (*types.Project, error) {
- 	projectOptions, err := cli.NewProjectOptions(
-```
-
-**File**: `mesheryctl/pkg/utils/compose_test.go` (modified, +83/-0)
-```diff
-@@ -1,6 +1,10 @@
- package utils
+@@ -1,8 +1,10 @@
+ package handlers
  
  import (
-+	"context"
-+	"os"
-+	"path/filepath"
-+	"slices"
- 	"testing"
++	"archive/tar"
+ 	"bytes"
+ 	"fmt"
++	"mime"
+ 	"net/http"
+ 	"net/http/httptest"
+ 	"strings"
+@@ -11,6 +13,7 @@ import (
+ 	"github.com/gofrs/uuid"
+ 	"github.com/gorilla/mux"
+ 	"github.com/meshery/meshery/server/models"
++	"github.com/stretchr/testify/require"
+ )
  
- 	"github.com/docker/compose/v2/pkg/api"
-@@ -245,3 +249,82 @@ func Test_canonicalContainerName(t *testing.T) {
- 		})
+ type mockPatternSourceProvider struct {
+@@ -189,3 +192,109 @@ func TestGetMesheryPatternSourceHandler_InternalServerError_Returns500(t *testin
+ 		t.Fatalf("expected status 500 Internal Server Error, got %d (body: %s)", rec.Code, rec.Body.String())
  	}
  }
 +
-+func Test_windowsVolumes(t *testing.T) {
++// Original Meshery designs can contain either a text document or an OCI archive.
++// The source type alone is not sufficient to determine the response media type.
++func TestGetMesheryPatternSourceHandler_Success_OriginalDesign(t *testing.T) {
++	archive := legacyOCIExport(t)
++	linkedArchive := linkedOCIArchive(t, archive)
++	sparseArchive := sparseOCIArchive(t, archive)
++	var plainArchive bytes.Buffer
++	tw := tar.NewWriter(&plainArchive)
++	for _, file := range []struct{ name, content string }{
++		{"kustomization.yaml", "apiVersion: kustomize.config.k8s.io/v1beta1\nkind: Kustomization\nresources: [manifest.json]\n"},
++		{"manifest.json", `{"apiVersion":"v1","kind":"ConfigMap","metadata":{"name":"example"}}`},
++	} {
++		require.NoError(t, tw.WriteHeader(&tar.Header{Name: file.name, Size: int64(len(file.content)), Mode: 0o644}))
++		_, err := tw.Write([]byte(file.content))
++		require.NoError(t, err)
++	}
++	require.NoError(t, tw.Close())
++
 +	tests := []struct {
-+		name    string
-+		home    string
-+		volumes []string
-+		want    []string
++		name        string
++		sourceType  string
++		content     []byte
++		contentType string
++		attachment  bool
 +	}{
-+		{
-+			name:    "built-in meshery service",
-+			home:    `C:\Users\me`,
-+			volumes: Services["meshery"].Volumes,
-+			want:    []string{`C:\Users\me/.kube:/home/appuser/.kube:ro`, "meshery-config:/home/appuser/.meshery/config"},
-+		},
-+		{
-+			name:    "volumes without HOME are kept",
-+			home:    `C:\Users\me`,
-+			volumes: []string{"/var/run/docker.sock:/var/run/docker.sock"},
-+			want:    []string{"/var/run/docker.sock:/var/run/docker.sock"},
-+		},
-+		{
-+			name: "only a volume with HOME on both sides is left out",
-+			home: `C:\Users\me`,
-+			volumes: []string{
-+				"$HOME/.minikube:$HOME/.minikube:ro",
-+				"minikube-data:$HOME/.minikube",
-+				"/data/minikube:$HOME/.minikube",
-+			},
-+			want: []string{"minikube-data:$HOME/.minikube", "/data/minikube:$HOME/.minikube"},
-+		},
-+		{
-+			name:    "unknown home changes nothing",
-+			home:    "",
-+			volumes: []string{"$HOME/.kube:/home/appuser/.kube:ro"},
-+			want:    []string{"$HOME/.kube:/home/appuser/.kube:ro"},
-+		},
++		{"OCI archive", "meshery-design", archive, "application/tar", true},
++		{"Design archive", string(models.Design), archive, "application/tar", true},
++		{"OCI archive with links", "meshery-design", linkedArchive, "application/tar", true},
++		{"Design archive with links", string(models.Design), linkedArchive, "application/tar", true},
++		{"OCI archive with sparse members", "meshery-design", sparseArchive, "application/tar", true},
++		{"Design archive with sparse members", string(models.Design), sparseArchive, "application/tar", true},
++		{"non-image tar", "meshery-design", plainArchive.Bytes(), "application/x-yaml", false},
++		{"legacy non-image tar", string(models.Design), plainArchive.Bytes(), "application/x-yaml", false},
++		{"text design", "meshery-design", []byte(legacyDesignJSON), "application/x-yaml", false},
++		{"legacy text design", string(models.Design), []byte(legacyDesignJSON), "application/x-yaml", false},
++		{"Kubernetes Manifest archive", string(models.K8sManifest), archive, "application/x-yaml", false},
++		{"Docker Compose archive", string(models.DockerCompose), archive, "application/x-yaml", false},
++		{"other source archive", "other", archive, "application/x-yaml", false},
++		{"Helm Chart text", string(models.HelmChart), []byte(legacyDesignJSON), "application/x-tar", false},
 +	}
 +
 +	for _, tc := range tests {
 +		t.Run(tc.name, func(t *testing.T) {
-+			before := slices.Clone(tc.volumes)
-+			got := windowsVolumes(tc.home, tc.volumes)
-+			if diff := cmp.Diff(tc.want, got); diff != "" {
-+				t.Errorf("windowsVolumes() mismatch (-want +got):\n%s", diff)
++			h := newTestHandler(t, map[string]models.Provider{}, "")
++			patID := uuid.Must(uuid.NewV4())
++			authUser := &models.User{ID: uuid.Must(uuid.NewV4())}
++			provider := newMockPatternSourceProvider("test-token", tc.content, nil)
++
++			req := httptest.NewRequest(http.MethodGet, fmt.Sprintf("/api/pattern/download/%s/source", patID.String()), nil)
++			req = mux.SetURLVars(req, map[string]string{"id": patID.String(), "sourcetype": tc.sourceType})
++			rec := httptest.NewRecorder()
++
++			h.GetMesheryPatternSourceHandler(rec, req, nil, authUser, provider)
++
++			if rec.Code != http.StatusOK {
++				t.Fatalf("expected status 200 OK, got %d (body: %s)", rec.Code, rec.Body.String())
 +			}
-+			if diff := cmp.Diff(before, tc.volumes); diff != "" {
-+				t.Errorf("windowsVolumes() changed its input (-before +after):\n%s", diff)
++			if got := rec.Header().Get("Content-Type"); got != tc.contentType {
++				t.Errorf("expected Content-Type %q, got %q", tc.contentType, got)
++			}
++			disposition := rec.Header().Get("Content-Disposition")
++			if tc.attachment {
++				kind, params, err := mime.ParseMediaType(disposition)
++				if err != nil || kind != "attachment" || params["filename"] != patID.String()+".tar" {
++					t.Errorf("expected a .tar attachment for %s, got %q", patID, disposition)
++				}
++			} else if disposition != "" {
++				t.Errorf("unexpected Content-Disposition %q", disposition)
++			}
++			if !bytes.Equal(rec.Body.Bytes(), tc.content) {
++				t.Errorf("downloaded bytes differ from the original source")
 +			}
 +		})
 +	}
 +}
 +
-+// The paths must survive compose, which splits a volume at its colons and
-+// replaces variables.
-+func Test_windowsVolumes_readByCompose(t *testing.T) {
-+	for _, home := range []string{`C:\Users\me`, `C:\Users\First Last`, `C:\Users\ca$h`} {
-+		t.Run(filepath.Base(home), func(t *testing.T) {
-+			volume := windowsVolumes(home, []string{"$HOME/.kube:/home/appuser/.kube:ro"})[0]
-+			file := filepath.Join(t.TempDir(), "meshery.yaml")
-+			content := "services:\n  meshery:\n    image: meshery\n    volumes:\n      - '" + volume + "'\n"
-+			if err := os.WriteFile(file, []byte(content), 0o600); err != nil {
-+				t.Fatal(err)
-+			}
-+
-+			project, err := LoadProject(context.Background(), file)
-+			if err != nil {
-+				t.Fatal(err)
-+			}
-+			volumes := project.Services["meshery"].Volumes
-+			if len(volumes) != 1 {
-+				t.Fatalf("got %d volumes, want 1", len(volumes))
-+			}
-+			got := volumes[0]
-+			if got.Type != "bind" || got.Source != home+"/.kube" || got.Target != "/home/appuser/.kube" || !got.ReadOnly {
-+				t.Errorf("got %s mount %q -> %q (read-only %t)", got.Type, got.Source, got.Target, got.ReadOnly)
-+			}
-+		})
-+	}
-+}
++// TestResolveImageArchiveMember_HardLinkResolvesFromArchiveRoot pins the tar
++// link-resolution contract: a hard link (tar.TypeLink) stores its target as an
++// archive-root-relative path, whereas a symlink (tar.TypeSymlink) stores it
++// relative to the link's own directory (POSIX tar / OCI image-layout). The
++// resolver previously joined every link target with the link's directory, so a
++// hard link nested in a subdirectory (the real OCI blobs/sha256/ layout)
++// resolved to a doubled prefix and was lost. Oracle: the tar format spec, not
++// the code
 ```
 
 ---
 
-### Incident Patch 3: `23191284` (2026-12-25)
-**Commit Message**: Merge pull request #26243 from Medhansh-741/fix/helm-import-incomplete-notice
+### Incident Patch 2: `cc8e44bb` (2026-12-27)
+**Commit Message**: Merge pull request #27068 from noxlys/fix/27060-workspace-environment-test
 
-[Server] Warn when a Helm import may be missing disabled resources
+test(mesheryctl): update workspace environment error expectations
 
-**File**: `docs/content/en/guides/configuration-management/import-export-designs.md` (modified, +3/-1)
+**File**: `mesheryctl/internal/cli/root/workspaces/environment_test.go` (modified, +1/-3)
 ```diff
-@@ -92,7 +92,9 @@ as well. Deleting shop will take the worker down with it.
- **I've imported the chart and there's no worker. Will it show up if I open
- the design again?**
+@@ -46,8 +46,6 @@ func TestWorkspaceEnvironment(t *testing.T) {
+ 	removeUsage := "Usage: mesheryctl workspace environment remove [workspaceId] [environmentId]\nRun 'mesheryctl workspace environment remove --help' to see detailed help message"
+ 	pairPath := fmt.Sprintf("/api/workspaces/%s/environments/%s", workspaceTestID, workspaceTestEnvID)
  
--No. Look for `metadata.helmDiscoveryIncomplete` in the design.
-+No. Did the import end with a warning that some disabled resources
-+may be missing? Open the notification to see why. You can also look
-+for `metadata.helmDiscoveryIncomplete` in the design.
- Did you get `true` there? See how far you get with `helm template`
- and the same settings in the values file. Say you can turn on
- the worker but as soon as you set `debugging.enabled` to `true`
+-	errorBody := utils.NewGoldenFile(t, "workspace.environment.error.response.golden", filepath.Join(currDir, "fixtures")).Load()
+-
+ 	tests := []utils.MesheryCommandTest{
+ 		{
+ 			Name:          "no subcommand is an error",
+@@ -140,7 +138,7 @@ func TestWorkspaceEnvironment(t *testing.T) {
+ 			URL:            pairPath,
+ 			Fixture:        "workspace.environment.error.response.golden",
+ 			ExpectError:    true,
+-			ExpectedError:  utils.ErrMesheryServerInternalError(errors.New(errorBody)),
++			ExpectedError:  utils.ErrMesheryServerInternalError(errors.New("Unable to remove an environment from workspace: environment not found (meshery-server-1457)")),
+ 		},
+ 		{
+ 			Name:          "remove without IDs",
 ```
 
-**File**: `server/handlers/design_import.go` (modified, +52/-16)
+**File**: `mesheryctl/internal/cli/root/workspaces/testdata/workspace.environment.remove.error.golden` (modified, +1/-1)
 ```diff
-@@ -14,6 +14,7 @@ import (
- 	"path"
- 	"strings"
- 	"time"
-+	"unicode/utf8"
- 
- 	"github.com/gofrs/uuid"
- 	serverutils "github.com/meshery/meshery/server/helpers/utils"
-@@ -198,10 +199,13 @@ const (
- 
- // ConvertFileToDesign returns the design file, the type of file that was identified during conversion, and any error
- func ConvertFileToDesign(fileToImport FileToImport, registry *registry.RegistryManager, logger logger.Handler) (pattern.PatternFile, core.IaCFileTypes, error) {
--	return convertFileToDesign(context.Background(), fileToImport, registry, logger, helmDiscoverDisabled)
-+	design, fileType, _, err := convertFileToDesign(context.Background(), fileToImport, registry, logger, helmDiscoverDisabled)
-+	return design, fileType, err
- }
- 
--func convertFileToDesign(ctx context.Context, fileToImport FileToImport, registry *registry.RegistryManager, logger logger.Handler, mode helmConversionMode) (pattern.PatternFile, core.IaCFileTypes, error) {
-+// convertFileToDesign also returns why the search for a Helm chart's disabled
-+// resources was incomplete. That does not fail the conversion.
-+func convertFileToDesign(ctx context.Context, fileToImport FileToImport, registry *registry.RegistryManager, logger logger.Handler, mode helmConversionMode) (_ pattern.PatternFile, _ core.IaCFileTypes, incomplete error, _ error) {
- 
- 	defer trackTime(logger, time.Now(), "ConvertFileToDesign")
- 
-@@ -219,7 +223,7 @@ func convertFileToDesign(ctx context.Context, fileToImport FileToImport, registr
- 
- 	tempDir, err := os.MkdirTemp("", "temp-import")
- 	if err != nil {
--		return emptyDesign, "", fmt.Errorf("failed to create tmp directory %w", err)
-+		return emptyDesign, "", nil, fmt.Errorf("failed to create tmp directory %w", err)
- 	}
- 	defer func() {
- 		if err := os.RemoveAll(tempDir); err != nil && logger != nil {
-@@ -233,20 +237,20 @@ func convertFileToDesign(ctx context.Context, fileToImport FileToImport, registr
- 	trackTime(logger, now, "SanitizeFile")
- 
- 	if err != nil {
--		return emptyDesign, "", err
-+		return emptyDesign, "", nil, err
- 	}
- 
- 	now = time.Now()
- 	identifiedFile, err := files.IdentifyFile(sanitizedFile)
- 	trackTime(logger, now, "IdentifyFile")
- 
- 	if err != nil {
--		return emptyDesign, "", err
-+		return emptyDesign, "", nil, err
- 	}
- 
- 	if identifiedFile.Type == core.MesheryDesign {
- 		design := identifiedFile.ParsedFile.(pattern.PatternFile)
--		return design, identifiedFile.Type, nil
-+		return design, identifiedFile.Type, nil, nil
- 	}
- 
- 	now = time.Now()
-@@ -262,7 +266,7 @@ func convertFileToDesign(ctx context.Context, fileToImport FileToImport, registr
- 	trackTime(logger, now, "ConvertFileToManifest")
- 
- 	if err != nil {
--		return emptyDesign, "", err
-+		return emptyDesign, "", nil, err
- 	}
- 
- 	now = time.Now()
-@@ -271,29 +275,30 @@ func convertFileToDesign(ctx context.Context, fileToImport FileToImport, registr
- 
- 	ch, isChart := identifiedFile.ParsedFile.(*chart.Chart)
- 	if isChart && ctx.Err() != nil {
--		return emptyDesign, "", context.Cause(ctx)
-+		return emptyDesign, "", nil, context.Cause(ctx)
- 	}
- 	empty := errors.Is(err, pCore.ErrEmptyK8sManifest)
- 	if isChart && mode == helmDefaultsOnly && empty {
--		return design, identifiedFile.Type, nil
-+		return design, identifiedFile.Type, nil, nil
- 	}
- 	if isChart && mode == helmDiscoverDisabled && (err == nil || empty) {
- 		now = time.Now()
- 		disabled, discoveryErr := disabledHelmComponents(ctx, ch, manifest, registry, design.Components)
- 		trackTime(logger, now, "FindDisabledHelmResources")
- 		if err := context.Cause(ctx); err != nil {
--			return emptyDesign, "", err
-+			return emptyDesign, "", nil, err
- 		}
- 		if discoveryErr != nil {
- 			// Keep independent settings when Helm rejects an override. A
- 			// conflict or an invalid manifest discards all optional resources.
- 			if empty && len(disabled) == 0 {
--				return emptyDesign, "", discoveryErr
-+				return emptyDesign, "", nil, discoveryErr
- 			}
- 			if design.Metadata == nil {
- 				design.Metadata = &pattern.PatternFile_Metadata{}
- 			}
- 			design.Metadata.Set("helmDiscoveryIncomplete", true)
-+			incomplete = discoveryErr
- 			if logger != nil {
- 				logger.Warn(fmt.Errorf("could not import all disabled resources of the Helm chart: %w", discoveryErr))
- 			}
-@@ -307,10 +312,10 @@ func convertFileToDesign(ctx context.Context, fileToImport FileToImport, registr
- 	}
- 
- 	if err != nil {
--		return emptyDesign, "", err
-+		return emptyDesign, "", nil, err
- 	}
- 
--	return design, identifiedFile.Type, err
-+	return design, identifiedFile.Type, incomplete, err
- }
- 
- func (h *Handler) logErrorGettingUserToken(rw http.ResponseWriter, provider models.Provider, err error, userID core.Uuid, eventBuilder *events.EventBuilder) {
-@@ -429,15 +434,19 @@ func (h *Handler) DesignFileImportHandler(
- 
- 	fileToImport := variant.File
- 
--	design, sourceFileType, err := convertFileToDesign(r.Context(), fileToImport, h.registryManager, h.log, helmDiscoverDisabled)
-+	design, sourceFileType, helmIncomplete, err := convertFileToDesign(r.Co
+@@ -1 +1 @@
+-Meshery Server could not remove environment from workspace 3f6b1c2d-8e4a-4b5c-9d7e-1a2b3c4d5e6f (environment d56fb25b-f92c-4cd6-821b-2cfd6bb87259): environment not found | Short Description: Failed to remove environment from workspace | Probable Cause: The workspace or environment does not exist or is not visible to you. Meshery Server refused the request; its message is shown above | Suggested Remediation: Check the IDs with `mesheryctl workspace list --orgId [orgId]` and `mesheryctl environment list --orgId [orgId]`. Act on the server's message and try again
+\ No newline at end of file
++Meshery Server could not remove environment from workspace 3f6b1c2d-8e4a-4b5c-9d7e-1a2b3c4d5e6f (environment d56fb25b-f92c-4cd6-821b-2cfd6bb87259): Unable to remove an environment from workspace: environment not found (meshery-server-1457) | Short Description: Failed to remove environment from workspace | Probable Cause: The workspace or environment does not exist or is not visible to you. Meshery Server refused the request; its message is shown above | Suggested Remediation: Check the IDs with `mesheryctl workspace list --orgId [orgId]` and `mesheryctl environment list --orgId [orgId]`. Act on the server's message and try again
+\ No newline at end of file
 ```
 
-**File**: `server/handlers/design_import_helm.go` (modified, +18/-4)
+**File**: `mesheryctl/pkg/utils/testing.go` (modified, +19/-2)
 ```diff
-@@ -221,7 +221,17 @@ func searchHelmResources(ctx context.Context, manifest string, namespaced map[he
- 		manifest string
- 		err      error
- 	}
--	var rejected error
-+	var rejected []error
-+	// Many settings can fail for the same reason, which is kept only once.
-+	seen := map[string]bool{}
-+	reject := func(errs ...error) {
-+		for _, err := range errs {
-+			if err != nil && !seen[err.Error()] {
-+				seen[err.Error()] = true
-+				rejected = append(rejected, err)
-+			}
-+		}
-+	}
- 	var recheckDefaults bool
- 	found := map[helmResourceID]int{}
- 	var disabled []string
-@@ -248,7 +258,7 @@ func searchHelmResources(ctx context.Context, manifest string, namespaced map[he
- 	candidates:
- 		for _, candidate := range batch {
- 			if candidate.err != nil {
--				rejected = errHelmSettingRejected
-+				reject(candidate.err)
- 				continue
- 			}
- 			if candidate.manifest == "" {
-@@ -278,7 +288,7 @@ func searchHelmResources(ctx context.Context, manifest string, namespaced map[he
- 				}
- 				wg.Wait()
- 				if pair[0].err != nil || pair[1].err != nil {
--					rejected = errHelmSettingRejected
-+					reject(pair[0].err, pair[1].err)
- 					continue
- 				}
- 				for i, expected := range [2]map[helmResourceID]string{again, alternate} {
-@@ -339,7 +349,11 @@ func searchHelmResources(ctx context.Context, manifest string, namespaced map[he
- 			return "", err
- 		}
- 	}
--	return strings.Join(disabled, "\n---\n"), rejected
-+	var discoveryErr error
-+	if renderErr := errors.Join(rejected...); renderErr != nil {
-+		discoveryErr = fmt.Errorf("%w: %w", errHelmSettingRejected, renderErr)
-+	}
-+	return strings.Join(disabled, "\n---\n"), discoveryErr
+@@ -2,6 +2,7 @@ package utils
+ 
+ import (
+ 	"bytes"
++	stderrors "errors"
+ 	"fmt"
+ 	"io"
+ 	"net"
+@@ -502,14 +503,30 @@ func formatToTabs(data string) string {
+ 	return s
  }
  
- // Kubernetes places a namespaced resource without a namespace in "default".
-```
-
-**File**: `server/handlers/design_import_helm_event_test.go` (added, +211/-0)
-```diff
-@@ -0,0 +1,211 @@
-+package handlers
-+
-+import (
-+	"bytes"
-+	"encoding/json"
-+	"errors"
-+	"net/http"
-+	"net/http/httptest"
-+	"strings"
-+	"testing"
-+	"unicode/utf8"
-+
-+	"github.com/gofrs/uuid"
-+	"github.com/meshery/meshery/server/models"
-+	"github.com/meshery/meshkit/encoding"
-+	"github.com/meshery/meshkit/models/events"
-+	design "github.com/meshery/schemas/models/v1beta3/design"
-+	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+func TestImportHelmChartEvent(t *testing.T) {
-+	const imported = "Imported design 'shop' of type 'helm-chart'"
-+	const missing = imported + ". Some of the chart's disabled resources may be missing from it."
-+	api := deploymentTemplate("api", "api:1")
-+	worker := "{{- if .Values.worker.enabled }}\n" + deploymentTemplate("worker", "worker:1") + "{{- end }}\n"
-+	unknownKind := "{{- if .Values.worker.enabled }}\n---\napiVersion: example.com/v1\nkind: ShopWorker\nmetadata: {name: worker}\n{{- end }}\n"
-+	rejected := "{{- if .Values.debugging.enabled }}{{ required \"set logPath\" .Values.logPath }}{{- end }}\n"
-+
-+	for _, tc := range []struct {
-+		name       string
-+		templates  string
-+		severity   events.EventSeverity
-+		message    string
-+		reason     string
-+		components int
-+	}{
-+		{"all disabled resources imported", api + worker, events.Success, imported, "", 2},
-+		{"disabled kind not registered", api + unknownKind, events.Warning, missing, "ShopWorker", 1},
-+		{"Helm rejects one setting", api + worker + rejected, events.Warning, missing, "set logPath", 2},
-+		{"every default disabled and one setting rejected", worker + rejected, events.Warning, missing, "set logPath", 1},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			f := newImportFixture(t)
-+
-+			var body design.MesheryPatternImportRequestBody
-+			name := "shop"
-+			require.NoError(t, body.FromMesheryPatternImportFilePayload(design.MesheryPatternImportFilePayload{
-+				Name: &name, FileName: "shop.tgz", File: packageHelmChart(t, map[string]string{
-+					"Chart.yaml":          "apiVersion: v2\nname: shop\nversion: 0.1.0\n",
-+					"values.yaml":         "worker:\n  enabled: false\ndebugging:\n  enabled: false\n",
-+					"templates/shop.yaml": tc.templates,
-+				}),
-+			}))
-+			saved := postImport(t, f, body)
-+			var file design.PatternFile
-+			require.NoError(t, encoding.Unmarshal([]byte(saved.PatternFile), &file))
-+			assert.Len(t, file.Components, tc.components)
-+
-+			var event events.Event
-+			require.NoError(t, f.db.First(&event).Error)
-+			assert.Equal(t, tc.severity, event.Severity)
-+			assert.Equal(t, tc.message, event.Description)
-+			if tc.reason == "" {
-+				assert.NotContains(t, event.Metadata, "helmDiscoveryError")
-+			} else {
-+				assert.Contains(t, event.Metadata["helmDiscoveryError"], tc.reason)
-+			}
-+		})
+-// AssertMeshkitErrorsEqual compares relevant fields of two meshkit errors
++// AssertMeshkitErrorsEqual compares relevant fields of two meshkit errors.
++// An error that carries the server's advice wraps a MeshKit error, so both
++// sides are compared by the MeshKit error they contain.
+ func AssertMeshkitErrorsEqual(t *testing.T, got, expected error) {
+ 	t.Helper()
+-	assert.Equal(t, reflect.TypeOf(got), reflect.TypeOf(expected), "error type mismatch")
++	assert.Equal(t, meshkitErrorType(got), meshkitErrorType(expected), "error type mismatch")
+ 	assert.Equal(t, errors.GetCode(got), errors.GetCode(expected), "error code mismatch")
+ 	assert.Equal(t, errors.GetLDescription(got), errors.GetLDescription(expected), "long description mismatch")
+ }
+ 
++// meshkitErrorType returns the type of the MeshKit error err contains, or the
++// type of err itself when it carries none.
++func meshkitErrorType(err error) reflect.Type {
++	var errV2 *errors.ErrorV2
++	if stderrors.As(err, &errV2) {
++		return reflect.TypeOf(errV2)
 +	}
++	var errV1 *errors.Error
++	if stderrors.As(err, &errV1) {
++		return reflect.TypeOf(errV1)
++	}
++	return reflect.TypeOf(err)
 +}
 +
-+func TestReimportIncompleteHelmDesignEvent(t *testing.T) {
-+	// Only a chart import searches for disabled resources, so importing the
-+	// saved design again does not warn.
-+	f := newImportFixture(t)
-+	var chartBody design.MesheryPatternImportRequestBody
-+	require.NoError(t, chartBody.FromMesheryPatternImportFilePayload(design.MesheryPatternImportFilePayload{
-+		FileName: "shop.tgz", File: packageHelmChart(t, map[string]string{
-+			"Chart.yaml":          "apiVersion: v2\nname: shop\nversion: 0.1.0\n",
-+			"values.yaml":         "debugging:\n  enabled: false\n",
-+			"templates/shop.yaml": deploymentTemplate("api", "api:1") + "{{- if .Values.debugging.enabled }}{{ required \"set logPath\" .Values.logPath }}{{- end }}\n",
-+		}),
-+	}))
-+	first := postImport(t, f, chartBody)
-+	var firstEvent events.Event
-+	require.NoError(t, f.db.First(&firstEvent).Error)
-+	require.Equal(t, events.Warning, firstEvent.Severity)
-+	assert.Contains(t, firstEvent.Metadata["helmDiscoveryError"], "set logPath")
-+
-+	var fileBody design.MesheryPatternImportRequestBody
-+	require.NoError(t, fileBody.FromMesheryPatternImportFilePayload(design.MesheryPatternImportFilePayload{
-+		FileName: "shop.yml", File: []byte(first.PatternFile),
-+	}))
-+	postImport(t, f, fileBody)
-+
-+	var stored []events.Event
-+	require.NoError(t, f.db.Find(&stored).Error)
-+	require.Len(t, stored, 2)
-+	var secondEvent events.Event
-+	require.NoError(t, f.db.First(&secondEvent, "id <> ?", firstEvent.ID).Error)
-+	assert.Equal(t, events.Success, secondEvent.Severity)
-+	assert.NotContains(t, secondEvent.Metadata, "helmDiscoveryError")
-+}
-+
-+func TestImportHelmChartEventTruncatesDiscoveryError(t *testing.T) {
-+	f := newImportFixture(t)
-+	var body design.MesheryPatternImportRequestBody
-+	require.NoError(t, body.FromMesheryPatternImportFilePayload(design.MesheryPatternImportFilePayload{
-+		FileName: "shop.tgz", File: packageHelmChart(t, map[string]string{
-+			"Chart.yaml":  "apiVersion: v2\nname: shop\nversion: 0.1.0\n",
-+			"values.yaml": "debugging:\n  enabled: false\n",
-+			"templates/shop.yaml": deploymentTemplate("api", "api:1") +
-+				`{{- if .Values.debugging.enabled }}{{ required "set logPath ` + strings.Repeat("界", 8192) + `" .Value
+ type MesheryListCommandTest struct {
+ 	Name             string
+ 	Args             []string
 ```
 
-**File**: `server/handlers/design_import_helm_test.go` (modified, +41/-3)
-```diff
-@@ -761,7 +761,7 @@ func TestCanceledLegacyHelmRead(t *testing.T) {
- 	})}
- 	ctx, cancel := context.WithCancel(t.Context())
- 	cancel()
--	_, _, err := convertFileToDesign(ctx, file, nil, nil, helmDefaultsOnly)
-+	_, _, _, err := convertFileToDesign(ctx, file, nil, nil, helmDefaultsOnly)
- 	require.ErrorIs(t, err, context.Canceled)
- }
- 
-@@ -777,7 +777,7 @@ func TestLegacyHelmChartWithoutDefaultResources(t *testing.T) {
- 				"values.yaml":         "worker:\n  enabled: false\n",
- 				"templates/shop.yaml": template,
- 			})}
--			design, _, err := convertFileToDesign(t.Context(), file, rm, nil, helmDefaultsOnly)
-+			design, _, _, err := convertFileToDesign(t.Context(), file, rm, nil, helmDefaultsOnly)
- 			require.NoError(t, err)
- 			assert.NotEmpty(t, design.SchemaVersion)
- 			assert.Equal(t, "shop", design.Name)
-@@ -812,7 +812,7 @@ metadata: {name: worker}
- 	ctx, cancel := context.WithCancel(t.Context())
- 	cancel()
- 	for _, mode := range []helmConversionMode{helmDefaultsOnly, helmDiscoverDisabled} {
--		design, _, err = convertFileToDesign(ctx, file, rm, nil, mode)
-+		design, _, _, err = convertFileToDesign(ctx, file, rm, nil, mode)
- 		require.ErrorIs(t, err, context.Canceled)
- 		assert.Empty(t, design.Components)
- 	}
-@@ -842,11 +842,49 @@ func TestHelmIncompleteComparison(t *testing.T) {
- 			}
- 			disabled, err := searchHelmResources(t.Context(), api("random"), nil, settings, render)
- 			assert.ErrorIs(t, err, tc.want)
-+			if tc.err != nil {
-+				assert.ErrorIs(t, err, tc.err)
-+			}
- 			assert.Empty(t, disabled)
- 		})
- 	}
- }
- 
-+func TestHelmRejectedSettingsPreserveCauses(t *testing.T) {
-+	firstErr := fmt.Errorf("missing log path")
-+	secondErr := fmt.Errorf("missing credentials")
-+	api := deploymentTemplate("api", "api:1")
-+	worker := deploymentTemplate("worker", "worker:1")
-+	settings := func(yield func(map[string]any) bool) {
-+		for _, name := range []string{"logging", "audit", "auth", "worker"} {
-+			if !yield(map[string]any{"setting": name}) {
-+				return
-+			}
-+		}
-+	}
-+	render := func(override map[string]any, _ string) (string, error) {
-+		switch override["setting"] {
-+		case "logging":
-+			return "", firstErr
-+		case "audit":
-+			return "", fmt.Errorf("missing log path")
-+		case "auth":
-+			return "", secondErr
-+		case "worker":
-+			return api + worker, nil
-+		default:
-+			return api, nil
-+		}
-+	}
-+	disabled, err := searchHelmResources(t.Context(), api, nil, settings, render)
-+	require.ErrorIs(t, err, errHelmSettingRejected)
-+	assert.ErrorIs(t, err, firstErr)
-+	assert.ErrorIs(t, err, secondErr)
-+	assert.Equal(t, 1, strings.Count(err.Error(), "missing log path"), "the same cause is reported once")
-+	assert.Contains(t, disabled, "name: worker")
-+	assert.NotContains(t, disabled, "name: api")
-+}
-+
- func TestHelmDefaultChangesDuringSearch(t *testing.T) {
- 	settings := func(yield func(map[string]any) bool) { yield(map[string]any{"enabled": true}) }
- 	api := func(stamp string) string {
-```
+---
 
-**File**: `server/handlers/meshery_pattern_handler.go` (modified, +1/-1)
+### Incident Patch 3: `f5778c5f` (2026-12-27)
+**Commit Message**: Merge pull request #27059 from noxlys/fix/rename-duplicate-event-descriptions
+
+test(server): rename duplicate eventDescriptions helper in models tests
+
+**File**: `server/models/broker_supervisor_test.go` (modified, +4/-4)
 ```diff
-@@ -545,7 +545,7 @@ func (h *Handler) VerifyAndConvertToDesign(
+@@ -480,7 +480,7 @@ func TestBrokerStartupRetryStartsWithoutAnEndpoint(t *testing.T) {
+ 			t.Fatal("startup retry should keep waiting for an endpoint")
  		}
+ 	}
+-	if got := eventDescriptions(t, published); !slices.Equal(got, []string{"Meshery Broker unreachable"}) {
++	if got := drainEventDescriptions(t, published); !slices.Equal(got, []string{"Meshery Broker unreachable"}) {
+ 		t.Fatalf("events = %q, want one warning", got)
+ 	}
  
- 		// Opening or downloading a legacy chart shouldn't wait for an import's optional renders.
--		design, sourceType, err := convertFileToDesign(ctx, fileToImport, h.registryManager, h.log, helmDefaultsOnly)
-+		design, sourceType, _, err := convertFileToDesign(ctx, fileToImport, h.registryManager, h.log, helmDefaultsOnly)
- 		if err != nil {
- 			// ConvertFileToDesign returns a mix of bare and MeshKit-wrapped
- 			// errors depending on which import-pipeline stage failed. Wrap
+@@ -515,7 +515,7 @@ func testBrokerStartupRetryAfterFailedStart(t *testing.T, failStartsWith func(*b
+ 			t.Fatal("startup retry should continue after a failed start")
+ 		}
+ 	}
+-	if got := eventDescriptions(t, published); !slices.Equal(got, []string{"Unable to connect MeshSync"}) {
++	if got := drainEventDescriptions(t, published); !slices.Equal(got, []string{"Unable to connect MeshSync"}) {
+ 		t.Fatalf("events = %q, want the failure once", got)
+ 	}
+ 	for _, conn := range dialer.opened() {
+@@ -536,8 +536,8 @@ func testBrokerStartupRetryAfterFailedStart(t *testing.T, failStartsWith func(*b
+ 	}
+ }
+ 
+-// eventDescriptions drains the events published so far.
+-func eventDescriptions(t *testing.T, published <-chan any) []string {
++// drainEventDescriptions drains the events published so far.
++func drainEventDescriptions(t *testing.T, published <-chan any) []string {
+ 	t.Helper()
+ 	var got []string
+ 	for {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #26917** (closed): fix(server): handle ignored errors in RemoteProvider.GetConnections (@abhishek5127-hash)
-- **PR #26914** (2026-12-25): fix(server): handle errors in GetConnections request creation and body reading (@patelshivani2283-lab)
-- **PR #26908** (closed): fix(server): list re-imported kubeconfig contexts in existing states (@KaushalGoud)
-- **PR #26905** (closed): fix(mesheryctl): show N/A for zero timestamps in FormatTime (@KaushalGoud)
-- **PR #26901** (2026-12-25): [Docs] Use shell-safe quotes in DCO sign-off example (@muskan-creates352)
-- **PR #26899** (2026-12-25): fix(mesheryctl): resolve UUID-shaped workspace names (@ksoha)
+- **PR #27074** (closed): [mesheryctl] Reject whitespace-only component search queries (@Subham-531)
+- **PR #27068** (2026-12-27): test(mesheryctl): update workspace environment error expectations (@noxlys)
+- **PR #27059** (2026-12-27): test(server): rename duplicate eventDescriptions helper in models tests (@noxlys)
+- **PR #27056** (closed): fix(server): surface k8s context persistence failures from SaveK8sContext (@noxlys)
+- **PR #27055** (2026-12-27): fix(ui): handle unsupported filter file operation types (@the-prince-oss)
+- **PR #27046** (2026-12-26): [Docs] Keep compatibility matrix rows in sync with Edge and Stable filters (@syedryaaan)
 
 ---
 
@@ -1644,31 +1659,43 @@ Signed-off-by: zeroCache05 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. server): return 400 Bad Request for malformed client patternFile
+## X. Empirical Invariant Guard in import-export-designs.md
 
 **RULE**:
-When implementing operations in `server/handlers/design_engine_handler.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/content/en/guides/configuration-management/import-export-designs.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `29a0adcf`: server): return 400 Bad Request for malformed client patternFile. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `343efd96`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/handlers/design_engine_handler.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/content/en/guides/configuration-management/import-export-designs.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		writeMeshkitError(rw, err, http.StatusBadRequest)
+    - `original`: the file you originally imported, such as a Helm chart, a manifest, or an OCI image archive.
+For `--type original`, `mesheryctl` saves the original OCI archive bytes as a `.tar` file when Meshery Server responds with `application/tar` or `application/x-tar`. Both `--type original` and `--type oci` use numbered `.tar` filenames such as `my-app_ef1234567890(1).tar` when a name is already taken. Long design names may be shortened in the filename so you can reimport the archive directly.
+
+If an older Meshery Server reports the archive as YAML, `mesheryctl` saves the same bytes with a `.yaml` extension. Rename the file to a short `.tar` filename such as `source.tar` before reimporting it.
+
+To reimport a numbered export, put single quotes around the path. Use the same quoting for numbered Helm (`.tar.gz`) and YAML (`.yaml`) exports.
+
+```bash
+mesheryctl design import -f './exports/my-app_ef1234567890(1).tar'
+```
+
+To export a design as a Helm chart or a Kubernetes manifest, use Meshery UI.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		writeMeshkitError(rw, err, http.StatusInternalServerError)
+    - `original`: the file you originally imported, such as the Helm chart or manifest.
+To generate a Helm chart or a Kubernetes manifest from your current design, use the Meshery UI.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `29a0adcf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `343efd96` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

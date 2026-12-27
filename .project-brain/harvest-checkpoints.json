@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-27T06:37:40.006Z",
+  "last_updated": "2026-12-27T06:53:56.887Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1310,14 +1310,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-deepseek-ai-deepseek-v3",
-      "content_hash": "83fd173d444c6b231a948bc0c10753697e772624363796c4a3fae493f97ac6d4",
-      "verified_at": "2026-12-24T11:44:31.678Z",
+      "content_hash": "9684decc78847a48f5411e33d75ab20e180c894b713d6beb121b2717b57d6764",
+      "verified_at": "2026-12-27T06:53:43.223Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T11:44:31.678Z"
+      "last_updated": "2026-12-27T06:53:43.223Z"
     },
     "baidu/Unlimited-OCR": {
       "repository": "baidu/Unlimited-OCR",
@@ -4701,14 +4701,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rustcrypto-hashes",
-      "content_hash": "edc7d5068ac290fd93770ad508c722211f2853d3d43fed2993917d2555f7e26f",
-      "verified_at": "2026-12-25T11:16:31.603Z",
+      "content_hash": "cddc52786708f2587ea0aa3498898eb886b9bd067992c45371ac61e4410f16dd",
+      "verified_at": "2026-12-27T06:53:56.886Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T11:16:31.603Z"
+      "last_updated": "2026-12-27T06:53:56.886Z"
     },
     "onlook-dev/onlook": {
       "repository": "onlook-dev/onlook",
@@ -7626,14 +7626,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-meshery-meshery",
-      "content_hash": "dea34afd980864228dc63995b90e4367508ea3f59eb7741296723bdecfc10950",
-      "verified_at": "2026-12-25T20:33:20.791Z",
+      "content_hash": "fb562b53e8590dfbb48f8a5f47da0bc9a4e9aeb578e2a097597669bd2db1b4bf",
+      "verified_at": "2026-12-27T06:53:54.791Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T20:33:20.791Z"
+      "last_updated": "2026-12-27T06:53:54.791Z"
     },
     "arangodb/arangodb": {
       "repository": "arangodb/arangodb",

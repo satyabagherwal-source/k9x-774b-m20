@@ -22181,3 +22181,6 @@ Every entry in this ledger must capture:
 | `learn-github-xiaochangxu-avbox` | `https://github.com/XiaochangXu/AVBox` | `e2b69b60` | Multi-dimensional audit evidence | 2026-12-27T06:23:17.225Z |
 | `learn-huggingface-meta-llama-llama-2-7b` | `https://huggingface.co/meta-llama/Llama-2-7b` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-27T06:37:25.523Z |
 | `learn-github-sfu-db-connector-x` | `https://github.com/sfu-db/connector-x` | `fc97bc10` | Multi-dimensional audit evidence | 2026-12-27T06:37:39.995Z |
+| `learn-huggingface-deepseek-ai-deepseek-v3` | `https://huggingface.co/deepseek-ai/DeepSeek-V3` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-27T06:53:43.211Z |
+| `learn-github-meshery-meshery` | `https://github.com/meshery/meshery` | `343efd96` | Multi-dimensional audit evidence | 2026-12-27T06:53:54.778Z |
+| `learn-github-rustcrypto-hashes` | `https://github.com/RustCrypto/hashes` | `894cab35` | Multi-dimensional audit evidence | 2026-12-27T06:53:56.872Z |

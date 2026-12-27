@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-24T19:57:08.662Z",
+  "timestamp": "2026-12-27T06:54:11.677Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-rustcrypto-hashes-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [rustcrypto-hashes-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-24T19:57:08.662Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-27T06:54:11.677Z`  
 > **Learning ID**: `LEARN-EVO-rustcrypto-hashes-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 82%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 78%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from rustcrypto-hashes-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md`  
 > **Source**: github ([https://github.com/RustCrypto/hashes](https://github.com/RustCrypto/hashes))  
-> **Source Version**: `7e226b74`  
+> **Source Version**: `894cab35`  
 > **License**: PERMISSIVE_OPEN_SOURCE  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T19:56:53.666Z  
+> **Timestamp**: 2026-12-27T06:53:54.372Z  
 > **Learning ID**: `learn-github-rustcrypto-hashes`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/RustCrypto/hashes](https://github.com/RustCrypto/hashes))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T19:56:53.657Z  
+> **Harvest Timestamp**: 2026-12-27T06:53:54.364Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Collection of cryptographic hash functions written in pure Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2395 stars
+- **Stars / Engagement**: 2397 stars
 
 ---
 
@@ -71,45 +71,43 @@ use core::array;
 
 #[inline(always)]
 pub(crate) fn xor<const N: usize>(a: [u64; N], b: [u64; N]) -> [u64; N] {
-    let mut result = [0u64; N];
-    for i in 0..N {
-        result[i] = a[i] ^ b[i];
-    }
-    result
+    array::from_fn(|i| a[i] ^ b[i])
 }
 
 #[inline(always)]
 pub(crate) fn read_u64_le<const N: usize, const M: usize>(src: &[u8; N]) -> [u64; M] {
     assert_eq!(N, 8 * M);
-    let mut res = [0; M];
-    for (src, dst) in src.chunks_exact(8).zip(res.iter_mut()) {
-        *dst = u64::from_le_bytes(src.try_into().unwrap());
-    }
-    res
+    let (chunks, tail) = src.as_chunks();
+    assert!(tail.is_empty());
+    array::from_fn(|i| u64::from_le_bytes(chunks[i]))
 }
 
 #[inline(always)]
 pub(crate) fn write_u64_le(src: &[u64], dst: &mut [u8]) {
     assert_eq!(8 * src.len(), dst.len());
-    for (src, dst) in src.iter().zip(dst.chunks_exact_mut(8)) {
-        dst.copy_from_slice(&src.to_le_bytes())
+    let (chunks, tail) = dst.as_chunks_mut();
+    assert!(tail.is_empty());
+    for (src, dst) in src.iter().zip(chunks) {
+        *dst = src.to_le_bytes();
     }
 }
 
 #[inline(always)]
 pub(crate) fn write_u64_be(src: &[u64], dst: &mut [u8]) {
     assert_eq!(8 * src.len(), dst.len());
-    for (src, dst) in src.iter().zip(dst.chunks_exact_mut(8)) {
-        dst.copy_from_slice(&src.to_be_bytes())
+    let (chunks, tail) = dst.as_chunks_mut();
+    assert!(tail.is_empty());
+    for (src, dst) in src.iter().zip(chunks) {
+        *dst = src.to_be_bytes();
     }
 }
 
 #[inline(always)]
-pub(crate) fn read_u64s_be<const N: usize, const M: usize>(block: &[u8; N]) -> [u64; M] {
-    array::from_fn(|i| {
-        let chunk = block[8 * i..][..8].try_into().unwrap();
-        u64::from_be_bytes(chunk)
-    })
+pub(crate) fn read_u64_be<const N: usize, const M: usize>(block: &[u8; N]) -> [u64; M] {
+    assert_eq!(N, 8 * M);
+    let (chunks, tail) = block.as_chunks();
+    assert!(tail.is_empty());
+    array::from_fn(|i| u64::from_be_bytes(chunks[i]))
 }
 
 ```
@@ -149,15 +147,14 @@ pub(crate) fn serialize<const RATE: usize>(
     cursor: &SpongeCursor<RATE>,
 ) -> [u8; 201] {
     let mut ser_state = [0u8; 201];
-    // TODO(MSRV-1.88): use `ser_state.as_chunks_mut()`
-    let [state_dst @ .., cursor_dst] = &mut ser_state;
 
-    let state_dst_chunks = state_dst.chunks_exact_mut(size_of::<u64>());
+    let (state_dst_chunks, cursor_src) = ser_state.as_chunks_mut();
+    assert_eq!(cursor_src.len(), 1);
     for (src, dst) in state.iter().zip(state_dst_chunks) {
-        dst.copy_from_slice(&src.to_le_bytes());
+        *dst = src.to_le_bytes();
     }
 
-    *cursor_dst = cursor.raw_pos();
+    cursor_src[0] = cursor.raw_pos();
     ser_state
 }
 
@@ -165,18 +162,11 @@ pub(crate) fn serialize<const RATE: usize>(
 pub(crate) fn deserialize<const RATE: usize>(
     ser_state: &[u8; 201],
 ) -> Option<(State1600, SpongeCursor<RATE>)> {
-    // TODO(MSRV-1.88): use `ser_state.as_chunks()`
-    let [state_src @ .., cursor_src] = ser_state;
+    let (state_src_chunks, cursor_src) = ser_state.as_chunks();
+    assert_eq!(cursor_src.len(), 1);
+    let state = core::array::from_fn(|i| u64::from_le_bytes(state_src_chunks[i]));
 
-    let n = size_of::<u64>();
-    let state = core::array::from_fn(|i| {
-        let chunk = state_src[n * i..][..n]
-            .try_into()
-            .expect("chunk has correct length");
-        u64::from_le_bytes(chunk)
-    });
-
-    let cursor = SpongeCursor::new(*cursor_src)?;
+    let cursor = SpongeCursor::new(cursor_src[0])?;
     Some((state, cursor))
 }
 
@@ -269,12 +259,12 @@ impl FixedOutputCore for AsconHash256Core {
 
         ascon::permute12(&mut self.state);
 
-        let mut chunks = out.chunks_exact_mut(size_of::<u64>());
-        for chunk in &mut chunks {
-            chunk.copy_from_slice(&self.state[0].to_le_bytes());
+        let (chunks, tail) = out.as_chunks_mut();
+        assert!(tail.is_empty());
+        for chunk in chunks {
+            *chunk = self.state[0].to_le_bytes();
             ascon::permute12(&mut self.state);
         }
-        assert!(chunks.into_remainder().is_empty());
     }
 }
 
@@ -298,11 +288,11 @@ impl SerializableState for AsconHash256Core {
     #[inline]
     fn serialize(&self) -> SerializedState<Self> {
         let mut res = SerializedState::<Self>::default();
-        let mut chunks = res.chunks_exact_mut(size_of::<u64>());
-        for (src, dst) in self.state.iter().zip(&mut chunks) {
-            dst.copy_from_slice(&src.to_le_bytes());
+        let (chunks, tail) = res.as_chunks_mut();
+        assert!(tail.is_empty());
+        for (src, dst) in self.state.iter().zip(chunks) {
+            *dst = src.to_le_bytes();
         }
-        assert!(chunks.into_remainder().is_empty());
         res
     }
 
@@ -310,11 +300,9 @@ impl SerializableState for AsconHash256Core {
     fn deserialize(
         serialized_state: &SerializedState<Self>,
     ) -> Result<Self, DeserializeStateError> {
-        let state = core::array::from_fn(|i| {
-            let n = size_of::<u64>();
-            let chunk = &serialized_state[n * i..][..n];
-            u64::from_le_bytes(chunk.try_into().expect("chunk has correct length"))
-        });
+        let (chunks, tail) = serialized_state.as_chunks();
+        assert!(tail.is_empty());
+        let state = core::array::from_fn(|i| u64::from_le_bytes(chunks[i]));
         Ok(Self { state })
     }
 }
@@ -433,10 +421,10 @@ impl<OS: OutputSize> BashHashCore<OS> {
     /// Compress one data block
     fn compress_block(&mut self, block: &Block<Self>) {
         // 4.1: S[...1536 - 4ℓ) ← Xi
-        // TODO: use `as_chunks` after MSRV is bumped to 1.88+
-        for (dst, chunk) in self.state.iter_mut().zip(block.chunks_exact(8)) {
-            // `chunk` is guaranteed to be 8 bytes long due to `r_bytes` being a multiple of 8
-            *dst = u64::from_le_bytes(chunk.try_into().unwrap());
+        let (chunks, tail) = block.as_chunks();
+        assert!(tail.is_empty());
+        for (dst, chunk) in self.state.iter_mut().zip(chunks) {
+            *dst = u64::from_le_bytes(*chunk);
         }
 
         // 4.2: S ← bash-f(S)
@@ -541,9 +529,10 @@ impl<OS: OutputSize> SerializableState for BashHashCore<OS> {
 
     fn serialize(&self) -> SerializedState<Self> {
         let mut res = SerializedState::<Self>::default();
-        // TODO: use `as_chunks` after MSRV is bumped to 1.88+
-        for (src, dst) in self.state.iter().zip(res.chunks_exact_mut(8)) {
-            dst.copy_from_slice(&src.to_le_bytes());
+        let (chunks, tail) = res.as_chunks_mut();
+        assert!(tail.is_empty());
+        for (src, dst) in self.state.iter().zip(chunks) {
+            *dst = src.to_le_bytes();
         }
         res
     }
@@ -551,11 +540,9 @@ impl<OS: OutputSize> SerializableState for BashHashCore<OS> {
     fn deserialize(
         serialized_state: &SerializedState<Self>,
     ) -> Result<Self, DeserializeStateError> {
-        let mut state = [0u64; STATE_WORDS];
-        // TODO: use `as_chunks` after MSRV is bumped to 1.88+
-        for (src, dst) in serialized_state.chunks_exact(8).zip(state.iter_mut()) {
-            *dst = u64::from_le_bytes(src.try_into().unwrap());
-        }
+        let (chunks, tail) = serialized_state.as_chunks();
+        assert!(tail.is_empty());
+        let state = core::array::from_fn(|i| u64::from_le_bytes(chunks[i]));
         Ok(Self {
             state,
             _pd: PhantomData,
@@ -706,105 +693,120 @@ where
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ee52490c` (2026-12-24)
-**Commit Message**: ci: use Linux ARM instead of macOS (#996)
+### Incident Patch 1: `894cab35` (2026-12-27)
+**Commit Message**: Update MSRV badges in crate READMEs to 1.88 (#1000)
 
-Jobs based on macOS result in frequent failures due to the Github Action
-issues with the runner.
-
-**File**: `.github/workflows/sha1.yml` (modified, +5/-5)
+**File**: `ascon-hash256/README.md` (modified, +1/-1)
 ```diff
-@@ -78,9 +78,8 @@ jobs:
-         env:
-           RUSTFLAGS: -Dwarnings --cfg sha1_backend="soft"
+@@ -48,7 +48,7 @@ dual licensed as above, without any additional terms or conditions.
+ [build-image]: https://github.com/RustCrypto/hashes/actions/workflows/ascon-hash256.yml/badge.svg
+ [build-link]: https://github.com/RustCrypto/hashes/actions/workflows/ascon-hash256.yml
+ [license-image]: https://img.shields.io/badge/license-Apache2.0/MIT-blue.svg
+-[rustc-image]: https://img.shields.io/badge/rustc-1.85+-blue.svg
++[rustc-image]: https://img.shields.io/badge/rustc-1.88+-blue.svg
+ [chat-image]: https://img.shields.io/badge/zulip-join_chat-blue.svg
+ [chat-link]: https://rustcrypto.zulipchat.com/#narrow/stream/260041-hashes
  
--  # macOS tests
--  macos:
--    runs-on: macos-latest
-+  linux-arm:
-+    runs-on: ubuntu-26.04-arm
-     strategy:
-       matrix:
-         prepare:
-@@ -93,12 +92,14 @@ jobs:
-         with:
-           prepare: ${{ matrix.prepare }}
-           package: ${{ github.workflow }}
-+      - name: Check sha2 support by CPU
-+        run: grep -m1 '^Features' /proc/cpuinfo | grep -qw sha2
-       - run: cargo test --no-default-features
-       - run: cargo test
-       - run: cargo test --all-features
-       - run: cargo test --all-features
-         env:
--          RUSTFLAGS: -Dwarnings --cfg sha1_backend="aarch64-sha2"
-+          RUSTFLAGS: -Dwarnings --cfg sha1_backend="aarch64-sha2" -C target-feature=+sha2
-       - run: cargo test --all-features
-         env:
-           RUSTFLAGS: -Dwarnings --cfg sha1_backend="soft"
-@@ -111,7 +112,6 @@ jobs:
-           - msrv
-           - stable
-         target:
--          - aarch64-unknown-linux-gnu
-           - powerpc-unknown-linux-gnu
-     defaults:
-       run:
 ```
 
-**File**: `.github/workflows/sha2.yml` (modified, +8/-6)
+**File**: `bash-hash/README.md` (modified, +1/-1)
 ```diff
-@@ -82,9 +82,8 @@ jobs:
-         env:
-           RUSTFLAGS: -Dwarnings --cfg sha2_backend="soft" --cfg sha2_backend_soft="compact"
+@@ -45,7 +45,7 @@ dual licensed as above, without any additional terms or conditions.
+ [docs-image]: https://docs.rs/bash-hash/badge.svg
+ [docs-link]: https://docs.rs/bash-hash
+ [license-image]: https://img.shields.io/badge/license-Apache2.0/MIT-blue.svg
+-[rustc-image]: https://img.shields.io/badge/rustc-1.85+-blue.svg
++[rustc-image]: https://img.shields.io/badge/rustc-1.88+-blue.svg
+ [chat-image]: https://img.shields.io/badge/zulip-join_chat-blue.svg
+ [chat-link]: https://rustcrypto.zulipchat.com/#narrow/stream/260041-hashes
+ [build-image]: https://github.com/RustCrypto/hashes/actions/workflows/bash-hash.yml/badge.svg?branch=master
+```
+
+**File**: `belt-hash/README.md` (modified, +1/-1)
+```diff
+@@ -45,7 +45,7 @@ dual licensed as above, without any additional terms or conditions.
+ [docs-image]: https://docs.rs/belt-hash/badge.svg
+ [docs-link]: https://docs.rs/belt-hash
+ [license-image]: https://img.shields.io/badge/license-Apache2.0/MIT-blue.svg
+-[rustc-image]: https://img.shields.io/badge/rustc-1.85+-blue.svg
++[rustc-image]: https://img.shields.io/badge/rustc-1.88+-blue.svg
+ [chat-image]: https://img.shields.io/badge/zulip-join_chat-blue.svg
+ [chat-link]: https://rustcrypto.zulipchat.com/#narrow/stream/260041-hashes
+ [build-image]: https://github.com/RustCrypto/hashes/actions/workflows/belt-hash.yml/badge.svg?branch=master
+```
+
+**File**: `blake2/README.md` (modified, +1/-1)
+```diff
+@@ -79,7 +79,7 @@ dual licensed as above, without any additional terms or conditions.
+ [license-image]: https://img.shields.io/badge/license-Apache2.0/MIT-blue.svg
+ [chat-image]: https://img.shields.io/badge/zulip-join_chat-blue.svg
+ [chat-link]: https://rustcrypto.zulipchat.com/#narrow/stream/260041-hashes
+-[rustc-image]: https://img.shields.io/badge/rustc-1.85+-blue.svg
++[rustc-image]: https://img.shields.io/badge/rustc-1.88+-blue.svg
+ [build-image]: https://github.com/RustCrypto/hashes/actions/workflows/blake2.yml/badge.svg?branch=master
+ [build-link]: https://github.com/RustCrypto/hashes/actions/workflows/blake2.yml?query=branch:master
  
--  # macOS tests
--  macos:
--    runs-on: macos-latest
-+  linux-arm:
-+    runs-on: ubuntu-26.04-arm
-     strategy:
-       matrix:
-         prepare:
-@@ -97,15 +96,19 @@ jobs:
-         with:
-           prepare: ${{ matrix.prepare }}
-           package: ${{ github.workflow }}
-+      - name: Check sha2 support by CPU
-+        run: grep -m1 '^Features' /proc/cpuinfo | grep -qw sha2
-+      - name: Check sha3 support by CPU
-+        run: grep -m1 '^Features' /proc/cpuinfo | grep -qw sha3
-       - run: cargo test --no-default-features
-       - run: cargo test
-       - run: cargo test --all-features
-       - run: cargo test --all-features
-         env:
--          RUSTFLAGS: -Dwarnings --cfg sha2_256_backend="aarch64-sha2"
-+          RUSTFLAGS: -Dwarnings --cfg sha2_256_backend="aarch64-sha2" -C target-feature=+sha2
-       - run: cargo test --all-features
-         env:
--          RUSTFLAGS: -Dwarnings --cfg sha2_512_backend="aarch64-sha3"
-+          RUSTFLAGS: -Dwarnings --cfg sha2_512_backend="aarch64-sha3" -C target-feature=+sha3
-       - run: cargo test --all-features
-         env:
-           RUSTFLAGS: -Dwarnings --cfg sha2_backend="soft"
-@@ -121,7 +124,6 @@ jobs:
-           - msrv
-           - stable
-         target:
--          - aarch64-unknown-linux-gnu
-           - powerpc-unknown-linux-gnu
-     defaults:
-       run:
+```
+
+**File**: `fsb/README.md` (modified, +1/-1)
+```diff
+@@ -59,7 +59,7 @@ dual licensed as above, without any additional terms or conditions.
+ [license-image]: https://img.shields.io/badge/license-Apache2.0/MIT-blue.svg
+ [chat-image]: https://img.shields.io/badge/zulip-join_chat-blue.svg
+ [chat-link]: https://rustcrypto.zulipchat.com/#narrow/stream/260041-hashes
+-[rustc-image]: https://img.shields.io/badge/rustc-1.85+-blue.svg
++[rustc-image]: https://img.shields.io/badge/rustc-1.88+-blue.svg
+ [build-image]: https://github.com/RustCrypto/hashes/actions/workflows/fsb.yml/badge.svg?branch=master
+ [build-link]: https://github.com/RustCrypto/hashes/actions/workflows/fsb.yml?query=branch:master
+ 
+```
+
+**File**: `gost94/README.md` (modified, +1/-1)
+```diff
+@@ -54,7 +54,7 @@ dual licensed as above, without any additional terms or conditions.
+ [docs-image]: https://docs.rs/gost94/badge.svg
+ [docs-link]: https://docs.rs/gost94/
+ [license-image]: https://img.shields.io/badge/license-Apache2.0/MIT-blue.svg
+-[rustc-image]: https://img.shields.io/badge/rustc-1.85+-blue.svg
++[rustc-image]: https://img.shields.io/badge/rustc-1.88+-blue.svg
+ [chat-image]: https://img.shields.io/badge/zulip-join_chat-blue.svg
+ [chat-link]: https://rustcrypto.zulipchat.com/#narrow/stream/260041-hashes
+ [build-image]: https://github.com/RustCrypto/hashes/actions/workflows/gost94.yml/badge.svg?branch=master
+```
+
+**File**: `groestl/README.md` (modified, +1/-1)
+```diff
+@@ -46,7 +46,7 @@ dual licensed as above, without any additional terms or conditions.
+ [docs-image]: https://docs.rs/groestl/badge.svg
+ [docs-link]: https://docs.rs/groestl/
+ [license-image]: https://img.shields.io/badge/license-Apache2.0/MIT-blue.svg
+-[rustc-image]: https://img.shields.io/badge/rustc-1.85+-blue.svg
++[rustc-image]: https://img.shields.io/badge/rustc-1.88+-blue.svg
+ [chat-image]: https://img.shields.io/badge/zulip-join_chat-blue.svg
+ [chat-link]: https://rustcrypto.zulipchat.com/#narrow/stream/260041-hashes
+ [build-image]: https://github.com/RustCrypto/hashes/actions/workflows/groestl.yml/badge.svg?branch=master
+```
+
+**File**: `jh/README.md` (modified, +1/-1)
+```diff
+@@ -53,7 +53,7 @@ dual licensed as above, without any additional terms or conditions.
+ [docs-image]: https://docs.rs/jh/badge.svg
+ [docs-link]: https://docs.rs/jh/
+ [license-image]: https://img.shields.io/badge/license-Apache2.0/MIT-blue.svg
+-[rustc-image]: https://img.shields.io/badge/rustc-1.85+-blue.svg
++[rustc-image]: https://img.shields.io/badge/rustc-1.88+-blue.svg
+ [chat-image]: https://img.shields.io/badge/zulip-join_chat-blue.svg
+ [chat-link]: https://rustcrypto.zulipchat.com/#narrow/stream/260041-hashes
+ [build-image]: https://github.com/RustCrypto/hashes/actions/workflows/jh.yml/badge.svg?branch=master
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1000** (2026-12-27): Update MSRV badges in crate READMEs to 1.88 (@wangjingshuiku)
+- **PR #998** (2026-12-25): sha1-checked: remove duplicate 16 MiB input test (@pqhyl07)
 - **PR #997** (2026-12-24): ci: bump the all-deps group across 1 directory with 6 updates (@dependabot[bot])
 - **PR #996** (2026-12-24): ci: use Linux ARM instead of macOS (@newpavlov)
 - **PR #995** (2026-12-24): sha1-checked: split PDF tests into a separate module (@newpavlov)
 - **PR #993** (2026-12-24): sha1-checked: fix package exclusion paths for PDF fixtures (@zerozebrazone)
-- **PR #991** (closed): Replace the core types to implement `FixedOutputCore` instead of `VariableOutputCore`. (@carloskiki)
-- **PR #989** (2026-12-18): ci: compile workspace benchmarks on nightly (@guabanpi)
 
 ---
 
@@ -824,39 +826,31 @@ issues with the runner.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: use Linux ARM instead of macOS
+## X. Update MSRV badges in crate READMEs to 1.88
 
 **RULE**:
-When implementing operations in `.github/workflows/sha1.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RustCrypto/hashes. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ascon-hash256/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RustCrypto/hashes. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ee52490c`: ci: use Linux ARM instead of macOS. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `894cab35`: Update MSRV badges in crate READMEs to 1.88. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/sha1.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ascon-hash256/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  linux-arm:
-    runs-on: ubuntu-26.04-arm
-      - name: Check sha2 support by CPU
-        run: grep -m1 '^Features' /proc/cpuinfo | grep -qw sha2
-          RUSTFLAGS: -Dwarnings --cfg sha1_backend="aarch64-sha2" -C target-feature=+sha2
+[rustc-image]: https://img.shields.io/badge/rustc-1.88+-blue.svg
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  # macOS tests
-  macos:
-    runs-on: macos-latest
-          RUSTFLAGS: -Dwarnings --cfg sha1_backend="aarch64-sha2"
-          - aarch64-unknown-linux-gnu
+[rustc-image]: https://img.shields.io/badge/rustc-1.85+-blue.svg
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ee52490c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `894cab35` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

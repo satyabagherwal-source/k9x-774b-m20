@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T06:37:52.551Z",
+  "last_updated": "2026-12-27T06:54:13.167Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-27T05:04:51.993Z",
@@ -1058,7 +1058,7 @@
       "staged_for_review": 0
     },
     "meshery-meshery-learnings.md": {
-      "processed_at": "2026-12-25T20:33:27.448Z",
+      "processed_at": "2026-12-27T06:54:02.818Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2408,7 +2408,7 @@
       "staged_for_review": 1
     },
     "hf-deepseek-ai-deepseek-v3-learnings.md": {
-      "processed_at": "2026-12-24T11:44:48.744Z",
+      "processed_at": "2026-12-27T06:54:01.539Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -3448,7 +3448,7 @@
       "staged_for_review": 0
     },
     "rustcrypto-hashes-learnings.md": {
-      "processed_at": "2026-12-24T19:57:07.541Z",
+      "processed_at": "2026-12-27T06:54:04.855Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5408,7 +5408,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 14103,
+  "total_dossiers_evaluated": 14106,
   "total_canonical_promoted": 1239,
-  "total_staged_for_review": 10410
+  "total_staged_for_review": 10412
 }

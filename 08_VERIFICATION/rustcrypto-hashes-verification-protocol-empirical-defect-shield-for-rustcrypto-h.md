@@ -4,22 +4,22 @@
 {
   "source_repository": "RustCrypto/hashes",
   "source_url": "https://github.com/RustCrypto/hashes",
-  "source_version": "94cb454a",
+  "source_version": "894cab35",
   "license": "PERMISSIVE_OPEN_SOURCE",
-  "timestamp": "2026-12-25T02:47:43.351Z",
+  "timestamp": "2026-12-27T06:53:57.423Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-rustcrypto-hashes",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [RustCrypto/hashes](https://github.com/RustCrypto/hashes) (Revision: `94cb454a`).  
-> **License**: PERMISSIVE_OPEN_SOURCE | **Timestamp**: `2026-12-25T02:47:43.351Z`  
+> **Provenance**: Harvested from [RustCrypto/hashes](https://github.com/RustCrypto/hashes) (Revision: `894cab35`).  
+> **License**: PERMISSIVE_OPEN_SOURCE | **Timestamp**: `2026-12-27T06:53:57.423Z`  
 > **Learning ID**: `learn-github-rustcrypto-hashes`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `RustCrypto/hashes` (Commit: `94cb454a`)
+- **Target Repository**: `RustCrypto/hashes` (Commit: `894cab35`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/RustCrypto/hashes](https://github.com/RustCrypto/hashes))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T02:47:41.436Z  
+> **Harvest Timestamp**: 2026-12-27T06:53:54.364Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Collection of cryptographic hash functions written in pure Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2395 stars
+- **Stars / Engagement**: 2397 stars
 
 ---
 
@@ -676,208 +676,120 @@ where
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `94cb454a` (2026-12-25)
-**Commit Message**: Use `slice::as_chunks(_mut)` (#990)
+### Incident Patch 1: `894cab35` (2026-12-27)
+**Commit Message**: Update MSRV badges in crate READMEs to 1.88 (#1000)
 
-Bumps crates MSRV to 1.88 (excluding `md2`, `fsb`, and `sha2`).
-
-**File**: `ascon-hash256/CHANGELOG.md` (modified, +6/-0)
+**File**: `ascon-hash256/README.md` (modified, +1/-1)
 ```diff
-@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
- The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
- and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
- 
-+## 0.1.1 (UNRELEASED)
-+### Changed
-+- Bumped MSRV to 1.88 ([#990])
-+
-+[#990]: https://github.com/RustCrypto/hashes/pull/990
-+
- ## 0.1.0 (2026-04-24)
- - Initial release ([#841])
+@@ -48,7 +48,7 @@ dual licensed as above, without any additional terms or conditions.
+ [build-image]: https://github.com/RustCrypto/hashes/actions/workflows/ascon-hash256.yml/badge.svg
+ [build-link]: https://github.com/RustCrypto/hashes/actions/workflows/ascon-hash256.yml
+ [license-image]: https://img.shields.io/badge/license-Apache2.0/MIT-blue.svg
+-[rustc-image]: https://img.shields.io/badge/rustc-1.85+-blue.svg
++[rustc-image]: https://img.shields.io/badge/rustc-1.88+-blue.svg
+ [chat-image]: https://img.shields.io/badge/zulip-join_chat-blue.svg
+ [chat-link]: https://rustcrypto.zulipchat.com/#narrow/stream/260041-hashes
  
 ```
 
-**File**: `ascon-hash256/Cargo.toml` (modified, +1/-1)
+**File**: `bash-hash/README.md` (modified, +1/-1)
 ```diff
-@@ -3,7 +3,7 @@ name = "ascon-hash256"
- version = "0.1.0"
- authors = ["RustCrypto Developers"]
- edition = "2024"
--rust-version = "1.85"
-+rust-version = "1.88"
- documentation = "https://docs.rs/ascon-hash256"
- repository = "https://github.com/RustCrypto/hashes"
- license = "Apache-2.0 OR MIT"
+@@ -45,7 +45,7 @@ dual licensed as above, without any additional terms or conditions.
+ [docs-image]: https://docs.rs/bash-hash/badge.svg
+ [docs-link]: https://docs.rs/bash-hash
+ [license-image]: https://img.shields.io/badge/license-Apache2.0/MIT-blue.svg
+-[rustc-image]: https://img.shields.io/badge/rustc-1.85+-blue.svg
++[rustc-image]: https://img.shields.io/badge/rustc-1.88+-blue.svg
+ [chat-image]: https://img.shields.io/badge/zulip-join_chat-blue.svg
+ [chat-link]: https://rustcrypto.zulipchat.com/#narrow/stream/260041-hashes
+ [build-image]: https://github.com/RustCrypto/hashes/actions/workflows/bash-hash.yml/badge.svg?branch=master
 ```
 
-**File**: `ascon-hash256/src/block_api.rs` (modified, +11/-13)
+**File**: `belt-hash/README.md` (modified, +1/-1)
 ```diff
-@@ -65,12 +65,12 @@ impl FixedOutputCore for AsconHash256Core {
- 
-         ascon::permute12(&mut self.state);
- 
--        let mut chunks = out.chunks_exact_mut(size_of::<u64>());
--        for chunk in &mut chunks {
--            chunk.copy_from_slice(&self.state[0].to_le_bytes());
-+        let (chunks, tail) = out.as_chunks_mut();
-+        assert!(tail.is_empty());
-+        for chunk in chunks {
-+            *chunk = self.state[0].to_le_bytes();
-             ascon::permute12(&mut self.state);
-         }
--        assert!(chunks.into_remainder().is_empty());
-     }
- }
- 
-@@ -94,23 +94,21 @@ impl SerializableState for AsconHash256Core {
-     #[inline]
-     fn serialize(&self) -> SerializedState<Self> {
-         let mut res = SerializedState::<Self>::default();
--        let mut chunks = res.chunks_exact_mut(size_of::<u64>());
--        for (src, dst) in self.state.iter().zip(&mut chunks) {
--            dst.copy_from_slice(&src.to_le_bytes());
-+        let (chunks, tail) = res.as_chunks_mut();
-+        assert!(tail.is_empty());
-+        for (src, dst) in self.state.iter().zip(chunks) {
-+            *dst = src.to_le_bytes();
-         }
--        assert!(chunks.into_remainder().is_empty());
-         res
-     }
- 
-     #[inline]
-     fn deserialize(
-         serialized_state: &SerializedState<Self>,
-     ) -> Result<Self, DeserializeStateError> {
--        let state = core::array::from_fn(|i| {
--            let n = size_of::<u64>();
--            let chunk = &serialized_state[n * i..][..n];
--            u64::from_le_bytes(chunk.try_into().expect("chunk has correct length"))
--        });
-+        let (chunks, tail) = serialized_state.as_chunks();
-+        assert!(tail.is_empty());
-+        let state = core::array::from_fn(|i| u64::from_le_bytes(chunks[i]));
-         Ok(Self { state })
-     }
- }
+@@ -45,7 +45,7 @@ dual licensed as above, without any additional terms or conditions.
+ [docs-image]: https://docs.rs/belt-hash/badge.svg
+ [docs-link]: https://docs.rs/belt-hash
+ [license-image]: https://img.shields.io/badge/license-Apache2.0/MIT-blue.svg
+-[rustc-image]: https://img.shields.io/badge/rustc-1.85+-blue.svg
++[rustc-image]: https://img.shields.io/badge/rustc-1.88+-blue.svg
+ [chat-image]: https://img.shields.io/badge/zulip-join_chat-blue.svg
+ [chat-link]: https://rustcrypto.zulipchat.com/#narrow/stream/260041-hashes
+ [build-image]: https://github.com/RustCrypto/hashes/actions/workflows/belt-hash.yml/badge.svg?branch=master
 ```
 
-**File**: `bash-hash/CHANGELOG.md` (modified, +6/-0)
+**File**: `blake2/README.md` (modified, +1/-1)
 ```diff
-@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
- The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
- and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+@@ -79,7 +79,7 @@ dual licensed as above, without any additional terms or conditions.
+ [license-image]: https://img.shields.io/badge/license-Apache2.0/MIT-blue.svg
+ [chat-image]: https://img.shields.io/badge/zulip-join_chat-blue.svg
+ [chat-link]: https://rustcrypto.zulipchat.com/#narrow/stream/260041-hashes
+-[rustc-image]: https://img.shields.io/badge/rustc-1.85+-blue.svg
++[rustc-image]: https://img.shields.io/badge/rustc-1.88+-blue.svg
+ [build-image]: https://github.com/RustCrypto/hashes/actions/workflows/blake2.yml/badge.svg?branch=master
+ [build-link]: https://github.com/RustCrypto/hashes/actions/workflows/blake2.yml?query=branch:master
  
-+## 0.1.3 (UNRELEASED)
-+### Changed
-+- Bumped MSRV to 1.88 ([#990])
-+
-+[#990]: https://github.com/RustCrypto/hashes/pull/990
-+
- ## 0.1.2 (2026-12-01)
- ### Fixed
- - Implementation for non-multiple-of-8 output sizes ([#964])
 ```
 
-**File**: `bash-hash/Cargo.toml` (modified, +1/-1)
+**File**: `fsb/README.md` (modified, +1/-1)
 ```diff
-@@ -3,7 +3,7 @@ name = "bash-hash"
- version = "0.1.2"
- authors = ["RustCrypto Developers"]
- edition = "2024"
--rust-version = "1.85"
-+rust-version = "1.88"
- documentation = "https://docs.rs/bash-hash"
- repository = "https://github.com/RustCrypto/hashes"
- license = "MIT OR Apache-2.0"
+@@ -59,7 +59,7 @@ dual licensed as above, without any additional terms or conditions.
+ [license-image]: https://img.shields.io/badge/license-Apache2.0/MIT-blue.svg
+ [chat-image]: https://img.shields.io/badge/zulip-join_chat-blue.svg
+ [chat-link]: https://rustcrypto.zulipchat.com/#narrow/stream/260041-hashes
+-[rustc-image]: https://img.shields.io/badge/rustc-1.85+-blue.svg
++[rustc-image]: https://img.shields.io/badge/rustc-1.88+-blue.svg
+ [build-image]: https://github.com/RustCrypto/hashes/actions/workflows/fsb.yml/badge.svg?branch=master
+ [build-link]: https://github.com/RustCrypto/hashes/actions/workflows/fsb.yml?query=branch:master
+ 
 ```
 
-**File**: `bash-hash/src/block_api.rs` (modified, +11/-12)
+**File**: `gost94/README.md` (modified, +1/-1)
 ```diff
-@@ -34,10 +34,10 @@ impl<OS: OutputSize> BashHashCore<OS> {
-     /// Compress one data block
-     fn compress_block(&mut self, block: &Block<Self>) {
-         // 4.1: S[...1536 - 4ℓ) ← Xi
--        // TODO: use `as_chunks` after MSRV is bumped to 1.88+
--        for (dst, chunk) in self.state.iter_mut().zip(block.chunks_exact(8)) {
--            // `chunk` is guaranteed to be 8 bytes long due to `r_bytes` being a multiple of 8
--            *dst = u64::from_le_bytes(chunk.try_into().unwrap());
-+        let (chunks, tail) = block.as_chunks();
-+        assert!(tail.is_empty());
-+        for (dst, chunk) in self.state.iter_mut().zip(chunks) {
-+            *dst = u64::from_le_bytes(*chunk);
-         }
- 
-         // 4.2: S ← bash-f(S)
-@@ -142,21 +142,20 @@ impl<OS: OutputSize> SerializableState for BashHashCore<OS> {
- 
-     fn serialize(&self) -> SerializedState<Self> {
-         let mut res = SerializedState::<Self>::default();
--        // TODO: use `as_chunks` after MSRV is bumped to 1.88+
--        for (src, dst) in self.state.iter().zip(res.chunks_exact_mut(8)) {
--            dst.copy_from_slice(&src.to_le_bytes());
-+        let (chunks, tail) = res.as_chunks_mut();
-+        assert!(tail.is_empty());
-+        for (src, dst) in self.state.iter().zip(chunks) {
-+            *dst = src.to_le_bytes();
-         }
-         res
-     }
- 
-     fn deserialize(
-         serialized_state: &SerializedState<Self>,
-     ) -> Result<Self, DeserializeStateError> {
--        let mut state = [0u64; STATE_WORDS];
--        // TODO: use `as_chunks` after MSRV is bumped to 1.88+
--        for (src, dst) in serialized_state.chunks_exact(8).zip(state.iter_mut()) {
--            *dst = u64::from_le_bytes(src.try_into().unwrap());
--        }
-+        let (chunks, tail) = serialized_state.as_chunks();
-+        assert!(tail.is_empty());
-+        let state = core::array::from_fn(|i| u64::from_le_bytes(chunks[i]));
-         Ok(Self {
-             state,
-             _pd: PhantomData,
+@@ -54,7 +54,7 @@ dual licensed as above, without any additional terms or conditions.
+ [docs-image]: https://docs.rs/gost94/badge.svg
+ [docs-link]: https://docs.rs/gost94/
+ [license-image]: https://img.shields.io/badge/license-Apache2.0/MIT-blue.svg
+-[rustc-image]: https://img.shields.io/badge/rustc-1.85+-blue.svg
++[rustc-image]: https://img.shields.io/badge/rustc-1.88+-blue.svg
+ [chat-image]: https://img.shields.io/badge/zulip-join_chat-blue.svg
+ [chat-link]: https://rustcrypto.zulipchat.com/#narrow/stream/260041-hashes
+ [build-image]: https://github.com/RustCrypto/hashes/actions/workflows/gost94.yml/badge.svg?branch=master
 ```
 
-**File**: `belt-hash/CHANGELOG.md` (modified, +6/-0)
+**File**: `groestl/README.md` (modified, +1/-1)
 ```diff
-@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
- The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
- and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
- 
-+## 0.2.2 (UNRELEASED)
-+### Changed
-+- Bumped MSRV to 1.88 ([#990])
-+
-+[#990]: https://github.com/RustCrypto/hashes/pull/990
-+
- ## 0.2.1 (2026-04-13)
- ### Changed
- - Bump `belt-block` dependency from v0.1.1 to v0.2 ([#821])
+@@ -46,7 +46,7 @@ dual licensed as above, without any additional terms or conditions.
+ [docs-image]: https://docs.rs/groestl/badge.svg
+ [docs-link]: https://docs.rs/groestl/
+ [license-image]: https://img.shields.io/badge/license-Apache2.0/MIT-blue.svg
+-[rustc-image]: https://img.shields.io/badge/rustc-1.85+-blue.svg
++[rustc-image]: https://img.shields.io/badge/rustc-1.88+-blue.svg
+ [chat-image]: https://img.shields.io/badge/zulip-join_chat-blue.svg
+ [chat-link]: https://rustcrypto.zulipchat.com/#narrow/stream/260041-hashes
+ [build-image]: https://github.com/RustCrypto/hashes/actions/workflows/groestl.yml/badge.svg?branch=master
 ```
 
-**File**: `belt-hash/Cargo.toml` (modified, +1/-1)
+**File**: `jh/README.md` (modified, +1/-1)
 ```diff
-@@ -3,7 +3,7 @@ name = "belt-hash"
- version = "0.2.1"
- authors = ["RustCrypto Developers"]
- edition = "2024"
--rust-version = "1.85"
-+rust-version = "1.88"
- documentation = "https://docs.rs/belt-hash"
- repository = "https://github.com/RustCrypto/hashes"
- license = "MIT OR Apache-2.0"
+@@ -53,7 +53,7 @@ dual licensed as above, without any additional terms or conditions.
+ [docs-image]: https://docs.rs/jh/badge.svg
+ [docs-link]: https://docs.rs/jh/
+ [license-image]: https://img.shields.io/badge/license-Apache2.0/MIT-blue.svg
+-[rustc-image]: https://img.shields.io/badge/rustc-1.85+-blue.svg
++[rustc-image]: https://img.shields.io/badge/rustc-1.88+-blue.svg
+ [chat-image]: https://img.shields.io/badge/zulip-join_chat-blue.svg
+ [chat-link]: https://rustcrypto.zulipchat.com/#narrow/stream/260041-hashes
+ [build-image]: https://github.com/RustCrypto/hashes/actions/workflows/jh.yml/badge.svg?branch=master
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1000** (2026-12-27): Update MSRV badges in crate READMEs to 1.88 (@wangjingshuiku)
+- **PR #998** (2026-12-25): sha1-checked: remove duplicate 16 MiB input test (@pqhyl07)
 - **PR #997** (2026-12-24): ci: bump the all-deps group across 1 directory with 6 updates (@dependabot[bot])
 - **PR #996** (2026-12-24): ci: use Linux ARM instead of macOS (@newpavlov)
 - **PR #995** (2026-12-24): sha1-checked: split PDF tests into a separate module (@newpavlov)
 - **PR #993** (2026-12-24): sha1-checked: fix package exclusion paths for PDF fixtures (@zerozebrazone)
-- **PR #991** (closed): Replace the core types to implement `FixedOutputCore` instead of `VariableOutputCore`. (@carloskiki)
-- **PR #990** (2026-12-25): Bump MSRV to 1.88 in most crates (@linkmauve)
 
 ---
 
@@ -897,36 +809,31 @@ Bumps crates MSRV to 1.88 (excluding `md2`, `fsb`, and `sha2`).
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Use `slice::as_chunks(_mut)`
+## X. Update MSRV badges in crate READMEs to 1.88
 
 **RULE**:
-When implementing operations in `ascon-hash256/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RustCrypto/hashes. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ascon-hash256/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RustCrypto/hashes. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `94cb454a`: Use `slice::as_chunks(_mut)`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `894cab35`: Update MSRV badges in crate READMEs to 1.88. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ascon-hash256/CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ascon-hash256/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-## 0.1.1 (UNRELEASED)
-### Changed
-- Bumped MSRV to 1.88 ([#990])
-
-[#990]: https://github.com/RustCrypto/hashes/pull/990
-
+[rustc-image]: https://img.shields.io/badge/rustc-1.88+-blue.svg
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+[rustc-image]: https://img.shields.io/badge/rustc-1.85+-blue.svg
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `94cb454a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `894cab35` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

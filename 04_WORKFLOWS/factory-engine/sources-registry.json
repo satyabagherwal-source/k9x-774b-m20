@@ -66,8 +66,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-27T06:37:44.405Z",
-    "lastVerified": "2026-12-27T06:37:44.405Z",
+    "lastChecked": "2026-12-27T06:54:01.246Z",
+    "lastVerified": "2026-12-27T06:54:01.246Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -130,8 +130,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-27T05:49:24.562Z",
-    "lastVerified": "2026-12-27T05:49:24.562Z",
+    "lastChecked": "2026-12-27T06:53:54.343Z",
+    "lastVerified": "2026-12-27T06:53:54.343Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1113,11 +1113,21 @@
     "lastVerified": "2026-12-26T13:40:31.571Z"
   },
   "rustcrypto-hashes": {
-    "name": "hashes",
+    "name": "RustCrypto/hashes",
     "officialUrl": "https://github.com/RustCrypto/hashes",
-    "lastChecked": "2026-12-26T23:35:01.436Z",
-    "revisionIdentifier": "05a57b27",
-    "lastVerified": "2026-12-26T23:35:01.436Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-27T06:53:54.364Z",
+    "lastVerified": "2026-12-27T06:53:54.364Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-rustcrypto-hashes",
+    "contentHash": "cddc52786708f2587ea0aa3498898eb886b9bd067992c45371ac61e4410f16dd",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "t8y2-dbx": {
     "name": "t8y2/dbx",
@@ -4411,5 +4421,60 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "tokio-rs-console": {
+    "name": "console",
+    "officialUrl": "https://github.com/tokio-rs/console",
+    "lastChecked": "2026-12-27T06:53:39.215Z",
+    "revisionIdentifier": "b59758e5",
+    "lastVerified": "2026-12-27T06:53:39.215Z"
+  },
+  "hf-deepseek-ai-deepseek-v3": {
+    "name": "deepseek-ai/DeepSeek-V3",
+    "officialUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V3",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-27T06:53:41.906Z",
+    "lastVerified": "2026-12-27T06:53:41.906Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-deepseek-ai-deepseek-v3",
+    "contentHash": "9684decc78847a48f5411e33d75ab20e180c894b713d6beb121b2717b57d6764",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "apsl-react-native-keyboard-aware-scroll-view": {
+    "name": "react-native-keyboard-aware-scroll-view",
+    "officialUrl": "https://github.com/APSL/react-native-keyboard-aware-scroll-view",
+    "lastChecked": "2026-12-27T06:53:44.444Z",
+    "revisionIdentifier": "9eee405f",
+    "lastVerified": "2026-12-27T06:53:44.444Z"
+  },
+  "meshery-meshery": {
+    "name": "meshery/meshery",
+    "officialUrl": "https://github.com/meshery/meshery",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-27T06:53:52.365Z",
+    "lastVerified": "2026-12-27T06:53:52.365Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-meshery-meshery",
+    "contentHash": "fb562b53e8590dfbb48f8a5f47da0bc9a4e9aeb578e2a097597669bd2db1b4bf",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 14,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "sqlpage-sqlpage": {
+    "name": "SQLPage",
+    "officialUrl": "https://github.com/sqlpage/SQLPage",
+    "lastChecked": "2026-12-27T06:53:51.741Z",
+    "revisionIdentifier": "193aef90",
+    "lastVerified": "2026-12-27T06:53:51.741Z"
   }
 }

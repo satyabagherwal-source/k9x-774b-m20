@@ -995,8 +995,8 @@
     "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V3",
     "sourceVersion": "hf-deepseek-ai-deepseek-v3",
     "license": "Open-Source",
-    "contentHash": "83fd173d444c6b231a948bc0c10753697e772624363796c4a3fae493f97ac6d4",
-    "lastHarvestedAt": "2026-12-24T11:44:31.670Z",
+    "contentHash": "9684decc78847a48f5411e33d75ab20e180c894b713d6beb121b2717b57d6764",
+    "lastHarvestedAt": "2026-12-27T06:53:43.211Z",
     "learningId": "learn-huggingface-deepseek-ai-deepseek-v3"
   },
   "hf-baidu-unlimited-ocr": {
@@ -3053,10 +3053,10 @@
     "repository": "RustCrypto/hashes",
     "platform": "github",
     "sourceUrl": "https://github.com/RustCrypto/hashes",
-    "sourceVersion": "05a57b27",
+    "sourceVersion": "894cab35",
     "license": "PERMISSIVE_OPEN_SOURCE",
-    "contentHash": "edc7d5068ac290fd93770ad508c722211f2853d3d43fed2993917d2555f7e26f",
-    "lastHarvestedAt": "2026-12-25T11:16:31.591Z",
+    "contentHash": "cddc52786708f2587ea0aa3498898eb886b9bd067992c45371ac61e4410f16dd",
+    "lastHarvestedAt": "2026-12-27T06:53:56.872Z",
     "learningId": "learn-github-rustcrypto-hashes"
   },
   "onlook-dev-onlook": {
@@ -5003,10 +5003,10 @@
     "repository": "meshery/meshery",
     "platform": "github",
     "sourceUrl": "https://github.com/meshery/meshery",
-    "sourceVersion": "3d527731",
+    "sourceVersion": "343efd96",
     "license": "Apache-2.0",
-    "contentHash": "dea34afd980864228dc63995b90e4367508ea3f59eb7741296723bdecfc10950",
-    "lastHarvestedAt": "2026-12-25T20:33:20.779Z",
+    "contentHash": "fb562b53e8590dfbb48f8a5f47da0bc9a4e9aeb578e2a097597669bd2db1b4bf",
+    "lastHarvestedAt": "2026-12-27T06:53:54.778Z",
     "learningId": "learn-github-meshery-meshery"
   },
   "arangodb-arangodb": {

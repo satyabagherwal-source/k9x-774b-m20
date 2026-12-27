@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-27T06:37:46.803Z",
+  "updated_at": "2026-12-27T06:54:11.222Z",
   "stats": {
-    "total_discovered": 23241,
-    "approved_pending_harvest": 22110,
+    "total_discovered": 23257,
+    "approved_pending_harvest": 22126,
     "harvested_count": 0,
     "rejected_count": 1131,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22061,
+      "COMMUNITY_AND_EXPERT": 22077,
       "OFFICIAL_DOCUMENTATION": 694,
       "STANDARDS_AND_SPECIFICATIONS": 264,
       "ENGINEERING_BLOGS": 16,
@@ -503417,6 +503417,358 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md",
         "fileName": "sfu-db-connector-x-learnings.md"
+      }
+    },
+    "SRC-9E2381CFBEBD": {
+      "id": "SRC-9E2381CFBEBD",
+      "url": "https://github.com/RustCrypto/hashes/actions/workflows/ascon-hash256.yml/badge.svg",
+      "title": "https://github.com/RustCrypto/hashes/actions/workflows/ascon-hash256.yml/badge.svg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-27T06:54:05.841Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md",
+        "fileName": "rustcrypto-hashes-learnings.md"
+      }
+    },
+    "SRC-EEA47FEDDA75": {
+      "id": "SRC-EEA47FEDDA75",
+      "url": "https://github.com/RustCrypto/hashes/actions/workflows/ascon-hash256.yml",
+      "title": "https://github.com/RustCrypto/hashes/actions/workflows/ascon-hash256.yml",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-27T06:54:06.109Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md",
+        "fileName": "rustcrypto-hashes-learnings.md"
+      }
+    },
+    "SRC-565DCAC4E3E7": {
+      "id": "SRC-565DCAC4E3E7",
+      "url": "https://img.shields.io/badge/license-Apache2.0/MIT-blue.svg",
+      "title": "https://img.shields.io/badge/license-Apache2.0/MIT-blue.svg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-27T06:54:06.378Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md",
+        "fileName": "rustcrypto-hashes-learnings.md"
+      }
+    },
+    "SRC-9620D2619D65": {
+      "id": "SRC-9620D2619D65",
+      "url": "https://img.shields.io/badge/rustc-1.85+-blue.svg",
+      "title": "https://img.shields.io/badge/rustc-1.85+-blue.svg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-27T06:54:06.671Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md",
+        "fileName": "rustcrypto-hashes-learnings.md"
+      }
+    },
+    "SRC-C667849FA284": {
+      "id": "SRC-C667849FA284",
+      "url": "https://img.shields.io/badge/rustc-1.88+-blue.svg",
+      "title": "https://img.shields.io/badge/rustc-1.88+-blue.svg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-27T06:54:06.955Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md",
+        "fileName": "rustcrypto-hashes-learnings.md"
+      }
+    },
+    "SRC-F9350F846AB3": {
+      "id": "SRC-F9350F846AB3",
+      "url": "https://img.shields.io/badge/zulip-join_chat-blue.svg",
+      "title": "https://img.shields.io/badge/zulip-join_chat-blue.svg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-27T06:54:07.225Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md",
+        "fileName": "rustcrypto-hashes-learnings.md"
+      }
+    },
+    "SRC-E2893D5933EF": {
+      "id": "SRC-E2893D5933EF",
+      "url": "https://rustcrypto.zulipchat.com/",
+      "title": "https://rustcrypto.zulipchat.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-27T06:54:07.515Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md",
+        "fileName": "rustcrypto-hashes-learnings.md"
+      }
+    },
+    "SRC-069A44B27932": {
+      "id": "SRC-069A44B27932",
+      "url": "https://github.com/RustCrypto/hashes/actions/workflows/bash-hash.yml/badge.svg?branch=master",
+      "title": "https://github.com/RustCrypto/hashes/actions/workflows/bash-hash.yml/badge.svg?branch=master",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-27T06:54:08.034Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md",
+        "fileName": "rustcrypto-hashes-learnings.md"
+      }
+    },
+    "SRC-7729654DD64A": {
+      "id": "SRC-7729654DD64A",
+      "url": "https://github.com/RustCrypto/hashes/actions/workflows/belt-hash.yml/badge.svg?branch=master",
+      "title": "https://github.com/RustCrypto/hashes/actions/workflows/belt-hash.yml/badge.svg?branch=master",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-27T06:54:08.560Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md",
+        "fileName": "rustcrypto-hashes-learnings.md"
+      }
+    },
+    "SRC-C4AD841CB722": {
+      "id": "SRC-C4AD841CB722",
+      "url": "https://github.com/RustCrypto/hashes/actions/workflows/blake2.yml/badge.svg?branch=master",
+      "title": "https://github.com/RustCrypto/hashes/actions/workflows/blake2.yml/badge.svg?branch=master",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-27T06:54:08.826Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md",
+        "fileName": "rustcrypto-hashes-learnings.md"
+      }
+    },
+    "SRC-ADE59BDE5C70": {
+      "id": "SRC-ADE59BDE5C70",
+      "url": "https://github.com/RustCrypto/hashes/actions/workflows/blake2.yml?query=branch%3Amaster",
+      "title": "https://github.com/RustCrypto/hashes/actions/workflows/blake2.yml?query=branch%3Amaster",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-27T06:54:09.094Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md",
+        "fileName": "rustcrypto-hashes-learnings.md"
+      }
+    },
+    "SRC-E82AC5AFFA5D": {
+      "id": "SRC-E82AC5AFFA5D",
+      "url": "https://github.com/RustCrypto/hashes/actions/workflows/fsb.yml/badge.svg?branch=master",
+      "title": "https://github.com/RustCrypto/hashes/actions/workflows/fsb.yml/badge.svg?branch=master",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-27T06:54:09.384Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md",
+        "fileName": "rustcrypto-hashes-learnings.md"
+      }
+    },
+    "SRC-2AB3B27895B0": {
+      "id": "SRC-2AB3B27895B0",
+      "url": "https://github.com/RustCrypto/hashes/actions/workflows/fsb.yml?query=branch%3Amaster",
+      "title": "https://github.com/RustCrypto/hashes/actions/workflows/fsb.yml?query=branch%3Amaster",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-27T06:54:09.648Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md",
+        "fileName": "rustcrypto-hashes-learnings.md"
+      }
+    },
+    "SRC-7FF62E100AC1": {
+      "id": "SRC-7FF62E100AC1",
+      "url": "https://github.com/RustCrypto/hashes/actions/workflows/gost94.yml/badge.svg?branch=master",
+      "title": "https://github.com/RustCrypto/hashes/actions/workflows/gost94.yml/badge.svg?branch=master",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-27T06:54:10.167Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md",
+        "fileName": "rustcrypto-hashes-learnings.md"
+      }
+    },
+    "SRC-4A495D3BCBE6": {
+      "id": "SRC-4A495D3BCBE6",
+      "url": "https://github.com/RustCrypto/hashes/actions/workflows/groestl.yml/badge.svg?branch=master",
+      "title": "https://github.com/RustCrypto/hashes/actions/workflows/groestl.yml/badge.svg?branch=master",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-27T06:54:10.692Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md",
+        "fileName": "rustcrypto-hashes-learnings.md"
+      }
+    },
+    "SRC-23DB4C2883C5": {
+      "id": "SRC-23DB4C2883C5",
+      "url": "https://github.com/RustCrypto/hashes/actions/workflows/jh.yml/badge.svg?branch=master",
+      "title": "https://github.com/RustCrypto/hashes/actions/workflows/jh.yml/badge.svg?branch=master",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-27T06:54:11.222Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md",
+        "fileName": "rustcrypto-hashes-learnings.md"
       }
     }
   }

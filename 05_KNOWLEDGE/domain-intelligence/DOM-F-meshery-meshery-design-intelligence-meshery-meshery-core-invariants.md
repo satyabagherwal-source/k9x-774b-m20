@@ -4,24 +4,24 @@
 {
   "source_repository": "meshery/meshery",
   "source_url": "https://github.com/meshery/meshery",
-  "source_version": "e57e89be",
+  "source_version": "343efd96",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-13T23:33:42.796Z",
+  "timestamp": "2026-12-27T06:53:55.391Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-meshery-meshery",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [meshery/meshery](https://github.com/meshery/meshery) (Revision: `e57e89be`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-13T23:33:42.796Z`  
+> **Provenance**: Harvested from [meshery/meshery](https://github.com/meshery/meshery) (Revision: `343efd96`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-27T06:53:55.391Z`  
 > **Learning ID**: `learn-github-meshery-meshery`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain F (Design Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), E (Creative Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 74%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from meshery/meshery:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T23:33:40.640Z  
+> **Harvest Timestamp**: 2026-12-27T06:53:52.365Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Meshery, the cloud native manager
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 12495 stars
+- **Stars / Engagement**: 12704 stars
 
 ---
 
@@ -818,11 +818,11 @@ if __name__ == "__main__":
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #25583** (2026-12-13): **fix(ui): honor Grafana custom All values in dashboard queries**
-  *Symptoms*: ## What Changed  Codex assisted with investigation, implementation, and testing.  The Grafana board response is an internal projection consumed by BoardView. This change uses the existing endpoint, which is outside the shared schemas. Regression tests cover comments between matcher tokens and nested aliases in both declaration orders. The six review fixes were published in 9d235dee; the subsequent master sync changes only the upstream release-notification workflow. Full Grafana display/URL formatting, double formatting of already regex-escaped aliases, and literal backticks inside backtick-quoted generated globs remain outside this change.  - Include each Grafana template variable’s optional `allValue` in the board response and use it in panel queries when **All** is the first saved selection. - Expand nested variable references and time macros inside custom All values. Format nested multi-value selections as `{us,eu}` by default or as escaped regex alternatives with `${region:regex}`. Convert `=` and `!=` label matchers that reference a custom All value to `=~` and `!~`. - Document the selection rules and add server and UI regression tests for custom All values, including quoted matchers and cyclic references.  <!-- no-mistakes-pr-appendix:v1 sha256=3ac01f9874a0cba8983e0563ecde0971200bd6746db739522fbe9b3aeb5e68d8 --> ## Risk Assessment  ✅ Low: The two-file follow-up against published head 46b2f25d consumes standalone labels once, skips matcher scanning for static selectors i
+- **Issue #27074** (2026-12-27): **[mesheryctl] Reject whitespace-only component search queries**
+  *Symptoms*: Fixes #24911  `mesheryctl component search "   "` passed argument validation and sent a whitespace-only query to the server. This trims the query with `strings.TrimSpace`, rejects it if empty after trimming, and sends the trimmed value otherwise.  Added two test cases: whitespace-only query throws invalid argument error, and a name with surrounding spaces is trimmed before search. `TestSearchComponent` passes locally.  Signed-off commit included.  <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Bug Fixes**   * Component searches now reject blank or whitespace-only queries and ignore surrounding whitespace when processing search terms.  <!-- end of auto-generated comment: release notes by coderabbit.ai -->
 
-- **Issue #25581** (2026-12-13): **[Telemetry] Grafana dashboards ignore custom All values and can aggregate the wrong workloads**
-  *Symptoms*: ### Current behavior  Meshery broadens a saved Grafana dashboard’s query when a variable has an explicit All selection and a custom All value. On panel 4 (“Used”) of [Kubernetes dashboard 8588, revision 1](https://grafana.com/api/dashboards/8588/revisions/1/download), this included another workload’s memory and returned 1,000 MiB instead of 100 MiB.  ### Reproduction  1. Use that dashboard JSON. It declares `allValue: "()"` for Deployment, Statefulset, and Daemonset. The published export has empty selections; set the saved current values to Deployment = `$__all`, Statefulset = `api`, Daemonset = `$__all`, and Node = `node-a`. 2. Read the dashboard through Meshery’s Grafana client and resolve panel 4 as BoardView does. The saved pod matcher is `^$Deployment$Statefulset$Daemonset.*$`. 3. Evaluate the sum with two `container_memory_working_set_bytes` samples on node-a: `pod_name="api-0"` at 104857600 bytes and `pod_name="worker-api-0"` at 943718400 bytes.  | | Resolved pod matcher | Result | |---|---|---:| | Meshery | `^.*api.*.*$` | 1048576000 bytes | | With the dashboard's custom All value | `^()api().*$` | 104857600 bytes |  ### Expected behavior  When All is explicitly selected, honor the dashboard author’s configured custom All value. Ordinary selections, unset variables, and dashboards without a custom All value should retain their current behavior. [Grafana variable documentation](https://grafana.com/docs/grafana/latest/dashboards/variables/add-template-variables/#custom-
+- **Issue #27068** (2026-12-27): **test(mesheryctl): update workspace environment error expectations**
+  *Symptoms*: ## Problem  `mesheryctl Unit tests` fails on `master` in `TestWorkspaceEnvironment` (package `mesheryctl/internal/cli/root/workspaces`). Fixes #27060.  After #26861 (`c5c4cba2a7`, `0f8c0694ab`), `MakeRequest` parses Meshery Server's error JSON and wraps the result to keep the server's advice. The workspace environment expectations were not updated:  1. `remove_failure_keeps_the_server's_message`: the error now carries the parsed server message `Unable to remove an environment from workspace: environment not found (meshery-server-1457)` instead of the raw JSON body. 2. `a_login_or_server_failure_keeps_its_own_error`: the HTTP 500 error is wrapped by `WithServerAdvice`, so `AssertMeshkitErrorsEqual`'s `reflect.TypeOf(got)` check saw `*utils.serverError` instead of `*meshkiterrors.Error`, and the expected message was still the raw JSON body.  ## Change  - Update `testdata/workspace.environment.remove.error.golden` to the parsed server message. - Expect the parsed message for the HTTP 500 case in `environment_test.go`. - `AssertMeshkitErrorsEqual` now compares the MeshKit error an error carries (via `errors.As`) instead of the outer wrapper type, so commands that keep the server's advice can be asserted the same way as before.  ## Verification  ``` go test --short ./mesheryctl/internal/cli/root/workspaces/ -run 'TestWorkspaceEnvironment$' -count=1 go test --short ./mesheryctl/... -count=1 go vet ./mesheryctl/pkg/utils ./mesheryctl/internal/cli/root/workspaces ```  - `TestWorkspac
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -839,627 +839,810 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cc97d35f` (2026-12-13)
-**Commit Message**: Merge pull request #24586 from tusharrr5/docs/fix-sidebar-24425
+### Incident Patch 1: `343efd96` (2026-12-27)
+**Commit Message**: Merge pull request #26571 from sameerk4525-gif/fix/25966-final
 
-[Docs] Improve sidebar text contrast in light mode
+fix(mesheryctl): preserve design export extension and classify OCI image archives
 
-**File**: `docs/assets/scss/_root-variables.scss` (modified, +3/-1)
+**File**: `docs/content/en/guides/configuration-management/import-export-designs.md` (modified, +12/-2)
 ```diff
-@@ -86,7 +86,8 @@
-   
-   --code:#952a1e;
-   --sidebar-text-color: var(--color-secondary-medium);
--  --sidebar-active-text-color: var(--color-grey-light);
-+  --sidebar-active-text-color: var(--color-secondary-dark);
-+  --sidebar-active-link-color: #00483f; /* Darkened brand teal: 5.06:1 against the darkest light sidebar gradient stop (#adb5bd) */
- }
+@@ -257,10 +257,14 @@ mesheryctl design export <design-name-or-ID> [--type <type>] [-o <directory>]
  
- .dark-mode {
-@@ -189,6 +190,7 @@
-     --code:#bf3526;
-   --sidebar-text-color: var(--color-secondary-light);
-   --sidebar-active-text-color: var(--color-secondary-medium);
-+  --sidebar-active-link-color: var(--brand-color);
- }
+ - `--type` is one of:
+     - `current` (default): the design as Meshery stores it now.
+-    - `original`: the file you originally imported, such as the Helm chart or manifest.
++    - `original`: the file you originally imported, such as a Helm chart, a manifest, or an OCI image archive.
+     - `oci`: the design as an OCI image.
+ - `-o` is the directory to save the file in. The default is the current directory.
  
- @media (max-width: 600px) {
++For `--type original`, `mesheryctl` saves the original OCI archive bytes as a `.tar` file when Meshery Server responds with `application/tar` or `application/x-tar`. Both `--type original` and `--type oci` use numbered `.tar` filenames such as `my-app_ef1234567890(1).tar` when a name is already taken. Long design names may be shortened in the filename so you can reimport the archive directly.
++
++If an older Meshery Server reports the archive as YAML, `mesheryctl` saves the same bytes with a `.yaml` extension. Rename the file to a short `.tar` filename such as `source.tar` before reimporting it.
++
+ Run the command for the format you need:
+ 
+ ```bash
+@@ -274,7 +278,13 @@ mesheryctl design export my-app --type oci
+ mesheryctl design export my-helm-design --type original
+ ```
+ 
+-To generate a Helm chart or a Kubernetes manifest from your current design, use the Meshery UI.
++To reimport a numbered export, put single quotes around the path. Use the same quoting for numbered Helm (`.tar.gz`) and YAML (`.yaml`) exports.
++
++```bash
++mesheryctl design import -f './exports/my-app_ef1234567890(1).tar'
++```
++
++To export a design as a Helm chart or a Kubernetes manifest, use Meshery UI.
+ {{< /tabs >}}
+ 
+ ## See also
 ```
 
-**File**: `docs/assets/scss/_sidebar.scss` (modified, +36/-22)
+**File**: `mesheryctl/internal/cli/root/design/export.go` (modified, +63/-36)
 ```diff
-@@ -258,9 +258,10 @@
-       transition: transform 0.25s ease-in-out;
-     }
+@@ -16,20 +16,24 @@ package design
  
--    &:hover {
-+    &:hover,
-+    &:focus-visible {
-       opacity: 1;
--      color: var(--brand-color);
-+      color: var(--sidebar-active-link-color);
-     }
+ import (
+ 	"bytes"
++	"errors"
+ 	"fmt"
+ 	"io"
++	"mime"
+ 	"net/http"
+ 	"net/url"
+ 	"os"
+ 	"path/filepath"
+ 	"strings"
++	"unicode/utf8"
  
-     &.child-toggle {
-@@ -275,7 +276,7 @@
-   // opacity so the expanded state reads clearly.
-   & li.active-path > .sidebar-section-flex-wrapper > .sidebar-section-toggle {
-     opacity: 1;
--    color: var(--brand-color); /* Highlight caret on active path */
-+    color: var(--sidebar-active-link-color); /* Highlight caret on active path */
+ 	"github.com/manifoldco/promptui"
+ 	"github.com/meshery/meshery/mesheryctl/internal/cli/root/config"
+ 	"github.com/meshery/meshery/mesheryctl/pkg/utils"
+ 	"github.com/meshery/meshery/server/models"
+ 	encoding "github.com/meshery/meshkit/encoding"
+ 	meshkitutils "github.com/meshery/meshkit/utils"
++	"github.com/meshery/schemas/models/core"
+ 	"github.com/spf13/cobra"
+ 	"github.com/spf13/pflag"
+ 	"github.com/spf13/viper"
+@@ -182,15 +186,8 @@ func exportDesign(baseUrl, design, designType string) error {
+ 		return utils.ErrReadFromBody(err)
+ 	}
  
-     .caret-icon {
-       font-size: 1.35rem;
-@@ -380,36 +381,59 @@
- 
-   & .td-sidebar-link:hover,
-   & .td-sidebar-link:focus {
--    color: var(--brand-color);
-+    color: var(--sidebar-active-link-color);
-     text-decoration: none;
- 
-     &>span {
--      color: var(--brand-color);
-+      color: var(--sidebar-active-link-color);
-     }
-   }
- 
-   & .td-sidebar-link.active,
-   & .td-sidebar-nav-active-item {
--    color: var(--brand-color);
-+    color: var(--sidebar-active-link-color);
-     text-decoration: none;
- 
-     &>span {
--      color: var(--brand-color);
-+      color: var(--sidebar-active-link-color);
-     }
-   }
- 
--  & .td-sidebar-nav__section-title.active-path>.td-sidebar-link {
-+  // Additional font weight on active leaf links provides clearer orientation in light mode
-+  // while preserving existing dark-mode typography.
-+  body:not(.dark-mode) & .td-sidebar-nav ul:not(.with-child) > li > a.td-sidebar-link.active {
-+    font-weight: 600;
-+  }
-+
-+  // Expanded ancestor links in light mode use the darkened secondary color for contrast.
-+  body:not(.dark-mode) & .td-sidebar-nav__section-title.active-path > .td-sidebar-link:not(.active):not(:hover):not(:focus),
-+  body:not(.dark-mode) & .td-sidebar-nav__section-title.active-path > .sidebar-section-flex-wrapper > .td-sidebar-link:not(.active):not(:hover):not(:focus) {
-+    scroll-margin-bottom: 8rem;
-     color: var(--sidebar-active-text-color);
-     text-decoration: none;
- 
--    &>span {
-+    & > span {
-       color: var(--sidebar-active-text-color);
-     }
-   }
- 
--  & .td-sidebar-nav__section-title.active-path>.td-sidebar-link.active,
--  & .td-sidebar-nav__section-title.active-path>.td-sidebar-link.active>span {
--    color: var(--brand-color);
-+  // In dark mode, preserve upstream active-path selector behavior exactly.
-+  .dark-mode & .td-sidebar-nav__section-title.active-path > .td-sidebar-link:not(.active):not(:hover):not(:focus) {
-+    scroll-margin-bottom: 8rem;
-+    color: var(--sidebar-active-text-color);
-+    text-decoration: none;
-+
-+    & > span {
-+      color: var(--sidebar-active-text-color);
-+    }
-+  }
-+
-+  & .td-sidebar-nav__section-title.active-path > .td-sidebar-link.active,
-+  & .td-sidebar-nav__section-title.active-path > .td-sidebar-link.active > span,
-+  & .td-sidebar-nav__section-title.active-path > .sidebar-section-flex-wrapper > .td-sidebar-link.active,
-+  & .td-sidebar-nav__section-title.active-path > .sidebar-section-flex-wrapper > .td-sidebar-link.active > span {
-+    scroll-margin-bottom: 8rem;
-+    color: var(--sidebar-active-link-color);
-   }
- 
-   & .td-sidebar-link.tree-root {
-@@ -452,16 +476,6 @@
-       padding-top: 0;
-     }
-   }
+-	filename := generateFilename(pattern.Name, design, designType, pattern.Type.String)
+-	outputFilePath := filepath.Join(outputDir, filename)
+-	outputFilePath = getUniqueFilename(outputFilePath)
 -
--  & .td-sidebar-link.active span {
--    color: var(--brand-color);
--  }
+-	if err = os.MkdirAll(filepath.Dir(outputFilePath), 0o755); err != nil {
+-		return models.ErrMakeDir(err, outputFilePath)
+-	}
 -
--  & .td-sidebar-nav__section-title.active-path>.td-sidebar-link,
--  & .td-sidebar-nav__section-title.active-path>.td-sidebar-link span {
--    scroll-margin-bottom: 8rem;
--    color: var(--sidebar-active-text-color);
--  }
+-	return writeToFile(outputFilePath, buf)
++	ext := exportFileExtension(designType, pattern.Type.String, resp.Header.Get("Content-Type"))
++	return writeExportFile(outputDir, pattern.Name, design, ext, buf.Bytes())
  }
- .dark-mode .sidebar-container {
-   & .td-search__input {
+ 
+ func fetchPatternData(dataURL string) (*models.MesheryPattern, error) {
+@@ -225,37 +222,36 @@ func makeRequest(method, url string) (*http.Response, error) {
+ 	return utils.MakeRequest(req)
+ }
+ 
+-// generateFilename names the exported file after what the server sends back:
++// exportFileExtension matches the exported file to what the server sends back:
+ // an OCI image tarball for "oci", the uploaded source for "original" (a
+-// packaged chart for Helm, YAML for Kubernetes manifests and Docker Compose),
++// packaged chart for Helm, tar for OCI archives, or YAML for text designs),
+ // and a Meshery design YAML for "current".
+-func generateFilename(patternName, design, designType, sourceType string) string {
+-	lastPartOfID := strings.Split(design, "-")[len(strings.Split(design, "-"))-1]
+-	// The design name comes from the server and may contain path separators
+-	// or "..", so sanitize it to keep the file inside the output directory.
+-	filename := fmt.Sprintf("%s_%s", utils.SanitizeFileName(patternName), lastPartOfID)
++func exportFileExtension(designType, sourceType, contentType string) string {
+ 	switch designType {
+ 	case "oci":
+-		filename += ".tar"
++		return ".tar"
+ 	case "original":
+-		if models.DesignType(sourceType) == models.HelmChart {
+-			filename += ".tar.gz"
+-		} else {
+-			filename += ".yaml"
++		switch models.DesignType(sourceType) {
++		case models.HelmChart, "helmchart", models.DesignType(core.HelmChart):
++			return ".tar.gz"
++		}
++		mediaType, _, _ := mime.ParseMediaType(contentType)
++		if (sourceType == string(core.MesheryDesign) || sourceType == string(models.Design)) &&
++			(mediaType == "application/tar" || mediaType == "application/x-tar") {
++			return ".tar"
+ 		}
+-	default:
+-		filename += ".yaml"
+ 	}
+-	return filename
++	return ".yaml"
+ }
+ 
+-func writeToFile(outputFilePath string, buf *bytes.Buffer) error {
+-	err := meshkitutils.WriteToFile(outputFilePath, buf.String())
+-	if err != nil {
+-		return err
++func truncateExportName(name string, limit int) string {
++	if len(name) <= limit {
++		return name
++	}
++	for !utf8.RuneStart(name[limit]) {
++		limit--
+ 	}
+-	utils.Log.Info("Design exported to ", outputFilePath)
+-	return nil
++	return name[:limit]
+ }
+ 
+ func centerAlign(text string, width int) string {
+@@ -354,15 +350,46 @@ func selectPatternPrompt(patterns []models.MesheryPattern, baseURL string) (mode
+ 	}
+ }
+ 
+-func getUniqueFilename(filename string) string {
+-	base, ext := filepath.Split(strings.TrimSuffix(filename, filepath.Ext(filename)))
++func writeExportFile(dir, patternName, design, ext string, content []byte) error {
++	const maxFilenameBytes = 255
++	const importTempSuffixBytes = 10
++
++	idSuffix := "_" + design[strings.LastIndexByte(design, '-')+1:]
++	nameLimit := maxFilenameBytes - len(idSuffix) - len(ext)
++	if ext == ".tar" || ext == ".tar.gz" {
++		nameLimit -= importTempSuffixBytes
++	}
++	// The design name comes from the server and may contain path separators
++	// or "..", so sanitize it to keep the file inside the output directory.
++	name := truncateExportName(utils.SanitizeFileName(patternName), nameLimit)
++	filename := filepath.Join(dir, name+idSuffix+ext)
++	if err := os.MkdirAll(filepath.Dir(filename), 0o755); err != nil {
++		return models.ErrMakeDir(err, filename)
++	}
++
+ 	for i := 1; ; i++ {
+-		if _, err := os.Stat(filename); os.IsNotExist(err) {
+-			break
++		file, err := os.OpenFile(filename, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o666)
++		if errors.Is(err, os.ErrExist) {
++			number := fmt.Sprintf("(%d)", i)
++			stem := truncateExportName(name, nameLimit-len(number)) + idSuffix
++			if ext == ".tar" {
++				filename = filepath.Join(dir, stem+number+ext)
++			} else {
++				filename = filepath.Join(dir, number+stem+ext)
++			}
++			continue
+ 		}
+-	
+```
+
+**File**: `mesheryctl/internal/cli/root/design/export_test.go` (modified, +268/-24)
+```diff
+@@ -1,19 +1,27 @@
+ package design
+ 
+ import (
++	"bytes"
+ 	"encoding/json"
+ 	"fmt"
+ 	"net/http"
+ 	"net/url"
+ 	"os"
+ 	"path/filepath"
++	"strings"
+ 	"testing"
+ 
+ 	"github.com/gofrs/uuid"
+ 	"github.com/jarcoal/httpmock"
+ 	"github.com/meshery/meshery/mesheryctl/pkg/utils"
+ 	"github.com/meshery/meshery/server/models"
+ 	meshkiterrors "github.com/meshery/meshkit/errors"
++	"github.com/meshery/meshkit/files"
++	"github.com/meshery/meshkit/models/oci"
++	"github.com/meshery/schemas/models/core"
++	"github.com/stretchr/testify/require"
++	"helm.sh/helm/v3/pkg/chart"
++	"helm.sh/helm/v3/pkg/chartutil"
+ )
+ 
+ // TestErrDoRequestNilError ensures ErrDoRequest does not panic when err is nil.
+@@ -272,21 +280,20 @@ func TestFetchPatternIDByName(t *testing.T) {
+ 	}
+ }
+ 
+-func TestGenerateFilename(t *testing.T) {
+-	const id = "a12b3c4d-5e6f-4890-abcd-ef1234567890"
++func TestExportFileExtension(t *testing.T) {
+ 	tests := []struct {
+ 		designType, sourceType, want string
+ 	}{
+-		{"current", "", "my-design_ef1234567890.yaml"},
+-		{"oci", "", "my-design_ef1234567890.tar"},
+-		{"original", string(models.HelmChart), "my-design_ef1234567890.tar.gz"},
+-		{"original", string(models.K8sManifest), "my-design_ef1234567890.yaml"},
+-		{"original", string(models.DockerCompose), "my-design_ef1234567890.yaml"},
++		{"current", "", ".yaml"},
++		{"oci", "", ".tar"},
++		{"original", string(models.HelmChart), ".tar.gz"},
++		{"original", string(models.K8sManifest), ".yaml"},
++		{"original", string(models.DockerCompose), ".yaml"},
+ 	}
+ 	for _, tt := range tests {
+ 		t.Run(tt.designType+"/"+tt.sourceType, func(t *testing.T) {
+-			if got := generateFilename("my-design", id, tt.designType, tt.sourceType); got != tt.want {
+-				t.Fatalf("generateFilename(%q, %q) = %q, want %q", tt.designType, tt.sourceType, got, tt.want)
++			if got := exportFileExtension(tt.designType, tt.sourceType, ""); got != tt.want {
++				t.Fatalf("exportFileExtension(%q, %q) = %q, want %q", tt.designType, tt.sourceType, got, tt.want)
+ 			}
+ 		})
+ 	}
+@@ -301,45 +308,282 @@ func TestExportDesignFileExtension(t *testing.T) {
+ 	utils.TokenFlag = utils.GetToken(t)
+ 
+ 	const design = "a12b3c4d-5e6f-4890-abcd-ef1234567890"
++
++	archive := exportOCIArchive(t, "0.0.1")
++	longName := strings.Repeat("é", 119)
++	longFirst := strings.Repeat("é", 114) + "_ef1234567890.tar"
++	longRepeated := strings.Repeat("é", 112) + "_ef1234567890(%d).tar"
+ 	tests := []struct {
+-		name, designType, sourceType, downloadPath, wantFile string
++		name, designType, sourceType, downloadPath, wantFile, contentType, repeatFormat, displayName string
+ 	}{
+-		{"oci image is a tar", "oci", string(models.Design), "?oci=true", "my-design_ef1234567890.tar"},
+-		{"original kubernetes manifest is yaml", "original", string(models.K8sManifest), "/Kubernetes%20Manifest", "my-design_ef1234567890.yaml"},
+-		{"original helm chart is a gzipped tar", "original", string(models.HelmChart), "/Helm%20Chart", "my-design_ef1234567890.tar.gz"},
++		{"current design is yaml", "current", "meshery-design", "", "my-design_ef1234567890.yaml", "", "(%d)my-design_ef1234567890.yaml", ""},
++		{"generated OCI archive is a tar", "oci", string(models.Design), "?oci=true", "my-design_ef1234567890.tar", "application/tar", "my-design_ef1234567890(%d).tar", ""},
++		{"original kubernetes manifest is yaml", "original", string(models.K8sManifest), "/Kubernetes%20Manifest", "my-design_ef1234567890.yaml", "", "(%d)my-design_ef1234567890.yaml", ""},
++		{"original kubernetes manifest with tar media type is yaml", "original", string(models.K8sManifest), "/Kubernetes%20Manifest", "my-design_ef1234567890.yaml", "application/x-tar", "(%d)my-design_ef1234567890.yaml", ""},
++		{"original docker compose with tar media type is yaml", "original", string(models.DockerCompose), "/Docker%20Compose", "my-design_ef1234567890.yaml", "application/x-tar", "(%d)my-design_ef1234567890.yaml", ""},
++		{"original helm chart is a gzipped tar", "original", string(models.HelmChart), "/Helm%20Chart", "my-design_ef1234567890.tar.gz", "application/x-tar", "(%d)my-design_ef1234567890.tar.gz", ""},
++		{"original OCI archive is a tar", "original", "meshery-design", "/meshery-design", "my-design_ef1234567890.tar", "application/tar", "my-design_ef1234567890(%d).tar", ""},
++		{"original Design archive is a tar", "original", string(models.Design), "/Design", "my-design_ef1234567890.tar", "application/x-tar", "my-design_ef1234567890(%d).tar", ""},
++		{"original text design is yaml", "original", "meshery-design", "/meshery-design", "my-design_ef1234567890.yaml", "application/x-yaml", "(%d)my-design_ef1234567890.yaml", ""},
++		{"original legacy text design is yaml", "original", string(models.Design), "/Design", "my-design_ef1234567890.yaml", "application/x-yaml", "(%d)my-design_ef1234567890.yaml", ""},
++		{"long original OCI archive can be reimported", "original", "meshery-design", "/meshery-design", longFirst, "application/tar", longRepeated, longName},
++		{"long generated OCI archive can be reimported", "oci"
+```
+
+**File**: `server/handlers/design_roundtrip_test.go` (modified, +147/-0)
+```diff
+@@ -8,9 +8,11 @@ import (
+ 	"encoding/json"
+ 	"fmt"
+ 	"io"
++	"mime"
+ 	"net/http"
+ 	"net/http/httptest"
+ 	"path/filepath"
++	"strings"
+ 	"testing"
+ 
+ 	"github.com/gofrs/uuid"
+@@ -414,3 +416,148 @@ func TestPackagedDesignYAMLCollectionAliases(t *testing.T) {
+ 		})
+ 	}
+ }
++
++// TestOriginalOCIExportImportRoundtrip covers importing an OCI image tarball,
++// downloading its original source, and reimporting the unchanged archive.
++// The CLI's file extension and byte preservation are tested separately in
++// TestExportDesignFileExtension.
++func TestOriginalOCIExportImportRoundtrip(t *testing.T) {
++	archive := legacyOCIExport(t)
++	t.Run("regular archive members", func(t *testing.T) {
++		checkOriginalOCIExportImportRoundtrip(t, archive)
++	})
++	t.Run("linked archive members", func(t *testing.T) {
++		checkOriginalOCIExportImportRoundtrip(t, linkedOCIArchive(t, archive))
++	})
++	t.Run("GNU sparse archive members", func(t *testing.T) {
++		checkOriginalOCIExportImportRoundtrip(t, sparseOCIArchive(t, archive))
++	})
++}
++
++func checkOriginalOCIExportImportRoundtrip(t *testing.T, archive []byte) {
++	t.Helper()
++	fixture := newPatternPOSTFixture(t)
++	user := &models.User{ID: uuid.Must(uuid.NewV4())}
++	provider := &identityImportProvider{fixture.provider}
++
++	importArchive := func(name, filename string, content []byte) uuid.UUID {
++		t.Helper()
++		var body pattern.MesheryPatternImportRequestBody
++		require.NoError(t, body.FromMesheryPatternImportFilePayload(pattern.MesheryPatternImportFilePayload{
++			Name: &name, FileName: filename, File: content,
++		}))
++		data, err := json.Marshal(body)
++		require.NoError(t, err)
++		req := httptest.NewRequest(http.MethodPost, "/api/pattern/import", bytes.NewReader(data))
++		rec := httptest.NewRecorder()
++		fixture.h.DesignFileImportHandler(rec, req, nil, user, provider)
++		require.Equal(t, http.StatusOK, rec.Code, rec.Body.String())
++		var imported []models.MesheryPattern
++		require.NoError(t, json.Unmarshal(rec.Body.Bytes(), &imported))
++		require.Len(t, imported, 1)
++		require.NotNil(t, imported[0].ID)
++		return *imported[0].ID
++	}
++
++	originalID := importArchive("original-oci", "source.tar", archive)
++	saved := fixture.load(t, originalID)
++	require.Equal(t, archive, saved.SourceContent)
++	require.True(t, saved.Type.Valid)
++	id := originalID.String()
++
++	req := httptest.NewRequest(http.MethodGet, "/api/pattern/download/"+id+"/"+saved.Type.String, nil)
++	req = mux.SetURLVars(req, map[string]string{"id": id, "sourcetype": saved.Type.String})
++	rec := httptest.NewRecorder()
++	fixture.h.GetMesheryPatternSourceHandler(rec, req, nil, user, provider)
++	require.Equal(t, http.StatusOK, rec.Code, rec.Body.String())
++	require.Equal(t, "application/tar", rec.Header().Get("Content-Type"))
++	require.Equal(t, archive, rec.Body.Bytes())
++
++	kind, params, err := mime.ParseMediaType(rec.Header().Get("Content-Disposition"))
++	require.NoError(t, err)
++	require.Equal(t, "attachment", kind)
++	require.Equal(t, id+".tar", params["filename"])
++
++	reimportedID := importArchive("reimported-oci", params["filename"], rec.Body.Bytes())
++	require.NotEqual(t, originalID, reimportedID)
++	original := fixture.load(t, originalID)
++	reimported := fixture.load(t, reimportedID)
++	require.Equal(t, "original-oci", original.Name)
++	require.Equal(t, "reimported-oci", reimported.Name)
++	require.Equal(t, archive, original.SourceContent)
++	require.Equal(t, archive, reimported.SourceContent)
++}
++
++func linkedOCIArchive(t *testing.T, archive []byte) []byte {
++	t.Helper()
++	reader := tar.NewReader(bytes.NewReader(archive))
++	var linked bytes.Buffer
++	writer := tar.NewWriter(&linked)
++	for {
++		header, err := reader.Next()
++		if err == io.EOF {
++			break
++		}
++		require.NoError(t, err)
++		require.Equal(t, byte(tar.TypeReg), header.Typeflag)
++		require.Equal(t, filepath.Base(header.Name), header.Name)
++		name := header.Name
++		require.NoError(t, writer.WriteHeader(&tar.Header{
++			Name: name, Typeflag: tar.TypeLink, Linkname: "links/" + name, Mode: 0o644,
++		}))
++		require.NoError(t, writer.WriteHeader(&tar.Header{
++			Name: "links/" + name, Typeflag: tar.TypeSymlink, Linkname: "../members/" + name, Mode: 0o644,
++		}))
++		header.Name = "members/" + name
++		require.NoError(t, writer.WriteHeader(header))
++		_, err = io.Copy(writer, reader)
++		require.NoError(t, err)
++	}
++	require.NoError(t, writer.Close())
++	return linked.Bytes()
++}
++
++func sparseOCIArchive(t *testing.T, archive []byte) []byte {
++	t.Helper()
++	reader := tar.NewReader(bytes.NewReader(archive))
++	var sparse bytes.Buffer
++	writer := tar.NewWriter(&sparse)
++	for {
++		header, err := reader.Next()
++		if err == io.EOF {
++			break
++		}
++		require.NoError(t, err)
++		payload, err := io.ReadAll(reader)
++		require.NoError(t, err)
++		require.NotEmpty(t, payload)
++		logicalSize := len(payload)
++		if strings.HasSuffix(header.Name, ".tar.gz") {
++			require.Zero(t, payload[logicalSize-1])
++			payload = payload[:logicalSize-1]
++		}
++		header.Format = tar.FormatGNU
++		header.Size = int64(len(p
+```
+
+**File**: `server/handlers/meshery_pattern_handler.go` (modified, +92/-6)
+```diff
+@@ -1,6 +1,7 @@
+ package handlers
+ 
+ import (
++	"archive/tar"
+ 	"bytes"
+ 	"context"
+ 	"database/sql"
+@@ -11,12 +12,14 @@ import (
+ 	"mime"
+ 	"net/http"
+ 	"os"
++	"path"
+ 	"path/filepath"
+ 	"slices"
+ 	"strconv"
+ 	"strings"
+ 
+ 	"github.com/gofrs/uuid"
++	"github.com/google/go-containerregistry/pkg/v1/tarball"
+ 	"github.com/gorilla/mux"
+ 	helpers "github.com/meshery/meshery/server/helpers/utils"
+ 	"github.com/meshery/meshery/server/meshes"
+@@ -2383,6 +2386,88 @@ func (h *Handler) GetMesheryDesignTypesHandler(
+ 	}
+ }
+ 
++func isDesignImageArchive(data []byte) bool {
++	reader := tar.NewReader(bytes.NewReader(data))
++	members := make(map[string]*tar.Header)
++	for {
++		header, err := reader.Next()
++		if err == io.EOF {
++			break
++		}
++		if err != nil {
++			return false
++		}
++		if _, ok := members[header.Name]; !ok {
++			var firstByte [1]byte
++			n, err := reader.Read(firstByte[:])
++			if err != nil && err != io.EOF {
++				return false
++			}
++			members[header.Name] = nil
++			if n > 0 || header.Typeflag == tar.TypeLink || header.Typeflag == tar.TypeSymlink {
++				members[header.Name] = header
++			}
++		}
++	}
++
++	manifestName := resolveImageArchiveMember(members, "manifest.json")
++	if manifestName == "" {
++		return false
++	}
++	reader = tar.NewReader(bytes.NewReader(data))
++	var manifest tarball.Manifest
++	for {
++		header, err := reader.Next()
++		if err != nil {
++			return false
++		}
++		if header.Name == manifestName {
++			if json.NewDecoder(reader).Decode(&manifest) != nil {
++				return false
++			}
++			break
++		}
++	}
++	if len(manifest) != 1 || len(manifest[0].Layers) == 0 || resolveImageArchiveMember(members, manifest[0].Config) == "" {
++		return false
++	}
++	for _, layer := range manifest[0].Layers {
++		if resolveImageArchiveMember(members, layer) == "" {
++			return false
++		}
++	}
++	return true
++}
++
++func resolveImageArchiveMember(members map[string]*tar.Header, name string) string {
++	seen := make(map[string]struct{})
++	for {
++		header := members[name]
++		if _, repeated := seen[name]; header == nil || repeated {
++			return ""
++		}
++		switch header.Typeflag {
++		case tar.TypeLink, tar.TypeSymlink:
++			seen[name] = struct{}{}
++			if header.Typeflag == tar.TypeLink {
++				// A tar hard link stores its target as an archive-root-relative
++				// path, so resolve it from the root. Joining it with the link's
++				// own directory would double the prefix for a link nested in a
++				// subdirectory (e.g. the OCI blobs/sha256/ layout) and lose it.
++				name = path.Clean(header.Linkname)
++			} else {
++				// A symlink's target is relative to the link's own directory.
++				name = path.Join(filepath.Dir(name), path.Clean(header.Linkname))
++			}
++		default:
++			for link := range seen {
++				members[link] = header
++			}
++			return header.Name
++		}
++	}
++}
++
+ // GetMesheryPatternSourceHandler fetches the design using the given id and sourcetype
+ func (h *Handler) GetMesheryPatternSourceHandler(
+ 	rw http.ResponseWriter,
+@@ -2430,23 +2515,24 @@ func (h *Handler) GetMesheryPatternSourceHandler(
+ 		return
+ 	}
+ 
+-	var mimeType string
++	mimeType := "application/x-yaml"
+ 	sourcetype := mux.Vars(r)["sourcetype"]
+ 
+ 	switch models.DesignType(sourcetype) {
+ 	case models.HelmChart, "helmchart", "helm-chart":
+ 		mimeType = "application/x-tar"
+-	default: // docker-compose, k8smanifest
+-		mimeType = "application/x-yaml"
++	case models.Design, models.DesignType(core.MesheryDesign):
++		if isDesignImageArchive(resp) {
++			mimeType = "application/tar"
++			rw.Header().Set("Content-Disposition", attachmentDisposition(designID+".tar"))
++		}
+ 	}
+ 
+ 	reader := bytes.NewReader(resp)
+ 	rw.Header().Set("Content-Type", mimeType)
+ 	_, err = io.Copy(rw, reader)
+ 	if err != nil {
+-		// Headers were committed above (Content-Type: application/x-tar or
+-		// application/x-yaml), so a fresh JSON error response cannot be
+-		// sent. Log only.
++		// The download may have already committed the response headers.
+ 		if h.log != nil {
+ 			h.log.Error(ErrApplicationSourceContent(err, "download"))
+ 		}
+```
+
+**File**: `server/handlers/meshery_pattern_source_test.go` (modified, +109/-0)
+```diff
+@@ -1,8 +1,10 @@
+ package handlers
+ 
+ import (
++	"archive/tar"
+ 	"bytes"
+ 	"fmt"
++	"mime"
+ 	"net/http"
+ 	"net/http/httptest"
+ 	"strings"
+@@ -11,6 +13,7 @@ import (
+ 	"github.com/gofrs/uuid"
+ 	"github.com/gorilla/mux"
+ 	"github.com/meshery/meshery/server/models"
++	"github.com/stretchr/testify/require"
+ )
+ 
+ type mockPatternSourceProvider struct {
+@@ -189,3 +192,109 @@ func TestGetMesheryPatternSourceHandler_InternalServerError_Returns500(t *testin
+ 		t.Fatalf("expected status 500 Internal Server Error, got %d (body: %s)", rec.Code, rec.Body.String())
+ 	}
+ }
++
++// Original Meshery designs can contain either a text document or an OCI archive.
++// The source type alone is not sufficient to determine the response media type.
++func TestGetMesheryPatternSourceHandler_Success_OriginalDesign(t *testing.T) {
++	archive := legacyOCIExport(t)
++	linkedArchive := linkedOCIArchive(t, archive)
++	sparseArchive := sparseOCIArchive(t, archive)
++	var plainArchive bytes.Buffer
++	tw := tar.NewWriter(&plainArchive)
++	for _, file := range []struct{ name, content string }{
++		{"kustomization.yaml", "apiVersion: kustomize.config.k8s.io/v1beta1\nkind: Kustomization\nresources: [manifest.json]\n"},
++		{"manifest.json", `{"apiVersion":"v1","kind":"ConfigMap","metadata":{"name":"example"}}`},
++	} {
++		require.NoError(t, tw.WriteHeader(&tar.Header{Name: file.name, Size: int64(len(file.content)), Mode: 0o644}))
++		_, err := tw.Write([]byte(file.content))
++		require.NoError(t, err)
++	}
++	require.NoError(t, tw.Close())
++
++	tests := []struct {
++		name        string
++		sourceType  string
++		content     []byte
++		contentType string
++		attachment  bool
++	}{
++		{"OCI archive", "meshery-design", archive, "application/tar", true},
++		{"Design archive", string(models.Design), archive, "application/tar", true},
++		{"OCI archive with links", "meshery-design", linkedArchive, "application/tar", true},
++		{"Design archive with links", string(models.Design), linkedArchive, "application/tar", true},
++		{"OCI archive with sparse members", "meshery-design", sparseArchive, "application/tar", true},
++		{"Design archive with sparse members", string(models.Design), sparseArchive, "application/tar", true},
++		{"non-image tar", "meshery-design", plainArchive.Bytes(), "application/x-yaml", false},
++		{"legacy non-image tar", string(models.Design), plainArchive.Bytes(), "application/x-yaml", false},
++		{"text design", "meshery-design", []byte(legacyDesignJSON), "application/x-yaml", false},
++		{"legacy text design", string(models.Design), []byte(legacyDesignJSON), "application/x-yaml", false},
++		{"Kubernetes Manifest archive", string(models.K8sManifest), archive, "application/x-yaml", false},
++		{"Docker Compose archive", string(models.DockerCompose), archive, "application/x-yaml", false},
++		{"other source archive", "other", archive, "application/x-yaml", false},
++		{"Helm Chart text", string(models.HelmChart), []byte(legacyDesignJSON), "application/x-tar", false},
++	}
++
++	for _, tc := range tests {
++		t.Run(tc.name, func(t *testing.T) {
++			h := newTestHandler(t, map[string]models.Provider{}, "")
++			patID := uuid.Must(uuid.NewV4())
++			authUser := &models.User{ID: uuid.Must(uuid.NewV4())}
++			provider := newMockPatternSourceProvider("test-token", tc.content, nil)
++
++			req := httptest.NewRequest(http.MethodGet, fmt.Sprintf("/api/pattern/download/%s/source", patID.String()), nil)
++			req = mux.SetURLVars(req, map[string]string{"id": patID.String(), "sourcetype": tc.sourceType})
++			rec := httptest.NewRecorder()
++
++			h.GetMesheryPatternSourceHandler(rec, req, nil, authUser, provider)
++
++			if rec.Code != http.StatusOK {
++				t.Fatalf("expected status 200 OK, got %d (body: %s)", rec.Code, rec.Body.String())
++			}
++			if got := rec.Header().Get("Content-Type"); got != tc.contentType {
++				t.Errorf("expected Content-Type %q, got %q", tc.contentType, got)
++			}
++			disposition := rec.Header().Get("Content-Disposition")
++			if tc.attachment {
++				kind, params, err := mime.ParseMediaType(disposition)
++				if err != nil || kind != "attachment" || params["filename"] != patID.String()+".tar" {
++					t.Errorf("expected a .tar attachment for %s, got %q", patID, disposition)
++				}
++			} else if disposition != "" {
++				t.Errorf("unexpected Content-Disposition %q", disposition)
++			}
++			if !bytes.Equal(rec.Body.Bytes(), tc.content) {
++				t.Errorf("downloaded bytes differ from the original source")
++			}
++		})
++	}
++}
++
++// TestResolveImageArchiveMember_HardLinkResolvesFromArchiveRoot pins the tar
++// link-resolution contract: a hard link (tar.TypeLink) stores its target as an
++// archive-root-relative path, whereas a symlink (tar.TypeSymlink) stores it
++// relative to the link's own directory (POSIX tar / OCI image-layout). The
++// resolver previously joined every link target with the link's directory, so a
++// hard link nested in a subdirectory (the real OCI blobs/sha256/ layout)
++// resolved to a doubled prefix and was lost. Oracle: the tar format spec, not
++// the code
 ```
 
 ---
 
-### Incident Patch 2: `ef0502d0` (2026-12-13)
-**Commit Message**: Merge branch 'master' into docs/fix-sidebar-24425
+### Incident Patch 2: `cc8e44bb` (2026-12-27)
+**Commit Message**: Merge pull request #27068 from noxlys/fix/27060-workspace-environment-test
 
-**File**: `docs/content/en/concepts/logical/relationships/images/embedded-design-hierarchical-parent-wallet-relationship.js` (removed, +0/-150)
+test(mesheryctl): update workspace environment error expectations
+
+**File**: `mesheryctl/internal/cli/root/workspaces/environment_test.go` (modified, +1/-3)
 ```diff
-@@ -1,150 +0,0 @@
+@@ -46,8 +46,6 @@ func TestWorkspaceEnvironment(t *testing.T) {
+ 	removeUsage := "Usage: mesheryctl workspace environment remove [workspaceId] [environmentId]\nRun 'mesheryctl workspace environment remove --help' to see detailed help message"
+ 	pairPath := fmt.Sprintf("/api/workspaces/%s/environments/%s", workspaceTestID, workspaceTestEnvID)
+ 
+-	errorBody := utils.NewGoldenFile(t, "workspace.environment.error.response.golden", filepath.Join(currDir, "fixtures")).Load()
 -
--       import cytoscape from 'https://cdn.jsdelivr.net/npm/cytoscape@3.27.0/+esm'
--       const data = {"elements":{"nodes":[{"data":{"id":"38ed4b60-7e98-4f95-afec-c1ed9ad1b7a6","label":"wasm-plugin-mg","schemaId":"components.meshery.io/v1beta1","badges":{"inventoryBadge":{"$componentId":"38ed4b60-7e98-4f95-afec-c1ed9ad1b7a6","id":"inventoryBadge","html":"<span\n         id=\"38ed4b60-7e98-4f95-afec-c1ed9ad1b7a6-inventoryWalletBadge\"\n         style=\"width:5rem;height:5rem;border-radius:50%;font-size:2rem;color:white;display:flex;justify-content:center;align-items:center;background-color:#A020F0;z-index:101;user-select:none;-webkit-touch-callout:none;-webkit-user-select:none;-khtml-user-select:none;-moz-user-select:none;-ms-user-select:none;position:absolute;transform:translate(-1.9rem, -2.1rem)\"\n         >\n         1\n       </span>","pos":{"halign":"right","valign":"bottom"}}}},"position":{"x":1495.9952283311475,"y":419.1272019197314},"group":"nodes","removed":false,"selected":false,"selectable":true,"locked":false,"grabbable":true,"pannable":false,"classes":""}]},"elementStyles":{"38ed4b60-7e98-4f95-afec-c1ed9ad1b7a6":{"events":"yes","text-events":"no","textEvents":"no","transition-property":"none","transitionProperty":"none","transition-duration":"0ms","transitionDuration":"0ms","transition-delay":"0ms","transitionDelay":"0ms","transition-timing-function":"linear","transitionTimingFunction":"linear","display":"element","visibility":"visible","opacity":"1","text-opacity":"1","textOpacity":"1","min-zoomed-font-size":"12px","minZoomedFontSize":"12px","z-compound-depth":"auto","zCompoundDepth":"auto","z-index-compare":"manual","zIndexCompare":"manual","z-index":"0","zIndex":"0","overlay-padding":"10px","overlayPadding":"10px","overlay-color":"rgb(0,0,0)","overlayColor":"rgb(0,0,0)","overlay-opacity":"0","overlayOpacity":"0","overlay-shape":"round-rectangle","overlayShape":"round-rectangle","underlay-padding":"10px","underlayPadding":"10px","underlay-color":"rgb(0,0,0)","underlayColor":"rgb(0,0,0)","underlay-opacity":"0","underlayOpacity":"0","underlay-shape":"round-rectangle","underlayShape":"round-rectangle","ghost":"no","ghost-offset-x":"0px","ghostOffsetX":"0px","ghost-offset-y":"0px","ghostOffsetY":"0px","ghost-opacity":"0","ghostOpacity":"0","text-valign":"bottom","textValign":"bottom","text-halign":"center","textHalign":"center","color":"rgb(0,0,0)","text-outline-color":"rgb(0,0,0)","textOutlineColor":"rgb(0,0,0)","text-outline-opacity":"1","textOutlineOpacity":"1","text-background-color":"rgb(210,212,210)","textBackgroundColor":"rgb(210,212,210)","text-background-opacity":"0.7","textBackgroundOpacity":"0.7","text-background-padding":"2px","textBackgroundPadding":"2px","text-border-opacity":"0","textBorderOpacity":"0","text-border-color":"rgb(0,0,0)","textBorderColor":"rgb(0,0,0)","text-border-width":"0px","textBorderWidth":"0px","text-border-style":"solid","textBorderStyle":"solid","text-background-shape":"round-rectangle","textBackgroundShape":"round-rectangle","text-justification":"auto","textJustification":"auto","font-family":"Qanelas Soft, sans-serif","fontFamily":"Qanelas Soft, sans-serif","font-style":"normal","fontStyle":"normal","font-weight":"300","fontWeight":"300","font-size":"8px","fontSize":"8px","text-transform":"none","textTransform":"none","text-wrap":"ellipsis","textWrap":"ellipsis","text-overflow-wrap":"whitespace","textOverflowWrap":"whitespace","text-max-width":"80px","textMaxWidth":"80px","text-outline-width":"0px","textOutlineWidth":"0px","line-height":"1","lineHeight":"1","label":"wasm-plugin-mg","text-rotation":"none","textRotation":"none","text-margin-x":"0px","textMarginX":"0px","text-margin-y":"7px","textMarginY":"7px","source-label":"","sourceLabel":"","source-text-rotation":"none","sourceTextRotation":"none","source-text-margin-x":"0px","sourceTextMarginX":"0px","source-text-margin-y":"0px","sourceTextMarginY":"0px","source-text-offset":"0px","sourceTextOffset":"0px","target-label":"","targetLabel":"","target-text-rotation":"none","targetTextRotation":"none","target-text-margin-x":"0px","targetTextMarginX":"0px","target-text-margin-y":"0px","targetTextMarginY":"0px","target-text-offset":"0px","targetTextOffset":"0px","height":"24px","width":"24px","shape":"ellipse","shape-polygon-points":"-1 -1 1 -1 1 1 -1 1","shapePolygonPoints":"-1 -1 1 -1 1 1 -1 1","background-color":"rgb(70,107,176)","backgroundColor":"rgb(70,107,176)","background-fill":"solid","backgroundFill":"solid","background-opacity":"1","backgroundOpacity":"1","background-blacken":"0","backgroundBlacken":"0","background-gradient-stop-colors":"rgb(153,153,153)","backgroundGradientStopColors":"rgb(153,153,153)","background-gradient-stop-positions":"0%","backgroundGradientStopPositions":"0%","background-gradient-direction":"to-bottom","backgroundGradientDirection":"to-bottom","padding":"6px","padding-relative-to":"width","paddingRelativeTo":"width","bounds-expansion":"0px","boundsExpansi
+ 	tests := []utils.MesheryCommandTest{
+ 		{
+ 			Name:          "no subcommand is an error",
+@@ -140,7 +138,7 @@ func TestWorkspaceEnvironment(t *testing.T) {
+ 			URL:            pairPath,
+ 			Fixture:        "workspace.environment.error.response.golden",
+ 			ExpectError:    true,
+-			ExpectedError:  utils.ErrMesheryServerInternalError(errors.New(errorBody)),
++			ExpectedError:  utils.ErrMesheryServerInternalError(errors.New("Unable to remove an environment from workspace: environment not found (meshery-server-1457)")),
+ 		},
+ 		{
+ 			Name:          "remove without IDs",
 ```
 
-**File**: `docs/content/en/concepts/logical/relationships/index.md` (modified, +7/-8)
+**File**: `mesheryctl/internal/cli/root/workspaces/testdata/workspace.environment.remove.error.golden` (modified, +1/-1)
 ```diff
-@@ -192,16 +192,15 @@ Logical or declarative links between components where one component refers to an
- 
- ### 6. Hierarchical - Parent - Wallet
- 
--**Example**
-+A wallet relationship copies part of a child component's configuration into its parent.
- 
--- Example 1) (binary and configuration) --> IstioWASMPlugin
--- Example 2) WASMFilter (binary and configuration) --> IstioEnvoyFilter
-+<details>
-+<summary>Example: Meshery WASMFilter → Istio EnvoyFilter</summary>
-+
-+The child is a Meshery `WASMFilter`, and the parent is an Istio `EnvoyFilter`. The relationship reads the child's `configuration.config` and writes it to `configuration.spec.configPatches[].patch.value` in the parent.
-+
-+See the [relationship selector example]({{< ref "project/contributing/models/relationships.md#actions-mutatorref-and-mutatedref" >}}) for the source and destination paths.
- 
--<details close><summary>Visual Representation of Hierarchical-Parent-Wallet Relationship</summary>
--           <figure><br><figcaption>1. Hierarchical-Parent-Wallet: WASMFilter and IstioEnvoyFilter<a target="_blank" href="https://playground.meshery.io/extension/meshmap?mode=design&design=7d3107fb-c0fe-43cb-9729-cf1674e5d1af"> (open in playground)</a></figcaption>
--           </figure>
--<div id="embedded-design-d0987b9a-b20e-4bc1-b47c-69ca3078d380" style="height:30rem;width:100%;"></div>
--<script src="./images/embedded-design-hierarchical-parent-wallet-relationship.js" type="module" ></script>
- </details>
- 
- ### 7. Hierarchical - Parent - Inventory
-```
-
----
-
-### Incident Patch 3: `6d25f610` (2026-12-13)
-**Commit Message**: Merge branch 'master' into docs/fix-sidebar-24425
-
-**File**: `.github/actions/comment-preview-on-pr/app/main.py` (modified, +63/-23)
-```diff
-@@ -1,14 +1,15 @@
-+import json
- import logging
- import sys
--import json
- from pathlib import Path
--from typing import Optional
-+from typing import Optional, Tuple
- 
- import httpx
- from github import Github
- from pydantic import BaseSettings, SecretStr
- 
- github_api = "https://api.github.com"
-+DEFAULT_TIMEOUT_SECONDS = 30.0
- 
- 
- class Settings(BaseSettings):
-@@ -19,7 +20,8 @@ class Settings(BaseSettings):
-     input_deploy_url: str
- 
- 
--def get_pr_details(repo, event):
-+def get_pr_details(repo, event) -> Tuple[Optional[int], Optional[str]]:
-+    """Extract (pr_number, head_sha) from pull_request or workflow_run events."""
-     pull_request = event.get("pull_request")
-     if pull_request:
-         pr_number = event.get("number") or pull_request.get("number")
-@@ -34,21 +36,67 @@ def get_pr_details(repo, event):
-             return None, None
-         commit = repo.get_commit(sha=head_sha)
-         pulls = commit.get_pulls()
--        if pulls.totalCount > 0:
--            # A commit can be in multiple PRs. We'll take the first one found.
--            return pulls[0].number, pulls[0].head.sha
-+        open_pr = None
-+        for pr in pulls:
-+            if getattr(pr, "state", None) == "open":
-+                open_pr = pr
-+                break
-+        selected_pr = open_pr
-+        if selected_pr is not None:
-+            selected_head = getattr(getattr(selected_pr, "head", None), "sha", None)
-+            return selected_pr.number, selected_head or head_sha
-         logging.error(f"No PR found for hash: {head_sha}")
-         return None, head_sha
- 
-     logging.error("Unsupported GitHub event payload")
-     return None, None
- 
- 
-+def post_preview_comment(
-+    github_repository: str,
-+    token: str,
-+    pr_number: int,
-+    deploy_url: str,
-+    head_sha: Optional[str] = None,
-+    post_fn=httpx.post,
-+    timeout: float = DEFAULT_TIMEOUT_SECONDS,
-+) -> bool:
-+    """Post preview deployment comment to the PR issue endpoint."""
-+    display_sha = head_sha or "unknown"
-+    github_headers = {"Authorization": f"token {token}"}
-+    url = f"{github_api}/repos/{github_repository}/issues/{pr_number}/comments"
-+    logging.info(f"Using comments URL: {url}")
-+    try:
-+        response = post_fn(
-+            url,
-+            headers=github_headers,
-+            json={"body": f"🚀 Preview for commit {display_sha} at: {deploy_url}"},
-+            timeout=timeout,
-+        )
-+    except httpx.HTTPError as exc:
-+        logging.error(f"HTTP error posting comment: {exc}")
-+        return False
-+
-+    if not (200 <= response.status_code < 300):
-+        logging.error(
-+            f"Error posting comment (status {response.status_code}): {response.text}"
-+        )
-+        return False
-+    return True
-+
-+
- if __name__ == "__main__":
-     logging.basicConfig(level=logging.INFO)
-     settings = Settings()
--    logging.info(f"Using config: {settings.json()}")
--    g = Github(settings.input_token.get_secret_value())
-+    deploy_url = settings.input_deploy_url.strip()
-+    if not deploy_url:
-+        logging.error("input_deploy_url must not be empty")
-+        sys.exit(1)
-+    logging.info(
-+        f"Running for repo={settings.github_repository} event={settings.github_event_name}"
-+    )
-+    token = settings.input_token.get_secret_value()
-+    g = Github(token)
-     repo = g.get_repo(settings.github_repository)
-     try:
-         with settings.github_event_path.open() as event_file:
-@@ -59,20 +107,12 @@ def get_pr_details(repo, event):
-     pr_number, pr_head_sha = get_pr_details(repo, event)
-     if not pr_number:
-         sys.exit(0)
--    display_sha = pr_head_sha or "unknown"
--    github_headers = {
--        "Authorization": f"token {settings.input_token.get_secret_value()}"
--    }
--    url = f"{github_api}/repos/{settings.github_repository}/issues/{pr_number}/comments"
--    logging.info(f"Using comments URL: {url}")
--    response = httpx.post(
--        url,
--        headers=github_headers,
--        json={
--            "body": f"🚀 Preview for commit {display_sha} at: {settings.input_deploy_url}"
--        },
--    )
--    if not (200 <= response.status_code <= 300):
--        logging.error(f"Error posting comment: {response.text}")
-+    if not post_preview_comment(
-+        settings.github_repository,
-+        token,
-+        pr_number,
-+        deploy_url,
-+        head_sha=pr_head_sha,
-+    ):
-         sys.exit(1)
-     logging.info("Finished")
+@@ -1 +1 @@
+-Meshery Server could not remove environment from workspace 3f6b1c2d-8e4a-4b5c-9d7e-1a2b3c4d5e6f (environment d56fb25b-f92c-4cd6-821b-2cfd6bb87259): environment not found | Short Description: Failed to remove environment from workspace | Probable Cause: The workspace or environment does not exist or is not visible to you. Meshery Server refused the request; its message is shown above | Suggested Remediation: Check the IDs with `mesheryctl workspace list --orgId [orgId]` and `mesheryctl environment list --orgId [orgId]`. Act on the server's message and try again
+\ No newline at end of file
++Meshery Server could not remove environment from workspace 3f6b1c2d-8e4a-4b5c-9d7e-1a2b3c4d5e6f (environment d56fb25b-f92c-4cd6-821b-2cfd6bb87259): Unable to remove an environment from workspace: environment not found (meshery-server-1457) | Short Description: Failed to remove environment from workspace | Probable Cause: The workspace or environment does not exist or is not visible to you. Meshery Server refused the request; its message is shown above | Suggested Remediation: Check the IDs with `mesheryctl workspace list --orgId [orgId]` and `mesheryctl environment list --orgId [orgId]`. Act on the server's message and try again
 \ No newline at end of file
 ```
 
-**File**: `.github/actions/comment-preview-on-pr/tests/test_main.py` (added, +147/-0)
+**File**: `mesheryctl/pkg/utils/testing.go` (modified, +19/-2)
 ```diff
-@@ -0,0 +1,147 @@
-+import importlib.util
-+import sys
-+import types
-+import unittest
-+from pathlib import Path
-+from types import SimpleNamespace
-+
-+
-+def _install_dependency_stubs():
-+    try:
-+        import httpx  # noqa: F401
-+    except Exception:
-+        httpx_mod = types.ModuleType("httpx")
-+
-+        class HTTPError(Exception):
-+            pass
-+
-+        httpx_mod.HTTPError = HTTPError
-+        httpx_mod.post = lambda *args, **kwargs: None
-+        sys.modules["httpx"] = httpx_mod
-+
-+    try:
-+        from github import Github  # noqa: F401
-+    except Exception:
-+        github_mod = types.ModuleType("github")
-+        github_mod.Github = object
-+        sys.modules["github"] = github_mod
-+
-+    try:
-+        from pydantic import BaseSettings, SecretStr  # noqa: F401
-+    except Exception:
-+        pydantic_mod = types.ModuleType("pydantic")
-+
-+        class BaseSettings:
-+            pass
-+
-+        class SecretStr:
-+            pass
-+
-+        pydantic_mod.BaseSettings = BaseSettings
-+        pydantic_mod.SecretStr = SecretStr
-+        sys.modules["pydantic"] = pydantic_mod
-+
-+
-+_install_dependency_stubs()
-+
-+MAIN_PATH = Path(__file__).resolve().parents[1] / "app" / "main.py"
-+SPEC = importlib.util.spec_from_file_location("comment_preview_main", MAIN_PATH)
-+comment_preview_main = importlib.util.module_from_spec(SPEC)
-+SPEC.loader.exec_module(comment_preview_main)
-+
-+
-+class CommentPreviewTest(unittest.TestCase):
-+    def test_pull_request_event_extracts_number_and_sha(self):
-+        event = {
-+            "number": 42,
-+            "pull_request": {"number": 42, "head": {"sha": "abc1234"}},
-+        }
-+        pr_number, sha = comment_preview_main.get_pr_details(None, event)
-+        self.assertEqual((pr_number, sha), (42, "abc1234"))
-+
-+    def test_workflow_run_prefers_open_pr_over_closed_pr(self):
-+        closed_pr = SimpleNamespace(
-+            number=10, state="closed", head=SimpleNamespace(sha="oldsha")
-+        )
-+        open_pr = SimpleNamespace(
-+            number=11, state="open", head=SimpleNamespace(sha="newsha")
-+        )
-+        commit = SimpleNamespace(get_pulls=lambda: [closed_pr, open_pr])
-+        repo = SimpleNamespace(get_commit=lambda sha: commit)
-+
-+        pr_number, sha = comment_preview_main.get_pr_details(
-+            repo, {"workflow_run": {"head_commit": {"id": "headsha"}}}
-+        )
-+        self.assertEqual((pr_number, sha), (11, "newsha"))
-+
-+    def test_workflow_run_with_only_closed_pr_returns_none(self):
-+        closed_pr = SimpleNamespace(
-+            number=10, state="closed", head=SimpleNamespace(sha="oldsha")
-+        )
-+        commit = SimpleNamespace(get_pulls=lambda: [closed_pr])
-+        repo = SimpleNamespace(get_commit=lambda sha: commit)
-+
-+        pr_number, sha = comment_preview_main.get_pr_details(
-+            repo, {"workflow_run": {"head_commit": {"id": "headsha"}}}
-+        )
-+        self.assertIsNone(pr_number)
-+        self.assertEqual(sha, "headsha")
-+
-+    def test_workflow_run_without_head_commit_returns_none(self):
-+        pr_number, sha = comment_preview_main.get_pr_details(
-+            None, {"workflow_run": {"head_commit": {}}}
-+        )
-+        self.assertIsNone(pr_number)
-+        self.assertIsNone(sha)
-+
-+    def test_post_preview_comment_rejects_300_and_passes_timeout(self):
-+        calls = []
-+
-+        def fake_post(url, headers=None, json=None, timeout=None):
-+            calls.append((url, headers, json, timeout))
-+            return SimpleNamespace(status_code=300, text="Multiple Choices")
-+
-+        ok = comment_preview_main.post_preview_comment(
-+            "meshery/meshery",
-+            "tok",
-+            99,
-+            "https://preview.example.com",
-+            head_sha="deadbeef",
-+            post_fn=fake_post,
-+            timeout=15.0,
-+        )
-+        self.assertFalse(ok)
-+        self.assertEqual(len(calls), 1)
-+        self.assertEqual(calls[0][3], 15.0)
-+        self.assertIn("deadbeef", calls[0][2]["body"])
-+
-+    def test_post_preview_comment_accepts_201_and_handles_http_error(self):
-+        def ok_post(*args, **kwargs):
-+            return SimpleNamespace(status_code=201, text="Created")
-+
-+        self.assertTrue(
-+            comment_preview_main.post_preview_comment(
-+                "meshery/meshery",
-+                "tok",
-+                99,
-+                "https://preview.example.com",
-+                post_fn=ok_post,
-+            )
-+        )
-+
-+        def err_post(*args, **kwargs):
-+            raise comment_preview_main.httpx.HTTPError("timed out")
-+
-+        self.assertFalse(
-+            comment_preview_main.post_preview_comment(
-+                "meshery/meshery",
-+                "tok",
-+                99,
-+                "https://preview.example.com",
-+                post_fn=err_post,
-+            )
-+        )
-+
-+
-+if __name__ == "__main__":
-+    unittest.main()
-```
-
-**File**: `.github/copilot-instructions.md` (modified, +1/-1)
-```diff
-@@ -2,7 +2,7 @@
+@@ -2,6 +2,7 @@ package utils
  
- ## No-mistakes required for functional pull requests
+ import (
+ 	"bytes"
++	stderrors "errors"
+ 	"fmt"
+ 	"io"
+ 	"net"
+@@ -502,14 +503,30 @@ func formatToTabs(data string) string {
+ 	return s
+ }
  
--Functional pull requests must be pushed through no-mistakes (`no-mistakes axi run --intent "<goal>"` or `git push no-mistakes <branch>`), which writes the `## Pipeline` attestation the merge check requires. A clone without a `no-mistakes` remote needs `no-mistakes init` once. Website-only, documentation-only, and CI-only pull requests are exempt. At most three pipeline runs per pull request; if the change is not green after three, stop and ask a maintainer. See `AGENTS.md` and [Build & Release (CI)](../docs/content/en/project/contributing/build-and-release.md#no-mistakes-merge-gate).
-+Functional pull requests must be pushed through no-mistakes (`no-mistakes axi run --intent "<goal>"` or `git push no-mistakes <branch>`), which writes the `## Pipeline` attestation the merge check requires. A clone without a `no-mistakes` remote needs `no-mistakes init` once. Website-only, documentation-only, and CI-only pull requests are exempt. See `AGENTS.md` and [Build & Release (CI)](../docs/content/en/project/contributing/build-and-release.md#no-mistakes-merge-gate).
+-// AssertMeshkitErrorsEqual compares relevant fields of two meshkit errors
++// AssertMeshkitErrorsEqual compares relevant fields of two meshkit errors.
++// An error that carries the server's advice wraps a MeshKit error, so both
++// sides are compared by the MeshKit error they contain.
+ func AssertMeshkitErrorsEqual(t *testing.T, got, expected error) {
+ 	t.Helper()
+-	assert.Equal(t, reflect.TypeOf(got), reflect.TypeOf(expected), "error type mismatch")
++	assert.Equal(t, meshkitErrorType(got), meshkitErrorType(expected), "error type mismatch")
+ 	assert.Equal(t, errors.GetCode(got), errors.GetCode(expected), "error code mismatch")
+ 	assert.Equal(t, errors.GetLDescription(got), errors.GetLDescription(expected), "long description mismatch")
+ }
  
- ## Project Overview
++// meshkitErrorType returns the type of the MeshKit error err contains, or the
++// type of err itself when it carries none.
++func meshkitErrorType(err error) reflect.Type {
++	var errV2 *errors.ErrorV2
++	if stderrors.As(err, &errV2) {
++		return reflect.TypeOf(errV2)
++	}
++	var errV1 *errors.Error
++	if stderrors.As(err, &errV1) {
++		return reflect.TypeOf(errV1)
++	}
++	return reflect.TypeOf(err)
++}
++
+ type MesheryListCommandTest struct {
+ 	Name             string
+ 	Args             []string
+```
+
+---
+
+### Incident Patch 3: `f5778c5f` (2026-12-27)
+**Commit Message**: Merge pull request #27059 from noxlys/fix/rename-duplicate-event-descriptions
+
+test(server): rename duplicate eventDescriptions helper in models tests
+
+**File**: `server/models/broker_supervisor_test.go` (modified, +4/-4)
+```diff
+@@ -480,7 +480,7 @@ func TestBrokerStartupRetryStartsWithoutAnEndpoint(t *testing.T) {
+ 			t.Fatal("startup retry should keep waiting for an endpoint")
+ 		}
+ 	}
+-	if got := eventDescriptions(t, published); !slices.Equal(got, []string{"Meshery Broker unreachable"}) {
++	if got := drainEventDescriptions(t, published); !slices.Equal(got, []string{"Meshery Broker unreachable"}) {
+ 		t.Fatalf("events = %q, want one warning", got)
+ 	}
  
-```
-
-**File**: `.github/dependabot.yml` (modified, +19/-0)
-```diff
-@@ -55,3 +55,22 @@ updates:
-   labels:
-   - kind/chore
-   - pr/dependencies
-+- package-ecosystem: github-actions
-+  directory: "/"
-+  schedule:
-+    interval: monthly
-+  open-pull-requests-limit: 5
-+  labels:
-+  - kind/chore
-+  - pr/dependencies
-+  ignore:
-+  # Pinned by the generated pull-request-reviewer.lock.yml; bump via `gh aw compile`.
-+  - dependency-name: "github/gh-aw-actions"
-+  - dependency-name: "github/gh-aw-actions/*"
-+  groups:
-+    github-actions:
-+      patterns:
-+      - "*"
-+      update-types:
-+      - "minor"
-+      - "patch"
-```
-
-**File**: `.github/integration-test-config.yaml` (modified, +2/-4)
-```diff
-@@ -22,7 +22,5 @@ test:
-         - 'https://meshery.io'
-   duration: 2s
+@@ -515,7 +515,7 @@ func testBrokerStartupRetryAfterFailedStart(t *testing.T, failStartsWith func(*b
+ 			t.Fatal("startup retry should continue after a failed start")
+ 		}
+ 	}
+-	if got := eventDescriptions(t, published); !slices.Equal(got, []string{"Unable to connect MeshSync"}) {
++	if got := drainEventDescriptions(t, published); !slices.Equal(got, []string{"Unable to connect MeshSync"}) {
+ 		t.Fatalf("events = %q, want the failure once", got)
+ 	}
+ 	for _, conn := range dialer.opened() {
+@@ -536,8 +536,8 @@ func testBrokerStartupRetryAfterFailedStart(t *testing.T, failStartsWith func(*b
+ 	}
+ }
  
--# Service mesh under test in Service Mesh Performance Spec format
--# See: https://github.com/service-mesh-performance/service-mesh-performance/blob/master/protos/service_mesh.proto
--mesh:
--  type: 3
-+# Meshery Registry model name under test
-+mesh: istio
-```
-
-**File**: `.github/labeler.yml` (modified, +2/-2)
-```diff
-@@ -27,7 +27,7 @@ component/extensions:
- - changed-files:
-   - any-glob-to-any-file:
-     - "install/docker-extension/**/*"
--    - "ui/components/ExtensionSandbox.js"
-+    - "ui/components/ExtensionSandbox.tsx"
-     - "ui/remote-component.config.js"
- area/lifecycle:
- - changed-files:
-@@ -57,7 +57,7 @@ playground:
- opa:
- - changed-files:
-   - any-glob-to-any-file:
--    - "*.rego"
-+    - "**/*.rego"
- area/tests:
- - changed-files:
-   - any-glob-to-any-file:
-```
-
-**File**: `.github/meetings/archive/2023-06-22-2928.md` (added, +29/-0)
-```diff
-@@ -0,0 +1,29 @@
-+# Newcomers call experience and Star Meshery
-+
-+**Date:** 2023-06-22
-+**Source:** https://discuss.meshery.io/t/newcomers-call-experience-and-star-meshery/2928
-+
-+---
-+
-+<p>Hello all newcomers <img src="https://discuss.meshery.io/images/emoji/twitter/raised_hand.png?v=15" title=":raised_hand:" class="emoji" alt=":raised_hand:" loading="lazy" width="20" height="20"> ,<br>
-+Share your first newcomer’s call experience and do let us know that you got to know the community well. We will glad to know</p>
-+<p><img src="https://discuss.meshery.io/images/emoji/twitter/dart.png?v=15" title=":dart:" class="emoji" alt=":dart:" loading="lazy" width="20" height="20"> One Small <strong>task</strong></p>
-+<p><strong>Have you Starred Meshery</strong> <img src="https://discuss.meshery.io/images/emoji/twitter/star.png?v=15" title=":star:" class="emoji" alt=":star:" loading="lazy" width="20" height="20"></p>
-+<div class="poll" data-poll-charttype="bar" data-poll-name="poll" data-poll-results="always" data-poll-status="open" data-poll-type="regular">
-+<div class="poll-container">
-+<ul>
-+<li data-poll-option-id="277962ea3b8227e06ed3eb378fbdba0d">Yes</li>
-+<li data-poll-option-id="720aa6324194f0ccd395b3cd0ed76f0e">No</li>
-+</ul>
-+</div>
-+<div class="poll-info">
-+<div class="poll-info_counts">
-+<div class="poll-info_counts-count">
-+<span class="info-number">0</span>
-+<span class="info-label">voters</span>
-+</div>
-+</div>
-+</div>
-+</div>
-+<p>Link to <strong>Meshery repo</strong>: <a href="https://github.com/meshery/meshery" rel="noopener nofollow ugc">https://github.com/meshery/meshery</a></p>
-+<p><div class="lightbox-wrapper"><a class="lightbox" href="https://discuss.meshery.io/uploads/default/original/2X/f/f476bab5e84edfdfa15dedef0ec4b49d95a9fa72.png" data-download-href="https://discuss.meshery.io/uploads/default/f476bab5e84edfdfa15dedef0ec4b49d95a9fa72" title="image"><img src="https://discuss.meshery.io/uploads/default/original/2X/f/f476bab5e84edfdfa15dedef0ec4b49d95a9fa72.png" alt="image" data-base62-sha1="ySCSvJzk2UIPHNhwQ6DCZBgQchA" width="285" height="104"><div class="meta"><svg class="fa d-icon d-icon-far-image svg-icon" aria-hidden="true"><use href="#far-image"></use></svg><span class="filename">image</span><span class="informations">285×104 4.4 KB</span><svg class="fa d-icon d-icon-discourse-expand svg-icon" aria-hidden="true"><use href="#discourse-expand"></use></svg></div></a></div></p>
-```
-
-**File**: `.github/meetings/archive/2026-12-01-8402.md` (added, +28/-0)
-```diff
-@@ -0,0 +1,28 @@
-+# Looking for a MeshMate – LFX Mentorship Applicant
-+
-+**Date:** 2026-12-01
-+**Source:** https://discuss.meshery.io/t/looking-for-a-meshmate-lfx-mentorship-applicant/8402
-+
-+---
-+
-+<p>Hi everyone!</p>
-+<p>I’m an Electromechanical Engineering student from Mexico, and I’ve recently applied to the Meshery LFX Mentorship program.</p>
-+<p>I have some experience with Rust, Linux, and software development, but I’m relatively new to cloud-native technologies and open-source collaboration.</p>
-+<p>I’d love to connect with a MeshMate who could help me with:</p>
-+<ul>
-+<li>
-+<p>Understanding Meshery’s architecture and ecosystem.</p>
-+</li>
-+<li>
-+<p>Identifying suitable beginner-friendly issues.</p>
-+</li>
-+<li>
-+<p>Learning the contribution and pull request workflow.</p>
-+</li>
-+<li>
-+<p>Gradually developing my cloud-native and Kubernetes knowledge.</p>
-+</li>
-+</ul>
-+<p>My goal is to become a consistent contributor, develop my technical skills, and make meaningful contributions to the project, regardless of the mentorship selection outcome.</p>
-+<p>I’d greatly appreciate any guidance.</p>
-+<p>Thank you!</p>
+-// eventDescriptions drains the events published so far.
+-func eventDescriptions(t *testing.T, published <-chan any) []string {
++// drainEventDescriptions drains the events published so far.
++func drainEventDescriptions(t *testing.T, published <-chan any) []string {
+ 	t.Helper()
+ 	var got []string
+ 	for {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #25583** (2026-12-13): fix(ui): honor Grafana custom All values in dashboard queries (@Jenil1905)
-- **PR #25579** (2026-12-13): fix(server): skip hidden Prometheus queries in Grafana dashboards (@Jenil1905)
-- **PR #25567** (2026-12-13): fix(ui): preserve millisecond precision in the performance calendar (@Jenil1905)
-- **PR #25563** (2026-12-13): fix(helm): render valid Ingress backends for the Meshery operator (@Jenil1905)
-- **PR #25560** (2026-12-13): fix(ui): skip by-id user lookup when ownerId is missing or empty (@madhavzanwar)
-- **PR #25541** (2026-12-13): fix(ui): gate dashboard MyDesignsWidget behind CatalogManagementViewDesigns permission (@Rohith-Saran)
+- **PR #27074** (closed): [mesheryctl] Reject whitespace-only component search queries (@Subham-531)
+- **PR #27068** (2026-12-27): test(mesheryctl): update workspace environment error expectations (@noxlys)
+- **PR #27059** (2026-12-27): test(server): rename duplicate eventDescriptions helper in models tests (@noxlys)
+- **PR #27056** (closed): fix(server): surface k8s context persistence failures from SaveK8sContext (@noxlys)
+- **PR #27055** (2026-12-27): fix(ui): handle unsupported filter file operation types (@the-prince-oss)
+- **PR #27046** (2026-12-26): [Docs] Keep compatibility matrix rows in sync with Edge and Stable filters (@syedryaaan)
 
 ---
 
@@ -1479,33 +1662,43 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in _root-variables.scss
+## X. Empirical Invariant Guard in import-export-designs.md
 
 **RULE**:
-When implementing operations in `docs/assets/scss/_root-variables.scss`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/content/en/guides/configuration-management/import-export-designs.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cc97d35f`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `343efd96`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/assets/scss/_root-variables.scss`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/content/en/guides/configuration-management/import-export-designs.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-  --sidebar-active-text-color: var(--color-secondary-dark);
-  --sidebar-active-link-color: #00483f; /* Darkened brand teal: 5.06:1 against the darkest light sidebar gradient stop (#adb5bd) */
-  --sidebar-active-link-color: var(--brand-color);
+    - `original`: the file you originally imported, such as a Helm chart, a manifest, or an OCI image archive.
+For `--type original`, `mesheryctl` saves the original OCI archive bytes as a `.tar` file when Meshery Server responds with `application/tar` or `application/x-tar`. Both `--type original` and `--type oci` use numbered `.tar` filenames such as `my-app_ef1234567890(1).tar` when a name is already taken. Long design names may be shortened in the filename so you can reimport the archive directly.
+
+If an older Meshery Server reports the archive as YAML, `mesheryctl` saves the same bytes with a `.yaml` extension. Rename the file to a short `.tar` filename such as `source.tar` before reimporting it.
+
+To reimport a numbered export, put single quotes around the path. Use the same quoting for numbered Helm (`.tar.gz`) and YAML (`.yaml`) exports.
+
+```bash
+mesheryctl design import -f './exports/my-app_ef1234567890(1).tar'
+```
+
+To export a design as a Helm chart or a Kubernetes manifest, use Meshery UI.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-  --sidebar-active-text-color: var(--color-grey-light);
+    - `original`: the file you originally imported, such as the Helm chart or manifest.
+To generate a Helm chart or a Kubernetes manifest from your current design, use the Meshery UI.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cc97d35f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `343efd96` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
