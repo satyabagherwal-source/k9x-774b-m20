@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-27T07:33:49.912Z",
+  "last_updated": "2026-12-27T07:50:57.332Z",
   "total_records": 4881,
   "domains": {
     "A": {
@@ -10696,8 +10696,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "208fd5cb612d58ab9382e1471c4e7741d7e7112722ca2b0876c15699a60d0556",
-      "created_at": "2026-12-27T05:04:53.161Z"
+      "content_hash": "d18f57a35958eeccf4a55d15e8f44f4dde23015ed93427efec380c54a03d244a",
+      "created_at": "2026-12-27T07:50:57.332Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -16781,8 +16781,8 @@
       "title": "Research & Knowledge Intelligence: Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-infatoshi-glm-5-3-uncensored-exl3-3-0bpw-research-knowledge-intelligence-infa.md",
       "repository": "Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
-      "content_hash": "852a222165b6d233cb08bf7e093d3b5425ded7c058d4672cc6de73e2fc55ca38",
-      "created_at": "2026-12-24T13:23:30.874Z"
+      "content_hash": "1cde4ed21fc9d6c64df5e12686b902dbee7009d3e4416fe1ee60eb5e45b99f09",
+      "created_at": "2026-12-27T07:50:29.252Z"
     },
     "domain_intelligence-research-knowledge-intelligence-edge0-edge0-145b-nvfp4-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-edge0-edge0-145b-nvfp4-core-invariants",
@@ -16901,8 +16901,8 @@
       "title": "Research & Knowledge Intelligence: hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-infatoshi-glm-5-3-uncensored-exl3-3-0bpw-learnings-research-knowledge-intelli.md",
       "repository": "hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings",
-      "content_hash": "99ddc606d794e6807c7d1f802c6a5dae407c1e15494350fbcefe844a863819d9",
-      "created_at": "2026-12-24T13:23:51.997Z"
+      "content_hash": "a75973ae22456448278f3511ef42e7f3657f175577f11666c165ec406842fabc",
+      "created_at": "2026-12-27T07:50:48.325Z"
     },
     "domain_intelligence-technical-construction-intelligence-shopify-react-native-skia-learnings-core-inv": {
       "record_id": "domain_intelligence-technical-construction-intelligence-shopify-react-native-skia-learnings-core-inv",
@@ -18758,8 +18758,8 @@
       "title": "Architecture Intelligence: rqlite/rqlite Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rqlite-rqlite-architecture-intelligence-rqlite-rqlite-core-invariants.md",
       "repository": "rqlite/rqlite",
-      "content_hash": "fa97dbf9395063c155b99424988ff6a12fdab4ac10a69a73b3b1c12e32790370",
-      "created_at": "2026-12-25T23:34:39.448Z"
+      "content_hash": "042d885133f27cb9d6b12cce5bedf0e6a1d2d0e74c723242ff0dfd719fd9367f",
+      "created_at": "2026-12-27T07:50:43.393Z"
     },
     "domain_intelligence-research-knowledge-intelligence-higurashi-ai-haru-4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-higurashi-ai-haru-4b-core-invariants",
@@ -25758,8 +25758,8 @@
       "title": "Architecture Intelligence: rqlite-rqlite-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rqlite-rqlite-learnings-architecture-intelligence-rqlite-rqlite-learnings-core-i.md",
       "repository": "rqlite-rqlite-learnings",
-      "content_hash": "a8c348a1a74b1acd421f74430dacb64c0ca9e6ea203999a9669f19c07be22b29",
-      "created_at": "2026-12-24T13:23:58.296Z"
+      "content_hash": "0bb43afea7429b7ab73f43d437af578cea09bf8db06a9a6e2a5ca48feccdf6cf",
+      "created_at": "2026-12-27T07:50:54.318Z"
     },
     "domain_intelligence-research-knowledge-intelligence-unsloth-qwen3-8-flash-next-gguf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-unsloth-qwen3-8-flash-next-gguf-core-invariants",

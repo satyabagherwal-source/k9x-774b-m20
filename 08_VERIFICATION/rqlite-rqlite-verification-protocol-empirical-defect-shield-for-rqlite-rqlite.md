@@ -4,22 +4,22 @@
 {
   "source_repository": "rqlite/rqlite",
   "source_url": "https://github.com/rqlite/rqlite",
-  "source_version": "ca01fa9e",
+  "source_version": "a20f3d5c",
   "license": "MIT",
-  "timestamp": "2026-12-25T23:34:38.998Z",
+  "timestamp": "2026-12-27T07:50:42.790Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-rqlite-rqlite",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [rqlite/rqlite](https://github.com/rqlite/rqlite) (Revision: `ca01fa9e`).  
-> **License**: MIT | **Timestamp**: `2026-12-25T23:34:38.998Z`  
+> **Provenance**: Harvested from [rqlite/rqlite](https://github.com/rqlite/rqlite) (Revision: `a20f3d5c`).  
+> **License**: MIT | **Timestamp**: `2026-12-27T07:50:42.790Z`  
 > **Learning ID**: `learn-github-rqlite-rqlite`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `rqlite/rqlite` (Commit: `ca01fa9e`)
+- **Target Repository**: `rqlite/rqlite` (Commit: `a20f3d5c`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rqlite-rqlite-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rqlite/rqlite](https://github.com/rqlite/rqlite))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T23:34:36.485Z  
+> **Harvest Timestamp**: 2026-12-27T07:50:40.780Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The lightweight, fault-tolerant database built on SQLite. Designed to keep your data highly available with minimal effort.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 18034 stars
+- **Stars / Engagement**: 18037 stars
 
 ---
 
@@ -2076,11 +2076,11 @@ func forbiddenUses(file *ast.File, path string) []violation {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #3215** (2026-12-27): **Block changing the value of `query_only`**
+  *Symptoms*: 
+
 - **Issue #3212** (2026-12-25): **Verify unique tracking IDs and fourth-node catch-up in the cluster load testing**
   *Symptoms*: Check tracking IDs on the leader before restarting the cluster. Once the original nodes have recovered, join a fresh node and compare its local reads with the rows saved before the restart.  Assisted-by: OpenAI Codex  
-
-- **Issue #3211** (2026-12-25): **Add end-to-end load test**
-  *Symptoms*: 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2097,147 +2097,454 @@ func forbiddenUses(file *ast.File, path string) []violation {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6ee517be` (2026-12-25)
-**Commit Message**: Specialize the WAL checksum loop for both SQLite byte orders
+### Incident Patch 1: `a20f3d5c` (2026-12-27)
+**Commit Message**: Block changing the value of `query_only`
 
-WALChecksum decodes two words per eight bytes. Calling Uint32 through
-binary.ByteOrder in the loop costs 1,024 interface calls per 4 KiB
-page, both when verifying a frame and when writing a compacted WAL.
-
-Select the byte order once per buffer so Go can inline the word loads.
-Keep the generic loop for other ByteOrder implementations and retain
-the existing alignment check and running uint32 arithmetic.
-
-Add fixed vectors with nonzero initial sums and wraparound, including
-a wrapped byte order to exercise the fallback. In five 300 ms runs of
-BenchmarkWALChecksum on linux/amd64, median time per 4 KiB page fell
-from 2,877 to 586 ns for little endian and from 2,972 to 645 ns for
-big endian. These timings isolate checksum calculation.
-
-Assisted-by: OpenAI Codex
-
-**File**: `db/wal/reader.go` (modified, +21/-4)
+**File**: `CHANGELOG.md` (modified, +4/-1)
 ```diff
-@@ -200,10 +200,27 @@ func WALChecksum(bo binary.ByteOrder, s0, s1 uint32, b []byte) (uint32, uint32,
- 		return 0, 0, fmt.Errorf("misaligned checksum byte slice")
- 	}
+@@ -1,8 +1,11 @@
+-## v10.11.1 (unreleased)
++## v10.11.1 (December 26th 2026)
++This release addresses a _moderate_ severity security vulnerability. A user with [query-only permissions](https://rqlite.io/docs/guides/security/) could craft a query that would allow them to create temporary views. The main database would not be affected, but query results for all users could be. If you use rqlite _Permissions_ you should upgrade.
++
+ ### Implementation changes and bug fixes
+ - [PR #3202](https://github.com/rqlite/rqlite/pull/3202): Restore the default snapshot _autoreap_ threshold to 8. Analysis shows it amortized fixed costs better.
+ - [PR #3206](https://github.com/rqlite/rqlite/pull/3206): Explicitly remove clean snapshot file before incremental snapshot. Fixes issue [#3205](https://github.com/rqlite/rqlite/issues/3205). Thanks @JahanzaibMohsin9
+ - [PR #3204](https://github.com/rqlite/rqlite/pull/3204): Optimize WAL compaction.
++- [PR #3125](https://github.com/rqlite/rqlite/pull/3125): Block changing the value of `query_only`. Thanks @0xWaidwerk
+ - [PR #3209](https://github.com/rqlite/rqlite/pull/3209): Add more _Autoreap_ timing information to the Monitoring tab.
  
--	// Iterate over 8-byte units and compute checksum.
--	for i := 0; i < len(b); i += 8 {
--		s0 += bo.Uint32(b[i:]) + s1
--		s1 += bo.Uint32(b[i+4:]) + s0
-+	// Select the byte order once so the compiler can inline the word
-+	// loads for both SQLite WAL formats.
-+	switch bo {
-+	case binary.LittleEndian:
-+		for len(b) >= 8 {
-+			s0 += binary.LittleEndian.Uint32(b) + s1
-+			s1 += binary.LittleEndian.Uint32(b[4:]) + s0
-+			b = b[8:]
-+		}
-+	case binary.BigEndian:
-+		for len(b) >= 8 {
-+			s0 += binary.BigEndian.Uint32(b) + s1
-+			s1 += binary.BigEndian.Uint32(b[4:]) + s0
-+			b = b[8:]
-+		}
-+	default:
-+		for len(b) >= 8 {
-+			s0 += bo.Uint32(b) + s1
-+			s1 += bo.Uint32(b[4:]) + s0
-+			b = b[8:]
-+		}
+ ## v10.11.0 (December 24th 2026)
+```
+
+**File**: `db/db_execution_test.go` (modified, +114/-0)
+```diff
+@@ -1333,6 +1333,120 @@ func Test_DB_ReadOnlyStatements(t *testing.T) {
  	}
- 	return s0, s1, nil
  }
+ 
++// Test_DB_QueryOnlyTempView verifies that a read-only connection rejects
++// CREATE TEMP VIEW even after an attempt to change the query_only setting.
++func Test_DB_QueryOnlyTempView(t *testing.T) {
++	db, _ := mustCreateOnDiskDatabaseWAL(t)
++	defer db.Close()
++	mustExecute(db, "CREATE TABLE foo (id INTEGER PRIMARY KEY)")
++	mustExecute(db, "INSERT INTO foo VALUES (1)")
++
++	// Both query_only and the temporary view are local to one connection.
++	const createView = "CREATE TEMP VIEW v AS SELECT id FROM foo"
++	req := &command.Request{Statements: []*command.Statement{
++		{Sql: createView},
++		{Sql: "PRAGMA query_only=0"},
++		{Sql: createView},
++		{Sql: "SELECT id FROM temp.v"},
++	}}
++	rows, err := db.Query(req, false)
++	if err != nil {
++		t.Fatal(err)
++	}
++	if len(rows) != len(req.Statements) {
++		t.Fatalf("expected %d results, got %d", len(req.Statements), len(rows))
++	}
++
++	if rows[1].GetErrorV2().GetSqlite().GetCode() != int32(sqlite3.ErrAuth) {
++		t.Fatalf("expected SQLITE_AUTH for PRAGMA query_only=0, got %s", asJSON(rows[1]))
++	}
++	for _, i := range []int{0, 2} {
++		if rows[i].Error != ErrQueryWrite.Error() {
++			t.Fatalf("statement %d: expected CREATE TEMP VIEW to fail with %v, got %s", i, ErrQueryWrite, asJSON(rows[i]))
++		}
++	}
++
++	if exp, got := `{"error":"no such table: temp.v","error_v2":{"message":"no such table: temp.v","sqlite":{"code":1,"extended_code":1}}}`, asJSON(rows[3]); exp != got {
++		t.Fatalf("expected SELECT on non-existent view to fail, exp %s, got %s", exp, got)
++	}
++}
++
++// Test_DB_QueryOnlyPragma verifies that readers and writers reject all
++// assignments to query_only and still report their original setting.
++func Test_DB_QueryOnlyPragma(t *testing.T) {
++	db, _ := mustCreateOnDiskDatabaseWAL(t)
++	defer db.Close()
++
++	for _, stmt := range []string{
++		"PRAGMA query_only=0",
++		"PRAGMA query_only=1",
++		"pragma QUERY_ONLY = OFF;",
++		"PRAGMA query_only(ON)",
++		`PRAGMA main."query_only" = true`,
++		"PRAGMA temp.query_only('false')",
++		"PRAGMA query_only = ''",
++	} {
++		// Read back the setting in the same request so both statements
++		// run on the same connection.
++		req := &command.Request{Statements: []*command.Statement{
++			{Sql: stmt},
++			{Sql: "PRAGMA query_only", ForceQuery: true},
++		}}
++
++		t.Run(stmt+"/reader", func(t *testing.T) {
++			rows, err := db.Query(req, false)
++			if err != nil {
++				t.Fatal(err)
++			}
++			if len(rows) != 2 || rows[0].GetErrorV2().GetSqlite().GetCode() != int32(sqlite3.ErrAuth) {
++				t.Fatalf("expected SQLITE_AUTH for %s, got %s", stmt, asJSON(rows))
++			}
++			if got := asJSON(rows[1].GetValues()); got != `[[1]]` {
++				t.Fatalf("expected query_only=1, got %s", asJSON(rows[1]))
++			}
++		})
++
++		t.Run(stmt+"/writer", func(t *testing.T) {
++			results, err := db.Execute(req, false)
++			if err != nil {
++				t.Fatal(err)
++			}
++			if len(results) != 2 || results[0].GetE().GetErrorV2().GetSqlite().GetCode() != int32(sqlite3.ErrAuth) {
++				t.Fatalf("expected SQLITE_AUTH for %s, got %s", stmt, asJSON(results))
++			}
++			if got := asJSON(results[1].GetQ().GetValues()); got != `[[0]]` {
++				t.Fatalf("expected query_only=0, got %s", asJSON(results[1]))
++			}
++		})
++	}
++}
++
++func Test_DB_QueryOnlyPragma_Multi(t *testing.T) {
++	db, _ := mustCreateOnDiskDatabaseWAL(t)
++	defer db.Close()
++
++	for _, stmt := range []string{
++		"SELECT 1; ----; PRAGMA query_only=0",
++	} {
++		// Read back the setting in the same request so both statements
++		// run on the same connection.
++		req := &command.Request{Statements: []*command.Statement{
++			{Sql: stmt},
++			{Sql: "PRAGMA query_only", ForceQuery: true},
++		}}
++
++		t.Run(stmt+"/reader", func(t *testing.T) {
++			rows, err := db.Query(req, false)
++			if err != nil {
++				t.Fatal(err)
++			}
++			if exp, got := `[{},{"columns":["query_only"],"types":["integer"],"values":[[1]]}]`, asJSON(rows); exp != got {
++				t.Fatalf("expected %s, got %s", exp, got)
++			}
++		})
++	}
++}
++
+ func Test_DB_WriteOnQueryDatabaseShouldFail(t *testing.T) {
+ 	db, _ := mustCreateOnDiskDatabaseWAL(t)
+ 	defer db.Close()
+```
+
+**File**: `go.mod` (modified, +1/-1)
+```diff
+@@ -14,7 +14,7 @@ require (
+ 	github.com/mkideal/cli v0.2.7
+ 	github.com/mkideal/pkg v0.1.3
+ 	github.com/peterh/liner v1.2.3
+-	github.com/rqlite/go-sqlite3 v1.63.0
++	github.com/rqlite/go-sqlite3 v1.64.0
+ 	github.com/rqlite/raft-boltdb/v2 v2.0.0-20230523104317-c08e70f4de48
+ 	github.com/rqlite/rqlite-disco-clients v0.0.0-20250205044118-8ada2b350099
+ 	github.com/rqlite/sql v0.0.0-20261016220845-5c0832fea6e1
+```
+
+**File**: `go.sum` (modified, +2/-2)
+```diff
+@@ -205,8 +205,8 @@ github.com/prometheus/common v0.9.1/go.mod h1:yhUN8i9wzaXS3w1O07YhxHEBxD+W35wd8b
+ github.com/prometheus/procfs v0.0.0-20181005140218-185b4288413d/go.mod h1:c3At6R/oaqEKCNdg8wHV1ftS6bRYblBhIjjI8uT2IGk=
+ github.com/prometheus/procfs v0.0.2/go.mod h1:TjEm7ze935MbeOT/UhFTIMYKhuLP4wbCsTZCD3I8kEA=
+ github.com/prometheus/procfs v0.0.8/go.mod h1:7Qr8sr6344vo1JqZ6HhLceV9o3AJ1Ff+GxbHq6oeK9A=
+-github.com/rqlite/go-sqlite3 v1.63.0 h1:ldpxBi0Jq2NvM6ptL2Ar0A+EpbNfbgCjuBH/fddEJyU=
+-github.com/rqlite/go-sqlite3 v1.63.0/go.mod h1:XIq9SQymduohsJwPy++jWepF9QJ5gT/S3SkUivYSVZ0=
++github.com/rqlite/go-sqlite3 v1.64.0 h1:P0w4bqEPrO08/79ephdxcEcu9R4G2WtPQ8YKjwMFq/k=
++github.com/rqlite/go-sqlite3 v1.64.0/go.mod h1:XIq9SQymduohsJwPy++jWepF9QJ5gT/S3SkUivYSVZ0=
+ github.com/rqlite/raft-boltdb/v2 v2.0.0-20230523104317-c08e70f4de48 h1:NZ62M+kT0JqhyFUMc8I4SMmfmD4NGJxhb2ePJQXjryc=
+ github.com/rqlite/raft-boltdb/v2 v2.0.0-20230523104317-c08e70f4de48/go.mod h1:CRnsxgy5G8fAf5J+AM0yrsSdxXHKkIYOaq2sm+Q4DYc=
+ github.com/rqlite/rqlite-disco-clients v0.0.0-20250205044118-8ada2b350099 h1:5cqkVLdl6sGJSY3kiF2dqaA3bD+8OS5FUdZqO0BxXLU=
 ```
 
 ---
 
-### Incident Patch 2: `b54273e6` (2026-12-25)
-**Commit Message**: Merge pull request #3203 from rqlite/fix-data-directory-size-test
+### Incident Patch 2: `b5875c37` (2026-12-26)
+**Commit Message**: Add some ideas for future work
 
-Stabilize Test_DataDirectorySize on Windows
-
-**File**: `store/metrics_test.go` (modified, +17/-14)
+**File**: `RESEARCH/AUTOREAP_IDEAS.md` (added, +89/-0)
 ```diff
-@@ -9,26 +9,26 @@ import (
- 	"github.com/rqlite/rqlite/v10/db"
- )
- 
--// Test_DataDirectorySize checks that the total includes files in subdirectories
--// even when the SQLite database, WAL, and Raft log have not changed.
-+// Test_DataDirectorySize verifies that adding a nested file increases the
-+// reported directory size by exactly the size of that file.
- func Test_DataDirectorySize(t *testing.T) {
--	s, ln := mustNewStore(t)
--	defer ln.Close()
--	if err := s.Open(); err != nil {
-+	// Keep the store closed so only the test files contribute to both samples.
-+	root := t.TempDir()
-+	initial := []byte("initial data")
-+	if err := os.WriteFile(filepath.Join(root, "file"), initial, 0644); err != nil {
- 		t.Fatal(err)
- 	}
--	defer s.Close(true)
--
-+	s := New(&Config{Dir: root}, nil)
- 	src := s.FileMetrics()
- 	before, err := src.Read()
- 	if err != nil {
- 		t.Fatal(err)
- 	}
--	size, ok := before["dir_size"].(int64)
--	if !ok || size <= 0 {
--		t.Fatalf("expected a positive data directory size, got %v", before["dir_size"])
-+	if got, expected := before["dir_size"], int64(len(initial)); got != expected {
-+		t.Fatalf("expected initial data directory size %d bytes, got %v", expected, got)
- 	}
--	dir := filepath.Join(s.raftDir, "nested")
+@@ -0,0 +1,89 @@
++# Speeding up snapshot autoreaping
 +
-+	dir := filepath.Join(root, "nested")
- 	if err := os.Mkdir(dir, 0755); err != nil {
- 		t.Fatal(err)
- 	}
-@@ -40,7 +40,7 @@ func Test_DataDirectorySize(t *testing.T) {
- 	if err != nil {
- 		t.Fatal(err)
- 	}
--	if got, expected := after["dir_size"], size+int64(len(data)); got != expected {
-+	if got, expected := after["dir_size"], int64(len(initial)+len(data)); got != expected {
- 		t.Fatalf("expected data directory size %d bytes after adding a nested file, got %v", expected, got)
- 	}
- }
-@@ -66,8 +66,8 @@ func Test_FileMetricsBeforeOpen(t *testing.T) {
- 	}
- }
- 
--// Test_FileMetrics checks that the database, WAL, and Raft log gauges match
--// the files on disk and that a write increases the reported WAL size.
-+// Test_FileMetrics checks that an open store reports a positive directory size,
-+// accurate database, WAL, and Raft log sizes, and WAL growth after a write.
- func Test_FileMetrics(t *testing.T) {
- 	s, ln := mustNewStore(t)
- 	defer ln.Close()
-@@ -87,6 +87,9 @@ func Test_FileMetrics(t *testing.T) {
- 	if err != nil {
- 		t.Fatal(err)
- 	}
-+	if size, ok := before["dir_size"].(int64); !ok || size <= 0 {
-+		t.Fatalf("expected a positive data directory size, got %v", before["dir_size"])
-+	}
- 	mustExecute(t, s, []string{"CREATE TABLE foo (id INTEGER PRIMARY KEY)"})
- 	after, err := src.Read()
- 	if err != nil {
++**Try parallel CRC32C first if checksumming accounts for a significant share of autoreap time.** In a local benchmark with a 513 MiB database, four workers cut the median checksum stage from 132 ms to 71 ms. This approach preserves the existing sidecar format, SQLite durability settings, and reap recovery plan.
++
++## Where the time goes
++
++After a successful snapshot persist, the [background reaper](snapshot/store.go#L789) checks whether the snapshot count has reached the [default threshold of four](snapshot/store.go#L30). Three costs are worth measuring separately.
++
++1. **Waiting for readers.** The autoreap timer starts before the reaper [acquires the exclusive write lock](snapshot/store.go#L810). A follower streaming a snapshot can increase the reported duration while the reaper waits.
++2. **Checkpointing WALs.** The [plan executor](snapshot/plan/executor.go#L73) applies each WAL in order. For each one, [`db.CheckpointRemove`](db/state.go#L469) opens the database, sets `synchronous=FULL`, runs a truncating checkpoint, closes the database, and confirms the WAL is gone.
++3. **Updating the database checksum.** After checkpointing, [`CalcCRC32`](snapshot/plan/executor.go#L171) reads the entire database and writes and syncs its checksum sidecar. A 10 GiB database with 1 MiB of changes still requires a 10 GiB read.
++
++The total also includes scanning snapshots, preparing and persisting the [crash recovery plan](snapshot/DESIGN.md#crash-safety-plan-execute-pattern), updating metadata, and cleaning up directories. The first reap after startup can also pay for [one-time integrity verification](snapshot/store.go#L549) if it has not already run.
++
++## Local benchmark
++
++The benchmark exercised the background reaper with a 513 MiB SQLite database, one full snapshot, and three incremental snapshots. Each WAL updated a separate range of rows. There were no competing snapshot readers. The one-time verification had already run, and the benchmark used the [same setting as rqlited](cmd/rqlited/main.go#L493) to skip the optional SQLite integrity check after consolidation.
++
++Each figure is the median of seven runs per configuration. The baseline and parallel checksum runs were interleaved. WAL sizes are totals across all three files.
++
++| Stage | 3 MiB of WALs | 48 MiB of WALs |
++| --- | ---: | ---: |
++| Checkpointing | 120 ms | 653 ms |
++| CRC32C calculation and sidecar update | 132 ms | 132 ms |
++| **Total autoreap** | **305 ms** | **849 ms** |
++
++The larger WALs made checkpointing the dominant cost. Checksum time stayed roughly constant because the database size stayed the same.
++
++## 1. Parallelize CRC32C
++
++The current [checksum implementation](internal/rsum/crc.go#L217) reads the file sequentially with `io.Copy`. A parallel implementation can divide the stable, checkpointed database into contiguous regions, calculate a CRC32C for each region concurrently, and combine them in file order using the exact length of each region. The result must match the sequential Castagnoli CRC32C byte for byte.
++
++| Metric | Current | Four workers |
++| --- | ---: | ---: |
++| CRC32C calculation and sidecar update, both workloads | 132 ms | 71 ms |
++| Total autoreap, 3 MiB of WALs | 305 ms | 248 ms |
++| Total autoreap, 48 MiB of WALs | 849 ms | 698 ms |
++
++The checksum stage improved by **46%**, saving about **60 ms** in both workloads. Checkpoint timings also varied, particularly for the larger WALs, so the checksum change alone cannot explain the full difference in total duration.
++
++Keep the existing write lock, operation order, sidecar format, and sync points. Bound the worker count and use the sequential path for small files. Any read error or short read must fail the operation before the sidecar is published.
++
++Parallel reads consume more CPU and memory bandwidth and still read every byte. Measure write latency and throughput under representative load before choosing a worker count. The same implementation could also accelerate [`createSnapshotFingerprint`](store/store.go#L3274), which checksums the live database separately.
++
++The snapshot test suite passed with the temporary prototype. Its results matched the sequential checksum across different file sizes, including uneven splits. The benchmark also verified the sidecars and compared each consolidated database's checksum with the live database's checksum. These checks did not include crash injection or production load testing.
++
++## 2. Investigate incremental CRC32C
++
++For workloads that repeatedly update a small part of a large database, caching checksums could eliminate most of the database reread. With 1 MiB regions, a 10 GiB database needs only 40 KiB for the raw CRC32C values, plus bookkeeping.
++
++1. Identify every database region that the pending checkpoints may change.
++2. Run the existing SQLite checkpoints in order.
++3. Recalculate checksums for the affected regions from the resulting database.
++4. Combine all reg
+```
+
+**File**: `RESEARCH/FSM_SNAPSHOT_OPT.md` (added, +106/-0)
+```diff
+@@ -0,0 +1,106 @@
++# Reducing write pauses during FSM snapshots
++
++Incremental snapshots paused Raft applies for **139.91 ms on average** in this
++test. The SQLite checkpoint call and four explicit filesystem syncs accounted
++for **98% of that time**. WAL compaction took only 2.16 ms.
++
++The first optimization worth testing is to defer the durability work in
++[`WALWriter.Close()`](snapshot/staging.go) until persistence, when Raft can
++apply writes again. Moving the entire close off the write path could reduce the
++mean pause to about **108 ms**, assuming other costs stay the same.
++
++## Test window
++
++During the five-minute test, the node handled approximately 12,456 HTTP
++queries and 143 HTTP execute requests per second.
++
++The node completed 34 incremental snapshots with no snapshot or persistence
++failures. The `/metrics/samples` endpoint recorded the latest stage durations
++every 10 seconds. Deduplicating by `store/num_snapshots` yielded **29 distinct
++snapshot timings**. Five snapshots were superseded between samples. The
++analysis excludes the earlier run and the subsequent restart.
++
++## Where the write pause goes
++
++The pause covers the full [`fsmSnapshot()`](store/store.go) call, including
++subscriber synchronization, setup and deferred cleanup. The table uses
++non-overlapping stages. Persistence and sink close happen after applies resume.
++
++| Stage | Mean | Median | Maximum | Share of mean pause |
++|---|---:|---:|---:|---:|
++| SQLite checkpoint call | 85.12 ms | 83.33 ms | 174.45 ms | 60.84% |
++| Raft directory sync | 20.42 ms | 19.48 ms | 32.43 ms | 14.60% |
++| Staged WAL file sync | 16.37 ms | 16.12 ms | 25.87 ms | 11.70% |
++| CRC32 sidecar sync | 14.46 ms | 14.84 ms | 32.26 ms | 10.33% |
++| WAL compaction | 2.16 ms | 2.12 ms | 2.97 ms | 1.54% |
++| Staging directory sync | 0.75 ms | 0.03 ms | 21.18 ms | 0.54% |
++| All remaining work | 0.63 ms | 0.58 ms | 1.46 ms | 0.45% |
++| **Total write pause** | **139.91 ms** | **135.58 ms** | **258.70 ms** | **100%** |
++
++The slowest observed snapshot spent 174.45 ms inside SQLite and 63.83 ms
++closing the staged WAL. The staging directory sync alone took 21.18 ms in
++that snapshot, compared with a median of 0.025 ms.
++
++## Optimization priorities
++
++| Priority | Investigation | Potential reduction in mean pause |
++|---|---|---:|
++| 1 | Defer staged WAL and sidecar syncs to persistence | Up to ~32 ms |
++| 2 | Revisit clean-snapshot fingerprint invalidation | Up to ~20 ms |
++| 3 | Separate SQLite reader contention from disk I/O | Unknown |
++| 4 | Overlap WAL compaction with checkpointing | Up to ~2 ms |
++
++These estimates are upper bounds based on measured stage durations. The first
++two stages together account for about 52 ms per snapshot. Any change must
++preserve crash recovery and the chain of incremental snapshots.
++
++### 1. Defer staged WAL durability work
++
++`WALWriter.Close()` averaged **31.69 ms**, nearly 23% of the write pause.
++Syncing the staged WAL and its CRC32 sidecar consumed 30.82 ms combined.
++Writing the compacted frames averaged only 0.21 ms.
++
++The key question is whether the staged files must already be durable when
++`fsmSnapshot()` returns. A crash before snapshot installation already requires
++recovery from the previous snapshot and the Raft log. Investigate whether
++[`Persist()`](store/fsm.go) can perform the syncs after writes resume.
++
++Before adopting this change, verify that the WAL and sidecar are durable
++before the sink publishes the snapshot. Test crashes at each handoff, sync
++failures, failed persistence, and release without a call to `Persist()`. A
++retry must retain every required WAL or force a full snapshot.
++
++### 2. Revisit fingerprint invalidation
++
++Clearing the snapshot baseline averaged 20.49 ms. Syncing the Raft directory
++after removing `clean_snapshot` accounted for 20.42 ms of that time.
++
++The directory sync makes the marker deletion durable before checkpointing
++changes the database. Any replacement must still prevent fast startup from
++accepting a database that no longer matches the installed snapshot. Keep the
++existing ordering until a replacement has passed crash-recovery tests.
++
++### 3. Isolate the cost inside SQLite
++
++The SQLite checkpoint call was the largest contributor to the pause. Its
++duration had a Pearson correlation of **0.96** with the total pause across
++the 29 observations.
++
++SQLite reported zero busy errors and zero partial checkpoints. A successful
++checkpoint can still spend time waiting for readers. The current timer
++includes those waits, page movement and SQLite's internal filesystem syncs.
++
++Repeat the same write workload with read traffic disabled. Keep the write
++rate, WAL size, snapshot settings and storage comparable. Compare the SQLite
++call duration and total pause across the two runs to estimate how much read
++traffic contributes.
++
++### 4. Deprioritize parallel compaction for this workload
++
++The average source WAL was 5.22 MiB and the compacted WAL averaged 186 KiB.
++Eve
+```
+
+**File**: `RESEARCH/SNAPSHOT_OPT_IDEAS.md` (added, +164/-0)
+```diff
+@@ -0,0 +1,164 @@
++# Reducing write pauses during incremental snapshots
++
++Raft stops calling `Apply()` while [`fsmSnapshot()`](store/store.go) runs. It
++can resume applying writes during [`Persist()`](store/fsm.go). The goal is to
++shorten that pause while preserving fast restart, keeping the live WAL small,
++and retaining compact incremental snapshots.
++
++Two changes are worth testing independently. A `FULL` checkpoint followed by
++an immediate attempt to truncate can avoid a 250 ms wait for readers at the
++latest state. Moving staged WAL finalization to `Persist()` shortened the
++simulated pause by about 30–35% on a local SSD. The measurements below cover
++different parts of the snapshot path and their savings cannot be added.
++
++## Constraints
++
++- The snapshot store must reconstruct exactly the state at the snapshot's
++  Raft index before Raft can discard the corresponding log entries.
++- Fast restart depends on the main SQLite file matching the newest snapshot.
++  The [fingerprint](store/file_fingerprint.go) records its modification time,
++  size, CRC32, index and term. Startup removes the live WAL and SHM files even
++  when it skips restore. The binary backup path also relies on a checkpointed
++  main file.
++- If Raft skips persistence, the next incremental snapshot must include any
++  changes already checkpointed out of the WAL. On process restart, rqlite
++  discards the staging directory and relies on the snapshot store and Raft log.
++
++See [DB checkpointing](db/DESIGN.md#checkpointing),
++[Store snapshot orchestration](store/DESIGN.md#snapshot-orchestration),
++[WAL staging](snapshot/DESIGN.md#wal-staging) and
++[Taking control of the SQLite WAL](https://philipotoole.com/taking-control-of-the-sqlite-wal/).
++
++## 1. Wait for a complete checkpoint, then try truncation without waiting
++
++SQLite distinguishes copying committed pages into the main database from
++making the WAL available for reuse. A reader at the latest state can allow
++the first operation while preventing the second.
++
++| Checkpoint mode | Waits for readers at older states | Waits for readers using the latest WAL state |
++| --- | --- | --- |
++| `PASSIVE` | No | No |
++| `FULL` | Yes | No |
++| `RESTART` | Yes | Yes |
++| `TRUNCATE` | Yes | Yes |
++
++The [SQLite checkpoint API](https://sqlite.org/c3ref/wal_checkpoint_v2.html)
++documents these guarantees. A successful `FULL` checkpoint copies all frames
++and syncs the database. Checkpoint mode and `PRAGMA synchronous` are separate
++settings. Keep `synchronous=FULL` throughout both operations.
++
++For incremental snapshots, change [CheckpointManager](db/checkpoint_manager.go)
++to use the following sequence while writes are still excluded.
++
++1. Compact the WAL and record its generation as today.
++2. Request `FULL` with the current 250 ms busy timeout. If readers prevent
++   complete backfill, preserve the existing retry behavior. Check for errors
++   and valid frame counts before treating any result as complete.
++3. After a successful `FULL`, save the frame count. On the same writer,
++   disable the busy handler, try `TRUNCATE`, and restore the busy timeout.
++4. On success, clear the reset watch. If truncation is busy after the complete
++   checkpoint, arm [WALResetWatch](db/wal_reset_watch.go) with the saved salts
++   and frame count. Handle other failures explicitly.
++
++The driver already exposes `CheckpointFull`. The [connection wrapper](db/conn.go)
++would need to accept it. Passing zero to [DB.CheckpointWithTimeout](db/db.go)
++leaves the connection's existing timeout unchanged. Explicitly set the
++[SQLite busy timeout](https://sqlite.org/c3ref/busy_timeout.html) to zero for
++the truncation attempt. This removes lock retries. Disk I/O can still take time.
++
++### Checkpoint experiment
++
++Ten transactions updated the same 102 rows, producing 1,020 frames with
++4,096-byte pages. A reader established its snapshot with a SELECT after
++transaction five or ten and held it through the checkpoint. Each cell is the
++median of six trials with alternating mode order. Times cover checkpoint calls
++and the temporary busy timeout change.
++
++| Reader | Current TRUNCATE | FULL then try TRUNCATE |
++| --- | ---: | ---: |
++| None | 63.34 ms | 64.18 ms |
++| Latest state | 313.44 ms | 66.14 ms |
++| Older state | 297.27 ms | 297.21 ms |
++
++With a latest-state reader, both paths moved all frames and left the WAL in
++place. The proposed sequence saved about 247 ms. The older reader prevented
++complete backfill in both cases. For complete checkpoints, the experiment
++also replayed a subsequent incremental change and compared the resulting
++database byte for byte with the checkpointed source. The latest reader was
++released either before or after the next write.
++
++Under sustained read traffic, track WAL growth, generation changes and
++repeated WAL-size snapshot triggers. An untruncated WAL can contain frames
++already included in a snapshot. SQLite documents how [WAL resets change the
++salts](https://www.sqlite.org/fil
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3215** (2026-12-27): Block changing the value of `query_only` (@otoolep)
 - **PR #3212** (2026-12-25): Verify unique tracking IDs and fourth-node catch-up in the cluster load testing (@otoolep)
 - **PR #3211** (2026-12-25): Add end-to-end load test (@otoolep)
 - **PR #3209** (2026-12-25): Add Autoreap timing to Monitoring tab (@otoolep)
 - **PR #3208** (2026-12-25): Unit test WAL reader at checksum level (@otoolep)
 - **PR #3206** (2026-12-25): Remove clean snapshot file before incremental snapshot (@otoolep)
-- **PR #3204** (2026-12-25): Optimize WAL compaction (@otoolep)
 
 ---
 
@@ -2257,54 +2564,34 @@ Stabilize Test_DataDirectorySize on Windows
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Specialize the WAL checksum loop for both SQLite byte orders
+## X. Block changing the value of `query_only`
 
 **RULE**:
-When implementing operations in `db/wal/reader.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rqlite/rqlite. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rqlite/rqlite. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6ee517be`: Specialize the WAL checksum loop for both SQLite byte orders. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a20f3d5c`: Block changing the value of `query_only`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `db/wal/reader.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	// Select the byte order once so the compiler can inline the word
-	// loads for both SQLite WAL formats.
-	switch bo {
-	case binary.LittleEndian:
-		for len(b) >= 8 {
-			s0 += binary.LittleEndian.Uint32(b) + s1
-			s1 += binary.LittleEndian.Uint32(b[4:]) + s0
-			b = b[8:]
-		}
-	case binary.BigEndian:
-		for len(b) >= 8 {
-			s0 += binary.BigEndian.Uint32(b) + s1
-			s1 += binary.BigEndian.Uint32(b[4:]) + s0
-			b = b[8:]
-		}
-	default:
-		for len(b) >= 8 {
-			s0 += bo.Uint32(b) + s1
-			s1 += bo.Uint32(b[4:]) + s0
-			b = b[8:]
-		}
+## v10.11.1 (December 26th 2026)
+This release addresses a _moderate_ severity security vulnerability. A user with [query-only permissions](https://rqlite.io/docs/guides/security/) could craft a query that would allow them to create temporary views. The main database would not be affected, but query results for all users could be. If you use rqlite _Permissions_ you should upgrade.
+
+- [PR #3125](https://github.com/rqlite/rqlite/pull/3125): Block changing the value of `query_only`. Thanks @0xWaidwerk
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	// Iterate over 8-byte units and compute checksum.
-	for i := 0; i < len(b); i += 8 {
-		s0 += bo.Uint32(b[i:]) + s1
-		s1 += bo.Uint32(b[i+4:]) + s0
+## v10.11.1 (unreleased)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6ee517be` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a20f3d5c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

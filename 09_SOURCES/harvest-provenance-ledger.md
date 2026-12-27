@@ -22191,3 +22191,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-fermionresearch-phonon-2` | `https://huggingface.co/FermionResearch/Phonon-2` | `hf-fermion` | Multi-dimensional audit evidence | 2026-12-27T07:33:24.994Z |
 | `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `b1de2142` | Multi-dimensional audit evidence | 2026-12-27T07:33:34.789Z |
 | `learn-github-apache-shardingsphere` | `https://github.com/apache/shardingsphere` | `499d504d` | Multi-dimensional audit evidence | 2026-12-27T07:33:40.242Z |
+| `learn-huggingface-infatoshi-glm-5-3-uncensored-exl3-3-0bpw` | `https://huggingface.co/Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw` | `hf-infatos` | Multi-dimensional audit evidence | 2026-12-27T07:50:28.705Z |
+| `learn-github-rqlite-rqlite` | `https://github.com/rqlite/rqlite` | `a20f3d5c` | Multi-dimensional audit evidence | 2026-12-27T07:50:42.092Z |

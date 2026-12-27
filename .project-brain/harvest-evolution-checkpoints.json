@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T07:33:50.669Z",
+  "last_updated": "2026-12-27T07:50:58.281Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-12-27T05:04:51.993Z",
+      "processed_at": "2026-12-27T07:50:55.859Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2453,7 +2453,7 @@
       "staged_for_review": 0
     },
     "hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings.md": {
-      "processed_at": "2026-12-24T13:23:51.444Z",
+      "processed_at": "2026-12-27T07:50:47.682Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -3108,7 +3108,7 @@
       "staged_for_review": 1
     },
     "rqlite-rqlite-learnings.md": {
-      "processed_at": "2026-12-24T13:23:56.401Z",
+      "processed_at": "2026-12-27T07:50:48.930Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5408,7 +5408,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 14115,
+  "total_dossiers_evaluated": 14118,
   "total_canonical_promoted": 1239,
-  "total_staged_for_review": 10418
+  "total_staged_for_review": 10420
 }

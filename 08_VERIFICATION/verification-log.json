@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261224-XNXQ",
-    "timestamp": "2026-12-24T16:54:35.630Z",
-    "repository": "google/gemma-4-26B-A4B-it",
-    "learningId": "learn-huggingface-google-gemma-4-26b-a4b-it",
-    "contentHash": "c5b56bd1c088d83332b0c666eda9d7b218d2c224ba83fd7aae91ee7dc71bae61",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-PCH1",
-    "timestamp": "2026-12-24T17:16:07.141Z",
-    "repository": "intfloat/multilingual-e5-small",
-    "learningId": "learn-huggingface-intfloat-multilingual-e5-small",
-    "contentHash": "513ef95eb3e6773236d00cd22336dd422c9c38a0c23f2e960694d1f2ea458c0f",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261224-PE3I",
     "timestamp": "2026-12-24T17:16:09.246Z",
     "repository": "kubearmor/KubeArmor",
@@ -7492,6 +7462,36 @@
     "contentHash": "9eabccb0856113a3db7452775ed8e047f44efe2363ff051462e1662c6e4d431a",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-THEH",
+    "timestamp": "2026-12-27T07:50:28.697Z",
+    "repository": "Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
+    "learningId": "learn-huggingface-infatoshi-glm-5-3-uncensored-exl3-3-0bpw",
+    "contentHash": "81bdf4de18310fc212f7fd1219b1a4b124331089540cd07b115b8a297bb39905",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-TRQB",
+    "timestamp": "2026-12-27T07:50:42.083Z",
+    "repository": "rqlite/rqlite",
+    "learningId": "learn-github-rqlite-rqlite",
+    "contentHash": "dc574946c86d610751b5c912d210aea2b3391c53ef40c427bd9645f9cf9406ee",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

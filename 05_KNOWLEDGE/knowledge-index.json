@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-27T07:33:50.328Z",
+  "last_updated": "2026-12-27T07:50:57.843Z",
   "total_verified_learnings": 9428,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41535,
+  "total_items": 41538,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "208fd5cb612d58ab9382e1471c4e7741d7e7112722ca2b0876c15699a60d0556",
+      "content_hash": "d18f57a35958eeccf4a55d15e8f44f4dde23015ed93427efec380c54a03d244a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-27T05:04:53.161Z"
+      "persisted_at": "2026-12-27T07:50:57.332Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "13be669d7899fc8957ab33418f34923ef529c515ad1501cb90411e48af7402bd",
+      "content_hash": "a8bfb7659d119460c3f134553bf4a1be1a377fdca5e04102cd5362862cdb71d2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T05:04:53.608Z"
+      "persisted_at": "2026-12-27T07:50:57.843Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -235381,7 +235381,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
       "source_version": "hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw",
-      "content_hash": "30dc91bf21954c22e2313ef5d113dfd486f70871e3957ab6b6ea501abdd1540a",
+      "content_hash": "81bdf4de18310fc212f7fd1219b1a4b124331089540cd07b115b8a297bb39905",
       "dossier_path": "07_PROJECT_LEARNING/hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings.md",
       "promoted_rules": [],
@@ -235390,7 +235390,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T13:23:29.822Z",
+      "verified_at": "2026-12-27T07:50:28.064Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -235407,9 +235407,9 @@
       "title": "Research & Knowledge Intelligence: Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw Core Invariants",
       "repository": "Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
       "source_version": "hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw",
-      "content_hash": "852a222165b6d233cb08bf7e093d3b5425ded7c058d4672cc6de73e2fc55ca38",
+      "content_hash": "1cde4ed21fc9d6c64df5e12686b902dbee7009d3e4416fe1ee60eb5e45b99f09",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T13:23:30.874Z"
+      "persisted_at": "2026-12-27T07:50:29.252Z"
     },
     "learn-huggingface-edge0-edge0-145b-nvfp4": {
       "learning_id": "learn-huggingface-edge0-edge0-145b-nvfp4",
@@ -235634,9 +235634,9 @@
       "title": "Research & Knowledge Intelligence: hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings Core Invariants",
       "repository": "hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings",
       "source_version": "HEAD",
-      "content_hash": "99ddc606d794e6807c7d1f802c6a5dae407c1e15494350fbcefe844a863819d9",
+      "content_hash": "a75973ae22456448278f3511ef42e7f3657f175577f11666c165ec406842fabc",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T13:23:51.997Z"
+      "persisted_at": "2026-12-27T07:50:48.325Z"
     },
     "domain_intelligence-technical-construction-intelligence-shopify-react-native-skia-learnings-core-inv": {
       "item_id": "domain_intelligence-technical-construction-intelligence-shopify-react-native-skia-learnings-core-inv",
@@ -243794,8 +243794,8 @@
       "slug": "rqlite-rqlite",
       "platform": "github",
       "source_url": "https://github.com/rqlite/rqlite",
-      "source_version": "ca01fa9e",
-      "content_hash": "362710f5c9d444d8d5cd52cfa0a9c1c52b3e86cd32c541ec90cbb31c0e2ce41b",
+      "source_version": "a20f3d5c",
+      "content_hash": "dc574946c86d610751b5c912d210aea2b3391c53ef40c427bd9645f9cf9406ee",
       "dossier_path": "07_PROJECT_LEARNING/rqlite-rqlite-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rqlite-rqlite-learnings.md",
       "promoted_rules": [
@@ -243920,7 +243920,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T23:34:37.980Z",
+      "verified_at": "2026-12-27T07:50:41.463Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243962,10 +243962,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rqlite-rqlite-architecture-intelligence-rqlite-rqlite-core-invariants.md",
       "title": "Architecture Intelligence: rqlite/rqlite Core Invariants",
       "repository": "rqlite/rqlite",
-      "source_version": "ca01fa9e",
-      "content_hash": "fa97dbf9395063c155b99424988ff6a12fdab4ac10a69a73b3b1c12e32790370",
+      "source_version": "a20f3d5c",
+      "content_hash": "042d885133f27cb9d6b12cce5bedf0e6a1d2d0e74c723242ff0dfd719fd9367f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T23:34:39.448Z"
+      "persisted_at": "2026-12-27T07:50:43.393Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rqlite-rqlite": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rqlite-rqlite",
@@ -243974,10 +243974,10 @@
       "relative_path": "08_VERIFICATION/rqlite-rqlite-verification-protocol-empirical-defect-shield-for-rqlite-rqlite.md",
       "title": "Verification Protocol: Empirical Defect Shield for rqlite/rqlite",
       "repository": "rqlite/rqlite",
-      "source_version": "ca01fa9e",
-      "content_hash": "fcf5523bc8939c73100a91445f7635f73b4de784153e768605c11bbc38fcb689",
+      "source_version": "a20f3d5c",
+      "content_hash": "035b982c525c263628794733495ce2d37b45ce624401cee0e51688051ef330e1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T23:34:39.885Z"
+      "persisted_at": "2026-12-27T07:50:44.377Z"
     },
     "rule-8495": {
       "learning_id": "rule-8495",
@@ -274086,9 +274086,9 @@
       "title": "Architecture Intelligence: rqlite-rqlite-learnings Core Invariants",
       "repository": "rqlite-rqlite-learnings",
       "source_version": "HEAD",
-      "content_hash": "a8c348a1a74b1acd421f74430dacb64c0ca9e6ea203999a9669f19c07be22b29",
+      "content_hash": "0bb43afea7429b7ab73f43d437af578cea09bf8db06a9a6e2a5ca48feccdf6cf",
       "domain_letter": "G",
-      "persisted_at": "2026-12-24T13:23:58.296Z"
+      "persisted_at": "2026-12-27T07:50:54.318Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rqlite-rqlite-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rqlite-rqlite-learnings",
@@ -274098,9 +274098,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rqlite-rqlite-learnings",
       "repository": "rqlite-rqlite-learnings",
       "source_version": "HEAD",
-      "content_hash": "ba0dbeb840a99d9ba4c7d839d7250d7498e818d683607b242fa27fc4c8ac8a53",
+      "content_hash": "08acce8431267aa78592de773215b57a29aa3a97e8fabcb164612a025821ce04",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T13:23:58.641Z"
+      "persisted_at": "2026-12-27T07:50:55.276Z"
     },
     "learn-huggingface-unsloth-qwen3-8-flash-next-gguf": {
       "learning_id": "learn-huggingface-unsloth-qwen3-8-flash-next-gguf",
@@ -582592,13 +582592,13 @@
       "item_id": "candidate_directive-message_edit-message_delete-fix-time-limits-under-client-clock-skew",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-WIR3-message_edit-message_delete-fix-time-limits-under-client-clock-skew.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-U327-message_edit-message_delete-fix-time-limits-under-client-clock-skew.md",
       "title": "message_edit, message_delete: Fix time limits under client clock skew.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "8279cd5411c15396f13fee3fa7ec28e7c8600b20882023273e99e546e12aee44",
+      "content_hash": "eec215029b8a1c23f03b9df553a6abb4cac217ab59f677ae73ebbc77860ac534",
       "domain_letter": "G",
-      "persisted_at": "2026-12-27T05:04:52.720Z"
+      "persisted_at": "2026-12-27T07:50:56.768Z"
     },
     "rule-16060": {
       "learning_id": "rule-16060",
@@ -585329,6 +585329,42 @@
       "content_hash": "a9ab140abeb3d6e26ab4fdb1f2caeefebb7dda157314b0f213f20c1fada9b792",
       "domain_letter": "K",
       "persisted_at": "2026-12-27T07:33:49.532Z"
+    },
+    "candidate_directive-block-changing-the-value-of-query_only": {
+      "item_id": "candidate_directive-block-changing-the-value-of-query_only",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-U0Q9-block-changing-the-value-of-query_only.md",
+      "title": "Block changing the value of `query_only`",
+      "repository": "rqlite-rqlite-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0ee4210cf692a6db7d76a4cad0a90660c3a0eaf205e55c9e51243b0ee729f163",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-27T07:50:53.746Z"
+    },
+    "agent_contract-agent-contract-rqlite-rqlite-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-rqlite-rqlite-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/rqlite-rqlite-agent-contract-rqlite-rqlite-autonomous-specialist-persona.md",
+      "title": "Agent Contract: rqlite/rqlite Autonomous Specialist Persona",
+      "repository": "rqlite/rqlite",
+      "source_version": "a20f3d5c",
+      "content_hash": "443bde94d210d71379f4f3513538d8a6bfce80ee639ad3f9a60bcaf8fe384b86",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-27T07:50:43.956Z"
+    },
+    "agent_contract-agent-contract-rqlite-rqlite-learnings-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-rqlite-rqlite-learnings-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/rqlite-rqlite-learnings-agent-contract-rqlite-rqlite-learnings-autonomous-specia.md",
+      "title": "Agent Contract: rqlite-rqlite-learnings Autonomous Specialist Persona",
+      "repository": "rqlite-rqlite-learnings",
+      "source_version": "HEAD",
+      "content_hash": "609ab2a02658eabb696fd14df674148caff7886a59acc20b872903ece3aa6d0f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-27T07:50:54.854Z"
     }
   },
   "ai-builder-brain": {

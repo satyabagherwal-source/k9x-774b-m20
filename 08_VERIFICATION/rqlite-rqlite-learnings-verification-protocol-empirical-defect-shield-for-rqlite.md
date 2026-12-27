@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-24T13:23:57.673Z",
+  "timestamp": "2026-12-27T07:50:53.503Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-rqlite-rqlite-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [rqlite-rqlite-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-24T13:23:57.673Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-27T07:50:53.503Z`  
 > **Learning ID**: `LEARN-EVO-rqlite-rqlite-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rqlite-rqlite-learnings.md`  
 > **Source**: github ([https://github.com/rqlite/rqlite](https://github.com/rqlite/rqlite))  
-> **Source Version**: `198e9459`  
+> **Source Version**: `a20f3d5c`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T13:23:42.819Z  
+> **Timestamp**: 2026-12-27T07:50:40.788Z  
 > **Learning ID**: `learn-github-rqlite-rqlite`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rqlite-rqlite-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rqlite/rqlite](https://github.com/rqlite/rqlite))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T13:23:42.814Z  
+> **Harvest Timestamp**: 2026-12-27T07:50:40.780Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The lightweight, fault-tolerant database built on SQLite. Designed to keep your data highly available with minimal effort.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 18032 stars
+- **Stars / Engagement**: 18037 stars
 
 ---
 
@@ -1033,10 +1033,11 @@ func FileSizeExists(path string) (int64, error) {
 	return stat.Size(), nil
 }
 
-// DirSize returns the total size of all files in the given directory.
+// DirSize sums file sizes in bytes under path. It follows a symlink used
+// as the root directory, but does not follow symlinks within it.
 func DirSize(path string) (int64, error) {
 	var size int64
-	err := filepath.WalkDir(path, func(_ string, d fs.DirEntry, err error) error {
+	err := fs.WalkDir(os.DirFS(path), ".", func(_ string, d fs.DirEntry, err error) error {
 		if err != nil {
 			// If the file doesn't exist, we can ignore it. Snapshot files might
 			// disappear during walking.
@@ -2089,11 +2090,11 @@ func forbiddenUses(file *ast.File, path string) []violation {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3193** (2026-12-23): **Validate TLS cert and key files at startup**
+- **Issue #3215** (2026-12-27): **Block changing the value of `query_only`**
   *Symptoms*: 
 
-- **Issue #3192** (2026-12-23): **Check command line filepaths**
-  *Symptoms*: 
+- **Issue #3212** (2026-12-25): **Verify unique tracking IDs and fourth-node catch-up in the cluster load testing**
+  *Symptoms*: Check tracking IDs on the leader before restarting the cluster. Once the original nodes have recovered, join a fresh node and compare its local reads with the rows saved before the restart.  Assisted-by: OpenAI Codex  
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2110,389 +2111,454 @@ func forbiddenUses(file *ast.File, path string) []violation {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1ffc9375` (2026-12-23)
-**Commit Message**: Fix monitoring chart export, rate window and accessibility issues
+### Incident Patch 1: `a20f3d5c` (2026-12-27)
+**Commit Message**: Block changing the value of `query_only`
 
-Preserve leading gaps and skip uncomputable single baselines on rate charts, widen chart left padding and keep SVG overflow visible so wide Y-axis labels are not clipped on export, format SVG legend readings with tspan spacing, expose live readings in legend buttons without rebuilding their children on each poll, add focus outlines and dialog backdrop dismissal, and expand unit test coverage.
-
-**File**: `http/console/static/css/monitoring.css` (modified, +10/-0)
+**File**: `CHANGELOG.md` (modified, +4/-1)
 ```diff
-@@ -214,6 +214,11 @@
-     color: var(--text);
- }
- 
-+.mon-chart-action:focus-visible {
-+    outline: 2px solid var(--accent);
-+    outline-offset: 2px;
-+}
+@@ -1,8 +1,11 @@
+-## v10.11.1 (unreleased)
++## v10.11.1 (December 26th 2026)
++This release addresses a _moderate_ severity security vulnerability. A user with [query-only permissions](https://rqlite.io/docs/guides/security/) could craft a query that would allow them to create temporary views. The main database would not be affected, but query results for all users could be. If you use rqlite _Permissions_ you should upgrade.
 +
- .mon-chart-menu {
-     position: fixed;
-     z-index: 100;
-@@ -248,6 +253,11 @@
-     color: var(--accent);
- }
+ ### Implementation changes and bug fixes
+ - [PR #3202](https://github.com/rqlite/rqlite/pull/3202): Restore the default snapshot _autoreap_ threshold to 8. Analysis shows it amortized fixed costs better.
+ - [PR #3206](https://github.com/rqlite/rqlite/pull/3206): Explicitly remove clean snapshot file before incremental snapshot. Fixes issue [#3205](https://github.com/rqlite/rqlite/issues/3205). Thanks @JahanzaibMohsin9
+ - [PR #3204](https://github.com/rqlite/rqlite/pull/3204): Optimize WAL compaction.
++- [PR #3125](https://github.com/rqlite/rqlite/pull/3125): Block changing the value of `query_only`. Thanks @0xWaidwerk
+ - [PR #3209](https://github.com/rqlite/rqlite/pull/3209): Add more _Autoreap_ timing information to the Monitoring tab.
  
-+.mon-chart-menu button:focus-visible {
-+    outline: 2px solid var(--accent);
-+    outline-offset: -2px;
-+}
-+
- .mon-chart-action svg,
- .mon-chart-menu svg {
-     width: 1rem;
+ ## v10.11.0 (December 24th 2026)
 ```
 
-**File**: `http/console/static/js/monitoring-export.js` (modified, +10/-5)
+**File**: `db/db_execution_test.go` (modified, +114/-0)
 ```diff
-@@ -52,11 +52,12 @@
-         var height = source.viewBox.baseVal.height;
-         var totalHeight = height + 60 + Math.ceil(card.plot.series.length / 2) * 17;
-         var output = document.createElementNS(source.namespaceURI, "svg");
--        function add(tag, attrs, text) {
-+        function add(tag, attrs, text, parent) {
-             var el = document.createElementNS(source.namespaceURI, tag);
-             Object.keys(attrs).forEach(function (key) { el.setAttribute(key, attrs[key]); });
-             if (text !== undefined) el.textContent = text;
--            output.appendChild(el);
-+            (parent || output).appendChild(el);
-+            return el;
-         }
-         output.setAttribute("viewBox", "0 0 " + width + " " + totalHeight);
-         output.setAttribute("width", width * 2);
-@@ -69,19 +70,23 @@
-         var samples = card.plot.samples;
-         var latest = samples[samples.length - 1];
-         var label = nodeId ? "Node " + nodeId : "rqlite";
--        if (latest) label += " · " + new Date(latest.t).toLocaleString() + " · " + Intl.DateTimeFormat().resolvedOptions().timeZone;
-+        var tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-+        if (latest) label += " · " + new Date(latest.t).toLocaleString() + (tz ? " · " + tz : "");
-         add("text", { x: 15, y: 36, "font-size": 10 }, label);
-         chart.setAttribute("y", 45);
-         chart.setAttribute("width", width);
-         chart.setAttribute("height", height);
-+        chart.setAttribute("overflow", "visible");
-         output.appendChild(chart);
-         var swatches = card.legend.querySelectorAll('[aria-pressed="true"] .mon-swatch');
-         card.plot.series.forEach(function (s, i) {
-             var x = 15 + (i % 2) * width / 2;
-             var y = height + 62 + Math.floor(i / 2) * 17;
-             var value = latest ? format(s.points[s.points.length - 1].v) : "—";
-             add("rect", { x: x, y: y - 8, width: 8, height: 8, rx: 2, fill: getComputedStyle(swatches[i]).backgroundColor });
--            add("text", { x: x + 13, y: y, "font-size": 11 }, s.def.label + "   " + value);
-+            var entry = add("text", { x: x + 13, y: y, "font-size": 11 });
-+            add("tspan", {}, s.def.label, entry);
-+            add("tspan", { dx: 6, "font-weight": 600 }, value, entry);
-         });
-         return new Blob([new XMLSerializer().serializeToString(output)], { type: "image/svg+xml" });
-     }
-@@ -91,7 +96,7 @@
-         link.download = filename;
-         link.href = URL.createObjectURL(blob);
-         link.click();
--        setTimeout(function () { URL.revokeObjectURL(link.href); }, 1000);
-+        setTimeout(function () { URL.revokeObjectURL(link.href); }, 60000);
-     }
- 
-     async function png(blob) {
-```
-
-**File**: `http/console/static/js/monitoring.js` (modified, +42/-26)
-```diff
-@@ -835,7 +835,7 @@
-         var top = bounds.bottom + 4;
-         if (top + chartMenu.offsetHeight > window.innerHeight - 8) top = bounds.top - chartMenu.offsetHeight - 4;
-         chartMenu.style.top = Math.max(8, top) + "px";
--        chartMenu.style.left = Math.max(8, bounds.right - chartMenu.offsetWidth) + "px";
-+        chartMenu.style.left = Math.max(8, Math.min(bounds.right - chartMenu.offsetWidth, window.innerWidth - chartMenu.offsetWidth - 8)) + "px";
-         menuItems[0].focus();
-     }
- 
-@@ -869,6 +869,7 @@
-         document.getElementById(id).addEventListener("click", function () {
-             var card = menuCard;
-             closeChartMenu(true);
-+            if (!card) return;
-             if (id !== "mon-about" && !card.plot.series.length) {
-                 notify("Show a series in the legend before exporting.");
-                 return;
-@@ -959,6 +960,17 @@
-         render();
-     });
- 
-+    [chartDialog, infoDialog].forEach(function (dialog) {
-+        var backdropPressed = false;
-+        dialog.addEventListener("pointerdown", function (event) {
-+            backdropPressed = event.target === dialog;
-+        });
-+        dialog.addEventListener("click", function (event) {
-+            if (backdropPressed && event.target === dialog) dialog.close();
-+            backdropPressed = false;
-+        });
-+    });
-+
-     if (typeof ResizeObserver !== "undefined") {
-         new ResizeObserver(function () {
-             if (chartDialog.open) renderCharts();
-@@ -972,31 +984,39 @@
-             '<div class="mon-chart-desc">' + escapeHTML(def.desc) + '</div>';
- 
-         card.legend.replaceChildren();
--        def.series.forEach(function (series) {
-+        card.legendValues = def.series.map(function (series) {
-             var button = document.createElement("button");
-             button.type = "button";
-             button.className = "mon-legend-item";
--            button.setAttribute("aria-label", series.label);
-+            var swatch = document.createElement("i");
-+            swatch.className = "mon-swatch";
-+            swatch.style.background = series.color;
-+            swatch.setAttribute("aria-hidden", "true");
-+            var label = document.createElement("span");
-+            label.textContent = series.label;
-+            var value = document.createElement("span");
-+            value.className = "mon-legend-val";
-+            button.appendChild(swatch);
-+            button.appendChild(label);
-+            button.appendChild(value);
-             button.addEventListener("click", function () {
-                 if (hiddenSeries.has(series)) hiddenSeries.delete(series);
-                 else hiddenSeries.add(series);
-                 renderCharts();
-             });
-             card.legend.appendChild(button);
-+            return value;
-         });
-     }
- 
-     // Keep controls in place across samples so polling preserves focus.
-     function createChartCard(el, def) {
-         var card = { el: el };
--        ["header", "stage", "legend"].forEach(function (part) {
--            card[part] = document.createElement("div");
--            card[part].className = "mon-chart-" + part;
--            el.appendChild(card[part]);
--        });
-+        card.header = document.createElement("div");
-+        card.header.className = "mon-chart-header";
-+        el.appendChild(card.header);
-         if (def) {
-             el.className = "mon-chart-card";
--            setChartDefinition(card, def);
- 
-             var maximize = document.createElement("button");
-             maximize.type = "button";
-@@ -1021,6 +1041,12 @@
-             el.appendChild(trigger);
-             card.trigger = trigger;
-         }
-+        ["stage", "legend"].forEach(function (part) {
-+            card[part] = document.createElement("div");
-+            card[part].className = "mon-chart-" + part;
-+            el.appendChild(card[part]);
-+        });
-+        if (def) setChartDefinition(card, def);
-         return card;
-     }
- 
-@@ -1039,10 +1065,7 @@
-             button.setAttribute("aria-pressed", String(visible));
-             button.title = (visible ? "Hide " : "Show ") + s.label;
-             var val = points.length ? points[points.length - 1].v : null;
--            button.innerHTML =
--                '<i class="mon-swatch" style="background:' + s.color + '" aria-hidden="true"></i>' +
--                '<span>' + escapeHTML(s.label) + '</span>' +
--                '<span class="mon-legend-val">' + escapeHTML(val !== null ? fmt(val) : "—") + '</span>';
-+            card.legendValues[i].textContent = val !== null ? fmt(val) : "—";
-         });
-         samples = samples.slice(start);
- 
-@@ -1064,7 +1087,7 @@
-             W = stage.clientWidth / scale;
-             H = stage.clientHeight / scale;
-         }
--        var pad = { top: 10, right: 12, bottom: 22, left: 54 };
-+        var pad = { top: 10, right: 12, bottom: 22, left: 64 };
-         var plotW = W - pad.left - pad.right;
-         var plotH = H - pad.top - pad.bottom;
-
-```
-
-**File**: `http/console/tests/monitoring.test.js` (modified, +256/-50)
-```diff
-@@ -15,48 +15,83 @@ const response = (seconds, ...values) => ({
- });
- 
- // Drive the real controller and inspect the rendered cards without a browser.
--function element() {
--    return {
-+function element(tag, doc) {
-+    const el = {
-+        tagName: tag || "",
-         children: [], style: {}, events: {}, attributes: {},
--        clientWidth: 1040, clientHeight: 520,
--        focus() {},
--        getBoundingClientRect() { return { top: 10, bottom: 40, right: 400 }; },
-+        clientWidth: 1040, clientHeight: 520, offsetWidth: 160, offsetHeight: 140,
-+        focus() { if (doc) doc.activeElement = el; },
-+        getBoundingClientRect() { return { left: 0, width: 500, top: 10, bottom: 40, right: 400 }; },
-         showModal() { this.open = true; },
--        close() { this.open = false; this.events.close(); },
-+        close() { this.open = false; this.dispatch("close"); },
-         classList: { contains: () => true },
--        addEventListener(type, fn) { this.events[type] = fn; },
-+        addEventListener(type, fn) { (this.events[type] ||= []).push(fn); },
-+        dispatch(type, event) { (this.events[type] || []).forEach(fn => fn(event)); },
-         querySelectorAll() { return []; },
-         setAttribute(key, value) { this.attributes[key] = value; },
-+        removeAttribute(key) { delete this.attributes[key]; if (key === "src") this.src = ""; },
-         appendChild(child) { this.children.push(child); },
-         insertBefore(child) { this.children.unshift(child); },
--        replaceChildren(fragment) { this.children = fragment ? fragment.children : []; }
-+        replaceChildren(fragment) { this.children = fragment ? fragment.children : []; },
-+        contains(target) { return target === el || el.children.some(c => c.contains && c.contains(target)); }
-     };
-+    return el;
-+}
-+
-+function legendText(button) {
-+    return button.children.map(child => child.textContent || "").filter(Boolean).join(" ");
+@@ -1333,6 +1333,120 @@ func Test_DB_ReadOnlyStatements(t *testing.T) {
+ 	}
  }
  
--async function dashboard(initial, group = "rqlite") {
-+async function dashboard(initial, group = "rqlite", opts = {}) {
-+    const doc = element("document");
-+    doc.getElementById = get;
-+    doc.createElement = tag => element(tag, doc);
-+    doc.createElementNS = (_, tag) => element(tag, doc);
-+    doc.createDocumentFragment = () => element("fragment", doc);
-     const elements = new Map();
-     function get(id) {
--        if (!elements.has(id)) elements.set(id, element());
-+        if (!elements.has(id)) elements.set(id, element(id, doc));
-         return elements.get(id);
-     }
-+    // Simulate <select> rejecting unknown option values as real browsers do.
-+    const validRanges = new Set(["1", "5", "15", "30"]);
-+    let rangeValue = "30";
-+    Object.defineProperty(get("monitoring-range"), "value", {
-+        get: () => rangeValue,
-+        set: v => { rangeValue = validRanges.has(String(v)) ? String(v) : ""; }
-+    });
-     get("mon-chart-menu").querySelectorAll = () => ["mon-csv", "mon-copy", "mon-svg", "mon-about"].map(get);
-+    let active = true;
-+    get("monitoring").classList = { contains: cls => cls === "active" && active };
-     const requests = [];
-     const downloads = [];
-     const timers = [];
-+    const saved = [];
-+    const revokedUrls = [];
-     const replies = [initial];
-     let now = 0;
-+    let urlSeq = 0;
-     const tick = () => new Promise(resolve => setImmediate(resolve));
-+    const win = { ...element("window", doc), innerWidth: 1280, innerHeight: 900 };
-+    const stored = opts.stored !== undefined ? opts.stored : JSON.stringify({ group });
-     vm.runInNewContext(fs.readFileSync(require.resolve("../static/js/monitoring.js"), "utf8"), {
--        window: element(), AbortController, Blob,
-+        window: win, AbortController, Blob,
-+        URL: {
-+            createObjectURL: () => "blob:test-" + (++urlSeq),
-+            revokeObjectURL: url => revokedUrls.push(url)
-+        },
-+        navigator: opts.navigator || {},
-+        ClipboardItem: opts.ClipboardItem || function (items) { this.items = items; },
-         MonitoringExport: {
-             ...monitoringExport,
--            download(blob, name) { downloads.push({ blob, name }); }
-+            download(blob, name) { downloads.push({ blob, name }); },
-+            ...(opts.exportOverrides || {})
-         },
--        document: {
--            ...element(), getElementById: get, createElement: element,
--            createElementNS: element, createDocumentFragment: element
-+        document: doc,
-+        localStorage: {
-+            getItem: () => stored,
-+            setItem: (key, val) => saved.push({ key, val })
-         },
--        localStorage: { getItem: () => JSON.stringify({ group }) },
-         performance: { now: () => now },
-         setTimeout(fn, ms) { timers.push(ms); }, clearTimeout() {},
-         async fetch(url) {
-@@ -67,29 +102,33 @@ async function dashboard(initial, group = "rqlite") {
-     });
-     await tick();
-     return {
--        get, requests, timers, downloads,
-+        get, doc, r
++// Test_DB_QueryOnlyTempView verifies that a read-only connection rejects
++// CREATE TEMP VIEW even after an attempt to change the query_only setting.
++func Test_DB_QueryOnlyTempView(t *testing.T) {
++	db, _ := mustCreateOnDiskDatabaseWAL(t)
++	defer db.Close()
++	mustExecute(db, "CREATE TABLE foo (id INTEGER PRIMARY KEY)")
++	mustExecute(db, "INSERT INTO foo VALUES (1)")
++
++	// Both query_only and the temporary view are local to one connection.
++	const createView = "CREATE TEMP VIEW v AS SELECT id FROM foo"
++	req := &command.Request{Statements: []*command.Statement{
++		{Sql: createView},
++		{Sql: "PRAGMA query_only=0"},
++		{Sql: createView},
++		{Sql: "SELECT id FROM temp.v"},
++	}}
++	rows, err := db.Query(req, false)
++	if err != nil {
++		t.Fatal(err)
++	}
++	if len(rows) != len(req.Statements) {
++		t.Fatalf("expected %d results, got %d", len(req.Statements), len(rows))
++	}
++
++	if rows[1].GetErrorV2().GetSqlite().GetCode() != int32(sqlite3.ErrAuth) {
++		t.Fatalf("expected SQLITE_AUTH for PRAGMA query_only=0, got %s", asJSON(rows[1]))
++	}
++	for _, i := range []int{0, 2} {
++		if rows[i].Error != ErrQueryWrite.Error() {
++			t.Fatalf("statement %d: expected CREATE TEMP VIEW to fail with %v, got %s", i, ErrQueryWrite, asJSON(rows[i]))
++		}
++	}
++
++	if exp, got := `{"error":"no such table: temp.v","error_v2":{"message":"no such table: temp.v","sqlite":{"code":1,"extended_code":1}}}`, asJSON(rows[3]); exp != got {
++		t.Fatalf("expected SELECT on non-existent view to fail, exp %s, got %s", exp, got)
++	}
++}
++
++// Test_DB_QueryOnlyPragma verifies that readers and writers reject all
++// assignments to query_only and still report their original setting.
++func Test_DB_QueryOnlyPragma(t *testing.T) {
++	db, _ := mustCreateOnDiskDatabaseWAL(t)
++	defer db.Close()
++
++	for _, stmt := range []string{
++		"PRAGMA query_only=0",
++		"PRAGMA query_only=1",
++		"pragma QUERY_ONLY = OFF;",
++		"PRAGMA query_only(ON)",
++		`PRAGMA main."query_only" = true`,
++		"PRAGMA temp.query_only('false')",
++		"PRAGMA query_only = ''",
++	} {
++		// Read back the setting in the same request so both statements
++		// run on the same connection.
++		req := &command.Request{Statements: []*command.Statement{
++			{Sql: stmt},
++			{Sql: "PRAGMA query_only", ForceQuery: true},
++		}}
++
++		t.Run(stmt+"/reader", func(t *testing.T) {
++			rows, err := db.Query(req, false)
++			if err != nil {
++				t.Fatal(err)
++			}
++			if len(rows) != 2 || rows[0].GetErrorV2().GetSqlite().GetCode() != int32(sqlite3.ErrAuth) {
++				t.Fatalf("expected SQLITE_AUTH for %s, got %s", stmt, asJSON(rows))
++			}
++			if got := asJSON(rows[1].GetValues()); got != `[[1]]` {
++				t.Fatalf("expected query_only=1, got %s", asJSON(rows[1]))
++			}
++		})
++
++		t.Run(stmt+"/writer", func(t *testing.T) {
++			results, err := db.Execute(req, false)
++			if err != nil {
++				t.Fatal(err)
++			}
++			if len(results) != 2 || results[0].GetE().GetErrorV2().GetSqlite().GetCode() != int32(sqlite3.ErrAuth) {
++				t.Fatalf("expected SQLITE_AUTH for %s, got %s", stmt, asJSON(results))
++			}
++			if got := asJSON(results[1].GetQ().GetValues()); got != `[[0]]` {
++				t.Fatalf("expected query_only=0, got %s", asJSON(results[1]))
++			}
++		})
++	}
++}
++
++func Test_DB_QueryOnlyPragma_Multi(t *testing.T) {
++	db, _ := mustCreateOnDiskDatabaseWAL(t)
++	defer db.Close()
++
++	for _, stmt := range []string{
++		"SELECT 1; ----; PRAGMA query_only=0",
++	} {
++		// Read back the setting in the same request so both statements
++		// run on the same connection.
++		req := &command.Request{Statements: []*command.Statement{
++			{Sql: stmt},
++			{Sql: "PRAGMA query_only", ForceQuery: true},
++		}}
++
++		t.Run(stmt+"/reader", func(t *testing.T) {
++			rows, err := db.Query(req, false)
++			if err != nil {
++				t.Fatal(err)
++			}
++			if exp, got := `[{},{"columns":["query_only"],"types":["integer"],"values":[[1]]}]`, asJSON(rows); exp != got {
++				t.Fatalf("expected %s, got %s", exp, got)
++			}
++		})
++	}
++}
++
+ func Test_DB_WriteOnQueryDatabaseShouldFail(t *testing.T) {
+ 	db, _ := mustCreateOnDiskDatabaseWAL(t)
+ 	defer db.Close()
+```
+
+**File**: `go.mod` (modified, +1/-1)
+```diff
+@@ -14,7 +14,7 @@ require (
+ 	github.com/mkideal/cli v0.2.7
+ 	github.com/mkideal/pkg v0.1.3
+ 	github.com/peterh/liner v1.2.3
+-	github.com/rqlite/go-sqlite3 v1.63.0
++	github.com/rqlite/go-sqlite3 v1.64.0
+ 	github.com/rqlite/raft-boltdb/v2 v2.0.0-20230523104317-c08e70f4de48
+ 	github.com/rqlite/rqlite-disco-clients v0.0.0-20250205044118-8ada2b350099
+ 	github.com/rqlite/sql v0.0.0-20261016220845-5c0832fea6e1
+```
+
+**File**: `go.sum` (modified, +2/-2)
+```diff
+@@ -205,8 +205,8 @@ github.com/prometheus/common v0.9.1/go.mod h1:yhUN8i9wzaXS3w1O07YhxHEBxD+W35wd8b
+ github.com/prometheus/procfs v0.0.0-20181005140218-185b4288413d/go.mod h1:c3At6R/oaqEKCNdg8wHV1ftS6bRYblBhIjjI8uT2IGk=
+ github.com/prometheus/procfs v0.0.2/go.mod h1:TjEm7ze935MbeOT/UhFTIMYKhuLP4wbCsTZCD3I8kEA=
+ github.com/prometheus/procfs v0.0.8/go.mod h1:7Qr8sr6344vo1JqZ6HhLceV9o3AJ1Ff+GxbHq6oeK9A=
+-github.com/rqlite/go-sqlite3 v1.63.0 h1:ldpxBi0Jq2NvM6ptL2Ar0A+EpbNfbgCjuBH/fddEJyU=
+-github.com/rqlite/go-sqlite3 v1.63.0/go.mod h1:XIq9SQymduohsJwPy++jWepF9QJ5gT/S3SkUivYSVZ0=
++github.com/rqlite/go-sqlite3 v1.64.0 h1:P0w4bqEPrO08/79ephdxcEcu9R4G2WtPQ8YKjwMFq/k=
++github.com/rqlite/go-sqlite3 v1.64.0/go.mod h1:XIq9SQymduohsJwPy++jWepF9QJ5gT/S3SkUivYSVZ0=
+ github.com/rqlite/raft-boltdb/v2 v2.0.0-20230523104317-c08e70f4de48 h1:NZ62M+kT0JqhyFUMc8I4SMmfmD4NGJxhb2ePJQXjryc=
+ github.com/rqlite/raft-boltdb/v2 v2.0.0-20230523104317-c08e70f4de48/go.mod h1:CRnsxgy5G8fAf5J+AM0yrsSdxXHKkIYOaq2sm+Q4DYc=
+ github.com/rqlite/rqlite-disco-clients v0.0.0-20250205044118-8ada2b350099 h1:5cqkVLdl6sGJSY3kiF2dqaA3bD+8OS5FUdZqO0BxXLU=
 ```
 
 ---
 
-### Incident Patch 2: `5123d630` (2026-12-23)
-**Commit Message**: Keep .web quiet when the browser starts
+### Incident Patch 2: `b5875c37` (2026-12-26)
+**Commit Message**: Add some ideas for future work
 
-Assisted-by: OpenAI Codex
-
-**File**: `cmd/rqlite/README.md` (modified, +1/-6)
+**File**: `RESEARCH/AUTOREAP_IDEAS.md` (added, +89/-0)
 ```diff
-@@ -83,12 +83,7 @@ $ rqlite -H localhost -p 8493
- localhost:8493>
- ```
- 
--Use `.web` to open the connected node's console in your default browser. If the shell can't launch a browser, you can copy the URL it prints. The browser may ask you to sign in separately.
--
--```
--localhost:8493> .web
--Opening http://localhost:8493/console/ in your browser
--```
-+Use `.web` to open the connected node's console in your default browser. The shell returns to the prompt silently on success. If it can't launch a browser, it prints the URL so you can open it manually. The browser may ask you to sign in separately.
- 
- ## Build
- 
+@@ -0,0 +1,89 @@
++# Speeding up snapshot autoreaping
++
++**Try parallel CRC32C first if checksumming accounts for a significant share of autoreap time.** In a local benchmark with a 513 MiB database, four workers cut the median checksum stage from 132 ms to 71 ms. This approach preserves the existing sidecar format, SQLite durability settings, and reap recovery plan.
++
++## Where the time goes
++
++After a successful snapshot persist, the [background reaper](snapshot/store.go#L789) checks whether the snapshot count has reached the [default threshold of four](snapshot/store.go#L30). Three costs are worth measuring separately.
++
++1. **Waiting for readers.** The autoreap timer starts before the reaper [acquires the exclusive write lock](snapshot/store.go#L810). A follower streaming a snapshot can increase the reported duration while the reaper waits.
++2. **Checkpointing WALs.** The [plan executor](snapshot/plan/executor.go#L73) applies each WAL in order. For each one, [`db.CheckpointRemove`](db/state.go#L469) opens the database, sets `synchronous=FULL`, runs a truncating checkpoint, closes the database, and confirms the WAL is gone.
++3. **Updating the database checksum.** After checkpointing, [`CalcCRC32`](snapshot/plan/executor.go#L171) reads the entire database and writes and syncs its checksum sidecar. A 10 GiB database with 1 MiB of changes still requires a 10 GiB read.
++
++The total also includes scanning snapshots, preparing and persisting the [crash recovery plan](snapshot/DESIGN.md#crash-safety-plan-execute-pattern), updating metadata, and cleaning up directories. The first reap after startup can also pay for [one-time integrity verification](snapshot/store.go#L549) if it has not already run.
++
++## Local benchmark
++
++The benchmark exercised the background reaper with a 513 MiB SQLite database, one full snapshot, and three incremental snapshots. Each WAL updated a separate range of rows. There were no competing snapshot readers. The one-time verification had already run, and the benchmark used the [same setting as rqlited](cmd/rqlited/main.go#L493) to skip the optional SQLite integrity check after consolidation.
++
++Each figure is the median of seven runs per configuration. The baseline and parallel checksum runs were interleaved. WAL sizes are totals across all three files.
++
++| Stage | 3 MiB of WALs | 48 MiB of WALs |
++| --- | ---: | ---: |
++| Checkpointing | 120 ms | 653 ms |
++| CRC32C calculation and sidecar update | 132 ms | 132 ms |
++| **Total autoreap** | **305 ms** | **849 ms** |
++
++The larger WALs made checkpointing the dominant cost. Checksum time stayed roughly constant because the database size stayed the same.
++
++## 1. Parallelize CRC32C
++
++The current [checksum implementation](internal/rsum/crc.go#L217) reads the file sequentially with `io.Copy`. A parallel implementation can divide the stable, checkpointed database into contiguous regions, calculate a CRC32C for each region concurrently, and combine them in file order using the exact length of each region. The result must match the sequential Castagnoli CRC32C byte for byte.
++
++| Metric | Current | Four workers |
++| --- | ---: | ---: |
++| CRC32C calculation and sidecar update, both workloads | 132 ms | 71 ms |
++| Total autoreap, 3 MiB of WALs | 305 ms | 248 ms |
++| Total autoreap, 48 MiB of WALs | 849 ms | 698 ms |
++
++The checksum stage improved by **46%**, saving about **60 ms** in both workloads. Checkpoint timings also varied, particularly for the larger WALs, so the checksum change alone cannot explain the full difference in total duration.
++
++Keep the existing write lock, operation order, sidecar format, and sync points. Bound the worker count and use the sequential path for small files. Any read error or short read must fail the operation before the sidecar is published.
++
++Parallel reads consume more CPU and memory bandwidth and still read every byte. Measure write latency and throughput under representative load before choosing a worker count. The same implementation could also accelerate [`createSnapshotFingerprint`](store/store.go#L3274), which checksums the live database separately.
++
++The snapshot test suite passed with the temporary prototype. Its results matched the sequential checksum across different file sizes, including uneven splits. The benchmark also verified the sidecars and compared each consolidated database's checksum with the live database's checksum. These checks did not include crash injection or production load testing.
++
++## 2. Investigate incremental CRC32C
++
++For workloads that repeatedly update a small part of a large database, caching checksums could eliminate most of the database reread. With 1 MiB regions, a 10 GiB database needs only 40 KiB for the raw CRC32C values, plus bookkeeping.
++
++1. Identify every database region that the pending checkpoints may change.
++2. Run the existing SQLite checkpoints in order.
++3. Recalculate checksums for the affected regions from the resulting database.
++4. Combine all reg
 ```
 
-**File**: `cmd/rqlite/web.go` (modified, +1/-2)
+**File**: `RESEARCH/FSM_SNAPSHOT_OPT.md` (added, +106/-0)
 ```diff
-@@ -46,9 +46,8 @@ func web(out io.Writer, client *httpcl.Client, open func(string) error) error {
- 		return fmt.Errorf("web console at %s returned %s", u, resp.Status)
- 	}
- 
--	fmt.Fprintf(out, "Opening %s in your browser\n", u)
- 	if err := open(u); err != nil {
--		fmt.Fprintf(out, "Could not open a browser: %v\n", err)
-+		fmt.Fprintf(out, "Could not open a browser: %v\n%s\n", err, u)
- 	}
- 	return nil
- }
+@@ -0,0 +1,106 @@
++# Reducing write pauses during FSM snapshots
++
++Incremental snapshots paused Raft applies for **139.91 ms on average** in this
++test. The SQLite checkpoint call and four explicit filesystem syncs accounted
++for **98% of that time**. WAL compaction took only 2.16 ms.
++
++The first optimization worth testing is to defer the durability work in
++[`WALWriter.Close()`](snapshot/staging.go) until persistence, when Raft can
++apply writes again. Moving the entire close off the write path could reduce the
++mean pause to about **108 ms**, assuming other costs stay the same.
++
++## Test window
++
++During the five-minute test, the node handled approximately 12,456 HTTP
++queries and 143 HTTP execute requests per second.
++
++The node completed 34 incremental snapshots with no snapshot or persistence
++failures. The `/metrics/samples` endpoint recorded the latest stage durations
++every 10 seconds. Deduplicating by `store/num_snapshots` yielded **29 distinct
++snapshot timings**. Five snapshots were superseded between samples. The
++analysis excludes the earlier run and the subsequent restart.
++
++## Where the write pause goes
++
++The pause covers the full [`fsmSnapshot()`](store/store.go) call, including
++subscriber synchronization, setup and deferred cleanup. The table uses
++non-overlapping stages. Persistence and sink close happen after applies resume.
++
++| Stage | Mean | Median | Maximum | Share of mean pause |
++|---|---:|---:|---:|---:|
++| SQLite checkpoint call | 85.12 ms | 83.33 ms | 174.45 ms | 60.84% |
++| Raft directory sync | 20.42 ms | 19.48 ms | 32.43 ms | 14.60% |
++| Staged WAL file sync | 16.37 ms | 16.12 ms | 25.87 ms | 11.70% |
++| CRC32 sidecar sync | 14.46 ms | 14.84 ms | 32.26 ms | 10.33% |
++| WAL compaction | 2.16 ms | 2.12 ms | 2.97 ms | 1.54% |
++| Staging directory sync | 0.75 ms | 0.03 ms | 21.18 ms | 0.54% |
++| All remaining work | 0.63 ms | 0.58 ms | 1.46 ms | 0.45% |
++| **Total write pause** | **139.91 ms** | **135.58 ms** | **258.70 ms** | **100%** |
++
++The slowest observed snapshot spent 174.45 ms inside SQLite and 63.83 ms
++closing the staged WAL. The staging directory sync alone took 21.18 ms in
++that snapshot, compared with a median of 0.025 ms.
++
++## Optimization priorities
++
++| Priority | Investigation | Potential reduction in mean pause |
++|---|---|---:|
++| 1 | Defer staged WAL and sidecar syncs to persistence | Up to ~32 ms |
++| 2 | Revisit clean-snapshot fingerprint invalidation | Up to ~20 ms |
++| 3 | Separate SQLite reader contention from disk I/O | Unknown |
++| 4 | Overlap WAL compaction with checkpointing | Up to ~2 ms |
++
++These estimates are upper bounds based on measured stage durations. The first
++two stages together account for about 52 ms per snapshot. Any change must
++preserve crash recovery and the chain of incremental snapshots.
++
++### 1. Defer staged WAL durability work
++
++`WALWriter.Close()` averaged **31.69 ms**, nearly 23% of the write pause.
++Syncing the staged WAL and its CRC32 sidecar consumed 30.82 ms combined.
++Writing the compacted frames averaged only 0.21 ms.
++
++The key question is whether the staged files must already be durable when
++`fsmSnapshot()` returns. A crash before snapshot installation already requires
++recovery from the previous snapshot and the Raft log. Investigate whether
++[`Persist()`](store/fsm.go) can perform the syncs after writes resume.
++
++Before adopting this change, verify that the WAL and sidecar are durable
++before the sink publishes the snapshot. Test crashes at each handoff, sync
++failures, failed persistence, and release without a call to `Persist()`. A
++retry must retain every required WAL or force a full snapshot.
++
++### 2. Revisit fingerprint invalidation
++
++Clearing the snapshot baseline averaged 20.49 ms. Syncing the Raft directory
++after removing `clean_snapshot` accounted for 20.42 ms of that time.
++
++The directory sync makes the marker deletion durable before checkpointing
++changes the database. Any replacement must still prevent fast startup from
++accepting a database that no longer matches the installed snapshot. Keep the
++existing ordering until a replacement has passed crash-recovery tests.
++
++### 3. Isolate the cost inside SQLite
++
++The SQLite checkpoint call was the largest contributor to the pause. Its
++duration had a Pearson correlation of **0.96** with the total pause across
++the 29 observations.
++
++SQLite reported zero busy errors and zero partial checkpoints. A successful
++checkpoint can still spend time waiting for readers. The current timer
++includes those waits, page movement and SQLite's internal filesystem syncs.
++
++Repeat the same write workload with read traffic disabled. Keep the write
++rate, WAL size, snapshot settings and storage comparable. Compare the SQLite
++call duration and total pause across the two runs to estimate how much read
++traffic contributes.
++
++### 4. Deprioritize parallel compaction for this workload
++
++The average source WAL was 5.22 MiB and the compacted WAL averaged 186 KiB.
++Eve
 ```
 
-**File**: `cmd/rqlite/web_test.go` (modified, +5/-2)
+**File**: `RESEARCH/SNAPSHOT_OPT_IDEAS.md` (added, +164/-0)
 ```diff
-@@ -66,8 +66,11 @@ func Test_WebAfterFailover(t *testing.T) {
- 		t.Fatal(err)
- 	}
- 	want := node.URL + "/db/console/"
--	if opened != want || out.String() != "Opening "+want+" in your browser\n" {
--		t.Fatalf("expected only the current node URL %q, opened %q, printed %q", want, opened, out.String())
-+	if opened != want {
-+		t.Fatalf("opened %q, want %q", opened, want)
-+	}
-+	if out.Len() != 0 {
-+		t.Fatalf("expected no output on success, got %q", out.String())
- 	}
- }
- 
+@@ -0,0 +1,164 @@
++# Reducing write pauses during incremental snapshots
++
++Raft stops calling `Apply()` while [`fsmSnapshot()`](store/store.go) runs. It
++can resume applying writes during [`Persist()`](store/fsm.go). The goal is to
++shorten that pause while preserving fast restart, keeping the live WAL small,
++and retaining compact incremental snapshots.
++
++Two changes are worth testing independently. A `FULL` checkpoint followed by
++an immediate attempt to truncate can avoid a 250 ms wait for readers at the
++latest state. Moving staged WAL finalization to `Persist()` shortened the
++simulated pause by about 30–35% on a local SSD. The measurements below cover
++different parts of the snapshot path and their savings cannot be added.
++
++## Constraints
++
++- The snapshot store must reconstruct exactly the state at the snapshot's
++  Raft index before Raft can discard the corresponding log entries.
++- Fast restart depends on the main SQLite file matching the newest snapshot.
++  The [fingerprint](store/file_fingerprint.go) records its modification time,
++  size, CRC32, index and term. Startup removes the live WAL and SHM files even
++  when it skips restore. The binary backup path also relies on a checkpointed
++  main file.
++- If Raft skips persistence, the next incremental snapshot must include any
++  changes already checkpointed out of the WAL. On process restart, rqlite
++  discards the staging directory and relies on the snapshot store and Raft log.
++
++See [DB checkpointing](db/DESIGN.md#checkpointing),
++[Store snapshot orchestration](store/DESIGN.md#snapshot-orchestration),
++[WAL staging](snapshot/DESIGN.md#wal-staging) and
++[Taking control of the SQLite WAL](https://philipotoole.com/taking-control-of-the-sqlite-wal/).
++
++## 1. Wait for a complete checkpoint, then try truncation without waiting
++
++SQLite distinguishes copying committed pages into the main database from
++making the WAL available for reuse. A reader at the latest state can allow
++the first operation while preventing the second.
++
++| Checkpoint mode | Waits for readers at older states | Waits for readers using the latest WAL state |
++| --- | --- | --- |
++| `PASSIVE` | No | No |
++| `FULL` | Yes | No |
++| `RESTART` | Yes | Yes |
++| `TRUNCATE` | Yes | Yes |
++
++The [SQLite checkpoint API](https://sqlite.org/c3ref/wal_checkpoint_v2.html)
++documents these guarantees. A successful `FULL` checkpoint copies all frames
++and syncs the database. Checkpoint mode and `PRAGMA synchronous` are separate
++settings. Keep `synchronous=FULL` throughout both operations.
++
++For incremental snapshots, change [CheckpointManager](db/checkpoint_manager.go)
++to use the following sequence while writes are still excluded.
++
++1. Compact the WAL and record its generation as today.
++2. Request `FULL` with the current 250 ms busy timeout. If readers prevent
++   complete backfill, preserve the existing retry behavior. Check for errors
++   and valid frame counts before treating any result as complete.
++3. After a successful `FULL`, save the frame count. On the same writer,
++   disable the busy handler, try `TRUNCATE`, and restore the busy timeout.
++4. On success, clear the reset watch. If truncation is busy after the complete
++   checkpoint, arm [WALResetWatch](db/wal_reset_watch.go) with the saved salts
++   and frame count. Handle other failures explicitly.
++
++The driver already exposes `CheckpointFull`. The [connection wrapper](db/conn.go)
++would need to accept it. Passing zero to [DB.CheckpointWithTimeout](db/db.go)
++leaves the connection's existing timeout unchanged. Explicitly set the
++[SQLite busy timeout](https://sqlite.org/c3ref/busy_timeout.html) to zero for
++the truncation attempt. This removes lock retries. Disk I/O can still take time.
++
++### Checkpoint experiment
++
++Ten transactions updated the same 102 rows, producing 1,020 frames with
++4,096-byte pages. A reader established its snapshot with a SELECT after
++transaction five or ten and held it through the checkpoint. Each cell is the
++median of six trials with alternating mode order. Times cover checkpoint calls
++and the temporary busy timeout change.
++
++| Reader | Current TRUNCATE | FULL then try TRUNCATE |
++| --- | ---: | ---: |
++| None | 63.34 ms | 64.18 ms |
++| Latest state | 313.44 ms | 66.14 ms |
++| Older state | 297.27 ms | 297.21 ms |
++
++With a latest-state reader, both paths moved all frames and left the WAL in
++place. The proposed sequence saved about 247 ms. The older reader prevented
++complete backfill in both cases. For complete checkpoints, the experiment
++also replayed a subsequent incremental change and compared the resulting
++database byte for byte with the checkpointed source. The latest reader was
++released either before or after the next write.
++
++Under sustained read traffic, track WAL growth, generation changes and
++repeated WAL-size snapshot triggers. An untruncated WAL can contain frames
++already included in a snapshot. SQLite documents how [WAL resets change the
++salts](https://www.sqlite.org/fil
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3193** (2026-12-23): Validate TLS cert and key files at startup (@otoolep)
-- **PR #3192** (2026-12-23): Check command line filepaths (@otoolep)
-- **PR #3191** (2026-12-23): Enable OTLP metrics export from the rqlited command line (@otoolep)
-- **PR #3190** (2026-12-23): Report OTLP metric export health in node status (@otoolep)
-- **PR #3189** (2026-12-23): Export registered metric sources through the OTLP bridge (@otoolep)
-- **PR #3188** (2026-12-23): Collect registered metrics and source readings through metrics.Collect (@otoolep)
+- **PR #3215** (2026-12-27): Block changing the value of `query_only` (@otoolep)
+- **PR #3212** (2026-12-25): Verify unique tracking IDs and fourth-node catch-up in the cluster load testing (@otoolep)
+- **PR #3211** (2026-12-25): Add end-to-end load test (@otoolep)
+- **PR #3209** (2026-12-25): Add Autoreap timing to Monitoring tab (@otoolep)
+- **PR #3208** (2026-12-25): Unit test WAL reader at checksum level (@otoolep)
+- **PR #3206** (2026-12-25): Remove clean snapshot file before incremental snapshot (@otoolep)
 
 ---
 
@@ -2512,40 +2578,34 @@ Assisted-by: OpenAI Codex
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. monitoring chart export, rate window and accessibility issues
+## X. Block changing the value of `query_only`
 
 **RULE**:
-When implementing operations in `http/console/static/css/monitoring.css`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rqlite/rqlite. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rqlite/rqlite. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1ffc9375`: monitoring chart export, rate window and accessibility issues. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a20f3d5c`: Block changing the value of `query_only`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `http/console/static/css/monitoring.css`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-.mon-chart-action:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-}
+## v10.11.1 (December 26th 2026)
+This release addresses a _moderate_ severity security vulnerability. A user with [query-only permissions](https://rqlite.io/docs/guides/security/) could craft a query that would allow them to create temporary views. The main database would not be affected, but query results for all users could be. If you use rqlite _Permissions_ you should upgrade.
 
-.mon-chart-menu button:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: -2px;
-}
-
+- [PR #3125](https://github.com/rqlite/rqlite/pull/3125): Block changing the value of `query_only`. Thanks @0xWaidwerk
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+## v10.11.1 (unreleased)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1ffc9375` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a20f3d5c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

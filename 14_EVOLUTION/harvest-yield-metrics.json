@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T07:33:40.248Z",
-  "total_cycles_completed": 20783,
-  "total_learnings_persisted": 20783,
+  "last_updated": "2026-12-27T07:50:42.258Z",
+  "total_cycles_completed": 20785,
+  "total_learnings_persisted": 20785,
   "total_rules_promoted": 17447,
   "history": [
-    {
-      "timestamp": "2026-12-26T05:34:56.818Z",
-      "repository": "actions/actions-runner-controller",
-      "learningId": "learn-github-actions-actions-runner-controller",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-26T05:50:57.173Z",
-      "repository": "dragonflydb/dragonfly",
-      "learningId": "learn-github-dragonflydb-dragonfly",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-26T06:25:59.281Z",
       "repository": "ClickHouse/ClickHouse",
@@ -1403,6 +1389,20 @@
       "repository": "apache/shardingsphere",
       "learningId": "learn-github-apache-shardingsphere",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T07:50:28.714Z",
+      "repository": "Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
+      "learningId": "learn-huggingface-infatoshi-glm-5-3-uncensored-exl3-3-0bpw",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T07:50:42.258Z",
+      "repository": "rqlite/rqlite",
+      "learningId": "learn-github-rqlite-rqlite",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]
