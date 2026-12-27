@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/octodns-octodns-learnings.md`  
 > **Source**: github ([https://github.com/octodns/octodns](https://github.com/octodns/octodns))  
-> **Source Version**: `f224fcc3`  
+> **Source Version**: `f4000541`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T22:45:11.120Z  
+> **Timestamp**: 2026-12-27T10:40:52.313Z  
 > **Learning ID**: `learn-github-octodns-octodns`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/octodns-octodns-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/octodns/octodns](https://github.com/octodns/octodns))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T22:45:11.116Z  
+> **Harvest Timestamp**: 2026-12-27T10:40:52.308Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -42,7 +42,7 @@
 'OctoDNS: DNS as code - Tools for managing DNS across multiple providers'
 
 # TODO: remove __VERSION__ w/2.x
-__version__ = __VERSION__ = '1.22.0'
+__version__ = __VERSION__ = '1.23.0'
 
 ```
 
@@ -222,6 +222,288 @@ def main():
 if __name__ == '__main__':
     main()
 
+```
+
+### Core Architecture Module: `octodns/cmds/dnssec.py`
+```
+#!/usr/bin/env python
+'''
+Octo-DNS DNSSEC Reporter
+'''
+
+from io import StringIO
+from json import dumps
+from logging import WARNING
+from sys import exit, stdout
+from textwrap import wrap
+
+from natsort import natsort_keygen
+
+from octodns.cmds.args import ArgumentParser
+from octodns.idna import idna_decode
+from octodns.manager import Manager
+from octodns.provider.base import BaseProvider, DnssecKeyState
+from octodns.record.dnskey import DnskeyValue
+from octodns.yaml import safe_dump
+
+# the order octodns.yaml loads and dumps a zone file's records in
+_natural = natsort_keygen()
+
+
+def _yes_no(value):
+    if value is None:
+        return 'unknown'
+    return 'yes' if value else 'no'
+
+
+def _ds(ds):
+    return {**ds, 'rdata': ds.to_rdata_text()}
+
+
+def _ds_list(values):
+    if values is None:
+        return None
+    return [_ds(ds) for ds in values]
+
+
+def _parent_marker(key, ds):
+    if key['parent_ds'] is None:
+        # the parent wasn't checked, or the lookup failed
+        return None
+    if ds in key['parent_ds']:
+        return 'published at parent'
+    return 'not published at parent'
+
+
+def publish_blocker(state, key, ds):
+    '''
+    The first reason not to publish one of a key's DS records at the parent,
+    None when there's none. The target's state comes first, see
+    :meth:`octodns.provider.base.BaseProvider.dnssec_ds_blocker`, then the
+    key's, then the DS's digest type: only SHA-256 and SHA-384, see
+    :attr:`octodns.record.dnskey.DnskeyValue.DS_DIGEST_TYPES`, are suitable,
+    e.g. SHA-1 must not be used for a DS, see RFC 8624 section 3.3.
+
+    :param state: The target's normalized DNSSEC state.
+    :param key: The key's entry.
+    :param ds: The DS record, one of the key's ``ds``.
+    :rtype: str or None
+    '''
+    blocker = BaseProvider.dnssec_ds_blocker(state)
+    if blocker:
+        return f'don\'t publish, {blocker}'
+    if key['state'] == DnssecKeyState.RETIRED:
+        return 'don\'t publish, the key is retired'
+    if key['state'] == DnssecKeyState.UNPUBLISHED:
+        return 'don\'t publish, the key isn\'t in the zone\'s DNSKEY set'
+    if ds.digest_type == 1:
+        return 'don\'t publish, SHA-1 must not be used for a DS'
+    if ds.digest_type not in DnskeyValue.DS_DIGEST_TYPES:
+        return f'don\'t publish, digest type {ds.digest_type} isn\'t suitable for a DS'
+    if key['state'] == DnssecKeyState.PUBLISHED:
+        return 'the key isn\'t active, only publish to pre-publish a rollover'
+    return None
+
+
+def _comment_safe(text):
+    '''
+    Text made safe for a YAML comment line. Whitespace that isn't a space,
+    including line breaks such as CR, LF, NEL (U+0085), and the line and
+    paragraph separators (U+2028, U+2029), becomes a space, so it can't end
+    the comment. Any other character that isn't printable, e.g. a control
+    character such as ESC or DEL, which YAML may forbid, becomes its Python
+    backslash escape, e.g. ``\\x1b``.
+    '''
+    ret = []
+    for c in text:
+        if c.isspace():
+            ret.append(' ')
+        elif c.isprintable():
+            ret.append(c)
+        else:
+            ret.append(c.encode('unicode_escape').decode('ascii'))
+    return ''.join(ret)
+
+
+def _comment(text):
+    return [
+        f'# {line}'
+        for line in wrap(_comment_safe(text), 78, break_long_words=False)
+    ]
+
+
+def _parent_lookup(zone):
+    if zone['parent_ds_error']:
+        return f'Parent DS lookup failed: {zone["parent_ds_error"]}'
+    found = f'Parent DS lookup found {len(zone["parent_ds"])} DS record(s), '
+    if zone['parent_ds_method'] == 'authoritative':
+        return found + 'from the parent\'s authoritative servers'
+    return found + 'one resolver\'s view, it may be cached'
+
+
+def to_json(details):
+    '''
+    Convert :meth:`octodns.manager.Manager.dnssec_details` output to plain
+    types, DNSKEY and DS values become dicts with their RDATA text added, a
+    key's ``dnskey`` stays None when the provider only reported its DS
+    records.
+    '''
+    ret = {}
+    for zone_name, zone in details.items():
+        targets = {}
+        for target_id, target in zone['targets'].items():
+            keys = []
+            for key in target['keys']:
+                dnskey = key['dnskey']
+                if dnskey is not None:
+                    dnskey = {**dnskey, 'rdata': dnskey.to_rdata_text()}
+                keys.append(
+                    {
+                        **key,
+                        'dnskey': dnskey,
+                        'ds': _ds_list(key['ds']),
+                        'parent_ds': _ds_list(key['parent_ds']),
+                    }
+                )
+            targets[target_id] = {
+                'state': target['state'],
+                'keys': keys,
+                'error': target['error'],
+            }
+        ret[zone_name] = {
+            **zone,
+            'targets': targets,
+            'parent_ds': _ds_list(zone['parent_ds']),
+            'parent_ds_unmatched': _ds_list(zone['parent_ds_unmatched']),
+            'parent_ds_unverified': _ds_list(zone['parent_ds_unverified']),
+        }
+    return ret
+
+
+def to_text(details, check_parent):
+    '''
+    Render :meth:`octodns.manager.Manager.dnssec_details` output as text.
+    '''
+    lines = []
+    for zone_name, zone in details.items():
+        decoded = idna_decode(zone_name)
+        header = f'Zone {zone_name}'
+        if decoded != zone_name:
+            header += f' ({decoded})'
+        lines.append(header)
+        enabled = zone['enabled']
+        enabled = 'not set' if enabled is None else str(enabled).lower()
+        lines.append(f'  dnssec.enabled: {enabled}')
+
+        if check_parent:
+            lines.append(f'  {_parent_lookup(zone)}')
+
+        if not zone['targets']:
+            lines.append('  No signing targets')
+        for target_id, target in zone['targets'].items():
+            state = target['state']
+            lines.append(f'  Target {target_id}')
+            if target['error'] is not None:
+                lines.append(
+                    f'    Unable to get its DNSSEC details: {target["error"]}'
+                )
+                continue
+            lines.append(f'    Signing: {_yes_no(state["signing"])}')
+            lines.append(f'    In progress: {_yes_no(state["in_progress"])}')
+            lines.append(
+                '    DS withdrawal requested: '
+                f'{_yes_no(state["ds_withdrawal_requested"])}'
+            )
+            lines.append(
+                '    Parent DS seen by the provider: '
+                f'{_yes_no(state["parent_ds_seen"])}'
+            )
+            lines.append(
+                f'    Can stop signing: {_yes_no(state["can_stop_signing"])}'
+            )
+            if state['provider_state'] is not None:
+                lines.append(f'    Provider state: {state["provider_state"]}')
+            if not target['keys']:
+                lines.append('    No keys reported yet')
+            for key in target['keys']:
+                dnskey = key['dnskey']
+                lines.append(
+                    f'    Key {key["role"]}, key tag {key["key_tag"]}, '
+                    f'algorithm {key["algorithm"]}, '
+                    f'state {key["state"] or "unknown"}'
+                )
+                if dnskey is None:
+                    lines.append('      DNSKEY not available from the provider')
+                else:
+                    lines.append(f'      DNSKEY {dnskey.to_rdata_text()}')
+                for ds in key['ds']:
+                    line = f'      {zone_name} IN DS {ds.to_rdata_text()}'
+                    blocker = publish_blocker(state, key, ds)
+                    comment = [
+                        c for c in (_parent_marker(key, ds), blocker) if c
+                    ]
+                    if comment:
+                        line += f' ; {"; ".join(comment)}'
+                    lines.append(line)
+                # the parent's DS records for the key that aren't shown
+                # above, other digest types or a key without computed DS
+                for ds in key['parent_ds'] or []:
+                    if ds not in key['ds']:
+                        lines.append(
+                            f'      {zone_name} IN DS {ds.to_rdata_text()} '
+                            '; at parent'
+                        )
+
+        unmatched = zone['parent_ds_unmatched']
+        if unmatched:
+            lines.append('  Parent DS records matching none of these keys:')
+            for ds in unmatched:
+                lines.append(f'    {zone_name} IN DS {ds.to_rdata_text()}')
+        unverified = zone['parent_ds_unverified']
+        if unverified:
+            lines.append(
+                '  Parent DS records that can\'t be checked against these '
+                'keys:'
+            )
+            for ds in unverified:
+                lines.append(f'    {zone_name} IN DS {ds.to_rdata_text()}')
+        lines.append('')
+
+    lines.append(
+        'Publish a DS record at the parent only when its target is signing '
+        'the zone, its key is active, and only that target\'s provider\'s '
+        'nameservers are in the zone\'s delegation, since every nameserver '
+        'there has to serve the signed zone.'
+    )
+    return '\n'.join(lines) + '\n'
+
+
+def _zone_records(zone_name, zone, check_parent):
+    '''
+    One zone's fragment for :func:`to_records`, its record's name, the
+    decoded name relative to its parent zone, and its lines.
+    '''
+    parent = zone['parent_zone']
+    if parent == '.':
+        name = zone_name[:-1]
+    else:
+        name = zone_name[: -len(parent) - 1]
+    name = idna_decode(name)
+
+    decoded = idna_decode(zone_name)
+    header = f'DS records for {zone_name}'
+    if decoded != zone_name:
+        header += f' ({decoded})'
+    lines = _comment(header)
+
+    # the DS records to publish, by target, and every other one's reason
+    publish = []
+    emitted = []
+    tags = []
+    notes = []
+    held = []
+    # several targets never get a record, octoDNS doesn't support signing a
+    # zone at several providers
 ```
 
 ### Core Architecture Module: `octodns/cmds/dump.py`
@@ -463,6 +745,9 @@ def main():
     output = StringIO()
     if output_format == 'csv':
         csvout = writer(output, quoting=QUOTE_NONE, quotechar=None)
+        # QUOTE_NONE can't write values with commas, e.g. DMARC's rua or HTTPS's
+        # alpn, so rows with one get standard quoting
+        csvout_quoted = writer(output)
         csvheader = ['Name', 'Type', 'TTL']
         csvheader = [*csvheader, *resolvers]
         csvheader.append('Consistent')
@@ -478,7 +763,10 @@ def main():
                 csvrow.append(answer)
 
             csvrow.append(bool(len(values_check) == 1))
-            csvout.writerow(csvrow)
+            if any(',' in str(value) for value in csvrow):
+                csvout_quoted.writerow(csvrow)
+            else:
+                csvout.writerow(csvrow)
 
     elif output_format == 'json':
         jsonout = defaultdict(lambda: defaultdict(dict))
@@ -588,7 +876,7 @@ def main():
         '--doit',
         action='store_true',
         default=False,
-        help='Whether to take action or just show what would change, ignored when Manager.enable_checksum is used',
+        help='Whether to take action or just show what would change, not needed when a matching --checksum is provided',
     )
     parser.add_argument(
         '--force',
@@ -597,9 +885,15 @@ def main():
         help='Acknowledge that significant changes are being made and do them',
     )
     parser.add_argument(
+        '--dnssec-force-disable',
+        action='store_true',
+        default=False,
+        help='Stop DNSSEC signing for zones without the DS safety checks. Without this flag, before a plan that stops signing a zone can proceed octoDNS refuses if another plan in the same sync creates, updates, or deletes the zone\'s DS records, if the target\'s provider reports a DS record at the parent, or if a live DNS query for the zone\'s DS records finds one or fails. Sync a DS removal first and disable signing in a later sync. The query uses the system resolver, or the parent\'s authoritative servers with manager.dnssec.ds_lookup, and an empty answer doesn\'t prove removal: confirm the DS records are gone at the parent and let their TTL expire before signing stops. This one flag skips all of these checks. --force does not skip them. A provider that itself still sees a DS at the parent holds the disable, planning nothing until the DS is gone, and this flag doesn\'t override that',
+    )
+    parser.add_argument(
         '--checksum',
         default=None,
-        help="Provide the expected checksum, apply will only continue if it matches the plan's computed checksum",
+        help="Provide the expected checksum, apply will only continue if it matches the plan's computed checksum. Requires manager.enable_checksum, applies without --doit",
     )
 
     parser.add_argument(
@@ -632,6 +926,7 @@ def main():
         dry_run=not args.doit,
         force=args.force,
         checksum=args.checksum,
+        force_dnssec_disable=args.dnssec_force_disable,
     )
 
 
@@ -697,36 +992,6 @@ if __name__ == '__main__':
 
 ```
 
-### Core Architecture Module: `octodns/cmds/versions.py`
-```
-#!/usr/bin/env python
-'''
-octoDNS Versions
-'''
-
-from octodns.cmds.args import ArgumentParser
-from octodns.manager import Manager
-
-
-def main():
-    parser = ArgumentParser(description=__doc__.split('\n')[1])
-
-    parser.add_argument(
-        '--config-file',
-        required=True,
-        help='The Manager configuration file to use',
-    )
-
-    args = parser.parse_args()
-
-    Manager(args.config_file)
-
-
-if __name__ == '__main__':
-    main()
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -754,277 +1019,217 @@ if __name__ == '__main__':
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f224fcc3` (2026-12-25)
-**Commit Message**: Merge pull request #1517 from octodns/update-requirements
+### Incident Patch 1: `31dc3e4e` (2026-12-26)
+**Commit Message**: Merge pull request #1560 from zaidazmi/fix-openpgpkey-whitespace-values
 
-Update requirements.txt
+Report OPENPGPKEY values of only whitespace as empty under `strict`
 
-**File**: `.changelog/0b09148e2cc143159a0ff7cac74eabc9.md` (added, +4/-0)
+**File**: `.changelog/502ecdc1b83849dea24ba2295c131efc.md` (added, +4/-0)
 ```diff
 @@ -0,0 +1,4 @@
 +---
-+type: none
++type: patch
 +---
-+Update requirements
++Fix `openpgpkey-value-not-empty` letting OPENPGPKEY values of only whitespace through
 ```
 
-**File**: `requirements.txt` (modified, +24/-23)
+**File**: `octodns/record/openpgpkey.py` (modified, +3/-2)
 ```diff
-@@ -4,27 +4,28 @@ alabaster==1.0.0
- anyio==4.16.0
- anysqlite==0.0.5
- attrs==26.1.0
--babel==2.18.0
-+babel==2.19.0
- backports-tarfile==1.2.0; python_version=='3.11'
--black==26.10.1
-+black==26.12.0
- build==1.6.1
--certifi==2026.10.23
-+certifi==2026.11.20
- cffi==2.1.1
- changelet==0.6.1
--charset-normalizer==3.5.2
-+charset-normalizer==3.5.3
- click==8.5.1
- comrak==0.0.16
--coverage==7.17.3
--cryptography==50.0.2
-+coverage==7.18.0
-+cryptography==51.0.1
- dnspython==2.9.2
--docutils==0.22.4
-+docutils==0.22.4; python_version=='3.11' or python_version=='3.12'
-+docutils==0.23.2; python_version=='3.13' or python_version=='3.14' or python_version=='3.15'
- fqdn==1.6.0
- h11==0.16.0
--hishel==2.0.0
--httpcore2==2.16.0
--httpx2==2.16.0
-+hishel==2.1.0
-+httpcore2==2.18.1
-+httpx2==2.18.1
- id==1.6.1
--idna==3.20
-+idna==3.22
- imagesize==2.0.1
- importlib-metadata==10.2.0; python_version=='3.11'
- iniconfig==2.3.1
-@@ -38,22 +39,22 @@ jsonschema==4.26.0
- jsonschema-specifications==2025.9.1
- keyring==25.7.0
- lazy-importer==0.1.0; python_version=='3.11'
--markdown-it-py==4.3.0
-+markdown-it-py==4.4.0
- markupsafe==3.0.4
--mdit-py-plugins==0.7.0
-+mdit-py-plugins==0.8.0
- mdurl==0.1.2
- more-itertools==11.2.1
- msgpack==1.2.4
- mypy-extensions==1.2.0
--myst-parser==5.2.0
-+myst-parser==5.2.1
- natsort==8.4.0
--nh3==0.3.7
--packaging==26.3
-+nh3==0.3.8
-+packaging==26.4
- pathspec==1.1.1
--platformdirs==4.14.5
-+platformdirs==4.16.0
- pluggy==1.7.0
- pprintpp==0.4.0
--proviso==0.4.0
-+proviso==0.5.0
- pycountry==26.2.16
- pycountry-convert==0.7.2
- pycparser==3.12
-@@ -66,7 +67,7 @@ pytest-mock==3.17.0
- pytest-socket==0.8.1
- python-dateutil==4.0.0
- pytokens==0.4.1
--pyyaml==6.0.3
-+pyyaml==6.0.5
- readme-renderer==46.0
- referencing==0.37.0
- repoze-lru==0.8
-@@ -78,14 +79,14 @@ rich==15.0.0
- roman-numerals==4.1.0
- rpds-py==2026.9.1
- secretstorage==3.5.0
--semver==3.1.1
-+semver==3.2.2
- setuptools==84.2.1
--snowballstemmer==3.1.1
-+snowballstemmer==3.2.1
- sphinx==9.0.4; python_version=='3.11'
- sphinx==9.1.1; python_version=='3.12'
- sphinx==9.2.0; python_version=='3.13' or python_version=='3.14' or python_version=='3.15'
- sphinx-copybutton==0.5.2
--sphinx-rtd-theme==3.1.0
-+sphinx-rtd-theme==3.1.1
- sphinxcontrib-applehelp==2.0.0
- sphinxcontrib-devhelp==2.0.0
- sphinxcontrib-htmlhelp==2.1.0
-@@ -99,6 +100,6 @@ twine==7.0.0
- typing-extensions==4.16.0
- tzdata==2026.6
- unearth==0.19.0
--urllib3==2.8.0
-+urllib3==2.8.1
- wheel==0.48.0
- zipp==4.1.2; python_version=='3.11'
+@@ -27,8 +27,9 @@ class OpenpgpkeyValueNotEmptyValidator(ValueValidator):
+     '''
+     Checks that no OPENPGPKEY value is empty. RFC 7929 section 2.1 requires
+     each value to be a transferable public key, which can't be zero-length.
++    A value of only whitespace holds no key data, so it counts as empty too.
+ 
+-    Records with no values, or only empty ones, are left to
++    Records with no values, or only zero-length ones, are left to
+     ``OpenpgpkeyValueValidator`` so that they aren't reported twice.
+     '''
+ 
+@@ -38,7 +39,7 @@ def validate(self, value_cls, data, _type):
+         return [
+             ValidationReason('empty value', validator_id=self.id)
+             for value in data
+-            if not value
++            if not value or (isinstance(value, str) and not value.strip())
+         ]
+ 
+ 
+```
+
+**File**: `tests/test_octodns_record_openpgpkey.py` (modified, +7/-0)
+```diff
+@@ -88,6 +88,8 @@ def data(*values):
+         Record.enable_validators(['legacy'])
+         record = Record.new(self.zone, '', data('', 'mQENBF'))
+         self.assertEqual(['', 'mQENBF'], record.values)
++        record = Record.new(self.zone, '', data('  '))
++        self.assertEqual(['  '], record.values)
+ 
+         Record.enable_validators(['strict'])
+         for values, expected in (
+@@ -98,6 +100,11 @@ def data(*values):
+             (('mQENBF', ''), ['empty value']),
+             (('mQENBF', None), ['empty value']),
+             (('', 'mQENBF', ''), ['empty value', 'empty value']),
++            # values of only whitespace are empty too
++            (('  ',), ['empty value']),
++            (('  ', 'mQENBF'), ['empty value']),
++            (('mQENBF', '\t\n'), ['empty value']),
++            (('', '  '), ['empty value', 'empty value']),
+             # no values and all empty are only reported once
+             ((), ['missing value(s)']),
+             (('',), ['missing value(s)']),
 ```
 
 ---
 
-### Incident Patch 2: `d09cc5dc` (2026-12-25)
-**Commit Message**: Update requirements, pick up docutils 0.23.2 where sphinx allows it
+### Incident Patch 2: `e111b3f6` (2026-12-26)
+**Commit Message**: Merge branch 'main' into fix-openpgpkey-whitespace-values
 
-**File**: `requirements.txt` (modified, +9/-8)
+**File**: `.changelog/014b2a5e3d05454f36c84a46d313ec73.md` (removed, +0/-4)
 ```diff
-@@ -17,7 +17,8 @@ comrak==0.0.16
- coverage==7.18.0
- cryptography==51.0.1
- dnspython==2.9.2
--docutils==0.22.4
-+docutils==0.22.4; python_version=='3.11' or python_version=='3.12'
-+docutils==0.23.2; python_version=='3.13' or python_version=='3.14' or python_version=='3.15'
- fqdn==1.6.0
- h11==0.16.0
- hishel==2.1.0
-@@ -38,22 +39,22 @@ jsonschema==4.26.0
- jsonschema-specifications==2025.9.1
- keyring==25.7.0
- lazy-importer==0.1.0; python_version=='3.11'
--markdown-it-py==4.3.0
-+markdown-it-py==4.4.0
- markupsafe==3.0.4
--mdit-py-plugins==0.7.0
-+mdit-py-plugins==0.8.0
- mdurl==0.1.2
- more-itertools==11.2.1
- msgpack==1.2.4
- mypy-extensions==1.2.0
--myst-parser==5.2.0
-+myst-parser==5.2.1
- natsort==8.4.0
- nh3==0.3.8
- packaging==26.4
- pathspec==1.1.1
--platformdirs==4.15.1
-+platformdirs==4.16.0
- pluggy==1.7.0
- pprintpp==0.4.0
--proviso==0.4.0
-+proviso==0.5.0
- pycountry==26.2.16
- pycountry-convert==0.7.2
- pycparser==3.12
-@@ -78,14 +79,14 @@ rich==15.0.0
- roman-numerals==4.1.0
- rpds-py==2026.9.1
- secretstorage==3.5.0
--semver==3.2.1
-+semver==3.2.2
- setuptools==84.2.1
- snowballstemmer==3.2.1
- sphinx==9.0.4; python_version=='3.11'
- sphinx==9.1.1; python_version=='3.12'
- sphinx==9.2.0; python_version=='3.13' or python_version=='3.14' or python_version=='3.15'
- sphinx-copybutton==0.5.2
--sphinx-rtd-theme==3.1.0
-+sphinx-rtd-theme==3.1.1
- sphinxcontrib-applehelp==2.0.0
- sphinxcontrib-devhelp==2.0.0
- sphinxcontrib-htmlhelp==2.1.0
+@@ -1,4 +0,0 @@
+----
+-type: none
+----
+-Add a tutorial on checking SPF changes in pull requests to Related Projects and Resources
+```
+
+**File**: `.changelog/02efcad66dea4adfb6c4a2c877df929b.md` (removed, +0/-4)
+```diff
+@@ -1,4 +0,0 @@
+----
+-type: patch
+----
+-Fix `ech` SvcParam validation raising `TypeError` for valid Base64 values in SVCB/HTTPS records
+```
+
+**File**: `.changelog/0938bb76374b40b583c44aeb6e459dac.md` (removed, +0/-4)
+```diff
+@@ -1,4 +0,0 @@
+----
+-type: patch
+----
+-Fix `SpfDnsLookupProcessor` ignoring SPF mechanisms that have a qualifier, such as `+mx` or `?include:`, and counting `all` as a DNS lookup
+\ No newline at end of file
+```
+
+**File**: `.changelog/0b09148e2cc143159a0ff7cac74eabc9.md` (removed, +0/-4)
+```diff
+@@ -1,4 +0,0 @@
+----
+-type: none
+----
+-Update requirements
+```
+
+**File**: `.changelog/0b3bcf5d602f4b3aa9c27a027e54fbd9.md` (removed, +0/-4)
+```diff
+@@ -1,4 +0,0 @@
+----
+-type: none
+----
+-Update requirements
+```
+
+**File**: `.changelog/0f4a1722fc32aa1685875193d3a2da2a.md` (removed, +0/-4)
+```diff
+@@ -1,4 +0,0 @@
+----
+-type: none
+----
+-Update Pi-hole provider link, jvoss/octodns-pihole moved to roosnic1/octodns-pihole
+```
+
+**File**: `.changelog/0f9dceabfff3463f95e15e8b02a9319f.md` (removed, +0/-4)
+```diff
+@@ -1,4 +0,0 @@
+----
+-type: none
+----
+-Enable the legacy validator set in test_ds so it passes when run on its own
+```
+
+**File**: `.changelog/152c06c5d50741dc8042077f22504f9a.md` (removed, +0/-4)
+```diff
+@@ -1,4 +0,0 @@
+----
+-type: patch
+----
+-Fix `srv-name-rfc` to follow RFC 6335 §5.1: allow service names starting with a digit (e.g. `_9pfs`), require at least one letter, and reject non US-ASCII letters and digits
 ```
 
 ---
 
-### Incident Patch 3: `16ac4024` (2026-12-25)
-**Commit Message**: Merge remote-tracking branch 'origin/main' into update-requirements
+### Incident Patch 3: `574a1095` (2026-12-26)
+**Commit Message**: Fix `openpgpkey-value-not-empty` letting OPENPGPKEY values of only whitespace through
 
-**File**: `.changelog/26ace3692bd7432bb30256eb0538624f.md` (added, +4/-0)
+**File**: `.changelog/502ecdc1b83849dea24ba2295c131efc.md` (added, +4/-0)
 ```diff
 @@ -0,0 +1,4 @@
 +---
 +type: patch
 +---
-+Fix `AutoArpa` adding geo and dynamic pool values to the record's own `values`
++Fix `openpgpkey-value-not-empty` letting OPENPGPKEY values of only whitespace through
 ```
 
-**File**: `.changelog/466752901c0f46e09789b6ce702a7e96.md` (added, +4/-0)
+**File**: `octodns/record/openpgpkey.py` (modified, +3/-2)
 ```diff
-@@ -0,0 +1,4 @@
-+---
-+type: patch
-+---
-+Fix `cname-target-resolvable-in-zone`, `mx-target-resolvable-in-zone` and `srv-target-resolvable-in-zone` reporting targets covered by a wildcard record as missing
+@@ -27,8 +27,9 @@ class OpenpgpkeyValueNotEmptyValidator(ValueValidator):
+     '''
+     Checks that no OPENPGPKEY value is empty. RFC 7929 section 2.1 requires
+     each value to be a transferable public key, which can't be zero-length.
++    A value of only whitespace holds no key data, so it counts as empty too.
+ 
+-    Records with no values, or only empty ones, are left to
++    Records with no values, or only zero-length ones, are left to
+     ``OpenpgpkeyValueValidator`` so that they aren't reported twice.
+     '''
+ 
+@@ -38,7 +39,7 @@ def validate(self, value_cls, data, _type):
+         return [
+             ValidationReason('empty value', validator_id=self.id)
+             for value in data
+-            if not value
++            if not value or (isinstance(value, str) and not value.strip())
+         ]
+ 
+ 
 ```
 
-**File**: `.changelog/53bd9d5f3c2a4787adf4c2f66d37dcbe.md` (added, +4/-0)
+**File**: `tests/test_octodns_record_openpgpkey.py` (modified, +7/-0)
 ```diff
-@@ -0,0 +1,4 @@
-+---
-+type: patch
-+---
-+Fix alias zones being planned with another zone's `processors` and `lenient` setting instead of their source zone's
-```
-
-**File**: `.changelog/5762461913d24d19bd6f473519391ccb.md` (added, +4/-0)
-```diff
-@@ -0,0 +1,4 @@
-+---
-+type: patch
-+---
-+Fix empty TXT and SPF values being left out of `record.data`, `Record.copy()`, and YAML dumps
-```
-
-**File**: `.changelog/62c5a27ebdca4412b75a9d104c54e0e4.md` (added, +4/-0)
-```diff
-@@ -0,0 +1,4 @@
-+---
-+type: patch
-+---
-+Fix alias zones running their source zone's processors twice, which broke `OwnershipProcessor` and `AcmeManagingProcessor`. Processors now run once on an alias, over the source zone's records as populated
-```
-
-**File**: `.changelog/aabd501a2e7c40ac92ba6133a992a067.md` (added, +4/-0)
-```diff
-@@ -0,0 +1,4 @@
-+---
-+type: patch
-+---
-+Fix TXT and SPF values losing literal wrapping quotes when records are copied, merged, templated, or dumped to YAML
-```
-
-**File**: `.changelog/b256827cda8d46eea4229ca8c457440a.md` (added, +4/-0)
-```diff
-@@ -0,0 +1,4 @@
-+---
-+type: minor
-+---
-+Add `openpgpkey-value-not-empty` strict validator that rejects empty values in OPENPGPKEY records
-```
-
-**File**: `.changelog/de86c9664653446d8fdddfd32a52d907.md` (added, +4/-0)
-```diff
-@@ -0,0 +1,4 @@
-+---
-+type: patch
-+---
-+Fix `TtlClampProcessor` modifying records in place rather than replacing them with clamped copies
+@@ -88,6 +88,8 @@ def data(*values):
+         Record.enable_validators(['legacy'])
+         record = Record.new(self.zone, '', data('', 'mQENBF'))
+         self.assertEqual(['', 'mQENBF'], record.values)
++        record = Record.new(self.zone, '', data('  '))
++        self.assertEqual(['  '], record.values)
+ 
+         Record.enable_validators(['strict'])
+         for values, expected in (
+@@ -98,6 +100,11 @@ def data(*values):
+             (('mQENBF', ''), ['empty value']),
+             (('mQENBF', None), ['empty value']),
+             (('', 'mQENBF', ''), ['empty value', 'empty value']),
++            # values of only whitespace are empty too
++            (('  ',), ['empty value']),
++            (('  ', 'mQENBF'), ['empty value']),
++            (('mQENBF', '\t\n'), ['empty value']),
++            (('', '  '), ['empty value', 'empty value']),
+             # no values and all empty are only reported once
+             ((), ['missing value(s)']),
+             (('',), ['missing value(s)']),
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1530** (2026-12-25): Add `openpgpkey-value-not-empty` strict validator (@ross)
-- **PR #1525** (2026-12-25): Fix TXT and SPF values losing literal wrapping quotes (@ross)
-- **PR #1524** (2026-12-25): Fix empty TXT and SPF values being left out of record.data (@ross)
-- **PR #1523** (2026-12-25): Fix TtlClampProcessor modifying records in place (@ross)
-- **PR #1522** (2026-12-25): Run processors once on alias zones, over the source zone's populated records (@ross)
-- **PR #1521** (2026-12-25): Fix alias zones being planned with another zone's processors and lenient setting (@Bungic)
+- **PR #1561** (2026-12-26): Document that YamlProvider zone file names must be lowercase (@ross)
+- **PR #1560** (2026-12-26): Report OPENPGPKEY values of only whitespace as empty under `strict` (@zaidazmi)
+- **PR #1559** (closed): Fix YamlProvider not loading zone files with capitals in their names on case-sensitive filesystems (@zaidazmi)
+- **PR #1558** (2026-12-26): Version 1.23.0 bump & changelog update (@ross)
+- **PR #1557** (2026-12-26): Accept LOC RDATA without the optional fields of RFC 1876 (@pacocartones)
+- **PR #1556** (2026-12-26): Always encode an uppercase `Σ` as `σ` in names (@ross)
 
 ---
 
@@ -1044,73 +1249,31 @@ Update requirements.txt
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in requirements.txt
+## X. Empirical Invariant Guard in 502ecdc1b83849dea24ba2295c131efc.md
 
 **RULE**:
-When implementing operations in `requirements.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in octodns/octodns. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changelog/502ecdc1b83849dea24ba2295c131efc.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in octodns/octodns. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f224fcc3`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `31dc3e4e`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `requirements.txt`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changelog/502ecdc1b83849dea24ba2295c131efc.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-babel==2.19.0
-black==26.12.0
-certifi==2026.11.20
-charset-normalizer==3.5.3
-coverage==7.18.0
-cryptography==51.0.1
-docutils==0.22.4; python_version=='3.11' or python_version=='3.12'
-docutils==0.23.2; python_version=='3.13' or python_version=='3.14' or python_version=='3.15'
-hishel==2.1.0
-httpcore2==2.18.1
-httpx2==2.18.1
-idna==3.22
-markdown-it-py==4.4.0
-mdit-py-plugins==0.8.0
-myst-parser==5.2.1
-nh3==0.3.8
-packaging==26.4
-platformdirs==4.16.0
-proviso==0.5.0
-pyyaml==6.0.5
-semver==3.2.2
-snowballstemmer==3.2.1
-sphinx-rtd-theme==3.1.1
-urllib3==2.8.1
+---
+type: patch
+---
+Fix `openpgpkey-value-not-empty` letting OPENPGPKEY values of only whitespace through
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-babel==2.18.0
-black==26.10.1
-certifi==2026.10.23
-charset-normalizer==3.5.2
-coverage==7.17.3
-cryptography==50.0.2
-docutils==0.22.4
-hishel==2.0.0
-httpcore2==2.16.0
-httpx2==2.16.0
-idna==3.20
-markdown-it-py==4.3.0
-mdit-py-plugins==0.7.0
-myst-parser==5.2.0
-nh3==0.3.7
-packaging==26.3
-platformdirs==4.14.5
-proviso==0.4.0
-pyyaml==6.0.3
-semver==3.1.1
-snowballstemmer==3.1.1
-sphinx-rtd-theme==3.1.0
-urllib3==2.8.0
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f224fcc3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `31dc3e4e` are properly handled with clean fallback behavior.

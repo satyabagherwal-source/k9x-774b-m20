@@ -22173,3 +22173,6 @@
 | `CYCLE-20261227-PRXX` | `2026-12-27T10:07:33.813Z` | `callstack/agent-device` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16141` | Yes (`04ae8fd5...`) |
 | `CYCLE-20261227-PTUY` | `2026-12-27T10:07:36.298Z` | `DNSControl/dnscontrol` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16142` | Yes (`5a51070d...`) |
 | `CYCLE-20261227-SU2C` | `2026-12-27T10:09:56.532Z` | `openai/clip-vit-base-patch32` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16143, Rule 16144, Rule 16145` | Yes (`0a89d5dc...`) |
+| `CYCLE-20261227-W54J` | `2026-12-27T10:40:30.451Z` | `sentence-transformers/all-mpnet-base-v2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sentence-transformers-all-mpnet-base-v2-learnings.md` | Yes (`f6a83da6...`) |
+| `CYCLE-20261227-WGYV` | `2026-12-27T10:40:45.799Z` | `Xudong-Huang/may` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/xudong-huang-may-learnings.md` | Yes (`b70b36f2...`) |
+| `CYCLE-20261227-WNO3` | `2026-12-27T10:40:54.483Z` | `octodns/octodns` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16146` | Yes (`e73176d4...`) |

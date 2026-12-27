@@ -66,8 +66,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-27T10:10:01.695Z",
-    "lastVerified": "2026-12-27T10:10:01.695Z",
+    "lastChecked": "2026-12-27T10:40:58.900Z",
+    "lastVerified": "2026-12-27T10:40:58.900Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -208,9 +208,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-27T08:20:25.758Z",
+    "lastChecked": "2026-12-27T10:40:41.518Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-27T08:20:25.758Z"
+    "lastVerified": "2026-12-27T10:40:41.518Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1733,9 +1733,9 @@
   "tailscale-tailscale": {
     "name": "tailscale",
     "officialUrl": "https://github.com/tailscale/tailscale",
-    "lastChecked": "2026-12-27T01:50:42.032Z",
+    "lastChecked": "2026-12-27T10:40:36.789Z",
     "revisionIdentifier": "b3c6c817",
-    "lastVerified": "2026-12-27T01:50:42.032Z"
+    "lastVerified": "2026-12-27T10:40:36.789Z"
   },
   "oceanbase-oceanbase": {
     "name": "oceanbase",
@@ -4926,5 +4926,70 @@
     "lastChecked": "2026-12-27T10:07:33.586Z",
     "revisionIdentifier": "2af57286",
     "lastVerified": "2026-12-27T10:07:33.586Z"
+  },
+  "xudong-huang-may": {
+    "name": "Xudong-Huang/may",
+    "officialUrl": "https://github.com/Xudong-Huang/may",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-27T10:40:44.587Z",
+    "lastVerified": "2026-12-27T10:40:44.587Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-xudong-huang-may",
+    "contentHash": "b70b36f21c509b107f75e480b85b83a53a5760c69de32254a7f3d1e962e46a3e",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 6,
+    "closedIssuesCount": 1,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-sentence-transformers-all-mpnet-base-v2": {
+    "name": "sentence-transformers/all-mpnet-base-v2",
+    "officialUrl": "https://huggingface.co/sentence-transformers/all-mpnet-base-v2",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-27T10:40:29.163Z",
+    "lastVerified": "2026-12-27T10:40:29.163Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-sentence-transformers-all-mpnet-base-v2",
+    "contentHash": "f6a83da6b9a81fa41e6ed2ab3c8dfc2b68ca58a8cc8b89712b25fb26f59864bb",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "xinthink-react-native-material-kit": {
+    "name": "react-native-material-kit",
+    "officialUrl": "https://github.com/xinthink/react-native-material-kit",
+    "lastChecked": "2026-12-27T10:40:31.775Z",
+    "revisionIdentifier": "3a1c7a7e",
+    "lastVerified": "2026-12-27T10:40:31.775Z"
+  },
+  "octodns-octodns": {
+    "name": "octodns/octodns",
+    "officialUrl": "https://github.com/octodns/octodns",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-27T10:40:52.308Z",
+    "lastVerified": "2026-12-27T10:40:52.308Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-octodns-octodns",
+    "contentHash": "e73176d490ea0b785cea4b497e3457e52294459ee379cccec92054d850cacc4e",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 3,
+    "closedIssuesCount": 1,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "citusdata-citus": {
+    "name": "citus",
+    "officialUrl": "https://github.com/citusdata/citus",
+    "lastChecked": "2026-12-27T10:40:39.232Z",
+    "revisionIdentifier": "bcb8b96c",
+    "lastVerified": "2026-12-27T10:40:39.232Z"
   }
 }

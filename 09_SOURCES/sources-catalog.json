@@ -1105,8 +1105,8 @@
     "sourceUrl": "https://huggingface.co/sentence-transformers/all-mpnet-base-v2",
     "sourceVersion": "hf-sentence-transformers-all-mpnet-base-v2",
     "license": "Open-Source",
-    "contentHash": "d6e7d93e649521833b7887aee30a30da2dd75ca2d1497dce41f42f2824b6eb3f",
-    "lastHarvestedAt": "2026-12-24T15:00:03.692Z",
+    "contentHash": "f6a83da6b9a81fa41e6ed2ab3c8dfc2b68ca58a8cc8b89712b25fb26f59864bb",
+    "lastHarvestedAt": "2026-12-27T10:40:30.457Z",
     "learningId": "learn-huggingface-sentence-transformers-all-mpnet-base-v2"
   },
   "hf-baai-bge-reranker-v2-m3": {
@@ -5463,10 +5463,10 @@
     "repository": "octodns/octodns",
     "platform": "github",
     "sourceUrl": "https://github.com/octodns/octodns",
-    "sourceVersion": "f224fcc3",
+    "sourceVersion": "f4000541",
     "license": "MIT",
-    "contentHash": "1a9ca570a67acfee7219e22dc40bbb45991050b9637ae96361f78ae2b96f17ee",
-    "lastHarvestedAt": "2026-12-25T22:45:13.074Z",
+    "contentHash": "e73176d490ea0b785cea4b497e3457e52294459ee379cccec92054d850cacc4e",
+    "lastHarvestedAt": "2026-12-27T10:40:54.489Z",
     "learningId": "learn-github-octodns-octodns"
   },
   "netflix-dynomite": {
@@ -5893,10 +5893,10 @@
     "repository": "Xudong-Huang/may",
     "platform": "github",
     "sourceUrl": "https://github.com/Xudong-Huang/may",
-    "sourceVersion": "5cd2da14",
+    "sourceVersion": "52ef96d3",
     "license": "Apache-2.0",
-    "contentHash": "cd024b893422dfd2728e9ddffd84c6b362f5f2f78125bbb516c405d53bd85c98",
-    "lastHarvestedAt": "2026-12-24T16:10:52.210Z",
+    "contentHash": "b70b36f21c509b107f75e480b85b83a53a5760c69de32254a7f3d1e962e46a3e",
+    "lastHarvestedAt": "2026-12-27T10:40:45.805Z",
     "learningId": "learn-github-xudong-huang-may"
   },
   "rcbyr-keen-slider": {

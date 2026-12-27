@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-27T10:09:56.552Z",
+  "last_updated": "2026-12-27T10:40:54.503Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1460,14 +1460,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sentence-transformers-all-mpnet-base-v2",
-      "content_hash": "d6e7d93e649521833b7887aee30a30da2dd75ca2d1497dce41f42f2824b6eb3f",
-      "verified_at": "2026-12-24T15:00:03.703Z",
+      "content_hash": "f6a83da6b9a81fa41e6ed2ab3c8dfc2b68ca58a8cc8b89712b25fb26f59864bb",
+      "verified_at": "2026-12-27T10:40:30.468Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T15:00:03.703Z"
+      "last_updated": "2026-12-27T10:40:30.468Z"
     },
     "BAAI/bge-reranker-v2-m3": {
       "repository": "BAAI/bge-reranker-v2-m3",
@@ -8316,14 +8316,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-octodns-octodns",
-      "content_hash": "1a9ca570a67acfee7219e22dc40bbb45991050b9637ae96361f78ae2b96f17ee",
-      "verified_at": "2026-12-25T22:45:13.083Z",
+      "content_hash": "e73176d490ea0b785cea4b497e3457e52294459ee379cccec92054d850cacc4e",
+      "verified_at": "2026-12-27T10:40:54.502Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T22:45:13.083Z"
+      "last_updated": "2026-12-27T10:40:54.502Z"
     },
     "Netflix/dynomite": {
       "repository": "Netflix/dynomite",
@@ -8961,14 +8961,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-xudong-huang-may",
-      "content_hash": "cd024b893422dfd2728e9ddffd84c6b362f5f2f78125bbb516c405d53bd85c98",
-      "verified_at": "2026-12-24T16:10:52.219Z",
+      "content_hash": "b70b36f21c509b107f75e480b85b83a53a5760c69de32254a7f3d1e962e46a3e",
+      "verified_at": "2026-12-27T10:40:45.949Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T16:10:52.219Z"
+      "last_updated": "2026-12-27T10:40:45.949Z"
     },
     "rcbyr/keen-slider": {
       "repository": "rcbyr/keen-slider",

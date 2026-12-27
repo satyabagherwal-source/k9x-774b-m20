@@ -22206,3 +22206,6 @@ Every entry in this ledger must capture:
 | `learn-github-callstack-agent-device` | `https://github.com/callstack/agent-device` | `feb52af8` | Multi-dimensional audit evidence | 2026-12-27T10:07:33.820Z |
 | `learn-github-dnscontrol-dnscontrol` | `https://github.com/DNSControl/dnscontrol` | `4239503d` | Multi-dimensional audit evidence | 2026-12-27T10:07:36.304Z |
 | `learn-huggingface-openai-clip-vit-base-patch32` | `https://huggingface.co/openai/clip-vit-base-patch32` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-27T10:09:56.538Z |
+| `learn-huggingface-sentence-transformers-all-mpnet-base-v2` | `https://huggingface.co/sentence-transformers/all-mpnet-base-v2` | `hf-sentenc` | Multi-dimensional audit evidence | 2026-12-27T10:40:30.457Z |
+| `learn-github-xudong-huang-may` | `https://github.com/Xudong-Huang/may` | `52ef96d3` | Multi-dimensional audit evidence | 2026-12-27T10:40:45.805Z |
+| `learn-github-octodns-octodns` | `https://github.com/octodns/octodns` | `f4000541` | Multi-dimensional audit evidence | 2026-12-27T10:40:54.489Z |

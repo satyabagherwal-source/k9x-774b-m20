@@ -4,24 +4,24 @@
 {
   "source_repository": "Xudong-Huang/may",
   "source_url": "https://github.com/Xudong-Huang/may",
-  "source_version": "5cd2da14",
+  "source_version": "52ef96d3",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-24T16:10:52.605Z",
+  "timestamp": "2026-12-27T10:40:46.430Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-xudong-huang-may",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Xudong-Huang/may](https://github.com/Xudong-Huang/may) (Revision: `5cd2da14`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T16:10:52.605Z`  
+> **Provenance**: Harvested from [Xudong-Huang/may](https://github.com/Xudong-Huang/may) (Revision: `52ef96d3`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-27T10:40:46.430Z`  
 > **Learning ID**: `learn-github-xudong-huang-may`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 70%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from Xudong-Huang/may:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/xudong-huang-may-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Xudong-Huang/may](https://github.com/Xudong-Huang/may))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T16:10:50.320Z  
+> **Harvest Timestamp**: 2026-12-27T10:40:44.587Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -161,6 +161,348 @@ fn main() {
     std::thread::sleep(Duration::from_secs(1));
 }
 
+```
+
+### Core Architecture Module: `may_queue/examples/mpmc_stress.rs`
+```
+//! Long-running high-contention stress test for `mpmc::Queue` and
+//! `crossbeam_queue::SegQueue`.
+//!
+//! The example runs producers, consumers (mixing `pop` and `bulk_pop`), and
+//! `len`/`is_empty` observers against one shared queue. Every value carries a
+//! magic tag, producer id, sequence number, random payload, and checksum; the
+//! example verifies them on every pop and, at the end of a finite run, checks
+//! per-producer counts/sums and value-drop accounting.
+//!
+//! The default backend is `may` (`may_queue::mpmc::Queue`); pass
+//! `--backend crossbeam` to stress `crossbeam_queue::SegQueue`.
+//!
+//! Run:
+//!
+//! ```sh
+//! cargo run --release -p may_queue --example mpmc_stress -- --seconds 604800
+//! ```
+//!
+//! `--seconds 0` runs until interrupted. Status lines are printed every
+//! `--status-interval` seconds; stalls print a full per-worker snapshot; any
+//! validation failure or panic prints a detailed report (and writes
+//! `mpmc_stress_failure.log`) before exiting with status 1.
+
+use smallvec::SmallVec;
+use std::fmt::Write as FmtWrite;
+use std::io::Write as IoWrite;
+use std::panic;
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
+use std::sync::{Arc, Mutex};
+use std::thread;
+use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
+
+use crossbeam_utils::CachePadded;
+
+const MAX_OBSERVERS: usize = 16;
+
+const MAGIC: u64 = 0x4d50_4d43_5155_4555; // "MPMCQUEU"
+
+const OP_PUSH: u64 = 0;
+const OP_POP: u64 = 1;
+const OP_BULK: u64 = 2;
+const OP_LEN: u64 = 3;
+const OP_EXIT: u64 = 4;
+const OP_NONE: u64 = u64::MAX;
+
+static PANICKED: AtomicBool = AtomicBool::new(false);
+static PANIC_INFO: Mutex<Option<String>> = Mutex::new(None);
+
+thread_local! {
+    static THREAD_DROPS: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
+}
+
+#[inline]
+fn take_thread_drops() -> u64 {
+    THREAD_DROPS.with(|c| c.replace(0))
+}
+
+fn unix_now() -> u64 {
+    SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|d| d.as_secs())
+        .unwrap_or(0)
+}
+
+const BULK_BATCH: usize = 64;
+
+/// Check the queue length for backpressure once every this many pushes.
+const LEN_CHECK_INTERVAL: u64 = 1000;
+
+/// Poll iterations to spin before backing off with a sleep.
+const SPIN_LIMIT: usize = 64;
+
+/// Sleep interval once the spin budget is exhausted.
+const SLEEP_BACKOFF: Duration = Duration::from_micros(50);
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum BackendKind {
+    May,
+    SegQueue,
+}
+
+impl BackendKind {
+    fn name(self) -> &'static str {
+        match self {
+            BackendKind::May => "may",
+            BackendKind::SegQueue => "crossbeam",
+        }
+    }
+}
+
+enum Backend<T> {
+    May(may_queue::mpmc::Queue<T>),
+    SegQueue(crossbeam_queue::SegQueue<T>),
+}
+
+impl<T> Backend<T> {
+    fn new(kind: BackendKind) -> Self {
+        match kind {
+            BackendKind::May => Backend::May(may_queue::mpmc::Queue::new()),
+            BackendKind::SegQueue => Backend::SegQueue(crossbeam_queue::SegQueue::new()),
+        }
+    }
+
+    #[inline]
+    fn push(&self, v: T) {
+        match self {
+            Backend::May(q) => q.push(v),
+            Backend::SegQueue(q) => q.push(v),
+        }
+    }
+
+    #[inline]
+    fn pop(&self) -> Option<T> {
+        match self {
+            Backend::May(q) => q.pop(),
+            Backend::SegQueue(q) => q.pop(),
+        }
+    }
+
+    #[inline]
+    fn bulk_pop(&self) -> SmallVec<[T; BULK_BATCH]> {
+        match self {
+            Backend::May(q) => q.bulk_pop(),
+            Backend::SegQueue(q) => {
+                let mut batch = SmallVec::new();
+                if let Some(v) = q.pop() {
+                    batch.push(v);
+                }
+                batch
+            }
+        }
+    }
+
+    #[inline]
+    fn len(&self) -> usize {
+        match self {
+            Backend::May(q) => q.len(),
+            Backend::SegQueue(q) => q.len(),
+        }
+    }
+
+    #[inline]
+    fn is_empty(&self) -> bool {
+        match self {
+            Backend::May(q) => q.is_empty(),
+            Backend::SegQueue(q) => q.is_empty(),
+        }
+    }
+}
+
+fn op_name(op: u64) -> &'static str {
+    match op {
+        OP_PUSH => "push",
+        OP_POP => "pop",
+        OP_BULK => "bulk_pop",
+        OP_LEN => "len/is_empty",
+        OP_EXIT => "exit",
+        OP_NONE => "none",
+        _ => "unknown",
+    }
+}
+
+struct Rng(u64);
+
+impl Rng {
+    fn new(seed: u64) -> Self {
+        Rng(seed)
+    }
+
+    #[inline]
+    fn next(&mut self) -> u64 {
+        self.0 = self.0.wrapping_add(0x9e37_79b9_7f4a_7c15);
+        let mut z = self.0;
+        z = (z ^ (z >> 30)).wrapping_mul(0xbf58_476d_1ce4_e5b9);
+        z = (z ^ (z >> 27)).wrapping_mul(0x94d0_49bb_1331_11eb);
+        z ^ (z >> 31)
+    }
+}
+
+#[inline]
+fn item_checksum(producer: u32, seq: u64, a: u64, b: u64) -> u64 {
+    let mut x = MAGIC ^ (producer as u64).wrapping_mul(0x9e37_79b9_7f4a_7c15);
+    x ^= seq.rotate_left(17);
+    x ^= a.wrapping_mul(0xbf58_476d_1ce4_e5b9);
+    x ^= b.rotate_left(31);
+    let mut z = x.wrapping_add(0x9e37_79b9_7f4a_7c15);
+    z = (z ^ (z >> 30)).wrapping_mul(0xbf58_476d_1ce4_e5b9);
+    z = (z ^ (z >> 27)).wrapping_mul(0x94d0_49bb_1331_11eb);
+    z ^ (z >> 31)
+}
+
+#[derive(Debug)]
+struct Item {
+    magic: u64,
+    producer: u32,
+    seq: u64,
+    a: u64,
+    b: u64,
+    checksum: u64,
+}
+
+impl Item {
+    #[inline]
+    fn new(producer: u32, seq: u64, rng: &mut Rng) -> Self {
+        let a = rng.next();
+        let b = rng.next();
+        let checksum = item_checksum(producer, seq, a, b);
+        Item {
+            magic: MAGIC,
+            producer,
+            seq,
+            a,
+            b,
+            checksum,
+        }
+    }
+}
+
+impl Drop for Item {
+    fn drop(&mut self) {
+        THREAD_DROPS.with(|c| c.set(c.get().wrapping_add(1)));
+    }
+}
+
+#[derive(Clone, Debug)]
+struct Config {
+    backend: BackendKind,
+    producers: usize,
+    consumers: usize,
+    observers: usize,
+    bulk_percent: u32,
+    seed: u64,
+    seconds: u64,
+    status_interval: u64,
+    stall_seconds: u64,
+    max_len: usize,
+}
+
+fn available_cpus() -> usize {
+    thread::available_parallelism()
+        .map(|n| n.get())
+        .unwrap_or(4)
+}
+
+impl Default for Config {
+    fn default() -> Self {
+        let cpus = available_cpus();
+        Config {
+            backend: BackendKind::May,
+            producers: 4.min(cpus),
+            consumers: 4.min(cpus),
+            observers: 0,
+            bulk_percent: 0,
+            seed: 0x1234_5678_9abc_def0,
+            seconds: 60,
+            status_interval: 2,
+            stall_seconds: 10,
+            max_len: 10000,
+        }
+    }
+}
+
+fn usage() -> &'static str {
+    "Usage: mpmc_stress [options]\n\
+     \n\
+     Options:\n\
+       --backend NAME       queue backend: may or crossbeam/segqueue (default: may)\n\
+       --producers N        producer threads (default: 4, max: available_parallelism)\n\
+       --consumers N        consumer threads (default: 4, max: available_parallelism)\n\
+       --observers N        len/is_empty observer threads (default: 0, max 16)\n\
+       --bulk-percent P     percent of consumer calls that use bulk_pop (0..=100, default 0)\n\
+       --seconds S          run duration in seconds; 0 = run until interrupted (default 60)\n\
+       --status-interval S  print status every S seconds (default 2)\n\
+       --stall-seconds S    warn if producer/consumer progress stalls for S seconds (default 10)\n\
+       --max-len N          backpressure: producers wait while queue.len() >= N; 0 = unlimited (default 10000)\n\
+       --seed N             RNG seed (default 0x123456789abcdef0)\n\
+       --help               show this help\n"
+}
+
+fn parse_args() -> Result<Config, String> {
+    let mut cfg = Config::default();
+    let mut args = std::env::args().skip(1);
+    while let Some(arg) = args.next() {
+        let mut next = |name: &str| -> Result<String, String> {
+            args.next()
+                .ok_or_else(|| format!("missing value for {name}"))
+        };
+        match arg.as_str() {
+            "--help" | "-h" => {
+                print!("{}", usage());
+                std::process::exit(0);
+            }
+            "--backend" => {
+                cfg.backend = match next("--backend")?.as_str() {
+                    "may" | "may_queue" => BackendKind::May,
+                    "crossbeam" | "segqueue" => BackendKind::SegQueue,
+                    other => return Err(format!("invalid --backend: {other}")),
+                };
+            }
+            "--producers" => {
+                cfg.producers = next("--producers")?
+                    .parse()
+                    .map_err(|_| "invalid --producers".to_string())?;
+            }
+            "--consumers" => {
+                cfg.consumers = next("--consumers")?
+                    .parse()
+                    .map_err(|_| "invalid --consumers".to_string())?;
+            }
+            "--observers" => {
+                cfg.observers = next("--observers")?
+                    .parse()
+                    .map_err(|_| "invalid --observers".to_string())?;
+            }
+            "--bulk-percent" => {
+                cfg.bulk_percent = next("--bulk-percent")?
+                    .parse()
+                    .map_err(|_| "invalid --bulk-percent".to_string())?;
+            }
+            "--seconds" => {
+                cfg.seconds = next("--seconds")?
+                    .parse()
+                    .map_err(|_| "invalid --seconds".to_string())?;
+            }
+            "--status-interval" => {
+                cfg.status_interval = next("--status-interval")?
+                    .parse()
+                    .map_err(|_| "invalid --status-interval".to_string())?;
+            }
+            "--stall-seconds" => {
+                cfg.stall_seconds = next("--stall-seconds")?
+                    .parse()
+                    .map_err(|_| "invalid --stall-seconds".to_string())?;
+            }
+            "--max-len" => {
+                cfg.max_len = next("--max-len")?
+                    .parse()
+                    .map_err(|_| "invalid --ma
 ```
 
 ### Core Architecture Module: `may_queue/src/atomic.rs`
@@ -562,9 +904,10 @@ mod tests {
 ```
 //! Lock-free queues used by `may`.
 //!
-//! The crate provides unbounded `spsc`, `mpsc`, and `spmc` queues, split
-//! `Sender`/`Receiver` handles for each, and supporting primitives such as
-//! [`atomic_option`] and [`mpsc_list_v1`].
+//! The crate provides unbounded `spsc`, `mpsc`, `spmc`, and `mpmc` queues,
+//! split `Sender`/`Receiver` handles for `spsc`/`mpsc`/`spmc`, a shared
+//! multi-producer/multi-consumer [`mpmc::Queue`], and supporting primitives
+//! such as [`atomic_option`] and [`mpsc_list_v1`].
 
 #![cfg_attr(all(nightly, test), feature(test))]
 #![deny(missing_docs)]
@@ -573,6 +916,8 @@ mod atomic;
 
 /// A lock-free atomic `Option<T>` slot.
 pub mod atomic_option;
+/// An unbounded multi-producer, multi-consumer queue.
+pub mod mpmc;
 /// An unbounded multi-producer, single-consumer queue and channel.
 pub mod mpsc;
 /// A linked-list multi-producer, single-consumer queue with removable entries.
@@ -583,6 +928,23 @@ pub mod spmc;
 /// An unbounded single-producer, single-consumer queue and channel.
 pub mod spsc;
 
+/// Number of `spin_loop` iterations used to pause small `bulk_pop` batches.
+///
+/// A tight bulk consumer can otherwise keep the queue at a few slots and
+/// bounce the current slot cache line with the producer on every item; a
+/// brief pause lets producers fill the line/block first.
+pub(crate) const SMALL_BATCH_SPINS: usize = 64;
+
+/// Apply the small-batch adaptive `bulk_pop` delay when `len < limit`.
+#[inline]
+pub(crate) fn delay_small_bulk_batch(len: usize, limit: usize) {
+    if len < limit {
+        for _ in 0..SMALL_BATCH_SPINS {
+            std::hint::spin_loop();
+        }
+    }
+}
+
 #[cfg(all(nightly, test))]
 mod test_queue {
     pub trait ScBlockPop<T> {
@@ -592,14 +954,248 @@ mod test_queue {
 
 ```
 
-### Core Architecture Module: `may_queue/src/mpsc/legacy.rs`
+### Core Architecture Module: `may_queue/src/mpmc.rs`
 ```
-//! Original packed-pointer mpsc backend used on 64-bit targets.
+//! An unbounded multi-producer, multi-consumer queue.
+//!
+//! The queue uses a hybrid algorithm: the head is a ring index plus a block
+//! hint (only the scalar index is CASed, so a recycled block address cannot
+//! let the head overtake the tail), while the tail packs a block pointer, slot
+//! id, and switch bit into one atomic word. The tail's packed-pointer ABA is
+//! benign on hardware because a matching stale tail CAS still claims the
+//! current tail position's next push slot; strict provenance tools such as
+//! Miri may report the recycled pointer. `len`/`is_empty` use separate
+//! block-start atomics and never dereference a block loaded from the packed
+//! tail or the head block hint.
+//!
+//! Slots carry a ready flag: a producer claims a slot by advancing the tail
+//! and then publishes the value, so a consumer that has claimed the matching
+//! head position may need to wait until that value is written. Blocks are
+//! reference-counted by their unread slot count, and the consumer that reads
+//! the last slot of a block frees it.
+//!
+//! The shared [`Queue`] is `Send` and `Sync` for `T: Send`, so producers and
+//! consumers can share it directly (like `crossbeam_queue::SegQueue`); there
+//! are no split handles.
+
+//! The tail and head layouts are as follows.
 //!
 //! The tail is a single atomic word packing the block address in the upper
-//! bits and the slot id in the low [`BLOCK_SHIFT`](super::BLOCK_SHIFT) bits
-//! (`BlockNode` is 64-byte aligned). The top pointer bit is a switch lock held
-//! while the last-slot producer moves the tail to the next block.
+//! bits, the slot id in the low `BLOCK_SHIFT` bits, and a
+//! switch lock in the bit just above the slot id (`BlockNode` is 128-byte
+//! aligned so that bit is free on every target). The tail switch is held while
+//! the last-slot producer moves the tail to the next block. A recycled block
+//! address can make a stalled producer's tail CAS match a reused address plus
+//! the same slot id, but that CAS still claims the current tail position's
+//! next push slot, so it is benign on hardware; strict Rust provenance (Miri)
+//! flags the pointer dance after block reuse.
+//!
+//! The head is a ring index (kept in `0..HEAD_HAS_NEXT`) plus a block hint.
+//! Only the scalar index is CASed, so a recycled block address cannot make a
+//! stalled consumer's CAS match a newer block and let the head overtake the
+//! tail (which could move the head across a block boundary before that block's
+//! `next` pointer is installed). The index wraps at `HEAD_HAS_NEXT` (~2^62
+//! pushes on 64-bit, ~2^30 on 32-bit), the same theoretical stalled-thread ABA
+//! window as the other ring-index backends. The head word also carries a has-next flag, set
+//! when the head block is known to be fully claimed by producers. The head
+//! switch is held while the last-slot consumer moves the head to the next
+//! block.
+//!
+//! `len`/`is_empty` use separate block-start atomics and never dereference a
+//! block pointer loaded from the packed tail or the head block hint.
+
+/// Number of slots in each block.
+const BLOCK_SIZE: usize = 1 << BLOCK_SHIFT;
+/// Mask for the slot offset within a block.
+const BLOCK_MASK: usize = BLOCK_SIZE - 1;
+/// Log2 of [`BLOCK_SIZE`].
+const BLOCK_SHIFT: usize = 6;
+use crossbeam_utils::{Backoff, CachePadded};
+use smallvec::SmallVec;
+
+use crate::atomic::{AtomicPtr, AtomicUsize};
+
+use std::cell::UnsafeCell;
+use std::marker::PhantomData;
+use std::mem::MaybeUninit;
+use std::panic::RefUnwindSafe;
+use std::ptr;
+use std::sync::atomic::Ordering;
+
+/// Bit just above the slot id in the packed tail, used as the block-switch
+/// lock while the last-slot producer installs the next block.
+const SWITCH: usize = 1usize << BLOCK_SHIFT;
+/// Top bit of the head index word, held while the last-slot consumer moves the
+/// head to the next block.
+const HEAD_SWITCH: usize = 1usize << (usize::BITS - 1);
+/// Bit below `HEAD_SWITCH`, set when the current head block is known to be
+/// fully claimed by producers (the tail is in a later block). It travels in
+/// the head index word so it is CASed together with the head position.
+const HEAD_HAS_NEXT: usize = 1usize << (usize::BITS - 2);
+/// Mask for the ring index stored in the low bits of the head word.
+const HEAD_INDEX_MASK: usize = HEAD_HAS_NEXT - 1;
+
+// `BlockNode` must be aligned enough for the low slot-id bits and the switch
+// bit of a packed tail block pointer to be free, and the switch bit must not
+// overlap the slot id.
+const _: () = assert!(BLOCK_SIZE <= std::mem::align_of::<BlockNode<()>>());
+const _: () = assert!(SWITCH > BLOCK_MASK);
+const _: () = assert!(SWITCH < std::mem::align_of::<BlockNode<()>>());
+// The head ring size must be a multiple of `BLOCK_SIZE` so a head wrap lands
+// on a block boundary and reuses the normal block-switch handoff.
+const _: () = assert!(HEAD_HAS_NEXT >= BLOCK_SIZE);
+
+/// A slot in a block.
+struct Slot<T> {
+    /// The value.
+    value: UnsafeCell<MaybeUninit<T>>,
+    ready: AtomicUsize,
+}
+
+impl<T> RefUnwindSafe for Slot<T> {}
+
+/// a block node contains a bunch of items stored in a array
+/// this could make the malloc/free not that frequent, also
+/// the array could speed up list operations
+#[repr(align(128))]
+struct BlockNode<T> {
+    data: [Slot<T>; BLOCK_SIZE],
+    /// Number of slots in this block that have not been read yet.
+    used: AtomicUsize,
+    next: AtomicPtr<BlockNode<T>>,
+    /// Global index of slot 0 in this block, immutable after creation.
+    start: usize,
+    /// Preallocated block after `next`, installed by the last-slot producer
+    /// without touching the next block from the slot-0 producer. Any leftover
+    /// block is freed with this block.
+    spare: AtomicPtr<BlockNode<T>>,
+}
+
+/// we don't implement the block node Drop trait
+/// the queue is responsible to drop all the items
+/// and would call its get() method for the dropping
+impl<T> BlockNode<T> {
+    /// Allocate the block directly on the heap.
+    ///
+    /// `Box::new(BlockNode { .. })` first materialises the whole node -
+    /// BLOCK_SIZE slots of `T` - on the caller's stack and then moves it to
+    /// the heap. With a large `T` on a small coroutine stack that is a
+    /// guard-page hit at an arbitrary push, and a coroutine killed by stack
+    /// overflow does not unwind, so the queue is left corrupted mid-push
+    /// and every later consumer blocks forever.
+    ///
+    /// `alloc_zeroed` never touches the stack: zeroed memory is a valid
+    /// state for every field here (atomics at 0 / null, `MaybeUninit`
+    /// slots), and any non-zero field is written through a raw pointer, so
+    /// no `BlockNode` value ever exists on the stack. Blocks are freed with
+    /// `Box::from_raw`, which pairs with the global allocator used here.
+    fn new(start: usize) -> *mut BlockNode<T> {
+        unsafe {
+            let layout = std::alloc::Layout::new::<BlockNode<T>>();
+            let ptr = std::alloc::alloc_zeroed(layout).cast::<BlockNode<T>>();
+            if ptr.is_null() {
+                std::alloc::handle_alloc_error(layout);
+            }
+            ptr::addr_of_mut!((*ptr).used).write(AtomicUsize::new(BLOCK_SIZE));
+            ptr::addr_of_mut!((*ptr).start).write(start);
+            ptr
+        }
+    }
+
+    /// write index with data
+    #[inline]
+    fn set(&self, id: usize, v: T) {
+        debug_assert!(id < BLOCK_SIZE);
+        unsafe {
+            let data = self.data.get_unchecked(id);
+            data.value.get().write(MaybeUninit::new(v));
+
+            // mark the data ready; the release store publishes the value
+            data.ready.store(1, Ordering::Release);
+        }
+    }
+
+    #[inline]
+    fn get(&self, id: usize) -> T {
+        debug_assert!(id < BLOCK_SIZE);
+        let data = unsafe { self.data.get_unchecked(id) };
+        while data.ready.load(Ordering::Acquire) == 0 {
+            std::hint::spin_loop();
+        }
+        unsafe { data.value.get().read().assume_init() }
+    }
+
+    /// make a range of slots read; returns `true` when this call read the
+    /// last unread slot of the block, so the caller can free it
+    #[inline]
+    fn mark_slots_read(&self, size: usize) -> bool {
+        // AcqRel so the thread that frees the block sees all the reads from
+        // the other threads.
+        let old = self.used.fetch_sub(size, Ordering::AcqRel);
+        old == size
+    }
+
+    /// Return the next block. `push` installs `next` before a block can be
+    /// filled or consumed, so the pointer is always non-null.
+    #[inline]
+    fn next_block(&self) -> *mut BlockNode<T> {
+        let next = self.next.load(Ordering::Acquire);
+        debug_assert!(!next.is_null());
+        next
+    }
+
+    #[inline]
+    fn copy_to_bulk(&self, start: usize, len: usize) -> SmallVec<[T; BLOCK_SIZE]> {
+        let start = start & BLOCK_MASK;
+        let mut out = SmallVec::<[T; BLOCK_SIZE]>::with_capacity(len);
+        unsafe {
+            // Fill in reverse order to preserve FIFO order while reading the
+            // most recently claimed slots first (measured faster than forward
+            // reads on the bulk benchmarks).
+            let base = out.as_mut_ptr();
+            for offset in (0..len).rev() {
+                base.add(offset).write(self.get(start + offset));
+            }
+            out.set_len(len);
+        }
+        out
+    }
+}
+
+#[inline]
+fn unpack<T>(ptr: *mut BlockNode<T>) -> (*mut BlockNode<T>, usize) {
+    let index = ptr.addr() & BLOCK_MASK;
+    (ptr.map_addr(|a| a & !(BLOCK_MASK | SWITCH)), index)
+}
+
+#[inline]
+fn pack<T>(ptr: *const BlockNode<T>, index: usize) -> *mut BlockNode<T> {
+    ptr.cast_mut().map_addr(|a| a | index)
+}
+
+/// Consumer position. `index` is a ring counter in `0..HEAD_HAS_NEXT` with
+/// `HEAD_SWITCH` set while a consumer moves to the next block and
+/// `HEAD_HAS_NEXT` set when the head block is fully claimed by producers;
+/// `block` is a hint pointing to the block containing `index`, updated under
+/// the switch bit; `start` tracks the global start index of the head block so
+/// `len`/`is_empty` can compute the pop index without dereferencing a block.
+#[derive(Debug)]
+struct Head<T> {
+    /// Ring index of the next pop (top bits are the switch and has-next flags).
+    index: AtomicUsize,
+
+  
+```
+
+### Core Architecture Module: `may_queue/src/mpsc/legacy.rs`
+```
+//! Original packed-pointer mpsc backend, used by default.
+//!
+//! The tail is a single atomic word packing the block address in the upper
+//! bits, the slot id in the low [`BLOCK_SHIFT`](super::BLOCK_SHIFT) bits, and
+//! a switch lock in the bit just above the slot id (`BlockNode` is
+//! 128-byte aligned so that bit is free on every target). The switch lock is
+//! held while the last-slot producer moves the tail to the next block.
 //!
 //! This is the fastest measured implementation (performance is the first
 //! priority), with the caveats documented in `docs/queue_handoff.md`:
@@ -625,16 +1221,18 @@ use std::mem::MaybeUninit;
 use std::ptr;
 use std::sync::atomic::Ordering;
 
-use super::{BLOCK_MASK, BLOCK_SIZE};
+use super::{BLOCK_MASK, BLOCK_SHIFT, BLOCK_SIZE, READY_SPINS};
 
-/// Top bit of the packed tail, used as the block-switch lock while the
-/// last-slot producer installs the next block.
-const TAIL_SWITCH: usize = 1usize << 63;
+/// Bit just above the slot id in the packed tail, used as the block-switch
+/// lock while the last-slot producer installs the next block.
+const TAIL_SWITCH: usize = 1usize << BLOCK_SHIFT;
 
-// `BlockNode` must be aligned enough for the low slot-id bits of a block
-// pointer to be free, and the switch bit must not overlap the id.
+// `BlockNode` must be aligned enough for the low slot-id bits and the switch
+// bit of a block pointer to be free, and the switch bit must not overlap the
+// slot id.
 const _: () = assert!(BLOCK_SIZE <= std::mem::align_of::<BlockNode<()>>());
-const _: () = assert!(TAIL_SWITCH > BLOCK_SIZE);
+const _: () = assert!(TAIL_SWITCH > BLOCK_MASK);
+const _: () = assert!(TAIL_SWITCH < std::mem::align_of::<BlockNode<()>>());
 
 /// A slot in a block.
 struct Slot<T> {
@@ -648,7 +1246,7 @@ impl<T> std::panic::RefUnwindSafe for Slot<T> {}
 /// a block node contains a bunch of items stored in a array
 /// this could make the malloc/free not that frequent, also
 /// the array could speed up list operations
-#[repr(align(64))]
+#[repr(align(128))]
 struct BlockNode<T> {
     data: [Slot<T>; BLOCK_SIZE],
     next: AtomicPtr<BlockNode<T>>,
@@ -674,7 +1272,7 @@ impl<T> BlockNode<T> {
     /// slots), and any non-zero field is written through a raw pointer, so
     /// no `BlockNode` value ever exists on the stack. Blocks are freed with
     /// `Box::from_raw`, which pairs with the global allocator used here.
-    fn new_box(start: usize) -> *mut BlockNode<T> {
+    fn new(start: usize) -> *mut BlockNode<T> {
         unsafe {
             let layout = std::alloc::Layout::new::<BlockNode<T>>();
             let ptr = std::alloc::alloc_zeroed(layout).cast::<BlockNode<T>>();
@@ -700,6 +1298,13 @@ impl<T> BlockNode<T> {
     }
 
     #[inline]
+    fn is_ready(&self, id: usize) -> bool {
+        debug_assert!(id < BLOCK_SIZE);
+        let data = unsafe { self.data.get_unchecked(id) };
+        data.ready.load(Ordering::Acquire) != 0
+    }
+
+    #[inline]
     fn try_get(&self, id: usize) -> Option<T> {
         debug_assert!(id < BLOCK_SIZE);
         let data = unsafe { self.data.get_unchecked(id) };
@@ -720,6 +1325,19 @@ impl<T> BlockNode<T> {
         unsafe { data.value.get().read().assume_init() }
     }
 
+    /// Read the indexed value from a slot already observed ready.
+    ///
+    /// # Safety
+    ///
+    /// Caller must have observed the slot ready with Acquire ordering.
+    #[inline]
+    unsafe fn get_ready(&self, id: usize) -> T {
+        debug_assert!(id < BLOCK_SIZE);
+        let data = unsafe { self.data.get_unchecked(id) };
+        debug_assert!(data.ready.load(Ordering::Acquire) != 0);
+        unsafe { data.value.get().read().assume_init() }
+    }
+
     /// Peek the indexed value.
     ///
     /// # Safety
@@ -735,13 +1353,12 @@ impl<T> BlockNode<T> {
         (*data.value.get()).assume_init_ref()
     }
 
+    /// Return the next block. `push` installs `next` before a block can be
+    /// filled or consumed, so the pointer is always non-null.
     #[inline]
-    fn wait_next_block(&self) -> *mut BlockNode<T> {
-        let mut next: *mut BlockNode<T> = self.next.load(Ordering::Acquire);
-        while next.is_null() {
-            std::hint::spin_loop();
-            next = self.next.load(Ordering::Acquire);
-        }
+    fn next_block(&self) -> *mut BlockNode<T> {
+        let next = self.next.load(Ordering::Acquire);
+        debug_assert!(!next.is_null());
         next
     }
 
@@ -763,7 +1380,7 @@ fn bulk_end(start: usize, end: usize) -> usize {
 #[inline]
 fn unpack<T>(ptr: *mut BlockNode<T>) -> (*mut BlockNode<T>, usize) {
     let index = ptr.addr() & BLOCK_MASK;
-    (ptr.map_addr(|a| a & !BLOCK_MASK), index)
+    (ptr.map_addr(|a| a & !(BLOCK_MASK | TAIL_SWITCH)), index)
 }
 
 #[inline]
@@ -783,7 +1400,7 @@ struct Head<T> {
 }
 
 impl<T> Head<T> {
-    fn new(block: *mut BlockNode<T>) -> Self {
+    const fn new(block: *mut BlockNode<T>) -> Self {
         Head {
             index: AtomicUsize::new(0),
             block: AtomicPtr::new(block),
@@ -817,11 +1434,6 @@ pub struct Queue<T> {
     // use for pop
     head: Head<T>,
 
-    // Used to delay the drop of the old block by one block, so a producer
-    // that finished the previous block's last slot can still read its `next`
-    // and `start` fields while the consumer advances.
-    old_block: AtomicPtr<BlockNode<T>>,
-
     /// Indicates that dropping a `Queue<T>` may drop values of type `T`.
     _marker: PhantomData<T>,
 }
@@ -829,83 +1441,73 @@ pub struct Queue<T> {
 unsafe impl<T: Send> Send for Queue<T> {}
 unsafe impl<T: Send> Sync for Queue<T> {}
 
-// The old_block field prevents deriving RefUnwindSafe.
+// The atomic fields contain `UnsafeCell`; `T` is never exposed via `&self`.
 impl<T> std::panic::RefUnwindSafe for Queue<T> {}
 
 impl<T> Queue<T> {
     /// create an mpsc queue
-    pub fn new() -> Self {
-        let init_block = BlockNode::new_box(0);
-        let next_block = BlockNode::new_box(BLOCK_SIZE);
-        unsafe { &*init_block }
-            .next
-            .store(next_block, Ordering::Relaxed);
+    pub const fn new() -> Self {
         Queue {
-            head: Head::new(init_block),
+            head: Head::new(ptr::null_mut()),
             tail: CachePadded::new(Tail {
-                ptr: AtomicPtr::new(init_block),
+                ptr: AtomicPtr::new(ptr::null_mut()),
                 block_start: AtomicUsize::new(0),
             }),
-            old_block: AtomicPtr::new(ptr::null_mut()),
             _marker: PhantomData,
         }
     }
 
+    /// Install the block after `next_block` if it is not there yet.
+    fn ensure_next_next(next_block: *mut BlockNode<T>) {
+        let next = unsafe { &*next_block };
+        if next.next.load(Ordering::Acquire).is_null() {
+            let new_block = BlockNode::new(next.start + BLOCK_SIZE);
+            if next
+                .next
+                .compare_exchange(
+                    ptr::null_mut(),
+                    new_block,
+                    Ordering::AcqRel,
+                    Ordering::Acquire,
+                )
+                .is_err()
+            {
+                drop(unsafe { Box::from_raw(new_block) });
+            }
+        }
+    }
+
     /// push a value to the back of queue
-    pub fn push(&self, v: T) {
-        let backoff = Backoff::new();
-        let mut tail = self.tail.ptr.load(Ordering::Acquire);
-
-        loop {
-            // Clear the switch bit so the expected value matches only when
-            // no producer is at a block boundary; a CAS against a switched
-            // tail fails and retries.
-            tail = tail.map_addr(|a| a & !TAIL_SWITCH);
-            // the block may be stale, only dereference it after the CAS succeeds
-            let (block_ptr, id) = unpack(tail);
-
-            let new_tail = if id < BLOCK_MASK {
-                pack(block_ptr, id + 1)
-            } else {
-                tail.map_addr(|a| a | TAIL_SWITCH)
-            };
-
-            // Even if ABA happens because a freed block's address is reused
-            // for a later block at the same slot id, the CAS is still safe:
-            // the packed word fully encodes the claimed (block address, slot
-            // id), so a successful CAS moves the tail from that exact position
-            // to the next one and `block_ptr`/`id` still name the current tail
-            // block and slot. Stri
 ```
 
 ### Core Architecture Module: `may_queue/src/mpsc/mod.rs`
 ```
 //! An unbounded multi-producer, single-consumer queue and channel.
 //!
-//! Two backends are selected by pointer width:
+//! Two backends are available, selected by the `ring` feature:
 //!
-//! * 64-bit targets use the original packed-pointer tail algorithm
+//! * By default, all targets use the original packed-pointer tail algorithm
 //!   (`legacy`), the fastest measured implementation. The tail packs a block
-//!   pointer and slot id into one atomic word; a stalled producer can observe
-//!   pointer ABA if a freed block address is reused at the same slot id.
-//!   Hardware behaves correctly because the packed word encodes the full
-//!   position, while strict-provenance tools such as Miri may report the
+//!   pointer, slot id, and switch bit into one atomic word; a stalled producer
+//!   can observe pointer ABA if a freed block address is reused at the same
+//!   slot id. Hardware behaves correctly because the packed word encodes the
+//!   full position, while strict-provenance tools such as Miri may report the
 //!   recycled pointer. `len`/`is_empty`/`peek` use a separate block-start
 //!   atomic and never dereference a block loaded from the packed tail.
-//! * Other targets use the ring-index plus block-hint algorithm (`ring`),
-//!   which only needs `usize` atomics and avoids pointer packing. Its index
-//!   wraps every ~2^31 pushes on 32-bit; a thread stalled across a full cycle
-//!   could revisit a block pointer, the same theoretical ABA window crossbeam
-//!   accepts on its `usize` fallback.
+//! * With the `ring` feature, the ring-index plus block-hint algorithm
+//!   (`ring`) is used instead. It only needs `usize` atomics and avoids pointer
+//!   packing. Its index wraps every ~2^31 pushes on 32-bit; a thread stalled
+//!   across a full cycle could revisit a block pointer, the same theoretical
+//!   ABA window crossbeam accepts on its `usize` fallback.
 
-#[cfg(target_pointer_width = "64")]
+#[cfg(not(feature = "ring"))]
 mod legacy;
-#[cfg(not(target_pointer_width = "64"))]
+#[cfg(feature = "ring")]
 mod ring;
 
-#[cfg(target_pointer_width = "64")]
+#[cfg(not(feature = "ring"))]
 pub use legacy::Queue;
-#[cfg(not(target_pointer_width = "64"))]
+#[cfg(feature = "ring")]
 pub use ring::Queue;
 
 use smallvec::SmallVec;
@@ -915,11 +1517,20 @@ use std::fmt;
 use std::sync::Arc;
 
 /// Number of slots in each block.
-pub const BLOCK_SIZE: usize = 1 << BLOCK_SHIFT;
+const BLOCK_SIZE: usize = 1 << BLOCK_SHIFT;
 /// Mask for the slot offset within a block.
-pub const BLOCK_MASK: usize = BLOCK_SIZE - 1;
+const BLOCK_MASK: usize = BLOCK_SIZE - 1;
 /// Log2 of [`BLOCK_SIZE`].
-pub const BLOCK_SHIFT: usize = 6;
+const BLOCK_SHIFT: usize = 6;
+/// Number of `spin_loop` iterations `pop`/`bulk_pop` wait for a just-claimed
+/// slot to become ready before consulting the tail index.
+///
+/// The producer claims a slot with the tail CAS and marks it ready a few
+/// instructions later. Reading the tail to decide empty/claimed while the
+/// consumer is chasing the producer touches the producer's hot tail cache
+/// line, forcing a cross-core transfer on every push; a short ready spin
+/// resolves the common case without touching the tail.
+const READY_SPINS: usize = 4;
 
 /// The producing half of a split [`Queue`]. It is cloneable, `Send`, and
 /// `Sync` for `T: Send`, so multiple producers can share it and push safely.
@@ -1163,34 +1774,11 @@ mod tests {
             for i in 0..500usize {
                 tx.push(i);
             }
-        });
-        let h2 = thread::spawn(move || {
-            for i in 500..1000usize {
-                tx2.push(i);
-            }
-        });
-
-        let mut count = 0;
-        let mut sum = 0;
-        while count < 1000 {
-            if let Some(v) = rx.pop() {
-                assert!(v < 1000);
-                count += 1;
-                sum += v;
-            }
-        }
-        h1.join().unwrap();
-        h2.join().unwrap();
-        assert_eq!(sum, (0..1000).sum::<usize>());
-    }
-
-    #[test]
-    fn queue_peek()
 ```
 
 ### Core Architecture Module: `may_queue/src/mpsc/ring.rs`
 ```
-//! Index + block-hint mpsc backend used on non-64-bit targets.
+//! Index + block-hint mpsc backend, used with the `ring` feature.
 //!
 //! The tail position is a ring index in `0..TAIL_SWITCH` plus a block hint;
 //! only the scalar index is CASed, so a recycled block address cannot cause
@@ -1209,7 +1797,7 @@ use std::mem::MaybeUninit;
 use std::ptr;
 use std::sync::atomic::Ordering;
 
-use super::{BLOCK_MASK, BLOCK_SIZE};
+use super::{BLOCK_MASK, BLOCK_SIZE, READY_SPINS};
 
 /// Top bit of the tail index, used while a producer moves the tail block
 /// pointer to the next block.
@@ -1268,7 +1856,7 @@ impl<T> BlockNode<T> {
     /// slots), and any non-zero field is written through a raw pointer, so
     /// no `BlockNode` value ever exists on the stack. Blocks are freed with
     /// `Box::from_raw`, which pairs with the global allocator used here.
-    fn new_box() -> *mut BlockNode<T> {
+    fn new() -> *mut BlockNode<T> {
         unsafe {
             let layout = std::alloc::Layout::new::<BlockNode<T>>();
             let ptr = std::alloc::alloc_zeroed(layout).cast::<BlockNode<T>>();
@@ -1293,6 +1881,13 @@ impl<T> BlockNode<T> {
     }
 
     #[inline]
+    fn is_ready(&self, id: usize) -> bool {
+        debug_assert!(id < BLOCK_SIZE);
+        let data = unsafe { self.data.get_unchecked(id) };
+        data.ready.load(Ordering::Acquire) != 0
+    }
+
+    #[inline]
     fn try_get(&self, id: usize) -> Option<T> {
         debug_assert!(id < BLOCK_SIZE);
         let data = unsafe { self.data.get_unchecked(id) };
@@ -1310,6 +1905,19 @@ impl<T> BlockNode<T> {
         while data.ready.load(Ordering::Acquire) == 0 {
             std::hint::spin_loop();
         }
+        unsafe { data.value.get().read().assume_init() }
+    }
+
+    /// Read the indexed value from a slot already observed ready.
+    ///
+    /// # Safety
+    ///
+    /// Caller must have observed the slot ready with Acquire ordering.
+    #[inline]
+    unsafe fn get_ready(&self, id: usize) -> T {
+        debug_assert!(id < BLOCK_SIZE);
+        let data = unsafe { self.data.get_unchecked(id) };
+        debug_assert!(data.ready.load(Ordering::Acquire) != 0);
         unsafe { data.value.get().read().assume_init() }
     }
 
@@ -1358,7 +1966,7 @@ struct Head<T> {
 }
 
 impl<T> Head<T> {
-    fn new(block: *mut BlockNode<T>) -> Self {
+    const fn new(block: *mut BlockNode<T>) -> Self {
         Head {
             index: AtomicUsize::new(0),
             block: AtomicPtr::new(block),
@@ -1408,17 +2016,12 @@ impl<T> std::panic::RefUnwindSafe for Queue<T> {}
 
 impl<T> Queue<T> {
     /// create an mpsc queue
-    pub fn new() -> Self {
-        let init_block = BlockNode::new_box();
-        let next_block = BlockNode::new_box();
-        unsafe { &*init_block }
-            .next
-            .store(next_block, Ordering::Relaxed);
+    pub const fn new() -> Self {
         Queue {
-            head: Head::new(init_block),
+            head: Head::new(ptr::null_mut()),
             tail: Tail {
-                index: AtomicUsize::new(0).into(),
-                block: AtomicPtr::new(init_block).into(),
+                index: CachePadded::new(AtomicUsize::new(0)),
+                block: CachePadded::new(AtomicPtr::new(ptr::null_mut())),
             },
             _marker: PhantomData,
         }
@@ -1428,7 +2031,7 @@ impl<T> Queue<T> {
     fn ensure_next_next(next_block: *mut BlockNode<T>) {
         let next = unsafe { &*next_block };
         if next.next.load(Ordering::Acquire).is_null() {
-            let new_block = BlockNode::new_box();
+            let new_block = BlockNode::new();
             if next
                 .next
                 .compare_exchange(
@@ -1464,590 +2067,8 @@ impl<T> Queue<T> {
                 block_ptr = self.tail.block.load(Ordering::Acquire);
                 cached_block_start = block_start;
             }
-            let id = tail_index & BLOCK_MASK;
-            // Wrap within `0..TAIL_SWITCH`. Because BLOCK_SIZE divides
-            // TAIL_SWITCH, the wrap from `TAIL_SWITCH - 1` to 0 happens at the
-            // last slot of a block (`id == BLOCK_MASK`) and uses the normal
-            // switch handoff with `new_index` already masked to 0.
-            let new_index = (tail_index + 1) & INDEX_MASK;
-            let target = if id == BLOCK_MASK {
-                new_index | TAIL_SWITCH
-            } else {
-                new_index
-            };
-
-            match self.tail.index.compare_exchange_w
-```
-
-### Core Architecture Module: `may_queue/src/mpsc_list_v1.rs`
-```
-use std::cell::Cell;
-use std::marker::PhantomData;
-use std::ptr;
-use std::sync::atomic::{AtomicPtr, AtomicUsize, Ordering};
-use std::sync::Arc;
-
-use crossbeam_utils::{Backoff, CachePadded};
-
-use crate::atomic_option::AtomicOption;
-
-struct Node<T> {
-    next: AtomicPtr<Node<T>>,
-    // The slot itself is the ownership token between the single consumer
-    // (`pop`/`pop_if`/`peek_with`) and the `Entry` handles (`remove`),
-    // which may run on different threads: a value is taken out with an atomic
-    // swap, so only one of them can own it at a time.
-    value: AtomicOption<T>,
-    refs: AtomicUsize,
-}
-// bit 28 is the linked bit; the low 28 bits hold the ref count, initially 2
-// for the handle and the list
-const LINK_BIT: usize = 0x1000_0000;
-const REF_COUNT_MASK: usize = LINK_BIT - 1;
-const REF_INIT: usize = LINK_BIT | 2;
-
-impl<T> Node<T> {
-    fn new(v: Option<T>) -> *mut Node<T> {
-        let value = match v {
-            Some(v) => AtomicOption::some(v),
-            None => AtomicOption::none(),
-        };
-        Box::into_raw(Box::new(Node {
-            next: AtomicPtr::new(ptr::null_mut()),
-            value,
-            refs: AtomicUsize::new(REF_INIT),
-        }))
-    }
-
-    /// true if the value was not taken out permanently yet
-    #[inline]
-    fn is_linked(&self) -> bool {
-        self.refs.load(Ordering::Acquire) & LINK_BIT != 0
-    }
-
-    /// Takes the value out of the node.
-    ///
-    /// Returns `None` if the value is permanently gone (the node was popped or
-    /// removed). A value that another thread holds transiently (a concurrent
-    /// `pop`, `peek_with` or `remove`) is waited for and taken once it is put
-    /// back.
-    fn take_value(&self) -> Option<ValueGuard<'_, T>> {
-        let backoff = Backoff::new();
-        loop {
-            if let Some(value) = self.value.take() {
-                return Some(ValueGuard {
-                    node: self,
-                    value: Some(value),
-                });
-            }
-            if !self.is_linked() {
-                return None;
-            }
-            backoff.snooze();
-        }
-    }
-}
-
-/// Puts a value taken from a node back unless the caller commits it.
-struct ValueGuard<'a, T> {
-    node: &'a Node<T>,
-    value: Option<T>,
-}
-
-impl<T> ValueGuard<'_, T> {
-    #[inline]
-    fn as_mut(&mut self) -> &mut T {
-        self.value.as_mut().unwrap()
-    }
-
-    /// Keep the value instead of putting it back.
-    #[inline]
-    fn commit(mut self) -> T {
-        self.value.take().unwrap()
-    }
-}
-
-impl<T> Drop for ValueGuard<'_, T> {
-    #[inline]
-    fn drop(&mut self) {
-        if let Some(value) = self.value.take() {
-            self.node.value.store(value);
-        }
-    }
-}
-
-/// An owning handle to an entry in the queue.
-///
-/// Dropping the handle releases its reference to the entry; [`Entry::remove`]
-/// claims the value and unlinks the entry unless it is the newest node.
-pub struct Entry<T>(ptr::NonNull<Node<T>>);
-
-// the handle is a reference-counted token: the value is reached by consuming
-// it in `remove`, which may run on any thread, so `T: Send` is enough to share
-// the handle
-unsafe impl<T: Send> Sync for Entry<T> {}
-unsafe impl<T: Send> Send for Entry<T> {}
-
-impl<T> Entry<T> {
-    /// judge if the node is still linked in the list
-    #[inline]
-    pub fn is_link(&self) -> bool {
-        // SAFETY: `self` keeps the node alive
-        unsafe { self.0.as_ref() }.is_linked()
-    }
-
-    /// Remove the entry from the queue and return its value.
-    ///
-    /// Returns `None` if the value was already popped or claimed by another
-    /// [`Entry::remove`], or if this entry is the newest node, which is left
-    /// in the list for the consumer.
-    ///
-    /// The value is claimed with an atomic swap and the node is only marked as
-    /// removed (its link bit is cleared); it stays linked until the consumer
-    /// reaches it, which retires it. The list reference is released by the
-    /// consumer, so a concurrent `pop` can't free the node while this side is
-    /// still touching it, and any number of handles may remove concurrently.
-    pub fn remove(self) -> Option<T> {
-        let node = unsafe { self.0.as_ref() };
-
-        // claim the value: if it is gone, the consumer already popped the
-        // node and there is nothing left to do
-        let guard = node.take_value()?;
-
-        // the newest node has no `next`; removing it would mean updating
-        // the queue head, so leave it in the list (and leave its value to
-        // the consumer, the guard puts it back)
-        //
-        // this is mainly used in the timer list, so it's rarely
-        // the next is not contention for that we have wait some time already
-        // leave the last node not removed also persist the queue for a while
-        // that prevent frequent queue create and destroy
-        if node.next.load(Ordering::Acquire).is_null() {
-            return None;
-        }
-
-        // clear the link bit so `pop` retires the node instead of
-        // delivering it; the list reference is released when the consumer
-        // advances past it
-        node.refs.fetch_and(REF_COUNT_MASK, Ordering::AcqRel);
-
-        Some(guard.commit())
-    }
-}
-
-impl<T> Drop for Entry<T> {
-    // the node is released exactly when the last reference goes away: the
-    // list reference is held until the consumer retires the node, so this can
-    // run on any thread without freeing a node another thread is using
-    fn drop(&mut self) {
-        // SAFETY: this handle keeps the node alive until the count drops to 0
-        let node = unsafe { self.0.as_ref() };
-        if node.refs.fetch_sub(1, Ordering::AcqRel) == 1 {
-            // SAFETY: the last reference is gone, no other thread can use it
-            let _: Box<Node<T>> = unsafe { Box::from_raw(self.0.as_ptr()) };
-        }
-    }
-}
-
-/// Create a multi-producer single-consumer queue.
-///
-/// The returned [`Sender`] can be cloned and used from any thread. The
-/// [`Receiver`] is not cloneable and not `Sync`, so the consuming operations
-/// (`pop`/`pop_if`/`peek_with`) can only be used by the thread that owns the
-/// receiver, or through a lock.
-pub fn channel<T>() -> (Sender<T>, Receiver<T>) {
-    let inner = Arc::new(Inner::new());
-    (Sender(Arc::clone(&inner)), Receiver(inner, PhantomData))
-}
-
-/// The multi-producer handle.
-///
-/// `Sender` is cloneable, and `push` may be called from any thread.
-pub struct Sender<T>(Arc<Inner<T>>);
-
-impl<T> Clone for Sender<T> {
-    #[inline]
-    fn clone(&self) -> Self {
-        Sender(Arc::clone(&self.0))
-    }
-}
-
-impl<T> Sender<T> {
-    /// Pushes a new value onto this queue.
-    /// if the new node is head, indicate a true
-    /// this is used to update the BH if it's a new head
-    #[inline]
-    pub fn push(&self, t: T) -> (Entry<T>, bool) {
-        self.0.push(t)
-    }
-}
-
-/// The single-consumer handle.
-///
-/// The receiver is not cloneable and not `Sync`, so there is exactly one handle
-/// that can take values out of the queue, and it can only be used by one thread
-/// at a time. It is `Send` and may be moved to the consuming thread.
-pub struct Receiver<T>(Arc<Inner<T>>, PhantomData<Cell<()>>);
-
-impl<T> Receiver<T> {
-    /// if the queue is empty
-    #[inline]
-    pub fn is_empty(&self) -> bool {
-        self.0.is_empty()
-    }
-
-    /// call `f` with the head value
-    ///
-    /// Removed nodes (tombstones) are skipped, so this returns the first value
-    /// that is still queued instead of `None` for a node that `remove` already
-    /// claimed. The value is taken out while `f` runs, and put back afterwards.
-    ///
-    /// Note that `f` must not call back into this queue, it would wait for the
-    /// value that is currently taken out.
-    #[inline]
-    pub fn peek_with<F, R>(&self, f: F) -> Option<R>
-    where
-        F: FnOnce(&T) -> R,
-    {
-        self.0.peek_with(f)
-    }
-
-    /// Pops some data from this queue.
-    #[inline]
-    pub fn pop(&self) -> Option<T> {
-        self.0.pop()
-    }
-
-    /// Pops the head value if the supplied predicate accepts it.
-    #[inline]
-    pub fn pop_if<F>(&self, f: &F) -> Option<T>
-    where
-        F: Fn(&T) -> bool,
-    {
-        self.0.pop_if(f)
-    }
-}
-
-// the shared queue state behind a `Sender`/`Receiver` pair
-struct Inner<T> {
-    head: CachePadded<AtomicPtr<Node<T>>>,
-    // only written by the consumer, but read by the producers
-    tail: AtomicPtr<Node<T>>,
-}
-
-unsafe impl<T: Send> Send for Inner<T> {}
-unsafe impl<T: Send> Sync for Inner<T> {}
-
-impl<T> Inner<T> {
-    /// Creates a new queue that is safe to share among multiple producers and
-    /// one consumer.
-    fn new() -> Inner<T> {
-        let stub = Node::new(None);
-        // there is no handle for the node, so it's ref should be 1 now
-        // SAFETY: `stub` was just allocated
-        unsafe { &*stub }.refs.store(1, Ordering::Relaxed);
-        Inner {
-            head: AtomicPtr::new(stub).into(),
-            tail: AtomicPtr::new(stub),
-        }
-    }
-
-    fn push(&self, t: T) -> (Entry<T>, bool) {
-        let node = Node::new(Some(t));
-        let prev = self.head.swap(node, Ordering::AcqRel);
-        // SAFETY: `prev` was the queue head until the swap, and the queue keeps
-        // it alive through its list reference until the consumer retires it
-        unsafe { (*prev).next.store(node, Ordering::Release) };
-        let tail = self.tail.load(Ordering::Relaxed);
-        let is_head = std::ptr::eq(tail, prev);
-        // SAFETY: `node` was just allocated, so the pointer is not null
-        (Entry(unsafe { ptr::NonNull::new_unchecked(node) }), is_head)
-    }
-
-    /// if the queue is empty
-    #[inline]
-    fn is_empty(&self) -> bool {
-        let tail = self.tail.load(Ordering::Relaxed);
-        // the list is empty
-        std::ptr::eq(self.head.load(Ordering::Acquire), tail)
-    }
-
-    /// call `f` with the head value
-    ///
-    /// Removed nodes (tombstones) are skipped, so this returns the first value
-    /// that is still queued instead of `None` for 
-```
-
-### Core Architecture Module: `may_queue/src/spmc.rs`
-```
-use crossbeam_utils::{Backoff, CachePadded};
-use smallvec::SmallVec;
-
-use crate::atomic::{AtomicPtr, AtomicUsize};
-
-use std::cell::{Cell, UnsafeCell};
-use std::fmt;
-use std::marker::PhantomData;
-use std::mem::MaybeUninit;
-use std::panic::{RefUnwindSafe, UnwindSafe};
-use std::ptr;
-use std::sync::atomic::Ordering;
-use std::sync::Arc;
-
-/// Number of slots in each block.
-pub const BLOCK_SIZE: usize = 1 << BLOCK_SHIFT;
-/// Mask for the slot offset within a block.
-pub const BLOCK_MASK: usize = BLOCK_SIZE - 1;
-/// Log2 of [`BLOCK_SIZE`].
-pub const BLOCK_SHIFT: usize = 5;
-
-/// High bit of `Head::index` used while a consumer moves the head pointer to
-/// the next block. It prevents other consumers from reserving slots until the
-/// block pointer is updated.
-///
-/// The index itself is kept in `0..HEAD_SWITCH` and wraps to 0 via
-/// `INDEX_MASK`. Since `BLOCK_SIZE` divides `HEAD_SWITCH`, the wrap lands on a
-/// block boundary and reuses the same last-slot handoff. This gives ~2^63
-/// pushes on 64-bit and ~2^31 on 32-bit before the numeric index repeats; a
-/// thread stalled across a full cycle could still revisit a cached block
-/// pointer, the same theoretical ABA window crossbeam accepts on its `usize`
-/// fallback.
-const HEAD_SWITCH: usize = 1 << (usize::BITS - 1);
-
-/// Mask that keeps an index in `0..HEAD_SWITCH`.
-const INDEX_MASK: usize = HEAD_SWITCH - 1;
-
-/// Number of ring positions from `from` to `to`, wrapping at `HEAD_SWITCH`.
-#[inline]
-fn wrap_distance(from: usize, to: usize) -> usize {
-    to.wrapping_sub(from) & INDEX_MASK
-}
-
-/// A slot in a block.
-struct Slot<T> {
-    /// The value.
-    value: UnsafeCell<MaybeUninit<T>>,
-}
-
-/// a block node contains a bunch of items stored in a array
-/// this could make the malloc/free not that frequent, also
-/// the array could speed up list operations
-#[repr(align(32))]
-struct BlockNode<T> {
-    data: [Slot<T>; BLOCK_SIZE],
-    used: AtomicUsize,
-    next: AtomicPtr<BlockNode<T>>,
-}
-
-/// we don't implement the block node Drop trait
-/// the queue is responsible to drop all the items
-/// and would call its get() method for the dropping
-impl<T> BlockNode<T> {
-    /// Allocate the block directly on the heap.
-    ///
-    /// `Box::new(BlockNode { .. })` first materialises the whole node -
-    /// BLOCK_SIZE slots of `T` - on the caller's stack and then moves it to
-    /// the heap. With a large `T` on a small coroutine stack that is a
-    /// guard-page hit at an arbitrary push, and a coroutine killed by stack
-    /// overflow does not unwind, so the queue is left corrupted mid-push
-    /// and every later consumer blocks forever.
-    ///
-    /// `alloc_zeroed` never touches the stack: zeroed memory is a valid
-    /// state for every field here (atomics at 0 / null, `MaybeUninit`
-    /// slots), and any non-zero field is written through a raw pointer, so
-    /// no `BlockNode` value ever exists on the stack. Blocks are freed with
-    /// `Box::from_raw`, which pairs with the global allocator used here.
-    fn new() -> *mut BlockNode<T> {
-        unsafe {
-            let layout = std::alloc::Layout::new::<BlockNode<T>>();
-            let ptr = std::alloc::alloc_zeroed(layout).cast::<BlockNode<T>>();
-            if ptr.is_null() {
-                std::alloc::handle_alloc_error(layout);
-            }
-            ptr::addr_of_mut!((*ptr).used).write(AtomicUsize::new(BLOCK_SIZE));
-            ptr
-        }
-    }
-
-    /// write index with data
-    #[inline]
-    fn set(&self, index: usize, v: T) {
-        debug_assert!(index < BLOCK_SIZE);
-        unsafe {
-            let data = self.data.get_unchecked(index & BLOCK_MASK);
-            data.value.get().write(MaybeUninit::new(v));
-        }
-    }
-
-    /// read out indexed value
-    /// this would make the underlying data dropped when it get out of scope
-    #[inline]
-    fn get(&self, id: usize) -> T {
-        debug_assert!(id < BLOCK_SIZE);
-        unsafe {
-            let data = self.data.get_unchecked(id);
-            data.value.get().read().assume_init()
-        }
-    }
-
-    /// make a range slots read
-    /// if all slots read, then we can safely free the block
-    #[inline]
-    fn mark_slots_read(&self, size: usize) -> bool {
-        // AcqRel so the thread that frees the block sees all the reads from the other threads
-        let old = self.used.fetch_sub(size, Ordering::AcqRel);
-        old == size
-    }
-
-    #[inline]
-    fn copy_to_bulk(&self, start: usize, len: usize) -> SmallVec<[T; BLOCK_SIZE]> {
-        let start = start & BLOCK_MASK;
-        (start..start + len).map(|id| self.get(id)).collect()
-    }
-}
-
-/// Consumer position. `index` is a ring counter in `0..HEAD_SWITCH` and is the
-/// only field used in the reservation CAS, so pointer reuse cannot cause ABA
-/// within a cycle. `block` is a hint pointing to the block containing `index`;
-/// it is updated under `HEAD_SWITCH`.
-#[derive(Debug)]
-struct Head<T> {
-    /// Global index of the next pop (top bit is `HEAD_SWITCH` while moving).
-    index: AtomicUsize,
-    /// Block containing the next pop index.
-    block: AtomicPtr<BlockNode<T>>,
-}
-
-/// Producer position. Only the single producer reads or writes `block`, and
-/// only the producer writes `index`.
-#[derive(Debug)]
-struct Tail<T> {
-    /// Global index of the next push.
-    index: AtomicUsize,
-    /// Block that receives the next push.
-    block: AtomicPtr<BlockNode<T>>,
-}
-
-/// spmc unbounded queue
-#[derive(Debug)]
-pub struct Queue<T> {
-    // ----------------------------------------
-    // use for pop
-    // Unlike `mpsc::Tail`, whose `index` and `block` each have their own cache
-    // line, `Head` keeps both fields in one `CachePadded` region: every pop
-    // touches both, and splitting them measured 3-9% slower.
-    head: CachePadded<Head<T>>,
-
-    // -----------------------------------------
-    // use for push
-    // Single producer, but kept on its own line because consumers load
-    // `tail.index` on every pop.
-    tail: CachePadded<Tail<T>>,
-
-    /// Indicates that dropping a `Queue<T>` may drop values of type `T`.
-    _marker: PhantomData<T>,
-}
-
-unsafe impl<T: Send> Send for Queue<T> {}
-unsafe impl<T: Send> Sync for Queue<T> {}
-
-// The atomic fields contain `UnsafeCell`; `T` is never exposed via `&self`.
-impl<T> RefUnwindSafe for Queue<T> {}
-
-impl<T> Queue<T> {
-    /// create an spmc queue
-    pub fn new() -> Self {
-        let init_block = BlockNode::<T>::new();
-        Queue {
-            head: Head {
-                index: AtomicUsize::new(0),
-                block: AtomicPtr::new(init_block),
-            }
-            .into(),
-            tail: Tail {
-                index: AtomicUsize::new(0),
-                block: AtomicPtr::new(init_block),
-            }
-            .into(),
-            _marker: PhantomData,
-        }
-    }
-
-    /// push a value to the back of queue
-    ///
-    /// # Safety
-    ///
-    /// This queue is single-producer: callers must guarantee that at most one
-    /// thread calls `push` at a time, and that calls made from different
-    /// threads are ordered by a happens-before edge (for example by moving the
-    /// unique producer handle to the next thread). Concurrent producers race
-    /// on the tail position and on the slot being written.
-    ///
-    /// Safe access is provided through [`Local::push_back`].
-    pub unsafe fn push(&self, v: T) {
-        // SAFETY: the caller guarantees there is no concurrent producer, and
-        // all previous producer mutations happened-before this call.
-        let push_index = unsafe { self.tail.index.unsync_load() };
-        let block_ptr = unsafe { self.tail.block.unsync_load() };
-        let block = unsafe { &*block_ptr };
-        let id = push_index & BLOCK_MASK;
-        // store the data
-        block.set(id, v);
-
-        let new_index = (push_index + 1) & INDEX_MASK;
-        if new_index & BLOCK_MASK == 0 {
-            // alloc new block node if the tail is full
-            let new_block = BlockNode::new();
-            // publish the next block before the tail index moves into it
-            block.next.store(new_block, Ordering::Release);
-            self.tail.block.store(new_block, Ordering::Relaxed);
-        }
-
-        // commit the push, this also publishes the stored value
-        self.tail.index.store(new_index, Ordering::Release);
-    }
-
-    /// pop from the queue, if it's empty return None
-    pub fn pop(&self) -> Option<T> {
-        self.pop_with_tail(None)
-    }
-
-    /// pop from the queue, if it's empty return None
-    fn local_pop(&self) -> Option<T> {
-        // local pop only runs on the producer thread, so the tail is not changed
-        let tail_index = unsafe { self.tail.index.unsync_load() };
-        self.pop_with_tail(Some(tail_index))
-    }
-
-    /// Shared implementation of `pop` and `local_pop`.
-    ///
-    /// `local_tail` is `Some(tail_index)` only for the single-producer local
-    /// path, whose unsynchronized tail snapshot never changes. `None` is the
-    /// concurrent path: the tail is loaded after the head and refreshed after
-    /// contention or a block handoff.
-    fn pop_with_tail(&self, local_tail: Option<usize>) -> Option<T> {
-        let backoff = Backoff::new();
-        let mut head_index = self.head.index.load(Ordering::Acquire);
-        let mut tail_index = match local_tail {
-            Some(tail_index) => tail_index,
-            None => self.tail.index.load(Ordering::Acquire),
-        };
-        let reload_tail = local_tail.is_none();
-        loop {
-            if head_index & HEAD_SWITCH != 0 {
-                backoff.snooze();
-                head_index = self.head.index.load(Ordering::Acquire);
-                if reload_tail {
-                    tail_index = self.tail.index.load(Ordering::Acquire);
-                }
-                continue;
-            }
-            if head_index == tail_index {
-                return None;
-            }
-            let block_ptr = self.head.block.load(Ordering::Acquire);
-            let id = head_index & BLOCK_MASK;
-            let new_index = (hea
+            if block_ptr.is_null() {
+                std::hint::cold_path
 ```
 
 
@@ -2074,256 +2095,539 @@ impl<T> Queue<T> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ca9cf14f` (2026-12-22)
-**Commit Message**: test: run concurrent-resume race tests on a dedicated thread
+### Incident Patch 1: `bf0772a8` (2026-12-26)
+**Commit Message**: fix(queue): add undelayed bulk_pop for scheduler and work stealing
 
-Builder::id is only a placement hint. With work stealing enabled the
-coroutine could be stolen by the handle's shard worker, where the
-blocking post-submit hook kept the IOCP/io_uring completion from being
-processed, flaking the regression tests with observed == 0.
+Add may_queue::mpsc::Queue::bulk_pop_no_delay in both legacy and ring
+backends using a const-generic DELAY on bulk_pop_inner/fast_bulk_pop,
+and make spmc::Steal::steal_into use the undelayed bulk_pop path. The
+small-batch adaptive delay stays on the public bulk_pop paths for tight
+streaming bulk consumers, but scheduler-style callers that drain many
+small batches can skip the 64-spin pause.
 
-Run the first resume (and therefore subscribe) via spawn_local on a
-dedicated OS thread, leaving the coroutine suspended for the shard
-worker to resume on completion.
+This addresses the may bench regressions from the mpsc/spmc small-batch
+delay (smoke_bench_1 6.05 -> 7.32 ms, spawn_bench 0.92 -> ~1.5-1.8 ms;
+verified against saved bench binaries). Update the may_queue README,
+changelog, and queue handoff notes.
 
-**File**: `CHANGES.md` (modified, +1/-0)
+Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
+
+**File**: `docs/queue_handoff.md` (modified, +30/-0)
 ```diff
-@@ -31,6 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+@@ -1227,6 +1227,36 @@ Investigation of the slow `bulk_1p1c_bench`/`bulk_4p4c_test` (~42/48 ms vs
+   (81+4+8), `--all-features` (84+4+8), `--no-default-features --lib spsc`
+   (13) pass; Miri `spsc::tests::split_send_not_sync` passes.
  
- - fix a Windows io busy loop when an IOCP completion resumes the coroutine before `subscribe` returns: waiters are no longer moved out of their stack slot in `done` and drop their `DelayDrop` guard first, so the concurrent guard drop is observed instead of spinning in `yield_now`; add a deterministic regression test for the concurrent-resume race
- - apply the same waiter-race fix to the Linux `io_uring` adapters (keep waiters in place across `done` and drop `DelayDrop` first), covering cross-shard submissions from the plain-thread/proxy and timer-thread paths; add a matching concurrent-resume regression test
-+- fix the Windows and Linux `io_uring` concurrent-resume regression tests to run `subscribe` on a dedicated thread, since `Builder::id` is only a placement hint and work stealing could move the coroutine onto the shard worker, where the blocking test hook kept the completion from being processed
- - treat the generator's forced unwind of a dropped suspended coroutine as a coroutine cancellation, so the stack-local guards it drops do not poison the sync primitives (the existing `generator = "0.8.12"` requirement picks up the generator behavior automatically)
- - detect a coroutine stack overflow from the `StackErr` the coroutine ended with, so the process always exits with `stack overflow detected`; the stack usage sample alone missed overflows whose frames did not write the bottom of the stack, and the process kept running with an abandoned coroutine
- - update `generator` to 0.8.17 and detect stack overflows solely with `Generator::is_overflowed`, dropping the stack usage sample check, so a body that panics with `StackErr` is not mistaken for an overflow; stack usage is now only queried for the debug print, not on every coroutine completion; run the stack-overflow test on Windows as well
++### `may` bench regression fix: undelayed `bulk_pop` paths (2026-12-26)
++
++- `cargo +nightly bench --bench lib` on `may` regressed after `1410cf3` once the
++  queue work landed. Alternating medians of saved bench binaries showed two
++  unrelated causes:
++  - `yield_bench` (19.6 -> 31.8 ms) and `smoke_bench` (2.40 -> 3.62 ms): fat
++    LTO stopped inlining `generator`'s `GeneratorImpl::resume` in the worker
++    loop after `be3683f`/`9f49cd1` (it flipped back at `7856d63`). The
++    out-of-line `resume` symbol is present in every slow binary and absent in
++    every fast one. Fixed by `generator-rs` master `5e6ed5c` (force-inline the
++    resume hot path); `may` now pins that generator rev.
++  - `smoke_bench_1` (6.05 -> 7.32 ms) and `spawn_bench` (0.92 -> ~1.5-1.8 ms):
++    the new small-batch delay in `mpsc::bulk_pop` (`668277f`, adjusted in
++    `9f49cd1`) pauses every small batch drained by `Scheduler::collect_global`,
++    and the `spmc::bulk_pop` delay (`7856d63`, raised to 64 spins in `358d68c`)
++    pauses `Steal::steal_into` batches. Each small batch paid 64 `spin_loop`
++    (`pause`) iterations on the scheduler path.
++- Fix: keep the delayed `bulk_pop` for tight streaming bulk consumers, but add
++  undelayed paths for scheduler-style callers:
++  - `mpsc::Queue::bulk_pop_no_delay` in both backends, using a const-generic
++    `DELAY` on `bulk_pop_inner`/`fast_bulk_pop`; `Scheduler::collect_global`
++    and the selector `free_ev` drain call it.
++  - `spmc::Steal::steal_into` calls the crate-private undelayed
++    `bulk_pop_no_delay` (`spmc` legacy/ring `bulk_pop_inner::<false>`); the
++    public `Queue::bulk_pop` / `Receiver::bulk_pop` stay delayed.
++- Verification: `cargo test -p may_queue` (default/ring/all-features) and
++  `may` `cargo test --lib` pass; alternating medians with the fixed tree are
++  `yield_bench` 20.3 ms, `smoke_bench` 2.45 ms, `smoke_bench_1` 6.02 ms,
++  `spawn_bench` 0.92 ms (matching `1410cf3`: 19.6 / 2.40 / 6.05 / 0.92 ms).
++
+ ## Verification commands
+ 
+ ```powershell
 ```
 
-**File**: `src/io/sys/linux_uring/net/socket_read.rs` (modified, +35/-25)
+**File**: `may_queue/CHANGES.md` (modified, +1/-0)
 ```diff
-@@ -142,29 +142,39 @@ mod tests {
-         *AFTER_SUBMIT_HOOK.lock().unwrap_or_else(|e| e.into_inner()) = Some(hook);
+@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - In `mpmc` `bulk_pop` and `spmc` `bulk_pop` (legacy and ring backends), pause small batches (`len < BLOCK_SIZE`) with 64 `spin_loop` iterations before copying so a tight consumer does not bounce the current slot cache line with the producer on every item; full-block batches and empty returns are not delayed (sparse single-item batches pay the brief pause). The delay constants and helper are shared in the crate root (`SMALL_BATCH_SPINS = 64`, `delay_small_bulk_batch(len, BLOCK_SIZE)`)
+ - Apply the same shared small-batch adaptive delay to `mpsc` `bulk_pop` in both `legacy` and `ring` backends, before copying in both the `fast_bulk_pop` ready-prefix path (two-pass ready scan, then delay, then `get_ready` copy) and the tail fallback; improves streaming `bulk_pop` throughput by ~25-32% at the same sparse-latency tradeoff
+ - Add a per-block `published` count to `spsc` so `pop`/`bulk_pop` read the head block's published slot count instead of the producer-hot tail index; `READY_SPINS = 4` retries a just-published slot before the tail fallback, `published == BLOCK_SIZE` acts as a full-block (`HAS_NEXT`) hint for `bulk_pop`, and small bulk batches use the shared adaptive delay. Producer stores `tail.index` before `published` so the consumer cannot advance past the committed tail, and `inner_cache` clears the count before reusing a block
++- Add `mpsc::Queue::bulk_pop_no_delay` (both backends) and use it from the scheduler's global-queue drain and `free_ev` cleanup; `spmc::Steal::steal_into` now uses the undelayed `bulk_pop` path too. The small-batch adaptive delay is intended for tight streaming bulk consumers and otherwise penalises latency-sensitive small-batch drains and work stealing
  
-         let (result_tx, result_rx) = mpsc::channel();
--        let handle = unsafe {
--            crate::coroutine::Builder::new().id(0).spawn(move || {
--                let io = CoIo::new(sock).unwrap();
--                let mut buf = [0u8; 4];
--                let res = {
--                    let mut reader = SocketRead::new(
--                        &io,
--                        &mut buf,
--                        #[cfg(feature = "io_timeout")]
--                        None,
--                    );
--                    // Put the request on worker 1's ring so worker 0, which is
--                    // running `subscribe`, is not the shard owner.
--                    Arc::get_mut(&mut reader.event_data)
--                        .expect("unique request")
--                        .shard = 1;
--                    yield_with_io(&reader, reader.is_coroutine);
--                    reader.done()
--                };
--                let _ = result_tx.send(res.map(|n| (n, buf)));
--            })
--        }
--        .unwrap();
-+        // Run `subscribe` on a dedicated thread instead of a scheduler worker.
-+        // `Builder::id` is only a placement hint: with work stealing the
-+        // coroutine can end up on the shard worker, where the blocking hook
-+        // would keep that worker from processing the completion. `spawn_local`
-+        // runs the first resume (and therefore `subscribe`) on this thread and
-+        // leaves the coroutine suspended for the shard worker to resume on
-+        // completion.
-+        let submitter = std::thread::spawn(move || {
-+            let handle = unsafe {
-+                crate::coroutine::Builder::new().spawn_local(move || {
-+                    let io = CoIo::new(sock).unwrap();
-+                    let mut buf = [0u8; 4];
-+                    let res = {
-+                        let mut reader = SocketRead::new(
-+                            &io,
-+                            &mut buf,
-+                            #[cfg(feature = "io_timeout")]
-+                            None,
-+                        );
-+                        // Put the request on worker 1's ring so the shard
-+                        // owner is not the thread running `subscribe`.
-+                        Arc::get_mut(&mut reader.event_data)
-+                            .expect("unique request")
-+                            .shard = 1;
-+                        yield_with_io(&reader, reader.is_coroutine);
-+                        reader.done()
-+                    };
-+                    let _ = result_tx.send(res.map(|n| (n, buf)));
-+                })
-+            }
-+            .unwrap();
-+            handle.join().unwrap();
-+        });
+ ## [0.3.1] - 2026-12-25
  
-         let addr = addr_rx
-             .recv_timeout(Duration::from_secs(5))
-@@ -179,7 +189,7 @@ mod tests {
+```
+
+**File**: `may_queue/README.md` (modified, +13/-3)
+```diff
+@@ -28,6 +28,14 @@ allocation if never pushed to. `bulk_pop` returns a `SmallVec<[T; BLOCK_SIZE]>`
+ holding up to one block's worth of values inline, so calling it with a large
+ `T` on a small stack can use significant stack space.
+ 
++`bulk_pop` briefly pauses before copying a small non-empty partial batch
++(`len < BLOCK_SIZE`) to avoid bouncing the current slot cache line with a tight
++producer; empty returns and full-block batches are not delayed, and the delay
++is shared by all block queues. `mpsc::Queue::bulk_pop_no_delay` exposes the
++same batch pop without that pause for latency-sensitive callers (for example a
++scheduler draining small batches of tasks); `spmc::Steal::steal_into` uses the
++undelayed path internally.
++
+ ## Quick start
+ 
+ ### MPSC channel
+@@ -105,7 +113,9 @@ assert_eq!(dst.pop(), Some(2));
+ ```
+ 
+ `Local` is `!Sync` and is owned by one thread at a time; `Steal` can be shared
+-and used to steal tasks into another `Local`.
++and used to steal tasks into another `Local`. `steal_into` uses the undelayed
++batch pop path, since a thief usually steals a small batch and should not pause
++before running the stolen task.
+ 
+ ## Safety
+ 
+@@ -115,8 +125,8 @@ operations as `unsafe fn` or keep the queue `!Sync`:
+ 
+ - `spmc::Queue::push` is `unsafe` (single producer); use `Sender::push` or
+   `Local::push_back`.
+-- `mpsc::Queue::pop`/`bulk_pop`/`peek` are `unsafe` (single consumer); use the
+-  `Receiver` methods.
++- `mpsc::Queue::pop`/`bulk_pop`/`bulk_pop_no_delay`/`peek` are `unsafe`
++  (single consumer); use the `Receiver` methods.
+ - `spsc::Queue` is `!Sync` and has no split handles of its own; use
+   `spsc::channel()`/`Queue::split()`.
+ 
+```
+
+**File**: `may_queue/src/mpsc/legacy.rs` (modified, +32/-5)
+```diff
+@@ -477,7 +477,7 @@ impl<T> Queue<T> {
+     /// The caller must ensure single-consumer access and pass the current head
+     /// block for `index`.
+     #[inline]
+-    unsafe fn fast_bulk_pop(
++    unsafe fn fast_bulk_pop<const DELAY: bool>(
+         &self,
+         index: usize,
+         head_ptr: *mut BlockNode<T>,
+@@ -496,7 +496,9 @@ impl<T> Queue<T> {
+         if count == 0 {
+             return SmallVec::new();
          }
-         let observed = test_probe::WAIT_OBSERVED.load(Ordering::Acquire);
- 
--        // Release the submitting worker so its guard can drop.
-+        // Release the submitting thread so its guard can drop.
-         let _ = release_tx.send(());
-         test_probe::WATCH_ADDR.store(0, Ordering::Release);
-         assert_eq!(
-@@ -194,7 +204,7 @@ mod tests {
-         assert_eq!(n, 4);
-         assert_eq!(&buf[..n], b"test");
-         test_probe::WAIT_OBSERVED.store(0, Ordering::Release);
--        handle.join().unwrap();
-+        submitter.join().unwrap();
-         drop(peer);
-     }
- }
-```
-
-**File**: `src/io/sys/windows/pipe/pipe_read.rs` (modified, +17/-24)
-```diff
-@@ -99,12 +99,10 @@ impl EventSource for PipeRead<'_> {
- mod tests {
-     use super::*;
-     use crate::io::CoIo;
--    use crate::scheduler::get_scheduler;
-     use crate::sync::delay_drop::test_probe;
-     use std::fs::OpenOptions;
-     use std::io::Read;
-     use std::os::windows::fs::OpenOptionsExt;
--    use std::os::windows::io::AsRawHandle;
-     use std::sync::atomic::Ordering;
-     use std::sync::mpsc;
-     use std::time::{Duration, Instant};
-@@ -113,17 +111,11 @@ mod tests {
-     /// Regression test for the concurrent-resume race.
+-        crate::delay_small_bulk_batch(count, BLOCK_SIZE);
++        if DELAY {
++            crate::delay_small_bulk_batch(count, BLOCK_SIZE);
++        }
+         let mut value = SmallVec::with_capacity(count);
+         for i in start..ready_end {
+             value.push(unsafe { head.get_ready(i) });
+@@ -525,12 +527,35 @@ impl<T> Queue<T> {
+     /// If the head slot has not been published yet, this may spin until the
+     /// producer(s) that reserved the current block's slots publish them.
      ///
-     /// An IOCP completion is handled by the handle's shard worker, which may
--    /// resume the coroutine while the submitting worker is still inside
-+    /// resume the coroutine while the submitting thread is still inside
-     /// `subscribe`. The resumed coroutine must wait in `DelayDrop::wait` for
-     /// the guard on the waiter's original address, not on a moved copy.
-     #[test]
-     fn concurrent_resume_waits_for_subscribe_guard() {
--        let workers = get_scheduler().workers;
--        if workers < 2 {
--            eprintln!("skipping concurrent resume test: need at least 2 workers");
--            return;
--        }
--
-         let dir = tempfile::tempdir().unwrap();
-         let path = dir.path().join("race.bin");
-         std::fs::write(&path, b"test").unwrap();
-@@ -134,13 +126,6 @@ mod tests {
-             .open(&path)
-             .unwrap();
- 
--        // The completion is processed by the handle's shard worker. Run the
--        // coroutine on a different worker so `subscribe` and the completion
--        // can race.
--        let raw = file.as_raw_handle() as usize;
--        let shard = (raw >> 2) % workers;
--        let submit_worker = (shard + 1) % workers;
--
-         test_probe::WATCH_ADDR.store(0, Ordering::Release);
-         test_probe::WAIT_OBSERVED.store(0, Ordering::Release);
- 
-@@ -154,17 +139,25 @@ mod tests {
-         *AFTER_SUBMIT_HOOK.lock().unwrap_or_else(|e| e.into_inner()) = Some(hook);
- 
-         let (result_tx, result_rx) = mpsc::channel();
--        let handle = unsafe {
--            crate::coroutine::Builder::new()
--                .id(submit_worker)
--                .spawn(move || {
-+        // Run `subscribe` on a dedicated thread instead of a scheduler worker.
-+        // `Builder::id` is only a placement hint: with work stealing the
-+        // coroutine can end up on the handle's shard worker, where the
-+        // blocking hook would keep that worker from processing the
-+        // completion. `spawn_local` runs the first resume (and therefore
-+        // `subscribe`) on this thread and leaves the coroutine suspended for
-+        // the shard worker to resume on completion.
-+        let submitter = std::thread::spawn(move || {
-+            let handle = unsafe {
-+                crate::coroutine::Builder::new().spawn_local(move || {
-                     let mut io = CoIo::new(file).unwrap();
-                     let mut buf = [0u8; 4];
-                     let res = io.read(&mut buf).map(|n| (n, buf));
-                     let _ = result_tx.send(res);
-                 })
--        }
--        .unwrap();
-+            }
-+            .unwrap();
-+            handle.join().unwrap();
-+        });
- 
-         let addr = addr_rx
-             .recv_timeout(Duration::from_secs(5))
-@@ -179,7 +172,7 @@ mod tests {
++    /// Small partial batches are briefly paused before copying to avoid
++    /// bouncing the producer's slot cache line; use
++    /// [`Self::bulk_pop_no_delay`] to skip that pause.
++    ///
+     /// # Safety
+     ///
+     /// Only one thread may consume items from the queue at a time (this
+     /// includes `pop` and `bulk_pop`). The head position is updated with
+     /// unsynchronized loads and stores.
+     pub unsafe fn bulk_pop(&self) -> SmallVec<[T; BLOCK_SIZE]> {
++        unsafe { self.bulk_pop_inner::<true>() }
++    }
++
++    /// Like [`Self::bulk_pop`], but skips the small-batch adaptive delay.
++    ///
++    /// Use this from latency-sensitive consumers that drain many small
++    /// batches, such as a scheduler moving newly spawned coroutines from a
++    /// global queue to a local run queue. The delay in [`Self::bulk_pop`] is
++    /// meant for tight streaming producers/consumers and would otherwise add
++    /// a spin pause to every small batch.
++    ///
++    /// # Safety
++    ///
++    /// Same requirements as [`Self::bulk_pop`].
++    pub unsafe fn bulk_pop_no_delay(&self) -> SmallVec<[T; BLOCK_SIZE]> {
++        unsafe { self.bulk_pop_inner::<false>() }
++    }
++
++    unsafe fn bulk_pop_inner<const DELAY: bool>(&self) -> SmallVec<[T; BLOCK_SIZE]> {
+         let pop_index = unsafe { self.head.index.unsync_load() };
+         let mut head_ptr = unsafe { self.head.block.unsync_load() };
+         if head_ptr.is_null() {
+@@ -546,7 +571,7 @@ impl<T> Queue<T> {
+                 std::hint::spin_loop();
+             }
          }
-         let observed = test_probe::WAIT_OBSERVED.load(Ordering::Acquire);
+-        let v = unsafe { self.fast_bulk_pop(pop_index, head_ptr) };
++        let v = unsafe { self.fast_bulk_pop::<DELAY>(pop_index, head_ptr) };
+         if !v.is_empty() {
+             return v;
+         }
+@@ -557,7 +582,7 @@ impl<T> Queue<T> {
+         for _ in 0..READY_SPINS {
+             std::hint::spin_loop();
+             if head.is_ready(id) {
+-                let v = unsafe { self.fast_bulk_pop(pop_index, head_ptr) };
++                let v = unsafe { self.fast_bulk_pop::<DELAY>(pop_index, head_ptr) };
+                 if !v.is_empty() {
+                     return v;
+                 }
+@@ -571,7 +596,9 @@ impl<T> Queue<T> {
  
--        // Release the submitting worker so its guard can drop.
-+        // Release the submitting thread so its guard can drop.
-         let _ = release_tx.send(());
-         test_probe::WATCH_ADDR.store(0, Ordering::Release);
-         assert_eq!(
-@@ -194,6 +187,6 @@ mod tests {
-         assert_eq!(n, 4);
-         assert_eq!(&buf[..n], b"test");
-         test_probe::WAIT_OBSERVED.store(0, Ordering::Release);
--        handle.join().unwrap();
-+        submitter.join().unwrap();
-     }
- }
+         // only pop within a block
+         let end = bulk_end(pop_index, push_index);
+-        crate::delay_small_bulk_batch(end - pop_index, BLOCK_SIZE);
++        if DELAY {
++            crate::delay_small_bulk_batch(end - pop_index, BLOCK_SIZE);
++        }
+         let value = head.copy_to_bulk(pop_index, end);
+ 
+         let new_index = end;
+```
+
+**File**: `may_queue/src/mpsc/ring.rs` (modified, +32/-5)
+```diff
+@@ -448,7 +448,7 @@ impl<T> Queue<T> {
+     /// The caller must ensure single-consumer access and pass the current head
+     /// block for `index`.
+     #[inline]
+-    unsafe fn fast_bulk_pop(
++    unsafe fn fast_bulk_pop<const DELAY: bool>(
+         &self,
+         index: usize,
+         head_ptr: *mut BlockNode<T>,
+@@ -466,7 +466,9 @@ impl<T> Queue<T> {
+         if count == 0 {
+             return SmallVec::new();
+         }
+-        crate::delay_small_bulk_batch(count, BLOCK_SIZE);
++        if DELAY {
++            crate::delay_small_bulk_batch(count, BLOCK_SIZE);
++        }
+         let mut value = SmallVec::with_capacity(count);
+         for i in start..ready_end {
+             value.push(unsafe { head.get_ready(i) });
+@@ -495,12 +497,35 @@ impl<T> Queue<T> {
+     /// If the head slot has not been published yet, this may spin until the
+     /// producer(s) that reserved the current block's slots publish them.
+     ///
++    /// Small partial batches are briefly paused before copying to avoid
++    /// bouncing the producer's slot cache line; use
++    /// [`Self::bulk_pop_no_delay`] to skip that pause.
++    ///
+     /// # Safety
+     ///
+     /// Only one thread may consume items from the queue at a time (this
+     /// includes `pop` and `bulk_pop`). The head position is updated with
+     /// unsynchronized loads and stores.
+     pub unsafe fn bulk_pop(&self) -> SmallVec<[T; BLOCK_SIZE]> {
++        unsafe { self.bulk_pop_inner::<true>() }
++    }
++
++    /// Like [`Self::bulk_pop`], but skips the small-batch adaptive delay.
++    ///
++    /// Use this from latency-sensitive consumers that drain many small
++    /// batches, such as a scheduler moving newly spawned coroutines from a
++    /// global queue to a local run queue. The delay in [`Self::bulk_pop`] is
++    /// meant for tight streaming producers/consumers and would otherwise add
++    /// a spin pause to every small batch.
++    ///
++    /// # Safety
++    ///
++    /// Same requirements as [`Self::bulk_pop`].
++    pub unsafe fn bulk_pop_no_delay(&self) -> SmallVec<[T; BLOCK_SIZE]> {
++        unsafe { self.bulk_pop_inner::<false>() }
++    }
++
++    unsafe fn bulk_pop_inner<const DELAY: bool>(&self) -> SmallVec<[T; BLOCK_SIZE]> {
+         let pop_index = unsafe { self.head.index.unsync_load() };
+         let mut head_ptr = unsafe { self.head.block.unsync_load() };
+         if head_ptr.is_null() {
+@@ -517,7 +542,7 @@ impl<T> Queue<T> {
+                 std::hint::spin_loop();
+             }
+         }
+-        let v = unsafe { self.fast_bulk_pop(pop_index, head_ptr) };
++        let v = unsafe { self.fast_bulk_pop::<DELAY>(pop_index, head_ptr) };
+         if !v.is_empty() {
+             return v;
+         }
+@@ -528,7 +553,7 @@ impl<T> Queue<T> {
+         for _ in 0..READY_SPINS {
+             std::hint::spin_loop();
+             if head.is_ready(id) {
+-                let v = unsafe { self.fast_bulk_pop(pop_index, head_ptr) };
++                let v = unsafe { self.fast_bulk_pop::<DELAY>(pop_index, head_ptr) };
+                 if !v.is_empty() {
+                     return v;
+                 }
+@@ -545,7 +570,9 @@ impl<T> Queue<T> {
+         let start = pop_index & BLOCK_MASK;
+         let len = cmp::min(available, BLOCK_SIZE - start);
+         let end = (pop_index + len) & INDEX_MASK;
+-        crate::delay_small_bulk_batch(len, BLOCK_SIZE);
++        if DELAY {
++            crate::delay_small_bulk_batch(len, BLOCK_SIZE);
++        }
+         let value = head.copy_to_bulk(pop_index, len);
+ 
+         let new_index = end;
+```
+
+**File**: `may_queue/src/spmc/legacy.rs` (modified, +22/-1)
+```diff
+@@ -514,11 +514,30 @@ impl<T> Queue<T> {
+     /// Pop a batch of elements from the queue, or return an empty vec if the
+     /// queue is empty. The batch never crosses a block boundary.
+     ///
++    /// Small partial batches are briefly paused before copying to avoid
++    /// bouncing the producer's slot cache line; work stealing uses an
++    /// undelayed batch pop internally.
++    ///
+     /// The returned `SmallVec` stores up to `BLOCK_SIZE` values inline, so
+     /// calling this with a large `T` on a small stack can use
+     /// `size_of::<T>() * BLOCK_SIZE` bytes of stack.
+     #[inline]
+     pub fn bulk_pop(&self) -> SmallVec<[T; BLOCK_SIZE]> {
++        self.bulk_pop_inner::<true>()
++    }
++
++    /// Like [`Self::bulk_pop`], but skips the small-batch adaptive delay.
++    ///
++    /// Used by [`Steal::steal_into`](super::Steal::steal_into): work stealing
++    /// usually takes a small batch, and delaying there makes the thief wait
++    /// before it can run the stolen task.
++    #[inline]
++    pub(super) fn bulk_pop_no_delay(&self) -> SmallVec<[T; BLOCK_SIZE]> {
++        self.bulk_pop_inner::<false>()
++    }
++
++    #[inline]
++    fn bulk_pop_inner<const DELAY: bool>(&self) -> SmallVec<[T; BLOCK_SIZE]> {
+         let mut head = self.head.ptr.load(Ordering::Acquire);
+ 
+         'outer: loop {
+@@ -633,7 +652,9 @@ impl<T> Queue<T> {
+                         }
+                     }
+ 
+-                    crate::delay_small_bulk_batch(end - pop_index, BLOCK_SIZE);
++                    if DELAY {
++                        crate::delay_small_bulk_batch(end - pop_index, BLOCK_SIZE);
++                    }
+                     // get the data
+                     let value = block.copy_to_bulk(pop_index, end);
+ 
+```
+
+**File**: `may_queue/src/spmc/mod.rs` (modified, +4/-1)
+```diff
+@@ -265,6 +265,9 @@ impl<T> Steal<T> {
+     /// newest task within that stolen batch, or `None` if the queue is empty.
+     /// The remaining tasks are pushed into `dst` in FIFO order.
+     ///
++    /// This uses the undelayed batch pop path, since a thief usually takes a
++    /// small batch and should not pause before running the stolen task.
++    ///
+     /// If `self` and `dst` refer to the same queue, this is a no-op returning
+     /// `None`.
+     ///
+@@ -275,7 +278,7 @@ impl<T> Steal<T> {
+         if Arc::ptr_eq(&self.0, &dst.0) {
+             return None;
+         }
+-        let mut v = self.0.bulk_pop();
++        let mut v = self.0.bulk_pop_no_delay();
+         let ret = v.pop();
+         for t in v {
+             dst.push_back(t);
+```
+
+**File**: `may_queue/src/spmc/ring.rs` (modified, +20/-1)
+```diff
+@@ -341,10 +341,27 @@ impl<T> Queue<T> {
+     /// Pop a batch of elements from the queue, or return an empty vec if the
+     /// queue is empty. The batch never crosses a block boundary.
+     ///
++    /// Small partial batches are briefly paused before copying to avoid
++    /// bouncing the producer's slot cache line; work stealing uses an
++    /// undelayed batch pop internally.
++    ///
+     /// The returned `SmallVec` stores up to `BLOCK_SIZE` values inline, so
+     /// calling this with a large `T` on a small stack can use
+     /// `size_of::<T>() * BLOCK_SIZE` bytes of stack.
+     pub fn bulk_pop(&self) -> SmallVec<[T; BLOCK_SIZE]> {
++        self.bulk_pop_inner::<true>()
++    }
++
++    /// Like [`Self::bulk_pop`], but skips the small-batch adaptive delay.
++    ///
++    /// Used by [`Steal::steal_into`](super::Steal::steal_into): work stealing
++    /// usually takes a small batch, and delaying there makes the thief wait
++    /// before it can run the stolen task.
++    pub(super) fn bulk_pop_no_delay(&self) -> SmallVec<[T; BLOCK_SIZE]> {
++        self.bulk_pop_inner::<false>()
++    }
++
++    fn bulk_pop_inner<const DELAY: bool>(&self) -> SmallVec<[T; BLOCK_SIZE]> {
+         let backoff = Backoff::new();
+         let mut head_index = self.head.index.load(Ordering::Acquire);
+         loop {
+@@ -396,7 +413,9 @@ impl<T> Queue<T> {
+                         let next_head = end | if next_has_next { HEAD_HAS_NEXT } else { 0 };
+                         self.head.index.store(next_head, Ordering::Release);
+                     }
+-                    crate::delay_small_bulk_batch(len, BLOCK_SIZE);
++                    if DELAY {
++                        crate::delay_small_bulk_batch(len, BLOCK_SIZE);
++                    }
+                     let value = block.copy_to_bulk(index, len);
+                     if block.mark_slots_read(len) {
+                         let _unused_block = unsafe { Box::from_raw(block_ptr) };
 ```
 
 ---
 
-### Incident Patch 2: `5cd2da14` (2026-12-23)
-**Commit Message**: build: drop num_cpus in favor of std::thread::available_parallelism
+### Incident Patch 2: `1d8367c2` (2026-12-26)
+**Commit Message**: perf(scheduler): use undelayed bulk_pop and pin generator inline fix
 
-**File**: `CHANGES.md` (modified, +1/-0)
-```diff
-@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- 
- ### Changed
- 
-+- use `std::thread::available_parallelism` for the default worker count (falling back to 1 on error) and drop the `num_cpus` dependency
- - simplify the sync `Mutex`/`RwLock` waiter handling by sharing the FIFO wait queue and waiter-side cancel hand-off, and drop the redundant `OnceLock` around the mutex waiter queue (internal cleanup, no API change)
- - simplify the `spsc` channel's waiter handling by reusing the shared `sync::Blocker` parker and a unified `recv` wait loop instead of the private tagged-pointer blocker and wait-source event types (internal cleanup, no API change)
- - share the waiter submit helpers across the unix, Linux `io_uring` and Windows I/O adapters and simplify the UDS/pipe adapters on top of them (internal cleanup, no API change)
-```
+Use may_queue's bulk_pop_no_delay in Scheduler::collect_global and the
+selector free_ev drain so draining small batches of coroutines does not
+pay the small-batch bulk_pop spin pause. Pin generator to generator-rs
+5e6ed5c, which force-inlines resume/resume_gen/raw_send so LTO cannot
+leave the coroutine context switch out of line on every resume.
 
-**File**: `Cargo.toml` (modified, +0/-1)
+Restores may's yield/smoke/spawn benches to the 1410cf3 numbers.
+
+Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
+
+**File**: `Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -25,7 +25,6 @@ features = ["io_uring"]
- 
+@@ -22,7 +22,7 @@ features = ["io_uring"]
  [dependencies]
  log = "0.4"
--num_cpus = "1"
  smallvec = "1"
- crossbeam = "0.8"
- generator = "0.8.17"
+-generator = "0.8.17"
++generator = { git = "https://github.com/Xudong-Huang/generator-rs.git", rev = "5e6ed5c7997969cd7969abdb99dc5f5d36d2df0d" }
+ may_queue = { version = "0.3.1", path = "may_queue" }
+ parking_lot = "0.13"
+ core_affinity = "0.8"
 ```
 
-**File**: `src/config.rs` (modified, +3/-1)
+**File**: `src/io/sys/unix/select_loop.rs` (modified, +1/-1)
 ```diff
-@@ -61,7 +61,9 @@ impl Config {
-         if workers != 0 {
-             workers
-         } else {
--            let num = num_cpus::get();
-+            let num = std::thread::available_parallelism()
-+                .map(|n| n.get())
-+                .unwrap_or(1);
-             WORKERS.store(num, Ordering::Relaxed);
-             num
+@@ -257,6 +257,6 @@ impl ShardState {
+         // instead swallow the wakeup for a push that races with it and leave
+         // the entry stranded.
+         self.free_ev_armed.swap(false, Ordering::AcqRel);
+-        while unsafe { !self.free_ev.bulk_pop().is_empty() } {}
++        while unsafe { !self.free_ev.bulk_pop_no_delay().is_empty() } {}
+     }
+ }
+```
+
+**File**: `src/scheduler.rs` (modified, +2/-2)
+```diff
+@@ -481,12 +481,12 @@ impl Scheduler {
+     #[inline]
+     pub fn collect_global(&self, id: usize) {
+         let global = unsafe { self.global_queues.get_unchecked(id) };
+-        let mut v = unsafe { global.bulk_pop() };
++        let mut v = unsafe { global.bulk_pop_no_delay() };
+         while !v.is_empty() {
+             for co in v {
+                 self.local_push(id, co);
+             }
+-            v = unsafe { global.bulk_pop() };
++            v = unsafe { global.bulk_pop_no_delay() };
          }
+     }
+ 
+```
+
+---
+
+### Incident Patch 3: `336009d7` (2026-12-25)
+**Commit Message**: perf(test): back off with sleep in mpmc_stress poll loops
+
+Waiting producers spinning on len() hammer head/tail loads and contend
+with active workers. Fold the spin-then-sleep policy into wait_backoff
+so the producer backpressure loop and consumer empty-wait loops share
+one ladder with named constants.
+
+Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
+
+**File**: `may_queue/examples/mpmc_stress.rs` (modified, +15/-6)
+```diff
+@@ -67,6 +67,12 @@ const BULK_BATCH: usize = 64;
+ /// Check the queue length for backpressure once every this many pushes.
+ const LEN_CHECK_INTERVAL: u64 = 1000;
+ 
++/// Poll iterations to spin before backing off with a sleep.
++const SPIN_LIMIT: usize = 64;
++
++/// Sleep interval once the spin budget is exhausted.
++const SLEEP_BACKOFF: Duration = Duration::from_micros(50);
++
+ #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+ enum BackendKind {
+     May,
+@@ -454,12 +460,15 @@ fn validate_item(item: &Item, producers: usize, queue: &Backend<Item>) {
+     }
+ }
+ 
++/// Backoff for poll loops: spin briefly, then sleep. Sleeping after the spin
++/// budget avoids hammering `len()`: repeated head/tail loads from waiting
++/// threads contend with active workers and can dominate the whole run.
+ #[inline]
+-fn spin_or_yield(streak: usize) {
+-    if streak < 64 {
++fn wait_backoff(streak: usize) {
++    if streak < SPIN_LIMIT {
+         std::hint::spin_loop();
+     } else {
+-        thread::yield_now();
++        thread::sleep(SLEEP_BACKOFF);
+     }
+ }
+ 
+@@ -495,7 +504,7 @@ fn producer_worker(shared: Arc<Shared>, idx: usize, producer: usize, seed: u64)
+                 if shared.stopping() || shared.stop_producers.load(Ordering::Relaxed) {
+                     break;
+                 }
+-                spin_or_yield(wait_streak);
++                wait_backoff(wait_streak);
+                 wait_streak = wait_streak.saturating_add(1);
+             }
+         }
+@@ -549,7 +558,7 @@ fn consumer_worker(shared: Arc<Shared>, idx: usize, consumer: usize, seed: u64)
+                         break;
+                     }
+                 }
+-                spin_or_yield(empty_streak);
++                wait_backoff(empty_streak);
+                 continue;
+             }
+             empty_streak = 0;
+@@ -594,7 +603,7 @@ fn consumer_worker(shared: Arc<Shared>, idx: usize, consumer: usize, seed: u64)
+                             break;
+                         }
+                     }
+-                    spin_or_yield(empty_streak);
++                    wait_backoff(empty_streak);
+                     continue;
+                 }
+             }
 ```
 
 #### Recent Merged Pull Requests:
@@ -2352,21 +2656,38 @@ worker to resume on completion.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test: run concurrent-resume race tests on a dedicated thread
+## X. queue): add undelayed bulk_pop for scheduler and work stealing
 
 **RULE**:
-When implementing operations in `CHANGES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Xudong-Huang/may. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/queue_handoff.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Xudong-Huang/may. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ca9cf14f`: test: run concurrent-resume race tests on a dedicated thread. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bf0772a8`: queue): add undelayed bulk_pop for scheduler and work stealing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGES.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/queue_handoff.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- fix the Windows and Linux `io_uring` concurrent-resume regression tests to run `subscribe` on a dedicated thread, since `Builder::id` is only a placement hint and work stealing could move the coroutine onto the shard worker, where the blocking test hook kept the completion from being processed
+### `may` bench regression fix: undelayed `bulk_pop` paths (2026-12-26)
+
+- `cargo +nightly bench --bench lib` on `may` regressed after `1410cf3` once the
+  queue work landed. Alternating medians of saved bench binaries showed two
+  unrelated causes:
+  - `yield_bench` (19.6 -> 31.8 ms) and `smoke_bench` (2.40 -> 3.62 ms): fat
+    LTO stopped inlining `generator`'s `GeneratorImpl::resume` in the worker
+    loop after `be3683f`/`9f49cd1` (it flipped back at `7856d63`). The
+    out-of-line `resume` symbol is present in every slow binary and absent in
+    every fast one. Fixed by `generator-rs` master `5e6ed5c` (force-inline the
+    resume hot path); `may` now pins that generator rev.
+  - `smoke_bench_1` (6.05 -> 7.32 ms) and `spawn_bench` (0.92 -> ~1.5-1.8 ms):
+    the new small-batch delay in `mpsc::bulk_pop` (`668277f`, adjusted in
+    `9f49cd1`) pauses every small batch drained by `Scheduler::collect_global`,
+    and the `spmc::bulk_pop` delay (`7856d63`, raised to 64 spins in `358d68c`)
+    pauses `Steal::steal_into` batches. Each small batch paid 64 `spin_loop`
+    (`pause`) iterations on the scheduler path.
+- Fix: keep the delayed `bulk_pop` for tight streaming bulk consumers, bu
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2376,7 +2697,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ca9cf14f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bf0772a8` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

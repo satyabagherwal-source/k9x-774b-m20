@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261224-DROB",
-    "timestamp": "2026-12-24T18:03:06.203Z",
-    "repository": "StarTrail-org/LEANN",
-    "learningId": "learn-github-startrail-org-leann",
-    "contentHash": "6386abf81c92658b4546adb98cf93c3e487a45f0685567ba14f5a6be1a964fdb",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-UISJ",
-    "timestamp": "2026-12-24T18:16:07.843Z",
-    "repository": "BAAI/bge-base-en-v1.5",
-    "learningId": "learn-huggingface-baai-bge-base-en-v1-5",
-    "contentHash": "24cacb2406c0918da03ae0c4bb143579c4dce03ea164e2c2b91debe6472fe7a1",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-UPCS",
-    "timestamp": "2026-12-24T18:16:16.348Z",
-    "repository": "sqldelight/sqldelight",
-    "learningId": "learn-github-sqldelight-sqldelight",
-    "contentHash": "427ad75cd3f56cd143175f3d3a29234bba5eea708283232f2aed354b7fb07751",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261224-UQYZ",
     "timestamp": "2026-12-24T18:16:18.443Z",
     "repository": "rook/rook",
@@ -7492,6 +7447,51 @@
     "contentHash": "0a89d5dc26b4c018ae69a36b91af5e74a9221ba12f719cb39f01a7d22f75b2b8",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-W54J",
+    "timestamp": "2026-12-27T10:40:30.451Z",
+    "repository": "sentence-transformers/all-mpnet-base-v2",
+    "learningId": "learn-huggingface-sentence-transformers-all-mpnet-base-v2",
+    "contentHash": "f6a83da6b9a81fa41e6ed2ab3c8dfc2b68ca58a8cc8b89712b25fb26f59864bb",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-WGYV",
+    "timestamp": "2026-12-27T10:40:45.799Z",
+    "repository": "Xudong-Huang/may",
+    "learningId": "learn-github-xudong-huang-may",
+    "contentHash": "b70b36f21c509b107f75e480b85b83a53a5760c69de32254a7f3d1e962e46a3e",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-WNO3",
+    "timestamp": "2026-12-27T10:40:54.483Z",
+    "repository": "octodns/octodns",
+    "learningId": "learn-github-octodns-octodns",
+    "contentHash": "e73176d490ea0b785cea4b497e3457e52294459ee379cccec92054d850cacc4e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

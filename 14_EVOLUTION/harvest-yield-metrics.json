@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T10:09:56.547Z",
-  "total_cycles_completed": 20796,
-  "total_learnings_persisted": 20796,
-  "total_rules_promoted": 17462,
+  "last_updated": "2026-12-27T10:40:54.497Z",
+  "total_cycles_completed": 20799,
+  "total_learnings_persisted": 20799,
+  "total_rules_promoted": 17463,
   "history": [
-    {
-      "timestamp": "2026-12-26T07:52:45.603Z",
-      "repository": "Edge0/Audio8-ASR-Infinite",
-      "learningId": "learn-huggingface-edge0-audio8-asr-infinite",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-26T07:52:53.828Z",
-      "repository": "storybookjs/storybook",
-      "learningId": "learn-github-storybookjs-storybook",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-26T08:11:08.573Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-26T08:11:12.115Z",
       "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
@@ -1403,6 +1382,27 @@
       "repository": "openai/clip-vit-base-patch32",
       "learningId": "learn-huggingface-openai-clip-vit-base-patch32",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T10:40:30.465Z",
+      "repository": "sentence-transformers/all-mpnet-base-v2",
+      "learningId": "learn-huggingface-sentence-transformers-all-mpnet-base-v2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T10:40:45.943Z",
+      "repository": "Xudong-Huang/may",
+      "learningId": "learn-github-xudong-huang-may",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T10:40:54.497Z",
+      "repository": "octodns/octodns",
+      "learningId": "learn-github-octodns-octodns",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]
