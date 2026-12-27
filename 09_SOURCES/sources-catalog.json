@@ -735,8 +735,8 @@
     "sourceUrl": "https://huggingface.co/BAAI/bge-m3",
     "sourceVersion": "hf-baai-bge-m3",
     "license": "Open-Source",
-    "contentHash": "0c8eefc44e9447157ec628727f3252bda590d5e77ea6f57e4e2ae56edafedc4e",
-    "lastHarvestedAt": "2026-12-24T04:21:13.366Z",
+    "contentHash": "6063d35817de1dab958001f009c0fefc43afd50a20b094521736d9221eb5986f",
+    "lastHarvestedAt": "2026-12-27T00:51:10.750Z",
     "learningId": "learn-huggingface-baai-bge-m3"
   },
   "hf-qwen-qwen3-0.6b": {

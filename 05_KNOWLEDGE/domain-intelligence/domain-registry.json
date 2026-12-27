@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-27T00:37:26.786Z",
+  "last_updated": "2026-12-27T00:51:27.693Z",
   "total_records": 4871,
   "domains": {
     "A": {
@@ -13590,8 +13590,8 @@
       "title": "Research & Knowledge Intelligence: BAAI/bge-m3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-m3-research-knowledge-intelligence-baai-bge-m3-core-invariants.md",
       "repository": "BAAI/bge-m3",
-      "content_hash": "9fc35a24660ce2462e1df9a0b2ea7fbce47158ce8eeb83655951b93995989b55",
-      "created_at": "2026-12-24T04:21:13.757Z"
+      "content_hash": "b918a66de3eec675936c1bb8e4bfe0b46fb184ba332246464a290b17f13f9c82",
+      "created_at": "2026-12-27T00:51:11.256Z"
     },
     "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-core-invariants",
@@ -13686,8 +13686,8 @@
       "title": "Research & Knowledge Intelligence: hf-baai-bge-m3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-m3-learnings-research-knowledge-intelligence-hf-baai-bge-m3-learning.md",
       "repository": "hf-baai-bge-m3-learnings",
-      "content_hash": "5cfa084a96ba6e2af298182de7f01f0ecc3b175e30c220ec507b0b3f5559f66d",
-      "created_at": "2026-12-24T04:21:25.116Z"
+      "content_hash": "e9741305f2928599309097a35cac1c574710060b85974bc9763735dc8da0d687",
+      "created_at": "2026-12-27T00:51:22.492Z"
     },
     "domain_intelligence-architecture-intelligence-infinitered-reactotron-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-infinitered-reactotron-learnings-core-invariants",
@@ -81278,8 +81278,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "9c885d1963286dfa34341925e69fb28849329752702109d175920492b93b0675",
-      "created_at": "2026-12-26T22:30:23.735Z"
+      "content_hash": "38c7cccd1a8b2304733918e801552f59018463f0029809d2a92a176af0baedda",
+      "created_at": "2026-12-27T00:51:24.948Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",
@@ -85967,8 +85967,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "6a8af0151ac3294171f40c5cd081fd4ffa40380137e77c0fea30179d2df86e6d",
-      "created_at": "2026-12-27T00:37:24.496Z"
+      "content_hash": "342ac1e7c5e25ce6a33c50f497fbc93b9d27cea5c1821c240281de581e6022f7",
+      "created_at": "2026-12-27T00:51:27.693Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",

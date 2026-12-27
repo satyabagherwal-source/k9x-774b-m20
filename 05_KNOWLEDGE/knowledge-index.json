@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-27T00:37:27.206Z",
+  "last_updated": "2026-12-27T00:51:28.148Z",
   "total_verified_learnings": 9426,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "b1e0ebb30a5d6bc8014c95e9864f09ce73eb7d28ef0e1f68d464b05bc2c80629",
+      "content_hash": "5bd9a8c4f5cfa16db58ebffd140410152448d48debb6210ba568491a57cab1b0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T00:37:24.921Z"
+      "persisted_at": "2026-12-27T00:51:28.148Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -219545,7 +219545,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/BAAI/bge-m3",
       "source_version": "hf-baai-bge-m3",
-      "content_hash": "0c8eefc44e9447157ec628727f3252bda590d5e77ea6f57e4e2ae56edafedc4e",
+      "content_hash": "6063d35817de1dab958001f009c0fefc43afd50a20b094521736d9221eb5986f",
       "dossier_path": "07_PROJECT_LEARNING/hf-baai-bge-m3-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-baai-bge-m3-learnings.md",
       "promoted_rules": [
@@ -219570,7 +219570,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T04:21:12.951Z",
+      "verified_at": "2026-12-27T00:51:10.236Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219587,9 +219587,9 @@
       "title": "Research & Knowledge Intelligence: BAAI/bge-m3 Core Invariants",
       "repository": "BAAI/bge-m3",
       "source_version": "hf-baai-bge-m3",
-      "content_hash": "9fc35a24660ce2462e1df9a0b2ea7fbce47158ce8eeb83655951b93995989b55",
+      "content_hash": "b918a66de3eec675936c1bb8e4bfe0b46fb184ba332246464a290b17f13f9c82",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T04:21:13.757Z"
+      "persisted_at": "2026-12-27T00:51:11.256Z"
     },
     "learn-github-nvidia-cuda-rust": {
       "learning_id": "learn-github-nvidia-cuda-rust",
@@ -220410,9 +220410,9 @@
       "title": "Research & Knowledge Intelligence: hf-baai-bge-m3-learnings Core Invariants",
       "repository": "hf-baai-bge-m3-learnings",
       "source_version": "HEAD",
-      "content_hash": "5cfa084a96ba6e2af298182de7f01f0ecc3b175e30c220ec507b0b3f5559f66d",
+      "content_hash": "e9741305f2928599309097a35cac1c574710060b85974bc9763735dc8da0d687",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T04:21:25.116Z"
+      "persisted_at": "2026-12-27T00:51:22.492Z"
     },
     "domain_intelligence-architecture-intelligence-infinitered-reactotron-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-infinitered-reactotron-learnings-core-invariants",
@@ -546739,13 +546739,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-T774-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-UJY6-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "1b159a014657c1c121259e2fb40c6815e34fb533d81a391bb8bc02f49bde3ddc",
+      "content_hash": "4b4660ace887a413edd5850764f35e717c12a289e5dd67d10fc79b8293deb227",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T22:30:23.153Z"
+      "persisted_at": "2026-12-27T00:51:24.415Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -546755,9 +546755,9 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "9c885d1963286dfa34341925e69fb28849329752702109d175920492b93b0675",
+      "content_hash": "38c7cccd1a8b2304733918e801552f59018463f0029809d2a92a176af0baedda",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T22:30:23.735Z"
+      "persisted_at": "2026-12-27T00:51:24.948Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings",
@@ -546767,9 +546767,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "43a34e6ec613f1e420bfcbf6bcb1aedc6e51c79b28b5a9ff93b92c56009271d3",
+      "content_hash": "7e4c237ab22e6e9af45a751bf3f4ca0839139c57fcc5ab9d54aeb09e6b313980",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T22:30:24.266Z"
+      "persisted_at": "2026-12-27T00:51:25.405Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",
@@ -570267,13 +570267,13 @@
       "item_id": "candidate_directive-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-CJHC-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-UM34-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
       "title": "agent): avoid panicking design-system timer outside tokio time driver",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "af566e5f859d2f939f72f33d858ac74597b2da8f41f608f30b24f38cea880595",
+      "content_hash": "c6c6d8e33922e998418d0dd8dae8ffe39d3c9ee9d175eea4d4d1700903ae2c68",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T00:37:24.001Z"
+      "persisted_at": "2026-12-27T00:51:27.184Z"
     },
     "domain_intelligence-quality-verification-intelligence-zseven-w-openpencil-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-zseven-w-openpencil-learnings-core-invariants",
@@ -570283,9 +570283,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "6a8af0151ac3294171f40c5cd081fd4ffa40380137e77c0fea30179d2df86e6d",
+      "content_hash": "342ac1e7c5e25ce6a33c50f497fbc93b9d27cea5c1821c240281de581e6022f7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T00:37:24.496Z"
+      "persisted_at": "2026-12-27T00:51:27.693Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",

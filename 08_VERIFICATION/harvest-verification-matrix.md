@@ -22089,3 +22089,4 @@
 | `CYCLE-20261227-RGX6` | `2026-12-27T00:21:00.906Z` | `google/electra-base-discriminator` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-electra-base-discriminator-learnings.md` | Yes (`1732846d...`) |
 | `CYCLE-20261227-RPWJ` | `2026-12-27T00:21:12.547Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16096` | Yes (`5a36313c...`) |
 | `CYCLE-20261227-C8MZ` | `2026-12-27T00:37:09.947Z` | `google-bert/bert-base-uncased` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-bert-bert-base-uncased-learnings.md` | Yes (`0e0cb329...`) |
+| `CYCLE-20261227-U9EG` | `2026-12-27T00:51:10.744Z` | `BAAI/bge-m3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-m3-learnings.md` | Yes (`6063d358...`) |

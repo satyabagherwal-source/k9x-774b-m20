@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T00:37:09.963Z",
-  "total_cycles_completed": 20716,
-  "total_learnings_persisted": 20716,
+  "last_updated": "2026-12-27T00:51:10.758Z",
+  "total_cycles_completed": 20717,
+  "total_learnings_persisted": 20717,
   "total_rules_promoted": 17410,
   "history": [
-    {
-      "timestamp": "2026-12-25T19:09:19.691Z",
-      "repository": "komako-workshop/stringers",
-      "learningId": "learn-github-komako-workshop-stringers",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-25T19:47:51.811Z",
       "repository": "bee-san/Ciphey",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-27T00:37:09.963Z",
       "repository": "google-bert/bert-base-uncased",
       "learningId": "learn-huggingface-google-bert-bert-base-uncased",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T00:51:10.758Z",
+      "repository": "BAAI/bge-m3",
+      "learningId": "learn-huggingface-baai-bge-m3",
       "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
