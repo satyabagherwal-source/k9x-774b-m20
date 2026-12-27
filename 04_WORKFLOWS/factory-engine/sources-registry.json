@@ -66,8 +66,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-27T05:35:20.287Z",
-    "lastVerified": "2026-12-27T05:35:20.287Z",
+    "lastChecked": "2026-12-27T05:49:24.570Z",
+    "lastVerified": "2026-12-27T05:49:24.570Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -130,8 +130,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-27T04:49:52.946Z",
-    "lastVerified": "2026-12-27T04:49:52.946Z",
+    "lastChecked": "2026-12-27T05:49:24.562Z",
+    "lastVerified": "2026-12-27T05:49:24.562Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -817,9 +817,9 @@
   "mimblewimble-grin": {
     "name": "grin",
     "officialUrl": "https://github.com/mimblewimble/grin",
-    "lastChecked": "2026-12-26T22:30:12.357Z",
+    "lastChecked": "2026-12-27T05:49:19.508Z",
     "revisionIdentifier": "f3cb6f80",
-    "lastVerified": "2026-12-26T22:30:12.357Z"
+    "lastVerified": "2026-12-27T05:49:19.508Z"
   },
   "chroma-core-chroma": {
     "name": "chroma",
@@ -4201,5 +4201,50 @@
     "lastChecked": "2026-12-27T05:35:17.811Z",
     "revisionIdentifier": "7b1b5f7e",
     "lastVerified": "2026-12-27T05:35:17.811Z"
+  },
+  "telemt-telemt": {
+    "name": "telemt",
+    "officialUrl": "https://github.com/telemt/telemt",
+    "lastChecked": "2026-12-27T05:49:09.515Z",
+    "revisionIdentifier": "dac7aeee",
+    "lastVerified": "2026-12-27T05:49:09.515Z"
+  },
+  "hf-stabilityai-stable-diffusion-3-medium": {
+    "name": "stabilityai/stable-diffusion-3-medium",
+    "officialUrl": "https://huggingface.co/stabilityai/stable-diffusion-3-medium",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-27T05:49:12.108Z",
+    "lastVerified": "2026-12-27T05:49:12.108Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-stabilityai-stable-diffusion-3-medium",
+    "contentHash": "ea606861732d2705f586160b944b5a267aff6d3ef8e8fad718ac5c64edb7c35d",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "react-metro": {
+    "name": "metro",
+    "officialUrl": "https://github.com/react/metro",
+    "lastChecked": "2026-12-27T05:49:14.979Z",
+    "revisionIdentifier": "ee3b9190",
+    "lastVerified": "2026-12-27T05:49:14.979Z"
+  },
+  "aws-aws-cdk": {
+    "name": "aws-cdk",
+    "officialUrl": "https://github.com/aws/aws-cdk",
+    "lastChecked": "2026-12-27T05:49:17.104Z",
+    "revisionIdentifier": "d4a56f7f",
+    "lastVerified": "2026-12-27T05:49:17.104Z"
+  },
+  "gluesql-gluesql": {
+    "name": "gluesql",
+    "officialUrl": "https://github.com/gluesql/gluesql",
+    "lastChecked": "2026-12-27T05:49:22.012Z",
+    "revisionIdentifier": "ea9e2423",
+    "lastVerified": "2026-12-27T05:49:22.012Z"
   }
 }

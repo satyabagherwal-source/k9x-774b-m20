@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T05:35:12.316Z",
-  "total_cycles_completed": 20764,
-  "total_learnings_persisted": 20764,
+  "last_updated": "2026-12-27T05:49:13.342Z",
+  "total_cycles_completed": 20765,
+  "total_learnings_persisted": 20765,
   "total_rules_promoted": 17437,
   "history": [
-    {
-      "timestamp": "2026-12-26T01:28:45.644Z",
-      "repository": "yugabyte/yugabyte-db",
-      "learningId": "learn-github-yugabyte-yugabyte-db",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-26T01:40:26.411Z",
       "repository": "authelia/authelia",
@@ -1403,6 +1396,13 @@
       "repository": "embassy-rs/embassy",
       "learningId": "learn-github-embassy-rs-embassy",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T05:49:13.342Z",
+      "repository": "stabilityai/stable-diffusion-3-medium",
+      "learningId": "learn-huggingface-stabilityai-stable-diffusion-3-medium",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-27T05:35:25.452Z",
+  "last_updated": "2026-12-27T05:49:30.274Z",
   "total_records": 4879,
   "domains": {
     "A": {
@@ -14270,8 +14270,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "cabc6bf2ea14417b67fbded5d2d0a7fb21df993382aca6843a4464ad82f3e644",
-      "created_at": "2026-12-26T22:30:20.523Z"
+      "content_hash": "6df8a01750e573958894a67ff62c56ea8d9182a63409f2745868306a7e7bcde7",
+      "created_at": "2026-12-27T05:49:27.401Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -15802,8 +15802,8 @@
       "title": "Research & Knowledge Intelligence: stabilityai/stable-diffusion-3-medium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-stabilityai-stable-diffusion-3-medium-research-knowledge-intelligence-stabili.md",
       "repository": "stabilityai/stable-diffusion-3-medium",
-      "content_hash": "e9ab5872b8e9a1675a67c25013ff1df8ab74e20ba6bf1096d1f90a4aab179d70",
-      "created_at": "2026-12-24T10:10:52.464Z"
+      "content_hash": "c0000e9d4ed173081fd404d5f5c7f1c9c072bb1221716617a6aaaf9abf07f3a2",
+      "created_at": "2026-12-27T05:49:13.840Z"
     },
     "domain_intelligence-quality-verification-intelligence-sceneview-sceneview-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-sceneview-sceneview-core-invariants",
@@ -15880,8 +15880,8 @@
       "title": "Research & Knowledge Intelligence: hf-stabilityai-stable-diffusion-3-medium-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-stabilityai-stable-diffusion-3-medium-learnings-research-knowledge-intelligen.md",
       "repository": "hf-stabilityai-stable-diffusion-3-medium-learnings",
-      "content_hash": "8be483e1d1ed68ff021d26aff1d5654dae81c076d3d7d7ecf0fd1de1852cbabd",
-      "created_at": "2026-12-24T10:14:30.236Z"
+      "content_hash": "a0515b482717dc29e7697e90bcf3aa04697d93c6a3e9e2143d37d9b1fcd87a43",
+      "created_at": "2026-12-27T05:49:25.427Z"
     },
     "domain_intelligence-quality-verification-intelligence-sceneview-sceneview-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-sceneview-sceneview-learnings-core-invariants",
@@ -81286,8 +81286,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "38c7cccd1a8b2304733918e801552f59018463f0029809d2a92a176af0baedda",
-      "created_at": "2026-12-27T00:51:24.948Z"
+      "content_hash": "95d5bb1815b777e6689138dc48e9054e9f9e4241bc998f82eff121a1afcf1ef6",
+      "created_at": "2026-12-27T05:49:30.274Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",
