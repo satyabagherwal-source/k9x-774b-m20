@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-27T11:08:53.296Z",
+  "last_updated": "2026-12-27T11:23:05.569Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1490,14 +1490,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-jonatasgrosman-wav2vec2-large-xlsr-53-japanese",
-      "content_hash": "59e52ef1aab7025b40d35dc46b7593d95f0c69b6f1149979a9999b09cc2c2e42",
-      "verified_at": "2026-12-24T15:30:33.516Z",
+      "content_hash": "833ae5d0dcb47c2714e1843f97b05eb551ffec65ee761d1a21766ab0ff90d49e",
+      "verified_at": "2026-12-27T11:22:55.433Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T15:30:33.516Z"
+      "last_updated": "2026-12-27T11:22:55.433Z"
     },
     "FacebookAI/xlm-roberta-base": {
       "repository": "FacebookAI/xlm-roberta-base",
@@ -5226,14 +5226,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mitmproxy-mitmproxy",
-      "content_hash": "21c602574359097db6f4c8f65c18dbe14ecd767b560821ffe55d803298d987ad",
-      "verified_at": "2026-12-27T02:22:29.791Z",
+      "content_hash": "269616ae379209b24557e7dda46b0c308281e43373e69740b8ba3d757317170d",
+      "verified_at": "2026-12-27T11:23:05.568Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T02:22:29.791Z"
+      "last_updated": "2026-12-27T11:23:05.568Z"
     },
     "parthsarthi03/raptor": {
       "repository": "parthsarthi03/raptor",
@@ -9111,14 +9111,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nezhahq-nezha",
-      "content_hash": "389fbe7e851523a980063d8586e08faf2756f0bd730b5efa778b5e1a4e25c6a9",
-      "verified_at": "2026-12-24T16:40:49.550Z",
+      "content_hash": "f382de2c63e4b3b588e4993e148c6f7803179b33903c0479ea6ebb6f5e15d333",
+      "verified_at": "2026-12-27T11:22:58.432Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T16:40:49.550Z"
+      "last_updated": "2026-12-27T11:22:58.432Z"
     },
     "tiajinsha/JKVideo": {
       "repository": "tiajinsha/JKVideo",

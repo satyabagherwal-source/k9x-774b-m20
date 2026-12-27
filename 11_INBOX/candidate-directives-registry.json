@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T11:09:04.563Z",
+  "last_updated": "2026-12-27T11:23:13.621Z",
   "directives": [
     {
       "id": "CD-001",
@@ -195651,6 +195651,57 @@
       "source_repo": "nucleoidai-nucleoid",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-6EC0D6-add-arc-dataset-for-puzzle-f2829549.md",
+      "staged_date": "2026-12-27"
+    },
+    {
+      "id": "CD-ERGM",
+      "directive_title": "adapt queries to the VictoriaMetrics v1.159.0 search API / 适配 VictoriaMet",
+      "source_repo": "nezhahq/nezha",
+      "source_commit": "1ca064a6",
+      "staged_file": "11_INBOX/candidate-directives/CD-ERGM-adapt-queries-to-the-victoriametrics-v1-159-0-search-api-victoriamet.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-27",
+      "domain_letter": "J"
+    },
+    {
+      "id": "CD-F2VO",
+      "directive_title": "Return \"time\" from view.order before the order is changed",
+      "source_repo": "mitmproxy-mitmproxy-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-F2VO-return-time-from-view-order-before-the-order-is-changed.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-27",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-F0GF",
+      "directive_title": "tsdb): adapt queries to the VictoriaMetrics v1.159.0 search API / 适配 VictoriaMet",
+      "source_repo": "nezhahq-nezha-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-F0GF-tsdb-adapt-queries-to-the-victoriametrics-v1-159-0-search-api-victoriamet.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-27",
+      "domain_letter": "J"
+    },
+    {
+      "id": "CD-REV-91900B",
+      "directive_title": "Forensic Learning Record (Deep Inspection): jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-91900B-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-27"
+    },
+    {
+      "id": "CD-REV-9C8829",
+      "directive_title": "Return \"time\" from view.order before the order is changed",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "mitmproxy-mitmproxy",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-9C8829-return-time-from-view-order-before-the-o.md",
       "staged_date": "2026-12-27"
     }
   ]

@@ -22179,3 +22179,6 @@
 | `CYCLE-20261227-VARA` | `2026-12-27T11:07:50.710Z` | `BAAI/bge-reranker-v2-m3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-reranker-v2-m3-learnings.md` | Yes (`279ce160...`) |
 | `CYCLE-20261227-VPEA` | `2026-12-27T11:08:09.682Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16147` | Yes (`c097b3fe...`) |
 | `CYCLE-20261227-WN19` | `2026-12-27T11:08:53.277Z` | `StarRocks/starrocks` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16148` | Yes (`2a56b21b...`) |
+| `CYCLE-20261227-EOU4` | `2026-12-27T11:22:55.420Z` | `jonatasgrosman/wav2vec2-large-xlsr-53-japanese` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings.md` | Yes (`833ae5d0...`) |
+| `CYCLE-20261227-ER5E` | `2026-12-27T11:22:58.418Z` | `nezhahq/nezha` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16149` | Yes (`f382de2c...`) |
+| `CYCLE-20261227-EWNN` | `2026-12-27T11:23:05.555Z` | `mitmproxy/mitmproxy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16150` | Yes (`269616ae...`) |

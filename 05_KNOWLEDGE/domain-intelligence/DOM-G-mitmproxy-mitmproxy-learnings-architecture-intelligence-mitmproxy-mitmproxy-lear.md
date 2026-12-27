@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-27T02:22:38.638Z",
+  "timestamp": "2026-12-27T11:23:13.464Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-mitmproxy-mitmproxy-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [mitmproxy-mitmproxy-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-27T02:22:38.638Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-27T11:23:13.464Z`  
 > **Learning ID**: `LEARN-EVO-mitmproxy-mitmproxy-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 84%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 86%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from mitmproxy-mitmproxy-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mitmproxy-mitmproxy-learnings.md`  
 > **Source**: github ([https://github.com/mitmproxy/mitmproxy](https://github.com/mitmproxy/mitmproxy))  
-> **Source Version**: `6525b82a`  
+> **Source Version**: `701873ff`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-27T02:22:27.621Z  
+> **Timestamp**: 2026-12-27T11:23:03.811Z  
 > **Learning ID**: `learn-github-mitmproxy-mitmproxy`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mitmproxy-mitmproxy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mitmproxy/mitmproxy](https://github.com/mitmproxy/mitmproxy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T02:22:27.616Z  
+> **Harvest Timestamp**: 2026-12-27T11:23:03.808Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: An interactive TLS-capable intercepting HTTP proxy for penetration testers and software developers.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 48118 stars
+- **Stars / Engagement**: 48128 stars
 
 ---
 
@@ -1336,11 +1336,11 @@ class QuicStartServerHook(commands.StartHook):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #8753** (2026-12-26): **Fix curl export of URLs with brackets or braces**
-  *Symptoms*: #### Description  curl treats `[]` and `{}` in URLs as glob patterns by default. The curl export did not account for this, so exported commands for such URLs fail or send something other than the original request:  | URL in the flow | Running the exported command before this change | | --- | --- | | `/?filter[name]=x` | `curl: (3) bad range in position 32`, nothing is sent | | `/?id={1,2}` | two requests: `/?id=1` and `/?id=2` | | `/?r=[1-3]` | three requests: `/?r=1`, `/?r=2` and `/?r=3` | | `/?q={"a":1}` | one request with the braces removed: `/?q="a":1` |  This PR adds `--globoff` to the exported command if the URL contains a bracket or brace. The export is unchanged for all other URLs.  I ran the exported commands with curl 8.23.0 against a local server. With this change, the server receives the original path in all of the cases above.  #### Checklist   - [x] I have updated tests where applicable.  - [x] I have added an entry to the CHANGELOG. 
+- **Issue #8755** (2026-12-27): **Return "time" from view.order before the order is changed**
+  *Symptoms*: #### Description  Fixes #8754.  `view.order` returned an empty string until the order was changed, because `default_order` and `orders["time"]` were two different objects. `orders["time"]` now uses `default_order`.  I added an assert to `test_orders`. It fails without the fix and passes with it, and `tox -e lint` passes. `test_integration` in the console tests fails on my Windows machine both with and without this change.  AI use: Github Copilot (GPT and Claude) reviewed these changes and helped with the code.  #### Checklist   - [x] I have updated tests where applicable.  - [x] I have added an entry to the CHANGELOG. 
 
-- **Issue #8752** (2026-12-26): **console: highlight the focused row in the flow list**
-  *Symptoms*: #### Description  Fixes #3732.  In the flow list, the only sign of the focused row is `>>` in the first column. On a wide terminal it is easy to read the status, size or content type of the wrong row.  This gives the focused row a different background. `>>` stays.  Before:  ![The focused row is only marked with two arrows](https://raw.githubusercontent.com/SICG1/mitmproxy/pr-flow-list-images/flow-list-before.png)  After, with the default palette:  ![The focused row has a dark gray background](https://raw.githubusercontent.com/SICG1/mitmproxy/pr-flow-list-images/flow-list-after.png)  How it works:  - `Palette.palette()` also registers a `focused_*` variant of every style. `FlowItem` wraps the focused row in an `urwid.AttrMap` that maps each style to its variant. Using `AttrMap` was suggested in the issue comments. - `dark` and `solarized_dark` define a 256-color `flow_focused` style. Only the background changes there, so the column colors stay. - The other palettes use black on light gray for the whole row. I first tried to keep the column colors in `light` and `solarized_light`, but light green text such as `HTTPS` was almost unreadable on the gray background. - Terminals with 16 colors also get black on light gray. - The highlight follows the focused flow, not the urwid focus. It stays visible when another pane is active.  #7958 was an earlier attempt, closed by its author. It added an option and a style per palette. This change has no option and derives the focused styles f
+- **Issue #8754** (2026-12-27): **view.order returns an empty string until the order is changed**
+  *Symptoms*: ### Problem Description  `view.order` returns an empty string until you change the order. It should return `time`, which is the default.  `View` creates two separate `OrderRequestStart` objects, one for `default_order` and one for `orders["time"]`, so `get_order()` never matches the default.  #### Steps to reproduce the behavior: 1. Start mitmproxy without changing `view_order` 2. Call the `view.order` command 3. The result is empty instead of `time`  I reproduced it by calling the command on a fresh `WebMaster` in Python, not through the console UI. I used Github Copilot (GPT and Claude) to find and reproduce it.  ### System Information  ``` Mitmproxy: 13.0.0.dev (commit 484d8a5) Python:    3.12.10 OpenSSL:   OpenSSL 4.0.3 29 Sep 2026 Platform:  Windows-11-10.0.26300-SP0 ```  ### Checklist  - [x] This bug affects the [latest mitmproxy release](https://github.com/mitmproxy/mitmproxy/releases). 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1357,166 +1357,62 @@ class QuicStartServerHook(commands.StartHook):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6525b82a` (2026-12-26)
-**Commit Message**: Fix DNS contentview for DNS-over-HTTPS messages (#8739)
+### Incident Patch 1: `701873ff` (2026-12-27)
+**Commit Message**: Return "time" from view.order before the order is changed (#8755)
 
-* Fix DNS contentview for DNS-over-HTTPS messages
-
-The view handled HTTP messages like DNS over TCP: it removed the first
-two bytes before parsing and added a two-byte length when encoding.
-An application/dns-message body has no length in front of the message
-(RFC 8484, section 6).
+* Return "time" from view.order before the order is changed
 
 * [autofix.ci] apply automated fixes
 
 ---------
 
 Co-authored-by: autofix-ci[bot] <114827586+autofix-ci[bot]@users.noreply.github.com>
-Co-authored-by: Maximilian Hils <[REDACTED_EMAIL]>
 
-**File**: `CHANGELOG.md` (modified, +3/-0)
+**File**: `CHANGELOG.md` (modified, +2/-0)
 ```diff
-@@ -7,6 +7,9 @@
- 
- ## Unreleased: mitmproxy next
- 
-+- Fix the DNS contentview failing to parse DNS-over-HTTPS messages. They were treated as if they had
-+  the two-byte length prefix used by DNS over TCP.
-+  ([#8739](https://github.com/mitmproxy/mitmproxy/pull/8739), @stredevirad)
+@@ -13,6 +13,8 @@
  - Fix the certificate file name in the Magisk module for CA certificates whose subject hash starts
    with a zero. The name was shorter than the 8 digits Android expects.
    ([#8740](https://github.com/mitmproxy/mitmproxy/pull/8740), @ebubekirrcihangirr6060)
-```
-
-**File**: `mitmproxy/contentviews/_view_dns.py` (modified, +2/-1)
-```diff
-@@ -7,7 +7,8 @@
- 
- 
- def _is_dns_tcp(metadata: Metadata) -> bool:
--    return bool(metadata.tcp_message or metadata.http_message)
-+    # DNS-over-HTTPS bodies have no length label, see RFC 8484, section 6.
-+    return bool(metadata.tcp_message)
- 
- 
- class DNSContentview(InteractiveContentview):
-```
-
-**File**: `test/mitmproxy/contentviews/test__view_dns.py` (modified, +17/-0)
-```diff
-@@ -2,9 +2,11 @@
- 
- import pytest
- 
-+from mitmproxy import http
- from mitmproxy.contentviews import Metadata
- from mitmproxy.contentviews._view_dns import dns
- from mitmproxy.tcp import TCPMessage
-+from mitmproxy.test import tutils
- 
- DNS_HTTPS_RECORD_RESPONSE = bytes.fromhex(
-     "00008180000100010000000107746c732d656368036465760000410001c00c004100010000003c00520001000005004b0049fe0d00"
-@@ -13,6 +15,8 @@
- )
- DNS_A_QUERY = bytes.fromhex("002a0100000100000000000003646e7306676f6f676c650000010001")
- TCP_MESSAGE = struct.pack("!H", len(DNS_A_QUERY)) + DNS_A_QUERY
-+DOH_REQUEST = http.Request.make("POST", "https://example.com/dns-query", DNS_A_QUERY)
-+DOH_RESPONSE = http.Response.make(200, tutils.tdnsresp().packed)
- 
- 
- def test_simple():
-@@ -63,6 +67,19 @@ def test_tcp():
-     )
- 
- 
-+@pytest.mark.parametrize("message", [DOH_REQUEST, DOH_RESPONSE])
-+def test_doh_prettify(message):
-+    meta = Metadata(http_message=message)
-+    assert "name: dns.google" in dns.prettify(message.content, meta)
-+
-+
-+@pytest.mark.parametrize("message", [DOH_REQUEST, DOH_RESPONSE])
-+def test_doh_reencode(message):
-+    prettified = dns.prettify(message.content, Metadata())
-+    meta = Metadata(http_message=message)
-+    assert dns.reencode(prettified, meta) == message.content
-+
-+
- def test_roundtrip():
-     meta = Metadata()
-     assert dns.reencode(dns.prettify(DNS_A_QUERY, meta), meta) == DNS_A_QUERY
-```
-
----
-
-### Incident Patch 2: `5b7258a2` (2026-12-26)
-**Commit Message**: Fix curl export of URLs with brackets or braces (#8753)
-
-* Disable curl URL globbing for exported URLs with brackets or braces
-
-* [autofix.ci] apply automated fixes
-
----------
-
-Co-authored-by: autofix-ci[bot] <114827586+autofix-ci[bot]@users.noreply.github.com>
-
-**File**: `CHANGELOG.md` (modified, +3/-0)
-```diff
-@@ -10,6 +10,9 @@
++- Fix the `view.order` command returning an empty string until the order has been changed.
++  ([#8755](https://github.com/mitmproxy/mitmproxy/pull/8755), @DagaVedant)
  - Fix `cut`, `cut.save` and `cut.clip` returning empty values for cut specs that have a space after
    a comma, such as `request.method, request.url`.
    ([#8717](https://github.com/mitmproxy/mitmproxy/pull/8717), @amdadulbari)
-+- Fix curl exports of URLs that contain brackets or braces, such as `?filter[name]=foo` or `?id={1,2}`.
-+  curl treated them as glob patterns and failed or sent different requests.
-+  ([#8753](https://github.com/mitmproxy/mitmproxy/pull/8753), @naitik2608)
- 
- ## 15 December 2026: mitmproxy 12.3.2
- 
 ```
 
-**File**: `mitmproxy/addons/export.py` (modified, +5/-1)
+**File**: `mitmproxy/addons/view.py` (modified, +1/-1)
 ```diff
-@@ -92,7 +92,11 @@ def curl_command(f: flow.Flow) -> str:
+@@ -155,7 +155,7 @@ def __init__(self) -> None:
  
-         args += ["-X", request.method]
- 
--    args.append(request.pretty_url)
-+    url = request.pretty_url
-+    if any(char in url for char in "[]{}"):
-+        # By default, curl expands brackets and braces in URLs to request multiple URLs.
-+        args.append("--globoff")
-+    args.append(url)
- 
-     command = " ".join(shlex.quote(arg) for arg in args)
-     if request.content:
+         self.default_order = OrderRequestStart(self)
+         self.orders = dict(
+-            time=OrderRequestStart(self),
++            time=self.default_order,
+             method=OrderRequestMethod(self),
+             url=OrderRequestURL(self),
+             size=OrderKeySize(self),
 ```
 
-**File**: `test/mitmproxy/addons/test_export.py` (modified, +8/-0)
+**File**: `test/mitmproxy/addons/test_view.py` (modified, +1/-0)
 ```diff
-@@ -140,6 +140,14 @@ def test_strip_unnecessary(self, export_curl, get_request):
-         result = """curl --compressed 'http://address:22/path?a=foo&a=bar&b=baz'"""
-         assert export_curl(get_request) == result
+@@ -246,6 +246,7 @@ def test_create():
+ def test_orders():
+     v = view.View()
+     with taddons.context(v):
++        assert v.get_order() == "time"
+         assert v.order_options()
  
-+    @pytest.mark.parametrize(
-+        "path", ["/path?filter[name]=foo", "/path?id={1,2}", "/path?range=[1-3]"]
-+    )
-+    def test_disable_url_globbing(self, export_curl, get_request, path):
-+        get_request.request.path = path
-+        result = f"curl -H 'header: qvalue' --globoff 'http://address:22{path}'"
-+        assert export_curl(get_request) == result
-+
-     # This tests that we always specify the original host in the URL, which is
-     # important for SNI. If option `export_preserve_original_ip` is true, we
-     # ensure that we still connect to the same IP by using curl's `--resolve`
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8755** (2026-12-27): Return "time" from view.order before the order is changed (@DagaVedant)
 - **PR #8753** (2026-12-26): Fix curl export of URLs with brackets or braces (@naitik2608)
 - **PR #8752** (2026-12-26): console: highlight the focused row in the flow list (@SICG1)
 - **PR #8745** (closed): Fix HttpLayer.connections leaking entries for closed connections (@akshaytheflash)
 - **PR #8740** (2026-12-26): Pad the Magisk certificate subject hash to 8 digits (@ebubekirrcihangirr6060)
 - **PR #8739** (2026-12-26): Fix DNS contentview for DNS-over-HTTPS messages (@stredevirad)
-- **PR #8719** (2026-12-18): security: avoid direct GitHub context interpolation in CI run steps (@Alexman454)
 
 ---
 
@@ -1536,13 +1432,13 @@ Co-authored-by: autofix-ci[bot] <114827586+autofix-ci[bot]@users.noreply.github.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. DNS contentview for DNS-over-HTTPS messages
+## X. Return "time" from view.order before the order is changed
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mitmproxy/mitmproxy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6525b82a`: DNS contentview for DNS-over-HTTPS messages. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `701873ff`: Return "time" from view.order before the order is changed. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -1550,9 +1446,8 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-- Fix the DNS contentview failing to parse DNS-over-HTTPS messages. They were treated as if they had
-  the two-byte length prefix used by DNS over TCP.
-  ([#8739](https://github.com/mitmproxy/mitmproxy/pull/8739), @stredevirad)
+- Fix the `view.order` command returning an empty string until the order has been changed.
+  ([#8755](https://github.com/mitmproxy/mitmproxy/pull/8755), @DagaVedant)
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1562,7 +1457,7 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6525b82a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `701873ff` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

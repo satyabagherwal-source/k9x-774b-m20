@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-24T16:41:02.787Z",
+  "timestamp": "2026-12-27T11:23:10.313Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nezhahq-nezha-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nezhahq-nezha-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-24T16:41:02.787Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-27T11:23:10.313Z`  
 > **Learning ID**: `LEARN-EVO-nezhahq-nezha-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nezhahq-nezha-learnings.md`  
 > **Source**: github ([https://github.com/nezhahq/nezha](https://github.com/nezhahq/nezha))  
-> **Source Version**: `696aa83e`  
+> **Source Version**: `1ca064a6`  
 > **License**: WTFPL  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T16:40:47.359Z  
+> **Timestamp**: 2026-12-27T11:22:56.687Z  
 > **Learning ID**: `learn-github-nezhahq-nezha`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nezhahq-nezha-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nezhahq/nezha](https://github.com/nezhahq/nezha))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T16:40:47.353Z  
+> **Harvest Timestamp**: 2026-12-27T11:22:53.338Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -71,10 +71,6 @@ import (
 	"encoding/json"
 	"errors"
 	"io"
-	"sync"
-	"time"
-
-	"github.com/hashicorp/go-uuid"
 
 	"github.com/nezhahq/nezha/model"
 	pb "github.com/nezhahq/nezha/proto"
@@ -85,76 +81,29 @@ import (
 // openFsTransferStream owns the task-to-agent IOStream lifecycle. The returned
 // cleanup is safe for concurrent callers and shares ownership with cancellation.
 func openFsTransferStream(ctx context.Context, serverID uint64, req *model.FsTransferRequest) (io.ReadWriteCloser, func(), error) {
-	if singleton.Conf == nil || !singleton.Conf.MCPEnabled() {
-		return nil, func() {}, errors.New("MCP is disabled by the dashboard administrator")
-	}
-	server, _ := singleton.ServerShared.Get(serverID)
-	if server == nil || server.GetTaskStream() == nil {
-		return nil, func() {}, errors.New("server offline")
-	}
-	releaseControl, controlErr := singleton.BeginServerControlFromContext(ctx, serverID)
-	if controlErr != nil {
-		return nil, func() {}, controlErr
-	}
-	var controlOnce sync.Once
-	releaseAdmission := func() { controlOnce.Do(releaseControl) }
-	defer releaseAdmission()
-	handler := rpc.NezhaHandlerSingleton
-
-	streamID, err := uuid.GenerateUUID()
-	if err != nil {
-		return nil, func() {}, err
-	}
-	req.StreamID = streamID
-	if err := handler.CreateStreamWithPurpose(streamID, 0, serverID, rpc.PurposeMCPTransfer); err != nil {
-		return nil, func() {}, err
-	}
-	var cleanupOnce sync.Once
-	cleanup := func() { cleanupOnce.Do(func() { _ = handler.CloseStream(streamID) }) }
-
-	body, err := json.Marshal(req)
-	if err != nil {
-		cleanup()
-		return nil, func() {}, err
-	}
-	// The stream is owned by cleanup until the caller receives it; every failure path releases it.
-	if singleton.Conf == nil || !singleton.Conf.MCPEnabled() {
-		cleanup()
-		return nil, func() {}, errors.New("MCP is disabled by the dashboard administrator")
-	}
-	if err := ctx.Err(); err != nil {
-		cleanup()
-		return nil, func() {}, err
-	}
-	if err := server.SendTask(&pb.Task{Type: model.TaskTypeFsTransfer, Data: string(body)}); err != nil {
-		cleanup()
-		if errors.Is(err, model.ErrTaskStreamOffline) {
-			return nil, func() {}, errors.New("server offline")
+	requireMCP := func() error {
+		if singleton.Conf == nil || !singleton.Conf.MCPEnabled() {
+			return errors.New("MCP is disabled by the dashboard administrator")
 		}
-		return nil, func() {}, err
+		return nil
 	}
-
-	releaseAdmission() // Registered streams are now covered by ownership revocation.
-	agentStream, ok := handler.WaitForAgent(ctx, streamID, 30*time.Second)
-	if !ok {
-		cleanup()
-		return nil, func() {}, errors.New("agent did not attach within 30s")
+	if err := requireMCP(); err != nil {
+		return nil, noopStreamCleanup, err
 	}
-
-	watcherDone := make(chan struct{})
-	var watcherOnce sync.Once
-	go func() {
-		select {
-		case <-ctx.Done():
-			cleanup()
-		case <-watcherDone:
+	admit := func() (func(), error) { return singleton.BeginServerControlFromContext(ctx, serverID) }
+	return openAgentStream(ctx, serverID, rpc.PurposeMCPTransfer, admit, func(streamID string) (*pb.Task, error) {
+		req.StreamID = streamID
+		body, err := json.Marshal(req)
+		if err != nil {
+			return nil, err
 		}
-	}()
-	wrappedCleanup := func() {
-		watcherOnce.Do(func() { close(watcherDone) })
-		cleanup()
-	}
-	return agentStream, wrappedCleanup, nil
+		// Disabling MCP revokes the registered streams, so a switch flipped
+		// before this one was registered has to be noticed here.
+		if err := requireMCP(); err != nil {
+			return nil, err
+		}
+		return &pb.Task{Type: model.TaskTypeFsTransfer, Data: string(body)}, nil
+	})
 }
 
 ```
@@ -539,6 +488,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"slices"
 )
 
 func (dashboard *Dashboard) MCPReceiptCursor() MCPReceiptCursor {
@@ -560,6 +510,26 @@ func (dashboard *Dashboard) MCPReceiptEventsAfter(cursor MCPReceiptCursor) []MCP
 }
 
 func (dashboard *Dashboard) WaitForMCPReceiptPairs(ctx context.Context, cursor MCPReceiptCursor, expectations []MCPReceiptExpectation) ([]MCPReceiptPair, error) {
+	return dashboard.waitForMCPReceiptPairs(ctx, cursor, expectations, nil)
+}
+
+// WaitForMCPTaskPair isolates one operation when other Agents can still
+// deliver receipts after the cursor. Duplicate matching tasks are errors.
+func (dashboard *Dashboard) WaitForMCPTaskPair(ctx context.Context, cursor MCPReceiptCursor, serverID, taskType uint64) (MCPReceiptPair, error) {
+	if serverID == 0 || taskType == 0 {
+		return MCPReceiptPair{}, errors.New("MCP receipt requires a server and task type")
+	}
+	want := MCPReceiptExpectation{ServerID: serverID, TaskType: taskType}
+	pairs, err := dashboard.waitForMCPReceiptPairs(ctx, cursor, []MCPReceiptExpectation{want}, func(event MCPReceiptEvent) bool {
+		return event.ServerID != serverID || event.TaskType != taskType
+	})
+	if err != nil {
+		return MCPReceiptPair{}, err
+	}
+	return pairs[0], nil
+}
+
+func (dashboard *Dashboard) waitForMCPReceiptPairs(ctx context.Context, cursor MCPReceiptCursor, expectations []MCPReceiptExpectation, unrelated func(MCPReceiptEvent) bool) ([]MCPReceiptPair, error) {
 	if len(expectations) == 0 {
 		return nil, errors.New("MCP receipt expectations are empty")
 	}
@@ -568,6 +538,9 @@ func (dashboard *Dashboard) WaitForMCPReceiptPairs(ctx context.Context, cursor M
 		notify, closed := dashboard.eventNotify, dashboard.eventClosed
 		events := append([]MCPReceiptEvent(nil), dashboard.mcpReceiptEvents...)
 		dashboard.eventMu.RUnlock()
+		if unrelated != nil {
+			events = slices.DeleteFunc(events, unrelated)
+		}
 		pairs, complete, err := matchMCPReceiptPairs(events, cursor, expectations)
 		if err != nil {
 			return nil, err
@@ -1119,219 +1092,779 @@ func RestrictFileToOwner(path string) error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d479f00e` (2026-12-22)
-**Commit Message**: build(deps): bump the go-dependencies group with 19 updates
+### Incident Patch 1: `b3bb1ebd` (2026-12-26)
+**Commit Message**: fix(tsdb): adapt queries to the VictoriaMetrics v1.159.0 search API / 适配 VictoriaMetrics v1.159.0 的查询接口 (#1276)
 
-Bumps the go-dependencies group with 19 updates:
+Share the 30-second deadline across index lookup and block reads in all three metric queries. Cover timeout boundaries and retry with real TSDB data.
 
-| Package | From | To |
-| --- | --- | --- |
-| [filippo.io/age](https://github.com/FiloSottile/age) | `1.3.2` | `1.4.0` |
-| [github.com/VictoriaMetrics/VictoriaMetrics](https://github.com/VictoriaMetrics/VictoriaMetrics) | `1.151.0` | `1.159.0` |
-| [github.com/gin-contrib/pprof](https://github.com/gin-contrib/pprof) | `1.5.4` | `1.5.9` |
-| [github.com/goccy/go-json](https://github.com/goccy/go-json) | `0.10.6` | `0.12.0` |
-| [github.com/hashicorp/go-uuid](https://github.com/hashicorp/go-uuid) | `1.0.3` | `1.0.4` |
-| [github.com/knadh/koanf/v2](https://github.com/knadh/koanf) | `2.3.6` | `2.4.1` |
-| [github.com/leonelquinteros/gotext](https://github.com/leonelquinteros/gotext) | `1.7.2` | `1.8.0` |
-| [github.com/mattn/go-sqlite3](https://github.com/mattn/go-sqlite3) | `1.14.50` | `1.14.55` |
-| [github.com/miekg/dns](https://github.com/miekg/dns) | `1.1.73` | `1.1.74` |
-| [github.com/modelcontextprotocol/go-sdk](https://github.com/modelcontextprotocol/go-sdk) | `1.7.0` | `1.9.1` |
-| [github.com/tidwall/gjson](https://github.com/tidwall/gjson) | `1.19.0` | `1.21.3` |
-| [golang
+Update the latency tests for go-json v0.12 and select the Go toolchain from go.mod for tests and release builds.
 
-**File**: `go.mod` (modified, +38/-38)
+Co-authored-by: naiba/CloudCode <[REDACTED_EMAIL]>
+
+**File**: `.github/workflows/release.yml` (modified, +1/-1)
 ```diff
-@@ -1,32 +1,32 @@
- module github.com/nezhahq/nezha
+@@ -57,7 +57,7 @@ jobs:
+       - name: Set up Go
+         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+         with:
+-          go-version: "^1.26.6"
++          go-version-file: go.mod
  
--go 1.26.6
-+go 1.27.5
- 
- require (
--	filippo.io/age v1.3.2
--	github.com/VictoriaMetrics/VictoriaMetrics v1.151.0
-+	filippo.io/age v1.4.0
-+	github.com/VictoriaMetrics/VictoriaMetrics v1.159.0
- 	github.com/appleboy/gin-jwt/v2 v2.10.3
- 	github.com/dustinkirkland/golang-petname v0.0.0-20260215035315-f0c533e9ce9b
--	github.com/gin-contrib/pprof v1.5.4
-+	github.com/gin-contrib/pprof v1.5.9
- 	github.com/gin-gonic/gin v1.12.0
- 	github.com/go-viper/mapstructure/v2 v2.5.0
--	github.com/goccy/go-json v0.10.6
-+	github.com/goccy/go-json v0.12.0
- 	github.com/golang-jwt/jwt/v4 v4.5.2
- 	github.com/gorilla/websocket v1.5.3
--	github.com/hashicorp/go-uuid v1.0.3
-+	github.com/hashicorp/go-uuid v1.0.4
- 	github.com/jinzhu/copier v0.4.0
- 	github.com/knadh/koanf/maps v0.1.3
- 	github.com/knadh/koanf/providers/env v1.1.0
- 	github.com/knadh/koanf/providers/file v1.2.1
--	github.com/knadh/koanf/v2 v2.3.6
--	github.com/leonelquinteros/gotext v1.7.2
-+	github.com/knadh/koanf/v2 v2.4.1
-+	github.com/leonelquinteros/gotext v1.8.0
- 	github.com/libdns/cloudflare v0.2.2
- 	github.com/libdns/he v1.2.2
- 	github.com/libdns/libdns v1.1.1
--	github.com/mattn/go-sqlite3 v1.14.50
--	github.com/miekg/dns v1.1.73
-+	github.com/mattn/go-sqlite3 v1.14.55
-+	github.com/miekg/dns v1.1.74
- 	github.com/minio/minio-go/v7 v7.4.1
--	github.com/modelcontextprotocol/go-sdk v1.7.0
-+	github.com/modelcontextprotocol/go-sdk v1.9.1
- 	github.com/nezhahq/libdns-tencentcloud v0.0.0-20260628095405-2ab294ec675b
- 	github.com/ory/graceful v0.2.0
- 	github.com/oschwald/maxminddb-golang v1.13.1
-@@ -37,15 +37,15 @@ require (
- 	github.com/swaggo/files v1.0.1
- 	github.com/swaggo/gin-swagger v1.6.1
- 	github.com/swaggo/swag v1.16.6
--	github.com/tidwall/gjson v1.19.0
--	golang.org/x/crypto v0.57.0
--	golang.org/x/exp v0.0.0-20260824195058-e88cd73687aa
--	golang.org/x/mod v0.41.0
--	golang.org/x/net v0.60.0
--	golang.org/x/oauth2 v0.36.0
--	golang.org/x/sync v0.23.0
--	golang.org/x/sys v0.48.0
--	google.golang.org/grpc v1.83.2
-+	github.com/tidwall/gjson v1.21.3
-+	golang.org/x/crypto v0.62.0
-+	golang.org/x/exp v0.0.0-20261216152054-b7a3c825e62f
-+	golang.org/x/mod v0.44.0
-+	golang.org/x/net v0.65.0
-+	golang.org/x/oauth2 v0.38.0
-+	golang.org/x/sync v0.25.0
-+	golang.org/x/sys v0.51.0
-+	google.golang.org/grpc v1.86.0
- 	google.golang.org/protobuf v1.36.12
- 	gopkg.in/yaml.v3 v3.0.1
- 	gorm.io/driver/sqlite v1.6.0
-@@ -58,10 +58,10 @@ require (
- 	github.com/KyleBanks/depth v1.2.1 // indirect
- 	github.com/VictoriaMetrics/easyproto v1.2.0 // indirect
- 	github.com/VictoriaMetrics/fastcache v1.13.3 // indirect
--	github.com/VictoriaMetrics/metrics v1.44.0 // indirect
--	github.com/VictoriaMetrics/metricsql v0.87.3 // indirect
-+	github.com/VictoriaMetrics/metrics v1.45.1 // indirect
-+	github.com/VictoriaMetrics/metricsql v0.87.6 // indirect
- 	github.com/bytedance/gopkg v0.1.4 // indirect
--	github.com/bytedance/sonic v1.15.1 // indirect
-+	github.com/bytedance/sonic v1.15.2 // indirect
- 	github.com/bytedance/sonic/loader v0.5.1 // indirect
- 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
- 	github.com/cloudwego/base64x v0.1.7 // indirect
-@@ -82,19 +82,19 @@ require (
- 	github.com/go-openapi/swag/yamlutils v0.27.1 // indirect
- 	github.com/go-playground/locales v0.14.1 // indirect
- 	github.com/go-playground/universal-translator v0.18.1 // indirect
--	github.com/go-playground/validator/v10 v10.30.2 // indirect
-+	github.com/go-playground/validator/v10 v10.30.3 // indirect
- 	github.com/goccy/go-yaml v1.19.2 // indirect
- 	github.com/golang/snappy v1.0.0 // indirect
- 	github.com/google/jsonschema-go v0.4.3 // indirect
- 	github.com/google/uuid v1.6.0 // indirect
- 	github.com/jinzhu/inflection v1.0.0 // indirect
- 	github.com/jinzhu/now v1.1.5 // indirect
- 	github.com/json-iterator/go v1.1.12 // indirect
--	github.com/klauspost/compress v1.20.2 // indirect
-+	github.com/klauspost/compress v1.21.0 // indirect
- 	github.com/klauspost/cpuid/v2 v2.4.0 // indirect
- 	github.com/klauspost/crc32 v1.3.0 // indirect
- 	github.com/leodido/go-urn v1.4.0 // indirect
--	github.com/mattn/go-isatty v0.0.23 // indirect
-+	github.com/mattn/go-isatty v0.0.24 // indirect
- 	github.com/minio/crc64nvme v1.1.1 // indirect
- 	github.com/minio/md5-simd v1.1.2 // indirect
- 	github.com/mitchellh/copystructure v1.2.0 // indirect
-@@ -105,31 +105,31 @@ require (
- 	github.com/philhofer/fwd v1.2.0 // indirect
- 	github.com/pkg/errors v0.9.1 // indirect
- 	github.com/quic-go/qpack v0.6.0 // indirect
--	github.com/quic-go/quic-go v0.59.1 // indirect
-+	github.com/quic-go/quic-go v0.60.0 // indirect
- 	github.com/rs/xid v1.6.0 // indirect
- 	github.com/segmentio/asm v1.1.3 // indirect
- 	github.com/segmentio/encoding v0.5.4 // indirect
- 	github.com/tidwall/match v1.2.0 // indirect
--	github.com/tidwall/pretty v1.2.1 // indirect
-+	github.com/tidwall/pretty v1.3.1 // indirect
- 	github.com/tidwall/sjson v1.2.5 // indirect
- 	github.com/tinylib/msgp v1.6.4 // indirect
- 	github.com/twitchyliquid64/golang-asm v0.15.1 // indirect
- 	githu
+       - name: generate swagger docs
+         run: |
 ```
 
-**File**: `go.sum` (modified, +80/-96)
+**File**: `.github/workflows/test.yml` (modified, +3/-3)
 ```diff
-@@ -1,21 +1,21 @@
- c2sp.org/CCTV/age v0.0.0-20260829155415-4448f2097b2d h1:Blprhc2SbChNZtWcU+BLTM4YdoqYAS9V7cJgOwJKyAs=
- c2sp.org/CCTV/age v0.0.0-20260829155415-4448f2097b2d/go.mod h1:SrHC2C7r5GkDk8R+NFVzYy/sdj0Ypg9htaPXQq5Cqeo=
--filippo.io/age v1.3.2 h1:r6RSZLFSMm6rzKepZ7ZAYkKCu14f3/Me8c7uKYh7C8c=
--filippo.io/age v1.3.2/go.mod h1:TH/Yr2sSRhCKbaH4XPxpUV0Us8Gv6txYUpiZQWz8Evk=
-+filippo.io/age v1.4.0 h1:1WiolPTPrUqRHJEnqIBkUs31omwmDJTLFwVln7MHorI=
-+filippo.io/age v1.4.0/go.mod h1:TH/Yr2sSRhCKbaH4XPxpUV0Us8Gv6txYUpiZQWz8Evk=
- filippo.io/hpke v0.4.0 h1:p575VVQ6ted4pL+it6M00V/f2qTZITO0zgmdKCkd5+A=
- filippo.io/hpke v0.4.0/go.mod h1:EmAN849/P3qdeK+PCMkDpDm83vRHM5cDipBJ8xbQLVY=
- github.com/KyleBanks/depth v1.2.1 h1:5h8fQADFrWtarTdtDudMmGsC7GPbOAu6RVB3ffsVFHc=
- github.com/KyleBanks/depth v1.2.1/go.mod h1:jzSb9d0L43HxTQfT+oSA1EEp2q+ne2uh6XgeJcm8brE=
--github.com/VictoriaMetrics/VictoriaMetrics v1.151.0 h1:Svzb/7gPYbzmQnvLjab8h1Jl9olB76mokDE7ykvF/ro=
--github.com/VictoriaMetrics/VictoriaMetrics v1.151.0/go.mod h1:Mp7qEBDOXwP50gC93cF8wJmaGjTFSJP2WA6dRtMI7qU=
-+github.com/VictoriaMetrics/VictoriaMetrics v1.159.0 h1:XGE9bWfj4DYJdFrrWBbGwNqtgXPFDBe//Uo8qc/62Hc=
-+github.com/VictoriaMetrics/VictoriaMetrics v1.159.0/go.mod h1:cm+Foemjj8UByMPllebR2qB9kXyX+vtNDqrILfMjNYI=
- github.com/VictoriaMetrics/easyproto v1.2.0 h1:FJT9uNXA2isppFuJErbLqD306KoFlehl7Wn2dg/6oIE=
- github.com/VictoriaMetrics/easyproto v1.2.0/go.mod h1:QlGlzaJnDfFd8Lk6Ci/fuLxfTo3/GThPs2KH23mv710=
- github.com/VictoriaMetrics/fastcache v1.13.3 h1:rBabE0iIxcqKEMCwUmwHZ9dgEqXerg8FRbRDUvC7OVc=
- github.com/VictoriaMetrics/fastcache v1.13.3/go.mod h1:hHXhl4DA2fTL2HTZDJFXWgW0LNjo6B+4aj2Wmng3TjU=
--github.com/VictoriaMetrics/metrics v1.44.0 h1:Fr8yqQSV+ZfYaDD/anqk1E8e9YPgfleSleJmAI0M0Tw=
--github.com/VictoriaMetrics/metrics v1.44.0/go.mod h1:xDM82ULLYCYdFRgQ2JBxi8Uf1+8En1So9YUwlGTOqTc=
--github.com/VictoriaMetrics/metricsql v0.87.3 h1:JU4JnVKSC5Vp3b4AvogXyOAjkz1iFF9n1KBMphS4WO8=
--github.com/VictoriaMetrics/metricsql v0.87.3/go.mod h1:d4EisFO6ONP/HIGDYTAtwrejJBBeKGQYiRl095bS4QQ=
-+github.com/VictoriaMetrics/metrics v1.45.1 h1:zlvJwNG4P1IEHM0FafUzyVMC+lw/cl0lbfsjK0PAZ8s=
-+github.com/VictoriaMetrics/metrics v1.45.1/go.mod h1:xDM82ULLYCYdFRgQ2JBxi8Uf1+8En1So9YUwlGTOqTc=
-+github.com/VictoriaMetrics/metricsql v0.87.6 h1:ntNG1DIPuodX4K/PA/fHHOW3ZyfIQBi/vjTldKxjpW8=
-+github.com/VictoriaMetrics/metricsql v0.87.6/go.mod h1:d4EisFO6ONP/HIGDYTAtwrejJBBeKGQYiRl095bS4QQ=
- github.com/allegro/bigcache v1.2.1-0.20190218064605-e24eb225f156 h1:eMwmnE/GDgah4HI848JfFxHt+iPb26b4zyfspmqY0/8=
- github.com/allegro/bigcache v1.2.1-0.20190218064605-e24eb225f156/go.mod h1:Cb/ax3seSYIx7SuZdm2G2xzfwmv3TPSk2ucNfQESPXM=
- github.com/appleboy/gin-jwt/v2 v2.10.3 h1:KNcPC+XPRNpuoBh+j+rgs5bQxN+SwG/0tHbIqpRoBGc=
-@@ -24,8 +24,8 @@ github.com/appleboy/gofight/v2 v2.1.2 h1:VOy3jow4vIK8BRQJoC/I9muxyYlJ2yb9ht2hZoS
- github.com/appleboy/gofight/v2 v2.1.2/go.mod h1:frW+U1QZEdDgixycTj4CygQ48yLTUhplt43+Wczp3rw=
- github.com/bytedance/gopkg v0.1.4 h1:oZnQwnX82KAIWb7033bEwtxvTqXcYMxDBaQxo5JJHWM=
- github.com/bytedance/gopkg v0.1.4/go.mod h1:v1zWfPm21Fb+OsyXN2VAHdL6TBb2L88anLQgdyje6R4=
--github.com/bytedance/sonic v1.15.1 h1:nJD5PmM0vY7J8CT6MxoqbVAAMhkSmV2HgRAUrrpLoOw=
--github.com/bytedance/sonic v1.15.1/go.mod h1:mT2NbXunuaEbnZ+mRIX/vYqKISmgEuHFDI4UzmKx2SA=
-+github.com/bytedance/sonic v1.15.2 h1:90H+rcF/FwLXwfB1cudOLq/je83n683Utf4Cbp0xHCo=
-+github.com/bytedance/sonic v1.15.2/go.mod h1:mT2NbXunuaEbnZ+mRIX/vYqKISmgEuHFDI4UzmKx2SA=
- github.com/bytedance/sonic/loader v0.5.1 h1:Ygpfa9zwRCCKSlrp5bBP/b/Xzc3VxsAW+5NIYXrOOpI=
- github.com/bytedance/sonic/loader v0.5.1/go.mod h1:AR4NYCk5DdzZizZ5djGqQ92eEhCCcdf5x77udYiSJRo=
- github.com/cespare/xxhash/v2 v2.3.0 h1:UL815xU9SqsFlibzuggzjXhog7bL6oX9BbNZnL2UFvs=
-@@ -46,16 +46,12 @@ github.com/gabriel-vasile/mimetype v1.4.13 h1:46nXokslUBsAJE/wMsp5gtO500a4F3Nkz9
- github.com/gabriel-vasile/mimetype v1.4.13/go.mod h1:d+9Oxyo1wTzWdyVUPMmXFvp4F9tea18J8ufA774AB3s=
- github.com/gin-contrib/gzip v0.0.6 h1:NjcunTcGAj5CO1gn4N8jHOSIeRFHIbn51z6K+xaN4d4=
- github.com/gin-contrib/gzip v0.0.6/go.mod h1:QOJlmV2xmayAjkNS2Y8NQsMneuRShOU/kjovCXNuzzk=
--github.com/gin-contrib/pprof v1.5.4 h1:daxf2UNZw5IEx6WBdcpnEzgeDfkp083KdjUAFuMEkK4=
--github.com/gin-contrib/pprof v1.5.4/go.mod h1:AUxwt9kgpJGWiytj6RorBqRMyFuOQk7dPNfM9nHEY9I=
-+github.com/gin-contrib/pprof v1.5.9 h1:0Lj+WmxQ4iLE26gKWP1fWeH48TCSJ0sEXC62XrNcvu8=
-+github.com/gin-contrib/pprof v1.5.9/go.mod h1:vB1fTG3OS16N+cbQWbkHc6IPoCQCItE7KUzGXauT3Sw=
- github.com/gin-contrib/sse v1.1.1 h1:uGYpNwTacv5R68bSGMapo62iLTRa9l5zxGCps4hK6ko=
- github.com/gin-contrib/sse v1.1.1/go.mod h1:QXzuVkA0YO7o/gun03UI1Q+FTI8ZV/n5t03kIQAI89s=
- github.com/gin-gonic/gin v1.12.0 h1:b3YAbrZtnf8N//yjKeU2+MQsh2mY5htkZidOM7O0wG8=
- github.com/gin-gonic/gin v1.12.0/go.mod h1:VxccKfsSllpKshkBWgVgRniFFAzFb9csfngsqANjnLc=
--github.com/go-logr/logr v1.4.4 h1:tG4xh9yMsRCAiodLVTxyrkzSZ9+o0L1Kg/+cPVcbP/8=
--github.com/go-logr/logr v1.4.4/go.mod h1:9T104GzyrTigFIr8wt5mBrctHMim0Nb2HLGrmQ40KvY=
--github.com/go-logr/
+@@ -31,7 +31,7 @@ jobs:
+           persist-credentials: false
+       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+         with:
+-          go-version: "^1.26.6"
++          go-version-file: go.mod
+           cache: false
+ 
+       - name: Generate Swagger docs
+@@ -57,7 +57,7 @@ jobs:
+           persist-credentials: false
+       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+         with:
+-          go-version: "^1.26.6"
++          go-version-file: go.mod
+           cache: false
+ 
+       - name: Generate Swagger docs
+@@ -130,7 +130,7 @@ jobs:
+       - name: Set up Go
+         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+         with:
+-          go-version: "^1.26.6"
++          go-version-file: nezha/go.mod
+           cache: false
+       - name: Prepare Dashboard build inputs
+         working-directory: nezha
+```
+
+**File**: `cmd/dashboard/controller/service_latency_security_test.go` (modified, +1/-3)
+```diff
+@@ -13,9 +13,7 @@ import (
+ 	"github.com/nezhahq/nezha/service/singleton"
+ )
+ 
+-// A number beyond the float32 range is refused by encoding/json while binding
+-// and binds as an infinity under the go_json build tag; neither build may
+-// persist it, or the service list stops being valid JSON for every admin.
++// Neither JSON decoder may let an overflowing latency reach persistence.
+ func TestServiceRejectsOutOfRangeLatency(t *testing.T) {
+ 	setupCoverPATFixture(t)
+ 	r := serviceTypeSecurityRouter()
+```
+
+**File**: `integration/agentcompat/internal/workflowpolicy/quality_workflow_test.go` (modified, +3/-1)
+```diff
+@@ -144,6 +144,7 @@ type qualityEnv struct {
+ type qualityWith struct {
+ 	PersistCredentials *bool  `yaml:"persist-credentials"`
+ 	GoVersion          string `yaml:"go-version"`
++	GoVersionFile      string `yaml:"go-version-file"`
+ 	Cache              *bool  `yaml:"cache"`
+ 	Repository         string `yaml:"repository"`
+ 	Ref                string `yaml:"ref"`
+@@ -170,7 +171,8 @@ func requireCheckoutAndSetupGo(t *testing.T, steps []qualityStep) {
+ 	require.False(t, *checkout.With.PersistCredentials)
+ 	setupGo := steps[1]
+ 	requirePinnedActionRepository(t, setupGo.Uses, "actions/setup-go")
+-	require.Equal(t, "^1.26.6", setupGo.With.GoVersion)
++	require.Empty(t, setupGo.With.GoVersion)
++	require.Equal(t, "go.mod", setupGo.With.GoVersionFile)
+ 	require.NotNil(t, setupGo.With.Cache)
+ 	require.False(t, *setupGo.With.Cache)
+ }
+```
+
+**File**: `integration/agentcompat/internal/workflowpolicy/stress_workflow_test.go` (modified, +2/-1)
+```diff
+@@ -57,7 +57,8 @@ func TestPolicy_NezhaStressWorkflowRunsCrossRepositoryTest(t *testing.T) {
+ 
+ 	setupGo := stressJob.stepNamed(t, "Set up Go")
+ 	requirePinnedActionRepository(t, setupGo.Uses, "actions/setup-go")
+-	require.Equal(t, "^1.26.6", setupGo.With.GoVersion)
++	require.Empty(t, setupGo.With.GoVersion)
++	require.Equal(t, "nezha/go.mod", setupGo.With.GoVersionFile)
+ 	require.False(t, *setupGo.With.Cache)
+ 
+ 	prepareDashboardInputs := stressJob.stepNamed(t, "Prepare Dashboard build inputs")
+```
+
+**File**: `model/service.go` (modified, +1/-2)
+```diff
+@@ -358,8 +358,7 @@ func (m *Service) CronSpec() string {
+ const MaxServiceDuration uint64 = 30 * 24 * 60 * 60
+ 
+ // ValidateServiceLatency rejects thresholds that cannot be rendered as JSON.
+-// With the go_json build tag a request number beyond the float32 range binds
+-// as an infinity, which would poison the service list for every viewer.
++// Older go_json decoders converted out-of-range numbers to infinity.
+ func ValidateServiceLatency(minLatency, maxLatency float32) error {
+ 	for _, latency := range [...]float32{minLatency, maxLatency} {
+ 		if math.IsNaN(float64(latency)) || math.IsInf(float64(latency), 0) {
+```
+
+**File**: `model/service_latency_test.go` (modified, +17/-8)
+```diff
+@@ -8,19 +8,28 @@ import (
+ 	"github.com/stretchr/testify/require"
+ )
+ 
+-func TestServicePersistenceRejectsNonFiniteLatency(t *testing.T) {
+-	// go_json builds bind requests with goccy/go-json, which narrows a number
+-	// beyond the float32 range to an infinity instead of refusing it.
+-	var form ServiceForm
+-	require.NoError(t, json.Unmarshal([]byte(`{"min_latency":-1e39,"max_latency":1e39}`), &form))
+-	require.True(t, math.IsInf(float64(form.MinLatency), -1))
+-	require.True(t, math.IsInf(float64(form.MaxLatency), 1))
+-	require.Error(t, ValidateServiceLatency(form.MinLatency, form.MaxLatency))
++func TestServiceFormRejectsOutOfRangeLatency(t *testing.T) {
++	for field, body := range map[string]string{
++		"min_latency": `{"min_latency":-1e39}`,
++		"max_latency": `{"max_latency":1e39}`,
++	} {
++		form := ServiceForm{MinLatency: 1, MaxLatency: 2}
++		var typeErr *json.UnmarshalTypeError
++		require.ErrorAs(t, json.Unmarshal([]byte(body), &form), &typeErr)
++		require.Equal(t, field, typeErr.Field)
++		require.Equal(t, float32(1), form.MinLatency)
++		require.Equal(t, float32(2), form.MaxLatency)
++	}
++}
+ 
++func TestServicePersistenceRejectsNonFiniteLatency(t *testing.T) {
+ 	for _, latency := range []float32{float32(math.Inf(1)), float32(math.Inf(-1)), float32(math.NaN())} {
++		require.Error(t, ValidateServiceLatency(latency, 0))
++		require.Error(t, ValidateServiceLatency(0, latency))
+ 		require.Error(t, (&Service{Type: TaskTypeHTTPGet, MinLatency: latency}).BeforeSave(nil), "min_latency %v must not be persisted", latency)
+ 		require.Error(t, (&Service{Type: TaskTypeHTTPGet, MaxLatency: latency}).BeforeSave(nil), "max_latency %v must not be persisted", latency)
+ 	}
+ 
++	require.NoError(t, (&Service{Type: TaskTypeHTTPGet}).BeforeSave(nil))
+ 	require.NoError(t, (&Service{Type: TaskTypeHTTPGet, MinLatency: 1, MaxLatency: math.MaxFloat32}).BeforeSave(nil))
+ }
+```
+
+**File**: `pkg/tsdb/query.go` (modified, +33/-18)
+```diff
+@@ -1,6 +1,7 @@
+ package tsdb
+ 
+ import (
++	"context"
+ 	"fmt"
+ 	"log"
+ 	"sort"
+@@ -228,6 +229,29 @@ type metricPoint struct {
+ 	value     float64
+ }
+ 
++// A metric search shares one deadline across index lookup and block iteration.
++type metricSearch struct {
++	storage.Search
++	ctx    context.Context
++	cancel context.CancelFunc
++}
++
++func (db *TSDB) startMetricSearch(parent context.Context, tfs *storage.TagFilters, tr storage.TimeRange) *metricSearch {
++	ctx, cancel := context.WithTimeout(parent, 30*time.Second)
++	search := &metricSearch{ctx: ctx, cancel: cancel}
++	search.Init(ctx, nil, db.storage, []*storage.TagFilters{tfs}, tr, 100000)
++	return search
++}
++
++func (s *metricSearch) next() bool {
++	return s.NextMetricBlock(s.ctx)
++}
++
++func (s *metricSearch) close() {
++	s.MustClose()
++	s.cancel()
++}
++
+ func (db *TSDB) queryMetricByServiceID(metric MetricType, serviceID string, tr storage.TimeRange) (map[uint64][]metricPoint, error) {
+ 	tfs := storage.NewTagFilters()
+ 	if err := tfs.Add(nil, []byte(metric), false, false); err != nil {
+@@ -237,17 +261,14 @@ func (db *TSDB) queryMetricByServiceID(metric MetricType, serviceID string, tr s
+ 		return nil, err
+ 	}
+ 
+-	deadline := uint64(time.Now().Add(30 * time.Second).Unix())
+-
+-	var search storage.Search
+-	search.Init(nil, db.storage, []*storage.TagFilters{tfs}, tr, 100000, deadline)
+-	defer search.MustClose()
++	search := db.startMetricSearch(context.Background(), tfs, tr)
++	defer search.close()
+ 
+ 	result := make(map[uint64][]metricPoint)
+ 	var timestamps []int64
+ 	var values []float64
+ 
+-	for search.NextMetricBlock() {
++	for search.next() {
+ 		mbr := search.MetricBlockRef
+ 		var block storage.Block
+ 		mbr.BlockRef.MustReadBlock(&block)
+@@ -483,17 +504,14 @@ func (db *TSDB) QueryServerMetrics(serverID uint64, metric MetricType, period Qu
+ 		return nil, err
+ 	}
+ 
+-	deadline := uint64(time.Now().Add(30 * time.Second).Unix())
+-
+-	var search storage.Search
+-	search.Init(nil, db.storage, []*storage.TagFilters{tfs}, tr, 100000, deadline)
+-	defer search.MustClose()
++	search := db.startMetricSearch(context.Background(), tfs, tr)
++	defer search.close()
+ 
+ 	var points []rawDataPoint
+ 	var timestamps []int64
+ 	var values []float64
+ 
+-	for search.NextMetricBlock() {
++	for search.next() {
+ 		mbr := search.MetricBlockRef
+ 		var block storage.Block
+ 		mbr.BlockRef.MustReadBlock(&block)
+@@ -610,17 +628,14 @@ func (db *TSDB) queryMetricByServerID(metric MetricType, serverID string, tr sto
+ 		return nil, err
+ 	}
+ 
+-	deadline := uint64(time.Now().Add(30 * time.Second).Unix())
+-
+-	var search storage.Search
+-	search.Init(nil, db.storage, []*storage.TagFilters{tfs}, tr, 100000, deadline)
+-	defer search.MustClose()
++	search := db.startMetricSearch(context.Background(), tfs, tr)
++	defer search.close()
+ 
+ 	result := make(map[uint64][]metricPoint)
+ 	var timestamps []int64
+ 	var values []float64
+ 
+-	for search.NextMetricBlock() {
++	for search.next() {
+ 		mbr := search.MetricBlockRef
+ 		var block storage.Block
+ 		mbr.BlockRef.MustReadBlock(&block)
+```
+
+---
+
+### Incident Patch 2: `86bdb17b` (2026-12-26)
+**Commit Message**: fix(auth): enforce resource scopes and session revocation across server operations / 统一服务器操作的资源权限和会话撤销检查
+
+Co-authored-by: naiba/CloudCode <[REDACTED_EMAIL]>
+
+**File**: `cmd/dashboard/controller/agent_update.go` (modified, +1/-1)
+```diff
+@@ -208,7 +208,7 @@ func startAgentUpdates(c *gin.Context, serverIDs []uint64) <-chan agentUpdateOut
+ 	outcomes := make(chan agentUpdateOutcome, len(serverIDs))
+ 	userID := getUid(c)
+ 	ctx, cancel := context.WithCancel(context.Background())
+-	deregister := registerPATConnection(c, cancel)
++	deregister := registerStreamConnection(c, cancel)
+ 	go func() {
+ 		defer cancel()
+ 		defer deregister()
+```
+
+**File**: `cmd/dashboard/controller/agent_update_test.go` (modified, +1/-1)
+```diff
+@@ -343,7 +343,7 @@ func TestDashboardUpdateStopsWhenTokenIsRevoked(t *testing.T) {
+ 	token := &model.APIToken{ID: 990_001, UserID: 100}
+ 	response, _ := runDashboardUpdate(t, 100, model.RoleMember, token, 1)
+ 	require.Equal(t, []uint64{1}, response.Pending)
+-	patConnectionRegistryShared.revokeToken(token.ID)
++	streamConnections.revokeToken(token.ID)
+ 	select {
+ 	case <-disconnected:
+ 	case <-time.After(5 * time.Second):
+```
+
+**File**: `cmd/dashboard/controller/alertrule.go` (modified, +2/-2)
+```diff
+@@ -173,7 +173,7 @@ func batchDeleteAlertRule(c *gin.Context) (any, error) {
+ 		return tx.Unscoped().Delete(&model.AlertRule{}, "id in (?)", deleted).Error
+ 	})
+ 	if err != nil {
+-		return nil, newGormError("%v", err)
++		return nil, batchDeleteError(err)
+ 	}
+ 
+ 	singleton.OnDeleteAlert(deleted)
+@@ -185,7 +185,7 @@ func validateRule(c *gin.Context, r *model.AlertRule) error {
+ 		return singleton.Localizer.ErrorT("permission denied")
+ 	}
+ 	// 规范化必须先于 trigger task 权限校验（GHSA-8fgr-wx8p-v6q7）。
+-	if err := normalizeAlertRuleReferences(r); err != nil {
++	if err := normalizeAlertRuleReferences(c, r); err != nil {
+ 		return err
+ 	}
+ 	if len(r.Rules) > 0 {
+```
+
+**File**: `cmd/dashboard/controller/api_token.go` (modified, +1/-1)
+```diff
+@@ -211,7 +211,7 @@ func deleteAPIToken(c *gin.Context) (any, error) {
+ 	// carries this PAT — ws/server, ws/transfer, terminal, FM. Without
+ 	// this hook a deleted PAT keeps streaming until the underlying
+ 	// connection naturally drops.
+-	patConnectionRegistryShared.revokeToken(id)
++	streamConnections.revokeToken(id)
+ 	return nil, nil
+ }
+ 
+```
+
+**File**: `cmd/dashboard/controller/api_token_revoke_registry.go` (modified, +144/-107)
+```diff
+@@ -1,148 +1,185 @@
+ package controller
+ 
+ import (
++	"maps"
+ 	"sync"
+ 	"time"
+ 
++	jwt "github.com/appleboy/gin-jwt/v2"
++	"github.com/gin-gonic/gin"
++
+ 	"github.com/nezhahq/nezha/model"
+ )
+ 
+-// revokeTombstoneTTL bounds how long a revoked token id is remembered to
+-// close the revoke->register race. The race window is a single request's
+-// auth-to-register gap (sub-second); minutes of slack is ample. Without a
+-// TTL the tombstone set grows unbounded over the process lifetime as PATs
+-// are created and deleted.
++// Remember revocations across the gap between authentication and registration.
+ const revokeTombstoneTTL = 10 * time.Minute
+ 
+-// patConnectionRegistry tracks active long-lived connections (terminal,
+-// FM, ws/server, ws/transfer, etc.) per PAT id so that deleteAPIToken can
+-// cancel them immediately on revocation. Without this, a deleted PAT
+-// keeps streaming until the underlying connection naturally drops.
+-//
+-// The registry deliberately holds no goroutines — it only stores cancel
+-// hooks the connection setup already owns. Handlers register on entry
+-// and deregister on exit; revokeToken walks the per-token slice and
+-// invokes every hook under the lock.
+-type patConnectionRegistry struct {
+-	mu      sync.Mutex
+-	byToken map[uint64]map[uint64]func()
+-	// revoked is a tombstone set closing the revoke->register race: a
+-	// connection can pass apiTokenAuthMiddleware (token cached in ctx) and
+-	// only register its cancel hook AFTER deleteAPIToken already walked the
+-	// registry. Without the tombstone that late registration would survive
+-	// revocation. register consults revoked under the same lock and cancels
+-	// immediately when the id is already gone.
+-	revoked map[uint64]time.Time
+-	nextID  uint64
+-}
+-
+-func newPATConnectionRegistry() *patConnectionRegistry {
+-	return &patConnectionRegistry{
+-		byToken: make(map[uint64]map[uint64]func()),
+-		revoked: make(map[uint64]time.Time),
+-	}
++type streamCredential struct {
++	tokenID   uint64
++	sessionID string
+ }
+ 
+-// pruneRevokedLocked drops tombstones older than revokeTombstoneTTL. Caller
+-// must hold r.mu. Bounds the tombstone set to recently-revoked ids.
+-func (r *patConnectionRegistry) pruneRevokedLocked(now time.Time) {
+-	for id, at := range r.revoked {
+-		if now.Sub(at) > revokeTombstoneTTL {
+-			delete(r.revoked, id)
+-		}
++type streamOwner struct {
++	userID  uint64
++	version uint64
++	ip      string
++}
++
++type activeStream struct {
++	streamOwner
++	cancel func()
++}
++
++type userRevocation struct {
++	throughVersion uint64
++	at             time.Time
++}
++
++type connectionRegistry struct {
++	mu           sync.Mutex
++	active       map[streamCredential]map[*activeStream]struct{}
++	revoked      map[streamCredential]time.Time
++	revokedUsers map[uint64]userRevocation
++}
++
++func newConnectionRegistry() *connectionRegistry {
++	return &connectionRegistry{
++		active:       make(map[streamCredential]map[*activeStream]struct{}),
++		revoked:      make(map[streamCredential]time.Time),
++		revokedUsers: make(map[uint64]userRevocation),
+ 	}
+ }
+ 
+-// register stores cancel under tokenID and returns a deregister hook the
+-// caller MUST invoke when the connection ends. Returning a closure
+-// (rather than exposing an id) prevents callers from forgetting to clean
+-// up and avoids leaking entries past connection lifetime.
+-//
+-// If tokenID was already revoked, register does NOT store the hook; it
+-// cancels immediately and returns a no-op deregister, so a connection that
+-// raced past revocation is torn down at once.
+-func (r *patConnectionRegistry) register(tokenID uint64, cancel func()) func() {
++var streamConnections = newConnectionRegistry()
++
++func (r *connectionRegistry) pruneLocked(now time.Time) {
++	maps.DeleteFunc(r.revoked, func(_ streamCredential, at time.Time) bool {
++		return now.Sub(at) > revokeTombstoneTTL
++	})
++	maps.DeleteFunc(r.revokedUsers, func(_ uint64, revocation userRevocation) bool {
++		return now.Sub(revocation.at) > revokeTombstoneTTL
++	})
++}
++
++func (r *connectionRegistry) register(key streamCredential, owner streamOwner, cancel func()) func() {
+ 	r.mu.Lock()
+-	now := time.Now()
+-	r.pruneRevokedLocked(now)
+-	if at, dead := r.revoked[tokenID]; dead && now.Sub(at) <= revokeTombstoneTTL {
++	r.pruneLocked(time.Now())
++	_, revoked := r.revoked[key]
++	user, changed := r.revokedUsers[owner.userID]
++	if revoked || (changed && owner.version <= user.throughVersion) {
+ 		r.mu.Unlock()
+ 		cancel()
+ 		return func() {}
+ 	}
+-	r.nextID++
+-	id := r.nextID
+-	conns, ok := r.byToken[tokenID]
+-	if !ok {
+-		conns = make(map[uint64]func())
+-		r.byToken[tokenID] = conns
++	stream := &activeStream{owner, cancel}
++	if r.active[key] == nil {
++		r.active[key] = make(map[*activeStream]struct{})
+ 	}
+-	conns[id] = cancel
++	r.active[key][stream] = struct{}{}
+ 	r.mu.Unlock()
+-
+-	var once sync.Once
+ 	return func() {
+-		once.Do(func() {
+-			r.mu.Lock()
+-			defer r.mu.Unlock()
+-			if m, ok := r.byToken[tokenID]; ok {
+-				delete(m, id)
+-				if len(m) == 0 {
+-	
+```
+
+**File**: `cmd/dashboard/controller/api_token_revoke_registry_race_test.go` (modified, +29/-4)
+```diff
+@@ -10,11 +10,11 @@ import (
+ 
+ // 撤销发生在 register 之前时，迟到的连接必须被立即取消，而不是存活下来。
+ func TestRegisterAfterRevokeCancelsImmediately(t *testing.T) {
+-	r := newPATConnectionRegistry()
++	r := newConnectionRegistry()
+ 	r.revokeToken(42)
+ 
+ 	var cancelled atomic.Bool
+-	dereg := r.register(42, func() { cancelled.Store(true) })
++	dereg := r.register(streamCredential{tokenID: 42}, streamOwner{}, func() { cancelled.Store(true) })
+ 
+ 	require.True(t, cancelled.Load(), "late registration on a revoked token must cancel at once")
+ 	require.Equal(t, 0, r.countForToken(42), "revoked token must not retain connections")
+@@ -24,13 +24,13 @@ func TestRegisterAfterRevokeCancelsImmediately(t *testing.T) {
+ // 并发 revoke/register 下不得有连接逃过撤销。
+ func TestRevokeRegisterNoSurvivor(t *testing.T) {
+ 	for iter := 0; iter < 200; iter++ {
+-		r := newPATConnectionRegistry()
++		r := newConnectionRegistry()
+ 		var cancelled atomic.Bool
+ 		var wg sync.WaitGroup
+ 		wg.Add(2)
+ 		go func() {
+ 			defer wg.Done()
+-			r.register(7, func() { cancelled.Store(true) })
++			r.register(streamCredential{tokenID: 7}, streamOwner{}, func() { cancelled.Store(true) })
+ 		}()
+ 		go func() {
+ 			defer wg.Done()
+@@ -44,3 +44,28 @@ func TestRevokeRegisterNoSurvivor(t *testing.T) {
+ 		require.Equal(t, 0, r.countForToken(7), "iter %d: registry must be empty after revoke", iter)
+ 	}
+ }
++
++func TestConcurrentLogoutAndProfileChangeCloseStreamOnce(t *testing.T) {
++	for range 100 {
++		registry := newConnectionRegistry()
++		login := streamCredential{sessionID: "before"}
++		owner := streamOwner{userID: 17}
++		var closed, freshClosed atomic.Int32
++		var wg sync.WaitGroup
++		var remove func()
++		wg.Go(func() { remove = registry.register(login, owner, func() { closed.Add(1) }) })
++		wg.Go(func() { registry.revokeCredential(login) })
++		wg.Go(func() { registry.revokeUsers([]uint64{owner.userID}, 0) })
++		wg.Go(func() {
++			registry.register(streamCredential{sessionID: "after"}, streamOwner{userID: owner.userID, version: 1}, func() { freshClosed.Add(1) })
++		})
++		wg.Wait()
++		remove()
++		remove()
++		require.EqualValues(t, 1, closed.Load())
++		require.Zero(t, freshClosed.Load())
++		registry.revokeUsers([]uint64{owner.userID}, 1)
++		require.EqualValues(t, 1, freshClosed.Load())
++		require.Empty(t, registry.active)
++	}
++}
+```
+
+**File**: `cmd/dashboard/controller/api_token_revoke_registry_test.go` (modified, +11/-11)
+```diff
+@@ -11,11 +11,11 @@ import (
+ // deleteAPIToken can close active connections immediately. Without this,
+ // a revoked PAT keeps streaming until the connection naturally drops.
+ func TestPATConnectionRegistry_CancelsOnRevoke(t *testing.T) {
+-	registry := newPATConnectionRegistry()
++	registry := newConnectionRegistry()
+ 	ctx, cancel := context.WithCancel(context.Background())
+ 	defer cancel()
+ 
+-	deregister := registry.register(42, cancel)
++	deregister := registry.register(streamCredential{tokenID: 42}, streamOwner{}, cancel)
+ 	defer deregister()
+ 
+ 	registry.revokeToken(42)
+@@ -28,14 +28,14 @@ func TestPATConnectionRegistry_CancelsOnRevoke(t *testing.T) {
+ }
+ 
+ func TestPATConnectionRegistry_DoesNotCancelOtherTokens(t *testing.T) {
+-	registry := newPATConnectionRegistry()
++	registry := newConnectionRegistry()
+ 	ctxA, cancelA := context.WithCancel(context.Background())
+ 	ctxB, cancelB := context.WithCancel(context.Background())
+ 	defer cancelA()
+ 	defer cancelB()
+ 
+-	deregisterA := registry.register(1, cancelA)
+-	deregisterB := registry.register(2, cancelB)
++	deregisterA := registry.register(streamCredential{tokenID: 1}, streamOwner{}, cancelA)
++	deregisterB := registry.register(streamCredential{tokenID: 2}, streamOwner{}, cancelB)
+ 	defer deregisterA()
+ 	defer deregisterB()
+ 
+@@ -55,9 +55,9 @@ func TestPATConnectionRegistry_DoesNotCancelOtherTokens(t *testing.T) {
+ }
+ 
+ func TestPATConnectionRegistry_DeregisterClearsEntry(t *testing.T) {
+-	registry := newPATConnectionRegistry()
++	registry := newConnectionRegistry()
+ 	_, cancel := context.WithCancel(context.Background())
+-	deregister := registry.register(1, cancel)
++	deregister := registry.register(streamCredential{tokenID: 1}, streamOwner{}, cancel)
+ 
+ 	deregister()
+ 
+@@ -67,14 +67,14 @@ func TestPATConnectionRegistry_DeregisterClearsEntry(t *testing.T) {
+ }
+ 
+ func TestPATConnectionRegistry_MultipleConnsPerToken(t *testing.T) {
+-	registry := newPATConnectionRegistry()
++	registry := newConnectionRegistry()
+ 	ctx1, c1 := context.WithCancel(context.Background())
+ 	ctx2, c2 := context.WithCancel(context.Background())
+ 	defer c1()
+ 	defer c2()
+ 
+-	d1 := registry.register(7, c1)
+-	d2 := registry.register(7, c2)
++	d1 := registry.register(streamCredential{tokenID: 7}, streamOwner{}, c1)
++	d2 := registry.register(streamCredential{tokenID: 7}, streamOwner{}, c2)
+ 	defer d1()
+ 	defer d2()
+ 
+@@ -94,6 +94,6 @@ func TestPATConnectionRegistry_MultipleConnsPerToken(t *testing.T) {
+ }
+ 
+ func TestPATConnectionRegistry_RevokeUnknownTokenIsNoOp(t *testing.T) {
+-	registry := newPATConnectionRegistry()
++	registry := newConnectionRegistry()
+ 	registry.revokeToken(999) // must not panic
+ }
+```
+
+**File**: `cmd/dashboard/controller/api_token_scope.go` (modified, +5/-0)
+```diff
+@@ -116,6 +116,11 @@ func restScopeAllOf(scopes ...string) gin.HandlerFunc {
+ // 个维护者把它当成普通 read scope 还原成 ScopeServerRead 重新打开提权链。
+ func serverConfigSensitiveScope() string { return model.ScopeServerWrite }
+ 
++// An arbitrary file can contain agent credentials, regardless of its path.
++func fileContentScopes() []string {
++	return []string{model.ScopeServerRead, serverConfigSensitiveScope()}
++}
++
+ // restPATForbiddenMiddleware 在「自我管理」类端点上显式拒绝 PAT。
+ //
+ // 这些端点（profile / api-tokens / oauth2 绑定 / refresh-token）一旦允许 PAT
+```
+
+---
+
+### Incident Patch 3: `0e4b96f8` (2026-12-26)
+**Commit Message**: fix(backup): quote SQLite identifiers and compare origin fingerprints safely / 安全引用 SQLite 表名并校验备份来源指纹
+
+Co-authored-by: naiba/CloudCode <[REDACTED_EMAIL]>
+
+**File**: `pkg/backup/backup_test.go` (modified, +42/-0)
+```diff
+@@ -700,6 +700,28 @@ func TestOwnBackupWithBadOriginIsRejected(t *testing.T) {
+ 	assert.NotContains(t, warningCodes(res), WarnOriginUnverified)
+ }
+ 
++func TestForeignBackupClaimingLocalAuthKeyRequiresValidMAC(t *testing.T) {
++	src := newTestEnv(t)
++	recovery := src.configure()
++	b := src.backup(TriggerManual)
++	dst := newTestEnv(t)
++	dst.configure()
++	require.NotEqual(t, src.m.settings.Encryption.KeyID, dst.m.settings.Encryption.KeyID)
++	localID := authKeyID(dst.m.settings.authKey())
++	require.NotEmpty(t, localID)
++	data := repack(t, src, b, recovery, func(m *Manifest, mac *string) {
++		m.AuthKeyID = localID
++		*mac = ""
++	})
++	res, err := dst.prepareUpload(data)
++	require.NoError(t, err)
++	require.NotEmpty(t, res.Checks)
++	assert.False(t, res.CanApply)
++	assert.Empty(t, res.RestoreToken)
++	assert.Equal(t, CheckOrigin, lastCheck(res).Code)
++	assert.False(t, lastCheck(res).OK)
++}
++
+ // A backup from another dashboard (whose key this dashboard does not hold)
+ // can be restored after an explicit acknowledgement, also when this
+ // dashboard is configured itself.
+@@ -785,6 +807,26 @@ func TestBackupSizeLimitMatchesRestore(t *testing.T) {
+ 	assert.Equal(t, CheckPayload, lastCheck(res).Code)
+ }
+ 
++func TestInspectDatabaseCountsQuotedTableNames(t *testing.T) {
++	e := newTestEnv(t)
++	for _, stmt := range []string{
++		`CREATE TABLE "select" (id INTEGER)`,
++		`CREATE TABLE "disk.""usage"" %w" (id INTEGER)`,
++		`INSERT INTO "disk.""usage"" %w" VALUES (1), (2), (3)`,
++	} {
++		_, err := e.db.Exec(stmt)
++		require.NoError(t, err)
++	}
++	insp, err := inspectDatabase(e.dbPath)
++	require.NoError(t, err)
++	assert.True(t, insp.integrityOK)
++	assert.True(t, insp.hasAdmin)
++	assert.Equal(t, map[string]int64{
++		"users": 1, "servers": 2, "jwt_sessions": 1,
++		"select": 0, `disk."usage" %w`: 3,
++	}, insp.tables)
++}
++
+ func TestSQLiteURI(t *testing.T) {
+ 	assert.Equal(t, "file:///C:/nezha/data/sqlite.db?mode=ro", sqliteURIFromSlash("C:/nezha/data/sqlite.db", "ro"))
+ 	assert.Equal(t, "file:///dashboard/data/sqlite.db?mode=rw", sqliteURIFromSlash("/dashboard/data/sqlite.db", "rw"))
+```
+
+**File**: `pkg/backup/restore.go` (modified, +2/-1)
+```diff
+@@ -353,7 +353,8 @@ func (m *Manager) prepare(ctx context.Context, req PrepareRequest) (*PrepareResu
+ 	// administrator explicitly acknowledges that its origin is unverifiable.
+ 	authKey := s.authKey()
+ 	macOK := len(authKey) > 0 && ex.MAC != "" && hmac.Equal([]byte(manifestMAC(authKey, ex.RawManifest)), []byte(ex.MAC))
+-	ours := len(authKey) > 0 && (ex.Manifest.AuthKeyID == authKeyID(authKey) || slices.Contains(s.ownKeyIDs(), header.KeyID))
++	ours := len(authKey) > 0 && (hmac.Equal([]byte(ex.Manifest.AuthKeyID), []byte(authKeyID(authKey))) ||
++		slices.Contains(s.ownKeyIDs(), header.KeyID))
+ 	originVerified := macOK
+ 	if ours && !macOK {
+ 		return fail(CheckOrigin, errors.New("the backup claims to come from this dashboard but its authentication code does not match"))
+```
+
+**File**: `pkg/backup/sqlite.go` (modified, +14/-8)
+```diff
+@@ -74,29 +74,35 @@ func inspectDatabase(path string) (*dbInspection, error) {
+ 	if !out.integrityOK {
+ 		return out, nil
+ 	}
+-	rows, err := db.Query("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'")
++	// SQLite cannot bind identifiers. Its %w formatter doubles embedded
++	// double quotes so each name stays inside one quoted identifier.
++	rows, err := db.Query(`SELECT name, printf('SELECT COUNT(*) FROM main."%w"', name)
++		FROM main.sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'`)
+ 	if err != nil {
+ 		return nil, err
+ 	}
+-	var names []string
++	type tableCountQuery struct {
++		name, query string
++	}
++	var tables []tableCountQuery
+ 	for rows.Next() {
+-		var n string
+-		if err := rows.Scan(&n); err != nil {
++		var table tableCountQuery
++		if err := rows.Scan(&table.name, &table.query); err != nil {
+ 			rows.Close()
+ 			return nil, err
+ 		}
+-		names = append(names, n)
++		tables = append(tables, table)
+ 	}
+ 	rows.Close()
+ 	if err := rows.Err(); err != nil {
+ 		return nil, err
+ 	}
+-	for _, n := range names {
++	for _, table := range tables {
+ 		var count int64
+-		if err := db.QueryRow(`SELECT COUNT(*) FROM "` + strings.ReplaceAll(n, `"`, `""`) + `"`).Scan(&count); err != nil {
++		if err := db.QueryRow(table.query).Scan(&count); err != nil {
+ 			return nil, err
+ 		}
+-		out.tables[n] = count
++		out.tables[table.name] = count
+ 	}
+ 	if _, ok := out.tables["users"]; ok {
+ 		var admins int64
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1279** (2026-12-27): feat(notification): improve notification readability and fix formatting bugs / 优化通知消息可读性并修复格式问题 (@iilemon)
+- **PR #1278** (closed): feat(notification): improve notification readability and fix formatting bugs / 优化通知消息可读性并修复格式问题 (@iilemon)
+- **PR #1277** (2026-12-26): feat(agent): deliver agent updates from the dashboard / 支持由面板下载并下发 Agent 更新 (@Zuoqiu-Yingyi)
+- **PR #1276** (2026-12-26): fix(tsdb): adapt queries to the VictoriaMetrics v1.159.0 search API / 适配 VictoriaMetrics v1.159.0 的查询接口 (@Zuoqiu-Yingyi)
 - **PR #1275** (2026-12-22): build(deps): bump the go-dependencies group with 19 updates (@dependabot[bot])
 - **PR #1273** (2026-12-21): feat: add dynamic service groups, traffic adjustments and HTTPS certificate reloads / 支持动态分组监控、流量校准和证书热更新 (@naiba)
-- **PR #1272** (2026-12-20): chore(frontend): bundle upstream Nezha Dash v2.7.1 / 恢复使用默认主题上游正式版 (@naiba)
-- **PR #1271** (2026-12-17): build(deps): bump github.com/klauspost/compress from 1.19.2 to 1.20.2 (@dependabot[bot])
-- **PR #1270** (2026-12-17): build(deps): bump github.com/go-openapi/swag/yamlutils from 0.26.0 to 0.27.1 (@dependabot[bot])
-- **PR #1269** (2026-12-17): Translations update from Hosted Weblate (@weblate)
 
 ---
 
@@ -1351,85 +1884,31 @@ Bumps the go-dependencies group with 19 updates:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump the go-dependencies group with 19 updates
+## X. tsdb): adapt queries to the VictoriaMetrics v1.159.0 search API / 适配 VictoriaMet
 
 **RULE**:
-When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nezhahq/nezha. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/release.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nezhahq/nezha. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d479f00e`: build(deps): bump the go-dependencies group with 19 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b3bb1ebd`: tsdb): adapt queries to the VictoriaMetrics v1.159.0 search API / 适配 VictoriaMetrics v1.159.0 的查询接口. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-go 1.27.5
-	filippo.io/age v1.4.0
-	github.com/VictoriaMetrics/VictoriaMetrics v1.159.0
-	github.com/gin-contrib/pprof v1.5.9
-	github.com/goccy/go-json v0.12.0
-	github.com/hashicorp/go-uuid v1.0.4
-	github.com/knadh/koanf/v2 v2.4.1
-	github.com/leonelquinteros/gotext v1.8.0
-	github.com/mattn/go-sqlite3 v1.14.55
-	github.com/miekg/dns v1.1.74
-	github.com/modelcontextprotocol/go-sdk v1.9.1
-	github.com/tidwall/gjson v1.21.3
-	golang.org/x/crypto v0.62.0
-	golang.org/x/exp v0.0.0-20261216152054-b7a3c825e62f
-	golang.org/x/mod v0.44.0
-	golang.org/x/net v0.65.0
-	golang.org/x/oauth2 v0.38.0
-	golang.org/x/sync v0.25.0
-	golang.org/x/sys v0.51.0
-	google.golang.org/grpc v1.86.0
-	github.com/VictoriaMetrics/metrics v1.45.1 // indirect
-	github.com/VictoriaMetrics/metricsql v0.87.6 // indirect
-	github.com/bytedance/sonic v1.15.2 // indirect
-	github.com/go-playground/validator/v10 v10.30.3 // indirect
-	github.com/klauspost/compress v1.21.0 // indirect
-	github.com/mattn/go-isatty v0.0.24 // indirect
-	github.com/quic-go/quic-go v0.60.0 // indirect
-	github.com/tidwall/pretty v1.3.1 // indirect
+          go-version-file: go.mod
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-go 1.26.6
-	filippo.io/age v1.3.2
-	github.com/VictoriaMetrics/VictoriaMetrics v1.151.0
-	github.com/gin-contrib/pprof v1.5.4
-	github.com/goccy/go-json v0.10.6
-	github.com/hashicorp/go-uuid v1.0.3
-	github.com/knadh/koanf/v2 v2.3.6
-	github.com/leonelquinteros/gotext v1.7.2
-	github.com/mattn/go-sqlite3 v1.14.50
-	github.com/miekg/dns v1.1.73
-	github.com/modelcontextprotocol/go-sdk v1.7.0
-	github.com/tidwall/gjson v1.19.0
-	golang.org/x/crypto v0.57.0
-	golang.org/x/exp v0.0.0-20260824195058-e88cd73687aa
-	golang.org/x/mod v0.41.0
-	golang.org/x/net v0.60.0
-	golang.org/x/oauth2 v0.36.0
-	golang.org/x/sync v0.23.0
-	golang.org/x/sys v0.48.0
-	google.golang.org/grpc v1.83.2
-	github.com/VictoriaMetrics/metrics v1.44.0 // indirect
-	github.com/VictoriaMetrics/metricsql v0.87.3 // indirect
-	github.com/bytedance/sonic v1.15.1 // indirect
-	github.com/go-playground/validator/v10 v10.30.2 // indirect
-	github.com/klauspost/compress v1.20.2 // indirect
-	github.com/mattn/go-isatty v0.0.23 // indirect
-	github.com/quic-go/quic-go v0.59.1 // indirect
-	github.com/tidwall/pretty v1.2.1 // indirect
+          go-version: "^1.26.6"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d479f00e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b3bb1ebd` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

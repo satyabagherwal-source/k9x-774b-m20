@@ -22212,3 +22212,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-baai-bge-reranker-v2-m3` | `https://huggingface.co/BAAI/bge-reranker-v2-m3` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-27T11:07:50.716Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `1004cbb2` | Multi-dimensional audit evidence | 2026-12-27T11:08:09.688Z |
 | `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `5a964fe0` | Multi-dimensional audit evidence | 2026-12-27T11:08:53.283Z |
+| `learn-huggingface-jonatasgrosman-wav2vec2-large-xlsr-53-japanese` | `https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese` | `hf-jonatas` | Multi-dimensional audit evidence | 2026-12-27T11:22:55.425Z |
+| `learn-github-nezhahq-nezha` | `https://github.com/nezhahq/nezha` | `1ca064a6` | Multi-dimensional audit evidence | 2026-12-27T11:22:58.422Z |
+| `learn-github-mitmproxy-mitmproxy` | `https://github.com/mitmproxy/mitmproxy` | `701873ff` | Multi-dimensional audit evidence | 2026-12-27T11:23:05.559Z |

@@ -1125,8 +1125,8 @@
     "sourceUrl": "https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
     "sourceVersion": "hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese",
     "license": "Open-Source",
-    "contentHash": "59e52ef1aab7025b40d35dc46b7593d95f0c69b6f1149979a9999b09cc2c2e42",
-    "lastHarvestedAt": "2026-12-24T15:30:33.505Z",
+    "contentHash": "833ae5d0dcb47c2714e1843f97b05eb551ffec65ee761d1a21766ab0ff90d49e",
+    "lastHarvestedAt": "2026-12-27T11:22:55.425Z",
     "learningId": "learn-huggingface-jonatasgrosman-wav2vec2-large-xlsr-53-japanese"
   },
   "hf-facebookai-xlm-roberta-base": {
@@ -3403,10 +3403,10 @@
     "repository": "mitmproxy/mitmproxy",
     "platform": "github",
     "sourceUrl": "https://github.com/mitmproxy/mitmproxy",
-    "sourceVersion": "6525b82a",
+    "sourceVersion": "701873ff",
     "license": "MIT",
-    "contentHash": "21c602574359097db6f4c8f65c18dbe14ecd767b560821ffe55d803298d987ad",
-    "lastHarvestedAt": "2026-12-27T02:22:29.779Z",
+    "contentHash": "269616ae379209b24557e7dda46b0c308281e43373e69740b8ba3d757317170d",
+    "lastHarvestedAt": "2026-12-27T11:23:05.559Z",
     "learningId": "learn-github-mitmproxy-mitmproxy"
   },
   "parthsarthi03-raptor": {
@@ -5993,10 +5993,10 @@
     "repository": "nezhahq/nezha",
     "platform": "github",
     "sourceUrl": "https://github.com/nezhahq/nezha",
-    "sourceVersion": "696aa83e",
+    "sourceVersion": "1ca064a6",
     "license": "WTFPL",
-    "contentHash": "389fbe7e851523a980063d8586e08faf2756f0bd730b5efa778b5e1a4e25c6a9",
-    "lastHarvestedAt": "2026-12-24T16:40:49.539Z",
+    "contentHash": "f382de2c63e4b3b588e4993e148c6f7803179b33903c0479ea6ebb6f5e15d333",
+    "lastHarvestedAt": "2026-12-27T11:22:58.422Z",
     "learningId": "learn-github-nezhahq-nezha"
   },
   "tiajinsha-jkvideo": {

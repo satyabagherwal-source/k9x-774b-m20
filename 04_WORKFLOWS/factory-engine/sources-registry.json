@@ -57,17 +57,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-27T09:27:29.371Z",
+    "lastChecked": "2026-12-27T11:23:05.130Z",
     "revisionIdentifier": "a397b067",
-    "lastVerified": "2026-12-27T09:27:29.371Z"
+    "lastVerified": "2026-12-27T11:23:05.130Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-27T11:08:57.721Z",
-    "lastVerified": "2026-12-27T11:08:57.721Z",
+    "lastChecked": "2026-12-27T11:23:09.596Z",
+    "lastVerified": "2026-12-27T11:23:09.596Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1797,14 +1797,14 @@
     "officialUrl": "https://github.com/mitmproxy/mitmproxy",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-27T02:22:27.616Z",
-    "lastVerified": "2026-12-27T02:22:27.616Z",
+    "lastChecked": "2026-12-27T11:23:03.808Z",
+    "lastVerified": "2026-12-27T11:23:03.808Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mitmproxy-mitmproxy",
-    "contentHash": "21c602574359097db6f4c8f65c18dbe14ecd767b560821ffe55d803298d987ad",
+    "contentHash": "269616ae379209b24557e7dda46b0c308281e43373e69740b8ba3d757317170d",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5046,5 +5046,60 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "nezhahq-nezha": {
+    "name": "nezhahq/nezha",
+    "officialUrl": "https://github.com/nezhahq/nezha",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-27T11:22:53.338Z",
+    "lastVerified": "2026-12-27T11:22:53.338Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-nezhahq-nezha",
+    "contentHash": "f382de2c63e4b3b588e4993e148c6f7803179b33903c0479ea6ebb6f5e15d333",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 5,
+    "closedIssuesCount": 1,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese": {
+    "name": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
+    "officialUrl": "https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-27T11:22:52.695Z",
+    "lastVerified": "2026-12-27T11:22:52.695Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-jonatasgrosman-wav2vec2-large-xlsr-53-japanese",
+    "contentHash": "833ae5d0dcb47c2714e1843f97b05eb551ffec65ee761d1a21766ab0ff90d49e",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "gkd-kit-gkd": {
+    "name": "gkd",
+    "officialUrl": "https://github.com/gkd-kit/gkd",
+    "lastChecked": "2026-12-27T11:22:55.148Z",
+    "revisionIdentifier": "301e7e0a",
+    "lastVerified": "2026-12-27T11:22:55.148Z"
+  },
+  "snyk-driftctl": {
+    "name": "driftctl",
+    "officialUrl": "https://github.com/snyk/driftctl",
+    "lastChecked": "2026-12-27T11:22:57.784Z",
+    "revisionIdentifier": "724f896a",
+    "lastVerified": "2026-12-27T11:22:57.784Z"
+  },
+  "pingcap-talent-plan": {
+    "name": "talent-plan",
+    "officialUrl": "https://github.com/pingcap/talent-plan",
+    "lastChecked": "2026-12-27T11:23:02.632Z",
+    "revisionIdentifier": "8e91311a",
+    "lastVerified": "2026-12-27T11:23:02.632Z"
   }
 }

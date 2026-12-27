@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-27T10:41:04.319Z",
+  "updated_at": "2026-12-27T11:23:13.034Z",
   "stats": {
-    "total_discovered": 23293,
-    "approved_pending_harvest": 22157,
+    "total_discovered": 23295,
+    "approved_pending_harvest": 22159,
     "harvested_count": 0,
     "rejected_count": 1136,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22109,
+      "COMMUNITY_AND_EXPERT": 22111,
       "OFFICIAL_DOCUMENTATION": 694,
       "STANDARDS_AND_SPECIFICATIONS": 268,
       "ENGINEERING_BLOGS": 16,
@@ -504526,6 +504526,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/octodns-octodns-learnings.md",
         "fileName": "octodns-octodns-learnings.md"
+      }
+    },
+    "SRC-9AEABDCE30FE": {
+      "id": "SRC-9AEABDCE30FE",
+      "url": "https://github.com/mitmproxy/mitmproxy/releases",
+      "title": "https://github.com/mitmproxy/mitmproxy/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-27T11:23:12.771Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mitmproxy-mitmproxy-learnings.md",
+        "fileName": "mitmproxy-mitmproxy-learnings.md"
+      }
+    },
+    "SRC-DD688955737B": {
+      "id": "SRC-DD688955737B",
+      "url": "https://github.com/mitmproxy/mitmproxy/pull/8755",
+      "title": "https://github.com/mitmproxy/mitmproxy/pull/8755",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-27T11:23:13.034Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mitmproxy-mitmproxy-learnings.md",
+        "fileName": "mitmproxy-mitmproxy-learnings.md"
       }
     }
   }

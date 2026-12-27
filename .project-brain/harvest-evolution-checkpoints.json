@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T11:09:06.467Z",
+  "last_updated": "2026-12-27T11:23:14.720Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-27T08:25:14.574Z",
@@ -1928,7 +1928,7 @@
       "staged_for_review": 1
     },
     "mitmproxy-mitmproxy-learnings.md": {
-      "processed_at": "2026-12-27T02:22:35.733Z",
+      "processed_at": "2026-12-27T11:23:12.478Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2518,7 +2518,7 @@
       "staged_for_review": 0
     },
     "hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings.md": {
-      "processed_at": "2026-12-24T15:31:20.372Z",
+      "processed_at": "2026-12-27T11:23:11.601Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3473,7 +3473,7 @@
       "staged_for_review": 1
     },
     "nezhahq-nezha-learnings.md": {
-      "processed_at": "2026-12-24T16:40:59.482Z",
+      "processed_at": "2026-12-27T11:23:09.851Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5408,7 +5408,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 14136,
+  "total_dossiers_evaluated": 14139,
   "total_canonical_promoted": 1241,
-  "total_staged_for_review": 10432
+  "total_staged_for_review": 10435
 }

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-27T11:09:06.107Z",
+  "last_updated": "2026-12-27T11:23:14.379Z",
   "total_verified_learnings": 9428,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41579,
+  "total_items": 41586,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112610,10 +112610,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mitmproxy-mitmproxy-architecture-intelligence-mitmproxy-mitmproxy-core-invariant.md",
       "title": "Architecture Intelligence: mitmproxy/mitmproxy Core Invariants",
       "repository": "mitmproxy/mitmproxy",
-      "source_version": "6525b82a",
-      "content_hash": "24fa25bf66223894b2b303664d311dd84d3fb17df9458b5c2891660fa0f423e9",
+      "source_version": "701873ff",
+      "content_hash": "b912b2aed292d0257d28b5f2d7ecd55bc18526007e97fa68b075d01e814d1987",
       "domain_letter": "G",
-      "persisted_at": "2026-12-27T02:22:30.723Z"
+      "persisted_at": "2026-12-27T11:23:06.308Z"
     },
     "skill_playbook-skill-operational-integration-playbook-for-mitmproxy-mitmproxy": {
       "item_id": "skill_playbook-skill-operational-integration-playbook-for-mitmproxy-mitmproxy",
@@ -112634,10 +112634,10 @@
       "relative_path": "08_VERIFICATION/mitmproxy-mitmproxy-verification-protocol-empirical-defect-shield-for-mitmproxy-.md",
       "title": "Verification Protocol: Empirical Defect Shield for mitmproxy/mitmproxy",
       "repository": "mitmproxy/mitmproxy",
-      "source_version": "6525b82a",
-      "content_hash": "eba0a44ce1bed94b99e63bb400fe26b11a1412e33c35778b349f0c5adb393b8b",
+      "source_version": "701873ff",
+      "content_hash": "0b24caa6cf79a7e1a7745af53b49b8c4386d7882d1f6fc87bd699c31c1cfdeb4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T02:22:31.317Z"
+      "persisted_at": "2026-12-27T11:23:06.674Z"
     },
     "candidate_directive-merge-pull-request-131190-from-groeneai-null-as-default-type-default": {
       "item_id": "candidate_directive-merge-pull-request-131190-from-groeneai-null-as-default-type-default",
@@ -112719,9 +112719,9 @@
       "title": "Architecture Intelligence: mitmproxy-mitmproxy-learnings Core Invariants",
       "repository": "mitmproxy-mitmproxy-learnings",
       "source_version": "HEAD",
-      "content_hash": "2cce01f50b4a0bedc8f5c7bf33782bd15637d67983456e5de243ffc5bf490ee0",
+      "content_hash": "2eab6fcaa4671b45e4c1f109997ff9a5fd3d458a4de07f7d0356b6188f7eb9c3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-27T02:22:39.303Z"
+      "persisted_at": "2026-12-27T11:23:14.006Z"
     },
     "skill_playbook-skill-operational-integration-playbook-for-mitmproxy-mitmproxy-learnings": {
       "item_id": "skill_playbook-skill-operational-integration-playbook-for-mitmproxy-mitmproxy-learnings",
@@ -112743,9 +112743,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for mitmproxy-mitmproxy-learnings",
       "repository": "mitmproxy-mitmproxy-learnings",
       "source_version": "HEAD",
-      "content_hash": "a549bd55563598c1d45dd06384df77e33a869ef472ea10d73c82efc14df1a68a",
+      "content_hash": "88e1e9ef0ea0b80f94b71247a71d3198855a6134f5d62de90c3aaebf5f280ebe",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T02:22:39.749Z"
+      "persisted_at": "2026-12-27T11:23:14.379Z"
     },
     "domain_intelligence-research-knowledge-intelligence-fastino-gliner2-5-decide-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-fastino-gliner2-5-decide-core-invariants",
@@ -231617,8 +231617,8 @@
       "slug": "mitmproxy-mitmproxy",
       "platform": "github",
       "source_url": "https://github.com/mitmproxy/mitmproxy",
-      "source_version": "6525b82a",
-      "content_hash": "21c602574359097db6f4c8f65c18dbe14ecd767b560821ffe55d803298d987ad",
+      "source_version": "701873ff",
+      "content_hash": "269616ae379209b24557e7dda46b0c308281e43373e69740b8ba3d757317170d",
       "dossier_path": "07_PROJECT_LEARNING/mitmproxy-mitmproxy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mitmproxy-mitmproxy-learnings.md",
       "promoted_rules": [
@@ -231691,6 +231691,11 @@
           "number": 16104,
           "title": "DNS contentview for DNS-over-HTTPS messages",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16150,
+          "title": "Return \"time\" from view.order before the order is changed",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -231698,7 +231703,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T02:22:29.162Z",
+      "verified_at": "2026-12-27T11:23:05.031Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238132,7 +238137,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
       "source_version": "hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese",
-      "content_hash": "59e52ef1aab7025b40d35dc46b7593d95f0c69b6f1149979a9999b09cc2c2e42",
+      "content_hash": "833ae5d0dcb47c2714e1843f97b05eb551ffec65ee761d1a21766ab0ff90d49e",
       "dossier_path": "07_PROJECT_LEARNING/hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings.md",
       "promoted_rules": [],
@@ -238141,7 +238146,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T15:30:32.953Z",
+      "verified_at": "2026-12-27T11:22:54.971Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238158,9 +238163,9 @@
       "title": "Research & Knowledge Intelligence: jonatasgrosman/wav2vec2-large-xlsr-53-japanese Core Invariants",
       "repository": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
       "source_version": "hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese",
-      "content_hash": "2a1a9e50e21677c7ad4a82c067f5ba83e4c8233c7aa9fcdafec7ebeed76bc059",
+      "content_hash": "db9d469f490c7c9ebeecb84d60f77bc095e46134afea2cfd532a6217e4c95cb9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T15:30:33.997Z"
+      "persisted_at": "2026-12-27T11:22:55.805Z"
     },
     "learn-huggingface-laion-clap-htsat-fused": {
       "learning_id": "learn-huggingface-laion-clap-htsat-fused",
@@ -238221,9 +238226,9 @@
       "title": "Research & Knowledge Intelligence: hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings Core Invariants",
       "repository": "hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings",
       "source_version": "HEAD",
-      "content_hash": "86592e0c9a305ee50a972de649e229bcf5e8cc893560507cabb0e5af6f9ea968",
+      "content_hash": "6ff5e818d7dcf54cbdb4c5abca34117cc71153658a230ff345b3c702b83eb804",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T15:31:21.000Z"
+      "persisted_at": "2026-12-27T11:23:12.046Z"
     },
     "learn-huggingface-facebookai-xlm-roberta-base": {
       "learning_id": "learn-huggingface-facebookai-xlm-roberta-base",
@@ -320731,8 +320736,8 @@
       "slug": "nezhahq-nezha",
       "platform": "github",
       "source_url": "https://github.com/nezhahq/nezha",
-      "source_version": "696aa83e",
-      "content_hash": "389fbe7e851523a980063d8586e08faf2756f0bd730b5efa778b5e1a4e25c6a9",
+      "source_version": "1ca064a6",
+      "content_hash": "f382de2c63e4b3b588e4993e148c6f7803179b33903c0479ea6ebb6f5e15d333",
       "dossier_path": "07_PROJECT_LEARNING/nezhahq-nezha-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nezhahq-nezha-learnings.md",
       "promoted_rules": [
@@ -320805,6 +320810,11 @@
           "number": 15780,
           "title": "build(deps): bump the go-dependencies group with 19 updates",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16149,
+          "title": "adapt queries to the VictoriaMetrics v1.159.0 search API / 适配 VictoriaMet",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -320812,7 +320822,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T16:40:48.973Z",
+      "verified_at": "2026-12-27T11:22:57.907Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -320866,10 +320876,10 @@
       "relative_path": "08_VERIFICATION/nezhahq-nezha-verification-protocol-empirical-defect-shield-for-nezhahq-nezha.md",
       "title": "Verification Protocol: Empirical Defect Shield for nezhahq/nezha",
       "repository": "nezhahq/nezha",
-      "source_version": "696aa83e",
-      "content_hash": "86ce486f7713464531100769e7fdbb894433e6f4fbcf9114a1804900af0f0853",
+      "source_version": "1ca064a6",
+      "content_hash": "9a86109705e1660ec876a126294e7a0556fb467b81ea64f5cc7f13a4c024a746",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T16:40:50.979Z"
+      "persisted_at": "2026-12-27T11:22:59.644Z"
     },
     "candidate_directive-security-bound-persisted-resource-reference-collections": {
       "item_id": "candidate_directive-security-bound-persisted-resource-reference-collections",
@@ -320903,9 +320913,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nezhahq-nezha-learnings",
       "repository": "nezhahq-nezha-learnings",
       "source_version": "HEAD",
-      "content_hash": "80068a334ceffc2bc666bedcdb7fc7b83b82b60a8fb422879babd814f0e80bfa",
+      "content_hash": "fecc1ba11099d060922007b9f9ab05a5ee3e9ced0e1bf85bdb71e92b33ffe216",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T16:41:03.899Z"
+      "persisted_at": "2026-12-27T11:23:11.211Z"
     },
     "rule-9316": {
       "learning_id": "rule-9316",
@@ -585969,6 +585979,94 @@
       "content_hash": "668a8efdde17276301a6485e655cf468e3591b90cfeffee5b89bd14b73f001b9",
       "domain_letter": "H",
       "persisted_at": "2026-12-27T11:09:00.945Z"
+    },
+    "rule-16149": {
+      "learning_id": "rule-16149",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16149,
+      "title": "adapt queries to the VictoriaMetrics v1.159.0 search API / 适配 VictoriaMet",
+      "source_url": "https://github.com/nezhahq/nezha",
+      "source_version": "1ca064a6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-27T11:22:57.907Z"
+    },
+    "candidate_directive-adapt-queries-to-the-victoriametrics-v1-159-0-search-api-victoriamet": {
+      "item_id": "candidate_directive-adapt-queries-to-the-victoriametrics-v1-159-0-search-api-victoriamet",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ERGM-adapt-queries-to-the-victoriametrics-v1-159-0-search-api-victoriamet.md",
+      "title": "adapt queries to the VictoriaMetrics v1.159.0 search API / 适配 VictoriaMet",
+      "repository": "nezhahq/nezha",
+      "source_version": "1ca064a6",
+      "content_hash": "df8d3118a842c497baa491bfaefd474a1e809c193740302a83ac253b08a86086",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-27T11:22:58.823Z"
+    },
+    "domain_intelligence-search-distribution-intelligence-nezhahq-nezha-core-invariants": {
+      "item_id": "domain_intelligence-search-distribution-intelligence-nezhahq-nezha-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-nezhahq-nezha-search-distribution-intelligence-nezhahq-nezha-core-invariants.md",
+      "title": "Search & Distribution Intelligence: nezhahq/nezha Core Invariants",
+      "repository": "nezhahq/nezha",
+      "source_version": "1ca064a6",
+      "content_hash": "c596fe5bba07370f2ff84b0960582b34a8e28ea5dabd6cf76492e31bd4958488",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-27T11:22:59.238Z"
+    },
+    "rule-16150": {
+      "learning_id": "rule-16150",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16150,
+      "title": "Return \"time\" from view.order before the order is changed",
+      "source_url": "https://github.com/mitmproxy/mitmproxy",
+      "source_version": "701873ff",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-27T11:23:05.031Z"
+    },
+    "candidate_directive-return-time-from-view-order-before-the-order-is-changed": {
+      "item_id": "candidate_directive-return-time-from-view-order-before-the-order-is-changed",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-F2VO-return-time-from-view-order-before-the-order-is-changed.md",
+      "title": "Return \"time\" from view.order before the order is changed",
+      "repository": "mitmproxy-mitmproxy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a1844aa82753b7574376554b20b707b2b2535ec2afeb0108a5d2d7b9a4d4a9d1",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-27T11:23:13.621Z"
+    },
+    "candidate_directive-tsdb-adapt-queries-to-the-victoriametrics-v1-159-0-search-api-victoriamet": {
+      "item_id": "candidate_directive-tsdb-adapt-queries-to-the-victoriametrics-v1-159-0-search-api-victoriamet",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-F0GF-tsdb-adapt-queries-to-the-victoriametrics-v1-159-0-search-api-victoriamet.md",
+      "title": "tsdb): adapt queries to the VictoriaMetrics v1.159.0 search API / 适配 VictoriaMet",
+      "repository": "nezhahq-nezha-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9652c0a4c59bd250803e7d64adfe575281b4f7635278987b9ce3d3cb763b56f4",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-27T11:23:10.480Z"
+    },
+    "domain_intelligence-search-distribution-intelligence-nezhahq-nezha-learnings-core-invariants": {
+      "item_id": "domain_intelligence-search-distribution-intelligence-nezhahq-nezha-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-nezhahq-nezha-learnings-search-distribution-intelligence-nezhahq-nezha-learnings.md",
+      "title": "Search & Distribution Intelligence: nezhahq-nezha-learnings Core Invariants",
+      "repository": "nezhahq-nezha-learnings",
+      "source_version": "HEAD",
+      "content_hash": "41ff6764f812c6326b980b2546b571c7b5cf585315023ee30a81b1350538539c",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-27T11:23:10.800Z"
     }
   },
   "ai-builder-brain": {

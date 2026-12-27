@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-27T11:09:05.219Z",
-  "total_records": 4885,
+  "last_updated": "2026-12-27T11:23:14.006Z",
+  "total_records": 4887,
   "domains": {
     "A": {
       "total": 62,
@@ -4326,7 +4326,7 @@
       ]
     },
     "J": {
-      "total": 108,
+      "total": 110,
       "record_ids": [
         "DOM-J-C14FC2D6",
         "DOM-J-B305372A",
@@ -4435,7 +4435,9 @@
         "domain_intelligence-search-distribution-intelligence-ryze-ai-adgent-marketing-engineering-skills-lea",
         "domain_intelligence-search-distribution-intelligence-maatify-php-seo-core-invariants",
         "domain_intelligence-search-distribution-intelligence-maatify-seo-learnings-core-invariants",
-        "DOM-J-B7C0E684"
+        "DOM-J-B7C0E684",
+        "domain_intelligence-search-distribution-intelligence-nezhahq-nezha-core-invariants",
+        "domain_intelligence-search-distribution-intelligence-nezhahq-nezha-learnings-core-invariants"
       ]
     },
     "K": {
@@ -10877,8 +10879,8 @@
       "title": "Architecture Intelligence: mitmproxy/mitmproxy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mitmproxy-mitmproxy-architecture-intelligence-mitmproxy-mitmproxy-core-invariant.md",
       "repository": "mitmproxy/mitmproxy",
-      "content_hash": "24fa25bf66223894b2b303664d311dd84d3fb17df9458b5c2891660fa0f423e9",
-      "created_at": "2026-12-27T02:22:30.723Z"
+      "content_hash": "b912b2aed292d0257d28b5f2d7ecd55bc18526007e97fa68b075d01e814d1987",
+      "created_at": "2026-12-27T11:23:06.308Z"
     },
     "domain_intelligence-technical-construction-intelligence-clickhouse-clickhouse-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-clickhouse-clickhouse-core-invariants",
@@ -10955,8 +10957,8 @@
       "title": "Architecture Intelligence: mitmproxy-mitmproxy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mitmproxy-mitmproxy-learnings-architecture-intelligence-mitmproxy-mitmproxy-lear.md",
       "repository": "mitmproxy-mitmproxy-learnings",
-      "content_hash": "2cce01f50b4a0bedc8f5c7bf33782bd15637d67983456e5de243ffc5bf490ee0",
-      "created_at": "2026-12-27T02:22:39.303Z"
+      "content_hash": "2eab6fcaa4671b45e4c1f109997ff9a5fd3d458a4de07f7d0356b6188f7eb9c3",
+      "created_at": "2026-12-27T11:23:14.006Z"
     },
     "domain_intelligence-research-knowledge-intelligence-fastino-gliner2-5-decide-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-fastino-gliner2-5-decide-core-invariants",
@@ -17538,8 +17540,8 @@
       "title": "Research & Knowledge Intelligence: jonatasgrosman/wav2vec2-large-xlsr-53-japanese Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-research-knowledge-intelligenc.md",
       "repository": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
-      "content_hash": "2a1a9e50e21677c7ad4a82c067f5ba83e4c8233c7aa9fcdafec7ebeed76bc059",
-      "created_at": "2026-12-24T15:30:33.997Z"
+      "content_hash": "db9d469f490c7c9ebeecb84d60f77bc095e46134afea2cfd532a6217e4c95cb9",
+      "created_at": "2026-12-27T11:22:55.805Z"
     },
     "domain_intelligence-research-knowledge-intelligence-laion-clap-htsat-fused-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-laion-clap-htsat-fused-core-invariants",
@@ -17607,8 +17609,8 @@
       "title": "Research & Knowledge Intelligence: hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings-research-knowledge-i.md",
       "repository": "hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings",
-      "content_hash": "86592e0c9a305ee50a972de649e229bcf5e8cc893560507cabb0e5af6f9ea968",
-      "created_at": "2026-12-24T15:31:21.000Z"
+      "content_hash": "6ff5e818d7dcf54cbdb4c5abca34117cc71153658a230ff345b3c702b83eb804",
+      "created_at": "2026-12-27T11:23:12.046Z"
     },
     "domain_intelligence-research-knowledge-intelligence-facebookai-xlm-roberta-base-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-facebookai-xlm-roberta-base-core-invariants",
@@ -88968,6 +88970,24 @@
       "repository": "hf-openai-clip-vit-base-patch32-learnings",
       "content_hash": "2e88a38448d80fd7a8dda583db084cd73c386877e9386c682ea4d0dce86d8d56",
       "created_at": "2026-12-27T10:10:06.842Z"
+    },
+    "domain_intelligence-search-distribution-intelligence-nezhahq-nezha-core-invariants": {
+      "record_id": "domain_intelligence-search-distribution-intelligence-nezhahq-nezha-core-invariants",
+      "domain_letter": "J",
+      "title": "Search & Distribution Intelligence: nezhahq/nezha Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-nezhahq-nezha-search-distribution-intelligence-nezhahq-nezha-core-invariants.md",
+      "repository": "nezhahq/nezha",
+      "content_hash": "c596fe5bba07370f2ff84b0960582b34a8e28ea5dabd6cf76492e31bd4958488",
+      "created_at": "2026-12-27T11:22:59.238Z"
+    },
+    "domain_intelligence-search-distribution-intelligence-nezhahq-nezha-learnings-core-invariants": {
+      "record_id": "domain_intelligence-search-distribution-intelligence-nezhahq-nezha-learnings-core-invariants",
+      "domain_letter": "J",
+      "title": "Search & Distribution Intelligence: nezhahq-nezha-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-nezhahq-nezha-learnings-search-distribution-intelligence-nezhahq-nezha-learnings.md",
+      "repository": "nezhahq-nezha-learnings",
+      "content_hash": "41ff6764f812c6326b980b2546b571c7b5cf585315023ee30a81b1350538539c",
+      "created_at": "2026-12-27T11:23:10.800Z"
     }
   }
 }
