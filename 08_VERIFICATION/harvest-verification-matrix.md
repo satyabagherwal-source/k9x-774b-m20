@@ -22246,3 +22246,7 @@
 | `CYCLE-20261227-555G` | `2026-12-27T20:35:22.324Z` | `google/embeddinggemma-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-embeddinggemma-2-learnings.md` | Yes (`06a47ec7...`) |
 | `CYCLE-20261227-5DPE` | `2026-12-27T20:35:33.410Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16188` | Yes (`808ab832...`) |
 | `CYCLE-20261227-5H3K` | `2026-12-27T20:35:37.808Z` | `Open-Source-Legal/OpenContracts` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16189` | Yes (`cdbb4d6e...`) |
+| `CYCLE-20261227-P04J` | `2026-12-27T20:50:48.931Z` | `canberkkkkkk/ema-lightning` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-canberkkkkkk-ema-lightning-learnings.md` | Yes (`2322dd51...`) |
+| `CYCLE-20261227-P2PW` | `2026-12-27T20:50:52.292Z` | `crate-ci/typos` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16190` | Yes (`efca704f...`) |
+| `CYCLE-20261227-P75M` | `2026-12-27T20:50:58.042Z` | `Tencent-TDS/KuiklyUI` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16191` | Yes (`ebfa7c50...`) |
+| `CYCLE-20261227-PBX8` | `2026-12-27T20:51:04.220Z` | `tickernelz/opencode-mem` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16192` | Yes (`4e357476...`) |

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md`  
 > **Source**: github ([https://github.com/tickernelz/opencode-mem](https://github.com/tickernelz/opencode-mem))  
-> **Source Version**: `cffc1c0c`  
+> **Source Version**: `531e860c`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T21:20:56.930Z  
+> **Timestamp**: 2026-12-27T20:51:02.181Z  
 > **Learning ID**: `learn-github-tickernelz-opencode-mem`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tickernelz/opencode-mem](https://github.com/tickernelz/opencode-mem))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T21:20:56.925Z  
+> **Harvest Timestamp**: 2026-12-27T20:51:02.176Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: OpenCode plugin that gives coding agents persistent memory using local vector database
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 1974 stars
+- **Stars / Engagement**: 1983 stars
 
 ---
 
@@ -865,7 +865,7 @@ const CJK_BOUNDARY_RE =
   /([\u4e00-\u9fff\u3400-\u4dbf])([^\s\u4e00-\u9fff\u3400-\u4dbf\u3000-\u303f\uff00-\uffef])/g;
 const NON_CJK_BOUNDARY_RE =
   /([^\s\u4e00-\u9fff\u3400-\u4dbf\u3000-\u303f\uff00-\uffef])([\u4e00-\u9fff\u3400-\u4dbf])/g;
-const QUERY_TOKEN_SPLIT_RE = /[\s,._/\-\u3000-\u303f\uff00-\uffef“”‘’]+/;
+const QUERY_TOKEN_SPLIT_RE = /[\s,._/\-?!:;"'`()[\]{}<>*\u3000-\u303f\uff00-\uffef“”‘’]+/;
 
 /** Split free text into lowercase tokens for keyword / hybrid search. */
 export function tokenizeQueryText(text: string | undefined | null): string[] {
@@ -1098,219 +1098,465 @@ console.log("wrote", out, `${resvg.width}x${resvg.height}`);
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8c494f7a` (2026-12-23)
-**Commit Message**: Merge pull request #586 from rorotheworld/post-compaction-start-fix
+### Incident Patch 1: `44751c21` (2026-12-25)
+**Commit Message**: fix(portability): import memories that are still in the trash (#593)
 
-fix(host): keep compaction memory restore from starting a run
+* fix(portability): import memories that are still in the trash
 
-**File**: `src/host/mem-host-client.ts` (modified, +2/-0)
+## Summary
+
+Export your memories, forget one, then import the file to get it back: the import fails and brings back nothing.
+
+`memory forget` and the web UI move a memory to the trash, where the row keeps its id until it is purged. The check for existing ids looks at active memories only, so the import goes ahead and then stops on the insert. The dry run reports success for the same file.
+
+Result of importing the export after the memory was forgotten:
+
+```
+before: { success: false, imported: 0, error: "step failed: UNIQUE constraint failed: memories.id" }
+after:  { success: true, imported: 1 }
+```
+
+One trashed id is enough to block the whole file, and the message doesn't say which memory it is or that it is in the trash.
+
+The import now removes the trashed row with the same id just before it inserts the memory from the file. Both happen in the existing write transaction, so a failed import leaves the trash as it was. Ids that are active in the project still abort the import as before.
+
+## Test plan
+
+- New test in `tests/memory/memory-portability.tes
+
+**File**: `src/memory/memory-portability-service.ts` (modified, +24/-1)
 ```diff
-@@ -359,6 +359,8 @@ export function createMemHostClient(ctx: Context, toastRpc?: ToastEmitter) {
-             text,
-             description: "memory context",
-             metadata: body.parts?.[0]?.metadata,
-+            // Keep restored memory in the inbox so compaction does not start an agent turn.
-+            resume: false,
-           });
-           return { data, response: new Response(null, { status: 200 }) };
+@@ -252,11 +252,26 @@ export class MemoryPortabilityService {
+     const rejected: Array<{ id: string; reason: string }> = [];
+     const skipped: Array<{ id: string; reason: string }> = [];
+ 
++    let trashShardId: number | undefined;
+     for (const memory of document.memories) {
+       for (const shard of targetShards) {
+         if (!existsSync(shard.dbPath)) continue;
+         const db = await tursoConnectionManager.getConnection(shard.dbPath);
+-        const existing = await tursoVectorSearch.getMemoryById(db, memory.id);
++        const existing = await tursoVectorSearch.getMemoryById(db, memory.id, {
++          includeDeleted: true,
++        });
++        if (existing?.deleted_at != null) {
++          // Only the active shard participates in the atomic import transaction.
++          if (!shard.isActive) {
++            rejected.push({
++              id: memory.id,
++              reason: "memory is in the trash on a read-only shard; restore or purge it first",
++            });
++            break;
++          }
++          trashShardId = shard.id;
++          continue;
++        }
+         if (existing) {
+           rejected.push({
+             id: memory.id,
+@@ -344,13 +359,21 @@ export class MemoryPortabilityService {
+       // refuses writes while our own operation lock is held.
+       await tursoShardManager.withScopeWriteLock(scope, hash, async () => {
+         let shard = await tursoShardManager.getActiveShard(scope, hash);
++        if (trashShardId !== undefined && trashShardId !== shard?.id) {
++          throw new Error("Target shard changed during import; retry the import");
++        }
+         if (!shard) {
+           shard = await tursoShardManager.createShard(scope, hash, 0);
          }
+         const db = await tursoConnectionManager.getConnection(shard.dbPath);
+ 
+         await db.transaction("write", async (tx) => {
+           for (const item of prepared) {
++            // A forgotten memory stays in the trash under the same id until it is purged.
++            await tx.execute({
++              sql: `DELETE FROM memories WHERE id = ? AND deleted_at IS NOT NULL`,
++              args: [item.record.id],
++            });
+             await tursoVectorSearch.insertVectorInTransaction(tx, item.record);
+             if (item.isPinned) {
+               await tx.execute({
 ```
 
-**File**: `tests/host/v2-mem-host-client.test.ts` (modified, +16/-1)
+**File**: `tests/memory/memory-portability.test.ts` (modified, +65/-0)
 ```diff
-@@ -376,11 +376,16 @@ describe("OpenCode v2 host client", () => {
-     await client.session.delete({ sessionID });
+@@ -151,6 +151,71 @@ describe("memory export/import portability", () => {
+     expect(result.rejected?.[0]?.id).toBe("mem_portable");
    });
  
--  it("maps V1 noReply prompts to V2 synthetic messages", async () => {
-+  it("restores memory without resuming and queues only the next user prompt", async () => {
-+    const prompts: unknown[] = [];
-     let syntheticInput: any;
-     const ctx = createContext({
-       session: {
-         ...createContext().session,
-+        prompt: async (input: unknown) => {
-+          prompts.push(input);
-+          return input;
-+        },
-         synthetic: async (input: any) => {
-           syntheticInput = input;
-           return input;
-@@ -401,7 +406,17 @@ describe("OpenCode v2 host client", () => {
-       text: "restored memory",
-       description: "memory context",
-       metadata: { source: "memory" },
-+      resume: false,
-     });
-+    expect(prompts).toHaveLength(0);
++  it("rejects trash in a rotated shard in both preview and import", async () => {
++    await stubEmbedding();
++    const { hash } = await setupProject();
++    const outputPath = join(baseDir, "memories.json");
++    const { memoryPortabilityService } =
++      await import("../../src/memory/memory-portability-service.js");
++    const { tursoShardManager } = await import("../../src/storage/turso/shard-manager.js");
++    const { tursoConnectionManager } =
++      await import("../../src/storage/turso/connection-manager.js");
++    const { tursoVectorSearch } = await import("../../src/storage/turso/vector-search.js");
++    const { CONFIG } = await import("../../src/config.js");
++    await memoryPortabilityService.exportMemories({ currentDirectory: projectDir, outputPath });
++    const original = (await tursoShardManager.getActiveShard("project", hash))!;
++    const db = await tursoConnectionManager.getConnection(original.dbPath);
++    const limit = CONFIG.maxVectorsPerShard;
++    try {
++      CONFIG.maxVectorsPerShard = 1;
++      const active = await tursoShardManager.getWriteShard("project", hash);
++      expect(active.id).not.toBe(original.id);
++      await tursoVectorSearch.softDeleteVector(db, "mem_portable");
++      for (const dryRun of [true, false]) {
++        const result = await memoryPortabilityService.importMemories({
++          currentDirectory: projectDir,
++          inputPath: outputPath,
++          dryRun,
++        });
++        expect(result.success).toBe(false);
++        expect(result.rejected?.[0]?.reason).toContain("read-only");
++      }
++      expect(await tursoVectorSearch.listDeletedMemories(db, 10)).toHaveLength(1);
++    } finally {
++      CONFIG.maxVectorsPerShard = limit;
++    }
++  });
 +
-+    await client.session.prompt({
-+      path: { id: "ses-1" },
-+      body: { parts: [{ type: "text", text: "continue" }] },
++  it("restores exported memories that are in the trash", async () => {
++    await stubEmbedding();
++    const { hash } = await setupProject();
++    const outputPath = join(baseDir, "memories.json");
++    const { memoryPortabilityService } =
++      await import("../../src/memory/memory-portability-service.js");
++    const { tursoShardManager } = await import("../../src/storage/turso/shard-manager.js");
++    const { tursoConnectionManager } =
++      await import("../../src/storage/turso/connection-manager.js");
++    const { tursoVectorSearch } = await import("../../src/storage/turso/vector-search.js");
++    await memoryPortabilityService.exportMemories({ currentDirectory: projectDir, outputPath });
++
++    const [shard] = await tursoShardManager.getAllShards("project", hash);
++    const db = await tursoConnectionManager.getConnection(shard!.dbPath);
++    expect(await tursoVectorSearch.softDeleteVector(db, "mem_portable")).toBe(true);
++
++    const result = await memoryPortabilityService.importMemories({
++      currentDirectory: projectDir,
++      inputPath: outputPath,
 +    });
-+    expect(prompts).toEqual([
-+      expect.objectContaining({ sessionID: "ses-1", text: "continue", delivery: "queue" }),
++    expect(result.success).toBe(true);
++    expect(result.imported).toBe(1);
++
++    const row = await tursoVectorSearch.getMemoryById(db, "mem_portable");
++    expect(String(row!.content)).toBe("portable architecture decision");
++    expect(Number(row!.is_pinned)).toBe(1);
++    expect(await tursoVectorSearch.listDeletedMemories(db, 10)).toHaveLength(0);
++    expect((await tursoShardManager.getActiveShard("project", hash))!.vectorCount).toBe(1);
++  });
++
+   it("aborts on ownership loss mid-embedding without importing any records", async () => {
+     await stubEmbedding();
+     await setupProject();
+```
+
+---
+
+### Incident Patch 2: `e9127187` (2026-12-27)
+**Commit Message**: fix(markdown): read vault tags written as a YAML list (#591)
+
+* fix(markdown): read vault tags written as a YAML list
+
+## Summary
+
+The Markdown vault backend drops the tags of notes whose frontmatter lists them one per line:
+
+```md
+---
+tags:
+  - wiki
+  - project/alpha
+---
+```
+
+This is how Obsidian saves the Tags property. The frontmatter reader works line by line and only understood `tags: [wiki, project/alpha]` and `tags: wiki, project/alpha`, so the note was indexed with no tags: it was missing from the tag filter and its tags did not count in search.
+
+- `parseMemoryMarkdown` now collects the `- item` lines below a bare `tags:`, indented or not. Other list properties, such as `aliases`, are skipped as before.
+- A note that was indexed without its tags is indexed again on the next reconcile. Its content hash has not changed, so without this an existing vault would keep the missing tags until each note is edited. Notes that already have tags in the index are left alone.
+
+## Test plan
+
+- [x] Exercised the change locally (or N/A for docs/meta-only)
+- [x] Noted any follow-up or known limitations
+
+- New parser test: the list form with and without indentation, with CRLF line endings, qu
+
+**File**: `src/storage/markdown/document.ts` (modified, +30/-1)
+```diff
+@@ -85,6 +85,19 @@ function parseYamlScalar(raw: string): string | number | boolean {
+   return trimmed;
+ }
+ 
++function parseBlockTag(raw: string): string {
++  // A hash inside a quoted scalar or a word is part of the tag, not a comment.
++  if (raw.startsWith("#")) return "";
++  const quoted = /^("(?:[^"\\]|\\.)*"|'(?:[^']|'')*')(?:\s+#.*)?$/.exec(raw);
++  if (quoted) {
++    const value = quoted[1]!;
++    return value.startsWith("'")
++      ? value.slice(1, -1).replaceAll("''", "'").trim()
++      : String(parseYamlScalar(value)).trim();
++  }
++  return raw.replace(/\s+#.*$/, "").trim();
++}
++
+ function parseTagsValue(raw: string): string[] {
+   const trimmed = raw.trim();
+   if (trimmed.startsWith("[") && trimmed.endsWith("]")) {
+@@ -141,17 +154,33 @@ export function parseMemoryMarkdown(raw: string): ParsedMemoryMarkdown {
+   const yamlBlock = match[1] ?? "";
+   const bodyRaw = match[2] ?? "";
+   const frontmatter: MemoryMarkdownFrontmatter = {};
++  // Set while reading the "- item" lines below a bare "tags:", as Obsidian writes them.
++  let blockTags: string[] | undefined;
+   for (const line of yamlBlock.split(/\r?\n/)) {
+     const trimmed = line.trim();
+     if (!trimmed || trimmed.startsWith("#")) continue;
++    if (blockTags) {
++      const item = /^-(?:\s+(.*))?$/.exec(trimmed);
++      if (item) {
++        const tag = parseBlockTag(item[1] ?? "");
++        if (tag) blockTags.push(tag);
++        continue;
++      }
++      blockTags = undefined;
++    }
+     const colon = trimmed.indexOf(":");
+     if (colon <= 0) continue;
+     const key = trimmed.slice(0, colon).trim();
+     const valueRaw = trimmed.slice(colon + 1).trim();
+     if (!key) continue;
+ 
+     if (key === "tags") {
+-      frontmatter.tags = parseTagsValue(valueRaw);
++      if (!valueRaw || valueRaw.startsWith("#")) {
++        blockTags = [];
++        frontmatter.tags = blockTags;
++      } else {
++        frontmatter.tags = parseTagsValue(valueRaw);
++      }
+       continue;
+     }
+     if (key === "createdAt" || key === "updatedAt") {
+```
+
+**File**: `src/storage/markdown/index-store.ts` (modified, +2/-1)
+```diff
+@@ -23,7 +23,7 @@ export async function collectMarkdownIndex(id?: string): Promise<MarkdownIndex>
+     await tursoShardManager.ensureShardSchema(db);
+     const rows = await db.all(
+       `SELECT id, content, metadata, session_id, user_name, user_email,
+-      project_path, project_name, git_repo_url, updated_at, is_pinned, deleted_at
++      project_path, project_name, git_repo_url, updated_at, is_pinned, deleted_at, tags
+       FROM memories ${id === undefined ? "" : "WHERE id = ?"}`,
+       id === undefined ? [] : [id]
+     );
+@@ -79,6 +79,7 @@ export async function storeMarkdownRecord(index: MarkdownIndex, record: MemoryRe
+       project_path: record.projectPath,
+       project_name: record.projectName,
+       git_repo_url: record.gitRepoUrl,
++      tags: record.tags,
+     };
+     if (!existing) {
+       await tursoVectorSearch.insertVector(db, record);
+```
+
+**File**: `src/storage/markdown/reconcile.ts` (modified, +4/-1)
+```diff
+@@ -94,9 +94,13 @@ async function upsertFromFile(
+     throw new Error("empty markdown body");
+   }
+ 
++  const tags = Array.isArray(fm.tags) ? fm.tags.map((t) => String(t).trim()).filter(Boolean) : [];
+   const existingMetadata = parseMetadata(existing?.row.metadata);
+   if (existing) {
++    // A note indexed while its list of tags was not read has none in the index.
++    const tagsIndexed = tags.length === 0 || Boolean(existing.row.tags);
+     if (
++      tagsIndexed &&
+       existingMetadata.markdownContentHash === hash &&
+       existingMetadata.markdownRelPath === file.relPath &&
+       String(existing.row.content) === content
+@@ -105,7 +109,6 @@ async function upsertFromFile(
+     }
+   }
+ 
+-  const tags = Array.isArray(fm.tags) ? fm.tags.map((t) => String(t).trim()).filter(Boolean) : [];
+   const containerTag = await resolveContainerTag(
+     typeof fm.containerTag === "string" ? fm.containerTag : undefined
+   );
+```
+
+**File**: `tests/storage/markdown-document.test.ts` (modified, +47/-0)
+```diff
+@@ -93,6 +93,53 @@ Body text here.
+     expect(parsed.body).toContain("# Hello");
+   });
+ 
++  it("reads tags written as a YAML list, as Obsidian does", () => {
++    const raw = `---
++tags:
++  - wiki
++  - project/alpha
++  - "two words"
++  - "1.10"
++aliases:
++  - Other Name
++title: Note
++---
++
++Body
++`;
++    for (const text of [raw, raw.replace(/\n/g, "\r\n"), raw.replace(/^ {2}- /gm, "- ")]) {
++      const { frontmatter } = parseMemoryMarkdown(text);
++      expect(frontmatter.tags).toEqual(["wiki", "project/alpha", "two words", "1.10"]);
++      expect(frontmatter.title).toBe("Note");
++    }
++    expect(parseMemoryMarkdown("---\ntags:\ntitle: Note\n---\nBody").frontmatter).toEqual({
++      tags: [],
++      title: "Note",
++    });
++  });
++
++  it("distinguishes YAML comments from hashes and quotes in block tags", () => {
++    const raw = String.raw`---
++tags: # list
++  - wiki # note
++  - # empty
++  - C#
++  - "a # b" # note
++  - 'it''s'
++  - "say \"hi\""
++  - 1.10
++---
++Body`;
++    expect(parseMemoryMarkdown(raw).frontmatter.tags).toEqual([
++      "wiki",
++      "C#",
++      "a # b",
++      "it's",
++      'say "hi"',
++      "1.10",
 +    ]);
++  });
++
+   it("treats files without frontmatter as body-only", () => {
+     const raw = "Just a plain note.\n\nSecond paragraph.";
+     const parsed = parseMemoryMarkdown(raw);
+```
+
+**File**: `tests/storage/markdown-index.test.ts` (modified, +16/-0)
+```diff
+@@ -92,6 +92,22 @@ tursoShardManager.getAllShards = async (...args) => { calls.push(args); return l
+ const result = await reconcileMarkdownVault();
+ assert.equal(result.unchanged, 11);
+ assert.deepEqual(calls, [["project", ""], ["user", ""]]);
++`);
++  });
++
++  it("indexes the tags of a note written by another editor, also when it was indexed without them", () => {
++    scenario(String.raw`
++const { mkdirSync } = await import("node:fs");
++mkdirSync(CONFIG.markdownPath);
++writeFileSync(filePath("wiki"), '---\nid: "wiki"\ncontainerTag: "' + tag + '"\ntags:\n  - wiki\n  - project/alpha\n---\n\nExternal');
++assert.equal((await reconcileMarkdownVault()).upserted, 1);
++const {db, row} = await indexed("wiki");
++assert.equal(row.tags, "wiki,project/alpha");
++assert.equal((await reconcileMarkdownVault()).unchanged, 1);
++await db.run("UPDATE memories SET tags = NULL, tags_vector = NULL");
++assert.equal((await reconcileMarkdownVault()).upserted, 1);
++assert.equal((await indexed("wiki")).row.tags, "wiki,project/alpha");
++assert.equal((await reconcileMarkdownVault()).unchanged, 1);
+ `);
    });
- 
-   it("normalizes tool results into Tool.Result shape", () => {
+ });
 ```
 
 ---
 
-### Incident Patch 2: `7e21c2b0` (2026-12-23)
-**Commit Message**: Merge pull request #588 from tickernelz/fix/redact-private-tool-results
+### Incident Patch 3: `d009b035` (2026-12-26)
+**Commit Message**: fix(tool): return the error when forget does not remove a memory (#594)
 
-fix(capture): redact private tool output before truncation
+## Summary
 
-**File**: `README.md` (modified, +3/-2)
-```diff
-@@ -40,8 +40,9 @@ Recognized formats include supported GitHub tokens, OpenAI/Anthropic/OpenRouter/
- shapes, Slack tokens, AWS access key IDs, bearer credentials and PEM private keys, plus
- conservative credential assignments. Replacements retain useful surrounding context. Existing
- `<private>...</private>` protection remains: nested or unclosed regions fail closed. An unclosed
--PEM private-key opener similarly redacts to the end of that text. Sanitization precedes capture
--length limits so a cutoff does not leave part of a recognized credential behind. Plugin diagnostic
-+PEM private-key opener similarly redacts to the end of that text. Auto-capture removes private
-+regions from joined tool results before shortening them. Credential checks on large tool results
-+scan only the first and last 2 KiB of the redacted text before the final 2 KiB excerpt. Plugin diagnostic
- strings use the same sanitizer; matches are never reported separately.
- 
- **Limits:** this is best-effort protection for the plugin's memory copies, not OpenCode's original
+`memory` with `mode: "forget"` always answers "Memory removed", even when nothing was removed. With an id that doesn't exist, for example one the agent copied wrongly, the tool returns:
+
+```
+before: {"success":false,"message":"Memory removed"}
+after:  {"success":false,"error":"Memory not found"}
 ```
 
-**File**: `src/capture/capture-tool-evidence.ts` (modified, +5/-6)
+The agent reads the message and tells the user that the memory is gone, while it stays active and is still injected into later chats. The reason from `deleteMemory` (not found, or a storage error) was dropped as well.
+
+`forget` now returns the error in the same form as the other modes. The answer for a removed memory is unchanged.
+
+## Test plan
+
+- New test in `tests/memory/memory-portability-tool.test.ts` that runs the tool with a known and an unknown id. It fails on `main`.
+- `bun test tests/memory`: 224 pass, 3 skip, 0 fail (`main`: 223 pass, 3 skip).
+
+## Checklist
+
+- [x] Branch is based on `main` (do not open PRs from commits already on `main`)
+- [x] `bun run typecheck` passes
+- [x] `bun run format:check`, `eslint .` and the file size check pass. `lint:tailwind` was not run, since the packages of `w
+
+**File**: `src/runtime/memory-tool.ts` (modified, +2/-1)
 ```diff
-@@ -1,4 +1,4 @@
--import { sanitizeMemoryContent } from "../memory/privacy.js";
-+import { sanitizeMemoryContent, stripPrivateContent } from "../memory/privacy.js";
- import { truncateToMaxBytes, utf8ByteLength } from "../shared/utils/context-limit.js";
+@@ -343,7 +343,8 @@ export function createMemoryTool(
+         case "forget": {
+           if (!args.memoryId) return JSON.stringify({ success: false, error: "memoryId required" });
+           const delRes = await memoryClient.deleteMemory(args.memoryId);
+-          return JSON.stringify({ success: delRes.success, message: `Memory removed` });
++          if (!delRes.success) return JSON.stringify({ success: false, error: delRes.error });
++          return JSON.stringify({ success: true, message: `Memory removed` });
+         }
  
- // Fixed, additive budgets: raising the general capture context limit must not
-@@ -49,11 +49,10 @@ export function extractToolOutcome(state: any): Pick<ToolCallInfo, "status" | "o
-   }
-   if (typeof state?.error === "string") parts.push(state.error);
-   else if (typeof state?.error?.message === "string") parts.push(state.error.message);
--  // Bound before sanitizing: multi-megabyte tool logs must not run every
--  // credential regex over the full payload. The kept excerpt is only
--  // MAX_CAPTURE_TOOL_RESULT_BYTES; a 2× pre-bound leaves headroom so a split
--  // UTF-8 / private tag at the cut still fails closed under sanitize.
--  const bounded = truncateToMaxBytes(parts.join("\n"), MAX_CAPTURE_TOOL_RESULT_BYTES * 2, "");
-+  // Head/tail truncation can drop a private opener but keep its contents.
-+  // Scan tags first, keeping the costlier credential checks bounded on large logs.
-+  const redacted = stripPrivateContent(parts.join("\n"));
-+  const bounded = truncateToMaxBytes(redacted, MAX_CAPTURE_TOOL_RESULT_BYTES * 2, "");
-   const text = sanitizeMemoryContent(bounded);
-   return {
-     status: knownStatus,
+         case "list-shards": {
 ```
 
-**File**: `tests/capture/capture-outcome-evidence.test.ts` (modified, +15/-0)
+**File**: `tests/memory/memory-portability-tool.test.ts` (modified, +13/-0)
 ```diff
-@@ -77,6 +77,21 @@ describe("bounded outcome evidence", () => {
-       ]).toolCalls
-     ).toHaveLength(2);
-   });
-+  it("redacts private text even when head/tail truncation would discard its opener (#587)", () => {
-+    const output =
-+      "public start" +
-+      "x".repeat(4096) +
-+      "<private>" +
-+      "y".repeat(4096) +
-+      "PRIVATE_MARKER</private>public end";
-+    const { toolCalls } = extract([tool("completed", output)]);
-+    const context = buildMarkdownContext("Check results", [], toolCalls, null, 65536);
-+    for (const text of [toolCalls[0]!.output, context]) {
-+      expect(text).not.toContain("PRIVATE_MARKER");
-+      expect(text).toContain("public start");
-+      expect(text).toContain("public end");
-+    }
+@@ -65,6 +65,8 @@ mock.module(${JSON.stringify(clientUrl)}, () => ({
+       calls.import = { directory, inputPath, dryRun };
+       return { success: true, dryRun: Boolean(dryRun), imported: 0 };
+     },
++    deleteMemory: async (memoryId) =>
++      memoryId === "mem_1" ? { success: true } : { success: false, error: "Memory not found" },
+     close() {},
+   },
+ }));
+@@ -171,6 +173,17 @@ describe("memory portability tool modes", () => {
+     });
+   }, 15000);
+ 
++  it("reports why forget failed instead of claiming the memory was removed", () => {
++    expect(runTool({ mode: "forget", memoryId: "mem_1" }).result).toEqual({
++      success: true,
++      message: "Memory removed",
++    });
++    expect(runTool({ mode: "forget", memoryId: "mem_typo" }).result).toEqual({
++      success: false,
++      error: "Memory not found",
++    });
 +  });
-   it("redacts entire V2 text results before UTF8 truncation, including split private regions", () => {
-     const result = extractToolOutcome({
-       status: "completed",
-```
-
----
-
-### Incident Patch 3: `d9573c74` (2026-12-23)
-**Commit Message**: fix(capture): redact private tool output before truncation
-
-**File**: `README.md` (modified, +3/-2)
-```diff
-@@ -40,8 +40,9 @@ Recognized formats include supported GitHub tokens, OpenAI/Anthropic/OpenRouter/
- shapes, Slack tokens, AWS access key IDs, bearer credentials and PEM private keys, plus
- conservative credential assignments. Replacements retain useful surrounding context. Existing
- `<private>...</private>` protection remains: nested or unclosed regions fail closed. An unclosed
--PEM private-key opener similarly redacts to the end of that text. Sanitization precedes capture
--length limits so a cutoff does not leave part of a recognized credential behind. Plugin diagnostic
-+PEM private-key opener similarly redacts to the end of that text. Auto-capture removes private
-+regions from joined tool results before shortening them. Credential checks on large tool results
-+scan only the first and last 2 KiB of the redacted text before the final 2 KiB excerpt. Plugin diagnostic
- strings use the same sanitizer; matches are never reported separately.
- 
- **Limits:** this is best-effort protection for the plugin's memory copies, not OpenCode's original
-```
-
-**File**: `src/capture/capture-tool-evidence.ts` (modified, +5/-6)
-```diff
-@@ -1,4 +1,4 @@
--import { sanitizeMemoryContent } from "../memory/privacy.js";
-+import { sanitizeMemoryContent, stripPrivateContent } from "../memory/privacy.js";
- import { truncateToMaxBytes, utf8ByteLength } from "../shared/utils/context-limit.js";
- 
- // Fixed, additive budgets: raising the general capture context limit must not
-@@ -49,11 +49,10 @@ export function extractToolOutcome(state: any): Pick<ToolCallInfo, "status" | "o
-   }
-   if (typeof state?.error === "string") parts.push(state.error);
-   else if (typeof state?.error?.message === "string") parts.push(state.error.message);
--  // Bound before sanitizing: multi-megabyte tool logs must not run every
--  // credential regex over the full payload. The kept excerpt is only
--  // MAX_CAPTURE_TOOL_RESULT_BYTES; a 2× pre-bound leaves headroom so a split
--  // UTF-8 / private tag at the cut still fails closed under sanitize.
--  const bounded = truncateToMaxBytes(parts.join("\n"), MAX_CAPTURE_TOOL_RESULT_BYTES * 2, "");
-+  // Head/tail truncation can drop a private opener but keep its contents.
-+  // Scan tags first, keeping the costlier credential checks bounded on large logs.
-+  const redacted = stripPrivateContent(parts.join("\n"));
-+  const bounded = truncateToMaxBytes(redacted, MAX_CAPTURE_TOOL_RESULT_BYTES * 2, "");
-   const text = sanitizeMemoryContent(bounded);
-   return {
-     status: knownStatus,
-```
-
-**File**: `tests/capture/capture-outcome-evidence.test.ts` (modified, +15/-0)
-```diff
-@@ -77,6 +77,21 @@ describe("bounded outcome evidence", () => {
-       ]).toolCalls
-     ).toHaveLength(2);
-   });
-+  it("redacts private text even when head/tail truncation would discard its opener (#587)", () => {
-+    const output =
-+      "public start" +
-+      "x".repeat(4096) +
-+      "<private>" +
-+      "y".repeat(4096) +
-+      "PRIVATE_MARKER</private>public end";
-+    const { toolCalls } = extract([tool("completed", output)]);
-+    const context = buildMarkdownContext("Check results", [], toolCalls, null, 65536);
-+    for (const text of [toolCalls[0]!.output, context]) {
-+      expect(text).not.toContain("PRIVATE_MARKER");
-+      expect(text).toContain("public start");
-+      expect(text).toContain("public end");
-+    }
-+  });
-   it("redacts entire V2 text results before UTF8 truncation, including split private regions", () => {
-     const result = extractToolOutcome({
-       status: "completed",
++
+   it("list-shards uses storage ready without embedding warmup", () => {
+     const listed = runTool({ mode: "list-shards" });
+     expect(listed.result.success).toBe(true);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #589** (2026-12-23): chore(release): prepare 3.2.1 (@EyJunge1)
-- **PR #588** (2026-12-23): fix(capture): redact private tool output before truncation (@EyJunge1)
-- **PR #586** (2026-12-23): fix(host): keep compaction memory restore from starting a run (@rorotheworld)
-- **PR #584** (2026-12-21): fix(turso): revalidate lock contents before cleanup and heartbeat (@EyJunge1)
-- **PR #582** (2026-12-21): fix(backup): support Git for Windows and prepare 3.2.0 (@EyJunge1)
-- **PR #581** (2026-12-21): feat(backup): add optional Git backups, restore and multi-device sync (@EyJunge1)
+- **PR #599** (2026-12-27): chore(release): prepare 3.3.0 (@EyJunge1)
+- **PR #598** (2026-12-27): feat(skills): add reviewed agent-managed skills and Dreaming proposals (@EyJunge1)
+- **PR #597** (2026-12-25): fix(capture): remember work done after a background result (@hachuly83)
+- **PR #596** (2026-12-25): fix(host): delete in-flight capture sessions on shutdown (@lustered)
+- **PR #594** (2026-12-26): fix(tool): return the error when forget does not remove a memory (@abhiishek-sharma)
+- **PR #593** (2026-12-25): fix(portability): import memories that are still in the trash (@abhiishek-sharma)
 
 ---
 
@@ -1330,29 +1576,51 @@ fix(capture): redact private tool output before truncation
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in mem-host-client.ts
+## X. portability): import memories that are still in the trash
 
 **RULE**:
-When implementing operations in `src/host/mem-host-client.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tickernelz/opencode-mem. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/memory/memory-portability-service.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tickernelz/opencode-mem. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8c494f7a`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `44751c21`: portability): import memories that are still in the trash. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/host/mem-host-client.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/memory/memory-portability-service.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-            // Keep restored memory in the inbox so compaction does not start an agent turn.
-            resume: false,
+    let trashShardId: number | undefined;
+        const existing = await tursoVectorSearch.getMemoryById(db, memory.id, {
+          includeDeleted: true,
+        });
+        if (existing?.deleted_at != null) {
+          // Only the active shard participates in the atomic import transaction.
+          if (!shard.isActive) {
+            rejected.push({
+              id: memory.id,
+              reason: "memory is in the trash on a read-only shard; restore or purge it first",
+            });
+            break;
+          }
+          trashShardId = shard.id;
+          continue;
+        }
+        if (trashShardId !== undefined && trashShardId !== shard?.id) {
+          throw new Error("Target shard changed during import; retry the import");
+        }
+            // A forgotten memory stays in the trash under the same id until it is purged.
+            await tx.execute({
+              sql: `DELETE FROM memories WHERE id = ? AND deleted_at IS NOT NULL`,
+              args: [item.record.id],
+            });
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        const existing = await tursoVectorSearch.getMemoryById(db, memory.id);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8c494f7a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `44751c21` are properly handled with clean fallback behavior.

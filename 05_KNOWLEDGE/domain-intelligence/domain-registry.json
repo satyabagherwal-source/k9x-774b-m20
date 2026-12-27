@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-27T20:35:47.006Z",
+  "last_updated": "2026-12-27T20:51:12.770Z",
   "total_records": 4904,
   "domains": {
     "A": {
@@ -19777,8 +19777,8 @@
       "title": "Research & Knowledge Intelligence: canberkkkkkk/ema-lightning Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-canberkkkkkk-ema-lightning-research-knowledge-intelligence-canberkkkkkk-ema-l.md",
       "repository": "canberkkkkkk/ema-lightning",
-      "content_hash": "d8a3a09fc667bbf83b661eee86357f0855c91a8c1f2cb2de0c9686bb910b0e73",
-      "created_at": "2026-12-24T21:20:44.577Z"
+      "content_hash": "8eee20b1ba0504c4ba3078bcce39284d09d9b8f382813357e171f48029995ec2",
+      "created_at": "2026-12-27T20:50:49.342Z"
     },
     "domain_intelligence-architecture-intelligence-pola-rs-polars-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-pola-rs-polars-core-invariants",
@@ -19855,8 +19855,8 @@
       "title": "Research & Knowledge Intelligence: hf-canberkkkkkk-ema-lightning-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-canberkkkkkk-ema-lightning-learnings-research-knowledge-intelligence-hf-canbe.md",
       "repository": "hf-canberkkkkkk-ema-lightning-learnings",
-      "content_hash": "31f7bba03461579a2560eb1f4f4daaa19292d34299ab2d8419405a0a27c50de8",
-      "created_at": "2026-12-24T21:21:40.290Z"
+      "content_hash": "79453d62ba5c0b41aa21df04be8145e368aae4ea5430949dd2eb863a449a40ca",
+      "created_at": "2026-12-27T20:51:11.328Z"
     },
     "domain_intelligence-content-information-intelligence-yugabyte-yugabyte-db-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-yugabyte-yugabyte-db-learnings-core-invariants",
@@ -25961,8 +25961,8 @@
       "title": "Product Intelligence: crate-ci/typos Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-crate-ci-typos-product-intelligence-crate-ci-typos-core-invariants.md",
       "repository": "crate-ci/typos",
-      "content_hash": "459ae1ce4c12b46e95a9f9c71826cf554576653726314e25622ff9c345397050",
-      "created_at": "2026-12-03T07:36:38.796Z"
+      "content_hash": "37110c4d1767435bfd469eb7d04241c7d6ef0bfdb54650609a5889907a36b16c",
+      "created_at": "2026-12-27T20:50:53.175Z"
     },
     "domain_intelligence-quality-verification-intelligence-shifthackz-sdai-kmp-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-shifthackz-sdai-kmp-core-invariants",
@@ -25988,8 +25988,8 @@
       "title": "Product Intelligence: crate-ci-typos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-crate-ci-typos-learnings-product-intelligence-crate-ci-typos-learnings-core-inva.md",
       "repository": "crate-ci-typos-learnings",
-      "content_hash": "ca3fd71087a47480085d6c2dd9db0d3b5b49c70393ca4a4e1223edb3511401d7",
-      "created_at": "2026-12-03T07:36:54.775Z"
+      "content_hash": "a4487da778bfe5c5293f4882476e0af8085ff9fb668c65e502adc1dceb26032c",
+      "created_at": "2026-12-27T20:51:10.218Z"
     },
     "domain_intelligence-quality-verification-intelligence-shifthackz-stable-diffusion-kmp-learnings-core": {
       "record_id": "domain_intelligence-quality-verification-intelligence-shifthackz-stable-diffusion-kmp-learnings-core",
@@ -30677,8 +30677,8 @@
       "title": "Technical Construction Intelligence: tickernelz/opencode-mem Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tickernelz-opencode-mem-technical-construction-intelligence-tickernelz-opencode-.md",
       "repository": "tickernelz/opencode-mem",
-      "content_hash": "5ef775b8d938b707162cff00757506ee5736e8112c604834fd8775f99945a4de",
-      "created_at": "2026-12-24T21:20:59.527Z"
+      "content_hash": "ec6a80fa9a5ffd99389a48749d6ef251b17171d508c08141e70e46924539e4e1",
+      "created_at": "2026-12-27T20:51:05.022Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meta-models-muse-spark-open-816b-a42b-nvfp4-l": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-meta-models-muse-spark-open-816b-a42b-nvfp4-l",
@@ -32791,8 +32791,8 @@
       "title": "Architecture Intelligence: Tencent-TDS/KuiklyUI Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tencent-tds-kuiklyui-architecture-intelligence-tencent-tds-kuiklyui-core-invaria.md",
       "repository": "Tencent-TDS/KuiklyUI",
-      "content_hash": "249f46611cbfe952d4f3b25713085e428cbab1822d31f83d023ff42a63d6b85c",
-      "created_at": "2026-12-24T21:43:26.004Z"
+      "content_hash": "d95867a5539a6f9208c43a0ded3312781b43bf938661fff246ed2bcc6d0f207e",
+      "created_at": "2026-12-27T20:50:58.838Z"
     },
     "domain_intelligence-architecture-intelligence-tencent-tds-kuiklyui-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tencent-tds-kuiklyui-learnings-core-invariants",
@@ -32800,8 +32800,8 @@
       "title": "Architecture Intelligence: tencent-tds-kuiklyui-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tencent-tds-kuiklyui-learnings-architecture-intelligence-tencent-tds-kuiklyui-le.md",
       "repository": "tencent-tds-kuiklyui-learnings",
-      "content_hash": "7389a32989893557aa6db2d01735cdfa9ced81202bf5c7974437a44fc8fae29e",
-      "created_at": "2026-12-24T21:43:46.911Z"
+      "content_hash": "070bd33b95a42e6e2728f00b7b1511474ee3abc214e2609ee67cb339c0815e65",
+      "created_at": "2026-12-27T20:51:12.770Z"
     },
     "domain_intelligence-architecture-intelligence-1jehuang-jcode-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-1jehuang-jcode-core-invariants",

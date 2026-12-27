@@ -22279,3 +22279,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-google-embeddinggemma-2` | `https://huggingface.co/google/embeddinggemma-2` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-27T20:35:22.329Z |
 | `learn-github-dosco-deeporg` | `https://github.com/dosco/deeporg` | `f628a5ae` | Multi-dimensional audit evidence | 2026-12-27T20:35:33.414Z |
 | `learn-github-open-source-legal-opencontracts` | `https://github.com/Open-Source-Legal/OpenContracts` | `ac8e7494` | Multi-dimensional audit evidence | 2026-12-27T20:35:37.813Z |
+| `learn-huggingface-canberkkkkkk-ema-lightning` | `https://huggingface.co/canberkkkkkk/ema-lightning` | `hf-canberk` | Multi-dimensional audit evidence | 2026-12-27T20:50:48.939Z |
+| `learn-github-crate-ci-typos` | `https://github.com/crate-ci/typos` | `0dbc987e` | Multi-dimensional audit evidence | 2026-12-27T20:50:52.299Z |
+| `learn-github-tencent-tds-kuiklyui` | `https://github.com/Tencent-TDS/KuiklyUI` | `d94d8e97` | Multi-dimensional audit evidence | 2026-12-27T20:50:58.049Z |
+| `learn-github-tickernelz-opencode-mem` | `https://github.com/tickernelz/opencode-mem` | `531e860c` | Multi-dimensional audit evidence | 2026-12-27T20:51:04.229Z |

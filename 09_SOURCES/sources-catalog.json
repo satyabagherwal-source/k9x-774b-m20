@@ -655,8 +655,8 @@
     "sourceUrl": "https://huggingface.co/canberkkkkkk/ema-lightning",
     "sourceVersion": "hf-canberkkkkkk-ema-lightning",
     "license": "Open-Source",
-    "contentHash": "571dd7d1e817952758f86a58fa32bc420299af13a871c2921b53e47c786560a7",
-    "lastHarvestedAt": "2026-12-24T21:20:44.183Z",
+    "contentHash": "2322dd516ef0a9d82bc0e2cf6b14d03bcbca9cc10f18e249b55d8dfb2d0e7252",
+    "lastHarvestedAt": "2026-12-27T20:50:48.939Z",
     "learningId": "learn-huggingface-canberkkkkkk-ema-lightning"
   },
   "hf-google-embeddinggemma-2": {
@@ -1413,10 +1413,10 @@
     "repository": "tickernelz/opencode-mem",
     "platform": "github",
     "sourceUrl": "https://github.com/tickernelz/opencode-mem",
-    "sourceVersion": "cffc1c0c",
+    "sourceVersion": "531e860c",
     "license": "MIT",
-    "contentHash": "3a6e0b28c42d25b6db1234165e00b24ed775e1a52987126a141b3a464d35ba68",
-    "lastHarvestedAt": "2026-12-24T21:20:58.737Z",
+    "contentHash": "4e357476bba834469b11982c913ea8518f56434f41eeecee4c0dfa0d013183ef",
+    "lastHarvestedAt": "2026-12-27T20:51:04.229Z",
     "learningId": "learn-github-tickernelz-opencode-mem"
   },
   "hf-autotrust-jev-35b-nvfp4": {
@@ -7073,10 +7073,10 @@
     "repository": "crate-ci/typos",
     "platform": "github",
     "sourceUrl": "https://github.com/crate-ci/typos",
-    "sourceVersion": "72fe4e96",
+    "sourceVersion": "0dbc987e",
     "license": "Apache-2.0",
-    "contentHash": "b28edab7c5e09366dfcf36a1b6fdf33b348771d6e417c1f40c0233f626f00e8b",
-    "lastHarvestedAt": "2026-12-17T08:51:22.352Z",
+    "contentHash": "efca704fc33cf07ecaf0abcd0623f32b13ed85b02944be17c7843276fe4b7bf6",
+    "lastHarvestedAt": "2026-12-27T20:50:52.299Z",
     "learningId": "learn-github-crate-ci-typos"
   },
   "emberstack-kubernetes-reflector": {
@@ -7233,10 +7233,10 @@
     "repository": "Tencent-TDS/KuiklyUI",
     "platform": "github",
     "sourceUrl": "https://github.com/Tencent-TDS/KuiklyUI",
-    "sourceVersion": "d5bc50b0",
+    "sourceVersion": "d94d8e97",
     "license": "NOASSERTION",
-    "contentHash": "a082c95f80fca7b7f954a576aa8bbdc5834e0ad37db09241e1d086436d945bde",
-    "lastHarvestedAt": "2026-12-24T21:43:24.979Z",
+    "contentHash": "ebfa7c503b4cde74c9d3472219945324d37f6bf2a6ac07dd5c4dbb53369f66b0",
+    "lastHarvestedAt": "2026-12-27T20:50:58.049Z",
     "learningId": "learn-github-tencent-tds-kuiklyui"
   },
   "seaql-sea-orm": {

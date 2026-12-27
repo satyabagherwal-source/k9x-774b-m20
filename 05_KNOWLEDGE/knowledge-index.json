@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-27T20:35:47.703Z",
+  "last_updated": "2026-12-27T20:51:13.098Z",
   "total_verified_learnings": 9429,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41701,
+  "total_items": 41709,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -248435,7 +248435,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/canberkkkkkk/ema-lightning",
       "source_version": "hf-canberkkkkkk-ema-lightning",
-      "content_hash": "571dd7d1e817952758f86a58fa32bc420299af13a871c2921b53e47c786560a7",
+      "content_hash": "2322dd516ef0a9d82bc0e2cf6b14d03bcbca9cc10f18e249b55d8dfb2d0e7252",
       "dossier_path": "07_PROJECT_LEARNING/hf-canberkkkkkk-ema-lightning-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-canberkkkkkk-ema-lightning-learnings.md",
       "promoted_rules": [
@@ -248455,7 +248455,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T21:20:43.736Z",
+      "verified_at": "2026-12-27T20:50:48.445Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -248472,9 +248472,9 @@
       "title": "Research & Knowledge Intelligence: canberkkkkkk/ema-lightning Core Invariants",
       "repository": "canberkkkkkk/ema-lightning",
       "source_version": "hf-canberkkkkkk-ema-lightning",
-      "content_hash": "d8a3a09fc667bbf83b661eee86357f0855c91a8c1f2cb2de0c9686bb910b0e73",
+      "content_hash": "8eee20b1ba0504c4ba3078bcce39284d09d9b8f382813357e171f48029995ec2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T21:20:44.577Z"
+      "persisted_at": "2026-12-27T20:50:49.342Z"
     },
     "learn-github-pola-rs-polars": {
       "learning_id": "learn-github-pola-rs-polars",
@@ -248971,9 +248971,9 @@
       "title": "Research & Knowledge Intelligence: hf-canberkkkkkk-ema-lightning-learnings Core Invariants",
       "repository": "hf-canberkkkkkk-ema-lightning-learnings",
       "source_version": "HEAD",
-      "content_hash": "31f7bba03461579a2560eb1f4f4daaa19292d34299ab2d8419405a0a27c50de8",
+      "content_hash": "79453d62ba5c0b41aa21df04be8145e368aae4ea5430949dd2eb863a449a40ca",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T21:21:40.290Z"
+      "persisted_at": "2026-12-27T20:51:11.328Z"
     },
     "domain_intelligence-content-information-intelligence-yugabyte-yugabyte-db-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-yugabyte-yugabyte-db-learnings-core-invariants",
@@ -258943,8 +258943,8 @@
       "slug": "tencent-tds-kuiklyui",
       "platform": "github",
       "source_url": "https://github.com/Tencent-TDS/KuiklyUI",
-      "source_version": "d5bc50b0",
-      "content_hash": "a082c95f80fca7b7f954a576aa8bbdc5834e0ad37db09241e1d086436d945bde",
+      "source_version": "d94d8e97",
+      "content_hash": "ebfa7c503b4cde74c9d3472219945324d37f6bf2a6ac07dd5c4dbb53369f66b0",
       "dossier_path": "07_PROJECT_LEARNING/tencent-tds-kuiklyui-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tencent-tds-kuiklyui-learnings.md",
       "promoted_rules": [
@@ -259012,6 +259012,11 @@
           "number": 15812,
           "title": "avoid leaked frame tasks and redundant transform writes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16191,
+          "title": "keep text selection anchor stable while scrolling",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -259019,7 +259024,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T21:43:24.390Z",
+      "verified_at": "2026-12-27T20:50:57.532Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -259059,10 +259064,10 @@
       "relative_path": "08_VERIFICATION/tencent-tds-kuiklyui-verification-protocol-empirical-defect-shield-for-tencent-t.md",
       "title": "Verification Protocol: Empirical Defect Shield for Tencent-TDS/KuiklyUI",
       "repository": "Tencent-TDS/KuiklyUI",
-      "source_version": "d5bc50b0",
-      "content_hash": "9fce712f47c80a0d0faab676d429d373bc2c3f190782d8a3419fb28dd0576286",
+      "source_version": "d94d8e97",
+      "content_hash": "198b857d4fec596b1bc257f2c2d9a8d68e825daac37911bdfa6e0ddf5ae534ff",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T21:43:26.426Z"
+      "persisted_at": "2026-12-27T20:50:59.179Z"
     },
     "candidate_directive-docker-build-the-valkey-images-on-ubuntu-26-04-lts": {
       "item_id": "candidate_directive-docker-build-the-valkey-images-on-ubuntu-26-04-lts",
@@ -259144,9 +259149,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tencent-tds-kuiklyui-learnings",
       "repository": "tencent-tds-kuiklyui-learnings",
       "source_version": "HEAD",
-      "content_hash": "54939d9b590c6aaeb0d43fba9a951a3a92233c1cfe3a6d3b48fd196c4aabb3e0",
+      "content_hash": "4da4358cc73a8eb5cb069aa4695ceb0bb46afa8207c79e8b9f9bce316950b072",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T21:43:47.337Z"
+      "persisted_at": "2026-12-27T20:51:13.098Z"
     },
     "learn-huggingface-fishaudio-drama-3": {
       "learning_id": "learn-huggingface-fishaudio-drama-3",
@@ -275767,8 +275772,8 @@
       "slug": "crate-ci-typos",
       "platform": "github",
       "source_url": "https://github.com/crate-ci/typos",
-      "source_version": "72fe4e96",
-      "content_hash": "b28edab7c5e09366dfcf36a1b6fdf33b348771d6e417c1f40c0233f626f00e8b",
+      "source_version": "0dbc987e",
+      "content_hash": "efca704fc33cf07ecaf0abcd0623f32b13ed85b02944be17c7843276fe4b7bf6",
       "dossier_path": "07_PROJECT_LEARNING/crate-ci-typos-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/crate-ci-typos-learnings.md",
       "promoted_rules": [
@@ -275796,6 +275801,11 @@
           "number": 14572,
           "title": "Dual-Representation Compile-Time Tables (Const-Safety Boundary)",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16190,
+          "title": "Update Rust Stable to v1.101",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -275803,7 +275813,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T08:51:21.998Z",
+      "verified_at": "2026-12-27T20:50:51.798Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -275845,10 +275855,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-crate-ci-typos-product-intelligence-crate-ci-typos-core-invariants.md",
       "title": "Product Intelligence: crate-ci/typos Core Invariants",
       "repository": "crate-ci/typos",
-      "source_version": "60a2afea",
-      "content_hash": "459ae1ce4c12b46e95a9f9c71826cf554576653726314e25622ff9c345397050",
+      "source_version": "0dbc987e",
+      "content_hash": "37110c4d1767435bfd469eb7d04241c7d6ef0bfdb54650609a5889907a36b16c",
       "domain_letter": "B",
-      "persisted_at": "2026-12-03T07:36:38.796Z"
+      "persisted_at": "2026-12-27T20:50:53.175Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-crate-ci-typos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-crate-ci-typos",
@@ -275857,10 +275867,10 @@
       "relative_path": "08_VERIFICATION/crate-ci-typos-verification-protocol-empirical-defect-shield-for-crate-ci-typos.md",
       "title": "Verification Protocol: Empirical Defect Shield for crate-ci/typos",
       "repository": "crate-ci/typos",
-      "source_version": "72fe4e96",
-      "content_hash": "e8ca314a3c1ba4385c409d66c1fda05ec222ae1920f176cd74e1d703f165643b",
+      "source_version": "0dbc987e",
+      "content_hash": "621ccc847640935c09941944a6de083a8c2b605c62f6d91e4403b44c23359255",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T08:51:23.815Z"
+      "persisted_at": "2026-12-27T20:50:53.571Z"
     },
     "rule-8692": {
       "learning_id": "rule-8692",
@@ -276051,9 +276061,9 @@
       "title": "Product Intelligence: crate-ci-typos-learnings Core Invariants",
       "repository": "crate-ci-typos-learnings",
       "source_version": "HEAD",
-      "content_hash": "ca3fd71087a47480085d6c2dd9db0d3b5b49c70393ca4a4e1223edb3511401d7",
+      "content_hash": "a4487da778bfe5c5293f4882476e0af8085ff9fb668c65e502adc1dceb26032c",
       "domain_letter": "B",
-      "persisted_at": "2026-12-03T07:36:54.775Z"
+      "persisted_at": "2026-12-27T20:51:10.218Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-crate-ci-typos-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-crate-ci-typos-learnings",
@@ -276063,9 +276073,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for crate-ci-typos-learnings",
       "repository": "crate-ci-typos-learnings",
       "source_version": "HEAD",
-      "content_hash": "4ec0cd83016d335938b8d5be7d18b59cfad59ffe5842497a633d9a73b7135e9c",
+      "content_hash": "d8265cb5be9d61b9a343fd2ca0445a8ed53ed0f350a43b5b80427076320e9376",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T08:52:42.730Z"
+      "persisted_at": "2026-12-27T20:51:10.536Z"
     },
     "domain_intelligence-quality-verification-intelligence-shifthackz-stable-diffusion-kmp-learnings-core": {
       "item_id": "domain_intelligence-quality-verification-intelligence-shifthackz-stable-diffusion-kmp-learnings-core",
@@ -301222,8 +301232,8 @@
       "slug": "tickernelz-opencode-mem",
       "platform": "github",
       "source_url": "https://github.com/tickernelz/opencode-mem",
-      "source_version": "cffc1c0c",
-      "content_hash": "3a6e0b28c42d25b6db1234165e00b24ed775e1a52987126a141b3a464d35ba68",
+      "source_version": "531e860c",
+      "content_hash": "4e357476bba834469b11982c913ea8518f56434f41eeecee4c0dfa0d013183ef",
       "dossier_path": "07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md",
       "promoted_rules": [
@@ -301281,6 +301291,11 @@
           "number": 15811,
           "title": "Empirical Invariant Guard in mem-host-client.ts",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16192,
+          "title": "import memories that are still in the trash",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -301288,7 +301303,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T21:20:58.238Z",
+      "verified_at": "2026-12-27T20:51:03.722Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -301330,10 +301345,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tickernelz-opencode-mem-technical-construction-intelligence-tickernelz-opencode-.md",
       "title": "Technical Construction Intelligence: tickernelz/opencode-mem Core Invariants",
       "repository": "tickernelz/opencode-mem",
-      "source_version": "cffc1c0c",
-      "content_hash": "5ef775b8d938b707162cff00757506ee5736e8112c604834fd8775f99945a4de",
+      "source_version": "531e860c",
+      "content_hash": "ec6a80fa9a5ffd99389a48749d6ef251b17171d508c08141e70e46924539e4e1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T21:20:59.527Z"
+      "persisted_at": "2026-12-27T20:51:05.022Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tickernelz-opencode-mem": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tickernelz-opencode-mem",
@@ -301342,10 +301357,10 @@
       "relative_path": "08_VERIFICATION/tickernelz-opencode-mem-verification-protocol-empirical-defect-shield-for-ticker.md",
       "title": "Verification Protocol: Empirical Defect Shield for tickernelz/opencode-mem",
       "repository": "tickernelz/opencode-mem",
-      "source_version": "cffc1c0c",
-      "content_hash": "cdf0b87d32c6d70ab529591029fd358f4d1f8da968e3d31f08cb61e830a35518",
+      "source_version": "531e860c",
+      "content_hash": "b8007b5e83675550446bca098e1256824f1a830c83ef206540bf570391b111b7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T21:20:59.967Z"
+      "persisted_at": "2026-12-27T20:51:05.362Z"
     },
     "candidate_directive-add-min-count-privacy-threshold-default-5": {
       "item_id": "candidate_directive-add-min-count-privacy-threshold-default-5",
@@ -312150,10 +312165,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tencent-tds-kuiklyui-architecture-intelligence-tencent-tds-kuiklyui-core-invaria.md",
       "title": "Architecture Intelligence: Tencent-TDS/KuiklyUI Core Invariants",
       "repository": "Tencent-TDS/KuiklyUI",
-      "source_version": "d5bc50b0",
-      "content_hash": "249f46611cbfe952d4f3b25713085e428cbab1822d31f83d023ff42a63d6b85c",
+      "source_version": "d94d8e97",
+      "content_hash": "d95867a5539a6f9208c43a0ded3312781b43bf938661fff246ed2bcc6d0f207e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-24T21:43:26.004Z"
+      "persisted_at": "2026-12-27T20:50:58.838Z"
     },
     "rule-9140": {
       "learning_id": "rule-9140",
@@ -312213,9 +312228,9 @@
       "title": "Architecture Intelligence: tencent-tds-kuiklyui-learnings Core Invariants",
       "repository": "tencent-tds-kuiklyui-learnings",
       "source_version": "HEAD",
-      "content_hash": "7389a32989893557aa6db2d01735cdfa9ced81202bf5c7974437a44fc8fae29e",
+      "content_hash": "070bd33b95a42e6e2728f00b7b1511474ee3abc214e2609ee67cb339c0815e65",
       "domain_letter": "G",
-      "persisted_at": "2026-12-24T21:43:46.911Z"
+      "persisted_at": "2026-12-27T20:51:12.770Z"
     },
     "rule-9141": {
       "learning_id": "rule-9141",
@@ -587730,6 +587745,108 @@
       "content_hash": "56011d314437677606620daf9d6b5d6c86071aaad732f231f6671267238066e8",
       "domain_letter": "J",
       "persisted_at": "2026-12-27T20:35:46.616Z"
+    },
+    "rule-16190": {
+      "learning_id": "rule-16190",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16190,
+      "title": "Update Rust Stable to v1.101",
+      "source_url": "https://github.com/crate-ci/typos",
+      "source_version": "0dbc987e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-27T20:50:51.798Z"
+    },
+    "candidate_directive-update-rust-stable-to-v1-101": {
+      "item_id": "candidate_directive-update-rust-stable-to-v1-101",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-P33G-update-rust-stable-to-v1-101.md",
+      "title": "Update Rust Stable to v1.101",
+      "repository": "crate-ci/typos",
+      "source_version": "0dbc987e",
+      "content_hash": "b74e2e820fae4b127bf8e2514415b6b97882dfc6b4059d8bc265addead337844",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-27T20:50:52.781Z"
+    },
+    "rule-16191": {
+      "learning_id": "rule-16191",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16191,
+      "title": "keep text selection anchor stable while scrolling",
+      "source_url": "https://github.com/Tencent-TDS/KuiklyUI",
+      "source_version": "d94d8e97",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-27T20:50:57.532Z"
+    },
+    "candidate_directive-keep-text-selection-anchor-stable-while-scrolling": {
+      "item_id": "candidate_directive-keep-text-selection-anchor-stable-while-scrolling",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-P7H3-keep-text-selection-anchor-stable-while-scrolling.md",
+      "title": "keep text selection anchor stable while scrolling",
+      "repository": "Tencent-TDS/KuiklyUI",
+      "source_version": "d94d8e97",
+      "content_hash": "198f219278e7ec3936b9bb2ba95410aee96db175961d6d9bc2e5ac097bf4a9c6",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-27T20:50:58.456Z"
+    },
+    "rule-16192": {
+      "learning_id": "rule-16192",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16192,
+      "title": "import memories that are still in the trash",
+      "source_url": "https://github.com/tickernelz/opencode-mem",
+      "source_version": "531e860c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-27T20:51:03.722Z"
+    },
+    "candidate_directive-import-memories-that-are-still-in-the-trash": {
+      "item_id": "candidate_directive-import-memories-that-are-still-in-the-trash",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PC91-import-memories-that-are-still-in-the-trash.md",
+      "title": "import memories that are still in the trash",
+      "repository": "tickernelz/opencode-mem",
+      "source_version": "531e860c",
+      "content_hash": "eabd5315e8b8bbec6912c7f78d6e844c67c0e1ec8bde6115158e964b8179d084",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-27T20:51:04.646Z"
+    },
+    "candidate_directive-deps-update-rust-stable-to-v1-101": {
+      "item_id": "candidate_directive-deps-update-rust-stable-to-v1-101",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PG9W-deps-update-rust-stable-to-v1-101.md",
+      "title": "deps): Update Rust Stable to v1.101",
+      "repository": "crate-ci-typos-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f955f1f9ab3a9ee599dcd566d5eaade8b33b32b8d8e70f3578443d6eec634c36",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-27T20:51:09.861Z"
+    },
+    "candidate_directive-android-keep-text-selection-anchor-stable-while-scrolling": {
+      "item_id": "candidate_directive-android-keep-text-selection-anchor-stable-while-scrolling",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PI7K-android-keep-text-selection-anchor-stable-while-scrolling.md",
+      "title": "android): keep text selection anchor stable while scrolling",
+      "repository": "tencent-tds-kuiklyui-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9d92745bc4828350ad9d7ae6f436755b43530596b48c72364eaf5c4325979cb5",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-27T20:51:12.369Z"
     }
   },
   "ai-builder-brain": {
