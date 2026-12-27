@@ -22130,3 +22130,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-amazon-chronos-2` | `https://huggingface.co/amazon/chronos-2` | `hf-amazon-` | Multi-dimensional audit evidence | 2026-12-27T01:34:26.809Z |
 | `learn-github-wcandillon-react-native-skia` | `https://github.com/Shopify/react-native-skia` | `28bc9bca` | Multi-dimensional audit evidence | 2026-12-27T01:34:35.559Z |
 | `learn-github-argoproj-argo-events` | `https://github.com/argoproj/argo-events` | `57185e78` | Multi-dimensional audit evidence | 2026-12-27T01:34:37.982Z |
+| `learn-huggingface-comfy-org-minimax-h3` | `https://huggingface.co/Comfy-Org/MiniMax-H3` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-27T01:50:35.789Z |
+| `learn-github-pixeltable-pixeltable` | `https://github.com/pixeltable/pixeltable` | `c5dff2ac` | Multi-dimensional audit evidence | 2026-12-27T01:50:50.481Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `bbbba8dd` | Multi-dimensional audit evidence | 2026-12-27T01:50:52.419Z |

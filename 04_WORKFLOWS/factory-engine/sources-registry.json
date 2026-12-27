@@ -66,8 +66,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-27T01:34:41.884Z",
-    "lastVerified": "2026-12-27T01:34:41.884Z",
+    "lastChecked": "2026-12-27T01:50:56.900Z",
+    "lastVerified": "2026-12-27T01:50:56.900Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -126,22 +126,21 @@
     "lastVerified": "2026-12-26T07:36:32.283Z"
   },
   "dathere-qsv": {
-    "name": "qsv",
+    "name": "dathere/qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-27T00:51:21.634Z",
-    "lastVerified": "2026-12-27T00:51:21.634Z",
+    "lastChecked": "2026-12-27T01:50:50.005Z",
+    "lastVerified": "2026-12-27T01:50:50.005Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
-    "contentHash": "0bb259f7a56e47dbbd2e785a649ca144b4eb76f9fb77844524dbeb33631b9d92",
+    "contentHash": "c68c5d997c53e9b7a89f0dc99edae885e9951ecd282b0184f98e6c64c097dbe4",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "d9cd21ba"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -1713,9 +1712,9 @@
   "tailscale-tailscale": {
     "name": "tailscale",
     "officialUrl": "https://github.com/tailscale/tailscale",
-    "lastChecked": "2026-12-26T17:05:08.274Z",
+    "lastChecked": "2026-12-27T01:50:42.032Z",
     "revisionIdentifier": "b3c6c817",
-    "lastVerified": "2026-12-26T17:05:08.274Z"
+    "lastVerified": "2026-12-27T01:50:42.032Z"
   },
   "oceanbase-oceanbase": {
     "name": "oceanbase",
@@ -3301,5 +3300,60 @@
     "lastChecked": "2026-12-27T01:34:35.491Z",
     "revisionIdentifier": "338fd687",
     "lastVerified": "2026-12-27T01:34:35.491Z"
+  },
+  "svenstaro-miniserve": {
+    "name": "miniserve",
+    "officialUrl": "https://github.com/svenstaro/miniserve",
+    "lastChecked": "2026-12-27T01:50:32.023Z",
+    "revisionIdentifier": "5a3544d0",
+    "lastVerified": "2026-12-27T01:50:32.023Z"
+  },
+  "hf-comfy-org-minimax-h3": {
+    "name": "Comfy-Org/MiniMax-H3",
+    "officialUrl": "https://huggingface.co/Comfy-Org/MiniMax-H3",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-27T01:50:34.557Z",
+    "lastVerified": "2026-12-27T01:50:34.557Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-comfy-org-minimax-h3",
+    "contentHash": "7ca0aa2429f7004f6d3d6115c86db06fc6e8a6ae6acbaf0e7e974cc07d9039f9",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "margelo-react-native-mmkv": {
+    "name": "react-native-mmkv",
+    "officialUrl": "https://github.com/margelo/react-native-mmkv",
+    "lastChecked": "2026-12-27T01:50:37.494Z",
+    "revisionIdentifier": "da64d5ae",
+    "lastVerified": "2026-12-27T01:50:37.494Z"
+  },
+  "krakend-krakend-ce": {
+    "name": "krakend-ce",
+    "officialUrl": "https://github.com/krakend/krakend-ce",
+    "lastChecked": "2026-12-27T01:50:39.533Z",
+    "revisionIdentifier": "1f5e0954",
+    "lastVerified": "2026-12-27T01:50:39.533Z"
+  },
+  "pixeltable-pixeltable": {
+    "name": "pixeltable/pixeltable",
+    "officialUrl": "https://github.com/pixeltable/pixeltable",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-27T01:50:48.161Z",
+    "lastVerified": "2026-12-27T01:50:48.161Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-pixeltable-pixeltable",
+    "contentHash": "bccdefb93e350046c7045f529cb85d19e58fea93601263e2a988013a1a52aa82",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

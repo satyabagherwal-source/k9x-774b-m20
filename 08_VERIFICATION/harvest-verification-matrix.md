@@ -22097,3 +22097,6 @@
 | `CYCLE-20261227-DWJ6` | `2026-12-27T01:34:26.802Z` | `amazon/chronos-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-amazon-chronos-2-learnings.md` | Yes (`969ede85...`) |
 | `CYCLE-20261227-E3A8` | `2026-12-27T01:34:35.552Z` | `wcandillon/react-native-skia` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16099` | Yes (`77f7c475...`) |
 | `CYCLE-20261227-E55I` | `2026-12-27T01:34:37.974Z` | `argoproj/argo-events` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16100` | Yes (`2f39853c...`) |
+| `CYCLE-20261227-YO7B` | `2026-12-27T01:50:35.783Z` | `Comfy-Org/MiniMax-H3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-minimax-h3-learnings.md` | Yes (`7ca0aa24...`) |
+| `CYCLE-20261227-YZJE` | `2026-12-27T01:50:50.474Z` | `pixeltable/pixeltable` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16101` | Yes (`bccdefb9...`) |
+| `CYCLE-20261227-Z119` | `2026-12-27T01:50:52.413Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16102` | Yes (`c68c5d99...`) |

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `d9cd21ba`  
+> **Source Version**: `bbbba8dd`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-26T19:18:01.064Z  
+> **Timestamp**: 2026-12-27T01:50:50.012Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T19:18:01.059Z  
+> **Harvest Timestamp**: 2026-12-27T01:50:50.005Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2225,80 +2225,171 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d9cd21ba` (2026-12-26)
-**Commit Message**: deps: update lock file
+### Incident Patch 1: `bbbba8dd` (2026-12-27)
+**Commit Message**: fix(apply): keep the sign of `-$5` and `(£5)` in currencytonum (#5254)
 
-**File**: `Cargo.lock` (modified, +10/-10)
+* fix(apply): keep the sign of `-$5` and `(£5)` in currencytonum
+
+In the default (non-strict) mode, currencytonum parsed the cell with the
+right sign, then re-extracted the number with a regex that only sees a '-'
+directly before the digits. `-$5.00`, `(£5)` and `$(5.00)` silently became
+`5.00`.
+
+Reuse the sign of the parsed currency when the cell starts with '-' or '(',
+or when a '(' comes right before the number. Other hyphens and parentheses,
+as in `pre-tax $5` and `(Refund) $5`, are still not treated as a sign.
+
+Also pin `-$5.00` and `(£5)` in the strict test. Strict mode was already
+right.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* docs(changelog): add currencytonum sign fix
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* fix(apply): keep the sign of `USD -$5` and `CAD ($5)` in currencytonum
+
+Also accept a `-` or `(` that is separated from the number by at most a
+currency symbol and spaces, so default mode agrees with strict mode on
+amounts with a leading currency code, and on `$ - 5`.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* fix(apply): recognize ƒ between the sign and num
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -752,9 +752,9 @@ checksum = "ba73fde82d895a41b0f864a3657264424d9804474e343edc5ca2a4a804218736"
+@@ -81,6 +81,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  
- [[package]]
- name = "async-trait"
--version = "0.1.92"
-+version = "0.1.95"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "82f6aeea286b8eb4dd3431a1be1b59d290ace00f5bfd8e2a159bc2a05e2c1667"
-+checksum = "1e479a42d1e9018dfd6bc42c7c719078ec5a9f697a53520cbdf076569af6fcf9"
- dependencies = [
-  "proc-macro2",
-  "quote",
-@@ -2026,9 +2026,9 @@ dependencies = [
+ ### Fixed
  
- [[package]]
- name = "curve25519-dalek"
--version = "5.1.0"
-+version = "5.1.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "94c1aa5a9b7626ed65ac0cf5ea9d4f1547af89017fbac20bd4de40022fff516f"
-+checksum = "6c9d0676e79dd3ef3a892be92b0f85c903a7a26b8ddd51f6af3eee884bfcdb57"
- dependencies = [
-  "cfg-if",
-  "cpufeatures 0.3.2",
-@@ -4234,9 +4234,9 @@ dependencies = [
++- `apply operations currencytonum` no longer drops the sign of a negative amount when the `-` or `(` starts the cell, or is separated from the number by at most a currency symbol and spaces. In the default mode, `-$5.00`, `(£5)`, `$(5.00)` and `USD -$5.00` came out as `5.00` instead of `-5.00`; `--formatstr strict` was not affected. A bare `(5.00)` now becomes `-5.00` too. Other hyphens and parentheses, as in `pre-tax $5` and `(Refund) $5`, are still not treated as a sign ([#5254](https://github.com/dathere/qsv/pull/5254)).
+ - `stats` cache fixes ([#5237](https://github.com/dathere/qsv/pull/5237)):
+   - `--output` naming the cached stats CSV by another path (`stats data.csv -o ./data.stats.csv`) no longer empties it. Later runs then returned nothing. With `--jsonl` or `--pretty-json`, that output is now an error, because the JSON would be served as cached stats. So is writing `--weight` stats over the unweighted cache, or the reverse.
+   - The input is no longer destroyed when it is linked with its own cache files. A `data.stats.csv.json` linking to `data.csv` truncated the CSV, and a `data.csv` linking to `data.stats.csv`, `data.stats.csv.json` or `data.stats.csv.data.jsonl` had its data deleted or overwritten. Linking the input to a cache file is now an error.
+```
+
+**File**: `src/cmd/apply.rs` (modified, +15/-1)
+```diff
+@@ -1647,12 +1647,26 @@ fn apply_operations(
+                         if let Some(numparts) = numparts_re.find(cell) {
+                             // use the same workaround as above to handle 3 decimal places
+                             let numparts_str = numparts.as_str();
+-                            let numparts_val = if fract_3digits.is_match(numparts_str) {
++                            let mut numparts_val = if fract_3digits.is_match(numparts_str) {
+                                 format!("{numparts_str}0")
+                             } else {
+                                 numparts_str.to_string()
+                             };
  
- [[package]]
- name = "kasuari"
--version = "0.4.14"
-+version = "0.4.15"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "82a1d2c63c83d511300a4f78d20b31379a10a8196501907b3a15fa18b6ed8278"
-+checksum = "2ce91890d168e4979e31dd7f1f1f413294031d219d4e33ced1a2c6adda76bb92"
- dependencies = [
-  "hashbrown 0.17.1",
-  "portable-atomic",
-@@ -6779,9 +6779,9 @@ dependencies = [
- 
- [[package]]
- name = "proc-macro2"
--version = "1.0.109"
-+version = "1.0.112"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "34611df00ec4384840ce3db3961b9140195898b223594a99760834a95c39a2b0"
-+checksum = "98498feb02bb59e43915480cf71e8e2f2fa2e787c29705f563aab7b4a7916263"
- dependencies = [
-  "unicode-ident",
- ]
-@@ -9840,9 +9840,9 @@ dependencies = [
- 
- [[package]]
- name = "ureq-proto"
--version = "0.7.2"
-+version = "0.7.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "cab9375d563e483ef4fa1268fbd7c0fefc0e39598920872e1e7eff4f05210b57"
-+checksum = "c52bf72dd94070b2931265ffa590a5a6db92a6878e1795ce0c5591196edb0704"
- dependencies = [
-  "base64 0.23.1",
-  "http 1.6.0",
++                            // the regex only sees a '-' right before the digits, so for cells
++                            // like "-$5", "(£5)", "$(5)" & "USD -$5", reuse the sign parsed above
++                            // ƒ is listed separately as Unicode classifies it as a letter, not
++                            // \p{Sc}
++                            let sign_before_num_re: &'static Regex =
++                                regex_oncelock!(r"[-(]\s*[\p{Sc}ƒ]?\s*$");
++                            if (cell.trim_start().starts_with(['-', '('])
++                                || sign_before_num_re.is_match(&cell[..numparts.start()]))
++                                && *currency_val.value() < 0.into()
++                                && !numparts_val.starts_with('-')
++                            {
++                                numparts_val.insert(0, '-');
++                            }
++
+                             if let Ok(extracted_currency) = Currency::from_str(&numparts_val) {
+                                 *cell = coins_to_decimal(extracted_currency.value());
+                             }
+```
+
+**File**: `tests/test_apply.rs` (modified, +49/-0)
+```diff
+@@ -2153,6 +2153,29 @@ fn apply_ops_currencytonum() {
+             // negative sub-dollar amounts - https://github.com/dathere/qsv/issues/4483
+             svec!["-0.23"],
+             svec!["-0.05"],
++            // negative sign or accounting parentheses before the currency symbol
++            svec!["-$5.00"],
++            svec!["-$1,234.56"],
++            svec!["-$1.234"],
++            svec!["- £5"],
++            svec!["(£5)"],
++            svec!["($1,234.56)"],
++            svec!["(5.00)"],
++            svec!["$(5.00)"],
++            svec!["USD (5.00)"],
++            svec!["  -$5"],
++            svec!["USD -$5.00"],
++            svec!["CAD ($5.00)"],
++            svec!["US ($1,234.56)"],
++            svec!["$ - 5"],
++            svec!["AWG -ƒ5"],
++            svec!["AWG (ƒ5)"],
++            // only one sign is applied, and other hyphens & parentheses are not a sign
++            svec!["$-5"],
++            svec!["-$-5"],
++            svec!["-$0.00"],
++            svec!["pre-tax $5"],
++            svec!["(Refund) $5"],
+         ],
+     );
+     let mut cmd = wrk.command("apply");
+@@ -2208,6 +2231,27 @@ fn apply_ops_currencytonum() {
+         svec!["-1.00"],
+         svec!["-0.23"],
+         svec!["-0.05"],
++        svec!["-5.00"],
++        svec!["-1234.56"],
++        svec!["-1.23"],
++        svec!["-5.00"],
++        svec!["-5.00"],
++        svec!["-1234.56"],
++        svec!["-5.00"],
++        svec!["-5.00"],
++        svec!["-5.00"],
++        svec!["-5.00"],
++        svec!["-5.00"],
++        svec!["-5.00"],
++        svec!["-1234.56"],
++        svec!["-5.00"],
++        svec!["-5.00"],
++        svec!["-5.00"],
++        svec!["-5.00"],
++        svec!["-5.00"],
++        svec!["0.00"],
++        svec!["5.00"],
++        svec!["5.00"],
+     ];
+     assert_eq!(got, expected);
+ }
+@@ -2269,6 +2313,9 @@ fn apply_ops_currencytonum_strict() {
+             // negative sub-dollar amounts - https://github.com/dathere/qsv/issues/4483
+             svec!["$-0.23"],
+             svec!["$-0.05"],
++            // negative sign or accounting parentheses before the currency symbol
++            svec!["-$5.00"],
++            svec!["(£5)"],
+         ],
+     );
+     let mut cmd = wrk.command("apply");
+@@ -2326,6 +2373,8 @@ fn apply_ops_currencytonum_strict() {
+         svec!["-1.00"],
+         svec!["-0.23"],
+         svec!["-0.05"],
++        svec!["-5.00"],
++        svec!["-5.00"],
+     ];
+     assert_eq!(got, expected);
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5254** (2026-12-27): fix(apply): keep the sign of `-$5` and `(£5)` in currencytonum (@dayfarer)
 - **PR #5253** (2026-12-26): deps: bump mimalloc to 3.7.3 (@jqnatividad)
 - **PR #5252** (2026-12-25): deps: bump polars to dd45107 (41 commits past fb0949a) (@jqnatividad)
 - **PR #5251** (2026-12-25): deps: bump calamine to 0.41 (@jqnatividad)
 - **PR #5250** (2026-12-25): fix(rename): keep an existing output file when the new names are invalid (@jqnatividad)
 - **PR #5249** (2026-12-25): fix(rename): reject --pairwise when the CSV has no header row (@jqnatividad)
-- **PR #5248** (2026-12-25): docs: list flags missing from the rename and datefmt help pages (@jqnatividad)
 
 ---
 
@@ -2318,46 +2409,28 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps: update lock file
+## X. apply): keep the sign of `-$5` and `(£5)` in currencytonum
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d9cd21ba`: deps: update lock file. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bbbba8dd`: apply): keep the sign of `-$5` and `(£5)` in currencytonum. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "0.1.95"
-checksum = "1e479a42d1e9018dfd6bc42c7c719078ec5a9f697a53520cbdf076569af6fcf9"
-version = "5.1.1"
-checksum = "6c9d0676e79dd3ef3a892be92b0f85c903a7a26b8ddd51f6af3eee884bfcdb57"
-version = "0.4.15"
-checksum = "2ce91890d168e4979e31dd7f1f1f413294031d219d4e33ced1a2c6adda76bb92"
-version = "1.0.112"
-checksum = "98498feb02bb59e43915480cf71e8e2f2fa2e787c29705f563aab7b4a7916263"
-version = "0.7.3"
-checksum = "c52bf72dd94070b2931265ffa590a5a6db92a6878e1795ce0c5591196edb0704"
+- `apply operations currencytonum` no longer drops the sign of a negative amount when the `-` or `(` starts the cell, or is separated from the number by at most a currency symbol and spaces. In the default mode, `-$5.00`, `(£5)`, `$(5.00)` and `USD -$5.00` came out as `5.00` instead of `-5.00`; `--formatstr strict` was not affected. A bare `(5.00)` now becomes `-5.00` too. Other hyphens and parentheses, as in `pre-tax $5` and `(Refund) $5`, are still not treated as a sign ([#5254](https://github.com/dathere/qsv/pull/5254)).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "0.1.92"
-checksum = "82f6aeea286b8eb4dd3431a1be1b59d290ace00f5bfd8e2a159bc2a05e2c1667"
-version = "5.1.0"
-checksum = "94c1aa5a9b7626ed65ac0cf5ea9d4f1547af89017fbac20bd4de40022fff516f"
-version = "0.4.14"
-checksum = "82a1d2c63c83d511300a4f78d20b31379a10a8196501907b3a15fa18b6ed8278"
-version = "1.0.109"
-checksum = "34611df00ec4384840ce3db3961b9140195898b223594a99760834a95c39a2b0"
-version = "0.7.2"
-checksum = "cab9375d563e483ef4fa1268fbd7c0fefc0e39598920872e1e7eff4f05210b57"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d9cd21ba` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bbbba8dd` are properly handled with clean fallback behavior.

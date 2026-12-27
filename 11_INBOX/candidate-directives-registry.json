@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T01:34:45.978Z",
+  "last_updated": "2026-12-27T01:51:04.090Z",
   "directives": [
     {
       "id": "CD-001",
@@ -194528,6 +194528,48 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-0B9E9D-re-render-eventsources-and-sensors-when-.md",
       "staged_date": "2026-12-27"
+    },
+    {
+      "id": "CD-Z6HV",
+      "directive_title": "Honor an explicit file format, or infer it from the filename",
+      "source_repo": "pixeltable-pixeltable-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-Z6HV-honor-an-explicit-file-format-or-infer-it-from-the-filename.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-27",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-Z1HL",
+      "directive_title": "keep the sign of `-$5` and `(£5)` in currencytonum",
+      "source_repo": "dathere/qsv",
+      "source_commit": "bbbba8dd",
+      "staged_file": "11_INBOX/candidate-directives/CD-Z1HL-keep-the-sign-of-5-and-5-in-currencytonum.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-27",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-B9BE04",
+      "directive_title": "Honor an explicit file format, or infer it from the filename",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "pixeltable-pixeltable",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B9BE04-honor-an-explicit-file-format-or-infer-i.md",
+      "staged_date": "2026-12-27"
+    },
+    {
+      "id": "CD-ZA1K",
+      "directive_title": "apply): keep the sign of `-$5` and `(£5)` in currencytonum",
+      "source_repo": "dathere-qsv-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZA1K-apply-keep-the-sign-of-5-and-5-in-currencytonum.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-27",
+      "domain_letter": "G"
     }
   ]
 }

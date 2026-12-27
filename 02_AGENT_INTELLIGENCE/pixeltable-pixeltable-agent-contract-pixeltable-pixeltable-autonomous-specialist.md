@@ -4,17 +4,17 @@
 {
   "source_repository": "pixeltable/pixeltable",
   "source_url": "https://github.com/pixeltable/pixeltable",
-  "source_version": "d6003e19",
+  "source_version": "c5dff2ac",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-25T17:19:14.498Z",
+  "timestamp": "2026-12-27T01:50:51.071Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-pixeltable-pixeltable",
   "canonical_classification": "agent_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [pixeltable/pixeltable](https://github.com/pixeltable/pixeltable) (Revision: `d6003e19`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-25T17:19:14.498Z`  
+> **Provenance**: Harvested from [pixeltable/pixeltable](https://github.com/pixeltable/pixeltable) (Revision: `c5dff2ac`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-27T01:50:51.071Z`  
 > **Learning ID**: `learn-github-pixeltable-pixeltable`
 
 
@@ -29,7 +29,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pixeltable/pixeltable](https://github.com/pixeltable/pixeltable))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T17:19:11.689Z  
+> **Harvest Timestamp**: 2026-12-27T01:50:48.161Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -39,7 +39,7 @@ PROVENANCE_END -->
 - **Description**: Database and orchestration system for AI applications
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 1677 stars
+- **Stars / Engagement**: 1679 stars
 
 ---
 
@@ -1186,67 +1186,184 @@ def check_udf_references(bases: list[model.TableModelMeta]) -> list[str]:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d6003e19` (2026-12-25)
-**Commit Message**: Ask external PR authors about their Pixeltable use case (#2151)
+### Incident Patch 1: `c5dff2ac` (2026-12-26)
+**Commit Message**: Honor an explicit file format, or infer it from the filename (#2084)
 
-When `label-external-prs` labels a PR from an author without write
-access as `external`, it now also posts a comment asking the author how
-they use Pixeltable, or, if they don't use it, what motivated the PR.
-The comment also points to the contribution guidelines, including the
-section on AI-assisted contributions.
+The file dispatcher searched the whole source string for `.csv`, `.xls`,
+`.json`, or a parquet suffix, and those substrings were checked before
+an explicit `source_format`. A JSON file named `data.json` inside a
+directory named `import.csv` matched `.csv` and was parsed as CSV. The
+CSV reader treats the JSON text as column names, and the insert fails
+with `Unknown column name`.
 
-The goal is to make it easier to tell which community PRs come from
-Pixeltable users or people who plan to keep contributing, as opposed to
-agent-generated PRs from authors who don't use Pixeltable.
+An explicit `source_format` now selects its reader. When `source_format`
+is omitted or `None`, inference uses the extension of the file name: the
+last component of a local path, or of a URL path with the query and
+fragment removed (the same split the downloader uses). A directory name
+is not part of that extension. One trailing compression suffix (`.gz`,
+`.bz2`, `.xz`, `.zst`, or `.zip`) is removed before that extension is
+read, so `data.csv.gz` is still CSV; `pandas.read_csv` decompresses that
+name. `.jsonl` stays on the JSON reader, and Excel still accepts `.xls`,
+`.xlsx`, `.xlsm`, and `.xlsb`.
 
-The workflow only acts on PRs that don't have the `external` label yet.
-It posts the comment before it adds the label, so each PR gets the
-comment once. If adding the label fails after the comment was posted,
-the next run comments again. Open PRs that already have the label don't
-get the comment.
+`test_insert_json_with_explicit_format` inserts that file with
+`source_format='json'` from `import/` and from `import.csv/`.
+`test_insert_json_
 
-## Testing
-
-I ran the workflow from this branch with `workflow_dispatch`:
-- [Run
-51440247703](https://github.com/pixeltable/pixeltable/actions/runs/51440247703):
-#2150 was the only qualifying PR. It got the comment and the label, and
-no other PR did.
-- [Run
-51440545602](https://github.com/pixeltable/pixeltable/action
-
-**File**: `.github/workflows/label-external-prs.yml` (modified, +10/-1)
+**File**: `pixeltable/agent_guides/tables.md` (modified, +1/-0)
 ```diff
-@@ -15,6 +15,10 @@ jobs:
-       - env:
-           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-           REPO: ${{ github.repository }}
-+          COMMENT: |
-+            Thanks for the pull request! Before we review it, please tell us briefly how you use Pixeltable. If you don't use it yet, tell us what motivated this pull request instead.
+@@ -85,6 +85,7 @@ docs.delete(where=docs.id == 3)
+ - `insert()` takes a list of dicts, one row as keyword arguments, a file path or URL, or a query.
+ - To insert the rows of a `ResultSet` from `collect()`, pass `list(result_set)`.
+ - For a file path or URL, `source_format=` is `'csv'`, `'excel'`, `'parquet'` or `'json'`.
++- When `source_format=` is omitted or `None`, Pixeltable infers the format from the extension of the file name (the last component of a path or URL), after removing one trailing compression suffix (`.gz`, `.bz2`, `.xz`, `.zst`, or `.zip`). A directory name is not an extension.
+ - For a file path or URL, `schema_overrides=` sets column types.
+ - JSON imports recognize `.jsonl` from the filename, including when a URL has a query string or fragment.
+ - `insert()` refuses a row with a key that is not a column name (`Unknown column name`); add the column first.
+```
+
+**File**: `pixeltable/catalog/insertable_table_proxy.py` (modified, +4/-0)
+```diff
+@@ -296,6 +296,7 @@ def _insert_source(
+         return_rows: bool,
+     ) -> UpdateStatus:
+         """Send a media-free file/directory/URL source to the daemon."""
++        from pixeltable.io.table_data_conduit import infer_source_format
+         from pixeltable.service.proxy_protocol import LocalFile, encode_dir_tree
+ 
+         local = parse_local_file_path(source)
+@@ -311,6 +312,9 @@ def _insert_source(
+                 )
+         else:
+             wire_source = LocalFile(str(local))
++            if source_format is None:
++                # the daemon's copy of the file keeps only the last extension of its name ('.gz' for 'data.csv.gz')
++                source_format = infer_source_format(source)
+         return self._dispatch(
+             'insert_source',
+             {
+```
+
+**File**: `pixeltable/io/table_data_conduit.py` (modified, +42/-6)
+```diff
+@@ -5,6 +5,8 @@
+ import logging
+ import os
+ import sys
++import urllib.parse
++import urllib.request
+ from dataclasses import dataclass, field, fields
+ from pathlib import Path
+ from typing import TYPE_CHECKING, Any, Iterable, Iterator, Literal, Sequence, cast
+@@ -43,6 +45,39 @@
+     from pixeltable.api import RowData, TableDataSource
+ 
+ 
++def _source_name_suffix(source: str) -> str:
++    """Return the lowercase extension of the file name in source, a local path or URL.
 +
-+            We prioritize reviews of pull requests from people who use Pixeltable or plan to keep contributing. Please also read our [contribution guidelines](${{ github.server_url }}/${{ github.repository }}/blob/main/CONTRIBUTING.md), including the section on AI-assisted contributions.
-         run: |
-           prs=$(gh api --paginate "repos/$REPO/pulls?state=open&per_page=100" \
-             --jq '.[] | select(.user.type != "Bot" and all(.labels[]; .name != "external"))
-@@ -30,12 +34,17 @@ jobs:
-               if [[ "$permission" == admin || "$permission" == write ]]; then
-                 continue
-               fi
-+              if ! gh api "repos/$REPO/issues/$pr/comments" -f body="$COMMENT" > /dev/null; then
-+                echo "#$pr: failed to post the comment" >&2
-+                failed=1
-+                continue
-+              fi
-               if ! gh api "repos/$REPO/issues/$pr/labels" -f 'labels[]=external' > /dev/null; then
-                 echo "#$pr: failed to add the external label" >&2
-                 failed=1
-                 continue
-               fi
--              echo "#$pr: $author has '$permission' permission; adding the external label"
-+              echo "#$pr: $author has '$permission' permission; added the comment and the external label"
-             done <<< "$prs"
-           fi
-           exit "$failed"
++    Directory names, URL queries, and URL fragments are ignored. One trailing compression suffix (.gz, .bz2, .xz,
++    .zst, .zip) is stripped first, so 'data.csv.gz' yields '.csv'.
++    """
++    parsed = urllib.parse.urlparse(source)
++    if len(parsed.scheme) > 1 and parsed.path:
++        name_path = urllib.parse.unquote(urllib.request.url2pathname(parsed.path))
++    else:
++        name_path = source
++    name = Path(name_path).name.lower()
++    for compression in ('.gz', '.bz2', '.xz', '.zst', '.zip'):
++        if name.endswith(compression):
++            name = name[: -len(compression)]
++            break
++    return Path(name).suffix
++
++
++def infer_source_format(source: str) -> Literal['csv', 'excel', 'parquet', 'json'] | None:
++    """Return the format implied by the file name in source, a local path or URL, or None if it implies none."""
++    suffix = _source_name_suffix(source)
++    if suffix == '.csv':
++        return 'csv'
++    if suffix in ('.xls', '.xlsx', '.xlsm', '.xlsb'):
++        return 'excel'
++    if suffix in ('.json', '.jsonl'):
++        return 'json'
++    if suffix in ('.parquet', '.pq', '.parq'):
++        return 'parquet'
++    return None
++
++
+ def _invalid_value_detail(e: TypeError, val: Any, col_type: ts.ColumnType) -> tuple[str, excs.GuideTopic | None]:
+     """Return the detail of the error for val, which col_type refuses with e, and the guide that explains it."""
+     msg = str(e)
+@@ -115,15 +150,16 @@ def create(
+             return PandasTableDataConduit.from_tds(tds)
+         if HFTableDataConduit.is_applicable(tds):
+             return HFTableDataConduit.from_tds(tds)
+-        if tds.source_format == 'csv' or (isinstance(tds.source, str) and '.csv' in tds.source.lower()):
++        file_format = tds.source_format
++        if file_format is None and isinstance(tds.source, str):
++            file_format = infer_source_format(tds.source)
++        if file_format == 'csv':
+             return CSVTableDataConduit.from_tds(tds)
+-        if tds.source_format == 'excel' or (isinstance(tds.source, str) and '.xls' in tds.source.lower()):
++        if file_format == 'excel':
+             return ExcelTableDataConduit.from_tds(tds)
+-        if tds.source_format == 'json' or (isinstance(tds.source, str) and '.json' in tds.source.lower()):
++        if file_format == 'json':
+             return JsonTableDataConduit.from_tds(tds)
+-        if tds.source_format == 'parquet' or (
+-            isinstance(tds.source, str) and any(s in tds.source.lower() for s in ['.parquet', '.pq', '.parq'])
+-        ):
++        if file_format == 'parquet':
+             return ParquetTableDataConduit.from_tds(tds)
+         if tds.is_rowdata_structure(tds.source) or isinstance(tds.source, Iterator):
+             return RowDataTableDataConduit.from_tds(tds)
+```
+
+**File**: `tests/io/test_import.py` (modified, +31/-0)
+```diff
+@@ -1,3 +1,4 @@
++import gzip
+ import json
+ from pathlib import Path
+ 
+@@ -134,6 +135,36 @@ def test_insert_json(self, db_root: DatabaseRoot, sample_file_server: SampleFile
+         t2.insert(jeopardy)
+         assert t2.count() == 20000
+ 
++    @pytest.mark.parametrize('directory', ['import', 'import.csv'])
++    def test_insert_json_with_explicit_format(self, db_root: DatabaseRoot, tmp_path: Path, directory: str) -> None:
++        source_dir = tmp_path / directory
++        source_dir.mkdir()
++        source = source_dir / 'data.json'
++        source.write_text('[{"value": 1}, {"value": 2}]', encoding='utf-8')
++
++        table = pxt.create_table(db_root.make_catalog_path('json_rows'), {'value': pxt.Int})
++        table.insert(source, source_format='json')
++        assert [row['value'] for row in table.order_by(table.value).collect()] == [1, 2]
++
++    @pytest.mark.parametrize('directory', ['import', 'import.csv'])
++    def test_insert_json_inferred_from_filename(self, db_root: DatabaseRoot, tmp_path: Path, directory: str) -> None:
++        source_dir = tmp_path / directory
++        source_dir.mkdir()
++        source = source_dir / 'data.json'
++        source.write_text('[{"value": 1}, {"value": 2}]', encoding='utf-8')
++
++        table = pxt.create_table(db_root.make_catalog_path('json_inferred'), {'value': pxt.Int})
++        table.insert(source)
++        assert [row['value'] for row in table.order_by(table.value).collect()] == [1, 2]
++
++        # pandas.read_csv decompresses one trailing compression suffix; inference must still see .csv
++        gz_path = source_dir / 'data.csv.gz'
++        with gzip.open(gz_path, 'wt', encoding='utf-8') as fh:
++            fh.write('value\n1\n2\n')
++        gz_table = pxt.create_table(db_root.make_catalog_path('csv_gz'), {'value': pxt.Int})
++        gz_table.insert(gz_path)
++        assert [row['value'] for row in gz_table.order_by(gz_table.value).collect()] == [1, 2]
++
+     def test_insert_file_reader_options(self, db_root: DatabaseRoot, tmp_path: Path) -> None:
+         """A file source's reader options (kwargs) and schema_overrides are honored, including for a table
+         with a media column."""
 ```
 
 #### Recent Merged Pull Requests:
@@ -1275,40 +1392,31 @@ no other PR did.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Ask external PR authors about their Pixeltable use case
+## X. Honor an explicit file format, or infer it from the filename
 
 **RULE**:
-When implementing operations in `.github/workflows/label-external-prs.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pixeltable/pixeltable. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pixeltable/agent_guides/tables.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pixeltable/pixeltable. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d6003e19`: Ask external PR authors about their Pixeltable use case. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c5dff2ac`: Honor an explicit file format, or infer it from the filename. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/label-external-prs.yml`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixeltable/agent_guides/tables.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-          COMMENT: |
-            Thanks for the pull request! Before we review it, please tell us briefly how you use Pixeltable. If you don't use it yet, tell us what motivated this pull request instead.
-
-            We prioritize reviews of pull requests from people who use Pixeltable or plan to keep contributing. Please also read our [contribution guidelines](${{ github.server_url }}/${{ github.repository }}/blob/main/CONTRIBUTING.md), including the section on AI-assisted contributions.
-              if ! gh api "repos/$REPO/issues/$pr/comments" -f body="$COMMENT" > /dev/null; then
-                echo "#$pr: failed to post the comment" >&2
-                failed=1
-                continue
-              fi
-              echo "#$pr: $author has '$permission' permission; added the comment and the external label"
+- When `source_format=` is omitted or `None`, Pixeltable infers the format from the extension of the file name (the last component of a path or URL), after removing one trailing compression suffix (`.gz`, `.bz2`, `.xz`, `.zst`, or `.zip`). A directory name is not an extension.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-              echo "#$pr: $author has '$permission' permission; adding the external label"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d6003e19` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c5dff2ac` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

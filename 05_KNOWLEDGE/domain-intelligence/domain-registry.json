@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-27T01:34:46.343Z",
+  "last_updated": "2026-12-27T01:51:04.560Z",
   "total_records": 4871,
   "domains": {
     "A": {
@@ -14052,8 +14052,8 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/MiniMax-H3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-minimax-h3-research-knowledge-intelligence-comfy-org-minimax-h3-cor.md",
       "repository": "Comfy-Org/MiniMax-H3",
-      "content_hash": "52bb198807a3c4361e541e13b11ba640f3684c0c7b33862bdccaf034f5dfdd2d",
-      "created_at": "2026-12-24T05:16:38.062Z"
+      "content_hash": "c78e19f0fc666de761780a70223d99452d0605ea14164584be5fed5f7b617e61",
+      "created_at": "2026-12-27T01:50:36.364Z"
     },
     "domain_intelligence-research-knowledge-intelligence-vercel-labs-agent-desktop-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-vercel-labs-agent-desktop-core-invariants",
@@ -14130,8 +14130,8 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-minimax-h3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-minimax-h3-learnings-research-knowledge-intelligence-hf-comfy-org-m.md",
       "repository": "hf-comfy-org-minimax-h3-learnings",
-      "content_hash": "a6be3f86c453d3781f2eebdc8e1a77b78803fbcab073d4d15b17955148485b89",
-      "created_at": "2026-12-24T05:16:58.340Z"
+      "content_hash": "f7880e33944c2f4e2197644d7375293e1af4405197aa902516f22655fbdcdcc2",
+      "created_at": "2026-12-27T01:50:57.861Z"
     },
     "domain_intelligence-quality-verification-intelligence-nginx-kubernetes-ingress-learnings-core-invari": {
       "record_id": "domain_intelligence-quality-verification-intelligence-nginx-kubernetes-ingress-learnings-core-invari",
@@ -14928,8 +14928,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "bcad2663fd20790ed77584a46efd03774495a8aa535d5e131d1caa0b141daa73",
-      "created_at": "2026-12-26T19:18:03.119Z"
+      "content_hash": "e09d886ce8aeeb68a046dfaacfbd93c6cda03425f3bab173d79eca7187c3661f",
+      "created_at": "2026-12-27T01:50:53.473Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -14997,8 +14997,8 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-learnings-architecture-intelligence-dathere-qsv-learnings-core-invar.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "7b3d4cb7a00d6d9c09d2f000d72a28ab0f5a673ef4a209aeaf7077da73a56300",
-      "created_at": "2026-12-26T02:30:20.685Z"
+      "content_hash": "edc19fe1e169bd70b4f9107871f665d22cc811549cd9f9e314565afc683ee440",
+      "created_at": "2026-12-27T01:51:04.560Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants",
@@ -24780,8 +24780,8 @@
       "title": "Content & Information Intelligence: pixeltable/pixeltable Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pixeltable-pixeltable-content-information-intelligence-pixeltable-pixeltable-cor.md",
       "repository": "pixeltable/pixeltable",
-      "content_hash": "2dadde5feddf4abd89d99b8c4aa40070d52ad4ab2f30943b0f15c3719c4c5979",
-      "created_at": "2026-12-25T17:19:14.989Z"
+      "content_hash": "cfc12c535bccf376cbe22bd48113bb85d7a1707a8d35dae1ce54dde8463214ac",
+      "created_at": "2026-12-27T01:50:51.558Z"
     },
     "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-learnings-core-invariants",
@@ -24789,8 +24789,8 @@
       "title": "Content & Information Intelligence: pixeltable-pixeltable-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pixeltable-pixeltable-learnings-content-information-intelligence-pixeltable-pixe.md",
       "repository": "pixeltable-pixeltable-learnings",
-      "content_hash": "0007d55120628c343f1f45b0d7c36b4eb74049f71857d1116acbaee09aa48ec2",
-      "created_at": "2026-12-25T17:19:26.645Z"
+      "content_hash": "63b08aa0bcf4e9f70981c382552278b593948ed69511bb3a18bc0c7acd560865",
+      "created_at": "2026-12-27T01:50:59.966Z"
     },
     "domain_intelligence-research-knowledge-intelligence-atomicchat-deepseek-v4-1-flash-1017-uncensored-g": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-atomicchat-deepseek-v4-1-flash-1017-uncensored-g",
