@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T00:51:27.184Z",
+  "last_updated": "2026-12-27T01:05:01.447Z",
   "directives": [
     {
       "id": "CD-001",
@@ -185861,11 +185861,11 @@
       "staged_date": "2026-12-24"
     },
     {
-      "id": "CD-UM34",
+      "id": "CD-C2DI",
       "directive_title": "agent): avoid panicking design-system timer outside tokio time driver",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-UM34-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-C2DI-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-27",
@@ -194427,6 +194427,35 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-1FCD37-agent-avoid-panicking-design-system-time.md",
+      "staged_date": "2026-12-27"
+    },
+    {
+      "id": "CD-C0RR",
+      "directive_title": "ollama function calls",
+      "source_repo": "llphant-llphant-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-C0RR-ollama-function-calls.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-27",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-666DDF",
+      "directive_title": "ollama function calls",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "llphant-llphant",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-666DDF-ollama-function-calls.md",
+      "staged_date": "2026-12-27"
+    },
+    {
+      "id": "CD-REV-D8CC8E",
+      "directive_title": "agent): avoid panicking design-system timer outside tokio time driver",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D8CC8E-agent-avoid-panicking-design-system-time.md",
       "staged_date": "2026-12-27"
     }
   ]

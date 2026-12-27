@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-27T00:51:10.763Z",
+  "last_updated": "2026-12-27T01:04:53.940Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -950,14 +950,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-qwen-qwen3-0-6b",
-      "content_hash": "37bc0f4d637abed104d57ac4f97c5aab5b0edd01a9a067d40d8636b2329fa5cd",
-      "verified_at": "2026-12-24T04:32:24.364Z",
+      "content_hash": "d73752f55ea2347da56d7bde38c9d99dd0c28779cadb7809e6d4cc23c908f121",
+      "verified_at": "2026-12-27T01:04:38.819Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T04:32:24.364Z"
+      "last_updated": "2026-12-27T01:04:38.819Z"
     },
     "google-t5/t5-small": {
       "repository": "google-t5/t5-small",
@@ -5421,14 +5421,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-llphant-llphant",
-      "content_hash": "4ffab0e429c8d73f7dfcd8a6fcb73a5e670a0e9c102c53d1c70682ffeb16e496",
-      "verified_at": "2026-12-25T15:57:54.799Z",
+      "content_hash": "c4012d1e4589d3990ec04ba6a3d07d0c0976ffbc50708c3097b61953976e2e75",
+      "verified_at": "2026-12-27T01:04:53.939Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T15:57:54.799Z"
+      "last_updated": "2026-12-27T01:04:53.939Z"
     },
     "ant-design/pro-components": {
       "repository": "ant-design/pro-components",

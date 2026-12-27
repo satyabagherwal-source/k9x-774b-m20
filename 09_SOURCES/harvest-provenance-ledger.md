@@ -22123,3 +22123,5 @@ Every entry in this ledger must capture:
 | `learn-github-dosco-deeporg` | `https://github.com/dosco/graphjin` | `4305f04a` | Multi-dimensional audit evidence | 2026-12-27T00:21:12.554Z |
 | `learn-huggingface-google-bert-bert-base-uncased` | `https://huggingface.co/google-bert/bert-base-uncased` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-27T00:37:09.954Z |
 | `learn-huggingface-baai-bge-m3` | `https://huggingface.co/BAAI/bge-m3` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-27T00:51:10.750Z |
+| `learn-huggingface-qwen-qwen3-0-6b` | `https://huggingface.co/Qwen/Qwen3-0.6B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-27T01:04:38.810Z |
+| `learn-github-llphant-llphant` | `https://github.com/LLPhant/LLPhant` | `6ef54781` | Multi-dimensional audit evidence | 2026-12-27T01:04:53.930Z |

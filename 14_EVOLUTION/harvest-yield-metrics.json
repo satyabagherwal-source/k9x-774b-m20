@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T00:51:10.758Z",
-  "total_cycles_completed": 20717,
-  "total_learnings_persisted": 20717,
-  "total_rules_promoted": 17410,
+  "last_updated": "2026-12-27T01:04:53.937Z",
+  "total_cycles_completed": 20719,
+  "total_learnings_persisted": 20719,
+  "total_rules_promoted": 17411,
   "history": [
-    {
-      "timestamp": "2026-12-25T19:47:51.811Z",
-      "repository": "bee-san/Ciphey",
-      "learningId": "learn-github-bee-san-ciphey",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-25T19:47:55.006Z",
-      "repository": "typedb/typedb",
-      "learningId": "learn-github-typedb-typedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-25T19:47:56.670Z",
       "repository": "dathere/qsv",
@@ -1403,6 +1389,20 @@
       "repository": "BAAI/bge-m3",
       "learningId": "learn-huggingface-baai-bge-m3",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T01:04:38.816Z",
+      "repository": "Qwen/Qwen3-0.6B",
+      "learningId": "learn-huggingface-qwen-qwen3-0-6b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T01:04:53.937Z",
+      "repository": "LLPhant/LLPhant",
+      "learningId": "learn-github-llphant-llphant",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

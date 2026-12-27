@@ -745,8 +745,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen3-0.6B",
     "sourceVersion": "hf-qwen-qwen3-0.6b",
     "license": "Open-Source",
-    "contentHash": "37bc0f4d637abed104d57ac4f97c5aab5b0edd01a9a067d40d8636b2329fa5cd",
-    "lastHarvestedAt": "2026-12-24T04:32:24.356Z",
+    "contentHash": "d73752f55ea2347da56d7bde38c9d99dd0c28779cadb7809e6d4cc23c908f121",
+    "lastHarvestedAt": "2026-12-27T01:04:38.810Z",
     "learningId": "learn-huggingface-qwen-qwen3-0-6b"
   },
   "hf-google-t5-t5-small": {
@@ -3533,10 +3533,10 @@
     "repository": "LLPhant/LLPhant",
     "platform": "github",
     "sourceUrl": "https://github.com/LLPhant/LLPhant",
-    "sourceVersion": "a9f21806",
+    "sourceVersion": "6ef54781",
     "license": "MIT",
-    "contentHash": "4ffab0e429c8d73f7dfcd8a6fcb73a5e670a0e9c102c53d1c70682ffeb16e496",
-    "lastHarvestedAt": "2026-12-25T15:57:54.788Z",
+    "contentHash": "c4012d1e4589d3990ec04ba6a3d07d0c0976ffbc50708c3097b61953976e2e75",
+    "lastHarvestedAt": "2026-12-27T01:04:53.930Z",
     "learningId": "learn-github-llphant-llphant"
   },
   "ant-design-pro-components": {

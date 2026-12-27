@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-27T00:51:28.148Z",
+  "last_updated": "2026-12-27T01:05:02.139Z",
   "total_verified_learnings": 9426,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41439,
+  "total_items": 41441,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "5bd9a8c4f5cfa16db58ebffd140410152448d48debb6210ba568491a57cab1b0",
+      "content_hash": "57ce17d371bb52d74504fe90d529e8959d43d9288a414ded822f6a07e361cae5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T00:51:28.148Z"
+      "persisted_at": "2026-12-27T01:05:02.139Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -220447,7 +220447,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Qwen/Qwen3-0.6B",
       "source_version": "hf-qwen-qwen3-0.6b",
-      "content_hash": "37bc0f4d637abed104d57ac4f97c5aab5b0edd01a9a067d40d8636b2329fa5cd",
+      "content_hash": "d73752f55ea2347da56d7bde38c9d99dd0c28779cadb7809e6d4cc23c908f121",
       "dossier_path": "07_PROJECT_LEARNING/hf-qwen-qwen3-0.6b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-qwen-qwen3-0.6b-learnings.md",
       "promoted_rules": [
@@ -220472,7 +220472,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T04:32:23.918Z",
+      "verified_at": "2026-12-27T01:04:38.394Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220489,9 +220489,9 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-0.6B Core Invariants",
       "repository": "Qwen/Qwen3-0.6B",
       "source_version": "hf-qwen-qwen3-0.6b",
-      "content_hash": "7e1d4ed6be27425152120cfe633f30850ac115ec8eac14bec91cc587282c0a51",
+      "content_hash": "737253d45ad7f6f190d653b912e4217b39b69b26c0b3aa31c47c42e64d9d3eab",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T04:32:24.727Z"
+      "persisted_at": "2026-12-27T01:04:39.211Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-0-6b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-0-6b-learnings-core-invariants",
@@ -220501,9 +220501,9 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-0.6b-learnings Core Invariants",
       "repository": "hf-qwen-qwen3-0.6b-learnings",
       "source_version": "HEAD",
-      "content_hash": "32299650e189ed6a431e67bf64ff451ba00becd35a4b97078ec972360a8b69b2",
+      "content_hash": "992dec53e5d9fdd90ae9b83b2019502b40c611376c0b9523a0762ec74e5d0276",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T04:32:45.112Z"
+      "persisted_at": "2026-12-27T01:04:58.456Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotronlabs-re-use": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotronlabs-re-use",
@@ -270076,8 +270076,8 @@
       "slug": "llphant-llphant",
       "platform": "github",
       "source_url": "https://github.com/LLPhant/LLPhant",
-      "source_version": "a9f21806",
-      "content_hash": "4ffab0e429c8d73f7dfcd8a6fcb73a5e670a0e9c102c53d1c70682ffeb16e496",
+      "source_version": "6ef54781",
+      "content_hash": "c4012d1e4589d3990ec04ba6a3d07d0c0976ffbc50708c3097b61953976e2e75",
       "dossier_path": "07_PROJECT_LEARNING/llphant-llphant-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/llphant-llphant-learnings.md",
       "promoted_rules": [
@@ -270095,6 +270095,11 @@
           "number": 15936,
           "title": "RedisVectorStoreTest.php",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16097,
+          "title": "ollama function calls",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -270102,7 +270107,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T15:57:54.204Z",
+      "verified_at": "2026-12-27T01:04:53.461Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -270144,10 +270149,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-llphant-llphant-architecture-intelligence-llphant-llphant-core-invariants.md",
       "title": "Architecture Intelligence: LLPhant/LLPhant Core Invariants",
       "repository": "LLPhant/LLPhant",
-      "source_version": "a9f21806",
-      "content_hash": "090f456cc041631772a01bbc04f42d3414780c84a88d2ae2ebd81fa3c55f11dc",
+      "source_version": "6ef54781",
+      "content_hash": "5eb274ec66bfeba4178b8ec1e77206a5a38e67f6363afaf599aa98212207b188",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T15:57:55.766Z"
+      "persisted_at": "2026-12-27T01:04:54.654Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-llphant-llphant": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-llphant-llphant",
@@ -270156,10 +270161,10 @@
       "relative_path": "08_VERIFICATION/llphant-llphant-verification-protocol-empirical-defect-shield-for-llphant-llphan.md",
       "title": "Verification Protocol: Empirical Defect Shield for LLPhant/LLPhant",
       "repository": "LLPhant/LLPhant",
-      "source_version": "a9f21806",
-      "content_hash": "cd3c78cc6f461c070da19063e037e377f50365f689ff42dd10ea19167b1d7c37",
+      "source_version": "6ef54781",
+      "content_hash": "776492d45b8de0bda219c033a098dbfa84e4c3f99cbe76e75a4362dfc22b35e3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T15:57:56.208Z"
+      "persisted_at": "2026-12-27T01:04:54.963Z"
     },
     "domain_intelligence-architecture-intelligence-llphant-llphant-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-llphant-llphant-learnings-core-invariants",
@@ -270169,9 +270174,9 @@
       "title": "Architecture Intelligence: llphant-llphant-learnings Core Invariants",
       "repository": "llphant-llphant-learnings",
       "source_version": "HEAD",
-      "content_hash": "87a683598e5805502a40ae97c9067baa74bcd0e37b06c1f5077867e9bfe78b12",
+      "content_hash": "93900d679b3ba41a34dfae363531389afb7a369b6012a22ffe7dc52479f1828b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T15:58:57.356Z"
+      "persisted_at": "2026-12-27T01:04:59.750Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-llphant-llphant-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-llphant-llphant-learnings",
@@ -270181,9 +270186,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for llphant-llphant-learnings",
       "repository": "llphant-llphant-learnings",
       "source_version": "HEAD",
-      "content_hash": "32ab8f24f80fc41b440b666948666d03a9e22dec93734aaf660a0b1e1bc596be",
+      "content_hash": "02c24d1633655bf04bd3efac6d297ed73cb90d69c48d87c7f966901882f925e4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T15:58:57.794Z"
+      "persisted_at": "2026-12-27T01:05:00.065Z"
     },
     "learn-huggingface-diffuspace-clover-35b-a3b-preview": {
       "learning_id": "learn-huggingface-diffuspace-clover-35b-a3b-preview",
@@ -570267,13 +570272,13 @@
       "item_id": "candidate_directive-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-UM34-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-C2DI-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
       "title": "agent): avoid panicking design-system timer outside tokio time driver",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "c6c6d8e33922e998418d0dd8dae8ffe39d3c9ee9d175eea4d4d1700903ae2c68",
+      "content_hash": "e0ed8c3decc4b3340b2e376db3b5981b889d697b5e6d16c87dc178a4f05bcb90",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T00:51:27.184Z"
+      "persisted_at": "2026-12-27T01:05:01.447Z"
     },
     "domain_intelligence-quality-verification-intelligence-zseven-w-openpencil-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-zseven-w-openpencil-learnings-core-invariants",
@@ -570283,9 +570288,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "342ac1e7c5e25ce6a33c50f497fbc93b9d27cea5c1821c240281de581e6022f7",
+      "content_hash": "edb4df27b2f9b80732c986466163d5cf4c0ba5408a82071e644078d1c83459d2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T00:51:27.693Z"
+      "persisted_at": "2026-12-27T01:05:01.823Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -583910,6 +583915,32 @@
       "content_hash": "6e5190774f5b7ce95517e6885bd830b19e34f86a7cbaeda2edd89eb4010c4678",
       "domain_letter": "B",
       "persisted_at": "2026-12-27T00:21:19.587Z"
+    },
+    "rule-16097": {
+      "learning_id": "rule-16097",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16097,
+      "title": "ollama function calls",
+      "source_url": "https://github.com/LLPhant/LLPhant",
+      "source_version": "6ef54781",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-27T01:04:53.461Z"
+    },
+    "candidate_directive-ollama-function-calls": {
+      "item_id": "candidate_directive-ollama-function-calls",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-C0RR-ollama-function-calls.md",
+      "title": "ollama function calls",
+      "repository": "llphant-llphant-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bf408dcde88587cf94e5a73b9a33d9c6b9a1de91d4d8a0a495d59c6fda665573",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-27T01:04:59.367Z"
     }
   },
   "ai-builder-brain": {

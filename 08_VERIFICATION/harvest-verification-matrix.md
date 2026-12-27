@@ -22090,3 +22090,5 @@
 | `CYCLE-20261227-RPWJ` | `2026-12-27T00:21:12.547Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16096` | Yes (`5a36313c...`) |
 | `CYCLE-20261227-C8MZ` | `2026-12-27T00:37:09.947Z` | `google-bert/bert-base-uncased` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-bert-bert-base-uncased-learnings.md` | Yes (`0e0cb329...`) |
 | `CYCLE-20261227-U9EG` | `2026-12-27T00:51:10.744Z` | `BAAI/bge-m3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-m3-learnings.md` | Yes (`6063d358...`) |
+| `CYCLE-20261227-BKWJ` | `2026-12-27T01:04:38.803Z` | `Qwen/Qwen3-0.6B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-0.6b-learnings.md` | Yes (`d73752f5...`) |
+| `CYCLE-20261227-BWKK` | `2026-12-27T01:04:53.924Z` | `LLPhant/LLPhant` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16097` | Yes (`c4012d1e...`) |
