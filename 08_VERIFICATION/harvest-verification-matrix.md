@@ -22176,3 +22176,6 @@
 | `CYCLE-20261227-W54J` | `2026-12-27T10:40:30.451Z` | `sentence-transformers/all-mpnet-base-v2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sentence-transformers-all-mpnet-base-v2-learnings.md` | Yes (`f6a83da6...`) |
 | `CYCLE-20261227-WGYV` | `2026-12-27T10:40:45.799Z` | `Xudong-Huang/may` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/xudong-huang-may-learnings.md` | Yes (`b70b36f2...`) |
 | `CYCLE-20261227-WNO3` | `2026-12-27T10:40:54.483Z` | `octodns/octodns` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16146` | Yes (`e73176d4...`) |
+| `CYCLE-20261227-VARA` | `2026-12-27T11:07:50.710Z` | `BAAI/bge-reranker-v2-m3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-reranker-v2-m3-learnings.md` | Yes (`279ce160...`) |
+| `CYCLE-20261227-VPEA` | `2026-12-27T11:08:09.682Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16147` | Yes (`c097b3fe...`) |
+| `CYCLE-20261227-WN19` | `2026-12-27T11:08:53.277Z` | `StarRocks/starrocks` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16148` | Yes (`2a56b21b...`) |

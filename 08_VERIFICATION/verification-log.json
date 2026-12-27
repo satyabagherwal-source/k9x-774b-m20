@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261224-UQYZ",
-    "timestamp": "2026-12-24T18:16:18.443Z",
-    "repository": "rook/rook",
-    "learningId": "learn-github-rook-rook",
-    "contentHash": "9c48830647dd5f27a788448fd0a2d5ece7601875589a516680cf7c007aea9ecb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-USMV",
-    "timestamp": "2026-12-24T18:16:20.599Z",
-    "repository": "bee-san/Ciphey",
-    "learningId": "learn-github-bee-san-ciphey",
-    "contentHash": "c8fe6f62e97e4399c69d9dd34d03ff1a2bcf26d9b3a33fe0f6edc7d360ab850b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-FB7P",
-    "timestamp": "2026-12-24T18:32:17.797Z",
-    "repository": "google/gemma-4-31B-it",
-    "learningId": "learn-huggingface-google-gemma-4-31b-it",
-    "contentHash": "196052ae241379d4feadbc8aea37d8c68ed048325e3aa2425d22f585469b997e",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261224-1AD0",
     "timestamp": "2026-12-24T18:49:23.124Z",
     "repository": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
@@ -7490,6 +7445,51 @@
     "repository": "octodns/octodns",
     "learningId": "learn-github-octodns-octodns",
     "contentHash": "e73176d490ea0b785cea4b497e3457e52294459ee379cccec92054d850cacc4e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-VARA",
+    "timestamp": "2026-12-27T11:07:50.710Z",
+    "repository": "BAAI/bge-reranker-v2-m3",
+    "learningId": "learn-huggingface-baai-bge-reranker-v2-m3",
+    "contentHash": "279ce16082e5d20c668436551c69a68b1c7336ce334143b9783c99513cfe6138",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-VPEA",
+    "timestamp": "2026-12-27T11:08:09.682Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "c097b3feb7c060e74a2b54a828e428e7e53bf35b340a509d35d1329b7e2dcea2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-WN19",
+    "timestamp": "2026-12-27T11:08:53.277Z",
+    "repository": "StarRocks/starrocks",
+    "learningId": "learn-github-starrocks-starrocks",
+    "contentHash": "2a56b21b117f1f7e7dd60372023c6ab509c939d830c6eec36d15e29552fe7513",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

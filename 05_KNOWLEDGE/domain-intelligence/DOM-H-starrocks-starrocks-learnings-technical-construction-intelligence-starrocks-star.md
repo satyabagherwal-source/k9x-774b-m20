@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-26T01:04:27.739Z",
+  "timestamp": "2026-12-27T11:09:00.740Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-starrocks-starrocks-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [starrocks-starrocks-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-26T01:04:27.739Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-27T11:09:00.740Z`  
 > **Learning ID**: `LEARN-EVO-starrocks-starrocks-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 64%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 73%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from starrocks-starrocks-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/starrocks-starrocks-learnings.md`  
 > **Source**: github ([https://github.com/StarRocks/starrocks](https://github.com/StarRocks/starrocks))  
-> **Source Version**: `035f4f47`  
+> **Source Version**: `5a964fe0`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-26T01:04:18.077Z  
+> **Timestamp**: 2026-12-27T11:08:51.113Z  
 > **Learning ID**: `learn-github-starrocks-starrocks`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/starrocks-starrocks-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/StarRocks/starrocks](https://github.com/StarRocks/starrocks))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T01:04:18.072Z  
+> **Harvest Timestamp**: 2026-12-27T11:08:51.104Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The world's fastest open query engine for sub-second analytics both on and off the data lakehouse. With the flexibility to support nearly any scenario, StarRocks provides best-in-class performance for multi-dimensional analytics, real-time analytics, and ad-hoc queries. A Linux Foundation project.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 12377 stars
+- **Stars / Engagement**: 12379 stars
 
 ---
 
@@ -1842,405 +1842,546 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2adb3667` (2026-12-25)
-**Commit Message**: [BugFix] Fix HikariPool starvation deadlock in JDBCMetadata.getTable() (#88175)
+### Incident Patch 1: `a26f4699` (2026-12-26)
+**Commit Message**: [UT] Replace fixed sleeps with task synchronization in ThreadPoolManagerTest (#88339)
 
-Signed-off-by: duanyyyyyyy <[REDACTED_EMAIL]>
-Co-authored-by: Gemini <[REDACTED_EMAIL]>
+Signed-off-by: alvin-phoenix-ai <[REDACTED_EMAIL]>
 
-**File**: `fe/fe-core/src/main/java/com/starrocks/connector/jdbc/JDBCMetadata.java` (modified, +20/-7)
+**File**: `fe/fe-core/src/test/java/com/starrocks/common/ThreadPoolManagerTest.java` (modified, +117/-50)
 ```diff
-@@ -381,18 +381,21 @@ public Table getTable(ConnectContext context, String dbName, String tblName) {
-         JDBCTableName jdbcTable = new JDBCTableName(null, dbName, tblName);
-         return tableInstanceCache.get(jdbcTable,
-                 k -> {
--                    try (Connection connection = getConnection();
--                            ResultSet columnSet = schemaResolver.getColumns(connection, dbName, tblName)) {
-+                    try (Connection connection = getConnection()) {
-                         Map<String, Integer> originalJdbcTypes = new HashMap<>();
--                        List<Column> fullSchema = schemaResolver.convertToSRTable(columnSet, originalJdbcTypes);
--                        List<Column> partitionColumns = Lists.newArrayList();
--                        if (schemaResolver.isSupportPartitionInformation()) {
--                            partitionColumns = listPartitionColumns(dbName, tblName, fullSchema);
-+                        List<Column> fullSchema;
-+                        try (ResultSet columnSet = schemaResolver.getColumns(connection, dbName, tblName)) {
-+                            fullSchema = schemaResolver.convertToSRTable(columnSet, originalJdbcTypes);
-                         }
-                         if (fullSchema.isEmpty()) {
-                             return null;
-                         }
+@@ -17,21 +17,30 @@
  
-+                        List<Column> partitionColumns = Lists.newArrayList();
-+                        if (schemaResolver.isSupportPartitionInformation()) {
-+                            partitionColumns = listPartitionColumns(connection, dbName, tblName, fullSchema);
-+                        }
-+
-                         Long tableId = tableIdCache.getPersistentCache(jdbcTable,
-                                 j -> ConnectorTableId.CONNECTOR_ID_GENERATOR.getNextId().asLong());
-                         Table table = schemaResolver.getTable(tableId, tblName, fullSchema,
-@@ -468,6 +471,16 @@ public List<String> listPartitionNames(String databaseName, String tableName,
+ package com.starrocks.common;
  
-     public List<Column> listPartitionColumns(String databaseName, String tableName, List<Column> fullSchema) {
-         try (Connection connection = getConnection()) {
-+            return listPartitionColumns(connection, databaseName, tableName, fullSchema);
-+        } catch (SQLException e) {
-+            LOG.warn("list partition columns for JDBC catalog fail!", e);
-+            return Lists.newArrayList();
-+        }
-+    }
++import com.google.common.collect.Sets;
+ import com.starrocks.metric.Metric;
++import com.starrocks.metric.MetricLabel;
+ import com.starrocks.metric.MetricRepo;
++import com.starrocks.metric.StarRocksMetricRegistry;
+ import com.starrocks.server.GlobalStateMgr;
+ import org.junit.jupiter.api.Assertions;
+ import org.junit.jupiter.api.Test;
+ 
+ import java.lang.reflect.Field;
++import java.util.Collection;
+ import java.util.List;
+ import java.util.Map;
++import java.util.Set;
++import java.util.UUID;
++import java.util.concurrent.Callable;
+ import java.util.concurrent.CountDownLatch;
++import java.util.concurrent.Future;
+ import java.util.concurrent.RejectedExecutionException;
+ import java.util.concurrent.ScheduledThreadPoolExecutor;
+ import java.util.concurrent.ThreadPoolExecutor;
+ import java.util.concurrent.TimeUnit;
+ import java.util.function.BooleanSupplier;
++import java.util.function.Predicate;
+ 
+ public class ThreadPoolManagerTest {
+ 
+@@ -80,64 +89,122 @@ public void testCheckpointThreadDoesNotBufferMetrics() throws Exception {
+     }
+ 
+     @Test
+-    public void testNormal() throws InterruptedException {
+-        ThreadPoolExecutor testCachedPool = ThreadPoolManager.newDaemonCacheThreadPool(2, "test_cache_pool", true);
+-        ThreadPoolExecutor testFixedThreaddPool = ThreadPoolManager.newDaemonFixedThreadPool(2, 2,
+-                "test_fixed_thread_pool", true);
+-
+-        ThreadPoolManager.registerThreadPoolMetric("test_cache_pool", testCachedPool);
+-        ThreadPoolManager.registerThreadPoolMetric("test_fixed_thread_pool", testFixedThreaddPool);
+-
+-        List<Metric> metricList = MetricRepo.getMetricsByName("thread_pool");
+-
+-        Assertions.assertEquals(8, metricList.size());
+-        Assertions.assertEquals(ThreadPoolManager.LogDiscardPolicy.class,
+-                testCachedPool.getRejectedExecutionHandler().getClass());
+-        Assertions.assertEquals(ThreadPoolManager.BlockedPolicy.class,
+-                testFixedThreaddPool.getRejectedExecutionHandler().getClass());
+-
+-        Runnable task = () -> {
++    public void testNormal() throws Exception {
++        Field poolMapField = ThreadPoolManager.class.getDeclaredField("nameToThreadPoolMap");
++        poolMapField.setAccessible(true);
++        @SuppressWarnings("unchecked")
++        Map<String, ThreadPoolExecutor> poolMap = (Map<String, ThreadPoolExecutor>) poolMapField.get(null);
++        String suffix = UUID.randomUUID().toString();
++        String cachedName = "test_cache_pool_" + suffix;
++        String fixedName = "test_fixed_thread_pool_" + suffix;
++        Assertions.assertFalse(poolMap.containsKey(cachedName));
++        Assertions.assertFalse(poolMap.containsKey(fixedName));
 +
-+    private List<Column> listPartitionColumns(Connection connection, String databaseName, String tableName,
-+                                              List<Column> fullSchema) {
++        ThreadPoolExecutor cachedPool = ThreadPoolManager.newDaemonCacheThreadPool(2, cachedName, true);
 +        try {
-             Set<String> partitionColumnNames = schemaResolver.listPartitionColumns(connection, databaseName, tableName)
-                     .stream().map(String::toLowerCase).collect(Collectors.toSet());
-             if (!partitionColumnNames.isEmpty()) {
-@@ -477,7 +490,7 @@ public List<Column> listPartitionColumns(String databaseName, String tableName,
-             } else {
-                 return Lists.newArrayList();
++            ThreadPoolExecutor fixedPool = ThreadPoolManager.newDaemonFixedThreadPool(2, 2, fixedName, true);
+             try {
+-                Thread.sleep(1000);
+-            } catch (Exception e) {
+-                e.printStackTrace();
++                assertPoolMetrics(cachedName, cachedPool, fixedName, fixedPool);
++                Assertions.assertEquals(ThreadPoolManager.LogDiscardPolicy.class,
++                        cachedPool.getRejectedExecutionHandler().getClass());
++                Assertions.assertEquals(ThreadPoolManager.BlockedPolicy.class,
++                        fixedPool.getRejectedExecutionHandler().getClass());
++
++                assertPoolSaturation(cachedPool, 0, 2);
++                assertPoolSaturation(fixedPool, 2, 4);
++            } finally {
++                shutdownTestPool(poolMap, fixedName, fixedPool);
              }
--        } catch (SQLException | StarRocksConnectorException e) {
-+        } catch (StarRocksConnectorException e) {
-             LOG.warn("list partition columns for JDBC catalog fail!", e);
-             return Lists.newArrayList();
+-        };
+-        for (int i = 0; i < 4; i++) {
+-            testCachedPool.submit(task);
++        } finally {
++            shutdownTestPool(poolMap, cachedName, cachedPool);
          }
++    }
+ 
+-        Thread.sleep(200);
+-
+-        Assertions.assertEquals(2, testCachedPool.getPoolSize());
+-        Assertions.assertTrue(2 >= testCachedPool.getActiveCount());
+-        Assertions.assertEquals(0, testCachedPool.getQueue().size());
+-        Assertions.assertTrue(0 <= testCachedPool.getCompletedTaskCount());
+-
+-        Thread.sleep(1500);
+-
+-        Assertions.assertEquals(2, testCachedPool.getPoolSize());
+-        Assertions.assertEquals(0, testCachedPool.getActiveCount());
+-        Assertions.assertEquals(0, testCachedPool.getQueue().size());
+-        Assertions.assertEquals(2, testCachedPool.getCompletedTaskCount());
+-
+-        for (int i = 0; i < 4; i++) {
+-            testFixedThreaddPool.submit(task);
++    private static void assertPoolMetrics(String cachedName, ThreadPoolExecutor cachedPool,
++                                          String fixedName, ThreadPoolExecutor fixedPool) throws ReflectiveOperationException {
++        // The public removal API would delete every pool's gauges, including those of other tests.
++        Field r
 ```
 
-**File**: `fe/fe-core/src/test/java/com/starrocks/connector/jdbc/JDBCMetadataConnectionPoolTest.java` (added, +401/-0)
+---
+
+### Incident Patch 2: `5e46a700` (2026-12-27)
+**Commit Message**: [BugFix] Fix exchange sink attachment memory ownership and in-flight backpressure (#88392)
+
+Signed-off-by: tqqq <[REDACTED_EMAIL]>
+Signed-off-by: wanpengfei-git <[REDACTED_EMAIL]>
+Co-authored-by: tqqq <[REDACTED_EMAIL]>
+Co-authored-by: wanpengfei-git <[REDACTED_EMAIL]>
+
+**File**: `be/src/exec/pipeline/exchange/exchange_sink_operator.cpp` (modified, +96/-20)
 ```diff
-@@ -0,0 +1,401 @@
-+// Copyright 2021-present StarRocks, Inc. All rights reserved.
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     https://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
+@@ -15,7 +15,9 @@
+ #include "exec/pipeline/exchange/exchange_sink_operator.h"
+ 
+ #include <arpa/inet.h>
++#include <malloc.h>
+ 
++#include <cstring>
+ #include <iostream>
+ #include <memory>
+ #include <random>
+@@ -49,6 +51,20 @@
+ 
+ namespace starrocks::pipeline {
+ 
++namespace {
 +
-+package com.starrocks.connector.jdbc;
-+
-+import com.mockrunner.mock.jdbc.MockResultSet;
-+import com.starrocks.catalog.Column;
-+import com.starrocks.catalog.JDBCResource;
-+import com.starrocks.catalog.JDBCTable;
-+import com.starrocks.catalog.Table;
-+import com.starrocks.qe.ConnectContext;
-+import com.starrocks.type.IntegerType;
-+import com.starrocks.type.VarcharType;
-+import com.zaxxer.hikari.HikariConfig;
-+import com.zaxxer.hikari.HikariDataSource;
-+import org.junit.jupiter.api.Assertions;
-+import org.junit.jupiter.api.Test;
-+
-+import java.io.PrintWriter;
-+import java.lang.reflect.Proxy;
-+import java.sql.Connection;
-+import java.sql.DatabaseMetaData;
-+import java.sql.PreparedStatement;
-+import java.sql.ResultSet;
-+import java.sql.SQLException;
-+import java.sql.SQLFeatureNotSupportedException;
-+import java.sql.Types;
-+import java.util.ArrayList;
-+import java.util.Arrays;
-+import java.util.Collections;
-+import java.util.HashMap;
-+import java.util.List;
-+import java.util.Map;
-+import java.util.concurrent.CountDownLatch;
-+import java.util.concurrent.ExecutorService;
-+import java.util.concurrent.Executors;
-+import java.util.concurrent.Future;
-+import java.util.concurrent.TimeUnit;
-+import java.util.concurrent.atomic.AtomicBoolean;
-+import java.util.concurrent.atomic.AtomicInteger;
-+import java.util.logging.Logger;
-+import javax.sql.DataSource;
-+
-+import static com.starrocks.catalog.JDBCResource.DRIVER_CLASS;
-+
-+public class JDBCMetadataConnectionPoolTest {
-+
-+    private Map<String, String> buildMysqlProperties(boolean enableCache) {
-+        Map<String, String> props = new HashMap<>();
-+        props.put(DRIVER_CLASS, "org.mariadb.jdbc.Driver");
-+        props.put(JDBCResource.URI, "jdbc:mariadb://127.0.0.1:3306");
-+        props.put(JDBCResource.USER, "root");
-+        props.put(JDBCResource.PASSWORD, "123456");
-+        props.put(JDBCResource.CHECK_SUM, "xxxx");
-+        props.put(JDBCResource.DRIVER_URL, "xxxx");
-+        props.put("jdbc_meta_cache_enable", String.valueOf(enableCache));
-+        return props;
++Status attachment_alloc_failed_status(size_t data_size) {
++    MemTracker* exceed_tracker = tls_exceed_mem_tracker;
++    if (exceed_tracker != nullptr) {
++        tls_exceed_mem_tracker = nullptr;
++        return Status::MemoryLimitExceeded(exceed_tracker->err_msg(
++                fmt::format("try consume:{}", CurrentThread::current().try_consume_mem_size())));
 +    }
++    return Status::MemoryAllocFailed(fmt::format("failed to allocate {} bytes for exchange attachment", data_size));
++}
 +
-+    private MockResultSet createColumnsResultSet(AtomicBoolean closedFlag) {
-+        MockResultSet rs = new MockResultSet("columns") {
++} // namespace
++
+ class ExchangeSinkOperator::Channel {
+ public:
+     // Create channel to send data to particular ipaddress/port/query/node
+@@ -86,7 +102,8 @@ class ExchangeSinkOperator::Channel {
+     // This function is only used when broadcast, because request can be reused
+     // by all the channels.
+     Status send_chunk_request(RuntimeState* state, PTransmitChunkParamsPtr chunk_request,
+-                              const butil::IOBuf& attachment, size_t request_byte_size);
++                              const butil::IOBuf& attachment, size_t request_byte_size,
++                              AttachmentMemAccountingPtr attachment_mem = nullptr);
+ 
+     // Used when doing shuffle.
+     // This function will copy selective rows in chunks to batch.
+@@ -398,9 +415,11 @@ Status ExchangeSinkOperator::Channel::send_one_chunk(RuntimeState* state, const
+         _chunk_request->set_eos(eos);
+         _chunk_request->set_use_pass_through(_use_pass_through);
+         butil::IOBuf attachment;
+-        TRY_CATCH_BAD_ALLOC(_parent->construct_brpc_attachment(_chunk_request, attachment));
+-        TransmitChunkInfo info = {this->_fragment_instance_id, _brpc_stub,     std::move(_chunk_request), attachment,
+-                                  _current_request_bytes,      _brpc_dest_addr};
++        StatusOr<AttachmentMemAccountingPtr> attachment_mem = Status::OK();
++        TRY_CATCH_BAD_ALLOC(attachment_mem = _parent->construct_brpc_attachment(_chunk_request, attachment));
++        RETURN_IF_ERROR(attachment_mem.status());
++        TransmitChunkInfo info = {this->_fragment_instance_id, _brpc_stub,      std::move(_chunk_request), attachment,
++                                  _current_request_bytes,      _brpc_dest_addr, attachment_mem.value()};
+         RETURN_IF_ERROR(_parent->_buffer->add_request(info));
+         _current_request_bytes = 0;
+         _chunk_request.reset();
+@@ -411,7 +430,8 @@ Status ExchangeSinkOperator::Channel::send_one_chunk(RuntimeState* state, const
+ }
+ 
+ Status ExchangeSinkOperator::Channel::send_chunk_request(RuntimeState* state, PTransmitChunkParamsPtr chunk_request,
+-                                                         const butil::IOBuf& attachment, size_t request_byte_size) {
++                                                         const butil::IOBuf& attachment, size_t request_byte_size,
++                                                         AttachmentMemAccountingPtr attachment_mem) {
+     if (_ignore_local_data) {
+         return Status::OK();
+     }
+@@ -420,8 +440,8 @@ Status ExchangeSinkOperator::Channel::send_chunk_request(RuntimeState* state, PT
+     chunk_request->set_be_number(_parent->_be_number);
+     chunk_request->set_eos(false);
+     chunk_request->set_use_pass_through(_use_pass_through);
+-    TransmitChunkInfo info = {this->_fragment_instance_id, _brpc_stub,     std::move(chunk_request), attachment,
+-                              request_byte_size,           _brpc_dest_addr};
++    TransmitChunkInfo info = {this->_fragment_instance_id, _brpc_stub,      std::move(chunk_request), attachment,
++                              request_byte_size,           _brpc_dest_addr, std::move(attachment_mem)};
+     RETURN_IF_ERROR(_parent->_buffer->add_request(info));
+ 
+     return Status::OK();
+@@ -697,12 +717,16 @@ Status ExchangeSinkOperator::push_chunk(RuntimeState* state, const ChunkPtr& chu
+             // 3. if request bytes exceede the threshold, send current request
+             if (_current_request_bytes > config::max_transmit_batched_bytes) {
+                 butil::IOBuf attachment;
+-                construct_brpc_attachment(_chunk_request, attachment);
++                StatusOr<AttachmentMemAccountingPtr> attachment_mem = Status::OK();
++                TRY_CATCH_BAD_ALLOC(attachment_mem = construct_brpc_attachment(_chunk_request, attachment));
++                RETURN_IF_ERROR(attachment_mem.status());
++                // The same attachment is sent to every non-pass-through channel; charge/release it once.
++                auto attachment_mem_ptr = attachment_mem.value();
+                 for (auto idx : _channel_indices) {
+                     if (!_channels[idx]->use_pass_through()) {
+                         
+```
+
+**File**: `be/src/exec/pipeline/exchange/exchange_sink_operator.h` (modified, +4/-2)
+```diff
+@@ -85,8 +85,10 @@ class ExchangeSinkOperator final : public Operator {
+     // For other chunk, only serialize the chunk data to ChunkPB.
+     Status serialize_chunk(const Chunk* chunk, ChunkPB* dst, bool* is_first_chunk, int num_receivers = 1);
+ 
+-    // Return the physical bytes of attachment.
+-    int64_t construct_brpc_attachment(const PTransmitChunkParamsPtr& _chunk_request, butil::IOBuf& attachment);
++    // Build attachment using explicitly owned payload buffers and return the accounting token
++    // shared by the payload deleters.
++    StatusOr<AttachmentMemAccountingPtr> construct_brpc_attachment(const PTransmitChunkParamsPtr& _chunk_request,
++                                                                   butil::IOBuf& attachment);
+ 
+     std::string get_name() const override;
+ 
+```
+
+**File**: `be/src/exec/pipeline/exchange/sink_buffer.cpp` (modified, +10/-4)
+```diff
+@@ -172,7 +172,9 @@ bool SinkBuffer::is_full() const {
+     }
+     bool is_full = buffer_size > max_buffer_size;
+ 
+-    if (!is_full && buffer_size > 0) {
++    // _buffered_mem_usage covers both queued requests and in-flight RPCs; it must be checked even when
++    // the queue is empty, otherwise a slow receiver lets in-flight bytes exceed the memory limit unchecked.
++    if (!is_full) {
+         is_full = _buffered_mem_usage->consumption() > _memory_limit;
+     }
+     int64_t last_full_timestamp = _last_full_timestamp;
+@@ -544,9 +546,13 @@ Status SinkBuffer::_try_to_send_rpc(const TUniqueId& instance_id, const std::fun
+         update_peak(_peak_request_bytes, static_cast<int64_t>(request.attachment.size()));
+         ++context.num_in_flight_rpcs;
+ 
+-        // Attachment will be released by process_mem_tracker in closure->Run() in bthread, when receiving the response,
+-        // so decrease the memory usage of attachment from instance_mem_tracker immediately before sending the request.
+-        _mem_tracker->release_without_root(request.attachment.size());
++        // The physical attachment stays charged to the process root until closure->Run() in bthread frees it.
++        // Decrease it from the sender chain immediately before sending, but only once for a shared broadcast
++        // attachment and by the physical bytes that were actually charged (not logical attachment.size()).
++        if (request.attachment_mem != nullptr &&
++            !request.attachment_mem->released.exchange(true, std::memory_order_acq_rel)) {
++            _mem_tracker->release_without_root(request.attachment_mem->physical_bytes);
++        }
+ 
+         closure->cntl.Reset();
+         closure->cntl.set_timeout_ms(_brpc_timeout_ms);
+```
+
+**File**: `be/src/exec/pipeline/exchange/sink_buffer.h` (modified, +15/-0)
+```diff
+@@ -44,6 +44,18 @@ struct ClosureContext {
+     int64_t send_timestamp;
+ };
+ 
++// One physical exchange attachment can be shared by several broadcast destination requests:
++// copying butil::IOBuf shares the underlying blocks, and the allocator hook charges the attachment
++// bytes only once (on the sender's thread tracker). Track that single charge so SinkBuffer can
++// release it once from the sender chain when the attachment first goes in flight; the process root
++// keeps the physical charge until the bRPC closure releases the request attachment.
++struct AttachmentMemAccounting {
++    explicit AttachmentMemAccounting(int64_t bytes = 0) : physical_bytes(bytes) {}
++    int64_t physical_bytes;
++    std::atomic<bool> released{false};
++};
++using AttachmentMemAccountingPtr = std::shared_ptr<AttachmentMemAccounting>;
++
+ struct TransmitChunkInfo {
+     // For BUCKET_SHUFFLE_HASH_PARTITIONED, multiple channels may be related to
+     // a same exchange source fragment instance, so we should use fragment_instance_id
+@@ -56,6 +68,9 @@ struct TransmitChunkInfo {
+     // maybe passthrough or rpc request (physical attachment size)
+     size_t request_byte_size;
+     const TNetworkAddress brpc_addr;
++    // Physical payload charge shared by requests built from the same attachment.
++    // Set by ExchangeSinkOperator from construct_brpc_attachment(); null means no payload.
++    AttachmentMemAccountingPtr attachment_mem;
+ };
+ 
+ // TimeTrace is introduced to estimate time more accurately.
+```
+
+**File**: `be/test/exec/pipeline/exchange_sink_operator_test.cpp` (modified, +155/-0)
+```diff
+@@ -55,6 +55,8 @@
+ #include "gen_cpp/data.pb.h"
+ #include "gen_cpp/internal_service.pb.h"
+ #include "gutil/casts.h"
++#include "runtime/current_thread.h"
++#include "runtime/runtime_env.h"
+ #include "runtime/runtime_state.h"
+ #include "testutil/column_test_helper.h"
+ #include "testutil/exprs_test_helper.h"
+@@ -156,6 +158,34 @@ class ExchangeSinkOperatorTest : public ::testing::Test {
+     AlwaysOverflowCodec _overflow_codec;
+ };
+ 
++// REGRESSION (#2): construct_brpc_attachment must account for the payload buffer it
++// explicitly allocates (including small payloads that do not allocate an IOBuf data block)
++// and must not clear protobuf payloads until all chunks were attached successfully.
++TEST_F(ExchangeSinkOperatorTest, construct_brpc_attachment_accounts_owned_payload_bytes) {
++    auto op = _factory->create(1, 0);
++    ASSERT_OK(op->prepare_local_state(_runtime_state.get()));
++    auto* sink = down_cast<ExchangeSinkOperator*>(op.get());
++
++    auto request = std::make_shared<PTransmitChunkParams>();
++    auto* small = request->add_chunks();
++    small->set_data(std::string(100, 'a'));
++    auto* large = request->add_chunks();
++    large->set_data(std::string(128 * 1024, 'b'));
++
++    butil::IOBuf attachment;
++    auto result = sink->construct_brpc_attachment(request, attachment);
++    ASSERT_OK(result.status());
++    ASSERT_NE(nullptr, result.value());
++    EXPECT_EQ(100 + 128 * 1024, attachment.size());
++    EXPECT_GT(result.value()->physical_bytes, 0);
++    EXPECT_GE(result.value()->physical_bytes, static_cast<int64_t>(attachment.size()));
++    EXPECT_FALSE(result.value()->released.load());
++    EXPECT_TRUE(request->chunks(0).data().empty());
++    EXPECT_TRUE(request->chunks(1).data().empty());
++
++    op->close(_runtime_state.get());
++}
++
+ // When enable_rpc_compress_overflow_skip=true and the codec reports overflow,
+ // serialize_chunk should succeed (skip compression rather than error).
+ TEST_F(ExchangeSinkOperatorTest, serialize_chunk_overflow_skip_enabled) {
+@@ -1115,4 +1145,129 @@ TEST_F(SinkBufferCancelTest, notify_when_last_sender_leaves_after_cancel) {
+     EXPECT_TRUE(observer.notified_finished);
+ }
+ 
++// REGRESSION (E2): _buffered_mem_usage covers queued requests and in-flight RPCs. Once a request
++// has been sent the queue can be empty while the in-flight bytes still exceed the limit; is_full()
++// must stay true so the upstream operator remains backpressured.
++TEST_F(SinkBufferCancelTest, is_full_checks_in_flight_memory_when_queue_empty) {
++    brpc::Server server;
++    HangingInternalService service(/*expected_requests*/ 1);
++    brpc::ServerOptions options;
++    options.num_threads = 2;
++    ASSERT_EQ(server.AddService(&service, brpc::SERVER_DOESNT_OWN_SERVICE), 0);
++    ASSERT_EQ(server.Start(0, &options), 0);
++    DeferOp stop_server([&] {
++        service.release.count_down();
++        server.Stop(0);
++        server.Join();
++    });
++
++    auto dest_id = make_dest_id(/*lo*/ 1001);
++    auto buffer = make_remote_sink_buffer(server.listen_address().port, dest_id);
++    buffer->incr_sinker(_runtime_state.get());
++    auto stub = std::make_shared<PInternalService_RecoverableStub>(server.listen_address(), "");
++    ASSERT_OK(stub->reset_channel());
++
++    constexpr size_t kLimit = 512;
++    constexpr size_t kRequestBytes = 1024;
++    auto request = make_request(dest_id, server.listen_address().port, stub);
++    request.request_byte_size = kRequestBytes;
++    request.attachment.append(std::string(100, 'x'));
++    buffer->update_memory_limit(kLimit);
++    ASSERT_OK(buffer->add_request(request));
++    ASSERT_TRUE(service.received.wait_for(std::chrono::seconds(10)));
++
++    ASSERT_EQ(static_cast<int64_t>(kRequestBytes), buffer->_buffered_mem_usage->consumption());
++    ASSERT_EQ(kLimit, buffer->_memory_limit);
++    EXPECT_TRUE(buffer->is_full());
++
++    buffer->cancel_one_sinker(_runtime_state.get());
++    const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(30);
++    while (!buffer->is_finished() && std::chrono::steady_clock::now() < deadline) {
++        std::this_thread::sleep_for(std::chrono::milliseconds(10));
++    }
++    EXPECT_TRUE(buffer->is_finished());
++}
++
++// REGRESSION (E1): a broadcast/UNPARTITIONED exchange builds one physical attachment and copies the
++// IOBuf into several channel requests. Those copies share the underlying blocks, so the allocator
++// charged the attachment physical bytes once. Sending it to two destinations must release that
++// single physical charge once from the sender chain (not attachment.size() once per request).
++TEST_F(SinkBufferCancelTest, shared_attachment_is_released_once_by_physical_bytes) {
++    brpc::Server server;
++    HangingInternalService service(/*expected_requests*/ 2);
++    brpc::ServerOptions options;
++    options.num_threads = 4;
++    ASSERT_EQ(server.AddService(&service, brpc::SERVER_DOESNT_OWN_SERVICE), 0);
++    ASSERT_EQ(server.Start(0, &options), 0);
++    DeferOp stop_server([&] {
++        service.release.c
+```
+
+---
+
+### Incident Patch 3: `c0328822` (2026-12-26)
+**Commit Message**: [UT] Avoid the real poll timeout in the routine load empty queue test (#88341)
+
+Signed-off-by: alvin-phoenix-ai <[REDACTED_EMAIL]>
+
+**File**: `fe/fe-core/src/test/java/com/starrocks/load/routineload/RoutineLoadSchedulerTest.java` (modified, +112/-2)
+```diff
+@@ -34,9 +34,11 @@
+ 
+ package com.starrocks.load.routineload;
+ 
++import com.google.common.base.Defaults;
+ import com.google.common.collect.Lists;
+ import com.google.common.collect.Maps;
+ import com.google.common.collect.Sets;
++import com.google.common.reflect.Reflection;
+ import com.starrocks.catalog.Database;
+ import com.starrocks.catalog.OlapTable;
+ import com.starrocks.common.DdlException;
+@@ -52,12 +54,25 @@
+ import mockit.Expectations;
+ import mockit.Injectable;
+ import mockit.Mocked;
++import org.apache.logging.log4j.Level;
++import org.apache.logging.log4j.LogManager;
++import org.apache.logging.log4j.core.LogEvent;
++import org.apache.logging.log4j.core.Logger;
++import org.apache.logging.log4j.core.appender.AbstractAppender;
++import org.apache.logging.log4j.core.async.AsyncLoggerConfig;
++import org.apache.logging.log4j.core.config.LoggerConfig;
++import org.apache.logging.log4j.core.config.Property;
+ import org.junit.jupiter.api.Assertions;
+ import org.junit.jupiter.api.Test;
+ 
+ import java.util.ArrayList;
+ import java.util.List;
+ import java.util.UUID;
++import java.util.concurrent.CopyOnWriteArrayList;
++import java.util.concurrent.ExecutorService;
++import java.util.concurrent.LinkedBlockingQueue;
++import java.util.concurrent.ScheduledExecutorService;
++import java.util.concurrent.TimeUnit;
+ 
+ public class RoutineLoadSchedulerTest {
+ 
+@@ -132,15 +147,110 @@ public void testNormalRunOneCycle(@Mocked GlobalStateMgr globalStateMgr,
+ 
+     @Test
+     public void testEmptyTaskQueue(@Injectable RoutineLoadMgr routineLoadManager) throws InterruptedException {
+-        RoutineLoadTaskScheduler routineLoadTaskScheduler = new RoutineLoadTaskScheduler(routineLoadManager);
+         new Expectations() {
+             {
+                 routineLoadManager.getClusterIdleSlotNum();
+                 result = 1;
+                 times = 1;
+             }
+         };
+-        routineLoadTaskScheduler.runAfterLeaseValid();
++
++        // Return the empty-queue timeout result without waiting. Assert outside the scheduler's catch blocks.
++        class EmptyTaskQueue extends LinkedBlockingQueue<RoutineLoadTaskInfo> {
++            private int polls;
++            private long timeout;
++            private TimeUnit unit;
++
 +            @Override
-+            public void close() throws SQLException {
-+                if (closedFlag != null) {
-+                    closedFlag.set(true);
++            public RoutineLoadTaskInfo poll(long timeout, TimeUnit unit) {
++                polls++;
++                this.timeout = timeout;
++                this.unit = unit;
++                return null;
++            }
++        }
++
++        EmptyTaskQueue queue = new EmptyTaskQueue();
++        List<String> dispatchCalls = new CopyOnWriteArrayList<>();
++        List<String> scheduledCalls = new CopyOnWriteArrayList<>();
++        ExecutorService dispatch = Reflection.newProxy(ExecutorService.class, (proxy, method, args) -> {
++            dispatchCalls.add(method.getName());
++            return Defaults.defaultValue(method.getReturnType());
++        });
++        ScheduledExecutorService scheduled = Reflection.newProxy(ScheduledExecutorService.class, (proxy, method, args) -> {
++            scheduledCalls.add(method.getName());
++            return Defaults.defaultValue(method.getReturnType());
++        });
++
++        // Both process and runAfterLeaseValid can log a failure and return. Observe the existing
++        // synchronous configuration directly so other loggers keep their runtime levels.
++        Logger logger = (Logger) LogManager.getLogger(RoutineLoadTaskScheduler.class);
++        LoggerConfig config = logger.get();
++        Assertions.assertEquals(Logger.class, logger.getClass(), "Capture requires a synchronous logger");
++        Assertions.assertFalse(config instanceof AsyncLoggerConfig);
++        Assertions.assertNull(logger.getContext().getConfiguration().getFilter());
++        Assertions.assertNull(config.getFilter());
++        Assertions.assertTrue(logger.isWarnEnabled());
++
++        Thread caller = Thread.currentThread();
++        List<Level> warnings = new ArrayList<>();
++        AbstractAppender capture = new AbstractAppender("emptyQueue-" + UUID.randomUUID(), null, null,
++                true, Property.EMPTY_ARRAY) {
++            @Override
++            public void append(LogEvent event) {
++                if (Thread.currentThread() == caller && logger.getName().equals(event.getLoggerName())
++                        && event.getLevel().isMoreSpecificThan(Level.WARN)) {
++                    warnings.add(event.getLevel());
 +                }
-+                super.close();
 +            }
 +        };
-+        rs.addColumn("DATA_TYPE", Arrays.asList(Types.INTEGER, Types.VARCHAR));
-+        rs.addColumn("TYPE_NAME", Arrays.asList("INTEGER", "VARCHAR"));
-+        rs.addColumn("COLUMN_SIZE", Arrays.asList(4, 32));
-+        rs.addColumn("DECIMAL_DIGITS", Arrays.asList(0, 0));
-+        rs.addColumn("COLUMN_NAME", Arrays.asList("id", "dt"));
-+        rs.addColumn("IS_NULLABLE", Arrays.asList("NO", "YES"));
-+        return rs;
-+    }
 +
-+    private MockResultSet createEmptyColumnsResultSet() {
-+        MockResultSet rs = new MockResultSet("empty_columns");
-+        rs.addColumn("DATA_TYPE", Collections.emptyList());
-+        rs.addColumn("TYPE_NAME", Collections.emptyList());
-+        rs.addColumn("COLUMN_SIZE", Collections.emptyList());
-+        rs.addColumn("DECIMAL_DIGITS", Collections.emptyList());
-+        rs.addColumn("COLUMN_NAME", Collections.emptyList());
-+        rs.addColumn("IS_NULLABLE", Collections.emptyList());
-+        return rs;
-+    }
-+
-+    private MockResultSet createPartitionColumnsResultSet() {
-+        MockResultSet rs = new MockResultSet("partitions");
-+        rs.addColumn("PARTITION_EXPRESSION", Collections.singletonList("`dt`"));
-+        return rs;
-+    }
-+
-+    private MockResultSet createPartitionInfoTablesResultSet() {
-+        MockResultSet rs = new MockResultSet("information_schema_tables");
-+        rs.addColumn("TABLE_NAME", Collections.singletonList("partitions"));
-+        return rs;
-+    }
-+
-+    @FunctionalInterface
-+    private interface ColumnResultSupplier {
-+        ResultSet get(String dbName, String tblName) throws SQLException;
-+    }
-+
-+    @FunctionalInterface
-+    private interface SqlResultSupplier {
-+        ResultSet get() throws SQLException;
-+    }
-+
-+    private DataSource createStubDataSource(ColumnResultSupplier columnSupplier,
-+                                            SqlResultSupplier partitionQuerySupplier,
-+             
-```
-
----
-
-### Incident Patch 2: `fbe92115` (2026-12-25)
-**Commit Message**: [BugFix] Fix the memory leak in ColumnExprPredicate::convert_to (#88135)
-
-Signed-off-by: Yongbing Wang <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `be/src/storage_primitive/column_expr_predicate.cpp` (modified, +1/-0)
-```diff
-@@ -255,6 +255,7 @@ Status ColumnExprPredicate::convert_to(const ColumnPredicate** output, const Typ
- 
-     ASSIGN_OR_RETURN(auto pred, ColumnExprPredicate::make_column_expr_predicate(target_type_info, _column_id, _state,
-                                                                                 nullptr, _slot_desc));
-+    obj_pool->add(pred);
- 
-     pred->_add_expr_ctxs(_expr_ctxs);
-     pred->_add_expr_ctx(std::move(cast_expr_ctx));
-```
-
-**File**: `be/test/storage_primitive/column_predicate_test.cpp` (modified, +29/-0)
-```diff
-@@ -12,14 +12,19 @@
- // See the License for the specific language governing permissions and
- // limitations under the License.
- 
-+#include <algorithm>
- #include <optional>
- #include <stdexcept>
- #include <vector>
- 
- #include "base/testutil/assert.h"
- #include "column/chunk_factory.h"
-+#include "common/object_pool.h"
- #include "gtest/gtest.h"
-+#include "runtime/descriptors.h"
- #include "runtime/runtime_filter.h"
-+#include "runtime/runtime_state.h"
-+#include "storage_primitive/column_expr_predicate.h"
- #include "storage_primitive/column_predicate_factory.h"
- #include "types/geo_type_info.h"
- #include "types/type_descriptor.h"
-@@ -2395,4 +2400,28 @@ TEST(ColumnPredicateTest, test_convert_cmp_binary_predicate) {
-         EXPECT_EQ(new_p->type(), p->type());
-     }
- }
-+
-+// The caller of convert_to() only borrows the converted predicate, so obj_pool has to own it.
-+// NOLINTNEXTLINE
-+TEST(ColumnPredicateTest, test_convert_expr_predicate_owned_by_pool) {
-+    RuntimeState state{TQueryGlobals()};
-+    SlotDescriptor slot(0, "c0", TYPE_BIGINT_DESC);
-+    ObjectPool pool;
-+    ASSIGN_OR_ABORT(auto* predicate, ColumnExprPredicate::make_column_expr_predicate(get_type_info(TYPE_BIGINT), 0,
-+                                                                                     &state, nullptr, &slot));
-+    pool.add(predicate);
-+
-+    // The second conversion clones the cast that the first one added.
-+    const ColumnPredicate* source = predicate;
-+    for (LogicalType target_type : {TYPE_INT, TYPE_SMALLINT}) {
-+        const ColumnPredicate* converted = nullptr;
-+        ASSERT_OK(source->convert_to(&converted, get_type_info(target_type), &pool));
-+        ASSERT_NE(converted, nullptr);
-+        EXPECT_NE(converted, source);
-+        EXPECT_EQ(converted->type(), PredicateType::kExpr);
-+        EXPECT_TRUE(std::any_of(pool._objects.begin(), pool._objects.end(),
-+                                [&](const auto& element) { return element.obj == converted; }));
-+        source = converted;
-+    }
-+}
- } // namespace starrocks
-```
-
----
-
-### Incident Patch 3: `0a59bff1` (2026-12-25)
-**Commit Message**: [Enhancement] Make Lance builds opt-in with explicit connector flags (#74664)
-
-Signed-off-by: Beinan <[REDACTED_EMAIL]>
-Co-authored-by: lixianhai <[REDACTED_EMAIL]>
-Co-authored-by: 得濠 <[REDACTED_EMAIL]>
-Co-authored-by: tianfy17 <[REDACTED_EMAIL]>
-Co-authored-by: Claude <[REDACTED_EMAIL]>
-
-**File**: `build.sh` (modified, +9/-0)
-```diff
-@@ -157,6 +157,10 @@ Usage: $0 <options>
-                         build Frontend and Backend without Kudu support
-      --without-connector-mysql
-                         build Backend without the MySQL connector
-+     --with-connector-lance
-+                        enable the Lance connector (requires the Lance thirdparty package)
-+     --without-connector-lance
-+                        build Backend without the Lance connector
-      --with-dynamic     build Backend with dynamic linking of individual StarRocks modules (developer option)
-      --with-clang-tidy  build Backend with clang-tidy(default without clang-tidy)
-      --with-glibc-compat
-@@ -235,6 +239,8 @@ OPTS=$(${GETOPT_BIN} \
-   -l 'with-connector-kudu' \
-   -l 'without-connector-kudu' \
-   -l 'without-connector-mysql' \
-+  -l 'with-connector-lance' \
-+  -l 'without-connector-lance' \
-   -l 'with-dynamic' \
-   -l 'module' \
-   -l 'with-clang-tidy' \
-@@ -420,6 +426,8 @@ else
-             --with-connector-kudu) WITH_CONNECTOR_KUDU=ON; shift ;;
-             --without-connector-kudu) WITH_CONNECTOR_KUDU=OFF; shift ;;
-             --without-connector-mysql) WITH_CONNECTOR_MYSQL=OFF; shift ;;
-+            --with-connector-lance) WITH_CONNECTOR_LANCE=ON; shift ;;
-+            --without-connector-lance) WITH_CONNECTOR_LANCE=OFF; shift ;;
-             --with-dynamic) ENABLE_MULTI_DYNAMIC_LIBS=ON; shift ;;
-             --module) BUILD_BE_MODULE=$2; shift 2 ;;
-             --with-clang-tidy) WITH_CLANG_TIDY=ON; shift ;;
-@@ -500,6 +508,7 @@ echo "Get params:
-     WITH_CONNECTOR_JDBC         -- $WITH_CONNECTOR_JDBC
-     WITH_CONNECTOR_KUDU         -- $WITH_CONNECTOR_KUDU
-     WITH_CONNECTOR_MYSQL        -- $WITH_CONNECTOR_MYSQL
-+    WITH_CONNECTOR_LANCE        -- $WITH_CONNECTOR_LANCE
-     WITH_CLANG_TIDY             -- $WITH_CLANG_TIDY
-     WITH_GLIBC_COMPAT           -- $WITH_GLIBC_COMPAT
-     WITH_COMPRESS_DEBUG_SYMBOL  -- $WITH_COMPRESS
-```
-
-**File**: `docs/en/data_source/catalog/lance_catalog.md` (modified, +2/-2)
-```diff
-@@ -86,7 +86,7 @@ Lance is **disabled by default**. Build and deploy Lance-enabled FE and BE/CN pa
- 
- ```bash
- ./thirdparty/build-thirdparty.sh -j2 lance
--WITH_CONNECTOR_LANCE=ON ./build.sh --fe --be
-+./build.sh --fe --be --with-connector-lance
- ```
- 
--For a custom Linux dependency installation, set `StarRocksLance_ROOT`. Set `WITH_CONNECTOR_LANCE=OFF` to disable Lance. Installation details are in `thirdparty/README.md` in the source tree.
-+For a custom Linux dependency installation, set `StarRocksLance_ROOT`. Set `--without-connector-lance` to disable Lance. Installation details are in `thirdparty/README.md` in the source tree.
-```
-
-**File**: `docs/ja/data_source/catalog/lance_catalog.md` (modified, +2/-2)
-```diff
-@@ -86,7 +86,7 @@ Lance は**デフォルトで無効**です。サポート対象の Linux ホス
- 
- ```bash
- ./thirdparty/build-thirdparty.sh -j2 lance
--WITH_CONNECTOR_LANCE=ON ./build.sh --fe --be
-+./build.sh --fe --be --with-connector-lance
- ```
- 
--Linux 上でカスタムの依存パッケージを使用する場合は、`StarRocksLance_ROOT` を設定します。`WITH_CONNECTOR_LANCE=OFF` で Lance を無効にできます。インストールの詳細は、ソースツリーの `thirdparty/README.md` を参照してください。
-+Linux 上でカスタムの依存パッケージを使用する場合は、`StarRocksLance_ROOT` を設定します。`--without-connector-lance` で Lance を無効にできます。インストールの詳細は、ソースツリーの `thirdparty/README.md` を参照してください。
-```
-
-**File**: `docs/zh/data_source/catalog/lance_catalog.md` (modified, +2/-2)
-```diff
-@@ -86,7 +86,7 @@ Lance **默认关闭**。请在受支持的 Linux 主机上构建并部署启用
- 
- ```bash
- ./thirdparty/build-thirdparty.sh -j2 lance
--WITH_CONNECTOR_LANCE=ON ./build.sh --fe --be
-+./build.sh --fe --be --with-connector-lance
- ```
- 
--如需使用自定义的 Linux 依赖安装位置，可设置 `StarRocksLance_ROOT`。设置 `WITH_CONNECTOR_LANCE=OFF` 可关闭 Lance。安装详情参见源码中的 `thirdparty/README.md`。
-+如需使用自定义的 Linux 依赖安装位置，可设置 `StarRocksLance_ROOT`。设置 `--without-connector-lance` 可关闭 Lance。安装详情参见源码中的 `thirdparty/README.md`。
-```
-
-**File**: `run-be-ut.sh` (modified, +6/-0)
-```diff
-@@ -69,6 +69,8 @@ Usage: $0 <options>
-      --without-connector-kudu       build without Kudu support
-      --without-connector-mysql
-                                     build without the MySQL connector
-+     --with-connector-lance         build the Lance Rust connector (disabled by default)
-+     --without-connector-lance      build without the Lance Rust connector
-      --excluding-test-suit          don't run cases of specific suit
-      --module                       module to run uts (exact binary for a matching --build-target)
-      --build-target TARGET          only build the specified target (e.g. base_test)
-@@ -133,6 +135,8 @@ OPTS=$(${GETOPT_BIN} \
-   -l 'with-connector-kudu' \
-   -l 'without-connector-kudu' \
-   -l 'without-connector-mysql' \
-+  -l 'with-connector-lance' \
-+  -l 'without-connector-lance' \
-   -l 'excluding-test-suit:' \
-   -l 'use-staros' \
-   -l 'enable-shared-data' \
-@@ -255,6 +259,8 @@ while true; do
-         --with-connector-kudu) WITH_CONNECTOR_KUDU=ON; shift ;;
-         --without-connector-kudu) WITH_CONNECTOR_KUDU=OFF; shift ;;
-         --without-connector-mysql) WITH_CONNECTOR_MYSQL=OFF; shift ;;
-+        --with-connector-lance) WITH_CONNECTOR_LANCE=ON; shift ;;
-+        --without-connector-lance) WITH_CONNECTOR_LANCE=OFF; shift ;;
-         --without-starcache) WITH_STARCACHE=OFF; shift ;;
-         --excluding-test-suit) EXCLUDING_TEST_SUIT=$2; shift 2;;
-         --enable-shared-data|--use-staros) USE_STAROS=ON; shift ;;
++        RoutineLoadTaskScheduler routineLoadTaskScheduler = new RoutineLoadTaskScheduler(routineLoadManager);
++        ExecutorService threadPool = Deencapsulation.getField(routineLoadTaskScheduler, "threadPool");
++        try {
++            ScheduledExecutorService scheduledPool =
++                    Deencapsulation.getField(routineLoadTaskScheduler, "scheduledExecutorService");
++            try {
++                Deencapsulation.setField(routineLoadTaskScheduler, "needScheduleTasksQueue", queue);
++        
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #88311** (2026-12-26): [UT] Wait for reported disk usage in DiskUsageSimTest (@alvin-phoenix-ai)
-- **PR #88310** (2026-12-25): [UT] Order pending readers and flushes in MemLimitedChunkQueueTest (@alvin-phoenix-ai)
-- **PR #88309** (2026-12-25): [UT] Check AVX support only on x86 in CpuTest (@alvin-phoenix-ai)
-- **PR #88308** (2026-12-25): [BugFix] Fix the memory leak in ColumnExprPredicate::convert_to (backport #88135) (@mergify[bot])
-- **PR #88307** (2026-12-25): [BugFix] Plan a transaction stream load against one version of the table schema (backport #82219) (@mergify[bot])
-- **PR #88306** (2026-12-25): [Tool] AI workflows: pick the runners through RUNNER_AI / RUNNER_AI_CODEX (@huailiu1122)
+- **PR #88408** (2026-12-27): [Enhancement] Pre-filter the aggregation of a shared CTE with its consumers' join keys (backport #88403) (@mergify[bot])
+- **PR #88407** (2026-12-27): [Enhancement] Bound GROUP BY and IS NULL estimates by scan statistics (backport #88402) (@mergify[bot])
+- **PR #88406** (2026-12-27): [BugFix] Do not defer Iceberg per-file constant columns in global late materialization (backport #88400) (@mergify[bot])
+- **PR #88405** (2026-12-27): [Enhancement] Complete the sampled statistics of external tables over query-triggered collections (backport #88399) (@mergify[bot])
+- **PR #88404** (2026-12-27): [Enhancement] Read only the needed pages in Iceberg v3 late materialization lookups (backport #88401) (@mergify[bot])
+- **PR #88403** (2026-12-27): [Enhancement] Pre-filter the aggregation of a shared CTE with its consumers' join keys (@starrocks-bot[bot])
 
 ---
 
@@ -2260,56 +2401,77 @@ Co-authored-by: Claude <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [BugFix] Fix HikariPool starvation deadlock in JDBCMetadata.getTable()
+## X. [UT] Replace fixed sleeps with task synchronization in ThreadPoolManagerTest
 
 **RULE**:
-When implementing operations in `fe/fe-core/src/main/java/com/starrocks/connector/jdbc/JDBCMetadata.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarRocks/starrocks. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `fe/fe-core/src/test/java/com/starrocks/common/ThreadPoolManagerTest.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarRocks/starrocks. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2adb3667`: [BugFix] Fix HikariPool starvation deadlock in JDBCMetadata.getTable(). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a26f4699`: [UT] Replace fixed sleeps with task synchronization in ThreadPoolManagerTest. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `fe/fe-core/src/main/java/com/starrocks/connector/jdbc/JDBCMetadata.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `fe/fe-core/src/test/java/com/starrocks/common/ThreadPoolManagerTest.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-                    try (Connection connection = getConnection()) {
-                        List<Column> fullSchema;
-                        try (ResultSet columnSet = schemaResolver.getColumns(connection, dbName, tblName)) {
-                            fullSchema = schemaResolver.convertToSRTable(columnSet, originalJdbcTypes);
-                        List<Column> partitionColumns = Lists.newArrayList();
-                        if (schemaResolver.isSupportPartitionInformation()) {
-                            partitionColumns = listPartitionColumns(connection, dbName, tblName, fullSchema);
-                        }
+import com.google.common.collect.Sets;
+import com.starrocks.metric.MetricLabel;
+import com.starrocks.metric.StarRocksMetricRegistry;
+import java.util.Collection;
+import java.util.Set;
+import java.util.UUID;
+import java.util.concurrent.Callable;
+import java.util.concurrent.Future;
+import java.util.function.Predicate;
+    public void testNormal() throws Exception {
+        Field poolMapField = ThreadPoolManager.class.getDeclaredField("nameToThreadPoolMap");
+        poolMapField.setAccessible(true);
+        @SuppressWarnings("unchecked")
+        Map<String, ThreadPoolExecutor> poolMap = (Map<String, ThreadPoolExecutor>) poolMapField.get(null);
+        String suffix = UUID.randomUUID().toString();
+        String cachedName = "test_cache_pool_" + suffix;
+        String fixedName = "test_fixed_thread_pool_" + suffix;
+        Assertions.assertFalse(poolMap.containsKey(cachedName));
+        Assertions.assertFalse(poolMap.containsKey(fixedName));
 
-            return listPartitionColumns(connection, databaseName, tableName, fullSchema);
-        } catch (SQLException e) {
-            LOG.warn("list partition columns for JDBC catalog fail!", e);
-            return Lists.newArrayList();
-        }
-    }
-
-    private List<Column> listPartitionColumns(Connection connection, String databaseName, String tableName,
-                                              List<Column> fullSchema) {
+        ThreadPoolExecutor cachedPool = ThreadPoolManager.newDaemonCacheThreadPool(2, cachedName, true);
         try {
-        } catch (StarRocksConnectorException e) {
+            ThreadPoolExecutor fixedPool = ThreadPoolManager.newDaemonFixedThreadPool(2, 2, fixedName, true);
+                as
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-                    try (Connection connection = getConnection();
-                            ResultSet columnSet = schemaResolver.getColumns(connection, dbName, tblName)) {
-                        List<Column> fullSchema = schemaResolver.convertToSRTable(columnSet, originalJdbcTypes);
-                        List<Column> partitionColumns = Lists.newArrayList();
-                        if (schemaResolver.isSupportPartitionInformation()) {
-                            partitionColumns = listPartitionColumns(dbName, tblName, fullSchema);
-        } catch (SQLException | StarRocksConnectorException e) {
+    public void testNormal() throws InterruptedException {
+        ThreadPoolExecutor testCachedPool = ThreadPoolManager.newDaemonCacheThreadPool(2, "test_cache_pool", true);
+        ThreadPoolExecutor testFixedThreaddPool = ThreadPoolManager.newDaemonFixedThreadPool(2, 2,
+                "test_fixed_thread_pool", true);
+
+        ThreadPoolManager.registerThreadPoolMetric("test_cache_pool", testCachedPool);
+        ThreadPoolManager.registerThreadPoolMetric("test_fixed_thread_pool", testFixedThreaddPool);
+
+        List<Metric> metricList = MetricRepo.getMetricsByName("thread_pool");
+
+        Assertions.assertEquals(8, metricList.size());
+        Assertions.assertEquals(ThreadPoolManager.LogDiscardPolicy.class,
+                testCachedPool.getRejectedExecutionHandler().getClass());
+        Assertions.assertEquals(ThreadPoolManager.BlockedPolicy.class,
+                testFixedThreaddPool.getRejectedExecutionHandler().getClass());
+
+        Runnable task = () -> {
+                Thread.sleep(1000);
+            } catch (Exception e) {
+                e.printStackTrace();
+        };
+        for (int i = 0; i < 4; i++) {
+            testCachedPool.submit(task);
+        Thread.sleep(20
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2adb3667` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a26f4699` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

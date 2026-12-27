@@ -22209,3 +22209,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-sentence-transformers-all-mpnet-base-v2` | `https://huggingface.co/sentence-transformers/all-mpnet-base-v2` | `hf-sentenc` | Multi-dimensional audit evidence | 2026-12-27T10:40:30.457Z |
 | `learn-github-xudong-huang-may` | `https://github.com/Xudong-Huang/may` | `52ef96d3` | Multi-dimensional audit evidence | 2026-12-27T10:40:45.805Z |
 | `learn-github-octodns-octodns` | `https://github.com/octodns/octodns` | `f4000541` | Multi-dimensional audit evidence | 2026-12-27T10:40:54.489Z |
+| `learn-huggingface-baai-bge-reranker-v2-m3` | `https://huggingface.co/BAAI/bge-reranker-v2-m3` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-27T11:07:50.716Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `1004cbb2` | Multi-dimensional audit evidence | 2026-12-27T11:08:09.688Z |
+| `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `5a964fe0` | Multi-dimensional audit evidence | 2026-12-27T11:08:53.283Z |

@@ -1115,8 +1115,8 @@
     "sourceUrl": "https://huggingface.co/BAAI/bge-reranker-v2-m3",
     "sourceVersion": "hf-baai-bge-reranker-v2-m3",
     "license": "Open-Source",
-    "contentHash": "f78a6a71c009f5ceecf5320267c271c975f2b86472bd66f276f99cdf0bc9b847",
-    "lastHarvestedAt": "2026-12-24T15:15:33.245Z",
+    "contentHash": "279ce16082e5d20c668436551c69a68b1c7336ce334143b9783c99513cfe6138",
+    "lastHarvestedAt": "2026-12-27T11:07:50.716Z",
     "learningId": "learn-huggingface-baai-bge-reranker-v2-m3"
   },
   "hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "fe06cb46",
+    "sourceVersion": "1004cbb2",
     "license": "Apache-2.0",
-    "contentHash": "0ca9994dac48cac3697630d9e7e2693da05d2989e76496b0caa04a2a1da8afd1",
-    "lastHarvestedAt": "2026-12-27T08:56:33.699Z",
+    "contentHash": "c097b3feb7c060e74a2b54a828e428e7e53bf35b340a509d35d1329b7e2dcea2",
+    "lastHarvestedAt": "2026-12-27T11:08:09.688Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -5223,10 +5223,10 @@
     "repository": "StarRocks/starrocks",
     "platform": "github",
     "sourceUrl": "https://github.com/StarRocks/starrocks",
-    "sourceVersion": "035f4f47",
+    "sourceVersion": "5a964fe0",
     "license": "Apache-2.0",
-    "contentHash": "af6a7fd2b8fe860fb96dde262039603b3937bfde8f3227dea337f95e9f7abac9",
-    "lastHarvestedAt": "2026-12-26T01:04:20.059Z",
+    "contentHash": "2a56b21b117f1f7e7dd60372023c6ab509c939d830c6eec36d15e29552fe7513",
+    "lastHarvestedAt": "2026-12-27T11:08:53.283Z",
     "learningId": "learn-github-starrocks-starrocks"
   },
   "lobehub-lobe-ui": {

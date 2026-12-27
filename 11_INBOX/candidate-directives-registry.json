@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T10:41:04.902Z",
+  "last_updated": "2026-12-27T11:09:04.563Z",
   "directives": [
     {
       "id": "CD-001",
@@ -195611,6 +195611,46 @@
       "source_repo": "octodns-octodns",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-847CFC-empirical-invariant-guard-in-502ecdc1b83.md",
+      "staged_date": "2026-12-27"
+    },
+    {
+      "id": "CD-WVQQ",
+      "directive_title": "Add ARC dataset for puzzle f2829549",
+      "source_repo": "nucleoidai-nucleoid-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-WVQQ-add-arc-dataset-for-puzzle-f2829549.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-27",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-WSY8",
+      "directive_title": "[UT] Replace fixed sleeps with task synchronization in ThreadPoolManagerTest",
+      "source_repo": "starrocks-starrocks-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-WSY8-ut-replace-fixed-sleeps-with-task-synchronization-in-threadpoolmanagertest.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-27",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-B0689D",
+      "directive_title": "[UT] Replace fixed sleeps with task synchronization in ThreadPoolManagerTest",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "starrocks-starrocks",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B0689D--ut-replace-fixed-sleeps-with-task-synch.md",
+      "staged_date": "2026-12-27"
+    },
+    {
+      "id": "CD-REV-6EC0D6",
+      "directive_title": "Add ARC dataset for puzzle f2829549",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nucleoidai-nucleoid",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-6EC0D6-add-arc-dataset-for-puzzle-f2829549.md",
       "staged_date": "2026-12-27"
     }
   ]

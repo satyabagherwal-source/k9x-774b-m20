@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T10:41:06.297Z",
+  "last_updated": "2026-12-27T11:09:06.467Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-27T08:25:14.574Z",
@@ -773,9 +773,9 @@
       "staged_for_review": 1
     },
     "nucleoidai-nucleoid-learnings.md": {
-      "processed_at": "2026-12-27T08:57:18.737Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-27T11:09:02.393Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "tableproapp-tablepro-learnings.md": {
       "processed_at": "2026-12-25T07:30:57.793Z",
@@ -793,7 +793,7 @@
       "staged_for_review": 1
     },
     "starrocks-starrocks-learnings.md": {
-      "processed_at": "2026-12-26T01:04:26.395Z",
+      "processed_at": "2026-12-27T11:08:59.175Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2503,7 +2503,7 @@
       "staged_for_review": 1
     },
     "hf-baai-bge-reranker-v2-m3-learnings.md": {
-      "processed_at": "2026-12-24T15:15:58.682Z",
+      "processed_at": "2026-12-27T11:08:57.992Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5408,7 +5408,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 14133,
+  "total_dossiers_evaluated": 14136,
   "total_canonical_promoted": 1241,
-  "total_staged_for_review": 10430
+  "total_staged_for_review": 10432
 }

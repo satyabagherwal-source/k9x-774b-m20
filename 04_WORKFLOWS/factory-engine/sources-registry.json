@@ -43,9 +43,9 @@
   "gravitl-netmaker": {
     "name": "netmaker",
     "officialUrl": "https://github.com/gravitl/netmaker",
-    "lastChecked": "2026-12-27T02:08:09.547Z",
+    "lastChecked": "2026-12-27T11:07:56.838Z",
     "revisionIdentifier": "33388992",
-    "lastVerified": "2026-12-27T02:08:09.547Z"
+    "lastVerified": "2026-12-27T11:07:56.838Z"
   },
   "mintplex-labs-anything-llm": {
     "name": "anything-llm",
@@ -66,8 +66,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-27T10:40:58.900Z",
-    "lastVerified": "2026-12-27T10:40:58.900Z",
+    "lastChecked": "2026-12-27T11:08:57.721Z",
+    "lastVerified": "2026-12-27T11:08:57.721Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -269,13 +269,13 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-27T08:51:55.688Z",
-    "lastVerified": "2026-12-27T08:51:55.688Z",
+    "lastChecked": "2026-12-27T11:08:07.521Z",
+    "lastVerified": "2026-12-27T11:08:07.521Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "0ca9994dac48cac3697630d9e7e2693da05d2989e76496b0caa04a2a1da8afd1",
-    "promotedRulesCount": 3,
+    "contentHash": "c097b3feb7c060e74a2b54a828e428e7e53bf35b340a509d35d1329b7e2dcea2",
+    "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
@@ -4991,5 +4991,60 @@
     "lastChecked": "2026-12-27T10:40:39.232Z",
     "revisionIdentifier": "bcb8b96c",
     "lastVerified": "2026-12-27T10:40:39.232Z"
+  },
+  "gotham-rs-gotham": {
+    "name": "gotham",
+    "officialUrl": "https://github.com/gotham-rs/gotham",
+    "lastChecked": "2026-12-27T11:07:46.695Z",
+    "revisionIdentifier": "53fe844b",
+    "lastVerified": "2026-12-27T11:07:46.695Z"
+  },
+  "hf-baai-bge-reranker-v2-m3": {
+    "name": "BAAI/bge-reranker-v2-m3",
+    "officialUrl": "https://huggingface.co/BAAI/bge-reranker-v2-m3",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-27T11:07:49.460Z",
+    "lastVerified": "2026-12-27T11:07:49.460Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-baai-bge-reranker-v2-m3",
+    "contentHash": "279ce16082e5d20c668436551c69a68b1c7336ce334143b9783c99513cfe6138",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "gitpoint-git-point": {
+    "name": "git-point",
+    "officialUrl": "https://github.com/gitpoint/git-point",
+    "lastChecked": "2026-12-27T11:07:51.968Z",
+    "revisionIdentifier": "3f015344",
+    "lastVerified": "2026-12-27T11:07:51.968Z"
+  },
+  "checkmarx-kics": {
+    "name": "kics",
+    "officialUrl": "https://github.com/Checkmarx/kics",
+    "lastChecked": "2026-12-27T11:07:54.598Z",
+    "revisionIdentifier": "535abc54",
+    "lastVerified": "2026-12-27T11:07:54.599Z"
+  },
+  "starrocks-starrocks": {
+    "name": "StarRocks/starrocks",
+    "officialUrl": "https://github.com/StarRocks/starrocks",
+    "sourceType": "github",
+    "technology": "Java",
+    "lastChecked": "2026-12-27T11:08:51.104Z",
+    "lastVerified": "2026-12-27T11:08:51.104Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-starrocks-starrocks",
+    "contentHash": "2a56b21b117f1f7e7dd60372023c6ab509c939d830c6eec36d15e29552fe7513",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 11,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

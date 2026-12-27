@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-27T10:41:05.426Z",
+  "last_updated": "2026-12-27T11:09:05.219Z",
   "total_records": 4885,
   "domains": {
     "A": {
@@ -18648,8 +18648,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "f45dfb74a4ee7b3092b060767cc9fee37f081471b4a229d9a08554b97acacb53",
-      "created_at": "2026-12-27T08:56:35.628Z"
+      "content_hash": "7141a4ef05f9a986899f64c9376927a25b7320bb6cca6f2ff2da419af1c7bfe4",
+      "created_at": "2026-12-27T11:08:10.673Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18708,8 +18708,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "785fd0e33523631d2418f17e0fd7baf20926d18b8285ff426a90f152ae91faa6",
-      "created_at": "2026-12-27T08:57:21.166Z"
+      "content_hash": "b5f488bcb784da480fdd4ac9d986b5f5e99185c9e40779fafe590ec4921cae40",
+      "created_at": "2026-12-27T11:09:05.219Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -19446,8 +19446,8 @@
       "title": "Technical Construction Intelligence: StarRocks/starrocks Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-starrocks-starrocks-technical-construction-intelligence-starrocks-starrocks-core.md",
       "repository": "StarRocks/starrocks",
-      "content_hash": "db353d94c55a054fe8e5414389592a8f7940fff2604d02a0def116ef34b8b4c5",
-      "created_at": "2026-12-26T01:04:20.841Z"
+      "content_hash": "d9ac389111d35c350c2f341a956334072f379acc416e503b6f4aa59e441a9110",
+      "created_at": "2026-12-27T11:08:54.267Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-",
@@ -19524,8 +19524,8 @@
       "title": "Technical Construction Intelligence: starrocks-starrocks-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-starrocks-starrocks-learnings-technical-construction-intelligence-starrocks-star.md",
       "repository": "starrocks-starrocks-learnings",
-      "content_hash": "7e9a3b671c0d3d330c2c30114102ffe0c6aaa189966e710e3b3ef2bbf406e88b",
-      "created_at": "2026-12-26T01:04:28.325Z"
+      "content_hash": "ef5757be627af5e2b586fc49eff20ffaae09ba6dc25255463772a37d63ef0408",
+      "created_at": "2026-12-27T11:09:01.441Z"
     },
     "domain_intelligence-technical-construction-intelligence-oven-sh-bun-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-oven-sh-bun-core-invariants",
@@ -35223,8 +35223,8 @@
       "title": "Research & Knowledge Intelligence: BAAI/bge-reranker-v2-m3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-reranker-v2-m3-research-knowledge-intelligence-baai-bge-reranker-v2-.md",
       "repository": "BAAI/bge-reranker-v2-m3",
-      "content_hash": "bbe08bf08d355758e0c2ff08c2d16ca5e7fb4495fb11579e71315c6eca5f39f2",
-      "created_at": "2026-12-24T15:15:33.669Z"
+      "content_hash": "9d46239280e6f8359b179d090263d8364d962ab410d14f75844cdc917101037d",
+      "created_at": "2026-12-27T11:07:51.231Z"
     },
     "domain_intelligence-technical-construction-intelligence-octodns-octodns-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-octodns-octodns-core-invariants",
@@ -35283,8 +35283,8 @@
       "title": "Research & Knowledge Intelligence: hf-baai-bge-reranker-v2-m3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-reranker-v2-m3-learnings-research-knowledge-intelligence-hf-baai-bge.md",
       "repository": "hf-baai-bge-reranker-v2-m3-learnings",
-      "content_hash": "79efe8089fc29272bb51eb2114bb91a2a4583eb166f136417f2fbfdef3e52479",
-      "created_at": "2026-12-24T15:15:59.156Z"
+      "content_hash": "1b55178fc8ae89548281558ce183f68ee68328cf839e3c32b64f44b97b44bb4b",
+      "created_at": "2026-12-27T11:08:58.580Z"
     },
     "domain_intelligence-architecture-intelligence-nezhahq-nezha-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nezhahq-nezha-core-invariants",
