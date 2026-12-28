@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-18T10:18:40.122Z",
+  "timestamp": "2026-12-28T07:33:29.096Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-infiniflow-infinity-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [infiniflow-infinity-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-18T10:18:40.122Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-28T07:33:29.096Z`  
 > **Learning ID**: `LEARN-EVO-infiniflow-infinity-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from infiniflow-infinity-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/infiniflow-infinity-learnings.md`  
 > **Source**: github ([https://github.com/infiniflow/infinity](https://github.com/infiniflow/infinity))  
-> **Source Version**: `25d9b5ee`  
+> **Source Version**: `efa22ffa`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T10:18:28.110Z  
+> **Timestamp**: 2026-12-28T07:33:13.033Z  
 > **Learning ID**: `learn-github-infiniflow-infinity`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/infiniflow-infinity-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/infiniflow/infinity](https://github.com/infiniflow/infinity))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T10:18:28.104Z  
+> **Harvest Timestamp**: 2026-12-28T07:33:13.027Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The AI-native database built for LLM applications, providing incredibly fast hybrid search of dense vector, sparse vector, tensor (multi-vector), and full-text.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 4798 stars
+- **Stars / Engagement**: 4809 stars
 
 ---
 
@@ -617,6 +617,216 @@ public:
            
 ```
 
+### Core Architecture Module: `go/internal/benchutil/benchutil.go`
+```
+// Package benchutil shares the CLI and connection setup of the Go benchmark commands.
+package benchutil
+
+import (
+	"flag"
+	"fmt"
+	"log"
+	"os"
+	"strconv"
+	"time"
+
+	infinity "github.com/infiniflow/infinity-go-sdk"
+)
+
+func connectDeadline(host string, port int, timeout time.Duration, verify bool) (*infinity.InfinityConnection, *infinity.Database, error) {
+	deadline := time.Now().Add(timeout)
+	for {
+		conn, err := infinity.Connect(infinity.NetworkAddress{IP: host, Port: port})
+		if err == nil {
+			db, dbErr := conn.GetDatabase("default_db")
+			if dbErr == nil {
+				if !verify {
+					return conn, db, nil
+				}
+				if _, listErr := db.ListTables(); listErr == nil {
+					return conn, db, nil
+				}
+			}
+			_, _ = conn.Disconnect()
+		}
+		if time.Now().After(deadline) {
+			return nil, nil, fmt.Errorf("connect %s:%d failed: %w", host, port, err)
+		}
+		time.Sleep(1 * time.Second)
+	}
+}
+
+// ConnectDeadline waits until a default_db handle is available.
+func ConnectDeadline(host string, port int, timeout time.Duration) (*infinity.InfinityConnection, *infinity.Database, error) {
+	return connectDeadline(host, port, timeout, false)
+}
+
+// ConnectDeadlineVerified additionally waits for a catalog listing to succeed.
+func ConnectDeadlineVerified(host string, port int, timeout time.Duration) (*infinity.InfinityConnection, *infinity.Database, error) {
+	return connectDeadline(host, port, timeout, true)
+}
+
+// EnvInt reads an integer environment override, exiting on an invalid value.
+func EnvInt(key string, def int) int {
+	v := os.Getenv(key)
+	if v == "" {
+		return def
+	}
+	n, err := strconv.Atoi(v)
+	if err != nil {
+		log.Fatalf("invalid %s=%q: %v", key, v, err)
+	}
+	return n
+}
+
+func parsePositional(args []string, host string, port, rows, queries int) (string, int, int, int) {
+	if len(args) > 0 {
+		host = args[0]
+	}
+	if len(args) > 1 {
+		v, err := strconv.Atoi(args[1])
+		if err != nil {
+			log.Fatalf("invalid port %q: %v", args[1], err)
+		}
+		port = v
+	}
+	if len(args) > 2 {
+		v, err := strconv.Atoi(args[2])
+		if err != nil {
+			log.Fatalf("invalid rows %q: %v", args[2], err)
+		}
+		rows = v
+	}
+	if len(args) > 3 {
+		v, err := strconv.Atoi(args[3])
+		if err != nil {
+			log.Fatalf("invalid queries %q: %v", args[3], err)
+		}
+		queries = v
+	}
+	return host, port, rows, queries
+}
+
+// ParseArgs parses host/port/rows/queries flags and positional overrides.
+func ParseArgs(rowsDefault, queriesDefault int) (host string, port, rows, queries int) {
+	hostFlag := flag.String("host", "127.0.0.1", "server host")
+	portFlag := flag.Int("port", 23917, "server port")
+	rowsFlag := flag.Int("rows", rowsDefault, "number of rows")
+	queriesFlag := flag.Int("queries", queriesDefault, "number of queries")
+	flag.Parse()
+	return parsePositional(flag.Args(), *hostFlag, *portFlag, *rowsFlag, *queriesFlag)
+}
+
+// ParseHostPortRows parses host/port/rows flags with positional overrides.
+func ParseHostPortRows(rowsDefault int) (host string, port, rows int) {
+	hostFlag := flag.String("host", "127.0.0.1", "server host")
+	portFlag := flag.Int("port", 23917, "server port")
+	rowsFlag := flag.Int("rows", rowsDefault, "number of rows")
+	flag.Parse()
+	host, port, rows, _ = parsePositional(flag.Args(), *hostFlag, *portFlag, *rowsFlag, 0)
+	return
+}
+
+// BenchRowSchema is the shared secondary-benchmark table schema.
+func BenchRowSchema() infinity.TableSchema {
+	return infinity.TableSchema{
+		{Name: "id", DataType: "int"},
+		{Name: "name", DataType: "varchar"},
+		{Name: "score", DataType: "double"},
+	}
+}
+
+// InsertRows inserts rows in batches using makeRow for each row index.
+func InsertRows(tbl *infinity.Table, rows, batch int, makeRow func(i int) map[string]interface{}) error {
+	for start := 0; start < rows; start += batch {
+		end := min(start+batch, rows)
+		chunk := make([]map[string]interface{}, 0, end-start)
+		for i := start; i < end; i++ {
+			chunk = append(chunk, makeRow(i))
+		}
+		if _, err := tbl.Insert(chunk); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// InsertBenchRows inserts rows in batches of 2000 from start to start+count.
+func InsertBenchRows(tbl *infinity.Table, start, count int) error {
+	const batch = 2000
+	rows := make([]int, count)
+	for i := range rows {
+		rows[i] = start + i
+	}
+	idx := 0
+	return InsertRows(tbl, count, batch, func(int) map[string]interface{} {
+		i := rows[idx]
+		idx++
+		return map[string]interface{}{
+			"id":    i,
+			"name":  fmt.Sprintf("n-%d", i),
+			"score": float64(i % 1000),
+		}
+	})
+}
+
+// FlushAndWait flushes pending data and waits for background work to settle.
+func FlushAndWait(conn *infinity.InfinityConnection) {
+	if err := conn.FlushData(); err != nil {
+		log.Fatalf("flush: %v", err)
+	}
+	time.Sleep(1 * time.Second)
+}
+
+// SecondaryFlags holds the shared host/port/rows command-line flags.
+type SecondaryFlags struct {
+	Host *string
+	Port *int
+	Rows *int
+}
+
+// DefineSecondaryFlags registers the shared secondary-benchmark flags.
+func DefineSecondaryFlags(rowsEnv string, rowsDefault int) SecondaryFlags {
+	return SecondaryFlags{
+		Host: flag.String("host", "127.0.0.1", "server host"),
+		Port: flag.Int("port", 23817, "server port"),
+		Rows: flag.Int("rows", EnvInt(rowsEnv, rowsDefault), "number of rows"),
+	}
+}
+
+// ConnectOrFatal waits for the server and exits on failure.
+func ConnectOrFatal(host string, port int, verified bool) (*infinity.InfinityConnection, *infinity.Database) {
+	conn, db, err := connectDeadline(host, port, 180*time.Second, verified)
+	if err != nil {
+		log.Fatal(err)
+	}
+	return conn, db
+}
+
+// Timed runs fn once, exiting on failure, and returns the elapsed seconds.
+func Timed(label string, fn func() error) float64 {
+	start := time.Now()
+	if err := fn(); err != nil {
+		log.Fatalf("%s: %v", label, err)
+	}
+	return time.Since(start).Seconds()
+}
+
+// ReportQueries times a fixed number of indexed queries and prints the report.
+func ReportQueries(label string, queries int, run func(i int) error) {
+	start := time.Now()
+	for i := 0; i < queries; i++ {
+		if err := run(i); err != nil {
+			log.Fatalf("query %s: %v", label, err)
+		}
+	}
+	elapsed := time.Since(start).Seconds()
+	fmt.Printf("INDEX %s query %.6f\n", label, elapsed/float64(queries))
+	fmt.Printf("INDEX %s query_total %.4f\n", label, elapsed)
+}
+
+```
+
 ### Core Architecture Module: `go/utils.go`
 ```
 // Copyright(C) 2026 InfiniFlow, Inc. All rights reserved.
@@ -721,15 +931,13 @@ func SelectResToPolars(res interface{}) (interface{}, error) {
 
 // TraverseConditions traverses SQL conditions and converts them to expressions
 func TraverseConditions(cond interface{}) interface{} {
-	// This is a placeholder implementation
-	// In the actual implementation, this would traverse SQL conditions
+	// TODO: walk the condition tree once implemented.
 	return cond
 }
 
 // GetRemoteConstantExprFromValue converts a Go value to a remote constant expression
 func GetRemoteConstantExprFromValue(value interface{}) interface{} {
-	// This is a placeholder implementation
-	// In the actual implementation, this would convert the value to a remote constant expression
+	// TODO: convert supported Go types once implemented.
 	return value
 }
 
@@ -878,6 +1086,53 @@ export interface TreeDataProps {
   fetchDatabases?: () => Promise<void>;
 }
 
+type TableListResponse = {
+  tables?: Array<string | { name?: string; table_name?: string }>;
+  table_names?: Array<string | { name?: string; table_name?: string }>;
+};
+
+const parseTableNames = (ret: TableListResponse | undefined): string[] => {
+  // The REST route answers both shapes: `tables` is an array of
+  // `{name, table_name}` objects and `table_names` a flat array of strings.
+  // Taking `tables` first and using its elements as names rendered
+  // `[object Object]` as a React child and broke the whole tree.
+  const raw = ret?.tables ?? ret?.table_names ?? [];
+  return raw
+    .map((x) => (typeof x === 'string' ? x : (x.table_name ?? x.name ?? '')))
+    .filter((x) => x.length > 0);
+};
+
+const appendTableNodes = (
+  value: INode[],
+  databaseName: string,
+  tables: string[]
+): INode[] => {
+  const tablePropertyList: INode[] = [];
+  const tableList = tables.map((x: string) => {
+    const id = tableNodeId(databaseName, x);
+    const leafs = buildLeafData(id);
+    tablePropertyList.push(...leafs);
+
+    return {
+      name: x,
+      children: leafs.map((x) => x.id),
+      id,
+      parent: databaseName,
+      isBranch: true
+    };
+  });
+  return [...updateTreeData(value, databaseName, tableList), ...tablePropertyList];
+};
+
+const markDatabaseEmpty = (value: INode[], databaseName: string): INode[] =>
+  value.map((x) => {
+    const metadata = x.metadata ?? {};
+    if (x.id === databaseName) {
+      metadata['isEmpty'] = true;
+    }
+    return { ...x, metadata };
+  });
+
 export const useBuildTreeData = () => {
   const loadedAlertElement = useRef<HTMLDivElement>(null);
   const [data, setData] = useState<INode[]>([]);
@@ -919,46 +1174,11 @@ export const useBuildTreeData = () => {
 
   const fetchTables = useCallback(async (databaseName: string) => {
     const ret = await listTable(databaseName);
-    // The REST route answers both shapes: `tables` is an array of
-    // `{name, table_name}` objects and `table_names` a flat array of strings.
-    // Taking `tables` first and using its elements as names rendered
-    // `[object Object]` as a React child and broke the whole tree.
-    const raw = ret?.tables ?? ret?.table_names ?? [];
-    const tables: string[] = (raw as Array<string | { name?: string; table_name?: string }>)
-      .map((x) => (typeof x === 'string' ? x : (x.table_name ?? x.name ?? '')))
-      .filter((x) => x.length > 0);
+    const tables = parseTableNames(ret);
     if (tables.length > 0) {
-      setData((value) => {
-        const tablePropertyList: INode[] = [];
-        const tableList = tables.map((x: string) => {
-          const id = tableNodeId(databaseName, x);
-          const leafs = buildLeafData(id);
-          tablePropertyList.push(...leafs);
-
-          return {
-            name: x,
-            children: leafs.map((x) => x.id),
-            id,
-            parent: databaseName,
-            isBranch: true
-          };
-        });
-
-        return [
-          ...updateTreeData(value, databaseName, tableList),
-          ...tablePropertyList
-        ];
-      });
+      setData((value) => appendTableNodes(value, databaseName, tables));
     } else {
-      setData((value) =>
-        value.map((x) => {
-          const metadata = x.metadata ?? {};
-          if (x.id === databaseName) {
-            metadata['isEmpty'] = true;
-          }
-          return { ...x, metadata };
-        })
-      );
+      setData((value) => markDatabaseEmpty(value, databaseName));
     }
   }, []);
 
@@ -1085,7 +1305,6 @@ export const useFetchTableSegments = ({
 ```
 import { INode } from 'react-accessible-treeview';
 import { Leaf } from './constants';
-import { TreeParentId } from './interface';
 
 export const updateTreeData = (
   list: INode[],
@@ -1138,10 +1357,6 @@ export const buildLeafData = (parent: string) => {
       parent
     }
   ];
-};
-
-export const getParentIdById = (data: INode[], id: TreeParentId) => {
-  return data.find((x) => x.id === id)?.parent;
 };
 
 ```
@@ -1366,22 +1581,6 @@ export const useSeDialogState = () => {
 
 ```
 
-### Core Architecture Module: `gui/lib/utils.ts`
-```
-import { type ClassValue, clsx } from 'clsx';
-import { twMerge } from 'tailwind-merge';
-import { IResponseBody } from './databse-interface';
-
-export function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs));
-}
-
-export const isResponseListExist = (response: IResponseBody, filed: string) => {
-  return response.error_code === 0 && Array.isArray(response[filed]);
-};
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -1409,403 +1608,445 @@ export const isResponseListExist = (response: IResponseBody, filed: string) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `25d9b5ee` (2026-12-17)
-**Commit Message**: fix(rust-engine): restore nightly Loom and fix slow test failures (#3670)
+### Incident Patch 1: `efa22ffa` (2026-12-28)
+**Commit Message**: fix(rust-engine): push down json_contains()/json_exists_path() = true on JSON indexes (#3688)
 
-**File**: `.github/workflows/rust_engine.yml` (modified, +10/-5)
+**File**: `rust_engine/crates/executor/src/engine/tests_ut.rs` (modified, +167/-0)
 ```diff
-@@ -51,9 +51,8 @@ env:
-   # These are the *target-scoped* variables, not `RUSTFLAGS`: cargo appends them
-   # to the section's list, so the `link-arg=-fuse-ld=mold` in `config.toml`
-   # survives and the later `-C target-cpu=` wins. `RUSTFLAGS` would replace the
--  # list wholesale and drop mold. The loom and sanitizer steps set `RUSTFLAGS`
--  # deliberately - they want a clean slate - and pass the linker flag themselves
--  # where it matters.
-+  # list wholesale and drop mold. The sanitizer step sets `RUSTFLAGS`
-+  # deliberately to instrument the target build.
-   #
-   # AVX2 baseline (Haswell, 2013). The binary carries no AVX-512: `crc32fast`
-   # was the only source of it, and it is patched to a slicing-by-8 stand-in
-@@ -337,6 +336,11 @@ jobs:
-             -config rust_engine/tla/WalRecovery/WalRecovery.cfg \
-             -metadir .scratch/tla/WalRecovery/state -workers 4 \
-             rust_engine/tla/WalRecovery/WalRecovery.tla
-+          run_tlc .scratch/tla/WalRecovery/tlc-import.log \
-+            -cleanup -teSpecOutDir .scratch/tla/WalRecovery \
-+            -config rust_engine/tla/WalRecovery/WalRecoveryImport.cfg \
-+            -metadir .scratch/tla/WalRecovery/state-import -workers 4 \
-+            rust_engine/tla/WalRecovery/WalRecovery.tla
-           run_tlc .scratch/tla/WalRecovery/tlc-nonpackable.log \
-             -cleanup -teSpecOutDir .scratch/tla/WalRecovery \
-             -config rust_engine/tla/WalRecovery/WalRecoveryNonPackable.cfg \
-@@ -1258,8 +1262,9 @@ jobs:
-         working-directory: rust_engine
-         # Exhaustive interleavings of the `prepare_commit_ts_ += 2` protocol
-         # `TxnManager::reserve_commit_ts` / `turn_done` implement, including the
--        # "smallest unfinished ts never runs ahead" rule. Takes ~15 s.
--        run: RUSTFLAGS="--cfg loom" cargo test -p txn --lib loom
-+        # "smallest unfinished ts never runs ahead" rule. Scope Loom to txn
-+        # because a global --cfg loom disables tokio::fs in storage.
-+        run: cargo test -p txn --features loom --lib loom_model
-       - name: Miri (pure-Rust front end)
-         working-directory: rust_engine
-         run: |
-```
-
-**File**: `rust_engine/crates/common/src/log.rs` (modified, +6/-1)
-```diff
-@@ -383,7 +383,12 @@ pub fn set_level(level: Level) {
- /// [`FieldValue::string`] (quoted) or [`FieldValue::raw`] (already JSON, e.g.
- /// [`json_array`]):
- ///
--/// ```ignore
-+/// ```
-+/// use common::log::{json_array, FieldValue};
-+/// use common::log_info;
-+///
-+/// let rows = [r#"{"id":1}"#, r#"{"id":2}"#];
-+/// let n = rows.len();
- /// log_info!("reclaim plan: {} table(s)", n; tables = n, total_mib = 476u64);
- /// log_info!("reclaim plan"; tables = FieldValue::raw(&json_array(rows)));
- /// ```
-```
-
-**File**: `rust_engine/crates/executor/src/blocks/engine.rs` (modified, +63/-16)
-```diff
-@@ -1243,7 +1243,8 @@ impl Engine {
-         // not produce - otherwise a checkpoint that started before an import
-         // committed deleted the block the import had just written, and the
-         // segment was left with rows and no file.
--        let known_segments: Vec<u32> = counts.iter().map(|(segment, _)| *segment).collect();
-+        let mut known_segments: Vec<u32> = counts.iter().map(|(segment, _)| *segment).collect();
-+        known_segments.extend_from_slice(self.deferred_import_segments(db_id, meta.id));
-         // `NewTxn::Checkpoint` writes the rows of the transactions that had
-         // finished by `bound_ts`: a block holds the rows whose append was
-         // stamped at or before it (`GetRowCnt1` -> `GetRowCount(begin_ts)`).
-@@ -3670,9 +3671,16 @@ impl Engine {
-     /// them - a tail of B lost at every reopen that raced a checkpoint
-     /// (`ix_08: 238 rows after restart, expected 325`).
-     pub fn recover_block_floors(&self) -> Result<std::collections::HashMap<String, u64>> {
-+        self.replay_block_floors(|_, _| true)
-+    }
-+
-+    pub(crate) fn replay_block_floors(
-+        &self,
-+        mirrored: impl Fn(BlockId, u64) -> bool,
-+    ) -> Result<std::collections::HashMap<String, u64>> {
-         let mut floors = std::collections::HashMap::new();
-         for meta in self.storage.catalog.list_tables()? {
--            let floor = self.restore_blocks(&meta.name)?;
-+            let floor = self.block_replay_floor(&meta.name, &mirrored)?;
-             // The replay names a table the way the WAL does (`default_db.t`), so
-             // the key has to be that form even when the catalog lists a bare one.
-             floors.insert(self.qualified_table(&meta.name), floor);
-@@ -3692,6 +3700,14 @@ impl Engine {
-     /// bytes, and it is why `appends:`/`append_ts:`/`deletes:` do not have to be
-     /// persisted anywhere the reference would not have them.
-     pub(crate) fn restore_blocks(&self, table: &str) -> Result<u64> {
-+        self.block_replay_floor(table, &|_, _| true)
-+    }
-+
-+    fn block_replay_floor(
-+        &self,
-+        table: &str,
-+        mirrored: &impl Fn(BlockId, u64) -> bool,
-+    ) -> Result<u64> {
-         let table = self.qualified_table(table);
-         let Ok(Some(meta)) = self.storage.catalog.get_table_by_name(&table) else {
-             return Ok(0);
-@@ -3738,7 +3754,13 @@ impl Engine {
-                 appends.push(total);
-                 append_ts.push(create.create_ts);
-                 appends_copy.push(0);
--                newest = newest.max(create.create_ts);
-+                // An import proves only that its own segment is durable. Its
-+                // timestamp cannot cover earlier buffered rows in other segments.
-+                if mirrored(*id, create.create_ts) {
-+                    newest = newest.max(create.create_ts);
-+                } else {
-+                    self.txn.observe_recovered_ts(create.create_ts);
-+                }
-                 segment_first_ts
-                     .entry(id.segment_id)
-                     .or_insert(create.create_ts);
-@@ -3784,11 +3806,10 @@ impl Engine {
-         let mut order: Vec<String> = Vec::new();
-         let mut rows: std::collections::HashMap<String, Vec<(usize, Vec<Value>)>> =
-             Default::default();
--        // The block files do not change while this replay runs (it only fills
--        // the append buffer), so the ids they already hold are computed once
--        // per table. Re-reading them per frame made a directory with a few
--        // hundred import frames quadratic: the 100k-row insert suite never got
--        // past its restart.
-+        // Keep physical row order for the journal. COPY can put a later
-+        // segment on disk while earlier INSERTs still live only in the WAL.
-+        let mut recovered_batches: std::collections::HashMap<String, Vec<(usize, u64, u64)>> =
-+            Default::default();
-         let mut on_disk_by_table: std::collections::HashMap<
-             String,
-             std::collections::HashSet<usize>,
-@@ -3964,9 +3985,14 @@ impl Engine {
-                     }
-                 }
-             }
--            // One `create` per append transaction, stamped with its commit ts.
--            let record = self.note_append(&table, attributed.len(), false, None);
--            self.settle_append_at(&table, record, append.commit_ts);
-+            let Some((first, _)) = attributed.first() else {
-+                continue;
-+            };
-+            recovered_batches.entry(table.clone()).or_default().push((
-+                *first,
-+                attributed.len() as u64,
-+                append.commit_ts,
-+            ));
-             // Straight into the columnar buffer, with the attribution the frame
-             // gave: the live schema only supplies the defaults a row's own
-             // schema could not.
-@@ -3996,6 +4022,9 @@ impl Engine {
-                 order.push(table.clone());
-             }
-         }
-+        for (table, batc
-```
-
-**File**: `rust_engine/crates/executor/src/engine/admin.rs` (modified, +5/-0)
-```diff
-@@ -680,6 +680,11 @@ impl Engine {
-         // Compaction rewrites segments, so both the manual and the periodic
-         // task require `kWritable` (`compaction_process_impl.cpp:270-295`).
-         self.ensure_writable()?;
-+        // INSERT and UPDATE reserve row IDs before joining the batch gate.
-+        // Exclude those reservations while choosing and publishing the merged
-+        // segment, in the same lock order as COPY (import, batch, bottom).
-+        let allocation = self.import_gate(table);
-+        let _exclusive = allocation.write().await;
-         // One write batch at a time per table: a compaction moves every row it
-         // merges and drops the buffer entries of the segments it consumed, so
-         // it must not interleave with an import's commit or with its block
-```
-
-**File**: `rust_engine/crates/executor/src/engine/cleanup.rs` (modified, +5/-0)
-```diff
-@@ -200,6 +200,11 @@ impl Engine {
-             let Ok(segment) = segment.parse::<u32>() else {
-                 continue;
-             };
-+            if let (Ok(db), Ok(table)) = (db.parse(), table.parse()) {
-+                if self.deferred_import_segments(db, table).contains(&segment) {
-+                    continue;
-+                }
-+            }
-             self.reclaim_segment(db, table, segment).await?;
-         }
-         // Include markers whose name record has already disappeared.
-```
-
-**File**: `rust_engine/crates/executor/src/engine/dml.rs` (modified, +8/-4)
-```diff
-@@ -3435,7 +3435,7 @@ impl Engine {
-             .await
+@@ -13514,6 +13514,173 @@ mod tests {
+         assert_eq!(rows(&e, q).await, both);
      }
  
--    async fn remove_import_segments(
-+    pub(super) async fn remove_import_segments(
-         &self,
-         table: &str,
-         segments: &[u32],
-@@ -3446,7 +3446,11 @@ impl Engine {
-         }
-         let table = table.to_owned();
-         let segments = segments.to_vec();
--        self.flush_leaf(move |engine| {
-+        let engine = self.clone_owned();
-+        // Startup has no installed engine handle. The chunk store can also own
-+        // persistent mappings. Keep its directory sync and the synchronous
-+        // catalog batch off the runtime worker.
-+        let cleanup = move || {
-             let Some((db, id, _)) = engine.storage.catalog.table_record_cached(&table)? else {
-                 return Ok(());
-             };
-@@ -3519,8 +3523,8 @@ impl Engine {
-             store.flush()?;
-             engine.drop_block_maps(id);
-             failed.map_or(Ok(()), Err)
--        })
--        .await
++    /// Regression: `json_contains` / `json_exists_path` compared with `true` still push
++    /// the membership/path term on a JSON index; `= false` stays residual.
++    #[tokio::test]
++    async fn json_boolean_function_comparisons_push_down_correctly() {
++        let dir = tempdir().unwrap();
++        let e = Engine::open_async(dir.path(), Default::default())
++            .await
++            .unwrap();
++        e.execute("CREATE TABLE jc (id INT, doc JSON, body VARCHAR);")
++            .await
++            .unwrap();
++        e.execute(
++            r#"INSERT INTO jc VALUES (1, '["a","b"]', 'hello world'), (2, '["b"]', 'hello there'), (3, '["a"]', 'other text');"#,
++        )
++        .await
++        .unwrap();
++        e.execute("CREATE INDEX idx_jc_doc ON jc (doc);")
++            .await
++            .unwrap();
++        e.execute("CREATE INDEX idx_jc_body ON jc (body) USING FULLTEXT;")
++            .await
++            .unwrap();
++
++        let ids = |values: &[&str]| -> Vec<Vec<String>> {
++            values.iter().map(|v| vec![v.to_string()]).collect()
 +        };
-+        crate::scheduler::scheduler().spawn_blocking(cleanup).await
-     }
- 
-     /// Commits the extents named by COPY. Its columns are already staged, so
++        assert_eq!(
++            rows(&e, r#"SELECT id FROM jc WHERE json_contains(doc, '"a"');"#).await,
++            ids(&["1", "3"])
++        );
++        assert_eq!(
++            rows(
++                &e,
++                r#"SELECT id FROM jc WHERE json_contains(doc, '"a"') = true;"#
++            )
++            .await,
++            ids(&["1", "3"])
++        );
++        assert_eq!(
++            rows(
++                &e,
++                r#"SELECT id FROM jc WHERE json_contains(doc, '"a"') = false;"#
++            )
++            .await,
++            ids(&["2"])
++        );
++        // With filter_fulltext this leaves the columnar fast path.
++        assert_eq!(
++            rows(
++                &e,
++                r#"SELECT id FROM jc WHERE (json_contains(doc, '"a"') = true) AND filter_fulltext('body', 'hello');"#
++            )
++            .await,
++            ids(&["1"])
++        );
++        assert_eq!(
++            rows(
++                &e,
++                r#"SELECT id FROM jc WHERE (json_contains(doc, '"a"') = true) AND filter_fulltext('body', 'hello') AND id > 0;"#
++            )
++            .await,
++            ids(&["1"])
++        );
++
++        e.execute("CREATE TABLE jm (id INT, meta JSON);")
++            .await
++            .unwrap();
++        e.execute(
++            r#"INSERT INTO jm VALUES (1, '{"tags":["a"]}'), (2, '{"tags":["b"]}'), (3, '{}');"#,
++        )
++        .await
++        .unwrap();
++        e.execute("CREATE INDEX idx_jm_meta ON jm (meta);")
++            .await
++            .unwrap();
++        assert_eq!(
++            rows(
++                &e,
++                r#"SELECT id FROM jm WHERE json_contains(meta, '$.tags', '"a"') = true;"#
++            )
++            .await,
++            ids(&["1"])
++        );
++        assert_eq!(
++            rows(
++                &e,
++                r#"SELECT id FROM jm WHERE json_exists_path(meta, '$.tags') = true;"#
++            )
++            .await,
++            ids(&["1", "2"])
++        );
++        assert_eq!(
++            rows(
++                &e,
++                r#"SELECT id FROM jm WHERE json_exists_path(meta, '$.tags') = false;"#
++            )
++            .await,
++            ids(&["3"])
++        );
++    }
++
++    /// Dynamic path/token arguments must stay on the residual filter: they need
++    /// per-row values, so the JSON index must neither build a bogus empty-path
++    /// term nor fail planning.
++    #[tokio::test]
++    async fn json_dynamic_path_and_token_filters_match_with_and_without_index() {
++        let dir = tempdir().unwrap();
++        let e = Engine::open_async(dir.path(), Default::default())
++            .await
++            .unwrap();
++        for (table, indexed) in [("jdc", true), ("jdn", false)] {
++            e.execute(&format!(
++                "CREATE TABLE {table} (id INT, doc JSON, meta JSON, jpath VARCHAR, jtoken VARCHAR);"
++            ))
++            .await
++            .unwrap();
++            e.execute(&format!(
++                r#"INSERT INTO {table} VALUES
++                   (1, '["a"]', '{{"tags":["a"]}}', '$.tags', '"a"'),
++                   (2, '["b"]', '{{"tags":["b"]}}', '$.tags', '"a"'),
++                   (3, '["a"]', '{{"other":["a"]}}', '$.tags', '"b"'),
++                   (4, '["b"]', '{{"tags":["a"]}}', '$.missing', '"b"'),
++                   (5, '["a"]', '{{"tags":["a"]}}', '$.tags', '"z"');"#
++            ))
++            .await
++            .unwrap();
++            if indexed {
++                e.execute(&format!("CREATE INDEX idx_{table}_doc ON {table} (doc);"))
++                    .await
++                    .unwrap();
++                e.execute(&format!("CREATE INDEX idx_{table}_meta ON {table} (meta);"))
++                    .await
++                    .unwrap();
++            }
++        }
++
++        let ids = |values: &[&s
 ```
 
-**File**: `rust_engine/crates/executor/src/engine/import.rs` (modified, +367/-9)
+**File**: `rust_engine/crates/planner/src/index_scan.rs` (modified, +108/-7)
 ```diff
-@@ -18,7 +18,339 @@
+@@ -935,7 +935,7 @@ impl ExpressionInfoTree<IndexScanInfo> {
+             Expr::FullText(..) => tree.info = IndexScanInfo::FilterFulltextExpr,
+             Expr::Cmp(a, op, b) => {
+                 tree.children = vec![Self::build(a, catalog), Self::build(b, catalog)];
+-                tree.info = compare_scan_info(&tree.children, *op);
++                tree.info = compare_scan_info(a, b, &tree.children, *op);
+             }
+             Expr::And(a, b) | Expr::Or(a, b) => {
+                 tree.children = vec![Self::build(a, catalog), Self::build(b, catalog)];
+@@ -965,13 +965,65 @@ fn column_scan_info(catalog: &IndexCatalog, index: usize) -> IndexScanInfo {
+     }
+ }
  
- use super::*;
+-fn compare_scan_info(children: &[ExpressionInfoTree<IndexScanInfo>], op: CmpOp) -> IndexScanInfo {
++fn compare_scan_info(
++    a: &Expr,
++    b: &Expr,
++    children: &[ExpressionInfoTree<IndexScanInfo>],
++    op: CmpOp,
++) -> IndexScanInfo {
+     if op == CmpOp::Ne {
+         return IndexScanInfo::UnknownExpr;
+     }
++    if let Some(info) = json_boolean_compare_info(a, b, children, op) {
++        return info;
++    }
+     classify_compare(children[0].info, children[1].info, op == CmpOp::Eq)
+ }
  
-+/// Enumerate canonical import or segment directories left by interrupted COPY.
-+async fn numbered_directories(root: &std::path::Path, prefix: &str) -> Result<Vec<u64>> {
-+    let mut entries = match tokio::fs::read_dir(root).await {
-+        Ok(entries) => entries,
-+        Err(err) if err.kind() == std::io::ErrorKind::NotFound => return Ok(Vec::new()),
-+        Err(err) => return Err(Error::io(root, err)),
++fn is_json_boolean_function(expr: &Expr) -> bool {
++    matches!(expr, Expr::Func { name, .. } if is_json_boolean_function_name(name))
++}
++
++fn is_json_boolean_function_name(name: &str) -> bool {
++    name.eq_ignore_ascii_case("json_contains") || name.eq_ignore_ascii_case("json_exists_path")
++}
++
++// Parser and Thrift both encode TRUE/FALSE as string literals.
++fn boolean_literal_value(expr: &Expr) -> Option<bool> {
++    match expr {
++        Expr::Literal(Value::Bool(b)) => Some(*b),
++        Expr::Literal(Value::Str(s)) if s.eq_ignore_ascii_case("true") => Some(true),
++        Expr::Literal(Value::Str(s)) if s.eq_ignore_ascii_case("false") => Some(false),
++        _ => None,
++    }
++}
++
++fn json_boolean_compare_info(
++    a: &Expr,
++    b: &Expr,
++    children: &[ExpressionInfoTree<IndexScanInfo>],
++    op: CmpOp,
++) -> Option<IndexScanInfo> {
++    let (func_info, other) = if is_json_boolean_function(a) {
++        (children.first()?.info, b)
++    } else if is_json_boolean_function(b) {
++        (children.get(1)?.info, a)
++    } else {
++        return None;
 +    };
-+    let mut ids = Vec::new();
-+    while let Some(entry) = entries.next_entry().await.map_err(|e| Error::io(root, e))? {
-+        let name = entry.file_name();
-+        let Some(id) = name
-+            .to_str()
-+            .and_then(|s| s.strip_prefix(prefix))
-+            .and_then(|s| s.parse::<u64>().ok())
-+        else {
-+            continue;
-+        };
-+        if name == format!("{prefix}{id}").as_str()
-+            && entry
-+                .file_type()
-+                .await
-+                .map_err(|e| Error::io(root, e))?
-+                .is_dir()
++    // Only `func = true` narrows to positive terms; negated forms stay on the row filter.
++    Some(
++        if func_info == IndexScanInfo::JsonSecondaryIndexFunctionExpr
++            && op == CmpOp::Eq
++            && boolean_literal_value(other) == Some(true)
 +        {
-+            ids.push(id);
++            IndexScanInfo::JsonSecondaryIndexFunctionExpr
++        } else {
++            IndexScanInfo::UnknownExpr
++        },
++    )
++}
++
+ fn logical_scan_info(
+     children: &[ExpressionInfoTree<IndexScanInfo>],
+     is_and: bool,
+@@ -1006,7 +1058,7 @@ fn function_scan_info(
+     if let Some(info) = logical_function_info(&upper, children) {
+         return info;
+     }
+-    if let Some(info) = compare_function_info(name, children) {
++    if let Some(info) = compare_function_info(name, args, children) {
+         return info;
+     }
+     if is_json_index_function(name) {
+@@ -1039,11 +1091,16 @@ fn logical_function_info(
+ 
+ fn compare_function_info(
+     name: &str,
++    args: &[Expr],
+     children: &[ExpressionInfoTree<IndexScanInfo>],
+ ) -> Option<IndexScanInfo> {
+     let op = compare_op(name)?;
+-    Some(if children.len() == 2 {
+-        classify_compare(children[0].info, children[1].info, op == CmpOp::Eq)
++    Some(if children.len() == 2 && args.len() == 2 {
++        if let Some(info) = json_boolean_compare_info(&args[0], &args[1], children, op) {
++            info
++        } else {
++            classify_compare(children[0].info, children[1].info, op == CmpOp::Eq)
 +        }
+     } else {
+         IndexScanInfo::UnknownExpr
+     })
+@@ -1073,6 +1130,10 @@ fn json_index_function_info(args: &[Expr], catalog: &IndexCatalog) -> Option<Ind
+     let Expr::Column(i) = args.first()? else {
+         return None;
+     };
++    // Path/token arguments must be constants to build an index term.
++    if args.iter().skip(1).any(expr_has_column) {
++        return None;
 +    }
-+    Ok(ids)
-+}
-+
-+type SegmentKey = (u64, u64, u32);
-+
-+/// A commit stamp is evidence only for the segment that the command created.
-+/// A crash before WAL append can leave the same stamp available to a later writer.
-+#[derive(Default)]
-+pub(super) struct BlockStamps {
-+    oldest: Option<u64>,
-+    mirrored: std::collections::HashSet<(SegmentKey, u64)>,
-+    creations: HashMap<SegmentKey, u64>,
-+}
-+
-+impl BlockStamps {
-+    pub(super) fn record(&mut self, cmd: &storage::WalCmd, ts: u64) {
-+        self.oldest = Some(self.oldest.map_or(ts, |oldest| oldest.min(ts)));
-+        let mut record = |db: &str, table: &str, segment, first: bool| {
-+            let (Ok(db), Ok(table)) = (db.parse(), table.parse()) else {
-+                return;
-+            };
-+            let key = (db, table, segment);
-+            if first {
-+                self.creations.insert(key, ts);
-+            }
-+            if !matches!(cmd, storage::WalCmd::Import { .. }) {
-+                self.mirrored.insert((key, ts));
-+            }
-+        };
-+        match cmd {
-+            storage::WalCmd::Import {
-+                db_id,
-+                table_id,
-+                segment_info,
-+                ..
-+            } => {
-+                record(db_id, table_id, segment_info.segment_id, true);
-+            }
-+            storage::WalCmd::Append {
-+                db_id,
-+                table_id,
-+                row_ranges,
-+                ..
-+            } => {
-+                for (row, _) in row_ranges {
-+                    record(db_id, table_id, row.segment_id, row.segment_offset == 0);
-+                }
-+            }
-+            storage::WalCmd::Compact {
-+                db_id,
-+                table_id,
-+                new_segment_infos,
-+                ..
-+            } => {
-+                for info in new_segment_infos {
-+                    record(db_id, table_id, info.segment_id, true);
-+                }
-+            }
-+            _ => {}
-+        }
+     let col = catalog.column_names.get(*i)?;
+     let info = catalog.secondary.get(col)?;
+     info.json
+@@ -2666,6 +2727,10 @@ fn json_compare_evaluator(
+         return Ok(IndexFilterEvaluator::AllTrue);
+     };
+     let func_name = name.to_ascii_lowercase();
++    // Boolean JSON predicates are not extract-style value comparisons.
++    if is_json_boolean_function_name(&func_name) {
++        return Ok(IndexFilterEvaluator::AllTrue);
 +    }
-+
-+    pub(super) fn mirrored(&self, id: storage::format::BlockId, ts: u64) -> bool {
-+        self.oldest.is_none_or(|oldest| ts < oldest)
-+            || self
-+                .mirrored
-+                .contains(&((id.db_id, id.table_id, id.segment_id), ts))
-+    }
-+}
-+
-+/// Freeze the evidence from the first open. Later checkpoints can cover
-+/// unrelated writes and cleanup may prune the original COPY frame.
-+#[derive(Clone, Copy, PartialEq, Eq)]
-+struct CopyEvidence {
-+    checkpoint: u64,
-+    creation: Option<u64>,
-+}
-+
-+impl CopyEvidence {
-+    fn covers(self, ts: u64) -> bool {
-+        ts <= self.checkpoint || self.creation == Some(ts)
-+    }
-+
-+    async fn read(path: &Path) -> Result<HashMap<SegmentKey, Self>> {
-+        let contents = match tokio::fs::read_to_string(path).await {
-+            Ok(contents) => contents,
-+            Err(err) if err.kind() == std::io::ErrorKind::NotFound => return Ok(HashMap::new()),
-+            Err(err) => return Err(Error::io(path, err)),
-+        };
-+        let invalid = || Error::Storage(format!("invalid COPY recovery file {}", path.display()));
-+        let (header, body) = contents.split_once('\n').ok_or_else(invalid)?;
-+        if header != format!("COPY1 {:08x}", storage::crc32_ieee(body.as_bytes())) {
-+            return Err(invalid());
-+        }
-+        let mut records = HashMap::new();
-+        for line in body.lines() {
-+            let mut fields = line.split_ascii_whitespace();
-+            let mut number = || {
-+                fields
-+                    .next()
-+                    .and_then(|field| field.parse::<u64>().ok())
-+                    .ok_or_else(invalid)
-+            };
-+            let key = (
-+                number()?,
-+                number()?,
-+                u32::try_from(number()?).map_err(|_| invalid())?,
-+            );
-+            let checkpoint = number()?;
-+            let creation = match num
+     let path = json_path_value(args, "$");
+     let raw = FilterExpressionPushDownHelper::calc_value_result(value_expr)?;
+     let mut compare = filter_compare_of(op)
+@@ -2784,11 +2849,14 @@ fn json_int_term_range(
+ }
+ 
+ fn json_function_evaluator(expr: &Expr, catalog: &IndexCatalog) -> Result<IndexFilterEvaluator> {
+-    let Expr::Func { name, args } = expr else {
++    let Some(func_expr) = json_function_source(e
 ```
 
-**File**: `rust_engine/crates/executor/src/engine/state.rs` (modified, +3/-0)
+**File**: `rust_engine/crates/planner/src/index_scan_tests_ut.rs` (modified, +185/-0)
 ```diff
-@@ -7495,6 +7495,9 @@ impl EngineRef {
- 
- #[doc(hidden)]
- pub struct EngineInner {
-+    /// Physical IDs withheld from reads, allocation and cleanup until the
-+    /// next startup can resolve an interrupted COPY. A rename keeps the IDs.
-+    pub(crate) deferred_imports: std::sync::OnceLock<HashMap<(u64, u64), Vec<u32>>>,
-     /// Catalog + KV store (the reference's `Storage`).
-     pub(crate) storage: Storage,
-     pub(crate) txn: TxnManager,
+@@ -639,3 +639,188 @@ fn apply_fast_rough_filter_builds_minmax_evaluators() {
+         FastRoughFilterTag::MinMaxFilter
+     );
+ }
++
++fn json_catalog() -> IndexCatalog {
++    IndexCatalog::new(&[
++        ("id", ColumnKind::BigInt),
++        ("doc", ColumnKind::Json),
++        ("meta", ColumnKind::Json),
++        ("path", ColumnKind::Varchar),
++        ("token", ColumnKind::Varchar),
++    ])
++    .with_secondary("doc", true)
++    .with_secondary("meta", true)
++}
++
++fn json_contains_call(column: usize, token: &str) -> Expr {
++    Expr::Func {
++        name: "json_contains".into(),
++        args: vec![col(column), Expr::Literal(Value::Str(token.to_string()))],
++    }
++}
++
++fn assert_pushed_json_term(expr: &Expr, catalog: &IndexCatalog, term: &str) {
++    let tree = ExpressionInfoTree::build(expr, catalog);
++    assert_eq!(
++        tree.info,
++        IndexScanInfo::JsonSecondaryIndexFunctionExpr,
++        "{expr:?}"
++    );
++    let pushed = FilterExpressionPushDown::push_down_to_index_scan(expr, catalog).unwrap();
++    assert_eq!(pushed.index_filter.as_ref(), Some(expr), "{expr:?}");
++    match &pushed.index_filter_evaluator {
++        IndexFilterEvaluator::Secondary(sec) => {
++            let key = Value::Str(term.to_string());
++            assert_eq!(sec.ranges, vec![(key.clone(), key)]);
++        }
++        other => panic!("expected a secondary evaluator for {expr:?}, got {other:?}"),
++    }
++}
++
++fn assert_residual_expr(expr: &Expr, catalog: &IndexCatalog) {
++    let tree = ExpressionInfoTree::build(expr, catalog);
++    assert_eq!(tree.info, IndexScanInfo::UnknownExpr, "{expr:?}");
++    let pushed = FilterExpressionPushDown::push_down_to_index_scan(expr, catalog).unwrap();
++    assert_eq!(pushed.index_filter, None, "{expr:?}");
++    assert_eq!(pushed.index_filter_evaluator.kind(), EvaluatorType::AllTrue);
++    assert_eq!(pushed.leftover_filter.as_ref(), Some(expr), "{expr:?}");
++}
++
++/// `json_contains(...) = true` pushes the membership term, not a path-extract comparison.
++#[test]
++fn json_boolean_function_eq_true_pushes_the_membership_term() {
++    let catalog = json_catalog();
++    let contains = json_contains_call(1, "\"a\"");
++    assert_pushed_json_term(&contains, &catalog, "$:s:a");
++
++    for rhs in [Value::Str("true".into()), Value::Bool(true)] {
++        let eq_true = cmp(contains.clone(), CmpOp::Eq, Expr::Literal(rhs));
++        assert_pushed_json_term(&eq_true, &catalog, "$:s:a");
++    }
++
++    let reversed = cmp(
++        Expr::Literal(Value::Str("true".into())),
++        CmpOp::Eq,
++        contains.clone(),
++    );
++    assert_pushed_json_term(&reversed, &catalog, "$:s:a");
++
++    let func_eq = Expr::Func {
++        name: "=".into(),
++        args: vec![contains, Expr::Literal(Value::Str("true".into()))],
++    };
++    assert_pushed_json_term(&func_eq, &catalog, "$:s:a");
++}
++
++/// 3-arg `json_contains` takes its token from `args[2]`, not from the boolean literal.
++#[test]
++fn json_contains_three_args_eq_true_uses_the_token_argument() {
++    let catalog = json_catalog();
++    let call = Expr::Func {
++        name: "json_contains".into(),
++        args: vec![
++            col(1),
++            Expr::Literal(Value::Str("$.tags".into())),
++            Expr::Literal(Value::Str("\"a\"".into())),
++        ],
++    };
++    let eq_true = cmp(call, CmpOp::Eq, Expr::Literal(Value::Str("true".into())));
++    assert_pushed_json_term(&eq_true, &catalog, "$.tags:s:a");
++}
++
++/// `json_exists_path = true` pushes the path term; `= false` stays residual.
++#[test]
++fn json_exists_path_false_stays_on_the_row_filter() {
++    let catalog = json_catalog();
++    let exists = Expr::Func {
++        name: "json_exists_path".into(),
++        args: vec![col(2), Expr::Literal(Value::Str("$.tags".into()))],
++    };
++    let eq_true = cmp(
++        exists.clone(),
++        CmpOp::Eq,
++        Expr::Literal(Value::Str("true".into())),
++    );
++    assert_pushed_json_term(&eq_true, &catalog, "$.tags:p:");
++
++    for negative in [
++        cmp(
++            exists.clone(),
++            CmpOp::Eq,
++            Expr::Literal(Value::Str("false".into())),
++        ),
++        cmp(exists.clone(), CmpOp::Eq, Expr::Literal(Value::Bool(false))),
++        cmp(
++            exists.clone(),
++            CmpOp::Ne,
++            Expr::Literal(Value::Str("true".into())),
++        ),
++        cmp(exists, CmpOp::Gt, Expr::Literal(Value::Str("false".into()))),
++    ] {
++        assert_residual_expr(&negative, &catalog);
++    }
++}
++
++#[test]
++fn json_contains_negated_comparisons_do_not_push_the_positive_term() {
++    let catalog = json_catalog();
++    let contains = json_contains_call(1, "\"a\"");
++    for negative in [
++        cmp(
++            contains.clone(),
++            CmpOp::Eq,
++            Expr::Literal(Value::Str("false".into())),
++        ),
++        cmp(
++            contains.clone(),
++            CmpOp::Eq,
++            Expr::Literal(Value::Bool(false)),
++        ),
++        cmp(
++            contains.clone(),
++            CmpO
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3670** (2026-12-17): fix(rust-engine): restore nightly Loom and fix slow test failures (@yuzhichang)
-- **PR #3668** (2026-12-16): test(rust-engine): add TLA+ protocol models and fix concurrency findings (@yuzhichang)
-- **PR #3666** (2026-12-15): docs: align PR and issue templates and workflows with RAGFlow (@yuzhichang)
-- **PR #3665** (2026-12-17): test(loadtest): resume interrupted phases and add row-triggered kill (@zzy1017-crypto)
-- **PR #3664** (2026-12-15): fix(rust-engine): accept bare json_contains() and json_exists_path() as filter predicates (@qinling0210)
-- **PR #3663** (2026-12-15): fix(rust-engine): query each column's full-text index for cross-column filter_fulltext (@qinling0210)
+- **PR #3688** (2026-12-28): fix(rust-engine): push down json_contains()/json_exists_path() = true on JSON indexes (@qinling0210)
+- **PR #3687** (2026-12-27): refactor(rust-engine): eliminate code-quality findings and align byte gates with the reference (@yuzhichang)
+- **PR #3686** (2026-12-24): feat(rust-engine): compact MULTIVECTOR storage codecs, PQ/IVFPQ training, and bounded PLAID rerank (@yingfeng)
+- **PR #3685** (2026-12-24): feat(rust-engine): optimize FUSION match_tensor rerank and add Gather options to PLAID (@yingfeng)
+- **PR #3684** (2026-12-25): perf(query): speed up hybrid search filter masks, fusion, and total_hits_count (@qinling0210)
+- **PR #3683** (2026-12-23): refactor(rust-engine): unify index tail sealing entry points (@yuzhichang)
 
 ---
 
@@ -1825,44 +2066,60 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. rust-engine): restore nightly Loom and fix slow test failures
+## X. rust-engine): push down json_contains()/json_exists_path() = true on JSON indexe
 
 **RULE**:
-When implementing operations in `.github/workflows/rust_engine.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infiniflow/infinity. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `rust_engine/crates/executor/src/engine/tests_ut.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infiniflow/infinity. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `25d9b5ee`: rust-engine): restore nightly Loom and fix slow test failures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `efa22ffa`: rust-engine): push down json_contains()/json_exists_path() = true on JSON indexes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/rust_engine.yml`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust_engine/crates/executor/src/engine/tests_ut.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-  # list wholesale and drop mold. The sanitizer step sets `RUSTFLAGS`
-  # deliberately to instrument the target build.
-          run_tlc .scratch/tla/WalRecovery/tlc-import.log \
-            -cleanup -teSpecOutDir .scratch/tla/WalRecovery \
-            -config rust_engine/tla/WalRecovery/WalRecoveryImport.cfg \
-            -metadir .scratch/tla/WalRecovery/state-import -workers 4 \
-            rust_engine/tla/WalRecovery/WalRecovery.tla
-        # "smallest unfinished ts never runs ahead" rule. Scope Loom to txn
-        # because a global --cfg loom disables tokio::fs in storage.
-        run: cargo test -p txn --features loom --lib loom_model
+    /// Regression: `json_contains` / `json_exists_path` compared with `true` still push
+    /// the membership/path term on a JSON index; `= false` stays residual.
+    #[tokio::test]
+    async fn json_boolean_function_comparisons_push_down_correctly() {
+        let dir = tempdir().unwrap();
+        let e = Engine::open_async(dir.path(), Default::default())
+            .await
+            .unwrap();
+        e.execute("CREATE TABLE jc (id INT, doc JSON, body VARCHAR);")
+            .await
+            .unwrap();
+        e.execute(
+            r#"INSERT INTO jc VALUES (1, '["a","b"]', 'hello world'), (2, '["b"]', 'hello there'), (3, '["a"]', 'other text');"#,
+        )
+        .await
+        .unwrap();
+        e.execute("CREATE INDEX idx_jc_doc ON jc (doc);")
+            .await
+            .unwrap();
+        e.execute("CREATE INDEX idx_jc_body ON jc (body) USING FULLTEXT;")
+            .await
+            .unwrap();
+
+        let ids = |values: &[&str]| -> Vec<Vec<String>> {
+            values.iter().map(|v| vec![v.to_string()]).collect()
+        };
+        assert_eq!(
+            rows(&e, r#"SELECT id FROM jc WHERE json_contains(doc, '"a"');"#).await,
+            ids(&["1", "3"])
+      
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-  # list wholesale and drop mold. The loom and sanitizer steps set `RUSTFLAGS`
-  # deliberately - they want a clean slate - and pass the linker flag themselves
-  # where it matters.
-        # "smallest unfinished ts never runs ahead" rule. Takes ~15 s.
-        run: RUSTFLAGS="--cfg loom" cargo test -p txn --lib loom
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `25d9b5ee` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `efa22ffa` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-28T07:01:22.647Z",
+  "updated_at": "2026-12-28T07:33:26.105Z",
   "stats": {
-    "total_discovered": 23430,
-    "approved_pending_harvest": 22285,
+    "total_discovered": 23440,
+    "approved_pending_harvest": 22294,
     "harvested_count": 0,
-    "rejected_count": 1145,
+    "rejected_count": 1146,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22243,
+      "COMMUNITY_AND_EXPERT": 22253,
       "OFFICIAL_DOCUMENTATION": 696,
       "STANDARDS_AND_SPECIFICATIONS": 269,
       "ENGINEERING_BLOGS": 16,
@@ -507477,6 +507477,219 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/paradedb-paradedb-learnings.md",
         "fileName": "paradedb-paradedb-learnings.md"
+      }
+    },
+    "SRC-BB6E59205E20": {
+      "id": "SRC-BB6E59205E20",
+      "url": "https://github.com/user-attachments/assets/e2c4749a-7752-4688-973a-f9dfe5e28b48",
+      "title": "https://github.com/user-attachments/assets/e2c4749a-7752-4688-973a-f9dfe5e28b48",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T07:33:20.913Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md",
+        "fileName": "neuralnomadsai-codenomad-learnings.md"
+      }
+    },
+    "SRC-F8981D46B0E6": {
+      "id": "SRC-F8981D46B0E6",
+      "url": "https://github.com/user-attachments/files/36897082/index.html",
+      "title": "https://github.com/user-attachments/files/36897082/index.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T07:33:21.220Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md",
+        "fileName": "neuralnomadsai-codenomad-learnings.md"
+      }
+    },
+    "SRC-7B65940BDC4E": {
+      "id": "SRC-7B65940BDC4E",
+      "url": "http://oldbox.test/",
+      "title": "http://oldbox.test/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-28T07:33:21.509Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md",
+        "fileName": "neuralnomadsai-codenomad-learnings.md"
+      }
+    },
+    "SRC-B8DD787F9F79": {
+      "id": "SRC-B8DD787F9F79",
+      "url": "https://m3.material.io/components",
+      "title": "https://m3.material.io/components",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T07:33:24.365Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md",
+        "fileName": "tableproapp-tablepro-learnings.md"
+      }
+    },
+    "SRC-4E5843674A63": {
+      "id": "SRC-4E5843674A63",
+      "url": "https://developer.android.com/about/versions",
+      "title": "https://developer.android.com/about/versions",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T07:33:24.673Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md",
+        "fileName": "tableproapp-tablepro-learnings.md"
+      }
+    },
+    "SRC-E18767A4EB9F": {
+      "id": "SRC-E18767A4EB9F",
+      "url": "https://developer.android.com/reference",
+      "title": "https://developer.android.com/reference",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T07:33:24.942Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md",
+        "fileName": "tableproapp-tablepro-learnings.md"
+      }
+    },
+    "SRC-56F060D26C0D": {
+      "id": "SRC-56F060D26C0D",
+      "url": "https://m3.material.io/",
+      "title": "https://m3.material.io/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T07:33:25.202Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md",
+        "fileName": "tableproapp-tablepro-learnings.md"
+      }
+    },
+    "SRC-8E6C46DDAA6A": {
+      "id": "SRC-8E6C46DDAA6A",
+      "url": "https://developer.android.com/docs/quality-guidelines",
+      "title": "https://developer.android.com/docs/quality-guidelines",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T07:33:25.511Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md",
+        "fileName": "tableproapp-tablepro-learnings.md"
+      }
+    },
+    "SRC-E5BE646B04D9": {
+      "id": "SRC-E5BE646B04D9",
+      "url": "https://cs.android.com/",
+      "title": "https://cs.android.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T07:33:25.778Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md",
+        "fileName": "tableproapp-tablepro-learnings.md"
+      }
+    },
+    "SRC-E384D457242C": {
+      "id": "SRC-E384D457242C",
+      "url": "https://issuetracker.google.com/",
+      "title": "https://issuetracker.google.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T07:33:26.105Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md",
+        "fileName": "tableproapp-tablepro-learnings.md"
       }
     }
   }

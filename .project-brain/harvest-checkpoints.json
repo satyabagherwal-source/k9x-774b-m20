@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-28T07:17:35.194Z",
+  "last_updated": "2026-12-28T07:33:15.363Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -11466,14 +11466,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-infiniflow-infinity",
-      "content_hash": "40de8483102051120fddcaf6f78df14217ca9946ea46e5040addcbbdc26a672f",
-      "verified_at": "2026-12-25T07:02:35.761Z",
+      "content_hash": "f1783afc1f3df57ae244797346f84352d64f482e94545862aff51662a7f93099",
+      "verified_at": "2026-12-28T07:33:15.362Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T07:02:35.761Z"
+      "last_updated": "2026-12-28T07:33:15.362Z"
     },
     "astral-sh/ruff": {
       "repository": "astral-sh/ruff",
@@ -12096,14 +12096,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tableproapp-tablepro",
-      "content_hash": "32e19a9eff8b971b24573f7e78000332df99200089c08e2ec3d620e3cde955e2",
-      "verified_at": "2026-12-25T07:30:53.607Z",
+      "content_hash": "14092792fff5741ef3f59f207d37f70102436895ed672edbe926fa90e51704af",
+      "verified_at": "2026-12-28T07:33:08.671Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T07:30:53.607Z"
+      "last_updated": "2026-12-28T07:33:08.671Z"
     },
     "twostraws/ControlRoom": {
       "repository": "twostraws/ControlRoom",
@@ -21486,14 +21486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-neuralnomadsai-codenomad",
-      "content_hash": "2e554f51eabaf5d825f60ac628b022ec603dd0976e57b967cb4946f1776b5ae5",
-      "verified_at": "2026-12-25T10:54:42.553Z",
+      "content_hash": "0918594b63aba33fcac39f53db8e29f3692e3a7519703231d5aad725fbaa32db",
+      "verified_at": "2026-12-28T07:33:03.348Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T10:54:42.553Z"
+      "last_updated": "2026-12-28T07:33:03.348Z"
     },
     "black-forest-labs/flung-8b": {
       "repository": "black-forest-labs/flung-8b",

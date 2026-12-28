@@ -4,22 +4,22 @@
 {
   "source_repository": "NeuralNomadsAI/CodeNomad",
   "source_url": "https://github.com/NeuralNomadsAI/CodeNomad",
-  "source_version": "9220800c",
+  "source_version": "2e67b257",
   "license": "MIT",
-  "timestamp": "2026-12-25T10:54:43.106Z",
+  "timestamp": "2026-12-28T07:33:03.907Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-neuralnomadsai-codenomad",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NeuralNomadsAI/CodeNomad](https://github.com/NeuralNomadsAI/CodeNomad) (Revision: `9220800c`).  
-> **License**: MIT | **Timestamp**: `2026-12-25T10:54:43.106Z`  
+> **Provenance**: Harvested from [NeuralNomadsAI/CodeNomad](https://github.com/NeuralNomadsAI/CodeNomad) (Revision: `2e67b257`).  
+> **License**: MIT | **Timestamp**: `2026-12-28T07:33:03.907Z`  
 > **Learning ID**: `learn-github-neuralnomadsai-codenomad`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `NeuralNomadsAI/CodeNomad` (Commit: `9220800c`)
+- **Target Repository**: `NeuralNomadsAI/CodeNomad` (Commit: `2e67b257`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NeuralNomadsAI/CodeNomad](https://github.com/NeuralNomadsAI/CodeNomad))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T10:54:39.998Z  
+> **Harvest Timestamp**: 2026-12-28T07:33:00.691Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The Native Rust OpenCode Client for Developers
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 2732 stars
+- **Stars / Engagement**: 2741 stars
 
 ---
 
@@ -581,6 +581,238 @@ export async function engineCases() {
 
 ```
 
+### Core Architecture Module: `crates/codenomad-desktop-webview/src/apple_impl/lifecycle.rs`
+```
+//! `WKWebView` creation, reparenting, geometry, profile, visibility, and teardown.
+#[cfg(target_os = "macos")]
+use super::support::appkit_frame_for_bounds;
+use super::{
+    Inner, PlatformWebView, WKWebView,
+    delegate::RuneWebViewDelegate,
+    support::{ObservedLocation, build_ns_cookie, load_url_on_webview, select_data_store},
+};
+use crate::{
+    Bounds, CreateConfig, ParentWindow, ViewKind, Wake, WebViewError, WebViewEvent, extract_origin,
+};
+use block2::RcBlock;
+use objc2::{rc::Retained, runtime::ProtocolObject};
+#[cfg(target_os = "macos")]
+use objc2_app_kit::NSView;
+use objc2_core_foundation::{CGPoint, CGRect, CGSize};
+use objc2_foundation::{MainThreadMarker, NSHTTPCookie, NSString, ns_string};
+use objc2_web_kit::{
+    WKContentWorld, WKNavigationDelegate, WKUIDelegate, WKUserScript, WKUserScriptInjectionTime,
+    WKWebViewConfiguration,
+};
+#[cfg(target_os = "macos")]
+use std::ptr::NonNull;
+use std::{
+    cell::{Cell, RefCell},
+    collections::VecDeque,
+    rc::Rc,
+};
+
+/// Android's restricted views have no long-press menu.
+#[cfg(target_os = "ios")]
+const NO_LONG_PRESS_MENU: &str = "(() => {
+    const off = () => document.documentElement?.style?.setProperty('-webkit-touch-callout', 'none')
+    off()
+    document.addEventListener('DOMContentLoaded', off)
+})()";
+
+impl PlatformWebView {
+    pub(crate) fn create(config: CreateConfig, wake: Wake) -> Result<Self, WebViewError> {
+        let mtm = MainThreadMarker::new().ok_or(WebViewError::RuntimeInitFailed)?;
+        #[cfg(target_os = "macos")]
+        let parent_ptr = {
+            let ParentWindow::AppKit(ns_view_ptr) = config.parent else {
+                return Err(WebViewError::InvalidWindowHandle);
+            };
+            NonNull::new(ns_view_ptr as *mut NSView).ok_or(WebViewError::InvalidWindowHandle)?
+        };
+        #[cfg(target_os = "ios")]
+        let ParentWindow::UiKit = config.parent else {
+            return Err(WebViewError::InvalidWindowHandle);
+        };
+
+        let initial_origin = extract_origin(&config.initial_url);
+        let allowed_sidecar_scope = config
+            .allowed_path_prefix
+            .and_then(|prefix| initial_origin.clone().map(|origin| (origin, prefix)));
+
+        let cookies: Vec<Retained<NSHTTPCookie>> = config
+            .initial_cookies
+            .iter()
+            .filter_map(build_ns_cookie)
+            .collect();
+
+        let inner = Rc::new(RefCell::new(Inner {
+            kind: config.kind,
+            #[cfg(target_os = "macos")]
+            direct: config.kind == ViewKind::WebPreview
+                && !config.restricted
+                && allowed_sidecar_scope.is_none(),
+            disposed: false,
+            allow_next_offline_load: false,
+            allowed_sidecar_scope,
+            current_origin: initial_origin,
+            navigation: None,
+            pending_initial_url: Some(config.initial_url.clone()),
+            cookies_pending: cookies.len(),
+            last_frame: None,
+            last_visible: Some(false),
+            events: VecDeque::new(),
+            #[cfg(target_os = "macos")]
+            popups: Vec::new(),
+            #[cfg(target_os = "macos")]
+            file_panel: None,
+            #[cfg(target_os = "macos")]
+            agent_activation: Rc::default(),
+            #[cfg(target_os = "ios")]
+            shows_page: false,
+            #[cfg(target_os = "ios")]
+            requested_url: config.initial_url.clone(),
+            #[cfg(target_os = "ios")]
+            dialog: None,
+            #[cfg(target_os = "ios")]
+            seeded_cookies: (config.kind == ViewKind::SideCar)
+                .then(|| cookies.clone())
+                .unwrap_or_default(),
+            #[cfg(target_os = "ios")]
+            restricted: config.restricted,
+            #[cfg(target_os = "ios")]
+            relay_prefix: None,
+            #[cfg(target_os = "ios")]
+            logical_origin: None,
+            #[cfg(target_os = "ios")]
+            popup: None,
+            #[cfg(target_os = "ios")]
+            opener: std::rc::Weak::new(),
+            wake,
+        }));
+
+        // Remote previews behave like local ones; only offline documents stay locked down.
+        let locked = config.restricted && config.kind == ViewKind::OfflineHtml;
+        let store = select_data_store(config.kind, config.data_store_identifier, mtm);
+        let wk_config = unsafe { WKWebViewConfiguration::new(mtm) };
+        unsafe {
+            wk_config.setWebsiteDataStore(&store);
+            #[cfg(target_os = "ios")]
+            if config.restricted {
+                let script = WKUserScript::initWithSource_injectionTime_forMainFrameOnly(
+                    mtm.alloc(),
+                    &NSString::from_str(NO_LONG_PRESS_MENU),
+                    WKUserScriptInjectionTime::AtDocumentStart,
+                    false,
+                );
+                wk_config.userContentController().addUserScript(&script);
+            }
+            // Ordinary links stay in the view; a popup shares this configuration.
+            #[cfg(target_os = "ios")]
+            if config.kind == ViewKind::WebPreview {
+                let script = WKUserScript::initWithSource_injectionTime_forMainFrameOnly(
+                    mtm.alloc(),
+                    &NSString::from_str(include_str!("../page_js/tab.js")),
+                    WKUserScriptInjectionTime::AtDocumentStart,
+                    true,
+                );
+                wk_config.userContentController().addUserScript(&script);
+            }
+            if config.kind == ViewKind::WebPreview {
+                // The controller retains the script and its isolated world for this view.
+                let world = WKContentWorld::worldWithName(ns_string!("codenomad-browser"), mtm);
+                let script =
+                    WKUserScript::initWithSource_injectionTime_forMainFrameOnly_inContentWorld(
+                        mtm.alloc::<WKUserScript>(),
+                        &NSString::from_str(crate::webkit_history::SCRIPT),
+                        WKUserScriptInjectionTime::AtDocumentStart,
+                        false,
+                        &world,
+                    );
+                wk_config.userContentController().addUserScript(&script);
+            }
+            #[cfg(target_os = "macos")]
+            if inner.borrow().direct {
+                let script = WKUserScript::initWithSource_injectionTime_forMainFrameOnly(
+                    mtm.alloc(),
+                    &NSString::from_str(include_str!("../webkit-popup.js")),
+                    WKUserScriptInjectionTime::AtDocumentStart,
+                    false,
+                );
+                wk_config.userContentController().addUserScript(&script);
+            }
+            let prefs = wk_config.preferences();
+            #[allow(deprecated)]
+            prefs.setJavaScriptCanOpenWindowsAutomatically(
+                // Android opens a window only on a user gesture.
+                cfg!(target_os = "macos") && !config.restricted && config.kind == ViewKind::SideCar,
+            );
+        }
+
+        let [width, height] = config.initial_mobile.unwrap_or([1, 1]).map(f64::from);
+        let initial_frame = CGRect::new(CGPoint::new(0.0, 0.0), CGSize::new(width, height));
+        let webview = unsafe {
+            WKWebView::initWithFrame_configuration(
+                mtm.alloc::<WKWebView>(),
+                initial_frame,
+                &wk_config,
+            )
+        };
+
+        let delegate = RuneWebViewDelegate::new(Rc::downgrade(&inner), mtm);
+        unsafe {
+            webview.setHidden(true);
+            #[cfg(target_os = "macos")]
+            if config.initial_mobile.is_some() {
+                webview
+                    .setCustomUserAgent(Some(&NSString::from_str(crate::WEBKIT_MOBILE_USER_AGENT)));
+            }
+            // The swipe stands in for Android's system Back.
+            webview.setAllowsBackForwardNavigationGestures(cfg!(target_os = "ios") && !locked);
+            if locked || (cfg!(target_os = "ios") && config.restricted) {
+                webview.setAllowsLinkPreview(false);
+            }
+            let nav_proto: &ProtocolObject<dyn WKNavigationDelegate> =
+                ProtocolObject::from_ref(&*delegate);
+            let ui_proto: &ProtocolObject<dyn WKUIDelegate> = ProtocolObject::from_ref(&*delegate);
+            webview.setNavigationDelegate(Some(nav_proto));
+            webview.setUIDelegate(Some(ui_proto));
+            // SAFETY: `parent_ptr` comes from Rune's live `AppKitWindowHandle::ns_view` on main thread.
+            #[cfg(target_os = "macos")]
+            parent_ptr.as_ref().addSubview(&webview);
+        }
+        #[cfg(target_os = "ios")]
+        let parent = super::ios::parent().ok_or(WebViewError::InvalidWindowHandle)?;
+
+        if cookies.is_empty() {
+            if let Ok(mut guard) = inner.try_borrow_mut() {
+                guard.pending_initial_url = None;
+            }
+            if config.kind != ViewKind::OfflineHtml {
+                load_url_on_webview(&webview, &config.initial_url)?;
+            }
+        } else {
+            let cookie_store = unsafe { store.httpCookieStore() };
+            let remaining = Rc::new(Cell::new(cookies.len()));
+            for cookie in cookies {
+                let rem = Rc::clone(&remaining);
+                let weak_inner = Rc::downgrade(&inner);
+                let webview_ref = webview.clone();
+                let block = RcBlock::new(move || {
+                    let left = rem.get().saturating_sub(1);
+                    rem.set(left);
+                    if left == 0
+                        && let Some(inner_rc) = weak_inner.upgrade()
+                    {
+                        let url_to_load = inner_rc.try_borrow_mut().ok().and_then(|mut guard| {
+                            guard.cookies_pending = 0;
+                            if guard.disposed {
+                                None
+                            } else {
+                                guard.pending_initial_url.take()
+          
+```
+
 ### Core Architecture Module: `crates/codenomad-desktop-webview/src/linux_impl/lifecycle.rs`
 ```
 //! Linux X11/GTK host window and `WebKitGTK` lifecycle, geometry, profile, visibility, and teardown.
@@ -746,6 +978,7 @@ impl PlatformWebView {
             disposed: false,
             allow_next_offline_load: false,
             load_failed: false,
+            agent_activation: Rc::default(),
             history_flags: (false, false),
             popup_pump: Rc::default(),
             allowed_sidecar_scope,
@@ -815,253 +1048,7 @@ impl PlatformWebView {
             mobile: config.initial_mobile,
             inner,
             webview: Some(webview),
-            x11: Some(X11Host {
-                xlib,
-               
-```
-
-### Core Architecture Module: `crates/codenomad-desktop-webview/src/macos_impl/lifecycle.rs`
-```
-//! macOS `WKWebView` creation, reparenting, geometry, profile, visibility, and teardown.
-use super::{
-    Inner, PlatformWebView,
-    delegate::RuneWebViewDelegate,
-    support::{
-        ObservedLocation, appkit_frame_for_bounds, build_ns_cookie, load_url_on_webview,
-        select_data_store,
-    },
-};
-use crate::{
-    Bounds, CreateConfig, ParentWindow, ViewKind, Wake, WebViewError, WebViewEvent, extract_origin,
-};
-use block2::RcBlock;
-use objc2::{rc::Retained, runtime::ProtocolObject};
-use objc2_app_kit::NSView;
-use objc2_core_foundation::{CGPoint, CGRect, CGSize};
-use objc2_foundation::{MainThreadMarker, NSHTTPCookie, NSString, ns_string};
-use objc2_web_kit::{
-    WKContentWorld, WKNavigationDelegate, WKUIDelegate, WKUserScript, WKUserScriptInjectionTime,
-    WKWebView, WKWebViewConfiguration, WKWebsiteDataStore,
-};
-use std::{
-    cell::{Cell, RefCell},
-    collections::VecDeque,
-    ptr::NonNull,
-    rc::Rc,
-};
-
-impl PlatformWebView {
-    pub(crate) fn create(config: CreateConfig, wake: Wake) -> Result<Self, WebViewError> {
-        let mtm = MainThreadMarker::new().ok_or(WebViewError::RuntimeInitFailed)?;
-        let ParentWindow::AppKit(ns_view_ptr) = config.parent else {
-            return Err(WebViewError::InvalidWindowHandle);
-        };
-        let parent_ptr =
-            NonNull::new(ns_view_ptr as *mut NSView).ok_or(WebViewError::InvalidWindowHandle)?;
-
-        let initial_origin = extract_origin(&config.initial_url);
-        let allowed_sidecar_scope = config
-            .allowed_path_prefix
-            .and_then(|prefix| initial_origin.clone().map(|origin| (origin, prefix)));
-
-        let cookies: Vec<Retained<NSHTTPCookie>> = config
-            .initial_cookies
-            .iter()
-            .filter_map(build_ns_cookie)
-            .collect();
-
-        let inner = Rc::new(RefCell::new(Inner {
-            kind: config.kind,
-            direct: config.kind == ViewKind::WebPreview
-                && !config.restricted
-                && allowed_sidecar_scope.is_none(),
-            disposed: false,
-            allow_next_offline_load: false,
-            allowed_sidecar_scope,
-            current_origin: initial_origin,
-            navigation: None,
-            pending_initial_url: Some(config.initial_url.clone()),
-            cookies_pending: cookies.len(),
-            last_frame: None,
-            last_visible: Some(false),
-            events: VecDeque::new(),
-            popups: Vec::new(),
-            wake,
-        }));
-
-        // Remote previews behave like local ones; only offline documents stay locked down.
-        let locked = config.restricted && config.kind == ViewKind::OfflineHtml;
-        let store = select_data_store(config.kind, config.data_store_identifier, mtm);
-        let wk_config = unsafe { WKWebViewConfiguration::new(mtm) };
-        unsafe {
-            wk_config.setWebsiteDataStore(&store);
-            if config.kind == ViewKind::WebPreview {
-                // The controller retains the script and its isolated world for this view.
-                let world = WKContentWorld::worldWithName(ns_string!("codenomad-browser"), mtm);
-                let script =
-                    WKUserScript::initWithSource_injectionTime_forMainFrameOnly_inContentWorld(
-                        mtm.alloc::<WKUserScript>(),
-                        &NSString::from_str(crate::webkit_history::SCRIPT),
-                        WKUserScriptInjectionTime::AtDocumentStart,
-                        false,
-                        &world,
-                    );
-                let controller = wk_config.userContentController();
-                controller.addUserScript(&script);
-                if inner.borrow().direct {
-                    let script = WKUserScript::initWithSource_injectionTime_forMainFrameOnly(
-                        mtm.alloc(),
-                        &NSString::from_str(include_str!("../webkit-popup.js")),
-                        WKUserScriptInjectionTime::AtDocumentStart,
-                        false,
-                    );
-                    controller.addUserScript(&script);
-                }
-            }
-            let prefs = wk_config.preferences();
-            #[allow(deprecated)]
-            prefs.setJavaScriptCanOpenWindowsAutomatically(
-                !config.restricted && config.kind == ViewKind::SideCar,
-            );
-        }
-
-        let [width, height] = config.initial_mobile.unwrap_or([1, 1]).map(f64::from);
-        let initial_frame = CGRect::new(CGPoint::new(0.0, 0.0), CGSize::new(width, height));
-        let webview = unsafe {
-            WKWebView::initWithFrame_configuration(
-                mtm.alloc::<WKWebView>(),
-                initial_frame,
-                &wk_config,
-            )
-        };
-
-        let delegate = RuneWebViewDelegate::new(Rc::downgrade(&inner), mtm);
-        unsafe {
-            webview.setHidden(true);
-            if config.initial_mobile.is_some() {
-                webview
-                    .setCustomUserAgent(Some(&NSString::from_str(crate::WEBKIT_MOBILE_USER_AGENT)));
-            }
-            webview.setAllowsBackForwardNavigationGestures(false);
-            if locked {
-                webview.setAllowsLinkPreview(false);
-            }
-            let nav_proto: &ProtocolObject<dyn WKNavigationDelegate> =
-                ProtocolObject::from_ref(&*delegate);
-            let ui_proto: &ProtocolObject<dyn WKUIDelegate> = ProtocolObject::from_ref(&*delegate);
-            webview.setNavigationDelegate(Some(nav_proto));
-            webview.setUIDelegate(Some(ui_proto));
-            // SAFETY: `parent_ptr` comes from Rune's live `AppKitWindowHandle::ns_view` on main thread.
-            parent_ptr.as_ref().addSubview(&webview);
-        }
-
-        if cookies.is_empty() {
-            if let Ok(mut guard) = inner.try_borrow_mut() {
-                guard.pending_initial_url = None;
-            }
-            load_url_on_webview(&webview, &config.initial_url)?;
-        } else {
-            let cookie_store = unsafe { store.httpCookieStore() };
-            let remaining = Rc::new(Cell::new(cookies.len()));
-            for cookie in cookies {
-                let rem = Rc::clone(&remaining);
-                let weak_inner = Rc::downgrade(&inner);
-                let webview_ref = webview.clone();
-                let block = RcBlock::new(move || {
-                    let left = rem.get().saturating_sub(1);
-                    rem.set(left);
-                    if left == 0
-                        && let Some(inner_rc) = weak_inner.upgrade()
-                    {
-                        let url_to_load = inner_rc.try_borrow_mut().ok().and_then(|mut guard| {
-                            guard.cookies_pending = 0;
-                            if guard.disposed {
-                                None
-                            } else {
-                                guard.pending_initial_url.take()
-                            }
-                        });
-                        if let Some(url) = url_to_load {
-                            let _ = load_url_on_webview(&webview_ref, &url);
-                        }
-                    }
-                });
-                // SAFETY: `cookie_store` and `cookie` are valid main-thread ObjC objects.
-                unsafe {
-                    cookie_store.setCookie_completionHandler(&cookie, Some(&block));
-                }
-            }
-        }
-
-        if let Ok(mut guard) = inner.try_borrow_mut() {
-            guard.push_event(WebViewEvent::Ready);
-        }
-
-        Ok(Self {
-            mobile: config.initial_mobile,
-            observed_location: ObservedLocation::default(),
-            history: RefCell::default(),
-            inner,
-            webview: Some(webview),
-            _delegate: Some(delegate),
-            popup_window: None,
-        })
-    }
-
-    pub(crate) fn reparent(&mut self, parent: ParentWindow) -> Result<(), WebViewError> {
-        let _main = MainThreadMarker::new().ok_or(WebViewError::RuntimeInitFailed)?;
-        let ParentWindow::AppKit(address) = parent else {
-            return Err(WebViewError::InvalidWindowHandle);
-        };
-        let parent =
-            NonNull::new(address as *mut NSView).ok_or(WebViewError::InvalidWindowHandle)?;
-        let view = self
-            .webview
-            .as_ref()
-            .ok_or(WebViewError::RuntimeInitFailed)?;
-        // SAFETY: Rune supplies a live content view on the AppKit thread. Keep
-        // both the WKWebView and its old superview retained across the move.
-        unsafe {
-            let old = view.superview().ok_or(WebViewError::InvalidWindowHandle)?;
-            let destination = parent.as_ref();
-            destination.addSubview(view);
-            if !view
-                .superview()
-                .is_some_and(|v| std::ptr::eq(&*v, destination))
-            {
-                old.addSubview(view);
-                return Err(WebViewError::InvalidWindowHandle);
-            }
-        }
-        self.inner.borrow_mut().last_frame = None;
-        Ok(())
-    }
-
-    pub(crate) fn set_bounds(&mut self, bounds: Bounds, scale: f64) -> Result<(), WebViewError> {
-        let Some(webview) = self.webview.clone() else {
-            return Ok(());
-        };
-        let disposed = self.inner.try_borrow().map(|g| g.disposed).unwrap_or(true);
-        if disposed {
-            return Ok(());
-        }
-        // SAFETY: `webview` is a live main-thread `WKWebView`.
-        let Some(superview) = (unsafe { webview.superview() }) else {
-            return Ok(());
-        };
-        let (parent_height, is_flipped) = (superview.frame().size.height, superview.isFlipped());
-        let frame = appkit_frame_for_bounds(bounds, scale, parent_height, is_flipped);
-
-        let unchanged = self
-            .inner
-            .try_borrow()
-            .map(|g| g.last_frame == Some(frame))
-            .unwrap_or(false);
-        if unchanged {
-            return Ok(());
-        }
-        webview.setFrame(frame);
-        if let Ok(mut guard) =
+            x11: Some(X1
 ```
 
 ### Core Architecture Module: `crates/codenomad-desktop-webview/src/windows_impl/lifecycle.rs`
@@ -1204,6 +1191,45 @@ pub(super) fn apply_visible(inner: &Rc<RefCell<Inner>>, visible: bool) {
     }
 }
 
+impl PlatformWebView {
+    pub(crate) fn set_hidden_rendering(&self, active: bool) -> Result<(), WebViewError> {
+        let bounds = {
+            let state = self
+                .inner
+                .try_borrow()
+                .map_err(|_| WebViewError::RuntimeInitFailed)?;
+            if state.kind != ViewKind::WebPreview || state.is_disposed() {
+                return Ok(());
+            }
+            state.last_bounds
+        };
+        // A pending popup has its own unshown HWND, so its client bounds are safe.
+        if active && self.popup.is_none() {
+            let parked = Bounds {
+                x: -(Bounds::MAX_EXTENT as i32),
+                y: 0,
+                ..bounds.ok_or(WebViewError::InvalidBounds)?
+            };
+            // SetBounds commits to last_bounds only on success. Never unhide the
+            // controller at its old screen position if WebView2 refused the move.
+            apply_bounds(&self.inner, parked, 1.0);
+            if !self
+                .inner
+                .try_borrow()
+                .is_ok_and(|s| s.last_bounds == Some(parked))
+            {
+                return Err(WebViewError::InvalidBounds);
+            }
+        }
+        apply_visible(&self.inner, active);
+        self.inner
+            .try_borrow()
+            .is_ok_and(|s| s.last_visible == Some(active))
+            .then_some(())
+            .ok_or(WebViewError::RuntimeInitFailed)
+    }
+}
+
 pub(super) fn apply_load_html(inner: &Rc<RefCell<Inner>>, html: &str) -> Result<(), WebViewError> {
     if html.len() > MAX_OFFLINE_HTML_BYTES {
         return Err(WebViewError::NavigationFailed);
@@ -1275,12 +1301,14 @@ pub(super) fn start_environment(
     initial_mobile: Option<[u32; 2]>,
 ) -> Result<PlatformWebView, WebViewError> {
     let parent = HWND(parent_hwnd as *mut c_void);
+    super::focus::watch(parent);
     let user_data = storage_directory.to_string_lossy().into_owned();
     let user_data_wide = CoTaskMemPWSTR::from(user_data.as_str());
     let env_options: ICoreWebView2EnvironmentOptions = env::build_environment_options().into();
-    let in_private = inner
+    let (in_private, site_popups) = inner
         .try_borrow()
-        .is_ok_and(|g| g.kind == ViewKind::OfflineHtml);
+        .map(|g| (g.kind == ViewKind::OfflineHtml, g.site_popups()))
+        .map_err(|_| WebViewError::RuntimeInitFailed)?;
 
     let env_inner = Rc::clone(&inner);
     let env_disposed = Rc::clone(&disposed);
@@ -1309,43 +1337,7 @@ pub(super) fn start_environment(
                 guard.environment = Some(env.clone());
             }
 
-            let ctrl_inner = Rc::clone(&env_inner);
-            let ctrl_mobile = env_mobile.clone();
-            let ctrl_handler = CreateCoreWebView2ControllerCompletedHandler::create(Box::new(
-                move |hr, controller| {
-                    on_controller_created(
-                        &ctrl_inner,
-                        hr,
-                        controller,
-                        &ctrl_mobile,
-                        initial_mobile,
-                    );
-                    Ok(())
-                },
-            ));
-
-            // SAFETY: `env` is a live WebView2 environment and `parent` is the owning Rune HWND;
-            // no RefCell borrow is held across the COM call.
-            let created = if in_private
-                && let Ok(env10) = env.cast::<ICoreWebView2Environment10>()
-                && let Ok(options) = unsafe { env10.CreateCoreWebView2ControllerOptions() }
-            {
-                let _ = unsafe { options.SetIsInPrivateModeEnabled(true) };
-                unsafe {
-                    env10.CreateCoreWebView2ControllerWithOptions(parent, &options, &ctrl_handler)
-                }
-            } else {
-                unsafe { env.CreateCoreWebView2Controller(parent, &ctrl_handler) }
-            };
-            if created.is_err()
-                && let Ok(mut guard) = env_inner.try_borrow_mut()
-            {
-                guard.push_event(WebViewEvent::InitFailed(WebViewError::RuntimeInitFailed));
-            }
-            Ok(())
-        }));
-
-    // SAFETY: `user_data_wide` and `env_options` stay alive for the duratio
+            let ctrl_inner = Rc::clone(
 ```
 
 ### Core Architecture Module: `crates/rune-theme-codenomad/src/empty_state.rs`
@@ -2033,11 +2025,11 @@ pub(super) fn start_with_catalog(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3818** (2026-12-25): **[Bug]: Can't cleanly switch from a worktree to the main workspace session**
-  *Symptoms*: ### App Variant  Rune  ### CodeNomad Version  2.1.0  ### OpenCode Version  2.6.7  ### Operating System & Version  ubuntu 24.04  ### Issue Summary  Switching from worktree to the main workspacce requires clicking Retry button  ### Steps to Reproduce  Setup: remote CodeNomad server (this doesn't seem to be a problem on local only sessions)  1. Be in a session that is assigned to a worktree 2. Change the selector to Workspace (.) 3. Observe that you must click the "Retry" button before you can do anything  ### Expected Behavior  Switching from workspace to another worktree doesn't require clicking Retry. I don't think switching from a worktree to the main workspace should require the Retry button either.  ### Logs & Screenshots  _No response_  ### Additional Context  This is a minor issue with an easy workaround, but an issue nonetheless. I run this against a remote CodeNomad server; this doesn't seem to be a problem with a local opencode session in my testing.
+- **Issue #3947** (2026-12-27): **[Bug]: Internal browser preview floats over chat and clips its content**
+  *Symptoms*: ### App Variant  Rune  ### CodeNomad Version  2.1.2  ### OpenCode Version  2.6.3 (running daemon 2.6.7)  ### Operating System & Version  Windows 11 x64  ### Issue Summary   Internal browser preview floats over chat and clips its content  ### Steps to Reproduce  1. Open a session in CodeNomad desktop. 2. In the Files panel, select index.html and open the internal browser preview. 3. Observe the preview area and the game canvas inside it.  ### Expected Behavior  - Preview is docked in the preview pane (or can be resized/maximised), and the chat stays readable. - Game UI and sprites stay inside the preview viewport without overlapping or being clipped.  ### Logs & Screenshots  <img width="1920" height="1032" alt="image" src="https://github.com/user-attachments/assets/e2c4749a-7752-4688-973a-f9dfe5e28b48" />  [index.html](https://github.com/user-attachments/files/36897082/index.html)  ### Additional Context  - Client: Rune (desktop, preferences window) - UI source: bundled - Server OS: Windows 11 Pro (10.0.26200) x64
 
-- **Issue #3801** (2026-12-25): **[Bug]: Delete session not reliable**
-  *Symptoms*: ### App Variant  Rune  ### CodeNomad Version  2.1.0  ### OpenCode Version  2.6.7  ### Operating System & Version  Ubuntu 24.04  ### Issue Summary  Deleting a session via the CodeNomad UI doesn't always delete the session  ### Steps to Reproduce  This is something new in version 2.1.0. My setup is a remote CodeNomad server on my same network.  1. Create a session 2. Click the delete icon next to the session 3. Click the confirm button 4. Observe that sometimes the session does not actually get deleted (not in CodeNomad UI, not in opencode)  ### Expected Behavior  Delete button reliably deletes sessions  ### Logs & Screenshots  n/a didn't see anything interesting in log  ### Additional Context  Agent says the following (unverified by me)  > Description: Actual: after the user confirms, CodeNomad 2.1.0 hides the row, then drops the deletion before sending any request if the client's server attestation is currently revoked. The row returns and no error is shown, so the session remains in both the UI and OpenCode. > > Expected: a confirmed deletion is sent and then settles as deleted, or as refused with an error. dev-docs/UI_SHELL.md says unclear outcomes are re-read "until the project is closed"; it documents no silent discard for an open project. > > Trigger: confirming while attestation is revoked. That happens whenever the last counted event stream (conversation or preferences) closes, through a network drop, server restart or stream handoff such as switching sessions, and las
+- **Issue #3857** (2026-12-26): **[Bug]: Failed worktree move leaves session's Send and worktree controls disabled until full UI restart**
+  *Symptoms*: ### App Variant  Rune  ### CodeNomad Version  2.1.1  ### OpenCode Version  2.6.7  ### Operating System & Version  Ubuntu 24.04  ### Issue Summary  After a failed worktree creation/placement operation, the affected session's Send and worktree controls remain visibly disabled. History still loads and other sessions work normally. Fully exiting and reopening the UI restores functionality.  ### Steps to Reproduce  The original failure has not been reproduced deterministically and has only happened once across the creation of 50+ worktrees since the release of 2.1.0.  My setup is CodeNomad running on a remote server but the same network. Remote and UI were both 2.1.1 when this happened. I did not take any mutating action on the remote server after this happened.  Observed sequence:  1. Open an existing, idle session attached to the default workspace. 2. Create a worktree for the session and attempt to switch the conversation to it. 3. The operation fails or appears to hang. The server logs an HTTP 502 during worktree placement. 4. Return to the affected session:    - History loads.    - Send is visibly disabled, including when attempting to submit a prompt.    - The worktree selector is visibly disabled.    - No persistent spinner or explanatory tooltip is displayed.    - Other sessions continue working normally. 5. Switching sessions or reopening the UI without fully terminating its process does not resolve the restriction. 6. Completely exit the UI and reopen it. 7. The session 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2054,738 +2046,510 @@ pub(super) fn start_with_catalog(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `61c6b7ba` (2026-12-25)
-**Commit Message**: fix(rune): keep the reading place while rows are measured (#3814)
+### Incident Patch 1: `b97398ff` (2026-12-27)
+**Commit Message**: fix(preview): suppress macOS file chooser after agent activation (#3969)
 
-Coming back to a conversation could land one message too high or a few
-pixels off when rows got their final height after the place was
-restored. Rows measured below the kept message were read as the reader
-scrolling, and a receipt banner could save the half laid-out screen as
-the place.
+Mirror Linux's `agent_activation` guard on macOS so agent clicks that
+trigger `input.click()` immediately or after a delay no longer open
+`NSOpenPanel` or steal composer focus (follow-up to #3964), while
+preserving manual file choosing and #3944 `keep_keyboard`. Installs an
+`NSEvent` local monitor on `WebPreview` views and popups that disarms
+only on physical clicks inside the visible view or key presses with
+focus inside the view, without adding any security limit or modifying
+`Cargo.toml`/`Cargo.lock`.
 
-The Windows failure was the test: it gave the record 800 ms of wall
-clock. It now waits for the record itself.
+Verified with `rustfmt --edition 2024 --check`, `node
+scripts/check-structure.mjs`, and `git diff --check`; combined pre-merge
+build check and Intel macOS VM test pending.
 
-Verified: full `codenomad-rune` suite, Windows 3693 passed, Linux 3695
-passed. The Linux reading tests fail without the change.
-
-`dev` currently fails the style policy in
-`composer/speech_tests/live.rs` (from #3812), not touched here.
-
-**File**: `packages/rune-app/src/chat/reader/reconcile.rs` (modified, +8/-0)
+**File**: `crates/codenomad-desktop-webview/src/apple_impl.rs` (modified, +5/-0)
 ```diff
-@@ -453,6 +453,14 @@ pub(crate) fn preserve_anchor_in_place(s: &mut State) {
-     {
-         return;
-     }
-+    // While a restored place is being laid out, the screen is not where the reader is: the
-+    // same place is applied again.
-+    if s.transcript_display.reading().restore_settling() {
-+        if let Some(reader) = &mut s.reader {
-+            reader.anchor_in_place(reader.bookmark.clone());
-+        }
-+        return;
-+    }
-     let history_bounds = s.tool_diff_preferences.history_bounds.get();
-     let cached_gap = s.history_detached || s.reader.as_ref().is_some_and(|reader| reader.gap);
-     let Bookmark::Message { id, offset } = s
+@@ -77,6 +77,9 @@ struct Inner {
+     /// The file chooser last shown, to dismiss with the view.
+     #[cfg(target_os = "macos")]
+     file_panel: Option<objc2::rc::Weak<objc2_app_kit::NSOpenPanel>>,
++    /// An agent activated the page since the person last did: its file chooser stays shut.
++    #[cfg(target_os = "macos")]
++    agent_activation: Rc<std::cell::Cell<bool>>,
+     /// The page's sign-in window, one at a time.
+     #[cfg(target_os = "ios")]
+     popup: Option<PlatformWebView>,
+@@ -143,6 +146,8 @@ pub(crate) struct PlatformWebView {
+     // Strong reference kept alive because `WKWebView`'s delegate properties are weak.
+     _delegate: Option<Retained<RuneWebViewDelegate>>,
+     #[cfg(target_os = "macos")]
++    input_monitor: Option<file_panel::InputMonitor>,
++    #[cfg(target_os = "macos")]
+     popup_window: Option<Retained<objc2_app_kit::NSWindow>>,
+     #[cfg(target_os = "macos")]
+     parked_parent: RefCell<Option<objc2::rc::Weak<objc2_app_kit::NSView>>>,
 ```
 
-**File**: `packages/rune-app/src/chat/reading/frame_restore.rs` (modified, +3/-4)
+**File**: `crates/codenomad-desktop-webview/src/apple_impl/file_panel.rs` (modified, +76/-8)
 ```diff
-@@ -354,12 +354,11 @@ pub(super) fn live_history_metrics(cx: &rune::Cx<State>) -> Option<LiveHistoryMe
-     })
- }
+@@ -2,15 +2,82 @@
+ use super::{Inner, WKWebView, delegate::RuneWebViewDelegate};
+ use crate::ViewKind;
+ use block2::{Block, RcBlock};
+-use objc2::{DefinedClass, MainThreadOnly, msg_send, rc::Retained};
+-use objc2_app_kit::{NSModalResponse, NSModalResponseOK, NSOpenPanel};
+-use objc2_foundation::{NSArray, NSURL};
++use objc2::{DefinedClass, MainThreadOnly, class, msg_send, rc::Retained, runtime::AnyObject};
++use objc2_app_kit::{
++    NSEvent, NSEventMask, NSEventType, NSModalResponse, NSModalResponseOK, NSOpenPanel, NSView,
++};
++use objc2_foundation::{MainThreadMarker, NSArray, NSURL};
+ use objc2_web_kit::WKOpenPanelParameters;
+ use std::{
+     cell::{Cell, RefCell},
+-    ptr,
++    ptr::{self, NonNull},
++    rc::Rc,
+ };
  
--// Prepending or measuring virtual rows shifts the offset by the height change of `rows`, which
--// equals total scrollport growth unless a sibling above `rows` (such as a session banner) also
--// changed height during the same commit pass.
-+// Prepending or measuring virtual rows shifts the offset by the height change of those above the
-+// view: all of the scrollport's growth, or only part of that of `rows` when others change below.
- pub(super) fn layout_compensated(delta: f32, growth: f32, rows_growth: Option<f32>) -> bool {
-     (growth.abs() > 0.5 && (delta - growth).abs() <= 0.5)
--        || rows_growth.is_some_and(|rg| rg.abs() > 0.5 && (delta - rg).abs() <= 0.5)
-+        || rows_growth.is_some_and(|rg| delta * rg > 0.0 && delta.abs() <= rg.abs() + 0.5)
- }
- 
- pub(crate) fn probe_resuming_scroll(s: &State, cx: &rune::Cx<State>) {
-```
-
-**File**: `packages/rune-app/src/chat/reading/mod.rs` (modified, +7/-0)
-```diff
-@@ -350,6 +350,13 @@ impl Reading {
-             .is_some_and(|anchor| anchor.manual_seq == self.scroll_state.get().manual_seq)
-     }
- 
-+    /// A restored place is still being laid out: the screen does not show it yet.
-+    pub(crate) fn restore_settling(&self) -> bool {
-+        self.resize_anchor
-+            .as_ref()
-+            .is_some_and(|anchor| anchor.settling)
-+    }
++/// Hands the chooser back to the person at their first click or key aimed at the view. Agent
++/// steps call the view directly, so `NSApplication` never shows them to this monitor.
++pub(super) struct InputMonitor(Retained<AnyObject>);
 +
-     pub(super) fn set_jump(&mut self, id: String) {
-         self.discard_passage();
-         self.jump = Some(id);
-```
-
-**File**: `packages/rune-app/src/chat/reading/viewport.rs` (modified, +9/-1)
-```diff
-@@ -176,7 +176,15 @@ pub(crate) fn viewport(s: &State, history: El, scroll_stack: bool) -> El {
-                 ignore_remount_bottom: false,
-                 pending_scroll_commit: false,
-             };
--            if next.user_moved_from(prev)
-+            // A `Programmatic` shift within the height change is the view kept in place while
-+            // rows are measured around it.
-+            let (shift, growth) = (next.offset - prev.offset, next.max - prev.max);
-+            let compensated = matches!(
-+                at.source,
-+                rune_theme_codenomad::timeline::ScrollSource::Programmatic
-+            ) && shift * growth > 0.0
-+                && shift.abs() <= growth.abs();
-+            if (!compensated && next.user_moved_from(prev))
-                 || (at.source == rune_theme_codenomad::timeline::ScrollSource::Direct
-                     && (next.offset - prev.offset).abs() > 0.5)
-             {
-```
-
-**File**: `packages/rune-app/src/chat/session_cache.rs` (modified, +14/-0)
-```diff
-@@ -216,6 +216,20 @@ pub(crate) fn record_place(s: &mut State, now: f64, tx: &mut rune::Tx) {
-         }
-     }
- }
-+/// Whether the position on screen has had its turn to be recorded.
-+#[cfg(test)]
-+pub(crate) fn place_recorded(s: &State) -> bool {
-+    let (Some(reader), Some((_, _, session)), Some((at, seen, None))) = (
-+        &s.reader,
-+        s.transcript_display.scope(),
-+        &s.session_snapshots.seen,
-+    ) else {
++impl InputMonitor {
++    pub(super) fn new(view: &WKWebView, agent: Rc<Cell<bool>>) -> Option<Self> {
++        let mtm = view.mtm();
++        let view = objc2::rc::Weak::new(view);
++        let handler = RcBlock::new(move |event: NonNull<NSEvent>| -> *mut NSEvent {
++            // SAFETY: AppKit passes a live event to the handler.
++            let input = unsafe { event.as_ref() };
++            if agent.get() && view.load().is_some_and(|view| aims_at(&view, input, mtm)) {
++                agent.set(false);
++            }
++            event.as_ptr()
++        });
++        let mask = NSEventMask::LeftMouseDown
++            | NSEventMask::RightMouseDown
++            | NSEventMask::OtherMouseDown
++            | NSEventMask::KeyDown;
++        // Sent by hand, like the sheet below.
++        // SAFETY: the block matches `NSEvent *(^)(NSEvent *)` and returns the event it was given.
++        let monitor: Option<Retained<AnyObject>> = unsafe {
++            msg_send![
++                class!(NSEvent),
++                addLocalMonitorForEventsMatchingMask: mask,
++                handler: &*handler
++            ]
++        };
++        monitor.map(Self)
++    }
++}
++
++impl Drop for InputMonitor {
++    fn drop(&mut self) {
++        // SAFETY: the token of a monitor added above, removed only here.
++        unsafe { NSEvent::removeMonitor(&self.0) };
++    }
++}
++
++/// A click inside the view, or a key while it holds the keyboard: typing elsewhere in the
++/// window says nothing about the page.
++fn aims_at(view: &WKWebView, event: &NSEvent, mtm: MainThreadMarker) -> bool {
++    let Some(window) = view.window() else {
 +        return false;
 +    };
-+    let bounds = s.tool_diff_preferences.history_bounds.get();
-+    at == session && seen.near(&reader.bookmark_at(s.transcript_display.reading(), bounds))
++    if event.window(mtm).as_deref() != Some(&*window) {
++        return false;
++    }
++    if event.r#type() == NSEventType::KeyDown {
++        window.firstResponder().is_some_and(|responder| {
++            responder
++                .downcast_ref::<NSView>()
++                .is_some_and(|v| v.isDescendantOf(view))
++        })
++    } else {
++        !view.isHiddenOrHasHiddenAncestor()
++            && view.mouse_inRect(
++                view.convertPoint_fromView(event.locationInWindow(), None),
++                view.bounds(),
++            )
++    }
 +}
 +
- /// The filter of the rows on screen.
- fn shown_filter(s: &State) -> Option<String> {
-     s.reader
+ /// WebKit raises an exception for a completion handler released unanswered: dropping this
+ /// cancels.
+ struct Reply(Cell<Option<RcBlock<dyn Fn(*mut NSArray<NSURL>)>>>);
+@@ -53,10 +120,11 @@ impl RuneWebViewDelegate {
+         let Some(inner) = self.ivars().inner.upgrade() else {
+             return;
+         };
+-        if !inner
+-            .try_borrow()
+-            .is_ok_and(|g| !g.disposed && g.kind != ViewKind::OfflineHtml)
+-        {
++        // A site can ask for a file well after its click handler returned: an agent's click
++        // stays the last word until the person's next one.
++        if !inner.try_borrow().is_ok_and(|g| {
++            !g.disposed && g.kind != ViewKind::OfflineHtml && !g.agent_activation.get()
++        }) {
+             return;
+         }
+         cancel_file_panel(&inner);
 ```
 
-**File**: `packages/rune-app/src/launcher/session_switch_ux_tests/reading_position.rs` (modified, +8/-4)
+**File**: `crates/codenomad-desktop-webview/src/apple_impl/lifecycle.rs` (modified, +16/-0)
 ```diff
-@@ -31,8 +31,7 @@ pub(super) async fn pump_until(
+@@ -81,6 +81,8 @@ impl PlatformWebView {
+             popups: Vec::new(),
+             #[cfg(target_os = "macos")]
+             file_panel: None,
++            #[cfg(target_os = "macos")]
++            agent_activation: Rc::default(),
+             #[cfg(target_os = "ios")]
+             shows_page: false,
+             #[cfg(target_os = "ios")]
+@@ -243,7 +245,20 @@ impl PlatformWebView {
+             guard.push_event(WebViewEvent::Ready);
+         }
+ 
++        // Only a preview takes agent steps.
++        #[cfg(target_os = "macos")]
++        let input_monitor = (config.kind == ViewKind::WebPreview)
++            .then(|| {
++                super::file_panel::InputMonitor::new(
++                    &webview,
++                    inner.borrow().agent_activation.clone(),
++                )
++            })
++            .flatten();
++
+         Ok(Self {
++            #[cfg(target_os = "macos")]
++            input_monitor,
+             #[cfg(target_os = "macos")]
+             mobile: config.initial_mobile,
+             observed_location: ObservedLocation::default(),
+@@ -437,6 +452,7 @@ impl PlatformWebView {
+                 .unwrap_or_default();
+             drop(popups);
+             super::file_panel::cancel_file_panel(&self.inner);
++            self.input_monitor = None;
+         }
+         #[cfg(target_os = "ios")]
+         {
+```
+
+**File**: `crates/codenomad-desktop-webview/src/apple_impl/page.rs` (modified, +11/-1)
+```diff
+@@ -60,6 +60,8 @@ impl PlatformWebView {
+         if state.disposed || state.kind != ViewKind::WebPreview {
+             return Err(WebViewError::RuntimeInitFailed);
+         }
++        #[cfg(target_os = "macos")]
++        let activation = state.agent_activation.clone();
+         drop(state);
+         let view = self
+             .webview
+@@ -96,7 +98,15 @@ impl PlatformWebView {
+             callback
+         };
+         #[cfg(target_os = "macos")]
+-        let op = crate::webkit_pointer::dispatch(view, op)?;
++        let op = {
++            // Already validated above: every activating step is a pointer or a call.
++            let armed = crate::webkit_pointer::activates(&op) && !activation.replace(true);
++            crate::webkit_pointer::dispatch(view, op).inspect_err(|_| {
++                if armed {
++                    activation.set(false);
++                }
++            })?
++        };
+         let (script, callback) = if let crate::PageOp::History { capture } = op {
+             // SAFETY: live main-thread WKWebView. Retain the items for identity comparison.
+             let items = unsafe {
+```
+
+**File**: `crates/codenomad-desktop-webview/src/apple_impl/popup.rs` (modified, +5/-0)
+```diff
+@@ -42,6 +42,7 @@ fn build_popup_view(
+         events: VecDeque::new(),
+         popups: Vec::new(),
+         file_panel: None,
++        agent_activation: Rc::default(),
+         wake,
+     }));
+     let delegate = RuneWebViewDelegate::with_role(Rc::downgrade(&state), mtm, true);
+@@ -71,7 +72,11 @@ fn build_popup_view(
+     if let Ok(mut guard) = state.try_borrow_mut() {
+         guard.push_event(WebViewEvent::Ready);
      }
++    // The agent drives popups too: each is a tab of its own.
++    let input_monitor =
++        super::file_panel::InputMonitor::new(&child, state.borrow().agent_activation.clone());
+     let host = PlatformWebView {
++        input_monitor,
+         mobile: None,
+         history: RefCell::default(),
+         observed_location: ObservedLocation::default(),
+```
+
+**File**: `crates/codenomad-desktop-webview/src/webkit_pointer.rs` (modified, +2/-1)
+```diff
+@@ -40,7 +40,8 @@ pub(crate) fn dispatch(view: &platform::View, op: PageOp) -> Result<PageOp, WebV
+     Ok(PageOp::Checkpoint)
  }
  
--/// The conversation is read from the server and at its place; then long enough for the place to
--/// be recorded.
-+/// The conversation is read from the server, at its place, and that place is recorded.
- async fn settle(rt: &mut Runtime<State>, start: Instant, id: &str) {
-     pump_until(rt, start, "did not settle", |s| {
-         crate::workspace::active_session(s) == Some(id)
-@@ -44,8 +43,13 @@ async fn settle(rt: &mut Runtime<State>, start: Instant, id: &str) {
-             })
-     })
-     .await;
--    let until = Instant::now() + Duration::from_millis(800);
--    pump_until(rt, start, "did not record", |_| Instant::now() >= until).await;
-+    pump_until(
-+        rt,
-+        start,
-+        "did not record",
-+        crate::chat::session_cache::place_recorded,
-+    )
-+    .await;
- }
- 
- pub(super) async fn choose(rt: &mut Runtime<State>, start: Instant, id: &str) {
+-#[cfg(target_os = "linux")]
++/// The steps after which a page's file chooser is the agent's, not the person's.
++#[cfg(any(target_os = "linux", target_os = "macos"))]
+ pub(crate) fn activates(op: &PageOp) -> bool {
+     matches!(op, PageOp::Pointer(e) if e.kind == "mousePressed" && e.button == Some("left"))
+         || matches!(
 ```
 
 ---
 
-### Incident Patch 2: `a7c2f7df` (2026-12-25)
-**Commit Message**: fix(rune): keep the reading position across conversations and restarts (#3793)
+### Incident Patch 2: `e2fb0624` (2026-12-28)
+**Commit Message**: fix(ci): resolve #3961 style policy violation and #3965 test setup failures (#3973)
 
 ## What and why
-In Rune, a reader far up in a conversation, or on a search result, came
-back at the end after switching conversations or restarting: older pages
-were never recorded, the disk copy wrote no position, and a conversation
-opened from search had no cache scope. The bookmark of the saved copy
-now carries the position, written once the view is still and somewhere
-new, and reopening reads the history around it.
+Fixes the four `dev` CI failures from `#3961` and `#3965` (run
+`52180963282`):
+- Rename `preview::bridge::Site::origin` to `Site::logical_origin` so
+`rune-style-policy` passes without adding an exception.
+- Wait for the initial host status in
+`settings::opencode::remote_tests::preferences::open` so
+`opencode-server-trigger` is mounted before switching servers.
+- Call `settings.web.poll_stats` inside
+`settings::web_tests::websearch_key`'s step helper so provider discovery
+runs.
 
-## Behaviour to know
-- The position does not depend on the identity of the history. Rows
-which can no longer be vouched for (new turn, undo here or in another
-window, redo, committed revert, cleanup, reconnection) leave a position
-alone in the file, never nothing. An undo of a conversation off screen
-removes its rows from the file at the next frame. A later open reads the
-history from the server around the position, or shows the end if that
-message is gone.
-- After a restart, positions last for the 12 most recent conversations,
-like the saved text, and only while restoring the previous state is on.
-- Coming back to an older page paints it at once from the copy in
-memory, within the same 
+## Verification
+- `rustfmt --edition 2024 --check`, `node scripts/check-structure.mjs`,
+`git diff --check`: passed
+- `cargo +1.99.1 run --locked -p rune-style-policy` (worktree CWD): exit
+0
+- `cargo +1.99.1 test --locked -p codenomad-rune-app --bin
+codenomad-rune settings::opencode::remote_tests::preferences`: 3 passed,
+0 failed
+- `cargo +1.99.1 test --locked -p codenomad-rune-app --bin
+codenomad-rune settings::web_tests::websearch_key`: 1 passed, 0 failed
+- `cargo +1.99.1 check --locked --target aarch64-linux-android -p
+codenomad-rune-app`: exit 0
 
-**File**: `crates/codenomad-client/src/recovery/demand.rs` (modified, +10/-0)
+**File**: `packages/rune-app/src/preview/bridge.rs` (modified, +1/-1)
 ```diff
-@@ -15,6 +15,8 @@ pub enum Target {
- pub struct Reading {
-     pub generation: u64,
-     pub target: Option<Target>,
-+    /// The screen keeps rows which stop before the latest message while this is read.
-+    pub older_page: bool,
- }
+@@ -190,7 +190,7 @@ impl Site {
  
- pub struct Demand {
-@@ -32,6 +34,7 @@ pub fn open() -> (Demand, Observer) {
-     let reading = Arc::new(Mutex::new(Reading {
-         generation: 0,
-         target: Some(Target::Latest),
-+        older_page: false,
-     }));
-     (
-         Demand {
-@@ -47,10 +50,17 @@ pub fn open() -> (Demand, Observer) {
- 
- impl Demand {
-     pub fn publish(&self, target: Option<Target>) -> u64 {
-+        self.publish_over(target, false)
-+    }
-+
-+    /// [`Self::publish`], saying whether the screen keeps an older page meanwhile: live rows then
-+    /// wait for the read, as on any older page.
-+    pub fn publish_over(&self, target: Option<Target>, older_page: bool) -> u64 {
-         let generation = {
-             let mut reading = self.reading.lock().unwrap();
-             reading.generation = reading.generation.wrapping_add(1);
-             reading.target = target;
-+            reading.older_page = older_page;
-             reading.generation
-         };
-         let _ = self.wake.try_send(());
-```
-
-**File**: `crates/codenomad-client/src/recovery/reader/fence.rs` (modified, +4/-4)
-```diff
-@@ -194,10 +194,10 @@ pub(super) fn decide_sync_admission(input: SyncAdmissionInput) -> SyncAdmission
-     if quiescent {
-         return SyncAdmission::Quiescent;
-     }
--    let streaming_admitted = !input.historical_target
--        && input.wire_history_current
--        && input.cold_boundary_current
--        && !input.page_has_newer;
-+    // A window which reaches the end is live, whatever it was read around: waiting for a quiet one
-+    // would freeze the answer being written.
-+    let streaming_admitted =
-+        input.wire_history_current && input.cold_boundary_current && !input.page_has_newer;
-     if streaming_admitted {
-         SyncAdmission::Streaming
-     } else {
-```
-
-**File**: `crates/codenomad-client/src/recovery/reader/mod.rs` (modified, +13/-2)
-```diff
-@@ -157,9 +157,19 @@ impl Reader {
-         self.resident = rows;
+     /// The origin the relayed content stands for.
+     #[cfg(mobile)]
+-    pub(super) fn origin(&self) -> &str {
++    pub(super) fn logical_origin(&self) -> &str {
+         &self.origin
      }
  
-+    /// The screen keeps an older page which no read has replaced yet. Its read stays owed, live
-+    /// rows wait for it, and only asking for the end gives the page up.
-+    pub(super) fn owes_older_page(&self) -> bool {
-+        self.historical && self.anchored.is_some()
-+    }
-+
-     /// No window will follow: live events must not wait for one, and no read trims or repairs
-     /// what they add.
-     pub(super) fn live_without_window(&mut self) {
-+        if self.owes_older_page() && !self.latest_snapshot_pending() {
-+            return;
-+        }
-+        self.historical = false;
-         self.anchored = None;
-         self.unreadable = true;
-         self.owed.clear();
-@@ -300,7 +310,7 @@ impl Reader {
-                 self.generation = want.generation;
-                 self.active_reader = !closed && want.target.is_some();
-                 self.anchored = if closed { None } else { want.target };
--                self.historical = false;
-+                self.historical = want.older_page && self.active_reader;
-                 self.clear_resident();
-                 self.known = HashSet::new();
-                 self.owed = HashSet::new();
-@@ -394,7 +404,8 @@ impl Reader {
-             upstream: wire.upstream.load(SeqCst),
-             stream_closed: wire.is_stream_closed(),
-             placement_changed: wire.is_placement_changed(),
--            historical: self.historical,
-+            // An older page shown before its read still has to be read.
-+            historical: self.historical && self.anchored.is_none(),
-         })
-         .then_some(self.quiet)
-     }
 ```
 
-**File**: `crates/codenomad-client/src/recovery/tail_catchup_tests/unread_window.rs` (modified, +69/-25)
+**File**: `packages/rune-app/src/preview/mobile.rs` (modified, +1/-1)
 ```diff
-@@ -13,9 +13,10 @@ struct Read {
-     tails: Arc<AtomicUsize>,
- }
- 
--/// Opens a conversation at `target` whose window answers `answer(attempt)`.
-+/// Opens a conversation at `target`, `older_page` while its screen keeps one, whose window answers
-+/// `answer(attempt)`.
- async fn open(
--    target: demand::Target,
-+    (target, older_page): (demand::Target, bool),
-     answer: fn(usize) -> (u16, String),
-     test: impl AsyncFnOnce(&mut Read),
- ) {
-@@ -60,7 +61,7 @@ async fn open(
-     let (out, _out) = bounded(256);
-     let (cmd_tx, cmd_rx) = bounded(8);
-     let (demand_tx, demand_rx) = demand::open();
--    let _generation = demand_tx.publish(Some(target));
-+    let _generation = demand_tx.publish_over(Some(target), older_page);
-     let (reader_tx, reader_rx) = bounded(32);
-     let reading = ReadingLane {
-         demand: demand_rx,
-@@ -105,7 +106,7 @@ fn a_short_failure_keeps_the_reading_position() {
-         ),
-     };
-     run(open(
--        demand::Target::Around("u1".into()),
-+        (demand::Target::Around("u1".into()), false),
-         answer,
-         async |read| {
-             loop {
-@@ -129,7 +130,7 @@ fn a_short_failure_keeps_the_reading_position() {
- #[test]
- fn a_history_that_cannot_be_read_is_asked_for_once() {
-     run(open(
--        demand::Target::Latest,
-+        (demand::Target::Latest, false),
-         |_| (200, BLOCKED.to_owned()),
-         async |read| {
-             while !matches!(read.events.recv().await.unwrap().2, Event::Failed(_)) {}
-@@ -156,30 +157,73 @@ fn a_history_that_cannot_be_read_is_asked_for_once() {
- }
- 
- #[test]
--fn an_unreadable_history_still_delivers_what_is_live() {
-+fn an_older_page_stays_owed_its_read_while_history_cannot_be_read() {
-+    let answer = |attempt: usize| match attempt {
-+        1 => (200, BLOCKED.to_owned()),
-+        _ => (
-+            200,
-+            window_body(
-+                json!([{"id": "u1", "type": "user", "text": "question"}]),
-+                false,
-+            ),
-+        ),
-+    };
-     run(open(
--        demand::Target::JumpLatest,
--        |_| (200, BLOCKED.to_owned()),
-+        (demand::Target::Around("u1".into()), true),
-+        answer,
-         async |read| {
-             while !matches!(read.events.recv().await.unwrap().2, Event::Failed(_)) {}
--            // A reply already under way has no row here, so its text is lost; the next is not.
--            for (kind, id) in [
--                ("session.text.delta", "a1"),
--                ("session.step.started", "a2"),
--                ("session.text.started", "a2"),
--            ] {
--                let data = json!({"sessionID": "session", "assistantMessageID": id, "ordinal": 0, "delta": "x"});
--                read.sse.write_all(&sse_frame(kind, data)).await.unwrap();
--            }
--            let mut live = Vec::new();
--            while live.len() < 2 {
--                match read.events.recv().await.unwrap().2 {
--                    Event::Message(row) => live.push(row.id),
--                    Event::Text(id, _) => live.push(id),
--                    _ => {}
--                }
-+            for status in ["disconnected", "connected"] {
-+                read.sse.write_all(&status_frame(status)).await.unwrap();
-             }
--            assert_eq!(live, ["a2", "a2"]);
-+            let read_again = async {
-+                while !matches!(
-+                    read.events.recv().await.unwrap().2,
-+                    Event::ReaderSync { .. }
-+                        | Event::GuardedReaderSync { .. }
-+                        | Event::ReaderNavigation { .. }
-+                ) {}
-+            };
-+            tokio::time::timeout(Duration::from_secs(10), read_again)
-+                .await
-+                .expect("not read again");
-         },
-     ));
- }
-+
-+#[test]
-+fn an_unreadable_history_still_delivers_what_is_live() {
-+    // From the end, then from an older page, which goes with the history.
-+    for older_page in [false, true] {
-+        run(open(
-+            (demand::Target::JumpLatest, older_page),
-+            |_| (200, BLOCKED.to_owned()),
-+            async |read| {
-+                while !matches!(read.events.recv().await.unwrap().2, Event::Failed(_)) {}
-+                // A reply already under way has no row here, so its text is lost; the next is not.
-+                for (kind, id) in [
-+                    ("session.text.delta", "a1"),
-+                    ("session.step.started", "a2"),
-+                    ("session.text.started", "a2"),
-+                ] {
-+                    let data = json!({"sessionID": "session", "assistantMessageID": id, "ordinal": 0, "delta": "x"});
-+                    read.sse.write_all(&sse_frame(kind, data)).await.unwrap();
-+                }
-+                let mut live = Vec::new();
-+                let delivered = async {
-+                    while live.len() < 2 {
-+                        match read.events.recv().await.unwrap().2 {
-+                            Event::Message(row) => live.push(row.id),
-+        
-```
-
-**File**: `crates/codenomad-client/src/recovery/transport/native_events.rs` (modified, +5/-2)
-```diff
-@@ -352,6 +352,9 @@ impl TransportLoop<'_> {
-             _ => {}
-         }
-         let waiting_for_tail = self.reading.is_some() && self.reader.latest_snapshot_pending();
-+        // A read the screen waits for, of the end or over an older page, is tried again when the
-+        // turn ends.
-+        let read_owed = waiting_for_tail || self.reading.is_some() && self.reader.owes_older_page();
-         if !self.reader.active_reader
-             || self.reading.is_some() && self.reader.historical
-             || waiting_for_tail
-@@ -380,7 +383,7 @@ impl TransportLoop<'_> {
-                         native["created"].as_u64().filter(|&at| at > 0);
-                     self.reader.last_repair_at = None;
-                     self.reader.busy = false;
--                    if waiting_for_tail {
-+                    if read_owed {
-                         self.reader.unpark();
-                         self.reader.dirty = true;
-                         self.reader.quiet = Instant::now();
-@@ -421,7 +424,7 @@ impl TransportLoop<'_> {
-                 "session.compaction.ended"
-                 | "session.compaction.failed"
-                 | "session.step.failed"
--                    if waiting_for_tail =>
-+                    if read_owed =>
-                 {
-                     self.reader.unpark();
-                     self.reader.dirty = true;
-```
-
-**File**: `crates/codenomad-client/src/recovery/wake_tests/live_sse_reconciliation.rs` (modified, +11/-28)
-```diff
-@@ -303,8 +303,8 @@ fn resuming_historical_around_admits_once_across_concurrent_permission_and_fence
-                 }
-             }
- 
--            // 3. An Around target landing on the live tail (newer: null) must still reject a
--            // snapshot invalidated by a concurrent live delta and re-read cleanly.
-+            // 3. An Around target landing on the live tail (newer: null) is admitted like an opening
-+            // at the end, a live delta during the read included, and that delta follows it.
-             while snapshots.try_recv().is_ok() {}
-             demand_tx.publish(None);
-             demand_tx.publish(Some(demand::Target::Around("message-00599".into())));
-@@ -328,35 +328,18 @@ fn resuming_historical_around_admits_once_across_concurrent_permission_and_fence
-                 "unexpected status request: {req}"
+@@ -131,7 +131,7 @@ impl PlatformHost {
+             let site = self.document.site.as_ref();
+             view.set_popup_site_origin(
+                 site.map(bridge::Site::grant),
+-                site.map(bridge::Site::origin),
++                site.map(bridge::Site::logical_origin),
              );
-             write_json(&mut status, r#"{"id":"session","time":{}}"#).await;
--            // Must NOT admit stale tail snapshot; retries around after the 200 ms quiet delay.
--            let (mut retry_tail, req, body) = accept_window(&listener).await;
--            assert!(
--                req.starts_with("POST /api/workspaces/workspace/session-history/window")
--                    && body.contains("\"kind\":\"around\"")
--                    && body.contains("\"message-00599\""),
--                "expected retry around request for invalidated live tail, got {req} {body}"
--            );
--            while let Ok((_, _, ev)) = snapshots.try_recv() {
--                assert!(
--                    !matches!(ev, Event::ReaderSync { .. }),
--                    "stale live-tail snapshot must not have been admitted: {ev:?}"
--                );
--            }
--            let fresh_tail = r#"{"status":"window","latest":true,"older":{"kind":"before","messageID":"message-00599"},"newer":null,"messages":[{"id":"message-00599","type":"user","text":"tail row"},{"id":"message-00600","type":"assistant","content":[{"type":"text","text":"live reply"}]}]}"#;
--            write_json(&mut retry_tail, fresh_tail).await;
--            let (mut status, req, _) = accept_window(&listener).await;
--            assert!(
--                req.starts_with("GET /workspaces/workspace/instance/api/session/session"),
--                "unexpected status request: {req}"
--            );
--            write_json(&mut status, r#"{"id":"session","time":{}}"#).await;
-+            let mut admitted = false;
-             loop {
--                if let Event::ReaderSync { page, .. } = snapshots.recv().await.unwrap().2 {
--                    assert_eq!(page.rows.len(), 2);
--                    assert_eq!(page.rows[1].id, "message-00600");
--                    break;
-+                match snapshots.recv().await.unwrap().2 {
-+                    Event::ReaderSync { page, .. } => {
-+                        assert_eq!(page.rows.len(), 1);
-+                        admitted = true;
-+                    }
-+                    Event::Message(row) if row.id == "message-00600" => break,
-+                    _ => {}
-                 }
-             }
-+            assert!(admitted, "the live row came without the window");
- 
-             // 4. A real history boundary (session.revert.committed) arriving during an in-flight
-             // Target::Around read must still abort the read immediately and switch to Latest.
+         }
+     }
 ```
 
-**File**: `dev-docs/CACHE_REFRESH_CONVENTIONS.md` (modified, +7/-1)
+**File**: `packages/rune-app/src/settings/opencode/remote_tests/preferences.rs` (modified, +2/-1)
 ```diff
-@@ -235,7 +235,13 @@ leave a conversation mid-history and return. Compare three moments:
-    an unhydrated disk stub or an uncached selection also runs the fast tail and
-    promotes arrived prefetch rows into the pending preview while placement is in
-    flight. The [first frame](../packages/rune-app/src/chat/view.rs) shows the incoming
--   bookmark and usage. Keep the preview inert: static file chips, suspended
-+   bookmark and usage. The copy holds the rows around the bookmark, so an older
-+   page is painted again, the answer the reader stopped on included while still
-+   being written. Until its read answers, live rows are held back as on any older
-+   page (`Demand::publish_over`). A bookmark on a message replaces the latest window: it is not
-+   prefetched, the history around it is read once bound. A copy which cannot open
-+   at the bookmark (its row is not held, or the copy is prose only) is not
-+   painted: other messages would show first, then jump. Keep the preview inert: static file chips, suspended
-    observers, timeline and image reads, and no departing permissions.
-    A lost connection (CodeNomad or OpenCode) does not remove a visited
-    conversation: while `content_current()` holds, so no undo, pruning, move or
+@@ -126,7 +126,7 @@ async fn open() -> (Arc<Remote>, rune::Runtime<Harness>) {
+             {"id": "b", "name": "Oldbox", "baseUrl": "http://oldbox.test"}
+         ]),
+     );
+-    let rt = rune::Runtime::new(
++    let mut rt = rune::Runtime::new(
+         Harness {
+             status: Status::default(),
+             logging: logging::Logging::default(),
+@@ -138,6 +138,7 @@ async fn open() -> (Arc<Remote>, rune::Runtime<Harness>) {
+         (920.0, 1600.0),
+         rune::Env::new(false, 1.0),
+     );
++    pump_until(&mut rt, |h, _| h.status.value.is_some()).await;
+     (remote, rt)
+ }
+ 
 ```
 
-**File**: `dev-docs/SESSION_HISTORY_NAVIGATION.md` (modified, +16/-2)
+**File**: `packages/rune-app/src/settings/web_tests/websearch_key.rs` (modified, +5/-1)
 ```diff
-@@ -274,6 +274,18 @@ and agent (`packages/rune-app/src/chat/reader/pages.rs`).
- First/Latest and [edge paging](#earlier-messages-are-missing-at-the-top) use
- bounded reads. A jump can stay local when the current window contains the endpoint.
- For a missed tap after reconnection, check [when the floating Latest button moves](RUNE_WEB.md#a-tap-on-latest-misses-after-scrolling-to-the-first-message).
-+The reading position is kept with the
-+[saved copy](CACHE_REFRESH_CONVENTIONS.md#returning-to-a-visited-conversation).
-+In memory the copy holds the older page itself; the disk keeps the last messages
-+and the position. The position is recorded once the view settles: closing the
-+application sends nothing. Reopening reads the window around it; one which
-+reaches the latest message is admitted while the answer is still streaming. An
-+older page shown before its read keeps that read owed, through failures and
-+reconnections, until a read replaces it or the end is asked for; live messages
-+wait for it. A message asked for, such as a search result, wins over the saved
-+position. An undo, redo, revert commit or cleanup drops the saved rows; until
-+the conversation is opened again only the position is recorded, without any row
-+or history identity, so it survives any later change and can show no message.
- When a saved reading anchor is missing, automatic recovery tries the latest
- window. Explicit jumps retain the requested destination for retry
- (`crates/codenomad-client/src/backend.rs`, `packages/rune-app/src/timeline/navigation.rs`).
-@@ -316,7 +328,8 @@ admits prefetch, two reads can overlap the placement check:
- - The fast tail requests the last 12 messages (`limit=12&order=desc`).
- - The [latest window](../crates/codenomad-client/src/backend/window.rs)
-   supplies the larger history page. A hydrated [warm selection](CACHE_REFRESH_CONVENTIONS.md#returning-to-a-visited-conversation)
--  can still prefetch this window while skipping the fast tail.
-+  can still prefetch this window while skipping the fast tail. Neither read is
-+  made when the saved position is on a message.
- 
- While placement is still in flight,
- [`poll_pending_prefetch`](../packages/rune-app/src/launcher/selection.rs)
-@@ -368,7 +381,8 @@ When the window gives up and the screen has no row for the conversation, the
- tail once, then for the undo boundary from the session
- (`prefetch_last_messages`). It stays a provisional preview: the window replaces
- it and finds the bookmark untouched. A bookmark on an older message gets no
--preview; rows a filter hides stay hidden. Once the window says nothing will ever
-+preview, unless the conversation is opened on it with no row on screen and that
-+read fails; rows a filter hides stay hidden. Once the window says nothing will ever
- read the history, the client stops retrying. It is asked again only when its
- rows are dropped or the user retries, and, for a reply it caught under way, when
- a failed read reports again: the live reader does not hold that row. That reading
+@@ -70,10 +70,14 @@ fn a_host_without_saved_servers_still_opens_the_web_search_key_field() {
+     rt.state.settings.shared.borrow_mut().provider_target =
+         Some(Target::fixture(backend, "owned", None));
+     let step = |rt: &mut rune::Runtime<State>| {
+-        rt.update(|s, _| {
++        rt.update(|s, tx| {
+             let mut prefs = s.settings.shared.borrow_mut();
+             let _ = prefs.poll();
+             let _ = s.settings.web.poll(&mut prefs, &s.wake, true);
++            let _ = s
++                .settings
++                .web
++                .poll_stats(&mut prefs, &s.wake, true, 0.0, tx);
+         });
+         rt.frame(0.02);
+         std::thread::sleep(Duration::from_millis(15));
 ```
 
 ---
 
-### Incident Patch 3: `6ad275cf` (2026-12-25)
-**Commit Message**: fix(worktrees): finish a conversation move without asking to retry (#3822)
+### Incident Patch 3: `0e71bd58` (2026-12-27)
+**Commit Message**: fix(ui): reorder tabs with a finger, without arrows in Customize (#3959)
 
-Moving a conversation to another worktree through a saved remote server
-left it stuck on "Retry", with the worktree selector and Send disabled.
-The move closes the conversation's event stream, which the app took for
-a lost connection. It now checks the server's identity again by itself.
+A finger now reorders project tabs and right-panel tabs, which only a
+mouse could do. The up and down arrows of **Customize right panel** are
+gone: Status sections already move by their grip in Status itself.
 
-"Retry" still appears if the server cannot be reached, another server
-answers, or the conversation cannot be read at its new place.
+- **All tabs fit:** a swipe moves the tab.
+- **The strip scrolls:** a swipe still scrolls it; hold a tab, then drag
+it. Android and iOS give a short vibration when the tab is picked up.
+- **Hold and release a project tab:** opens its Rename menu, now when
+the finger lifts.
 
-Verified: stuck in 25 of 25 moves on the released 2.1.0 through a saved
-server, 0 of 53 connected directly. The new test fails without the
-change and passes with it (333 launcher and worktree tests pass on
-Windows). The fix has not been tried in the running app.
+**Platforms:** Android, iOS, Web and computers with a touch screen.
+Nothing changes with a mouse; the Up and Down keys still work in
+Customize.
 
-For #3818
+**Verified:** rustfmt, structure, semgrep, jscpd. In a windowless run
+with simulated touch, on both strips: swipe with and without overflow,
+hold then drag, scrolling at the edge, menu on release, and a normal tap
+afterwards. Not tried on a real phone.
 
-**File**: `dev-docs/WORKTREE_SESSION_PLACEMENT.md` (modified, +5/-2)
+**File**: `crates/rune-theme-codenomad/assets/catalogues/de.json` (modified, +0/-4)
 ```diff
-@@ -409,8 +409,11 @@ Rune retains the draft and reading anchor when rebinding a verified move.
- After an acknowledged move response, releasing the UI hold requires a
- complete native-project inventory, an exact placement read for the selected
- session, and activity reads covering the directories of both the surviving
--affected members and the current family. A lost acknowledgement leaves the
--family held in that window; never replay the move to infer its outcome
-+affected members and the current family. When the move left no event stream
-+vouching for the server, the client attests it again, then repeats those
-+reads; only a failed attestation or read asks the user to retry. A lost
-+acknowledgement leaves the family held in that window; never replay the move
-+to infer its outcome
- (`packages/rune-app/src/launcher/placement.rs`,
- `packages/rune-app/src/git/binding.rs`).
- 
+@@ -805,10 +805,6 @@
+   "instanceShell.rightPanel.actions.refreshDirty.message": "Die Datei hat ungespeicherte Änderungen. Das Aktualisieren verwirft Ihre Bearbeitungen. Fortfahren?",
+   "instanceShell.rightPanel.actions.save": "Speichern",
+   "instanceShell.rightPanel.customize.dragToReorder": "Ziehen zum Neuordnen.",
+-  "instanceShell.rightPanel.customize.moveStatusSectionDown": "Statusabschnitt {label} nach unten verschieben",
+-  "instanceShell.rightPanel.customize.moveStatusSectionUp": "Statusabschnitt {label} nach oben verschieben",
+-  "instanceShell.rightPanel.customize.moveTabDown": "Tab {label} nach unten verschieben",
+-  "instanceShell.rightPanel.customize.moveTabUp": "Tab {label} nach oben verschieben",
+   "instanceShell.rightPanel.customize.reset": "Zurücksetzen",
+   "instanceShell.rightPanel.customize.tabs": "Tabs",
+   "instanceShell.rightPanel.customize.title": "Rechtes Panel anpassen",
 ```
 
-**File**: `packages/rune-app/src/launcher/placement.rs` (modified, +20/-12)
+**File**: `crates/rune-theme-codenomad/assets/catalogues/en.json` (modified, +0/-4)
 ```diff
-@@ -147,18 +147,26 @@ pub(crate) async fn move_family(
-             .downcast_ref::<codenomad_client::git::Refusal>()
-             .is_some_and(codenomad_client::git::Refusal::placement_answered)
-     });
--    if answered
--        && let Ok((bound, title, actual)) =
--            reconcile(backend, project, id, &native, &mut affected, protect).await
--        && can_reconcile(&bound)
--    {
--        return Ok(Placement::Verified {
--            bound,
--            title,
--            confirmed: moved.is_ok() && actual == target,
--            actual,
--            attempted: true,
--        });
-+    // The move ends the conversation's event stream. If no other one vouched for the server meanwhile,
-+    // the server says again who it is, then the reads are done again.
-+    for _ in 0..if answered { 2 } else { 0 } {
-+        if !can_reconcile(backend) && backend.attest_server().await.is_err() {
-+            continue;
-+        }
-+        let Ok((bound, title, actual)) =
-+            reconcile(backend, project, id, &native, &mut affected, &protect).await
-+        else {
-+            break;
-+        };
-+        if can_reconcile(&bound) {
-+            return Ok(Placement::Verified {
-+                bound,
-+                title,
-+                confirmed: moved.is_ok() && actual == target,
-+                actual,
-+                attempted: true,
-+            });
-+        }
-     }
-     Ok(Placement::Held(
-         origin,
+@@ -805,10 +805,6 @@
+   "instanceShell.rightPanel.actions.refreshDirty.message": "File has unsaved changes. Refresh will discard your edits. Continue?",
+   "instanceShell.rightPanel.actions.save": "Save",
+   "instanceShell.rightPanel.customize.dragToReorder": "Drag to reorder.",
+-  "instanceShell.rightPanel.customize.moveStatusSectionDown": "Move {label} status section down",
+-  "instanceShell.rightPanel.customize.moveStatusSectionUp": "Move {label} status section up",
+-  "instanceShell.rightPanel.customize.moveTabDown": "Move {label} tab down",
+-  "instanceShell.rightPanel.customize.moveTabUp": "Move {label} tab up",
+   "instanceShell.rightPanel.customize.reset": "Reset",
+   "instanceShell.rightPanel.customize.tabs": "Tabs",
+   "instanceShell.rightPanel.customize.title": "Customize right panel",
 ```
 
-**File**: `packages/rune-app/src/shell/worktree_dialogs/tests/placement.rs` (modified, +75/-0)
+**File**: `crates/rune-theme-codenomad/assets/catalogues/es.json` (modified, +0/-4)
 ```diff
-@@ -455,6 +455,81 @@ fn check_extended_move(child: &str, alias: bool, revoke_before_hold: bool) {
-     }
- }
- 
-+/// Moves `ses-1` once its event stream has ended; `/api/meta` then answers `server`. Until it is
-+/// asked, the conversation reads as still at its old place.
-+fn move_after_the_stream_ended(server: &'static str) -> launcher::placement::Placement {
-+    let moved = std::cell::Cell::new(false);
-+    let ended = Arc::new(AtomicBool::new(false));
-+    let answers_as_server = ended.clone();
-+    let identified = std::cell::Cell::new(false);
-+    let (base, _, _guard) = mock_router(
-+        move |line| {
-+            if line.contains("/api/meta") {
-+                let id = if answers_as_server.load(Ordering::SeqCst) {
-+                    identified.set(true);
-+                    server
-+                } else {
-+                    "server-a"
-+                };
-+                let meta = serde_json::json!({"serverId":id,"apiContract":1});
-+                return ("200 OK", meta.to_string());
-+            }
-+            if line.contains("/api/events") {
-+                return ("200 OK", ": connected\n\n".into());
-+            }
-+            let stale = !identified.get() && line.starts_with("GET ");
-+            let place = if stale {
-+                &std::cell::Cell::new(false)
-+            } else {
-+                &moved
-+            };
-+            ("200 OK", creation_reply(line, place).to_string())
-+        },
-+        16,
-+    );
-+    let s = ready_state_with_server(&base, sample_trees());
-+    let (backend, project, _) = active_scope(&s).unwrap();
-+    platform::block_on(async {
-+        backend.attest_server().await.unwrap();
-+        let (out, events) = bounded(8);
-+        codenomad_client::stream::start(backend.clone(), 1, out, Default::default());
-+        crate::files::test_http::wait(async {
-+            while !matches!(
-+                events.recv().await.unwrap(),
-+                codenomad_client::recovery::Input::Closed(1)
-+            ) {}
-+        })
-+        .await;
-+        assert!(backend.client.has_unattested_stream_drop());
-+        ended.store(true, Ordering::SeqCst);
-+        let origin = launcher::placement::server(&backend);
-+        launcher::placement::move_family(
-+            origin,
-+            &backend,
-+            &project,
-+            "ses-1",
-+            "root",
-+            "wt-new",
-+            |_| {},
-+        )
-+        .await
-+        .unwrap()
-+    })
-+}
-+
-+#[test]
-+fn a_move_that_ended_its_event_stream_is_confirmed_by_the_same_server_alone() {
-+    use launcher::placement::Placement;
-+    assert!(matches!(
-+        move_after_the_stream_ended("server-a"),
-+        Placement::Verified { confirmed: true, actual, .. } if actual == "wt-new"
-+    ));
-+    assert!(matches!(
-+        move_after_the_stream_ended("server-b"),
-+        Placement::Held(_, hold) if hold.answered
-+    ));
-+}
-+
- #[test]
- fn projects_create_uncertain_move_holds_session() {
-     check_uncertain_move(false);
+@@ -805,10 +805,6 @@
+   "instanceShell.rightPanel.actions.refreshDirty.message": "El archivo tiene cambios sin guardar. Actualizar discardará tus ediciones. ¿Continuar?",
+   "instanceShell.rightPanel.actions.save": "Guardar",
+   "instanceShell.rightPanel.customize.dragToReorder": "Arrastra para reordenar.",
+-  "instanceShell.rightPanel.customize.moveStatusSectionDown": "Bajar sección de estado {label}",
+-  "instanceShell.rightPanel.customize.moveStatusSectionUp": "Subir sección de estado {label}",
+-  "instanceShell.rightPanel.customize.moveTabDown": "Bajar pestaña {label}",
+-  "instanceShell.rightPanel.customize.moveTabUp": "Subir pestaña {label}",
+   "instanceShell.rightPanel.customize.reset": "Restablecer",
+   "instanceShell.rightPanel.customize.tabs": "Pestañas",
+   "instanceShell.rightPanel.customize.title": "Personalizar panel derecho",
+```
+
+**File**: `crates/rune-theme-codenomad/assets/catalogues/fr.json` (modified, +0/-4)
+```diff
+@@ -805,10 +805,6 @@
+   "instanceShell.rightPanel.actions.refreshDirty.message": "Le fichier a des modifications non enregistrées. Actualiser supprimera vos modifications. Continuer ?",
+   "instanceShell.rightPanel.actions.save": "Enregistrer",
+   "instanceShell.rightPanel.customize.dragToReorder": "Faites glisser pour réordonner.",
+-  "instanceShell.rightPanel.customize.moveStatusSectionDown": "Descendre la section de statut {label}",
+-  "instanceShell.rightPanel.customize.moveStatusSectionUp": "Monter la section de statut {label}",
+-  "instanceShell.rightPanel.customize.moveTabDown": "Descendre l'onglet {label}",
+-  "instanceShell.rightPanel.customize.moveTabUp": "Monter l'onglet {label}",
+   "instanceShell.rightPanel.customize.reset": "Réinitialiser",
+   "instanceShell.rightPanel.customize.tabs": "Onglets",
+   "instanceShell.rightPanel.customize.title": "Personnaliser le panneau droit",
+```
+
+**File**: `crates/rune-theme-codenomad/assets/catalogues/he.json` (modified, +0/-4)
+```diff
+@@ -805,10 +805,6 @@
+   "instanceShell.rightPanel.actions.refreshDirty.message": "לקובץ יש שינויים שלא נשמרו. רענון יבטל את העריכות שלך. להמשיך?",
+   "instanceShell.rightPanel.actions.save": "שמור",
+   "instanceShell.rightPanel.customize.dragToReorder": "גררו כדי לסדר מחדש.",
+-  "instanceShell.rightPanel.customize.moveStatusSectionDown": "העברת מקטע הסטטוס {label} למטה",
+-  "instanceShell.rightPanel.customize.moveStatusSectionUp": "העברת מקטע הסטטוס {label} למעלה",
+-  "instanceShell.rightPanel.customize.moveTabDown": "העברת הכרטיסייה {label} למטה",
+-  "instanceShell.rightPanel.customize.moveTabUp": "העברת הכרטיסייה {label} למעלה",
+   "instanceShell.rightPanel.customize.reset": "איפוס",
+   "instanceShell.rightPanel.customize.tabs": "כרטיסיות",
+   "instanceShell.rightPanel.customize.title": "התאמת הלוח הימני",
+```
+
+**File**: `crates/rune-theme-codenomad/assets/catalogues/ja.json` (modified, +0/-4)
+```diff
+@@ -805,10 +805,6 @@
+   "instanceShell.rightPanel.actions.refreshDirty.message": "ファイルには未保存の変更があります。更新すると編集が破棄されます。続行しますか？",
+   "instanceShell.rightPanel.actions.save": "保存",
+   "instanceShell.rightPanel.customize.dragToReorder": "ドラッグして並べ替えます。",
+-  "instanceShell.rightPanel.customize.moveStatusSectionDown": "{label} ステータスセクションを下へ移動",
+-  "instanceShell.rightPanel.customize.moveStatusSectionUp": "{label} ステータスセクションを上へ移動",
+-  "instanceShell.rightPanel.customize.moveTabDown": "{label} タブを下へ移動",
+-  "instanceShell.rightPanel.customize.moveTabUp": "{label} タブを上へ移動",
+   "instanceShell.rightPanel.customize.reset": "リセット",
+   "instanceShell.rightPanel.customize.tabs": "タブ",
+   "instanceShell.rightPanel.customize.title": "右パネルをカスタマイズ",
+```
+
+**File**: `crates/rune-theme-codenomad/assets/catalogues/ne.json` (modified, +0/-4)
+```diff
+@@ -805,10 +805,6 @@
+   "instanceShell.rightPanel.actions.refreshDirty.message": "फाइलमा बचत नगरिएका परिवर्तनहरू छन्। रिफ्रेस गर्दा तपाईंका सम्पादनहरू हराउनेछन्। जारी राख्ने?",
+   "instanceShell.rightPanel.actions.save": "बचत",
+   "instanceShell.rightPanel.customize.dragToReorder": "पुनःक्रमबद्ध गर्न तान्नुहोस्।",
+-  "instanceShell.rightPanel.customize.moveStatusSectionDown": "{label} स्थिति खण्ड तल सार्नुहोस्",
+-  "instanceShell.rightPanel.customize.moveStatusSectionUp": "{label} स्थिति खण्ड माथि सार्नुहोस्",
+-  "instanceShell.rightPanel.customize.moveTabDown": "{label} ट्याब तल सार्नुहोस्",
+-  "instanceShell.rightPanel.customize.moveTabUp": "{label} ट्याब माथि सार्नुहोस्",
+   "instanceShell.rightPanel.customize.reset": "रिसेट गर्नुहोस्",
+   "instanceShell.rightPanel.customize.tabs": "ट्याबहरू",
+   "instanceShell.rightPanel.customize.title": "दायाँ प्यानल अनुकूलन गर्नुहोस्",
+```
+
+**File**: `crates/rune-theme-codenomad/assets/catalogues/pt-BR.json` (modified, +0/-4)
+```diff
+@@ -805,10 +805,6 @@
+   "instanceShell.rightPanel.actions.refreshDirty.message": "O arquivo tem alterações não salvas. Atualizar vai descartar suas edições. Continuar?",
+   "instanceShell.rightPanel.actions.save": "Salvar",
+   "instanceShell.rightPanel.customize.dragToReorder": "Arraste para reordenar.",
+-  "instanceShell.rightPanel.customize.moveStatusSectionDown": "Mover a seção de status {label} para baixo",
+-  "instanceShell.rightPanel.customize.moveStatusSectionUp": "Mover a seção de status {label} para cima",
+-  "instanceShell.rightPanel.customize.moveTabDown": "Mover a aba {label} para baixo",
+-  "instanceShell.rightPanel.customize.moveTabUp": "Mover a aba {label} para cima",
+   "instanceShell.rightPanel.customize.reset": "Redefinir",
+   "instanceShell.rightPanel.customize.tabs": "Abas",
+   "instanceShell.rightPanel.customize.title": "Personalizar painel direito",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3827** (2026-12-25): docs(help): link the standalone server from the top of Install (@pascalandr)
-- **PR #3826** (2026-12-25): docs(help): link the standalone server from the top of Install (@pascalandr)
-- **PR #3825** (2026-12-25): docs(help): publish the rewritten guide for 2.1.0 (@pascalandr)
-- **PR #3824** (2026-12-25): fix(rune): keep a label the size of its text in a column (@pascalandr)
-- **PR #3822** (2026-12-25): fix(worktrees): finish a conversation move without asking to retry (@pascalandr)
-- **PR #3821** (2026-12-25): feat(direct): write the messenger bridges' texts in the app's language (@pascalandr)
+- **PR #3983** (2026-12-28): Keep site popups from taking the keyboard behind another tab (@pascalandr)
+- **PR #3980** (2026-12-28): fix(macos): draw a hidden preview on demand without taking the keyboard (@pascalandr)
+- **PR #3979** (2026-12-28): fix(chat): refresh virtual rows when tool action visibility changes (@pascalandr)
+- **PR #3978** (2026-12-28): fix(android): pause hidden previews and capture the current page on demand (@pascalandr)
+- **PR #3977** (2026-12-28): fix(missions): keep root pause and stop interruptions across failures and restarts (@pascalandr)
+- **PR #3976** (2026-12-28): fix(ios): capture the hidden preview document outside its window (@pascalandr)
 
 ---
 
@@ -2805,28 +2569,25 @@ For #3818
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. rune): keep the reading place while rows are measured
+## X. preview): suppress macOS file chooser after agent activation
 
 **RULE**:
-When implementing operations in `packages/rune-app/src/chat/reader/reconcile.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NeuralNomadsAI/CodeNomad. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/codenomad-desktop-webview/src/apple_impl.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NeuralNomadsAI/CodeNomad. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `61c6b7ba`: rune): keep the reading place while rows are measured. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b97398ff`: preview): suppress macOS file chooser after agent activation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/rune-app/src/chat/reader/reconcile.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/codenomad-desktop-webview/src/apple_impl.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    // While a restored place is being laid out, the screen is not where the reader is: the
-    // same place is applied again.
-    if s.transcript_display.reading().restore_settling() {
-        if let Some(reader) = &mut s.reader {
-            reader.anchor_in_place(reader.bookmark.clone());
-        }
-        return;
-    }
+    /// An agent activated the page since the person last did: its file chooser stays shut.
+    #[cfg(target_os = "macos")]
+    agent_activation: Rc<std::cell::Cell<bool>>,
+    input_monitor: Option<file_panel::InputMonitor>,
+    #[cfg(target_os = "macos")]
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2836,7 +2597,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `61c6b7ba` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b97398ff` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -22353,3 +22353,6 @@
 | `CYCLE-20261228-HP7E` | `2026-12-28T07:00:59.738Z` | `tencent/Hy-Memory-30B-A3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tencent-hy-memory-30b-a3b-learnings.md` | Yes (`8530504f...`) |
 | `CYCLE-20261228-I16E` | `2026-12-28T07:01:15.254Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16247` | Yes (`81586d8c...`) |
 | `CYCLE-20261228-31AE` | `2026-12-28T07:17:35.174Z` | `indexable-inc/blaze` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16248` | Yes (`4b0ef806...`) |
+| `CYCLE-20261228-MXGG` | `2026-12-28T07:33:03.328Z` | `NeuralNomadsAI/CodeNomad` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16249` | Yes (`0918594b...`) |
+| `CYCLE-20261228-N1KC` | `2026-12-28T07:33:08.652Z` | `TableProApp/TablePro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16250` | Yes (`14092792...`) |
+| `CYCLE-20261228-N6Q7` | `2026-12-28T07:33:15.343Z` | `infiniflow/infinity` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16251` | Yes (`f1783afc...`) |

@@ -22386,3 +22386,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-tencent-hy-memory-30b-a3b` | `https://huggingface.co/tencent/Hy-Memory-30B-A3B` | `hf-tencent` | Multi-dimensional audit evidence | 2026-12-28T07:00:59.743Z |
 | `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `abb790ca` | Multi-dimensional audit evidence | 2026-12-28T07:01:15.258Z |
 | `learn-github-indexable-inc-blaze` | `https://github.com/indexable-inc/blaze` | `81b399ad` | Multi-dimensional audit evidence | 2026-12-28T07:17:35.180Z |
+| `learn-github-neuralnomadsai-codenomad` | `https://github.com/NeuralNomadsAI/CodeNomad` | `2e67b257` | Multi-dimensional audit evidence | 2026-12-28T07:33:03.334Z |
+| `learn-github-tableproapp-tablepro` | `https://github.com/TableProApp/TablePro` | `e4aa1338` | Multi-dimensional audit evidence | 2026-12-28T07:33:08.658Z |
+| `learn-github-infiniflow-infinity` | `https://github.com/infiniflow/infinity` | `efa22ffa` | Multi-dimensional audit evidence | 2026-12-28T07:33:15.349Z |

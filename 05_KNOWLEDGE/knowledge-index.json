@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-28T07:17:52.810Z",
+  "last_updated": "2026-12-28T07:33:30.299Z",
   "total_verified_learnings": 9429,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41866,
+  "total_items": 41877,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -222673,8 +222673,8 @@
       "slug": "infiniflow-infinity",
       "platform": "github",
       "source_url": "https://github.com/infiniflow/infinity",
-      "source_version": "4eab5f9b",
-      "content_hash": "40de8483102051120fddcaf6f78df14217ca9946ea46e5040addcbbdc26a672f",
+      "source_version": "efa22ffa",
+      "content_hash": "f1783afc1f3df57ae244797346f84352d64f482e94545862aff51662a7f93099",
       "dossier_path": "07_PROJECT_LEARNING/infiniflow-infinity-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/infiniflow-infinity-learnings.md",
       "promoted_rules": [
@@ -222837,6 +222837,11 @@
           "number": 15874,
           "title": "preserve raw embedding bytes across write, storage, and query paths",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16251,
+          "title": "push down json_contains()/json_exists_path() = true on JSON indexe",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -222844,7 +222849,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T07:02:35.343Z",
+      "verified_at": "2026-12-28T07:33:14.759Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222886,10 +222891,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-infiniflow-infinity-architecture-intelligence-infiniflow-infinity-core-invariant.md",
       "title": "Architecture Intelligence: infiniflow/infinity Core Invariants",
       "repository": "infiniflow/infinity",
-      "source_version": "cb6e9706",
-      "content_hash": "5898ae6db2903a6aae544a83aaabfb8ffb66af9e63a77b82af1401b3decfc5f7",
+      "source_version": "efa22ffa",
+      "content_hash": "4bddb7b3f077ce0b30bee11e0b6d4ef0da2e86a384bd899cc904578de3e63ac7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T23:08:10.148Z"
+      "persisted_at": "2026-12-28T07:33:16.489Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-infiniflow-infinity": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-infiniflow-infinity",
@@ -222898,10 +222903,10 @@
       "relative_path": "08_VERIFICATION/infiniflow-infinity-verification-protocol-empirical-defect-shield-for-infiniflow.md",
       "title": "Verification Protocol: Empirical Defect Shield for infiniflow/infinity",
       "repository": "infiniflow/infinity",
-      "source_version": "4eab5f9b",
-      "content_hash": "e55db2c80622e3f5121d203160e6332df887f77f2a646a46949d89077581ee94",
+      "source_version": "efa22ffa",
+      "content_hash": "ffc6bd9a8952fc3061649fa1d7ac2828e5788adeecb50637f8e281e6c489fc9c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T07:02:36.884Z"
+      "persisted_at": "2026-12-28T07:33:17.085Z"
     },
     "learn-github-bitterbot-ai-bitterbot-desktop": {
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -223184,9 +223189,9 @@
       "title": "Architecture Intelligence: infiniflow-infinity-learnings Core Invariants",
       "repository": "infiniflow-infinity-learnings",
       "source_version": "HEAD",
-      "content_hash": "0d459cad0763c8f8c06c68577dd96689683c775c7f538d0ba30ea5edc6840f18",
+      "content_hash": "6742cea5e3c93a9b4d3dfae846d6839ee75f3e829a91ca71b7208c6edc4de969",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T10:18:40.870Z"
+      "persisted_at": "2026-12-28T07:33:29.866Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-infiniflow-infinity-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-infiniflow-infinity-learnings",
@@ -223196,9 +223201,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for infiniflow-infinity-learnings",
       "repository": "infiniflow-infinity-learnings",
       "source_version": "HEAD",
-      "content_hash": "cb2735dc9fe65fec3b2d6e4d507763098044481cf9d0b073282815620f70510e",
+      "content_hash": "4a53e8735675a4325d600820248d82aa4e0dd7c04e2a7b7760528a2113602393",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T07:02:41.318Z"
+      "persisted_at": "2026-12-28T07:33:30.299Z"
     },
     "candidate_directive-wallet-stop-coinbase-agentkit-sending-analytics-to-coinbase": {
       "item_id": "candidate_directive-wallet-stop-coinbase-agentkit-sending-analytics-to-coinbase",
@@ -268640,8 +268645,8 @@
       "slug": "tableproapp-tablepro",
       "platform": "github",
       "source_url": "https://github.com/TableProApp/TablePro",
-      "source_version": "7fe45f34",
-      "content_hash": "32e19a9eff8b971b24573f7e78000332df99200089c08e2ec3d620e3cde955e2",
+      "source_version": "e4aa1338",
+      "content_hash": "14092792fff5741ef3f59f207d37f70102436895ed672edbe926fa90e51704af",
       "dossier_path": "07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md",
       "promoted_rules": [
@@ -268714,6 +268719,11 @@
           "number": 15877,
           "title": "changing tabs keeps the sort, and the inspector has no white band",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16250,
+          "title": "show uptime and lock waits in Server Processes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -268721,7 +268731,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T07:30:53.131Z",
+      "verified_at": "2026-12-28T07:33:07.965Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -268775,10 +268785,10 @@
       "relative_path": "08_VERIFICATION/tableproapp-tablepro-verification-protocol-empirical-defect-shield-for-tableproa.md",
       "title": "Verification Protocol: Empirical Defect Shield for TableProApp/TablePro",
       "repository": "TableProApp/TablePro",
-      "source_version": "7fe45f34",
-      "content_hash": "9946ac3e201c68dcfb4cdbfa10847787466c582b50d9db4b100c92ece0d2a872",
+      "source_version": "e4aa1338",
+      "content_hash": "73000c608c49402cd02a8d43debf63310e836e7b8b00386ebb95c5485bc5ada5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T07:30:54.694Z"
+      "persisted_at": "2026-12-28T07:33:10.409Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf-lea": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf-lea",
@@ -268824,9 +268834,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tableproapp-tablepro-learnings",
       "repository": "tableproapp-tablepro-learnings",
       "source_version": "HEAD",
-      "content_hash": "94f7ab0eaca89e8e5a505a96f0cac60ce4b48843e08181a1f9b2413e3a78265f",
+      "content_hash": "520be9102f8ed1688b733caa180ce213826e77e2cdb6a024c918924f8c7096ff",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T07:30:59.114Z"
+      "persisted_at": "2026-12-28T07:33:27.865Z"
     },
     "learn-github-jarvis322-macos-sysdata": {
       "learning_id": "learn-github-jarvis322-macos-sysdata",
@@ -444191,8 +444201,8 @@
       "slug": "neuralnomadsai-codenomad",
       "platform": "github",
       "source_url": "https://github.com/NeuralNomadsAI/CodeNomad",
-      "source_version": "9220800c",
-      "content_hash": "2e554f51eabaf5d825f60ac628b022ec603dd0976e57b967cb4946f1776b5ae5",
+      "source_version": "2e67b257",
+      "content_hash": "0918594b63aba33fcac39f53db8e29f3692e3a7519703231d5aad725fbaa32db",
       "dossier_path": "07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md",
       "promoted_rules": [
@@ -444250,6 +444260,11 @@
           "number": 15915,
           "title": "keep the reading place while rows are measured",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16249,
+          "title": "suppress macOS file chooser after agent activation",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -444257,7 +444272,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T10:54:42.026Z",
+      "verified_at": "2026-12-28T07:33:02.633Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -454074,10 +454089,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-neuralnomadsai-codenomad-architecture-intelligence-neuralnomadsai-codenomad-core.md",
       "title": "Architecture Intelligence: NeuralNomadsAI/CodeNomad Core Invariants",
       "repository": "NeuralNomadsAI/CodeNomad",
-      "source_version": "f3c13072",
-      "content_hash": "ef95feed7a06f24ecbfae3e9fa9b963e2cf6aa8577e6d5522c1ee4ca61e13d7b",
+      "source_version": "2e67b257",
+      "content_hash": "14359a5fa47954190c8b7261aff2553f8a251854cf190a1827e1ac1795eb002c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T23:57:01.805Z"
+      "persisted_at": "2026-12-28T07:33:04.514Z"
     },
     "learn-github-addy0-com-free-open-technical-seo-crawler": {
       "learning_id": "learn-github-addy0-com-free-open-technical-seo-crawler",
@@ -454218,9 +454233,9 @@
       "title": "Architecture Intelligence: neuralnomadsai-codenomad-learnings Core Invariants",
       "repository": "neuralnomadsai-codenomad-learnings",
       "source_version": "HEAD",
-      "content_hash": "0d92940eaa91436df51862b02078c7020bffaecb78b18be2efec4ddd4ffe07ce",
+      "content_hash": "da2dad38bfbb225fc470c2ac3d9be451cd30c50998bf3e080e52b182dce51ba8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T23:57:14.529Z"
+      "persisted_at": "2026-12-28T07:33:22.782Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-neuralnomadsai-codenomad-learn": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-neuralnomadsai-codenomad-learn",
@@ -454230,9 +454245,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for neuralnomadsai-codenomad-learnings",
       "repository": "neuralnomadsai-codenomad-learnings",
       "source_version": "HEAD",
-      "content_hash": "5a7118bed4a8588ffc193571933fab0d80e0ba42006b66e0b7bc857dfa6a46d4",
+      "content_hash": "c83ef01335c1453b04122543c50e680708c52b78ab1df28e02bc120410827e96",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T10:55:04.146Z"
+      "persisted_at": "2026-12-28T07:33:23.279Z"
     },
     "domain_intelligence-technical-construction-intelligence-addy0-com-free-open-technical-seo-crawler-le": {
       "item_id": "domain_intelligence-technical-construction-intelligence-addy0-com-free-open-technical-seo-crawler-le",
@@ -464076,10 +464091,10 @@
       "relative_path": "08_VERIFICATION/neuralnomadsai-codenomad-verification-protocol-empirical-defect-shield-for-neura.md",
       "title": "Verification Protocol: Empirical Defect Shield for NeuralNomadsAI/CodeNomad",
       "repository": "NeuralNomadsAI/CodeNomad",
-      "source_version": "9220800c",
-      "content_hash": "3e601f449fc60ce83481430af07409f45fb74395fa01882f5fded0d2a31898ae",
+      "source_version": "2e67b257",
+      "content_hash": "c076e1fb47e6b4f590e470759243379947889e1714bca056680449d5112cc765",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T10:54:44.142Z"
+      "persisted_at": "2026-12-28T07:33:05.017Z"
     },
     "rule-12869": {
       "learning_id": "rule-12869",
@@ -590107,6 +590122,144 @@
       "content_hash": "1b3c4aa7f4d1022a14705792caa09bc4c18341f58fa36ac51fe464075cf13b65",
       "domain_letter": "H",
       "persisted_at": "2026-12-28T07:17:45.061Z"
+    },
+    "rule-16249": {
+      "learning_id": "rule-16249",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16249,
+      "title": "suppress macOS file chooser after agent activation",
+      "source_url": "https://github.com/NeuralNomadsAI/CodeNomad",
+      "source_version": "2e67b257",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T07:33:02.633Z"
+    },
+    "candidate_directive-suppress-macos-file-chooser-after-agent-activation": {
+      "item_id": "candidate_directive-suppress-macos-file-chooser-after-agent-activation",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MXWI-suppress-macos-file-chooser-after-agent-activation.md",
+      "title": "suppress macOS file chooser after agent activation",
+      "repository": "NeuralNomadsAI/CodeNomad",
+      "source_version": "2e67b257",
+      "content_hash": "7d365eb8d3409a51f88dbb29b9e1296007ba8091943dfb3a0f39a54a228784d8",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-28T07:33:03.908Z"
+    },
+    "rule-16250": {
+      "learning_id": "rule-16250",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16250,
+      "title": "show uptime and lock waits in Server Processes",
+      "source_url": "https://github.com/TableProApp/TablePro",
+      "source_version": "e4aa1338",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T07:33:07.965Z"
+    },
+    "candidate_directive-show-uptime-and-lock-waits-in-server-processes": {
+      "item_id": "candidate_directive-show-uptime-and-lock-waits-in-server-processes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-N207-show-uptime-and-lock-waits-in-server-processes.md",
+      "title": "show uptime and lock waits in Server Processes",
+      "repository": "TableProApp/TablePro",
+      "source_version": "e4aa1338",
+      "content_hash": "b797a2dbaa115665340bc601b9f8aaacc16469e0190cb6b88a5cc71b919c2049",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-28T07:33:09.225Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-tableproapp-tablepro-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-tableproapp-tablepro-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-tableproapp-tablepro-quality-verification-intelligence-tableproapp-tablepro-core.md",
+      "title": "Quality & Verification Intelligence: TableProApp/TablePro Core Invariants",
+      "repository": "TableProApp/TablePro",
+      "source_version": "e4aa1338",
+      "content_hash": "46e11f3f7d4f58b79c045dad92152f0b03ffaf430acd27bbce1fe89b9783b206",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-28T07:33:09.795Z"
+    },
+    "rule-16251": {
+      "learning_id": "rule-16251",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16251,
+      "title": "push down json_contains()/json_exists_path() = true on JSON indexe",
+      "source_url": "https://github.com/infiniflow/infinity",
+      "source_version": "efa22ffa",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T07:33:14.759Z"
+    },
+    "candidate_directive-push-down-json_contains-json_exists_path-true-on-json-indexe": {
+      "item_id": "candidate_directive-push-down-json_contains-json_exists_path-true-on-json-indexe",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-N75D-push-down-json_contains-json_exists_path-true-on-json-indexe.md",
+      "title": "push down json_contains()/json_exists_path() = true on JSON indexe",
+      "repository": "infiniflow/infinity",
+      "source_version": "efa22ffa",
+      "content_hash": "8b7441482a1bfcc20ae1f8b7897bece26248a469dd926663679c0818da8e640a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-28T07:33:15.891Z"
+    },
+    "candidate_directive-preview-suppress-macos-file-chooser-after-agent-activation": {
+      "item_id": "candidate_directive-preview-suppress-macos-file-chooser-after-agent-activation",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NC05-preview-suppress-macos-file-chooser-after-agent-activation.md",
+      "title": "preview): suppress macOS file chooser after agent activation",
+      "repository": "neuralnomadsai-codenomad-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ddfd4df96a99700a1cd81bf273db8b80eefa8bb3d81da9e34dbb10f39881de27",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-28T07:33:22.183Z"
+    },
+    "candidate_directive-linux-show-uptime-and-lock-waits-in-server-processes": {
+      "item_id": "candidate_directive-linux-show-uptime-and-lock-waits-in-server-processes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NFJT-linux-show-uptime-and-lock-waits-in-server-processes.md",
+      "title": "linux): show uptime and lock waits in Server Processes",
+      "repository": "tableproapp-tablepro-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a862d302217e6fbce3fb36eb61a1c17f530d7ee7b401acf018bb9cdac672f2a6",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-28T07:33:26.778Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-tableproapp-tablepro-learnings-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-tableproapp-tablepro-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-tableproapp-tablepro-learnings-quality-verification-intelligence-tableproapp-tab.md",
+      "title": "Quality & Verification Intelligence: tableproapp-tablepro-learnings Core Invariants",
+      "repository": "tableproapp-tablepro-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e8d22fa92bb6ead52b265fa40f847599d8417a86ba57ecbf874fe95822df3da0",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-28T07:33:27.326Z"
+    },
+    "candidate_directive-rust-engine-push-down-json_contains-json_exists_path-true-on-json-indexe": {
+      "item_id": "candidate_directive-rust-engine-push-down-json_contains-json_exists_path-true-on-json-indexe",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NHI2-rust-engine-push-down-json_contains-json_exists_path-true-on-json-indexe.md",
+      "title": "rust-engine): push down json_contains()/json_exists_path() = true on JSON indexe",
+      "repository": "infiniflow-infinity-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9f2017912ebc5d9a35514c4e6fa450dbab9128e7acaa3687ea3cb4ac6bd40377",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-28T07:33:29.307Z"
     }
   },
   "ai-builder-brain": {

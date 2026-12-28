@@ -77,8 +77,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-28T07:17:43.956Z",
-    "lastVerified": "2026-12-28T07:17:43.956Z",
+    "lastChecked": "2026-12-28T07:33:20.037Z",
+    "lastVerified": "2026-12-28T07:33:20.037Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -125,9 +125,9 @@
   "microsoft-security-101": {
     "name": "Security-101",
     "officialUrl": "https://github.com/microsoft/Security-101",
-    "lastChecked": "2026-12-27T23:51:59.387Z",
+    "lastChecked": "2026-12-28T07:33:06.197Z",
     "revisionIdentifier": "c0b437cb",
-    "lastVerified": "2026-12-27T23:51:59.387Z"
+    "lastVerified": "2026-12-28T07:33:06.197Z"
   },
   "meilisearch-meilisearch": {
     "name": "meilisearch",
@@ -219,9 +219,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-28T06:35:07.904Z",
+    "lastChecked": "2026-12-28T07:33:11.310Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-28T06:35:07.904Z"
+    "lastVerified": "2026-12-28T07:33:11.310Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -2058,11 +2058,21 @@
     "revisionIdentifier": "f55c051f"
   },
   "infiniflow-infinity": {
-    "name": "infinity",
+    "name": "infiniflow/infinity",
     "officialUrl": "https://github.com/infiniflow/infinity",
-    "lastChecked": "2026-12-26T18:55:34.151Z",
-    "revisionIdentifier": "4eab5f9b",
-    "lastVerified": "2026-12-26T18:55:34.151Z"
+    "sourceType": "github",
+    "technology": "C++",
+    "lastChecked": "2026-12-28T07:33:13.027Z",
+    "lastVerified": "2026-12-28T07:33:13.027Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-infiniflow-infinity",
+    "contentHash": "f1783afc1f3df57ae244797346f84352d64f482e94545862aff51662a7f93099",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "tach-org-tach": {
     "name": "tach",
@@ -2715,9 +2725,9 @@
   "aliyuncontainerservice-pouch": {
     "name": "pouch",
     "officialUrl": "https://github.com/AliyunContainerService/pouch",
-    "lastChecked": "2026-12-26T22:30:09.867Z",
+    "lastChecked": "2026-12-28T07:33:03.252Z",
     "revisionIdentifier": "ba854f2d",
-    "lastVerified": "2026-12-26T22:30:09.867Z"
+    "lastVerified": "2026-12-28T07:33:03.252Z"
   },
   "vearch-vearch": {
     "name": "vearch",
@@ -8110,5 +8120,46 @@
     "lastChecked": "2026-12-28T07:17:33.879Z",
     "revisionIdentifier": "42687669",
     "lastVerified": "2026-12-28T07:17:33.879Z"
+  },
+  "neuralnomadsai-codenomad": {
+    "name": "NeuralNomadsAI/CodeNomad",
+    "officialUrl": "https://github.com/NeuralNomadsAI/CodeNomad",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-28T07:33:00.691Z",
+    "lastVerified": "2026-12-28T07:33:00.691Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-neuralnomadsai-codenomad",
+    "contentHash": "0918594b63aba33fcac39f53db8e29f3692e3a7519703231d5aad725fbaa32db",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 23,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "melnixdev-seo-crawl-audit": {
+    "name": "seo-crawl-audit",
+    "officialUrl": "https://github.com/MelnixDev/seo-crawl-audit",
+    "lastChecked": "2026-12-28T07:32:58.235Z",
+    "revisionIdentifier": "16f6cc85",
+    "lastVerified": "2026-12-28T07:32:58.235Z"
+  },
+  "tableproapp-tablepro": {
+    "name": "TableProApp/TablePro",
+    "officialUrl": "https://github.com/TableProApp/TablePro",
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2026-12-28T07:33:06.249Z",
+    "lastVerified": "2026-12-28T07:33:06.249Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-tableproapp-tablepro",
+    "contentHash": "14092792fff5741ef3f59f207d37f70102436895ed672edbe926fa90e51704af",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 19,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

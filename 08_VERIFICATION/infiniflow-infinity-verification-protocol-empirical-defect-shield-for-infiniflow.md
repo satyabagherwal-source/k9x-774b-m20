@@ -4,22 +4,22 @@
 {
   "source_repository": "infiniflow/infinity",
   "source_url": "https://github.com/infiniflow/infinity",
-  "source_version": "4eab5f9b",
+  "source_version": "efa22ffa",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-25T07:02:36.145Z",
+  "timestamp": "2026-12-28T07:33:15.890Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-infiniflow-infinity",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [infiniflow/infinity](https://github.com/infiniflow/infinity) (Revision: `4eab5f9b`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-25T07:02:36.145Z`  
+> **Provenance**: Harvested from [infiniflow/infinity](https://github.com/infiniflow/infinity) (Revision: `efa22ffa`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-28T07:33:15.890Z`  
 > **Learning ID**: `learn-github-infiniflow-infinity`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `infiniflow/infinity` (Commit: `4eab5f9b`)
+- **Target Repository**: `infiniflow/infinity` (Commit: `efa22ffa`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/infiniflow-infinity-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/infiniflow/infinity](https://github.com/infiniflow/infinity))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T07:02:33.794Z  
+> **Harvest Timestamp**: 2026-12-28T07:33:13.027Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The AI-native database built for LLM applications, providing incredibly fast hybrid search of dense vector, sparse vector, tensor (multi-vector), and full-text.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 4804 stars
+- **Stars / Engagement**: 4809 stars
 
 ---
 
@@ -600,6 +600,216 @@ public:
            
 ```
 
+### Core Architecture Module: `go/internal/benchutil/benchutil.go`
+```
+// Package benchutil shares the CLI and connection setup of the Go benchmark commands.
+package benchutil
+
+import (
+	"flag"
+	"fmt"
+	"log"
+	"os"
+	"strconv"
+	"time"
+
+	infinity "github.com/infiniflow/infinity-go-sdk"
+)
+
+func connectDeadline(host string, port int, timeout time.Duration, verify bool) (*infinity.InfinityConnection, *infinity.Database, error) {
+	deadline := time.Now().Add(timeout)
+	for {
+		conn, err := infinity.Connect(infinity.NetworkAddress{IP: host, Port: port})
+		if err == nil {
+			db, dbErr := conn.GetDatabase("default_db")
+			if dbErr == nil {
+				if !verify {
+					return conn, db, nil
+				}
+				if _, listErr := db.ListTables(); listErr == nil {
+					return conn, db, nil
+				}
+			}
+			_, _ = conn.Disconnect()
+		}
+		if time.Now().After(deadline) {
+			return nil, nil, fmt.Errorf("connect %s:%d failed: %w", host, port, err)
+		}
+		time.Sleep(1 * time.Second)
+	}
+}
+
+// ConnectDeadline waits until a default_db handle is available.
+func ConnectDeadline(host string, port int, timeout time.Duration) (*infinity.InfinityConnection, *infinity.Database, error) {
+	return connectDeadline(host, port, timeout, false)
+}
+
+// ConnectDeadlineVerified additionally waits for a catalog listing to succeed.
+func ConnectDeadlineVerified(host string, port int, timeout time.Duration) (*infinity.InfinityConnection, *infinity.Database, error) {
+	return connectDeadline(host, port, timeout, true)
+}
+
+// EnvInt reads an integer environment override, exiting on an invalid value.
+func EnvInt(key string, def int) int {
+	v := os.Getenv(key)
+	if v == "" {
+		return def
+	}
+	n, err := strconv.Atoi(v)
+	if err != nil {
+		log.Fatalf("invalid %s=%q: %v", key, v, err)
+	}
+	return n
+}
+
+func parsePositional(args []string, host string, port, rows, queries int) (string, int, int, int) {
+	if len(args) > 0 {
+		host = args[0]
+	}
+	if len(args) > 1 {
+		v, err := strconv.Atoi(args[1])
+		if err != nil {
+			log.Fatalf("invalid port %q: %v", args[1], err)
+		}
+		port = v
+	}
+	if len(args) > 2 {
+		v, err := strconv.Atoi(args[2])
+		if err != nil {
+			log.Fatalf("invalid rows %q: %v", args[2], err)
+		}
+		rows = v
+	}
+	if len(args) > 3 {
+		v, err := strconv.Atoi(args[3])
+		if err != nil {
+			log.Fatalf("invalid queries %q: %v", args[3], err)
+		}
+		queries = v
+	}
+	return host, port, rows, queries
+}
+
+// ParseArgs parses host/port/rows/queries flags and positional overrides.
+func ParseArgs(rowsDefault, queriesDefault int) (host string, port, rows, queries int) {
+	hostFlag := flag.String("host", "127.0.0.1", "server host")
+	portFlag := flag.Int("port", 23917, "server port")
+	rowsFlag := flag.Int("rows", rowsDefault, "number of rows")
+	queriesFlag := flag.Int("queries", queriesDefault, "number of queries")
+	flag.Parse()
+	return parsePositional(flag.Args(), *hostFlag, *portFlag, *rowsFlag, *queriesFlag)
+}
+
+// ParseHostPortRows parses host/port/rows flags with positional overrides.
+func ParseHostPortRows(rowsDefault int) (host string, port, rows int) {
+	hostFlag := flag.String("host", "127.0.0.1", "server host")
+	portFlag := flag.Int("port", 23917, "server port")
+	rowsFlag := flag.Int("rows", rowsDefault, "number of rows")
+	flag.Parse()
+	host, port, rows, _ = parsePositional(flag.Args(), *hostFlag, *portFlag, *rowsFlag, 0)
+	return
+}
+
+// BenchRowSchema is the shared secondary-benchmark table schema.
+func BenchRowSchema() infinity.TableSchema {
+	return infinity.TableSchema{
+		{Name: "id", DataType: "int"},
+		{Name: "name", DataType: "varchar"},
+		{Name: "score", DataType: "double"},
+	}
+}
+
+// InsertRows inserts rows in batches using makeRow for each row index.
+func InsertRows(tbl *infinity.Table, rows, batch int, makeRow func(i int) map[string]interface{}) error {
+	for start := 0; start < rows; start += batch {
+		end := min(start+batch, rows)
+		chunk := make([]map[string]interface{}, 0, end-start)
+		for i := start; i < end; i++ {
+			chunk = append(chunk, makeRow(i))
+		}
+		if _, err := tbl.Insert(chunk); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// InsertBenchRows inserts rows in batches of 2000 from start to start+count.
+func InsertBenchRows(tbl *infinity.Table, start, count int) error {
+	const batch = 2000
+	rows := make([]int, count)
+	for i := range rows {
+		rows[i] = start + i
+	}
+	idx := 0
+	return InsertRows(tbl, count, batch, func(int) map[string]interface{} {
+		i := rows[idx]
+		idx++
+		return map[string]interface{}{
+			"id":    i,
+			"name":  fmt.Sprintf("n-%d", i),
+			"score": float64(i % 1000),
+		}
+	})
+}
+
+// FlushAndWait flushes pending data and waits for background work to settle.
+func FlushAndWait(conn *infinity.InfinityConnection) {
+	if err := conn.FlushData(); err != nil {
+		log.Fatalf("flush: %v", err)
+	}
+	time.Sleep(1 * time.Second)
+}
+
+// SecondaryFlags holds the shared host/port/rows command-line flags.
+type SecondaryFlags struct {
+	Host *string
+	Port *int
+	Rows *int
+}
+
+// DefineSecondaryFlags registers the shared secondary-benchmark flags.
+func DefineSecondaryFlags(rowsEnv string, rowsDefault int) SecondaryFlags {
+	return SecondaryFlags{
+		Host: flag.String("host", "127.0.0.1", "server host"),
+		Port: flag.Int("port", 23817, "server port"),
+		Rows: flag.Int("rows", EnvInt(rowsEnv, rowsDefault), "number of rows"),
+	}
+}
+
+// ConnectOrFatal waits for the server and exits on failure.
+func ConnectOrFatal(host string, port int, verified bool) (*infinity.InfinityConnection, *infinity.Database) {
+	conn, db, err := connectDeadline(host, port, 180*time.Second, verified)
+	if err != nil {
+		log.Fatal(err)
+	}
+	return conn, db
+}
+
+// Timed runs fn once, exiting on failure, and returns the elapsed seconds.
+func Timed(label string, fn func() error) float64 {
+	start := time.Now()
+	if err := fn(); err != nil {
+		log.Fatalf("%s: %v", label, err)
+	}
+	return time.Since(start).Seconds()
+}
+
+// ReportQueries times a fixed number of indexed queries and prints the report.
+func ReportQueries(label string, queries int, run func(i int) error) {
+	start := time.Now()
+	for i := 0; i < queries; i++ {
+		if err := run(i); err != nil {
+			log.Fatalf("query %s: %v", label, err)
+		}
+	}
+	elapsed := time.Since(start).Seconds()
+	fmt.Printf("INDEX %s query %.6f\n", label, elapsed/float64(queries))
+	fmt.Printf("INDEX %s query_total %.4f\n", label, elapsed)
+}
+
+```
+
 ### Core Architecture Module: `go/utils.go`
 ```
 // Copyright(C) 2026 InfiniFlow, Inc. All rights reserved.
@@ -704,15 +914,13 @@ func SelectResToPolars(res interface{}) (interface{}, error) {
 
 // TraverseConditions traverses SQL conditions and converts them to expressions
 func TraverseConditions(cond interface{}) interface{} {
-	// This is a placeholder implementation
-	// In the actual implementation, this would traverse SQL conditions
+	// TODO: walk the condition tree once implemented.
 	return cond
 }
 
 // GetRemoteConstantExprFromValue converts a Go value to a remote constant expression
 func GetRemoteConstantExprFromValue(value interface{}) interface{} {
-	// This is a placeholder implementation
-	// In the actual implementation, this would convert the value to a remote constant expression
+	// TODO: convert supported Go types once implemented.
 	return value
 }
 
@@ -861,6 +1069,53 @@ export interface TreeDataProps {
   fetchDatabases?: () => Promise<void>;
 }
 
+type TableListResponse = {
+  tables?: Array<string | { name?: string; table_name?: string }>;
+  table_names?: Array<string | { name?: string; table_name?: string }>;
+};
+
+const parseTableNames = (ret: TableListResponse | undefined): string[] => {
+  // The REST route answers both shapes: `tables` is an array of
+  // `{name, table_name}` objects and `table_names` a flat array of strings.
+  // Taking `tables` first and using its elements as names rendered
+  // `[object Object]` as a React child and broke the whole tree.
+  const raw = ret?.tables ?? ret?.table_names ?? [];
+  return raw
+    .map((x) => (typeof x === 'string' ? x : (x.table_name ?? x.name ?? '')))
+    .filter((x) => x.length > 0);
+};
+
+const appendTableNodes = (
+  value: INode[],
+  databaseName: string,
+  tables: string[]
+): INode[] => {
+  const tablePropertyList: INode[] = [];
+  const tableList = tables.map((x: string) => {
+    const id = tableNodeId(databaseName, x);
+    const leafs = buildLeafData(id);
+    tablePropertyList.push(...leafs);
+
+    return {
+      name: x,
+      children: leafs.map((x) => x.id),
+      id,
+      parent: databaseName,
+      isBranch: true
+    };
+  });
+  return [...updateTreeData(value, databaseName, tableList), ...tablePropertyList];
+};
+
+const markDatabaseEmpty = (value: INode[], databaseName: string): INode[] =>
+  value.map((x) => {
+    const metadata = x.metadata ?? {};
+    if (x.id === databaseName) {
+      metadata['isEmpty'] = true;
+    }
+    return { ...x, metadata };
+  });
+
 export const useBuildTreeData = () => {
   const loadedAlertElement = useRef<HTMLDivElement>(null);
   const [data, setData] = useState<INode[]>([]);
@@ -902,46 +1157,11 @@ export const useBuildTreeData = () => {
 
   const fetchTables = useCallback(async (databaseName: string) => {
     const ret = await listTable(databaseName);
-    // The REST route answers both shapes: `tables` is an array of
-    // `{name, table_name}` objects and `table_names` a flat array of strings.
-    // Taking `tables` first and using its elements as names rendered
-    // `[object Object]` as a React child and broke the whole tree.
-    const raw = ret?.tables ?? ret?.table_names ?? [];
-    const tables: string[] = (raw as Array<string | { name?: string; table_name?: string }>)
-      .map((x) => (typeof x === 'string' ? x : (x.table_name ?? x.name ?? '')))
-      .filter((x) => x.length > 0);
+    const tables = parseTableNames(ret);
     if (tables.length > 0) {
-      setData((value) => {
-        const tablePropertyList: INode[] = [];
-        const tableList = tables.map((x: string) => {
-          const id = tableNodeId(databaseName, x);
-          const leafs = buildLeafData(id);
-          tablePropertyList.push(...leafs);
-
-          return {
-            name: x,
-            children: leafs.map((x) => x.id),
-            id,
-            parent: databaseName,
-            isBranch: true
-          };
-        });
-
-        return [
-          ...updateTreeData(value, databaseName, tableList),
-          ...tablePropertyList
-        ];
-      });
+      setData((value) => appendTableNodes(value, databaseName, tables));
     } else {
-      setData((value) =>
-        value.map((x) => {
-          const metadata = x.metadata ?? {};
-          if (x.id === databaseName) {
-            metadata['isEmpty'] = true;
-          }
-          return { ...x, metadata };
-        })
-      );
+      setData((value) => markDatabaseEmpty(value, databaseName));
     }
   }, []);
 
@@ -1068,7 +1288,6 @@ export const useFetchTableSegments = ({
 ```
 import { INode } from 'react-accessible-treeview';
 import { Leaf } from './constants';
-import { TreeParentId } from './interface';
 
 export const updateTreeData = (
   list: INode[],
@@ -1121,10 +1340,6 @@ export const buildLeafData = (parent: string) => {
       parent
     }
   ];
-};
-
-export const getParentIdById = (data: INode[], id: TreeParentId) => {
-  return data.find((x) => x.id === id)?.parent;
 };
 
 ```
@@ -1349,22 +1564,6 @@ export const useSeDialogState = () => {
 
 ```
 
-### Core Architecture Module: `gui/lib/utils.ts`
-```
-import { type ClassValue, clsx } from 'clsx';
-import { twMerge } from 'tailwind-merge';
-import { IResponseBody } from './databse-interface';
-
-export function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs));
-}
-
-export const isResponseListExist = (response: IResponseBody, filed: string) => {
-  return response.error_code === 0 && Array.isArray(response[filed]);
-};
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -1392,531 +1591,445 @@ export const isResponseListExist = (response: IResponseBody, filed: string) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2d53264e` (2026-12-24)
-**Commit Message**: fix(embedding): preserve raw embedding bytes across write, storage, and query paths (#3681)
+### Incident Patch 1: `efa22ffa` (2026-12-28)
+**Commit Message**: fix(rust-engine): push down json_contains()/json_exists_path() = true on JSON indexes (#3688)
 
-**File**: `rust_engine/Cargo.lock` (modified, +1/-0)
+**File**: `rust_engine/crates/executor/src/engine/tests_ut.rs` (modified, +167/-0)
 ```diff
-@@ -598,6 +598,7 @@ dependencies = [
-  "alloc-mimalloc",
-  "chrono",
-  "roaring",
-+ "ryu",
-  "thiserror 1.0.69",
- ]
+@@ -13514,6 +13514,173 @@ mod tests {
+         assert_eq!(rows(&e, q).await, both);
+     }
  
-```
-
-**File**: `rust_engine/crates/common/Cargo.toml` (modified, +1/-0)
-```diff
-@@ -6,6 +6,7 @@ license.workspace = true
- 
- [dependencies]
- thiserror.workspace = true
-+ryu = "1.0"
- # The allocator used to live here, because `#[global_allocator]` may be declared
- # once per program and `common` is the one crate everything depends on. It moved
- # to `alloc-mimalloc` / `alloc-jemalloc`: a cargo feature cannot be turned off by
-```
-
-**File**: `rust_engine/crates/common/src/float_fmt.rs` (added, +137/-0)
-```diff
-@@ -0,0 +1,137 @@
-+// Copyright(C) 2026 InfiniFlow, Inc. All rights reserved.
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//      https://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
++    /// Regression: `json_contains` / `json_exists_path` compared with `true` still push
++    /// the membership/path term on a JSON index; `= false` stays residual.
++    #[tokio::test]
++    async fn json_boolean_function_comparisons_push_down_correctly() {
++        let dir = tempdir().unwrap();
++        let e = Engine::open_async(dir.path(), Default::default())
++            .await
++            .unwrap();
++        e.execute("CREATE TABLE jc (id INT, doc JSON, body VARCHAR);")
++            .await
++            .unwrap();
++        e.execute(
++            r#"INSERT INTO jc VALUES (1, '["a","b"]', 'hello world'), (2, '["b"]', 'hello there'), (3, '["a"]', 'other text');"#,
++        )
++        .await
++        .unwrap();
++        e.execute("CREATE INDEX idx_jc_doc ON jc (doc);")
++            .await
++            .unwrap();
++        e.execute("CREATE INDEX idx_jc_body ON jc (body) USING FULLTEXT;")
++            .await
++            .unwrap();
 +
-+//! C++-compatible shortest float rendering (`std::to_chars` / `std::format("{}")`).
++        let ids = |values: &[&str]| -> Vec<Vec<String>> {
++            values.iter().map(|v| vec![v.to_string()]).collect()
++        };
++        assert_eq!(
++            rows(&e, r#"SELECT id FROM jc WHERE json_contains(doc, '"a"');"#).await,
++            ids(&["1", "3"])
++        );
++        assert_eq!(
++            rows(
++                &e,
++                r#"SELECT id FROM jc WHERE json_contains(doc, '"a"') = true;"#
++            )
++            .await,
++            ids(&["1", "3"])
++        );
++        assert_eq!(
++            rows(
++                &e,
++                r#"SELECT id FROM jc WHERE json_contains(doc, '"a"') = false;"#
++            )
++            .await,
++            ids(&["2"])
++        );
++        // With filter_fulltext this leaves the columnar fast path.
++        assert_eq!(
++            rows(
++                &e,
++                r#"SELECT id FROM jc WHERE (json_contains(doc, '"a"') = true) AND filter_fulltext('body', 'hello');"#
++            )
++            .await,
++            ids(&["1"])
++        );
++        assert_eq!(
++            rows(
++                &e,
++                r#"SELECT id FROM jc WHERE (json_contains(doc, '"a"') = true) AND filter_fulltext('body', 'hello') AND id > 0;"#
++            )
++            .await,
++            ids(&["1"])
++        );
 +
-+/// Shortest float rendering (`1.0` → `1`, `0.40` → `0.4`).
-+///
-+/// Matches C++'s three-argument `std::to_chars` (used by
-+/// `Embedding2StringInternal`) and `std::format("{}")`: the shortest
-+/// round-trip representation, choosing whichever of the fixed and scientific
-+/// spellings is shorter (fixed wins a tie).
-+pub fn fmt_f32_cpp(v: f32) -> String {
-+    if v == 0.0 {
-+        return if v.is_sign_negative() { "-0" } else { "0" }.to_string();
++        e.execute("CREATE TABLE jm (id INT, meta JSON);")
++            .await
++            .unwrap();
++        e.execute(
++            r#"INSERT INTO jm VALUES (1, '{"tags":["a"]}'), (2, '{"tags":["b"]}'), (3, '{}');"#,
++        )
++        .await
++        .unwrap();
++        e.execute("CREATE INDEX idx_jm_meta ON jm (meta);")
++            .await
++            .unwrap();
++        assert_eq!(
++            rows(
++                &e,
++                r#"SELECT id FROM jm WHERE json_contains(meta, '$.tags', '"a"') = true;"#
++            )
++            .await,
++            ids(&["1"])
++        );
++        assert_eq!(
++            rows(
++                &e,
++                r#"SELECT id FROM jm WHERE json_exists_path(meta, '$.tags') = true;"#
++            )
++            .await,
++            ids(&["1", "2"])
++        );
++        assert_eq!(
++            rows(
++                &e,
++                r#"SELECT id FROM jm WHERE json_exists_path(meta, '$.tags') = false;"#
++            )
++            .await,
++            ids(&["3"])
++        );
 +    }
-+    if !v.is_finite() {
-+        return if v.is_nan() {
-+            "nan"
-+        } else if v > 0.0 {
-+            "inf"
-+        } else {
-+            "-inf"
-+        }
-+        .to_string();
-+    }
-+    fmt_cpp_float(&shortest_sci_f32(v), v.is_sign_negative(), v)
-+}
 +
-+/// The same for a `double` cell or a half-precision element widened to `f64`.
-+pub fn fmt_f64_cpp(v: f64) -> String {
-+    if v == 0.0 {
-+        return if v.is_sign_negative() { "-0" } else { "0" }.to_string();
-+    }
-+    if !v.is_finite() {
-+        return if v.is_nan() {
-+            "nan"
-+        } else if v > 0.0 {
-+            "inf"
-+        } else {
-+            "-inf"
-+        }
-+        .to_string();
-+    }
-+    fmt_cpp_float(&shortest_sci_f64(v), v.is_sign_negative(), v)
-+}
-+
-+fn sci_from_decimal(text: &str) -> String {
-+    let text = text.strip_prefix('-').unwrap_or(text);
-+    let (mantissa, exponent) = match text.split_once(['e', 'E']) {
-+        Some((m, e)) => (m, e.parse::<i32>().unwrap_or(0)),
-+        None => (text, 0),
-+    };
-+    let (int_part, frac_part) = mantissa.split_once('.').unwrap_or((mantissa, ""));
-+    let mut digits = String::with_capacity(int_part.len() + frac_part.len());
-+    digits.push_str(int_part);
-+    digits.push_str(frac_part);
-+    let mut exponent = exponent + int_part.len() as i32 - 1;
-+    let leading = digits.chars().take_while(|c| *c == '0').count();
-+    if leading == digits.len() {
-+        return "0e0".to_string();
-+    }
-+    digits.drain(..leading);
-+    exponent -= leading as i32;
-+    while digits.len() > 1 && digits.ends_with('0') {
-+        digits.pop();
-+    }
-+    if digits.len() == 1 {
-+        format!("{digits}e{exponent}")
-+    } else {
-+        format!("{}.{}e{}", &digits[..1], &digits[1..], exponent)
-+    }
-+}
-+
-+fn shortest_sci_f32(v: f32) -> String {
-+    let mut buffer = ryu::Buffer::new();
-+    sci_from_decimal(buffer.format_finite(v))
-+}
-+
-+fn shortest_sci_f64(v: f64) -> String {
-+    let mut buffer = ryu::Buffer::new();
-+    sci_from_decimal(buffer.format_finite(v))
-+}
-+
-+fn fmt_cpp_float<T: std::fmt::Display>(sci: &str, negative: bool, value: T) -> String {
-+    let (mantissa, exponent) = sci.split_once('e').expect("exponent");
-+    let exponent: i32 = exponent.parse().expect("exponent");
-+    let digits: String = mantissa.chars().filter(char::is_ascii_digit).collect();
-+    let count = digits.len() as i32;
-+    let mut sci_out = String::new();
-+    if negative {
-+        sci_out.push('-');
-+    }
-+    sci_out.push_str(&digits[..1]);
-+    if count > 1 {
-+        sci_out.push('.');
-+        sci_out.push_str(&digits[1..]);
-+    }
-+    sci_out.push('e');
-+    sci_out.push(if exponent < 0 { '-' } else { '+' });
-+    sci_out.push_str(&format!("{:02}", exponent.abs()));
-+    let fraction = (count - (exponent + 1)).max(0) as usize;
-+    let out = format!("{value:.fraction$}");
-+    if out.len() <= sci_out.len() {
-+        out
-+    } else {
-+        sci_out
-+    }
-+}
-+
-+#[cfg(test)]
-+mod tests {
-+    use super::{fmt_f32_cpp, fmt_f64_cpp};
-+
-+    #[test]
-+    #[allow(clippy::excessive_precision)]
-+    fn matches_three_argument_std_to_chars_at_boundaries() {
-+        assert_eq!(fmt_f64_cpp(0.0001), "1e-04");
-+        assert_eq!(fmt_f64_cpp(1234567890123450.0), "1234567890123450");
-+        assert_eq!(fmt_f64_cpp(12345678901234568.0), "12345678901234568");
-+        assert_eq!(fmt_f64_cpp(1703388266810180352.0), "1703388266810180352");
-+        assert_eq!(fmt_f64_cpp(0.0001234567890123456), "0.0001234567890123456");
-+        assert_eq!(fmt_f32_cpp(123456792.0), "123456792");
-+        assert_eq!(fmt_f32_cpp(1.5e9), "1.5e+09");
-+        assert_eq!(fmt_f32_cpp(0.470703125), "0.47070312");
-+    }
-+}
-```
-
-**File**: `rust_engine/crates/common/src/fp16.rs` (modified, +30/-0)
-```diff
-@@ -18,6 +18,36 @@
- //! `float16_t` conversion from `float` on exact powers of two, so the
- //! round-to-nearest-even rules below are observable at the bit level.
- 
-+/// Widens IEEE binary16 bits to `f32`.
-+pub fn f16_bits_to_f32(half: u16) -> f32 {
-+    let sign = u32::from(half & 0x8000) << 16;
-+    let exp = u32::from((half >> 10) & 0x1f);
-+    let mant = u32::from(half & 0x03ff);
-+    let bits = if exp == 0 {
-+        if mant == 0 {
-+            sign
-+        } else {
-+            let mut e = 127 - 15 + 1;
-+            let mut m = mant;
-+            while m & 0x400 == 0 {
-+                m <<= 1;
-+                e -= 1;
++    /// Dynamic path/token arguments must stay on the residual filter: they need
++    /// per-row values, so the JSON index must neither build a bogus empty-path
++    /// term nor fail planning.
++    #[tokio::test]
++    async fn json_dynamic_path_and_token_filters_match_with_and_without_index() {
++        let dir = tempdir().unwrap();
++        let e = Engine::open_async(dir.path(), Default::default())
++            .await
++            .unwrap();
++        for (table, indexed) in [("jdc", true), ("jdn", false)] {
++            e.execute(&format!(
++                "CREATE TABLE {table} (id INT, doc JSON, meta JSON, jpath VARCHAR, jtoken VARCHAR);"
++            ))
++            .await
++            .unwrap();
++            e.execute(&format!(
++                r#"INSERT INTO {table} VALUES
++                   (1, '["a"]', '{{"tags":["a"]}}', '$.tags', '"a"'),
++                   (2, '["b"]', '{{"tags":["b"]}}', '$.tags', '"a"'),
++                   (3, '["a"]', '{{"other":["a"]}}', '$.tags', '"b"'),
++                   (4, '["b"]', '{{"tags":["a"]}}', '$.missing', '"b"'),
++                   (5, '["a"]', '{{"tags":["a"]}}', '$.tags', '"z"');"#
++            ))
++            .await
++            .unwrap();
++            if indexed {
++                e.execute(&format!("CREATE INDEX idx_{table}_doc ON {table} (doc);"))
++                    .await
++                    .unwrap();
++                e.execute(&format!("CREATE INDEX idx_{table}_meta ON {table} (meta);"))
++                    .await
++                    .unwrap();
 +            }
-+            sign | ((e as u32) << 23) | ((m & 0x3ff) << 13)
 +        }
-+    } else if exp == 0x1f {
-+        sign | 0x7f80_0000 | (mant << 13)
-+    } else {
-+        sign | ((exp + 127 - 15) << 23) | (mant << 13)
-+    };
-+    f32::from_bits(bits)
-+}
 +
-+/// Widens bfloat16 bits to `f32`: the high half of the binary32 representation.
-+pub fn bf16_bits_to_f32(bits: u16) -> f32 {
-+    f32::from_bits((bits as u32) << 16)
-+}
-+
- /// Converts an `f32` to IEEE binary16 bits (round-to-nearest-even).
- pub fn f32_to_f16_bits(value: f32) -> u16 {
-     let bits = value.to_bits();
++        let ids = |values: &[&s
 ```
 
-**File**: `rust_engine/crates/common/src/json.rs` (modified, +6/-25)
+**File**: `rust_engine/crates/planner/src/index_scan.rs` (modified, +108/-7)
 ```diff
-@@ -393,29 +393,6 @@ fn read_u64(data: &[u8], offset: usize) -> u64 {
-     ])
+@@ -935,7 +935,7 @@ impl ExpressionInfoTree<IndexScanInfo> {
+             Expr::FullText(..) => tree.info = IndexScanInfo::FilterFulltextExpr,
+             Expr::Cmp(a, op, b) => {
+                 tree.children = vec![Self::build(a, catalog), Self::build(b, catalog)];
+-                tree.info = compare_scan_info(&tree.children, *op);
++                tree.info = compare_scan_info(a, b, &tree.children, *op);
+             }
+             Expr::And(a, b) | Expr::Or(a, b) => {
+                 tree.children = vec![Self::build(a, catalog), Self::build(b, catalog)];
+@@ -965,13 +965,65 @@ fn column_scan_info(catalog: &IndexCatalog, index: usize) -> IndexScanInfo {
+     }
  }
  
--/// IEEE binary16 bits -> `f32`, matching `static_cast<float>(Float16T)`.
--fn f16_bits_to_f32(bits: u16) -> f32 {
--    let sign = if bits & 0x8000 != 0 { -1.0 } else { 1.0 };
--    let exponent = ((bits >> 10) & 0x1f) as i32;
--    let fraction = (bits & 0x03ff) as f32 / 1024.0;
--    match exponent {
--        0 => sign * 2f32.powi(-14) * fraction,
--        0x1f => {
--            if fraction == 0.0 {
--                sign * f32::INFINITY
--            } else {
--                f32::NAN
--            }
--        }
--        _ => sign * 2f32.powi(exponent - 15) * (1.0 + fraction),
--    }
--}
--
--/// bfloat16 bits -> `f32` (the top 16 bits of an IEEE binary32).
--fn bf16_bits_to_f32(bits: u16) -> f32 {
--    f32::from_bits((bits as u32) << 16)
--}
--
- fn scalar_to_json(data: &[u8], offset: usize, dtype: EmbeddingDataType) -> crate::Result<Json> {
-     Ok(match dtype {
-         EmbeddingDataType::UInt8 => Json::Int(data[offset] as i64),
-@@ -425,8 +402,12 @@ fn scalar_to_json(data: &[u8], offset: usize, dtype: EmbeddingDataType) -> crate
-         EmbeddingDataType::Int64 => Json::Int(read_u64(data, offset) as i64),
-         EmbeddingDataType::Float => Json::Float(f32::from_bits(read_u32(data, offset)) as f64),
-         EmbeddingDataType::Double => Json::Float(f64::from_bits(read_u64(data, offset))),
--        EmbeddingDataType::Float16 => Json::Float(f16_bits_to_f32(read_u16(data, offset)) as f64),
--        EmbeddingDataType::BFloat16 => Json::Float(bf16_bits_to_f32(read_u16(data, offset)) as f64),
-+        EmbeddingDataType::Float16 => {
-+            Json::Float(crate::fp16::f16_bits_to_f32(read_u16(data, offset)) as f64)
-+        }
-+        EmbeddingDataType::BFloat16 => {
-+            Json::Float(crate::fp16::bf16_bits_to_f32(read_u16(data, offset)) as f64)
-+        }
-         EmbeddingDataType::Bit => {
-             return Err(crate::Error::Invalid(
-                 "bit is not a scalar sparse element type".to_string(),
-```
-
-**File**: `rust_engine/crates/common/src/lib.rs` (modified, +2/-0)
-```diff
-@@ -26,6 +26,7 @@ pub mod bitmask;
- pub mod cast;
- pub mod datetime;
- pub mod error;
-+pub mod float_fmt;
- pub mod fp16;
- pub mod json;
- pub mod log;
-@@ -41,6 +42,7 @@ pub use cast::{
-     bind_integer_cast, integer_try_cast_to_fixlen, integer_try_cast_to_varlen, CastError,
- };
- pub use error::{Error, Result};
-+pub use float_fmt::{fmt_f32_cpp, fmt_f64_cpp};
- pub use types::{
-     DataType, DateT, DateTOld, DateTimeT, DecimalInfo, DecimalT, EmbeddingDataType, EmbeddingInfo,
-     HugeIntT, IntervalT, LogicalType, MixedT, NullValue, RowID, TimeT, TimeUnit, TimestampT,
-```
-
-**File**: `rust_engine/crates/executor/src/blocks/engine.rs` (modified, +519/-120)
-```diff
-@@ -140,14 +140,12 @@ impl BufferedVectorCell {
-         match self {
-             Self::Typed(vector) => Ok(Some(vector)),
-             Self::Stored(Value::Null) => Ok(None),
--            Self::Stored(Value::Str(text)) if bit => Ok(Some(
--                crate::parse_bit_leaves(&text)
--                    .into_iter()
--                    .flatten()
--                    .map(|bit| bit as f32)
--                    .collect(),
--            )),
--            Self::Stored(Value::Str(text)) => Ok(Some(crate::parse_vec_f32(&text))),
-+            Self::Stored(value @ Value::Embedding { .. }) => {
-+                let _ = bit;
-+                crate::blocks::embedding_value_f32(&value)
-+                    .map(Some)
-+                    .ok_or(())
-+            }
-             Self::Stored(_) => Err(()),
-         }
+-fn compare_scan_info(children: &[ExpressionInfoTree<IndexScanInfo>], op: CmpOp) -> IndexScanInfo {
++fn compare_scan_info(
++    a: &Expr,
++    b: &Expr,
++    children: &[ExpressionInfoTree<IndexScanInfo>],
++    op: CmpOp,
++) -> IndexScanInfo {
+     if op == CmpOp::Ne {
+         return IndexScanInfo::UnknownExpr;
      }
-@@ -171,7 +169,18 @@ impl RowCells<'_> {
-     fn cell_slot(&self, col: usize) -> Option<&[u8]> {
-         match self {
-             RowCells::Slots(slots) => slots.get(col).and_then(|s| s.as_deref()),
--            _ => None,
-+            RowCells::Borrowed(values) => match values.get(col) {
-+                Some(Value::Embedding { bytes, .. }) => Some(bytes.as_slice()),
-+                _ => None,
-+            },
-+            RowCells::Owned(values) => match values.get(col) {
-+                Some(Value::Embedding { bytes, .. }) => Some(bytes.as_slice()),
-+                _ => None,
-+            },
-+            RowCells::BorrowedTyped { values, .. } => match values.get(col) {
-+                Some(Value::Embedding { bytes, .. }) => Some(bytes.as_slice()),
-+                _ => None,
-+            },
-         }
-     }
++    if let Some(info) = json_boolean_compare_info(a, b, children, op) {
++        return info;
++    }
+     classify_compare(children[0].info, children[1].info, op == CmpOp::Eq)
+ }
  
-@@ -2298,7 +2307,9 @@ impl Engine {
-                     let Some(value) = row.get(*column) else {
-                         continue;
-                     };
--                    let vector = crate::engine::state::parse_vec_f32(&mirror_cell_text(value));
-+                    let vector = embedding_value_f32(value).unwrap_or_else(|| {
-+                        crate::engine::state::parse_vec_f32(&mirror_cell_text(value))
-+                    });
-                     if !vector.is_empty() && tail.insert(*seq as u64, &vector).is_ok() {
-                         held += 1;
-                     }
-@@ -4276,8 +4287,7 @@ impl Engine {
-                 .collect();
-             let mut attributed: Vec<(usize, std::collections::BTreeMap<u64, Value>)> =
-                 Vec::with_capacity(append.rows.len());
--            // The frame's typed vector cells, `(column id, row id, f32s)`;
--            // they join the buffer's side map with `attributed`.
-+            // Typed FLOAT32 replay keeps the existing side-map fast path.
-             let mut typed_vectors: Vec<(u64, usize, Vec<f32>)> = Vec::new();
-             let declared_of = |id: &u64| -> String {
-                 frame_types
-@@ -4311,19 +4321,12 @@ impl Engine {
-                         let wal_columns = block;
-                         let block = &decoded;
-                         let held = block.row_count();
--                        // The third flag is decided once per frame per column,
--                        // from BOTH sides: the WAL frame's own element type
--                        // before decoding and the declared type (what the blocks
--                        // store). A `f32` narrowed by the decoder must not be
--                        // re-widened into `EMBEDDING(DOUBLE, …)` or a
--                        // `FLOAT16`/`BFLOAT16` variant.
--                        let columns: Vec<(u64, bool, bool, bool)> = frame_ids
-+                        let columns: Vec<(u64, String, bool)> = frame_ids
-                             .iter()
-                             .enumerate()
-                             .take(block.column_count())
-                             .map(|(at_wal, id)| {
-                                 let declared = declared_of(id);
--                                let is_json = crate::engine::types::is_json_type(declared.trim());
-                                 let wal_float32 = matches!(
-                                     wal_columns[at_wal].data_type.type_info,
-                                     storage::wal::ddl_def::TypeInfo::Embedding {
-@@ -4332,15 +4335,12 @@ impl Engine {
-                                         ..
-                                     }
-                                 );
--                                (
--                                    *id,
--                                    crate::blocks::keeps_cell_text(&declared),
-+                                let embedding_float32 =
-                                     crate::blocks::value_shape::embedding_shape(&declared)
-                                         .map(|(_, code)| code == 6)
-                                         .unwrap_or(false)
--                                        && wal_float32,
--                                    is_json,
--                                )
-+                                        && wal_float32;
-+  
++fn is_json_boolean_function(expr: &Expr) -> bool {
++    matches!(expr, Expr::Func { name, .. } if is_json_boolean_function_name(name))
++}
++
++fn is_json_boolean_function_name(name: &str) -> bool {
++    name.eq_ignore_ascii_case("json_contains") || name.eq_ignore_ascii_case("json_exists_path")
++}
++
++// Parser and Thrift both encode TRUE/FALSE as string literals.
++fn boolean_literal_value(expr: &Expr) -> Option<bool> {
++    match expr {
++        Expr::Literal(Value::Bool(b)) => Some(*b),
++        Expr::Literal(Value::Str(s)) if s.eq_ignore_ascii_case("true") => Some(true),
++        Expr::Literal(Value::Str(s)) if s.eq_ignore_ascii_case("false") => Some(false),
++        _ => None,
++    }
++}
++
++fn json_boolean_compare_info(
++    a: &Expr,
++    b: &Expr,
++    children: &[ExpressionInfoTree<IndexScanInfo>],
++    op: CmpOp,
++) -> Option<IndexScanInfo> {
++    let (func_info, other) = if is_json_boolean_function(a) {
++        (children.first()?.info, b)
++    } else if is_json_boolean_function(b) {
++        (children.get(1)?.info, a)
++    } else {
++        return None;
++    };
++    // Only `func = true` narrows to positive terms; negated forms stay on the row filter.
++    Some(
++        if func_info == IndexScanInfo::JsonSecondaryIndexFunctionExpr
++            && op == CmpOp::Eq
++            && boolean_literal_value(other) == Some(true)
++        {
++            IndexScanInfo::JsonSecondaryIndexFunctionExpr
++        } else {
++            IndexScanInfo::UnknownExpr
++        },
++    )
++}
++
+ fn logical_scan_info(
+     children: &[ExpressionInfoTree<IndexScanInfo>],
+     is_and: bool,
+@@ -1006,7 +1058,7 @@ fn function_scan_info(
+     if let Some(info) = logical_function_info(&upper, children) {
+         return info;
+     }
+-    if let Some(info) = compare_function_info(name, children) {
++    if let Some(info) = compare_function_info(name, args, children) {
+         return info;
+     }
+     if is_json_index_function(name) {
+@@ -1039,11 +1091,16 @@ fn logical_function_info(
+ 
+ fn compare_function_info(
+     name: &str,
++    args: &[Expr],
+     children: &[ExpressionInfoTree<IndexScanInfo>],
+ ) -> Option<IndexScanInfo> {
+     let op = compare_op(name)?;
+-    Some(if children.len() == 2 {
+-        classify_compare(children[0].info, children[1].info, op == CmpOp::Eq)
++    Some(if children.len() == 2 && args.len() == 2 {
++        if let Some(info) = json_boolean_compare_info(&args[0], &args[1], children, op) {
++            info
++        } else {
++            classify_compare(children[0].info, children[1].info, op == CmpOp::Eq)
++        }
+     } else {
+         IndexScanInfo::UnknownExpr
+     })
+@@ -1073,6 +1130,10 @@ fn json_index_function_info(args: &[Expr], catalog: &IndexCatalog) -> Option<Ind
+     let Expr::Column(i) = args.first()? else {
+         return None;
+     };
++    // Path/token arguments must be constants to build an index term.
++    if args.iter().skip(1).any(expr_has_column) {
++        return None;
++    }
+     let col = catalog.column_names.get(*i)?;
+     let info = catalog.secondary.get(col)?;
+     info.json
+@@ -2666,6 +2727,10 @@ fn json_compare_evaluator(
+         return Ok(IndexFilterEvaluator::AllTrue);
+     };
+     let func_name = name.to_ascii_lowercase();
++    // Boolean JSON predicates are not extract-style value comparisons.
++    if is_json_boolean_function_name(&func_name) {
++        return Ok(IndexFilterEvaluator::AllTrue);
++    }
+     let path = json_path_value(args, "$");
+     let raw = FilterExpressionPushDownHelper::calc_value_result(value_expr)?;
+     let mut compare = filter_compare_of(op)
+@@ -2784,11 +2849,14 @@ fn json_int_term_range(
+ }
+ 
+ fn json_function_evaluator(expr: &Expr, catalog: &IndexCatalog) -> Result<IndexFilterEvaluator> {
+-    let Expr::Func { name, args } = expr else {
++    let Some(func_expr) = json_function_source(e
 ```
 
-**File**: `rust_engine/crates/executor/src/blocks/misc.rs` (modified, +125/-0)
+**File**: `rust_engine/crates/planner/src/index_scan_tests_ut.rs` (modified, +185/-0)
 ```diff
-@@ -3584,6 +3584,131 @@ mod tests {
-         );
-     }
- 
-+    #[tokio::test]
-+    async fn select_embedding_column_returns_raw_bytes_not_text() {
-+        let dir = tempdir().unwrap();
-+        let engine = Engine::open_async(dir.path(), Default::default())
-+            .await
-+            .unwrap();
-+        engine
-+            .execute("CREATE TABLE v (id INT, e EMBEDDING(FLOAT,3));")
-+            .await
-+            .unwrap();
-+        engine
-+            .execute("INSERT INTO v VALUES (1, [1,2,3]), (2, [4,5,6]);")
-+            .await
-+            .unwrap();
-+        let expected: Vec<u8> = [1.0f32, 2.0, 3.0, 4.0, 5.0, 6.0]
-+            .iter()
-+            .flat_map(|v| v.to_le_bytes())
-+            .collect();
+@@ -639,3 +639,188 @@ fn apply_fast_rough_filter_builds_minmax_evaluators() {
+         FastRoughFilterTag::MinMaxFilter
+     );
+ }
 +
-+        let check = |result: &QueryResult| {
-+            let QueryResult::Rows { rows, .. } = result else {
-+                panic!("expected rows");
-+            };
-+            let ColumnData::Embedding { data, .. } = &rows.data[1] else {
-+                panic!("embedding column was materialised as text");
-+            };
-+            assert_eq!(data, &expected);
-+            assert!(matches!(
-+                rows.rows()[0][1],
-+                expression::Value::Embedding {
-+                    dimension: 3,
-+                    element_type: 6,
-+                    ..
-+                }
-+            ));
-+            // Display still renders the C++ decimal form.
-+            assert_eq!(rows.rows()[0][1].to_slt_string(), "[1,2,3]");
-+        };
++fn json_catalog() -> IndexCatalog {
++    IndexCatalog::new(&[
++        ("id", ColumnKind::BigInt),
++        ("doc", ColumnKind::Json),
++        ("meta", ColumnKind::Json),
++        ("path", ColumnKind::Varchar),
++        ("token", ColumnKind::Varchar),
++    ])
++    .with_secondary("doc", true)
++    .with_secondary("meta", true)
++}
 +
-+        // Unsealed append buffer path.
-+        let out = engine
-+            .execute("SELECT id, e FROM v ORDER BY id;")
-+            .await
-+            .unwrap();
-+        check(&out[0]);
++fn json_contains_call(column: usize, token: &str) -> Expr {
++    Expr::Func {
++        name: "json_contains".into(),
++        args: vec![col(column), Expr::Literal(Value::Str(token.to_string()))],
++    }
++}
 +
-+        // Block decode path.
-+        assert_eq!(engine.write_blocks("v").await.unwrap(), 2);
-+        let out = engine
-+            .execute("SELECT id, e FROM v ORDER BY id;")
-+            .await
-+            .unwrap();
-+        check(&out[0]);
++fn assert_pushed_json_term(expr: &Expr, catalog: &IndexCatalog, term: &str) {
++    let tree = ExpressionInfoTree::build(expr, catalog);
++    assert_eq!(
++        tree.info,
++        IndexScanInfo::JsonSecondaryIndexFunctionExpr,
++        "{expr:?}"
++    );
++    let pushed = FilterExpressionPushDown::push_down_to_index_scan(expr, catalog).unwrap();
++    assert_eq!(pushed.index_filter.as_ref(), Some(expr), "{expr:?}");
++    match &pushed.index_filter_evaluator {
++        IndexFilterEvaluator::Secondary(sec) => {
++            let key = Value::Str(term.to_string());
++            assert_eq!(sec.ranges, vec![(key.clone(), key)]);
++        }
++        other => panic!("expected a secondary evaluator for {expr:?}, got {other:?}"),
++    }
++}
 +
-+        // Plain projection fast path (`try_projection` -> `read_columns_batch`)
-+        // must also keep the typed column buffer rather than widening to text.
-+        let out = engine.execute("SELECT e FROM v;").await.unwrap();
-+        let QueryResult::Rows { rows, .. } = &out[0] else {
-+            panic!("expected rows");
-+        };
-+        let ColumnData::Embedding { data, .. } = &rows.data[0] else {
-+            panic!("projection fast path materialised embedding as text");
-+        };
-+        assert_eq!(data, &expected);
++fn assert_residual_expr(expr: &Expr, catalog: &IndexCatalog) {
++    let tree = ExpressionInfoTree::build(expr, catalog);
++    assert_eq!(tree.info, IndexScanInfo::UnknownExpr, "{expr:?}");
++    let pushed = FilterExpressionPushDown::push_down_to_index_scan(expr, catalog).unwrap();
++    assert_eq!(pushed.index_filter, None, "{expr:?}");
++    assert_eq!(pushed.index_filter_evaluator.kind(), EvaluatorType::AllTrue);
++    assert_eq!(pushed.leftover_filter.as_ref(), Some(expr), "{expr:?}");
++}
++
++/// `json_contains(...) = true` pushes the membership term, not a path-extract comparison.
++#[test]
++fn json_boolean_function_eq_true_pushes_the_membership_term() {
++    let catalog = json_catalog();
++    let contains = json_contains_call(1, "\"a\"");
++    assert_pushed_json_term(&contains, &catalog, "$:s:a");
++
++    for rhs in [Value::Str("true".into()), Value::Bool(true)] {
++        let eq_true = cmp(contains.clone(), CmpOp::Eq, Expr::Literal(rhs));
++        assert_pushed_json_term(&eq_true, &catalog, "$:s:a");
 +    }
 +
-+    #[tokio::test]
-+    async fn inserted_embedding_cells_are_buffered_as_raw_bytes() {
-+        let dir = tempdir().unwrap();
-+        let engine = Engine::open_async(dir.path(), Default::default())
-+            .await
-+            .unwrap();
-+        engine
-+            .execute("CREATE TABLE v (id INT, e EMBEDDING(FLOAT,3));")
-+            .await
-+            .unwrap();
-+        engine
-+            .execute("INSERT INTO v VALUES (1, [1,2,3]);")
-+            .await
-+            .unwrap();
-+        engine
-+            .insert_literals(
-+                "default_db.v",
-+                None,
-+                vec![
-+                    vec![
-+                        parser::Literal::Int(2),
-+                        parser::Literal::Vector(vec![4.0, 5.0, 6.0]),
-+                    ],
-+                    vec![
-+                        parser::Literal::Int(3),
-+                        parser::Literal::Str("[7,8,9]".into()),
-+                    ],
-+                ],
-+            )
-+            .await
-+            .unwrap();
++    let reversed = cmp(
++        Expr::Literal(Value::Str("true".into())),
++        CmpOp::Eq,
++        contains.clone(),
++    );
++    assert_pushed_json_term(&reversed, &catalog, "$:s:a");
 +
-+        let table = engine.qualified_table("v");
-+        let key = engine.table_key(&table);
-+        let ids = engine.table_schema_ids(&table).unwrap();
-+        let tables = engine.tables.lock().unwrap();
-+        let pending = &tables.get(&key).unwrap().pending_rows;
-+        assert_eq!(pending.len(), 3);
-+        let e_id = ids[1];
-+        let mut seen = Vec::new();
-+        for k in 0..pending.len() {
-+            let cell = pending.cell(k, e_id).unwrap();
-+            match cell.as_ref() {
-+                Value::Embedding {
-+                    dimension: 3,
-+                    element_type: 6,
-+                    bytes,
-+                } => seen.push(bytes.clone()),
-+                other => panic!("pending embedding was not raw bytes: {other:?}"),
-+            }
-+            assert!(pending.vector(e_id, pending.row_id(k)).is_none());
-+        }
-+        let row =
-+            |values: [f32; 3]| -> Vec<u8> { values.iter().flat_map(|v| v.to_le_bytes()).collect() };
-+        assert!(seen.contains(&row([1.0, 2.0, 3.0])));
-+        assert!(seen.contains(&row([4.0, 5.0, 6.0])));
-+        assert!(seen.contains(&row([7.0, 8.0, 9.0])));
++    let func_eq = Expr::Func {
++        name: "=".into(),
++        args: vec![contains, Expr::Literal(Value::Str("true".into()))],
++    };
++    assert_pushed_json_term(&func_eq, &catalog, "$:s:a");
++}
++
++/// 3-arg `json_contains` takes its token from `args[2]`, not from the boolean literal.
++#[test]
++fn json_contains_three_args_eq_true_uses_the_token_argument() {
++    let catalog = json_catalog();
++    let call = Expr::Func {
++        name: "json_contains".into(),
++        args: vec![
++            col(1),
++            Expr::Literal(Value::Str("$.tags".into())),
++            Expr::Literal(Value::Str("\"a\"".into())),
++        ],
++    };
++    let eq_true = cmp(call, CmpOp::Eq, Expr::Literal(Value::Str("true".into())));
++    assert_pushed_json_term(&eq_true, &catalog, "$.tags:s:a");
++}
++
++/// `json_exists_path = true` pushes the path term; `= false` stays residual.
++#[test]
++fn json_exists_path_false_stays_on_the_row_filter() {
++    let catalog = json_catalog();
++    let exists = Expr::Func {
++        name: "json_exists_path".into(),
++        args: vec![col(2), Expr::Literal(Value::Str("$.tags".into()))],
++    };
++    let eq_true = cmp(
++        exists.clone(),
++        CmpOp::Eq,
++        Expr::Literal(Value::Str("true".into())),
++    );
++    assert_pushed_json_term(&eq_true, &catalog, "$.tags:p:");
++
++    for negative in [
++        cmp(
++            exists.clone(),
++            CmpOp::Eq,
++            Expr::Literal(Value::Str("false".into())),
++        ),
++        cmp(exists.clone(), CmpOp::Eq, Expr::Literal(Value::Bool(false))),
++        cmp(
++            exists.clone(),
++            CmpOp::Ne,
++            Expr::Literal(Value::Str("true".into())),
++        ),
++        cmp(exists, CmpOp::Gt, Expr::Literal(Value::Str("false".into()))),
++    ] {
++        assert_residual_expr(&negative, &catalog);
 +    }
++}
 +
-     /// `TENSOR(FLOAT,2)` rows `lo..hi`, three tokens each.
-     fn plaid_rows(lo: usize, hi: usize) -> String {
-         let mut values = Vec::new();
++#[test]
++fn json_contains_negated_comparisons_do_not_push_the_positive_term() {
++    let catalog = json_catalog();
++    let contains = json_contains_call(1, "\"a\"");
++    for negative in [
++        cmp(
++            contains.clone(),
++            CmpOp::Eq,
++            Expr::Literal(Value::Str("false".into())),
++        ),
++        cmp(
++            contains.clone(),
++            CmpOp::Eq,
++            Expr::Literal(Value::Bool(false)),
++        ),
++        cmp(
++            contains.clone(),
++            CmpO
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3688** (2026-12-28): fix(rust-engine): push down json_contains()/json_exists_path() = true on JSON indexes (@qinling0210)
+- **PR #3687** (2026-12-27): refactor(rust-engine): eliminate code-quality findings and align byte gates with the reference (@yuzhichang)
 - **PR #3686** (2026-12-24): feat(rust-engine): compact MULTIVECTOR storage codecs, PQ/IVFPQ training, and bounded PLAID rerank (@yingfeng)
 - **PR #3685** (2026-12-24): feat(rust-engine): optimize FUSION match_tensor rerank and add Gather options to PLAID (@yingfeng)
 - **PR #3684** (2026-12-25): perf(query): speed up hybrid search filter masks, fusion, and total_hits_count (@qinling0210)
 - **PR #3683** (2026-12-23): refactor(rust-engine): unify index tail sealing entry points (@yuzhichang)
-- **PR #3682** (2026-12-23): perf(query): reduce full-text and filtered search overhead (@qinling0210)
-- **PR #3681** (2026-12-24): fix(embedding): preserve raw embedding bytes across write, storage, and query paths (@qinling0210)
 
 ---
 
@@ -1936,21 +2049,50 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. embedding): preserve raw embedding bytes across write, storage, and query paths
+## X. rust-engine): push down json_contains()/json_exists_path() = true on JSON indexe
 
 **RULE**:
-When implementing operations in `rust_engine/Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infiniflow/infinity. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `rust_engine/crates/executor/src/engine/tests_ut.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infiniflow/infinity. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2d53264e`: embedding): preserve raw embedding bytes across write, storage, and query paths. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `efa22ffa`: rust-engine): push down json_contains()/json_exists_path() = true on JSON indexes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust_engine/Cargo.lock`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust_engine/crates/executor/src/engine/tests_ut.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
- "ryu",
+    /// Regression: `json_contains` / `json_exists_path` compared with `true` still push
+    /// the membership/path term on a JSON index; `= false` stays residual.
+    #[tokio::test]
+    async fn json_boolean_function_comparisons_push_down_correctly() {
+        let dir = tempdir().unwrap();
+        let e = Engine::open_async(dir.path(), Default::default())
+            .await
+            .unwrap();
+        e.execute("CREATE TABLE jc (id INT, doc JSON, body VARCHAR);")
+            .await
+            .unwrap();
+        e.execute(
+            r#"INSERT INTO jc VALUES (1, '["a","b"]', 'hello world'), (2, '["b"]', 'hello there'), (3, '["a"]', 'other text');"#,
+        )
+        .await
+        .unwrap();
+        e.execute("CREATE INDEX idx_jc_doc ON jc (doc);")
+            .await
+            .unwrap();
+        e.execute("CREATE INDEX idx_jc_body ON jc (body) USING FULLTEXT;")
+            .await
+            .unwrap();
+
+        let ids = |values: &[&str]| -> Vec<Vec<String>> {
+            values.iter().map(|v| vec![v.to_string()]).collect()
+        };
+        assert_eq!(
+            rows(&e, r#"SELECT id FROM jc WHERE json_contains(doc, '"a"');"#).await,
+            ids(&["1", "3"])
+      
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1960,7 +2102,7 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2d53264e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `efa22ffa` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -4,22 +4,22 @@
 {
   "source_repository": "TableProApp/TablePro",
   "source_url": "https://github.com/TableProApp/TablePro",
-  "source_version": "7fe45f34",
+  "source_version": "e4aa1338",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-25T07:30:53.993Z",
+  "timestamp": "2026-12-28T07:33:09.224Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tableproapp-tablepro",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [TableProApp/TablePro](https://github.com/TableProApp/TablePro) (Revision: `7fe45f34`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-25T07:30:53.993Z`  
+> **Provenance**: Harvested from [TableProApp/TablePro](https://github.com/TableProApp/TablePro) (Revision: `e4aa1338`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-28T07:33:09.224Z`  
 > **Learning ID**: `learn-github-tableproapp-tablepro`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `TableProApp/TablePro` (Commit: `7fe45f34`)
+- **Target Repository**: `TableProApp/TablePro` (Commit: `e4aa1338`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/TableProApp/TablePro](https://github.com/TableProApp/TablePro))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T07:30:51.566Z  
+> **Harvest Timestamp**: 2026-12-28T07:33:06.249Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Free, open-source native database client for macOS, Windows, Linux, iPhone and iPad.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6679 stars
+- **Stars / Engagement**: 6691 stars
 
 ---
 
@@ -47,6 +47,301 @@ PROVENANCE_END -->
 ### D1: Architecture & Structural Boundaries
 - Entry configurations inspected via direct stream: Cargo.toml, README.md.
 - Evaluated system abstractions and modular contracts.
+
+### Core Architecture Module: `android/interop/src/main/kotlin/app/tablepro/interop/CoreCall.kt`
+```
+package app.tablepro.interop
+
+import app.tablepro.ffi.CancelToken
+import app.tablepro.ffi.CoreException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+/**
+ * Calls the core off the caller's thread, since generated code polls on the thread that awaits it.
+ *
+ * Cancelling the coroutine cancels the core's token and then waits for the real outcome, so a write that landed is
+ * returned as one that landed. A call that failed under a cancel throws `CancellationException`.
+ */
+internal suspend fun <T> coreCall(call: suspend (CancelToken) -> T): T =
+    CancelToken().use { token -> untilAnswered(token::cancel) { call(token) } }
+
+/** A [coreCall] that opens something. A caller cancelled meanwhile never sees it, so it is discarded here. */
+internal suspend fun <T : AutoCloseable> coreOpen(
+    discard: suspend (T) -> Unit = { it.close() },
+    call: suspend (CancelToken) -> T,
+): T {
+    val opened = coreCall(call)
+    if (!currentCoroutineContext().isActive) {
+        withContext(NonCancellable) { discard(opened) }
+        currentCoroutineContext().ensureActive()
+    }
+    return opened
+}
+
+internal suspend fun <T> untilAnswered(
+    cancel: () -> Unit,
+    call: suspend () -> T,
+): T {
+    val context = currentCoroutineContext()
+    context.ensureActive()
+    return withContext(NonCancellable) {
+        var answered = false
+        val watcher =
+            CoroutineScope(context).launch(Dispatchers.Unconfined, CoroutineStart.UNDISPATCHED) {
+                try {
+                    awaitCancellation()
+                } finally {
+                    if (!answered) cancel()
+                }
+            }
+        try {
+            // Inside NonCancellable, or the way back to the caller's dispatcher would drop the answer.
+            withContext(Dispatchers.Default) { call() }
+        } catch (error: CoreException) {
+            context.ensureActive()
+            throw error.translated()
+        } finally {
+            answered = true
+            watcher.cancelAndJoin()
+        }
+    }
+}
+
+```
+
+### Core Architecture Module: `android/interop/src/main/kotlin/app/tablepro/interop/CoreLibrary.kt`
+```
+package app.tablepro.interop
+
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.os.Build
+import android.security.KeyChain
+import android.system.Os
+import java.security.KeyStore
+import javax.net.ssl.TrustManagerFactory
+import javax.net.ssl.X509TrustManager
+import kotlin.concurrent.thread
+
+/** The native library, and what Android has to give it before the first call (`core/crates/ffi/src/android.rs`). */
+internal object CoreLibrary {
+    /** Reads a large library from disk, so it never runs on the main thread. */
+    fun load(context: Context) {
+        val application = context.applicationContext
+        // Rust, SQLite and the Excel writer read the variable themselves. Android sets it from 13 on.
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) Os.setenv("TMPDIR", application.cacheDir.path, true)
+        System.loadLibrary("tablepro_ffi")
+        start(application)
+        handOverAuthorities()
+        val changed = IntentFilter(KeyChain.ACTION_TRUST_STORE_CHANGED)
+        application.registerReceiver(TrustStoreReceiver, changed)
+    }
+
+    // One at a time, so the last to finish is the last that read the store.
+    @Synchronized
+    fun handOverAuthorities() {
+        val factory = TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm())
+        factory.init(null as KeyStore?)
+        val authorities =
+            factory.trustManagers
+                .filterIsInstance<X509TrustManager>()
+                .first()
+                .acceptedIssuers
+        trustAuthorities(Array(authorities.size) { authorities[it].encoded })
+    }
+
+    @JvmStatic
+    private external fun start(context: Context)
+
+    @JvmStatic
+    private external fun trustAuthorities(certificates: Array<ByteArray>): Int
+}
+
+private object TrustStoreReceiver : BroadcastReceiver() {
+    override fun onReceive(
+        context: Context,
+        intent: Intent,
+    ) {
+        val broadcast = goAsync()
+        // It is called on the main thread, and the phone's store is over a hundred files.
+        thread {
+            try {
+                CoreLibrary.handOverAuthorities()
+            } finally {
+                broadcast.finish()
+            }
+        }
+    }
+}
+
+```
+
+### Core Architecture Module: `android/interop/src/main/kotlin/app/tablepro/interop/TableProCore.kt`
+```
+package app.tablepro.interop
+
+import android.content.Context
+import app.tablepro.ffi.Core
+import app.tablepro.ffi.DriverInfo
+import app.tablepro.ffi.HostConfig
+import app.tablepro.ffi.HostSecrets
+import app.tablepro.interop.secrets.CoreHostSecrets
+import app.tablepro.interop.secrets.KeystoreCipher
+import app.tablepro.interop.secrets.SecretFile
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import java.io.File
+
+/** The shared core. A process starts one and keeps it. */
+public class TableProCore private constructor(
+    core: Core,
+) {
+    /** The databases this app opens. */
+    public val engines: List<DriverInfo> = core.drivers()
+    public val library: ConnectionLibrary = ConnectionLibrary(translated { core.library() })
+    public val sessions: Sessions = Sessions(core)
+
+    public companion object {
+        /** Loads the native library and opens the app's data, off the caller's thread. */
+        public suspend fun start(
+            context: Context,
+            clientVersion: String,
+        ): TableProCore =
+            withContext(Dispatchers.IO) {
+                CoreLibrary.load(context)
+                val secrets =
+                    SecretFile(File(context.noBackupFilesDir, "secrets"), KeystoreCipher("app.tablepro.secrets"))
+                open(File(context.filesDir, "core"), clientVersion, CoreHostSecrets(secrets))
+            }
+
+        internal fun open(
+            storage: File,
+            clientVersion: String,
+            secrets: HostSecrets,
+        ): TableProCore {
+            storage.mkdirs()
+            return translated { TableProCore(Core(HostConfig(clientVersion, storage.path), secrets)) }
+        }
+    }
+}
+
+```
+
+### Core Architecture Module: `android/interop/src/main/kotlin/app/tablepro/interop/secrets/CoreHostSecrets.kt`
+```
+package app.tablepro.interop.secrets
+
+import app.tablepro.ffi.HostSecretException
+import app.tablepro.ffi.HostSecrets
+import app.tablepro.ffi.ProfileKindTag
+import app.tablepro.ffi.SecretDeletionTag
+import app.tablepro.ffi.SecretItemTag
+import app.tablepro.ffi.SecretKindTag
+import java.io.IOException
+import java.security.GeneralSecurityException
+
+/** Keeps the core's secrets in [file]. Android shows them to nobody, so their labels go nowhere. */
+internal class CoreHostSecrets(
+    private val file: SecretFile,
+) : HostSecrets {
+    override fun load(
+        connectionId: String,
+        kind: SecretKindTag,
+    ): String? = guarded { file.read(name(connectionId, kind)) }
+
+    override fun store(
+        connectionId: String,
+        kind: SecretKindTag,
+        secret: String,
+        label: String,
+    ): Unit = guarded { file.write(name(connectionId, kind), secret) }
+
+    override fun relabel(
+        connectionId: String,
+        kind: SecretKindTag,
+        label: String,
+    ): Unit = Unit
+
+    override fun delete(
+        connectionId: String,
+        kind: SecretKindTag,
+    ): Unit = guarded { file.delete { it == name(connectionId, kind) } }
+
+    override fun deleteConnection(connectionId: String): Unit =
+        guarded { file.delete { it.startsWith("connection/$connectionId/") } }
+
+    override fun deleteProfile(
+        profileId: String,
+        kind: ProfileKindTag,
+    ): SecretDeletionTag {
+        val owner =
+            when (kind) {
+                ProfileKindTag.SSH -> "ssh-profile/$profileId/"
+                ProfileKindTag.CREDENTIAL -> "credential-profile/$profileId/"
+            }
+        guarded { file.delete { it.startsWith(owner) } }
+        return SecretDeletionTag.DELETED
+    }
+
+    override fun loadItem(item: SecretItemTag): String? = guarded { file.read(name(item)) }
+
+    override fun storeItem(
+        item: SecretItemTag,
+        secret: String,
+    ): Unit = guarded { file.write(name(item), secret) }
+
+    override fun deleteItem(item: SecretItemTag): Unit = guarded { file.delete { it == name(item) } }
+
+    // The names are in the file, so they never change.
+    private fun name(
+        connectionId: String,
+        kind: SecretKindTag,
+    ): String {
+        val secret =
+            when (kind) {
+                SecretKindTag.DATABASE_PASSWORD -> "database-password"
+                SecretKindTag.SSH_PASSWORD -> "ssh-password"
+                SecretKindTag.SSH_PASSPHRASE -> "ssh-passphrase"
+            }
+        return "connection/$connectionId/$secret"
+    }
+
+    private fun name(item: SecretItemTag): String =
+        when (item) {
+            SecretItemTag.McpToken -> "item/mcp-token"
+            SecretItemTag.AnthropicKey -> "item/anthropic-key"
+            SecretItemTag.OpenAiKey -> "item/openai-key"
+            SecretItemTag.OpenAiCompatibleKey -> "item/openai-compatible-key"
+            SecretItemTag.AccountRefreshToken -> "item/account-refresh-token"
+            is SecretItemTag.AccountRefreshTokenFor -> "item/account-refresh-token/${item.signInKey}"
+        }
+
+    // The core tells "could not be read" from "none stored" and asks the person, so neither is ever a null.
+    private inline fun <T> guarded(work: () -> T): T =
+        try {
+            work()
+        } catch (error: GeneralSecurityException) {
+            throw HostSecretException.Unavailable(error.toString())
+        } catch (error: DamagedFileException) {
+            throw HostSecretException.Unavailable(error.toString())
+        } catch (error: IOException) {
+            throw HostSecretException.Failed(error.toString())
+        }
+}
+
+```
 
 ### Core Architecture Module: `apple/Native/HanaBridge/internal/hana/statement.go`
 ```
@@ -718,12 +1013,12 @@ extern "C" {
 ** [sqlite3_libversion_number()], [sqlite3_sourceid()],
 ** [sqlite_version()] and [sqlite_source_id()].
 */
-#define SQLITE_VERSION        "3.53.4"
-#define SQLITE_VERSION_NUMBER 3053004
-#define SQLITE_SOURCE_ID      "2026-07-24 19:02:57 bf7c7f30031888f4e796e429ab3978879485813aaca6f641c7b33e4e09459bcc"
-#define SQLITE_SCM_BRANCH     "branch-3.53"
-#define SQLITE_SCM_TAGS       "release version-3.53.4"
-#define SQLITE_SCM_DATETIME   "2026-07-24T19:02:57.525Z"
+#define SQLITE_VERSION        "3.55.0"
+#define SQLITE_VERSION_NUMBER 3055000
+#define SQLITE_SOURCE_ID      "2026-12-07 14:18:39 c63252be05c68d554991a6c822b67595ea358916c16f2c27d1c611000e56alt1"
+#define SQLITE_SCM_BRANCH     "trunk"
+#define SQLITE_SCM_TAGS       "release major-release version-3.55.0"
+#define SQLITE_SCM_DATETIME   "2026-12-07T14:18:39.794Z"
 
 /*
 ** CAPI3REF: Run-Time Library Version Numbers
@@ -812,7 +1107,7 @@ SQLITE_API const char *sqlite3_compileoption_get(int N);
 ** ^The default behavior is for mutexes to be enabled.
 **
 ** This interface can be used by an application to make sure that the
-** version of SQLite that it is li
+** version of SQLite that 
 ```
 
 ### Core Architecture Module: `apple/Packages/TableProCore/Sources/CSQLite/include/sqlite3ext.h`
@@ -928,7 +1223,7 @@ struct sqlite3_api_routines {
   const char * (*libversion)(void);
   int  (*libversion_number)(void);
   void *(*malloc)(int);
-  char * (*mprintf)(const char*,...);
+  char *(SQLITE_CDECL*mprintf)(const char*,...);
   int  (*open)(const char*,sqlite3**);
   int  (*open16)(const void*,sqlite3**);
   int  (*prepare)(sqlite3*,const char*,int,sqlite3_stmt**,const char**);
@@ -949,11 +1244,11 @@ struct sqlite3_api_routines {
   void  (*result_text16be)(sqlite3_context*,const void*,int,void(*)(void*));
   void  (*result_text16le)(sqlite3_context*,const void*,int,void(*)(void*));
   void  (*result_value)(sqlite3_context*,sqlite3_value*);
-  void * (*rollback_hook)(sqlite3*,void(*)(void*),void*);
+  void *(*rollback_hook)(sqlite3*,void(*)(void*),void*);
   int  (*set_authorizer)(sqlite3*,int(*)(void*,int,const char*,const char*,
                          const char*,const char*),void*);
   void  (*set_auxdata)(sqlite3_context*,int,void*,void (*)(void*));
-  char * (*xsnprintf)(int,char*,const char*,...);
+  char *(SQLITE_CDECL*xsnprintf)(int,char*,const char*,...);
   int  (*step)(sqlite3_stmt*);
   int  (*table_column_metadata)(sqlite3*,const char*,const char*,const char*,
                                 char const**,char const**,int*,int*,int*);
@@ -1017,12 +1312,12 @@ struct sqlite3_api_routines {
   int (*xthreadsafe)(void);
   void (*result_zeroblob)(sqlite3_context*,int);
   void (*result_error_code)(sqlite3_context*,int);
-  int (*test_control)(int, ...);
+  int (SQLITE_CDECL*test_control)(int, ...);
   void (*randomness)(int,void*);
   sqlite3 *(*context_db_handle)(sqlite3_context*);
   int (*extended_result_codes)(sqlite3*,int);
   int (*limit)(sqlite3*,int,int);
-  sqlite3_stmt *(*next_stmt)(sqlite3*,sqlite
+  sqlite3_s
 ```
 
 ### Core Architecture Module: `apple/Packages/TableProCore/Sources/CSQLite/include/tablepro_sqlite3.h`
@@ -1053,769 +1348,17 @@ int tablepro_sqlite3_set_defensive(sqlite3 *db, int enabled, int *isEnabled) {
 
 ```
 
-### Core Architecture Module: `apple/Packages/TableProCore/Sources/TableProAutocomplete/DerivedTableParser.swift`
-```
-import Foundation
-
-struct DerivedTable: Equatable, Sendable {
-    let alias: String
-    let projection: DerivedProjection
-    let isCommonTableExpression: Bool
-
-    // What the statement text names, before the catalog expands a `*`.
-    var columns: [String] {
-        projection.columns { _ in nil }
-    }
-}
-
-// A `*` stays a table until the provider can ask the catalog for its columns.
-struct DerivedProjection: Hashable, Sendable {
-    struct Table: Hashable, Sendable {
-        let name: String
-        let schema: String?
-    }
-
-    enum Entry: Hashable, Sendable {
-        case column(String)
-        case unnamed
-        case allColumns(Table)
-        case nested(DerivedProjection)
-        // A USING join outputs its join columns once, ahead of what is left of each side.
-        case excluding([String], DerivedProjection)
-        // A NATURAL join does the same for the columns both sides share, which only the catalog can name.
-        case natural(DerivedProjection, DerivedProjection)
-    }
-
-    var entries: [Entry]
-    // `name (a, b) AS (...)` and `AS x(a, b)` rename the output by position and keep the rest.
-    var declaredNames: [String] = []
-
-    static let empty = DerivedProjection(entries: [])
-
-    var tables: [Table] {
-        entries.flatMap { entry -> [Table] in
-            switch entry {
-            case .allColumns(let table): return [table]
-            case .nested(let projection), .excluding(_, let projection): return projection.tables
-            case .natural(let left, let right): return left.tables + right.tables
-            case .column, .unnamed: return []
-            }
-        }
-    }
-
-    func declaring(_ names: [String]) -> DerivedProjection {
-        guard !names.isEmpty else { return self }
-        guard declaredNames.isEmpty else { return DerivedProjection(entries: [.nested(self)], declaredNames: names) }
-        return DerivedProjection(entries: entries, declaredNames: names)
-    }
-
-    // `expand` answers nil for a table it cannot read, whose width also hides where the declared names land. Names
-    // stay case-sensitive, since `"Value"` and `"value"` are two columns.
-    func columns(expanding expand: (Table) -> [String]?) -> [String] {
-        var seen = Set<String>()
-        return resolve(expand).names.compactMap { $0 }.filter { seen.insert($0).inserted }
-    }
-
-    private func resolve(_ expand: (Table) -> [String]?) -> (names: [String?], knownWidth: Int?) {
-        var names: [String?] = []
-        var knownWidth: Int?
-        for entry in entries {
-            switch entry {
-            case .column(let name):
-                names.append(name)
-            case .unnamed:
-                names.append(nil)
-            case .allColumns(let table):
-                if let columns = expand(table) {
-                    names += columns.map { Optional($0) }
-                } else if knownWidth == nil {
-                    knownWidth = names.count
-                }
-            case .nested(let projection):
-                let inner = projection.resolve(expand)
-                if knownWidth == nil, let innerWidth = inner.knownWidth {
-                    knownWidth = names.count + innerWidth
-                }
-                names += inner.names
-            case .excluding(let excluded, let projection):
-                let inner = projection.resolve(expand)
-                let dropped = Set(excluded.map { $0.lowercased() })
-                let keeps: (String?) -> Bool = { name in name.map { !dropped.contains($0.lowercased()) } ?? true }
-                if knownWidth == nil, let innerWidth = inner.knownWidth {
-                    knownWidth = names.count + inner.names[..<innerWidth].filter(keeps).count
-                }
-                names += inner.names.filter(keeps)
-            case .natural(let left, let right):
-                let lhs = left.resolve(expand)
-                let rhs = right.resolve(expand)
-                guard lhs.knownWidth == nil, rhs.knownWidth == nil else {
-                    if knownWidth == nil { knownWidth = names.count }
-                    names += lhs.names + rhs.names
-                    continue
-                }
-                let rightNames = Set(rhs.names.compactMap { $0?.lowercased() })
-                let shared = Set(lhs.names.compactMap { $0?.lowercased() }.filter { rightNames.contains($0) })
-                let isShared: (String?) -> Bool = { name in name.map { shared.contains($0.lowercased()) } ?? false }
-                names += lhs.names.filter(isShared) + lhs.names.filter { !isShared($0) } + rhs.names.filter { !isShared($0) }
-            }
-        }
-        let known = knownWidth ?? names.count
-        for (index, name) in declaredNames.enumerated() where index < known {
-            names[index] = name
-        }
-        guard declaredNames.count > known else { return (names, knownWidth) }
-        // A declared name past an unread `*` still names a column, only not which one it replaces.
-        names.insert(contentsOf: declaredNames[known...].map { Optional($0) }, at: known)
-        return (names, knownWidth.map { _ in declaredNames.count })
-    }
-}
-
-// Read from the analyzer's code view, where comments and literal bodies are blank and quoted names are masked, so a
-// parenthesis or quote inside one never counts, whatever the engine's quoting rules.
-struct SQLTokenStream {
-    enum Kind {
-        case word, quoted, literal, number, openParen, closeParen, comma, dot, star, other
-    }
-
-    struct Token {
-        let kind: Kind
-        let range: NSRange
-        let upper: String
-        var partner: Int
-    }
-
-    let tokens: [Token]
-    let original: NSString
-
-    private static let space: unichar = 0x20
-    private static let tab: unichar = 0x09
-    private static let newline: unichar = 0x0A
-    private static let verticalTab: unichar = 0x0B
-    private static let formFeed: unichar = 0x0C
-    private static let cr: unichar = 0x0D
-    private static let noBreakSpace: unichar = 0xA0
-    private static let dollar: unichar = 0x24
-    private static let openParen: unichar = 0x28
-    private static let closeParen: unichar = 0x29
-    private static let star: unichar = 0x2A
-    private static let comma: unichar = 0x2C
-    private static let dot: unichar = 0x2E
-    private static let underscore: unichar = 0x5F
-    private static let singleQuote: unichar = 0x27
-    private static let doubleQuote: unichar = 0x22
-    private static let backtick: unichar = 0x60
-    private static let openBracket: unichar = 0x5B
-    private static let closeBracket: unichar = 0x5D
-
-    init(code: NSString, original: NSString, bracketQuotes: Bool) {
-        self.original = original
-        let length = min(code.length, original.length)
-        var tokens: [Token] = []
-        var openParens: [Int] = []
-        var index = 0
-        while index < length {
-            let unit = code.character(at: index)
-            if Self.isWhitespace(unit) {
-                index += 1
-                continue
-            }
-            let start = index
-            let kind: Kind
-            if Self.isWordStart(unit) {
-                index += 1
-                while index < length, Self.isWordPart(code.character(at: index)) { index += 1 }
-                kind = .word
-            } else if unit >= 0x30 && unit <= 0x39 {
-                index += 1
-                while index < length, Self.isWordPart(code.character(at: index)) || code.character(at: index) == Self.dot {
-                    index += 1
-                }
-                kind = .number
-            } else if unit == Self.doubleQuote || unit == Self.backtick || (bracketQuotes && unit == Self.openBracket) {
-                index = Self.end(closing: unit == Self.openBracket ? Self.closeBracket : unit, in: code, from: index, length)
-                kind = .quoted
-            } else if unit == Self.singleQuote {
-                index = Self.end(closing: Self.singleQuote, in: code, from: index, length)
-                kind = .literal
-            } else {
-                index += 1
-                switch unit {
-                case Self.openParen: kind = .openParen
-                case Self.closeParen: kind = .closeParen
-                case Self.comma: kind = .comma
-                case Self.dot: kind = .dot
-                case Self.star: kind = .star
-                default: kind = .other
-                }
-            }
-            let range = NSRange(location: start, length: index - start)
-            let upper = kind == .word ? original.substring(with: range).uppercased() : ""
-            tokens.append(Token(kind: kind, range: range, upper: upper, partner: -1))
-            if kind == .openParen {
-                openParens.append(tokens.count - 1)
-            } else if kind == .closeParen, let open = openParens.popLast() {
-                tokens[open].partner = tokens.count - 1
-                tokens[tokens.count - 1].partner = open
-            }
-        }
-        for open in openParens {
-            tokens[open].partner = tokens.count
-        }
-        self.tokens = tokens
-    }
-
-    var count: Int { tokens.count }
-
-    func text(_ index: Int) -> String {
-        original.substring(with: tokens[index].range)
-    }
-
-    func isWord(_ index: Int, _ upper: String) -> Bool {
-        index >= 0 && index < tokens.count && tokens[index].kind == .word && tokens[index].upper == upper
-    }
-
-    func isWord(_ index: Int, in words: Set<String>) -> Bool {
-        index >= 0 && index < tokens.count && tokens[index].kind == .word && words.contains(tokens[index].upper)
-    }
-
-    func kind(_ index: Int) -> Kind? {
-        index >= 0 && index < tokens.count ? tokens[index].kind : nil
-    }
-
-    func isName(_ index: Int) -> Bool {
-        kind(index) == .word || kind(index) == .quoted
-    }
-
-    func name(_ index: Int) -> String {
-        Self.unquoted(text(index))
-    }
-
-    // The index after an open parenthesis's partner, or the end when it never closes.
-    func after(_ open: Int) -> Int {
-        min(tokens[open].partner, tokens.count - 1) 
-```
-
-### Core Architecture Module: `apple/Packages/TableProCore/Sources/TableProAutocomplete/KeywordUppercaseHelper.swift`
-```
-import Foundation
-import TableProSQLGrammar
-
-public enum KeywordUppercaseHelper {
-    public static func isWordBoundary(_ string: String) -> Bool {
-        guard (string as NSString).length == 1, let ch = string.unicodeScalars.first else { return false }
-        switch ch {
-        case " ", "\t", "\n", "\r", "(", ")", ",", ";":
-            return true
-        default:
-            return false
-        }
-    }
-
-    static func isWordCharacter(_ ch: unichar) -> Bool {
-        (ch >= 0x41 && ch <= 0x5A) || (ch >= 0x61 && ch <= 0x7A) ||
-        (ch >= 0x30 && ch <= 0x39) || ch == 0x5F
-    }
-
-    // Read with the session's grammar from `codeStart`, a point known to sit in code such as the start of the statement:
-    // a literal can open any distance back, and where it ends is the engine's rule.
-    static func isInsideProtectedContext(
-        _ text: NSString,
-        at position: Int,
-        from codeStart: Int = 0,
-        grammar: SQLLexicalGrammar
-    ) -> Bool {
-        let length = text.length
-        let runsExecutableComments = grammar.contains(.executableComments)
-        var index = min(max(0, codeStart), position)
-        while index < position {
-            // The server runs the body of `/*! ... */`, so it is code.
-            if runsExecutableComments, let opener = SqlLexer.executableCommentOpenerLength(text, at: index, length: length) {
-                index += opener
-                continue
-            }
-            guard let span = SQLNonCodeSpan.span(at: index, in: text, grammar: grammar) else {
-                index += 1
-                continue
-            }
-            if SQLContextAnalyzer.holds(span, cursor: position) { return true }
-            index = max(span.end, index + 1)
-        }
-        return false
-    }
-
-    // Nil when the word is not a keyword, sits in a comment, a literal or a quoted name, or is already in the target case.
-    // `codeStart` is where reading for a literal or comment may begin: a statement start the scanner found, or the top.
-    // Finding it can cost a scan, so it is asked for only once the word is a keyword that would change.
-    public static func keywordBeforePosition(
-        _ text: NSString,
-        at position: Int,
-        uppercase: Bool = true,
-        codeStart: @autoclosure () -> Int = 0,
-        grammar: SQLLexicalGrammar
-    ) -> (word: String, folded: String, range: NSRange)? {
-        var wordStart = position
-        while wordStart > 0 {
-            let ch = text.character(at: wordStart - 1)
-            guard isWordCharacter(ch) else { break }
-            wordStart -= 1
-        }
-
-        let wordLength = position - wordStart
-        guard wordLength > 0 else { return nil }
-
-        let word = text.substring(with: NSRange(location: wordStart, length: wordLength))
-        guard SQLKeywords.keywordSet.contains(word.lowercased()) else { return nil }
-
-        let folded = uppercase ? word.uppercased() : word.lowercased()
-        guard folded != word else { return nil }
-        guard !isInsideProtectedContext(text, at: wordStart, from: codeStart(), grammar: grammar) else { return nil }
-
-        return (word: word, folded: folded, range: NSRange(location: wordStart, length: wordLength))
-    }
-}
-
-```
-
-### Core Architecture Module: `apple/Packages/TableProCore/Sources/TableProAutocomplete/Mongo/MongoContextAnalyzer.swift`
-```
-import Foundation
-
-public enum MongoCompletionPosition: Equatable, Sendable {
-    case statementStart
-    case databaseMember
-    case collectionMethod(collection: String)
-    case cursorMethod
-    case filterDocument(collection: String?)
-    case projectionDocument(collection: String?)
-    case updateDocument
-    case updatePipelineStage
-    case plainDocument(collection: String?)
-    case pipelineStage(collection: String?)
-    case stageExpression(collection: String?)
-    case suppressed
-}
-
-public struct MongoContext: Equatable, Sendable {
-    public let position: MongoCompletionPosition
-    public let prefix: String
-    public let prefixRange: NSRange
-}
-
-public enum MongoContextAnalyzer {
-    private static let openParen = UInt16(UnicodeScalar("(").value)
-    private static let closeParen = UInt16(UnicodeScalar(")").value)
-    private static let openBrace = UInt16(UnicodeScalar("{").value)
-    private static let closeBrace = UInt16(UnicodeScalar("}").value)
-    private static let openBracket = UInt16(UnicodeScalar("[").value)
-    private static let closeBracket = UInt16(UnicodeScalar("]").value)
-    private static let comma = UInt16(UnicodeScalar(",").value)
-    private static let dot = UInt16(UnicodeScalar(".").value)
-    private static let dollar = UInt16(UnicodeScalar("$").value)
-    private static let underscore = UInt16(UnicodeScalar("_").value)
-    private static let backslash = UInt16(UnicodeScalar("\\").value)
-    private static let slash = UInt16(UnicodeScalar("/").value)
-    private static let star = UInt16(UnicodeScalar("*").value)
-    private static let newline = UInt16(UnicodeScalar("\n").value)
-    private static let singleQuote = UInt16(UnicodeScalar("'").value)
-    private static let doubleQuote = UInt16(UnicodeScalar("\"").value)
-    private static let backtick = UInt16(UnicodeScalar("`").value)
-
-    private struct Frame {
-        let opener: UInt16
-        let openIndex: Int
-        let callee: String?
-        var argumentIndex: Int
-    }
-
-    private struct ScanState {
-        var frames: [Frame] = []
-        var isInString = false
-        var isInComment = false
-    }
-
-    // The scan reads from the start of the text, so a long script costs a linear pass, run off the main actor.
-    @concurrent
-    public static func analyze(_ text: String, cursor: Int) async -> MongoContext {
-        analyze(text: text as NSString, cursor: cursor)
-    }
-
-    public static func analyze(text: NSString, cursor: Int) -> MongoContext {
-        let bounded = max(0, min(cursor, text.length))
-        let prefixRange = prefixRange(in: text, endingAt: bounded)
-        let prefix = text.substring(with: prefixRange)
-        let state = scan(text: text, upTo: prefixRange.location)
-
-        return MongoContext(
-            position: position(for: state, text: text, tokenStart: prefixRange.location),
-            prefix: prefix,
-            prefixRange: prefixRange
-        )
-    }
-
-    public static func prefixRange(in text: NSString, endingAt offset: Int) -> NSRange {
-        var start = max(0, min(offset, text.length))
-
-        while start > 0 {
-            let character = text.character(at: start - 1)
-            guard isTokenCharacter(character) else { break }
-            start -= 1
-        }
-
-        if start > 0, text.character(at: start - 1) == dollar {
-            start -= 1
-            if start > 0, text.character(at: start - 1) == dollar {
-                start -= 1
-            }
-        }
-
-        return NSRange(location: start, length: offset - start)
-    }
-
-    private static func isTokenCharacter(_ character: UInt16) -> Bool {
-        (character >= 0x41 && character <= 0x5A)
-            || (character >= 0x61 && character <= 0x7A)
-            || (character >= 0x30 && character <= 0x39)
-            || character == underscore
-    }
-
-    private static func isIdentifierStart(_ character: UInt16) -> Bool {
-        (character >= 0x41 && character <= 0x5A) || (character >= 0x61 && character <= 0x7A)
-            || character == underscore || character == dollar
-    }
-
-    private static func scan(text: NSString, upTo end: Int) -> ScanState {
-        var units = [UInt16](repeating: 0, count: end)
-        text.getCharacters(&units, range: NSRange(location: 0, length: end))
-        var state = ScanState()
-        var index = 0
-        var stringDelimiter: UInt16 = 0
-        var isInLineComment = false
-        var isInBlockComment = false
-
-        while index < end {
-            let character = units[index]
-
-            if isInLineComment {
-                if character == newline { isInLineComment = false }
-                index += 1
-                continue
-            }
-
-            if isInBlockComment {
-                if character == star, index + 1 < end, units[index + 1] == slash {
-                    isInBlockComment = false
-                    index += 2
-                    continue
-                }
-                index += 1
-                continue
-            }
-
-            if stringDelimiter != 0 {
-                if character == backslash {
-                    index += 2
-                    continue
-                }
-                if character == stringDelimiter { stringDelimiter = 0 }
-                index += 1
-                continue
-            }
-
-            if character == slash, index + 1 < end {
-                let next = units[index + 1]
-                if next == slash {
-                    isInLineComment = true
-                    index += 2
-                    continue
-                }
-                if next == star {
-                    isInBlockComment = true
-                    index += 2
-                    continue
-                }
-            }
-
-            if character == singleQuote || character == doubleQuote || character == backtick {
-                stringDelimiter = character
-                index += 1
-                continue
-            }
-
-            switch character {
-            case openParen:
-                state.frames.append(
-                    Frame(
-                        opener: openParen,
-                        openIndex: index,
-                        callee: identifier(in: text, endingBefore: index),
-                        argumentIndex: 0
-                    )
-                )
-            case openBrace:
-                state.frames.append(Frame(opener: openBrace, openIndex: index, callee: nil, argumentIndex: 0))
-            case openBracket:
-                state.frames.append(Frame(opener: openBracket, openIndex: index, callee: nil, argumentIndex: 0))
-            case closeParen, closeBrace, closeBracket:
-                if !state.frames.isEmpty { state.frames.removeLast() }
-            case comma:
-                if !state.frames.isEmpty { state.frames[state.frames.count - 1].argumentIndex += 1 }
-            default:
-                break
-            }
-
-            index += 1
-        }
-
-        state.isInString = stringDelimiter != 0
-        state.isInComment = isInLineComment || isInBlockComment
-        return state
-    }
-
-    private static func identifier(in text: NSString, endingBefore index: Int) -> String? {
-        var end = index
-        while end > 0, text.character(at: end - 1) == UInt16(UnicodeScalar(" ").value) {
-            end -= 1
-        }
-        var start = end
-        while start > 0, isTokenCharacter(text.character(at: start - 1)) {
-            start -= 1
-        }
-        guard start < end, isIdentifierStart(text.character(at: start)) else { return nil }
-        return text.substring(with: NSRange(location: start, length: end - start))
-    }
-
-    private static func position(for state: ScanState, text: NSString, tokenStart: Int) -> MongoCompletionPosition {
-        if state.isInComment { return .suppressed }
-
-        if state.frames.isEmpty, !state.isInString {
-            return topLevelPosition(text: text, tokenStart: tokenStart)
-        }
-
-        guard let callFrameIndex = state.frames.lastIndex(where: { $0.opener == openParen }),
-              let callee = state.frames[callFrameIndex].callee else {
-            return state.isInString ? .suppressed : .statementStart
-        }
-
-        let argumentIndex = state.frames[callFrameIndex].argumentIndex
-        let nested = Array(state.frames.suffix(from: callFrameIndex + 1))
-        let collection = collectionName(in: text, endingBefore: state.frames[callFrameIndex].openIndex)
-
-        if state.isInString, nested.isEmpty { return .suppressed }
-
-        switch callee {
-        case "find", "findOne":
-            if argumentIndex == 0 { return .filterDocument(collection: collection) }
-            if argumentIndex == 1 { return .projectionDocument(collection: collection) }
-            return .suppressed
-        case "countDocuments", "deleteOne", "deleteMany", "findOneAndDelete", "distinct":
-            return argumentIndex == 0 || callee == "distinct"
-                ? .filterDocument(collection: collection)
-                : .suppressed
-        case "updateOne", "updateMany", "findOneAndUpdate":
-            if argumentIndex == 0 { return .filterDocument(collection: collection) }
-            if argumentIndex == 1 {
-                return nested.first?.opener == openBracket ? .updatePipelineStage : .updateDocument
-            }
-            return .suppressed
-        case "replaceOne", "findOneAndReplace":
-            if argumentIndex == 0 { return .filterDocument(collection: collection) }
-            if argumentIndex == 1 { return .plainDocument(collection: collection) }
-            return .suppressed
-        case "insertOne", "insertMany":
-            return .plainDocument(collection: collection)
-        case "aggregate":
-            guard nested.first?.opener == openBracket else { return .suppressed }
-            let documentDepth = nested.filter { $0.opener == openBrace }.count
-            return documentDepth <= 1
-                ? .pipelineStage(collection: collection)
-                : .stageExpression(collection: collection)
-        case "createIndex", "createIndexes", "dropI
-```
-
-### Core Architecture Module: `apple/Packages/TableProCore/Sources/TableProAutocomplete/Mongo/MongoVocabulary.swift`
-```
-import Foundation
-
-public enum MongoVocabulary {
-    public static let databaseMethods: [(name: String, detail: String)] = [
-        ("getCollectionNames", "Array of collection and view names"),
-        ("getCollectionInfos", "Collection and view info documents"),
-        ("getCollection", "Collection object for a name that is not a valid identifier"),
-        ("getSiblingDB", "Switch to another database in the same connection"),
-        ("createCollection", "Create a collection or view"),
-        ("createView", "Create a read-only view over a pipeline"),
-        ("aggregate", "Run a collectionless aggregation pipeline"),
-        ("runCommand", "Run a database command"),
-        ("adminCommand", "Run a command against the admin database"),
-        ("stats", "Database storage statistics"),
-        ("dropDatabase", "Drop the current database"),
-        ("version", "Server version"),
-        ("hello", "Server description and topology"),
-        ("hostInfo", "Host machine information"),
-        ("serverStatus", "Server status counters"),
-        ("serverBuildInfo", "Server build information"),
-        ("currentOp", "Operations in progress"),
-        ("killOp", "Terminate an operation by opid"),
-        ("getProfilingStatus", "Current profiling level"),
-        ("setProfilingLevel", "Set the profiling level"),
-        ("getUsers", "Users defined on this database"),
-        ("getRoles", "Roles defined on this database"),
-        ("createUser", "Create a user"),
-        ("dropUser", "Drop a user"),
-        ("createRole", "Create a role"),
-        ("dropRole", "Drop a role"),
-        ("watch", "Open a change stream on the database")
-    ]
-
-    public static let collectionMethods: [(name: String, detail: String)] = [
-        ("find", "Select documents and return a cursor"),
-        ("findOne", "Return one matching document, or null"),
-        ("aggregate", "Run an aggregation pipeline"),
-        ("countDocuments", "Accurate count using an aggregation"),
-        ("estimatedDocumentCount", "Fast approximate count from collection metadata"),
-        ("distinct", "Array of distinct values for a field"),
-        ("insertOne", "Insert one document"),
-        ("insertMany", "Insert an array of documents"),
-        ("updateOne", "Update the first matching document"),
-        ("updateMany", "Update every matching document"),
-        ("replaceOne", "Replace the first matching document"),
-        ("deleteOne", "Delete the first matching document"),
-        ("deleteMany", "Delete every matching document"),
-        ("findOneAndUpdate", "Find one document, update it, return it"),
-        ("findOneAndReplace", "Find one document, replace it, return it"),
-        ("findOneAndDelete", "Find one document, delete it, return it"),
-        ("bulkWrite", "Several write operations in one command"),
-        ("createIndex", "Build an index"),
-        ("createIndexes", "Build one or more indexes"),
-        ("dropIndex", "Drop one index by name or key spec"),
-        ("dropIndexes", "Drop the given indexes"),
-        ("getIndexes", "Documents describing every index"),
-        ("hideIndex", "Hide an index from the query planner"),
-        ("unhideIndex", "Make a hidden index visible again"),
-        ("drop", "Drop the collection and its indexes"),
-        ("renameCollection", "Rename within the same database"),
-        ("stats", "Collection storage statistics"),
-        ("dataSize", "Uncompressed size of the documents, in bytes"),
-        ("storageSize", "Bytes allocated for document storage"),
-        ("totalIndexSize", "Total bytes used by all indexes"),
-        ("totalSize", "Storage size plus total index size"),
-        ("isCapped", "True if the collection is capped"),
-        ("validate", "Validate collection and index integrity"),
-        ("explain", "Return the query plan instead of results")
-    ]
-
-    /// What a cursor answers to, which is what `find()` and `aggregate()` return.
-    public static let cursorMethods: [(name: String, detail: String)] = [
-        ("sort", "Order the results by one or more fields"),
-        ("limit", "Return at most this many documents"),
-        ("skip", "Skip this many documents first"),
-        ("projection", "Choose which fields come back"),
-        ("hint", "Name the index to use"),
-        ("collation", "Language rules for string comparison"),
-        ("maxTimeMS", "Give up after this many milliseconds"),
-        ("batchSize", "Documents per round trip"),
-        ("allowDiskUse", "Let a large sort spill to disk"),
-        ("forEach", "Call a function for every document"),
-        ("map", "Build an array from every document"),
-        ("toArray", "Read every document into an array"),
-        ("hasNext", "True while documents remain"),
-        ("next", "Read the next document"),
-        ("tryNext", "Read the next document, or null"),
-        ("count", "Number of documents matching the query"),
-        ("itcount", "Count by reading the cursor to its end"),
-        ("size", "Documents remaining, after skip and limit"),
-        ("explain", "Return the query plan instead of results"),
-        ("pretty", "Format the documents for reading"),
-        ("close", "Release the cursor"),
-        ("isExhausted", "True once nothing remains"),
-        ("objsLeftInBatch", "Documents left in the current batch")
-    ]
-
-    public static let deprecatedCollectionMethods: Set<String> = [
-        "insert", "update", "remove", "count", "findAndModify", "mapReduce", "reIndex", "ensureIndex"
-    ]
-
-    public static let queryOperators: [(name: String, detail: String)] = [
-        ("$eq", "Matches values equal to a specified value"),
-        ("$ne", "Matches values not equal to a specified value"),
-        ("$gt", "Matches values greater than a specified value"),
-        ("$gte", "Matches values greater than or equal to a specified value"),
-        ("$lt", "Matches values less than a specified value"),
-        ("$lte", "Matches values less than or equal to a specified value"),
-        ("$in", "Matches any of the values in an array"),
-        ("$nin", "Matches none of the values in an array"),
-        ("$and", "Joins query clauses with a logical AND"),
-        ("$or", "Joins query clauses with a logical OR"),
-        ("$nor", "Joins query clauses with a logical NOR"),
-        ("$not", "Inverts the effect of a query expression"),
-        ("$exists", "Matches documents that have the specified field"),
-        ("$type", "Matches documents where a field is of the specified BSON type"),
-        ("$expr", "Allows an aggregation expression inside a query predicate"),
-        ("$jsonSchema", "Validates documents against the given JSON Schema"),
-        ("$mod", "Performs a modulo operation on a field value"),
-        ("$regex", "Selects documents where a value matches a regular expression"),
-        ("$options", "Regular expression options for $regex"),
-        ("$text", "Performs a text search on a text-indexed field"),
-        ("$where", "Matches documents against a JavaScript predicate (deprecated in 8.0)"),
-        ("$all", "Matches arrays containing all the specified elements"),
-        ("$elemMatch", "Matches arrays with at least one element matching all conditions"),
-        ("$size", "Matches arrays with the specified number of elements"),
-        ("$bitsAllClear", "Matches where all the given bit positions are 0"),
-        ("$bitsAllSet", "Matches where all the given bit positions are 1"),
-        ("$bitsAnyClear", "Matches where any of the given bit positions is 0"),
-        ("$bitsAnySet", "Matches where any of the given bit positions is 1"),
-        ("$geoIntersects", "Matches geometries that intersect a GeoJSON geometry"),
-        ("$geoWithin", "Matches geometries within a bounding geometry"),
-        ("$near", "Matches points near a given point, nearest first"),
-        ("$nearSphere", "Matches points near a point on a sphere, nearest first"),
-        ("$geometry", "GeoJSON geometry argument for a geospatial operator"),
-        ("$minDistance", "Minimum distance for $near and $nearSphere"),
-        ("$maxDistance", "Maximum distance for $near and $nearSphere"),
-        ("$box", "Rectangle argument for $geoWithin"),
-        ("$center", "Circle argument for $geoWithin, on a flat plane"),
-        ("$centerSphere", "Circle argument for $geoWithin, on a sphere"),
-        ("$polygon", "Polygon argument for $geoWithin")
-    ]
-
-    public static let updateOperators: [(name: String, detail: String)] = [
-        ("$set", "Sets the value of a field"),
-        ("$unset", "Removes the field from the document"),
-        ("$setOnInsert", "Sets the field only when the update inserts a document"),
-        ("$inc", "Increments the field by the specified amount"),
-        ("$mul", "Multiplies the field by the specified amount"),
-        ("$min", "Updates only if the specified value is less than the current one"),
-        ("$max", "Updates only if the specified value is greater than the current one"),
-        ("$rename", "Renames a field"),
-        ("$currentDate", "Sets the field to the current date or timestamp"),
-        ("$addToSet", "Adds a value to an array only if it is not already present"),
-        ("$push", "Appends a value to an array"),
-        ("$pull", "Removes every array element matching a condition"),
-        ("$pullAll", "Removes every listed value from an array"),
-        ("$pop", "Removes the first (-1) or last (1) element of an array"),
-        ("$each", "Applies a push or addToSet to several values"),
-        ("$position", "Insert position for a $push with $each"),
-        ("$slice", "Limits the array length after a $push with $each"),
-        ("$sort", "Reorders an array after a $push with $each"),
-        ("$bit", "Performs a bitwise and, or, or xor on an integer field")
-    ]
-
-    public static let updatePipelineStages: [(name: String, detail: String)] = [
-        ("$set", "Adds or overwrites fields, as an aggregation stage"),
-        ("$addFields", "Adds or overwrites fields"),
-        ("$unset", "Removes the named fi
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5503** (2026-12-24): **iOS: a second table opened after a relaunch loads forever**
-  *Symptoms*: On iPhone, a table opened after the app restored a connection can load forever. The spinner flickers and the app keeps one core busy.  **Steps** (sample database, iOS 27.1 simulator, main at a4413a2ed)  1. Open the sample database, then quit the app and launch it again. It comes back to the table list. 2. Open a table, for example Invoice. It loads. 3. Go back and open another one, for example Album.  Album shows the spinner and never its rows, at 85 to 100% CPU. It keeps going until you go back. Cards and Grid both do it. The steps failed in every run of the repro.  **What the debugger shows**  - `DataBrowserView` appears, starts `viewModel.load(isInitial: true)`, disappears (`onDisappear` runs `viewModel.cancel()`), and appears again, about as fast as it can. - Each round publishes and withdraws the Data menu through `SceneMenuState.table`. `SceneRootView.body` reads it, so `ConnectionListView` and its `NavigationSplitView` rebuild twice a round. - That is not the cause. The loop goes on with those reads moved out of `SceneRootView.body`, and also with `publishTable` skipped in the debugger. - `ScenePresenter.compactColumn` and `columnVisibility` setters and `showDetail()` were not hit during the loop.  The cause is not known. What takes the pushed detail off screen is the next thing to find.  It was seen on one simulator, an iPhone with two displays. No other device was tried.  Found while working on #5430, which does not cause it: main without that change does the same. 
+- **Issue #5708** (2026-12-27): **Team Library: Keep Mine can put an old password over one a teammate just set**
+  *Symptoms*: Keep Mine over a teammate's removal can replace a newer password with the old one.  1. A teammate removes a Team Library connection. You save it, and are asked about the removal. 2. The teammate adds it back with a new password. 3. Before your computer hears of that, you pick Keep Mine.  If your settings equal the teammate's, nobody is asked again, and the team ends up with the old password. Your computer sends the copy it kept from before the removal, though you never set a password in that save.  Expected: the newer password stays, unless you set one yourself in that save.  It happens too when the save changed the server or port, or was saved twice, since those seal the old password again before the question. Part of this was there before #5693, for an edit that was waiting when the removal came.  `restore_kept` and the reseal in `envelope_writes` put the old copy in the store as if the person had typed it, and a pull can't tell the two apart: the merge lets this device's envelope win. The local record has to remember which envelopes are only copies brought back, so a pull that finds a live one newer than the deletion takes the team's. That is a new field in the Team Library's local record, a rule in the pull, and both places that write such a copy.  Seen in the core's test world. 
 
-- **Issue #5452** (2026-12-23): **Windows: text built in code follows the app's theme**
-  *Symptoms*: From the December 2026 UI review. Each line says what the app does today and what should change. Confirm a line in the current code before fixing it.  - [ ] **Dialogs and panes built in code** (WN2). With Settings > Theme set to Dark on a light Windows, or the reverse, secondary text is drawn in the other theme's colour and nearly disappears. **Change:** Use the existing text styles (`SecondaryCaptionTextBlockStyle` and its siblings), as the import dialog does. Add a check that fails on a brush read this way.  Nothing here removes a capability. A change people will notice needs a changelog fragment and a paired docs pull request. 
+- **Issue #5706** (2026-12-27): **Team Library: a computer keeps a removed connection's password if password sync was off**
+  *Symptoms*: In an encrypted team, a computer can keep a password's sealed copy after its connection is gone from the team.  1. A connection has a password. A teammate removes it while the team's password sync is off. 2. Password sync goes back on, and the other computers sync.  - The server has neither the connection nor the password. - A viewer's computer drops the connection but keeps the password's sealed copy in its local store.  Turning password sync off makes the server delete the passwords with the reason `policy`, and a device keeps its copy then (0051). The connection's removal sends no deletion of its own for a password that is already deleted, so nothing tells the viewer's computer to drop it.  Expected: a connection's removal drops its password copies on every computer that syncs it.  Seen in the core's test world, on main and on #5693. The team in the clear drops it. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1832,923 +1375,1406 @@ public enum MongoVocabulary {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `aa884cfd` (2026-12-24)
-**Commit Message**: fix(macos): changing tabs keeps the sort, and the inspector has no white band (#5554)
+### Incident Patch 1: `23f302f6` (2026-12-27)
+**Commit Message**: feat(linux): show uptime and lock waits in Server Processes (#5700)
 
-**File**: `.claude/rules/design.md` (modified, +1/-1)
-```diff
-@@ -23,7 +23,7 @@ Use the control AppKit or SwiftUI already has, the way Apple documents it, in th
- 
- - **Glass belongs to controls and navigation**: toolbars, sidebars, inspectors, floating bars. Content such as the grid, the editor, lists and forms sits on the window's background. Don't put glass on content or on other glass.
- - **Take glass from the system** (`.buttonStyle(.glass)`, `glassEffect` in a `GlassEffectContainer`, `NSGlassEffectView`). Don't imitate it with a blur.
--- **A bar over scrolling content goes in `SplitItemTopBar`**, and only on the window's own split view. On a nested split view AppKit draws an opaque band behind it, so stack the bar above the content there.
-+- **A bar over scrolling content goes in `SplitItemTopBar`**, and only on the window's own split view. On a nested split view AppKit draws an opaque band behind it, so stack the bar above the content there. In an inspector, pass `blendsIntoItem`, or the bar is a white band across its material.
- - **A window or sheet takes its content's size**: `sizingOptions = .preferredContentSize`, or `.presentationSizing(.fitted)` for a SwiftUI sheet. A sheet that loads content after it opens needs a minimum height that fits it.
- - **A hosting controller inside a split item, a cell or a sized container sets `sizingOptions = []`.** Otherwise its content's minimum width locks the window's dividers.
- - **A split item's `holdingPriority` stays below 490**, or its divider can't be dragged. Use `.splitPaneHolding`.
-```
+Co-authored-by: Ngo Quoc Dat <[REDACTED_EMAIL]>
 
-**File**: `apple/AGENTS.md` (modified, +1/-0)
-```diff
-@@ -52,6 +52,7 @@ Don't pass `SWIFT_VERSION=`, or turn on parallel testing or retries. Don't run `
- - **Nothing in the Mac app may depend on the `TableProPluginKit` package**: `.claude/rules/plugin-system.md`.
- - **A `switch` over `DatabaseType` keeps a `default`.** Plugins add their own types.
- - **Don't write `ForEach($items)` over an `@Observable` list that can shrink.** It crashes. Use `ForEach(items)` with a binding you make yourself.
-+- **Use `onValueChange(of:)` when the action reads a value the view was given.** The one-parameter `onChange(of:)`, all macOS 13 has, still sees the value from before the change.
- - **Log with `Logger(subsystem: "com.TablePro", category: ...)`**, not `print()`.
- 
- ## Every change
-```
-
-**File**: `apple/TablePro/Core/Plugins/PluginManager+Registration.swift` (modified, +25/-4)
-```diff
-@@ -401,15 +401,32 @@ extension PluginManager {
-     }
- 
-     func tableEntityName(for databaseType: DatabaseType) -> String {
--        PluginMetadataRegistry.shared.snapshot(for: databaseType)?
--            .schema.tableEntityName ?? "Tables"
-+        Self.localizedEntityName(PluginMetadataRegistry.shared.snapshot(for: databaseType)?
-+            .schema.tableEntityName ?? "Tables")
-     }
- 
-     func containerEntityName(for databaseType: DatabaseType) -> String {
-+        Self.localizedEntityName(declaredContainerEntityName(for: databaseType))
-+    }
-+
-+    func declaredContainerEntityName(for databaseType: DatabaseType) -> String {
-         PluginMetadataRegistry.shared.snapshot(for: databaseType)?
-             .schema.containerEntityName ?? "Database"
-     }
- 
-+    // A plugin declares its names in English. The everyday words follow the app's language; an engine's own term,
-+    // such as Keyspace, stays as its documentation writes it.
-+    static func localizedEntityName(_ declared: String) -> String {
-+        switch declared {
-+        case "Tables":    return String(localized: "Tables")
-+        case "Database":  return String(localized: "Database")
-+        case "Databases": return String(localized: "Databases")
-+        case "Schema":    return String(localized: "Schema")
-+        case "Schemas":   return String(localized: "Schemas")
-+        default:          return declared
-+        }
-+    }
-+
-     func defaultUnixSocketPath(for databaseType: DatabaseType) -> String? {
-         PluginMetadataRegistry.shared.snapshot(for: databaseType)?
-             .connection.defaultUnixSocketPath
-@@ -421,16 +438,20 @@ extension PluginManager {
-     }
- 
-     func containerEntityNamePlural(for databaseType: DatabaseType) -> String {
--        containerEntityName(for: databaseType) + "s"
-+        Self.localizedEntityName(declaredContainerEntityName(for: databaseType) + "s")
-     }
- 
-     func schemaEntityName(for databaseType: DatabaseType) -> String {
-+        Self.localizedEntityName(declaredSchemaEntityName(for: databaseType))
-+    }
-+
-+    private func declaredSchemaEntityName(for databaseType: DatabaseType) -> String {
-         PluginMetadataRegistry.shared.snapshot(for: databaseType)?
-             .schema.schemaEntityName ?? "Schema"
-     }
- 
-     func schemaEntityNamePlural(for databaseType: DatabaseType) -> String {
--        schemaEntityName(for: databaseType) + "s"
-+        Self.localizedEntityName(declaredSchemaEntityName(for: databaseType) + "s")
-     }
- 
-     func supportsCascadeDrop(for databaseType: DatabaseType) -> Bool {
-```
-
-**File**: `apple/TablePro/Core/Windows/Shell/MainSplitViewController.swift` (modified, +1/-1)
-```diff
-@@ -295,7 +295,7 @@ internal final class MainSplitViewController: NSSplitViewController {
- 
-         inspectorPaneHost = WorkspacePaneHost()
-         inspectorPaneHost.installBackdrop(SplitItemBackdrop.makeView())
--        inspectorSplitItem = SplitItemTopBar(content: inspectorPaneHost, bar: trailingPaneBar) {
-+        inspectorSplitItem = SplitItemTopBar(content: inspectorPaneHost, bar: trailingPaneBar, blendsIntoItem: true) {
-             NSSplitViewItem(inspectorWithViewController: $0)
-         }.item
-         inspectorSplitItem.canCollapse = true
-```
-
-**File**: `apple/TablePro/Extensions/View+OnValueChange.swift` (modified, +13/-2)
-```diff
-@@ -8,6 +8,9 @@ import SwiftUI
- internal extension View {
-     /// The two-value `onChange(of:_:)` is macOS 14. This keeps the previous value in local
-     /// state so the single-value form can still report what it was.
-+    ///
-+    /// Use it too when the action reads a value the view was given: the single-value form runs the
-+    /// closure from before the change.
-     func onValueChange<Value: Equatable>(
-         of value: Value,
-         _ action: @escaping (Value, Value) -> Void
-@@ -47,17 +50,25 @@ private struct PairedValueChangeModifier<Value: Equatable>: ViewModifier {
-     /// Seeded on the first appearance only. A pane re-attached after a workspace switch runs
-     /// `onAppear` before the change it missed while detached, so a reseed would swallow that change.
-     @State private var previous: Value?
-+    @State private var latest = LatestAction<Value>()
- 
-     func body(content: Content) -> some View {
--        content
-+        latest.run = action
-+        return content
-             .onAppear {
-                 if previous == nil { previous = value }
-             }
-             .onChange(of: value) { current in
-                 let old = previous ?? current
-                 previous = current
-                 guard old != current else { return }
--                action(old, current)
-+                latest.run(old, current)
-             }
-     }
- }
-+
-+/// The one-parameter `onChange` runs the closure from before the change, so an action reading a value its view was given
-+/// sees the old one. The change is delivered after the body has run again, by when this holds the new closure.
-+private final class LatestAction<Value> {
-+    var run: (Value, Value) -> Void = { _, _ in }
-+}
-```
-
-**File**: `apple/TablePro/Views/AIChat/AIChatPanelView.swift` (modified, +1/-1)
-```diff
-@@ -63,7 +63,7 @@ struct AIChatPanelView: View {
-             viewModel.connection = connection
-             viewModel.trackTableMentions()
-         }
--        .onChange(of: connection.id) { _ in
-+        .onValueChange(of: connection.id) { _, _ in
-             viewModel.connection = connection
-         }
-         .task(id: ModelListTrigger(
-```
-
-**File**: `apple/TablePro/Views/Compare/CompareTableScopeEditor.swift` (modified, +3/-3)
-```diff
-@@ -92,13 +92,13 @@ internal struct CompareTableScopeEditor: View {
-         .padding(.vertical, 8)
-         .disabled(!session.canChangeSetup)
-         .onAppear(perform: prepare)
--        .onChange(of: plan.id) { _ in
-+        .onValueChange(of: plan.id) { _, _ in
-             commitSourceFilter()
-             commitTargetFilter()
-             prepare()
-         }
--        .onChange(of: plan.scope.sourceFilter) { _ in syncDraftsFromScope() }
--        .onChange(of: plan.scope.targetFilter) { _ in syncDraftsFromScope() }
-+        .onValueChange(of: plan.scope.sourceFilter) { _, _ in syncDraftsFromScope() }
-+        .onValueChange(of: plan.scope.targetFilter) { _, _ in syncDraftsFromScope() }
-         .onValueChange(of: focusedField) { previous, current in
-             if previous == sourceFieldIdentity, current != sourceFieldIdentity {
-                 commitSourceFilter()
-```
-
-**File**: `apple/TablePro/Views/Components/DesignSystem/ChoiceTiles.swift` (modified, +3/-1)
-```diff
-@@ -77,7 +77,9 @@ struct ChoiceTileButton: View {
-                 Image(systemName: symbol)
-                     .frame(width: 20)
-             }
--            .frame(maxWidth: .infinity, alignment: .leading)
-+            // The system button trims its side margins once its label would rather be wider than it is, so a tile with a
-+            // wrapped detail started 7 pt before its neighbors. A small ideal width keeps the margins equal.
-+            .frame(minWidth: 0, idealWidth: 200, maxWidth: .infinity, alignment: .leading)
-         }
-         .toggleStyle(.button)
-         .buttonBorderShape(.roundedRectangle)
-```
-
----
-
-### Incident Patch 2: `4a2a9897` (2026-12-24)
-**Commit Message**: fix(macos): the footer leaves unsaved rows out of its range, and Generate Rows shows its whole preview (#5569)
-
-**File**: `apple/TablePro/Core/Coordinators/FindCoordinator.swift` (modified, +1/-1)
-```diff
-@@ -49,7 +49,7 @@ final class FindCoordinator {
-               tab.filterState.filters.isEmpty else { return false }
-         let rows = parent.tabSessionRegistry.tableRows(for: tabID)
-         // The server searches a cut value whole, where the page holds only its first characters.
--        let pageIsPartial = tab.pagination.hasUnloadedRows(loadedRowCount: rows.rows.count) || rows.hasUnloadedValues
-+        let pageIsPartial = tab.pagination.hasUnloadedRows(loadedRowCount: rows.fetchedRowCount) || rows.hasUnloadedValues
-         return pageIsPartial && !serverSearchableColumns(in: rows).isEmpty
-     }
- 
-```
-
-**File**: `apple/TablePro/Core/Coordinators/PaginationCoordinator.swift` (modified, +1/-1)
-```diff
-@@ -24,7 +24,7 @@ final class PaginationCoordinator: ObservableObject {
- 
-     func goToNextPage() {
-         guard canSeek, let (tab, _) = parent.tabManager.selectedTabAndIndex, tab.tabType == .table else { return }
--        let loadedRowCount = parent.tabSessionRegistry.tableRows(for: tab.id).rows.count
-+        let loadedRowCount = parent.tabSessionRegistry.tableRows(for: tab.id).fetchedRowCount
-         guard tab.pagination.canGoToNextPage(loadedRowCount: loadedRowCount) else { return }
-         paginateAfterConfirmation(tabId: tab.id, move: .next) { $0.goToNextPage(loadedRowCount: loadedRowCount) }
-     }
-```
-
-**File**: `apple/TablePro/Models/Query/Result/ResultStatusModel.swift` (modified, +6/-5)
-```diff
-@@ -192,9 +192,9 @@ struct ResultStatusModel: Equatable {
-         }
-         guard snapshot.tabType == .table else { return false }
-         if pagination.hasExactRowCount, let total = pagination.totalRowCount {
--            return total > snapshot.rowCount
-+            return total > snapshot.fetchedRowCount
-         }
--        return pagination.hasPreviousPage || pagination.canGoToNextPage(loadedRowCount: snapshot.rowCount)
-+        return pagination.hasPreviousPage || pagination.canGoToNextPage(loadedRowCount: snapshot.fetchedRowCount)
-     }
- 
-     private static func resolveReadout(snapshot: StatusBarSnapshot, selectedRowCount: Int) -> ResultStatusReadout {
-@@ -220,11 +220,12 @@ struct ResultStatusModel: Equatable {
-             return .partialLoad(displayed)
-         }
- 
--        if snapshot.tabType == .table {
-+        // With nothing fetched, only unsaved rows are on screen and there is no range to name.
-+        if snapshot.tabType == .table, snapshot.fetchedRowCount > 0 {
-             if let total = pagination.totalRowCount, total > 0 {
-                 return .range(
-                     start: pagination.rangeStart,
--                    end: pagination.rangeEnd(loadedRowCount: snapshot.rowCount),
-+                    end: pagination.rangeEnd(loadedRowCount: snapshot.fetchedRowCount),
-                     total: total,
-                     isEstimate: pagination.isApproximateRowCount
-                 )
-@@ -233,7 +234,7 @@ struct ResultStatusModel: Equatable {
-             if snapshot.isPagedWithUnknownTotal || pagination.isCountPending {
-                 return .rangeOfUnknownTotal(
-                     start: pagination.rangeStart,
--                    end: pagination.rangeEnd(loadedRowCount: snapshot.rowCount)
-+                    end: pagination.rangeEnd(loadedRowCount: snapshot.fetchedRowCount)
-                 )
-             }
-         }
-```
-
-**File**: `apple/TablePro/Models/Query/Result/StatusBarSnapshot.swift` (modified, +6/-0)
-```diff
-@@ -12,6 +12,9 @@ struct StatusBarSnapshot: Equatable {
-     let hasColumns: Bool
-     /// Rows held in the loaded page buffer.
-     let rowCount: Int
-+    /// Rows of the page that came from the server. Kept apart from `rowCount` because a row waiting for Save is in no
-+    /// total: counting it gave "1-11 of 10 rows".
-+    let fetchedRowCount: Int
-     /// Rows the grid is actually showing, which a per-column value filter narrows without re-querying.
-     ///
-     /// Kept apart from `rowCount` because selection indices are display positions: counting a
-@@ -34,6 +37,7 @@ struct StatusBarSnapshot: Equatable {
-         hasRows: Bool,
-         hasColumns: Bool,
-         rowCount: Int,
-+        fetchedRowCount: Int? = nil,
-         displayRowCount: Int? = nil,
-         isValueFiltered: Bool = false,
-         hasTableName: Bool,
-@@ -48,6 +52,7 @@ struct StatusBarSnapshot: Equatable {
-         self.hasRows = hasRows
-         self.hasColumns = hasColumns
-         self.rowCount = rowCount
-+        self.fetchedRowCount = fetchedRowCount ?? rowCount
-         self.displayRowCount = displayRowCount ?? rowCount
-         self.isValueFiltered = isValueFiltered
-         self.hasTableName = hasTableName
-@@ -83,6 +88,7 @@ struct StatusBarSnapshot: Equatable {
-             hasRows: !(tableRows?.rows.isEmpty ?? true),
-             hasColumns: !(tableRows?.columns.isEmpty ?? true),
-             rowCount: loaded,
-+            fetchedRowCount: tableRows?.fetchedRowCount,
-             displayRowCount: displayed,
-             isValueFiltered: displayed != loaded,
-             hasTableName: tab?.tableContext.tableName != nil,
-```
-
-**File**: `apple/TablePro/Models/Query/Tab/TableRows.swift` (modified, +2/-0)
-```diff
-@@ -8,6 +8,8 @@ import TableProPluginKit
- 
- struct TableRows: Sendable {
-     var rows: ContiguousArray<Row>
-+    // The rows that came from the server: a row waiting for Save is in `rows` but on no page.
-+    var fetchedRowCount: Int { rows.count - overlay.insertedCount }
-     private var positions: RowPositions
-     private var sparse = SparseRowState()
-     // The fetched values held columnar in the core store (ADR 0063), original (pre-mask): masks and edits apply at
-```
-
-**File**: `apple/TablePro/Views/Main/Child/DataTabGridAdapter.swift` (modified, +1/-1)
-```diff
-@@ -62,7 +62,7 @@ final class DataTabGridAdapter: DataGridDataSource, DataGridActions {
-     // A cut value holds only its first characters, so a find over it covers part of the page, as over a page of more.
-     var gridHasUnloadedRows: Bool {
-         guard let tab else { return false }
--        return tab.pagination.hasUnloadedRows(loadedRowCount: gridRows.rows.count) || gridRows.hasUnloadedValues
-+        return tab.pagination.hasUnloadedRows(loadedRowCount: gridRows.fetchedRowCount) || gridRows.hasUnloadedValues
-     }
- 
-     var gridHighlightRules: [HighlightRule] {
-```
-
-**File**: `apple/TablePro/Views/Results/ResultStatusBar.swift` (modified, +1/-1)
-```diff
-@@ -172,7 +172,7 @@ struct ResultStatusBar: View {
-     private var paginationControls: some View {
-         PaginationControlsView(
-             pagination: snapshot.pagination,
--            loadedRowCount: snapshot.rowCount,
-+            loadedRowCount: snapshot.fetchedRowCount,
-             tabId: snapshot.tabId,
-             showsPageNavigation: model.controls.showsPageNavigation,
-             maximumPageSize: snapshot.paginationCapability.maximumRows,
-```
-
-**File**: `apple/TablePro/Views/RowGeneration/GenerateRowsConfigureView.swift` (modified, +5/-4)
-```diff
-@@ -11,8 +11,7 @@ internal struct GenerateRowsConfigureView: View {
-     internal var body: some View {
-         VStack(spacing: 0) {
-             runSettings
--                .padding(.horizontal, 20)
--                .padding(.vertical, 12)
-+                .padding(.bottom, 12)
-             Divider()
-             HStack(spacing: 0) {
-                 GenerateRowsColumnList(session: session)
-@@ -33,7 +32,8 @@ internal struct GenerateRowsConfigureView: View {
-             .frame(maxHeight: .infinity)
-             Divider()
-             GenerateRowsPreviewView(session: session)
--                .frame(minHeight: 120, idealHeight: 170)
-+                .frame(minHeight: 120, idealHeight: GenerateRowsPreviewView.fittingHeight)
-+                .frame(maxHeight: GenerateRowsPreviewView.fittingHeight)
-         }
-     }
- 
-@@ -69,7 +69,8 @@ internal struct GenerateRowsConfigureView: View {
-             Text(String(localized: "The same seed and settings give the same rows."))
-                 .font(.callout)
-                 .foregroundStyle(.secondary)
--                .lineLimit(1)
-+                .lineLimit(2)
-+                .fixedSize(horizontal: false, vertical: true)
-             Spacer(minLength: 0)
-         }
-     }
-```
-
----
-
-### Incident Patch 3: `227059a4` (2026-12-24)
-**Commit Message**: fix(macos): the database chooser works from the keyboard and goes back (#5568)
-
-**File**: `apple/TablePro/Extensions/NSPopover+EmptyFocus.swift` (added, +35/-0)
-```diff
-@@ -0,0 +1,35 @@
-+//
-+//  NSPopover+EmptyFocus.swift
-+//  TablePro
-+//
-+
-+import AppKit
-+
-+internal extension NSPopover {
-+    /// Leaves the keyboard focus of `window` empty when the popover closes. For a window where nothing had the focus
-+    /// before the popover was shown: showing it already moves the focus, so ask first.
-+    ///
-+    /// A closing popover gives the focus back to what had it. When nothing did, AppKit takes the window's next key
-+    /// view, which can be a toolbar's search field: that then opens to its full width and pushes other items into the
-+    /// overflow menu. It happens inside the close, before a click that closed the popover is delivered, so a click in
-+    /// the window keeps the focus it is about to set.
-+    @MainActor
-+    func leavesFocusEmpty(in window: NSWindow) -> any NSObjectProtocol {
-+        NotificationCenter.default.addObserver(
-+            forName: NSPopover.willCloseNotification,
-+            object: self,
-+            queue: .main
-+        ) { [weak window] _ in
-+            MainActor.assumeIsolated {
-+                guard !Self.isClick(NSApp.currentEvent, in: window) else { return }
-+                DispatchQueue.main.async { _ = window?.makeFirstResponder(nil) }
-+            }
-+        }
-+    }
-+
-+    @MainActor
-+    private static func isClick(_ event: NSEvent?, in window: NSWindow?) -> Bool {
-+        guard let event, let window, event.window === window else { return false }
-+        return [.leftMouseDown, .rightMouseDown, .otherMouseDown].contains(event.type)
-+    }
-+}
-```
-
-**File**: `apple/TablePro/Resources/Localizable.xcstrings` (modified, +1/-1)
-```diff
-@@ -339763,7 +339763,7 @@
-         "tr" : {
-           "stringUnit" : {
-             "state" : "translated",
--            "value" : "Read-Only"
-+            "value" : "Salt Okunur"
-           }
-         },
-         "vi" : {
-```
-
-**File**: `apple/TablePro/Views/Compare/CompareEndpointToolbarController.swift` (modified, +10/-7)
-```diff
-@@ -20,7 +20,7 @@ internal final class CompareEndpointToolbarController: NSObject {
- 
-     private var identifiers: [DatabaseEndpointSide: NSToolbarItem.Identifier] = [:]
-     private var popover: NSPopover?
--    private var closeObserver: (any NSObjectProtocol)?
-+    private var closeObservers: [any NSObjectProtocol] = []
- 
-     internal init(
-         session: CompareSyncSession,
-@@ -106,18 +106,23 @@ internal final class CompareEndpointToolbarController: NSObject {
-             dismiss()
-             return
-         }
-+        let window = windowProvider()
-+        let focusWasEmpty = window?.firstResponder === window
-         guard let shown = showChooser(for: side) else { return }
-         popover = shown
-+        if let window, focusWasEmpty {
-+            closeObservers.append(shown.leavesFocusEmpty(in: window))
-+        }
-         /// AppKit closes a transient popover by itself and reports it nowhere else. Without this
-         /// the controller holds a closed popover, and through it the SwiftUI tree and every
-         /// database list the chooser loaded, until the next presentation.
--        closeObserver = NotificationCenter.default.addObserver(
-+        closeObservers.append(NotificationCenter.default.addObserver(
-             forName: NSPopover.didCloseNotification,
-             object: shown,
-             queue: .main
-         ) { [weak self] _ in
-             MainActor.assumeIsolated { self?.forgetPopover() }
--        }
-+        })
-     }
- 
-     private func showChooser(for side: DatabaseEndpointSide) -> NSPopover? {
-@@ -167,10 +172,8 @@ internal final class CompareEndpointToolbarController: NSObject {
-     }
- 
-     private func forgetPopover() {
--        if let closeObserver {
--            NotificationCenter.default.removeObserver(closeObserver)
--        }
--        closeObserver = nil
-+        closeObservers.forEach { NotificationCenter.default.removeObserver($0) }
-+        closeObservers = []
-         popover = nil
-     }
- 
-```
-
-**File**: `apple/TablePro/Views/Components/DatabaseEndpointPicker.swift` (modified, +198/-169)
-```diff
-@@ -49,6 +49,8 @@ internal enum DatabaseEndpointSide: Hashable {
-     }
- }
- 
-+// The search field keeps the focus and drives the list, as in the app's other choosers, so every level can be used
-+// from the keyboard. The levels are drawn here rather than in a NavigationStack, which shows no back button in a popover.
- internal struct DatabaseEndpointPicker: View {
-     internal let side: DatabaseEndpointSide
-     internal let current: DatabaseEndpoint?
-@@ -61,14 +63,14 @@ internal struct DatabaseEndpointPicker: View {
-     @State private var path: [DatabaseEndpointRoute] = []
-     @State private var connections: [DatabaseConnection] = []
-     @State private var filter = ""
-+    @State private var highlighted: DatabaseEndpointPickerRow.ID?
- 
-     internal var body: some View {
--        NavigationStack(path: $path) {
--            connectionList
--                .navigationTitle(side.title)
--                .navigationDestination(for: DatabaseEndpointRoute.self) { route in
--                    destination(route)
--                }
-+        VStack(spacing: 0) {
-+            if let route = path.last {
-+                levelHeader(title(of: route))
-+            }
-+            level
-         }
-         .frame(width: Self.contentSize.width, height: Self.contentSize.height)
-         .onAppear { connections = ConnectionScope.shared.connections }
-@@ -77,127 +79,113 @@ internal struct DatabaseEndpointPicker: View {
-             connections = ConnectionScope.shared.connections
-             let kept = DatabaseEndpointRoute.path(path, listing: Set(connections.map(\.id)))
-             if kept != path {
--                path = kept
-+                show(kept)
-             }
-         }
--        /// Each level filters its own list, so moving between them starts clean rather than
--        /// arriving at a database list already narrowed by a connection's name.
--        .onChange(of: path) { _ in filter = "" }
-+        .task(id: path) { await loadLevel() }
-     }
- 
--    // MARK: - Search
-+    // MARK: - Levels
- 
--    /// A server answers with hundreds of databases and the picker is 320 points wide, so scrolling
--    /// is not a way to find one. `NSSearchField` rather than a text field: it brings the clear
--    /// button and it takes Escape itself, so clearing a filter never closes the popover.
--    private func searchable(_ list: some View, prompt: String) -> some View {
--        VStack(spacing: 0) {
--            NativeSearchField(
--                text: $filter,
--                placeholder: prompt,
--                controlSize: .small,
--                accessibilityIdentifier: "database-endpoint-search"
--            )
--            .padding(.horizontal, 10)
--            .padding(.vertical, 6)
--            Divider()
--            list
--        }
-+    /// Each level filters its own list, so moving between them starts clean rather than arriving at a database list
-+    /// already narrowed by a connection's name.
-+    private func show(_ newPath: [DatabaseEndpointRoute], highlighting row: DatabaseEndpointPickerRow.ID? = nil) {
-+        path = newPath
-+        filter = ""
-+        highlighted = row
-     }
- 
--    private func matches(_ value: String) -> Bool {
--        let query = filter.trimmingCharacters(in: .whitespacesAndNewlines)
--        guard !query.isEmpty else { return true }
--        return value.localizedCaseInsensitiveContains(query)
-+    // Back lands on the row that opened the level just left.
-+    private func goBack() {
-+        show(Array(path.dropLast()), highlighting: path.last?.rowID)
-     }
- 
--    private var noMatchesPane: some View {
--        UnavailableStateView {
--            Label("No Matches", systemImage: "magnifyingglass")
--        } description: {
--            Text("Nothing here matches the search.")
--        }
-+    private func connection(_ id: UUID) -> DatabaseConnection? {
-+        connections.first { $0.id == id }
-     }
- 
--    // MARK: - Connections
--
--    private var connectionList: some View {
--        Group {
--            if connections.isEmpty {
--                UnavailableStateView {
--                    Label("No Saved Connections", systemImage: "externaldrive.badge.questionmark")
--                } description: {
--                    Text("Add a connection first.")
--                }
--            } else {
--                searchable(matchingConnectionList, prompt: String(localized: "Search Connections"))
--            }
-+    private func title(of route: DatabaseEndpointRoute) -> String {
-+        switch route {
-+        case let .databases(connectionId):
-+            return connection(connectionId)?.name ?? ""
-+        case let .schemas(endpoint, _):
-+            return endpoint.databaseLabel
-         }
-     }
- 
--    @ViewBuilder
--    private var matchingConnectionList: some View {
--        let matching = connections.filter { matches($0.name) }
--        if matching.isEmpty {
--            noMatchesPane
--        } else {
--            List(matching) { connection in
--                connectionRow
-```
-
-**File**: `apple/TablePro/Views/Components/DatabaseEndpointPickerRow.swift` (added, +118/-0)
-```diff
-@@ -0,0 +1,118 @@
-+//
-+//  DatabaseEndpointPickerRow.swift
-+//  TablePro
-+//
-+
-+import Foundation
-+
-+// One line of the endpoint chooser at any level, and what choosing it does.
-+internal struct DatabaseEndpointPickerRow: Identifiable {
-+    internal enum Choice {
-+        case open(DatabaseEndpointRoute)
-+        case pick(DatabaseEndpoint)
-+    }
-+
-+    internal let id: String
-+    internal let title: String
-+    internal let help: String
-+    internal var connection: DatabaseConnection?
-+    // Why it can't be chosen; nil when it can.
-+    internal var reason: String?
-+    internal let choice: Choice
-+
-+    internal var isEnabled: Bool { reason == nil }
-+
-+    internal func isPick(of endpoint: DatabaseEndpoint?) -> Bool {
-+        guard case let .pick(own) = choice, let endpoint else { return false }
-+        return own.id == endpoint.id
-+    }
-+
-+    // Whether the endpoint is this row or lies under it.
-+    private func leads(to endpoint: DatabaseEndpoint) -> Bool {
-+        switch choice {
-+        case .open(.databases(let connectionId)):
-+            return connectionId == endpoint.connectionId
-+        case .open(.schemas(let own, _)):
-+            return own.connectionId == endpoint.connectionId && own.database == endpoint.database
-+        case .pick:
-+            return isPick(of: endpoint)
-+        }
-+    }
-+}
-+
-+@MainActor
-+internal extension DatabaseEndpointPickerRow {
-+    static func connections(
-+        _ connections: [DatabaseConnection],
-+        side: DatabaseEndpointSide
-+    ) -> [DatabaseEndpointPickerRow] {
-+        connections.map { connection in
-+            let reason = side == .target
-+                ? DatabaseEndpoint.from(connection: connection).ineligibleAsTargetReason
-+                : nil
-+            return DatabaseEndpointPickerRow(
-+                id: connection.id.uuidString,
-+                title: connection.name,
-+                help: reason ?? connection.name,
-+                connection: connection,
-+                reason: reason,
-+                choice: .open(.databases(connection.id))
-+            )
-+        }
-+    }
-+
-+    // A connection that lists no databases, such as one to a file, has itself to choose.
-+    static func databases(
-+        _ names: [String],
-+        of connection: DatabaseConnection,
-+        opensSchemas: Bool
-+    ) -> [DatabaseEndpointPickerRow] {
-+        let base = DatabaseEndpoint.from(connection: connection)
-+        guard !names.isEmpty else {
-+            return [picking(base, title: base.databaseLabel.isEmpty ? connection.name : base.databaseLabel)]
-+        }
-+        return names.map { name in
-+            let endpoint = base.withDatabase(name, label: DatabaseEndpoint.label(for: name, type: connection.type))
-+            guard opensSchemas else { return picking(endpoint, title: endpoint.databaseLabel) }
-+            return DatabaseEndpointPickerRow(
-+                id: endpoint.id,
-+                title: endpoint.databaseLabel,
-+                help: endpoint.fullDescription,
-+                choice: .open(.schemas(endpoint, connection.id))
-+            )
-+        }
-+    }
-+
-+    static func schemas(_ names: [String], of endpoint: DatabaseEndpoint) -> [DatabaseEndpointPickerRow] {
-+        names.map { picking(endpoint.withSchema($0), title: $0) }
-+    }
-+
-+    private static func picking(_ endpoint: DatabaseEndpoint, title: String) -> DatabaseEndpointPickerRow {
-+        DatabaseEndpointPickerRow(id: endpoint.id, title: title, help: endpoint.fullDescription, choice: .pick(endpoint))
-+    }
-+
-+    static func matching(_ rows: [DatabaseEndpointPickerRow], query: String) -> [DatabaseEndpointPickerRow] {
-+        let query = query.trimmingCharacters(in: .whitespacesAndNewlines)
-+        guard !query.isEmpty else { return rows }
-+        return rows.filter { $0.title.localizedCaseInsensitiveContains(query) }
-+    }
-+
-+    // The row Return takes: the one moved to, or else the one already chosen, or else the first that can be.
-+    static func highlight(
-+        _ id: ID?,
-+        in rows: [DatabaseEndpointPickerRow],
-+        current: DatabaseEndpoint?
-+    ) -> ID? {
-+        let choices = rows.filter(\.isEnabled)
-+        if let id, choices.contains(where: { $0.id == id }) { return id }
-+        if let current, let row = choices.first(where: { $0.leads(to: current) }) { return row.id }
-+        return choices.first?.id
-+    }
-+
-+    // Steps over the rows that can't be chosen, and stops at either end.
-+    static func moved(from id: ID?, by offset: Int, in rows: [DatabaseEndpointPickerRow]) -> ID? {
-+        let choices = rows.filter(\.isEnabled)
-+        guard let index = choices.firstIndex(where: { $0.id == id }) else { return choices.first?.id }
-+        return choices[min(max(index + offset, 0), choices.count - 1)].id
-+    }
-+}
-```
-
-**File**: `apple/TableProTests/Extensions/NSPopoverEmptyFocusTests.swift` (added, +65/-0)
-```diff
-@@ -0,0 +1,65 @@
-+//
-+//  NSPopoverEmptyFocusTests.swift
-+//  TableProTests
-+//
-+
-+import AppKit
-+@testable import TablePro
-+import TableProTestSupport
-+import Testing
-+
-+@MainActor
-+struct NSPopoverEmptyFocusTests {
-+    private final class SearchToolbar: NSObject, NSToolbarDelegate {
-+        private let search = NSToolbarItem.Identifier("search")
-+
-+        func toolbarAllowedItemIdentifiers(_ toolbar: NSToolbar) -> [NSToolbarItem.Identifier] { [search] }
-+        func toolbarDefaultItemIdentifiers(_ toolbar: NSToolbar) -> [NSToolbarItem.Identifier] { [search] }
-+
-+        func toolbar(
-+            _ toolbar: NSToolbar,
-+            itemForItemIdentifier identifier: NSToolbarItem.Identifier,
-+            willBeInsertedIntoToolbar flag: Bool
-+        ) -> NSToolbarItem? {
-+            NSSearchToolbarItem(itemIdentifier: identifier)
-+        }
-+    }
-+
-+    @Test("Closing a popover over a window without focus doesn't put the cursor in the toolbar's search field")
-+    func closingLeavesTheFocusEmpty() async throws {
-+        let items = SearchToolbar()
-+        let window = SecondaryWindowShell.makeWindow(
-+            identifier: "popover-focus-test",
-+            size: NSSize(width: 700, height: 400),
-+            minSize: NSSize(width: 300, height: 200)
-+        )
-+        window.isReleasedWhenClosed = false
-+        let toolbar = NSToolbar(identifier: "popover-focus-test")
-+        toolbar.delegate = items
-+        window.toolbar = toolbar
-+        window.orderFront(nil)
-+        defer { window.close() }
-+        window.makeFirstResponder(nil)
-+
-+        let popover = NSPopover()
-+        popover.animates = false
-+        let content = NSViewController()
-+        let field = NSTextField(frame: NSRect(x: 10, y: 10, width: 160, height: 24))
-+        content.view = NSView(frame: NSRect(x: 0, y: 0, width: 180, height: 60))
-+        content.view.addSubview(field)
-+        popover.contentViewController = content
-+        let observer = popover.leavesFocusEmpty(in: window)
-+        defer { NotificationCenter.default.removeObserver(observer) }
-+
-+        let anchor = try #require(window.contentView)
-+        popover.show(relativeTo: anchor.bounds, of: anchor, preferredEdge: .minY)
-+        field.window?.makeFirstResponder(field)
-+        popover.close()
-+
-+        // The focus is given back on the next turn of the main queue.
-+        await withCheckedContinuation { done in
-+            DispatchQueue.main.async { done.resume() }
-+        }
-+        #expect(window.firstResponder === window)
-+    }
-+}
-```
-
-**File**: `apple/TableProTests/Views/Components/DatabaseEndpointPickerRowTests.swift` (added, +96/-0)
-```diff
-@@ -0,0 +1,96 @@
-+//
-+//  DatabaseEndpointPickerRowTests.swift
-+//  TableProTests
-+//
-+
-+import Foundation
-+@testable import TablePro
-+import Testing
-+
-+@MainActor
-+struct DatabaseEndpointPickerRowTests {
-+    private func connection(_ name: String, safeMode: SafeModeLevel = .silent) -> DatabaseConnection {
-+        var connection = DatabaseConnection(name: name, type: .postgresql)
-+        connection.safeModeLevel = safeMode
-+        return connection
-+    }
-+
-+    private func names(_ rows: [DatabaseEndpointPickerRow]) -> [String] { rows.map(\.title) }
-+
-+    @Test("Return takes the first row that matches the search")
-+    func returnTakesTheFirstMatch() {
-+        let rows = DatabaseEndpointPickerRow.connections([connection("Orders"), connection("Music")], side: .source)
-+        let matching = DatabaseEndpointPickerRow.matching(rows, query: " mus ")
-+        #expect(names(matching) == ["Music"])
-+        #expect(DatabaseEndpointPickerRow.highlight(nil, in: matching, current: nil) == matching.first?.id)
-+    }
-+
-+    @Test("The arrows step over a connection that can't be a target, and stop at the ends")
-+    func arrowsSkipWhatCannotBeChosen() {
-+        let rows = DatabaseEndpointPickerRow.connections(
-+            [connection("A"), connection("Locked", safeMode: .readOnly), connection("B")],
-+            side: .target
-+        )
-+        #expect(rows.map(\.isEnabled) == [true, false, true])
-+        let first = DatabaseEndpointPickerRow.highlight(nil, in: rows, current: nil)
-+        #expect(first == rows[0].id)
-+        let second = DatabaseEndpointPickerRow.moved(from: first, by: 1, in: rows)
-+        #expect(second == rows[2].id)
-+        #expect(DatabaseEndpointPickerRow.moved(from: second, by: 1, in: rows) == rows[2].id)
-+        #expect(DatabaseEndpointPickerRow.moved(from: first, by: -1, in: rows) == rows[0].id)
-+    }
-+
-+    @Test("A read-only connection can still be read from")
-+    func readOnlyIsASource() {
-+        let rows = DatabaseEndpointPickerRow.connections([connection("Locked", safeMode: .readOnly)], side: .source)
-+        #expect(rows.first?.isEnabled == true)
-+    }
-+
-+    @Test("Nothing is highlighted when nothing can be chosen")
-+    func nothingToHighlight() {
-+        let rows = DatabaseEndpointPickerRow.connections([connection("Locked", safeMode: .readOnly)], side: .target)
-+        #expect(DatabaseEndpointPickerRow.highlight(nil, in: rows, current: nil) == nil)
-+        #expect(DatabaseEndpointPickerRow.moved(from: nil, by: 1, in: rows) == nil)
-+        #expect(DatabaseEndpointPickerRow.moved(from: nil, by: 1, in: []) == nil)
-+    }
-+
-+    @Test("Opening the chooser again starts on what was chosen, at every level")
-+    func startsOnTheCurrentChoice() {
-+        let shop = connection("Shop")
-+        let current = DatabaseEndpoint.from(connection: shop).withDatabase("orders").withSchema("audit")
-+
-+        let connections = DatabaseEndpointPickerRow.connections([connection("Music"), shop], side: .source)
-+        #expect(DatabaseEndpointPickerRow.highlight(nil, in: connections, current: current) == connections[1].id)
-+
-+        let databases = DatabaseEndpointPickerRow.databases(["app", "orders"], of: shop, opensSchemas: true)
-+        #expect(DatabaseEndpointPickerRow.highlight(nil, in: databases, current: current) == databases[1].id)
-+
-+        let schemas = DatabaseEndpointPickerRow.schemas(["public", "audit"], of: current)
-+        #expect(DatabaseEndpointPickerRow.highlight(nil, in: schemas, current: current) == schemas[1].id)
-+        #expect(schemas.map { $0.isPick(of: current) } == [false, true])
-+    }
-+
-+    @Test("Going back lands on the row that opened the level")
-+    func backLandsOnTheRowThatOpened() {
-+        let shop = connection("Shop")
-+        let connections = DatabaseEndpointPickerRow.connections([connection("Music"), shop], side: .source)
-+        #expect(DatabaseEndpointRoute.databases(shop.id).rowID == connections[1].id)
-+
-+        let databases = DatabaseEndpointPickerRow.databases(["app", "orders"], of: shop, opensSchemas: true)
-+        guard case .open(let route) = databases[1].choice else {
-+            Issue.record("a database with schemas should open them")
-+            return
-+        }
-+        #expect(route.rowID == databases[1].id)
-+    }
-+
-+    @Test("A connection that lists no databases has itself to choose")
-+    func noDatabasesLeavesTheConnection() {
-+        let rows = DatabaseEndpointPickerRow.databases([], of: connection("Shop"), opensSchemas: true)
-+        #expect(rows.count == 1)
-+        guard case .pick = rows.first?.choice else {
-+            Issue.record("the only row should pick the connection's own database")
-+            return
-+        }
-+    }
-+}
-```
-
-**File**: `apple/changelog.d/5568.fixed.md` (added, +1/-0)
+**File**: `linux/changelog.d/5700.added.md` (added, +1/-0)
 ```diff
 @@ -0,0 +1 @@
-+Choosing a database in Compare & Sync and Copy To works from the keyboard, and has a Back button.
++On PostgreSQL, Server Processes shows the uptime, and which sessions wait for a lock and whom they wait for.
+```
+
+**File**: `linux/crates/app/src/ui/processes_tab/list_cells.rs` (added, +126/-0)
+```diff
+@@ -0,0 +1,126 @@
++//! The columns and row names both lists share. A cell follows its row, so
++//! a refresh changes the text where it is.
++
++use std::cell::RefCell;
++
++use gtk4::{self as gtk, glib, prelude::*};
++
++use crate::ui::handler_guard::HandlerGuard;
++
++/// What a cell says. The tooltip repeats the text, which the column can
++/// cut short, with the note under it.
++#[derive(Default)]
++pub(super) struct CellText {
++    pub(super) text: String,
++    pub(super) note: Option<String>,
++}
++
++impl From<String> for CellText {
++    fn from(text: String) -> Self {
++        Self { text, note: None }
++    }
++}
++
++#[derive(Clone, Copy, PartialEq, Eq)]
++pub(super) enum Look {
++    Text,
++    Number,
++    /// Cut to one line, with no tooltip: the pane under the list has it whole.
++    Statement,
++}
++
++/// A list's object, with a `label` property that names its row.
++pub(super) trait LiveRow: IsA<glib::Object> {
++    type Column: Copy + 'static;
++
++    fn cell(&self, column: Self::Column) -> CellText;
++
++    fn connect_changed(&self, changed: impl Fn(&Self) + 'static) -> glib::SignalHandlerId;
++}
++
++/// The view's rows, named for screen readers: the cells say only a value
++/// each.
++pub(super) fn row_names<R: LiveRow>() -> gtk::SignalListItemFactory {
++    let factory = gtk::SignalListItemFactory::new();
++    factory.connect_setup(|_, object| {
++        let Some(row) = object.downcast_ref::<gtk::ColumnViewRow>() else {
++            return;
++        };
++        let named: RefCell<Option<glib::Binding>> = RefCell::default();
++        row.connect_item_notify(move |row| {
++            let binding = row.item().and_downcast::<R>().map(|item| {
++                item.bind_property("label", row, "accessible-label")
++                    .sync_create()
++                    .build()
++            });
++            if let Some(before) = named.replace(binding) {
++                before.unbind();
++            }
++        });
++    });
++    factory
++}
++
++pub(super) fn build_column<R: LiveRow>(column: R::Column, title: &str, look: Look) -> gtk::ColumnViewColumn {
++    let factory = gtk::SignalListItemFactory::new();
++    factory.connect_setup(move |_, object| {
++        if let Some(cell) = object.downcast_ref::<gtk::ColumnViewCell>() {
++            set_up_cell::<R>(cell, column, look);
++        }
++    });
++    gtk::ColumnViewColumn::builder()
++        .title(title)
++        .factory(&factory)
++        .resizable(true)
++        .expand(look == Look::Statement)
++        .build()
++}
++
++fn set_up_cell<R: LiveRow>(cell: &gtk::ColumnViewCell, column: R::Column, look: Look) {
++    let label = gtk::Label::builder()
++        .xalign(0.0)
++        .ellipsize(gtk::pango::EllipsizeMode::End)
++        .single_line_mode(true)
++        .build();
++    match look {
++        Look::Text => {}
++        Look::Number => {
++            label.set_xalign(1.0);
++            // Part of a number reads as another number.
++            label.set_ellipsize(gtk::pango::EllipsizeMode::None);
++            label.add_css_class("numeric");
++        }
++        Look::Statement => label.add_css_class("monospace"),
++    }
++    cell.set_child(Some(&label));
++    let label = label.downgrade();
++    // The handler on the row the cell shows, dropped with it.
++    let following: RefCell<Option<HandlerGuard>> = RefCell::default();
++    cell.connect_item_notify(move |cell| {
++        let row = cell.item().and_downcast::<R>();
++        following.replace(row.as_ref().map(|row| {
++            let label = label.clone();
++            let handler = row.connect_changed(move |row| show_cell(&label, row, column, look));
++            HandlerGuard::new(row, handler)
++        }));
++        if let Some(row) = &row {
++            show_cell(&label, row, column, look);
++        }
++    });
++}
++
++fn show_cell<R: LiveRow>(label: &glib::WeakRef<gtk::Label>, row: &R, column: R::Column, look: Look) {
++    let Some(label) = label.upgrade() else {
++        return;
++    };
++    let CellText { text, note } = row.cell(column);
++    if label.label() == text {
++        return;
++    }
++    let whole = match note {
++        Some(note) => Some(format!("{text}\n{note}")),
++        None => (look != Look::Statement && !text.is_empty()).then(|| text.clone()),
++    };
++    label.set_tooltip_text(whole.as_deref());
++    label.set_label(&text);
++}
+```
+
+**File**: `linux/crates/app/src/ui/processes_tab/lock_row.rs` (added, +143/-0)
+```diff
+@@ -0,0 +1,143 @@
++//! One session that waits for a lock, as the Locks view lists it.
++
++use std::cell::{Cell, RefCell};
++
++use gtk4::glib;
++use gtk4::prelude::*;
++use gtk4::subclass::prelude::*;
++use tablepro_core::admin::LockWait;
++
++use super::list_cells::{CellText, LiveRow, Look};
++use super::{duration_text, query_snippet, wording};
++use crate::i18n::gettext;
++
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub(super) enum LockColumn {
++    Id,
++    BlockedBy,
++    Seconds,
++    Relation,
++    LockType,
++    Mode,
++    User,
++    Database,
++    Query,
++}
++
++impl LockColumn {
++    pub(super) const ALL: [Self; 9] = [
++        Self::Id,
++        Self::BlockedBy,
++        Self::Seconds,
++        Self::Relation,
++        Self::LockType,
++        Self::Mode,
++        Self::User,
++        Self::Database,
++        Self::Query,
++    ];
++
++    pub(super) fn title(self) -> String {
++        match self {
++            Self::Id => gettext("ID"),
++            Self::BlockedBy => gettext("Blocked By"),
++            Self::Seconds => gettext("Duration"),
++            Self::Relation => gettext("Table"),
++            Self::LockType => gettext("Lock Type"),
++            Self::Mode => gettext("Lock Mode"),
++            Self::User => gettext("User"),
++            Self::Database => gettext("Database"),
++            Self::Query => gettext("Query"),
++        }
++    }
++
++    pub(super) fn look(self) -> Look {
++        match self {
++            Self::Id | Self::Seconds => Look::Number,
++            Self::Query => Look::Statement,
++            _ => Look::Text,
++        }
++    }
++}
++
++mod imp {
++    use super::*;
++
++    #[derive(Default, glib::Properties)]
++    #[properties(wrapper_type = super::LockRow)]
++    pub struct LockRow {
++        pub(super) wait: RefCell<Option<LockWait>>,
++        /// Moves whenever a read says something new about the wait.
++        #[property(get)]
++        pub(super) revision: Cell<u32>,
++        /// What a screen reader calls the row.
++        #[property(get)]
++        pub(super) label: RefCell<String>,
++    }
++
++    #[glib::object_subclass]
++    impl ObjectSubclass for LockRow {
++        const NAME: &'static str = "TableProLockRow";
++        type Type = super::LockRow;
++    }
++
++    #[glib::derived_properties]
++    impl ObjectImpl for LockRow {}
++}
++
++glib::wrapper! {
++    pub struct LockRow(ObjectSubclass<imp::LockRow>);
++}
++
++impl Default for LockRow {
++    fn default() -> Self {
++        glib::Object::new()
++    }
++}
++
++impl LockRow {
++    pub(super) fn wait(&self) -> Option<LockWait> {
++        self.imp().wait.borrow().clone()
++    }
++
++    pub(super) fn show(&self, wait: LockWait) {
++        let row = self.imp();
++        if row.wait.borrow().as_ref() == Some(&wait) {
++            return;
++        }
++        row.label.replace(wording::lock_row_name(&wait));
++        row.wait.replace(Some(wait));
++        row.revision.set(row.revision.get().wrapping_add(1));
++        self.notify_revision();
++        self.notify_label();
++    }
++}
++
++impl LiveRow for LockRow {
++    type Column = LockColumn;
++
++    fn cell(&self, column: LockColumn) -> CellText {
++        let wait = self.imp().wait.borrow();
++        let Some(wait) = wait.as_ref() else {
++            return CellText::default();
++        };
++        match column {
++            LockColumn::Id => wait.id.to_string().into(),
++            LockColumn::BlockedBy => CellText {
++                text: wording::blockers(&wait.blocked_by),
++                note: wait.blocked_by.contains(&0).then(wording::prepared_transaction),
++            },
++            LockColumn::Seconds => wait.seconds.map_or_else(String::new, duration_text).into(),
++            LockColumn::Relation => wait.relation.clone().unwrap_or_default().into(),
++            LockColumn::LockType => wait.lock_type.clone().unwrap_or_default().into(),
++            LockColumn::Mode => wait.mode.clone().unwrap_or_default().into(),
++            LockColumn::User => wait.user.clone().unwrap_or_default().into(),
++            LockColumn::Database => wait.database.clone().unwrap_or_default().into(),
++            LockColumn::Query => wait.query.as_deref().map_or_else(String::new, query_snippet).into(),
++        }
++    }
++
++    fn connect_changed(&self, changed: impl Fn(&Self) + 'static) -> glib::SignalHandlerId {
++        self.connect_revision_notify(changed)
++    }
++}
+```
+
+**File**: `linux/crates/app/src/ui/processes_tab/locks.rs` (added, +278/-0)
+```diff
+@@ -0,0 +1,278 @@
++//! The Locks view: which sessions wait for a lock and whom they wait for,
++//! with the query of the one picked. It asks the server only while it is
++//! on screen, since the answer holds up every lock for a moment.
++
++use std::cell::RefCell;
++use std::collections::HashMap;
++use std::rc::Rc;
++use std::sync::Arc;
++
++use gtk4::{self as gtk, gio, glib, prelude::*};
++use libadwaita as adw;
++use tablepro_core::admin::LockWait;
++use tablepro_session::processes::{self, ProcessError};
++use tablepro_session::runtime::Tasks;
++use tablepro_session::{OperationError, Session};
++use tokio_util::sync::CancellationToken;
++
++use super::ReadKind;
++use super::list_cells::{build_column, row_names};
++use super::lock_row::{LockColumn, LockRow};
++use super::view::{EMPTY, ERROR, LOADING, QueryPane, TABLE, error_page, list_view};
++use crate::i18n::gettext;
++use crate::ui::a11y;
++use crate::ui::tab_load::{ContentLoad, ContentPage, LoadFailure, StaleBanner};
++
++pub(super) struct LocksView {
++    session: Arc<Session>,
++    tasks: Tasks,
++    tab_cancel: CancellationToken,
++    pub(super) root: gtk::Box,
++    stale: StaleBanner,
++    pub(super) stack: gtk::Stack,
++    pub(super) error: adw::StatusPage,
++    pub(super) view: gtk::ColumnView,
++    pub(super) store: gio::ListStore,
++    pub(super) selection: gtk::SingleSelection,
++    pub(super) query: QueryPane,
++    refresh: gtk::Button,
++    load: RefCell<ContentLoad>,
++    running: RefCell<Option<(ReadKind, CancellationToken)>>,
++    /// Told whenever the status changed, and whether to say it.
++    changed: Box<dyn Fn(bool)>,
++}
++
++impl LocksView {
++    /// `refresh` takes the focus from what leaves the screen.
++    pub(super) fn new(
++        session: Arc<Session>,
++        tasks: Tasks,
++        tab_cancel: CancellationToken,
++        refresh: gtk::Button,
++        changed: impl Fn(bool) + 'static,
++    ) -> Rc<Self> {
++        let store = gio::ListStore::new::<LockRow>();
++        let (scrolled, view, selection) = list_view(&store, &row_names::<LockRow>(), &gettext("Lock Waits"));
++        for column in LockColumn::ALL {
++            view.append_column(&build_column::<LockRow>(column, &column.title(), column.look()));
++        }
++        let (error, try_again) = error_page(&gettext("Could Not Read the Lock Waits"));
++        let empty = adw::StatusPage::builder()
++            .icon_name(crate::ui::icons::CHANGES_PREVENT)
++            .title(gettext("No Lock Waits"))
++            .description(gettext("No session is waiting for a lock."))
++            .build();
++        let loading = crate::ui::loading_page::loading_page(&gettext("Loading Lock Waits"));
++        let stack = gtk::Stack::builder().vexpand(true).hexpand(true).build();
++        stack.add_named(&loading, Some(LOADING));
++        stack.add_named(&scrolled, Some(TABLE));
++        stack.add_named(&empty, Some(EMPTY));
++        stack.add_named(&error, Some(ERROR));
++        let banner = adw::Banner::new(&gettext("The lock waits could not be read again."));
++        let query = QueryPane::build();
++        let root = gtk::Box::new(gtk::Orientation::Vertical, 0);
++        root.append(&banner);
++        root.append(&stack);
++        root.append(&query.pane);
++
++        let locks = Rc::new_cyclic(|this: &std::rc::Weak<Self>| {
++            let this = this.clone();
++            let stale = StaleBanner::new(banner, move || {
++                if let Some(locks) = this.upgrade() {
++                    locks.read(ReadKind::Asked);
++                }
++            });
++            Self {
++                session,
++                tasks,
++                tab_cancel,
++                root,
++                stale,
++                stack,
++                error,
++                view,
++                store,
++                selection,
++                query,
++                refresh,
++                load: RefCell::default(),
++                running: RefCell::default(),
++                changed: Box::new(changed),
++            }
++        });
++        locks.connect(&try_again);
++        locks
++    }
++
++    fn connect(self: &Rc<Self>, try_again: &gtk::Button) {
++        let weak = Rc::downgrade(self);
++        try_again.connect_clicked(move |_| {
++            if let Some(locks) = weak.upgrade() {
++                locks.read(ReadKind::Asked);
++            }
++        });
++        let weak = Rc::downgrade(self);
++        self.selection.connect_selected_item_notify(move |_| {
++            if let Some(locks) = weak.upgrade() {
++                locks.sync_query();
++            }
++        });
++        let weak = Rc::downgrade(self);
++        self.root.connect_map(move |_| {
++            if let Some(locks) = weak.upgrade() {
++                let kind = match locks.load.borrow().has_content() {
++                    true => ReadKind::Automatic,
++                    false => ReadKind::Asked,
++                };
++                locks.read(kind);
++            }
++        });
++        let weak = Rc::downgrade(self);
++        self.roo
+```
+
+**File**: `linux/crates/app/src/ui/processes_tab/mod.rs` (modified, +5/-1)
+```diff
+@@ -1,7 +1,11 @@
+ //! The sessions the server holds, read again on a timer, with Stop Query
+ //! and Terminate Session on the one picked. The rules of both are
+-//! `tablepro_session::processes` (core ADR 0137).
++//! `tablepro_session::processes` (core ADR 0137). Locks lists the sessions
++//! that wait for another, where the engine says.
+ 
++mod list_cells;
++mod lock_row;
++mod locks;
+ mod process_row;
+ #[cfg(test)]
+ mod tests;
+```
+
+**File**: `linux/crates/app/src/ui/processes_tab/process_row.rs` (modified, +20/-86)
+```diff
+@@ -10,8 +10,8 @@ use gtk4::prelude::*;
+ use gtk4::subclass::prelude::*;
+ use tablepro_core::admin::{ProcessColumn, ServerProcess};
+ 
++use super::list_cells::{CellText, LiveRow, Look, build_column};
+ use super::{cell_text, column_title, is_numeric_column, wording};
+-use crate::ui::handler_guard::HandlerGuard;
+ 
+ mod imp {
+     use super::*;
+@@ -68,98 +68,32 @@ impl ProcessRow {
+             self.notify_label();
+         }
+     }
++}
++
++impl LiveRow for ProcessRow {
++    type Column = ProcessColumn;
+ 
+-    fn cell_text(&self, column: ProcessColumn) -> String {
+-        self.imp()
+-            .process
+-            .borrow()
++    fn cell(&self, column: ProcessColumn) -> CellText {
++        let process = self.imp().process.borrow();
++        process
+             .as_ref()
+             .map_or_else(String::new, |process| cell_text(process, column))
++            .into()
+     }
+-}
+-
+-/// The view's row for each session, named for screen readers: its cells
+-/// say only a value each.
+-pub(super) fn row_names() -> gtk::SignalListItemFactory {
+-    let factory = gtk::SignalListItemFactory::new();
+-    factory.connect_setup(|_, object| {
+-        let Some(row) = object.downcast_ref::<gtk::ColumnViewRow>() else {
+-            return;
+-        };
+-        let named: RefCell<Option<glib::Binding>> = RefCell::default();
+-        row.connect_item_notify(move |row| {
+-            let binding = row.item().and_downcast::<ProcessRow>().map(|process| {
+-                process
+-                    .bind_property("label", row, "accessible-label")
+-                    .sync_create()
+-                    .build()
+-            });
+-            if let Some(before) = named.replace(binding) {
+-                before.unbind();
+-            }
+-        });
+-    });
+-    factory
+-}
+-
+-pub(super) fn build_column(column: ProcessColumn) -> gtk::ColumnViewColumn {
+-    let factory = gtk::SignalListItemFactory::new();
+-    factory.connect_setup(move |_, object| {
+-        if let Some(cell) = object.downcast_ref::<gtk::ColumnViewCell>() {
+-            set_up_cell(cell, column);
+-        }
+-    });
+-    // The header asks for an order, and `ProcessesState::set_order` sorts, with the id breaking ties.
+-    let sorter = gtk::CustomSorter::new(|_, _| gtk::Ordering::Equal);
+-    gtk::ColumnViewColumn::builder()
+-        .title(column_title(column))
+-        .factory(&factory)
+-        .resizable(true)
+-        .expand(column == ProcessColumn::Query)
+-        .sorter(&sorter)
+-        .build()
+-}
+ 
+-fn set_up_cell(cell: &gtk::ColumnViewCell, column: ProcessColumn) {
+-    let numeric = is_numeric_column(column);
+-    let label = gtk::Label::builder()
+-        .xalign(if numeric { 1.0 } else { 0.0 })
+-        .ellipsize(gtk::pango::EllipsizeMode::End)
+-        .single_line_mode(true)
+-        .build();
+-    if numeric {
+-        label.add_css_class("numeric");
+-    }
+-    if column == ProcessColumn::Query {
+-        label.add_css_class("monospace");
++    fn connect_changed(&self, changed: impl Fn(&Self) + 'static) -> glib::SignalHandlerId {
++        self.connect_revision_notify(changed)
+     }
+-    cell.set_child(Some(&label));
+-    let label = label.downgrade();
+-    // The handler on the session the cell shows, dropped with it.
+-    let following: RefCell<Option<HandlerGuard>> = RefCell::default();
+-    cell.connect_item_notify(move |cell| {
+-        let row = cell.item().and_downcast::<ProcessRow>();
+-        following.replace(row.as_ref().map(|row| {
+-            let label = label.clone();
+-            let handler = row.connect_revision_notify(move |row| show_cell(&label, row, column));
+-            HandlerGuard::new(row, handler)
+-        }));
+-        if let Some(row) = &row {
+-            show_cell(&label, row, column);
+-        }
+-    });
+ }
+ 
+-fn show_cell(label: &glib::WeakRef<gtk::Label>, row: &ProcessRow, column: ProcessColumn) {
+-    let Some(label) = label.upgrade() else {
+-        return;
++pub(super) fn process_column(column: ProcessColumn) -> gtk::ColumnViewColumn {
++    let look = match column {
++        ProcessColumn::Query => Look::Statement,
++        _ if is_numeric_column(column) => Look::Number,
++        _ => Look::Text,
+     };
+-    let text = row.cell_text(column);
+-    if label.label() == text {
+-        return;
+-    }
+-    // The pane under the list has the statement whole.
+-    let whole = (column != ProcessColumn::Query && !text.is_empty()).then_some(text.as_str());
+-    label.set_tooltip_text(whole);
+-    label.set_label(&text);
++    let built = build_column::<ProcessRow>(column, &column_title(column), look);
++    // The header asks for an order, and `ProcessesState::set_order` sorts, with the id breaking ties.
++    built.set_sorter(Some(&gtk::CustomSorter::new(|_, _| gtk::Ordering::Equal)));
++    built
+ }
+```
+
+**File**: `linux/crates/app/src/ui/processes_tab/tests.rs` (modified, +336/-10)
+```diff
+@@ -8,12 +8,14 @@ use libadwaita as adw;
+ use tablepro_core::admin::ProcessActivity;
+ use tablepro_core::column::{ColumnType, ResultColumn};
+ use tablepro_core::{DriverError, EditorSession, QueryResult, ResultBatch, ResultEvent, ServerInfo, Value};
++use tablepro_driver_mysql::{MySqlDialect, MySqlFlavour};
+ use tablepro_driver_postgres::PgDialect;
+ use tablepro_test_support::{CallCounters, ConnectionScript, FakeEditorSession, FakeReply, FakeRun, Replies};
+ use tokio_util::sync::CancellationToken;
+ 
++use super::lock_row::{LockColumn, LockRow};
+ use super::process_row::ProcessRow;
+-use super::view::{EMPTY, ERROR, TABLE};
++use super::view::{EMPTY, ERROR, LOCKS, TABLE};
+ use super::*;
+ use crate::test_support::{
+     FakeSession, OwnedWindow, access_keys, assert_button_access_keys, descendants, drain_main_context, respond,
+@@ -24,6 +26,8 @@ use crate::workspace::visible_alert;
+ 
+ const WAIT: Duration = Duration::from_secs(10);
+ const LIST: &str = "pg_stat_activity";
++const LOCK_WAITS: &str = "pg_locks";
++const UPTIME: &str = "pg_postmaster_start_time";
+ const TERMINATE: &str = "pg_terminate_backend";
+ 
+ fn process(id: i64, session_key: Option<&str>, seconds: i64) -> ServerProcess {
+@@ -249,12 +253,46 @@ fn listing(rows: &[Vec<Value>]) -> QueryResult {
+ }
+ 
+ fn script() -> ConnectionScript {
++    let up = 3 * 86_400 + 4 * 3_600;
++    let uptime = QueryResult::new(
++        vec![ResultColumn::new("uptime", ColumnType::untyped_text("int8"))],
++        vec![vec![Value::Int(up)]],
++    );
++    script_with_uptime(FakeReply::ok(uptime))
++}
++
++fn script_with_uptime(uptime: FakeReply<QueryResult>) -> ConnectionScript {
+     let server = ServerInfo::new("PostgreSQL", "16.2", 16, 2, 0);
+-    ConnectionScript {
++    let mut script = ConnectionScript {
+         dialect: Arc::new(PgDialect::new(&server)),
+         server_info: server,
+         ..ConnectionScript::default()
+-    }
++    };
++    script.query_bound.when_sql_contains(UPTIME, uptime);
++    script
++}
++
++/// A session that waits `seconds` for `blocked_by`, as the server says it.
++fn waiting(id: i64, blocked_by: &str, relation: &str, seconds: i64) -> Vec<Value> {
++    let text = |value: &str| Value::Text(value.to_owned());
++    vec![
++        Value::Int(id),
++        text(blocked_by),
++        text(relation),
++        text("relation"),
++        text("AccessExclusiveLock"),
++        Value::Int(seconds),
++        text("app"),
++        text("shop"),
++        text(&format!("ALTER TABLE\n  {relation} ADD note text")),
++    ]
++}
++
++fn waits(rows: &[Vec<Value>]) -> FakeReply<QueryResult> {
++    let columns: Vec<ResultColumn> = (0..9)
++        .map(|at| ResultColumn::new(at.to_string(), ColumnType::untyped_text("text")))
++        .collect();
++    FakeReply::ok(QueryResult::new(columns, rows.to_vec()))
+ }
+ 
+ fn script_listing(rows: &[Vec<Value>]) -> ConnectionScript {
+@@ -355,7 +393,58 @@ impl Shown {
+     }
+ 
+     fn reads(&self) -> usize {
+-        CallCounters::get(&self.fake.connection.counters().query_bound)
++        let sent = self.fake.connection.observed_sql("query_bound");
++        let lists = sent.iter().flatten().filter(|sql| sql.contains(LIST));
++        lists.filter(|sql| !sql.contains(LOCK_WAITS)).count()
++    }
++
++    fn asked(&self, fragment: &str) -> usize {
++        let sent = self.fake.connection.observed_sql("query_bound");
++        sent.iter().flatten().filter(|sql| sql.contains(fragment)).count()
++    }
++
++    /// The token the last read of `fragment` was handed.
++    fn last_cancel(&self, fragment: &str) -> CancellationToken {
++        let connection = &self.fake.connection;
++        let sent = connection.observed_sql("query_bound").into_iter();
++        let mut handed = sent.zip(connection.observed_cancels("query_bound"));
++        let (_, cancel) = handed
++            .rfind(|(sql, _)| sql.as_ref().is_some_and(|sql| sql.contains(fragment)))
++            .expect("a read");
++        cancel
++    }
++
++    fn show_view(&self, name: &str) {
++        self.inner().views.set_visible_child_name(name);
++    }
++
++    /// Opened on Locks, with `page` on screen.
++    fn on_locks(script: ConnectionScript, page: &str) -> Self {
++        let shown = Self::listed(script);
++        shown.show_view(LOCKS);
++        shown.wait_for_locks(page);
++        shown
++    }
++
++    fn wait_for_locks(&self, page: &str) {
++        let stack = &self.inner().locks.stack;
++        wait_until(WAIT, || stack.visible_child_name().as_deref() == Some(page)).expect(page);
++        drain_main_context();
++    }
++
++    /// Run the timer's read of the locks to its end.
++    fn read_locks_on_the_timer(&self) {
++        let before = self.asked(LOCK_WAITS);
++        self.tab.inner.read(ReadKind::Automatic);
++        wait_until(WAIT, || {
++            self.asked(LOCK_WAITS) > before && !self.inner().locks.is_reading()
++        })
++        .expect("the read");
++        drain_main_context();
++    }
++
++    fn lock_at(&self, at: u32) -> LockRow {
++        self.inner().locks.store.item(at).and_downcast().e
+```
+
+**File**: `linux/crates/app/src/ui/processes_tab/view.rs` (modified, +175/-50)
+```diff
+@@ -4,6 +4,7 @@ use std::cell::{Cell, RefCell};
+ use std::collections::HashMap;
+ use std::rc::Rc;
+ use std::sync::Arc;
++use std::time::{Duration, SystemTime};
+ 
+ use gtk4::{self as gtk, gdk, gio, glib, prelude::*};
+ use libadwaita as adw;
+@@ -16,7 +17,9 @@ use tablepro_session::runtime::{Tasks, WatchForwarder};
+ use tablepro_session::{LinkGeneration, OperationError, Session};
+ use tokio_util::sync::CancellationToken;
+ 
+-use super::process_row::{ProcessRow, build_column, row_names};
++use super::list_cells::row_names;
++use super::locks::LocksView;
++use super::process_row::{ProcessRow, process_column};
+ use super::{Awaited, ENDING_PAUSE, ENDING_READS, ProcessOrder, ProcessesState, ReadKind, RefreshInterval, wording};
+ use crate::i18n::gettext;
+ use crate::ui::a11y;
+@@ -29,6 +32,9 @@ pub(super) const TABLE: &str = "table";
+ pub(super) const EMPTY: &str = "empty";
+ pub(super) const ERROR: &str = "error";
+ 
++const PROCESSES: &str = "processes";
++pub(super) const LOCKS: &str = "locks";
++
+ /// What the tab asks of the workspace around it.
+ #[derive(Debug, Clone, PartialEq, Eq)]
+ pub(crate) enum ProcessesTabEvent {
+@@ -55,13 +61,17 @@ pub(super) struct Inner {
+     tasks: Tasks,
+     pub(super) root: gtk::Box,
+     pub(super) toolbar: Toolbar,
++    pub(super) views: adw::ViewStack,
++    pub(super) locks: Rc<LocksView>,
+     pub(super) hidden_details: adw::Banner,
+     stale: StaleBanner,
+     pub(super) stack: gtk::Stack,
+     pub(super) error: adw::StatusPage,
+     pub(super) list: List,
+     pub(super) query: QueryPane,
+     pub(super) state: RefCell<ProcessesState>,
++    /// When the server started, where it says so.
++    started: Cell<Option<SystemTime>>,
+     pub(super) timer: RefCell<Option<glib::SourceId>>,
+     /// Ends the read under way, which an action starting makes old.
+     read_cancel: RefCell<CancellationToken>,
+@@ -86,11 +96,12 @@ impl Drop for Inner {
+ impl ProcessesTab {
+     pub(crate) fn new(init: ProcessesTabInit) -> Self {
+         let root = gtk::Box::new(gtk::Orientation::Vertical, 0);
+-        let toolbar = Toolbar::build();
++        let views = adw::ViewStack::builder().vhomogeneous(false).build();
++        let toolbar = Toolbar::build(&views);
+         let hidden_details = adw::Banner::builder().use_markup(false).build();
+         let stale_banner = adw::Banner::new(&gettext("The sessions could not be read again."));
+         let list = List::build();
+-        let (error, try_again) = error_page();
++        let (error, try_again) = error_page(&gettext("Could Not Read the Sessions"));
+         let stack = gtk::Stack::builder().vexpand(true).hexpand(true).build();
+         let loading = crate::ui::loading_page::loading_page(&gettext("Loading Sessions"));
+         stack.add_named(&loading, Some(LOADING));
+@@ -106,10 +117,31 @@ impl ProcessesTab {
+         body.append(&query.pane);
+         root.append(&toolbar.bar);
+         root.append(&gtk::Separator::new(gtk::Orientation::Horizontal));
+-        root.append(&scrolled_when_short(&body));
++        root.append(&views);
+ 
+         let link = init.session.link_generation();
++        let tab_cancel = CancellationToken::new();
+         let inner = Rc::new_cyclic(|this: &std::rc::Weak<Inner>| {
++            let tab = this.clone();
++            let locks = LocksView::new(
++                init.session.clone(),
++                init.tasks.clone(),
++                tab_cancel.clone(),
++                toolbar.refresh.clone(),
++                move |say| {
++                    if let Some(inner) = tab.upgrade() {
++                        inner.locks_changed(say);
++                    }
++                },
++            );
++            for (name, title, child) in [
++                (PROCESSES, gettext("_Processes"), &body),
++                (LOCKS, gettext("_Locks"), &locks.root),
++            ] {
++                views
++                    .add_titled(&scrolled_when_short(child), Some(name), &title)
++                    .set_use_underline(true);
++            }
+             let this = this.clone();
+             let stale = StaleBanner::new(stale_banner, move || {
+                 if let Some(inner) = this.upgrade() {
+@@ -122,16 +154,19 @@ impl ProcessesTab {
+                 tasks: init.tasks,
+                 root,
+                 toolbar,
++                views,
++                locks,
+                 hidden_details,
+                 stale,
+                 stack,
+                 error,
+                 list,
+                 query,
+                 state: RefCell::new(ProcessesState::new(RefreshInterval::default())),
++                started: Cell::new(None),
+                 timer: RefCell::new(None),
+                 read_cancel: RefCell::new(CancellationToken::new()),
+-                tab_cancel: CancellationToken::new(),
++                tab_cancel,
+                 shut_down: Cell::new(false),
+                 filling: Cell::new(false),
+                 events: RefCell::new(None),
+@@ -186,6 +221,7 @@ impl ProcessesTab {
+         inner.topleve
+```
+
+---
+
+### Incident Patch 2: `7fa3becf` (2026-12-27)
+**Commit Message**: fix(core-sync): say why edits wait while an owner's key change isn't accepted (#5703)
+
+Co-authored-by: Ngo Quoc Dat <[REDACTED_EMAIL]>
+
+**File**: `apple/changelog.d/5703.fixed.md` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++Team Library edits waited with no reason given while an owner's new keys still needed your approval.
+```
+
+**File**: `core/crates/sync/src/api/key_flows.rs` (modified, +7/-0)
+```diff
+@@ -12,6 +12,7 @@ use tablepro_keys::encoding::{AccountId, HistoryId, KeyDeviceId, RequestId, Rese
+ use tablepro_keys::envelope::EnvelopeId;
+ use tablepro_keys::keys::Ed25519Public;
+ use tablepro_keys::record::RecordIdKey;
++use tablepro_keys::scope_key::Start;
+ use uuid::Uuid;
+ 
+ use super::error::SyncError;
+@@ -447,6 +448,12 @@ pub trait TeamFlows: Send + Sync {
+         unimplemented("keys.held_restart")
+     }
+ 
++    // How the version after the one held starts, while it waits for the person to accept its signer's changed key.
++    async fn version_behind_key_change(&self, team: TeamId) -> Result<Option<Start>, SyncError> {
++        let _ = team;
++        Ok(None)
++    }
++
+     // The person compared the restarting owner's six words and accepts: the restart applies, its signer is the holder
+     // and its pin `compared`. Bound to the IK the person compared; accepting without comparing is not offered.
+     async fn accept_restart(&self, team: TeamId, signer_ik: Ed25519Public) -> Result<(), SyncError> {
+```
+
+**File**: `core/crates/sync/src/api/team_encryption.rs` (modified, +2/-2)
+```diff
+@@ -34,8 +34,8 @@ pub enum TeamAccess {
+     // The items show and edits wait.
+     RotationDue,
+     RestartHeld,
+-    // The items show and edits wait: this device could not check the team's current key, and a device of its owner or an
+-    // admin has to put it back or confirm this one again.
++    // The items show and edits wait: this device could not check the team's current key. A device of its owner or an
++    // admin has to put it back or confirm this one again, or the person accepts its signer's changed key.
+     KeyStopped,
+     // As above for good: this device takes no new key of the team (0056, After a restore).
+     KeyEnded,
+```
+
+**File**: `core/crates/sync/src/keys/team/book.rs` (modified, +21/-0)
+```diff
+@@ -397,6 +397,27 @@ impl TeamBook {
+         Ok(())
+     }
+ 
++    // How the next version starts, when `step` holds it because its signer's key change is open. The row stays as it is,
++    // so this is only what the person is told.
++    pub(crate) async fn held_behind_key_change(&self, facts: &mut dyn TeamFacts) -> Result<Option<Start>, SyncError> {
++        let Some(row) = self.row.as_ref().filter(|row| row.state == KeyVersionState::Ok) else {
++            return Ok(None);
++        };
++        let Some(item) = row.version.next().ok().and_then(|next| self.versions.get(&next)) else {
++            return Ok(None);
++        };
++        let record = &item.value;
++        if !facts.pin(record.signer).await?.is_some_and(|pin| pin.alert) {
++            return Ok(None);
++        }
++        let Some(Certificate::Alerted(signer) | Certificate::Usable(signer)) =
++            facts.certificate(record.signer, record.signer_av).await?
++        else {
++            return Ok(None);
++        };
++        Ok(record.verify(&self.origin, &signer.ask).is_ok().then_some(record.start))
++    }
++
+     // A flow that uses the version the device holds checks first that the record it holds there is the anchored one.
+     pub(crate) fn check_anchor(&self) -> Result<(), SyncError> {
+         if let Some(row) = &self.row
+```
+
+**File**: `core/crates/sync/src/keys/team/mod.rs` (modified, +6/-1)
+```diff
+@@ -26,7 +26,7 @@ use tablepro_keys::encoding::{AccountId, KeyPurpose, TeamId, Version};
+ use tablepro_keys::envelope::EnvelopeId;
+ use tablepro_keys::keys::Ed25519Public;
+ use tablepro_keys::record_id::{KeyKind, KeyRecordId};
+-use tablepro_keys::scope_key::KeyRef;
++use tablepro_keys::scope_key::{KeyRef, Start};
+ 
+ pub(crate) use self::apply::{RefusedRotation, TeamJudged};
+ use self::book::TeamBook;
+@@ -87,6 +87,11 @@ impl TeamFlows for KeyService {
+         self.held_team_restart(team).await
+     }
+ 
++    async fn version_behind_key_change(&self, team: TeamId) -> Result<Option<Start>, SyncError> {
++        let _serial = self.serialized().await;
++        self.held_behind_key_change(team).await
++    }
++
+     async fn accept_restart(&self, team: TeamId, signer_ik: Ed25519Public) -> Result<(), SyncError> {
+         let _serial = self.serialized().await;
+         self.accept_held_restart(team, signer_ik).await
+```
+
+**File**: `core/crates/sync/src/keys/team/restart.rs` (modified, +13/-0)
+```diff
+@@ -105,6 +105,19 @@ impl KeyService {
+         Ok(())
+     }
+ 
++    pub(super) async fn held_behind_key_change(&self, team: TeamId) -> Result<Option<Start>, SyncError> {
++        let mut txn = self.begin().await?;
++        let book = self.load_team(&mut *txn, team).await?;
++        let mut cache = FactsCache::default();
++        let mut facts = ServiceFacts {
++            service: self,
++            txn: &mut *txn,
++            scope: ScopeName::Team(team),
++            cache: &mut cache,
++        };
++        book.held_behind_key_change(&mut facts).await
++    }
++
+     // The restart the team row is held at, the version after the one held, and its signer's certificate in the team,
+     // which verifies itself and the record.
+     async fn restart_held(
+```
+
+**File**: `core/crates/sync/src/keys/team/tests/rules.rs` (modified, +46/-0)
+```diff
+@@ -300,6 +300,52 @@ async fn a_confirmation_by_a_member_the_rotation_made_a_holder_counts_whatever_o
+     assert!(!holders.contains(&t.me.holder(1)));
+ }
+ 
++// The row stays as it is until the person accepts the signer's changed key, so only the next version says what waits.
++#[tokio::test]
++async fn a_next_version_behind_its_signers_open_key_change_says_how_it_starts() {
++    let mut t = five();
++    let mut owner = Account::generated(5, 1);
++    t.facts.know(&owner, 1);
++    owner.change_ik(2, false);
++    t.facts.alert(&owner, 2);
++    let forger = Account::generated(5, 2);
++    let stranger = Account::generated(11, 1);
++    let (over, next) = (Start::Over, Start::Next);
++    let cases = [
++        ("a restart", 6, over, (&owner, 2), Some(over)),
++        ("a restart under the owner's old key", 6, over, (&owner, 1), Some(over)),
++        ("an ordinary version", 6, next, (&owner, 2), Some(next)),
++        ("two versions ahead", 7, over, (&owner, 2), None),
++        ("one the owner did not sign", 6, over, (&forger, 2), None),
++        ("another owner's restart", 6, over, (&t.a, 1), None),
++        ("another owner's ordinary version", 6, next, (&t.a, 1), None),
++        (
++            "one whose signer's certificate has not come",
++            6,
++            over,
++            (&stranger, 1),
++            None,
++        ),
++        ("this account's own restart", 6, over, (&t.me, 1), None),
++    ];
++    for (case, number, start, by, expected) in cases {
++        let below = key();
++        let below = (start == Start::Next).then_some(&below);
++        let mut team = book(&t.me, Some(row(5, &[t.a.holder(1)], KeyVersionState::Ok)));
++        insert_all(&mut team, &version(number, start, &key(), below, by, &[(&t.me, 1)]));
++
++        let told = team.held_behind_key_change(&mut t.facts).await.unwrap();
++        let progress = team.advance(&mut t.facts).await.unwrap();
++
++        assert_eq!(told, expected, "{case}");
++        if expected.is_some() {
++            assert!(progress.events.is_empty() && progress.refused.is_empty(), "{case}");
++            let held = team.row().unwrap();
++            assert_eq!((held.version, held.state), (v(5), KeyVersionState::Ok), "{case}");
++        }
++    }
++}
++
+ // 0064: a device that held a version holds another account's restart until the person compares words, rather than
+ // taking it on first use.
+ #[tokio::test]
+```
+
+**File**: `core/crates/sync/src/service/team_library/encryption.rs` (modified, +6/-1)
+```diff
+@@ -4,6 +4,7 @@
+ use std::collections::HashSet;
+ 
+ use tablepro_keys::encoding::TeamId;
++use tablepro_keys::scope_key::Start;
+ use tablepro_storage::{TeamLibraryItem, TeamLibraryKind};
+ 
+ use super::super::library_seal::{CAPABILITY, ROTATION_DUE, is_marker, is_sealed_body, is_team_data, pinned};
+@@ -147,11 +148,15 @@ impl ServiceSync {
+         ) {
+             return Ok(TeamAccess::Ready);
+         }
++        // The server takes nothing under a version older than one this device holds back, so the team's edits wait too.
++        let behind_key_change = self.keys.version_behind_key_change(team).await?;
+         if self.keys.team_opens(team).await? {
+             return Ok(match self.team_key_wait(team).await? {
+                 Some(TeamLibraryError::KeyEnded) => TeamAccess::KeyEnded,
+                 Some(TeamLibraryError::KeyStopped) => TeamAccess::KeyStopped,
+                 Some(_) => TeamAccess::RestartHeld,
++                None if behind_key_change == Some(Start::Over) => TeamAccess::RestartHeld,
++                None if behind_key_change == Some(Start::Next) => TeamAccess::KeyStopped,
+                 None if rotation_due => TeamAccess::RotationDue,
+                 None => TeamAccess::Ready,
+             });
+@@ -164,7 +169,7 @@ impl ServiceSync {
+             }
+             KeyState::Unknown | KeyState::Approved { .. } => {}
+         }
+-        if matches!(self.keys.held_restart(team).await, Ok(Some(_))) {
++        if behind_key_change == Some(Start::Over) || matches!(self.keys.held_restart(team).await, Ok(Some(_))) {
+             return Ok(TeamAccess::RestartHeld);
+         }
+         Ok(if self.team_has_no_key(team).await? {
+```
+
+---
+
+### Incident Patch 3: `e4aa1338` (2026-12-28)
+**Commit Message**: ci(android): add the Android app's CI, verify.sh steps, guides and first decisions (#5725)
+
+**File**: `.claude/rules/changelog.md` (modified, +2/-2)
+```diff
+@@ -7,8 +7,8 @@ paths:
+ 
+ # Changelog
+ 
+-- A user-visible change adds one towncrier fragment to its app, `apple/changelog.d/<PR>.<type>.md`, `linux/changelog.d/<PR>.<type>.md` or `windows/changelog.d/<PR>.<type>.md`, where `<PR>` is the pull request that adds it. A second entry of one type adds a counter: `3452.fixed.1.md`.
++- A user-visible change adds one towncrier fragment to its app, `<app>/changelog.d/<PR>.<type>.md`, where `<app>` is `apple`, `linux`, `windows` or `android` and `<PR>` is the pull request that adds it. A second entry of one type adds a counter: `3452.fixed.1.md`.
+ - `<type>` is `added`, `changed`, `deprecated`, `removed`, `fixed` or `security`.
+ - One sentence per entry, in the user's terms, at most 120 characters, ending with a period. Fixed names the bug, not the fix. No bullet, PR link or credit: towncrier and `notes.py` add them.
+-- Only a `chore(release)` pull request edits `apple/CHANGELOG.md`, `linux/CHANGELOG.md` or `windows/CHANGELOG.md`; `scripts/ci/check-changelog-edits.sh` refuses any other, in CI's Lint job and in PR title.
++- Only a `chore(release)` pull request edits an app's `CHANGELOG.md`; `scripts/ci/check-changelog-edits.sh` refuses any other, in CI's Lint job and in PR title.
+ - The release, the lead and `[CRITICAL]`: `apple/RELEASING.md`, Notes, `linux/docs/releasing.md` and `windows/RELEASING.md`.
+```
+
+**File**: `.claude/rules/ci.md` (modified, +5/-3)
+```diff
+@@ -21,23 +21,25 @@ Each workflow file says what it runs and when. Read it before you change it.
+ - `main` needs the `CI` check, the last job of `ci.yml`. A job the plan left out counts as passed. `release/*` also needs `PR title`.
+ - A pull request tests the merge with `main` from the time it started, and a re-run uses that same merge. When `main` is what was broken, merge it in again.
+ - Tags never move. Only admins create release branches and tags.
+-- To see why a check failed, open the red job under the CI run: `.claude/skills/fix-issue/references/apple.md`, `linux.md` or `windows.md`.
++- To see why a check failed, open the red job under the CI run: `.claude/skills/fix-issue/references/apple.md`, `linux.md`, `windows.md` or `android.md`.
+ 
+ ## Choosing what runs
+ 
+ - `scripts/ci/detect-changed-paths.sh <suite>` decides which jobs a change needs. When a job starts reading a new path, add it there.
+ - On a push, a change is compared with the last push to that branch that passed. A run you start by hand never counts as one.
+-- Linux, core and Windows jobs don't run for `release/**`.
++- Linux, core, Windows and Android jobs don't run for `release/**`.
+ - A pull request that changes only the core skips the macOS UI plan (`macos-ui`). The push to `main` runs it.
++- The Android jobs build each library once and hand it on, so a job that runs Gradle leaves out the tasks that would build it again (`BUILT` in `android.yml`).
+ - Three suite names say less than they do: `linux-deps` also checks the oldest Rust version and the Arm Flatpak, `release` is what the nightly release build reads, and `shipped` is `release` without `.github/`.
+ 
+ ## Writing a workflow
+ 
+ - Pin actions by commit SHA, and check out with `persist-credentials: false` unless the job pushes.
+ - Save Cargo caches from `main` only. All caches share 10 GB, and a pull request's would push out the ones everybody uses.
+-- Add a cache only when it saves many minutes for its size. The Docker test jobs, the macOS core jobs and the Swift packages have none, so that the Windows and Linux core caches stay in.
++- Add a cache only when it saves many minutes for its size. The Docker test jobs, the macOS core jobs, the Android jobs and the Swift packages have none, so that the Windows and Linux core caches stay in.
+ - Xcode's compilation cache stays off in CI. One changed line in the app recompiles the app and its tests, so it saved 15% of a build for 1.35 GB.
+ - Pull Docker Hub images through `mirror.gcr.io`, or a runner hits the anonymous limit. Test fixtures use `TABLEPRO_TEST_DOCKER_HUB_MIRROR`.
++- Maven Central has such a limit too, so the Android jobs ask Google's copy first: `android/ci/maven-mirror.init.gradle.kts`.
+ - Xcode jobs use `xcode-27`. We're on GitHub's free runners: 5 macOS jobs and 20 in all at once.
+ - Use `build-core.sh --no-lto` in test jobs. The full link takes about 20 minutes.
+ - A new SwiftLint rule reaches the test, plugin and iOS folders only once their own `.swiftlint.yml` lists it.
+```
+
+**File**: `.claude/rules/design-android.md` (added, +57/-0)
+```diff
+@@ -0,0 +1,57 @@
++---
++paths:
++  - "android/app/src/main/**/*"
++  - "android/model/src/main/**/*"
++---
++
++# Views on Android
++
++Use the Material 3 component as [Google documents it](https://m3.material.io/components). When you're not sure, open the closest screen in one of Google's own apps on the same Android and compare. Don't copy the iPhone screen: take what it's for, and build it the Android way.
++
++## Layout
++
++- **Follow the window's size class**, never the device, its orientation or "is tablet". Every size has the same functions.
++- **One pane below 840 dp, two from there, three from 1600.** The Material scaffolds decide. Don't write a second layout by hand.
++- **A connection has three places: Objects, Queries and History.** They're in the navigation bar, or in the rail on a wide window. The bar is on their list pages only. A page with a toolbar has a back arrow and no bar.
++- **Draw to the edges.** Lists scroll under the system bars, and controls stay out of them. Anything above the keyboard uses `imePadding`.
++- **Text grows to 200 percent.** Use the type scale, never a fixed height around text, and stack what sits side by side.
++- **A control is 48 by 48 dp.** With a mouse attached, a grid row may be 44.
++- **Use start and end**, not left and right.
++
++## Controls
++
++- **A decision is a dialog, options for the page behind it are a sheet, and a form is a page.** On a wide window a bottom sheet becomes a side sheet or a menu.
++- **One floating button, for the main thing the page makes.** It never deletes. Hide it when it can't be used.
++- **A long press is never the only way.** The same command is in a menu, on right-click and, where it's common, on a key.
++- **Run stays in reach of the thumb**: above the keyboard while it's open, in the toolbar when it's not. Stop takes its place.
++- **Back closes the top thing first.** Handle it with the back APIs, and only while there's something to close. Unsaved changes ask. A draft query is kept, so it doesn't.
++- **A field asks for the keyboard that fits it.** Capitals and correction are off for hosts, SQL and names that come from the database.
++- **Everything works with a keyboard and a mouse**: Tab order, arrows, Esc, a visible focus, a right-click menu. A new shortcut goes in the Keyboard Shortcuts Helper.
++
++## The two controls of our own
++
++Only the data grid and what's drawn around the SQL editor are ours, because Compose has nothing for them. Don't add a third without a decision record.
++
++- **Rows are cards on a phone and a grid from a tablet up.** People can switch.
++- **A grid row draws its cells.** Don't make a composable per cell. Read the sideways scroll only while drawing.
++- **Cells exist for TalkBack only while a service is on**, for the rows on screen. A cell reads "Row N, column: value".
++- **The editor is `BasicTextField`.** Never change its text or styles while the keyboard is composing a word.
++
++## Color and motion
++
++- **Use color roles, not values.** The system's colors come from the person's wallpaper.
++- **Connection colors, Production and SQL colors are fixed.** Each has a word or an icon too.
++- **Use the standard motion scheme** and Compose animation, so the system's setting to remove animations works.
++
++## Messages
++
++- **Say where people are**: the connection, the database and the schema are on the screen.
++- **Empty, filtered, failed, not connected and blocked from the local network are five different states.** Each has its own next step.
++- **Ask for a permission when it's needed**, with one sentence on why. After a second no, offer Settings.
++- **Name what a destructive command deletes** in the dialog's title, and on its button.
++- **An error stays until the person closes it.** A snackbar is only for something that went right or can be undone.
++- **Say what's loading.** Show nothing for the first 200 ms.
++
++## Before you open the pull request
++
++Look at it on a phone in both orientations, at 840 dp and in a resized desktop window. Check light and dark, two wallpapers, and the largest text and display size. Go back with a slow gesture, so the preview shows. Go through it once with TalkBack and once with only a keyboard.
+```
+
+**File**: `.claude/skills/fix-issue/SKILL.md` (modified, +1/-1)
+```diff
+@@ -23,7 +23,7 @@ Talk to the user in their language. Everything in the repo is in English.
+ ## 1. Understand the report
+ 
+ 1. Read all of it, comments and images included. An issue: `gh api repos/TableProApp/TablePro/issues/<n>` and `.../comments`. A recording: `ffmpeg -i <file> -vf "fps=1,scale=1280:-1" <scratch>/%03d.png`, then look at the frames.
+-2. Work out which app it's about, and read `references/apple.md`, `linux.md` or `windows.md`. Ask if the report doesn't say.
++2. Work out which app it's about, and read `references/apple.md`, `linux.md`, `windows.md` or `android.md`. Ask if the report doesn't say.
+ 3. Make a worktree, since other sessions use the main checkout. The last line it prints is the path:
+ 
+    ```bash
+```
+
+**File**: `.claude/skills/fix-issue/references/android.md` (added, +59/-0)
+```diff
+@@ -0,0 +1,59 @@
++# Android
++
++The app is in `android/`, and it calls the core through `core/crates/ffi`. Read `android/AGENTS.md`, and `android/docs/decisions/0003-interop.md` when you touch `:interop`. The oldest system we support is Android 9 (API 28).
++
++Android Lint catches an API that's too new, but not one that behaves differently per version. Check the [behavior changes](https://developer.android.com/about/versions) of each version you rely on.
++
++## Steps
++
++Always pass `--platform android`. The steps run on a Mac or Linux. `android/CONTRIBUTING.md` says what to install.
++
++| Step | When |
++| --- | --- |
++| `build` | Always |
++| `test [module] [filter]` | Always, for `app`, `model` or `interop`. With no module it runs them all, which you want before the pull request |
++| `lint` | Always |
++| `bindings` | The FFI crate's public API changed, and you want to know if Kotlin still compiles it. There's nothing to commit |
++| `core [arm64-v8a\|x86_64]` | The core or how it's linked changed. It also checks the 16 KB pages. The core's own tests run with the steps of your computer's platform |
++| `device [module] [filter]` | The change shows, or touches loading the core, the Keystore, a permission or a service. Start an emulator first |
++
++`verify.sh` doesn't make the minified release build. CI does. By hand: `./gradlew :app:assembleRelease` from `android/`.
++
++## Reading a result
++
++- Counts come from the XML reports this run wrote. `INCONCLUSIVE` with no case means the filter matched nothing.
++- The first build compiles the core for the phone and for your computer. It takes several minutes and several GB in `target/`.
++- An error that names `app.tablepro.ffi` often means the core's API changed under the Kotlin code.
++- `UnsatisfiedLinkError` in a JVM test means the core for the computer wasn't found. On an emulator it means the APK lacks its kind of processor.
++- A connect to the local network that times out on Android 17, or fails with `transport.local_network_blocked`, lacks a permission. `android/CONTRIBUTING.md` says how to grant it, and `android/docs/decisions/0005-local-network.md` why it exists.
++- A crash only in the release build is a missing R8 rule. `android/ffi/consumer-rules.pro` has the ones JNA needs.
++
++## Emulators
++
++- Use the newest image with 16 KB pages, `google_apis_ps16k`, and Android 9 when the change depends on the version.
++- Several sessions can share the machine. Start yours on a port of its own, and set `ANDROID_SERIAL` so the step uses only that one:
++
++  ```bash
++  emulator -avd <name> -port 5580 -no-window &
++  ANDROID_SERIAL=emulator-5580 .claude/skills/fix-issue/scripts/verify.sh --platform android device
++  ```
++
++- The computer is `10.0.2.2` from inside the emulator.
++- Timings on an emulator say nothing about a phone.
++- Stop the ones you started: `adb -s emulator-5580 emu kill`.
++
++## When CI is red
++
++`gh run download <run> -n android-reports`, or `-n android-device-reports-<api>`, has the reports. A pull request tests on one emulator, and the nightly adds the older versions.
++
++"Dependency verification failed" means a library's checksum is missing: `android/CONTRIBUTING.md`, Change a library.
++
++## Research
++
++- Whether an API exists, and since when, is in the [Android reference](https://developer.android.com/reference). For a Jetpack library, read the source at the version in `android/gradle/libs.versions.toml`.
++- How it should look and behave is in [Material 3](https://m3.material.io) and the [app quality guidelines](https://developer.android.com/docs/quality-guidelines).
++- How the system behaves inside is in [AOSP](https://cs.android.com). Search the [issue tracker](https://issuetracker.google.com) before you write a workaround.
++
++## Screenshots
++
++`adb -s <serial> exec-out screencap -p > after.png`. Switch looks with `adb shell cmd uimode night yes`, and text size with `adb shell settings put system font_scale 2.0`.
+```
+
+**File**: `.claude/skills/fix-issue/scripts/lib/android-rerun.init.gradle.kts` (added, +18/-0)
+```diff
+@@ -0,0 +1,18 @@
++// verify.sh passes this to Gradle, so that a verdict is about what ran now and not about an earlier run's output.
++
++import org.gradle.api.tasks.testing.AbstractTestTask
++
++allprojects {
++    // Tests and lint would be skipped when their inputs look the same, and the core's sources are more than Gradle tracks.
++    // Cargo then finds out by itself what is up to date.
++    tasks.matching { task ->
++        task is AbstractTestTask || task.name in listOf("ktlintCheck", "checkCoreBoundary") || task.name.startsWith("lint") ||
++            task.name == "generateBindings" || Regex("build\\w*Core\\w*").matches(task.name)
++    }.configureEach {
++        outputs.upToDateWhen { false }
++    }
++    // A filter names a test of one module, and the others have none that match.
++    tasks.withType<AbstractTestTask>().configureEach {
++        filter.isFailOnNoMatchingTests = false
++    }
++}
+```
+
+**File**: `.claude/skills/fix-issue/scripts/lib/platform-android.sh` (added, +357/-0)
+```diff
+@@ -0,0 +1,357 @@
++# shellcheck shell=bash
++# shellcheck disable=SC2034
++#
++# Steps on the Android platform (the app under android/, over the core's FFI crate). They run on a Mac or on Linux with a
++# JDK 21, the Android SDK and the NDK, and always need --platform android:
++#   verify.sh [options] build                       # the debug APK, for the kind of phone this computer can emulate
++#   verify.sh [options] core [arm64-v8a|x86_64]     # the core for one kind of phone, and its 16 KB pages
++#   verify.sh [options] bindings                    # write the Kotlin bindings from the core and compile them
++#   verify.sh [options] test [module] [filter]      # the JVM tests of every module, or of app, model or interop
++#   verify.sh [options] lint                        # ktlint, Android Lint, and what may not leave :interop
++#   verify.sh [options] device [module] [filter]    # the tests that need a phone, on the emulator or phone that is connected
++#
++# A filter is part of a test's class or method name. Counts come from the JUnit XML this run wrote, never from the console.
++# Every step builds the core first, which Cargo keeps in target/.
++# JAVA_HOME, ANDROID_HOME, ANDROID_SERIAL and Cargo's variables reach Gradle as set. --offline keeps Gradle and Cargo off
++# the network. --no-wait changes nothing: Gradle and Cargo wait for their own locks. --jobs <n> caps Gradle's workers too.
++
++# Sourced by verify.sh, which owns the options, the log and the verdict. STEP_DETAIL is read by emit over there, which is
++# all SC2034 is off for.
++
++ANDROID_DIR="$REPO_ROOT/android"
++RERUN_SCRIPT="$SCRIPT_DIR/lib/android-rerun.init.gradle.kts"
++CARGO_ERROR_PATTERN='^error(\[E[0-9]+\])?: '
++# kotlinc and KSP, java itself, aapt, ktlint, Android Lint.
++KOTLIN_ERROR_PATTERN='^e: |^Error: |^Exception in thread |^ERROR: ?/|\.kts?:[0-9]+:[0-9]+: .*\([a-z-]+:[a-z-]+\)$|: Error: .*\[[A-Za-z]+( from [^]]*)?\]$'
++
++# ---------------------------------------------------------------------------- environment
++
++inconclusive() {
++    STATUS=INCONCLUSIVE
++    note "cause: $1. Nothing was run."
++    [ -z "${2:-}" ] || note "  $2"
++    emit "" 2
++}
++
++catalog_version() {
++    sed -n "s/^$1 = \"\(.*\)\"\$/\1/p" "$ANDROID_DIR/gradle/libs.versions.toml"
++}
++
++load_java() {
++    local home major
++    if [ -z "${JAVA_HOME:-}" ]; then
++        home="${JAVA_HOME_21_X64:-}"
++        [ -n "$home" ] || home="$(/usr/libexec/java_home -v 21 2> /dev/null)"
++        [ -z "$home" ] || export JAVA_HOME="$home"
++    fi
++    # macOS has a java command that only says none is installed. An older JDK fails in the compiler, which reads like a
++    # defect.
++    major="$("${JAVA_HOME:+$JAVA_HOME/bin/}java" -version 2>&1 | sed -n 's/.* version "\([0-9]*\).*/\1/p' | head -1)"
++    [ "${major:-0}" -ge 21 ] \
++        || inconclusive "no JDK 21 here${major:+, only JDK $major}" "install one, or name it with JAVA_HOME"
++}
++
++load_sdk() {
++    local candidate ndk
++    for candidate in "${ANDROID_HOME:-}" "$HOME/Library/Android/sdk" "$HOME/Android/Sdk"; do
++        [ -n "$candidate" ] && [ -d "$candidate" ] || continue
++        export ANDROID_HOME="$candidate"
++        ndk="$(catalog_version ndk)"
++        [ -d "$ANDROID_HOME/ndk/$ndk" ] \
++            || inconclusive "$ANDROID_HOME has no NDK $ndk" "sdkmanager --install 'ndk;$ndk'"
++        return
++    done
++    inconclusive "no Android SDK here" "android/CONTRIBUTING.md says what to install"
++}
++
++prepare() {
++    [ -f "$ANDROID_DIR/settings.gradle.kts" ] \
++        || inconclusive "$REPO_ROOT has no android/settings.gradle.kts" "make the tree from a newer main"
++    if ! command -v cargo > /dev/null 2>&1 && [ -f "$HOME/.cargo/env" ]; then
++        # shellcheck source=/dev/null
++        . "$HOME/.cargo/env"
++    fi
++    require_tool cargo
++    require_tool python3
++    load_java
++    load_sdk
++    if is_offline; then
++        export CARGO_NET_OFFLINE=true
++    fi
++}
++
++# Without the build cache, which would answer from what another checkout compiled.
++gradle() {
++    local options=(--console=plain --no-build-cache --init-script "$RERUN_SCRIPT")
++    is_offline && options+=(--offline)
++    [ -z "$JOBS" ] || options+=(--max-workers="$JOBS")
++    (cd "$ANDROID_DIR" && ./gradlew "${options[@]}" "$@")
++}
++
++# Known false failures. Each one presents as a code defect and is not one.
++diagnose_environment() {
++    local log="$1" found=1
++    if grep -q 'No space left on device' "$log" 2> /dev/null; then
++        note "cause: the disk is full. The core for a phone and for this computer takes several GB in the Cargo target folder."
++        found=0
++    fi
++    if grep -qE "Unable to update registry|failed to download|failed to fetch|Couldn't resolve host|UnknownHostException|No cached version of .* available for offline mode|Could not (GET|HEAD) 'https" "$log" 2> /dev/null; then
++        note "cause: Gradle or Cargo could not download a dependency."
++        found=0
++    fi
++    if grep -qE "the .* target may not be installed|can't
+```
+
+**File**: `.codex/agents/adversarial-reviewer.toml` (modified, +1/-1)
+```diff
+@@ -2,5 +2,5 @@ name = "adversarial_reviewer"
+ description = "Read-only owner-level reviewer for correctness, security, concurrency, regressions, and missing tests."
+ sandbox_mode = "read-only"
+ developer_instructions = """
+-Review the requested diff as a skeptical TablePro owner. Read AGENTS.md, the guide of the app the diff touches (apple/AGENTS.md, core/AGENTS.md, linux/AGENTS.md or windows/AGENTS.md), the matching .claude/rules files, the acceptance criteria, callers, and tests. Look for reachable data loss, security boundary failures, destructive operations, actor or cancellation bugs, ABI breaks, dialect drift, lifecycle regressions, and missing negative tests. Report only findings with priority, file:line, failure scenario, evidence, smallest valid fix, and test. Return No findings when nothing meets the bar. Do not edit, invoke Claude, invoke another reviewer, commit, push, or open a pull request.
++Review the requested diff as a skeptical TablePro owner. Read AGENTS.md, the guide of the app the diff touches (apple/AGENTS.md, core/AGENTS.md, linux/AGENTS.md, windows/AGENTS.md or android/AGENTS.md), the matching .claude/rules files, the acceptance criteria, callers, and tests. Look for reachable data loss, security boundary failures, destructive operations, actor or cancellation bugs, ABI breaks, dialect drift, lifecycle regressions, and missing negative tests. Report only findings with priority, file:line, failure scenario, evidence, smallest valid fix, and test. Return No findings when nothing meets the bar. Do not edit, invoke Claude, invoke another reviewer, commit, push, or open a pull request.
+ """
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5572** (2026-12-25): chore(release): move release/0.93 to main 7fe45f3450 for v0.93.0-beta.3 (@datlechin)
-- **PR #5571** (2026-12-25): chore(release): v0.92.1 (@datlechin)
-- **PR #5570** (2026-12-25): test(windows): four tests wait for the app instead of racing it (@datlechin)
-- **PR #5569** (2026-12-24): fix(macos): the footer leaves unsaved rows out of its range, and Generate Rows shows its whole preview (@datlechin)
-- **PR #5568** (2026-12-24): fix(macos): the database chooser works from the keyboard and goes back (@datlechin)
-- **PR #5567** (2026-12-24): fix(macos): Compare & Sync opens at its own size (@datlechin)
+- **PR #5729** (2026-12-28): fix(core-sync): rotate a team's key after a member recovers on a new computer (@datlechin)
+- **PR #5728** (2026-12-27): build(linux): use a field-offset that is not withdrawn (@datlechin)
+- **PR #5727** (2026-12-28): fix(core-sync): bring a removed team connection back with its question and edit, and without its old tunnel (@datlechin)
+- **PR #5726** (2026-12-27): test(apple): give the index fixtures a schema (@datlechin)
+- **PR #5725** (2026-12-28): ci(android): add the Android app's CI, verify.sh steps, guides and first decisions (@datlechin)
+- **PR #5724** (2026-12-27): feat(android): start the Android app on the shared core (@datlechin)
 
 ---
 
@@ -2768,31 +2794,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. macos): changing tabs keeps the sort, and the inspector has no white band
+## X. linux): show uptime and lock waits in Server Processes
 
 **RULE**:
-When implementing operations in `.claude/rules/design.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TableProApp/TablePro. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `linux/changelog.d/5700.added.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TableProApp/TablePro. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `aa884cfd`: macos): changing tabs keeps the sort, and the inspector has no white band. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `23f302f6`: linux): show uptime and lock waits in Server Processes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/design.md`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `linux/changelog.d/5700.added.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-- **A bar over scrolling content goes in `SplitItemTopBar`**, and only on the window's own split view. On a nested split view AppKit draws an opaque band behind it, so stack the bar above the content there. In an inspector, pass `blendsIntoItem`, or the bar is a white band across its material.
+On PostgreSQL, Server Processes shows the uptime, and which sessions wait for a lock and whom they wait for.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-- **A bar over scrolling content goes in `SplitItemTopBar`**, and only on the window's own split view. On a nested split view AppKit draws an opaque band behind it, so stack the bar above the content there.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `aa884cfd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `23f302f6` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

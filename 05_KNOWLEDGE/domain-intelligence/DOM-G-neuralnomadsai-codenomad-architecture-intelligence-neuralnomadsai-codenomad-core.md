@@ -4,24 +4,24 @@
 {
   "source_repository": "NeuralNomadsAI/CodeNomad",
   "source_url": "https://github.com/NeuralNomadsAI/CodeNomad",
-  "source_version": "f3c13072",
+  "source_version": "2e67b257",
   "license": "MIT",
-  "timestamp": "2026-12-22T23:57:01.267Z",
+  "timestamp": "2026-12-28T07:33:03.907Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-neuralnomadsai-codenomad",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NeuralNomadsAI/CodeNomad](https://github.com/NeuralNomadsAI/CodeNomad) (Revision: `f3c13072`).  
-> **License**: MIT | **Timestamp**: `2026-12-22T23:57:01.267Z`  
+> **Provenance**: Harvested from [NeuralNomadsAI/CodeNomad](https://github.com/NeuralNomadsAI/CodeNomad) (Revision: `2e67b257`).  
+> **License**: MIT | **Timestamp**: `2026-12-28T07:33:03.907Z`  
 > **Learning ID**: `learn-github-neuralnomadsai-codenomad`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 73%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NeuralNomadsAI/CodeNomad:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NeuralNomadsAI/CodeNomad](https://github.com/NeuralNomadsAI/CodeNomad))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T23:56:58.874Z  
+> **Harvest Timestamp**: 2026-12-28T07:33:00.691Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The Native Rust OpenCode Client for Developers
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 2723 stars
+- **Stars / Engagement**: 2741 stars
 
 ---
 
@@ -215,13 +215,7 @@ impl super::MapHeader {
             project: self.root.project.clone(),
             canonical: self.root.project_canonical.clone(),
             coordinator: self.root.coordinator_session_id.clone(),
-            coordinator_location: self.coordinator.as_ref().and_then(|actor| {
-                let location = &actor["location"];
-                Some((
-                    location["directory"].as_str()?.into(),
-                    location["workspaceID"].as_str().map(str::to_owned),
-                ))
-            }),
+            coordinator_location: self.directory.clone().map(|directory| (directory, None)),
         }
     }
 }
@@ -347,7 +341,11 @@ mod tests {
             project: "proj_1".into(),
             canonical: "/repo".into(),
             coordinator: "ses_root".into(),
-            coordinator_location: S
+            coordinator_location: Some(("/repo".into(), None)),
+        };
+        for (expected, revision) in [(3, 8), (5, 11)] {
+            let request = LifecycleRequest::new(LifecycleAction::Start, expected, false).unwrap();
+            let body = json!({"mi
 ```
 
 ### Core Architecture Module: `crates/codenomad-client/src/stream/catalogue/queue.rs`
@@ -448,6 +446,374 @@ fn workspace_event_bytes(event: &WorkspaceEvent) -> usize {
     }
 }
 
+```
+
+### Core Architecture Module: `crates/codenomad-desktop-webview/page/engine-cases.ts`
+```
+/** Parity cases of the page engine for its Rust port in the Tauri host (`engine.cases.json`, written by
+ * `scripts/build-page-function-registry.ts`, checked by driver.test.ts): outlines, key chords and the exact
+ * operation sequence each action sends to a scripted page, checkpoints included. */
+import { readFileSync } from "node:fs"
+import { bindRefs, performAction } from "./actions"
+import { operationDriver } from "./driver"
+import { keyChord } from "./keys"
+import type { RefAction } from "./parse"
+import type { PageOperation, SemanticNode } from "./protocol"
+import { semanticTree, snapshotTree } from "./semantic-tree"
+import { renderSnapshot, type AxNode, type SnapshotOptions } from "./snapshot"
+
+type Spec = [role: string, name?: string, extra?: Record<string, unknown>, children?: Spec[]]
+function tree(spec: Spec): AxNode[] {
+  const nodes: AxNode[] = []
+  let next = 0
+  const add = ([role, name, extra = {}, children = []]: Spec, parentId?: string): string => {
+    const nodeId = `n${++next}`
+    const { props, ...rest } = extra as { props?: Record<string, unknown> }
+    const node: AxNode = { nodeId, ...(parentId ? { parentId } : {}), backendDOMNodeId: next, role: { value: role },
+      ...(name !== undefined ? { name: { value: name } } : {}),
+      ...(props ? { properties: Object.entries(props).map(([key, value]) => ({ name: key, value: { value } })) } : {}), ...rest }
+    nodes.push(node)
+    node.childIds = children.map(child => add(child, nodeId))
+    return nodeId
+  }
+  add(spec)
+  return nodes
+}
+
+function pages(): Record<string, AxNode[]> {
+  let seed = 11
+  const random = () => (seed = (seed * 1_103_515_245 + 12_345) % 2_147_483_648) / 2_147_483_648
+  const grow = (depth: number): Spec => [["group", "button", "region", "list", "listitem"][Math.floor(random() * 5)],
+    `Node ${Math.floor(random() * 1e6)} `.repeat(1 + Math.floor(random() * 3)), random() < 0.2 ? { props: { focusable: true, expanded: random() < 0.5 } } : {},
+    depth > 4 ? [] : Array.from({ length: Math.floor(random() * 6) }, () => grow(depth + 1))]
+  return {
+    fixture: JSON.parse(readFileSync(new URL("./driver.fixture.json", import.meta.url), "utf8")),
+    form: tree(["RootWebArea", "", { props: { focusable: true } }, [["none", "", { ignored: true }, [["main", "", {}, [
+      ["LabelText", "", {}, [["StaticText", "Title ", {}, [["InlineTextBox", "Title "]]],
+        ["textbox", "Title ", { value: { value: "Prefilled" }, props: { focusable: true, editable: "plaintext" } }, [["generic", "", { props: { editable: "plaintext" } }, [["StaticText", "Prefilled"]]]]]]],
+      ["combobox", "Scenario ", { value: { value: "Wayfinder" }, props: { focusable: true, expanded: false } }, [["MenuListPopup", "", {}, [
+        ["option", "Flexible mission", { props: { selected: false } }], ["option", "Wayfinder", { props: { selected: true } }], ["option", "Debugging", { props: { disabled: true } }]]]]],
+      ["generic", "Notes", { value: { value: "Old notes" }, props: { focusable: true, editable: "richtext" } }, [["StaticText", "Old notes"]]],
+      ["list", "", {}, [["listitem", "", { props: { level: 1 } }, [["ListMarker", " "], ["StaticText", "Session A"], ["button", "X", { description: { value: "Delete session" } }, [["StaticText", "X"]]]]]]],
+      ["checkbox", "Remember", { props: { checked: "true", required: true, invalid: "true" } }], ["switch", "Dark", { props: { checked: false, pressed: "mixed" } }],
+      ["slider", "Volume", { value: { value: 55.5 } }], ["heading", "Plans", { props: { level: 2 } }], ["link", "Docs   page", { props: { url: "https://example.test/" + "x".repeat(130) } }],
+      ["region", "Mission editor", {}, [["paragraph", "", {}, [["StaticText", "Mission"]]]]],
+      ["button", "Agent : Aucun", {}, [["StaticText", "Agent :"], ["StaticText", "Aucun"]]], ["image", ""], ["img", "Logo"],
+      ["textbox", "É" + "é".repeat(130), { value: { value: "😀 emoji" } }], ["button", "Save", { description: { value: "save" }, props: { disabled: true, busy: "true" } }],
+    ]]]]]]),
+    transcript: tree(["RootWebArea", "", {}, [["toolbar", "Conversation", {}, [["button", "Search"], ["button", "Stop"]]],
+      ["log", "Transcript", {}, Array.from({ length: 300 }, (_, index) => ["article", `Message ${index}`, {}, [["paragraph", "", {}, [["StaticText", `Body of message ${index} `.repeat(4)]]]]] as Spec)],
+      ["form", "Composer", {}, [["textbox", "Message", { value: { value: "Draft" } }], ["button", "Send"]]]]]),
+    random: tree(["RootWebArea", "", {}, Array.from({ length: 6 }, () => grow(0))]),
+    empty: tree(["RootWebArea", "", {}, [["generic", ""]]]),
+  }
+}
+
+const SNAPSHOTS: Array<[string, SnapshotOptions]> = [["fixture", {}], ["fixture", { query: "plan" }], ["fixture", { rootBackendNodeId: 14 }], ["fixture", { budget: 200 }],
+  ["form", {}], ["form", { query: "SESSION" }], ["form", { query: "listitem" }], ["form", { query: "55.5" }], ["form", { query: "missing" }], ["form", { budget: 300 }],
+  ["form", { rootBackendNodeId: 22 }], ["transcript", { budget: 4_000 }], ["transcript", { budget: 200 }], ["transcript", {}], ["random", { budget: 200 }],
+  ["random", { budget: 1_000 }], ["random", { budget: 5_000 }], ["random", {}], ["empty", {}], ["random", { budget: 600, query: "node" }]]
+
+const CHORDS = ["a", "A", "Enter", "Space", "space", "Escape", "esc", "arrowdown", "F5", "f12", "/", "?", "Control+Shift+K", "Shift+Tab", "Shift+a",
+  "Mod+k", "ctrl+cmd+alt+x", "+", "Alt+0", "Shift+1", "Hyper+Q", "Enterr", "Control+", "é", "Shift++", "x".repeat(65), " Control + k "]
+
+/** A scripted page over the fixture's nodes: boxes per node, an overlay over node 13, select failures. */
+function scripted(nodes: SemanticNode[], log: unknown[]) {
+  const box = (node: number) => node === 14 ? undefined : { x: 20 + (node % 7) * 100, y: 40 + node * 20, w: 80, h: 16 }
+  return async (operation: PageOperation): Promise<Record<string, unknown>> => {
+    log.push(operation)
+    switch (operation.op) {
+      case "tree": return { nodes }
+      case "resolve": if (operation.node === 999) throw new Error("No node with given id"); return { handle: `h${operation.node}` }
+      case "geometry": { const b = box(operation.node); return { quads: b ? [[b.x, b.y, b.x + b.w, b.y, b.x + b.w, b.y + b.h, b.x, b.y + b.h]] : [] } }
+      case "viewport": return { width: 800, height: 600 }
+      case "hit-test": { const node = [10, 11, 12, 13, 15, 16].find(id => { const b = box(id)!; return operation.x >= b.x && operation.x < b.x + b.w && operation.y >= b.y && operation.y < b.y + b.h })
+        return node === 13 ? { node: 11 } : node === undefined ? {} : { node } }
+      case "call": {
+        const handle = operation.handle
+        switch (operation.function) {
+          case "option-click": return handle === "h15" ? { value: ["Pro"] } : handle === "h14" ? { exception: "Error: codenomad:is-select\n    at <anonymous>" } : { value: null }
+          case "field": return { handle: `f${handle}` }
+          case "prepare": return handle === "fh16" ? { value: "append" } : handle === "fh10" ? { exception: "Error: codenomad:not-text" } : { value: "insert" }
+          case "read-value": return { value: "typed" }
+          case "select": return handle === "h13" ? { exception: "Error: codenomad:no-option:Gold" } : { value: ["Pro"] }
+          case "receives": return { value: 'div "Overlay"' }
+          case "describe": return { value: 'textbox "Name"' }
+          case "active-element": return { handle: "active" }
+          case "document-root": return { handle: "document" }
+          case "contains": return { value: (operation.args[0] as string) === "Save" }
+          case "input-acceptance": return { value: { inputDelayMs: 0 } }
+          case "mark-input": return { value: 1_700_000_000.5 }
+          case "unmark-input": return { value: true }
+          case "focus": return handle === "h10" ? { exception: "Error: codenomad:unfocusable" } : { value: null }
+          default: return { value: null }
+        }
+      }
+      default: return {}
+    }
+  }
+}
+
+const ACTIONS: RefAction[] = [
+  { action: "click", ref: "e11" }, { action: "click", ref: "e11", button: "right" }, { action: "click", ref: "e14" }, { action: "click", ref: "e15" },
+  { action: "click", ref: "e13" }, { action: "click", ref: "e999" }, { action: "type", ref: "e12", text: "abc", clear: true },
+  { action: "type", ref: "e12", text: "", clear: true }, { action: "type", ref: "e16", text: "7", clear: false }, { action: "type", ref: "e10", text: "x", clear: true },
+  { action: "select", ref: "e14", values: ["Pro"] }, { action: "select", ref: "e13", values: ["Gold"] }, { action: "hover", ref: "e12" }, { action: "hover", ref: "e14" },
+  { action: "drag", ref: "e11", to: "e12" }, { action: "scroll", direction: "down", amount: 300 }, { action: "scroll", ref: "e12", direction: "left", amount: 40 },
+  { action: "press", key: "Control+K" }, { action: "press", key: "Enter", ref: "e12" }, { action: "press", key: "a", ref: "e10" },
+  { action: "wait", text: "Save", gone: false, timeout: 0 }, { action: "wait", text: "Save", gone: true, timeout: 0 }, { action: "wait", text: "Other", gone: false, timeout: 0 },
+]
+
+export async function engineCases() {
+  const all = pages()
+  const snapshots = SNAPSHOTS.map(([page, options]) => {
+    const nodes = semanticTree(all[page])
+    try {
+      const { text, collapsed } = renderSnapshot(snapshotTree(nodes), id => `e${id}`, options)
+      return { page, options, text, collapsed }
+    } catch (error) { return { page, options, error: (error as Error).message } }
+  })
+  const keys = CHORDS.flatMap(chord => (["win32", "darwin"] as const).map(platform => {
+    try { return { chord, platform, events: keyChord(chord, platform) } } catch (error) { return { chord, platform, error: (error as Error).message } }
+  }))
+  const nodes = semanticTree(all.fixture)
+  const actions = []
+  for (const mark of [true, false]) for (const action of ACTIONS) {
+    const log: unknown[] = []
+    const send = scripted(nodes, log)
+
+```
+
+### Core Architecture Module: `crates/codenomad-desktop-webview/src/apple_impl/lifecycle.rs`
+```
+//! `WKWebView` creation, reparenting, geometry, profile, visibility, and teardown.
+#[cfg(target_os = "macos")]
+use super::support::appkit_frame_for_bounds;
+use super::{
+    Inner, PlatformWebView, WKWebView,
+    delegate::RuneWebViewDelegate,
+    support::{ObservedLocation, build_ns_cookie, load_url_on_webview, select_data_store},
+};
+use crate::{
+    Bounds, CreateConfig, ParentWindow, ViewKind, Wake, WebViewError, WebViewEvent, extract_origin,
+};
+use block2::RcBlock;
+use objc2::{rc::Retained, runtime::ProtocolObject};
+#[cfg(target_os = "macos")]
+use objc2_app_kit::NSView;
+use objc2_core_foundation::{CGPoint, CGRect, CGSize};
+use objc2_foundation::{MainThreadMarker, NSHTTPCookie, NSString, ns_string};
+use objc2_web_kit::{
+    WKContentWorld, WKNavigationDelegate, WKUIDelegate, WKUserScript, WKUserScriptInjectionTime,
+    WKWebViewConfiguration,
+};
+#[cfg(target_os = "macos")]
+use std::ptr::NonNull;
+use std::{
+    cell::{Cell, RefCell},
+    collections::VecDeque,
+    rc::Rc,
+};
+
+/// Android's restricted views have no long-press menu.
+#[cfg(target_os = "ios")]
+const NO_LONG_PRESS_MENU: &str = "(() => {
+    const off = () => document.documentElement?.style?.setProperty('-webkit-touch-callout', 'none')
+    off()
+    document.addEventListener('DOMContentLoaded', off)
+})()";
+
+impl PlatformWebView {
+    pub(crate) fn create(config: CreateConfig, wake: Wake) -> Result<Self, WebViewError> {
+        let mtm = MainThreadMarker::new().ok_or(WebViewError::RuntimeInitFailed)?;
+        #[cfg(target_os = "macos")]
+        let parent_ptr = {
+            let ParentWindow::AppKit(ns_view_ptr) = config.parent else {
+                return Err(WebViewError::InvalidWindowHandle);
+            };
+            NonNull::new(ns_view_ptr as *mut NSView).ok_or(WebViewError::InvalidWindowHandle)?
+        };
+        #[cfg(target_os = "ios")]
+        let ParentWindow::UiKit = config.parent else {
+            return Err(WebViewError::InvalidWindowHandle);
+        };
+
+        let initial_origin = extract_origin(&config.initial_url);
+        let allowed_sidecar_scope = config
+            .allowed_path_prefix
+            .and_then(|prefix| initial_origin.clone().map(|origin| (origin, prefix)));
+
+        let cookies: Vec<Retained<NSHTTPCookie>> = config
+            .initial_cookies
+            .iter()
+            .filter_map(build_ns_cookie)
+            .collect();
+
+        let inner = Rc::new(RefCell::new(Inner {
+            kind: config.kind,
+            #[cfg(target_os = "macos")]
+            direct: config.kind == ViewKind::WebPreview
+                && !config.restricted
+                && allowed_sidecar_scope.is_none(),
+            disposed: false,
+            allow_next_offline_load: false,
+            allowed_sidecar_scope,
+            current_origin: initial_origin,
+            navigation: None,
+            pending_initial_url: Some(config.initial_url.clone()),
+            cookies_pending: cookies.len(),
+            last_frame: None,
+            last_visible: Some(false),
+            events: VecDeque::new(),
+            #[cfg(target_os = "macos")]
+            popups: Vec::new(),
+            #[cfg(target_os = "macos")]
+            file_panel: None,
+            #[cfg(target_os = "macos")]
+            agent_activation: Rc::default(),
+            #[cfg(target_os = "ios")]
+            shows_page: false,
+            #[cfg(target_os = "ios")]
+            requested_url: config.initial_url.clone(),
+            #[cfg(target_os = "ios")]
+            dialog: None,
+            #[cfg(target_os = "ios")]
+            seeded_cookies: (config.kind == ViewKind::SideCar)
+                .then(|| cookies.clone())
+                .unwrap_or_default(),
+            #[cfg(target_os = "ios")]
+            restricted: config.restricted,
+            #[cfg(target_os = "ios")]
+            relay_prefix: None,
+            #[cfg(target_os = "ios")]
+            logical_origin: None,
+            #[cfg(target_os = "ios")]
+            popup: None,
+            #[cfg(target_os = "ios")]
+            opener: std::rc::Weak::new(),
+            wake,
+        }));
+
+        // Remote previews behave like local ones; only offline documents stay locked down.
+        let locked = config.restricted && config.kind == ViewKind::OfflineHtml;
+        let store = select_data_store(config.kind, config.data_store_identifier, mtm);
+        let wk_config = unsafe { WKWebViewConfiguration::new(mtm) };
+        unsafe {
+            wk_config.setWebsiteDataStore(&store);
+            #[cfg(target_os = "ios")]
+            if config.restricted {
+                let script = WKUserScript::initWithSource_injectionTime_forMainFrameOnly(
+                    mtm.alloc(),
+                    &NSString::from_str(NO_LONG_PRESS_MENU),
+                    WKUserScriptInjectionTime::AtDocumentStart,
+                    false,
+                );
+                wk_config.userContentController().addUserScript(&script);
+            }
+            // Ordinary links stay in the view; a popup shares this configuration.
+            #[cfg(target_os = "ios")]
+            if config.kind == ViewKind::WebPreview {
+                let script = WKUserScript::initWithSource_injectionTime_forMainFrameOnly(
+                    mtm.alloc(),
+                    &NSString::from_str(include_str!("../page_js/tab.js")),
+                    WKUserScriptInjectionTime::AtDocumentStart,
+                    true,
+                );
+                wk_config.userContentController().addUserScript(&script);
+            }
+            if config.kind == ViewKind::WebPreview {
+                // The controller retains the script and its isolated world for this view.
+                let world = WKContentWorld::worldWithName(ns_string!("codenomad-browser"), mtm);
+                let script =
+                    WKUserScript::initWithSource_injectionTime_forMainFrameOnly_inContentWorld(
+                        mtm.alloc::<WKUserScript>(),
+                        &NSString::from_str(crate::webkit_history::SCRIPT),
+                        WKUserScriptInjectionTime::AtDocumentStart,
+                        false,
+                        &world,
+                    );
+                wk_config.userContentController().addUserScript(&script);
+            }
+            #[cfg(target_os = "macos")]
+            if inner.borrow().direct {
+                let script = WKUserScript::initWithSource_injectionTime_forMainFrameOnly(
+                    mtm.alloc(),
+                    &NSString::from_str(include_str!("../webkit-popup.js")),
+                    WKUserScriptInjectionTime::AtDocumentStart,
+                    false,
+                );
+                wk_config.userContentController().addUserScript(&script);
+            }
+            let prefs = wk_config.preferences();
+            #[allow(deprecated)]
+            prefs.setJavaScriptCanOpenWindowsAutomatically(
+                // Android opens a window only on a user gesture.
+                cfg!(target_os = "macos") && !config.restricted && config.kind == ViewKind::SideCar,
+            );
+        }
+
+        let [width, height] = config.initial_mobile.unwrap_or([1, 1]).map(f64::from);
+        let initial_frame = CGRect::new(CGPoint::new(0.0, 0.0), CGSize::new(width, height));
+        let webview = unsafe {
+            WKWebView::initWithFrame_configuration(
+                mtm.alloc::<WKWebView>(),
+                initial_frame,
+                &wk_config,
+            )
+        };
+
+        let delegate = RuneWebViewDelegate::new(Rc::downgrade(&inner), mtm);
+        unsafe {
+            webview.setHidden(true);
+            #[cfg(target_os = "macos")]
+            if config.initial_mobile.is_some() {
+                webview
+                    .setCustomUserAgent(Some(&NSString::from_str(crate::WEBKIT_MOBILE_USER_AGENT)));
+            }
+            // The swipe stands in for Android's system Back.
+            webview.setAllowsBackForwardNavigationGestures(cfg!(target_os = "ios") && !locked);
+            if locked || (cfg!(target_os = "ios") && config.restricted) {
+                webview.setAllowsLinkPreview(false);
+            }
+            let nav_proto: &ProtocolObject<dyn WKNavigationDelegate> =
+                ProtocolObject::from_ref(&*delegate);
+            let ui_proto: &ProtocolObject<dyn WKUIDelegate> = ProtocolObject::from_ref(&*delegate);
+            webview.setNavigationDelegate(Some(nav_proto));
+            webview.setUIDelegate(Some(ui_proto));
+            // SAFETY: `parent_ptr` comes from Rune's live `AppKitWindowHandle::ns_view` on main thread.
+            #[cfg(target_os = "macos")]
+            parent_ptr.as_ref().addSubview(&webview);
+        }
+        #[cfg(target_os = "ios")]
+        let parent = super::ios::parent().ok_or(WebViewError::InvalidWindowHandle)?;
+
+        if cookies.is_empty() {
+            if let Ok(mut guard) = inner.try_borrow_mut() {
+                guard.pending_initial_url = None;
+            }
+            if config.kind != ViewKind::OfflineHtml {
+                load_url_on_webview(&webview, &config.initial_url)?;
+            }
+        } else {
+            let cookie_store = unsafe { store.httpCookieStore() };
+            let remaining = Rc::new(Cell::new(cookies.len()));
+            for cookie in cookies {
+                let rem = Rc::clone(&remaining);
+                let weak_inner = Rc::downgrade(&inner);
+                let webview_ref = webview.clone();
+                let block = RcBlock::new(move || {
+                    let left = rem.get().saturating_sub(1);
+                    rem.set(left);
+                    if left == 0
+                        && let Some(inner_rc) = weak_inner.upgrade()
+                    {
+                        let url_to_load = inner_rc.try_borrow_mut().ok().and_then(|mut guard| {
+                            guard.cookies_pending = 0;
+                            if guard.disposed {
+                                None
+                            } else {
+                                guard.pending_initial_url.take()
+          
 ```
 
 ### Core Architecture Module: `crates/codenomad-desktop-webview/src/linux_impl/lifecycle.rs`
@@ -615,6 +981,7 @@ impl PlatformWebView {
             disposed: false,
             allow_next_offline_load: false,
             load_failed: false,
+            agent_activation: Rc::default(),
             history_flags: (false, false),
             popup_pump: Rc::default(),
             allowed_sidecar_scope,
@@ -684,253 +1051,7 @@ impl PlatformWebView {
             mobile: config.initial_mobile,
             inner,
             webview: Some(webview),
-            x11: Some(X11Host {
-                xlib,
-               
-```
-
-### Core Architecture Module: `crates/codenomad-desktop-webview/src/macos_impl/lifecycle.rs`
-```
-//! macOS `WKWebView` creation, reparenting, geometry, profile, visibility, and teardown.
-use super::{
-    Inner, PlatformWebView,
-    delegate::RuneWebViewDelegate,
-    support::{
-        ObservedLocation, appkit_frame_for_bounds, build_ns_cookie, load_url_on_webview,
-        select_data_store,
-    },
-};
-use crate::{
-    Bounds, CreateConfig, ParentWindow, ViewKind, Wake, WebViewError, WebViewEvent, extract_origin,
-};
-use block2::RcBlock;
-use objc2::{rc::Retained, runtime::ProtocolObject};
-use objc2_app_kit::NSView;
-use objc2_core_foundation::{CGPoint, CGRect, CGSize};
-use objc2_foundation::{MainThreadMarker, NSHTTPCookie, NSString, ns_string};
-use objc2_web_kit::{
-    WKContentWorld, WKNavigationDelegate, WKUIDelegate, WKUserScript, WKUserScriptInjectionTime,
-    WKWebView, WKWebViewConfiguration, WKWebsiteDataStore,
-};
-use std::{
-    cell::{Cell, RefCell},
-    collections::VecDeque,
-    ptr::NonNull,
-    rc::Rc,
-};
-
-impl PlatformWebView {
-    pub(crate) fn create(config: CreateConfig, wake: Wake) -> Result<Self, WebViewError> {
-        let mtm = MainThreadMarker::new().ok_or(WebViewError::RuntimeInitFailed)?;
-        let ParentWindow::AppKit(ns_view_ptr) = config.parent else {
-            return Err(WebViewError::InvalidWindowHandle);
-        };
-        let parent_ptr =
-            NonNull::new(ns_view_ptr as *mut NSView).ok_or(WebViewError::InvalidWindowHandle)?;
-
-        let initial_origin = extract_origin(&config.initial_url);
-        let allowed_sidecar_scope = config
-            .allowed_path_prefix
-            .and_then(|prefix| initial_origin.clone().map(|origin| (origin, prefix)));
-
-        let cookies: Vec<Retained<NSHTTPCookie>> = config
-            .initial_cookies
-            .iter()
-            .filter_map(build_ns_cookie)
-            .collect();
-
-        let inner = Rc::new(RefCell::new(Inner {
-            kind: config.kind,
-            direct: config.kind == ViewKind::WebPreview
-                && !config.restricted
-                && allowed_sidecar_scope.is_none(),
-            disposed: false,
-            allow_next_offline_load: false,
-            allowed_sidecar_scope,
-            current_origin: initial_origin,
-            navigation: None,
-            pending_initial_url: Some(config.initial_url.clone()),
-            cookies_pending: cookies.len(),
-            last_frame: None,
-            last_visible: Some(false),
-            events: VecDeque::new(),
-            popups: Vec::new(),
-            wake,
-        }));
-
-        // Remote previews behave like local ones; only offline documents stay locked down.
-        let locked = config.restricted && config.kind == ViewKind::OfflineHtml;
-        let store = select_data_store(config.kind, config.data_store_identifier, mtm);
-        let wk_config = unsafe { WKWebViewConfiguration::new(mtm) };
-        unsafe {
-            wk_config.setWebsiteDataStore(&store);
-            if config.kind == ViewKind::WebPreview {
-                // The controller retains the script and its isolated world for this view.
-                let world = WKContentWorld::worldWithName(ns_string!("codenomad-browser"), mtm);
-                let script =
-                    WKUserScript::initWithSource_injectionTime_forMainFrameOnly_inContentWorld(
-                        mtm.alloc::<WKUserScript>(),
-                        &NSString::from_str(crate::webkit_history::SCRIPT),
-                        WKUserScriptInjectionTime::AtDocumentStart,
-                        false,
-                        &world,
-                    );
-                let controller = wk_config.userContentController();
-                controller.addUserScript(&script);
-                if inner.borrow().direct {
-                    let script = WKUserScript::initWithSource_injectionTime_forMainFrameOnly(
-                        mtm.alloc(),
-                        &NSString::from_str(include_str!("../webkit-popup.js")),
-                        WKUserScriptInjectionTime::AtDocumentStart,
-                        false,
-                    );
-                    controller.addUserScript(&script);
-                }
-            }
-            let prefs = wk_config.preferences();
-            #[allow(deprecated)]
-            prefs.setJavaScriptCanOpenWindowsAutomatically(
-                !config.restricted && config.kind == ViewKind::SideCar,
-            );
-        }
-
-        let [width, height] = config.initial_mobile.unwrap_or([1, 1]).map(f64::from);
-        let initial_frame = CGRect::new(CGPoint::new(0.0, 0.0), CGSize::new(width, height));
-        let webview = unsafe {
-            WKWebView::initWithFrame_configuration(
-                mtm.alloc::<WKWebView>(),
-                initial_frame,
-                &wk_config,
-            )
-        };
-
-        let delegate = RuneWebViewDelegate::new(Rc::downgrade(&inner), mtm);
-        unsafe {
-            webview.setHidden(true);
-            if config.initial_mobile.is_some() {
-                webview
-                    .setCustomUserAgent(Some(&NSString::from_str(crate::WEBKIT_MOBILE_USER_AGENT)));
-            }
-            webview.setAllowsBackForwardNavigationGestures(false);
-            if locked {
-                webview.setAllowsLinkPreview(false);
-            }
-            let nav_proto: &ProtocolObject<dyn WKNavigationDelegate> =
-                ProtocolObject::from_ref(&*delegate);
-            let ui_proto: &ProtocolObject<dyn WKUIDelegate> = ProtocolObject::from_ref(&*delegate);
-            webview.setNavigationDelegate(Some(nav_proto));
-            webview.setUIDelegate(Some(ui_proto));
-            // SAFETY: `parent_ptr` comes from Rune's live `AppKitWindowHandle::ns_view` on main thread.
-            parent_ptr.as_ref().addSubview(&webview);
-        }
-
-        if cookies.is_empty() {
-            if let Ok(mut guard) = inner.try_borrow_mut() {
-                guard.pending_initial_url = None;
-            }
-            load_url_on_webview(&webview, &config.initial_url)?;
-        } else {
-            let cookie_store = unsafe { store.httpCookieStore() };
-            let remaining = Rc::new(Cell::new(cookies.len()));
-            for cookie in cookies {
-                let rem = Rc::clone(&remaining);
-                let weak_inner = Rc::downgrade(&inner);
-                let webview_ref = webview.clone();
-                let block = RcBlock::new(move || {
-                    let left = rem.get().saturating_sub(1);
-                    rem.set(left);
-                    if left == 0
-                        && let Some(inner_rc) = weak_inner.upgrade()
-                    {
-                        let url_to_load = inner_rc.try_borrow_mut().ok().and_then(|mut guard| {
-                            guard.cookies_pending = 0;
-                            if guard.disposed {
-                                None
-                            } else {
-                                guard.pending_initial_url.take()
-                            }
-                        });
-                        if let Some(url) = url_to_load {
-                            let _ = load_url_on_webview(&webview_ref, &url);
-                        }
-                    }
-                });
-                // SAFETY: `cookie_store` and `cookie` are valid main-thread ObjC objects.
-                unsafe {
-                    cookie_store.setCookie_completionHandler(&cookie, Some(&block));
-                }
-            }
-        }
-
-        if let Ok(mut guard) = inner.try_borrow_mut() {
-            guard.push_event(WebViewEvent::Ready);
-        }
-
-        Ok(Self {
-            mobile: config.initial_mobile,
-            observed_location: ObservedLocation::default(),
-            history: RefCell::default(),
-            inner,
-            webview: Some(webview),
-            _delegate: Some(delegate),
-            popup_window: None,
-        })
-    }
-
-    pub(crate) fn reparent(&mut self, parent: ParentWindow) -> Result<(), WebViewError> {
-        let _main = MainThreadMarker::new().ok_or(WebViewError::RuntimeInitFailed)?;
-        let ParentWindow::AppKit(address) = parent else {
-            return Err(WebViewError::InvalidWindowHandle);
-        };
-        let parent =
-            NonNull::new(address as *mut NSView).ok_or(WebViewError::InvalidWindowHandle)?;
-        let view = self
-            .webview
-            .as_ref()
-            .ok_or(WebViewError::RuntimeInitFailed)?;
-        // SAFETY: Rune supplies a live content view on the AppKit thread. Keep
-        // both the WKWebView and its old superview retained across the move.
-        unsafe {
-            let old = view.superview().ok_or(WebViewError::InvalidWindowHandle)?;
-            let destination = parent.as_ref();
-            destination.addSubview(view);
-            if !view
-                .superview()
-                .is_some_and(|v| std::ptr::eq(&*v, destination))
-            {
-                old.addSubview(view);
-                return Err(WebViewError::InvalidWindowHandle);
-            }
-        }
-        self.inner.borrow_mut().last_frame = None;
-        Ok(())
-    }
-
-    pub(crate) fn set_bounds(&mut self, bounds: Bounds, scale: f64) -> Result<(), WebViewError> {
-        let Some(webview) = self.webview.clone() else {
-            return Ok(());
-        };
-        let disposed = self.inner.try_borrow().map(|g| g.disposed).unwrap_or(true);
-        if disposed {
-            return Ok(());
-        }
-        // SAFETY: `webview` is a live main-thread `WKWebView`.
-        let Some(superview) = (unsafe { webview.superview() }) else {
-            return Ok(());
-        };
-        let (parent_height, is_flipped) = (superview.frame().size.height, superview.isFlipped());
-        let frame = appkit_frame_for_bounds(bounds, scale, parent_height, is_flipped);
-
-        let unchanged = self
-            .inner
-            .try_borrow()
-            .map(|g| g.last_frame == Some(frame))
-            .unwrap_or(false);
-        if unchanged {
-            return Ok(());
-        }
-        webview.setFrame(frame);
-        if let Ok(mut guard) =
+            x11: Some(X1
 ```
 
 ### Core Architecture Module: `crates/codenomad-desktop-webview/src/windows_impl/lifecycle.rs`
@@ -1073,6 +1194,45 @@ pub(super) fn apply_visible(inner: &Rc<RefCell<Inner>>, visible: bool) {
     }
 }
 
+impl PlatformWebView {
+    pub(crate) fn set_hidden_rendering(&self, active: bool) -> Result<(), WebViewError> {
+        let bounds = {
+            let state = self
+                .inner
+                .try_borrow()
+                .map_err(|_| WebViewError::RuntimeInitFailed)?;
+            if state.kind != ViewKind::WebPreview || state.is_disposed() {
+                return Ok(());
+            }
+            state.last_bounds
+        };
+        // A pending popup has its own unshown HWND, so its client bounds are safe.
+        if active && self.popup.is_none() {
+            let parked = Bounds {
+                x: -(Bounds::MAX_EXTENT as i32),
+                y: 0,
+                ..bounds.ok_or(WebViewError::InvalidBounds)?
+            };
+            // SetBounds commits to last_bounds only on success. Never unhide the
+            // controller at its old screen position if WebView2 refused the move.
+            apply_bounds(&self.inner, parked, 1.0);
+            if !self
+                .inner
+                .try_borrow()
+                .is_ok_and(|s| s.last_bounds == Some(parked))
+            {
+                return Err(WebViewError::InvalidBounds);
+            }
+        }
+        apply_visible(&self.inner, active);
+        self.inner
+            .try_borrow()
+            .is_ok_and(|s| s.last_visible == Some(active))
+            .then_some(())
+            .ok_or(WebViewError::RuntimeInitFailed)
+    }
+}
+
 pub(super) fn apply_load_html(inner: &Rc<RefCell<Inner>>, html: &str) -> Result<(), WebViewError> {
     if html.len() > MAX_OFFLINE_HTML_BYTES {
         return Err(WebViewError::NavigationFailed);
@@ -1144,12 +1304,14 @@ pub(super) fn start_environment(
     initial_mobile: Option<[u32; 2]>,
 ) -> Result<PlatformWebView, WebViewError> {
     let parent = HWND(parent_hwnd as *mut c_void);
+    super::focus::watch(parent);
     let user_data = storage_directory.to_string_lossy().into_owned();
     let user_data_wide = CoTaskMemPWSTR::from(user_data.as_str());
     let env_options: ICoreWebView2EnvironmentOptions = env::build_environment_options().into();
-    let in_private = inner
+    let (in_private, site_popups) = inner
         .try_borrow()
-        .is_ok_and(|g| g.kind == ViewKind::OfflineHtml);
+        .map(|g| (g.kind == ViewKind::OfflineHtml, g.site_popups()))
+        .map_err(|_| WebViewError::RuntimeInitFailed)?;
 
     let env_inner = Rc::clone(&inner);
     let env_disposed = Rc::clone(&disposed);
@@ -1178,43 +1340,7 @@ pub(super) fn start_environment(
                 guard.environment = Some(env.clone());
             }
 
-            let ctrl_inner = Rc::clone(&env_inner);
-            let ctrl_mobile = env_mobile.clone();
-            let ctrl_handler = CreateCoreWebView2ControllerCompletedHandler::create(Box::new(
-                move |hr, controller| {
-                    on_controller_created(
-                        &ctrl_inner,
-                        hr,
-                        controller,
-                        &ctrl_mobile,
-                        initial_mobile,
-                    );
-                    Ok(())
-                },
-            ));
-
-            // SAFETY: `env` is a live WebView2 environment and `parent` is the owning Rune HWND;
-            // no RefCell borrow is held across the COM call.
-            let created = if in_private
-                && let Ok(env10) = env.cast::<ICoreWebView2Environment10>()
-                && let Ok(options) = unsafe { env10.CreateCoreWebView2ControllerOptions() }
-            {
-                let _ = unsafe { options.SetIsInPrivateModeEnabled(true) };
-                unsafe {
-                    env10.CreateCoreWebView2ControllerWithOptions(parent, &options, &ctrl_handler)
-                }
-            } else {
-                unsafe { env.CreateCoreWebView2Controller(parent, &ctrl_handler) }
-            };
-            if created.is_err()
-                && let Ok(mut guard) = env_inner.try_borrow_mut()
-            {
-                guard.push_event(WebViewEvent::InitFailed(WebViewError::RuntimeInitFailed));
-            }
-            Ok(())
-        }));
-
-    // SAFETY: `user_data_wide` and `env_options` stay alive for the duratio
+            let ctrl_inner = Rc::clone(
 ```
 
 ### Core Architecture Module: `crates/rune-theme-codenomad/src/empty_state.rs`
@@ -1573,483 +1699,327 @@ try {
 
 ```
 
-### Core Architecture Module: `packages/opencode-plugins/src/automation/page/engine-cases.ts`
+### Core Architecture Module: `packages/rune-app/fixtures/launcher-worker-guard.mjs`
 ```
-/** Parity cases of the page engine for its Rust port in the Tauri host (`engine.cases.json`, written by
- * `scripts/build-page-function-registry.ts`, checked by driver.test.ts): outlines, key chords and the exact
- * operation sequence each action sends to a scripted page, checkpoints included. */
-import { readFileSync } from "node:fs"
-import { bindRefs, performAction } from "./actions"
-import { operationDriver } from "./driver"
-import { keyChord } from "./keys"
-import type { RefAction } from "./parse"
-import type { PageOperation, SemanticNode } from "./protocol"
-import { semanticTree, snapshotTree } from "./semantic-tree"
-import { renderSnapshot, type AxNode, type SnapshotOptions } from "./snapshot"
-
-type Spec = [role: string, name?: string, extra?: Record<string, unknown>, children?: Spec[]]
-function tree(spec: Spec): AxNode[] {
-  const nodes: AxNode[] = []
-  let next = 0
-  const add = ([role, name, extra = {}, children = []]: Spec, parentId?: string): string => {
-    const nodeId = `n${++next}`
-    const { props, ...rest } = extra as { props?: Record<string, unknown> }
-    const node: AxNode = { nodeId, ...(parentId ? { parentId } : {}), backendDOMNodeId: next, role: { value: role },
-      ...(name !== undefined ? { name: { value: name } } : {}),
-      ...(props ? { properties: Object.entries(props).map(([key, value]) => ({ name: key, value: { value } })) } : {}), ...rest }
-    nodes.push(node)
-    node.childIds = children.map(child => add(child, nodeId))
-    return nodeId
-  }
-  add(spec)
-  return nodes
+export function needsOwnedWindowsWorker(argv, platform = process.platform) {
+  if (platform !== 'win32' || argv.includes('--owned-mobile-worker')) return false
+  return argv.includes('--web-android')
+    || argv.includes('--web-mobile-more-actions')
+    || argv.includes('--web-mobile')
+    || argv.includes('--web-keyboard-viewport')
+    || argv.includes('--web-mobile-drawers')
+    || argv.includes('--web-subsessions')
 }
 
-function pages(): Record<string, AxNode[]> {
-  let seed = 11
-  const random = () => (seed = (seed * 1_103_515_245 + 12_345) % 2_147_483_648) / 2_147_483_648
-  const grow = (depth: number): Spec => [["group", "button", "region", "list", "listitem"][Math.floor(random() * 5)],
-    `Node ${Math.floor(random() * 1e6)} `.repeat(1 + Math.floor(random() * 3)), random() < 0.2 ? { props: { focusable: true, expanded: random() < 0.5 } } : {},
-    depth > 4 ? [] : Array.from({ length: Math.floor(random() * 6) }, () => grow(depth + 1))]
-  return {
-    fixture: JSON.parse(readFileSync(new URL("./driver.fixture.json", import.meta.url), "utf8")),
-    form: tree(["RootWebArea", "", { props: { focusable: true } }, [["none", "", { ignored: true }, [["main", "", {}, [
-      ["LabelText", "", {}, [["StaticText", "Title ", {}, [["InlineTextBox", "Title "]]],
-        ["textbox", "Title ", { value: { value: "Prefilled" }, props: { focusable: true, editable: "plaintext" } }, [["generic", "", { props: { editable: "plaintext" } }, [["StaticText", "Prefilled"]]]]]]],
-      ["combobox", "Scenario ", { value: { value: "Wayfinder" }, props: { focusable: true, expanded: false } }, [["MenuListPopup", "", {}, [
-        ["option", "Flexible mission", { props: { selected: false } }], ["option", "Wayfinder", { props: { selected: true } }], ["option", "Debugging", { props: { disabled: true } }]]]]],
-      ["generic", "Notes", { value: { value: "Old notes" }, props: { focusable: true, editable: "richtext" } }, [["StaticText", "Old notes"]]],
-      ["list", "", {}, [["listitem", "", { props: { level: 1 } }, [["ListMarker", " "], ["StaticText", "Session A"], ["button", "X", { description: { value: "Delete session" } }, [["StaticText", "X"]]]]]]],
-      ["checkbox", "Remember", { props: { checked: "true", required: true, invalid: "true" } }], ["switch", "Dark", { props: { checked: false, pressed: "mixed" } }],
-      ["slider", "Volume", { value: { value: 55.5 } }], ["heading", "Plans", { props: { level: 2 } }], ["link", "Docs   page", { props: { url: "https://example.test/" + "x".repeat(130) } }],
-      ["region", "Mission editor", {}, [["paragraph", "", {}, [["StaticText", "Mission"]]]]],
-      ["button", "Agent : Aucun", {}, [["StaticText", "Agent :"], ["StaticText", "Aucun"]]], ["image", ""], ["img", "Logo"],
-      ["textbox", "É" + "é".repeat(130), { value: { value: "😀 emoji" } }], ["button", "Save", { description: { value: "save" }, props: { disabled: true, busy: "true" } }],
-    ]]]]]]),
-    transcript: tree(["RootWebArea", "", {}, [["toolbar", "Conversation", {}, [["button", "Search"], ["button", "Stop"]]],
-      ["log", "Transcript", {}, Array.from({ length: 300 }, (_, index) => ["article", `Message ${index}`, {}, [["paragraph", "", {}, [["StaticText", `Body of message ${index} `.repeat(4)]]]]] as Spec)],
-      ["form", "Composer", {}, [["textbox", "Message", { value: { value: "Draft" } }], ["button", "Send"]]]]]),
-    random: tree(["RootWebArea", "", {}, Array.from({ length: 6 }, () => grow(0))]),
-    empty: tree(["RootWebArea", "", {}, [["generic", ""]]]),
-  }
+```
+
+### Core Architecture Module: `packages/rune-app/src/agent/worker.rs`
+```
+use super::{CatalogJob, Job, PendingJob, Result};
+#[cfg(test)]
+use crate::agent_api::Snapshot;
+use crate::{
+    agent_api::{Action, FormOwner},
+    backend::Backend,
+};
+use codenomad_client::{Receiver, Sender, bounded};
+
+pub struct Handle {
+    pub(super) connection: Option<codenomad_client::http::Http>,
+    pub(super) workspace_id: Option<String>,
+    pub(super) session_id: String,
+    pub(super) jobs: Sender<Job>,
+    pub(super) permissions: Sender<PendingJob>,
+    pub(super) permission_mutations: Option<Sender<PendingJob>>,
+    pub(super) forms: Sender<PendingJob>,
+    pub(super) session_forms: Option<Sender<u64>>,
+    pub(super) form_mutations: Option<Sender<PendingJob>>,
+    pub(super) catalog: Sender<CatalogJob>,
+    pub(super) stop: Sender<()>,
+    pub(super) results: Receiver<Result>,
 }
+#[cfg(test)]
+impl Handle {
+    pub(crate) fn test_with_jobs() -> (Self, Receiver<Job>, impl Fn(Snapshot, u64)) {
+        let (jobs_tx, jobs_rx) = bounded(8);
+        let (stop_tx, _) = bounded(1);
+        let (results_tx, results_rx) = bounded(1);
+        (
+            Self::test(jobs_tx, stop_tx, results_rx),
+            jobs_rx,
+            move |snapshot, generation| {
+                assert!(
+                    results_tx
+                        .try_send(Result::Act(true, snapshot, None, generation))
+                        .is_ok()
+                );
+            },
+        )
+    }
+    pub(crate) fn test_with_stop() -> (Self, Receiver<()>) {
+        let (jobs, _) = bounded(1);
+        let (stop, stop_rx) = bounded(2);
+        let (_, results) = bounded(1);
+        (Self::test(jobs, stop, results), stop_rx)
+    }
+    #[cfg(test)]
+    pub(crate) fn test_connected_for_session(session_id: &str) -> (Self, Box<dyn std::any::Any>) {
+        let (jobs, jobs_rx) = bounded(8);
+        let (permissions, perms_rx) = bounded(8);
+        let (forms, forms_rx) = bounded(8);
+        let (session_forms, session_forms_rx) = bounded(8);
+        let (catalog, catalog_rx) = bounded(8);
+        let (stop, stop_rx) = bounded(1);
+        let (results_tx, results) = bounded(4);
+        let handle = Self {
+            connection: None,
+            workspace_id: None,
+            session_id: session_id.to_owned(),
+            jobs,
+            permissions,
+            permission_mutations: None,
+            forms,
+            session_forms: Some(session_forms),
+            form_mutations: None,
+            catalog,
+            stop,
+            results,
+        };
+        (
+            handle,
+            Box::new((
+                jobs_rx,
+                perms_rx,
+                forms_rx,
+                session_forms_rx,
+                catalog_rx,
+                stop_rx,
+                results_tx,
+            )),
+        )
+    }
 
-const SNAPSHOTS: Array<[string, SnapshotOptions]> = [["fixture", {}], ["fixture", { query: "plan" }], ["fixture", { rootBackendNodeId: 14 }], ["fixture", { budget: 200 }],
-  ["form", {}], ["form", { query: "SESSION" }], ["form", { query: "listitem" }], ["form", { query: "55.5" }], ["form", { query: "missing" }], ["form", { budget: 300 }],
-  ["form", { rootBackendNodeId: 22 }], ["transcript", { budget: 4_000 }], ["transcript", { budget: 200 }], ["transcript", {}], ["random", { budget: 200 }],
-  ["random", { budget: 1_000 }], ["random", { budget: 5_000 }], ["random", {}], ["empty", {}], ["random", { budget: 600, query: "node" }]]
-
-const CHORDS = ["a", "A", "Enter", "Space", "space", "Escape", "esc", "arrowdown", "F5", "f12", "/", "?", "Control+Shift+K", "Shift+Tab", "Shift+a",
-  "Mod+k", "ctrl+cmd+alt+x", "+", "Alt+0", "Shift+1", "Hyper+Q", "Enterr", "Control+", "é", "Shift++", "x".repeat(65), " Control + k "]
-
-/** A scripted page over the fixture's nodes: boxes per node, an overlay over node 13, select failures. */
-function scripted(nodes: SemanticNode[], log: unknown[]) {
-  const box = (node: number) => node === 14 ? undefined : { x: 20 + (node % 7) * 100, y: 40 + node * 20, w: 80, h: 16 }
-  return async (operation: PageOperation): Promise<Record<string, unknown>> => {
-    log.push(operation)
-    switch (operation.op) {
-      case "tree": return { nodes }
-      case "resolve": if (operation.node === 999) throw new Error("No node with given id"); return { handle: `h${operation.node}` }
-      case "geometry": { const b = box(operation.node); return { quads: b ? [[b.x, b.y, b.x + b.w, b.y, b.x + b.w, b.y + b.h, b.x, b.y + b.h]] : [] } }
-      case "viewport": return { width: 800, height: 600 }
-      case "hit-test": { const node = [10, 11, 12, 13, 15, 16].find(id => { const b = box(id)!; return operation.x >= b.x && operation.x < b.x + b.w && operation.y >= b.y && operation.y < b.y + b.h })
-        return node === 13 ? { node: 11 } : node === undefined ? {} : { node } }
-      case "call": {
-        const handle = operation.handle
-        switch (operation.function) {
-          case "option-click": return handle === "h15" ? { value: ["Pro"] } : handle === "h14" ? { exception: "Error: codenomad:is-select\n    at <anonymous>" } : { value: null }
-          case "field": return { handle: `f${handle}` }
-          case "prepare": return handle === "fh16" ? { value: "append" } : handle === "fh10" ? { exception: "Error: codenomad:not-text" } : { value: "insert" }
-          case "read-value": return { value: "typed" }
-          case "select": return handle === "h13" ? { exception: "Error: codenomad:no-option:Gold" } : { value: ["Pro"] }
-          case "receives": return { value: 'div "Overlay"' }
-          case "describe": return { value: 'textbox "Name"' }
-          case "active-element": return { handle: "active" }
-          case "document-root": return { handle: "document" }
-          case "contains": return { value: (operation.args[0] as string) === "Save" }
-          case "input-acceptance": return { value: { inputDelayMs: 0 } }
-          case "mark-input": return { value: 1_700_000_000.5 }
-          case "unmark-input": return { value: true }
-          case "focus": return handle === "h10" ? { exception: "Error: codenomad:unfocusable" } : { value: null }
-          default: return { value: null }
+    #[cfg(test)]
+    pub(crate) fn test_for_session(session_id: &str) -> Self {
+        let (jobs, _) = bounded(1);
+        let (stop, _) = bounded(1);
+        let (_, results) = bounded(1);
+        let mut handle = Self::test(jobs, stop, results);
+        handle.session_id = session_id.to_owned();
+        handle
+    }
+    pub(super) fn test(jobs: Sender<Job>, stop: Sender<()>, results: Receiver<Result>) -> Self {
+        let (permissions, _) = bounded(1);
+        let (forms, _) = bounded(1);
+        let (catalog, _) = bounded(1);
+        Self {
+            connection: None,
+            workspace_id: None,
+            session_id: String::new(),
+            jobs,
+            permissions,
+            permission_mutations: None,
+            forms,
+            session_forms: None,
+            form_mutations: None,
+            catalog,
+            stop,
+            results,
         }
-      }
-      default: return {}
     }
-  }
 }
-
-const ACTIONS: RefAction[] = [
-  { action: "click", ref: "e11" }, { action: "click", ref: "e11", button: "right" }, { action: "click", ref: "e14" }, { action: "click", ref: "e15" },
-  { action: "click", ref: "e13" }, { action: "click", ref: "e999" }, { action: "type", ref: "e12", text: "abc", clear: true },
-  { action: "type", ref: "e12", text: "", clear: true }, { action: "type", ref: "e16", text: "7", clear: false }, { action: "type", ref: "e10", text: "x", clear: true },
-  { action: "select", ref: "e14", values: ["Pro"] }, { action: "select", ref: "e13", values: ["Gold"] }, { action: "hover", ref: "e12" }, { action: "hover", ref: "e14" },
-  { action: "drag", ref: "e11", to: "e12" }, { action: "scroll", direction: "down", amount: 300 }, { action: "scroll", ref: "e12", direction: "left", amount: 40 },
-  { action: "press", key: "Control+K" }, { action: "press", key: "Enter", ref: "e12" }, { action: "press", key: "a", ref: "e10" },
-  { action: "wait", text: "Save", gone: false, timeout: 0 }, { action: "wait", text: "Save", gone: true, timeout: 0 }, { action: "wait", text: "Other", gone: false, timeout: 0 },
-]
-
-export async function engineCases() {
-  const all = pages()
-  const snapshots = SNAPSHOTS.map(([page, options]) => {
-    const nodes = semanticTree(all[page])
-    try {
-      const { text, collapsed } = renderSnapshot(snapshotTree(nodes), id => `e${id}`, options)
-      return { page, options, text, collapsed }
-    } catch (error) { return { page, options, error: (error as Error).message } }
-  })
-  const keys = CHORDS.flatMap(chord => (["win32", "darwin"] as const).map(platform => {
-    try { return { chord, platform, events: keyChord(chord, platform) } } catch (error) { return { chord, platform, error: (error as Error).message } }
-  }))
-  const nodes = semanticTree(all.fixture)
-  const actions = []
-  for (const mark of [true, false]) for (const action of ACTIONS) {
-    const log: unknown[] = []
-    const send = scripted(nodes, log)
-
-```
-
-### Core Architecture Module: `packages/opencode-plugins/src/missions-v3/autonomy-state.ts`
-```
-import { SessionMessage } from "@opencode/schema/session-message"
-import { chargedState, matchesUsage, type UsageReceipt } from "./budget-attribution"
-import { deliveryOwner, pendingText, sameDeliveryOwner, type DeliveryOwner } from "./delivery-decision"
-import { hubSlot } from "./runtime-hub"
-import { activeRun, type Autonomy, type MissionDocV3 } from "./schema"
-
-export { activeRun, deliveryOwner, pendingText, sameDeliveryOwner, type DeliveryOwner }
-
-export const STALLED_PASS_SUMMARY = "Stopped after five turns without task progress"
-export const ERROR_PASS_SUMMARY = "Coordinator execution failed"
-export const DELIVERY_PASS_SUMMARY = "The continuation could not be delivered to the coordinator conversation"
-export const QUOTA_PASS_SUMMARY = "Provider quota retries exhausted"
-export const INACTIVITY_PASS_SUMMARY = "Coordinator execution timed out for inactivity"
-
-export type ExecutionEvent = "interrupt" | "inactivity" | "quota" | "error"
-
-// The lifecycle lock serializes Locations, but a successful native enqueue
-// can outlive both storage attempts and the Location that sent it.
-export type TurnIdentity = DeliveryOwner & {
-  runID?: string
-  before: Pick<Autonomy, "phase" | "turns" | "since" | "retryAt" | "pendingPrompt">
-}
-
-export type DeliveryReceipt = TurnIdentity & {
-  revision: number
-  after: Pick<Autonomy, "turns" | "since" | "stalls" | "progress" | "sharedBusyAt">
-}
-
-export type Enqueue = (work: () => Promise<void>) => Promise<void>
-export type IdleObservation = { busyAt?: number; hook?: boolean }
-
-export type Terminal = Pick<Autonomy, "since" | "turns" | "phase" | "attempts"> & {
-  event: ExecutionEvent
-  message?: string
-  retryAt?: number
-}
-
-export type Usage = UsageReceipt & { terminal?: Terminal }
-
-export type PendingEvent = {
-  project: string
-  sessionID: string
-  created: number
-  done: Promise<void>
-  accounts?: ReadonlyMap<string, string | undefined>
-}
-
-export const deliveries = hubSlot("autonomy.deliveries", () => new Map<string, DeliveryReceipt>())
-export const pendingEvents = hubSlot("autonomy.pendingEvents", () => new Set<PendingEvent>())
-export const pendingUsage = hubSlot("autonomy.pendingUsage", () => new Map<string, Usage>())
-
-export function unconfirmedUsage(project: string, doc: MissionDocV3) {
-  const usage = pendingUsage.get(`${project}:${doc.id}`)
-  return usage && matchesUsage(doc, usage) ? usage : undefined
-}
-
-export function withPendingUsage(project: string, doc: MissionDocV3) {
-  const usage = unconfirmedUsage(project, doc)
-  return usage && doc.autonomy ? { ...doc, autonomy: chargedState(doc.autonomy, usage) } : doc
-}
-
-export function matchesTurn(doc: MissionDocV3, receipt: TurnIdentity) {
-  const { before } = receipt
-  const state = doc.autonomy
-  return state && doc.status === "running" && sameDeliveryOwner(doc, receipt) && receipt.runID === activeRun(doc)?.id
-    && before.phase === state.phase && before.retryAt === state.retryAt && before.since === state.since && before.turns === state.turns
-    && before.pendingPrompt === state.pendingPrompt
-}
-
-// Use the accepted turn for ownership reads and fold it into the next
-// write. Only publication of the saved document retires its receipt.
-export function deliveredTurn(project: string, doc: MissionDocV3): MissionDocV3 | undefined {
-  const receipt = deliveries.get(`${project}:${doc.id}`)
-  if (!doc.autonomy || !receipt || doc.revision < receipt.revision || doc.pendingInstruction || !matchesTurn(doc, receipt)) return
-  const { waiting, retryAt, backgroundAt, pendingPrompt, openingSince, ...working } = doc.autonomy
-  return { ...doc, autonomy: { ...working, ...receipt.after, phase: "working" } }
-}
-
-export function newPass(now: number, tokenBudget?: number): Autonomy {
-  return {
-    phase: "working", turns: 0, stalls: 0, attempts: 0, tokens: 0, cost: 0, since: now,
-    ...(tokenBudget === undefined ? {} : { tokenBudget }),
-  }
-}
-
-// A finish identifies its wait by this stamp, even across Locations.
-export function renewedBackgroundAt(state: Autonomy, now: number) {
-  return state.backgroundAt === undefined ? now : Math.max(now, state.backgroundAt + 1)
-}
-
-// Give a text-only opening a stable native identity before resetting
-// autonomy on Resume, or before a blocked admission suspends the branch.
-export function openingInstruction(doc: MissionDocV3): MissionDocV3["pendingInstruction"] {
-  const text = pendingText(doc)
-  if (text === undefined || !doc.sessionID) return doc.pendingInstruction
-  const run = activeRun(doc)
-  if (!run || run.shell) return
-  return { sessionID: doc.sessionID, runID: run.id, messageID: SessionMessage.ID.create(), text }
-}
-
-// A coordinator may already have requested a child wait when the native
-// acknowledgement is lost. Settle that receipt without losing the wait.
-export function canSettleOpening(doc: MissionDocV3): doc is MissionDocV3 & { autonomy: Autonomy } {
-  return doc.autonomy?.phase === "working" || (!!doc.pendingInstruction && doc.autonomy?.phase === "children")
-}
-
-/** A running scheduled pass, by its record, even when its last schedule was disabled meanwhile. */
-export function isScheduledPass(mission: MissionDocV3): boolean {
-  const run = activeRun(mission)
-  if (run?.shell) return false
-  return mission.schedules.some(s => s.enabled) || !!run &&
-    (mission.calendarPass === true || run.trigger === "schedule" || mission.launchLimit !== undefined || mission.launchEndsAt !== undefined)
-}
-
-// Neither a new timestamp nor a differently worded progress message proves progress.
-export function progress(doc: MissionDocV3) {
-  const resolved = doc.nodes.filter(n => n.status === "completed").length
-  const started = doc.nodes.filter(n => n.status === "running" || n.status === "completed").length
-  return { resolved, started }
-}
-
-export function hasTaskWork(doc: MissionDocV3) {
-  return doc.nodes.some(n => n.kind === "task" && (n.status === "running" || n.status === "ready"))
-}
-
-export class MissionBudgetExhausted extends Error {}
-
-```
-
-### Core Architecture Module: `packages/opencode-plugins/src/opencode/desktop-plugin-lifecycle.ts`
-```
-import { readFile } from "node:fs/promises"
-import { installDesktopPluginPresence, type DesktopPluginFeature, type DesktopPluginPaths } from "./desktop-plugin-installation"
-import type { ServiceConnection } from "../workspaces/opencode-service"
-import { isReadinessDirectory, READINESS_WAIT_MS } from "./desktop-plugin-readiness"
-import { awaitNativePlugin } from "./plugin-activation"
-
-export interface DesktopPluginReadinessTarget {
-  connection: ServiceConnection
-  location: { readonly directory: string }
-  signal: AbortSignal
-  deadlineAt?: number
-  /** Caller has already authorized this exact Location. Recheck captured
-   * workspace/placement identity and authority before every new admission. */
-  assertCurrent(): void
-}
-
-function abortable<T>(pending: Promise<T>, signal: AbortSignal): Promise<T> {
-  return new Promise((resolve, reject) => {
-    const abort = () => reject(signal.reason)
-    signal.addEventListener("abort", abort, { once: true })
-    pending.then(resolve, reject).finally(() => signal.removeEventListener("abort", abort))
-    if (signal.aborted) { signal.removeEventListener("abort", abort); abort() }
-  })
-}
-
-const readPayload = (feature: DesktopPluginFeature, file: string) => {
-  const dir = file === "plugin.mjs" && (feature === "codenomad" || feature === "missions") ? "codenomad" : feature
-  return readFile(new URL(`../plugins/${dir}/${file}`, import.meta.url))
-    .catch((error: NodeJS.ErrnoException) => {
-      if (error.code !== "ENOENT") throw error
-      return readFile(new URL(`../../dist/plugins/${dir}/${file}`, import.meta.url))
-    })
-}
-
-type PreparedPlugin = { commit(): void; release(): Promise<void> }
-type Presence = Awaited<ReturnType<typeof installDesktopPluginPresence>>
-type Installation = {
-  claims: Map<symbol, () => void>
-  committed: boolean
-  pending: Promise<Presence>
-  closing?: Promise<void>
-}
-
-// One backend lease per namespace. Temporary claims keep overlapping connection
-// attempts independent; only successful preparation retains the backend lease.
-export class DesktopPluginLifecycle {
-  private readonly installations = new Map<string, Installation>()
-  private latest?: Installation
-  private readonly connections = new WeakMap<ServiceConnection, Installation>()
-  private stopped = false
-  private leaseContent = ""
-
-  constructor(
-    private readonly feature: DesktopPluginFeature,
-    private readonly readBundle = () => readPayload(feature, "plugin.mjs"),
-  ) {}
-
-  async start(paths: DesktopPluginPaths): Promise<void> {
-    const prepared = await this.prepare(paths, () => {})
-    try { prepared.commit() }
-    finally { await prepared.release() }
-  }
-
-  async prepare(paths: DesktopPluginPaths, assertCurrent: () => void, connection?: ServiceConnection): Promise<PreparedPlugin> {
-    const check = () => {
-      if (this.stopped) throw new Error("Desktop plugin lifecycle has stopped")
-      assertCurrent()
+impl std::fmt::Debug for Handle {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("SessionControls")
     }
-    check()
-    const key = paths.config
-    const claim = Symbol()
-    let entry = this.installations.get(key)
-    if (!entry) {
-      const claims = new Map<symbol, () => void>()
-      const current = (): void => {
-        if (this.stopped) throw new Error("Desktop plugin lifecycle has stopped")
-        for (const validate of claims.values()) {
-          try { validate(); return } catch { /* Another attempt may still own this installation. */ }
+}
+
+pub fn start(backend: Backend, wake: rune::Waker) -> Handle {
+    start_with_catalog(backend, wake, None)
+}
+
+async fn form_read(
+    backend: &Backend,
+    owner: &FormOwner,
+    generation: u64,
+    mutation: bool,
+) -> Result {
+    let snapshot = match backend.form_owner_read(owner).await {
+        Some(Ok(snapshot)) => Some(snapshot),
+        Some(Err(_)) => {
+            return Result::FormOwnerDeparture {
+                session: owner.session_id(&backend.session).into(),
+                generation,
+                mutation,
+            };
         }
-        throw new Error("Desktop plugin preparation is no longer current")
-      }
-      entry = {
-        claims, committed: false,
-        pending: Promise.resolve().then(async () => {
-          current()
-          const bundle = await this.readBundle()
-          current()
-          return installDesktopPluginPresence(this.feature, bundle, paths, current, () => this.leaseContent)
-        }),
-      }
-      this.installations.set(key, entry)
-      const installation = entry
-      void entry.pending.catch(() => {
-        if (this.installations.get(key) === installation) this.installations.delete(key)
-      })
+        None => None,
+    };
+    if mutation {
+        Result::ActFormSnapshot(snapshot, generation)
+    } else {
+        Result::FormOwnerReconcile(snapshot, generation)
     }
-    const installation = entry
-    installation.claims.set(claim, check)
-    const release = async () => {
-      installation.claims.delete(claim)
-      if (installation.committed || installation.claims.size) return
-      if (this.installations.get(key) === installation) this.installations.delete(key)
-      await this.close(installation)
-    }
-    try {
-      await installation.pending
-      check()
-      return {
-        commit: () => {
-          check(); installation.committed = true; this.latest = installation
-          if (connection) this.connections.set(connection, installation)
-        },
-        release,
-      }
-    } catch (error) {
-      await release()
-      throw error
-    }
-  }
-
-  /**
-   * No argument: bounded startup marker wait. Targeted: fresh observed pruning
-   * registration for an already-authorized Location, failing closed on timeout.
-   */
-  async ready(target?: DesktopPluginReadinessTarget): Promise<void> {
-    if (!target) {
-      await this.latest?.pending.then(presence => presence.ready, () => undefined)
-      return
-    }
-    const { connection, assertCurrent } = target
-    const location = { directory: target.location.directory }
-    if (Object.keys(target.location).join(",") !== "directory" || !isReadinessDirectory(location.directory)) throw new Error("Invalid readiness Location")
-    const controller = new AbortController()
-    const signal = AbortSignal.any([target.signal, controller.signal])
-    const deadlineAt = Math.min(Date.now() + READINESS_WAIT_MS, target.deadlineAt ?? Infinity)
-    const check = () => {
-      signal.throwIfAborted()
-      if (Date.now() >= deadlineAt) throw new Error("Pruning Location readiness timed out or unsupported")
-      if (this.stopped) throw new Error("Desktop plugin lifecycle has stopped")
-      connection.assertCurrent()
-      assertCurrent()
-    }
-    check()
-    const timer = setTimeout(() => controller.abort(new Error("Pruning Location readiness timed out or unsupported")),
-      Math.max(0, deadlineAt - Date.now()))
-    try {
-      const installation = this.connections.get(connection)
-      if (!installation || installation.closing || (this.feature !== "codenomad" && this.feature !== "session-pruning")) {
-        throw new Error("Pruning presence unavailable for captured connection")
-      }
-      const presence = await abortable(installation.pending, signal)
-      check()
-      const pluginId = this.feature === "codenomad" ? "codenomad" : "codenomad-session-pruning"
-      await awaitNativePlugin(connection.client, pluginId, location, signal, check)
-      check()
-      await presence.prepare(location.directory, signal, check, deadlineAt)
-      check()
-    } finally { controller.abort(); clearTimeout(timer) }
-  }
-
-  /**
-   * Backend state carried by every lease this lifecycle retains, one per
-   * namespace. Pending and later installations are created with it; settles once
-   * each existing lease has attempted its rewrite (a failure retries at its next heartbeat).
-   */
-  async setLeaseContent(content: string): Promise<void> {
-    this.leaseContent = content
-    await Promise.all([...this.installations.values()].map(installation =>
-      installation.pending.then(presence => presence.sync(), () => {})))
-  }
-
-  private close(installation: Installation): Promise<void> {
-    return installation.closing ??= installation.pending.then(dispose => dispose(), () => {})
-  }
-
-  async stop(): Promise<void> {
-    this.stopped = true
-    const pending = [...this.installations.values()].map(installation => this.close(installation))
-    this.installations.clear()
-    await Promise.all(pending)
-  }
 }
 
-// Commit feature claims together. A failed/stale attempt relinquishes only
-// its new claims, never another attempt's committed lease or another backend's.
-export async function prepareDesktopPluginPresence(
-  paths: DesktopPluginPaths,
-  assertCurrent: () => void,
-  lifecycles: { pruning: DesktopPluginLifecycle; automation?: DesktopPluginLifecycle; missions?: DesktopPluginLifecycle; memory?: DesktopPluginLifecycle },
-  connection?: ServiceConnection,
-): Promise<void> {
-  const prepared: PreparedPlugin[] = []
-  try {
-    assertCurrent()
-    prepared.push(await lifecycles.pruning.prepare(paths, assertCurrent, connection))
-    assertCurrent()
-    if (lifecycles.automation) prepared.push(await lifecycles.automation.prepare(paths, assertCurrent))
-    assertCurrent()
-    if (lifecycles.missions) prepared.push(await lifecycles.missions.prepare(paths, assertCurrent))
-    assertCurrent()
-    if (lifecycles.memory) prepared.push(await lifecycles.memory.prepare(paths, assertCurrent))
-    assertCurrent()
-    for (const entry of prepared) entry.commit()
-  } finally {
-    await Promise.all(prepared.map(entry => entry.release()))
-  }
+async fn after_form_failure(backend: &Backend, action: &Action, generation: u64) -> Result {
+    match action {
+        Action::Answer(_, _, _, owner, _) | Action::Cancel(_, owner) => {
+            form_read(backend, owner, generation, true).await
+        }
+        _ => Result::ActFormSnapshot(None, generation),
+    }
 }
 
+pub(super) fn start_with_catalog(
+    backend: Backend,
+    wake: rune::Waker,
+    catalog: Option<Sender<CatalogJob>>,
+) -> Handle {
+    let (jobs, rx) = bounded(1);
+    let (permissions, prx) = bounded(1);
+    let (permission_mutations, mutations) = bounded(1);
+    let (forms, frx) = bounded(1);
+    let (session_forms, sfrx) = bounded::<u64>(1);
+    let (form_mutations, fmrx) = bounded(1);
+    let (stop, srx) = bounded(1);
+    let (out, results) = bounded(16);
+    let connection = Some(backend.client.clone());
+    let workspace_id = Some(backend.workspace.clone());
+    let session_id = backend.session.clone();
+    let b = backend.clone();
+    let w = wake.clone();
+    let o = out.clone();
+    crate::platform::spawn(async move {
+        while srx.recv().await.is_ok() {
+            if o.send(Result::Stop(b.interrupt().await.is_ok()))
+                .await
+                .is_err()
+            {
+                break;
+            }
+            w();
+        }
+    });
+    let b = backend.clone();
+    let w = wake.clone();
+    let o = out.clone();
+    crate::platform::spawn(async move {
+        while let Ok(job) = prx.recv().await {
+            match job {
+                PendingJob::PermissionDetail {
+                    target_session,
+                    id,
+                    generation,
+                    request_id,
+                    cancelled,
+                } => {
+                    if cancelled.is_closed() {
+                        w();
+                        continue;
+                    }
+                    let (b, o, w) = (b.clone(), o.clone(), w.clone());
+                    crate::platform::spawn(async move {
+                        let _ = crate::platform::reads::cancellable(&cancelled, async {
+                            let detail = b
+                                .permission_detail_for(target_session.as_deref(), &id)
+                                .await
+                                .ok();
+                            let _ = o
+                                .send(Result::PermissionDetail(id, generation, request_id, detail))
+                                .await;
+                        })
+                        .await;
+                        w();
+                    });
+                }
+                PendingJob::Read(generation) => {
+                    if o.send(Result::PermissionRead(
+                        b.permissions_snapshot().await,
+                        generation,
+                    ))
+                    .await
+                    .is_err()
+                    {
+                        break;
+                    }
+                    w();
+                }
+                PendingJob::ReadSession(target_session, generation) => {
+                    let own_snapshot = b.permissions_snapshot().await;
+                    let target_snapshot = b.permission_owner_read(&target_session).await;
+                    if o.send(Result::PermissionOwnerRead(
+                        target_session,
+                        own_snapshot,
+                        target_snapshot,
+                        generation,
+                    ))
+                    .await
+                    .is_err()
+                    {
+                        break;
+                    }
+                    w();
+                }
+                PendingJob::Act(..) | PendingJob::ReconcileFormOwner(..) => continue,
+            }
+        }
+    });
+    let b = backend.clone();
+    let w = wake.clone();
+    let o = out.clone();
+    crate::platform::spawn(async move {
+        while let Ok(PendingJob::Act(action, generation)) = mutations.recv().await {
+            let external_target = match &action {
+                Action::Permission(id, _, _, _, Some(target_session)) => {
+                    Some((id.clone(), target_session.clone()))
+                }
+                _ => None,
+            };
+            let ok = b.agent_action(&action).await.is_ok();
+            let own_snapshot = b.permissions_snapshot().await;
+            let external = match external_target {
+                Some((id, target_session)) => {
+                    let target_snapshot = b.permission_owner_read(&target_session).await;
+                    Some((id, target_session, target_snapshot))
+                }
+                None => None,
+            };
+            if o.send(Result::PermissionReply(
+                ok,
+                external,
+                own_snapshot,
+                generation,
+            ))
+            .await
+            .is_err()
+            {
+                break;
+            }
+            w();
+        }
+    });
+    let b = backend.clone();
+    let w = wake.clone();
+    let o = out.clone();
+    crate::platform::spawn(async move {
+        while let Ok(generation) = sfrx.recv().await {
+            if o.send(Result::SessionForms(
+                b.session_forms_snapshot().await,
+                generation,
+            ))
+            .await
+            .is_err()
+            {
+                break;
+            }
+            w();
+        }
+    });
+    let b = backend.clone();
+    let w = wake.clone();
+    let o = out.clone();
+   
 ```
 
 
@@ -2058,11 +2028,11 @@ export async function prepareDesktopPluginPresence(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3252** (2026-12-22): **[Bug]: Status indicators do not reliably update across open tabs**
-  *Symptoms*: ### App Variant  Rune  ### CodeNomad Version  v2.0.4-dev-20261221-120203-6592b2c3  ### OpenCode Version  2.6.5  ### Operating System & Version  Ubuntu 24.04  ### Issue Summary  The WORKING indicator gets stuck even when tasks complete in other tabs  ### Steps to Reproduce  1. Open two tabs each pointing at a different remote CodeNomad server (tab A and tab B) 2. Launch an activity in tab B that opens a child session 3. Switch back to tab A and wait a bit (you're waiting for the task in tab B to finish) 4. Switch back to tab B and you'll see that the parent task is done but the child task is still WORKING, and the yellow "heartbeat" icon is still displayed in the tab for tab B as well  ### Expected Behavior  When child session in tab B finishes the WORKING should be removed and the yellow "heartbeat" icon in the tab should be removed as well if there's no other activity  ### Logs & Screenshots  I have an explorer subagent and gave the prompt in tab B: > Delegate research to see what the latest release of https://github.com/NeuralNomadsAI/CodeNomad is. Do not do the work yourself. You must use an explore agent.  ### Additional Context  I do not see this bug when there is no delegation to a subagent in tab B. If the task is accomplished in a single session, the indicators update properly.  I'm not using a proxy or anything special. Remote CodeNomad servers are on the same local network.  My agent thinks the problem is this. This is unverified, take it with a grain of salt.  > Ba
+- **Issue #3947** (2026-12-27): **[Bug]: Internal browser preview floats over chat and clips its content**
+  *Symptoms*: ### App Variant  Rune  ### CodeNomad Version  2.1.2  ### OpenCode Version  2.6.3 (running daemon 2.6.7)  ### Operating System & Version  Windows 11 x64  ### Issue Summary   Internal browser preview floats over chat and clips its content  ### Steps to Reproduce  1. Open a session in CodeNomad desktop. 2. In the Files panel, select index.html and open the internal browser preview. 3. Observe the preview area and the game canvas inside it.  ### Expected Behavior  - Preview is docked in the preview pane (or can be resized/maximised), and the chat stays readable. - Game UI and sprites stay inside the preview viewport without overlapping or being clipped.  ### Logs & Screenshots  <img width="1920" height="1032" alt="image" src="https://github.com/user-attachments/assets/e2c4749a-7752-4688-973a-f9dfe5e28b48" />  [index.html](https://github.com/user-attachments/files/36897082/index.html)  ### Additional Context  - Client: Rune (desktop, preferences window) - UI source: bundled - Server OS: Windows 11 Pro (10.0.26200) x64
 
-- **Issue #3182** (2026-12-21): **[Bug]: Status intermittently doesn't update (Working stays showing even when session complete)**
-  *Symptoms*: ### App Variant  Rune  ### CodeNomad Version  2.0.4  ### OpenCode Version  2.6.5  ### Operating System & Version  Ubuntu 24.04  ### Issue Summary  Sessions intermittently stay marked "Working" even after they've finished work  ### Steps to Reproduce  I've noticed this in a couple cases but it seems intermittent.  Case 1 - Launched several top level sessions programmatically. They all stayed as WORKING until the last session completed, at which point they were all simultaneously marked as idle.  Case 2 - Child session: parent launched a child which completed it work. Child session stayed marked as WORKING even when it finished. Parent session got the result from the child and was correctly no longer marked as WORKING.  Case 3 - Parent session with no children and nothing else unusual: the parent stayed WORKING even after it completed. Other unrelated sessions were running at the time.  In each case: - OpenCode CLI shows correct status - the sessions as not working / no active subagents - Closing CodeNomad tab then re-opening it shows correct status (clears WORKING for finished sessions)  ### Expected Behavior  WORKING should appear when a session is working, and not appear when that session is complete.  ### Logs & Screenshots  _No response_  ### Additional Context  I run the CodeNomad UI against remote CodeNomad servers.  If I discover any discernable pattern I'll let you know.
+- **Issue #3857** (2026-12-26): **[Bug]: Failed worktree move leaves session's Send and worktree controls disabled until full UI restart**
+  *Symptoms*: ### App Variant  Rune  ### CodeNomad Version  2.1.1  ### OpenCode Version  2.6.7  ### Operating System & Version  Ubuntu 24.04  ### Issue Summary  After a failed worktree creation/placement operation, the affected session's Send and worktree controls remain visibly disabled. History still loads and other sessions work normally. Fully exiting and reopening the UI restores functionality.  ### Steps to Reproduce  The original failure has not been reproduced deterministically and has only happened once across the creation of 50+ worktrees since the release of 2.1.0.  My setup is CodeNomad running on a remote server but the same network. Remote and UI were both 2.1.1 when this happened. I did not take any mutating action on the remote server after this happened.  Observed sequence:  1. Open an existing, idle session attached to the default workspace. 2. Create a worktree for the session and attempt to switch the conversation to it. 3. The operation fails or appears to hang. The server logs an HTTP 502 during worktree placement. 4. Return to the affected session:    - History loads.    - Send is visibly disabled, including when attempting to submit a prompt.    - The worktree selector is visibly disabled.    - No persistent spinner or explanatory tooltip is displayed.    - Other sessions continue working normally. 5. Switching sessions or reopening the UI without fully terminating its process does not resolve the restriction. 6. Completely exit the UI and reopen it. 7. The session 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2079,530 +2049,510 @@ export async function prepareDesktopPluginPresence(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `767d457f` (2026-12-22)
-**Commit Message**: fix(recovery): save edits made while another window clears startup state (#3548)
+### Incident Patch 1: `b97398ff` (2026-12-27)
+**Commit Message**: fix(preview): suppress macOS file chooser after agent activation (#3969)
 
-During a profile quit a window could drop a new draft even after cleanup succeeded. Only the local Settings command was awaited, leaving the other window frozen until a UI poll that never ran.
+Mirror Linux's `agent_activation` guard on macOS so agent clicks that
+trigger `input.click()` immediately or after a delay no longer open
+`NSOpenPanel` or steal composer focus (follow-up to #3964), while
+preserving manual file choosing and #3944 `keep_keyboard`. Installs an
+`NSEvent` local monitor on `WebPreview` views and popups that disarms
+only on physical clicks inside the visible view or key presses with
+focus inside the view, without adding any security limit or modifying
+`Cargo.toml`/`Cargo.lock`.
 
-Apply the result of an already started profile reset before releasing previews. Use the existing five-second wait and the same revision checks and cache cleanup as the live window. Keep writes blocked on timeout and leave queued policy changes with no edit baseline alone.
+Verified with `rustfmt --edition 2024 --check`, `node
+scripts/check-structure.mjs`, and `git diff --check`; combined pre-merge
+build check and Intel macOS VM test pending.
 
-Cover a changed draft and an unchanged draft across two window stores and a restart, plus timeout. Update the developer guide and the backup instructions in all ten help locales.
-
-**File**: `dev-docs/SESSION_RECOVERY.md` (modified, +35/-25)
+**File**: `crates/codenomad-desktop-webview/src/apple_impl.rs` (modified, +5/-0)
 ```diff
-@@ -668,23 +668,24 @@ so the incomplete draft cannot go out silently.
+@@ -77,6 +77,9 @@ struct Inner {
+     /// The file chooser last shown, to dismiss with the view.
+     #[cfg(target_os = "macos")]
+     file_panel: Option<objc2::rc::Weak<objc2_app_kit::NSOpenPanel>>,
++    /// An agent activated the page since the person last did: its file chooser stays shut.
++    #[cfg(target_os = "macos")]
++    agent_activation: Rc<std::cell::Cell<bool>>,
+     /// The page's sign-in window, one at a time.
+     #[cfg(target_os = "ios")]
+     popup: Option<PlatformWebView>,
+@@ -143,6 +146,8 @@ pub(crate) struct PlatformWebView {
+     // Strong reference kept alive because `WKWebView`'s delegate properties are weak.
+     _delegate: Option<Retained<RuneWebViewDelegate>>,
+     #[cfg(target_os = "macos")]
++    input_monitor: Option<file_panel::InputMonitor>,
++    #[cfg(target_os = "macos")]
+     popup_window: Option<Retained<objc2_app_kit::NSWindow>>,
+     #[cfg(target_os = "macos")]
+     parked_parent: RefCell<Option<objc2::rc::Weak<objc2_app_kit::NSView>>>,
+```
+
+**File**: `crates/codenomad-desktop-webview/src/apple_impl/file_panel.rs` (modified, +76/-8)
+```diff
+@@ -2,15 +2,82 @@
+ use super::{Inner, WKWebView, delegate::RuneWebViewDelegate};
+ use crate::ViewKind;
+ use block2::{Block, RcBlock};
+-use objc2::{DefinedClass, MainThreadOnly, msg_send, rc::Retained};
+-use objc2_app_kit::{NSModalResponse, NSModalResponseOK, NSOpenPanel};
+-use objc2_foundation::{NSArray, NSURL};
++use objc2::{DefinedClass, MainThreadOnly, class, msg_send, rc::Retained, runtime::AnyObject};
++use objc2_app_kit::{
++    NSEvent, NSEventMask, NSEventType, NSModalResponse, NSModalResponseOK, NSOpenPanel, NSView,
++};
++use objc2_foundation::{MainThreadMarker, NSArray, NSURL};
+ use objc2_web_kit::WKOpenPanelParameters;
+ use std::{
+     cell::{Cell, RefCell},
+-    ptr,
++    ptr::{self, NonNull},
++    rc::Rc,
+ };
  
- ### What is saved when a desktop window closes during a clear?
- 
--Choose **Clear saved startup state**, edit `a.rs`, type a message, open
--another page in the Web preview, then close the window before the result
--arrives. Follow the [shutdown callback](../packages/rune-app/src/lifecycle.rs)
--in order:
-+With **Restore previous state** enabled, choose **Clear saved startup state**,
-+edit `a.rs`, type a message, open another page in the Web preview, then
-+quit before the result arrives. Follow the
-+[shutdown callback](../packages/rune-app/src/lifecycle.rs) in order:
- 
- 1. [`preview::close_all`](../packages/rune-app/src/preview/session.rs) waits
--   up to five seconds for a change this window started, applies its
--   result, records which file and preview are open, then releases the pages.
-+   up to five seconds for the [local command or a profile change already
-+   being applied](../packages/rune-app/src/settings/startup_state.rs).
-+   It applies the result, records which file and preview are open, then releases the pages.
-    A successful clear keeps the history of pages that still have an owner,
-    and the saved tab reopens its preview only if it was recorded as open.
-    Both steps therefore come before the release.
- 2. [`workspace::finish`](../packages/rune-app/src/workspace/persistence/exit.rs)
-    captures the drafts, then writes panel widths, preview history, file
-    drafts and the workspace snapshot. The snapshot holds the unsent messages.
--3. When the snapshot and file drafts are saved or unchanged and no oversized draft
--   remains, the window releases its projects on the server. Otherwise the
--   projects stay registered.
-+3. If the snapshot and file drafts are saved in full or need no write,
-+   and no oversized draft remains, the window releases its projects on
-+   the server. Otherwise the projects stay registered.
- 
- If the clear succeeds in time, the message, the edit and the visit all have
- newer revisions than the clear and are written. Compare the outcome when
-@@ -695,22 +696,31 @@ newer revisions than the clear and are written. Compare the outcome when
- | Panel widths | Written; this writer has no `mutating` check. |
- | Preview history | [`flush_preview_history`](../packages/rune-app/src/workspace/persistence/preview_history.rs) returns without writing. |
- | File edits | [`flush_file_drafts`](../packages/rune-app/src/workspace/persistence/file_drafts.rs) reports a failure. A [recovery window](../packages/rune-app/src/files/document/recovery.rs) lists each edited file with a **Copy** button for its unsaved text. With no edited file, it shows only the save error. |
--| Workspace and unsent messages | [`flush`](../packages/rune-app/src/workspace/persistence/snapshot.rs) refuses the snapshot. The unsent messages are missing from both the saved state and the recovery window. |
--
--Two paths reach that state. The five-second wait can expire. A change made
--in another window also arrives through
--[`poll_profile_policy`](../packages/rune-app/src/workspace/persistence/mutations.rs),
--whose result is held in `resetting_profile`; shutdown waits only for the
--[command in `startup.flight`](../packages/rune-app/src/settings/startup_state.rs).
--To tell them apart, check which of the two receivers was pending before the
--window closed.
--
--When adding a step to the callback, place it after the results it depends
--on and before the owners it reads are released. `workspace::finish` also
--waits for the command, so a test that calls it alone can pass while the
--pages still have their owners. Call `preview::close_all` before it, as in the [startup fixture](../packages/rune-app/src/settings/view/tests/palettes_startup.rs)
--while Clear is running and the [restore fixture](../packages/rune-app/src/workspace/state/surface_restore_tests.rs)
--for an open preview.
-+| Workspace and unsent messages | [`flush`](../packages/rune-app/src/workspace/persistence/snapshot.rs) refuses the snapshot. Text typed during the clear is missing from both the saved state and the recovery window. |
++/// Hands the chooser back to the person at their first click or key aimed at the view. Agent
++/// steps call the view directly, so `NSApplication` never shows them to this monitor.
++pub(super) struct InputMonitor(Retained<AnyObject>);
 +
-+On timeout, check which result was pending: the window's own `startup.flight`
-+or a change from another window in `resetting_profile`.
++impl InputMonitor {
++    pub(super) fn new(view: &WKWebView, agent: Rc<Cell<bool>>) -> Option<Self> {
++        let mtm = view.mtm();
++        let view = objc2::rc::Weak::new(view);
++        let handler = RcBlock::new(move |event: NonNull<NSEvent>| -> *mut NSEvent {
++            // SAFETY: AppKit passes a live event to the handler.
++            let input = unsafe { event.as_ref() };
++            if agent.get() && view.load().is_some_and(|view| aims_at(&view, input, mtm)) {
++                agent.set(false);
++            }
++            event.as_ptr()
++        });
++        let mask = NSEventMask::LeftMouseDown
++            | NSEventMask::RightMouseDown
++            | NSEventMask::OtherMouseDown
++            | NSEventMask::KeyDown;
++        // Sent by hand, like the sheet below.
++        // SAFETY: the block matches `NSEvent *(^)(NSEvent *)` and returns the event it was given.
++        let monitor: Option<Retained<AnyObject>> = unsafe {
++            msg_send![
++                class!(NSEvent),
++                addLocalMonitorForEventsMatchingMask: mask,
++                handler: &*handler
++            ]
++        };
++        monitor.map(Self)
++    }
++}
 +
-+### Another window starts the clear
++impl Drop for InputMonitor {
++    fn drop(&mut self) {
++        // SAFETY: the token of a monitor added above, removed only here.
++        unsafe { NSEvent::removeMonitor(&self.0) };
++    }
++}
 +
-+Window A clears startup state while B stays open in the same profile. Distinguish
-+[closing B from quitting the app](../packages/rune-app/src/platform/storage/native/windows.rs).
-+Closing B while A remains open removes B from the restart list. Quitting
-+keeps the registered windows. Clear resets that list, so check when B
-+can publish its state and rejoin it.
++/// A click inside the view, or a key while it holds the keyboard: typing elsewhere in the
++/// window says nothing about the page.
++fn aims_at(view: &WKWebView, event: &NSEvent, mtm: MainThreadMarker) -> bool {
++    let Some(window) = view.window() else {
++        return false;
++    };
++    if event.window(mtm).as_deref() != Some(&*window) {
++        return false;
++    }
++    if event.r#type() == NSEventType::KeyDown {
++        window.firstResponder().is_some_and(|responder| {
++            responder
++                .downcast_ref::<NSView>()
++                .is_some_and(|v| v.isDescendantOf(view))
++        })
++    } else {
++        !view.isHiddenOrHasHiddenAncestor()
++            && view.mouse_inRect(
++                view.convertPoint_fromView(event.locationInWindow(), None),
++                view.bounds(),
++            )
++    }
++}
 +
-+| When B quits | What happens to its draft |
-+|---|---|
-+| Before B starts applying the change | The profile generation has changed. `publish_window` rejects a write under B's old generation. The [watcher](../packages/rune-app/src/platform/window_restore.rs) checks for quit before reading the policy. |
-+| While B applies the change | [`po
+ /// WebKit raises an exception for a completion handler released unanswered: dropping this
+ /// cancels.
+ struct Reply(Cell<Option<RcBlock<dyn Fn(*mut NSArray<NSURL>)>>>);
+@@ -53,10 +120,11 @@ impl RuneWebViewDelegate {
+         let Some(inner) = self.ivars().inner.upgrade() else {
+             return;
+         };
+-        if !inner
+-            .try_borrow()
+-            .is_ok_and(|g| !g.disposed && g.kind != ViewKind::OfflineHtml)
+-        {
++        // A site can ask for a file well after its click handler returned: an agent's click
++        // stays the last word until the person's next one.
++        if !inner.try_borrow().is_ok_and(|g| {
++            !g.disposed && g.kind != ViewKind::OfflineHtml && !g.agent_activation.get()
++        }) {
+             return;
+         }
+         cancel_file_panel(&inner);
 ```
 
-**File**: `docs/help/de/desktop.md` (modified, +2/-2)
+**File**: `crates/codenomad-desktop-webview/src/apple_impl/lifecycle.rs` (modified, +16/-0)
 ```diff
-@@ -44,9 +44,9 @@ Desktop-Profil und Konfiguration wählen Sie vor dem Start mit `CODENOMAD_PROFIL
+@@ -81,6 +81,8 @@ impl PlatformWebView {
+             popups: Vec::new(),
+             #[cfg(target_os = "macos")]
+             file_panel: None,
++            #[cfg(target_os = "macos")]
++            agent_activation: Rc::default(),
+             #[cfg(target_os = "ios")]
+             shows_page: false,
+             #[cfg(target_os = "ios")]
+@@ -243,7 +245,20 @@ impl PlatformWebView {
+             guard.push_event(WebViewEvent::Ready);
+         }
  
- 1. Öffnen Sie **Einstellungen** aus dem Desktop-Fenster, das Sie konfigurieren möchten. Das native Fenster verwendet den Standort des aktiven Projekts, auch bei einem gespeicherten entfernten Projekt.
- 2. Schalten Sie unter **Allgemein** die Option **Vorherigen Zustand wiederherstellen** ein oder aus.
--3. Verwenden Sie **Gespeicherten Startzustand löschen**, um die Wiederherstellungsdaten dieses Fensters zu löschen, die gespeicherte Fensterliste des Profils zurückzusetzen und die gespeicherten Positionen seiner anderen Fenster zu löschen. Die Aktion wirkt sofort und ohne Bestätigung.
-+3. Bevor Sie **Gespeicherten Startzustand löschen** wählen, sichern Sie wichtige ungesendete Entwürfe aus allen offenen Fenstern dieses Profils an anderer Stelle. Die Aktion setzt die gespeicherte Fensterliste zurück und löscht die gespeicherten Startdaten und Fensterpositionen ohne Rückfrage.
- 
--Die Wiederherstellung kann Arbeitsbereichs- und SideCar-Tabs, aktive Sitzungen, ungesendeten Text, Scrollpositionen, Panels, Fensterposition und Zoom wiederherstellen. Tabs, Entwürfe und Layout werden pro Fenster gespeichert. Das Löschen des Startzustands entfernt diese gespeicherten Elemente für dieses Fenster und erhält die CodeNomad-Konfiguration und OpenCode-Unterhaltungen. Sichern Sie wichtige ungesendete Entwürfe zuerst an anderer Stelle.
-+Die Wiederherstellung kann Arbeitsbereichs- und SideCar-Tabs, aktive Sitzungen, ungesendeten Text, Scrollpositionen, Panels, Fensterposition und Zoom wiederherstellen. Tabs, Entwürfe und Layout werden pro Fenster gespeichert. Jedes offene Fenster führt den Löschvorgang separat aus. Die CodeNomad-Konfiguration und die OpenCode-Unterhaltungen bleiben erhalten.
- 
- Jeder Projekt-Tab stellt seine eigene Auswahl im rechten Panel, seinen Dateien-Modus und seine Missionsleseansicht und -auswahl wieder her, auch bei mehreren Tabs derselben Unterhaltung.
- 
++        // Only a preview takes agent steps.
++        #[cfg(target_os = "macos")]
++        let input_monitor = (config.kind == ViewKind::WebPreview)
++            .then(|| {
++                super::file_panel::InputMonitor::new(
++                    &webview,
++                    inner.borrow().agent_activation.clone(),
++                )
++            })
++            .flatten();
++
+         Ok(Self {
++            #[cfg(target_os = "macos")]
++            input_monitor,
+             #[cfg(target_os = "macos")]
+             mobile: config.initial_mobile,
+             observed_location: ObservedLocation::default(),
+@@ -437,6 +452,7 @@ impl PlatformWebView {
+                 .unwrap_or_default();
+             drop(popups);
+             super::file_panel::cancel_file_panel(&self.inner);
++            self.input_monitor = None;
+         }
+         #[cfg(target_os = "ios")]
+         {
 ```
 
-**File**: `docs/help/en/desktop.md` (modified, +2/-2)
+**File**: `crates/codenomad-desktop-webview/src/apple_impl/page.rs` (modified, +11/-1)
 ```diff
-@@ -44,9 +44,9 @@ For desktop profiles and configuration, set `CODENOMAD_PROFILE` and `CLI_CONFIG`
- 
- 1. Open **Settings** from the desktop window you want to configure. The native window uses the active project's Location, including for a saved remote project.
- 2. In **General**, turn **Restore previous state** on or off.
--3. Use **Clear saved startup state** to clear this window’s saved restore data, reset the profile’s saved window list, and clear saved placements for its other windows. It applies immediately, without a confirmation.
-+3. Before choosing **Clear saved startup state**, back up important unsent drafts from every open window in this profile. The action resets the saved window list and clears saved startup data and window positions without asking for confirmation.
- 
--Restore can reopen workspace/SideCar tabs and active sessions, unsent text, scroll positions, panels, window placement and zoom. Tabs, drafts and layout are saved per window. Clearing startup state removes those saved items from this window and preserves CodeNomad configuration and OpenCode conversations. Save any important unsent draft elsewhere first.
-+Restore can reopen workspace/SideCar tabs and active sessions, unsent text, scroll positions, panels, window placement and zoom. Tabs, drafts and layout are saved per window. Each open window applies the clear separately. CodeNomad settings and OpenCode conversations are preserved.
- 
- Each project tab restores its own right-panel selection, Files mode and Mission reader/selection, including duplicate tabs for the same conversation.
- 
+@@ -60,6 +60,8 @@ impl PlatformWebView {
+         if state.disposed || state.kind != ViewKind::WebPreview {
+             return Err(WebViewError::RuntimeInitFailed);
+         }
++        #[cfg(target_os = "macos")]
++        let activation = state.agent_activation.clone();
+         drop(state);
+         let view = self
+             .webview
+@@ -96,7 +98,15 @@ impl PlatformWebView {
+             callback
+         };
+         #[cfg(target_os = "macos")]
+-        let op = crate::webkit_pointer::dispatch(view, op)?;
++        let op = {
++            // Already validated above: every activating step is a pointer or a call.
++            let armed = crate::webkit_pointer::activates(&op) && !activation.replace(true);
++            crate::webkit_pointer::dispatch(view, op).inspect_err(|_| {
++                if armed {
++                    activation.set(false);
++                }
++            })?
++        };
+         let (script, callback) = if let crate::PageOp::History { capture } = op {
+             // SAFETY: live main-thread WKWebView. Retain the items for identity comparison.
+             let items = unsafe {
 ```
 
-**File**: `docs/help/es/desktop.md` (modified, +2/-2)
+**File**: `crates/codenomad-desktop-webview/src/apple_impl/popup.rs` (modified, +5/-0)
 ```diff
-@@ -44,9 +44,9 @@ Para perfiles y configuración, define `CODENOMAD_PROFILE` y `CLI_CONFIG` antes
- 
- 1. Abre **Configuración** desde la ventana de escritorio que quieras configurar. La ventana nativa usa la ubicación del proyecto activo, incluidos los proyectos remotos guardados.
- 2. En **General**, activa o desactiva **Restaurar el estado anterior**.
--3. Usa **Borrar el estado de inicio guardado** para borrar los datos de restauración de esta ventana, restablecer la lista de ventanas guardada del perfil y borrar las posiciones guardadas de sus otras ventanas. Se aplica al instante, sin confirmación.
-+3. Antes de elegir **Borrar el estado de inicio guardado**, guarda en otro lugar los borradores importantes sin enviar de todas las ventanas abiertas de este perfil. La acción restablece la lista de ventanas y borra los datos de inicio y las posiciones guardadas sin pedir confirmación.
- 
--La restauración puede recuperar pestañas de espacios de trabajo o SideCars, sesiones activas, texto sin enviar, posiciones de desplazamiento, paneles, posición de ventanas y zoom. Las pestañas, los borradores y la disposición se guardan por ventana. Borrar el estado de inicio elimina esos datos guardados de esta ventana y conserva la configuración de CodeNomad y las conversaciones de OpenCode. Guarda antes en otro lugar los borradores importantes sin enviar.
-+La restauración puede recuperar pestañas de espacios de trabajo o SideCars, sesiones activas, texto sin enviar, posiciones de desplazamiento, paneles, posición de ventanas y zoom. Las pestañas, los borradores y la disposición se guardan por ventana. Cada ventana abierta aplica el borrado por separado. Se conservan la configuración de CodeNomad y las conversaciones de OpenCode.
- 
- Cada pestaña de proyecto restaura su propia selección del panel derecho, modo de Archivos y lector y selección de Misión, incluidas las pestañas duplicadas de la misma conversación.
- 
+@@ -42,6 +42,7 @@ fn build_popup_view(
+         events: VecDeque::new(),
+         popups: Vec::new(),
+         file_panel: None,
++        agent_activation: Rc::default(),
+         wake,
+     }));
+     let delegate = RuneWebViewDelegate::with_role(Rc::downgrade(&state), mtm, true);
+@@ -71,7 +72,11 @@ fn build_popup_view(
+     if let Ok(mut guard) = state.try_borrow_mut() {
+         guard.push_event(WebViewEvent::Ready);
+     }
++    // The agent drives popups too: each is a tab of its own.
++    let input_monitor =
++        super::file_panel::InputMonitor::new(&child, state.borrow().agent_activation.clone());
+     let host = PlatformWebView {
++        input_monitor,
+         mobile: None,
+         history: RefCell::default(),
+         observed_location: ObservedLocation::default(),
 ```
 
-**File**: `docs/help/fr/desktop.md` (modified, +2/-2)
+**File**: `crates/codenomad-desktop-webview/src/webkit_pointer.rs` (modified, +2/-1)
 ```diff
-@@ -44,9 +44,9 @@ Pour les profils desktop et la configuration, définissez `CODENOMAD_PROFILE` et
+@@ -40,7 +40,8 @@ pub(crate) fn dispatch(view: &platform::View, op: PageOp) -> Result<PageOp, WebV
+     Ok(PageOp::Checkpoint)
+ }
  
- 1. Ouvrez **Paramètres** depuis la fenêtre de bureau à configurer. La fenêtre native utilise l’emplacement du projet actif, y compris pour un projet distant enregistré.
- 2. Dans **Général**, activez ou désactivez **Restaurer l’état précédent**.
--3. Utilisez **Effacer l’état de démarrage enregistré** pour effacer les données de restauration de cette fenêtre, réinitialiser la liste des fenêtres du profil et effacer les positions enregistrées de ses autres fenêtres. L’action s’applique immédiatement, sans confirmation.
-+3. Avant de choisir **Effacer l’état de démarrage enregistré**, sauvegardez ailleurs les brouillons importants de toutes les fenêtres ouvertes dans ce profil. L’action réinitialise la liste des fenêtres et efface les données de démarrage et les positions enregistrées, sans demander de confirmation.
- 
--La restauration peut rouvrir les onglets d’espaces de travail ou de SideCars et les sessions actives, et rétablir les textes non envoyés, le défilement, les panneaux, la position des fenêtres et le zoom. Les onglets, brouillons et dispositions sont enregistrés par fenêtre. Effacer l’état de démarrage retire ces éléments enregistrés pour cette fenêtre et conserve la configuration de CodeNomad et les conversations OpenCode. Enregistrez d’abord ailleurs tout brouillon important.
-+La restauration peut rouvrir les onglets d’espaces de travail ou de SideCars et les sessions actives, et rétablir les textes non envoyés, le défilement, les panneaux, la position des fenêtres et le zoom. Les onglets, brouillons et dispositions sont enregistrés par fenêtre. Chaque fenêtre ouverte applique l’effacement séparément. La configuration de CodeNomad et les conversations OpenCode sont conservées.
- 
- Chaque onglet de projet retrouve sa propre sélection du panneau droit, son mode Fichiers ainsi que son lecteur et sa sélection de Mission, y compris lorsque plusieurs onglets affichent la même conversation.
- 
-```
-
-**File**: `docs/help/he/desktop.md` (modified, +2/-2)
-```diff
-@@ -44,9 +44,9 @@
- 
- 1. פתחו את **הגדרות** מחלון שולחן העבודה שברצונכם להגדיר. החלון המקורי משתמש במיקום הפרויקט הפעיל, גם אם זה פרויקט מרוחק שמור.
- 2. ב־**כללי**, הפעילו או כבו את **שחזור המצב הקודם**.
--3. בחרו **ניקוי מצב ההפעלה השמור** כדי לנקות את נתוני השחזור של החלון, לאפס את רשימת החלונות השמורה בפרופיל ולנקות את מיקומי החלונות האחרים שנשמרו בו. הפעולה מיידית וללא אישור.
-+3. לפני בחירה באפשרות **ניקוי מצב ההפעלה השמור**, שמרו במקום אחר טיוטות חשובות שלא נשלחו מכל החלונות הפתוחים בפרופיל הזה. הפעולה מאפסת את רשימת החלונות ומוחקת את נתוני ההפעלה ואת מיקומי החלונות שנשמרו, ללא בקשת אישור.
- 
--שחזור יכול לפתוח מחדש לשוניות של מרחבי עבודה ו־SideCar ושיחות פעילות, ולשחזר טקסט שלא נשלח, מיקומי גלילה, לוחות, מיקום חלון וזום. לשוניות, טיוטות ופריסה נשמרות לכל חלון. ניקוי מצב ההפעלה מסיר את הפריטים שנשמרו לחלון הזה ושומר על תצורת CodeNomad ושיחות OpenCode. שמרו מראש טיוטות חשובות שלא נשלחו במקום אחר.
-+שחזור יכול לפתוח מחדש לשוניות של מרחבי עבודה ו־SideCar ושיחות פעילות, ולשחזר טקסט שלא נשלח, מיקומי גלילה, לוחות, מיקום חלון וזום. לשוניות, טיוטות ופריסה נשמרות לכל חלון. כל חלון פתוח מבצע את הניקוי בנפרד. ההגדרות של CodeNomad והשיחות ב־OpenCode נשמרות.
- 
- כל לשונית פרויקט משחזרת את הבחירה שלה בלוח הימני, מצב קבצים ובחירת המשימה והקורא שלה, כולל לשוניות כפולות לאותה שיחה.
- 
-```
-
-**File**: `docs/help/ja/desktop.md` (modified, +2/-2)
-```diff
-@@ -44,9 +44,9 @@ Windows ショートカットの **リンク先** には `"C:\path\to\CodeNomad.
- 
- 1. 設定するデスクトップウィンドウから **設定** を開きます。ネイティブウィンドウは、保存済みのリモートプロジェクトでもアクティブなプロジェクトの Location を使います。
- 2. **一般** で **前回の状態を復元** をオンまたはオフにします。
--3. **保存された起動状態を消去** を使うと、このウィンドウの復元データが消去され、プロファイルの保存済みウィンドウ一覧がリセットされ、同じプロファイル内の他のウィンドウの保存位置も消去されます。確認なしで直ちに適用されます。
-+3. **保存された起動状態を消去** を選ぶ前に、このプロファイルで開いているすべてのウィンドウの重要な未送信の下書きを別の場所に保存してください。確認なしでウィンドウ一覧がリセットされ、保存済みの起動データとウィンドウ位置が消去されます。
- 
--復元では、ワークスペースや SideCar のタブ、アクティブなセッション、未送信テキスト、スクロール位置、パネル、ウィンドウ位置、ズームを戻せます。タブ、下書き、レイアウトはウィンドウごとに保存されます。起動状態を消去すると、このウィンドウの保存済み項目が消去され、CodeNomad の設定と OpenCode の会話は保持されます。重要な未送信の下書きは先に別の場所へ保存してください。
-+復元では、ワークスペースや SideCar のタブ、アクティブなセッション、未送信テキスト、スクロール位置、パネル、ウィンドウ位置、ズームを戻せます。タブ、下書き、レイアウトはウィンドウごとに保存されます。消去処理は開いているウィンドウごとに行われます。CodeNomad の設定と OpenCode の会話は保持されます。
- 
- 各プロジェクトタブは、同じ会話を表示する複数のタブも含め、独自の右パネルの選択、ファイルのモード、ミッションのリーダーと選択を復元します。
- 
-```
-
-**File**: `docs/help/ne/desktop.md` (modified, +2/-2)
-```diff
-@@ -44,9 +44,9 @@ Windows सर्टकटको **Target** मा `"C:\path\to\CodeNomad.exe" -
- 
- 1. कन्फिगर गर्ने डेस्कटप सञ्झ्यालबाट **सेटिङहरू** खोल्नुहोस्। नेटिभ सञ्झ्यालले बचत गरिएको रिमोट परियोजनासहित सक्रिय परियोजनाको स्थान प्रयोग गर्छ।
- 2. **सामान्य** मा **अघिल्लो अवस्था पुनर्स्थापना गर्नुहोस्** खोल्नुहोस् वा बन्द गर्नुहोस्।
--3. यस सञ्झ्यालको पुनर्स्थापना डेटा मेटाउन, प्रोफाइलको बचत गरिएको सञ्झ्याल सूची रिसेट गर्न र यसका अन्य सञ्झ्यालको बचत गरिएको स्थान मेटाउन **सुरक्षित गरिएको सुरुआती अवस्था मेटाउनुहोस्** प्रयोग गर्नुहोस्। पुष्टि नलिई तुरुन्त लागू हुन्छ।
-+3. **सुरक्षित गरिएको सुरुआती अवस्था मेटाउनुहोस्** रोज्नुअघि यस प्रोफाइलका सबै खुला सञ्झ्यालमा भएका महत्त्वपूर्ण नपठाइएका मस्यौदाहरू अर्को ठाउँमा बचत गर्नुहोस्। यो कार्यले पुष्टि नमागी सञ्झ्यालको सूची रिसेट गर्छ र बचत गरिएका सुरुआती डेटा र सञ्झ्यालका स्थानहरू मेटाउँछ।
- 
--पुनर्स्थापनाले कार्यक्षेत्र वा SideCar ट्याब र सक्रिय सत्र फेरि खोल्न सक्छ र नपठाएको पाठ, स्क्रोल स्थान, प्यानल, सञ्झ्यालको स्थान र जुम फर्काउन सक्छ। ट्याब, मस्यौदा र लेआउट हरेक सञ्झ्यालका लागि छुट्टै बचत हुन्छन्। सुरुआती अवस्था मेटाउँदा यस सञ्झ्यालका ती बचत वस्तु हट्छन् र CodeNomad कन्फिगरेसन र OpenCode कुराकानी कायम रहन्छन्। महत्वपूर्ण नपठाइएका मस्यौदा पहिले अर्को ठाउँमा बचत गर्नुहोस्।
-+पुनर्स्थापनाले कार्यक्षेत्र वा SideCar ट्याब र सक्रिय सत्र फेरि खोल्न सक्छ र नपठाएको पाठ, स्क्रोल स्थान, प्यानल, सञ्झ्यालको स्थान र जुम फर्काउन सक्छ। ट्याब, मस्यौदा र लेआउट हरेक सञ्झ्यालका लागि छुट्टै बचत हुन्छन्। हरेक खुला सञ्झ्यालले छुट्टाछुट्टै डेटा मेटाउँछ। CodeNomad का सेटिङ र OpenCode का कुराकानी कायम रहन्छन्।
- 
- प्रत्येक परियोजना ट्याबले आफ्नै दायाँ प्यानल चयन, फाइलहरू मोड र मिसन reader/चयन पुनर्स्थापित गर्छ, उही कुराकानी भएका धेरै ट्याबसमेत।
- 
+-#[cfg(target_os = "linux")]
++/// The steps after which a page's file chooser is the agent's, not the person's.
++#[cfg(any(target_os = "linux", target_os = "macos"))]
+ pub(crate) fn activates(op: &PageOp) -> bool {
+     matches!(op, PageOp::Pointer(e) if e.kind == "mousePressed" && e.button == Some("left"))
+         || matches!(
 ```
 
 ---
 
-### Incident Patch 2: `3924fbea` (2026-12-22)
-**Commit Message**: fix(recovery): keep drafts when an old disable arrives after re-enabling restore (#3554)
+### Incident Patch 2: `e2fb0624` (2026-12-28)
+**Commit Message**: fix(ci): resolve #3961 style policy violation and #3965 test setup failures (#3973)
 
-A desktop window can observe restoration as disabled just before its own
-enable command completes. Replaying that observation can erase the draft
-again when the window quits.
+## What and why
+Fixes the four `dev` CI failures from `#3961` and `#3965` (run
+`52180963282`):
+- Rename `preview::bridge::Site::origin` to `Site::logical_origin` so
+`rune-style-policy` passes without adding an exception.
+- Wait for the initial host status in
+`settings::opencode::remote_tests::preferences::open` so
+`opencode-server-trigger` is mounted before switching servers.
+- Call `settings.web.poll_stats` inside
+`settings::web_tests::websearch_key`'s step helper so provider discovery
+runs.
 
-I recheck the profile on disk before cleanup and keep writes blocked if
-the read fails. The guide and desktop help cover the handoff.
+## Verification
+- `rustfmt --edition 2024 --check`, `node scripts/check-structure.mjs`,
+`git diff --check`: passed
+- `cargo +1.99.1 run --locked -p rune-style-policy` (worktree CWD): exit
+0
+- `cargo +1.99.1 test --locked -p codenomad-rune-app --bin
+codenomad-rune settings::opencode::remote_tests::preferences`: 3 passed,
+0 failed
+- `cargo +1.99.1 test --locked -p codenomad-rune-app --bin
+codenomad-rune settings::web_tests::websearch_key`: 1 passed, 0 failed
+- `cargo +1.99.1 check --locked --target aarch64-linux-android -p
+codenomad-rune-app`: exit 0
 
-Checked formatting and the diff. The new restart and unreadable-marker
-regressions will run after integration.
-
-**File**: `dev-docs/SETTINGS.md` (modified, +15/-5)
+**File**: `packages/rune-app/src/preview/bridge.rs` (modified, +1/-1)
 ```diff
-@@ -66,8 +66,8 @@ During a [cold Servers opening](COMMAND_PALETTE.md#why-did-preferences-open-on-g
- delay `GET /api/meta` and tab to **Restore previous state**. A supported
- destination replaces General. If support is withdrawn on a verified local
- host, General stays open and the switch should keep focus as Memory appears.
--For a disabled switch, check primary workspace ownership and pending startup
--commands before investigating focus.
-+For a disabled switch, check [profile ownership](../packages/rune-app/src/workspace/state/persistence_state.rs),
-+pending startup commands and any profile change or reload in progress.
+@@ -190,7 +190,7 @@ impl Site {
  
- ## Only one draft returns after turning restoration back on
+     /// The origin the relayed content stands for.
+     #[cfg(mobile)]
+-    pub(super) fn origin(&self) -> &str {
++    pub(super) fn logical_origin(&self) -> &str {
+         &self.origin
+     }
  
-@@ -91,9 +91,19 @@ without changing either workspace. Compare the two `state.json` files:
-   the newer revision lets B save the message and
-   [rejoin the restart list](SESSION_RECOVERY.md#another-window-starts-the-clear).
- 
--If the preference was unreadable, check the generation first. With the
--same generation, [repair](../packages/rune-app/src/platform/storage/native/profile_policy.rs)
--reloads the existing data. The [repair test](../packages/rune-app/src/workspace/persistence/tests.rs)
-+### A notification arrives during a local change
-+
-+If A also loses its draft, trace the [watcher](../packages/rune-app/src/platform/window_restore.rs).
-+It can read the new generation while `restore-enabled.json` still says
-+`false`. The [restart test](../packages/rune-app/src/chat/cross_lot_f01_tests/multi_window_restart.rs)
-+queues that observation, confirms the local command, then delivers the final
-+policy. Check the message after reopening A without another edit.
-+
-+Before removing files, the [store](../packages/rune-app/src/platform/storage/native/profile_policy.rs)
-+rereads both values. A stale notification leaves the live draft eligible
-+for saving. If the read fails, [writes stay blocked](../packages/rune-app/src/platform/storage/native/windows/tests.rs).
-+Repairing an unreadable preference within the same generation reloads the
-+existing files. The [repair test](../packages/rune-app/src/workspace/persistence/tests.rs)
- blocks a blank revision 8 from overwriting revision 7 during that read.
- 
- ## Why did a file draft return after clearing startup state?
 ```
 
-**File**: `docs/help/de/desktop.md` (modified, +1/-1)
+**File**: `packages/rune-app/src/preview/mobile.rs` (modified, +1/-1)
 ```diff
-@@ -43,7 +43,7 @@ Desktop-Profil und Konfiguration wählen Sie vor dem Start mit `CODENOMAD_PROFIL
- ## Einstellungen und Startwiederherstellung {#preferences-startup}
- 
- 1. Öffnen Sie **Einstellungen** aus dem Desktop-Fenster, das Sie konfigurieren möchten. Das native Fenster verwendet den Standort des aktiven Projekts, auch bei einem gespeicherten entfernten Projekt.
--2. Schalten Sie unter **Allgemein** die Option **Vorherigen Zustand wiederherstellen** ein oder aus.
-+2. Schalten Sie unter **Allgemein** die Option **Vorherigen Zustand wiederherstellen** ein oder aus. Ist der Schalter während einer Änderung ausgegraut, warten Sie mit dem Beenden, bis er wieder verfügbar ist.
- 3. Bevor Sie **Gespeicherten Startzustand löschen** wählen, sichern Sie wichtige ungesendete Entwürfe aus allen offenen Fenstern dieses Profils an anderer Stelle. Die Aktion setzt die gespeicherte Fensterliste zurück und löscht die gespeicherten Startdaten und Fensterpositionen ohne Rückfrage.
- 
- Die Wiederherstellung kann Arbeitsbereichs- und SideCar-Tabs, aktive Sitzungen, ungesendeten Text, Scrollpositionen, Panels, Fensterposition und Zoom wiederherstellen. Tabs, Entwürfe und Layout werden pro Fenster gespeichert. Jedes offene Fenster führt den Löschvorgang separat aus. Die CodeNomad-Konfiguration und die OpenCode-Unterhaltungen bleiben erhalten.
+@@ -131,7 +131,7 @@ impl PlatformHost {
+             let site = self.document.site.as_ref();
+             view.set_popup_site_origin(
+                 site.map(bridge::Site::grant),
+-                site.map(bridge::Site::origin),
++                site.map(bridge::Site::logical_origin),
+             );
+         }
+     }
 ```
 
-**File**: `docs/help/en/desktop.md` (modified, +1/-1)
+**File**: `packages/rune-app/src/settings/opencode/remote_tests/preferences.rs` (modified, +2/-1)
 ```diff
-@@ -43,7 +43,7 @@ For desktop profiles and configuration, set `CODENOMAD_PROFILE` and `CLI_CONFIG`
- ## Settings and startup restore {#preferences-startup}
+@@ -126,7 +126,7 @@ async fn open() -> (Arc<Remote>, rune::Runtime<Harness>) {
+             {"id": "b", "name": "Oldbox", "baseUrl": "http://oldbox.test"}
+         ]),
+     );
+-    let rt = rune::Runtime::new(
++    let mut rt = rune::Runtime::new(
+         Harness {
+             status: Status::default(),
+             logging: logging::Logging::default(),
+@@ -138,6 +138,7 @@ async fn open() -> (Arc<Remote>, rune::Runtime<Harness>) {
+         (920.0, 1600.0),
+         rune::Env::new(false, 1.0),
+     );
++    pump_until(&mut rt, |h, _| h.status.value.is_some()).await;
+     (remote, rt)
+ }
  
- 1. Open **Settings** from the desktop window you want to configure. The native window uses the active project's Location, including for a saved remote project.
--2. In **General**, turn **Restore previous state** on or off.
-+2. In **General**, turn **Restore previous state** on or off. If the switch is disabled while the window applies a change, wait for it to become available before quitting.
- 3. Before choosing **Clear saved startup state**, back up important unsent drafts from every open window in this profile. The action resets the saved window list and clears saved startup data and window positions without asking for confirmation.
- 
- Restore can reopen workspace/SideCar tabs and active sessions, unsent text, scroll positions, panels, window placement and zoom. Tabs, drafts and layout are saved per window. Each open window applies the clear separately. CodeNomad settings and OpenCode conversations are preserved.
 ```
 
-**File**: `docs/help/es/desktop.md` (modified, +1/-1)
+**File**: `packages/rune-app/src/settings/web_tests/websearch_key.rs` (modified, +5/-1)
 ```diff
-@@ -43,7 +43,7 @@ Para perfiles y configuración, define `CODENOMAD_PROFILE` y `CLI_CONFIG` antes
- ## Configuración y restauración al iniciar {#preferences-startup}
- 
- 1. Abre **Configuración** desde la ventana de escritorio que quieras configurar. La ventana nativa usa la ubicación del proyecto activo, incluidos los proyectos remotos guardados.
--2. En **General**, activa o desactiva **Restaurar el estado anterior**.
-+2. En **General**, activa o desactiva **Restaurar el estado anterior**. Si el interruptor se deshabilita mientras la ventana aplica un cambio, espera a que vuelva a estar disponible antes de salir.
- 3. Antes de elegir **Borrar el estado de inicio guardado**, guarda en otro lugar los borradores importantes sin enviar de todas las ventanas abiertas de este perfil. La acción restablece la lista de ventanas y borra los datos de inicio y las posiciones guardadas sin pedir confirmación.
- 
- La restauración puede recuperar pestañas de espacios de trabajo o SideCars, sesiones activas, texto sin enviar, posiciones de desplazamiento, paneles, posición de ventanas y zoom. Las pestañas, los borradores y la disposición se guardan por ventana. Cada ventana abierta aplica el borrado por separado. Se conservan la configuración de CodeNomad y las conversaciones de OpenCode.
-```
-
-**File**: `docs/help/fr/desktop.md` (modified, +1/-1)
-```diff
-@@ -43,7 +43,7 @@ Pour les profils desktop et la configuration, définissez `CODENOMAD_PROFILE` et
- ## Paramètres et restauration au lancement {#preferences-startup}
- 
- 1. Ouvrez **Paramètres** depuis la fenêtre de bureau à configurer. La fenêtre native utilise l’emplacement du projet actif, y compris pour un projet distant enregistré.
--2. Dans **Général**, activez ou désactivez **Restaurer l’état précédent**.
-+2. Dans **Général**, activez ou désactivez **Restaurer l’état précédent**. Si le bouton est grisé pendant que la fenêtre applique un changement, attendez qu’il soit de nouveau disponible avant de quitter.
- 3. Avant de choisir **Effacer l’état de démarrage enregistré**, sauvegardez ailleurs les brouillons importants de toutes les fenêtres ouvertes dans ce profil. L’action réinitialise la liste des fenêtres et efface les données de démarrage et les positions enregistrées, sans demander de confirmation.
- 
- La restauration peut rouvrir les onglets d’espaces de travail ou de SideCars et les sessions actives, et rétablir les textes non envoyés, le défilement, les panneaux, la position des fenêtres et le zoom. Les onglets, brouillons et dispositions sont enregistrés par fenêtre. Chaque fenêtre ouverte applique l’effacement séparément. La configuration de CodeNomad et les conversations OpenCode sont conservées.
-```
-
-**File**: `docs/help/he/desktop.md` (modified, +1/-1)
-```diff
-@@ -43,7 +43,7 @@
- ## הגדרות ושחזור בהפעלה {#preferences-startup}
- 
- 1. פתחו את **הגדרות** מחלון שולחן העבודה שברצונכם להגדיר. החלון המקורי משתמש במיקום הפרויקט הפעיל, גם אם זה פרויקט מרוחק שמור.
--2. ב־**כללי**, הפעילו או כבו את **שחזור המצב הקודם**.
-+2. ב־**כללי**, הפעילו או כבו את **שחזור המצב הקודם**. אם המתג מושבת בזמן שהחלון מחיל שינוי, המתינו עד שיהיה זמין שוב לפני היציאה.
- 3. לפני בחירה באפשרות **ניקוי מצב ההפעלה השמור**, שמרו במקום אחר טיוטות חשובות שלא נשלחו מכל החלונות הפתוחים בפרופיל הזה. הפעולה מאפסת את רשימת החלונות ומוחקת את נתוני ההפעלה ואת מיקומי החלונות שנשמרו, ללא בקשת אישור.
- 
- שחזור יכול לפתוח מחדש לשוניות של מרחבי עבודה ו־SideCar ושיחות פעילות, ולשחזר טקסט שלא נשלח, מיקומי גלילה, לוחות, מיקום חלון וזום. לשוניות, טיוטות ופריסה נשמרות לכל חלון. כל חלון פתוח מבצע את הניקוי בנפרד. ההגדרות של CodeNomad והשיחות ב־OpenCode נשמרות.
-```
-
-**File**: `docs/help/ja/desktop.md` (modified, +1/-1)
-```diff
-@@ -43,7 +43,7 @@ Windows ショートカットの **リンク先** には `"C:\path\to\CodeNomad.
- ## 設定と起動時の復元 {#preferences-startup}
- 
- 1. 設定するデスクトップウィンドウから **設定** を開きます。ネイティブウィンドウは、保存済みのリモートプロジェクトでもアクティブなプロジェクトの Location を使います。
--2. **一般** で **前回の状態を復元** をオンまたはオフにします。
-+2. **一般** で **前回の状態を復元** をオンまたはオフにします。ウィンドウが変更を適用している間にスイッチが操作できなくなった場合は、再び操作できるようになってから終了してください。
- 3. **保存された起動状態を消去** を選ぶ前に、このプロファイルで開いているすべてのウィンドウの重要な未送信の下書きを別の場所に保存してください。確認なしでウィンドウ一覧がリセットされ、保存済みの起動データとウィンドウ位置が消去されます。
- 
- 復元では、ワークスペースや SideCar のタブ、アクティブなセッション、未送信テキスト、スクロール位置、パネル、ウィンドウ位置、ズームを戻せます。タブ、下書き、レイアウトはウィンドウごとに保存されます。消去処理は開いているウィンドウごとに行われます。CodeNomad の設定と OpenCode の会話は保持されます。
-```
-
-**File**: `docs/help/ne/desktop.md` (modified, +1/-1)
-```diff
-@@ -43,7 +43,7 @@ Windows सर्टकटको **Target** मा `"C:\path\to\CodeNomad.exe" -
- ## सेटिङ र सुरुवाती पुनर्स्थापना {#preferences-startup}
- 
- 1. कन्फिगर गर्ने डेस्कटप सञ्झ्यालबाट **सेटिङहरू** खोल्नुहोस्। नेटिभ सञ्झ्यालले बचत गरिएको रिमोट परियोजनासहित सक्रिय परियोजनाको स्थान प्रयोग गर्छ।
--2. **सामान्य** मा **अघिल्लो अवस्था पुनर्स्थापना गर्नुहोस्** खोल्नुहोस् वा बन्द गर्नुहोस्।
-+2. **सामान्य** मा **अघिल्लो अवस्था पुनर्स्थापना गर्नुहोस्** खोल्नुहोस् वा बन्द गर्नुहोस्। सञ्झ्यालले परिवर्तन लागू गर्दा स्विच निष्क्रिय भएमा, बाहिर निस्कनुअघि स्विच फेरि उपलब्ध नभएसम्म पर्खनुहोस्।
- 3. **सुरक्षित गरिएको सुरुआती अवस्था मेटाउनुहोस्** रोज्नुअघि यस प्रोफाइलका सबै खुला सञ्झ्यालमा भएका महत्त्वपूर्ण नपठाइएका मस्यौदाहरू अर्को ठाउँमा बचत गर्नुहोस्। यो कार्यले पुष्टि नमागी सञ्झ्यालको सूची रिसेट गर्छ र बचत गरिएका सुरुआती डेटा र सञ्झ्यालका स्थानहरू मेटाउँछ।
- 
- पुनर्स्थापनाले कार्यक्षेत्र वा SideCar ट्याब र सक्रिय सत्र फेरि खोल्न सक्छ र नपठाएको पाठ, स्क्रोल स्थान, प्यानल, सञ्झ्यालको स्थान र जुम फर्काउन सक्छ। ट्याब, मस्यौदा र लेआउट हरेक सञ्झ्यालका लागि छुट्टै बचत हुन्छन्। हरेक खुला सञ्झ्यालले छुट्टाछुट्टै डेटा मेटाउँछ। CodeNomad का सेटिङ र OpenCode का कुराकानी कायम रहन्छन्।
+@@ -70,10 +70,14 @@ fn a_host_without_saved_servers_still_opens_the_web_search_key_field() {
+     rt.state.settings.shared.borrow_mut().provider_target =
+         Some(Target::fixture(backend, "owned", None));
+     let step = |rt: &mut rune::Runtime<State>| {
+-        rt.update(|s, _| {
++        rt.update(|s, tx| {
+             let mut prefs = s.settings.shared.borrow_mut();
+             let _ = prefs.poll();
+             let _ = s.settings.web.poll(&mut prefs, &s.wake, true);
++            let _ = s
++                .settings
++                .web
++                .poll_stats(&mut prefs, &s.wake, true, 0.0, tx);
+         });
+         rt.frame(0.02);
+         std::thread::sleep(Duration::from_millis(15));
 ```
 
 ---
 
-### Incident Patch 3: `7a4b4677` (2026-12-22)
-**Commit Message**: fix(preview): keep deletion events on their originating server (#3535)
+### Incident Patch 3: `0e71bd58` (2026-12-27)
+**Commit Message**: fix(ui): reorder tabs with a finger, without arrows in Customize (#3959)
 
-A sidebar deletion or a queued session event could close a live page owned by an independent copy of the session on another server. Carry the originating connection and its server identity through both paths and check the owner and browser holds before releasing them. Keep the event independent of the HTTP client and its stream subscription.
+A finger now reorders project tabs and right-panel tabs, which only a
+mouse could do. The up and down arrows of **Customize right panel** are
+gone: Status sections already move by their grip in Status itself.
 
-Reuse the same local match for blank cleanup. Keep the draft recovery scope and native delete requests unchanged. Cover a late event after tab changes, an unrelated browser hold at the same address and a deleted parent with an active child. Document the behavior in the developer guides and ten help locales.
+- **All tabs fit:** a swipe moves the tab.
+- **The strip scrolls:** a swipe still scrolls it; hold a tab, then drag
+it. Android and iOS give a short vibration when the tab is picked up.
+- **Hold and release a project tab:** opens its Rename menu, now when
+the finger lifts.
 
-**File**: `crates/codenomad-client/src/http/mod.rs` (modified, +32/-0)
+**Platforms:** Android, iOS, Web and computers with a touch screen.
+Nothing changes with a mouse; the Up and Down keys still work in
+Customize.
+
+**Verified:** rustfmt, structure, semgrep, jscpd. In a windowless run
+with simulated touch, on both strips: swipe with and without overflow,
+hold then drag, scrolling at the edge, menu on release, and a normal tap
+afterwards. Not tried on a real phone.
+
+**File**: `crates/rune-theme-codenomad/assets/catalogues/de.json` (modified, +0/-4)
 ```diff
-@@ -116,6 +116,38 @@ pub struct Http(
-     Arc<crate::stream::Hub>,
-     Option<Arc<RelayAuthority>>,
- );
-+
-+/// Origin of an already observed result. A queued event can keep this identity
-+/// without holding the HTTP client, credentials or its own stream subscription.
-+#[derive(Clone)]
-+pub struct ServerSource {
-+    base: String,
-+    connection: Arc<OnceLock<String>>,
-+}
-+
-+impl From<&crate::backend::Backend> for ServerSource {
-+    fn from(backend: &crate::backend::Backend) -> Self {
-+        Self {
-+            base: backend.base.clone(),
-+            connection: backend.client.1.clone(),
-+        }
-+    }
-+}
-+
-+impl ServerSource {
-+    /// A closed stream can expire live attestation after a write has succeeded.
-+    /// Only use this for local reconciliation, never to authorize another request.
-+    pub fn matches(&self, target: &crate::backend::Backend) -> bool {
-+        self.base == target.base
-+            && !target.client.server_identity_mismatch()
-+            && (Arc::ptr_eq(&self.connection, &target.client.1)
-+                || self
-+                    .connection
-+                    .get()
-+                    .is_some_and(|id| target.client.server_identity() == Some(id)))
-+    }
-+}
-+
- struct RelayAuthority {
-     base: String,
-     proof: reqwest::header::HeaderValue,
+@@ -805,10 +805,6 @@
+   "instanceShell.rightPanel.actions.refreshDirty.message": "Die Datei hat ungespeicherte Änderungen. Das Aktualisieren verwirft Ihre Bearbeitungen. Fortfahren?",
+   "instanceShell.rightPanel.actions.save": "Speichern",
+   "instanceShell.rightPanel.customize.dragToReorder": "Ziehen zum Neuordnen.",
+-  "instanceShell.rightPanel.customize.moveStatusSectionDown": "Statusabschnitt {label} nach unten verschieben",
+-  "instanceShell.rightPanel.customize.moveStatusSectionUp": "Statusabschnitt {label} nach oben verschieben",
+-  "instanceShell.rightPanel.customize.moveTabDown": "Tab {label} nach unten verschieben",
+-  "instanceShell.rightPanel.customize.moveTabUp": "Tab {label} nach oben verschieben",
+   "instanceShell.rightPanel.customize.reset": "Zurücksetzen",
+   "instanceShell.rightPanel.customize.tabs": "Tabs",
+   "instanceShell.rightPanel.customize.title": "Rechtes Panel anpassen",
 ```
 
-**File**: `dev-docs/BROWSER_AUTOMATION.md` (modified, +16/-0)
+**File**: `crates/rune-theme-codenomad/assets/catalogues/en.json` (modified, +0/-4)
 ```diff
-@@ -273,6 +273,22 @@ by connection and closes a live page only for its owning tab. The
- [parked preview fixture](../packages/rune-app/src/preview/tests/ownership_and_proxy.rs)
- delivers the same deletion first to another tab, then to the owner.
- 
-+### A deletion arrives after switching servers
-+
-+If a page closes when another tab deletes a conversation, check which
-+server sent the result. A [sidebar deletion](../packages/rune-app/src/shell/session_actions/poll.rs)
-+keeps the backend that performed the write. A [reader event](../packages/rune-app/src/chat/transport.rs)
-+captures its [source](../crates/codenomad-client/src/http/mod.rs) when the
-+stream starts. Both compare that source with the [owner's tab](../packages/rune-app/src/workspace/state/cleanup.rs)
-+before closing an open preview.
-+
-+In the [late event fixture](../packages/rune-app/src/workspace/state/tests/drafts/recovery.rs),
-+the second tab owns `ses_copy` when the first tab's deletion arrives.
-+The page closes on the original connection and stays open on another
-+server. Check [browser holds](../packages/rune-app/src/preview/native_browser_hold/tests.rs)
-+separately: two connections can share a URL before their identities are
-+known. Only the originating connection loses its hold.
-+
- ### Forward after reopening a native session preview
- 
- Visit A, B and C, go Back to B, then close and reopen the preview.
+@@ -805,10 +805,6 @@
+   "instanceShell.rightPanel.actions.refreshDirty.message": "File has unsaved changes. Refresh will discard your edits. Continue?",
+   "instanceShell.rightPanel.actions.save": "Save",
+   "instanceShell.rightPanel.customize.dragToReorder": "Drag to reorder.",
+-  "instanceShell.rightPanel.customize.moveStatusSectionDown": "Move {label} status section down",
+-  "instanceShell.rightPanel.customize.moveStatusSectionUp": "Move {label} status section up",
+-  "instanceShell.rightPanel.customize.moveTabDown": "Move {label} tab down",
+-  "instanceShell.rightPanel.customize.moveTabUp": "Move {label} tab up",
+   "instanceShell.rightPanel.customize.reset": "Reset",
+   "instanceShell.rightPanel.customize.tabs": "Tabs",
+   "instanceShell.rightPanel.customize.title": "Customize right panel",
 ```
 
-**File**: `dev-docs/SESSION_RECOVERY.md` (modified, +5/-0)
+**File**: `crates/rune-theme-codenomad/assets/catalogues/es.json` (modified, +0/-4)
 ```diff
-@@ -549,6 +549,8 @@ If the active session belongs to a deleted subtree, the
- [parent deletion fixture](../packages/rune-app/src/shell/session_actions/tests/deletion.rs)
- shows why the client skips `ses_deleting` and selects `ses_survivor`.
- The fallback uses the displayed order captured before removing favorites.
-+Each member of the subtree retains the deletion's server when the client
-+checks [which preview to close](BROWSER_AUTOMATION.md#a-deletion-arrives-after-switching-servers).
- The same file checks that a confirmed deletion can
- [recover an unsent draft](#transfer-after-session-deletion) without waiting
- for a deletion event.
-@@ -693,6 +695,9 @@ to see which draft appears first and where to find the other.
-    if the slot is available across tabs.
- 
- An active editor can defer transfer until leaving the conversation.
-+The [window queue](../packages/rune-app/src/workspace/state/drafts/deletion.rs)
-+keeps the originating project for draft recovery and the stream's server
-+for [preview ownership](BROWSER_AUTOMATION.md#a-deletion-arrives-after-switching-servers).
- When unselecting or switching conversations, or closing a tab and keeping
- its drafts, Rune drains queued confirmations and captures the draft state
- before processing deletion recovery. This keeps a confirmed prompt from
+@@ -805,10 +805,6 @@
+   "instanceShell.rightPanel.actions.refreshDirty.message": "El archivo tiene cambios sin guardar. Actualizar discardará tus ediciones. ¿Continuar?",
+   "instanceShell.rightPanel.actions.save": "Guardar",
+   "instanceShell.rightPanel.customize.dragToReorder": "Arrastra para reordenar.",
+-  "instanceShell.rightPanel.customize.moveStatusSectionDown": "Bajar sección de estado {label}",
+-  "instanceShell.rightPanel.customize.moveStatusSectionUp": "Subir sección de estado {label}",
+-  "instanceShell.rightPanel.customize.moveTabDown": "Bajar pestaña {label}",
+-  "instanceShell.rightPanel.customize.moveTabUp": "Subir pestaña {label}",
+   "instanceShell.rightPanel.customize.reset": "Restablecer",
+   "instanceShell.rightPanel.customize.tabs": "Pestañas",
+   "instanceShell.rightPanel.customize.title": "Personalizar panel derecho",
 ```
 
-**File**: `docs/help/de/history.md` (modified, +3/-1)
+**File**: `crates/rune-theme-codenomad/assets/catalogues/fr.json` (modified, +0/-4)
 ```diff
-@@ -89,7 +89,9 @@ Das Löschen einer übergeordneten Sitzung löscht auch deren nachgeordnete Unte
- 1. Bevorzugen Sie **Sitzung löschen** in einer bestimmten Zeile, wenn Sie genau wissen, welche Unterhaltung entfernt werden soll.
- 2. Führen Sie für umfassendere Wartung **Sitzungen bereinigen** aus und lesen Sie die Bestätigung **Tiefenbereinigung der Sitzungen**.
- 
--Die automatische Bereinigung und **Sitzungen bereinigen** löschen nur nachweislich leere, inaktive Sitzungen ohne Untersitzungen. Favoriten und ihre übergeordneten Sitzungen bleiben ordnerübergreifend erhalten. Webvorschauen auf anderen Servern bleiben geöffnet.
-+Die automatische Bereinigung und **Sitzungen bereinigen** löschen nur nachweislich leere, inaktive Sitzungen ohne Untersitzungen. Favoriten und ihre übergeordneten Sitzungen bleiben ordnerübergreifend erhalten.
-+
-+Beim Löschen einer Sitzung schließt sich ihre Webvorschau. Vorschauen auf anderen Servern bleiben geöffnet, auch wenn zwei Sitzungen dieselbe ID haben.
- 
- Wenn eine Unterhaltung beim Bereinigen verschwindet, finden Sie ihren Entwurf und ihre Anhänge im Eingabefeld für eine neue Unterhaltung im Projekt. Mit **Entwurf wechseln** öffnen Sie einen gespeicherten Entwurf, ohne den aktuellen zu überschreiben. Das gilt auch beim erneuten Öffnen des Projekts.
- 
+@@ -805,10 +805,6 @@
+   "instanceShell.rightPanel.actions.refreshDirty.message": "Le fichier a des modifications non enregistrées. Actualiser supprimera vos modifications. Continuer ?",
+   "instanceShell.rightPanel.actions.save": "Enregistrer",
+   "instanceShell.rightPanel.customize.dragToReorder": "Faites glisser pour réordonner.",
+-  "instanceShell.rightPanel.customize.moveStatusSectionDown": "Descendre la section de statut {label}",
+-  "instanceShell.rightPanel.customize.moveStatusSectionUp": "Monter la section de statut {label}",
+-  "instanceShell.rightPanel.customize.moveTabDown": "Descendre l'onglet {label}",
+-  "instanceShell.rightPanel.customize.moveTabUp": "Monter l'onglet {label}",
+   "instanceShell.rightPanel.customize.reset": "Réinitialiser",
+   "instanceShell.rightPanel.customize.tabs": "Onglets",
+   "instanceShell.rightPanel.customize.title": "Personnaliser le panneau droit",
 ```
 
-**File**: `docs/help/en/history.md` (modified, +3/-1)
+**File**: `crates/rune-theme-codenomad/assets/catalogues/he.json` (modified, +0/-4)
 ```diff
-@@ -89,7 +89,9 @@ Deleting a parent session also deletes its descendant subsessions and their hist
- 1. Prefer a specific row's **Delete session** when you know exactly which conversation should go.
- 2. For broader maintenance, run **Scrub Sessions** and read the **Deep Clean Sessions** confirmation.
- 
--Automatic cleanup and **Scrub Sessions** remove only verified empty, inactive sessions without children. Favorites and their ancestors are kept across folders. Cleanup leaves web previews on other servers open.
-+Automatic cleanup and **Scrub Sessions** remove only verified empty, inactive sessions without children. Favorites and their ancestors are kept across folders.
-+
-+Deleting a session closes its web preview. Previews on other servers stay open, even when two sessions share an ID.
- 
- If a conversation disappears during cleanup, look for its unsent text and attachments in the project’s new-conversation composer. Use **Switch draft** to open a saved draft without replacing the current one. This also works when you reopen the project.
- 
+@@ -805,10 +805,6 @@
+   "instanceShell.rightPanel.actions.refreshDirty.message": "לקובץ יש שינויים שלא נשמרו. רענון יבטל את העריכות שלך. להמשיך?",
+   "instanceShell.rightPanel.actions.save": "שמור",
+   "instanceShell.rightPanel.customize.dragToReorder": "גררו כדי לסדר מחדש.",
+-  "instanceShell.rightPanel.customize.moveStatusSectionDown": "העברת מקטע הסטטוס {label} למטה",
+-  "instanceShell.rightPanel.customize.moveStatusSectionUp": "העברת מקטע הסטטוס {label} למעלה",
+-  "instanceShell.rightPanel.customize.moveTabDown": "העברת הכרטיסייה {label} למטה",
+-  "instanceShell.rightPanel.customize.moveTabUp": "העברת הכרטיסייה {label} למעלה",
+   "instanceShell.rightPanel.customize.reset": "איפוס",
+   "instanceShell.rightPanel.customize.tabs": "כרטיסיות",
+   "instanceShell.rightPanel.customize.title": "התאמת הלוח הימני",
 ```
 
-**File**: `docs/help/es/history.md` (modified, +3/-1)
+**File**: `crates/rune-theme-codenomad/assets/catalogues/ja.json` (modified, +0/-4)
 ```diff
-@@ -89,7 +89,9 @@ Eliminar una sesión padre también elimina sus subsesiones descendientes y su h
- 1. Prefiere **Eliminar sesión** en una fila específica cuando sepas exactamente qué conversación debe desaparecer.
- 2. Para un mantenimiento más amplio, ejecuta **Depurar sesiones** y lee la confirmación **Limpieza profunda de sesiones**.
- 
--La limpieza automática y **Depurar sesiones** solo eliminan sesiones verificadas como vacías, inactivas y sin subsesiones. Los favoritos y sus antecesores se conservan incluso si están marcados en otra carpeta. Las vistas previas web de otros servidores permanecen abiertas.
-+La limpieza automática y **Depurar sesiones** solo eliminan sesiones verificadas como vacías, inactivas y sin subsesiones. Los favoritos y sus antecesores se conservan incluso si están marcados en otra carpeta.
-+
-+Al eliminar una sesión se cierra su vista previa web. Las vistas previas de otros servidores permanecen abiertas, incluso si dos sesiones tienen el mismo identificador.
- 
- Si una conversación desaparece durante la limpieza, encontrarás el texto sin enviar y sus adjuntos en el cuadro de nueva conversación del proyecto. Usa **Cambiar de borrador** para abrir un borrador guardado sin sobrescribir el actual. También puedes recuperarlos al volver a abrir el proyecto.
- 
+@@ -805,10 +805,6 @@
+   "instanceShell.rightPanel.actions.refreshDirty.message": "ファイルには未保存の変更があります。更新すると編集が破棄されます。続行しますか？",
+   "instanceShell.rightPanel.actions.save": "保存",
+   "instanceShell.rightPanel.customize.dragToReorder": "ドラッグして並べ替えます。",
+-  "instanceShell.rightPanel.customize.moveStatusSectionDown": "{label} ステータスセクションを下へ移動",
+-  "instanceShell.rightPanel.customize.moveStatusSectionUp": "{label} ステータスセクションを上へ移動",
+-  "instanceShell.rightPanel.customize.moveTabDown": "{label} タブを下へ移動",
+-  "instanceShell.rightPanel.customize.moveTabUp": "{label} タブを上へ移動",
+   "instanceShell.rightPanel.customize.reset": "リセット",
+   "instanceShell.rightPanel.customize.tabs": "タブ",
+   "instanceShell.rightPanel.customize.title": "右パネルをカスタマイズ",
 ```
 
-**File**: `docs/help/fr/history.md` (modified, +3/-1)
+**File**: `crates/rune-theme-codenomad/assets/catalogues/ne.json` (modified, +0/-4)
 ```diff
-@@ -89,7 +89,9 @@ Supprimer une session parente supprime aussi ses sous-sessions descendantes et l
- 1. Préférez **Supprimer la session** sur une ligne précise lorsque vous savez exactement quelle conversation doit disparaître.
- 2. Pour une maintenance plus large, exécutez **Nettoyer les sessions** et lisez la confirmation **Nettoyage approfondi des sessions**.
- 
--Le nettoyage automatique et **Nettoyer les sessions** suppriment uniquement les sessions vérifiées comme vides, inactives et sans sous-session. Les favoris et leurs ancêtres sont préservés même s’ils sont marqués dans un autre dossier. Les aperçus web des autres serveurs restent ouverts.
-+Le nettoyage automatique et **Nettoyer les sessions** suppriment uniquement les sessions vérifiées comme vides, inactives et sans sous-session. Les favoris et leurs ancêtres sont préservés même s’ils sont marqués dans un autre dossier.
-+
-+Supprimer une session ferme son aperçu web. Les aperçus des autres serveurs restent ouverts, même si deux sessions ont le même identifiant.
- 
- Si une conversation disparaît pendant le nettoyage, retrouvez son texte non envoyé et ses pièces jointes dans le composeur de nouvelle conversation du projet. Utilisez **Changer de brouillon** pour ouvrir un brouillon enregistré sans écraser celui en cours. La récupération fonctionne aussi à la réouverture du projet.
- 
+@@ -805,10 +805,6 @@
+   "instanceShell.rightPanel.actions.refreshDirty.message": "फाइलमा बचत नगरिएका परिवर्तनहरू छन्। रिफ्रेस गर्दा तपाईंका सम्पादनहरू हराउनेछन्। जारी राख्ने?",
+   "instanceShell.rightPanel.actions.save": "बचत",
+   "instanceShell.rightPanel.customize.dragToReorder": "पुनःक्रमबद्ध गर्न तान्नुहोस्।",
+-  "instanceShell.rightPanel.customize.moveStatusSectionDown": "{label} स्थिति खण्ड तल सार्नुहोस्",
+-  "instanceShell.rightPanel.customize.moveStatusSectionUp": "{label} स्थिति खण्ड माथि सार्नुहोस्",
+-  "instanceShell.rightPanel.customize.moveTabDown": "{label} ट्याब तल सार्नुहोस्",
+-  "instanceShell.rightPanel.customize.moveTabUp": "{label} ट्याब माथि सार्नुहोस्",
+   "instanceShell.rightPanel.customize.reset": "रिसेट गर्नुहोस्",
+   "instanceShell.rightPanel.customize.tabs": "ट्याबहरू",
+   "instanceShell.rightPanel.customize.title": "दायाँ प्यानल अनुकूलन गर्नुहोस्",
 ```
 
-**File**: `docs/help/he/history.md` (modified, +3/-1)
+**File**: `crates/rune-theme-codenomad/assets/catalogues/pt-BR.json` (modified, +0/-4)
 ```diff
-@@ -89,7 +89,9 @@ CodeNomad קורא את השימוש בהקשר רק כשפותחים או מר
- 1. העדיפו **מחק סשן** של שורה מסוימת כשאתם יודעים בדיוק איזו שיחה צריכה להימחק.
- 2. לתחזוקה רחבה יותר, הפעילו **נקה סשנים** וקראו את אישור **ניקוי עמוק של סשנים**.
- 
--הניקוי האוטומטי והפקודה **נקה סשנים** מוחקים רק סשנים שאומתו כריקים, לא פעילים וללא תת־סשנים. מועדפים והסשנים שמעליהם נשמרים גם כשהם מסומנים בתיקייה אחרת. תצוגות מקדימות של אתרים בשרתים אחרים נשארות פתוחות.
-+הניקוי האוטומטי והפקודה **נקה סשנים** מוחקים רק סשנים שאומתו כריקים, לא פעילים וללא תת־סשנים. מועדפים והסשנים שמעליהם נשמרים גם כשהם מסומנים בתיקייה אחרת.
-+
-+מחיקת סשן סוגרת את תצוגת האינטרנט המקדימה שלו. תצוגות מקדימות בשרתים אחרים נשארות פתוחות גם אם לשני סשנים יש אותו מזהה.
- 
- אם שיחה נעלמת במהלך הניקוי, הטקסט שלא נשלח והקבצים המצורפים נמצאים בעורך של שיחה חדשה בפרויקט. השתמשו ב־**מעבר לטיוטה אחרת** כדי לפתוח טיוטה שמורה בלי לדרוס את הטיוטה הנוכחית. אפשר לשחזר אותם גם כשפותחים את הפרויקט מחדש.
- 
+@@ -805,10 +805,6 @@
+   "instanceShell.rightPanel.actions.refreshDirty.message": "O arquivo tem alterações não salvas. Atualizar vai descartar suas edições. Continuar?",
+   "instanceShell.rightPanel.actions.save": "Salvar",
+   "instanceShell.rightPanel.customize.dragToReorder": "Arraste para reordenar.",
+-  "instanceShell.rightPanel.customize.moveStatusSectionDown": "Mover a seção de status {label} para baixo",
+-  "instanceShell.rightPanel.customize.moveStatusSectionUp": "Mover a seção de status {label} para cima",
+-  "instanceShell.rightPanel.customize.moveTabDown": "Mover a aba {label} para baixo",
+-  "instanceShell.rightPanel.customize.moveTabUp": "Mover a aba {label} para cima",
+   "instanceShell.rightPanel.customize.reset": "Redefinir",
+   "instanceShell.rightPanel.customize.tabs": "Abas",
+   "instanceShell.rightPanel.customize.title": "Personalizar painel direito",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3558** (2026-12-22): fix(history): fix LayoutMode visibility and outline input parsing in server-rs (@pascalandr)
-- **PR #3557** (2026-12-22): fix(recovery): save open content when Retry finishes a failed reactivation (@pascalandr)
-- **PR #3556** (2026-12-22): feat(history): read the timeline from the OpenCode database in the server (@pascalandr)
-- **PR #3555** (2026-12-22): fix(recovery): bring back every open window's draft when restore is turned on again (@pascalandr)
-- **PR #3554** (2026-12-22): fix(recovery): keep drafts when an old disable arrives after re-enabling restore (@pascalandr)
-- **PR #3553** (2026-12-22): refactor(install): read the service identity in Rust instead of Bun (@pascalandr)
+- **PR #3983** (2026-12-28): Keep site popups from taking the keyboard behind another tab (@pascalandr)
+- **PR #3980** (2026-12-28): fix(macos): draw a hidden preview on demand without taking the keyboard (@pascalandr)
+- **PR #3979** (2026-12-28): fix(chat): refresh virtual rows when tool action visibility changes (@pascalandr)
+- **PR #3978** (2026-12-28): fix(android): pause hidden previews and capture the current page on demand (@pascalandr)
+- **PR #3977** (2026-12-28): fix(missions): keep root pause and stop interruptions across failures and restarts (@pascalandr)
+- **PR #3976** (2026-12-28): fix(ios): capture the hidden preview document outside its window (@pascalandr)
 
 ---
 
@@ -2622,65 +2572,35 @@ Reuse the same local match for blank cleanup. Keep the draft recovery scope and 
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. recovery): save edits made while another window clears startup state
+## X. preview): suppress macOS file chooser after agent activation
 
 **RULE**:
-When implementing operations in `dev-docs/SESSION_RECOVERY.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NeuralNomadsAI/CodeNomad. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/codenomad-desktop-webview/src/apple_impl.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NeuralNomadsAI/CodeNomad. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `767d457f`: recovery): save edits made while another window clears startup state. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b97398ff`: preview): suppress macOS file chooser after agent activation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `dev-docs/SESSION_RECOVERY.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/codenomad-desktop-webview/src/apple_impl.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-With **Restore previous state** enabled, choose **Clear saved startup state**,
-edit `a.rs`, type a message, open another page in the Web preview, then
-quit before the result arrives. Follow the
-[shutdown callback](../packages/rune-app/src/lifecycle.rs) in order:
-   up to five seconds for the [local command or a profile change already
-   being applied](../packages/rune-app/src/settings/startup_state.rs).
-   It applies the result, records which file and preview are open, then releases the pages.
-3. If the snapshot and file drafts are saved in full or need no write,
-   and no oversized draft remains, the window releases its projects on
-   the server. Otherwise the projects stay registered.
-| Workspace and unsent messages | [`flush`](../packages/rune-app/src/workspace/persistence/snapshot.rs) refuses the snapshot. Text typed during the clear is missing from both the saved state and the recovery window. |
-
-On timeout, check which result was pending: the window's own `startup.flight`
-or a change from another window in `resetting_profile`.
-
-### Another window starts the clear
-
-Window A clears startup state while B stays open in the same profile. Distinguish
-[closing B from quitting the ap
+    /// An agent activated the page since the person last did: its file chooser stays shut.
+    #[cfg(target_os = "macos")]
+    agent_activation: Rc<std::cell::Cell<bool>>,
+    input_monitor: Option<file_panel::InputMonitor>,
+    #[cfg(target_os = "macos")]
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-Choose **Clear saved startup state**, edit `a.rs`, type a message, open
-another page in the Web preview, then close the window before the result
-arrives. Follow the [shutdown callback](../packages/rune-app/src/lifecycle.rs)
-in order:
-   up to five seconds for a change this window started, applies its
-   result, records which file and preview are open, then releases the pages.
-3. When the snapshot and file drafts are saved or unchanged and no oversized draft
-   remains, the window releases its projects on the server. Otherwise the
-   projects stay registered.
-| Workspace and unsent messages | [`flush`](../packages/rune-app/src/workspace/persistence/snapshot.rs) refuses the snapshot. The unsent messages are missing from both the saved state and the recovery window. |
-
-Two paths reach that state. The five-second wait can expire. A change made
-in another window also arrives through
-[`poll_profile_policy`](../packages/rune-app/src/workspace/persistence/mutations.rs),
-whose result is held in `resetting_profile`; shutdown waits only for the
-[command in `startup.flight`](../packages/rune-app/src/settings/startup_state.rs).
-To tell them apart, check which of the two receivers was pending be
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `767d457f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b97398ff` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
