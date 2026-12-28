@@ -25219,5 +25219,20 @@
     "qualityScore": 718,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-27T06:20:05.471Z"
+  },
+  {
+    "name": "niubigeo",
+    "fullName": "Albert-Weasker/niubigeo",
+    "url": "https://github.com/Albert-Weasker/niubigeo",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": "Open-source GEO & AI visibility CLI, TypeScript SDK, GitHub Action & B2B lead finder for ChatGPT, Perplexity, Claude, Gemini & Asian AI (niubigeo.ai).",
+    "stars": 11468,
+    "forks": 827,
+    "openIssues": 63,
+    "language": "TypeScript",
+    "qualityScore": 6358,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-28T08:35:32.641Z"
   }
 ]

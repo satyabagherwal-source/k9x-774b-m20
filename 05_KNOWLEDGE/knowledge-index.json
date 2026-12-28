@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-28T08:19:05.435Z",
-  "total_verified_learnings": 9429,
+  "last_updated": "2026-12-28T08:45:18.865Z",
+  "total_verified_learnings": 9430,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41888,
+  "total_items": 41897,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "fcb1d1c42e0588ef1065c3d8230ed0cc0dcc4728a51755d16a6622a55af8d183",
+      "content_hash": "a64b6e6af207dbfebe0302b44c827ac4d17613fad061e70b71079bb548b6689e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T07:52:41.047Z"
+      "persisted_at": "2026-12-28T08:45:18.418Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "a4b14e78725966a2eabc8d5b07fff2653ef0dd7a74f91929733943ec0020aae0",
+      "content_hash": "a87a62689d3c35778f94e2a7ac26509b4bdb9419c5f00a69b0e717aa31435b7a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T07:52:41.471Z"
+      "persisted_at": "2026-12-28T08:45:18.865Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -224099,8 +224099,8 @@
       "slug": "ontos-ai-knowhere",
       "platform": "github",
       "source_url": "https://github.com/Ontos-AI/knowhere",
-      "source_version": "930fff03",
-      "content_hash": "71578f10c39a14bec236ee54af630624cf769f6755437f9a6548543c616b227b",
+      "source_version": "1dd48341",
+      "content_hash": "ab312f9fa3785f9e7fe2d8d2782ed5b1cebe8a4a0bb9c3fe32c25e4b8c31ea38",
       "dossier_path": "07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md",
       "promoted_rules": [
@@ -224248,6 +224248,11 @@
           "number": 15879,
           "title": "Empirical Invariant Guard in test_billing_contract.py",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16257,
+          "title": "Empirical Invariant Guard in directory.py",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -224255,7 +224260,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-26T19:51:40.788Z",
+      "verified_at": "2026-12-28T08:45:05.320Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224297,10 +224302,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ontos-ai-knowhere-architecture-intelligence-ontos-ai-knowhere-core-invariants.md",
       "title": "Architecture Intelligence: Ontos-AI/knowhere Core Invariants",
       "repository": "Ontos-AI/knowhere",
-      "source_version": "930fff03",
-      "content_hash": "545fa4e331925ca3fd66f8c13e8bd0c006512956b5c79cc4061dab8e923c53b9",
+      "source_version": "1dd48341",
+      "content_hash": "9f1729db65e13eaf9b28d72c2c0023aea7ebc3003bc890488353e7a465328135",
       "domain_letter": "G",
-      "persisted_at": "2026-12-26T19:51:42.219Z"
+      "persisted_at": "2026-12-28T08:45:06.943Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ontos-ai-knowhere": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ontos-ai-knowhere",
@@ -224309,10 +224314,10 @@
       "relative_path": "08_VERIFICATION/ontos-ai-knowhere-verification-protocol-empirical-defect-shield-for-ontos-ai-kno.md",
       "title": "Verification Protocol: Empirical Defect Shield for Ontos-AI/knowhere",
       "repository": "Ontos-AI/knowhere",
-      "source_version": "930fff03",
-      "content_hash": "4acababdb8faa9ccfde467d89ee99f55f5ad58e2c671d91eca7b6dbecb5efa62",
+      "source_version": "1dd48341",
+      "content_hash": "3c4fb889956f3f07cc704828c61966f5bc31bb2d7fb675170d16db65c6b58c58",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T19:51:42.670Z"
+      "persisted_at": "2026-12-28T08:45:07.427Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-meta-llama-3-8b-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-meta-llama-3-8b-learnings-core-inv",
@@ -224334,9 +224339,9 @@
       "title": "Architecture Intelligence: ontos-ai-knowhere-learnings Core Invariants",
       "repository": "ontos-ai-knowhere-learnings",
       "source_version": "HEAD",
-      "content_hash": "85fc2d651000707e7c84e260308e8ff6e9edd740e6b667fa5b8785af78dd6b41",
+      "content_hash": "61a56c5bff53e286649b5cacd31a2e40ce16e865258bcf26dc09852471f5465b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-26T19:52:28.543Z"
+      "persisted_at": "2026-12-28T08:45:16.192Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ontos-ai-knowhere-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ontos-ai-knowhere-learnings",
@@ -224346,9 +224351,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ontos-ai-knowhere-learnings",
       "repository": "ontos-ai-knowhere-learnings",
       "source_version": "HEAD",
-      "content_hash": "0ebfef95023a9b8f6cd3052e9af0b1db6a01d23b48a01df510fc5b2fb18088db",
+      "content_hash": "3bdbba246f202bfc24c41fbc181058b961f68b2aa5bb7cc2bbd6a8693c093f77",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T19:52:29.044Z"
+      "persisted_at": "2026-12-28T08:45:16.641Z"
     },
     "learn-github-gardener-gardener": {
       "learning_id": "learn-github-gardener-gardener",
@@ -583190,13 +583195,13 @@
       "item_id": "candidate_directive-message_edit-message_delete-fix-time-limits-under-client-clock-skew",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-C5TC-message_edit-message_delete-fix-time-limits-under-client-clock-skew.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-7U24-message_edit-message_delete-fix-time-limits-under-client-clock-skew.md",
       "title": "message_edit, message_delete: Fix time limits under client clock skew.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "7b86ff5b71c09d125cd0c0bcc26edda93093e321fac7dc17c277e2181517e835",
+      "content_hash": "907ae626ad124e29577ec15630c4b0f9bedbea00074b9edcbd84c298e5067d58",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T07:52:40.561Z"
+      "persisted_at": "2026-12-28T08:45:17.933Z"
     },
     "rule-16060": {
       "learning_id": "rule-16060",
@@ -590420,6 +590425,139 @@
       "content_hash": "087393825bd4c58b84fd7408de9c05ee80d7f7bb6d741a32d9f22610020f1d5e",
       "domain_letter": "G",
       "persisted_at": "2026-12-28T08:19:04.321Z"
+    },
+    "learn-github-albert-weasker-niubigeo": {
+      "learning_id": "learn-github-albert-weasker-niubigeo",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "Albert-Weasker/niubigeo",
+      "repository": "Albert-Weasker/niubigeo",
+      "slug": "albert-weasker-niubigeo",
+      "platform": "github",
+      "source_url": "https://github.com/Albert-Weasker/niubigeo",
+      "source_version": "f6da6a02",
+      "content_hash": "982c0dbcaf2a223ce7a01d66e0486abfce089f3704171e00c8aa7f49dec664ae",
+      "dossier_path": "07_PROJECT_LEARNING/albert-weasker-niubigeo-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/albert-weasker-niubigeo-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 16256,
+          "title": "Empirical Invariant Guard in leads.ts",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-28T08:39:26.492Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-16256": {
+      "learning_id": "rule-16256",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16256,
+      "title": "Empirical Invariant Guard in leads.ts",
+      "source_url": "https://github.com/Albert-Weasker/niubigeo",
+      "source_version": "f6da6a02",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T08:39:26.492Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-leads-ts": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-leads-ts",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7QS3-empirical-invariant-guard-in-leads-ts.md",
+      "title": "Empirical Invariant Guard in leads.ts",
+      "repository": "albert-weasker-niubigeo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "82248f3e6cc80a65bde30e34df730328f54932e7f75ea5606cd14e27c377cc8b",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-28T08:45:13.686Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-albert-weasker-niubigeo-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-albert-weasker-niubigeo-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-albert-weasker-niubigeo-technical-construction-intelligence-albert-weasker-niubi.md",
+      "title": "Technical Construction Intelligence: Albert-Weasker/niubigeo Core Invariants",
+      "repository": "Albert-Weasker/niubigeo",
+      "source_version": "f6da6a02",
+      "content_hash": "d95b26fa118816e5a8a1fdace07ed8ec545ff727545f397a411293e3ada5f1de",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T08:39:28.135Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-albert-weasker-niubigeo": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-albert-weasker-niubigeo",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/albert-weasker-niubigeo-verification-protocol-empirical-defect-shield-for-albert.md",
+      "title": "Verification Protocol: Empirical Defect Shield for Albert-Weasker/niubigeo",
+      "repository": "Albert-Weasker/niubigeo",
+      "source_version": "f6da6a02",
+      "content_hash": "3d1e7852cf9ccc323fced37746adff2af8ca52fbdb17aeec8eab1ad980a2e3b9",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-28T08:39:28.622Z"
+    },
+    "rule-16257": {
+      "learning_id": "rule-16257",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16257,
+      "title": "Empirical Invariant Guard in directory.py",
+      "source_url": "https://github.com/Ontos-AI/knowhere",
+      "source_version": "1dd48341",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T08:45:05.320Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-directory-py": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-directory-py",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7SD4-empirical-invariant-guard-in-directory-py.md",
+      "title": "Empirical Invariant Guard in directory.py",
+      "repository": "ontos-ai-knowhere-learnings",
+      "source_version": "HEAD",
+      "content_hash": "aade800c748bc98d645e04dab95ed7ac253f01b432e0d0f42daf42b5203d07cf",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-28T08:45:15.737Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-albert-weasker-niubigeo-learnings-core-invar": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-albert-weasker-niubigeo-learnings-core-invar",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-albert-weasker-niubigeo-learnings-technical-construction-intelligence-albert-wea.md",
+      "title": "Technical Construction Intelligence: albert-weasker-niubigeo-learnings Core Invariants",
+      "repository": "albert-weasker-niubigeo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fda3aaf3fc7ca31cca6828169b30efb47be84bf59076e477600cb3a858b98e08",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T08:45:14.184Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-albert-weasker-niubigeo-learni": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-albert-weasker-niubigeo-learni",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/albert-weasker-niubigeo-learnings-verification-protocol-empirical-defect-shield-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for albert-weasker-niubigeo-learnings",
+      "repository": "albert-weasker-niubigeo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "11369348d98da1d95c130ab2b02dce5a3283cd474fe1bf2b841fccf1903745b4",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-28T08:45:14.652Z"
     }
   },
   "ai-builder-brain": {

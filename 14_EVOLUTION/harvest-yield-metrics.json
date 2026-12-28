@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T08:18:50.267Z",
-  "total_cycles_completed": 20977,
-  "total_learnings_persisted": 20977,
-  "total_rules_promoted": 17579,
+  "last_updated": "2026-12-28T08:45:05.936Z",
+  "total_cycles_completed": 20979,
+  "total_learnings_persisted": 20979,
+  "total_rules_promoted": 17581,
   "history": [
-    {
-      "timestamp": "2026-12-27T07:07:27.044Z",
-      "repository": "salvo-rs/salvo",
-      "learningId": "learn-github-salvo-rs-salvo",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-27T07:21:28.599Z",
-      "repository": "Aleph-Alpha/Bienenelfe-1",
-      "learningId": "learn-huggingface-aleph-alpha-kolibri-1",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-27T07:21:45.589Z",
       "repository": "NucleoidAI/Nucleoid",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-28T08:18:50.267Z",
       "repository": "jacklandrin/OnlySwitch",
       "learningId": "learn-github-jacklandrin-onlyswitch",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T08:39:27.119Z",
+      "repository": "Albert-Weasker/niubigeo",
+      "learningId": "learn-github-albert-weasker-niubigeo",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T08:45:05.936Z",
+      "repository": "Ontos-AI/knowhere",
+      "learningId": "learn-github-ontos-ai-knowhere",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

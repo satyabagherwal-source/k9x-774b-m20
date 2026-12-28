@@ -2293,10 +2293,10 @@
     "repository": "Ontos-AI/knowhere",
     "platform": "github",
     "sourceUrl": "https://github.com/Ontos-AI/knowhere",
-    "sourceVersion": "930fff03",
+    "sourceVersion": "1dd48341",
     "license": "Apache-2.0",
-    "contentHash": "71578f10c39a14bec236ee54af630624cf769f6755437f9a6548543c616b227b",
-    "lastHarvestedAt": "2026-12-26T19:51:41.308Z",
+    "contentHash": "ab312f9fa3785f9e7fe2d8d2782ed5b1cebe8a4a0bb9c3fe32c25e4b8c31ea38",
+    "lastHarvestedAt": "2026-12-28T08:45:05.929Z",
     "learningId": "learn-github-ontos-ai-knowhere"
   },
   "bitterbot-ai-bitterbot-desktop": {
@@ -15658,5 +15658,15 @@
     "contentHash": "4abb37d7172921cab005aa76db53011deb90ff18acbb217ffd1d2aeddf00409e",
     "lastHarvestedAt": "2026-12-27T06:23:17.225Z",
     "learningId": "learn-github-xiaochangxu-avbox"
+  },
+  "albert-weasker-niubigeo": {
+    "repository": "Albert-Weasker/niubigeo",
+    "platform": "github",
+    "sourceUrl": "https://github.com/Albert-Weasker/niubigeo",
+    "sourceVersion": "f6da6a02",
+    "license": "Apache-2.0",
+    "contentHash": "982c0dbcaf2a223ce7a01d66e0486abfce089f3704171e00c8aa7f49dec664ae",
+    "lastHarvestedAt": "2026-12-28T08:39:27.111Z",
+    "learningId": "learn-github-albert-weasker-niubigeo"
   }
 }

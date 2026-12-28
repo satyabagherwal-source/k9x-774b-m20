@@ -22394,3 +22394,5 @@ Every entry in this ledger must capture:
 | `learn-github-mesamirh-moviebox-tui` | `https://github.com/mesamirh/MovieBox-Tui` | `7084d3f9` | Multi-dimensional audit evidence | 2026-12-28T08:18:11.406Z |
 | `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `8d21bfec` | Multi-dimensional audit evidence | 2026-12-28T08:18:29.432Z |
 | `learn-github-jacklandrin-onlyswitch` | `https://github.com/jacklandrin/OnlySwitch` | `6cfe0556` | Multi-dimensional audit evidence | 2026-12-28T08:18:50.258Z |
+| `learn-github-albert-weasker-niubigeo` | `https://github.com/Albert-Weasker/niubigeo` | `f6da6a02` | Multi-dimensional audit evidence | 2026-12-28T08:39:27.111Z |
+| `learn-github-ontos-ai-knowhere` | `https://github.com/Ontos-AI/knowhere` | `1dd48341` | Multi-dimensional audit evidence | 2026-12-28T08:45:05.929Z |

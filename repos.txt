@@ -6274,3 +6274,7 @@ https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16
 # --- Automatically Discovered by AI Scout Engine [2026-12-27T06:22:09.283Z] ---
 # [MOBILE-CROSS-PLATFORM] XiaochangXu/AVBox (718 score) - 使用 Material Design 3 全新设计的多平台 TVBox
 https://github.com/XiaochangXu/AVBox
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-28T08:39:15.017Z] ---
+# [AI-AGENTS] Albert-Weasker/niubigeo (6358 score) - Open-source GEO & AI visibility CLI, TypeScript SDK, GitHub Action & B2B lead fi
+https://github.com/Albert-Weasker/niubigeo

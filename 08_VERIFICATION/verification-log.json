@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261225-ARC0",
-    "timestamp": "2026-12-25T11:16:31.584Z",
-    "repository": "RustCrypto/hashes",
-    "learningId": "learn-github-rustcrypto-hashes",
-    "contentHash": "edc7d5068ac290fd93770ad508c722211f2853d3d43fed2993917d2555f7e26f",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261225-AV24",
-    "timestamp": "2026-12-25T11:16:36.412Z",
-    "repository": "lioensky/VCPToolBox",
-    "learningId": "learn-github-lioensky-vcptoolbox",
-    "contentHash": "c52dae93ee67c7faddd5bd4936a6258accb36c15a60d7f1314a16adb1b781011",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261225-AG8E",
     "timestamp": "2026-12-25T11:44:16.814Z",
     "repository": "MohamedRejeb/Calf",
@@ -7490,6 +7460,36 @@
     "repository": "jacklandrin/OnlySwitch",
     "learningId": "learn-github-jacklandrin-onlyswitch",
     "contentHash": "917a1fa9cb464f2fd5dcec67ab26df991451a85511b6e084c10f4501786a3e72",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-0BCX",
+    "timestamp": "2026-12-28T08:39:27.105Z",
+    "repository": "Albert-Weasker/niubigeo",
+    "learningId": "learn-github-albert-weasker-niubigeo",
+    "contentHash": "982c0dbcaf2a223ce7a01d66e0486abfce089f3704171e00c8aa7f49dec664ae",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-7KSJ",
+    "timestamp": "2026-12-28T08:45:05.923Z",
+    "repository": "Ontos-AI/knowhere",
+    "learningId": "learn-github-ontos-ai-knowhere",
+    "contentHash": "ab312f9fa3785f9e7fe2d8d2782ed5b1cebe8a4a0bb9c3fe32c25e4b8c31ea38",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

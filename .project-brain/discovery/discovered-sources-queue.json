@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-28T08:18:58.543Z",
+  "updated_at": "2026-12-28T08:45:13.085Z",
   "stats": {
-    "total_discovered": 23453,
-    "approved_pending_harvest": 22306,
+    "total_discovered": 23462,
+    "approved_pending_harvest": 22314,
     "harvested_count": 0,
-    "rejected_count": 1147,
+    "rejected_count": 1148,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22265,
+      "COMMUNITY_AND_EXPERT": 22274,
       "OFFICIAL_DOCUMENTATION": 697,
       "STANDARDS_AND_SPECIFICATIONS": 269,
       "ENGINEERING_BLOGS": 16,
@@ -507969,6 +507969,197 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mesamirh-moviebox-tui-learnings.md",
         "fileName": "mesamirh-moviebox-tui-learnings.md"
+      }
+    },
+    "SRC-B7C705F04761": {
+      "id": "SRC-B7C705F04761",
+      "url": "https://github.com/Albert-Weasker/niubigeo",
+      "title": "https://github.com/Albert-Weasker/niubigeo",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T08:45:10.870Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/albert-weasker-niubigeo-learnings.md",
+        "fileName": "albert-weasker-niubigeo-learnings.md"
+      }
+    },
+    "SRC-6E4B6455F549": {
+      "id": "SRC-6E4B6455F549",
+      "url": "https://api.niubigeo.ai/v1",
+      "title": "https://api.niubigeo.ai/v1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T08:45:11.106Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/albert-weasker-niubigeo-learnings.md",
+        "fileName": "albert-weasker-niubigeo-learnings.md"
+      }
+    },
+    "SRC-E9F3D2C6B1DE": {
+      "id": "SRC-E9F3D2C6B1DE",
+      "url": "https://niubigeo.ai/platform",
+      "title": "https://niubigeo.ai/platform",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T08:45:11.348Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/albert-weasker-niubigeo-learnings.md",
+        "fileName": "albert-weasker-niubigeo-learnings.md"
+      }
+    },
+    "SRC-5818FB39D928": {
+      "id": "SRC-5818FB39D928",
+      "url": "https://api.niubigeo.ai/",
+      "title": "https://api.niubigeo.ai/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T08:45:11.585Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/albert-weasker-niubigeo-learnings.md",
+        "fileName": "albert-weasker-niubigeo-learnings.md"
+      }
+    },
+    "SRC-BC916C2DE1C1": {
+      "id": "SRC-BC916C2DE1C1",
+      "url": "https://niubigeo.ai/",
+      "title": "https://niubigeo.ai/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T08:45:11.821Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/albert-weasker-niubigeo-learnings.md",
+        "fileName": "albert-weasker-niubigeo-learnings.md"
+      }
+    },
+    "SRC-AE6EFF0DC0D2": {
+      "id": "SRC-AE6EFF0DC0D2",
+      "url": "http://127.0.0.1:8789/",
+      "title": "http://127.0.0.1:8789/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-28T08:45:12.088Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/albert-weasker-niubigeo-learnings.md",
+        "fileName": "albert-weasker-niubigeo-learnings.md"
+      }
+    },
+    "SRC-60FB5EF2334F": {
+      "id": "SRC-60FB5EF2334F",
+      "url": "https://niubigeo.ai/platform/n%60",
+      "title": "https://niubigeo.ai/platform/n%60",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T08:45:12.333Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/albert-weasker-niubigeo-learnings.md",
+        "fileName": "albert-weasker-niubigeo-learnings.md"
+      }
+    },
+    "SRC-33E1B3F79F5A": {
+      "id": "SRC-33E1B3F79F5A",
+      "url": "https://acme.example/",
+      "title": "https://acme.example/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T08:45:12.623Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/albert-weasker-niubigeo-learnings.md",
+        "fileName": "albert-weasker-niubigeo-learnings.md"
+      }
+    },
+    "SRC-E74ADE1B0DCA": {
+      "id": "SRC-E74ADE1B0DCA",
+      "url": "https://example.com/?a=1&b=2",
+      "title": "https://example.com/?a=1&b=2",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T08:45:13.085Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/albert-weasker-niubigeo-learnings.md",
+        "fileName": "albert-weasker-niubigeo-learnings.md"
       }
     }
   }

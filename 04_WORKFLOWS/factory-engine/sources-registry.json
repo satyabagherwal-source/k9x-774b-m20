@@ -77,8 +77,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-28T08:18:54.879Z",
-    "lastVerified": "2026-12-28T08:18:54.879Z",
+    "lastChecked": "2026-12-28T08:45:10.397Z",
+    "lastVerified": "2026-12-28T08:45:10.397Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -141,8 +141,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T07:17:43.946Z",
-    "lastVerified": "2026-12-28T07:17:43.946Z",
+    "lastChecked": "2026-12-28T08:39:35.608Z",
+    "lastVerified": "2026-12-28T08:39:35.608Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -353,9 +353,9 @@
   "smallstep-cli": {
     "name": "cli",
     "officialUrl": "https://github.com/smallstep/cli",
-    "lastChecked": "2026-12-28T00:42:08.245Z",
+    "lastChecked": "2026-12-28T08:39:30.797Z",
     "revisionIdentifier": "d64ac4a8",
-    "lastVerified": "2026-12-28T00:42:08.245Z"
+    "lastVerified": "2026-12-28T08:39:30.797Z"
   },
   "milvus-io-milvus": {
     "name": "milvus-io/milvus",
@@ -2248,12 +2248,12 @@
     "officialUrl": "https://github.com/Ontos-AI/knowhere",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-26T19:51:39.790Z",
-    "lastVerified": "2026-12-26T19:51:39.790Z",
+    "lastChecked": "2026-12-28T08:39:36.637Z",
+    "lastVerified": "2026-12-28T08:39:36.637Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-ontos-ai-knowhere",
-    "contentHash": "71578f10c39a14bec236ee54af630624cf769f6755437f9a6548543c616b227b",
+    "contentHash": "ab312f9fa3785f9e7fe2d8d2782ed5b1cebe8a4a0bb9c3fe32c25e4b8c31ea38",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
@@ -2910,9 +2910,9 @@
   "okteto-okteto": {
     "name": "okteto",
     "officialUrl": "https://github.com/okteto/okteto",
-    "lastChecked": "2026-12-26T23:19:39.012Z",
+    "lastChecked": "2026-12-28T08:39:28.552Z",
     "revisionIdentifier": "919a4992",
-    "lastVerified": "2026-12-26T23:19:39.012Z"
+    "lastVerified": "2026-12-28T08:39:28.552Z"
   },
   "neuron-core-neuron-ai": {
     "name": "neuron-ai",
@@ -8220,6 +8220,37 @@
     "contentHash": "917a1fa9cb464f2fd5dcec67ab26df991451a85511b6e084c10f4501786a3e72",
     "promotedRulesCount": 1,
     "recentFixesCount": 7,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hartemyaakoub-seo-toolkit": {
+    "name": "seo-toolkit",
+    "officialUrl": "https://github.com/hartemyaakoub/seo-toolkit",
+    "lastChecked": "2026-12-28T08:39:23.102Z",
+    "revisionIdentifier": "e1126c75",
+    "lastVerified": "2026-12-28T08:39:23.102Z"
+  },
+  "alin23-lunar": {
+    "name": "Lunar",
+    "officialUrl": "https://github.com/alin23/Lunar",
+    "lastChecked": "2026-12-28T08:39:25.590Z",
+    "revisionIdentifier": "06950e25",
+    "lastVerified": "2026-12-28T08:39:25.590Z"
+  },
+  "albert-weasker-niubigeo": {
+    "name": "Albert-Weasker/niubigeo",
+    "officialUrl": "https://github.com/Albert-Weasker/niubigeo",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-28T08:39:18.872Z",
+    "lastVerified": "2026-12-28T08:39:18.872Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-albert-weasker-niubigeo",
+    "contentHash": "982c0dbcaf2a223ce7a01d66e0486abfce089f3704171e00c8aa7f49dec664ae",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 6,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

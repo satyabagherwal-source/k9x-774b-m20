@@ -22361,3 +22361,5 @@
 | `CYCLE-20261228-8Z0M` | `2026-12-28T08:18:11.398Z` | `mesamirh/MovieBox-Tui` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16253` | Yes (`d383436c...`) |
 | `CYCLE-20261228-9CXC` | `2026-12-28T08:18:29.424Z` | `skyhook-io/radar` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16254` | Yes (`095a827b...`) |
 | `CYCLE-20261228-9SZU` | `2026-12-28T08:18:50.250Z` | `jacklandrin/OnlySwitch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16255` | Yes (`917a1fa9...`) |
+| `CYCLE-20261228-0BCX` | `2026-12-28T08:39:27.105Z` | `Albert-Weasker/niubigeo` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16256` | Yes (`982c0dbc...`) |
+| `CYCLE-20261228-7KSJ` | `2026-12-28T08:45:05.923Z` | `Ontos-AI/knowhere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16257` | Yes (`ab312f9f...`) |

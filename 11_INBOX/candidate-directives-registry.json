@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T08:19:04.321Z",
+  "last_updated": "2026-12-28T08:45:17.933Z",
   "directives": [
     {
       "id": "CD-001",
@@ -193341,11 +193341,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-C5TC",
+      "id": "CD-7U24",
       "directive_title": "message_edit, message_delete: Fix time limits under client clock skew.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-C5TC-message_edit-message_delete-fix-time-limits-under-client-clock-skew.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-7U24-message_edit-message_delete-fix-time-limits-under-client-clock-skew.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-28",
@@ -198278,6 +198278,55 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-28",
       "domain_letter": "G"
+    },
+    {
+      "id": "CD-7QS3",
+      "directive_title": "Empirical Invariant Guard in leads.ts",
+      "source_repo": "albert-weasker-niubigeo-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-7QS3-empirical-invariant-guard-in-leads-ts.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-28",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-7SD4",
+      "directive_title": "Empirical Invariant Guard in directory.py",
+      "source_repo": "ontos-ai-knowhere-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-7SD4-empirical-invariant-guard-in-directory-py.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-28",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-CA7980",
+      "directive_title": "Empirical Invariant Guard in leads.ts",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "albert-weasker-niubigeo",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-CA7980-empirical-invariant-guard-in-leads-ts.md",
+      "staged_date": "2026-12-28"
+    },
+    {
+      "id": "CD-REV-46F827",
+      "directive_title": "Empirical Invariant Guard in directory.py",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "ontos-ai-knowhere",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-46F827-empirical-invariant-guard-in-directory-p.md",
+      "staged_date": "2026-12-28"
+    },
+    {
+      "id": "CD-REV-8A779D",
+      "directive_title": "message_edit, message_delete: Fix time limits under client clock skew.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-8A779D-message-edit-message-delete-fix-time-lim.md",
+      "staged_date": "2026-12-28"
     }
   ]
 }
