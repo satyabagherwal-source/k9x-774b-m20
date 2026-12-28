@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261226-V6C7",
-    "timestamp": "2026-12-26T01:04:13.015Z",
-    "repository": "juicedata/juicefs",
-    "learningId": "learn-github-juicedata-juicefs",
-    "contentHash": "d15bc5050b9d0c603f940e55206ab3cf434d59eae7e6ca22e73b36ff83820d35",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261226-VBRN",
     "timestamp": "2026-12-26T01:04:20.051Z",
     "repository": "StarRocks/starrocks",
@@ -7492,6 +7477,21 @@
     "contentHash": "cda3ae7835b657cd946ee6597adada308dc92a735d93652fc82deba97816fb43",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-6HGU",
+    "timestamp": "2026-12-28T23:12:03.054Z",
+    "repository": "sqlpage/SQLPage",
+    "learningId": "learn-github-sqlpage-sqlpage",
+    "contentHash": "848e19db726015312476d727c0f1d6a8374d7838c35f3a0a5a9cdabcda99365b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

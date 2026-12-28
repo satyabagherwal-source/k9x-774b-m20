@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-28T22:54:39.932Z",
+  "last_updated": "2026-12-28T23:12:03.067Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7206,14 +7206,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sqlpage-sqlpage",
-      "content_hash": "2f743b72fadf3770e900a77e1315ad6f968225f700b3a4fff53276dc909e9c31",
-      "verified_at": "2026-12-21T13:58:33.706Z",
+      "content_hash": "848e19db726015312476d727c0f1d6a8374d7838c35f3a0a5a9cdabcda99365b",
+      "verified_at": "2026-12-28T23:12:03.066Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T13:58:33.706Z"
+      "last_updated": "2026-12-28T23:12:03.066Z"
     },
     "DouyinFE/semi-design": {
       "repository": "DouyinFE/semi-design",

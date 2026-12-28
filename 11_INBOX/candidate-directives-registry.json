@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T22:54:52.750Z",
+  "last_updated": "2026-12-28T23:13:14.578Z",
   "directives": [
     {
       "id": "CD-001",
@@ -196664,11 +196664,11 @@
       "domain_letter": "I"
     },
     {
-      "id": "CD-KEH9",
+      "id": "CD-7ZEO",
       "directive_title": "daemon): build watcher index requests from file changes",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-KEH9-daemon-build-watcher-index-requests-from-file-changes.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-7ZEO-daemon-build-watcher-index-requests-from-file-changes.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-28",
@@ -200267,6 +200267,57 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-D40AB0-daemon-build-watcher-index-requests-from.md",
+      "staged_date": "2026-12-28"
+    },
+    {
+      "id": "CD-7UIW",
+      "directive_title": "Database Cursor Re-entrancy & Connection Starvation Guard",
+      "source_repo": "sqlpage-sqlpage-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-7UIW-database-cursor-re-entrancy-connection-starvation-guard.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-28",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-7UIX",
+      "directive_title": "Asymmetric State Restoration Invariant for Transient UI Dialogs",
+      "source_repo": "sqlpage-sqlpage-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-7UIX-asymmetric-state-restoration-invariant-for-transient-ui-dialogs.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-28",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-7UIW",
+      "directive_title": "Header-Body Execution Demarcation Invariant",
+      "source_repo": "sqlpage-sqlpage-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-7UIW-header-body-execution-demarcation-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-28",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-5F67D1",
+      "directive_title": "daemon): build watcher index requests from file changes",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-5F67D1-daemon-build-watcher-index-requests-from.md",
+      "staged_date": "2026-12-28"
+    },
+    {
+      "id": "CD-REV-F5D88D",
+      "directive_title": "Forensic Learning Record (Deep Inspection): Zleap-AI/SAG",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zleap-ai-sag",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F5D88D-forensic-learning-record-deep-inspection.md",
       "staged_date": "2026-12-28"
     }
   ]

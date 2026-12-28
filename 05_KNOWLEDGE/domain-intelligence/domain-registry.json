@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T22:54:53.285Z",
-  "total_records": 4954,
+  "last_updated": "2026-12-28T23:13:17.547Z",
+  "total_records": 4957,
   "domains": {
     "A": {
       "total": 62,
@@ -1748,7 +1748,7 @@
       ]
     },
     "F": {
-      "total": 246,
+      "total": 247,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1995,7 +1995,8 @@
         "domain_intelligence-design-intelligence-nomic-ai-nomic-embed-text-v1-5-core-invariants",
         "DOM-F-6297908E",
         "domain_intelligence-design-intelligence-hf-nomic-ai-nomic-embed-text-v1-5-learnings-core-invariants",
-        "DOM-F-ED970C3F"
+        "DOM-F-ED970C3F",
+        "DOM-F-E6F2F954"
       ]
     },
     "G": {
@@ -2726,7 +2727,7 @@
       ]
     },
     "H": {
-      "total": 1353,
+      "total": 1355,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4080,7 +4081,9 @@
         "domain_intelligence-technical-construction-intelligence-fujiwarachoki-supoclip-core-invariants",
         "domain_intelligence-technical-construction-intelligence-fujiwarachoki-supoclip-learnings-core-invari",
         "domain_intelligence-technical-construction-intelligence-obytes-react-native-template-obytes-core-inv",
-        "domain_intelligence-technical-construction-intelligence-obytes-react-native-template-obytes-learning"
+        "domain_intelligence-technical-construction-intelligence-obytes-react-native-template-obytes-learning",
+        "DOM-H-0FD64D61",
+        "domain_intelligence-technical-construction-intelligence-sqlpage-sqlpage-learnings-core-invariants"
       ]
     },
     "I": {
@@ -10724,8 +10727,8 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zvec-ai-zvec-grep-learnings-technical-construction-intelligence-zvec-ai-zvec-gre.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "b0e1fae9ae9131eaa33d327be2003bf48a9d67aad3da631e4ebd17dc34198f68",
-      "created_at": "2026-12-28T22:54:53.285Z"
+      "content_hash": "0d1b83cb16858ea1c3a68267b1a6e1b501295de9f71a30cf5d9ba8ac2bbc4b3b",
+      "created_at": "2026-12-28T23:13:13.421Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -20604,8 +20607,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "ee93bcba22a08ac4bcc1389e0057b433bbf5d5994db9178a3df5102da8e1e481",
-      "created_at": "2026-12-28T15:20:19.823Z"
+      "content_hash": "2fcb4fc43892c7542fe904e93d7d2c8093561c2435f36b7c637c2c5a82aa5211",
+      "created_at": "2026-12-28T23:13:17.547Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -75359,8 +75362,8 @@
       "title": "Technical Construction Intelligence: sqlpage/SQLPage Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-sqlpage-sqlpage-technical-construction-intelligence-sqlpage-sqlpage-core-invaria.md",
       "repository": "sqlpage/SQLPage",
-      "content_hash": "068421fab131a17243ef70970bed2a94e34a2997583ab843e1af28b2c3b3d456",
-      "created_at": "2026-12-16T08:50:20.509Z"
+      "content_hash": "a4c6836c2ce7a7d88a536921d1617cb891ed83d2293e261e356c39eea89aed23",
+      "created_at": "2026-12-28T23:12:04.584Z"
     },
     "domain_intelligence-technical-construction-intelligence-comfy-org-z-image-turbo-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-comfy-org-z-image-turbo-core-invariants",
@@ -90155,6 +90158,91 @@
       "repository": "raghav453-multilipi-hreflang-generator-learnings",
       "content_hash": "f0e4b607535e8050b467f9b4d47f5469db8034e7a776d35bea00ff6917f5ae4e",
       "created_at": "2026-12-28T22:40:11.385Z"
+    },
+    "DOM-H-0FD64D61": {
+      "record_id": "DOM-H-0FD64D61",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "HTTP/1 Request Framing Ambiguity & Memory Denial of Service (BUG-SQLPAGE-01)",
+      "content": "Network server edges built on Rust must lock HTTP parsing invariants tightly; reverse proxies must enforce HTTP/1.1-only transport upstream to mitigate unpatched multiplexing memory bugs in internal daemons.",
+      "content_hash": "4e8ee3b108060302c0a08781d41839365a882369eeb7ec1cf37c7d924f8f4f63",
+      "summary": "Dependency on an unpatched `actix-http` codec that failed to enforce unique `Content-Type` semantics and lacked defensive bounds against rap -> Network server edges built on Rust must lock HTTP parsing invariants tightly; reverse proxies must enforce HTTP/1.1-only transport upstream ",
+      "provenance": {
+        "source_uri": "project://sqlpage-sqlpage/sqlpage-sqlpage-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-28T23:12:07.950Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (sqlpage-sqlpage)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`CHANGELOG.md` notes:"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-28T23:12:32.954Z"
+    },
+    "DOM-F-E6F2F954": {
+      "record_id": "DOM-F-E6F2F954",
+      "domain_letter": "F",
+      "domain_id": "design",
+      "domain_name": "Design Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "K",
+          "id": "quality_verification",
+          "name": "Quality & Verification Intelligence"
+        }
+      ],
+      "title": "CSS Sticky Anchor Offset Regression on Sticky Headers (BUG-SQLPAGE-02)",
+      "content": "Whenever applying sticky positioning (`position: sticky`) to navigation bars or table headers, you must declare an explicit `scroll-margin-top` on internal scroll target anchors equal to the bounding height of the sticky obstruction.",
+      "content_hash": "bf4662700f444ac85f52f4d19b38e2207d4437651d01045d58784eb13b2a1dfd",
+      "summary": "The CSS class responsible for sticky headers toggled `position: sticky; top: 0;` on the `<thead>`, but failed to inject dynamic `scroll-marg -> Whenever applying sticky positioning (`position: sticky`) to navigation bars or table headers, you must declare an explicit `scroll-margin-t",
+      "provenance": {
+        "source_uri": "project://sqlpage-sqlpage/sqlpage-sqlpage-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-28T23:12:07.950Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (sqlpage-sqlpage)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Issue #1718: `Targeted row id anchor is above title when freeze_headers=true is back`. Root fix references #840 where CSS `scroll-margin-top` was decoupled from header height variables."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "K"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.83,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-28T23:13:05.710Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-sqlpage-sqlpage-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-sqlpage-sqlpage-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: sqlpage-sqlpage-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-sqlpage-sqlpage-learnings-technical-construction-intelligence-sqlpage-sqlpage-le.md",
+      "repository": "sqlpage-sqlpage-learnings",
+      "content_hash": "a502e7f2dc1c9fa2f0d98d30dc95710de79fe6d1b39e9146f071f78d84877a66",
+      "created_at": "2026-12-28T23:13:07.969Z"
     }
   }
 }

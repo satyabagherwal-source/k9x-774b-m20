@@ -1305353,3 +1305353,333 @@ checksum = "6800badb6cb2082ffd7b6a67e6125bb39f18782f793520caee8cb8846be06112"
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `c6c7f398` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16331. Header-Body Execution Demarcation Invariant (Harvested from sqlpage/SQLPage)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Header-Body Execution Demarcation Invariant",
+  "source": "sqlpage/SQLPage",
+  "source_url": "https://github.com/sqlpage/SQLPage",
+  "source_version": "32e79de6",
+  "license": "MIT",
+  "extracted_at": "2026-12-28T23:12:00.621Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-sqlpage-sqlpage",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [sqlpage/SQLPage](https://github.com/sqlpage/SQLPage) (Revision: `32e79de6`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+In query-driven web runtimes where database results manipulate protocol-level headers (cookies, status codes, content-types, cache headers), the execution engine MUST defer response commit until either the first visual/body component is encountered OR the query stream terminates. Once the HTTP status and headers are written to the transport layer, subsequent protocol manipulation MUST be rejected with a deterministic, recoverable error rather than silently dropped or written into the response payload.
+
+**WHY**:
+HTTP protocols (HTTP/1.1 and HTTP/2 framing) require all response headers to precede body frames. If an engine streams body bytes immediately upon the first row, any subsequent statement executing `SELECT 'redirect' AS component, '/login' AS link` cannot modify the wire headers. This leads to broken protocol framing, leaked unauthenticated content, or silent header dropping.
+
+**WHEN TO APPLY**:
+Apply to any web runtime, proxy, or server framework where query results, stream items, or async generators drive HTTP headers dynamically.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+pub enum PageContext {
+    Header(HeaderContext),
+    Body {
+        http_response: HttpResponseBuilder,
+        renderer: AnyRenderBodyContext,
+    },
+    Close(HttpResponse),
+}
+
+impl HeaderContext {
+    pub async fn handle_row(self, data: JsonValue) -> anyhow::Result<PageContext> {
+        let component = get_object_str(&data, "component");
+        
+        match component.and_then(|s| HeaderComponent::try_from(s).ok()) {
+            Some(HeaderComponent::StatusCode) => {
+                let code = data.get("status")
+                    .and_then(|v| v.as_u64())
+                    .ok_or_else(|| anyhow::anyhow!("status_code requires an integer 'status'"))?;
+                let mut ctx = self;
+                ctx.response.status(StatusCode::from_u16(u16::try_from(code)?)?);
+                ctx.has_status = true;
+                Ok(PageContext::Header(ctx))
+            }
+            Some(HeaderComponent::Redirect) => {
+                let link = data.get("link")
+                    .and_then(|v| v.as_str())
+                    .ok_or_else(|| anyhow::anyhow!("redirect requires 'link'"))?;
+                let mut res = self.response;
+                res.status(StatusCode::FOUND);
+                res.insert_header((header::LOCATION, link));
+                Ok(PageContext::Close(res.finish()))
+            }
+            // Visual component encountered -> Commit headers and initialize renderer
+            _ => self.start_body(data).await,
+        }
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// ANTI-PATTERN: Flushing response chunk immediately on each row without tracking header commitment
+async fn process_row_bad(writer: &mut ResponseWriter, data: JsonValue) {
+    if data["component"] == "redirect" {
+        // ERROR: If body bytes were written previously, writing HTTP 302 here fails
+        // or writes raw text into the HTML output stream!
+        writer.write_header("Location", data["link"].as_str().unwrap()).await;
+    } else {
+        writer.write_chunk(render_html(data)).await; // Premature commit
+    }
+}
+```
+
+**VERIFICATION METHOD**:
+Run an integration test executing a SQL file containing:
+```sql
+SELECT 'http_header' AS component, 'X-Test-One' AS "X-Test-One";
+SELECT 'table' AS component;
+SELECT 1 AS val;
+SELECT 'http_header' AS component, 'X-Test-Two' AS "X-Test-Two";
+```
+Assert that `X-Test-One` is present in the response headers, the body contains the rendered table, and the trailing `http_header` component triggers a diagnostic warning or log without corrupting the streamed body chunk.
+
+---
+
+
+---
+
+## 16332. Database Cursor Re-entrancy & Connection Starvation Guard (Harvested from sqlpage/SQLPage)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Database Cursor Re-entrancy & Connection Starvation Guard",
+  "source": "sqlpage/SQLPage",
+  "source_url": "https://github.com/sqlpage/SQLPage",
+  "source_version": "32e79de6",
+  "license": "MIT",
+  "extracted_at": "2026-12-28T23:12:01.393Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-sqlpage-sqlpage",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.71,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [sqlpage/SQLPage](https://github.com/sqlpage/SQLPage) (Revision: `32e79de6`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 71%).
+
+**RULE**:
+When an SQL evaluation pipeline allows nested, row-level SQL queries (e.g., calling `sqlpage.run_sql(query)` inside column projection), the query planner MUST classify queries into streaming vs. buffered execution plans. If a query's projection expressions require a database connection during row processing, the engine MUST buffer the entire outer query's recordset into memory before evaluating row expressions, preventing deadlocks on connection pools of size $N=1$.
+
+**WHY**:
+Database connection pools are finite. If statement execution opens an active cursor/stream over connection $C_1$, and row-level evaluation invokes an auxiliary SQL call that attempts to check out a connection from the pool, an application with a pool size of 1 will instantly deadlock. If the pool is shared, concurrent requests executing nested queries will exhaust the pool, precipitating cascading starvation.
+
+**WHEN TO APPLY**:
+Any query processing engine, ORM, or database proxy that allows expressions inside a `SELECT` projection to invoke secondary database queries via the same connection pool.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+impl DatabaseQuery {
+    /// Inspect the AST before execution to determine if row processing re-enters the pool
+    pub(crate) fn must_buffer_rows(&self) -> bool {
+        self.computed_columns
+            .iter()
+            .any(|column| column.value.contains_function(SqlPageFunctionName::run_sql))
+    }
+}
+
+pub async fn execute_query(
+    pool: &DbPool, 
+    query: &DatabaseQuery
+) -> Result<BoxStream<'static, RowData>, AppError> {
+    if query.must_buffer_rows() {
+        // Buffer all rows to release the active cursor and connection back to the pool
+        let mut conn = pool.acquire().await?;
+        let rows: Vec<RowData> = conn.fetch_all(&query.sql, &query.bindings).await?;
+        drop(conn); // Connection returned before row-level evaluation starts
+        
+        Ok(futures::stream::iter(rows).boxed())
+    } else {
+        // Zero-copy streaming when no re-entrant calls exist in the projection
+        let stream = pool.fetch_stream(&query.sql, &query.bindings);
+        Ok(stream.boxed())
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// ANTI-PATTERN: Streaming rows while executing inner queries on the same pool
+pub async fn execute_bad(pool: &DbPool, query: &DatabaseQuery) {
+    let mut stream = pool.fetch_stream(&query.sql);
+    while let Some(row) = stream.next().await {
+        // DEADLOCK HAZARD: If pool size is 1, run_sql will hang indefinitely
+        // waiting for the connection held by stream to be released!
+        let nested_data = pool.acquire().await.unwrap().query(&row.subquery).await;
+        render(row, nested_data);
+    }
+}
+```
+
+**VERIFICATION METHOD**:
+Initialize the application with `DATABASE_URL="sqlite://:memory:?max_connections=1"`. Execute a page containing:
+```sql
+SELECT 
+    name,
+    sqlpage.run_sql('SELECT count(*) AS total FROM users') AS stats
+FROM departments;
+```
+Verify the request completes successfully without hitting connection checkout timeouts.
+
+---
+
+
+---
+
+## 16333. Asymmetric State Restoration Invariant for Transient UI Dialogs (Harvested from sqlpage/SQLPage)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Asymmetric State Restoration Invariant for Transient UI Dialogs",
+  "source": "sqlpage/SQLPage",
+  "source_url": "https://github.com/sqlpage/SQLPage",
+  "source_version": "32e79de6",
+  "license": "MIT",
+  "extracted_at": "2026-12-28T23:12:02.120Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-sqlpage-sqlpage",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [sqlpage/SQLPage](https://github.com/sqlpage/SQLPage) (Revision: `32e79de6`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When an interactive web component implements a server-driven initial display flag (e.g., `modal` component with `visible = true`), the client-side state machine MUST consume and clear that parameter from transient state upon initial mount. Subsequent layout renders, tab changes, or server data refreshes MUST NOT re-trigger the open transition.
+
+**WHY**:
+Declarative SQL pages re-evaluate on query parameter changes. If a modal derives its visibility purely from a returned row attribute without an ephemeral single-execution latch, closing the modal via the DOM does not clear the database condition. Navigating pagination controls, sorting tables, or refreshing an iframe causes the modal to violently pop open again, breaking user flow.
+
+**WHEN TO APPLY**:
+All declarative data-to-UI engines, server-driven UI (SDUI) platforms, and state hydration layers managing modals, alerts, and toasts.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```javascript
+export function initModal(dialogElement) {
+    const isInitiallyVisible = dialogElement.dataset.visible === "true";
+    const modalId = dialogElement.id;
+    const sessionKey = `modal_dismissed_${modalId}`;
+
+    if (isInitiallyVisible && !sessionStorage.getItem(sessionKey)) {
+        dialogElement.showModal();
+    }
+
+    dialogElement.addEventListener("close", () => {
+        // Latch dismissal in transient storage so subsequent server re-renders
+        // cannot resurrect the dialog during this browsing session
+        sessionStorage.setItem(sessionKey, "1");
+        dialogElement.dataset.visible = "false";
+    });
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```javascript
+// ANTI-PATTERN: Blindly binding DOM visibility to server-rendered attribute
+export function initModalBad(dialogElement) {
+    // If the server keeps returning visible=true, every hydration forces the dialog open
+    if (dialogElement.getAttribute("data-visible") === "true") {
+        dialogElement.showModal();
+    }
+    // No dismissal tracking: client close button is undone on next AJAX update
+}
+```
+
+**VERIFICATION METHOD**:
+Write an end-to-end Playwright test:
+1. Load a page returning `SELECT 'modal' AS component, true AS visible;`.
+2. Assert modal is visible (`dialogElement.open === true`).
+3. Click modal close button; assert `dialogElement.open === false`.
+4. Trigger a dynamic client update (e.g., fire a table sort or tab switch that updates URL parameters).
+5. Verify modal remains closed.
+
+---

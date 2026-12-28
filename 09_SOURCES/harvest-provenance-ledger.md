@@ -22487,3 +22487,6 @@ Every entry in this ledger must capture:
 | `learn-dom-d-e859ef01` | `project://hf-sand-ai-magi-2` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-sand-ai-magi-2-learnings.md` | 2026-12-28T22:40:05.948Z |
 | `learn-github-orange-opensource-hurl` | `https://github.com/Orange-OpenSource/hurl` | `1ad9d8ec` | Multi-dimensional audit evidence | 2026-12-28T22:54:27.793Z |
 | `learn-github-sfu-db-connector-x` | `https://github.com/sfu-db/connector-x` | `f877c145` | Multi-dimensional audit evidence | 2026-12-28T22:54:39.920Z |
+| `learn-github-sqlpage-sqlpage` | `https://github.com/sqlpage/SQLPage` | `32e79de6` | Multi-dimensional audit evidence | 2026-12-28T23:12:03.058Z |
+| `learn-dom-h-0fd64d61` | `project://sqlpage-sqlpage` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sqlpage-sqlpage-learnings.md` | 2026-12-28T23:12:33.021Z |
+| `learn-dom-f-e6f2f954` | `project://sqlpage-sqlpage` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sqlpage-sqlpage-learnings.md` | 2026-12-28T23:13:05.771Z |

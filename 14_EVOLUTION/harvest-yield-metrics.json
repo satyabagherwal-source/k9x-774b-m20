@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T22:54:39.928Z",
-  "total_cycles_completed": 21060,
-  "total_learnings_persisted": 21060,
-  "total_rules_promoted": 17662,
+  "last_updated": "2026-12-28T23:12:03.064Z",
+  "total_cycles_completed": 21061,
+  "total_learnings_persisted": 21061,
+  "total_rules_promoted": 17665,
   "history": [
-    {
-      "timestamp": "2026-12-27T20:17:48.306Z",
-      "repository": "restatedev/restate",
-      "learningId": "learn-github-restatedev-restate",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-27T20:35:22.335Z",
       "repository": "google/embeddinggemma-2",
@@ -1403,6 +1396,13 @@
       "repository": "sfu-db/connector-x",
       "learningId": "learn-github-sfu-db-connector-x",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T23:12:03.064Z",
+      "repository": "sqlpage/SQLPage",
+      "learningId": "learn-github-sqlpage-sqlpage",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

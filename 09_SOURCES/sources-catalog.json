@@ -4723,10 +4723,10 @@
     "repository": "sqlpage/SQLPage",
     "platform": "github",
     "sourceUrl": "https://github.com/sqlpage/SQLPage",
-    "sourceVersion": "193aef90",
+    "sourceVersion": "32e79de6",
     "license": "MIT",
-    "contentHash": "2f743b72fadf3770e900a77e1315ad6f968225f700b3a4fff53276dc909e9c31",
-    "lastHarvestedAt": "2026-12-21T13:58:33.694Z",
+    "contentHash": "848e19db726015312476d727c0f1d6a8374d7838c35f3a0a5a9cdabcda99365b",
+    "lastHarvestedAt": "2026-12-28T23:12:03.058Z",
     "learningId": "learn-github-sqlpage-sqlpage"
   },
   "douyinfe-semi-design": {

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-28T22:54:54.178Z",
+  "last_updated": "2026-12-28T23:13:17.547Z",
   "total_verified_learnings": 9437,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42122,
+  "total_items": 42129,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112071,9 +112071,9 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "b0e1fae9ae9131eaa33d327be2003bf48a9d67aad3da631e4ebd17dc34198f68",
+      "content_hash": "0d1b83cb16858ea1c3a68267b1a6e1b501295de9f71a30cf5d9ba8ac2bbc4b3b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T22:54:53.285Z"
+      "persisted_at": "2026-12-28T23:13:13.421Z"
     },
     "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona",
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "2f19f71d2a1769575c7edbd964fa4235421b31b42c04b864eccfdb1dcf58e600",
+      "content_hash": "f67cf9e4e62227a2c241562493c95ce9380145ae9be982271ab2589edf7f6e95",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T22:54:53.713Z"
+      "persisted_at": "2026-12-28T23:13:13.821Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "ec49d9b389933d316d2a8b2d42ade7fc3c426382b9389a232ac4d7254929e5c9",
+      "content_hash": "d09013d0c925cc61039f4fe4b38b11ce16eb5df0c37a53b75ea29f4ceb6f8b49",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T22:54:54.178Z"
+      "persisted_at": "2026-12-28T23:13:14.193Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -252864,9 +252864,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "ee93bcba22a08ac4bcc1389e0057b433bbf5d5994db9178a3df5102da8e1e481",
+      "content_hash": "2fcb4fc43892c7542fe904e93d7d2c8093561c2435f36b7c637c2c5a82aa5211",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T15:20:19.823Z"
+      "persisted_at": "2026-12-28T23:13:17.547Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -312759,8 +312759,8 @@
       "slug": "sqlpage-sqlpage",
       "platform": "github",
       "source_url": "https://github.com/sqlpage/SQLPage",
-      "source_version": "193aef90",
-      "content_hash": "2f743b72fadf3770e900a77e1315ad6f968225f700b3a4fff53276dc909e9c31",
+      "source_version": "32e79de6",
+      "content_hash": "848e19db726015312476d727c0f1d6a8374d7838c35f3a0a5a9cdabcda99365b",
       "dossier_path": "07_PROJECT_LEARNING/sqlpage-sqlpage-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sqlpage-sqlpage-learnings.md",
       "promoted_rules": [
@@ -312863,6 +312863,21 @@
           "number": 15274,
           "title": "Match database-backed file paths exactly to prevent OIDC path bypass",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16331,
+          "title": "Header-Body Execution Demarcation Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16332,
+          "title": "Database Cursor Re-entrancy & Connection Starvation Guard",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16333,
+          "title": "Asymmetric State Restoration Invariant for Transient UI Dialogs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -312870,7 +312885,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T13:58:33.210Z",
+      "verified_at": "2026-12-28T23:12:02.619Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -312924,10 +312939,10 @@
       "relative_path": "08_VERIFICATION/sqlpage-sqlpage-verification-protocol-empirical-defect-shield-for-sqlpage-sqlpag.md",
       "title": "Verification Protocol: Empirical Defect Shield for sqlpage/SQLPage",
       "repository": "sqlpage/SQLPage",
-      "source_version": "193aef90",
-      "content_hash": "7d4d3543c697c87fe7b89fe435f6f27077551e9f37a0e598633056af51d7752a",
+      "source_version": "32e79de6",
+      "content_hash": "73a2624e570933818e48e8790f5ff20c3873615a0bcae6d83998ce00cc065585",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T13:58:35.194Z"
+      "persisted_at": "2026-12-28T23:12:04.929Z"
     },
     "rule-9143": {
       "learning_id": "rule-9143",
@@ -313075,9 +313090,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sqlpage-sqlpage-learnings",
       "repository": "sqlpage-sqlpage-learnings",
       "source_version": "HEAD",
-      "content_hash": "7a29d807b46294e691a5029dc723acfe113198e5777791dab9a68c0302b32d96",
+      "content_hash": "ccbb6c752d232c8ed012f04cc1ccf63bef194a4a8fd0e17155995b0620515862",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T13:58:47.810Z"
+      "persisted_at": "2026-12-28T23:13:08.395Z"
     },
     "rule-9146": {
       "learning_id": "rule-9146",
@@ -520936,10 +520951,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-sqlpage-sqlpage-technical-construction-intelligence-sqlpage-sqlpage-core-invaria.md",
       "title": "Technical Construction Intelligence: sqlpage/SQLPage Core Invariants",
       "repository": "sqlpage/SQLPage",
-      "source_version": "49c24ae3",
-      "content_hash": "068421fab131a17243ef70970bed2a94e34a2997583ab843e1af28b2c3b3d456",
+      "source_version": "32e79de6",
+      "content_hash": "a4c6836c2ce7a7d88a536921d1617cb891ed83d2293e261e356c39eea89aed23",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T08:50:20.509Z"
+      "persisted_at": "2026-12-28T23:12:04.584Z"
     },
     "rule-14368": {
       "learning_id": "rule-14368",
@@ -588597,13 +588612,13 @@
       "item_id": "candidate_directive-daemon-build-watcher-index-requests-from-file-changes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-KEH9-daemon-build-watcher-index-requests-from-file-changes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-7ZEO-daemon-build-watcher-index-requests-from-file-changes.md",
       "title": "daemon): build watcher index requests from file changes",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "746c8c4f9bb85729adbc2b4a66b61beff07b98dc917c15ea54516338607701ea",
+      "content_hash": "d27abda5c698e4895c77ea9d762d01b2bb29b5aeafceea28eb1ee112ebfd224d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T22:54:52.750Z"
+      "persisted_at": "2026-12-28T23:13:12.961Z"
     },
     "candidate_directive-deps-require-volcengine-python-sdk-5-0-65-for-ark": {
       "item_id": "candidate_directive-deps-require-volcengine-python-sdk-5-0-65-for-ark",
@@ -593878,6 +593893,96 @@
       "content_hash": "f0e4b607535e8050b467f9b4d47f5469db8034e7a776d35bea00ff6917f5ae4e",
       "domain_letter": "K",
       "persisted_at": "2026-12-28T22:40:11.385Z"
+    },
+    "rule-16331": {
+      "learning_id": "rule-16331",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16331,
+      "title": "Header-Body Execution Demarcation Invariant",
+      "source_url": "https://github.com/sqlpage/SQLPage",
+      "source_version": "32e79de6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T23:12:02.619Z"
+    },
+    "rule-16332": {
+      "learning_id": "rule-16332",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16332,
+      "title": "Database Cursor Re-entrancy & Connection Starvation Guard",
+      "source_url": "https://github.com/sqlpage/SQLPage",
+      "source_version": "32e79de6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T23:12:02.619Z"
+    },
+    "rule-16333": {
+      "learning_id": "rule-16333",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16333,
+      "title": "Asymmetric State Restoration Invariant for Transient UI Dialogs",
+      "source_url": "https://github.com/sqlpage/SQLPage",
+      "source_version": "32e79de6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T23:12:02.619Z"
+    },
+    "candidate_directive-header-body-execution-demarcation-invariant": {
+      "item_id": "candidate_directive-header-body-execution-demarcation-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7UIW-header-body-execution-demarcation-invariant.md",
+      "title": "Header-Body Execution Demarcation Invariant",
+      "repository": "sqlpage-sqlpage-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e564df10887c02bbb4fff3994605caf8eea693666fa06afcdb078c416e1bed4b",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-28T23:13:06.634Z"
+    },
+    "candidate_directive-database-cursor-re-entrancy-connection-starvation-guard": {
+      "item_id": "candidate_directive-database-cursor-re-entrancy-connection-starvation-guard",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7UIW-database-cursor-re-entrancy-connection-starvation-guard.md",
+      "title": "Database Cursor Re-entrancy & Connection Starvation Guard",
+      "repository": "sqlpage-sqlpage-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e7eb1b043d710d3b513ff34cb11e37907390fd60f5b1a52cbf9a79a82b801369",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T23:13:07.102Z"
+    },
+    "candidate_directive-asymmetric-state-restoration-invariant-for-transient-ui-dialogs": {
+      "item_id": "candidate_directive-asymmetric-state-restoration-invariant-for-transient-ui-dialogs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7UIX-asymmetric-state-restoration-invariant-for-transient-ui-dialogs.md",
+      "title": "Asymmetric State Restoration Invariant for Transient UI Dialogs",
+      "repository": "sqlpage-sqlpage-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9827f6dbb00429bdbbe880ae666e54f7cb87eaaaff50ce1bc0152b820c1171c8",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-28T23:13:07.500Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-sqlpage-sqlpage-learnings-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-sqlpage-sqlpage-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-sqlpage-sqlpage-learnings-technical-construction-intelligence-sqlpage-sqlpage-le.md",
+      "title": "Technical Construction Intelligence: sqlpage-sqlpage-learnings Core Invariants",
+      "repository": "sqlpage-sqlpage-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a502e7f2dc1c9fa2f0d98d30dc95710de79fe6d1b39e9146f071f78d84877a66",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T23:13:07.969Z"
     }
   },
   "ai-builder-brain": {

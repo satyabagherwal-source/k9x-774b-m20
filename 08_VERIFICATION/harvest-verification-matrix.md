@@ -22454,3 +22454,6 @@
 | `CYCLE-2026-12-28-PROJ-EVOLVE` | `2026-12-28T22:40:05.948Z` | `hf-sand-ai-magi-2` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-E859EF01` [Domain D] | Yes (`b533e8da...`) |
 | `CYCLE-20261228-JV7V` | `2026-12-28T22:54:27.787Z` | `Orange-OpenSource/hurl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7098` | Yes (`227c0908...`) |
 | `CYCLE-20261228-K4KQ` | `2026-12-28T22:54:39.914Z` | `sfu-db/connector-x` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`cda3ae78...`) |
+| `CYCLE-20261228-6HGU` | `2026-12-28T23:12:03.054Z` | `sqlpage/SQLPage` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16331, Rule 16332, Rule 16333` | Yes (`848e19db...`) |
+| `CYCLE-2026-12-28-PROJ-EVOLVE` | `2026-12-28T23:12:33.021Z` | `sqlpage-sqlpage` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-0FD64D61` [Domain H] | Yes (`4e8ee3b1...`) |
+| `CYCLE-2026-12-28-PROJ-EVOLVE` | `2026-12-28T23:13:05.771Z` | `sqlpage-sqlpage` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-E6F2F954` [Domain F] | Yes (`bf466270...`) |
