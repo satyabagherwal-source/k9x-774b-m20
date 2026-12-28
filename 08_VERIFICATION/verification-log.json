@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261226-VBRN",
-    "timestamp": "2026-12-26T01:04:20.051Z",
-    "repository": "StarRocks/starrocks",
-    "learningId": "learn-github-starrocks-starrocks",
-    "contentHash": "af6a7fd2b8fe860fb96dde262039603b3937bfde8f3227dea337f95e9f7abac9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261226-AAXF",
-    "timestamp": "2026-12-26T01:15:58.803Z",
-    "repository": "o2sh/onefetch",
-    "learningId": "learn-github-o2sh-onefetch",
-    "contentHash": "502286a5b19ab2f8366ed7b037a8b737b9a346f0e8ef610087d8172d10ab60dc",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261226-QG1R",
-    "timestamp": "2026-12-26T01:28:31.935Z",
-    "repository": "GitoxideLabs/gitoxide",
-    "learningId": "learn-github-gitoxidelabs-gitoxide",
-    "contentHash": "701a4a060596237a476bd6170fa44c2df7e12889fe3537f191d67edfc8f1ed23",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261226-QQMA",
     "timestamp": "2026-12-26T01:28:45.634Z",
     "repository": "yugabyte/yugabyte-db",
@@ -7492,6 +7447,51 @@
     "contentHash": "848e19db726015312476d727c0f1d6a8374d7838c35f3a0a5a9cdabcda99365b",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-V0HM",
+    "timestamp": "2026-12-28T23:31:07.450Z",
+    "repository": "CrawlCove/robots-txt-tester",
+    "learningId": "learn-github-crawlcove-robots-txt-tester",
+    "contentHash": "78f8bcf7ec6931dddbe3355feaf5647dfdf7fc1458c6b94f70b9662ac5047146",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-V8AZ",
+    "timestamp": "2026-12-28T23:31:17.579Z",
+    "repository": "etcd-io/etcd",
+    "learningId": "learn-github-etcd-io-etcd",
+    "contentHash": "cc4a1e1afebf8c43022edd90edfdb56333146e5b06933b92484bceabf312f6fb",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-VAAL",
+    "timestamp": "2026-12-28T23:31:20.157Z",
+    "repository": "Bitterbot-AI/bitterbot-desktop",
+    "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+    "contentHash": "c8081249eb01e2c5a8263afa52b0667cc0ebdadf1fb06d30df4b2a07647f10c2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

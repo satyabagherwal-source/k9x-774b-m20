@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T23:13:17.547Z",
+  "last_updated": "2026-12-28T23:31:39.491Z",
   "total_records": 4957,
   "domains": {
     "A": {
@@ -21235,8 +21235,8 @@
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "content_hash": "ad4e6cb8959a6d662da321428c37f15b78cd342581d216e9e86523573ff96f82",
-      "created_at": "2026-12-28T22:25:22.996Z"
+      "content_hash": "367ff7646ce450e7993ef960b29dbd0e7e10987cde33755973c0a5b6898a2b4e",
+      "created_at": "2026-12-28T23:31:21.268Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -25591,8 +25591,8 @@
       "title": "Content & Information Intelligence: etcd-io/etcd Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-etcd-io-etcd-content-information-intelligence-etcd-io-etcd-core-invariants.md",
       "repository": "etcd-io/etcd",
-      "content_hash": "3561ebbfd6fbc4e114f96a5d7183cb73badfa6202639bb23674b4bf1dbafc11d",
-      "created_at": "2026-12-22T21:38:40.815Z"
+      "content_hash": "d2b7c4ff60165587f61ba1ef5e429a12969efedd74e5bfb0294fbceb3fe11d10",
+      "created_at": "2026-12-28T23:31:18.708Z"
     },
     "DOM-D-CB5F7DEE": {
       "record_id": "DOM-D-CB5F7DEE",
@@ -25693,8 +25693,8 @@
       "title": "Content & Information Intelligence: etcd-io-etcd-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-etcd-io-etcd-learnings-content-information-intelligence-etcd-io-etcd-learnings-c.md",
       "repository": "etcd-io-etcd-learnings",
-      "content_hash": "bfcb86cf1446a83694eeb9e470d269a4fb9c70d9105c577c68df6d58369a914a",
-      "created_at": "2026-12-18T23:30:33.919Z"
+      "content_hash": "9131cab3580937772fcfa62ba932059c28ab5a85002d7ccae8f878d2aca64309",
+      "created_at": "2026-12-28T23:31:36.694Z"
     },
     "domain_intelligence-architecture-intelligence-metrolistgroup-metrolist-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-metrolistgroup-metrolist-core-invariants",
@@ -26189,8 +26189,8 @@
       "title": "Search & Distribution Intelligence: CrawlCove/robots-txt-tester Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-crawlcove-crawlcove-robots-txt-tester-search-distribution-intelligence-crawlcove.md",
       "repository": "CrawlCove/robots-txt-tester",
-      "content_hash": "c9ce6dee2f549ca8e3dfee5711feed7e559c2d7f1b2918add2edac366dc1fd8b",
-      "created_at": "2026-12-25T23:20:34.176Z"
+      "content_hash": "fd6bafbacff41d18b7ab04d6b4b2f6b3d97639b852bee0cecc6dd69783b3b8aa",
+      "created_at": "2026-12-28T23:31:08.685Z"
     },
     "domain_intelligence-search-distribution-intelligence-crawlcove-crawlcove-robots-txt-tester-learnings": {
       "record_id": "domain_intelligence-search-distribution-intelligence-crawlcove-crawlcove-robots-txt-tester-learnings",
@@ -26198,8 +26198,8 @@
       "title": "Search & Distribution Intelligence: crawlcove-crawlcove-robots-txt-tester-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-crawlcove-crawlcove-robots-txt-tester-learnings-search-distribution-intelligence.md",
       "repository": "crawlcove-crawlcove-robots-txt-tester-learnings",
-      "content_hash": "56114ce7b4490ce7439dfe7f1605ccd9bc858d42babe8718f49ecfa74787ae64",
-      "created_at": "2026-12-25T23:20:48.796Z"
+      "content_hash": "cf7140794f9d08cf8ad7ae6122a16231d3e86c1d53c2aca0de4f0b899cd9dc95",
+      "created_at": "2026-12-28T23:31:27.934Z"
     },
     "domain_intelligence-research-knowledge-intelligence-baidu-ernie-5-5-flash-base-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-baidu-ernie-5-5-flash-base-core-invariants",
@@ -30847,8 +30847,8 @@
       "title": "Architecture Intelligence: bitterbot-ai-bitterbot-desktop-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-learnings-architecture-intelligence-bitterbot-ai-.md",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
-      "content_hash": "f6d5cddd243540f68779dd4bac40ab9ccb8104f144796f1fe904d9d037d3d0e6",
-      "created_at": "2026-12-28T22:25:31.788Z"
+      "content_hash": "ef489a3b2dd44ec8101556ac93e55cf233bcdd355665fc21685d43c26ab65d3b",
+      "created_at": "2026-12-28T23:31:39.491Z"
     },
     "domain_intelligence-research-knowledge-intelligence-lodestones-kromoss-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-lodestones-kromoss-core-invariants",

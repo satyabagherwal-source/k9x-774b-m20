@@ -22490,3 +22490,6 @@ Every entry in this ledger must capture:
 | `learn-github-sqlpage-sqlpage` | `https://github.com/sqlpage/SQLPage` | `32e79de6` | Multi-dimensional audit evidence | 2026-12-28T23:12:03.058Z |
 | `learn-dom-h-0fd64d61` | `project://sqlpage-sqlpage` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sqlpage-sqlpage-learnings.md` | 2026-12-28T23:12:33.021Z |
 | `learn-dom-f-e6f2f954` | `project://sqlpage-sqlpage` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sqlpage-sqlpage-learnings.md` | 2026-12-28T23:13:05.771Z |
+| `learn-github-crawlcove-robots-txt-tester` | `https://github.com/CrawlCove/crawlcove-robots-txt-tester` | `afaaa2d8` | Multi-dimensional audit evidence | 2026-12-28T23:31:07.458Z |
+| `learn-github-etcd-io-etcd` | `https://github.com/etcd-io/etcd` | `ebc79446` | Multi-dimensional audit evidence | 2026-12-28T23:31:17.588Z |
+| `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `9c552050` | Multi-dimensional audit evidence | 2026-12-28T23:31:20.165Z |

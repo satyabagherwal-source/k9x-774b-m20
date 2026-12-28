@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T23:12:03.064Z",
-  "total_cycles_completed": 21061,
-  "total_learnings_persisted": 21061,
-  "total_rules_promoted": 17665,
+  "last_updated": "2026-12-28T23:31:20.174Z",
+  "total_cycles_completed": 21064,
+  "total_learnings_persisted": 21064,
+  "total_rules_promoted": 17667,
   "history": [
-    {
-      "timestamp": "2026-12-27T20:35:22.335Z",
-      "repository": "google/embeddinggemma-2",
-      "learningId": "learn-huggingface-google-embeddinggemma-2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-27T20:35:33.420Z",
-      "repository": "dosco/deeporg",
-      "learningId": "learn-github-dosco-deeporg",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-27T20:35:37.819Z",
-      "repository": "Open-Source-Legal/OpenContracts",
-      "learningId": "learn-github-open-source-legal-opencontracts",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-27T20:50:48.945Z",
       "repository": "canberkkkkkk/ema-lightning",
@@ -1403,6 +1382,27 @@
       "repository": "sqlpage/SQLPage",
       "learningId": "learn-github-sqlpage-sqlpage",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T23:31:07.620Z",
+      "repository": "CrawlCove/robots-txt-tester",
+      "learningId": "learn-github-crawlcove-robots-txt-tester",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T23:31:17.597Z",
+      "repository": "etcd-io/etcd",
+      "learningId": "learn-github-etcd-io-etcd",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T23:31:20.174Z",
+      "repository": "Bitterbot-AI/bitterbot-desktop",
+      "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

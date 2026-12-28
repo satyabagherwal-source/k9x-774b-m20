@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-28T23:13:17.547Z",
+  "last_updated": "2026-12-28T23:31:39.992Z",
   "total_verified_learnings": 9437,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42129,
+  "total_items": 42135,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -222926,8 +222926,8 @@
       "slug": "bitterbot-ai-bitterbot-desktop",
       "platform": "github",
       "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-      "source_version": "24680b0f",
-      "content_hash": "9cf7965f70535fd8ff19d9c5ea470d587c5d0adf8d2aef07521a979a3fd49c9e",
+      "source_version": "9c552050",
+      "content_hash": "c8081249eb01e2c5a8263afa52b0667cc0ebdadf1fb06d30df4b2a07647f10c2",
       "dossier_path": "07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
       "promoted_rules": [
@@ -223130,6 +223130,11 @@
           "number": 16330,
           "title": "update lockfile to patched rustls, quinn, tokio and related crate",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16335,
+          "title": "pin patched versions of vulnerable transitive packages",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223137,7 +223142,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T22:25:21.332Z",
+      "verified_at": "2026-12-28T23:31:19.484Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223192,9 +223197,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for bitterbot-ai-bitterbot-desktop-learnings",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
       "source_version": "HEAD",
-      "content_hash": "1a116e7ffc0afc337eeee6457607dfde3bab6120c57565537e803b5968cadcad",
+      "content_hash": "363ca450539744fd37238e2cfe3b77176d4ca74182b17efc2ce5d1c2c3758613",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T22:25:32.218Z"
+      "persisted_at": "2026-12-28T23:31:39.992Z"
     },
     "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants",
@@ -256857,10 +256862,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "source_version": "24680b0f",
-      "content_hash": "ad4e6cb8959a6d662da321428c37f15b78cd342581d216e9e86523573ff96f82",
+      "source_version": "9c552050",
+      "content_hash": "367ff7646ce450e7993ef960b29dbd0e7e10987cde33755973c0a5b6898a2b4e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T22:25:22.996Z"
+      "persisted_at": "2026-12-28T23:31:21.268Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -273733,8 +273738,8 @@
       "slug": "etcd-io-etcd",
       "platform": "github",
       "source_url": "https://github.com/etcd-io/etcd",
-      "source_version": "f85a0b35",
-      "content_hash": "3151b3221c3b95ad54c22195b5813d94c75ca4d8765dbebf714db2f92dba7264",
+      "source_version": "ebc79446",
+      "content_hash": "cc4a1e1afebf8c43022edd90edfdb56333146e5b06933b92484bceabf312f6fb",
       "dossier_path": "07_PROJECT_LEARNING/etcd-io-etcd-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/etcd-io-etcd-learnings.md",
       "promoted_rules": [
@@ -273857,6 +273862,11 @@
           "number": 15513,
           "title": "build(deps): bump the codeql group with 4 updates",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16334,
+          "title": "build(deps): bump github.com/prometheus/common from 0.74.0 to 0.75.0",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -273864,7 +273874,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T21:38:39.430Z",
+      "verified_at": "2026-12-28T23:31:16.970Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -273892,10 +273902,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-etcd-io-etcd-content-information-intelligence-etcd-io-etcd-core-invariants.md",
       "title": "Content & Information Intelligence: etcd-io/etcd Core Invariants",
       "repository": "etcd-io/etcd",
-      "source_version": "f85a0b35",
-      "content_hash": "3561ebbfd6fbc4e114f96a5d7183cb73badfa6202639bb23674b4bf1dbafc11d",
+      "source_version": "ebc79446",
+      "content_hash": "d2b7c4ff60165587f61ba1ef5e429a12969efedd74e5bfb0294fbceb3fe11d10",
       "domain_letter": "I",
-      "persisted_at": "2026-12-22T21:38:40.815Z"
+      "persisted_at": "2026-12-28T23:31:18.708Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-etcd-io-etcd": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-etcd-io-etcd",
@@ -273941,9 +273951,9 @@
       "title": "Content & Information Intelligence: etcd-io-etcd-learnings Core Invariants",
       "repository": "etcd-io-etcd-learnings",
       "source_version": "HEAD",
-      "content_hash": "bfcb86cf1446a83694eeb9e470d269a4fb9c70d9105c577c68df6d58369a914a",
+      "content_hash": "9131cab3580937772fcfa62ba932059c28ab5a85002d7ccae8f878d2aca64309",
       "domain_letter": "I",
-      "persisted_at": "2026-12-18T23:30:33.919Z"
+      "persisted_at": "2026-12-28T23:31:36.694Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-etcd-io-etcd-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-etcd-io-etcd-learnings",
@@ -273953,9 +273963,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for etcd-io-etcd-learnings",
       "repository": "etcd-io-etcd-learnings",
       "source_version": "HEAD",
-      "content_hash": "7a290d48d41a6ca1ad214873341ce125c0ba11fc0766ad44c2e44912006540c7",
+      "content_hash": "a1fe85ba814a3c0b58d758bde6468e8f5c33da66eac80b6053fab68945049552",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T23:30:34.321Z"
+      "persisted_at": "2026-12-28T23:31:37.206Z"
     },
     "learn-github-metrolistgroup-metrolist": {
       "learning_id": "learn-github-metrolistgroup-metrolist",
@@ -276864,8 +276874,8 @@
       "slug": "crawlcove-crawlcove-robots-txt-tester",
       "platform": "github",
       "source_url": "https://github.com/CrawlCove/crawlcove-robots-txt-tester",
-      "source_version": "90885563",
-      "content_hash": "340cf9cdf5a928b5e3a32f4c60f419465c017b6e7efabf96a88a94d87803172b",
+      "source_version": "afaaa2d8",
+      "content_hash": "78f8bcf7ec6931dddbe3355feaf5647dfdf7fc1458c6b94f70b9662ac5047146",
       "dossier_path": "07_PROJECT_LEARNING/crawlcove-crawlcove-robots-txt-tester-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/crawlcove-crawlcove-robots-txt-tester-learnings.md",
       "promoted_rules": [
@@ -276900,7 +276910,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T23:20:32.682Z",
+      "verified_at": "2026-12-28T23:31:06.788Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -276916,10 +276926,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-crawlcove-crawlcove-robots-txt-tester-search-distribution-intelligence-crawlcove.md",
       "title": "Search & Distribution Intelligence: CrawlCove/robots-txt-tester Core Invariants",
       "repository": "CrawlCove/robots-txt-tester",
-      "source_version": "90885563",
-      "content_hash": "c9ce6dee2f549ca8e3dfee5711feed7e559c2d7f1b2918add2edac366dc1fd8b",
+      "source_version": "afaaa2d8",
+      "content_hash": "fd6bafbacff41d18b7ab04d6b4b2f6b3d97639b852bee0cecc6dd69783b3b8aa",
       "domain_letter": "J",
-      "persisted_at": "2026-12-25T23:20:34.176Z"
+      "persisted_at": "2026-12-28T23:31:08.685Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-crawlcove-robots-txt-tester": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-crawlcove-robots-txt-tester",
@@ -276928,10 +276938,10 @@
       "relative_path": "08_VERIFICATION/crawlcove-crawlcove-robots-txt-tester-verification-protocol-empirical-defect-shi.md",
       "title": "Verification Protocol: Empirical Defect Shield for CrawlCove/robots-txt-tester",
       "repository": "CrawlCove/robots-txt-tester",
-      "source_version": "90885563",
-      "content_hash": "53012023bf84f592ebde9cdd0bd14232b132c557752ff55945ead43261a540bb",
+      "source_version": "afaaa2d8",
+      "content_hash": "e26b39379b23ad6e0e72d61e74ff22a5789252f22ed8618c35dd680ccc5ffad2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T23:20:34.596Z"
+      "persisted_at": "2026-12-28T23:31:09.230Z"
     },
     "learn-github-crossplane-crossplane": {
       "learning_id": "learn-github-crossplane-crossplane",
@@ -277031,9 +277041,9 @@
       "title": "Search & Distribution Intelligence: crawlcove-crawlcove-robots-txt-tester-learnings Core Invariants",
       "repository": "crawlcove-crawlcove-robots-txt-tester-learnings",
       "source_version": "HEAD",
-      "content_hash": "56114ce7b4490ce7439dfe7f1605ccd9bc858d42babe8718f49ecfa74787ae64",
+      "content_hash": "cf7140794f9d08cf8ad7ae6122a16231d3e86c1d53c2aca0de4f0b899cd9dc95",
       "domain_letter": "J",
-      "persisted_at": "2026-12-25T23:20:48.796Z"
+      "persisted_at": "2026-12-28T23:31:27.934Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-crawlcove-crawlcove-robots-txt": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-crawlcove-crawlcove-robots-txt",
@@ -277043,9 +277053,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for crawlcove-crawlcove-robots-txt-tester-learnings",
       "repository": "crawlcove-crawlcove-robots-txt-tester-learnings",
       "source_version": "HEAD",
-      "content_hash": "23f9ed3c206e89667b20feb209cb582cd20740c6768549977b04ddddf4c3d8f5",
+      "content_hash": "2118b2beef7252922a0d29267f9a62ffd334cef05cdf71853477f356d1c5359b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T23:20:49.199Z"
+      "persisted_at": "2026-12-28T23:31:28.445Z"
     },
     "candidate_directive-deps-update-vulnerable-dependencies-security": {
       "item_id": "candidate_directive-deps-update-vulnerable-dependencies-security",
@@ -302419,9 +302429,9 @@
       "title": "Architecture Intelligence: bitterbot-ai-bitterbot-desktop-learnings Core Invariants",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
       "source_version": "HEAD",
-      "content_hash": "f6d5cddd243540f68779dd4bac40ab9ccb8104f144796f1fe904d9d037d3d0e6",
+      "content_hash": "ef489a3b2dd44ec8101556ac93e55cf233bcdd355665fc21685d43c26ab65d3b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T22:25:31.788Z"
+      "persisted_at": "2026-12-28T23:31:39.491Z"
     },
     "learn-huggingface-lodestones-kromoss": {
       "learning_id": "learn-huggingface-lodestones-kromoss",
@@ -593983,6 +593993,82 @@
       "content_hash": "a502e7f2dc1c9fa2f0d98d30dc95710de79fe6d1b39e9146f071f78d84877a66",
       "domain_letter": "H",
       "persisted_at": "2026-12-28T23:13:07.969Z"
+    },
+    "candidate_directive-1-1-2-ask-for-no-language-so-sites-that-cannot-read-answer": {
+      "item_id": "candidate_directive-1-1-2-ask-for-no-language-so-sites-that-cannot-read-answer",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VFV0-1-1-2-ask-for-no-language-so-sites-that-cannot-read-answer.md",
+      "title": "1.1.2: ask for no language, so sites that cannot read \"*\" answer",
+      "repository": "crawlcove-crawlcove-robots-txt-tester-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e666ebf577e0cf4d757656728aaaacc3681b0c46ca84a0c44a6bbfb3f101f1a6",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-28T23:31:27.373Z"
+    },
+    "rule-16334": {
+      "learning_id": "rule-16334",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16334,
+      "title": "build(deps): bump github.com/prometheus/common from 0.74.0 to 0.75.0",
+      "source_url": "https://github.com/etcd-io/etcd",
+      "source_version": "ebc79446",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T23:31:16.970Z"
+    },
+    "candidate_directive-build-deps-bump-github-com-prometheus-common-from-0-74-0-to-0-75-0": {
+      "item_id": "candidate_directive-build-deps-bump-github-com-prometheus-common-from-0-74-0-to-0-75-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VMM9-build-deps-bump-github-com-prometheus-common-from-0-74-0-to-0-75-0.md",
+      "title": "build(deps): bump github.com/prometheus/common from 0.74.0 to 0.75.0",
+      "repository": "etcd-io-etcd-learnings",
+      "source_version": "HEAD",
+      "content_hash": "acd2dabeeb521d9e1bb57e3b9f18b1ea491f27f397fedc608827995a26ce0f93",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-28T23:31:36.130Z"
+    },
+    "rule-16335": {
+      "learning_id": "rule-16335",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16335,
+      "title": "pin patched versions of vulnerable transitive packages",
+      "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
+      "source_version": "9c552050",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T23:31:19.484Z"
+    },
+    "candidate_directive-pin-patched-versions-of-vulnerable-transitive-packages": {
+      "item_id": "candidate_directive-pin-patched-versions-of-vulnerable-transitive-packages",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VAPG-pin-patched-versions-of-vulnerable-transitive-packages.md",
+      "title": "pin patched versions of vulnerable transitive packages",
+      "repository": "Bitterbot-AI/bitterbot-desktop",
+      "source_version": "9c552050",
+      "content_hash": "3ff7d67fd8a1e059ca38ebb1e5b333ae5d9a51069044a65f8cc7aea056b4e407",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-28T23:31:20.694Z"
+    },
+    "candidate_directive-deps-pin-patched-versions-of-vulnerable-transitive-packages": {
+      "item_id": "candidate_directive-deps-pin-patched-versions-of-vulnerable-transitive-packages",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VORQ-deps-pin-patched-versions-of-vulnerable-transitive-packages.md",
+      "title": "deps): pin patched versions of vulnerable transitive packages",
+      "repository": "bitterbot-ai-bitterbot-desktop-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0012dabbcb55c131e8cac935868392ab544ed34999c388ea1c8234fdd8c3d645",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-28T23:31:38.919Z"
     }
   },
   "ai-builder-brain": {

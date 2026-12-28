@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-28T23:12:03.067Z",
+  "last_updated": "2026-12-28T23:31:20.179Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2931,14 +2931,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-crawlcove-robots-txt-tester",
-      "content_hash": "340cf9cdf5a928b5e3a32f4c60f419465c017b6e7efabf96a88a94d87803172b",
-      "verified_at": "2026-12-25T23:20:33.356Z",
+      "content_hash": "78f8bcf7ec6931dddbe3355feaf5647dfdf7fc1458c6b94f70b9662ac5047146",
+      "verified_at": "2026-12-28T23:31:07.624Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T23:20:33.356Z"
+      "last_updated": "2026-12-28T23:31:07.624Z"
     },
     "CrawlCove/hreflang-checker": {
       "repository": "CrawlCove/hreflang-checker",
@@ -3591,14 +3591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "content_hash": "9cf7965f70535fd8ff19d9c5ea470d587c5d0adf8d2aef07521a979a3fd49c9e",
-      "verified_at": "2026-12-28T22:25:21.954Z",
+      "content_hash": "c8081249eb01e2c5a8263afa52b0667cc0ebdadf1fb06d30df4b2a07647f10c2",
+      "verified_at": "2026-12-28T23:31:20.178Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T22:25:21.954Z"
+      "last_updated": "2026-12-28T23:31:20.178Z"
     },
     "adobe/react-spectrum": {
       "repository": "adobe/react-spectrum",
@@ -7281,14 +7281,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-etcd-io-etcd",
-      "content_hash": "3151b3221c3b95ad54c22195b5813d94c75ca4d8765dbebf714db2f92dba7264",
-      "verified_at": "2026-12-22T21:38:39.937Z",
+      "content_hash": "cc4a1e1afebf8c43022edd90edfdb56333146e5b06933b92484bceabf312f6fb",
+      "verified_at": "2026-12-28T23:31:17.602Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T21:38:39.937Z"
+      "last_updated": "2026-12-28T23:31:17.602Z"
     },
     "wasm-bindgen/wasm-pack": {
       "repository": "wasm-bindgen/wasm-pack",

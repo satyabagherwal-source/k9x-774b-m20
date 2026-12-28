@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-25T23:20:48.253Z",
+  "timestamp": "2026-12-28T23:31:27.124Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-crawlcove-crawlcove-robots-txt-tester-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [crawlcove-crawlcove-robots-txt-tester-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-25T23:20:48.253Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-28T23:31:27.124Z`  
 > **Learning ID**: `LEARN-EVO-crawlcove-crawlcove-robots-txt-tester-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/crawlcove-crawlcove-robots-txt-tester-learnings.md`  
 > **Source**: github ([https://github.com/CrawlCove/crawlcove-robots-txt-tester](https://github.com/CrawlCove/crawlcove-robots-txt-tester))  
-> **Source Version**: `90885563`  
+> **Source Version**: `afaaa2d8`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T23:20:32.084Z  
+> **Timestamp**: 2026-12-28T23:31:06.118Z  
 > **Learning ID**: `learn-github-crawlcove-robots-txt-tester`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/crawlcove-crawlcove-robots-txt-tester-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/CrawlCove/crawlcove-robots-txt-tester](https://github.com/CrawlCove/crawlcove-robots-txt-tester))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T23:20:32.080Z  
+> **Harvest Timestamp**: 2026-12-28T23:31:06.006Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -220,6 +220,13 @@ import robotsParserModule from 'robots-parser'
 import { startUrl } from './address.js'
 import { fetchFollowing } from './follow.js'
 
+/**
+ * Node's fetch sends `accept-language: *` when nothing is set, and some sites
+ * cannot read it: rhs.org.uk answered 404 on every page, mozilla.org a redirect.
+ * Search engines send no such header. fetch cannot leave it out, but it can be empty.
+ */
+const NO_LANGUAGE = ''
+
 interface RobotsTxtParser {
   isAllowed(url: string, ua?: string): boolean | undefined
   getMatchingLineNumber(url: string, ua?: string): number
@@ -244,6 +251,7 @@ export type FindingCode =
   | 'sitemap-not-found'
   | 'no-sitemap'
   | 'duplicate-agent-group'
+  | 'joined-groups'
   | 'blocks-assets'
   | 'wp-admin-ajax'
   | 'url-blocked'
@@ -263,6 +271,7 @@ export const SEVERITY: Record<FindingCode, Severity> = {
   'sitemap-not-found': 'error',
   'no-sitemap': 'warning',
   'duplicate-agent-group': 'warning',
+  'joined-groups': 'warning',
   'blocks-assets': 'warning',
   'wp-admin-ajax': 'warning',
   'url-blocked': 'error'
@@ -353,17 +362,23 @@ function readAsGoogle(line: string): { field: string; value: string } | null {
 /** Pure: may `agent` fetch `url`, and which line decides? Line numbers match the original file. */
 export function evaluate(robotsUrl: string, body: string, url: string, agent: string): { allowed: boolean; line: number | null } {
   const agents = new Set<string>()
-  const text = body
+  let open = false
+  const lines = body
     .replace(/^\uFEFF/, '')
     .split(/\r\n|\r|\n/)
     .map((raw) => {
       const line = raw.replace(/#.*$/, '').trim()
       const read = readAsGoogle(line)
-      if (!read) return line
-      if (read.field === 'User-agent') agents.add(read.value.toLowerCase())
+      // Google and RFC 9309 skip every other line, so it does not end a list of user agents:
+      // a Crawl-delay between two of them leaves both in one group.
+      if (!read) return ''
+      open = read.field === 'User-agent'
+      if (open) agents.add(read.value.toLowerCase())
       return `${read.field}: ${read.value}`
     })
-    .join('\n')
+  // A last group without a rule may fetch everything; robots-parser forgets it and falls back to *.
+  if (open) lines.push('Disallow:')
+  const text = lines.join('\n')
   // Google's sub-crawlers obey their parent's group when the file has none for them.
   let as = agent.split('/')[0]
   const parent = /^(googlebot|googleother)-/i.exec(as)?.[1]
@@ -381,6 +396,9 @@ export function lint(body: string): { findings: Finding[]; groups: RobotsReport[
   const seenAgents = new Map<string, number>()
   let current: RobotsReport['groups'][number] | null = null
   let lastWasAgent = false
+  /** The line between two user agents that looks like the end of a group and is not. */
+  let between: string | null = null
+  let joined: { line: number; from: number; before: string[]; after: string; by: string } | null = null
   let disallowAllUnderStar = -1
   let hasNoindex = false
   let wpAdminBlockedAt = -1
@@ -409,14 +427,21 @@ export function lint(body: string): { findings: Finding[]; groups: RobotsReport[
       if (!lastWasAgent || current === null) {
         current = { agents: [], rules: 0, line: lineNo }
         groups.push(current)
+        joined = null
+      } else if (between !== null && joined === null) {
+        joined = { line: lineNo, from: current.line, before: [...current.agents], after: value, by: between }
       }
+      between = null
       current.agents.push(value)
       if (seenAgents.has(token)) findings.push(f('duplicate-agent-group', `User-agent "${value}" already has a group at line ${seenAgents.get(token)}; the standard (RFC 9309) says to merge them, but a crawler that does not may read only the first`, lineNo))
       else seenAgents.set(token, lineNo)
       lastWasAgent = true
       return
     }
-    lastWasAgent = false
+    if (field === 'allow' || field === 'disallow') {
+      lastWasAgent = false
+      between = null
+    } else if (lastWasAgent) between ??= m[1]
 
     if (field === 'sitemap') {
       sitemaps.push({ url: value, line: lineNo })
@@ -429,28 +454,9 @@ export function lint(body: string): { findings: Finding[]; groups: RobotsReport[
         return
       }
       current.rules += 1
-      const forStar = current.agents.some((a) => a === '*' || a.toLowerCase() === 'googlebot')
-      if (field === 'disallow' && value === '/' && forStar && disallowAllUnderStar < 0) disallowAllUnderStar = lineNo
-      if (field === 'disallow' && forStar && ASSET_PATTERNS.some((p) => p.test(value))) findings.push(f('blocks-assets', `Disallow: ${value} keeps Googlebot from CSS/JS it needs to render pages; Google recommends allowing assets`, lineNo))
-      if (field === 'disallow' && /^\/wp-admin\/?$/i.test(value) && forStar) wpAdminBlockedAt = lineNo
-      if (field === 'allow' && /admin-ajax\.php/i.test(value)) adminAjaxAllowed = true
-      return
-    }
-    if (field === 'crawl-delay') {
-      findings.push(f('crawl-delay', `Crawl-delay is ignored by Google, which sets its own crawl rate; Bing honours it`, lineNo))
-      return
-    }
-    if (field === 'noindex') {
-      hasNoindex = true
-      findings.push(f('noindex-directive', `Noindex in robots.txt has been unsupported by Google since 2019; use a meta robots tag or X-Robots-Tag on the page`, lineNo))
-      return
-    }
-    if (!KNOWN.has(field)) findings.push(f('unknown-directive', `"${m[1]}" is not a robots.txt directive and is ignored`, lineNo))
-  })
-
-  if (disallowAllUnderStar > 0) findings.push(f('blocks-everything', 'Disallow: / under User-agent: * (or Googlebot) blocks the entire site from search engines', disallowAllUnderStar))
-  if (wpAdminBlockedAt > 0 && !adminAjaxAllowed) findings.push(f('wp-admin-ajax', 'Disallow: /wp-admin/ without Allow: /wp-admin/admin-ajax.php blocks the endpoint many WordPress themes load content through', wpAdminBlockedAt))
-  if (sitemaps.length === 0) finding
+      if (joined !== null && field === 'disallow' && value !== '') {
+        const names = joined.before.length > 3 ? `${joined.before.slice(0, 3).join(', ')} and ${joined.before.length - 3} more` : joined.before.join(', ')
+        findings.push(f('joined-groups', `User-agent "${joined.after}" is in one group with ${names} (line ${joined.from}): only Allow and Disallow end a list of user agents, and ${joined.by} does not. "Disallo
 ```
 
 
@@ -459,11 +465,11 @@ export function lint(body: string): { findings: Finding[]; groups: RobotsReport[
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3** (2026-12-25): **1.0.4: read addresses with quotes, brackets or slips, and localhost over http**
-  *Symptoms*: An address in quotes or angle brackets, or with a slip in `https://`, ended in a Node stack trace. It is now read. `localhost:3000` and private addresses are tried over http. Something that is not an address says so in one line and exits with code 2.  Same reader as the crawler's 1.2.6, with the same tests.
+- **Issue #7** (2026-12-28): **1.1.2: ask for no language, so sites that cannot read "*" answer**
+  *Symptoms*: Node's `fetch` adds `accept-language: *` to every request when none is set, and some sites cannot read it: rhs.org.uk answers 404 on every page, mozilla.org redirects. The header is now sent empty, which behaves like no header.  Measured on 393 sites: `*` changed the answer on two, an empty value on none. The new test fails without the change. 
 
-- **Issue #2** (2026-12-25): **Accept Content-Signal and Content-Usage lines (1.0.3)**
-  *Symptoms*: Cloudflare and Wix write `Content-Signal` into their customers' robots.txt. The tester called it unknown, so `--fail-on warning` failed on files nobody had edited: 148 of 1,681 real ones, read on 25 December 2026.
+- **Issue #6** (2026-12-27): **robots.txt that answers 401 or 403 may be a firewall refusing this tool**
+  *Symptoms*: When robots.txt answers 401 or 403, the tester stated what Google does with a 403. Often it is a firewall refusing this tool, and Google gets the file. The message now says so and how to check. Same finding code and severity. Test added. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -480,26 +486,22 @@ export function lint(body: string): { findings: Finding[]; groups: RobotsReport[
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `90885563` (2026-12-25)
-**Commit Message**: 1.0.4: read addresses with quotes, brackets or slips, and localhost over http (#3)
+### Incident Patch 1: `afaaa2d8` (2026-12-28)
+**Commit Message**: 1.1.2: ask for no language, so sites that cannot read "*" answer (#7)
 
-Co-authored-by: crawlcove-app-agent <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +7/-0)
+**File**: `CHANGELOG.md` (modified, +3/-1)
 ```diff
-@@ -1,5 +1,12 @@
+@@ -1,7 +1,9 @@
  # Changelog
  
-+## 1.0.4 (2026-12-25)
-+
-+- An address in quotes or <angle brackets>, or with a slip in `https://`, is
-+  read. It used to end in a Node stack trace.
-+- `localhost:3000` and private addresses without a scheme are tried over http.
-+- Something that is not an address says so in one line and exits with code 2.
-+
- ## 1.0.3 (2026-12-25)
+-## Unreleased
++## 1.1.2 (2026-12-28)
  
- - `Content-Signal` and `Content-Usage` lines are no longer reported as unknown.
++- No language is asked for. Node adds `accept-language: *` to every request, and some sites cannot read it:
++  rhs.org.uk answers that with 404 on every page.
+ - A robots.txt that answers 401 or 403 may be a firewall refusing this tool, not what Google gets.
+   The message says so and how to tell. It used to state only what Google does with a 403.
+ 
 ```
 
 **File**: `README.md` (modified, +1/-1)
@@ -508,112 +510,46 @@ Co-authored-by: crawlcove-app-agent <[REDACTED_EMAIL]>
  npx github:CrawlCove/robots-txt-tester https://example.com -u /pricing
  
  # global command, from the release tarball:
--npm install -g https://github.com/CrawlCove/robots-txt-tester/archive/refs/tags/v1.0.3.tar.gz
-+npm install -g https://github.com/CrawlCove/robots-txt-tester/archive/refs/tags/v1.0.4.tar.gz
+-npm install -g https://github.com/CrawlCove/robots-txt-tester/archive/refs/tags/v1.1.1.tar.gz
++npm install -g https://github.com/CrawlCove/robots-txt-tester/archive/refs/tags/v1.1.2.tar.gz
  robots-txt-tester --version
  ```
  
 ```
 
-**File**: `dist/address.d.ts` (added, +9/-0)
+**File**: `dist/robots.js` (modified, +8/-2)
 ```diff
-@@ -0,0 +1,9 @@
-+/** Thrown when what was typed cannot be a web address. The message is written for the person who typed it. */
-+export declare class NotAnAddressError extends Error {
-+    constructor(typed: string);
-+}
-+/**
-+ * The full URL somebody meant. `example.com` gets https, `localhost:3000` gets
-+ * http, and quotes, <angle brackets> and slips in "https://" are put right.
-+ */
-+export declare function startUrl(typed: string): string;
-```
-
-**File**: `dist/address.js` (added, +38/-0)
-```diff
-@@ -0,0 +1,38 @@
-+/** Thrown when what was typed cannot be a web address. The message is written for the person who typed it. */
-+export class NotAnAddressError extends Error {
-+    constructor(typed) {
-+        super(`"${typed}" is not a web address. Give one such as https://example.com`);
-+        this.name = 'NotAnAddressError';
-+    }
-+}
-+/** A host on this machine or this network, which rarely has https. */
-+const LOCAL_HOST = /^(?:localhost|[^/:]+\.(?:localhost|local|test)|127\.\d+\.\d+\.\d+|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|\[::1\])(?=[:/?#]|$)/i;
-+/**
-+ * The full URL somebody meant. `example.com` gets https, `localhost:3000` gets
-+ * http, and quotes, <angle brackets> and slips in "https://" are put right.
-+ */
-+export function startUrl(typed) {
-+    let s = typed
-+        .replace(/[\u200B-\u200F\u2060\uFEFF]/g, '')
-+        .trim()
-+        .replace(/^["'<\u201C\u2018]+|["'>\u201D\u2019,;]+$/g, '')
-+        .replace(/^(https?):?[\\/]{2,}/i, '$1://')
-+        .replace(/^(?:https?:\/*)+(?=https?:\/\/)/i, '')
-+        .replace(/^\/\/(?=[^/\s]+\.)/, 'https://');
-+    if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(s)) {
-+        // Without a scheme it has to look like a host: "my shop" and "./index.html" do not.
-+        if (!LOCAL_HOST.test(s) && !/^(?:[\p{L}\p{N}-]+\.)+[\p{L}\p{N}-]{2,}(?=[:/?#]|$)/u.test(s))
-+            throw new NotAnAddressError(typed);
-+        s = (LOCAL_HOST.test(s) ? 'http://' : 'https://') + s;
-+    }
-+    let url;
-+    try {
-+        url = new URL(s);
-+    }
-+    catch {
-+        throw new NotAnAddressError(typed);
-+    }
-+    if (url.protocol !== 'http:' && url.protocol !== 'https:')
-+        throw new NotAnAddressError(typed);
-+    return url.href;
-+}
-```
-
-**File**: `dist/cli.js` (modified, +7/-1)
-```diff
-@@ -1,6 +1,7 @@
- #!/usr/bin/env node
- import { readFileSync } from 'node:fs';
- import { Command } from 'commander';
-+import { NotAnAddressError } from './address.js';
- import { DEFAULT_OPTIONS, testRobots } from './robots.js';
- const { version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
- function collect(value, prev) {
-@@ -60,4 +61,9 @@ export function render(r) {
-         lines.push(`  ${x.severity === 'error' ? '✗' : '!'} ${x.code}${x.line ? ` (line ${x.line})` : ''}: ${x.message}`);
-     return lines.join('\n') + '\n';
- }
--program.parseAsync(process.argv);
-+program.parseAsync(process.argv).catch((err) => {
-+    if (!(err instanceof NotAnAddressError))
-+        throw err;
-+    console.error(`robots-txt-tester: ${err.message}`);
-+    process.exitCode = 2;
-+});
-```
-
-**File**: `dist/robots.js` (modified, +2/-1)
-```diff
-@@ -6,6 +6,7 @@
-  * and the crawler agree.
-  */
+@@ -8,6 +8,12 @@
  import robotsParserModule from 'robots-parser';
-+import { startUrl } from './address.js';
+ import { startUrl } from './address.js';
  import { fetchFollowing } from './follow.js';
++/**
++ * Node's fetch sends `accept-language: *` when nothing is set, and some sites
++ * cannot read it: rhs.org.uk answered 404 on every page, mozilla.org a redirect.
++ * Search engines send no such header. fetch cannot leave it out, but it can be empty.
++ */
++const NO_LANGUAGE = '';
  const robotsParser = robotsParserModule;
  export const SEVERITY = {
-@@ -181,7 +182,7 @@ export function lint(body) {
- /** Fetch + lint + evaluate. `input` may be a site URL or the robots.txt URL itself. */
- export async function testRobots(input, opts = DEFAULT_OPTIONS) {
-     const doFetch = opts.fetch ?? fetch;
--    const site = new URL(/^https?:\/\//i.test(input) ? input : `https://${input}`);
-+    const site = new URL(startUrl(input));
-     const robotsUrl = `${site.origin}/robots.txt`;
-     const report = { robotsUrl, status: null, fetchError: null, bytes: 0, body: null, groups: [], sitemaps: [], findings: [], verdicts: [] };
-     let res;
+     'fetch-error': 'error',
+@@ -219,7 +225,7 @@ export async function testRobots(input, opts = DEFAULT_OPTIONS) {
+         const timer = setTimeout(() => controller.abort(), opts.timeoutMs);
+         try {
+             ;
+-            ({ res, finalUrl } = await fetchFollowing(doFetch, robotsUrl, { headers: { 'user-agent': opts.userAgent }, signal: controller.signal }));
++            ({ res, finalUrl } = await fetchFollowing(doFetch, robotsUrl, { headers: { 'user-agent': opts.userAgent, 'accept-language': NO_LANGUAGE }, signal: controller.signal }));
+             raw = Buffer.from(await res.arrayBuffer());
+         }
+         finally {
+@@ -284,7 +290,7 @@ export async function testRobots(input, opts = DEFAULT_OPTIONS) {
+                 const timer = setTimeout(() => controller.abort(), opts.timeoutMs);
+                 let r;
+                 try {
+-                    r = await doFetch(sm, { method: 'HEAD', headers: { 'user-agent': opts.userAgent }, signal: controller.signal, redirect: 'follow' });
++                    r = await doFetch(sm, { method: 'HEAD', headers: { 'user-agent': opts.userAgent, 'accept-language': NO_LANGUAGE }, signal: controller.signal, redirect: 'follow' });
+                 }
+                 finally {
+                     clearTimeout(timer);
 ```
 
 **File**: `package-lock.json` (modified, +2/-2)
@@ -621,15 +557,15 @@ Co-authored-by: crawlcove-app-agent <[REDACTED_EMAIL]>
 @@ -1,12 +1,12 @@
  {
    "name": "crawlcove-robots-txt-tester",
--  "version": "1.0.3",
-+  "version": "1.0.4",
+-  "version": "1.1.1",
++  "version": "1.1.2",
    "lockfileVersion": 3,
    "requires": true,
    "packages": {
      "": {
        "name": "crawlcove-robots-txt-tester",
--      "version": "1.0.3",
-+      "version": "1.0.4",
+-      "version": "1.1.1",
++      "version": "1.1.2",
        "license": "MIT",
        "dependencies": {
          "commander": "^15.0.0",
@@ -640,126 +576,154 @@ Co-authored-by: crawlcove-app-agent <[REDACTED_EMAIL]>
 @@ -1,6 +1,6 @@
  {
    "name": "crawlcove-robots-txt-tester",
--  "version": "1.0.3",
-+  "version": "1.0.4",
+-  "version": "1.1.1",
++  "version": "1.1.2",
    "description": "robots.txt tester CLI: fetch a site's robots.txt, test which URLs each crawler may fetch, and flag the mistakes that block a whole site or leak nothing.",
    "type": "module",
    "bin": {
+```
+
+**File**: `src/robots.ts` (modified, +9/-2)
+```diff
+@@ -9,6 +9,13 @@ import robotsParserModule from 'robots-parser'
+ import { startUrl } from './address.js'
+ import { fetchFollowing } from './follow.js'
+ 
++/**
++ * Node's fetch sends `accept-language: *` when nothing is set, and some sites
++ * cannot read it: rhs.org.uk answered 404 on every page, mozilla.org a redirect.
++ * Search engines send no such header. fetch cannot leave it out, but it can be empty.
++ */
++const NO_LANGUAGE = ''
++
+ interface RobotsTxtParser {
+   isAllowed(url: string, ua?: string): boolean | undefined
+   getMatchingLineNumber(url: string, ua?: string): number
+@@ -281,7 +288,7 @@ export async function testRobots(input: string, opts: Options = DEFAULT_OPTIONS)
+     const controller = new AbortController()
+     const timer = setTimeout(() => controller.abort(), opts.timeoutMs)
+     try {
+-      ;({ res, finalUrl } = await fetchFollowing(doFetch, robotsUrl, { headers: { 'user-agent': opts.userAgent }, signal: controller.signal }))
++      ;({ res, finalUrl } = await fetchFollowing(doFetch, robotsUrl, { headers: { 'user-agent': opts.userAgent, 'accept-language': NO_LANGUAGE }, signal: controller.signal }))
+       raw = Buffer.from(await res.arrayBuffer())
+     } finally {
+       clearTimeout(timer)
+@@ -341,7 +348,7 @@ export async function testRobots(input: string, opts: Options = DEFAULT_OPTIONS)
+         const timer = setTimeout(() => controller.abort(), opts.timeoutMs)
+         let r: Response
+         try {
+-          r = await doFetch(sm, { method: 'HEAD', headers: { 'user-agent': opts.userAgent }, signal: controller.signal, redirect: 'follow' })
++          r = await doFetch(sm, { method: 'HEAD', headers: { 'user-agent': opts.userAgent, 'accept-language': NO_LANGUAGE }, signal: controller.signal, redirect: 'follow' })
+         } finally {
+           clearTimeout(timer)
+         }
+```
+
+**File**: `tests/language.test.ts` (added, +29/-0)
+```diff
+@@ -0,0 +1,29 @@
++import { createServer } from 'node:http'
++import type { AddressInfo } from 'node:net'
++import { expect, it } from 'vitest'
++import { testRobots } from '../src/robots.js'
++
++it('asks for no language, so a site that cannot read "*" answers', async () => {
++  const seen: (string | undefined)[] = []
++  const server = createServer((req, res) => {
++    seen.push(req.headers['accept-language'])
++    const root = `http://127.0.0.1:${(server.address() as AddressInfo).port}`
++    const types: Record<string, [string, string]> = {
++      '/robots.txt': ['text/plain', `User-agent: *\nDisallow: /x\nSitemap: ${root}/sitemap.xml\n`],
++      '/sitemap.xml': ['application/xml', `<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${root}/page</loc></url></urlset>`]
++    }
++    const [type, body] = types[req.url!] ?? ['text/html', `<html><head><link rel="alternate" hreflang="en" href="${root}/page"><link rel="alternate" hreflang="fr" href="${root}/fr"></head><body></body></html>`]
++    res.writeHead(200, { 'content-type': type })
++    res.end(body)
++  })
++  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve))
++  try {
++    const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`
++    await testRobots(base)
++    expect(seen.length).toBeGreaterThan(0)
++    expect([...new Set(seen)]).toEqual([''])
++  } finally {
++    server.closeAllConnections()
++    server.close()
++  }
++})
 ```
 
 ---
 
-### Incident Patch 2: `eb617eda` (2026-12-25)
-**Commit Message**: Accept Content-Signal and Content-Usage lines (1.0.3)
+### Incident Patch 2: `86bd8a02` (2026-12-27)
+**Commit Message**: robots.txt that answers 401 or 403 may be a firewall refusing this tool (#6)
 
-Co-authored-by: crawlcove-seo-agent <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +6/-0)
+**File**: `CHANGELOG.md` (modified, +5/-0)
 ```diff
-@@ -1,5 +1,11 @@
+@@ -1,5 +1,10 @@
  # Changelog
  
-+## 1.0.3 (2026-12-25)
++## Unreleased
 +
-+- `Content-Signal` and `Content-Usage` lines are no longer reported as unknown.
-+  Cloudflare and Wix write `Content-Signal` for their customers, so
-+  `--fail-on warning` failed on files nobody had edited: 148 of 1,681 real ones.
++- A robots.txt that answers 401 or 403 may be a firewall refusing this tool, not what Google gets.
++  The message says so and how to tell. It used to state only what Google does with a 403.
 +
- ## 1.0.2 (2026-12-24)
+ ## 1.1.1 (2026-12-26)
  
- - No longer stops with `ERR_ASSERTION` when a host answers robots.txt with a
+ - A last group with only a `Crawl-delay` is a group of its own again. In 1.1.0 its crawler was
 ```
 
-**File**: `README.md` (modified, +1/-1)
+**File**: `dist/robots.js` (modified, +4/-0)
 ```diff
-@@ -37,7 +37,7 @@ https://crawlcove.github.io/robots.txt
- npx github:CrawlCove/robots-txt-tester https://example.com -u /pricing
- 
- # global command, from the release tarball:
--npm install -g https://github.com/CrawlCove/robots-txt-tester/archive/refs/tags/v1.0.2.tar.gz
-+npm install -g https://github.com/CrawlCove/robots-txt-tester/archive/refs/tags/v1.0.3.tar.gz
- robots-txt-tester --version
- ```
- 
+@@ -244,6 +244,10 @@ export async function testRobots(input, opts = DEFAULT_OPTIONS) {
+         report.findings.push(f('server-error', `robots.txt returned HTTP ${res.status}; Google stops crawling the site for 12 hours, then uses its last good copy for up to 30 days`));
+         return report;
+     }
++    else if (res.status === 401 || res.status === 403) {
++        report.findings.push(f('fetch-error', `robots.txt returned HTTP ${res.status}. A firewall may have turned this tool away while Google gets the file: open the address in your browser to see. If Google gets ${res.status} too, it treats the site as having no robots.txt, so nothing is blocked`));
++        return report;
++    }
+     else if (res.status >= 400) {
+         report.findings.push(f('fetch-error', `robots.txt returned HTTP ${res.status}; Google treats it as no robots.txt at all, so nothing is blocked, but some crawlers stop`));
+         return report;
 ```
 
-**File**: `dist/robots.js` (modified, +1/-1)
+**File**: `src/robots.ts` (modified, +3/-0)
 ```diff
-@@ -36,7 +36,7 @@ export const DEFAULT_OPTIONS = {
-     checkSitemaps: true
- };
- const MAX_BYTES = 500 * 1024; // Google reads at most 500 KiB
--const KNOWN = new Set(['user-agent', 'allow', 'disallow', 'sitemap', 'crawl-delay', 'host', 'clean-param']);
-+const KNOWN = new Set(['user-agent', 'allow', 'disallow', 'sitemap', 'crawl-delay', 'host', 'clean-param', 'content-signal', 'content-usage']);
- const ASSET_PATTERNS = [/^\/wp-content\/?$/i, /^\/wp-includes\/?$/i, /^\/assets\/?$/i, /^\/static\/?$/i, /^\/_next\/?$/i, /\.css\$?$/i, /\.js\$?$/i, /^\/\*\.css$/i, /^\/\*\.js$/i];
- function f(code, message, line) {
-     return { code, severity: SEVERITY[code], message, ...(line !== undefined ? { line } : {}) };
+@@ -303,6 +303,9 @@ export async function testRobots(input: string, opts: Options = DEFAULT_OPTIONS)
+   } else if (res.status >= 500 || res.status === 429) {
+     report.findings.push(f('server-error', `robots.txt returned HTTP ${res.status}; Google stops crawling the site for 12 hours, then uses its last good copy for up to 30 days`))
+     return report
++  } else if (res.status === 401 || res.status === 403) {
++    report.findings.push(f('fetch-error', `robots.txt returned HTTP ${res.status}. A firewall may have turned this tool away while Google gets the file: open the address in your browser to see. If Google gets ${res.status} too, it treats the site as having no robots.txt, so nothing is blocked`))
++    return report
+   } else if (res.status >= 400) {
+     report.findings.push(f('fetch-error', `robots.txt returned HTTP ${res.status}; Google treats it as no robots.txt at all, so nothing is blocked, but some crawlers stop`))
+     return report
 ```
 
-**File**: `package-lock.json` (modified, +2/-2)
+**File**: `tests/robots.test.ts` (modified, +4/-0)
 ```diff
-@@ -1,12 +1,12 @@
- {
-   "name": "crawlcove-robots-txt-tester",
--  "version": "1.0.2",
-+  "version": "1.0.3",
-   "lockfileVersion": 3,
-   "requires": true,
-   "packages": {
-     "": {
-       "name": "crawlcove-robots-txt-tester",
--      "version": "1.0.2",
-+      "version": "1.0.3",
-       "license": "MIT",
-       "dependencies": {
-         "commander": "^15.0.0",
-```
-
-**File**: `package.json` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "crawlcove-robots-txt-tester",
--  "version": "1.0.2",
-+  "version": "1.0.3",
-   "description": "robots.txt tester CLI: fetch a site's robots.txt, test which URLs each crawler may fetch, and flag the mistakes that block a whole site or leak nothing.",
-   "type": "module",
-   "bin": {
-```
-
-**File**: `src/robots.ts` (modified, +1/-1)
-```diff
-@@ -108,7 +108,7 @@ export const DEFAULT_OPTIONS: Options = {
- }
- 
- const MAX_BYTES = 500 * 1024 // Google reads at most 500 KiB
--const KNOWN = new Set(['user-agent', 'allow', 'disallow', 'sitemap', 'crawl-delay', 'host', 'clean-param'])
-+const KNOWN = new Set(['user-agent', 'allow', 'disallow', 'sitemap', 'crawl-delay', 'host', 'clean-param', 'content-signal', 'content-usage'])
- const ASSET_PATTERNS = [/^\/wp-content\/?$/i, /^\/wp-includes\/?$/i, /^\/assets\/?$/i, /^\/static\/?$/i, /^\/_next\/?$/i, /\.css\$?$/i, /\.js\$?$/i, /^\/\*\.css$/i, /^\/\*\.js$/i]
- 
- function f(code: FindingCode, message: string, line?: number): Finding {
-```
-
-**File**: `tests/robots.test.ts` (modified, +5/-0)
-```diff
-@@ -107,6 +107,11 @@ describe("Google's own test cases", () => {
-     expect(may('User-agent: Googlebot\nDisallow: /\nUser-agent: Googlebot-Image\nAllow: /', 'Googlebot-Image', '/a.png')).toBe(true)
+@@ -76,6 +76,10 @@ describe('testRobots over HTTP', () => {
+     expect(none.verdicts[0].allowed).toBe(true)
+     server.set({ '/robots.txt': { status: 503, body: 'down' } })
+     expect(codes(await testRobots(base, opts))).toEqual(['server-error'])
++    server.set({ '/robots.txt': { status: 403, body: 'no' } })
++    const refused = await testRobots(base, opts)
++    expect(codes(refused)).toEqual(['fetch-error'])
++    expect(refused.findings[0].message).toContain('A firewall may have turned this tool away')
+     server.set({ '/robots.txt': { headers: { 'content-type': 'text/html' }, body: '<!doctype html><html><body>404</body></html>' } })
+     expect(codes(await testRobots(base, opts))).toEqual(['not-text'])
    })
- 
-+  it('accepts the usage preferences Cloudflare and Wix write', () => {
-+    const body = 'User-agent: *\nContent-Signal: search=yes,ai-train=no\nContent-Usage: train-ai=n\nAllow: /\nContent-Signals: x'
-+    expect(lint(body).findings.filter((x) => x.code === 'unknown-directive').map((x) => x.line)).toEqual([5])
-+  })
-+
-   it('reports a line Google forgives, reads it, and keeps the line number', () => {
-     const body = '# note\nUser-agent: *\nDisalow: /private'
-     expect(lint(body).findings[0]).toMatchObject({ code: 'unknown-directive', line: 3 })
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #7** (2026-12-28): 1.1.2: ask for no language, so sites that cannot read "*" answer (@BigLooLoo)
+- **PR #6** (2026-12-27): robots.txt that answers 401 or 403 may be a firewall refusing this tool (@BigLooLoo)
+- **PR #5** (2026-12-26): Keep a last group that only has a Crawl-delay (@BigLooLoo)
+- **PR #4** (2026-12-26): Only Allow and Disallow end a list of user agents (@BigLooLoo)
 - **PR #3** (2026-12-25): 1.0.4: read addresses with quotes, brackets or slips, and localhost over http (@BigLooLoo)
 - **PR #2** (2026-12-25): Accept Content-Signal and Content-Usage lines (1.0.3) (@BigLooLoo)
-- **PR #1** (2026-12-24): Do not stop when a host hangs up on a large redirect or error page (1.0.2) (@BigLooLoo)
 
 ---
 
@@ -779,13 +743,13 @@ Co-authored-by: crawlcove-seo-agent <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. 1.0.4: read addresses with quotes, brackets or slips, and localhost over http
+## X. 1.1.2: ask for no language, so sites that cannot read "*" answer
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in CrawlCove/robots-txt-tester. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `90885563`: 1.0.4: read addresses with quotes, brackets or slips, and localhost over http. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `afaaa2d8`: 1.1.2: ask for no language, so sites that cannot read "*" answer. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -793,23 +757,19 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-## 1.0.4 (2026-12-25)
-
-- An address in quotes or <angle brackets>, or with a slip in `https://`, is
-  read. It used to end in a Node stack trace.
-- `localhost:3000` and private addresses without a scheme are tried over http.
-- Something that is not an address says so in one line and exits with code 2.
-
+## 1.1.2 (2026-12-28)
+- No language is asked for. Node adds `accept-language: *` to every request, and some sites cannot read it:
+  rhs.org.uk answers that with 404 on every page.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+## Unreleased
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `90885563` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `afaaa2d8` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T23:13:17.939Z",
+  "last_updated": "2026-12-28T23:31:40.420Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-28T20:17:49.763Z",
@@ -683,7 +683,7 @@
       "staged_for_review": 1
     },
     "etcd-io-etcd-learnings.md": {
-      "processed_at": "2026-12-18T23:30:31.297Z",
+      "processed_at": "2026-12-28T23:31:28.975Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2233,7 +2233,7 @@
       "staged_for_review": 1
     },
     "bitterbot-ai-bitterbot-desktop-learnings.md": {
-      "processed_at": "2026-12-28T22:25:29.947Z",
+      "processed_at": "2026-12-28T23:31:37.727Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3138,7 +3138,7 @@
       "staged_for_review": 1
     },
     "crawlcove-crawlcove-robots-txt-tester-learnings.md": {
-      "processed_at": "2026-12-25T23:20:46.761Z",
+      "processed_at": "2026-12-28T23:31:25.117Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5453,7 +5453,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 14460,
+  "total_dossiers_evaluated": 14463,
   "total_canonical_promoted": 1260,
-  "total_staged_for_review": 10690
+  "total_staged_for_review": 10693
 }
