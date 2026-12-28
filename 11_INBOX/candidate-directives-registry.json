@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T06:35:11.738Z",
+  "last_updated": "2026-12-28T06:49:25.835Z",
   "directives": [
     {
       "id": "CD-001",
@@ -197978,6 +197978,57 @@
       "source_repo": "momenbasel-puremac",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-FD873B-refresh-star-history.md",
+      "staged_date": "2026-12-28"
+    },
+    {
+      "id": "CD-2R4G",
+      "directive_title": "resolve main CI failures in nested list jumps and migration test fixtures",
+      "source_repo": "apache-maka-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-2R4G-resolve-main-ci-failures-in-nested-list-jumps-and-migration-test-fixtures.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-28",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-2TSA",
+      "directive_title": "ci(build): stop repeating link and C/C++ work in release builds",
+      "source_repo": "databendlabs-databend-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-2TSA-ci-build-stop-repeating-link-and-c-c-work-in-release-builds.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-28",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-2MKN",
+      "directive_title": "Clarify ARC reasoning option",
+      "source_repo": "NucleoidAI/Nucleoid",
+      "source_commit": "27b90432",
+      "staged_file": "11_INBOX/candidate-directives/CD-2MKN-clarify-arc-reasoning-option.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-28",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-EFC022",
+      "directive_title": "resolve main CI failures in nested list jumps and migration test fixtures",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "apache-maka",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-EFC022-resolve-main-ci-failures-in-nested-list-.md",
+      "staged_date": "2026-12-28"
+    },
+    {
+      "id": "CD-REV-A76212",
+      "directive_title": "ci(build): stop repeating link and C/C++ work in release builds",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "databendlabs-databend",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A76212-ci-build-stop-repeating-link-and-c-c-wor.md",
       "staged_date": "2026-12-28"
     }
   ]

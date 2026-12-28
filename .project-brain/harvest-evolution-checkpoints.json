@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T06:35:13.055Z",
+  "last_updated": "2026-12-28T06:49:27.177Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-28T06:06:44.638Z",
@@ -2903,7 +2903,7 @@
       "staged_for_review": 0
     },
     "hf-datalab-to-indra-ocr-learnings.md": {
-      "processed_at": "2026-12-25T06:37:53.575Z",
+      "processed_at": "2026-12-28T06:49:23.708Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -2953,7 +2953,7 @@
       "staged_for_review": 0
     },
     "databendlabs-databend-learnings.md": {
-      "processed_at": "2026-12-26T17:24:43.968Z",
+      "processed_at": "2026-12-28T06:49:24.831Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3703,9 +3703,9 @@
       "staged_for_review": 1
     },
     "apache-maka-learnings.md": {
-      "processed_at": "2026-12-25T09:08:25.190Z",
-      "promoted_canonical": 2,
-      "staged_for_review": 0
+      "processed_at": "2026-12-28T06:49:21.111Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "hf-lakonik-pi-h3-learnings.md": {
       "processed_at": "2026-12-17T19:46:19.512Z",
@@ -5413,7 +5413,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 14313,
+  "total_dossiers_evaluated": 14316,
   "total_canonical_promoted": 1248,
-  "total_staged_for_review": 10554
+  "total_staged_for_review": 10556
 }

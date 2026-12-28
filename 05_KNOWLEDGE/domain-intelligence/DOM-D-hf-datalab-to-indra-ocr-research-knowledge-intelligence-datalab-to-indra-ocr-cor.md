@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/datalab-to/indra-ocr",
   "source_version": "hf-datalab-to-indra-ocr",
   "license": "Open-Source",
-  "timestamp": "2026-12-25T06:37:34.563Z",
+  "timestamp": "2026-12-28T06:48:59.631Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-datalab-to-indra-ocr",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [datalab-to/indra-ocr](https://huggingface.co/datalab-to/indra-ocr) (Revision: `hf-datalab`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-25T06:37:34.563Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-28T06:48:59.631Z`  
 > **Learning ID**: `learn-huggingface-datalab-to-indra-ocr`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-datalab-to-indra-ocr-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/datalab-to/indra-ocr](https://huggingface.co/datalab-to/indra-ocr))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T06:37:33.140Z  
+> **Harvest Timestamp**: 2026-12-28T06:48:57.808Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-to-text
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 5941 downloads | 538 likes
+- **Stars / Engagement**: 5907 downloads | 541 likes
 
 ---
 

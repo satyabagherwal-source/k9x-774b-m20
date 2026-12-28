@@ -22379,3 +22379,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1017` | `https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-28T06:34:56.690Z |
 | `learn-github-xevrion-hatchzip` | `https://github.com/xevrion/hatchzip` | `7baea73a` | Multi-dimensional audit evidence | 2026-12-28T06:34:58.479Z |
 | `learn-github-momenbasel-puremac` | `https://github.com/momenbasel/PureMac` | `bc88c360` | Multi-dimensional audit evidence | 2026-12-28T06:35:02.797Z |
+| `learn-huggingface-datalab-to-indra-ocr` | `https://huggingface.co/datalab-to/indra-ocr` | `hf-datalab` | Multi-dimensional audit evidence | 2026-12-28T06:48:59.043Z |
+| `learn-github-apache-maka` | `https://github.com/apache/maka` | `84a639a6` | Multi-dimensional audit evidence | 2026-12-28T06:49:01.556Z |
+| `learn-github-databendlabs-databend` | `https://github.com/databendlabs/databend` | `68213981` | Multi-dimensional audit evidence | 2026-12-28T06:49:14.290Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `27b90432` | Multi-dimensional audit evidence | 2026-12-28T06:49:16.004Z |

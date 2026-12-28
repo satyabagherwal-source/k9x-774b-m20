@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-28T06:21:04.364Z",
+  "updated_at": "2026-12-28T06:49:21.764Z",
   "stats": {
-    "total_discovered": 23420,
-    "approved_pending_harvest": 22275,
+    "total_discovered": 23422,
+    "approved_pending_harvest": 22277,
     "harvested_count": 0,
     "rejected_count": 1145,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22233,
+      "COMMUNITY_AND_EXPERT": 22235,
       "OFFICIAL_DOCUMENTATION": 696,
       "STANDARDS_AND_SPECIFICATIONS": 269,
       "ENGINEERING_BLOGS": 16,
@@ -507257,6 +507257,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md",
         "fileName": "erkamyaman-rust-anything-learnings.md"
+      }
+    },
+    "SRC-AF97FC7DFC7E": {
+      "id": "SRC-AF97FC7DFC7E",
+      "url": "https://github.com/apache/maka.git%60",
+      "title": "https://github.com/apache/maka.git%60",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T06:49:21.502Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-maka-learnings.md",
+        "fileName": "apache-maka-learnings.md"
+      }
+    },
+    "SRC-73827721916A": {
+      "id": "SRC-73827721916A",
+      "url": "https://github.com/apache/maka/pull/8403",
+      "title": "https://github.com/apache/maka/pull/8403",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T06:49:21.764Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-maka-learnings.md",
+        "fileName": "apache-maka-learnings.md"
       }
     }
   }

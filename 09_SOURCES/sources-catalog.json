@@ -1715,8 +1715,8 @@
     "sourceUrl": "https://huggingface.co/datalab-to/indra-ocr",
     "sourceVersion": "hf-datalab-to-indra-ocr",
     "license": "Open-Source",
-    "contentHash": "b42e29b7861561d6cc64799c44cdfd9eefae4dcdce45c4b2c0c0bf5d672b3738",
-    "lastHarvestedAt": "2026-12-25T06:37:34.172Z",
+    "contentHash": "77ff708678dd2e25bd03518faed7f557285c174b1ba2bd2748d2e6463d8547e3",
+    "lastHarvestedAt": "2026-12-28T06:48:59.043Z",
     "learningId": "learn-huggingface-datalab-to-indra-ocr"
   },
   "chrisryugj-kordoc": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "14112372",
+    "sourceVersion": "27b90432",
     "license": "Apache-2.0",
-    "contentHash": "a8f289c14aac9459708e57ea0f71217462eac3b459836b5b15a98b5f7fc2722d",
-    "lastHarvestedAt": "2026-12-28T00:23:33.875Z",
+    "contentHash": "7b6be0124bced6e4cc673da1649c65482016df86455ad34fa18bbe015cebb676",
+    "lastHarvestedAt": "2026-12-28T06:49:16.004Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -7493,10 +7493,10 @@
     "repository": "databendlabs/databend",
     "platform": "github",
     "sourceUrl": "https://github.com/databendlabs/databend",
-    "sourceVersion": "a69e71d7",
+    "sourceVersion": "68213981",
     "license": "Apache-2.0",
-    "contentHash": "e77395ee6faf0a336867a2113b3bbbc7f564e48a0bf89f79da77465395b4136c",
-    "lastHarvestedAt": "2026-12-26T17:24:34.928Z",
+    "contentHash": "b82001a23ac3617588ad069d33a1aa2e77b93f6aa3fa027580ccb355dc19f9c1",
+    "lastHarvestedAt": "2026-12-28T06:49:14.290Z",
     "learningId": "learn-github-databendlabs-databend"
   },
   "atanunq-viu": {
@@ -13163,10 +13163,10 @@
     "repository": "apache/maka",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/maka",
-    "sourceVersion": "3a362c9d",
+    "sourceVersion": "84a639a6",
     "license": "Apache-2.0",
-    "contentHash": "f40a99f96ce9884a06d9a07dd1b9c7be38a6f9cff38a8ccda2ae3d725c2c3450",
-    "lastHarvestedAt": "2026-12-25T09:06:49.859Z",
+    "contentHash": "21fb37e64e82a60955685c1c00332a97b8f0dd8eaf12c861adf5d525251027c4",
+    "lastHarvestedAt": "2026-12-28T06:49:01.556Z",
     "learningId": "learn-github-apache-maka"
   },
   "hf-lakonik-pi-h3": {
