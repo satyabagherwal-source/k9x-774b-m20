@@ -1575,8 +1575,8 @@
     "sourceUrl": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
     "sourceVersion": "hf-black-forest-labs-flux-3-image-klein-comfy",
     "license": "Open-Source",
-    "contentHash": "00adac329a97abf9501ec5a39d7443ac4c557debca8553ba6dd930817e9bd86e",
-    "lastHarvestedAt": "2026-12-25T05:03:26.746Z",
+    "contentHash": "c204234f2bbef359461a52ab0e03ad14c228937d4ee2a4045245823137052a5a",
+    "lastHarvestedAt": "2026-12-28T05:22:04.566Z",
     "learningId": "learn-huggingface-black-forest-labs-flux-3-image-klein-comfy"
   },
   "dayuanjiang-next-ai-draw-io": {
@@ -2743,10 +2743,10 @@
     "repository": "easegress-io/easegress",
     "platform": "github",
     "sourceUrl": "https://github.com/easegress-io/easegress",
-    "sourceVersion": "67da733d",
+    "sourceVersion": "0404ec92",
     "license": "Apache-2.0",
-    "contentHash": "da4bd7ec971c1fde4bb05e06ac6ce9336a4f15ecb775014515b4ab2feb3fcada",
-    "lastHarvestedAt": "2026-12-26T19:51:36.169Z",
+    "contentHash": "84fd69527cebdad87091a52f146dd23e92c9dccd28cc13b1adbd4678f1486c65",
+    "lastHarvestedAt": "2026-12-28T05:22:13.846Z",
     "learningId": "learn-github-easegress-io-easegress"
   },
   "mimblewimble-grin": {
@@ -11913,10 +11913,10 @@
     "repository": "matthart1983/netwatch",
     "platform": "github",
     "sourceUrl": "https://github.com/matthart1983/netwatch",
-    "sourceVersion": "28898702",
+    "sourceVersion": "620828c0",
     "license": "MIT",
-    "contentHash": "315121f13a1a28afccc2647af0ad828ca90b453b55593200a5f5b71d0bd9f3c7",
-    "lastHarvestedAt": "2026-12-25T06:49:08.734Z",
+    "contentHash": "83ce8ac593afe564c1d6871a0dddfcebade87d1772d11e66736f91c9b01e9d55",
+    "lastHarvestedAt": "2026-12-28T05:22:05.707Z",
     "learningId": "learn-github-matthart1983-netwatch"
   },
   "hf-prunaai-p-h3-image-comfy": {

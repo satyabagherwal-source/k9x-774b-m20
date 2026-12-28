@@ -22329,3 +22329,6 @@
 | `CYCLE-20261228-8YDM` | `2026-12-28T04:34:13.642Z` | `SeaQL/sea-orm` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16235` | Yes (`27306c8c...`) |
 | `CYCLE-20261228-RDQL` | `2026-12-28T04:48:33.357Z` | `pyannote/speaker-diarization-community-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-pyannote-speaker-diarization-community-1-learnings.md` | Yes (`0a0b68a4...`) |
 | `CYCLE-20261228-DMWE` | `2026-12-28T05:05:51.662Z` | `meta-models/Muse-Spark-Open-816B-A42B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-models-muse-spark-open-816b-a42b-learnings.md` | Yes (`8b20735d...`) |
+| `CYCLE-20261228-YHLB` | `2026-12-28T05:22:04.559Z` | `black-forest-labs/flux-3-image-klein-comfy` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-black-forest-labs-flux-3-image-klein-comfy-learnings.md` | Yes (`c204234f...`) |
+| `CYCLE-20261228-YIGY` | `2026-12-28T05:22:05.698Z` | `matthart1983/netwatch` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md` | Yes (`83ce8ac5...`) |
+| `CYCLE-20261228-YOR3` | `2026-12-28T05:22:13.839Z` | `easegress-io/easegress` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16236` | Yes (`84fd6952...`) |

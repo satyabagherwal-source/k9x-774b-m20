@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261225-CCI4",
-    "timestamp": "2026-12-25T06:37:49.516Z",
-    "repository": "paradedb/paradedb",
-    "learningId": "learn-github-paradedb-paradedb",
-    "contentHash": "a512f81104f2ccb4fd9dc460641761aa060ebe57f078d96d1c0bfc28b9d80ce0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261225-QTCT",
-    "timestamp": "2026-12-25T06:49:04.541Z",
-    "repository": "tencent/Hy-Memory-30B-A3B",
-    "learningId": "learn-huggingface-tencent-hy-memory-30b-a3b",
-    "contentHash": "bd8f51814b1ee3202d0e88d1fbf48af58eff1bf0070ce33e97b73a5d7ca49908",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261225-QWL6",
-    "timestamp": "2026-12-25T06:49:08.730Z",
-    "repository": "matthart1983/netwatch",
-    "learningId": "learn-github-matthart1983-netwatch",
-    "contentHash": "315121f13a1a28afccc2647af0ad828ca90b453b55593200a5f5b71d0bd9f3c7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261225-87A9",
     "timestamp": "2026-12-25T07:02:35.745Z",
     "repository": "infiniflow/infinity",
@@ -7492,6 +7447,51 @@
     "contentHash": "8b20735d7bb4d69a4710918159d159ced7c454dfc42614f6fd3db2b68a33d017",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-YHLB",
+    "timestamp": "2026-12-28T05:22:04.559Z",
+    "repository": "black-forest-labs/flux-3-image-klein-comfy",
+    "learningId": "learn-huggingface-black-forest-labs-flux-3-image-klein-comfy",
+    "contentHash": "c204234f2bbef359461a52ab0e03ad14c228937d4ee2a4045245823137052a5a",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-YIGY",
+    "timestamp": "2026-12-28T05:22:05.698Z",
+    "repository": "matthart1983/netwatch",
+    "learningId": "learn-github-matthart1983-netwatch",
+    "contentHash": "83ce8ac593afe564c1d6871a0dddfcebade87d1772d11e66736f91c9b01e9d55",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-YOR3",
+    "timestamp": "2026-12-28T05:22:13.839Z",
+    "repository": "easegress-io/easegress",
+    "learningId": "learn-github-easegress-io-easegress",
+    "contentHash": "84fd69527cebdad87091a52f146dd23e92c9dccd28cc13b1adbd4678f1486c65",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

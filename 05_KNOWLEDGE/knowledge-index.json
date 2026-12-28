@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-28T05:06:11.083Z",
+  "last_updated": "2026-12-28T05:22:25.977Z",
   "total_verified_learnings": 9429,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41834,
+  "total_items": 41838,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -235918,10 +235918,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-matthart1983-netwatch-architecture-intelligence-matthart1983-netwatch-core-invar.md",
       "title": "Architecture Intelligence: matthart1983/netwatch Core Invariants",
       "repository": "matthart1983/netwatch",
-      "source_version": "28898702",
-      "content_hash": "54951daa16774bfe7ed628a45f40416145066fdde9247835516b50db465f5af4",
+      "source_version": "620828c0",
+      "content_hash": "bc43cee083df195211d23a9c1bfb39833cfccec267e710681b284b9a727bdb56",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T06:49:09.509Z"
+      "persisted_at": "2026-12-28T05:22:06.973Z"
     },
     "agent_contract-agent-contract-matthart1983-netwatch-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-matthart1983-netwatch-autonomous-specialist-persona",
@@ -235930,10 +235930,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/matthart1983-netwatch-agent-contract-matthart1983-netwatch-autonomous-specialist.md",
       "title": "Agent Contract: matthart1983/netwatch Autonomous Specialist Persona",
       "repository": "matthart1983/netwatch",
-      "source_version": "28898702",
-      "content_hash": "b8f277675bfdce760bdf6369a8add8a6d046b637434dfb3a9a07e714129232e3",
+      "source_version": "620828c0",
+      "content_hash": "e6fbce7c2d992c42e9b2e84af27c61b3918f8fe8022b810edbccbf7514544f96",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T06:49:09.770Z"
+      "persisted_at": "2026-12-28T05:22:07.402Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-matthart1983-netwatch": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-matthart1983-netwatch",
@@ -235942,10 +235942,10 @@
       "relative_path": "08_VERIFICATION/matthart1983-netwatch-verification-protocol-empirical-defect-shield-for-matthart.md",
       "title": "Verification Protocol: Empirical Defect Shield for matthart1983/netwatch",
       "repository": "matthart1983/netwatch",
-      "source_version": "28898702",
-      "content_hash": "bca1c6e6d5cda4845603c00544e06cbe0f71f2a1f9d87d8bb7c5f3ebb6eb6d33",
+      "source_version": "620828c0",
+      "content_hash": "c196f8d44c0ded4895f9c39454dde4718ab24bdea55c009580e34c3593411ed1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T06:49:10.098Z"
+      "persisted_at": "2026-12-28T05:22:07.779Z"
     },
     "learn-github-kgateway-dev-kgateway": {
       "learning_id": "learn-github-kgateway-dev-kgateway",
@@ -236440,9 +236440,9 @@
       "title": "Architecture Intelligence: matthart1983-netwatch-learnings Core Invariants",
       "repository": "matthart1983-netwatch-learnings",
       "source_version": "HEAD",
-      "content_hash": "56de6612c77b3b02ff7375c9780212f9e4c02441dc63f96cade5557cbc7c31f4",
+      "content_hash": "3b971baa6e4f5e830f0bd346ad9ceb2ecb33fd6a2de935687447f5270e565505",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T06:49:17.138Z"
+      "persisted_at": "2026-12-28T05:22:20.566Z"
     },
     "agent_contract-agent-contract-matthart1983-netwatch-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-matthart1983-netwatch-learnings-autonomous-specialist-persona",
@@ -236452,9 +236452,9 @@
       "title": "Agent Contract: matthart1983-netwatch-learnings Autonomous Specialist Persona",
       "repository": "matthart1983-netwatch-learnings",
       "source_version": "HEAD",
-      "content_hash": "c403a7d9f6dd69f8936a766b9c337e3001b63ac022b3b0a70421a709b3f2fc54",
+      "content_hash": "e61e3d9c885061960c320e55b30f2c83a9e77b560677260c4005285d8bf0ddd7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T06:49:17.493Z"
+      "persisted_at": "2026-12-28T05:22:20.995Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-matthart1983-netwatch-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-matthart1983-netwatch-learning",
@@ -236464,9 +236464,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for matthart1983-netwatch-learnings",
       "repository": "matthart1983-netwatch-learnings",
       "source_version": "HEAD",
-      "content_hash": "f5b7178ace60ccf998c060d55da32f4dda92b8ec8189deacfda79f51c7a6787f",
+      "content_hash": "02423f85854710256853deb7845202308f27dd2ee9867294592989c2366444a0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T06:49:17.812Z"
+      "persisted_at": "2026-12-28T05:22:21.366Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-pablodawson-minimax-h3-360-orbit-lora-learnin": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-pablodawson-minimax-h3-360-orbit-lora-learnin",
@@ -261756,7 +261756,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
       "source_version": "hf-black-forest-labs-flux-3-image-klein-comfy",
-      "content_hash": "00adac329a97abf9501ec5a39d7443ac4c557debca8553ba6dd930817e9bd86e",
+      "content_hash": "c204234f2bbef359461a52ab0e03ad14c228937d4ee2a4045245823137052a5a",
       "dossier_path": "07_PROJECT_LEARNING/hf-black-forest-labs-flux-3-image-klein-comfy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-black-forest-labs-flux-3-image-klein-comfy-learnings.md",
       "promoted_rules": [
@@ -261781,7 +261781,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T05:03:26.276Z",
+      "verified_at": "2026-12-28T05:22:04.028Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -261798,9 +261798,9 @@
       "title": "Research & Knowledge Intelligence: black-forest-labs/flux-3-image-klein-comfy Core Invariants",
       "repository": "black-forest-labs/flux-3-image-klein-comfy",
       "source_version": "hf-black-forest-labs-flux-3-image-klein-comfy",
-      "content_hash": "72587a58c6f1061260c6b468e2c948f1964063d0f347eba4f31b994d4fb71900",
+      "content_hash": "a22236f33d9341728f99c81213274831eb2b2a7cfac91f646f5ae2d77ecbe640",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T05:03:27.156Z"
+      "persisted_at": "2026-12-28T05:22:05.206Z"
     },
     "learn-github-kuddev-pebrel": {
       "learning_id": "learn-github-kuddev-pebrel",
@@ -261988,9 +261988,9 @@
       "title": "Research & Knowledge Intelligence: hf-black-forest-labs-flux-3-image-klein-comfy-learnings Core Invariants",
       "repository": "hf-black-forest-labs-flux-3-image-klein-comfy-learnings",
       "source_version": "HEAD",
-      "content_hash": "8970b9d192113e9f05dccf0a2504eec18daa997c6798942fb1e9f0204b355562",
+      "content_hash": "8ca2ec513451736049de4f7ac0371cf0bc42c2e4a708de9976a124ac476baad4",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T05:03:48.791Z"
+      "persisted_at": "2026-12-28T05:22:22.461Z"
     },
     "learn-github-zeronsh-zeron": {
       "learning_id": "learn-github-zeronsh-zeron",
@@ -486231,8 +486231,8 @@
       "slug": "easegress-io-easegress",
       "platform": "github",
       "source_url": "https://github.com/easegress-io/easegress",
-      "source_version": "67da733d",
-      "content_hash": "da4bd7ec971c1fde4bb05e06ac6ce9336a4f15ecb775014515b4ab2feb3fcada",
+      "source_version": "0404ec92",
+      "content_hash": "84fd69527cebdad87091a52f146dd23e92c9dccd28cc13b1adbd4678f1486c65",
       "dossier_path": "07_PROJECT_LEARNING/easegress-io-easegress-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/easegress-io-easegress-learnings.md",
       "promoted_rules": [
@@ -486250,6 +486250,11 @@
           "number": 15485,
           "title": "Accept float arguments in the builder addf, subf, mulf and divf template functio",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16236,
+          "title": "don't run install.sh when its download is incomplete",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -486257,7 +486262,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-26T19:51:35.564Z",
+      "verified_at": "2026-12-28T05:22:13.320Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -486285,10 +486290,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-easegress-io-easegress-architecture-intelligence-easegress-io-easegress-core-inv.md",
       "title": "Architecture Intelligence: easegress-io/easegress Core Invariants",
       "repository": "easegress-io/easegress",
-      "source_version": "67da733d",
-      "content_hash": "163570375f26d952f8a4f8d1bd09eb9b256ba83cf721fe2083483985195682b6",
+      "source_version": "0404ec92",
+      "content_hash": "28201f44f3ad6272793bc33d7c28eab369fe9479e1a58c167f6d0b3d125b8d78",
       "domain_letter": "G",
-      "persisted_at": "2026-12-26T19:51:36.650Z"
+      "persisted_at": "2026-12-28T05:22:14.889Z"
     },
     "agent_contract-agent-contract-easegress-io-easegress-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-easegress-io-easegress-autonomous-specialist-persona",
@@ -486297,10 +486302,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/easegress-io-easegress-agent-contract-easegress-io-easegress-autonomous-speciali.md",
       "title": "Agent Contract: easegress-io/easegress Autonomous Specialist Persona",
       "repository": "easegress-io/easegress",
-      "source_version": "67da733d",
-      "content_hash": "49238fdbcd5c18d451b04e816dd8fc845989e1d6c9b54558c32c42f27b191044",
+      "source_version": "0404ec92",
+      "content_hash": "1a87a98c9eee9ede3f6902d79e4d0349f2c2ebf056391f08df225161e23bb7cb",
       "domain_letter": "G",
-      "persisted_at": "2026-12-26T19:51:37.106Z"
+      "persisted_at": "2026-12-28T05:22:15.413Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-easegress-io-easegress": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-easegress-io-easegress",
@@ -486309,10 +486314,10 @@
       "relative_path": "08_VERIFICATION/easegress-io-easegress-verification-protocol-empirical-defect-shield-for-easegre.md",
       "title": "Verification Protocol: Empirical Defect Shield for easegress-io/easegress",
       "repository": "easegress-io/easegress",
-      "source_version": "203ad0f4",
-      "content_hash": "b90dec506ed6a255297a644432719632eedb718231992f4ec7dcebdc03f00ea8",
+      "source_version": "0404ec92",
+      "content_hash": "7ada12e72c8b84567b7c1e2fa593332fd7f47879b0cc2106885efe7b1af61954",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T18:05:26.159Z"
+      "persisted_at": "2026-12-28T05:22:15.816Z"
     },
     "rule-13465": {
       "learning_id": "rule-13465",
@@ -486348,9 +486353,9 @@
       "title": "Architecture Intelligence: easegress-io-easegress-learnings Core Invariants",
       "repository": "easegress-io-easegress-learnings",
       "source_version": "HEAD",
-      "content_hash": "05807b5f376664193bd54f80b35a6f509ac83e5cfe3e45b2148d335eae83c714",
+      "content_hash": "732c2d8da032293e499b063264d708ad883280bb321e5cd2952b9cebf261db41",
       "domain_letter": "G",
-      "persisted_at": "2026-12-26T19:52:26.226Z"
+      "persisted_at": "2026-12-28T05:22:25.168Z"
     },
     "agent_contract-agent-contract-easegress-io-easegress-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-easegress-io-easegress-learnings-autonomous-specialist-persona",
@@ -486360,9 +486365,9 @@
       "title": "Agent Contract: easegress-io-easegress-learnings Autonomous Specialist Persona",
       "repository": "easegress-io-easegress-learnings",
       "source_version": "HEAD",
-      "content_hash": "9fb7eae01996592acda82e2f310441411533aa345cfa532c149b2048de54b8fd",
+      "content_hash": "dc0192b3beefc9972f59a8f0f9c649d1f6900982918b4f2951886ced9150c99e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-26T19:52:26.729Z"
+      "persisted_at": "2026-12-28T05:22:25.603Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-easegress-io-easegress-learnin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-easegress-io-easegress-learnin",
@@ -486372,9 +486377,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for easegress-io-easegress-learnings",
       "repository": "easegress-io-easegress-learnings",
       "source_version": "HEAD",
-      "content_hash": "64a35b9fe37b89a6b56a702087389d76ceee2cd2e18f2ed2dfde707b9a7decec",
+      "content_hash": "ae2361a8c087ec261d4e874fd08f93a478de8ead23f66ef765fb2e3441b1ce9e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T00:13:04.449Z"
+      "persisted_at": "2026-12-28T05:22:25.977Z"
     },
     "candidate_directive-storage-read-the-kafka-sink-s-input-in-a-drain-loop": {
       "item_id": "candidate_directive-storage-read-the-kafka-sink-s-input-in-a-drain-loop",
@@ -589639,6 +589644,56 @@
       "content_hash": "819a39856c54c4828124698ee203b889c0d417ffe0035321e7624073796666f2",
       "domain_letter": "H",
       "persisted_at": "2026-12-28T04:34:19.509Z"
+    },
+    "candidate_directive-give-back-the-memory-of-the-names-a-stats-bucket-drops": {
+      "item_id": "candidate_directive-give-back-the-memory-of-the-names-a-stats-bucket-drops",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YTK6-give-back-the-memory-of-the-names-a-stats-bucket-drops.md",
+      "title": "Give back the memory of the names a Stats bucket drops",
+      "repository": "matthart1983-netwatch-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8261a11ff570ed321847281746a26387546b46676e10725a25d0bae5b582976d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T05:22:20.072Z"
+    },
+    "rule-16236": {
+      "learning_id": "rule-16236",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16236,
+      "title": "don't run install.sh when its download is incomplete",
+      "source_url": "https://github.com/easegress-io/easegress",
+      "source_version": "0404ec92",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T05:22:13.320Z"
+    },
+    "candidate_directive-don-t-run-install-sh-when-its-download-is-incomplete": {
+      "item_id": "candidate_directive-don-t-run-install-sh-when-its-download-is-incomplete",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YP6U-don-t-run-install-sh-when-its-download-is-incomplete.md",
+      "title": "don't run install.sh when its download is incomplete",
+      "repository": "easegress-io/easegress",
+      "source_version": "0404ec92",
+      "content_hash": "dbdab51ab0d8a2f213c3ded77616e90ec457e98664c0a6181273df3f51f4258b",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-28T05:22:14.408Z"
+    },
+    "candidate_directive-install-don-t-run-install-sh-when-its-download-is-incomplete": {
+      "item_id": "candidate_directive-install-don-t-run-install-sh-when-its-download-is-incomplete",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YX3Z-install-don-t-run-install-sh-when-its-download-is-incomplete.md",
+      "title": "install): don't run install.sh when its download is incomplete",
+      "repository": "easegress-io-easegress-learnings",
+      "source_version": "HEAD",
+      "content_hash": "051ff26867fe6e358814bb5fdd04353004c08bc1720748f9ed7d5f8834f805a5",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-28T05:22:24.672Z"
     }
   },
   "ai-builder-brain": {

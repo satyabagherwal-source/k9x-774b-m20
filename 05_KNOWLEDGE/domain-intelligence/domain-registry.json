@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T05:06:10.588Z",
+  "last_updated": "2026-12-28T05:22:25.168Z",
   "total_records": 4920,
   "domains": {
     "A": {
@@ -16967,8 +16967,8 @@
       "title": "Architecture Intelligence: matthart1983/netwatch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-matthart1983-netwatch-architecture-intelligence-matthart1983-netwatch-core-invar.md",
       "repository": "matthart1983/netwatch",
-      "content_hash": "54951daa16774bfe7ed628a45f40416145066fdde9247835516b50db465f5af4",
-      "created_at": "2026-12-25T06:49:09.509Z"
+      "content_hash": "bc43cee083df195211d23a9c1bfb39833cfccec267e710681b284b9a727bdb56",
+      "created_at": "2026-12-28T05:22:06.973Z"
     },
     "domain_intelligence-quality-verification-intelligence-kgateway-dev-kgateway-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-kgateway-dev-kgateway-core-invariants",
@@ -17036,8 +17036,8 @@
       "title": "Architecture Intelligence: matthart1983-netwatch-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-matthart1983-netwatch-learnings-architecture-intelligence-matthart1983-netwatch-.md",
       "repository": "matthart1983-netwatch-learnings",
-      "content_hash": "56de6612c77b3b02ff7375c9780212f9e4c02441dc63f96cade5557cbc7c31f4",
-      "created_at": "2026-12-25T06:49:17.138Z"
+      "content_hash": "3b971baa6e4f5e830f0bd346ad9ceb2ecb33fd6a2de935687447f5270e565505",
+      "created_at": "2026-12-28T05:22:20.566Z"
     },
     "DOM-D-4E8F92EB": {
       "record_id": "DOM-D-4E8F92EB",
@@ -22350,8 +22350,8 @@
       "title": "Research & Knowledge Intelligence: black-forest-labs/flux-3-image-klein-comfy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-black-forest-labs-flux-3-image-klein-comfy-research-knowledge-intelligence-bl.md",
       "repository": "black-forest-labs/flux-3-image-klein-comfy",
-      "content_hash": "72587a58c6f1061260c6b468e2c948f1964063d0f347eba4f31b994d4fb71900",
-      "created_at": "2026-12-25T05:03:27.156Z"
+      "content_hash": "a22236f33d9341728f99c81213274831eb2b2a7cfac91f646f5ae2d77ecbe640",
+      "created_at": "2026-12-28T05:22:05.206Z"
     },
     "domain_intelligence-architecture-intelligence-kuddev-pebrel-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kuddev-pebrel-core-invariants",
@@ -22419,8 +22419,8 @@
       "title": "Research & Knowledge Intelligence: hf-black-forest-labs-flux-3-image-klein-comfy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-black-forest-labs-flux-3-image-klein-comfy-learnings-research-knowledge-intel.md",
       "repository": "hf-black-forest-labs-flux-3-image-klein-comfy-learnings",
-      "content_hash": "8970b9d192113e9f05dccf0a2504eec18daa997c6798942fb1e9f0204b355562",
-      "created_at": "2026-12-25T05:03:48.791Z"
+      "content_hash": "8ca2ec513451736049de4f7ac0371cf0bc42c2e4a708de9976a124ac476baad4",
+      "created_at": "2026-12-28T05:22:22.461Z"
     },
     "domain_intelligence-architecture-intelligence-zeronsh-zeron-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zeronsh-zeron-core-invariants",
@@ -68162,8 +68162,8 @@
       "title": "Architecture Intelligence: easegress-io/easegress Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-easegress-io-easegress-architecture-intelligence-easegress-io-easegress-core-inv.md",
       "repository": "easegress-io/easegress",
-      "content_hash": "163570375f26d952f8a4f8d1bd09eb9b256ba83cf721fe2083483985195682b6",
-      "created_at": "2026-12-26T19:51:36.650Z"
+      "content_hash": "28201f44f3ad6272793bc33d7c28eab369fe9479e1a58c167f6d0b3d125b8d78",
+      "created_at": "2026-12-28T05:22:14.889Z"
     },
     "domain_intelligence-architecture-intelligence-easegress-io-easegress-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-easegress-io-easegress-learnings-core-invariants",
@@ -68171,8 +68171,8 @@
       "title": "Architecture Intelligence: easegress-io-easegress-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-easegress-io-easegress-learnings-architecture-intelligence-easegress-io-easegres.md",
       "repository": "easegress-io-easegress-learnings",
-      "content_hash": "05807b5f376664193bd54f80b35a6f509ac83e5cfe3e45b2148d335eae83c714",
-      "created_at": "2026-12-26T19:52:26.226Z"
+      "content_hash": "732c2d8da032293e499b063264d708ad883280bb321e5cd2952b9cebf261db41",
+      "created_at": "2026-12-28T05:22:25.168Z"
     },
     "domain_intelligence-search-distribution-intelligence-kuberwastaken-claurst-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-kuberwastaken-claurst-core-invariants",

@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T05:05:51.743Z",
-  "total_cycles_completed": 20945,
-  "total_learnings_persisted": 20945,
-  "total_rules_promoted": 17557,
+  "last_updated": "2026-12-28T05:22:13.855Z",
+  "total_cycles_completed": 20948,
+  "total_learnings_persisted": 20948,
+  "total_rules_promoted": 17558,
   "history": [
-    {
-      "timestamp": "2026-12-27T03:54:50.650Z",
-      "repository": "clastix/kamaji",
-      "learningId": "learn-github-clastix-kamaji",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-27T04:11:08.939Z",
-      "repository": "deepseek-ai/DeepSeek-V4-Pro",
-      "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-pro",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-27T04:11:12.675Z",
-      "repository": "mtkennerly/ludusavi",
-      "learningId": "learn-github-mtkennerly-ludusavi",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-27T04:25:11.993Z",
       "repository": "Tongyi-MAI/Z-Image-Turbo",
@@ -1403,6 +1382,27 @@
       "repository": "meta-models/Muse-Spark-Open-816B-A42B",
       "learningId": "learn-huggingface-meta-models-muse-spark-open-816b-a42b",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T05:22:04.575Z",
+      "repository": "black-forest-labs/flux-3-image-klein-comfy",
+      "learningId": "learn-huggingface-black-forest-labs-flux-3-image-klein-comfy",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T05:22:05.890Z",
+      "repository": "matthart1983/netwatch",
+      "learningId": "learn-github-matthart1983-netwatch",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T05:22:13.855Z",
+      "repository": "easegress-io/easegress",
+      "learningId": "learn-github-easegress-io-easegress",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

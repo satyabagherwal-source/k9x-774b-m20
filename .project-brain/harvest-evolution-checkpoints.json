@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T05:06:11.507Z",
+  "last_updated": "2026-12-28T05:22:26.353Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-28T03:42:13.321Z",
@@ -1303,7 +1303,7 @@
       "staged_for_review": 1
     },
     "matthart1983-netwatch-learnings.md": {
-      "processed_at": "2026-12-25T06:49:16.093Z",
+      "processed_at": "2026-12-28T05:22:19.118Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2868,7 +2868,7 @@
       "staged_for_review": 0
     },
     "hf-black-forest-labs-flux-3-image-klein-comfy-learnings.md": {
-      "processed_at": "2026-12-25T05:03:48.345Z",
+      "processed_at": "2026-12-28T05:22:21.785Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4723,9 +4723,9 @@
       "staged_for_review": 1
     },
     "easegress-io-easegress-learnings.md": {
-      "processed_at": "2026-12-26T19:52:23.700Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-28T05:22:23.030Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "droidrun-mobilerun-learnings.md": {
       "processed_at": "2026-12-11T21:28:59.712Z",
@@ -5413,7 +5413,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 14295,
+  "total_dossiers_evaluated": 14298,
   "total_canonical_promoted": 1248,
-  "total_staged_for_review": 10542
+  "total_staged_for_review": 10544
 }

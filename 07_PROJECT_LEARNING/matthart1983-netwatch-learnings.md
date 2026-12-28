@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md`  
 > **Source**: github ([https://github.com/matthart1983/netwatch](https://github.com/matthart1983/netwatch))  
-> **Source Version**: `28898702`  
+> **Source Version**: `620828c0`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T06:49:07.079Z  
+> **Timestamp**: 2026-12-28T05:22:04.310Z  
 > **Learning ID**: `learn-github-matthart1983-netwatch`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/matthart1983/netwatch](https://github.com/matthart1983/netwatch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T06:49:07.074Z  
+> **Harvest Timestamp**: 2026-12-28T05:22:04.303Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Network diagnostics in your terminal. Inspect traffic, connections and network behaviour. Built with Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4714 stars
+- **Stars / Engagement**: 4789 stars
 
 ---
 
@@ -2235,636 +2235,227 @@ fn report(args: &[String]) -> Result<()> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a04d40d3` (2026-12-23)
-**Commit Message**: Build the pulse record cleanly on macOS and Windows
+### Incident Patch 1: `9f3b331f` (2026-12-25)
+**Commit Message**: Give back the memory of the names a Stats bucket drops
 
-Only Linux fills it, so elsewhere clippy found its fields and methods
-unused and failed the build.
+The Stats tab's history trims each bucket to its 16 largest names, but
+draining a HashMap keeps its room. A bucket that saw thousands of
+addresses in a tick held a table sized for all of them for an hour (the
+five-second buckets) or a day (the one-minute ones). With 5,000 addresses
+a bucket, an hour of buckets came to 175 MiB instead of about 1.
+
+The hour-long flood soak on v1.1.0-rc.3 failed its plateau gate:
+cycle 2 peaked 20 MiB above cycle 1, where 16 is allowed.
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-**File**: `src/collectors/pulse.rs` (modified, +5/-2)
+**File**: `CHANGELOG.md` (modified, +7/-1)
 ```diff
-@@ -12,10 +12,13 @@
- //! Linux only. Elsewhere the counters come from another program or a much
- //! larger call, and the graphs move between the refresh's own readings.
+@@ -4,7 +4,13 @@ All notable changes to NetWatch will be documented in this file.
  
-+// Elsewhere nothing fills the record, and the tests are all that does.
-+#![cfg_attr(not(target_os = "linux"), allow(dead_code))]
+ ## [Unreleased]
+ 
+-The 1.1 release. It is 1.1.0-rc.3 with new README demos; see the rc entries below for everything new since 1.0.2.
++### Fixed
++- The history behind the Stats tab kept the memory of every address it had seen, not only the 16
++  busiest it shows, for up to a day. On a host with thousands of peers an hour of it could take
++  over 100 MB; it now takes about one.
 +
- use crate::graph::trace::{millis, GRID_MS};
- use std::collections::{HashMap, VecDeque};
- use std::sync::{Arc, RwLock};
--use std::time::{Duration, Instant};
-+use std::time::Instant;
++### Changed
++- New README demos.
  
- /// The stretch each reading is a mean over.
- pub const MEAN_MS: i64 = 1000;
-@@ -134,7 +137,7 @@ impl Pulse {
-                     pulse.take(Instant::now(), bytes);
-                 }
-                 let past = millis(Instant::now()).rem_euclid(GRID_MS);
--                std::thread::sleep(Duration::from_millis((GRID_MS - past) as u64));
-+                std::thread::sleep(std::time::Duration::from_millis((GRID_MS - past) as u64));
-             }
-         });
+ ## [1.1.0-rc.3] - 2026-12-25
+ 
+```
+
+**File**: `src/collectors/range_stats.rs` (modified, +24/-1)
+```diff
+@@ -80,7 +80,9 @@ impl Counts {
+ }
+ 
+ fn keep_largest(shares: &mut Shares, names: usize) {
+-    let mut ranked: Vec<(String, u64)> = shares.drain().collect();
++    // A new map, because a drained one keeps the room it had: a bucket that
++    // saw thousands of names in a tick would hold it for as long as it is kept.
++    let mut ranked: Vec<(String, u64)> = std::mem::take(shares).into_iter().collect();
+     ranked.sort_by(|a, b| {
+         (b.0 != REST)
+             .cmp(&(a.0 != REST))
+@@ -468,6 +470,27 @@ mod tests {
+         assert_eq!(kept.values().sum::<u64>(), 5_050);
      }
+ 
++    /// A flood from thousands of addresses filled an hour of buckets with
++    /// tables that had room for all of them, and 16 names in each.
++    #[test]
++    fn a_bucket_gives_back_the_room_of_the_names_it_drops() {
++        let mut tier = Tier::new(FINE, FINE_KEPT);
++        for bucket in 0..3 {
++            let mut c = counts(1);
++            c.remotes = (0..5_000).map(|i| (format!("peer {i}"), i)).collect();
++            tier.add(FINE * bucket, &c);
++        }
++        for (_, held) in &tier.buckets {
++            assert!(held.remotes.len() <= NAMES_KEPT + 1);
++            assert!(
++                held.remotes.capacity() <= 4 * NAMES_KEPT,
++                "{} names, room for {}",
++                held.remotes.len(),
++                held.remotes.capacity()
++            );
++        }
++    }
++
+     /// Running totals count from the first look, and a socket that opens
+     /// between looks counts from nothing.
+     #[test]
 ```
 
 ---
 
-### Incident Patch 2: `c94c72d4` (2026-12-25)
-**Commit Message**: Merge pull request #252 from matthart1983/fix/codeql-alerts
+### Incident Patch 2: `13d32a60` (2026-12-25)
+**Commit Message**: release: netwatch v1.1.0-rc.4 — the fourth 1.1 release candidate: Stats history gives back the memory it no longer needs
 
-Steady graphs on Stats, Timeline and Egress, and the CodeQL alerts
-
-**File**: `CHANGELOG.md` (modified, +12/-0)
+**File**: `CHANGELOG.md` (modified, +1/-1)
 ```diff
-@@ -2,6 +2,18 @@
+@@ -2,7 +2,7 @@
  
  All notable changes to NetWatch will be documented in this file.
  
-+## [Unreleased]
-+
-+### Fixed
-+- In `tick` mode, bars on the Stats and Timeline graphs changed shape at every refresh. They keep
-+  it now, and only move left.
-+- With `smooth` graphs, a long range on Stats was empty for its first minute and then a few wide
-+  blocks. It opens on the same readings as the dashboard, and an hour is drawn from five-second
-+  totals.
-+- Egress left quiet seconds out of its activity graph, so separate bursts were drawn as one block,
-+  and counted two connections to one destination as two seconds.
-+- With `smooth` graphs, the newest edge of a long Timeline range could jump.
-+
- ## [1.1.0-rc.2] - 2026-12-24
+-## [Unreleased]
++## [1.1.0-rc.4] - 2026-12-25
  
  ### Fixed
+ - The history behind the Stats tab kept the memory of every address it had seen, not only the 16
 ```
 
-**File**: `src/collectors/egress.rs` (modified, +66/-6)
+**File**: `Cargo.lock` (modified, +1/-1)
 ```diff
-@@ -124,8 +124,9 @@ pub struct EgressDest {
-     /// than a misleading 0 B.
-     pub bytes_out: u64,
-     pub bytes_in: u64,
--    /// Recent per-tick outbound bytes, newest last, for the inline
--    /// sparkline. Bounded to `ACTIVITY_SAMPLES`. Deliberately not persisted
-+    /// Recent outbound bytes, one sample a refresh since it was first seen
-+    /// this session, zeros included, newest last, for the inline sparkline.
-+    /// Bounded to `ACTIVITY_SAMPLES`. Deliberately not persisted
-     /// — it is a live-session signal, and restoring one would be a lie
-     /// about what is happening now.
-     pub activity: VecDeque<u64>,
-@@ -378,6 +379,21 @@ impl EgressProfiler {
-             .map(|t| now.duration_since(t).as_secs_f64().clamp(0.0, 5.0))
-             .unwrap_or(0.0);
-         self.last_observe = Some(now);
-+        // One sample a refresh for every destination, whether or not it has a
-+        // connection now: the graph takes them to be evenly spaced.
-+        for dest in self
-+            .profiles
-+            .values_mut()
-+            .flat_map(|p| p.dests.values_mut())
-+        {
-+            if dest.activity.is_empty() {
-+                continue;
-+            }
-+            dest.activity.push_back(0);
-+            while dest.activity.len() > ACTIVITY_SAMPLES + crate::app::SPARE_SAMPLES {
-+                dest.activity.pop_front();
-+            }
-+        }
-         for conn in connections {
-             let Some(process) = conn.process_name.as_deref() else {
-                 continue;
-@@ -1020,9 +1036,10 @@ impl EgressProfiler {
-             }
-             dest.bytes_out = dest.bytes_out.saturating_add(bytes_out);
-             dest.bytes_in = dest.bytes_in.saturating_add(bytes_in);
--            dest.activity.push_back(bytes_out);
--            while dest.activity.len() > ACTIVITY_SAMPLES + crate::app::SPARE_SAMPLES {
--                dest.activity.pop_front();
-+            // Into this refresh's sample, which other connections share.
-+            match dest.activity.back_mut() {
-+                Some(sample) => *sample = sample.saturating_add(bytes_out),
-+                None => dest.activity.push_back(bytes_out),
-             }
-             // Backfill a name/ASN that wasn't resolved on first sight (SNI
-             // appears once the ClientHello is parsed; ASN once geo resolves).
-@@ -4105,7 +4122,50 @@ ip = ["203.0.113.0/24"]
-         let d = snap[0].dests.values().next().unwrap();
-         assert_eq!(d.bytes_out, 150);
-         assert_eq!(d.bytes_in, 15);
--        assert_eq!(d.activity.len(), 2, "one activity sample per observation");
-+        assert_eq!(d.activity, [150], "two flows of one refresh share a sample");
-+    }
+@@ -1394,7 +1394,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "netwatch-tui"
+-version = "1.1.0-rc.3"
++version = "1.1.0-rc.4"
+ dependencies = [
+  "anyhow",
+  "brotli",
+```
+
+**File**: `Cargo.toml` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ [package]
+ name = "netwatch-tui"
+-version = "1.1.0-rc.3"
++version = "1.1.0-rc.4"
+ edition = "2021"
+ # Minimum supported Rust version, checked by CI's msrv job. Raised only in a
+ # minor release, and named in the changelog when it is. Today's floor is
+```
+
+**File**: `packaging/rpm/netwatch.spec` (modified, +5/-2)
+```diff
+@@ -12,9 +12,9 @@
+ # below 1.0.0 and allows, where it allows no hyphen). scripts/release.sh writes
+ # both. `spec_version_matches_the_crate` in tests/packaging.rs fails the build
+ # if they drift.
+-%global upstream 1.1.0-rc.3
++%global upstream 1.1.0-rc.4
+ Name:           netwatch
+-Version:        1.1.0~rc.3
++Version:        1.1.0~rc.4
+ Release:        1%{?dist}
+ Summary:        Real-time network diagnostics in your terminal
+ 
+@@ -100,6 +100,9 @@ MSG
+ %{_unitdir}/%{name}.service
+ 
+ %changelog
++* Fri Dec 25 2026 Matt Hartley <matthew.t.hartley@gmail.com> - 1.1.0~rc.4-1
++- the fourth 1.1 release candidate: Stats history gives back the memory it no longer needs
 +
-+    /// Only refreshes with an open connection left a sample, so bursts with
-+    /// quiet between them were drawn as one block.
-+    #[test]
-+    fn activity_has_a_sample_for_every_refresh() {
-+        use crate::collectors::connections::Connection;
-+        let open = |port: u16| Connection {
-+            protocol: "TCP".into(),
-+            local_addr: format!("192.168.1.10:{port}"),
-+            remote_addr: "203.0.113.50:443".into(),
-+            state: "ESTABLISHED".into(),
-+            pid: Some(1),
-+            process_name: Some("curl".into()),
-+            handshake_rtt_us: None,
-+            rx_rate: None,
-+            tx_rate: Some(1e12),
-+            attribution: Default::default(),
-+            evidence: Default::default(),
-+            app_protocol: None,
-+            retransmits: 0,
-+            out_of_order: 0,
-+        };
-+        let geo = crate::collectors::geo::GeoCache::new();
-+        let mut p = EgressProfiler::new();
-+        let busy = [open(5000), open(5001)];
-+        for conns in [&busy[..], &busy[..], &[], &[], &busy[..1], &[]] {
-+            p.observe(conns, &geo);
-+        }
-+        let activity = |p: &EgressProfiler| {
-+            let snap = p.snapshot();
-+            snap[0].dests.values().next().unwrap().activity.clone()
-+        };
-+        let sent: Vec<bool> = activity(&p).iter().map(|b| *b > 0).collect();
-+        // The first look has no time behind it to turn a rate into bytes.
-+        assert_eq!(sent, [false, true, false, false, true, false]);
-+        for _ in 0..100 {
-+            p.observe(&[], &geo);
-+        }
-+        assert_eq!(
-+            activity(&p).len(),
-+            ACTIVITY_SAMPLES + crate::app::SPARE_SAMPLES
-+        );
-     }
+ * Fri Dec 25 2026 Matt Hartley <matthew.t.hartley@gmail.com> - 1.1.0~rc.3-1
+ - the third 1.1 release candidate: steady graphs on Stats, Timeline and Egress
  
-     fn sni(h: &str) -> Option<String> {
-```
-
-**File**: `src/collectors/range_stats.rs` (modified, +2/-2)
-```diff
-@@ -16,8 +16,8 @@ use crate::collectors::tcp_info::{FlowKey, FlowMap};
- use crate::collectors::traffic::InterfaceTraffic;
- 
- const FINE: Duration = Duration::from_secs(5);
--/// 15 minutes, the 15 before them, and the bucket being filled.
--const FINE_KEPT: usize = 361;
-+/// An hour and the bucket being filled, for an hour's graph.
-+const FINE_KEPT: usize = 721;
- const COARSE: Duration = Duration::from_secs(60);
- /// A day and the bucket being filled.
- const COARSE_KEPT: usize = 1_441;
-```
-
-**File**: `src/diagnose/egress.rs` (modified, +2/-2)
-```diff
-@@ -671,8 +671,8 @@ mod tests {
-         assert!(replay.matches(), "{:?}", replay.divergences);
-         let safe = export::Redactor::new(b"test").episode(&ep);
-         let text = serde_json::to_string(&safe).unwrap();
--        for secret in ["private-tool", "secret-service.internal"] {
--            assert!(!text.contains(secret), "{secret} leaked");
-+        for name in ["private-tool", "secret-service.internal"] {
-+            assert!(!text.contains(name), "{name} leaked");
-         }
-         let replay = episode::replay(&safe);
-         assert!(replay.matches(), "{:?}", replay.divergences);
-```
-
-**File**: `src/diagnose/export.rs` (modified, +4/-4)
-```diff
-@@ -932,7 +932,7 @@ mod tests {
-         let mut r = Redactor::new(b"install");
-         let safe = r.episode(&ep);
-         let text = serde_json::to_string(&safe).unwrap();
--        for secret in [
-+        for name in [
-             "payroll",
-             "finance.internal",
-             "unknown-secret.internal",
-@@ -945,7 +945,7 @@ mod tests {
-             "tracehost",
-             "192.168.8.53",
-         ] {
--            assert!(!text.contains(secret), "{secret} escaped redaction");
-+            assert!(!text.contains(name), "{name} escaped redaction");
-         }
-         // A configured target maps to the tokens its probe results carry,
-         // so a replay of the export matches one to the other.
-@@ -1009,8 +1009,8 @@ mod tests {
- 
-         let safe = Redactor::new(b"install").episode(&ep);
-         let text = serde_json::to_string(&safe).unwrap();
--        for secret in ["payroll-api", "private-test-revision", "unrecorded"] {
--            assert!(!text.contains(secret), "{secret} escaped redaction");
-+        for name in ["payroll-api", "private-test-revision", "unrecorded"] {
-+            assert!(!text.contains(name), "{name} escaped redaction");
-         }
-         // The key maps the way the snapshot's name and revision do.
-         let snap = safe
-```
-
-**File**: `src/diagnose/features.rs` (modified, +1/-1)
-```diff
-@@ -265,7 +265,7 @@ fn build(input: &Input<'_>) -> Builder {
-         let value = value?;
-         Some((
-             base.sigma_above(value, input.thresholds.sigma_floor()),
--            (base.mean > 0.0).then(|| value / base.mean),
-+            (base.mean > 0.0).then_some(value / base.mean),
-         ))
-     };
-     for (name, subject, metric, value) in [
-```
-
-**File**: `src/diagnose/live.rs` (modified, +1/-1)
-```diff
-@@ -69,7 +69,7 @@ pub(super) const WIFI_MIN_FRAMES: u64 = 1_000;
- /// Retries as a percentage of the frames sent over the same window, or
- /// `None` under [`WIFI_MIN_FRAMES`].
- fn retry_share(d_retries: u64, d_packets: u64) -> Option<f64> {
--    (d_packets >= WIFI_MIN_FRAMES).then(|| d_retries as f64 * 100.0 / d_packets as f64)
-+    (d_packets >= WIFI_MIN_FRAMES).then_some(d_retries as f64 * 100.0 / d_packets as f64)
- }
- 
- /// One probe result destined for the baseline store.
-```
-
-**File**: `src/diagnose/next_test.rs` (modified, +1/-1)
-```diff
-@@ -792,7 +792,7 @@ fn end_to_end_loss(ctx: &Context) -> Result3 {
-             ("total", Some(total as f64)),
-             (
-                 "loss_pct",
--                (total > 0).then(|| lost as f64 / total as f64 * 100.0),
-+                (total > 0).then_some(lost as f64 / total as f64 * 100.0),
-             ),
-         ]),
-     )
 ```
 
 ---
 
-### Incident Patch 3: `b8abae4d` (2026-12-24)
-**Commit Message**: Merge pull request #251 from matthart1983/fix/dense-paused-graph
+### Incident Patch 3: `f089028c` (2026-12-25)
+**Commit Message**: Merge pull request #255 from matthart1983/fix/stats-history-memory
 
-Keep the graph and the process names on screen while paused
+Give back the memory of the names a Stats bucket drops
 
-**File**: `CHANGELOG.md` (modified, +7/-0)
+**File**: `CHANGELOG.md` (modified, +7/-1)
 ```diff
-@@ -2,6 +2,13 @@
+@@ -4,7 +4,13 @@ All notable changes to NetWatch will be documented in this file.
  
- All notable changes to NetWatch will be documented in this file.
+ ## [Unreleased]
  
-+## [Unreleased]
-+
+-The 1.1 release. It is 1.1.0-rc.3 with new README demos; see the rc entries below for everything new since 1.0.2.
 +### Fixed
-+- Dense hid the main network graph while paused. It stays on screen, held where it was.
-+- Connections lost their process names five seconds into a pause, in every view.
-+- In `tick` mode, about one session in a hundred drew the newest reading a column too wide.
++- The history behind the Stats tab kept the memory of every address it had seen, not only the 16
++  busiest it shows, for up to a day. On a host with thousands of peers an hour of it could take
++  over 100 MB; it now takes about one.
 +
- ## [1.1.0-rc.1] - 2026-12-24
++### Changed
++- New README demos.
  
- ### Changed
+ ## [1.1.0-rc.3] - 2026-12-25
+ 
 ```
 
-**File**: `src/app.rs` (modified, +1/-0)
+**File**: `src/collectors/range_stats.rs` (modified, +24/-1)
 ```diff
-@@ -1082,6 +1082,7 @@ impl App {
-     pub(crate) fn toggle_pause(&mut self) {
-         self.ui.paused = !self.ui.paused;
-         self.packet_collector.set_paused(self.ui.paused);
-+        self.connection_collector.set_paused(self.ui.paused);
+@@ -80,7 +80,9 @@ impl Counts {
+ }
+ 
+ fn keep_largest(shares: &mut Shares, names: usize) {
+-    let mut ranked: Vec<(String, u64)> = shares.drain().collect();
++    // A new map, because a drained one keeps the room it had: a bucket that
++    // saw thousands of names in a tick would hold it for as long as it is kept.
++    let mut ranked: Vec<(String, u64)> = std::mem::take(shares).into_iter().collect();
+     ranked.sort_by(|a, b| {
+         (b.0 != REST)
+             .cmp(&(a.0 != REST))
+@@ -468,6 +470,27 @@ mod tests {
+         assert_eq!(kept.values().sum::<u64>(), 5_050);
      }
  
-     fn advance_graph_clock(&mut self) {
-```
-
-**File**: `src/collectors/connections.rs` (modified, +87/-1)
-```diff
-@@ -273,6 +273,8 @@ pub struct ConnectionCollector {
-     /// What [`Self::connections`] last returned, reused until the next
-     /// publish or until another of its rows goes stale.
-     served: Mutex<Option<Served>>,
-+    /// Set by a pause, and until the first publish after it.
-+    held: Mutex<Option<Held>>,
-     busy: Arc<AtomicBool>,
-     stream_tracker: Arc<Mutex<StreamTracker>>,
-     rate_state: Arc<Mutex<RateState>>,
-@@ -301,6 +303,7 @@ impl ConnectionCollector {
-         Self {
-             snapshot: Arc::new(RwLock::new(Published::default())),
-             served: Mutex::new(None),
-+            held: Mutex::new(None),
-             busy: Arc::new(AtomicBool::new(false)),
-             stream_tracker,
-             rate_state: Arc::new(Mutex::new(RateState::new())),
-@@ -345,7 +348,7 @@ impl ConnectionCollector {
-             let published = safe_read(&self.snapshot, "connections::snapshot");
-             (Arc::clone(&published.rows), published.generation)
-         };
--        let now = Instant::now();
-+        let now = self.reading_time(published, Instant::now());
-         if let Some(hit) = served
-             .as_ref()
-             .filter(|s| s.published == published && s.until.is_none_or(|until| now <= until))
-@@ -369,6 +372,40 @@ impl ConnectionCollector {
-         (generation, rows)
-     }
- 
-+    /// Hold the table's age where it is, or let it go on. Nothing polls while
-+    /// paused, so every row would go stale and lose its owner on screen.
-+    pub fn set_paused(&self, paused: bool) {
-+        self.set_paused_at(paused, Instant::now());
-+    }
-+
-+    fn set_paused_at(&self, paused: bool, now: Instant) {
-+        let published = safe_read(&self.snapshot, "connections::snapshot").generation;
-+        // Paused again before a poll: the age goes on from where it was.
-+        let at = self.reading_time(published, now);
-+        *safe_lock(&self.held, "connections::held") = Some(Held {
-+            at,
-+            resumed: (!paused).then_some((now, published)),
-+        });
-+    }
-+
-+    /// The time by which a table's rows are judged stale: `now`, less a pause
-+    /// that the table `published` was on show through.
-+    fn reading_time(&self, published: u64, now: Instant) -> Instant {
-+        let mut held = safe_lock(&self.held, "connections::held");
-+        match *held {
-+            None => now,
-+            Some(Held { at, resumed: None }) => at,
-+            Some(Held {
-+                at,
-+                resumed: Some((resumed, table)),
-+            }) if table == published => at + now.saturating_duration_since(resumed),
-+            Some(_) => {
-+                *held = None;
-+                now
-+            }
++    /// A flood from thousands of addresses filled an hour of buckets with
++    /// tables that had room for all of them, and 16 names in each.
++    #[test]
++    fn a_bucket_gives_back_the_room_of_the_names_it_drops() {
++        let mut tier = Tier::new(FINE, FINE_KEPT);
++        for bucket in 0..3 {
++            let mut c = counts(1);
++            c.remotes = (0..5_000).map(|i| (format!("peer {i}"), i)).collect();
++            tier.add(FINE * bucket, &c);
++        }
++        for (_, held) in &tier.buckets {
++            assert!(held.remotes.len() <= NAMES_KEPT + 1);
++            assert!(
++                held.remotes.capacity() <= 4 * NAMES_KEPT,
++                "{} names, room for {}",
++                held.remotes.len(),
++                held.remotes.capacity()
++            );
 +        }
 +    }
 +
-     /// Attach a PKTAP attribution cache. When set, `update()` will overlay
-     /// kernel-derived (pid, comm) onto each lsof-discovered connection whose
-     /// 5-tuple appears in the cache.
-@@ -632,6 +669,15 @@ struct Published {
-     generation: u64,
- }
- 
-+/// A pause, for [`ConnectionCollector::set_paused`].
-+#[derive(Clone, Copy)]
-+struct Held {
-+    /// The time the table's age is held at.
-+    at: Instant,
-+    /// When the pause ended, and the [`Published::generation`] then on show.
-+    resumed: Option<(Instant, u64)>,
-+}
-+
- /// What [`ConnectionCollector::connections`] returned for one publish.
- struct Served {
-     /// The [`Published::generation`] `rows` came from.
-@@ -3200,6 +3246,46 @@ udp   UNCONN    0      0                       [::1]:323             [::]:*
-         ));
-     }
- 
-+    /// Five seconds into a pause every connection lost its process.
-+    #[test]
-+    fn owners_stay_through_a_pause() {
-+        use super::super::attribution::MAX_MATCH_AGE;
-+        use std::time::Duration;
-+        let collector = ConnectionCollector::new(Arc::new(Mutex::new(StreamTracker::new())));
-+        let mut conn = make_conn("TCP", "127.0.0.1:1", "127.0.0.1:9", "ESTABLISHED", 7);
-+        // The pause was a minute ago, one second after the poll.
-+        let now = Instant::now();
-+        let paused = now - Duration::from_secs(60);
-+        conn.evidence.observed_at = Some(paused - Duration::from_secs(1));
-+        collector.publish_for_test(vec![conn.clone()]);
-+        let owner = || collector.connections()[0].pid;
-+
-+        collector.set_paused_at(true, paused);
-+        assert_eq!(owner(), Some(7), "while paused");
-+        // Until the next poll the row is as old as it was, and still ages.
-+        collector.set_paused_at(false, now);
-+        assert_eq!(owner(), Some(7), "just resumed");
-+        let generation = 1;
-+        let later = now + Duration::from_secs(3);
-+        assert_eq!(
-+            collector.reading_time(generation, later),
-+            paused + Duration::from_secs(3)
-+        );
-+        collector.set_paused_at(true, later);
-+        assert_eq!(
-+            collector.reading_time(generation, now + Duration::from_secs(90)),
-+            paused + Duration::from_secs(3),
-+            "paused twice before a poll"
-+        )
-```
-
-**File**: `src/graph/trace.rs` (modified, +18/-13)
-```diff
-@@ -514,9 +514,10 @@ impl Trace {
-         self.ceilings_at(self.latest(self.now), false)
-     }
- 
--    /// The cell under way at `now`, which a reading just taken starts at.
-+    /// The first cell to start at `now` or after, where a reading just taken
-+    /// begins.
-     fn latest(&self, now: Instant) -> i64 {
--        millis(now).div_euclid(self.cell) + 1
-+        (millis(now) - 1).div_euclid(self.cell) + 1
-     }
- 
-     /// The column of a `width`-wide plot that shows `at`, or `None` when that
-@@ -792,19 +793,23 @@ mod tests {
-     }
- 
-     /// With several slots to a reading, the newest has as many as the others.
-+    /// It had one more when it came exactly on a line of the grid.
+     /// Running totals count from the first look, and a socket that opens
+     /// between looks counts from nothing.
      #[test]
-     fn a_step_draws_the_newest_reading_in_full() {
--        let t0 = Instant::now();
--        for ms in [100, 250, 1000, 5000] {
--            let every = Duration::from_millis(ms);
--            let signal = Signal::regular((1..=40).collect::<Vec<_>>(), t0, every);
--            let span = Stretch::new(t0 - every * 100, every * 30);
--            // A slot is a cell of the time grid here, or more.
--            let each = if ms == 100 { 1 } else { 2 };
--            let v = Trace::single(t0, span, 30 * each, signal, peak).values(0);
--            let newest = v.iter().filter(|v| **v == 40).count();
--            assert_eq!(newest, each, "{ms} ms: {v:?}");
--            assert_eq!(v.iter().filter(|v| **v == 39).count(), each, "{ms} ms");
-+        let now = Instant::now();
-+        for past in 0..100 {
-+            let t0 = now + Duration::from_millis(past);
-+            for ms in [100, 250, 1000, 5000] {
-+                let every = Duration::from_millis(ms);
-+                let signal = Signal::regular((1..=40).collect::<Vec<_>>(), t0, every);
-+                let span = Stretch::new(t0 - every * 100, every * 30);
-+                // A slot is a cell of the time grid here, or more.
-+                let each = if ms == 100 { 1 } else { 2 };
-+                let v = Trace::single(t0, span, 30 * each, signal, peak).values(0);
-+                let slots = |n| v.iter().filter(|v| **v == n).count();
-+                assert_eq!(slots(40), each, "{ms} ms, {past} ms on: {v:?}");
-+                assert_eq!(slots(39), each, "{ms} ms, {past} ms on: {v:?}");
-+            }
-         }
-     }
- 
-```
-
-**File**: `src/ui/dense/mod.rs` (modified, +68/-31)
-```diff
-@@ -1304,7 +1304,6 @@ fn render_net(f: &mut Frame, app: &App, t: &Theme, ramps: &Ramps, l: &Layout) {
-         app.capture_interface.clone()
-     };
-     let right = format!("netwatch {}", env!("CARGO_PKG_VERSION"));
--    let paused = app.ui.paused;
- 
-     let inner_opts = paint::PanelOpts {
-         key: Some("1"),
-@@ -1388,36 +1387,38 @@ fn render_net(f: &mut Frame, app: &App, t: &Theme, ramps: &Ramps, l: &Layout) {
-         put_right(f, GUTTER_TICK_X - 1, y, label, faint);
-         put(f, GUTTER_TICK_X, y, "┤", faint);
-     }
--    if !paused {
--        crate::graph::show_area(
--            f.buffer_mut(),
--            Rect::new(CHART_X, l.row_down_chart, l.chart_w, l.down_chart_h),
--            &trace,
--            0,
--            &ramps.down,
--            false,
--        );
--    }
-+    crate::graph::show_area(
-+        f.buffer_mut(),
-+        Rect::new(CHART_X, l.row_down_chart, l.chart_w, l.down_chart_h),
-+        &trace,
-+        0,
-+        &ramps.down,
-+        false,
-+    );
- 
-     // ── the shared axis ──
-     let rule: String = "─".repeat(l.chart_w as usize);
-     put(f, CHART_X, l.row_axis, &rule, faint);
-     let window = window_short(trace.window());
-     put_right(f, GUTTER_TICK_X - 1, l.row_axis, &window, dim);
-     put(f, GUTTER_TICK_X, l.row_axis, "┤", faint);
--    put_right(f, l.content_x_end, l.row_axis, "┤ now ├", dim);
-+    // The graph stands still while paused, so its right edge is not now.
-+    let (end, style) = if app.ui.paused {
-+        ("┤ paused ├", Style::default().fg(t.status_warn))
-+    } else {
-+        ("┤ now ├", dim)
-+    };
-+    put_right(f, l.content_x_end, l.row_axis, end, style);
- 
-     // ── upload half, mirrored ──
--    if !paused {
--        crate::graph::show_area(
--            f.buffer_mut(),
--            Rect::new(CHART_X, l.row_up_chart, l.chart_w, l.up_chart_h),
--            &trace,
--            1,
--            &ramps.up,
--            true,
--        );
--    }
-+    crate::graph::show_area(
-+        f.buffer_mut(),
-+        Rect::new(CHART_X, l.row_up_chart, l.chart_w, l.up_chart_h),
-+        &trace,
-+        1,
-+        &ramps.up,
-+        true,
-+    );
-     for (i, label) in ["0", &short_bytes(tx_max / 2), &short_bytes(tx_max)]
-         .iter()
-         .enumerate()
-@@ -1476,15 +1477,6 @@ fn render_net(f: &mut Frame, app: &App, t: &Theme, ramps: &Ramps, l: &Layout) {
-             },
-         );
-     }
--    if paused {
--        put_right(
--            f,
--            l.content_x_end - 2,
--            l.row_axis,
--            "  paused  ",
--            Style::default().fg(t.status_warn),
--        );
--    }
- }
- 
- fn compact_count(n: u64) -> String {
-@@ -3204,6 +3196,51 @@ mod tests {
-         }
-     }
- 
-+    /// Pausing emptied both halves of the net graph, in the view someone
-+    /// pauses to read.
-+    #[test]
-+    fn the_net_graph_stays_while_paused() {
-+        let mut app =
-+            crate::app::App::prepare_with_config(crate::config::NetwatchConfig::default());
-+        app.capture_interface = "eth0".into();
-+        app.traffic
-+            .publish_for_test(vec![crate::collectors::traffic::InterfaceTraffic {
-+                name: "eth0".into(),
-+                rx_rate: 500.0,
-+                tx_rate: 500.0,
-+                rx_bytes_total: 0,
-+                tx_bytes_total: 0,
-+                rx_packets: 0,
-+                tx_packets: 0,
-+                rx_errors: 0,
-+                tx_errors: 0,
-+                rx_drops: 0,
-+                tx_drops: 0,
-+                signal_dbm: None,
-+                tx_retries: None,
-+                rx_history: vec![500; 600].into(),
-+                tx_history: vec![500; 600].into(),
-+                sample_times: Default::default(),
-+            }]);
-+        app.ui.paused = true;
-+        let theme = crate::theme::nord();
-+        let ramps = Ramps::from_theme(&theme);
-+        let l = Layout::new(Rect::new(0, 0, 160, 44));
-+        let mut terminal =
-+            ratatui::Terminal::new(ratatui::backend::TestBackend::new(160, 44)).unwrap();
-+        terminal
-+            .draw(|f| render_net(f, &app, &theme, &ramps, &l))
-+            .unwrap();
-+        let buffer = terminal.backend().buffer();
-+        for y in [l.row_down_chart + l.down_chart_h - 1, l.row_up_chart] {
-+            for x in CHART_X..CHART_X + l.chart_w {
-+                assert_eq!(buffer[(x, y)].symbol(), "⣿", "column {x} of row {y}");
-+            }
-+        }
-+        let axis: String = (0..160).map(|x| buffer[(x, l.row_axis)].symbol()).collect();
-+        assert!(axis.contains("┤ paused ├"), "{axis}");
-+    }
-+
-     /// An exact-max scale rescales the whole plot every time the peak moves.
-     #[test]
-     fn chart_ceilings_snap_to_round_numbers() {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #256** (2026-12-26): Show a tour of the tabs in the README (@matthart1983)
+- **PR #255** (2026-12-25): Give back the memory of the names a Stats bucket drops (@matthart1983)
 - **PR #254** (2026-12-25): README demos on 1.1.0, and the 1.1.0 notes (@matthart1983)
 - **PR #252** (2026-12-25): Steady graphs on Stats, Timeline and Egress, and the CodeQL alerts (@matthart1983)
 - **PR #251** (2026-12-24): Keep the graph and the process names on screen while paused (@matthart1983)
 - **PR #249** (2026-12-24): TUI redesign: colour roles, trouble first, and new Timeline, Topology and Stats (@matthart1983)
-- **PR #247** (closed): build(deps): bump the cargo-minor group across 1 directory with 12 updates (@dependabot[bot])
-- **PR #246** (2026-12-23): Replace yanked serde 1.0.229 with 1.0.230 (@matthart1983)
 
 ---
 
@@ -2884,33 +2475,34 @@ Keep the graph and the process names on screen while paused
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Build the pulse record cleanly on macOS and Windows
+## X. Give back the memory of the names a Stats bucket drops
 
 **RULE**:
-When implementing operations in `src/collectors/pulse.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in matthart1983/netwatch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in matthart1983/netwatch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a04d40d3`: Build the pulse record cleanly on macOS and Windows. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9f3b331f`: Give back the memory of the names a Stats bucket drops. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/collectors/pulse.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-// Elsewhere nothing fills the record, and the tests are all that does.
-#![cfg_attr(not(target_os = "linux"), allow(dead_code))]
+### Fixed
+- The history behind the Stats tab kept the memory of every address it had seen, not only the 16
+  busiest it shows, for up to a day. On a host with thousands of peers an hour of it could take
+  over 100 MB; it now takes about one.
 
-use std::time::Instant;
-                std::thread::sleep(std::time::Duration::from_millis((GRID_MS - past) as u64));
+### Changed
+- New README demos.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use std::time::{Duration, Instant};
-                std::thread::sleep(Duration::from_millis((GRID_MS - past) as u64));
+The 1.1 release. It is 1.1.0-rc.3 with new README demos; see the rc entries below for everything new since 1.0.2.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a04d40d3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9f3b331f` are properly handled with clean fallback behavior.
