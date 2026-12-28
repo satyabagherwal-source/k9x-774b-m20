@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T05:37:04.536Z",
+  "last_updated": "2026-12-28T05:54:45.087Z",
   "total_records": 4920,
   "domains": {
     "A": {
@@ -22464,8 +22464,8 @@
       "title": "Research & Knowledge Intelligence: nvidia/Qwen3.8-Flash-Next-FP4-Local Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-qwen3-8-flash-next-fp4-local-research-knowledge-intelligence-nvidia-qw.md",
       "repository": "nvidia/Qwen3.8-Flash-Next-FP4-Local",
-      "content_hash": "930b587934ea82e619acc6270684cf5c032fff8603637c84efd32aa03333f2c6",
-      "created_at": "2026-12-25T05:29:59.551Z"
+      "content_hash": "b83015d05d9c9beb17c3cf54da7f2e9294f4876155df64df116f9a8e6dab15b0",
+      "created_at": "2026-12-28T05:54:16.307Z"
     },
     "domain_intelligence-technical-construction-intelligence-microsoft-react-native-windows-core-invarian": {
       "record_id": "domain_intelligence-technical-construction-intelligence-microsoft-react-native-windows-core-invarian",
@@ -22524,8 +22524,8 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-qwen3.8-flash-next-fp4-local-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-qwen3-8-flash-next-fp4-local-learnings-research-knowledge-intelligence.md",
       "repository": "hf-nvidia-qwen3.8-flash-next-fp4-local-learnings",
-      "content_hash": "44452edf5744a41bd202c4c4f15cafdd8d3eb95b2ee993eef75c8e4032462aeb",
-      "created_at": "2026-12-25T05:30:13.080Z"
+      "content_hash": "446e198b68bcc35e9034900ece80083c8ae5d12a22ad647d75b7d272a015b068",
+      "created_at": "2026-12-28T05:54:43.159Z"
     },
     "DOM-H-E5AA5217": {
       "record_id": "DOM-H-E5AA5217",
@@ -23256,8 +23256,8 @@
       "title": "Architecture Intelligence: tuist/tuist Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tuist-tuist-architecture-intelligence-tuist-tuist-core-invariants.md",
       "repository": "tuist/tuist",
-      "content_hash": "92a0bb45d889cc2cb5a9665b3fe46d6a53b74782fc9f5d255de7830c2795b89b",
-      "created_at": "2026-12-25T07:14:08.496Z"
+      "content_hash": "e8138210cf70568639dd7628fd7561a79b9cbd57794f7675338da07031028f52",
+      "created_at": "2026-12-28T05:54:22.953Z"
     },
     "domain_intelligence-quality-verification-intelligence-obliteratus-deepseek-v4-1-flash-1017-obliterat": {
       "record_id": "domain_intelligence-quality-verification-intelligence-obliteratus-deepseek-v4-1-flash-1017-obliterat",
@@ -23283,8 +23283,8 @@
       "title": "Architecture Intelligence: tuist-tuist-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tuist-tuist-learnings-architecture-intelligence-tuist-tuist-learnings-core-invar.md",
       "repository": "tuist-tuist-learnings",
-      "content_hash": "385c6157feb18ace693948240c3f22430672d12fadaddb051f73fc87c4cbaae5",
-      "created_at": "2026-12-25T07:14:23.138Z"
+      "content_hash": "4c37b210ec5da0f57a2514e909e9d005f0c10dc259a24e200cde6860f70415dc",
+      "created_at": "2026-12-28T05:54:41.059Z"
     },
     "domain_intelligence-quality-verification-intelligence-hf-obliteratus-deepseek-v4-1-flash-1017-oblite": {
       "record_id": "domain_intelligence-quality-verification-intelligence-hf-obliteratus-deepseek-v4-1-flash-1017-oblite",
@@ -39379,8 +39379,8 @@
       "title": "Architecture Intelligence: lancedb/lancedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-lancedb-lancedb-architecture-intelligence-lancedb-lancedb-core-invariants.md",
       "repository": "lancedb/lancedb",
-      "content_hash": "2d47bdf1ded897a25e55608f823d604330604823cee6bf3fbba968c412d27bba",
-      "created_at": "2026-12-23T15:41:09.882Z"
+      "content_hash": "31eac7ee74f6f45297e085f96e99bc3915609991a68d317f1ef8b9987b7c4ec6",
+      "created_at": "2026-12-28T05:54:34.566Z"
     },
     "domain_intelligence-architecture-intelligence-lancedb-lancedb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-lancedb-lancedb-learnings-core-invariants",
@@ -39388,8 +39388,8 @@
       "title": "Architecture Intelligence: lancedb-lancedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-lancedb-lancedb-learnings-architecture-intelligence-lancedb-lancedb-learnings-co.md",
       "repository": "lancedb-lancedb-learnings",
-      "content_hash": "13c53489a8d00186415acd0e157ee25dc0f127770a268b4cb095e77a696ecb9f",
-      "created_at": "2026-12-22T05:54:31.724Z"
+      "content_hash": "b6ad5bcd90783d3468cc8971168bbfb0c728955f3eb79e6a1e7a45994e5a689a",
+      "created_at": "2026-12-28T05:54:45.087Z"
     },
     "domain_intelligence-research-knowledge-intelligence-rdflib-rdflib-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-rdflib-rdflib-core-invariants",

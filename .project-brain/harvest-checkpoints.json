@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-28T05:36:54.516Z",
+  "last_updated": "2026-12-28T05:54:33.471Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2631,14 +2631,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nvidia-qwen3-8-flash-next-fp4-local",
-      "content_hash": "9347cd1fc7fd04d3ae4b8f577a11b62af5782947500d6cfc7e7cda09af3d2030",
-      "verified_at": "2026-12-25T05:29:59.132Z",
+      "content_hash": "b4f0d2ab14f4477425efdb89265a5fdada42f1bef56070e6e0e6b13cb13d3920",
+      "verified_at": "2026-12-28T05:54:15.692Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T05:29:59.132Z"
+      "last_updated": "2026-12-28T05:54:15.692Z"
     },
     "OpenMOSS-Team/MOSS-Image-Base": {
       "repository": "OpenMOSS-Team/MOSS-Image-Base",
@@ -11196,14 +11196,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lancedb-lancedb",
-      "content_hash": "6c3747afb9777832ab85bc478858eb905573028f3772ad8a742ebdeb978c24d5",
-      "verified_at": "2026-12-26T16:25:30.402Z",
+      "content_hash": "1b43fd9455993178e730e14041ee341c3e271abf2ecf1f5198c26fae4e09472d",
+      "verified_at": "2026-12-28T05:54:33.470Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T16:25:30.402Z"
+      "last_updated": "2026-12-28T05:54:33.470Z"
     },
     "agent-of-empires/agent-of-empires": {
       "repository": "agent-of-empires/agent-of-empires",
@@ -18741,14 +18741,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tuist-tuist",
-      "content_hash": "4caaa09caf83749cf8f8c5dee6e060e7c7991607102792a86edfb4f1304089fe",
-      "verified_at": "2026-12-25T07:14:07.668Z",
+      "content_hash": "2680b0aadd748196dfbf026c6b6df0ede1590835c56674f69ca9a71d9d1f59b6",
+      "verified_at": "2026-12-28T05:54:21.834Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T07:14:07.668Z"
+      "last_updated": "2026-12-28T05:54:21.834Z"
     },
     "mixelpixx/KiCAD-MCP-Server": {
       "repository": "mixelpixx/KiCAD-MCP-Server",

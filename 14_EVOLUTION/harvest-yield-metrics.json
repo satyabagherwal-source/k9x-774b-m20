@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T05:36:54.511Z",
-  "total_cycles_completed": 20953,
-  "total_learnings_persisted": 20953,
-  "total_rules_promoted": 17562,
+  "last_updated": "2026-12-28T05:54:33.466Z",
+  "total_cycles_completed": 20956,
+  "total_learnings_persisted": 20956,
+  "total_rules_promoted": 17564,
   "history": [
-    {
-      "timestamp": "2026-12-27T04:37:39.833Z",
-      "repository": "ZSeven-W/op-studio",
-      "learningId": "learn-github-zseven-w-op-studio",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-27T04:49:41.407Z",
-      "repository": "meta-llama/Meta-Llama-3-8B-Instruct",
-      "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b-instruct",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-27T04:49:51.365Z",
-      "repository": "czy0729/Bangumi",
-      "learningId": "learn-github-czy0729-bangumi",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-27T05:04:39.586Z",
       "repository": "zai-org/GLM-5.2",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-28T05:36:54.511Z",
       "repository": "karmada-io/karmada",
       "learningId": "learn-github-karmada-io-karmada",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T05:54:15.688Z",
+      "repository": "nvidia/Qwen3.8-Flash-Next-FP4-Local",
+      "learningId": "learn-huggingface-nvidia-qwen3-8-flash-next-fp4-local",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T05:54:21.830Z",
+      "repository": "tuist/tuist",
+      "learningId": "learn-github-tuist-tuist",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T05:54:33.466Z",
+      "repository": "lancedb/lancedb",
+      "learningId": "learn-github-lancedb-lancedb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

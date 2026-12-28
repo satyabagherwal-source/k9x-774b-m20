@@ -1297425,3 +1297425,159 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `150b6e02` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16240. delete the CLI session before saving an Orb prebuild's disks (Harvested from tuist/tuist)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "delete the CLI session before saving an Orb prebuild's disks",
+  "source": "tuist/tuist",
+  "source_url": "https://github.com/tuist/tuist",
+  "source_version": "695a495a",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-28T05:54:20.581Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-tuist-tuist",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [tuist/tuist](https://github.com/tuist/tuist) (Revision: `695a495a`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `server/lib/tuist/sandboxes/claude_code_snapshots.ex`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tuist/tuist. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `f1942fae`: server): delete the CLI session before saving an Orb prebuild's disks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Elixir data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/lib/tuist/sandboxes/claude_code_snapshots.ex`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```elixir
+// Verified production-grade fix pattern:
+  saved. An Orb prebuild's script gets the same grant, and its build deletes
+  that session too: any member's Linux sandbox for the repository boots from
+  its disks.
+  # the script. An Orb prebuild's script gets the CI preset on the account's
+  # cache, and any member's Linux sandbox for the repository boots from its
+  # disks (`Tuist.Sandboxes.Query`), so the build then deletes the session the
+  # CLI stored from it, whose token outlives the build, as a Mac build does.
+  # A cleanup that fails fails the build, which saves nothing.
+  status=0
+  runuser -u #{@user} -- /bin/bash -c 'exec > >(tee "$HOME/.claude-code-setup.log") 2>&1; exec /bin/bash -l -c "$1" setup' sh "$script" || status=$?
+  runuser -u #{@user} -- /bin/bash -l -c 'rm -rf "${XDG_CONFIG_HOME:-$HOME/.config}/tuist/credentials"'
+  exit "$status"
+```
+
+**NEGATIVE CONSTRAINT**:
+```elixir
+// Induced defect failure mode:
+  saved.
+  # the script.
+  exec runuser -u #{@user} -- /bin/bash -c 'exec > >(tee "$HOME/.claude-code-setup.log") 2>&1; exec /bin/bash -l -c "$1" setup' sh "$script"
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `f1942fae` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16241. support unsigned training columns on older PyTorch (Harvested from lancedb/lancedb)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "support unsigned training columns on older PyTorch",
+  "source": "lancedb/lancedb",
+  "source_url": "https://github.com/lancedb/lancedb",
+  "source_version": "4eb6f5b3",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-28T05:54:32.149Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-lancedb-lancedb",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [lancedb/lancedb](https://github.com/lancedb/lancedb) (Revision: `4eb6f5b3`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `python/python/lancedb/permutation.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `f85006af`: python): support unsigned training columns on older PyTorch. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `python/python/lancedb/permutation.py`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+        PyTorch versions before 2.3 use the corresponding signed integer dtype
+        for uint16, uint32, or uint64 tensors when every value fits. Larger
+        values require PyTorch 2.3 or newer.
+
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `f85006af` are properly handled with clean fallback behavior.

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-28T04:34:18.895Z",
+  "updated_at": "2026-12-28T05:54:39.495Z",
   "stats": {
-    "total_discovered": 23415,
-    "approved_pending_harvest": 22272,
+    "total_discovered": 23418,
+    "approved_pending_harvest": 22275,
     "harvested_count": 0,
     "rejected_count": 1143,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22228,
+      "COMMUNITY_AND_EXPERT": 22231,
       "OFFICIAL_DOCUMENTATION": 696,
       "STANDARDS_AND_SPECIFICATIONS": 269,
       "ENGINEERING_BLOGS": 16,
@@ -507161,6 +507161,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tw93-pake-learnings.md",
         "fileName": "tw93-pake-learnings.md"
+      }
+    },
+    "SRC-F332F7A7B856": {
+      "id": "SRC-F332F7A7B856",
+      "url": "https://ampcode.com/threads/T-01a27d79-e060-77dd-94a1-153193ffa33c",
+      "title": "https://ampcode.com/threads/T-01a27d79-e060-77dd-94a1-153193ffa33c",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T05:54:38.828Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tuist-tuist-learnings.md",
+        "fileName": "tuist-tuist-learnings.md"
+      }
+    },
+    "SRC-AAC23A0F5F30": {
+      "id": "SRC-AAC23A0F5F30",
+      "url": "https://github.com/acme/app",
+      "title": "https://github.com/acme/app",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T05:54:39.167Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tuist-tuist-learnings.md",
+        "fileName": "tuist-tuist-learnings.md"
+      }
+    },
+    "SRC-B55F25265D8D": {
+      "id": "SRC-B55F25265D8D",
+      "url": "https://ampcode.com/threads/T-01a2a296-fac3-77d1-a5b4-1a4972f2438a",
+      "title": "https://ampcode.com/threads/T-01a2a296-fac3-77d1-a5b4-1a4972f2438a",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T05:54:39.495Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tuist-tuist-learnings.md",
+        "fileName": "tuist-tuist-learnings.md"
       }
     }
   }

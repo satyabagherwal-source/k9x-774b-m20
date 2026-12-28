@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-28T05:37:04.973Z",
+  "last_updated": "2026-12-28T05:54:45.586Z",
   "total_verified_learnings": 9429,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41845,
+  "total_items": 41851,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -220128,8 +220128,8 @@
       "slug": "lancedb-lancedb",
       "platform": "github",
       "source_url": "https://github.com/lancedb/lancedb",
-      "source_version": "18da38d3",
-      "content_hash": "6c3747afb9777832ab85bc478858eb905573028f3772ad8a742ebdeb978c24d5",
+      "source_version": "4eb6f5b3",
+      "content_hash": "1b43fd9455993178e730e14041ee341c3e271abf2ecf1f5198c26fae4e09472d",
       "dossier_path": "07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
       "promoted_rules": [
@@ -220347,6 +220347,11 @@
           "number": 16069,
           "title": "preserve query result errors on exit and base exceptions",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16241,
+          "title": "support unsigned training columns on older PyTorch",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -220354,7 +220359,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-26T16:25:29.895Z",
+      "verified_at": "2026-12-28T05:54:32.797Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220408,10 +220413,10 @@
       "relative_path": "08_VERIFICATION/lancedb-lancedb-verification-protocol-empirical-defect-shield-for-lancedb-lanced.md",
       "title": "Verification Protocol: Empirical Defect Shield for lancedb/lancedb",
       "repository": "lancedb/lancedb",
-      "source_version": "18da38d3",
-      "content_hash": "e12d179bdb9a23c0eabc0b9b10e2114a24a7dc017dac75e61bc57f8fa390c18f",
+      "source_version": "4eb6f5b3",
+      "content_hash": "f8c7ddffaeaeccd1249ce281488a4733d94be1461eba758b9c793b1e95b7768f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T16:25:31.536Z"
+      "persisted_at": "2026-12-28T05:54:35.064Z"
     },
     "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-learnings-core-invariants",
@@ -262451,7 +262456,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/nvidia/Qwen3.8-Flash-Next-FP4-Local",
       "source_version": "hf-nvidia-qwen3.8-flash-next-fp4-local",
-      "content_hash": "9347cd1fc7fd04d3ae4b8f577a11b62af5782947500d6cfc7e7cda09af3d2030",
+      "content_hash": "b4f0d2ab14f4477425efdb89265a5fdada42f1bef56070e6e0e6b13cb13d3920",
       "dossier_path": "07_PROJECT_LEARNING/hf-nvidia-qwen3.8-flash-next-fp4-local-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nvidia-qwen3.8-flash-next-fp4-local-learnings.md",
       "promoted_rules": [
@@ -262491,7 +262496,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T05:29:58.703Z",
+      "verified_at": "2026-12-28T05:54:15.013Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -262508,9 +262513,9 @@
       "title": "Research & Knowledge Intelligence: nvidia/Qwen3.8-Flash-Next-FP4-Local Core Invariants",
       "repository": "nvidia/Qwen3.8-Flash-Next-FP4-Local",
       "source_version": "hf-nvidia-qwen3.8-flash-next-fp4-local",
-      "content_hash": "930b587934ea82e619acc6270684cf5c032fff8603637c84efd32aa03333f2c6",
+      "content_hash": "b83015d05d9c9beb17c3cf54da7f2e9294f4876155df64df116f9a8e6dab15b0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T05:29:59.551Z"
+      "persisted_at": "2026-12-28T05:54:16.307Z"
     },
     "learn-github-microsoft-react-native-windows": {
       "learning_id": "learn-github-microsoft-react-native-windows",
@@ -262663,9 +262668,9 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-qwen3.8-flash-next-fp4-local-learnings Core Invariants",
       "repository": "hf-nvidia-qwen3.8-flash-next-fp4-local-learnings",
       "source_version": "HEAD",
-      "content_hash": "44452edf5744a41bd202c4c4f15cafdd8d3eb95b2ee993eef75c8e4032462aeb",
+      "content_hash": "446e198b68bcc35e9034900ece80083c8ae5d12a22ad647d75b7d272a015b068",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T05:30:13.080Z"
+      "persisted_at": "2026-12-28T05:54:43.159Z"
     },
     "domain_intelligence-technical-construction-intelligence-microsoft-react-native-windows-learnings-cor": {
       "item_id": "domain_intelligence-technical-construction-intelligence-microsoft-react-native-windows-learnings-cor",
@@ -264738,8 +264743,8 @@
       "slug": "tuist-tuist",
       "platform": "github",
       "source_url": "https://github.com/tuist/tuist",
-      "source_version": "742fd81c",
-      "content_hash": "4caaa09caf83749cf8f8c5dee6e060e7c7991607102792a86edfb4f1304089fe",
+      "source_version": "695a495a",
+      "content_hash": "2680b0aadd748196dfbf026c6b6df0ede1590835c56674f69ca9a71d9d1f59b6",
       "dossier_path": "07_PROJECT_LEARNING/tuist-tuist-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tuist-tuist-learnings.md",
       "promoted_rules": [
@@ -264902,6 +264907,11 @@
           "number": 15875,
           "title": "wait for the monitor in the control bridge owner test",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16240,
+          "title": "delete the CLI session before saving an Orb prebuild's disks",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -264909,7 +264919,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T07:14:07.089Z",
+      "verified_at": "2026-12-28T05:54:21.237Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -264951,10 +264961,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tuist-tuist-architecture-intelligence-tuist-tuist-core-invariants.md",
       "title": "Architecture Intelligence: tuist/tuist Core Invariants",
       "repository": "tuist/tuist",
-      "source_version": "4c85f238",
-      "content_hash": "5b49a4b9d55be33602be0c404e013be9703e6ed9f88048174cceafa6f276c21f",
+      "source_version": "695a495a",
+      "content_hash": "e8138210cf70568639dd7628fd7561a79b9cbd57794f7675338da07031028f52",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T21:55:28.401Z"
+      "persisted_at": "2026-12-28T05:54:22.953Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tuist-tuist": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tuist-tuist",
@@ -264963,10 +264973,10 @@
       "relative_path": "08_VERIFICATION/tuist-tuist-verification-protocol-empirical-defect-shield-for-tuist-tuist.md",
       "title": "Verification Protocol: Empirical Defect Shield for tuist/tuist",
       "repository": "tuist/tuist",
-      "source_version": "4c85f238",
-      "content_hash": "e55dc419acde1d12f98754c2e14e346930d509d7046bdce75a306d353d76377f",
+      "source_version": "695a495a",
+      "content_hash": "ffb941e532f685104d14048b1069c94cb863d3907013db0a76e2d4475753b562",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T21:55:28.808Z"
+      "persisted_at": "2026-12-28T05:54:23.982Z"
     },
     "learn-huggingface-obliteratus-deepseek-v4-1-flash-1017-obliterated": {
       "learning_id": "learn-huggingface-obliteratus-deepseek-v4-1-flash-1017-obliterated",
@@ -265294,9 +265304,9 @@
       "title": "Architecture Intelligence: tuist-tuist-learnings Core Invariants",
       "repository": "tuist-tuist-learnings",
       "source_version": "HEAD",
-      "content_hash": "385c6157feb18ace693948240c3f22430672d12fadaddb051f73fc87c4cbaae5",
+      "content_hash": "4c37b210ec5da0f57a2514e909e9d005f0c10dc259a24e200cde6860f70415dc",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T07:14:23.138Z"
+      "persisted_at": "2026-12-28T05:54:41.059Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tuist-tuist-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tuist-tuist-learnings",
@@ -265306,9 +265316,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tuist-tuist-learnings",
       "repository": "tuist-tuist-learnings",
       "source_version": "HEAD",
-      "content_hash": "769a04b1dff9b51098bc303b92aa3689a8dd8986c037f538079f01c265e74173",
+      "content_hash": "73e29cb4337d76e87bb0370aa4664606ea39f585514e5a21e54f79782b7c3853",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T07:14:23.462Z"
+      "persisted_at": "2026-12-28T05:54:42.049Z"
     },
     "candidate_directive-orthogonal-weight-projection-invariant-for-activation-ablation": {
       "item_id": "candidate_directive-orthogonal-weight-projection-invariant-for-activation-ablation",
@@ -266224,9 +266234,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for lancedb-lancedb-learnings",
       "repository": "lancedb-lancedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "ea7e24c825ee57a298c2546267531fac912e5dd6cfce1eb5557db4efac5663ee",
+      "content_hash": "9bc759c2601d361ac43498452ee62a395c96043a60d0e2da4d8bf9d8f8b20230",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T16:25:36.848Z"
+      "persisted_at": "2026-12-28T05:54:45.586Z"
     },
     "learn-github-thaw-app-thaw": {
       "learning_id": "learn-github-thaw-app-thaw",
@@ -326304,10 +326314,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/tuist-tuist-agent-contract-tuist-tuist-autonomous-specialist-persona.md",
       "title": "Agent Contract: tuist/tuist Autonomous Specialist Persona",
       "repository": "tuist/tuist",
-      "source_version": "216384e6",
-      "content_hash": "ec82c62a8f08bff25930072f567d133fa69ffee462be6c05fbff3a88d3980ee5",
+      "source_version": "695a495a",
+      "content_hash": "cc7511e33e25d7be28511cccbc679a0900b12640482b7dc97a10716d62ae488e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T09:59:54.335Z"
+      "persisted_at": "2026-12-28T05:54:23.513Z"
     },
     "candidate_directive-add-introspection-benchmarks": {
       "item_id": "candidate_directive-add-introspection-benchmarks",
@@ -326353,9 +326363,9 @@
       "title": "Agent Contract: tuist-tuist-learnings Autonomous Specialist Persona",
       "repository": "tuist-tuist-learnings",
       "source_version": "HEAD",
-      "content_hash": "da2ccddcada42a7a9119ffb9afa894cb476e55009646977ad5846fe32e7de202",
+      "content_hash": "13db5f88d003bac9f0cfaa46961228789adccaaade2fc3325ddcbcb538614c80",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T10:00:44.330Z"
+      "persisted_at": "2026-12-28T05:54:41.612Z"
     },
     "candidate_directive-docs-add-latest-release-badge-to-readme": {
       "item_id": "candidate_directive-docs-add-latest-release-badge-to-readme",
@@ -336355,10 +336365,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-lancedb-lancedb-architecture-intelligence-lancedb-lancedb-core-invariants.md",
       "title": "Architecture Intelligence: lancedb/lancedb Core Invariants",
       "repository": "lancedb/lancedb",
-      "source_version": "01a9fee1",
-      "content_hash": "2d47bdf1ded897a25e55608f823d604330604823cee6bf3fbba968c412d27bba",
+      "source_version": "4eb6f5b3",
+      "content_hash": "31eac7ee74f6f45297e085f96e99bc3915609991a68d317f1ef8b9987b7c4ec6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T15:41:09.882Z"
+      "persisted_at": "2026-12-28T05:54:34.566Z"
     },
     "domain_intelligence-architecture-intelligence-lancedb-lancedb-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-lancedb-lancedb-learnings-core-invariants",
@@ -336368,9 +336378,9 @@
       "title": "Architecture Intelligence: lancedb-lancedb-learnings Core Invariants",
       "repository": "lancedb-lancedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "13c53489a8d00186415acd0e157ee25dc0f127770a268b4cb095e77a696ecb9f",
+      "content_hash": "b6ad5bcd90783d3468cc8971168bbfb0c728955f3eb79e6a1e7a45994e5a689a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T05:54:31.724Z"
+      "persisted_at": "2026-12-28T05:54:45.087Z"
     },
     "rule-9641": {
       "learning_id": "rule-9641",
@@ -589799,6 +589809,82 @@
       "content_hash": "658107c78355761763e2f47a46e719ee783e40751cfe5e3759ff9420d506ee9b",
       "domain_letter": "H",
       "persisted_at": "2026-12-28T05:37:00.701Z"
+    },
+    "rule-16240": {
+      "learning_id": "rule-16240",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16240,
+      "title": "delete the CLI session before saving an Orb prebuild's disks",
+      "source_url": "https://github.com/tuist/tuist",
+      "source_version": "695a495a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T05:54:21.237Z"
+    },
+    "candidate_directive-delete-the-cli-session-before-saving-an-orb-prebuild-s-disks": {
+      "item_id": "candidate_directive-delete-the-cli-session-before-saving-an-orb-prebuild-s-disks",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-40ST-delete-the-cli-session-before-saving-an-orb-prebuild-s-disks.md",
+      "title": "delete the CLI session before saving an Orb prebuild's disks",
+      "repository": "tuist/tuist",
+      "source_version": "695a495a",
+      "content_hash": "b14140a600456c0993a34670a2ed25833bc56bb3f2a02051b53ea1fd49e11963",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-28T05:54:22.351Z"
+    },
+    "rule-16241": {
+      "learning_id": "rule-16241",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16241,
+      "title": "support unsigned training columns on older PyTorch",
+      "source_url": "https://github.com/lancedb/lancedb",
+      "source_version": "4eb6f5b3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T05:54:32.797Z"
+    },
+    "candidate_directive-support-unsigned-training-columns-on-older-pytorch": {
+      "item_id": "candidate_directive-support-unsigned-training-columns-on-older-pytorch",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-49RX-support-unsigned-training-columns-on-older-pytorch.md",
+      "title": "support unsigned training columns on older PyTorch",
+      "repository": "lancedb/lancedb",
+      "source_version": "4eb6f5b3",
+      "content_hash": "f80bc2f9d973aeec4988f01aaa1b1497c7f6a6fab304b0a92e45f1abe0393d8c",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-28T05:54:33.982Z"
+    },
+    "candidate_directive-server-delete-the-cli-session-before-saving-an-orb-prebuild-s-disks": {
+      "item_id": "candidate_directive-server-delete-the-cli-session-before-saving-an-orb-prebuild-s-disks",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4ERS-server-delete-the-cli-session-before-saving-an-orb-prebuild-s-disks.md",
+      "title": "server): delete the CLI session before saving an Orb prebuild's disks",
+      "repository": "tuist-tuist-learnings",
+      "source_version": "HEAD",
+      "content_hash": "685d454312a520e94757072f7e42a1362e2c89669db6758fc63901c614c56f0c",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-28T05:54:40.457Z"
+    },
+    "candidate_directive-python-support-unsigned-training-columns-on-older-pytorch": {
+      "item_id": "candidate_directive-python-support-unsigned-training-columns-on-older-pytorch",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4HW0-python-support-unsigned-training-columns-on-older-pytorch.md",
+      "title": "python): support unsigned training columns on older PyTorch",
+      "repository": "lancedb-lancedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "933401a24e6befff2b92ba521afa868e4e8d63dc7334696cd721b56cc44c8713",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-28T05:54:44.497Z"
     }
   },
   "ai-builder-brain": {

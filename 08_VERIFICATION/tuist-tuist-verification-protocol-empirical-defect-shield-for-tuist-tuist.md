@@ -4,22 +4,22 @@
 {
   "source_repository": "tuist/tuist",
   "source_url": "https://github.com/tuist/tuist",
-  "source_version": "742fd81c",
+  "source_version": "695a495a",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-25T07:14:08.040Z",
+  "timestamp": "2026-12-28T05:54:22.350Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tuist-tuist",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tuist/tuist](https://github.com/tuist/tuist) (Revision: `742fd81c`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-25T07:14:08.040Z`  
+> **Provenance**: Harvested from [tuist/tuist](https://github.com/tuist/tuist) (Revision: `695a495a`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-28T05:54:22.350Z`  
 > **Learning ID**: `learn-github-tuist-tuist`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `tuist/tuist` (Commit: `742fd81c`)
+- **Target Repository**: `tuist/tuist` (Commit: `695a495a`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tuist-tuist-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tuist/tuist](https://github.com/tuist/tuist))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T07:14:05.776Z  
+> **Harvest Timestamp**: 2026-12-28T05:54:19.429Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Tuist builds infrastructure for faster, more reliable build and test workflows across developers, CI, and coding agents. Shared cache, tests, and insights that sit alongside your existing CI.
 - **Primary Language / Ecosystem**: Elixir
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5890 stars
+- **Stars / Engagement**: 5896 stars
 
 ---
 
@@ -618,11 +618,13 @@ struct AppPreviewsEmptyStateView: View {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15919** (2026-12-24): **tuist cargo: unchanged crates are rebuilt on every run after restoring a fresh target directory**
-  *Symptoms*: ### What happened?  After `tuist cargo` fills a new `target` directory from its cache, Cargo treats some crates as stale on every later run, although nothing changed. Each "rebuild" is a cache hit, so it repeats.  **Expected:** later builds report everything as `Fresh`, as plain `cargo` does with the same project.  **Likely cause:** `CargoCompilationCache.install` copies the cached blob into `target` and keeps the blob's old modification time, while restored build-script outputs and dependency units get newer ones. Cargo then sees a dependency that is newer than the crate using it, and the next cache hit restores the same old time. The loop ends once the blob is over an hour old, because `CargoBlobStore.markUsed` then renews its time. Setting the current time on the restored outputs would probably fix it.  The relevant macOS code is the same in 4.220.3 and on `main` (checked on 25 December 2026).  **Impact:** test binaries are relinked right before `tuist cargo test` runs them. In our project, macOS then often killed some of the tests with signal 9 (`load code signature error 4` in the kernel log). That happened in 12 of 15 runs where the test binary was relinked, and in 0 of 12 where it was not. The script below shows only the rebuilds, not the killed tests.  ### How do we reproduce it?  This script creates a small sample project in a temporary directory, with its own empty cache. The last two builds should compile nothing, but both rebuild `serde_core`, `serde_json`, `liba`
+- **Issue #15921** (2026-12-27): **chore(l10n): update translations**
+  *Symptoms*: Translations generated from the current base branch using L10N.md.  Review the language changes and merge this PR to record the updated per-source translation locks. This branch is maintained by l10n; make terminology and voice corrections in L10N.md or L10N/<locale>.md.
+  **Post-Mortem & Fix Analysis**:
+  > Superseded by 78ab2d5766, which the Tuist Translations App pushed to main. It contains all 72 files from this PR. Translations now push to main directly, so translation PRs are no longer opened.
 
-- **Issue #15915** (2026-12-23): **fix(cli): keep secrets out of session archives and run reports (4.221.x backport)**
-  *Symptoms*: Backport to `releases/4.221.x` of four commits from main, cherry-picked with `-x`. All applied cleanly and keep their patch IDs:  - a78bba2fe2: hide secrets on the command line a run reports - 7d3c405425: hide secrets that tools print before a run's error is reported - 092ac80599: keep secret values out of the session archive - 8429ed8afb: hide the input of a failed server request before other secrets  A fifth commit, d69649d, exists only on this branch. `TuistKitTests` now imports `TuistThreadSafe`, and the implicit dependency check fails unless the target declares it. Main already declares it since e486ee1811.  ## Why Tracked commands on macOS upload their `logs.txt` and `network.har`, and people who can only read the project's runs could download them. The files held tokens from `project tokens create` and `account tokens create`, runner secrets, the environment and output of sandbox commands, presigned URL signatures and Xcode build settings. A failed `tuist runner secret set` also put its secret in the run's error (TUIST-X7-01 and TUIST-X7-05). Without this backport, 4.221.0 would become the stable release with those leaks.  ## What users notice - Secret values are replaced with `[REDACTED]`. Log lines stay, except that single lines over 50,000 characters in error logs are cut. - Both `tokens create` commands print the bare token to stdout. `--json` is unchanged. - With `--verbose`, build setting values are hidden in the terminal too. A script that reads them there would
+- **Issue #15920** (2026-12-26): **chore(l10n): update translations**
+  *Symptoms*: Translations generated from the current base branch using L10N.md.  Review the language changes and merge this PR to record the updated per-source translation locks. This branch is maintained by l10n; make terminology and voice corrections in L10N.md or L10N/<locale>.md.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -639,322 +641,527 @@ struct AppPreviewsEmptyStateView: View {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `281e4d12` (2026-12-24)
-**Commit Message**: fix(condukt): wait for the monitor in the control bridge owner test
+### Incident Patch 1: `f1942fae` (2026-12-16)
+**Commit Message**: fix(server): delete the CLI session before saving an Orb prebuild's disks
 
-The test monitored the bridge and then killed its owner. The bridge learns of
-the death from the owner, not from the test, and Erlang does not order signals
-from different senders. The bridge could exit before the test's monitor reached
-it, and the test then got :noproc instead of :normal. This failed Condukt run
-51601870586 on main.
+An Orb prebuild (Linux) gets the same snapshot-build identity token as a
+Mac build: the CI preset on all of the account's projects. The Linux CLI
+exchanges it and stores the account token in
+~/.config/tuist/credentials, and that token lives until the build
+command's deadline (up to an hour), past the end of the build. The Mac
+build script deletes the file before its disks are saved; the Linux one
+exec'd the prebuild and saved the file into the snapshot. Since Linux
+sandboxes for a repository boot from its Orb prebuild, any member or
+token that may create sandboxes could read it and write any project's
+cache.
 
-The unmodified sequence got :noproc in 7 of 20,000 runs on an overloaded
-machine, with the bridge alive each time it was monitored. A :sys.get_state
-round trip before killing the owner makes the bridge process the monitor first,
-and the same loop then never failed. ControlBridge itself is unchanged.
+The Linux build script now runs the prebuild, deletes the session as the
+runner's user in a login shell (so XDG_CONFIG_HOME resolves as it did
+for the prebuild), and exits with the prebuild's status. A cleanup that
+fails fails the build, which saves nothing.
 
-Amp-Thread-ID: https://ampcode.com/threads/T-01a2a296-d6c8-738e-98de-a874e63516ed
+Amp-Thread-ID: https://ampcode.com/threads/T-01a27d79-e060-77dd-94a1-153193ffa33c
 Co-authored-by: Pedro Piñera Buendía <[REDACTED_EMAIL]>
 
-**File**: `condukt/test/condukt/sandbox/network_policy/k8s/control_bridge_test.exs` (modified, +4/-0)
+**File**: `server/lib/tuist/sandboxes/claude_code_snapshots.ex` (modified, +12/-3)
 ```diff
-@@ -373,6 +373,10 @@ defmodule Condukt.Sandbox.NetworkPolicy.K8s.ControlBridgeTest do
-         )
+@@ -34,7 +34,9 @@ defmodule Tuist.Sandboxes.ClaudeCodeSnapshots do
+   signed-in session's does, the session's build reuses the snapshot's, and
+   the compilation cache publishes what the build compiled;
+   the build deletes the session the CLI stored from it before the disks are
+-  saved.
++  saved. An Orb prebuild's script gets the same grant, and its build deletes
++  that session too: any member's Linux sandbox for the repository boots from
++  its disks.
  
-       ref = Process.monitor(pid)
-+      # Signals from different senders are unordered: without this round trip
-+      # the bridge can see its owner's death and exit before our monitor
-+      # reaches it, which reports `:noproc` instead of the exit reason.
-+      _ = :sys.get_state(pid)
-       Process.exit(owner, :kill)
+   A Linux environment's `macos_setup_script` prepares the Macs its sessions
+   create with the `create_sandbox` MCP tool (`Tuist.Sandboxes.Query`) for a
+@@ -95,7 +97,11 @@ defmodule Tuist.Sandboxes.ClaudeCodeSnapshots do
  
-       assert_receive {:DOWN, ^ref, :process, ^pid, :normal}, 1_000
+   # Clones beside the final path as the runner's user, so a clone cut short
+   # never looks like the runner's repository, then drops the token and runs
+-  # the script.
++  # the script. An Orb prebuild's script gets the CI preset on the account's
++  # cache, and any member's Linux sandbox for the repository boots from its
++  # disks (`Tuist.Sandboxes.Query`), so the build then deletes the session the
++  # CLI stored from it, whose token outlives the build, as a Mac build does.
++  # A cleanup that fails fails the build, which saves nothing.
+   @build_script """
+   set -eu
+   path=$1 url=$2 script=$3
+@@ -106,7 +112,10 @@ defmodule Tuist.Sandboxes.ClaudeCodeSnapshots do
+   mv "$path.sbx-clone" "$path"
+   unset GIT_CONFIG_COUNT GIT_CONFIG_KEY_0 GIT_CONFIG_VALUE_0
+   cd "$path"
+-  exec runuser -u #{@user} -- /bin/bash -c 'exec > >(tee "$HOME/.claude-code-setup.log") 2>&1; exec /bin/bash -l -c "$1" setup' sh "$script"
++  status=0
++  runuser -u #{@user} -- /bin/bash -c 'exec > >(tee "$HOME/.claude-code-setup.log") 2>&1; exec /bin/bash -l -c "$1" setup' sh "$script" || status=$?
++  runuser -u #{@user} -- /bin/bash -l -c 'rm -rf "${XDG_CONFIG_HOME:-$HOME/.config}/tuist/credentials"'
++  exit "$status"
+   """
+ 
+   # A macOS guest runs every command as the runner's user already, in a
+```
+
+**File**: `server/lib/tuist/sandboxes/command_credentials.ex` (modified, +3/-2)
+```diff
+@@ -28,8 +28,9 @@ defmodule Tuist.Sandboxes.CommandCredentials do
+   as a signed-in session's and Xcode reuses what the build compiled, and the
+   compilation cache's publications reach the remote cache before the build
+   saves its disks: a Mac booted from the snapshot can only fetch an object
+-  its store lacks from there. The build removes the session the CLI stored
+-  before its disks are saved.
++  its store lacks from there. An Orb prebuild's build (Linux) gets the same
++  grant. Both builds remove the session the CLI stored before their disks
++  are saved: the token it holds outlives the build's command.
+ 
+   A Mac created for a repository (`Sandbox.repository`) starts the command
+   that signs its compilation cache proxy in (`Devices.boot_in_background/2`)
+```
+
+**File**: `server/test/tuist/sandboxes/claude_code_snapshots_test.exs` (modified, +15/-0)
+```diff
+@@ -643,6 +643,21 @@ defmodule Tuist.Sandboxes.ClaudeCodeSnapshotsTest do
+     build =
+       Repo.one!(from(d in DiskSnapshot, where: d.state == :building and d.platform == :linux and d.id != ^agent_build.id))
+ 
++    # The prebuild signs in with the CI preset on the account's cache, and,
++    # since any member's sandbox boots from its disks, the build removes the
++    # session the CLI stored before saving them.
++    node_calls()
++    assert {:snooze, 30} = advance(build)
++    assert {:exec, start} = List.keyfind(node_calls(), :exec, 0)
++    command = start.env["TUIST_COMMAND"]
++    assert command =~ "'/workspace/amp/repo' 'https://github.com/acme/app'"
++    stub(Tuist.FeatureFlags, :sandboxes_enabled?, fn _account -> true end)
++    assert {:ok, %{sandbox_command: claims}} = CommandCredentials.claims(start.env["TUIST_OIDC_TOKEN"])
++    assert {:ok, _account, %{"all_projects" => true, "scopes" => ["ci"]}} = CommandCredentials.account_grant(claims)
++
++    assert command =~
++             ~r/sh "\$script" \|\| status=\$\?\n.*rm -rf "\$\{XDG_CONFIG_HOME:-\$HOME\/.config\}\/tuist\/credentials"/s
++
+     snapshot =
+       build
+       |> Ecto.Changeset.change(state: :ready, node_name: "node-a", template_tag: "sha-new", commit_sha: "c1")
 ```
 
 ---
 
-### Incident Patch 2: `a1731643` (2026-12-24)
-**Commit Message**: fix(atlas): keep contact names and titles that are already filled in
+### Incident Patch 2: `04ed11cf` (2026-12-27)
+**Commit Message**: fix(infra): run the rebuilt ingress-nginx images on canary
 
-The email and meeting agents replaced a contact's name and job title on every update, so a retried old email could put back a former role or shorten a full name. It happened briefly to one name and one title in the first retry batch.
+v1.15.16-tuist.4 is the same nginx version, patches and settings as the
+running tuist.2, built with Go 1.26.12 (CVE-2026-97047, CVE-2026-97048) on
+an isolated runner that starts without Docker data other jobs can save.
 
-An agent now sets a name or title only on a new contact or where the field is blank. When an email or meeting shows a different role, the agent is asked to write it in the notes with the date. People and the update_contact tool still edit both fields freely.
-
-The catch is that agents no longer correct a wrong name or pick up a job change, so a person has to update those.
-
-Approved by Pedro (TUIST-X9-03).
+This moves canary's web, gRPC and ca-east controllers first. Production
+follows controller by controller, so a problem stays in one region and only
+that region has to be reverted. ca-east runs one host-network gateway, so its
+cache is briefly unreachable while the gateway restarts.
 
 Co-authored-by: Pedro Piñera Buendía <[REDACTED_EMAIL]>
-Amp-Thread-ID: https://ampcode.com/threads/T-01a2a424-ceb4-74d6-8b75-e0ab2ce8ee44
+Amp-Thread-ID: https://ampcode.com/threads/T-01a2a296-fac3-77d1-a5b4-1a4972f2438a
 
-**File**: `atlas/lib/atlas/accounts/agents/email_event_agent.ex` (modified, +5/-1)
+**File**: `infra/helm/platform/values-tuist-canary.yaml` (modified, +12/-0)
 ```diff
-@@ -151,7 +151,11 @@ defmodule Atlas.Accounts.Agents.EmailEventAgent do
-           account_id: %{type: "string", description: "account.id from find_account"},
-           email: %{type: "string"},
-           full_name: %{type: "string", description: "Person's name; use the email local part if no name is available"},
--          title: %{type: "string", description: "Job title or role if apparent from the email"},
-+          title: %{
-+            type: "string",
-+            description:
-+              "Job title or role if apparent from the email. A contact that has a title keeps it; if the email shows a different role, write it in notes with the email's date, without calling it new."
-+          },
-           notes: %{
-             type: "string",
-             description: """
-```
-
-**File**: `atlas/lib/atlas/accounts/agents/granola_meeting_agent.ex` (modified, +5/-1)
-```diff
-@@ -288,7 +288,11 @@ defmodule Atlas.Accounts.Agents.GranolaMeetingAgent do
-           account_id: %{type: "string", description: "account.id from find_account"},
-           email: %{type: "string"},
-           full_name: %{type: "string", description: "Person's name; use the email local part if no name is available"},
--          title: %{type: "string", description: "Job title or role if apparent from the meeting"},
-+          title: %{
-+            type: "string",
-+            description:
-+              "Job title or role if apparent from the meeting. A contact that has a title keeps it; if the meeting shows a different role, write it in notes with the meeting's date, without calling it new."
-+          },
-           notes: %{
-             type: "string",
-             description: """
-```
-
-**File**: `atlas/lib/atlas/accounts/event_routing.ex` (modified, +10/-3)
-```diff
-@@ -100,9 +100,10 @@ defmodule Atlas.Accounts.EventRouting do
-   `"title"` (optional), `"notes"` (optional). Returns `{:ok, contact}`,
-   `{:ok, :skipped}`, or `{:error, changeset}`.
+@@ -56,6 +56,16 @@ ciliumEgressGateway:
  
--  `"notes"` is text to add. An existing contact keeps its notes word for word and
--  gets the new text after them, so the agents that call this can never rewrite,
--  shorten or remove notes. Edits go through `Accounts.update_contact/2`.
-+  An existing contact keeps its name and title, and gets one only where it has
-+  none: an old email or meeting can name a former role. `"notes"` is text to add
-+  after its current notes, which stay word for word. So the agents that call this
-+  can never replace what is there. Edits go through `Accounts.update_contact/2`.
-   """
-   def upsert_contact(account_id, params) do
-     email = normalize_email(params["email"])
-@@ -142,13 +143,19 @@ defmodule Atlas.Accounts.EventRouting do
-     Repo.transaction(fn ->
-       contact = Repo.one!(from c in Contact, where: c.id == ^contact.id, lock: "FOR UPDATE")
- 
-+      attrs = attrs |> drop_filled("full_name", contact.full_name) |> drop_filled("title", contact.title)
-+
-       case Accounts.update_contact(contact, append_notes(attrs, contact.notes)) do
-         {:ok, contact} -> contact
-         {:error, changeset} -> Repo.rollback(changeset)
-       end
-     end)
-   end
- 
-+  defp drop_filled(attrs, key, current) do
-+    if String.trim(current || "") == "", do: attrs, else: Map.delete(attrs, key)
-+  end
-+
-   defp append_notes(%{"notes" => notes} = attrs, current) when is_binary(notes) do
-     # Models sometimes hand the existing notes back with their addition.
-     case paragraphs(notes) -- paragraphs(current || "") do
-```
-
-**File**: `atlas/lib/atlas/inbox.ex` (modified, +2/-1)
-```diff
-@@ -986,7 +986,8 @@ defmodule Atlas.Inbox do
- 
-   Skips internal addresses (atlas.tuist.dev and the configured allowed domain).
-   `params` keys: `"email"`, `"full_name"`, `"title"` (optional), `"notes"` (optional).
--  Notes are only ever added to; see `Atlas.Accounts.EventRouting.upsert_contact/2`.
-+  Never replaces what an existing contact has; see
-+  `Atlas.Accounts.EventRouting.upsert_contact/2`.
-   """
-   def upsert_contact(account_id, params) do
-     EventRouting.upsert_contact(account_id, params)
-```
-
-**File**: `atlas/test/atlas/accounts/agents/email_event_agent_test.exs` (modified, +30/-0)
-```diff
-@@ -2,6 +2,7 @@ defmodule Atlas.Accounts.Agents.EmailEventAgentTest do
-   use Atlas.DataCase, async: true
-   use Mimic
- 
-+  alias Atlas.Accounts
-   alias Atlas.Accounts.Account
-   alias Atlas.Accounts.Agents.EmailEventAgent
-   alias Atlas.Agents.Sessions
-@@ -154,6 +155,35 @@ defmodule Atlas.Accounts.Agents.EmailEventAgentTest do
-       assert notes == signed <> "\n\n" <> long <> "\n\nIn Berlin."
-     end
- 
-+    test "upsert_contact keeps a name and title that are filled in, and people can still change them", %{
-+      account: account,
-+      tools: tools
-+    } do
-+      {:ok, contact} =
-+        Accounts.create_contact(account, %{
-+          "email" => "maya@acme.example",
-+          "full_name" => "Maya Chen",
-+          "title" => "CTO"
-+        })
-+
-+      # An old email shows a former role and no full name.
-+      old = %{
-+        "account_id" => account.id,
-+        "email" => "maya@acme.example",
-+        "full_name" => "maya",
-+        "title" => "Engineer",
-+        "notes" => "Sep 7: asked for a quote."
-+      }
-+
-+      assert {:ok, _} = tools["upsert_contact"].call.(old, %{assigns: %{found_account_id: account.id}})
-+
-+      assert %{full_name: "Maya Chen", title: "CTO", notes: "Sep 7: asked for a quote."} =
-+               contact = Repo.reload!(contact)
-+
-+      assert {:ok, %{full_name: "Maya Lee", title: "Advisor"}} =
-+               Accounts.update_contact(contact, %{"full_name" => "Maya Lee", "title" => "Advisor"})
-+    end
-+
-     test "store_email_event refuses an account find_account did not match", %{account: account, tools: tools} do
-       params = %{"account_id" => account.id, "title" => "Forged", "summary" => "Forged."}
- 
-```
-
-**File**: `atlas/test/atlas/inbox_test.exs` (modified, +4/-4)
-```diff
-@@ -363,9 +363,9 @@ defmodule Atlas.InboxTest do
-       assert contact.account_id == account.id
-     end
- 
--    test "updates an existing contact" do
-+    test "fills in a blank title and notes of an existing contact" do
-       account = insert_account!(%{primary_domain: "acme.example"})
--      insert_contact!(account, %{email: "maya@acme.example", full_name: "Maya"})
-+      insert_contact!(account, %{email: "maya@acme.example", full_name: "Maya Chen"})
- 
-       assert {:ok, updated} =
-                Inbox.upsert_contact(account.id, %{
-@@ -1279,7 +1279,7 @@ defmodule Atlas.InboxTest do
-         assert event.account_id == account.id
-         assert contact_emails(account) == Enum.sort([ctx.outsider, "buyer@#{domain}"])
-         # The agent keeps updating people the account already has.
--        assert Enum.all?(Inbox.list_account_contacts(account.id), &(&1.full_name == "Someone"))
-+        assert Enum.all?(Inbox.list_account_contacts(account.id), &(&1.notes == "Seen."))
-       end
-     end
- 
-@@ -1504,7 +1504,7 @@ defmodule Atlas.InboxTest do
- 
-         {:ok, %{account: %{id: id}}, assigns} ->
-           for email <- emails do
--            params = %{"account_id" => id, "email" => email, "full_name" => "Someone"}
-+            params = %{"account_id" => id, "email" => email, "full_name" => "Someone", "notes" => "Seen."}
-             assert elem(tools["upsert_contact"].(params, %{assigns: assigns}), 0) == :ok
-           end
- 
+ ingress-nginx:
+   controller:
++    # Rolled out controller by controller; values.yaml takes these pins once
++    # every one runs them.
++    image: &rebuiltIngressNginxImage
++      tag: v1.15.16-tuist.4
++      digest: sha256:f504a5605ce40dd82da3c3c9fa6cc9cbac123edf14e7b5d5ec12597976d6a0cf
++    admissionWebhooks:
++      patch:
++        image:
++          tag: v1.15.16-tuist.4
++          digest: sha256:ad6916279079f716a0519be15891df9652664172f0d9ea0302df1bc4c2e7f8e6
+     # Take the client address only from the PROXY header, which a client
+     # cannot write. See the staging overlay and the base http-snippet for
+     # why: with forwarded headers on, a direct client that sends
+@@ -77,6 +87,7 @@ ingress-nginx:
+ grpc-ingress-nginx:
+   enabled: true
+   controller:
++    image: *rebuiltIngressNginxImage
+     service:
+       annotations:
+         load-balancer.hetzner.cloud/location: fsn1
+@@ -89,6 +100,7 @@ kura-eu-west-ingress-nginx:
+ kura-ca-east-ingress-nginx:
+   enabled: true
+   controller:
++    image: *rebuiltIngressNginxImage
+     # ca-east runs on the OVH bare-metal box: the regional gateway runs on the
+     # box's host network so serving traffic hits the box NIC directly (OVH has no
+     # Hetzner LB). The DaemonSet binds
 ```
 
 ---
 
-### Incident Patch 3: `1270882f` (2026-12-24)
-**Commit Message**: fix(cli): refresh restored Cargo outputs so unchanged crates stay fresh
+### Incident Patch 3: `fa34bf4b` (2026-12-27)
+**Commit Message**: fix(infra): repair the metrics jobs on chosen rack Macs
 
-Cargo compares output timestamps with dependency timestamps. Refresh staged copies instead of inheriting the cache retention time, and check two unchanged builds after a warm restore.
+Two metrics jobs fail on a few rack Macs, and the installer reports
+success either way.
 
-Refs #15919
+macOS kills node_exporter at launch with OS_REASON_CODESIGNING on
+larch-runner-a02 and ber1-runner-b03, although the file on disk verifies.
+The installer overwrites the binary at the same inode without re-signing
+it, unlike the log shipper and host sensors installers. That cause is
+likely, not proven: the other Macs get the same overwrite and are fine.
 
-Amp-Thread-ID: https://ampcode.com/threads/T-01a2a93f-4345-7500-aa8d-3c6d2953d56c
+The host sensors job stopped on ber1-runner-b03, b05 and b06 during the
+host agent update of 16 December. On all three launchd refuses every start
+with EX_CONFIG and marks the job as needing a launch constraint update. The
+installer only restarts a job whose plist is unchanged, which never
+replaces that constraint, so register a refused job again.
 
-**File**: `cli/Sources/TuistCargoCommand/CargoCompilationCache.swift` (modified, +10/-0)
+Installer changes restart the host agent on every Mac, so
+rackFleet.metricsJobRepairHosts names the ones that take them first. It is
+temporary and goes away once both repairs are the default. Nobody is named
+here, which leaves every Mac's config unchanged. The hosts are named in a
+later commit, because the operator must know the flag before the 
+
+**File**: `infra/cluster-api-provider-tuist/cmd/manager/main.go` (modified, +5/-0)
 ```diff
-@@ -1,5 +1,12 @@
- import Foundation
- import TuistREAPI
-+#if canImport(Darwin)
-+    import Darwin
-+#elseif canImport(Glibc)
-+    import Glibc
-+#elseif canImport(Musl)
-+    import Musl
-+#endif
- 
- protocol CargoCacheAction {
-     var cacheVersion: String { get }
-@@ -473,6 +480,9 @@ struct CargoCompilationCache { // swiftlint:disable:this type_body_length
-             if file.path.hasSuffix(".d") {
-                 guard let restored = invocation.restoredOutput(try Data(contentsOf: temporary)) else { return false }
-                 try restored.write(to: temporary)
-+            } else {
-+                // Cargo compares outputs with their dependencies. A copy preserves the blob's older retention time.
-+                guard utimes(temporary.path, nil) == 0 else { return false }
-             }
-             if file
-                 .isExecutable { try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: temporary.path) }
+@@ -488,6 +488,10 @@ func main() {
+ 			rackHostActionsCacheStores[site] = store
+ 			return nil
+ 		})
++	var rackHostMetricsJobRepairHostsRaw string
++	flag.StringVar(&rackHostMetricsJobRepairHostsRaw, "rackhost-metrics-job-repair-hosts", "",
++		"Comma-separated RackHost names whose node_exporter is re-signed after install and whose refused host sensors job is re-registered. Empty names none. "+
++			"Flows from the chart's rackFleet.metricsJobRepairHosts.")
+ 	rackHostVMNetworkGuards := map[string]string{}
+ 	flag.Func("rackhost-vm-network-guard",
+ 		"<host>=<off|observe|enforce>: how the tart-kubelet of RackHost <host>, or * for every host not named, pins its VMs to their "+
+@@ -1113,6 +1117,7 @@ func main() {
+ 		ImageMirrorHosts:              parseCommaList(rackHostImageMirrorHostsRaw),
+ 		SiteImageMirrors:              rackHostSiteImageMirrors,
+ 		ActionsCacheStores:            rackHostActionsCacheStores,
++		MetricsJobRepairHosts:         parseCommaList(rackHostMetricsJobRepairHostsRaw),
+ 		VMNetworkGuards:               rackHostVMNetworkGuards,
+ 		DefaultGuestCapacity:          tartKubeletGuestCapacity,
+ 		TartKubeletBinarySHA:          binarySHA,
 ```
 
-**File**: `cli/Tests/Fixtures/CargoCache/recorded_e2e.sh` (modified, +10/-0)
+**File**: `infra/cluster-api-provider-tuist/controllers/macos/rack_node_cluster_test.go` (modified, +13/-0)
 ```diff
-@@ -83,6 +83,16 @@ expect warm hit "$APP"
- expect warm hit "$SCRIPT"
- expect "warm: the build-script run must be restored, not rerun" "$cold" "$STAMP"
+@@ -186,6 +186,19 @@ func TestVMNetworkGuardReachesOnlyTheHostsItNames(t *testing.T) {
+ 	}
+ }
  
-+# Keep the restored target. If base inherits its blob's timestamp, Cargo sees a newer build-script run and
-+# rebuilds base and app on every invocation, even though both compilations hit the cache (#15919).
-+for scenario in unchanged-1 unchanged-2; do
-+    (cd "$a" && "$BINARY" cargo build --offline --verbose) 2> "$ROOT/$scenario.log" || fail "$scenario: build failed"
-+    expect "$scenario: no recompilations" "" "$(compiled "$scenario")"
-+    for crate in macros base app; do
-+        logged "$scenario" "Fresh $crate v" || fail "$scenario: Cargo did not report $crate as fresh"
-+    done
-+done
++// Repairing the metrics jobs restarts only the hosts it names.
++func TestMetricsJobRepairDriftsOnlyTheHostsItNames(t *testing.T) {
++	before := &RackAppleSiliconMachineReconciler{DefaultGuestCapacity: 1}
++	r := &RackAppleSiliconMachineReconciler{MetricsJobRepairHosts: []string{"mini-01"}, DefaultGuestCapacity: 1}
++	for name, drifts := range map[string]bool{"mini-01": true, "mini-02": false} {
++		host := rackHost(name, func(*infrav1.RackHost) {})
++		changed := hostConfigHashFor(r.rackFleetConfig(host), hostSizing{}) != hostConfigHashFor(before.rackFleetConfig(host), hostSizing{})
++		if changed != drifts {
++			t.Errorf("%s drifts = %v, want %v", name, changed, drifts)
++		}
++	}
++}
 +
- printf '9\n' > "$a/value.txt"
- build_recorded "$a" macro-file
- expect macro-file "109 miss $cold" "$VALUE $BASE $STAMP"
+ func TestLendingDriftsTheHostOntoTheOtherCluster(t *testing.T) {
+ 	r := &RackAppleSiliconMachineReconciler{DefaultGuestCapacity: 1}
+ 	host := rackHost("mini-01")
 ```
 
-**File**: `cli/Tests/TuistCargoCommandTests/CargoCompilationCacheTests.swift` (modified, +23/-0)
+**File**: `infra/cluster-api-provider-tuist/controllers/macos/rackapplesiliconmachine_controller.go` (modified, +5/-0)
 ```diff
-@@ -201,6 +201,29 @@ struct CargoCompilationCacheTests {
-         #expect(used > old)
-     }
+@@ -122,6 +122,10 @@ type RackAppleSiliconMachineReconciler struct {
+ 	// one host can enforce before the others. A host it does not name is off.
+ 	VMNetworkGuards map[string]string
  
-+    @Test(.inTemporaryDirectory) func restoredOutputsAreAtLeastAsNewAsTheirDependencies() async throws {
-+        let fixture = try await fixture()
-+        let cache = try fixture.cache()
-+        try await cache.store(stdout: Data(), stderr: Data())
-+        // A recent blob keeps its retention timestamp even when Cargo just rebuilt a dependency.
-+        let recent = Date().addingTimeInterval(-600)
-+        for file in fixture.invocation.files where !file.hasSuffix(".d") {
-+            let digest = try REAPI.digest(Data(contentsOf: fixture.output.appendingPathComponent(file)))
-+            let blob = fixture.root.appendingPathComponent("cache/blobs/" + digest.hash)
-+            try FileManager.default.setAttributes([.modificationDate: recent], ofItemAtPath: blob.path)
-+        }
-+        try fixture.removeOutputs()
-+        let dependency = fixture.root.appendingPathComponent("dependency.rlib")
-+        try Data().write(to: dependency)
-+        let built = try #require(dependency.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate)
-+        #expect(try await cache.restoreLocally())
-+        for file in fixture.invocation.files {
-+            let output = fixture.output.appendingPathComponent(file)
-+            let restored = try #require(output.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate)
-+            #expect(restored >= built)
-+        }
-+    }
++	// MetricsJobRepairHosts are the RackHosts that get
++	// bootstrap.Config.RepairMetricsJobs ahead of the other hosts.
++	MetricsJobRepairHosts []string
 +
-     @Test(.inTemporaryDirectory) func cancelledRestorationDoesNotMaterializeOutputs() async throws {
-         let fixture = try await fixture()
-         let cache = try fixture.cache()
+ 	// DefaultGuestCapacity is the fleet-wide fallback for a Machine that does
+ 	// not set spec.guestCapacity.
+ 	DefaultGuestCapacity int
+@@ -1207,6 +1211,7 @@ func (r *RackAppleSiliconMachineReconciler) rackFleetConfig(host *infrav1.RackHo
+ 		cfg.ActionsCacheStoreURL = r.ActionsCacheStores[host.Spec.Location.Site]
+ 	}
+ 	cfg.VMNetworkGuard = vmNetworkGuard(r.VMNetworkGuards, host.Name)
++	cfg.RepairMetricsJobs = slices.Contains(r.MetricsJobRepairHosts, host.Name)
+ 	return cfg
+ }
+ 
+```
+
+**File**: `infra/helm/tuist/templates/capi-scaleway-applesilicon.yaml` (modified, +3/-0)
+```diff
+@@ -778,6 +778,9 @@ spec:
+             {{- end }}
+             {{- end }}
+             {{- end }}
++            {{- with .Values.rackFleet.metricsJobRepairHosts }}
++            - --rackhost-metrics-job-repair-hosts={{ join "," . }}
++            {{- end }}
+             {{- range $host, $mode := .Values.rackFleet.vmNetworkGuard }}
+             {{- /* YAML reads an unquoted off as false. */}}
+             - {{ printf "--rackhost-vm-network-guard=%s=%s" $host (ternary "off" (toString $mode) (eq (toString $mode) "false")) | quote }}
+```
+
+**File**: `infra/helm/tuist/values.yaml` (modified, +5/-0)
+```diff
+@@ -2512,6 +2512,11 @@ rackFleet:
+   vmNetworkGuard: {}
+   #   ber1-runner-b01: observe
+ 
++  # The rack Macs whose node_exporter is re-signed after install and whose host
++  # sensors job is registered again when launchd refuses to start it, by name.
++  # Temporary: once it holds on these, every Mac does it and this goes away.
++  metricsJobRepairHosts: []
++
+   sites: {}
+   #   larch:
+   #     nodeFleet: ""                  # default: <fleet name>-larch
+```
+
+**File**: `infra/macos-host-bootstrap/bootstrap.go` (modified, +16/-4)
+```diff
+@@ -484,6 +484,11 @@ type Config struct {
+ 	// Empty leaves it off.
+ 	VMNetworkGuard string
+ 
++	// RepairMetricsJobs re-signs node_exporter after installing it and
++	// re-registers a host sensors job launchd refuses to start. Temporary: it
++	// lets chosen rack hosts take the change before every host does.
++	RepairMetricsJobs bool
++
+ 	// HostSSHCAPublicKey is the public half of Tuist's host SSH CA
+ 	// (`ssh-ed25519 …`), whose private half only tuist-ops holds. Set, it
+ 	// lets the hidden tuist-diag user accept certificates for this host's
+@@ -939,7 +944,7 @@ func hostConfigMaterial(cfg Config) string {
+ 		{"launchd", renderTartKubeletLaunchdScript(cfg)},
+ 		{"launchd-plist", renderLaunchdPlist(cfg)},
+ 		{"tailscale", renderTailscaleScript(cfg)},
+-		{"node-exporter", renderNodeExporterScript()},
++		{"node-exporter", renderNodeExporterScript(cfg)},
+ 		{"tailnet-resolver", renderTailnetResolverScript()},
+ 		{"local-network-allowlist", renderLocalNetworkAllowlistScript()},
+ 		{"software-update-policy", renderSoftwareUpdatePolicyScript()},
+@@ -2841,7 +2846,7 @@ func installNodeExporter(ctx context.Context, client *ssh.Client, cfg Config) er
+ 	if len(cfg.NodeExporterBinary) == 0 || cfg.TailscaleAuthKey == "" {
+ 		return nil
+ 	}
+-	return RunCommandWithStdin(ctx, client, renderNodeExporterScript(), bytes.NewReader(cfg.NodeExporterBinary))
++	return RunCommandWithStdin(ctx, client, renderNodeExporterScript(cfg), bytes.NewReader(cfg.NodeExporterBinary))
+ }
+ 
+ // logShippingConfigured reports whether the CHART asked for host logs: the
+@@ -3267,15 +3272,22 @@ done
+ `
+ }
+ 
+-func renderNodeExporterScript() string {
++func renderNodeExporterScript(cfg Config) string {
++	resign := ""
++	if cfg.RepairMetricsJobs {
++		resign = `# Re-sign for the same reason as the log shipper: after an overwrite at the
++# same inode, the kernel can kill the next launch as OS_REASON_CODESIGNING.
++sudo codesign --force --sign - /usr/local/bin/node_exporter
++`
++	}
+ 	// The textfile collector serves the readings the host sensors job writes
+ 	// (host_sensors.go). The directory is created here, by the reader, because
+ 	// a missing directory is a scrape error on a host without that job.
+ 	return `set -euo pipefail
+ sudo mkdir -p /usr/local/bin ` + hostSensorsDir + `
+ sudo tee /usr/local/bin/node_exporter >/dev/null
+ sudo chmod 0755 /usr/local/bin/node_exporter
+-sudo tee /usr/local/bin/tuist-node-exporter-wrapper >/dev/null <<'WRAPPER'
++` + resign + `sudo tee /usr/local/bin/tuist-node-exporter-wrapper >/dev/null <<'WRAPPER'
+ #!/bin/sh
+ # Resolve the Mac mini's tailnet IPv4 fresh on every (re)start so
+ # Tailscale daemon restarts that re-allocate the address still leave
+```
+
+**File**: `infra/macos-host-bootstrap/host_sensors.go` (modified, +23/-5)
+```diff
+@@ -38,7 +38,7 @@ func installHostSensors(ctx context.Context, client *ssh.Client, cfg Config) err
+ 	if !hostSensorsEnabled(cfg) {
+ 		return RunCommand(ctx, client, renderHostSensorsUninstallScript())
+ 	}
+-	return RunCommandWithStdin(ctx, client, renderHostSensorsInstallScript(), bytes.NewReader(cfg.HostSensorsBinary))
++	return RunCommandWithStdin(ctx, client, renderHostSensorsInstallScript(cfg), bytes.NewReader(cfg.HostSensorsBinary))
+ }
+ 
+ // renderHostSensorsScript is the half HostConfigHash folds in: install when
+@@ -47,7 +47,7 @@ func renderHostSensorsScript(cfg Config) string {
+ 	if !hostSensorsConfigured(cfg) {
+ 		return renderHostSensorsUninstallScript()
+ 	}
+-	return renderHostSensorsInstallScript()
++	return renderHostSensorsInstallScript(cfg)
+ }
+ 
+ // renderHostSensorsUninstallScript removes the job, its last readings, which
+@@ -72,7 +72,25 @@ sudo rm -f %[3]s/host_sensors.prom %[3]s/disk_io_state.json
+ // The reload is the log shipper's: compare the plist and kickstart an
+ // unchanged job rather than re-registering it, because Background Task
+ // Management stops honouring a job that re-registers too often.
+-func renderHostSensorsInstallScript() string {
++func renderHostSensorsInstallScript(cfg Config) string {
++	repair := ""
++	if cfg.RepairMetricsJobs {
++		repair = `  # launchd can keep the launch constraint it recorded for the old binary and
++  # refuse every start with EX_CONFIG. Only registering the job again replaces
++  # it. "needs LWCR update" shows first; the 78 follows at a later start. The
++  # label can outlive the bootout for a moment, so try the bootstrap again.
++  sleep 2
++  case "$(sudo launchctl print system/` + hostSensorsLabel + ` 2>/dev/null)" in
++    *"last exit code = 78"*|*"needs LWCR update"*)
++      sudo launchctl bootout system "$PLIST" 2>/dev/null || true
++      for _ in 1 2 3 4 5; do
++        sudo launchctl bootstrap system "$PLIST" 2>/dev/null && break
++        sleep 1
++      done
++      ;;
++  esac
++`
++	}
+ 	return fmt.Sprintf(`set -euo pipefail
+ sudo mkdir -p /usr/local/bin %[3]s
+ sudo tee %[2]s >/dev/null
+@@ -106,12 +124,12 @@ HOSTSENSORS_PLIST
+ 
+ if cmp -s "$NEW" "$PLIST" && sudo launchctl print system/%[1]s >/dev/null 2>&1; then
+   sudo launchctl kickstart -k system/%[1]s 2>/dev/null || true
+-else
++%[4]selse
+   sudo cp "$NEW" "$PLIST"
+   sudo chown root:wheel "$PLIST"
+   sudo chmod 0644 "$PLIST"
+   sudo launchctl bootout system "$PLIST" 2>/dev/null || true
+   sudo launchctl bootstrap system "$PLIST" 2>/dev/null || true
+ fi
+-`, hostSensorsLabel, hostSensorsBinaryPath, hostSensorsDir)
++`, hostSensorsLabel, hostSensorsBinaryPath, hostSensorsDir, repair)
+ }
+```
+
+**File**: `infra/macos-host-bootstrap/host_sensors_test.go` (modified, +77/-1)
+```diff
+@@ -4,6 +4,7 @@ import (
+ 	"os"
+ 	"os/exec"
+ 	"path/filepath"
++	"slices"
+ 	"strings"
+ 	"testing"
+ )
+@@ -13,7 +14,7 @@ import (
+ // because it is the reader: a missing directory is a scrape error even on a
+ // host that runs no sensors job.
+ func TestRenderNodeExporterScript_ReadsTheHostSensorsTextfile(t *testing.T) {
+-	out := renderNodeExporterScript()
++	out := renderNodeExporterScript(Config{})
+ 	created := false
+ 	for _, line := range strings.Split(out, "\n") {
+ 		if strings.HasPrefix(line, "sudo mkdir -p ") && strings.Contains(line, " "+hostSensorsDir) {
+@@ -33,6 +34,22 @@ func TestRenderNodeExporterScript_ReadsTheHostSensorsTextfile(t *testing.T) {
+ 	}
+ }
+ 
++func TestRenderNodeExporterScript_SignsTheBinaryBeforeStartingIt(t *testing.T) {
++	out := renderNodeExporterScript(Config{RepairMetricsJobs: true})
++	last := -1
++	for _, step := range []string{
++		"sudo tee /usr/local/bin/node_exporter ",
++		"sudo codesign --force --sign - /usr/local/bin/node_exporter\n",
++		"sudo launchctl bootstrap system ",
++	} {
++		at := strings.Index(out, step)
++		if at <= last {
++			t.Fatalf("node_exporter script must run %q after the previous step\n%s", step, out)
++		}
++		last = at
++	}
++}
++
+ func TestHostSensorsEnabled_RequiresBinaryNodeExporterAndTailnet(t *testing.T) {
+ 	full := Config{
+ 		HostSensorsBinary:  []byte("sensors"),
+@@ -129,3 +146,62 @@ func TestHostConfigHash_ChangesWithHostSensors(t *testing.T) {
+ 		t.Fatal("HostConfigHash must change when the sensors binary is re-baked")
+ 	}
+ }
++
++// An unchanged job is only restarted, which never clears a launch constraint
++// launchd recorded for the old binary, so a refused job is registered again.
++func TestHostSensorsInstall_RegistersARefusedJobAgain(t *testing.T) {
++	const (
++		restart  = "launchctl kickstart"
++		remove   = "launchctl bootout"
++		register = "launchctl bootstrap"
++	)
++	for name, tc := range map[string]struct {
++		printed  string
++		repair   bool
++		failures string
++		want     []string
++	}{
++		"refused":                   {"last exit code = 78: EX_CONFIG", true, "0", []string{restart, remove, register}},
++		"refused at the next start": {"properties = needs LWCR update | has LWCR", true, "0", []string{restart, remove, register}},
++		"label still held":          {"last exit code = 78: EX_CONFIG", true, "2", []string{restart, remove, register, register, register}},
++		"never registers":           {"last exit code = 78: EX_CONFIG", true, "9", []string{restart, remove, register, register, register, register, register}},
++		"healthy":                   {"last exit code = 0", true, "0", []string{restart}},
++		"refused, not enabled":      {"last exit code = 78: EX_CONFIG", false, "0", []string{restart}},
++	} {
++		t.Run(name, func(t *testing.T) {
++			bin := t.TempDir()
++			calls := filepath.Join(bin, "calls")
++			for tool, body := range map[string]string{
++				"sudo": `echo "$1 $2" >>"$CALLS"
++case "$1 $2" in
++"launchctl print") echo "	$PRINTED" ;;
++"launchctl bootstrap") [ "$(grep -c "launchctl bootstrap" "$CALLS")" -gt "$FAILURES" ] ;;
++esac`,
++				"cmp":   "exit 0",
++				"sleep": "exit 0",
++			} {
++				if err := os.WriteFile(filepath.Join(bin, tool), []byte("#!/bin/sh\n"+body+"\n"), 0o755); err != nil {
++					t.Fatal(err)
++				}
++			}
++			cmd := exec.Command("bash", "-c", renderHostSensorsInstallScript(Config{RepairMetricsJobs: tc.repair}))
++			cmd.Env = append(os.Environ(), "PATH="+bin+":"+os.Getenv("PATH"), "CALLS="+calls, "PRINTED="+tc.printed, "FAILURES="+tc.failures)
++			if out, err := cmd.CombinedOutput(); err != nil {
++				t.Fatalf("install: %v\n%s", err, out)
++			}
++			logged, err := os.ReadFile(calls)
++			if err != nil {
++				t.Fatal(err)
++			}
++			var got []string
++			for _, call := range strings.Split(strings.TrimSpace(string(logged)), "\n") {
++				if call == restart || call == remove || call == register {
++					got = append(got, call)
++				}
++			}
++			if !slices.Equal(got, tc.want) {
++				t.Fatalf("launchctl calls = %v, want %v", got, tc.want)
++			}
++		})
++	}
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #15921** (closed): chore(l10n): update translations (@github-actions[bot])
+- **PR #15920** (2026-12-26): chore(l10n): update translations (@github-actions[bot])
 - **PR #15915** (2026-12-23): fix(cli): keep secrets out of session archives and run reports (4.221.x backport) (@pepicrft)
 - **PR #15913** (2026-12-23): fix(cli): accept module cache symlinks into later directories under /private roots (4.221.x backport) (@fortmarek)
 - **PR #15912** (2026-12-23): fix(cli): accept module cache symlinks into later directories under /private roots (4.220.x backport) (@fortmarek)
 - **PR #15909** (2026-12-23): fix(cli): compile project description helpers as a whole module (4.220.x backport) (@fortmarek)
-- **PR #15908** (2026-12-23): fix(cli): compile project description helpers as a whole module (4.221.x backport) (@fortmarek)
-- **PR #15907** (2026-12-22): fix(cli): deepen a pull request merge commit no remote ref reaches (4.221.x backport) (@esnunes)
 
 ---
 
@@ -974,34 +1181,44 @@ Amp-Thread-ID: https://ampcode.com/threads/T-01a2a93f-4345-7500-aa8d-3c6d2953d56
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. condukt): wait for the monitor in the control bridge owner test
+## X. server): delete the CLI session before saving an Orb prebuild's disks
 
 **RULE**:
-When implementing operations in `condukt/test/condukt/sandbox/network_policy/k8s/control_bridge_test.exs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tuist/tuist. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `server/lib/tuist/sandboxes/claude_code_snapshots.ex`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tuist/tuist. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `281e4d12`: condukt): wait for the monitor in the control bridge owner test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f1942fae`: server): delete the CLI session before saving an Orb prebuild's disks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Elixir data structures, boundary deserialization, API parsing, or resource lifecycles matching `condukt/test/condukt/sandbox/network_policy/k8s/control_bridge_test.exs`.
+Subsystems managing Elixir data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/lib/tuist/sandboxes/claude_code_snapshots.ex`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```elixir
 // Verified production-grade fix pattern:
-      # Signals from different senders are unordered: without this round trip
-      # the bridge can see its owner's death and exit before our monitor
-      # reaches it, which reports `:noproc` instead of the exit reason.
-      _ = :sys.get_state(pid)
+  saved. An Orb prebuild's script gets the same grant, and its build deletes
+  that session too: any member's Linux sandbox for the repository boots from
+  its disks.
+  # the script. An Orb prebuild's script gets the CI preset on the account's
+  # cache, and any member's Linux sandbox for the repository boots from its
+  # disks (`Tuist.Sandboxes.Query`), so the build then deletes the session the
+  # CLI stored from it, whose token outlives the build, as a Mac build does.
+  # A cleanup that fails fails the build, which saves nothing.
+  status=0
+  runuser -u #{@user} -- /bin/bash -c 'exec > >(tee "$HOME/.claude-code-setup.log") 2>&1; exec /bin/bash -l -c "$1" setup' sh "$script" || status=$?
+  runuser -u #{@user} -- /bin/bash -l -c 'rm -rf "${XDG_CONFIG_HOME:-$HOME/.config}/tuist/credentials"'
+  exit "$status"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```elixir
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  saved.
+  # the script.
+  exec runuser -u #{@user} -- /bin/bash -c 'exec > >(tee "$HOME/.claude-code-setup.log") 2>&1; exec /bin/bash -l -c "$1" setup' sh "$script"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `281e4d12` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f1942fae` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

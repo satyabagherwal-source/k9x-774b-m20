@@ -1665,8 +1665,8 @@
     "sourceUrl": "https://huggingface.co/nvidia/Qwen3.8-Flash-Next-FP4-Local",
     "sourceVersion": "hf-nvidia-qwen3.8-flash-next-fp4-local",
     "license": "Open-Source",
-    "contentHash": "9347cd1fc7fd04d3ae4b8f577a11b62af5782947500d6cfc7e7cda09af3d2030",
-    "lastHarvestedAt": "2026-12-25T05:29:59.120Z",
+    "contentHash": "b4f0d2ab14f4477425efdb89265a5fdada42f1bef56070e6e0e6b13cb13d3920",
+    "lastHarvestedAt": "2026-12-28T05:54:15.678Z",
     "learningId": "learn-huggingface-nvidia-qwen3-8-flash-next-fp4-local"
   },
   "hf-openmoss-team-moss-image-base": {
@@ -7433,10 +7433,10 @@
     "repository": "lancedb/lancedb",
     "platform": "github",
     "sourceUrl": "https://github.com/lancedb/lancedb",
-    "sourceVersion": "18da38d3",
+    "sourceVersion": "4eb6f5b3",
     "license": "Apache-2.0",
-    "contentHash": "6c3747afb9777832ab85bc478858eb905573028f3772ad8a742ebdeb978c24d5",
-    "lastHarvestedAt": "2026-12-26T16:25:30.392Z",
+    "contentHash": "1b43fd9455993178e730e14041ee341c3e271abf2ecf1f5198c26fae4e09472d",
+    "lastHarvestedAt": "2026-12-28T05:54:33.456Z",
     "learningId": "learn-github-lancedb-lancedb"
   },
   "agent-of-empires-agent-of-empires": {
@@ -12453,10 +12453,10 @@
     "repository": "tuist/tuist",
     "platform": "github",
     "sourceUrl": "https://github.com/tuist/tuist",
-    "sourceVersion": "742fd81c",
+    "sourceVersion": "695a495a",
     "license": "NOASSERTION",
-    "contentHash": "4caaa09caf83749cf8f8c5dee6e060e7c7991607102792a86edfb4f1304089fe",
-    "lastHarvestedAt": "2026-12-25T07:14:07.659Z",
+    "contentHash": "2680b0aadd748196dfbf026c6b6df0ede1590835c56674f69ca9a71d9d1f59b6",
+    "lastHarvestedAt": "2026-12-28T05:54:21.820Z",
     "learningId": "learn-github-tuist-tuist"
   },
   "mixelpixx-kicad-mcp-server": {

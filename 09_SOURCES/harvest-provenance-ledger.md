@@ -22370,3 +22370,6 @@ Every entry in this ledger must capture:
 | `learn-github-parthjadhav-app-store-screenshots` | `https://github.com/ParthJadhav/app-store-screenshots` | `fb99fbe0` | Multi-dimensional audit evidence | 2026-12-28T05:36:50.679Z |
 | `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `807004d3` | Multi-dimensional audit evidence | 2026-12-28T05:36:54.283Z |
 | `learn-github-karmada-io-karmada` | `https://github.com/karmada-io/karmada` | `38710e8d` | Multi-dimensional audit evidence | 2026-12-28T05:36:54.503Z |
+| `learn-huggingface-nvidia-qwen3-8-flash-next-fp4-local` | `https://huggingface.co/nvidia/Qwen3.8-Flash-Next-FP4-Local` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-28T05:54:15.678Z |
+| `learn-github-tuist-tuist` | `https://github.com/tuist/tuist` | `695a495a` | Multi-dimensional audit evidence | 2026-12-28T05:54:21.820Z |
+| `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `4eb6f5b3` | Multi-dimensional audit evidence | 2026-12-28T05:54:33.456Z |

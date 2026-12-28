@@ -22337,3 +22337,6 @@
 | `CYCLE-20261228-HHBL` | `2026-12-28T05:36:50.673Z` | `ParthJadhav/app-store-screenshots` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16238` | Yes (`1a703c8a...`) |
 | `CYCLE-20261228-HK3P` | `2026-12-28T05:36:54.277Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16239` | Yes (`1c48b17f...`) |
 | `CYCLE-20261228-HK9U` | `2026-12-28T05:36:54.498Z` | `karmada-io/karmada` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16239` | Yes (`f5095398...`) |
+| `CYCLE-20261228-3VNA` | `2026-12-28T05:54:15.670Z` | `nvidia/Qwen3.8-Flash-Next-FP4-Local` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-qwen3.8-flash-next-fp4-local-learnings.md` | Yes (`b4f0d2ab...`) |
+| `CYCLE-20261228-40DX` | `2026-12-28T05:54:21.813Z` | `tuist/tuist` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16240` | Yes (`2680b0aa...`) |
+| `CYCLE-20261228-49D4` | `2026-12-28T05:54:33.448Z` | `lancedb/lancedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16241` | Yes (`1b43fd94...`) |

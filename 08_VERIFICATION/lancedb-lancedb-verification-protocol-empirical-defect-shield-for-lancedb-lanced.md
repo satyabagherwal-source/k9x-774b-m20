@@ -4,22 +4,22 @@
 {
   "source_repository": "lancedb/lancedb",
   "source_url": "https://github.com/lancedb/lancedb",
-  "source_version": "18da38d3",
+  "source_version": "4eb6f5b3",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-26T16:25:30.814Z",
+  "timestamp": "2026-12-28T05:54:33.982Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-lancedb-lancedb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [lancedb/lancedb](https://github.com/lancedb/lancedb) (Revision: `18da38d3`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-26T16:25:30.814Z`  
+> **Provenance**: Harvested from [lancedb/lancedb](https://github.com/lancedb/lancedb) (Revision: `4eb6f5b3`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-28T05:54:33.982Z`  
 > **Learning ID**: `learn-github-lancedb-lancedb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `lancedb/lancedb` (Commit: `18da38d3`)
+- **Target Repository**: `lancedb/lancedb` (Commit: `4eb6f5b3`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lancedb-lancedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lancedb/lancedb](https://github.com/lancedb/lancedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T16:25:28.339Z  
+> **Harvest Timestamp**: 2026-12-28T05:54:30.940Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Developer-friendly OSS embedded retrieval library for multimodal AI. Search More; Manage Less.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12149 stars
+- **Stars / Engagement**: 12161 stars
 
 ---
 
@@ -1690,11 +1690,11 @@ pub fn validate_function_error_classification(json: &str) -> pyo3::PyResult<()> 
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7476** (2026-12-26): **fix(python): write string and binary view columns on PyArrow 16 and 17**
-  *Symptoms*: ## Summary  On PyArrow 16 and 17, writing a string or binary view column fails when LanceDB has to cast it to the table's type. `pa.table()` gives such columns for a Polars frame:  ```python import lancedb import polars as pl import pyarrow as pa  data = pa.table(pl.DataFrame({"id": [1, 2], "text": ["hello", None]})) schema = pa.schema([("id", pa.int64()), ("text", pa.string())])  db = lancedb.connect("memory://") table = db.create_table("t", data, schema=schema) print(table.to_arrow()["text"].to_pylist()) # Before: RuntimeError wrapping pyarrow.lib.ArrowNotImplementedError: #         Unsupported cast from string_view to utf8 # After:  ['hello', None] ```  These PyArrow versions have view types but can't cast them. The same error came from `merge_insert`, from `add` with an embedding function or with `on_bad_vectors` set to `"fill"` or `"null"`, and from blob columns. Only top-level JSON columns had a workaround.  ## Fix  All of these writes share one cast step, which already retries a batch when a value does not fit. It now also retries when PyArrow lacks the cast and the batch has a view to replace. The retry first replaces views with `large_string` or `large_binary`, which every supported PyArrow version can cast. It also does this inside structs, lists, maps and dictionaries. The JSON workaround is no longer needed and is removed.  Newer PyArrow versions still lack a few operations on views. Four kinds of write failed on PyArrow 27 too and now work:  - a string view to a 
+- **Issue #7659** (2026-12-27): **fix: pin identity permutations to the table version at creation**
+  *Symptoms*: ## Problem  An identity permutation could cache the row count before a delete and read the table after it. Deleting 50 rows from a 128-row table left the permutation length at 128, but an offset read returned only 78 rows. A DataLoader could silently omit training rows.  ## Changes  - Pin the selected table version before counting rows, and use that snapshot for reads in storage order. - Keep the same version when workers reopen the permutation, including when a connection factory reopens the table by name. - Document the version pin for range reads and DataLoader workers.  ## Behavior  - An existing identity permutation keeps the table version it was created with. Create a new permutation from the updated table to see later edits. - If cleanup removes the pinned version, reads fail with an error.  ## Validation  - Reproduced the short read before the fix. The regression covers deletes, updates, appends, and contiguous range reads. - Verified already checked-out tables, MultiSource, fork and spawn workers, pickle round trips, and versioned count and query requests. All tests involving remote tables used a mock server. - Passed 177 Rust permutation tests and 267 Python tests. The Python run skipped one server-request-count variant and deselected a null-vector test that fails on the base branch too.  ## Follow-up  Verify snapshot identity when a table is dropped and recreated with the same version number. 
 
-- **Issue #7473** (2026-12-26): **fix(python): package globals that a class attribute is named after**
-  *Symptoms*: Fixes #7472  The packager took the name for a local one, because the class assigns it. It now also looks for names that a class body reads before it assigns them.  505 tests passed locally. 
+- **Issue #7658** (2026-12-27): **fix(python): accept quoted blob paths in StreamingDataset**
+  *Symptoms*: ## Problem  `StreamingDataset(blob_columns=...)` rejected quoted nested paths such as `` `photo data`.image ``, even when `Table.fetch_blobs` accepted the path. Paths with a literal dot or backtick in a field name need quoting to identify the field.  ## Why it matters  Training loaders need to fetch bytes from nested blob columns without changing the table schema or fetching each row in the transform.  ## What changed  Validate blob paths against the schema using the Lance field-path parser. Both permutation and block reads pass the caller's spelling to the fetch APIs and preserve it in the output. Two spellings of the same path each return bytes under their own name. Unknown paths list the available blob columns.  ## How it was tested  The regression tests reproduced the failure on the original implementation. The reviewed revision passed all 234 streaming blob tests and 10 focused projection tests. The remote mock checks the exact request spelling for both quoted and unquoted paths, including whole blobs and byte ranges. Python formatting and lint passed.  ## Future work  Add integration coverage for quoted nested blob fetches on a live remote table. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1711,794 +1711,799 @@ pub fn validate_function_error_classification(json: &str) -> pyo3::PyResult<()> 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `31c136ff` (2026-12-26)
-**Commit Message**: fix(python): preserve query result errors on exit and base exceptions (#7439)
+### Incident Patch 1: `f85006af` (2026-12-27)
+**Commit Message**: fix(python): support unsigned training columns on older PyTorch (#7656)
 
-Follow-up to #5987 and #6288.
+## Problem
 
-## Summary
+Permutations can return `_rowid` and user columns as unsigned Arrow
+integers. PyTorch 2.2 rejects `uint16`, `uint32`, and `uint64` arrays,
+so loading a batch fails even when every value fits in the corresponding
+signed type. A cast that overflowed could change the row IDs and labels
+passed to a training job.
 
-This PR closes two remaining error-lifecycle gaps in Python
-`AsyncQueryResult` and `QueryResult` (affecting `to_result()`
-context-manager usage and `to_page()`) and removes dead batched-lookup
-code left in `LanceHybridQueryBuilder._distance_indices` after #6288.
+## Changes
 
-## Root Cause and Public Entrypoint Repro
+- When PyTorch lacks the requested unsigned dtype, check the values
+before exposing them as a same-width signed tensor. An out-of-range
+column raises an error naming the column and the minimum PyTorch
+version.
+- Keep native unsigned dtypes when PyTorch supports them. Stacked
+formats follow PyTorch's numeric promotion rules, and each format keeps
+its existing null behavior.
 
-1. **Context-manager exit masking primary errors
-(`AsyncQueryResult.__aexit__` and `QueryResult.__exit__`)**:
-PR #5987 suppressed ordinary `Exception` failures from `close()` inside
-`AsyncQueryResult.__anext__` and `QueryResult.__next__`, so a primary
-read error propagates out of iteration. However, `__aexit__` and
-`__exit__` called `close()` unconditionally without checking whether an
-exception was already propagating (`exc_type is not None`). Under the
-documented context-manager pattern (`async with await query.to_result()
-as r:` / `with query.to_result() as r:`) and in `to_page()` (which wraps
-iteration in `async with` / `with`), `__aexit__` / `__exit__`
-immediately called `close()` again and let a cleanup `Exception` replace
-the primary read error or block-
+## Testing
 
-**File**: `python/python/lancedb/query.py` (modified, +2/-26)
+- Reproduced the `_rowid` failure with PyTorch 2.2.2. All 39 focused
+`test_torch.py` cases passed on each of PyTorch 2.2.2 and 2.11.0 with a
+source-built SDK.
+- Regression tests cover all three unsigned widths at their signed
+boundaries, nulls, row IDs mixed with floating-point columns, and the
+four Permutation Torch formats.
+- A separate nullable-vector fixture fails during table creation on main
+an
+
+**File**: `python/python/lancedb/permutation.py` (modified, +4/-0)
 ```diff
-@@ -6496,28 +6496,6 @@ def _finish_hybrid_results(
-             )
-         return self._apply_arrow_blob_mode(results, blob_mode, blob_sources)
+@@ -2323,6 +2323,10 @@ def with_format(
+         columns. If a null integer would promote the row to float64 and lose
+         precision in a scalar integer column, use "arrow" for exact values.
  
--    @staticmethod
--    def _distance_indices(
--        original_row_ids: pa.ChunkedArray,
--        original_query_indices: Optional[pa.ChunkedArray],
--        results: pa.Table,
--    ):
--        if original_query_indices is None or "query_index" not in results.column_names:
--            return pc.index_in(results["_rowid"], original_row_ids, skip_nulls=True)
--
--        # A row can have a different distance to each vector in a batch.
--        positions: dict[tuple[Any, Any], int] = {}
--        for i, key in enumerate(
--            zip(original_row_ids.to_pylist(), original_query_indices.to_pylist())
--        ):
--            if key[0] is not None and key[1] is not None:
--                positions.setdefault(key, i)
--
--        result_keys = zip(
--            results["_rowid"].to_pylist(), results["query_index"].to_pylist()
--        )
--        return pa.array([positions.get(key) for key in result_keys], pa.int64())
--
-     @staticmethod
-     def _combine_hybrid_results(
-         fts_results: pa.Table,
-@@ -6655,10 +6633,8 @@ def _combine_single_hybrid_results(
-             and original_distance_row_ids is not None
-         ):
-             # restore the original distances
--            indices = LanceHybridQueryBuilder._distance_indices(
--                original_distance_row_ids,
--                None,
--                results,
-+            indices = pc.index_in(
-+                results["_rowid"], original_distance_row_ids, skip_nulls=True
-             )
-             original_distances = pc.take(original_distances, indices)
-             distance_i = results.column_names.index("_distance")
++        PyTorch versions before 2.3 use the corresponding signed integer dtype
++        for uint16, uint32, or uint64 tensors when every value fits. Larger
++        values require PyTorch 2.3 or newer.
++
+         ``lance.bfloat16`` values become ``torch.bfloat16`` tensors when the
+         leaf field is ``fixed_size_binary[2]`` and carries the
+         ``ARROW:extension:name`` metadata value ``lance.bfloat16``. Unmarked
 ```
 
-**File**: `python/python/lancedb/query_result.py` (modified, +25/-15)
+**File**: `python/python/lancedb/util.py` (modified, +12/-0)
 ```diff
-@@ -138,24 +138,22 @@ async def __anext__(self) -> pa.RecordBatch:
-                 TotalHits(*hits) if hits else None,
-                 next_page_token=next_page_token,
-             )
--        except asyncio.CancelledError:
-+        except BaseException as error:
-             if self._failure is None:
--                self._failure = MetadataCancelled("Query result was closed before EOF")
-+                if isinstance(error, asyncio.CancelledError):
-+                    self._failure = MetadataCancelled(
-+                        "Query result was closed before EOF"
-+                    )
-+                else:
-+                    self._failure = error
-             self._reading = False
-             try:
-                 await self.close()
-             except Exception:
-                 pass
-+            if isinstance(error, Exception):
-+                raise self._failure
-             raise
--        except Exception as error:
--            if self._failure is None:
--                self._failure = error
--            self._reading = False
--            try:
--                await self.close()
--            except Exception:
--                pass
--            raise self._failure
-         finally:
-             self._reading = False
-         raise StopAsyncIteration
-@@ -196,8 +194,14 @@ async def close(self) -> None:
-     async def __aenter__(self):
-         return self
- 
--    async def __aexit__(self, *exc):
--        await self.close()
-+    async def __aexit__(self, exc_type, exc_val, exc_tb):
-+        if exc_type is not None:
-+            try:
-+                await self.close()
-+            except Exception:
-+                pass
-+        else:
-+            await self.close()
- 
- 
- class QueryResult:
-@@ -275,5 +279,11 @@ def close(self) -> None:
-     def __enter__(self):
-         return self
- 
--    def __exit__(self, *exc):
--        self.close()
-+    def __exit__(self, exc_type, exc_val, exc_tb):
-+        if exc_type is not None:
-+            try:
-+                self.close()
-+            except Exception:
-+                pass
-+        else:
-+            self.close()
-```
-
-**File**: `python/python/tests/test_query_result_close_errors.py` (modified, +391/-7)
-```diff
-@@ -5,9 +5,11 @@
- 
- import asyncio
- 
-+import lancedb
- import pyarrow as pa
- import pytest
- 
-+from lancedb.arrow import AsyncRecordBatchReader
- from lancedb.exceptions import MetadataCancelled
- from lancedb.query_result import AsyncQueryResult, QueryResult
- 
-@@ -56,24 +58,37 @@ async def close(self) -> None:
- 
- 
- class _FailingLegacyReader:
--    def __init__(self, next_error: BaseException):
-+    def __init__(
-+        self,
-+        next_error: BaseException,
-+        close_error: BaseException | None = None,
-+    ):
-         self._next_error = next_error
-+        self._close_error = close_error
-         self.schema = pa.schema([("id", pa.int64())])
-+        self.close_calls = 0
- 
-     def __aiter__(self):
-         return self
- 
-     async def __anext__(self) -> pa.RecordBatch:
-         raise self._next_error
- 
-+    async def _close(self) -> None:
-+        self.close_calls += 1
-+        if self._close_error is not None:
-+            raise self._close_error
-+
- 
- class _FailingSyncReader:
-     def __init__(
-         self,
-         *,
--        next_error: BaseException,
--        close_error: BaseException,
-+        batches: list[pa.RecordBatch] | None = None,
-+        next_error: BaseException | None = None,
-+        close_error: BaseException | None = None,
-     ):
-+        self._batches = list(batches or [])
-         self._next_error = next_error
-         self._close_error = close_error
-         self.schema = pa.schema([("id", pa.int64())])
-@@ -83,11 +98,16 @@ def __iter__(self):
-         return self
- 
-     def __next__(self) -> pa.RecordBatch:
--        raise self._next_error
-+        if self._batches:
-+            return self._batches.pop(0)
-+        if self._next_error is not None:
-+            raise self._next_error
-+        raise StopIteration
- 
-     def close(self) -> None:
-         self.close_calls += 1
--        raise self._close_error
-+        if self._close_error is not None:
-+            raise self._close_error
- 
- 
- @pytest.mark.asyncio
-@@ -294,8 +314,6 @@ def test_sync_query_result_over_async_preserves_primary_error_when_close_fails()
- @pytest.mark.asyncio
- @pytest.mark.parametrize("during_read", [False, True])
- async def test_async_query_result_closes_legacy_generator(during_read):
--    from lancedb.arrow import AsyncRecordBatchReader
--
-     batch = pa.record_batch({"id": [1]})
-     started = asyncio.Event()
-     unblock = asyncio.Event()
-@@ -330,3 +348,369 @@ async def batches():
-     with pytest.raises(MetadataCancelled):
-         await anext(result)
-     await result.close()
-+
-+
-+@pytest.mark.asyncio
-+async def test_async_query_result_aexit_preserves_primary_read_error_when_close_fails():
-+    primary = RuntimeError("native read failed")
-+    native = _FailingNativeResult(
-+        next_error=primary,
-+        close_error=OSError("native close failed"),
-+    )
-+    result = AsyncQueryResult(native)  # type: ignore[arg-type]
-+
-+    with pytest.raises(RuntimeError, match="native read failed") as exc_info:
-+        async with result as r:
-+            async for _ in r:
-+                pass
-+
-+    assert exc_info.value is primary
-+    assert native.close_calls == 2
-+    with pytest.raises(RuntimeError, match="native read failed") as meta_exc:
-+        result.metadata()
-+    assert meta_exc.value is primary
-+
-+
-+@pytest.mark.asyncio
-+@pytest.mark.parametrize("backend", ["native", "legacy_generator"])
-+async def test_async_query_result_aexit_preserves_body_error_when_close_fails(
-+    backend: str,
-+):
-+    batch = pa.record_batch({"id": [1]})
-+    body_error = ValueError("body failed")
-+    close_called = False
-+    native: _FailingNativeResult | None = None
-+
-+    if backend == "native":
-+        native = _FailingNativeResult(
-+            batches=[batch],
-+            close_error=OSError("native body close failed"),
-+        )
-+        result = AsyncQueryResult(native)  # type: ignore[arg-type]
-+    else:
-+
-+        async def failing_close_gen():
-+            nonlocal close_called
-+            try:
-+                yield batch
-+                yield batch
-+            finally:
-+                close_called = True
-+                raise OSError("generator aclose failed")
-+
-+        reader = AsyncRecordBatchReader._from_batches(batch.schema, failing_close_gen())
-+        result = AsyncQueryResult(None, reader)
-+
-+    with pytest.raises(ValueError, match="body failed") as exc_info:
-+        async with result as r:
-+            assert await anext(r) == batch
-+            raise body_error
-+
-+    assert exc_info.value is body_error
-+    if native is not None:
-+        assert native.close_calls == 1
-+    else:
-+        assert close_called
-+    with pytest.raises(MetadataCancelled):
-+        result.metadata()
-+
-+
-+@pytest.mark.asyncio
-+async def test_async_query_result_aexit_propagates_close_error_on_normal_exit():
-+    close_error = OSError("normal async exit close failed")
-+    native = _FailingNativeResult(
-+        batches=[pa.record_batch({"id": [1]})],
-+        close_error=close_error,
-+    )
-+    
-```
-
----
-
-### Incident Patch 2: `c7ded3b4` (2026-12-26)
-**Commit Message**: fix(python): skip starting embedding executor on tables without embeddings (#7460)
-
-Follow-up to #6123.
-
-## Summary
-
-Avoids eagerly starting the global `lancedb-embedding` thread pool in
-`AsyncTable.search` and `AsyncTable.embedding_functions` when a table
-has no embedding functions configured:
-
-- **Root cause**: `AsyncTable.search` unconditionally submitted
-`resolve_embedding` to `embedding_executor()` even when no column
-matched an embedding config and the embedding cache was empty.
-`AsyncTable.embedding_functions` only checked `if not schema.metadata`,
-starting `embedding_executor()` whenever a table carried non-embedding
-metadata or empty `embedding_functions` metadata.
-- **Fix**: Return `{}` early in `AsyncTable.embedding_functions` when
-`_parse_embedding_function_metadata(schema.metadata)` is empty. On
-`_EmbeddingFunctionCache`, add `is_empty_if_unlocked()`, which acquires
-`self._lock` nonblocking and returns `True` only when the lock is
-immediately free and `self._entries` is empty. In `AsyncTable.search`,
-skip `run_in_executor(embedding_executor(), resolve_embedding)` when
-`matched is None and
-self._embedding_function_cache.is_empty_if_unlocked()`, falling back to
-executor-
-
-**File**: `python/python/lancedb/table.py` (modified, +24/-7)
-```diff
-@@ -2502,6 +2502,15 @@ def retain(self, vector_columns: Iterable[str]) -> None:
-             for column in [c for c in self._entries if c not in keep]:
-                 del self._entries[column]
- 
-+    def is_empty_if_unlocked(self) -> bool:
-+        """Return True only when the lock is free and no entries are cached."""
-+        if not self._lock.acquire(blocking=False):
-+            return False
-+        try:
-+            return not self._entries
-+        finally:
-+            self._lock.release()
-+
- 
- async def _prepare_add_data(
-     data: DATA,
-@@ -12299,7 +12308,7 @@ async def embedding_functions(self) -> Dict[str, EmbeddingFunctionConfig]:
-             or empty dict if not configured.
-         """
-         schema = await self.schema()
--        if not schema.metadata:
-+        if not _parse_embedding_function_metadata(schema.metadata):
-             return {}
-         registry = EmbeddingFunctionRegistry.get_instance()
-         return await asyncio.get_running_loop().run_in_executor(
-@@ -13477,12 +13486,20 @@ def resolve_embedding() -> Optional[EmbeddingFunctionConfig]:
-                     function=function,
-                 )
- 
--            loop = asyncio.get_running_loop()
--            # Restoring embedding functions (and pruning the shared cache) can
--            # wait on the cache lock while another search or write loads
--            # weights, so run both on the dedicated embedding executor instead
--            # of blocking the event loop.
--            func = await loop.run_in_executor(embedding_executor(), resolve_embedding)
-+            if (
-+                matched is None
-+                and self._embedding_function_cache.is_empty_if_unlocked()
-+            ):
-+                func = None
-+            else:
-+                loop = asyncio.get_running_loop()
-+                # Restoring embedding functions (and pruning the shared cache) can
-+                # wait on the cache lock while another search or write loads
-+                # weights, so run both on the dedicated embedding executor instead
-+                # of blocking the event loop.
-+                func = await loop.run_in_executor(
-+                    embedding_executor(), resolve_embedding
+@@ -1579,6 +1579,18 @@ def _leaf_to_tensor(array: pa.Array, field: pa.Field, torch, column_name: str):
+                 f"Cannot convert column `{column_name}` of type {data_type} to a "
+                 f"torch tensor without copying: {err}"
+             ) from err
++        if pa.types.is_unsigned_integer(data_type) and not hasattr(
++            torch, numpy_values.dtype.name
++        ):
++            signed_dtype = np.dtype(f"int{data_type.bit_width}")
++            # Within the signed range, both dtypes have the same bit pattern.
++            if int(numpy_values.max(initial=0)) > np.iinfo(signed_dtype).max:
++                raise ValueError(
++                    f"Column `{column_name}` contains {data_type} values outside "
++                    f"the {signed_dtype} range. PyTorch 2.3 or newer is required "
++                    f"to convert these values to a {data_type} tensor."
 +                )
-             if func is None and query_type != "auto":
-                 error = ValueError(
-                     f"Column '{vector_column_name}' has no registered "
++            numpy_values = numpy_values.view(signed_dtype)
+         try:
+             with warnings.catch_warnings():
+                 warnings.filterwarnings(
 ```
 
-**File**: `python/python/tests/test_table.py` (modified, +116/-0)
+**File**: `python/python/tests/test_torch.py` (modified, +81/-1)
 ```diff
-@@ -12457,6 +12457,122 @@ class Schema(LanceModel):
-     assert init_threads[0][1].startswith("lancedb-embedding")
+@@ -562,6 +562,86 @@ def test_remote_permutation_dataloader_fork_workers():
+             handle.join()
  
  
-+@pytest.mark.asyncio
-+async def test_async_search_and_embedding_functions_skip_executor_without_embeddings(
-+    tmp_path,
++def test_permutation_torch_dict_unsigned_row_ids(mem_db):
++    table = mem_db.create_table("row_ids", pa.table({"value": range(8)}))
++    permutation = Permutation.identity(table).select_columns(["_rowid"])
++    expected = permutation.with_format("arrow").take_offsets([2, 5])["_rowid"]
++    result = permutation.with_format("torch_dict").take_offsets([2, 5])["_rowid"]
++    assert result.dtype == getattr(torch, "uint64", torch.int64)
++    assert result.tolist() == expected.to_pylist()
++
++
++@pytest.mark.parametrize("bits", [16, 32, 64])
++@pytest.mark.parametrize(
++    "format_name", ["torch", "torch_dict", "torch_col", "torch_row"]
++)
++@pytest.mark.parametrize("legacy_torch", [False, True])
++def test_permutation_torch_unsigned_columns(
++    mem_db, monkeypatch, bits, format_name, legacy_torch
 +):
-+    from lancedb import background_loop
++    unsigned_name = f"uint{bits}"
++    if legacy_torch:
++        monkeypatch.delattr(torch, unsigned_name, raising=False)
++    unsigned_dtype = getattr(torch, unsigned_name, None)
++    expected_dtype = unsigned_dtype or getattr(torch, f"int{bits}")
++    signed_max = (1 << (bits - 1)) - 1
++    values = pa.array(
++        [0, signed_max, signed_max + 1, None], type=pa.type_for_alias(unsigned_name)
++    )
++    table = mem_db.create_table("unsigned_values", pa.table({"value": values}))
++    permutation = Permutation.identity(table).with_format(format_name)
 +
-+    db = None
-+    try:
-+        background_loop.reset_background_loop()
-+        db = await lancedb.connect_async(tmp_path)
-+        tbl = await db.create_table(
-+            "no_emb",
-+            pa.table(
-+                {
-+                    "id": [1],
-+                    "text": ["hello"],
-+                    "vector": pa.array([[1.0, 2.0]], type=pa.list_(pa.float32(), 2)),
-+                },
-+                schema=pa.schema(
-+                    [
-+                        pa.field("id", pa.int64()),
-+                        pa.field("text", pa.string()),
-+                        pa.field("vector", pa.list_(pa.float32(), 2)),
-+                    ],
-+                    metadata={b"custom_meta": b"yes"},
-+                ),
-+            ),
-+        )
-+        empty_emb_tbl = await db.create_table(
-+            "empty_emb",
-+            pa.table(
-+                {"id": [1]},
-+                schema=pa.schema(
-+                    [pa.field("id", pa.int64())],
-+                    metadata={b"embedding_functions": b"[]"},
-+                ),
-+            ),
-+        )
-+        assert background_loop._EMBEDDING_EXECUTOR is None
++    offsets = [0, 1]
++    expected = [0, signed_max]
++    if unsigned_dtype is not None:
++        offsets.append(2)
++        expected.append(signed_max + 1)
++    else:
++        with pytest.raises(ValueError, match=r"`value`.*PyTorch 2\.3 or newer"):
++            permutation.take_offsets([0, 2])
 +
-+        await tbl.search("hello", query_type="auto", vector_column_name="vector")
-+        assert background_loop._EMBEDDING_EXECUTOR is None
++    batch = permutation.take_offsets(offsets)
++    if format_name == "torch":
++        tensor = torch.stack([row["value"] for row in batch])
++    elif format_name == "torch_dict":
++        tensor = batch["value"]
++    elif format_name == "torch_col":
++        tensor = batch[0]
++    else:
++        tensor = torch.cat(batch)
++    assert tensor.dtype == expected_dtype
++    assert tensor.tolist() == expected
 +
-+        with pytest.raises(ValueError, match="no registered embedding function"):
-+            await tbl.search("hello", query_type="vector", vector_column_name="vector")
-+        assert background_loop._EMBEDDING_EXECUTOR is None
-+
-+        assert await tbl.embedding_functions() == {}
-+        assert background_loop._EMBEDDING_EXECUTOR is None
-+
-+        assert await empty_emb_tbl.embedding_functions() == {}
-+        assert background_loop._EMBEDDING_EXECUTOR is None
-+    finally:
-+        if db is not None:
-+            db.close()
-+        background_loop.reset_background_loop()
++    if format_name == "torch_row":
++        rows = permutation.take_offsets([0, 3])
++        assert rows[0].tolist() == [0.0]
++        assert torch.isnan(rows[1]).all()
++    else:
++        with pytest.raises(ValueError, match=r"`value`.*contains 1 null"):
++            permutation.take_offsets([0, 3])
 +
 +
-+@pytest.mark.asyncio
-+async def test_async_search_prunes_embedding_cache_when_lock_busy(tmp_path):
-+    import threading
-+    from lancedb import background_loop
++@pytest.mark.parametrize("format_name", ["torch_col", "torch_row"])
++@pytest.mark.parametrize("legacy_torch", [False, True])
++def test_permutation_torch_stacks_large_row_ids_with_floats(
++    mem_db, monkeypatch, format_name, legacy_torch
++):
++    if legacy_torch:
++        monkeypatch.delattr(torch, "uint64", raising=False)
++    data = pa.table({"score": pa.array([0.5, 1.5], type=pa.float32())})
++    table = mem_db.create_table("mixed_row_ids", data)
++    table.add(data)
++    permutation = Permutation.identity(table).select_columns(["_rowid", "score"])
++    row_ids = permutation.with_format("arrow").take_offsets([3])["_rowid"]
++    assert row_ids.to_pylist() == [2**32 + 1]
 +
-+    db = None
-+    locked = threading.Event()
-+    release = threading.Event()
-+    holder = None
-+    try:
-+        background_loop.reset_background_loop()
-+        db = await lancedb.connect_async(tmp_path)
-+        tbl = await db.create_table(
-+            "stale_cache",
-+            pa.table(
-+                {
-+                    "id": [1],
-+                    "text": ["hello"],
-+                    "vector": pa.array([[1.0, 2.0]], type=pa.list_(pa.float32(), 2)),
-+                }
-+            ),
-+        )
-+        cache = tbl._embedding_function_cache
-+
-+        def hold_lock():
-+            with cache._lock:
-+                cache._entries["vector"] = object()
-+                locked.set()
-+                release.wait(timeout=5.0)
-+
-+        holder = threading.Thread(target=hold_lock, daemon=True)
-+        holder.start()
-+        assert locked.wait(timeout=5.0)
-+
-+        search_task = asyncio.create_task(
-+            tbl.search("hello", query_type="auto", vector_column_name="vector")
-+        )
-+        for _ in range(200):
-+            if background_loop._EMBEDDING_EXECUTOR is not None:
-+                break
-+            await asyncio.sleep(0.005)
-+        assert background_loop._EMBEDDING_EXECUTOR is not None
-+
-+        release.set()
-+        holder.join(timeout=5.0)
-+        assert not holder.is_alive()
-+
-+        await search_task
-+        assert "vector" not in cache._entries
-+    finally:
-+        release.set()
-+        if holder is not None:
-+            holder.join(timeout=5.0)
-+        if db is not None:
-+            db.close()
-+        background_loop.reset_background_loop()
++    batch = permutation.with_format(format_name).take_offsets([3])
++    tensor = batch[:, 0] if format_name == "torch_col" else batch[0]
++    assert tensor.dtype == torch.float32
++    # float32 has 24 bits of precision, so 2**32 + 1 rounds to 2**32.
++    assert tensor.tolist() == [2.0**32, 1.5]
 +
 +
- @pytest.mark.experimental_functions
- @pytest.mark.parametrize("batch_size", [None, 8])
- def test_computed_column_declare_and_refresh(tmp_path, batch_size):
+ def test_permutation_torch_dict_mixed_columns(mem_db):
+     vectors = [[float(i), float(i) + 0.5, float(i) + 1.0] for i in range(5)]
+     grids = [
+@@ -920,7 +1000,7 @@ def test_torch_row_preserves_nullable_numeric_scalar_nan(mem_db):
+     [
+         (pa.int64(), 2**53, 2**53 + 1),
+         (pa.int64(), -(2**53), -(2**53) - 1),
+-        (pa.uint64(), 2**63, 2**63 + 1),
++        (pa.uint64(), 2**53, 2**53 + 1),
+     ],
+ )
+ def test_torch_row_rejects_inexact_nullable_integer_batch(
 ```
 
 ---
 
-### Incident Patch 3: `9153342e` (2026-12-26)
-**Commit Message**: fix(python): reuse one metrics snapshot per OpenTelemetry collection (#7448)
+### Incident Patch 2: `da3b52b1` (2026-12-27)
+**Commit Message**: fix(python): accept quoted blob paths in StreamingDataset (#7658)
 
-Follow-up to #6015.
+## Problem
 
-## Summary
+`StreamingDataset(blob_columns=...)` rejected quoted nested paths such
+as `` `photo data`.image ``, even when `Table.fetch_blobs` accepted the
+path. Paths with a literal dot or backtick in a field name need quoting
+to identify the field.
 
-Shares one `snapshot_lancedb_metrics()` call across all Python
-observable callbacks in a single OpenTelemetry collection cycle in
-`lancedb.otel.instrument_lancedb_metrics`:
+## Why it matters
 
-- **Root cause**: `scalar_callback`, `bucket_callback`, and
-`field_callback` (registered separately for `_count` and `_sum`) each
-called `snapshot_lancedb_metrics()` independently. During a single
-`MetricReader` collection, updates landing between callbacks caused
-separate captures and different readings across counter, gauge,
-histogram `_bucket`, `_count`, and `_sum` callbacks.
-- **Fix**: Materialize the catalog once, assign each registered callback
-a monotonically increasing ID, and cache points keyed by metric name
-under a `threading.Lock` for the current collection cycle. A new
-snapshot is captured when the cache is empty or `callback_id <=
-last_callback_id` (resetting cycle state cleanly after snapshot
-exceptions caught by the OpenTelemetry SDK or partial cycles), and the
-cache clears after the final callback (`total_callbacks - 1`) finishes.
+Training loaders need to fetch bytes from nested blob columns without
+changing the table schema or fetching each row in the transform.
 
-## Caller Guidance and Scope
+## What changed
 
-- Non-breaking change: e
+Validate blob paths against the schema using the Lance field-path
+parser. Both permutation and block reads pass the caller's spelling to
+the fetch APIs and preserve it in the output. Two spellings of the same
+path each return bytes under their own name. Unknown paths list the
+available blob columns.
 
-**File**: `python/python/lancedb/otel.py` (modified, +47/-8)
+## How it was tested
+
+The regression tests reproduced the failure on the original
+implementation. The reviewed revision passed all 234 streaming blob
+tests and 10 focused projection tests. The remote mock checks the exact
+request spelling for both quoted and unquoted paths, including whole
+blobs and byte ranges. Python formatting and lint passed.
+
+## Future work
+
+Add integration coverage for quoted nested
+
+**File**: `docs/web/training/data-loading.mdx` (modified, +2/-0)
 ```diff
-@@ -17,6 +17,7 @@
+@@ -265,6 +265,8 @@ against a fixed table version.
  
- from __future__ import annotations
+ A [Blob column](/management/table#managed-blobs) normally reaches your transform as small descriptors. Name it in `blob_columns` to get its bytes instead. Each read batch fetches the column with one call, in the background along with the rest of the batch, so the transform doesn't have to fetch blobs one row at a time.
  
-+import threading
- import warnings
- from typing import TYPE_CHECKING, Optional
- 
-@@ -92,21 +93,59 @@ def instrument_lancedb_metrics(
-     provider = meter_provider or get_meter_provider()
-     meter = provider.get_meter("lancedb")
- 
-+    catalog = list(lancedb_metrics_catalog())
-+    total_callbacks = sum(
-+        1 if desc.kind in ("counter", "gauge") else 3 if desc.kind == "histogram" else 0
-+        for desc in catalog
-+    )
-+    lock = threading.Lock()
-+    cached_by_name: Optional[dict[str, list]] = None
-+    last_callback_id = -1
-+    next_callback_id = 0
++Use backticks to quote individual field names in a nested path, as in `` `photo data`.image ``. The output keeps the spelling given in `blob_columns`. Use the same spelling in `columns` to replace that projection with bytes.
 +
-+    def alloc_callback_id() -> int:
-+        nonlocal next_callback_id
-+        callback_id = next_callback_id
-+        next_callback_id += 1
-+        return callback_id
-+
-+    def get_points(callback_id: int, metric_name: str):
-+        nonlocal cached_by_name, last_callback_id
-+        with lock:
-+            if cached_by_name is None or callback_id <= last_callback_id:
-+                cached_by_name = None
-+                last_callback_id = callback_id
-+                points_by_name: dict[str, list] = {}
-+                for point in snapshot_lancedb_metrics():
-+                    points_by_name.setdefault(point.name, []).append(point)
-+                cached_by_name = points_by_name
-+            else:
-+                last_callback_id = callback_id
-+            points = cached_by_name.get(metric_name, ())
-+            if callback_id == total_callbacks - 1:
-+                cached_by_name = None
-+                last_callback_id = -1
-+            return points
-+
-     def scalar_callback(metric_name: str):
-+        callback_id = alloc_callback_id()
-+
-         def callback(_options):
-             return [
-                 Observation(point.value, point.attributes)
--                for point in snapshot_lancedb_metrics()
--                if point.name == metric_name and point.value is not None
-+                for point in get_points(callback_id, metric_name)
-+                if point.value is not None
-             ]
+ Pass a list to fetch whole blobs. Pass a dictionary to read a byte range of each blob, giving the names of the integer columns that hold each row's offset and length:
  
-         return callback
- 
-     def bucket_callback(metric_name: str):
-+        callback_id = alloc_callback_id()
-+
-         def callback(_options):
-             observations = []
--            for point in snapshot_lancedb_metrics():
--                if point.name != metric_name or point.buckets is None:
-+            for point in get_points(callback_id, metric_name):
-+                if point.buckets is None:
-                     continue
-                 for le, cumulative in point.buckets:
-                     attributes = dict(point.attributes)
-@@ -117,19 +156,19 @@ def callback(_options):
-         return callback
- 
-     def field_callback(metric_name: str, field: str):
-+        callback_id = alloc_callback_id()
-+
-         def callback(_options):
-             observations = []
--            for point in snapshot_lancedb_metrics():
--                if point.name != metric_name:
--                    continue
-+            for point in get_points(callback_id, metric_name):
-                 value = getattr(point, field)
-                 if value is not None:
-                     observations.append(Observation(value, point.attributes))
-             return observations
- 
-         return callback
- 
--    for desc in lancedb_metrics_catalog():
-+    for desc in catalog:
-         unit = desc.unit or ""
-         if desc.kind == "counter":
-             meter.create_observable_counter(
+ <CodeGroup>
 ```
 
-**File**: `python/tests/test_otel.py` (modified, +196/-0)
+**File**: `python/python/lancedb/schema.py` (modified, +21/-7)
 ```diff
-@@ -99,3 +99,199 @@ def test_instrument_warns_when_recorder_unavailable(monkeypatch):
-     provider = MeterProvider(metric_readers=[reader])
-     with pytest.warns(UserWarning, match="recorder"):
-         assert otel.instrument_lancedb_metrics(provider) is False
+@@ -14,6 +14,8 @@
+ import pyarrow as pa
+ import pyarrow.ipc
+ 
++from .util import _format_field_path
++
+ if TYPE_CHECKING:
+     from lance.blob import BlobType as BlobType
+ 
+@@ -224,7 +226,9 @@ class _SchemaBlobPaths(NamedTuple):
+ _BLOB_PATHS_EQUALITY_PROBES = 4
+ 
+ 
+-def _walk_blob_paths(schema: Iterable[pa.Field]) -> _SchemaBlobPaths:
++def _walk_blob_paths(
++    schema: Iterable[pa.Field], *, quote_paths: bool = False
++) -> _SchemaBlobPaths:
+     """Collect all three blob path lists in one pass over the schema.
+ 
+     For each list, a matching field is recorded and not descended into, while
+@@ -236,7 +240,8 @@ def _walk_blob_paths(schema: Iterable[pa.Field]) -> _SchemaBlobPaths:
+ 
+     def walk(fields, prefix, has_list_ancestor, want_like, want_v2, want_unrestored):
+         for field in fields:
+-            path = f"{prefix}.{field.name}" if prefix else field.name
++            name = _format_field_path([field.name]) if quote_paths else field.name
++            path = f"{prefix}.{name}" if prefix else name
+             field_type = field.type
+             metadata = field.metadata
+             is_extension = isinstance(field_type, pa.ExtensionType)
+@@ -336,12 +341,21 @@ def blob_v2_column_paths(schema: pa.Schema) -> list[str]:
+     return [path for path, _ in _schema_blob_paths(schema).blob_v2]
+ 
+ 
+-def row_addressable_blob_paths(schema: pa.Schema) -> list[str]:
+-    """Blob v1 and v2 paths with one blob addressable by table row id."""
++def row_addressable_blob_paths(
++    schema: pa.Schema, *, quote_paths: bool = False
++) -> list[str]:
++    """Blob v1 and v2 paths with one blob addressable by table row id.
++
++    Set ``quote_paths`` to quote field names that contain anything other than
++    letters, digits and underscores.
++    """
++    paths = (
++        _walk_blob_paths(schema, quote_paths=True)
++        if quote_paths
++        else _schema_blob_paths(schema)
++    )
+     return [
+-        path
+-        for path, has_list_ancestor in _schema_blob_paths(schema).blob_like
+-        if not has_list_ancestor
++        path for path, has_list_ancestor in paths.blob_like if not has_list_ancestor
+     ]
+ 
+ 
+```
+
+**File**: `python/python/lancedb/streaming.py` (modified, +23/-7)
+```diff
+@@ -50,6 +50,7 @@
+ import torch
+ from torch.utils.data import DataLoader, IterableDataset, get_worker_info
+ 
++from ._lancedb import _parse_field_path
+ from .permutation import (
+     Permutation,
+     PermutationBuilder,
+@@ -69,6 +70,7 @@
+ from .query import _U32_MAX
+ from .schema import row_addressable_blob_paths, schema_has_blob_field
+ from .table import LanceTable, Table
++from .util import _format_field_path
+ 
+ logger = logging.getLogger(__name__)
+ 
+@@ -303,6 +305,21 @@ def _normalize_blob_columns(
+     return normalized
+ 
+ 
++def _check_blob_columns(schema: pa.Schema, blob_columns: _BlobColumns) -> None:
++    """Raise unless each name, quoted or not, is a blob fetchable by row id."""
++    fetchable = row_addressable_blob_paths(schema, quote_paths=True)
++    for name in blob_columns:
++        try:
++            path = _format_field_path(_parse_field_path(name))
++        except ValueError:
++            path = None
++        if path is None or path not in fetchable:
++            raise ValueError(
++                f"blob_columns: {name!r} is not a blob column that can be fetched "
++                f"by row; this table has {fetchable}"
++            )
 +
 +
-+def test_instrument_lancedb_metrics_reuses_snapshot_per_collection(monkeypatch):
-+    pytest.importorskip("opentelemetry.sdk.metrics")
-+    from types import SimpleNamespace
+ def _plan_blob_read(
+     schema: pa.Schema,
+     columns: Optional[list[str] | dict[str, str]],
+@@ -314,13 +331,6 @@ def _plan_blob_read(
+     fetched bytes take the place of a selected blob column, and are appended
+     when the blob column is not selected.
+     """
+-    fetchable = row_addressable_blob_paths(schema)
+-    for name in blob_columns:
+-        if name not in fetchable:
+-            raise ValueError(
+-                f"blob_columns: {name!r} is not a blob column that can be fetched "
+-                f"by row; this table has {fetchable}"
+-            )
+     selected = schema.names if columns is None else list(columns)
+     if isinstance(columns, dict):
+         for name in blob_columns:
+@@ -2180,6 +2190,11 @@ class StreamingDataset(IterableDataset):
+         call per read batch in the I/O stage, so ``transform`` doesn't have to
+         fetch blobs row by row.
+ 
++        Backticks can quote parts of a nested path, as in `` `photo data`.image ``.
++        The output keeps the spelling given in ``blob_columns``, as ``columns``
++        does for selected paths. Use the same spelling in ``columns`` to replace
++        that projection with bytes.
 +
-+    import lancedb.otel as otel
-+    from opentelemetry.sdk.metrics import MeterProvider
-+    from opentelemetry.sdk.metrics.export import InMemoryMetricReader
-+
-+    catalog = [
-+        SimpleNamespace(name="test_counter", kind="counter", unit="1", description="c"),
-+        SimpleNamespace(name="test_gauge", kind="gauge", unit="1", description="g"),
-+        SimpleNamespace(name="test_hist", kind="histogram", unit="s", description="h"),
+         A list fetches whole blobs. A dictionary maps each blob column to
+         ``None`` for the whole blob, or to the names of two integer columns
+         holding the byte offset and length to read for each row:
+@@ -3384,6 +3399,7 @@ def _plan_blob_columns(self, schema: pa.Schema) -> None:
+             if config["at_ends"] == "pad":
+                 masks = [f"pad.time.{name}" for name in config["offsets"]]
+                 columns = [*schema.names, *masks]
++        _check_blob_columns(schema, self._blob_columns)
+         self._read_columns, self._batch_columns = _plan_blob_read(
+             schema, columns, self._blob_columns
+         )
+```
+
+**File**: `python/python/tests/test_streaming_blobs.py` (modified, +103/-14)
+```diff
+@@ -124,11 +124,15 @@ def test_whole_blobs_match_their_rows(tmp_path, storage, filter, block_size):
+ 
+ 
+ @pytest.mark.parametrize("block_size", [None, 4])
+-def test_byte_ranges_match_their_rows(table, block_size):
++@pytest.mark.parametrize("column", ["video", "`video`"])
++def test_byte_ranges_match_their_rows(table, block_size, column):
+     ds = StreamingDataset(
+-        table, block_size=block_size, read_batch_size=5, blob_columns=RANGE
++        table,
++        block_size=block_size,
++        read_batch_size=5,
++        blob_columns={column: ("start", "size")},
+     )
+-    got = {row["id"]: row["video"] for row in ds}
++    got = {row["id"]: row[column] for row in ds}
+     assert got == {i: clip(i) for i in range(NUM_ROWS)}
+ 
+ 
+@@ -223,6 +227,54 @@ def test_nested_blob(tmp_path, windowed, struct):
+         assert got == {i: b"%d" % i for i in range(4)}
+ 
+ 
++@pytest.mark.parametrize("block_size", [None, 2])
++@pytest.mark.parametrize(
++    "struct, field, quoted_path",
++    [
++        ("photo data", "image", "`photo data`.image"),
++        ("camera-front", "raw", "`camera-front`.raw"),
++        ("photo", "image.data", "photo.`image.data`"),
++        ("photo", "image`data", "photo.`image``data`"),
++    ],
++)
++def test_quoted_nested_blob(tmp_path, block_size, struct, field, quoted_path):
++    table = lancedb.connect(tmp_path).create_table(
++        "photos",
++        schema=pa.schema(
++            [
++                pa.field("id", pa.int64()),
++                pa.field(struct, pa.struct([lancedb.blob(field)])),
++            ]
++        ),
++    )
++    table.add([{"id": i, struct: {field: bytes([i])}} for i in range(4)])
++    ds = StreamingDataset(
++        table, block_size=block_size, columns=["id"], blob_columns=[quoted_path]
++    )
++    assert sorted(ds, key=lambda row: row["id"]) == [
++        {"id": i, quoted_path: bytes([i])} for i in range(4)
 +    ]
-+    calls = 0
-+
-+    def fake_snapshot():
-+        nonlocal calls
-+        calls += 1
-+        n = calls
-+        return [
-+            SimpleNamespace(name="test_counter", value=n, attributes={"op": "read"}),
-+            SimpleNamespace(name="test_gauge", value=n, attributes={"op": "read"}),
-+            SimpleNamespace(
-+                name="test_hist",
-+                buckets=[("+Inf", n)],
-+                count=n,
-+                sum=n * 0.5,
-+                attributes={"op": "read"},
-+            ),
-+        ]
-+
-+    monkeypatch.setattr(otel, "_INSTRUMENTED", False)
-+    monkeypatch.setattr(otel, "register_lancedb_metrics_recorder", lambda: True)
-+    monkeypatch.setattr(otel, "lancedb_metrics_catalog", lambda: catalog)
-+    monkeypatch.setattr(otel, "snapshot_lancedb_metrics", fake_snapshot)
-+
-+    reader = InMemoryMetricReader()
-+    provider = MeterProvider(metric_readers=[reader])
-+    assert otel.instrument_lancedb_metrics(provider) is True
-+
-+    first = _metrics_by_name(reader)
-+    assert calls == 1
-+    assert list(first["test_counter"].data.data_points)[0].value == 1
-+    assert list(first["test_gauge"].data.data_points)[0].value == 1
-+    assert list(first["test_hist_bucket"].data.data_points)[0].value == 1
-+    assert list(first["test_hist_count"].data.data_points)[0].value == 1
-+    assert list(first["test_hist_sum"].data.data_points)[0].value == 0.5
-+
-+    second = _metrics_by_name(reader)
-+    assert calls == 2
-+    assert list(second["test_counter"].data.data_points)[0].value == 2
-+    assert list(second["test_gauge"].data.data_points)[0].value == 2
-+    assert list(second["test_hist_bucket"].data.data_points)[0].value == 2
-+    assert list(second["test_hist_count"].data.data_points)[0].value == 2
-+    assert list(second["test_hist_sum"].data.data_points)[0].value == 1.0
 +
 +
-+def test_instrument_lancedb_metrics_recovers_after_snapshot_error_and_partial_cycle(
-+    monkeypatch,
++@pytest.mark.parametrize("block_size", [None, 4])
++@pytest.mark.parametrize("names", [["`image`", "image"], ["image", "`image`"]])
++def test_each_blob_column_spelling_gets_bytes(table, block_size, names):
++    ds = StreamingDataset(
++        table, block_size=block_size, columns=["id", "image"], blob_columns=names
++    )
++    assert sorted(ds, key=lambda row: row["id"]) == [
++        {"id": i, "image": image(i), "`image`": image(i)} for i in range(NUM_ROWS)
++    ]
++
++
++@pytest.mark.parametrize("block_size", [None, 4])
++def test_unknown_quoted_blob_column_lists_available_paths(table, block_size):
++    with pytest.raises(
++        ValueError, match=r"'`missing`'.*table has \['image', 'video'\]"
++    ):
++        StreamingDataset(table, block_size=block_size, blob_columns=["`missing`"])
++
++
+ def test_bytes_loaded_counts_blob_bytes(table):
+     ds = StreamingDataset(table, columns=["id"], blob_columns=["video"])
+     list(ds)
+@@ -1448,8 +1500,9 @@ def test_window_blob_checkpoint_with_persistent_workers(table):
+ class BlobServer(TableServer):
+     """Serves the table's rows and blobs, and records the blob requests."""
+ 
+-    def __init__(self, table):
++    def __init__(self, table, structs=()):
+         super().__init__(table)
++        self.structs = structs
+         self.blob_requests = []
+ 
+     def _describe(self, request):
+@@ -1471,14 +1524,18 @@ def _describe(self, request):
+                 "ARROW:extension:metadata": "",
+             },
+         }
+-        fields = [
+-            {
+-                "name": field.name,
+-                "nullable": True,
+-                **({"type": {"type": "int64"}} if field.type == pa.int64() else blob),
+-            }
+-            for field in table.schema
+-        ]
++
++        def describe(field):
++            if field.type == pa.int64():
++                kind = {"type": {"type": "int64"}}
++            elif field.name in self.structs:
++                children = [describe(child) for child in field.type]
++                kind = {"type": {"type": "struct", "fields": children}}
++            else:
++                kind = blob
++            return {"name": field.name, "nullable": True, **kind}
++
++        fields = [describe(field) for field in table.schema]
+         body = json.dumps({"version": table.version, "schema": {"fields": fields}})
+         request.send_response(200)
+         request.send_header("Content-Type", "application/json")
+@@ -1521,8 +1578,8 @@ def __call__(self, request):
+ 
+ 
+ @contextmanager
+-def remote(table):
+-    server = BlobServer(table)
++def remote(table, structs=()):
++    server = BlobServer(table, structs)
+     with mock_remote_table(server) as remote_table:
+         yield server, remote_table
+ 
+@@ -1550,6 +1607,38 @@ def test_remote_table_fetches_each_batch_from_the_pinned_version(table, block_si
+         assert not {"image", "video"} & set(body.get("columns") or [])
+ 
+ 
++@pytest.mark.parametrize("block_size", [None, 2])
++@pytest.mark.parametrize("byte_range", [None, ("start", "size")])
++@pytest.mark.parametrize("path", ["camera-front.raw", "`camera-front`.raw"])
++def test_remote_table_nested_blo
+```
+
+---
+
+### Incident Patch 3: `97c8670b` (2026-12-27)
+**Commit Message**: fix(python): merge StreamingDataset checkpoints by split owner (#7637)
+
+## Problem
+
+A StreamingDataset checkpoint can contain estimated progress for splits
+the saving rank never read. Merging by maximum could advance a lagging
+rank past unread rows. The merge could also accept disagreeing
+checkpoints from replicas that read the same split.
+
+## Changes
+
+- Record each checkpoint's rank and owned splits, including splits with
+zero progress. Take each split's progress from its owners when merging.
+Reject missing owners and conflicting replica cursors or packed buffers.
+- Preserve per-rank row progress estimates for lockstep loads. Keep the
+legacy merge rule with a warning for all-legacy input, and reject mixed
+legacy and ownership-aware input.
+- Document how skipping transform failures can cause replicas to train
+on different samples even when their saved cursors agree.
+
+## Testing
+
+- Passed all seven live checkpoint scenarios on x86. Main reproduced the
+skipped rows and accepted out-of-step replicas.
+- The full `test_elastic_dataloader.py` run had 522 passes and 2 skips.
+The known flaky timing test `test_fetch_time_excludes_transform` failed
+on both this change and main on the same x8
+
+**File**: `docs/web/training/resuming.mdx` (modified, +14/-1)
+```diff
+@@ -91,12 +91,25 @@ but group or order them differently, even when the
+ 
+ ## Resuming Across Different Topologies {#resuming-across-different-topologies}
+ 
+-When training across ranks, each rank owns its own subset of splits and only its own splits have exact progress. To
++When training across ranks, each rank owns its own subset of splits and only its own splits have exact progress. One
++rank's state can be right for the others only if all ranks have taken the same number of steps, and it can lag behind
++after an earlier resume or with `StreamingDataLoader`, so merge every rank's state. To
+ resume on a different `world_size`, collect the `state_dict()` from every rank of the previous run and merge them with
+ `StreamingDataset.merge_state_dicts` before calling `load_state_dict()` on the new run. The merge is topology-agnostic:
+ pass the full list of per-rank states in, and hand the identical merged dict to every rank of the resumed job,
+ regardless of whether the topology grew, shrank, or stayed the same.
+ 
++The merge takes each split's progress from its owners. It raises `ValueError` if a split has no owner or if readers
++sharing a split disagree. In row mode, progress is the sample count and read position, and different splits can have
++different progress. With `pack_sequences`, progress is the number of blocks emitted, the number of samples consumed, and
++the tokens carried over to the next block. Every split must also have emitted the same number of blocks.
++
++Save these states alongside the model and optimizer at the same training checkpoint. The cursor comparison
++cannot verify a trainer step.
++
++When ranks read the same data, use `on_transform_error="raise"` or `"fill"`. With `"skip"`, `"warn"`, or a callable
++that skips errors, ranks can train on different samples even when their saved cursors agree.
++
+ <CodeGroup>
+ ```py Python icon=Python
+ # On each rank of the previous run:
+```
+
+**File**: `python/python/lancedb/streaming.py` (modified, +159/-59)
+```diff
+@@ -409,6 +409,41 @@ def _copy_pack_buffer(buffer: dict, *, labeled: bool) -> dict[str, list[int]]:
+     return copied
+ 
+ 
++def _owned_split_progress(
++    states: list[dict],
++    num_splits: int,
++    get_progress: Callable[[dict, int], dict[str, Any]],
++) -> list[dict[str, Any]]:
++    """Return each split's progress from its owners, which must all agree."""
++    owners: dict[int, tuple[dict[str, Any], int]] = {}
++    for state in states:
++        rank = state["rank"]
++        for split in state["owned_splits"]:
++            if not 0 <= split < num_splits:
++                raise ValueError(f"invalid owned split {split} for rank {rank}")
++            progress = get_progress(state, split)
++            previous, previous_rank = owners.setdefault(split, (progress, rank))
++            if progress != previous:
++                differences = ", ".join(
++                    name
++                    if name == "pack buffer"
++                    else f"{name} {previous[name]} != {progress[name]}"
++                    for name in progress
++                    if progress[name] != previous[name]
++                )
++                raise ValueError(
++                    f"checkpoint progress disagrees for split {split} "
++                    f"between ranks {previous_rank} and {rank}: {differences}"
++                )
++    for split in range(num_splits):
++        if split not in owners:
++            ranks = [state["rank"] for state in states]
++            raise ValueError(
++                f"no owner for split {split} in checkpoints from ranks {ranks}"
++            )
++    return [owners[split][0] for split in range(num_splits)]
++
++
+ class _PackedTokenBuffer:
+     """A queue of immutable token slices; only emitted blocks are materialized.
+ 
+@@ -2408,6 +2443,9 @@ def skip_bad_clips(exc):
+         deterministically; in multi-rank training each rank must save its
+         own ``state_dict`` and the states must be combined with
+         ``merge_state_dicts`` before resuming on a different topology.
++        When ranks read the same data, use ``"raise"`` or ``"fill"``.
++        With ``"skip"``, ``"warn"``, or a callable that skips, those ranks
++        can train on different samples even when their saved cursors agree.
+         Prefer the ``filter`` parameter when bad rows can be expressed as a
+         SQL predicate (e.g. ``"col IS NOT NULL"``) — filtering happens before
+         splits are built, so every guarantee is fully preserved.
+@@ -5144,14 +5182,21 @@ def state_dict(self) -> dict:
+         boundary, so calling this method after one has started raises
+         ``RuntimeError`` instead of returning stale producer state.
+ 
+-        In row mode, the returned dict is topology-independent at global step
+-        boundaries. ``positions_consumed_per_split`` records how far each
+-        split's permutation has advanced, which can differ from the sample
+-        count when ``on_transform_error`` skips rows. ``StreamingDataLoader``
+-        combines worker state in its parent process. Combine state dicts from
+-        every rank with
+-        [merge_state_dicts][lancedb.streaming.StreamingDataset.merge_state_dicts]
+-        before resuming on a different topology.
++        The dict records this reader's ``rank`` and ``owned_splits``
++        (including splits with no progress). In row mode,
++        ``positions_consumed_per_split`` records how far each split's
++        permutation has advanced, which can differ from the sample count
++        when ``on_transform_error`` skips rows.
++
++        Entries for unowned splits are estimates, not recorded progress. One
++        rank's state can be right for the other ranks only if all ranks have taken
++        the same number of steps. The estimates can also lag behind after
++        ``load_state_dict`` or when using
++        [StreamingDataLoader][lancedb.streaming.StreamingDataLoader], which
++        replays rows on the other ranks. The safe way to resume is to combine the
++        state dicts from every rank with
++        [merge_state_dicts][lancedb.streaming.StreamingDataset.merge_state_dicts],
++        which takes each split only from its owners.
+ 
+         Packed state includes partial token buffers and emitted block counts
+         for every logical split. When packing is sharded, merge every rank
+@@ -5169,6 +5214,8 @@ def state_dict(self) -> dict:
+                 f"{self._checkpoint_invalid_reason}. Load the last valid "
+                 "checkpoint into a fresh dataset before continuing."
+             )
++        if not self._consumer_iterator_active:
++            self._refresh_rank()
+         state = self._checkpoint_snapshot()
+         if self._pack_sequences is not None:
+             rank_blocks = [
+@@ -5191,7 +5238,11 @@ def state_dict(self) -> dict:
+                     "split assigned to this rank has the same consumed-sample "
+                     "count. Consume more batches before calling state_dict()."
+                 )
+-        return state
++        return dict(
+
+```
+
+**File**: `python/python/tests/test_elastic_dataloader.py` (modified, +246/-17)
+```diff
+@@ -261,8 +261,8 @@ def _advance_and_checkpoint(
+     """Run `steps` global steps, then snapshot the dataset state.
+ 
+     Returns (batches_consumed, checkpoint) where checkpoint is the state_dict
+-    from rank 0's dataset.  Because state is per-split (not per-rank), any
+-    rank's state_dict can be used to resume on any compatible topology.
++    from rank 0's dataset.  Every rank takes the same number of steps here, so
++    rank 0's estimates for the splits it does not own are also right.
+     """
+     assert num_splits % world_size == 0
+     assert global_batch_size % num_splits == 0
+@@ -564,12 +564,8 @@ def test_resumability_elastic_world_size_change(
+ 
+ 
+ def test_resumability_state_dict_is_topology_independent(lance_table):
+-    """state_dict() captures per-split consumption, so it must be identical
+-    across all ranks at the same training step.
+-
+-    If ranks produce different state dicts, resumption with a different
+-    world_size would give inconsistent results depending on which rank's
+-    checkpoint was saved.
++    """When every rank has taken the same number of steps, state_dict() must be
++    identical across ranks, except for ``rank`` and ``owned_splits``.
+     """
+     checkpoint_at_step = 4
+     world_size = 4
+@@ -586,6 +582,8 @@ def test_resumability_state_dict_is_topology_independent(lance_table):
+                 next(it)
+ 
+     state_dicts = [ds.state_dict() for ds in datasets]
++    for state in state_dicts:
++        del state["rank"], state["owned_splits"]
+     for rank in range(1, world_size):
+         assert state_dicts[rank] == state_dicts[0], (
+             f"state_dict from rank {rank} differs from rank 0.\n"
+@@ -594,6 +592,21 @@ def test_resumability_state_dict_is_topology_independent(lance_table):
+         )
+ 
+ 
++def test_one_ranks_state_resumes_every_rank_in_lockstep(lance_table):
++    """Rank 0's unmerged state is enough when both ranks took the same steps."""
++    world_size, steps = 2, 4
++    rows = steps * NUM_SPLITS // world_size
++    states = [
++        _checkpoint_after(_make_dataset(lance_table, rank, world_size), rows)
++        for rank in range(world_size)
++    ]
++    for rank in range(world_size):
++        expected = _samples(_make_dataset(lance_table, rank, world_size))[rows:]
++        resumed = _make_dataset(lance_table, rank, world_size)
++        resumed.load_state_dict(states[0])
++        assert _samples(resumed) == expected
++
++
+ def test_resumability_round_trip_is_deterministic(lance_table):
+     """Loading the same checkpoint twice produces identical post-resume sequences."""
+     world_size = 2
+@@ -3330,21 +3343,143 @@ def test_merge_state_dicts_validates_consistency(lance_table):
+         StreamingDataset.merge_state_dicts([])
+ 
+ 
+-def test_merge_state_dicts_combines_nonuniform_consumer_progress(lance_table):
++@pytest.mark.parametrize(
++    ("use_loader", "rank1_rows", "split_ranks"),
++    [(False, 4, None), (True, 0, None), (False, 4, [1, 0])],
++)
++def test_merge_state_dicts_preserves_each_ranks_resume(
++    lance_table, use_loader, rank1_rows, split_ranks
 +):
-+    pytest.importorskip("opentelemetry.sdk.metrics")
-+    from types import SimpleNamespace
++    def reader(rank):
++        return StreamingDataset(
++            lance_table,
++            num_splits=2,
++            rank=rank,
++            world_size=2,
++            split_ranks=split_ranks,
++            shuffle_seed=SHUFFLE_SEED,
++        )
 +
-+    import lancedb.otel as otel
-+
-+    catalog = [
-+        SimpleNamespace(name="test_counter", kind="counter", unit="1", description="c"),
-+        SimpleNamespace(name="test_hist", kind="histogram", unit="s", description="h"),
-+    ]
-+    recorded_callbacks = {}
-+
-+    class FakeMeter:
-+        def create_observable_counter(self, name, callbacks=None, **_kwargs):
-+            recorded_callbacks[name] = callbacks[0]
-+
-+        def create_observable_gauge(self, name, callbacks=None, **_kwargs):
-+            recorded_callbacks[name] = callbacks[0]
-+
-+    class FakeProvider:
-+        def get_meter(self, _name):
-+            return FakeMeter()
-+
-+    calls = 0
-+    fail_next = True
-+
-+    def fake_snapshot():
-+        nonlocal calls, fail_next
-+        calls += 1
-+        if fail_next:
-+            fail_next = False
-+            raise RuntimeError("snapshot boom")
-+        n = calls
-+        return [
-+            SimpleNamespace(name="test_counter", value=n, attributes={"op": "read"}),
-+            SimpleNamespace(
-+                name="test_hist",
-+                buckets=[("+Inf", n)],
-+                count=n,
-+                sum=n * 0.5,
-+                attributes={"op": "read"},
-+            ),
++    datasets = [reader(0), reader(1)]
++    if use_loader:
++        batches = [iter(StreamingDataLoader(ds, batch_size=8)) for ds in datasets]
++        try:
++            next(batches[0])
++            states = [ds.state_dict() for ds in datasets]
++        finally:
++            for it in batches:
++                it._shutdown_workers()
++    else:
++        states = [
++            _checkpoint_after(datasets[0], 8),
++            _checkpoint_after(datasets[1], rank1_rows),
 +        ]
++    merged = StreamingDataset.merge_state_dicts(states)
 +
-+    monkeypatch.setattr(otel, "_INSTRUMENTED", False)
-+    monkeypatch.setattr(otel, "register_lancedb_metrics_recorder", lambda: True)
-+    monkeypatch.setattr(otel, "lancedb_metrics_catalog", lambda: catalog)
-+    monkeypatch.setattr(otel, "snapshot_lancedb_metrics", fake_snapshot)
++    for rank, rows in enumerate((8, rank1_rows)):
++        expected = _samples(reader(rank))[rows:]
++        resumed = reader(rank)
++        resumed.load_state_dict(merged)
++        assert _samples(resumed) == expected
++    for rank, state in enumerate(states):
++        owned = (split_ranks or [0, 1]).index(rank)
++        assert state["rank"] == rank
++        assert state["owned_splits"] == [owned]
 +
-+    assert otel.instrument_lancedb_metrics(FakeProvider()) is True
 +
-+    # Failed snapshot must propagate and leave no stale snapshot cached.
-+    with pytest.raises(RuntimeError, match="snapshot boom"):
-+        recorded_callbacks["test_counter"](None)
-+    assert calls == 1
++@pytest.mark.parametrize("num_workers", [None, 0, 1, 2])
++def test_merge_state_dicts_rejects_out_of_step_shared_readers(lance_table, num_workers):
++    def checkpoint(rounds):
++        splits_per_rank = max(1, num_workers or 0)
++        dataset = StreamingDataset(
++            lance_table,
++            rank=0,
++            world_size=2,
++            num_splits=2 * splits_per_rank,
++            shuffle_seed=SHUFFLE_SEED,
++        )
++        if num_workers is None:
++            return _checkpoint_after(dataset, rounds * 4)
 +
-+    # Partial cycle: invoke only the first callback, then restart from it;
-+    # the repeated callback must capture a fresh snapshot.
-+    obs_partial = recorded_callbacks["test_counter"](None)
-+    assert calls == 2
-+    assert obs_partial[0].value == 2
-+
-+    
++        loader = StreamingDataLoader(
++            dataset,
++            batch_size=4,
++            num_workers=num_workers,
++            multiprocessing_context="spawn" if num_workers else None,
++ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7476** (2026-12-26): fix(python): write string and binary view columns on PyArrow 16 and 17 (@greglum)
-- **PR #7473** (2026-12-26): fix(python): package globals that a class attribute is named after (@biru-codeastromer)
-- **PR #7471** (2026-12-26): fix(python): keep row ids of in-memory tables in StreamingDataset blocks (@biru-codeastromer)
-- **PR #7469** (2026-12-26): fix(python): keep the order of renamed columns in namespace queries (@biru-codeastromer)
-- **PR #7465** (2026-12-26): fix(nodejs): search with multivector rows and batches of row vectors (@greglum)
-- **PR #7464** (2026-12-26): fix(python): fill bad float16 vectors on PyArrow 16 to 20 (@greglum)
+- **PR #7659** (2026-12-27): fix: pin identity permutations to the table version at creation (@sarwarbhuiyan)
+- **PR #7658** (2026-12-27): fix(python): accept quoted blob paths in StreamingDataset (@sarwarbhuiyan)
+- **PR #7657** (2026-12-27): fix(python): reduce StreamingDataset startup allocations (@sarwarbhuiyan)
+- **PR #7656** (2026-12-27): fix(python): support unsigned training columns on older PyTorch (@sarwarbhuiyan)
+- **PR #7653** (2026-12-27): fix(python): bound StreamingDataset read-ahead by default (@sarwarbhuiyan)
+- **PR #7652** (2026-12-27): docs: explain ordered range reads on tables with real-time writes (@sarwarbhuiyan)
 
 ---
 
@@ -2518,57 +2523,34 @@ cache clears after the final callback (`total_callbacks - 1`) finishes.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. python): preserve query result errors on exit and base exceptions
+## X. python): support unsigned training columns on older PyTorch
 
 **RULE**:
-When implementing operations in `python/python/lancedb/query.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `python/python/lancedb/permutation.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `31c136ff`: python): preserve query result errors on exit and base exceptions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f85006af`: python): support unsigned training columns on older PyTorch. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `python/python/lancedb/query.py`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `python/python/lancedb/permutation.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            indices = pc.index_in(
-                results["_rowid"], original_distance_row_ids, skip_nulls=True
+        PyTorch versions before 2.3 use the corresponding signed integer dtype
+        for uint16, uint32, or uint64 tensors when every value fits. Larger
+        values require PyTorch 2.3 or newer.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    @staticmethod
-    def _distance_indices(
-        original_row_ids: pa.ChunkedArray,
-        original_query_indices: Optional[pa.ChunkedArray],
-        results: pa.Table,
-    ):
-        if original_query_indices is None or "query_index" not in results.column_names:
-            return pc.index_in(results["_rowid"], original_row_ids, skip_nulls=True)
-
-        # A row can have a different distance to each vector in a batch.
-        positions: dict[tuple[Any, Any], int] = {}
-        for i, key in enumerate(
-            zip(original_row_ids.to_pylist(), original_query_indices.to_pylist())
-        ):
-            if key[0] is not None and key[1] is not None:
-                positions.setdefault(key, i)
-
-        result_keys = zip(
-            results["_rowid"].to_pylist(), results["query_index"].to_pylist()
-        )
-        return pa.array([positions.get(key) for key in result_keys], pa.int64())
-
-            indices = LanceHybridQueryBuilder._distance_indices(
-                original_distance_row_ids,
-                None,
-                results,
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `31c136ff` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f85006af` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
