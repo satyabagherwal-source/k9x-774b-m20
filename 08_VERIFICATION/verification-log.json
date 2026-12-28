@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261225-BD1Y",
-    "timestamp": "2026-12-25T15:28:56.278Z",
-    "repository": "maziyarpanahi/openmed",
-    "learningId": "learn-github-maziyarpanahi-openmed",
-    "contentHash": "a86c9ea6d65947d34260c9ec35efe7df0d398996311dea1dbd1ec09d9625f723",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261225-BKQV",
-    "timestamp": "2026-12-25T15:29:06.247Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "c999ea61fd57caa3ce78e6fa11886e37fcb0f79f8642149edb6968c67bac898c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261225-CMHQ",
     "timestamp": "2026-12-25T15:57:54.782Z",
     "repository": "LLPhant/LLPhant",
@@ -7490,6 +7460,36 @@
     "repository": "freenet/freenet-core",
     "learningId": "learn-github-freenet-freenet-core",
     "contentHash": "505df0e5575172f626a833c73d3567b8e79243f690ef6fec6b5f6b853d35256f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-MNAE",
+    "timestamp": "2026-12-28T13:36:45.158Z",
+    "repository": "vasu-devs/JustHireMe",
+    "learningId": "learn-github-vasu-devs-justhireme",
+    "contentHash": "15e25320c2e7c887ed8141c1e51f8f20b136390d18c248979c51f9de65a5f92e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-MP6P",
+    "timestamp": "2026-12-28T13:36:47.617Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "074edc5e7b46bf9e635915ddc0a86a7f94a7cd03201d1cffc8be2eed8d9f0512",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

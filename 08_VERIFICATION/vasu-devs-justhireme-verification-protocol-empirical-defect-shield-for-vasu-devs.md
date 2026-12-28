@@ -4,22 +4,22 @@
 {
   "source_repository": "vasu-devs/JustHireMe",
   "source_url": "https://github.com/vasu-devs/JustHireMe",
-  "source_version": "209dbf06",
+  "source_version": "64280a98",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-26T22:51:25.773Z",
+  "timestamp": "2026-12-28T13:36:45.557Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-vasu-devs-justhireme",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [vasu-devs/JustHireMe](https://github.com/vasu-devs/JustHireMe) (Revision: `209dbf06`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-26T22:51:25.773Z`  
+> **Provenance**: Harvested from [vasu-devs/JustHireMe](https://github.com/vasu-devs/JustHireMe) (Revision: `64280a98`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-28T13:36:45.557Z`  
 > **Learning ID**: `learn-github-vasu-devs-justhireme`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `vasu-devs/JustHireMe` (Commit: `209dbf06`)
+- **Target Repository**: `vasu-devs/JustHireMe` (Commit: `64280a98`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vasu-devs-justhireme-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/vasu-devs/JustHireMe](https://github.com/vasu-devs/JustHireMe))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T22:51:23.840Z  
+> **Harvest Timestamp**: 2026-12-28T13:36:43.251Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Local-first AI job intelligence workbench for scraping roles, ranking fit, and generating tailored application materials.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 2297 stars
+- **Stars / Engagement**: 2298 stars
 
 ---
 
@@ -523,6 +523,38 @@ def has_profile_discovery_signal(profile: dict | None) -> bool:
             return True
     for project in profile.get("projects", []) or []:
         if not isinstance(project, dict):
+```
+
+### Core Architecture Module: `backend/core/draft_folders.py`
+```
+"""Names and finds a lead's draft folder, so every caller agrees on whose it is."""
+
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+
+def folder_suffix(job_id: object) -> str:
+    return re.sub(r"[^a-zA-Z0-9_-]+", "-", str(job_id or ""))
+
+
+def find_draft_folder(job_id: object, drafts_dir: Path) -> Path | None:
+    """The folder that belongs to this lead, or None.
+
+    Older folders end in only the first 8 characters of the job_id. That still
+    identifies a scraped lead (its id is a hash), but not a pasted link: those
+    ids all start ``intake_``, so a short folder may hold another job's answers.
+    """
+    suffix = folder_suffix(job_id)
+    if not suffix or not drafts_dir.exists():
+        return None
+    suffixes = [suffix]
+    if re.match(r"[0-9a-f]{8}", suffix):
+        suffixes.append(suffix[:8])
+    folders = sorted(drafts_dir.iterdir())
+    return next((p for s in suffixes for p in folders if p.name.endswith(f"-{s}") and p.is_dir()), None)
+
 ```
 
 ### Core Architecture Module: `backend/core/env.py`
@@ -1068,104 +1100,6 @@ OCCUPATION_TERMS: tuple[str, ...] = (
 
 ```
 
-### Core Architecture Module: `backend/core/paths.py`
-```
-from __future__ import annotations
-
-import platform
-from pathlib import Path
-from typing import TYPE_CHECKING
-
-from . import env
-
-if TYPE_CHECKING:  # avoids a cycle: tenancy is pure, paths is imported very early
-    from .tenancy import TenantContext
-
-APP_DIR_NAME = "JustHireMe"
-TAURI_IDENTIFIER = "com.vasudev-siddh.justhireme"
-
-# NOTE on JHM_APP_DATA_DIR defaulting: app_data_dir() below is deliberately a
-# *pure* function of the environment (unit tests mock exactly these env vars
-# and expect deterministic output — see tests/unit/common/test_app_data_paths.py).
-# The "guess the real Tauri directory" fix for a bare `python main.py` (no
-# JHM_APP_DATA_DIR from the Rust shell) lives in main.py instead, as a
-# one-time startup step that sets JHM_APP_DATA_DIR itself before any other
-# module reads it — see main.py's _adopt_tauri_app_data_dir_if_unset(). That
-# keeps this module side-effect-free and keeps probing the disk for a
-# hardcoded personal path out of a function every test in this file mocks.
-
-
-def app_data_base_dir() -> Path:
-    configured = env.text(env.APP_DATA_BASE_DIR)
-    if configured:
-        return Path(configured).expanduser()
-    system = platform.system().lower()
-    if system == "windows":
-        return Path(env.text(env.LOCAL_APP_DATA) or Path.home() / "AppData" / "Local").expanduser()
-    if system == "darwin":
-        return Path.home() / "Library" / "Application Support"
-    return Path(env.text(env.XDG_DATA_HOME) or Path.home() / ".local" / "share").expanduser()
-
-
-def app_data_dir() -> Path:
-    configured = env.text(env.APP_DATA_DIR)
-    if configured:
-        return Path(configured).expanduser()
-    return app_data_base_dir() / APP_DIR_NAME
-
-
-def app_data_path(*parts: str) -> Path:
-    return app_data_dir().joinpath(*parts)
-
-
-def adopt_tauri_app_data_dir_if_unset() -> Path | None:
-    """Adopt an existing desktop data root for standalone backend tooling.
-
-    Tauri passes ``JHM_APP_DATA_DIR`` to the sidecar. Standalone scripts do not,
-    so without this explicit one-time adoption they can silently target the
-    fallback Local-AppData database instead of the installed desktop database.
-    ``app_data_dir`` itself stays a pure function of the environment.
-    """
-    if configured := env.text(env.APP_DATA_DIR):
-        return Path(configured).expanduser()
-    system = platform.system().lower()
-    if system == "windows":
-        base = Path(
-            env.text(env.ROAMING_APP_DATA) or Path.home() / "AppData" / "Roaming"
-        )
-    elif system == "darwin":
-        base = Path.home() / "Library" / "Application Support"
-    else:
-        base = Path(env.text(env.XDG_DATA_HOME) or Path.home() / ".local" / "share")
-    candidate = base.expanduser() / TAURI_IDENTIFIER
-    if not (candidate / "crm.db").exists():
-        return None
-    env.set_value(env.APP_DATA_DIR, str(candidate))
-    return candidate
-
-
-def tenant_data_dir(tenant: TenantContext | None = None) -> Path:
-    """Root for stores that isolate by namespace rather than by row.
-
-    Kùzu and LanceDB have no row-level security, so each tenant gets its own
-    directory. This is the ONLY place that mapping is made — a path built by
-    hand somewhere else is how one tenant ends up reading another's graph.
-
-    The desktop build (single tenant) keeps using the flat app-data directory so
-    existing installs are untouched; only the hosted build namespaces.
-    """
-    from .tenancy import LOCAL_TENANT_ID
-
-    if tenant is None or tenant.tenant_id == LOCAL_TENANT_ID:
-        return app_data_dir()
-    return app_data_dir() / "tenants" / tenant.namespace
-
-
-def tenant_data_path(*parts: str, tenant: TenantContext | None = None) -> Path:
-    return tenant_data_dir(tenant).joinpath(*parts)
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -1193,682 +1127,829 @@ def tenant_data_path(*parts: str, tenant: TenantContext | None = None) -> Path:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7009d426` (2026-12-26)
-**Commit Message**: Lead with the job board and keep the paused desktop app in its own guide
+### Incident Patch 1: `12206fe2` (2026-12-26)
+**Commit Message**: Merge pull request #218 from vasu-devs/fix/wrong-application-answers
 
-Show the browser experience, document local setup and bring finished website changes back to main through checked pull requests.
+Stop applications going out with wrong answers, and cleanup discarding live leads
 
-**File**: `.github/CONTRIBUTING.md` (modified, +8/-19)
+**File**: `backend/automation/actuator.py` (modified, +4/-4)
 ```diff
-@@ -2,26 +2,13 @@
+@@ -248,10 +248,10 @@ async def _fill_dom(p, j: dict, a: str):
  
- Thank you for helping build JustHireMe.
  
--JustHireMe is a local-first OSS job intelligence workbench. The goal is not to build a spammy auto-apply machine. The goal is to help users find better jobs, understand fit, and generate stronger application material while keeping their data local.
-+The [website](../website/) is the active project. It collects public openings from employers and matches them to a résumé in the browser. Desktop development is on hold. The [desktop guide](../docs/desktop.md) covers existing releases.
- 
--## Project Scope
-+## Website contributions
- 
--The core OSS scope is:
-+Start from the latest `main`. Keep each change on a short-lived branch and open a pull request back to `main` as soon as that change is tested. Include the steps you ran and any gaps. Wait for all checks to pass before merging. Publishing the website is a separate step.
- 
--- scraping job leads from reliable sources
--- filtering low-quality leads
--- ranking candidate/job fit
--- using graph and vector data for profile-aware matching
--- generating tailored resume, cover letter, and outreach drafts
--- maintaining a local-first desktop experience
--
--Experimental scope:
--
--- browser automation
--- auto-apply
--- form reading/filling
--
--Automation code can be improved, but it should not dominate the main product experience or public docs.
-+Follow the [local setup](../README.md#run-the-website-locally) and [website test instructions](../website/LOCAL_FIRST.md#commands). Use fictional profiles and keep the generated job feed out of Git.
- 
- ## Code Of Conduct
- 
-@@ -84,7 +71,7 @@ Prefer small PRs. A good PR usually does one thing:
- 
- Avoid mixing unrelated refactors with feature work.
- 
--## Local Development Setup
-+## Desktop development setup
- 
- ### Requirements
- 
-@@ -186,7 +173,9 @@ Add tests for:
- 
- ### UI Changes
- 
--At minimum:
-+For the website, run the [website checks](../website/LOCAL_FIRST.md#commands) and verify the affected browser flow.
-+
-+For the desktop app:
- 
- - run `npm run typecheck`
- - run `npm test`
-```
-
-**File**: `AGENTS.md` (added, +11/-0)
-```diff
-@@ -0,0 +1,11 @@
-+# JustHireMe
-+
-+The job board in `website/` is the active product. Desktop development is on hold. Keep the existing desktop releases and checks working.
-+
-+## Website changes
-+
-+- Start new work from the latest `origin/main`. Use a short-lived branch for each focused change. Leave unrelated work in other checkouts alone.
-+- Follow [the website guide](website/LOCAL_FIRST.md#commands). Run the relevant tests and build, then exercise the changed flow. Keep personal data, credentials and generated job feeds out of commits.
-+- Bring each completed change back to `main` through a pull request as soon as it is approved. Do not accumulate releases on a separate website branch. Follow the maintainer’s approval rules for pushes, pull requests and merges.
-+- Merge only after all checks pass on the current revision. Verify that the change reached `origin/main` and report anything still pending.
-+- A merge and a production release are separate actions. Keep the existing manual promotion process.
-```
-
-**File**: `README.md` (modified, +42/-711)
-```diff
-@@ -1,741 +1,72 @@
--<h1 align="center">JustHireMe</h1>
-+# JustHireMe
- 
--<p align="center">
--  <strong>Local-first AI job intelligence for scraping better roles, ranking fit, and generating tailored application materials.</strong>
--</p>
--
--<p align="center">
--  <a href="LICENSE"><img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-2ea44f?style=for-the-badge"></a>
--  <img alt="Status: Stable v1" src="https://img.shields.io/badge/status-stable_v1-16a34a?style=for-the-badge">
--  <img alt="Local First" src="https://img.shields.io/badge/local--first-yes-0ea5e9?style=for-the-badge">
--  <img alt="Desktop: Tauri" src="https://img.shields.io/badge/desktop-Tauri-24c8db?style=for-the-badge">
--  <img alt="Backend: Python" src="https://img.shields.io/badge/backend-Python_3.13-3776ab?style=for-the-badge">
--  <a href="https://github.com/sponsors/vasu-devs"><img alt="GitHub Sponsors" src="https://img.shields.io/github/sponsors/vasu-devs?style=for-the-badge&logo=githubsponsors&label=Sponsor&color=EA4AAA"></a>
--</p>
--
--<p align="center">
--  <a href="https://trendshift.io/repositories/30452?utm_source=trendshift-badge&utm_medium=badge&utm_campaign=badge-trendshift-30452" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/30452/daily?language=Python" alt="vasu-devs%2FJustHireMe | Trendshift" width="250" height="55"/></a>
--  <a href="https://trendshift.io/repositories/30452?utm_source=trendshift-badge&utm_medium=badge&utm_campaign=badge-trendshift-30452" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/30452/daily" alt="vasu-devs%2FJustHireMe | Trendshift" width="250" height="55"/></a>
--</p>
--
--<p align="center">
--  <a href="#what-it-does">What It Does</a>
--  &middot;
--  <a href="#visual-workflow">Workflow</a>
--  &middot;
--  <a href="#architecture">Architecture</a>
--  &middot;
--  <a href="#quick-start">Quick Start</a>
--  &middot;
--  <a href="#standard-procedure">Standard Procedure</a>
--  &middot;
--  <a href="#agent-skill-and-mcp">Agent Skill + MCP</a>
--  &middot;
--  <a href="#contributing">Contributing</a>
--  &middot;
--  <a href="#roadmap">Roadmap</a>
--</p>
--
-----
--
--## Star History
--
--<a href="https://www.star-history.com/?repos=vasu-devs%2FJustHireMe&type=timeline&legend=top-left">
-- <picture>
--   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=vasu-devs/JustHireMe&type=timeline&theme=dark&legend=top-left" />
--   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=vasu-devs/JustHireMe&type=timeline&legend=top-left" />
--   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=vasu-devs/JustHireMe&type=timeline&legend=top-left" />
-- </picture>
--</a>
--
-----
--
--## The Short Version
--
--JustHireMe is an AGPL-licensed, local-first desktop workbench for people who are tired of noisy job boards and black-box AI apply tools.
--
--## Maintainer
--
--JustHireMe is built and maintained by Vasudev Siddh - full-stack AI engineer, open-source builder, and the person who got tired of bad job boards and built something better.
--
--I take on small paid projects to fix slow or unreliable AI agents. [Email me one example](mailto:siddhvasudev1402@gmail.com?subject=Paid%20agent%20fix%20via%20JustHireMe&body=Please%20use%20made-up%20details.%20Leave%20out%20names%2C%20logs%2C%20recordings%20and%20API%20keys.%0D%0A%0D%0AWhat%20I%20expected%20the%20agent%20to%20do%0D%0A%0D%0AWhat%20happened%20instead%0D%0A%0D%0AStack%20or%20deadline%20%28optional%29%0D%0A) with private details removed.
--
--**Sponsor the project** - Sponsorship keeps JustHireMe actively maintained, funds source adapter coverage, and supports the local-first architecture that makes this different from every cloud-first alternative.
--
--## Current Status
--
--JustHireMe's stable core is the local-first desktop workbench, Python sidecar API, lead ingestion, deterministic ranking, profile-aware matching, local CRM workflows, and document/outreach generation. Every release is built by GitHub Actions from a `v*` tag and now ships installers for **Windows, macOS, and Linux**.
--
--| Area | Status |
--| --- | --- |
--| Frontend workbench | Stable |
--| Python sidecar API | Stable |
--| Scraper, ranking, vector matching, and customizer core | Supported open-source scope |
--| Windows installer (`.exe`) | Released every version |
--| macOS installer (`.dmg` + `.app`) | Released every version (ad-hoc signed, **not yet notarized** — Gatekeeper may need "Open Anyway"; see [docs/release/INSTALL_MACOS.md](docs/release/INSTALL_MACOS.md)) |
--| Linux packages (`.deb` + AppImage) | Released every version |
--| Auto-update | Built in; the app updates itself from the latest GitHub release |
--| Thin installer + first-run runtime | Installer is ~100 MB; the heavy runtime (browser + vector libs + embedding model) downloads once on first run, then is cached |
--| Dark mode | Ligh
-```
-
-**File**: `docs/desktop.md` (added, +615/-0)
-```diff
-@@ -0,0 +1,615 @@
-+# JustHireMe desktop app
-+
-+**Desktop development is on hold.** This guide covers the existing desktop releases.
-+For the actively developed project, [open the job board](https://justhireme.ai/) or [run the website locally](../README.md#run-the-website-locally).
-+
-+[Install the app](#install-the-desktop-app) · [Developer setup](#full-desktop-setup) · [Architecture](#architecture) · [Agent skill and MCP](#agent-skill-and-mcp)
-+
-+## Desktop features
-+
-+The desktop edition combines a Tauri workbench and a Python API. The notes below describe the existing releases for Windows, macOS and Linux.
-+
-+| Area | Status |
-+| --- | --- |
-+| Frontend workbench | Stable |
-+| Python sidecar API | Stable |
-+| Scraper, ranking, vector matching, and customizer core | Supported open-source scope |
-+| Windows installer (`.exe`) | Released every version |
-+| macOS installer (`.dmg` + `.app`) | Released every version (ad-hoc signed, **not yet notarized** — Gatekeeper may need "Open Anyway"; see [docs/release/INSTALL_MACOS.md](../docs/release/INSTALL_MACOS.md)) |
-+| Linux packages (`.deb` + AppImage) | Released every version |
-+| Auto-update | Built in; the app updates itself from the latest GitHub release |
-+| Thin installer + first-run runtime | Installer is ~100 MB; the heavy runtime (browser + vector libs + embedding model) downloads once on first run, then is cached |
-+| Dark mode | Light / Dark / System, system-aware, shipped |
-+| Local embeddings | Bundled ONNX model (`all-MiniLM-L6-v2`) with a deterministic hashing fallback — semantic matching works fully offline, no API key |
-+| Keyless by default | Discovery, ranking, and generation all run with zero API key — local Ollama or your existing Claude Code / Codex CLI subscription can power every LLM step; keyed providers (OpenAI, Gemini, Groq, and 15+ others) are optional, not required |
-+| Field-agnostic | Discovery, ranking, and tailoring work for any field (healthcare, trades, finance, law, education, hospitality, creative, software, ...) — scoring is relative to the candidate's own domain, not a fixed tech vocabulary |
-+| Location-agnostic | Targets any city/region worldwide; location is auto-detected from your résumé (or set explicitly), with remote / hybrid / onsite preference |
-+| Resume tailoring | Works for any field (engineering, design, finance, healthcare, education, trades, ...) |
-+| Résumé/profile ingestion | Tolerates real-world profile shapes (PDF/DOCX/TXT/MD, JSON Resume exports, LinkedIn zips, GitHub, portfolio URLs) and shows a transparent import report — what was pulled in, skipped, or capped |
-+| Explainable matching | Fit scores are backed by GraphRAG proof from your own Kùzu skill/project graph, not just a number |
-+| Browser automation / auto-apply | Guarded, candidate-authorized, disabled per candidate by default |
-+| API key storage | Local app settings; `.env` is for development overrides; OS keychain planned |
-+
-+If you are new here, start with the frontend preview first. If you want to contribute backend behavior, source adapters, or packaging, use the full desktop setup below.
-+
-+It helps you:
-+
-+| Stage | What JustHireMe Does | Why It Matters |
-+| --- | --- | --- |
-+| Scrape | Collect leads from ATS boards, feeds, communities, APIs, and configured sources | You are not locked into one job board |
-+| Quality Gate | Reject stale, thin, spammy, senior-only, or low-context leads before they pollute the pipeline | Better signal, less cleanup |
-+| Rank | Score lead quality and candidate fit with explainable deterministic rules, feedback learning, and optional LLM reasoning | You can see why a role is worth attention |
-+| Match | Use Kuzu graph data and LanceDB vectors to compare jobs against your profile context | Matching is profile-aware, not keyword-only |
-+| Customize | Generate tailored resume PDF, cover letter PDF, and outreach drafts | You get a useful package, not just a list of links |
-+
-+> Guarded auto-apply is opt-in per candidate. It only attempts verified active opportunities that pass candidate fit, eligibility, profile, form-safety, duplicate, and daily-limit gates, and it records success only after the employer site returns positive confirmation. CAPTCHA, authentication, sensitive questions, and ambiguous required fields stop for manual review.
-+
-+---
-+
-+## Visual Workflow
-+
-+```mermaid
-+flowchart LR
-+    A["Import Resume / Profile"] --> B["Profile Graph<br/>Kuzu"]
-+    A --> C["Skill + Project Vectors<br/>LanceDB"]
-+    D["Scraper Sources"] --> E["Normalized Leads"]
-+    E --> F["Lead Quality Gate"]
-+    F --> G["Ranker + Evaluator"]
-+    B --> G
-+    C --> G
-+    G --> H["Lead Pipeline"]
-+    H --> I["Customizer"]
-+    I --> J["Resume PDF"]
-+    I --> K["Cover Letter PDF"]
-+    I --> L["Outreach Drafts"]
-+```
-+
-+```mermaid
-+flowchart TD
-+    S["Source Adapter"] --> N["Normalize Lead"]
-+    N --> Q{"Quality Gate"}
-+    Q -- "Reject" --> R["Filtered with reason"]
-+    Q -- "Accept" --> C["Local CRM"]
-+    C --> E["F
-```
-
----
-
-### Incident Patch 2: `2803d5b2` (2026-12-26)
-**Commit Message**: Add 141 employers hiring in India, and collect in half the memory
-
-Each one's own careers page links to the board it is read from or loads
-its jobs from there. India goes from 1,000 jobs without SmartRecruiters
-to about 1,960.
-
-The nightly run needed more memory than its function has. It now lets go
-of old postings as each employer is read, of the last collection before
-it packs the new one, and reads phrases one employer at a time. The list
-that comes out is the same, plus a few openings that an old copy of
-themselves used to hide.
-
-**File**: `website/LOCAL_FIRST.md` (modified, +4/-2)
-```diff
-@@ -29,7 +29,9 @@ Three checks need extra setup. `tests/analytics-browser.mjs` takes a saved copy
- 
- Ten workers share 120 seconds of the function’s 300. Reading the postings and storing them takes the rest. `npm run collect` allows 15 minutes and does the same work without the database.
- 
--`server/boards.js` lists the employers: 325 on Ashby, Greenhouse, Lever, Recruitee and Workday. A few rules keep the list useful.
-+The function has 2 GB of memory, and Node may take about half of that before it gives up. A run on 18,000 jobs still finishes with 700 MB. To keep it there, `collect` lets go of old postings as each employer is read, `runCollection` lets go of the last collection before it packs the new one, and `phrases.js` reads one employer at a time.
-+
-+`server/boards.js` lists the employers: 466 on Ashby, Greenhouse, Lever, Recruitee and Workday. A few rules keep the list useful.
- 
- - **Window.** 60 days by default. Employers that post hundreds of jobs a month keep 30, so none fills the board.
- - **Newest first.** Workday needs one request per job, so an employer there is limited to its newest 150. Jobs already known are not requested again.
-@@ -40,7 +42,7 @@ Most Workday sites refuse automated readers, and SmartRecruiters lets only Linke
- 
- `server/listingFacts.js` fills in pay, workplace and hours only from explicit text. If a posting contradicts itself, the field stays empty.
- 
--**Adding an employer.** Find its board on one of the six platforms, confirm on the company’s own site that the board belongs to it, add it to `boards.js`, then run `npm run collect` and `npm test`. `server/careers.js` looks for board links on some company career pages and reports them under `runs[].discovery` in `/api/collection-status`. It never adds one by itself.
-+**Adding an employer.** Find its board on one of the five platforms, confirm on the company’s own site that the board belongs to it (its careers page links to the board or loads its jobs from there), add it to `boards.js`, then run `npm run collect` and `npm test`. `server/careers.js` looks for board links on some company career pages and reports them under `runs[].discovery` in `/api/collection-status`. It never adds one by itself.
- 
- ### How long a job stays
+ _SENSITIVE_QUESTION_RE = re.compile(
+-    r"\b(sponsor(?:ship)?|work authori[sz]ation|visa|citizen(?:ship)?|race|ethnic|"
+-    r"gender|sex(?:ual)?|disab|veteran|criminal|conviction|background check|"
+-    r"salary|compensation|expected pay|notice period|relocat|privacy|terms|"
+-    r"non[- ]?compete|bond|legal agreement|demographic)\b",
++    r"\b(sponsor\w*|work authori[sz]ation|authori[sz]ed to work|visas?|citizen\w*|race|ethnic\w*|"
++    r"gender|sex(?:ual\w*)?|disab\w*|veterans?|criminal|convict\w*|background checks?|"
++    r"salary|compensation|expected pay|notice period|relocat\w*|privacy|terms|"
++    r"non[- ]?compete|bonds?|legal agreements?|demographics?)\b",
+     re.I,
+ )
  
 ```
 
-**File**: `website/server/boards.js` (modified, +32/-4)
+**File**: `backend/core/draft_folders.py` (added, +27/-0)
 ```diff
-@@ -3,7 +3,8 @@ import { workdaySites } from "../src/jobs/employerLinks.js";
- // that no single one fills the board. Everyone else's stay for two (see catalog.js).
- const busy = 30, busiest = new Set((
-     "lucidmotors openai snowflake anthropic elastic roblox rocketlab nebius scaleai reddit pinterest gopuff weloglobal spotify wpp charliehealth " +
--    "sierra epicgames scopely ogilvy riotgames grafanalabs airwallex hellofresh formlabs robinhood brex paytmpayments purestorage doordashusa okx").split(" "));
-+    "sierra epicgames scopely ogilvy riotgames grafanalabs airwallex hellofresh formlabs robinhood brex paytmpayments purestorage doordashusa okx " +
-+    "capco wppmedia nice coupang spacexglobal veeamsoftware fivetran cognition icapitalnetwork").split(" "));
- // A large Workday employer's list is cut to India and the UK unless named here. Null means all of it.
- const countries = { sutterhealth:["us"], nyp:["us"], labcorp:["us"], ochsner:["us"], mckesson:["us"], target:["us","in"], postman:null };
- // Employers whose every job is in one country, and who only name the town.
-@@ -29,7 +30,11 @@ const boards = {
-     preply:"Preply", socure:"Socure", formenergy:"Form Energy", "grow-therapy":"Grow Therapy", bravehealth:"Brave Health", sondermind:"SonderMind",
-     "hinge-health":"Hinge Health", oyster:"Oyster", paddle:"Paddle", supercell:"Supercell", sardine:"Sardine",
-     virtahealth:"Virta Health", nash:"Nash", amplify:"Amplify", babbel:"Babbel", classdojo:"ClassDojo", industrious:"Industrious",
--    lemfi:"LemFi", "thought-machine":"Thought Machine", snyk:"Snyk", poshmark:"Poshmark", owkin:"Owkin" },
-+    lemfi:"LemFi", "thought-machine":"Thought Machine", snyk:"Snyk", poshmark:"Poshmark", owkin:"Owkin",
-+    // Hiring in India, added 26 December 2026
-+    opengov:"OpenGov", sophos:"Sophos", tekion:"Tekion", certifyos:"CertifyOS", uipath:"UiPath", span:"SPAN", g2:"G2", ddn:"DDN", cognition:"Cognition",
-+    qlub:"qlub", "3y-health":"3Y Health", diagrid:"Diagrid", "bidgely-inc":"Bidgely", nivoda:"Nivoda", niural:"Niural", coderabbit:"CodeRabbit",
-+    "liveramp-inc":"LiveRamp", beyondsoft:"Beyondsoft", "interview-kickstart":"Interview Kickstart", junipersquare:"Juniper Square" },
-   greenhouse: { purestorage:"Everpure", graphcore:"Graphcore", sigmoid:"Sigmoid", okx:"OKX", taketwo:"Take-Two", autotrader:"Auto Trader",
-     tcs:"Thornbury Community Services", acumen:"Acumen", oneacrefund:"One Acre Fund", axios:"Axios", jumia:"Jumia", doordashusa:"DoorDash",
-     twistbioscience:"Twist Bioscience", chargepoint:"ChargePoint", seatgeek:"SeatGeek", coalition:"Coalition",
-@@ -69,14 +74,37 @@ const boards = {
-     twitch:"Twitch", twochairs:"Two Chairs", uberfreight:"Uber Freight", upstart:"Upstart", vercel:"Vercel", wpp:"WPP", ziprecruiter:"ZipRecruiter",
-     zuora:"Zuora", shipmonk:"ShipMonk", isomorphiclabs:"Isomorphic Labs", cloudbeds:"Cloudbeds", instawork:"Instawork",
-     cloudsek:"CloudSEK", generalassembly:"General Assembly", yipitdatajobs:"YipitData", givedirectly:"GiveDirectly", aclu:"ACLU",
--    guidepointsecurity:"GuidePoint Security", highradius:"HighRadius", turing:"Turing", truecaller:"Truecaller", druva:"Druva" },
-+    guidepointsecurity:"GuidePoint Security", highradius:"HighRadius", turing:"Turing", truecaller:"Truecaller", druva:"Druva",
-+    // Hiring in India, added 26 December 2026
-+    capco:"Capco", wppmedia:"WPP Media", nice:"NICE", ensono:"Ensono", oliverseapac:"OLIVER", coupang:"Coupang", ethoslife:"Ethos", karya:"Karya",
-+    connectwise:"ConnectWise", valtech:"Valtech", smartsheet:"Smartsheet", anaplan:"Anaplan", point72:"Point72", deepintent:"DeepIntent",
-+    spacexglobal:"SpaceX", veeamsoftware:"Veeam Software", coherehealth:"Cohere Health", gomotive:"Motive", roboyo:"Roboyo", addepar1:"Addepar",
-+    fictiv:"Fictiv", thirdbridge:"Third Bridge", syndigo:"Syndigo", bluevineindia:"Bluevine", guidepoint:"Guidepoint", zoomrx:"ZoomRx",
-+    redwoodsoftware:"Redwood Software", freshprints:"Fresh Prints", couchbaseinc:"Couchbase", globalhealthcareexchangeinc:"GHX", konovo:"Konovo",
-+    tripactions:"Navan", five9:"Five9", workatbackbase:"Backbase", axicorpfinancialservicesptyltd:"Axi", fivetran:"Fivetran", gruve:"Gruve", rzr:"RZR",
-+    blinkhealth:"Blink Health", invoicecloud:"InvoiceCloud", sitimecorporation:"SiTime", zetaglobal:"Zeta Global", galaxydigitalservices:"Galaxy Digital",
-+    emergenceai:"Emergence AI", alphasense:"AlphaSense", arcesiumllc:"Arcesium", "66degrees":"66degrees", cannondesign:"CannonDesign",
-+    highmetric:"NewRocket", brandtechplus:"Brandtech+", cordance:"Cordance", woolpert:"Woolpert", legion:"Legion", zoominfo:"ZoomInfo", zinnia:"Zinnia",
-+    commerceiq:"CommerceIQ", eclinicalsolutions:"eClinical Solutions", gleanwork:"Glean", reltio:"Reltio", knowbe4:"KnowBe4", asteralabs:"Astera Labs",
-+    neuraflash:"NeuraFlash", icapitalnetwork:"iCapital", falconx:"FalconX", insurityindia:"Insurity", bottomlinetechnologies:"Bottomline",
-+    definitivehcindia:"Defi
+@@ -0,0 +1,27 @@
++"""Names and finds a lead's draft folder, so every caller agrees on whose it is."""
++
++from __future__ import annotations
++
++import re
++from pathlib import Path
++
++
++def folder_suffix(job_id: object) -> str:
++    return re.sub(r"[^a-zA-Z0-9_-]+", "-", str(job_id or ""))
++
++
++def find_draft_folder(job_id: object, drafts_dir: Path) -> Path | None:
++    """The folder that belongs to this lead, or None.
++
++    Older folders end in only the first 8 characters of the job_id. That still
++    identifies a scraped lead (its id is a hash), but not a pasted link: those
++    ids all start ``intake_``, so a short folder may hold another job's answers.
++    """
++    suffix = folder_suffix(job_id)
++    if not suffix or not drafts_dir.exists():
++        return None
++    suffixes = [suffix]
++    if re.match(r"[0-9a-f]{8}", suffix):
++        suffixes.append(suffix[:8])
++    folders = sorted(drafts_dir.iterdir())
++    return next((p for s in suffixes for p in folders if p.name.endswith(f"-{s}") and p.is_dir()), None)
 ```
 
-**File**: `website/server/catalog.js` (modified, +4/-1)
+**File**: `backend/data/sqlite/leads.py` (modified, +19/-15)
 ```diff
-@@ -1,3 +1,4 @@
-+import { createHash } from "node:crypto";
- import { sources, readBoard } from "./sources.js";
- import { reviewed } from "../src/jobs/reviewed.js";
- import { countBoards, day as DAY, expiresAt, freshJobs, retentionDays } from "../src/jobs/freshness.js";
-@@ -56,6 +57,8 @@ export async function collect(previous, now = Date.now(), read = readBoard, targ
-       const failed = !rows;
-       const prior = last?.verified;
-       const verified = failed ? prior || null : checked;
-+      // Half of what some employers list is older than we show. Let go of it now: the run has only so much memory.
-+      if (rows) rows = freshJobs(rows, boardDays, now);
-       if (failed) rows = verified && now - Date.parse(verified) < 2 * DAY
-         ? cached : [];
-       results[i] = { rows, board: { key, company, verified, failed, attempts, windowDays:boardDays, ...stats, ...(failed ? {reason} : {}), count: rows.length } };
-@@ -70,7 +73,7 @@ export async function collect(previous, now = Date.now(), read = readBoard, targ
-       // Some employers publish the same opening several times over. Show it
-       // once, under the ID people may already have saved.
-       if (job.description) {
--        const same = [job.company, job.title, job.location, job.workplace, job.description].join("\n");
-+        const same = createHash("sha256").update([job.company, job.title, job.location, job.workplace, job.description].join("\n")).digest("base64");
-         const twin = postings.get(same);
-         if (twin && (old.has(twin) || !prior)) continue;
-         if (twin) jobs.delete(twin);
-```
-
-**File**: `website/server/collector.js` (modified, +4/-1)
-```diff
-@@ -56,7 +56,10 @@ export async function runCollection({ recovery = false, now = Date.now(), store
-     report.failed = snapshot.boards.filter(board => board.failed).map(board => board.key);
-     report.sources = snapshot.boards.length;
-     if (report.failed.length === report.sources) throw new Error("All boards failed");
--    if (expansion && (!previous || snapshot.boards.every(board=>existing.has(board.key) || board.failed)))
-+    const alone = !previous;
-+    // The run has only so much memory, and packing the new list needs the room.
-+    previous = null;
-+    if (expansion && (alone || snapshot.boards.every(board=>existing.has(board.key) || board.failed)))
-       throw new Error("Expansion unavailable");
-     step = "publish";
-     const catalog = await publish({ ...snapshot, supply: supplySummary(snapshot, now) }, token, { store, prior,
-```
-
-**File**: `website/server/phrases.js` (modified, +12/-6)
-```diff
-@@ -36,15 +36,21 @@ const add = (list, name, company) => {
- const count = by => by instanceof Set ? by.size : by === undefined ? 0 : 1;
+@@ -468,14 +468,17 @@ def lead_cleanup_reasons(lead: dict) -> list[str]:
  
- export function minePhrases(jobs) {
--  // Employers repeat whole paragraphs across their openings. Each line is read once, for all the jobs that have it.
--  const stock = new Set(vocabulary.flat().map(spelled)), lines = new Map(), named = new Map(), names = new Map();
--  jobs.forEach((job, n) => { for (const line of new Set(analyzePosting(job).text.split("\n"))) { const at = lines.get(line); if (at) at.push(n); else lines.set(line, [n]); } });
--  for (const [line, at] of lines) {
-+  const stock = new Set(vocabulary.flat().map(spelled)), named = new Map(), names = new Map();
-+  // Employers repeat whole paragraphs across their openings. Each line is read once, for all of that employer's jobs that have it.
-+  // One employer at a time: a line keeps its whole posting in memory, and the collector may use only so much.
-+  const employer = Map.groupBy(jobs.keys(), n => jobs[n].company);
-+  function* linesOf(rows) {
-+    const lines = new Map();
-+    for (const n of rows) for (const line of new Set(analyzePosting(jobs[n]).text.split("\n"))) { const at = lines.get(line); if (at) at.push(n); else lines.set(line, [n]); }
-+    yield* lines;
-+  }
-+  for (const [company, rows] of employer) for (const [line] of linesOf(rows)) {
-     const asked = new Map();
-     for (const [, list] of line.matchAll(cue)) for (const part of list.split(/\b(?:and|or|to|with|for|in|of|while|that|which|as|on|from|within|across|using|through|by|at)\b|[–—]/i))
-       for (const { words, from, to, name } of phrasesIn(part))
-         if ((!around.has(words[from].word) || from < to && opening.has(words[from].word)) && !around.has(words[to].word) && /^\p{L}.|^\p{N}.*\s/u.test(name) && !stock.has(name)) asked.set(name, asked.get(name) || words.slice(from, to + 1).every(token => token.proper));
--    if (asked.size) for (const company of new Set(at.map(n => jobs[n].company))) for (const [name, proper] of asked) {
-+    for (const [name, proper] of asked) {
-       add(named, name, company);
-       if (proper) add(names, name, company);
-     }
-@@ -55,7 +61,7 @@ export function minePhrases(jobs) {
-   named.clear();
-   names.clear();
-   const starts = new Set([...skills.keys()].map(name => name.split(" ")[0]));
--  for (const [line, at] of lines) {
-+  for (const rows of employer.values()) for (const [line, at] of linesOf(rows)) {
-     const here = new Map();
-     for (const { words, from, to, name } of phrasesIn(line, starts)) if (skills.has(name) && here.get(name) !== 1.5) {
-       const weight = firmness(line, words[from].start, words[to].end - words[from].start);
-```
-
-**File**: `website/server/sources.js` (modified, +1/-1)
-```diff
-@@ -264,7 +264,7 @@ export async function readBoard(source, now, signal, stats = {}, days = 30, know
-     let job;
-     try { if (row) job = normalize(source,row,now); } catch { /* isolate a malformed posting */ }
-     if (!job) { rejected++; continue; }
--    if (/\b(?:talent (?:community|pool|network)|general application|open application|join our talent|expression of interest|future opportunities)\b/i.test(job.title)) continue;
-+    if (/\b(?:talent (?:community|pool|network)|general application|open application|join our talent|expression of interest|future opportunit(?:y|ies)|job template)\b/i.test(job.title)) continue;
-     jobs.push(job);
-   }
-   stats.rejected = rejected;
-```
-
-**File**: `website/tests/collector.mjs` (modified, +4/-0)
-```diff
-@@ -207,6 +207,10 @@ test("an opening published several times is shown once, under the ID people alre
-   const next = await collect(first, start + day, async () => [...copies, elsewhere], board);
-   assert.deepEqual(next.jobs.map(job => job.id).sort(), ["greenhouse:b", "greenhouse:d"]);
-   assert.deepEqual(next.changes, { added:0, removed:0, expired:0, carried:0 });
-+  // A copy too old to show doesn't take the fresh one with it.
-+  const stale = { ...copies[0], posted:new Date(start - 90 * day).toISOString() };
-+  const mixed = await collect(null, start, async () => [stale, copies[1]], board);
-+  assert.deepEqual(mixed.jobs.map(job => job.id), ["greenhouse:b"]);
- });
  
- test("titles and plain-text descriptions read cleanly", () => {
+ def cleanup_bad_leads(limit: int = 1000, dry_run: bool = False, db_path: str = DEFAULT_DB_PATH) -> dict:
++    """Discard junk leads nobody has acted on yet. Listing the statuses it may
++    touch, rather than the ones it may not, keeps drafts, proposals and offers
++    safe when a new status is added."""
+     limit = max(1, min(int(limit or 1000), 5000))
+     conn = get_connection(db_path)
+     try:
+         rows = conn.execute(
+             f"""
+             SELECT {LEAD_SELECT_COLUMNS}
+             FROM leads
+-            WHERE status NOT IN ('approved','applied','interviewing','rejected','accepted','discarded','completed')
++            WHERE status IN ('discovered','evaluating','matched')
+             ORDER BY created_at DESC
+             LIMIT ?
+             """,
+@@ -490,27 +493,28 @@ def cleanup_bad_leads(limit: int = 1000, dry_run: bool = False, db_path: str = D
+                 continue
+ 
+             note = "DB cleanup: " + "; ".join(reasons)
++            if not dry_run:
++                changed = conn.execute(
++                    """
++                    UPDATE leads
++                    SET status='discarded', feedback='incorrect_category', feedback_note=?
++                    WHERE job_id=? AND status=?
++                    """,
++                    (note[:1000], lead["job_id"], lead["status"]),
++                ).rowcount
++                if not changed:
++                    continue  # the user acted on it after we read it
++                conn.execute(
++                    "INSERT INTO events(job_id,action) VALUES(?,?)",
++                    (lead["job_id"], note[:1000]),
++                )
+             touched.append({
+                 "job_id": lead["job_id"],
+                 "title": lead.get("title", ""),
+                 "company": lead.get("company", ""),
+                 "platform": lead.get("platform", ""),
+                 "reasons": reasons,
+             })
+-            if dry_run:
+-                continue
+-            conn.execute(
+-                """
+-                UPDATE leads
+-                SET status='discarded', feedback='incorrect_category', feedback_note=?
+-                WHERE job_id=?
+-                """,
+-                (note[:1000], lead["job_id"]),
+-            )
+-            conn.execute(
+-                "INSERT INTO events(job_id,action) VALUES(?,?)",
+-                (lead["job_id"], note[:1000]),
+-            )
+ 
+         conn.commit()
+     finally:
 ```
 
-**File**: `website/tests/supply.mjs` (modified, +6/-0)
+**File**: `backend/reporting/service.py` (modified, +4/-5)
 ```diff
-@@ -35,6 +35,12 @@ test("discovery reports a migrated or unknown board without following it",()=>{
-   const result=boardLinks(text,"Linear");
-   assert.deepEqual(result.map(x=>[x.slug,x.review]),[["linear",false],["newboard",true]]);
- });
-+test("a hiring team's template or standing invitation is not an opening",async t=>{
-+  const titles=["Data Engineer","India Job Template","Future Opportunity - Customer","Join our Talent Community"];
-+  t.mock.method(globalThis,"fetch",async()=>response({jobs:titles.map((title,i)=>({id:i+1,title,absolute_url:"https://job-boards.greenhouse.io/stripe/jobs/"+(i+1),
-+    first_published:"2026-12-01T00:00:00Z",content:"Work with data.",location:{name:"Pune, India"}}))}));
-+  assert.deepEqual((await readBoard(source("stripe"),now,signal)).map(job=>job.title),["Data Engineer"]);
-+});
- test("Recruitee only accepts live offers on the registered career domain",()=>{
-   const job={title:"Analyst",status:"published",slug:"analyst",careers_url:"https://careers.bunq.com/o/analyst",
-     published_at:"2026-12-01 03:00:00 UTC",description:"Analysis",requirements:"SQL"};
+@@ -18,6 +18,7 @@
+ import re
+ from pathlib import Path
+ 
++from core.draft_folders import find_draft_folder
+ from data.repository import Repository
+ from data.sqlite.connection import checkpoint_wal, get_connection
+ from leads.shortlist import classify_geo, is_ai_relevant
+@@ -160,13 +161,11 @@ def source_breakdown(conn) -> list[dict]:
+ def draft_answers(job_id: str, drafts_dir: Path) -> str:
+     """The actual text of answers.md for this lead's packet, if one was ever
+     built -- what the task calls "the answers that were submitted"."""
+-    if not job_id or not drafts_dir.exists():
+-        return ""
+-    matches = list(drafts_dir.glob(f"*-{str(job_id)[:8]}/answers.md"))
+-    if not matches:
++    folder = find_draft_folder(job_id, drafts_dir)
++    if folder is None:
+         return ""
+     try:
+-        return matches[0].read_text(encoding="utf-8")
++        return (folder / "answers.md").read_text(encoding="utf-8")
+     except OSError:
+         return ""
+ 
+```
+
+**File**: `backend/scripts/apply_assist.py` (modified, +2/-2)
+```diff
+@@ -36,6 +36,7 @@
+ import review  # noqa: E402  sibling script -- delegate transition/feedback logic to it, don't duplicate
+ import run_scrape  # noqa: E402  sibling script, for resolve_db()
+ from build_packet import DEFAULT_PROFILE_PATH, _verify_info, build_packet  # noqa: E402
++from core.draft_folders import find_draft_folder  # noqa: E402
+ from core.logging import get_logger  # noqa: E402
+ from data.sqlite.events import record_event  # noqa: E402
+ from data.sqlite.leads import get_all_leads, get_lead_by_id  # noqa: E402
+@@ -104,8 +105,7 @@ def _ensure_packet(job_id: str, db_path: str, profile_path: Path, drafts_dir: Pa
+     per the task, never fail just because build_packet.py hasn't run for this
+     lead yet. Uses the SAME folder-lookup build_packet._draft_folder does, so
+     a lead drafted by generate_drafts.py keeps its meta.json alongside."""
+-    matches = list(drafts_dir.glob(f"*-{job_id[:8]}")) if drafts_dir.exists() else []
+-    folder = matches[0] if matches else None
++    folder = find_draft_folder(job_id, drafts_dir)
+     if folder is None or not (folder / "answers.md").exists():
+         folder = build_packet(job_id, profile_path=profile_path, db_path=db_path, drafts_dir=drafts_dir)
+     return folder
+```
+
+**File**: `backend/scripts/autofill_application.py` (modified, +17/-11)
+```diff
+@@ -124,6 +124,8 @@ def _launch_context(pw, args, *, slow_mo: int):
+     (re.compile(r"\bagree\b|consent|acknowledge|terms\s*(of\s*service|and\s*conditions)|privacy\s*policy"), "consent"),
+ ]
+ 
++_ELIGIBILITY_KEYS = {"work_authorized", "sponsorship_required", "willing_to_relocate", "open_to_remote"}
++
+ _NEGATION_RE = re.compile(r"\bnot\b|n't\b|\bunable\b|\bunwilling\b|\bwithout\b")
+ 
+ 
+@@ -166,11 +168,13 @@ def _classify(context: str) -> str:
+     return ""
+ 
+ 
+-def _maybe_negate(context: str, value: bool) -> bool:
+-    """A question phrased in the negative ("not willing to relocate", "unable
+-    to work without sponsorship") flips the plain-English answer -- a cheap
+-    guard against confidently checking the wrong radio on a negated question."""
+-    return (not value) if _NEGATION_RE.search(context) else value
++def _yes_no(context: str, value: bool) -> dict:
++    """Answer a yes/no question, unless it is worded in the negative ("unable to
++    work without sponsorship", "if you are not a citizen, ..."). Working out what
++    "yes" means there is guesswork, and a wrong answer is a false legal statement."""
++    if _NEGATION_RE.search(context):
++        return {"value": None, "note": "question is worded in the negative -- answer it manually"}
++    return {"value": value, "note": ""}
+ 
+ 
+ def _detect_region(lead: dict, cfg: dict) -> str:
+@@ -280,22 +284,22 @@ def _resolve(field_key: str, *, context: str, control_kind: str, control_type: s
+         if not region:
+             return {"value": None, "note": "couldn't tell India vs. overseas from this posting -- answer work authorization manually"}
+         authorized = bool(cfg["work_authorization"][region]["authorized"])
+-        return {"value": _maybe_negate(context, authorized), "note": ""}
++        return _yes_no(context, authorized)
+     if field_key == "sponsorship_required":
+         if is_text:
+             return {"value": cfg.get("work_authorization", {}).get("statement", ""), "note": ""}
+         if not region:
+             return {"value": None, "note": "couldn't tell India vs. overseas from this posting -- answer the sponsorship question manually"}
+         needs_sponsorship = bool(cfg["work_authorization"][region]["sponsorship_required"])
+-        return {"value": _maybe_negate(context, needs_sponsorship), "note": ""}
++        return _yes_no(context, needs_sponsorship)
+     if field_key == "willing_to_relocate":
+         if is_text:
+             return {"value": cfg.get("relocation_statement", ""), "note": ""}
+-        return {"value": _maybe_negate(context, bool(cfg.get("willing_to_relocate", False))), "note": ""}
++        return _yes_no(context, bool(cfg.get("willing_to_relocate", False)))
+     if field_key == "open_to_remote":
+         if is_text:
+             return {"value": cfg.get("remote_statement", ""), "note": ""}
+-        return {"value": _maybe_negate(context, bool(cfg.get("requires_remote", True))), "note": ""}
++        return _yes_no(context, bool(cfg.get("requires_remote", True)))
+     if field_key == "why_company":
+         text = apply_assist._field_text("why_company", folder, profile) if folder else ""
+         return {"value": text or None, "note": "" if text else "no tailored 'why this company' text available for this lead"}
+@@ -811,8 +815,10 @@ def apply_all(
+         if disposition["value"] is None:
+             # Optional demographic/referral/custom fields should not prevent
+             # a valid application from being sent in strict batch mode. The
+-            # normal review modes still report every unresolved field.
+-            if auto_submit and not f.get("required", False):
++            # normal review modes still report every unresolved field. An
++            # eligibility question is the exception: many forms don't mark it
++            # required, and it must not go out blank without the person knowing.
++            if auto_submit and not f.get("required", False) and field_key not in _ELIGIBILITY_KEYS:
+                 continue
+             needs_human.append({"label": label, "reason": disposition["note"] or "not recognized"})
+             continue
+```
+
+**File**: `backend/scripts/build_packet.py` (modified, +2/-4)
+```diff
+@@ -36,6 +36,7 @@
+ sys.path.insert(0, str(BACKEND_DIR / "scripts"))
+ 
+ import run_scrape  # noqa: E402  sibling script, for resolve_db()
++from core.draft_folders import find_draft_folder  # noqa: E402
+ from data.sqlite.events import record_event  # noqa: E402
+ from data.sqlite.leads import get_all_leads, get_lead_by_id  # noqa: E402
+ from generate_drafts import _slug  # noqa: E402  reuse the existing folder-naming convention
+@@ -143,10 +144,7 @@ def _draft_folder(job_id: str, drafts_dir: Path, lead: dict) -> Path:
+     the SAME slug convention -- created on demand (never a second naming
+     scheme) for a lead approved without ever going through the draft stage
+     (e.g. manually marked approved)."""
+-    matches = list(drafts_dir.glob(f"*-{str(job_id)[:8]}")) if drafts_dir.exists() else []
+-    if matches:
+-        return matches[0]
+-    folder = drafts_dir / _slug(lead)
++    folder = find_draft_folder(job_id, drafts_dir) or drafts_dir / _slug(lead)
+     folder.mkdir(parents=True, exist_ok=True)
+     return folder
+ 
+```
+
+**File**: `backend/scripts/generate_drafts.py` (modified, +3/-3)
+```diff
+@@ -54,6 +54,7 @@
+ 
+ import run_scrape  # noqa: E402  # sibling script, for resolve_db()
+ import shortlist  # noqa: E402  # sibling script, for filtered_ranked_leads()
++from core.draft_folders import find_draft_folder, folder_suffix  # noqa: E402
+ from core.logging import get_logger  # noqa: E402
+ from data.sqlite.events import record_event  # noqa: E402
+ from data.sqlite.leads import get_all_leads, update_lead_status  # noqa: E402
+@@ -79,8 +80,7 @@
+ def _slug(lead: dict) -> str:
+     base = f"{lead.get('company', '')}-{lead.get('title', '')}"
+     slug = re.sub(r"[^a-zA-Z0-9]+", "-", base).strip("-").lower()[:50]
+-    job_id = str(lead.get("job_id", ""))[:8]
+-    return f"{slug or 'role'}-{job_id}"
++    return f"{slug or 'role'}-{folder_suffix(lead.get('job_id'))}"
+ 
+ 
+ def _project_sentence(project: dict) -> str:
+@@ -177,7 +177,7 @@ def generate_draft(profile: dict, lead: dict, out_dir: Path, db_path: str | None
+     llm_result = _llm_draft(profile, lead, projects)
+     draft = llm_result or det
+ 
+-    folder = out_dir / _slug(lead)
++    folder = find_draft_folder(lead.get("job_id"), out_dir) or out_dir / _slug(lead)
+     folder.mkdir(parents=True, exist_ok=True)
+     (folder / "resume_summary.md").write_text(
+         f"# Tailored resume summary -- {lead.get('title', '')} @ {lead.get('company', '')}\n\n"
 ```
 
 ---
 
-### Incident Patch 3: `8c5ae8fc` (2026-12-26)
-**Commit Message**: Bring in the phone fixes, and give every other page the look of the jobs
+### Incident Patch 2: `64280a98` (2026-12-27)
+**Commit Message**: Merge pull request #224 from vasu-devs/fix/rustsec-zbus-6
 
-**File**: `website/src/jobs/Board.jsx` (modified, +1/-1)
+Fix the desktop Rust audit by removing vulnerable zbus versions
+
+**File**: `package-lock.json` (modified, +0/-10)
 ```diff
-@@ -110,7 +110,7 @@ export function Over({ open, from, colour, close, children }) {
-     const sheet = box.current, card = sheet.querySelector(".over-card"), veil = sheet.querySelector(".over-veil");
-     let start = null, before = null, speed = 0;
-     const lay = down => { card.style.translate = down ? `0 ${down}px` : ""; veil.style.opacity = down ? Math.max(.2, 1 - down / card.offsetHeight) : ""; };
--    const down = event => { const { clientX:x, clientY:y } = event.touches[0]; start = event.touches.length === 1 && innerWidth <= 760 && sheet.scrollTop <= 0 ? { x, y, t:event.timeStamp } : null; before = null; };
-+    const down = event => { const { clientX:x, clientY:y } = event.touches[0]; start = event.touches.length === 1 && innerWidth <= 760 && (sheet.scrollTop <= 0 || event.target.closest(".over-head")) ? { x, y, t:event.timeStamp } : null; before = null; };
-     const move = event => {
-       if (!start) return;
-       const { clientX:x, clientY:y } = event.touches[0], far = y - start.y;
+@@ -11,7 +11,6 @@
+       "dependencies": {
+         "@tailwindcss/vite": "^4.3.0",
+         "@tauri-apps/api": "^2.11.0",
+-        "@tauri-apps/plugin-opener": "^2.5.4",
+         "@tauri-apps/plugin-process": "^2.3.1",
+         "@tauri-apps/plugin-shell": "^2.3.5",
+         "@tauri-apps/plugin-updater": "^2.10.1",
+@@ -1477,15 +1476,6 @@
+         "node": ">= 10"
+       }
+     },
+-    "node_modules/@tauri-apps/plugin-opener": {
+-      "version": "2.7.3",
+-      "resolved": "https://registry.npmjs.org/@tauri-apps/plugin-opener/-/plugin-opener-2.7.3.tgz",
+-      "integrity": "sha512-Nm+v7vLBCDzYZxrmCJhpMgtPsPsKt5myMs7SMU/aBjPOmAFI1RrHfhMz7t5KlxjMOzRcelyNq1/j0pmC9SmBVA==",
+-      "license": "MIT OR Apache-2.0",
+-      "dependencies": {
+-        "@tauri-apps/api": "^2.12.0"
+-      }
+-    },
+     "node_modules/@tauri-apps/plugin-process": {
+       "version": "2.4.0",
+       "resolved": "https://registry.npmjs.org/@tauri-apps/plugin-process/-/plugin-process-2.4.0.tgz",
 ```
 
-**File**: `website/src/jobs/Contact.jsx` (modified, +1/-1)
+**File**: `package.json` (modified, +0/-1)
 ```diff
-@@ -61,7 +61,7 @@ export function Contact({ back, sponsor }) {
-             </div>
-             {sponsor ? <>
-               <label>Your name<input name="name" required maxLength={100} autoComplete="name" /></label>
--              <label>What would you like to sponsor?<textarea name="message" rows={4} maxLength={1200} required
-+              <label>What would you like to sponsor?<textarea spellCheck name="message" rows={4} maxLength={1200} required
-                 placeholder="Tell us about your idea, audience and preferred dates." /></label>
-             </> : <>
-               <label>Job title<input name="title" maxLength={140} required placeholder="e.g. Product analyst" /></label>
+@@ -60,7 +60,6 @@
+   "dependencies": {
+     "@tailwindcss/vite": "^4.3.0",
+     "@tauri-apps/api": "^2.11.0",
+-    "@tauri-apps/plugin-opener": "^2.5.4",
+     "@tauri-apps/plugin-process": "^2.3.1",
+     "@tauri-apps/plugin-shell": "^2.3.5",
+     "@tauri-apps/plugin-updater": "^2.10.1",
 ```
 
-**File**: `website/src/jobs/Forms.jsx` (modified, +28/-18)
+**File**: `src-tauri/.cargo/audit.toml` (removed, +0/-17)
 ```diff
-@@ -9,6 +9,8 @@ import { rpc, sendCode, verifyCode } from "./api.js";
- export const workplaces = ["Remote", "Hybrid", "On-site"];
- export const commitments = ["Full-time", "Part-time", "Contract", "Internship", "Temporary", "Other"];
+@@ -1,17 +0,0 @@
+-# cargo-audit configuration.
+-#
+-# These advisories are in `quick-xml` 0.39.x, pulled in transitively as
+-# tauri -> tauri-utils -> plist -> quick-xml. The fix is quick-xml >= 0.41.0,
+-# but `plist` (latest 1.9.0) still requires `quick-xml ^0.39.2`, so the upgrade
+-# is blocked upstream until tauri/plist bump their quick-xml dependency. The
+-# affected code path is Apple .plist parsing inside Tauri's own bundling/config,
+-# not attacker-controlled input in this app, so the practical DoS surface is
+-# negligible. Remove these entries once tauri/plist ship a quick-xml >= 0.41.
+-#
+-# Mirrors the PIP_AUDIT_IGNORE_VULNS pattern used for transitive Python ML
+-# advisories in .github/workflows/{ci,release}.yml.
+-[advisories]
+-ignore = [
+-    "RUSTSEC-2026-0194",  # quick-xml: quadratic run time on duplicate attribute names
+-    "RUSTSEC-2026-0195",  # quick-xml: unbounded namespace-declaration allocation (DoS)
+-]
+```
+
+**File**: `src-tauri/Cargo.lock` (modified, +13/-374)
+```diff
+@@ -47,18 +47,6 @@ version = "1.0.105"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
  
-+const byFinger = () => matchMedia("(pointer:coarse)").matches, typed = "input:not([type=checkbox], [type=file], [type=hidden])";
+-[[package]]
+-name = "async-broadcast"
+-version = "0.7.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "435a87a52755b8f27fcf321ac4f04b2802e337c8c4872923137471ec39c37532"
+-dependencies = [
+- "event-listener",
+- "event-listener-strategy",
+- "futures-core",
+- "pin-project-lite",
+-]
+-
+ [[package]]
+ name = "async-channel"
+ version = "2.5.0"
+@@ -71,102 +59,6 @@ dependencies = [
+  "pin-project-lite",
+ ]
+ 
+-[[package]]
+-name = "async-executor"
+-version = "1.14.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f426a31126c735126297bc5ea7a521263c9faff4f63ca415267ee625651c4f37"
+-dependencies = [
+- "async-task",
+- "concurrent-queue",
+- "fastrand",
+- "futures-lite",
+- "pin-project-lite",
+- "slab",
+-]
+-
+-[[package]]
+-name = "async-io"
+-version = "2.7.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a2e652d45e3db18e801f4895dee115f87caeffee0b3b991606756c2c8a950087"
+-dependencies = [
+- "autocfg",
+- "cfg-if",
+- "concurrent-queue",
+- "futures-io",
+- "futures-lite",
+- "parking",
+- "polling",
+- "rustix",
+- "slab",
+- "windows-sys 0.101.0",
+-]
+-
+-[[package]]
+-name = "async-lock"
+-version = "3.5.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "0876700b0d007ad25d5508865a4259c3af9af6d296bf663a0d586d0bc3369f6f"
+-dependencies = [
+- "event-listener",
+- "event-listener-strategy",
+- "pin-project-lite",
+-]
+-
+-[[package]]
+-name = "async-process"
+-version = "2.6.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "9d70bec07044e0c42fcd4189783da1f378c3664e63145570fe43599b76a7dfba"
+-dependencies = [
+- "async-channel",
+- "async-io",
+- "async-lock",
+- "async-signal",
+- "async-task",
+- "blocking",
+- "cfg-if",
+- "event-listener",
+- "futures-lite",
+- "rustix",
+-]
+-
+-[[package]]
+-name = "async-recursion"
+-version = "1.2.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4f8abc12baad266b1c8cec146854c195b5864b4221d4b2ca7296a7ae82d9e451"
+-dependencies = [
+- "proc-macro2",
+- "quote",
+- "syn 3.0.10",
+-]
+-
+-[[package]]
+-name = "async-signal"
+-version = "0.2.15"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "779776577c3b472c39320a898d999b19e3d31f416bfb5818df71c2f50dc5b17b"
+-dependencies = [
+- "async-io",
+- "async-lock",
+- "atomic-waker",
+- "cfg-if",
+- "futures-core",
+- "futures-io",
+- "rustix",
+- "signal-hook-registry",
+- "slab",
+- "windows-sys 0.101.0",
+-]
+-
+-[[package]]
+-name = "async-task"
+-version = "4.8.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ba73fde82d895a41b0f864a3657264424d9804474e343edc5ca2a4a804218736"
+-
+ [[package]]
+ name = "async-trait"
+ version = "0.1.92"
+@@ -267,19 +159,6 @@ dependencies = [
+  "objc2",
+ ]
+ 
+-[[package]]
+-name = "blocking"
+-version = "1.7.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a70e4329df6cb94385eed412ec92375c3cdd8a6e502493d1229b6414e4036dfa"
+-dependencies = [
+- "async-channel",
+- "async-task",
+- "futures-io",
+- "futures-lite",
+- "piper",
+-]
+-
+ [[package]]
+ name = "brotli"
+ version = "9.1.6"
+@@ -438,17 +317,6 @@ version = "0.2.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "f079e83a288787bcd14a6aea84cee5c87a67c5a3e660c30f557a3d24761b3527"
+ 
+-[[package]]
+-name = "chacha20"
+-version = "0.10.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "65c35e4b699c7e15ccbe7ee35c005e4fc0a278d22238a2857e6ce2dadeda1b06"
+-dependencies = [
+- "cfg-if",
+- "cpufeatures",
+- "rand_core",
+-]
+-
+ [[package]]
+ name = "combine"
+ version = "4.6.10"
+@@ -663,9 +531,6 @@ name = "deranged"
+ version = "0.5.9"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "9e9de72ce2ad1f90dc62fa25f0f430ef85eb4b0d8fa0be4f30373bc40a21d28e"
+-dependencies = [
+- "serde_core",
+-]
+ 
+ [[package]]
+ name = "derive_more"
+@@ -857,27 +722,6 @@ version = "1.1.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "66b7e2430c6dff6a955451e2cfc438f09cea1965a9d6f87f7e3b90decc014099"
+ 
+-[[package]]
+-name = "enumflags2"
+-version = "0.7.12"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1027f7680c853e056ebcec683615fb6fbbc07dbaa13b4d5d9442b146ded4ecef"
+-dependencies = [
+- "enumflags2_derive",
+- "serde",
+-]
+-
+-[[package]]
+-name = "enumflags2_derive"
+-version = "0.7.12"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "67c78a4d8fdf9953a5c9d458f9efe940fd97a0cab0941c075a813ac594733827"
+-dependencies = [
+- "proc-macro2",
+- "quote",
+- "syn 2.0.119",
+-]
+-
+ [[package]]
+ name = "equivalent"
+ version = "1.0.3"
+@@ -1240,7 +1084,6 @@ dependencies = [
+  "js-sys",
+  "libc",
+  "r-efi 7.2.0",
+- "rand_core",
+  "wasm-bindgen",
+ ]
+ 
+@@ -1403,12 +1246,6 @@ 
+```
+
+**File**: `src-tauri/Cargo.toml` (modified, +7/-2)
+```diff
+@@ -19,13 +19,18 @@ tauri-build = { version = "2", features = [] }
+ 
+ [dependencies]
+ tauri = { version = "2", features = [] }
+-tauri-plugin-opener = "2"
++# The Tauri v2 opener and notification plugins still require zbus 5.
++# Use their desktop backends directly so only patched zbus 6 is linked.
++open = { version = "5", features = ["shellexecute-on-windows"] }
++notify-rust = { version = "4.19.1", default-features = false, features = ["z-with-tokio"] }
+ serde = { version = "1", features = ["derive"] }
+ serde_json = "1"
+ tauri-plugin-shell = "2.3.5"
+-tauri-plugin-notification = "2"
+ tauri-plugin-process = "2"
+ 
++[target.'cfg(all(unix, not(target_os = "macos")))'.dependencies]
++tokio = { version = "1", features = ["time"] }
 +
- export function Sheet({ title, close, submit, action, secondary, children, className = "", editor = false, changed, focusField, focusText }) {
-   const dialog = useRef(null);
-   const original = useRef("");
-@@ -25,6 +27,7 @@ export function Sheet({ title, close, submit, action, secondary, children, class
-   useEffect(() => {
-     const element = dialog.current;
-     if (editor) original.current = JSON.stringify([...new FormData(element.querySelector("form"))]);
-+    if (editor && byFinger()) element.querySelectorAll(typed).forEach(input => { input.enterKeyHint = "done"; });
-     element.showModal();
-     const field = focusField && element.querySelector("form").elements.namedItem(focusField);
-     if (field) {
-@@ -61,6 +64,13 @@ export function Sheet({ title, close, submit, action, secondary, children, class
-     }
-   }
+ [target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
+ tauri-plugin-updater = "2"
  
-+  // On a phone's keyboard, Return means this line is done, not the whole form.
-+  function finished(event) {
-+    if (!editor || event.key !== "Enter" || event.defaultPrevented || !byFinger() || !event.target.matches(typed)) return;
-+    event.preventDefault();
-+    event.target.blur();
-+  }
-+
-   return <>
-     <dialog className={editor ? "editor " + className : className} ref={dialog} aria-labelledby={titleId}
-       onPointerDown={event => { startedOutside.current = event.button === 0 && outside(event); }}
-@@ -71,7 +81,7 @@ export function Sheet({ title, close, submit, action, secondary, children, class
-         startedOutside.current = false;
-       }}
-       onCancel={event => { event.preventDefault(); requestClose(); }}>
--      <form onSubmit={handleSubmit} autoComplete="off" spellCheck={false}>
-+      <form onSubmit={handleSubmit} autoComplete="off" onKeyDown={finished}>
-         <div className="row">
-           <h2 id={titleId}>{title}</h2>
-           <button type="button" className="plain close" aria-label="Close" disabled={busy} onClick={requestClose}>×</button>
-@@ -204,7 +214,7 @@ function EntryFields({ field, value }) {
-               title="Remove entry" onClick={() => remove(index)}><Icon name="trash" /></button>
-           </div>
-         </div>
--        <textarea id={"entry-" + id} name={index ? field + "-" + index : field} rows={Math.min(12, Math.max(3, text.split("\n").length + 1))} defaultValue={text}
-+        <textarea spellCheck id={"entry-" + id} name={index ? field + "-" + index : field} rows={Math.min(12, Math.max(3, text.split("\n").length + 1))} defaultValue={text}
-           placeholder={{ projects:"Bookshop checkout\n• Built the payment flow with Stripe", experience:"Designer · Acme · Mar 2022 – Present\n• What you did and what changed",
-             education:"BSc Statistics · Fergusson College · 2020 – 2023" }[field] || "Name · Issuer · Year"} />
-       </div>
-@@ -277,13 +287,13 @@ function SectionEditor({ focusField, focusText, profile, close, submit }) {
-     close={close} action="Save on this device" submit={save}>
-     {sections[field] && <EntryFields field={field} value={profile[field]} />}
-     {field === "introduction" && <label>Introduction
--      <textarea name="introduction" maxLength={1800} rows={6} defaultValue={profile.introduction} />
-+      <textarea spellCheck name="introduction" maxLength={1800} rows={6} defaultValue={profile.introduction} />
-     </label>}
-     {field === "skills" && <SkillFields value={profile.skills} />}
-     {field === "goal" && <>
-       <label>Target role<input name="goal" maxLength={120} defaultValue={profile.goal} /></label>
-       <Preferences profile={profile} session={{ live:true }} />
--      <label>Years of relevant experience (optional)<input name="years" type="number" min="0" max="80" step="0.5" defaultValue={profile.years} /></label>
-+      <label>Years of relevant experience (optional)<input name="years" type="number" inputMode="decimal" min="0" max="80" step="0.5" defaultValue={profile.years} /></label>
-     </>}
-   </Sheet>;
- }
-@@ -297,28 +307,28 @@ export function ProfileEditor({ session, profile, close, submit, remove, importe
-   const action = quick && session.live && !fromProfile ? "Save & see matches" : session.device ? "Save on this device" : "Save profile";
-   const more = <>
-     {session.live && <>
--      <label>Work experience<textarea name="experience" maxLength={entryLimit} rows={6}
-+      <label>Work experience<textarea spellCheck name="experience" maxLength={entryLimit} rows={6}
-         defaultValue={profile?.experience} placeholder={"Designer · Acme · Mar 2022 – Present\n• What you did and what changed\n\nLeave a blank line between jobs"} /></label>
--      <label>Projects<textarea name="projects" maxLength={entryLimit} rows={4}
-+ 
 ```
 
-**File**: `website/src/jobs/Front.jsx` (modified, +9/-3)
+**File**: `src-tauri/capabilities/default.json` (modified, +0/-2)
 ```diff
-@@ -87,6 +87,7 @@ function Card({ role, on, gone, late, side, colour, tab, stage, Mark, shared, pa
-   </li>;
+@@ -5,8 +5,6 @@
+   "windows": ["main"],
+   "permissions": [
+     "core:default",
+-    "opener:default",
+-    "notification:default",
+     "process:allow-restart",
+     "updater:default"
+   ]
+```
+
+**File**: `src-tauri/capabilities/desktop.json` (modified, +0/-2)
+```diff
+@@ -10,8 +10,6 @@
+   ],
+   "permissions": [
+     "core:default",
+-    "notification:default",
+-    "opener:default",
+     "process:allow-restart",
+     "updater:default"
+   ]
+```
+
+**File**: `src-tauri/src/lib.rs` (modified, +67/-10)
+```diff
+@@ -62,16 +62,55 @@ fn get_sidecar_error(state: State<SidecarError>) -> Result<String, String> {
+         .ok_or_else(|| "No sidecar error recorded".into())
  }
  
-+export const machine = matchMedia("(pointer:coarse)").matches ? "device" : "computer";
- const hue = (at, i) => colours[(at * 2 + i) % 5];
++// Scraped links are untrusted. Check them again at the boundary with the OS.
++fn web_url(raw: &str) -> Result<tauri::Url, &'static str> {
++    tauri::Url::parse(raw)
++        .ok()
++        .filter(|url| matches!(url.scheme(), "http" | "https") && url.has_host())
++        .ok_or("Expected an HTTP or HTTPS URL")
++}
++
+ #[tauri::command]
+-fn notify_high_score_lead(app: tauri::AppHandle, title: String, body: String) {
+-    use tauri_plugin_notification::NotificationExt;
++fn open_web_url(url: String) -> Result<(), String> {
++    open::that_detached(web_url(&url)?.as_str()).map_err(|err| err.to_string())
++}
  
- function Row({ row, at, width, mine, stages, Mark, shared, pass, all }) {
-@@ -145,7 +146,12 @@ function Row({ row, at, width, mine, stages, Mark, shared, pass, all }) {
-   function away() { clearTimeout(timer.current); tilt(null); }
-   function drop(role) {
-     if (gone) return;
--    if (phone) return glide(() => pass(role));
-+    if (phone) {
-+      // The next job slides up under the finger, so a double tap would throw that one away too.
-+      if (performance.now() - passedAt < 500) return;
-+      passedAt = performance.now();
-+      return glide(() => pass(role));
+-    let _ = app
+-        .notification()
+-        .builder()
+-        .title(&title)
++#[tauri::command]
++fn notify_high_score_lead(app: AppHandle, title: String, body: String) {
++    let mut alert = notify_rust::Notification::new();
++    alert
++        .appname(&app.package_info().name)
++        .summary(&title)
+         .body(&body)
+-        .show();
++        .auto_icon();
++
++    #[cfg(windows)]
++    if !tauri::is_dev() {
++        alert.app_id(&app.config().identifier);
 +    }
-     const at = roles.indexOf(role), next = roles[at + 1] || roles[at - 1];
-     // The next one opens the same way round, with its buttons where these were.
-     if (next && sides.current.has(role.id)) sides.current.add(next.id); else sides.current.delete(next?.id);
-@@ -174,7 +180,7 @@ function Row({ row, at, width, mine, stages, Mark, shared, pass, all }) {
-   </section>;
++    #[cfg(target_os = "macos")]
++    let _ = notify_rust::set_application(if tauri::is_dev() {
++        "com.apple.Terminal"
++    } else {
++        &app.config().identifier
++    });
++
++    #[cfg(any(windows, target_os = "macos"))]
++    tauri::async_runtime::spawn_blocking(move || {
++        let _ = alert.show();
++    });
++    #[cfg(all(unix, not(target_os = "macos")))]
++    tauri::async_runtime::spawn(async move {
++        // GNOME closes the alert when its D-Bus client disconnects. Keep the
++        // handle alive until dismissal, with a bound for silent daemons.
++        if let Ok(handle) = alert.show_async().await {
++            let _ = tokio::time::timeout(
++                std::time::Duration::from_secs(60),
++                handle.wait_for_action_async(|_| {}),
++            )
++            .await;
++        }
++    });
  }
  
--let moving, sliding = false;
-+let moving, sliding = false, passedAt = -Infinity;
- // Every card slides from where it was to where it's going, and the ones that leave or arrive fade.
- function glide(change) {
-   if (!document.startViewTransition || calm() || document.hidden) return change();
-@@ -349,7 +355,7 @@ export function Welcome({ state, graph, profile, words, busy, upload, take, type
-         <div><input name="goal" aria-label="The work you want" autoComplete="off" maxLength={80} defaultValue={profile?.goal} placeholder="Barista, shop assistant, driver" /><button className="pill black" disabled={busy}>{busy ? "Looking…" : "Look again"}</button></div>
-       </form> : <>
-         <h1>Start with your résumé.</h1>
--        <p>We’ll show you who’s hiring for what you’ve already done. It’s free, and your résumé never leaves this {matchMedia("(pointer:coarse)").matches ? "device" : "computer"}.</p>
-+        <p>We’ll show you who’s hiring for what you’ve already done. It’s free, and your résumé never leaves this {machine}.</p>
-         <div><button className="pill black add-resume" onClick={upload}>Add your résumé</button><span><i>or drop it here, </i>or <button className="plain" onClick={type}>type it in</button></span></div>
-       </>}
-     </div>
+ #[cfg(target_os = "macos")]
+@@ -164,9 +203,28 @@ fn macos_update_block_reason(
+ 
+ #[cfg(test)]
+ mod tests {
+-    use super::{find_app_bundle_path, macos_update_block_reason};
++    use super::{find_app_bundle_path, macos_update_block_reason, web_url};
+     use std::path::Path;
+ 
++    #[test]
++    fn opens_only_web_links_in_the_system_browser() {
++        for url in [
++            "https://jobs.example.org/role?q=rust",
++            "http://localhost:9000/",
++        ] {
++            assert_eq!(web_url(url).unwrap().as_str(), url);
++        }
++        for url in [
++            "not a URL",
++            "file:///tmp/doc",
++            "javascript:void(0)",
++            "blob:local",
++            "data:,text",
++        ] {
++            assert!(web_url(url).is_err(), "{url}");
++        }
++    }
++
+     #[test]
+     fn finds_macos_app_bundle_from_executable_path() {
+         let exe = Path::new("/Applications/JustHireMe.app/Contents/MacOS/JustHireMe");
+@@ -953,9 +1011,7 @@ pub fn run() {
+     let app = tauri::Builder::default()
+         .plugin(tauri_plugin_process::init())
+         .plugin(tauri_plugin_updater::Builder::new().build())
+-        .plugin(tauri_plugin_opener::init())
+         .plugin(tauri_plugin_shell::init())
+-        .plugin(tauri_plugin_notification::init())
+         .manage(SidecarPort(Mutex::new(None)))
+         .manage(ApiTokenState(Mutex::new(None)))
+         .manage(SidecarChild(Mutex::new(None)))
+@@ -967,6 +1023,7 @@ pub fn run() {
+             get_api_token,
+             get_sidecar_error,
+             get_update_install_status,
++            open_web_url,
+             notify_high_score_lead
+         ])
+         .setup(|app| {
 ```
 
-**File**: `website/src/jobs/Network.jsx` (modified, +1/-1)
+---
+
+### Incident Patch 3: `c605212e` (2026-12-27)
+**Commit Message**: Merge pull request #222 from vasu-devs/fix/company-match-order
+
+Show a company’s openings in order of résumé fit
+
+**File**: `website/src/jobs/demo.js` (modified, +6/-2)
 ```diff
-@@ -132,7 +132,7 @@ function Stage({ engine, nodes, selected, select, zoomControls }) {
-     e.preventDefault();
+@@ -263,7 +263,11 @@ function listings(board, filters, live) {
+   const timestamp = view_name === "applications"
+     ? job => Date.parse(applications.get(job.id)?.submitted || drafts.get(job.id).updated) : postedTime;
+   rows = highest(rows, job => oldest_first ? -timestamp(job) : timestamp(job));
+-  if (filters.best_match) {
++  // Within one company the score already accounts for location. Rank before grouping
++  // cities so the strongest opening represents each role. Newer postings win ties.
++  const companyFit = live && view_name === "find" && filters.employer && filters.best_match && rows.some(job => job.fit?.score > 0);
++  if (companyFit) rows = highest(rows, job => job.fit?.score ?? -1);
++  else if (filters.best_match) {
+     const worth = live ? job => job.fit?.score || 0 : job => matching(profile, job).length;
+     // Asking for a role by name puts it first, unless the person can't take it.
+     const named = job => job.fit?.band === "conflict" ? 0 : Math.min(ranks.get(job) || 1, job.fit ? 4 : 6);
+@@ -280,7 +284,7 @@ function listings(board, filters, live) {
+     else if (named.length || asked.plan.role || asked.plan.pay) { rest = rows.filter(job => ranks.get(job) <= 1); rows = named; }
    }
-   return <>
--    <svg ref={svg} className="network-stage" aria-label="Interactive profile network"
-+    <svg ref={svg} className="network-stage" style={{ touchAction:view ? "none" : "pan-y" }} aria-label="Interactive profile network"
-       role="group" onPointerDown={down} onPointerMove={move} onPointerUp={up}
-       onPointerCancel={up} onLostPointerCapture={up} onKeyDown={keys} onPointerLeave={() => setHover(null)}>
-       <g aria-hidden="true">
+   // Without a résumé or a place in the search, the jobs someone can take from where they are come first.
+-  const home = live && filters.near && !asked?.place && !region ? remoteLocationMatcher(filters.near) : null;
++  const home = live && !companyFit && filters.near && !asked?.place && !region ? remoteLocationMatcher(filters.near) : null;
+   // A job that arrived among another country's is in that country, and needs no reading.
+   const country = home && readPlaces(filters.near).places[0]?.country, abroad = job => { const place = board.catalog?.places?.[job.part]; return place && place !== country && place !== "any" && place !== "other"; };
+   const close = new Map(home && rows.map(job => [job, !abroad(job) && ["local", "remote", "global"].includes(home(job)) ? 1 : 0]));
 ```
 
-**File**: `website/src/jobs/Workspace.jsx` (modified, +2/-2)
+**File**: `website/tests/seek.mjs` (modified, +19/-0)
 ```diff
-@@ -75,7 +75,7 @@ export function TrackEditor({ item, close, save, remove, live }) {
-       <label>Stage<Picker name="stage" label="Stage" defaultValue={item.stage} options={steps} /></label>
-       <label>Follow-up date<input type="date" name="deadline" defaultValue={item.deadline} /></label>
-     </div>
--    <label>Notes<textarea name="note" defaultValue={item.note} rows={3} maxLength={2500} placeholder="What’s the next step?" /></label>
-+    <label>Notes<textarea spellCheck name="note" defaultValue={item.note} rows={3} maxLength={2500} placeholder="What’s the next step?" /></label>
-     <p>{item.sample ? "This example disappears when you create a profile." : "For your own records. This won’t send an application or change an employer’s decision."}</p>
-     {(item.kept || item.id && !item.linked) && <button type="button" className="plain danger" onClick={() => setConfirm(true)}>Remove from pipeline</button>}
-   </Sheet>;
-@@ -243,7 +243,7 @@ export function DeskView({ view, board, catalog, go, track, filter, setFilter, e
-       <div><button className="primary" onClick={upload}>Upload résumé</button></div></div>
-   </main>;
-   if (view === "profile") return <Profile {...{board, market, edit, upload, erase, searches, notice, dropResume, Mark}} visit={go} />;
--  return <main className={board.live ? "page desk-page" : "wrap desk-page"} data-view={view}>
-+  return <main className={board.live ? "page desk-page" : "wrap desk-page"}>
-     {notice && <p role="status">{notice}</p>}
-     {view === "pipeline" && <Pipeline {...{board, track, filter, setFilter, Mark, prepare, go}} />}
-     {view === "documents" && <Documents {...{board, write, remove, initial, choose, edit, upload, track, hiring, need}} />}
-```
-
-**File**: `website/src/jobs/Writer.jsx` (modified, +1/-1)
-```diff
-@@ -129,7 +129,7 @@ export function Writer({ board, role, kind, close, save, remove }) {
-       {!dm && <button type="button" onClick={() => window.print()}>Print</button>}
-     </div>
-     {error && <p role="alert">{error}</p>}
--    {editing ? <label>{mail || dm ? "Message" : "Document text"}<textarea aria-label="Document text" rows={dm ? 5 : mail ? 9 : 14}
-+    {editing ? <label>{mail || dm ? "Message" : "Document text"}<textarea spellCheck aria-label="Document text" rows={dm ? 5 : mail ? 9 : 14}
-       name="text" value={text} required maxLength={40000} onChange={e => setText(e.target.value)} /></label> :
-       <><input type="hidden" name="text" value={text}/><DraftPreview kind={kind} text={text}/></>}
-     {dm && <small>{Array.from(text).length} characters</small>}
-```
-
-**File**: `website/src/jobs/facets.js` (modified, +3/-2)
-```diff
-@@ -79,8 +79,9 @@ function facets(job) {
-   let found = cache.get(job);
-   if (found) return found;
-   const text = (job.title || "").toLowerCase().replace(/[^\p{L}\p{N}&]+/gu, " ").trim();
--  let category = exact.find(([, test]) => test.test(text))?.[0] || families[occupation(job.title || "")];
--  if (job.title && occupation(job.title) === "content-ops") category = /business development/.test(text) ? "sales" : "marketing";
-+  const work = occupation(job.title || "");
-+  let category = exact.find(([, test]) => test.test(text))?.[0] || families[work];
-+  if (work === "content-ops") category = /business development/.test(text) ? "sales" : "marketing";
-   category ||= fallback.find(([, test]) => test.test(text))?.[0] || "other";
-   found = { category, level: level(job.title || "", job.commitment) || "mid" };
-   cache.set(job, found);
+@@ -1,6 +1,7 @@
+ import test from "node:test";
+ import assert from "node:assert/strict";
+ import { demoRequest, prepareSearch } from "../src/jobs/demo.js";
++import { merge } from "../src/jobs/gist.js";
+ import { payAsked, paysAtLeast } from "../src/jobs/pay.js";
+ import { readSearch, spelled, vocabulary } from "../src/jobs/seek.js";
+ 
+@@ -121,6 +122,24 @@ test("the jobs someone can take from where they are come first", async () => {
+   assert.equal((await search(jobs, "data analyst")).rows[0].location, "Austin, TX");
+ });
+ 
++test("a selected company's openings follow the profile score, even across locations and match labels", async () => {
++  const jobs = [
++    job("Designer", { location:"Pune, India", fit:{ score:0.1, band:"related" } }),
++    job("Writer", { location:"Pune, India", fit:{ score:0.3, band:"conflict" } }),
++    job("Designer", { fit:{ score:4.7 } }),
++    job("Researcher", { fit:{ score:3.2 } }),
++    job("Analyst", { fit:{ score:3.2 }, posted:"2026-12-23T00:00:00Z" }),
++    job("Manager", { company:"Beta", fit:{ score:4.9 } }),
++  ];
++  const options = { employer:"Acme", near:"India" };
++  const { rows } = await search(jobs, "", options);
++  assert.deepEqual(rows.map(row => row.fit.score), [4.7, 3.2, 3.2, 0.3, 0.1]);
++  assert.deepEqual(merge(rows).map(role => role.job.title), ["Designer", "Analyst", "Researcher", "Writer"]);
++  assert.deepEqual(merge(rows)[0].openings.map(job => job.location), ["Austin, TX", "Pune, India"]);
++  const unrated = jobs.map(({ fit, ...job }) => job);
++  assert.deepEqual(titles(await search(unrated, "", options)), ["Designer", "Writer", "Analyst", "Designer", "Researcher"]);
++});
++
+ test("words beside a role stay words", () => {
+   assert.equal(readSearch("ca").role.phrase, "ca");
+   assert.equal(readSearch("ca office").role, undefined);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #217** (2026-12-26): Make the web job board the primary JustHireMe experience on main (@vasu-devs)
-- **PR #216** (2026-12-24): Add funding.json for FLOSS/fund (@vasu-devs)
-- **PR #212** (closed): chore(deps-dev): bump @vitest/coverage-v8 from 4.1.12 to 5.1.2 (@dependabot[bot])
-- **PR #210** (closed): chore(deps-dev): bump typescript from 6.0.3 to 7.1.2 (@dependabot[bot])
-- **PR #208** (closed): chore(deps-dev): update setuptools requirement from >=83.0.0 to >=84.2.1 in /backend (@dependabot[bot])
-- **PR #206** (closed): chore(deps): update python-multipart requirement from >=0.0.32 to >=0.0.37 in /backend (@dependabot[bot])
+- **PR #224** (2026-12-27): Fix the desktop Rust audit by removing vulnerable zbus versions (@vasu-devs)
+- **PR #223** (2026-12-27): Keep job descriptions loading when the daily read limit is used up (@vasu-devs)
+- **PR #222** (2026-12-27): Show a company’s openings in order of résumé fit (@vasu-devs)
+- **PR #221** (2026-12-27): Bring the live profile page and work matching into main (@vasu-devs)
+- **PR #220** (2026-12-26): Compress throwaway Windows CI archives faster (@vasu-devs)
+- **PR #219** (2026-12-26): Match résumés and search the jobs board faster (@vasu-devs)
 
 ---
 
@@ -1888,56 +1969,37 @@ themselves used to hide.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Lead with the job board and keep the paused desktop app in its own guide
+## X. Empirical Invariant Guard in actuator.py
 
 **RULE**:
-When implementing operations in `.github/CONTRIBUTING.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vasu-devs/JustHireMe. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `backend/automation/actuator.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vasu-devs/JustHireMe. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7009d426`: Lead with the job board and keep the paused desktop app in its own guide. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `12206fe2`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/CONTRIBUTING.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `backend/automation/actuator.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-The [website](../website/) is the active project. It collects public openings from employers and matches them to a résumé in the browser. Desktop development is on hold. The [desktop guide](../docs/desktop.md) covers existing releases.
-## Website contributions
-Start from the latest `main`. Keep each change on a short-lived branch and open a pull request back to `main` as soon as that change is tested. Include the steps you ran and any gaps. Wait for all checks to pass before merging. Publishing the website is a separate step.
-Follow the [local setup](../README.md#run-the-website-locally) and [website test instructions](../website/LOCAL_FIRST.md#commands). Use fictional profiles and keep the generated job feed out of Git.
-## Desktop development setup
-For the website, run the [website checks](../website/LOCAL_FIRST.md#commands) and verify the affected browser flow.
-
-For the desktop app:
+    r"\b(sponsor\w*|work authori[sz]ation|authori[sz]ed to work|visas?|citizen\w*|race|ethnic\w*|"
+    r"gender|sex(?:ual\w*)?|disab\w*|veterans?|criminal|convict\w*|background checks?|"
+    r"salary|compensation|expected pay|notice period|relocat\w*|privacy|terms|"
+    r"non[- ]?compete|bonds?|legal agreements?|demographics?)\b",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-JustHireMe is a local-first OSS job intelligence workbench. The goal is not to build a spammy auto-apply machine. The goal is to help users find better jobs, understand fit, and generate stronger application material while keeping their data local.
-## Project Scope
-The core OSS scope is:
-- scraping job leads from reliable sources
-- filtering low-quality leads
-- ranking candidate/job fit
-- using graph and vector data for profile-aware matching
-- generating tailored resume, cover letter, and outreach drafts
-- maintaining a local-first desktop experience
-
-Experimental scope:
-
-- browser automation
-- auto-apply
-- form reading/filling
-
-Automation code can be improved, but it should not dominate the main product experience or public docs.
-## Local Development Setup
-At minimum:
+    r"\b(sponsor(?:ship)?|work authori[sz]ation|visa|citizen(?:ship)?|race|ethnic|"
+    r"gender|sex(?:ual)?|disab|veteran|criminal|conviction|background check|"
+    r"salary|compensation|expected pay|notice period|relocat|privacy|terms|"
+    r"non[- ]?compete|bond|legal agreement|demographic)\b",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7009d426` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `12206fe2` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

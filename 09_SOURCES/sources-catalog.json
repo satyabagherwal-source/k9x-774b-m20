@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "a6078a4a",
+    "sourceVersion": "8cf7129b",
     "license": "Apache-2.0",
-    "contentHash": "05e8bd4b1bb8f1f8d56fa832d39406edeb61f439cd02c6bf0f4e0b77cb634b00",
-    "lastHarvestedAt": "2026-12-28T11:49:49.310Z",
+    "contentHash": "074edc5e7b46bf9e635915ddc0a86a7f94a7cd03201d1cffc8be2eed8d9f0512",
+    "lastHarvestedAt": "2026-12-28T13:36:47.621Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -2933,10 +2933,10 @@
     "repository": "vasu-devs/JustHireMe",
     "platform": "github",
     "sourceUrl": "https://github.com/vasu-devs/JustHireMe",
-    "sourceVersion": "209dbf06",
+    "sourceVersion": "64280a98",
     "license": "AGPL-3.0",
-    "contentHash": "f0e67f0d93eb4f16294d552a21d58ca199232a75cc8abe245c65e0c8441cd52c",
-    "lastHarvestedAt": "2026-12-26T22:51:25.077Z",
+    "contentHash": "15e25320c2e7c887ed8141c1e51f8f20b136390d18c248979c51f9de65a5f92e",
+    "lastHarvestedAt": "2026-12-28T13:36:45.163Z",
     "learningId": "learn-github-vasu-devs-justhireme"
   },
   "hunvreus-basecoat": {

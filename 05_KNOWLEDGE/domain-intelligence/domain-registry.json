@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T13:20:38.487Z",
+  "last_updated": "2026-12-28T13:37:00.392Z",
   "total_records": 4937,
   "domains": {
     "A": {
@@ -10707,8 +10707,8 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zvec-ai-zvec-grep-learnings-technical-construction-intelligence-zvec-ai-zvec-gre.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "bb97d95b409ae64bbc91d96b940f5ce34cad9f8e0f2083206297c363e80105ce",
-      "created_at": "2026-12-28T12:50:42.685Z"
+      "content_hash": "6692ded58e4a957a843d8403ccd20717a87ea157a623791f4022f05854ff94cf",
+      "created_at": "2026-12-28T13:37:00.392Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -18700,8 +18700,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "4800591d3205c62ec5384f0351568cb34ffcec615d60820337d90ff96456074f",
-      "created_at": "2026-12-28T11:49:50.076Z"
+      "content_hash": "d9803d4a1ce30162c50a35e7a6a1876eea781bc395f403724b6f28d0204b477a",
+      "created_at": "2026-12-28T13:36:48.386Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18760,8 +18760,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "58ab89aa7627482a5734cf3c60167ac4eb04492a79f4c1097e5ee078ee0b92ae",
-      "created_at": "2026-12-28T11:49:57.640Z"
+      "content_hash": "7d12e39249e96e27c8e229248b46bc18ecdc601244b92cee6b811f4f8008dc55",
+      "created_at": "2026-12-28T13:36:57.500Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -82259,8 +82259,8 @@
       "title": "Architecture Intelligence: vasu-devs/JustHireMe Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vasu-devs-justhireme-architecture-intelligence-vasu-devs-justhireme-core-invaria.md",
       "repository": "vasu-devs/JustHireMe",
-      "content_hash": "0b839b1b3ce7adfb054b2b028891053d944e72dfbd94318a9e54bc50e9fdb78e",
-      "created_at": "2026-12-25T12:11:15.000Z"
+      "content_hash": "d6b20738a0d22ec574a842ce8bae30cc0a30819bdb5cab73c8874636606db5dc",
+      "created_at": "2026-12-28T13:36:45.905Z"
     },
     "domain_intelligence-architecture-intelligence-vasu-devs-justhireme-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-vasu-devs-justhireme-learnings-core-invariants",
@@ -82268,8 +82268,8 @@
       "title": "Architecture Intelligence: vasu-devs-justhireme-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vasu-devs-justhireme-learnings-architecture-intelligence-vasu-devs-justhireme-le.md",
       "repository": "vasu-devs-justhireme-learnings",
-      "content_hash": "5fc6b29145c287a50126f01392b494f91bf5226f4fb0333ec03737e5d419c19a",
-      "created_at": "2026-12-25T12:11:47.550Z"
+      "content_hash": "a3f0e5eaacc68dccbe0126c422e0883b715009f31590a0d69af2433dfb208b1e",
+      "created_at": "2026-12-28T13:36:54.767Z"
     },
     "DOM-K-B1F6D4CF": {
       "record_id": "DOM-K-B1F6D4CF",

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-28T13:20:27.280Z",
+  "last_updated": "2026-12-28T13:36:47.630Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "05e8bd4b1bb8f1f8d56fa832d39406edeb61f439cd02c6bf0f4e0b77cb634b00",
-      "verified_at": "2026-12-28T11:49:49.320Z",
+      "content_hash": "074edc5e7b46bf9e635915ddc0a86a7f94a7cd03201d1cffc8be2eed8d9f0512",
+      "verified_at": "2026-12-28T13:36:47.630Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T11:49:49.320Z"
+      "last_updated": "2026-12-28T13:36:47.630Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -4521,14 +4521,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-vasu-devs-justhireme",
-      "content_hash": "f0e67f0d93eb4f16294d552a21d58ca199232a75cc8abe245c65e0c8441cd52c",
-      "verified_at": "2026-12-26T22:51:25.236Z",
+      "content_hash": "15e25320c2e7c887ed8141c1e51f8f20b136390d18c248979c51f9de65a5f92e",
+      "verified_at": "2026-12-28T13:36:45.172Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T22:51:25.236Z"
+      "last_updated": "2026-12-28T13:36:45.172Z"
     },
     "hunvreus/basecoat": {
       "repository": "hunvreus/basecoat",

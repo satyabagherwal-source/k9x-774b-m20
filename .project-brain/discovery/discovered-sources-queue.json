@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-28T13:20:35.293Z",
+  "updated_at": "2026-12-28T13:36:53.794Z",
   "stats": {
-    "total_discovered": 23482,
-    "approved_pending_harvest": 22334,
+    "total_discovered": 23485,
+    "approved_pending_harvest": 22337,
     "harvested_count": 0,
     "rejected_count": 1148,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22294,
+      "COMMUNITY_AND_EXPERT": 22297,
       "OFFICIAL_DOCUMENTATION": 697,
       "STANDARDS_AND_SPECIFICATIONS": 269,
       "ENGINEERING_BLOGS": 16,
@@ -508600,6 +508600,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vanniktech-emoji-learnings.md",
         "fileName": "vanniktech-emoji-learnings.md"
+      }
+    },
+    "SRC-EFEB56C66BB7": {
+      "id": "SRC-EFEB56C66BB7",
+      "url": "https://registry.npmjs.org/@tauri-apps/plugin-opener/-/plugin-opener-2.7.3.tgz",
+      "title": "https://registry.npmjs.org/@tauri-apps/plugin-opener/-/plugin-opener-2.7.3.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T13:36:53.283Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vasu-devs-justhireme-learnings.md",
+        "fileName": "vasu-devs-justhireme-learnings.md"
+      }
+    },
+    "SRC-D31144AF06C3": {
+      "id": "SRC-D31144AF06C3",
+      "url": "https://registry.npmjs.org/@tauri-apps/plugin-process/-/plugin-process-2.4.0.tgz",
+      "title": "https://registry.npmjs.org/@tauri-apps/plugin-process/-/plugin-process-2.4.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T13:36:53.506Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vasu-devs-justhireme-learnings.md",
+        "fileName": "vasu-devs-justhireme-learnings.md"
+      }
+    },
+    "SRC-62E62BB1C127": {
+      "id": "SRC-62E62BB1C127",
+      "url": "https://jobs.example.org/role?q=rust",
+      "title": "https://jobs.example.org/role?q=rust",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T13:36:53.794Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vasu-devs-justhireme-learnings.md",
+        "fileName": "vasu-devs-justhireme-learnings.md"
       }
     }
   }

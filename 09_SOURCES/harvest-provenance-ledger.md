@@ -22419,3 +22419,5 @@ Every entry in this ledger must capture:
 | `learn-github-lapce-lapce` | `https://github.com/lapce/lapce` | `65d49115` | Multi-dimensional audit evidence | 2026-12-28T13:20:17.344Z |
 | `learn-github-vanniktech-emoji` | `https://github.com/vanniktech/Emoji` | `62876341` | Multi-dimensional audit evidence | 2026-12-28T13:20:23.245Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `d7317ef4` | Multi-dimensional audit evidence | 2026-12-28T13:20:27.267Z |
+| `learn-github-vasu-devs-justhireme` | `https://github.com/vasu-devs/JustHireMe` | `64280a98` | Multi-dimensional audit evidence | 2026-12-28T13:36:45.163Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `8cf7129b` | Multi-dimensional audit evidence | 2026-12-28T13:36:47.621Z |

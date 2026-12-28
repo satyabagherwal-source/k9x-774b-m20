@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T13:20:27.276Z",
-  "total_cycles_completed": 20995,
-  "total_learnings_persisted": 20995,
-  "total_rules_promoted": 17605,
+  "last_updated": "2026-12-28T13:36:47.627Z",
+  "total_cycles_completed": 20997,
+  "total_learnings_persisted": 20997,
+  "total_rules_promoted": 17607,
   "history": [
-    {
-      "timestamp": "2026-12-27T10:09:56.547Z",
-      "repository": "openai/clip-vit-base-patch32",
-      "learningId": "learn-huggingface-openai-clip-vit-base-patch32",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-27T10:40:30.465Z",
-      "repository": "sentence-transformers/all-mpnet-base-v2",
-      "learningId": "learn-huggingface-sentence-transformers-all-mpnet-base-v2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-27T10:40:45.943Z",
       "repository": "Xudong-Huang/may",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-28T13:20:27.276Z",
       "repository": "freenet/freenet-core",
       "learningId": "learn-github-freenet-freenet-core",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T13:36:45.169Z",
+      "repository": "vasu-devs/JustHireMe",
+      "learningId": "learn-github-vasu-devs-justhireme",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T13:36:47.627Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

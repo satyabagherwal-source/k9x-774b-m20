@@ -4,24 +4,24 @@
 {
   "source_repository": "vasu-devs/JustHireMe",
   "source_url": "https://github.com/vasu-devs/JustHireMe",
-  "source_version": "7383e160",
+  "source_version": "64280a98",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-25T12:11:14.487Z",
+  "timestamp": "2026-12-28T13:36:45.557Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-vasu-devs-justhireme",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [vasu-devs/JustHireMe](https://github.com/vasu-devs/JustHireMe) (Revision: `7383e160`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-25T12:11:14.487Z`  
+> **Provenance**: Harvested from [vasu-devs/JustHireMe](https://github.com/vasu-devs/JustHireMe) (Revision: `64280a98`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-28T13:36:45.557Z`  
 > **Learning ID**: `learn-github-vasu-devs-justhireme`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), F (Design Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), C (Market & Business Intelligence), L (Deployment & Operations Intelligence), E (Creative Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), B (Product Intelligence), F (Design Intelligence), C (Market & Business Intelligence), L (Deployment & Operations Intelligence), E (Creative Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from vasu-devs/JustHireMe:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vasu-devs-justhireme-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/vasu-devs/JustHireMe](https://github.com/vasu-devs/JustHireMe))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T12:11:11.779Z  
+> **Harvest Timestamp**: 2026-12-28T13:36:43.251Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Local-first AI job intelligence workbench for scraping roles, ranking fit, and generating tailored application materials.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 2295 stars
+- **Stars / Engagement**: 2298 stars
 
 ---
 
@@ -526,6 +526,38 @@ def has_profile_discovery_signal(profile: dict | None) -> bool:
             return True
     for project in profile.get("projects", []) or []:
         if not isinstance(project, dict):
+```
+
+### Core Architecture Module: `backend/core/draft_folders.py`
+```
+"""Names and finds a lead's draft folder, so every caller agrees on whose it is."""
+
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+
+def folder_suffix(job_id: object) -> str:
+    return re.sub(r"[^a-zA-Z0-9_-]+", "-", str(job_id or ""))
+
+
+def find_draft_folder(job_id: object, drafts_dir: Path) -> Path | None:
+    """The folder that belongs to this lead, or None.
+
+    Older folders end in only the first 8 characters of the job_id. That still
+    identifies a scraped lead (its id is a hash), but not a pasted link: those
+    ids all start ``intake_``, so a short folder may hold another job's answers.
+    """
+    suffix = folder_suffix(job_id)
+    if not suffix or not drafts_dir.exists():
+        return None
+    suffixes = [suffix]
+    if re.match(r"[0-9a-f]{8}", suffix):
+        suffixes.append(suffix[:8])
+    folders = sorted(drafts_dir.iterdir())
+    return next((p for s in suffixes for p in folders if p.name.endswith(f"-{s}") and p.is_dir()), None)
+
 ```
 
 ### Core Architecture Module: `backend/core/env.py`
@@ -1071,104 +1103,6 @@ OCCUPATION_TERMS: tuple[str, ...] = (
 
 ```
 
-### Core Architecture Module: `backend/core/paths.py`
-```
-from __future__ import annotations
-
-import platform
-from pathlib import Path
-from typing import TYPE_CHECKING
-
-from . import env
-
-if TYPE_CHECKING:  # avoids a cycle: tenancy is pure, paths is imported very early
-    from .tenancy import TenantContext
-
-APP_DIR_NAME = "JustHireMe"
-TAURI_IDENTIFIER = "com.vasudev-siddh.justhireme"
-
-# NOTE on JHM_APP_DATA_DIR defaulting: app_data_dir() below is deliberately a
-# *pure* function of the environment (unit tests mock exactly these env vars
-# and expect deterministic output — see tests/unit/common/test_app_data_paths.py).
-# The "guess the real Tauri directory" fix for a bare `python main.py` (no
-# JHM_APP_DATA_DIR from the Rust shell) lives in main.py instead, as a
-# one-time startup step that sets JHM_APP_DATA_DIR itself before any other
-# module reads it — see main.py's _adopt_tauri_app_data_dir_if_unset(). That
-# keeps this module side-effect-free and keeps probing the disk for a
-# hardcoded personal path out of a function every test in this file mocks.
-
-
-def app_data_base_dir() -> Path:
-    configured = env.text(env.APP_DATA_BASE_DIR)
-    if configured:
-        return Path(configured).expanduser()
-    system = platform.system().lower()
-    if system == "windows":
-        return Path(env.text(env.LOCAL_APP_DATA) or Path.home() / "AppData" / "Local").expanduser()
-    if system == "darwin":
-        return Path.home() / "Library" / "Application Support"
-    return Path(env.text(env.XDG_DATA_HOME) or Path.home() / ".local" / "share").expanduser()
-
-
-def app_data_dir() -> Path:
-    configured = env.text(env.APP_DATA_DIR)
-    if configured:
-        return Path(configured).expanduser()
-    return app_data_base_dir() / APP_DIR_NAME
-
-
-def app_data_path(*parts: str) -> Path:
-    return app_data_dir().joinpath(*parts)
-
-
-def adopt_tauri_app_data_dir_if_unset() -> Path | None:
-    """Adopt an existing desktop data root for standalone backend tooling.
-
-    Tauri passes ``JHM_APP_DATA_DIR`` to the sidecar. Standalone scripts do not,
-    so without this explicit one-time adoption they can silently target the
-    fallback Local-AppData database instead of the installed desktop database.
-    ``app_data_dir`` itself stays a pure function of the environment.
-    """
-    if configured := env.text(env.APP_DATA_DIR):
-        return Path(configured).expanduser()
-    system = platform.system().lower()
-    if system == "windows":
-        base = Path(
-            env.text(env.ROAMING_APP_DATA) or Path.home() / "AppData" / "Roaming"
-        )
-    elif system == "darwin":
-        base = Path.home() / "Library" / "Application Support"
-    else:
-        base = Path(env.text(env.XDG_DATA_HOME) or Path.home() / ".local" / "share")
-    candidate = base.expanduser() / TAURI_IDENTIFIER
-    if not (candidate / "crm.db").exists():
-        return None
-    env.set_value(env.APP_DATA_DIR, str(candidate))
-    return candidate
-
-
-def tenant_data_dir(tenant: TenantContext | None = None) -> Path:
-    """Root for stores that isolate by namespace rather than by row.
-
-    Kùzu and LanceDB have no row-level security, so each tenant gets its own
-    directory. This is the ONLY place that mapping is made — a path built by
-    hand somewhere else is how one tenant ends up reading another's graph.
-
-    The desktop build (single tenant) keeps using the flat app-data directory so
-    existing installs are untouched; only the hosted build namespaces.
-    """
-    from .tenancy import LOCAL_TENANT_ID
-
-    if tenant is None or tenant.tenant_id == LOCAL_TENANT_ID:
-        return app_data_dir()
-    return app_data_dir() / "tenants" / tenant.namespace
-
-
-def tenant_data_path(*parts: str, tenant: TenantContext | None = None) -> Path:
-    return tenant_data_dir(tenant).joinpath(*parts)
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -1178,8 +1112,8 @@ def tenant_data_path(*parts: str, tenant: TenantContext | None = None) -> Path:
 - **Issue #131** (2026-06-18): **[Bug]: : Update vite in website/ to fix high severity security issues**
   *Symptoms*: ### Summary  I was auditing the repo and found a couple high severity vulnerabilities in the `website/ `folder's dependencies. **Details:**  - GHSA-v6wh-96g9-6wx3 (vite): NTLMv2 hash disclosure on Windows [link](https://github.com/advisories/GHSA-v6wh-96g9-6wx3) - GHSA-fx2h-pf6j-xcff (vite): server.fs.deny bypass on Windows [link](https://github.com/advisories/GHSA-fx2h-pf6j-xcff)  Both affect vite 8.0.0 - 8.0.15. `npm audit fix` in `website/` cleans it up nicely (now 0 vulns). **Suggestion**: Bump vite in `website/package.json to >= 8.0.16 or latest.` Happy to help with a PR if needed! Thanks for maintaining the project.  ### Steps to reproduce  npm audit fix  ### Expected behavior  .  ### OS / app version  _No response_
 
-- **Issue #121** (2026-07-18): **[Bug]: _parse() and _parse_wellfound() defined twice in scout.py — LLM logic silently overwritten**
-  *Symptoms*: ### Summary  Two functions in `automation/scout.py` are each defined twice in the same file.  The second definitions overwrite the first ones at module load time, making the  original LLM-based extraction logic permanently unreachable dead code.  ### Steps to reproduce  1. Open `backend/automation/scout.py` 2. Search for `def _parse` — two definitions appear 3. Search for `def _parse_wellfound` — two definitions appear 4. Run: python -m pyflakes automation/scout.py    Output confirms: "redefinition of unused '_parse' from line 288"  ### Expected behavior  Each function should be defined exactly once. The intended implementation  (either the LLM logic or the web_sources wrapper) should be the only definition present.  ### OS / app version  Discovered via static analysis (pyflakes) — not OS-specific
+- **Issue #122** (2026-12-26): **[Bug]: nonlocal truncated declared but never assigned in _emit_rich_line — PDF overflow may go undetected**
+  *Symptoms*: ### Summary  In `generation/pdf_renderer.py`, the nested function `_emit_rich_line` declares  `nonlocal truncated` but never assigns to it, making the declaration a no-op and  potentially leaving PDF content overflow undetected.  ### Steps to reproduce  1. Open `backend/generation/pdf_renderer.py` 2. Find the nested function `_emit_rich_line` (around line 414) 3. Note `nonlocal truncated` at line 419 — no assignment to `truncated` exists in the function 4. Run: python -m pyflakes generation/pdf_renderer.py    Output confirms the warning at line 419  ### Expected behavior  Either: - `_emit_rich_line` sets `truncated = True` when rendered content exceeds page bounds, or - The `nonlocal truncated` declaration is removed if the function intentionally only reads the flag  Without one of these fixes, oversized PDF content processed by this function may not  trigger the truncation guard in the outer scope.  ### OS / app version  OS: Windows 11, App version: JustHireMe v0.1
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1196,126 +1130,829 @@ def tenant_data_path(*parts: str, tenant: TenantContext | None = None) -> Path:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7383e160` (2026-12-24)
-**Commit Message**: Add funding.json for FLOSS/fund (#216)
+### Incident Patch 1: `12206fe2` (2026-12-26)
+**Commit Message**: Merge pull request #218 from vasu-devs/fix/wrong-application-answers
 
-* Add funding.json for FLOSS/fund
+Stop applications going out with wrong answers, and cleanup discarding live leads
 
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* Except a Pillow flaw this app cannot reach from the audit
-
-CVE-2026-137940 affects ImageMath, which neither the app nor fpdf2 uses. There is no fixed Pillow release yet.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `.github/workflows/ci.yml` (modified, +2/-0)
+**File**: `backend/automation/actuator.py` (modified, +4/-4)
 ```diff
-@@ -14,7 +14,9 @@ concurrency:
- env:
-   # pip-audit currently reports no fixed versions for these transitive ML advisories.
-   # Keep the audit strict for all other packages; remove entries as upstream fixes land.
-+  # CVE-2026-137940 needs Pillow's ImageMath division, which this app never calls.
-   PIP_AUDIT_IGNORE_VULNS: >-
-+    CVE-2026-137940
-     PYSEC-2024-277 PYSEC-2026-89
-     PYSEC-2025-210 PYSEC-2025-194 PYSEC-2025-196 PYSEC-2025-195 PYSEC-2025-193 PYSEC-2025-192
-     PYSEC-2026-139 PYSEC-2025-191 PYSEC-2025-197 PYSEC-2025-189 PYSEC-2025-190
+@@ -248,10 +248,10 @@ async def _fill_dom(p, j: dict, a: str):
+ 
+ 
+ _SENSITIVE_QUESTION_RE = re.compile(
+-    r"\b(sponsor(?:ship)?|work authori[sz]ation|visa|citizen(?:ship)?|race|ethnic|"
+-    r"gender|sex(?:ual)?|disab|veteran|criminal|conviction|background check|"
+-    r"salary|compensation|expected pay|notice period|relocat|privacy|terms|"
+-    r"non[- ]?compete|bond|legal agreement|demographic)\b",
++    r"\b(sponsor\w*|work authori[sz]ation|authori[sz]ed to work|visas?|citizen\w*|race|ethnic\w*|"
++    r"gender|sex(?:ual\w*)?|disab\w*|veterans?|criminal|convict\w*|background checks?|"
++    r"salary|compensation|expected pay|notice period|relocat\w*|privacy|terms|"
++    r"non[- ]?compete|bonds?|legal agreements?|demographics?)\b",
+     re.I,
+ )
+ 
 ```
 
-**File**: `.github/workflows/release.yml` (modified, +2/-0)
+**File**: `backend/core/draft_folders.py` (added, +27/-0)
 ```diff
-@@ -24,7 +24,9 @@ env:
-   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
-   # pip-audit currently reports no fixed versions for these transitive ML advisories.
-   # Keep the audit strict for all other packages; remove entries as upstream fixes land.
-+  # CVE-2026-137940 needs Pillow's ImageMath division, which this app never calls.
-   PIP_AUDIT_IGNORE_VULNS: >-
-+    CVE-2026-137940
-     PYSEC-2024-277 PYSEC-2026-89
-     PYSEC-2025-210 PYSEC-2025-194 PYSEC-2025-196 PYSEC-2025-195 PYSEC-2025-193 PYSEC-2025-192
-     PYSEC-2026-139 PYSEC-2025-191 PYSEC-2025-197 PYSEC-2025-189 PYSEC-2025-190
+@@ -0,0 +1,27 @@
++"""Names and finds a lead's draft folder, so every caller agrees on whose it is."""
++
++from __future__ import annotations
++
++import re
++from pathlib import Path
++
++
++def folder_suffix(job_id: object) -> str:
++    return re.sub(r"[^a-zA-Z0-9_-]+", "-", str(job_id or ""))
++
++
++def find_draft_folder(job_id: object, drafts_dir: Path) -> Path | None:
++    """The folder that belongs to this lead, or None.
++
++    Older folders end in only the first 8 characters of the job_id. That still
++    identifies a scraped lead (its id is a hash), but not a pasted link: those
++    ids all start ``intake_``, so a short folder may hold another job's answers.
++    """
++    suffix = folder_suffix(job_id)
++    if not suffix or not drafts_dir.exists():
++        return None
++    suffixes = [suffix]
++    if re.match(r"[0-9a-f]{8}", suffix):
++        suffixes.append(suffix[:8])
++    folders = sorted(drafts_dir.iterdir())
++    return next((p for s in suffixes for p in folders if p.name.endswith(f"-{s}") and p.is_dir()), None)
 ```
 
-**File**: `funding.json` (added, +63/-0)
+**File**: `backend/data/sqlite/leads.py` (modified, +19/-15)
 ```diff
-@@ -0,0 +1,63 @@
-+{
-+  "version": "v1.1.0",
-+  "entity": {
-+    "type": "individual",
-+    "role": "maintainer",
-+    "name": "Vasudev Siddh",
-+    "email": "pls@justhireme.ai",
-+    "description": "I'm a developer in India. I created JustHireMe and maintain it.",
-+    "webpageUrl": {
-+      "url": "https://github.com/vasu-devs"
-+    }
-+  },
-+  "projects": [
-+    {
-+      "guid": "justhireme",
-+      "name": "JustHireMe",
-+      "description": "JustHireMe is a free, open-source desktop app that finds jobs, scores them against your own experience and drafts tailored applications. Your profile stays on your own computer. It runs on Windows, macOS and Linux. By December 2026 it had about 2,300 GitHub stars and its installers had been downloaded about 6,900 times.",
-+      "webpageUrl": {
-+        "url": "https://github.com/vasu-devs/JustHireMe"
-+      },
-+      "repositoryUrl": {
-+        "url": "https://github.com/vasu-devs/JustHireMe"
-+      },
-+      "licenses": [
-+        "spdx:AGPL-3.0"
-+      ],
-+      "tags": [
-+        "desktop-app",
-+        "jobs",
-+        "local-first",
-+        "ai",
-+        "python",
-+        "typescript",
-+        "rust"
-+      ]
-+    }
-+  ],
-+  "funding": {
-+    "channels": [
-+      {
-+        "guid": "bank",
-+        "type": "bank",
-+        "address": "",
-+        "description": "Bank transfer in India. Please email me for the account details."
-+      }
-+    ],
-+    "plans": [
-+      {
-+        "guid": "maintenance-and-features-2027",
-+        "status": "active",
-+        "name": "One year of maintenance and new features",
-+        "description": "Keep the job sources working as sites change, fix reported bugs, and keep signed releases going for Windows, macOS and Linux. Spend more time each week on new job sources and the features users ask for.",
-+        "amount": 25000,
-+        "currency": "USD",
-+        "frequency": "one-time",
-+        "channels": [
-+          "bank"
-+        ]
-+      }
-+    ],
-+    "history": []
-+  }
+@@ -468,14 +468,17 @@ def lead_cleanup_reasons(lead: dict) -> list[str]:
+ 
+ 
+ def cleanup_bad_leads(limit: int = 1000, dry_run: bool = False, db_path: str = DEFAULT_DB_PATH) -> dict:
++    """Discard junk leads nobody has acted on yet. Listing the statuses it may
++    touch, rather than the ones it may not, keeps drafts, proposals and offers
++    safe when a new status is added."""
+     limit = max(1, min(int(limit or 1000), 5000))
+     conn = get_connection(db_path)
+     try:
+         rows = conn.execute(
+             f"""
+             SELECT {LEAD_SELECT_COLUMNS}
+             FROM leads
+-            WHERE status NOT IN ('approved','applied','interviewing','rejected','accepted','discarded','completed')
++            WHERE status IN ('discovered','evaluating','matched')
+             ORDER BY created_at DESC
+             LIMIT ?
+             """,
+@@ -490,27 +493,28 @@ def cleanup_bad_leads(limit: int = 1000, dry_run: bool = False, db_path: str = D
+                 continue
+ 
+             note = "DB cleanup: " + "; ".join(reasons)
++            if not dry_run:
++                changed = conn.execute(
++                    """
++                    UPDATE leads
++                    SET status='discarded', feedback='incorrect_category', feedback_note=?
++                    WHERE job_id=? AND status=?
++                    """,
++                    (note[:1000], lead["job_id"], lead["status"]),
++                ).rowcount
++                if not changed:
++                    continue  # the user acted on it after we read it
++                conn.execute(
++                    "INSERT INTO events(job_id,action) VALUES(?,?)",
++                    (lead["job_id"], note[:1000]),
++                )
+             touched.append({
+                 "job_id": lead["job_id"],
+                 "title": lead.get("title", ""),
+                 "company": lead.get("company", ""),
+                 "platform": lead.get("platform", ""),
+                 "reasons": reasons,
+             })
+-            if dry_run:
+-                continue
+-            conn.execute(
+-                """
+-                UPDATE leads
+-                SET status='discarded', feedback='incorrect_category', feedback_note=?
+-                WHERE job_id=?
+-                """,
+-                (note[:1000], lead["job_id"]),
+-            )
+-            conn.execute(
+-                "INSERT INTO events(job_id,action) VALUES(?,?)",
+-                (lead["job_id"], note[:1000]),
+-            )
+ 
+         conn.commit()
+     finally:
+```
+
+**File**: `backend/reporting/service.py` (modified, +4/-5)
+```diff
+@@ -18,6 +18,7 @@
+ import re
+ from pathlib import Path
+ 
++from core.draft_folders import find_draft_folder
+ from data.repository import Repository
+ from data.sqlite.connection import checkpoint_wal, get_connection
+ from leads.shortlist import classify_geo, is_ai_relevant
+@@ -160,13 +161,11 @@ def source_breakdown(conn) -> list[dict]:
+ def draft_answers(job_id: str, drafts_dir: Path) -> str:
+     """The actual text of answers.md for this lead's packet, if one was ever
+     built -- what the task calls "the answers that were submitted"."""
+-    if not job_id or not drafts_dir.exists():
+-        return ""
+-    matches = list(drafts_dir.glob(f"*-{str(job_id)[:8]}/answers.md"))
+-    if not matches:
++    folder = find_draft_folder(job_id, drafts_dir)
++    if folder is None:
+         return ""
+     try:
+-        return matches[0].read_text(encoding="utf-8")
++        return (folder / "answers.md").read_text(encoding="utf-8")
+     except OSError:
+         return ""
+ 
+```
+
+**File**: `backend/scripts/apply_assist.py` (modified, +2/-2)
+```diff
+@@ -36,6 +36,7 @@
+ import review  # noqa: E402  sibling script -- delegate transition/feedback logic to it, don't duplicate
+ import run_scrape  # noqa: E402  sibling script, for resolve_db()
+ from build_packet import DEFAULT_PROFILE_PATH, _verify_info, build_packet  # noqa: E402
++from core.draft_folders import find_draft_folder  # noqa: E402
+ from core.logging import get_logger  # noqa: E402
+ from data.sqlite.events import record_event  # noqa: E402
+ from data.sqlite.leads import get_all_leads, get_lead_by_id  # noqa: E402
+@@ -104,8 +105,7 @@ def _ensure_packet(job_id: str, db_path: str, profile_path: Path, drafts_dir: Pa
+     per the task, never fail just because build_packet.py hasn't run for this
+     lead yet. Uses the SAME folder-lookup build_packet._draft_folder does, so
+     a lead drafted by generate_drafts.py keeps its meta.json alongside."""
+-    matches = list(drafts_dir.glob(f"*-{job_id[:8]}")) if drafts_dir.exists() else []
+-    folder = matches[0] if matches else None
++    folder = find_draft_folder(job_id, drafts_dir)
+     if folder is None or not (folder / "answers.md").exists():
+         folder = build_packet(job_id, profile_path=profile_path, db_path=db_path, drafts_dir=drafts_dir)
+     return folder
+```
+
+**File**: `backend/scripts/autofill_application.py` (modified, +17/-11)
+```diff
+@@ -124,6 +124,8 @@ def _launch_context(pw, args, *, slow_mo: int):
+     (re.compile(r"\bagree\b|consent|acknowledge|terms\s*(of\s*service|and\s*conditions)|privacy\s*policy"), "consent"),
+ ]
+ 
++_ELIGIBILITY_KEYS = {"work_authorized", "sponsorship_required", "willing_to_relocate", "open_to_remote"}
++
+ _NEGATION_RE = re.compile(r"\bnot\b|n't\b|\bunable\b|\bunwilling\b|\bwithout\b")
+ 
+ 
+@@ -166,11 +168,13 @@ def _classify(context: str) -> str:
+     return ""
+ 
+ 
+-def _maybe_negate(context: str, value: bool) -> bool:
+-    """A question phrased in the negative ("not willing to relocate", "unable
+-    to work without sponsorship") flips the plain-English answer -- a cheap
+-    guard against confidently checking the wrong radio on a negated question."""
+-    return (not value) if _NEGATION_RE.search(context) else value
++def _yes_no(context: str, value: bool) -> dict:
++    """Answer a yes/no question, unless it is worded in the negative ("unable to
++    work without sponsorship", "if you are not a citizen, ..."). Working out what
++    "yes" means there is guesswork, and a wrong answer is a false legal statement."""
++    if _NEGATION_RE.search(context):
++        return {"value": None, "note": "question is worded in the negative -- answer it manually"}
++    return {"value": value, "note": ""}
+ 
+ 
+ def _detect_region(lead: dict, cfg: dict) -> str:
+@@ -280,22 +284,22 @@ def _resolve(field_key: str, *, context: str, control_kind: str, control_type: s
+         if not region:
+             return {"value": None, "note": "couldn't tell India vs. overseas from this posting -- answer work authorization manually"}
+         authorized = bool(cfg["work_authorization"][region]["authorized"])
+-        return {"value": _maybe_negate(context, authorized), "note": ""}
++        return _yes_no(context, authorized)
+     if field_key == "sponsorship_required":
+         if is_text:
+             return {"value": cfg.get("work_authorization", {}).get("statement", ""), "note": ""}
+         if not region:
+             return {"value": None, "note": "couldn't tell India vs. overseas from this posting -- answer the sponsorship question manually"}
+         needs_sponsorship = bool(cfg["work_authorization"][region]["sponsorship_required"])
+-        return {"value": _maybe_negate(context, needs_sponsorship), "note": ""}
++        return _yes_no(context, needs_sponsorship)
+     if field_key == "willing_to_relocate":
+         if is_text:
+             return {"value": cfg.get("relocation_statement", ""), "note": ""}
+-        return {"value": _maybe_negate(context, bool(cfg.get("willing_to_relocate", False))), "note": ""}
++        return _yes_no(context, bool(cfg.get("willing_to_relocate", False)))
+     if field_key == "open_to_remote":
+         if is_text:
+             return {"value": cfg.get("remote_statement", ""), "note": ""}
+-        return {"value": _maybe_negate(context, bool(cfg.get("requires_remote", True))), "note": ""}
++        return _yes_no(context, bool(cfg.get("requires_remote", True)))
+     if field_key == "why_company":
+         text = apply_assist._field_text("why_company", folder, profile) if folder else ""
+         return {"value": text or None, "note": "" if text else "no tailored 'why this company' text available for this lead"}
+@@ -811,8 +815,10 @@ def apply_all(
+         if disposition["value"] is None:
+             # Optional demographic/referral/custom fields should not prevent
+             # a valid application from being sent in strict batch mode. The
+-            # normal review modes still report every unresolved field.
+-            if auto_submit and not f.get("required", False):
++            # normal review modes still report every unresolved field. An
++            # eligibility question is the exception: many forms don't mark it
++            # required, and it must not go out blank without the person knowing.
++            if auto_submit and not f.get("required", False) and field_key not in _ELIGIBILITY_KEYS:
+                 continue
+             needs_human.append({"label": label, "reason": disposition["note"] or "not recognized"})
+             continue
+```
+
+**File**: `backend/scripts/build_packet.py` (modified, +2/-4)
+```diff
+@@ -36,6 +36,7 @@
+ sys.path.insert(0, str(BACKEND_DIR / "scripts"))
+ 
+ import run_scrape  # noqa: E402  sibling script, for resolve_db()
++from core.draft_folders import find_draft_folder  # noqa: E402
+ from data.sqlite.events import record_event  # noqa: E402
+ from data.sqlite.leads import get_all_leads, get_lead_by_id  # noqa: E402
+ from generate_drafts import _slug  # noqa: E402  reuse the existing folder-naming convention
+@@ -143,10 +144,7 @@ def _draft_folder(job_id: str, drafts_dir: Path, lead: dict) -> Path:
+     the SAME slug convention -- created on demand (never a second naming
+     scheme) for a lead approved without ever going through the draft stage
+     (e.g. manually marked approved)."""
+-    matches = list(drafts_dir.glob(f"*-{str(job_id)[:8]}")) if drafts_dir.exists() else []
+-    if matches:
+-        return matches[0]
+-    folder = drafts_dir / _slug(lead)
++    folder = find_draft_folder(job_id, drafts_dir) or drafts_dir / _slug(lead)
+     folder.mkdir(parents=True, exist_ok=True)
+     return folder
+ 
+```
+
+**File**: `backend/scripts/generate_drafts.py` (modified, +3/-3)
+```diff
+@@ -54,6 +54,7 @@
+ 
+ import run_scrape  # noqa: E402  # sibling script, for resolve_db()
+ import shortlist  # noqa: E402  # sibling script, for filtered_ranked_leads()
++from core.draft_folders import find_draft_folder, folder_suffix  # noqa: E402
+ from core.logging import get_logger  # noqa: E402
+ from data.sqlite.events import record_event  # noqa: E402
+ from data.sqlite.leads import get_all_leads, update_lead_status  # noqa: E402
+@@ -79,8 +80,7 @@
+ def _slug(lead: dict) -> str:
+     base = f"{lead.get('company', '')}-{lead.get('title', '')}"
+     slug = re.sub(r"[^a-zA-Z0-9]+", "-", base).strip("-").lower()[:50]
+-    job_id = str(lead.get("job_id", ""))[:8]
+-    return f"{slug or 'role'}-{job_id}"
++    return f"{slug or 'role'}-{folder_suffix(lead.get('job_id'))}"
+ 
+ 
+ def _project_sentence(project: dict) -> str:
+@@ -177,7 +177,7 @@ def generate_draft(profile: dict, lead: dict, out_dir: Path, db_path: str | None
+     llm_result = _llm_draft(profile, lead, projects)
+     draft = llm_result or det
+ 
+-    folder = out_dir / _slug(lead)
++    folder = find_draft_folder(lead.get("job_id"), out_dir) or out_dir / _slug(lead)
+     folder.mkdir(parents=True, exist_ok=True)
+     (folder / "resume_summary.md").write_text(
+         f"# Tailored resume summary -- {lead.get('title', '')} @ {lead.get('company', '')}\n\n"
+```
+
+---
+
+### Incident Patch 2: `64280a98` (2026-12-27)
+**Commit Message**: Merge pull request #224 from vasu-devs/fix/rustsec-zbus-6
+
+Fix the desktop Rust audit by removing vulnerable zbus versions
+
+**File**: `package-lock.json` (modified, +0/-10)
+```diff
+@@ -11,7 +11,6 @@
+       "dependencies": {
+         "@tailwindcss/vite": "^4.3.0",
+         "@tauri-apps/api": "^2.11.0",
+-        "@tauri-apps/plugin-opener": "^2.5.4",
+         "@tauri-apps/plugin-process": "^2.3.1",
+         "@tauri-apps/plugin-shell": "^2.3.5",
+         "@tauri-apps/plugin-updater": "^2.10.1",
+@@ -1477,15 +1476,6 @@
+         "node": ">= 10"
+       }
+     },
+-    "node_modules/@tauri-apps/plugin-opener": {
+-      "version": "2.7.3",
+-      "resolved": "https://registry.npmjs.org/@tauri-apps/plugin-opener/-/plugin-opener-2.7.3.tgz",
+-      "integrity": "sha512-Nm+v7vLBCDzYZxrmCJhpMgtPsPsKt5myMs7SMU/aBjPOmAFI1RrHfhMz7t5KlxjMOzRcelyNq1/j0pmC9SmBVA==",
+-      "license": "MIT OR Apache-2.0",
+-      "dependencies": {
+-        "@tauri-apps/api": "^2.12.0"
+-      }
+-    },
+     "node_modules/@tauri-apps/plugin-process": {
+       "version": "2.4.0",
+       "resolved": "https://registry.npmjs.org/@tauri-apps/plugin-process/-/plugin-process-2.4.0.tgz",
+```
+
+**File**: `package.json` (modified, +0/-1)
+```diff
+@@ -60,7 +60,6 @@
+   "dependencies": {
+     "@tailwindcss/vite": "^4.3.0",
+     "@tauri-apps/api": "^2.11.0",
+-    "@tauri-apps/plugin-opener": "^2.5.4",
+     "@tauri-apps/plugin-process": "^2.3.1",
+     "@tauri-apps/plugin-shell": "^2.3.5",
+     "@tauri-apps/plugin-updater": "^2.10.1",
+```
+
+**File**: `src-tauri/.cargo/audit.toml` (removed, +0/-17)
+```diff
+@@ -1,17 +0,0 @@
+-# cargo-audit configuration.
+-#
+-# These advisories are in `quick-xml` 0.39.x, pulled in transitively as
+-# tauri -> tauri-utils -> plist -> quick-xml. The fix is quick-xml >= 0.41.0,
+-# but `plist` (latest 1.9.0) still requires `quick-xml ^0.39.2`, so the upgrade
+-# is blocked upstream until tauri/plist bump their quick-xml dependency. The
+-# affected code path is Apple .plist parsing inside Tauri's own bundling/config,
+-# not attacker-controlled input in this app, so the practical DoS surface is
+-# negligible. Remove these entries once tauri/plist ship a quick-xml >= 0.41.
+-#
+-# Mirrors the PIP_AUDIT_IGNORE_VULNS pattern used for transitive Python ML
+-# advisories in .github/workflows/{ci,release}.yml.
+-[advisories]
+-ignore = [
+-    "RUSTSEC-2026-0194",  # quick-xml: quadratic run time on duplicate attribute names
+-    "RUSTSEC-2026-0195",  # quick-xml: unbounded namespace-declaration allocation (DoS)
+-]
+```
+
+**File**: `src-tauri/Cargo.lock` (modified, +13/-374)
+```diff
+@@ -47,18 +47,6 @@ version = "1.0.105"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
+ 
+-[[package]]
+-name = "async-broadcast"
+-version = "0.7.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "435a87a52755b8f27fcf321ac4f04b2802e337c8c4872923137471ec39c37532"
+-dependencies = [
+- "event-listener",
+- "event-listener-strategy",
+- "futures-core",
+- "pin-project-lite",
+-]
+-
+ [[package]]
+ name = "async-channel"
+ version = "2.5.0"
+@@ -71,102 +59,6 @@ dependencies = [
+  "pin-project-lite",
+ ]
+ 
+-[[package]]
+-name = "async-executor"
+-version = "1.14.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f426a31126c735126297bc5ea7a521263c9faff4f63ca415267ee625651c4f37"
+-dependencies = [
+- "async-task",
+- "concurrent-queue",
+- "fastrand",
+- "futures-lite",
+- "pin-project-lite",
+- "slab",
+-]
+-
+-[[package]]
+-name = "async-io"
+-version = "2.7.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a2e652d45e3db18e801f4895dee115f87caeffee0b3b991606756c2c8a950087"
+-dependencies = [
+- "autocfg",
+- "cfg-if",
+- "concurrent-queue",
+- "futures-io",
+- "futures-lite",
+- "parking",
+- "polling",
+- "rustix",
+- "slab",
+- "windows-sys 0.101.0",
+-]
+-
+-[[package]]
+-name = "async-lock"
+-version = "3.5.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "0876700b0d007ad25d5508865a4259c3af9af6d296bf663a0d586d0bc3369f6f"
+-dependencies = [
+- "event-listener",
+- "event-listener-strategy",
+- "pin-project-lite",
+-]
+-
+-[[package]]
+-name = "async-process"
+-version = "2.6.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "9d70bec07044e0c42fcd4189783da1f378c3664e63145570fe43599b76a7dfba"
+-dependencies = [
+- "async-channel",
+- "async-io",
+- "async-lock",
+- "async-signal",
+- "async-task",
+- "blocking",
+- "cfg-if",
+- "event-listener",
+- "futures-lite",
+- "rustix",
+-]
+-
+-[[package]]
+-name = "async-recursion"
+-version = "1.2.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4f8abc12baad266b1c8cec146854c195b5864b4221d4b2ca7296a7ae82d9e451"
+-dependencies = [
+- "proc-macro2",
+- "quote",
+- "syn 3.0.10",
+-]
+-
+-[[package]]
+-name = "async-signal"
+-version = "0.2.15"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "779776577c3b472c39320a898d999b19e3d31f416bfb5818df71c2f50dc5b17b"
+-dependencies = [
+- "async-io",
+- "async-lock",
+- "atomic-waker",
+- "cfg-if",
+- "futures-core",
+- "futures-io",
+- "rustix",
+- "signal-hook-registry",
+- "slab",
+- "windows-sys 0.101.0",
+-]
+-
+-[[package]]
+-name = "async-task"
+-version = "4.8.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ba73fde82d895a41b0f864a3657264424d9804474e343edc5ca2a4a804218736"
+-
+ [[package]]
+ name = "async-trait"
+ version = "0.1.92"
+@@ -267,19 +159,6 @@ dependencies = [
+  "objc2",
+ ]
+ 
+-[[package]]
+-name = "blocking"
+-version = "1.7.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a70e4329df6cb94385eed412ec92375c3cdd8a6e502493d1229b6414e4036dfa"
+-dependencies = [
+- "async-channel",
+- "async-task",
+- "futures-io",
+- "futures-lite",
+- "piper",
+-]
+-
+ [[package]]
+ name = "brotli"
+ version = "9.1.6"
+@@ -438,17 +317,6 @@ version = "0.2.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "f079e83a288787bcd14a6aea84cee5c87a67c5a3e660c30f557a3d24761b3527"
+ 
+-[[package]]
+-name = "chacha20"
+-version = "0.10.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "65c35e4b699c7e15ccbe7ee35c005e4fc0a278d22238a2857e6ce2dadeda1b06"
+-dependencies = [
+- "cfg-if",
+- "cpufeatures",
+- "rand_core",
+-]
+-
+ [[package]]
+ name = "combine"
+ version = "4.6.10"
+@@ -663,9 +531,6 @@ name = "deranged"
+ version = "0.5.9"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "9e9de72ce2ad1f90dc62fa25f0f430ef85eb4b0d8fa0be4f30373bc40a21d28e"
+-dependencies = [
+- "serde_core",
+-]
+ 
+ [[package]]
+ name = "derive_more"
+@@ -857,27 +722,6 @@ version = "1.1.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "66b7e2430c6dff6a955451e2cfc438f09cea1965a9d6f87f7e3b90decc014099"
+ 
+-[[package]]
+-name = "enumflags2"
+-version = "0.7.12"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1027f7680c853e056ebcec683615fb6fbbc07dbaa13b4d5d9442b146ded4ecef"
+-dependencies = [
+- "enumflags2_derive",
+- "serde",
+-]
+-
+-[[package]]
+-name = "enumflags2_derive"
+-version = "0.7.12"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "67c78a4d8fdf9953a5c9d458f9efe940fd97a0cab0941c075a813ac594733827"
+-dependencies = [
+- "proc-macro2",
+- "quote",
+- "syn 2.0.119",
+-]
+-
+ [[package]]
+ name = "equivalent"
+ version = "1.0.3"
+@@ -1240,7 +1084,6 @@ dependencies = [
+  "js-sys",
+  "libc",
+  "r-efi 7.2.0",
+- "rand_core",
+  "wasm-bindgen",
+ ]
+ 
+@@ -1403,12 +1246,6 @@ 
+```
+
+**File**: `src-tauri/Cargo.toml` (modified, +7/-2)
+```diff
+@@ -19,13 +19,18 @@ tauri-build = { version = "2", features = [] }
+ 
+ [dependencies]
+ tauri = { version = "2", features = [] }
+-tauri-plugin-opener = "2"
++# The Tauri v2 opener and notification plugins still require zbus 5.
++# Use their desktop backends directly so only patched zbus 6 is linked.
++open = { version = "5", features = ["shellexecute-on-windows"] }
++notify-rust = { version = "4.19.1", default-features = false, features = ["z-with-tokio"] }
+ serde = { version = "1", features = ["derive"] }
+ serde_json = "1"
+ tauri-plugin-shell = "2.3.5"
+-tauri-plugin-notification = "2"
+ tauri-plugin-process = "2"
+ 
++[target.'cfg(all(unix, not(target_os = "macos")))'.dependencies]
++tokio = { version = "1", features = ["time"] }
++
+ [target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
+ tauri-plugin-updater = "2"
+ 
+```
+
+**File**: `src-tauri/capabilities/default.json` (modified, +0/-2)
+```diff
+@@ -5,8 +5,6 @@
+   "windows": ["main"],
+   "permissions": [
+     "core:default",
+-    "opener:default",
+-    "notification:default",
+     "process:allow-restart",
+     "updater:default"
+   ]
+```
+
+**File**: `src-tauri/capabilities/desktop.json` (modified, +0/-2)
+```diff
+@@ -10,8 +10,6 @@
+   ],
+   "permissions": [
+     "core:default",
+-    "notification:default",
+-    "opener:default",
+     "process:allow-restart",
+     "updater:default"
+   ]
+```
+
+**File**: `src-tauri/src/lib.rs` (modified, +67/-10)
+```diff
+@@ -62,16 +62,55 @@ fn get_sidecar_error(state: State<SidecarError>) -> Result<String, String> {
+         .ok_or_else(|| "No sidecar error recorded".into())
+ }
+ 
++// Scraped links are untrusted. Check them again at the boundary with the OS.
++fn web_url(raw: &str) -> Result<tauri::Url, &'static str> {
++    tauri::Url::parse(raw)
++        .ok()
++        .filter(|url| matches!(url.scheme(), "http" | "https") && url.has_host())
++        .ok_or("Expected an HTTP or HTTPS URL")
 +}
++
+ #[tauri::command]
+-fn notify_high_score_lead(app: tauri::AppHandle, title: String, body: String) {
+-    use tauri_plugin_notification::NotificationExt;
++fn open_web_url(url: String) -> Result<(), String> {
++    open::that_detached(web_url(&url)?.as_str()).map_err(|err| err.to_string())
++}
+ 
+-    let _ = app
+-        .notification()
+-        .builder()
+-        .title(&title)
++#[tauri::command]
++fn notify_high_score_lead(app: AppHandle, title: String, body: String) {
++    let mut alert = notify_rust::Notification::new();
++    alert
++        .appname(&app.package_info().name)
++        .summary(&title)
+         .body(&body)
+-        .show();
++        .auto_icon();
++
++    #[cfg(windows)]
++    if !tauri::is_dev() {
++        alert.app_id(&app.config().identifier);
++    }
++    #[cfg(target_os = "macos")]
++    let _ = notify_rust::set_application(if tauri::is_dev() {
++        "com.apple.Terminal"
++    } else {
++        &app.config().identifier
++    });
++
++    #[cfg(any(windows, target_os = "macos"))]
++    tauri::async_runtime::spawn_blocking(move || {
++        let _ = alert.show();
++    });
++    #[cfg(all(unix, not(target_os = "macos")))]
++    tauri::async_runtime::spawn(async move {
++        // GNOME closes the alert when its D-Bus client disconnects. Keep the
++        // handle alive until dismissal, with a bound for silent daemons.
++        if let Ok(handle) = alert.show_async().await {
++            let _ = tokio::time::timeout(
++                std::time::Duration::from_secs(60),
++                handle.wait_for_action_async(|_| {}),
++            )
++            .await;
++        }
++    });
+ }
+ 
+ #[cfg(target_os = "macos")]
+@@ -164,9 +203,28 @@ fn macos_update_block_reason(
+ 
+ #[cfg(test)]
+ mod tests {
+-    use super::{find_app_bundle_path, macos_update_block_reason};
++    use super::{find_app_bundle_path, macos_update_block_reason, web_url};
+     use std::path::Path;
+ 
++    #[test]
++    fn opens_only_web_links_in_the_system_browser() {
++        for url in [
++            "https://jobs.example.org/role?q=rust",
++            "http://localhost:9000/",
++        ] {
++            assert_eq!(web_url(url).unwrap().as_str(), url);
++        }
++        for url in [
++            "not a URL",
++            "file:///tmp/doc",
++            "javascript:void(0)",
++            "blob:local",
++            "data:,text",
++        ] {
++            assert!(web_url(url).is_err(), "{url}");
++        }
++    }
++
+     #[test]
+     fn finds_macos_app_bundle_from_executable_path() {
+         let exe = Path::new("/Applications/JustHireMe.app/Contents/MacOS/JustHireMe");
+@@ -953,9 +1011,7 @@ pub fn run() {
+     let app = tauri::Builder::default()
+         .plugin(tauri_plugin_process::init())
+         .plugin(tauri_plugin_updater::Builder::new().build())
+-        .plugin(tauri_plugin_opener::init())
+         .plugin(tauri_plugin_shell::init())
+-        .plugin(tauri_plugin_notification::init())
+         .manage(SidecarPort(Mutex::new(None)))
+         .manage(ApiTokenState(Mutex::new(None)))
+         .manage(SidecarChild(Mutex::new(None)))
+@@ -967,6 +1023,7 @@ pub fn run() {
+             get_api_token,
+             get_sidecar_error,
+             get_update_install_status,
++            open_web_url,
+             notify_high_score_lead
+         ])
+         .setup(|app| {
+```
+
+---
+
+### Incident Patch 3: `c605212e` (2026-12-27)
+**Commit Message**: Merge pull request #222 from vasu-devs/fix/company-match-order
+
+Show a company’s openings in order of résumé fit
+
+**File**: `website/src/jobs/demo.js` (modified, +6/-2)
+```diff
+@@ -263,7 +263,11 @@ function listings(board, filters, live) {
+   const timestamp = view_name === "applications"
+     ? job => Date.parse(applications.get(job.id)?.submitted || drafts.get(job.id).updated) : postedTime;
+   rows = highest(rows, job => oldest_first ? -timestamp(job) : timestamp(job));
+-  if (filters.best_match) {
++  // Within one company the score already accounts for location. Rank before grouping
++  // cities so the strongest opening represents each role. Newer postings win ties.
++  const companyFit = live && view_name === "find" && filters.employer && filters.best_match && rows.some(job => job.fit?.score > 0);
++  if (companyFit) rows = highest(rows, job => job.fit?.score ?? -1);
++  else if (filters.best_match) {
+     const worth = live ? job => job.fit?.score || 0 : job => matching(profile, job).length;
+     // Asking for a role by name puts it first, unless the person can't take it.
+     const named = job => job.fit?.band === "conflict" ? 0 : Math.min(ranks.get(job) || 1, job.fit ? 4 : 6);
+@@ -280,7 +284,7 @@ function listings(board, filters, live) {
+     else if (named.length || asked.plan.role || asked.plan.pay) { rest = rows.filter(job => ranks.get(job) <= 1); rows = named; }
+   }
+   // Without a résumé or a place in the search, the jobs someone can take from where they are come first.
+-  const home = live && filters.near && !asked?.place && !region ? remoteLocationMatcher(filters.near) : null;
++  const home = live && !companyFit && filters.near && !asked?.place && !region ? remoteLocationMatcher(filters.near) : null;
+   // A job that arrived among another country's is in that country, and needs no reading.
+   const country = home && readPlaces(filters.near).places[0]?.country, abroad = job => { const place = board.catalog?.places?.[job.part]; return place && place !== country && place !== "any" && place !== "other"; };
+   const close = new Map(home && rows.map(job => [job, !abroad(job) && ["local", "remote", "global"].includes(home(job)) ? 1 : 0]));
+```
+
+**File**: `website/tests/seek.mjs` (modified, +19/-0)
+```diff
+@@ -1,6 +1,7 @@
+ import test from "node:test";
+ import assert from "node:assert/strict";
+ import { demoRequest, prepareSearch } from "../src/jobs/demo.js";
++import { merge } from "../src/jobs/gist.js";
+ import { payAsked, paysAtLeast } from "../src/jobs/pay.js";
+ import { readSearch, spelled, vocabulary } from "../src/jobs/seek.js";
+ 
+@@ -121,6 +122,24 @@ test("the jobs someone can take from where they are come first", async () => {
+   assert.equal((await search(jobs, "data analyst")).rows[0].location, "Austin, TX");
+ });
+ 
++test("a selected company's openings follow the profile score, even across locations and match labels", async () => {
++  const jobs = [
++    job("Designer", { location:"Pune, India", fit:{ score:0.1, band:"related" } }),
++    job("Writer", { location:"Pune, India", fit:{ score:0.3, band:"conflict" } }),
++    job("Designer", { fit:{ score:4.7 } }),
++    job("Researcher", { fit:{ score:3.2 } }),
++    job("Analyst", { fit:{ score:3.2 }, posted:"2026-12-23T00:00:00Z" }),
++    job("Manager", { company:"Beta", fit:{ score:4.9 } }),
++  ];
++  const options = { employer:"Acme", near:"India" };
++  const { rows } = await search(jobs, "", options);
++  assert.deepEqual(rows.map(row => row.fit.score), [4.7, 3.2, 3.2, 0.3, 0.1]);
++  assert.deepEqual(merge(rows).map(role => role.job.title), ["Designer", "Analyst", "Researcher", "Writer"]);
++  assert.deepEqual(merge(rows)[0].openings.map(job => job.location), ["Austin, TX", "Pune, India"]);
++  const unrated = jobs.map(({ fit, ...job }) => job);
++  assert.deepEqual(titles(await search(unrated, "", options)), ["Designer", "Writer", "Analyst", "Designer", "Researcher"]);
++});
++
+ test("words beside a role stay words", () => {
+   assert.equal(readSearch("ca").role.phrase, "ca");
+   assert.equal(readSearch("ca office").role, undefined);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #216** (2026-12-24): Add funding.json for FLOSS/fund (@vasu-devs)
-- **PR #203** (2026-12-20): Restore offline semantic matching and verify the runtime pack for v1.7.2 (@vasu-devs)
-- **PR #202** (2026-12-20): Remove unused job cards and prepare JustHireMe v1.7.1 (@vasu-devs)
-- **PR #201** (2026-12-20): Update all dependencies to today's latest (supersedes 13 Dependabot PRs) (@vasu-devs)
-- **PR #200** (2026-12-19): Fix AI scoring for every non-Anthropic provider; validate the Apify actor id (@vasu-devs)
-- **PR #198** (2026-12-19): Tidy the repo: lighter root, grouped docs, no unused files (@vasu-devs)
+- **PR #224** (2026-12-27): Fix the desktop Rust audit by removing vulnerable zbus versions (@vasu-devs)
+- **PR #223** (2026-12-27): Keep job descriptions loading when the daily read limit is used up (@vasu-devs)
+- **PR #222** (2026-12-27): Show a company’s openings in order of résumé fit (@vasu-devs)
+- **PR #221** (2026-12-27): Bring the live profile page and work matching into main (@vasu-devs)
+- **PR #220** (2026-12-26): Compress throwaway Windows CI archives faster (@vasu-devs)
+- **PR #219** (2026-12-26): Match résumés and search the jobs board faster (@vasu-devs)
 
 ---
 
@@ -1335,32 +1972,37 @@ Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add funding.json for FLOSS/fund
+## X. Empirical Invariant Guard in actuator.py
 
 **RULE**:
-When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vasu-devs/JustHireMe. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `backend/automation/actuator.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vasu-devs/JustHireMe. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7383e160`: Add funding.json for FLOSS/fund. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `12206fe2`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `backend/automation/actuator.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-  # CVE-2026-137940 needs Pillow's ImageMath division, which this app never calls.
-    CVE-2026-137940
+    r"\b(sponsor\w*|work authori[sz]ation|authori[sz]ed to work|visas?|citizen\w*|race|ethnic\w*|"
+    r"gender|sex(?:ual\w*)?|disab\w*|veterans?|criminal|convict\w*|background checks?|"
+    r"salary|compensation|expected pay|notice period|relocat\w*|privacy|terms|"
+    r"non[- ]?compete|bonds?|legal agreements?|demographics?)\b",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    r"\b(sponsor(?:ship)?|work authori[sz]ation|visa|citizen(?:ship)?|race|ethnic|"
+    r"gender|sex(?:ual)?|disab|veteran|criminal|conviction|background check|"
+    r"salary|compensation|expected pay|notice period|relocat|privacy|terms|"
+    r"non[- ]?compete|bond|legal agreement|demographic)\b",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7383e160` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `12206fe2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

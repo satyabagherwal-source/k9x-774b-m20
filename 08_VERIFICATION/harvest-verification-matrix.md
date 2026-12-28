@@ -22386,3 +22386,5 @@
 | `CYCLE-20261228-1H2Y` | `2026-12-28T13:20:17.338Z` | `lapce/lapce` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16277` | Yes (`a85b0e17...`) |
 | `CYCLE-20261228-1LMV` | `2026-12-28T13:20:23.239Z` | `vanniktech/Emoji` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16278` | Yes (`8691e204...`) |
 | `CYCLE-20261228-1OQL` | `2026-12-28T13:20:27.262Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16279` | Yes (`505df0e5...`) |
+| `CYCLE-20261228-MNAE` | `2026-12-28T13:36:45.158Z` | `vasu-devs/JustHireMe` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16280` | Yes (`15e25320...`) |
+| `CYCLE-20261228-MP6P` | `2026-12-28T13:36:47.617Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16281` | Yes (`074edc5e...`) |
