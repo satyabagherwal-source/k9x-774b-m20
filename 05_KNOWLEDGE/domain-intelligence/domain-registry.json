@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T00:42:30.446Z",
+  "last_updated": "2026-12-28T00:56:05.774Z",
   "total_records": 4916,
   "domains": {
     "A": {
@@ -18755,10 +18755,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-inv.md",
       "repository": "codewhale-hq/Codewhale",
-      "content_hash": "bfe442def08902b9a6897ee7d4d7d53e0e1a05ca4ee656b6a11854b26bdd55b8",
-      "created_at": "2026-12-26T13:40:31.250Z"
+      "content_hash": "77433bfe891960bcc9338f971e4847c15892ecb8f8b9a60f1c5faa5d0ba27d96",
+      "created_at": "2026-12-28T00:55:53.074Z"
     },
     "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants",
@@ -18766,8 +18766,8 @@
       "title": "Architecture Intelligence: codewhale-hq-codewhale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-learnings-architecture-intelligence-codewhale-hq-codewhal.md",
       "repository": "codewhale-hq-codewhale-learnings",
-      "content_hash": "a67f172f9b02229bb03cf19ccedba123e4587d84fbc24acf330dc8fa774132ca",
-      "created_at": "2026-12-25T02:47:48.978Z"
+      "content_hash": "6344abb7e96ddad1185da3235b10e8a12c08d56ed0ad389f75504762475a601c",
+      "created_at": "2026-12-28T00:56:02.575Z"
     },
     "domain_intelligence-research-knowledge-intelligence-bingsu-adetailer-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-bingsu-adetailer-core-invariants",
@@ -21098,8 +21098,8 @@
       "title": "Research & Knowledge Intelligence: facebook/sam3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebook-sam3-research-knowledge-intelligence-facebook-sam3-core-invariants.md",
       "repository": "facebook/sam3",
-      "content_hash": "830a757f3268f18de54b17da1704f754a478202bb9ac85cceb2f9514c22b9775",
-      "created_at": "2026-12-25T01:06:30.085Z"
+      "content_hash": "1551daf7f1fa26aa78e4a190f45448e1df778f8978bdfc9232c3e6056bbb6cf8",
+      "created_at": "2026-12-28T00:55:49.446Z"
     },
     "DOM-D-DD21AD65": {
       "record_id": "DOM-D-DD21AD65",
@@ -21149,8 +21149,8 @@
       "title": "Research & Knowledge Intelligence: hf-facebook-sam3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebook-sam3-learnings-research-knowledge-intelligence-hf-facebook-sam3-lear.md",
       "repository": "hf-facebook-sam3-learnings",
-      "content_hash": "57fcdf5df7019ee0667c3d767697599a38af96bc58169df69b581dbac6f40851",
-      "created_at": "2026-12-25T01:06:50.192Z"
+      "content_hash": "9c9f415257c5d880c7554f0cdca1aea626ec9c29da93fd48e0309fe377013555",
+      "created_at": "2026-12-28T00:56:03.945Z"
     },
     "domain_intelligence-technical-construction-intelligence-clickhouse-clickhouse-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-clickhouse-clickhouse-learnings-core-invaria",
@@ -81323,8 +81323,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "2e1dce563a5a7861c884c3a793ae1a875eb18a07192147409dba2f538814d6e2",
-      "created_at": "2026-12-28T00:07:17.398Z"
+      "content_hash": "41d6e12aaf93d93870e4ecbb545467e12561074f667bf0050286d8cf4dfd1494",
+      "created_at": "2026-12-28T00:56:05.774Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",

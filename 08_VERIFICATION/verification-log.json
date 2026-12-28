@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261225-PSNV",
-    "timestamp": "2026-12-25T03:04:20.059Z",
-    "repository": "biomejs/biome",
-    "learningId": "learn-github-biomejs-biome",
-    "contentHash": "10914994e1ddce59a1a2d5883cede059622fe956e87b37a0e32122d8c4eb99b3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261225-PVRX",
-    "timestamp": "2026-12-25T03:04:24.093Z",
-    "repository": "meshtastic/Meshtastic-Android",
-    "learningId": "learn-github-meshtastic-meshtastic-android",
-    "contentHash": "1e77cad5f0a57f9f4d35d206762d15f33e03bb6ba1fed49d18b16403574fba28",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261225-4VVB",
     "timestamp": "2026-12-25T03:16:04.055Z",
     "repository": "fishaudio/drama-3",
@@ -7490,6 +7460,36 @@
     "repository": "milvus-io/milvus",
     "learningId": "learn-github-milvus-io-milvus",
     "contentHash": "6b696e4b127f5c66a2f433cfd738ec0e54051dc0e4d1f9e19929c466e5983c07",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-G2SF",
+    "timestamp": "2026-12-28T00:55:49.023Z",
+    "repository": "facebook/sam3",
+    "learningId": "learn-huggingface-facebook-sam3",
+    "contentHash": "194b68e3b39eda670c9e0ac1d9ac20dc2f34f3ac82d3dbe04d09d2b67e2b6bbe",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-G58A",
+    "timestamp": "2026-12-28T00:55:52.186Z",
+    "repository": "codewhale-hq/Codewhale",
+    "learningId": "learn-github-codewhale-hq-codewhale",
+    "contentHash": "3032e38bc2931dce0de4bb430f501bf04e99d101c785d2134a9591e412bd1056",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

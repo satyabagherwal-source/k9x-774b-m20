@@ -22322,3 +22322,5 @@ Every entry in this ledger must capture:
 | `learn-github-msasikanth-twine` | `https://github.com/msasikanth/twine` | `f7e400f3` | Multi-dimensional audit evidence | 2026-12-28T00:42:08.435Z |
 | `learn-github-zeromicro-go-zero` | `https://github.com/zeromicro/go-zero` | `16726c79` | Multi-dimensional audit evidence | 2026-12-28T00:42:13.464Z |
 | `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `a6520fa2` | Multi-dimensional audit evidence | 2026-12-28T00:42:19.036Z |
+| `learn-huggingface-facebook-sam3` | `https://huggingface.co/facebook/sam3` | `hf-faceboo` | Multi-dimensional audit evidence | 2026-12-28T00:55:49.030Z |
+| `learn-github-codewhale-hq-codewhale` | `https://github.com/codewhale-hq/Codewhale` | `dfa55212` | Multi-dimensional audit evidence | 2026-12-28T00:55:52.193Z |

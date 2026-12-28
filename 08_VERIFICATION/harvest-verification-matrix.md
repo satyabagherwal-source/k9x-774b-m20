@@ -22289,3 +22289,5 @@
 | `CYCLE-20261228-YHM4` | `2026-12-28T00:42:08.428Z` | `msasikanth/twine` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/msasikanth-twine-learnings.md` | Yes (`dffb5050...`) |
 | `CYCLE-20261228-YLHT` | `2026-12-28T00:42:13.457Z` | `zeromicro/go-zero` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16212` | Yes (`885d7863...`) |
 | `CYCLE-20261228-YPSL` | `2026-12-28T00:42:19.029Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16213` | Yes (`6b696e4b...`) |
+| `CYCLE-20261228-G2SF` | `2026-12-28T00:55:49.023Z` | `facebook/sam3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-facebook-sam3-learnings.md` | Yes (`194b68e3...`) |
+| `CYCLE-20261228-G58A` | `2026-12-28T00:55:52.186Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16214` | Yes (`3032e38b...`) |

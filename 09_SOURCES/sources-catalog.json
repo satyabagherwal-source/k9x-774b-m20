@@ -625,8 +625,8 @@
     "sourceUrl": "https://huggingface.co/facebook/sam3",
     "sourceVersion": "hf-facebook-sam3",
     "license": "Open-Source",
-    "contentHash": "b0757c7556a8ca964ce25a89b09c2ec59a6c7272f7e2a26fafd690784f8429cc",
-    "lastHarvestedAt": "2026-12-25T01:06:29.496Z",
+    "contentHash": "194b68e3b39eda670c9e0ac1d9ac20dc2f34f3ac82d3dbe04d09d2b67e2b6bbe",
+    "lastHarvestedAt": "2026-12-28T00:55:49.030Z",
     "learningId": "learn-huggingface-facebook-sam3"
   },
   "hf-unsloth-qwen3.8-27b-gguf": {
@@ -7803,10 +7803,10 @@
     "repository": "codewhale-hq/Codewhale",
     "platform": "github",
     "sourceUrl": "https://github.com/codewhale-hq/Codewhale",
-    "sourceVersion": "7fc038f0",
+    "sourceVersion": "dfa55212",
     "license": "MIT",
-    "contentHash": "285df0242d0fa9400a2d8afd00eba391bff3a7a4ad377df1f002233b4feadb98",
-    "lastHarvestedAt": "2026-12-25T02:47:33.030Z",
+    "contentHash": "3032e38bc2931dce0de4bb430f501bf04e99d101c785d2134a9591e412bd1056",
+    "lastHarvestedAt": "2026-12-28T00:55:52.193Z",
     "learningId": "learn-github-codewhale-hq-codewhale"
   },
   "meshtastic-meshtastic-android": {

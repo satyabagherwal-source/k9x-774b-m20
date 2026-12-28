@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-28T00:42:19.050Z",
+  "last_updated": "2026-12-28T00:55:52.203Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1909,14 +1909,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-facebook-sam3",
-      "content_hash": "b0757c7556a8ca964ce25a89b09c2ec59a6c7272f7e2a26fafd690784f8429cc",
-      "verified_at": "2026-12-25T01:06:29.509Z",
+      "content_hash": "194b68e3b39eda670c9e0ac1d9ac20dc2f34f3ac82d3dbe04d09d2b67e2b6bbe",
+      "verified_at": "2026-12-28T00:55:49.039Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T01:06:29.509Z"
+      "last_updated": "2026-12-28T00:55:49.039Z"
     },
     "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF": {
       "repository": "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
@@ -4041,14 +4041,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-codewhale-hq-codewhale",
-      "content_hash": "8235dae208a02d2baa73b28d8e0d0ac9a087f3f6f4a12befcdfb9802599bc21f",
-      "verified_at": "2026-12-26T13:40:30.473Z",
+      "content_hash": "3032e38bc2931dce0de4bb430f501bf04e99d101c785d2134a9591e412bd1056",
+      "verified_at": "2026-12-28T00:55:52.202Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T13:40:30.473Z"
+      "last_updated": "2026-12-28T00:55:52.202Z"
     },
     "zulip/zulip": {
       "repository": "zulip/zulip",

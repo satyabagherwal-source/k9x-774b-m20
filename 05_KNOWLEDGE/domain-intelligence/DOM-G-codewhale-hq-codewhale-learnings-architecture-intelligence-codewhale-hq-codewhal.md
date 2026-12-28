@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-25T02:47:48.299Z",
+  "timestamp": "2026-12-28T00:56:02.006Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-codewhale-hq-codewhale-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [codewhale-hq-codewhale-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-25T02:47:48.299Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-28T00:56:02.006Z`  
 > **Learning ID**: `LEARN-EVO-codewhale-hq-codewhale-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 76%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from codewhale-hq-codewhale-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md`  
 > **Source**: github ([https://github.com/codewhale-hq/Codewhale](https://github.com/codewhale-hq/Codewhale))  
-> **Source Version**: `7fc038f0`  
+> **Source Version**: `dfa55212`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T02:47:30.894Z  
+> **Timestamp**: 2026-12-28T00:55:50.234Z  
 > **Learning ID**: `learn-github-codewhale-hq-codewhale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/codewhale-hq/Codewhale](https://github.com/codewhale-hq/Codewhale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T02:47:30.885Z  
+> **Harvest Timestamp**: 2026-12-28T00:55:50.229Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Open-source agent for terminal, web, and desktop. Contributions always welcome!
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 41319 stars
+- **Stars / Engagement**: 41312 stars
 
 ---
 
@@ -1923,1342 +1923,312 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ab41f291` (2026-12-24)
-**Commit Message**: fix(tui): keep live thinking excerpts and cell revisions current
+### Incident Patch 1: `dfa55212` (2026-12-26)
+**Commit Message**: fix(release): qualify CoTaskMemFree from ole32.dll on Windows
 
-Follow-up to #7947 by @NieZhuZhu. The live transcript overlay drops
-thinking checkpoints that do not fit the content it holds, and a
-streaming append bumps the revision of the entry it changed.
+Release-candidate run 52009490703 on 4f720f9bcb8 failed "Build windows-x64"
+and "Build windows-arm64" at the import check. ole32.dll!CoTaskMemFree was
+the only unqualified pair in codewhale, codew and codewhale-tui.
 
-Finishing a thinking block still redraws once: it adds the tail without
-a redraw of its own.
+Source: #7684 moved the windows crates to 0.101, which links the function
+from ole32.dll. Earlier versions linked it from combase.dll, which stays
+qualified.
 
-Checks on the wave head: clippy clean; workspace nextest 22352 passed,
-34 skipped.
+- x64: Microsoft Learn documents the function in Ole32 from Windows 2000
+  Professional, below the unchanged 14393 floor.
+- ARM64: windows-arm64-export-probe.yml run 52015643462 on native Windows
+  ARM64 build 26200.10251 resolved 442/442 imports across all three
+  executables from the failed candidate.
 
-Co-Authored-By: Claude Sonnet 5.6 <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-**File**: `changes/tui-highlight-and-transcript-perf.md` (added, +7/-0)
+**File**: `scripts/release/windows-import-floor.json` (modified, +41/-2)
 ```diff
-@@ -0,0 +1,7 @@
-+---
-+section: Changed
-+issues: #7908
-+prs: #7947
-+credit: @NieZhuZhu
-+---
-+Long terminal transcripts and live overlays now scroll and stream more smoothly by caching syntax-highlighted code blocks across width changes, invalidating only changed active cells, and rebuilding flattened transcript lines incrementally.
-```
-
-**File**: `crates/tui/src/tui/active_cell.rs` (modified, +4/-3)
-```diff
-@@ -34,9 +34,10 @@
- //! ## Revision counter
- //!
- //! Cells inside the active group mutate without changing pointer identity, so
--//! the transcript cache cannot rely on enum-equality for invalidation. We
--//! expose `revision()` and `bump_revision()`; the renderer combines this with
--//! `App.history_version` when computing per-cell revisions for the cache.
-+//! the transcript cache cannot rely on enum-equality for invalidation. Each
-+//! entry carries its own revision (`entry_revision()` / `bump_entry_revision()`)
-+//! so mutating one entry leaves sibling entries cached, while `revision()` and
-+//! `bump_revision()` track overall active-cell mutations.
- 
- use std::sync::atomic::{AtomicU64, Ordering};
- 
-```
-
-**File**: `crates/tui/src/tui/app.rs` (modified, +5/-4)
-```diff
-@@ -6464,10 +6464,11 @@ impl App {
- 
-     /// Bump the active-cell revision counter and request a redraw.
-     ///
--    /// Use this whenever an entry inside `active_cell` is mutated. The
--    /// transcript cache combines this counter with `history_version` to
--    /// produce a per-cell revision so the synthetic active-cell row can be
--    /// re-rendered without invalidating committed history cells.
-+    /// Use this whenever an entry inside `active_cell` is mutated or structural
-+    /// active-cell state changes. Each active entry carries its own revision
-+    /// counter for transcript-cache invalidation, while `active_cell_revision`
-+    /// invalidates the tool-run collapse projection without disturbing
-+    /// committed history rows.
-     pub fn bump_active_cell_revision(&mut self) {
-         self.active_cell_revision = self.active_cell_revision.wrapping_add(1);
-         if let Some(active) = self.active_cell.as_mut() {
-```
-
-**File**: `crates/tui/src/tui/live_transcript.rs` (modified, +25/-2)
-```diff
-@@ -17,7 +17,7 @@
- //! Cache strategy: the overlay holds its own `TranscriptCache` keyed by
- //! `(CellId, width, revision)`. Revisions come from the same per-cell
- //! counters the main transcript already maintains (`App.history_revisions`
--//! and `App.active_cell_revision`). Resize invalidates the cells whose width
-+//! and per-entry active-cell revisions). Resize invalidates the cells whose width
- //! key just changed; revision bumps invalidate only the cells that mutated;
- //! cells that didn't change reuse their existing wrap.
- 
-@@ -218,7 +218,30 @@ impl LiveTranscriptOverlay {
-             self.snapshots.truncate(slot);
-             changed = true;
-         }
--        let options = app.transcript_render_options();
-+        let mut options = app.transcript_render_options();
-+        let checkpoints_valid = |cp: crate::tui::thinking_checkpoint::Checkpoints| {
-+            cp == Default::default()
-+                || self.snapshots.iter().any(|snap| {
-+                    matches!(
-+                        &snap.cell,
-+                        HistoryCell::Thinking {
-+                            content,
-+                            streaming: true,
-+                            ..
-+                        } if content.get(cp.tail..).is_some()
-+                            && cp.excerpts.iter().all(|slot| {
-+                                slot.is_none_or(|(start, end)| content.get(start..end).is_some())
-+                            })
-+                    )
-+                })
-+        };
-+        if !checkpoints_valid(options.thinking_checkpoints) {
-+            options.thinking_checkpoints = if checkpoints_valid(self.options.thinking_checkpoints) {
-+                self.options.thinking_checkpoints
-+            } else {
-+                Default::default()
-+            };
-+        }
-         self.options.thinking_checkpoints = options.thinking_checkpoints;
-         if self.options != options {
-             self.options = options;
-```
-
-**File**: `crates/tui/src/tui/streaming_thinking.rs` (modified, +24/-15)
-```diff
-@@ -41,16 +41,13 @@ const THINKING_REVISION_THROTTLE: Duration = Duration::from_millis(100);
- /// [`render_owed_revision`] on a later display beat, or into the forced
- /// finalize bump, so no content is ever lost — only redundant intermediate
- /// re-wraps are dropped.
--fn bump_thinking_revision_throttled(app: &mut App, now: Instant) -> bool {
-+fn bump_thinking_revision_throttled(app: &mut App, entry_idx: usize, now: Instant) -> bool {
-     let due = app
-         .thinking_revision_last_bump_at
-         .is_none_or(|last| now.saturating_duration_since(last) >= THINKING_REVISION_THROTTLE);
-     if due {
-         app.thinking_revision_last_bump_at = Some(now);
--        if let (Some(entry_idx), Some(active)) = (
--            app.streaming_thinking_active_entry,
--            app.active_cell.as_mut(),
--        ) {
-+        if let Some(active) = app.active_cell.as_mut() {
-             active.bump_entry_revision(entry_idx);
-         }
-         app.bump_active_cell_revision();
-@@ -60,10 +57,11 @@ fn bump_thinking_revision_throttled(app: &mut App, now: Instant) -> bool {
- }
- 
- pub(super) fn render_owed_revision(app: &mut App, now: Instant) -> bool {
--    if app.streaming_thinking_active_entry.is_none() {
-+    let Some(entry_idx) = app.streaming_thinking_active_entry else {
-         app.thinking_revision_owed = false;
--    }
--    app.thinking_revision_owed && bump_thinking_revision_throttled(app, now)
-+        return false;
-+    };
-+    app.thinking_revision_owed && bump_thinking_revision_throttled(app, entry_idx, now)
- }
- 
- /// Ensure an in-flight Thinking entry exists in `active_cell` and return its
-@@ -150,12 +148,26 @@ pub(super) fn append(app: &mut App, entry_idx: usize, text: &str) {
- /// `append` with an injectable clock so the debounce can be tested
- /// deterministically.
- pub(super) fn append_at(app: &mut App, entry_idx: usize, text: &str, now: Instant) {
--    if text.is_empty() {
-+    if !push_content(app, entry_idx, text, now) {
-         return;
-     }
-+    if app.streaming_thinking_active_entry == Some(entry_idx) {
-+        bump_thinking_revision_throttled(app, entry_idx, now);
-+    } else {
-+        if let Some(active) = app.active_cell.as_mut() {
-+            active.bump_entry_revision(entry_idx);
-+        }
-+        app.bump_active_cell_revision();
-+    }
-+}
-+
-+fn push_content(app: &mut App, entry_idx: usize, text: &str, now: Instant) -> bool {
-+    if text.is_empty() {
-+        return false;
-+    }
-     let following = app.viewport.transcript_scroll.is_at_tail();
-     let animate = following && !app.effective_low_motion_for_status();
--    let mutated = if let Some(active) = app.active_cell.as_mut()
-+    if let Some(active) = app.active_cell.as_mut()
-         && let Some(HistoryCell::Thinking { content, .. }) = active.entry_mut_unbumped(entry_idx)
-     {
-         let start = content.len();
-@@ -187,9 +199,6 @@ pub(super) fn append_at(app: &mut App, entry_idx: usize, text: &str, now: Instan
-         true
-     } else {
-         false
--    };
--    if mutated {
--        bump_thinking_revision_throttled(app, now);
-     }
- }
- 
-@@ -456,8 +465,8 @@ pub(super) fn finalize_active_entry(app: &mut App, duration: Option<f32>, remain
-     let Some(entry_idx) = app.streaming_thinking_active_entry.take() else {
-         return false;
-     };
--    if !remaining.is_empty() && !app.translation_enabled {
--        append(app, entry_idx, remaining);
-+    if !app.translation_enabled {
-+        push_content(app, entry_idx, remaining, Instant::now());
-     }
-     if let Some(active) = app.active_cell.as_mut()
-         && let Some(HistoryCell::Thinking {
-```
-
-**File**: `crates/tui/src/tui/widgets/mod.rs` (modified, +3/-4)
-```diff
-@@ -307,10 +307,9 @@ impl ChatWidget {
-         // The active in-flight cell (if any) is appended as the last cell so
-         // its mutations show up at the live tail. Each entry inside the
-         // active cell becomes a virtual cell at index `history.len() + i`,
--        // matching `App::cell_at_virtual_index`. Active-cell entries share
--        // the same `active_cell_revision` salt so any mutation in the active
--        // cell forces only those rows to re-render — committed history rows
--        // are unaffected.
-+        // matching `App::cell_at_virtual_index`. Each active-cell entry keeps
-+        // its own revision counter so mutating one entry re-renders only that
-+        // row while sibling active entries and committed history stay cached.
-         app.resync_history_revisions();
-         app.viewport.transcript_cache.set_streaming_source_receipt(
-             app.streaming_source_receipt.map(|receipt| {
-```
-
-**File**: `crates/tui/src/tui/widgets/perf_cache_tests.rs` (modified, +57/-0)
-```diff
-@@ -140,3 +140,60 @@ fn live_motion_tick_only_bumps_active_entries_with_live_motion() {
-     assert_eq!(active.entry_revision(done_idx), Some(done_rev));
-     assert_ne!(active.entry_revision(live_idx), Some(live_rev));
- }
-+
-+#[test]
-+fn streaming_thinking_append_at_bumps_target_non_active_entry_and_live_overlay_keeps_valid_checkpoints()
-+ {
-+    use crate::tui::live_transcript::LiveTranscriptOverlay;
-+
-+    let mut app = test_app();
-+    let active = app.active_cell.get_or_insert_with(ActiveCell::new);
-+    let first_idx = active.push_thinking(HistoryCell::Thinking {
-+        content: "first".to_string(),
-+        streaming: true,
-+        duration_secs: None,
-+    });
-+    let second_idx = active.push_thinking(HistoryCell::Thinking {
-+        content: "second".to_string(),
-+        streaming: true,
-+        duration_secs: None,
-+    });
-+    app.streaming_thinking_active_entry = Some(second_idx);
-+    let first_rev_before = app.active_cell.as_ref().unwrap().entry_revision(first_idx);
-+    let second_rev_before = app.active_cell.as_ref().unwrap().entry_revision(second_idx);
-+    let now = Instant::now();
-+    crate::tui::streaming_thinking::append_at(&mut app, first_idx, " updated", now);
-+    assert_ne!(
-+        app.active_cell.as_ref().unwrap().entry_revision(first_idx),
-+        first_rev_before
-+    );
-+    assert_eq!(
-+        app.active_cell.as_ref().unwrap().entry_revision(second_idx),
-+        second_rev_before
-+    );
-+
-+    let mut overlay = LiveTranscriptOverlay::new();
-+    app.viewport.last_transcript_area = Some(Rect::new(0, 0, 60, 20));
-+    app.show_thinking = true;
-+    app.streaming_thinking_active_entry = Some(second_idx);
-+    crate::tui::streaming_thinking::append_at(
-+        &mut app,
-+        second_idx,
-+        " passage one\n\npassage two\n\ntail",
-+        now,
-+    );
-+    overlay.refresh_from_app(&mut app);
-+    let mut settled = Buffer::empty(Rect::new(0, 0, 60, 20));
-+    crate::tui::views::ModalView::render(&overlay, Rect::new(0, 0, 60, 20), &mut settled);
-+
-+    crate::tui::streaming_thinking::append_at(
-+        &mut app,
-+        second_idx,
-+        "\n\npassage three\n\npassage four\n\nmore debounced tail",
-+        now + std::time::Duration::from_millis(10),
-+    );
-+    overlay.refresh_from_app(&mut app);
-+    let mut buf = Buffer::empty(Rect::new(0, 0, 60, 20));
-+    crate::tui::views::ModalView::render(&overlay, Rect::new(0, 0, 60, 20), &mut buf);
-+    assert_eq!(buf, settled);
-+}
-```
-
----
-
-### Incident Patch 2: `7264b374` (2026-12-24)
-**Commit Message**: fix(engine): keep background MCP connects within current authority
-
-Follow-up to #7942 by @Walternater. A connect can now outlive the turn
-that started it, so it must not publish under authority that has since
-changed, or leave its server marked as connecting.
-
-- Each connection records when its attempt started. Publication rejects
-  one older than that server's last sign-in change, or whose host the
-  current network policy does not allow. Neither change bumps the
-  pool-wide catalog generation, so other servers are unaffected.
-- Reload, shutdown and permission narrowing abort detached connects. A
-  child engine sharing the pool cannot abort its parent's.
-- Tool discovery does not detach connects.
-- A settled background connect declares the tool-catalog change under
-  the same lock that snapshots the tools.
-
-Behaviour: a slow selected MCP server finishes connecting in the background instead of being cancelled at the 5-second turn wait.
-
-Checks on the wave head: clippy clean for engine, tui-kit and tui;
-workspace nextest 22352 passed, 34 skipped.
-
-Co-Authored-By: Claude Sonnet 5.6 <[REDACTED_EMAIL]>
-
-**File**: `changes/mcp-slow-explicit-background-connect.md` (added, +7/-0)
-```diff
-@@ -0,0 +1,7 @@
-+---
-+section: Fixed
-+issues: #7909
-+prs: #7942
-+credit: @Walternater
-+---
-+Explicitly selected MCP servers that take longer than the 5-second turn startup wait now finish connecting in the background instead of being cancelled and restarted on every turn, while cancelling cleanly on config reloads, policy tightening, auth changes, or shutdown.
-```
-
-**File**: `crates/engine/src/core/engine.rs` (modified, +54/-321)
-```diff
-@@ -31,7 +31,7 @@ use crate::compaction::{
-     CompactionConfig, PreparedCompactionEnvelope, compact_messages_with_todos,
- };
- use crate::core::model_client::SharedModelClient;
--use crate::mcp::{McpPool, McpSupervisorUpdate, format_mcp_error_for_display};
-+use crate::mcp::{McpPool, McpSupervisorUpdate};
- use crate::prompts;
- #[cfg(test)]
- use crate::route_runtime::resolve_runtime_route;
-@@ -948,16 +948,6 @@ enum McpBootUpdate {
-     },
- }
- 
--type ExplicitConnectJoin =
--    Result<(String, Result<crate::mcp::McpConnection, anyhow::Error>), tokio::task::JoinError>;
--
--/// In-flight connects a turn started because its explicit tool selection named them (#6033). `names` tracks the still-unresolved servers so an abort can clear their `connecting` marks in the pool; the catalog generation pins the authority the batch was spawned under.
--struct ExplicitMcpConnects {
--    connects: tokio::task::JoinSet<(String, Result<crate::mcp::McpConnection, anyhow::Error>)>,
--    names: HashSet<String>,
--    catalog_generation: u64,
--}
--
- mod child_host;
- #[cfg(any(test, feature = "test-support"))]
- pub use child_host::{ChildProbeCall, ChildSurfaceProbe};
-@@ -1153,9 +1143,11 @@ pub struct Engine {
-     mcp_boot_in_flight: bool,
-     mcp_pending_event: Option<Event>,
-     mcp_boot_rx: Option<mpsc::Receiver<McpBootUpdate>>,
--    /// Supervisor sweep updates. `Some` while the supervisor task is armed; the channel closing (task exited with the pool) disarms it and the next pool ensure respawns.
-+    /// Supervisor sweep updates. `Some` while the supervisor task is armed;
-+    /// the channel closing (task exited with the pool) disarms it and the
-+    /// next pool ensure respawns.
-     mcp_supervisor_rx: Option<mpsc::Receiver<McpSupervisorUpdate>>,
--    mcp_supervisor_tx: Option<mpsc::Sender<McpSupervisorUpdate>>,
-+    mcp_pool_settled_revision: u64,
-     /// Abort the supervisor's reconnect handshakes when its pool is retired.
-     mcp_supervisor_task: Option<tokio::task::AbortHandle>,
-     mcp_boot_done: Option<tokio::sync::watch::Receiver<bool>>,
-@@ -3022,7 +3014,7 @@ impl Engine {
-             mcp_pending_event: None,
-             mcp_boot_rx: None,
-             mcp_supervisor_rx: None,
--            mcp_supervisor_tx: None,
-+            mcp_pool_settled_revision: 0,
-             mcp_supervisor_task: None,
-             mcp_boot_done: None,
-             mcp_pool_slot: Arc::default(),
-@@ -3754,6 +3746,12 @@ impl Engine {
- 
-     async fn discard_kernels_if_policy_changed(&mut self, prior: &LiveRuntimeAuthority) {
-         let current = self.applied_runtime_authority();
-+        if current.narrows(prior)
-+            && self.child_host.is_none()
-+            && let Some(pool) = self.mcp_pool.as_ref()
-+        {
-+            pool.lock().await.abort_background_connects();
-+        }
-         if !current.narrows(prior)
-             && self.effective_sandbox_policy(prior) == self.effective_sandbox_policy(&current)
-         {
-@@ -9615,7 +9613,7 @@ impl Engine {
-                 .map_err(|error| ToolError::not_available(error.to_string()))?;
-             self.config.runtime_services.runtime_mcp_servers = held.runtime_server_scope();
-             drop(held);
--            self.ensure_mcp_supervisor();
-+            self.ensure_mcp_supervisor().await;
-             return Ok(pool);
-         }
-         // C02-18: misconfiguration fails loud. A missing file is an ordinary
-@@ -9679,69 +9677,23 @@ impl Engine {
-             self.config.mcp_oauth_callback_port,
-             self.config.mcp_oauth_callback_url.clone(),
-         );
--        let mut slot = self
--            .mcp_pool_slot
--            .lock()
--            .unwrap_or_else(std::sync::PoisonError::into_inner);
--        if slot.handed_off {
--            let _ = pool.retire_for_handoff();
--        }
--        let pool = Arc::new(AsyncMutex::new(pool));
--        slot.pool = Arc::downgrade(&pool);
--        drop(slot);
-+        let pool = {
-+            let mut slot = self
-+                .mcp_pool_slot
-+                .lock()
-+                .unwrap_or_else(std::sync::PoisonError::into_inner);
-+            if slot.handed_off {
-+                let _ = pool.retire_for_handoff();
-+            }
-+            let pool = Arc::new(AsyncMutex::new(pool));
-+            slot.pool = Arc::downgrade(&pool);
-+            pool
-+        };
-         self.mcp_pool = Some(Arc::clone(&pool));
--        self.ensure_mcp_supervisor();
-+        self.ensure_mcp_supervisor().await;
-         Ok(pool)
-     }
- 
--    /// Start the connection supervisor once per pool. The task holds only a
--    /// Weak between sweeps, but an in-flight handshake holds the pool. Keep
--    /// its abort handle so a boundary stops that work and queued diagnoses.
--    fn ensure_mcp_supervisor(&mut self) {
--        if self.child_host.is_some() || self.mcp_supervisor_rx.is_some() {
--            return;
--        }
--        let Some(pool) = self.mcp_pool.as_ref() else {
--            return;
--        };
--        let (tx, rx) = mpsc::channel(16);
-```
-
-**File**: `crates/engine/src/core/engine/mcp_boot.rs` (added, +438/-0)
-```diff
-@@ -0,0 +1,438 @@
-+use std::collections::HashSet;
-+use std::sync::Arc;
-+use std::time::Duration;
-+
-+use tokio::sync::mpsc;
-+use tokio_util::sync::CancellationToken;
-+
-+use super::{Engine, spawn_supervised};
-+use crate::mcp::{BackgroundConnectSettlement, McpPool, McpSupervisorUpdate};
-+
-+type ExplicitConnectJoin =
-+    Result<(String, Result<crate::mcp::McpConnection, anyhow::Error>), tokio::task::JoinError>;
-+
-+/// In-flight connects a turn started because its explicit tool selection
-+/// named them (#6033). `names` tracks the still-unresolved servers so an
-+/// abort can clear their `connecting` marks in the pool; the catalog
-+/// generation pins the authority the batch was spawned under.
-+struct ExplicitMcpConnects {
-+    connects: tokio::task::JoinSet<(String, Result<crate::mcp::McpConnection, anyhow::Error>)>,
-+    names: HashSet<String>,
-+    catalog_generation: u64,
-+}
-+
-+impl Engine {
-+    /// Start the connection supervisor once per pool. The task holds only a
-+    /// Weak between sweeps, but an in-flight handshake holds the pool. Keep
-+    /// its abort handle so a boundary stops that work and queued diagnoses.
-+    pub(super) async fn ensure_mcp_supervisor(&mut self) {
-+        if self.child_host.is_some() || self.mcp_supervisor_rx.is_some() {
-+            return;
-+        }
-+        let Some(pool) = self.mcp_pool.as_ref().cloned() else {
-+            return;
-+        };
-+        let (tx, rx) = mpsc::channel(16);
-+        self.mcp_supervisor_rx = Some(rx);
-+        pool.lock().await.set_supervisor_tx(Some(tx.downgrade()));
-+        let weak = Arc::downgrade(&pool);
-+        let task = spawn_supervised(
-+            "mcp-supervisor",
-+            std::panic::Location::caller(),
-+            McpPool::supervise_pool(weak, tx),
-+        );
-+        self.mcp_supervisor_task = Some(task.abort_handle());
-+    }
-+
-+    /// Apply one supervisor sweep: deaths and failures refresh the engine's
-+    /// error map, recoveries clear it, parking writes the suspended notice.
-+    /// Emits a finished boot update exactly when something changed, so the
-+    /// Extensions rows flip with liveness instead of parking on stale-ready.
-+    pub(super) async fn apply_mcp_supervisor_update(&mut self, update: McpSupervisorUpdate) {
-+        if update.is_empty() {
-+            return;
-+        }
-+        let catalog_changed =
-+            !update.recovered.is_empty() || !update.died.is_empty() || !update.refreshed.is_empty();
-+        for (name, error) in update.died.into_iter().chain(update.failed) {
-+            self.mcp_connection_errors.insert(name, error);
-+        }
-+        for name in &update.recovered {
-+            self.mcp_connection_errors.remove(name);
-+        }
-+        for name in update.parked {
-+            self.mcp_connection_errors.insert(
-+                name.clone(),
-+                format!(
-+                    "Auto-reconnect suspended after repeated failures; `/mcp retry {name}` to try again."
-+                ),
-+            );
-+        }
-+        if catalog_changed {
-+            self.session.pending_prefix_change_reason = Some("mcp-session-boot".to_string());
-+        }
-+        let generation = self.next_mcp_event_generation();
-+        self.emit_mcp_session_boot(generation, !self.mcp_boot_in_flight)
-+            .await;
-+    }
-+
-+    /// Explicit MCP tool selections need their schemas on the first request.
-+    /// Under lazy boot a selected server may never have been started, so this
-+    /// begins those connects itself — off the mailbox — and then waits on the
-+    /// boot pass and the explicit connects together under the one deadline.
-+    pub(super) async fn wait_for_explicit_mcp_boot(
-+        &mut self,
-+        allowed_tools: Option<&[String]>,
-+        skill_mcp_servers: &[String],
-+    ) {
-+        let requested = self.explicit_mcp_tool_names(allowed_tools);
-+        let Some(pool) = self.mcp_pool.as_ref() else {
-+            return;
-+        };
-+        let names = {
-+            let pool = pool.lock().await;
-+            let mut names = pool.explicitly_selected_server_names(&requested);
-+            if allowed_tools.is_none() && !skill_mcp_servers.is_empty() {
-+                let enabled = pool.enabled_server_names();
-+                names.extend(
-+                    skill_mcp_servers
-+                        .iter()
-+                        .filter(|name| enabled.contains(name))
-+                        .cloned(),
-+                );
-+                names.sort();
-+                names.dedup();
-+            }
-+            names
-+        };
-+        self.wait_for_named_mcp_boot_with_detach(&names, Self::MCP_BOOT_UI_WAIT, None, true)
-+            .await;
-+    }
-+
-+    /// One bounded connection wait for explicit selection and actual discovery.
-+    /// The names are existing pool identities, never guessed tool suffixes.
-+    pub(super) async fn wait_for_named_mcp_boot(
-+        &mut self,
-+        names: &[String],
-+        wait: Duration,
-+        withdraw: Option<&Cancellati
-```
-
-**File**: `crates/engine/src/core/engine/tests/test_cases_18.rs` (modified, +344/-218)
-```diff
-@@ -1199,13 +1199,12 @@ async fn mcp_boot_reports_ready_server_before_stalled_server_finishes() {
-     assert_incremental_mcp_boot(false).await;
- }
- 
--fn mcp_7909_fixture(
--    mode: &str,
--    delay_ms: u64,
-+fn mcp_7909_fixture_servers(
-+    servers: &[(&str, &str)],
- ) -> Option<(
-     tempfile::TempDir,
-     PathBuf,
--    String,
-+    Arc<crate::extension_host::ExtensionHostManager>,
-     crate::extension_host::TestManagerGuard,
- )> {
-     let node = test_node_binary()?;
-@@ -1216,49 +1215,72 @@ fn mcp_7909_fixture(
-             ..Default::default()
+@@ -6,7 +6,7 @@
+       "osArchitecture": "x64",
+       "qualification": {
+         "result": "PASS",
+-        "kind": "reporter exact-OS export resolution plus 33 documented Microsoft named API minima",
++        "kind": "reporter exact-OS export resolution plus 34 documented Microsoft named API minima",
+         "evidence": {
+           "issue": "https://github.com/codewhale-hq/Codewhale/issues/6953",
+           "binary": "https://github.com/codewhale-hq/Codewhale/releases/download/v0.10.1/codewhale-windows-x64.exe",
+@@ -16,7 +16,7 @@
+           "previous_sha256": "f7b35a1e928f67884637f36b01fc72854f50690130f191bac3bcf62ece3c1d84"
          },
-     ));
--    let guard = crate::extension_host::TestManagerGuard::install(fixture_manager);
-+    let guard = crate::extension_host::TestManagerGuard::install(Arc::clone(&fixture_manager));
-     let server = tmp.path().join("server.mjs");
-     fs::write(
-         &server,
-         r#"import fs from 'node:fs';
- import path from 'node:path';
- import readline from 'node:readline';
- const dir = process.argv[2];
--const delay = Number(process.argv[3]);
-+const name = process.argv[3];
- const mode = process.argv[4];
--fs.appendFileSync(path.join(dir, 'spawns.log'), process.pid + '\n');
-+fs.appendFileSync(path.join(dir, 'spawns-' + name + '.log'), process.pid + '\n');
- readline.createInterface({ input: process.stdin }).on('line', async line => {
-   const request = JSON.parse(line);
-   if (request.id === undefined) return;
-   if (request.method === 'initialize') {
--    fs.writeFileSync(path.join(dir, 'init-' + process.pid), '1');
--    if (mode === 'gate') {
--      while (!fs.existsSync(path.join(dir, 'release'))) await new Promise(r => setTimeout(r, 20));
--    } else {
--      await new Promise(r => setTimeout(r, delay));
--      if (mode === 'fail') { process.stderr.write('fixture boom\n'); process.exit(1); }
-+    fs.writeFileSync(path.join(dir, 'init-' + name + '-' + process.pid), '1');
-+    if (mode === 'gate' || mode === 'gate-fail') {
-+      while (!fs.existsSync(path.join(dir, 'release-' + name))) {
-+        await new Promise(r => setTimeout(r, 15));
-+      }
-+      if (mode === 'gate-fail') {
-+        process.stderr.write('fixture boom\n');
-+        process.exit(1);
-+      }
-     }
--    fs.writeFileSync(path.join(dir, 'answered-' + process.pid), '1');
--    process.stdout.write(JSON.stringify({ jsonrpc: '2.0', id: request.id, result: { protocolVersion: '2024-11-05', capabilities: { tools: {} }, serverInfo: { name: 'slow', version: '1' } } }) + '\n');
-+    fs.writeFileSync(path.join(dir, 'answered-' + name + '-' + process.pid), '1');
-+    process.stdout.write(JSON.stringify({ jsonrpc: '2.0', id: request.id, result: { protocolVersion: '2024-11-05', capabilities: { tools: {} }, serverInfo: { name, version: '1' } } }) + '\n');
-     return;
-   }
-   process.stdout.write(JSON.stringify({ jsonrpc: '2.0', id: request.id, result: { tools: [{ name: 'ready', inputSchema: { type: 'object' } }] } }) + '\n');
- });"#,
-     )
-     .unwrap();
-+    let mut server_entries = serde_json::Map::new();
-+    for (name, mode) in servers {
-+        server_entries.insert(
-+            (*name).to_string(),
-+            json!({
-+                "command": node,
-+                "args": [server, tmp.path(), name, mode],
-+                "lazy": true
-+            }),
-+        );
-+    }
-     let config_path = tmp.path().join("mcp.json");
-     fs::write(
-         &config_path,
-         serde_json::to_vec(&json!({
-             "timeouts": { "connect_timeout": 30 },
--            "servers": {
--                "slow": { "command": node, "args": [server, tmp.path(), delay_ms.to_string(), mode], "lazy": true }
--            }
-+            "servers": server_entries
-         }))
-         .unwrap(),
-     )
-     .unwrap();
--    Some((tmp, config_path, node, guard))
-+    Some((tmp, config_path, fixture_manager, guard))
-+}
-+
-+fn mcp_7909_fixture(
-+    mode: &str,
-+) -> Option<(
-+    tempfile::TempDir,
-+    PathBuf,
-+    Arc<crate::extension_host::ExtensionHostManager>,
-+    crate::extension_host::TestManagerGuard,
-+)> {
-+    mcp_7909_fixture_servers(&[("slow", mode)])
- }
- 
- async fn mcp_7909_pool_names(engine: &Engine) -> (Vec<String>, Vec<String>, Vec<String>) {
-@@ -1273,33 +1295,53 @@ async fn mcp_7909_pool_names(engine: &Engine) -> (Vec<String>, Vec<String>, Vec<
-     (connecting, connected, tools)
- }
- 
--fn mcp_7909_spawn_and_answer_counts(dir: &std::path::Path) -> (usize, usize) {
--    let spawns = fs::read_to_string(dir.join("spawns.log"))
-+fn mcp_7909_spawn_and_answer_counts(dir: &std::path::Path, name: &str) -> (usize, usize) {
-+    let spawns = fs::read_to_string(dir.join(format!("spawns-{name}.log")))
-         .map(|s| s.lines().count())
-         .unwrap_or(0);
-+    let prefix = format!("answered-{name}-");
-     let answered = fs::read_dir(dir)
-         .expect("read fixture dir")
-         .flatten()
--        .filter(|entry| entry.file_name().to_string_lossy().starts_with("answered-"))
-+        .filter(|entry| entry.file_name().to_string_lossy().starts_with(&prefix))
-         .count();
-     (s
-```
-
-**File**: `crates/engine/src/mcp.rs` (modified, +95/-113)
-```diff
-@@ -38,6 +38,7 @@ pub mod oauth;
- mod order;
- pub mod plugin_bearer;
- mod pool_refresh;
-+pub(crate) use pool_refresh::BackgroundConnectSettlement;
- pub use pool_refresh::McpReadScope;
- pub mod process_broker;
- pub mod project_authority;
-@@ -2221,6 +2222,7 @@ pub struct McpConnection {
-     /// Pool catalog generation that created/last authorized this connection.
-     /// Directly constructed test connections use zero until inserted.
-     catalog_generation: u64,
-+    connect_sequence: u64,
-     /// Bumped whenever an in-place revalidation changes this catalog, so a
-     /// route resolved against the previous catalog cannot execute.
-     catalog_revision: u64,
-@@ -2234,6 +2236,56 @@ pub struct McpConnection {
-     call_lane: Option<Arc<McpCallLane>>,
- }
- 
-+#[cfg(any(test, feature = "test-support"))]
-+struct IdleTransport;
-+
-+#[cfg(any(test, feature = "test-support"))]
-+#[async_trait::async_trait]
-+impl McpTransport for IdleTransport {
-+    async fn send(&mut self, _msg: Vec<u8>) -> Result<()> {
-+        Ok(())
-+    }
-+    async fn recv(&mut self) -> Result<Vec<u8>> {
-+        anyhow::bail!("idle test transport has no responses")
-+    }
-+}
-+
-+#[cfg(any(test, feature = "test-support"))]
-+impl McpConnection {
-+    fn ready_for_tests(name: &str, config: McpServerConfig) -> Self {
-+        Self {
-+            workspace_generation: None,
-+            auth_context: process_mcp_auth_context(),
-+            name: name.to_string(),
-+            transport: Box::new(IdleTransport),
-+            tools: Vec::new(),
-+            resources: Vec::new(),
-+            resource_templates: Vec::new(),
-+            prompts: Vec::new(),
-+            skills: Vec::new(),
-+            skills_extension: false,
-+            request_id: AtomicU64::new(1),
-+            state: ConnectionState::Ready,
-+            config,
-+            runtime_registration: None,
-+            server_capabilities: None,
-+            instructions: None,
-+            discovery_timeout: Duration::from_secs(codewhale_mcp::config::default_connect_timeout()),
-+            read_timeout_secs: codewhale_mcp::config::default_read_timeout(),
-+            cancel_token: tokio_util::sync::CancellationToken::new(),
-+            authority_revocation_reason: Arc::new(std::sync::Mutex::new(None)),
-+            authority_watch: None,
-+            catalog_generation: 0,
-+            connect_sequence: 0,
-+            catalog_revision: 0,
-+            catalog_fresh_until: None,
-+            catalog_stale: false,
-+            decision_key: None,
-+            call_lane: None,
-+        }
-+    }
-+}
-+
- struct PendingAuthorityWatch {
-     handle: Option<tokio::task::JoinHandle<()>>,
-     cancel: tokio_util::sync::CancellationToken,
-@@ -2446,6 +2498,7 @@ impl McpConnection {
-         if cancel_token.is_cancelled() {
-             anyhow::bail!("MCP connection '{name}' was cancelled");
+         "runtimeAcceptance": "Final 0.10.2 release bytes on 14393 not run",
+-        "qualifiedPairs": 489,
++        "qualifiedPairs": 490,
+         "namedApiContracts": [
+           {
+             "dll": "advapi32.dll",
+@@ -215,6 +215,12 @@
+             "symbol": "RegQueryValueExW",
+             "minimumClient": "Windows 2000 Professional",
+             "source": "https://learn.microsoft.com/en-us/windows/win32/api/winreg/nf-winreg-regqueryvalueexw"
++          },
++          {
++            "dll": "ole32.dll",
++            "symbol": "CoTaskMemFree",
++            "minimumClient": "Windows 2000 Professional",
++            "source": "https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-cotaskmemfree"
+           }
+         ],
+         "namedApiContractEvidence": {
+@@ -296,6 +302,16 @@
+                 "advapi32.dll!RegQueryValueExW"
+               ],
+               "scope": "Two Advapi32 registry exports that gix-path 0.14 (gix 0.91, #7568) imports through winreg 0.56 to find Git for Windows and MSYS2 installer registrations; documented Microsoft API minima below the unchanged 14393 floor. The candidate failed only on these two pairs (454 imports). Not a native x64 export probe, 14393 startup or installer run."
++            },
++            {
++              "candidateRun": "https://github.com/codewhale-hq/Codewhale/actions/runs/52009490703",
++              "source": "4f720f9bcb8dd0b1cc7ad5bb37f67c721bf416d3",
++              "binarySha256": "7c6101e2f453d797645fb83fb1965b53039edf3a7dad0ee092caeb0e644ed86b",
++              "importReceiptSha256": "7a13935a1acf7e45b568206d52629032cae227d975f308056db0d7a27a1c9947",
++              "pairs": [
++                "ole32.dll!CoTaskMemFree"
++              ],
++              "scope": "windows 0.101 (#7684) links CoTaskMemFree from ole32.dll, where earlier versions used combase.dll; documented Microsoft API minimum below the unchanged 14393 floor. The candidate failed only on this pair (454 imports). Not a native x64 export probe, 14393 startup or installer run."
+             }
+           ]
          }
-+        let connect_sequence = pool_refresh::next_authority_sequence();
-         account_connector::validate_definition(&name, &config)?;
-         let authority_revocation_reason = Arc::new(std::sync::Mutex::new(None));
-         if let Some(source) = config.reviewed_plugin_source() {
-@@ -2585,6 +2638,7 @@ impl McpConnection {
-             authority_revocation_reason,
-             authority_watch,
-             catalog_generation: 0,
-+            connect_sequence,
-             catalog_revision: 0,
-             catalog_fresh_until: None,
-             catalog_stale: false,
-@@ -4601,12 +4655,20 @@ pub struct McpPool {
-     /// [`SUPERVISOR_PARK_AFTER_CONSECUTIVE_FAILURES`] consecutive failures.
-     /// A stored-ready connection or an explicit `/mcp retry` clears the park.
-     supervised_parked: HashSet<String>,
--    /// Servers with a spawned connect in flight right now. `connect_all`, the session boot pass, explicit tool-selection connects,
--    /// engine `/mcp` retries, and supervisor redials all mark names here and clear them on resolution, so status surfaces never
--    /// have to infer "connecting" from "enabled but not connected yet" (#6033): an unconnected on-demand server (`lazy = true`)
--    /// is one nobody has asked for, not one mid-handshake.
-+    /// Servers with a spawned connect in flight right now. `connect_all`, the
-+    /// session boot pass, explicit tool-selection connects, engine `/mcp`
-+    /// retries, and supervisor redials all mark names here and clear them on
-+    /// resolution, so status surfaces never have to infer "connecting" from
-+    /// "enabled but not connected yet" (#6033): an unconnected on-demand server
-+    /// (`lazy = true`) is one nobody has asked for, not one mid-handshake.
-     connecting: HashSet<String>,
-     pub(crate) background_connects: tokio::task::JoinSet<()>,
-+    background_cancel: tokio_util::sync::CancellationToken,
-+    background_connecting: HashMap<String, u64>,
-+    auth_changed: HashMap<String, u64>,
-+    next_background_connect_id: u64,
-+    background_settled_revision: u64,
-+    supervisor_tx: Option<tokio::sync::mpsc::WeakSender<Mc
-```
-
-**File**: `crates/engine/src/mcp/call_lease.rs` (modified, +1/-0)
-```diff
-@@ -65,6 +65,7 @@ impl McpConnection {
-             authority_revocation_reason: Arc::clone(&self.authority_revocation_reason),
-             authority_watch: None,
-             catalog_generation: self.catalog_generation,
-+            connect_sequence: self.connect_sequence,
-             catalog_revision: self.catalog_revision,
-             catalog_fresh_until: None,
-             catalog_stale: false,
-```
-
-**File**: `crates/engine/src/mcp/pool_refresh.rs` (modified, +279/-0)
-```diff
-@@ -84,12 +84,14 @@ impl McpPool {
-                 || entry.runtime_added
-                 || dynamic.contains_key(name)
-         });
-+        drop(dynamic);
-         if before.servers.len() == config.servers.len() || !self.config_matches(&before) {
-             return false;
-         }
-         self.last_mtimes.clone_from(&fresh.last_mtimes);
-         self.config_hash = fresh.config_hash;
-         self.config = config.clone();
-+        self.abort_background_connects();
-         let generation = self.catalog_generation.fetch_add(1, Ordering::SeqCst) + 1;
-         for connection in self.connections.values_mut() {
-             connection.catalog_generation = generation;
-@@ -230,6 +232,7 @@ impl McpPool {
- 
-     pub fn retire_for_handoff(&mut self) -> McpHandoff {
-         self.retired = true;
-+        self.abort_background_connects();
-         let connections = std::mem::take(&mut self.connections)
-             .into_iter()
-             .filter_map(|(name, connection)| {
-@@ -269,6 +272,219 @@ impl McpPool {
-         }
-         adopted
-     }
-+
-+    pub(crate) fn set_supervisor_tx(
-+        &mut self,
-+        tx: Option<tokio::sync::mpsc::WeakSender<McpSupervisorUpdate>>,
-+    ) {
-+        self.supervisor_tx = tx;
-+    }
-+
-+    pub(crate) fn background_settled_revision(&self) -> u64 {
-+        self.background_settled_revision
-+    }
-+
-+    pub(crate) fn is_background_connecting(&self, name: &str) -> bool {
-+        self.background_connecting.contains_key(name)
-+    }
-+
-+    pub(crate) fn register_background_connects(
-+        &mut self,
-+        names: &HashSet<String>,
-+    ) -> (
-+        u64,
-+        tokio_util::sync::CancellationToken,
-+        Option<tokio::sync::mpsc::WeakSender<McpSupervisorUpdate>>,
-+    ) {
-+        self.next_background_connect_id = self.next_background_connect_id.wrapping_add(1).max(1);
-+        let token = self.next_background_connect_id;
-+        let batch_cancel = self.background_cancel.child_token();
-+        for name in names {
-+            self.background_connecting.insert(name.clone(), token);
-+        }
-+        (token, batch_cancel, self.supervisor_tx.clone())
-+    }
-+
-+    pub(crate) fn settle_background_connect(
-+        &mut self,
-+        token: u64,
-+        catalog_generation: u64,
-+        name: String,
-+        result: Result<McpConnection>,
-+    ) -> BackgroundConnectSettlement {
-+        if self.retired {
-+            return BackgroundConnectSettlement::Stale;
-+        }
-+        if let Err(error) = self.refresh_config_if_changed() {
-+            return BackgroundConnectSettlement::ConfigReloadError(format_mcp_error_for_display(
-+                &error,
-+            ));
-+        }
-+        if self.current_catalog_generation() != catalog_generation {
-+            return BackgroundConnectSettlement::Stale;
-+        }
-+        if self.background_connecting.get(&name) != Some(&token) {
-+            return BackgroundConnectSettlement::Superseded;
-+        }
-+        self.background_connecting.remove(&name);
-+        if self
-+            .connections
-+            .get(&name)
-+            .is_some_and(McpConnection::is_ready)
-+        {
-+            self.connecting.remove(&name);
-+            return BackgroundConnectSettlement::Superseded;
-+        }
-+        let mut update = McpSupervisorUpdate::default();
-+        let stored =
-+            result.and_then(|connection| self.store_ready_connection(name.clone(), connection));
-+        self.background_settled_revision = self.background_settled_revision.wrapping_add(1);
-+        if let Err(error) = stored {
-+            self.note_connect_failure(&name, &error);
-+            update
-+                .failed
-+                .push((name, format_mcp_error_for_display(&error)));
-+        } else {
-+            update.recovered.push(name);
-+        }
-+        BackgroundConnectSettlement::Update(update)
-+    }
-+
-+    pub(crate) fn finish_background_connects(&mut self, token: u64, remaining: &HashSet<String>) {
-+        for name in remaining {
-+            if self.background_connecting.get(name) == Some(&token) {
-+                self.background_connecting.remove(name);
-+                self.connecting.remove(name);
-+            }
-+        }
-+    }
-+
-+    pub(crate) fn abort_background_connects(&mut self) {
-+        self.background_cancel.cancel();
-+        self.background_cancel = tokio_util::sync::CancellationToken::new();
-+        self.background_connects.abort_all();
-+        while self.background_connects.try_join_next().is_some() {}
-+        for (name, _) in self.background_connecting.drain() {
-+            self.connecting.remove(&name);
-+        }
-+    }
-+
-+    pub(crate) fn abort_background_connect_for(&mut self, server_name: &str) {
-+        if self.background_connecting.remove(server_name).is_some() {
-+            self.connecting.remove(server_name);
-+            if self.background_connecting.is_empty() {
-+                self.background_cancel.cancel();
-+                self.background_cancel = tokio_util::sync::Cancell
-```
-
-**File**: `crates/engine/src/mcp/tests.rs` (modified, +3/-30)
-```diff
-@@ -6,7 +6,6 @@ use super::wire::{
- };
- use super::*;
- use super::{http::HttpTransport, http_client::McpHttpAuth};
--use codewhale_mcp::config::{default_connect_timeout, default_read_timeout};
- use reqwest::header::{ACCEPT, CONTENT_TYPE};
- use serde_json::{Value, json};
- use std::collections::VecDeque;
-@@ -3303,35 +3302,9 @@ fn test_server_config() -> McpServerConfig {
- }
- 
- fn test_connection(transport: Box<dyn McpTransport>) -> McpConnection {
--    McpConnection {
--        workspace_generation: None,
--        auth_context: process_mcp_auth_context(),
--        name: "mock".to_string(),
--        transport,
--        tools: Vec::new(),
--        resources: Vec::new(),
--        resource_templates: Vec::new(),
--        prompts: Vec::new(),
--        skills: Vec::new(),
--        skills_extension: false,
--        request_id: AtomicU64::new(1),
--        state: ConnectionState::Ready,
--        config: test_server_config(),
--        runtime_registration: None,
--        server_capabilities: None,
--        instructions: None,
--        discovery_timeout: Duration::from_secs(default_connect_timeout()),
--        read_timeout_secs: default_read_timeout(),
--        cancel_token: tokio_util::sync::CancellationToken::new(),
--        authority_revocation_reason: Arc::new(std::sync::Mutex::new(None)),
--        authority_watch: None,
--        catalog_generation: 0,
--        catalog_revision: 0,
--        catalog_fresh_until: None,
--        catalog_stale: false,
--        decision_key: None,
--        call_lane: None,
--    }
-+    let mut connection = McpConnection::ready_for_tests("mock", test_server_config());
-+    connection.transport = transport;
-+    connection
- }
- 
- #[cfg(unix)]
+@@ -763,6 +779,9 @@
+           "NtWriteFile",
+           "RtlNtStatusToDosError"
+         ],
++        "ole32.dll": [
++          "CoTaskMemFree"
++        ],
+         "oleaut32.dll": [
+           "SysFreeString",
+           "SysStringLen"
+@@ -1203,6 +1222,23 @@
+             "advapi32Sha256": "3ccbecd8cfa018de7d4e5adde0692388a1d04ee572a4e3ca2a608f34369e8317",
+             "resolved": 442,
+             "unresolved": 0
++          },
++          {
++            "pairs": [
++              "ole32.dll!CoTaskMemFree"
++            ],
++            "time": "2026-12-26T22:06:46.8972184Z",
++            "osBuild": "26200.10251",
++            "processArchitecture": "ARM64",
++            "source": "4f720f9bcb8dd0b1cc7ad5bb37f67c721bf416d3",
++            "buildRun": "https://github.com/codewhale-hq/Codewhale/actions/runs/52009490703",
++            "probeRun": "https://github.com/codewhale-hq/Codewhale/actions/runs/52015643462",
++            "binarySha256": "13528e0f7d890aee42aec9349af43e716c17c6800744ab7c51785b9e9c939304",
++            "importReceiptSha256": "75b2887e239b456af1e67202d5b547e55f517b2de88656bdf573a5b88b19eb3f",
++            "probeReceiptArtifactSha256": "13ebcce0091f191a0dae44faec7a92eb2d82ee2d57060228b2d1005edd9ae9a4",
++            "ole32Sha256": "1dace9bbd5c978547237ad9d6e18aa27ea5143e514a5a7b82df221eded73b983",
++            "resolved": 442,
++            "unresolved": 0
+           }
+         ]
+       },
+@@ -1671,6 +1707,9 @@
+           "NtWriteFile",
+           "RtlNtStatusToDosError"
+         ],
++        "ole32.dll": [
++          "CoTaskMemFree"
++        ],
+         "oleaut32.dll": [
+           "SysFreeString",
+           "SysStringLen"
 ```
 
 ---
 
-### Incident Patch 3: `361fcff3` (2026-12-23)
-**Commit Message**: fix(wecom-bridge): harden turn admission recovery, cursor tracking, and approval verification
+### Incident Patch 2: `0d3dd6f3` (2026-12-26)
+**Commit Message**: Keep Git 2.56 from repacking the fetch test fixture too early
 
-Behaviour: WeCom bridge now persists durable pre-POST turn claims and cursors across restarts and thread switches, verifies approval snapshots off the SSE read path with bounded timeouts and monotonic invalidation on observer exit, and handles ambiguous turn POSTs, capability outages, and redelivered approvals without duplicate turns or stale approval prompts.
+Disable automatic maintenance during fixture setup and request the GC task explicitly for the comparison. Keep both real fetches and both pack count assertions. The Linux failure at 160706467489 reproduced locally on Git 2.56.1 with the original Engine test.
 
-**File**: `integrations/bridge-core/src/lib.mjs` (modified, +12/-1)
+The fixture now keeps three packs after a protected fetch and consolidates to one after a plain fetch on Git 2.56.1, 2.51.0 and Apple 2.50.1. Formatting, both changelogs, dated versions, five feature notes, the file budget, website docs and release body checks passed.
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -979,7 +979,18 @@ export function createRuntimeClient({ runtimeUrl, runtimeToken, runtimeRequestTi
-       body: options.body ? JSON.stringify(options.body) : undefined,
-       signal: options.signal || (runtimeRequestTimeoutMs ? AbortSignal.timeout(runtimeRequestTimeoutMs) : undefined)
+@@ -168,6 +168,7 @@ The conversation keeps its current permissions, including Full Access. If a tool
+ 
+ ### Fixed
+ 
++- Contributors using Git 2.56 can run the fetch test without a false failure when Git packs objects during setup.
+ - Windows contributors can build the Engine tests for session handoffs and cancelled background commands again.
+ - On Apple silicon, the compiled extension host now uses a Bun patch that prevents macOS from rejecting some builds at startup.
+ - On macOS, Git can fetch from an ordinary repository when Apple Git reports its built-in Keychain helper with an unknown scope. Repository-supplied helper overrides still face the same checks.
+```
+
+**File**: `crates/engine/src/tools/git_history.rs` (modified, +3/-1)
+```diff
+@@ -1368,7 +1368,7 @@ mod tests {
+         assert!(!marker.exists());
+     }
+ 
+-    /// A due clean-up would run after the fetch and remove the loose object.
++    /// A plain fetch runs the pending cleanup and consolidates the packs.
+     #[tokio::test]
+     async fn git_fetch_starts_no_maintenance() {
+         if !git_available() {
+@@ -1377,6 +1377,7 @@ mod tests {
+         let work = tempdir().expect("tempdir");
+         let root = work.path();
+         init_git_repo(root);
++        run_git(root, &["config", "maintenance.auto", "false"]);
+         local_origin(root, "origin");
+         run_git(root, &["remote", "add", "origin", "origin"]);
+         for name in ["a", "b", "c"] {
+@@ -1391,6 +1392,7 @@ mod tests {
+             ("gc.autoDetach", "false"),
+             ("maintenance.auto", "true"),
+             ("maintenance.autoDetach", "false"),
++            ("maintenance.gc.enabled", "true"),
+         ] {
+             run_git(root, &["config", key, value]);
+         }
+```
+
+**File**: `crates/tui/CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -168,6 +168,7 @@ The conversation keeps its current permissions, including Full Access. If a tool
+ 
+ ### Fixed
+ 
++- Contributors using Git 2.56 can run the fetch test without a false failure when Git packs objects during setup.
+ - Windows contributors can build the Engine tests for session handoffs and cancelled background commands again.
+ - On Apple silicon, the compiled extension host now uses a Bun patch that prevents macOS from rejecting some builds at startup.
+ - On macOS, Git can fetch from an ordinary repository when Apple Git reports its built-in Keychain helper with an unknown scope. Repository-supplied helper overrides still face the same checks.
+```
+
+---
+
+### Incident Patch 3: `f1b4e2f3` (2026-12-26)
+**Commit Message**: Repair Windows test builds for shell cancellation and session handoffs
+
+Share the background-shell fixture so the killed reader starts with the activity counter added by #7987. Keep the prompt helpers inside the Unix link test. Windows CI 51966717884 reported both failures while archiving the test binaries.
+
+Formatting, changelog sync and compilation, the dated version check, all five feature receipts, the file budget, website release docs and release body tests passed locally. Native Windows verification follows in CI.
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -168,6 +168,7 @@ The conversation keeps its current permissions, including Full Access. If a tool
+ 
+ ### Fixed
+ 
++- Windows contributors can build the Engine tests for session handoffs and cancelled background commands again.
+ - On Apple silicon, the compiled extension host now uses a Bun patch that prevents macOS from rejecting some builds at startup.
+ - On macOS, Git can fetch from an ordinary repository when Apple Git reports its built-in Keychain helper with an unknown scope. Repository-supplied helper overrides still face the same checks.
+ - Returning from an external agent restores your Codewhale conversation on screen. If there is earlier context to send, the terminal tells you before your next message.
+```
+
+**File**: `crates/engine/src/prompts/handoff_tests.rs` (modified, +2/-1)
+```diff
+@@ -1,4 +1,4 @@
+-use super::{load_handoff_block, system_prompt_flat_text, system_prompt_for_mode_with_context};
++use super::load_handoff_block;
+ use tempfile::tempdir;
+ 
+ #[test]
+@@ -17,6 +17,7 @@ fn a_regular_relay_file_loads_from_either_path() {
+ #[cfg(unix)]
+ #[test]
+ fn relay_files_are_not_read_through_links() {
++    use super::{system_prompt_flat_text, system_prompt_for_mode_with_context};
+     use std::os::unix::fs::symlink;
+     for directory in [".codewhale", ".deepseek"] {
+         for linked_directory in [false, true] {
+```
+
+**File**: `crates/engine/src/tools/shell/tests.rs` (modified, +10/-50)
+```diff
+@@ -4891,56 +4891,16 @@ fn killed_shell_does_not_wait_for_blocked_reader_threads() {
+     let stdout_thread = std::thread::spawn(move || {
+         let _ = release_rx.recv();
      });
--    const body = await readJsonSafe(response);
-+    let body;
-+    try {
-+      body = await readJsonSafe(response);
-+    } catch (readError) {
-+      if (!response.ok) {
-+        const error = new Error(compactRuntimeError(response.status, readError?.message || "failed to read response body"));
-+        error.status = response.status;
-+        error.cause = readError;
-+        throw error;
-+      }
-+      throw readError;
-+    }
-     if (!response.ok) {
-       const error = new Error(compactRuntimeError(response.status, body));
-       error.status = response.status;
+-    let now = std::time::Instant::now();
+-    let mut shell = BackgroundShell {
+-        id: "killed-reader".to_string(),
+-        owner_session_id: "windows-test-session".to_string(),
+-        command: "test".to_string(),
+-        description: None,
+-        working_dir: std::path::PathBuf::from("."),
+-        status: ShellStatus::Killed,
+-        exit_code: None,
+-        started_at: now,
+-        started_at_utc: chrono::Utc::now(),
+-        finished_at: Some(now),
+-        finished_at_utc: Some(chrono::Utc::now()),
+-        cause: Some(ShellTerminationCause::Killed),
+-        background: true,
+-        last_output_at: now,
+-        last_observed_output_len: 0,
+-        sandbox_type: SandboxType::None,
+-        ownership: ShellOwnership::Managed,
+-        linked_task_id: None,
+-        owner_agent: None,
+-        origin_tool_call_id: None,
+-        origin_turn_id: None,
+-        stdout_buffer: super::new_shared_raw_output(),
+-        stderr_buffer: None,
+-        heavy_permit: None,
+-        scratch: None,
+-        stdout_cursor: 0,
+-        stderr_cursor: 0,
+-        stdout_decoder: ShellStreamDecoder::default(),
+-        stderr_decoder: ShellStreamDecoder::default(),
+-        completion_reported: false,
+-        bounded_output: None,
+-        stdin: None,
+-        pty_master: None,
+-        terminal_size: None,
+-        child: None,
+-        windows_job: None,
+-        stdout_thread: Some(stdout_thread),
+-        stderr_thread: None,
+-        stdout_reader_completed: Arc::new(AtomicBool::new(false)),
+-        stderr_reader_completed: None,
+-        work_lifecycle: None,
+-        lifecycle_seq: 0,
+-        last_lifecycle_status: None,
+-        last_lifecycle_bytes: 0,
+-        wait_failed: false,
+-        terminal_exit_confirmed: false,
+-        hold: None,
+-    };
++    let mut shell = completed_shell_with_reader(
++        super::new_shared_raw_output(),
++        Arc::new(AtomicBool::new(false)),
++    );
++    shell.id = "killed-reader".to_string();
++    shell.owner_session_id = "windows-test-session".to_string();
++    shell.status = ShellStatus::Killed;
++    shell.exit_code = None;
++    shell.cause = Some(ShellTerminationCause::Killed);
++    shell.stdout_thread = Some(stdout_thread);
+ 
+     let started = std::time::Instant::now();
+     shell.finish_child();
 ```
 
-**File**: `integrations/wecom-bridge/src/index.mjs` (modified, +1177/-127)
+**File**: `crates/tui/CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -1,4 +1,5 @@
- import { WSClient, generateReqId } from "@wecom/aibot-node-sdk";
-+import { createHash } from "node:crypto";
- import { mkdir, writeFile } from "node:fs/promises";
- import path from "node:path";
+@@ -168,6 +168,7 @@ The conversation keeps its current permissions, including Full Access. If a tool
  
-@@ -20,6 +21,7 @@ import {
-   parseApprovalDecisionArgs,
-   isApprovalResponse,
-   isDenyResponse,
-+  patchTurnCursor,
-   preservedChatStateFields,
-   requiredEnv,
-   splitMessage,
-@@ -41,6 +43,12 @@ import {
+ ### Fixed
  
- /** Map of chatId -> latest pending approval info for natural-language approval. */
- const pendingApprovals = new Map();
-+const bindingGenerations = new Map();
-+const chatAdmissionChains = new Map();
-+const inFlightPromptMessages = new Set();
-+const handledPromptMessages = new Set();
-+const activeObserverTurns = new Map();
-+const pendingImplicitThreadCreates = new Map();
- 
- const config = {
-   botId: requiredEnv("WECOM_BOT_ID"),
-@@ -60,9 +68,14 @@ const config = {
-   maxReplyChars: Number(process.env.WECOM_MAX_REPLY_CHARS || 3500),
-   maxReplyBytes: Number(process.env.WECOM_MAX_REPLY_BYTES || 3800),
-   turnTimeoutMs: Number(process.env.CODEWHALE_TURN_TIMEOUT_MS || 900000),
-+  runtimeRequestTimeoutMs: Number(process.env.CODEWHALE_RUNTIME_REQUEST_TIMEOUT_MS || 15000),
-   approvalTimeoutMs: Number(process.env.CODEWHALE_APPROVAL_TIMEOUT_MS || 300000)
- };
- 
-+const MAX_TIMEOUT_MS = 2_147_483_647;
-+if (!Number.isInteger(config.runtimeRequestTimeoutMs) || config.runtimeRequestTimeoutMs < 1 || config.runtimeRequestTimeoutMs > MAX_TIMEOUT_MS) {
-+  throw new Error(`CODEWHALE_RUNTIME_REQUEST_TIMEOUT_MS must be an integer between 1 and ${MAX_TIMEOUT_MS}`);
-+}
- if (!(config.approvalTimeoutMs > 0)) {
-   throw new Error("CODEWHALE_APPROVAL_TIMEOUT_MS must be a positive number of milliseconds");
- }
-@@ -72,15 +85,63 @@ setInterval(() => {
-   for (const [chatId, approval] of pendingApprovals) {
-     if (now - approval.timestamp > config.approvalTimeoutMs) pendingApprovals.delete(chatId);
-   }
--}, Math.min(120_000, config.approvalTimeoutMs));
-+}, Math.min(120_000, config.approvalTimeoutMs)).unref?.();
- 
- const { runtimeJson, authHeaders } = createRuntimeClient(config);
- 
- const WECOM_SYSTEM_PROMPT =
-   "You are being controlled from a WeCom (企业微信) phone chat. Keep status updates concise. Ask for tool approvals when needed; do not assume mobile messages imply blanket approval.";
- 
--const threadStore = await ThreadStore.open(config.threadMapPath);
-+const threadStore = await ThreadStore.open(config.threadMapPath, { messageLimit: 1000 });
- await settleLegacyOwners(threadStore, runtimeJson, (thread) => createdByBridge(thread, { systemPrompt: WECOM_SYSTEM_PROMPT, workspace: config.workspace }));
-+let runtimeCapabilities = null;
-+async function loadRuntimeCapabilities(timeoutMs = Math.min(config.runtimeRequestTimeoutMs, 5_000)) {
-+  if (runtimeCapabilities !== null) return runtimeCapabilities;
-+  const probeTimeoutMs = Number.isInteger(timeoutMs) && timeoutMs >= 1 && timeoutMs <= MAX_TIMEOUT_MS
-+    ? timeoutMs
-+    : 5_000;
-+  const controller = typeof AbortController === "function" ? new AbortController() : null;
-+  const timer = controller ? setTimeout(() => controller.abort(), probeTimeoutMs) : null;
-+  try {
-+    const info = await runtimeJson("/v1/runtime/info", controller ? { signal: controller.signal } : undefined);
-+    if (!info || typeof info !== "object" || Array.isArray(info) || "error" in info) return null;
-+    if ("capabilities" in info) {
-+      if (!info.capabilities || typeof info.capabilities !== "object" || Array.isArray(info.capabilities)) {
-+        return null;
-+      }
-+      const caps = info.capabilities;
-+      for (const flag of ["turn_operation_idempotency", "turn_operation_lookup"]) {
-+        if (flag in caps && typeof caps[flag] !== "boolean") return null;
-+      }
-+      const hasValidCapabilities =
-+        typeof caps.turn_operation_idempotency === "boolean" ||
-+        typeof caps.turn_operation_lookup === "boolean" ||
-+        Object.keys(caps).length === 0 ||
-+        Object.values(caps).every((value) => typeof value === "boolean" || typeof value === "number");
-+      if (!hasValidCapabilities) return null;
-+      runtimeCapabilities = caps;
-+    } else if (
-+      info.service === "codewhale-runtime-api" ||
-+      typeof info.runtime_api_version === "string" ||
-+      typeof info.codewhale_version === "string" ||
-+      typeof info.version === "string"
-+    ) {
-+      runtimeCapabilities = {};
-+    } else {
-+      return null;
-+    }
-+  } catch (error) {
-+    if (error?.status === 404) {
-+      runtimeCapabilities = {};
-+    } else {
-+      return null;
-+    }
-+  } finally {
-+    if (timer) clearTimeout(timer);
-+  }
-+  return runtimeCapabilities;
-+}
-+await loadRuntimeCapabilities();
- 
- const client = new WSClient({
-   botId: config.botId,
-@@ -122,15 +183,18 @@ function splitReply(text) {
-   return splitMessage(text, config.maxReplyChars, config.maxReplyBytes);
- }
- 
--function replyChunks(frame, chunks) {
-+function replyChunks(frame, chunks, shouldContinue = null) {
-   return chun
-```
-
-**File**: `integrations/wecom-bridge/src/lib.mjs` (modified, +13/-2)
-```diff
-@@ -187,9 +187,20 @@ export function helpText() {
-   ].join("\n");
- }
- 
-+export function patchTurnCursor(store, chatId, threadId, turnId, patch = {}) {
-+  const current = store.data?.chats?.[chatId];
-+  if (!turnId || current?.threadId !== threadId || current?.activeTurnId !== turnId) {
-+    return Promise.resolve(null);
-+  }
-+  return store.patchChat(chatId, {
-+    ...patch,
-+    updatedAt: new Date().toISOString()
-+  });
-+}
-+
- export class ThreadStore extends CoreThreadStore {
--  constructor(filePath) {
--    super(filePath, { privateMode: true });
-+  constructor(filePath, options = {}) {
-+    super(filePath, { ...options, privateMode: true });
-   }
- }
- 
-```
-
-**File**: `integrations/wecom-bridge/test/lib.test.mjs` (modified, +26/-1)
-```diff
-@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
- import path from "node:path";
- import test from "node:test";
- 
--import { ThreadStore, validateBridgeConfig, isApprovalResponse, isDenyResponse, sanitizeFilename, formatPublicError, assertWecomAck, createStreamReply } from "../src/lib.mjs";
-+import { ThreadStore, patchTurnCursor, validateBridgeConfig, isApprovalResponse, isDenyResponse, sanitizeFilename, formatPublicError, assertWecomAck, createStreamReply } from "../src/lib.mjs";
- 
- // ─── ThreadStore ─────────────────────────────────────────────────
- 
-@@ -259,3 +259,28 @@ test("assertWecomAck and createStreamReply treat resolved non-zero errcode as fa
-   await streamer.update("hello", true);
-   assert.deepEqual(calls.map((c) => c.id), ["s1", "s2"]);
- });
-+
-+test("patchTurnCursor updates only matching chatId, threadId, and activeTurnId", async (t) => {
-+  const dir = await mkdtemp(path.join(tmpdir(), "codewhale-wecom-cursor-"));
-+  t.after(() => rm(dir, { recursive: true, force: true }));
-+  const store = await ThreadStore.open(path.join(dir, "thread-map.json"));
-+  await store.setChat("chat-1", {
-+    threadId: "thread-1",
-+    activeTurnId: "turn-1",
-+    lastSeq: 2,
-+    updatedAt: "2000-01-01T00:00:00.000Z"
-+  });
-+
-+  const updated = await patchTurnCursor(store, "chat-1", "thread-1", "turn-1", { lastSeq: 5 });
-+  assert.equal(updated.lastSeq, 5);
-+  assert.notEqual(updated.updatedAt, "2000-01-01T00:00:00.000Z");
-+
-+  assert.equal(await patchTurnCursor(store, "chat-1", "thread-2", "turn-1", { lastSeq: 9 }), null);
-+  assert.equal(await patchTurnCursor(store, "chat-1", "thread-1", "turn-2", { lastSeq: 9 }), null);
-+  assert.equal(await patchTurnCursor(store, "chat-1", "thread-1", "", { lastSeq: 9 }), null);
-+  assert.equal((await store.getChat("chat-1")).lastSeq, 5);
-+
-+  await store.patchChat("chat-1", { activeTurnId: null });
-+  assert.equal(await patchTurnCursor(store, "chat-1", "thread-1", "turn-1", { activeTurnId: "turn-1" }), null);
-+  assert.equal((await store.getChat("chat-1")).activeTurnId, null);
-+});
-```
-
-**File**: `integrations/wecom-bridge/test/runtime.test.mjs` (modified, +1917/-3)
-```diff
-@@ -1,7 +1,8 @@
- import assert from "node:assert/strict";
- import { execFile } from "node:child_process";
-+import { createHash } from "node:crypto";
- import { once } from "node:events";
--import { mkdtemp, rm, writeFile } from "node:fs/promises";
-+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
- import { createServer } from "node:http";
- import { tmpdir } from "node:os";
- import path from "node:path";
-@@ -26,7 +27,11 @@ export class WSClient extends EventEmitter {
-       send: (msgid, content) => this.listeners("message")[0]({ body: {
-         msgid, chatid: "fixture-chat", from: { userid: "fixture-user" }, msgtype: "text", text: { content }
-       } }),
-+      sendMedia: (msgid, msgtype, payload) => this.listeners("message")[0]({ body: {
-+        msgid, chatid: "fixture-chat", from: { userid: "fixture-user" }, msgtype, [msgtype]: payload
-+      } }),
-       onReply: (hook) => { this.replyHook = hook; },
-+      onDownload: (hook) => { this.downloadHook = hook; },
-       control: async (route) => {
-         const response = await fetch(process.env.CODEWHALE_RUNTIME_URL + route, { method: "POST" });
-         if (!response.ok) throw new Error("Fixture request failed: " + route);
-@@ -39,6 +44,10 @@ export class WSClient extends EventEmitter {
-       process.exit(1);
-     });
-   }
-+  async downloadFile(url, aeskey) {
-+    if (this.downloadHook) return this.downloadHook(url, aeskey);
-+    throw new Error("unexpected downloadFile");
-+  }
-   async replyStream(frame, id, text, finish) {
-     const reply = { messageId: frame.body.msgid, id, text, finish };
-     calls.push(reply);
-@@ -57,11 +66,15 @@ export function resolve(specifier, context, nextResolve) {
- `;
- 
- async function runBridge(t, handleRequest, {
--  scenario = async ({ send }) => send("message-1", "Send an example"), input = null, timeoutMs = 900_000
-+  scenario = async ({ send }) => send("message-1", "Send an example"), input = null, timeoutMs = 900_000, requestTimeoutMs = 15_000, initialThreadMap = null, threadMapPath = null
- } = {}) {
-   const dir = await mkdtemp(path.join(tmpdir(), "codewhale-wecom #replies-"));
-   t.after(() => rm(dir, { recursive: true, force: true }));
-   await writeFile(path.join(dir, "transport.mjs"), transport(scenario, input));
-+  const mapPath = threadMapPath || path.join(dir, "thread-map.json");
-+  if (initialThreadMap) {
-+    await writeFile(mapPath, JSON.stringify(initialThreadMap));
-+  }
-   const loaderPath = path.join(dir, "loader.mjs");
-   await writeFile(loaderPath, loader);
- 
-@@ -85,11 +98,12 @@ async function runBridge(t, handleRequest, {
-       WECOM_BOT_ID: "fixture-bot",
-       WECOM_BOT_SECRET: "fixture-secret",
-       WECOM_CHAT_ALLOWLIST: "fixture-user",
--      WECOM_THREAD_MAP_PATH: path.join(dir, "thread-map.json"),
-+      WECOM_THREAD_MAP_PATH: mapPath,
-       CODEWHALE_RUNTIME_TOKEN: "fixture-token",
-       CODEWHALE_RUNTIME_URL: `http://127.0.0.1:${server.address().port}`,
-       CODEWHALE_WORKSPACE: dir,
-       CODEWHALE_TURN_TIMEOUT_MS: String(timeoutMs),
-+      CODEWHALE_RUNTIME_REQUEST_TIMEOUT_MS: String(requestTimeoutMs),
-     },
-   });
-   const receipt = stdout.split("\n").find((line) => line.startsWith("REPLIES "));
-@@ -319,3 +333,1903 @@ for (const [decision, status, reply] of [["allow", "completed", "Approved answer
-     assert.equal(result.finished.activeTurnId, null);
-   });
- }
-+
-+test("/interrupt does not resurrect a turn that finished before the POST replies", async (t) => {
-+  let stream;
-+  let releaseInterrupt;
-+  let interruptEnteredResolve;
-+  const interruptEntered = new Promise((resolve) => { interruptEnteredResolve = resolve; });
-+  const interruptGate = new Promise((resolve) => { releaseInterrupt = resolve; });
-+  const { calls, result } = await runBridge(t, async (route, response) => {
-+    switch (route) {
-+      case "POST /v1/threads": return { id: "thread-1" };
-+      case "GET /v1/threads/thread-1": return {
-+        latest_seq: stream ? 1 : 0,
-+        turns: stream ? [{ id: "turn-1", status: "in_progress" }] : []
-+      };
-+      case "POST /v1/threads/thread-1/turns": return { turn: { id: "turn-1" } };
-+      case "GET /v1/threads/thread-1/events":
-+        stream = response;
-+        stream.writeHead(200, { "content-type": "text/event-stream" });
-+        writeEvents(stream, 1, 1, [delta("working")]);
-+        return;
-+      case "POST /v1/threads/thread-1/turns/turn-1/interrupt":
-+        interruptEnteredResolve();
-+        await interruptGate;
-+        return { id: "turn-1", status: "interrupted" };
-+      case "POST /fixture/wait-interrupt":
-+        await interruptEntered;
-+        return {};
-+      case "POST /fixture/finish-and-release":
-+        writeEvents(stream, 1, 2, [terminal()]);
-+        stream.end();
-+        return {};
-+      case "POST /fixture/release-interrupt":
-+        releaseInterrupt();
-+        return {};
-+    }
-+  }, {
-+    scenario: async ({ send, onReply, control, readChat }) => {
-+      let resolvePreview;
-+      const preview =
++- Windows contributors can build the Engine tests for session handoffs and cancelled background commands again.
+ - On Apple silicon, the compiled extension host now uses a Bun patch that prevents macOS from rejecting some builds at startup.
+ - On macOS, Git can fetch from an ordinary repository when Apple Git reports its built-in Keychain helper with an unknown scope. Repository-supplied helper overrides still face the same checks.
+ - Returning from an external agent restores your Codewhale conversation on screen. If there is earlier context to send, the terminal tells you before your next message.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7963** (2026-12-24): fix(engine): return the grep_files matches found before the time limit (@akzarma)
-- **PR #7960** (2026-12-24): fix: share one diagnostics wait across all files edited by a tool call (@1RB)
-- **PR #7957** (2026-12-24): perf(tui-kit): wrap printable ASCII code by slices, not by grapheme (@Ciastekbatak)
-- **PR #7955** (2026-12-24): fix(telegram-bridge): preserve terminal turn text, handle busy 409 safely, and guard /compact (@NieZhuZhu)
-- **PR #7951** (2026-12-24): fix(dingtalk-bridge): guard idle /answer and preserve terminal turn status (@NieZhuZhu)
-- **PR #7948** (2026-12-24): fix(engine): match grep_files globs with a wildcard before ** (@ksuvar)
+- **PR #7995** (2026-12-27): perf(runtime-api): incrementally tail the Fleet ledger for live event streams (@toarchkumar)
+- **PR #7994** (2026-12-27): feat(engine): re-send a request the provider refused with a 5xx (@SparkofSpike)
+- **PR #7993** (2026-12-27): fix(config): warn that [fleet.roles] is ignored and drop its unused presets (@drdixit)
+- **PR #7992** (2026-12-27): fix(telegram-bridge): restore nested inline code and links inside bold MarkdownV2 (@NieZhuZhu)
+- **PR #7991** (2026-12-27): fix(weixin-bridge): fix QR timing-column skip, mask scoring, and inverted rendering (@NieZhuZhu)
+- **PR #7990** (2026-12-27): fix(net): enforce policy denials ahead of cached session approvals (@NieZhuZhu)
 
 ---
 
@@ -3278,37 +2248,50 @@ Behaviour: WeCom bridge now persists durable pre-POST turn claims and cursors ac
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. tui): keep live thinking excerpts and cell revisions current
+## X. release): qualify CoTaskMemFree from ole32.dll on Windows
 
 **RULE**:
-When implementing operations in `changes/tui-highlight-and-transcript-perf.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `scripts/release/windows-import-floor.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ab41f291`: tui): keep live thinking excerpts and cell revisions current. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `dfa55212`: release): qualify CoTaskMemFree from ole32.dll on Windows. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `changes/tui-highlight-and-transcript-perf.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/release/windows-import-floor.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
----
-section: Changed
-issues: #7908
-prs: #7947
-credit: @NieZhuZhu
----
-Long terminal transcripts and live overlays now scroll and stream more smoothly by caching syntax-highlighted code blocks across width changes, invalidating only changed active cells, and rebuilding flattened transcript lines incrementally.
+        "kind": "reporter exact-OS export resolution plus 34 documented Microsoft named API minima",
+        "qualifiedPairs": 490,
+          },
+          {
+            "dll": "ole32.dll",
+            "symbol": "CoTaskMemFree",
+            "minimumClient": "Windows 2000 Professional",
+            "source": "https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-cotaskmemfree"
+            },
+            {
+              "candidateRun": "https://github.com/codewhale-hq/Codewhale/actions/runs/52009490703",
+              "source": "4f720f9bcb8dd0b1cc7ad5bb37f67c721bf416d3",
+              "binarySha256": "7c6101e2f453d797645fb83fb1965b53039edf3a7dad0ee092caeb0e644ed86b",
+              "importReceiptSha256": "7a13935a1acf7e45b568206d52629032cae227d975f308056db0d7a27a1c9947",
+              "pairs": [
+                "ole32.dll!CoTaskMemFree"
+              ],
+              "scope": "windows 0.101 (#7684) links CoTaskMemFree from ole32.dll, where earlier versions used combase.dll; documented Microsoft API minimum below the unchanged 14393 floor. The candidate failed only on this pair (454 imports). Not a native x64 export probe, 14393 startup or installer run."
+        
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        "kind": "reporter exact-OS export resolution plus 33 documented Microsoft named API minima",
+        "qualifiedPairs": 489,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ab41f291` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `dfa55212` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
