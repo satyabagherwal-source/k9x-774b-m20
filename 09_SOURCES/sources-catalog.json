@@ -1555,8 +1555,8 @@
     "sourceUrl": "https://huggingface.co/pyannote/speaker-diarization-community-1",
     "sourceVersion": "hf-pyannote-speaker-diarization-community-1",
     "license": "Open-Source",
-    "contentHash": "49dd55f26a04ba66401aca085748e0c1b3831f675df89eea519e8e99b14aceec",
-    "lastHarvestedAt": "2026-12-25T04:29:18.503Z",
+    "contentHash": "0a0b68a4cb93d53676d467647e5a9343e315c08c30027e71b33d314347ea8f39",
+    "lastHarvestedAt": "2026-12-28T04:48:33.363Z",
     "learningId": "learn-huggingface-pyannote-speaker-diarization-community-1"
   },
   "hf-meta-models-muse-spark-open-816b-a42b": {

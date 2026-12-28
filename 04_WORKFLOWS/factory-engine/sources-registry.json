@@ -76,8 +76,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-28T04:34:17.981Z",
-    "lastVerified": "2026-12-28T04:34:17.981Z",
+    "lastChecked": "2026-12-28T04:48:44.235Z",
+    "lastVerified": "2026-12-28T04:48:44.235Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -279,8 +279,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T03:42:09.086Z",
-    "lastVerified": "2026-12-28T03:42:09.086Z",
+    "lastChecked": "2026-12-28T04:48:44.226Z",
+    "lastVerified": "2026-12-28T04:48:44.226Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1363,9 +1363,9 @@
   "memvid-memvid": {
     "name": "memvid",
     "officialUrl": "https://github.com/memvid/memvid",
-    "lastChecked": "2026-12-26T15:02:51.437Z",
+    "lastChecked": "2026-12-28T04:48:41.741Z",
     "revisionIdentifier": "e6bd9f7b",
-    "lastVerified": "2026-12-26T15:02:51.437Z"
+    "lastVerified": "2026-12-28T04:48:41.741Z"
   },
   "cachix-devenv": {
     "name": "devenv",
@@ -1408,9 +1408,9 @@
   "zama-ai-tfhe-rs": {
     "name": "tfhe-rs",
     "officialUrl": "https://github.com/zama-ai/tfhe-rs",
-    "lastChecked": "2026-12-27T20:50:55.245Z",
+    "lastChecked": "2026-12-28T04:48:39.259Z",
     "revisionIdentifier": "de9af10f",
-    "lastVerified": "2026-12-27T20:50:55.245Z"
+    "lastVerified": "2026-12-28T04:48:39.259Z"
   },
   "alibaba-zvec": {
     "name": "alibaba/zvec",
@@ -2093,12 +2093,12 @@
     "lastVerified": "2026-12-26T19:17:47.300Z"
   },
   "goodrain-rainbond": {
-    "name": "goodrain/rainbond",
+    "name": "rainbond",
     "officialUrl": "https://github.com/goodrain/rainbond",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-26T19:17:54.078Z",
-    "lastVerified": "2026-12-26T19:17:54.078Z",
+    "lastChecked": "2026-12-28T04:48:37.014Z",
+    "lastVerified": "2026-12-28T04:48:37.014Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-goodrain-rainbond",
@@ -2107,7 +2107,8 @@
     "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "ff0a6971"
   },
   "caviraoss-longmemory": {
     "name": "CaviraOSS/LongMemory",
@@ -7684,5 +7685,36 @@
     "lastChecked": "2026-12-28T04:33:59.486Z",
     "revisionIdentifier": "e184b284",
     "lastVerified": "2026-12-28T04:33:59.486Z"
+  },
+  "mrjackwills-oxker": {
+    "name": "oxker",
+    "officialUrl": "https://github.com/mrjackwills/oxker",
+    "lastChecked": "2026-12-28T04:48:29.234Z",
+    "revisionIdentifier": "3f53d31b",
+    "lastVerified": "2026-12-28T04:48:29.234Z"
+  },
+  "hf-pyannote-speaker-diarization-community-1": {
+    "name": "pyannote/speaker-diarization-community-1",
+    "officialUrl": "https://huggingface.co/pyannote/speaker-diarization-community-1",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-28T04:48:32.189Z",
+    "lastVerified": "2026-12-28T04:48:32.189Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-pyannote-speaker-diarization-community-1",
+    "contentHash": "0a0b68a4cb93d53676d467647e5a9343e315c08c30027e71b33d314347ea8f39",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "swiftuix-swiftuix": {
+    "name": "SwiftUIX",
+    "officialUrl": "https://github.com/SwiftUIX/SwiftUIX",
+    "lastChecked": "2026-12-28T04:48:34.618Z",
+    "revisionIdentifier": "3a99044b",
+    "lastVerified": "2026-12-28T04:48:34.618Z"
   }
 }

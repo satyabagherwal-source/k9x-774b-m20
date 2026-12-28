@@ -22360,3 +22360,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-black-forest-labs-flux-3-image-klein` | `https://huggingface.co/black-forest-labs/flux-3-image-klein` | `hf-black-f` | Multi-dimensional audit evidence | 2026-12-28T04:33:58.308Z |
 | `learn-github-tw93-pake` | `https://github.com/tw93/Pake` | `6544e53b` | Multi-dimensional audit evidence | 2026-12-28T04:34:00.937Z |
 | `learn-github-seaql-sea-orm` | `https://github.com/SeaQL/sea-orm` | `677df56f` | Multi-dimensional audit evidence | 2026-12-28T04:34:13.648Z |
+| `learn-huggingface-pyannote-speaker-diarization-community-1` | `https://huggingface.co/pyannote/speaker-diarization-community-1` | `hf-pyannot` | Multi-dimensional audit evidence | 2026-12-28T04:48:33.363Z |

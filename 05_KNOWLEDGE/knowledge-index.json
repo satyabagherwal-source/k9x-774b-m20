@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-28T04:34:23.819Z",
+  "last_updated": "2026-12-28T04:48:51.056Z",
   "total_verified_learnings": 9429,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112071,9 +112071,9 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "8a9d26dc6b5f39073e07eb2f31cac0d0d97d68ac59708867da31d92f4d4f7528",
+      "content_hash": "f19836c9068252fd69967a6a4def1d246b0732079dccf1e1697b60a3f0216f3e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T04:15:04.111Z"
+      "persisted_at": "2026-12-28T04:48:47.880Z"
     },
     "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona",
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "f3699e5a6ddd5d97f2333f9506e4e25af51b87c9bf9b8f2f24b879857a7fe1de",
+      "content_hash": "1ce580b1fe9e13bc6d8877fea654a4a11d95b17ec3e11d61ed97bacc32a0a8f6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T04:15:04.613Z"
+      "persisted_at": "2026-12-28T04:48:48.321Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "7e5e7808ad86c7314e1383926bb93f6a3eda58c562f0f85245c9a2f8abef56ba",
+      "content_hash": "b9bf31415ef9ed5bcd3bc85a80c2b2c173a9659b5337cebcace283eb066c2b87",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T04:15:04.985Z"
+      "persisted_at": "2026-12-28T04:48:48.768Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -223410,9 +223410,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "d782d02a0d2dcf42a827288998b5350461d36f57dfc3d1270ce3c9a7e0f4eb58",
+      "content_hash": "dc05ef270d90a143b14a8b8c3be04c2cc0e6fd78d3a1d16b2badd296cb103f86",
       "domain_letter": "H",
-      "persisted_at": "2026-12-27T15:59:33.486Z"
+      "persisted_at": "2026-12-28T04:48:50.610Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -223422,9 +223422,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "6640d952c15bc8da9b21b85cd9bbe4c1361c5cf5ea33c1f15c4a04ba975ad203",
+      "content_hash": "30d71b7bd443556912e26cce329d0b79654316472b18993e5a40a52451928e16",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T15:59:33.812Z"
+      "persisted_at": "2026-12-28T04:48:51.056Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -261111,7 +261111,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/pyannote/speaker-diarization-community-1",
       "source_version": "hf-pyannote-speaker-diarization-community-1",
-      "content_hash": "1d25e7f41f70124a43646318d97fbe1b9e0332ddd4eae84753464d0bbd091d83",
+      "content_hash": "0a0b68a4cb93d53676d467647e5a9343e315c08c30027e71b33d314347ea8f39",
       "dossier_path": "07_PROJECT_LEARNING/hf-pyannote-speaker-diarization-community-1-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-pyannote-speaker-diarization-community-1-learnings.md",
       "promoted_rules": [
@@ -261136,7 +261136,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T05:56:33.469Z",
+      "verified_at": "2026-12-28T04:48:32.885Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -261153,9 +261153,9 @@
       "title": "Research & Knowledge Intelligence: pyannote/speaker-diarization-community-1 Core Invariants",
       "repository": "pyannote/speaker-diarization-community-1",
       "source_version": "hf-pyannote-speaker-diarization-community-1",
-      "content_hash": "3d015d8e97ce6af77c5a512ded6bf24f47d5220718411dc5cc21e4871e6da6ea",
+      "content_hash": "0d69f4944701bbec77b92bc83eb2a575f6efadccf7cb53b75da63f1b30c0407a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T04:29:19.008Z"
+      "persisted_at": "2026-12-28T04:48:33.894Z"
     },
     "learn-github-flox-flox": {
       "learning_id": "learn-github-flox-flox",
@@ -261430,9 +261430,9 @@
       "title": "Research & Knowledge Intelligence: hf-pyannote-speaker-diarization-community-1-learnings Core Invariants",
       "repository": "hf-pyannote-speaker-diarization-community-1-learnings",
       "source_version": "HEAD",
-      "content_hash": "c82134f745ff688914612af0817de1894bc16d33e4dccc92f2fe09f8909a6d1e",
+      "content_hash": "bf85c0587dfbe319ae2ca6803c7c6a658bcc09caa84d90b6fd24014c4bd9c465",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T04:29:33.377Z"
+      "persisted_at": "2026-12-28T04:48:45.085Z"
     },
     "learn-huggingface-meta-models-muse-spark-open-816b-a42b": {
       "learning_id": "learn-huggingface-meta-models-muse-spark-open-816b-a42b",
@@ -487016,13 +487016,13 @@
       "item_id": "candidate_directive-docs-fix-typos-in-readme",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-AFPK-docs-fix-typos-in-readme.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-RQOJ-docs-fix-typos-in-readme.md",
       "title": "docs: fix typos in README",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "76673840c6445348d6cc0463027ac8d4816b1d7804c3a72565c48a71daec49e6",
+      "content_hash": "d20d3c4b99b603fbbbe69e83f8a2731f4b7eb783ff1b8e8f2522dafa9c4bfc7d",
       "domain_letter": "I",
-      "persisted_at": "2026-12-27T15:59:33.128Z"
+      "persisted_at": "2026-12-28T04:48:50.131Z"
     },
     "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5": {
       "item_id": "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5",
@@ -588152,13 +588152,13 @@
       "item_id": "candidate_directive-daemon-build-watcher-index-requests-from-file-changes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-KAZE-daemon-build-watcher-index-requests-from-file-changes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ROJS-daemon-build-watcher-index-requests-from-file-changes.md",
       "title": "daemon): build watcher index requests from file changes",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "6e129d048a9918f05edf14b336d65a9eeed97a214514bf4afbe5d1b05030de17",
+      "content_hash": "724e3761231f0f4b1b52e3828c50f310939d93da31b2520fe7aa703c6b22c6b6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T04:15:03.579Z"
+      "persisted_at": "2026-12-28T04:48:47.369Z"
     },
     "candidate_directive-deps-require-volcengine-python-sdk-5-0-65-for-ark": {
       "item_id": "candidate_directive-deps-require-volcengine-python-sdk-5-0-65-for-ark",

@@ -22327,3 +22327,4 @@
 | `CYCLE-20261228-8MJI` | `2026-12-28T04:33:58.302Z` | `black-forest-labs/flux-3-image-klein` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-black-forest-labs-flux-3-image-klein-learnings.md` | Yes (`317e351b...`) |
 | `CYCLE-20261228-8OKJ` | `2026-12-28T04:34:00.931Z` | `tw93/Pake` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16234` | Yes (`358dfb62...`) |
 | `CYCLE-20261228-8YDM` | `2026-12-28T04:34:13.642Z` | `SeaQL/sea-orm` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16235` | Yes (`27306c8c...`) |
+| `CYCLE-20261228-RDQL` | `2026-12-28T04:48:33.357Z` | `pyannote/speaker-diarization-community-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-pyannote-speaker-diarization-community-1-learnings.md` | Yes (`0a0b68a4...`) |
