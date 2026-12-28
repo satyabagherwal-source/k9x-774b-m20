@@ -22293,3 +22293,5 @@
 | `CYCLE-20261228-G58A` | `2026-12-28T00:55:52.186Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16214` | Yes (`3032e38b...`) |
 | `CYCLE-20261228-1JJH` | `2026-12-28T01:12:30.510Z` | `AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings.md` | Yes (`cebf0ef3...`) |
 | `CYCLE-20261228-1N47` | `2026-12-28T01:12:35.143Z` | `biomejs/biome` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16215` | Yes (`16233b2c...`) |
+| `CYCLE-20261228-R76N` | `2026-12-28T01:32:27.551Z` | `speridlabs/iris-3b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-speridlabs-iris-3b-learnings.md` | Yes (`80e31ef9...`) |
+| `CYCLE-20261228-R9UZ` | `2026-12-28T01:32:31.019Z` | `oxc-project/oxc` | Commit diff / Patch analysis | `VERIFIED` | `Rule null` | Yes (`2eb6f419...`) |

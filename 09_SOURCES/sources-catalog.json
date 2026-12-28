@@ -1025,8 +1025,8 @@
     "sourceUrl": "https://huggingface.co/speridlabs/iris-3b",
     "sourceVersion": "hf-speridlabs-iris-3b",
     "license": "Open-Source",
-    "contentHash": "48aabcdede4d341219e1313cc35dcd3638dc2b02922d6dfb43b8c857cf4b94b8",
-    "lastHarvestedAt": "2026-12-25T01:34:13.212Z",
+    "contentHash": "80e31ef9f89ef50a7abd1b8e03b79456258f4e7cf2cf1b9b2fbb0604492a7a8d",
+    "lastHarvestedAt": "2026-12-28T01:32:27.558Z",
     "learningId": "learn-huggingface-speridlabs-iris-3b"
   },
   "hf-qwen-qwen3-4b": {
@@ -7723,10 +7723,10 @@
     "repository": "oxc-project/oxc",
     "platform": "github",
     "sourceUrl": "https://github.com/oxc-project/oxc",
-    "sourceVersion": "6b53903c",
+    "sourceVersion": "56a7a3ae",
     "license": "MIT",
-    "contentHash": "337235412fe93ac06a9a5c5ef120a36a7b99f577f38a62d96af2028c0fe47412",
-    "lastHarvestedAt": "2026-12-25T03:16:07.804Z",
+    "contentHash": "2eb6f4192a87592fd923145ecb67e4fe65362f8055ce8bada99bcf4aa9c3ed35",
+    "lastHarvestedAt": "2026-12-28T01:32:31.029Z",
     "learningId": "learn-github-oxc-project-oxc"
   },
   "pointfreeco-swift-composable-architecture": {

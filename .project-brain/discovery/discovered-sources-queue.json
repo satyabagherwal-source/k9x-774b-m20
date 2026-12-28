@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-28T01:12:42.908Z",
+  "updated_at": "2026-12-28T01:32:40.551Z",
   "stats": {
-    "total_discovered": 23393,
-    "approved_pending_harvest": 22250,
+    "total_discovered": 23397,
+    "approved_pending_harvest": 22254,
     "harvested_count": 0,
     "rejected_count": 1143,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22206,
+      "COMMUNITY_AND_EXPERT": 22210,
       "OFFICIAL_DOCUMENTATION": 696,
       "STANDARDS_AND_SPECIFICATIONS": 269,
       "ENGINEERING_BLOGS": 16,
@@ -506677,6 +506677,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/biomejs-biome-learnings.md",
         "fileName": "biomejs-biome-learnings.md"
+      }
+    },
+    "SRC-00C43E45997E": {
+      "id": "SRC-00C43E45997E",
+      "url": "https://github.com/oxc-project/oxc/compare/triagebot/fix-32471?expand=1",
+      "title": "https://github.com/oxc-project/oxc/compare/triagebot/fix-32471?expand=1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T01:32:39.436Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oxc-project-oxc-learnings.md",
+        "fileName": "oxc-project-oxc-learnings.md"
+      }
+    },
+    "SRC-0682F8B4F6A0": {
+      "id": "SRC-0682F8B4F6A0",
+      "url": "https://github.com/oxc-project/oxc/commit/09b1f64fd7ddb17e4b341916b21168a5bd882e08",
+      "title": "https://github.com/oxc-project/oxc/commit/09b1f64fd7ddb17e4b341916b21168a5bd882e08",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T01:32:39.903Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oxc-project-oxc-learnings.md",
+        "fileName": "oxc-project-oxc-learnings.md"
+      }
+    },
+    "SRC-376AB673940B": {
+      "id": "SRC-376AB673940B",
+      "url": "https://github.com/oxc-project/oxc/commit/da0a410c0614df4133ce9fc0a1869d48a5d2fc40",
+      "title": "https://github.com/oxc-project/oxc/commit/da0a410c0614df4133ce9fc0a1869d48a5d2fc40",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T01:32:40.260Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oxc-project-oxc-learnings.md",
+        "fileName": "oxc-project-oxc-learnings.md"
+      }
+    },
+    "SRC-7467CA8B2306": {
+      "id": "SRC-7467CA8B2306",
+      "url": "https://github.com/oxc-project/monitor-oxc/actions/runs/52150298219/job/161260965535",
+      "title": "https://github.com/oxc-project/monitor-oxc/actions/runs/52150298219/job/161260965535",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T01:32:40.551Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oxc-project-oxc-learnings.md",
+        "fileName": "oxc-project-oxc-learnings.md"
       }
     }
   }

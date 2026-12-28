@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T01:12:49.148Z",
+  "last_updated": "2026-12-28T01:32:46.583Z",
   "total_records": 4916,
   "domains": {
     "A": {
@@ -10686,8 +10686,8 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zvec-ai-zvec-grep-learnings-technical-construction-intelligence-zvec-ai-zvec-gre.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "11a53e944dcc9e1a27b47dd42c97596bcd142c6083de46497b4f16ce1f6d391e",
-      "created_at": "2026-12-28T01:12:49.148Z"
+      "content_hash": "7ebbf9a8ad3d69ce6d57be75f7ecbfae84ddfa98707c0212506e9e8b3b5eda19",
+      "created_at": "2026-12-28T01:32:46.583Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -21230,8 +21230,8 @@
       "title": "Research & Knowledge Intelligence: speridlabs/iris-3b Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-speridlabs-iris-3b-research-knowledge-intelligence-speridlabs-iris-3b-core-in.md",
       "repository": "speridlabs/iris-3b",
-      "content_hash": "4f0ab179d6d0d864a36e7abb379e2149b4d5c209390d01b417bba4d892f77057",
-      "created_at": "2026-12-25T01:34:13.606Z"
+      "content_hash": "57b9479a1f46b65dc79449409dfe702eaea16fc58da1d49e5103c3624638af65",
+      "created_at": "2026-12-28T01:32:28.097Z"
     },
     "domain_intelligence-technical-construction-intelligence-apollographql-apollo-kotlin-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-apollographql-apollo-kotlin-core-invariants",
@@ -21299,8 +21299,8 @@
       "title": "Research & Knowledge Intelligence: hf-speridlabs-iris-3b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-speridlabs-iris-3b-learnings-research-knowledge-intelligence-hf-speridlabs-ir.md",
       "repository": "hf-speridlabs-iris-3b-learnings",
-      "content_hash": "41585399aa2afc40c443efd78df75b0386108e999e84632b4a04bcd557a22f1d",
-      "created_at": "2026-12-25T01:34:26.591Z"
+      "content_hash": "fdc89713ecebbda81852c661e8f05d623678e8925f6dace8904fc46cfd594d1b",
+      "created_at": "2026-12-28T01:32:43.422Z"
     },
     "domain_intelligence-technical-construction-intelligence-apollographql-apollo-kotlin-learnings-core-i": {
       "record_id": "domain_intelligence-technical-construction-intelligence-apollographql-apollo-kotlin-learnings-core-i",
@@ -26597,8 +26597,8 @@
       "title": "Technical Construction Intelligence: oxc-project/oxc Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oxc-project-oxc-technical-construction-intelligence-oxc-project-oxc-core-invaria.md",
       "repository": "oxc-project/oxc",
-      "content_hash": "827058a3b56c323c2de0c51f19e48cfa88ab45a0f58216a19ddc722d8090369e",
-      "created_at": "2026-12-25T03:16:08.641Z"
+      "content_hash": "2a4158c142e8b1af85f44a2969b3f6a5e610341780f06a7336469b9997f56d28",
+      "created_at": "2026-12-28T01:32:32.348Z"
     },
     "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-learnings-core-invariants",
@@ -26606,8 +26606,8 @@
       "title": "Technical Construction Intelligence: oxc-project-oxc-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oxc-project-oxc-learnings-technical-construction-intelligence-oxc-project-oxc-le.md",
       "repository": "oxc-project-oxc-learnings",
-      "content_hash": "389fd98f8ee4eaf8bb7c9a0850d9d4f94f8f136522f8278c3f22e894c48a4e23",
-      "created_at": "2026-12-25T03:16:20.445Z"
+      "content_hash": "23b23b26aacf50e115694be5bc3ca264a0b518a0312929d25e4dcc3ab3c1dd0d",
+      "created_at": "2026-12-28T01:32:41.867Z"
     },
     "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-core-invariants",

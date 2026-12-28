@@ -77,8 +77,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-28T01:12:41.389Z",
-    "lastVerified": "2026-12-28T01:12:41.389Z",
+    "lastChecked": "2026-12-28T01:32:38.538Z",
+    "lastVerified": "2026-12-28T01:32:38.538Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -276,12 +276,12 @@
     "lastVerified": "2026-12-28T00:23:25.152Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "NucleoidAI/Nucleoid",
+    "name": "Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T00:23:31.589Z",
-    "lastVerified": "2026-12-28T00:23:31.589Z",
+    "lastChecked": "2026-12-28T01:32:38.529Z",
+    "lastVerified": "2026-12-28T01:32:38.529Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -290,7 +290,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "14112372"
   },
   "lapce-lapce": {
     "name": "lapce/lapce",
@@ -494,9 +495,9 @@
   "qdrant-qdrant": {
     "name": "qdrant",
     "officialUrl": "https://github.com/qdrant/qdrant",
-    "lastChecked": "2026-12-26T09:49:18.142Z",
+    "lastChecked": "2026-12-28T01:32:36.029Z",
     "revisionIdentifier": "59dc45d1",
-    "lastVerified": "2026-12-26T09:49:18.142Z"
+    "lastVerified": "2026-12-28T01:32:36.029Z"
   },
   "iii-hq-iii": {
     "name": "iii",
@@ -549,9 +550,9 @@
   "defguard-defguard": {
     "name": "defguard",
     "officialUrl": "https://github.com/DefGuard/defguard",
-    "lastChecked": "2026-12-27T16:56:18.384Z",
+    "lastChecked": "2026-12-28T01:32:33.965Z",
     "revisionIdentifier": "c95311cb",
-    "lastVerified": "2026-12-27T16:56:18.384Z"
+    "lastVerified": "2026-12-28T01:32:33.965Z"
   },
   "topoteretes-cognee": {
     "name": "cognee",
@@ -1265,9 +1266,9 @@
   "nats-io-nats-server": {
     "name": "nats-server",
     "officialUrl": "https://github.com/nats-io/nats-server",
-    "lastChecked": "2026-12-26T14:36:03.475Z",
+    "lastChecked": "2026-12-28T01:32:31.407Z",
     "revisionIdentifier": "16441874",
-    "lastVerified": "2026-12-26T14:36:03.475Z"
+    "lastVerified": "2026-12-28T01:32:31.407Z"
   },
   "lunasec-io-lunasec": {
     "name": "lunasec",
@@ -7149,5 +7150,46 @@
     "lastChecked": "2026-12-28T01:12:31.668Z",
     "revisionIdentifier": "f95cdff4",
     "lastVerified": "2026-12-28T01:12:31.668Z"
+  },
+  "oxc-project-oxc": {
+    "name": "oxc-project/oxc",
+    "officialUrl": "https://github.com/oxc-project/oxc",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-28T01:32:29.037Z",
+    "lastVerified": "2026-12-28T01:32:29.037Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-oxc-project-oxc",
+    "contentHash": "2eb6f4192a87592fd923145ecb67e4fe65362f8055ce8bada99bcf4aa9c3ed35",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 20,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-speridlabs-iris-3b": {
+    "name": "speridlabs/iris-3b",
+    "officialUrl": "https://huggingface.co/speridlabs/iris-3b",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-28T01:32:26.127Z",
+    "lastVerified": "2026-12-28T01:32:26.127Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-speridlabs-iris-3b",
+    "contentHash": "80e31ef9f89ef50a7abd1b8e03b79456258f4e7cf2cf1b9b2fbb0604492a7a8d",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "codeeditapp-codeedit": {
+    "name": "CodeEdit",
+    "officialUrl": "https://github.com/CodeEditApp/CodeEdit",
+    "lastChecked": "2026-12-28T01:32:29.119Z",
+    "revisionIdentifier": "fa2aebd8",
+    "lastVerified": "2026-12-28T01:32:29.119Z"
   }
 }

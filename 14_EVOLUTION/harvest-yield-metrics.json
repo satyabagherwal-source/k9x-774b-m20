@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T01:12:35.160Z",
-  "total_cycles_completed": 20909,
-  "total_learnings_persisted": 20909,
-  "total_rules_promoted": 17535,
+  "last_updated": "2026-12-28T01:32:31.254Z",
+  "total_cycles_completed": 20911,
+  "total_learnings_persisted": 20911,
+  "total_rules_promoted": 17536,
   "history": [
-    {
-      "timestamp": "2026-12-26T23:35:10.163Z",
-      "repository": "matrixorigin/matrixone",
-      "learningId": "learn-github-matrixorigin-matrixone",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-26T23:49:01.895Z",
-      "repository": "Cloudflare/clef-flash",
-      "learningId": "learn-huggingface-cloudflare-clef-flash",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-27T00:04:59.884Z",
       "repository": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-28T01:12:35.160Z",
       "repository": "biomejs/biome",
       "learningId": "learn-github-biomejs-biome",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T01:32:27.567Z",
+      "repository": "speridlabs/iris-3b",
+      "learningId": "learn-huggingface-speridlabs-iris-3b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T01:32:31.254Z",
+      "repository": "oxc-project/oxc",
+      "learningId": "learn-github-oxc-project-oxc",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
