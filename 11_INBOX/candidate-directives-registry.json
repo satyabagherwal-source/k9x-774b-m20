@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T20:03:20.887Z",
+  "last_updated": "2026-12-28T20:17:50.454Z",
   "directives": [
     {
       "id": "CD-001",
@@ -193341,11 +193341,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-VT4G",
+      "id": "CD-YG6T",
       "directive_title": "message_edit, message_delete: Fix time limits under client clock skew.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-VT4G-message_edit-message_delete-fix-time-limits-under-client-clock-skew.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-YG6T-message_edit-message_delete-fix-time-limits-under-client-clock-skew.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-28",
@@ -194922,11 +194922,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-ZS6I",
+      "id": "CD-YEUX",
       "directive_title": "panels): show and drag the layer panel's scrollbars",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-ZS6I-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-YEUX-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-28",
@@ -199737,6 +199737,46 @@
       "source_repo": "typedb-typedb",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-8E8B34-relation-index-missing-players-added-by-.md",
+      "staged_date": "2026-12-28"
+    },
+    {
+      "id": "CD-Y8N5",
+      "directive_title": "skip unreadable files and null metadata instead of failing the scan",
+      "source_repo": "bridgecrewio/checkov",
+      "source_commit": "3def99d2",
+      "staged_file": "11_INBOX/candidate-directives/CD-Y8N5-skip-unreadable-files-and-null-metadata-instead-of-failing-the-scan.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-28",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-YCYM",
+      "directive_title": "general): skip unreadable files and null metadata instead of failing the scan",
+      "source_repo": "bridgecrewio-checkov-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-YCYM-general-skip-unreadable-files-and-null-metadata-instead-of-failing-the-scan.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-28",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-3A40BA",
+      "directive_title": "panels): show and drag the layer panel's scrollbars",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-3A40BA-panels-show-and-drag-the-layer-panel-s-s.md",
+      "staged_date": "2026-12-28"
+    },
+    {
+      "id": "CD-REV-A94AD9",
+      "directive_title": "message_edit, message_delete: Fix time limits under client clock skew.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A94AD9-message-edit-message-delete-fix-time-lim.md",
       "staged_date": "2026-12-28"
     }
   ]

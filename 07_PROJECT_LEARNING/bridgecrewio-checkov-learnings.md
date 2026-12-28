@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/bridgecrewio-checkov-learnings.md`  
 > **Source**: github ([https://github.com/bridgecrewio/checkov](https://github.com/bridgecrewio/checkov))  
-> **Source Version**: `abaf2cee`  
+> **Source Version**: `3def99d2`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T20:49:22.654Z  
+> **Timestamp**: 2026-12-28T20:17:38.379Z  
 > **Learning ID**: `learn-github-bridgecrewio-checkov`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bridgecrewio-checkov-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/bridgecrewio/checkov](https://github.com/bridgecrewio/checkov))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T20:49:22.444Z  
+> **Harvest Timestamp**: 2026-12-28T20:17:38.245Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Prevent cloud misconfigurations and find vulnerabilities during build-time in infrastructure as code, container images and open source packages with Checkov by Bridgecrew.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 9248 stars
+- **Stars / Engagement**: 9255 stars
 
 ---
 
@@ -955,42 +955,339 @@ check = SQSQueueEncryption()
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `abaf2cee` (2026-12-13)
-**Commit Message**: fix(terraform): CKV_GCP_26, CKV_GCP_74, CKV_GCP_76 only enforce on workload subnetworks (#7877)
+### Incident Patch 1: `3def99d2` (2026-12-28)
+**Commit Message**: fix(general): skip unreadable files and null metadata instead of failing the scan (#7932)
 
-* Adjusted subnetwork policies to better handle feature enablement for special purpose subnetworks
+fix(openapi,kubernetes): skip unreadable files and null metadata instead of failing the scan
 
-* Reverted to previous policy implementation by stating conditions that cannot meet the policy requirement. List of purposes what extended to current known at time. Added additional tests for_each structure testing.
+- openapi: catch OSError in parse_format so an unreadable file (e.g. a broken
+  symlink) is skipped with a warning instead of aborting the whole runner.
+- kubernetes: CKV_K8S_121 no longer crashes with AttributeError when a Pod's
+  metadata or spec is present but null.
 
-* Corrected issues with CKV_GCP_76. It was ignoring stack_type=IPV6_ONLY
-
-* Removed IPV6_ONLY network check from CKV_GCP_76
-
----------
-
-Co-authored-by: Joshua Brule <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Co-authored-by: talazuri <[REDACTED_EMAIL]>
 
 **File**: `checkov/version.py` (modified, +1/-1)
 ```diff
 @@ -1 +1 @@
--version = '3.4.16'
-+version = '3.4.17'
+-version = '3.4.19'
++version = '3.4.20'
 ```
 
 **File**: `kubernetes/requirements.txt` (modified, +1/-1)
 ```diff
 @@ -1 +1 @@
--checkov==3.4.16
-+checkov==3.4.17
+-checkov==3.4.19
++checkov==3.4.20
+```
+
+---
+
+### Incident Patch 2: `d9677a12` (2026-12-28)
+**Commit Message**: fix(general): skip unreadable files and null metadata instead of failing the scan (#7932)
+
+fix(openapi,kubernetes): skip unreadable files and null metadata instead of failing the scan
+
+- openapi: catch OSError in parse_format so an unreadable file (e.g. a broken
+  symlink) is skipped with a warning instead of aborting the whole runner.
+- kubernetes: CKV_K8S_121 no longer crashes with AttributeError when a Pod's
+  metadata or spec is present but null.
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Co-authored-by: talazuri <[REDACTED_EMAIL]>
+
+**File**: `checkov/kubernetes/checks/resource/k8s/PeerClientCertAuthTrue.py` (modified, +4/-2)
+```diff
+@@ -15,8 +15,10 @@ def __init__(self) -> None:
+         super().__init__(name=name, id=id, categories=categories, supported_entities=supported_kind)
+ 
+     def scan_spec_conf(self, conf: dict[str, Any]) -> CheckResult:
+-        if conf.get("metadata", {}).get("name") == "etcd":
+-            containers = conf.get("spec", {}).get("containers")
++        metadata = conf.get("metadata")
++        if isinstance(metadata, dict) and metadata.get("name") == "etcd":
++            spec = conf.get("spec")
++            containers = spec.get("containers") if isinstance(spec, dict) else None
+             if containers:
+                 for container in containers:
+                     if container.get("args") is not None:
+```
+
+**File**: `checkov/openapi/runner.py` (modified, +3/-0)
+```diff
+@@ -59,6 +59,9 @@ def parse_format(
+                 return parsed_file  # type:ignore[return-value]  # is_valid checks for being not empty
+         except ValueError:
+             logger.debug(f"Could not parse {f}, skipping file", exc_info=True)
++        except OSError:
++            # e.g. a broken symlink or a file without read permissions
++            logger.warning(f"Could not read {f}, skipping file", exc_info=True)
+         return None
+ 
+     def get_start_end_lines(
+```
+
+**File**: `tests/kubernetes/checks/example_PeerClientCertAuthTrue/PeerClientCertAuthTrue-NULL-FIELDS.yaml` (added, +15/-0)
+```diff
+@@ -0,0 +1,15 @@
++apiVersion: v1
++kind: Pod
++metadata:
++spec:
++  containers:
++    - name: "kuku1"
++      image: "b.gcr.io/kuar/etcd:2.2.0"
++      args:
++        - "--peer-client-cert-auth=false"
++---
++apiVersion: v1
++kind: Pod
++metadata:
++  name: etcd
++spec:
+```
+
+**File**: `tests/openapi/runner/test_runner.py` (modified, +19/-0)
+```diff
+@@ -1,4 +1,6 @@
+ import os
++import shutil
++import tempfile
+ import unittest
+ import json
+ 
+@@ -147,6 +149,23 @@ def test_runner_results_consistency(self) -> None:
+         json_sarif_report = Sarif(reports=[report], tool="test").json
+         self.assertEqual(len(json_sarif_report["runs"][0]["results"]), len(expected_report_dict["runs"][0]["results"]))
+ 
++    def test_runner_skips_broken_symlink(self) -> None:
++        current_dir = os.path.dirname(__file__)
++        valid_file_path = os.path.join(current_dir, "resources", "v2", "example.json")
++        with tempfile.TemporaryDirectory() as tmp_dir:
++            shutil.copy(valid_file_path, tmp_dir)
++            baseline = Runner().run(root_folder=tmp_dir, runner_filter=RunnerFilter(framework=["openapi"]))
++
++            os.symlink(os.path.join(tmp_dir, "does_not_exist.json"), os.path.join(tmp_dir, "broken.json"))
++            os.symlink(os.path.join(tmp_dir, "does_not_exist.yaml"), os.path.join(tmp_dir, "broken.yaml"))
++            report = Runner().run(root_folder=tmp_dir, runner_filter=RunnerFilter(framework=["openapi"]))
++
++        # the broken symlinks are skipped and the valid file is still scanned
++        self.assertGreater(len(baseline.failed_checks) + len(baseline.passed_checks), 0)
++        self.assertEqual(len(report.failed_checks), len(baseline.failed_checks))
++        self.assertEqual(len(report.passed_checks), len(baseline.passed_checks))
++        self.assertEqual(report.parsing_errors, [])
++
+ 
+ if __name__ == "__main__":
+     unittest.main()
+```
+
+---
+
+### Incident Patch 3: `3aec2a70` (2026-12-28)
+**Commit Message**: fix(kubernetes): prevent runner crashes on malformed or generateName manifests (#7918)
+
+* fix(kubernetes): prevent runner crashes on malformed or generateName manifests
+
+* chore(kubernetes): retrigger ci
+
+* fix(general): restore graph check registries after custom severity tests
+
+* test(general): retry sarif schema download on transient errors
+
+**File**: `checkov/kubernetes/checks/resource/k8s/DefaultServiceAccountBinding.py` (modified, +4/-3)
+```diff
+@@ -20,9 +20,10 @@ def __init__(self) -> None:
+     def scan_spec_conf(self, conf: dict[str, Any]) -> CheckResult:
+         if "subjects" in conf and isinstance(conf["subjects"], list):
+             for subject in conf["subjects"]:
+-                if subject["kind"] == "ServiceAccount":
+-                    if subject["name"] == "default":
+-                        return CheckResult.FAILED
++                if not isinstance(subject, dict):
++                    continue
++                if subject.get("kind") == "ServiceAccount" and subject.get("name") == "default":
++                    return CheckResult.FAILED
+         return CheckResult.PASSED
+ 
+ 
+```
+
+**File**: `checkov/kubernetes/graph_builder/local_graph.py` (modified, +6/-3)
+```diff
+@@ -156,13 +156,16 @@ def _extract_nested_resources_recursive(conf: Dict[str, Any], all_resources: Lis
+             return
+         if conf.get('kind') in SUPPORTED_POD_CONTAINERS_TYPES:
+             # means this is a Pod resource nested in a supported template container resource
+-            template[PARENT_RESOURCE_ID_KEY_NAME] = get_resource_id(conf)
+-            metadata = conf.get('metadata', {})
+-            if not metadata:
++            parent_resource_id = get_resource_id(conf)
++            metadata = conf.get('metadata')
++            if not parent_resource_id or not isinstance(metadata, dict):
+                 # resource does not contain all required fields and can not be associated with the pod
++                # (e.g. missing/invalid metadata, or only 'generateName' without 'name' and 'labels')
+                 all_resources.append(conf)
+                 return
+ 
++            template[PARENT_RESOURCE_ID_KEY_NAME] = parent_resource_id
++
+             parent_name = metadata.get('name', "")
+             template[PARENT_RESOURCE_KEY_NAME] = parent_name
+             if not template.get('kind'):
+```
+
+**File**: `checkov/kubernetes/kubernetes_utils.py` (modified, +4/-2)
+```diff
+@@ -88,7 +88,7 @@ def get_skipped_checks(entity_conf: dict[str, Any]) -> list[_SkippedCheck]:
+         return skipped
+     if "metadata" in entity_conf.keys():
+         metadata = entity_conf["metadata"]
+-    if metadata and "annotations" in metadata.keys() and metadata["annotations"] is not None:
++    if isinstance(metadata, dict) and "annotations" in metadata.keys() and metadata["annotations"] is not None:
+         if isinstance(metadata["annotations"], dict):
+             metadata["annotations"] = force_list(metadata["annotations"])
+         for annotation in metadata["annotations"]:
+@@ -238,7 +238,9 @@ def get_resource_id(resource: dict[str, Any] | None) -> str | None:
+         return None
+ 
+     resource_type = resource.get("kind", DEFAULT_NESTED_RESOURCE_TYPE)
+-    metadata = resource.get("metadata") or {}
++    metadata = resource.get("metadata")
++    if not isinstance(metadata, dict):
++        return None
+     namespace = metadata.get("namespace", "default")
+     name = metadata.get("name")
+     if name:
+```
+
+**File**: `tests/common/output/test_sarif_report.py` (modified, +14/-4)
+```diff
+@@ -1,10 +1,12 @@
+ from __future__ import annotations
+ 
++import time
+ import unittest
+ import json
+ from typing import Any
+ 
+ import jsonschema
++import urllib.error
+ import urllib.request
+ 
+ from checkov.common.models.enums import CheckResult
+@@ -396,10 +398,18 @@ def test_non_url_guideline_link(self):
+         )
+ 
+ 
+-def get_sarif_schema() -> dict[str, Any]:
+-    file_name, headers = urllib.request.urlretrieve(
+-        "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/main/sarif-2.1/schema/sarif-schema-2.1.0.json"
+-    )
++def get_sarif_schema(attempts: int = 3) -> dict[str, Any]:
++    # retry the download to survive transient network errors (e.g. HTTP 503)
++    for attempt in range(1, attempts + 1):
++        try:
++            file_name, headers = urllib.request.urlretrieve(
++                "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/main/sarif-2.1/schema/sarif-schema-2.1.0.json"
++            )
++            break
++        except (urllib.error.URLError, ConnectionError, TimeoutError):
++            if attempt == attempts:
++                raise
++            time.sleep(2 ** attempt)
+     with open(file_name, "r") as file:
+         schema = json.load(file)
+     return schema
+```
+
+**File**: `tests/kubernetes/checks/example_DefaultServiceAccountBinding/DefaultServiceAccountBinding-PASSED.yaml` (modified, +15/-1)
+```diff
+@@ -61,4 +61,18 @@ subjects:
+ roleRef:
+   kind: ClusterRole
+   name: secret-reader
+-  apiGroup: rbac.authorization.k8s.io
+\ No newline at end of file
++  apiGroup: rbac.authorization.k8s.io
++---
++apiVersion: rbac.authorization.k8s.io/v1
++# ServiceAccount subject without a name (e.g. a template filled in at runtime) should not crash the check
++kind: RoleBinding
++metadata:
++  name: read-pods-templated
++  namespace: whoa
++subjects:
++  - kind: ServiceAccount
++    namespace: whoa
++roleRef:
++  kind: Role
++  name: pod-reader
++  apiGroup: rbac.authorization.k8s.io
+```
+
+**File**: `tests/kubernetes/checks/test_DefaultServiceAccountBinding.py` (modified, +1/-1)
+```diff
+@@ -16,7 +16,7 @@ def test_summary(self):
+         report = runner.run(root_folder=test_files_dir,runner_filter=RunnerFilter(checks=[check.id]))
+         summary = report.get_summary()
+ 
+-        self.assertEqual(summary['passed'], 3)
++        self.assertEqual(summary['passed'], 4)
+         self.assertEqual(summary['failed'], 2)
+         self.assertEqual(summary['skipped'], 0)
+         self.assertEqual(summary['parsing_errors'], 0)
+```
+
+**File**: `tests/kubernetes/graph/resources/faulty_resources/deployment_string_metadata.yaml` (added, +16/-0)
+```diff
+@@ -0,0 +1,16 @@
++apiVersion: apps/v1
++kind: Deployment
++metadata:
++  name:my-deployment  # missing space after colon, metadata is parsed as a string
++spec:
++  selector:
++    matchLabels:
++      app: myapp
++  template:
++    metadata:
++      labels:
++        app: myapp
++    spec:
++      containers:
++      - name: podName
++        image: nginx
+```
+
+**File**: `tests/kubernetes/graph/resources/faulty_resources/job_generate_name.yaml` (added, +15/-0)
+```diff
+@@ -0,0 +1,15 @@
++apiVersion: batch/v1
++kind: Job
++metadata:
++  generateName: my-job-
++  namespace: default
++spec:
++  template:
++    metadata:
++      labels:
++        app: my-job
++    spec:
++      containers:
++      - name: runner
++        image: nginx
++      restartPolicy: Never
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #8035** (2026-12-24): chore(general): check CodeQL results locally and disable danger-check (@AdamDev)
 - **PR #7955** (closed): CKV_AZURE_80: Deprecate dotnet v8 and v9, added v11 (@l33tCod-er)
+- **PR #7932** (2026-12-28): fix(general): skip unreadable files and null metadata instead of failing the scan (@itrocki)
+- **PR #7918** (2026-12-28): fix(kubernetes): prevent runner crashes on malformed or generateName manifests (@omriyoffe-panw)
 - **PR #7910** (closed): fix(terraform): check privileged instead of privilege in CKV_AWS_334 (@cvas22)
 - **PR #7897** (2026-12-02): chore(general): Update runners (@Saarett)
-- **PR #7890** (2026-12-01): feat(terraform): add Vertex AI Workbench instance checks (@omriyoffe-panw)
-- **PR #7889** (2026-12-01): feat(terraform): add GCP Cloud SQL database flag checks (@omriyoffe-panw)
 
 ---
 
@@ -1010,28 +1307,32 @@ Co-authored-by: Joshua Brule <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. terraform): CKV_GCP_26, CKV_GCP_74, CKV_GCP_76 only enforce on workload subnetwo
+## X. general): skip unreadable files and null metadata instead of failing the scan
 
 **RULE**:
-When implementing operations in `checkov/version.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in bridgecrewio/checkov. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `checkov/kubernetes/checks/resource/k8s/PeerClientCertAuthTrue.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in bridgecrewio/checkov. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `abaf2cee`: terraform): CKV_GCP_26, CKV_GCP_74, CKV_GCP_76 only enforce on workload subnetworks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d9677a12`: general): skip unreadable files and null metadata instead of failing the scan. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `checkov/version.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `checkov/kubernetes/checks/resource/k8s/PeerClientCertAuthTrue.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-version = '3.4.17'
+        metadata = conf.get("metadata")
+        if isinstance(metadata, dict) and metadata.get("name") == "etcd":
+            spec = conf.get("spec")
+            containers = spec.get("containers") if isinstance(spec, dict) else None
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-version = '3.4.16'
+        if conf.get("metadata", {}).get("name") == "etcd":
+            containers = conf.get("spec", {}).get("containers")
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `abaf2cee` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d9677a12` are properly handled with clean fallback behavior.

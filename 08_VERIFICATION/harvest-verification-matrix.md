@@ -22428,3 +22428,4 @@
 | `CYCLE-20261228-FGGO` | `2026-12-28T20:03:04.344Z` | `meshery/meshery` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16310` | Yes (`88df7144...`) |
 | `CYCLE-20261228-FJ5Z` | `2026-12-28T20:03:07.847Z` | `typedb/typedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16311` | Yes (`988c211c...`) |
 | `CYCLE-20261228-FL6R` | `2026-12-28T20:03:10.467Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16312` | Yes (`7ba8c54f...`) |
+| `CYCLE-20261228-Y8C6` | `2026-12-28T20:17:40.278Z` | `bridgecrewio/checkov` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16313` | Yes (`9a8b0e6f...`) |

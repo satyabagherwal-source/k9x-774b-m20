@@ -59,8 +59,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-28T19:19:32.762Z",
-    "lastVerified": "2026-12-28T19:19:32.762Z",
+    "lastChecked": "2026-12-28T20:17:41.782Z",
+    "lastVerified": "2026-12-28T20:17:41.782Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -77,8 +77,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-28T20:03:15.080Z",
-    "lastVerified": "2026-12-28T20:03:15.080Z",
+    "lastChecked": "2026-12-28T20:17:44.492Z",
+    "lastVerified": "2026-12-28T20:17:44.492Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -517,9 +517,9 @@
   "hashicorp-boundary": {
     "name": "boundary",
     "officialUrl": "https://github.com/hashicorp/boundary",
-    "lastChecked": "2026-12-28T09:36:05.822Z",
+    "lastChecked": "2026-12-28T20:17:36.360Z",
     "revisionIdentifier": "eeb38a1a",
-    "lastVerified": "2026-12-28T09:36:05.822Z"
+    "lastVerified": "2026-12-28T20:17:36.360Z"
   },
   "qdrant-qdrant": {
     "name": "qdrant",
@@ -2053,9 +2053,9 @@
   "sayanarijit-xplr": {
     "name": "xplr",
     "officialUrl": "https://github.com/sayanarijit/xplr",
-    "lastChecked": "2026-12-26T18:37:24.556Z",
+    "lastChecked": "2026-12-28T20:17:26.372Z",
     "revisionIdentifier": "e91f74b1",
-    "lastVerified": "2026-12-26T18:37:24.556Z"
+    "lastVerified": "2026-12-28T20:17:26.372Z"
   },
   "hf-taichuai-zdtaichu5.0-9b": {
     "name": "TaichuAI/ZDTaichu5.0-9B",
@@ -4095,9 +4095,9 @@
   "qovery-replibyte": {
     "name": "Replibyte",
     "officialUrl": "https://github.com/Qovery/Replibyte",
-    "lastChecked": "2026-12-27T04:11:17.512Z",
+    "lastChecked": "2026-12-28T20:17:38.885Z",
     "revisionIdentifier": "5504db91",
-    "lastVerified": "2026-12-27T04:11:17.512Z"
+    "lastVerified": "2026-12-28T20:17:38.885Z"
   },
   "kucherenko-jscpd": {
     "name": "kucherenko/jscpd",
@@ -4766,11 +4766,21 @@
     "lastVerified": "2026-12-27T07:07:26.392Z"
   },
   "bridgecrewio-checkov": {
-    "name": "checkov",
+    "name": "bridgecrewio/checkov",
     "officialUrl": "https://github.com/bridgecrewio/checkov",
-    "lastChecked": "2026-12-27T07:07:28.916Z",
-    "revisionIdentifier": "abaf2cee",
-    "lastVerified": "2026-12-27T07:07:28.916Z"
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-28T20:17:38.245Z",
+    "lastVerified": "2026-12-28T20:17:38.245Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-bridgecrewio-checkov",
+    "contentHash": "9a8b0e6fcd0d59324f3e3e1c39d5c2376a55f9c1ffb22b6637ba85f6c945affe",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 5,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "etcd-io-etcd": {
     "name": "etcd",
@@ -9033,5 +9043,19 @@
     "lastChecked": "2026-12-28T20:02:54.498Z",
     "revisionIdentifier": "573bcae6",
     "lastVerified": "2026-12-28T20:02:54.498Z"
+  },
+  "pas7-studio-nextjs-sitemap-hreflang": {
+    "name": "nextjs-sitemap-hreflang",
+    "officialUrl": "https://github.com/pas7-studio/nextjs-sitemap-hreflang",
+    "lastChecked": "2026-12-28T20:17:28.880Z",
+    "revisionIdentifier": "1faa101f3b",
+    "lastVerified": "2026-12-28T20:17:28.880Z"
+  },
+  "dimillian-redditos": {
+    "name": "RedditOS",
+    "officialUrl": "https://github.com/Dimillian/RedditOS",
+    "lastChecked": "2026-12-28T20:17:31.383Z",
+    "revisionIdentifier": "525cd241",
+    "lastVerified": "2026-12-28T20:17:31.383Z"
   }
 }

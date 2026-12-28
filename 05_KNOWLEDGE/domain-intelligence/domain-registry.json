@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T20:03:21.313Z",
+  "last_updated": "2026-12-28T20:17:50.829Z",
   "total_records": 4945,
   "domains": {
     "A": {
@@ -10760,8 +10760,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "21c668c169a372bdfbf16c6c9b677a2f853ed9cecb3ac0e1b667d4418965eac2",
-      "created_at": "2026-12-28T19:19:48.490Z"
+      "content_hash": "502c49122f066181380914203f4bd56cdc004841bbca766b5e52518b857f083d",
+      "created_at": "2026-12-28T20:17:50.829Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -11147,8 +11147,8 @@
       "title": "Technical Construction Intelligence: bridgecrewio/checkov Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-bridgecrewio-checkov-technical-construction-intelligence-bridgecrewio-checkov-co.md",
       "repository": "bridgecrewio/checkov",
-      "content_hash": "67a4a806874c743afb429414c6a448b041f63ba5fb3352c5ce1d97d73ea5a085",
-      "created_at": "2026-12-25T20:49:25.143Z"
+      "content_hash": "abcb749bbfee96a0214008a1839054b993a8154ff4cef09bb08995df63dfb45a",
+      "created_at": "2026-12-28T20:17:41.037Z"
     },
     "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
@@ -11225,8 +11225,8 @@
       "title": "Technical Construction Intelligence: bridgecrewio-checkov-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-bridgecrewio-checkov-learnings-technical-construction-intelligence-bridgecrewio-.md",
       "repository": "bridgecrewio-checkov-learnings",
-      "content_hash": "c32087ec5323f8ed51eb4af24bb9f3bc393c7a3a4bc196a094462bc9157434c6",
-      "created_at": "2026-12-25T20:49:33.945Z"
+      "content_hash": "5fa19bca70f9630b084109e9f6eb91542df0c95f47d67ff366d09b1f8097440d",
+      "created_at": "2026-12-28T20:17:46.624Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ista-daslab-qwen3-8-27b-gsq-rco-gguf-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ista-daslab-qwen3-8-27b-gsq-rco-gguf-core-invari",
@@ -86041,8 +86041,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "f329ab3af4a3a4b2bdad0ca0ab8d9a77702be3a0d6c564f52e088762d4f9128b",
-      "created_at": "2026-12-28T19:50:53.533Z"
+      "content_hash": "b5851e5bc12fd26b6b112e10e958874765f423877507d42a102283994080b94c",
+      "created_at": "2026-12-28T20:17:49.089Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",

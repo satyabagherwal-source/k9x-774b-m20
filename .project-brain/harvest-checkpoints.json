@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-28T20:03:10.482Z",
+  "last_updated": "2026-12-28T20:17:40.295Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7791,14 +7791,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-bridgecrewio-checkov",
-      "content_hash": "2f3e3f54865608398b4de463754dbd7db29679172ef3dcbb9194ffd755757dea",
-      "verified_at": "2026-12-25T20:49:24.168Z",
+      "content_hash": "9a8b0e6fcd0d59324f3e3e1c39d5c2376a55f9c1ffb22b6637ba85f6c945affe",
+      "verified_at": "2026-12-28T20:17:40.294Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T20:49:24.168Z"
+      "last_updated": "2026-12-28T20:17:40.294Z"
     },
     "apache/zookeeper": {
       "repository": "apache/zookeeper",

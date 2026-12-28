@@ -5113,10 +5113,10 @@
     "repository": "bridgecrewio/checkov",
     "platform": "github",
     "sourceUrl": "https://github.com/bridgecrewio/checkov",
-    "sourceVersion": "abaf2cee",
+    "sourceVersion": "3def99d2",
     "license": "Apache-2.0",
-    "contentHash": "2f3e3f54865608398b4de463754dbd7db29679172ef3dcbb9194ffd755757dea",
-    "lastHarvestedAt": "2026-12-25T20:49:24.157Z",
+    "contentHash": "9a8b0e6fcd0d59324f3e3e1c39d5c2376a55f9c1ffb22b6637ba85f6c945affe",
+    "lastHarvestedAt": "2026-12-28T20:17:40.285Z",
     "learningId": "learn-github-bridgecrewio-checkov"
   },
   "apache-zookeeper": {

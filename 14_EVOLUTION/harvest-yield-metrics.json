@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T20:03:10.478Z",
-  "total_cycles_completed": 21035,
-  "total_learnings_persisted": 21035,
-  "total_rules_promoted": 17640,
+  "last_updated": "2026-12-28T20:17:40.291Z",
+  "total_cycles_completed": 21036,
+  "total_learnings_persisted": 21036,
+  "total_rules_promoted": 17641,
   "history": [
-    {
-      "timestamp": "2026-12-27T17:14:42.417Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-27T17:42:31.807Z",
       "repository": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-28T20:03:10.478Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T20:17:40.291Z",
+      "repository": "bridgecrewio/checkov",
+      "learningId": "learn-github-bridgecrewio-checkov",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

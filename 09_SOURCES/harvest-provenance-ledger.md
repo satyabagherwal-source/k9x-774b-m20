@@ -22461,3 +22461,4 @@ Every entry in this ledger must capture:
 | `learn-github-meshery-meshery` | `https://github.com/meshery/meshery` | `37244ccb` | Multi-dimensional audit evidence | 2026-12-28T20:03:04.349Z |
 | `learn-github-typedb-typedb` | `https://github.com/typedb/typedb` | `98cf0944` | Multi-dimensional audit evidence | 2026-12-28T20:03:07.852Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `10644a93` | Multi-dimensional audit evidence | 2026-12-28T20:03:10.472Z |
+| `learn-github-bridgecrewio-checkov` | `https://github.com/bridgecrewio/checkov` | `3def99d2` | Multi-dimensional audit evidence | 2026-12-28T20:17:40.285Z |
