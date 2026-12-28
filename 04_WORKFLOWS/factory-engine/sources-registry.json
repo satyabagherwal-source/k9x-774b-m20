@@ -77,8 +77,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-28T16:57:19.015Z",
-    "lastVerified": "2026-12-28T16:57:19.015Z",
+    "lastChecked": "2026-12-28T17:16:29.804Z",
+    "lastVerified": "2026-12-28T17:16:29.804Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -151,14 +151,14 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T15:53:44.815Z",
-    "lastVerified": "2026-12-28T15:53:44.815Z",
+    "lastChecked": "2026-12-28T17:16:22.942Z",
+    "lastVerified": "2026-12-28T17:16:22.942Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
-    "contentHash": "c4581951552ea2683c9e7b7b482da50882dd2b2ac12049a01973656df1dd5c3d",
+    "contentHash": "5b7971cb8bd750b39122d980e4d4a9de97590ffe1017c0a774ae04029c0fdc7a",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1224,9 +1224,9 @@
   "ajeetdsouza-zoxide": {
     "name": "zoxide",
     "officialUrl": "https://github.com/ajeetdsouza/zoxide",
-    "lastChecked": "2026-12-26T14:18:42.321Z",
+    "lastChecked": "2026-12-28T17:16:03.924Z",
     "revisionIdentifier": "155acd3c",
-    "lastVerified": "2026-12-26T14:18:42.321Z"
+    "lastVerified": "2026-12-28T17:16:03.924Z"
   },
   "hf-nvidia-nemotron-3-diarization": {
     "name": "nvidia/Nemotron-3-Diarization",
@@ -1833,9 +1833,9 @@
   "tailscale-tailscale": {
     "name": "tailscale",
     "officialUrl": "https://github.com/tailscale/tailscale",
-    "lastChecked": "2026-12-28T06:06:36.193Z",
+    "lastChecked": "2026-12-28T17:16:14.078Z",
     "revisionIdentifier": "b3c6c817",
-    "lastVerified": "2026-12-28T06:06:36.193Z"
+    "lastVerified": "2026-12-28T17:16:14.078Z"
   },
   "oceanbase-oceanbase": {
     "name": "oceanbase",
@@ -3399,9 +3399,9 @@
   "dingodb-dingo": {
     "name": "dingo",
     "officialUrl": "https://github.com/dingodb/dingo",
-    "lastChecked": "2026-12-27T01:20:51.200Z",
+    "lastChecked": "2026-12-28T17:16:16.547Z",
     "revisionIdentifier": "bb96a741",
-    "lastVerified": "2026-12-27T01:20:51.200Z"
+    "lastVerified": "2026-12-28T17:16:16.547Z"
   },
   "fujiapple852-trippy": {
     "name": "trippy",
@@ -4063,9 +4063,9 @@
   "vinceanalytics-vince": {
     "name": "vince",
     "officialUrl": "https://github.com/vinceanalytics/vince",
-    "lastChecked": "2026-12-27T04:25:16.214Z",
+    "lastChecked": "2026-12-28T17:16:11.417Z",
     "revisionIdentifier": "fc06f7a2",
-    "lastVerified": "2026-12-27T04:25:16.214Z"
+    "lastVerified": "2026-12-28T17:16:11.417Z"
   },
   "skyzh-mini-lsm": {
     "name": "mini-lsm",
@@ -8735,5 +8735,19 @@
     "lastChecked": "2026-12-28T16:57:09.294Z",
     "revisionIdentifier": "a67a3e2a",
     "lastVerified": "2026-12-28T16:57:09.294Z"
+  },
+  "crawlseo-crawlseo": {
+    "name": "crawlseo",
+    "officialUrl": "https://github.com/crawlseo/crawlseo",
+    "lastChecked": "2026-12-28T17:16:06.565Z",
+    "revisionIdentifier": "7f069489",
+    "lastVerified": "2026-12-28T17:16:06.565Z"
+  },
+  "sventiigi-whatsnewkit": {
+    "name": "WhatsNewKit",
+    "officialUrl": "https://github.com/SvenTiigi/WhatsNewKit",
+    "lastChecked": "2026-12-28T17:16:08.852Z",
+    "revisionIdentifier": "6157c77e",
+    "lastVerified": "2026-12-28T17:16:08.852Z"
   }
 }

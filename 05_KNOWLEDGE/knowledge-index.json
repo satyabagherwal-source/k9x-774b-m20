@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-28T16:57:32.529Z",
+  "last_updated": "2026-12-28T17:16:40.213Z",
   "total_verified_learnings": 9432,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42005,
+  "total_items": 42008,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112130,10 +112130,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-dathere-qsv-content-information-intelligence-dathere-qsv-core-invariants.md",
       "title": "Content & Information Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "1300ae47",
-      "content_hash": "dc77e19f02b598bfac1df0e9059a264cb688b0908bdff7ea9f7b88f0b113606d",
+      "source_version": "5e0ab852",
+      "content_hash": "9db935358ae73a58eb41ab6e144f52a7209a3a1798ec0d2bb14f91ba47267e85",
       "domain_letter": "I",
-      "persisted_at": "2026-12-02T15:08:33.614Z"
+      "persisted_at": "2026-12-28T17:16:26.360Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dathere-qsv": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dathere-qsv",
@@ -112142,10 +112142,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "76f616f7",
-      "content_hash": "4a64789ced3dc293422d52720e5ebd1dea4c49d4f8f62eb4a563ebeae5dc32d9",
+      "source_version": "5e0ab852",
+      "content_hash": "cc5bba301ca6a6acf0599287462e9c2c4a3506b110bb07e0f9ab2447b84f5575",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T15:53:47.927Z"
+      "persisted_at": "2026-12-28T17:16:26.802Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -112167,9 +112167,9 @@
       "title": "Content & Information Intelligence: dathere-qsv-learnings Core Invariants",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "1fcb63557f8a1b36c042776cbc774b7e0d287e6218372e7b5509498819ccc32c",
+      "content_hash": "fbf4f7a85339b91f296921616e3e2b46809f896fc7e88e7fde73faaa86319647",
       "domain_letter": "I",
-      "persisted_at": "2026-12-02T15:08:41.482Z"
+      "persisted_at": "2026-12-28T17:16:34.655Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dathere-qsv-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dathere-qsv-learnings",
@@ -112179,9 +112179,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dathere-qsv-learnings",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "da757f27ee9410fefefcbdebd705a9243e41e9543aaa9ecb4d36eaa431e3eb5d",
+      "content_hash": "5807306ce16d74046ca78b2f4a6eea1a7e712032920f495510bc4d2729d5c266",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T15:53:56.112Z"
+      "persisted_at": "2026-12-28T17:16:35.104Z"
     },
     "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels": {
       "item_id": "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels",
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "d1aabf6a0982a8edb6de798b00be20f8f69537b183c0f1bd2041ebcfa18ac2c6",
+      "content_hash": "977a73c095db57df3e0366aaff8a7fdf2f7c00633bc1324225ad893c7767ac76",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T16:57:32.017Z"
+      "persisted_at": "2026-12-28T17:16:39.760Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "419efc72d4bb88712e6439a450d25b1111d220e0cc37e6a429834d172cb9f16b",
+      "content_hash": "9719f0a4b75bd5df926f8cd77834d495ef5125d0aa0bebd777aaf439299297c3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T16:57:32.529Z"
+      "persisted_at": "2026-12-28T17:16:40.213Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "61382bd918eb1683eb2cfb229ad1f65a0e73dcf0f8ecfa67013feb27a82ec08d",
+      "content_hash": "4f4a21557ba82ae16f1a74ddb77d9fbf7dc311457c54fee85b7bde2e9065b593",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T16:57:29.776Z"
+      "persisted_at": "2026-12-28T17:16:37.956Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -224868,8 +224868,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "76f616f7",
-      "content_hash": "c4581951552ea2683c9e7b7b482da50882dd2b2ac12049a01973656df1dd5c3d",
+      "source_version": "5e0ab852",
+      "content_hash": "5b7971cb8bd750b39122d980e4d4a9de97590ffe1017c0a774ae04029c0fdc7a",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -225537,6 +225537,11 @@
           "number": 16289,
           "title": "search,searchset): write output for an indexed CSV with no data rows",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16295,
+          "title": "warn about dead and no-op rules in `validate schema`; bump jsonschema",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225544,7 +225549,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T15:53:46.380Z",
+      "verified_at": "2026-12-28T17:16:24.657Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -571201,9 +571206,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "f7280e76d71cbebf05daecf8c2d89ff283ca29b56a7f901c8f9aae18e770df36",
+      "content_hash": "1d5ee03cce30aefa0c8a25fb4f318cea02f34154198d4290631b249af9e0113e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T16:57:29.226Z"
+      "persisted_at": "2026-12-28T17:16:37.499Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -583370,13 +583375,13 @@
       "item_id": "candidate_directive-message_edit-message_delete-fix-time-limits-under-client-clock-skew",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-SU9V-message_edit-message_delete-fix-time-limits-under-client-clock-skew.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-HFXU-message_edit-message_delete-fix-time-limits-under-client-clock-skew.md",
       "title": "message_edit, message_delete: Fix time limits under client clock skew.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "8ea266bbafa21af2db0f31685dec28f21d681258305d014f3f7936f39f4827e0",
+      "content_hash": "b4dbea03b0f6c1485e5a30e0154d9ebfbb669294a7af9e8ccc044c3713d5db3c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T16:57:31.460Z"
+      "persisted_at": "2026-12-28T17:16:39.283Z"
     },
     "rule-16060": {
       "learning_id": "rule-16060",
@@ -585583,13 +585588,13 @@
       "item_id": "candidate_directive-panels-show-and-drag-the-layer-panel-s-scrollbars",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-SS4H-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-HE5Q-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
       "title": "panels): show and drag the layer panel's scrollbars",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "690bf779ae452487410d223d454b97d331967adf9b07d4bf92eb76c3e46d1fbc",
+      "content_hash": "87d4f7c6daac5862e6435edfcac4f3546ca9d5070873483079073bf3109edfd8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T16:57:28.674Z"
+      "persisted_at": "2026-12-28T17:16:36.975Z"
     },
     "rule-16117": {
       "learning_id": "rule-16117",
@@ -592145,6 +592150,44 @@
       "content_hash": "84c2e0257187723fc00bcd4a4eff79d2d343f709ab16a64f11946dbeefa3b421",
       "domain_letter": "K",
       "persisted_at": "2026-12-28T16:57:26.543Z"
+    },
+    "rule-16295": {
+      "learning_id": "rule-16295",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16295,
+      "title": "warn about dead and no-op rules in `validate schema`; bump jsonschema",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "5e0ab852",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T17:16:24.657Z"
+    },
+    "candidate_directive-warn-about-dead-and-no-op-rules-in-validate-schema-bump-jsonschema": {
+      "item_id": "candidate_directive-warn-about-dead-and-no-op-rules-in-validate-schema-bump-jsonschema",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-H5K7-warn-about-dead-and-no-op-rules-in-validate-schema-bump-jsonschema.md",
+      "title": "warn about dead and no-op rules in `validate schema`; bump jsonschema",
+      "repository": "dathere/qsv",
+      "source_version": "5e0ab852",
+      "content_hash": "692dea639b6f45e4377b70cc9b1dcaa07389ddfa881ec6ac0707fa6c09fb02d5",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-28T17:16:25.833Z"
+    },
+    "candidate_directive-validate-warn-about-dead-and-no-op-rules-in-validate-schema-bump-jsonschema": {
+      "item_id": "candidate_directive-validate-warn-about-dead-and-no-op-rules-in-validate-schema-bump-jsonschema",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HBYB-validate-warn-about-dead-and-no-op-rules-in-validate-schema-bump-jsonschema.md",
+      "title": "validate): warn about dead and no-op rules in `validate schema`; bump jsonschema",
+      "repository": "dathere-qsv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6c8b547c5555ac03744357913d82518e389dfe79dcbcb050052035eb2e3960d8",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-28T17:16:34.118Z"
     }
   },
   "ai-builder-brain": {

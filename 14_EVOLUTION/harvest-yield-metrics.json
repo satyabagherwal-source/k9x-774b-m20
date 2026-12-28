@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T16:57:04.565Z",
-  "total_cycles_completed": 21012,
-  "total_learnings_persisted": 21012,
-  "total_rules_promoted": 17620,
+  "last_updated": "2026-12-28T17:16:25.349Z",
+  "total_cycles_completed": 21013,
+  "total_learnings_persisted": 21013,
+  "total_rules_promoted": 17621,
   "history": [
-    {
-      "timestamp": "2026-12-27T12:18:04.971Z",
-      "repository": "openai-community/gpt2",
-      "learningId": "learn-huggingface-openai-community-gpt2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-27T12:41:00.040Z",
       "repository": "Qwen/Qwen3-VL-8B-Instruct",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-28T16:57:04.565Z",
       "repository": "KrisWuli006/k-graph-saas",
       "learningId": "learn-github-kriswuli006-k-graph-saas",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T17:16:25.349Z",
+      "repository": "dathere/qsv",
+      "learningId": "learn-github-dathere-qsv",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

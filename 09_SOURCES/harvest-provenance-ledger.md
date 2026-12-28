@@ -22436,3 +22436,4 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `c436dfa3` | Multi-dimensional audit evidence | 2026-12-28T16:34:37.763Z |
 | `learn-github-codewhale-hq-codewhale` | `https://github.com/Hmbown/Codewhale` | `431c4c6c` | Multi-dimensional audit evidence | 2026-12-28T16:34:52.368Z |
 | `learn-github-kriswuli006-k-graph-saas` | `https://github.com/KrisWuli006/k-graph-saas` | `e40a79ec` | Multi-dimensional audit evidence | 2026-12-28T16:57:04.555Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `5e0ab852` | Multi-dimensional audit evidence | 2026-12-28T17:16:25.342Z |

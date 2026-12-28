@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261225-GTH8",
-    "timestamp": "2026-12-25T18:49:08.156Z",
-    "repository": "jellyfin/Swiftfin",
-    "learningId": "learn-github-jellyfin-swiftfin",
-    "contentHash": "e544b4e1e07f7187d3409dc836d074f49f5196604189880b71016da37b4d2721",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261225-GX3X",
     "timestamp": "2026-12-25T18:49:12.861Z",
     "repository": "pulumi/pulumi",
@@ -7490,6 +7475,21 @@
     "repository": "KrisWuli006/k-graph-saas",
     "learningId": "learn-github-kriswuli006-k-graph-saas",
     "contentHash": "860f2664ffd289e4fbda0d65f97e10b75a70ad37c306e4c1d60f924948963252",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-H56G",
+    "timestamp": "2026-12-28T17:16:25.336Z",
+    "repository": "dathere/qsv",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "5b7971cb8bd750b39122d980e4d4a9de97590ffe1017c0a774ae04029c0fdc7a",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

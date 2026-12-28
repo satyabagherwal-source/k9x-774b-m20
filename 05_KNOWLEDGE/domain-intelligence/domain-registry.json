@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T16:57:32.017Z",
+  "last_updated": "2026-12-28T17:16:39.760Z",
   "total_records": 4939,
   "domains": {
     "A": {
@@ -10727,8 +10727,8 @@
       "title": "Content & Information Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-dathere-qsv-content-information-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "dc77e19f02b598bfac1df0e9059a264cb688b0908bdff7ea9f7b88f0b113606d",
-      "created_at": "2026-12-02T15:08:33.614Z"
+      "content_hash": "9db935358ae73a58eb41ab6e144f52a7209a3a1798ec0d2bb14f91ba47267e85",
+      "created_at": "2026-12-28T17:16:26.360Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -10745,8 +10745,8 @@
       "title": "Content & Information Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-dathere-qsv-learnings-content-information-intelligence-dathere-qsv-learnings-cor.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "1fcb63557f8a1b36c042776cbc774b7e0d287e6218372e7b5509498819ccc32c",
-      "created_at": "2026-12-02T15:08:41.482Z"
+      "content_hash": "fbf4f7a85339b91f296921616e3e2b46809f896fc7e88e7fde73faaa86319647",
+      "created_at": "2026-12-28T17:16:34.655Z"
     },
     "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -10754,8 +10754,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "d1aabf6a0982a8edb6de798b00be20f8f69537b183c0f1bd2041ebcfa18ac2c6",
-      "created_at": "2026-12-28T16:57:32.017Z"
+      "content_hash": "977a73c095db57df3e0366aaff8a7fdf2f7c00633bc1324225ad893c7767ac76",
+      "created_at": "2026-12-28T17:16:39.760Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -86035,8 +86035,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "f7280e76d71cbebf05daecf8c2d89ff283ca29b56a7f901c8f9aae18e770df36",
-      "created_at": "2026-12-28T16:57:29.226Z"
+      "content_hash": "1d5ee03cce30aefa0c8a25fb4f318cea02f34154198d4290631b249af9e0113e",
+      "created_at": "2026-12-28T17:16:37.499Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",

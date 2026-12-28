@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `76f616f7`  
+> **Source Version**: `5e0ab852`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-28T15:53:44.822Z  
+> **Timestamp**: 2026-12-28T17:16:23.113Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T15:53:44.815Z  
+> **Harvest Timestamp**: 2026-12-28T17:16:22.942Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2224,175 +2224,511 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `996f2146` (2026-12-28)
-**Commit Message**: fix(search,searchset): write output for an indexed CSV with no data rows (#5259)
+### Incident Patch 1: `5e0ab852` (2026-12-28)
+**Commit Message**: feat(validate): warn about dead and no-op rules in `validate schema`; bump jsonschema to 0.68 (#5262)
 
-* fix(search,searchset): write output for an indexed CSV with no data rows
+* feat(validate): `validate schema` warns about dead and no-op rules; bump jsonschema to 0.68
 
-With an index, the parallel path returned early when there were no rows, so
-it wrote no header row and no --json output, and gave exit code 0 instead of
-1 for no match. Use the sequential path then, as `stats` does.
+`validate schema` now warns about rules that no value can satisfy and rules
+that accept every value. The exit code stays 0, and --quiet turns it off.
+
+`schema` no longer writes "minLength": 0, which accepted every string.
+
+jsonschema 0.68 also makes `\b` and `\B` ASCII-only with the default regex
+engine, so rows can change between valid and invalid next to non-ASCII
+letters.
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-* docs(changelog): add PR number
+* fix(validate): lint nullable columns, schemas without a root type, and anyOf
+
+- A nullable column hid rules that reject every other value. Report that
+  only empty cells can satisfy it.
+- CSV rows are always objects, so say that no row can pass even if the
+  schema doesn't give the root a type.
+- Report an anyOf that accepts every value.
+- Test `\B` in patternProperties.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* docs(validate): clarify when only empty cells, or no rows, can pass
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ---------
 
-Co-authored-by: dayfarer <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
+Co-autho
 
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `CHANGELOG.md` (modified, +3/-0)
 ```diff
-@@ -93,6 +93,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
-   - `qsvdp` no longer tries to score queries, as it has no `scoresql` command. Every query cost three LLM calls for repairs that could never pass.
- - `apply operations currencytonum` no longer drops the sign of a negative amount when the `-` or `(` starts the cell, or is separated from the number by at most a currency symbol and spaces. In the default mode, `-$5.00`, `(£5)`, `$(5.00)` and `USD -$5.00` came out as `5.00` instead of `-5.00`; `--formatstr strict` was not affected. A bare `(5.00)` now becomes `-5.00` too. Other hyphens and parentheses, as in `pre-tax $5` and `(Refund) $5`, are still not treated as a sign ([#5254](https://github.com/dathere/qsv/pull/5254)).
- - `searchset --json` reports the real `total_matches` without `--flag`. It was always `0` unless `--flag` was also given. With an index, `--flag` and `--invert-match` together also reported `0`, and now give the same count as without an index ([#5257](https://github.com/dathere/qsv/pull/5257)).
-+- `search` and `searchset` on an indexed CSV with no data rows give the same output and exit code as without an index. They used to write nothing, not even the header row or the `--json` output, and return exit code 0 instead of 1 for no match ([#5259](https://github.com/dathere/qsv/pull/5259)).
- - `apply operations currencytonum` no longer inflates amounts with no digit before the decimal point. In the default mode, `$.50` came out as `50.00` instead of `0.50`; `--formatstr strict` was not affected. A `.` that is part of the currency symbol, as in `Rs.500` and `S/.50`, is still not treated as a decimal point ([#5256](https://github.com/dathere/qsv/pull/5256)).
- - `stats` cache fixes ([#5237](https://github.com/dathere/qsv/pull/5237)):
-   - `--output` naming the cached stats CSV by another path (`stats data.csv -o ./data.stats.csv`) no longer empties it. Later runs then returned nothing. With `--jsonl` or `--pretty-json`, that output is now an error, because the JSON would be served as cached stats. So is writing `--weight` stats over the unweighted cache, or the reverse.
+@@ -29,6 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - `excel --error-format formula|both` now works on ODS files. Their error cells used to be read as plain text, so the formula was never shown. This covers ODS files saved by LibreOffice (including its own codes such as `Err:502`) and by Excel. ODS formulas are shown without their `of:` namespace prefix (`#=1/0`, not `#=of:=1/0`) but keep ODS cell-reference syntax (`[.A1]`) ([#5174](https://github.com/dathere/qsv/pull/5174)).
+ - `stats --quantile-method approx` now works with `--weight`, which it used to reject. Weighted runs use Apache DataSketches' UDDSketch: about 250 KB per numeric column, error bounded relative to the value, and the same result for any `--jobs` value. On 20M rows it used ~29 MB instead of 1,250 MB, at about exact's speed, with ≤ 0.4% relative error. UDDSketch weights are whole numbers, so weights are scaled to fit a 10,000-row sample's median and estimated total weight. The sample is spread over the whole file if it's indexed. Weights that would overflow are an error before any output is written; weights too small for the scale are ignored with a warning that says how much of a column's weight they were, and fail the run if they are all of a column's weight (its quantiles would be blank). The OOM fallback's automatic switch to `approx` now covers weighted runs too ([#5189](https://github.com/dathere/qsv/pull/5189)).
+ - `--update-all` (all variants) updates the binary you ran and the other variants in its directory (`qsv`, `qsvlite`, `qsvdp`, `qsvmcp`, `qsvpy3NN`) from one download of the release zip, instead of one download per variant. It updates only prebuilt binaries for the same platform that are older than the latest release, reads each one's version by running it with `--version`, and leaves symlinks alone. A symlinked `qsv` resolves to the directory of the real binary. Variants that the platform's zip doesn't include are skipped. It asks once before downloading; add `-U` to skip the prompt. The zip's signature is verified before anything is extracted, and a variant that can't be replaced (e.g. a running `qsvmcp` on Windows) is reported without stopping the rest. Binaries from 30.0.0 or earlier don't have the flag, so when upgrading from them, run `qsv --update` once first, then `qsv --update-all` ([#5196](https://github.com/dathere/qsv/pull/5196)).
++- `validate schema` warns about rules that are valid but probably mistakes: ones no value can satisfy (a `minimum` above the `maximum`, or an `enum` whose values are all longer than `maxLength`), and ones that accept every value (`"minLength": 0`, `"pattern": ".*"`). It says so when they mean no row can pass, or only empty cells can. The exit code stays 0, and `--quiet` turns the warnings off ([#5262](https://github.com/dathere/qsv/pull/5262)).
+ 
+ ### Changed
+ 
+@@ -75,6 +76,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - `self_update` 1.4.0 ([changelog](https://github.com/jaemk/self_update/blob/master/CHANGELOG.md)): `--update` now refuses to download a release asset larger than 1 GiB, so a runaway or malicious response can't fill the disk. The server's `Content-Length` is checked before anything is written, and no more than 1 GiB is ever written. The largest prebuilt zip is ~450 MB as of 30.0.0. An oversized download fails with a message pointing to the GitHub releases page for a manual download ([#5195](https://github.com/dathere/qsv/pull/5195)).
+ - `qsv-stats` 0.59.0 ([release](https://github.com/dathere/qsv-stats/releases/tag/0.59.0)): `stats` tracks each column's text min/max and sort order faster, by comparing an 8-byte prefix first and copying short values inline, and numeric min/max uses a branch-free path. On 1M rows, `--everything` is about 3% faster (aarch64; x86 not measured); default runs are unchanged, since CSV parsing is the limit there. Output is byte-identical. A leading NaN no longer poisons a MinMax's bounds, which qsv already avoided by skipping NaN. The `csvs_convert` fork moves to 0.59 too, so qsv builds one copy ([#5215](https://github.com/dathere/qsv/pull/5215)).
+ - `scoresql --duckdb` now needs DuckDB 1.2 or later, as `describegpt` already did. Both now read CSVs with `strict_mode=false` ([#5258](https://github.com/dathere/qsv/pull/5258)).
++- `schema` no longer writes `"minLength": 0` for columns with empty values. It accepted every string, so what the schema allows is unchanged ([#5262](https://github.com/dathere/qsv/pull/5262)).
+ 
+ ### Deprecated
+ 
+@@ -105,6 +107,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - `validate` handles more JavaScript (ECMA 262) regex syntax in `pattern` and `patternProperties`, with `jsonschema` 0.67 ([release notes](https://github.com/Stranger6667/jsonschema/releases/tag/rust-v0.67.0), [#5236](https://github.com/dathere/qsv/pull/5236)):
+   - Schemas using `[^]` (any character), `[]` (no character) or
 ```
 
-**File**: `src/cmd/search.rs` (modified, +3/-1)
+**File**: `Cargo.lock` (modified, +87/-13)
 ```diff
-@@ -595,7 +595,9 @@ impl Args {
+@@ -2237,6 +2237,53 @@ version = "1.6.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "abd57806937c9cc163efc8ea3910e00a62e2aeb0b8119f1793a978088f8f6b04"
  
-         let idx_count = idx.count() as usize;
-         if idx_count == 0 {
--            return Ok(());
-+            // no rows to split into chunks - the sequential path still writes the
-+            // headers and --json output, and sets the exit code
-+            return self.sequential_search(&pattern, rconfig);
-         }
++[[package]]
++name = "diesel"
++version = "2.4.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "1ac315e5813dd853251e69c1606af087992f6018c73a9e9d19d3b75ff676d35e"
++dependencies = [
++ "diesel_derives",
++ "downcast-rs 2.0.2",
++ "jiff 1.1.1",
++ "serde_json",
++ "sqlstate",
++]
++
++[[package]]
++name = "diesel_attribute_parser"
++version = "0.1.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "de6c008369e0bc4e26f385874b8d1da517112b4ebe2f8e6b1e3331c781039d71"
++dependencies = [
++ "proc-macro2",
++ "quote",
++ "syn 3.0.12",
++]
++
++[[package]]
++name = "diesel_derives"
++version = "2.4.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "bc832d4506caa226aca5e05ac947428b5896643aa9105fa11ee1c716f2def476"
++dependencies = [
++ "diesel_attribute_parser",
++ "diesel_table_macro_syntax",
++ "dsl_auto_type",
++ "proc-macro2",
++ "quote",
++ "syn 3.0.12",
++]
++
++[[package]]
++name = "diesel_table_macro_syntax"
++version = "0.4.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "d05c7977b58892eda3f17d46fd57fb23e865d1e54f59b224a6cc09935013747c"
++dependencies = [
++ "syn 3.0.12",
++]
++
+ [[package]]
+ name = "digest"
+ version = "0.10.7"
+@@ -2355,6 +2402,26 @@ version = "1.2.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "75b325c5dbd37f80359721ad39aca5a29fb04c89279657cffdda8736d0c0b9d2"
  
-         let njobs = util::njobs(self.flag_jobs);
++[[package]]
++name = "downcast-rs"
++version = "2.0.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "117240f60069e65410b3ae1bb213295bd828f707b5bec6596a1afc8793ce0cbc"
++
++[[package]]
++name = "dsl_auto_type"
++version = "0.3.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "cc51ea5a4c1cfac05a51e51cdbb6a5471bbb88091fcb045a27ff13b38e9a3204"
++dependencies = [
++ "darling 0.24.1",
++ "either",
++ "heck",
++ "proc-macro2",
++ "quote",
++ "syn 3.0.12",
++]
++
+ [[package]]
+ name = "dummy"
+ version = "0.12.0"
+@@ -2422,10 +2489,11 @@ checksum = "0e9c71c2167ca323c882b99918929403426e2373ea17242ff5653e0d5e1058be"
+ 
+ [[package]]
+ name = "email_address"
+-version = "0.2.10"
++version = "0.3.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "5ab6bbd053d3cdc62ba3de82aae11530a97bbd5b3a572fbdbcd0f0e545e3ff21"
++checksum = "5ac312ad587ffc81c0295a636520aff8b16a5f925c2a9f6a6b2f40453c25b1bc"
+ dependencies = [
++ "diesel",
+  "serde",
+ ]
+ 
+@@ -4175,9 +4243,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "jsonschema"
+-version = "0.67.0"
++version = "0.68.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "061b5844292e0a0d04dd380535a212efb4bf30a8fc1bb08bbef2a91f2dd880fd"
++checksum = "0bde09721535a56a68031fd6ff75500413f23945ddc8b27f4581aa2d3c60bf58"
+ dependencies = [
+  "ahash",
+  "bytecount",
+@@ -4206,9 +4274,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "jsonschema-graph"
+-version = "0.67.0"
++version = "0.68.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "562c65aecec1eaa9953d8e7bda8d1c45a62f99a25604bd40d7fb25013c9f185d"
++checksum = "854a083fe3af81d6798a6daf1e1b9f531f72056e265554c95bd4da4b84c619f7"
+ dependencies = [
+  "ahash",
+  "jsonschema-value",
+@@ -4218,18 +4286,18 @@ dependencies = [
+ 
+ [[package]]
+ name = "jsonschema-regex"
+-version = "0.67.0"
++version = "0.68.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "5b5be83ca0dc377cc2faa38cfe82265c72a27fb84f520c86f0c3840624320b45"
++checksum = "0ebd53ca62dedb2970a7a9c09a3987ef9ea52f5974febbf3e62c17585e0fdc2f"
+ dependencies = [
+  "regex-syntax",
+ ]
+ 
+ [[package]]
+ name = "jsonschema-value"
+-version = "0.67.0"
++version = "0.68.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "19679c4dfd7c10a27432b8159b09c5ab068b16e3f4d345553923cf52b5faaec2"
++checksum = "6551a557d619e698c982358d9d40a5fd4e3fbe871ec3293fc4d17444e9476847"
+ dependencies = [
+  "ahash",
+  "bytecount",
+@@ -7717,9 +7785,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "referencing"
+-version = "0.67.0"
++version = "0.68.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "99d1575e5d3d1e095cf0ef4921d921074813f9599aa22ce3b2b9ed70a07d7c2d"
++checksum = "2623d13b3da649916a37e147e99adabca3e52770095f351474e2e00c6d60e2ec"
+ dependencies = [
+  "ahash",
+  "fluent-uri",
+@@ -8810,6 +8878,12 @@ dependencies = [
+  "syn 3.0.12",
+ ]
+ 
++[[package]]
++name = "sqlstate"
++version = "0.2.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "858cea190fe7555971c35a5eb336858f1bf962a2bd7ceb8704fb1759b36af2cd"
++
+ [[package]]
+ name = "stable_deref_trait"
+ version = "1.2.1"
+@@ -10125,7 +10199,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "38a91b4eaddff87b1cd1074985e3713da4af2c49742d1b356b2c01670a
 ```
 
-**File**: `src/cmd/searchset.rs` (modified, +3/-1)
+**File**: `Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -464,7 +464,9 @@ impl Args {
- 
-         let idx_count = idx.count() as usize;
-         if idx_count == 0 {
--            return Ok(());
-+            // no rows to split into chunks - the sequential path still writes the
-+            // headers and --json output, and sets the exit code
-+            return self.sequential_search(&pattern, rconfig, regex_labels);
-         }
- 
-         let njobs = util::njobs(self.flag_jobs);
+@@ -265,7 +265,7 @@ jaq-std = "3"
+ # not used directly: compiles in jiff's bundled tzdb so minijinja-contrib's datetime filters
+ # can fall back to it for zone names missing from the OS database (minijinja#1008)
+ jiff = { version = "0.2", features = ["tzdb-bundle-always"] }
+-jsonschema = { version = "0.67", features = [
++jsonschema = { version = "0.68", features = [
+     "idna",
+     "resolve-file",
+     "resolve-http",
 ```
 
-**File**: `tests/test_search.rs` (modified, +37/-0)
+**File**: `docs/help/validate.md` (modified, +8/-1)
 ```diff
-@@ -118,6 +118,43 @@ fn search_indexed_parallel_json() {
-     assert_eq!(got, expected);
- }
+@@ -178,6 +178,13 @@ JSON SCHEMA SCHEMA VALIDATION SUBMODE:
+ The schema is compiled with the same options as JSON Schema validation mode, so qsv's custom
+ "currency" format is recognized and the regex options apply.
  
-+#[test]
-+fn search_indexed_no_data_rows() {
-+    // regression: with an index, a CSV with only a header row returned early: no --json
-+    // array, no header row and exit code 0, unlike the same run without an index
-+    let wrk = Workdir::new("search_indexed_no_data_rows");
-+    wrk.create("data.csv", vec![svec!["h1", "h2"]]);
++It also warns about rules that are valid but probably mistakes. The exit code stays 0:  
++* rules that no value can satisfy, such as a minimum above the maximum, or an enum whose
++values are all longer than maxLength. If the column allows empty cells, only those
++can pass. If it doesn't and the column is required, no row can pass.
++* rules that accept every value, such as "minLength": 0 or "pattern": ".*".
++Use --quiet to turn these warnings off.
 +
-+    let run = |extra: &[&str]| {
-+        let mut cmd = wrk.command("search");
-+        cmd.args(["^foo", "data.csv", "--jobs", "4"]).args(extra);
-+        let o = wrk.output(&mut cmd);
-+        (
-+            o.status.code(),
-+            String::from_utf8(o.stdout).unwrap(),
-+            String::from_utf8(o.stderr).unwrap(),
-+        )
-+    };
-+    let check = || {
-+        assert_eq!(run(&["--json"]), (Some(1), "[]".to_string(), String::new()));
-+        assert_eq!(run(&[]), (Some(1), "h1,h2\n".to_string(), String::new()));
-+        assert_eq!(
-+            run(&["--flag", "f", "--not-one"]),
-+            (Some(0), "h1,h2,f\n".to_string(), String::new())
-+        );
-+    };
+ ### Rfc 4180 Validation Mode:
+ 
+ If run without a JSON Schema file, the CSV is validated for RFC 4180 CSV standard compliance
+@@ -356,7 +363,7 @@ qsv validate --help
+ | &nbsp;`‑‑escape`&nbsp; | string | The escape character for reading CSV data, for data that escapes quotes as \" instead of "". When not set, quotes are escaped by doubling them. |  |
+ | &nbsp;`‑‑no‑quoting`&nbsp; | flag | Read quote characters as ordinary data. |  |
+ | &nbsp;`‑p,`<br>`‑‑progressbar`&nbsp; | flag | Show progress bars. Not valid for stdin. |  |
+-| &nbsp;`‑q,`<br>`‑‑quiet`&nbsp; | flag | Do not display validation summary message. |  |
++| &nbsp;`‑q,`<br>`‑‑quiet`&nbsp; | flag | Do not display validation summary message, nor the warnings of the schema subcommand. |  |
+ 
+ ---
+ **Source:** [`src/cmd/validate.rs`](https://github.com/dathere/qsv/blob/master/src/cmd/validate.rs)
+```
+
+**File**: `resources/test/adur-public-toilets.csv.schema-default.expected.json` (modified, +0/-5)
+```diff
+@@ -22,7 +22,6 @@
+     },
+     "OrganisationLabel": {
+       "description": "OrganisationLabel column from adur-public-toilets.csv",
+-      "minLength": 0,
+       "maxLength": 4,
+       "type": [
+         "string",
+@@ -258,7 +257,6 @@
+     },
+     "OpeningHours": {
+       "description": "OpeningHours column from adur-public-toilets.csv",
+-      "minLength": 0,
+       "maxLength": 36,
+       "type": [
+         "string",
+@@ -274,7 +272,6 @@
+     },
+     "ManagedBy": {
+       "description": "ManagedBy column from adur-public-toilets.csv",
+-      "minLength": 0,
+       "maxLength": 3,
+       "type": [
+         "string",
+@@ -321,7 +318,6 @@
+     },
+     "Notes": {
+       "description": "Notes column from adur-public-toilets.csv",
+-      "minLength": 0,
+       "maxLength": 29,
+       "type": [
+         "string",
+@@ -365,7 +361,6 @@
+     },
+     "StreetAddress": {
+       "description": "StreetAddress column from adur-public-toilets.csv",
+-      "minLength": 0,
+       "maxLength": 86,
+       "type": [
+         "string",
+```
+
+**File**: `resources/test/adur-public-toilets.csv.schema-strict.expected.json` (modified, +0/-5)
+```diff
+@@ -23,7 +23,6 @@
+     },
+     "OrganisationLabel": {
+       "description": "OrganisationLabel column from adur-public-toilets.csv",
+-      "minLength": 0,
+       "maxLength": 4,
+       "type": [
+         "string",
+@@ -225,7 +224,6 @@
+     },
+     "OpeningHours": {
+       "description": "OpeningHours column from adur-public-toilets.csv",
+-      "minLength": 0,
+       "maxLength": 36,
+       "type": [
+         "string",
+@@ -241,7 +239,6 @@
+     },
+     "ManagedBy": {
+       "description": "ManagedBy column from adur-public-toilets.csv",
+-      "minLength": 0,
+       "maxLength": 3,
+       "type": [
+         "string",
+@@ -272,7 +269,6 @@
+     },
+     "Notes": {
+       "description": "Notes column from adur-public-toilets.csv",
+-      "minLength": 0,
+       "maxLength": 29,
+       "type": [
+         "string",
+@@ -299,7 +295,6 @@
+     },
+     "StreetAddress": {
+       "description": "StreetAddress column from adur-public-toilets.csv",
+-      "minLength": 0,
+       "maxLength": 86,
+       "type": [
+         "string",
+```
+
+**File**: `src/cmd/schema.rs` (modified, +4/-2)
+```diff
+@@ -436,8 +436,10 @@ pub fn infer_schema_from_stats(
+                     None => (stats_record.min_length, stats_record.max_length),
+                 };
+ 
+-                // minLength constraint
+-                if let Some(min_length) = min_length {
++                // minLength constraint. 0 accepts every string, so leave it out
++                if let Some(min_length) = min_length
++                    && min_length > 0
++                {
+                     field_map.insert(
+                         "minLength".to_string(),
+                         Value::Number(Number::from(min_length)),
+```
+
+**File**: `src/cmd/validate.rs` (modified, +185/-14)
+```diff
+@@ -164,6 +164,13 @@ JSON SCHEMA SCHEMA VALIDATION SUBMODE:
+ The schema is compiled with the same options as JSON Schema validation mode, so qsv's custom
+ "currency" format is recognized and the regex options apply.
+ 
++It also warns about rules that are valid but probably mistakes. The exit code stays 0:
++  * rules that no value can satisfy, such as a minimum above the maximum, or an enum whose
++    values are all longer than maxLength. If the column allows empty cells, only those
++    can pass. If it doesn't and the column is required, no row can pass.
++  * rules that accept every value, such as "minLength": 0 or "pattern": ".*".
++Use --quiet to turn these warnings off.
 +
-+    // sequential (no index yet)
-+    check();
-+
-+    let mut idx_cmd = wrk.command("index");
-+    idx_cmd.arg("data.csv");
-+    wrk.assert_success(&mut idx_cmd);
-+
-+    // indexed
-+    check();
+ RFC 4180 VALIDATION MODE:
+ ========================
+ 
+@@ -376,11 +383,12 @@ Common options:
+                                are escaped by doubling them.
+     --no-quoting               Read quote characters as ordinary data.
+     -p, --progressbar          Show progress bars. Not valid for stdin.
+-    -q, --quiet                Do not display validation summary message.
++    -q, --quiet                Do not display validation summary message, nor the warnings of the
++                               schema subcommand.
+ "#;
+ 
+ use std::{
+-    collections::{BTreeSet, HashMap},
++    collections::{BTreeMap, BTreeSet, HashMap},
+     env,
+     fmt::Write as _,
+     fs::File,
+@@ -400,7 +408,9 @@ use indicatif::HumanCount;
+ #[cfg(any(feature = "feature_capable", feature = "lite"))]
+ use indicatif::{ProgressBar, ProgressDrawTarget};
+ use jsonschema::{
+-    EmailOptions, Keyword, PatternOptions, Retrieve, ValidationError, ValidationOptions, Validator,
++    EmailOptions, FancyRegex, Keyword, PatternOptions, Regex, Retrieve, ValidationError,
++    ValidationOptions, Validator,
++    canonical::{self, UnsatisfiableReason},
+     json::{Json, JsonNumber, Node, Object, SerdeJson},
+     paths::Location,
+ };
+@@ -1843,18 +1853,176 @@ fn validator_options<'i, F: Json>(
+     }
+ 
+     if args.flag_fancy_regex {
+-        options.with_pattern_options(
+-            PatternOptions::fancy_regex()
+-                .backtrack_limit(args.flag_backtrack_limit)
+-                .size_limit(args.flag_size_limit * (1 << 20))
+-                .dfa_size_limit(args.flag_dfa_size_limit * (1 << 20)),
+-        )
++        options.with_pattern_options(fancy_regex_options(args))
+     } else {
+-        options.with_pattern_options(
+-            PatternOptions::regex()
+-                .size_limit(args.flag_size_limit * (1 << 20))
+-                .dfa_size_limit(args.flag_dfa_size_limit * (1 << 20)),
+-        )
++        options.with_pattern_options(regex_options(args))
++    }
 +}
 +
- #[test]
- fn search_json() {
-     let wrk = Workdir::new("search_json");
-```
-
-**File**: `tests/test_searchset.rs` (modified, +43/-0)
-```diff
-@@ -244,6 +244,49 @@ fn searchset_json_total_matches_without_flag() {
-     );
- }
- 
-+#[test]
-+fn searchset_indexed_no_data_rows() {
-+    // regression: with an index, a CSV with only a header row returned early: no --json
-+    // summary, no header row and exit code 0, unlike the same run without an index
-+    let wrk = Workdir::new("searchset_indexed_no_data_rows");
-+    wrk.create("data.csv", vec![svec!["h1", "h2"]]);
-+    wrk.create("regexset.txt", regexset_file());
-+
-+    let run = |extra: &[&str]| {
-+        let mut cmd = wrk.command("searchset");
-+        cmd.args(["regexset.txt", "data.csv", "--jobs", "4"])
-+            .args(extra);
-+        let o = wrk.output(&mut cmd);
-+        (
-+            o.status.code(),
-+            String::from_utf8(o.stdout).unwrap(),
-+            String::from_utf8(o.stderr).unwrap(),
-+        )
-+    };
-+    let check = || {
-+        let summary = r#"{"rows_with_matches":0,"total_matches":0,"record_count":0}"#;
-+        assert_eq!(
-+            run(&["--json"]),
-+            (Some(0), "h1,h2\n".to_string(), format!("{summary}\n"))
-+        );
-+        assert_eq!(run(&[]), (Some(1), "h1,h2\n".to_string(), String::new()));
-+        assert_eq!(
-+            run(&["--flag", "f", "--not-one"]),
-+            (Some(0), "h1,h2,f\n".to_string(), String::new())
-+        );
-+    };
-+
-+    // sequential (no index yet)
-+    check();
-+
-+    let mut idx_cmd = wrk.command("index");
-+    idx_cmd.arg("data.csv");
-+    wrk.assert_success(&mut idx_cmd);
-+
-+    // indexed
-+    check();
++fn fancy_regex_options(args: &Args) -> PatternOptions<FancyRegex> {
++    PatternOptions::fancy_regex()
++        .backtrack_limit(args.flag_backtrack_limit)
++        .size_limit(args.flag_size_limit * (1 << 20))
++        .dfa_size_limit(args.flag_dfa_size_limit * (1 << 20))
 +}
 +
- #[test]
- fn searchset_json_total_matches_flag_invert_match() {
-     // regression: with an index, --flag --invert-match reported 0 total_matches,
++fn regex_options(args: &Args) -> PatternOptions<Regex> {
++    PatternOptions::regex()
++        .size_limit(args.flag_size_limit * (1 << 20))
++        .dfa_size_limit(args.flag_dfa_size_limit * (1 << 20))
++}
++
++/// Warnings for the parts of a valid JSON Schema that no value can satisfy, and for the rules
++/// that accept every value. Advisory: a schema that can't be analyzed gives no warnings.
++fn lint_schema(args: &Args, schema: &Value) -> Vec<String> {
++    // a CSV row is always an object, so a schema that leaves that out can still reject every row
++    let mut schema = schema.clone();
++    let adds_type = schema.get("type").is_none();
++    if let Some(root) = schema.as_object_mut()
++        && adds_type
++    {
++        root.insert("type".to_string(), json!("object"));
++    }
++
++    let prepared = match lint_options(args).prepare(&schema) {
++        Ok(prepared) => prepared,
++        Err(e) => {
++            debug!("cannot lint JSON Schema: {e}");
++            return Vec::new();
++        },
++    };
++
++    let mut warnings = Vec::new();
++    let dead = dead_rules(&prepared);
++    for (pointer, causes) in &dead {
++        warnings.push(if pointer.is_empty() {
++            let causes = if adds_type {
++                causes.replacen("\"type\", ", "", 1)
++            } else {
++                causes.clone()
++            };
++            format!("No row can pass this JSON Schema. Check {causes}.")
++        } else {
++            format!("No value can satisfy \"{pointer}\". Check {causes}.")
++        });
++    }
++
++    // An empty cell is null, which numeric and string rules accept, so a nullable column hides
++    // rules that reject every other value. The rest of this schema's verdicts mean nothing, as
++    // rows with empty cells can pass.
++    if let Some(non_null_schema) = without_nullable_columns(&schema)
++        && let Ok(prepared) = lint_options(args).prepare(&non_null_schema)
++    {
++        for (pointer, causes) in dead_rules(&prepared) {
++            if pointer.starts_with("/properties/") && !dead.contains_key(&pointer) {
++ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5262** (2026-12-28): feat(validate): warn about dead and no-op rules in `validate schema`; bump jsonschema to 0.68 (@jqnatividad)
 - **PR #5261** (closed): build(deps): bump smallvec from 1.16.7 to 2.0.0 (@dependabot[bot])
 - **PR #5259** (2026-12-28): fix(search,searchset): write output for an indexed CSV with no data rows (@dayfarer)
 - **PR #5258** (2026-12-28): fix(describegpt): run SQL that quotes the table name; reject files with no data rows (@jqnatividad)
 - **PR #5257** (2026-12-27): fix(searchset): report total_matches in --json without --flag (@dayfarer)
 - **PR #5256** (2026-12-27): fix(apply): don't read `$.50` as 50.00 in currencytonum (@jqnatividad)
-- **PR #5254** (2026-12-27): fix(apply): keep the sign of `-$5` and `(£5)` in currencytonum (@dayfarer)
 
 ---
 
@@ -2412,13 +2748,13 @@ Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. search,searchset): write output for an indexed CSV with no data rows
+## X. validate): warn about dead and no-op rules in `validate schema`; bump jsonschema
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `996f2146`: search,searchset): write output for an indexed CSV with no data rows. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5e0ab852`: validate): warn about dead and no-op rules in `validate schema`; bump jsonschema to 0.68. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2426,7 +2762,8 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `search` and `searchset` on an indexed CSV with no data rows give the same output and exit code as without an index. They used to write nothing, not even the header row or the `--json` output, and return exit code 0 instead of 1 for no match ([#5259](https://github.com/dathere/qsv/pull/5259)).
+- `validate schema` warns about rules that are valid but probably mistakes: ones no value can satisfy (a `minimum` above the `maximum`, or an `enum` whose values are all longer than `maxLength`), and ones that accept every value (`"minLength": 0`, `"pattern": ".*"`). It says so when they mean no row can pass, or only empty cells can. The exit code stays 0, and `--quiet` turns the warnings off ([#5262](https://github.com/dathere/qsv/pull/5262)).
+- `schema` no longer writes `"minLength": 0` for columns with empty values. It accepted every string, so what the schema allows is unchanged ([#5262](https://github.com/dathere/qsv/pull/5262)).
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2436,4 +2773,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `996f2146` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5e0ab852` are properly handled with clean fallback behavior.
