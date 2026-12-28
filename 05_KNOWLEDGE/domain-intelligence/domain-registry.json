@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T16:16:33.328Z",
+  "last_updated": "2026-12-28T16:35:10.015Z",
   "total_records": 4937,
   "domains": {
     "A": {
@@ -18286,8 +18286,8 @@
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "repository": "projectdiscovery/nuclei",
-      "content_hash": "0b8202e4726372b6aba293ed27ed3c36f36afa3cd7d355bd58d2d2e8b54e7045",
-      "created_at": "2026-12-28T05:36:55.487Z"
+      "content_hash": "43910033b1cbb9e50ab60991ecdaa9a58b7a0addfe64ef68c2531e1b01309fdc",
+      "created_at": "2026-12-28T16:34:35.882Z"
     },
     "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar",
@@ -18700,8 +18700,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "d9803d4a1ce30162c50a35e7a6a1876eea781bc395f403724b6f28d0204b477a",
-      "created_at": "2026-12-28T13:36:48.386Z"
+      "content_hash": "6eca65b12c4b3b71137f862558f06a4b85e761e1d6a6e53eea431471b0117025",
+      "created_at": "2026-12-28T16:34:38.664Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18776,10 +18776,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
       "repository": "codewhale-hq/Codewhale",
-      "content_hash": "77433bfe891960bcc9338f971e4847c15892ecb8f8b9a60f1c5faa5d0ba27d96",
-      "created_at": "2026-12-28T00:55:53.074Z"
+      "content_hash": "2f7a41e35408a938ec3afb9b3fba5c09b9136afcd2d8e306162bfc85cc9342de",
+      "created_at": "2026-12-28T16:34:53.283Z"
     },
     "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants",
@@ -21269,8 +21269,8 @@
       "title": "Architecture Intelligence: hmbown-codewhale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-learnings-architecture-intelligence-hmbown-codewhale-learnings-.md",
       "repository": "hmbown-codewhale-learnings",
-      "content_hash": "0fbe872fbfc1401bc2a9d08ac71bb27cf46727b2b95c8480765e56dd2882649d",
-      "created_at": "2026-12-26T13:40:50.102Z"
+      "content_hash": "aa57bcfb999d5e6f13840f9d7444ef2b3e76362863a6c65d45849a47164853c0",
+      "created_at": "2026-12-28T16:35:02.281Z"
     },
     "DOM-D-D6B073D5": {
       "record_id": "DOM-D-D6B073D5",
@@ -22835,8 +22835,8 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-learnings-architecture-intelligence-projectdiscovery-nuc.md",
       "repository": "projectdiscovery-nuclei-learnings",
-      "content_hash": "4f0c3a4d8dd6ed788e9f1fe2f97020284e8a064b7cf561b5666bf3a325a961e9",
-      "created_at": "2026-12-27T09:33:21.448Z"
+      "content_hash": "cae93fa5f3dd2ea6c0fc632d0437d71d16e22efe8167cf0466bb210f6cc5669b",
+      "created_at": "2026-12-28T16:35:10.015Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants",
@@ -25859,8 +25859,8 @@
       "title": "Architecture Intelligence: clastix/kamaji Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clastix-kamaji-architecture-intelligence-clastix-kamaji-core-invariants.md",
       "repository": "clastix/kamaji",
-      "content_hash": "f1c3cc85e277db9895bb58c850470f407f83d7b35608149900ba627f98e38ecd",
-      "created_at": "2026-12-27T03:54:51.690Z"
+      "content_hash": "ba15b782896eee109b62c429fd197ba27fac315e3d6869360d634984974257e4",
+      "created_at": "2026-12-28T16:34:33.470Z"
     },
     "domain_intelligence-architecture-intelligence-clastix-kamaji-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-clastix-kamaji-learnings-core-invariants",
@@ -25868,8 +25868,8 @@
       "title": "Architecture Intelligence: clastix-kamaji-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clastix-kamaji-learnings-architecture-intelligence-clastix-kamaji-learnings-core.md",
       "repository": "clastix-kamaji-learnings",
-      "content_hash": "ca1e53f750dd6e1dccef2becb98adfb031053006bc30be7f2a2842abf453d908",
-      "created_at": "2026-12-27T03:54:58.940Z"
+      "content_hash": "e3d2d9606acc0ce93e4874d5148aeec3c7474393d547bb7cb2e52446f5606e73",
+      "created_at": "2026-12-28T16:35:06.734Z"
     },
     "domain_intelligence-architecture-intelligence-trinodb-trino-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-trinodb-trino-learnings-core-invariants",

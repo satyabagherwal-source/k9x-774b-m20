@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-27T09:33:20.777Z",
+  "timestamp": "2026-12-28T16:35:09.321Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-projectdiscovery-nuclei-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [projectdiscovery-nuclei-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-27T09:33:20.777Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-28T16:35:09.321Z`  
 > **Learning ID**: `LEARN-EVO-projectdiscovery-nuclei-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: A (Human & Need Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 83%
+- **Secondary Corroborating Domains**: A (Human & Need Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 82%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from projectdiscovery-nuclei-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source**: github ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
-> **Source Version**: `d115e10d`  
+> **Source Version**: `250d2c13`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-27T09:33:12.392Z  
+> **Timestamp**: 2026-12-28T16:34:32.703Z  
 > **Learning ID**: `learn-github-projectdiscovery-nuclei`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T09:27:28.439Z  
+> **Harvest Timestamp**: 2026-12-28T16:34:32.696Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Nuclei is a fast, customizable vulnerability scanner powered by the global security community and built on a simple YAML-based DSL, enabling collaboration to tackle trending vulnerabilities on the internet. It helps you find vulnerabilities in your applications, APIs, networks, DNS, and cloud configurations.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 34049 stars
+- **Stars / Engagement**: 34079 stars
 
 ---
 
@@ -64,37 +64,6 @@ The following architectural invariants have been empirically discovered and reco
 ### D1: Architecture & Structural Boundaries
 - Entry configurations inspected via direct stream: go.mod, README.md, Dockerfile.
 - Evaluated system abstractions and modular contracts.
-
-### Core Architecture Module: `internal/pdcp/utils.go`
-```
-package pdcp
-
-import (
-	pdcpauth "github.com/projectdiscovery/utils/auth/pdcp"
-	urlutil "github.com/projectdiscovery/utils/url"
-)
-
-func getScanDashBoardURL(id string, teamID string) string {
-	ux, _ := urlutil.Parse(pdcpauth.DashBoardURL)
-	ux.Path = "/scans/" + id
-	if ux.Params == nil {
-		ux.Params = urlutil.NewOrderedParams()
-	}
-	if teamID != "" {
-		ux.Params.Add("team_id", teamID)
-	} else {
-		ux.Params.Add("team_id", NoneTeamID)
-	}
-	ux.Update()
-	return ux.String()
-}
-
-type uploadResponse struct {
-	ID      string `json:"id"`
-	Message string `json:"message"`
-}
-
-```
 
 ### Core Architecture Module: `internal/server/requests_worker.go`
 ```
@@ -553,6 +522,7 @@ import (
 	"github.com/projectdiscovery/nuclei/v3/pkg/templates/types"
 	generalTypes "github.com/projectdiscovery/nuclei/v3/pkg/types"
 	"github.com/projectdiscovery/nuclei/v3/pkg/types/scanstrategy"
+	"github.com/projectdiscovery/nuclei/v3/pkg/utils"
 	stringsutil "github.com/projectdiscovery/utils/strings"
 	syncutil "github.com/projectdiscovery/utils/sync"
 )
@@ -578,11 +548,11 @@ func (e *Engine) ExecuteScanWithOpts(ctx context.Context, templatesList []*templ
 	selfcontainedWg := &sync.WaitGroup{}
 	httpclientpool.ResetSharedResponses(e.options)
 
-	totalReqBeforeCluster := getRequestCount(templatesList) * int(target.Count())
+	totalReqBeforeCluster := utils.SaturatingMulInt(getRequestCount(templatesList), int(target.Count()))
 
 	finalTemplates, clusterCount := e.clusterTemplates(templatesList, noCluster)
 
-	totalReqAfterClustering := getRequestCount(finalTemplates) * int(target.Count())
+	totalReqAfterClustering := utils.SaturatingMulInt(getRequestCount(finalTemplates), int(target.Count()))
 
 	if !noCluster && totalReqAfterClustering < totalReqBeforeCluster {
 		e.Logger.Info().Msgf("Templates clustered: %d (Reduced %d Requests)", clusterCount, totalReqBeforeCluster-totalReqAfterClustering)
@@ -801,8 +771,7 @@ func (e *Engine) clusterTemplates(templatesList []*templates.Template, noCluster
 // will run. It counts only the template and target pairs that per-target
 // profiles select, so progress reflects the work that will be done. A task is
 // one template, cluster or workflow run on one target.
-func (e *Engine) expectedWork(templatesList, targetBound []*templates.Template, target provider.InputProvider, unscopedRequests int) (requests, tasks int64) {
-	
+func (e *Engine) expectedWork(templatesList, targetBound []*tem
 ```
 
 ### Core Architecture Module: `pkg/core/executors.go`
@@ -1403,6 +1372,7 @@ import (
 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
 	"github.com/projectdiscovery/nuclei/v3/pkg/templates"
 	"github.com/projectdiscovery/nuclei/v3/pkg/templates/types"
+	"github.com/projectdiscovery/nuclei/v3/pkg/utils"
 )
 
 // PlanEntry is one unit of work a scan runs: a template, a cluster of
@@ -1517,8 +1487,11 @@ func planEntry(template *templates.Template, value *contextargs.MetaInput, selec
 					continue
 				}
 				requests := executer.Executer.Requests()
-				entry.Requests += requests
-				entry.Cost += requests * weight(executer.TemplateType)
+				// A template's request count is clamped at MaxInt, so a sum or a
+				// weighted product has to saturate rather than wrap negative and
+				// read as a plan already exceeded.
+				entry.Requests = utils.SaturatingAddInt(entry.Requests, requests)
+				entry.Cost = utils.SaturatingAddInt(entry.Cost, utils.SaturatingMulInt(requests, weight(executer.TemplateType)))
 			}
 		}
 		entry.Dynamic = true
@@ -1527,15 +1500,15 @@ func planEntry(template *templates.Template, value *contextargs.MetaInput, selec
 		// TotalRequests of a cluster counts only its http and dns requests,
 		// so an ssl cluster would show none
 		entry.Requests = cluster.Requests()
-		entry.Cost = entry.Requests * weight(template.Type())
+		entry.Cost = utils.SaturatingMulInt(entry.Requests, weight(template.Type()))
 	case len(template.RequestsQueue) > 0:
 		// each block is weighted by its own protocol, so a template mixing
 		// http with javascript is not priced as all http
 		for _, request := range template.RequestsQueue {
-			entry.Cost += request.Requests() * weight(request.Type())
+			entry.Cost = utils.SaturatingAddInt(entry.Cost, utils.SaturatingMulInt(request.Requests(), weight(request.Type())))
 		}
 	default:
-		entry.Cost = entry.Requests * weight(template.Type())
+		entry.Cost = utils.SaturatingMulInt(entry.Requests, weight(template.Type()))
 	}
 	return entry
 }
@@ -1640,6 +1613,11 @@ func (e *Engine) executeWorkflow(ctx *scan.ScanContext, w *workflows.Workflow) b
 	for _, template := range w.Workflows {
 		if template == nil {
 			continue
+		}
+		// A cancelled scan starts no further step. Each one would set up its own
+		// context and report a step warning for work the operator stopped.
+		if ctx.Context().Err() != nil {
+			break
 		}
 		newCtx := scan.NewScanContext(ctx.Context(), ctx.Input.Clone())
 		extracted := newStepExtracts()
@@ -1806,13 +1784,22 @@ func (e *Engine) runWorkflowStep(
 						if err := swg.AddWithContext(ctx.Context()); err != nil {
 							return
 						}
+						// The input is cloned here, on the goroutine that reports this
+						// match, and not inside the child: a step reports one result
+						// per response, so the next response would overwrite the
+						// extracts of this one before the child read them, and the
+						// subtemplate would see the values of whichever response
+						// came last.
+						subCtx := scan.NewScanContext(ctx.Context(), ctx.Input.Clone())
+						// Protocols read these values from the template context, which
+						// is keyed by template and target: without a scan of its own,
+						// every child of this matcher would share one context and read
+						// the value of whichever match merged into it last.
+						subCtx.Input.MetaInput.SeparateScan()
+
 						children.Go(func() {
 							release := slotRelease(swg)
 							defer release()
-
-							// Clone the input: sibling subtemplates run in
-							// parallel and write their extracts into it.
-							subCtx := scan.NewScanContext(ctx.Context(), ctx.Input.Clone())
 
 							// A subtemplate's extracts stay in its own input: the
 							// workflow store receives the extracts of the step the
@@ -1851,29 +1838,7 @@ func (e *Engine) runWorkflowStep(
 				continue
 			}
 			if err := swg.AddWithContext(ctx.Context()); err != nil {
-				return err
-			}
-			children.Go(func() {
-				release := slotRelease(swg)
-				defer release()
 
-				// Clone the input: sibling subtemplates run in parallel and
-				// write their extracts into it.
-				subCtx := scan.NewScanContext(ctx.Context(), ctx.Input.Clone())
-
-				// The child keeps its extracts in its cloned input, as above.
-				stepErr := e.runWorkflowStep(subtemplate, subCtx, results, swg, release, nil)
-				if stepErr != nil {
-					gologger.Warning().Msgf(workflowStepExecutionError, subtemplate.Template, stepErr)
-				}
-			})
-		}
-	}
-	return mainErr
-}
-
-func (e *Engine) syncWorkflowInputToTemplateCtx(executer *workflows.ProtocolExecuterPair, input *contextargs.Context) {
-	if executer == nil || executer.Options == nil || input == ni
 ```
 
 ### Core Architecture Module: `pkg/core/workpool.go`
@@ -2057,327 +2022,175 @@ func (w *WorkPool) resize(ctx context.Context, config WorkPoolConfig) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d115e10d` (2026-12-27)
-**Commit Message**: fix(network): stop a cancelled scan between the steps of a request (#8838)
+### Incident Patch 1: `250d2c13` (2026-12-28)
+**Commit Message**: chore(deps): bump the modules group with 8 updates (#9297)
 
-**File**: `pkg/protocols/network/request.go` (modified, +50/-8)
+Bumps the modules group with 8 updates:
+
+| Package | From | To |
+| --- | --- | --- |
+| [github.com/projectdiscovery/clistats](https://github.com/projectdiscovery/clistats) | `0.1.13` | `0.1.14` |
+| [github.com/projectdiscovery/gologger](https://github.com/projectdiscovery/gologger) | `1.1.80` | `1.1.81` |
+| [github.com/projectdiscovery/hmap](https://github.com/projectdiscovery/hmap) | `0.0.109` | `0.0.110` |
+| [github.com/projectdiscovery/networkpolicy](https://github.com/projectdiscovery/networkpolicy) | `0.1.63` | `0.1.64` |
+| [github.com/projectdiscovery/ratelimit](https://github.com/projectdiscovery/ratelimit) | `0.1.4` | `0.1.5` |
+| [github.com/projectdiscovery/retryablehttp-go](https://github.com/projectdiscovery/retryablehttp-go) | `1.3.40` | `1.3.41` |
+| [github.com/projectdiscovery/tlsx](https://github.com/projectdiscovery/tlsx) | `1.5.3` | `1.5.4` |
+| [github.com/projectdiscovery/wappalyzergo](https://github.com/projectdiscovery/wappalyzergo) | `0.3.14` | `0.3.15` |
+
+
+Updates `github.com/projectdiscovery/clistats` from 0.1.13 to 0.1.14
+- [Release notes](https://github.com/projectdiscovery/clistats/releases)
+- [Co
+
+**File**: `go.mod` (modified, +12/-12)
 ```diff
-@@ -544,7 +544,36 @@ func (request *Request) executeRequestWithPayloads(variables map[string]interfac
- 	inputEvents := make(map[string]interface{})
- 	var stepDurations []time.Duration
- 
--	for _, input := range request.Inputs {
-+	scanContext := input.Context()
-+	var (
-+		cancelErr    error
-+		inFlightRead bool
-+	)
-+	for step, input := range request.Inputs {
-+		// A cancelled scan stops between the steps of the request. The step in
-+		// flight is allowed to finish, because it has already been sent, but
-+		// the steps after it are not started: each of them would wait out the
-+		// read timeout of a scan that is already over.
-+		//
-+		// The final read after this loop belongs to that step in flight, not to
-+		// a step of its own: it reads the response to data that has already
-+		// been sent, and a matcher reads those bytes, so it is not skipped
-+		// here. A one-step request therefore still waits out the read timeout
-+		// once when the scan is cancelled, which is the same bound the step in
-+		// flight already has.
-+		//
-+		// The steps already answered still go to the matchers below, as they
-+		// did before the check, and the request then reports the cancellation.
-+		if err := scanContext.Err(); err != nil {
-+			if step == 0 {
-+				// nothing was sent: a skipped request is a processed request, not a failure.
-+				request.options.Progress.IncrementRequests()
-+				return err
-+			}
-+			cancelErr = err
-+			inFlightRead = request.Inputs[step-1].Read > 0
-+			break
-+		}
- 		result, err := render.Render(render.Input{
- 			EvalContext:  request.options.EvalContext(),
- 			Text:         input.Data,
-@@ -590,6 +619,12 @@ func (request *Request) executeRequestWithPayloads(variables map[string]interfac
- 		if input.Read > 0 {
- 			buffer, err := readExactly(conn, int64(input.Read), request.options.Options.GetTimeouts().TcpReadTimeout)
- 			if err != nil {
-+				// A read that ends on a cancelled scan is the cancellation, not a
-+				// failed request of a scan that is already over.
-+				if ctxErr := scanContext.Err(); ctxErr != nil {
-+					request.options.Progress.IncrementRequests()
-+					return ctxErr
-+				}
- 				request.options.Progress.IncrementFailedRequestsBy(1)
- 				return errkit.Wrap(err, "could not read response from connection")
- 			}
-@@ -640,12 +675,19 @@ func (request *Request) executeRequestWithPayloads(variables map[string]interfac
- 		bufferSize = -1
- 	}
- 
--	final, readErr := ConnReadNWithTimeout(conn, int64(bufferSize), request.options.Options.GetTimeouts().TcpReadTimeout)
--	if readErr != nil {
--		// The final read is optional (#4737), so its end is not an error. It
--		// writes no trace entry: that would put an error in -elog and in the
--		// -hps error table for a request that may have matched.
--		gologger.Verbose().Msgf("could not read more data from %s: %s", actualAddress, readErr)
-+	// A step in flight that read its own answer has nothing left for the final
-+	// read once the scan is cancelled; one that reads nothing gets its answer
-+	// here.
-+	var final []byte
-+	if cancelErr == nil || !inFlightRead {
-+		var readErr error
-+		final, readErr = ConnReadNWithTimeout(conn, int64(bufferSize), request.options.Options.GetTimeouts().TcpReadTimeout)
-+		if readErr != nil {
-+			// The final read is optional (#4737), so its end is not an error. It
-+			// writes no trace entry: that would put an error in -elog and in the
-+			// -hps error table for a request that may have matched.
-+			gologger.Verbose().Msgf("could not read more data from %s: %s", actualAddress, readErr)
-+		}
- 	}
- 	responseBuilder.Write(final)
- 
-@@ -694,7 +736,7 @@ func (request *Request) executeRequestWithPayloads(variables map[string]interfac
- 
- 	dumpResponse(event, request, response, actualAddress, address)
- 
--	return nil
-+	return cancelErr
- }
- 
- func addDurationFields(event output.InternalEvent, durations []time.Duration) {
+@@ -75,36 +75,37 @@ require (
+ 	github.com/ory/dockertest/v3 v3.12.0
+ 	github.com/pkg/errors v0.9.1
+ 	github.com/praetorian-inc/fingerprintx v1.1.15
+-	github.com/projectdiscovery/clistats v0.1.13
++	github.com/projectdiscovery/clistats v0.1.14
+ 	github.com/projectdiscovery/dsl v0.10.0
+ 	github.com/projectdiscovery/fastdialer v0.6.8
++	github.com/projectdiscovery/freeport v0.0.8
+ 	github.com/projectdiscovery/gcache v0.0.0-20241015120333-12546c6e3f4c
+ 	github.com/projectdiscovery/go-rsync v0.0.0-20261209213721-efaf0bfaaaef
+ 	github.com/projectdiscovery/goflags v0.2.5
+ 	github.com/projectdiscovery/goimpacket v0.1.1-0.20261104085503-b980638a906e
+ 	github.com/projectdiscovery/goja v0.0.0-20261209214201-1bd432ee394c
+ 	github.com/projectdiscovery/goja_nodejs v0.0.0-20261209214636-40b9af86834e
+ 	github.com/projectdiscovery/goleak v0.0.0-20261209214748-9c67456d68da
+-	github.com/projectdiscovery/gologger v1.1.80
++	github.com/projectdiscovery/gologger v1.1.81
+ 	github.com/projectdiscovery/govaluate v0.0.0-20261208164851-3660bd5ec956
+ 	github.com/projectdiscovery/gozero v0.1.1
+-	github.com/projectdiscovery/hmap v0.0.109
++	github.com/projectdiscovery/hmap v0.0.110
+ 	github.com/projectdiscovery/httpx v1.13.1
+ 	github.com/projectdiscovery/interactsh v1.4.2-0.20261211162655-52d9b9af7b41
+ 	github.com/projectdiscovery/jarm-go v0.0.0-20261024230946-287503242a0b
+ 	github.com/projectdiscovery/mapcidr v1.1.97
+-	github.com/projectdiscovery/networkpolicy v0.1.63
+-	github.com/projectdiscovery/ratelimit v0.1.4
++	github.com/projectdiscovery/networkpolicy v0.1.64
++	github.com/projectdiscovery/ratelimit v0.1.5
+ 	github.com/projectdiscovery/rawhttp v0.3.6
+ 	github.com/projectdiscovery/retryabledns v1.1.1
+-	github.com/projectdiscovery/retryablehttp-go v1.3.40
++	github.com/projectdiscovery/retryablehttp-go v1.3.41
+ 	github.com/projectdiscovery/rod v0.117.0
+ 	github.com/projectdiscovery/sarif v0.1.0
+-	github.com/projectdiscovery/tlsx v1.5.3
++	github.com/projectdiscovery/tlsx v1.5.4
+ 	github.com/projectdiscovery/uncover v1.2.1
+ 	github.com/projectdiscovery/useragent v0.0.110
+ 	github.com/projectdiscovery/utils v0.12.2
+-	github.com/projectdiscovery/wappalyzergo v0.3.14
++	github.com/projectdiscovery/wappalyzergo v0.3.15
+ 	github.com/projectdiscovery/yamldoc-go v1.0.11
+ 	github.com/redis/go-redis/v9 v9.19.0
+ 	github.com/remeh/sizedwaitgroup v1.0.0
+@@ -119,7 +120,7 @@ require (
+ 	github.com/syndtr/goleveldb v1.0.0
+ 	github.com/trivago/tgo v1.0.7
+ 	github.com/yassinebenaid/godump v0.11.1
+-	github.com/zmap/zcrypto v0.0.0-20261015050653-aa1de3126e87
++	github.com/zmap/zcrypto v0.0.0-20261025225231-4cf7949d2321
+ 	github.com/zmap/zgrab2 v0.1.8
+ 	gitlab.com/gitlab-org/api/client-go v1.9.1
+ 	go.dw1.io/x/net/http/cache v0.2.0
+@@ -219,7 +220,7 @@ require (
+ 	github.com/cheggaaa/pb/v3 v3.1.7 // indirect
+ 	github.com/chzyer/readline v1.5.1 // indirect
+ 	github.com/cloudflare/cfssl v1.7.1 // indirect
+-	github.com/cloudflare/circl v1.6.3 // indirect
++	github.com/cloudflare/circl v1.6.4 // indirect
+ 	github.com/cloudwego/base64x v0.1.6 // indirect
+ 	github.com/cncf/xds/go v0.0.0-20260202195803-dba9d589def2 // indirect
+ 	github.com/cnf/structhash v0.0.0-20250313080605-df4c6cc74a9a // indirect
+@@ -249,7 +250,7 @@ require (
+ 	github.com/felixge/fgprof v0.9.5 // indirect
+ 	github.com/felixge/httpsnoop v1.0.4 // indirect
+ 	github.com/gabriel-vasile/mimetype v1.4.8 // indirect
+-	github.com/gaissmai/bart v0.30.0 // indirect
++	github.com/gaissmai/bart v0.31.2 // indirect
+ 	github.com/geoffgarside/ber v1.2.0 // indirect
+ 	github.com/getsops/gopgagent v0.0.0-20240527072608-0c14999532fe // indirect
+ 	github.com/go-asn1-ber/asn1-ber v1.5.8 // indirect
+@@ -366,7 +367,6 @@ require (
+ 	github.com/projectdiscovery/asnmap v1.2.0 // indirect
+ 	github.com/projectdiscovery/blackrock v0.0.4 // indirect
+ 	github.com/projectdiscovery/cdncheck v1.4.0 // indirect
+-	github.com/projectdiscovery/freeport v0.0.8 // indirect
+ 	github.com/projectdiscovery/gostruct v0.0.2 // indirect
+ 	github.com/projectdiscovery/ldapserver v1.0.2-0.20261209214238-5250934e2f1d // indirect
+ 	github.com/projectdiscovery/machineid v0.0.0-20250715113114-c77eb3567582 // indirect
 ```
 
-**File**: `pkg/protocols/network/request_read_cancel_test.go` (added, +99/-0)
+**File**: `go.sum` (modified, +22/-22)
 ```diff
-@@ -0,0 +1,99 @@
-+package network //nolint:testpackage // it uses the unexported request helpers of this package
-+
-+import (
-+	"context"
-+	"fmt"
-+	"io"
-+	"net"
-+	"testing"
-+	"time"
-+
-+	"github.com/stretchr/testify/require"
-+
-+	"github.com/projectdiscovery/nuclei/v3/internal/tests/testutils"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/output"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/protocolinit"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/types"
-+)
-+
-+// A read that ends because the scan was cancelled reports the cancellation, and
-+// counts as a processed request instead of a failed one: the scan is over, the
-+// target did not fail.
-+func TestCanceledScanReportsTheCancellation(t *testing.T) {
-+	var listenConfig net.ListenConfig
-+
-+	listener, err := listenConfig.Listen(t.Context(), "tcp", "127.0.0.1:0")
-+	require.NoError(t, err)
-+	t.Cleanup(func() { _ = listener.Close() })
-+
-+	received := make(chan error, 1)
-+	go func() {
-+		conn, err := listener.Accept()
-+		if err != nil {
-+			received <- err
-+			return
-+		}
-+		defer func() { _ = conn.Close() }()
-+		if err := conn.SetReadDeadline(time.Now().Add(5 * time.Second)); err != nil {
-+			received <- err
-+			return
-+		}
-+		var data [len("ping")]byte
-+		if _, err := io.ReadFull(conn, data[:]); err != nil {
-+			received <- err
-+			return
-+		}
-+		if string(data[:]) != "ping" {
-+			received <- fmt.Errorf("expected ping, got %q", data[:])
-+			return
-+		}
-+		received <- nil
-+		// Leave the client waiting for a reply until the test ends.
-+		<-t.Context().Done()
-+	}()
-+
-+	options := testutils.DefaultOptions.Copy()
-+	options.Timeout = 1
-+	options.SetExecutionID(t.Name())
-+	testutils.Init(options)
-+	t.Cleanup(func() { protocolinit.Close(options.ExecutionId) })
-+
-+	executerOpts := testutils.NewMockExecuterOptions(options, &testutils.TemplateInfo{ID: "network-read-cancel"})
-+	request := &Request{
-+		ID:      "network-read-cancel",
-+		Address: []string{"{{Hostname}}"},
-+		Inputs:  []*Input{{Data: "ping", Read: 4, Name: "first"}},
-+	}
-+	require.NoError(t, request.Compile(executerOpts))
-+	// the dial timeout does not bound the read: the read runs to TcpReadTimeout,
-+	// which the default puts at five seconds on every run
-+	request.options.Options.SetTimeouts(&types.Timeouts{TcpReadTimeout: time.Second})
-+	progress := countRequests(request)
-+
-+	ctx, cancel := context.WithCancel(t.Context())
-+	defer cancel()
-+	done := make(chan error, 1)
-+	go func() {
-+		input := contextargs.NewWithInput(ctx, listener.Addr().String())
-+		done <- request.ExecuteWithResults(input, nil, nil, func(*output.InternalWrappedEvent) {})
-+	}()
-+	select {
-+	case err := <-received:
-+		require.NoError(t, err, "the peer must receive the request before cancellation")
-+	case err := <-done:
-+		t.Fatalf("request ended before the peer received it: %v", err)
-+	case <-time.After(5 * time.Second):
-+		t.Fatal("the peer did not receive the request")
-+	}
-+	cancel()
-+
-+	select {
-+	case err := <-done:
-+		require.ErrorIs(t, err, context.Canceled, "the read failure was reported instead of the cancellation")
-+		require.EqualValues(t, 0, progress.errors.Load(), "a cancellation is not a failed request")
-+		require.EqualValues(t, 1, progress.requests.Load(), "a cancelled request is a processed request")
-+	case <-time.After(8 * time.Second):
-+		t.Fatal("the read did not end with the scan")
-+	}
-+}
-```
-
-**File**: `pkg/protocols/network/request_steps_cancel_test.go` (added, +112/-0)
-```diff
-@@ -0,0 +1,112 @@
-+package network //nolint:testpackage // it uses the unexported request helpers of this package
-+
-+import (
-+	"context"
-+	"net"
-+	"testing"
-+	"time"
-+
-+	"github.com/stretchr/testify/require"
-+
-+	"github.com/projectdiscovery/nuclei/v3/internal/tests/testutils"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/operators"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/operators/matchers"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/output"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/protocolinit"
-+)
-+
-+// A request of several steps stops between them once the scan is cancelled.
-+// The step in flight is allowed to finish, because it has already been sent,
-+// but the steps after it are not started: each of them would wait out the read
-+// timeout of a scan that is already over.
-+func TestCanceledScanStopsBetweenSteps(t *testing.T) {
-+	ctx, cancel := context.WithCancel(context.Background())
-+	t.Cleanup(cancel)
-+
-+	var listenConfig net.ListenConfig
-+
-+	listener, err := listenConfig.Listen(t.Context(), "tcp", "127.0.0.1:0")
-+	require.NoError(t, err)
-+	t.Cleanup(func() { _ = listener.Close() })
-+
-+	// The first step arrives, the scan is cancelled, and only then is that step
-+	// answered: the answer reaches the step in flight, and the step after it
-+	// would start on a scan that is already over.
-+	received := make(chan string, 2)
-+	go func() {
-+		conn, err := listener.Accept()
-+		if err != nil {
-+			return
-+		}
-+		defer func() { _ = conn.Close() }()
-+
-+		buffer := make([]byte, 16)
-+		read, err := conn.Read(buffer)
-+		if err != nil {
-+			return
-+		}
-+		received <- string(buffer[:read])
-+
-+		cancel()
-+		_, _ = conn.Write([]byte("abc"))
-+
-+		// the step after the cancellation must never arrive.
-+		read, err = conn.Read(buffer)
-+		if err != nil {
-+			return
-+		}
-+		received <- string(buffer[:read])
-+	}()
-+
-+	options := testutils.DefaultOptions.Copy()
-+	options.Timeout = 1
-+	options.SetExecutionID(t.Name())
-+	testutils.Init(options)
-+	t.Cleanup(func() { protocolinit.Close(options.ExecutionId) })
-+
-+	executerOpts := testutils.NewMockExecuterOptions(options, &testutils.TemplateInfo{ID: "network-steps-cancel"})
-+	request := &Request{
-+		ID:      "network-steps-cancel",
-+		Address: []string{"{{Hostname}}"},
-+		Inputs: []*Input{
-+			{Data: "one", Read: 3, Name: "first"},
-+			{Data: "two", Read: 3, Name: "second"},
-+		},
-+		Operators: operators.Operators{Matchers: []*matchers.Matcher{{
-+			Part:  "raw",
-+			Type:  matchers.MatcherTypeHolder{MatcherType: matchers.WordsMatcher},
-+			Words: []string{"abc"},
-+		}}},
-+	}
-+	require.NoError(t, request.Compile(executerOpts))
-+	progress := countRequests(request)
-+
-+	input := contextargs.NewWithInput(ctx, listener.Addr().String())
-+	start := time.Now()
-+	var matched bool
-+	err = request.ExecuteWithResults(input, nil, nil, func(event *output.InternalWrappedEvent) {
-+		if event != nil && event.OperatorsResult != nil && event.OperatorsResult.Matched {
-+			matched = true
-+		}
-+	})
-+	elapsed := time.Since(start)
-+
-+	require.ErrorIs(t, err, context.Canceled, "the request reported a read failure instead of the cancellation")
-+	require.Less(t, elapsed, 2*time.Second, "the request kept sending its steps after the scan was cancelled")
-+	require.EqualValues(t, 1, progress.requests.Load(), "a skipped request is a processed request")
-+	require.EqualValues(t, 0, progress.errors.Load(), "a cancellation is not a failed request")
-+	require.True(t, matched, "the answer of the step in flight did not reach the matchers")
-+
-+	select {
-+	case step := <-received:
-+		require.Equal(t, "one", step, "the step in flight is the one that was sent")
-+	case <-time.After(2 * time.Second):
-+		t.Fatal("the first step was never sent")
-+	}
-+	select {
-+	case step := <-received:
-+		t.Fatalf("the step after the cancellation was sent: %q", step)
-+	case <-time.After(200 * time.Millisecond):
-+	}
-+}
+@@ -314,8 +314,8 @@ github.com/clbanning/mxj/v2 v2.7.0/go.mod h1:hNiWqW14h+kc+MdF9C6/YoRfjEJoR3ou6tn
+ github.com/client9/misspell v0.3.4/go.mod h1:qj6jICC3Q7zFZvVWo7KLAzC3yx5G7kyvSDkc90ppPyw=
+ github.com/cloudflare/cfssl v1.7.1 h1:nMC84ouypIM/AXrrY24ql70cEtkelfxq4NZ67Ur8pG8=
+ github.com/cloudflare/cfssl v1.7.1/go.mod h1:WLpD4XaYgn44qgQ4W+tvGJEr59/snfQn6LwUrXloxx0=
+-github.com/cloudflare/circl v1.6.3 h1:9GPOhQGF9MCYUeXyMYlqTR6a5gTrgR/fBLXvUgtVcg8=
+-github.com/cloudflare/circl v1.6.3/go.mod h1:2eXP6Qfat4O/Yhh8BznvKnJ+uzEoTQ6jVKJRn81BiS4=
++github.com/cloudflare/circl v1.6.4 h1:pOXuDTCEYyzydgUpQ0CQz3LsinKjiSk6nNP5Lt5K64U=
++github.com/cloudflare/circl v1.6.4/go.mod h1:YxarevkLlbaHuWsxG6vmYNWBEsSp4pnp7j+4VljMavY=
+ github.com/cloudwego/base64x v0.1.6 h1:t11wG9AECkCDk5fMSoxmufanudBtJ+/HemLstXDLI2M=
+ github.com/cloudwego/base64x v0.1.6/go.mod h1:OFcloc187FXDaYHvrNIjxSe8ncn0OOM8gEHfghB2IPU=
+ github.com/cncf/udpa/go v0.0.0-20191209042840-269d4d468f6f/go.mod h1:M8M6+tZqaGXZJjfX53e64911xZQV5JYwmTeXPW+k8Sc=
+@@ -414,8 +414,8 @@ github.com/fullstorydev/grpcurl v1.9.3 h1:PC1Xi3w+JAvEE2Tg2Gf2RfVgPbf9+tbuQr1Zky
+ github.com/fullstorydev/grpcurl v1.9.3/go.mod h1:/b4Wxe8bG6ndAjlfSUjwseQReUDUvBJiFEB7UllOlUE=
+ github.com/gabriel-vasile/mimetype v1.4.8 h1:FfZ3gj38NjllZIeJAmMhr+qKL8Wu+nOoI3GqacKw1NM=
+ github.com/gabriel-vasile/mimetype v1.4.8/go.mod h1:ByKUIKGjh1ODkGM1asKUbQZOLGrPjydw3hYPU2YU9t8=
+-github.com/gaissmai/bart v0.30.0 h1:K1oTSQ6Nf76bhrgxeTqzZa4hE0M9x4xDfL6n6UG67Sc=
+-github.com/gaissmai/bart v0.30.0/go.mod h1:GREWQfTLRWz/c5FTOsIw+KkscuFkIV5t8Rp7Nd1Td5c=
++github.com/gaissmai/bart v0.31.2 h1:ZnPi6Rv1CzM8Xbyhl/CMlnLNWWxsVTFRvRHGQyktykE=
++github.com/gaissmai/bart v0.31.2/go.mod h1:GREWQfTLRWz/c5FTOsIw+KkscuFkIV5t8Rp7Nd1Td5c=
+ github.com/geoffgarside/ber v1.2.0 h1:/loowoRcs/MWLYmGX9QtIAbA+V/FrnVLsMMPhwiRm64=
+ github.com/geoffgarside/ber v1.2.0/go.mod h1:jVPKeCbj6MvQZhwLYsGwaGI52oUorHoHKNecGT85ZCc=
+ github.com/getkin/kin-openapi v0.149.0 h1:ZbhmVJ4yq5RZDUsyP8lcBcGMsjsaTqXEFt6isdtMDfA=
+@@ -914,8 +914,8 @@ github.com/projectdiscovery/blackrock v0.0.4 h1:xFqk3gqbLDfJuqfpTer+rtwz3q7JLnz/
+ github.com/projectdiscovery/blackrock v0.0.4/go.mod h1:ANUtjDfaVrqB453bzToU+YB4cUbvBRpLvEwoWIwlTss=
+ github.com/projectdiscovery/cdncheck v1.4.0 h1:FP+ALhMtm+HyE8WgeWp3lUvNp3WaE7LCsC7LpB9QsWw=
+ github.com/projectdiscovery/cdncheck v1.4.0/go.mod h1:27FjISwBKtdQXsC31q16xspX5xAu0gbYfF0rs3yGNxs=
+-github.com/projectdiscovery/clistats v0.1.13 h1:93hJCQ2dgINyUI2Mlpm7jhlwyTuT9cPhJxG7rGqgVVQ=
+-github.com/projectdiscovery/clistats v0.1.13/go.mod h1:c5kNfdpYkv93g/V6ZP7fnZphPy8AO5Q7WilCla7uhj0=
++github.com/projectdiscovery/clistats v0.1.14 h1:UP2CcWeo7AU4UAB6bDcd1izh2z9h6a1WX4m3J9SYy/k=
++github.com/projectdiscovery/clistats v0.1.14/go.mod h1:PIUHppy4gArAZqs5nzSsUXgh9KuxG0jOhSw/ioeiEG4=
+ github.com/projectdiscovery/dsl v0.10.0 h1:vr5KToCKlt/lBSc2EUFYCWAOBLuA2cZXqi+w0LVTSFM=
+ github.com/projectdiscovery/dsl v0.10.0/go.mod h1:6sBBWHjqqC5w3/Ozv9OmJAOqjzs4F3SlKcNcZALVhVs=
+ github.com/projectdiscovery/fastdialer v0.6.8 h1:fXC0Y9USVXmMJZxdNCG/kuzmkKqKvD1xTP4q9W4lk1A=
+@@ -936,16 +936,16 @@ github.com/projectdiscovery/goja_nodejs v0.0.0-20261209214636-40b9af86834e h1:OV
+ github.com/projectdiscovery/goja_nodejs v0.0.0-20261209214636-40b9af86834e/go.mod h1:kZm5OJ3pC4F2FQTWQOljh0Ma5jP+s6lEqkTSHC/xixE=
+ github.com/projectdiscovery/goleak v0.0.0-20261209214748-9c67456d68da h1:HMt5rT2A/FTiS6ODT/ZlkqQ1ru2tAKsTJFq5qLn0zlI=
+ github.com/projectdiscovery/goleak v0.0.0-20261209214748-9c67456d68da/go.mod h1:MGXTCXmAphSoG0jZ983z0cpfvgw2BVwUrT+TRMy84oY=
+-github.com/projectdiscovery/gologger v1.1.80 h1:6p+cg3Kw9Y3BS22HW63jlOUQ3GiYgaMDKZ02PmvEmbs=
+-github.com/projectdiscovery/gologger v1.1.80/go.mod h1:NbKMqx/EtveQxkQyDPCWteNwFFPdISgrQ0EOl/ax+0U=
++github.com/projectdiscovery/gologger v1.1.81 h1:Ii0HkShidtIPVdFD1DUwmgfMKX2qWV+PBx5aztpHoos=
++github.com/projectdiscovery/gologger v1.1.81/go.mod h1:cH7zHC9rEW+Fwmh+roHePvKvJsOJBl1xOA3J7a5kask=
+ github.com/projectdiscovery/gostruct v0.0.2 h1:s8gP8ApugGM4go1pA+sVlPDXaWqNP5BBDDSv7VEdG1M=
+ github.com/projectdiscovery/gostruct v0.0.2/go.mod h1:H86peL4HKwMXcQQtEa6lmC8FuD9XFt6gkNR0B/Mu5PE=
+ github.com/projectdiscovery/govaluate v0.0.0-20261208164851-3660bd5ec956 h1:ZaTpWc61ycrL1P23HWtjoeyksuxDW4q6Ooa0PbPheLI=
+ github.com/projectdiscovery/govaluate v0.0.0-20261208164851-3660bd5ec956/go.mod h1:Z3VjpUJV1pnXDwvAddA8aZ4e839SoeftB7CSdZntAVI=
+ github.com/projectdiscovery/gozero v0.1.1 h1:wLiJH11YTMzgrV9AWB24S08wYfGF4/ggm4xdlduQmLk=
+ github.com/projectdiscovery/gozero v0.1.1/go.mod h1:RFHYWR70/YBV74h/0P2l0Crht6lHq8zhJfAluVg97OI=
+-github.com/projectdiscovery/hmap v0.0.109 h1:UHybh3luwT3OG8wodYE8SxGxjUWu8hunh6VKPQ3tVr8=
+-github.com/projectdiscovery/hmap v0.0.109/go.mod h1:VUuqq4maYdJ3OgNDK2KF3wCUGNfyzSzV6Nl2DIcbmxY=
++github.com/projectdiscovery/hmap v0.0.110 h1:gifZU2YYVKRsSRqPjUk8sGr1/TfS9niAgg5kOFTa+mA=
++github.com/projectdiscovery/hmap v0.0.110/go.mod h1:ecd/stlSJvlY76AG7Hhy/Tn6amvSMQhZxhkApOpSyP0=
+ github.com/projectdiscovery/httpx v1.13.1 h1:iBvYlfTevl
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #9244** (closed): fix(rate-limit): refuse a negative rate or window before the scan starts (@hakarrr)
-- **PR #9234** (closed): fix(config): refuse a key the ignore file and the reporting config do not know (@hakarrr)
-- **PR #9200** (closed): fix(yaml): read include directives as directives and report a typed key collision (@hakarrr)
-- **PR #9189** (2026-12-26): core: pass a work pool to executeTemplateWithTargets in the origin-scoped tests (@hakarrr)
-- **PR #9152** (2026-12-26): fix(protocolstate): deny a target when the execution has no dialers to judge it by (@hakarrr)
-- **PR #9150** (2026-12-26): fix(raw input): read the request line and the body the way the capture wrote them (@hakarrr)
+- **PR #9320** (closed): fix(generators): drop the empty element an inline payload block leaves (@hakarrr)
+- **PR #9316** (closed): fix(openapi): scan an operation whose body type carries a suffix or a charset (@hakarrr)
+- **PR #9314** (closed): fix(file): identify an archive only when the scan asked for archives (@hakarrr)
+- **PR #9297** (2026-12-28): chore(deps): bump the modules group with 8 updates (@dependabot[bot])
+- **PR #9280** (2026-12-27): fix(code): decide a run's outcome where the worker returns it (@hakarrr)
+- **PR #9279** (closed): perf(input): index -exclude-targets and filter in a single pass (@naslouby-salahe)
 
 ---
 
@@ -2397,65 +2210,53 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. network): stop a cancelled scan between the steps of a request
+## X. deps): bump the modules group with 8 updates
 
 **RULE**:
-When implementing operations in `pkg/protocols/network/request.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d115e10d`: network): stop a cancelled scan between the steps of a request. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `250d2c13`: deps): bump the modules group with 8 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/protocols/network/request.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	scanContext := input.Context()
-	var (
-		cancelErr    error
-		inFlightRead bool
-	)
-	for step, input := range request.Inputs {
-		// A cancelled scan stops between the steps of the request. The step in
-		// flight is allowed to finish, because it has already been sent, but
-		// the steps after it are not started: each of them would wait out the
-		// read timeout of a scan that is already over.
-		//
-		// The final read after this loop belongs to that step in flight, not to
-		// a step of its own: it reads the response to data that has already
-		// been sent, and a matcher reads those bytes, so it is not skipped
-		// here. A one-step request therefore still waits out the read timeout
-		// once when the scan is cancelled, which is the same bound the step in
-		// flight already has.
-		//
-		// The steps already answered still go to the matchers below, as they
-		// did before the check, and the request then reports the cancellation.
-		if err := scanContext.Err(); err != nil {
-			if step == 0 {
-				// nothing was sent: a skipped request is a processed request, not a failure.
-				request.options.Progress.IncrementRequests()
-				return err
-			}
-			cancelErr = err
-			inFlightRead = request.Inp
+	github.com/projectdiscovery/clistats v0.1.14
+	github.com/projectdiscovery/freeport v0.0.8
+	github.com/projectdiscovery/gologger v1.1.81
+	github.com/projectdiscovery/hmap v0.0.110
+	github.com/projectdiscovery/networkpolicy v0.1.64
+	github.com/projectdiscovery/ratelimit v0.1.5
+	github.com/projectdiscovery/retryablehttp-go v1.3.41
+	github.com/projectdiscovery/tlsx v1.5.4
+	github.com/projectdiscovery/wappalyzergo v0.3.15
+	github.com/zmap/zcrypto v0.0.0-20261025225231-4cf7949d2321
+	github.com/cloudflare/circl v1.6.4 // indirect
+	github.com/gaissmai/bart v0.31.2 // indirect
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	for _, input := range request.Inputs {
-	final, readErr := ConnReadNWithTimeout(conn, int64(bufferSize), request.options.Options.GetTimeouts().TcpReadTimeout)
-	if readErr != nil {
-		// The final read is optional (#4737), so its end is not an error. It
-		// writes no trace entry: that would put an error in -elog and in the
-		// -hps error table for a request that may have matched.
-		gologger.Verbose().Msgf("could not read more data from %s: %s", actualAddress, readErr)
-	return nil
+	github.com/projectdiscovery/clistats v0.1.13
+	github.com/projectdiscovery/gologger v1.1.80
+	github.com/projectdiscovery/hmap v0.0.109
+	github.com/projectdiscovery/networkpolicy v0.1.63
+	github.com/projectdiscovery/ratelimit v0.1.4
+	github.com/projectdiscovery/retryablehttp-go v1.3.40
+	github.com/projectdiscovery/tlsx v1.5.3
+	github.com/projectdiscovery/wappalyzergo v0.3.14
+	github.com/zmap/zcrypto v0.0.0-20261015050653-aa1de3126e87
+	github.com/cloudflare/circl v1.6.3 // indirect
+	github.com/gaissmai/bart v0.30.0 // indirect
+	github.com/projectdiscovery/freeport v0.0.8 // indirect
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d115e10d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `250d2c13` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

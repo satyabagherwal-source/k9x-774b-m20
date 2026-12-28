@@ -77,8 +77,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-28T16:16:23.578Z",
-    "lastVerified": "2026-12-28T16:16:23.578Z",
+    "lastChecked": "2026-12-28T16:34:57.111Z",
+    "lastVerified": "2026-12-28T16:34:57.111Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -295,22 +295,21 @@
     "lastVerified": "2026-12-28T00:23:25.152Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "Nucleoid",
+    "name": "NucleoidAI/Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T15:20:10.940Z",
-    "lastVerified": "2026-12-28T15:20:10.940Z",
+    "lastChecked": "2026-12-28T16:34:35.512Z",
+    "lastVerified": "2026-12-28T16:34:35.512Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "074edc5e7b46bf9e635915ddc0a86a7f94a7cd03201d1cffc8be2eed8d9f0512",
+    "contentHash": "c7efc07f1bc59c3c92c502fa5faed23d936f0bea25492737a5176b0a638c525f",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "8cf7129b"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "lapce-lapce": {
     "name": "lapce/lapce",
@@ -1134,14 +1133,14 @@
     "officialUrl": "https://github.com/Hmbown/Codewhale",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-26T13:40:28.547Z",
-    "lastVerified": "2026-12-26T13:40:28.547Z",
+    "lastChecked": "2026-12-28T16:34:17.227Z",
+    "lastVerified": "2026-12-28T16:34:17.227Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-codewhale-hq-codewhale",
-    "contentHash": "8235dae208a02d2baa73b28d8e0d0ac9a087f3f6f4a12befcdfb9802599bc21f",
+    "contentHash": "bb7d8afdcd07d9b9f52466229d68a9ac32c284a15381fe7cc7e1e8a56ff2bb9f",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 20,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1682,14 +1681,14 @@
     "officialUrl": "https://github.com/projectdiscovery/nuclei",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-28T05:36:51.956Z",
-    "lastVerified": "2026-12-28T05:36:51.956Z",
+    "lastChecked": "2026-12-28T16:34:32.696Z",
+    "lastVerified": "2026-12-28T16:34:32.696Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-projectdiscovery-nuclei",
-    "contentHash": "1c48b17fbcce0bd30b5450da68b73b694ccc089d99923fd08740c3b11b30fd20",
+    "contentHash": "ac0b6d9cf3bba6bc59b0d9b235f5f9f55a26440e0ddb03cb62c4bf6b6364ee17",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 0,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3299,9 +3298,9 @@
   "parthsarthi03-raptor": {
     "name": "raptor",
     "officialUrl": "https://github.com/parthsarthi03/raptor",
-    "lastChecked": "2026-12-27T00:51:19.111Z",
+    "lastChecked": "2026-12-28T16:34:14.829Z",
     "revisionIdentifier": "7da1d48a",
-    "lastVerified": "2026-12-27T00:51:19.111Z"
+    "lastVerified": "2026-12-28T16:34:14.829Z"
   },
   "vi-websocat": {
     "name": "websocat",
@@ -3945,14 +3944,14 @@
     "officialUrl": "https://github.com/clastix/kamaji",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-27T03:54:48.905Z",
-    "lastVerified": "2026-12-27T03:54:48.905Z",
+    "lastChecked": "2026-12-28T16:34:30.207Z",
+    "lastVerified": "2026-12-28T16:34:30.207Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-clastix-kamaji",
-    "contentHash": "8b5e40489eb3f3ab005ed97a78c19470a9866198888f963d01cd82ec014eb1ca",
+    "contentHash": "15127caa7f4e6a7cfa58ba498075739f56d855582c2ee13557746cac60678f78",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -8690,5 +8689,19 @@
     "lastChecked": "2026-12-28T16:16:13.571Z",
     "revisionIdentifier": "d279a714",
     "lastVerified": "2026-12-28T16:16:13.571Z"
+  },
+  "seobserver-crawlobserver": {
+    "name": "crawlobserver",
+    "officialUrl": "https://github.com/SEObserver/crawlobserver",
+    "lastChecked": "2026-12-28T16:34:04.845Z",
+    "revisionIdentifier": "64b6a78344",
+    "lastVerified": "2026-12-28T16:34:04.845Z"
+  },
+  "productdevbook-port-killer": {
+    "name": "port-killer",
+    "officialUrl": "https://github.com/productdevbook/port-killer",
+    "lastChecked": "2026-12-28T16:34:07.313Z",
+    "revisionIdentifier": "2209b0fd",
+    "lastVerified": "2026-12-28T16:34:07.313Z"
   }
 }

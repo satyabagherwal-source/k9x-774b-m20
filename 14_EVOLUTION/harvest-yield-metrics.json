@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T15:53:46.842Z",
-  "total_cycles_completed": 21007,
-  "total_learnings_persisted": 21007,
-  "total_rules_promoted": 17615,
+  "last_updated": "2026-12-28T16:34:52.376Z",
+  "total_cycles_completed": 21011,
+  "total_learnings_persisted": 21011,
+  "total_rules_promoted": 17619,
   "history": [
-    {
-      "timestamp": "2026-12-27T11:39:35.764Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-27T11:39:40.596Z",
-      "repository": "yugabyte/yugabyte-db",
-      "learningId": "learn-github-yugabyte-yugabyte-db",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-27T11:41:16.547Z",
-      "repository": "FacebookAI/xlm-roberta-base",
-      "learningId": "learn-huggingface-facebookai-xlm-roberta-base",
-      "promotedRulesCount": 2,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-27T12:13:08.540Z",
-      "repository": "komi-store/komi-store",
-      "learningId": "learn-github-komi-store-komi-store",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-27T12:13:17.622Z",
       "repository": "GreptimeTeam/greptimedb",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-28T15:53:46.842Z",
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T16:34:32.460Z",
+      "repository": "clastix/kamaji",
+      "learningId": "learn-github-clastix-kamaji",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T16:34:34.913Z",
+      "repository": "projectdiscovery/nuclei",
+      "learningId": "learn-github-projectdiscovery-nuclei",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T16:34:37.770Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T16:34:52.376Z",
+      "repository": "codewhale-hq/Codewhale",
+      "learningId": "learn-github-codewhale-hq-codewhale",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

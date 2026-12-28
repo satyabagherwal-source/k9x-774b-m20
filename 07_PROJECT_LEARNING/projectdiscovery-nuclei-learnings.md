@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source**: github ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
-> **Source Version**: `807004d3`  
+> **Source Version**: `250d2c13`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-28T05:36:51.962Z  
+> **Timestamp**: 2026-12-28T16:34:32.703Z  
 > **Learning ID**: `learn-github-projectdiscovery-nuclei`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T05:36:51.956Z  
+> **Harvest Timestamp**: 2026-12-28T16:34:32.696Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Nuclei is a fast, customizable vulnerability scanner powered by the global security community and built on a simple YAML-based DSL, enabling collaboration to tackle trending vulnerabilities on the internet. It helps you find vulnerabilities in your applications, APIs, networks, DNS, and cloud configurations.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 34066 stars
+- **Stars / Engagement**: 34079 stars
 
 ---
 
@@ -36,37 +36,6 @@
 ### D1: Architecture & Structural Boundaries
 - Entry configurations inspected via direct stream: go.mod, README.md, Dockerfile.
 - Evaluated system abstractions and modular contracts.
-
-### Core Architecture Module: `internal/pdcp/utils.go`
-```
-package pdcp
-
-import (
-	pdcpauth "github.com/projectdiscovery/utils/auth/pdcp"
-	urlutil "github.com/projectdiscovery/utils/url"
-)
-
-func getScanDashBoardURL(id string, teamID string) string {
-	ux, _ := urlutil.Parse(pdcpauth.DashBoardURL)
-	ux.Path = "/scans/" + id
-	if ux.Params == nil {
-		ux.Params = urlutil.NewOrderedParams()
-	}
-	if teamID != "" {
-		ux.Params.Add("team_id", teamID)
-	} else {
-		ux.Params.Add("team_id", NoneTeamID)
-	}
-	ux.Update()
-	return ux.String()
-}
-
-type uploadResponse struct {
-	ID      string `json:"id"`
-	Message string `json:"message"`
-}
-
-```
 
 ### Core Architecture Module: `internal/server/requests_worker.go`
 ```
@@ -2025,1240 +1994,175 @@ func (w *WorkPool) resize(ctx context.Context, config WorkPoolConfig) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `807004d3` (2026-12-27)
-**Commit Message**: fix(templates): expand include directives before the template is compiled (#9217)
+### Incident Patch 1: `250d2c13` (2026-12-28)
+**Commit Message**: chore(deps): bump the modules group with 8 updates (#9297)
 
-**File**: `lib/sdk.go` (modified, +16/-3)
+Bumps the modules group with 8 updates:
+
+| Package | From | To |
+| --- | --- | --- |
+| [github.com/projectdiscovery/clistats](https://github.com/projectdiscovery/clistats) | `0.1.13` | `0.1.14` |
+| [github.com/projectdiscovery/gologger](https://github.com/projectdiscovery/gologger) | `1.1.80` | `1.1.81` |
+| [github.com/projectdiscovery/hmap](https://github.com/projectdiscovery/hmap) | `0.0.109` | `0.0.110` |
+| [github.com/projectdiscovery/networkpolicy](https://github.com/projectdiscovery/networkpolicy) | `0.1.63` | `0.1.64` |
+| [github.com/projectdiscovery/ratelimit](https://github.com/projectdiscovery/ratelimit) | `0.1.4` | `0.1.5` |
+| [github.com/projectdiscovery/retryablehttp-go](https://github.com/projectdiscovery/retryablehttp-go) | `1.3.40` | `1.3.41` |
+| [github.com/projectdiscovery/tlsx](https://github.com/projectdiscovery/tlsx) | `1.5.3` | `1.5.4` |
+| [github.com/projectdiscovery/wappalyzergo](https://github.com/projectdiscovery/wappalyzergo) | `0.3.14` | `0.3.15` |
+
+
+Updates `github.com/projectdiscovery/clistats` from 0.1.13 to 0.1.14
+- [Release notes](https://github.com/projectdiscovery/clistats/releases)
+- [Co
+
+**File**: `go.mod` (modified, +12/-12)
 ```diff
-@@ -248,15 +248,28 @@ func (e *NucleiEngine) ParseTemplate(data []byte) (*templates.Template, error) {
- func (e *NucleiEngine) SignTemplate(tmplSigner *signer.TemplateSigner, data []byte) ([]byte, error) {
- 	tmpl, err := e.ParseTemplate(data)
- 	if err != nil {
-+		// A template whose requests all come from an include fails the parse
-+		// before the refusal below is reached, so ask the bytes first and report
-+		// why it cannot be signed instead of the parse error.
-+		if refuseErr := templates.RefuseIncludeForSigning(data); refuseErr != nil {
-+			return data, refuseErr
-+		}
-+		return data, err
-+	}
-+	if len(tmpl.Workflows) > 0 {
-+		return data, templates.ErrNotATemplate
-+	}
-+	// the same refusal the file signer applies: a template that carries an
-+	// include directive cannot be signed into something the loader accepts. It is
-+	// asked before the signed check, or an already signed template that carries a
-+	// directive is reported as signed here and then refused when it is loaded.
-+	if err := templates.RefuseIncludeForSigning(data); err != nil {
- 		return data, err
- 	}
- 	if tmpl.Verified {
- 		// already signed
- 		return data, nil
- 	}
--	if len(tmpl.Workflows) > 0 {
--		return data, templates.ErrNotATemplate
--	}
- 	signatureData, err := tmplSigner.Sign(data, tmpl)
- 	if err != nil {
- 		return data, err
+@@ -75,36 +75,37 @@ require (
+ 	github.com/ory/dockertest/v3 v3.12.0
+ 	github.com/pkg/errors v0.9.1
+ 	github.com/praetorian-inc/fingerprintx v1.1.15
+-	github.com/projectdiscovery/clistats v0.1.13
++	github.com/projectdiscovery/clistats v0.1.14
+ 	github.com/projectdiscovery/dsl v0.10.0
+ 	github.com/projectdiscovery/fastdialer v0.6.8
++	github.com/projectdiscovery/freeport v0.0.8
+ 	github.com/projectdiscovery/gcache v0.0.0-20241015120333-12546c6e3f4c
+ 	github.com/projectdiscovery/go-rsync v0.0.0-20261209213721-efaf0bfaaaef
+ 	github.com/projectdiscovery/goflags v0.2.5
+ 	github.com/projectdiscovery/goimpacket v0.1.1-0.20261104085503-b980638a906e
+ 	github.com/projectdiscovery/goja v0.0.0-20261209214201-1bd432ee394c
+ 	github.com/projectdiscovery/goja_nodejs v0.0.0-20261209214636-40b9af86834e
+ 	github.com/projectdiscovery/goleak v0.0.0-20261209214748-9c67456d68da
+-	github.com/projectdiscovery/gologger v1.1.80
++	github.com/projectdiscovery/gologger v1.1.81
+ 	github.com/projectdiscovery/govaluate v0.0.0-20261208164851-3660bd5ec956
+ 	github.com/projectdiscovery/gozero v0.1.1
+-	github.com/projectdiscovery/hmap v0.0.109
++	github.com/projectdiscovery/hmap v0.0.110
+ 	github.com/projectdiscovery/httpx v1.13.1
+ 	github.com/projectdiscovery/interactsh v1.4.2-0.20261211162655-52d9b9af7b41
+ 	github.com/projectdiscovery/jarm-go v0.0.0-20261024230946-287503242a0b
+ 	github.com/projectdiscovery/mapcidr v1.1.97
+-	github.com/projectdiscovery/networkpolicy v0.1.63
+-	github.com/projectdiscovery/ratelimit v0.1.4
++	github.com/projectdiscovery/networkpolicy v0.1.64
++	github.com/projectdiscovery/ratelimit v0.1.5
+ 	github.com/projectdiscovery/rawhttp v0.3.6
+ 	github.com/projectdiscovery/retryabledns v1.1.1
+-	github.com/projectdiscovery/retryablehttp-go v1.3.40
++	github.com/projectdiscovery/retryablehttp-go v1.3.41
+ 	github.com/projectdiscovery/rod v0.117.0
+ 	github.com/projectdiscovery/sarif v0.1.0
+-	github.com/projectdiscovery/tlsx v1.5.3
++	github.com/projectdiscovery/tlsx v1.5.4
+ 	github.com/projectdiscovery/uncover v1.2.1
+ 	github.com/projectdiscovery/useragent v0.0.110
+ 	github.com/projectdiscovery/utils v0.12.2
+-	github.com/projectdiscovery/wappalyzergo v0.3.14
++	github.com/projectdiscovery/wappalyzergo v0.3.15
+ 	github.com/projectdiscovery/yamldoc-go v1.0.11
+ 	github.com/redis/go-redis/v9 v9.19.0
+ 	github.com/remeh/sizedwaitgroup v1.0.0
+@@ -119,7 +120,7 @@ require (
+ 	github.com/syndtr/goleveldb v1.0.0
+ 	github.com/trivago/tgo v1.0.7
+ 	github.com/yassinebenaid/godump v0.11.1
+-	github.com/zmap/zcrypto v0.0.0-20261015050653-aa1de3126e87
++	github.com/zmap/zcrypto v0.0.0-20261025225231-4cf7949d2321
+ 	github.com/zmap/zgrab2 v0.1.8
+ 	gitlab.com/gitlab-org/api/client-go v1.9.1
+ 	go.dw1.io/x/net/http/cache v0.2.0
+@@ -219,7 +220,7 @@ require (
+ 	github.com/cheggaaa/pb/v3 v3.1.7 // indirect
+ 	github.com/chzyer/readline v1.5.1 // indirect
+ 	github.com/cloudflare/cfssl v1.7.1 // indirect
+-	github.com/cloudflare/circl v1.6.3 // indirect
++	github.com/cloudflare/circl v1.6.4 // indirect
+ 	github.com/cloudwego/base64x v0.1.6 // indirect
+ 	github.com/cncf/xds/go v0.0.0-20260202195803-dba9d589def2 // indirect
+ 	github.com/cnf/structhash v0.0.0-20250313080605-df4c6cc74a9a // indirect
+@@ -249,7 +250,7 @@ require (
+ 	github.com/felixge/fgprof v0.9.5 // indirect
+ 	github.com/felixge/httpsnoop v1.0.4 // indirect
+ 	github.com/gabriel-vasile/mimetype v1.4.8 // indirect
+-	github.com/gaissmai/bart v0.30.0 // indirect
++	github.com/gaissmai/bart v0.31.2 // indirect
+ 	github.com/geoffgarside/ber v1.2.0 // indirect
+ 	github.com/getsops/gopgagent v0.0.0-20240527072608-0c14999532fe // indirect
+ 	github.com/go-asn1-ber/asn1-ber v1.5.8 // indirect
+@@ -366,7 +367,6 @@ require (
+ 	github.com/projectdiscovery/asnmap v1.2.0 // indirect
+ 	github.com/projectdiscovery/blackrock v0.0.4 // indirect
+ 	github.com/projectdiscovery/cdncheck v1.4.0 // indirect
+-	github.com/projectdiscovery/freeport v0.0.8 // indirect
+ 	github.com/projectdiscovery/gostruct v0.0.2 // indirect
+ 	github.com/projectdiscovery/ldapserver v1.0.2-0.20261209214238-5250934e2f1d // indirect
+ 	github.com/projectdiscovery/machineid v0.0.0-20250715113114-c77eb3567582 // indirect
 ```
 
-**File**: `lib/sdk_sign_include_test.go` (added, +60/-0)
+**File**: `go.sum` (modified, +22/-22)
 ```diff
-@@ -0,0 +1,60 @@
-+package nuclei_test
-+
-+import (
-+	"path/filepath"
-+	"testing"
-+
-+	nuclei "github.com/projectdiscovery/nuclei/v3/lib"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/templates"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/templates/signer"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+// TestSDKSignTemplateRefusesAnInclude guards both include shapes at the SDK
-+// entry point: a template whose requests all come from an include fails the
-+// parse before the refusal is reached, and a template with an include beside a
-+// request must still be refused instead of signed.
-+func TestSDKSignTemplateRefusesAnInclude(t *testing.T) {
-+	ne, err := nuclei.NewNucleiEngine(nuclei.DisableUpdateCheck())
-+	require.NoError(t, err)
-+	defer ne.Close()
-+
-+	templateSigner, err := signer.NewTemplateSignerFromFiles(
-+		filepath.Join("..", "pkg", "templates", "signer", "testdata", "ci.crt"),
-+		filepath.Join("..", "pkg", "templates", "signer", "testdata", "ci-private-key.pem"),
-+	)
-+	require.NoError(t, err)
-+
-+	requestsOnly := `id: include-requests
-+
-+info:
-+  name: Include Requests
-+  author: pdteam
-+  severity: info
-+
-+# !include:requests.yaml
-+`
-+	_, err = ne.SignTemplate(templateSigner, []byte(requestsOnly))
-+	require.ErrorIs(t, err, templates.ErrIncludeCannotBeSigned)
-+
-+	withRequest := `id: include-payloads
-+
-+info:
-+  name: Include Payloads
-+  author: pdteam
-+  severity: info
-+
-+http:
-+  - method: GET
-+    path:
-+      - "{{BaseURL}}/{{users}}"
-+    payloads:
-+      # !include:users.yaml
-+    matchers:
-+      - type: status
-+        status:
-+          - 200
-+`
-+	_, err = ne.SignTemplate(templateSigner, []byte(withRequest))
-+	require.ErrorIs(t, err, templates.ErrIncludeCannotBeSigned)
-+}
-```
-
-**File**: `pkg/catalog/loader/loader.go` (modified, +9/-0)
-```diff
-@@ -477,6 +477,15 @@ func (store *Store) cacheValidatedMetadata(templatePath string, template *templa
- 	metadata.ModTime = info.ModTime()
- 	metadata.Size = info.Size()
- 
-+	// The index is keyed on the file's modification time and size, and the
-+	// metadata of a template with includes describes content the file does not
-+	// hold: once an included file changes, the entry still looks valid and a tag
-+	// filter skips the template before it is parsed again. Such a template is
-+	// returned without being stored.
-+	if template.ExpandedIncludes {
-+		return metadata
-+	}
-+
- 	store.metadataIndex.Set(templatePath, metadata)
- 	return metadata
- }
-```
-
-**File**: `pkg/catalog/loader/loader_test.go` (modified, +25/-0)
-```diff
-@@ -1989,6 +1989,31 @@ workflows:
- 	require.NoError(t, err)
- }
- 
-+// TestCacheValidatedMetadataSkipsATemplateWithIncludes covers the metadata index:
-+// it is keyed on the template file's modification time and size, and the metadata
-+// of a template with includes describes content the file does not hold. Storing it
-+// would keep the old tags after the included file changed, and a tag filter would
-+// skip the template before it is parsed again.
-+func TestCacheValidatedMetadataSkipsATemplateWithIncludes(t *testing.T) {
-+	templatePath := filepath.Join(t.TempDir(), "included.yaml")
-+	require.NoError(t, os.WriteFile(templatePath, []byte("id: included"), 0o600))
-+
-+	metadataIndex, err := metadataindex.NewIndex(t.TempDir())
-+	require.NoError(t, err)
-+	store := &Store{
-+		config:        &Config{ExecutorOptions: &protocols.ExecutorOptions{Parser: templates.NewParser()}},
-+		metadataIndex: metadataIndex,
-+	}
-+
-+	store.cacheValidatedMetadata(templatePath, &templates.Template{ID: "included", ExpandedIncludes: true})
-+	_, found := metadataIndex.Get(templatePath)
-+	require.False(t, found, "a template with includes was stored in the metadata index")
-+
-+	store.cacheValidatedMetadata(templatePath, &templates.Template{ID: "included"})
-+	_, found = metadataIndex.Get(templatePath)
-+	require.True(t, found, "a template without includes is still stored")
-+}
-+
- // TestValidateTemplatesResolvesStepAgainstItsWorkflow covers a step that names
- // its template relative to the workflow file: the scan loads it from the
- // workflow's directory, so validation accepts it too, and still rejects a
-```
-
-**File**: `pkg/templates/cache.go` (modified, +38/-10)
-```diff
-@@ -35,6 +35,10 @@ type parsedTemplate struct {
- 	// digest is the content the entry was built from. A compiled entry keeps no
- 	// raw bytes, so it stores the digest of the source it was compiled from.
- 	digest [sha256.Size]byte
-+	// unsettled marks an entry whose source carries an include directive: it is
-+	// kept so that a listing of the templates finds it, but it is never served to
-+	// a parse, which has to expand the directive again.
-+	unsettled bool
- }
- 
- // setStat records the size and modification time of the file if it exists.
-@@ -108,7 +112,7 @@ func (t *Cache) StoreCompiled(id string, tpl *Template, digest [sha256.Size]byte
- 	// Published once, with its digest: a reader that sees the entry must never
- 	// see it without the digest it was built from, or it would skip the content
- 	// check for the window between the two writes.
--	entry := newParsedTemplate(id, tpl, nil, err)
-+	entry := newParsedTemplate(id, tpl, nil, err, false)
- 	entry.digest = digest
- 	_ = t.items.Set(id, entry)
- }
-@@ -143,17 +147,29 @@ func (t *Cache) StoreForSyntax(id string, tpl *Template, raw []byte, err error,
- }
- 
- func (t *Cache) storeIn(store *mapsutil.SyncLockMap[string, parsedTemplate], id string, tpl *Template, raw []byte, err error) {
--	_ = store.Set(id, newParsedTemplate(id, tpl, raw, err))
-+	_ = store.Set(id, newParsedTemplate(id, tpl, raw, err, false))
-+}
-+
-+// StoreUnsettledForSyntax stores a template whose source carries an include
-+// directive: a listing finds it, and a parse does not, so the directive is
-+// expanded again on the next parse.
-+func (t *Cache) StoreUnsettledForSyntax(id string, tpl *Template, raw []byte, err error, noStrictSyntax bool) {
-+	if noStrictSyntax {
-+		_ = t.laxItems.Set(id, newParsedTemplate(id, tpl, raw, err, true))
-+		return
-+	}
-+	_ = t.items.Set(id, newParsedTemplate(id, tpl, raw, err, true))
- }
- 
- // newParsedTemplate builds a cache entry with the file's current stat data, so a
- // caller can publish it in one write.
--func newParsedTemplate(id string, tpl *Template, raw []byte, err error) parsedTemplate {
-+func newParsedTemplate(id string, tpl *Template, raw []byte, err error, unsettled bool) parsedTemplate {
- 	entry := parsedTemplate{
--		template: tpl,
--		err:      err,
--		raw:      conversion.String(raw),
--		filePath: id,
-+		template:  tpl,
-+		err:       err,
-+		raw:       conversion.String(raw),
-+		filePath:  id,
-+		unsettled: unsettled,
- 	}
- 
- 	entry.setStat(id)
-@@ -190,21 +206,33 @@ func (t *Cache) HasWithDigest(id string) (*Template, [sha256.Size]byte, bool) {
- // lax lookups; a lax entry only satisfies lax lookups.
- func (t *Cache) HasForSyntax(template string, noStrictSyntax bool) (*Template, []byte, error) {
- 	if noStrictSyntax {
--		if tpl, raw, err, ok := lookupValid(t.laxItems, template); ok {
-+		if tpl, raw, err, ok := lookupSettled(t.laxItems, template); ok {
- 			return tpl, raw, err
- 		}
--		if tpl, raw, err, ok := lookupValid(t.items, template); ok {
-+		if tpl, raw, err, ok := lookupSettled(t.items, template); ok {
- 			return tpl, raw, err
- 		}
- 		return nil, nil, nil
- 	}
- 
--	if tpl, raw, err, ok := lookupValid(t.items, template); ok {
-+	if tpl, raw, err, ok := lookupSettled(t.items, template); ok {
- 		return tpl, raw, err
- 	}
- 	return nil, nil, nil
- }
- 
-+// lookupSettled is lookupValid for a caller that has to parse the template: an
-+// unsettled entry is reported as absent, so the caller parses the source again.
-+func lookupSettled(store *mapsutil.SyncLockMap[string, parsedTemplate], template string) (*Template, []byte, error, bool) {
-+	if store == nil {
-+		return nil, nil, nil, false
-+	}
-+	if value, ok := store.Get(template); ok && value.unsettled {
-+		return nil, nil, nil, false
-+	}
-+	return lookupValid(store, template)
-+}
-+
- // Get returns only the template without raw bytes
- func (t *Cache) Get(id string) (*Template, error) {
- 	if value, ok := t.items.Get(id); ok {
-```
-
-**File**: `pkg/templates/compile.go` (modified, +48/-0)
-```diff
-@@ -282,7 +282,39 @@ func parseFromSource(filePath string, preprocessor Preprocessor, options *protoc
- 		sourceBytes = data
- 		sourceDigest = sha256.Sum256(data)
- 
-+		// a local template is expanded before it is decoded, because a file
-+		// include cannot be resolved at scan time. The bytes of the file as
-+		// written are what the signature covers, so an include cannot carry
-+		// unsigned content past the check.
-+		asWritten := data
-+		data, err = preprocessTemplateIncludes(data, filePath)
-+		if err != nil {
-+			return nil, err
-+		}
-+		// a template that is signed cannot be verified once an include has
-+		// changed its content: the included file is not part of the bytes that
-+		// were signed. Saying so is better than the verification failure that
-+		// reads like a corrupted file.
-+		expanded := !bytes.Equal(data, asWritten)
-+		if expanded {
-+			if len(signer.TrailingSignature(asWritten)) > 0 {
-+				return nil, errkit.Newf("template %s is signed and carries include directives: the included content is not part of the signed bytes, so the template cannot be verified", filePath)
-+			}
-+		}
-+
- 		template, cacheableTemplate, err = parseTemplateFromData(data, preprocessor, options, false)
-+		carriesDirective := expanded || yaml.HasIncludes(asWritten)
-+		if template != nil {
-+			template.ExpandedIncludes = carriesDirective
-+		}
-+		if carriesDirective {
-+			// the cache is keyed on the modification time of the file alone, so
-+			// a cached expanded template would keep serving the previous include
-+			// after the included file changed, and a directive whose target did
-+			// not exist yet leaves the bytes unchanged: a template that carries
-+			// a directive is rebuilt on every parse instead.
-+			cacheableTemplate = nil
-+		}
- 	}
- 
- 	if err != nil {
-@@ -893,6 +925,22 @@ func ParseTemplateFromReader(reader io.Reader, preprocessor Preprocessor, option
- 	return template, err
- }
- 
-+// preprocessTemplateIncludes expands the include directives of a local template
-+// file, and the expanded bytes are what the template is parsed and verified
-+// from. A signed template that carries an include therefore fails verification:
-+// the digest covers the file as written, and an included file is not signed with
-+// it, so trusting the expanded template would grant verified status to content
-+// that was never signed.
-+//
-+// A template that arrives as data from a reader or a remote snapshot has no path
-+// to resolve a directive against, and its directives stay comments.
-+func preprocessTemplateIncludes(data []byte, filePath string) ([]byte, error) {
-+	if !fileutil.FileExists(filePath) || config.GetTemplateFormatFromExt(filePath) != config.YAML {
-+		return data, nil
-+	}
-+	return yaml.PreProcess(data, filePath)
-+}
-+
- // parseTemplateFromData parses and compiles template data while also returning
- // the prepared pre-compilation template definition that is safe to cache.
- // honourParserStrictness is true for [ParseTemplateFromReader]; file parsing
-```
-
-**File**: `pkg/templates/include_cache_test.go` (added, +36/-0)
-```diff
-@@ -0,0 +1,36 @@
-+package templates
-+
-+import (
-+	"os"
-+	"path/filepath"
-+	"testing"
-+
-+	"github.com/stretchr/testify/require"
-+
-+	"github.com/projectdiscovery/nuclei/v3/pkg/catalog/disk"
-+)
-+
-+// TestParseTemplateKeepsAnIncludeTemplateListed guards the two views of a
-+// template that carries an include directive: a listing of the templates has to
-+// find it, and a parse has to expand the directive again rather than take the
-+// stored entry back.
-+func TestParseTemplateKeepsAnIncludeTemplateListed(t *testing.T) {
-+	dir := t.TempDir()
-+	child := filepath.Join(dir, "child.yaml")
-+	require.NoError(t, os.WriteFile(child, []byte("  users:\n    - admin\n"), 0o600))
-+
-+	parent := filepath.Join(dir, "parent.yaml")
-+	source := "id: listed-include\ninfo:\n  name: listed include\n  author: test\n  severity: info\nhttp:\n  - method: GET\n    path:\n      - \"{{BaseURL}}/{{users}}\"\n    payloads:\n      # !include:" + child + "\n    matchers:\n      - type: status\n        status:\n          - 200\n"
-+	require.NoError(t, os.WriteFile(parent, []byte(source), 0o600))
-+
-+	parser := NewParser()
-+	parser.NoStrictSyntax = true
-+	_, err := parser.ParseTemplate(parent, disk.NewCatalog(""))
-+	require.NoError(t, err)
-+
-+	listed, _, _ := parser.parsedTemplatesCache.Has(parent)
-+	require.NotNil(t, listed, "a template with an include directive is missing from the cache a listing reads")
-+
-+	served, _, _ := parser.parsedTemplatesCache.HasForSyntax(parent, true)
-+	require.Nil(t, served, "a parse was served the stored entry instead of expanding the directive again")
-+}
-```
-
-**File**: `pkg/templates/include_compile_test.go` (added, +197/-0)
-```diff
-@@ -0,0 +1,197 @@
-+package templates_test
-+
-+import (
-+	"os"
-+	"path/filepath"
-+	"testing"
-+
-+	"github.com/stretchr/testify/require"
-+
-+	"github.com/projectdiscovery/nuclei/v3/pkg/catalog/disk"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/templates"
-+)
-+
-+// TestParseExpandsIncludesInTheCompiledTemplate guards the template that is
-+// compiled, not the one that is inspected: the loader preprocesses the file to
-+// read its metadata, but the compile path used to decode the file again without
-+// expanding the include, so the scan ran without the payloads the template
-+// pulled in.
-+func TestParseExpandsIncludesInTheCompiledTemplate(t *testing.T) {
-+	setup()
-+
-+	dir := t.TempDir()
-+	childPath := filepath.Join(dir, "child.yaml")
-+	require.NoError(t, os.WriteFile(childPath, []byte("  users:\n    - admin\n    - root\n"), 0o600))
-+
-+	templatePath := filepath.Join(dir, "included-payloads.yaml")
-+	source := "id: included-payloads\ninfo:\n  name: included payloads\n  author: test\n  severity: info\nhttp:\n  - method: GET\n    path:\n      - \"{{BaseURL}}/{{users}}\"\n    payloads:\n      # !include:" + childPath + "\n    matchers:\n      - type: status\n        status:\n          - 200\n"
-+	require.NoError(t, os.WriteFile(templatePath, []byte(source), 0o600))
-+
-+	options := executerOpts.Copy()
-+	// a copy of the scan options, because the default options are shared by the
-+	// tests of this package and a strictness set on them would leak
-+	options.Options = executerOpts.Options.Copy()
-+	options.Options.NoStrictSyntax = true
-+	options.TemplatePath = templatePath
-+
-+	parsed, err := templates.Parse(templatePath, nil, options)
-+	require.NoError(t, err)
-+	require.NotNil(t, parsed)
-+	require.NotEmpty(t, parsed.RequestsHTTP)
-+
-+	request := parsed.RequestsHTTP[0]
-+	require.Contains(t, request.Payloads, "users", "the payload the template included is missing from the compiled request")
-+	values, ok := request.Payloads["users"].([]interface{})
-+	require.True(t, ok, "the included payload is not a list: %#v", request.Payloads["users"])
-+	require.Equal(t, []interface{}{"admin", "root"}, values)
-+}
-+
-+// TestParseRejectsASignedTemplateWithAnInclude guards the signature of a
-+// template whose content comes from an include: the included file is not part of
-+// the bytes that were signed, so the template cannot be verified. The error says
-+// that, rather than the verification failure that reads like a corrupted file.
-+func TestParseRejectsASignedTemplateWithAnInclude(t *testing.T) {
-+	setup()
-+
-+	dir := t.TempDir()
-+	childPath := filepath.Join(dir, "child.yaml")
-+	require.NoError(t, os.WriteFile(childPath, []byte("  users:\n    - admin\n"), 0o600))
-+
-+	templatePath := filepath.Join(dir, "signed-with-include.yaml")
-+	source := "id: signed-with-include\ninfo:\n  name: signed with include\n  author: test\n  severity: info\nhttp:\n  - method: GET\n    path:\n      - \"{{BaseURL}}/{{users}}\"\n    payloads:\n      # !include:" + childPath + "\n    matchers:\n      - type: status\n        status:\n          - 200\n# digest: 4a0a0047304502200c1f0e6c6a6f6f0d0e6a0a0b0c0d0e0f101112131415161718191a1b1c1d1e1f0221009a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b9c8d7e6f5a4b3c2d1e0f9a8b\n"
-+	require.NoError(t, os.WriteFile(templatePath, []byte(source), 0o600))
-+
-+	options := executerOpts.Copy()
-+	options.Options = executerOpts.Options.Copy()
-+	options.Options.NoStrictSyntax = true
-+	options.TemplatePath = templatePath
-+
-+	_, err := templates.Parse(templatePath, nil, options)
-+	require.Error(t, err)
-+	require.Contains(t, err.Error(), "carries include directives")
-+	require.Contains(t, err.Error(), "cannot be verified")
-+}
-+
-+// TestParseKeepsATemplateThatQuotesTheSignatureMarker guards the signature check
-+// from a false positive: a template can quote the marker text in its own content,
-+// and only a marker on the last line, carrying a hex digest, means the template
-+// is signed. A quoted marker must not turn an ordinary include into a rejection.
-+func TestParseKeepsATemplateThatQuotesTheSignatureMarker(t *testing.T) {
-+	setup()
-+
-+	dir := t.TempDir()
-+	childPath := filepath.Join(dir, "child.yaml")
-+	require.NoError(t, os.WriteFile(childPath, []byte("  users:\n    - admin\n"), 0o600))
-+
-+	templatePath := filepath.Join(dir, "quoted-marker.yaml")
-+	source := "id: quoted-marker\ninfo:\n  name: quoted marker\n  author: test\n  severity: info\n  description: |\n    # digest: this line only documents the marker\nhttp:\n  - method: GET\n    path:\n      - \"{{BaseURL}}/{{users}}\"\n    payloads:\n      # !include:" + childPath + "\n    matchers:\n      - type: status\n        status:\n          - 200\n"
-+	require.NoError(t, os.WriteFile(templatePath, []byte(source), 0o600))
-+
-+	options := executerOpts.Copy()
-+	options.Options = executerOpts.Options.Copy()
-+	options.Options.NoStrictSyntax = true
-+	options.TemplatePath = templatePath
-+
-+	parsed, err := templates.Parse(templatePath, nil, options)
-+	require.NoError(t, err, "a template that quotes the signature 
-```
-
----
-
-### Incident Patch 2: `09332d9e` (2026-12-27)
-**Commit Message**: fix(fuzz): preserve encoded delimiters when rebuilding path segments (#8365)
-
-**File**: `pkg/fuzz/analyzers/xss/analyzer.go` (modified, +13/-1)
-```diff
-@@ -47,10 +47,22 @@ func (a *XSSAnalyzer) Analyze(options *analyzers.Options) (bool, string, error)
- 		return false, "", err
- 	}
- 
--	ctx, err := AnalyzeReflectionContext(body, payload)
-+	// The payload is sent as generated, but the response reflects the value
-+	// the target decoded from it.
-+	marker := gr.DecodedValue
-+	if marker == "" {
-+		marker = payload
-+	}
-+	ctx, err := AnalyzeReflectionContext(body, marker)
- 	if err != nil {
- 		return false, "", err
- 	}
-+	if ctx == ContextUnknown && marker != payload {
-+		ctx, err = AnalyzeReflectionContext(body, payload)
-+		if err != nil {
-+			return false, "", err
-+		}
-+	}
- 	if ctx == ContextUnknown {
- 		return false, "", nil
- 	}
-```
-
-**File**: `pkg/fuzz/analyzers/xss/analyzer_test.go` (modified, +74/-1)
-```diff
-@@ -1,6 +1,79 @@
- package xss
- 
--import "testing"
-+import (
-+	"fmt"
-+	"net/http"
-+	"net/http/httptest"
-+	"testing"
-+
-+	"github.com/projectdiscovery/nuclei/v3/pkg/fuzz"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/fuzz/analyzers"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/fuzz/component"
-+	"github.com/projectdiscovery/retryablehttp-go"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+func TestAnalyzePathDecodedReflection(t *testing.T) {
-+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		// reflects the decoded path, as most servers do
-+		_, _ = fmt.Fprintf(w, "<html><body><p>%s</p></body></html>", r.URL.Path)
-+	}))
-+	defer srv.Close()
-+
-+	req, err := retryablehttp.NewRequest(http.MethodGet, srv.URL+"/a%20b", nil)
-+	require.NoError(t, err)
-+
-+	path := component.NewPath()
-+	_, err = path.Parse(req)
-+	require.NoError(t, err)
-+
-+	client := retryablehttp.NewClient(retryablehttp.DefaultOptionsSingle)
-+	found, details, err := (&XSSAnalyzer{}).Analyze(&analyzers.Options{
-+		HttpClient: client,
-+		FuzzGenerated: fuzz.GeneratedRequest{
-+			Request:       req,
-+			Component:     path,
-+			Key:           "1",
-+			Value:         "a%20bMARK",
-+			DecodedValue:  "a bMARK",
-+			OriginalValue: "a%20b",
-+		},
-+	})
-+	require.NoError(t, err)
-+	require.True(t, found)
-+	require.Contains(t, details, "xss-reflected")
-+}
-+
-+func TestAnalyzePathEncodedReflection(t *testing.T) {
-+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		// reflects the request target as sent, without decoding it
-+		_, _ = fmt.Fprintf(w, "<html><body><p>%s</p></body></html>", r.RequestURI)
-+	}))
-+	defer srv.Close()
-+
-+	req, err := retryablehttp.NewRequest(http.MethodGet, srv.URL+"/a%20b", nil)
-+	require.NoError(t, err)
-+
-+	path := component.NewPath()
-+	_, err = path.Parse(req)
-+	require.NoError(t, err)
-+
-+	client := retryablehttp.NewClient(retryablehttp.DefaultOptionsSingle)
-+	found, details, err := (&XSSAnalyzer{}).Analyze(&analyzers.Options{
-+		HttpClient: client,
-+		FuzzGenerated: fuzz.GeneratedRequest{
-+			Request:       req,
-+			Component:     path,
-+			Key:           "1",
-+			Value:         "a%20bMARK",
-+			DecodedValue:  "a bMARK",
-+			OriginalValue: "a%20b",
-+		},
-+	})
-+	require.NoError(t, err)
-+	require.True(t, found)
-+	require.Contains(t, details, "xss-reflected")
-+}
- 
- func TestAnalyzeReflectionContext(t *testing.T) {
- 	const marker = "FUZZ1337MARKER"
-```
-
-**File**: `pkg/fuzz/component/path.go` (modified, +111/-18)
-```diff
-@@ -3,13 +3,13 @@ package component
- import (
- 	"context"
- 	"maps"
-+	"net/url"
- 	"slices"
- 	"strconv"
- 	"strings"
- 
- 	"github.com/projectdiscovery/nuclei/v3/pkg/fuzz/dataformat"
- 	"github.com/projectdiscovery/retryablehttp-go"
--	urlutil "github.com/projectdiscovery/utils/url"
- )
- 
- // Path is a component for a request Path
-@@ -48,10 +48,20 @@ func (q *Path) Name() string {
- // parsed component
- func (q *Path) Parse(req *retryablehttp.Request) (bool, error) {
- 	q.req = req
--	q.originalPath = req.Path
-+	// Origin-form raw request targets keep the path as written in both Path
-+	// and RawPath; decode Path so EscapedPath returns RawPath as it is
-+	// instead of escaping it again.
-+	u := *req.URL.URL
-+	if u.RawPath != "" && u.RawPath == u.Path {
-+		if decoded, err := url.PathUnescape(u.RawPath); err == nil {
-+			u.Path = decoded
-+		}
-+	}
-+	rawPath := u.EscapedPath()
-+	q.originalPath = rawPath
- 	q.value = NewValue("")
- 
--	split := strings.Split(req.Path, "/")
-+	split := strings.Split(rawPath, "/")
- 	var segments []string
- 	for i, segment := range split {
- 		if segment == "" && i == 0 {
-@@ -118,7 +128,7 @@ func (q *Path) Iterate(callback func(key string, value interface{}) error) (err
- // SetValue sets a value in the component
- // for a key
- func (q *Path) SetValue(key string, value string) error {
--	escaped := urlutil.PathEncode(value)
-+	escaped := encodePathSegment(value)
- 	if !q.value.SetParsedValue(key, escaped) {
- 		return ErrSetValue
- 	}
-@@ -136,7 +146,7 @@ func (q *Path) Delete(key string) error {
- // Rebuild returns a new request with the
- // component rebuilt
- func (q *Path) Rebuild() (*retryablehttp.Request, error) {
--	// Use the snapshot of the original path to avoid mutation from Clone/UpdateRelPath
-+	// Use the snapshot of the original path to avoid mutation across rebuilds
- 	originalSplit := strings.Split(q.originalPath, "/")
- 
- 	// Create a new slice to hold the rebuilt segments
-@@ -182,27 +192,110 @@ func (q *Path) Rebuild() (*retryablehttp.Request, error) {
- 		segmentIndex++
- 	}
- 
--	// Join the segments back into a path
-+	// Join the segments back into an escaped path
- 	rebuiltPath := strings.Join(rebuiltSegments, "/")
- 
--	if unescaped, err := urlutil.PathDecode(rebuiltPath); err == nil {
--		// this is handle the case where anyportion of path has url encoded data
--		// by default the http/request official library will escape/encode special characters in path
--		// to avoid double encoding we unescape/decode already encoded value
--		//
--		// if there is a invalid url encoded value like %99 then it will still be encoded as %2599 and not %99
--		// the only way to make sure it stays as %99 is to implement raw request and unsafe for fuzzing as well
--		rebuiltPath = unescaped
--	}
--
--	// Clone the request and update the path
-+	// Clone the request and update the path directly on url.URL without
-+	// re-parsing as a relative URL, so encoded delimiters (%3F, %23, %2F)
-+	// stay in the path and existing query parameters and fragments are preserved.
- 	cloned := q.req.Clone(context.Background())
--	if err := cloned.UpdateRelPath(rebuiltPath, true); err != nil {
-+	if decoded, err := url.PathUnescape(rebuiltPath); err == nil {
-+		cloned.Path = decoded
-+		// Keep RawPath even when EscapedPath would match it, since the URL
-+		// wrapper serializes Path without escaping when RawPath is empty.
- 		cloned.RawPath = rebuiltPath
-+	} else {
-+		cloned.Path = rebuiltPath
-+		cloned.RawPath = ""
- 	}
- 	return cloned, nil
- }
- 
-+// IsValidPercentEscape reports whether s[i:] starts with a valid %XX
-+// percent-encoded triplet.
-+func IsValidPercentEscape(s string, i int) bool {
-+	return i >= 0 && i < len(s)-2 && s[i] == '%' && isHexDigit(s[i+1]) && isHexDigit(s[i+2])
-+}
-+
-+// EscapeInvalidPercentEscapes escapes bare or incomplete '%' bytes as "%25"
-+// while leaving valid %XX triplets and all other bytes untouched so adjacent
-+// characters cannot turn a bare '%' into a %XX escape before SetValue encodes
-+// the segment.
-+func EscapeInvalidPercentEscapes(s string) string {
-+	if !strings.ContainsRune(s, '%') {
-+		return s
-+	}
-+	var b strings.Builder
-+	written := 0
-+	for i := 0; i < len(s); {
-+		if s[i] == '%' {
-+			if IsValidPercentEscape(s, i) {
-+				i += 3
-+				continue
-+			}
-+			if b.Len() == 0 {
-+				b.Grow(len(s) + 2)
-+			}
-+			b.WriteString(s[written:i])
-+			b.WriteString("%25")
-+			i++
-+			written = i
-+			continue
-+		}
-+		i++
-+	}
-+	if b.Len() == 0 {
-+		return s
-+	}
-+	b.WriteString(s[written:])
-+	return b.String()
-+}
-+
-+// encodePathSegment percent-encodes bytes that cannot appear unescaped in
-+// net/url.URL.RawPath while preserving valid pre-encoded %XX sequences.
-+func encodePathSegment(s string) string {
-+	var b strings.Builder
-+	b.Grow(len(s))
-+	for i := 0; i < len(s); i++ {
-+		c := s[i]
-+		if c == '%' {
-+			if IsValidPercentEscape(s, i) {
-+				b.WriteString(s[i : i+3])
-+				i += 2
-+				continue
-+			}
-+			b.WriteString("%25")
-+			continue
-+		}
-+		if isValidPathChar(c) {
-+			b.WriteByte(c)
-+			continue
-+		}
-+		const uppe
-```
-
-**File**: `pkg/fuzz/component/path_test.go` (modified, +350/-0)
-```diff
-@@ -4,7 +4,9 @@ import (
- 	"net/http"
- 	"testing"
- 
-+	"github.com/projectdiscovery/nuclei/v3/pkg/input/types"
- 	"github.com/projectdiscovery/retryablehttp-go"
-+	urlutil "github.com/projectdiscovery/utils/url"
- 	"github.com/stretchr/testify/require"
- )
- 
-@@ -171,6 +173,354 @@ func TestPathComponent_SQLInjection(t *testing.T) {
- 	t.Logf("Full URL: %s", newReq.String())
- }
- 
-+func TestURLComponent_ReservedCharactersStayInPath(t *testing.T) {
-+	tests := []struct {
-+		name               string
-+		rawURL             string
-+		targetSegment      string
-+		payload            string
-+		expectedRequestURI string
-+	}{
-+		{
-+			name:               "encoded question mark in another segment",
-+			rawURL:             "https://example.com/search/what%3Fx/1?q=1",
-+			targetSegment:      "1",
-+			payload:            "2",
-+			expectedRequestURI: "/search/what%3Fx/2?q=1",
-+		},
-+		{
-+			name:               "encoded hash in another segment",
-+			rawURL:             "https://example.com/tag/c%23/1",
-+			targetSegment:      "1",
-+			payload:            "2",
-+			expectedRequestURI: "/tag/c%23/2",
-+		},
-+		{
-+			name:               "encoded slash stays one segment",
-+			rawURL:             "https://example.com/files/a%2Fb/x",
-+			targetSegment:      "x",
-+			payload:            "y",
-+			expectedRequestURI: "/files/a%2Fb/y",
-+		},
-+		{
-+			name:               "payload with hash",
-+			rawURL:             "https://example.com/user/1?q=1",
-+			targetSegment:      "1",
-+			payload:            "1' OR 1=1#",
-+			expectedRequestURI: "/user/1'%20OR%201=1%23?q=1",
-+		},
-+		{
-+			name:               "payload with question mark",
-+			rawURL:             "https://example.com/user/1",
-+			targetSegment:      "1",
-+			payload:            "x?y=z",
-+			expectedRequestURI: "/user/x%3Fy=z",
-+		},
-+		{
-+			name:               "already-encoded payload",
-+			rawURL:             "https://example.com/a/b/c",
-+			targetSegment:      "b",
-+			payload:            "%2e%2e%2f",
-+			expectedRequestURI: "/a/%2e%2e%2f/c",
-+		},
-+		{
-+			name:               "special chars and invalid percent keep adjacent encoded slash",
-+			rawURL:             "https://example.com/files/a%2Fb/1?x=1&y=2",
-+			targetSegment:      "1",
-+			payload:            `val"<tag>100%%ZZ`,
-+			expectedRequestURI: "/files/a%2Fb/val%22%3Ctag%3E100%25%25ZZ?x=1&y=2",
-+		},
-+		{
-+			name:               "trailing slash and query preserved",
-+			rawURL:             "https://example.com/api/v1/items/?x=1&y=2",
-+			targetSegment:      "items",
-+			payload:            "a%3Fb%23c",
-+			expectedRequestURI: "/api/v1/a%3Fb%23c/?x=1&y=2",
-+		},
-+	}
-+
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			req, err := retryablehttp.NewRequest(http.MethodGet, tt.rawURL, nil)
-+			require.NoError(t, err)
-+
-+			p := NewPath()
-+			found, err := p.Parse(req)
-+			require.NoError(t, err)
-+			require.True(t, found)
-+
-+			matched := false
-+			err = p.Iterate(func(key string, value interface{}) error {
-+				if value.(string) == tt.targetSegment {
-+					matched = true
-+					return p.SetValue(key, tt.payload)
-+				}
-+				return nil
-+			})
-+			require.NoError(t, err)
-+			require.True(t, matched, "expected segment %q to be found", tt.targetSegment)
-+
-+			rebuilt, err := p.Rebuild()
-+			require.NoError(t, err)
-+			require.Equal(t, tt.expectedRequestURI, rebuilt.Request.URL.RequestURI())
-+
-+			dump, err := rebuilt.Dump()
-+			require.NoError(t, err)
-+			require.Contains(t, string(dump), "GET "+tt.expectedRequestURI+" HTTP/1.1\r\n")
-+		})
-+	}
-+}
-+
-+func TestURLComponent_EncodedSlashSegmentIndexingAndReset(t *testing.T) {
-+	req, err := retryablehttp.NewRequest(http.MethodGet, "https://example.com/files/a%2Fb/x?x=1&y=2#frag", nil)
-+	require.NoError(t, err)
-+
-+	p := NewPath()
-+	found, err := p.Parse(req)
-+	require.NoError(t, err)
-+	require.True(t, found)
-+
-+	segments := make(map[string]string)
-+	err = p.Iterate(func(key string, value interface{}) error {
-+		segments[key] = value.(string)
-+		return nil
-+	})
-+	require.NoError(t, err)
-+	require.Equal(t, map[string]string{
-+		"1": "files",
-+		"2": "a%2Fb",
-+		"3": "x",
-+	}, segments)
-+
-+	// Simulate single-mode fuzzing across all segments with reset.
-+	require.NoError(t, p.SetValue("2", "probe?a#b"))
-+	rebuilt1, err := p.Rebuild()
-+	require.NoError(t, err)
-+	require.Equal(t, "/files/probe%3Fa%23b/x?x=1&y=2", rebuilt1.Request.URL.RequestURI())
-+	require.Equal(t, "frag", rebuilt1.Fragment)
-+
-+	// Reset segment 2 back to its iterated value, then fuzz segment 3.
-+	require.NoError(t, p.SetValue("2", segments["2"]))
-+	require.NoError(t, p.SetValue("3", "y"))
-+	rebuilt2, err := p.Rebuild()
-+	require.NoError(t, err)
-+	require.Equal(t, "/files/a%2Fb/y?x=1&y=2", rebuilt2.Request.URL.RequestURI())
-+	require.Equal(t, "frag", rebuilt2.Fragment)
-+
-+	t.Run("bracketed segment preserves original encoding on reset", func(t *testing.T) {
-+		for _, tc := range []struct {
-+			name        string
-+			rawURL      string
-+			wantSegment string
-+			wantURI     string
-+		}{
-+			{
-+				name:     
-```
-
-**File**: `pkg/fuzz/execute.go` (modified, +4/-0)
-```diff
-@@ -81,6 +81,10 @@ type GeneratedRequest struct {
- 	FuzzedKeys []string
- 	// Value is the value for the request
- 	Value string
-+	// DecodedValue is Value as the target sees it once percent-escapes are
-+	// decoded, for matching against reflections in responses. Value stays
-+	// escaped so the request can be replayed.
-+	DecodedValue string
- 	// OriginalValue is the original value for the request
- 	OriginalValue string
- 	// OriginalPayload is the original payload for the request
-```
-
-**File**: `pkg/fuzz/parts.go` (modified, +151/-14)
-```diff
-@@ -2,6 +2,8 @@ package fuzz
- 
- import (
- 	"io"
-+	"net/url"
-+	"regexp"
- 	"strconv"
- 	"strings"
- 	"unicode/utf8"
-@@ -26,7 +28,7 @@ func (rule *Rule) checkRuleApplicableOnComponent(component component.Component)
- 	}
- 	foundAny := false
- 	_ = component.Iterate(func(key string, value interface{}) error {
--		if rule.matchKeyOrValue(key, types.ToString(value)) {
-+		if rule.matchComponentKeyOrValue(component, key, types.ToString(value)) {
- 			foundAny = true
- 			return io.EOF
- 		}
-@@ -35,6 +37,30 @@ func (rule *Rule) checkRuleApplicableOnComponent(component component.Component)
- 	return foundAny
- }
- 
-+// matchComponentKeyOrValue matches key/value filters for a component.
-+// For path components, percent-encoded segments are unescaped before matching
-+// value regexes so filters evaluate against decoded segment text.
-+func (rule *Rule) matchComponentKeyOrValue(comp component.Component, key, value string) bool {
-+	if comp != nil && comp.Name() == component.RequestPathComponent && len(rule.valuesRegex) > 0 && strings.ContainsRune(value, '%') {
-+		if decoded, err := url.PathUnescape(value); err == nil {
-+			value = decoded
-+		}
-+	}
-+	return rule.matchKeyOrValue(key, value)
-+}
-+
-+// decodeComponentValue returns value as the target sees it. Path segments are
-+// kept percent-encoded for replay, so they are unescaped here; values of other
-+// components are returned as they are.
-+func decodeComponentValue(comp component.Component, value string) string {
-+	if comp != nil && comp.Name() == component.RequestPathComponent {
-+		if decoded, err := url.PathUnescape(component.EscapeInvalidPercentEscapes(value)); err == nil {
-+			return decoded
-+		}
-+	}
-+	return value
-+}
-+
- // executePartComponent executes this rule on a given component and payload
- func (rule *Rule) executePartComponent(input *ExecuteRuleInput, payload ValueOrKeyValue, ruleComponent component.Component) error {
- 	// Note: component needs to be cloned because they contain values copied by reference
-@@ -54,7 +80,7 @@ func (rule *Rule) executePartComponentOnValues(input *ExecuteRuleInput, payloadS
- 	var fuzzedKeys []string
- 	finalErr := ruleComponent.Iterate(func(key string, value interface{}) error {
- 		valueStr := types.ToString(value)
--		if !rule.matchKeyOrValue(key, valueStr) {
-+		if !rule.matchComponentKeyOrValue(ruleComponent, key, valueStr) {
- 			// ignore non-matching keys
- 			return nil
- 		}
-@@ -206,6 +232,7 @@ func (rule *Rule) execWithInput(input *ExecuteRuleInput, httpReq *retryablehttp.
- 		Key:             key,
- 		FuzzedKeys:      append([]string(nil), fuzzedKeys...),
- 		Value:           value,
-+		DecodedValue:    decodeComponentValue(component, value),
- 		OriginalValue:   originalValue,
- 		OriginalPayload: originalPayload,
- 	}
-@@ -225,6 +252,7 @@ func (rule *Rule) executeEvaluate(input *ExecuteRuleInput, key, value, payload s
- // executeEvaluateOn is executeEvaluate for a value of ruleComponent. When the
- // component escapes the values it decoded, the parts of value joined with the
- // payload are escaped and a plain payload is escaped while markup is kept.
-+// A path keeps the percent-escapes of value as they are.
- func (rule *Rule) executeEvaluateOn(input *ExecuteRuleInput, ruleComponent component.Component, key, value, payload string, interactshURLs []string) (string, []string, error) {
- 	values := generators.MergeMaps(rule.options.Variables.GetAll(), map[string]interface{}{
- 		"value": value,
-@@ -245,8 +273,9 @@ func (rule *Rule) executeEvaluateOn(input *ExecuteRuleInput, ruleComponent compo
- 	if escaper, ok := ruleComponent.(component.ValueEscaper); ok {
- 		escape = func(s string) string { return escaper.EscapeValue(key, s) }
- 	}
-+	preservePercentEscapes := ruleComponent != nil && ruleComponent.Name() == component.RequestPathComponent
- 	replacement := escapePayload(ruleComponent, key, result.Text)
--	replaced := rule.executeRuleTypes(input, value, replacement, escape)
-+	replaced := rule.executeRuleTypes(input, value, replacement, preservePercentEscapes, escape)
- 
- 	return replaced, result.InteractURLs, nil
- }
-@@ -286,15 +315,19 @@ func setEvaluatedValue(ruleComponent component.Component, key, evaluated string)
- // ex: prefix, postfix, infix, replace , replace-regex
- //
- // escape, when set, is applied to the parts of value kept around replacement.
--func (rule *Rule) executeRuleTypes(_ *ExecuteRuleInput, value, replacement string, escape func(string) string) string {
-+// preservePercentEscapes keeps the %XX escapes of a path value intact.
-+func (rule *Rule) executeRuleTypes(_ *ExecuteRuleInput, value, replacement string, preservePercentEscapes bool, escape func(string) string) string {
- 	original := func(s string) string {
- 		if escape == nil {
- 			return s
- 		}
- 		return escape(s)
- 	}
- 	var builder strings.Builder
--	if rule.ruleType == prefixRuleType || rule.ruleType == postfixRuleType {
-+	if rule.ruleType == prefixRuleType || rule.ruleType == postfixRuleType || rule.ruleType == infixRuleType {
-+		if preservePercentEscapes {
-+			replacement = com
-```
-
-**File**: `pkg/fuzz/parts_compile_test.go` (modified, +1/-1)
-```diff
-@@ -117,7 +117,7 @@ func TestInfixKeepsRunesWhole(t *testing.T) {
- 	}
- 	for _, test := range tests {
- 		t.Run(test.value, func(t *testing.T) {
--			got := rule.executeRuleTypes(nil, test.value, "X", nil)
-+			got := rule.executeRuleTypes(nil, test.value, "X", false, nil)
- 			require.True(t, utf8.ValidString(got), "fuzzed value must stay valid UTF-8")
- 			require.Equal(t, test.want, got)
- 		})
-```
-
-**File**: `pkg/fuzz/parts_path_test.go` (added, +1309/-0)
-```diff
-@@ -0,0 +1,1309 @@
-+package fuzz
-+
-+import (
-+	"context"
-+	"net/http"
-+	"regexp"
-+	"strconv"
-+	"strings"
-+	"testing"
-+
-+	"github.com/projectdiscovery/nuclei/v3/pkg/fuzz/component"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/types"
-+	"github.com/projectdiscovery/retryablehttp-go"
-+	urlutil "github.com/projectdiscovery/utils/url"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+func executePathRule(t *testing.T, targetURL string, rule *Rule) ([]string, error) {
-+	t.Helper()
-+
-+	err := rule.Compile(nil, &protocols.ExecutorOptions{
-+		Variables: newFuzzTestVariables(),
-+		Options:   &types.Options{},
-+	})
-+	require.NoError(t, err)
-+
-+	req, err := retryablehttp.NewRequest(http.MethodGet, targetURL, nil)
-+	require.NoError(t, err)
-+
-+	var uris []string
-+	err = rule.Execute(&ExecuteRuleInput{
-+		Input:       contextargs.NewWithInput(context.Background(), targetURL),
-+		BaseRequest: req,
-+		Callback: func(gr GeneratedRequest) bool {
-+			uris = append(uris, gr.Request.Request.URL.RequestURI())
-+			return true
-+		},
-+	})
-+	return uris, err
-+}
-+
-+func TestPathRuleInfixPreservesPercentEncodedSequences(t *testing.T) {
-+	t.Parallel()
-+
-+	tests := []struct {
-+		name         string
-+		targetURL    string
-+		mode         string
-+		payload      string
-+		expectedURIs []string
-+	}{
-+		{
-+			name:         "encoded space in middle",
-+			targetURL:    "https://example.com/a%20b",
-+			mode:         "single",
-+			payload:      "X",
-+			expectedURIs: []string{"/aX%20b"},
-+		},
-+		{
-+			name:         "single encoded space segment",
-+			targetURL:    "https://example.com/%20",
-+			mode:         "single",
-+			payload:      "X",
-+			expectedURIs: []string{"/%20X"},
-+		},
-+		{
-+			name:         "two consecutive encoded spaces",
-+			targetURL:    "https://example.com/a%20%20b",
-+			mode:         "single",
-+			payload:      "X",
-+			expectedURIs: []string{"/a%20X%20b"},
-+		},
-+		{
-+			name:         "encoded slash in middle",
-+			targetURL:    "https://example.com/a%2Fb",
-+			mode:         "single",
-+			payload:      "X",
-+			expectedURIs: []string{"/aX%2Fb"},
-+		},
-+		{
-+			name:         "single encoded slash segment",
-+			targetURL:    "https://example.com/%2F",
-+			mode:         "single",
-+			payload:      "X",
-+			expectedURIs: []string{"/%2FX"},
-+		},
-+		{
-+			name:         "lowercase encoded slash",
-+			targetURL:    "https://example.com/a%2fb",
-+			mode:         "single",
-+			payload:      "X",
-+			expectedURIs: []string{"/aX%2fb"},
-+		},
-+		{
-+			name:         "two encoded spaces only",
-+			targetURL:    "https://example.com/%20%20",
-+			mode:         "single",
-+			payload:      "X",
-+			expectedURIs: []string{"/%20X%20"},
-+		},
-+		{
-+			name:         "encoded space at end",
-+			targetURL:    "https://example.com/ab%20",
-+			mode:         "single",
-+			payload:      "X",
-+			expectedURIs: []string{"/aXb%20"},
-+		},
-+		{
-+			name:         "encoded space at start",
-+			targetURL:    "https://example.com/%20ab",
-+			mode:         "single",
-+			payload:      "X",
-+			expectedURIs: []string{"/%20Xab"},
-+		},
-+		{
-+			name:         "double-encoded percent stays intact",
-+			targetURL:    "https://example.com/%2520",
-+			mode:         "single",
-+			payload:      "X",
-+			expectedURIs: []string{"/%25X20"},
-+		},
-+		{
-+			name:         "query string preserved with infix",
-+			targetURL:    "https://example.com/a%20b?k=1",
-+			mode:         "single",
-+			payload:      "X",
-+			expectedURIs: []string{"/aX%20b?k=1"},
-+		},
-+		{
-+			name:         "reserved delimiter payload in infix",
-+			targetURL:    "https://example.com/a%20b?k=1",
-+			mode:         "single",
-+			payload:      "?#",
-+			expectedURIs: []string{"/a%3F%23%20b?k=1"},
-+		},
-+		{
-+			name:         "multiple mode across encoded segments",
-+			targetURL:    "https://example.com/a%20b/a%2Fb",
-+			mode:         "multiple",
-+			payload:      "X",
-+			expectedURIs: []string{"/aX%20b/aX%2Fb"},
-+		},
-+		{
-+			name:         "utf8 percent-encoded segment keeps triplets intact",
-+			targetURL:    "https://example.com/%D0%BF",
-+			mode:         "single",
-+			payload:      "X",
-+			expectedURIs: []string{"/%D0X%BF"},
-+		},
-+	}
-+
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			t.Parallel()
-+
-+			rule := &Rule{
-+				Part: component.RequestPathComponent,
-+				Type: "infix",
-+				Mode: tt.mode,
-+				Fuzz: SliceOrMapSlice{Value: []string{tt.payload}},
-+			}
-+
-+			got, err := executePathRule(t, tt.targetURL, rule)
-+			require.NoError(t, err)
-+			require.Equal(t, tt.expectedURIs, got)
-+		})
-+	}
-+}
-+
-+func TestPathRuleValuesFilterMatchesDecodedSegments(t *testing.T) {
-+	t.Parallel()
-+
-+	tests := []struct {
-+		name             string
-+		targetURL        string
-+		keys             []string
-+		valuesRegex      []string
-+		expectedURIs     []string
-+		expectNotApplied bool
-+	}{
-+		{
-+			name:         "decoded space filter matches encoded segment",
-+			targ
+@@ -314,8 +314,8 @@ github.com/clbanning/mxj/v2 v2.7.0/go.mod h1:hNiWqW14h+kc+MdF9C6/YoRfjEJoR3ou6tn
+ github.com/client9/misspell v0.3.4/go.mod h1:qj6jICC3Q7zFZvVWo7KLAzC3yx5G7kyvSDkc90ppPyw=
+ github.com/cloudflare/cfssl v1.7.1 h1:nMC84ouypIM/AXrrY24ql70cEtkelfxq4NZ67Ur8pG8=
+ github.com/cloudflare/cfssl v1.7.1/go.mod h1:WLpD4XaYgn44qgQ4W+tvGJEr59/snfQn6LwUrXloxx0=
+-github.com/cloudflare/circl v1.6.3 h1:9GPOhQGF9MCYUeXyMYlqTR6a5gTrgR/fBLXvUgtVcg8=
+-github.com/cloudflare/circl v1.6.3/go.mod h1:2eXP6Qfat4O/Yhh8BznvKnJ+uzEoTQ6jVKJRn81BiS4=
++github.com/cloudflare/circl v1.6.4 h1:pOXuDTCEYyzydgUpQ0CQz3LsinKjiSk6nNP5Lt5K64U=
++github.com/cloudflare/circl v1.6.4/go.mod h1:YxarevkLlbaHuWsxG6vmYNWBEsSp4pnp7j+4VljMavY=
+ github.com/cloudwego/base64x v0.1.6 h1:t11wG9AECkCDk5fMSoxmufanudBtJ+/HemLstXDLI2M=
+ github.com/cloudwego/base64x v0.1.6/go.mod h1:OFcloc187FXDaYHvrNIjxSe8ncn0OOM8gEHfghB2IPU=
+ github.com/cncf/udpa/go v0.0.0-20191209042840-269d4d468f6f/go.mod h1:M8M6+tZqaGXZJjfX53e64911xZQV5JYwmTeXPW+k8Sc=
+@@ -414,8 +414,8 @@ github.com/fullstorydev/grpcurl v1.9.3 h1:PC1Xi3w+JAvEE2Tg2Gf2RfVgPbf9+tbuQr1Zky
+ github.com/fullstorydev/grpcurl v1.9.3/go.mod h1:/b4Wxe8bG6ndAjlfSUjwseQReUDUvBJiFEB7UllOlUE=
+ github.com/gabriel-vasile/mimetype v1.4.8 h1:FfZ3gj38NjllZIeJAmMhr+qKL8Wu+nOoI3GqacKw1NM=
+ github.com/gabriel-vasile/mimetype v1.4.8/go.mod h1:ByKUIKGjh1ODkGM1asKUbQZOLGrPjydw3hYPU2YU9t8=
+-github.com/gaissmai/bart v0.30.0 h1:K1oTSQ6Nf76bhrgxeTqzZa4hE0M9x4xDfL6n6UG67Sc=
+-github.com/gaissmai/bart v0.30.0/go.mod h1:GREWQfTLRWz/c5FTOsIw+KkscuFkIV5t8Rp7Nd1Td5c=
++github.com/gaissmai/bart v0.31.2 h1:ZnPi6Rv1CzM8Xbyhl/CMlnLNWWxsVTFRvRHGQyktykE=
++github.com/gaissmai/bart v0.31.2/go.mod h1:GREWQfTLRWz/c5FTOsIw+KkscuFkIV5t8Rp7Nd1Td5c=
+ github.com/geoffgarside/ber v1.2.0 h1:/loowoRcs/MWLYmGX9QtIAbA+V/FrnVLsMMPhwiRm64=
+ github.com/geoffgarside/ber v1.2.0/go.mod h1:jVPKeCbj6MvQZhwLYsGwaGI52oUorHoHKNecGT85ZCc=
+ github.com/getkin/kin-openapi v0.149.0 h1:ZbhmVJ4yq5RZDUsyP8lcBcGMsjsaTqXEFt6isdtMDfA=
+@@ -914,8 +914,8 @@ github.com/projectdiscovery/blackrock v0.0.4 h1:xFqk3gqbLDfJuqfpTer+rtwz3q7JLnz/
+ github.com/projectdiscovery/blackrock v0.0.4/go.mod h1:ANUtjDfaVrqB453bzToU+YB4cUbvBRpLvEwoWIwlTss=
+ github.com/projectdiscovery/cdncheck v1.4.0 h1:FP+ALhMtm+HyE8WgeWp3lUvNp3WaE7LCsC7LpB9QsWw=
+ github.com/projectdiscovery/cdncheck v1.4.0/go.mod h1:27FjISwBKtdQXsC31q16xspX5xAu0gbYfF0rs3yGNxs=
+-github.com/projectdiscovery/clistats v0.1.13 h1:93hJCQ2dgINyUI2Mlpm7jhlwyTuT9cPhJxG7rGqgVVQ=
+-github.com/projectdiscovery/clistats v0.1.13/go.mod h1:c5kNfdpYkv93g/V6ZP7fnZphPy8AO5Q7WilCla7uhj0=
++github.com/projectdiscovery/clistats v0.1.14 h1:UP2CcWeo7AU4UAB6bDcd1izh2z9h6a1WX4m3J9SYy/k=
++github.com/projectdiscovery/clistats v0.1.14/go.mod h1:PIUHppy4gArAZqs5nzSsUXgh9KuxG0jOhSw/ioeiEG4=
+ github.com/projectdiscovery/dsl v0.10.0 h1:vr5KToCKlt/lBSc2EUFYCWAOBLuA2cZXqi+w0LVTSFM=
+ github.com/projectdiscovery/dsl v0.10.0/go.mod h1:6sBBWHjqqC5w3/Ozv9OmJAOqjzs4F3SlKcNcZALVhVs=
+ github.com/projectdiscovery/fastdialer v0.6.8 h1:fXC0Y9USVXmMJZxdNCG/kuzmkKqKvD1xTP4q9W4lk1A=
+@@ -936,16 +936,16 @@ github.com/projectdiscovery/goja_nodejs v0.0.0-20261209214636-40b9af86834e h1:OV
+ github.com/projectdiscovery/goja_nodejs v0.0.0-20261209214636-40b9af86834e/go.mod h1:kZm5OJ3pC4F2FQTWQOljh0Ma5jP+s6lEqkTSHC/xixE=
+ github.com/projectdiscovery/goleak v0.0.0-20261209214748-9c67456d68da h1:HMt5rT2A/FTiS6ODT/ZlkqQ1ru2tAKsTJFq5qLn0zlI=
+ github.com/projectdiscovery/goleak v0.0.0-20261209214748-9c67456d68da/go.mod h1:MGXTCXmAphSoG0jZ983z0cpfvgw2BVwUrT+TRMy84oY=
+-github.com/projectdiscovery/gologger v1.1.80 h1:6p+cg3Kw9Y3BS22HW63jlOUQ3GiYgaMDKZ02PmvEmbs=
+-github.com/projectdiscovery/gologger v1.1.80/go.mod h1:NbKMqx/EtveQxkQyDPCWteNwFFPdISgrQ0EOl/ax+0U=
++github.com/projectdiscovery/gologger v1.1.81 h1:Ii0HkShidtIPVdFD1DUwmgfMKX2qWV+PBx5aztpHoos=
++github.com/projectdiscovery/gologger v1.1.81/go.mod h1:cH7zHC9rEW+Fwmh+roHePvKvJsOJBl1xOA3J7a5kask=
+ github.com/projectdiscovery/gostruct v0.0.2 h1:s8gP8ApugGM4go1pA+sVlPDXaWqNP5BBDDSv7VEdG1M=
+ github.com/projectdiscovery/gostruct v0.0.2/go.mod h1:H86peL4HKwMXcQQtEa6lmC8FuD9XFt6gkNR0B/Mu5PE=
+ github.com/projectdiscovery/govaluate v0.0.0-20261208164851-3660bd5ec956 h1:ZaTpWc61ycrL1P23HWtjoeyksuxDW4q6Ooa0PbPheLI=
+ github.com/projectdiscovery/govaluate v0.0.0-20261208164851-3660bd5ec956/go.mod h1:Z3VjpUJV1pnXDwvAddA8aZ4e839SoeftB7CSdZntAVI=
+ github.com/projectdiscovery/gozero v0.1.1 h1:wLiJH11YTMzgrV9AWB24S08wYfGF4/ggm4xdlduQmLk=
+ github.com/projectdiscovery/gozero v0.1.1/go.mod h1:RFHYWR70/YBV74h/0P2l0Crht6lHq8zhJfAluVg97OI=
+-github.com/projectdiscovery/hmap v0.0.109 h1:UHybh3luwT3OG8wodYE8SxGxjUWu8hunh6VKPQ3tVr8=
+-github.com/projectdiscovery/hmap v0.0.109/go.mod h1:VUuqq4maYdJ3OgNDK2KF3wCUGNfyzSzV6Nl2DIcbmxY=
++github.com/projectdiscovery/hmap v0.0.110 h1:gifZU2YYVKRsSRqPjUk8sGr1/TfS9niAgg5kOFTa+mA=
++github.com/projectdiscovery/hmap v0.0.110/go.mod h1:ecd/stlSJvlY76AG7Hhy/Tn6amvSMQhZxhkApOpSyP0=
+ github.com/projectdiscovery/httpx v1.13.1 h1:iBvYlfTevl
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #9320** (closed): fix(generators): drop the empty element an inline payload block leaves (@hakarrr)
+- **PR #9316** (closed): fix(openapi): scan an operation whose body type carries a suffix or a charset (@hakarrr)
+- **PR #9314** (closed): fix(file): identify an archive only when the scan asked for archives (@hakarrr)
+- **PR #9297** (2026-12-28): chore(deps): bump the modules group with 8 updates (@dependabot[bot])
 - **PR #9280** (2026-12-27): fix(code): decide a run's outcome where the worker returns it (@hakarrr)
 - **PR #9279** (closed): perf(input): index -exclude-targets and filter in a single pass (@naslouby-salahe)
-- **PR #9276** (2026-12-27): fix(code): clear only the output prefix the request wrote (@hakarrr)
-- **PR #9270** (closed): fix(workflows): resolve relative step template paths against workflow directory (@naslouby-salahe)
-- **PR #9269** (closed): fix(templates): match trailing signature line only and resolve imports next to template (@naslouby-salahe)
-- **PR #9268** (closed): fix(hostratelimit): reject GetOrCreate after Close and stop evicted limiters on EvictAll (@naslouby-salahe)
 
 ---
 
@@ -3278,45 +2182,50 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. templates): expand include directives before the template is compiled
+## X. deps): bump the modules group with 8 updates
 
 **RULE**:
-When implementing operations in `lib/sdk.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `807004d3`: templates): expand include directives before the template is compiled. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `250d2c13`: deps): bump the modules group with 8 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `lib/sdk.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		// A template whose requests all come from an include fails the parse
-		// before the refusal below is reached, so ask the bytes first and report
-		// why it cannot be signed instead of the parse error.
-		if refuseErr := templates.RefuseIncludeForSigning(data); refuseErr != nil {
-			return data, refuseErr
-		}
-		return data, err
-	}
-	if len(tmpl.Workflows) > 0 {
-		return data, templates.ErrNotATemplate
-	}
-	// the same refusal the file signer applies: a template that carries an
-	// include directive cannot be signed into something the loader accepts. It is
-	// asked before the signed check, or an already signed template that carries a
-	// directive is reported as signed here and then refused when it is loaded.
-	if err := templates.RefuseIncludeForSigning(data); err != nil {
+	github.com/projectdiscovery/clistats v0.1.14
+	github.com/projectdiscovery/freeport v0.0.8
+	github.com/projectdiscovery/gologger v1.1.81
+	github.com/projectdiscovery/hmap v0.0.110
+	github.com/projectdiscovery/networkpolicy v0.1.64
+	github.com/projectdiscovery/ratelimit v0.1.5
+	github.com/projectdiscovery/retryablehttp-go v1.3.41
+	github.com/projectdiscovery/tlsx v1.5.4
+	github.com/projectdiscovery/wappalyzergo v0.3.15
+	github.com/zmap/zcrypto v0.0.0-20261025225231-4cf7949d2321
+	github.com/cloudflare/circl v1.6.4 // indirect
+	github.com/gaissmai/bart v0.31.2 // indirect
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	if len(tmpl.Workflows) > 0 {
-		return data, templates.ErrNotATemplate
-	}
+	github.com/projectdiscovery/clistats v0.1.13
+	github.com/projectdiscovery/gologger v1.1.80
+	github.com/projectdiscovery/hmap v0.0.109
+	github.com/projectdiscovery/networkpolicy v0.1.63
+	github.com/projectdiscovery/ratelimit v0.1.4
+	github.com/projectdiscovery/retryablehttp-go v1.3.40
+	github.com/projectdiscovery/tlsx v1.5.3
+	github.com/projectdiscovery/wappalyzergo v0.3.14
+	github.com/zmap/zcrypto v0.0.0-20261015050653-aa1de3126e87
+	github.com/cloudflare/circl v1.6.3 // indirect
+	github.com/gaissmai/bart v0.30.0 // indirect
+	github.com/projectdiscovery/freeport v0.0.8 // indirect
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `807004d3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `250d2c13` are properly handled with clean fallback behavior.

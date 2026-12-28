@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-28T16:16:33.823Z",
+  "last_updated": "2026-12-28T16:35:10.478Z",
   "total_verified_learnings": 9431,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41985,
+  "total_items": 41996,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -239868,8 +239868,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "8cf7129b",
-      "content_hash": "074edc5e7b46bf9e635915ddc0a86a7f94a7cd03201d1cffc8be2eed8d9f0512",
+      "source_version": "c436dfa3",
+      "content_hash": "c7efc07f1bc59c3c92c502fa5faed23d936f0bea25492737a5176b0a638c525f",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -240982,6 +240982,11 @@
           "number": 16281,
           "title": "Draft NUC 287 Theorems Proved by Decision",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16292,
+          "title": "Add ARC dataset for puzzle 67e8384a",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -240989,7 +240994,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T13:36:47.234Z",
+      "verified_at": "2026-12-28T16:34:37.204Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241043,10 +241048,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "8cf7129b",
-      "content_hash": "4e8c29157742d3e5c16309b0c8ad3df2809a505c3e7aaf5c54a25f3dd2cc8637",
+      "source_version": "c436dfa3",
+      "content_hash": "9b39a8fa25b60e6e32ac7e19e2bb42095534da754ccccc19eb3683567a85b6e0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T13:36:49.180Z"
+      "persisted_at": "2026-12-28T16:34:39.523Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -242198,8 +242203,8 @@
       "slug": "projectdiscovery-nuclei",
       "platform": "github",
       "source_url": "https://github.com/projectdiscovery/nuclei",
-      "source_version": "f55d458b",
-      "content_hash": "0ee9c8a3512ec2f5d55247443d6d4d8e7774bde636e1bc097dcf3dcd186593f8",
+      "source_version": "250d2c13",
+      "content_hash": "ac0b6d9cf3bba6bc59b0d9b235f5f9f55a26440e0ddb03cb62c4bf6b6364ee17",
       "dossier_path": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "promoted_rules": [
@@ -242512,6 +242517,11 @@
           "number": 16197,
           "title": "bound a script's call depth and recover its panic",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16291,
+          "title": "bump the modules group with 8 updates",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242519,7 +242529,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T21:39:54.959Z",
+      "verified_at": "2026-12-28T16:34:34.290Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242561,10 +242571,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "d115e10d",
-      "content_hash": "1cab2a2f8f1af9e4a8344699b0c45ed8e1ff146804e5b1a9fb1372903c484192",
+      "source_version": "250d2c13",
+      "content_hash": "43910033b1cbb9e50ab60991ecdaa9a58b7a0addfe64ef68c2531e1b01309fdc",
       "domain_letter": "G",
-      "persisted_at": "2026-12-27T09:33:15.492Z"
+      "persisted_at": "2026-12-28T16:34:35.882Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei",
@@ -242573,10 +242583,10 @@
       "relative_path": "08_VERIFICATION/projectdiscovery-nuclei-verification-protocol-empirical-defect-shield-for-projec.md",
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery/nuclei",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "f55d458b",
-      "content_hash": "473aafa0d3e7e8e37eae7de3e2902220e185f7bae3bc268cde09fd7cdbcd02ee",
+      "source_version": "250d2c13",
+      "content_hash": "3596c69cc00bf67e0f3bccd0e100712ac68ac1b9f52c13526a239ba6b91a128d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T21:39:57.031Z"
+      "persisted_at": "2026-12-28T16:34:36.342Z"
     },
     "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog": {
       "item_id": "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog",
@@ -243349,10 +243359,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "8cf7129b",
-      "content_hash": "d9803d4a1ce30162c50a35e7a6a1876eea781bc395f403724b6f28d0204b477a",
+      "source_version": "c436dfa3",
+      "content_hash": "6eca65b12c4b3b71137f862558f06a4b85e761e1d6a6e53eea431471b0117025",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T13:36:48.386Z"
+      "persisted_at": "2026-12-28T16:34:38.664Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -243433,13 +243443,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
-      "slug": "codewhale-hq-codewhale",
+      "slug": "hmbown-codewhale",
       "platform": "github",
-      "source_url": "https://github.com/codewhale-hq/Codewhale",
-      "source_version": "dfa55212",
-      "content_hash": "3032e38bc2931dce0de4bb430f501bf04e99d101c785d2134a9591e412bd1056",
-      "dossier_path": "07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
+      "source_url": "https://github.com/Hmbown/Codewhale",
+      "source_version": "431c4c6c",
+      "content_hash": "bb7d8afdcd07d9b9f52466229d68a9ac32c284a15381fe7cc7e1e8a56ff2bb9f",
+      "dossier_path": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
       "promoted_rules": [
         {
           "number": 8492,
@@ -243735,6 +243745,11 @@
           "number": 16214,
           "title": "qualify CoTaskMemFree from ole32.dll on Windows",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16293,
+          "title": "run fold tests, repair rustdoc links and resolve CI lints",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -243742,7 +243757,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T00:55:51.716Z",
+      "verified_at": "2026-12-28T16:34:51.782Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243781,37 +243796,37 @@
       "item_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "dfa55212",
-      "content_hash": "77433bfe891960bcc9338f971e4847c15892ecb8f8b9a60f1c5faa5d0ba27d96",
+      "source_version": "431c4c6c",
+      "content_hash": "2f7a41e35408a938ec3afb9b3fba5c09b9136afcd2d8e306162bfc85cc9342de",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T00:55:53.074Z"
+      "persisted_at": "2026-12-28T16:34:53.283Z"
     },
     "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona",
       "artifact_type": "agent_contract",
       "target_folder": "02_AGENT_INTELLIGENCE",
-      "relative_path": "02_AGENT_INTELLIGENCE/codewhale-hq-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-speciali.md",
+      "relative_path": "02_AGENT_INTELLIGENCE/hmbown-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-specialist-per.md",
       "title": "Agent Contract: codewhale-hq/Codewhale Autonomous Specialist Persona",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "dfa55212",
-      "content_hash": "49a2e3d11e67a1c30f4b35a251684ae4a140ec72b95649076cb34eeb17a8d22a",
+      "source_version": "431c4c6c",
+      "content_hash": "536ecd34f1dc22493ef6bd734729128f44faa6bdedc21a25d8a24c512d34b088",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T00:55:53.395Z"
+      "persisted_at": "2026-12-28T16:34:53.732Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/codewhale-hq-codewhale-verification-protocol-empirical-defect-shield-for-codewha.md",
+      "relative_path": "08_VERIFICATION/hmbown-codewhale-verification-protocol-empirical-defect-shield-for-codewhale-hq-.md",
       "title": "Verification Protocol: Empirical Defect Shield for codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "dfa55212",
-      "content_hash": "5b4c5b0f482c8494f9e88755067dc0c5a8cd59a66a9a84e04320ce36fa1a5292",
+      "source_version": "431c4c6c",
+      "content_hash": "35cca6e39f6bab62cf10b1713b46ecbe3e8d1f4b37a9ecf202738a415f6b101b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T00:55:53.666Z"
+      "persisted_at": "2026-12-28T16:34:54.140Z"
     },
     "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model": {
       "item_id": "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model",
@@ -257029,9 +257044,9 @@
       "title": "Architecture Intelligence: hmbown-codewhale-learnings Core Invariants",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "0fbe872fbfc1401bc2a9d08ac71bb27cf46727b2b95c8480765e56dd2882649d",
+      "content_hash": "aa57bcfb999d5e6f13840f9d7444ef2b3e76362863a6c65d45849a47164853c0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-26T13:40:50.102Z"
+      "persisted_at": "2026-12-28T16:35:02.281Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hmbown-codewhale-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hmbown-codewhale-learnings",
@@ -257053,9 +257068,9 @@
       "title": "Agent Contract: hmbown-codewhale-learnings Autonomous Specialist Persona",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "6db2e8fccfd600eeb299ab60705cd55d57bd6dc125796bbd954f8c0ecca9587d",
+      "content_hash": "802c46364a79faee88bb703af3846b27173027ac2ffe4cc96ab83a17d5374f3d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-26T13:40:50.428Z"
+      "persisted_at": "2026-12-28T16:35:02.722Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-hmbown-codewhale-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hmbown-codewhale-learnings",
@@ -257065,9 +257080,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for hmbown-codewhale-learnings",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "51acb8e13acc095f72163405a137f9f43a5ef827662e3140e623c2c227b09bad",
+      "content_hash": "cdb2b198464de0b441b5fae0a15732d2cc87091666b307f3441a9c9b897fffa6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T13:40:50.709Z"
+      "persisted_at": "2026-12-28T16:35:03.129Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-iris-3b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-iris-3b-learnings-core-invariants",
@@ -263580,9 +263595,9 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "repository": "projectdiscovery-nuclei-learnings",
       "source_version": "HEAD",
-      "content_hash": "4f0c3a4d8dd6ed788e9f1fe2f97020284e8a064b7cf561b5666bf3a325a961e9",
+      "content_hash": "cae93fa5f3dd2ea6c0fc632d0437d71d16e22efe8167cf0466bb210f6cc5669b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-27T09:33:21.448Z"
+      "persisted_at": "2026-12-28T16:35:10.015Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei-learni",
@@ -263592,9 +263607,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery-nuclei-learnings",
       "repository": "projectdiscovery-nuclei-learnings",
       "source_version": "HEAD",
-      "content_hash": "8b91c63bb3c1ec07d024914dec6c400717cc9c96e184bfc92e8d532303cf5678",
+      "content_hash": "03339a6de74cfd8be11d1d2dd2a486211e86b652254b9ea31539f59ba84625d5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T21:40:51.663Z"
+      "persisted_at": "2026-12-28T16:35:10.478Z"
     },
     "learn-huggingface-liquidai-lfm3-omni-2b": {
       "learning_id": "learn-huggingface-liquidai-lfm3-omni-2b",
@@ -274902,8 +274917,8 @@
       "slug": "clastix-kamaji",
       "platform": "github",
       "source_url": "https://github.com/clastix/kamaji",
-      "source_version": "f03acf71",
-      "content_hash": "8b5e40489eb3f3ab005ed97a78c19470a9866198888f963d01cd82ec014eb1ca",
+      "source_version": "624cecee",
+      "content_hash": "15127caa7f4e6a7cfa58ba498075739f56d855582c2ee13557746cac60678f78",
       "dossier_path": "07_PROJECT_LEARNING/clastix-kamaji-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/clastix-kamaji-learnings.md",
       "promoted_rules": [
@@ -274991,6 +275006,11 @@
           "number": "EXISTING",
           "title": "issue/pr templates",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 16290,
+          "title": "threat model and security scope",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -274998,7 +275018,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T03:54:50.062Z",
+      "verified_at": "2026-12-28T16:34:31.877Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -275040,10 +275060,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clastix-kamaji-architecture-intelligence-clastix-kamaji-core-invariants.md",
       "title": "Architecture Intelligence: clastix/kamaji Core Invariants",
       "repository": "clastix/kamaji",
-      "source_version": "f03acf71",
-      "content_hash": "f1c3cc85e277db9895bb58c850470f407f83d7b35608149900ba627f98e38ecd",
+      "source_version": "624cecee",
+      "content_hash": "ba15b782896eee109b62c429fd197ba27fac315e3d6869360d634984974257e4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-27T03:54:51.690Z"
+      "persisted_at": "2026-12-28T16:34:33.470Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-clastix-kamaji": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-clastix-kamaji",
@@ -275077,9 +275097,9 @@
       "title": "Architecture Intelligence: clastix-kamaji-learnings Core Invariants",
       "repository": "clastix-kamaji-learnings",
       "source_version": "HEAD",
-      "content_hash": "ca1e53f750dd6e1dccef2becb98adfb031053006bc30be7f2a2842abf453d908",
+      "content_hash": "e3d2d9606acc0ce93e4874d5148aeec3c7474393d547bb7cb2e52446f5606e73",
       "domain_letter": "G",
-      "persisted_at": "2026-12-27T03:54:58.940Z"
+      "persisted_at": "2026-12-28T16:35:06.734Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-clastix-kamaji-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-clastix-kamaji-learnings",
@@ -275089,9 +275109,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for clastix-kamaji-learnings",
       "repository": "clastix-kamaji-learnings",
       "source_version": "HEAD",
-      "content_hash": "e3917c671595e50fc17992d02fea98090cceebb894e4e03facbb34a8be84bda6",
+      "content_hash": "9e12b53c2f3033a464c4b0d24c66f0191e1b50d1c6270621e9adf7eb968d9b77",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T03:54:59.432Z"
+      "persisted_at": "2026-12-28T16:35:07.181Z"
     },
     "domain_intelligence-architecture-intelligence-trinodb-trino-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-trinodb-trino-learnings-core-invariants",
@@ -376946,10 +376966,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "8cf7129b",
-      "content_hash": "ca5898263fde2d112a2ed0c96756ce01507e746e2bb9db15b89ba00bf069f2e8",
+      "source_version": "c436dfa3",
+      "content_hash": "775d257f883c4b39128f4285595e129fd035aefc421ec3ae5be48fe3e8a54274",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T13:36:48.842Z"
+      "persisted_at": "2026-12-28T16:34:39.130Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -591854,6 +591874,146 @@
       "content_hash": "f3f67b60ad744213454370535a3fd508247f3c48fcc114d62260cafbcc9755f3",
       "domain_letter": "J",
       "persisted_at": "2026-12-28T15:53:55.419Z"
+    },
+    "rule-16290": {
+      "learning_id": "rule-16290",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16290,
+      "title": "threat model and security scope",
+      "source_url": "https://github.com/clastix/kamaji",
+      "source_version": "624cecee",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T16:34:31.877Z"
+    },
+    "candidate_directive-threat-model-and-security-scope": {
+      "item_id": "candidate_directive-threat-model-and-security-scope",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZALY-threat-model-and-security-scope.md",
+      "title": "threat model and security scope",
+      "repository": "clastix/kamaji",
+      "source_version": "624cecee",
+      "content_hash": "cabd0789c5c33a7d16af12b805262f7aa72e9f3d4655f3369c4aefa19f6af6a2",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-28T16:34:32.951Z"
+    },
+    "rule-16291": {
+      "learning_id": "rule-16291",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16291,
+      "title": "bump the modules group with 8 updates",
+      "source_url": "https://github.com/projectdiscovery/nuclei",
+      "source_version": "250d2c13",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T16:34:34.290Z"
+    },
+    "candidate_directive-bump-the-modules-group-with-8-updates": {
+      "item_id": "candidate_directive-bump-the-modules-group-with-8-updates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZCHW-bump-the-modules-group-with-8-updates.md",
+      "title": "bump the modules group with 8 updates",
+      "repository": "projectdiscovery/nuclei",
+      "source_version": "250d2c13",
+      "content_hash": "74a3e05763a28cb53af3e6df92a3001030676e2c7abc0e095cb36cdfc85572bc",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-28T16:34:35.398Z"
+    },
+    "rule-16292": {
+      "learning_id": "rule-16292",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16292,
+      "title": "Add ARC dataset for puzzle 67e8384a",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "c436dfa3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T16:34:37.204Z"
+    },
+    "candidate_directive-add-arc-dataset-for-puzzle-67e8384a": {
+      "item_id": "candidate_directive-add-arc-dataset-for-puzzle-67e8384a",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZEP2-add-arc-dataset-for-puzzle-67e8384a.md",
+      "title": "Add ARC dataset for puzzle 67e8384a",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "c436dfa3",
+      "content_hash": "b849ccece964b437b29e43a5d5141ccdf31d2ac176453a66e5d856631f110d4f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T16:34:38.248Z"
+    },
+    "rule-16293": {
+      "learning_id": "rule-16293",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16293,
+      "title": "run fold tests, repair rustdoc links and resolve CI lints",
+      "source_url": "https://github.com/Hmbown/Codewhale",
+      "source_version": "431c4c6c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T16:34:51.782Z"
+    },
+    "candidate_directive-run-fold-tests-repair-rustdoc-links-and-resolve-ci-lints": {
+      "item_id": "candidate_directive-run-fold-tests-repair-rustdoc-links-and-resolve-ci-lints",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZPZ3-run-fold-tests-repair-rustdoc-links-and-resolve-ci-lints.md",
+      "title": "run fold tests, repair rustdoc links and resolve CI lints",
+      "repository": "codewhale-hq/Codewhale",
+      "source_version": "431c4c6c",
+      "content_hash": "ea764668016c436d0c1af9028a13ee9265d697c7d5cd961c04e01c3e40d7213d",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-28T16:34:52.865Z"
+    },
+    "candidate_directive-release-run-fold-tests-repair-rustdoc-links-and-resolve-ci-lints": {
+      "item_id": "candidate_directive-release-run-fold-tests-repair-rustdoc-links-and-resolve-ci-lints",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZWUK-release-run-fold-tests-repair-rustdoc-links-and-resolve-ci-lints.md",
+      "title": "release): run fold tests, repair rustdoc links and resolve CI lints",
+      "repository": "hmbown-codewhale-learnings",
+      "source_version": "HEAD",
+      "content_hash": "51866316c6b9c64fc08678fc699bea5b64bccd48a1d8e3a65588e2437a31fa98",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-28T16:35:01.776Z"
+    },
+    "candidate_directive-docs-threat-model-and-security-scope": {
+      "item_id": "candidate_directive-docs-threat-model-and-security-scope",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-00AW-docs-threat-model-and-security-scope.md",
+      "title": "docs: threat model and security scope",
+      "repository": "clastix-kamaji-learnings",
+      "source_version": "HEAD",
+      "content_hash": "500ae12f193b46d2afcc45a3e3e285802f4d796e016306d730676a5eac80eb73",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-28T16:35:06.249Z"
+    },
+    "candidate_directive-deps-bump-the-modules-group-with-8-updates": {
+      "item_id": "candidate_directive-deps-bump-the-modules-group-with-8-updates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-02TN-deps-bump-the-modules-group-with-8-updates.md",
+      "title": "deps): bump the modules group with 8 updates",
+      "repository": "projectdiscovery-nuclei-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7291b09292e709bd6363640df77b1d2c81fdfec08a45b10455a3989fe6d90111",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-28T16:35:09.516Z"
     }
   },
   "ai-builder-brain": {

@@ -22431,3 +22431,7 @@ Every entry in this ledger must capture:
 | `learn-github-doobidoo-mcp-memory-service` | `https://github.com/doobidoo/mcp-memory-service` | `0a0a2e69` | Multi-dimensional audit evidence | 2026-12-28T15:39:02.561Z |
 | `learn-github-seekstorm-seekstorm` | `https://github.com/SeekStorm/SeekStorm` | `890be13a` | Multi-dimensional audit evidence | 2026-12-28T15:53:44.533Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `76f616f7` | Multi-dimensional audit evidence | 2026-12-28T15:53:46.836Z |
+| `learn-github-clastix-kamaji` | `https://github.com/clastix/kamaji` | `624cecee` | Multi-dimensional audit evidence | 2026-12-28T16:34:32.453Z |
+| `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `250d2c13` | Multi-dimensional audit evidence | 2026-12-28T16:34:34.906Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `c436dfa3` | Multi-dimensional audit evidence | 2026-12-28T16:34:37.763Z |
+| `learn-github-codewhale-hq-codewhale` | `https://github.com/Hmbown/Codewhale` | `431c4c6c` | Multi-dimensional audit evidence | 2026-12-28T16:34:52.368Z |

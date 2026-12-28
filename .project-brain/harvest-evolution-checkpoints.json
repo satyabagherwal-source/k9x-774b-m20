@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T16:16:34.253Z",
+  "last_updated": "2026-12-28T16:35:10.886Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-28T16:16:31.819Z",
@@ -88,9 +88,9 @@
       "staged_for_review": 0
     },
     "projectdiscovery-nuclei-learnings.md": {
-      "processed_at": "2026-12-27T21:40:49.434Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-28T16:35:07.673Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "astral-sh-uv-learnings.md": {
       "processed_at": "2026-12-25T04:29:30.054Z",
@@ -353,7 +353,7 @@
       "staged_for_review": 1
     },
     "hmbown-codewhale-learnings.md": {
-      "processed_at": "2026-12-26T13:40:48.974Z",
+      "processed_at": "2026-12-28T16:34:57.449Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -943,7 +943,7 @@
       "staged_for_review": 1
     },
     "clastix-kamaji-learnings.md": {
-      "processed_at": "2026-12-27T03:54:56.710Z",
+      "processed_at": "2026-12-28T16:35:03.570Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5423,7 +5423,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 14385,
+  "total_dossiers_evaluated": 14388,
   "total_canonical_promoted": 1255,
-  "total_staged_for_review": 10619
+  "total_staged_for_review": 10622
 }
