@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-28T01:46:25.498Z",
+  "last_updated": "2026-12-28T02:00:48.844Z",
   "total_verified_learnings": 9429,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41787,
+  "total_items": 41794,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -246512,8 +246512,8 @@
       "slug": "astral-sh-ruff",
       "platform": "github",
       "source_url": "https://github.com/astral-sh/ruff",
-      "source_version": "c43b2afd",
-      "content_hash": "db84cf15833bb02b09321133179ad4ff5304f72b8e101477a88d713861758df5",
+      "source_version": "a9021780",
+      "content_hash": "4bd9afd56d3ac80d2cd6e35db1dcacb3c82325ba69630b1b15454dc5aefc0368",
       "dossier_path": "07_PROJECT_LEARNING/astral-sh-ruff-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/astral-sh-ruff-learnings.md",
       "promoted_rules": [
@@ -246641,6 +246641,11 @@
           "number": 15486,
           "title": "formatter truncation after printing a line suffix",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16217,
+          "title": "Skip the binary operator loop at expression terminators",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -246648,7 +246653,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T03:47:05.341Z",
+      "verified_at": "2026-12-28T02:00:27.860Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246702,10 +246707,10 @@
       "relative_path": "08_VERIFICATION/astral-sh-ruff-verification-protocol-empirical-defect-shield-for-astral-sh-ruff.md",
       "title": "Verification Protocol: Empirical Defect Shield for astral-sh/ruff",
       "repository": "astral-sh/ruff",
-      "source_version": "c43b2afd",
-      "content_hash": "75c01261d7e9c7f5fdd1b2dfcb1fe2277a1b12cee2f589965e7904af50c97f92",
+      "source_version": "a9021780",
+      "content_hash": "ae9f69fd2c9c70cdec4887bb30074df8ff53d6b7e9f115d6d640d212fe4a166d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T03:47:07.235Z"
+      "persisted_at": "2026-12-28T02:00:29.888Z"
     },
     "learn-github-react-native-webrtc-react-native-webrtc": {
       "learning_id": "learn-github-react-native-webrtc-react-native-webrtc",
@@ -246820,9 +246825,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for astral-sh-ruff-learnings",
       "repository": "astral-sh-ruff-learnings",
       "source_version": "HEAD",
-      "content_hash": "59bd90dca2df56db02ec22f3c2e60ba61ac52a181f68fa4d713d7353eb889391",
+      "content_hash": "c00a215ccde72d009c5ad90ad850df3eec092e121ed9caf2ad4c30ed65de627a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T03:47:18.028Z"
+      "persisted_at": "2026-12-28T02:00:45.411Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-jialinyyzz-humanizer-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-jialinyyzz-humanizer-learnings-core-invariant",
@@ -257254,7 +257259,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/autotrust/JEV-35B",
       "source_version": "hf-autotrust-jev-35b",
-      "content_hash": "6bcbe361e4e32c614bd6242ea73e431072b5886ef594812f40104a5bc8598855",
+      "content_hash": "319d0a0321d66ae9e047f8a4614a22eb3ecf69d5e91edac4564d9f40c8e22566",
       "dossier_path": "07_PROJECT_LEARNING/hf-autotrust-jev-35b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-autotrust-jev-35b-learnings.md",
       "promoted_rules": [],
@@ -257263,7 +257268,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T02:06:23.656Z",
+      "verified_at": "2026-12-28T02:00:25.068Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -257280,9 +257285,9 @@
       "title": "Research & Knowledge Intelligence: autotrust/AutoTrust-Decider-Pro-35B Core Invariants",
       "repository": "autotrust/AutoTrust-Decider-Pro-35B",
       "source_version": "hf-autotrust-jev-35b",
-      "content_hash": "5831e08eca5f992a7f063072d05432a3ab602cf29df73ac7051709a382b8e4de",
+      "content_hash": "7e2775669b8103ae28c2bd1e657bf402cee8afa47d04220ffc2cdbf122141ee1",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T02:06:24.452Z"
+      "persisted_at": "2026-12-28T02:00:26.133Z"
     },
     "learn-huggingface-conceptcountry-qwen-concept-27b": {
       "learning_id": "learn-huggingface-conceptcountry-qwen-concept-27b",
@@ -257354,9 +257359,9 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-jev-35b-learnings Core Invariants",
       "repository": "hf-autotrust-jev-35b-learnings",
       "source_version": "HEAD",
-      "content_hash": "01874575d92dd89ee97c4c9a18531adf3676128ce13bf813e046ff2c64971a93",
+      "content_hash": "637d3739a679643702e09da771390e2e2bf76e74751ddd2dc2d063e25937ab95",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T02:06:43.370Z"
+      "persisted_at": "2026-12-28T02:00:46.414Z"
     },
     "learn-github-shifthackz-sdai-kmp": {
       "learning_id": "learn-github-shifthackz-sdai-kmp",
@@ -264330,8 +264335,8 @@
       "slug": "mrkai77-loop",
       "platform": "github",
       "source_url": "https://github.com/mrkai77/Loop",
-      "source_version": "432ffb2b",
-      "content_hash": "2f8cdac92d53bbdbd594bf6f083dd5c917cb50f5b3955c9baea7b2a883d3f1b3",
+      "source_version": "8e391f54",
+      "content_hash": "7d497e712f9f90739ac1fed57c72d32dfdec342d5ba2f5ad6ea3dc3c00ada6df",
       "dossier_path": "07_PROJECT_LEARNING/mrkai77-loop-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mrkai77-loop-learnings.md",
       "promoted_rules": [
@@ -264374,6 +264379,11 @@
           "number": 15844,
           "title": "🐞 Fix translocated installations failing to update + harden updater",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16218,
+          "title": "🐞 Drop held keys whose key-up Loop missed",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -264381,7 +264391,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T02:20:31.631Z",
+      "verified_at": "2026-12-28T02:00:31.865Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -264435,10 +264445,10 @@
       "relative_path": "08_VERIFICATION/mrkai77-loop-verification-protocol-empirical-defect-shield-for-mrkai77-loop.md",
       "title": "Verification Protocol: Empirical Defect Shield for mrkai77/Loop",
       "repository": "mrkai77/Loop",
-      "source_version": "432ffb2b",
-      "content_hash": "194a9f98e5c3226b17b4c0bb5c3576f7ad5a49911e58e7c710d0c5c5413cdba6",
+      "source_version": "8e391f54",
+      "content_hash": "384c4f45312ace1f814a307a852fb30bbd9d456226ceb39aa5379369d71f4e96",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T02:20:33.707Z"
+      "persisted_at": "2026-12-28T02:00:33.921Z"
     },
     "learn-github-gravitl-netmaker": {
       "learning_id": "learn-github-gravitl-netmaker",
@@ -264640,9 +264650,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for mrkai77-loop-learnings",
       "repository": "mrkai77-loop-learnings",
       "source_version": "HEAD",
-      "content_hash": "505b417429a87db0961d2a50e3192a7a90e88c01aa3b1ed40ec800bfdecc62c2",
+      "content_hash": "38374ce74a6e2461117488ae36a9074d09dc150594dd8c109e77fde128d92cf7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T02:20:45.445Z"
+      "persisted_at": "2026-12-28T02:00:48.844Z"
     },
     "candidate_directive-nm-356-enable-ce-user-acl-policies-with-all-users-and-per-user-sources": {
       "item_id": "candidate_directive-nm-356-enable-ce-user-acl-policies-with-all-users-and-per-user-sources",
@@ -279321,10 +279331,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-astral-sh-ruff-technical-construction-intelligence-astral-sh-ruff-core-invariant.md",
       "title": "Technical Construction Intelligence: astral-sh/ruff Core Invariants",
       "repository": "astral-sh/ruff",
-      "source_version": "c43b2afd",
-      "content_hash": "1be1c69cdaf86627a6761b647964790efaf1490862fe9c1f9f661992f4bc5304",
+      "source_version": "a9021780",
+      "content_hash": "ba7f73198669b9efde9365495efe5234b5d85a48a578a2884980dfb9762915df",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T03:47:06.823Z"
+      "persisted_at": "2026-12-28T02:00:29.430Z"
     },
     "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants",
@@ -279334,9 +279344,9 @@
       "title": "Technical Construction Intelligence: astral-sh-ruff-learnings Core Invariants",
       "repository": "astral-sh-ruff-learnings",
       "source_version": "HEAD",
-      "content_hash": "fbf2f669261ca77500b79c743e8199aafb0327557bd50be455cb0ee043796067",
+      "content_hash": "29eee9759c674b6f45c21cd7661ce8c0bda6a107f26a33fbe997ef5377d7f221",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T03:47:17.589Z"
+      "persisted_at": "2026-12-28T02:00:44.966Z"
     },
     "rule-8730": {
       "learning_id": "rule-8730",
@@ -324559,10 +324569,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-mrkai77-loop-design-intelligence-mrkai77-loop-core-invariants.md",
       "title": "Design Intelligence: mrkai77/Loop Core Invariants",
       "repository": "mrkai77/Loop",
-      "source_version": "cadd2b07",
-      "content_hash": "cb07c75731e09a807270d4f8d3f764648bf86b867c476e558ff7cd5faffe4aa7",
+      "source_version": "8e391f54",
+      "content_hash": "ff7e2de55ced9b7413d8d4a63c302172ddb11b71c96fa936db5d2216cb1bb330",
       "domain_letter": "F",
-      "persisted_at": "2026-12-21T06:07:14.881Z"
+      "persisted_at": "2026-12-28T02:00:33.387Z"
     },
     "rule-9391": {
       "learning_id": "rule-9391",
@@ -555981,8 +555991,8 @@
       "slug": "bee-san-ciphey",
       "platform": "github",
       "source_url": "https://github.com/bee-san/Ciphey",
-      "source_version": "3f3d9519",
-      "content_hash": "3eb52135cbac07fb43d8e490cb4eb45b93905ac8c749687565c058f2caa47f22",
+      "source_version": "59b5a48f",
+      "content_hash": "7898ea35309596dde90a8570e3061428536761cdf3db4e91a803cbecb14dc763",
       "dossier_path": "07_PROJECT_LEARNING/bee-san-ciphey-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/bee-san-ciphey-learnings.md",
       "promoted_rules": [
@@ -556060,6 +556070,11 @@
           "number": 16175,
           "title": "Read a JWT in quotes with a line break in its signature",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16219,
+          "title": "nothing moves when the Loading line goes away",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -556067,7 +556082,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T17:42:42.966Z",
+      "verified_at": "2026-12-28T02:00:36.908Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -556109,10 +556124,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bee-san-ciphey-architecture-intelligence-bee-san-ciphey-core-invariants.md",
       "title": "Architecture Intelligence: bee-san/Ciphey Core Invariants",
       "repository": "bee-san/Ciphey",
-      "source_version": "3f3d9519",
-      "content_hash": "e8e3fce27cf2833d2c9a9e6fdf0d40191c17382f494956ee8cd656e411fa40c1",
+      "source_version": "59b5a48f",
+      "content_hash": "fa7422454608f76e643385627a3822919b16505ab49d3533eb19d961c60cf014",
       "domain_letter": "G",
-      "persisted_at": "2026-12-27T17:42:44.548Z"
+      "persisted_at": "2026-12-28T02:00:38.430Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-bee-san-ciphey": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-bee-san-ciphey",
@@ -556121,10 +556136,10 @@
       "relative_path": "08_VERIFICATION/bee-san-ciphey-verification-protocol-empirical-defect-shield-for-bee-san-ciphey.md",
       "title": "Verification Protocol: Empirical Defect Shield for bee-san/Ciphey",
       "repository": "bee-san/Ciphey",
-      "source_version": "3f3d9519",
-      "content_hash": "a822b2b177cd24f83d003f3c8139c97c50bf6dfd2161ffb81c368f5acabfb283",
+      "source_version": "59b5a48f",
+      "content_hash": "0658d52f647195b4e52e19ce414b7cd71213c72126a1dc666540faac2e5ee23b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T17:42:45.074Z"
+      "persisted_at": "2026-12-28T02:00:38.895Z"
     },
     "rule-15318": {
       "learning_id": "rule-15318",
@@ -588949,6 +588964,96 @@
       "content_hash": "e561080193ca827097a009be98d3da5ad0663cbb54d439a94db3ca6b391ee6cc",
       "domain_letter": "I",
       "persisted_at": "2026-12-28T01:46:21.722Z"
+    },
+    "rule-16217": {
+      "learning_id": "rule-16217",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16217,
+      "title": "Skip the binary operator loop at expression terminators",
+      "source_url": "https://github.com/astral-sh/ruff",
+      "source_version": "a9021780",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T02:00:27.860Z"
+    },
+    "candidate_directive-skip-the-binary-operator-loop-at-expression-terminators": {
+      "item_id": "candidate_directive-skip-the-binary-operator-loop-at-expression-terminators",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RKKD-skip-the-binary-operator-loop-at-expression-terminators.md",
+      "title": "Skip the binary operator loop at expression terminators",
+      "repository": "astral-sh-ruff-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2974e6628f6ae46bd05e598183a123da9fa799800edf8c7722190942db200340",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T02:00:44.510Z"
+    },
+    "rule-16218": {
+      "learning_id": "rule-16218",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16218,
+      "title": "🐞 Drop held keys whose key-up Loop missed",
+      "source_url": "https://github.com/mrkai77/Loop",
+      "source_version": "8e391f54",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T02:00:31.865Z"
+    },
+    "candidate_directive-drop-held-keys-whose-key-up-loop-missed": {
+      "item_id": "candidate_directive-drop-held-keys-whose-key-up-loop-missed",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RN7C-drop-held-keys-whose-key-up-loop-missed.md",
+      "title": "🐞 Drop held keys whose key-up Loop missed",
+      "repository": "mrkai77-loop-learnings",
+      "source_version": "HEAD",
+      "content_hash": "529bad17d3ad400c564c08c98a1aea9a0e340679dc40d9c25a1ef1fa13152b5a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T02:00:47.928Z"
+    },
+    "rule-16219": {
+      "learning_id": "rule-16219",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16219,
+      "title": "nothing moves when the Loading line goes away",
+      "source_url": "https://github.com/bee-san/Ciphey",
+      "source_version": "59b5a48f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T02:00:36.908Z"
+    },
+    "candidate_directive-nothing-moves-when-the-loading-line-goes-away": {
+      "item_id": "candidate_directive-nothing-moves-when-the-loading-line-goes-away",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RFJE-nothing-moves-when-the-loading-line-goes-away.md",
+      "title": "nothing moves when the Loading line goes away",
+      "repository": "bee-san/Ciphey",
+      "source_version": "59b5a48f",
+      "content_hash": "85d2aa241d7cdcd4d91c3777c94ffaa766c82287e92ea59d17ff224ac54bf9d3",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-28T02:00:37.995Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-mrkai77-loop-learnings-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-mrkai77-loop-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-mrkai77-loop-learnings-technical-construction-intelligence-mrkai77-loop-learning.md",
+      "title": "Technical Construction Intelligence: mrkai77-loop-learnings Core Invariants",
+      "repository": "mrkai77-loop-learnings",
+      "source_version": "HEAD",
+      "content_hash": "402bd4c9e4820681d97ba7a80cb2a54efbec5f05d95355de18d81b3be9749761",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T02:00:48.396Z"
     }
   },
   "ai-builder-brain": {

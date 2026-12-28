@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261225-N5P5",
-    "timestamp": "2026-12-25T03:30:16.601Z",
-    "repository": "chaos-mesh/chaos-mesh",
-    "learningId": "learn-github-chaos-mesh-chaos-mesh",
-    "contentHash": "6a525ea7765989b9c2d54c631e011cd9a175214caa613f4791a69b1188656260",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261225-N9MH",
-    "timestamp": "2026-12-25T03:30:21.689Z",
-    "repository": "tursodatabase/turso",
-    "learningId": "learn-github-tursodatabase-turso",
-    "contentHash": "2ca527ebad35893fb5d9b87d9868f7b460e9ec358f88d388c47a59e49c82c5e5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261225-8Q88",
-    "timestamp": "2026-12-25T03:47:02.984Z",
-    "repository": "vllm-sr/d3",
-    "learningId": "learn-huggingface-vllm-sr-d3",
-    "contentHash": "10ff9cb06b8bbce0efa2db860aa6a55a1dae3196c949252b01ea68c42e9ca424",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261225-8SEB",
-    "timestamp": "2026-12-25T03:47:05.795Z",
-    "repository": "astral-sh/ruff",
-    "learningId": "learn-github-astral-sh-ruff",
-    "contentHash": "db84cf15833bb02b09321133179ad4ff5304f72b8e101477a88d713861758df5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261225-QAVE",
     "timestamp": "2026-12-25T04:00:42.890Z",
     "repository": "LiquidAI/LFM2.5-24B-A2B-GGUF",
@@ -7490,6 +7430,66 @@
     "repository": "zed-industries/zed",
     "learningId": "learn-github-zed-industries-zed",
     "contentHash": "7e9551ba38aa7711f40a7a33fb98a426e27ed05d0cf510af809e4dae2e89b24b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-R5ZL",
+    "timestamp": "2026-12-28T02:00:25.617Z",
+    "repository": "autotrust/AutoTrust-Decider-Pro-35B",
+    "learningId": "learn-huggingface-autotrust-jev-35b",
+    "contentHash": "319d0a0321d66ae9e047f8a4614a22eb3ecf69d5e91edac4564d9f40c8e22566",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-R854",
+    "timestamp": "2026-12-28T02:00:28.408Z",
+    "repository": "astral-sh/ruff",
+    "learningId": "learn-github-astral-sh-ruff",
+    "contentHash": "4bd9afd56d3ac80d2cd6e35db1dcacb3c82325ba69630b1b15454dc5aefc0368",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-RB83",
+    "timestamp": "2026-12-28T02:00:32.403Z",
+    "repository": "mrkai77/Loop",
+    "learningId": "learn-github-mrkai77-loop",
+    "contentHash": "7d497e712f9f90739ac1fed57c72d32dfdec342d5ba2f5ad6ea3dc3c00ada6df",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-RF5K",
+    "timestamp": "2026-12-28T02:00:37.496Z",
+    "repository": "bee-san/Ciphey",
+    "learningId": "learn-github-bee-san-ciphey",
+    "contentHash": "7898ea35309596dde90a8570e3061428536761cdf3db4e91a803cbecb14dc763",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

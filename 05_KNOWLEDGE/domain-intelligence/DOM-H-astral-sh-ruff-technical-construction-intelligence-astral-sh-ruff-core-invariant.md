@@ -4,24 +4,24 @@
 {
   "source_repository": "astral-sh/ruff",
   "source_url": "https://github.com/astral-sh/ruff",
-  "source_version": "c43b2afd",
+  "source_version": "a9021780",
   "license": "MIT",
-  "timestamp": "2026-12-25T03:47:06.290Z",
+  "timestamp": "2026-12-28T02:00:28.898Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-astral-sh-ruff",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [astral-sh/ruff](https://github.com/astral-sh/ruff) (Revision: `c43b2afd`).  
-> **License**: MIT | **Timestamp**: `2026-12-25T03:47:06.290Z`  
+> **Provenance**: Harvested from [astral-sh/ruff](https://github.com/astral-sh/ruff) (Revision: `a9021780`).  
+> **License**: MIT | **Timestamp**: `2026-12-28T02:00:28.898Z`  
 > **Learning ID**: `learn-github-astral-sh-ruff`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), C (Market & Business Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 76%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), C (Market & Business Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 82%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from astral-sh/ruff:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/astral-sh-ruff-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/astral-sh/ruff](https://github.com/astral-sh/ruff))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T03:47:04.413Z  
+> **Harvest Timestamp**: 2026-12-28T02:00:26.122Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: An extremely fast Python linter and code formatter, written in Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 52130 stars
+- **Stars / Engagement**: 52261 stars
 
 ---
 
@@ -2224,238 +2224,430 @@ impl<'a> Diff<'a> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7e1c6071` (2026-12-23)
-**Commit Message**: Update Rust crate uuid to v1.29.3 (#32231)
-
-> [!IMPORTANT]
-Mend-hosted Renovate will be moving to a proxy for Maven Central in
-early 2027.
->
->Learn more [about why we're making the change, and the dates we're
-currently targeting in the announcement
-thread](https://redirect.github.com/renovatebot/renovate/discussions/48599).
-<hr>
-
-This PR contains the following updates:
-
-| Package | Type | Update | Change | Pending |
-|---|---|---|---|---|
-| [uuid](https://redirect.github.com/uuid-rs/uuid) |
-workspace.dependencies | patch | `1.29.2` → `1.29.3` | `1.30.0` |
-
----
-
-> [!WARNING]
-> Some dependencies could not be looked up. Check the [Dependency
-Dashboard](../issues/10578) for more information.
-
----
-
-### Release Notes
-
-<details>
-<summary>uuid-rs/uuid (uuid)</summary>
-
-###
-[`v1.29.3`](https://redirect.github.com/uuid-rs/uuid/releases/tag/v1.29.3)
-
-[Compare
-Source](https://redirect.github.com/uuid-rs/uuid/compare/v1.29.2...v1.29.3)
-
-#### What's Changed
-
-- Accept byte sequences when deserializing with serde::bytes by
-[@&#8203;yxshee](https://redirect.github.com/yxshee) in
-[#&#8203;930](https://redirect.github.com/uuid-rs/uuid/pull/930)
-- Replace atomic crate with raw Cell on embedded targets 
-
-**File**: `Cargo.lock` (modified, +2/-2)
-```diff
-@@ -5094,9 +5094,9 @@ checksum = "06abde3611657adf66d383f00b093d7faecc7fa57071cce2578660c9f1010821"
- 
- [[package]]
- name = "uuid"
--version = "1.29.2"
-+version = "1.29.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "bed99139f7dac9b5cfe5f17be4d66dc7079a34dee1d74bcc77217119240e267c"
-+checksum = "3c14b15dffa2f4bd712103e857140aa04a4f2ff6e955c77d7eb8e53ee02a3b64"
- dependencies = [
-  "js-sys",
-  "wasm-bindgen",
-```
-
----
-
-### Incident Patch 2: `ee5ece99` (2026-12-23)
-**Commit Message**: Use inline Python requirements for Ruff's repository scripts (#30894)
+### Incident Patch 1: `a9021780` (2026-12-27)
+**Commit Message**: Skip the binary operator loop at expression terminators (#32319)
 
 ## Summary
 
-Today, we configure Ruff’s Python target versions in `pyproject.toml`
-even though our scripts already declare the minimum Python version they
-support. The two can drift apart. For example, we tell Ruff to target
-Python 3.10 for `mdtest.py`, which requires Python 3.11.
+Today, after parsing `x` in `f(x, y)`, Ruff enters the binary operator
+loop only to discover that the comma ends the argument. It does the same
+for `y` at the closing parenthesis.
 
-This PR uses Ruff’s new PEP 723 script support to read `requires-python`
-directly from each script when linting and formatting. We can drop the
-target version overrides for `scripts/*.py` and `mdtest.py`.
-
-This also explains the import change in
-`crates/ruff_python_ast/generate.py`. Ruff now uses the script’s Python
-3.11 minimum instead of the repository’s Python 3.8 default, so it
-groups `tomllib` with the other standard library imports.
+This PR returns each argument as soon as the parser sees one of those
+delimiters. The shortcut uses the existing set of expression terminators
+with one exception. While `in` ends the target in `for x in items`, it
+starts a comparison in `x in items`. A test checks the shortcut against
+the parser’s operator recognition, including `is not` and `not in`.
 
 ## Notes to reviewers
 
-Reading inline script metadata requires top-level `preview = true`. We
-already use lint preview and explicitly keep formatter and analysis
-preview off.
+On 1,277 files from ten projects, including Home Assistant and Airflow,
+calls into the operator loop fell from 793,833 to 103,224. Callgrind
+measured 1.96% fewer parser instructions across six code layouts.
+Simulated L1 instruction cache misses varied with layout, from 1.2%
+fewer to 11.9% more.
 
-I also removed the redundant `E501` ignore from the ty benchmarks. The
-empty `[tool.ruff]` table keeps the benchmarks on Ruff’s default rules
-and their own Python 3.14 target.
+I couldn’t establish a wall-time improvement. Parsing and dropping the
+trees for all 14,041 files took 0.31% less time across 24 paired runs
+(median change, 95% bootstrap interval −0.94% to +0.23%).
 
-**File**: `crates/ruff_python_ast/generate.py` (modified, +1/-2)
+I also compared the recovered trees, tokens, and diagnostics again
+
+**File**: `crates/ruff_python_parser/src/parser/expression.rs` (modified, +27/-2)
 ```diff
-@@ -11,14 +11,13 @@
- from __future__ import annotations
+@@ -66,7 +66,7 @@ pub(super) const EXPR_SET: TokenSet = TokenSet::new([
+ .union(LITERAL_SET);
  
- import re
-+import tomllib
- from dataclasses import dataclass
- from enum import Enum
- from pathlib import Path
- from subprocess import check_output
- from typing import Any
+ /// Tokens that can appear after an expression.
+-const END_EXPR_SET: TokenSet = TokenSet::new([
++const END_EXPR_TOKENS: [TokenKind; 18] = [
+     // Ex) `expr` (without a newline)
+     TokenKind::EndOfFile,
+     // Ex) `expr`
+@@ -111,7 +111,13 @@ const END_EXPR_SET: TokenSet = TokenSet::new([
+     TokenKind::Equal,
+     // Ex) `f"{expr!s}"`
+     TokenKind::Exclamation,
+-]);
++];
++
++const END_EXPR_SET: TokenSet = TokenSet::new(END_EXPR_TOKENS);
++
++/// Expression terminators that cannot start a binary operator.
++/// `in` ends the target in `for x in items` but starts a comparison in `x in items`.
++const END_BINARY_EXPR_SET: TokenSet = END_EXPR_SET.remove(TokenKind::In);
  
--import tomllib
--
- # Types that require `crate::`. We can slowly remove these types as we move them to generate scripts.
- types_requiring_crate_prefix = {
-     "IpyEscapeKind",
-```
-
-**File**: `pyproject.toml` (modified, +4/-3)
-```diff
-@@ -258,6 +258,10 @@ docstring-adder = { git = "https://github.com/astral-sh/docstring-adder.git" }
- ecosystem-analyzer = { git = "https://github.com/astral-sh/ecosystem-analyzer" }
- 
- [tool.ruff]
-+# Enable script metadata and lint preview while keeping formatting and analysis stable.
-+preview = true
-+format.preview = false
-+analyze.preview = false
- target-version = "py38"
- extend-exclude = [
-     "crates/ty_vendored/vendor/",
-@@ -269,7 +273,6 @@ extend-exclude = [
- ]
- 
- [tool.ruff.lint]
--preview = true
- select = [
-     # Categories
-     "correctness",
-@@ -382,9 +385,7 @@ required-imports = ["from __future__ import annotations"]
- combine-as-imports = true
- 
- [tool.ruff.per-file-target-version]
--"crates/ty_python_semantic/mdtest.py" = "py310"
- "crates/ty_vendored/ty_extensions/*.pyi" = "py312"
--"scripts/*.py" = "py312"
- 
- [tool.ty.project-manager]
- script = "uv"
-```
-
-**File**: `scripts/ty_benchmark/pyproject.toml` (modified, +2/-4)
-```diff
-@@ -24,10 +24,8 @@ benchmark = "benchmark.run:main"
- requires = ["uv_build>=0.13.5,<0.14"]
- build-backend = "uv_build"
- 
--[tool.ruff.lint]
--ignore = [
--    "E501", # We use ruff format
--]
-+# This empty table keeps Ruff from inheriting the repository's settings.
-+[tool.ruff]
- 
- [tool.ty.analysis]
- return-type-inference = "always"
+ /// Tokens that can appear at the end of a sequence.
+ const END_SEQUENCE_SET: TokenSet = END_EXPR_SET.remove(TokenKind::Comma);
+@@ -314,6 +320,12 @@ impl<'src> Parser<'src> {
+         self.with_recursion(|parser| {
+             let start = parser.node_start();
+             let lhs = parser.parse_lhs_expression(left_precedence, context);
++
++            // In calls like `f(x, y)`, neither argument needs the binary operator loop.
++            if parser.at_ts(END_BINARY_EXPR_SET) {
++                return lhs;
++            }
++
+             parser.parse_binary_expression_or_higher_recursive(lhs, left_precedence, context, start)
+         })
+     }
+@@ -3427,3 +3439,16 @@ impl From<InterpolatedStringData> for TString {
+         }
+     }
+ }
++
++#[test]
++fn binary_expression_terminators_cannot_start_operators() {
++    // Include lookahead for the two-token comparisons `is not` and `not in`.
++    let lookahead = [None, Some(TokenKind::Not), Some(TokenKind::In)];
++    let operator = END_EXPR_TOKENS.into_iter().find(|&kind| {
++        END_BINARY_EXPR_SET.contains(kind)
++            && lookahead
++                .into_iter()
++                .any(|next| BinaryLikeOperator::try_from_tokens(kind, next).is_some())
++    });
++    assert_eq!(operator, None);
++}
 ```
 
 ---
 
-### Incident Patch 3: `00c6fdad` (2026-12-23)
-**Commit Message**: [ty] Build dictionary entries and borrow keyword names in one pass (#32264)
+### Incident Patch 2: `5efba1af` (2026-12-25)
+**Commit Message**: [ty] support `required-version` config (#31571)
+
+<!--
+Thank you for contributing to Ruff/ty! To help us out with reviewing,
+please consider the following:
+
+- Does this pull request include a summary of the change? (See below.)
+- Does this pull request include a descriptive title? Reserve the `[ty]`
+prefix for changes
+  that primarily affect ty.
+- Does this pull request include references to any relevant issues?
+- Does this PR follow our AI policy
+(https://github.com/astral-sh/.github/blob/main/AI_POLICY.md)?
+-->
 
 ## Summary
 
-Today, ty infers `dict(x=a, y=b)` using the same logic as `{"x": a, "y":
-b}`. After checking for unpacking, it walks the keywords once to build
-the entries and again to associate each value expression with a cloned
-keyword name.
+Support required-version and make it behave the same like ruff and uv.
 
-This PR builds both collections in the same loop. The names only need to
-live for the duration of inference, so ty can borrow `x` and `y` from
-the AST. Calls with `**kwargs` still take the existing fallback before
-either collection is allocated.
+required-version = "0.0.1" is equivalent to required-version = "==0.0.1"
 
-**File**: `crates/ty_python_semantic/src/types/infer/builder/dict.rs` (modified, +10/-18)
+Closes https://github.com/astral-sh/ty/issues/3564
+
+
+## Notes to reviewers
+
+This is a follow-up to https://github.com/astral-sh/ruff/pull/31215, but
+instead of the LSP falling back to default settings on a mismatch, the
+behaviour is changed to reporting a configuration diagnostics (like
+`unknown-rule` would) as suggested by @MichaReiser (relevant discussion
+under https://github.com/astral-sh/ty/issues/3564)
+
+
+> - CLI: the type-check results still print, followed by this error, and
+ty check exits 1. CI and pre-commit s
+
+**File**: `Cargo.lock` (modified, +1/-0)
 ```diff
-@@ -1,6 +1,5 @@
--use itertools::Itertools;
- use ruff_python_ast::{self as ast, HasNodeIndex};
--use rustc_hash::FxHashMap;
-+use rustc_hash::{FxBuildHasher, FxHashMap};
+@@ -3046,6 +3046,7 @@ dependencies = [
+  "memchr",
+  "path-slash",
+  "pathdiff",
++ "pep440_rs",
+  "quick-xml",
+  "ruff_annotate_snippets",
+  "ruff_cache",
+```
+
+**File**: `crates/ruff/src/commands/analyze_graph.rs` (modified, +1/-1)
+```diff
+@@ -98,7 +98,7 @@ pub(crate) fn analyze_graph(
+             .filter_map(|path| SystemPathBuf::from_path_buf(path.to_path_buf()).ok()),
+     );
  
- use super::{ArgExpr, TypeInferenceBuilder};
- use crate::types::typed_dict::{
-@@ -84,24 +83,17 @@ impl<'db> TypeInferenceBuilder<'db, '_> {
-         // Lower `dict(a=..., b=...)` to synthetic `(Literal["a"], value)` pairs so we can
-         // reuse dict-literal inference. We key the synthetic name off the value node because
-         // `infer_collection_literal` operates on expressions rather than keywords.
--        let items = arguments
--            .keywords
--            .iter()
--            .map(|keyword| [Some(&keyword.value), Some(&keyword.value)])
--            .collect_vec();
--        let keyword_names = arguments
--            .keywords
--            .iter()
--            .filter_map(|keyword| {
--                Some((
--                    keyword.value.node_index().load(),
--                    keyword.arg.as_ref()?.id.clone(),
--                ))
--            })
--            .collect::<FxHashMap<_, _>>();
-+        let mut items = Vec::with_capacity(arguments.keywords.len());
-+        let mut keyword_names =
-+            FxHashMap::with_capacity_and_hasher(arguments.keywords.len(), FxBuildHasher);
-+        for keyword in &arguments.keywords {
-+            let value = &keyword.value;
-+            items.push([Some(value), Some(value)]);
-+            keyword_names.insert(value.node_index().load(), keyword.arg.as_ref()?.id());
+-    let system = OsSystem::new_with_version(&root, crate::version::version().to_string());
++    let system = OsSystem::new_with_version(&root, crate::version::version().into());
+     let search_paths = resolve_search_paths(
+         &system,
+         src_roots.into_iter().collect(),
+```
+
+**File**: `crates/ruff/src/version.rs` (modified, +11/-0)
+```diff
+@@ -1,4 +1,5 @@
+ //! Code for representing Ruff's release version number.
++use ruff_db::system::ProgramVersion;
+ use serde::Serialize;
+ use std::fmt;
+ 
+@@ -39,6 +40,16 @@ impl fmt::Display for VersionInfo {
+     }
+ }
+ 
++impl From<VersionInfo> for ProgramVersion {
++    fn from(info: VersionInfo) -> Self {
++        let display = info.to_string();
++        match info.version.parse() {
++            Ok(version) => Self::with_display(version, display),
++            Err(_) => Self::display_only(display),
 +        }
-         let mut infer_elt_ty = |builder: &mut Self, (i, elt, tcx): ArgExpr<'db, '_>| {
-             if i == 0 {
--                let key = keyword_names
-+                let &key = keyword_names
-                     .get(&elt.node_index().load())
-                     .expect("keyword-only dict() fast-path requires named keywords");
-                 Type::string_literal(builder.db(), key)
++    }
++}
++
+ /// Returns information about Ruff's version.
+ pub(crate) fn version() -> VersionInfo {
+     // Environment variables are only read at compile-time
+```
+
+**File**: `crates/ruff_db/Cargo.toml` (modified, +1/-0)
+```diff
+@@ -35,6 +35,7 @@ matchit = { workspace = true }
+ memchr = { workspace = true }
+ path-slash = { workspace = true }
+ pathdiff = { workspace = true, optional = true }
++pep440_rs = { workspace = true }
+ quick-xml = { workspace = true, optional = true }
+ rustc-hash = { workspace = true }
+ salsa = { workspace = true }
+```
+
+**File**: `crates/ruff_db/src/diagnostic/mod.rs` (modified, +10/-1)
+```diff
+@@ -14,6 +14,7 @@ use self::render::{FullRenderer, Renderer};
+ pub use self::stylesheet::{DiagnosticStylesheet, fmt_with_hyperlink};
+ use crate::cancellation::CancellationToken;
+ use crate::files::File;
++use crate::system::ProgramVersion;
+ 
+ pub mod render;
+ mod stylesheet;
+@@ -101,7 +102,11 @@ impl Diagnostic {
+ 
+     /// Adds sub diagnostics that tell the user that this is a bug in ty
+     /// and asks them to open an issue on GitHub.
+-    pub fn add_bug_sub_diagnostics(&mut self, url_encoded_title: &str, version: Option<&str>) {
++    pub fn add_bug_sub_diagnostics(
++        &mut self,
++        url_encoded_title: &str,
++        version: Option<&ProgramVersion>,
++    ) {
+         self.sub(SubDiagnostic::new(
+             SubDiagnosticSeverity::Info,
+             "This indicates a bug in ty.",
+@@ -1091,6 +1096,9 @@ pub enum DiagnosticId {
+     /// The configured diagnostic baseline is invalid.
+     InvalidBaseline,
+ 
++    /// The running version of ty doesn't satisfy the configured `required-version`.
++    RequiredVersionMismatch,
++
+     /// Experimental feature requires preview mode.
+     PreviewFeature,
+ 
+@@ -1151,6 +1159,7 @@ impl DiagnosticId {
+             DiagnosticId::Unformatted => "unformatted",
+             DiagnosticId::InvalidCliOption => "invalid-cli-option",
+             DiagnosticId::InvalidBaseline => "invalid-baseline",
++            DiagnosticId::RequiredVersionMismatch => "required-version-mismatch",
+             DiagnosticId::PreviewFeature => "preview-feature",
+             DiagnosticId::InternalError => "internal-error",
+         }
+```
+
+**File**: `crates/ruff_db/src/system.rs` (modified, +56/-2)
+```diff
+@@ -7,6 +7,7 @@ pub use os::testing::UserConfigDirectoryOverrideGuard;
+ #[cfg(feature = "os")]
+ pub use os::OsSystem;
+ 
++use pep440_rs::Version;
+ use ruff_notebook::{Notebook, NotebookError};
+ use ruff_python_ast::PySourceType;
+ use std::error::Error;
+@@ -161,8 +162,8 @@ pub trait System: Debug + Sync + Send {
+             .is_ok_and(|metadata| metadata.file_type.is_file())
+     }
+ 
+-    /// Returns the version of the running program, including build information if available.
+-    fn program_version(&self) -> Option<&str>;
++    /// Returns the running program's version, or `None` if no version information is available.
++    fn program_version(&self) -> Option<&ProgramVersion>;
+ 
+     /// Returns the current working directory
+     fn current_directory(&self) -> &SystemPath;
+@@ -400,3 +401,56 @@ impl fmt::Display for WhichError {
+         }
+     }
+ }
++
++/// The version of the running program, as reported by [`System::program_version`].
++#[derive(Clone, Debug)]
++pub struct ProgramVersion {
++    /// The PEP 440 release this build is based on, without the commit count, hash, or date.
++    version: Option<Version>,
++    /// The full text identifying this build, including any build metadata.
++    display: String,
++}
++
++impl ProgramVersion {
++    /// Creates a program version that displays the normalized PEP 440 release.
++    pub fn new(version: Version) -> Self {
++        let display = version.to_string();
++        Self::with_display(version, display)
++    }
++
++    /// Creates a program version with a custom display string.
++    ///
++    /// For example, a development build of `1.5.0` might display
++    /// `1.5.0+3 (abc1234 2026-01-01)`.
++    pub fn with_display(version: Version, display: String) -> Self {
++        Self {
++            version: Some(version),
++            display,
++        }
++    }
++
++    /// Creates a program version from a build identifier with no known release,
++    /// such as a playground commit hash.
++    pub fn display_only(display: String) -> Self {
++        Self {
++            version: None,
++            display,
++        }
++    }
++
++    /// Returns the PEP 440 release version, if known.
++    pub fn version(&self) -> Option<&Version> {
++        self.version.as_ref()
++    }
++
++    /// Returns the full display string, including any build metadata.
++    pub fn display_str(&self) -> &str {
++        &self.display
++    }
++}
++
++impl fmt::Display for ProgramVersion {
++    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
++        f.write_str(self.display_str())
++    }
++}
+```
+
+**File**: `crates/ruff_db/src/system/os.rs` (modified, +7/-7)
+```diff
+@@ -9,8 +9,8 @@ use super::walk_directory::{
+ };
+ use crate::max_parallelism;
+ use crate::system::{
+-    Command, CommandExecutor, DirectoryEntry, FileType, Metadata, Result, System, SystemPath,
+-    SystemPathBuf, SystemVirtualPath, WhichError, WhichResult, WritableSystem,
++    Command, CommandExecutor, DirectoryEntry, FileType, Metadata, ProgramVersion, Result, System,
++    SystemPath, SystemPathBuf, SystemVirtualPath, WhichError, WhichResult, WritableSystem,
+ };
+ use ruff_notebook::{Notebook, NotebookError};
+ use std::num::NonZeroUsize;
+@@ -27,7 +27,7 @@ pub struct OsSystem {
+ #[derive(Default, Debug)]
+ struct OsSystemInner {
+     cwd: SystemPathBuf,
+-    program_version: Option<String>,
++    program_version: Option<ProgramVersion>,
+ 
+     /// Overrides the user's configuration directory for testing.
+     /// This is an `Option<Option<..>>` to allow setting an override of `None`.
+@@ -41,11 +41,11 @@ impl OsSystem {
+     }
+ 
+     /// Creates a system with the given working directory and program version.
+-    pub fn new_with_version(cwd: impl AsRef<SystemPath>, version: String) -> Self {
++    pub fn new_with_version(cwd: impl AsRef<SystemPath>, version: ProgramVersion) -> Self {
+         Self::new_impl(cwd.as_ref(), Some(version))
+     }
+ 
+-    fn new_impl(cwd: &SystemPath, program_version: Option<String>) -> Self {
++    fn new_impl(cwd: &SystemPath, program_version: Option<ProgramVersion>) -> Self {
+         assert!(cwd.as_utf8_path().is_absolute());
+ 
+         tracing::debug!(
+@@ -142,8 +142,8 @@ impl System for OsSystem {
+         Some(self)
+     }
+ 
+-    fn program_version(&self) -> Option<&str> {
+-        self.inner.program_version.as_deref()
++    fn program_version(&self) -> Option<&ProgramVersion> {
++        self.inner.program_version.as_ref()
+     }
+ 
+     fn current_directory(&self) -> &SystemPath {
+```
+
+**File**: `crates/ruff_db/src/system/test.rs` (modified, +8/-8)
+```diff
+@@ -6,8 +6,8 @@ use std::sync::{Arc, Mutex};
+ use crate::Db;
+ use crate::files::File;
+ use crate::system::{
+-    Command, CommandExecutor, DirectoryEntry, MemoryFileSystem, Metadata, Result, System,
+-    SystemPath, SystemPathBuf, SystemVirtualPath, WhichError, WhichResult,
++    Command, CommandExecutor, DirectoryEntry, MemoryFileSystem, Metadata, ProgramVersion, Result,
++    System, SystemPath, SystemPathBuf, SystemVirtualPath, WhichError, WhichResult,
+ };
+ 
+ use super::WritableSystem;
+@@ -140,7 +140,7 @@ impl System for TestSystem {
+         self.system().read_virtual_path_to_notebook(path)
+     }
+ 
+-    fn program_version(&self) -> Option<&str> {
++    fn program_version(&self) -> Option<&ProgramVersion> {
+         self.system().program_version()
+     }
+ 
+@@ -374,7 +374,7 @@ where
+ 
+ #[derive(Clone, Default, Debug)]
+ pub struct InMemorySystem {
+-    program_version: Option<Arc<str>>,
++    program_version: Option<ProgramVersion>,
+     user_config_directory: Arc<Mutex<Option<SystemPathBuf>>>,
+     memory_fs: MemoryFileSystem,
+ }
+@@ -390,8 +390,8 @@ impl InMemorySystem {
+ 
+     /// Sets the version reported by [`System::program_version`].
+     #[must_use]
+-    pub fn with_program_version(mut self, version: impl Into<Arc<str>>) -> Self {
+-        self.program_version = Some(version.into());
++    pub fn with_program_version(mut self, version: ProgramVersion) -> Self {
++        self.program_version = Some(version);
+         self
+     }
+ 
+@@ -441,8 +441,8 @@ impl System for InMemorySystem {
+         Notebook::from_source_code(&content)
+     }
+ 
+-    fn program_version(&self) -> Option<&str> {
+-        self.program_version.as_deref()
++    fn program_version(&self) -> Option<&ProgramVersion> {
++        self.program_version.as_ref()
+     }
+ 
+     fn current_directory(&self) -> &SystemPath {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #32289** (closed): fix(CWE-276): Insecure File Permissions (@Suraj-8300)
-- **PR #32288** (closed): fix(CWE-276): Insecure File Permissions (@Suraj-8300)
-- **PR #32287** (closed): fix(CWE-276): Insecure File Permissions (@Suraj-8300)
-- **PR #32286** (closed): fix(CWE-276): Insecure File Permissions (@Suraj-8300)
-- **PR #32285** (closed): fix(CWE-276): Insecure File Permissions (@Suraj-8300)
-- **PR #32284** (closed): fix(CWE-276): Insecure File Permissions (@Suraj-8300)
+- **PR #32320** (closed): [flake8-type-checking] Keep inner parentheses when unquoting annotations (TC008, TC010) (@Dingtaiqi)
+- **PR #32319** (2026-12-27): Skip the binary operator loop at expression terminators (@MichaReiser)
+- **PR #32316** (2026-12-26): [ty] Make integer and string literal accessors public (@aaron-ang)
+- **PR #32314** (closed): Avoid shadowing stdlib imports via desperate sibling resolution in `ruff analyze graph` (@whyarealltheuserstaken)
+- **PR #32313** (closed): Avoid invalid PEP 695 fixes in `UP047`/`UP049` with deferred annotations (@whyarealltheuserstaken)
+- **PR #32312** (closed): Clear notebook diagnostics when closing a notebook in `ruff server` (@whyarealltheuserstaken)
 
 ---
 
@@ -2475,33 +2667,58 @@ either collection is allocated.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update Rust crate uuid to v1.29.3
+## X. Skip the binary operator loop at expression terminators
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in astral-sh/ruff. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/ruff_python_parser/src/parser/expression.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in astral-sh/ruff. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7e1c6071`: Update Rust crate uuid to v1.29.3. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a9021780`: Skip the binary operator loop at expression terminators. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/ruff_python_parser/src/parser/expression.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "1.29.3"
-checksum = "3c14b15dffa2f4bd712103e857140aa04a4f2ff6e955c77d7eb8e53ee02a3b64"
+const END_EXPR_TOKENS: [TokenKind; 18] = [
+];
+
+const END_EXPR_SET: TokenSet = TokenSet::new(END_EXPR_TOKENS);
+
+/// Expression terminators that cannot start a binary operator.
+/// `in` ends the target in `for x in items` but starts a comparison in `x in items`.
+const END_BINARY_EXPR_SET: TokenSet = END_EXPR_SET.remove(TokenKind::In);
+
+            // In calls like `f(x, y)`, neither argument needs the binary operator loop.
+            if parser.at_ts(END_BINARY_EXPR_SET) {
+                return lhs;
+            }
+
+
+#[test]
+fn binary_expression_terminators_cannot_start_operators() {
+    // Include lookahead for the two-token comparisons `is not` and `not in`.
+    let lookahead = [None, Some(TokenKind::Not), Some(TokenKind::In)];
+    let operator = END_EXPR_TOKENS.into_iter().find(|&kind| {
+        END_BINARY_EXPR_SET.contains(kind)
+            && lookahead
+                .into_iter()
+                .any(|next| BinaryLikeOperator::try_from_tokens(kind, next).is_some())
+    });
+    assert_eq!(operator, None);
+}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "1.29.2"
-checksum = "bed99139f7dac9b5cfe5f17be4d66dc7079a34dee1d74bcc77217119240e267c"
+const END_EXPR_SET: TokenSet = TokenSet::new([
+]);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7e1c6071` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a9021780` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

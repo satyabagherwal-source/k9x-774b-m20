@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T01:46:11.757Z",
-  "total_cycles_completed": 20913,
-  "total_learnings_persisted": 20913,
-  "total_rules_promoted": 17537,
+  "last_updated": "2026-12-28T02:00:37.510Z",
+  "total_cycles_completed": 20917,
+  "total_learnings_persisted": 20917,
+  "total_rules_promoted": 17540,
   "history": [
-    {
-      "timestamp": "2026-12-27T00:21:00.921Z",
-      "repository": "google/electra-base-discriminator",
-      "learningId": "learn-huggingface-google-electra-base-discriminator",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-27T00:21:12.563Z",
-      "repository": "dosco/deeporg",
-      "learningId": "learn-github-dosco-deeporg",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-27T00:37:09.963Z",
-      "repository": "google-bert/bert-base-uncased",
-      "learningId": "learn-huggingface-google-bert-bert-base-uncased",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-27T00:51:10.758Z",
-      "repository": "BAAI/bge-m3",
-      "learningId": "learn-huggingface-baai-bge-m3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-27T01:04:38.816Z",
       "repository": "Qwen/Qwen3-0.6B",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-28T01:46:11.757Z",
       "repository": "zed-industries/zed",
       "learningId": "learn-github-zed-industries-zed",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T02:00:25.631Z",
+      "repository": "autotrust/AutoTrust-Decider-Pro-35B",
+      "learningId": "learn-huggingface-autotrust-jev-35b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T02:00:28.422Z",
+      "repository": "astral-sh/ruff",
+      "learningId": "learn-github-astral-sh-ruff",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T02:00:32.416Z",
+      "repository": "mrkai77/Loop",
+      "learningId": "learn-github-mrkai77-loop",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T02:00:37.510Z",
+      "repository": "bee-san/Ciphey",
+      "learningId": "learn-github-bee-san-ciphey",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -22330,3 +22330,7 @@ Every entry in this ledger must capture:
 | `learn-github-oxc-project-oxc` | `https://github.com/oxc-project/oxc` | `56a7a3ae` | Multi-dimensional audit evidence | 2026-12-28T01:32:31.029Z |
 | `learn-huggingface-abenzerps-qwen-image-2-1-uncensored-quantized` | `https://huggingface.co/abenzerps/Qwen-Image-2.1-Uncensored-Quantized` | `hf-abenzer` | Multi-dimensional audit evidence | 2026-12-28T01:46:09.288Z |
 | `learn-github-zed-industries-zed` | `https://github.com/zed-industries/zed` | `653d9b9f` | Multi-dimensional audit evidence | 2026-12-28T01:46:11.750Z |
+| `learn-huggingface-autotrust-jev-35b` | `https://huggingface.co/autotrust/JEV-35B` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-28T02:00:25.623Z |
+| `learn-github-astral-sh-ruff` | `https://github.com/astral-sh/ruff` | `a9021780` | Multi-dimensional audit evidence | 2026-12-28T02:00:28.414Z |
+| `learn-github-mrkai77-loop` | `https://github.com/mrkai77/Loop` | `8e391f54` | Multi-dimensional audit evidence | 2026-12-28T02:00:32.408Z |
+| `learn-github-bee-san-ciphey` | `https://github.com/bee-san/Ciphey` | `59b5a48f` | Multi-dimensional audit evidence | 2026-12-28T02:00:37.502Z |

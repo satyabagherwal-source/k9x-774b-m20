@@ -4,24 +4,24 @@
 {
   "source_repository": "mrkai77/Loop",
   "source_url": "https://github.com/mrkai77/Loop",
-  "source_version": "cadd2b07",
+  "source_version": "8e391f54",
   "license": "GPL-3.0",
-  "timestamp": "2026-12-21T06:07:14.537Z",
+  "timestamp": "2026-12-28T02:00:32.894Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-mrkai77-loop",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [mrkai77/Loop](https://github.com/mrkai77/Loop) (Revision: `cadd2b07`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-12-21T06:07:14.537Z`  
+> **Provenance**: Harvested from [mrkai77/Loop](https://github.com/mrkai77/Loop) (Revision: `8e391f54`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-28T02:00:32.894Z`  
 > **Learning ID**: `learn-github-mrkai77-loop`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain F (Design Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence)
+- **Confidence Rating**: 50%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from mrkai77/Loop:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mrkai77-loop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mrkai77/Loop](https://github.com/mrkai77/Loop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T06:07:12.335Z  
+> **Harvest Timestamp**: 2026-12-28T02:00:30.308Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Window management made elegant.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 12148 stars
+- **Stars / Engagement**: 12168 stars
 
 ---
 
@@ -1201,11 +1201,11 @@ struct LoopApp: App {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1234** (2026-12-20): **🐞 Keep the newest Loop instance running when launches overlap**
-  *Symptoms*: ## Description  Two copies of Loop can finish startup in a different order than they launched. The older copy could tell the newer one to quit.  Loop now checks bundle IDs and launch dates before sending or acting on a quit request. If the dates match or either date is missing, Loop leaves the other process alone. After the existing three-second timeout, Loop uses the original application references to force only surviving older instances to quit.  Fixes #1230  ## How has this been tested?  Apple silicon, macOS 27.3 (26C62), Xcode 27.3. The Debug build used its own bundle ID, notification name and socket, with update checks disabled.  - [x] Run the full Loop test suite and SwiftFormat on `de362e6a`. - [x] Use `NSWorkspace` to request two launches 1.5 seconds apart, then repeat three times at 50 ms. Compare launch dates with the surviving PID after 4.5 seconds. The newest copy survived all four trials. On the original build (`573ace30`), the older copy survived all three rapid trials. - [x] Launch three copies, then repeat with the oldest paused. In both trials only the newest survived. In the second trial it forced the paused process to quit after three seconds.  The local test driver lists PIDs in launch order. T2 covers pairs and T3 covers triples. The PID after the arrow identifies the sole survivor.  ```text $ swiftformat --lint . --reporter github-actions-log 0/235 files require formatting, 4 files skipped. $ bash verify-build.sh test -skipMacroValidation -onlyUsePackage
+- **Issue #1243** (2026-12-26): **🐞 Drop held keys whose key-up Loop missed**
+  *Symptoms*: Since #1218, Loop no longer force-clears its list of held keys when it closes (for good reasons). If macOS never delivered a key's key-up, e.g. because secure input took over while the key was down, the key stayed on the list for good. With this PR, before each key-down or modifier change, we now ask WindowServer whether each key on the list is still held and drop the ones that aren't. Fixes #1231
 
-- **Issue #1233** (2026-12-20): **🐞 Allow automatic updates when only the menu bar icon is visible**
-  *Symptoms*: ## Description  The macOS menu bar icon keeps a window visible even when Loop is idle. That caused the updater to skip the download.  Loop now allows automatic installation when it’s inactive and every visible window is at status bar level and can’t take keyboard focus. The check uses those two properties, so it also applies to other windows that match them.  Fixes #1229  ## How has this been tested?  Apple silicon, macOS 27.3 (26C62), Xcode 27.3. A local script ran `xcodebuild test` on a Debug copy with a separate bundle ID and socket.  - [x] Run `AutomaticUpdateTests` in Xcode. Hidden windows and an idle menu bar item allow installation. An active app, visible Settings, a focusable status bar window or a full-screen overlay blocks it. - [x] Run the full Loop test suite and SwiftFormat on `a403cf66`.  ```text $ swiftformat --lint . --reporter github-actions-log 0/236 files require formatting, 4 files skipped. $ bash verify-build.sh test -skipMacroValidation -onlyUsePackageVersionsFromResolvedFile -skipPackageUpdates ✔ Suite AutomaticUpdateTests passed after 0.017 seconds. ✔ Test run with 221 tests in 29 suites passed after 1.739 seconds. ** TEST SUCCEEDED ** Exit code 0 ```  Earlier tests with a local release feed used builds 1693 and 1782. Both original builds skipped the ZIP. With this eligibility change in the source builds, all eight upgrade trials installed 1783 with the icon visible. The running executable matched the download. Loop made no ZIP request in either contro
+- **Issue #1242** (2026-12-27): **🐞 Recheck the selected update channel before offering a release**
+  *Symptoms*: ## Description  Fixes #1236.  Turning off **Include development versions** during an update check could still let Loop offer or download the prerelease. The settings observer waited for the pending request, which published its result without checking the preference again.  Loop now checks the selected channel when each request finishes. If it changed, Loop discards the old result or error and checks the new channel before returning to any caller. The observer can keep processing preference changes while the request is pending.  ## How has this been tested?  On macOS 27.3.1 (Apple silicon), Xcode 27.3, against `develop` at `432ffb2b`.  - [x] Ran the full suite. All 268 tests passed, including five new tests in `UpdateChannelTests`. SwiftFormat passed. - [x] Compared isolated Debug builds of Loop.app in 16 paired cases using a local feed. The test changed the preference programmatically while the feed held the first response, as in [the issue reproduction](https://github.com/mrkai77/Loop/issues/1236). In all three opt-out runs the original build offered development build 1888. The patched build checked stable and offered nothing. - [x] Checked startup and automatic installation separately. After opt-out, the patched build showed no update window and made no ZIP request. With development versions still enabled, both builds requested the ZIP. The server returned HTTP 404 for every ZIP, so nothing was installed.  ```text Automatic installation enabled, development versions turned 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1222,465 +1222,64 @@ struct LoopApp: App {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cadd2b07` (2026-12-21)
-**Commit Message**: ✨ Run the CLI from Loop's own binary, and add loop launch (#1237)
+### Incident Patch 1: `d8a988af` (2026-12-26)
+**Commit Message**: 🐞 Drop held keys whose key-up Loop missed (#1243)
 
-**File**: `Loop.xcodeproj/project.pbxproj` (modified, +16/-154)
+**File**: `Loop/Core/Observers/KeybindTrigger.swift` (modified, +13/-0)
 ```diff
-@@ -16,7 +16,6 @@
- 		2A86890D2F80968A005B521B /* LoopDockTile.plugin in CopyFiles */ = {isa = PBXBuildFile; fileRef = 2A8689072F809625005B521B /* LoopDockTile.plugin */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
- 		3ED0A7B92F21DF6800A58629 /* ZIPFoundation in Frameworks */ = {isa = PBXBuildFile; productRef = 3ED0A7B82F21DF6800A58629 /* ZIPFoundation */; };
- 		B1AA00412F30000100AABBCC /* LoopPrivilegedHelper in CopyFiles */ = {isa = PBXBuildFile; fileRef = B1AA00012F30000100AABBCC /* LoopPrivilegedHelper */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
--		C1BB00412F30000200AABBCC /* loop-cli in CopyFiles */ = {isa = PBXBuildFile; fileRef = C1BB00012F30000200AABBCC /* loop-cli */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
- 		C1BB00A52F40000200AABBCC /* ArgumentParser in Frameworks */ = {isa = PBXBuildFile; productRef = C1BB00A42F40000200AABBCC /* ArgumentParser */; };
- 		F06D768A2DFF7A77007EEDA9 /* SkyLight.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F06D76892DFF7A77007EEDA9 /* SkyLight.framework */; };
- /* End PBXBuildFile section */
-@@ -43,13 +42,6 @@
- 			remoteGlobalIDString = B1AA00112F30000100AABBCC;
- 			remoteInfo = LoopPrivilegedHelper;
- 		};
--		C1BB00512F30000200AABBCC /* PBXContainerItemProxy */ = {
--			isa = PBXContainerItemProxy;
--			containerPortal = A8E59C2D297F5E9A0064D4BA /* Project object */;
--			proxyType = 1;
--			remoteGlobalIDString = C1BB00112F30000200AABBCC;
--			remoteInfo = LoopCLI;
--		};
- /* End PBXContainerItemProxy section */
- 
- /* Begin PBXCopyFilesBuildPhase section */
-@@ -73,16 +65,6 @@
- 			);
- 			runOnlyForDeploymentPostprocessing = 0;
- 		};
--		C1BB00612F30000200AABBCC /* CopyFiles */ = {
--			isa = PBXCopyFilesBuildPhase;
--			buildActionMask = 2147483647;
--			dstPath = "";
--			dstSubfolderSpec = 6;
--			files = (
--				C1BB00412F30000200AABBCC /* loop-cli in CopyFiles */,
--			);
--			runOnlyForDeploymentPostprocessing = 0;
--		};
- /* End PBXCopyFilesBuildPhase section */
- 
- /* Begin PBXFileReference section */
-@@ -96,7 +78,6 @@
- 		A8E6D1FC2A4155DC005751D4 /* .gitignore */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = .gitignore; sourceTree = "<group>"; };
- 		B1AA00012F30000100AABBCC /* LoopPrivilegedHelper */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = LoopPrivilegedHelper; sourceTree = BUILT_PRODUCTS_DIR; };
- 		B1AA00802F30000100AABBCC /* Security.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Security.framework; path = System/Library/Frameworks/Security.framework; sourceTree = SDKROOT; };
--		C1BB00012F30000200AABBCC /* loop-cli */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = "loop-cli"; sourceTree = BUILT_PRODUCTS_DIR; };
- 		F06D76892DFF7A77007EEDA9 /* SkyLight.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SkyLight.framework; path = ../../../../System/Library/PrivateFrameworks/SkyLight.framework; sourceTree = "<group>"; };
- /* End PBXFileReference section */
- 
-@@ -135,34 +116,14 @@
- 			);
- 			target = A8E59C34297F5E9A0064D4BA /* Loop */;
- 		};
--		C1BB00F12F40000200AABBCC /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
--			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
--			membershipExceptions = (
--				Automation/LoopAutomationFormatter.swift,
--				Automation/LoopAutomationJSON.swift,
--				Automation/LoopAutomationModels.swift,
--				Automation/LoopAutomationText.swift,
--				Automation/LoopRoute.swift,
--				Automation/LoopSocketIO.swift,
--				Automation/LoopSocketPath.swift,
--				Automation/LoopTarget.swift,
--				Automation/LoopTargetOptions.swift,
--				Automation/NullEncoded.swift,
--				"Bundle+Extensions.swift",
--				PrivilegedHelper/LoopSupportPaths.swift,
--				PrivilegedHelper/PrivilegedHelperConstants.swift,
--			);
--			target = C1BB00112F30000200AABBCC /* LoopCLI */;
--		};
- /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
- 
- /* Begin PBXFileSystemSynchronizedRootGroup section */
--		2A6A87F02F4D20D2004E995D /* Shared */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (2A6A87F22F4D20F4004E995D /* PBXFileSystemSynchronizedBuildFileExceptionSet */, C1BB00F12F40000200AABBCC /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = Shared; sourceTree = "<group>"; };
-+		2A6A87F02F4D20D2004E995D /* Shared */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (2A6A87F22F4D20F4004E995D /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = Shared; sourceTree = "<group>"; };
- 		2A86890E2F809700005B521B /* LoopDockTile */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = LoopDockTile; sourceTree = "<group>"; };
- 		2ACE2DEA3043A6F600C4FECB /* LoopTests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitF
-```
-
-**File**: `Loop/App/AppDelegate.swift` (modified, +2/-1)
-```diff
-@@ -17,7 +17,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
- 
-     /// Launched from Finder, the Dock or `open`, rather than at login or to open a `loop://` URL, which has no open-application event
-     private var launchedByUser: Bool {
--        guard let event = NSAppleEventManager.shared().currentAppleEvent, event.eventID == kAEOpenApplication else {
-+        guard !CommandLine.arguments.contains("-LoopStartedByCommandLine"),
-+              let event = NSAppleEventManager.shared().currentAppleEvent, event.eventID == kAEOpenApplication else {
-             return false
+@@ -70,6 +70,14 @@ final class KeybindTrigger {
+             consumedCodes.remove(code)
          }
  
-```
-
-**File**: `Loop/App/DataPatcher.swift` (modified, +0/-1)
-```diff
-@@ -114,7 +114,6 @@ enum DataPatcher {
-         /// The preview background now defaults to the system style, so users who customized it keep the custom style.
-         static let keepCustomizedPreviewBackground = Self(rawValue: 1 << 4)
++        /// Drops keys that are no longer held, in case their key-up never reached the tap (e.g. secure input took over)
++        mutating func dropReleasedKeys(isKeyDown: (CGKeyCode) -> Bool) {
++            for code in keysByCode.keys where !isKeyDown(code) && !isKeyDown(code.baseKey(isFnPressed: true)) {
++                keysByCode[code] = nil
++                consumedCodes.remove(code)
++            }
++        }
++
+         mutating func markConsumed(_ code: CGKeyCode) {
+             if let code = matchingCode(for: code) {
+                 consumedCodes.insert(code)
+@@ -205,6 +213,11 @@ final class KeybindTrigger {
+         let isARepeat = rawKeyCode != .kVK_Placeholder && event.getIntegerValueField(.keyboardEventAutorepeat) == 1
+         effectiveEventFlags = filteredFlags
  
--
-         /// Keybinds that hold Fn use Return instead of keypad Enter, since Fn + Return reports keypad Enter.
-         static let fnReturnAsReturn = Self(rawValue: 1 << 5)
-     }
++        // A stale key would stop the trigger key alone from ever matching again
++        if event.type != .keyUp {
++            pressedKeys.dropReleasedKeys { $0.isHeld() }
++        }
++
+         if event.type == .keyUp {
+             pressedKeys.release(rawKeyCode)
+         } else if event.type == .keyDown {
 ```
 
-**File**: `Loop/App/LaunchMode.swift` (added, +74/-0)
+**File**: `Loop/Extensions/CGKeyCode+Extensions.swift` (modified, +6/-0)
 ```diff
-@@ -0,0 +1,74 @@
-+//
-+//  LaunchMode.swift
-+//  Loop
-+//
-+//  Created by Kai Azim on 2026-12-20.
-+//
-+
-+import Foundation
-+
-+/// Whether this process runs as the app or the `loop` command line tool, since both share one binary
-+enum LaunchMode {
-+    case cli
-+    case gui
-+
-+    /// Checks each rule in order and stops at the first that applies
-+    static func decide(
-+        invokedName: String,
-+        realExecutableName: String?,
-+        parentPID: pid_t,
-+        forcesCLI: Bool,
-+        arguments: [String],
-+        environment: [String: String]
-+    ) -> Self {
-+        // Run through the `loop` link
-+        if let realExecutableName, invokedName != realExecutableName {
-+            return .cli
-+        }
-+        // Launched by launchd, so from LaunchServices or as a login item
-+        if parentPID == 1 {
-+            return .gui
-+        }
-+        // `LOOP_BE_CLI`, mainly for debugging
-+        if forcesCLI {
-+            return .cli
-+        }
-+        // Xcode's Run passes this, and runs Loop from a shell environment
-+        if arguments.contains("-NSDocumentRevisionsDebugMode") {
-+            return .gui
-+        }
-+        // Started from a terminal
-+        if ["SHLVL", "TERM", "TERM_PROGRAM", "PS1"].contains(where: { environment[$0]?.isEmpty == false }) {
-+            return .cli
-+        }
-+        return .gui
-+    }
-+
-+    static func current() -> Self {
-+        decide(
-+            invokedName: ProcessExecutable.invokedName,
-+            realExecutableName: ProcessExecutable.resolvedURL?.lastPathComponent,
-+            parentPID: getppid(),
-+            forcesCLI: ProcessInfo.processInfo.isEnvironmentFlagEnabled("LOOP_BE_CLI"),
-+            arguments: CommandLine.arguments,
-+            environment: ProcessInfo.processInfo.environment
-+        )
-+    }
-+}
-+
-+/// Executable paths shared by the entry point and CLI
-+enum ProcessExecutable {
-+    static var invokedName: String {
-+        URL(fileURLWithPath: CommandLine.arguments.first ?? PrivilegedHelperConstants.appExecutableName).lastPathComponent
-+    }
-+
-+    static var resolvedURL: URL? {
-+        var size: UInt32 = 0
-+        _NSGetExecutablePath(nil, &size)
-+        var buffer = [CChar](repeating: 0, count: Int(size))
-+        guard _NSGetExecutablePath(&buffer, &size) == 0 else {
-+            return nil
-+        }
-+        return URL(fileURLWithPath: String(cString: buffer)).resolvingSymlinksInPath()
-+    }
-+}
-```
-
-**File**: `Loop/App/LoopApp.swift` (modified, +0/-1)
-```diff
-@@ -8,7 +8,6 @@
- import Defaults
- import SwiftUI
- 
--@main
- struct LoopApp: App {
-     @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
-     @ObservedObject private var updater = Updater.shared
-```
-
-**File**: `Loop/App/LoopEntryPoint.swift` (added, +23/-0)
-```diff
-@@ -0,0 +1,23 @@
-+//
-+//  LoopEntryPoint.swift
-+//  Loop
-+//
-+//  Created by Kai Azim on 2026-12-20.
-+//
-+
-+import ArgumentParser
-+import SwiftUI
-+
-+/// Picks between the app and the command line tool before SwiftUI starts, since both share this binary
-+@main
-+enum LoopEntryPoint {
-+    @MainActor
-+    static func main() {
-+        switch LaunchMode.current() {
-+        case .cli:
-+            LoopCLICommand.runFromCommandLine()
-+        case .gui:
-+            LoopApp.main()
-+        }
-+    }
-+}
-```
-
-**File**: `Loop/Assets.xcassets/App Icons/AppIcon-Black Hole-Rendered.imageset/Contents.json` (added, +25/-0)
-```diff
-@@ -0,0 +1,25 @@
-+{
-+  "images" : [
-+    {
-+      "filename" : "appicon_512.png",
-+      "idiom" : "universal",
-+      "scale" : "1x"
-+    },
-+    {
-+      "filename" : "appicon_1024.png",
-+      "idiom" : "universal",
-+      "scale" : "2x"
-+    },
-+    {
-+      "idiom" : "universal",
-+      "scale" : "3x"
-+    }
-+  ],
-+  "info" : {
-+    "author" : "xcode",
-+    "version" : 1
-+  },
-+  "properties" : {
-+    "compression-type" : "lossy"
-+  }
-+}
-```
-
-**File**: `Loop/Assets.xcassets/App Icons/AppIcon-Black Hole.appiconset/Contents.json` (removed, +0/-68)
-```diff
-@@ -1,68 +0,0 @@
--{
--  "images" : [
--    {
--      "filename" : "appicon_16.png",
--      "idiom" : "mac",
--      "scale" : "1x",
--      "size" : "16x16"
--    },
--    {
--      "filename" : "appicon_32.png",
--      "idiom" : "mac",
--      "scale" : "2x",
--      "size" : "16x16"
--    },
--    {
--      "filename" : "appicon_32.png",
--      "idiom" : "mac",
--      "scale" : "1x",
--      "size" : "32x32"
--    },
--    {
--      "filename" : "appicon_64.png",
--      "idiom" : "mac",
--      "scale" : "2x",
--      "size" : "32x32"
--    },
--    {
--      "filename" : "appicon_128.png",
--      "idiom" : "mac",
--      "scale" : "1x",
--      "size" : "128x128"
--    },
--    {
--      "filename" : "appicon_256.png",
--      "idiom" : "mac",
--      "scale" : "2x",
--      "size" : "128x128"
--    },
--    {
--      "filename" : "appicon_256.png",
--      "idiom" : "mac",
--      "scale" : "1x",
--      "size" : "256x256"
--    },
--    {
--      "filename" : "appicon_512.png",
--      "idiom" : "mac",
--      "scale" : "2x",
--      "size" : "256x256"
--    },
--    {
--      "filename" : "appicon_512.png",
--      "idiom" : "mac",
--      "scale" : "1x",
--      "size" : "512x512"
--    },
--    {
--      "filename" : "appicon_1024.png",
--      "idiom" : "mac",
--      "scale" : "2x",
--      "size" : "512x512"
--    }
--  ],
--  "info" : {
--    "author" : "xcode",
--    "version" : 1
--  }
--}
-```
-
----
-
-### Incident Patch 2: `596b0829` (2026-12-20)
-**Commit Message**: 🐞 Keep the newest Loop instance running when launches overlap (#1234)
-
-**File**: `Loop/App/AppDelegate.swift` (modified, +32/-32)
-```diff
-@@ -5,7 +5,6 @@
- //  Created by Kai Azim on 2023-10-05.
- //
- 
--import Darwin
- import Defaults
- import Scribe
- import SwiftUI
-@@ -63,8 +62,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
-         Task { @MainActor in
-             await dataPatcherTask.value
- 
--            let stalePIDs = broadcastTerminateToOtherInstances()
--            await waitForInstancesToExit(pids: stalePIDs, timeout: .seconds(3))
-+            let priorInstances = requestPriorInstancesToQuit()
-+            await waitForInstancesToExit(priorInstances, timeout: .seconds(3))
-             LoopManager.shared.start()
-             // After older instances exit, as they remove their socket file while quitting
-             LoopSocketManager.shared.start()
-@@ -88,64 +87,56 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
-         ) { [weak self] notification in
-             guard let self else { return }
- 
--            // Ignore our own broadcast (for obvious reasons)
--            if let senderPID = notification.userInfo?["pid"] as? Int,
--               senderPID == Int(ProcessInfo.processInfo.processIdentifier) {
--                return
--            }
-+            // A broadcast meant for an older instance can also reach a later launch.
-+            guard let senderPID = notification.userInfo?["pid"] as? pid_t,
-+                  let sender = NSRunningApplication(processIdentifier: senderPID),
-+                  NSRunningApplication.current.isEarlierInstance(than: sender) else { return }
- 
-             log.info("Received terminate broadcast from newer Loop instance, shutting down")
-             NSApp.terminate(nil)
-         }
+@@ -173,6 +173,12 @@ extension CGKeyCode {
+         return self
      }
  
--    /// Sends the terminate notification to any other running Loop instances, and returns their PIDs.
--    @discardableResult
--    private func broadcastTerminateToOtherInstances() -> [pid_t] {
--        let currentPID = ProcessInfo.processInfo.processIdentifier
--        let bundleId = Bundle.main.bundleIdentifier ?? "com.MrKai77.Loop"
--
--        let otherInstances = NSWorkspace.shared.runningApplications.filter {
--            $0.bundleIdentifier == bundleId && $0.processIdentifier != currentPID
-+    /// Startup tasks can finish out of order. Only ask instances launched before this one to quit.
-+    private func requestPriorInstancesToQuit() -> [NSRunningApplication] {
-+        let current = NSRunningApplication.current
-+        let priorInstances = NSWorkspace.shared.runningApplications.filter {
-+            $0.isEarlierInstance(than: current)
-         }
- 
--        guard !otherInstances.isEmpty else {
--            log.info("No other Loop instances found")
-+        guard !priorInstances.isEmpty else {
-+            log.info("No prior Loop instances found")
-             return []
-         }
- 
--        log.info("Found \(otherInstances.count) other Loop instance(s), broadcasting terminate notification")
-+        log.info("Found \(priorInstances.count) prior Loop instance(s), broadcasting terminate notification")
- 
-         DistributedNotificationCenter.default().post(
-             name: Self.terminateNotificationName,
-             object: nil,
--            userInfo: ["pid": Int(currentPID)]
-+            userInfo: ["pid": Int(current.processIdentifier)]
-         )
- 
--        return otherInstances.map(\.processIdentifier)
-+        return priorInstances
-     }
- 
--    /// Waits until all provided PIDs have exited, or until the timeout is reached.
--    private func waitForInstancesToExit(pids: [pid_t], timeout: Duration) async {
--        guard !pids.isEmpty else { return }
-+    /// Keep the original application identities throughout the wait so PID reuse can't redirect a forced quit.
-+    private func waitForInstancesToExit(_ instances: [NSRunningApplication], timeout: Duration) async {
-+        guard !instances.isEmpty else { return }
- 
-         let deadline = ContinuousClock.now + timeout
- 
-         while ContinuousClock.now < deadline {
--            let allGone = pids.allSatisfy { NSRunningApplication(processIdentifier: $0) == nil }
--            if allGone {
-+            if instances.allSatisfy(\.isTerminated) {
-                 log.info("All prior Loop instances have exited")
-                 return
-             }
-             try? await Task.sleep(for: .milliseconds(100))
-         }
- 
--        let surviving = pids.filter { NSRunningApplication(processIdentifier: $0) != nil }
--        if !surviving.isEmpty {
--            log.warn("Timed out waiting for prior Loop instances to exit, force killing \(surviving.count) instance(s)")
--            for pid in surviving {
--                kill(pid, SIGKILL)
--            }
-+        for instance in instances where !instance.isTerminated {
-+            log.warn("Timed out waiting for prior Loop instance \(instance.processIdentifier), forcing it to quit")
-+            instance.forceTerminate()
-         }
-     }
- 
-@@ -207,3 +198,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
-         }
-     }
- }
++    /// Whether the key is held, asking the WindowServer, which can be slow.
++    /// The session state misses keys Loop consumed, and the HID state can miss keys other apps post.
++    func isHeld() -> Bool {
++        CGEventSource.keyState(.hidSystemState, key: self) || CGEventSource.keyState(.combinedSessionState, key: self)
++    }
 +
-+private extension NSRunningApplication
+     var baseModifier: CGKeyCode {
+         switch self {
+         case .kVK_RightShift: .kVK_Shift
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1243** (2026-12-26): 🐞 Drop held keys whose key-up Loop missed (@mrkai77)
+- **PR #1242** (2026-12-27): 🐞 Recheck the selected update channel before offering a release (@jvanderen1)
+- **PR #1241** (2026-12-25): ♻️ Measure trackpad gestures in millimetres (@mrkai77)
+- **PR #1240** (2026-12-24): ✨ Desktop switching actions + scope stashes per desktop + fix Move to Desktop on macOS 27.3 (@mrkai77)
+- **PR #1239** (2026-12-23): 🐞 Fix translocated installations failing to update + harden updater (@mrkai77)
 - **PR #1237** (2026-12-21): ✨ Run the CLI from Loop's own binary, and add loop launch (@mrkai77)
-- **PR #1235** (closed): 🐞 Keep re-enabling event taps until the system accepts it (@mehmetefeaytas)
-- **PR #1234** (2026-12-20): 🐞 Keep the newest Loop instance running when launches overlap (@jvanderen1)
-- **PR #1233** (2026-12-20): 🐞 Allow automatic updates when only the menu bar icon is visible (@jvanderen1)
-- **PR #1232** (2026-12-19): 🐞 Stop Fn + Return from leaving a key stuck down (@mrkai77)
-- **PR #1225** (2026-12-17): ✨ Add Close Window action, separate keypad Enter from Return, fix modifier-only mouse buttons (@mrkai77)
 
 ---
 
@@ -1700,55 +1299,43 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ✨ Run the CLI from Loop's own binary, and add loop launch
+## X. 🐞 Drop held keys whose key-up Loop missed
 
 **RULE**:
-When implementing operations in `Loop.xcodeproj/project.pbxproj`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mrkai77/Loop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Loop/Core/Observers/KeybindTrigger.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mrkai77/Loop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cadd2b07`: ✨ Run the CLI from Loop's own binary, and add loop launch. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d8a988af`: 🐞 Drop held keys whose key-up Loop missed. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Loop.xcodeproj/project.pbxproj`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Loop/Core/Observers/KeybindTrigger.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-		2A6A87F02F4D20D2004E995D /* Shared */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (2A6A87F22F4D20F4004E995D /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = Shared; sourceTree = "<group>"; };
+        /// Drops keys that are no longer held, in case their key-up never reached the tap (e.g. secure input took over)
+        mutating func dropReleasedKeys(isKeyDown: (CGKeyCode) -> Bool) {
+            for code in keysByCode.keys where !isKeyDown(code) && !isKeyDown(code.baseKey(isFnPressed: true)) {
+                keysByCode[code] = nil
+                consumedCodes.remove(code)
+            }
+        }
+
+        // A stale key would stop the trigger key alone from ever matching again
+        if event.type != .keyUp {
+            pressedKeys.dropReleasedKeys { $0.isHeld() }
+        }
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-		C1BB00412F30000200AABBCC /* loop-cli in CopyFiles */ = {isa = PBXBuildFile; fileRef = C1BB00012F30000200AABBCC /* loop-cli */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
-		C1BB00512F30000200AABBCC /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = A8E59C2D297F5E9A0064D4BA /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = C1BB00112F30000200AABBCC;
-			remoteInfo = LoopCLI;
-		};
-		C1BB00612F30000200AABBCC /* CopyFiles */ = {
-			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = "";
-			dstSubfolderSpec = 6;
-			files = (
-				C1BB00412F30000200AABBCC /* loop-cli in CopyFiles */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		C1BB00012F30000200AABBCC /* loop-cli */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = "loop-cli"; sourceTree = BUILT_PRODUCTS_DIR; };
-		C1BB00F12F40000200AABBCC /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				Automation/LoopAutomationFormatter.swift,
-				Automation/LoopAutomationJSON.swift,
-				Automation/LoopAutomationMod
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cadd2b07` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d8a988af` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -77,8 +77,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-28T01:46:19.921Z",
-    "lastVerified": "2026-12-28T01:46:19.921Z",
+    "lastChecked": "2026-12-28T02:00:41.864Z",
+    "lastVerified": "2026-12-28T02:00:41.864Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -141,8 +141,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T00:56:00.220Z",
-    "lastVerified": "2026-12-28T00:56:00.220Z",
+    "lastChecked": "2026-12-28T02:00:36.866Z",
+    "lastVerified": "2026-12-28T02:00:36.866Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -630,9 +630,9 @@
   "nirdiamant-rag_techniques": {
     "name": "RAG_Techniques",
     "officialUrl": "https://github.com/NirDiamant/RAG_Techniques",
-    "lastChecked": "2026-12-26T10:40:10.773Z",
+    "lastChecked": "2026-12-28T02:00:34.589Z",
     "revisionIdentifier": "2fd7bd0f",
-    "lastVerified": "2026-12-26T10:40:10.773Z"
+    "lastVerified": "2026-12-28T02:00:34.589Z"
   },
   "max-sixty-worktrunk": {
     "name": "max-sixty/worktrunk",
@@ -687,12 +687,12 @@
     "officialUrl": "https://github.com/bee-san/Ciphey",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-27T17:42:41.147Z",
-    "lastVerified": "2026-12-27T17:42:41.147Z",
+    "lastChecked": "2026-12-28T02:00:35.342Z",
+    "lastVerified": "2026-12-28T02:00:35.342Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bee-san-ciphey",
-    "contentHash": "3eb52135cbac07fb43d8e490cb4eb45b93905ac8c749687565c058f2caa47f22",
+    "contentHash": "7898ea35309596dde90a8570e3061428536761cdf3db4e91a803cbecb14dc763",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -1391,9 +1391,9 @@
   "loft-sh-vcluster": {
     "name": "vcluster",
     "officialUrl": "https://github.com/loft-sh/vcluster",
-    "lastChecked": "2026-12-26T15:18:21.988Z",
+    "lastChecked": "2026-12-28T02:00:29.354Z",
     "revisionIdentifier": "29335cbe",
-    "lastVerified": "2026-12-26T15:18:21.988Z"
+    "lastVerified": "2026-12-28T02:00:29.354Z"
   },
   "zama-ai-tfhe-rs": {
     "name": "tfhe-rs",
@@ -7233,5 +7233,56 @@
     "lastChecked": "2026-12-28T01:46:10.157Z",
     "revisionIdentifier": "e8f70e57",
     "lastVerified": "2026-12-28T01:46:10.157Z"
+  },
+  "astral-sh-ruff": {
+    "name": "astral-sh/ruff",
+    "officialUrl": "https://github.com/astral-sh/ruff",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-28T02:00:26.122Z",
+    "lastVerified": "2026-12-28T02:00:26.122Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-astral-sh-ruff",
+    "contentHash": "4bd9afd56d3ac80d2cd6e35db1dcacb3c82325ba69630b1b15454dc5aefc0368",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-autotrust-jev-35b": {
+    "name": "autotrust/AutoTrust-Decider-Pro-35B",
+    "officialUrl": "https://huggingface.co/autotrust/JEV-35B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-28T02:00:24.362Z",
+    "lastVerified": "2026-12-28T02:00:24.362Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-autotrust-jev-35b",
+    "contentHash": "319d0a0321d66ae9e047f8a4614a22eb3ecf69d5e91edac4564d9f40c8e22566",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "mrkai77-loop": {
+    "name": "mrkai77/Loop",
+    "officialUrl": "https://github.com/mrkai77/Loop",
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2026-12-28T02:00:30.308Z",
+    "lastVerified": "2026-12-28T02:00:30.308Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-mrkai77-loop",
+    "contentHash": "7d497e712f9f90739ac1fed57c72d32dfdec342d5ba2f5ad6ea3dc3c00ada6df",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

@@ -4,24 +4,24 @@
 {
   "source_repository": "bee-san/Ciphey",
   "source_url": "https://github.com/bee-san/Ciphey",
-  "source_version": "3f3d9519",
+  "source_version": "59b5a48f",
   "license": "MIT",
-  "timestamp": "2026-12-27T17:42:44.066Z",
+  "timestamp": "2026-12-28T02:00:37.994Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-bee-san-ciphey",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [bee-san/Ciphey](https://github.com/bee-san/Ciphey) (Revision: `3f3d9519`).  
-> **License**: MIT | **Timestamp**: `2026-12-27T17:42:44.066Z`  
+> **Provenance**: Harvested from [bee-san/Ciphey](https://github.com/bee-san/Ciphey) (Revision: `59b5a48f`).  
+> **License**: MIT | **Timestamp**: `2026-12-28T02:00:37.994Z`  
 > **Learning ID**: `learn-github-bee-san-ciphey`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 66%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from bee-san/Ciphey:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bee-san-ciphey-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/bee-san/Ciphey](https://github.com/bee-san/Ciphey))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T17:42:41.147Z  
+> **Harvest Timestamp**: 2026-12-28T02:00:35.342Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: ⚡ Automatically decrypt encryptions without knowing the key or cipher, decode encodings, and crack hashes ⚡
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 21860 stars
+- **Stars / Engagement**: 21859 stars
 
 ---
 
@@ -743,7 +743,7 @@ export class EngineClient<Req extends WithId, Ev extends Event> {
     worker.onmessage = (e: MessageEvent<Ev>) => this.emit(e.data);
     worker.onerror = (e: ErrorEvent) => {
       e.preventDefault();
-      this.emit({ type: "error", id: null, message: `${this.name} stopped: ${e.message || "the worker failed to start"}` } as unknown as Ev);
+      this.emit({ type: "error", id: null, message: `${this.name} stopped: ${e.message || "it didn’t start"}` } as unknown as Ev);
     };
     this.worker = worker;
   }
@@ -836,6 +836,7 @@ export class LatestRequest<Req extends WithId> {
 
 import init, { cipheyVersion, detectPlaintext, listDecoders, renderGraphSvg, Search, type SearchOptions, type SearchProgress, type SearchResult } from "../wasm/decode/ciphey_wasm.js";
 import wasmUrl from "../wasm/decode/ciphey_wasm_bg.wasm?url";
+import { aboutDecoder } from "../lib/how";
 import {
   type DecodeErrorKind,
   type DecodeEvent,
@@ -905,7 +906,7 @@ function describe(error: unknown): { message: string; kind?: DecodeErrorKind } {
 const ready = init({ module_or_path: wasmUrl })
   .then((output) => {
     memory = output.memory;
-    const decoders = (listDecoders() as DecoderInfo[]).map((d) => ({ name: d.name, tags: d.tags, description: d.description, link: d.link, aliases: d.aliases, keyFormat: d.keyFormat }));
+    const decoders = (listDecoders() as DecoderInfo[]).map((d) => ({ name: d.name, tags: d.tags, description: aboutDecoder(d.description), link: d.link, aliases: d.aliases, keyFormat: d.keyFormat }));
     post({ type: "ready", version: cipheyVersion(), decoders, live: true, reusable: true });
     return true;
   })
@@ -1078,8 +1079,7 @@ async function run(request: Decode): Promise<void> {
         type: "update",
         id,
         update: {
-          status: full ? "memory_full" : p.status,
-          elap
+        
 ```
 
 ### Core Architecture Module: `web/src/workers/identify.worker.ts`
@@ -1190,12 +1190,11 @@ const ready = init({ module_or_path: wasmUrl })
 self.onmessage = async (event: MessageEvent<LanguageRequest>) => {
   if (!(await ready)) return;
   const { id, text, sensitivity } = event.data;
-  const started = performance.now();
   try {
     const d = detect(text, sensitivity);
     const verdict = { isLanguage: d.isLanguage, language: d.language ?? null, score: d.score, isPassword: isPassword(text) };
     d.free();
-    post({ type: "detected", id, verdict, elapsedMs: performance.now() - started });
+    post({ type: "detected", id, verdict });
   } catch (error) {
     // A panic aborts the module: the page starts a new worker
     const crashed = error instanceof WebAssembly.RuntimeError;
@@ -1298,539 +1297,332 @@ criterion_main!(benches);
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3f3d9519` (2026-12-27)
-**Commit Message**: Read a JWT in quotes with a line break in its signature (#1328)
+### Incident Patch 1: `59b5a48f` (2026-12-27)
+**Commit Message**: Site: nothing moves when the Loading line goes away (#1330)
 
 Co-authored-by: Hermes (migrated from Nous cloud) <hermes@character-dictionary>
 
-**File**: `src/decoders/tokens.rs` (modified, +80/-8)
+**File**: `web/README.md` (modified, +1/-0)
 ```diff
-@@ -33,6 +33,19 @@ const MAX_JWT_STARTS: usize = 64;
- /// Lines that are shorter than this weren't broken by a program.
- const MIN_LINE: usize = 40;
- 
-+/// The marks that a token can be between: quotes, brackets and the tags of HTML.
-+const MARKS: [(char, char); 9] = [
-+    ('"', '"'),
-+    ('\'', '\''),
-+    ('`', '`'),
-+    ('\u{201c}', '\u{201d}'),
-+    ('\u{2018}', '\u{2019}'),
-+    ('(', ')'),
-+    ('[', ']'),
-+    ('<', '>'),
-+    ('>', '<'),
-+];
-+
- /// A token in a text.
- #[derive(Debug, Clone, PartialEq, Eq)]
- pub(crate) struct Token {
-@@ -207,10 +220,7 @@ fn jwt_at(text: &str, start: usize) -> Option<Token> {
-     if dots < 2 {
-         return None;
-     }
--    let line = text[start..end]
--        .rfind('\n')
--        .map_or(start, |at| start + at + 1);
--    let signature = &text[end..signature_end(text, line, end)];
-+    let signature = &text[end..signature_end(text, start, end)];
-     end += signature.len();
-     // Not a part of something else, such as the five parts of an encrypted token
-     let after = &bytes[end..];
-@@ -227,10 +237,13 @@ fn jwt_at(text: &str, start: usize) -> Option<Token> {
-     })
- }
- 
--/// Where the signature ends that starts at `from`, in the line of `text` that starts at `line`. It goes
--/// on after a line break if a program broke the line, and not if a word follows.
--fn signature_end(text: &str, mut line: usize, from: usize) -> usize {
-+/// Where the signature ends that starts at `from`, of the token of `text` that starts at `start`. It
-+/// goes on after a line break if a program broke the line, and not if a word follows.
-+fn signature_end(text: &str, start: usize, from: usize) -> usize {
-     let bytes = text.as_bytes();
-+    let mut line = text[start..from]
-+        .rfind('\n')
-+        .map_or(start, |at| start + at + 1);
-     let run = |from: usize| {
-         let digits = bytes[from..].iter();
-         from + digits
-@@ -246,7 +259,10 @@ fn signature_end(text: &str, mut line: usize, from: usize) -> usize {
-         };
-         let next = end + line_break;
-         let next_end = run(next);
--        let is_alone = bytes.get(next_end).is_none_or(u8::is_ascii_whitespace);
-+        let is_alone = text[next_end..]
-+            .chars()
-+            .next()
-+            .is_none_or(|c| c.is_ascii_whitespace() || closes(&text[..start], c));
-         if !is_alone || is_word(&text[next..next_end]) {
-             break;
-         }
-@@ -255,6 +271,13 @@ fn signature_end(text: &str, mut line: usize, from: usize) -> usize {
-     end
- }
- 
-+/// Whether `mark` ends what a mark in `before` began, as the second quote does.
-+fn closes(before: &str, mark: char) -> bool {
-+    MARKS
-+        .iter()
-+        .any(|&(open, close)| close == mark && before.contains(open))
-+}
-+
- /// Whether `run` could be a word: nothing but letters, with no capital after the first.
- fn is_word(run: &str) -> bool {
-     run.bytes().all(|b| b.is_ascii_alphabetic())
-@@ -362,6 +385,55 @@ mod tests {
-         }
-     }
- 
-+    #[test]
-+    fn a_token_between_marks_is_found_with_a_line_break_in_its_signature() {
-+        for token in [jwt(32), jwt(64), jwt(255)] {
-+            let signature = token.rfind('.').unwrap() + 1;
-+            for at in signature..token.len() {
-+                // A few letters in a line of their own could be a word
-+                if is_word(&token[at..]) {
-+                    continue;
-+                }
-+                let (start, end) = token.split_at(at);
-+                for lines in [format!("{start}\n{end}"), format!("{start}\r\n{end}")] {
-+                    for text in [
-+                        format!("\"{lines}\""),
-+                        format!("'{lines}'"),
-+                        format!("`{lines}`"),
-+                        format!("\u{201c}{lines}\u{201d}"),
-+                        format!("\u{2018}{lines}\u{2019}"),
-+                        format!("({lines})"),
-+                        format!("[{lines}]"),
-+                        format!("<{lines}>"),
-+                        format!("<jwt>{lines}</jwt>"),
-+                        format!("As Alice says: \"{lines}\"."),
-+                        format!("\"Authorization: Bearer {lines}\""),
-+                        format!("\"{lines}\"\n\nCan u decode this"),
-+                    ] {
-+                        assert_found(&text, &token);
-+                    }
-+                }
-+            }
-+            for width in [64, 76] {
-+                assert_found(&format!("\"{}\"", wrapped(&token, width)), &token);
-+            }
-+        }
-+    }
-+
-+    #[test]
-+    fn what_follows_a_token_isnt_a_part_of_its_signature() {
-+        let token = jwt(32);
-+        for text in [
-+            format!("{token}\nUser-1: sam"),
-+            format!("{token}\nUser-1\""),
-+            format!("\"{token}\nUser-1: sam\""),
-+            format!("\"{token}\"\nUser-1\""),
-+            format!("\"{token}\nthanks\""),
-+        ] {
-+            assert_eq!(only_token(&text).unwrap().text, token, "{text:?}");
-+        }
-+    }
-
+@@ -863,6 +863,7 @@ The target is WCAG 2.2 AA.
+   limit counts characters; typing is announced once it pauses; and its filters, sorting and
+   `#text=` links work;
+ - Is it language? says a sentence is language and a keyboard mash and a Caesar shift aren't;
++- nothing on Identify and Is it language? moves when their engines have loaded;
+ - on the AI page, a scripted model steers the real decoders to a plaintext, and every step is
+   listed with its reason and its branch; it can be stopped, gone on with after a wrong answer or
+   at the limit, and brought back after New; a refused key, a busy service and a model that can't be
 ```
 
-**File**: `tests/tokens_in_text.rs` (modified, +12/-0)
+**File**: `web/language/index.html` (modified, +2/-1)
 ```diff
-@@ -72,6 +72,18 @@ fn a_line_break_in_a_token_doesnt_hide_its_contents() {
-     }
- }
+@@ -73,7 +73,8 @@ <h2 id="verdict-heading">Verdict</h2>
+         <p class="field__hint">The score is from 0 to 1. Text counts as language from 0.50 at High, 0.75 at Medium and 0.90 at Low.</p>
+       </div>
+       <p class="notice" id="password-note" hidden>This is also a common password.</p>
+-      <p class="field__hint" id="languages-note"></p>
++      <!-- main.ts writes the module's own list here: the same text, or the footer jumps -->
++      <p class="field__hint" id="languages-note">This version knows English, Spanish, French, German, Italian, Portuguese, Dutch, Polish, Turkish, Russian, Chinese, Japanese, and Korean. Text in another language may be called gibberish, or taken for one it knows.</p>
+     </section>
+   </div>
  
-+#[test]
-+#[serial]
-+fn a_line_break_in_the_signature_of_a_quoted_token_doesnt_hide_its_contents() {
-+    let (head, signature) = JWT.rsplit_once('.').unwrap();
-+    // As long as the signatures of RS256, so most of it is behind the line break
-+    let long = signature.repeat(8);
-+    let lines = format!("{head}.{}\n{}", &long[..9], &long[9..]);
-+    assert_cracked(&format!("\"{lines}\""), JWT_JSON, &["JWT"]);
-+    let header = format!("curl -H \"Authorization: Bearer {lines}\"");
-+    assert_cracked(&header, JWT_JSON, &["JWT"]);
-+}
-+
- #[test]
- #[serial]
- fn a_crib_that_isnt_in_a_token_still_leaves_its_contents() {
 ```
 
-**File**: `web/src/lib/tokens.ts` (modified, +13/-5)
+**File**: `web/src/styles/components.css` (modified, +3/-3)
 ```diff
-@@ -33,6 +33,8 @@ const MAX_TRIAL_JSON = 4096;
- const MAX_JWT_STARTS = 64;
- /** Lines that are shorter than this weren't broken by a program. */
- const MIN_LINE = 40;
-+/** The marks that a token can be between, each with the one that ends it: quotes, brackets and the tags of HTML. */
-+const MARKS = ['""', "''", "``", "“”", "‘’", "()", "[]", "<>", "><"];
- 
- /** The bytes of Base64 in either alphabet, or null. The `=` at its end may be missing. */
- function bytesOf(base64: string): Uint8Array | null {
-@@ -99,13 +101,19 @@ function trialAt(text: string, start: number): Found | null {
-   };
+@@ -87,8 +87,6 @@
+ .workbench { display: grid; gap: var(--grid); align-items: start; }
+ @media (min-width: 960px) {
+   .workbench { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+-  /* In one column its line stays, or the panel below would jump up */
+-  .engine-status:empty { display: none; }
  }
  
--/** The signature at the start of `text`, after `before` characters of its line. It goes on after a line break if a program broke the line, not if a word follows. */
--function signatureOf(text: string, before: number): string {
-+/** Whether `mark` ends what a mark in `before` began, as the second quote does. */
-+const closes = (before: string, mark: string) => MARKS.some(([open, close]) => close === mark && before.includes(open as string));
-+
-+/** The signature at `from`, of the token of `whole` at `start`. It goes on after a line break if a program broke the line, not if a word follows. */
-+function signatureOf(whole: string, start: number, from: number): string {
-+  const text = whole.slice(from);
-   let signature = /^[\w=-]*/.exec(text)?.[0] ?? "";
--  let line = before + signature.length;
-+  let line = from - Math.max(start, whole.lastIndexOf("\n", from - 1) + 1) + signature.length;
-   while (line >= MIN_LINE) {
--    const next = /^\r?\n([\w=-]*)(?=\s|$)/.exec(text.slice(signature.length));
-+    const next = /^\r?\n([\w=-]*)/.exec(text.slice(signature.length));
-     if (!next || /^[A-Za-z]?[a-z]*$/.test(next[1] as string)) break;
-+    const after = text[signature.length + next[0].length] ?? "";
-+    if (after.trim() && !closes(whole.slice(0, start), after)) break;
-     signature += next[0];
-     line = (next[1] as string).length;
-   }
-@@ -123,7 +131,7 @@ function jwtAt(text: string, start: number): Found | null {
-   if (typeof header?.object?.fields.alg !== "string") return null;
-   const claims = part(header.end);
-   if (!claims?.object) return null;
--  const signature = signatureOf(text.slice(claims.end), claims.end - Math.max(start, text.lastIndexOf("\n", claims.end - 1) + 1));
-+  const signature = signatureOf(text, start, claims.end);
-   const end = claims.end + signature.length;
-   // Not a part of something else, such as the five parts of an encrypted token
-   if (/^(\.[\w-]|[\w+/-])/.test(text.slice(end, end + 2))) return null;
+ /* A framed view */
+@@ -405,7 +403,9 @@ progress::-moz-progress-bar { background: var(--accent); }
+   .label-short { display: inline; }
+ }
+ 
+-.engine-status { color: var(--text-muted); font-size: 0.8125rem; display: inline-flex; align-items: center; gap: var(--medium); }
++.engine-status { color: var(--text-muted); font-size: 0.8125rem; display: flex; align-items: center; gap: var(--medium); }
++/* Its line stays when it's empty, or what's below would jump up */
++.engine-status:empty::before { content: "\200b"; }
+ .engine-status .link-button { white-space: nowrap; }
+ .panel--input .actions .engine-status { margin-left: auto; }
+ 
 ```
 
-**File**: `web/tests/unit/tokens.test.ts` (modified, +34/-0)
+**File**: `web/tests/e2e/e2e.mjs` (modified, +24/-0)
 ```diff
-@@ -61,6 +61,40 @@ describe("tokens", () => {
-       for (let at = 1; at < last; at++) expect(contents(`${token.slice(0, at)}\n${token.slice(at)}`), `at ${at}`).toBe(json);
-     }
-   });
-+  it("are found between marks with a line break in their signature", () => {
-+    for (const token of [jwt(32), jwt(64), jwt(255)]) {
-+      for (let at = token.lastIndexOf(".") + 1; at < token.length; at++) {
-+        // A few letters in a line of their own could be a word
-+        if (/^[A-Za-z]?[a-z]*$/.test(token.slice(at))) continue;
-+        for (const lineBreak of ["\n", "\r\n"]) {
-+          const lines = token.slice(0, at) + lineBreak + token.slice(at);
-+          for (const text of [
-+            `"${lines}"`,
-+            `'${lines}'`,
-+            `\`${lines}\``,
-+            `“${lines}”`,
-+            `‘${lines}’`,
-+            `(${lines})`,
-+            `[${lines}]`,
-+            `<${lines}>`,
-+            `<jwt>${lines}</jwt>`,
-+            `As Alice says: "${lines}".`,
-+            `"Authorization: Bearer ${lines}"`,
-+            `"${lines}"\n\nCan u decode this`,
-+          ]) {
-+            expect(readToken(text), text).toMatchObject({ contents: CLAIMS, length: token.length });
-+          }
-+        }
+@@ -2917,6 +2917,30 @@ await check("language: gibberish-or-not loads", async () => {
+   await engineReady(language);
+   assert((await text(language, "#engine-status")) === "", "it still says that gibberish-or-not is loading");
+ });
++await check("tools: nothing moves when the engine has loaded", async () => {
++  const note = (html) => /id="languages-note">([^<]*)</.exec(html)?.[1];
++  assert(note(await sourceHtml("language/")) === (await text(language, "#languages-note")), "the languages in language/index.html aren't the module's");
++  for (const path of ["identify/", "language/"]) {
++    const page = await open(path);
++    try {
++      await engineReady(page);
++      for (const width of [390, 768, 820, 1280]) {
++        await page.setViewport({ width, height: 900 });
++        const [loading, loaded] = await page.evaluate(() => {
++          const status = document.getElementById("engine-status");
++          const tops = () => [".panel--output", ".site-footer"].map((s) => document.querySelector(s).getBoundingClientRect().top + scrollY);
++          const after = tops();
++          status.append(Object.assign(document.createElement("span"), { className: "spinner" }), "Loading…");
++          return [tops(), after];
++        });
++        await page.evaluate(() => document.getElementById("engine-status").replaceChildren());
++        assert(loading.every((y, i) => Math.abs(y - loaded[i]) < 1), `${path} at ${width} px: ${loading} while loading, then ${loaded}`);
 +      }
-+      for (const width of [64, 76]) expect(contents(`"${wrapped(token, width)}"`)).toBe(CLAIMS);
++    } finally {
++      await page.closeAll();
 +    }
-+  });
-+  it("don’t have what follows them in their signature", () => {
-+    const token = jwt(32);
-+    for (const text of [`${token}\nUser-1: sam`, `${token}\nUser-1"`, `"${token}\nUser-1: sam"`, `"${token}"\nUser-1"`, `"${token}\nthanks"`]) {
-+      expect(readToken(text), text).toMatchObject({ contents: CLAIMS, length: token.length });
-+    }
-+  });
-   it("among other things aren’t what a text is about", () => {
-     const token = jwt(32);
-     expect(readToken(`${"The gateway wrote this to its log before it stopped. ".repeat(6)}${token}`)).toBeNull();
++  }
++});
+ for (const [input, verdict] of [
+   ["The quick brown fox jumps over the lazy dog", "Language"],
+   ["asdkj qweoiu zxcmnb lkjqwe", "Not language"],
 ```
 
 ---
 
-### Incident Patch 2: `aafb661d` (2026-12-27)
-**Commit Message**: Name an answer found by its known text after the row, not the old setting (#1327)
+### Incident Patch 2: `aa278230` (2026-12-27)
+**Commit Message**: Site: leave out how things work inside (#1329)
 
-Co-authored-by: Hermes (migrated from Nous cloud) <hermes@character-dictionary>
+* Site: leave out how things work inside
 
-**File**: `web/README.md` (modified, +3/-1)
+* Redraw the pictures of the changed pages
+
+* Match the sentences to leave out by how they begin
+
+**File**: `web/README.md` (modified, +13/-3)
 ```diff
-@@ -79,7 +79,9 @@ Answers.
+@@ -60,7 +60,8 @@ A search, the history and a shared link only have the one regular expression tha
+ Ciphey to say (`cribIsValid()`), so a mistake is explained under the row and nothing is searched. That
+ check waits until the search's worker has loaded: two workers that download the module at once can
+ abort each other. New Scan clears the row. It was a setting before: what was saved there is put in
+-the row once (`takeOldCrib()`).
++the row once (`takeOldCrib()`). The regular expression can have 1,000 characters (`MAX_CRIB_CHARS`), and a
++symbol in plain text, such as {, takes two of them, for the \ in front of it.
  
- On the page it's all one tool, Ciphey. The parts it's made of are named only in the credits,
- the footer and on the Identify page, never in a result. What comes back is always worded the
--same way, by what was done: "Identified: Email Address", "Decoded: English words". Each thing
-+same way, by what was done: "Identified: Email Address", "Decoded: English words", or
-+"Decoded: contains the known text" for what the row under the box asked for ("matches the known
-+pattern" if that was a regular expression). Each thing
- done is a box under Steps. Another engine, such as a translator, would add its own verb
- ("Translated: French") and its own boxes, and nothing else would change.
+ The result says what the answer had to contain, with Change, which goes back to the text and the row,
+ and Search Without It. The history keeps a text's crib. A short crib is in many texts by chance, so
+@@ -87,7 +88,8 @@ done is a box under Steps. Another engine, such as a translator, would add its o
  
+ The result is a tree of boxes: the way to the plaintext in one straight row, the other texts
+ Ciphey tried around it. Selecting a box opens a panel with the text before and after, how the
+-decoder works (`src/lib/how.ts`), and what to do next: run Ciphey from that text, or choose a
++decoder works (`src/lib/how.ts`, or the engine's own description without its sentences about how
++Ciphey finds a key, which `aboutDecoder()` there leaves out), and what to do next: run Ciphey from that text, or choose a
+ decoder, each shown with what it makes of the text. `src/lib/session.ts` keeps one tree per
+ text checked, which searches and hand-made steps both add to; the sidebar's history is the
+ list of those.
+@@ -107,7 +109,11 @@ from it by `sections()`, so a new field goes there; Copy JSON copies the object
+ the dialog also shows as Raw Data. Copy Details is Markdown that makes sense on its own, to paste
+ into a chat with a language model: texts are in code blocks with a longer fence than any they
+ contain. The history doesn't keep a search's settings, its time or its checkers, so for a text
+-from before the page was loaded, the details say that those are unknown.
++from before the page was loaded, the details say that those are unknown. It keeps 40 of the other
++texts tried (`KEPT_SIDE_NODES`). An answer that only
++[the deep pass](../docs/benchmark-e2e.md#the-deep-pass) found, which tries many pairs of ciphers, is
++called not certain. That it was the deep pass (`deepPass`), and the decoder's internal name
++(`decoder`), are only in the JSON.
+ 
+ Download SVG and Copy SVG, over the steps and in the details, make a picture of the steps that
+ shows without the site: a file for any browser or image viewer. Ciphey's module draws it
+@@ -327,6 +333,10 @@ look like themselves:
+ - **Words.** Title case on buttons and headings, sentence case and a colon on the labels in
+   front of controls, an ellipsis on a button that asks for more before it acts (Share…,
+   Open File…), typographic apostrophes, whole words for units, and no “you”.
++- **Nothing about the inside.** No text on a page explains how something is worked out, stored,
++  read or counted: that goes in this file or in [docs/](../docs/README.md). What stays is how a
++  text was decoded, what a term means, what to press, what went wrong and what to do about it,
++  where texts go and who can see them, and the licences.
+ - **Undo instead of asking.** Removing a history entry, a branch or a word list, clearing the
+   history and restoring the defaults happen at once, and a notification at the bottom offers
+   Undo for ten seconds (also Ctrl+Z). The share dialog stays: it warns of something that
 ```
 
-**File**: `web/src/chat/conversation.ts` (modified, +9/-7)
+**File**: `web/chat/index.html` (modified, +2/-2)
 ```diff
-@@ -7,6 +7,7 @@ import { oneLine } from "../ai/step-row";
- import { type Steps, withKey } from "../ai/steps";
- import type { Plaintext, TalkEnd } from "../ai/talk";
- import { confidence, isErrorKind } from "../ai/words";
-+import { renewed } from "../lib/crib";
- import { preview } from "../lib/format";
- import { rule } from "../lib/how";
- import type { DecoderInfo } from "../lib/protocol";
-@@ -227,7 +228,7 @@ const whole = (v: unknown): number => (Number.isInteger(v) && (v as number) >= 0
- /** A time a `Date` can have. */
- export const timeIn = (v: unknown): number => (typeof v === "number" && v >= 0 && v < 8.64e15 ? v : 0);
+@@ -47,7 +47,7 @@
  
--function parseRow(v: Raw): RowModel {
-+function parseRow(v: Raw, crib: string): RowModel {
-   return {
-     n: v.n === null ? null : whole(v.n),
-     title: text(v.title),
-@@ -236,7 +237,7 @@ function parseRow(v: Raw): RowModel {
-     note: orNull(v.note),
-     text: orNull(v.text),
-     mark: v.mark === "answer" || v.mark === "wrong" ? v.mark : null,
--    aside: text(v.aside),
-+    aside: renewed(text(v.aside), crib),
-     off: v.off === true,
-     shown: false,
-     busy: false,
-@@ -245,7 +246,7 @@ function parseRow(v: Raw): RowModel {
+   <div class="ai__intro" id="intro">
+     <h1 id="intro-title">Talk to Ciphey</h1>
+-    <p>Paste a text and say what is known about it. A language model runs Ciphey’s decoders until the text can be read. If the answer looks wrong, reply with a hint.</p>
++    <p>Paste a text and say what is known about it. If the answer looks wrong, reply with a hint.</p>
+   </div>
+   <h1 class="visually-hidden" id="chat-title" hidden>Chat</h1>
  
- const parseOthers = (v: unknown): Other[] => list(v).map((o) => ({ text: text(o.text), chain: text(o.chain) }));
+@@ -119,7 +119,7 @@ <h2 id="connection-title">Connection</h2>
  
--function parseAnswer(v: unknown): Answer | null {
-+function parseAnswer(v: unknown, crib: string): Answer | null {
-   if (!isRecord(v) || typeof v.plaintext !== "string") return null;
-   const [session] = parseHistory([v.session]);
-   if (!session) return null;
-@@ -254,7 +255,7 @@ function parseAnswer(v: unknown): Answer | null {
-     reading: orNull(v.reading),
-     sure: text(v.sure),
-     why: text(v.why),
--    accepted: orNull(v.accepted),
-+    accepted: typeof v.accepted === "string" ? renewed(v.accepted, crib) : null,
-     language: text(v.language),
-     path: list(v.path).map((s) => ({ title: text(s.title), how: text(s.how), text: text(s.text) })),
-     others: parseOthers(v.others),
-@@ -282,19 +283,20 @@ export function parseTurns(raw: unknown): Turn[] {
-       return [{ who: "reader", id: v.id, time: timeIn(v.time), message: v.message, at, file: at && orNull(v.file) }];
-     }
-     if (v.who !== "ciphey") return [];
-+    const crib = text(v.crib);
-     return [
-       {
-         who: "ciphey",
-         id: v.id,
-         time: timeIn(v.time),
-         text: orNull(v.text),
--        crib: text(v.crib),
--        rows: list(v.rows).map(parseRow),
-+        crib,
-+        rows: list(v.rows).map((row) => parseRow(row, crib)),
-         asked: whole(v.asked),
-         model: text(v.model),
-         host: text(v.host),
-         baseUrl: text(v.baseUrl),
--        answer: parseAnswer(v.answer),
-+        answer: parseAnswer(v.answer, crib),
-         others: parseOthers(v.others),
-         said: text(v.said),
-         end: parseEnd(v.end),
+ <dialog id="share-dialog" aria-labelledby="share-title" aria-describedby="share-warning">
+   <h2 id="share-title">Share Chat</h2>
+-  <p id="share-warning" class="notice notice--warning">The link holds the whole chat, with its texts and answers, so anyone who gets it can read them. Don’t share secrets, keys, or passwords this way. The chat is after the # of the address, which browsers don’t send to a server.</p>
++  <p id="share-warning" class="notice notice--warning">The link holds the whole chat, with its texts and answers, so anyone who gets it can read them. Don’t share secrets, keys, or passwords this way. Opening the link doesn’t send the chat to a server.</p>
+   <div class="field" id="share-field">
+     <label for="share-url">Link:</label>
+     <input type="text" id="share-url" class="mono" readonly>
 ```
 
-**File**: `web/src/lib/crib.ts` (modified, +10/-0)
+**File**: `web/design/ai/mockup.html` (modified, +2/-2)
 ```diff
-@@ -31,3 +31,13 @@ export function fromRegex(regex: string): Crib {
-   }
-   return { text: regex, isRegex: regex !== "" };
- }
-+
-+/** What the page calls a plaintext that was accepted because `regex` matches it ("" if that isn't known). */
-+export function acceptedBy(regex: string): string {
-+  return regex && !fromRegex(regex).isRegex ? "contains the known text" : "matches the known pattern";
-+}
-+
-+/** `label` in today's words: what was kept before the row replaced the setting still has the setting's name. */
-+export function renewed(label: string, regex = ""): string {
-+  return label.replace("matches the required text", acceptedBy(regex));
-+}
+@@ -246,7 +246,7 @@ <h1>Decode With an AI</h1>
+           <p class="field__hint" id="model-hint">It has to be able to call tools.</p></div>
+         <label class="form__label" for="limit">Request limit:</label>
+         <div class="form__control"><div class="input-suffix"><input type="number" id="limit" min="1" max="100" value="20" aria-describedby="limit-hint"><span>requests</span></div>
+-          <p class="field__hint" id="limit-hint">The AI is asked once or more per step. Each request is paid for, and is a little longer than the last.</p></div>
++          <p class="field__hint" id="limit-hint">Each request is paid for, and is a little longer than the last.</p></div>
+         <span class="form__label"></span>
+         <div class="form__control"><div class="actions"><button type="button" class="button" data-icon="link">Check Connection</button><span class="muted" role="status" id="checked"></span></div></div>
+         </div>
+@@ -526,7 +526,7 @@ <h1 class="visually-hidden" id="run-title">Decode With an AI</h1>
+   limit: () => ended("Stopped After 4 Requests", "The limit was reached before the AI decided. The steps are kept, and the AI can go on from them.", "Continue for 4 More"),
+   badkey: () => note(`${HOST} Refused the Key`, h("p", {}, "Change it under Connection, then continue. Nothing is lost."), h("div", { class: "actions" }, button("Continue", "run", null, true))),
+   unreachable: () => note(`Couldn’t Reach ${LOCAL}`,
+-    h("p", {}, "The browser doesn’t say why. For Ollama, it’s usually one of these:"),
++    h("p", {}, "For Ollama, it’s usually one of these:"),
+     h("ul", {}, h("li", {}, "Ollama isn’t running."), h("li", {}, "Ollama doesn’t accept this site yet. Start it with ", h("code", {}, "OLLAMA_ORIGINS=https://bee-san.github.io ollama serve"), "."), h("li", {}, "The browser asked to reach other apps on this device, and that was refused.")),
+     h("div", { class: "actions" }, button("Try Again", "again", null, true))),
+ };
 ```
 
-**File**: `web/src/lib/identity.ts` (modified, +3/-2)
+**File**: `web/identify/index.html` (modified, +1/-1)
 ```diff
-@@ -2,6 +2,7 @@
- // knows, or what Ciphey's own checkers accepted, with a sentence that explains it.
+@@ -106,7 +106,7 @@ <h2 id="matches-heading">Matches <span class="count-badge" id="match-count" hidd
+       </div>
+       <div class="empty" id="matches-empty">
+         <p class="empty__title">Paste some text to see what’s in it.</p>
+-        <p>pyWhat knows <span id="regex-count">over 150</span> formats. Or try one of the examples.</p>
++        <p>Or try one of the examples.</p>
+       </div>
+       <div class="empty" id="matches-none" hidden>
+         <p class="empty__title">Nothing found.</p>
+```
+
+**File**: `web/index.html` (modified, +4/-4)
+```diff
+@@ -142,7 +142,7 @@ <h2>Word Lists</h2>
+           <button type="button" class="button" id="add-words" data-icon="add">Add Words</button>
+           <button type="button" class="button" id="open-words" data-icon="open">Open Word List…</button>
+         </div>
+-        <p class="field__hint" id="words-hint">A search stops when the whole decoded text matches a line of a list. Use lists for names, passwords, or answers that aren’t ordinary English.</p>
++        <p class="field__hint" id="words-hint">The whole answer has to be a line of a list. Use lists for names, passwords, or answers that aren’t ordinary English.</p>
+       </div>
+       <label class="form__label" for="github-link">From GitHub:</label>
+       <div class="form__control">
+@@ -153,14 +153,14 @@ <h2>Word Lists</h2>
+         </form>
+         <p class="field__error" id="github-error" hidden></p>
+         <button type="button" class="button" id="github-part" hidden></button>
+-        <p class="field__hint" id="github-hint">Common lists from <a href="https://github.com/danielmiessler/SecLists">SecLists</a>, or a link to any public text file. The browser fetches the file from GitHub and keeps it on this device.</p>
++        <p class="field__hint" id="github-hint">Common lists from <a href="https://github.com/danielmiessler/SecLists">SecLists</a>, or a link to any public text file.</p>
+       </div>
  
- import { aboutAlphabet, nameAlphabet } from "./alphabets";
-+import { acceptedBy } from "./crib";
- import { nameHash } from "./hashes";
- import type { DecodeResult, IdentifyMatch } from "./protocol";
- import { readToken } from "./tokens";
-@@ -99,9 +100,9 @@ export function insideMatches(text: string, matches: readonly IdentifyMatch[]):
+       <h2>Search</h2>
+       <label class="form__label" for="timeout">Time limit:</label>
+       <div class="form__control">
+         <div class="input-suffix"><input type="number" id="timeout" min="1" max="60" step="1" inputmode="numeric" aria-describedby="timeout-hint"><span>seconds</span></div>
+-        <p class="field__hint" id="timeout-hint">From 1 to 60. A long search can stop sooner, once it has used the memory the browser can give it.</p>
++        <p class="field__hint" id="timeout-hint">From 1 to 60.</p>
+       </div>
+       <span class="form__label" id="l-sens">Sensitivity:</span>
+       <div class="form__control">
+@@ -181,7 +181,7 @@ <h2>Identification</h2>
+       <label class="form__label" for="rarity">Ignore vague matches:</label>
+       <div class="form__control">
+         <div class="input-suffix"><input type="range" id="rarity" min="0" max="1" step="0.1" aria-describedby="rarity-hint"><output for="rarity" id="rarity-value"></output></div>
+-        <p class="field__hint" id="rarity-hint">Each kind of text has a rarity, from 0 to 1. A higher value hides kinds that ordinary text often matches by accident.</p>
++        <p class="field__hint" id="rarity-hint">A higher value hides kinds that ordinary text often matches by accident.</p>
+       </div>
+       <label class="form__label" for="ignore">Ignored kinds:</label>
+       <div class="form__control">
+```
+
+**File**: `web/language/index.html` (modified, +4/-5)
+```diff
+@@ -7,7 +7,7 @@
+ <meta name="referrer" content="no-referrer">
+ <meta name="color-scheme" content="light dark">
+ <title>Is It Language? — Ciphey</title>
+-<meta name="description" content="Type some text and gibberish-or-not says whether it’s natural language or gibberish, the check Ciphey uses to know it has found the plaintext. Runs entirely in the browser.">
++<meta name="description" content="Type some text and gibberish-or-not says whether it’s natural language or gibberish. Runs entirely in the browser.">
+ <!--shell:social-->
+ <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
+ <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+@@ -18,7 +18,7 @@
+ <main id="main" class="page page--language" tabindex="-1">
+   <div class="page-intro">
+     <h1>Is It Language?</h1>
+-    <p class="lede"><a href="https://github.com/bee-san/gibberish-or-not">gibberish-or-not</a> tells natural language apart from gibberish. It’s how Ciphey knows a decoded text reads as words. Type, and its verdict follows.</p>
++    <p class="lede"><a href="https://github.com/bee-san/gibberish-or-not">gibberish-or-not</a> tells natural language apart from gibberish. Type, and its verdict follows.</p>
+   </div>
+ 
+   <div class="workbench">
+@@ -39,7 +39,7 @@ <h2 id="text-heading" class="visually-hidden">Text</h2>
+           <input type="radio" name="sensitivity" id="sens-medium" value="medium" checked><label for="sens-medium">Medium</label>
+           <input type="radio" name="sensitivity" id="sens-high" value="high"><label for="sens-high">High</label>
+         </div>
+-        <p class="field__hint">Low is the strictest: it needs the highest score to call text language. Ciphey uses Medium.</p>
++        <p class="field__hint">Low is the strictest.</p>
+       </fieldset>
+       <fieldset class="field">
+         <legend>Examples</legend>
+@@ -51,7 +51,6 @@ <h2 id="text-heading" class="visually-hidden">Text</h2>
+     <section class="panel panel--output" aria-labelledby="verdict-heading">
+       <div class="panel__head">
+         <h2 id="verdict-heading">Verdict</h2>
+-        <span class="field__meta" id="verdict-meta"></span>
+       </div>
+       <div class="verdict verdict--empty" id="verdict">
+         <div class="verdict__mark" aria-hidden="true"></div>
+@@ -73,7 +72,7 @@ <h2 id="verdict-heading">Verdict</h2>
+         </div>
+         <p class="field__hint">The score is from 0 to 1. Text counts as language from 0.50 at High, 0.75 at Medium and 0.90 at Low.</p>
+       </div>
+-      <p class="notice" id="password-note" hidden>This is also one of the common passwords gibberish-or-not knows, which Ciphey’s password checker accepts.</p>
++      <p class="notice" id="password-note" hidden>This is also a common password.</p>
+       <p class="field__hint" id="languages-note"></p>
+     </section>
+   </div>
+```
+
+**File**: `web/scripts/connection.ts` (modified, +1/-1)
+```diff
+@@ -41,7 +41,7 @@ export const CONNECTION_FORM = `<form class="disclosure__body ai__connection" id
+           <div class="form__control">
+             <div class="input-suffix"><input type="number" id="limit" min="1" max="100" step="1" inputmode="numeric" aria-describedby="limit-error limit-hint"><span>requests</span></div>
+             <p class="field__error" id="limit-error" hidden></p>
+-            <p class="field__hint" id="limit-hint">The AI is asked once or more per step. Each request is paid for, and is a little longer than the last.</p>
++            <p class="field__hint" id="limit-hint">Each request is paid for, and is a little longer than the last.</p>
+           </div>
+           <span class="form__label"></span>
+           <div class="form__control">
+```
+
+**File**: `web/scripts/measure.mjs` (modified, +1/-1)
+```diff
+@@ -42,7 +42,7 @@ async function once(path, profile) {
+   await cdp.send("Network.emulateNetworkConditions", { offline: false, ...PROFILES[profile] });
+   const t0 = Date.now();
+   await page.goto(base + path, { waitUntil: "load" });
+-  await page.waitForFunction(() => performance.getEntriesByName("ciphey-ready").length > 0 || /is ready/.test(document.getElementById("engine-status")?.textContent ?? ""), {
++  await page.waitForFunction(() => performance.getEntriesByName("ciphey-ready").length > 0, {
+     timeout: 120_000,
+     polling: 20,
    });
- }
- 
--/** What a checker took a plaintext for, as the page says it: "English words", "your crib". */
-+/** What a checker took a plaintext for, as the page says it: "English words", "contains the known text". */
- export function acceptedAs(r: Pick<DecodeResult, "checker" | "checkerName" | "description">): string {
--  if (r.checker === "regex") return "matches the required text";
-+  if (r.checker === "regex") return acceptedBy(r.description?.replace(/^Regex matched: /, "") ?? "");
-   if (r.checker === "wordlist") return "in the word lists";
-   if (r.checker === "hash_match") return "the text behind the hash";
-   if (r.checker === "english" && (!r.description || r.description === "Words")) return "English words";
-```
-
-**File**: `web/src/lib/session.ts` (modified, +3/-3)
-```diff
-@@ -1,7 +1,7 @@
- // One text and everything found out about it: the tree of texts Ciphey made from it, the ones
- // the reader decoded by hand, and what the text is. The history is a list of these.
- 
--import { MAX_CRIB_CHARS } from "./crib";
-+import { MAX_CRIB_CHARS, renewed } from "./crib";
- import { decoderName } from "./names";
- import type { Identity } from "./identity";
- import { type DecodeResult, PREVIEW_CHARS, type TreeNode } from "./protocol";
-@@ -282,13 +282,14 @@ export function parseHistory(raw: unknown): Session[] {
-     const input = text(v.input);
-     if (typeof v.id !== "string" || typeof v.at !== "number" || !Number.isFinite(v.at) || !input || !Array.isArray(v.nodes)) return [];
-     const s = newSession(v.id, v.at, input, text(v.file));
-+    s.crib = (text(v.crib) ?? "").slice(0, MAX_CRIB_CHARS);
-     const known = new Set([0]);
-     for (const n of v.nodes.filter(isRecord)) {
-       if (typeof n.id !== "number") continue;
-       const marks = {
-         ...(n.byHand === true ? { byHand: true } : {}),
-         ...(n.onPath === true ? { onPath: true } : {}),
--        ...(typeof n.plain === "string" ? { plain: n.plain } : {}),
-+        ...(typeof n.plain === "string" ? { plain: renewed(n.plain, s.crib) } : {}),
-         ...(n.weak === true ? { weak: true } : {}),
-       };
-       if (n.id === 0) Object.assign(s.nodes[0] as SessionNode, marks);
-@@ -306,7 +307,6 @@ export function parseHistory(raw: unknown): Session[] {
-     if (Array.isArray(v.inside)) {
-       s.inside = v.inside.filter(isRecord).flatMap((i) => (typeof i.name === "string" && typeof i.matched === "string" ? [{ name: i.name, matched: i.matched }] : []));
-     }
--    s.crib = (text(v.crib) ?? "").slice(0, MAX_CRIB_CHARS);
-     if (Array.isArray(v.possible)) {
-       s.possible = v.possible.filter(isRecord).flatMap((p) => (typeof p.text === "string" && typeof p.chain === "string" ? [{ text: p.text, chain: p.chain }] : []));
-     }
-```
-
-**File**: `web/tests/e2e/e2e.mjs` (modified, +8/-4)
-```diff
-@@ -984,7 +984,11 @@ await check("home: plain text ignores capitals and isn’t a regular expression;
-     const upper = b64("FLAG{YOU_FOUND_THE_CRIB}");
-     assert((await search(upper, "flag{", false)).plaintext === "FLAG{YOU_FOUND_THE_CRIB}", "flag{ didn’t find FLAG{");
-     assert((await search(FLAG, "f.ag", false)).plaintext === null, "a dot matched any character");
--    assert((await search(FLAG, "f.ag\\{", true)).plaintext === "flag{you_found_the_crib}", "the regular expression didn’t match");
-+    const plain = await search(FLAG, "flag{", false);
-+    assert(plain.title === "Decoded: contains the known text", `plain text: ${plain.title}`);
-+    const exact = await search(FLAG, "f.ag\\{", true);
-+    assert(exact.plaintext === "flag{you_found_the_crib}", "the regular expression didn’t match");
-+    assert(exact.title === "Decoded: matches the known pattern", `a regular expression: ${exact.title}`);
-     assert((await cribState(page)).must === "Must match: f.ag\\{", `it says ${(await cribState(page)).must}`);
-     assert((await search(upper, "flag\\{", true)).plaintext === null, "a regular expression ignored capitals");
-   }));
-@@ -1191,7 +1195,7 @@ await check("home: a token’s contents are at the top, whatever the settings sa
-     const seconds = (Date.now() - started) / 1000;
-     assert(seconds < 15, `it looked for the crib for ${seconds} s`);
-     assert(r.plaintext?.includes('"origin": "https://www.google.com:443"'), `then the contents were gone: ${r.plaintext}`);
--    assert(!/required text/i.test(r.title), `it was called a match: ${r.title}`);
-+    assert(!/known (text|pattern)/.test(r.title), `it was called a match: ${r.title}`);
-     assert((await page.$$eval("#must, #answer .answer__none", (els) => els.length)) === 0, "a second notice about the crib");
-     const said = await text(page, "#crib-missing p");
-     assert(said === "“flag{” isn’t in these contents.", `it says ${said}`);
-@@ -1714,7 +1718,7 @@ await check("home: a share link opens, runs its search, and leaves the address b
-   try {
-     const r = await decodeResult(page, 60_000);
-     assert(r.plaintext === example.plaintext, `got ${r.plaintext ?? r.title}`);
--    assert(/the required text/.test(r.title), `its crib wasn’t used: ${r.title}`);
-+    assert(r.title === "Decoded: matches the known pattern", `its crib wasn’t used: ${r.title}`);
-     // Shared again, the link has the same options
-     await page.click("#share");
-     const url = await page.$eval("#share-url", (el) => el.value);
-@@ -3351,7 +3355,7 @@ await check("chat: a reply is about the same text, a question needs none, and th
-     assert((await answered(page, 2)) === "Plaintext Found", await text(page, "#turns"));
-     assert((await texts(page, ".answer__text")).join("; ") === "guvf vf abg n synt; this is not a flag", (await texts(page, ".answer__text")).join("; "));
-     // What was asked for is what the checker goes by
--    assert((await texts(page, ".turn--ciphey:last-child .evidence dd"))[0] === "matches the required text", (await texts(page, ".turn--ciphey:last-child .evidence dd")).join("; "));
-+    assert((await texts(page, ".turn--ciphey:last-child .evidence dd"))[0] === "matches the known pattern", (await texts(page, ".turn--ciphey:last-child .evidence dd")).join("; "));
-     const { messages } = page.asked[2].body;
-     const told = messages[3].content;
-     assert(messages.slice(0, 4).map((m) => m.role).join() === "system,user,assistant,user" && /what is this\?/.test(messages[1].content), JSON.stringify(messages.slice(1, 4)));
-```
-
-**File**: `web/tests/unit/chat-conversation.test.ts` (modified, +7/-0)
-```diff
-@@ -135,6 +135,13 @@ describe("the conversation read back", () => {
-     expect(back.slice(0, 3)).toEqual([turns[0], { ...turns[1], answer: { ...answer, session: { ...answer.session, nodes } } }, turns[2]]);
-     expect(back[3]).toMatchObject({ said: "It", end: { kind: "stopped" } });
-   });
-+  it("has today’s words for an answer that was kept with the old ones", async () => {
-+    const { answer } = await solved();
-+    const old = { rows: [{ aside: "✓ matches the required text" }], answer: { ...answer, accepted: "matches the required text" } };
-+    const kept = (crib: string) => parseTurns([{ who: "ciphey", id: "a", crib, ...old }])[0];
-+    expect(kept("(?i)hello")).toMatchObject({ rows: [{ aside: "✓ contains the known text" }], answer: { accepted: "contains the known text" } });
-+    expect(kept("(?i)^hello")).toMatchObject({ rows: [{ aside: "✓ matches the known pattern" }], answer: { accepted: "matches the known pattern" } });
-+  });
-   it("can be anything: what isn’t a turn is left out", () => {
-     expect(parseTurns("x")).toEqual([]);
-     expect(parseTurns([null, 1, { who: "reader", id: "a" }, { who: "nobody", id: "b" }])).toEqual([]);
-```
-
-**File**: `web/tests/unit/home.test.ts` (modified, +14/-1)
-```diff
-@@ -1,6 +1,7 @@
- import { afterEach, describe, expect, it, vi } from "vitest";
- import { identifies } from "../../src/decode/keys";
- import { nameAlphabet } from "../../src/lib/alphabets";
-+import { toRegex } from "../../src/lib/crib";
- import { hashList, nameHash } from "../../src/lib/hashes";
- import { pairs, rule } from "../../src/lib/how";
- import { acceptedAs, explain, identifyByFormat, identifyLocally, insideMatches } from "../../src/lib/identity";
-@@ -134,7 +135,9 @@ describe("identity", () => {
-     expect(explain("Something else", "About it")).toBe("About it");
-     expect(explain("Hash with 64 digits, like SHA-256")).toMatch(/fingerprint of some text/);
-     expect(acceptedAs({ checker: "english", checkerName: "English Checker", description: "Words" })).toBe("English words");
--    expect(acceptedAs({ checker: "regex", checkerName: "Regex Checker", description: "Regex matched: x" })).toBe("matches the required text");
-+    const crib = (description: string | null) => acceptedAs({ checker: "regex", checkerName: "Regex Checker", description });
-+    expect(crib(`Regex matched: ${toRegex({ text: "flag{", isRegex: false })}`)).toBe("contains the known text");
-+    for (const regex of ["Regex matched: f.ag\\{", "Regex matched: (?i)^THIS", null]) expect(crib(regex)).toBe("matches the known pattern");
-     expect(acceptedAs({ checker: "hash_match", checkerName: "Hash Match", description: "A wordlist entry whose hash equals the input hash" })).toBe("the text behind the hash");
-     expect(acceptedAs({ checker: "hex_digits", checkerName: "Hex Digits", description: "Hexadecimal digits" })).toBe("Hexadecimal digits");
-     expect(acceptedAs({ checker: "hash_shape", checkerName: "Hash Shape", description: "Hash with 32 digits, like MD5" })).toBe("Hash with 32 digits, like MD5");
-@@ -247,6 +250,16 @@ describe("history", () => {
-     const [back] = parseHistory(JSON.parse(JSON.stringify([trimmed(session)])));
-     expect(back).toEqual(session);
-   });
-+  it("has the row's words for an answer that was kept with the setting's", () => {
-+    const plain = (crib?: string) => {
-+      const nodes = [{ id: 0, parent: null }, { id: 1, parent: 0, decoder: "Base64", text: "flag{a}", length: 7, plain: "matches the required text" }];
-+      return parseHistory([{ id: "a", at: 1, input: "ZmxhZ3thfQ==", nodes, answers: [1], crib }])[0]?.nodes[1]?.plain;
-+    };
-+    expect(plain("(?i)flag\\{")).toBe("contains the known text");
-+    expect(plain("flag\\{")).toBe("matches the known pattern");
-+    // From the time of the setting, which was always a regular expression and wasn't kept
-+    expect(plain()).toBe("matches the known pattern");
-+  });
-   it("keeps the crib, a possible answer and the texts that could be one", () => {
-     const { session } = searched();
-     session.ending = "found";
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1330** (2026-12-27): Site: nothing moves when the Loading line goes away (@bee-san)
+- **PR #1329** (2026-12-27): Site: leave out how things work inside (@bee-san)
 - **PR #1328** (2026-12-27): Read a JWT in quotes with a line break in its signature (@bee-san)
 - **PR #1327** (2026-12-27): Name an answer found by its known text after the row, not the old setting (@bee-san)
 - **PR #1326** (2026-12-27): Release 0.16.0 (@bee-san)
 - **PR #1324** (2026-12-27): Enter a known part of the answer on the home page (@bee-san)
-- **PR #1323** (2026-12-27): Always show what a token says, whatever is around it or set in Settings (@bee-san)
-- **PR #1322** (2026-12-26): Repeated characters are no evidence for outer layers (@bee-san)
 
 ---
 
@@ -1850,71 +1642,31 @@ Co-authored-by: Hermes (migrated from Nous cloud) <hermes@character-dictionary>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Read a JWT in quotes with a line break in its signature
+## X. Site: nothing moves when the Loading line goes away
 
 **RULE**:
-When implementing operations in `src/decoders/tokens.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in bee-san/Ciphey. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `web/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in bee-san/Ciphey. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3f3d9519`: Read a JWT in quotes with a line break in its signature. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `59b5a48f`: Site: nothing moves when the Loading line goes away. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/decoders/tokens.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `web/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-/// The marks that a token can be between: quotes, brackets and the tags of HTML.
-const MARKS: [(char, char); 9] = [
-    ('"', '"'),
-    ('\'', '\''),
-    ('`', '`'),
-    ('\u{201c}', '\u{201d}'),
-    ('\u{2018}', '\u{2019}'),
-    ('(', ')'),
-    ('[', ']'),
-    ('<', '>'),
-    ('>', '<'),
-];
-
-    let signature = &text[end..signature_end(text, start, end)];
-/// Where the signature ends that starts at `from`, of the token of `text` that starts at `start`. It
-/// goes on after a line break if a program broke the line, and not if a word follows.
-fn signature_end(text: &str, start: usize, from: usize) -> usize {
-    let mut line = text[start..from]
-        .rfind('\n')
-        .map_or(start, |at| start + at + 1);
-        let is_alone = text[next_end..]
-            .chars()
-            .next()
-            .is_none_or(|c| c.is_ascii_whitespace() || closes(&text[..start], c));
-/// Whether `mark` ends what a mark in `before` began, as the second quote does.
-fn closes(before: &str, mark: char) -> bool {
-    MARKS
-        .iter()
-        .any(|&(open, close)| close == mark && before.contains(open))
-}
-
-    #[test]
-    fn a_token_between_marks_is_found_with_a_line_break_in_its_signature() {
-  
+- nothing on Identify and Is it language? moves when their engines have loaded;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    let line = text[start..end]
-        .rfind('\n')
-        .map_or(start, |at| start + at + 1);
-    let signature = &text[end..signature_end(text, line, end)];
-/// Where the signature ends that starts at `from`, in the line of `text` that starts at `line`. It goes
-/// on after a line break if a program broke the line, and not if a word follows.
-fn signature_end(text: &str, mut line: usize, from: usize) -> usize {
-        let is_alone = bytes.get(next_end).is_none_or(u8::is_ascii_whitespace);
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3f3d9519` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `59b5a48f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1355,8 +1355,8 @@
     "sourceUrl": "https://huggingface.co/autotrust/JEV-35B",
     "sourceVersion": "hf-autotrust-jev-35b",
     "license": "Open-Source",
-    "contentHash": "6bcbe361e4e32c614bd6242ea73e431072b5886ef594812f40104a5bc8598855",
-    "lastHarvestedAt": "2026-12-25T02:06:24.070Z",
+    "contentHash": "319d0a0321d66ae9e047f8a4614a22eb3ecf69d5e91edac4564d9f40c8e22566",
+    "lastHarvestedAt": "2026-12-28T02:00:25.623Z",
     "learningId": "learn-huggingface-autotrust-jev-35b"
   },
   "hf-openbmb-minicpm-v-4.7-35b-a3b": {
@@ -2633,10 +2633,10 @@
     "repository": "bee-san/Ciphey",
     "platform": "github",
     "sourceUrl": "https://github.com/bee-san/Ciphey",
-    "sourceVersion": "3f3d9519",
+    "sourceVersion": "59b5a48f",
     "license": "MIT",
-    "contentHash": "3eb52135cbac07fb43d8e490cb4eb45b93905ac8c749687565c058f2caa47f22",
-    "lastHarvestedAt": "2026-12-27T17:42:43.511Z",
+    "contentHash": "7898ea35309596dde90a8570e3061428536761cdf3db4e91a803cbecb14dc763",
+    "lastHarvestedAt": "2026-12-28T02:00:37.502Z",
     "learningId": "learn-github-bee-san-ciphey"
   },
   "pingcap-autoflow": {
@@ -7623,10 +7623,10 @@
     "repository": "astral-sh/ruff",
     "platform": "github",
     "sourceUrl": "https://github.com/astral-sh/ruff",
-    "sourceVersion": "c43b2afd",
+    "sourceVersion": "a9021780",
     "license": "MIT",
-    "contentHash": "db84cf15833bb02b09321133179ad4ff5304f72b8e101477a88d713861758df5",
-    "lastHarvestedAt": "2026-12-25T03:47:05.800Z",
+    "contentHash": "4bd9afd56d3ac80d2cd6e35db1dcacb3c82325ba69630b1b15454dc5aefc0368",
+    "lastHarvestedAt": "2026-12-28T02:00:28.414Z",
     "learningId": "learn-github-astral-sh-ruff"
   },
   "touchlab-kampkit": {
@@ -7753,10 +7753,10 @@
     "repository": "mrkai77/Loop",
     "platform": "github",
     "sourceUrl": "https://github.com/mrkai77/Loop",
-    "sourceVersion": "432ffb2b",
+    "sourceVersion": "8e391f54",
     "license": "GPL-3.0",
-    "contentHash": "2f8cdac92d53bbdbd594bf6f083dd5c917cb50f5b3955c9baea7b2a883d3f1b3",
-    "lastHarvestedAt": "2026-12-25T02:20:32.219Z",
+    "contentHash": "7d497e712f9f90739ac1fed57c72d32dfdec342d5ba2f5ad6ea3dc3c00ada6df",
+    "lastHarvestedAt": "2026-12-28T02:00:32.408Z",
     "learningId": "learn-github-mrkai77-loop"
   },
   "tokio-rs-tokio": {

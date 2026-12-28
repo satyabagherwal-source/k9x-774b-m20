@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-28T01:46:11.760Z",
+  "last_updated": "2026-12-28T02:00:37.514Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4086,14 +4086,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-bee-san-ciphey",
-      "content_hash": "3eb52135cbac07fb43d8e490cb4eb45b93905ac8c749687565c058f2caa47f22",
-      "verified_at": "2026-12-27T17:42:43.524Z",
+      "content_hash": "7898ea35309596dde90a8570e3061428536761cdf3db4e91a803cbecb14dc763",
+      "verified_at": "2026-12-28T02:00:37.513Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T17:42:43.524Z"
+      "last_updated": "2026-12-28T02:00:37.513Z"
     },
     "pingcap/autoflow": {
       "repository": "pingcap/autoflow",
@@ -11481,14 +11481,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-astral-sh-ruff",
-      "content_hash": "db84cf15833bb02b09321133179ad4ff5304f72b8e101477a88d713861758df5",
-      "verified_at": "2026-12-25T03:47:05.811Z",
+      "content_hash": "4bd9afd56d3ac80d2cd6e35db1dcacb3c82325ba69630b1b15454dc5aefc0368",
+      "verified_at": "2026-12-28T02:00:28.426Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T03:47:05.811Z"
+      "last_updated": "2026-12-28T02:00:28.426Z"
     },
     "touchlab/KaMPKit": {
       "repository": "touchlab/KaMPKit",
@@ -11676,14 +11676,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mrkai77-loop",
-      "content_hash": "2f8cdac92d53bbdbd594bf6f083dd5c917cb50f5b3955c9baea7b2a883d3f1b3",
-      "verified_at": "2026-12-25T02:20:32.231Z",
+      "content_hash": "7d497e712f9f90739ac1fed57c72d32dfdec342d5ba2f5ad6ea3dc3c00ada6df",
+      "verified_at": "2026-12-28T02:00:32.419Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T02:20:32.231Z"
+      "last_updated": "2026-12-28T02:00:32.419Z"
     },
     "tokio-rs/tokio": {
       "repository": "tokio-rs/tokio",
@@ -18966,14 +18966,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-autotrust-jev-35b",
-      "content_hash": "6bcbe361e4e32c614bd6242ea73e431072b5886ef594812f40104a5bc8598855",
-      "verified_at": "2026-12-25T02:06:24.079Z",
+      "content_hash": "319d0a0321d66ae9e047f8a4614a22eb3ecf69d5e91edac4564d9f40c8e22566",
+      "verified_at": "2026-12-28T02:00:25.635Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T02:06:24.079Z"
+      "last_updated": "2026-12-28T02:00:25.635Z"
     },
     "ConceptCountry/qwen-concept-27b": {
       "repository": "ConceptCountry/qwen-concept-27b",
