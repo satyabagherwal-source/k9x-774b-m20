@@ -4,24 +4,24 @@
 {
   "source_repository": "mitmproxy/mitmproxy",
   "source_url": "https://github.com/mitmproxy/mitmproxy",
-  "source_version": "701873ff",
+  "source_version": "4422de24",
   "license": "MIT",
-  "timestamp": "2026-12-27T11:23:05.936Z",
+  "timestamp": "2026-12-28T17:55:55.121Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-mitmproxy-mitmproxy",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [mitmproxy/mitmproxy](https://github.com/mitmproxy/mitmproxy) (Revision: `701873ff`).  
-> **License**: MIT | **Timestamp**: `2026-12-27T11:23:05.936Z`  
+> **Provenance**: Harvested from [mitmproxy/mitmproxy](https://github.com/mitmproxy/mitmproxy) (Revision: `4422de24`).  
+> **License**: MIT | **Timestamp**: `2026-12-28T17:55:55.121Z`  
 > **Learning ID**: `learn-github-mitmproxy-mitmproxy`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 87%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 88%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from mitmproxy/mitmproxy:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mitmproxy-mitmproxy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mitmproxy/mitmproxy](https://github.com/mitmproxy/mitmproxy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T11:23:03.808Z  
+> **Harvest Timestamp**: 2026-12-28T17:55:52.109Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: An interactive TLS-capable intercepting HTTP proxy for penetration testers and software developers.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 48128 stars
+- **Stars / Engagement**: 48164 stars
 
 ---
 
@@ -1322,11 +1322,13 @@ class QuicStartServerHook(commands.StartHook):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #8758** (2026-12-28): **Treat Connection header options as case-insensitive**
+  *Symptoms*: #### Description  `connection_close()` compares the `Connection` header with lowercase `close` and `keep-alive`, so other spellings are ignored:  - `Connection: Close` on HTTP/1.1 is treated as persistent. - `Connection: Keep-Alive` on HTTP/1.0 is treated as close.  RFC 9110, section 7.6.1 says connection options are case-insensitive. This lowercases them before the comparison.  #### Checklist   - [x] I have updated tests where applicable.  - [x] I have added an entry to the CHANGELOG. 
+  **Post-Mortem & Fix Analysis**:
+  > LGTM 🚀 
+
 - **Issue #8755** (2026-12-27): **Return "time" from view.order before the order is changed**
   *Symptoms*: #### Description  Fixes #8754.  `view.order` returned an empty string until the order was changed, because `default_order` and `orders["time"]` were two different objects. `orders["time"]` now uses `default_order`.  I added an assert to `test_orders`. It fails without the fix and passes with it, and `tox -e lint` passes. `test_integration` in the console tests fails on my Windows machine both with and without this change.  AI use: Github Copilot (GPT and Claude) reviewed these changes and helped with the code.  #### Checklist   - [x] I have updated tests where applicable.  - [x] I have added an entry to the CHANGELOG. 
-
-- **Issue #8754** (2026-12-27): **view.order returns an empty string until the order is changed**
-  *Symptoms*: ### Problem Description  `view.order` returns an empty string until you change the order. It should return `time`, which is the default.  `View` creates two separate `OrderRequestStart` objects, one for `default_order` and one for `orders["time"]`, so `get_order()` never matches the default.  #### Steps to reproduce the behavior: 1. Start mitmproxy without changing `view_order` 2. Call the `view.order` command 3. The result is empty instead of `time`  I reproduced it by calling the command on a fresh `WebMaster` in Python, not through the console UI. I used Github Copilot (GPT and Claude) to find and reproduce it.  ### System Information  ``` Mitmproxy: 13.0.0.dev (commit 484d8a5) Python:    3.12.10 OpenSSL:   OpenSSL 4.0.3 29 Sep 2026 Platform:  Windows-11-10.0.26300-SP0 ```  ### Checklist  - [x] This bug affects the [latest mitmproxy release](https://github.com/mitmproxy/mitmproxy/releases). 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1343,12 +1345,14 @@ class QuicStartServerHook(commands.StartHook):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `701873ff` (2026-12-27)
-**Commit Message**: Return "time" from view.order before the order is changed (#8755)
+### Incident Patch 1: `4422de24` (2026-12-28)
+**Commit Message**: Treat Connection header options as case-insensitive (#8758)
 
-* Return "time" from view.order before the order is changed
+* treat Connection header options as case-insensitive
 
 * [autofix.ci] apply automated fixes
+
+* rename loop variable
 
 ---------
 
@@ -1356,49 +1360,54 @@ Co-authored-by: autofix-ci[bot] <114827586+autofix-ci[bot]@users.noreply.github.
 
 **File**: `CHANGELOG.md` (modified, +2/-0)
 ```diff
-@@ -13,6 +13,8 @@
- - Fix the certificate file name in the Magisk module for CA certificates whose subject hash starts
-   with a zero. The name was shorter than the 8 digits Android expects.
-   ([#8740](https://github.com/mitmproxy/mitmproxy/pull/8740), @ebubekirrcihangirr6060)
-+- Fix the `view.order` command returning an empty string until the order has been changed.
-+  ([#8755](https://github.com/mitmproxy/mitmproxy/pull/8755), @DagaVedant)
- - Fix `cut`, `cut.save` and `cut.clip` returning empty values for cut specs that have a space after
-   a comma, such as `request.method, request.url`.
-   ([#8717](https://github.com/mitmproxy/mitmproxy/pull/8717), @amdadulbari)
+@@ -25,6 +25,8 @@
+ - Fix curl exports of URLs that contain brackets or braces, such as `?filter[name]=foo` or `?id={1,2}`.
+   curl treated them as glob patterns and failed or sent different requests.
+   ([#8753](https://github.com/mitmproxy/mitmproxy/pull/8753), @naitik2608)
++- Fix `Connection: Close` and `Connection: Keep-Alive` headers being ignored unless they were lowercase.
++  ([#8758](https://github.com/mitmproxy/mitmproxy/pull/8758), @ebubekirrcihangirr6060)
+ 
+ ## 15 December 2026: mitmproxy 12.3.2
+ 
 ```
 
-**File**: `mitmproxy/addons/view.py` (modified, +1/-1)
+**File**: `mitmproxy/net/http/http1/read.py` (modified, +1/-1)
 ```diff
-@@ -155,7 +155,7 @@ def __init__(self) -> None:
- 
-         self.default_order = OrderRequestStart(self)
-         self.orders = dict(
--            time=OrderRequestStart(self),
-+            time=self.default_order,
-             method=OrderRequestMethod(self),
-             url=OrderRequestURL(self),
-             size=OrderKeySize(self),
+@@ -30,7 +30,7 @@ def connection_close(http_version, headers):
+     to be persistent.
+     """
+     if "connection" in headers:
+-        tokens = get_header_tokens(headers, "connection")
++        tokens = [token.lower() for token in get_header_tokens(headers, "connection")]
+         if "close" in tokens:
+             return True
+         elif "keep-alive" in tokens:
 ```
 
-**File**: `test/mitmproxy/addons/test_view.py` (modified, +1/-0)
+**File**: `test/mitmproxy/net/http/http1/test_read.py` (modified, +6/-0)
 ```diff
-@@ -246,6 +246,7 @@ def test_create():
- def test_orders():
-     v = view.View()
-     with taddons.context(v):
-+        assert v.get_order() == "time"
-         assert v.order_options()
+@@ -36,6 +36,12 @@ def test_connection_close():
+     headers["connection"] = "close"
+     assert connection_close(b"HTTP/1.1", headers)
  
- 
++    headers["connection"] = "Close"
++    assert connection_close(b"HTTP/1.1", headers)
++
++    headers["connection"] = "Keep-Alive"
++    assert not connection_close(b"HTTP/1.0", headers)
++
+     headers["connection"] = "foobar"
+     assert connection_close(b"HTTP/1.0", headers)
+     assert not connection_close(b"HTTP/1.1", headers)
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8758** (2026-12-28): Treat Connection header options as case-insensitive (@ebubekirrcihangirr6060)
 - **PR #8755** (2026-12-27): Return "time" from view.order before the order is changed (@DagaVedant)
 - **PR #8753** (2026-12-26): Fix curl export of URLs with brackets or braces (@naitik2608)
 - **PR #8752** (2026-12-26): console: highlight the focused row in the flow list (@SICG1)
 - **PR #8745** (closed): Fix HttpLayer.connections leaking entries for closed connections (@akshaytheflash)
 - **PR #8740** (2026-12-26): Pad the Magisk certificate subject hash to 8 digits (@ebubekirrcihangirr6060)
-- **PR #8739** (2026-12-26): Fix DNS contentview for DNS-over-HTTPS messages (@stredevirad)
 
 ---
 
@@ -1418,13 +1427,13 @@ Co-authored-by: autofix-ci[bot] <114827586+autofix-ci[bot]@users.noreply.github.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Return "time" from view.order before the order is changed
+## X. Treat Connection header options as case-insensitive
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mitmproxy/mitmproxy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `701873ff`: Return "time" from view.order before the order is changed. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4422de24`: Treat Connection header options as case-insensitive. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -1432,8 +1441,8 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-- Fix the `view.order` command returning an empty string until the order has been changed.
-  ([#8755](https://github.com/mitmproxy/mitmproxy/pull/8755), @DagaVedant)
+- Fix `Connection: Close` and `Connection: Keep-Alive` headers being ignored unless they were lowercase.
+  ([#8758](https://github.com/mitmproxy/mitmproxy/pull/8758), @ebubekirrcihangirr6060)
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1443,7 +1452,7 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `701873ff` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4422de24` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

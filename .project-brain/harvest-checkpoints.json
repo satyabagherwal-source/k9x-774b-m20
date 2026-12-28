@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-28T17:16:25.354Z",
+  "last_updated": "2026-12-28T17:55:54.620Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5226,14 +5226,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mitmproxy-mitmproxy",
-      "content_hash": "269616ae379209b24557e7dda46b0c308281e43373e69740b8ba3d757317170d",
-      "verified_at": "2026-12-27T11:23:05.568Z",
+      "content_hash": "0892907a2d432613ac0ef33b8d6c25f6f750fa7e8584f2b1f0cc040ae5d68a40",
+      "verified_at": "2026-12-28T17:55:54.619Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T11:23:05.568Z"
+      "last_updated": "2026-12-28T17:55:54.619Z"
     },
     "parthsarthi03/raptor": {
       "repository": "parthsarthi03/raptor",
@@ -23729,6 +23729,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-28T16:57:04.569Z"
+    },
+    "oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF": {
+      "repository": "oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-oracomputing-muse-glimmer-1-5-30b-ora-gguf",
+      "content_hash": "34e55a2b1ec222bc360ea5db85b4ec6f71f31a9e015d4c6be83ef95802a2660c",
+      "verified_at": "2026-12-28T17:55:39.766Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-28T17:55:39.766Z"
     }
   },
   "repos": {

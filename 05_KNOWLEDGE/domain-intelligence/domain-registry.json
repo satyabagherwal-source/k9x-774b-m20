@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T17:36:20.018Z",
-  "total_records": 4939,
+  "last_updated": "2026-12-28T17:56:51.904Z",
+  "total_records": 4942,
   "domains": {
     "A": {
       "total": 62,
@@ -153,7 +153,7 @@
       ]
     },
     "D": {
-      "total": 1572,
+      "total": 1575,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1726,7 +1726,10 @@
         "domain_intelligence-research-knowledge-intelligence-datalevin-datalevin-core-invariants",
         "domain_intelligence-research-knowledge-intelligence-datalevin-datalevin-learnings-core-invariants",
         "DOM-D-E1EEAD98",
-        "DOM-D-E47C3100"
+        "DOM-D-E47C3100",
+        "domain_intelligence-research-knowledge-intelligence-oracomputing-muse-glimmer-1-5-30b-ora-gguf-core-",
+        "DOM-D-783DD740",
+        "domain_intelligence-research-knowledge-intelligence-hf-oracomputing-muse-glimmer-1-5-30b-ora-gguf-le"
       ]
     },
     "E": {
@@ -10931,8 +10934,8 @@
       "title": "Architecture Intelligence: mitmproxy/mitmproxy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mitmproxy-mitmproxy-architecture-intelligence-mitmproxy-mitmproxy-core-invariant.md",
       "repository": "mitmproxy/mitmproxy",
-      "content_hash": "b912b2aed292d0257d28b5f2d7ecd55bc18526007e97fa68b075d01e814d1987",
-      "created_at": "2026-12-27T11:23:06.308Z"
+      "content_hash": "31880fd6a0f0cf5d54d95d89d5e2801283ad02573a0cdb19835db7e0527f02ab",
+      "created_at": "2026-12-28T17:55:55.655Z"
     },
     "domain_intelligence-technical-construction-intelligence-clickhouse-clickhouse-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-clickhouse-clickhouse-core-invariants",
@@ -11009,8 +11012,8 @@
       "title": "Architecture Intelligence: mitmproxy-mitmproxy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mitmproxy-mitmproxy-learnings-architecture-intelligence-mitmproxy-mitmproxy-lear.md",
       "repository": "mitmproxy-mitmproxy-learnings",
-      "content_hash": "2eab6fcaa4671b45e4c1f109997ff9a5fd3d458a4de07f7d0356b6188f7eb9c3",
-      "created_at": "2026-12-27T11:23:14.006Z"
+      "content_hash": "a6ac310485bab4e0fe8084102ec72aca2a2f773bcdd0ac0b86ed139c04ad3483",
+      "created_at": "2026-12-28T17:56:48.100Z"
     },
     "domain_intelligence-research-knowledge-intelligence-fastino-gliner2-5-decide-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-fastino-gliner2-5-decide-core-invariants",
@@ -86035,8 +86038,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "67f7aa6ab2f17baad399be768691c7df2435520636cb7c0de38d4f7f31e142ea",
-      "created_at": "2026-12-28T17:36:20.018Z"
+      "content_hash": "e16cda188736d7be1b6c84fbb94edeffca5c7694b91b589de9751ea02da0eb2c",
+      "created_at": "2026-12-28T17:56:51.904Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",
@@ -89906,6 +89909,66 @@
       "repository": "kriswuli006-k-graph-saas-learnings",
       "content_hash": "4a35e54ab2b6cc992fc13bfc4125dc6e25d662043d75a8ec58a309993b916c94",
       "created_at": "2026-12-28T16:57:25.597Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-oracomputing-muse-glimmer-1-5-30b-ora-gguf-core-": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-oracomputing-muse-glimmer-1-5-30b-ora-gguf-core-",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-oracomputing-muse-glimmer-1-5-30b-ora-gguf-research-knowledge-intelligence-or.md",
+      "repository": "oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF",
+      "content_hash": "4816aaba13af7ae52e44d6c88836a49d8e934c1e05d4785e15fb8206ca8c23d7",
+      "created_at": "2026-12-28T17:55:40.282Z"
+    },
+    "DOM-D-783DD740": {
+      "record_id": "DOM-D-783DD740",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-oracomputing-muse-glimmer-1.5-30b-ora-gguf-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF](https://huggingface.co/oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF))  \n> **Source Versio",
+      "content_hash": "7f20bca4dd134d1bb45f8abb2a4998eba35f71046f26fbda77f831f0db2cef5c",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-oracomputing-muse-glimmer-1.5-30b-ora-gguf-learnings.md`  \n> **Source**: huggingf -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-oracomputing-muse-glimmer-1.5-30b-ora-gguf-learnings.md`  \n> **Source**: huggingf",
+      "provenance": {
+        "source_uri": "project://hf-oracomputing-muse-glimmer-1.5-30b-ora-gguf/hf-oracomputing-muse-glimmer-1.5-30b-ora-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-28T17:55:59.471Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-oracomputing-muse-glimmer-1.5-30b-ora-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-oracomputing-muse-glimmer-1.5-30b-ora-gguf"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-28T17:56:42.679Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-oracomputing-muse-glimmer-1-5-30b-ora-gguf-le": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-oracomputing-muse-glimmer-1-5-30b-ora-gguf-le",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-oracomputing-muse-glimmer-1.5-30b-ora-gguf-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-oracomputing-muse-glimmer-1-5-30b-ora-gguf-learnings-research-knowledge-intel.md",
+      "repository": "hf-oracomputing-muse-glimmer-1.5-30b-ora-gguf-learnings",
+      "content_hash": "ddfd3f1172a843b7e879fd983b535f85954cebb278c4958346fa32d820434c1f",
+      "created_at": "2026-12-28T17:56:43.834Z"
     }
   }
 }

@@ -6282,3 +6282,7 @@ https://github.com/Albert-Weasker/niubigeo
 # --- Automatically Discovered by AI Scout Engine [2026-12-28T16:56:58.359Z] ---
 # [AI-AGENTS] KrisWuli006/k-graph-saas (1212 score) - GraphRAG 企业知识库与知识图谱｜从 PDF、Word 和网页抽取实体与关系，支持 RAG 问答、知识图谱可视化、跨文档溯源和 Docker 私有化部署。
 https://github.com/KrisWuli006/k-graph-saas
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-28T17:55:32.503Z] ---
+# [HUGGINGFACE-AI-MODELS] oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF (3870 score) - Verified Hugging Face Model: oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF (187 lik
+https://huggingface.co/oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF

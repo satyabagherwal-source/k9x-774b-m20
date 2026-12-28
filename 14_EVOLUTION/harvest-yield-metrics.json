@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T17:16:25.349Z",
-  "total_cycles_completed": 21013,
-  "total_learnings_persisted": 21013,
-  "total_rules_promoted": 17621,
+  "last_updated": "2026-12-28T17:55:54.615Z",
+  "total_cycles_completed": 21015,
+  "total_learnings_persisted": 21015,
+  "total_rules_promoted": 17622,
   "history": [
-    {
-      "timestamp": "2026-12-27T12:41:00.040Z",
-      "repository": "Qwen/Qwen3-VL-8B-Instruct",
-      "learningId": "learn-huggingface-qwen-qwen3-vl-8b-instruct",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-27T12:41:02.813Z",
-      "repository": "Dicklesworthstone/destructive_command_guard",
-      "learningId": "learn-github-dicklesworthstone-destructive_command_guard",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-27T12:41:14.211Z",
       "repository": "authelia/authelia",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-28T17:16:25.349Z",
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T17:55:39.762Z",
+      "repository": "oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF",
+      "learningId": "learn-huggingface-oracomputing-muse-glimmer-1-5-30b-ora-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T17:55:54.615Z",
+      "repository": "mitmproxy/mitmproxy",
+      "learningId": "learn-github-mitmproxy-mitmproxy",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

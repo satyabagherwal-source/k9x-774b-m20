@@ -22437,3 +22437,6 @@ Every entry in this ledger must capture:
 | `learn-github-codewhale-hq-codewhale` | `https://github.com/Hmbown/Codewhale` | `431c4c6c` | Multi-dimensional audit evidence | 2026-12-28T16:34:52.368Z |
 | `learn-github-kriswuli006-k-graph-saas` | `https://github.com/KrisWuli006/k-graph-saas` | `e40a79ec` | Multi-dimensional audit evidence | 2026-12-28T16:57:04.555Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `5e0ab852` | Multi-dimensional audit evidence | 2026-12-28T17:16:25.342Z |
+| `learn-huggingface-oracomputing-muse-glimmer-1-5-30b-ora-gguf` | `https://huggingface.co/oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF` | `hf-oracomp` | Multi-dimensional audit evidence | 2026-12-28T17:55:39.752Z |
+| `learn-github-mitmproxy-mitmproxy` | `https://github.com/mitmproxy/mitmproxy` | `4422de24` | Multi-dimensional audit evidence | 2026-12-28T17:55:54.606Z |
+| `learn-dom-d-783dd740` | `project://hf-oracomputing-muse-glimmer-1.5-30b-ora-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-oracomputing-muse-glimmer-1.5-30b-ora-gguf-learnings.md` | 2026-12-28T17:56:42.838Z |

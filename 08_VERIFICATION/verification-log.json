@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261225-GX3X",
-    "timestamp": "2026-12-25T18:49:12.861Z",
-    "repository": "pulumi/pulumi",
-    "learningId": "learn-github-pulumi-pulumi",
-    "contentHash": "6985e0524a819b4807e2693cc445a0fa8af0d7bacca4e090106f972335c38bff",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261225-H0KE",
-    "timestamp": "2026-12-25T18:49:17.342Z",
-    "repository": "HelixDB/helix-db",
-    "learningId": "learn-github-helixdb-helix-db",
-    "contentHash": "a5a730ffb493b201b990dcbaa6976d5420c9c281a0a423ad09c072c17802d05d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261225-H2AH",
     "timestamp": "2026-12-25T18:49:19.577Z",
     "repository": "NucleoidAI/Nucleoid",
@@ -7490,6 +7460,36 @@
     "repository": "dathere/qsv",
     "learningId": "learn-github-dathere-qsv",
     "contentHash": "5b7971cb8bd750b39122d980e4d4a9de97590ffe1017c0a774ae04029c0fdc7a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-VLUP",
+    "timestamp": "2026-12-28T17:55:39.745Z",
+    "repository": "oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF",
+    "learningId": "learn-huggingface-oracomputing-muse-glimmer-1-5-30b-ora-gguf",
+    "contentHash": "34e55a2b1ec222bc360ea5db85b4ec6f71f31a9e015d4c6be83ef95802a2660c",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-VXBB",
+    "timestamp": "2026-12-28T17:55:54.599Z",
+    "repository": "mitmproxy/mitmproxy",
+    "learningId": "learn-github-mitmproxy-mitmproxy",
+    "contentHash": "0892907a2d432613ac0ef33b8d6c25f6f750fa7e8584f2b1f0cc040ae5d68a40",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -22404,3 +22404,6 @@
 | `CYCLE-20261228-ZPL6` | `2026-12-28T16:34:52.362Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16293` | Yes (`bb7d8afd...`) |
 | `CYCLE-20261228-S9IC` | `2026-12-28T16:57:04.548Z` | `KrisWuli006/k-graph-saas` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16294` | Yes (`860f2664...`) |
 | `CYCLE-20261228-H56G` | `2026-12-28T17:16:25.336Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16295` | Yes (`5b7971cb...`) |
+| `CYCLE-20261228-VLUP` | `2026-12-28T17:55:39.745Z` | `oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-oracomputing-muse-glimmer-1.5-30b-ora-gguf-learnings.md` | Yes (`34e55a2b...`) |
+| `CYCLE-20261228-VXBB` | `2026-12-28T17:55:54.599Z` | `mitmproxy/mitmproxy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16296` | Yes (`0892907a...`) |
+| `CYCLE-2026-12-28-PROJ-EVOLVE` | `2026-12-28T17:56:42.838Z` | `hf-oracomputing-muse-glimmer-1.5-30b-ora-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-783DD740` [Domain D] | Yes (`7f20bca4...`) |

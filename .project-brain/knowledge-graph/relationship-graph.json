@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-28T12:26:50.043Z",
+  "updated_at": "2026-12-28T17:56:42.826Z",
   "statistics": {
-    "total_nodes": 1271,
+    "total_nodes": 1272,
     "total_edges": 443,
     "domain_distribution": {
-      "D": 596,
+      "D": 597,
       "M": 1,
       "H": 344,
       "J": 44,
@@ -28333,6 +28333,28 @@
       ],
       "created_at": "2026-12-28T12:26:50.043Z",
       "updated_at": "2026-12-28T12:26:50.043Z"
+    },
+    "DOM-D-783DD740": {
+      "id": "DOM-D-783DD740",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-oracomputing-muse-glimmer-1.5-30b-ora-gguf-learnings.md`  \n> **Source**: huggingf -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-oracomputing-muse-glimmer-1.5-30b-ora-gguf-learnings.md`  \n> **Source**: huggingf",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-oracomputing-muse-glimmer-1.5-30b-ora-gguf/hf-oracomputing-muse-glimmer-1.5-30b-ora-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-28T17:55:59.471Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-oracomputing-muse-glimmer-1.5-30b-ora-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-28T17:56:42.825Z",
+      "updated_at": "2026-12-28T17:56:42.825Z"
     }
   },
   "edges": [
