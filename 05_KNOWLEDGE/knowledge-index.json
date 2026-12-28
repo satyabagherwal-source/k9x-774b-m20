@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-28T06:49:26.777Z",
+  "last_updated": "2026-12-28T07:01:26.907Z",
   "total_verified_learnings": 9429,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41861,
+  "total_items": 41864,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112071,9 +112071,9 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "75ee58836ba431455153a52c15aba7b2a7991bab93b863aca05890ff203839a9",
+      "content_hash": "36926ef2dbc6dd2db626edc069d8c20599bad3a6838413d9b0c6d8372e539773",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T05:06:06.876Z"
+      "persisted_at": "2026-12-28T07:01:26.161Z"
     },
     "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona",
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "28089f54cff8135dac9027a0b46dfe8605f157f51ca2c348cdd10687d03d6c57",
+      "content_hash": "b917315c5233261a707ee0e5c8970d73484ff6cc9866aa5d45538a06c179d656",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T05:06:07.426Z"
+      "persisted_at": "2026-12-28T07:01:26.567Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "ccbed76c8659b4cffdedf71b3d1aa0e26a5b218b17782a6330d02843e9f6c043",
+      "content_hash": "513edab2e584f955f64597d1fd48dfdcb234e37baada48782b22e37679fb0409",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T05:06:07.856Z"
+      "persisted_at": "2026-12-28T07:01:26.907Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -221803,8 +221803,8 @@
       "slug": "paradedb-paradedb",
       "platform": "github",
       "source_url": "https://github.com/paradedb/paradedb",
-      "source_version": "7fa9da5e",
-      "content_hash": "05b24b808a5a7d6a059ee5b606371c9ac275d92e157c26fefa0d664a9e684666",
+      "source_version": "abb790ca",
+      "content_hash": "81586d8cf49f62ed7f593cf5117c4eaf8e09452e3254bba50e6be33295cb47de",
       "dossier_path": "07_PROJECT_LEARNING/paradedb-paradedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/paradedb-paradedb-learnings.md",
       "promoted_rules": [
@@ -221982,6 +221982,11 @@
           "number": 16077,
           "title": "note that dynamic JSON indexing requires ParadeDB 0.28.4+",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16247,
+          "title": "Add migration guidance for SQL and six ORMs and update Prisma 8 setup",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -221989,7 +221994,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-26T18:23:40.623Z",
+      "verified_at": "2026-12-28T07:01:14.804Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222043,10 +222048,10 @@
       "relative_path": "08_VERIFICATION/paradedb-paradedb-verification-protocol-empirical-defect-shield-for-paradedb-par.md",
       "title": "Verification Protocol: Empirical Defect Shield for paradedb/paradedb",
       "repository": "paradedb/paradedb",
-      "source_version": "7fa9da5e",
-      "content_hash": "ebb69a5cafab09bbcab3ea46fa57f034e547d8750b6689475bb3b5ecf3fde882",
+      "source_version": "abb790ca",
+      "content_hash": "8b6143b67423a1aed74ab3ce0a847a3ba6aa80cb588d5e8dbc16411726661f95",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T18:23:42.343Z"
+      "persisted_at": "2026-12-28T07:01:16.478Z"
     },
     "learn-huggingface-amazon-chronos-2": {
       "learning_id": "learn-huggingface-amazon-chronos-2",
@@ -263937,7 +263942,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/tencent/Hy-Memory-30B-A3B",
       "source_version": "hf-tencent-hy-memory-30b-a3b",
-      "content_hash": "bd8f51814b1ee3202d0e88d1fbf48af58eff1bf0070ce33e97b73a5d7ca49908",
+      "content_hash": "8530504f3439f180745a1f854f6443f916c68607df2a7c64ceb836de1c9ded73",
       "dossier_path": "07_PROJECT_LEARNING/hf-tencent-hy-memory-30b-a3b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-tencent-hy-memory-30b-a3b-learnings.md",
       "promoted_rules": [
@@ -263967,7 +263972,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T06:49:04.154Z",
+      "verified_at": "2026-12-28T07:00:59.308Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -263984,9 +263989,9 @@
       "title": "Research & Knowledge Intelligence: tencent/Hy-Memory-30B-A3B Core Invariants",
       "repository": "tencent/Hy-Memory-30B-A3B",
       "source_version": "hf-tencent-hy-memory-30b-a3b",
-      "content_hash": "359fdd0d1d9cbc9fc150d913da4900ff261140529f34b68049682718e77ec9c9",
+      "content_hash": "3f39eaa5f33999c165134626b30c783fef2eb08e5a074e60a040207f6e5ab432",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T06:49:04.935Z"
+      "persisted_at": "2026-12-28T07:01:00.165Z"
     },
     "rule-8585": {
       "learning_id": "rule-8585",
@@ -264022,9 +264027,9 @@
       "title": "Research & Knowledge Intelligence: hf-tencent-hy-memory-30b-a3b-learnings Core Invariants",
       "repository": "hf-tencent-hy-memory-30b-a3b-learnings",
       "source_version": "HEAD",
-      "content_hash": "f5bfcdbab68b4578fb94812fdc51ab9d1f867229bcc7ae1e4b45a5b97473542b",
+      "content_hash": "800a1f62e989dc1fc8f432900cd1841ea182ea7bfe2291d82e9d9591a5fd99b1",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T06:49:18.566Z"
+      "persisted_at": "2026-12-28T07:01:20.052Z"
     },
     "learn-github-clementtsang-bottom": {
       "learning_id": "learn-github-clementtsang-bottom",
@@ -267072,10 +267077,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-paradedb-paradedb-architecture-intelligence-paradedb-paradedb-core-invariants.md",
       "title": "Architecture Intelligence: paradedb/paradedb Core Invariants",
       "repository": "paradedb/paradedb",
-      "source_version": "7fa9da5e",
-      "content_hash": "b87fd5e576c8ba0ba32d49d6e690b9934ee5fbf348f940c7bcccb04a81d16250",
+      "source_version": "abb790ca",
+      "content_hash": "52a2c43ad6b669670479b6277e738779b8d58a47225e3ee2c5be03e7528d43c3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-26T18:23:41.836Z"
+      "persisted_at": "2026-12-28T07:01:16.009Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abiray-minimax-h3-image-gguf-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-abiray-minimax-h3-image-gguf-learnings-core-i",
@@ -285535,9 +285540,9 @@
       "title": "Architecture Intelligence: paradedb-paradedb-learnings Core Invariants",
       "repository": "paradedb-paradedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "486237bb155058de12f0cbbdf4a3e658bfef654799b06e839167793b130a4f5b",
+      "content_hash": "8794608981b91b1b6ff098557cb40f38ff6c9f615afb4230d5b516de55eceaf7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-26T18:23:50.457Z"
+      "persisted_at": "2026-12-28T07:01:23.575Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-paradedb-paradedb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-paradedb-paradedb-learnings",
@@ -285547,9 +285552,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for paradedb-paradedb-learnings",
       "repository": "paradedb-paradedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "437859e699c2be14021095849cf70081f622226bb2ffaf81b004afc799823a1f",
+      "content_hash": "28301da8e5f4fbb0bc646ee3de2d61963819c0b32d7592368e2b05e504999424",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T18:23:50.842Z"
+      "persisted_at": "2026-12-28T07:01:23.944Z"
     },
     "rule-8794": {
       "learning_id": "rule-8794",
@@ -588202,13 +588207,13 @@
       "item_id": "candidate_directive-daemon-build-watcher-index-requests-from-file-changes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-DY6Y-daemon-build-watcher-index-requests-from-file-changes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-I99A-daemon-build-watcher-index-requests-from-file-changes.md",
       "title": "daemon): build watcher index requests from file changes",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "5a44972785964e8f96f8fb6d5dfc2d60f7f4fb8820cd10bb8ca5f893b2358a4b",
+      "content_hash": "658c8a2f76024fdd47c2acde7c97e9ba5b36060f0ef2ecf1070227ce2b61e713",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T05:06:06.299Z"
+      "persisted_at": "2026-12-28T07:01:25.727Z"
     },
     "candidate_directive-deps-require-volcengine-python-sdk-5-0-65-for-ark": {
       "item_id": "candidate_directive-deps-require-volcengine-python-sdk-5-0-65-for-ark",
@@ -590033,6 +590038,44 @@
       "content_hash": "f5886e410974b321c1c634345686b55e947eb5ab7fd9a47a597e360b9a43cd9e",
       "domain_letter": "H",
       "persisted_at": "2026-12-28T06:49:16.488Z"
+    },
+    "rule-16247": {
+      "learning_id": "rule-16247",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16247,
+      "title": "Add migration guidance for SQL and six ORMs and update Prisma 8 setup",
+      "source_url": "https://github.com/paradedb/paradedb",
+      "source_version": "abb790ca",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T07:01:14.804Z"
+    },
+    "candidate_directive-add-migration-guidance-for-sql-and-six-orms-and-update-prisma-8-setup": {
+      "item_id": "candidate_directive-add-migration-guidance-for-sql-and-six-orms-and-update-prisma-8-setup",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-I1H7-add-migration-guidance-for-sql-and-six-orms-and-update-prisma-8-setup.md",
+      "title": "Add migration guidance for SQL and six ORMs and update Prisma 8 setup",
+      "repository": "paradedb/paradedb",
+      "source_version": "abb790ca",
+      "content_hash": "5d623dfd71e73edb192ac96fe0fec787695046232fa0c769ffcf0edb8f5c95ac",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-28T07:01:15.645Z"
+    },
+    "candidate_directive-docs-add-migration-guidance-for-sql-and-six-orms-and-update-prisma-8-setup": {
+      "item_id": "candidate_directive-docs-add-migration-guidance-for-sql-and-six-orms-and-update-prisma-8-setup",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-I7B5-docs-add-migration-guidance-for-sql-and-six-orms-and-update-prisma-8-setup.md",
+      "title": "docs: Add migration guidance for SQL and six ORMs and update Prisma 8 setup",
+      "repository": "paradedb-paradedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f86a82fc14bcbabafa6388938c23ea13c77bafc922e03b4b1090f3d64c9996e1",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-28T07:01:23.202Z"
     }
   },
   "ai-builder-brain": {

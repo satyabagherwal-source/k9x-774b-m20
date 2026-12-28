@@ -1745,8 +1745,8 @@
     "sourceUrl": "https://huggingface.co/tencent/Hy-Memory-30B-A3B",
     "sourceVersion": "hf-tencent-hy-memory-30b-a3b",
     "license": "Open-Source",
-    "contentHash": "bd8f51814b1ee3202d0e88d1fbf48af58eff1bf0070ce33e97b73a5d7ca49908",
-    "lastHarvestedAt": "2026-12-25T06:49:04.545Z",
+    "contentHash": "8530504f3439f180745a1f854f6443f916c68607df2a7c64ceb836de1c9ded73",
+    "lastHarvestedAt": "2026-12-28T07:00:59.743Z",
     "learningId": "learn-huggingface-tencent-hy-memory-30b-a3b"
   },
   "addy0-com-free-open-technical-seo-crawler": {
@@ -7543,10 +7543,10 @@
     "repository": "paradedb/paradedb",
     "platform": "github",
     "sourceUrl": "https://github.com/paradedb/paradedb",
-    "sourceVersion": "7fa9da5e",
+    "sourceVersion": "abb790ca",
     "license": "AGPL-3.0",
-    "contentHash": "05b24b808a5a7d6a059ee5b606371c9ac275d92e157c26fefa0d664a9e684666",
-    "lastHarvestedAt": "2026-12-26T18:23:40.997Z",
+    "contentHash": "81586d8cf49f62ed7f593cf5117c4eaf8e09452e3254bba50e6be33295cb47de",
+    "lastHarvestedAt": "2026-12-28T07:01:15.258Z",
     "learningId": "learn-github-paradedb-paradedb"
   },
   "imsnif-diskonaut": {

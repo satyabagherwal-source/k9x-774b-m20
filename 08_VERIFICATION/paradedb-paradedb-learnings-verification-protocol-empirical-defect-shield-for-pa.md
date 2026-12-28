@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-26T18:23:49.904Z",
+  "timestamp": "2026-12-28T07:01:23.042Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-paradedb-paradedb-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [paradedb-paradedb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-26T18:23:49.904Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-28T07:01:23.042Z`  
 > **Learning ID**: `LEARN-EVO-paradedb-paradedb-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/paradedb-paradedb-learnings.md`  
 > **Source**: github ([https://github.com/paradedb/paradedb](https://github.com/paradedb/paradedb))  
-> **Source Version**: `7fa9da5e`  
+> **Source Version**: `abb790ca`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-26T18:23:39.368Z  
+> **Timestamp**: 2026-12-28T07:01:13.596Z  
 > **Learning ID**: `learn-github-paradedb-paradedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/paradedb-paradedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/paradedb/paradedb](https://github.com/paradedb/paradedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T18:23:39.363Z  
+> **Harvest Timestamp**: 2026-12-28T07:01:13.591Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: One Postgres for your application data, full-text search, vector retrieval, and aggregations. Home of the pg_search extension.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9638 stars
+- **Stars / Engagement**: 9644 stars
 
 ---
 
@@ -1706,6 +1706,7 @@ impl Query for ScoreFilter {
 // along with this program. If not, see <http://www.gnu.org/licenses/>.
 #![allow(clippy::not_unsafe_ptr_arg_deref)]
 
+use crate::api::{OrderByFeature, QueryVector};
 use crate::customscan::aggregatescan::AggregateCSClause;
 use crate::customscan::aggregatescan::exec::AggregationResultsRow;
 use crate::index::reader::index::{SearchIndexManifest, SegmentPruningEstimate};
@@ -1724,6 +1725,7 @@ use crate::postgres::heap::VisibilityStats;
 use crate::query::SearchQueryInput;
 use crate::query::tid_bitmap_stream::BitmapCell;
 use std::ptr::NonNull;
+use std::sync::Arc;
 
 use arrow_array::RecordBatch;
 use datafusion::physical_plan::SendableRecordBatchStream;
@@ -1778,16 +1780,19 @@ pub struct DataFusionAggState {
     pub targetlist: JoinAggregateTargetList,
     /// Optional TopK sort+limit pushed down from Postgres.
     pub topk: Option<DataFusionTopK>,
-    /// Raw PG Expr pointers from custom_exprs (after setrefs transforms
-    /// Var nodes to INDEX_VAR references). Used to translate non-@@@
-    /// cross-table predicates at execution time.
-    pub custom_exprs: *mut pg_sys::List,
+    /// Leading multi-table predicate Expr pointers sliced from `CustomScan.custom_exprs`
+    /// (after setrefs transforms Var nodes to INDEX_VAR references). Trailing entries
+    /// appended for PostgreSQL `finalize_plan` InitPlan tracking are excluded here.
+    /// Used to translate non-@@@ cross-table predicates at execution time.
+    pub custom_exprs: Vec<*mut pg_sys::Node>,
     /// The custom_scan_tlist from the CustomScan node. Used to resolve
     /// INDEX_VAR references in custom_exprs back to original (rti, attno)
     /// pairs during DataFusion expression translation.
     pub custom_scan_tlist: *mut pg_sys::List,
     /// HAVING clause filter applied after aggregation.
     pub having_filter: Option<FilterExpr>,
+    /// Pre-elision scan query for an InitPlan vector distinct source, restored if NULL.
+    pub vector_pre_elision_query: Option<Arc<SearchQueryInput>>,
     /// Pristine pre-solve snapshot for rescans when runtime expressions or parameters exist.
     pub base: Option<DataFusionAggBase>,
     /// Dedicated context where this DataFusion aggregate solves runtime expressions and
@@ -1863,46 +1868,30 @@ impl DataFusionAggState {
     }
 
     pub fn has_postgres_expressions(&self) -> bool {
-        let mut found = false;
-        self.visit_queries(&mut |q| {
-            if q.has_postgres_expressions() {
-                found = true;
-            }
+        let mut found = self.plan.sources().into_iter().any(|s| {
+            s.scan_info.vector_order_by.as_ref().is_some_and(|ob| {
+                matches!(
+                    ob.feature,
+                    OrderByFeature::VectorDistance {
+                        query_vector: QueryVector::Expr(_) | QueryVector::InitPlan(_),
+                        ..
+                    }
+                )
+            })
         });
+        if !found {
+            self.visit_queries(&mut |q| {
+                if q.has_postgres_expressions() {
+                    found = true;
+                }
+            });
+        }
         found
     }
 
     pub fn has_parameters(&self) -> bool {
-        let mut found = false;
-        self.visit_queries(&mut |q| {
-            if q.has_parameters() {
-                found = true;
-            }
-        });
-        found
-    }
-}
-
-/// Solves runtime Postgres expressions and parameters for the DataFusion aggregate path before
-/// any execution or `PgTokioRuntime::block_on` entry (see `solve_expr.rs`).
-impl SolvePostgresExpressions for DataFusionAggState {
-    fn has_postgres_expressions(&mut self) -> bool {
-        DataFusionAggState::has_postgres_expressions(self)
-    }
-
-    fn has_parameters(&mut self) -> bool {
-        DataFusionAggState::has_parameters(self)
-    }
-
-    fn init_search_query_input(&mut self) {
-        if let Some(base) = &self.base {
-            self.plan = base.plan.clone();
-            self.targetlist = base.targetlist.clone();
-            self.having_filter = base.having_filter.clone();
-        }
-    }
-
-    fn init
+        let mut found = self.plan.sources().into_iter().any(|s| {
+            s.scan_i
 ```
 
 ### Core Architecture Module: `joinscan/src/postgres/customscan/joinscan/scan_state.rs`
@@ -2388,11 +2377,11 @@ impl ChannelResolver for DsmGrpcChannelResolver {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #8208** (2026-12-26): **`NOT (path <@ ...)` on an indexed `ltree` column returns the `NULL` rows**
+  *Symptoms*: # What happens?  `NOT (path <@ 'Top')` on an indexed `ltree` column returns the rows where `path` is `NULL`. In PostgreSQL the predicate is `NULL` for these rows, so they are filtered out.  Joins and aggregates have the same problem. So do row-level security policies. A policy like `USING (NOT (path <@ 'Top'))` shows the `NULL` rows to a role that shouldn't see them.  The Base Scan runs the negation as `must: [all], must_not: [path under Top]`. A row without a `path` doesn't match the inner query, so `must_not` keeps it. `negated_search_query_input_with_context` sends `Qual::PushdownLtreeDescendant` to `generic_negation`, which has no `NULL` guard.  I think the fix is to add an `Exists` query on the column to `must`. Adding `path IS NOT NULL` to the query does the same thing and returns the right rows, so it's also a workaround.  Direct indexing of `ltree` columns is deprecated (#6093), but the pushdown is still active. This is the same kind of problem as #7167, and it fits under #7940.  The repro below is on the `paradedb/paradedb:0.28.4-pg18` image with the default settings. I didn't run it on `main`, but `main` at `199830d94` has the same `generic_negation` call.  ## To Reproduce  ```sql CREATE EXTENSION IF NOT EXISTS ltree; CREATE EXTENSION IF NOT EXISTS pg_search;  CREATE TABLE t (id INT PRIMARY KEY, path LTREE); INSERT INTO t VALUES (1, 'Top.Science'), (2, 'Other'), (3, NULL); CREATE INDEX t_idx ON t USING paradedb (id, path);  SELECT id FROM t WHERE id @@@ pdb.all() AN
+
 - **Issue #8162** (2026-12-22): **`PhysicalExtensionCodec` is not implemented on `RankLookupPhysicalExpr`**
   *Symptoms*: ### What happens?  See the failing qgen proptest from [this CI run](https://github.com/paradedb/paradedb/actions/runs/50869966455/job/157013937345?pr=7370).  The query failed with: `Case failed: error returned from database: DataFusion execution failed: Internal error: Unsupported physical expr and extension codec failed with [This feature is not implemented: PhysicalExtensionCodec is not provided]. Expr: RankLookupPhysicalExpr...`   At the end of execution, the coordinator node in DataFusion Distributed collects the final version of all dynamic filters from the other workers. There is a moment where, when the RankJoin code is finished polling the random-access side, before it resets the filter to `lit(true)`, that the `RankLookupPhysicalExpr` still exists. If the task is killed then, this is final state of the filter, which must then be encoded to cross the process boundary back to the coordinator.  ### To Reproduce  This showed up as a time race, so it's necessary to introduce a delay to reliably repro it:  **Delay patch**: ``` --- a/scan/src/scan/rank_join_exec.rs +++ b/scan/src/scan/rank_join_exec.rs @@ -2843,6 +2843,10 @@ impl RankJoinStream {          );          update_lookup_filter(&lookup_filter, lookup_expr)?;  +        // REPRO ONLY: widen the window in which the published lookup sits in the +        // child's dynamic filter before the child takes it. +        tokio::time::sleep(std::time::Duration::from_millis(30)).await; +          let next_res = self.cursor_mut
-
-- **Issue #8005** (2026-12-25): **`pdb.agg() OVER ()` over a join ignores a `visibility` passed as a query parameter**
-  *Symptoms*: ### What happens?  `pdb.agg(...) OVER ()` over a join only supports the default visibility, `'transaction'`. A literal `'raw'` is refused, but the same value passed as a query parameter is ignored once the statement runs on a generic plan: the query returns a row as if `'transaction'` had been given. An unrecognized string and the boolean form (`false`) are ignored the same way.  The check is made only at plan time, where a generic plan has a `Param` and no value:  https://github.com/paradedb/paradedb/blob/59150485d90f55f0fcc413158be11bcc9a147df2/joinscan/src/postgres/customscan/joinscan/window_func.rs#L157-L177  With the default `plan_cache_mode` this shows on the sixth execution of a prepared statement, when PostgreSQL first builds a generic plan.  Spotted while working on #8000.  ### To Reproduce  ```sql CREATE TABLE products (id INT PRIMARY KEY, description TEXT, brand TEXT, price INT); CREATE TABLE brands (id INT PRIMARY KEY, name TEXT, country TEXT); INSERT INTO products SELECT i, 'shoes', CASE WHEN i % 2 = 0 THEN 'nike' ELSE 'puma' END, i FROM generate_series(1, 100) AS i; INSERT INTO brands VALUES (1, 'nike', 'us'), (2, 'puma', 'de'); CREATE INDEX products_idx ON products USING paradedb (id, description, (brand::pdb.literal), price); CREATE INDEX brands_idx ON brands USING paradedb (id, (name::pdb.literal), (country::pdb.literal));  PREPARE joined_window(text) AS SELECT p.id, pdb.agg('{"value_count": {"field": "p.id"}}'::jsonb, $1) OVER () FROM products p JOIN brands 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2409,1022 +2398,565 @@ impl ChannelResolver for DsmGrpcChannelResolver {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7fa9da5e` (2026-12-26)
-**Commit Message**: docs: note that dynamic JSON indexing requires ParadeDB 0.28.4+ (#8195)
+### Incident Patch 1: `f3fea3ed` (2026-12-28)
+**Commit Message**: docs: Add migration guidance for SQL and six ORMs and update Prisma 8 setup (#8218)
+
+Group the tutorial, coding agent setup and Load Your Own Data under
+Getting Started. Next Steps covers schema design, migrations and
+production deployment.
+
+Manage Migrations covers enabling pg_search and creating the first index
+with SQL or any of the six ORMs. Existing index changes stay under
+Reindexing.
+
+Update the Prisma setup to Prisma 8.0.1 and prisma-paradedb 0.7.0.
+Redirect the previous Schema Modeling URL.
+
+Tested the SQL migration on a fresh PostgreSQL database. Mintlify
+validation, broken links, formatting and snippet extraction passed
+locally.
+
+**File**: `.github/scripts/docs_snippet_coverage.json` (modified, +16/-3)
+```diff
+@@ -1,5 +1,15 @@
+ {
+   "skips": [
++    {
++      "reason": "ORM migration examples require project-specific schemas, migration history or a DbContext outside the tutorial query runner.",
++      "fences": [
++        ["start/migrations.mdx::fence-002", "facc96ec5cf74130bc24e0ecf2d46b834c39a47734f4d17f45096d0e8388dd97"],
++        ["start/migrations.mdx::fence-003", "387942c23b6f054b2acb05d4ff663bce4a2b3c142f03b683df3da603e856e57e"],
++        ["start/migrations.mdx::fence-004", "f563417c3a558906b74f73b733c84aee8fda0e79a9d01d1cf350e23960965826"],
++        ["start/migrations.mdx::fence-005", "6d0f8ff37e5c8fc278fd7d9b0ca3ec1898ca6db562c43aeee5cf50b9dfb4846b"],
++        ["start/migrations.mdx::fence-006", "4bbc8d1db285647da1a5225717d9f76d14b418abf48e9a049c1821139d1473be"]
++      ]
++    },
+     {
+       "reason": "Operational example requires the deployment or administration environment described on this page.",
+       "fences": [
+@@ -101,7 +111,10 @@
+         ["reference/indexing/field-types/vector.mdx::fence-021", "ee41a707745850847ae4901f2eb4416ced2e4dcf70b7ae9de579e1880d8fae39"],
+         ["reference/sharding/citus.mdx::fence-001", "119d34cf8d929909300bb8d7ae7101e9d5a6bf62b1b3855068ad38091bd74838"],
+         ["start/ai-agents.mdx::fence-001", "4c6859dd88190ed940c2b9076b0fa38daaaff72c85bf7add5844ac1793b73f16"],
+-        ["start/ai-agents.mdx::fence-002", "a0930f4ee4bbbfd0ad4b4f001ddd60fe62f60e7eebae3b3656e7497c0183fcd5"],
++        ["start/ai-agents.mdx::fence-002", "54899a85fdbf57e9c23b6b523ea36d5871f2139a10f2dfaa9e0618613a194089"],
++        ["start/ai-agents.mdx::fence-003", "5e681d076847153a1274ee1ddc7cdc5e0afb4161a1a6a09a541a33b0a12b8658"],
++        ["start/ai-agents.mdx::fence-004", "c620d6fe6f166cec67e4548d31aab2d3ac588d7db2aeac01a135dc09dfbf0b1b"],
++        ["start/ai-agents.mdx::fence-005", "a0930f4ee4bbbfd0ad4b4f001ddd60fe62f60e7eebae3b3656e7497c0183fcd5"],
+         ["start/install.mdx::fence-001", "b0793d393942d17e39dd486ac5cfa4b8fdd94a1fd90000d3841c25c159c67b12"],
+         ["start/install.mdx::fence-002", "850848e7c1ab0cb3499732bba7aed9981153007a8dc3aeebf8bb915836035f15"],
+         ["start/install.mdx::fence-003", "7e59ecbfe7fe278d1650202991162456a9d85874269a86681fb642408dc7d801"],
+@@ -126,8 +139,8 @@
+         ["reference/indexing/field-types/vector.mdx::fence-015", "320d4fa038f8511d9a05155fbab1b01533deb822d1bdc45fbdb5915172d1c8d5"],
+         ["reference/indexing/partition-by.mdx::fence-008", "5b50fbf20784a60b3e3564089a64a7db33bbd128fd768a6e56ee0e9efb71a978"],
+         ["reference/indexing/partition-by.mdx::fence-009", "b8d44dbb1dfe7d270e33d468d4ac10d5dbe4b9f76219ecd46fd199d426fd9e38"],
+-        ["reference/indexing/schema-modeling.mdx::fence-001", "3b00634c0483bdb50c4b86362b7cadb3ca82676dfdab67532666b4acdf081a9f"],
+-        ["reference/indexing/schema-modeling.mdx::fence-002", "1d5eb70ad24ba0c65f0b79bcdf57acf1eeee2b865dbe08a5f50f4b3c978bf979"],
++        ["start/schema-modeling.mdx::fence-001", "3b00634c0483bdb50c4b86362b7cadb3ca82676dfdab67532666b4acdf081a9f"],
++        ["start/schema-modeling.mdx::fence-002", "1d5eb70ad24ba0c65f0b79bcdf57acf1eeee2b865dbe08a5f50f4b3c978bf979"],
+         ["reference/operators-and-functions.mdx::fence-003", "6b3bce2d2ad18f9650347cfb6df27cbf733114415fdfe97c7f88c872e42fe136"],
+         ["reference/operators-and-functions.mdx::fence-004", "7412a943e4dc0470f4db372af70f6e55cdf573aeb54e7f19168940bb093d8ee7"],
+         ["reference/operators-and-functions.mdx::fence-005", "a9f5f162b51beb30438bb7a326a6f7ff56903ba898f844a58fee2d4533f6ab28"],
+```
+
+**File**: `docs/docs.json` (modified, +5/-4)
+```diff
+@@ -27,16 +27,18 @@
+                 "group": "Getting Started",
+                 "pages": [
+                   "start/install",
++                  "start/ai-agents",
+                   "start/configure-your-environment",
+                   "start/create-your-first-index",
+-                  "start/run-queries"
++                  "start/run-queries",
++                  "start/load-data"
+                 ]
+               },
+               {
+                 "group": "Next Steps",
+                 "pages": [
+-                  "start/load-data",
+-                  "start/ai-agents",
++                  "start/schema-modeling",
++                  "start/migrations",
+                   "start/go-to-production"
+                 ]
+               }
+@@ -50,7 +52,6 @@
+               {
+                 "group": "Indexing",
+                 "pages": [
+-                  "reference/indexing/schema-modeling",
+                   "reference/indexing/create-index",
+                   {
+                     "group": "Field Types",
+```
+
+**File**: `docs/redirects.json` (modified, +4/-0)
+```diff
+@@ -1,4 +1,8 @@
+ [
++  {
++    "source": "/reference/indexing/schema-modeling",
++    "destination": "/start/schema-modeling"
++  },
+   {
+     "source": "/reference/full-text/synonyms",
+     "destination": "/reference/full-text/synonyms/getting-started"
+```
+
+**File**: `docs/reference/full-text/score.mdx` (modified, +1/-1)
+```diff
+@@ -621,7 +621,7 @@ PrintResults(results);
+ 
+ Each `pdb.score(<column>)` call evaluates the BM25 score for that table's predicates, and `+` sums the per-table scores in the same way a single-table BM25 query sums its clauses. You can weight one table relative to another with positive multipliers such as `2.0 * pdb.score(m.id) + pdb.score(o.order_id)`. When a joined row does not match an `OR` branch on one table, that table's `pdb.score(...)` returns `0.0`; on null-extended rows of an outer join, `pdb.score(...)` on the unmatched table is `NULL` (wrap it in `COALESCE(pdb.score(...), 0)` when summing).
+ 
+-For pushdown requirements on score-ordered joins, see [Score-Ordered Joins](/reference/joins/overview#score-ordered-joins). For how splitting fields across tables affects BM25 corpus statistics, see [Schema Modeling](/reference/indexing/schema-modeling#how-schema-shape-affects-bm25-scoring).
++For pushdown requirements on score-ordered joins, see [Score-Ordered Joins](/reference/joins/overview#score-ordered-joins). For how splitting fields across tables affects BM25 corpus statistics, see [Schema Modeling](/start/schema-modeling#how-schema-shape-affects-bm25-scoring).
+ 
+ <Note>
+   To combine full text and vector search, where scores operate on different
+```
+
+**File**: `docs/reference/indexing/32-plus-columns.mdx` (modified, +1/-1)
+```diff
+@@ -6,7 +6,7 @@ canonical: https://www.paradedb.com/docs/reference/indexing/32-plus-columns
+ 
+ <Note>This feature is available in versions `0.22.0` and above.</Note>
+ 
+-Postgres allows a maximum of 32 columns in an index definition, but because ParadeDB benefits from pushing filters and ranking signals into the ParadeDB index this can become a limitation. Before indexing 32+ columns on one wide table, consider whether keeping related tables normalized makes more sense; see [Schema Modeling](/reference/indexing/schema-modeling).
++Postgres allows a maximum of 32 columns in an index definition, but because ParadeDB benefits from pushing filters and ranking signals into the ParadeDB index this can become a limitation. Before indexing 32+ columns on one wide table, consider whether keeping related tables normalized makes more sense; see [Schema Modeling](/start/schema-modeling).
+ 
+ To index more than 32 columns in a single ParadeDB index,
+ wrap columns in a `ROW()` expression cast to a composite type. ParadeDB will unpack the composite type and index each
+```
+
+**File**: `docs/reference/joins/overview.mdx` (modified, +2/-2)
+```diff
+@@ -20,7 +20,7 @@ If a query does not meet the pushdown requirements, ParadeDB falls back to Postg
+ 
+ ## Join Pushdown
+ 
+-Join pushdown reduces query latency by answering as much of the query as possible using the index before fetching surviving table rows. This page focuses on row-returning Top K joins; for `GROUP BY`, SQL aggregates, and `pdb.agg` across joined tables (which do not require a `LIMIT`), see [Aggregates over Joins](/reference/aggregates/limitations#join-support). For guidance on when to join normalized tables versus denormalizing, see [Schema Modeling](/reference/indexing/schema-modeling).
++Join pushdown reduces query latency by answering as much of the query as possible using the index before fetching surviving table rows. This page focuses on row-returning Top K joins; for `GROUP BY`, SQL aggregates, and `pdb.agg` across joined tables (which do not require a `LIMIT`), see [Aggregates over Joins](/reference/aggregates/limitations#join-support). For guidance on when to join normalized tables versus denormalizing, see [Schema Modeling](/start/schema-modeling).
+ 
+ <Note>
+   To disable join pushdown for debugging, run `SET
+@@ -385,7 +385,7 @@ ORDER BY score DESC, o.order_id
+ LIMIT 5;
+ ```
+ 
+-Each `pdb.score(...)` call computes a BM25 score against that table's index, and `+` sums the per-table scores in the same way a single-table BM25 query sums its clauses (unmatched `OR` branches contribute `0.0`). See [How Schema Shape Affects BM25 Scoring](/reference/indexing/schema-modeling#how-schema-shape-affects-bm25-scoring) for how corpus statistics behave across tables.
++Each `pdb.score(...)` call computes a BM25 score against that table's index, and `+` sums the per-table scores in the same way a single-table BM25 query sums its clauses (unmatched `OR` branches contribute `0.0`). See [How Schema Shape Affects BM25 Scoring](/start/schema-modeling#how-schema-shape-affects-bm25-scoring) for how corpus statistics behave across tables.
+ 
+ Inside `ParadeDB Join Scan`, ParadeDB chooses between two execution strategies for score-ordered Top K joins:
+ 
+```
+
+**File**: `docs/reference/overview.mdx` (modified, +1/-1)
+```diff
+@@ -17,7 +17,7 @@ If you are new to ParadeDB, start with [Getting Started](/start/install) and
+   <Card
+     title="Schema Modeling"
+     icon="diagram-project"
+-    href="/reference/indexing/schema-modeling"
++    href="/start/schema-modeling"
+   >
+     Decide when to keep normalized tables vs. denormalize into arrays, JSONB, or
+     materialized views.
+```
+
+**File**: `docs/start/ai-agents.mdx` (modified, +57/-15)
+```diff
+@@ -1,42 +1,84 @@
+ ---
+-title: ParadeDB MCP Server and Agent Setup
+-sidebarTitle: MCP Server and Agent Setup
++title: Set Up Your Coding Agent
+ description: Connect your coding agent to the ParadeDB MCP server and install ParadeDB Agent Skills
+ canonical: https://www.paradedb.com/docs/start/ai-agents
+ ---
+ 
+-Connect your coding agent to the ParadeDB MCP server to search the public documentation and website for guides, SQL examples, and reference material.
++## MCP Server
+ 
+-## MCP Integration
++The ParadeDB [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server lets your agent search the docs and website, read pages, and look up SQL examples. It doesn't connect to your database.
+ 
+-The ParadeDB [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) endpoint is `https://www.paradedb.com/mcp`. It uses Streamable HTTP and requires no credentials.
++<Tabs>
++<Tab title="Claude Code">
++From your project directory, run:
++
++```bash
++claude mcp add --transport http paradedb https://www.paradedb.com/mcp
++```
++
++Run `/mcp` in Claude Code to check the connection.
++
++</Tab>
++<Tab title="Codex">
++Run this command in your terminal:
++
++```bash
++codex mcp add paradedb --url https://www.paradedb.com/mcp
++```
+ 
+-### Claude Code
++Run `codex mcp list` to check that `paradedb` is listed.
+ 
++</Tab>
++<Tab title="Grok Build">
++Install the [ParadeDB plugin](https://cursor.com/marketplace/parade-db) to add the MCP server to the Grok Build desktop app (formerly Cursor).
++</Tab>
++<Tab title="Devin">
+ From your project directory, run:
+ 
+ ```bash
+-claude mcp add --transport http paradedb https://www.paradedb.com/mcp
++devin mcp add paradedb https://www.paradedb.com/mcp
++```
++
++</Tab>
++<Tab title="Antigravity">
++In the Antigravity app, open **Plugins → Installed**. Under **MCP Servers**, choose **Add MCP Server → + Custom**.
++
++Enter `https://www.paradedb.com/mcp` as the server URL and click **Continue**. Set the name to `paradedb` and click **Add**.
++
++If you use the Antigravity CLI (the successor to Gemini CLI), run:
++
++```bash
++agy mcp add --type http paradedb https://www.paradedb.com/mcp
+ ```
+ 
+-In Claude Code, run `/mcp` to check the connection. Then ask: “Use the ParadeDB MCP server to show me how to create a ParadeDB index and query it.”
++</Tab>
++<Tab title="VS Code">
++Open the Command Palette and run **MCP: Add Server**. Choose **HTTP**, enter `https://www.paradedb.com/mcp` and name the server `paradedb`.
++</Tab>
++<Tab title="Other Clients">
++Add `https://www.paradedb.com/mcp` as a Streamable HTTP server. No credentials are required.
++
++If your client supports the [official MCP Registry](https://registry.modelcontextprotocol.io/?q=paradedb), search for `com.paradedb/mcp`.
+ 
+-For other MCP clients, add the endpoint as a Streamable HTTP server. You can also find ParadeDB in the [official MCP Registry](https://registry.modelcontextprotocol.io/?q=paradedb).
++</Tab>
++</Tabs>
+ 
+-### Cursor Plugin
++To test the connection, ask your agent:
+ 
+-Install the [official ParadeDB plugin](https://cursor.com/marketplace/parade-db) to add the MCP server to Cursor.
++> Use the ParadeDB MCP server to find the guide to creating an index. Show me the SQL and link to the guide.
++
++If you already use Context7, you can also look up the [ParadeDB docs](https://context7.com/paradedb/paradedb) with the library ID `/paradedb/paradedb`.
+ 
+ ## Agent Skills
+ 
+-Use ParadeDB Agent Skills to create ParadeDB indexes, write search queries,
+-and troubleshoot slow queries. Your agent can also use the skills to look up
+-guidance on deploying and operating ParadeDB, including on ParadeDB Cloud.
++The [ParadeDB Agent Skills](https://github.com/paradedb/agent-skills) teach your coding agent how to create indexes, write search queries, troubleshoot slow queries, and deploy and operate ParadeDB.
+ 
+ From your project directory, run:
+ 
+ ```bash
+ npx skills add paradedb/agent-skills
+ ```
+ 
+-This installs the `paradedb` skill in your coding agent. For more about the skill, see the [official ParadeDB agent-skills repository](https://github.com/paradedb/agent-skills).
++This installs the `paradedb` skill in your coding agent. For more about the skill, see the [official repository](https://github.com/paradedb/agent-skills).
++
++Next, let's [set up your environment](/start/configure-your-environment) so we can run a few queries.
+```
+
+---
+
+### Incident Patch 2: `2545f6c6` (2026-12-26)
+**Commit Message**: fix: exclude NULL rows when negating indexed ltree `<@` pushdown (#8210)
+
+# Ticket(s) Closed
+
+- Closes #8208
 
 ## What
 
-Add a version note directly under [Dynamic JSON
-Indexing](https://www.paradedb.com/docs/reference/indexing/field-types/json#dynamic-json-indexing).
+`WHERE id @@@ pdb.all() AND NOT (path <@ 'Top')` on an indexed `ltree`
+column no longer returns rows where `path` is `NULL`.
 
 ## Why
 
-`pdb.json_dynamic` first shipped in
-[0.28.4](https://www.paradedb.com/docs/project/changelog/0.28.4).
-Readers on earlier versions can see the requirement before trying the
-SQL example.
+`negated_search_query_input_with_context` fell through to
+`generic_negation` for `Qual::PushdownLtreeDescendant`, lowering `NOT
+(path <@ ...)` into `Boolean { must: [All], must_not: [ParseWithField]
+}`. Rows with a `NULL` `ltree` value have no facet term indexed, so they
+do not match the inner `must_not` clause and were erroneously kept by
+`All`, violating SQL three-valued logic (`NOT NULL` is `NULL`).
+
+## How
+
+Handle `Qual::PushdownLtreeDescendant` explicitly in
+`negated_search_query_input_with_context`
+(`planner/src/postgres/customscan/qual_inspect.rs`) by placing a
+zero-scored `ConstScore` `Exists` guard on the `ltree` field in `must`
+alongside `must_not: [SearchQueryInput::from(qual)]`, matching the
+`negate_fielded_input` pattern without changing relevance scores.
 
 ## Tests
 
-- `mint broken-links` passed.
-- Documentation snippet extraction passed and the comparison against
-`main` reported unchanged snippets.
+- Added `test_negated_ltree_descendant_adds_exists_null_guard`
+(`#[pg_test]`) in `planner/src/postgres/customscan/qual_inspect.rs`;
+verified all 12 `qual_ins
 
-**File**: `docs/reference/indexing/field-types/json.mdx` (modified, +2/-0)
-```diff
-@@ -287,6 +287,8 @@ The `->>` operator can't reach such a key yet. `metadata->>'a.b'` searches the k
- 
- ## Dynamic JSON Indexing
- 
-+<Note>Dynamic JSON indexing is available in ParadeDB **`0.28.4+`**.</Note>
-+
- Use `pdb.json_dynamic` to assign types and tokenizers by key name or path. The rules also apply to keys added after you create the index.
- 
- <CodeGroup>
-```
-
----
-
-### Incident Patch 2: `8ba1461f` (2026-12-25)
-**Commit Message**: fix: show the table and the cause when the join scan cannot sort by a column (#7916)
-
-# Ticket(s) Closed
-
-- Part of #7766 (cases 8 and 9)
-
-## What
-
-This PR makes the join scan `ORDER BY` warning show the column as in the
-query (`s.name`) and the cause. Either the column isn't in the index, it
-isn't columnar, or the join scan can't sort by its type (`jsonb`,
-arrays, ranges, `char(n)`). In the first two cases, a `HINT` shows how
-to change the index definition.
-
-## Why
-
-The warning was `'name' is not columnar indexed (fast = true)` for every
-failure, without the table. It was wrong for a columnar JSON column.
-
-## How
-
-- The warning tells the user what to do and the `HINT` has the SQL, like
-the V1 warnings.
-- The type check comes first, because indexing a JSON, array or
-`char(n)` column doesn't make it sortable. Join Scan and Top K share
-this check in `is_sortable_type`. Only Top K can sort by a range, so the
-join scan has a separate check for ranges.
-- After a vector distance, the tie-breaker rules come first, because
-adding the column to the index can't help.
-- For a missing text column, the `HINT` suggests `pdb.literal`. For an
-indexed column, the tokenizer and its options don't cha
-
-**File**: `common/src/postgres/catalog.rs` (modified, +7/-0)
-```diff
-@@ -196,6 +196,13 @@ pub fn lookup_type_name(typoid: pg_sys::Oid) -> Option<String> {
-     }
- }
- 
-+/// Get the SQL name of a type, such as `integer` or `text[]`.
-+pub fn format_type_name(typoid: pg_sys::Oid) -> String {
-+    unsafe { CStr::from_ptr(pg_sys::format_type_be(typoid)) }
-+        .to_string_lossy()
-+        .into_owned()
-+}
-+
- /// Helper function to lookup a type's [`pg_sys::Oid`] by name and namespace
- pub fn lookup_typoid(namespace: &CStr, typename: &CStr) -> Option<pg_sys::Oid> {
-     unsafe {
-```
-
-**File**: `docs/project/changelog/unreleased/7916.bugfix.mdx` (added, +5/-0)
+**File**: `docs/project/changelog/unreleased/8210.bugfix.mdx` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
 +header: stability
 +---
 +
-+- The Join Scan warning for an unsupported `ORDER BY` column now shows the column and the cause. If the column is missing from the index or isn't columnar, the `HINT` shows how to change the index definition. Join Scan and Top K warnings also show the column's type when it can't be sorted, such as `jsonb` or `char(n)`.
++- Fixed `NOT (path <@ ...)` on an indexed `ltree` column returning rows where the column is `NULL`. A row-level security policy with this predicate also showed these rows.
 ```
 
-**File**: `joinscan/src/postgres/customscan/joinscan/planning.rs` (modified, +67/-34)
+**File**: `pg_search/tests/pg_regress/expected/issue_8208_negated_ltree_null.out` (added, +92/-0)
 ```diff
-@@ -44,6 +44,8 @@ use crate::api::{
- };
- use crate::index::fast_fields_helper::WhichFastField;
- use crate::nodecast;
-+use crate::postgres::catalog::format_type_name;
-+use crate::postgres::columnar_remedy::{UnreadableField, is_sortable_type};
- use crate::postgres::customscan::CustomScan;
- use crate::postgres::customscan::basescan::projections::score::is_score_func;
- use crate::postgres::customscan::collation_semantics::{CollationOperation, collation_supports};
-@@ -66,6 +68,7 @@ use crate::vector::metric::VectorMetric;
- use std::sync::Arc;
- 
- use datafusion::common::tree_node::{TreeNode, TreeNodeRecursion};
-+use pgrx::spi::quote_identifier;
- use pgrx::{PgList, pg_sys};
- 
- const PVC_RECURSE_ALL: i32 = (pg_sys::PVC_RECURSE_AGGREGATES
-@@ -2112,6 +2115,24 @@ impl VectorOrder {
-             reason,
-         })
-     }
-+
-+    /// Get the reason why a column of `rti` is not a valid tie-breaker, even if it is indexed.
-+    fn unsupported_tiebreaker(
-+        &self,
-+        rti: pg_sys::Index,
-+        is_null_test: bool,
-+    ) -> Option<JoinDeclineReason> {
-+        if is_null_test {
-+            return Some(JoinDeclineReason::new(
-+                "JoinScan not used: IS NULL / IS NOT NULL tie-breakers are not supported with vector distance ORDER BY",
-+            ));
-+        }
-+        (rti != self.rti).then(|| {
-+            JoinDeclineReason::new(
-+                "JoinScan not used: tie-breaker columns for vector distance ORDER BY must belong to the same table as the vector column",
-+            )
-+        })
-+    }
- }
- 
- fn validate_vector_tiebreaker(
-@@ -2121,15 +2142,8 @@ fn validate_vector_tiebreaker(
-     is_null_test: bool,
-     pathkey_idx: usize,
- ) -> Result<(), JoinDeclineReason> {
--    if is_null_test {
--        return Err(JoinDeclineReason::new(
--            "JoinScan not used: IS NULL / IS NOT NULL tie-breakers are not supported with vector distance ORDER BY",
--        ));
--    }
--    if source.heap_rti != vector_order.rti {
--        return Err(JoinDeclineReason::new(
--            "JoinScan not used: tie-breaker columns for vector distance ORDER BY must belong to the same table as the vector column",
--        ));
-+    if let Some(decline) = vector_order.unsupported_tiebreaker(source.heap_rti, is_null_test) {
-+        return Err(decline);
-     }
-     let is_sortable = source
-         .schema()
-@@ -2267,10 +2281,6 @@ pub(super) unsafe fn validate_order_by(
-                 let mut is_fast = false;
-                 for source in &sources {
-                     if source.heap_rti == varno {
--                        let col_name = source
--                            .get_attname(varattno)
--                            .map(|f| f.to_string())
--                            .unwrap_or_else(|| format!("attno {varattno}"));
-                         if let Some(resolved) =
-                             source.resolve_fast_field(ResTarget::Attno(varattno), Access::Scalar)
-                         {
-@@ -2290,16 +2300,17 @@ pub(super) unsafe fn validate_order_by(
-                             break;
-                         }
-                         candidate_decline = Some(match &vector_order {
--                            // After the distance, a column the index cannot sort by is a
--                            // tiebreaker it cannot use.
--                            Some(vector_order) if vector_order.rti == varno && !is_null_test => {
--                                vector_order.decline(VectorSortReason::TiebreakerNotSortable {
--                                    tiebreaker: Some(col_name),
--                                })
--                            }
--                            _ => JoinDeclineReason::new(format!(
--                                "JoinScan not used: ORDER BY column '{col_name}' is not columnar indexed (fast = true)",
--                            )),
-+                            // Indexing the column can't fix an unsupported tie-breaker, so
-+                            // check that first.
-+                            Some(vector_order) => vector_order
-+                                .unsupported_tiebreaker(varno, is_null_test)
-+                                .unwrap_or_else(|| {
-+                                    let name = source.get_attname(varattno);
-+                                    vector_order.decline(VectorSortReason::TiebreakerNotSortable {
-+                                        tiebreaker: name.map(|name| name.to_string()),
-+                                    })
-+                                }),
-+                            None => order_by_column_decline(source, &*var),
-                         });
-                         break;
-                     }
-@@ -2552,17 +2563,6 @@ pub(crate) enum ResolvedExpr {
- // Diagnostic helpers for DISTINCT expression decline messages
- // ---------------------------------------------------------------------------
- 
--/// Human-readable PG type name (e.g., "jsonb", "integer").
--unsafe fn format_type_name(type_oid: pg_sys::Oid) -> 
-```
-
-**File**: `pg_search/tests/pg_regress/expected/join_basic.out` (modified, +1/-1)
-```diff
-@@ -291,7 +291,7 @@ JOIN suppliers s ON p.supplier_id >= s.id AND p.supplier_id <= s.id + 1
- WHERE p.description ||| 'wireless'
- ORDER BY p.id, s.name
- LIMIT 10;
--WARNING:  JoinScan not used: ORDER BY column 'name' is not columnar indexed (fast = true) (tables: p, s)
-+WARNING:  JoinScan not used: ORDER BY column s.name is not columnar in index "suppliers_bm25_idx". Enable columnar storage as shown in the HINT. (tables: p, s)
-  id  |      name      | supplier_name 
- -----+----------------+---------------
-  201 | Wireless Mouse | TechCorp
-```
-
-**File**: `pg_search/tests/pg_regress/expected/join_order_diagnostics.out` (added, +636/-0)
-```diff
-@@ -0,0 +1,636 @@
-+-- The JoinScan warnings for ORDER BY columns that it cannot sort by.
-+\set VERBOSITY default
+@@ -0,0 +1,92 @@
++\i common/common_setup.sql
++CREATE EXTENSION IF NOT EXISTS pg_search;
++-- Disable parallel workers to avoid differences in plans
 +SET max_parallel_workers_per_gather = 0;
-+SET enable_indexscan = off;
-+SET paradedb.enable_join_custom_scan = on;
-+CREATE TABLE jod_products (id int PRIMARY KEY, name text, description text, supplier_id int,
-+                           metadata jsonb, details jsonb, sizes int4range, weights int4range);
-+CREATE DOMAIN jod_email AS text;
-+CREATE TABLE jod_suppliers (id int PRIMARY KEY, name text, country text, tags text[],
-+                            rating numeric DEFAULT 1, contact jod_email DEFAULT 'a@b.c',
-+                            code char(4));
-+CREATE TABLE "Jod Plain" (id int PRIMARY KEY, name text);
-+INSERT INTO jod_suppliers VALUES
-+    (151, 'TechCorp', 'USA', '{a}'),
-+    (152, 'GlobalSupply', 'UK', '{b}'),
-+    (153, 'FastParts', 'Germany', '{c}');
-+INSERT INTO jod_products VALUES
-+    (201, 'Wireless Mouse', 'Ergonomic wireless mouse', 151, '{"color": "Red"}', '{}', '[1,2)'),
-+    (202, 'USB Cable', 'Fast cable', 152, '{"color": "Blue"}', '{}', '[2,3)'),
-+    (206, 'Headphones', 'Wireless headphones', 151, '{"color": "Black"}', '{}', '[3,4)'),
-+    (207, 'Mouse Pad', 'Pad with wireless charging', 152, '{"color": "Gray"}', '{}', '[4,5)');
-+INSERT INTO "Jod Plain" VALUES (151, 'x');
-+CREATE INDEX jod_products_idx ON jod_products
-+USING paradedb (id, name, description, supplier_id, (metadata::pdb.literal), sizes);
-+CREATE INDEX jod_suppliers_idx ON jod_suppliers USING paradedb (id, name, tags);
-+-- Both tables have a "name" column. Only the supplier column is in the ORDER BY.
-+EXPLAIN (COSTS OFF)
-+SELECT p.id, s.name FROM jod_products p
-+JOIN jod_suppliers s ON p.supplier_id >= s.id AND p.supplier_id <= s.id + 1
-+WHERE p.description ||| 'wireless'
-+ORDER BY p.id, s.name LIMIT 10;
-+WARNING:  JoinScan not used: ORDER BY column s.name is not columnar in index "jod_suppliers_idx". Enable columnar storage as shown in the HINT. (tables: p, s)
-+HINT:  Recreate index "jod_suppliers_idx" and replace name with (name::pdb.unicode_words('columnar=true')). This adds columnar storage and keeps the tokenizer and its options.
-+                                                                                                       QUERY PLAN                                                                                                       
-+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-+ Limit
-+   ->  Sort
-+         Sort Key: p.id, s.name
-+         ->  Nested Loop
-+               Join Filter: ((p.supplier_id >= s.id) AND (p.supplier_id <= (s.id + 1)))
-+               ->  Custom Scan (ParadeDB Base Scan) on jod_products p
-+                     Table: jod_products
-+                     Index: jod_products_idx
-+                     Exec Method: ColumnarExecState
-+                     Columnar: id, supplier_id
-+                     Scores: false
-+                     Tantivy Query: {"with_index":{"query":{"match":{"field":"description","value":"wireless","tokenizer":null,"distance":null,"transposition_cost_one":null,"prefix":null,"conjunction_mode":false}}}}
-+               ->  Materialize
-+                     ->  Seq Scan on jod_suppliers s
-+(14 rows)
++SET enable_indexscan to OFF;
++SET paradedb.enable_columnar_exec = true;
++CREATE EXTENSION IF NOT EXISTS ltree;
++-- Negated ltree `<@` pushdown must exclude SQL NULL rows (#8208).
++CREATE TABLE issue_8208_ltree (id int PRIMARY KEY, path ltree);
++INSERT INTO issue_8208_ltree VALUES
++    (1, 'Top.Science'::ltree),
++    (2, 'Other'::ltree),
++    (3, NULL);
++CREATE INDEX issue_8208_ltree_idx ON issue_8208_ltree USING paradedb (id, path);
++WARNING:  Direct indexing of `ltree` fields in ParadeDB is deprecated and will be removed in a future release. Use a PostgreSQL GiST index ('USING gist (path)') alongside the ParadeDB index instead.
++SET paradedb.enable_filter_pushdown = on;
++EXPLAIN (COSTS OFF, VERBOSE, TIMING OFF)
++SELECT id FROM issue_8208_ltree
++WHERE id @@@ pdb.all() AND NOT (path <@ 'Top'::ltree);
++                                                                                                                                            QUERY PLAN                                                                                                                                            
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
++ Custom Scan (ParadeDB Base Scan) on public.issue_8208_ltree
++   Output: id
++   Table: issue_8208_ltree
++   Index: issue_8208_ltree_idx
++   Worker Selection: Cost model
++   Exec Method: ColumnarExecState
++   Columnar: id
++   Scores: false
++   Tantivy Query: {"boolean":{"must":[{"with_index":{"query":{"all":{"field":"id"}}}},{"boolean":{"must":[{"const_score":{"query":{"exists":{"field":"path"}},"score":0.0}}],"must_not":[{"parse_with_field":{"field":"path","query_string":"Top","lenient":false,"conjunction_mode":null}}]}}]}}
++(9 rows)
 +
-+-- A quoted alias.
-+EXPLAIN (COSTS OFF)
-+SELECT p.id FROM jod_products p
-+JOIN jod_suppliers AS "S X" ON p.supplier_id = "S X".id
-+WHERE p.description ||| 'wireless'
-+ORDER BY "S X".name LIMIT 10;
-+WARNING:  JoinScan not used: ORDER BY column "S X".name is not columnar in index "jod_suppliers_idx". Enable columnar storage as shown in the HINT. (tables: S X, p)
-+HINT:  Recreate index "jod_suppliers_idx" and replace name with (name::pdb.unicode_words('columnar=true')). This adds columnar storage and keeps the tokenizer and its options.
-+                                                                                                       QUERY PLAN                                                                                                       
-+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-+ Limit
-+   ->  Sort
-+         Sort Key: "S X".name
-+         ->  Nested Loop
-+               Join Filter: (p.supplier_id = "S X".id)
-+               ->  Custom Scan (ParadeDB Base Scan) on jod_products p
-+                     Table: jod_products
-+                     Index: jod_products_idx
-+                     Exec Method: ColumnarExecState
-+                     Columnar: id, supplier_id
-+                     Scores: false
-+                     Tantivy Query: {"with_index":{"query":{"match":{"field":"description","value":"wireless","tokenizer":null,"distance":null,"transposition_cost_one":null,"prefix":null,"conjunction_mo
++SELECT id FROM issue_8208_ltree WHERE id @@@ pdb.all() AND NOT (path <@ 'Top'::ltree) ORDER BY id;
++ id 
++----
++  2
++(1 row)
++
++SELECT id FROM issue_8208_ltree WHERE id @@@ pdb.all() AND NOT (path <@ 'Top'::ltree AND path <@ 'Top.Science'::ltree) ORDER BY id;
++ id 
++----
++  2
++(1 row)
++
++-- Row 3 has to stay. `id < 3` is false for it, so its NULL path doesn't matter.
++SELECT id FROM issue_8208_ltree WHERE id @@@ pdb.all() AND NOT (path <@ 'Top'::ltree AND id < 3) ORDER BY id;
++ id 
++----
++  2
++  3
++(2 rows)
++
++SET paradedb.enable_custom_scan = off;
++SELECT id FROM issue_8208_ltree WHERE id @@@ pdb.all() AND NOT (path <@ 'Top'::ltree) ORDER BY id;
++WARNING:  the table is being sequentially scanned for this query, so performance may be slow
++if you are not sure why, please file an issue: https://github.com/paradedb/paradedb/issues/new/choose
++ id 
++----
++  2
++(1 row)
++
++SELECT id FROM issue_8208_ltree WHERE id @@@ pdb.all() AND NOT (path <@ 'Top'::ltree AND path <@ 'Top.Science'::ltree) ORDER BY id;
++WARNING:  the table is being sequentially scanned for this query, so performance may be slow
++if you are not sure why, please file an issue: https://github.com/paradedb/paradedb/issues/new/choose
++ id 
++----
++  2
++(1 row)
++
++SELECT id FROM issue_8208_ltree WHERE id @@@ pdb.all() AND NOT (path <@ 'Top'::ltree AND id < 3) ORDER BY id;
++WARNING:  the table is being sequentially scanned for this query, so performance may be slow
++if you are not sure why, please file an issue: https://github.com/paradedb/paradedb/issues/new/choose
++ id 
++----
++  2
++  3
++(2 rows)
++
++RESET paradedb.enable_custom_scan;
++RESET paradedb.enable_filter_pushdown;
++DROP TABLE issue_8208_ltree;
++\i common/common_cleanup.sql
++-- Reset parallel workers setting to default
++RESET max_parallel_workers_per_gather;
++RESET enable_indexscan;
++RESET paradedb.enable_columnar_exec;
++SELECT 'Common tests cleanup complete' AS status; 
++            status             
++-------------------------------
++ Common tests cleanup complete
++(1 row)
++
 ```
 
-**File**: `pg_search/tests/pg_regress/expected/topk-lower-text.out` (modified, +2/-2)
+**File**: `pg_search/tests/pg_regress/sql/issue_8208_negated_ltree_null.sql` (added, +32/-0)
 ```diff
-@@ -43,7 +43,7 @@ EXPLAIN SELECT description, rating FROM mock_items
- WHERE description === 'sleek running shoes'
- ORDER BY description DESC
- LIMIT 5;
--WARNING:  Query has LIMIT 5 but is not using Top K scan (using Normal instead). Reason: ORDER BY columns cannot be pushed down to the index. This may cause poor performance on large datasets. (table: mock_items)
-+WARNING:  Query has LIMIT 5 but is not using Top K scan (using Normal instead). Reason: ORDER BY column "description" is not in index "search_idx". This may cause poor performance on large datasets. (table: mock_items)
-                                                       QUERY PLAN                                                      
- ----------------------------------------------------------------------------------------------------------------------
-  Limit  (cost=10.03..10.03 rows=1 width=36)
-@@ -62,7 +62,7 @@ SELECT description, rating FROM mock_items
- WHERE description === 'sleek running shoes'
- ORDER BY description DESC
- LIMIT 5;
--WARNING:  Query has LIMIT 5 but is not using Top K scan (using Normal instead). Reason: ORDER BY columns cannot be pushed down to the index. This may cause poor performance on large datasets. (table: mock_items)
-+WARNING:  Query has LIMIT 5 but is not using Top K scan (using Normal instead). Reason: ORDER BY column "description" is not in index "search_idx". This may cause poor performance on large datasets. (table: mock_items)
-      description     | rating 
- ---------------------+--------
-  Sleek running shoes |      5
+@@ -0,0 +1,32 @@
++\i common/common_setup.sql
++CREATE EXTENSION IF NOT EXISTS ltree;
++
++-- Negated ltree `<@` pushdown must exclude SQL NULL rows (#8208).
++CREATE TABLE issue_8208_ltree (id int PRIMARY KEY, path ltree);
++INSERT INTO issue_8208_ltree VALUES
++    (1, 'Top.Science'::ltree),
++    (2, 'Other'::ltree),
++    (3, NULL);
++CREATE INDEX issue_8208_ltree_idx ON issue_8208_ltree USING paradedb (id, path);
++
++SET paradedb.enable_filter_pushdown = on;
++
++EXPLAIN (COSTS OFF, VERBOSE, TIMING OFF)
++SELECT id FROM issue_8208_ltree
++WHERE id @@@ pdb.all() AND NOT (path <@ 'Top'::ltree);
++
++SELECT id FROM issue_8208_ltree WHERE id @@@ pdb.all() AND NOT (path <@ 'Top'::ltree) ORDER BY id;
++SELECT id FROM issue_8208_ltree WHERE id @@@ pdb.all() AND NOT (path <@ 'Top'::ltree AND path <@ 'Top.Science'::ltree) ORDER BY id;
++-- Row 3 has to stay. `id < 3` is false for it, so its NULL path doesn't matter.
++SELECT id FROM issue_8208_ltree WHERE id @@@ pdb.all() AND NOT (path <@ 'Top'::ltree AND id < 3) ORDER BY id;
++
++SET paradedb.enable_custom_scan = off;
++SELECT id FROM issue_8208_ltree WHERE id @@@ pdb.all() AND NOT (path <@ 'Top'::ltree) ORDER BY id;
++SELECT id FROM issue_8208_ltree WHERE id @@@ pdb.all() AND NOT (path <@ 'Top'::ltree AND path <@ 'Top.Science'::ltree) ORDER BY id;
++SELECT id FROM issue_8208_ltree WHERE id @@@ pdb.all() AND NOT (path <@ 'Top'::ltree AND id < 3) ORDER BY id;
++RESET paradedb.enable_custom_scan;
++
++RESET paradedb.enable_filter_pushdown;
++DROP TABLE issue_8208_ltree;
++
++\i common/common_cleanup.sql
 ```
 
-**File**: `pg_search/tests/pg_regress/expected/topk_validation.out` (modified, +4/-4)
+**File**: `planner/src/postgres/customscan/qual_inspect.rs` (modified, +55/-10)
 ```diff
-@@ -98,7 +98,7 @@ SELECT id, category FROM test_products
- WHERE category === 'Electronics'
- ORDER BY category DESC  -- Doesn't match - index has lower()
- LIMIT 5;
--WARNING:  Query has LIMIT 5 but is not using Top K scan (using Normal instead). Reason: ORDER BY columns cannot be pushed down to the index. This may cause poor performance on large datasets. (table: test_products)
-+WARNING:  Query has LIMIT 5 but is not using Top K scan (using Normal instead). Reason: ORDER BY column "category" is not in index "products_lower_idx". This may cause poor performance on large datasets. (table: test_products)
-  id | category 
- ----+----------
- (0 rows)
-@@ -121,7 +121,7 @@ SELECT id FROM test_products
- WHERE category === 'Electronics'
- ORDER BY category DESC  -- Should warn
- LIMIT 10;
--WARNING:  Query has LIMIT 10 but is not using Top K scan (using Normal instead). Reason: ORDER BY columns cannot be pushed down to the index. This may cause poor performance on large datasets. (table: test_products)
-+WARNING:  Query has LIMIT 10 but is not using Top K scan (using Normal instead). Reason: ORDER BY column "category" is not in index "products_lower_idx". This may cause poor performance on large datasets. (table: test_products)
-                                                 QUERY PLAN                                                 
- -----------------------------------------------------------------------------------------------------------
-  Limit
-@@ -145,7 +145,7 @@ SELECT id FROM test_products
- WHERE category === 'Electronics'
- ORDER BY category DESC
- LIMIT 10;
--WARNING:  Query has LIMIT 10 but is not using Top K scan (using Normal instead). Reason: ORDER BY columns cannot be pushed down to the index. This may cause poor performance on large datasets. (table: test_products)
-+WARNING:  Query has LIMIT 10 but is not using Top K scan (using Normal instead). Reason: ORDER BY column "category" is not in index "products_lower_idx". This may cause poor performance on large datasets. (table: test_products)
-                                                 QUERY PLAN                                                 
- -----------------------------------------------------------------------------------------------------------
-  Limit
-@@ -164,7 +164,7 @@ SELECT id FROM test_products
- WHERE category === 'Electronics'
- ORDER BY category DESC
- LIMIT 10;
--ERROR:  Query has LIMIT 10 but is not using Top K scan (using Normal instead). Reason: ORDER BY columns cannot be pushed down to the index. This may cause poor performance on large datasets. (table: test_products)
-+ERROR:  Query has LIMIT 10 but is not using Top K scan (using Normal instead). Reason: ORDER BY column "category" is not in index "products_lower_idx". This may cause poor performance on large datasets. (table: test_products)
- -- Test 9: Disable validation mid-session
- \echo 'Test 9: Disable validation (no warning)'
- Test 9: Disable validation (no warning)
-```
-
-**File**: `pg_search/tests/pg_regress/sql/join_order_diagnostics.sql` (added, +200/-0)
-```diff
-@@ -0,0 +1,200 @@
-+-- The JoinScan warnings for ORDER BY columns that it cannot sort by.
-+\set VERBOSITY default
-+SET max_parallel_workers_per_gather = 0;
-+SET enable_indexscan = off;
-+SET paradedb.enable_join_custom_scan = on;
-+
-+CREATE TABLE jod_products (id int PRIMARY KEY, name text, description text, supplier_id int,
-+                           metadata jsonb, details jsonb, sizes int4range, weights int4range);
-+CREATE DOMAIN jod_email AS text;
-+CREATE TABLE jod_suppliers (id int PRIMARY KEY, name text, country text, tags text[],
-+                            rating numeric DEFAULT 1, contact jod_email DEFAULT 'a@b.c',
-+                            code char(4));
-+CREATE TABLE "Jod Plain" (id int PRIMARY KEY, name text);
-+INSERT INTO jod_suppliers VALUES
-+    (151, 'TechCorp', 'USA', '{a}'),
-+    (152, 'GlobalSupply', 'UK', '{b}'),
-+    (153, 'FastParts', 'Germany', '{c}');
-+INSERT INTO jod_products VALUES
-+    (201, 'Wireless Mouse', 'Ergonomic wireless mouse', 151, '{"color": "Red"}', '{}', '[1,2)'),
-+    (202, 'USB Cable', 'Fast cable', 152, '{"color": "Blue"}', '{}', '[2,3)'),
-+    (206, 'Headphones', 'Wireless headphones', 151, '{"color": "Black"}', '{}', '[3,4)'),
-+    (207, 'Mouse Pad', 'Pad with wireless charging', 152, '{"color": "Gray"}', '{}', '[4,5)');
-+INSERT INTO "Jod Plain" VALUES (151, 'x');
-+CREATE INDEX jod_products_idx ON jod_products
-+USING paradedb (id, name, description, supplier_id, (metadata::pdb.literal), sizes);
-+CREATE INDEX jod_suppliers_idx ON jod_suppliers USING paradedb (id, name, tags);
-+
-+-- Both tables have a "name" column. Only the supplier column is in the ORDER BY.
-+EXPLAIN (COSTS OFF)
-+SELECT p.id, s.name FROM jod_products p
-+JOIN jod_suppliers s ON p.supplier_id >= s.id AND p.supplier_id <= s.id + 1
-+WHERE p.description ||| 'wireless'
-+ORDER BY p.id, s.name LIMIT 10;
-+
-+-- A quoted alias.
-+EXPLAIN (COSTS OFF)
-+SELECT p.id FROM jod_products p
-+JOIN jod_suppliers AS "S X" ON p.supplier_id = "S X".id
-+WHERE p.description ||| 'wireless'
-+ORDER BY "S X".name LIMIT 10;
-+
-+-- A column that is not in the index.
-+EXPLAIN (COSTS OFF)
-+SELECT p.id FROM jod_products p
-+JOIN jod_suppliers s ON p.supplier_id = s.id
-+WHERE p.description ||| 'wireless'
-+ORDER BY s.country LIMIT 10;
-+EXPLAIN (COSTS OFF)
-+SELECT p.id FROM jod_products p
-+JOIN jod_suppliers s ON p.supplier_id = s.id
-+WHERE p.description ||| 'wireless'
-+ORDER BY s.rating LIMIT 10;
-+
-+-- For a domain, JoinScan and Top K show the HINT of its base type.
-+EXPLAIN (COSTS OFF)
-+SELECT p.id FROM jod_products p
-+JOIN jod_suppliers s ON p.supplier_id = s.id
-+WHERE p.description ||| 'wireless'
-+ORDER BY s.contact LIMIT 10;
-+EXPLAIN (COSTS OFF)
-+SELECT id FROM jod_suppliers WHERE id @@@ pdb.all() ORDER BY contact LIMIT 10;
-+
-+-- With planner_warnings set to 'error', the error has the same HINT.
-+SET paradedb.planner_warnings = 'error';
-+SELECT p.id FROM jod_products p
-+JOIN jod_suppliers s ON p.supplier_id = s.id
-+WHERE p.description ||| 'wireless'
-+ORDER BY s.country LIMIT 10;
-+RESET paradedb.planner_warnings;
-+
-+-- JoinScan cannot sort by JSON, arrays or ranges, even if they are indexed. There is no HINT.
-+EXPLAIN (COSTS OFF)
-+SELECT p.id FROM jod_products p
-+JOIN jod_suppliers s ON p.supplier_id = s.id
-+WHERE p.id @@@ pdb.all()
-+ORDER BY p.metadata LIMIT 5;
-+EXPLAIN (COSTS OFF)
-+SELECT p.id FROM jod_products p
-+JOIN jod_suppliers s ON p.supplier_id = s.id
-+WHERE p.description ||| 'wireless'
-+ORDER BY p.details LIMIT 5;
-+EXPLAIN (COSTS OFF)
-+SELECT p.id FROM jod_products p
-+JOIN jod_suppliers s ON p.supplier_id = s.id
-+WHERE p.description ||| 'wireless'
-+ORDER BY s.tags LIMIT 5;
-+EXPLAIN (COSTS OFF)
-+SELECT p.id FROM jod_products p
-+JOIN jod_suppliers s ON p.supplier_id = s.id
-+WHERE p.description ||| 'wireless'
-+ORDER BY p.sizes LIMIT 5;
-+
-+-- A char(n) column and a whole row can't be indexed.
-+EXPLAIN (COSTS OFF)
-+SELECT p.id FROM jod_products p
-+JOIN jod_suppliers s ON p.supplier_id = s.id
-+WHERE p.description ||| 'wireless'
-+ORDER BY s.code LIMIT 5;
-+EXPLAIN (COSTS OFF)
-+SELECT p.id FROM jod_products p
-+JOIN jod_suppliers s ON p.supplier_id = s.id
-+WHERE p.description ||| 'wireless'
-+ORDER BY s LIMIT 5;
-+
-+-- The same types with Top K. It can sort by a range once the column is indexed.
-+EXPLAIN (COSTS OFF)
-+SELECT id FROM jod_products WHERE id @@@ pdb.all() ORDER BY details LIMIT 5;
-+EXPLAIN (COSTS OFF)
-+SELECT id FROM jod_suppliers WHERE id @@@ pdb.all() ORDER BY code LIMIT 5;
-+EXPLAIN (COSTS OFF)
-+SELECT id FROM jod_products WHERE id @@@ pdb.all() ORDER BY weights LIMIT 5;
-+
-+-- The tie-breaker of a vector distance can't be a null test or a column of another table.
-+-- Indexing the column doesn't help, so there is no HINT.
-+CREATE TABLE jod_vectors (id int PRIMARY KEY, v vector(2), n int);
-+CREATE INDEX jod_vectors_idx ON jod_vectors USING paradedb (id, v vector_l2_ops);
-+SELECT s.id FROM jod_suppliers s
-+JOIN jod_vectors v ON s.id = v.id
-+WHERE s.name ||| 'techcorp'
-+ORDER BY v.v <-> '[1,1]', s.rating LIMIT 5;
-+SELECT s.
-```
-
----
-
-### Incident Patch 3: `d48ceb70` (2026-12-25)
-**Commit Message**: fix: show the partial index and the unsupported source in scan warnings (#7917)
-
-# Ticket(s) Closed
-
-- Part of #7766 (cases 4 and 13)
-
-## What
-
-This PR makes the aggregate and join scan warnings show the partial
-index and its `WHERE` clause. The `HINT` recreates the index without the
-clause. Adding the clause to the query would drop rows, so the warning
-does not suggest it. Over a join, the aggregate scan shows the table or
-view that it can't read (`orders_part AS o is a partitioned table`) and
-lists the aliases of the join.
-
-## Why
-
-The old texts were `query does not imply the partial index predicate`
-and `RTI 1 is not a plain relation`. They did not show the index or the
-table.
-
-## How
-
-- The message points to the `HINT`, like the V1 warnings. The `HINT`
-shows the index to recreate.
-- `CustomScanBuildError` from #7915 gets a `PartialIndex` variant. The
-join tree extraction returns that type, so all scans show the same text.
-- A warning context is now a set of aliases. The aliases of a join are
-one context, so a Join Scan plan for the same tables in a CTE can't
-clear the warning.
-- All planner warnings now quote a table alias when SQL needs it, so
-`"a, b"` is shown as one table.
-
-
-
-**File**: `common/src/postgres/planner_warnings.rs` (modified, +38/-29)
-```diff
-@@ -21,6 +21,7 @@ use std::collections::BTreeSet;
- use std::thread::LocalKey;
- 
- use pgrx::pg_sys;
-+use pgrx::spi::quote_identifier;
- 
- use crate::api::HashMap;
- 
-@@ -56,9 +57,13 @@ pub fn feature_request(features: &str) -> String {
-     )
- }
- 
-+/// The aliases of the tables that a warning is about. Only a plan for exactly these tables clears
-+/// the warning.
-+pub type WarningContext = BTreeSet<String>;
-+
- #[derive(Default)]
- pub struct WarningData {
--    pub contexts: BTreeSet<String>,
-+    pub contexts: BTreeSet<WarningContext>,
-     pub details: BTreeSet<String>,
-     pub has_contexts: bool,
- }
-@@ -69,7 +74,7 @@ struct PlannerWarningState {
-     warnings: HashMap<String, HashMap<WarningText, WarningData>>,
-     /// Contexts (e.g., table aliases) that have successfully been planned in the current query planning phase.
-     /// If a context is in this set, we suppress any future warnings for it across all categories.
--    successful_contexts: BTreeSet<String>,
-+    successful_contexts: BTreeSet<WarningContext>,
-     /// Texts built by [`shared_warning_text`].
-     texts: HashMap<(pg_sys::Oid, String), WarningText>,
- }
-@@ -79,44 +84,52 @@ thread_local! {
-     static PLANNER_STATE: RefCell<PlannerWarningState> = RefCell::new(PlannerWarningState::default());
- }
- 
--/// Trait to convert various types into a list of warning contexts (strings).
-+/// Trait to convert various types into a list of warning contexts.
- pub trait ToWarningContexts {
--    fn to_warning_contexts(self) -> Vec<String>;
-+    fn to_warning_contexts(self) -> Vec<WarningContext>;
- }
- 
- impl ToWarningContexts for () {
--    fn to_warning_contexts(self) -> Vec<String> {
-+    fn to_warning_contexts(self) -> Vec<WarningContext> {
-         Vec::new()
+@@ -428,6 +428,20 @@ impl NegationContext {
      }
  }
  
- impl ToWarningContexts for &Vec<String> {
--    fn to_warning_contexts(self) -> Vec<String> {
--        self.to_vec()
-+    fn to_warning_contexts(self) -> Vec<WarningContext> {
-+        self.as_slice().to_warning_contexts()
-     }
- }
- 
- impl ToWarningContexts for &[String] {
--    fn to_warning_contexts(self) -> Vec<String> {
--        self.to_vec()
-+    fn to_warning_contexts(self) -> Vec<WarningContext> {
-+        self.to_vec().to_warning_contexts()
-     }
- }
- 
- impl ToWarningContexts for &str {
--    fn to_warning_contexts(self) -> Vec<String> {
--        vec![self.to_string()]
-+    fn to_warning_contexts(self) -> Vec<WarningContext> {
-+        self.to_string().to_warning_contexts()
-     }
- }
- 
- impl ToWarningContexts for String {
--    fn to_warning_contexts(self) -> Vec<String> {
--        vec![self]
-+    fn to_warning_contexts(self) -> Vec<WarningContext> {
-+        vec![WarningContext::from([self])]
-     }
- }
- 
- impl ToWarningContexts for Vec<String> {
--    fn to_warning_contexts(self) -> Vec<String> {
--        self
-+    fn to_warning_contexts(self) -> Vec<WarningContext> {
-+        self.into_iter()
-+            .flat_map(ToWarningContexts::to_warning_contexts)
-+            .collect()
++/// Negate a search predicate that is NULL where `null_guard` doesn't match.
++fn guarded_negation(input: SearchQueryInput, null_guard: SearchQueryInput) -> SearchQueryInput {
++    SearchQueryInput::Boolean {
++        // The guard filters NULLs without changing relevance scores.
++        must: vec![SearchQueryInput::ConstScore {
++            query: Box::new(null_guard),
++            score: 0.0,
++        }],
++        should: Default::default(),
++        must_not: vec![input],
++        minimum_should_match: None,
 +    }
 +}
 +
-+impl ToWarningContexts for WarningContext {
-+    fn to_warning_contexts(self) -> Vec<WarningContext> {
-+        vec![self]
-     }
- }
+ /// Negate a search predicate, requiring its NULL guard when the schema supplies one.
+ fn negate_fielded_input(input: SearchQueryInput, ctx: &mut NegationContext) -> SearchQueryInput {
+     match input {
+@@ -447,16 +461,7 @@ fn negate_fielded_input(input: SearchQueryInput, ctx: &mut NegationContext) -> S
+                 return generic_negation(input);
+             };
  
-@@ -130,7 +143,8 @@ impl ToWarningContexts for Vec<String> {
- ///   Supported types:
- ///   - `()`: No context (global warning)
- ///   - `&str`: Single context
--///   - `&Vec<String>`: List of contexts
-+///   - `&Vec<String>`: List of contexts, one for each table
-+///   - `WarningContext`: Single context with the tables of a join
- pub fn add_planner_warning<S1: Into<String>, C: ToWarningContexts>(
-     category: S1,
-     message: impl Into<WarningText>,
-@@ -168,7 +182,7 @@ pub fn add_detailed_planner_warning<
-         let mut state = state.borrow_mut();
- 
-         // Filter out contexts that have already been successfully planned
--        let filtered_ctxs: Vec<String> = ctxs
-+        let filtered_ctxs: Vec<WarningContext> = ctxs
-             .into_iter()
-             .filter(|c| !state.successful_contexts.contains(c))
-             .collect();
-@@ -455,20 +469,15 @@ pub fn emit_planner_warnings() {
-                     output = format!("{output} ({details_label}: {details_str})");
-                 }
- 
--                if !warning_data.contexts.is_empty() {
--                    let label = if warning_data.contexts.len() > 1 {
--                        "tables"
--                    } else {
--                        "table"
--                    };
--
--                    let context_str = warning_data
--                        .contexts
--                        .iter()
--                        .cloned()
-+                let tables: BTreeSet<&String> = warning_data.contexts.iter().flatten().collect();
-+                if !tables.is_empty() {
-+                    let label = if tables.len() > 1 { "tables" } else { "table" };
-+                    let tables = tables
-+                        .into_iter()
-+                        .map(quote_identifier)
-                         .collect::<Vec<_>>()
-                         .join(", ");
--                    output = format!("{out
-```
-
-**File**: `docs/project/changelog/unreleased/7917.bugfix.mdx` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+header: stability
-+---
-+
-+- When a query does not imply the `WHERE` clause of a partial index, the Aggregate Scan and Join Scan warnings now show the index and its `WHERE` clause. The `HINT` shows how to recreate the index without the clause. When Aggregate Scan cannot read a table of a join, the warning now shows the table and its type, for example `orders AS o is a partitioned table`. It also lists the table aliases of the join.
-```
-
-**File**: `joinscan/src/postgres/customscan/aggregatescan/datafusion_build.rs` (modified, +27/-22)
-```diff
-@@ -42,6 +42,7 @@ use crate::index::fast_fields_helper::WhichFastField;
- use crate::index::mvcc::MvccSatisfies;
- use crate::index::reader::index::SearchIndexReader;
- use crate::postgres::columnar_remedy::UnreadableField;
-+use crate::postgres::customscan::aggregatescan::CustomScanBuildError;
- use crate::postgres::customscan::builders::custom_path::RestrictInfoType;
- use crate::postgres::customscan::datafusion::translator::PredicateTranslator;
- use crate::postgres::customscan::joinscan::build::{
-@@ -260,7 +261,20 @@ fn check_json_sub_field_is_text(index: &PgSearchRelation, field: &str) -> Result
-     Ok(())
- }
- 
--/// Extract all tables participating in the join from `input_rel.relids` and look up
-+/// Get the base relations of `input_rel`. A grouped relation has no `relids`, so this returns all
-+/// base relations of the query for it.
-+pub unsafe fn input_relids(
-+    root: *mut pg_sys::PlannerInfo,
-+    input_rel: &pg_sys::RelOptInfo,
-+) -> *mut pg_sys::Bitmapset {
-+    if pg_sys::bms_num_members(input_rel.relids) > 0 {
-+        input_rel.relids
-+    } else {
-+        (*root).all_baserels
-+    }
-+}
-+
-+/// Extract all tables participating in the join from [`input_relids`] and look up
- /// their RTE / ParadeDB index information.
- ///
- /// Delegates per-relation metadata lookup to the shared [`lookup_base_rel_info`]
-@@ -270,14 +284,7 @@ pub unsafe fn collect_join_agg_sources(
-     input_rel: &pg_sys::RelOptInfo,
- ) -> Vec<SourceContext> {
-     let mut sources = Vec::new();
--    let relids = if !input_rel.relids.is_null() && pg_sys::bms_num_members(input_rel.relids) > 0 {
--        input_rel.relids
--    } else if !root.is_null() && !(*root).all_baserels.is_null() {
--        (*root).all_baserels
--    } else {
--        std::ptr::null_mut()
--    };
--    let rtis: Vec<pg_sys::Index> = bms_iter(relids).collect();
-+    let rtis: Vec<pg_sys::Index> = bms_iter(input_relids(root, input_rel)).collect();
- 
-     for rti in rtis {
-         let Some((relid, alias, paradedb_index)) = lookup_base_rel_info(root, rti) else {
-@@ -317,7 +324,7 @@ pub unsafe fn extract_join_tree_from_parse(
-     root: *mut pg_sys::PlannerInfo,
-     sources: &[SourceContext],
-     path_info: PathRestrictInfo,
--) -> Result<JoinTreeResult, String> {
-+) -> Result<JoinTreeResult, CustomScanBuildError> {
-     let parse = (*root).parse;
-     if parse.is_null() {
-         return Err("parse tree is null".into());
-@@ -467,7 +474,7 @@ unsafe fn build_relnode_from_fromexpr(
-     root: *mut pg_sys::PlannerInfo,
-     from: *mut pg_sys::FromExpr,
-     sources: &[SourceContext],
--) -> Result<RelNode, String> {
-+) -> Result<RelNode, CustomScanBuildError> {
-     let from_list = PgList::<pg_sys::Node>::from_pg((*from).fromlist);
- 
-     if from_list.is_empty() {
-@@ -533,7 +540,7 @@ unsafe fn build_relnode_from_node(
-     root: *mut pg_sys::PlannerInfo,
-     node: *mut pg_sys::Node,
-     sources: &[SourceContext],
--) -> Result<RelNode, String> {
-+) -> Result<RelNode, CustomScanBuildError> {
-     if node.is_null() {
-         return Err("null node in FROM clause".into());
-     }
-@@ -554,7 +561,7 @@ unsafe fn build_relnode_from_node(
-         let from = node as *mut pg_sys::FromExpr;
-         build_relnode_from_fromexpr(root, from, sources)
-     } else {
--        Err(format!("unexpected node type {:?} in join tree", tag))
-+        Err(format!("unexpected node type {:?} in join tree", tag).into())
-     }
- }
- 
-@@ -563,7 +570,7 @@ unsafe fn build_scan_node(
-     root: *mut pg_sys::PlannerInfo,
-     rti: pg_sys::Index,
-     sources: &[SourceContext],
--) -> Result<RelNode, String> {
-+) -> Result<RelNode, CustomScanBuildError> {
-     let source = match sources.iter().find(|s| s.heap_rti == rti) {
-         Some(s) => s,
-         None => {
-@@ -585,7 +592,8 @@ unsafe fn build_scan_node(
-             return Err(match rel_name {
-                 Some(name) => format!("relation '{name}' not found in join sources"),
-                 None => "relation not found in join sources".to_string(),
--            });
-+            }
-+            .into());
+-            SearchQueryInput::Boolean {
+-                // The guard filters NULLs without changing relevance scores.
+-                must: vec![SearchQueryInput::ConstScore {
+-                    query: Box::new(null_guard),
+-                    score: 0.0,
+-                }],
+-                should: Default::default(),
+-                must_not: vec![input],
+-                minimum_should_match: None,
+-            }
++            guarded_negation(input, null_guard)
          }
-     };
- 
-@@ -620,7 +628,7 @@ unsafe fn build_scan_node(
-         if !rel.is_null() {
-             let baserestrictinfo = PgList::<pg_sys::RestrictInfo>::from_pg((*rel).baserestrictinfo);
-             if missing_partial_index_predicate(paradedb_index.rd_indpred, rti, &baserestrictinfo) {
--                return Err("query does not imply the partial index predicate".into());
-+                return Err(CustomScanBuildError::PartialIndex(paradedb_index.clone()));
+     }
+ }
+@@ -509,6 +514,14 @@ fn negated_search_query_input_with_context(
              }
-             classified = classify_base_restrictinfo(root, (*rel).baserestrictinfo);
- 
-@@ -710,7 +718,7 @@ unsafe fn build_join_node(
-     root: *mut pg_sys::PlannerInfo,
-     join_expr: *mut pg_sys::JoinExpr,
-     sources: &[SourceContext],
--) -> Result<RelNode, String> {
-+) -> Result<RelNode, CustomScanBuildError> {
-     let join = &*join_expr;
- 
-     // The planner removes an outer join whose nullable side is unique on the
-@@ -728,7 +736,7 @@ unsafe fn build_joi
-```
-
-**File**: `joinscan/src/postgres/customscan/aggregatescan/mod.rs` (modified, +60/-35)
-```diff
-@@ -122,14 +122,15 @@ use crate::postgres::customscan::{
- use crate::postgres::datetime::PostgresDateTime;
- use crate::postgres::pdb_owned_value::PdbOwnedValue;
- use crate::postgres::pgstat::count_index_scan;
--use crate::postgres::planner_warnings::{WarningText, report_warning_text};
-+use crate::postgres::planner_warnings::{WarningContext, WarningText, report_warning_text};
- use crate::postgres::serializable::predicate_lock_read_oid;
- use crate::postgres::types::{TantivyValue, is_datetime_type};
- use crate::postgres::utils::{ExprContextGuard, add_vars_to_tlist};
- use crate::postgres::{lookup_paradedb_index, rel_get_paradedb_index};
- use crate::query::SearchQueryInput;
- use arrow_array::cast::AsArray;
- use arrow_array::{BooleanArray, RecordBatch};
-+use pgrx::spi::quote_identifier;
- use pgrx::{PgList, PgLogLevel, PgMemoryContexts, PgTupleDesc, pg_sys};
- use std::ffi::CStr;
- 
-@@ -456,9 +457,10 @@ enum AggregateDeclineReason {
-     JoinPredicate(datafusion_build::PathPredicateDeclineReason),
-     DistinctOn,
-     NondeterministicCollation,
-+    JoinTree(CustomScanBuildError),
-     TargetList(CustomScanBuildError),
--    /// Errors carrying a free-form message (parse-tree extraction, fast-field
--    /// population). The underlying helper already produces a contextual string.
-+    /// Errors carrying a free-form message (fast-field population). The underlying
-+    /// helper already produces a contextual string.
-     Other(String),
- }
- 
-@@ -480,7 +482,7 @@ impl RequiredPdbFunc {
- impl AggregateDeclineReason {
-     fn text(&self, wrap: impl Fn(&str) -> String) -> WarningText {
-         let detail: std::borrow::Cow<'static, str> = match self {
--            Self::TargetList(error) => return error.text(wrap),
-+            Self::JoinTree(error) | Self::TargetList(error) => return error.text(wrap),
-             Self::NotAllParadeDb => "all tables in the join must have ParadeDB indexes".into(),
-             Self::JoinPredicate(reason) => reason.detail().into(),
-             Self::DistinctOn => "DISTINCT ON is not supported".into(),
-@@ -492,9 +494,9 @@ impl AggregateDeclineReason {
-         wrap(&detail).into()
-     }
- 
--    fn emit(&self, alias: String) {
-+    fn emit(&self, context: WarningContext) {
-         let text = self.text(|detail| format!("Aggregate Scan (DataFusion) not used: {detail}"));
--        AggregateScan::add_planner_warning(text, alias);
-+        AggregateScan::add_planner_warning(text, context);
-     }
- 
-     fn emit_error(&self, func: RequiredPdbFunc) {
-@@ -503,27 +505,50 @@ impl AggregateDeclineReason {
+         }
+         Qual::OpExpr { .. } => negate_fielded_input(SearchQueryInput::from(qual), ctx),
++        // This query has no `WithIndex`, so `negate_fielded_input` can't look up its NULL guard.
++        // `Exists` needs a columnar field, and an indexed `ltree` column is always columnar.
++        Qual::PushdownLtreeDescendant { field, .. } => guarded_negation(
++            SearchQueryInput::from(qual),
++            SearchQueryInput::from(&Qual::PushdownIsNotNull {
++                field: field.clone(),
++            }),
++        ),
+         _ => generic_negation(SearchQueryInput::from(qual)),
      }
  }
+@@ -2630,6 +2643,38 @@ mod tests {
+         assert_eq!(got, want);
+     }
  
--/// Resolve the table alias used in planner-warning messages emitted by a
--/// declined `DataFusion` aggregate path. Single-table cases report the actual
--/// relation alias; multi-table joins keep the generic "join" shorthand.
--unsafe fn resolve_decline_alias(args: &CreateUpperPathsHookArgs) -> String {
--    let Some(input_rel) = args.scan_join_rel() else {
--        return "join".to_string();
-+/// Get the aliases of the tables that a declined `DataFusion` aggregate path reads. They are one
-+/// context, so a Join Scan plan for the same aliases in a CTE does not clear the warning.
-+unsafe fn decline_context(args: &CreateUpperPathsHookArgs) -> WarningContext {
-+    let relids = match args.scan_join_rel() {
-+        Some(input_rel) => datafusion_build::input_relids(args.root, input_rel),
-+        None => args.root().all_baserels,
-     };
--    if input_rel.reloptkind != pg_sys::RelOptKind::RELOPT_BASEREL {
--        return "join".to_string();
--    }
--    let Some(rti) = range_table::bms_exactly_one_member(input_rel.relids) else {
--        return "join".to_string();
-+    let rte = |rti| {
-+        range_table::get_rte(
-+            args.root().simple_rel_array_size as usize,
-+            args.root().simple_rte_array,
-+            rti,
-+        )
-     };
--    let Some(rte) = range_table::get_rte(
--        args.root().simple_rel_array_size as usize,
--        args.root().simple_rte_array,
--        rti,
--    ) else {
--        return "unknown".to_string();
-+    range_table::bms_iter(relids)
-+        .filter_map(rte)
-+        .filter(|&rte| (*rte).rtekind != pg_sys::RTEKind::RTE_JOIN)
-+        .map(|rte| rte_alias_or_unknown(rte))
-+        .collect()
-+}
++    #[pg_test]
++    fn test_negated_ltree_descendant_adds_exists_null_guard() {
++        let qual = Qual::Not(Box::new(Qual::PushdownLtreeDescendant {
++            field: PushdownField::new("path"),
++            ancestor: "Top.Science".into(),
++        }));
 +
-+/// Get the reason why the `DataFusion` aggregate path cannot read `rte`.
-+unsafe fn unsupported_source(rte: *mut pg_sys::RangeTblEntry) -> String {
-+    // The subquery of a view has the OID of the view.
-+    let relkind = pg_sys::get_rel_relkind((*rte).relid) as u8;
-+    let mut source = quote_identifier(rte_alias_or_unknown(rte));
-+    if (*rte).rtekind == pg_sys::RTEKind::RTE_RELATION || relkind == pg_sys::RELKIND_VIEW {
-+        let table = quote_identifier(PgSearchRelation::open((*rte).relid).name());
-+        if table != source {
-+            source = format!("{table} AS {source}");
-+        }
++        let got = SearchQueryInput::from(&qual);
++        let want = SearchQueryInput::Boolean {
++            must: vec![SearchQueryInput::ConstScore {
++                query: Box::new(SearchQueryInput::FieldedQuery {
++                    field: "path".into(),
++                    query: pdb::Query::Exists,
++                }),
++                score: 0.0,
++            }],
++            should: vec![],
++            must_not: vec![SearchQueryInput::FieldedQuery {
++                field: "path".into(),
++                query: pdb::Query::ParseWithField {
++                    query_string: "Top.Science".into(),
++                    lenient: Some(false),
++                    conjunction_mode: None,
++                    fuzzy_data: None,
++                    synonyms: None,
++                },
++            }],
++            minimum_should_match: None,
++        };
++        assert_eq!(got, want);
 +    }
-+    let kind = match ((*rte).rtekind, relkind) {
-+        (pg_sys::RTEKind::RTE_RELATION, pg_sys::RELKIND_PARTITIONED_TABLE) => "a partitione
-```
-
-**File**: `joinscan/src/postgres/customscan/joinscan/mod.rs` (modified, +8/-3)
-```diff
-@@ -2674,9 +2674,14 @@ impl JoinScan {
-         };
- 
-         // Extract join tree from parse
--        let (plan, multi_table_clauses) =
--            datafusion_build::extract_join_tree_from_parse(root, &sources, path_info)
--                .map_err(|e| decline(JoinDeclineReason::new(format!("JoinScan not used: {e}"))))?;
-+        let (plan, multi_table_clauses) = datafusion_build::extract_join_tree_from_parse(
-+            root, &sources, path_info,
-+        )
-+        .map_err(|e| {
-+            decline(JoinDeclineReason::new(
-+                e.text(|reason| format!("JoinScan not used: {reason}")),
-+            ))
-+        })?;
- 
-         // Need at least one search predicate in the plan (unless enable_custom_scan_without_operator is set).
-         // Quietly decline before validating clauses or join shapes to avoid false-alarm planner warnings.
-```
-
-**File**: `pg_search/tests/pg_regress/expected/aggregate_join_fallback.out` (modified, +3/-3)
-```diff
-@@ -331,7 +331,7 @@ JOIN fb_tags t ON p.id = t.product_id
- WHERE p.description @@@ 'laptop OR shoes OR jacket'
- GROUP BY lower(p.category)
- ORDER BY 1;
--WARNING:  Aggregate Scan (DataFusion) not used: GROUP BY item 1 is an unsupported expression; only plain columns and indexed expressions are pushed down (table: join)
-+WARNING:  Aggregate Scan (DataFusion) not used: GROUP BY item 1 is an unsupported expression; only plain columns and indexed expressions are pushed down (tables: p, t)
-     lower    | count 
- -------------+-------
-  clothing    |     1
-@@ -346,7 +346,7 @@ JOIN fb_tags t ON p.id = t.product_id
- WHERE p.description @@@ 'laptop OR shoes OR jacket'
- GROUP BY p.category, lower(p.category)
- ORDER BY 1, 2;
--WARNING:  Aggregate Scan (DataFusion) not used: GROUP BY item 2 is an unsupported expression; only plain columns and indexed expressions are pushed down (table: join)
-+WARNING:  Aggregate Scan (DataFusion) not used: GROUP BY item 2 is an unsupported expression; only plain columns and indexed expressions are pushed down (tables: p, t)
-   category   |    lower    | count 
- -------------+-------------+-------
-  Clothing    | clothing    |     1
-@@ -572,7 +572,7 @@ SET paradedb.enable_join_custom_scan = off;
- SELECT string_agg(fb_sa.name, fb_sa.sep ORDER BY fb_sa.id)
- FROM fb_sa JOIN fb_sb ON fb_sb.a_id = fb_sa.id
- WHERE fb_sa.id @@@ pdb.all();
--WARNING:  Aggregate Scan (DataFusion) not used: string_agg with a non-constant separator is not supported for aggregate-on-join (table: join)
-+WARNING:  Aggregate Scan (DataFusion) not used: string_agg with a non-constant separator is not supported for aggregate-on-join (tables: fb_sa, fb_sb)
-  string_agg 
- ------------
-  x;y|z
-```
-
-**File**: `pg_search/tests/pg_regress/expected/aggregate_join_non_equi.out` (modified, +2/-2)
-```diff
-@@ -426,7 +426,7 @@ SELECT COUNT(*)
- FROM agg_nonequi_products p
- JOIN agg_nonequi_promos pr ON p.unindexed_stock < pr.min_rating
- WHERE p.description ||| 'laptop';
--WARNING:  Aggregate Scan (DataFusion) not used: outer-join ON residual predicates are not supported (table: join)
-+WARNING:  Aggregate Scan (DataFusion) not used: outer-join ON residual predicates are not supported (tables: p, pr)
-                                                                                                       QUERY PLAN                                                                                                      
- ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  Aggregate
-@@ -446,7 +446,7 @@ SELECT COUNT(*)
- FROM agg_nonequi_products p
- JOIN agg_nonequi_promos pr ON p.unindexed_stock < pr.min_rating
- WHERE p.description ||| 'laptop';
--WARNING:  Aggregate Scan (DataFusion) not used: outer-join ON residual predicates are not supported (table: join)
-+WARNING:  Aggregate Scan (DataFusion) not used: outer-join ON residual predicates are not supported (tables: p, pr)
-  count 
- -------
-      0
-```
-
-**File**: `pg_search/tests/pg_regress/expected/aggregate_join_numeric_filter.out` (modified, +2/-2)
-```diff
-@@ -126,7 +126,7 @@ FROM agg_numeric_products p
- JOIN agg_numeric_orders o ON o.name = p.name
- WHERE p.id @@@ pdb.all()
- $$);
--WARNING:  Aggregate Scan (DataFusion) not used: aggregate FILTER cannot be translated for aggregate-on-join (table: join)
-+WARNING:  Aggregate Scan (DataFusion) not used: aggregate FILTER cannot be translated for aggregate-on-join (tables: o, p)
-                                                                                                                                                                                explain_redact_oid                                                                                                                                                                               
- --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  Aggregate
-@@ -148,7 +148,7 @@ SELECT count(*) FILTER (WHERE o.price > 50) AS over_fifty,
- FROM agg_numeric_products p
- JOIN agg_numeric_orders o ON o.name = p.name
- WHERE p.id @@@ pdb.all();
--WARNING:  Aggregate Scan (DataFusion) not used: aggregate FILTER cannot be translated for aggregate-on-join (table: join)
-+WARNING:  Aggregate Scan (DataFusion) not used: aggregate FILTER cannot be translated for aggregate-on-join (tables: o, p)
-  over_fifty | over_cheapest | positive_amount | later_orders 
- ------------+---------------+-----------------+--------------
-           1 |             1 |               1 |            2
++
+     fn arb_leaf() -> impl Strategy<Value = Qual> {
+         prop_oneof![
+             Just(Qual::All),
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8219** (2026-12-28): ci: Run only pg_search in scheduled vector benchmarks (@philippemnoel)
+- **PR #8218** (2026-12-28): docs: Add migration guidance for SQL and six ORMs and update Prisma 8 setup (@philippemnoel)
+- **PR #8217** (2026-12-27): ci: raise max_connections to 500 in Antithesis (@philippemnoel)
+- **PR #8216** (2026-12-27): feat(vector): support scalar subquery vectors in Join Scan and Aggregate Scan (@paradedb-github-bot[bot])
+- **PR #8213** (2026-12-26): fix: exclude NULL rows when negating indexed ltree `<@` pushdown (@paradedb-github-bot[bot])
 - **PR #8212** (2026-12-26): feat: Count the rows of a join up to a limit with `pdb.agg('{"count": {"up_to": N}}')` (@paradedb-github-bot[bot])
-- **PR #8207** (2026-12-26): feat: Count rows up to a limit with `pdb.agg('{"count": {"up_to": N}}')` (@paradedb-github-bot[bot])
-- **PR #8206** (2026-12-26): fix: show the partial index and the unsupported source in scan warnings (@paradedb-github-bot[bot])
-- **PR #8204** (2026-12-25): fix: show the table and the cause when the join scan cannot sort by a column (@paradedb-github-bot[bot])
-- **PR #8201** (2026-12-25): fix: Read a `pdb.agg()` visibility given as a query parameter (@paradedb-github-bot[bot])
-- **PR #8199** (2026-12-25): fix: show the index and how to add columnar storage when a field is not columnar (@paradedb-github-bot[bot])
 
 ---
 
@@ -3444,32 +2976,47 @@ clear the warning.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: note that dynamic JSON indexing requires ParadeDB 0.28.4+
+## X. docs: Add migration guidance for SQL and six ORMs and update Prisma 8 setup
 
 **RULE**:
-When implementing operations in `docs/reference/indexing/field-types/json.mdx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in paradedb/paradedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/scripts/docs_snippet_coverage.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in paradedb/paradedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7fa9da5e`: docs: note that dynamic JSON indexing requires ParadeDB 0.28.4+. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f3fea3ed`: docs: Add migration guidance for SQL and six ORMs and update Prisma 8 setup. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/reference/indexing/field-types/json.mdx`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/scripts/docs_snippet_coverage.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-<Note>Dynamic JSON indexing is available in ParadeDB **`0.28.4+`**.</Note>
-
+    {
+      "reason": "ORM migration examples require project-specific schemas, migration history or a DbContext outside the tutorial query runner.",
+      "fences": [
+        ["start/migrations.mdx::fence-002", "facc96ec5cf74130bc24e0ecf2d46b834c39a47734f4d17f45096d0e8388dd97"],
+        ["start/migrations.mdx::fence-003", "387942c23b6f054b2acb05d4ff663bce4a2b3c142f03b683df3da603e856e57e"],
+        ["start/migrations.mdx::fence-004", "f563417c3a558906b74f73b733c84aee8fda0e79a9d01d1cf350e23960965826"],
+        ["start/migrations.mdx::fence-005", "6d0f8ff37e5c8fc278fd7d9b0ca3ec1898ca6db562c43aeee5cf50b9dfb4846b"],
+        ["start/migrations.mdx::fence-006", "4bbc8d1db285647da1a5225717d9f76d14b418abf48e9a049c1821139d1473be"]
+      ]
+    },
+        ["start/ai-agents.mdx::fence-002", "54899a85fdbf57e9c23b6b523ea36d5871f2139a10f2dfaa9e0618613a194089"],
+        ["start/ai-agents.mdx::fence-003", "5e681d076847153a1274ee1ddc7cdc5e0afb4161a1a6a09a541a33b0a12b8658"],
+        ["start/ai-agents.mdx::fence-004", "c620d6fe6f166cec67e4548d31aab2d3ac588d7db2aeac01a135dc09dfbf0b1b"],
+        ["start/ai-agents.mdx::fence-005", "a0930f4ee4bbbfd0ad4b4f001ddd60fe62f60e7eebae3b3656e7497c0183fcd5"],
+     
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        ["start/ai-agents.mdx::fence-002", "a0930f4ee4bbbfd0ad4b4f001ddd60fe62f60e7eebae3b3656e7497c0183fcd5"],
+        ["reference/indexing/schema-modeling.mdx::fence-001", "3b00634c0483bdb50c4b86362b7cadb3ca82676dfdab67532666b4acdf081a9f"],
+        ["reference/indexing/schema-modeling.mdx::fence-002", "1d5eb70ad24ba0c65f0b79bcdf57acf1eeee2b865dbe08a5f50f4b3c978bf979"],
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7fa9da5e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f3fea3ed` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

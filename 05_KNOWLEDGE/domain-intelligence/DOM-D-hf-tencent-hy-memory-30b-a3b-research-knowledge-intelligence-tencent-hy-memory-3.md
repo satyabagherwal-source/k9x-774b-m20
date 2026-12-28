@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/tencent/Hy-Memory-30B-A3B",
   "source_version": "hf-tencent-hy-memory-30b-a3b",
   "license": "Open-Source",
-  "timestamp": "2026-12-25T06:49:04.934Z",
+  "timestamp": "2026-12-28T07:01:00.164Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-tencent-hy-memory-30b-a3b",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tencent/Hy-Memory-30B-A3B](https://huggingface.co/tencent/Hy-Memory-30B-A3B) (Revision: `hf-tencent`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-25T06:49:04.934Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-28T07:01:00.164Z`  
 > **Learning ID**: `learn-huggingface-tencent-hy-memory-30b-a3b`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-tencent-hy-memory-30b-a3b-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/tencent/Hy-Memory-30B-A3B](https://huggingface.co/tencent/Hy-Memory-30B-A3B))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T06:49:03.619Z  
+> **Harvest Timestamp**: 2026-12-28T07:00:58.718Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 3215 downloads | 320 likes
+- **Stars / Engagement**: 3169 downloads | 320 likes
 
 ---
 

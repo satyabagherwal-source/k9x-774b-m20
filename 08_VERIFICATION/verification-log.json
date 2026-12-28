@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261225-E9J9",
-    "timestamp": "2026-12-25T09:55:16.293Z",
-    "repository": "indexable-inc/blaze",
-    "learningId": "learn-github-indexable-inc-blaze",
-    "contentHash": "e7151f601d6ef98a5eac7f85c263e2e896fc2f9366465200e49752b1bae67586",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261225-H91V",
-    "timestamp": "2026-12-25T09:57:35.635Z",
-    "repository": "lottie-react-native/lottie-react-native",
-    "learningId": "learn-github-lottie-react-native-lottie-react-native",
-    "contentHash": "cda75a07a589987912ca24dd1432a8bfdfbc2bbe839fb243de45f2d7a89e34a4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261225-KP5L",
     "timestamp": "2026-12-25T10:00:16.473Z",
     "repository": "koderover/zadig",
@@ -7490,6 +7460,36 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "7b6be0124bced6e4cc673da1649c65482016df86455ad34fa18bbe015cebb676",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-HP7E",
+    "timestamp": "2026-12-28T07:00:59.738Z",
+    "repository": "tencent/Hy-Memory-30B-A3B",
+    "learningId": "learn-huggingface-tencent-hy-memory-30b-a3b",
+    "contentHash": "8530504f3439f180745a1f854f6443f916c68607df2a7c64ceb836de1c9ded73",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-I16E",
+    "timestamp": "2026-12-28T07:01:15.254Z",
+    "repository": "paradedb/paradedb",
+    "learningId": "learn-github-paradedb-paradedb",
+    "contentHash": "81586d8cf49f62ed7f593cf5117c4eaf8e09452e3254bba50e6be33295cb47de",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

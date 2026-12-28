@@ -22350,3 +22350,5 @@
 | `CYCLE-20261228-2B1Q` | `2026-12-28T06:49:01.550Z` | `apache/maka` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16244` | Yes (`21fb37e6...`) |
 | `CYCLE-20261228-2KVG` | `2026-12-28T06:49:14.284Z` | `databendlabs/databend` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16245` | Yes (`b82001a2...`) |
 | `CYCLE-20261228-2M72` | `2026-12-28T06:49:15.998Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16246` | Yes (`7b6be012...`) |
+| `CYCLE-20261228-HP7E` | `2026-12-28T07:00:59.738Z` | `tencent/Hy-Memory-30B-A3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tencent-hy-memory-30b-a3b-learnings.md` | Yes (`8530504f...`) |
+| `CYCLE-20261228-I16E` | `2026-12-28T07:01:15.254Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16247` | Yes (`81586d8c...`) |

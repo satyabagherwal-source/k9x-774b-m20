@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T06:49:26.331Z",
+  "last_updated": "2026-12-28T07:01:26.161Z",
   "total_records": 4920,
   "domains": {
     "A": {
@@ -10690,8 +10690,8 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zvec-ai-zvec-grep-learnings-technical-construction-intelligence-zvec-ai-zvec-gre.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "75ee58836ba431455153a52c15aba7b2a7991bab93b863aca05890ff203839a9",
-      "created_at": "2026-12-28T05:06:06.876Z"
+      "content_hash": "36926ef2dbc6dd2db626edc069d8c20599bad3a6838413d9b0c6d8372e539773",
+      "created_at": "2026-12-28T07:01:26.161Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -23016,8 +23016,8 @@
       "title": "Research & Knowledge Intelligence: tencent/Hy-Memory-30B-A3B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tencent-hy-memory-30b-a3b-research-knowledge-intelligence-tencent-hy-memory-3.md",
       "repository": "tencent/Hy-Memory-30B-A3B",
-      "content_hash": "359fdd0d1d9cbc9fc150d913da4900ff261140529f34b68049682718e77ec9c9",
-      "created_at": "2026-12-25T06:49:04.935Z"
+      "content_hash": "3f39eaa5f33999c165134626b30c783fef2eb08e5a074e60a040207f6e5ab432",
+      "created_at": "2026-12-28T07:01:00.165Z"
     },
     "DOM-H-8C16206C": {
       "record_id": "DOM-H-8C16206C",
@@ -23073,8 +23073,8 @@
       "title": "Research & Knowledge Intelligence: hf-tencent-hy-memory-30b-a3b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tencent-hy-memory-30b-a3b-learnings-research-knowledge-intelligence-hf-tencen.md",
       "repository": "hf-tencent-hy-memory-30b-a3b-learnings",
-      "content_hash": "f5bfcdbab68b4578fb94812fdc51ab9d1f867229bcc7ae1e4b45a5b97473542b",
-      "created_at": "2026-12-25T06:49:18.566Z"
+      "content_hash": "800a1f62e989dc1fc8f432900cd1841ea182ea7bfe2291d82e9d9591a5fd99b1",
+      "created_at": "2026-12-28T07:01:20.052Z"
     },
     "domain_intelligence-architecture-intelligence-clementtsang-bottom-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-clementtsang-bottom-core-invariants",
@@ -23736,8 +23736,8 @@
       "title": "Architecture Intelligence: paradedb/paradedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-paradedb-paradedb-architecture-intelligence-paradedb-paradedb-core-invariants.md",
       "repository": "paradedb/paradedb",
-      "content_hash": "b87fd5e576c8ba0ba32d49d6e690b9934ee5fbf348f940c7bcccb04a81d16250",
-      "created_at": "2026-12-26T18:23:41.836Z"
+      "content_hash": "52a2c43ad6b669670479b6277e738779b8d58a47225e3ee2c5be03e7528d43c3",
+      "created_at": "2026-12-28T07:01:16.009Z"
     },
     "DOM-D-53AB726C": {
       "record_id": "DOM-D-53AB726C",
@@ -27508,8 +27508,8 @@
       "title": "Architecture Intelligence: paradedb-paradedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-paradedb-paradedb-learnings-architecture-intelligence-paradedb-paradedb-learning.md",
       "repository": "paradedb-paradedb-learnings",
-      "content_hash": "486237bb155058de12f0cbbdf4a3e658bfef654799b06e839167793b130a4f5b",
-      "created_at": "2026-12-26T18:23:50.457Z"
+      "content_hash": "8794608981b91b1b6ff098557cb40f38ff6c9f615afb4230d5b516de55eceaf7",
+      "created_at": "2026-12-28T07:01:23.575Z"
     },
     "domain_intelligence-technical-construction-intelligence-cachix-devenv-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-cachix-devenv-core-invariants",

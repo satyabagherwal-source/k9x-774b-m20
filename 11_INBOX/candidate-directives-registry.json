@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T06:49:25.835Z",
+  "last_updated": "2026-12-28T07:01:25.727Z",
   "directives": [
     {
       "id": "CD-001",
@@ -196664,11 +196664,11 @@
       "domain_letter": "I"
     },
     {
-      "id": "CD-DY6Y",
+      "id": "CD-I99A",
       "directive_title": "daemon): build watcher index requests from file changes",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-DY6Y-daemon-build-watcher-index-requests-from-file-changes.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-I99A-daemon-build-watcher-index-requests-from-file-changes.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-28",
@@ -198029,6 +198029,37 @@
       "source_repo": "databendlabs-databend",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-A76212-ci-build-stop-repeating-link-and-c-c-wor.md",
+      "staged_date": "2026-12-28"
+    },
+    {
+      "id": "CD-I1H7",
+      "directive_title": "Add migration guidance for SQL and six ORMs and update Prisma 8 setup",
+      "source_repo": "paradedb/paradedb",
+      "source_commit": "abb790ca",
+      "staged_file": "11_INBOX/candidate-directives/CD-I1H7-add-migration-guidance-for-sql-and-six-orms-and-update-prisma-8-setup.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-28",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-I7B5",
+      "directive_title": "docs: Add migration guidance for SQL and six ORMs and update Prisma 8 setup",
+      "source_repo": "paradedb-paradedb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-I7B5-docs-add-migration-guidance-for-sql-and-six-orms-and-update-prisma-8-setup.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-28",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-198798",
+      "directive_title": "daemon): build watcher index requests from file changes",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-198798-daemon-build-watcher-index-requests-from.md",
       "staged_date": "2026-12-28"
     }
   ]
