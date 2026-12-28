@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261226-DHJV",
-    "timestamp": "2026-12-26T00:50:27.739Z",
-    "repository": "ClementTsang/bottom",
-    "learningId": "learn-github-clementtsang-bottom",
-    "contentHash": "cd17f953c6d376d082d80a6954bc846178bb2d1978e4e08d1aa560294577724a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261226-DSNU",
-    "timestamp": "2026-12-26T00:50:42.138Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "9b6fa7d2e7d6ba9ad04ba28bc82f347a77236d4d0715abe43aba823955639012",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261226-V6C7",
     "timestamp": "2026-12-26T01:04:13.015Z",
     "repository": "juicedata/juicefs",
@@ -7492,6 +7462,36 @@
     "contentHash": "9badb60f5adf3658487c46915ac4aa9e9b6bdd12f69019de50386cb71bb329dd",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-JV7V",
+    "timestamp": "2026-12-28T22:54:27.787Z",
+    "repository": "Orange-OpenSource/hurl",
+    "learningId": "learn-github-orange-opensource-hurl",
+    "contentHash": "227c09080d09a351aef2e4ab851ec3864094981bcc27a272cb4af6d779b04078",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-K4KQ",
+    "timestamp": "2026-12-28T22:54:39.914Z",
+    "repository": "sfu-db/connector-x",
+    "learningId": "learn-github-sfu-db-connector-x",
+    "contentHash": "cda3ae7835b657cd946ee6597adada308dc92a735d93652fc82deba97816fb43",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

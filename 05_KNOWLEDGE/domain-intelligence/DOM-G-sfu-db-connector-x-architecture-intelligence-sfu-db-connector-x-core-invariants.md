@@ -4,24 +4,24 @@
 {
   "source_repository": "sfu-db/connector-x",
   "source_url": "https://github.com/sfu-db/connector-x",
-  "source_version": "244f14fd",
+  "source_version": "f877c145",
   "license": "MIT",
-  "timestamp": "2026-12-24T11:20:07.880Z",
+  "timestamp": "2026-12-28T22:54:40.404Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-sfu-db-connector-x",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [sfu-db/connector-x](https://github.com/sfu-db/connector-x) (Revision: `244f14fd`).  
-> **License**: MIT | **Timestamp**: `2026-12-24T11:20:07.880Z`  
+> **Provenance**: Harvested from [sfu-db/connector-x](https://github.com/sfu-db/connector-x) (Revision: `f877c145`).  
+> **License**: MIT | **Timestamp**: `2026-12-28T22:54:40.404Z`  
 > **Learning ID**: `learn-github-sfu-db-connector-x`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 58%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from sfu-db/connector-x:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sfu-db/connector-x](https://github.com/sfu-db/connector-x))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T11:20:05.568Z  
+> **Harvest Timestamp**: 2026-12-28T22:54:38.432Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Fastest library to load data from DB to DataFrames in Rust and Python
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2672 stars
+- **Stars / Engagement**: 2675 stars
 
 ---
 
@@ -1288,180 +1288,98 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7cb2f3a7` (2026-12-23)
-**Commit Message**: test(mssql): make the sequential GUID test data deterministic
+### Incident Patch 1: `f877c145` (2026-12-28)
+**Commit Message**: 0.4.7
 
-NEWSEQUENTIALID() changes its step with the clock, sometimes in the middle of
-an INSERT, so test_mssql_partition_on_guid_is_balanced failed now and then.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `connectorx-python/connectorx/tests/test_mssql.py` (modified, +1/-1)
+**File**: `Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -867,7 +867,7 @@ def test_mssql_encoding_errors_rejects_unknown_values(mssql_url: str) -> None:
-         read_sql(_with_encoding_errors(mssql_url, "ignore"), "SELECT 1 AS x")
+@@ -1901,7 +1901,7 @@ dependencies = [
  
+ [[package]]
+ name = "connectorx"
+-version = "0.4.6"
++version = "0.4.7"
+ dependencies = [
+  "anyhow",
+  "arrow",
+@@ -1972,7 +1972,7 @@ dependencies = [
  
--# The GUID tables hold 1000 NEWID() and 300 NEWSEQUENTIALID() values, and the row with id 0
-+# The GUID tables hold 1000 NEWID() and 300 sequential values, and the row with id 0
- # has a NULL GUID: partitioned reads leave it out, as for NULLs in integer partition columns.
- # pandas with partition_num=1 is left out until #1277 is fixed: it returns a zeroed row for each
- # NULL partition key, for integer columns too.
+ [[package]]
+ name = "connectorx-cpp"
+-version = "0.4.7-alpha.1"
++version = "0.4.7"
+ dependencies = [
+  "arrow",
+  "connectorx",
 ```
 
-**File**: `connectorx/tests/test_mssql.rs` (modified, +1/-1)
+**File**: `connectorx-cpp/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -725,7 +725,7 @@ fn test_mssql_guid_partition() {
-             let sizes = partition_sizes(&dburl, &queries);
-             assert_eq!(sizes.iter().sum::<usize>(), rows as usize, "{table}/{num}");
-             eprintln!("{table} partition_num={num}: {sizes:?}");
--            // Random GUIDs (NEWID) and sequential ones from one batch (NEWSEQUENTIALID) both
-+            // Random GUIDs (NEWID) and sequential ones with a fixed step both
-             // spread evenly over their key range.
-             let even = rows as usize / num;
-             for size in sizes {
-```
-
-**File**: `docs/databases/mssql.md` (modified, +3/-4)
-```diff
-@@ -164,10 +164,9 @@ SQL Server does not sort GUIDs the way they read. For
- first, then `b8 b9`, then `b7 b6`, `b5 b4` and `b3 b2 b1 b0`, bytes compared unsigned.
- ConnectorX reads `MIN` and `MAX` of the column, splits that range into `partition_num` equal
- ranges in this order, and reads each with `'<guid>' <= col AND col < '<guid>'`. Random
--(`NEWID()`) GUIDs spread evenly over the partitions, and so do sequential
--(`NEWSEQUENTIALID()`) ones generated since the server's machine last started. After a
--restart the sequence can start again from a lower value, so sequential GUIDs from several
--runs can leave some partitions larger than others. To skip the `MIN`/`MAX` query, give the range as two GUID strings, both included:
-+(`NEWID()`) GUIDs spread evenly over the partitions. Sequential (`NEWSEQUENTIALID()`) ones usually do so
-+too, but the gaps between them vary, and after a restart of the server's machine the sequence
-+can start again from a lower value, so some partitions can be larger than others. To skip the `MIN`/`MAX` query, give the range as two GUID strings, both included:
- `partition_range=("<min guid>", "<max guid>")`. As with numeric columns, rows whose partition
- column is NULL are not read.
+@@ -1,6 +1,6 @@
+ [package]
+ name = "connectorx-cpp"
+-version = "0.4.7-alpha.1"
++version = "0.4.7"
+ edition = "2021"
+ license = "MIT"
  
 ```
 
-**File**: `scripts/mssql.sql` (modified, +7/-4)
+**File**: `connectorx-python/Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -95,10 +95,13 @@ FROM sys.all_objects a CROSS JOIN sys.all_objects b;
- INSERT INTO test_guid_random VALUES (0, NULL);
+@@ -1554,7 +1554,7 @@ dependencies = [
  
- DROP TABLE IF EXISTS test_guid_seq;
--CREATE TABLE test_guid_seq(id INT NOT NULL, g UNIQUEIDENTIFIER NULL DEFAULT NEWSEQUENTIALID());
--INSERT INTO test_guid_seq(id)
--SELECT TOP (300) ROW_NUMBER() OVER (ORDER BY (SELECT NULL))
--FROM sys.all_objects a CROSS JOIN sys.all_objects b;
-+CREATE TABLE test_guid_seq(id INT NOT NULL, g UNIQUEIDENTIFIER NULL);
-+-- Like NEWSEQUENTIALID(), but with a fixed step: the server's depends on the clock and can change
-+-- in the middle of an INSERT, which makes the sizes of the partitions random.
-+INSERT INTO test_guid_seq(id, g)
-+SELECT id, CAST(CAST(0x3E430CAF + 6 * id AS BINARY(4)) + 0x6BF31014834B00CB2164D757 AS UNIQUEIDENTIFIER)
-+FROM (SELECT TOP (300) CAST(ROW_NUMBER() OVER (ORDER BY (SELECT NULL)) AS INT) AS id
-+      FROM sys.all_objects a CROSS JOIN sys.all_objects b) AS n;
- INSERT INTO test_guid_seq(id, g) VALUES (0, NULL);
+ [[package]]
+ name = "connectorx"
+-version = "0.4.6"
++version = "0.4.7"
+ dependencies = [
+  "anyhow",
+  "arrow",
+@@ -1618,7 +1618,7 @@ dependencies = [
  
- CREATE FUNCTION increment(@val int)  
+ [[package]]
+ name = "connectorx-python"
+-version = "0.4.7-alpha.1"
++version = "0.4.7"
+ dependencies = [
+  "anyhow",
+  "arrow",
 ```
 
----
-
-### Incident Patch 2: `244f14fd` (2026-12-24)
-**Commit Message**: Merge pull request #1284 from basil-k-aji-dev/fix/redshift-explicit-protocol
-
-fix: rewrite redshift:// URLs when a protocol is given
-
-**File**: `connectorx-python/connectorx/__init__.py` (modified, +5/-3)
+**File**: `connectorx-python/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -68,12 +68,14 @@
- def rewrite_conn(
-     conn: str | ConnectionUrl, protocol: Protocol | None = None
- ) -> tuple[str, Protocol]:
-+    backend, connection_details = conn.split(":", 1) if conn else ("", "")
-+    is_redshift = "redshift" in backend and "-iam" not in backend
-+    if is_redshift:
-+        conn = f"postgresql:{connection_details}"
-     if not protocol:
-         # note: redshift/clickhouse are not compatible with the 'binary' protocol, and use other database
-         # drivers to connect. set a compatible protocol and masquerade as the appropriate backend.
--        backend, connection_details = conn.split(":", 1) if conn else ("", "")
--        if "redshift" in backend and "-iam" not in backend:
--            conn = f"postgresql:{connection_details}"
-+        if is_redshift:
-             protocol = "cursor"
-         elif backend.split("+")[0] == "vertica":
-             # Vertica speaks the PostgreSQL protocol, but only 'simple' can read its results.
+@@ -2,7 +2,7 @@
+ authors = ["Weiyuan Wu <youngw@sfu.ca>"]
+ edition = "2021"
+ name = "connectorx-python"
+-version = "0.4.7-alpha.1"
++version = "0.4.7"
+ license = "MIT"
+ readme = "README.md"
+ 
 ```
 
-**File**: `connectorx-python/connectorx/tests/test_redshift.py` (modified, +7/-1)
+**File**: `connectorx/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -5,7 +5,7 @@
- import pytest
- from pandas.testing import assert_frame_equal
+@@ -7,7 +7,7 @@ license = "MIT"
+ name = "connectorx"
+ readme = "../README.md"
+ repository = "https://github.com/sfu-db/connector-x"
+-version = "0.4.6"
++version = "0.4.7"
  
--from .. import read_sql, ConnectionUrl
-+from .. import read_sql, rewrite_conn, ConnectionUrl
- from . import STR_DTYPE
- 
- 
-@@ -143,3 +143,9 @@ def test_read_sql_on_utf8(redshift_url: str) -> None:
- )
- def test_connection_url(redshift_url: str) -> None:
-     test_read_sql_on_utf8(ConnectionUrl(redshift_url))
-+
-+
-+@pytest.mark.parametrize("protocol", [None, "cursor"])
-+def test_redshift_url_is_read_as_postgres(protocol: str | None) -> None:
-+    conn, _ = rewrite_conn("redshift://u:p@h:5439/db", protocol)
-+    assert conn == "postgresql://u:p@h:5439/db"
-```
-
----
-
-### Incident Patch 3: `6b7bb922` (2026-12-24)
-**Commit Message**: Merge pull request #1286 from basil-k-aji-dev/fix/semicolon-trailing-whitespace
-
-fix: strip a trailing semicolon followed by whitespace
-
-**File**: `connectorx-python/connectorx/__init__.py` (modified, +1/-0)
-```diff
-@@ -754,6 +754,7 @@ def remove_ending_semicolon(query: str) -> str:
-       SQL query
- 
-     """
-+    query = query.rstrip()
-     if query.endswith(";"):
-         query = query[:-1]
-     return query
-```
-
-**File**: `connectorx-python/connectorx/tests/test_postgres.py` (modified, +11/-0)
-```diff
-@@ -1066,6 +1066,17 @@ def test_postgres_semicolon_support_str_query(postgres_url: str) -> None:
-     assert_frame_equal(df, expected, check_names=True)
- 
- 
-+def test_postgres_semicolon_with_trailing_whitespace(postgres_url: str) -> None:
-+    query = "SELECT test_name FROM test_types;\n"
-+    df = read_sql(postgres_url, query)
-+    expected = pd.DataFrame(
-+        data={
-+            "test_name": pd.Series(["0", "21", "someName", "101203203-1212323-22131235", None], dtype=STR_DTYPE),
-+        },
-+    )
-+    assert_frame_equal(df, expected, check_names=True)
-+
-+
- def test_postgres_semicolon_list_queries(postgres_url: str) -> None:
-     queries = [
-         "SELECT * FROM test_table WHERE test_int < 2;",
+ [dependencies]
+ anyhow = "1"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1286** (2026-12-24): fix: strip a trailing semicolon followed by whitespace (@basil-k-aji-dev)
-- **PR #1284** (2026-12-24): fix: rewrite redshift:// URLs when a protocol is given (@basil-k-aji-dev)
-- **PR #1282** (2026-12-23): feat: query parameters (@tschm)
-- **PR #1281** (2026-12-23): feat(postgres): read interval columns (@tschm)
-- **PR #1280** (2026-12-23): fix(mssql): count and partition UNION ALL and OPTION (...) queries (@tschm)
-- **PR #1278** (2026-12-22): fix: count each partition, so pandas never returns zero rows for NULL… (@tschm)
+- **PR #1309** (2026-12-26): refactor(arrowstream): make the stream generic over its error type (@tschm)
+- **PR #1308** (2026-12-26): build(mysql): drop the direct mysql_common dependency (@tschm)
+- **PR #1307** (closed): build(rust): Bump mysql_common in / (@dependabot[bot])
+- **PR #1306** (2026-12-26): build(rust): Bump scheduled-thread-pool in / (@dependabot[bot])
+- **PR #1305** (closed): build(rust): Bump mysql_common in / (@dependabot[bot])
+- **PR #1304** (2026-12-26): build(rust): Bump bytes in / (@dependabot[bot])
 
 ---
 
@@ -1481,31 +1399,33 @@ fix: strip a trailing semicolon followed by whitespace
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test(mssql): make the sequential GUID test data deterministic
+## X. Empirical Invariant Guard in Cargo.lock
 
 **RULE**:
-When implementing operations in `connectorx-python/connectorx/tests/test_mssql.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sfu-db/connector-x. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sfu-db/connector-x. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7cb2f3a7`: test(mssql): make the sequential GUID test data deterministic. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f877c145`: 0.4.7. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `connectorx-python/connectorx/tests/test_mssql.py`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# The GUID tables hold 1000 NEWID() and 300 sequential values, and the row with id 0
+version = "0.4.7"
+version = "0.4.7"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-# The GUID tables hold 1000 NEWID() and 300 NEWSEQUENTIALID() values, and the row with id 0
+version = "0.4.6"
+version = "0.4.7-alpha.1"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7cb2f3a7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f877c145` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

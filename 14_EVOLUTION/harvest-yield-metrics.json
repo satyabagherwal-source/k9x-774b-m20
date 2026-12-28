@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T22:39:26.495Z",
-  "total_cycles_completed": 21058,
-  "total_learnings_persisted": 21058,
-  "total_rules_promoted": 17660,
+  "last_updated": "2026-12-28T22:54:39.928Z",
+  "total_cycles_completed": 21060,
+  "total_learnings_persisted": 21060,
+  "total_rules_promoted": 17662,
   "history": [
-    {
-      "timestamp": "2026-12-27T20:02:50.287Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-27T20:17:46.222Z",
-      "repository": "autotrust/GEV-26B-Decide",
-      "learningId": "learn-huggingface-autotrust-gev-26b-decide",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-27T20:17:48.306Z",
       "repository": "restatedev/restate",
@@ -1403,6 +1389,20 @@
       "repository": "raghav453/multilipi-hreflang-generator",
       "learningId": "learn-github-raghav453-multilipi-hreflang-generator",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T22:54:27.801Z",
+      "repository": "Orange-OpenSource/hurl",
+      "learningId": "learn-github-orange-opensource-hurl",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T22:54:39.928Z",
+      "repository": "sfu-db/connector-x",
+      "learningId": "learn-github-sfu-db-connector-x",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T22:40:15.362Z",
+  "last_updated": "2026-12-28T22:54:54.620Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-28T20:17:49.763Z",
@@ -8,7 +8,7 @@
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2026-12-28T22:40:12.163Z",
+      "processed_at": "2026-12-28T22:54:50.918Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -568,7 +568,7 @@
       "staged_for_review": 1
     },
     "orange-opensource-hurl-learnings.md": {
-      "processed_at": "2026-12-26T21:34:32.159Z",
+      "processed_at": "2026-12-28T22:54:44.698Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3088,7 +3088,7 @@
       "staged_for_review": 0
     },
     "sfu-db-connector-x-learnings.md": {
-      "processed_at": "2026-12-27T06:37:45.765Z",
+      "processed_at": "2026-12-28T22:54:48.510Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5453,7 +5453,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 14454,
+  "total_dossiers_evaluated": 14457,
   "total_canonical_promoted": 1258,
-  "total_staged_for_review": 10685
+  "total_staged_for_review": 10688
 }

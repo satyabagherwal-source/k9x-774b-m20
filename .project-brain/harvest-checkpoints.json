@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-28T22:39:26.499Z",
+  "last_updated": "2026-12-28T22:54:39.932Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5721,14 +5721,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-orange-opensource-hurl",
-      "content_hash": "2049a5e11e2b840b3104a9ae28d1f85a462525ecfc4c7c7642a964b6c39cad29",
-      "verified_at": "2026-12-26T21:34:24.128Z",
+      "content_hash": "227c09080d09a351aef2e4ab851ec3864094981bcc27a272cb4af6d779b04078",
+      "verified_at": "2026-12-28T22:54:27.805Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T21:34:24.128Z"
+      "last_updated": "2026-12-28T22:54:27.805Z"
     },
     "gregberge/svgr": {
       "repository": "gregberge/svgr",
@@ -7131,14 +7131,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sfu-db-connector-x",
-      "content_hash": "741b5543ceb86f6f8e2e9c254dc1c447e851418e2c6f8db2b252e7d85d441c02",
-      "verified_at": "2026-12-27T06:37:40.005Z",
+      "content_hash": "cda3ae7835b657cd946ee6597adada308dc92a735d93652fc82deba97816fb43",
+      "verified_at": "2026-12-28T22:54:39.932Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T06:37:40.005Z"
+      "last_updated": "2026-12-28T22:54:39.932Z"
     },
     "stenciljs/core": {
       "repository": "stenciljs/core",

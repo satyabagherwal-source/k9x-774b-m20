@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T22:40:13.954Z",
+  "last_updated": "2026-12-28T22:54:52.750Z",
   "directives": [
     {
       "id": "CD-001",
@@ -1687,11 +1687,11 @@
       "learning_id": "learn-github-svenstaro-miniserve"
     },
     {
-      "id": "CD-ZNPZ",
+      "id": "CD-KBXR",
       "directive_title": "Empirical Invariant Guard in Cargo.lock",
-      "source_repo": "unhappychoice-gitlogue-learnings",
+      "source_repo": "sfu-db-connector-x-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-ZNPZ-empirical-invariant-guard-in-cargo-lock.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-KBXR-empirical-invariant-guard-in-cargo-lock.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-28",
@@ -43212,14 +43212,14 @@
       "staged_date": "2026-11-21"
     },
     {
-      "id": "CD-VBTS",
+      "id": "CD-KA1T",
       "directive_title": "Update crates",
       "source_repo": "orange-opensource-hurl-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-VBTS-update-crates.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-KA1T-update-crates.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-26",
+      "date_staged": "2026-12-28",
       "domain_letter": "G"
     },
     {
@@ -196664,11 +196664,11 @@
       "domain_letter": "I"
     },
     {
-      "id": "CD-1KE9",
+      "id": "CD-KEH9",
       "directive_title": "daemon): build watcher index requests from file changes",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-1KE9-daemon-build-watcher-index-requests-from-file-changes.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-KEH9-daemon-build-watcher-index-requests-from-file-changes.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-28",
@@ -200240,6 +200240,33 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-382C70-daemon-build-watcher-index-requests-from.md",
+      "staged_date": "2026-12-28"
+    },
+    {
+      "id": "CD-REV-BE7956",
+      "directive_title": "Update crates",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "orange-opensource-hurl",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-BE7956-update-crates.md",
+      "staged_date": "2026-12-28"
+    },
+    {
+      "id": "CD-REV-CCDF5C",
+      "directive_title": "Empirical Invariant Guard in Cargo.lock",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "sfu-db-connector-x",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-CCDF5C-empirical-invariant-guard-in-cargo-lock.md",
+      "staged_date": "2026-12-28"
+    },
+    {
+      "id": "CD-REV-D40AB0",
+      "directive_title": "daemon): build watcher index requests from file changes",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D40AB0-daemon-build-watcher-index-requests-from.md",
       "staged_date": "2026-12-28"
     }
   ]

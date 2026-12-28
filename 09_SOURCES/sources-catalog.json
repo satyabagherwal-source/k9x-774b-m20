@@ -3733,10 +3733,10 @@
     "repository": "Orange-OpenSource/hurl",
     "platform": "github",
     "sourceUrl": "https://github.com/Orange-OpenSource/hurl",
-    "sourceVersion": "60520321",
+    "sourceVersion": "1ad9d8ec",
     "license": "Apache-2.0",
-    "contentHash": "2049a5e11e2b840b3104a9ae28d1f85a462525ecfc4c7c7642a964b6c39cad29",
-    "lastHarvestedAt": "2026-12-26T21:34:24.118Z",
+    "contentHash": "227c09080d09a351aef2e4ab851ec3864094981bcc27a272cb4af6d779b04078",
+    "lastHarvestedAt": "2026-12-28T22:54:27.793Z",
     "learningId": "learn-github-orange-opensource-hurl"
   },
   "gregberge-svgr": {
@@ -4673,10 +4673,10 @@
     "repository": "sfu-db/connector-x",
     "platform": "github",
     "sourceUrl": "https://github.com/sfu-db/connector-x",
-    "sourceVersion": "fc97bc10",
+    "sourceVersion": "f877c145",
     "license": "MIT",
-    "contentHash": "741b5543ceb86f6f8e2e9c254dc1c447e851418e2c6f8db2b252e7d85d441c02",
-    "lastHarvestedAt": "2026-12-27T06:37:39.995Z",
+    "contentHash": "cda3ae7835b657cd946ee6597adada308dc92a735d93652fc82deba97816fb43",
+    "lastHarvestedAt": "2026-12-28T22:54:39.920Z",
     "learningId": "learn-github-sfu-db-connector-x"
   },
   "stenciljs-core": {

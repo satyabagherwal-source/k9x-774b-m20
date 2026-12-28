@@ -22485,3 +22485,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-sand-ai-magi-2` | `https://huggingface.co/sand-ai/MAGI-2` | `hf-sand-ai` | Multi-dimensional audit evidence | 2026-12-28T22:39:20.720Z |
 | `learn-github-raghav453-multilipi-hreflang-generator` | `https://github.com/raghav453/multilipi-hreflang-generator` | `74785077` | Multi-dimensional audit evidence | 2026-12-28T22:39:26.375Z |
 | `learn-dom-d-e859ef01` | `project://hf-sand-ai-magi-2` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-sand-ai-magi-2-learnings.md` | 2026-12-28T22:40:05.948Z |
+| `learn-github-orange-opensource-hurl` | `https://github.com/Orange-OpenSource/hurl` | `1ad9d8ec` | Multi-dimensional audit evidence | 2026-12-28T22:54:27.793Z |
+| `learn-github-sfu-db-connector-x` | `https://github.com/sfu-db/connector-x` | `f877c145` | Multi-dimensional audit evidence | 2026-12-28T22:54:39.920Z |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-28T22:40:15.041Z",
+  "last_updated": "2026-12-28T22:54:54.178Z",
   "total_verified_learnings": 9437,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -109509,13 +109509,13 @@
       "rule_number": 7098,
       "title": "Update crates",
       "source_url": "https://github.com/Orange-OpenSource/hurl",
-      "source_version": "9adf0f92",
+      "source_version": "1ad9d8ec",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-26T00:08:08.088Z"
+      "verified_at": "2026-12-28T22:54:27.238Z"
     },
     "rule-7099": {
       "learning_id": "rule-7099",
@@ -112071,9 +112071,9 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "3ff9c3bf2740c42c4f3d2c6b8db507605e1c1168206903fe513df1617af06ab6",
+      "content_hash": "b0e1fae9ae9131eaa33d327be2003bf48a9d67aad3da631e4ebd17dc34198f68",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T22:40:14.364Z"
+      "persisted_at": "2026-12-28T22:54:53.285Z"
     },
     "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona",
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "1579ca05cb336c505b4f43e0eebb3b661c8796c4ee42f661c7feb3c37c46a670",
+      "content_hash": "2f19f71d2a1769575c7edbd964fa4235421b31b42c04b864eccfdb1dcf58e600",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T22:40:14.721Z"
+      "persisted_at": "2026-12-28T22:54:53.713Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "d46aa4a6211eaa4cdd1c6deeaef8d94d7f7c5c6be6f726bedcd96ad7092d7147",
+      "content_hash": "ec49d9b389933d316d2a8b2d42ade7fc3c426382b9389a232ac4d7254929e5c9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T22:40:15.041Z"
+      "persisted_at": "2026-12-28T22:54:54.178Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -218823,26 +218823,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 8012,
       "title": "Empirical Invariant Guard in Cargo.lock",
-      "source_url": "https://github.com/unhappychoice/gitlogue",
-      "source_version": "ee60cdbd",
+      "source_url": "https://github.com/sfu-db/connector-x",
+      "source_version": "f877c145",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-28T19:50:30.690Z"
+      "verified_at": "2026-12-28T22:54:39.427Z"
     },
     "candidate_directive-empirical-invariant-guard-in-cargo-lock": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-cargo-lock",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-ZNPZ-empirical-invariant-guard-in-cargo-lock.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-KBXR-empirical-invariant-guard-in-cargo-lock.md",
       "title": "Empirical Invariant Guard in Cargo.lock",
-      "repository": "unhappychoice-gitlogue-learnings",
+      "repository": "sfu-db-connector-x-learnings",
       "source_version": "HEAD",
-      "content_hash": "b31b9500446b5c5eb56ba58644b90d34e51f5788e9fff218450d3185419b808e",
+      "content_hash": "f2fea223bd7e49125d5146ba30fb058010e65ed20ac4524bf1aaaefb2b28e5cb",
       "domain_letter": "D",
-      "persisted_at": "2026-12-28T19:50:47.256Z"
+      "persisted_at": "2026-12-28T22:54:49.455Z"
     },
     "learn-github-langchain4j-langchain4j": {
       "learning_id": "learn-github-langchain4j-langchain4j",
@@ -263793,8 +263793,8 @@
       "slug": "orange-opensource-hurl",
       "platform": "github",
       "source_url": "https://github.com/Orange-OpenSource/hurl",
-      "source_version": "60520321",
-      "content_hash": "2049a5e11e2b840b3104a9ae28d1f85a462525ecfc4c7c7642a964b6c39cad29",
+      "source_version": "1ad9d8ec",
+      "content_hash": "227c09080d09a351aef2e4ab851ec3864094981bcc27a272cb4af6d779b04078",
       "dossier_path": "07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md",
       "promoted_rules": [
@@ -263919,7 +263919,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-26T21:34:23.609Z",
+      "verified_at": "2026-12-28T22:54:27.238Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -263973,10 +263973,10 @@
       "relative_path": "08_VERIFICATION/orange-opensource-hurl-verification-protocol-empirical-defect-shield-for-orange-.md",
       "title": "Verification Protocol: Empirical Defect Shield for Orange-OpenSource/hurl",
       "repository": "Orange-OpenSource/hurl",
-      "source_version": "60520321",
-      "content_hash": "c4a9f9610382a8c07d9107ce7d2fc07c7c9324002479564c014feb5d374e0212",
+      "source_version": "1ad9d8ec",
+      "content_hash": "182f9f622f3697cb5fc1be8b15802bfe41143fe4c506f32e91d96e7f965df0dc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T21:34:25.232Z"
+      "persisted_at": "2026-12-28T22:54:29.284Z"
     },
     "domain_intelligence-technical-construction-intelligence-orange-opensource-hurl-learnings-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-orange-opensource-hurl-learnings-core-invari",
@@ -263998,9 +263998,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for orange-opensource-hurl-learnings",
       "repository": "orange-opensource-hurl-learnings",
       "source_version": "HEAD",
-      "content_hash": "7974c1a64204c7677e65ac9e23fd14272dcec504caa0da8a7fb506493786287b",
+      "content_hash": "473bd8ff9c2d1687e722ab92585a3761647721920b5c8941182d65e929c25aed",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T21:34:34.679Z"
+      "persisted_at": "2026-12-28T22:54:48.017Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-omni-2b-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-omni-2b-learnings-core-invarian",
@@ -273397,8 +273397,8 @@
       "slug": "sfu-db-connector-x",
       "platform": "github",
       "source_url": "https://github.com/sfu-db/connector-x",
-      "source_version": "fc97bc10",
-      "content_hash": "741b5543ceb86f6f8e2e9c254dc1c447e851418e2c6f8db2b252e7d85d441c02",
+      "source_version": "f877c145",
+      "content_hash": "cda3ae7835b657cd946ee6597adada308dc92a735d93652fc82deba97816fb43",
       "dossier_path": "07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md",
       "promoted_rules": [
@@ -273503,7 +273503,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T06:37:39.478Z",
+      "verified_at": "2026-12-28T22:54:39.427Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -273607,10 +273607,10 @@
       "relative_path": "08_VERIFICATION/sfu-db-connector-x-verification-protocol-empirical-defect-shield-for-sfu-db-conn.md",
       "title": "Verification Protocol: Empirical Defect Shield for sfu-db/connector-x",
       "repository": "sfu-db/connector-x",
-      "source_version": "fc97bc10",
-      "content_hash": "7d58b3e0729af223147f88d695d8722422085a2760816d4ca0a8ea47ee8849ae",
+      "source_version": "f877c145",
+      "content_hash": "c72ee50c96964df5f79d11e05f969ee2a1c8f6ad4f4bbd1d70caebbc54e3071b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T06:37:41.424Z"
+      "persisted_at": "2026-12-28T22:54:41.356Z"
     },
     "domain_intelligence-technical-construction-intelligence-sfu-db-connector-x-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-sfu-db-connector-x-learnings-core-invariants",
@@ -273656,9 +273656,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sfu-db-connector-x-learnings",
       "repository": "sfu-db-connector-x-learnings",
       "source_version": "HEAD",
-      "content_hash": "0dda7526dcfc6d78907c15b792e56ea9f86303259503d3619e37cace6ab85db8",
+      "content_hash": "aeac85d4702c4d105af0b96b715a5ab272402c0f5bea880183a145d9ac6f84ef",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T06:37:48.896Z"
+      "persisted_at": "2026-12-28T22:54:50.417Z"
     },
     "learn-huggingface-webai-official-twil-8b": {
       "learning_id": "learn-huggingface-webai-official-twil-8b",
@@ -313112,10 +313112,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-orange-opensource-hurl-architecture-intelligence-orange-opensource-hurl-core-inv.md",
       "title": "Architecture Intelligence: Orange-OpenSource/hurl Core Invariants",
       "repository": "Orange-OpenSource/hurl",
-      "source_version": "60520321",
-      "content_hash": "a4a463a97478c0dda60aa1a56522315d4d5814fcf605f93f46f94bec42998d1c",
+      "source_version": "1ad9d8ec",
+      "content_hash": "3da2adf566217d5e70e30c19630afff8110fc47ed3e51a5c6afe759e968a9887",
       "domain_letter": "G",
-      "persisted_at": "2026-12-26T21:34:24.903Z"
+      "persisted_at": "2026-12-28T22:54:28.808Z"
     },
     "rule-9147": {
       "learning_id": "rule-9147",
@@ -313163,9 +313163,9 @@
       "title": "Architecture Intelligence: orange-opensource-hurl-learnings Core Invariants",
       "repository": "orange-opensource-hurl-learnings",
       "source_version": "HEAD",
-      "content_hash": "c97627588853922f5d9d4e1940964f6fe246d7d038571c1108c5b0d3f360b1de",
+      "content_hash": "7f3b5ec55f72ef271c873f94f7bac20b3dd430a8938cd1fffe20f7ac105ba274",
       "domain_letter": "G",
-      "persisted_at": "2026-12-26T21:34:34.358Z"
+      "persisted_at": "2026-12-28T22:54:47.552Z"
     },
     "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants",
@@ -344335,13 +344335,13 @@
       "item_id": "candidate_directive-update-crates",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-VBTS-update-crates.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-KA1T-update-crates.md",
       "title": "Update crates",
       "repository": "orange-opensource-hurl-learnings",
       "source_version": "HEAD",
-      "content_hash": "177ee492efcfbf6b34355753c1f2ccb01928ea42a5478ac80784b7c53ff918e2",
+      "content_hash": "a64777127d1092e369072ba56bb7ca54df2d336fa776aa8148c6c8e7ca378e4b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-26T00:08:20.897Z"
+      "persisted_at": "2026-12-28T22:54:47.012Z"
     },
     "rule-9820": {
       "learning_id": "rule-9820",
@@ -349320,10 +349320,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sfu-db-connector-x-architecture-intelligence-sfu-db-connector-x-core-invariants.md",
       "title": "Architecture Intelligence: sfu-db/connector-x Core Invariants",
       "repository": "sfu-db/connector-x",
-      "source_version": "244f14fd",
-      "content_hash": "77616111dc1e407906372759e550dcde7b4f3ae2e8f12283fce83d6663d6dc3c",
+      "source_version": "f877c145",
+      "content_hash": "d3c47cc2170bdbffd0ea365a5847ab16cd3756fe1ad1f89a664327e63b3c6e05",
       "domain_letter": "G",
-      "persisted_at": "2026-12-24T11:20:08.227Z"
+      "persisted_at": "2026-12-28T22:54:40.891Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sfu-db-connector-x-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-sfu-db-connector-x-learnings-core-invariants",
@@ -378743,9 +378743,9 @@
       "title": "Architecture Intelligence: sfu-db-connector-x-learnings Core Invariants",
       "repository": "sfu-db-connector-x-learnings",
       "source_version": "HEAD",
-      "content_hash": "65ca3382ff50d6b6e32b49c471c2f3ec0de7ebb040581e361d960d7e4cb746cd",
+      "content_hash": "985bfea900d1954bf214644cc9820bd19036c17b7e58d094c43786314d8f6cc9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T08:35:49.550Z"
+      "persisted_at": "2026-12-28T22:54:49.953Z"
     },
     "rule-10632": {
       "learning_id": "rule-10632",
@@ -588597,13 +588597,13 @@
       "item_id": "candidate_directive-daemon-build-watcher-index-requests-from-file-changes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-1KE9-daemon-build-watcher-index-requests-from-file-changes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-KEH9-daemon-build-watcher-index-requests-from-file-changes.md",
       "title": "daemon): build watcher index requests from file changes",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "94a9badd7ce317e49824a2fc2662480468b311fa4842b4d039fdce523d1145d0",
+      "content_hash": "746c8c4f9bb85729adbc2b4a66b61beff07b98dc917c15ea54516338607701ea",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T22:40:13.954Z"
+      "persisted_at": "2026-12-28T22:54:52.750Z"
     },
     "candidate_directive-deps-require-volcengine-python-sdk-5-0-65-for-ark": {
       "item_id": "candidate_directive-deps-require-volcengine-python-sdk-5-0-65-for-ark",

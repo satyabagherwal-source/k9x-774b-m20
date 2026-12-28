@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T22:40:14.364Z",
+  "last_updated": "2026-12-28T22:54:53.285Z",
   "total_records": 4954,
   "domains": {
     "A": {
@@ -10724,8 +10724,8 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zvec-ai-zvec-grep-learnings-technical-construction-intelligence-zvec-ai-zvec-gre.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "3ff9c3bf2740c42c4f3d2c6b8db507605e1c1168206903fe513df1617af06ab6",
-      "created_at": "2026-12-28T22:40:14.364Z"
+      "content_hash": "b0e1fae9ae9131eaa33d327be2003bf48a9d67aad3da631e4ebd17dc34198f68",
+      "created_at": "2026-12-28T22:54:53.285Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -32913,8 +32913,8 @@
       "title": "Architecture Intelligence: Orange-OpenSource/hurl Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-orange-opensource-hurl-architecture-intelligence-orange-opensource-hurl-core-inv.md",
       "repository": "Orange-OpenSource/hurl",
-      "content_hash": "a4a463a97478c0dda60aa1a56522315d4d5814fcf605f93f46f94bec42998d1c",
-      "created_at": "2026-12-26T21:34:24.903Z"
+      "content_hash": "3da2adf566217d5e70e30c19630afff8110fc47ed3e51a5c6afe759e968a9887",
+      "created_at": "2026-12-28T22:54:28.808Z"
     },
     "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-core-invariants",
@@ -32931,8 +32931,8 @@
       "title": "Architecture Intelligence: orange-opensource-hurl-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-orange-opensource-hurl-learnings-architecture-intelligence-orange-opensource-hur.md",
       "repository": "orange-opensource-hurl-learnings",
-      "content_hash": "c97627588853922f5d9d4e1940964f6fe246d7d038571c1108c5b0d3f360b1de",
-      "created_at": "2026-12-26T21:34:34.358Z"
+      "content_hash": "7f3b5ec55f72ef271c873f94f7bac20b3dd430a8938cd1fffe20f7ac105ba274",
+      "created_at": "2026-12-28T22:54:47.552Z"
     },
     "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants",
@@ -42181,8 +42181,8 @@
       "title": "Architecture Intelligence: sfu-db/connector-x Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sfu-db-connector-x-architecture-intelligence-sfu-db-connector-x-core-invariants.md",
       "repository": "sfu-db/connector-x",
-      "content_hash": "77616111dc1e407906372759e550dcde7b4f3ae2e8f12283fce83d6663d6dc3c",
-      "created_at": "2026-12-24T11:20:08.227Z"
+      "content_hash": "d3c47cc2170bdbffd0ea365a5847ab16cd3756fe1ad1f89a664327e63b3c6e05",
+      "created_at": "2026-12-28T22:54:40.891Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sfu-db-connector-x-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sfu-db-connector-x-learnings-core-invariants",
@@ -48241,8 +48241,8 @@
       "title": "Architecture Intelligence: sfu-db-connector-x-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sfu-db-connector-x-learnings-architecture-intelligence-sfu-db-connector-x-learni.md",
       "repository": "sfu-db-connector-x-learnings",
-      "content_hash": "65ca3382ff50d6b6e32b49c471c2f3ec0de7ebb040581e361d960d7e4cb746cd",
-      "created_at": "2026-12-16T08:35:49.550Z"
+      "content_hash": "985bfea900d1954bf214644cc9820bd19036c17b7e58d094c43786314d8f6cc9",
+      "created_at": "2026-12-28T22:54:49.953Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sand-ai-magi-2-preview-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sand-ai-magi-2-preview-core-invariants",

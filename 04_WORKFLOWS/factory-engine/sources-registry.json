@@ -76,8 +76,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-28T22:39:34.464Z",
-    "lastVerified": "2026-12-28T22:39:34.464Z",
+    "lastChecked": "2026-12-28T22:54:44.352Z",
+    "lastVerified": "2026-12-28T22:54:44.352Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -238,9 +238,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-28T21:50:37.149Z",
+    "lastChecked": "2026-12-28T22:54:37.618Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-28T21:50:37.149Z"
+    "lastVerified": "2026-12-28T22:54:37.618Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1303,9 +1303,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-28T14:36:18.688Z",
+    "lastChecked": "2026-12-28T22:54:32.673Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-28T14:36:18.688Z"
+    "lastVerified": "2026-12-28T22:54:32.674Z"
   },
   "valeriansaliou-sonic": {
     "name": "sonic",
@@ -2701,12 +2701,12 @@
     "officialUrl": "https://github.com/Orange-OpenSource/hurl",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-26T21:34:22.156Z",
-    "lastVerified": "2026-12-26T21:34:22.156Z",
+    "lastChecked": "2026-12-28T22:54:26.078Z",
+    "lastVerified": "2026-12-28T22:54:26.078Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-orange-opensource-hurl",
-    "contentHash": "2049a5e11e2b840b3104a9ae28d1f85a462525ecfc4c7c7642a964b6c39cad29",
+    "contentHash": "227c09080d09a351aef2e4ab851ec3864094981bcc27a272cb4af6d779b04078",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -4707,14 +4707,14 @@
     "officialUrl": "https://github.com/sfu-db/connector-x",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-27T06:37:37.919Z",
-    "lastVerified": "2026-12-27T06:37:37.919Z",
+    "lastChecked": "2026-12-28T22:54:38.432Z",
+    "lastVerified": "2026-12-28T22:54:38.432Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sfu-db-connector-x",
-    "contentHash": "741b5543ceb86f6f8e2e9c254dc1c447e851418e2c6f8db2b252e7d85d441c02",
+    "contentHash": "cda3ae7835b657cd946ee6597adada308dc92a735d93652fc82deba97816fb43",
     "promotedRulesCount": 1,
-    "recentFixesCount": 13,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5399,9 +5399,9 @@
   "snyk-driftctl": {
     "name": "driftctl",
     "officialUrl": "https://github.com/snyk/driftctl",
-    "lastChecked": "2026-12-27T11:22:57.784Z",
+    "lastChecked": "2026-12-28T22:54:30.348Z",
     "revisionIdentifier": "724f896a",
-    "lastVerified": "2026-12-27T11:22:57.784Z"
+    "lastVerified": "2026-12-28T22:54:30.348Z"
   },
   "pingcap-talent-plan": {
     "name": "talent-plan",
@@ -9301,5 +9301,19 @@
     "lastChecked": "2026-12-28T22:39:24.393Z",
     "revisionIdentifier": "fb166e0b",
     "lastVerified": "2026-12-28T22:39:24.393Z"
+  },
+  "aliarifsoydas-sitemap-checker": {
+    "name": "sitemap-checker",
+    "officialUrl": "https://github.com/aliarifsoydas/sitemap-checker",
+    "lastChecked": "2026-12-28T22:54:25.221Z",
+    "revisionIdentifier": "8eef8767",
+    "lastVerified": "2026-12-28T22:54:25.221Z"
+  },
+  "android-kotlin-multiplatform-samples": {
+    "name": "kotlin-multiplatform-samples",
+    "officialUrl": "https://github.com/android/kotlin-multiplatform-samples",
+    "lastChecked": "2026-12-28T22:54:27.621Z",
+    "revisionIdentifier": "6c1890ea",
+    "lastVerified": "2026-12-28T22:54:27.621Z"
   }
 }

@@ -4,22 +4,22 @@
 {
   "source_repository": "sfu-db/connector-x",
   "source_url": "https://github.com/sfu-db/connector-x",
-  "source_version": "fc97bc10",
+  "source_version": "f877c145",
   "license": "MIT",
-  "timestamp": "2026-12-27T06:37:40.465Z",
+  "timestamp": "2026-12-28T22:54:40.404Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-sfu-db-connector-x",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [sfu-db/connector-x](https://github.com/sfu-db/connector-x) (Revision: `fc97bc10`).  
-> **License**: MIT | **Timestamp**: `2026-12-27T06:37:40.465Z`  
+> **Provenance**: Harvested from [sfu-db/connector-x](https://github.com/sfu-db/connector-x) (Revision: `f877c145`).  
+> **License**: MIT | **Timestamp**: `2026-12-28T22:54:40.404Z`  
 > **Learning ID**: `learn-github-sfu-db-connector-x`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `sfu-db/connector-x` (Commit: `fc97bc10`)
+- **Target Repository**: `sfu-db/connector-x` (Commit: `f877c145`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sfu-db/connector-x](https://github.com/sfu-db/connector-x))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T06:37:37.919Z  
+> **Harvest Timestamp**: 2026-12-28T22:54:38.432Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Fastest library to load data from DB to DataFrames in Rust and Python
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2674 stars
+- **Stars / Engagement**: 2675 stars
 
 ---
 
@@ -1285,555 +1285,89 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `af6b26ce` (2026-12-26)
-**Commit Message**: build(rust): Bump scheduled-thread-pool in /
+### Incident Patch 1: `f877c145` (2026-12-28)
+**Commit Message**: 0.4.7
 
-Bumps [scheduled-thread-pool](https://github.com/sfackler/scheduled-thread-pool) in `/` from 0.2.7 to 0.2.8.
-
-
-Updates `scheduled-thread-pool` from 0.2.7 to 0.2.8
-- [Release notes](https://github.com/sfackler/scheduled-thread-pool/releases)
-- [Commits](https://github.com/sfackler/scheduled-thread-pool/compare/v0.2.7...v0.2.8)
-
----
-updated-dependencies:
-- dependency-name: scheduled-thread-pool
-  dependency-version: 0.2.8
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-  dependency-group: cargo
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-
-**File**: `Cargo.lock` (modified, +8/-8)
+**File**: `Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -2282,7 +2282,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "d045de693cb712d0b22c6a64be5b953f67b3ce00ab5ad3dd5d8b441886ab8e1a"
- dependencies = [
-  "quote",
-- "syn 2.0.119",
-+ "syn 3.0.6",
- ]
+@@ -1901,7 +1901,7 @@ dependencies = [
  
  [[package]]
-@@ -3730,7 +3730,7 @@ checksum = "7faf4684e58845f735514afb09ff7404ab7c26faf9f4d84dbc783a691256ee07"
+ name = "connectorx"
+-version = "0.4.6"
++version = "0.4.7"
  dependencies = [
-  "io-lifetimes 2.0.4",
-  "rustix 1.1.5",
-- "windows-sys 0.61.2",
-+ "windows-sys 0.101.0",
- ]
+  "anyhow",
+  "arrow",
+@@ -1972,7 +1972,7 @@ dependencies = [
  
  [[package]]
-@@ -4518,7 +4518,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "174362052ac8354d7e0c8be593872c476f204f83e6c4987d9ba760a3d801de26"
+ name = "connectorx-cpp"
+-version = "0.4.7-alpha.1"
++version = "0.4.7"
  dependencies = [
-  "io-lifetimes 3.0.2",
-- "windows-sys 0.61.2",
-+ "windows-sys 0.101.0",
- ]
- 
- [[package]]
-@@ -7889,11 +7889,11 @@ dependencies = [
- 
- [[package]]
- name = "scheduled-thread-pool"
--version = "0.2.7"
-+version = "0.2.8"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "3cbc66816425a074528352f5789333ecff06ca41b36b0b0efdfbb29edc391a19"
-+checksum = "f304b290c05b371b2aa1e8718242ff0394530f9334ecedcb9ae51330f37fc1ba"
- dependencies = [
-- "parking_lot 0.12.5",
-+ "parking_lot 0.13.0",
- ]
- 
- [[package]]
-@@ -8669,7 +8669,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
- dependencies = [
-  "fastrand",
-- "getrandom 0.3.4",
-+ "getrandom 0.4.3",
-  "once_cell",
-  "rustix 1.1.5",
-  "windows-sys 0.61.2",
-@@ -10089,7 +10089,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "18e241e21bf0690cf99541caedf959c02c24f36f0bafec8f142ed4e6505ba774"
- dependencies = [
-  "bitflags 2.13.2",
-- "windows-sys 0.61.2",
-+ "windows-sys 0.101.0",
- ]
- 
- [[package]]
+  "arrow",
+  "connectorx",
 ```
 
----
-
-### Incident Patch 2: `407e98ce` (2026-12-26)
-**Commit Message**: build(rust): Bump bytes in /
-
-Bumps [bytes](https://github.com/tokio-rs/bytes) in `/` from 1.12.1 to 1.12.2.
-
-
-Updates `bytes` from 1.12.1 to 1.12.2
-- [Release notes](https://github.com/tokio-rs/bytes/releases)
-- [Changelog](https://github.com/tokio-rs/bytes/blob/master/CHANGELOG.md)
-- [Commits](https://github.com/tokio-rs/bytes/compare/v1.12.1...v1.12.2)
-
----
-updated-dependencies:
-- dependency-name: bytes
-  dependency-version: 1.12.2
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-  dependency-group: cargo
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-
-**File**: `Cargo.lock` (modified, +7/-7)
+**File**: `connectorx-cpp/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -1502,9 +1502,9 @@ checksum = "1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b"
+@@ -1,6 +1,6 @@
+ [package]
+ name = "connectorx-cpp"
+-version = "0.4.7-alpha.1"
++version = "0.4.7"
+ edition = "2021"
+ license = "MIT"
  
- [[package]]
- name = "bytes"
--version = "1.12.1"
-+version = "1.12.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "fc652a48c352aef3ea3aed32080501cf3ef6ed5da78602a020c991775b0aff04"
-+checksum = "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c"
- dependencies = [
-  "serde",
- ]
-@@ -2282,7 +2282,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "d045de693cb712d0b22c6a64be5b953f67b3ce00ab5ad3dd5d8b441886ab8e1a"
- dependencies = [
-  "quote",
-- "syn 2.0.119",
-+ "syn 3.0.6",
- ]
- 
- [[package]]
-@@ -3730,7 +3730,7 @@ checksum = "7faf4684e58845f735514afb09ff7404ab7c26faf9f4d84dbc783a691256ee07"
- dependencies = [
-  "io-lifetimes 2.0.4",
-  "rustix 1.1.5",
-- "windows-sys 0.61.2",
-+ "windows-sys 0.101.0",
- ]
- 
- [[package]]
-@@ -4518,7 +4518,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "174362052ac8354d7e0c8be593872c476f204f83e6c4987d9ba760a3d801de26"
- dependencies = [
-  "io-lifetimes 3.0.2",
-- "windows-sys 0.61.2",
-+ "windows-sys 0.101.0",
- ]
- 
- [[package]]
-@@ -8669,7 +8669,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
- dependencies = [
-  "fastrand",
-- "getrandom 0.3.4",
-+ "getrandom 0.4.3",
-  "once_cell",
-  "rustix 1.1.5",
-  "windows-sys 0.61.2",
-@@ -10089,7 +10089,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "18e241e21bf0690cf99541caedf959c02c24f36f0bafec8f142ed4e6505ba774"
- dependencies = [
-  "bitflags 2.13.2",
-- "windows-sys 0.61.2",
-+ "windows-sys 0.101.0",
- ]
- 
- [[package]]
 ```
 
----
-
-### Incident Patch 3: `e26708a8` (2026-12-26)
-**Commit Message**: build(mysql): drop the direct mysql_common dependency
-
-It was only there to enable the chrono and rust_decimal features, which
-mysql exposes itself. Bumping it ahead of mysql put two incompatible copies
-in the build, so every such Dependabot PR failed (most recently #1305).
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `Cargo.lock` (modified, +0/-88)
+**File**: `connectorx-python/Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -1929,7 +1929,6 @@ dependencies = [
-  "log",
-  "mssql-tds",
-  "mysql",
-- "mysql_common",
-  "native-tls",
-  "num-traits",
-  "openssl",
-@@ -2325,16 +2324,6 @@ dependencies = [
-  "darling_macro 0.13.4",
- ]
+@@ -1554,7 +1554,7 @@ dependencies = [
  
--[[package]]
--name = "darling"
--version = "0.23.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "25ae13da2f202d56bd7f91c25fba009e7717a1e4a1cc98a76d844b65ae912e9d"
--dependencies = [
-- "darling_core 0.23.0",
-- "darling_macro 0.23.0",
--]
--
  [[package]]
- name = "darling"
- version = "0.24.1"
-@@ -2359,19 +2348,6 @@ dependencies = [
-  "syn 1.0.109",
- ]
+ name = "connectorx"
+-version = "0.4.6"
++version = "0.4.7"
+ dependencies = [
+  "anyhow",
+  "arrow",
+@@ -1618,7 +1618,7 @@ dependencies = [
  
--[[package]]
--name = "darling_core"
--version = "0.23.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "9865a50f7c335f53564bb694ef660825eb8610e0a53d3e11bf1b0d3df31e03b0"
--dependencies = [
-- "ident_case",
-- "proc-macro2",
-- "quote",
-- "strsim 0.11.1",
-- "syn 2.0.119",
--]
--
  [[package]]
- name = "darling_core"
- version = "0.24.1"
-@@ -2396,17 +2372,6 @@ dependencies = [
-  "syn 1.0.109",
- ]
- 
--[[package]]
--name = "darling_macro"
--version = "0.23.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "ac3984ec7bd6cfa798e62b4a642426a5be0e68f9401cfc2a01e3fa9ea2fcdb8d"
--dependencies = [
-- "darling_core 0.23.0",
-- "quote",
-- "syn 2.0.119",
--]
--
- [[package]]
- name = "darling_macro"
- version = "0.24.1"
-@@ -5089,29 +5054,6 @@ dependencies = [
-  "twox-hash",
- ]
- 
--[[package]]
--name = "manyhow"
--version = "0.11.4"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "b33efb3ca6d3b07393750d4030418d594ab1139cee518f0dc88db70fec873587"
--dependencies = [
-- "manyhow-macros",
-- "proc-macro2",
-- "quote",
-- "syn 2.0.119",
--]
--
--[[package]]
--name = "manyhow-macros"
--version = "0.11.4"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "46fce34d199b78b6e6073abf984c9cf5fd3e9330145a93ee0738a7443e371495"
--dependencies = [
-- "proc-macro-utils",
-- "proc-macro2",
-- "quote",
--]
--
- [[package]]
- name = "markup5ever"
- version = "0.39.0"
-@@ -5304,24 +5246,6 @@ dependencies = [
-  "url",
- ]
- 
--[[package]]
--name = "mysql-common-derive"
--version = "0.32.2"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "a4db8a44120571277accfaa3f3d91e7d3989d601d817c2fc01a9391b86135666"
--dependencies = [
-- "darling 0.23.0",
-- "heck",
-- "manyhow",
-- "num-bigint 0.4.8",
-- "proc-macro-crate",
-- "proc-macro2",
-- "quote",
-- "syn 2.0.119",
-- "termcolor",
-- "thiserror 2.0.24",
--]
--
- [[package]]
- name = "mysql_common"
- version = "0.37.3"
-@@ -5337,7 +5261,6 @@ dependencies = [
-  "crc32fast",
-  "flate2",
-  "getrandom 0.3.4",
-- "mysql-common-derive",
-  "num-bigint 0.4.8",
-  "num-traits",
-  "regex",
-@@ -6974,17 +6897,6 @@ dependencies = [
-  "toml_edit",
- ]
- 
--[[package]]
--name = "proc-macro-utils"
--version = "0.10.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "eeaf08a13de400bc215877b5bdc088f241b12eb42f0a548d3390dc1c56bb7071"
--dependencies = [
-- "proc-macro2",
-- "quote",
-- "smallvec",
--]
--
- [[package]]
- name = "proc-macro2"
- version = "1.0.107"
+ name = "connectorx-python"
+-version = "0.4.7-alpha.1"
++version = "0.4.7"
+ dependencies = [
+  "anyhow",
+  "arrow",
 ```
 
-**File**: `connectorx-python/Cargo.lock` (modified, +4/-98)
+**File**: `connectorx-python/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -1579,7 +1579,6 @@ dependencies = [
-  "log",
-  "mssql-tds",
-  "mysql",
-- "mysql_common",
-  "native-tls",
-  "num-traits",
-  "openssl",
-@@ -1949,18 +1948,8 @@ version = "0.13.4"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "a01d95850c592940db9b8194bc39f4bc0e89dee5c4265e4b1807c34a9aba453c"
- dependencies = [
-- "darling_core 0.13.4",
-- "darling_macro 0.13.4",
--]
--
--[[package]]
--name = "darling"
--version = "0.23.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "25ae13da2f202d56bd7f91c25fba009e7717a1e4a1cc98a76d844b65ae912e9d"
--dependencies = [
-- "darling_core 0.23.0",
-- "darling_macro 0.23.0",
-+ "darling_core",
-+ "darling_macro",
- ]
+@@ -2,7 +2,7 @@
+ authors = ["Weiyuan Wu <youngw@sfu.ca>"]
+ edition = "2021"
+ name = "connectorx-python"
+-version = "0.4.7-alpha.1"
++version = "0.4.7"
+ license = "MIT"
+ readme = "README.md"
  
- [[package]]
-@@ -1977,41 +1966,17 @@ dependencies = [
-  "syn 1.0.109",
- ]
- 
--[[package]]
--name = "darling_core"
--version = "0.23.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "9865a50f7c335f53564bb694ef660825eb8610e0a53d3e11bf1b0d3df31e03b0"
--dependencies = [
-- "ident_case",
-- "proc-macro2",
-- "quote",
-- "strsim 0.11.1",
-- "syn 2.0.119",
--]
--
- [[package]]
- name = "darling_macro"
- version = "0.13.4"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "9c972679f83bdf9c42bd905396b6c3588a843a17f0f16dfcfa3e2c5d57441835"
- dependencies = [
-- "darling_core 0.13.4",
-+ "darling_core",
-  "quote",
-  "syn 1.0.109",
- ]
- 
--[[package]]
--name = "darling_macro"
--version = "0.23.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "ac3984ec7bd6cfa798e62b4a642426a5be0e68f9401cfc2a01e3fa9ea2fcdb8d"
--dependencies = [
-- "darling_core 0.23.0",
-- "quote",
-- "syn 2.0.119",
--]
--
- [[package]]
- name = "dashmap"
- version = "6.2.1"
-@@ -4285,29 +4250,6 @@ dependencies = [
-  "twox-hash",
- ]
- 
--[[package]]
--name = "manyhow"
--version = "0.11.4"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "b33efb3ca6d3b07393750d4030418d594ab1139cee518f0dc88db70fec873587"
--dependencies = [
-- "manyhow-macros",
-- "proc-macro2",
-- "quote",
-- "syn 2.0.119",
--]
--
--[[package]]
--name = "manyhow-macros"
--version = "0.11.4"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "46fce34d199b78b6e6073abf984c9cf5fd3e9330145a93ee0738a7443e371495"
--dependencies = [
-- "proc-macro-utils",
-- "proc-macro2",
-- "quote",
--]
--
- [[package]]
- name = "markup5ever"
- version = "0.40.0"
-@@ -4459,24 +4401,6 @@ dependencies = [
-  "url",
- ]
- 
--[[package]]
--name = "mysql-common-derive"
--version = "0.32.2"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "a4db8a44120571277accfaa3f3d91e7d3989d601d817c2fc01a9391b86135666"
--dependencies = [
-- "darling 0.23.0",
-- "heck",
-- "manyhow",
-- "num-bigint 0.4.8",
-- "proc-macro-crate",
-- "proc-macro2",
-- "quote",
-- "syn 2.0.119",
-- "termcolor",
-- "thiserror 2.0.24",
--]
--
- [[package]]
- name = "mysql_common"
- version = "0.37.3"
-@@ -4492,7 +4416,6 @@ dependencies = [
-  "crc32fast",
-  "flate2",
-  "getrandom 0.3.4",
-- "mysql-common-derive",
-  "num-bigint 0.4.8",
-  "num-traits",
-  "regex",
-@@ -4873,7 +4796,7 @@ version = "0.1.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "ad247f3421d57de56a0d0408d3249d4b1048a522be2013656d92f022c3d8af27"
- dependencies = [
-- "darling 0.13.4",
-+ "darling",
-  "proc-macro2",
-  "quote",
-  "syn 1.0.109",
-@@ -5364,17 +5287,6 @@ dependencies = [
-  "toml_edit",
- ]
- 
--[[package]]
--name = "proc-macro-utils"
--version = "0.10.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "eeaf08a13de400bc215877b5bdc088f241b12eb42f0a548d3390dc1c56bb7071"
--dependencies = [
-- "proc-macro2",
-- "quote",
-- "smallvec",
--]
--
- [[package]]
- name = "proc-macro2"
- version = "1.0.107"
-@@ -6629,12 +6541,6 @@ version = "0.10.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "73473c0e59e6d5812c5dfe2a064a6444949f089e20eec9a2e5506596494e4623"
- 
--[[package]]
--name = "strsim"
--version = "0.11.1"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "7da8b5736845d9f2fcb837ea5d9e2628564b3b043a70948a3f0b778838c5fb4f"
--
- [[package]]
- name = "structmeta"
- version = "0.4.0"
 ```
 
-**File**: `connectorx/Cargo.toml` (modified, +2/-3)
+**File**: `connectorx/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -52,15 +52,14 @@ postgres = { version = "0.19", features = [
- ], optional = true }
- postgres-native-tls = { version = "0.5", optional = true }
- postgres-openssl = { version = "0.5", optional = true }
--mysql_common = { version = "0.37", features = ["chrono", "rust_decimal"], optional = true }
- r2d2 = { version = "0.8", optional = true }
- scheduled-thread-pool = { version = "0.2", optional = true }
- r2d2-oracle = { version = "0.7", features = ["chrono"], optional = true }
- r2d2_mysql = { version = "28", optional = true }
- # r2d2_mysql 28 pulls in mysql with default-features = false ("minimal"), which
- # has no TLS backend: an ssl-mode connection panics in the pool worker. mysql
- # 25 had native-tls in its defaults; enable it explicitly to keep TLS working.
--mysql = { version = "28", default-features = false, features = ["minimal", "native-tls"], optional = true }
-+mysql = { version = "28", default-features = false, features = ["minimal", "native-tls", "chrono", "rust_decimal"], optional = true }
- r2d2_postgres = { version = "0.18", optional = true }
- r2d2_sqlite = { version = "0.31", optional = true }
- redshift-iam = { version = "0.3", optional = true }
-@@ -170,7 +169,7 @@ src_mssql_tds = [
-   "uuid",
-   "bb8",
- ]
--src_mysql = ["r2d2_mysql", "mysql", "mysql_common", "rust_decimal", "num-traits", "r2d2", "scheduled-thread-pool"]
-+src_mysql = ["r2d2_mysql", "mysql", "rust_decimal", "num-traits", "r2d2", "scheduled-thread-pool"]
- src_oracle = ["oracle", "r2d2-oracle", "r2d2", "scheduled-thread-pool", "urlencoding", "rust_decimal"]
- src_postgres = [
-   "postgres",
-```
-
-**File**: `connectorx/src/sources/mysql/typesystem.rs` (modified, +1/-1)
-```diff
-@@ -207,7 +207,7 @@ impl<'a> From<(&'a ColumnType, &'a ColumnFlags, u16)> for MySQLTypeSystem {
- #[cfg(test)]
- mod tests {
-     use super::MySQLTypeSystem;
--    use mysql_common::constants::{ColumnFlags, ColumnType};
-+    use r2d2_mysql::mysql::consts::{ColumnFlags, ColumnType};
+@@ -7,7 +7,7 @@ license = "MIT"
+ name = "connectorx"
+ readme = "../README.md"
+ repository = "https://github.com/sfu-db/connector-x"
+-version = "0.4.6"
++version = "0.4.7"
  
-     fn map(ty: ColumnType, flags: ColumnFlags, charset: u16) -> MySQLTypeSystem {
-         MySQLTypeSystem::from((&ty, &flags, charset))
+ [dependencies]
+ anyhow = "1"
 ```
 
 #### Recent Merged Pull Requests:
@@ -1862,13 +1396,13 @@ Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(rust): Bump scheduled-thread-pool in /
+## X. Empirical Invariant Guard in Cargo.lock
 
 **RULE**:
 When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sfu-db/connector-x. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `af6b26ce`: build(rust): Bump scheduled-thread-pool in /. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f877c145`: 0.4.7. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
@@ -1876,31 +1410,19 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "syn 3.0.6",
- "windows-sys 0.101.0",
- "windows-sys 0.101.0",
-version = "0.2.8"
-checksum = "f304b290c05b371b2aa1e8718242ff0394530f9334ecedcb9ae51330f37fc1ba"
- "parking_lot 0.13.0",
- "getrandom 0.4.3",
- "windows-sys 0.101.0",
+version = "0.4.7"
+version = "0.4.7"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
- "syn 2.0.119",
- "windows-sys 0.61.2",
- "windows-sys 0.61.2",
-version = "0.2.7"
-checksum = "3cbc66816425a074528352f5789333ecff06ca41b36b0b0efdfbb29edc391a19"
- "parking_lot 0.12.5",
- "getrandom 0.3.4",
- "windows-sys 0.61.2",
+version = "0.4.6"
+version = "0.4.7-alpha.1"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `af6b26ce` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f877c145` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

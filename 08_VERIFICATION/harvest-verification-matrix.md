@@ -22452,3 +22452,5 @@
 | `CYCLE-20261228-0FBE` | `2026-12-28T22:39:20.714Z` | `sand-ai/MAGI-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sand-ai-magi-2-learnings.md` | Yes (`9f0020cf...`) |
 | `CYCLE-20261228-0JOH` | `2026-12-28T22:39:26.369Z` | `raghav453/multilipi-hreflang-generator` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/raghav453-multilipi-hreflang-generator-learnings.md` | Yes (`9badb60f...`) |
 | `CYCLE-2026-12-28-PROJ-EVOLVE` | `2026-12-28T22:40:05.948Z` | `hf-sand-ai-magi-2` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-E859EF01` [Domain D] | Yes (`b533e8da...`) |
+| `CYCLE-20261228-JV7V` | `2026-12-28T22:54:27.787Z` | `Orange-OpenSource/hurl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7098` | Yes (`227c0908...`) |
+| `CYCLE-20261228-K4KQ` | `2026-12-28T22:54:39.914Z` | `sfu-db/connector-x` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`cda3ae78...`) |
