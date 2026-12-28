@@ -22339,3 +22339,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-openbmb-minicpm-v-4-7-1b` | `https://huggingface.co/openbmb/MiniCPM-V-4.7-1B` | `hf-openbmb` | Multi-dimensional audit evidence | 2026-12-28T02:33:12.008Z |
 | `learn-github-oven-sh-bun` | `https://github.com/oven-sh/bun` | `43ab102b` | Multi-dimensional audit evidence | 2026-12-28T02:33:17.600Z |
 | `learn-github-mohamedrejeb-compose-rich-editor` | `https://github.com/MohamedRejeb/compose-rich-editor` | `7d30a6c1` | Multi-dimensional audit evidence | 2026-12-28T02:33:22.253Z |
+| `learn-huggingface-autotrust-jev-35b-nvfp4` | `https://huggingface.co/autotrust/JEV-35B-NVFP4` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-28T02:52:08.933Z |
+| `learn-github-meshtastic-meshtastic-android` | `https://github.com/meshtastic/Meshtastic-Android` | `d4dd1c21` | Multi-dimensional audit evidence | 2026-12-28T02:52:16.707Z |

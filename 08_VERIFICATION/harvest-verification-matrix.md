@@ -22306,3 +22306,5 @@
 | `CYCLE-20261228-XB9E` | `2026-12-28T02:33:12.002Z` | `openbmb/MiniCPM-V-4.7-1B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-1b-learnings.md` | Yes (`2d2f0d53...`) |
 | `CYCLE-20261228-XFKP` | `2026-12-28T02:33:17.593Z` | `oven-sh/bun` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16220` | Yes (`a9d3f2ac...`) |
 | `CYCLE-20261228-XJ5Y` | `2026-12-28T02:33:22.246Z` | `MohamedRejeb/compose-rich-editor` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16221` | Yes (`cab3971b...`) |
+| `CYCLE-20261228-LOIN` | `2026-12-28T02:52:08.927Z` | `autotrust/AutoTrust-Decider-Pro-35B-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-jev-35b-nvfp4-learnings.md` | Yes (`f1845e12...`) |
+| `CYCLE-20261228-LUIK` | `2026-12-28T02:52:16.700Z` | `meshtastic/Meshtastic-Android` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16222` | Yes (`b500dcab...`) |

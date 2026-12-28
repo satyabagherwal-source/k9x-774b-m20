@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-28T02:17:07.092Z",
+  "updated_at": "2026-12-28T02:52:22.113Z",
   "stats": {
-    "total_discovered": 23405,
-    "approved_pending_harvest": 22262,
+    "total_discovered": 23406,
+    "approved_pending_harvest": 22263,
     "harvested_count": 0,
     "rejected_count": 1143,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22218,
+      "COMMUNITY_AND_EXPERT": 22219,
       "OFFICIAL_DOCUMENTATION": 696,
       "STANDARDS_AND_SPECIFICATIONS": 269,
       "ENGINEERING_BLOGS": 16,
@@ -506941,6 +506941,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tokio-rs-tokio-learnings.md",
         "fileName": "tokio-rs-tokio-learnings.md"
+      }
+    },
+    "SRC-2BA5355437A3": {
+      "id": "SRC-2BA5355437A3",
+      "url": "https://github.com/meshtastic/Meshtastic-Android/releases",
+      "title": "https://github.com/meshtastic/Meshtastic-Android/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T02:52:22.113Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/meshtastic-meshtastic-android-learnings.md",
+        "fileName": "meshtastic-meshtastic-android-learnings.md"
       }
     }
   }

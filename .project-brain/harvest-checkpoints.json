@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-28T02:33:22.266Z",
+  "last_updated": "2026-12-28T02:52:16.719Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -11751,14 +11751,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-meshtastic-meshtastic-android",
-      "content_hash": "1e77cad5f0a57f9f4d35d206762d15f33e03bb6ba1fed49d18b16403574fba28",
-      "verified_at": "2026-12-25T03:04:24.115Z",
+      "content_hash": "b500dcab889254e47cb3a0be438e5345ea442968c57056dd2b4889d7ab15e008",
+      "verified_at": "2026-12-28T02:52:16.719Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T03:04:24.115Z"
+      "last_updated": "2026-12-28T02:52:16.719Z"
     },
     "astral-sh/uv": {
       "repository": "astral-sh/uv",
@@ -18996,14 +18996,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-autotrust-jev-35b-nvfp4",
-      "content_hash": "d2193a4d6bf1898830006dc266697ed1c24cb93bf3dfca3d66e71f1b736daa23",
-      "verified_at": "2026-12-25T02:47:30.176Z",
+      "content_hash": "f1845e120c3bc40ef5d028d8e02dc99d33811c8541296c4f4e15bf21ad82306a",
+      "verified_at": "2026-12-28T02:52:08.943Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T02:47:30.176Z"
+      "last_updated": "2026-12-28T02:52:08.943Z"
     },
     "Abiray/MiniMax-H3-Image-GGUF": {
       "repository": "Abiray/MiniMax-H3-Image-GGUF",

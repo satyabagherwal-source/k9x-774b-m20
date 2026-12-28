@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T02:33:22.261Z",
-  "total_cycles_completed": 20922,
-  "total_learnings_persisted": 20922,
-  "total_rules_promoted": 17543,
+  "last_updated": "2026-12-28T02:52:16.715Z",
+  "total_cycles_completed": 20924,
+  "total_learnings_persisted": 20924,
+  "total_rules_promoted": 17544,
   "history": [
-    {
-      "timestamp": "2026-12-27T01:34:35.566Z",
-      "repository": "wcandillon/react-native-skia",
-      "learningId": "learn-github-wcandillon-react-native-skia",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-27T01:34:37.990Z",
-      "repository": "argoproj/argo-events",
-      "learningId": "learn-github-argoproj-argo-events",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-27T01:50:35.797Z",
       "repository": "Comfy-Org/MiniMax-H3",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-28T02:33:22.261Z",
       "repository": "MohamedRejeb/compose-rich-editor",
       "learningId": "learn-github-mohamedrejeb-compose-rich-editor",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T02:52:08.940Z",
+      "repository": "autotrust/AutoTrust-Decider-Pro-35B-NVFP4",
+      "learningId": "learn-huggingface-autotrust-jev-35b-nvfp4",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T02:52:16.715Z",
+      "repository": "meshtastic/Meshtastic-Android",
+      "learningId": "learn-github-meshtastic-meshtastic-android",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

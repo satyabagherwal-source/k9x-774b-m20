@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-28T02:33:33.207Z",
+  "last_updated": "2026-12-28T02:52:25.554Z",
   "total_verified_learnings": 9429,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41800,
+  "total_items": 41803,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "2fdcf9f4ce340bd167932209c1a9508ac3dee568d27082a867492e963376bcaa",
+      "content_hash": "d5617223cf1d3b8ec9f0eee66d60195e74637050b9b79bd5959f55b100e3cd73",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T00:07:19.986Z"
+      "persisted_at": "2026-12-28T02:52:25.554Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -258404,7 +258404,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/autotrust/JEV-35B-NVFP4",
       "source_version": "hf-autotrust-jev-35b-nvfp4",
-      "content_hash": "d2193a4d6bf1898830006dc266697ed1c24cb93bf3dfca3d66e71f1b736daa23",
+      "content_hash": "f1845e120c3bc40ef5d028d8e02dc99d33811c8541296c4f4e15bf21ad82306a",
       "dossier_path": "07_PROJECT_LEARNING/hf-autotrust-jev-35b-nvfp4-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-autotrust-jev-35b-nvfp4-learnings.md",
       "promoted_rules": [],
@@ -258413,7 +258413,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T02:47:29.619Z",
+      "verified_at": "2026-12-28T02:52:08.499Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -258430,9 +258430,9 @@
       "title": "Research & Knowledge Intelligence: autotrust/AutoTrust-Decider-Pro-35B-NVFP4 Core Invariants",
       "repository": "autotrust/AutoTrust-Decider-Pro-35B-NVFP4",
       "source_version": "hf-autotrust-jev-35b-nvfp4",
-      "content_hash": "ef4e0524c1d97fe029a54d2f94eb7b73a6d684a0473d1131925690eecf8fdeec",
+      "content_hash": "a5fb501e88fe10e3ca0a4562e7a80f4dce2ec7a3626dce92009b5dc0c2626544",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T02:47:30.656Z"
+      "persisted_at": "2026-12-28T02:52:09.371Z"
     },
     "learn-github-jetbrains-kotlinconf-app": {
       "learning_id": "learn-github-jetbrains-kotlinconf-app",
@@ -258699,9 +258699,9 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-jev-35b-nvfp4-learnings Core Invariants",
       "repository": "hf-autotrust-jev-35b-nvfp4-learnings",
       "source_version": "HEAD",
-      "content_hash": "d7ba0be9e689d7c658e044ee9e6db59d72670e96eeca4c5f3f27462fbc06ead3",
+      "content_hash": "d65543fa46824238f0e570113488dfe72e57a0f00bb0e4e9df7e48d15f62d740",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T02:47:50.763Z"
+      "persisted_at": "2026-12-28T02:52:21.392Z"
     },
     "domain_intelligence-architecture-intelligence-jetbrains-kotlinconf-app-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-jetbrains-kotlinconf-app-learnings-core-invariants",
@@ -265921,8 +265921,8 @@
       "slug": "meshtastic-meshtastic-android",
       "platform": "github",
       "source_url": "https://github.com/meshtastic/Meshtastic-Android",
-      "source_version": "9f0e7fac",
-      "content_hash": "1e77cad5f0a57f9f4d35d206762d15f33e03bb6ba1fed49d18b16403574fba28",
+      "source_version": "d4dd1c21",
+      "content_hash": "b500dcab889254e47cb3a0be438e5345ea442968c57056dd2b4889d7ab15e008",
       "dossier_path": "07_PROJECT_LEARNING/meshtastic-meshtastic-android-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/meshtastic-meshtastic-android-learnings.md",
       "promoted_rules": [
@@ -266010,6 +266010,11 @@
           "number": 15852,
           "title": "crash when the app closes or relaunches on a headset",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16222,
+          "title": "recommend libnotify in the .deb",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -266017,7 +266022,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T03:04:23.494Z",
+      "verified_at": "2026-12-28T02:52:16.198Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -266123,10 +266128,10 @@
       "relative_path": "08_VERIFICATION/meshtastic-meshtastic-android-verification-protocol-empirical-defect-shield-for-.md",
       "title": "Verification Protocol: Empirical Defect Shield for meshtastic/Meshtastic-Android",
       "repository": "meshtastic/Meshtastic-Android",
-      "source_version": "9f0e7fac",
-      "content_hash": "08648779d51587f7851b123372c20fb79c6dd14867918411439b5abd74b0d2ca",
+      "source_version": "d4dd1c21",
+      "content_hash": "0a8373317e4d1c2df2621b8f8f2ce4c25b3090a955201b0842870fa3e09a1baf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T03:04:25.637Z"
+      "persisted_at": "2026-12-28T02:52:17.838Z"
     },
     "domain_intelligence-technical-construction-intelligence-meshtastic-meshtastic-android-learnings-core": {
       "item_id": "domain_intelligence-technical-construction-intelligence-meshtastic-meshtastic-android-learnings-core",
@@ -266148,9 +266153,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for meshtastic-meshtastic-android-learnings",
       "repository": "meshtastic-meshtastic-android-learnings",
       "source_version": "HEAD",
-      "content_hash": "22c4af25beba83d76406651b485b73e0434e43a2ac6cd032a2e4b19fbece2395",
+      "content_hash": "ab83be66ff06ba21f6e0b7c14225ec9f4eb7f6854fbf869dd2a3debbe6c7f234",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T03:04:37.047Z"
+      "persisted_at": "2026-12-28T02:52:23.310Z"
     },
     "domain_intelligence-technical-construction-intelligence-lancedb-lancedb-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-lancedb-lancedb-learnings-core-invariants",
@@ -441515,10 +441520,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-meshtastic-meshtastic-android-architecture-intelligence-meshtastic-meshtastic-an.md",
       "title": "Architecture Intelligence: meshtastic/Meshtastic-Android Core Invariants",
       "repository": "meshtastic/Meshtastic-Android",
-      "source_version": "9ea2cb82",
-      "content_hash": "f6dd6ccb7afc459021a4c754c26422ec0b71125efb82c73868bc94ca71a0e8ae",
+      "source_version": "d4dd1c21",
+      "content_hash": "5a7283fb6b49b168a2b7981074c6b42c49b0e02898a0f59a7d1fff478a8101f9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T21:22:30.462Z"
+      "persisted_at": "2026-12-28T02:52:17.505Z"
     },
     "candidate_directive-connections-neutral-failure-text-for-non-bluetooth-links": {
       "item_id": "candidate_directive-connections-neutral-failure-text-for-non-bluetooth-links",
@@ -441540,9 +441545,9 @@
       "title": "Architecture Intelligence: meshtastic-meshtastic-android-learnings Core Invariants",
       "repository": "meshtastic-meshtastic-android-learnings",
       "source_version": "HEAD",
-      "content_hash": "7a0e18633ac349e339cf0fd967b2639f1138be29b167fe4de7e4ac40d1105816",
+      "content_hash": "4a3b70b6eb134e7f0085fd9ee963b9240caac5ebb4599c35781f96db3d92fc96",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T21:22:36.112Z"
+      "persisted_at": "2026-12-28T02:52:22.978Z"
     },
     "rule-12299": {
       "learning_id": "rule-12299",
@@ -570876,9 +570881,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "4e2ece289f0460740707348dfb78bfc439bdd82a1bf9bcc492142d100eaefdd0",
+      "content_hash": "37f5bae9f2d004e29ec3099d382d6fd984814232adbf912f49417e53c856d86c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T00:07:19.649Z"
+      "persisted_at": "2026-12-28T02:52:25.229Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -585243,13 +585248,13 @@
       "item_id": "candidate_directive-panels-show-and-drag-the-layer-panel-s-scrollbars",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-PPM4-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-M0T4-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
       "title": "panels): show and drag the layer panel's scrollbars",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "a858a1d202c7865cda04f78c6240c5c5ac4bf44d12a3a246f5cf2edafbf89fb6",
+      "content_hash": "16843ecc25f387af5abc0ae06d27ad6699a4a2077106a4b2655d887eaf9c9fdb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T00:07:19.277Z"
+      "persisted_at": "2026-12-28T02:52:24.857Z"
     },
     "rule-16117": {
       "learning_id": "rule-16117",
@@ -589140,6 +589145,44 @@
       "content_hash": "47d4e534152133274d57754e1a7bd2de1799354a1526cb3d5023dcb3e727398c",
       "domain_letter": "H",
       "persisted_at": "2026-12-28T02:33:32.761Z"
+    },
+    "rule-16222": {
+      "learning_id": "rule-16222",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16222,
+      "title": "recommend libnotify in the .deb",
+      "source_url": "https://github.com/meshtastic/Meshtastic-Android",
+      "source_version": "d4dd1c21",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T02:52:16.198Z"
+    },
+    "candidate_directive-recommend-libnotify-in-the-deb": {
+      "item_id": "candidate_directive-recommend-libnotify-in-the-deb",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LUUB-recommend-libnotify-in-the-deb.md",
+      "title": "recommend libnotify in the .deb",
+      "repository": "meshtastic/Meshtastic-Android",
+      "source_version": "d4dd1c21",
+      "content_hash": "bfcc33de290744011ba7013b8ba7e27198f74dfae4a7f928a5cf58b208691525",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-28T02:52:17.125Z"
+    },
+    "candidate_directive-desktop-recommend-libnotify-in-the-deb": {
+      "item_id": "candidate_directive-desktop-recommend-libnotify-in-the-deb",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LZ2M-desktop-recommend-libnotify-in-the-deb.md",
+      "title": "desktop): recommend libnotify in the .deb",
+      "repository": "meshtastic-meshtastic-android-learnings",
+      "source_version": "HEAD",
+      "content_hash": "82681d7928bba677f2f9b3820d1635be85bf6c492b817bbc85a2466c7b76617e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-28T02:52:22.606Z"
     }
   },
   "ai-builder-brain": {

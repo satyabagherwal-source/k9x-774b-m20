@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T02:33:32.761Z",
+  "last_updated": "2026-12-28T02:52:25.229Z",
   "total_records": 4919,
   "domains": {
     "A": {
@@ -21656,8 +21656,8 @@
       "title": "Research & Knowledge Intelligence: autotrust/AutoTrust-Decider-Pro-35B-NVFP4 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-jev-35b-nvfp4-research-knowledge-intelligence-autotrust-autotrust-d.md",
       "repository": "autotrust/AutoTrust-Decider-Pro-35B-NVFP4",
-      "content_hash": "ef4e0524c1d97fe029a54d2f94eb7b73a6d684a0473d1131925690eecf8fdeec",
-      "created_at": "2026-12-25T02:47:30.656Z"
+      "content_hash": "a5fb501e88fe10e3ca0a4562e7a80f4dce2ec7a3626dce92009b5dc0c2626544",
+      "created_at": "2026-12-28T02:52:09.371Z"
     },
     "domain_intelligence-architecture-intelligence-jetbrains-kotlinconf-app-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-jetbrains-kotlinconf-app-core-invariants",
@@ -21716,8 +21716,8 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-jev-35b-nvfp4-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-jev-35b-nvfp4-learnings-research-knowledge-intelligence-hf-autotrus.md",
       "repository": "hf-autotrust-jev-35b-nvfp4-learnings",
-      "content_hash": "d7ba0be9e689d7c658e044ee9e6db59d72670e96eeca4c5f3f27462fbc06ead3",
-      "created_at": "2026-12-25T02:47:50.763Z"
+      "content_hash": "d65543fa46824238f0e570113488dfe72e57a0f00bb0e4e9df7e48d15f62d740",
+      "created_at": "2026-12-28T02:52:21.392Z"
     },
     "domain_intelligence-architecture-intelligence-jetbrains-kotlinconf-app-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-jetbrains-kotlinconf-app-learnings-core-invariants",
@@ -59560,8 +59560,8 @@
       "title": "Architecture Intelligence: meshtastic/Meshtastic-Android Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-meshtastic-meshtastic-android-architecture-intelligence-meshtastic-meshtastic-an.md",
       "repository": "meshtastic/Meshtastic-Android",
-      "content_hash": "f6dd6ccb7afc459021a4c754c26422ec0b71125efb82c73868bc94ca71a0e8ae",
-      "created_at": "2026-12-04T21:22:30.462Z"
+      "content_hash": "5a7283fb6b49b168a2b7981074c6b42c49b0e02898a0f59a7d1fff478a8101f9",
+      "created_at": "2026-12-28T02:52:17.505Z"
     },
     "domain_intelligence-architecture-intelligence-meshtastic-meshtastic-android-learnings-core-invariant": {
       "record_id": "domain_intelligence-architecture-intelligence-meshtastic-meshtastic-android-learnings-core-invariant",
@@ -59569,8 +59569,8 @@
       "title": "Architecture Intelligence: meshtastic-meshtastic-android-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-meshtastic-meshtastic-android-learnings-architecture-intelligence-meshtastic-mes.md",
       "repository": "meshtastic-meshtastic-android-learnings",
-      "content_hash": "7a0e18633ac349e339cf0fd967b2639f1138be29b167fe4de7e4ac40d1105816",
-      "created_at": "2026-12-04T21:22:36.112Z"
+      "content_hash": "4a3b70b6eb134e7f0085fd9ee963b9240caac5ebb4599c35781f96db3d92fc96",
+      "created_at": "2026-12-28T02:52:22.978Z"
     },
     "DOM-F-D00A1EA3": {
       "record_id": "DOM-F-D00A1EA3",
@@ -86015,8 +86015,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "4e2ece289f0460740707348dfb78bfc439bdd82a1bf9bcc492142d100eaefdd0",
-      "created_at": "2026-12-28T00:07:19.649Z"
+      "content_hash": "37f5bae9f2d004e29ec3099d382d6fd984814232adbf912f49417e53c856d86c",
+      "created_at": "2026-12-28T02:52:25.229Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",
