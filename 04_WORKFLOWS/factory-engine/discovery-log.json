@@ -25276,5 +25276,17 @@
     "qualityScore": 3102,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-28T18:28:03.841Z"
+  },
+  {
+    "name": "sand-ai/MAGI-2",
+    "fullName": "sand-ai/MAGI-2",
+    "url": "https://huggingface.co/sand-ai/MAGI-2",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: sand-ai/MAGI-2 (169 likes, 0 downloads)",
+    "likes": 169,
+    "downloads": 0,
+    "qualityScore": 1690,
+    "discoveredAt": "2026-12-28T22:37:05.887Z"
   }
 ]

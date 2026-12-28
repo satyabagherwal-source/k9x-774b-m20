@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T22:25:35.230Z",
-  "total_records": 4949,
+  "last_updated": "2026-12-28T22:40:14.364Z",
+  "total_records": 4954,
   "domains": {
     "A": {
       "total": 62,
@@ -153,7 +153,7 @@
       ]
     },
     "D": {
-      "total": 1578,
+      "total": 1581,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1732,7 +1732,10 @@
         "domain_intelligence-research-knowledge-intelligence-hf-oracomputing-muse-glimmer-1-5-30b-ora-gguf-le",
         "DOM-D-FFE7C43D",
         "domain_intelligence-research-knowledge-intelligence-flox-flox-core-invariants",
-        "domain_intelligence-research-knowledge-intelligence-flox-flox-learnings-core-invariants"
+        "domain_intelligence-research-knowledge-intelligence-flox-flox-learnings-core-invariants",
+        "domain_intelligence-research-knowledge-intelligence-sand-ai-magi-2-core-invariants",
+        "DOM-D-E859EF01",
+        "domain_intelligence-research-knowledge-intelligence-hf-sand-ai-magi-2-learnings-core-invariants"
       ]
     },
     "E": {
@@ -4499,7 +4502,7 @@
       ]
     },
     "K": {
-      "total": 418,
+      "total": 420,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -4918,7 +4921,9 @@
         "domain_intelligence-quality-verification-intelligence-gitoxidelabs-gitoxide-learnings-core-invariant",
         "DOM-K-2B8C990F",
         "domain_intelligence-quality-verification-intelligence-tableproapp-tablepro-core-invariants",
-        "domain_intelligence-quality-verification-intelligence-tableproapp-tablepro-learnings-core-invariants"
+        "domain_intelligence-quality-verification-intelligence-tableproapp-tablepro-learnings-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-raghav453-multilipi-hreflang-generator-core-in",
+        "domain_intelligence-quality-verification-intelligence-raghav453-multilipi-hreflang-generator-learnin"
       ]
     },
     "L": {
@@ -10719,8 +10724,8 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zvec-ai-zvec-grep-learnings-technical-construction-intelligence-zvec-ai-zvec-gre.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "004f8ad490f56061cc808e57c917e1c4604bac41ce860aaa0973a2c7ba30ca54",
-      "created_at": "2026-12-28T22:25:35.230Z"
+      "content_hash": "3ff9c3bf2740c42c4f3d2c6b8db507605e1c1168206903fe513df1617af06ab6",
+      "created_at": "2026-12-28T22:40:14.364Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -90072,6 +90077,84 @@
       "repository": "obytes-react-native-template-obytes-learnings",
       "content_hash": "017f5423a9a6dfc3d3a876577cde6bad038ccbb57dce92d001011657201620f3",
       "created_at": "2026-12-28T21:50:48.047Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-sand-ai-magi-2-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-sand-ai-magi-2-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: sand-ai/MAGI-2 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sand-ai-magi-2-research-knowledge-intelligence-sand-ai-magi-2-core-invariants.md",
+      "repository": "sand-ai/MAGI-2",
+      "content_hash": "bac8a59ce2edbde1a5307a60e64dfcd3cda23990262d0a642f9e77ca528f3fb5",
+      "created_at": "2026-12-28T22:39:21.134Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-raghav453-multilipi-hreflang-generator-core-in": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-raghav453-multilipi-hreflang-generator-core-in",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: raghav453/multilipi-hreflang-generator Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-raghav453-multilipi-hreflang-generator-quality-verification-intelligence-raghav4.md",
+      "repository": "raghav453/multilipi-hreflang-generator",
+      "content_hash": "bf7e93e1d847de35e569264c7d71d04d1f0e349fdb22befd9c19151d36950dfb",
+      "created_at": "2026-12-28T22:39:27.267Z"
+    },
+    "DOM-D-E859EF01": {
+      "record_id": "DOM-D-E859EF01",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): sand-ai/MAGI-2",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-sand-ai-magi-2-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/sand-ai/MAGI-2](https://huggingface.co/sand-ai/MAGI-2))  \n> **Source Version**: `hf-sand-ai-m`  \n> **License**: Open-Source  \n> **Synthesized By**: zero-clone-",
+      "content_hash": "b533e8da5a4d2d414238efc2b725d4161fe1756c777dde4adbe87ca8c79f0c5b",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-sand-ai-magi-2-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-sand-ai-magi-2-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co",
+      "provenance": {
+        "source_uri": "project://hf-sand-ai-magi-2/hf-sand-ai-magi-2-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-28T22:39:34.670Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-sand-ai-magi-2)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-sand-ai-magi-2"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-28T22:40:05.881Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-sand-ai-magi-2-learnings-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-sand-ai-magi-2-learnings-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-sand-ai-magi-2-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sand-ai-magi-2-learnings-research-knowledge-intelligence-hf-sand-ai-magi-2-le.md",
+      "repository": "hf-sand-ai-magi-2-learnings",
+      "content_hash": "804490586d60583571a2eb8ab87e694058709a5ee1d8aacf8b325cc8ef18ba8d",
+      "created_at": "2026-12-28T22:40:06.659Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-raghav453-multilipi-hreflang-generator-learnin": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-raghav453-multilipi-hreflang-generator-learnin",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: raghav453-multilipi-hreflang-generator-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-raghav453-multilipi-hreflang-generator-learnings-quality-verification-intelligen.md",
+      "repository": "raghav453-multilipi-hreflang-generator-learnings",
+      "content_hash": "f0e4b607535e8050b467f9b4d47f5469db8034e7a776d35bea00ff6917f5ae4e",
+      "created_at": "2026-12-28T22:40:11.385Z"
     }
   }
 }

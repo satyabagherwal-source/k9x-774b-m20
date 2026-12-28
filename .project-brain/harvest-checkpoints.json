@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-28T22:25:21.955Z",
+  "last_updated": "2026-12-28T22:39:26.499Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -13086,14 +13086,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-raghav453-multilipi-hreflang-generator",
-      "content_hash": "93850186748e9c520e9468bf0758632e0c40317784174e9097680d02ee997fbc",
-      "verified_at": "2026-10-19T19:03:30.164Z",
+      "content_hash": "9badb60f5adf3658487c46915ac4aa9e9b6bdd12f69019de50386cb71bb329dd",
+      "verified_at": "2026-12-28T22:39:26.498Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-10-19T19:03:30.164Z"
+      "last_updated": "2026-12-28T22:39:26.498Z"
     },
     "yshrsmz/BuildKonfig": {
       "repository": "yshrsmz/BuildKonfig",
@@ -23759,6 +23759,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-28T18:32:00.739Z"
+    },
+    "sand-ai/MAGI-2": {
+      "repository": "sand-ai/MAGI-2",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-sand-ai-magi-2",
+      "content_hash": "9f0020cf53edec8545b4def9d40f3ddbad7b5375a9d3088ec594fbb61fdb2d97",
+      "verified_at": "2026-12-28T22:39:20.730Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-28T22:39:20.730Z"
     }
   },
   "repos": {

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T22:25:21.950Z",
-  "total_cycles_completed": 21056,
-  "total_learnings_persisted": 21056,
+  "last_updated": "2026-12-28T22:39:26.495Z",
+  "total_cycles_completed": 21058,
+  "total_learnings_persisted": 21058,
   "total_rules_promoted": 17660,
   "history": [
-    {
-      "timestamp": "2026-12-27T20:02:33.304Z",
-      "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
-      "learningId": "learn-huggingface-autotrust-jev-27b-vl",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-27T20:02:43.846Z",
-      "repository": "fabio-rovai/open-ontologies",
-      "learningId": "learn-github-fabio-rovai-open-ontologies",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-27T20:02:50.287Z",
       "repository": "NucleoidAI/Nucleoid",
@@ -1403,6 +1389,20 @@
       "repository": "Bitterbot-AI/bitterbot-desktop",
       "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T22:39:20.727Z",
+      "repository": "sand-ai/MAGI-2",
+      "learningId": "learn-huggingface-sand-ai-magi-2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T22:39:26.495Z",
+      "repository": "raghav453/multilipi-hreflang-generator",
+      "learningId": "learn-github-raghav453-multilipi-hreflang-generator",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

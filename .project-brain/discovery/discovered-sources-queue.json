@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-28T22:25:27.706Z",
+  "updated_at": "2026-12-28T22:40:10.430Z",
   "stats": {
-    "total_discovered": 23657,
-    "approved_pending_harvest": 22503,
+    "total_discovered": 23666,
+    "approved_pending_harvest": 22512,
     "harvested_count": 0,
     "rejected_count": 1154,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22467,
+      "COMMUNITY_AND_EXPERT": 22476,
       "OFFICIAL_DOCUMENTATION": 697,
       "STANDARDS_AND_SPECIFICATIONS": 271,
       "ENGINEERING_BLOGS": 16,
@@ -512408,6 +512408,204 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/octodns-octodns-learnings.md",
         "fileName": "octodns-octodns-learnings.md"
+      }
+    },
+    "SRC-B0752E714401": {
+      "id": "SRC-B0752E714401",
+      "url": "https://huggingface.co/sand-ai/MAGI-2",
+      "title": "https://huggingface.co/sand-ai/MAGI-2",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T22:40:06.069Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-sand-ai-magi-2-learnings.md",
+        "fileName": "hf-sand-ai-magi-2-learnings.md"
+      }
+    },
+    "SRC-70E4EE6266EC": {
+      "id": "SRC-70E4EE6266EC",
+      "url": "https://github.com/raghav453/multilipi-hreflang-generator",
+      "title": "https://github.com/raghav453/multilipi-hreflang-generator",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T22:40:07.230Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/raghav453-multilipi-hreflang-generator-learnings.md",
+        "fileName": "raghav453-multilipi-hreflang-generator-learnings.md"
+      }
+    },
+    "SRC-540D6CBE1D26": {
+      "id": "SRC-540D6CBE1D26",
+      "url": "https://example.com/fr",
+      "title": "https://example.com/fr",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T22:40:07.800Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/raghav453-multilipi-hreflang-generator-learnings.md",
+        "fileName": "raghav453-multilipi-hreflang-generator-learnings.md"
+      }
+    },
+    "SRC-38355C216572": {
+      "id": "SRC-38355C216572",
+      "url": "https://example.com/de",
+      "title": "https://example.com/de",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T22:40:08.015Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/raghav453-multilipi-hreflang-generator-learnings.md",
+        "fileName": "raghav453-multilipi-hreflang-generator-learnings.md"
+      }
+    },
+    "SRC-721BE13EBDA3": {
+      "id": "SRC-721BE13EBDA3",
+      "url": "https://multilipi.com/",
+      "title": "https://multilipi.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T22:40:08.246Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/raghav453-multilipi-hreflang-generator-learnings.md",
+        "fileName": "raghav453-multilipi-hreflang-generator-learnings.md"
+      }
+    },
+    "SRC-C7A7124E94F6": {
+      "id": "SRC-C7A7124E94F6",
+      "url": "https://your-github-org.github.io/multilipi-hreflang-toolkit",
+      "title": "https://your-github-org.github.io/multilipi-hreflang-toolkit",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T22:40:08.878Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/raghav453-multilipi-hreflang-generator-learnings.md",
+        "fileName": "raghav453-multilipi-hreflang-generator-learnings.md"
+      }
+    },
+    "SRC-478FD3DCB5F7": {
+      "id": "SRC-478FD3DCB5F7",
+      "url": "https://github.com/multilipi/multilipi-hreflang-toolkit.git",
+      "title": "https://github.com/multilipi/multilipi-hreflang-toolkit.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T22:40:09.872Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/raghav453-multilipi-hreflang-generator-learnings.md",
+        "fileName": "raghav453-multilipi-hreflang-generator-learnings.md"
+      }
+    },
+    "SRC-18678B531B47": {
+      "id": "SRC-18678B531B47",
+      "url": "https://multilipi.com/blog",
+      "title": "https://multilipi.com/blog",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T22:40:10.212Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/raghav453-multilipi-hreflang-generator-learnings.md",
+        "fileName": "raghav453-multilipi-hreflang-generator-learnings.md"
+      }
+    },
+    "SRC-ADDB14873A11": {
+      "id": "SRC-ADDB14873A11",
+      "url": "https://multilipi.com/SEO-audit-tool",
+      "title": "https://multilipi.com/SEO-audit-tool",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T22:40:10.430Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/raghav453-multilipi-hreflang-generator-learnings.md",
+        "fileName": "raghav453-multilipi-hreflang-generator-learnings.md"
       }
     }
   }

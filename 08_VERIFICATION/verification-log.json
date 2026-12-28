@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261226-GP6R",
-    "timestamp": "2026-12-26T00:24:57.987Z",
-    "repository": "yshrsmz/BuildKonfig",
-    "learningId": "learn-github-yshrsmz-buildkonfig",
-    "contentHash": "9e42e10374676fab61aea11b3da6587b3a0c2fc37b19e728f4ae238871ae6e11",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261226-GXXQ",
-    "timestamp": "2026-12-26T00:25:09.326Z",
-    "repository": "trinodb/trino",
-    "learningId": "learn-github-trinodb-trino",
-    "contentHash": "2b78ba3ca409371bd3f82dc0efe21ab7625caf90165b2ff8bda31be8b1fff26c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261226-DHJV",
     "timestamp": "2026-12-26T00:50:27.739Z",
     "repository": "ClementTsang/bottom",
@@ -7492,6 +7462,36 @@
     "contentHash": "9cf7965f70535fd8ff19d9c5ea470d587c5d0adf8d2aef07521a979a3fd49c9e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-0FBE",
+    "timestamp": "2026-12-28T22:39:20.714Z",
+    "repository": "sand-ai/MAGI-2",
+    "learningId": "learn-huggingface-sand-ai-magi-2",
+    "contentHash": "9f0020cf53edec8545b4def9d40f3ddbad7b5375a9d3088ec594fbb61fdb2d97",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-0JOH",
+    "timestamp": "2026-12-28T22:39:26.369Z",
+    "repository": "raghav453/multilipi-hreflang-generator",
+    "learningId": "learn-github-raghav453-multilipi-hreflang-generator",
+    "contentHash": "9badb60f5adf3658487c46915ac4aa9e9b6bdd12f69019de50386cb71bb329dd",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

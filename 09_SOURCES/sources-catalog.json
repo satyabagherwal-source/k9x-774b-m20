@@ -8693,10 +8693,10 @@
     "repository": "raghav453/multilipi-hreflang-generator",
     "platform": "github",
     "sourceUrl": "https://github.com/raghav453/multilipi-hreflang-generator",
-    "sourceVersion": "ca4d146c",
+    "sourceVersion": "74785077",
     "license": "MIT",
-    "contentHash": "93850186748e9c520e9468bf0758632e0c40317784174e9097680d02ee997fbc",
-    "lastHarvestedAt": "2026-10-19T19:03:30.159Z",
+    "contentHash": "9badb60f5adf3658487c46915ac4aa9e9b6bdd12f69019de50386cb71bb329dd",
+    "lastHarvestedAt": "2026-12-28T22:39:26.375Z",
     "learningId": "learn-github-raghav453-multilipi-hreflang-generator"
   },
   "yshrsmz-buildkonfig": {
@@ -15698,5 +15698,15 @@
     "contentHash": "cf0a0c058231dcbd5ea7f8ef429b12f67416806251edde6cb8e9c9f75bda5fd8",
     "lastHarvestedAt": "2026-12-28T18:32:00.726Z",
     "learningId": "learn-github-fujiwarachoki-supoclip"
+  },
+  "hf-sand-ai-magi-2": {
+    "repository": "sand-ai/MAGI-2",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/sand-ai/MAGI-2",
+    "sourceVersion": "hf-sand-ai-magi-2",
+    "license": "Open-Source",
+    "contentHash": "9f0020cf53edec8545b4def9d40f3ddbad7b5375a9d3088ec594fbb61fdb2d97",
+    "lastHarvestedAt": "2026-12-28T22:39:20.720Z",
+    "learningId": "learn-huggingface-sand-ai-magi-2"
   }
 }

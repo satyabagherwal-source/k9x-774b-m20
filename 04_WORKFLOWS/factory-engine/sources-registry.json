@@ -76,8 +76,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-28T22:25:26.379Z",
-    "lastVerified": "2026-12-28T22:25:26.379Z",
+    "lastChecked": "2026-12-28T22:39:34.464Z",
+    "lastVerified": "2026-12-28T22:39:34.464Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -146,12 +146,12 @@
     "lastVerified": "2026-12-27T23:52:01.685Z"
   },
   "dathere-qsv": {
-    "name": "dathere/qsv",
+    "name": "qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T21:33:34.034Z",
-    "lastVerified": "2026-12-28T21:33:34.034Z",
+    "lastChecked": "2026-12-28T22:39:34.457Z",
+    "lastVerified": "2026-12-28T22:39:34.457Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -160,7 +160,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "0fc0d65a"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1220,8 +1221,8 @@
     "officialUrl": "https://github.com/RustCrypto/hashes",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T14:03:52.759Z",
-    "lastVerified": "2026-12-28T14:03:52.759Z",
+    "lastChecked": "2026-12-28T22:39:29.798Z",
+    "lastVerified": "2026-12-28T22:39:29.798Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustcrypto-hashes",
@@ -4642,9 +4643,9 @@
   "skytable-skytable": {
     "name": "skytable",
     "officialUrl": "https://github.com/skytable/skytable",
-    "lastChecked": "2026-12-27T06:22:27.664Z",
+    "lastChecked": "2026-12-28T22:39:31.894Z",
     "revisionIdentifier": "b5e93bbc",
-    "lastVerified": "2026-12-27T06:22:27.664Z"
+    "lastVerified": "2026-12-28T22:39:31.894Z"
   },
   "xiaochangxu-avbox": {
     "name": "XiaochangXu/AVBox",
@@ -5333,9 +5334,9 @@
   "checkmarx-kics": {
     "name": "kics",
     "officialUrl": "https://github.com/Checkmarx/kics",
-    "lastChecked": "2026-12-27T11:07:54.598Z",
+    "lastChecked": "2026-12-28T22:39:27.148Z",
     "revisionIdentifier": "535abc54",
-    "lastVerified": "2026-12-27T11:07:54.599Z"
+    "lastVerified": "2026-12-28T22:39:27.148Z"
   },
   "starrocks-starrocks": {
     "name": "StarRocks/starrocks",
@@ -9259,5 +9260,46 @@
     "lastChecked": "2026-12-28T22:25:04.816Z",
     "revisionIdentifier": "b1edfdf3",
     "lastVerified": "2026-12-28T22:25:04.816Z"
+  },
+  "hf-sand-ai-magi-2": {
+    "name": "sand-ai/MAGI-2",
+    "officialUrl": "https://huggingface.co/sand-ai/MAGI-2",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-28T22:39:19.647Z",
+    "lastVerified": "2026-12-28T22:39:19.647Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-sand-ai-magi-2",
+    "contentHash": "9f0020cf53edec8545b4def9d40f3ddbad7b5375a9d3088ec594fbb61fdb2d97",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "raghav453-multilipi-hreflang-generator": {
+    "name": "raghav453/multilipi-hreflang-generator",
+    "officialUrl": "https://github.com/raghav453/multilipi-hreflang-generator",
+    "sourceType": "github",
+    "technology": "JavaScript",
+    "lastChecked": "2026-12-28T22:39:25.385Z",
+    "lastVerified": "2026-12-28T22:39:25.385Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-raghav453-multilipi-hreflang-generator",
+    "contentHash": "9badb60f5adf3658487c46915ac4aa9e9b6bdd12f69019de50386cb71bb329dd",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "rickclephas-kmp-nativecoroutines": {
+    "name": "KMP-NativeCoroutines",
+    "officialUrl": "https://github.com/rickclephas/KMP-NativeCoroutines",
+    "lastChecked": "2026-12-28T22:39:24.393Z",
+    "revisionIdentifier": "fb166e0b",
+    "lastVerified": "2026-12-28T22:39:24.393Z"
   }
 }

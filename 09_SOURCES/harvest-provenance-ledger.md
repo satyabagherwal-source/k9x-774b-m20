@@ -22482,3 +22482,6 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `42ac5df9` | Multi-dimensional audit evidence | 2026-12-28T22:08:23.115Z |
 | `learn-github-octodns-octodns` | `https://github.com/octodns/octodns` | `01ec548b` | Multi-dimensional audit evidence | 2026-12-28T22:25:14.293Z |
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `24680b0f` | Multi-dimensional audit evidence | 2026-12-28T22:25:21.942Z |
+| `learn-huggingface-sand-ai-magi-2` | `https://huggingface.co/sand-ai/MAGI-2` | `hf-sand-ai` | Multi-dimensional audit evidence | 2026-12-28T22:39:20.720Z |
+| `learn-github-raghav453-multilipi-hreflang-generator` | `https://github.com/raghav453/multilipi-hreflang-generator` | `74785077` | Multi-dimensional audit evidence | 2026-12-28T22:39:26.375Z |
+| `learn-dom-d-e859ef01` | `project://hf-sand-ai-magi-2` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-sand-ai-magi-2-learnings.md` | 2026-12-28T22:40:05.948Z |

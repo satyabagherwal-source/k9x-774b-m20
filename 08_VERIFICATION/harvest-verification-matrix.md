@@ -22449,3 +22449,6 @@
 | `CYCLE-20261228-WLZ8` | `2026-12-28T22:08:23.108Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16328` | Yes (`9a33ff5c...`) |
 | `CYCLE-20261228-IA7J` | `2026-12-28T22:25:14.287Z` | `octodns/octodns` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16329` | Yes (`6c42cc64...`) |
 | `CYCLE-20261228-IG3Z` | `2026-12-28T22:25:21.935Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16330` | Yes (`9cf7965f...`) |
+| `CYCLE-20261228-0FBE` | `2026-12-28T22:39:20.714Z` | `sand-ai/MAGI-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sand-ai-magi-2-learnings.md` | Yes (`9f0020cf...`) |
+| `CYCLE-20261228-0JOH` | `2026-12-28T22:39:26.369Z` | `raghav453/multilipi-hreflang-generator` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/raghav453-multilipi-hreflang-generator-learnings.md` | Yes (`9badb60f...`) |
+| `CYCLE-2026-12-28-PROJ-EVOLVE` | `2026-12-28T22:40:05.948Z` | `hf-sand-ai-magi-2` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-E859EF01` [Domain D] | Yes (`b533e8da...`) |
