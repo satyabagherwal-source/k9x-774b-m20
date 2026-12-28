@@ -25234,5 +25234,20 @@
     "qualityScore": 6358,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-28T08:35:32.641Z"
+  },
+  {
+    "name": "k-graph-saas",
+    "fullName": "KrisWuli006/k-graph-saas",
+    "url": "https://github.com/KrisWuli006/k-graph-saas",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": "GraphRAG 企业知识库与知识图谱｜从 PDF、Word 和网页抽取实体与关系，支持 RAG 问答、知识图谱可视化、跨文档溯源和 Docker 私有化部署。Self-hosted, multi-tenant knowledge graph SaaS. Combine Neo4j and Milvus for hybrid search and document Q&A with source citations. Includes an MCP server.",
+    "stars": 1873,
+    "forks": 70,
+    "openIssues": 2,
+    "language": "Python",
+    "qualityScore": 1212,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-28T16:53:23.873Z"
   }
 ]

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-28T16:35:10.478Z",
-  "total_verified_learnings": 9431,
+  "last_updated": "2026-12-28T16:57:32.529Z",
+  "total_verified_learnings": 9432,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41996,
+  "total_items": 42005,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "a0f12ae2da40e4ec4cfa49b267a81f5e7912c51c51aed16d0f43ed6af58d3f15",
+      "content_hash": "d1aabf6a0982a8edb6de798b00be20f8f69537b183c0f1bd2041ebcfa18ac2c6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T16:16:33.328Z"
+      "persisted_at": "2026-12-28T16:57:32.017Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "2a4bd2316f142e2578566a4f0c3b4d648b0358cd48e6e4ff4d0a184c46521a0b",
+      "content_hash": "419efc72d4bb88712e6439a450d25b1111d220e0cc37e6a429834d172cb9f16b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T16:16:33.823Z"
+      "persisted_at": "2026-12-28T16:57:32.529Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "70c817bb52e0c9883761a395b971bcdcd8be10c3278024381f449921e0e464ce",
+      "content_hash": "61382bd918eb1683eb2cfb229ad1f65a0e73dcf0f8ecfa67013feb27a82ec08d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T16:16:31.291Z"
+      "persisted_at": "2026-12-28T16:57:29.776Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -492331,13 +492331,13 @@
       "item_id": "candidate_directive-k",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-6I3L-k.md",
-      "title": "收藏统计在窄屏下缩写为 k, 避免被收藏按钮切掉",
-      "repository": "open-ani/animeko",
-      "source_version": "61d79bcb",
-      "content_hash": "fae918c051c2519a09894660ba72a54a4c763d84d07cafb803f1d1b12175eb97",
-      "domain_letter": "K",
-      "persisted_at": "2026-12-12T05:57:34.120Z"
+      "relative_path": "11_INBOX/candidate-directives/CD-S9WH-k.md",
+      "title": "更新 K 标志和图谱动效，改进新对话与知识库导航",
+      "repository": "KrisWuli006/k-graph-saas",
+      "source_version": "e40a79ec",
+      "content_hash": "b81aa09bb88ca4ff5ed246940fd72eb94304f5a1c78fa70893c7bbddcd266524",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T16:57:05.058Z"
     },
     "domain_intelligence-quality-verification-intelligence-open-ani-animeko-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-open-ani-animeko-core-invariants",
@@ -571201,9 +571201,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "f69b9adca0e9ccd0b1dce2650744bf0b06672b95eb49feb4ec1f766de4f85511",
+      "content_hash": "f7280e76d71cbebf05daecf8c2d89ff283ca29b56a7f901c8f9aae18e770df36",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T16:16:30.718Z"
+      "persisted_at": "2026-12-28T16:57:29.226Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -583370,13 +583370,13 @@
       "item_id": "candidate_directive-message_edit-message_delete-fix-time-limits-under-client-clock-skew",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-C551-message_edit-message_delete-fix-time-limits-under-client-clock-skew.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-SU9V-message_edit-message_delete-fix-time-limits-under-client-clock-skew.md",
       "title": "message_edit, message_delete: Fix time limits under client clock skew.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "af838299402d2338e7a7148c3441eb16383f9648ba213f52b3adfcbc161036f8",
+      "content_hash": "8ea266bbafa21af2db0f31685dec28f21d681258305d014f3f7936f39f4827e0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T16:16:32.774Z"
+      "persisted_at": "2026-12-28T16:57:31.460Z"
     },
     "rule-16060": {
       "learning_id": "rule-16060",
@@ -585583,13 +585583,13 @@
       "item_id": "candidate_directive-panels-show-and-drag-the-layer-panel-s-scrollbars",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-C32I-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-SS4H-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
       "title": "panels): show and drag the layer panel's scrollbars",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "ae46bb04b25bef82aff88e76f43343970ffd610e0deb7ff5c98b0273aabc8c83",
+      "content_hash": "690bf779ae452487410d223d454b97d331967adf9b07d4bf92eb76c3e46d1fbc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T16:16:30.091Z"
+      "persisted_at": "2026-12-28T16:57:28.674Z"
     },
     "rule-16117": {
       "learning_id": "rule-16117",
@@ -592014,6 +592014,137 @@
       "content_hash": "7291b09292e709bd6363640df77b1d2c81fdfec08a45b10455a3989fe6d90111",
       "domain_letter": "G",
       "persisted_at": "2026-12-28T16:35:09.516Z"
+    },
+    "learn-github-kriswuli006-k-graph-saas": {
+      "learning_id": "learn-github-kriswuli006-k-graph-saas",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "KrisWuli006/k-graph-saas",
+      "repository": "KrisWuli006/k-graph-saas",
+      "slug": "kriswuli006-k-graph-saas",
+      "platform": "github",
+      "source_url": "https://github.com/KrisWuli006/k-graph-saas",
+      "source_version": "e40a79ec",
+      "content_hash": "860f2664ffd289e4fbda0d65f97e10b75a70ad37c306e4c1d60f924948963252",
+      "dossier_path": "07_PROJECT_LEARNING/kriswuli006-k-graph-saas-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/kriswuli006-k-graph-saas-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 16294,
+          "title": "更新 K 标志和图谱动效，改进新对话与知识库导航",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-28T16:57:03.887Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-16294": {
+      "learning_id": "rule-16294",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16294,
+      "title": "更新 K 标志和图谱动效，改进新对话与知识库导航",
+      "source_url": "https://github.com/KrisWuli006/k-graph-saas",
+      "source_version": "e40a79ec",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T16:57:03.887Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-kriswuli006-k-graph-saas-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-kriswuli006-k-graph-saas-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kriswuli006-k-graph-saas-technical-construction-intelligence-kriswuli006-k-graph.md",
+      "title": "Technical Construction Intelligence: KrisWuli006/k-graph-saas Core Invariants",
+      "repository": "KrisWuli006/k-graph-saas",
+      "source_version": "e40a79ec",
+      "content_hash": "c43b339f4c2c655a99707ceed14be3cc4f8be0283317ba4f281cd2ed0b4fd81b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T16:57:05.668Z"
+    },
+    "agent_contract-agent-contract-kriswuli006-k-graph-saas-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-kriswuli006-k-graph-saas-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/kriswuli006-k-graph-saas-agent-contract-kriswuli006-k-graph-saas-autonomous-spec.md",
+      "title": "Agent Contract: KrisWuli006/k-graph-saas Autonomous Specialist Persona",
+      "repository": "KrisWuli006/k-graph-saas",
+      "source_version": "e40a79ec",
+      "content_hash": "5cdd93e82dad051c6d2120e423ca21f245cbea82f08fa41dd060a3a678cde080",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T16:57:06.270Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-kriswuli006-k-graph-saas": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kriswuli006-k-graph-saas",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/kriswuli006-k-graph-saas-verification-protocol-empirical-defect-shield-for-krisw.md",
+      "title": "Verification Protocol: Empirical Defect Shield for KrisWuli006/k-graph-saas",
+      "repository": "KrisWuli006/k-graph-saas",
+      "source_version": "e40a79ec",
+      "content_hash": "bb2ced8bb9d657408de8c48ad8f57e28e8d0bffb4724f05c1bb22bdea5ded157",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-28T16:57:06.796Z"
+    },
+    "candidate_directive-ui-k": {
+      "item_id": "candidate_directive-ui-k",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SPCF-ui-k.md",
+      "title": "ui): 更新 K 标志和图谱动效，改进新对话与知识库导航",
+      "repository": "kriswuli006-k-graph-saas-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8759ad8873e23c48d4e08cb611fa68233d3c747537f45520bb573d94d82e542f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T16:57:25.073Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-kriswuli006-k-graph-saas-learnings-core-inva": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-kriswuli006-k-graph-saas-learnings-core-inva",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kriswuli006-k-graph-saas-learnings-technical-construction-intelligence-kriswuli0.md",
+      "title": "Technical Construction Intelligence: kriswuli006-k-graph-saas-learnings Core Invariants",
+      "repository": "kriswuli006-k-graph-saas-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4a35e54ab2b6cc992fc13bfc4125dc6e25d662043d75a8ec58a309993b916c94",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T16:57:25.597Z"
+    },
+    "agent_contract-agent-contract-kriswuli006-k-graph-saas-learnings-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-kriswuli006-k-graph-saas-learnings-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/kriswuli006-k-graph-saas-learnings-agent-contract-kriswuli006-k-graph-saas-learn.md",
+      "title": "Agent Contract: kriswuli006-k-graph-saas-learnings Autonomous Specialist Persona",
+      "repository": "kriswuli006-k-graph-saas-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b946fca2eead508a724ace1f3c76ad48723665e9f49dd070b2ac41d9f478c6ed",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T16:57:26.081Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-kriswuli006-k-graph-saas-learn": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kriswuli006-k-graph-saas-learn",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/kriswuli006-k-graph-saas-learnings-verification-protocol-empirical-defect-shield.md",
+      "title": "Verification Protocol: Empirical Defect Shield for kriswuli006-k-graph-saas-learnings",
+      "repository": "kriswuli006-k-graph-saas-learnings",
+      "source_version": "HEAD",
+      "content_hash": "84c2e0257187723fc00bcd4a4eff79d2d343f709ab16a64f11946dbeefa3b421",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-28T16:57:26.543Z"
     }
   },
   "ai-builder-brain": {

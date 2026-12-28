@@ -59,8 +59,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-28T15:38:59.455Z",
-    "lastVerified": "2026-12-28T15:38:59.455Z",
+    "lastChecked": "2026-12-28T16:57:19.005Z",
+    "lastVerified": "2026-12-28T16:57:19.005Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -77,8 +77,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-28T16:34:57.111Z",
-    "lastVerified": "2026-12-28T16:34:57.111Z",
+    "lastChecked": "2026-12-28T16:57:19.015Z",
+    "lastVerified": "2026-12-28T16:57:19.015Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1771,9 +1771,9 @@
   "trufflesecurity-trufflehog": {
     "name": "trufflehog",
     "officialUrl": "https://github.com/trufflesecurity/trufflehog",
-    "lastChecked": "2026-12-28T05:54:21.437Z",
+    "lastChecked": "2026-12-28T16:57:14.046Z",
     "revisionIdentifier": "de08ba54",
-    "lastVerified": "2026-12-28T05:54:21.437Z"
+    "lastVerified": "2026-12-28T16:57:14.046Z"
   },
   "oramasearch-orama": {
     "name": "orama",
@@ -3341,12 +3341,12 @@
     "lastVerified": "2026-12-28T12:25:21.471Z"
   },
   "llphant-llphant": {
-    "name": "LLPhant/LLPhant",
+    "name": "LLPhant",
     "officialUrl": "https://github.com/LLPhant/LLPhant",
     "sourceType": "github",
     "technology": "PHP",
-    "lastChecked": "2026-12-27T01:04:51.989Z",
-    "lastVerified": "2026-12-27T01:04:51.989Z",
+    "lastChecked": "2026-12-28T16:57:16.496Z",
+    "lastVerified": "2026-12-28T16:57:16.496Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-llphant-llphant",
@@ -3355,7 +3355,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "6ef54781"
   },
   "pemistahl-grex": {
     "name": "grex",
@@ -4007,9 +4008,9 @@
   "nitrictech-nitric": {
     "name": "nitric",
     "officialUrl": "https://github.com/nitrictech/nitric",
-    "lastChecked": "2026-12-27T04:11:12.641Z",
+    "lastChecked": "2026-12-28T16:57:11.520Z",
     "revisionIdentifier": "f70d26d0",
-    "lastVerified": "2026-12-27T04:11:12.641Z"
+    "lastVerified": "2026-12-28T16:57:11.520Z"
   },
   "qovery-replibyte": {
     "name": "Replibyte",
@@ -8703,5 +8704,36 @@
     "lastChecked": "2026-12-28T16:34:07.313Z",
     "revisionIdentifier": "2209b0fd",
     "lastVerified": "2026-12-28T16:34:07.313Z"
+  },
+  "lokoe-mehdi-scouter": {
+    "name": "scouter",
+    "officialUrl": "https://github.com/lokoe-mehdi/scouter",
+    "lastChecked": "2026-12-28T16:57:06.805Z",
+    "revisionIdentifier": "e8edc3c5",
+    "lastVerified": "2026-12-28T16:57:06.805Z"
+  },
+  "kriswuli006-k-graph-saas": {
+    "name": "KrisWuli006/k-graph-saas",
+    "officialUrl": "https://github.com/KrisWuli006/k-graph-saas",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-28T16:57:01.875Z",
+    "lastVerified": "2026-12-28T16:57:01.875Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-kriswuli006-k-graph-saas",
+    "contentHash": "860f2664ffd289e4fbda0d65f97e10b75a70ad37c306e4c1d60f924948963252",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "buresdv-cork": {
+    "name": "Cork",
+    "officialUrl": "https://github.com/buresdv/Cork",
+    "lastChecked": "2026-12-28T16:57:09.294Z",
+    "revisionIdentifier": "a67a3e2a",
+    "lastVerified": "2026-12-28T16:57:09.294Z"
   }
 }

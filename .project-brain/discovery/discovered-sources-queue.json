@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-28T16:35:08.873Z",
+  "updated_at": "2026-12-28T16:57:24.403Z",
   "stats": {
-    "total_discovered": 23524,
-    "approved_pending_harvest": 22375,
+    "total_discovered": 23540,
+    "approved_pending_harvest": 22390,
     "harvested_count": 0,
-    "rejected_count": 1149,
+    "rejected_count": 1150,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22336,
+      "COMMUNITY_AND_EXPERT": 22352,
       "OFFICIAL_DOCUMENTATION": 697,
       "STANDARDS_AND_SPECIFICATIONS": 269,
       "ENGINEERING_BLOGS": 16,
@@ -509517,6 +509517,351 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
         "fileName": "projectdiscovery-nuclei-learnings.md"
+      }
+    },
+    "SRC-98C1258EEBCB": {
+      "id": "SRC-98C1258EEBCB",
+      "url": "https://github.com/KrisWuli006/k-graph-saas",
+      "title": "https://github.com/KrisWuli006/k-graph-saas",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T16:57:19.536Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kriswuli006-k-graph-saas-learnings.md",
+        "fileName": "kriswuli006-k-graph-saas-learnings.md"
+      }
+    },
+    "SRC-F6F357BAAEA1": {
+      "id": "SRC-F6F357BAAEA1",
+      "url": "https://api.siliconflow.cn/v1/chat/completions",
+      "title": "https://api.siliconflow.cn/v1/chat/completions",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T16:57:19.863Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kriswuli006-k-graph-saas-learnings.md",
+        "fileName": "kriswuli006-k-graph-saas-learnings.md"
+      }
+    },
+    "SRC-DA2C4FEC517E": {
+      "id": "SRC-DA2C4FEC517E",
+      "url": "http://localhost:30001/",
+      "title": "http://localhost:30001/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-28T16:57:20.174Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kriswuli006-k-graph-saas-learnings.md",
+        "fileName": "kriswuli006-k-graph-saas-learnings.md"
+      }
+    },
+    "SRC-15601163B6FE": {
+      "id": "SRC-15601163B6FE",
+      "url": "https://mineru.net/api/v4",
+      "title": "https://mineru.net/api/v4",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T16:57:20.511Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kriswuli006-k-graph-saas-learnings.md",
+        "fileName": "kriswuli006-k-graph-saas-learnings.md"
+      }
+    },
+    "SRC-EE12F5AB0434": {
+      "id": "SRC-EE12F5AB0434",
+      "url": "https://paddleocr.aistudio-app.com/api/v2/ocr/jobs",
+      "title": "https://paddleocr.aistudio-app.com/api/v2/ocr/jobs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T16:57:20.815Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kriswuli006-k-graph-saas-learnings.md",
+        "fileName": "kriswuli006-k-graph-saas-learnings.md"
+      }
+    },
+    "SRC-F66152118E35": {
+      "id": "SRC-F66152118E35",
+      "url": "https://github.com/KrisWuli006",
+      "title": "https://github.com/KrisWuli006",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T16:57:21.123Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kriswuli006-k-graph-saas-learnings.md",
+        "fileName": "kriswuli006-k-graph-saas-learnings.md"
+      }
+    },
+    "SRC-6919D618EA17": {
+      "id": "SRC-6919D618EA17",
+      "url": "https://img.shields.io/github/license/KrisWuli006/k-graph-saas.svg?logo=github",
+      "title": "https://img.shields.io/github/license/KrisWuli006/k-graph-saas.svg?logo=github",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T16:57:21.452Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kriswuli006-k-graph-saas-learnings.md",
+        "fileName": "kriswuli006-k-graph-saas-learnings.md"
+      }
+    },
+    "SRC-2B573B172630": {
+      "id": "SRC-2B573B172630",
+      "url": "https://img.shields.io/github/stars/KrisWuli006/k-graph-saas?style=social",
+      "title": "https://img.shields.io/github/stars/KrisWuli006/k-graph-saas?style=social",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T16:57:21.765Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kriswuli006-k-graph-saas-learnings.md",
+        "fileName": "kriswuli006-k-graph-saas-learnings.md"
+      }
+    },
+    "SRC-8818D176AE89": {
+      "id": "SRC-8818D176AE89",
+      "url": "https://github.com/KrisWuli006/k-graph-saas/stargazers",
+      "title": "https://github.com/KrisWuli006/k-graph-saas/stargazers",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T16:57:22.082Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kriswuli006-k-graph-saas-learnings.md",
+        "fileName": "kriswuli006-k-graph-saas-learnings.md"
+      }
+    },
+    "SRC-A30C03DF4DA6": {
+      "id": "SRC-A30C03DF4DA6",
+      "url": "https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=ffffff",
+      "title": "https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=ffffff",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T16:57:22.408Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kriswuli006-k-graph-saas-learnings.md",
+        "fileName": "kriswuli006-k-graph-saas-learnings.md"
+      }
+    },
+    "SRC-A3B1C03895C0": {
+      "id": "SRC-A3B1C03895C0",
+      "url": "https://img.shields.io/badge/Python-3.12%20%7C%203.13-3776AB?logo=python&logoColor=white",
+      "title": "https://img.shields.io/badge/Python-3.12%20%7C%203.13-3776AB?logo=python&logoColor=white",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T16:57:22.718Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kriswuli006-k-graph-saas-learnings.md",
+        "fileName": "kriswuli006-k-graph-saas-learnings.md"
+      }
+    },
+    "SRC-75665DA1B2DB": {
+      "id": "SRC-75665DA1B2DB",
+      "url": "https://img.shields.io/badge/Vue-3-42B883?logo=vuedotjs&logoColor=white",
+      "title": "https://img.shields.io/badge/Vue-3-42B883?logo=vuedotjs&logoColor=white",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T16:57:23.022Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kriswuli006-k-graph-saas-learnings.md",
+        "fileName": "kriswuli006-k-graph-saas-learnings.md"
+      }
+    },
+    "SRC-5FF4BF30AE94": {
+      "id": "SRC-5FF4BF30AE94",
+      "url": "https://github.com/infiniflow/ragflow",
+      "title": "https://github.com/infiniflow/ragflow",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T16:57:23.348Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kriswuli006-k-graph-saas-learnings.md",
+        "fileName": "kriswuli006-k-graph-saas-learnings.md"
+      }
+    },
+    "SRC-541318303A27": {
+      "id": "SRC-541318303A27",
+      "url": "https://github.com/agentscope-ai/QwenPaw",
+      "title": "https://github.com/agentscope-ai/QwenPaw",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T16:57:23.775Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kriswuli006-k-graph-saas-learnings.md",
+        "fileName": "kriswuli006-k-graph-saas-learnings.md"
+      }
+    },
+    "SRC-F5E83379CEA9": {
+      "id": "SRC-F5E83379CEA9",
+      "url": "https://www.star-history.com/?repos=KrisWuli006%2Fk-graph-saas&type=date",
+      "title": "https://www.star-history.com/?repos=KrisWuli006%2Fk-graph-saas&type=date",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T16:57:24.100Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kriswuli006-k-graph-saas-learnings.md",
+        "fileName": "kriswuli006-k-graph-saas-learnings.md"
+      }
+    },
+    "SRC-6865E6E279D9": {
+      "id": "SRC-6865E6E279D9",
+      "url": "https://raw.githubusercontent.com/KrisWuli006/k-graph-saas/main/docs/public/showcase/graph.png",
+      "title": "https://raw.githubusercontent.com/KrisWuli006/k-graph-saas/main/docs/public/showcase/graph.png",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T16:57:24.403Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kriswuli006-k-graph-saas-learnings.md",
+        "fileName": "kriswuli006-k-graph-saas-learnings.md"
       }
     }
   }

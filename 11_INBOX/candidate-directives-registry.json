@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T16:35:09.516Z",
+  "last_updated": "2026-12-28T16:57:31.460Z",
   "directives": [
     {
       "id": "CD-001",
@@ -193341,11 +193341,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-C551",
+      "id": "CD-SU9V",
       "directive_title": "message_edit, message_delete: Fix time limits under client clock skew.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-C551-message_edit-message_delete-fix-time-limits-under-client-clock-skew.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-SU9V-message_edit-message_delete-fix-time-limits-under-client-clock-skew.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-28",
@@ -194922,11 +194922,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-C32I",
+      "id": "CD-SS4H",
       "directive_title": "panels): show and drag the layer panel's scrollbars",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-C32I-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-SS4H-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-28",
@@ -199190,6 +199190,46 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-28",
       "domain_letter": "G"
+    },
+    {
+      "id": "CD-S9WH",
+      "directive_title": "更新 K 标志和图谱动效，改进新对话与知识库导航",
+      "source_repo": "KrisWuli006/k-graph-saas",
+      "source_commit": "e40a79ec",
+      "staged_file": "11_INBOX/candidate-directives/CD-S9WH-k.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-28",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-SPCF",
+      "directive_title": "ui): 更新 K 标志和图谱动效，改进新对话与知识库导航",
+      "source_repo": "kriswuli006-k-graph-saas-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-SPCF-ui-k.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-28",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-6E0F23",
+      "directive_title": "panels): show and drag the layer panel's scrollbars",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-6E0F23-panels-show-and-drag-the-layer-panel-s-s.md",
+      "staged_date": "2026-12-28"
+    },
+    {
+      "id": "CD-REV-95858F",
+      "directive_title": "message_edit, message_delete: Fix time limits under client clock skew.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-95858F-message-edit-message-delete-fix-time-lim.md",
+      "staged_date": "2026-12-28"
     }
   ]
 }

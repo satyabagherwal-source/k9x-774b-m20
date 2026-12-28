@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261225-GRW1",
-    "timestamp": "2026-12-25T18:49:06.097Z",
-    "repository": "codewhale-hq/Codewhale",
-    "learningId": "learn-github-codewhale-hq-codewhale",
-    "contentHash": "1aa32b5c71121b5303392375c447b2e796e750329ffd3df3f1363e9e05171620",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261225-GTH8",
     "timestamp": "2026-12-25T18:49:08.156Z",
     "repository": "jellyfin/Swiftfin",
@@ -7490,6 +7475,21 @@
     "repository": "codewhale-hq/Codewhale",
     "learningId": "learn-github-codewhale-hq-codewhale",
     "contentHash": "bb7d8afdcd07d9b9f52466229d68a9ac32c284a15381fe7cc7e1e8a56ff2bb9f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-S9IC",
+    "timestamp": "2026-12-28T16:57:04.548Z",
+    "repository": "KrisWuli006/k-graph-saas",
+    "learningId": "learn-github-kriswuli006-k-graph-saas",
+    "contentHash": "860f2664ffd289e4fbda0d65f97e10b75a70ad37c306e4c1d60f924948963252",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

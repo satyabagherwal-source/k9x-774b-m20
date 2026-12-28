@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T16:35:10.015Z",
-  "total_records": 4937,
+  "last_updated": "2026-12-28T16:57:32.017Z",
+  "total_records": 4939,
   "domains": {
     "A": {
       "total": 62,
@@ -2717,7 +2717,7 @@
       ]
     },
     "H": {
-      "total": 1347,
+      "total": 1349,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4065,7 +4065,9 @@
         "domain_intelligence-technical-construction-intelligence-albert-weasker-niubigeo-learnings-core-invar",
         "DOM-H-04474233",
         "domain_intelligence-technical-construction-intelligence-sheprd-labs-sheprd-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-sheprd-labs-sheprd-learnings-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-sheprd-labs-sheprd-learnings-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-kriswuli006-k-graph-saas-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-kriswuli006-k-graph-saas-learnings-core-inva"
       ]
     },
     "I": {
@@ -10752,8 +10754,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "a0f12ae2da40e4ec4cfa49b267a81f5e7912c51c51aed16d0f43ed6af58d3f15",
-      "created_at": "2026-12-28T16:16:33.328Z"
+      "content_hash": "d1aabf6a0982a8edb6de798b00be20f8f69537b183c0f1bd2041ebcfa18ac2c6",
+      "created_at": "2026-12-28T16:57:32.017Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -86033,8 +86035,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "f69b9adca0e9ccd0b1dce2650744bf0b06672b95eb49feb4ec1f766de4f85511",
-      "created_at": "2026-12-28T16:16:30.718Z"
+      "content_hash": "f7280e76d71cbebf05daecf8c2d89ff283ca29b56a7f901c8f9aae18e770df36",
+      "created_at": "2026-12-28T16:57:29.226Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",
@@ -89886,6 +89888,24 @@
       "repository": "vanniktech-emoji-learnings",
       "content_hash": "44306e8c1ec0c41d84463aff8883c8421881ff9dfe22af83cd71de8761875bb5",
       "created_at": "2026-12-28T13:20:36.475Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-kriswuli006-k-graph-saas-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-kriswuli006-k-graph-saas-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: KrisWuli006/k-graph-saas Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kriswuli006-k-graph-saas-technical-construction-intelligence-kriswuli006-k-graph.md",
+      "repository": "KrisWuli006/k-graph-saas",
+      "content_hash": "c43b339f4c2c655a99707ceed14be3cc4f8be0283317ba4f281cd2ed0b4fd81b",
+      "created_at": "2026-12-28T16:57:05.668Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-kriswuli006-k-graph-saas-learnings-core-inva": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-kriswuli006-k-graph-saas-learnings-core-inva",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: kriswuli006-k-graph-saas-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kriswuli006-k-graph-saas-learnings-technical-construction-intelligence-kriswuli0.md",
+      "repository": "kriswuli006-k-graph-saas-learnings",
+      "content_hash": "4a35e54ab2b6cc992fc13bfc4125dc6e25d662043d75a8ec58a309993b916c94",
+      "created_at": "2026-12-28T16:57:25.597Z"
     }
   }
 }

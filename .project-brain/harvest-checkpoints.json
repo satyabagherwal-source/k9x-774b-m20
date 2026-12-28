@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-28T16:34:52.381Z",
+  "last_updated": "2026-12-28T16:57:04.570Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -23714,6 +23714,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-28T08:39:27.123Z"
+    },
+    "KrisWuli006/k-graph-saas": {
+      "repository": "KrisWuli006/k-graph-saas",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-kriswuli006-k-graph-saas",
+      "content_hash": "860f2664ffd289e4fbda0d65f97e10b75a70ad37c306e4c1d60f924948963252",
+      "verified_at": "2026-12-28T16:57:04.569Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-28T16:57:04.569Z"
     }
   },
   "repos": {

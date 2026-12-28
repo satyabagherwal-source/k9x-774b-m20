@@ -15668,5 +15668,15 @@
     "contentHash": "982c0dbcaf2a223ce7a01d66e0486abfce089f3704171e00c8aa7f49dec664ae",
     "lastHarvestedAt": "2026-12-28T08:39:27.111Z",
     "learningId": "learn-github-albert-weasker-niubigeo"
+  },
+  "kriswuli006-k-graph-saas": {
+    "repository": "KrisWuli006/k-graph-saas",
+    "platform": "github",
+    "sourceUrl": "https://github.com/KrisWuli006/k-graph-saas",
+    "sourceVersion": "e40a79ec",
+    "license": "MIT",
+    "contentHash": "860f2664ffd289e4fbda0d65f97e10b75a70ad37c306e4c1d60f924948963252",
+    "lastHarvestedAt": "2026-12-28T16:57:04.555Z",
+    "learningId": "learn-github-kriswuli006-k-graph-saas"
   }
 }
