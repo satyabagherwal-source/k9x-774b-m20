@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T23:31:40.420Z",
+  "last_updated": "2026-12-28T23:47:59.684Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-12-28T20:17:49.763Z",
+      "processed_at": "2026-12-28T23:47:57.807Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-28T21:01:28.278Z",
+      "processed_at": "2026-12-28T23:47:55.482Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3143,9 +3143,9 @@
       "staged_for_review": 1
     },
     "crawlcove-crawlcove-sitemap-validator-learnings.md": {
-      "processed_at": "2026-12-25T23:37:30.549Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-28T23:47:51.983Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "ganymedenil-document.ai-learnings.md": {
       "processed_at": "2026-11-16T03:57:49.589Z",
@@ -5453,7 +5453,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 14463,
+  "total_dossiers_evaluated": 14466,
   "total_canonical_promoted": 1260,
-  "total_staged_for_review": 10693
+  "total_staged_for_review": 10696
 }

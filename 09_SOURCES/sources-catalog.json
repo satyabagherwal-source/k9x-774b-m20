@@ -1853,10 +1853,10 @@
     "repository": "CrawlCove/xml-sitemap-validator",
     "platform": "github",
     "sourceUrl": "https://github.com/CrawlCove/crawlcove-sitemap-validator",
-    "sourceVersion": "53ce629a",
+    "sourceVersion": "b4e3fa19",
     "license": "MIT",
-    "contentHash": "36e9963b9439c18461e7c9d892ae78ada8136907fc12f5d75923328562151f86",
-    "lastHarvestedAt": "2026-12-25T23:34:27.558Z",
+    "contentHash": "9ae128705268c5091e3a8abd5a93853172daac35329515ef5837831f5471661d",
+    "lastHarvestedAt": "2026-12-28T23:47:46.888Z",
     "learningId": "learn-github-crawlcove-xml-sitemap-validator"
   },
   "crawlcove-crawlcove-robots-txt-tester": {

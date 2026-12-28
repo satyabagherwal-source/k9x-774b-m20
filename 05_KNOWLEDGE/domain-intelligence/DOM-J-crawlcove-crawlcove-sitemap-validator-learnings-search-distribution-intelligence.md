@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-25T23:37:35.082Z",
+  "timestamp": "2026-12-28T23:47:54.039Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-crawlcove-crawlcove-sitemap-validator-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [crawlcove-crawlcove-sitemap-validator-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-25T23:37:35.082Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-28T23:47:54.039Z`  
 > **Learning ID**: `LEARN-EVO-crawlcove-crawlcove-sitemap-validator-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain J (Search & Distribution Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence)
-- **Confidence Rating**: 72%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence)
+- **Confidence Rating**: 62%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from crawlcove-crawlcove-sitemap-validator-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/crawlcove-crawlcove-sitemap-validator-learnings.md`  
 > **Source**: github ([https://github.com/CrawlCove/crawlcove-sitemap-validator](https://github.com/CrawlCove/crawlcove-sitemap-validator))  
-> **Source Version**: `53ce629a`  
+> **Source Version**: `b4e3fa19`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T23:34:26.382Z  
+> **Timestamp**: 2026-12-28T23:47:45.883Z  
 > **Learning ID**: `learn-github-crawlcove-xml-sitemap-validator`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/crawlcove-crawlcove-sitemap-validator-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/CrawlCove/crawlcove-sitemap-validator](https://github.com/CrawlCove/crawlcove-sitemap-validator))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T23:34:26.276Z  
+> **Harvest Timestamp**: 2026-12-28T23:47:45.685Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: XML sitemap validator CLI: checks a sitemap or sitemap index against the sitemaps.org protocol and search engine limits, flags bad URLs, lastmod dates and cross-host entries, fails CI
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 0 stars
+- **Stars / Engagement**: 1 stars
 
 ---
 
@@ -225,6 +225,13 @@ import { XMLParser, XMLValidator } from 'fast-xml-parser'
 import { withScheme } from './address.js'
 import { fetchFollowing } from './follow.js'
 
+/**
+ * Node's fetch sends `accept-language: *` when nothing is set, and some sites
+ * cannot read it: rhs.org.uk answered 404 on every page, mozilla.org a redirect.
+ * Search engines send no such header. fetch cannot leave it out, but it can be empty.
+ */
+const NO_LANGUAGE = ''
+
 export type Severity = 'error' | 'warning'
 
 export type FindingCode =
@@ -344,7 +351,7 @@ export async function fetchSitemapText(url: string, opts: ValidateOptions): Prom
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), opts.timeoutMs)
   try {
-    const { res, finalUrl } = await fetchFollowing(doFetch, url, { headers: { 'user-agent': opts.userAgent, accept: 'application/xml,text/xml,*/*' }, signal: controller.signal })
+    const { res, finalUrl } = await fetchFollowing(doFetch, url, { headers: { 'user-agent': opts.userAgent, 'accept-language': NO_LANGUAGE, accept: 'application/xml,text/xml,*/*' }, signal: controller.signal })
     const body = Buffer.from(await res.arrayBuffer())
     return { status: res.status, finalUrl, body, contentType: res.headers.get('content-type'), fetchError: null }
   } catch (err) {
@@ -367,6 +374,8 @@ const parser = new XMLParser({
   ignoreAttributes: false,
   attributeNamePrefix: '@_',
   parseTagValue: false,
+  // Without this &#x2B; and &#038; stay as they are; ASP.NET and WordPress write them.
+  htmlEntities: true,
   trimValues: true,
   cdataPropName: false,
   isArray: (name) => name === 'url' || name === 'sitemap'
@@ -457,16 +466,7 @@ export function validateXml(url: string, sent: string, opts: ValidateOptions = D
     entries.push(entry)
 
     if (!loc) {
-      findings.push(finding('invalid-loc', `<${itemName}> without a <loc>`))
-      continue
-    }
-    const parsed = safeUrl(loc)
-    if (!parsed || !/^https?:$/.test(parsed.protocol)) {
-      findings.push(finding('invalid-loc', `"${loc}" is not an absolute http(s) URL`, loc))
-      continue
-    }
-    if (sitemapHost && parsed.host.replace(/^www\./, '') !== sitemapHost.host.replace(/^www\./, '')) {
-      findings.push(finding('cross-host-l
+      findings.push(fi
 ```
 
 
@@ -475,11 +475,11 @@ export function validateXml(url: string, sent: string, opts: ValidateOptions = D
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3** (2026-12-25): **1.1.1: try localhost over http, and read addresses with quotes or slips**
-  *Symptoms*: `localhost:3000` without a scheme was tried over https, which a development server rarely has. It is now tried over http, like private addresses. An address in quotes or angle brackets, or with a slip in the scheme, is read. A well-formed address is used exactly as typed.
+- **Issue #5** (2026-12-28): **1.1.3: ask for no language, so sites that cannot read "*" answer**
+  *Symptoms*: Node's `fetch` adds `accept-language: *` to every request when none is set, and some sites cannot read it: rhs.org.uk answers 404 on every page, mozilla.org redirects. The header is now sent empty, which behaves like no header.  Measured on 393 sites: `*` changed the answer on two, an empty value on none. The new test fails without the change. 
 
-- **Issue #2** (2026-12-25): **Read text sitemaps and prefixed tags (1.1.0)**
-  *Symptoms*: Two valid kinds of sitemap were reported as errors: a text sitemap (one URL per line, https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap) and tags with a prefix, such as the <ns0:urlset> Python's ElementTree writes. Two new tests, 14 pass.
+- **Issue #4** (2026-12-26): **Read numeric entities in dates and addresses**
+  *Symptoms*: - Numeric entities are read. ASP.NET sites write the plus sign in a date as `&#x2B;`, and every such `lastmod` was reported as invalid (3 of 72 real sitemaps, up to 2,364 errors in one). An address with `&#038;` was asked for as it stood. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -496,97 +496,70 @@ export function validateXml(url: string, sent: string, opts: ValidateOptions = D
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5afa580c` (2026-12-25)
-**Commit Message**: Read text sitemaps and prefixed tags (1.1.0) (#2)
+### Incident Patch 1: `b4e3fa19` (2026-12-28)
+**Commit Message**: 1.1.3: ask for no language, so sites that cannot read "*" answer (#5)
 
-Co-authored-by: crawlcove-app-agent <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +7/-0)
+**File**: `CHANGELOG.md` (modified, +5/-0)
 ```diff
-@@ -1,5 +1,12 @@
+@@ -1,5 +1,10 @@
  # Changelog
  
-+## 1.1.0 (2026-12-25)
++## 1.1.3 (2026-12-28)
 +
-+- Reads text sitemaps (one URL per line), which Google accepts. They were
-+  reported as `not-xml`.
-+- Reads tags with a prefix, such as the `<ns0:urlset>` Python's ElementTree
-+  writes. They were reported as `wrong-root`.
++- No language is asked for. Node adds `accept-language: *` to every request, and some sites cannot read it:
++  rhs.org.uk answers that with 404 on every page.
 +
- ## 1.0.2 (2026-12-24)
+ ## 1.1.2 (2026-12-26)
  
- - No longer stops with `ERR_ASSERTION` when a host answers the sitemap or
+ - Numeric entities are read. ASP.NET sites write the plus sign in a date as `&#x2B;`, and every
 ```
 
-**File**: `README.md` (modified, +2/-2)
+**File**: `README.md` (modified, +1/-1)
 ```diff
 @@ -31,7 +31,7 @@ https://crawlcove.github.io/seo-test-site/sitemap.xml
  npx github:CrawlCove/xml-sitemap-validator https://example.com
  
  # global command, from the release tarball:
--npm install -g https://github.com/CrawlCove/xml-sitemap-validator/archive/refs/tags/v1.0.2.tar.gz
-+npm install -g https://github.com/CrawlCove/xml-sitemap-validator/archive/refs/tags/v1.1.0.tar.gz
+-npm install -g https://github.com/CrawlCove/xml-sitemap-validator/archive/refs/tags/v1.1.2.tar.gz
++npm install -g https://github.com/CrawlCove/xml-sitemap-validator/archive/refs/tags/v1.1.3.tar.gz
  sitemap-validator --version
  ```
  
-@@ -78,7 +78,7 @@ Exit codes: `0` clean (or only warnings with the default `--fail-on error`), `1`
- |---|---|---|---|
- | `not-found` / `fetch-error` | error | The sitemap URL you submit in Search Console has to return 200. | Check the URL, the server, and any bot-blocking on the host. |
- | `not-xml` | error | The response is HTML (an error page, a login wall, a WAF challenge) or malformed XML, usually because of an unescaped `&` in a URL. | Serve real XML; escape `&` as `&amp;` in every `<loc>`. |
--| `wrong-root` | error | Only `<urlset>` and `<sitemapindex>` are sitemaps. RSS/Atom feeds are accepted by Google but are a different format. | Generate a proper sitemap. |
-+| `wrong-root` | error | Only `<urlset>` and `<sitemapindex>` are sitemaps (a text file with one URL per line is read too). RSS/Atom feeds are accepted by Google but are a different format. | Generate a proper sitemap. |
- | `missing-namespace` | warning | Without `xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"` some validators reject the file. | Add the namespace to the root element. |
- | `empty` | warning | An empty sitemap is a wasted crawl and often a broken generator. | Fix the generator or remove the sitemap from the index. |
- | `too-many-urls` / `too-large` | error | 50,000 URLs and 50 MB (uncompressed) per file are hard limits. | Split into several sitemaps under a sitemap index. |
 ```
 
-**File**: `dist/validate.d.ts` (modified, +1/-1)
+**File**: `dist/validate.js` (modified, +8/-2)
 ```diff
-@@ -56,7 +56,7 @@ export declare function decodeBody(body: Buffer): {
-     gzipped: boolean;
- };
- /** Validate sitemap XML text that has already been fetched. Pure. */
--export declare function validateXml(url: string, text: string, opts?: ValidateOptions): Omit<SitemapReport, 'children' | 'gzipped'>;
-+export declare function validateXml(url: string, sent: string, opts?: ValidateOptions): Omit<SitemapReport, 'children' | 'gzipped'>;
- /** Fetch and validate `url`; for a sitemap index, also fetch and validate up to `maxSitemaps` children. */
- export declare function validateSitemap(url: string, opts?: ValidateOptions, depth?: number): Promise<SitemapReport>;
- /** Every finding in a report tree, with the sitemap URL each came from. */
-```
-
-**File**: `dist/validate.js` (modified, +21/-2)
-```diff
-@@ -81,10 +81,29 @@ function textOf(v) {
-         return String(v['#text']);
-     return String(v);
- }
+@@ -6,6 +6,12 @@ import { gunzipSync } from 'node:zlib';
+ import { XMLParser, XMLValidator } from 'fast-xml-parser';
+ import { withScheme } from './address.js';
+ import { fetchFollowing } from './follow.js';
 +/**
-+ * Two valid forms the checks below would not recognise, turned into the one they do:
-+ * a text sitemap (one URL per line, which Google accepts), and tags with a prefix
-+ * (<ns0:urlset>, what Python's ElementTree writes) that stands for the sitemap namespace.
++ * Node's fetch sends `accept-language: *` when nothing is set, and some sites
++ * cannot read it: rhs.org.uk answered 404 on every page, mozilla.org a redirect.
++ * Search engines send no such header. fetch cannot leave it out, but it can be empty.
 + */
-+function plainXml(text) {
-+    const lines = text.replace(/^\uFEFF/, '').split(/\r\n|\r|\n/).map((l) => l.trim()).filter((l) => l !== '');
-+    if (lines.length > 0 && lines.every((l) => /^https?:\/\/[^\s<>]+$/i.test(l))) {
-+        const urls = lines.map((l) => `<url><loc>${l.replace(/&/g, '&amp;')}</loc></url>`);
-+        return `<urlset xmlns="${SITEMAP_NS}">\n${urls.join('\n')}\n</urlset>`;
-+    }
-+    const prefix = /<([\w.-]+):(?:urlset|sitemapindex)\b[^>]*>/.exec(text);
-+    if (prefix && new RegExp(`\\sxmlns:${prefix[1].replace(/[.-]/g, '\\$&')}\\s*=\\s*["']${SITEMAP_NS.replace(/\./g, '\\.')}["']`).test(prefix[0])) {
-+        const p = prefix[1].replace(/[.-]/g, '\\$&');
-+        return text.replace(new RegExp(`(</?)${p}:`, 'g'), '$1').replace(new RegExp(`\\sxmlns:${p}(\\s*=)`), ' xmlns$1');
-+    }
-+    return text;
-+}
- /** Validate sitemap XML text that has already been fetched. Pure. */
--export function validateXml(url, text, opts = DEFAULT_OPTIONS) {
-+export function validateXml(url, sent, opts = DEFAULT_OPTIONS) {
-     const findings = [];
--    const bytes = Buffer.byteLength(text, 'utf8');
-+    const text = plainXml(sent);
-+    const bytes = Buffer.byteLength(sent, 'utf8');
-     const base = { url, urlCount: 0, bytes, entries: [], findings };
-     if (bytes > opts.maxBytes)
-         findings.push(finding('too-large', `${(bytes / 1024 / 1024).toFixed(1)} MB uncompressed; the limit is ${opts.maxBytes / 1024 / 1024} MB per sitemap`));
++const NO_LANGUAGE = '';
+ export const DEFAULT_OPTIONS = {
+     maxUrls: 50_000,
+     maxBytes: 50 * 1024 * 1024,
+@@ -46,7 +52,7 @@ export async function fetchSitemapText(url, opts) {
+     const controller = new AbortController();
+     const timer = setTimeout(() => controller.abort(), opts.timeoutMs);
+     try {
+-        const { res, finalUrl } = await fetchFollowing(doFetch, url, { headers: { 'user-agent': opts.userAgent, accept: 'application/xml,text/xml,*/*' }, signal: controller.signal });
++        const { res, finalUrl } = await fetchFollowing(doFetch, url, { headers: { 'user-agent': opts.userAgent, 'accept-language': NO_LANGUAGE, accept: 'application/xml,text/xml,*/*' }, signal: controller.signal });
+         const body = Buffer.from(await res.arrayBuffer());
+         return { status: res.status, finalUrl, body, contentType: res.headers.get('content-type'), fetchError: null };
+     }
+@@ -238,7 +244,7 @@ export async function validateSitemap(url, opts = DEFAULT_OPTIONS, depth = 0) {
+                 const timer = setTimeout(() => controller.abort(), opts.timeoutMs);
+                 let res;
+                 try {
+-                    res = await doFetch(e.loc, { method: 'HEAD', headers: { 'user-agent': opts.userAgent }, signal: controller.signal, redirect: 'manual' });
++                    res = await doFetch(e.loc, { method: 'HEAD', headers: { 'user-agent': opts.userAgent, 'accept-language': NO_LANGUAGE }, signal: controller.signal, redirect: 'manual' });
+                 }
+                 finally {
+                     clearTimeout(timer);
 ```
 
 **File**: `package-lock.json` (modified, +2/-2)
@@ -594,15 +567,15 @@ Co-authored-by: crawlcove-app-agent <[REDACTED_EMAIL]>
 @@ -1,12 +1,12 @@
  {
    "name": "crawlcove-sitemap-validator",
--  "version": "1.0.2",
-+  "version": "1.1.0",
+-  "version": "1.1.2",
++  "version": "1.1.3",
    "lockfileVersion": 3,
    "requires": true,
    "packages": {
      "": {
        "name": "crawlcove-sitemap-validator",
--      "version": "1.0.2",
-+      "version": "1.1.0",
+-      "version": "1.1.2",
++      "version": "1.1.3",
        "license": "MIT",
        "dependencies": {
          "commander": "^15.0.0",
@@ -613,79 +586,193 @@ Co-authored-by: crawlcove-app-agent <[REDACTED_EMAIL]>
 @@ -1,6 +1,6 @@
  {
    "name": "crawlcove-sitemap-validator",
--  "version": "1.0.2",
-+  "version": "1.1.0",
+-  "version": "1.1.2",
++  "version": "1.1.3",
    "description": "XML sitemap validator CLI: fetch a sitemap or sitemap index, check it against the sitemaps.org protocol and Google's limits, flag bad URLs, lastmod dates and cross-host entries, exit non-zero in CI.",
    "type": "module",
    "bin": {
 ```
 
-**File**: `src/validate.ts` (modified, +22/-2)
+**File**: `src/validate.ts` (modified, +9/-2)
 ```diff
-@@ -162,10 +162,30 @@ function textOf(v: unknown): string | undefined {
-   return String(v)
- }
+@@ -7,6 +7,13 @@ import { XMLParser, XMLValidator } from 'fast-xml-parser'
+ import { withScheme } from './address.js'
+ import { fetchFollowing } from './follow.js'
  
 +/**
-+ * Two valid forms the checks below would not recognise, turned into the one they do:
-+ * a text sitemap (one URL per line, which Google accepts), and tags with a prefix
-+ * (<ns0:urlset>, what Python's ElementTree writes) that stands for the sitemap namespace.
++ * Node's fetch sends `accept-language: *` when nothing is set, and some sites
++ * cannot read it: rhs.org.uk answered 404 on every page, mozilla.org a redirect.
++ * Search engines send no such header. fetch cannot leave it out, but it can be empty.
 + */
-+function plainXml(text: string): string {
-+  const lines = text.replace(/^\uFEFF/, '').split(/\r\n|\r|\n/).map((l) => l.trim()).filter((l) => l !== '')
-+  if (lines.length > 0 && lines.every((l) => /^https?:\/\/[^\s<>]+$/i.test(l))) {
-+    const urls = lines.map((l) => `<url><loc>${l.replace(/&/g, '&amp;')}</loc></url>`)
-+    return `<urlset xmlns="${SITEMAP_NS}">\n${urls.join('\n')}\n</urlset>`
-+  }
-+  const prefix = /<([\w.-]+):(?:urlset|sitemapindex)\b[^>]*>/.exec(text)
-+  if (prefix && new RegExp(`\\sxmlns:${prefix[1].replace(/[.-]/g, '\\$&')}\\s*=\\s*["']${SITEMAP_NS.replace(/\./g, '\\.')}["']`).test(prefix[0])) {
-+    const p = prefix[1].replace(/[.-]/g, '\\$&')
-+    return text.replace(new RegExp(`(</?)${p}:`, 'g'), '$1').replace(new RegExp(`\\sxmlns:${p}(\\s*=)`), ' xmlns$1')
-+  }
-+  return text
-+}
++const NO_LANGUAGE = ''
 +
- /** Validate sitemap XML text that has already been fetched. Pure. */
--export function validateXml(url: string, text: string, opts: ValidateOptions = DEFAULT_OPTIONS): Omit<SitemapReport, 'children' | 'gzipped'> {
-+export function validateXml(url: string, sent: string, opts: ValidateOptions = DEFAULT_OPTIONS): Omit<SitemapReport, 'children' | 'gzipped'> {
-   const findings: Finding[] = []
--  const bytes = Buffer.byteLength(text, 'utf8')
-+  const text = plainXml(sent)
-+  const bytes = Buffer.byteLength(sent, 'utf8')
-   const base = { url, urlCount: 0, bytes, entries: [] as SitemapEntry[], findings }
+ export type Severity = 'error' | 'warning'
  
-   if (bytes > opts.maxBytes) findings.push(finding('too-large', `${(bytes / 1024 / 1024).toFixed(1)} MB uncompressed; the limit is ${opts.maxBytes / 1024 / 1024} MB per sitemap`))
+ export type FindingCode =
+@@ -126,7 +133,7 @@ export async function fetchSitemapText(url: string, opts: ValidateOptions): Prom
+   const controller = new AbortController()
+   const timer = setTimeout(() => controller.abort(), opts.timeoutMs)
+   try {
+-    const { res, finalUrl } = await fetchFollowing(doFetch, url, { headers: { 'user-agent': opts.userAgent, accept: 'application/xml,text/xml,*/*' }, signal: controller.signal })
++    const { res, finalUrl } = await fetchFollowing(doFetch, url, { headers: { 'user-agent': opts.userAgent, 'accept-language': NO_LANGUAGE, accept: 'application/xml,text/xml,*/*' }, signal: controller.signal })
+     const body = Buffer.from(await res.arrayBuffer())
+     return { status: res.status, finalUrl, body, contentType: res.headers.get('content-type'), fetchError: null }
+   } catch (err) {
+@@ -311,7 +318,7 @@ export async function validateSitemap(url: string, opts: ValidateOptions = DEFAU
+         const timer = setTimeout(() => controller.abort(), opts.timeoutMs)
+         let res: Response
+         try {
+-          res = await doFetch(e.loc, { method: 'HEAD', headers: { 'user-agent': opts.userAgent }, signal: controller.signal, redirect: 'manual' })
++          res = await doFetch(e.loc, { method: 'HEAD', headers: { 'user-agent': opts.userAgent, 'accept-language': NO_LANGUAGE }, signal: controller.signal, redirect: 'manual' })
+         } finally {
+           clearTimeout(timer)
+         }
 ```
 
-**File**: `tests/validate.test.ts` (modified, +17/-0)
+**File**: `tests/language.test.ts` (added, +29/-0)
 ```diff
-@@ -61,6 +61,23 @@ describe('validateXml (pure)', () => {
-     expect(r.findings).toEqual([])
-     expect(r.urlCount).toBe(1)
+@@ -0,0 +1,29 @@
++import { createServer } from 'node:http'
++import type { AddressInfo } from 'node:net'
++import { expect, it } from 'vitest'
++import { DEFAULT_OPTIONS, validateSitemap } from '../src/validate.js'
++
++it('asks for no language, so a site that cannot read "*" answers', async () => {
++  const seen: (string | undefined)[] = []
++  const server = createServer((req, res) => {
++    seen.push(req.headers['accept-language'])
++    const root = `http://127.0.0.1:${(server.address() as AddressInfo).port}`
++    const types: Record<string, [string, string]> = {
++      '/robots.txt': ['text/plain', `User-agent: *\nDisallow: /x\nSitemap: ${root}/sitemap.xml\n`],
++      '/sitemap.xml': ['application/xml', `<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${root}/page</loc></url></urlset>`]
++    }
++    const [type, body] = types[req.url!] ?? ['text/html', `<html><head><link rel="alternate" hreflang="en" href="${root}/page"><link rel="alternate" hreflang="fr" href="${root}/fr"></head><body></body></html>`]
++    res.writeHead(200, { 'content-type': type })
++    res.end(body)
++  })
++  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve))
++  try {
++    const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`
++    await validateSitemap(base + '/sitemap.xml', { ...DEFAULT_OPTIONS, checkUrls: 5 })
++    expect(seen.length).toBeGreaterThan(0)
++    expect([...new Set(seen)]).toEqual([''])
++  } finally {
++    server.closeAllConnections()
++    server.close()
++  }
++})
+```
+
+---
+
+### Incident Patch 2: `b1a3d301` (2026-12-26)
+**Commit Message**: Read numeric entities in dates and addresses (#4)
+
+**File**: `CHANGELOG.md` (modified, +5/-0)
+```diff
+@@ -1,5 +1,10 @@
+ # Changelog
+ 
++## 1.1.2 (2026-12-26)
++
++- Numeric entities are read. ASP.NET sites write the plus sign in a date as `&#x2B;`, and every
++  such `lastmod` was reported as invalid. An address with `&#038;` was asked for as it stood.
++
+ ## 1.1.1 (2026-12-25)
+ 
+ - `localhost:3000` and private addresses without a scheme are tried over http.
+```
+
+**File**: `README.md` (modified, +1/-1)
+```diff
+@@ -31,7 +31,7 @@ https://crawlcove.github.io/seo-test-site/sitemap.xml
+ npx github:CrawlCove/xml-sitemap-validator https://example.com
+ 
+ # global command, from the release tarball:
+-npm install -g https://github.com/CrawlCove/xml-sitemap-validator/archive/refs/tags/v1.1.1.tar.gz
++npm install -g https://github.com/CrawlCove/xml-sitemap-validator/archive/refs/tags/v1.1.2.tar.gz
+ sitemap-validator --version
+ ```
+ 
+```
+
+**File**: `dist/validate.js` (modified, +2/-0)
+```diff
+@@ -69,6 +69,8 @@ const parser = new XMLParser({
+     ignoreAttributes: false,
+     attributeNamePrefix: '@_',
+     parseTagValue: false,
++    // Without this &#x2B; and &#038; stay as they are; ASP.NET and WordPress write them.
++    htmlEntities: true,
+     trimValues: true,
+     cdataPropName: false,
+     isArray: (name) => name === 'url' || name === 'sitemap'
+```
+
+**File**: `package-lock.json` (modified, +2/-2)
+```diff
+@@ -1,12 +1,12 @@
+ {
+   "name": "crawlcove-sitemap-validator",
+-  "version": "1.1.1",
++  "version": "1.1.2",
+   "lockfileVersion": 3,
+   "requires": true,
+   "packages": {
+     "": {
+       "name": "crawlcove-sitemap-validator",
+-      "version": "1.1.1",
++      "version": "1.1.2",
+       "license": "MIT",
+       "dependencies": {
+         "commander": "^15.0.0",
+```
+
+**File**: `package.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "crawlcove-sitemap-validator",
+-  "version": "1.1.1",
++  "version": "1.1.2",
+   "description": "XML sitemap validator CLI: fetch a sitemap or sitemap index, check it against the sitemaps.org protocol and Google's limits, flag bad URLs, lastmod dates and cross-host entries, exit non-zero in CI.",
+   "type": "module",
+   "bin": {
+```
+
+**File**: `src/validate.ts` (modified, +2/-0)
+```diff
+@@ -149,6 +149,8 @@ const parser = new XMLParser({
+   ignoreAttributes: false,
+   attributeNamePrefix: '@_',
+   parseTagValue: false,
++  // Without this &#x2B; and &#038; stay as they are; ASP.NET and WordPress write them.
++  htmlEntities: true,
+   trimValues: true,
+   cdataPropName: false,
+   isArray: (name) => name === 'url' || name === 'sitemap'
+```
+
+**File**: `tests/validate.test.ts` (modified, +9/-0)
+```diff
+@@ -171,3 +171,12 @@ describe('a host that closes the connection after a large redirect', () => {
+     }
    })
-+  it('reads a text sitemap: one URL per line', () => {
-+    const r = validateXml('https://a.test/sitemap.txt', '\uFEFFhttps://a.test/?x=1&y=2\r\nhttps://a.test/b\r\n\r\nhttps://a.test/b\r\n', OPTS)
-+    expect(r.kind).toBe('urlset')
-+    expect(r.urlCount).toBe(3)
-+    expect(r.entries[0].loc).toBe('https://a.test/?x=1&y=2')
-+    expect(codes(r)).toEqual(['duplicate-loc'])
-+    expect(codes(validateXml('https://a.test/sitemap.txt', 'https://a.test/\nsee also\n', OPTS))).toEqual(['not-xml'])
-+  })
+ })
 +
-+  it('reads prefixed tags only when the prefix is the sitemap namespace', () => {
-+    const xml = (ns: string) => `<?xml version="1.0"?><ns0:urlset xmlns:ns0="${ns}"><ns0:url><ns0:loc>https://a.test/</ns0:loc><ns0:lastmod>soon</ns0:lastmod></ns0:url></ns0:urlset>`
-+    const r = validateXml('https://a.test/sitemap.xml', xml(NS), OPTS)
-+    expect(r.urlCount).toBe(1)
-+    expect(codes(r)).toEqual(['invalid-lastmod'])
-+    expect(codes(validateXml('https://a.test/sitemap.xml', xml('https://a.test/other'), OPTS))).toEqual(['wrong-root'])
++describe('numeric entities', () => {
++  it('are read in dates and addresses', () => {
++    const xml = '<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://a.test/?a=1&#038;b=2</loc><lastmod>2026-09-01T10:00:00&#x2B;00:00</lastmod></url></urlset>'
++    const r = validateXml('https://a.test/sitemap.xml', xml)
++    expect(r.findings).toEqual([])
++    expect(r.entries[0]).toMatchObject({ loc: 'https://a.test/?a=1&b=2', lastmod: '2026-09-01T10:00:00+00:00' })
 +  })
-+
-   it('enforces the count and size limits (overridden small for the test)', () => {
-     const urls = Array.from({ length: 6 }, (_, i) => `<url><loc>https://a.test/${i}</loc></url>`).join('')
-     const r = validateXml('https://a.test/s.xml', `<urlset xmlns="${NS}">${urls}</urlset>`, { ...OPTS, maxUrls: 5, maxBytes: 100 })
++})
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5** (2026-12-28): 1.1.3: ask for no language, so sites that cannot read "*" answer (@BigLooLoo)
+- **PR #4** (2026-12-26): Read numeric entities in dates and addresses (@BigLooLoo)
 - **PR #3** (2026-12-25): 1.1.1: try localhost over http, and read addresses with quotes or slips (@BigLooLoo)
 - **PR #2** (2026-12-25): Read text sitemaps and prefixed tags (1.1.0) (@BigLooLoo)
 - **PR #1** (2026-12-24): Do not stop when a host hangs up on a large redirect or error page (1.0.2) (@BigLooLoo)
@@ -708,13 +795,13 @@ Co-authored-by: crawlcove-app-agent <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Read text sitemaps and prefixed tags (1.1.0)
+## X. 1.1.3: ask for no language, so sites that cannot read "*" answer
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in CrawlCove/xml-sitemap-validator. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5afa580c`: Read text sitemaps and prefixed tags (1.1.0). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b4e3fa19`: 1.1.3: ask for no language, so sites that cannot read "*" answer. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -722,12 +809,10 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-## 1.1.0 (2026-12-25)
+## 1.1.3 (2026-12-28)
 
-- Reads text sitemaps (one URL per line), which Google accepts. They were
-  reported as `not-xml`.
-- Reads tags with a prefix, such as the `<ns0:urlset>` Python's ElementTree
-  writes. They were reported as `wrong-root`.
+- No language is asked for. Node adds `accept-language: *` to every request, and some sites cannot read it:
+  rhs.org.uk answers that with 404 on every page.
 
 ```
 
@@ -738,7 +823,7 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5afa580c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b4e3fa19` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

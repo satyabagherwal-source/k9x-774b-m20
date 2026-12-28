@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T23:31:20.174Z",
-  "total_cycles_completed": 21064,
-  "total_learnings_persisted": 21064,
+  "last_updated": "2026-12-28T23:47:47.004Z",
+  "total_cycles_completed": 21065,
+  "total_learnings_persisted": 21065,
   "total_rules_promoted": 17667,
   "history": [
-    {
-      "timestamp": "2026-12-27T20:50:48.945Z",
-      "repository": "canberkkkkkk/ema-lightning",
-      "learningId": "learn-huggingface-canberkkkkkk-ema-lightning",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-27T20:50:52.308Z",
       "repository": "crate-ci/typos",
@@ -1403,6 +1396,13 @@
       "repository": "Bitterbot-AI/bitterbot-desktop",
       "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T23:47:47.004Z",
+      "repository": "CrawlCove/xml-sitemap-validator",
+      "learningId": "learn-github-crawlcove-xml-sitemap-validator",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

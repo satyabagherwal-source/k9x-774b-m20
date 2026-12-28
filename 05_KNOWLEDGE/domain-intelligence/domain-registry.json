@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T23:31:39.491Z",
+  "last_updated": "2026-12-28T23:47:58.949Z",
   "total_records": 4957,
   "domains": {
     "A": {
@@ -10772,8 +10772,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "502c49122f066181380914203f4bd56cdc004841bbca766b5e52518b857f083d",
-      "created_at": "2026-12-28T20:17:50.829Z"
+      "content_hash": "6317d0872415f2f8405459351e22a32a1bf493c31942561cf001e6bca648227e",
+      "created_at": "2026-12-28T23:47:58.949Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -37939,8 +37939,8 @@
       "title": "Search & Distribution Intelligence: CrawlCove/xml-sitemap-validator Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-crawlcove-crawlcove-sitemap-validator-search-distribution-intelligence-crawlcove.md",
       "repository": "CrawlCove/xml-sitemap-validator",
-      "content_hash": "9fab30bfd77307a1d8b0b5f74c1c050049cee2566cee579fec58cdb541935c29",
-      "created_at": "2026-12-25T23:34:28.671Z"
+      "content_hash": "245fd26d78e7c9bfbdb8ec2cb12d6f141f5a9cc97fae0c57b380aa55f60b601f",
+      "created_at": "2026-12-28T23:47:47.799Z"
     },
     "DOM-J-00DA3196": {
       "record_id": "DOM-J-00DA3196",
@@ -37982,8 +37982,8 @@
       "title": "Search & Distribution Intelligence: crawlcove-crawlcove-sitemap-validator-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-crawlcove-crawlcove-sitemap-validator-learnings-search-distribution-intelligence.md",
       "repository": "crawlcove-crawlcove-sitemap-validator-learnings",
-      "content_hash": "975aa860baf9ea0ad32014fe66025b008a7db9d55f86849049e770a78432574f",
-      "created_at": "2026-12-25T23:37:35.836Z"
+      "content_hash": "7968a8f67a2fa60e7edc0eaf5a9219b73ef7b95466add24887893b99fc472b07",
+      "created_at": "2026-12-28T23:47:54.640Z"
     },
     "domain_intelligence-product-intelligence-kcl-lang-kcl-learnings-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-kcl-lang-kcl-learnings-core-invariants",
@@ -86053,8 +86053,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "482ebf6a9637d371c71932338454705d1028ed4f77454f9cb892e696996d0690",
-      "created_at": "2026-12-28T21:01:30.191Z"
+      "content_hash": "86dea75ae6c40ea760b3eb48c892d96064db4e71271cd294d629701a055c5cc0",
+      "created_at": "2026-12-28T23:47:57.013Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",
