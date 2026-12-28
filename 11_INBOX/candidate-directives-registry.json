@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T10:02:35.450Z",
+  "last_updated": "2026-12-28T10:45:07.754Z",
   "directives": [
     {
       "id": "CD-001",
@@ -158980,11 +158980,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-2GF9",
+      "id": "CD-HXRD",
       "directive_title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "source_repo": "zseven-w-op-studio-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-2GF9-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-HXRD-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-28",
@@ -196518,14 +196518,14 @@
       "staged_date": "2026-12-27"
     },
     {
-      "id": "CD-5LV4",
+      "id": "CD-HSLQ",
       "directive_title": "Add shared bots with approved revisions, pinned skills and private memory",
-      "source_repo": "dosco-deeporg-learnings",
+      "source_repo": "dosco-graphjin-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-5LV4-add-shared-bots-with-approved-revisions-pinned-skills-and-private-memory.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-HSLQ-add-shared-bots-with-approved-revisions-pinned-skills-and-private-memory.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-27",
+      "date_staged": "2026-12-28",
       "domain_letter": "H"
     },
     {
@@ -198503,6 +198503,46 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-AA00D9-message-edit-message-delete-fix-time-lim.md",
+      "staged_date": "2026-12-28"
+    },
+    {
+      "id": "CD-HPMA",
+      "directive_title": "Atomic Bridge Deployment with Pre-Flight Self-Verification and Stamp Invalidation",
+      "source_repo": "xingkongliang-skills-manager-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-HPMA-atomic-bridge-deployment-with-pre-flight-self-verification-and-stamp-invalidatio.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-28",
+      "domain_letter": "L"
+    },
+    {
+      "id": "CD-HPMB",
+      "directive_title": "Bidirectional Echo-Suppression Fence for File-Watcher IPC Loops",
+      "source_repo": "xingkongliang-skills-manager-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-HPMB-bidirectional-echo-suppression-fence-for-file-watcher-ipc-loops.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-28",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-14A8CA",
+      "directive_title": "Add shared bots with approved revisions, pinned skills and private memory",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "dosco-graphjin",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-14A8CA-add-shared-bots-with-approved-revisions-.md",
+      "staged_date": "2026-12-28"
+    },
+    {
+      "id": "CD-REV-4A95ED",
+      "directive_title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-op-studio",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-4A95ED-agent-give-the-darwin-x64-plugin-smoke-a.md",
       "staged_date": "2026-12-28"
     }
   ]

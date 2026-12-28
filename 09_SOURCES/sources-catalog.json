@@ -3693,10 +3693,10 @@
     "repository": "dosco/deeporg",
     "platform": "github",
     "sourceUrl": "https://github.com/dosco/graphjin",
-    "sourceVersion": "4305f04a",
+    "sourceVersion": "f628a5ae",
     "license": "Apache-2.0",
-    "contentHash": "5a36313c027579a54f3c814db90325c3c72cbd3b14a0a642521b3c86284780a9",
-    "lastHarvestedAt": "2026-12-27T00:21:12.554Z",
+    "contentHash": "a1e5128d1ed28a0c014a2365d5f891da4cccbf826f4e1e3d2f90bafc732f03d5",
+    "lastHarvestedAt": "2026-12-28T10:40:42.670Z",
     "learningId": "learn-github-dosco-deeporg"
   },
   "gravitl-netmaker": {
@@ -15313,10 +15313,10 @@
     "repository": "xingkongliang/skills-manager",
     "platform": "github",
     "sourceUrl": "https://github.com/xingkongliang/skills-manager",
-    "sourceVersion": "15bd5d4a",
+    "sourceVersion": "28c9f62e",
     "license": "MIT",
-    "contentHash": "59dbd73cd1ea2c1350f660f448e841333c706535bf2ef3b32e742567b8a5973a",
-    "lastHarvestedAt": "2026-12-25T13:51:38.660Z",
+    "contentHash": "bc489bdd22a4b702799591b80b9d2ad353694b786e328ff413ed122b9c5a007c",
+    "lastHarvestedAt": "2026-12-28T10:43:16.574Z",
     "learningId": "learn-github-xingkongliang-skills-manager"
   },
   "hf-comfy-org-comfy-tatami": {

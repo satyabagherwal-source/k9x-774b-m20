@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T10:02:35.833Z",
-  "total_records": 4928,
+  "last_updated": "2026-12-28T10:45:08.305Z",
+  "total_records": 4932,
   "domains": {
     "A": {
       "total": 62,
@@ -1738,7 +1738,7 @@
       ]
     },
     "F": {
-      "total": 245,
+      "total": 246,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1984,11 +1984,12 @@
         "domain_intelligence-design-intelligence-hf-facebookai-xlm-roberta-base-learnings-core-invariants",
         "domain_intelligence-design-intelligence-nomic-ai-nomic-embed-text-v1-5-core-invariants",
         "DOM-F-6297908E",
-        "domain_intelligence-design-intelligence-hf-nomic-ai-nomic-embed-text-v1-5-learnings-core-invariants"
+        "domain_intelligence-design-intelligence-hf-nomic-ai-nomic-embed-text-v1-5-learnings-core-invariants",
+        "DOM-F-ED970C3F"
       ]
     },
     "G": {
-      "total": 720,
+      "total": 722,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2709,7 +2710,9 @@
         "domain_intelligence-architecture-intelligence-wix-react-native-ui-lib-core-invariants",
         "domain_intelligence-architecture-intelligence-wix-react-native-ui-lib-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-komi-store-komi-store-core-invariants",
-        "domain_intelligence-architecture-intelligence-komi-store-komi-store-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-komi-store-komi-store-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-xingkongliang-skills-manager-core-invariants",
+        "domain_intelligence-architecture-intelligence-xingkongliang-skills-manager-learnings-core-invariants"
       ]
     },
     "H": {
@@ -4902,7 +4905,7 @@
       ]
     },
     "L": {
-      "total": 85,
+      "total": 86,
       "record_ids": [
         "DOM-L-1B851132",
         "DOM-L-80D1F65C",
@@ -4988,7 +4991,8 @@
         "domain_intelligence-deployment-operations-intelligence-ontos-ai-knowhere-core-invariants",
         "domain_intelligence-deployment-operations-intelligence-ontos-ai-knowhere-learnings-core-invariants",
         "DOM-L-377231E1",
-        "DOM-L-735ECAC1"
+        "DOM-L-735ECAC1",
+        "DOM-L-410BD70C"
       ]
     },
     "M": {
@@ -18535,8 +18539,8 @@
       "title": "Research & Knowledge Intelligence: dosco-graphjin-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-learnings-research-knowledge-intelligence-dosco-graphjin-learning.md",
       "repository": "dosco-graphjin-learnings",
-      "content_hash": "d028f3feff04de36512b8df11f6858a8c037ca6a45579927166179af793d30e5",
-      "created_at": "2026-12-27T00:21:20.119Z"
+      "content_hash": "698f906f318ccd0d9fffebd44d38cbe42dcaa3eb7897cd0c362689a465008b93",
+      "created_at": "2026-12-28T10:45:01.628Z"
     },
     "domain_intelligence-technical-construction-intelligence-react-metro-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-react-metro-core-invariants",
@@ -41630,10 +41634,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "repository": "dosco/deeporg",
-      "content_hash": "954e1f067b4566ca0220e07b3c4e931d22050f98fb64c3fed025e34f85ef7e3e",
-      "created_at": "2026-12-27T20:35:34.239Z"
+      "content_hash": "7004e800d9a3c15965fd83e60535ac8c92169ddb90912bd5f26bf2a41713963b",
+      "created_at": "2026-12-28T10:40:43.746Z"
     },
     "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants",
@@ -81335,8 +81339,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "e50c8af498d0927dba1e73b5d5137799fe7cc0dbdc6c123a15abee4064ccb816",
-      "created_at": "2026-12-28T06:21:09.413Z"
+      "content_hash": "6bf41e836a6b614d2db7f5157e849664805b7278e0cd20d022d3a4d30117fc54",
+      "created_at": "2026-12-28T10:45:08.305Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",
@@ -89713,6 +89717,92 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-28T09:38:57.479Z"
+    },
+    "domain_intelligence-architecture-intelligence-xingkongliang-skills-manager-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-xingkongliang-skills-manager-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: xingkongliang/skills-manager Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-xingkongliang-skills-manager-architecture-intelligence-xingkongliang-skills-mana.md",
+      "repository": "xingkongliang/skills-manager",
+      "content_hash": "f0b63ff309ceefe56043299f764f0834569dbbc8da17c3199e2c68a890860725",
+      "created_at": "2026-12-28T10:43:18.181Z"
+    },
+    "DOM-L-410BD70C": {
+      "record_id": "DOM-L-410BD70C",
+      "domain_letter": "L",
+      "domain_id": "deployment_operations",
+      "domain_name": "Deployment & Operations Intelligence",
+      "secondary_domains": [],
+      "title": "Silent Backup Truncation Due to Missing Tag Anchors (BUG-SM-01)",
+      "content": "High-level audit logs and history views must never filter exclusively on ephemeral metadata (tags) if the background automated pipeline deliberately omits that metadata. When manual actions are triggered on clean trees, reconcile state (tagging the current commit) rather than returning a no-op.",
+      "content_hash": "cb1c0417d75e468d4724ac0b300a1f39066d7232dd5f36cacbb1848bc65e9855",
+      "summary": "The backup history extraction logic was tightly coupled to Git reference tags (`refs/tags/sm-v-*`), while the backup execution pipeline trea -> High-level audit logs and history views must never filter exclusively on ephemeral metadata (tags) if the background automated pipeline deli",
+      "provenance": {
+        "source_uri": "project://xingkongliang-skills-manager/xingkongliang-skills-manager-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-28T10:43:22.168Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (xingkongliang-skills-manager)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Issue #757, PR #758, and commit `28c9f62e`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-28T10:44:04.458Z"
+    },
+    "DOM-F-ED970C3F": {
+      "record_id": "DOM-F-ED970C3F",
+      "domain_letter": "F",
+      "domain_id": "design",
+      "domain_name": "Design Intelligence",
+      "secondary_domains": [],
+      "title": "Event Listener Leak & Modal Trapping on Keyboard Palette Escape (BUG-SM-02)",
+      "content": "Modal escape hatches that overlay nested view hierarchies must attach to `document` and invoke `e.stopPropagation()` immediately to prevent parent containers listening on `window` from reacting to the event.",
+      "content_hash": "ae83e6615c6bc2191c6a17e6f1d537fe1aded193dbec1c7b329035058e7771fe",
+      "summary": "Incorrect DOM event capture target and propagation boundary. Using `window.addEventListener` bypasses React's synthetic event bubbling conta -> Modal escape hatches that overlay nested view hierarchies must attach to `document` and invoke `e.stopPropagation()` immediately to prevent ",
+      "provenance": {
+        "source_uri": "project://xingkongliang-skills-manager/xingkongliang-skills-manager-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-28T10:43:22.168Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (xingkongliang-skills-manager)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `a59b4c64`, PR #815, `src/components/CommandPalette.test.tsx`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-28T10:44:56.290Z"
+    },
+    "domain_intelligence-architecture-intelligence-xingkongliang-skills-manager-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-xingkongliang-skills-manager-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: xingkongliang-skills-manager-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-xingkongliang-skills-manager-learnings-architecture-intelligence-xingkongliang-s.md",
+      "repository": "xingkongliang-skills-manager-learnings",
+      "content_hash": "5eed53e29e76b890def386957c1ca023ce045cd30a1145f770d7c63729f7403d",
+      "created_at": "2026-12-28T10:44:58.305Z"
     }
   }
 }

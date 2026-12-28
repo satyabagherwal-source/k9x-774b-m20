@@ -22405,3 +22405,7 @@ Every entry in this ledger must capture:
 | `learn-dom-d-e1eead98` | `project://patrickdevivo-askgit` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/patrickdevivo-askgit-learnings.md` | 2026-12-28T09:38:10.641Z |
 | `learn-dom-b-f90ad610` | `project://patrickdevivo-askgit` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/patrickdevivo-askgit-learnings.md` | 2026-12-28T09:38:57.575Z |
 | `learn-github-stencil-hq-tern` | `https://github.com/stencil-hq/tern` | `67f5e369` | Multi-dimensional audit evidence | 2026-12-28T10:02:22.708Z |
+| `learn-github-dosco-deeporg` | `https://github.com/dosco/graphjin` | `f628a5ae` | Multi-dimensional audit evidence | 2026-12-28T10:40:42.670Z |
+| `learn-github-xingkongliang-skills-manager` | `https://github.com/xingkongliang/skills-manager` | `28c9f62e` | Multi-dimensional audit evidence | 2026-12-28T10:43:16.574Z |
+| `learn-dom-l-410bd70c` | `project://xingkongliang-skills-manager` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xingkongliang-skills-manager-learnings.md` | 2026-12-28T10:44:04.557Z |
+| `learn-dom-f-ed970c3f` | `project://xingkongliang-skills-manager` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xingkongliang-skills-manager-learnings.md` | 2026-12-28T10:44:56.382Z |

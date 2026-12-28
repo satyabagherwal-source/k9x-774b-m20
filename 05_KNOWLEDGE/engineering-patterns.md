@@ -1300113,3 +1300113,339 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `dda8b86f` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16269. Atomic Bridge Deployment with Pre-Flight Self-Verification and Stamp Invalidation (Harvested from xingkongliang/skills-manager)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Atomic Bridge Deployment with Pre-Flight Self-Verification and Stamp Invalidation",
+  "source": "xingkongliang/skills-manager",
+  "source_url": "https://github.com/xingkongliang/skills-manager",
+  "source_version": "28c9f62e",
+  "license": "MIT",
+  "extracted_at": "2026-12-28T10:43:14.285Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-xingkongliang-skills-manager",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [xingkongliang/skills-manager](https://github.com/xingkongliang/skills-manager) (Revision: `28c9f62e`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When publishing, updating, or bootstrapping external helper binaries or CLI shims from a parent GUI application, the system MUST NOT copy or overwrite the target binary in-place, and MUST NOT rely on filesystem timestamps or exit codes alone. 
+
+The system MUST:
+1. Invalidate an external marker/stamp file prior to touching the filesystem.
+2. Write the executable payload to a staging sibling file on the same filesystem mount point.
+3. Apply executable permissions (`0o755` on Unix).
+4. Spawn the staged binary with platform-appropriate GUI flags (e.g., `CREATE_NO_WINDOW` on Windows) and assert complete version string equality via stdout.
+5. Execute an atomic rename across the destination target, retrying exclusively on OS sharing violations (Windows error 32).
+6. Commit the stamp file only after the rename succeeds.
+
+**WHY**:
+In-place binary replacement fails catastrophically on Windows if an agent or background scanner has the binary mapped into memory (`ERROR_ACCESS_DENIED` or `ERROR_SHARING_VIOLATION`). If an installer or parent process crashes mid-write, a zero-byte or partially written binary remains on PATH. 
+
+Subordinate agents executing this corrupt binary will either crash, hang, or invoke incompatible APIs. The stamp file acts as a cryptographic/semantic fence: downstream consumers verify the presence and contents of `.version` before executing the binary.
+
+**WHEN TO APPLY**:
+- Desktop frameworks (Tauri, Electron) bundling command-line utilities.
+- Self-updating agent runtimes and daemon bridge installers.
+- Any process exposing a dynamic binary interface across OS user boundaries.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified Production Pattern: Rust (Tauri Subprocess Manager)
+use anyhow::{bail, Context, Result};
+use std::path::{Path, PathBuf};
+use std::process::Command;
+
+pub fn publish_bridge_binary(
+    source_exe: &Path,
+    dest_dir: &Path,
+    bin_name: &str,
+    expected_version: &str,
+) -> Result<PathBuf> {
+    let target = dest_dir.join(bin_name);
+    let stamp_file = dest_dir.join(".version");
+    let staged = dest_dir.join(format!(".{bin_name}.staged"));
+
+    // 1. Fast-Path: Valid stamp and existing binary matches expected version
+    if let Ok(stamp) = std::fs::read_to_string(&stamp_file) {
+        if stamp.trim() == expected_version && target.is_file() {
+            return Ok(target);
+        }
+    }
+
+    // 2. Invalidate: Remove stamp first to signal distrust to external callers
+    let _ = std::fs::remove_file(&stamp_file);
+
+    std::fs::create_dir_all(dest_dir)
+        .with_context(|| format!("Failed to create bridge directory {}", dest_dir.display()))?;
+
+    // 3. Staged copy beside target (guarantees same filesystem for atomic rename)
+    let _ = std::fs::remove_file(&staged);
+    std::fs::copy(source_exe, &staged)
+        .with_context(|| format!("Failed copying to staging path {}", staged.display()))?;
+
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        std::fs::set_permissions(&staged, std::fs::Permissions::from_mode(0o755))
+            .context("Failed setting executable permissions (0755)")?;
+    }
+
+    // 4. Pre-flight verification: Execute staged binary without GUI flash
+    let mut cmd = Command::new(&staged);
+    #[cfg(target_os = "windows")]
+    {
+        use std::os::windows::process::CommandExt;
+        cmd.creation_flags(0x08000000); // CREATE_NO_WINDOW
+    }
+    let output = cmd
+        .arg("--version")
+        .output()
+        .with_context(|| format!("Pre-flight verification failed for {}", staged.display()))?;
+
+    if !output.status.success() {
+        let _ = std::fs::remove_file(&staged);
+        bail!("Staged CLI --version exited with status: {}", output.status);
+    }
+
+    let stdout_clean = String::from_utf8_lossy(&output.stdout);
+    let reported_version = stdout_clean.split_whitespace().last().unwrap_or_default();
+    if reported_version != expected_version {
+        let _ = std::fs::remove_file(&staged);
+        bail!("Version mismatch: expected '{expected_version}', got '{reported_version}'");
+    }
+
+    // 5. Atomic rename loop handling transient Windows sharing violations (AV scanners)
+    const ERROR_SHARING_VIOLATION: i32 = 32;
+    let mut attempts = 0;
+    loop {
+        match std::fs::rename(&staged, &target) {
+            Ok(()) => break,
+            Err(e) if cfg!(windows) && e.raw_os_error() == Some(ERROR_SHARING_VIOLATION) => {
+                attempts += 1;
+                if attempts > 20 {
+                    let _ = std::fs::remove_file(&staged);
+                    return Err(e).context("Sharing violation timeout replacing target binary");
+                }
+                std::thread::sleep(std::time::Duration::from_millis(100));
+            }
+            Err(e) => {
+                let _ = std::fs::remove_file(&staged);
+                return Err(e).context("Atomic rename from staged to target failed");
+            }
+        }
+    }
+
+    // 6. Write stamp file marking the binary trusted
+    std::fs::write(&stamp_file, expected_version)
+        .with_context(|| format!("Failed to commit stamp file {}", stamp_file.display()))?;
+
+    Ok(target)
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// ANTI-PATTERN: Direct in-place copy without verification or stamp fencing
+pub fn bad_publish(source: &Path, target: &Path) {
+    // BUG 1: If target is executing, Windows throws ERROR_ACCESS_DENIED.
+    // BUG 2: If power loss occurs mid-copy, target contains corrupt/partial bytes.
+    // BUG 3: External agent reading target immediately cannot verify if write completed.
+    std::fs::copy(source, target).unwrap();
+}
+```
+
+**VERIFICATION METHOD**:
+Automated integration test executing concurrently during active child process invocation:
+1. Spawn a lingering subprocess from `target`.
+2. Invoke `publish_bridge_binary` with a simulated new version.
+3. Assert that intermediate failures do not delete the old executable, that staged files are cleaned up upon failure, and that the `.version` stamp strictly reflects verified binaries.
+
+---
+
+
+---
+
+## 16270. Bidirectional Echo-Suppression Fence for File-Watcher IPC Loops (Harvested from xingkongliang/skills-manager)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Bidirectional Echo-Suppression Fence for File-Watcher IPC Loops",
+  "source": "xingkongliang/skills-manager",
+  "source_url": "https://github.com/xingkongliang/skills-manager",
+  "source_version": "28c9f62e",
+  "license": "MIT",
+  "extracted_at": "2026-12-28T10:43:15.437Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-xingkongliang-skills-manager",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [xingkongliang/skills-manager](https://github.com/xingkongliang/skills-manager) (Revision: `28c9f62e`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When an application monitors directories using asynchronous file watchers while concurrently mutating those same directories via internal operational workflows (sync, copy, prune, migration), the system MUST NOT allow internal disk writes to emit generic refresh notifications back into the UI IPC pipeline. 
+
+The watcher subsystem MUST implement a monotonic, path-scoped echo-suppression fence that:
+1. Records write leases containing specific absolute root prefixes and a monotonically increasing deadline (`now + DELAY`).
+2. Evaluates incoming watcher events against the fence.
+3. Drops pure internal write echoes (`SelfWrite`).
+4. Defers (buffers) events that touch foreign paths outside the suppressed root, emitting them once the mute window elapses.
+5. Drops all file events where any component belongs to internal metadata engines (such as `.git/`).
+
+**WHY**:
+Failing to fence internal writes creates infinite cyclic storms:
+`User Action` $\to$ `Backend Sync Write` $\to$ `OS FS Event` $\to$ `File Watcher Fire` $\to$ `IPC emit("refresh")` $\to$ `Frontend Query` $\to$ `Auto-repair / Git fetch` $\to$ `Disk Write` $\to$ `Infinite Loop`.
+
+Furthermore, naive boolean mutes (`is_writing = true/false`) drop genuine user edits that happen concurrently on unmanaged files during a sync operation.
+
+**WHEN TO APPLY**:
+- Real-time synchronized desktop applications (Tauri, Electron, Flutter).
+- Agent runtimes continuously indexing local workspace directories.
+- Bidirectional Git or cloud sync clients.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified Production Pattern: Rust Monotonic Path-Scoped Mute Fence
+use std::path::{Path, PathBuf};
+use std::sync::{Mutex, OnceLock};
+use std::time::Instant;
+
+static EPOCH: OnceLock<Instant> = OnceLock::new();
+static MUTE_STATE: OnceLock<Mutex<MuteState>> = OnceLock::new();
+
+#[derive(Default)]
+struct MuteState {
+    deadline_ms: u64,
+    roots: Vec<PathBuf>,
+}
+
+fn now_ms() -> u64 {
+    EPOCH.get_or_init(Instant::now).elapsed().as_millis() as u64
+}
+
+fn mute_guard() -> &'static Mutex<MuteState> {
+    MUTE_STATE.get_or_init(|| Mutex::new(MuteState::default()))
+}
+
+pub fn mute_self_writes(target: &Path, duration_ms: u64) {
+    let now = now_ms();
+    let mut state = mute_guard().lock().unwrap();
+    
+    // Reset roots if existing window has completely expired
+    if now >= state.deadline_ms {
+        state.roots.clear();
+    }
+    
+    // Extend monotonic deadline
+    state.deadline_ms = state.deadline_ms.max(now.saturating_add(duration_ms));
+    
+    let target_buf = target.to_path_buf();
+    if !state.roots.iter().any(|r| target_buf.starts_with(r)) {
+        state.roots.push(target_buf);
+    }
+}
+
+#[derive(Debug, PartialEq, Eq)]
+pub enum MuteVerdict {
+    Live,       // Outside window: emit immediately
+    SelfWrite,  // Inside window, matches internal write paths: suppress
+    Foreign,    // Inside window, but touches distinct path: defer
+}
+
+pub fn evaluate_event_paths(paths: &[PathBuf]) -> MuteVerdict {
+    let now = now_ms();
+    let state = mute_guard().lock().unwrap();
+
+    if now >= state.deadline_ms {
+        return MuteVerdict::Live;
+    }
+
+    if !paths.is_empty() && paths.iter().all(|p| state.roots.iter().any(|r| p.starts_with(r))) {
+        MuteVerdict::SelfWrite
+    } else {
+        MuteVerdict::Foreign
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// ANTI-PATTERN: Global boolean mute flag
+static mut IS_MUTED: bool = false;
+
+pub fn bad_sync(path: &Path) {
+    unsafe { IS_MUTED = true; }
+    std::fs::write(path.join("data.txt"), b"payload").unwrap();
+    // BUG 1: Race conditions under concurrent threads.
+    // BUG 2: Any genuine user edit on a different directory during this block is permanently discarded.
+    // BUG 3: OS delivers FS notifications asynchronously with 10-500ms latency AFTER IS_MUTED becomes false.
+    unsafe { IS_MUTED = false; }
+}
+```
+
+**VERIFICATION METHOD**:
+Property-based simulation:
+1. Spawn background thread writing to `/path/internal/`.
+2. Concurrently write to `/path/external/`.
+3. Assert that `evaluate_event_paths` returns `MuteVerdict::SelfWrite` for internal paths, returns `MuteVerdict::Foreign` for external paths, and transitions to `MuteVerdict::Live` when `Instant` exceeds `deadline_ms`.
+
+---

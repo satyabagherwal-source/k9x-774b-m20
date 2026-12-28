@@ -2,9 +2,9 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-28T09:38:57.569Z",
+  "updated_at": "2026-12-28T10:44:56.375Z",
   "statistics": {
-    "total_nodes": 1268,
+    "total_nodes": 1270,
     "total_edges": 443,
     "domain_distribution": {
       "D": 595,
@@ -12,9 +12,9 @@
       "H": 344,
       "J": 44,
       "K": 115,
-      "L": 36,
+      "L": 37,
       "G": 1,
-      "F": 79,
+      "F": 80,
       "B": 20,
       "E": 3,
       "I": 28,
@@ -28267,6 +28267,50 @@
       ],
       "created_at": "2026-12-28T09:38:57.569Z",
       "updated_at": "2026-12-28T09:38:57.569Z"
+    },
+    "DOM-L-410BD70C": {
+      "id": "DOM-L-410BD70C",
+      "domain": "L",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Silent Backup Truncation Due to Missing Tag Anchors (BUG-SM-01)",
+      "summary": "The backup history extraction logic was tightly coupled to Git reference tags (`refs/tags/sm-v-*`), while the backup execution pipeline trea -> High-level audit logs and history views must never filter exclusively on ephemeral metadata (tags) if the background automated pipeline deli",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://xingkongliang-skills-manager/xingkongliang-skills-manager-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-28T10:43:22.168Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (xingkongliang-skills-manager)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "L",
+        "Deployment & Operations Intelligence"
+      ],
+      "created_at": "2026-12-28T10:44:04.548Z",
+      "updated_at": "2026-12-28T10:44:04.548Z"
+    },
+    "DOM-F-ED970C3F": {
+      "id": "DOM-F-ED970C3F",
+      "domain": "F",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Event Listener Leak & Modal Trapping on Keyboard Palette Escape (BUG-SM-02)",
+      "summary": "Incorrect DOM event capture target and propagation boundary. Using `window.addEventListener` bypasses React's synthetic event bubbling conta -> Modal escape hatches that overlay nested view hierarchies must attach to `document` and invoke `e.stopPropagation()` immediately to prevent ",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://xingkongliang-skills-manager/xingkongliang-skills-manager-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-28T10:43:22.168Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (xingkongliang-skills-manager)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "F",
+        "Design Intelligence"
+      ],
+      "created_at": "2026-12-28T10:44:56.375Z",
+      "updated_at": "2026-12-28T10:44:56.375Z"
     }
   },
   "edges": [

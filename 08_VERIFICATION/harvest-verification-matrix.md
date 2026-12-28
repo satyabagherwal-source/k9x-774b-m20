@@ -22372,3 +22372,7 @@
 | `CYCLE-2026-12-28-PROJ-EVOLVE` | `2026-12-28T09:38:10.641Z` | `patrickdevivo-askgit` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-E1EEAD98` [Domain D] | Yes (`d5e577b2...`) |
 | `CYCLE-2026-12-28-PROJ-EVOLVE` | `2026-12-28T09:38:57.575Z` | `patrickdevivo-askgit` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-B-F90AD610` [Domain B] | Yes (`17604c20...`) |
 | `CYCLE-20261228-YYJX` | `2026-12-28T10:02:22.701Z` | `stencil-hq/tern` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16268` | Yes (`b8173ecf...`) |
+| `CYCLE-20261228-C97R` | `2026-12-28T10:40:42.663Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16188` | Yes (`a1e5128d...`) |
+| `CYCLE-20261228-FJYW` | `2026-12-28T10:43:16.568Z` | `xingkongliang/skills-manager` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16269, Rule 16270` | Yes (`bc489bdd...`) |
+| `CYCLE-2026-12-28-PROJ-EVOLVE` | `2026-12-28T10:44:04.557Z` | `xingkongliang-skills-manager` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-410BD70C` [Domain L] | Yes (`cb1c0417...`) |
+| `CYCLE-2026-12-28-PROJ-EVOLVE` | `2026-12-28T10:44:56.382Z` | `xingkongliang-skills-manager` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-ED970C3F` [Domain F] | Yes (`ae83e661...`) |

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T10:02:22.717Z",
-  "total_cycles_completed": 20984,
-  "total_learnings_persisted": 20984,
-  "total_rules_promoted": 17592,
+  "last_updated": "2026-12-28T10:43:16.583Z",
+  "total_cycles_completed": 20986,
+  "total_learnings_persisted": 20986,
+  "total_rules_promoted": 17595,
   "history": [
-    {
-      "timestamp": "2026-12-27T07:50:42.258Z",
-      "repository": "rqlite/rqlite",
-      "learningId": "learn-github-rqlite-rqlite",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-27T08:24:25.671Z",
-      "repository": "pablodawson/MiniMax-H3-360-Orbit-LoRA",
-      "learningId": "learn-huggingface-pablodawson-minimax-h3-360-orbit-lora",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-27T08:51:42.889Z",
       "repository": "Venastine-Research/Xing4.0-29B-A4B-GGUF",
@@ -1403,6 +1389,20 @@
       "repository": "stencil-hq/tern",
       "learningId": "learn-github-stencil-hq-tern",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T10:40:42.679Z",
+      "repository": "dosco/deeporg",
+      "learningId": "learn-github-dosco-deeporg",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T10:43:16.583Z",
+      "repository": "xingkongliang/skills-manager",
+      "learningId": "learn-github-xingkongliang-skills-manager",
+      "promotedRulesCount": 2,
       "status": "PROMOTED"
     }
   ]

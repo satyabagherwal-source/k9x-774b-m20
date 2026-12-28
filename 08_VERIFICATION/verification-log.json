@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261225-2NWV",
-    "timestamp": "2026-12-25T13:02:12.367Z",
-    "repository": "patrickdevivo/askgit",
-    "learningId": "learn-github-patrickdevivo-askgit",
-    "contentHash": "7e886e37f9545cca502c8d4afd236ae7f629cbae2af4674f3700c25cc515d643",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261225-UIAV",
-    "timestamp": "2026-12-25T13:23:51.463Z",
-    "repository": "stencil-hq/tern",
-    "learningId": "learn-github-stencil-hq-tern",
-    "contentHash": "8a611d40a76338f47e3fb705235dfda12acb2459daa5a3987dbbb2a856f35cbf",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261225-USCU",
     "timestamp": "2026-12-25T13:24:04.494Z",
     "repository": "matrixorigin/matrixone",
@@ -7492,6 +7462,36 @@
     "contentHash": "b8173ecfdb8e047b75afd5bfddaa5b61ac5afe1333608411bda5a5d2bacce3a2",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-C97R",
+    "timestamp": "2026-12-28T10:40:42.663Z",
+    "repository": "dosco/deeporg",
+    "learningId": "learn-github-dosco-deeporg",
+    "contentHash": "a1e5128d1ed28a0c014a2365d5f891da4cccbf826f4e1e3d2f90bafc732f03d5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-FJYW",
+    "timestamp": "2026-12-28T10:43:16.568Z",
+    "repository": "xingkongliang/skills-manager",
+    "learningId": "learn-github-xingkongliang-skills-manager",
+    "contentHash": "bc489bdd22a4b702799591b80b9d2ad353694b786e328ff413ed122b9c5a007c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 2,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,
