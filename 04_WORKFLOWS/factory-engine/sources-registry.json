@@ -77,8 +77,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-28T15:05:48.301Z",
-    "lastVerified": "2026-12-28T15:05:48.301Z",
+    "lastChecked": "2026-12-28T15:20:10.946Z",
+    "lastVerified": "2026-12-28T15:20:10.946Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -296,12 +296,12 @@
     "lastVerified": "2026-12-28T00:23:25.152Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "NucleoidAI/Nucleoid",
+    "name": "Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T13:36:45.993Z",
-    "lastVerified": "2026-12-28T13:36:45.993Z",
+    "lastChecked": "2026-12-28T15:20:10.940Z",
+    "lastVerified": "2026-12-28T15:20:10.940Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -310,7 +310,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "8cf7129b"
   },
   "lapce-lapce": {
     "name": "lapce/lapce",
@@ -830,11 +831,21 @@
     "lastVerified": "2026-12-28T02:33:20.982Z"
   },
   "ducaale-xh": {
-    "name": "xh",
+    "name": "ducaale/xh",
     "officialUrl": "https://github.com/ducaale/xh",
-    "lastChecked": "2026-12-26T12:08:12.191Z",
-    "revisionIdentifier": "f852dcfd",
-    "lastVerified": "2026-12-26T12:08:12.191Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-28T15:19:59.172Z",
+    "lastVerified": "2026-12-28T15:19:59.172Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-ducaale-xh",
+    "contentHash": "9c9f4dfc40dde6137bf5e2ad19946b0b23e5f383c25d5f090abe6088f7cd4e43",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 1,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-stabilityai-stable-diffusion-xl-base-1.0": {
     "name": "stabilityai/stable-diffusion-xl-base-1.0",
@@ -1397,9 +1408,9 @@
   "nexus-xyz-nexus-zkvm": {
     "name": "nexus-zkvm",
     "officialUrl": "https://github.com/nexus-xyz/nexus-zkvm",
-    "lastChecked": "2026-12-28T04:34:04.323Z",
+    "lastChecked": "2026-12-28T15:20:05.925Z",
     "revisionIdentifier": "f2ad1265",
-    "lastVerified": "2026-12-28T04:34:04.323Z"
+    "lastVerified": "2026-12-28T15:20:05.925Z"
   },
   "memvid-memvid": {
     "name": "memvid",
@@ -3068,9 +3079,9 @@
   "featureform-featureform": {
     "name": "featureform",
     "officialUrl": "https://github.com/featureform/featureform",
-    "lastChecked": "2026-12-26T23:49:10.606Z",
+    "lastChecked": "2026-12-28T15:20:08.482Z",
     "revisionIdentifier": "dc8b9fca",
-    "lastVerified": "2026-12-26T23:49:10.606Z"
+    "lastVerified": "2026-12-28T15:20:08.482Z"
   },
   "sigoden-aichat": {
     "name": "aichat",
@@ -3692,9 +3703,9 @@
   "kubeshop-botkube": {
     "name": "botkube",
     "officialUrl": "https://github.com/kubeshop/botkube",
-    "lastChecked": "2026-12-27T02:45:50.200Z",
+    "lastChecked": "2026-12-28T15:20:03.612Z",
     "revisionIdentifier": "ee94e191",
-    "lastVerified": "2026-12-27T02:45:50.200Z"
+    "lastVerified": "2026-12-28T15:20:03.612Z"
   },
   "materializeinc-materialize": {
     "name": "MaterializeInc/materialize",
@@ -8603,5 +8614,19 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "turbopress-x-seo-auditing-software": {
+    "name": "seo-auditing-software",
+    "officialUrl": "https://github.com/TurboPress-X/seo-auditing-software",
+    "lastChecked": "2026-12-28T15:19:58.359Z",
+    "revisionIdentifier": "68d4a606db",
+    "lastVerified": "2026-12-28T15:19:58.359Z"
+  },
+  "ivanvorobei-swiftui": {
+    "name": "SwiftUI",
+    "officialUrl": "https://github.com/ivanvorobei/SwiftUI",
+    "lastChecked": "2026-12-28T15:20:00.948Z",
+    "revisionIdentifier": "b6cfb6d0",
+    "lastVerified": "2026-12-28T15:20:00.948Z"
   }
 }

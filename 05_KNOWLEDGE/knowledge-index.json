@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-28T15:05:56.900Z",
+  "last_updated": "2026-12-28T15:20:19.823Z",
   "total_verified_learnings": 9431,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41974,
+  "total_items": 41976,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112071,9 +112071,9 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "9b3f4a95a319e1407a8195826fa3cc43fc31b9c808af48fe170c053b4c453d9a",
+      "content_hash": "f06bdfa968497c04ee54cfc7b99087ce2b0f23221c0876254b7506d03e173e6b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T14:36:27.576Z"
+      "persisted_at": "2026-12-28T15:20:16.328Z"
     },
     "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona",
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "c08f6a08c4f175a2620d28ea2017ff4c39919723d901d559129fdfb54eb67e4f",
+      "content_hash": "d86b43d5e992705a6c9d96b3c2aea79ec6279817bf37d250786fe8d8dcb41cc0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T14:36:27.893Z"
+      "persisted_at": "2026-12-28T15:20:16.632Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "755cce094d5e6186e8537f0944e27743b89c40366ca3d52d8f9e12172469dbb6",
+      "content_hash": "f1ca1c165b14081c68b5966530e52c1fe7df0f34e1198084de435748f04c8f70",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T14:36:28.167Z"
+      "persisted_at": "2026-12-28T15:20:16.899Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -252744,9 +252744,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "2780d21a2699b71db9493a76b2b3b6977af0576e70f4b693023305173507bc32",
+      "content_hash": "ee93bcba22a08ac4bcc1389e0057b433bbf5d5994db9178a3df5102da8e1e481",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T14:04:07.552Z"
+      "persisted_at": "2026-12-28T15:20:19.823Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -451215,8 +451215,8 @@
       "slug": "ducaale-xh",
       "platform": "github",
       "source_url": "https://github.com/ducaale/xh",
-      "source_version": "f852dcfd",
-      "content_hash": "166777b01290d9146a53ffc6b664eaec575e5f96cc5b9c79edf4dcf8532114f8",
+      "source_version": "edf1ea5d",
+      "content_hash": "9c9f4dfc40dde6137bf5e2ad19946b0b23e5f383c25d5f090abe6088f7cd4e43",
       "dossier_path": "07_PROJECT_LEARNING/ducaale-xh-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ducaale-xh-learnings.md",
       "promoted_rules": [
@@ -451239,6 +451239,11 @@
           "number": 15547,
           "title": "more clippy errors",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16286,
+          "title": "fixed subtract overflow error from --max-redirects=0",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -451246,7 +451251,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T18:44:38.651Z",
+      "verified_at": "2026-12-28T15:20:00.774Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -451288,10 +451293,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ducaale-xh-technical-construction-intelligence-ducaale-xh-core-invariants.md",
       "title": "Technical Construction Intelligence: ducaale/xh Core Invariants",
       "repository": "ducaale/xh",
-      "source_version": "f852dcfd",
-      "content_hash": "816ecaf71be57f0044d9332cd8b6bca38b592fe04b9660b74c23828cb3517c7b",
+      "source_version": "edf1ea5d",
+      "content_hash": "e0dda55c3c14383a6c16dd87485813b24e27849c5d48429d383c3d6f4ac0e685",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T18:44:39.966Z"
+      "persisted_at": "2026-12-28T15:20:01.932Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ducaale-xh": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ducaale-xh",
@@ -451300,10 +451305,10 @@
       "relative_path": "08_VERIFICATION/ducaale-xh-verification-protocol-empirical-defect-shield-for-ducaale-xh.md",
       "title": "Verification Protocol: Empirical Defect Shield for ducaale/xh",
       "repository": "ducaale/xh",
-      "source_version": "f852dcfd",
-      "content_hash": "5e864bd1db6a45ecf33afb4edb3ceeeded7c62f2bd6ad6635f2c3c6bf04fa460",
+      "source_version": "edf1ea5d",
+      "content_hash": "1200c1292710fc89b9c3a9eb0a103733701d2e26e8fd0313d4a36502099c1cb2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T18:44:40.391Z"
+      "persisted_at": "2026-12-28T15:20:02.314Z"
     },
     "rule-12548": {
       "learning_id": "rule-12548",
@@ -451339,9 +451344,9 @@
       "title": "Technical Construction Intelligence: ducaale-xh-learnings Core Invariants",
       "repository": "ducaale-xh-learnings",
       "source_version": "HEAD",
-      "content_hash": "163db30f0ec552b83ec64c34b9def605072a6d3c2798fcb40b3a4bdbbbd00820",
+      "content_hash": "39b66b445f3ac2651e0a563b6ded3dc4afad0ff18441c2b93529be0b4cca1632",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T18:44:58.264Z"
+      "persisted_at": "2026-12-28T15:20:13.882Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ducaale-xh-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ducaale-xh-learnings",
@@ -451351,9 +451356,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ducaale-xh-learnings",
       "repository": "ducaale-xh-learnings",
       "source_version": "HEAD",
-      "content_hash": "042de112dc26f22bd779c479e771ef76301efd1d108103d27edf0648b5559e49",
+      "content_hash": "981a7d8be5c96e931245af3ccbabef45ac74dcdbe0ce4f192a1c4bf67d56b921",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T18:44:58.690Z"
+      "persisted_at": "2026-12-28T15:20:14.186Z"
     },
     "rule-12549": {
       "learning_id": "rule-12549",
@@ -588387,13 +588392,13 @@
       "item_id": "candidate_directive-daemon-build-watcher-index-requests-from-file-changes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-RF7Y-daemon-build-watcher-index-requests-from-file-changes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-BRL3-daemon-build-watcher-index-requests-from-file-changes.md",
       "title": "daemon): build watcher index requests from file changes",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "b648760ecde22f0f8df9f08d09e1bc30ae486d635f96ac835399c3551639140d",
+      "content_hash": "aa8e9f7f6a3ed3219c07fd76ad8fa1cac1aa5479fa9fe5548fd0f4f77ed93390",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T14:36:27.215Z"
+      "persisted_at": "2026-12-28T15:20:15.976Z"
     },
     "candidate_directive-deps-require-volcengine-python-sdk-5-0-65-for-ark": {
       "item_id": "candidate_directive-deps-require-volcengine-python-sdk-5-0-65-for-ark",
@@ -591694,6 +591699,32 @@
       "content_hash": "e39f701a400181a7e2d4372d71d411d2295152685a260cd845760444876edf44",
       "domain_letter": "G",
       "persisted_at": "2026-12-28T15:05:54.646Z"
+    },
+    "rule-16286": {
+      "learning_id": "rule-16286",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16286,
+      "title": "fixed subtract overflow error from --max-redirects=0",
+      "source_url": "https://github.com/ducaale/xh",
+      "source_version": "edf1ea5d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T15:20:00.774Z"
+    },
+    "candidate_directive-fixed-subtract-overflow-error-from-max-redirects-0": {
+      "item_id": "candidate_directive-fixed-subtract-overflow-error-from-max-redirects-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BPP9-fixed-subtract-overflow-error-from-max-redirects-0.md",
+      "title": "fixed subtract overflow error from --max-redirects=0",
+      "repository": "ducaale-xh-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c3b016c5d04e95c4bdc036141b72ca2315d376bbef38467c7694f1c28e377c31",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T15:20:13.534Z"
     }
   },
   "ai-builder-brain": {

@@ -2383,10 +2383,10 @@
     "repository": "ducaale/xh",
     "platform": "github",
     "sourceUrl": "https://github.com/ducaale/xh",
-    "sourceVersion": "f852dcfd",
+    "sourceVersion": "edf1ea5d",
     "license": "MIT",
-    "contentHash": "166777b01290d9146a53ffc6b664eaec575e5f96cc5b9c79edf4dcf8532114f8",
-    "lastHarvestedAt": "2026-12-23T18:44:39.077Z",
+    "contentHash": "9c9f4dfc40dde6137bf5e2ad19946b0b23e5f383c25d5f090abe6088f7cd4e43",
+    "lastHarvestedAt": "2026-12-28T15:20:01.176Z",
     "learningId": "learn-github-ducaale-xh"
   },
   "nervjs-taro": {

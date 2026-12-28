@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T15:05:56.558Z",
+  "last_updated": "2026-12-28T15:20:19.823Z",
   "total_records": 4937,
   "domains": {
     "A": {
@@ -10707,8 +10707,8 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zvec-ai-zvec-grep-learnings-technical-construction-intelligence-zvec-ai-zvec-gre.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "9b3f4a95a319e1407a8195826fa3cc43fc31b9c808af48fe170c053b4c453d9a",
-      "created_at": "2026-12-28T14:36:27.576Z"
+      "content_hash": "f06bdfa968497c04ee54cfc7b99087ce2b0f23221c0876254b7506d03e173e6b",
+      "created_at": "2026-12-28T15:20:16.328Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -20587,8 +20587,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "2780d21a2699b71db9493a76b2b3b6977af0576e70f4b693023305173507bc32",
-      "created_at": "2026-12-28T14:04:07.552Z"
+      "content_hash": "ee93bcba22a08ac4bcc1389e0057b433bbf5d5994db9178a3df5102da8e1e481",
+      "created_at": "2026-12-28T15:20:19.823Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -61522,8 +61522,8 @@
       "title": "Technical Construction Intelligence: ducaale/xh Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ducaale-xh-technical-construction-intelligence-ducaale-xh-core-invariants.md",
       "repository": "ducaale/xh",
-      "content_hash": "816ecaf71be57f0044d9332cd8b6bca38b592fe04b9660b74c23828cb3517c7b",
-      "created_at": "2026-12-23T18:44:39.966Z"
+      "content_hash": "e0dda55c3c14383a6c16dd87485813b24e27849c5d48429d383c3d6f4ac0e685",
+      "created_at": "2026-12-28T15:20:01.932Z"
     },
     "domain_intelligence-technical-construction-intelligence-ducaale-xh-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-ducaale-xh-learnings-core-invariants",
@@ -61531,8 +61531,8 @@
       "title": "Technical Construction Intelligence: ducaale-xh-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ducaale-xh-learnings-technical-construction-intelligence-ducaale-xh-learnings-co.md",
       "repository": "ducaale-xh-learnings",
-      "content_hash": "163db30f0ec552b83ec64c34b9def605072a6d3c2798fcb40b3a4bdbbbd00820",
-      "created_at": "2026-12-23T18:44:58.264Z"
+      "content_hash": "39b66b445f3ac2651e0a563b6ded3dc4afad0ff18441c2b93529be0b4cca1632",
+      "created_at": "2026-12-28T15:20:13.882Z"
     },
     "DOM-H-8FC914EE": {
       "record_id": "DOM-H-8FC914EE",
