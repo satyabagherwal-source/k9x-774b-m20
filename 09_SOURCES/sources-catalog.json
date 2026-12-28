@@ -2923,10 +2923,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/ProvableHQ/snarkOS",
-    "sourceVersion": "1432af00",
+    "sourceVersion": "ebf6ac9a",
     "license": "Apache-2.0",
-    "contentHash": "048657bbb3e5fbb5321c2b0d19c148c68afdc9d5aad1d5f81f4f79442de06cce",
-    "lastHarvestedAt": "2026-12-24T10:11:04.234Z",
+    "contentHash": "d59f671d388df827b93f8c24fefde1736f8545a89f5a46b2aa350e42877530f2",
+    "lastHarvestedAt": "2026-12-28T21:50:40.258Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "vasu-devs-justhireme": {
@@ -8523,10 +8523,10 @@
     "repository": "obytes/react-native-template-obytes",
     "platform": "github",
     "sourceUrl": "https://github.com/obytes/react-native-template-obytes",
-    "sourceVersion": "fd9b358e",
+    "sourceVersion": "004452dd",
     "license": "MIT",
-    "contentHash": "db7066b52042e356777eae95cc7607c8fa1133149fff9d1903be889ef8efe1a9",
-    "lastHarvestedAt": "2026-10-19T17:56:29.948Z",
+    "contentHash": "a5e02a102f5eb0e496a754857f1a5d46d9aa9b9a2ab59e5e739896dde3c7a374",
+    "lastHarvestedAt": "2026-12-28T21:50:34.983Z",
     "learningId": "learn-github-obytes-react-native-template-obytes"
   },
   "zoontek-react-native-bootsplash": {

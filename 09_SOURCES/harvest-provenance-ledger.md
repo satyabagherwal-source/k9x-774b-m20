@@ -22474,3 +22474,5 @@ Every entry in this ledger must capture:
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `254da61b` | Multi-dimensional audit evidence | 2026-12-28T21:16:31.456Z |
 | `learn-github-slatedb-slatedb` | `https://github.com/slatedb/slatedb` | `7cd56fca` | Multi-dimensional audit evidence | 2026-12-28T21:33:33.891Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `0fc0d65a` | Multi-dimensional audit evidence | 2026-12-28T21:33:36.612Z |
+| `learn-github-obytes-react-native-template-obytes` | `https://github.com/obytes/react-native-template-obytes` | `004452dd` | Multi-dimensional audit evidence | 2026-12-28T21:50:34.983Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `ebf6ac9a` | Multi-dimensional audit evidence | 2026-12-28T21:50:40.258Z |

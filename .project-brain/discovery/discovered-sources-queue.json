@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-28T21:33:46.563Z",
+  "updated_at": "2026-12-28T21:50:46.833Z",
   "stats": {
-    "total_discovered": 23647,
-    "approved_pending_harvest": 22493,
+    "total_discovered": 23653,
+    "approved_pending_harvest": 22499,
     "harvested_count": 0,
     "rejected_count": 1154,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22459,
+      "COMMUNITY_AND_EXPERT": 22465,
       "OFFICIAL_DOCUMENTATION": 697,
       "STANDARDS_AND_SPECIFICATIONS": 269,
       "ENGINEERING_BLOGS": 16,
@@ -512188,6 +512188,138 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md",
         "fileName": "dathere-qsv-learnings.md"
+      }
+    },
+    "SRC-6194C7C74569": {
+      "id": "SRC-6194C7C74569",
+      "url": "https://github.com/obytes/react-native-template-obytes",
+      "title": "https://github.com/obytes/react-native-template-obytes",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T21:50:45.355Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/obytes-react-native-template-obytes-learnings.md",
+        "fileName": "obytes-react-native-template-obytes-learnings.md"
+      }
+    },
+    "SRC-C7B4E21ACAC9": {
+      "id": "SRC-C7B4E21ACAC9",
+      "url": "https://starter.obytes.com/",
+      "title": "https://starter.obytes.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T21:50:45.662Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/obytes-react-native-template-obytes-learnings.md",
+        "fileName": "obytes-react-native-template-obytes-learnings.md"
+      }
+    },
+    "SRC-EC82A20B0F6E": {
+      "id": "SRC-EC82A20B0F6E",
+      "url": "https://github.com/jamesacarr/eslint-formatter-github-actions",
+      "title": "https://github.com/jamesacarr/eslint-formatter-github-actions",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T21:50:45.962Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/obytes-react-native-template-obytes-learnings.md",
+        "fileName": "obytes-react-native-template-obytes-learnings.md"
+      }
+    },
+    "SRC-001511D0C388": {
+      "id": "SRC-001511D0C388",
+      "url": "https://github.com/jamesacarr/eslint-formatter-github-actions/issues/18",
+      "title": "https://github.com/jamesacarr/eslint-formatter-github-actions/issues/18",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T21:50:46.245Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/obytes-react-native-template-obytes-learnings.md",
+        "fileName": "obytes-react-native-template-obytes-learnings.md"
+      }
+    },
+    "SRC-0A946F32223B": {
+      "id": "SRC-0A946F32223B",
+      "url": "https://github.com/reviewdog/action-eslint",
+      "title": "https://github.com/reviewdog/action-eslint",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T21:50:46.546Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/obytes-react-native-template-obytes-learnings.md",
+        "fileName": "obytes-react-native-template-obytes-learnings.md"
+      }
+    },
+    "SRC-917A52181AD3": {
+      "id": "SRC-917A52181AD3",
+      "url": "https://react.dev/reference/rules",
+      "title": "https://react.dev/reference/rules",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T21:50:46.833Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/obytes-react-native-template-obytes-learnings.md",
+        "fileName": "obytes-react-native-template-obytes-learnings.md"
       }
     }
   }

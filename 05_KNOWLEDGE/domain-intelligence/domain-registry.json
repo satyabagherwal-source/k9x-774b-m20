@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T21:33:51.926Z",
-  "total_records": 4947,
+  "last_updated": "2026-12-28T21:50:55.207Z",
+  "total_records": 4949,
   "domains": {
     "A": {
       "total": 62,
@@ -2723,7 +2723,7 @@
       ]
     },
     "H": {
-      "total": 1351,
+      "total": 1353,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4075,7 +4075,9 @@
         "domain_intelligence-technical-construction-intelligence-kriswuli006-k-graph-saas-core-invariants",
         "domain_intelligence-technical-construction-intelligence-kriswuli006-k-graph-saas-learnings-core-inva",
         "domain_intelligence-technical-construction-intelligence-fujiwarachoki-supoclip-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-fujiwarachoki-supoclip-learnings-core-invari"
+        "domain_intelligence-technical-construction-intelligence-fujiwarachoki-supoclip-learnings-core-invari",
+        "domain_intelligence-technical-construction-intelligence-obytes-react-native-template-obytes-core-inv",
+        "domain_intelligence-technical-construction-intelligence-obytes-react-native-template-obytes-learning"
       ]
     },
     "I": {
@@ -10717,8 +10719,8 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zvec-ai-zvec-grep-learnings-technical-construction-intelligence-zvec-ai-zvec-gre.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "64049faffa5932293c363a5f9a964c46cbbf849dea9419ed7138a20c9b9495ac",
-      "created_at": "2026-12-28T21:33:51.926Z"
+      "content_hash": "7e8ba6757c644a3f1e243e6da066314ff1c39b08fe1ea8653b98219b5377a3a4",
+      "created_at": "2026-12-28T21:50:55.207Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -11051,10 +11053,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "5d18ef3cbdfadb7b5fe57118aa08c9262161b4225ebcebb45a0e40baf20a4527",
-      "created_at": "2026-12-28T18:12:58.172Z"
+      "content_hash": "d521acea353053ac3aecee6981d974bea4d872eefae7ee4ce2affd080d276fb9",
+      "created_at": "2026-12-28T21:50:41.373Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -12286,8 +12288,8 @@
       "title": "Architecture Intelligence: provablehq-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-learnings-architecture-intelligence-provablehq-snarkos-learni.md",
       "repository": "provablehq-snarkos-learnings",
-      "content_hash": "5e21efc30f576741d30c9ef5a11558818f205ce02d0c7c1013316f1325455b05",
-      "created_at": "2026-12-24T10:14:32.767Z"
+      "content_hash": "7ca265383638054dedcbb7a5686613999a1006c55688313ff642bbae9b5a335c",
+      "created_at": "2026-12-28T21:50:51.618Z"
     },
     "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari",
@@ -90052,6 +90054,24 @@
       "repository": "flox-flox-learnings",
       "content_hash": "ba7e3eedafbfc9d254d0528f35c3754b1e17ad49c1ada25ca511d5e49e511d02",
       "created_at": "2026-12-28T20:31:34.067Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-obytes-react-native-template-obytes-core-inv": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-obytes-react-native-template-obytes-core-inv",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: obytes/react-native-template-obytes Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-obytes-react-native-template-obytes-technical-construction-intelligence-obytes-r.md",
+      "repository": "obytes/react-native-template-obytes",
+      "content_hash": "ad0909dfbad48b7a3a1038634cf730f55b39417434bc04b7455d7ff8c6710046",
+      "created_at": "2026-12-28T21:50:36.050Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-obytes-react-native-template-obytes-learning": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-obytes-react-native-template-obytes-learning",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: obytes-react-native-template-obytes-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-obytes-react-native-template-obytes-learnings-technical-construction-intelligenc.md",
+      "repository": "obytes-react-native-template-obytes-learnings",
+      "content_hash": "017f5423a9a6dfc3d3a876577cde6bad038ccbb57dce92d001011657201620f3",
+      "created_at": "2026-12-28T21:50:48.047Z"
     }
   }
 }

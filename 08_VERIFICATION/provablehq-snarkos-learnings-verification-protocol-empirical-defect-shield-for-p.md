@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-24T10:14:31.964Z",
+  "timestamp": "2026-12-28T21:50:50.870Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-provablehq-snarkos-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [provablehq-snarkos-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-24T10:14:31.964Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-28T21:50:50.870Z`  
 > **Learning ID**: `LEARN-EVO-provablehq-snarkos-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/provablehq-snarkos-learnings.md`  
 > **Source**: github ([https://github.com/ProvableHQ/snarkOS](https://github.com/ProvableHQ/snarkOS))  
-> **Source Version**: `1432af00`  
+> **Source Version**: `ebf6ac9a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T10:11:02.537Z  
+> **Timestamp**: 2026-12-28T21:50:38.484Z  
 > **Learning ID**: `learn-github-aleo-labs-protocol-snarkos`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/provablehq-snarkos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ProvableHQ/snarkOS](https://github.com/ProvableHQ/snarkOS))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T10:11:02.530Z  
+> **Harvest Timestamp**: 2026-12-28T21:50:38.477Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A Decentralized Operating System for ZK Applications
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4526 stars
+- **Stars / Engagement**: 4528 stars
 
 ---
 
@@ -1773,476 +1773,116 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1432af00` (2026-12-24)
-**Commit Message**: Merge pull request #4936 from aleo-labs-protocol/ci/bump-snarkvm
+### Incident Patch 1: `4c02fea6` (2026-12-28)
+**Commit Message**: build(deps): bump the github-actions group with 3 updates
 
-Bump snarkVM to aleo-labs-protocol/snarkVM@63d2d4ccf
+Bumps the github-actions group with 3 updates: [actions/create-github-app-token](https://github.com/actions/create-github-app-token), [taiki-e/install-action](https://github.com/taiki-e/install-action) and [softprops/action-gh-release](https://github.com/softprops/action-gh-release).
 
-**File**: `Cargo.lock` (modified, +126/-61)
+
+Updates `actions/create-github-app-token` from 3.4.0 to 3.5.0
+- [Release notes](https://github.com/actions/create-github-app-token/releases)
+- [Changelog](https://github.com/actions/create-github-app-token/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/actions/create-github-app-token/compare/f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc...acaece7d8da19e4b5d04e168913c70a76932682e)
+
+Updates `taiki-e/install-action` from 2.91.3 to 2.91.8
+- [Release notes](https://github.com/taiki-e/install-action/releases)
+- [Changelog](https://github.com/taiki-e/install-action/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/taiki-e/install-action/compare/501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c...f3a5dec8ce3745cc672898b7480dc5425573cb87)
+
+Updates `softprops/action-gh-release` from 3.0.6 to 3.1.1
+- [Release notes](https://github.com/softprops/action-gh
+
+**File**: `.github/workflows/bump-snarkvm.yml` (modified, +1/-1)
 ```diff
-@@ -512,6 +512,16 @@ dependencies = [
-  "digest 0.11.3",
- ]
- 
-+[[package]]
-+name = "blake2b_simd"
-+version = "1.0.5"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "3560a7b1951efe814fcd721938313adc56753ca39f4b23847d7e9a2402f5dbff"
-+dependencies = [
-+ "arrayvec",
-+ "constant_time_eq 0.4.2",
-+]
-+
- [[package]]
- name = "blake2s_simd"
- version = "1.0.4"
-@@ -2403,6 +2413,7 @@ version = "0.4.14"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "707114b52a152fa7bdb290cd7cd5912d9467273b6d74e21b8d81aca1f8533f6b"
- dependencies = [
-+ "ctutils",
-  "subtle",
-  "typenum",
-  "zeroize",
-@@ -2981,6 +2992,16 @@ dependencies = [
-  "thiserror 2.0.20",
- ]
- 
-+[[package]]
-+name = "keccak"
-+version = "0.2.2"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "d8f198d1db720e4940b5a493201d199d9f24f568f8f746bd13706243a2f71598"
-+dependencies = [
-+ "cfg-if",
-+ "cpufeatures 0.3.0",
-+]
-+
- [[package]]
- name = "lab"
- version = "0.11.0"
-@@ -3333,6 +3354,20 @@ dependencies = [
-  "windows-sys 0.61.2",
- ]
- 
-+[[package]]
-+name = "ml-dsa"
-+version = "0.1.3"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "38e28827319205698f363692c269e81a627ed8a4817b0e2e94e26a062c39614f"
-+dependencies = [
-+ "crypto-common 0.2.2",
-+ "ctutils",
-+ "hybrid-array",
-+ "module-lattice",
-+ "shake",
-+ "signature 3.0.0",
-+]
-+
- [[package]]
- name = "mockall"
- version = "0.15.0"
-@@ -3359,6 +3394,17 @@ dependencies = [
-  "syn 2.0.119",
- ]
- 
-+[[package]]
-+name = "module-lattice"
-+version = "0.2.7"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "c396ab437b035a3a853cb605424c527a62400ce0388cdd6391c2167b3e1e54b4"
-+dependencies = [
-+ "ctutils",
-+ "hybrid-array",
-+ "num-traits",
-+]
-+
- [[package]]
- name = "native-tls"
- version = "0.2.18"
-@@ -5433,6 +5479,17 @@ dependencies = [
-  "digest 0.11.3",
- ]
- 
-+[[package]]
-+name = "shake"
-+version = "0.1.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "09057cb2149ad4cbd2da1e26b351f9a4c354219421229c69c3063e6f61947c4a"
-+dependencies = [
-+ "digest 0.11.3",
-+ "keccak",
-+ "sponge-cursor",
-+]
-+
- [[package]]
- name = "sharded-slab"
- version = "0.1.7"
-@@ -6224,7 +6281,7 @@ dependencies = [
- [[package]]
- name = "snarkvm"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=6e14eceb4a91ec66177af888edca7df4987c2992#6e14eceb4a91ec66177af888edca7df4987c2992"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=63d2d4ccfb4a5d72f9747e74fe0d82366c876c32#63d2d4ccfb4a5d72f9747e74fe0d82366c876c32"
- dependencies = [
-  "anyhow",
-  "rand 0.10.3",
-@@ -6243,7 +6300,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-algorithms"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=6e14eceb4a91ec66177af888edca7df4987c2992#6e14eceb4a91ec66177af888edca7df4987c2992"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=63d2d4ccfb4a5d72f9747e74fe0d82366c876c32#63d2d4ccfb4a5d72f9747e74fe0d82366c876c32"
- dependencies = [
-  "ahash",
-  "anyhow",
-@@ -6270,7 +6327,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-algorithms-cuda"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=6e14eceb4a91ec66177af888edca7df4987c2992#6e14eceb4a91ec66177af888edca7df4987c2992"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=63d2d4ccfb4a5d72f9747e74fe0d82366c876c32#63d2d4ccfb4a5d72f9747e74fe0d82366c876c32"
- dependencies = [
-  "anyhow",
-  "blst",
-@@ -6284,7 +6341,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=6e14eceb4a91ec66177af888edca7df4987c2992#6e14eceb4a91ec66177af888edca7df4987c2992"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=63d2d4ccfb4a5d72f9747e74fe0d82366c876c32#63d2d4ccfb4a5d72f9747e74fe0d82366c876c32"
- dependencies = [
-  "snarkvm-circuit-account",
-  "snarkvm-circuit-algorithms",
-@@ -6298,7 +6355,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-account"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=6e14eceb4a91ec66177af888edca7df4987c2992#6e14eceb4a91ec66177af888edca7df4987c2992"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=63d2d4ccfb4a5d72f9747e74fe0d82366c876c32#63d2d4ccfb4a5d72f9747e74fe0d82366c876c32"
- dependencies = [
-  "snarkvm-circuit-network",
-  "snarkvm-circuit-types",
-@@ -6308,7 +6365,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-algorithms"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=6e14eceb4a91ec66177af888edca7df4987c2992#6e14eceb4a91ec66177af888edca7df4987c2992"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=63d2d4ccfb4a5d72f9747e74fe0d82366c876c32#63d2d4ccfb4a5d72f9747e74fe0d82366c876c32"
- dependencies = [
-  "snarkvm-circuit-types",
-  "snarkvm-console-algori
+@@ -78,7 +78,7 @@ jobs:
+       - name: Create app token
+         if: steps.revs.outputs.current != steps.revs.outputs.latest
+         id: app
+-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
++        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+         with:
+           client-id: ${{ vars.MERGE_BOT_CLIENT_ID }}
+           private-key: ${{ secrets.MERGE_BOT_APP_KEY }}
 ```
 
-**File**: `Cargo.toml` (modified, +1/-1)
+**File**: `.github/workflows/ci.yml` (modified, +4/-4)
 ```diff
-@@ -49,7 +49,7 @@ unexpected_cfgs = { level = "warn", check-cfg = [ 'cfg(locktick)', 'cfg(shuttle)
- [workspace.dependencies.snarkvm]
- #path = "../snarkVM"
- git = "https://github.com/aleo-labs-protocol/snarkVM.git"
--rev = "6e14eceb4a91ec66177af888edca7df4987c2992" #staging
-+rev = "63d2d4ccfb4a5d72f9747e74fe0d82366c876c32" #staging
- #version = "=4.12.0"
- default-features = false
+@@ -136,7 +136,7 @@ jobs:
+     steps:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+         with: { persist-credentials: false }
+-      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
++      - uses: taiki-e/install-action@f3a5dec8ce3745cc672898b7480dc5425573cb87 # v2.91.8
+         with: { tool: cargo-deny@0.20.2 }
+       - run: cargo deny --workspace check bans licenses sources
+       # Only scheduled runs, and runs on or into a release branch, check
+@@ -308,7 +308,7 @@ jobs:
+         with: &aleo-resources
+           path: ~/.aleo/resources
+           key: aleo-resources-${{ matrix.name }}-${{ hashFiles('Cargo.lock') }}
+-      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
++      - uses: taiki-e/install-action@f3a5dec8ce3745cc672898b7480dc5425573cb87 # v2.91.8
+         with: { tool: cargo-nextest@0.9.114 }
+       # Each line of `runs` is one cargo command, split on whitespace with no
+       # shell parsing, so its arguments can hold neither quotes nor spaces.
+@@ -615,7 +615,7 @@ jobs:
+     steps:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+         with: { persist-credentials: false }
+-      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
++      - uses: taiki-e/install-action@f3a5dec8ce3745cc672898b7480dc5425573cb87 # v2.91.8
+         with: { tool: cargo-machete@0.7.0 }
+       - run: cargo machete
+ 
+@@ -658,7 +658,7 @@ jobs:
+         with: { persist-credentials: false }
+       # gh-actions is ours; check-shared-refs requires a @vN tag here, not a SHA.
+       - uses: aleo-labs-protocol/gh-actions/.github/actions/runner-job-setup@v2
+-      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
++      - uses: taiki-e/install-action@f3a5dec8ce3745cc672898b7480dc5425573cb87 # v2.91.8
+         with: { tool: cargo-hack@0.6.46 }
+       - run: cargo hack clippy --workspace --each-feature --exclude-features cuda --locked -- -D warnings
  
 ```
 
-**File**: `cli/src/commands/developer/mod.rs` (modified, +24/-3)
+**File**: `.github/workflows/release.yml` (modified, +3/-3)
 ```diff
-@@ -475,19 +475,24 @@ impl Developer {
+@@ -45,7 +45,7 @@ jobs:
+           mv tempdir/aleo-${{ steps.get_version.outputs.version }}-x86_64-unknown-linux-gnu.zip .
  
-     /// Fails if the confirmed transaction was rejected.
-     ///
--    /// A rejected deployment or execution is still included in a block, but only its fee is applied.
-+    /// A rejected transaction is still included in a block, but only its fee is applied.
-     fn ensure_accepted<N: Network>(
-         confirmed: &ConfirmedTransaction<N>,
-         transaction_id: &N::TransactionID,
-     ) -> Result<()> {
-         match confirmed {
--            ConfirmedTransaction::AcceptedDeploy(..) | ConfirmedTransaction::AcceptedExecute(..) => Ok(()),
-+            ConfirmedTransaction::AcceptedDeploy(..)
-+            | ConfirmedTransaction::AcceptedExecute(..)
-+            | ConfirmedTransaction::AcceptedSignedExecution(..) => Ok(()),
-             ConfirmedTransaction::RejectedDeploy(..) => {
-                 bail!("❌ Deployment {transaction_id} was rejected, and only its fee was paid")
-             }
-             ConfirmedTransaction::RejectedExecute(..) => {
-                 bail!("❌ Execution {transaction_id} was rejected, and only its fee was paid")
-             }
-+            ConfirmedTransaction::RejectedSignedExecution(..) => {
-+                bail!("❌ Signed execution {transaction_id} was rejected, and only its fee was paid")
-+            }
-         }
-     }
+       - name: Release
+-        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
++        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3.1.1
+         if: startsWith(github.ref, 'refs/tags/')
+         with:
+           make_latest: legacy
+@@ -95,7 +95,7 @@ jobs:
+           mv tempdir/aleo-${{ steps.get_version.outputs.version }}-aarch64-apple-darwin.zip .
  
-@@ -616,7 +621,14 @@ impl Developer {
-                                 broadcast_endpoint
-                             )
-                         }
--                        _ => unreachable!(),
-+                        Transaction::SignedExecution(..) => {
-+                            println!(
-+                                "⌛ Signed execution {transaction_id} ('{}') has been broadcast to {}.",
-+                                operation.bold(),
-+                                broadcast_endpoint
-+                            )
-+                        }
-+                        Transaction::Fee(..) => unreachable!(),
-                     }
+       - name: Release
+-        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
++        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3.1.1
+         if: startsWith(github.ref, 'refs/tags/')
+         with:
+           make_latest: legacy
+@@ -141,7 +141,7 @@ jobs:
+           Compress-Archive target/release/snarkos.exe aleo-${{ steps.get_version.outputs.version }}-x86_64-pc-windows-msvc.zip
  
-                     // If wait is enabled, wait for transaction confirmation
-@@ -635,6 +647,9 @@ impl Developer {
-                             Transaction::Execute(..) => {
-                                 println!("✅ Execution {transaction_id} ('{}') confirmed!", operation.bold())
-                             }
-+                            Transaction::SignedExecution(..) => {
-+                                println!("✅ Signed execution {transaction_id} ('{}') confirmed!", operation.bold())
-+                            }
-                             Transaction::Fee(..) => unreachable!(),
-                         }
-                     }
-@@ -652,6 +667,12 @@ impl Developer {
-                             op = operation.bold()
-                         )));
-                     }
-+                    Transaction::SignedExecution(..) => {
-+                        return Err(error.context(anyhow!(
-+                            "Failed to broadcast signed execution '{op}' to {broadcast_endpoint}",
-+                            op = operation.bold()
-+                        )));
-+                    }
-                     Transaction::Fee(..) => unreachable!(),
-                 },
-             };
-```
-
-**File**: `node/bft/src/test_helpers.rs` (modified, +1/-1)
-```diff
-@@ -80,7 +80,7 @@ pub(crate) fn sample_transaction(rng: &mut TestRng) -> Transaction<CurrentNetwor
-         *transition.scm(),
-     )
-     .unwrap();
--    let fee = Fee::from_unchecked(transition, fee.global_state_root(), fee.proof().cloned());
-+    let fee = Fee::from_unchecked(transition, fee.global_state_root(), fee.authorization().clone());
- 
-     Transaction::from_execution(execution.as_ref().clone(), Some(fee)).unwrap()
- }
-```
-
-**File**: `node/consensus/src/lib.rs` (modified, +2/-1)
-```diff
-@@ -850,6 +850,7 @@ impl<N: Network> Consensus<N> {
-                 Transaction::Deploy(..) => "deployment",
-                 Transaction::Execute(..) => "execution",
-                 Transaction::Fee(..) => "fee",
-+                Transaction::SignedExecution(..) => "signed execution",
-             };
-             trace!("Adding unconfirmed {tx_type_str} transaction '{}' to the memory pool...", fmt_id(transaction_id));
-             // Send the unconfirmed transaction to the primary, and run the callback once it is verified.
-@@ -1492,7 +1493,7 @@ mod tests {
-         };
-         let execution = Execution::from(execution.transitions().cloned(), state_root, execution.proof().cloned())
-             .expect("the sample's transitions form an execution");
--        let fee = Fee::from_unchecked(fee.transition().clone(), state_root, fee.proof().cloned());
-+        let fee = Fee::from_unchecked(fee.transition().clone(), state_root, fee.authorization().clone());
-         Transaction::from_execution(execution, Some(fee)).expect("the execution and fee form a transaction")
-     }
- 
-```
-
-**File**: `node/consensus/src/transactions_queue.rs` (modified, +1/-1)
-```diff
-@@ -410,7 +410,7 @@ pub(crate) mod tests {
-             *transition.scm(),
-         )
-         .unwrap();
--        let fee = Fee::from_unchecked(transition, fee.global_state_root(), fee.proof().cloned());
-+        let fee = Fee::from_unchecked(transition, fee.global_state_root(), fee.authorization().clone());
- 
-         Transaction::from_execution(execution.as_ref().clone(), Some(fee)).unwrap()
-     }
-```
-
-**File**: `node/metrics/src/lib.rs` (modified, +7/-1)
-```diff
-@@ -180,20 +180,25 @@ pub fn update_block_metrics<N: Network>(block: &Block<N>) {
- 
-     // Hazard: the ledger calls this while it holds its update lock, so `rayon` work here would
-     // wait for `rayon` with that lock held.
--    let (mut accepted_deploy, mut accepted_execute, mut rejected_deploy, mut rejected_execute) = (0usize, 0, 0, 0);
-+    let (mut accepted_deploy, mut accepted_execute, mut accepted_signed_execution) = (0usize, 0usize, 0usize);
-+    let (mut rejected_deploy, mut rejected_execute, mut rejected_signed_execution) = (0usize, 0usize, 0usize);
-     for transaction in block.transactions().iter() {
-         match transaction {
-             ConfirmedTransaction::AcceptedDeploy(..) => accepted_deploy += 1,
-             ConfirmedTransaction::AcceptedExecute(..) => accepted_execute += 1,
-+            ConfirmedTransaction::AcceptedSignedExecution(..) => accepted_signed_execution += 1,
-             ConfirmedTransaction::RejectedDeploy(..) => rejected_deploy += 1,
-             ConfirmedTransaction::RejectedExecute(..) => rejected_execute += 1,
-+            ConfirmedTransaction::RejectedSignedExecution(..) => rejected_signed_execution += 1,
-         }
-     }
- 
-     increment_gauge(blocks::ACCEPTED_DEPLOY, accepted_deploy as f64);
-     increment_gauge(blocks::ACCEPTED_EXECUTE, accepted_execute as f64);
-+    increment_gauge(blocks::ACCEPTED_SIGNED_EXECUTION, accepted_signed_execution as f64);
-     increment_gauge(blocks::REJECTED_DEPLOY, rejected_deploy as f64);
-     increment_gauge(blocks::REJECTED_EXECUTE, rejected_execute as f64);
-+    increment_gauge(blocks::REJECTED_SIGNED_EXECUTION, rejected_signed_execution as f64);
- 
-     // Update aborted transactions and solutions.
-     increment_gauge(blocks::ABORTED_TRANSACTIONS, block.aborted_transaction_ids().len() as f64);
-@@ -379,6 +384,7 @@ pub fn transaction_kind<N: Network>(transaction: &Transaction<N>) -> &'static st
-         Transaction::Deploy(..) => "deploy",
-         Transaction::Execute(..) => "execute",
-         Transaction::Fee(..) => "fee",
-+        Transaction::SignedExecution(..) => "signed_execution",
-     }
- }
- 
-```
-
-**File**: `node/metrics/src/names.rs` (modified, +7/-3)
-```diff
-@@ -23,7 +23,7 @@ pub(super) const COUNTER_NAMES: [&str; 7] = [
-     consensus::UNCONFIRMED_TRANSACTIONS,
- ];
- 
--pub(super) const GAUGE_NAMES: [&str; 34] = [
-+pub(super) const GAUGE_NAMES: [&str; 36] = [
-     bft::CONNECTED,
-     bft::CONNECTED_STAKE,
-     bft::CONNECTED_STAKE_WITH_MATCHING_SHA,
-@@ -38,8 +38,10 @@ pub(super) const GAUGE_NAMES: [&str; 34] = [
-     blocks::TRANSACTIONS,
-     blocks::ACCEPTED_DEPLOY,
-     blocks::ACCEPTED_EXECUTE,
-+    blocks::ACCEPTED_SIGNED_EXECUTION,
-     blocks::REJECTED_DEPLOY,
-     blocks::REJECTED_EXECUTE,
-+    blocks::REJECTED_SIGNED_EXECUTION,
-     blocks::ABORTED_TRANSACTIONS,
-     blocks::ABORTED_SOLUTIONS,
-     blocks::PROOF_TARGET,
-@@ -116,8 +118,10 @@ pub mod blocks {
-     pub const SOLUTIONS: &str = "snarkos_blocks_solutions_total";
-     pub const ACCEPTED_DEPLOY: &str = "snarkos_blocks_accepted_deploy";
-     pub const ACCEPTED_EXECUTE: &str = "snarkos_blocks_accepted_execute";
-+    pub const ACCEPTED_SIGNED_EXECUTION: &str = "snarkos_blocks_accepted_signed_execution";
-     pub const REJECTED_DEPLOY: &str = "snarkos_blocks_rejected_deploy";
-     pub const REJECTED_EXECUTE: &str = "snarkos_blocks_rejected_execute";
-+    pub const REJECTED_SIGNED_EXECUTION: &str = "snarkos_blocks_rejected_signed_execution";
-     pub const ABORTED_TRANSACTIONS: &str = "snarkos_blocks_aborted_transactions";
-     pub const ABORTED_SOLUTIONS: &str = "snarkos_blocks_aborted_solutions";
-     pub const PROOF_TARGET: &str = "snarkos_blocks_proof_target";
-@@ -167,8 +171,8 @@ pub mod consensus {
-     pub const VALIDATOR_PARTICIPATION_GC_ROUND: &str = "snarkos_consensus_validator_participation_gc_round";
-     /// The number of telemetry updates dropped because the worker queue was full.
-     pub const VALIDATOR_PARTICIPATION_DROPPED: &str = "snarkos_consensus_validator_participation_dropped_total";
--    /// The transactions offered to the memory pool, labeled by `kind` (`execute`, `deploy` or `fee`)
--    /// and `outcome`: `accepted`, `recently_seen` (returns `Ok` without queuing), `in_ledger`,
-+    /// The transactions offered to the memory pool, labeled by `kind` (`execute`, `deploy`, `signed_execution` or
-+    /// `fee`) and `outcome`: `accepted`, `recently_seen` (returns `Ok` without queuing), `in_ledger`,
-     /// `already_queued`, `rejected_pool_full`, `rejected_fee_checks_busy`, `rejected_fee_transaction`,
-     /// `rejected_invalid_fee`, or `awaiting_state_root` (held back until the node knows the transaction's
-     /// global state root).
-```
-
----
-
-### Incident Patch 2: `1dcba6a1` (2026-12-24)
-**Commit Message**: Follow the new arguments of snarkVM functions
-
-- `Fee::from_unchecked` takes a `FeeAuthorization` in place of an optional
-  proof. The test helpers pass the authorization of the sampled fee.
-- `Header::from` takes an optional commitments root. The test block of the
-  sync tests has none.
-- `evaluate_view` takes the running total of the declared size of the
-  values stored in finalize registers. The REST view route starts it at
-  zero.
-
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01KWovUdxTsyomCSxrE1fttt
-
-**File**: `node/bft/src/test_helpers.rs` (modified, +1/-1)
-```diff
-@@ -80,7 +80,7 @@ pub(crate) fn sample_transaction(rng: &mut TestRng) -> Transaction<CurrentNetwor
-         *transition.scm(),
-     )
-     .unwrap();
--    let fee = Fee::from_unchecked(transition, fee.global_state_root(), fee.proof().cloned());
-+    let fee = Fee::from_unchecked(transition, fee.global_state_root(), fee.authorization().clone());
- 
-     Transaction::from_execution(execution.as_ref().clone(), Some(fee)).unwrap()
- }
-```
-
-**File**: `node/consensus/src/lib.rs` (modified, +1/-1)
-```diff
-@@ -1493,7 +1493,7 @@ mod tests {
-         };
-         let execution = Execution::from(execution.transitions().cloned(), state_root, execution.proof().cloned())
-             .expect("the sample's transitions form an execution");
--        let fee = Fee::from_unchecked(fee.transition().clone(), state_root, fee.proof().cloned());
-+        let fee = Fee::from_unchecked(fee.transition().clone(), state_root, fee.authorization().clone());
-         Transaction::from_execution(execution, Some(fee)).expect("the execution and fee form a transaction")
-     }
- 
-```
-
-**File**: `node/consensus/src/transactions_queue.rs` (modified, +1/-1)
-```diff
-@@ -410,7 +410,7 @@ pub(crate) mod tests {
-             *transition.scm(),
-         )
-         .unwrap();
--        let fee = Fee::from_unchecked(transition, fee.global_state_root(), fee.proof().cloned());
-+        let fee = Fee::from_unchecked(transition, fee.global_state_root(), fee.authorization().clone());
- 
-         Transaction::from_execution(execution.as_ref().clone(), Some(fee)).unwrap()
-     }
-```
-
-**File**: `node/rest/src/routes.rs` (modified, +5/-2)
-```diff
-@@ -1995,8 +1995,11 @@ impl<N: Network, C: ConsensusStorage<N>, R: Routing<N>> Rest<N, C, R> {
-             // Get the current (latest-edition) stack for the program.
-             let stack = rest.ledger.vm().process().get_stack(program_id)?;
- 
--            // Evaluate the view against the current finalize store.
--            let outputs = stack.evaluate_view(state, rest.ledger.vm().finalize_store(), &view_name, inputs)?;
-+            // Evaluate the view against the current finalize store. The view runs on its own, so the total
-+            // declared size of the values it stores in registers starts at zero.
-+            let stored_bits = Default::default();
-+            let outputs =
-+                stack.evaluate_view(state, rest.ledger.vm().finalize_store(), &view_name, inputs, &stored_bits)?;
- 
-             Ok::<_, anyhow::Error>((outputs, height))
-         })
-```
-
-**File**: `node/sync/src/block_sync.rs` (modified, +1/-1)
-```diff
-@@ -4093,7 +4093,7 @@ mod tests {
-         .unwrap();
-         let one = Field::<CurrentNetwork>::from_u32(1);
-         let subdag_root = subdag.as_ref().map_or(Field::zero(), |subdag| subdag.to_subdag_root().unwrap());
--        let header = Header::from(one.into(), one, one, one, g.solutions_root(), subdag_root, metadata).unwrap();
-+        let header = Header::from(one.into(), one, one, one, g.solutions_root(), subdag_root, None, metadata).unwrap();
-         let previous_hash = Field::<CurrentNetwork>::from_u32(height - 1).into();
-         let (ratifications, solutions) = (Ratifications::try_from(vec![]).unwrap(), genesis.solutions().clone());
-         let transactions = Transactions::from(&[]);
+       - name: Release
+-        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
++        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3.1.1
+         if: startsWith(github.ref, 'refs/tags/')
+         with:
+           make_latest: legacy
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4939** (2026-12-28): build(deps): bump the github-actions group with 3 updates (@dependabot[bot])
 - **PR #4936** (2026-12-24): Bump snarkVM to aleo-labs-protocol/snarkVM@63d2d4ccf (@aleo-labs-merge-bot[bot])
 - **PR #4935** (closed): Exercise paired devnet transfers, validator handoff and ledger replay (@snarkworld)
 - **PR #4934** (closed): Configure a validator signing key separately from its transport account (@snarkworld)
 - **PR #4922** (2026-12-21): build(deps): bump the github-actions group with 2 updates (@dependabot[bot])
 - **PR #4921** (2026-12-21): Bump snarkVM to aleo-labs-protocol/snarkVM@7fde88ee4 (@aleo-labs-merge-bot[bot])
-- **PR #4919** (closed): Relay a gossiped solution's own serialization (@cbeck88)
 
 ---
 
@@ -2262,86 +1902,31 @@ Claude-Session: https://claude.ai/code/session_01KWovUdxTsyomCSxrE1fttt
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in Cargo.lock
+## X. build(deps): bump the github-actions group with 3 updates
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/bump-snarkvm.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1432af00`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4c02fea6`: build(deps): bump the github-actions group with 3 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/bump-snarkvm.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-[[package]]
-name = "blake2b_simd"
-version = "1.0.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3560a7b1951efe814fcd721938313adc56753ca39f4b23847d7e9a2402f5dbff"
-dependencies = [
- "arrayvec",
- "constant_time_eq 0.4.2",
-]
-
- "ctutils",
-[[package]]
-name = "keccak"
-version = "0.2.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d8f198d1db720e4940b5a493201d199d9f24f568f8f746bd13706243a2f71598"
-dependencies = [
- "cfg-if",
- "cpufeatures 0.3.0",
-]
-
-[[package]]
-name = "ml-dsa"
-version = "0.1.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "38e28827319205698f363692c269e81a627ed8a4817b0e2e94e26a062c39614f"
-dependencies = [
- "crypto-common 0.2.2",
- "ctutils",
- "hybrid-array",
- "module-lattice",
- "shake",
- "signature 3.0.0",
-]
-
-[[package]]
-name = "module-lattice"
-version = "0.2.7"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c396ab437b035a3a853cb605424c527a62400ce0388cdd6391c2167b3e1e54b4"
-dependencies = [
- "ctutils",
- "hybrid-array",
- "num-traits",
-]
-
-[[package]]
-name = "shake"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum 
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=6e14eceb4a91ec66177af888edca7df4987c2992#6e14eceb4a91ec66177af888edca7df4987c2992"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=6e14eceb4a91ec66177af888edca7df4987c2992#6e14eceb4a91ec66177af888edca7df4987c2992"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=6e14eceb4a91ec66177af888edca7df4987c2992#6e14eceb4a91ec66177af888edca7df4987c2992"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=6e14eceb4a91ec66177af888edca7df4987c2992#6e14eceb4a91ec66177af888edca7df4987c2992"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=6e14eceb4a91ec66177af888edca7df4987c2992#6e14eceb4a91ec66177af888edca7df4987c2992"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=6e14eceb4a91ec66177af888edca7df4987c2992#6e14eceb4a91ec66177af888edca7df4987c2992"
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1432af00` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4c02fea6` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

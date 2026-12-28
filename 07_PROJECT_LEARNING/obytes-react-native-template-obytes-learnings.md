@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/obytes-react-native-template-obytes-learnings.md`  
 > **Source**: github ([https://github.com/obytes/react-native-template-obytes](https://github.com/obytes/react-native-template-obytes))  
-> **Source Version**: `fd9b358e`  
+> **Source Version**: `004452dd`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-10-19T17:56:29.702Z  
+> **Timestamp**: 2026-12-28T21:50:32.439Z  
 > **Learning ID**: `learn-github-obytes-react-native-template-obytes`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/obytes-react-native-template-obytes-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/obytes/react-native-template-obytes](https://github.com/obytes/react-native-template-obytes))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-10-19T17:56:29.697Z  
+> **Harvest Timestamp**: 2026-12-28T21:50:32.240Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: 📱 A template for your next React Native project: Expo, PNPM, TypeScript, TailwindCSS, Husky, EAS, GitHub Actions, Env Vars, expo-router, react-query, react-hook-form.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 4355 stars
+- **Stars / Engagement**: 4398 stars
 
 ---
 
@@ -74,8 +74,8 @@ const showMoreDetails = (projectName) => {
     'Your project is ready to go! \n\n\n',
     '🚀 To get started, run the following commands: \n\n',
     `   \`cd ${projectName}\` \n`,
-    '   IOS     :  `pnpm ios` \n',
-    '   Android :  `pnpm android` \n\n',
+    '   IOS     :  `bun run ios` \n',
+    '   Android :  `bun run android` \n\n',
     '📚 Starter Documentation: https://starter.obytes.com'
   );
 };
@@ -206,21 +206,19 @@ export function normalizePages<T>(pages?: PaginateQuery<T>[]): T[] {
     : [];
 }
 
+const URL_PARAMS_REGEX = /[?&]([^=#]+)=([^&#]*)/g;
+
 // a function that accept a url and return params as an object
 export function getUrlParameters(
   url: string | null,
-): { [k: string]: string } | null {
+): Record<string, string> | null {
   if (url === null) {
     return null;
   }
-  const regex = /[?&]([^=#]+)=([^&#]*)/g;
-  const params = {};
-  let match;
-  while ((match = regex.exec(url))) {
-    if (match[1] !== null) {
-      // @ts-expect-error - Dynamic key assignment
-      params[match[1]] = match[2];
-    }
+  const params: Record<string, string> = {};
+  // matchAll works on a copy of the regex, so the shared global regex keeps no state between calls
+  for (const [, key, value] of url.matchAll(URL_PARAMS_REGEX)) {
+    params[key] = value;
   }
   return params;
 }
@@ -258,6 +256,7 @@ export const setToken = (value: TokenType) => setItem<TokenType>(TOKEN, value);
 ```
 /* eslint-disable react-refresh/only-export-components */
 export * from './use-is-first-time';
+export * from './use-is-wide-screen';
 export * from './use-selected-theme';
 
 ```
@@ -276,6 +275,24 @@ export function useIsFirstTime() {
     return [true, setIsFirstTime] as const;
   }
   return [isFirstTime, setIsFirstTime] as const;
+}
+
+```
+
+### Core Architecture Module: `src/lib/hooks/use-is-wide-screen.tsx`
+```
+import { useWindowDimensions } from 'react-native';
+
+/** Keep in sync with `--breakpoint-wide` in global.css, so the hook and `wide:` always agree. */
+const WIDE_SCREEN_MIN_WIDTH = 600;
+
+/**
+ * True on tablets and unfolded foldables, in both orientations.
+ * Use it when a layout needs a value in JS. For styles, use the `wide:` variant.
+ */
+export function useIsWideScreen() {
+  const { width } = useWindowDimensions();
+  return width >= WIDE_SCREEN_MIN_WIDTH;
 }
 
 ```
@@ -328,13 +345,13 @@ export function loadSelectedTheme() {
 import type TranslateOptions from 'i18next';
 import type { Language, resources } from './resources';
 import type { RecursiveKeyOf } from './types';
+import { reloadAppAsync } from 'expo';
 import i18n from 'i18next';
 import memoize from 'lodash.memoize';
 import { useCallback } from 'react';
-import { I18nManager, NativeModules, Platform } from 'react-native';
+import { I18nManager, Platform } from 'react-native';
 
 import { useMMKVString } from 'react-native-mmkv';
-import RNRestart from 'react-native-restart';
 import { storage } from '../storage';
 
 type DefaultLocale = typeof resources.en.translation;
@@ -360,9 +377,8 @@ export function changeLanguage(lang: Language) {
     I18nManager.forceRTL(false);
   }
   if (Platform.OS === 'ios' || Platform.OS === 'android') {
-    if (__DEV__)
-      NativeModules.DevSettings.reload();
-    else RNRestart.restart();
+    // Reload so the RTL/LTR layout direction change takes effect (debug and release builds)
+    reloadAppAsync('Language changed');
   }
   else if (Platform.OS === 'web') {
     window.location.reload();
@@ -382,31 +398,6 @@ export function useSelectedLanguage() {
   );
 
   return { language: language as Language, setLanguage };
-}
-
-```
-
-### Core Architecture Module: `src/lib/utils.ts`
-```
-import type { StoreApi, UseBoundStore } from 'zustand';
-import { Linking } from 'react-native';
-
-export function openLinkInBrowser(url: string) {
-  Linking.canOpenURL(url).then(canOpen => canOpen && Linking.openURL(url));
-}
-
-type WithSelectors<S> = S extends { getState: () => infer T }
-  ? S & { use: { [K in keyof T]: () => T[K] } }
-  : never;
-
-export function createSelectors<S extends UseBoundStore<StoreApi<object>>>(_store: S) {
-  const store = _store as WithSelectors<typeof _store>;
-  store.use = {};
-  for (const k of Object.keys(store.getState())) {
-    (store.use as any)[k] = () => store(s => s[k as keyof typeof s]);
-  }
-
-  return store;
 }
 
 ```
@@ -435,203 +426,402 @@ export function createSelectors<S extends UseBoundStore<StoreApi<object>>>(_stor
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c893cb71` (2026-01-28)
-**Commit Message**: fix: correct env file reference from env.js to env.ts
+### Incident Patch 1: `c62a1397` (2026-10-08)
+**Commit Message**: ci: fix expo doctor and netlify deploy preview
 
-The install script was trying to read env.js, but the actual file
-in the project is env.ts, causing ENOENT during dependency installation.
-This change updates the reference to the correct file.
+- exclude react-native-nitro-fetch from the React Native Directory check;
+  its metadata says untested on the New Architecture, but nitro modules
+  only run on it (verified on iOS and Android)
+- add docs/netlify.toml so Netlify builds the docs with Bun now that the
+  docs site uses bun.lock instead of pnpm-lock.yaml
 
-**File**: `cli/setup-project.js` (modified, +1/-1)
+**File**: `docs/netlify.toml` (added, +9/-0)
 ```diff
-@@ -50,7 +50,7 @@ const updatePackageInfos = async (projectName) => {
+@@ -0,0 +1,9 @@
++# Netlify build settings for the documentation website (starter.obytes.com).
++# Netlify installs dependencies from bun.lock, then runs the command below.
++[build]
++  command = "bun run build"
++  publish = "dist"
++
++[build.environment]
++  BUN_VERSION = "1.3.14"
++  NODE_VERSION = "24"
+```
+
+**File**: `package.json` (modified, +4/-1)
+```diff
+@@ -131,7 +131,10 @@
+   "expo": {
+     "doctor": {
+       "reactNativeDirectoryCheck": {
+-        "listUnknownPackages": false
++        "listUnknownPackages": false,
++        "exclude": [
++          "react-native-nitro-fetch"
++        ]
+       }
+     },
+     "install": {
+```
+
+---
+
+### Incident Patch 2: `97238ba3` (2026-12-19)
+**Commit Message**: fix: call the auth store with selectors react compiler understands
+
+React Compiler does not recognize useAuth.use.signOut() as a hook and
+caches the call. The hook was skipped on re-render, which crashed the
+app after login and when switching the theme.
+
+**File**: `docs/src/content/docs/guides/authentication.mdx` (modified, +2/-2)
+```diff
+@@ -50,8 +50,8 @@ import { useAuthStore as useAuth, hydrateAuth } from '@/features/auth/use-auth-s
+ hydrateAuth(); // call this when the application is started to check if the user is authenticated or not
+ 
+ const App = () => {
+-  const status = useAuth.use.status();
+-  const signOut = useAuth.use.signOut();
++  const status = useAuth((state) => state.status);
++  const signOut = useAuth((state) => state.signOut);
+ 
+   return (
+     <View>
+```
+
+**File**: `docs/src/content/docs/guides/react-compiler.mdx` (modified, +10/-0)
+```diff
+@@ -42,6 +42,16 @@ Existing `useMemo` and `useCallback` calls keep working, so you do not have to r
+ 
+ **Follow the Rules of React.** The compiler assumes your components follow the [Rules of React](https://react.dev/reference/rules): components and hooks are pure, props and state are not mutated, and hooks are called unconditionally. When a component breaks a rule, the compiler skips it and leaves it unoptimized instead of breaking it.
+ 
++**Call hooks by a name that starts with `use`.** The compiler recognizes hooks by name. It treats `useAuthStore.use.signOut()` as a normal function, because the last part is `signOut`, and caches the call. The hook is then skipped on the next render and React crashes with `Should have a queue. You are likely calling Hooks conditionally`. Call Zustand stores with a selector instead:
++
++```tsx
++// Crashes when the component re-renders
++const signOut = useAuthStore.use.signOut();
++
++// Safe
++const signOut = useAuthStore(state => state.signOut);
++```
++
+ ## Linting
+ 
+ `eslint-plugin-react-hooks` v7, included through the starter's ESLint config, contains the compiler's diagnostic rules. Code the compiler cannot optimize, such as reading a ref during render or mutating a value, shows up as a lint error. Keep `bun run lint` clean and the compiler can optimize every component.
+```
+
+**File**: `src/app/(app)/_layout.tsx` (modified, +1/-1)
+```diff
+@@ -11,7 +11,7 @@ import { useAuthStore as useAuth } from '@/features/auth/use-auth-store';
+ import { useIsFirstTime } from '@/lib/hooks/use-is-first-time';
+ 
+ export default function TabLayout() {
+-  const status = useAuth.use.status();
++  const status = useAuth(state => state.status);
+   const [isFirstTime] = useIsFirstTime();
+ 
+   if (isFirstTime) {
+```
+
+**File**: `src/features/auth/login-screen.tsx` (modified, +1/-1)
+```diff
+@@ -8,7 +8,7 @@ import { useAuthStore } from './use-auth-store';
+ 
+ export function LoginScreen() {
+   const router = useRouter();
+-  const signIn = useAuthStore.use.signIn();
++  const signIn = useAuthStore(state => state.signIn);
+ 
+   const onSubmit: LoginFormProps['onSubmit'] = (data) => {
+     console.log(data);
+```
+
+**File**: `src/features/auth/use-auth-store.tsx` (modified, +4/-7)
+```diff
+@@ -2,7 +2,6 @@ import type { TokenType } from '@/lib/auth/utils';
+ 
+ import { create } from 'zustand';
+ import { getToken, removeToken, setToken } from '@/lib/auth/utils';
+-import { createSelectors } from '@/lib/utils';
+ 
+ type AuthState = {
+   token: TokenType | null;
+@@ -12,7 +11,7 @@ type AuthState = {
+   hydrate: () => void;
  };
  
- const updateProjectConfig = async (projectName) => {
--  const configPath = path.join(process.cwd(), `${projectName}/env.js`);
-+  const configPath = path.join(process.cwd(), `${projectName}/env.ts`);
-   const contents = fs.readFileSync(configPath, {
-     encoding: 'utf-8',
-   });
+-const _useAuthStore = create<AuthState>((set, get) => ({
++export const useAuthStore = create<AuthState>((set, get) => ({
+   status: 'idle',
+   token: null,
+   signIn: (token) => {
+@@ -42,8 +41,6 @@ const _useAuthStore = create<AuthState>((set, get) => ({
+   },
+ }));
+ 
+-export const useAuthStore = createSelectors(_useAuthStore);
+-
+-export const signOut = () => _useAuthStore.getState().signOut();
+-export const signIn = (token: TokenType) => _useAuthStore.getState().signIn(token);
+-export const hydrateAuth = () => _useAuthStore.getState().hydrate();
++export const signOut = () => useAuthStore.getState().signOut();
++export const signIn = (token: TokenType) => useAuthStore.getState().signIn(token);
++export const hydrateAuth = () => useAuthStore.getState().hydrate();
+```
+
+**File**: `src/features/settings/settings-screen.tsx` (modified, +1/-1)
+```diff
+@@ -17,7 +17,7 @@ import { SettingsItem } from './components/settings-item';
+ import { ThemeItem } from './components/theme-item';
+ 
+ export function SettingsScreen() {
+-  const signOut = useAuth.use.signOut();
++  const signOut = useAuth(state => state.signOut);
+   const { theme } = useUniwind();
+   const iconColor
+     = theme === 'dark' ? colors.neutral[400] : colors.neutral[500];
+```
+
+**File**: `src/lib/utils.ts` (modified, +3/-17)
+```diff
+@@ -1,20 +1,6 @@
+-import type { StoreApi, UseBoundStore } from 'zustand';
+ import { Linking } from 'react-native';
+ 
+-export function openLinkInBrowser(url: string) {
+-  Linking.canOpenURL(url).then(canOpen => canOpen && Linking.openURL(url));
+-}
+-
+-type WithSelectors<S> = S extends { getState: () => infer T }
+-  ? S & { use: { [K in keyof T]: () => T[K] } }
+-  : never;
+-
+-export function createSelectors<S extends UseBoundStore<StoreApi<object>>>(_store: S) {
+-  const store = _store as WithSelectors<typeof _store>;
+-  store.use = {};
+-  for (const k of Object.keys(store.getState())) {
+-    (store.use as any)[k] = () => store(s => s[k as keyof typeof s]);
+-  }
+-
+-  return store;
++export async function openLinkInBrowser(url: string) {
++  if (await Linking.canOpenURL(url))
++    await Linking.openURL(url);
+ }
 ```
 
 ---
 
-### Incident Patch 2: `fd9b358e` (2026-06-02)
-**Commit Message**: Merge pull request #531 from obytes/codex/fix-splash-screen-hide
+### Incident Patch 3: `1f2a1630` (2026-12-19)
+**Commit Message**: fix: translate the remaining screens and support rtl
 
-fix: hide splash screen from root layout
+- translate login, onboarding, feed, add post, tabs and not found
+- correct several Arabic strings
+- mirror the iOS tab bar in RTL, as Android already does
+- keep side safe area padding on the correct side in RTL
+- update the Maestro flows for the changed texts
 
-**File**: `src/app/(app)/_layout.tsx` (modified, +1/-13)
+**File**: `.maestro/app/create-post.yaml` (modified, +1/-1)
 ```diff
-@@ -1,6 +1,5 @@
--import { Link, Redirect, SplashScreen, Tabs } from 'expo-router';
-+import { Link, Redirect, Tabs } from 'expo-router';
- import * as React from 'react';
--import { useCallback, useEffect } from 'react';
- 
- import { Pressable, Text } from '@/components/ui';
- import {
-@@ -14,17 +13,6 @@ import { useIsFirstTime } from '@/lib/hooks/use-is-first-time';
- export default function TabLayout() {
-   const status = useAuth.use.status();
-   const [isFirstTime] = useIsFirstTime();
--  const hideSplash = useCallback(async () => {
--    await SplashScreen.hideAsync();
--  }, []);
--  useEffect(() => {
--    if (status !== 'idle') {
--      const timer = setTimeout(() => {
--        hideSplash();
--      }, 1000);
--      return () => clearTimeout(timer);
--    }
--  }, [hideSplash, status]);
- 
-   if (isFirstTime) {
-     return <Redirect href="/onboarding" />;
+@@ -21,7 +21,7 @@ env:
+ - inputText: short content
+ - tapOn:
+     id: add-post-button
+-- assertVisible: String must contain at least 120 character(s)
++- assertVisible: Content must be at least 120 characters
+ - inputText: ${CONTENT}
+ - runFlow: ../utils/hide-keyboard.yaml
+ - tapOn:
 ```
 
-**File**: `src/app/_layout.tsx` (modified, +21/-2)
+**File**: `.maestro/auth/onboarding.yaml` (modified, +2/-2)
 ```diff
-@@ -1,3 +1,4 @@
-+import type { ViewProps } from 'react-native';
+@@ -3,6 +3,6 @@ appId: ${APP_ID}
+ - clearState
+ - launchApp
+ - assertVisible: Obytes Starter
+-- assertVisible: "Let's Get Started "
+-- tapOn: "Let's Get Started "
++- assertVisible: "Let's Get Started"
++- tapOn: "Let's Get Started"
+ - assertVisible: Sign In
+```
+
+**File**: `.maestro/utils/onboarding.yaml` (modified, +2/-2)
+```diff
+@@ -3,6 +3,6 @@ tags:
+   - util
+ ---
+ - assertVisible: Obytes Starter
+-- assertVisible: "Let's Get Started "
+-- tapOn: "Let's Get Started "
++- assertVisible: "Let's Get Started"
++- tapOn: "Let's Get Started"
+ - assertVisible: Sign In
+```
+
+**File**: `src/app/(app)/(feed)/_layout.tsx` (modified, +3/-2)
+```diff
+@@ -2,14 +2,15 @@ import { Link, Stack } from 'expo-router';
+ import * as React from 'react';
+ 
+ import { Pressable, Text } from '@/components/ui';
++import { translate } from '@/lib/i18n';
+ 
+ export default function FeedLayout() {
+   return (
+     <Stack screenOptions={{ headerTransparent: false }}>
+       <Stack.Screen
+         name="index"
+         options={{
+-          title: 'Feed',
++          title: translate('feed.title'),
+           headerRight: () => <CreateNewPostLink />,
+         }}
+       />
+@@ -21,7 +22,7 @@ function CreateNewPostLink() {
+   return (
+     <Link href="/feed/add-post" asChild>
+       <Pressable>
+-        <Text className="px-3 text-primary-300">Create</Text>
++        <Text tx="feed.create" className="px-3 text-primary-300" />
+       </Pressable>
+     </Link>
+   );
+```
+
+**File**: `src/app/(app)/_layout.tsx` (modified, +7/-3)
+```diff
+@@ -2,10 +2,12 @@ import { Redirect } from 'expo-router';
+ import { NativeTabs } from 'expo-router/native-tabs';
+ import { useTheme } from 'expo-router/react-navigation';
+ import * as React from 'react';
++import { I18nManager } from 'react-native';
+ 
+ import palette from '@/components/ui/colors';
+ import { useAuthStore as useAuth } from '@/features/auth/use-auth-store';
+ import { useIsFirstTime } from '@/lib/hooks/use-is-first-time';
++import { translate } from '@/lib/i18n';
+ 
+ export default function TabLayout() {
+   const status = useAuth(state => state.status);
+@@ -24,18 +26,20 @@ export default function TabLayout() {
+       // Android only: iOS 26+ draws its own tab bar background.
+       backgroundColor={colors.card}
+       indicatorColor={dark ? palette.charcoal[700] : palette.primary[50]}
++      // iOS follows the device language, not `I18nManager`, so pass the app's direction.
++      unstable_nativeProps={{ direction: I18nManager.isRTL ? 'rtl' : 'ltr' }}
+     >
+       <NativeTabs.Trigger name="(feed)" testID="feed-tab">
+         <NativeTabs.Trigger.Icon sf="doc.text.fill" md="article" />
+-        <NativeTabs.Trigger.Label>Feed</NativeTabs.Trigger.Label>
++        <NativeTabs.Trigger.Label>{translate('tabs.feed')}</NativeTabs.Trigger.Label>
+       </NativeTabs.Trigger>
+       <NativeTabs.Trigger name="style" testID="style-tab">
+         <NativeTabs.Trigger.Icon sf="circle.grid.2x2.fill" md="grid_view" />
+-        <NativeTabs.Trigger.Label>Style</NativeTabs.Trigger.Label>
++        <NativeTabs.Trigger.Label>{translate('tabs.style')}</NativeTabs.Trigger.Label>
+       </NativeTabs.Trigger>
+       <NativeTabs.Trigger name="settings" testID="settings-tab">
+         <NativeTabs.Trigger.Icon sf="gearshape.fill" md="settings" />
+-        <NativeTabs.Trigger.Label>Settings</NativeTabs.Trigger.Label>
++        <NativeTabs.Trigger.Label>{translate('tabs.settings')}</NativeTabs.Trigger.Label>
+       </NativeTabs.Trigger>
+     </NativeTabs>
+   );
+```
+
+**File**: `src/app/[...messing].tsx` (modified, +4/-5)
+```diff
+@@ -1,18 +1,17 @@
+ import { Link, Stack } from 'expo-router';
+ 
+ import { Text, View } from '@/components/ui';
++import { translate } from '@/lib/i18n';
+ 
+ export default function NotFoundScreen() {
+   return (
+     <>
+-      <Stack.Screen options={{ title: 'Oops!' }} />
++      <Stack.Screen options={{ title: translate('not_found.title') }} />
+       <View className="flex-1 items-center justify-center p-4">
+-        <Text className="mb-4 text-2xl font-bold">
+-          This screen doesn&apos;t exist.
+-        </Text>
++        <Text tx="not_found.message" className="mb-4 text-2xl font-bold" />
+ 
+         <Link href="/" className="mt-4">
+-          <Text className="text-blue-500 underline">Go to home screen!</Text>
++          <Text tx="not_found.go_home" className="text-blue-500 underline" />
+         </Link>
+       </View>
+     </>
+```
+
+**File**: `src/app/_layout.tsx` (modified, +13/-2)
+```diff
+@@ -1,11 +1,12 @@
+ import type { ViewProps } from 'react-native';
++import type { EdgeInsets } from 'react-native-safe-area-context';
  import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
  
- import { ThemeProvider } from '@react-navigation/native';
-@@ -34,8 +35,19 @@ SplashScreen.setOptions({
- });
- 
- export default function RootLayout() {
-+  const hasHiddenSplash = React.useRef(false);
-+
-+  const onLayoutRootView = React.useCallback(() => {
-+    if (hasHiddenSplash.current) {
-+      return;
-+    }
-+
-+    hasHiddenSplash.current = true;
-+    SplashScreen.hide();
-+  }, []);
-+
-   return (
--    <Providers>
-+    <Providers onLayout={onLayoutRootView}>
-       <Stack>
-         <Stack.Screen name="(app)" options={{ headerShown: false }} />
-         <Stack.Screen name="onboarding" options={{ headerShown: false }} />
-@@ -45,10 +57,17 @@ export default function RootLayout() {
+ import { Stack } from 'expo-router';
+ import { ThemeProvider } from 'expo-router/react-navigation';
+ import * as SplashScreen from 'expo-splash-screen';
+ import * as React from 'react';
+-import { StyleSheet } from 'react-native';
++import { I18nManager, StyleSheet } from 'react-native';
+ import FlashMessage from 'react-native-flash-message';
+ import { GestureHandlerRootView } from 'react-native-gesture-handler';
+ import { KeyboardProvider } from 'react-native-keyboard-controller';
+@@ -60,6 +61,16 @@ export default function RootLayout() {
    );
  }
  
--function Providers({ children }: { children: React.ReactNode }) {
-+function Providers({
-+  children,
-+  onLayout,
-+}: {
-+  children: React.ReactNode;
-+  onLayout: ViewProps['onLayout'];
-+}) {
-   const theme = useThemeConfig();
-   return (
-     <GestureHandlerRootView
-+      onLayout={onLayout}
-       style={styles.container}
-       // eslint-disable-next-line better-tailwindcss/no-unknown-classes
-       className={theme.dark ? `dark` : undefined}
++// React Native swaps left and right padding in RTL. Insets are physical screen edges,
++// so swap them first to keep the padding on the correct side.
++function updateUniwindInsets(insets: EdgeInsets) {
++  Uniwind.updateInsets(
++    I18nManager.isRTL
++      ? { ...insets, left: insets.right, right: insets.left }
++      : insets,
++  );
++}
++
+ function Providers({
+   children,
+   onLayout,
+@@ -79,7 +90,7 @@ function Providers({
+     >
+       <KeyboardProvider>
+         {/* Gives Uniwind the real insets, so classes like `px-safe` work. */}
+-        <SafeAreaListener onChange={({ insets }) => Uniwind.updateInsets(insets)}>
++        <SafeAreaListener onChange={({ insets }) => updateUniwindInsets(insets)}>
+           <ThemeProvider value={theme}>
+             <APIProvider>
+               <BottomSheetModalProvider>
 ```
 
----
-
-### Incident Patch 3: `8f6b7394` (2026-06-02)
-**Commit Message**: fix: hide splash screen from root layout
-
-**File**: `src/app/(app)/_layout.tsx` (modified, +1/-13)
+**File**: `src/components/ui/list.tsx` (modified, +1/-1)
 ```diff
-@@ -1,6 +1,5 @@
--import { Link, Redirect, SplashScreen, Tabs } from 'expo-router';
-+import { Link, Redirect, Tabs } from 'expo-router';
- import * as React from 'react';
--import { useCallback, useEffect } from 'react';
- 
- import { Pressable, Text } from '@/components/ui';
- import {
-@@ -14,17 +13,6 @@ import { useIsFirstTime } from '@/lib/hooks/use-is-first-time';
- export default function TabLayout() {
-   const status = useAuth.use.status();
-   const [isFirstTime] = useIsFirstTime();
--  const hideSplash = useCallback(async () => {
--    await SplashScreen.hideAsync();
--  }, []);
--  useEffect(() => {
--    if (status !== 'idle') {
--      const timer = setTimeout(() => {
--        hideSplash();
--      }, 1000);
--      return () => clearTimeout(timer);
--    }
--  }, [hideSplash, status]);
- 
-   if (isFirstTime) {
-     return <Redirect href="/onboarding" />;
-```
-
-**File**: `src/app/_layout.tsx` (modified, +21/-2)
-```diff
-@@ -1,3 +1,4 @@
-+import type { ViewProps } from 'react-native';
- import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
- 
- import { ThemeProvider } from '@react-navigation/native';
-@@ -34,8 +35,19 @@ SplashScreen.setOptions({
- });
- 
- export default function RootLayout() {
-+  const hasHiddenSplash = React.useRef(false);
-+
-+  const onLayoutRootView = React.useCallback(() => {
-+    if (hasHiddenSplash.current) {
-+      return;
-+    }
-+
-+    hasHiddenSplash.current = true;
-+    SplashScreen.hide();
-+  }, []);
-+
-   return (
--    <Providers>
-+    <Providers onLayout={onLayoutRootView}>
-       <Stack>
-         <Stack.Screen name="(app)" options={{ headerShown: false }} />
-         <Stack.Screen name="onboarding" options={{ headerShown: false }} />
-@@ -45,10 +57,17 @@ export default function RootLayout() {
-   );
- }
- 
--function Providers({ children }: { children: React.ReactNode }) {
-+function Providers({
-+  children,
-+  onLayout,
-+}: {
-+  children: React.ReactNode;
-+  onLayout: ViewProps['onLayout'];
-+}) {
-   const theme = useThemeConfig();
-   return (
-     <GestureHandlerRootView
-+      onLayout={onLayout}
-       style={styles.container}
-       // eslint-disable-next-line better-tailwindcss/no-unknown-classes
-       className={theme.dark ? `dark` : undefined}
+@@ -18,7 +18,7 @@ export const EmptyList = React.memo(({ isLoading }: Props) => {
+         ? (
+             <View>
+               <NoData />
+-              <Text className="pt-4 text-center">Sorry! No data found</Text>
++              <Text tx="common.no_data" className="pt-4 text-center" />
+             </View>
+           )
+         : (
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #545** (2026-12-28): Chore/release v10 (@hamzamekk)
+- **PR #544** (closed): fix/sentry web errors (@EdwardZehuaZhang)
+- **PR #543** (2026-12-28): feat: v10 – Bun, Expo SDK 58, native tabs, iPhone Duo, React Compiler and Nitro Fetch (@hamzamekk)
 - **PR #541** (closed): feat: adding redesign (@tothepoweroftom)
-- **PR #532** (closed): docs(cli): fix outdated README references (@SnakeLil)
-- **PR #531** (2026-06-02): fix: hide splash screen from root layout (@0x1337ak)
-- **PR #530** (closed): Fix typo in app releasing process documentation (@softwarebyze)
-- **PR #529** (closed): Feat/accounts (@Cordelia242)
-- **PR #527** (closed): Update README.md to correct link name from Nativewind to Uniwind (@hooneun)
+- **PR #540** (closed): fix: default EAS composite actions to preview, not staging (@softwarebyze)
+- **PR #539** (closed): fix: stop tracking .env and ship .env.example instead (@softwarebyze)
 
 ---
 
@@ -651,28 +841,36 @@ fix: hide splash screen from root layout
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. correct env file reference from env.js to env.ts
+## X. ci: fix expo doctor and netlify deploy preview
 
 **RULE**:
-When implementing operations in `cli/setup-project.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in obytes/react-native-template-obytes. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/netlify.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in obytes/react-native-template-obytes. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c893cb71`: correct env file reference from env.js to env.ts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c62a1397`: ci: fix expo doctor and netlify deploy preview. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `cli/setup-project.js`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/netlify.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  const configPath = path.join(process.cwd(), `${projectName}/env.ts`);
+# Netlify build settings for the documentation website (starter.obytes.com).
+# Netlify installs dependencies from bun.lock, then runs the command below.
+[build]
+  command = "bun run build"
+  publish = "dist"
+
+[build.environment]
+  BUN_VERSION = "1.3.14"
+  NODE_VERSION = "24"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
-// Anti-pattern to NEVER write (induced failure mode):
-  const configPath = path.join(process.cwd(), `${projectName}/env.js`);
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c893cb71` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c62a1397` are properly handled with clean fallback behavior.

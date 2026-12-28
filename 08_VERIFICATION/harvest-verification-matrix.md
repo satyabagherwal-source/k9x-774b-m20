@@ -22441,3 +22441,5 @@
 | `CYCLE-20261228-1X0B` | `2026-12-28T21:16:31.451Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`c4b103c4...`) |
 | `CYCLE-20261228-NTX7` | `2026-12-28T21:33:33.883Z` | `slatedb/slatedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16323` | Yes (`0dc11e1e...`) |
 | `CYCLE-20261228-NW0T` | `2026-12-28T21:33:36.605Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16324` | Yes (`e05178d5...`) |
+| `CYCLE-20261228-9PSW` | `2026-12-28T21:50:34.976Z` | `obytes/react-native-template-obytes` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16325` | Yes (`a5e02a10...`) |
+| `CYCLE-20261228-9TVF` | `2026-12-28T21:50:40.251Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16299` | Yes (`d59f671d...`) |
