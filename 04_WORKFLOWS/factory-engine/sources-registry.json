@@ -77,8 +77,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-28T07:33:20.037Z",
-    "lastVerified": "2026-12-28T07:33:20.037Z",
+    "lastChecked": "2026-12-28T07:52:31.150Z",
+    "lastVerified": "2026-12-28T07:52:31.150Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -205,9 +205,9 @@
   "microsoft-agent-governance-toolkit": {
     "name": "agent-governance-toolkit",
     "officialUrl": "https://github.com/microsoft/agent-governance-toolkit",
-    "lastChecked": "2026-12-28T00:07:09.792Z",
+    "lastChecked": "2026-12-28T07:51:53.855Z",
     "revisionIdentifier": "fff735d1",
-    "lastVerified": "2026-12-28T00:07:09.792Z"
+    "lastVerified": "2026-12-28T07:51:53.855Z"
   },
   "pathwaycom-llm-app": {
     "name": "llm-app",
@@ -280,14 +280,14 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T06:49:13.800Z",
-    "lastVerified": "2026-12-28T06:49:13.800Z",
+    "lastChecked": "2026-12-28T07:52:23.887Z",
+    "lastVerified": "2026-12-28T07:52:23.887Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "7b6be0124bced6e4cc673da1649c65482016df86455ad34fa18bbe015cebb676",
+    "contentHash": "6c875a3740a4657388639849520712226c7f7c3e07f5aa06fe541347727787ca",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2128,13 +2128,13 @@
     "officialUrl": "https://github.com/CaviraOSS/LongMemory",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-26T19:17:58.021Z",
-    "lastVerified": "2026-12-26T19:17:58.021Z",
+    "lastChecked": "2026-12-28T07:52:10.103Z",
+    "lastVerified": "2026-12-28T07:52:10.103Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-caviraoss-longmemory",
-    "contentHash": "a6d61835685c9a1b72d86908855047782bfd2a238e2d0d86ad2aaf2ff71fb977",
-    "promotedRulesCount": 1,
+    "contentHash": "2a372cb1272d9ae8746279407259018995daf6afb98a55fc5a0e08e78cfbc051",
+    "promotedRulesCount": 0,
     "recentFixesCount": 10,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
@@ -2780,9 +2780,9 @@
   "kumahq-kuma": {
     "name": "kuma",
     "officialUrl": "https://github.com/kumahq/kuma",
-    "lastChecked": "2026-12-26T22:51:13.343Z",
+    "lastChecked": "2026-12-28T07:51:51.482Z",
     "revisionIdentifier": "2af6f363",
-    "lastVerified": "2026-12-26T22:51:13.343Z"
+    "lastVerified": "2026-12-28T07:51:51.482Z"
   },
   "vasu-devs-justhireme": {
     "name": "vasu-devs/JustHireMe",
@@ -8161,5 +8161,26 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "1password-typeshare": {
+    "name": "typeshare",
+    "officialUrl": "https://github.com/1Password/typeshare",
+    "lastChecked": "2026-12-28T07:51:43.768Z",
+    "revisionIdentifier": "7d3189c9",
+    "lastVerified": "2026-12-28T07:51:43.768Z"
+  },
+  "istifano-seo-auditor": {
+    "name": "seo-auditor",
+    "officialUrl": "https://github.com/ISTIFANO/seo-auditor",
+    "lastChecked": "2026-12-28T07:51:46.203Z",
+    "revisionIdentifier": "87ba51e6",
+    "lastVerified": "2026-12-28T07:51:46.203Z"
+  },
+  "twostraws-controlroom": {
+    "name": "ControlRoom",
+    "officialUrl": "https://github.com/twostraws/ControlRoom",
+    "lastChecked": "2026-12-28T07:51:48.685Z",
+    "revisionIdentifier": "9f063621",
+    "lastVerified": "2026-12-28T07:51:48.685Z"
   }
 }

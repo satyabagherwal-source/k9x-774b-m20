@@ -22389,3 +22389,5 @@ Every entry in this ledger must capture:
 | `learn-github-neuralnomadsai-codenomad` | `https://github.com/NeuralNomadsAI/CodeNomad` | `2e67b257` | Multi-dimensional audit evidence | 2026-12-28T07:33:03.334Z |
 | `learn-github-tableproapp-tablepro` | `https://github.com/TableProApp/TablePro` | `e4aa1338` | Multi-dimensional audit evidence | 2026-12-28T07:33:08.658Z |
 | `learn-github-infiniflow-infinity` | `https://github.com/infiniflow/infinity` | `efa22ffa` | Multi-dimensional audit evidence | 2026-12-28T07:33:15.349Z |
+| `learn-github-caviraoss-longmemory` | `https://github.com/CaviraOSS/LongMemory` | `181a0ad0` | Multi-dimensional audit evidence | 2026-12-28T07:52:11.523Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `16624b47` | Multi-dimensional audit evidence | 2026-12-28T07:52:26.478Z |

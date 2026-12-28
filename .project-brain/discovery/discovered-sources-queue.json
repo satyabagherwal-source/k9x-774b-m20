@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-28T07:33:26.105Z",
+  "updated_at": "2026-12-28T07:52:33.468Z",
   "stats": {
-    "total_discovered": 23440,
-    "approved_pending_harvest": 22294,
+    "total_discovered": 23446,
+    "approved_pending_harvest": 22299,
     "harvested_count": 0,
-    "rejected_count": 1146,
+    "rejected_count": 1147,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22253,
-      "OFFICIAL_DOCUMENTATION": 696,
+      "COMMUNITY_AND_EXPERT": 22258,
+      "OFFICIAL_DOCUMENTATION": 697,
       "STANDARDS_AND_SPECIFICATIONS": 269,
       "ENGINEERING_BLOGS": 16,
       "SECURITY_ADVISORIES": 182,
@@ -507690,6 +507690,131 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md",
         "fileName": "tableproapp-tablepro-learnings.md"
+      }
+    },
+    "SRC-E9AE992DCA8B": {
+      "id": "SRC-E9AE992DCA8B",
+      "url": "https://github.com/acme/widgets/issues/7",
+      "title": "https://github.com/acme/widgets/issues/7",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T07:52:31.835Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md",
+        "fileName": "caviraoss-longmemory-learnings.md"
+      }
+    },
+    "SRC-193B7D3A2BCA": {
+      "id": "SRC-193B7D3A2BCA",
+      "url": "https://github.com/acme/widgets/pull/8",
+      "title": "https://github.com/acme/widgets/pull/8",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T07:52:32.094Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md",
+        "fileName": "caviraoss-longmemory-learnings.md"
+      }
+    },
+    "SRC-9E32316E5C27": {
+      "id": "SRC-9E32316E5C27",
+      "url": "https://github.com/acme/widgets/releases/v1",
+      "title": "https://github.com/acme/widgets/releases/v1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T07:52:32.394Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md",
+        "fileName": "caviraoss-longmemory-learnings.md"
+      }
+    },
+    "SRC-6E07F075D65D": {
+      "id": "SRC-6E07F075D65D",
+      "url": "https://github.com/acme/widgets",
+      "title": "https://github.com/acme/widgets",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T07:52:32.665Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md",
+        "fileName": "caviraoss-longmemory-learnings.md"
+      }
+    },
+    "SRC-FBAEF26E36E6": {
+      "id": "SRC-FBAEF26E36E6",
+      "url": "http://host.docker.internal:11434/",
+      "title": "http://host.docker.internal:11434/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-28T07:52:33.078Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md",
+        "fileName": "caviraoss-longmemory-learnings.md"
+      }
+    },
+    "SRC-AB1FBAE1D4C7": {
+      "id": "SRC-AB1FBAE1D4C7",
+      "url": "https://docs.example.test/guide",
+      "title": "https://docs.example.test/guide",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T07:52:33.468Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md",
+        "fileName": "caviraoss-longmemory-learnings.md"
       }
     }
   }

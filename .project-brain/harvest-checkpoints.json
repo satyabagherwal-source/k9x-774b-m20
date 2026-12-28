@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-28T07:33:15.363Z",
+  "last_updated": "2026-12-28T07:52:26.491Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "7b6be0124bced6e4cc673da1649c65482016df86455ad34fa18bbe015cebb676",
-      "verified_at": "2026-12-28T06:49:16.015Z",
+      "content_hash": "6c875a3740a4657388639849520712226c7f7c3e07f5aa06fe541347727787ca",
+      "verified_at": "2026-12-28T07:52:26.491Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T06:49:16.015Z"
+      "last_updated": "2026-12-28T07:52:26.491Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -18591,14 +18591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-caviraoss-longmemory",
-      "content_hash": "a6d61835685c9a1b72d86908855047782bfd2a238e2d0d86ad2aaf2ff71fb977",
-      "verified_at": "2026-12-26T19:17:59.372Z",
+      "content_hash": "2a372cb1272d9ae8746279407259018995daf6afb98a55fc5a0e08e78cfbc051",
+      "verified_at": "2026-12-28T07:52:11.756Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T19:17:59.372Z"
+      "last_updated": "2026-12-28T07:52:11.756Z"
     },
     "Comfy-Org/RelayVSR": {
       "repository": "Comfy-Org/RelayVSR",

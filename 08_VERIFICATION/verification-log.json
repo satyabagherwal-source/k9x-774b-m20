@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261225-IP9H",
-    "timestamp": "2026-12-25T10:54:42.533Z",
-    "repository": "NeuralNomadsAI/CodeNomad",
-    "learningId": "learn-github-neuralnomadsai-codenomad",
-    "contentHash": "2e554f51eabaf5d825f60ac628b022ec603dd0976e57b967cb4946f1776b5ae5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261225-J0K1",
-    "timestamp": "2026-12-25T10:54:57.169Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "c98b6426f12c1869f05d0beac6ae012e16039e80527c63c4bb07b83eb388bece",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261225-AF2M",
     "timestamp": "2026-12-25T11:16:15.694Z",
     "repository": "neuphonic/neutts-mini-1",
@@ -7490,6 +7460,36 @@
     "repository": "infiniflow/infinity",
     "learningId": "learn-github-infiniflow-infinity",
     "contentHash": "f1783afc1f3df57ae244797346f84352d64f482e94545862aff51662a7f93099",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-BJEL",
+    "timestamp": "2026-12-28T07:52:11.517Z",
+    "repository": "CaviraOSS/LongMemory",
+    "learningId": "learn-github-caviraoss-longmemory",
+    "contentHash": "2a372cb1272d9ae8746279407259018995daf6afb98a55fc5a0e08e78cfbc051",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-BUY0",
+    "timestamp": "2026-12-28T07:52:26.472Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "6c875a3740a4657388639849520712226c7f7c3e07f5aa06fe541347727787ca",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

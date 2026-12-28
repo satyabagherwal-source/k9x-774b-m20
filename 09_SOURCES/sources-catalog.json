@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "27b90432",
+    "sourceVersion": "16624b47",
     "license": "Apache-2.0",
-    "contentHash": "7b6be0124bced6e4cc673da1649c65482016df86455ad34fa18bbe015cebb676",
-    "lastHarvestedAt": "2026-12-28T06:49:16.004Z",
+    "contentHash": "6c875a3740a4657388639849520712226c7f7c3e07f5aa06fe541347727787ca",
+    "lastHarvestedAt": "2026-12-28T07:52:26.478Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -12353,10 +12353,10 @@
     "repository": "CaviraOSS/LongMemory",
     "platform": "github",
     "sourceUrl": "https://github.com/CaviraOSS/LongMemory",
-    "sourceVersion": "5191fdb7",
+    "sourceVersion": "181a0ad0",
     "license": "Apache-2.0",
-    "contentHash": "a6d61835685c9a1b72d86908855047782bfd2a238e2d0d86ad2aaf2ff71fb977",
-    "lastHarvestedAt": "2026-12-26T19:17:59.362Z",
+    "contentHash": "2a372cb1272d9ae8746279407259018995daf6afb98a55fc5a0e08e78cfbc051",
+    "lastHarvestedAt": "2026-12-28T07:52:11.523Z",
     "learningId": "learn-github-caviraoss-longmemory"
   },
   "hf-comfy-org-relayvsr": {

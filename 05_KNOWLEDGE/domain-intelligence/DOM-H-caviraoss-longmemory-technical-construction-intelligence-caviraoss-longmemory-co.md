@@ -4,24 +4,24 @@
 {
   "source_repository": "CaviraOSS/LongMemory",
   "source_url": "https://github.com/CaviraOSS/LongMemory",
-  "source_version": "5191fdb7",
+  "source_version": "181a0ad0",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-26T19:17:59.766Z",
+  "timestamp": "2026-12-28T07:52:12.289Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-caviraoss-longmemory",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [CaviraOSS/LongMemory](https://github.com/CaviraOSS/LongMemory) (Revision: `5191fdb7`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-26T19:17:59.766Z`  
+> **Provenance**: Harvested from [CaviraOSS/LongMemory](https://github.com/CaviraOSS/LongMemory) (Revision: `181a0ad0`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-28T07:52:12.289Z`  
 > **Learning ID**: `learn-github-caviraoss-longmemory`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), E (Creative Intelligence)
-- **Confidence Rating**: 82%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), E (Creative Intelligence)
+- **Confidence Rating**: 81%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from CaviraOSS/LongMemory:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/CaviraOSS/LongMemory](https://github.com/CaviraOSS/LongMemory))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T19:17:58.021Z  
+> **Harvest Timestamp**: 2026-12-28T07:52:10.103Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Local persistent memory store for LLM applications including claude desktop, github copilot, codex, antigravity, etc.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 4656 stars
+- **Stars / Engagement**: 4659 stars
 
 ---
 
@@ -1051,447 +1051,535 @@ export function permission_contract(permission: connector_permission): Partial<C
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7bba80c3` (2026-12-24)
-**Commit Message**: fix(security): close two Qedix findings — path traversal in dashboard proxy and :: wildcard bind
+### Incident Patch 1: `cbc04eb7` (2026-12-23)
+**Commit Message**: fix(connectors): sync later edits to GitHub issues, PRs and releases
 
-**File**: `dashboard/app/api/longmemory/[...path]/route.ts` (modified, +12/-0)
-```diff
-@@ -219,6 +219,16 @@ function forbidden(path: string) {
-     return NextResponse.json({ error: 'forbidden', message: `Path "${path}" is not exposed through the dashboard proxy` }, { status: 403 })
- }
- 
-+// Reject URL-normalized paths that contain dot-segment traversal or suspicious chars.
-+// Forward-slash nesting (e.g. /v1/recall) is fine — blocked by proxy_target_allowed.
-+function normalized_path_safe(pathname: string): boolean {
-+    const stripped = pathname.replace(/^\/+/, '')
-+    if (!stripped) return true
-+    if (/[\u005c\u0000-\u001f]/.test(stripped)) return false
-+    if (stripped.split('/').some((segment) => segment === '.' || segment === '..')) return false
-+    return true
-+}
-+
- async function proxy(req: NextRequest, ctx: { params: Promise<{ path?: string[] }> }) {
-     const { path: parts = [] } = await ctx.params
-     const authorization = authorization_bearer(req.headers.get('authorization'))
-@@ -236,6 +246,8 @@ async function proxy(req: NextRequest, ctx: { params: Promise<{ path?: string[]
-     if (segments) {
-         const candidate = new URL(`${backend}/${segments.map(encodeURIComponent).join('/')}`)
-         if (!proxy_target_allowed(candidate)) return forbidden(path)
-+        // Defense in depth: reject after WHATWG URL normalization strips `. / ..` segments.
-+        if (!normalized_path_safe(candidate.pathname)) return forbidden(path)
-         target = candidate
-     }
-     try {
+After the first GitHub sync, later changes to an issue, pull request, release or repository don't reach memory:
+
+- An edited body is reported as `unchanged`, so the old text stays.
+- A new comment (or anything else that changes the listed metadata and the text) fails, and fails again on every later sync.
+
+An issue whose body is edited, then gets a comment, on `main`:
+
+```
+first          created 1
+body edited    updated 0, unchanged 1    -> memory still says "It crashes."
+comment added  failure: ingest: refusing identity or scope change for connector:github:...:I_kwDOJabcd86Xyz:...
+next sync      same failure
 ```
 
-**File**: `dashboard/lib/proxy_path.test.mjs` (modified, +24/-0)
-```diff
-@@ -5,6 +5,15 @@ import {
-     authorization_bearer, safe_dashboard_metadata, dashboard_ingest_body,
- } from './proxy_path.mjs'
- 
-+// Inline normalized_path_safe mirroring route.ts for testing.
-+const normalized_path_safe = (pathname) => {
-+    const stripped = pathname.replace(/^\/+/, '')
-+    if (!stripped) return true
-+    if (/[\u005c\u0000-\u001f]/.test(stripped)) return false
-+    if (stripped.split('/').some((segment) => segment === '.' || segment === '..')) return false
-+    return true
-+}
-+
- test('the dashboard proxy accepts only /v1 and /health paths', () => {
-     assert.deepEqual(safe_proxy_segments(['v1', 'recall']), ['v1', 'recall'])
-     assert.deepEqual(safe_proxy_segments(['health']), ['health'])
-@@ -39,6 +48,21 @@ test('a normalized target path must still be under /v1 or /health', () => {
-     assert.equal(proxy_target_allowed(new URL('http://127.0.0.1:7331/mcp')), false)
- })
- 
-+test('normalized_path_safe rejects traversal after WHATWG URL normalization', () => {
-+    // Paths that proxy_target_allowed permits — these are checked *first*,
-+    // then normalized_path_safe acts as defense-in-depth against
-+    // WHATWG URL normalization stripping . / .. segments.
-+    assert.equal(normalized_path_safe('/v1/recall'), true)
-+    assert.equal(normalized_path_safe('/health'), true)
-+    assert.equal(normalized_path_safe('/'), true)
-+    // Post-normalization traversal — e.g. backend resolves '../' segments away.
-+    assert.equal(normalized_path_safe('/v1/../admin'), false)
-+    assert.equal(normalized_path_safe('/health/..'), false)
-+    assert.equal(normalized_path_safe('/../etc/passwd'), false)
-+    // Null-byte injection in normalized pathname
-+    assert.equal(normalized_path_safe('/v1/recall\0inject'), false)
-+})
-+
- test('compatibility paths still reject traversal segments before any rewrite', () => {
-     assert.deepEqual(safe_request_segments(['dashboard', 'stats']), ['dashboard', 'stats'])
-     for (const parts of [
+With this change:
+
+```
+first          created 1
+body edited    updated 1    -> "It crashes on Windows only."
+comment added  updated 1    -> the comment is stored
+next sync      unchanged 1
 ```
 
-**File**: `src/server/config.ts` (modified, +2/-1)
+**Cause:** the GitHub transport used `node_id` as the item's `etag`. `node_id` names the record and never changes. Incremental sync compares that etag to decide whether an item changed, and the node id is built from the first 16 characters of it. So an edit looked like no change, and changed text was written to an
+
+**File**: `CHANGELOG.md` (modified, +7/-0)
 ```diff
-@@ -62,7 +62,8 @@ const bool_alias = (env: NodeJS.ProcessEnv, keys: string[], fallback: boolean) =
-     throw new Error(`${keys[0]} must be true or false`);
- };
+@@ -32,6 +32,13 @@ the end of this file for historical context.
+ - The Docker image builds again. The Dockerfile now copies `tsconfig.build.json`,
+   which `pnpm build` has needed since 2.1.5.
  
--// `::` and `0.0.0.0` are wildcard binds, not loopback: they accept traffic from every interface.
-+// Only real loopback addresses: `127.x.x.x`, `localhost`, `::1`, and their IPv4-mapped forms.
-+// `::`, `0.0.0.0` and other wildcard/routable binds must require an API key.
- export function is_loopback_host(host: string): boolean {
-     const value = host.trim().toLowerCase().replace(/^\[|\]$/g, '');
-     if (!value) return false;
-```
-
----
-
-### Incident Patch 2: `1e8cfecc` (2026-12-26)
-**Commit Message**: fix(core): ground a memory only to a fact that states its claims
-
-Without a grounding_ref, ingest attached the top WorldDB search hit. Search
-returns every fact that shares a word with the memory, so "the" was enough to
-ground an unrelated claim and let it pass strict and world-grounded recall.
-
-Attach the first hit that states every claim of the memory, comparing the
-extracted topic, speaker and object. Keep the ref-to-node index on the current
-revision of an updated fact, because the speaker is read from that node and the
-grounds edge points to it. An explicit grounding_ref and WorldDBAdapter.search
-are unchanged.
-
-**File**: `CHANGELOG.md` (modified, +9/-0)
-```diff
-@@ -18,6 +18,15 @@ All notable changes to LongMemory are documented here. The current project
- follows Semantic Versioning. The archived pre-rewrite releases are retained at
- the end of this file for historical context.
- 
-+## [Unreleased]
++### Fixes
 +
-+### Fixed
-+
-+- Ingest no longer grounds a memory to an external fact that only shares words
-+  with it. Without a `grounding_ref`, a fact is attached only when it states
-+  every claim of the memory. Before, one common word such as "the" was enough
-+  for an unrelated claim to pass strict and world-grounded recall.
++- GitHub sync stores later changes to an issue, pull request, release or
++  repository. An edited body was reported as unchanged, and a new comment or
++  a changed open issue count failed with "refusing identity or scope change"
++  on every later sync.
 +
  ## [2.1.6] - 2026-12-24
  
  ### Security
 ```
 
-**File**: `docs/grounding.md` (modified, +3/-1)
+**File**: `src/connectors/github/github_connector.test.ts` (added, +86/-0)
 ```diff
-@@ -49,7 +49,9 @@ Exocortex facts are reached through a `WorldDBAdapter` (`get`, `search`,
- ## Grounding
- 
- A subjective memory may be _grounded_ to an external fact through a grounds
--link. Grounding is scored and explainable:
-+link. Ingest creates the link when the memory names a `grounding_ref`, or when a
-+fact states every claim the memory makes (see [ingest](ingest.md)). Grounding is
-+scored and explainable:
- 
- ```
- grounding_score = sigmoid(
-```
-
-**File**: `docs/ingest.md` (modified, +5/-1)
-```diff
-@@ -65,7 +65,11 @@ take precedence over text inference.
- - Subjective statements become **endocortex** nodes.
- - A subjective statement can name `grounding_ref`; otherwise the engine searches
-   current WorldDB facts and creates an executable `grounds` edge when a matching
--  exocortex node exists.
-+  exocortex node exists. A fact matches when every claim extracted from
-+  the memory is also extracted from the fact, with the same topic, speaker, and
-+  object. Sharing words, or giving the same subject another value, is not a
-+  match. To ground a paraphrase, or to tie a memory to a fact it disagrees with,
-+  pass `grounding_ref` through the library or the REST API.
- 
- Every factual claim receives `valid_from`, `valid_to`, `observed_at`, and
- `recorded_at`. Endocortex facts require grounding by default; preferences remain
-```
-
-**File**: `src/core/engine/audit_batch1.test.ts` (modified, +107/-0)
-```diff
-@@ -503,3 +503,110 @@ test('LM-29 legacy stores without world_placements reopen and ingest without cra
-         remove();
-     }
- });
+@@ -0,0 +1,86 @@
++import assert from 'node:assert/strict';
++import test from 'node:test';
++import { sync_connector } from '../../core/connectors/connector_ingest.js';
++import { createMemory } from '../../core/create_memory.js';
++import { github_connector } from './github_connector.js';
 +
-+const grounding_fixture = async (fact: string) => {
-+    const memory = createMemory({ store: 'memory', now: () => at });
-+    const external = (await memory.ingest({
-+        user_id: 'u1', text: fact, at, external: true, source: { id: 'ops-api', kind: 'api', reliability: 0.95 },
-+    })).node;
-+    return { memory, fact_ref: external.grounding.worlddb_ref as string };
++const slug = '/repos/acme/widgets';
++const issue = { number: 7, node_id: 'I_kwDOJabcd86Xyz12', title: 'Crash on start', body: 'It crashes.', state: 'open', comments: 0, html_url: 'https://github.com/acme/widgets/issues/7', created_at: '2026-01-01T00:00:00Z', updated_at: '2026-01-01T00:00:00Z' };
++const pull = { number: 8, node_id: 'PR_kwDOJabcd86Xyz12', title: 'Fix crash', body: 'First draft.', state: 'open', html_url: 'https://github.com/acme/widgets/pull/8', created_at: '2026-01-01T00:00:00Z', updated_at: '2026-01-01T00:00:00Z' };
++const release = { id: 9, node_id: 'RE_kwDOJabcd86Xyz12', name: 'v1', tag_name: 'v1', body: 'Notes.', assets: [], html_url: 'https://github.com/acme/widgets/releases/v1', created_at: '2026-01-01T00:00:00Z', published_at: '2026-01-01T00:00:00Z', updated_at: '2026-01-01T00:00:00Z' };
++
++type repository_records = { issue: typeof issue; pull: typeof pull; release: typeof release; repository: { open_issues_count: number }; comments: Array<{ id: number; body: string; updated_at: string }> };
++
++const with_repository = async (action: (records: repository_records, sync: () => ReturnType<typeof sync_connector>, texts: () => Promise<string[]>) => Promise<void>) => {
++    const records: repository_records = { issue: { ...issue }, pull: { ...pull }, release: { ...release }, repository: { open_issues_count: 1 }, comments: [] };
++    const routes: Record<string, () => unknown> = {
++        [slug]: () => ({ ...records.repository, id: 1, node_id: 'R_kgDOJabcd86Xyz12', full_name: 'acme/widgets', default_branch: 'main', html_url: 'https://github.com/acme/widgets' }),
++        [`${slug}/git/trees/main`]: () => ({ truncated: false, tree: [] }),
++        [`${slug}/issues`]: () => [records.issue],
++        [`${slug}/issues/7`]: () => records.issue,
++        [`${slug}/issues/7/comments`]: () => records.comments,
++        [`${slug}/pulls`]: () => [records.pull],
++        [`${slug}/pulls/8`]: () => records.pull,
++        [`${slug}/releases`]: () => [records.release],
++        [`${slug}/releases/9`]: () => records.release,
++        [`${slug}/languages`]: () => ({}),
++    };
++    // A new connector per sync, as in a later run; the cursor lives in the memory store.
++    const connector = () => new github_connector({
++        owner: 'acme', repo: 'widgets', token: 'x', requests_per_second: 100_000,
++        outbound: { resolve_hostname: async () => [{ address: '140.82.112.5', family: 4 }] },
++        fetch: async (url) => Response.json(routes[new URL(String(url)).pathname]?.() ?? []),
++    });
++    const memory = createMemory({ store: 'memory' });
++    let node_ids: string[] = [];
++    try {
++        await action(records, async () => {
++            const report = await sync_connector(connector(), memory);
++            node_ids = Object.values(report.cursor.items).flatMap((item) => item.node_ids);
++            return report;
++        }, async () => (await Promise.all(node_ids.map((id) => memory.explain(id)))).flatMap(({ node }) => node?.state.status === 'active' ? [node.content.raw] : []));
++    } finally {
++        await memory.close();
++    }
 +};
 +
-+for (const [reason, fact, text] of [
-+    ['shares only function words', 'The weather in Oslo is rainy.', 'The staging database password rotation is on Friday.'],
-+    ['shares one content word', 'The server is in Finland.', 'The server password is rotated weekly.'],
-+    ['gives the same subject another value', 'The server is in Finland.', 'The server is in Germany.'],
-+    ['negates the statement', 'The server is not in Finland.', 'The server is in Finland.'],
-+    ['covers only one of two claims', 'The server is in Finland.', 'The server is in Finland. The database is in Germany.'],
-+]) {
-+    test(`ingest does not ground a memory to a fact that ${reason}`, async () => {
-+        const { memory } = await grounding_fixture(fact);
-+        const result = await memory.ingest({ user_id: 'u1', text, at });
-+        assert.deepEqual(result.node.grounding, { worlddb_ref: null, source_ids: [], grounding_score: 0 });
-+        assert.equal(result.edges.some((edge) => edge.type === 'grounds'), false);
-+
-+        const strict = await memory.recall({ text, mode: 'strict', now: at }) as StrictRecallResult;
-+        assert.equal(strict.items.some((item) => item.node.id === result.node.id), false);
-+        const grounded = await memory.recall({ text, mode: 'world_grounded', now: at }) as GroundedRecallResult;
-+        assert.equal(grounded.items.length, 0);
-+        await memory.close();
++test('sync picks up an edited issue, pull request and release body', async () => {
++    await with_repository(async (records, sync, texts) => {
++        const first = await sync();
++        assert.deepEqual([first.created, first.failures], [4, []]);
++        const updated_at = '2026-01-02T00:00:00Z';
++        Object.assign(records.issue, { body: 'It crashes on Windows only.', updated_at });
++        Object.assign(records.pull, { body: 'Final version.', updated_at });
++        Object.assign(records.release, { body: 'Notes with a warning.', updated_at });
++        const second = await sync();
++        assert.deepEqual([second.created, second.updated, second.failures], [0, 3, []]);
++        const stored = (await texts()).join('\n');
++        for (const text of ['It crashes on Windows only.', 'Final version.', 'Notes with a warning.']) assert.ok(stored.includes(text), `missing: ${text}`);
++        for (const text of ['It crashes.', 'First draft.', 'Notes.']) assert.ok(!stored.includes(text), `still active: ${text}`);
 +    });
-+}
-+
-+for (const [claim, fact, text] of [
-+    ['a located_in claim', 'The server is currently in Finland.', 'the server is in Finland'],
-+    ['a copula claim', 'The release artifact is signed before tagging.', 'The release artifact is signed before tagging'],
-+    ['a claim wrapped over two lines', 'The server is in the Helsinki\ndata center.', 'The server is in the Helsinki data center.'],
-+    ['the claim with other spacing', 'The  server is in the  data center.', 'The server is in the data center.'],
-+    ['the claim among others', 'The database is in Germany. The server is in Finland.', 'The server is in Finland.'],
-+]) {
-+    test(`ingest grounds a memory to an external fact that states ${claim}`, async () => {
-+        const { memory, fact_ref } = await grounding_fixture(fact);
-+        const result = await memory.ingest({ user_id: 'u1', text, at });
-+        assert.equal(result.node.grounding.worlddb_ref, fact_ref);
-+        assert.equal(result.edges.filter((edge) => edge.type === 'grounds').length, 1);
-+
-+        const strict = await memory.recall({ text, mode: 'strict', now: at }) as StrictRecallResult;
-+        assert.ok(strict.items.some((item) => item.node.id === result.node.id));
-+        const grounded = await memory.recall({ text, mode: 'world_grounded', now: at }) as GroundedRecallResult;
-+        assert.deepEqual(grounded.items.map((item) => [item.node.id, item.fact_ref]), [[result.node.id, fact_ref]]);
-+        await memory.close();
-+    });
-+}
-+
-+test('ingest skips a higher-ranked search hit that does not state the claim', async () => {
-+    const memory = createMemory({ store: 'memory', now: () => at });
-+    const source = { id: 'ops-api', kind: 'api' as const, reliability: 0.95 };
-+    // Both facts share every word of the memory, so search breaks the tie by ref.
-+    await memory.ingest({
-+        user_id: 'u1', text: 'The old server is in Finland and the new one is in Germany.', at, external: true, source, grounding_ref: 'fact:a',
-+    });
-+    await memory.ingest({ user_id: 'u1', text: 'The new server is in Finland.', at, external: true, source, grounding_ref: 'fact:b' });
-+    const result = await memory.ingest({ user_id: 'u1', text: 'The new server is in Finland.', at: at + 1 });
-+    assert.equal(result.node.grounding.worlddb_ref, 'fact:b');
-+    await memory.close();
 +});
 +
-+for (const text of ["I'm in Paris.", 'Contact me via alice@example.com.']) {
-+    test(`ingest compares speakers when it grounds "${text}"`, async () => {
-+        const memory = createMemory({ store: 'memory', now: () => at });
-+        const external = (await memory.ingest({
-+            user_id: 'u1', text, at, speaker: 'Alice', external: true, source: { id: 'ops-api', kind: 'api', reliability: 0.95 },
-+        })).node;
-+        const same = await memory.ingest({ user_id: 'u1', text, at, speaker: 'Alice' });
-+        assert.equal(same.node.grounding.worlddb_ref, external.grounding.worlddb_ref);
-+        const other = await memory.ingest({ user_id: 'u1', text, at, speaker: 'Bob' });
-+        assert.equal(other.node.
++test('sync stores a new issue comment and the new open issue count', async () => {
++    await with_repository(async (records, sync, texts) => {
++        await sync();
++        const updated_at = '2026-01-02T00:00:00Z';
++        records.comments.push({ id: 1, body: 'Same here.', updated_at });
++        Object.assign(records.issue, { comments: 1, updated_at });
++        records.repository.open_issues_count = 2;
++        const second = await sync();
++        assert.deepEqual([second.updated, second.unchanged, second.failures], [2, 2, []]);
++        const
 ```
 
-**File**: `src/core/engine/claim_extractor.ts` (modified, +5/-0)
+**File**: `src/connectors/transports/github.ts` (modified, +7/-4)
 ```diff
-@@ -156,6 +156,11 @@ export function claims_conflict(left: ExtractedClaim, right: ExtractedClaim): bo
-     return left.topic === right.topic && left.object !== right.object;
- }
+@@ -13,6 +13,7 @@
+  */
  
-+export function claims_match(left: ExtractedClaim, right: ExtractedClaim): boolean {
-+    const same = (a: string, b: string): boolean => a.replace(/\s+/g, ' ') === b.replace(/\s+/g, ' ');
-+    return same(left.topic, right.topic) && same(left.object, right.object);
-+}
-+
- export function render_claim(claim: ExtractedClaim): string {
-     return claim.predicate.startsWith('table:')
-         ? `${claim.subject}: ${claim.predicate.slice(6)} = ${claim.object}`
-```
-
-**File**: `src/core/engine/ingest_engine.ts` (modified, +32/-9)
-```diff
-@@ -33,7 +33,7 @@ import { default_node_state } from '../types/node_state.js';
- import { manual_provenance } from '../types/provenance.js';
- import type { World } from '../types/world.js';
- import { WorldGraph } from '../worlds/recursive_world.js';
--import { claims_conflict, extract_claims, summarize_claims, type ExtractedClaim } from './claim_extractor.js';
-+import { claims_conflict, claims_match, extract_claims, summarize_claims, type ExtractedClaim } from './claim_extractor.js';
- import { extract_facets } from './facet_extractor.js';
- import { IngestTransaction } from './ingest_transaction.js';
- import { parse_perception, type MemoryEvent, type ParsedPerception } from './perception_parser.js';
-@@ -183,6 +183,16 @@ function node_claims(node: HydroNode): readonly ExtractedClaim[] {
-     return node.content.claims ?? extract_claims(node.content.raw);
- }
  
-+const is_current = (node: HydroNode): boolean => node.state.status === 'active' && node.temporal.superseded_at === null;
-+
-+// an index keeps one node per key: a current node before a superseded one, then the latest.
-+function replaces(node: HydroNode, prior: HydroNode | undefined): boolean {
-+    if (!prior) return true;
-+    if (is_current(node) !== is_current(prior)) return is_current(node);
-+    return prior.temporal.valid_from < node.temporal.valid_from
-+        || (prior.temporal.valid_from === node.temporal.valid_from && prior.temporal.observed_at <= node.temporal.observed_at);
-+}
-+
- // unlike claims[0], resolves the specific claim a topic key was registered from,
- // so a turn with several clauses reconciles each one against its own history.
- function claim_by_topic(node: HydroNode, topic: string): ExtractedClaim | undefined {
-@@ -423,7 +433,23 @@ export class IngestEngine {
-     private find_grounding(parsed: ParsedPerception, fact: GroundedFact | null): GroundedFact | null {
-         if (fact) return fact;
-         if (parsed.event.grounding_ref) return this.worlddb.get(parsed.event.grounding_ref);
--        return this.worlddb.search(parsed.text)[0] ?? null;
-+        if (parsed.claims.length === 0) return null;
-+        // Search ranks by shared words, so a hit is evidence only when it states every claim of the memory.
-+        // Checking the claims' words first avoids extracting claims from every hit.
-+        const words = parsed.claims.flatMap((claim) => claim.object.split(/\s+/));
-+        this.ensure_relationship_indexes();
-+        return this.worlddb.search(parsed.text).find((hit) => {
-+            const text = hit.statement.toLowerCase();
-+            if (!words.every((word) => text.includes(word))) return false;
-+            const stated = this.fact_claims(hit);
-+            return parsed.claims.every((claim) => stated.some((other) => claims_match(claim, other)));
-+        }) ?? null;
-+    }
-+
-+    // The fact's node knows who spoke, which the statement alone does not. Adapter facts can lack a node or outdate it.
-+    private fact_claims(fact: GroundedFact): readonly ExtractedClaim[] {
-+        const node = this.graph.get_node(this.grounding_nodes.get(fact.ref) ?? '');
-+        return node?.content.raw.trim() === fact.statement ? node_claims(node) : extract_claims(fact.statement);
++import { createHash } from 'node:crypto';
+ import { connector_transport, type connector_transport_options, connector_transport_error } from './base.js';
+ import { extract_text } from './extractors/file_analysis.js';
+ import type { file_analysis, source_capability, source_context, source_document, source_item, source_item_kind, source_page, source_query } from './types.js';
+@@ -54,6 +55,8 @@ type cache_entry = { etag: string | null; data: unknown };
+ 
+ const encode_path = (value: string) => value.split('/').map(encodeURIComponent).join('/');
+ const clean_text = (value: unknown) => typeof value === 'string' ? value : '';
++/** An etag that changes with the record: node_id alone names the record and stays the same after every edit. */
++const record_etag = (value: json, ...parts: unknown[]) => createHash('sha256').update(JSON.stringify([value.node_id, value.updated_at, ...parts])).digest('hex');
+ 
+ export class github_transport extends connector_transport {
+     readonly id = 'github';
+@@ -416,7 +419,7 @@ export class github_transport extends connector_transport {
      }
  
-     private contract_for(parsed: ParsedPerception, world: World, grounded: boolean): Contract {
-@@ -554,19 +580,16 @@ export class IngestEngine {
-     private register_relationship_node(node: HydroNode): void {
-         // register every claim the node carries as the "current" pointer for its topic,
-         // not just the first one, so later clauses remain reachable for future reconciliation.
--        if (node.metadata.project_event_kind !== 'session_turn' && node.state.status === 'active' && node.temporal.superseded_at === null) {
-+        if (node.metadata.project_event_kind !== 'session_turn' && is_current(node)) {
-             for (const claim of node_claims(node)) {
-                 const key = relationship_key(node.world.world_id, node.metadata.user_id ?? node.provenance.created_by, claim.topic);
-                 const prior_id = this.current_claim_nodes.get(key);
-                 const prior = prior_id ? this.graph.get_node(prior_id) : undefined;
--                if (!prior || prior.state.status !== 'active' || prior.temporal.superseded_at !== null
--                    || prior.temporal.valid_from < node.temporal.valid_from
--                    || (prior.temporal.valid_from === node.temporal.valid_from && prior.temporal.observed_at <= node.temporal.observed_at)) {
--                    this.current_claim_nodes.set(key, node.id);
--                }
-+                if (replaces(node, prior)) this.current_claim_nodes.set(key, node.id);
-             }
-         }
--        if (node.world.zone === 'exocortex' && node.grounding.worlddb_ref) this.grounding_nodes.set(node.grounding.worlddb_ref, node.id);
-+        const fact_ref = node.world.zone === 'exocortex' ? node.grounding.worlddb_ref : null;
-+        if (fact_ref && replaces(node, this.graph.ge
+     private repository_item(value: json): source_item {
+-        return { id: this.make_id('repository', value.id?.toString() ?? value.full_name), source: this.id, kind: 'repository', name: value.full_name, uri: value.html_url, path: null, mime_type: null, size: Number(value.size ?? 0) * 1_024, created_at: value.created_at ?? null, updated_at: value.updated_at ?? null, etag: value.node_id ?? null, metadata: this.repository_metadata(value) };
++        return { id: this.make_id('repository', value.id?.toString() ?? value.full_name), source: this.id, kind: 'repository', name: value.full_name, uri: value.html_url, path: null, mime_type: null, size: Number(value.size ?? 0) * 1_024, created_at: value.created_at ?? null, updated_at: value.updated_at ?? null, etag: record_etag(value, value.pushed_at, value.open_issues_count), metadata: this.repository_metadata(value) };
+     }
+ 
+     private repository_metadata(value: json): Record<string, unknown> {
+@@ -432,11 +435,11 @@ export class github_transport extends connector_transport {
+     }
+ 
+     private issue_item(value: json): source_item {
+-        return { id: this.make_id('issue', String(value.number)), source: this.id, kind: 'issue', name: value.title, uri: value.html_url, path: null, mime_type: 'text/markdown', size: clean_text(value.body).length, created_at: value.created_at ?? null, updated_at: value.updated_at ?? null, etag: value.node_id ?? null, metadata: { number: value.number, state: value.state, state_reason: value.state_reason, labels: value.labels ?? [], assignees: value.assignees ?? [], milestone: value.milestone, author: value.user, comments: value.comments, locked: value.locked, reactions: value.reactions } };
++        return { id: this.make_id('issue', String(value.number)), source: this.id, kind: 'issue', name: value.title, uri: value.html_url, path: null, mime_type: 'text/markdown', size: clean_text(value.body).length, created_at: value.created_at ?? null, updated_at: value.updated_at ?? null, etag: record_etag(value), metadata: { number: value.number, state: value.state, state_reason: value.state_reason, labels: value.labels ?? [], assignees: value.assignees ?? [], milestone: value.milestone, author: value.user, comments: value.comments, locked: value.locked, reactions: value.reactions } };
+     }
+ 
+     private pull_item(value: json): source_item {
+-        return { id: this.make_id('pull_request', String(value.number)), source: this.id, kind: 'pull_request', name: value.title, uri: value.html_url, path: null, mime_type: 'text/markdown', size: clean_text(value.body).length, created_at: value.created_at ?? null, updated_at: value.updated_at ?? null, etag: value.node_id ?? null, metadata: { number: value.number, state: value.state, draft: value.draft, merged: value.merged, mergeable: value.mergeable, labels: value.labels ?? [], requested_reviewers: value.requested_reviewers ?? [], base: value.base, head: value.head, additions: value.additions, deletions: value.deletions, changed_files: value.changed_files, commits: value.commits, comments: value.comments, review_comments: value.review_comments } };
++        return { id: this.make_id('pull_request', String(value.number)), source: this.id, kind: 'pull_request', name: value.title, uri: value.html_url, path: null, mime_type: 'text/markdown', size: clean_text(value.body).length, created_at: value.created_at ?? null, updated_at: value.updated_at ?? null, etag: record_etag(value), metadata: { number: value.number, state: value.state, draft: value.draft, merged: value.merged, mergeable: value.mergeable, labels: value.labels ?? [], requested_reviewers: value.requested_reviewers ?? [], base: value.base, head: value.head, additions: value.additions, deletions: value.deletions, changed_files: value.changed_files, commits: value.commits, comments: value.comments, review_comments: value.review_comments } };
+     }
+ 
 ```
 
 ---
 
-### Incident Patch 3: `905eec2c` (2026-12-22)
-**Commit Message**: Merge pull request #253 from sarankumar1325/fix/rest-connector-zero-total-size
+### Incident Patch 2: `dd9ec221` (2026-12-24)
+**Commit Message**: fix: expose legacy migration with configured embeddings
 
-# Conflicts:
-#	CHANGELOG.md
+Rebase onto main and address review feedback:
+- Expose longmemory migrate CLI with configured LONGMEMORY_EMBEDDING_* settings and --overwrite support
+- Validate legacy source before replacing an existing destination (including -wal/-shm sidecars) and reject directory destinations
+- Preserve read-only post-migration verification and create project document worlds for migrated records
+- Distinguish unset vs explicit empty LONGMEMORY_EMBEDDING_FALLBACK (fail closed on blank/none) and forward embedding envs in docker-compose.yml
+- Add unit tests for migration, --overwrite, and fallback parsing, plus CHANGELOG and doc updates
 
-**File**: `CHANGELOG.md` (modified, +3/-0)
+**File**: `.env.example` (modified, +2/-1)
 ```diff
-@@ -96,6 +96,9 @@ the end of this file for historical context.
- - RSS, Atom and sitemap connectors decode numeric character references
-   (`&#039;`, `&#x2014;`) and `&apos;` in titles, links and summaries, which were
-   shown as written.
-+- A REST connector that reads a total (`total_path`) or item size (`fields.size`)
-+  of 0 reports 0 instead of null, so an empty collection or a zero-byte item is
-+  no longer shown as unknown.
- - A path parameter of the HTTP API whose percent escape does not decode, such as
-   `/v1/explain/%E0%A4%A`, is answered with a 400 `validation_error` instead of
-   a 500 `internal_error`.
+@@ -58,7 +58,8 @@ LONGMEMORY_ENABLE_TRANSLITERATION=true
+ #   deep        = selected semantic provider directly
+ LONGMEMORY_EMBEDDING_PROVIDER=synthetic
+ LONGMEMORY_EMBEDDING_TIER=hybrid
+-# Fallback providers, in order, when the provider fails; none = fail the call instead.
++# Fallback providers, in order, when the provider fails.
++# Unset defaults to synthetic; `none` or a blank value (`LONGMEMORY_EMBEDDING_FALLBACK=`) fails closed instead.
+ LONGMEMORY_EMBEDDING_FALLBACK=synthetic
+ LONGMEMORY_EMBEDDING_DIMENSION=256
+ LONGMEMORY_EMBEDDING_TIMEOUT_MS=30000
 ```
 
-**File**: `src/connectors/transports/rest.ts` (modified, +12/-2)
+**File**: `CHANGELOG.md` (modified, +27/-0)
 ```diff
-@@ -56,6 +56,16 @@ const at = (value: unknown, path: string | undefined): any => {
-     return path.split('.').filter(Boolean).reduce<any>((current, key) => current?.[key], value);
- };
+@@ -49,6 +49,33 @@ the end of this file for historical context.
+   `--include-vectors` is passed.
+ - CLI hits include observation dates; CLI and MCP share vector stripping helpers.
  
-+/** A number at path, or null when the path is unset or the value is missing or not a number; 0 stays 0. */
-+const number_at = (value: unknown, path: string | undefined): number | null => {
-+    if (!path) return null;
-+    const found = at(value, path);
-+    // Only a JSON number or a numeric string counts: Number(false) and Number([]) are 0 too.
-+    if (typeof found !== 'number' && (typeof found !== 'string' || !found.trim())) return null;
-+    const number = Number(found);
-+    return Number.isFinite(number) ? number : null;
++### Migration and embedding configuration
++
++- Registered the documented `longmemory migrate` CLI command (`--from`, `--to`,
++  `--report`, `--overwrite`) and threaded configured embedding providers and
++  dimensions into legacy migration instead of defaulting to deterministic
++  vectors.
++- Added `--overwrite` support to `longmemory migrate` and destination cleanup
++  (removing the existing SQLite file plus `-wal`/`-shm` sidecars after source
++  validation) so callers can explicitly replace an existing non-empty
++  destination database; without `--overwrite`, existing destinations continue
++  to be rejected with a clear message.
++- Kept post-migration verification and Hydrograph backup inspection read-only
++  so verification does not rewrite persisted sketch dimensions, and mapped
++  legacy project/world identifiers into native LongMemory project document
++  worlds for project-scoped MCP recall.
++- Forwarded `LONGMEMORY_EMBEDDING_FALLBACK`, timeout/retry settings, and
++  `LONGMEMORY_OPENAI_BASE_URL` / `LONGMEMORY_OPENAI_EMBEDDING_MODEL` through
++  `docker-compose.yml`.
++- **Breaking behavior change (`LONGMEMORY_EMBEDDING_FALLBACK`):** setting
++  `LONGMEMORY_EMBEDDING_FALLBACK` (or `OM_EMBEDDING_FALLBACK`) to an explicit
++  empty or whitespace-only value (for example `LONGMEMORY_EMBEDDING_FALLBACK=`)
++  now disables fallback (`[]`) so provider outages fail closed instead of
++  silently falling back to `synthetic`. Leaving the variable unset continues to
++  default to `synthetic`. Existing `.env` or Compose deployments that leave
++  `LONGMEMORY_EMBEDDING_FALLBACK=` blank while expecting synthetic fallback
++  should unset it or set `LONGMEMORY_EMBEDDING_FALLBACK=synthetic`.
++
+ ## [2.1.6] - 2026-12-24
+ 
+ ### Security
+```
+
+**File**: `MIGRATION.md` (modified, +1/-1)
+```diff
+@@ -47,7 +47,7 @@ longmemory migrate \
+   --report ./migration-report.json
+ ```
+ 
+-The migration command reads supported SQLite, JSON, and JSONL data, skips corrupt or duplicate records, maps records through the current immutable ingest pipeline, restores supported relations, and writes an audit report. It refuses to overwrite a destination or migrate a database onto itself.
++The migration command reads supported SQLite, JSON, and JSONL data, skips corrupt or duplicate records, maps records through the current immutable ingest pipeline using your configured embedding settings, restores supported relations, and writes an audit report. It refuses to migrate a database onto itself and refuses to overwrite an existing destination unless `--overwrite` is passed.
+ 
+ ## Import agent sessions
+ 
+```
+
+**File**: `docker-compose.yml` (modified, +6/-0)
+```diff
+@@ -29,7 +29,13 @@ services:
+             LONGMEMORY_RATE_LIMIT_MAX_REQUESTS: ${LONGMEMORY_RATE_LIMIT_MAX_REQUESTS:-100}
+             LONGMEMORY_EMBEDDING_PROVIDER: ${LONGMEMORY_EMBEDDING_PROVIDER:-}
+             LONGMEMORY_EMBEDDING_TIER: ${LONGMEMORY_EMBEDDING_TIER:-deep}
++            LONGMEMORY_EMBEDDING_FALLBACK: ${LONGMEMORY_EMBEDDING_FALLBACK-synthetic}
+             LONGMEMORY_EMBEDDING_DIMENSION: ${LONGMEMORY_EMBEDDING_DIMENSION:-1536}
++            LONGMEMORY_EMBEDDING_TIMEOUT_MS: ${LONGMEMORY_EMBEDDING_TIMEOUT_MS:-30000}
++            LONGMEMORY_EMBEDDING_MAX_RETRIES: ${LONGMEMORY_EMBEDDING_MAX_RETRIES:-2}
++            LONGMEMORY_EMBEDDING_RETRY_BASE_MS: ${LONGMEMORY_EMBEDDING_RETRY_BASE_MS:-250}
++            LONGMEMORY_OPENAI_BASE_URL: ${LONGMEMORY_OPENAI_BASE_URL:-https://api.openai.com/v1}
++            LONGMEMORY_OPENAI_EMBEDDING_MODEL: ${LONGMEMORY_OPENAI_EMBEDDING_MODEL:-text-embedding-3-small}
+             LONGMEMORY_OLLAMA_URL: ${LONGMEMORY_OLLAMA_URL:-http://host.docker.internal:11434}
+             LONGMEMORY_OLLAMA_EMBEDDING_MODEL: ${LONGMEMORY_OLLAMA_EMBEDDING_MODEL:-nomic-embed-text}
+             OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+```
+
+**File**: `docs/cli.md` (modified, +1/-1)
+```diff
+@@ -260,7 +260,7 @@ longmemory migrate \
+   --pretty
+ ```
+ 
+-Migration reads legacy SQLite, JSON, or JSONL memory; skips corrupt and duplicate records; maps useful records through `createMemory`; restores supported relations; and runs an integrity/hydration benchmark against the destination. Current Hydrograph databases use SQLite online backup. The command refuses to overwrite a destination or migrate a database onto itself.
++Migration reads legacy SQLite, JSON, or JSONL memory; skips corrupt and duplicate records; maps useful records through `createMemory` using your configured embedding settings; restores supported relations; and runs a read-only integrity/hydration benchmark against the destination. Current Hydrograph databases use SQLite online backup. The command refuses to migrate a database onto itself and refuses to overwrite an existing destination unless `--overwrite` is passed (which replaces the destination database and its `-wal`/`-shm` sidecars after validating the source).
+ 
+ The detailed audit is returned on stdout and written to `--report`, or `<destination>.migration-report.json` by default. See [migration.md](migration.md) for supported fields, mapping rules, and report semantics.
+ 
+```
+
+**File**: `docs/embeddings.md` (modified, +14/-6)
+```diff
+@@ -53,9 +53,16 @@ LONGMEMORY_OPENAI_EMBEDDING_MODEL=text-embedding-3-small
+ ```
+ 
+ `LONGMEMORY_EMBEDDING_FALLBACK` lists the providers tried, in order, when the
+-primary one fails. It defaults to `synthetic`, which keeps ingest and recall
+-working during an outage, but with hash vectors that do not match by meaning.
+-Set it to `none` to make the call fail instead.
++primary one fails. Leaving it **unset** defaults to `synthetic`, which keeps
++ingest and recall working during an outage using hash vectors that do not match
++by meaning. Setting it to `none` or an explicit empty/whitespace-only value
++(`LONGMEMORY_EMBEDDING_FALLBACK=`) disables fallback so provider outages fail
++closed instead of storing synthetic vectors.
++
++> **Behavior change:** earlier releases treated a blank
++> `LONGMEMORY_EMBEDDING_FALLBACK=` as `synthetic`. Deployments with an empty
++> entry in `.env` or Docker Compose that still want synthetic fallback should
++> either remove the variable or set `LONGMEMORY_EMBEDDING_FALLBACK=synthetic`.
+ 
+ The archived `OM_*` names remain accepted. New deployments should prefer the
+ `LONGMEMORY_*` names documented in `.env.example`.
+@@ -120,9 +127,10 @@ Semantic benchmark providers already use this direct, fail-fast path.
+ - `smart`: blends deterministic and semantic vectors at the same dimension.
+ - `deep`: uses the semantic provider directly.
+ 
+-Provider failure proceeds through the configured fallback chain. Synthetic is
+-always appended as the final local fallback, so an unavailable external API
+-does not make memory unusable.
++Provider failure proceeds through the configured fallback chain. When
++`LONGMEMORY_EMBEDDING_FALLBACK` is unset, `synthetic` is used as the default
++local fallback; setting it to `none` or an empty value disables fallback so
++outages fail instead of writing synthetic vectors.
+ 
+ ## Programmatic use
+ 
+```
+
+**File**: `docs/migration.md` (modified, +1/-1)
+```diff
+@@ -28,7 +28,7 @@ longmemory migrate \
+ 
+ `--report` is optional. The default report path is `<destination>.migration-report.json`.
+ 
+-Migration never overwrites an existing destination and never prompts. The report is written to disk and returned as JSON on stdout, which makes the command safe for CI, Codex, Claude Code, and shell pipelines.
++Migration never prompts and refuses to overwrite an existing destination by default. Pass `--overwrite` to explicitly replace an existing destination database (including its SQLite `-wal`/`-shm` sidecars) after validating the source. The command uses your configured `LONGMEMORY_EMBEDDING_*` settings for ingest and keeps post-migration verification read-only. The report is written to disk and returned as JSON on stdout, which makes the command safe for CI, Codex, Claude Code, and shell pipelines.
+ 
+ ## Supported sources
+ 
+```
+
+**File**: `src/cli/cli_app.ts` (modified, +2/-0)
+```diff
+@@ -28,6 +28,7 @@ const commands = new Map<string, cli_command_loader>([
+     ['doctor', async () => (await import('./commands/doctor.js')).doctor_command],
+     ['serve', async () => (await import('./commands/serve.js')).serve_command],
+     ['mcp', async () => (await import('./commands/mcp.js')).mcp_command],
++    ['migrate', async () => (await import('./commands/migrate.js')).migrate_command],
+     ['ingest', async () => (await import('./commands/ingest.js')).ingest_command],
+     ['recall', async () => (await import('./commands/recall.js')).recall_command],
+     ['explain', async () => (await import('./commands/explain.js')).explain_command],
+@@ -98,6 +99,7 @@ const help = {
+     global_flags: ['--db <path>', '--project <id>', '--user <id>', '--control-db <path>', '--json', '--jsonl', '--pretty', '--compact', '--no-color', '--silent', '--interactive', '--dry-run', '--token-budget <number>', '--cwd <path>'],
+     commands: [
+         'status', 'init', 'doctor', 'serve [--host <host>] [--port <port>] [--mcp-http]', 'mcp [--read-only] [--server <url> --token-file <path>] [--space <space>]',
++        'migrate --from <legacy.db> --to <longmemory.db> [--report <report.json>] [--overwrite]',
+         'ingest "memory" [--stdin] [--type <type>] [--source <source>]', 'recall "query" --mode <mode> [--k <n>] [--brief | --full] [--include-vectors]', 'explain <memory-id>',
+         'timeline <entity|project|memory>', 'memory list [--limit <n>] [--status <status>]',
+         'maintenance decay [--limit <n>] [--all]', 'maintenance reinforce <memory-id>',
+```
+
+---
+
+### Incident Patch 3: `19e6e9cc` (2026-12-23)
+**Commit Message**: fix(connectors): decode HTML entities in the text of web pages
+
+## 📋 Description
+
+The text the website, sitemap and RSS connectors store for a page still contains most HTML entities. `extract_text` only decodes `&nbsp;`, `&amp;`, `&lt;` and `&gt;`, so ordinary punctuation and accented letters are stored as written, and a recall for the plain words doesn't match them.
+
+```
+page:    <p>Don&#39;t use &quot;latest&quot; &mdash; it isn&rsquo;t pinned&hellip; Caf&eacute;</p>
+before:  Don&#39;t use &quot;latest&quot; &mdash; it isn&rsquo;t pinned&hellip; Caf&eacute;
+after:   Don't use "latest" — it isn’t pinned… Café
+```
+
+The same function reads `.html` files from the filesystem and GitHub connectors and HTML responses in the REST connector, so they get the same fix.
+
+**Changes**
+
+- The entity decoder that feeds and sitemaps already use moves from `web.ts` to `extractors/entities.ts`, and `extract_text` uses it too. Feeds and sitemaps keep decoding only the five XML names.
+- For HTML it knows the Latin-1 names and the common punctuation, arrows and signs. Unknown names stay as they are.
+- Numeric references 128 to 159 are read as windows-1252, as HTML does, because older pages write `&#1
+
+**File**: `src/connectors/transports/extractors/entities.ts` (added, +48/-0)
+```diff
+@@ -0,0 +1,48 @@
++/*
++*      __                      __  ___
++*     / /   ____  ____  ____ _/  |/  /__  ____ ___  ____  _______  __
++*    / /   / __ \/ __ \/ __ `/ /|_/ / _ \/ __ `__ \/ __ \/ ___/ / / /
++*   / /___/ /_/ / / / / /_/ / /  / /  __/ / / / / / /_/ / /  / /_/ /
++*  /_____/\____/_/ /_/\__, /_/  /_/\___/_/ /_/ /_/\____/_/   \__, /
++                     /____/                                 /____/
++ *
++ *  cavira oss (c) 2026  -  nullure (c) 2026
++ *  ----------------------------------------------------------
++ *  file  : src/connectors/transports/extractors/entities.ts
++ *  usage : implements the LongMemory entities component
++ */
++
++
++export const xml_entities: Readonly<Record<string, string>> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
++
++// The HTML names of U+00A0 to U+00FF, in code point order.
++const latin_1_names = 'nbsp iexcl cent pound curren yen brvbar sect uml copy ordf laquo not shy reg macr deg plusmn sup2 sup3 acute micro para middot cedil sup1 ordm raquo frac14 frac12 frac34 iquest '
++    + 'Agrave Aacute Acirc Atilde Auml Aring AElig Ccedil Egrave Eacute Ecirc Euml Igrave Iacute Icirc Iuml ETH Ntilde Ograve Oacute Ocirc Otilde Ouml times Oslash Ugrave Uacute Ucirc Uuml Yacute THORN szlig '
++    + 'agrave aacute acirc atilde auml aring aelig ccedil egrave eacute ecirc euml igrave iacute icirc iuml eth ntilde ograve oacute ocirc otilde ouml divide oslash ugrave uacute ucirc uuml yacute thorn yuml';
++
++/** The XML names, Latin-1, and the punctuation, arrows and signs common on web pages. */
++export const html_entities: Readonly<Record<string, string>> = {
++    ...xml_entities,
++    ...Object.fromEntries(latin_1_names.split(' ').map((name, index) => [name, String.fromCharCode(0xa0 + index)])),
++    OElig: '\u0152', oelig: '\u0153', Scaron: '\u0160', scaron: '\u0161', Yuml: '\u0178',
++    ensp: '\u2002', emsp: '\u2003', thinsp: '\u2009', ndash: '\u2013', mdash: '\u2014',
++    lsquo: '\u2018', rsquo: '\u2019', sbquo: '\u201a', ldquo: '\u201c', rdquo: '\u201d', bdquo: '\u201e', lsaquo: '\u2039', rsaquo: '\u203a',
++    dagger: '\u2020', Dagger: '\u2021', bull: '\u2022', hellip: '\u2026', permil: '\u2030', euro: '\u20ac', trade: '\u2122',
++    larr: '\u2190', uarr: '\u2191', rarr: '\u2192', darr: '\u2193', harr: '\u2194',
++    minus: '\u2212', infin: '\u221e', asymp: '\u2248', ne: '\u2260', le: '\u2264', ge: '\u2265',
 +};
 +
- const string_at = (value: unknown, path: string | undefined, fallback = '') => {
-     if (!path) return fallback;
-     const found = at(value, path);
-@@ -96,7 +106,7 @@ export class rest_transport extends connector_transport {
-         return {
-             items,
-             next_cursor: string_at(payload, this.options.next_cursor_path) || null,
--            total: Number(at(payload, this.options.total_path)) || null,
-+            total: number_at(payload, this.options.total_path),
-             metadata: { response_headers: Object.fromEntries(response.headers.entries()) },
-         };
-     }
-@@ -134,7 +144,7 @@ export class rest_transport extends connector_transport {
-             uri,
-             path: string_at(value, fields.path) || null,
-             mime_type: string_at(value, fields.mime_type) || null,
--            size: Number(at(value, fields.size)) || null,
-+            size: number_at(value, fields.size),
-             created_at: string_at(value, fields.created_at) || null,
-             updated_at: string_at(value, fields.updated_at) || null,
-             etag: string_at(value, fields.etag) || null,
++// Old pages write &#146; for a curly apostrophe; HTML reads 128 to 159 as windows-1252.
++const windows_1252 = '\u20ac\u0081\u201a\u0192\u201e\u2026\u2020\u2021\u02c6\u2030\u0160\u2039\u0152\u008d\u017d\u008f\u0090\u2018\u2019\u201c\u201d\u2022\u2013\u2014\u02dc\u2122\u0161\u203a\u0153\u009d\u017e\u0178';
++
++/**
++ * Decode character references and the given entity names in one left-to-right pass, so an escaped
++ * reference such as &amp;lt; decodes once, to &lt;. Unknown names and invalid code points are kept.
++ */
++export const decode_entities = (value: string, names: Readonly<Record<string, string>>): string =>
++    value.replace(/&(#[0-9]+|#[xX][0-9a-fA-F]+|[a-zA-Z][a-zA-Z0-9]*);/g, (entity: string, name: string) => {
++        if (name[0] !== '#') return Object.hasOwn(names, name) ? names[name] : entity;
++        const code = name[1] === 'x' || name[1] === 'X' ? Number.parseInt(name.slice(2), 16) : Number.parseInt(name.slice(1), 10);
++        if (code >= 0x80 && code <= 0x9f) return windows_1252[code - 0x80];
++        return code > 0 && code <= 0x10ffff && !(code >= 0xd800 && code <= 0xdfff) ? String.fromCodePoint(code) : entity;
++    });
 ```
 
-**File**: `src/connectors/transports/rest_numbers.test.ts` (added, +38/-0)
+**File**: `src/connectors/transports/extractors/file_analysis.ts` (modified, +6/-4)
 ```diff
-@@ -0,0 +1,38 @@
-+import test from 'node:test';
-+import assert from 'node:assert/strict';
-+import { rest_transport } from './rest.js';
+@@ -16,6 +16,7 @@
+ import { createHash } from 'node:crypto';
+ import { extname } from 'node:path';
+ import type { file_analysis, file_role, source_symbol } from '../types.js';
++import { decode_entities, html_entities } from './entities.js';
+ import { detect_language } from './language.js';
+ 
+ const unique = (values: string[]) => [...new Set(values.map((value) => value.trim()).filter(Boolean))];
+@@ -195,12 +196,13 @@ export function extract_text(path: string, data: Uint8Array, mime_type: string |
+             blocked.lastIndex = cursor;
+             if (end < 0) break;
+         }
+-        text = (cleaned + text.slice(cursor))
++        const plain = (cleaned + text.slice(cursor))
+             .replace(/<br\s*\/?>/gi, '\n')
+             .replace(/<\/p>|<\/div>|<\/h[1-6]>/gi, '\n')
+-            .replace(/<[^<>]*>/g, ' ')
+-            .replace(/&(nbsp|amp|lt|gt);/g, (entity) => ({ '&nbsp;': ' ', '&amp;': '&', '&lt;': '<', '&gt;': '>' })[entity] ?? entity)
+-            .replace(/[ \t]+/g, ' ')
++            .replace(/<[^<>]*>/g, ' ');
++        // After the tags are gone, so an escaped &lt;p&gt; stays in the text.
++        text = decode_entities(plain, html_entities)
++            .replace(/[ \t\u00a0]+/g, ' ')
+             .replace(/\n{3,}/g, '\n\n')
+             .trim();
+     }
+```
+
+**File**: `src/connectors/transports/web.ts` (modified, +2/-9)
+```diff
+@@ -14,19 +14,12 @@
+ 
+ 
+ import { connector_transport, type connector_transport_options } from './base.js';
++import { decode_entities, xml_entities } from './extractors/entities.js';
+ import { extract_text } from './extractors/file_analysis.js';
+ import { without_sensitive_headers } from './outbound_guard.js';
+ import type { source_capability, source_context, source_document, source_item, source_page, source_query } from './types.js';
+ 
+-const named_entities: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
+-/** One XML character or entity reference, or the reference unchanged when it is unknown or out of range. */
+-const decode_entity = (entity: string, name: string) => {
+-    if (name[0] !== '#') return named_entities[name] ?? entity;
+-    const code = name[1] === 'x' || name[1] === 'X' ? Number.parseInt(name.slice(2), 16) : Number.parseInt(name.slice(1), 10);
+-    return Number.isInteger(code) && code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : entity;
+-};
+-// One left-to-right pass, so an escaped reference such as &amp;lt; decodes once, to &lt;.
+-const decode = (value: string) => value.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/&(#[0-9]+|#[xX][0-9a-fA-F]+|[a-zA-Z]+);/g, decode_entity).trim();
++const decode = (value: string) => decode_entities(value.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1'), xml_entities).trim();
+ const tag = (xml: string, name: string) => decode(xml.match(new RegExp(`<${name}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${name}>`, 'i'))?.[1] ?? '');
+ 
+ export type web_transport_options = connector_transport_options & { urls: string[]; id?: string; display_name?: string; headers?: Record<string, string> };
+```
+
+**File**: `src/connectors/transports/web_entities.test.ts` (modified, +30/-1)
+```diff
+@@ -1,6 +1,6 @@
+ import test from 'node:test';
+ import assert from 'node:assert/strict';
+-import { rss_transport, sitemap_transport } from './web.js';
++import { rss_transport, sitemap_transport, web_transport } from './web.js';
+ 
+ const resolve_hostname = async () => [{ address: '140.82.112.5', family: 4 }];
+ 
+@@ -42,3 +42,32 @@ test('sitemap locations still decode &amp; in query strings', async () => {
+     const page = await sitemap.list({});
+     assert.equal(page.items[0].uri, 'https://docs.example.test/p?a=1&b=2');
+ });
 +
-+const transport = (payload: unknown) => new rest_transport({
-+    id: 'notes',
-+    display_name: 'Notes',
-+    list_url: 'https://api.example.test/notes',
-+    response_path: 'data',
-+    total_path: 'meta.total',
-+    fields: { size: 'bytes' },
-+    requests_per_second: 1_000,
-+    fetch: async () => Response.json(payload),
++const page_text = async (html: string) => {
++    const url = 'https://docs.example.test/guide';
++    const pages = new web_transport({
++        urls: [url],
++        requests_per_second: 1_000,
++        fetch: async () => new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8' } }),
++        outbound: { resolve_hostname },
++    });
++    return (await pages.fetch(url)).text;
++};
++
++test('a web page decodes named and numeric references', async () => {
++    assert.equal(
++        await page_text('<p>Don&#39;t use &quot;latest&quot; &mdash; it isn&rsquo;t pinned&hellip; Caf&eacute; &#x2764; &#146;90s</p>'),
++        'Don\'t use "latest" \u2014 it isn\u2019t pinned\u2026 Caf\u00e9 \u2764 \u201990s',
++    );
 +});
 +
-+test('a total of 0 and a size of 0 are kept, not reported as unknown', async () => {
-+    const page = await transport({ data: [{ id: 'empty', bytes: 0 }], meta: { total: 0 } }).list({});
-+    assert.equal(page.total, 0);
-+    assert.equal(page.items[0].size, 0);
++test('a web page keeps escaped markup as text, and unknown or invalid references as they are', async () => {
++    assert.equal(
++        await page_text('<p>&lt;p&gt; is written &amp;lt;p&amp;gt; &unknown; &constructor; AT&T &#0; &#xD800; &#1114112;</p>'),
++        '<p> is written &lt;p&gt; &unknown; &constructor; AT&T &#0; &#xD800; &#1114112;',
++    );
 +});
 +
-+test('a missing or unreadable total and size are still unknown', async () => {
-+    const page = await transport({ data: [{ id: 'a' }, { id: 'b', bytes: 'n/a' }, { id: 'c', bytes: null }], meta: {} }).list({});
-+    assert.equal(page.total, null);
-+    assert.deepEqual(page.items.map((item) => item.size), [null, null, null]);
-+});
-+
-+test('a boolean, array or object total and size are unknown, not 0', async () => {
-+    const page = await transport({ data: [{ id: 'a', bytes: false }, { id: 'b', bytes: [] }, { id: 'c', bytes: {} }], meta: { total: false } }).list({});
-+    assert.equal(page.total, null);
-+    assert.deepEqual(page.items.map((item) => item.size), [null, null, null]);
-+});
-+
-+test('positive totals and sizes are read as numbers', async () => {
-+    const page = await transport({ data: [{ id: 'a', bytes: '2048' }], meta: { total: 42 } }).list({});
-+    assert.equal(page.total, 42);
-+    assert.equal(page.items[0].size, 2048);
++test('no-break spaces collapse like other spaces, however they are written', async () => {
++    assert.equal(await page_text('<p>a&nbsp;&#160; &#xA0;\u00a0b</p>'), 'a b');
 +});
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #273** (2026-12-26): fix: port seven contributor fixes onto the rewritten main (@nullure)
+- **PR #272** (2026-12-26): fix(ci): get main back to green (@nullure)
 - **PR #271** (2026-12-26): fix(cli): list project history from timeline without a target (@hunar2006)
+- **PR #270** (2026-12-26): fix(ci): restore the container build and the Node 22 test run (@gvdnikhil)
 - **PR #269** (2026-12-26): fix(core): ground a memory only to a fact that states its claims (@gvdnikhil)
-- **PR #264** (2026-12-24): chore: bump version to 2.1.6 (@nullure)
-- **PR #263** (2026-12-24): chore: bump version to 2.1.5.1 (@nullure)
-- **PR #262** (2026-12-24): Release/2.1.5 (@nullure)
-- **PR #261** (2026-12-22): chore: release 2.1.5 with audit remediation (@nullure)
+- **PR #268** (closed): fix(memory): keep file names, domains and URLs whole in claims (@abhiishek-sharma)
 
 ---
 
@@ -1511,32 +1599,27 @@ are unchanged.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. security): close two Qedix findings — path traversal in dashboard proxy and :: w
+## X. connectors): sync later edits to GitHub issues, PRs and releases
 
 **RULE**:
-When implementing operations in `dashboard/app/api/longmemory/[...path]/route.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in CaviraOSS/LongMemory. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in CaviraOSS/LongMemory. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7bba80c3`: security): close two Qedix findings — path traversal in dashboard proxy and :: wildcard bind. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cbc04eb7`: connectors): sync later edits to GitHub issues, PRs and releases. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `dashboard/app/api/longmemory/[...path]/route.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-// Reject URL-normalized paths that contain dot-segment traversal or suspicious chars.
-// Forward-slash nesting (e.g. /v1/recall) is fine — blocked by proxy_target_allowed.
-function normalized_path_safe(pathname: string): boolean {
-    const stripped = pathname.replace(/^\/+/, '')
-    if (!stripped) return true
-    if (/[\u005c\u0000-\u001f]/.test(stripped)) return false
-    if (stripped.split('/').some((segment) => segment === '.' || segment === '..')) return false
-    return true
-}
+### Fixes
 
-        // Defense in depth: reject after WHATWG URL normalization strips `. / ..` segments.
-        if (!normalized_path_safe(candidate.pathname)) return forbidden(path)
+- GitHub sync stores later changes to an issue, pull request, release or
+  repository. An edited body was reported as unchanged, and a new comment or
+  a changed open issue count failed with "refusing identity or scope change"
+  on every later sync.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1546,7 +1629,7 @@ function normalized_path_safe(pathname: string): boolean {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7bba80c3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cbc04eb7` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

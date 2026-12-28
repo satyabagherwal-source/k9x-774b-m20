@@ -22356,3 +22356,5 @@
 | `CYCLE-20261228-MXGG` | `2026-12-28T07:33:03.328Z` | `NeuralNomadsAI/CodeNomad` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16249` | Yes (`0918594b...`) |
 | `CYCLE-20261228-N1KC` | `2026-12-28T07:33:08.652Z` | `TableProApp/TablePro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16250` | Yes (`14092792...`) |
 | `CYCLE-20261228-N6Q7` | `2026-12-28T07:33:15.343Z` | `infiniflow/infinity` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16251` | Yes (`f1783afc...`) |
+| `CYCLE-20261228-BJEL` | `2026-12-28T07:52:11.517Z` | `CaviraOSS/LongMemory` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md` | Yes (`2a372cb1...`) |
+| `CYCLE-20261228-BUY0` | `2026-12-28T07:52:26.472Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16252` | Yes (`6c875a37...`) |

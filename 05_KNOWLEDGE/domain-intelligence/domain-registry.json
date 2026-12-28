@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T07:33:29.866Z",
+  "last_updated": "2026-12-28T07:52:41.047Z",
   "total_records": 4922,
   "domains": {
     "A": {
@@ -10737,8 +10737,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "a13ffefd332e9022e48a6a92b7b4ded923d7621f75d2f83ac91601d1cae83552",
-      "created_at": "2026-12-28T06:06:45.716Z"
+      "content_hash": "fcb1d1c42e0588ef1065c3d8230ed0cc0dcc4728a51755d16a6622a55af8d183",
+      "created_at": "2026-12-28T07:52:41.047Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -18685,8 +18685,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "183bc9844e8264043f65189ecff2bf33b4af5c04a09901f0b75bce863df403ac",
-      "created_at": "2026-12-28T06:49:16.965Z"
+      "content_hash": "725efe9f6edae004df559ad4364b1b166550653008e66a34dc0d4a307d8c74a6",
+      "created_at": "2026-12-28T07:52:27.467Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18745,8 +18745,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "6c1b21ac10b273d6fd40839d9e6712e32de81898639bf4e4b479d9a1fbffadb4",
-      "created_at": "2026-12-28T00:23:45.645Z"
+      "content_hash": "5f7335ad42a8c5332ffe596997c61ac75f8c751ce5884732fac72d8c042c77ba",
+      "created_at": "2026-12-28T07:52:38.379Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -48956,8 +48956,8 @@
       "title": "Technical Construction Intelligence: CaviraOSS/LongMemory Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-caviraoss-longmemory-technical-construction-intelligence-caviraoss-longmemory-co.md",
       "repository": "CaviraOSS/LongMemory",
-      "content_hash": "eb65d79727c4d30692d351842fbc2e17a9b3042c2e49d38064ec909be9f4fe91",
-      "created_at": "2026-12-26T19:18:00.125Z"
+      "content_hash": "16da22c199172b4ce477bb5d8322f10f9a133cb5c091d7d6283b97b7091e5c45",
+      "created_at": "2026-12-28T07:52:12.761Z"
     },
     "domain_intelligence-technical-construction-intelligence-caviraoss-longmemory-learnings-core-invarian": {
       "record_id": "domain_intelligence-technical-construction-intelligence-caviraoss-longmemory-learnings-core-invarian",
@@ -48965,8 +48965,8 @@
       "title": "Technical Construction Intelligence: caviraoss-longmemory-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-caviraoss-longmemory-learnings-technical-construction-intelligence-caviraoss-lon.md",
       "repository": "caviraoss-longmemory-learnings",
-      "content_hash": "88ced0f1b3d99cc7fb9b29002846dd042939ebf6eb58044fcb308e3236736e61",
-      "created_at": "2026-12-26T19:18:11.508Z"
+      "content_hash": "f4301615f0fe37a6522aafd6195f7aba9796165b59abcaddca9eb0f830bb1dd4",
+      "created_at": "2026-12-28T07:52:34.600Z"
     },
     "DOM-H-82FF7827": {
       "record_id": "DOM-H-82FF7827",

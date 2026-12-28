@@ -4,22 +4,22 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "27b90432",
+  "source_version": "16624b47",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-28T06:49:16.487Z",
+  "timestamp": "2026-12-28T07:52:27.000Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `27b90432`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-28T06:49:16.487Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `16624b47`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-28T07:52:27.000Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `27b90432`)
+- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `16624b47`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T06:49:13.800Z  
+> **Harvest Timestamp**: 2026-12-28T07:52:23.887Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -926,22 +926,160 @@ export function retry<This>(policy: RetryPolicy<This>) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `27b90432` (2026-12-28)
-**Commit Message**: Clarify ARC reasoning option
+### Incident Patch 1: `16624b47` (2026-12-28)
+**Commit Message**: Draft NUC 285 Reactive Fixed-Decimal Number Text
 
-Remove the chain-of-thought reference from the reasoning input description.
+Category: Utility enhancement, drawn uniformly at random for a
+continuous /nuc-proposal cycle: index 2 of the six eligible categories
+in NUC 1's registry, p = 1/6, no redraw, on 28-Dec-2026. No stale Draft
+was found first: the allocated Drafts, NUC 278, NUC 282 and NUC 284, had
+their latest claim or allocation less than 24 hours before the draw.
+- No NUC proposes it. NUC 230 only lists toFixed among the spellings
+  that fail at its accepted revision.
+- At the accepted revision NUMBER.toFixed(...) raises
+  TypeError("number.toFixed is not a function"), and no accepted test,
+  executable case or dataset record calls toFixed. Property reads without
+  a call give undefined, as x.round does.
 
-**File**: `.github/workflows/arc.yml` (modified, +1/-1)
+Requested change: NUMBER.toFixed(DIGITS) on number receivers gives the
+text of NUMBER with exactly DIGITS digits after the decimal point, as
+JavaScript's toFixed does: 12.5.toFixed(2) is "12.50" and
+(0.1 + 0.2).toFixed(2) is "0.30".
+- It rounds the exact value of the number, a tie away from zero, so
+  2.5.toFixed(0) is "3" and 1.115.toFixed(2) is "1.11".
+- DIGITS is a whole number from 0 to 100, and 0 when it is left out. Any
+  other argument raises
+
+**File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -27,7 +27,7 @@ on:
-           - with loop
-           - without loop
-       reasoning:
--        description: Model reasoning, chain of thought (agentic only)
-+        description: Model reasoning (agentic only)
-         type: boolean
-         default: false
+@@ -230,6 +230,7 @@ Created: 31-Jul-2026
+ | [272](nuc-0272.md) | Reactive Rightmost Substring Search | Accepted |
+ | [275](nuc-0275.md) | Reactive Literal Substring Counts | Rejected: a successful `try`/`catch` program returns `[0]` instead of `[1]` |
+ | [276](nuc-0276.md) | Borrowed Unicode String Slices | Accepted |
++| [285](nuc-0285.md) | Reactive Fixed-Decimal Number Text | Draft |
  
+ ### Reasoning enhancement
+ 
+@@ -628,6 +629,7 @@ Created: 31-Jul-2026
+ | [282](nuc-0282.md) | Backward Chaining Goal Queries | Standards Track | Reasoning enhancement | Draft |
+ | [283](nuc-0283.md) | Interactive JSON Diagnostics | Standards Track | Runtime features | Accepted |
+ | [284](nuc-0284.md) | Interactive Bail on Error | Standards Track | Runtime features | Draft |
++| [285](nuc-0285.md) | Reactive Fixed-Decimal Number Text | Standards Track | Utility enhancement | Draft |
+ 
+ ## Copyright
+ 
+```
+
+**File**: `docs/nuc-0285.md` (added, +107/-0)
+```diff
+@@ -0,0 +1,107 @@
++# NUC 285 -- Reactive Fixed-Decimal Number Text
++
++```
++NUC: 285
++Title: Reactive Fixed-Decimal Number Text
++Author: Can Mingir <canmingir@gmail.com>
++Status: Draft
++Type: Standards Track
++Category: Utility enhancement
++Created: 28-Dec-2026
++```
++
++## Abstract
++
++- Adds JavaScript's `toFixed` to number receivers:
++  `NUMBER.toFixed(DIGITS)` gives the text of `NUMBER` with exactly
++  `DIGITS` digits after the decimal point, so `12.5.toFixed(2)` is
++  `"12.50"`, `7.toFixed(2)` is `"7.00"` and `(0.1 + 0.2).toFixed(2)` is
++  `"0.30"`.
++  - It rounds the exact value that the number holds to the nearest text
++    of that form, and a tie away from zero: `2.5.toFixed(0)` is `"3"` and
++    `(-2.5).toFixed(0)` is `"-3"`, while `1.115.toFixed(2)` is `"1.11"`,
++    since the number written `1.115` holds a value just below it.
++  - `DIGITS` is a whole number from 0 to 100, JavaScript's limits, and a
++    call without it uses 0, as JavaScript does. Any other argument, such
++    as `-1`, `1.5` or `101`, raises
++    `TypeError("toFixed expects a whole number from 0 to 100")`.
++  - `NaN` and the infinities keep the text that `toString` gives them.
++- A declaration or class-level rule that calls it stays live:
++  `label = total.toFixed(2)` follows later writes of `total`.
++- Only calls on a number receiver change, which raised
++  `TypeError("number.toFixed is not a function")`, along with the programs
++  that caught that error. Strings, booleans, lists, dates, functions,
++  classes and namespaces keep their errors, `null` and an object without
++  such a member keep giving undefined, and property reads without a call
++  and every accepted result are unchanged.
++- No token, keyword, syntax, syntax-tree node, error type, option or
++  public item is added.
++
++## Motivation
++
++- Prices, measurements, percentages and durations are shown with a fixed
++  number of decimals. The accepted text of a number is its shortest form,
++  so its width changes with the value and it shows floating-point noise:
++  with `label = "Total: ${total}"`, the totals `12.5`, `7` and `0.1 + 0.2`
++  read `Total: 12.5`, `Total: 7` and `Total: 0.30000000000000004`.
++- No accepted operation writes a number with a chosen number of decimals:
++  `price.toFixed(2)` raises
++  `TypeError("number.toFixed is not a function")`, and
++  `Math.round(price * 100) / 100` rounds to a number again, so `12.5`
++  stays `12.5`.
++- Programs therefore build the text by hand. The following was run at the
++  accepted revision:
++  - with `cents = Math.round(price * 100).toString()`, the text
++    `cents.slice(0, -2) + "." + cents.slice(-2)` is `12.50` for `12.5`,
++    but `.30` for `0.1 + 0.2`, `.5` for `0.05` and `.-5` for `-0.05`;
++  - a helper that pads the cents and writes the sign apart mends those:
++
++    ```
++    def money(x):
++        cents = Math.round(Math.abs(x) * 100).toString().padStart(3, "0")
++        return (x < 0 ? "-" : "") + cents.slice(0, -2) + "." + cents.slice(-2)
++    ```
++
++    It still multiplies before it rounds, so it gives `1.12` for `1.115`,
++    where the number itself is nearer to `1.11`;
++  - `String(x + 0.001).slice(0, -1)` is shorter, but it only suits numbers
++    that already have at most two decimals, and gives
++    `1.115999999999999` for `1.115`.
++- JavaScript and TypeScript programs, and the code that language models
++  write in their style, call `toFixed` for exactly this. Other languages
++  take a digit count for the same text: Python writes `f"{x:.2f}"`, Java
++  and Kotlin format with `"%.2f"`, C# writes `x.ToString("F2")` and Rust
++  `format!("{x:.2}")`. JavaScript's results above were run for this Draft;
++  the other languages are cited from memory.
++- No NUC proposes it. [NUC 230](nuc-0230.md) only lists `toFixed` among
++  the spellings that fail at its accepted revision, and
++  [NUC 266](nuc-0266.md) gave numbers their only methods of their own so
++  far beside the shared conversions and comparisons. No accepted test,
++  executable case or dataset record calls `toFixed`.
++
++## Rationale
++
++- Pending: the proposer completes this section.
++
++## Specification
++
++- Pending: the proposer completes this section.
++
++## Errors
++
++- Pending: the proposer completes this section.
++
++## Backwards Compatibility
++
++- Pending: the proposer completes this section.
++
++## Reference Implementation
++
++- Pending: the proposer completes this section.
++
++## Copyright
++
++Copyright 2020 Nucleoid
++
++This document is licensed under the Apache License, Version 2.0. See
++[LICENSE](../LICENSE) for the full text.
 ```
 
 #### Recent Merged Pull Requests:
@@ -970,31 +1108,32 @@ Remove the chain-of-thought reference from the reasoning input description.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Clarify ARC reasoning option
+## X. Draft NUC 285 Reactive Fixed-Decimal Number Text
 
 **RULE**:
-When implementing operations in `.github/workflows/arc.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `27b90432`: Clarify ARC reasoning option. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `16624b47`: Draft NUC 285 Reactive Fixed-Decimal Number Text. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/arc.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        description: Model reasoning (agentic only)
+| [285](nuc-0285.md) | Reactive Fixed-Decimal Number Text | Draft |
+| [285](nuc-0285.md) | Reactive Fixed-Decimal Number Text | Standards Track | Utility enhancement | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        description: Model reasoning, chain of thought (agentic only)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `27b90432` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `16624b47` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

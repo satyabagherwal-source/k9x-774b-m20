@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T07:33:30.751Z",
+  "last_updated": "2026-12-28T07:52:41.833Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-12-28T06:06:44.638Z",
+      "processed_at": "2026-12-28T07:52:39.622Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -188,7 +188,7 @@
       "staged_for_review": 1
     },
     "caviraoss-longmemory-learnings.md": {
-      "processed_at": "2026-12-26T19:18:10.479Z",
+      "processed_at": "2026-12-28T07:52:31.528Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -773,7 +773,7 @@
       "staged_for_review": 1
     },
     "nucleoidai-nucleoid-learnings.md": {
-      "processed_at": "2026-12-28T00:23:42.877Z",
+      "processed_at": "2026-12-28T07:52:35.478Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5413,7 +5413,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 14325,
+  "total_dossiers_evaluated": 14328,
   "total_canonical_promoted": 1248,
-  "total_staged_for_review": 10564
+  "total_staged_for_review": 10567
 }
