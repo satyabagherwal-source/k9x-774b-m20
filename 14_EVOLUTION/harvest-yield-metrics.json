@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T22:08:23.123Z",
-  "total_cycles_completed": 21054,
-  "total_learnings_persisted": 21054,
-  "total_rules_promoted": 17658,
+  "last_updated": "2026-12-28T22:25:21.950Z",
+  "total_cycles_completed": 21056,
+  "total_learnings_persisted": 21056,
+  "total_rules_promoted": 17660,
   "history": [
-    {
-      "timestamp": "2026-12-27T19:45:28.278Z",
-      "repository": "prometheus/prometheus",
-      "learningId": "learn-github-prometheus-prometheus",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-27T19:45:34.576Z",
-      "repository": "ClickHouse/ClickHouse",
-      "learningId": "learn-github-clickhouse-clickhouse",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-27T20:02:33.304Z",
       "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-28T22:08:23.123Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T22:25:14.302Z",
+      "repository": "octodns/octodns",
+      "learningId": "learn-github-octodns-octodns",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T22:25:21.950Z",
+      "repository": "Bitterbot-AI/bitterbot-desktop",
+      "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

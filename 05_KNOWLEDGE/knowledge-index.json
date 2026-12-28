@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-28T22:08:36.254Z",
+  "last_updated": "2026-12-28T22:25:36.033Z",
   "total_verified_learnings": 9435,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42108,
+  "total_items": 42113,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112071,9 +112071,9 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "7e8ba6757c644a3f1e243e6da066314ff1c39b08fe1ea8653b98219b5377a3a4",
+      "content_hash": "004f8ad490f56061cc808e57c917e1c4604bac41ce860aaa0973a2c7ba30ca54",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T21:50:55.207Z"
+      "persisted_at": "2026-12-28T22:25:35.230Z"
     },
     "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona",
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "4280c304caad1a74a8bdd2d099e1a5268f208ab8f77e34799a5d937339917b24",
+      "content_hash": "f81d902ed29bee7022a30bd2af5cdfc5a3673af219af73693fb3926d6a547767",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T21:50:55.650Z"
+      "persisted_at": "2026-12-28T22:25:35.658Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "6375fb950a86f2a7e70664f16c050dfad23c60b6694c20e3c944b005c7c31db9",
+      "content_hash": "1bef0cc7588fbe5fc1bb6b9344a64919168e75557d8d7e7a7e0dbec1f76a67d9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T21:50:56.037Z"
+      "persisted_at": "2026-12-28T22:25:36.033Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -222926,8 +222926,8 @@
       "slug": "bitterbot-ai-bitterbot-desktop",
       "platform": "github",
       "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-      "source_version": "254da61b",
-      "content_hash": "c4b103c4deb7b2c9013715955a3453069c1b1932acb39fa89e4140f0e54e82f0",
+      "source_version": "24680b0f",
+      "content_hash": "9cf7965f70535fd8ff19d9c5ea470d587c5d0adf8d2aef07521a979a3fd49c9e",
       "dossier_path": "07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
       "promoted_rules": [
@@ -223125,6 +223125,11 @@
           "number": 16176,
           "title": "move built-in defaults off retired gpt-5-mini and claude-sonnet-4-5",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16330,
+          "title": "update lockfile to patched rustls, quinn, tokio and related crate",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223132,7 +223137,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T21:16:31.008Z",
+      "verified_at": "2026-12-28T22:25:21.332Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223183,13 +223188,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-bitterbot-ai-bitterbot-desktop",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/bitterbot-ai-bitterbot-desktop-verification-protocol-empirical-defect-shield-for.md",
-      "title": "Verification Protocol: Empirical Defect Shield for Bitterbot-AI/bitterbot-desktop",
-      "repository": "Bitterbot-AI/bitterbot-desktop",
-      "source_version": "254da61b",
-      "content_hash": "771ab326631bf876dc3fcd7d89f20e1e4e055acd7b604a0b3ac3506510c36e86",
+      "relative_path": "08_VERIFICATION/bitterbot-ai-bitterbot-desktop-learnings-verification-protocol-empirical-defect-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for bitterbot-ai-bitterbot-desktop-learnings",
+      "repository": "bitterbot-ai-bitterbot-desktop-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1a116e7ffc0afc337eeee6457607dfde3bab6120c57565537e803b5968cadcad",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T21:16:32.612Z"
+      "persisted_at": "2026-12-28T22:25:32.218Z"
     },
     "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants",
@@ -256852,10 +256857,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "source_version": "254da61b",
-      "content_hash": "da3dc75dd238de693cf596717080333a58a620701cc69fccfdb9825a412d7594",
+      "source_version": "24680b0f",
+      "content_hash": "ad4e6cb8959a6d662da321428c37f15b78cd342581d216e9e86523573ff96f82",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T21:16:32.213Z"
+      "persisted_at": "2026-12-28T22:25:22.996Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -302414,9 +302419,9 @@
       "title": "Architecture Intelligence: bitterbot-ai-bitterbot-desktop-learnings Core Invariants",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
       "source_version": "HEAD",
-      "content_hash": "2200fdb21f198a4e618bea97b2b1410a2914e9ff226a75b075417991eb97c257",
+      "content_hash": "f6d5cddd243540f68779dd4bac40ab9ccb8104f144796f1fe904d9d037d3d0e6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-27T17:42:59.681Z"
+      "persisted_at": "2026-12-28T22:25:31.788Z"
     },
     "learn-huggingface-lodestones-kromoss": {
       "learning_id": "learn-huggingface-lodestones-kromoss",
@@ -321124,8 +321129,8 @@
       "slug": "octodns-octodns",
       "platform": "github",
       "source_url": "https://github.com/octodns/octodns",
-      "source_version": "f4000541",
-      "content_hash": "e73176d490ea0b785cea4b497e3457e52294459ee379cccec92054d850cacc4e",
+      "source_version": "01ec548b",
+      "content_hash": "6c42cc642bd54fbb9e1db13408395bfcd8b6f8f2d2bbe7066f4c7c3dc20b71db",
       "dossier_path": "07_PROJECT_LEARNING/octodns-octodns-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/octodns-octodns-learnings.md",
       "promoted_rules": [
@@ -321173,6 +321178,11 @@
           "number": 16146,
           "title": "Empirical Invariant Guard in 502ecdc1b83849dea24ba2295c131efc.md",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16329,
+          "title": "Empirical Invariant Guard in 5716bb8b4a83463a8124d513de8000f2.md",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -321180,7 +321190,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T10:40:53.871Z",
+      "verified_at": "2026-12-28T22:25:13.682Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -321222,10 +321232,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-octodns-octodns-technical-construction-intelligence-octodns-octodns-core-invaria.md",
       "title": "Technical Construction Intelligence: octodns/octodns Core Invariants",
       "repository": "octodns/octodns",
-      "source_version": "f4000541",
-      "content_hash": "c0da721591aa0799ff7af0b59cb77fcdce096a76906ac8a38082f1c5814e110a",
+      "source_version": "01ec548b",
+      "content_hash": "f359366292c22527c55af6755c4c8fb24f2e8191f484de57e6fb02915191cfc1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-27T10:40:55.457Z"
+      "persisted_at": "2026-12-28T22:25:15.400Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-octodns-octodns": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-octodns-octodns",
@@ -321234,10 +321244,10 @@
       "relative_path": "08_VERIFICATION/octodns-octodns-verification-protocol-empirical-defect-shield-for-octodns-octodn.md",
       "title": "Verification Protocol: Empirical Defect Shield for octodns/octodns",
       "repository": "octodns/octodns",
-      "source_version": "f4000541",
-      "content_hash": "7acb979f2b4301d755217bcbd2b81b537743476e6aa7edcd27ee926d3c67219b",
+      "source_version": "01ec548b",
+      "content_hash": "b69e0b162ca6ccb8f38ee0a7e6e232fb2d10ec2c7bf9ac110506ffd9f2fb35d4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T10:40:55.922Z"
+      "persisted_at": "2026-12-28T22:25:15.848Z"
     },
     "rule-9313": {
       "learning_id": "rule-9313",
@@ -330257,9 +330267,9 @@
       "title": "Technical Construction Intelligence: octodns-octodns-learnings Core Invariants",
       "repository": "octodns-octodns-learnings",
       "source_version": "HEAD",
-      "content_hash": "3dcb6eb0a5682ae8315aa38bc31b8d6eb0837e95c17344fb22aefcb67fa49b9d",
+      "content_hash": "fadcd36098510f930077210bfa0c2b8fb1ec6c40309109608fc4d5d1d11a8e2c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-27T10:41:05.426Z"
+      "persisted_at": "2026-12-28T22:25:29.034Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-octodns-octodns-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-octodns-octodns-learnings",
@@ -330269,9 +330279,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for octodns-octodns-learnings",
       "repository": "octodns-octodns-learnings",
       "source_version": "HEAD",
-      "content_hash": "35b63200537acb82d10b8a9525be2d6862011903bfc2b8d6b9c34e74eda83ef8",
+      "content_hash": "de82ba1d900ed3b1e010bdb75f1e78a20072f1fd91ef393a3a201d0ddfc184cc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T10:41:05.880Z"
+      "persisted_at": "2026-12-28T22:25:29.469Z"
     },
     "domain_intelligence-quality-verification-intelligence-aleo-labs-protocol-snarkos-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-aleo-labs-protocol-snarkos-core-invariants",
@@ -588587,13 +588597,13 @@
       "item_id": "candidate_directive-daemon-build-watcher-index-requests-from-file-changes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-A50N-daemon-build-watcher-index-requests-from-file-changes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-IPZR-daemon-build-watcher-index-requests-from-file-changes.md",
       "title": "daemon): build watcher index requests from file changes",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "732daebeee7aae2f57ebe5474b07414b3492866480c82ad75ffc2ab877f37807",
+      "content_hash": "ef7a17df2514edddc7859c8cd71266c13c73125cd9af0b43d3743b9582e9f907",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T21:50:54.697Z"
+      "persisted_at": "2026-12-28T22:25:34.745Z"
     },
     "candidate_directive-deps-require-volcengine-python-sdk-5-0-65-for-ark": {
       "item_id": "candidate_directive-deps-require-volcengine-python-sdk-5-0-65-for-ark",
@@ -593666,6 +593676,70 @@
       "content_hash": "f2725fb6f0a85c1c5b78006987d387afee0c057d3e604a949bb2fe16c750a350",
       "domain_letter": "H",
       "persisted_at": "2026-12-28T22:08:35.330Z"
+    },
+    "rule-16329": {
+      "learning_id": "rule-16329",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16329,
+      "title": "Empirical Invariant Guard in 5716bb8b4a83463a8124d513de8000f2.md",
+      "source_url": "https://github.com/octodns/octodns",
+      "source_version": "01ec548b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T22:25:13.682Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-5716bb8b4a83463a8124d513de8000f2-md": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-5716bb8b4a83463a8124d513de8000f2-md",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IL7P-empirical-invariant-guard-in-5716bb8b4a83463a8124d513de8000f2-md.md",
+      "title": "Empirical Invariant Guard in 5716bb8b4a83463a8124d513de8000f2.md",
+      "repository": "octodns-octodns-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ddf20fd2f8eba780f90430206281db5aacea1b5a0a8eb65cb0decc6cee7c88d0",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-28T22:25:28.550Z"
+    },
+    "rule-16330": {
+      "learning_id": "rule-16330",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16330,
+      "title": "update lockfile to patched rustls, quinn, tokio and related crate",
+      "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
+      "source_version": "24680b0f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T22:25:21.332Z"
+    },
+    "candidate_directive-update-lockfile-to-patched-rustls-quinn-tokio-and-related-crate": {
+      "item_id": "candidate_directive-update-lockfile-to-patched-rustls-quinn-tokio-and-related-crate",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IGJY-update-lockfile-to-patched-rustls-quinn-tokio-and-related-crate.md",
+      "title": "update lockfile to patched rustls, quinn, tokio and related crate",
+      "repository": "Bitterbot-AI/bitterbot-desktop",
+      "source_version": "24680b0f",
+      "content_hash": "fcbb7085cfd9704c2b010159bc898a43ceb8dda066363bd0f605ada3e7fa22d4",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-28T22:25:22.512Z"
+    },
+    "candidate_directive-orchestrator-update-lockfile-to-patched-rustls-quinn-tokio-and-related-crate": {
+      "item_id": "candidate_directive-orchestrator-update-lockfile-to-patched-rustls-quinn-tokio-and-related-crate",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-INBF-orchestrator-update-lockfile-to-patched-rustls-quinn-tokio-and-related-crate.md",
+      "title": "orchestrator): update lockfile to patched rustls, quinn, tokio and related crate",
+      "repository": "bitterbot-ai-bitterbot-desktop-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b0b206d57d0f9a3e11b995c187516d8b5178d5a34b63a32aa9ad350f00c17283",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-28T22:25:31.276Z"
     }
   },
   "ai-builder-brain": {

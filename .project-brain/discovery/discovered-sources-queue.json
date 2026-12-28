@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-28T22:08:32.225Z",
+  "updated_at": "2026-12-28T22:25:27.706Z",
   "stats": {
-    "total_discovered": 23655,
-    "approved_pending_harvest": 22501,
+    "total_discovered": 23657,
+    "approved_pending_harvest": 22503,
     "harvested_count": 0,
     "rejected_count": 1154,
     "category_distribution": {
       "COMMUNITY_AND_EXPERT": 22467,
       "OFFICIAL_DOCUMENTATION": 697,
-      "STANDARDS_AND_SPECIFICATIONS": 269,
+      "STANDARDS_AND_SPECIFICATIONS": 271,
       "ENGINEERING_BLOGS": 16,
       "SECURITY_ADVISORIES": 182,
       "LEGAL_AND_REGULATORY": 6,
@@ -512364,6 +512364,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crawlcove-crawlcove-hreflang-checker-learnings.md",
         "fileName": "crawlcove-crawlcove-hreflang-checker-learnings.md"
+      }
+    },
+    "SRC-2960E9A680EB": {
+      "id": "SRC-2960E9A680EB",
+      "url": "https://www.rfc-editor.org/rfc/rfc4255",
+      "title": "IETF RFC 4255",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T22:25:27.403Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/octodns-octodns-learnings.md",
+        "fileName": "octodns-octodns-learnings.md"
+      }
+    },
+    "SRC-12C12B75FD28": {
+      "id": "SRC-12C12B75FD28",
+      "url": "https://www.rfc-editor.org/rfc/rfc7553",
+      "title": "IETF RFC 7553",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T22:25:27.706Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/octodns-octodns-learnings.md",
+        "fileName": "octodns-octodns-learnings.md"
       }
     }
   }

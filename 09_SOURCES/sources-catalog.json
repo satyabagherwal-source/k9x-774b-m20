@@ -2303,10 +2303,10 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "sourceVersion": "254da61b",
+    "sourceVersion": "24680b0f",
     "license": "MIT",
-    "contentHash": "c4b103c4deb7b2c9013715955a3453069c1b1932acb39fa89e4140f0e54e82f0",
-    "lastHarvestedAt": "2026-12-28T21:16:31.456Z",
+    "contentHash": "9cf7965f70535fd8ff19d9c5ea470d587c5d0adf8d2aef07521a979a3fd49c9e",
+    "lastHarvestedAt": "2026-12-28T22:25:21.942Z",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop"
   },
   "adobe-react-spectrum": {
@@ -5463,10 +5463,10 @@
     "repository": "octodns/octodns",
     "platform": "github",
     "sourceUrl": "https://github.com/octodns/octodns",
-    "sourceVersion": "f4000541",
+    "sourceVersion": "01ec548b",
     "license": "MIT",
-    "contentHash": "e73176d490ea0b785cea4b497e3457e52294459ee379cccec92054d850cacc4e",
-    "lastHarvestedAt": "2026-12-27T10:40:54.489Z",
+    "contentHash": "6c42cc642bd54fbb9e1db13408395bfcd8b6f8f2d2bbe7066f4c7c3dc20b71db",
+    "lastHarvestedAt": "2026-12-28T22:25:14.293Z",
     "learningId": "learn-github-octodns-octodns"
   },
   "netflix-dynomite": {

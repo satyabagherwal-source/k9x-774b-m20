@@ -22480,3 +22480,5 @@ Every entry in this ledger must capture:
 | `learn-github-crawlcove-hreflang-checker` | `https://github.com/CrawlCove/crawlcove-hreflang-checker` | `e3e3b5c2` | Multi-dimensional audit evidence | 2026-12-28T22:08:09.981Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `d237a89c` | Multi-dimensional audit evidence | 2026-12-28T22:08:20.020Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `42ac5df9` | Multi-dimensional audit evidence | 2026-12-28T22:08:23.115Z |
+| `learn-github-octodns-octodns` | `https://github.com/octodns/octodns` | `01ec548b` | Multi-dimensional audit evidence | 2026-12-28T22:25:14.293Z |
+| `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `24680b0f` | Multi-dimensional audit evidence | 2026-12-28T22:25:21.942Z |

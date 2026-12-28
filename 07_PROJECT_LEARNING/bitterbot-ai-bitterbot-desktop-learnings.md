@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source**: github ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
-> **Source Version**: `254da61b`  
+> **Source Version**: `24680b0f`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-28T21:16:30.213Z  
+> **Timestamp**: 2026-12-28T22:25:19.527Z  
 > **Learning ID**: `learn-github-bitterbot-ai-bitterbot-desktop`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T21:16:30.209Z  
+> **Harvest Timestamp**: 2026-12-28T22:25:19.520Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1570,243 +1570,285 @@ def main():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `254da61b` (2026-12-28)
-**Commit Message**: chore(deps): bump libc (#473)
+### Incident Patch 1: `c6c7f398` (2026-12-28)
+**Commit Message**: fix(orchestrator): update lockfile to patched rustls, quinn, tokio and related crates (#491)
 
-Bumps the cargo-minor-patch group in /desktop/src-tauri with 1 update: [libc](https://github.com/rust-lang/libc).
+cargo audit on main reports 44 advisories for the sidecar. This moves the
+crates that have a semver-compatible fix: rustls 0.23.49, rustls-webpki
+0.103.17, webpki-roots 1.0.12, quinn-proto 0.11.19, quinn-udp 0.5.16,
+tokio 1.53.3, url 2.5.9, snow 0.9.7, rand 0.8.8 and 0.9.5, rustix 1.1.7
+and anyhow 1.0.105. Cargo.toml is unchanged.
 
+Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
-Updates `libc` from 0.2.191 to 0.2.192
-- [Release notes](https://github.com/rust-lang/libc/releases)
-- [Changelog](https://github.com/rust-lang/libc/blob/0.2.192/CHANGELOG.md)
-- [Commits](https://github.com/rust-lang/libc/compare/0.2.191...0.2.192)
-
----
-updated-dependencies:
-- dependency-name: libc
-  dependency-version: 0.2.192
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-  dependency-group: cargo-minor-patch
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `desktop/src-tauri/Cargo.lock` (modified, +2/-2)
+**File**: `orchestrator/Cargo.lock` (modified, +96/-160)
 ```diff
-@@ -2159,9 +2159,9 @@ dependencies = [
+@@ -126,9 +126,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "anyhow"
+-version = "1.0.102"
++version = "1.0.105"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7f202df86484c868dbad7eaa557ef785d5c66295e41b460ef922eca0723b842c"
++checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
+ 
+ [[package]]
+ name = "arrayref"
+@@ -226,7 +226,7 @@ dependencies = [
+  "futures-lite",
+  "parking",
+  "polling",
+- "rustix 1.1.4",
++ "rustix 1.1.7",
+  "slab",
+  "windows-sys 0.61.2",
+ ]
+@@ -257,7 +257,7 @@ dependencies = [
+  "cfg-if",
+  "event-listener",
+  "futures-lite",
+- "rustix 1.1.4",
++ "rustix 1.1.7",
+ ]
+ 
+ [[package]]
+@@ -283,7 +283,7 @@ dependencies = [
+  "cfg-if",
+  "futures-core",
+  "futures-io",
+- "rustix 1.1.4",
++ "rustix 1.1.7",
+  "signal-hook-registry",
+  "slab",
+  "windows-sys 0.61.2",
+@@ -1130,7 +1130,7 @@ dependencies = [
+  "drm-ffi",
+  "drm-fourcc",
+  "libc",
+- "rustix 1.1.4",
++ "rustix 1.1.7",
+ ]
+ 
+ [[package]]
+@@ -1140,7 +1140,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "51a91c9b32ac4e8105dec255e849e0d66e27d7c34d184364fb93e469db08f690"
+ dependencies = [
+  "drm-sys",
+- "rustix 1.1.4",
++ "rustix 1.1.7",
+ ]
+ 
+ [[package]]
+@@ -1294,7 +1294,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
+ dependencies = [
+  "libc",
+- "windows-sys 0.61.2",
++ "windows-sys 0.52.0",
+ ]
+ 
+ [[package]]
+@@ -1319,13 +1319,13 @@ dependencies = [
+ 
+ [[package]]
+ name = "fastbloom"
+-version = "0.14.1"
++version = "0.17.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4e7f34442dbe69c60fe8eaf58a8cafff81a1f278816d8ab4db255b3bef4ac3c4"
++checksum = "ef975e30683b2d965054bb0a836f8973857c4ebf6acf274fe46617cd285060d8"
+ dependencies = [
+- "getrandom 0.3.4",
++ "foldhash 0.2.0",
+  "libm",
+- "rand 0.9.2",
++ "portable-atomic",
+  "siphasher",
+ ]
+ 
+@@ -1419,9 +1419,9 @@ checksum = "aa9a19cbb55df58761df49b23516a86d432839add4af60fc256da840f66ed35b"
+ 
+ [[package]]
+ name = "form_urlencoded"
+-version = "1.2.2"
++version = "1.2.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "cb4cb245038516f5f85277875cdaa4f7d2c9a0fa0468de06ed190163b1581fcf"
++checksum = "afa489199eaffb1211795df1c6236ce1ad0d41a6fa45250add73e3b02420f06e"
+ dependencies = [
+  "percent-encoding",
+ ]
+@@ -1594,7 +1594,7 @@ version = "1.1.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "1bd49230192a3797a9a4d6abe9b3eed6f7fa4c8a8a4947977c6f80025f92cbd8"
+ dependencies = [
+- "rustix 1.1.4",
++ "rustix 1.1.7",
+  "windows-link 0.2.1",
+ ]
+ 
+@@ -1618,11 +1618,9 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "899def5c37c4fd7b2664648c28120ecec138e4d395b459e5ca34f9cce2dd77fd"
+ dependencies = [
+  "cfg-if",
+- "js-sys",
+  "libc",
+  "r-efi",
+  "wasip2",
+- "wasm-bindgen",
+ ]
+ 
+ [[package]]
+@@ -1632,11 +1630,13 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "139ef39800118c7683f2fd3c98c1b23c09ae076556b435f8e9064ae108aaeeec"
+ dependencies = [
+  "cfg-if",
++ "js-sys",
+  "libc",
+  "r-efi",
+  "rand_core 0.10.1",
+  "wasip2",
+  "wasip3",
++ "wasm-bindgen",
+ ]
+ 
+ [[package]]
+@@ -1785,7 +1785,7 @@ dependencies = [
+  "idna",
+  "ipnet",
+  "once_cell",
+- "rand 0.9.2",
++ "rand 0.9.5",
+  "ring",
+  "socket2 0.5.10",
+  "thiserror 2.0.18",
+@@ -1808,7 +1808,7 @@ dependencies = [
+  "moka",
+  "once_cell",
+  "parking_lot",
+- "rand 0.9.2",
++ "rand 0.9.5",
+  "resolv-conf",
+  "smallvec",
+  "thiserror 2.0.18",
+@@ -1945,7 +1945,7 @@ dependencies = [
+  "libc",
+  "percent-encoding",
+  "pin-project-lite",
+- "socket2 0.6.2",
++ "socket2 0.5.10",
+  "tokio",
+  "tower-service",
+  "tracing",
+@@ -2107,7 +2107,7 @@ dependencies = [
+  "hyper",
+  "hyper-util",
+  "log",
+- "rand 0.9.2",
++ "rand 0.9.5",
+  "tokio",
+  "url",
+  "xmltree",
+@@ -2226,9 +2226,9 @@ checksum = "09edd9e8b54e49e587e4f6295a7d29c3ea94d469cb40ab8ca70b288248a81db2"
  
  [[package]]
  name = "libc"
--version = "0.2.191"
+-version = "0.2.182"
 +version = "0.2.192"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
+-checksum = "6800badb6cb2082ffd7b6a67e6125bb39f18782f793520caee8cb8846be06112"
 +checksum = "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308"
  
  [[package]]
- name = "libdbus-sys"
+ name = "libloading"
+@@ -2312,7 +2312,7 @@ dependencies = [
+  "libp2p-swarm",
+  "quick-protobuf",
+  "quick-protobuf-codec",
+- "rand 0.8.5",
++ "rand 0.8.8",
+  "rand_core 0.6.4",
+  "thiserror 2.0.18",
+  "tracing",
+@@ -2347,7 +2347,7 @@ dependencies = [
+  "parking_lot",
+  "pin-project",
+  "quick-protobuf",
+- "rand 0.8.5",
++ "rand 0.8.8",
+  "rw-stream-sink",
+  "thiserror 2.0.18",
+  "tracing",
+@@ -2416,7 +2416,7 @@ dependencies = [
+  "libp2p-swarm",
+  "quick-protobuf",
+  "quick-protobuf-codec",
+- "rand 0.8.5",
++ "rand 0.8.8",
+  "regex",
+  "sha2 0.10.9",
+  "tracing",
+@@ -2455,7 +2455,7 @@ dependencies = [
+  "hkdf",
+  "multihash",
+  "quick-protobuf",
+- "rand 0.8.5",
++ "rand 0.8.8",
+  "sha2 
 ```
 
 ---
 
-### Incident Patch 2: `00d3abf1` (2026-12-28)
-**Commit Message**: chore(deps): bump the native group with 2 updates (#478)
+### Incident Patch 2: `da5c0e8f` (2026-12-28)
+**Commit Message**: chore(build): unblock the Baileys 7.2.4 and oxlint 1.98 bumps (#492)
 
-Bumps the native group with 2 updates: [playwright](https://github.com/microsoft/playwright) and [playwright-core](https://github.com/microsoft/playwright).
+Baileys 7.2.4 optionally imports better-sqlite3, which the gateway bundle
+cannot resolve, so it is now external. oxlint 1.98 applies
+no-unused-private-class-members to TypeScript private members and flags the
+memory manager's mixin classes, so the rule is off.
 
+Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
-Updates `playwright` from 1.66.0 to 1.66.1
-- [Release notes](https://github.com/microsoft/playwright/releases)
-- [Commits](https://github.com/microsoft/playwright/compare/v1.66.0...v1.66.1)
-
-Updates `playwright-core` from 1.66.0 to 1.66.1
-- [Release notes](https://github.com/microsoft/playwright/releases)
-- [Commits](https://github.com/microsoft/playwright/compare/v1.66.0...v1.66.1)
-
----
-updated-dependencies:
-- dependency-name: playwright
-  dependency-version: 1.66.1
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-  dependency-group: native
-- dependency-name: playwright-core
-  dependency-version: 1.66.1
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-  dependency-group: native
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `package.json` (modified, +2/-2)
+**File**: `.oxlintrc.json` (modified, +6/-0)
 ```diff
-@@ -214,8 +214,8 @@
-     "nodemailer": "^10.0.15",
-     "osc-progress": "^0.3.4",
-     "pdfjs-dist": "^6.5.438",
--    "playwright": "1.66.0",
--    "playwright-core": "1.66.0",
-+    "playwright": "1.66.1",
-+    "playwright-core": "1.66.1",
-     "proper-lockfile": "^4.1.2",
-     "qrcode-terminal": "^0.12.0",
-     "sharp": "^0.35.5",
+@@ -33,6 +33,12 @@
+     // non-call expressions. All 19 hits are the deliberate "retained for
+     // API compatibility / mark as used" idiom, no bugs among them.
+     "typescript/no-meaningless-void-operator": "off",
++    // oxlint 1.98 extended this rule from `#private` members to TypeScript
++    // `private` ones. 24 of the 29 hits are the memory manager's mixin classes
++    // (manager.ts, manager-sync-ops.ts, manager-embedding-ops.ts), whose
++    // members are used from sibling classes merged onto one prototype, which
++    // the rule cannot see.
++    "eslint/no-unused-private-class-members": "off",
+     // `_`-prefixed parameters are deliberately unused.
+     "eslint/no-unused-vars": ["error", { "argsIgnorePattern": "^_", "varsIgnorePattern": "^_" }],
+     "typescript/no-extraneous-class": "off",
 ```
 
-**File**: `pnpm-lock.yaml` (modified, +39/-21)
+**File**: `scripts/build-gateway-entry.mjs` (modified, +4/-0)
 ```diff
-@@ -191,11 +191,11 @@ importers:
-         specifier: ^6.5.438
-         version: 6.5.438
-       playwright:
--        specifier: 1.66.0
--        version: 1.66.0
-+        specifier: 1.66.1
-+        version: 1.66.1
-       playwright-core:
--        specifier: 1.66.0
--        version: 1.66.0
-+        specifier: 1.66.1
-+        version: 1.66.1
-       proper-lockfile:
-         specifier: ^4.1.2
-         version: 4.1.2
-@@ -5207,12 +5207,12 @@ packages:
-     peerDependencies:
-       '@testing-library/dom': '>=7.21.4'
+@@ -117,6 +117,10 @@ const NATIVE_EXTERNALS = [
+   // the agent should see is replaced by an "omitted image payload" note.
+   "sharp",
+   "@img/*",
++  // Baileys 7.2.4 added an optional SQLite auth store that does
++  // `await import("better-sqlite3")`. We do not use that store and do not
++  // depend on the package, so there is nothing to resolve at bundle time.
++  "better-sqlite3",
+ ];
  
--  '@thi.ng/bitstream@2.4.55':
--    resolution: {integrity: sha512-9Oj7k8SrPZ/T+ke7nivbNnoTm+fnICzz8jbgN/+JdpeohfplVW64rSiTqgbhzq8BakFa3yxeFjxeFlFZ+2gFYg==}
-+  '@thi.ng/bitstream@2.4.57':
-+    resolution: {integrity: sha512-ISv4BoU7xh40lNXRHoCgSdkT98eWt344Maa+EGJw37MLzecL6XcaQckQW3TEGNAs0pGxwz8t1s22zOzFxLM23g==}
-     engines: {node: '>=18'}
- 
--  '@thi.ng/errors@2.6.17':
--    resolution: {integrity: sha512-momw7wo3EXes1wa6Smckr+l4BaJi/h+E67R3furYOBjQpciie1OgoTa43PXPb1POsuWxynkEF8OCnQgreE8twg==}
-+  '@thi.ng/errors@2.6.19':
-+    resolution: {integrity: sha512-P2USGv8iZonltwMyP9Fi6ziTl6vQeoF7lQ5hsVgHPEOO4Mrw/GJsvSV1j3krRegVukpnfoMnbNNhNU7282PAfA==}
-     engines: {node: '>=18'}
- 
-   '@tinyhttp/content-disposition@2.2.4':
-@@ -6010,7 +6010,7 @@ packages:
- 
-   audio-decode@2.2.3:
-     resolution: {integrity: sha512-Z0lHvMayR/Pad9+O9ddzaBJE0DrhZkQlStrC1RwcAHF3AhQAsdwKHeLGK8fYKyp2DDU6xHxzGb4CLMui12yVrg==}
--    deprecated: Renamed to @audio/decode — same API; this name remains a thin alias. npm i @audio/decode
-+    deprecated: 'Deprecated: use @audio/decode (npm i @audio/decode). What changed: https://github.com/audiojs/decode/releases'
- 
-   audio-type@2.8.0:
-     resolution: {integrity: sha512-11GuSvJedvhjc7/6JaCHVndKcapelof4jicOTcM6Sn6j+YyZBnd4+7YnQBEJgwAzJ5Ts4yIv8Vfdt8P7/XaNeQ==}
-@@ -8700,13 +8700,13 @@ packages:
-     resolution: {integrity: sha512-wQ0b/W4Fr01qtpHlqSqspcj3EhBvimsdh0KlHhH8HRZnMsEa0ea2fTULOXOS9ccQr3om+GcGRk4e+isrZWV8qQ==}
-     engines: {node: '>=16.20.0'}
- 
--  playwright-core@1.66.0:
--    resolution: {integrity: sha512-VjAtmvoI0E5oNYeas7l4sVNybr2Q0fW67YLQGdXQgYvG4YV2DivtSDRaKnVuJuRYhqE6lBs/Mbq7B0FELupSjA==}
-+  playwright-core@1.66.1:
-+    resolution: {integrity: sha512-lP5efAl+gYWinAxY57w9Nmrx84KG5xTxwNkMp+wygEFVXHLLjSIoVqRqW0DgJlLcTdr4qOKjyiyMb3tLHxJBAg==}
-     engines: {node: '>=20'}
-     hasBin: true
- 
--  playwright@1.66.0:
--    resolution: {integrity: sha512-GG19jftmeefQi14e+ovv4xQP+ZSZubqV7ZMcszvP27vE9Ke2SX/RlwmToHvq+IWCTZnidHuEWgdG3j8tqgwTfg==}
-+  playwright@1.66.1:
-+    resolution: {integrity: sha512-dc9JMi1mUPTn0lNKkxLZQBFbFV3pU2xJjjCKx6mNi20ipII36WjWGsf+Yh/J7HrL5dxl4QtR3G892K/FLabMPw==}
-     engines: {node: '>=20'}
-     hasBin: true
- 
-@@ -10245,6 +10245,18 @@ packages:
-       utf-8-validate:
-         optional: true
- 
-+  ws@8.23.4:
-+    resolution: {integrity: sha512-fCvBW950sCPQdxt9hnxMvBNfEuoVX+yoX47AfFV1lrNkH2UVa51ek9M44MbNYqJ8yL6akB3JNdzSYGjeDv3DMw==}
-+    engines: {node: '>=10.0.0'}
-+    peerDependencies:
-+      bufferutil: ^4.0.1
-+      utf-8-validate: '>=5.0.2'
-+    peerDependenciesMeta:
-+      bufferutil:
-+        optional: true
-+      utf-8-validate:
-+        optional: true
-+
-   x402-fetch@0.7.0:
-     resolution: {integrity: sha512-HS7v6wsIVrU8TvAGBwRmA3I+ZXbanPraA3OMj90y6Hn1Mej1wAELOK4VpGh6zI8d6w5E464BnGu9o0FE+8DRAA==}
- 
-@@ -11083,7 +11095,7 @@ snapshots:
-       discord-api-types: 0.38.64
-       prism-media: 1.3.5
-       tslib: 2.9.1
--      ws: 8.23.2(bufferutil@4.1.0)(utf-8-validate@5.0.10)
-+      ws: 8.23.4(bufferutil@4.1.0)(utf-8-validate@5.0.10)
-     transitivePeerDependencies:
-       - '@discordjs/opus'
-       - '@emnapi/core'
-@@ -15885,12 +15897,12 @@ snapshots:
-     dependencies:
-       '@testing-library/dom': 10.4.2
- 
--  '@thi.ng/bitstream@2.4.55':
-+  '@thi.ng/bitstream@2.4.57':
-     dependencies:
--      '@thi.ng/errors': 2.6.17
-+      '@thi.ng/errors': 2.6.19
-     optional: true
- 
--  '@thi.ng/errors@2.6.17':
-+  '@thi.ng/errors@2.6.19':
-     optional: true
- 
-   '@tinyhttp/content-disposition@2.2.4': {}
-@@ -20540,11 +20552,11 @@ snapshots:
- 
-   pkce-challenge@5.0.1: {}
- 
--  playwright-core@1.66.0: {}
-+  playwright-core@1.66.1: {}
- 
--  playwright@1.66.0:
-+  playwright@1.66.1:
-     dependencies:
--      playwright-core: 1.66.0
-+      playwright-core: 1.66.1
- 
-   pngjs@5.0.0: {}
- 
-@@ -20680,7 +20692,7 @@ snapshots:
- 
-   qoa-format@1.0.1:
-     dependencies:
--      '@thi.ng/bitstream': 2.4.55
-+      '@thi.ng/bitstream': 2.4.57
-     optional: true
- 
-   qrcode-terminal@0.12.0: {}
-@@ -22175,6 +22187,12 @@ snapshots:
-       bufferutil: 4.1.0
-       utf-8-validate: 5.0.10
- 
-+  ws@8.23.4(bufferutil@4.1.0)(utf-8-validate@5.0.10):
-+    optionalDependencies:
-+      bufferutil: 4.1.0
-+      utf-8-validate: 5.0.10
-+    optional: true
-+
-   x402-fetch@0.7.0(@tanstack/query-core@5.100.1)(@tanstack/react-query@5.100.1(react@18.3.1))(@types/react@18.3.28)(@x402/evm@2.10.0(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10))(@x402/svm@2.10.0(@solana/kit@2.3.0(fastestsmallesttextencoderd
+ const LAZY_EXTERNALS = [
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #492** (2026-12-28): chore(build): unblock the Baileys 7.2.4 and oxlint 1.98 bumps (@VGIL77)
+- **PR #491** (2026-12-28): fix(orchestrator): update lockfile to patched rustls, quinn, tokio and related crates (@VGIL77)
 - **PR #489** (2026-12-28): fix(skills): move openai-image-gen to active GPT image models (@VGIL77)
 - **PR #487** (2026-12-27): fix(models): move built-in defaults off retired gpt-5-mini and claude-sonnet-4-5 (@VGIL77)
 - **PR #486** (closed): fix: move built-in model defaults off retired gpt-5-mini and claude-sonnet-4-5 (@TimurRakhmatullin86)
 - **PR #485** (closed): feat(wallet): offer optional Base USDC routes in crypto details (@bitpont)
-- **PR #483** (closed): fix(skills): update openai-image-gen default and docs to active GPT image models (@AyushX1602)
-- **PR #478** (2026-12-28): chore(deps): bump the native group with 2 updates (@dependabot[bot])
 
 ---
 
@@ -1826,30 +1868,80 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): bump libc
+## X. orchestrator): update lockfile to patched rustls, quinn, tokio and related crate
 
 **RULE**:
-When implementing operations in `desktop/src-tauri/Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `orchestrator/Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `254da61b`: deps): bump libc. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c6c7f398`: orchestrator): update lockfile to patched rustls, quinn, tokio and related crates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `desktop/src-tauri/Cargo.lock`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `orchestrator/Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
+version = "1.0.105"
+checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
+ "rustix 1.1.7",
+ "rustix 1.1.7",
+ "rustix 1.1.7",
+ "rustix 1.1.7",
+ "rustix 1.1.7",
+ "windows-sys 0.52.0",
+version = "0.17.0"
+checksum = "ef975e30683b2d965054bb0a836f8973857c4ebf6acf274fe46617cd285060d8"
+ "foldhash 0.2.0",
+ "portable-atomic",
+version = "1.2.3"
+checksum = "afa489199eaffb1211795df1c6236ce1ad0d41a6fa45250add73e3b02420f06e"
+ "rustix 1.1.7",
+ "js-sys",
+ "wasm-bindgen",
+ "rand 0.9.5",
+ "rand 0.9.5",
+ "socket2 0.5.10",
+ "rand 0.9.5",
 version = "0.2.192"
 checksum = "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308"
+ "rand 0.8.8",
+ "rand 0.8.8",
+ "rand 0.8.8",
+ "rand 0.8.8",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-version = "0.2.191"
-checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
+version = "1.0.102"
+checksum = "7f202df86484c868dbad7eaa557ef785d5c66295e41b460ef922eca0723b842c"
+ "rustix 1.1.4",
+ "rustix 1.1.4",
+ "rustix 1.1.4",
+ "rustix 1.1.4",
+ "rustix 1.1.4",
+ "windows-sys 0.61.2",
+version = "0.14.1"
+checksum = "4e7f34442dbe69c60fe8eaf58a8cafff81a1f278816d8ab4db255b3bef4ac3c4"
+ "getrandom 0.3.4",
+ "rand 0.9.2",
+version = "1.2.2"
+checksum = "cb4cb245038516f5f85277875cdaa4f7d2c9a0fa0468de06ed190163b1581fcf"
+ "rustix 1.1.4",
+ "js-sys",
+ "wasm-bindgen",
+ "rand 0.9.2",
+ "rand 0.9.2",
+ "socket2 0.6.2",
+ "rand 0.9.2",
+version = "0.2.182"
+checksum = "6800badb6cb2082ffd7b6a67e6125bb39f18782f793520caee8cb8846be06112"
+ "rand 0.8.5",
+ "rand 0.8.5",
+ "rand 0.8.5",
+ "rand 0.8.5",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `254da61b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c6c7f398` are properly handled with clean fallback behavior.

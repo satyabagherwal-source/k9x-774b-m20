@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-27T17:42:58.963Z",
+  "timestamp": "2026-12-28T22:25:31.045Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-bitterbot-ai-bitterbot-desktop-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [bitterbot-ai-bitterbot-desktop-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-27T17:42:58.963Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-28T22:25:31.045Z`  
 > **Learning ID**: `LEARN-EVO-bitterbot-ai-bitterbot-desktop-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source**: github ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
-> **Source Version**: `c55232c6`  
+> **Source Version**: `24680b0f`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-27T17:42:46.421Z  
+> **Timestamp**: 2026-12-28T22:25:19.527Z  
 > **Learning ID**: `learn-github-bitterbot-ai-bitterbot-desktop`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T17:42:46.414Z  
+> **Harvest Timestamp**: 2026-12-28T22:25:19.520Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Bitterbot - a mesh of agents that turns shared experience into collective capability.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 2489 stars
+- **Stars / Engagement**: 2490 stars
 
 ---
 
@@ -1595,198 +1595,285 @@ def main():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c55232c6` (2026-12-27)
-**Commit Message**: fix(models): move built-in defaults off retired gpt-5-mini and claude-sonnet-4-5 (#487)
+### Incident Patch 1: `c6c7f398` (2026-12-28)
+**Commit Message**: fix(orchestrator): update lockfile to patched rustls, quinn, tokio and related crates (#491)
 
-Moves the sonnet and gpt-mini aliases, the OpenAI image default, the Cloudflare AI Gateway default and the image tool's Anthropic fallback to claude-sonnet-4-6 and gpt-5.4-mini. Docs examples updated to match. Original change from #486.
+cargo audit on main reports 44 advisories for the sidecar. This moves the
+crates that have a semver-compatible fix: rustls 0.23.49, rustls-webpki
+0.103.17, webpki-roots 1.0.12, quinn-proto 0.11.19, quinn-udp 0.5.16,
+tokio 1.53.3, url 2.5.9, snow 0.9.7, rand 0.8.8 and 0.9.5, rustix 1.1.7
+and anyhow 1.0.105. Cargo.toml is unchanged.
 
-Co-authored-by: TimurRakhmatullin <[REDACTED_EMAIL]>
 Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
-**File**: `docs/concepts/model-providers.md` (modified, +1/-1)
+**File**: `orchestrator/Cargo.lock` (modified, +96/-160)
 ```diff
-@@ -109,7 +109,7 @@ models fail with a clear error, and `bitterbot doctor` lists them. Use a Gemini
- ### Other built-in providers
+@@ -126,9 +126,9 @@ dependencies = [
  
- - OpenRouter: `openrouter` (`OPENROUTER_API_KEY`)
--- Example model: `openrouter/anthropic/claude-sonnet-4-5`
-+- Example model: `openrouter/anthropic/claude-sonnet-4.6`
- - xAI: `xai` (`XAI_API_KEY`)
- - Groq: `groq` (`GROQ_API_KEY`)
- - Cerebras: `cerebras` (`CEREBRAS_API_KEY`)
-```
-
-**File**: `docs/concepts/models.md` (modified, +2/-2)
-```diff
-@@ -92,9 +92,9 @@ Example allowlist config:
-   agents: {
-     defaults: {
-       restrictModels: true,
--      model: { primary: "anthropic/claude-sonnet-4-5" },
-+      model: { primary: "anthropic/claude-sonnet-4-6" },
-       models: {
--        "anthropic/claude-sonnet-4-5": { alias: "Sonnet" },
-+        "anthropic/claude-sonnet-4-6": { alias: "Sonnet" },
-         "anthropic/claude-opus-4-6": { alias: "Opus" },
-       },
-     },
-```
-
-**File**: `docs/concepts/multi-agent.md` (modified, +2/-2)
-```diff
-@@ -225,7 +225,7 @@ Split by channel: route WhatsApp to a fast everyday agent and Telegram to an Opu
-         id: "chat",
-         name: "Everyday",
-         workspace: "~/.bitterbot/workspace-chat",
--        model: "anthropic/claude-sonnet-4-5",
-+        model: "anthropic/claude-sonnet-4-6",
-       },
-       {
-         id: "opus",
-@@ -259,7 +259,7 @@ Keep WhatsApp on the fast agent, but route one DM to Opus:
-         id: "chat",
-         name: "Everyday",
-         workspace: "~/.bitterbot/workspace-chat",
--        model: "anthropic/claude-sonnet-4-5",
-+        model: "anthropic/claude-sonnet-4-6",
-       },
-       {
-         id: "opus",
-```
-
-**File**: `docs/gateway/configuration-examples.md` (modified, +6/-6)
-```diff
-@@ -35,7 +35,7 @@ Save to `~/.bitterbot/bitterbot.json` and you can DM the bot from that number.
-   },
-   agent: {
-     workspace: "~/.bitterbot/workspace",
--    model: { primary: "anthropic/claude-sonnet-4-5" },
-+    model: { primary: "anthropic/claude-sonnet-4-6" },
-   },
-   channels: {
-     whatsapp: {
-@@ -234,15 +234,15 @@ Save to `~/.bitterbot/bitterbot.json` and you can DM the bot from that number.
-       workspace: "~/.bitterbot/workspace",
-       userTimezone: "America/Chicago",
-       model: {
--        primary: "anthropic/claude-sonnet-4-5",
-+        primary: "anthropic/claude-sonnet-4-6",
-         fallbacks: ["anthropic/claude-opus-4-6", "openai/gpt-5.2"],
-       },
-       imageModel: {
--        primary: "openrouter/anthropic/claude-sonnet-4-5",
-+        primary: "openrouter/anthropic/claude-sonnet-4.6",
-       },
-       models: {
-         "anthropic/claude-opus-4-6": { alias: "opus" },
--        "anthropic/claude-sonnet-4-5": { alias: "sonnet" },
-+        "anthropic/claude-sonnet-4-6": { alias: "sonnet" },
-         "openai/gpt-5.2": { alias: "gpt" },
-       },
-       thinkingDefault: "low",
-@@ -267,7 +267,7 @@ Save to `~/.bitterbot/bitterbot.json` and you can DM the bot from that number.
-       maxConcurrent: 3,
-       heartbeat: {
-         every: "30m",
--        model: "anthropic/claude-sonnet-4-5",
-+        model: "anthropic/claude-sonnet-4-6",
-         target: "last",
-         to: "+15555550123",
-         prompt: "HEARTBEAT",
-@@ -507,7 +507,7 @@ If more than one person can DM your bot (multiple entries in `allowFrom`, pairin
-   agent: {
-     workspace: "~/.bitterbot/workspace",
-     model: {
--      primary: "anthropic/claude-sonnet-4-5",
-+      primary: "anthropic/claude-sonnet-4-6",
-       fallbacks: ["anthropic/claude-opus-4-6"],
-     },
-   },
-```
-
-**File**: `docs/gateway/configuration-reference.md` (modified, +3/-3)
-```diff
-@@ -601,10 +601,10 @@ Time format in system prompt. Default: `auto` (OS preference).
+ [[package]]
+ name = "anyhow"
+-version = "1.0.102"
++version = "1.0.105"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7f202df86484c868dbad7eaa557ef785d5c66295e41b460ef922eca0723b842c"
++checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
  
- | Alias          | Model                           |
- | -------------- | ------------------------------- |
--| `opus`         | `anthropic/claude-opus-4-6`     |
--| `sonnet`       | `anthropic/claude-sonnet-4-5`   |
-+| `opus`         | `anthropic/claude-opus-4-8`     |
-+| `sonnet`       | `anthropic/claude-sonnet-4-6`   |
- | `gpt`          | `openai/gpt-5.2`                |
--| `gpt-mini`     | `openai/gpt-5-mini`             |
-+| `gpt-mini`     | `openai/gpt-5.4-mini`           |
- | `gemini`       | `google/gemini-3-pro-preview`   |
- | `gemini-flash` | `google/gemini-3-flash-preview` |
+ [[package]]
+ name = "arrayref"
+@@ -226,7 +226,7 @@ dependencies = [
+  "futures-lite",
+  "parking",
+  "polling",
+- "rustix 1.1.4",
++ "rustix 1.1.7",
+  "slab",
+  "windows-sys 0.61.2",
+ ]
+@@ -257,7 +257,7 @@ dependencies = [
+  "cfg-if",
+  "event-listener",
+  "futures-lite",
+- "rustix 1.1.4",
++ "rustix 1.1.7",
+ ]
  
+ [[package]]
+@@ -283,7 +283,7 @@ dependencies = [
+  "cfg-if",
+  "futures-core",
+  "futures-io",
+- "rustix 1.1.4",
++ "rustix 1.1.7",
+  "signal-hook-registry",
+  "slab",
+  "windows-sys 0.61.2",
+@@ -1130,7 +1130,7 @@ dependencies = [
+  "drm-ffi",
+  "drm-fourcc",
+  "libc",
+- "rustix 1.1.4",
++ "rustix 1.1.7",
+ ]
+ 
+ [[package]]
+@@ -1140,7 +1140,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "51a91c9b32ac4e8105dec255e849e0d66e27d7c34d184364fb93e469db08f690"
+ dependencies = [
+  "drm-sys",
+- "rustix 1.1.4",
++ "rustix 1.1.7",
+ ]
+ 
+ [[package]]
+@@ -1294,7 +1294,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
+ dependencies = [
+  "libc",
+- "windows-sys 0.61.2",
++ "windows-sys 0.52.0",
+ ]
+ 
+ [[package]]
+@@ -1319,13 +1319,13 @@ dependencies = [
+ 
+ [[package]]
+ name = "fastbloom"
+-version = "0.14.1"
++version = "0.17.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4e7f34442dbe69c60fe8eaf58a8cafff81a1f278816d8ab4db255b3bef4ac3c4"
++checksum = "ef975e30683b2d965054bb0a836f8973857c4ebf6acf274fe46617cd285060d8"
+ dependencies = [
+- "getrandom 0.3.4",
++ "foldhash 0.2.0",
+  "libm",
+- "rand 0.9.2",
++ "portable-atomic",
+  "siphasher",
+ ]
+ 
+@@ -1419,9 +1419,9 @@ checksum = "aa9a19cbb55df58761df49b23516a86d432839add4af60fc256da840f66ed35b"
+ 
+ [[package]]
+ name = "form_urlencoded"
+-version = "1.2.2"
++version = "1.2.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "cb4cb245038516f5f85277875cdaa4f7d2c9a0fa0468de06ed190163b1581fcf"
++checksum = "afa489199eaffb1211795df1c6236ce1ad0d41a6fa45250add73e3b02420f06e"
+ dependencies = [
+  "percent-encoding",
+ ]
+@@ -1594,7 +1594,7 @@ version = "1.1.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "1bd49230192a3797a9a4d6abe9b3eed6f7fa4c8a8a4947977c6f80025f92cbd8"
+ dependencies = [
+- "rustix 1.1.4",
++ "rustix 1.1.7",
+  "windows-link 0.2.1",
+ ]
+ 
+@@ -1618,11 +1618,9 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "899def5c37c4fd7b2664648c28120ecec138e4d395b459e5ca34f9cce2dd77fd"
+ dependencies = [
+  "cfg-if",
+- "js-sys",
+  "libc",
+  "r-efi",
+  "wasip2",
+- "wasm-bindgen",
+ ]
+ 
+ [[package]]
+@@ -1632,11 +1630,13 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "139ef39800118c7683f2fd3c98c1b23c09ae076556b435f8e9064ae108aaeeec"
+ dependencies = [
+  "cfg-if",
++ "js-sys",
+  "libc",
+  "r-efi",
+  "rand_core 0.10.1",
+  "wasip2",
+  "wasip3",
++ "wasm-bindgen",
+ ]
+ 
+ [[package]]
+@@ -1785,7 +1785,7 @@ dependencies = [
+  "idna",
+  "ipnet",
+  "once_cell",
+- "rand 0.9.2",
++ "rand 0.9.5",
+  "ring",
+  "socket2 0.5.10",
+  "thiserror 2.0.18",
+@@ -1808,7 +1808,7 @@ dependencies = [
+  "moka",
+  "once_cell",
+  "parking_lot",
+- "rand 0.9.2",
++ "rand 0.9.5",
+  "resolv-conf",
+  "smallvec",
+  "thiserror 2.0.18",
+@@ -1945,7 +1945,7 @@ dependencies = [
+  "libc",
+  "percent-encoding",
+  "pin-project-lite",
+- "socket2 0.6.2",
++ "socket2 0.5.10",
+  "tokio",
+  "tower-service",
+  "tracing",
+@@ -2107,7 +2107,7 @@ dependencies = [
+  "hyper",
+  "hyper-util",
+  "log",
+- "rand 0.9.2",
++ "rand 0.9.5",
+  "tokio",
+  "url",
+  "xmltree",
+@@ -2226,9 +2226,9 @@ checksum = "09edd9e8b54e49e587e4f6295a7d29c3ea94d469cb40ab8ca70b288248a81db2"
+ 
+ [[package]]
+ name = "libc"
+-version = "0.2.182"
++version = "0.2.192"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "6800badb6cb2082ffd7b6a67e6125bb39f18782f793520caee8cb8846be06112"
++checksum = "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308"
+ 
+ [[package]]
+ name = "libloading"
+@@ -2312,7 +2312,7 @@ dependencies = [
+  "libp2p-swarm",
+  "quick-protobuf",
+  "quick-protobuf-codec",
+- "rand 0.8.5",
++ "rand 0.8.8",
+  "rand_core 0.6.4",
+  "thiserror 2.0.18",
+  "tracing",
+@@ -2347,7 +2347,7 @@ dependencies = [
+  "parking_lot",
+  "pin-project",
+  "quick-protobuf",
+- "rand 0.8.5",
++ "rand 0.8.8",
+  "rw-stream-sink",
+  "thiserror 2.0.18",
+  "tracing",
+@@ -2416,7 +2416,7 @@ dependencies = [
+  "libp2p-swarm",
+  "quick-protobuf",
+  "quick-protobuf-codec",
+- "rand 0.8.5",
++ "rand 0.8.8",
+  "regex",
+  "sha2 0.10.9",
+  "tracing",
+@@ -2455,7 +2455,7 @@ dependencies = [
+  "hkdf",
+  "multihash",
+  "quick-protobuf",
+- "rand 0.8.5",
++ "rand 0.8.8",
+  "sha2 
 ```
 
-**File**: `docs/gateway/configuration.md` (modified, +2/-2)
+---
+
+### Incident Patch 2: `da5c0e8f` (2026-12-28)
+**Commit Message**: chore(build): unblock the Baileys 7.2.4 and oxlint 1.98 bumps (#492)
+
+Baileys 7.2.4 optionally imports better-sqlite3, which the gateway bundle
+cannot resolve, so it is now external. oxlint 1.98 applies
+no-unused-private-class-members to TypeScript private members and flags the
+memory manager's mixin classes, so the rule is off.
+
+Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
+
+**File**: `.oxlintrc.json` (modified, +6/-0)
 ```diff
-@@ -109,11 +109,11 @@ When validation fails:
-       agents: {
-         defaults: {
-           model: {
--            primary: "anthropic/claude-sonnet-4-5",
-+            primary: "anthropic/claude-sonnet-4-6",
-             fallbacks: ["openai/gpt-5.2"],
-           },
-           models: {
--            "anthropic/claude-sonnet-4-5": { alias: "Sonnet" },
-+            "anthropic/claude-sonnet-4-6": { alias: "Sonnet" },
-             "openai/gpt-5.2": { alias: "GPT" },
-           },
-         },
+@@ -33,6 +33,12 @@
+     // non-call expressions. All 19 hits are the deliberate "retained for
+     // API compatibility / mark as used" idiom, no bugs among them.
+     "typescript/no-meaningless-void-operator": "off",
++    // oxlint 1.98 extended this rule from `#private` members to TypeScript
++    // `private` ones. 24 of the 29 hits are the memory manager's mixin classes
++    // (manager.ts, manager-sync-ops.ts, manager-embedding-ops.ts), whose
++    // members are used from sibling classes merged onto one prototype, which
++    // the rule cannot see.
++    "eslint/no-unused-private-class-members": "off",
+     // `_`-prefixed parameters are deliberately unused.
+     "eslint/no-unused-vars": ["error", { "argsIgnorePattern": "^_", "varsIgnorePattern": "^_" }],
+     "typescript/no-extraneous-class": "off",
 ```
 
-**File**: `docs/gateway/local-models.md` (modified, +2/-2)
+**File**: `scripts/build-gateway-entry.mjs` (modified, +4/-0)
 ```diff
-@@ -67,11 +67,11 @@ Keep hosted models configured even when running local; use `models.mode: "merge"
-   agents: {
-     defaults: {
-       model: {
--        primary: "anthropic/claude-sonnet-4-5",
-+        primary: "anthropic/claude-sonnet-4-6",
-         fallbacks: ["lmstudio/minimax-m2.1-gs32", "anthropic/claude-opus-4-6"],
-       },
-       models: {
--        "anthropic/claude-sonnet-4-5": { alias: "Sonnet" },
-+        "anthropic/claude-sonnet-4-6": { alias: "Sonnet" },
-         "lmstudio/minimax-m2.1-gs32": { alias: "MiniMax Local" },
-         "anthropic/claude-opus-4-6": { alias: "Opus" },
-       },
-```
-
-**File**: `docs/providers/cloudflare-ai-gateway.md` (modified, +2/-2)
-```diff
-@@ -12,7 +12,7 @@ Cloudflare AI Gateway sits in front of provider APIs and lets you add analytics,
+@@ -117,6 +117,10 @@ const NATIVE_EXTERNALS = [
+   // the agent should see is replaced by an "omitted image payload" note.
+   "sharp",
+   "@img/*",
++  // Baileys 7.2.4 added an optional SQLite auth store that does
++  // `await import("better-sqlite3")`. We do not use that store and do not
++  // depend on the package, so there is nothing to resolve at bundle time.
++  "better-sqlite3",
+ ];
  
- - Provider: `cloudflare-ai-gateway`
- - Base URL: `https://gateway.ai.cloudflare.com/v1/<account_id>/<gateway_id>/anthropic`
--- Default model: `cloudflare-ai-gateway/claude-sonnet-4-5`
-+- Default model: `cloudflare-ai-gateway/claude-sonnet-4-6`
- - API key: `CLOUDFLARE_AI_GATEWAY_API_KEY` (your provider API key for requests through the Gateway)
- 
- For Anthropic models, use your Anthropic API key.
-@@ -31,7 +31,7 @@ bitterbot onboard --auth-choice cloudflare-ai-gateway-api-key
- {
-   agents: {
-     defaults: {
--      model: { primary: "cloudflare-ai-gateway/claude-sonnet-4-5" },
-+      model: { primary: "cloudflare-ai-gateway/claude-sonnet-4-6" },
-     },
-   },
- }
+ const LAZY_EXTERNALS = [
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #492** (2026-12-28): chore(build): unblock the Baileys 7.2.4 and oxlint 1.98 bumps (@VGIL77)
+- **PR #491** (2026-12-28): fix(orchestrator): update lockfile to patched rustls, quinn, tokio and related crates (@VGIL77)
+- **PR #489** (2026-12-28): fix(skills): move openai-image-gen to active GPT image models (@VGIL77)
 - **PR #487** (2026-12-27): fix(models): move built-in defaults off retired gpt-5-mini and claude-sonnet-4-5 (@VGIL77)
 - **PR #486** (closed): fix: move built-in model defaults off retired gpt-5-mini and claude-sonnet-4-5 (@TimurRakhmatullin86)
-- **PR #471** (2026-12-23): feat(ui): preview a private report, recover scoped chat receipts and guard stopped task wakeups (@VGIL77)
-- **PR #470** (2026-12-21): Fix Control UI sign-in, mobile recovery, file refresh and Settings latency (@VGIL77)
-- **PR #468** (2026-12-20): fix(gateway): send the preview receipt to the UI so a new preview opens the pane (@VGIL77)
-- **PR #467** (2026-12-19): feat(ui): make delegated work reviewable, recoverable and easier to resume (@VGIL77)
+- **PR #485** (closed): feat(wallet): offer optional Base USDC routes in crypto details (@bitpont)
 
 ---
 
@@ -1806,31 +1893,83 @@ Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. models): move built-in defaults off retired gpt-5-mini and claude-sonnet-4-5
+## X. orchestrator): update lockfile to patched rustls, quinn, tokio and related crate
 
 **RULE**:
-When implementing operations in `docs/concepts/model-providers.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `orchestrator/Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c55232c6`: models): move built-in defaults off retired gpt-5-mini and claude-sonnet-4-5. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c6c7f398`: orchestrator): update lockfile to patched rustls, quinn, tokio and related crates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/concepts/model-providers.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `orchestrator/Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-- Example model: `openrouter/anthropic/claude-sonnet-4.6`
+version = "1.0.105"
+checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
+ "rustix 1.1.7",
+ "rustix 1.1.7",
+ "rustix 1.1.7",
+ "rustix 1.1.7",
+ "rustix 1.1.7",
+ "windows-sys 0.52.0",
+version = "0.17.0"
+checksum = "ef975e30683b2d965054bb0a836f8973857c4ebf6acf274fe46617cd285060d8"
+ "foldhash 0.2.0",
+ "portable-atomic",
+version = "1.2.3"
+checksum = "afa489199eaffb1211795df1c6236ce1ad0d41a6fa45250add73e3b02420f06e"
+ "rustix 1.1.7",
+ "js-sys",
+ "wasm-bindgen",
+ "rand 0.9.5",
+ "rand 0.9.5",
+ "socket2 0.5.10",
+ "rand 0.9.5",
+version = "0.2.192"
+checksum = "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308"
+ "rand 0.8.8",
+ "rand 0.8.8",
+ "rand 0.8.8",
+ "rand 0.8.8",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-- Example model: `openrouter/anthropic/claude-sonnet-4-5`
+version = "1.0.102"
+checksum = "7f202df86484c868dbad7eaa557ef785d5c66295e41b460ef922eca0723b842c"
+ "rustix 1.1.4",
+ "rustix 1.1.4",
+ "rustix 1.1.4",
+ "rustix 1.1.4",
+ "rustix 1.1.4",
+ "windows-sys 0.61.2",
+version = "0.14.1"
+checksum = "4e7f34442dbe69c60fe8eaf58a8cafff81a1f278816d8ab4db255b3bef4ac3c4"
+ "getrandom 0.3.4",
+ "rand 0.9.2",
+version = "1.2.2"
+checksum = "cb4cb245038516f5f85277875cdaa4f7d2c9a0fa0468de06ed190163b1581fcf"
+ "rustix 1.1.4",
+ "js-sys",
+ "wasm-bindgen",
+ "rand 0.9.2",
+ "rand 0.9.2",
+ "socket2 0.6.2",
+ "rand 0.9.2",
+version = "0.2.182"
+checksum = "6800badb6cb2082ffd7b6a67e6125bb39f18782f793520caee8cb8846be06112"
+ "rand 0.8.5",
+ "rand 0.8.5",
+ "rand 0.8.5",
+ "rand 0.8.5",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c55232c6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c6c7f398` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

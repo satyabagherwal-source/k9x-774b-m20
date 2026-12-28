@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T22:08:35.820Z",
+  "last_updated": "2026-12-28T22:25:35.230Z",
   "total_records": 4949,
   "domains": {
     "A": {
@@ -10719,8 +10719,8 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zvec-ai-zvec-grep-learnings-technical-construction-intelligence-zvec-ai-zvec-gre.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "7e8ba6757c644a3f1e243e6da066314ff1c39b08fe1ea8653b98219b5377a3a4",
-      "created_at": "2026-12-28T21:50:55.207Z"
+      "content_hash": "004f8ad490f56061cc808e57c917e1c4604bac41ce860aaa0973a2c7ba30ca54",
+      "created_at": "2026-12-28T22:25:35.230Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -21227,8 +21227,8 @@
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "content_hash": "da3dc75dd238de693cf596717080333a58a620701cc69fccfdb9825a412d7594",
-      "created_at": "2026-12-28T21:16:32.213Z"
+      "content_hash": "ad4e6cb8959a6d662da321428c37f15b78cd342581d216e9e86523573ff96f82",
+      "created_at": "2026-12-28T22:25:22.996Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -30839,8 +30839,8 @@
       "title": "Architecture Intelligence: bitterbot-ai-bitterbot-desktop-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-learnings-architecture-intelligence-bitterbot-ai-.md",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
-      "content_hash": "2200fdb21f198a4e618bea97b2b1410a2914e9ff226a75b075417991eb97c257",
-      "created_at": "2026-12-27T17:42:59.681Z"
+      "content_hash": "f6d5cddd243540f68779dd4bac40ab9ccb8104f144796f1fe904d9d037d3d0e6",
+      "created_at": "2026-12-28T22:25:31.788Z"
     },
     "domain_intelligence-research-knowledge-intelligence-lodestones-kromoss-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-lodestones-kromoss-core-invariants",
@@ -35296,8 +35296,8 @@
       "title": "Technical Construction Intelligence: octodns/octodns Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-octodns-octodns-technical-construction-intelligence-octodns-octodns-core-invaria.md",
       "repository": "octodns/octodns",
-      "content_hash": "c0da721591aa0799ff7af0b59cb77fcdce096a76906ac8a38082f1c5814e110a",
-      "created_at": "2026-12-27T10:40:55.457Z"
+      "content_hash": "f359366292c22527c55af6755c4c8fb24f2e8191f484de57e6fb02915191cfc1",
+      "created_at": "2026-12-28T22:25:15.400Z"
     },
     "DOM-D-9B951EAF": {
       "record_id": "DOM-D-9B951EAF",
@@ -37801,8 +37801,8 @@
       "title": "Technical Construction Intelligence: octodns-octodns-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-octodns-octodns-learnings-technical-construction-intelligence-octodns-octodns-le.md",
       "repository": "octodns-octodns-learnings",
-      "content_hash": "3dcb6eb0a5682ae8315aa38bc31b8d6eb0837e95c17344fb22aefcb67fa49b9d",
-      "created_at": "2026-12-27T10:41:05.426Z"
+      "content_hash": "fadcd36098510f930077210bfa0c2b8fb1ec6c40309109608fc4d5d1d11a8e2c",
+      "created_at": "2026-12-28T22:25:29.034Z"
     },
     "domain_intelligence-quality-verification-intelligence-aleo-labs-protocol-snarkos-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-aleo-labs-protocol-snarkos-core-invariants",

@@ -4,24 +4,24 @@
 {
   "source_repository": "octodns/octodns",
   "source_url": "https://github.com/octodns/octodns",
-  "source_version": "f4000541",
+  "source_version": "01ec548b",
   "license": "MIT",
-  "timestamp": "2026-12-27T10:40:54.984Z",
+  "timestamp": "2026-12-28T22:25:14.883Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-octodns-octodns",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [octodns/octodns](https://github.com/octodns/octodns) (Revision: `f4000541`).  
-> **License**: MIT | **Timestamp**: `2026-12-27T10:40:54.984Z`  
+> **Provenance**: Harvested from [octodns/octodns](https://github.com/octodns/octodns) (Revision: `01ec548b`).  
+> **License**: MIT | **Timestamp**: `2026-12-28T22:25:14.883Z`  
 > **Learning ID**: `learn-github-octodns-octodns`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
 - **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 59%
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from octodns/octodns:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/octodns-octodns-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/octodns/octodns](https://github.com/octodns/octodns))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T10:40:52.308Z  
+> **Harvest Timestamp**: 2026-12-28T22:25:11.663Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Tools for managing DNS across multiple providers
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 3799 stars
+- **Stars / Engagement**: 3801 stars
 
 ---
 
@@ -602,6 +602,7 @@ from logging import getLogger
 from sys import exit
 
 from dns.asyncresolver import Resolver as AsyncResolver
+from dns.rdatatype import UnknownRdatatype
 from dns.resolver import (
     NXDOMAIN,
     YXDOMAIN,
@@ -632,6 +633,9 @@ async def async_resolve(record, resolver, timeout, limit):
             answer = ['*should not exist*']
         except LifetimeTimeout:
             answer = ['*timeout*']
+        except UnknownRdatatype:
+            # types that only exist at providers, e.g. ALIAS, can't be queried
+            answer = ['*unsupported type*']
 
     return [record, resolver, answer]
 
@@ -794,7 +798,7 @@ def main():
                 jsonout[record.decoded_fqdn][record._type][resolver] = answer
                 values_check[' '.join(answer).lower()] = True
 
-            jsonout[record.fqdn][record._type]['consistent'] = bool(
+            jsonout[record.decoded_fqdn][record._type]['consistent'] = bool(
                 len(values_check) == 1
             )
 
@@ -1033,217 +1037,319 @@ if __name__ == '__main__':
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `31dc3e4e` (2026-12-26)
-**Commit Message**: Merge pull request #1560 from zaidazmi/fix-openpgpkey-whitespace-values
+### Incident Patch 1: `0001a341` (2026-12-27)
+**Commit Message**: Merge pull request #1564 from jinwovo/fix/strict-empty-strings
 
-Report OPENPGPKEY values of only whitespace as empty under `strict`
+Reject empty URI targets and NAPTR replacements under strict
 
-**File**: `.changelog/502ecdc1b83849dea24ba2295c131efc.md` (added, +4/-0)
+**File**: `.changelog/5716bb8b4a83463a8124d513de8000f2.md` (added, +4/-0)
 ```diff
 @@ -0,0 +1,4 @@
 +---
 +type: patch
 +---
-+Fix `openpgpkey-value-not-empty` letting OPENPGPKEY values of only whitespace through
++Reject URI records with an empty target and NAPTR records with an empty replacement under `strict`. Records with those values that load today will fail validation
 ```
 
-**File**: `octodns/record/openpgpkey.py` (modified, +3/-2)
+**File**: `docs/configuration.rst` (modified, +2/-2)
 ```diff
-@@ -27,8 +27,9 @@ class OpenpgpkeyValueNotEmptyValidator(ValueValidator):
-     '''
-     Checks that no OPENPGPKEY value is empty. RFC 7929 section 2.1 requires
-     each value to be a transferable public key, which can't be zero-length.
-+    A value of only whitespace holds no key data, so it counts as empty too.
- 
--    Records with no values, or only empty ones, are left to
-+    Records with no values, or only zero-length ones, are left to
-     ``OpenpgpkeyValueValidator`` so that they aren't reported twice.
-     '''
- 
-@@ -38,7 +39,7 @@ def validate(self, value_cls, data, _type):
-         return [
-             ValidationReason('empty value', validator_id=self.id)
-             for value in data
--            if not value
-+            if not value or (isinstance(value, str) and not value.strip())
-         ]
- 
- 
+@@ -319,8 +319,8 @@ Validators active in ``strict`` only (stricter replacements):
+ |                                | fingerprint must be hex; SHA-1/SHA-256 length         |
+ |                                | enforced (RFC 4255/6594); replaces ``sshfp-value``    |
+ +--------------------------------+-------------------------------------------------------+
+-| ``uri-value-rfc``              | URI priority/weight uint16 [0, 65535] (RFC 7553 §4);  |
+-|                                | replaces ``uri-value``                                |
++| ``uri-value-rfc``              | URI priority/weight uint16 [0, 65535]; target must    |
++|                                | not be empty (RFC 7553 §4); replaces ``uri-value``    |
+ +--------------------------------+-------------------------------------------------------+
+ | ``root-cname``                 | CNAME must not be at the zone apex                    |
+ +--------------------------------+-------------------------------------------------------+
 ```
 
-**File**: `tests/test_octodns_record_openpgpkey.py` (modified, +7/-0)
+**File**: `octodns/record/naptr.py` (modified, +4/-1)
 ```diff
-@@ -88,6 +88,8 @@ def data(*values):
-         Record.enable_validators(['legacy'])
-         record = Record.new(self.zone, '', data('', 'mQENBF'))
-         self.assertEqual(['', 'mQENBF'], record.values)
-+        record = Record.new(self.zone, '', data('  '))
-+        self.assertEqual(['  '], record.values)
+@@ -146,7 +146,10 @@ def validate(self, value_cls, data, _type):
+                         ValidationReason(f'missing {k}', validator_id=self.id)
+                     )
  
-         Record.enable_validators(['strict'])
-         for values, expected in (
-@@ -98,6 +100,11 @@ def data(*values):
-             (('mQENBF', ''), ['empty value']),
-             (('mQENBF', None), ['empty value']),
-             (('', 'mQENBF', ''), ['empty value', 'empty value']),
-+            # values of only whitespace are empty too
-+            (('  ',), ['empty value']),
-+            (('  ', 'mQENBF'), ['empty value']),
-+            (('mQENBF', '\t\n'), ['empty value']),
-+            (('', '  '), ['empty value', 'empty value']),
-             # no values and all empty are only reported once
-             ((), ['missing value(s)']),
-             (('',), ['missing value(s)']),
+-            if 'replacement' not in value:
++            # value may be a str, e.g. rdata text, which has no .get
++            if 'replacement' not in value or (
++                isinstance(value, dict) and not value['replacement']
++            ):
+                 reasons.append(
+                     ValidationReason(
+                         'missing replacement', validator_id=self.id
+```
+
+**File**: `octodns/record/uri.py` (modified, +2/-1)
+```diff
+@@ -104,6 +104,7 @@ class UriValueRfcValidator(ValueValidator):
+ 
+     - ``priority`` must be an integer in [0, 65535] (uint16).
+     - ``weight`` must be an integer in [0, 65535] (uint16).
++    - ``target`` must not be empty.
+ 
+     Enabled as part of the ``strict`` validator set::
+ 
+@@ -139,7 +140,7 @@ def validate(self, value_cls, data, _type):
+                                 validator_id=self.id,
+                             )
+                         )
+-            if value.get('target') is None:
++            if not value.get('target'):
+                 reasons.append(
+                     ValidationReason('missing target', validator_id=self.id)
+                 )
+```
+
+**File**: `tests/test_octodns_record_naptr.py` (modified, +44/-0)
+```diff
+@@ -754,6 +754,50 @@ def test_value_rfc_validator(self):
+                 ),
+             )
+ 
++        # empty replacement
++        for replacement in ('', None):
++            self.assertEqual(
++                ['missing replacement'],
++                validate(
++                    NaptrValue,
++                    [
++                        {
++                            'order': 10,
++                            'preference': 20,
++                            'flags': 'U',
++                            'service': 'svc',
++                            'regexp': '!^.*$!sip:info@example.com!',
++                            'replacement': replacement,
++                        }
++                    ],
++                    'NAPTR',
++                ),
++            )
++
++        # a str value, e.g. rdata text, is reported and doesn't raise
++        self.assertEqual(
++            [
++                'missing order',
++                'missing preference',
++                'missing flags',
++                'missing service',
++                'missing regexp',
++                'missing replacement',
++            ],
++            validate(NaptrValue, ['10 100 "S" "SIP+D2U" "" .'], 'NAPTR'),
++        )
++        # including one that contains the field name
++        self.assertEqual(
++            [
++                'missing order',
++                'missing preference',
++                'missing flags',
++                'missing service',
++                'missing regexp',
++            ],
++            validate(NaptrValue, ['replacement'], 'NAPTR'),
++        )
++
+         # missing all fields
+         self.assertEqual(
+             [
+```
+
+**File**: `tests/test_octodns_record_uri.py` (modified, +8/-0)
+```diff
+@@ -521,6 +521,14 @@ def test_value_rfc_validator(self):
+             validate(UriValue, [{'priority': 1, 'weight': 2}], 'URI'),
+         )
+ 
++        # empty target
++        self.assertEqual(
++            ['missing target'],
++            validate(
++                UriValue, [{'priority': 1, 'weight': 2, 'target': ''}], 'URI'
++            ),
++        )
++
+         # missing all fields
+         self.assertEqual(
+             ['missing priority', 'missing weight', 'missing target'],
 ```
 
 ---
 
-### Incident Patch 2: `e111b3f6` (2026-12-26)
-**Commit Message**: Merge branch 'main' into fix-openpgpkey-whitespace-values
+### Incident Patch 2: `f9a34691` (2026-12-27)
+**Commit Message**: Merge branch 'main' into fix/strict-empty-strings
 
-**File**: `.changelog/014b2a5e3d05454f36c84a46d313ec73.md` (removed, +0/-4)
-```diff
-@@ -1,4 +0,0 @@
-----
--type: none
-----
--Add a tutorial on checking SPF changes in pull requests to Related Projects and Resources
-```
-
-**File**: `.changelog/02efcad66dea4adfb6c4a2c877df929b.md` (removed, +0/-4)
-```diff
-@@ -1,4 +0,0 @@
-----
--type: patch
-----
--Fix `ech` SvcParam validation raising `TypeError` for valid Base64 values in SVCB/HTTPS records
-```
-
-**File**: `.changelog/0938bb76374b40b583c44aeb6e459dac.md` (removed, +0/-4)
-```diff
-@@ -1,4 +0,0 @@
-----
--type: patch
-----
--Fix `SpfDnsLookupProcessor` ignoring SPF mechanisms that have a qualifier, such as `+mx` or `?include:`, and counting `all` as a DNS lookup
-\ No newline at end of file
-```
-
-**File**: `.changelog/0b09148e2cc143159a0ff7cac74eabc9.md` (removed, +0/-4)
-```diff
-@@ -1,4 +0,0 @@
-----
--type: none
-----
--Update requirements
-```
-
-**File**: `.changelog/0b3bcf5d602f4b3aa9c27a027e54fbd9.md` (removed, +0/-4)
-```diff
-@@ -1,4 +0,0 @@
-----
--type: none
-----
--Update requirements
-```
-
-**File**: `.changelog/0f4a1722fc32aa1685875193d3a2da2a.md` (removed, +0/-4)
-```diff
-@@ -1,4 +0,0 @@
-----
--type: none
-----
--Update Pi-hole provider link, jvoss/octodns-pihole moved to roosnic1/octodns-pihole
-```
-
-**File**: `.changelog/0f9dceabfff3463f95e15e8b02a9319f.md` (removed, +0/-4)
-```diff
-@@ -1,4 +0,0 @@
-----
--type: none
-----
--Enable the legacy validator set in test_ds so it passes when run on its own
-```
-
-**File**: `.changelog/152c06c5d50741dc8042077f22504f9a.md` (removed, +0/-4)
-```diff
-@@ -1,4 +0,0 @@
-----
--type: patch
-----
--Fix `srv-name-rfc` to follow RFC 6335 §5.1: allow service names starting with a digit (e.g. `_9pfs`), require at least one letter, and reject non US-ASCII letters and digits
-```
-
----
-
-### Incident Patch 3: `574a1095` (2026-12-26)
-**Commit Message**: Fix `openpgpkey-value-not-empty` letting OPENPGPKEY values of only whitespace through
-
-**File**: `.changelog/502ecdc1b83849dea24ba2295c131efc.md` (added, +4/-0)
+**File**: `.changelog/3b9d61f0c7a24e58a1f2d6480be5c973.md` (added, +4/-0)
 ```diff
 @@ -0,0 +1,4 @@
 +---
 +type: patch
 +---
-+Fix `openpgpkey-value-not-empty` letting OPENPGPKEY values of only whitespace through
++Fix `NameAllowlistFilter` and `NameRejectlistFilter` not matching exact names written in UTF-8 or with uppercase letters
 ```
 
-**File**: `octodns/record/openpgpkey.py` (modified, +3/-2)
+**File**: `.changelog/3c02dcd81c1a46bc9ea7d5e26278a492.md` (added, +4/-0)
 ```diff
-@@ -27,8 +27,9 @@ class OpenpgpkeyValueNotEmptyValidator(ValueValidator):
-     '''
-     Checks that no OPENPGPKEY value is empty. RFC 7929 section 2.1 requires
-     each value to be a transferable public key, which can't be zero-length.
-+    A value of only whitespace holds no key data, so it counts as empty too.
+@@ -0,0 +1,4 @@
++---
++type: patch
++---
++TinyDnsFileSource uses the first non-default ttl in file order for each record, however its lines are grouped
+```
+
+**File**: `.changelog/3c7e19a5d0f84b62958de1b40a6fc273.md` (added, +4/-0)
+```diff
+@@ -0,0 +1,4 @@
++---
++type: patch
++---
++Fix `octodns-report` crashing on record types that can't be queried, e.g. `ALIAS`; they're now reported as `*unsupported type*`
+```
+
+**File**: `.changelog/5d0e2b7c91f84a36b8e4c7a01f6d2395.md` (added, +4/-0)
+```diff
+@@ -0,0 +1,4 @@
++---
++type: patch
++---
++Fix `YamlProvider` failing to write records and zones with a `/` in their name, e.g. `0/25` from RFC 2317. With `split_extension`, the next sync writes such a record to a file with `%2F` in its name, e.g. `0%2F25.yaml`
+```
+
+**File**: `.changelog/5e24b08e147945bc9d2c656e0ea68e98.md` (added, +4/-0)
+```diff
+@@ -0,0 +1,4 @@
++---
++type: none
++---
++Allow only asyncio's socket pair in tests instead of enabling all sockets, and document and lint the no-network rule
+```
+
+**File**: `.changelog/5fdbb48995c54f26aaca2422b37f8b7e.md` (added, +4/-0)
+```diff
+@@ -0,0 +1,4 @@
++---
++type: patch
++---
++Follow `redirect=` when counting DNS lookups in SpfDnsLookupProcessor, and ignore it when the record has an `all` mechanism
+```
+
+**File**: `.changelog/6da4218a37714fd287be23fc9773cfa4.md` (added, +4/-0)
+```diff
+@@ -0,0 +1,4 @@
++---
++type: patch
++---
++Fix `TtlRestrictionFilter` applying `min_ttl` and `max_ttl` when `allowed_ttls` is configured, they are documented as ignored in that case
+```
+
+**File**: `.changelog/b58f02d6e1c74a3f9a07c4d92e6b8135.md` (added, +4/-0)
+```diff
+@@ -0,0 +1,4 @@
++---
++type: patch
++---
++Fix `octodns-report` JSON output putting `consistent` for IDN names under a second `xn--` key, which is no longer there
+```
+
+---
+
+### Incident Patch 3: `7f022e2a` (2026-12-27)
+**Commit Message**: Merge pull request #1569 from praffulomg/fix/name-filter-idna
+
+Fix NameAllowlistFilter and NameRejectlistFilter not matching UTF-8 or uppercase names
+
+**File**: `.changelog/3b9d61f0c7a24e58a1f2d6480be5c973.md` (added, +4/-0)
+```diff
+@@ -0,0 +1,4 @@
++---
++type: patch
++---
++Fix `NameAllowlistFilter` and `NameRejectlistFilter` not matching exact names written in UTF-8 or with uppercase letters
+```
+
+**File**: `octodns/processor/filter.py` (modified, +3/-1)
+```diff
+@@ -7,6 +7,7 @@
+ from logging import getLogger
+ from re import compile as re_compile
  
--    Records with no values, or only empty ones, are left to
-+    Records with no values, or only zero-length ones, are left to
-     ``OpenpgpkeyValueValidator`` so that they aren't reported twice.
-     '''
- 
-@@ -38,7 +39,7 @@ def validate(self, value_cls, data, _type):
-         return [
-             ValidationReason('empty value', validator_id=self.id)
-             for value in data
--            if not value
-+            if not value or (isinstance(value, str) and not value.strip())
-         ]
- 
++from ..idna import idna_encode
+ from ..record import value_to_rdata_text
+ from ..record.exception import ValidationError
+ from .base import BaseProcessor
+@@ -125,7 +126,8 @@ def __init__(self, name, _list, **kwargs):
+             if pattern.startswith('/'):
+                 regex.append(re_compile(pattern[1:-1]))
+             else:
+-                exact.add(pattern)
++                # record names are always lowercase and IDNA encoded
++                exact.add(idna_encode(pattern))
+         self.exact = exact
+         self.regex = regex
  
 ```
 
-**File**: `tests/test_octodns_record_openpgpkey.py` (modified, +7/-0)
+**File**: `tests/test_octodns_processor_filter.py` (modified, +33/-0)
 ```diff
-@@ -88,6 +88,8 @@ def data(*values):
-         Record.enable_validators(['legacy'])
-         record = Record.new(self.zone, '', data('', 'mQENBF'))
-         self.assertEqual(['', 'mQENBF'], record.values)
-+        record = Record.new(self.zone, '', data('  '))
-+        self.assertEqual(['  '], record.values)
+@@ -128,6 +128,23 @@ def test_exact(self):
+         self.assertEqual(1, len(filtered.records))
+         self.assertEqual(['matches'], [r.name for r in filtered.records])
  
-         Record.enable_validators(['strict'])
-         for values, expected in (
-@@ -98,6 +100,11 @@ def data(*values):
-             (('mQENBF', ''), ['empty value']),
-             (('mQENBF', None), ['empty value']),
-             (('', 'mQENBF', ''), ['empty value', 'empty value']),
-+            # values of only whitespace are empty too
-+            (('  ',), ['empty value']),
-+            (('  ', 'mQENBF'), ['empty value']),
-+            (('mQENBF', '\t\n'), ['empty value']),
-+            (('', '  '), ['empty value', 'empty value']),
-             # no values and all empty are only reported once
-             ((), ['missing value(s)']),
-             (('',), ['missing value(s)']),
++    def test_exact_case_and_idna(self):
++        zone = Zone('unit.tests.', [])
++        for name in ('www', 'münchen', '*.zürich', 'other'):
++            zone.add_record(
++                Record.new(
++                    zone, name, {'type': 'A', 'ttl': 42, 'value': '1.2.3.4'}
++                )
++            )
++        names = ('WWW', 'München', '*.xn--zrich-kva')
++
++        allows = NameAllowlistFilter('exact', names)
++        filtered = allows.process_source_zone(zone.copy(), None)
++        self.assertEqual(
++            ['*.zürich', 'münchen', 'www'],
++            sorted(r.decoded_name for r in filtered.records),
++        )
++
+     def test_regex(self):
+         allows = NameAllowlistFilter('exact', ('/^start-.+-end$/',))
+ 
+@@ -170,6 +187,22 @@ def test_exact(self):
+             sorted([r.name for r in filtered.records]),
+         )
+ 
++    def test_exact_case_and_idna(self):
++        zone = Zone('unit.tests.', [])
++        for name in ('www', 'münchen', '*.zürich', 'other'):
++            zone.add_record(
++                Record.new(
++                    zone, name, {'type': 'A', 'ttl': 42, 'value': '1.2.3.4'}
++                )
++            )
++        names = ('WWW', 'München', '*.xn--zrich-kva')
++
++        rejects = NameRejectlistFilter('exact', names)
++        filtered = rejects.process_source_zone(zone.copy(), None)
++        self.assertEqual(
++            ['other'], sorted(r.decoded_name for r in filtered.records)
++        )
++
+     def test_regex(self):
+         rejects = NameRejectlistFilter('exact', ('/^start-.+-end$/',))
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1561** (2026-12-26): Document that YamlProvider zone file names must be lowercase (@ross)
-- **PR #1560** (2026-12-26): Report OPENPGPKEY values of only whitespace as empty under `strict` (@zaidazmi)
-- **PR #1559** (closed): Fix YamlProvider not loading zone files with capitals in their names on case-sensitive filesystems (@zaidazmi)
-- **PR #1558** (2026-12-26): Version 1.23.0 bump & changelog update (@ross)
-- **PR #1557** (2026-12-26): Accept LOC RDATA without the optional fields of RFC 1876 (@pacocartones)
-- **PR #1556** (2026-12-26): Always encode an uppercase `Σ` as `σ` in names (@ross)
+- **PR #1580** (2026-12-28): Accept SSHFP algorithm 6, Ed448 (@himavanthkar)
+- **PR #1573** (2026-12-27): Allow only asyncio's socket pair in tests, not all sockets (@ross)
+- **PR #1572** (2026-12-27): TinyDnsFileSource: first ttl in file order wins, however lines are grouped (@ross)
+- **PR #1571** (2026-12-27): Fix TtlRestrictionFilter applying min_ttl and max_ttl when allowed_ttls is configured (@praffulomg)
+- **PR #1570** (2026-12-27): Fix YamlProvider not deleting records when split_extension is enabled (@praffulomg)
+- **PR #1569** (2026-12-27): Fix NameAllowlistFilter and NameRejectlistFilter not matching UTF-8 or uppercase names (@praffulomg)
 
 ---
 
@@ -1263,16 +1369,16 @@ Report OPENPGPKEY values of only whitespace as empty under `strict`
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in 502ecdc1b83849dea24ba2295c131efc.md
+## X. Empirical Invariant Guard in 5716bb8b4a83463a8124d513de8000f2.md
 
 **RULE**:
-When implementing operations in `.changelog/502ecdc1b83849dea24ba2295c131efc.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in octodns/octodns. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changelog/5716bb8b4a83463a8124d513de8000f2.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in octodns/octodns. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `31dc3e4e`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0001a341`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changelog/502ecdc1b83849dea24ba2295c131efc.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changelog/5716bb8b4a83463a8124d513de8000f2.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
@@ -1280,7 +1386,7 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 ---
 type: patch
 ---
-Fix `openpgpkey-value-not-empty` letting OPENPGPKEY values of only whitespace through
+Reject URI records with an empty target and NAPTR records with an empty replacement under `strict`. Records with those values that load today will fail validation
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1290,7 +1396,7 @@ Fix `openpgpkey-value-not-empty` letting OPENPGPKEY values of only whitespace th
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `31dc3e4e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0001a341` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

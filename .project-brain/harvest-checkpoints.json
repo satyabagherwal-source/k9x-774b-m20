@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-28T22:08:23.128Z",
+  "last_updated": "2026-12-28T22:25:21.955Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3591,14 +3591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "content_hash": "c4b103c4deb7b2c9013715955a3453069c1b1932acb39fa89e4140f0e54e82f0",
-      "verified_at": "2026-12-28T21:16:31.464Z",
+      "content_hash": "9cf7965f70535fd8ff19d9c5ea470d587c5d0adf8d2aef07521a979a3fd49c9e",
+      "verified_at": "2026-12-28T22:25:21.954Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T21:16:31.464Z"
+      "last_updated": "2026-12-28T22:25:21.954Z"
     },
     "adobe/react-spectrum": {
       "repository": "adobe/react-spectrum",
@@ -8316,14 +8316,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-octodns-octodns",
-      "content_hash": "e73176d490ea0b785cea4b497e3457e52294459ee379cccec92054d850cacc4e",
-      "verified_at": "2026-12-27T10:40:54.502Z",
+      "content_hash": "6c42cc642bd54fbb9e1db13408395bfcd8b6f8f2d2bbe7066f4c7c3dc20b71db",
+      "verified_at": "2026-12-28T22:25:14.306Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T10:40:54.502Z"
+      "last_updated": "2026-12-28T22:25:14.306Z"
     },
     "Netflix/dynomite": {
       "repository": "Netflix/dynomite",
