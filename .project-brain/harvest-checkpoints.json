@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-28T02:00:37.514Z",
+  "last_updated": "2026-12-28T02:16:56.544Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2126,14 +2126,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b",
-      "content_hash": "eaa88d58f7d6d0fbd876b45a396142107498f4111494deb8a375bf3bc8e7d41e",
-      "verified_at": "2026-12-25T02:20:24.585Z",
+      "content_hash": "3f00dfd354140679d9e89c9f16e3ddae33b2a4a31f7c01266c96e849bd1b75ff",
+      "verified_at": "2026-12-28T02:16:54.793Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T02:20:24.585Z"
+      "last_updated": "2026-12-28T02:16:54.793Z"
     },
     "openbmb/MiniCPM-V-4.7-1B": {
       "repository": "openbmb/MiniCPM-V-4.7-1B",
@@ -11691,14 +11691,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tokio-rs-tokio",
-      "content_hash": "0681492a838ce56873338ca51a6ab95625b0ad6f421db1b79a14bf41b2a1b425",
-      "verified_at": "2026-12-25T04:00:45.196Z",
+      "content_hash": "5102a088902c0b76d3a2c71947bb3ebc728a2e5e8eec64287a62059f1dd97b17",
+      "verified_at": "2026-12-28T02:16:56.543Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T04:00:45.196Z"
+      "last_updated": "2026-12-28T02:16:56.543Z"
     },
     "SimonSchubert/LinuxCommandLibrary": {
       "repository": "SimonSchubert/LinuxCommandLibrary",

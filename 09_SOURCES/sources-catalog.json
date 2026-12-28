@@ -1365,8 +1365,8 @@
     "sourceUrl": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B",
     "sourceVersion": "hf-openbmb-minicpm-v-4.7-35b-a3b",
     "license": "Open-Source",
-    "contentHash": "eaa88d58f7d6d0fbd876b45a396142107498f4111494deb8a375bf3bc8e7d41e",
-    "lastHarvestedAt": "2026-12-25T02:20:24.574Z",
+    "contentHash": "3f00dfd354140679d9e89c9f16e3ddae33b2a4a31f7c01266c96e849bd1b75ff",
+    "lastHarvestedAt": "2026-12-28T02:16:54.779Z",
     "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b"
   },
   "hf-openbmb-minicpm-v-4.7-1b": {
@@ -7763,10 +7763,10 @@
     "repository": "tokio-rs/tokio",
     "platform": "github",
     "sourceUrl": "https://github.com/tokio-rs/tokio",
-    "sourceVersion": "1aa0232a",
+    "sourceVersion": "96a844a2",
     "license": "MIT",
-    "contentHash": "0681492a838ce56873338ca51a6ab95625b0ad6f421db1b79a14bf41b2a1b425",
-    "lastHarvestedAt": "2026-12-25T04:00:45.185Z",
+    "contentHash": "5102a088902c0b76d3a2c71947bb3ebc728a2e5e8eec64287a62059f1dd97b17",
+    "lastHarvestedAt": "2026-12-28T02:16:56.531Z",
     "learningId": "learn-github-tokio-rs-tokio"
   },
   "simonschubert-linuxcommandlibrary": {

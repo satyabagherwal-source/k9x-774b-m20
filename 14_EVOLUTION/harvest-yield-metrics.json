@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T02:00:37.510Z",
-  "total_cycles_completed": 20917,
-  "total_learnings_persisted": 20917,
-  "total_rules_promoted": 17540,
+  "last_updated": "2026-12-28T02:16:56.539Z",
+  "total_cycles_completed": 20919,
+  "total_learnings_persisted": 20919,
+  "total_rules_promoted": 17541,
   "history": [
-    {
-      "timestamp": "2026-12-27T01:04:38.816Z",
-      "repository": "Qwen/Qwen3-0.6B",
-      "learningId": "learn-huggingface-qwen-qwen3-0-6b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-27T01:04:53.937Z",
-      "repository": "LLPhant/LLPhant",
-      "learningId": "learn-github-llphant-llphant",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-27T01:20:42.789Z",
       "repository": "google-t5/t5-small",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-28T02:00:37.510Z",
       "repository": "bee-san/Ciphey",
       "learningId": "learn-github-bee-san-ciphey",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T02:16:54.788Z",
+      "repository": "openbmb/MiniCPM-V-4.7-35B-A3B",
+      "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T02:16:56.539Z",
+      "repository": "tokio-rs/tokio",
+      "learningId": "learn-github-tokio-rs-tokio",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

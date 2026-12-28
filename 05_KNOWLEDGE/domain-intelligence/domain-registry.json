@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T02:00:48.396Z",
+  "last_updated": "2026-12-28T02:17:12.857Z",
   "total_records": 4917,
   "domains": {
     "A": {
@@ -10687,8 +10687,8 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zvec-ai-zvec-grep-learnings-technical-construction-intelligence-zvec-ai-zvec-gre.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "7ebbf9a8ad3d69ce6d57be75f7ecbfae84ddfa98707c0212506e9e8b3b5eda19",
-      "created_at": "2026-12-28T01:32:46.583Z"
+      "content_hash": "3d17f43d61984b3235ac21ed4a3623048be7a5eb8ed6188bf5498d676798657c",
+      "created_at": "2026-12-28T02:17:12.857Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -19469,8 +19469,8 @@
       "title": "Technical Construction Intelligence: tokio-rs/tokio Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tokio-rs-tokio-technical-construction-intelligence-tokio-rs-tokio-core-invariant.md",
       "repository": "tokio-rs/tokio",
-      "content_hash": "b79a037538cef18d7c648fb80ded057f1f314fad1ccb3d122461424004c84ecd",
-      "created_at": "2026-12-25T04:00:46.678Z"
+      "content_hash": "7a7d76d23bce02cc7916966c023abe278dd8ee510c172fa1812d050a8b7a205e",
+      "created_at": "2026-12-28T02:16:57.597Z"
     },
     "domain_intelligence-technical-construction-intelligence-starrocks-starrocks-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-starrocks-starrocks-core-invariants",
@@ -19496,8 +19496,8 @@
       "title": "Technical Construction Intelligence: tokio-rs-tokio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tokio-rs-tokio-learnings-technical-construction-intelligence-tokio-rs-tokio-lear.md",
       "repository": "tokio-rs-tokio-learnings",
-      "content_hash": "307d1215fffc0665718bddf90360d94ffcf3052d07f7ac391b8a1fc286536aab",
-      "created_at": "2026-12-25T04:01:44.419Z"
+      "content_hash": "5ec52a45dcef2d844c5979affc7eb354697631b1298c08416ab4745c08dc2641",
+      "created_at": "2026-12-28T02:17:08.294Z"
     },
     "DOM-D-65E545AD": {
       "record_id": "DOM-D-65E545AD",
@@ -21489,8 +21489,8 @@
       "title": "Research & Knowledge Intelligence: openbmb/MiniCPM-V-4.7-35B-A3B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openbmb-minicpm-v-4-7-35b-a3b-research-knowledge-intelligence-openbmb-minicpm.md",
       "repository": "openbmb/MiniCPM-V-4.7-35B-A3B",
-      "content_hash": "ae570a54633f63f6a618e2005ef501e1a0a15ddccc84fc2a34fb75c6133e3b44",
-      "created_at": "2026-12-25T02:20:25.073Z"
+      "content_hash": "afcb0c05ef0c90466cc639be05f84113688bc90bff21ffbcb284b7522e585317",
+      "created_at": "2026-12-28T02:16:55.412Z"
     },
     "DOM-D-C5F6E511": {
       "record_id": "DOM-D-C5F6E511",
@@ -21540,8 +21540,8 @@
       "title": "Research & Knowledge Intelligence: hf-openbmb-minicpm-v-4.7-35b-a3b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openbmb-minicpm-v-4-7-35b-a3b-learnings-research-knowledge-intelligence-hf-op.md",
       "repository": "hf-openbmb-minicpm-v-4.7-35b-a3b-learnings",
-      "content_hash": "a309113c17045926fdfab4f3b523d79dafdd65b2e367056db7c55efb1b49f093",
-      "created_at": "2026-12-25T02:20:43.344Z"
+      "content_hash": "2de3d36da65f6f43467018cbeab6aaabeb80b4afcd83f19a62169faab2c434fd",
+      "created_at": "2026-12-28T02:17:09.823Z"
     },
     "domain_intelligence-architecture-intelligence-shifthackz-sdai-kmp-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-shifthackz-sdai-kmp-learnings-core-invariants",

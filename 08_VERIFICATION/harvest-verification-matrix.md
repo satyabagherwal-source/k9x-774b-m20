@@ -22301,3 +22301,5 @@
 | `CYCLE-20261228-R854` | `2026-12-28T02:00:28.408Z` | `astral-sh/ruff` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16217` | Yes (`4bd9afd5...`) |
 | `CYCLE-20261228-RB83` | `2026-12-28T02:00:32.403Z` | `mrkai77/Loop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16218` | Yes (`7d497e71...`) |
 | `CYCLE-20261228-RF5K` | `2026-12-28T02:00:37.496Z` | `bee-san/Ciphey` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16219` | Yes (`7898ea35...`) |
+| `CYCLE-20261228-CD83` | `2026-12-28T02:16:54.771Z` | `openbmb/MiniCPM-V-4.7-35B-A3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-35b-a3b-learnings.md` | Yes (`3f00dfd3...`) |
+| `CYCLE-20261228-CEKS` | `2026-12-28T02:16:56.524Z` | `tokio-rs/tokio` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14910` | Yes (`5102a088...`) |

@@ -22334,3 +22334,5 @@ Every entry in this ledger must capture:
 | `learn-github-astral-sh-ruff` | `https://github.com/astral-sh/ruff` | `a9021780` | Multi-dimensional audit evidence | 2026-12-28T02:00:28.414Z |
 | `learn-github-mrkai77-loop` | `https://github.com/mrkai77/Loop` | `8e391f54` | Multi-dimensional audit evidence | 2026-12-28T02:00:32.408Z |
 | `learn-github-bee-san-ciphey` | `https://github.com/bee-san/Ciphey` | `59b5a48f` | Multi-dimensional audit evidence | 2026-12-28T02:00:37.502Z |
+| `learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b` | `https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B` | `hf-openbmb` | Multi-dimensional audit evidence | 2026-12-28T02:16:54.779Z |
+| `learn-github-tokio-rs-tokio` | `https://github.com/tokio-rs/tokio` | `96a844a2` | Multi-dimensional audit evidence | 2026-12-28T02:16:56.531Z |

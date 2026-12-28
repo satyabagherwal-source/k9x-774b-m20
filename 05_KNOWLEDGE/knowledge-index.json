@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-28T02:00:48.844Z",
+  "last_updated": "2026-12-28T02:17:13.661Z",
   "total_verified_learnings": 9429,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112071,9 +112071,9 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "7ebbf9a8ad3d69ce6d57be75f7ecbfae84ddfa98707c0212506e9e8b3b5eda19",
+      "content_hash": "3d17f43d61984b3235ac21ed4a3623048be7a5eb8ed6188bf5498d676798657c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T01:32:46.583Z"
+      "persisted_at": "2026-12-28T02:17:12.857Z"
     },
     "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona",
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "9d6b23637cc48918c37f03bcf54bcc704d3ddbc5b467bd4c3d3357a12c3ca8f6",
+      "content_hash": "560642b6a6803fc8c4873f6890f17bdb550386ab11a7d9131cc304643582b58e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T01:32:47.123Z"
+      "persisted_at": "2026-12-28T02:17:13.286Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "74ce3b3eee1c45443d78014ba306546c2784187537f8a507aa293635ebc2590f",
+      "content_hash": "ea7c5496294f1cebdab1af30adccfdc1d9f4d489def17193015c29f0c50c848a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T01:32:47.621Z"
+      "persisted_at": "2026-12-28T02:17:13.661Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -246873,8 +246873,8 @@
       "slug": "tokio-rs-tokio",
       "platform": "github",
       "source_url": "https://github.com/tokio-rs/tokio",
-      "source_version": "1aa0232a",
-      "content_hash": "0681492a838ce56873338ca51a6ab95625b0ad6f421db1b79a14bf41b2a1b425",
+      "source_version": "96a844a2",
+      "content_hash": "5102a088902c0b76d3a2c71947bb3ebc728a2e5e8eec64287a62059f1dd97b17",
       "dossier_path": "07_PROJECT_LEARNING/tokio-rs-tokio-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tokio-rs-tokio-learnings.md",
       "promoted_rules": [
@@ -246966,7 +246966,7 @@
         {
           "number": 14910,
           "title": "preserve deferred wakes when a current-thread poll hook panics",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         },
         {
           "number": 15190,
@@ -246989,7 +246989,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T04:00:44.471Z",
+      "verified_at": "2026-12-28T02:16:55.983Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -247031,10 +247031,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tokio-rs-tokio-technical-construction-intelligence-tokio-rs-tokio-core-invariant.md",
       "title": "Technical Construction Intelligence: tokio-rs/tokio Core Invariants",
       "repository": "tokio-rs/tokio",
-      "source_version": "1aa0232a",
-      "content_hash": "b79a037538cef18d7c648fb80ded057f1f314fad1ccb3d122461424004c84ecd",
+      "source_version": "96a844a2",
+      "content_hash": "7a7d76d23bce02cc7916966c023abe278dd8ee510c172fa1812d050a8b7a205e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T04:00:46.678Z"
+      "persisted_at": "2026-12-28T02:16:57.597Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tokio-rs-tokio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tokio-rs-tokio",
@@ -247043,10 +247043,10 @@
       "relative_path": "08_VERIFICATION/tokio-rs-tokio-verification-protocol-empirical-defect-shield-for-tokio-rs-tokio.md",
       "title": "Verification Protocol: Empirical Defect Shield for tokio-rs/tokio",
       "repository": "tokio-rs/tokio",
-      "source_version": "1aa0232a",
-      "content_hash": "164c79fb8fa8c7c98757ff52423d2336136cf06946237beed96a6f0149eab3cd",
+      "source_version": "96a844a2",
+      "content_hash": "3da555a58cebb6b4ae3244e706391bc5d3a634f8f0bf307cc0ab5af7b58f6d2e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T04:00:47.760Z"
+      "persisted_at": "2026-12-28T02:16:58.024Z"
     },
     "learn-github-starrocks-starrocks": {
       "learning_id": "learn-github-starrocks-starrocks",
@@ -247431,9 +247431,9 @@
       "title": "Technical Construction Intelligence: tokio-rs-tokio-learnings Core Invariants",
       "repository": "tokio-rs-tokio-learnings",
       "source_version": "HEAD",
-      "content_hash": "307d1215fffc0665718bddf90360d94ffcf3052d07f7ac391b8a1fc286536aab",
+      "content_hash": "5ec52a45dcef2d844c5979affc7eb354697631b1298c08416ab4745c08dc2641",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T04:01:44.419Z"
+      "persisted_at": "2026-12-28T02:17:08.294Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tokio-rs-tokio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tokio-rs-tokio-learnings",
@@ -247443,9 +247443,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tokio-rs-tokio-learnings",
       "repository": "tokio-rs-tokio-learnings",
       "source_version": "HEAD",
-      "content_hash": "d7c15d8c4bcb6c56c16e08f96383441fa514c74a49545b7549fcb741101f2a81",
+      "content_hash": "99c846fbbe1d58d214f77ebe1e2b68b0c7e43b173d06a4c098a16c0cfb8cf0f7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T04:01:44.869Z"
+      "persisted_at": "2026-12-28T02:17:08.738Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-jev-27b-vl-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-jev-27b-vl-learnings-core-invariant",
@@ -257694,7 +257694,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B",
       "source_version": "hf-openbmb-minicpm-v-4.7-35b-a3b",
-      "content_hash": "eaa88d58f7d6d0fbd876b45a396142107498f4111494deb8a375bf3bc8e7d41e",
+      "content_hash": "3f00dfd354140679d9e89c9f16e3ddae33b2a4a31f7c01266c96e849bd1b75ff",
       "dossier_path": "07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-35b-a3b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-35b-a3b-learnings.md",
       "promoted_rules": [],
@@ -257703,7 +257703,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T02:20:24.066Z",
+      "verified_at": "2026-12-28T02:16:54.224Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -257732,9 +257732,9 @@
       "title": "Research & Knowledge Intelligence: hf-openbmb-minicpm-v-4.7-35b-a3b-learnings Core Invariants",
       "repository": "hf-openbmb-minicpm-v-4.7-35b-a3b-learnings",
       "source_version": "HEAD",
-      "content_hash": "a309113c17045926fdfab4f3b523d79dafdd65b2e367056db7c55efb1b49f093",
+      "content_hash": "2de3d36da65f6f43467018cbeab6aaabeb80b4afcd83f19a62169faab2c434fd",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T02:20:43.344Z"
+      "persisted_at": "2026-12-28T02:17:09.823Z"
     },
     "domain_intelligence-architecture-intelligence-shifthackz-sdai-kmp-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-shifthackz-sdai-kmp-learnings-core-invariants",
@@ -541180,25 +541180,25 @@
       "rule_number": 14910,
       "title": "preserve deferred wakes when a current-thread poll hook panics",
       "source_url": "https://github.com/tokio-rs/tokio",
-      "source_version": "acee7320",
+      "source_version": "96a844a2",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-19T06:18:48.067Z"
+      "verified_at": "2026-12-28T02:16:55.983Z"
     },
     "candidate_directive-preserve-deferred-wakes-when-a-current-thread-poll-hook-panics": {
       "item_id": "candidate_directive-preserve-deferred-wakes-when-a-current-thread-poll-hook-panics",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-0SII-preserve-deferred-wakes-when-a-current-thread-poll-hook-panics.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-CF11-preserve-deferred-wakes-when-a-current-thread-poll-hook-panics.md",
       "title": "preserve deferred wakes when a current-thread poll hook panics",
       "repository": "tokio-rs/tokio",
-      "source_version": "acee7320",
-      "content_hash": "d13e7a475716876dca00280b0a2e96e28ef0c829167064846aea8cf1e71a19d6",
+      "source_version": "96a844a2",
+      "content_hash": "934126e4bb945db58cb6850a21e37e5d0c4775ae0d8d38e6aa107b453cc1b198",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T06:18:49.052Z"
+      "persisted_at": "2026-12-28T02:16:57.110Z"
     },
     "rule-14911": {
       "learning_id": "rule-14911",
@@ -541230,13 +541230,13 @@
       "item_id": "candidate_directive-rt-preserve-deferred-wakes-when-a-current-thread-poll-hook-panics",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-12VZ-rt-preserve-deferred-wakes-when-a-current-thread-poll-hook-panics.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-CNA9-rt-preserve-deferred-wakes-when-a-current-thread-poll-hook-panics.md",
       "title": "rt: preserve deferred wakes when a current-thread poll hook panics",
       "repository": "tokio-rs-tokio-learnings",
       "source_version": "HEAD",
-      "content_hash": "d6db88a1caff99e9fa6111280f9a4433bfd5ba40690e21950bca9c9d914e5af2",
+      "content_hash": "3f9929684aba49d14f4c00d32f91ec31ff60f1845c2b39bb280396d464061643",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T06:19:02.496Z"
+      "persisted_at": "2026-12-28T02:17:07.810Z"
     },
     "rule-14912": {
       "learning_id": "rule-14912",
@@ -588077,13 +588077,13 @@
       "item_id": "candidate_directive-daemon-build-watcher-index-requests-from-file-changes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-RLGA-daemon-build-watcher-index-requests-from-file-changes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-CQSK-daemon-build-watcher-index-requests-from-file-changes.md",
       "title": "daemon): build watcher index requests from file changes",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "2549d1661e0cfbe9f4aa82f94d2fcd3c29f10858f147f868717fa628df3ac655",
+      "content_hash": "23204cdf2e3cf7a7e7c7c17d4aa2b5246d66693848ddd6c1cd7a74e98cffab80",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T01:32:46.043Z"
+      "persisted_at": "2026-12-28T02:17:12.358Z"
     },
     "candidate_directive-deps-require-volcengine-python-sdk-5-0-65-for-ark": {
       "item_id": "candidate_directive-deps-require-volcengine-python-sdk-5-0-65-for-ark",

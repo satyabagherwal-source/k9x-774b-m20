@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-25T04:01:42.198Z",
+  "timestamp": "2026-12-28T02:17:07.569Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tokio-rs-tokio-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tokio-rs-tokio-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-25T04:01:42.198Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-28T02:17:07.569Z`  
 > **Learning ID**: `LEARN-EVO-tokio-rs-tokio-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), B (Product Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 82%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 80%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tokio-rs-tokio-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tokio-rs-tokio-learnings.md`  
 > **Source**: github ([https://github.com/tokio-rs/tokio](https://github.com/tokio-rs/tokio))  
-> **Source Version**: `1aa0232a`  
+> **Source Version**: `96a844a2`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T04:00:42.845Z  
+> **Timestamp**: 2026-12-28T02:16:54.651Z  
 > **Learning ID**: `learn-github-tokio-rs-tokio`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tokio-rs-tokio-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tokio-rs/tokio](https://github.com/tokio-rs/tokio))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T04:00:42.837Z  
+> **Harvest Timestamp**: 2026-12-28T02:16:54.642Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A runtime for writing reliable asynchronous applications with Rust. Provides I/O, networking, scheduling, timers, ...
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 34215 stars
+- **Stars / Engagement**: 34268 stars
 
 ---
 
@@ -1965,11 +1965,11 @@ where
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #8952** (2026-12-24): **macros: don't shadow a caller's `BRANCHES` in `select!`**
-  *Symptoms*: ## Motivation  `select!` declares `const BRANCHES` in the scope where it expands the caller's code. If the caller has their own `BRANCHES` constant, it gets replaced by the number of branches:  ```rust const BRANCHES: u32 = 100;  let res = tokio::select! {     x = async { BRANCHES } => x, }; assert_eq!(res, 100); // fails, res is 1 ```  `join!` had the same problem with `COUNT` (#7637).  ## Solution  Move the constant into the generated `__tokio_select_util` module, next to the output enum.  Refs: #7637 
+- **Issue #8995** (2026-12-27): **Merge 'tokio-1.55.1' into 'master'**
+  *Symptoms*: Stacked on #8994.
 
-- **Issue #8950** (2026-12-23): **codec: fix dead `SinkExt::send` doc links**
-  *Symptoms*: On docs.rs, the `SinkExt::send` intra-doc links on [`Framed`](https://docs.rs/tokio-util/latest/tokio_util/codec/struct.Framed.html#cancellation-safety) and [`FramedWrite`](https://docs.rs/tokio-util/latest/tokio_util/codec/struct.FramedWrite.html#cancellation-safety) are 404s, because `futures-util` is built there without its `sink` feature. Enabling it would leave them dead in `cargo doc --no-deps` builds, such as the PR previews. Thus, link to docs.rs directly, like the `StreamExt::next` link on `Framed`. 
+- **Issue #8994** (2026-12-27): **chore: prepare Tokio v1.55.1**
+  *Symptoms*: Stacked on #8993.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1986,216 +1986,625 @@ where
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d527a07a` (2026-12-23)
-**Commit Message**: stream: cancel timeout when the stream ends (#8891)
+### Incident Patch 1: `cbf76887` (2026-12-18)
+**Commit Message**: rt: preserve deferred wakes when a current-thread poll hook panics (#8926)
 
-Co-authored-by: Agent-Yan <[REDACTED_EMAIL]>
-
-**File**: `tokio-stream/src/stream_ext/timeout.rs` (modified, +16/-11)
+**File**: `tokio/src/runtime/scheduler/current_thread/mod.rs` (modified, +13/-2)
 ```diff
-@@ -18,7 +18,7 @@ pin_project! {
-         #[pin]
-         stream: Fuse<S>,
-         #[pin]
--        deadline: Sleep,
-+        deadline: Option<Sleep>,
-         duration: Duration,
-         poll_deadline: bool,
-     }
-@@ -34,7 +34,7 @@ impl<S: Stream> Timeout<S> {
+@@ -62,6 +62,9 @@ struct Core {
+     /// Scheduler run queue
+     tasks: VecDeque<Notified>,
  
-         Timeout {
-             stream: Fuse::new(stream),
--            deadline,
-+            deadline: Some(deadline),
-             duration: safe_delay(duration),
-             poll_deadline: true,
-         }
-@@ -45,21 +45,26 @@ impl<S: Stream> Stream for Timeout<S> {
-     type Item = Result<S::Item, Elapsed>;
++    /// Deferred wakes travel with the core if a poll hook unwinds.
++    defer: Defer,
++
+     /// Current tick
+     tick: u32,
  
-     fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
--        let me = self.project();
-+        let mut me = self.project();
-+        let Some(deadline) = me.deadline.as_mut().as_pin_mut() else {
-+            return Poll::Ready(None);
-+        };
+@@ -171,6 +174,7 @@ impl CurrentThread {
  
-         match me.stream.poll_next(cx) {
--            Poll::Ready(v) => {
--                if v.is_some() {
--                    me.deadline.reset(Instant::now() + *me.duration);
--                    *me.poll_deadline = true;
--                }
--                return Poll::Ready(v.map(Ok));
-+            Poll::Ready(Some(item)) => {
-+                deadline.reset(Instant::now() + *me.duration);
-+                *me.poll_deadline = true;
-+                return Poll::Ready(Some(Ok(item)));
-+            }
-+            Poll::Ready(None) => {
-+                me.deadline.set(None);
-+                return Poll::Ready(None);
-             }
-             Poll::Pending => {}
--        };
-+        }
+         let core = AtomicCell::new(Some(Box::new(Core {
+             tasks: VecDeque::with_capacity(INITIAL_CAPACITY),
++            defer: Defer::new(),
+             tick: 0,
+             driver: Some(driver),
+             metrics: MetricsBatch::new(&handle.shared.worker_metrics),
+@@ -234,8 +238,8 @@ impl CurrentThread {
+         Some(CoreGuard {
+             context: scheduler::Context::CurrentThread(Context {
+                 handle: handle.clone(),
++                defer: core.defer.take(),
+                 core: RefCell::new(Some(core)),
+-                defer: Defer::new(),
+             }),
+             scheduler: self,
+         })
+@@ -817,6 +821,11 @@ impl CoreGuard<'_> {
+                     core = c;
  
-         if *me.poll_deadline {
--            ready!(me.deadline.poll(cx));
-+            ready!(deadline.poll(cx));
-             *me.poll_deadline = false;
-             return Poll::Ready(Some(Err(Elapsed::new())));
-         }
+                     if let Ready(v) = res {
++                        // Deliver deferred wakes rather than carrying them
++                        // to a later call.
++                        if !context.defer.is_empty() {
++                            core = context.park_yield(core, handle);
++                        }
+                         return (core, Some(v));
+                     }
+                 }
+@@ -910,7 +919,9 @@ impl Drop for CoreGuard<'_> {
+     fn drop(&mut self) {
+         let context = self.context.expect_current_thread();
+ 
+-        if let Some(core) = context.core.borrow_mut().take() {
++        if let Some(mut core) = context.core.borrow_mut().take() {
++            core.defer = context.defer.take();
++
+             // Replace old scheduler back into the state to allow
+             // other threads to pick it up and drive it.
+             self.scheduler.core.set(core);
 ```
 
-**File**: `tokio-stream/src/stream_ext/timeout_repeating.rs` (modified, +14/-9)
+**File**: `tokio/src/runtime/scheduler/defer.rs` (modified, +6/-0)
 ```diff
-@@ -15,15 +15,15 @@ pin_project! {
-         #[pin]
-         stream: Fuse<S>,
-         #[pin]
--        interval: Interval,
-+        interval: Option<Interval>,
-     }
- }
- 
- impl<S: Stream> TimeoutRepeating<S> {
-     pub(super) fn new(stream: S, interval: Interval) -> Self {
-         TimeoutRepeating {
-             stream: Fuse::new(stream),
--            interval,
-+            interval: Some(interval),
+@@ -12,6 +12,12 @@ impl Defer {
          }
      }
- }
-@@ -33,18 +33,23 @@ impl<S: Stream> Stream for TimeoutRepeating<S> {
  
-     fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-         let mut me = self.project();
-+        let Some(mut interval) = me.interval.as_mut().as_pin_mut() else {
-+            return Poll::Ready(None);
-+        };
- 
-         match me.stream.poll_next(cx) {
--            Poll::Ready(v) => {
--                if v.is_some() {
--                    me.interval.reset();
--                }
--                return Poll::Ready(v.map(Ok));
-+            Poll::Ready(Some(item)) => {
-+                interval.reset();
-+                return Poll::Ready(Some(Ok(item)));
-+            }
-+            Poll::Ready(None) => {
-+                me.interval.set(None);
-+                return Poll::Ready(None);
-             }
-             Poll::Pending => {}
--        };
++    pub(crate) fn take(&self) -> Defer {
++        Defer {
++            deferred: RefCell::new(self.deferred.take()),
 +        }
- 
--        ready!(me.interval.poll_tick(cx));
-+        ready!(interval.poll_tick(cx));
-         Poll::Ready(Some(Err(Elapsed::new())))
-     }
++    }
++
+     pub(crate) fn defer(&self, waker: &Waker) {
+         let mut deferred = self.deferred.borrow_mut();
  
 ```
 
-**File**: `tokio-stream/tests/stream_timeout.rs` (modified, +35/-0)
+**File**: `tokio/tests/rt_basic.rs` (modified, +59/-1)
 ```diff
-@@ -94,6 +94,25 @@ async fn return_elapsed_errors_only_once() {
-     assert_ready_eq!(stream.poll_next(), None);
+@@ -6,7 +6,7 @@ use tokio::sync::oneshot;
+ use tokio::time::{timeout, Duration};
+ use tokio_test::{assert_err, assert_ok};
+ 
+-use std::future::Future;
++use std::future::{poll_fn, Future};
+ use std::pin::Pin;
+ use std::sync::atomic::{AtomicBool, Ordering};
+ use std::task::{Context, Poll};
+@@ -264,6 +264,64 @@ fn runtime_usable_after_waker_panics_in_driver() {
+     drop(rt);
  }
  
-+#[tokio::test(start_paused = true)]
-+async fn repeating_timeout_cancels_tick_at_end_of_stream() {
-+    let (tx, rx) = tokio::sync::mpsc::unbounded_channel::<()>();
-+    let interval = time::interval_at(time::Instant::now() + ms(100), ms(100));
-+    let stream =
-+        tokio_stream::wrappers::UnboundedReceiverStream::new(rx).timeout_repeating(interval);
-+    let mut stream = task::spawn(stream);
++#[test]
++#[cfg(all(tokio_unstable, panic = "unwind"))]
++fn yielded_task_resumes_after_poll_hook_panics() {
++    let first = AtomicBool::new(true);
++    let rt = runtime::Builder::new_current_thread()
++        .enable_time()
++        .start_paused(true)
++        .on_after_task_poll(move |_| {
++            if first.swap(false, Ordering::SeqCst) {
++                panic!("hook panicked");
++            }
++        })
++        .build()
++        .unwrap();
++    let task = rt.spawn(tokio::task::yield_now());
++    let res = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
++        rt.block_on(tokio::task::yield_now());
++    }));
++    assert!(res.is_err());
 +
-+    assert_pending!(stream.poll_next());
++    // An immediately ready future shouldn't discard the deferred wake.
++    rt.block_on(async {});
 +
-+    drop(tx);
-+    assert_ready_eq!(stream.poll_next(), None);
-+    assert!(!stream.is_woken());
-+
-+    sleep(ms(200)).await;
-+    assert!(!stream.is_woken(), "the old tick woke the completed stream");
-+    assert_ready_eq!(stream.poll_next(), None);
++    rt.block_on(async {
++        assert_ok!(assert_ok!(timeout(Duration::from_secs(1), task).await));
++    });
 +}
 +
- #[tokio::test]
- async fn no_timeouts() {
-     let stream = stream::iter(vec![1, 3, 5])
-@@ -115,3 +134,19 @@ async fn duration_max_does_not_overflow() {
- 
-     assert_ready_eq!(stream.poll_next(), Some(Ok(1)));
- }
++#[test]
++fn deferred_wake_is_delivered_before_block_on_returns() {
++    use std::sync::atomic::AtomicUsize;
++    use std::sync::Arc;
++    use std::task::{Wake, Waker};
 +
-+#[tokio::test(start_paused = true)]
-+async fn cancels_deadline_at_end_of_stream() {
-+    let (tx, rx) = tokio::sync::mpsc::unbounded_channel::<()>();
-+    let stream = tokio_stream::wrappers::UnboundedReceiverStream::new(rx).timeout(ms(100));
-+    let mut stream = task::spawn(stream);
++    struct Count(AtomicUsize);
 +
-+    assert_pending!(stream.poll_next());
++    impl Wake for Count {
++        fn wake(self: Arc<Self>) {
++            self.0.fetch_add(1, Ordering::SeqCst);
++        }
++    }
 +
-+    drop(tx);
-+    assert_ready_eq!(stream.poll_next(), None);
-+    assert!(!stream.is_woken());
++    let rt = rt();
++    let count = Arc::new(Count(AtomicUsize::new(0)));
++    let waker = Waker::from(count.clone());
 +
-+    sleep(ms(200)).await;
-+    assert!(!stream.is_woken());
++    // The future completes in the same poll that defers the wake.
++    rt.block_on(poll_fn(|_| {
++        let mut cx = Context::from_waker(&waker);
++        assert!(std::pin::pin!(tokio::task::yield_now())
++            .poll(&mut cx)
++            .is_pending());
++        Poll::Ready(())
++    }));
++
++    assert_eq!(count.0.load(Ordering::SeqCst), 1);
 +}
++
+ #[test]
+ #[cfg(panic = "unwind")]
+ fn runtime_usable_after_park_callbacks_panic() {
 ```
 
 ---
 
-### Incident Patch 2: `5223c539` (2026-12-23)
-**Commit Message**: codec: fix dead `SinkExt::send` doc links (#8950)
+### Incident Patch 2: `62d3589d` (2026-12-25)
+**Commit Message**: io-uring: catch panics in finished operations (#8779)
 
-On docs.rs, the `SinkExt::send` intra-doc links on `Framed` and
-`FramedWrite` are 404s, because `futures-util` is built there without
-its `sink` feature. Enabling it would leave them dead in
-`cargo doc --no-deps` builds, such as the PR previews. Thus, link to
-docs.rs directly, like the `StreamExt::next` link on `Framed`.
+Wakers and cancelled write buffers are user code that may panic when a
+completion is processed. If this happens inside `register_op` or during
+shutdown, buffers of other operations may be freed while the kernel is
+still using them. Thus, catch and ignore these panics when processing
+completions.
 
-**File**: `tokio-util/src/codec/framed.rs` (modified, +1/-1)
+Fixes: #8777
+Co-authored-by: Alice Ryhl <[REDACTED_EMAIL]>
+
+**File**: `tokio/src/runtime/io/driver/uring.rs` (modified, +9/-6)
 ```diff
-@@ -33,7 +33,7 @@ pin_project! {
-     /// [`Sink`]: futures_sink::Sink
-     /// [`AsyncRead`]: tokio::io::AsyncRead
-     /// [`Decoder::framed`]: crate::codec::Decoder::framed()
--    /// [`futures_util::sink::SinkExt::send`]: futures_util::sink::SinkExt::send
-+    /// [`futures_util::sink::SinkExt::send`]: https://docs.rs/futures-util/latest/futures_util/sink/trait.SinkExt.html#method.send
-     /// [`tokio_stream::StreamExt::next`]: https://docs.rs/tokio-stream/latest/tokio_stream/trait.StreamExt.html#method.next
-     pub struct Framed<T, U> {
-         #[pin]
+@@ -81,7 +81,7 @@ impl UringContext {
+                     else {
+                         unreachable!()
+                     };
+-                    waker.wake_by_ref();
++                    let _ = crate::runtime::task::catch_unwind(|| waker.wake());
+                 }
+                 Some(Lifecycle::Cancelled(cancel_data)) => {
+                     if let CancelData::Open(_) = cancel_data {
+@@ -93,7 +93,8 @@ impl UringContext {
+                         }
+                     }
+                     // Op future was cancelled, so we discard the result.
+-                    ops.remove(idx);
++                    let lifecycle = ops.remove(idx);
++                    let _ = crate::runtime::task::catch_unwind(|| drop(lifecycle));
+                 }
+                 Some(other) => {
+                     panic!("unexpected lifecycle for slot {idx}: {other:?}");
+@@ -185,7 +186,8 @@ impl Drop for UringContext {
+                     }
+                 };
+ 
+-                ops.remove(idx);
++                let lifecycle = ops.remove(idx);
++                let _ = crate::runtime::task::catch_unwind(|| drop(lifecycle));
+             }
+         }
+     }
+@@ -250,9 +252,7 @@ impl Handle {
+ 
+     /// Register an operation with the io_uring.
+     ///
+-    /// If this is the first io_uring operation, it will also initialize the io_uring context.
+-    /// If io_uring isn't supported, this function returns an `ENOSYS` error, so the caller can
+-    /// perform custom handling, such as falling back to an alternative mechanism.
++    /// The io_uring context must already be initialized via `check_and_init`.
+     ///
+     /// # Safety
+     ///
+@@ -335,3 +335,6 @@ impl Handle {
+         };
+     }
+ }
++
++#[cfg(all(test, not(loom), panic = "unwind"))]
++mod tests;
 ```
 
-**File**: `tokio-util/src/codec/framed_write.rs` (modified, +1/-1)
+**File**: `tokio/src/runtime/io/driver/uring/tests.rs` (added, +159/-0)
 ```diff
-@@ -28,7 +28,7 @@ pin_project! {
-     ///
-     /// [`Sink`]: futures_sink::Sink
-     /// [`codec`]: crate::codec
--    /// [`futures_util::sink::SinkExt::send`]: futures_util::sink::SinkExt::send
-+    /// [`futures_util::sink::SinkExt::send`]: https://docs.rs/futures-util/latest/futures_util/sink/trait.SinkExt.html#method.send
-     pub struct FramedWrite<T, E> {
-         #[pin]
-         inner: FramedImpl<T, E, WriteFrame>,
+@@ -0,0 +1,159 @@
++use super::super::{Driver, Handle};
++use crate::runtime::driver::op::Lifecycle;
++
++use io_uring::{opcode, Probe};
++
++// Builds a driver whose io_uring context is stored and registered, or returns
++// `None` when io_uring is unavailable on the host.
++fn ready_handle() -> Option<(Driver, Handle)> {
++    let (driver, handle) = Driver::new(1024).ok()?;
++
++    let mut probe = Probe::new();
++    handle.try_init(&mut probe).ok()?;
++    handle.get_uring().lock().uring.as_ref()?;
++    handle.uring_probe.set(Some(probe)).unwrap();
++
++    Some((driver, handle))
++}
++
++#[cfg(panic = "unwind")]
++mod panics {
++    use super::*;
++
++    #[cfg(feature = "io-util")]
++    use std::sync::atomic::{AtomicUsize, Ordering::Relaxed};
++    use std::sync::Arc;
++    use std::task::{Wake, Waker};
++
++    // Panics when the last reference is dropped, which happens inside `wake`
++    // if the waker is woken by value.
++    struct PanicWaker;
++
++    impl Wake for PanicWaker {
++        fn wake(self: Arc<Self>) {}
++    }
++
++    impl Drop for PanicWaker {
++        fn drop(&mut self) {
++            panic!("completion waker panic");
++        }
++    }
++
++    fn register_nop(handle: &Handle, waker: Waker) -> usize {
++        // SAFETY: the no-op entry does not reference any buffer.
++        unsafe { handle.register_op(opcode::Nop::new().build(), waker) }
++            .expect("expected the no-op to be submitted")
++    }
++
++    // Given an op that panics when its completion is dispatched, checks that
++    // `register_op` still returns the index of the op it pushed, and that all
++    // other completions are dispatched.
++    fn check_register_op_with_full_cq(handle: &Handle) {
++        let (waker, count) = futures_test::task::new_count_waker();
++        let capacity = handle.get_uring().lock().ring_mut().completion().capacity();
++
++        // The op that panics uses one of the entries.
++        for _ in 1..capacity {
++            register_nop(handle, waker.clone());
++        }
++        assert!(handle.get_uring().lock().ring_mut().completion().is_full());
++        assert_eq!(count.get(), 0);
++
++        // The completion queue is full, so this dispatches the completions
++        // after pushing the entry.
++        let index = register_nop(handle, waker);
++        assert_eq!(count.get(), capacity - 1);
++
++        let mut ctx = handle.get_uring().lock();
++        assert!(matches!(ctx.ops.get(index), Some(Lifecycle::Waiting(_))));
++
++        // The ring still works.
++        ctx.dispatch_completions();
++        assert!(matches!(ctx.ops.get(index), Some(Lifecycle::Completed(_))));
++        assert_eq!(count.get(), capacity);
++    }
++
++    #[test]
++    #[cfg_attr(miri, ignore)]
++    fn register_op_catches_completion_waker_panic() {
++        let Some((_driver, handle)) = ready_handle() else {
++            return;
++        };
++
++        let index = register_nop(&handle, Arc::new(PanicWaker).into());
++        check_register_op_with_full_cq(&handle);
++        assert!(matches!(
++            handle.get_uring().lock().ops.get(index),
++            Some(Lifecycle::Completed(_))
++        ));
++    }
++
++    // Registers an op and cancels it, leaving the driver with a write buffer
++    // that increments the returned counter and panics when dropped.
++    #[cfg(feature = "io-util")]
++    fn cancel_op_with_panicking_buffer(handle: &Handle) -> (usize, Arc<AtomicUsize>) {
++        use crate::runtime::driver::op::Op;
++        use crate::util::as_ref::OwnedBuf;
++
++        struct PanicOwner(Arc<AtomicUsize>);
++
++        impl AsRef<[u8]> for PanicOwner {
++            fn as_ref(&self) -> &[u8] {
++                b"data"
++            }
++        }
++
++        impl Drop for PanicOwner {
++            fn drop(&mut self) {
++                self.0.fetch_add(1, Relaxed);
++                panic!("buffer owner panic");
++            }
++        }
++
++        let drops = Arc::new(AtomicUsize::new(0));
++        let buf = OwnedBuf::Bytes(bytes::Bytes::from_owner(PanicOwner(drops.clone())));
++        let fd = std::fs::File::open("/dev/null").unwrap().into();
++
++        // Creating an `Op` requires a runtime, but this one is never polled.
++        let rt = crate::runtime::Builder::new_current_thread()
++            .build()
++            .unwrap();
++        let _enter = rt.enter();
++        let data = Op::write_at(fd, buf, 0, 0).unwrap().take_data();
++
++        let index = register_nop(handle, futures::task::noop_waker());
++        handle.cancel_op(index, data);
++        assert_eq!(drops.load(Relaxed), 0);
++        (index, drops)
++    }
++
++    #[cfg(feature = "io-util")]
++    #[test]
++    #[cfg_attr(miri, ignore)]
++    fn register_op_catches_cancelled_buffer_panic() {
++        let Some((_driver, handle)) = ready_handle() else {
++            return;
++        };
++
++        let (index, drops) = cancel_op_with_panicking_buffer(&handle);
++        check_register_op_with_full_cq(&handle);
++        assert_eq!(drops.load(Relaxed), 1);
++        assert!(!handle.get_uring().lock().ops.contai
+```
+
+**File**: `tokio/tests/fs_uring.rs` (modified, +7/-7)
+```diff
+@@ -234,13 +234,14 @@ async fn cancel_op_future() {
+ #[cfg(panic = "unwind")]
+ #[test]
+ fn completion_waker_panic_preserves_uring() {
+-    use std::panic::{catch_unwind, AssertUnwindSafe};
+     use std::sync::Arc;
+     use std::task::{Context, Wake, Waker};
++    use tokio::sync::Notify;
+ 
+-    struct PanicWaker;
++    struct PanicWaker(Arc<Notify>);
+     impl Wake for PanicWaker {
+         fn wake(self: Arc<Self>) {
++            self.0.notify_one();
+             panic!("completion waker panic");
+         }
+     }
+@@ -254,18 +255,17 @@ fn completion_waker_panic_preserves_uring() {
+     // Initialize io_uring on the runtime.
+     rt.block_on(tokio::fs::File::open("/dev/null")).unwrap();
+ 
++    let notify = Arc::new(Notify::new());
+     let mut open_fut = Box::pin(tokio::fs::File::open("/dev/null"));
+     {
+         let _enter = rt.enter();
+-        let waker = Waker::from(Arc::new(PanicWaker));
++        let waker = Waker::from(Arc::new(PanicWaker(notify.clone())));
+         let mut cx = Context::from_waker(&waker);
+         tokio_test::assert_pending!(open_fut.as_mut().poll_unpin(&mut cx));
+     }
+ 
+-    let res = catch_unwind(AssertUnwindSafe(|| {
+-        rt.block_on(std::future::pending::<()>());
+-    }));
+-    assert!(res.is_err());
++    // The driver catches the panic.
++    rt.block_on(notify.notified());
+ 
+     // The completed operation recorded its CQE before waking, and the ring is still intact.
+     {
+```
+
+---
+
+### Incident Patch 3: `802129b1` (2026-06-25)
+**Commit Message**: fs(tests): do not leak FDs with shutdown background (#8184)
+
+---------
+
+Co-authored-by: Martin Grigorov <[REDACTED_EMAIL]>
+Co-authored-by: Mattia Pitossi <[REDACTED_EMAIL]>
+
+**File**: `tokio/tests/fs_uring_cancel_open.rs` (modified, +9/-12)
+```diff
+@@ -14,15 +14,21 @@ use std::future::poll_fn;
+ use std::task::Poll;
+ use tempfile::NamedTempFile;
+ 
++use crate::support::io_uring::assert_fds_are_not_leaking;
++
++mod support {
++    pub(crate) mod io_uring;
++}
++
+ // see: https://github.com/tokio-rs/tokio/issues/7979
+ #[tokio::test]
+ async fn file_descriptors_are_closed_when_cancelling_open_op() {
+     let tmp = NamedTempFile::new().unwrap();
+     let path = tmp.path().to_path_buf();
+-
++    let file_number = 128;
+     let fd_count_before_opens = fs::read_dir("/proc/self/fd").unwrap().count();
+ 
+-    for _ in 0..128 {
++    for _ in 0..file_number {
+         let (tx, mut rx) = tokio::sync::mpsc::unbounded_channel();
+ 
+         let path = path.clone();
+@@ -58,14 +64,5 @@ async fn file_descriptors_are_closed_when_cancelling_open_op() {
+         assert!(res.is_cancelled());
+     }
+ 
+-    let fd_count_after_cancel = fs::read_dir("/proc/self/fd").unwrap().count();
+-    let leaked = fd_count_after_cancel.saturating_sub(fd_count_before_opens);
+-
+-    // Since we are opening 128 files, we expect that the related fds
+-    // related to this operation will be closed. Since some other fds
+-    // can be opened in the meantime, we expect this number to be higher
+-    // than the counter before opening the files. This number could be
+-    // lower, but to avoid test flakiness we check that this is at most
+-    // half the number of the file we opened to check if there's a leak.
+-    assert!(leaked <= 64);
++    assert_fds_are_not_leaking(fd_count_before_opens, file_number, 1).await
+ }
+```
+
+**File**: `tokio/tests/fs_uring_completed_then_dropped_before_repoll.rs` (modified, +9/-14)
+```diff
+@@ -17,6 +17,12 @@ use tempfile::NamedTempFile;
+ use tokio::sync::mpsc::{unbounded_channel, UnboundedSender};
+ use tokio::time::timeout;
+ 
++use crate::support::io_uring::assert_fds_are_not_leaking;
++
++mod support {
++    pub(crate) mod io_uring;
++}
++
+ /// Count currently-open fds in this process.
+ fn fd_count() -> usize {
+     fs::read_dir("/proc/self/fd").unwrap().count()
+@@ -108,23 +114,12 @@ fn uring_completed_then_dropped() {
+         let before = fd_count();
+         let tmp = NamedTempFile::new().unwrap();
+         let path = tmp.path().to_path_buf();
++        let file_number = 128;
+ 
+-        for _ in 0..128 {
++        for _ in 0..file_number {
+             completed_then_dropped_before_repoll(path.clone()).await;
+         }
+ 
+-        // Give completions a moment to settle before counting fds.
+-        tokio::time::sleep(Duration::from_millis(250)).await;
+-
+-        let after = fd_count();
+-        let leaked = after.saturating_sub(before);
+-
+-        // Since we are opening 128 files, we expect that the related fds
+-        // related to this operation will be closed. Since some other fds
+-        // can be opened in the meantime, we expect this number to be higher
+-        // than the counter before opening the files. This number could be
+-        // lower, but to avoid test flakiness we check that this is at most
+-        // half the number of the file we opened to check if there's a leak.
+-        assert!(leaked <= 64);
++        assert_fds_are_not_leaking(before, file_number, 1).await
+     });
+ }
+```
+
+**File**: `tokio/tests/fs_uring_runtime_shutdown.rs` (modified, +19/-10)
+```diff
+@@ -12,6 +12,7 @@ use futures::FutureExt;
+ use std::fs;
+ use std::future::poll_fn;
+ use std::task::Poll;
++use std::time::{Duration, Instant};
+ use tempfile::NamedTempFile;
+ use tokio::runtime::Builder;
+ 
+@@ -65,14 +66,22 @@ fn shutdown_runtime_while_performing_io_uring_ops() {
+ 
+     rt.shutdown_background();
+ 
+-    let fd_count_after_cancel = fs::read_dir("/proc/self/fd").unwrap().count();
+-    let leaked = fd_count_after_cancel.saturating_sub(fd_count_before_opens);
+-
+-    // Since we are opening 128 files, we expect that the related fds
+-    // related to this operation will be closed. Since some other fds
+-    // can be opened in the meantime, we expect this number to be higher
+-    // than the counter before opening the files. This number could be
+-    // lower, but to avoid test flakiness we check that this is at most
+-    // half the number of the file we opened to check if there's a leak.
+-    assert!(leaked <= 64);
++    let fd_check_start = Instant::now();
++
++    while fd_check_start.elapsed() < Duration::from_secs(1) {
++        let fd_count_after_cancel = fs::read_dir("/proc/self/fd").unwrap().count();
++        let leaked = fd_count_after_cancel.saturating_sub(fd_count_before_opens);
++
++        // Since we are opening 128 files, we expect that the related fds
++        // related to this operation will be closed. Since some other fds
++        // can be opened in the meantime, we expect this number to be higher
++        // than the counter before opening the files. This number could be
++        // lower, but to avoid test flakiness we check that this is at most
++        // half the number of the file we opened to check if there's a leak.
++        if leaked <= 64 {
++            // test success
++            return;
++        }
++    }
++    panic!("Number of FDs is staying above 64. There is probably an FD leak.");
+ }
+```
+
+**File**: `tokio/tests/support/io_uring.rs` (added, +56/-0)
+```diff
+@@ -0,0 +1,56 @@
++#![cfg(all(
++    tokio_unstable,
++    feature = "io-uring",
++    feature = "rt",
++    feature = "fs",
++    target_os = "linux"
++))]
++
++use std::{
++    fs,
++    time::{Duration, Instant},
++};
++
++use io_uring::IoUring;
++
++// Currently, we are running some of the tests on Kernels where io_uring is not supported
++// to check if the fallback mechanism works, this comes with the limitation that we are not
++// able to run some checks (e.g., asserting a poll returns pending). This utility function
++// is useful when we want to run a test only in Linux targets where io_uring is supported.
++#[allow(dead_code)]
++pub fn io_uring_supported() -> bool {
++    match IoUring::new(256) {
++        Ok(_) => true,
++        // The Kernel does not support io-uring
++        Err(e) if e.raw_os_error() == Some(libc::ENOSYS) => false,
++        Err(_) => unreachable!(
++            "The target should either support io_uring or return ENOSYS if not supported"
++        ),
++    }
++}
++
++#[allow(dead_code)]
++pub async fn assert_fds_are_not_leaking(count_before: usize, opened_files: usize, timeout: u64) {
++    let fd_check_start = Instant::now();
++
++    let max_leaked_fd = opened_files / 2;
++
++    while fd_check_start.elapsed() < Duration::from_secs(timeout) {
++        tokio::task::yield_now().await;
++
++        let fd_count_after_cancel = fs::read_dir("/proc/self/fd").unwrap().count();
++        let leaked = fd_count_after_cancel.saturating_sub(count_before);
++
++        // Since we are opening {opened_files} files, we expect that the related fds
++        // related to this operation will be closed. Since some other fds
++        // can be opened in the meantime, we expect this number to be higher
++        // than the counter before opening the files. This number could be
++        // lower, but to avoid test flakiness we check that this is at most
++        // half the number of the file we opened to check if there's a leak.
++        if leaked <= max_leaked_fd {
++            // test success
++            return;
++        }
++    }
++    panic!("Number of FDs is staying above {max_leaked_fd}. There is probably an FD leak.");
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8952** (2026-12-24): macros: don't shadow a caller's `BRANCHES` in `select!` (@benjaminxie1)
-- **PR #8950** (2026-12-23): codec: fix dead `SinkExt::send` doc links (@soreavis)
-- **PR #8949** (2026-12-23): io: hide deprecated `AsyncFd` constructors from docs (@soreavis)
-- **PR #8944** (2026-12-22): sync: document `watch::Receiver::mark_changed` on close (@benjaminxie1)
-- **PR #8943** (2026-12-23): io: ignore lock poisoning in `split` (@benjaminxie1)
-- **PR #8938** (2026-12-20): chore: prepare Tokio v1.55.0 (@Darksonn)
+- **PR #8995** (2026-12-27): Merge 'tokio-1.55.1' into 'master' (@Darksonn)
+- **PR #8994** (2026-12-27): chore: prepare Tokio v1.55.1 (@Darksonn)
+- **PR #8993** (2026-12-27): Merge 'tokio-1.53.5' into 'tokio-1.55.x' (@Darksonn)
+- **PR #8992** (2026-12-27): chore: prepare Tokio v1.53.5 (@Darksonn)
+- **PR #8991** (2026-12-27): Merge 'tokio-1.51.8' into 'tokio-1.53.x' (@Darksonn)
+- **PR #8990** (2026-12-27): chore: prepare Tokio v1.51.8 (@Darksonn)
 
 ---
 
@@ -2215,56 +2624,44 @@ docs.rs directly, like the `StreamExt::next` link on `Framed`.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. stream: cancel timeout when the stream ends
+## X. rt: preserve deferred wakes when a current-thread poll hook panics
 
 **RULE**:
-When implementing operations in `tokio-stream/src/stream_ext/timeout.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tokio-rs/tokio. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tokio/src/runtime/scheduler/current_thread/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tokio-rs/tokio. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d527a07a`: stream: cancel timeout when the stream ends. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cbf76887`: rt: preserve deferred wakes when a current-thread poll hook panics. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tokio-stream/src/stream_ext/timeout.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tokio/src/runtime/scheduler/current_thread/mod.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        deadline: Option<Sleep>,
-            deadline: Some(deadline),
-        let mut me = self.project();
-        let Some(deadline) = me.deadline.as_mut().as_pin_mut() else {
-            return Poll::Ready(None);
-        };
-            Poll::Ready(Some(item)) => {
-                deadline.reset(Instant::now() + *me.duration);
-                *me.poll_deadline = true;
-                return Poll::Ready(Some(Ok(item)));
-            }
-            Poll::Ready(None) => {
-                me.deadline.set(None);
-                return Poll::Ready(None);
-        }
-            ready!(deadline.poll(cx));
+    /// Deferred wakes travel with the core if a poll hook unwinds.
+    defer: Defer,
+
+            defer: Defer::new(),
+                defer: core.defer.take(),
+                        // Deliver deferred wakes rather than carrying them
+                        // to a later call.
+                        if !context.defer.is_empty() {
+                            core = context.park_yield(core, handle);
+                        }
+        if let Some(mut core) = context.core.borrow_mut().take() {
+            core.defer = context.defer.take();
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        deadline: Sleep,
-            deadline,
-        let me = self.project();
-            Poll::Ready(v) => {
-                if v.is_some() {
-                    me.deadline.reset(Instant::now() + *me.duration);
-                    *me.poll_deadline = true;
-                }
-                return Poll::Ready(v.map(Ok));
-        };
-            ready!(me.deadline.poll(cx));
+                defer: Defer::new(),
+        if let Some(core) = context.core.borrow_mut().take() {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d527a07a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cbf76887` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
