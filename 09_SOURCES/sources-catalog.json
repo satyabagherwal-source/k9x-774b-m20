@@ -7863,10 +7863,10 @@
     "repository": "sxyazi/yazi",
     "platform": "github",
     "sourceUrl": "https://github.com/sxyazi/yazi",
-    "sourceVersion": "1c46bfbb",
+    "sourceVersion": "e6de6975",
     "license": "MIT",
-    "contentHash": "f95ae1cedd78828f7ff0fb3a1dcd09367d9410fc1f7e15ee81895b2302669d62",
-    "lastHarvestedAt": "2026-12-25T14:42:10.195Z",
+    "contentHash": "c1a8864b052db2432bdde6decd8653a8681d29498343f7dd9e20ea045a64b88c",
+    "lastHarvestedAt": "2026-12-28T12:26:12.583Z",
     "learningId": "learn-github-sxyazi-yazi"
   },
   "ronitsingh10-finetune": {

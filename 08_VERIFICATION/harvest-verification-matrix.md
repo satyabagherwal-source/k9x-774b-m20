@@ -22379,3 +22379,5 @@
 | `CYCLE-20261228-LZVR` | `2026-12-28T11:16:16.743Z` | `sheprd-labs/sheprd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16271, Rule 16272, Rule 16273` | Yes (`e40cef0d...`) |
 | `CYCLE-20261228-ON7C` | `2026-12-28T11:46:19.896Z` | `rtk-ai/rtk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16274` | Yes (`53a84541...`) |
 | `CYCLE-20261228-T4S7` | `2026-12-28T11:49:49.303Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16275` | Yes (`05e8bd4b...`) |
+| `CYCLE-20261228-3XEP` | `2026-12-28T12:26:12.577Z` | `sxyazi/yazi` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/sxyazi-yazi-learnings.md` | Yes (`c1a8864b...`) |
+| `CYCLE-2026-12-28-PROJ-EVOLVE` | `2026-12-28T12:26:50.048Z` | `sxyazi-yazi` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-E47C3100` [Domain D] | Yes (`46576c6a...`) |

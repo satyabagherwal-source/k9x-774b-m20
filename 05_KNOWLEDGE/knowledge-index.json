@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-28T11:49:59.965Z",
+  "last_updated": "2026-12-28T12:26:59.670Z",
   "total_verified_learnings": 9430,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112071,9 +112071,9 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "98c48133dcca92afdf6f60fb17317275ffa60fc83582124c68ecaed7155e2017",
+      "content_hash": "bf8a50d8e3883fca69a001f61ddd8a457bf6ce26da3581f9e64f886e55f601e9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T11:16:28.012Z"
+      "persisted_at": "2026-12-28T12:26:55.744Z"
     },
     "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona",
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "f82cdff7734043967aca5a2c6ecaeb06564fb33a2fa4dfc2b48d4a1533a53ca2",
+      "content_hash": "3155f5177dbc63fc1a21b85ea2c8df18600474aa1d99c098e7b9275fcff68e8d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T11:16:28.431Z"
+      "persisted_at": "2026-12-28T12:26:56.223Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "6902a4183d52e615c71add4e09b7a4833c2f6ea973578ca98a813811d14f290b",
+      "content_hash": "d72f23240b1f57cf16e06a65b04a72343e862cb89cce55841d41310e27e60358",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T11:16:28.804Z"
+      "persisted_at": "2026-12-28T12:26:56.659Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -351045,8 +351045,8 @@
       "slug": "sxyazi-yazi",
       "platform": "github",
       "source_url": "https://github.com/sxyazi/yazi",
-      "source_version": "1c46bfbb",
-      "content_hash": "f95ae1cedd78828f7ff0fb3a1dcd09367d9410fc1f7e15ee81895b2302669d62",
+      "source_version": "e6de6975",
+      "content_hash": "c1a8864b052db2432bdde6decd8653a8681d29498343f7dd9e20ea045a64b88c",
       "dossier_path": "07_PROJECT_LEARNING/sxyazi-yazi-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sxyazi-yazi-learnings.md",
       "promoted_rules": [
@@ -351126,7 +351126,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T14:42:09.721Z",
+      "verified_at": "2026-12-28T12:26:12.000Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -351168,10 +351168,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sxyazi-yazi-architecture-intelligence-sxyazi-yazi-core-invariants.md",
       "title": "Architecture Intelligence: sxyazi/yazi Core Invariants",
       "repository": "sxyazi/yazi",
-      "source_version": "cc02615c",
-      "content_hash": "7f4842dffcdc9dc3fb0aae379133e6d1774f2191091328c67ee93817e1c2e5a2",
+      "source_version": "e6de6975",
+      "content_hash": "0db6d6d84413bbcd2a633ecd3a8487ccb2f89b4d60fa0651c9020467502258a4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T06:42:25.344Z"
+      "persisted_at": "2026-12-28T12:26:13.058Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sxyazi-yazi": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sxyazi-yazi",
@@ -403103,9 +403103,9 @@
       "title": "Architecture Intelligence: sxyazi-yazi-learnings Core Invariants",
       "repository": "sxyazi-yazi-learnings",
       "source_version": "HEAD",
-      "content_hash": "1b5bb66d46ca3c8a89d719f138e89d7c013fc6b133f71dd5a4daf0c8bd34073c",
+      "content_hash": "779445a673ccaf585c8f5ce3a4bb374a6896e1b996838579946bb58c822d2010",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T06:42:41.616Z"
+      "persisted_at": "2026-12-28T12:26:51.161Z"
     },
     "candidate_directive-server-require-client-identity-on-resumption-when-auth-is-mandatory": {
       "item_id": "candidate_directive-server-require-client-identity-on-resumption-when-auth-is-mandatory",
@@ -547522,13 +547522,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-HXRD-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-4WZ3-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "ff393fc5857eddf94b5a2333820221a1c5d7e490d845f0788a2e6e0f92884281",
+      "content_hash": "4ed2808958242a40fbf86d65bcbfd526af483cb873bcd646fdefba79131d163c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T10:45:07.754Z"
+      "persisted_at": "2026-12-28T12:26:58.672Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -547538,9 +547538,9 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "6bf41e836a6b614d2db7f5157e849664805b7278e0cd20d022d3a4d30117fc54",
+      "content_hash": "99666f397f4fce142f808a6215b10df1d2a17ca7a2c0388fc37d966b1f72f0b9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T10:45:08.305Z"
+      "persisted_at": "2026-12-28T12:26:59.256Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings",
@@ -547550,9 +547550,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "e8adaec0bca1f0209166698858e21e367bfc32a4e0e809bcaac3fb369f0b4dcd",
+      "content_hash": "94c8c090cd0745a008e3f8828761e7b54715d0890c2feb1f150d950f5b684afd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T10:45:08.787Z"
+      "persisted_at": "2026-12-28T12:26:59.670Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",
@@ -588342,13 +588342,13 @@
       "item_id": "candidate_directive-daemon-build-watcher-index-requests-from-file-changes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-M87Q-daemon-build-watcher-index-requests-from-file-changes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-4U9Q-daemon-build-watcher-index-requests-from-file-changes.md",
       "title": "daemon): build watcher index requests from file changes",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "6a0289964c833847b61c4fa44f16dbecbde00ebf8440932c557eb4bca51a9a5f",
+      "content_hash": "b46088bf2c15d4e5887e14bb4318b80e818337a05d8664b50832bed22302c350",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T11:16:27.543Z"
+      "persisted_at": "2026-12-28T12:26:55.167Z"
     },
     "candidate_directive-deps-require-volcengine-python-sdk-5-0-65-for-ark": {
       "item_id": "candidate_directive-deps-require-volcengine-python-sdk-5-0-65-for-ark",

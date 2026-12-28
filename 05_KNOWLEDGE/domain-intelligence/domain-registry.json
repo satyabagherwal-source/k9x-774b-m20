@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T11:49:59.642Z",
-  "total_records": 4934,
+  "last_updated": "2026-12-28T12:26:59.256Z",
+  "total_records": 4935,
   "domains": {
     "A": {
       "total": 62,
@@ -153,7 +153,7 @@
       ]
     },
     "D": {
-      "total": 1571,
+      "total": 1572,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1725,7 +1725,8 @@
         "DOM-D-C1BB1715",
         "domain_intelligence-research-knowledge-intelligence-datalevin-datalevin-core-invariants",
         "domain_intelligence-research-knowledge-intelligence-datalevin-datalevin-learnings-core-invariants",
-        "DOM-D-E1EEAD98"
+        "DOM-D-E1EEAD98",
+        "DOM-D-E47C3100"
       ]
     },
     "E": {
@@ -10704,8 +10705,8 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zvec-ai-zvec-grep-learnings-technical-construction-intelligence-zvec-ai-zvec-gre.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "98c48133dcca92afdf6f60fb17317275ffa60fc83582124c68ecaed7155e2017",
-      "created_at": "2026-12-28T11:16:28.012Z"
+      "content_hash": "bf8a50d8e3883fca69a001f61ddd8a457bf6ce26da3581f9e64f886e55f601e9",
+      "created_at": "2026-12-28T12:26:55.744Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -42417,8 +42418,8 @@
       "title": "Architecture Intelligence: sxyazi/yazi Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sxyazi-yazi-architecture-intelligence-sxyazi-yazi-core-invariants.md",
       "repository": "sxyazi/yazi",
-      "content_hash": "7f4842dffcdc9dc3fb0aae379133e6d1774f2191091328c67ee93817e1c2e5a2",
-      "created_at": "2026-12-21T06:42:25.344Z"
+      "content_hash": "0db6d6d84413bbcd2a633ecd3a8487ccb2f89b4d60fa0651c9020467502258a4",
+      "created_at": "2026-12-28T12:26:13.058Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sxyazi-yazi-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sxyazi-yazi-learnings-core-invariants",
@@ -52648,8 +52649,8 @@
       "title": "Architecture Intelligence: sxyazi-yazi-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sxyazi-yazi-learnings-architecture-intelligence-sxyazi-yazi-learnings-core-invar.md",
       "repository": "sxyazi-yazi-learnings",
-      "content_hash": "1b5bb66d46ca3c8a89d719f138e89d7c013fc6b133f71dd5a4daf0c8bd34073c",
-      "created_at": "2026-12-21T06:42:41.616Z"
+      "content_hash": "779445a673ccaf585c8f5ce3a4bb374a6896e1b996838579946bb58c822d2010",
+      "created_at": "2026-12-28T12:26:51.161Z"
     },
     "domain_intelligence-quality-verification-intelligence-tw93-mole-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-tw93-mole-core-invariants",
@@ -81341,8 +81342,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "6bf41e836a6b614d2db7f5157e849664805b7278e0cd20d022d3a4d30117fc54",
-      "created_at": "2026-12-28T10:45:08.305Z"
+      "content_hash": "99666f397f4fce142f808a6215b10df1d2a17ca7a2c0388fc37d966b1f72f0b9",
+      "created_at": "2026-12-28T12:26:59.256Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",
@@ -89823,6 +89824,48 @@
       "repository": "sheprd-labs-sheprd-learnings",
       "content_hash": "331464bd497757a51303039652ec508b3b89942235b4a7eb135aae2ebe6e1ca9",
       "created_at": "2026-12-28T11:16:24.541Z"
+    },
+    "DOM-D-E47C3100": {
+      "record_id": "DOM-D-E47C3100",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): sxyazi/yazi",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sxyazi-yazi-learnings.md`  \n> **Source**: github ([https://github.com/sxyazi/yazi](https://github.com/sxyazi/yazi))  \n> **Source Version**: `e6de6975`  \n> **License**: MIT  \n> **Synthesized By**: zero-clone-structural-synthesizer  \n> **Timestam",
+      "content_hash": "46576c6a09a8095bf83b2ae6768ab715b942a47a2ebf53370bd43581a16a48d7",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sxyazi-yazi-learnings.md`  \n> **Source**: github ([https://github.com/sxyazi/yazi](h -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sxyazi-yazi-learnings.md`  \n> **Source**: github ([https://github.com/sxyazi/yazi](h",
+      "provenance": {
+        "source_uri": "project://sxyazi-yazi/sxyazi-yazi-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-28T12:26:16.274Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (sxyazi-yazi)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of sxyazi-yazi"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-28T12:26:49.957Z"
     }
   }
 }

@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261225-DK0I",
-    "timestamp": "2026-12-25T14:06:39.762Z",
-    "repository": "rtk-ai/rtk",
-    "learningId": "learn-github-rtk-ai-rtk",
-    "contentHash": "3a25f6178e63bc2b71b103ccf6a213ed7a5cdb11684850c84600fdefd85209e7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261225-DLJ5",
     "timestamp": "2026-12-25T14:06:41.729Z",
     "repository": "modelcontextprotocol/kotlin-sdk",
@@ -7492,6 +7477,21 @@
     "contentHash": "05e8bd4b1bb8f1f8d56fa832d39406edeb61f439cd02c6bf0f4e0b77cb634b00",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-3XEP",
+    "timestamp": "2026-12-28T12:26:12.577Z",
+    "repository": "sxyazi/yazi",
+    "learningId": "learn-github-sxyazi-yazi",
+    "contentHash": "c1a8864b052db2432bdde6decd8653a8681d29498343f7dd9e20ea045a64b88c",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

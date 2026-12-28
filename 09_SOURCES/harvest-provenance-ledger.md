@@ -22412,3 +22412,5 @@ Every entry in this ledger must capture:
 | `learn-github-sheprd-labs-sheprd` | `https://github.com/sheprd-labs/sheprd` | `d9e6f1d9` | Multi-dimensional audit evidence | 2026-12-28T11:16:16.749Z |
 | `learn-github-rtk-ai-rtk` | `https://github.com/rtk-ai/rtk` | `71ee8894` | Multi-dimensional audit evidence | 2026-12-28T11:46:19.903Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `a6078a4a` | Multi-dimensional audit evidence | 2026-12-28T11:49:49.310Z |
+| `learn-github-sxyazi-yazi` | `https://github.com/sxyazi/yazi` | `e6de6975` | Multi-dimensional audit evidence | 2026-12-28T12:26:12.583Z |
+| `learn-dom-d-e47c3100` | `project://sxyazi-yazi` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sxyazi-yazi-learnings.md` | 2026-12-28T12:26:50.048Z |
