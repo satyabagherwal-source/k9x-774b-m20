@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T04:00:19.359Z",
+  "last_updated": "2026-12-28T04:15:05.386Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-28T03:42:13.321Z",
@@ -8,7 +8,7 @@
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2026-12-28T02:17:10.349Z",
+      "processed_at": "2026-12-28T04:15:01.796Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -168,9 +168,9 @@
       "staged_for_review": 1
     },
     "nguyenphutrong-quotio-learnings.md": {
-      "processed_at": "2026-12-25T05:48:32.416Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-28T04:14:58.260Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "sqldelight-sqldelight-learnings.md": {
       "processed_at": "2026-12-27T16:30:33.926Z",
@@ -2848,7 +2848,7 @@
       "staged_for_review": 0
     },
     "hf-liquidai-lfm2.5-24b-a2b-gguf-learnings.md": {
-      "processed_at": "2026-12-25T04:01:45.350Z",
+      "processed_at": "2026-12-28T04:15:00.698Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5413,7 +5413,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 14283,
+  "total_dossiers_evaluated": 14286,
   "total_canonical_promoted": 1248,
-  "total_staged_for_review": 10534
+  "total_staged_for_review": 10536
 }

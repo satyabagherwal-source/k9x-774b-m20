@@ -76,8 +76,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-28T04:00:12.783Z",
-    "lastVerified": "2026-12-28T04:00:12.783Z",
+    "lastChecked": "2026-12-28T04:14:57.926Z",
+    "lastVerified": "2026-12-28T04:14:57.926Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -140,8 +140,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T03:06:38.930Z",
-    "lastVerified": "2026-12-28T03:06:38.930Z",
+    "lastChecked": "2026-12-28T04:14:39.672Z",
+    "lastVerified": "2026-12-28T04:14:39.672Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1229,9 +1229,9 @@
   "valeriansaliou-sonic": {
     "name": "sonic",
     "officialUrl": "https://github.com/valeriansaliou/sonic",
-    "lastChecked": "2026-12-26T14:18:54.802Z",
+    "lastChecked": "2026-12-28T04:14:37.006Z",
     "revisionIdentifier": "45c3cffb",
-    "lastVerified": "2026-12-26T14:18:54.802Z"
+    "lastVerified": "2026-12-28T04:14:37.006Z"
   },
   "googleworkspace-cli": {
     "name": "cli",
@@ -1274,9 +1274,9 @@
   "lunasec-io-lunasec": {
     "name": "lunasec",
     "officialUrl": "https://github.com/lunasec-io/lunasec",
-    "lastChecked": "2026-12-27T20:17:52.362Z",
+    "lastChecked": "2026-12-28T04:14:34.598Z",
     "revisionIdentifier": "c6bb0762",
-    "lastVerified": "2026-12-27T20:17:52.362Z"
+    "lastVerified": "2026-12-28T04:14:34.598Z"
   },
   "seaql-sea-orm": {
     "name": "sea-orm",
@@ -1970,9 +1970,9 @@
   "authzed-spicedb": {
     "name": "spicedb",
     "officialUrl": "https://github.com/authzed/spicedb",
-    "lastChecked": "2026-12-26T18:37:32.142Z",
+    "lastChecked": "2026-12-28T04:14:32.393Z",
     "revisionIdentifier": "66f8a10e",
-    "lastVerified": "2026-12-26T18:37:32.142Z"
+    "lastVerified": "2026-12-28T04:14:32.393Z"
   },
   "rosenpass-rosenpass": {
     "name": "rosenpass",
@@ -7592,5 +7592,46 @@
     "lastChecked": "2026-12-28T03:59:52.517Z",
     "revisionIdentifier": "997b277c",
     "lastVerified": "2026-12-28T03:59:52.517Z"
+  },
+  "nguyenphutrong-quotio": {
+    "name": "nguyenphutrong/quotio",
+    "officialUrl": "https://github.com/nguyenphutrong/quotio",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-28T04:14:51.359Z",
+    "lastVerified": "2026-12-28T04:14:51.359Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-nguyenphutrong-quotio",
+    "contentHash": "5498dba24a64418a5a9ae0bcfa54e322a0efb3ae168a80412b66ac465cc74369",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 5,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-liquidai-lfm2.5-24b-a2b-gguf": {
+    "name": "LiquidAI/LFM2.5-24B-A2B-GGUF",
+    "officialUrl": "https://huggingface.co/LiquidAI/LFM2.5-24B-A2B-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-28T04:14:27.252Z",
+    "lastVerified": "2026-12-28T04:14:27.252Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf",
+    "contentHash": "e8a5a7a61a3b311db41084605227b44f626f1a3661f5cdd07669e474c073fab5",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "xcodesorg-xcodesapp": {
+    "name": "XcodesApp",
+    "officialUrl": "https://github.com/XcodesOrg/XcodesApp",
+    "lastChecked": "2026-12-28T04:14:29.758Z",
+    "revisionIdentifier": "3231e33a",
+    "lastVerified": "2026-12-28T04:14:29.758Z"
   }
 }

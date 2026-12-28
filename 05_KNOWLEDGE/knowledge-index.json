@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-28T04:00:18.931Z",
+  "last_updated": "2026-12-28T04:15:04.985Z",
   "total_verified_learnings": 9429,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41826,
+  "total_items": 41829,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112071,9 +112071,9 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "3d17f43d61984b3235ac21ed4a3623048be7a5eb8ed6188bf5498d676798657c",
+      "content_hash": "8a9d26dc6b5f39073e07eb2f31cac0d0d97d68ac59708867da31d92f4d4f7528",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T02:17:12.857Z"
+      "persisted_at": "2026-12-28T04:15:04.111Z"
     },
     "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona",
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "560642b6a6803fc8c4873f6890f17bdb550386ab11a7d9131cc304643582b58e",
+      "content_hash": "f3699e5a6ddd5d97f2333f9506e4e25af51b87c9bf9b8f2f24b879857a7fe1de",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T02:17:13.286Z"
+      "persisted_at": "2026-12-28T04:15:04.613Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "ea7c5496294f1cebdab1af30adccfdc1d9f4d489def17193015c29f0c50c848a",
+      "content_hash": "7e5e7808ad86c7314e1383926bb93f6a3eda58c562f0f85245c9a2f8abef56ba",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T02:17:13.661Z"
+      "persisted_at": "2026-12-28T04:15:04.985Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -260396,7 +260396,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/LiquidAI/LFM2.5-24B-A2B-GGUF",
       "source_version": "hf-liquidai-lfm2.5-24b-a2b-gguf",
-      "content_hash": "4741a7de20228a294ec13dfdb04aa2bfe4e8b64a1c6c5298fd94a1989104265a",
+      "content_hash": "e8a5a7a61a3b311db41084605227b44f626f1a3661f5cdd07669e474c073fab5",
       "dossier_path": "07_PROJECT_LEARNING/hf-liquidai-lfm2.5-24b-a2b-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-liquidai-lfm2.5-24b-a2b-gguf-learnings.md",
       "promoted_rules": [
@@ -260426,7 +260426,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T04:00:42.363Z",
+      "verified_at": "2026-12-28T04:14:27.940Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -281019,8 +281019,8 @@
       "slug": "nguyenphutrong-quotio",
       "platform": "github",
       "source_url": "https://github.com/nguyenphutrong/quotio",
-      "source_version": "a45d8e9f",
-      "content_hash": "711c374081ac773fe04366081eda9ff4a95cbe1ff89dc715130108edc055951d",
+      "source_version": "d0d919ea",
+      "content_hash": "5498dba24a64418a5a9ae0bcfa54e322a0efb3ae168a80412b66ac465cc74369",
       "dossier_path": "07_PROJECT_LEARNING/nguyenphutrong-quotio-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nguyenphutrong-quotio-learnings.md",
       "promoted_rules": [
@@ -281033,6 +281033,11 @@
           "number": 13730,
           "title": "add Byteful to sponsors",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16233,
+          "title": "patch UDP, filesystem and JSON advisories",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -281040,7 +281045,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T05:47:41.885Z",
+      "verified_at": "2026-12-28T04:14:52.902Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -281082,10 +281087,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nguyenphutrong-quotio-technical-construction-intelligence-nguyenphutrong-quotio-.md",
       "title": "Technical Construction Intelligence: nguyenphutrong/quotio Core Invariants",
       "repository": "nguyenphutrong/quotio",
-      "source_version": "a45d8e9f",
-      "content_hash": "25a1188b52452b76713c22f65d0a77afb469e5e8a4aab201422a5091292b0e5b",
+      "source_version": "d0d919ea",
+      "content_hash": "a8c219b34dbdaa9200f65dfd6f5ae33ec0e1fb987378c0a96b7bdf1bb4cc2ee6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T05:47:42.996Z"
+      "persisted_at": "2026-12-28T04:14:54.468Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nguyenphutrong-quotio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nguyenphutrong-quotio",
@@ -281094,10 +281099,10 @@
       "relative_path": "08_VERIFICATION/nguyenphutrong-quotio-verification-protocol-empirical-defect-shield-for-nguyenph.md",
       "title": "Verification Protocol: Empirical Defect Shield for nguyenphutrong/quotio",
       "repository": "nguyenphutrong/quotio",
-      "source_version": "2afa673a",
-      "content_hash": "64800d8b164734fa669bcacc054f7e2433ae67a4fc5c90b78b5db31f7d004560",
+      "source_version": "d0d919ea",
+      "content_hash": "7d9c793c588204605cc556d0015fad867ad2b3acbd4a3aaa17d46bd017422077",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T17:20:17.623Z"
+      "persisted_at": "2026-12-28T04:14:54.928Z"
     },
     "rule-8752": {
       "learning_id": "rule-8752",
@@ -281145,9 +281150,9 @@
       "title": "Technical Construction Intelligence: nguyenphutrong-quotio-learnings Core Invariants",
       "repository": "nguyenphutrong-quotio-learnings",
       "source_version": "HEAD",
-      "content_hash": "4200fa0494af956b95ff52921a64acaae59e585221507cb6feb7d8c5bf12d2c5",
+      "content_hash": "35d968379543f38f381e8d94bcadb7652c2430f1d0697da506b4b6f633c1ccf0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T05:48:33.707Z"
+      "persisted_at": "2026-12-28T04:14:59.811Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nguyenphutrong-quotio-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nguyenphutrong-quotio-learning",
@@ -281157,9 +281162,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nguyenphutrong-quotio-learnings",
       "repository": "nguyenphutrong-quotio-learnings",
       "source_version": "HEAD",
-      "content_hash": "3d7c5629d54daaeed1b141e62296088688b5769241191bce757ea88a6f573bbd",
+      "content_hash": "901f96d8638040bd2bcdae4abd8dac4966d92d1fe2175fba683c991f47a5a5a0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T17:20:37.063Z"
+      "persisted_at": "2026-12-28T04:15:00.267Z"
     },
     "candidate_directive-reverse_tunnel-changes-to-let-the-downstream-drain-gracefully": {
       "item_id": "candidate_directive-reverse_tunnel-changes-to-let-the-downstream-drain-gracefully",
@@ -325226,9 +325231,9 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM2.5-24B-A2B-GGUF Core Invariants",
       "repository": "LiquidAI/LFM2.5-24B-A2B-GGUF",
       "source_version": "hf-liquidai-lfm2.5-24b-a2b-gguf",
-      "content_hash": "0804e3aa1f21092d6ca3e1a8f81ee122de110c2dce534d0474fe7bd6f78678b2",
+      "content_hash": "ff528f0eb087df428e37b03b43f02acad1ff58c7b406d0c958a0695cd4bc68c0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T04:00:43.419Z"
+      "persisted_at": "2026-12-28T04:14:29.005Z"
     },
     "rule-9406": {
       "learning_id": "rule-9406",
@@ -325302,9 +325307,9 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm2.5-24b-a2b-gguf-learnings Core Invariants",
       "repository": "hf-liquidai-lfm2.5-24b-a2b-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "1d94ed1e3f19623be8a080c04ee4a3dc4ecbd3f7c9953a156f3f41335de54781",
+      "content_hash": "dacac375faeaecac3467041ff9e7ff2f84af8d8a25b04c3399d400880484d5a7",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T04:01:45.984Z"
+      "persisted_at": "2026-12-28T04:15:01.267Z"
     },
     "rule-9408": {
       "learning_id": "rule-9408",
@@ -588137,13 +588142,13 @@
       "item_id": "candidate_directive-daemon-build-watcher-index-requests-from-file-changes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-CQSK-daemon-build-watcher-index-requests-from-file-changes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-KAZE-daemon-build-watcher-index-requests-from-file-changes.md",
       "title": "daemon): build watcher index requests from file changes",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "23204cdf2e3cf7a7e7c7c17d4aa2b5246d66693848ddd6c1cd7a74e98cffab80",
+      "content_hash": "6e129d048a9918f05edf14b336d65a9eeed97a214514bf4afbe5d1b05030de17",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T02:17:12.358Z"
+      "persisted_at": "2026-12-28T04:15:03.579Z"
     },
     "candidate_directive-deps-require-volcengine-python-sdk-5-0-65-for-ark": {
       "item_id": "candidate_directive-deps-require-volcengine-python-sdk-5-0-65-for-ark",
@@ -589522,6 +589527,44 @@
       "content_hash": "8b9980a80c493a424993af06f840dc7b32ffbc9a3960b3c58999303df8e5b058",
       "domain_letter": "H",
       "persisted_at": "2026-12-28T04:00:18.024Z"
+    },
+    "rule-16233": {
+      "learning_id": "rule-16233",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16233,
+      "title": "patch UDP, filesystem and JSON advisories",
+      "source_url": "https://github.com/nguyenphutrong/quotio",
+      "source_version": "d0d919ea",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T04:14:52.902Z"
+    },
+    "candidate_directive-patch-udp-filesystem-and-json-advisories": {
+      "item_id": "candidate_directive-patch-udp-filesystem-and-json-advisories",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-K3L8-patch-udp-filesystem-and-json-advisories.md",
+      "title": "patch UDP, filesystem and JSON advisories",
+      "repository": "nguyenphutrong/quotio",
+      "source_version": "d0d919ea",
+      "content_hash": "ad821aab71fc6a9f77593da38431f70d2b70f2b516eaa9a8f4410db3384f8a2a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T04:14:53.998Z"
+    },
+    "candidate_directive-deps-patch-udp-filesystem-and-json-advisories": {
+      "item_id": "candidate_directive-deps-patch-udp-filesystem-and-json-advisories",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-K7PI-deps-patch-udp-filesystem-and-json-advisories.md",
+      "title": "deps): patch UDP, filesystem and JSON advisories",
+      "repository": "nguyenphutrong-quotio-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c50ca4775185f7802d0ad2eefae8d3aa492e775c622192a0895620e854530f93",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T04:14:59.335Z"
     }
   },
   "ai-builder-brain": {

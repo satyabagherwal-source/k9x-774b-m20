@@ -22355,3 +22355,5 @@ Every entry in this ledger must capture:
 | `learn-github-google-tcmalloc` | `https://github.com/google/tcmalloc` | `f9549571` | Multi-dimensional audit evidence | 2026-12-28T03:59:53.348Z |
 | `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `21523609` | Multi-dimensional audit evidence | 2026-12-28T04:00:06.145Z |
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `1bb2d7a9` | Multi-dimensional audit evidence | 2026-12-28T04:00:08.201Z |
+| `learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf` | `https://huggingface.co/LiquidAI/LFM2.5-24B-A2B-GGUF` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-28T04:14:28.496Z |
+| `learn-github-nguyenphutrong-quotio` | `https://github.com/nguyenphutrong/quotio` | `d0d919ea` | Multi-dimensional audit evidence | 2026-12-28T04:14:53.509Z |

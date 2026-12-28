@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T04:00:18.487Z",
+  "last_updated": "2026-12-28T04:15:04.111Z",
   "total_records": 4920,
   "domains": {
     "A": {
@@ -10690,8 +10690,8 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zvec-ai-zvec-grep-learnings-technical-construction-intelligence-zvec-ai-zvec-gre.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "3d17f43d61984b3235ac21ed4a3623048be7a5eb8ed6188bf5498d676798657c",
-      "created_at": "2026-12-28T02:17:12.857Z"
+      "content_hash": "8a9d26dc6b5f39073e07eb2f31cac0d0d97d68ac59708867da31d92f4d4f7528",
+      "created_at": "2026-12-28T04:15:04.111Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -26859,8 +26859,8 @@
       "title": "Technical Construction Intelligence: nguyenphutrong/quotio Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nguyenphutrong-quotio-technical-construction-intelligence-nguyenphutrong-quotio-.md",
       "repository": "nguyenphutrong/quotio",
-      "content_hash": "25a1188b52452b76713c22f65d0a77afb469e5e8a4aab201422a5091292b0e5b",
-      "created_at": "2026-12-25T05:47:42.996Z"
+      "content_hash": "a8c219b34dbdaa9200f65dfd6f5ae33ec0e1fb987378c0a96b7bdf1bb4cc2ee6",
+      "created_at": "2026-12-28T04:14:54.468Z"
     },
     "domain_intelligence-technical-construction-intelligence-nguyenphutrong-quotio-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nguyenphutrong-quotio-learnings-core-invaria",
@@ -26868,8 +26868,8 @@
       "title": "Technical Construction Intelligence: nguyenphutrong-quotio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nguyenphutrong-quotio-learnings-technical-construction-intelligence-nguyenphutro.md",
       "repository": "nguyenphutrong-quotio-learnings",
-      "content_hash": "4200fa0494af956b95ff52921a64acaae59e585221507cb6feb7d8c5bf12d2c5",
-      "created_at": "2026-12-25T05:48:33.707Z"
+      "content_hash": "35d968379543f38f381e8d94bcadb7652c2430f1d0697da506b4b6f633c1ccf0",
+      "created_at": "2026-12-28T04:14:59.811Z"
     },
     "domain_intelligence-technical-construction-intelligence-webrecorder-pywb-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-webrecorder-pywb-core-invariants",
@@ -36434,8 +36434,8 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM2.5-24B-A2B-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm2-5-24b-a2b-gguf-research-knowledge-intelligence-liquidai-lfm2-5-.md",
       "repository": "LiquidAI/LFM2.5-24B-A2B-GGUF",
-      "content_hash": "0804e3aa1f21092d6ca3e1a8f81ee122de110c2dce534d0474fe7bd6f78678b2",
-      "created_at": "2026-12-25T04:00:43.419Z"
+      "content_hash": "ff528f0eb087df428e37b03b43f02acad1ff58c7b406d0c958a0695cd4bc68c0",
+      "created_at": "2026-12-28T04:14:29.005Z"
     },
     "DOM-D-B8ECD4B4": {
       "record_id": "DOM-D-B8ECD4B4",
@@ -36485,8 +36485,8 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm2.5-24b-a2b-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm2-5-24b-a2b-gguf-learnings-research-knowledge-intelligence-hf-liq.md",
       "repository": "hf-liquidai-lfm2.5-24b-a2b-gguf-learnings",
-      "content_hash": "1d94ed1e3f19623be8a080c04ee4a3dc4ecbd3f7c9953a156f3f41335de54781",
-      "created_at": "2026-12-25T04:01:45.984Z"
+      "content_hash": "dacac375faeaecac3467041ff9e7ff2f84af8d8a25b04c3399d400880484d5a7",
+      "created_at": "2026-12-28T04:15:01.267Z"
     },
     "domain_intelligence-technical-construction-intelligence-pola-rs-polars-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-pola-rs-polars-core-invariants",

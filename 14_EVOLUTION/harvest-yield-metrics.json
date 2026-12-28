@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T04:00:08.209Z",
-  "total_cycles_completed": 20938,
-  "total_learnings_persisted": 20938,
-  "total_rules_promoted": 17554,
+  "last_updated": "2026-12-28T04:14:53.516Z",
+  "total_cycles_completed": 20940,
+  "total_learnings_persisted": 20940,
+  "total_rules_promoted": 17555,
   "history": [
-    {
-      "timestamp": "2026-12-27T03:01:06.075Z",
-      "repository": "wix/react-native-ui-lib",
-      "learningId": "learn-github-wix-react-native-ui-lib",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-27T03:01:13.319Z",
-      "repository": "authelia/authelia",
-      "learningId": "learn-github-authelia-authelia",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-27T03:19:39.326Z",
       "repository": "black-forest-labs/FLUX.1-schnell",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-28T04:00:08.209Z",
       "repository": "Bitterbot-AI/bitterbot-desktop",
       "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T04:14:28.503Z",
+      "repository": "LiquidAI/LFM2.5-24B-A2B-GGUF",
+      "learningId": "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T04:14:53.516Z",
+      "repository": "nguyenphutrong/quotio",
+      "learningId": "learn-github-nguyenphutrong-quotio",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

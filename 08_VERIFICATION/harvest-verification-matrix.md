@@ -22322,3 +22322,5 @@
 | `CYCLE-20261228-0SN2` | `2026-12-28T03:59:53.342Z` | `google/tcmalloc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16230` | Yes (`eaac033e...`) |
 | `CYCLE-20261228-12IJ` | `2026-12-28T04:00:06.139Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16231` | Yes (`fefc5a29...`) |
 | `CYCLE-20261228-143N` | `2026-12-28T04:00:08.195Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16232` | Yes (`d02376f5...`) |
+| `CYCLE-20261228-JJWQ` | `2026-12-28T04:14:28.490Z` | `LiquidAI/LFM2.5-24B-A2B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm2.5-24b-a2b-gguf-learnings.md` | Yes (`e8a5a7a6...`) |
+| `CYCLE-20261228-K37J` | `2026-12-28T04:14:53.503Z` | `nguyenphutrong/quotio` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16233` | Yes (`5498dba2...`) |

@@ -1493,10 +1493,10 @@
     "repository": "nguyenphutrong/quotio",
     "platform": "github",
     "sourceUrl": "https://github.com/nguyenphutrong/quotio",
-    "sourceVersion": "a45d8e9f",
+    "sourceVersion": "d0d919ea",
     "license": "MIT",
-    "contentHash": "711c374081ac773fe04366081eda9ff4a95cbe1ff89dc715130108edc055951d",
-    "lastHarvestedAt": "2026-12-25T05:47:42.468Z",
+    "contentHash": "5498dba24a64418a5a9ae0bcfa54e322a0efb3ae168a80412b66ac465cc74369",
+    "lastHarvestedAt": "2026-12-28T04:14:53.509Z",
     "learningId": "learn-github-nguyenphutrong-quotio"
   },
   "pathwaycom-serviette": {
@@ -1525,8 +1525,8 @@
     "sourceUrl": "https://huggingface.co/LiquidAI/LFM2.5-24B-A2B-GGUF",
     "sourceVersion": "hf-liquidai-lfm2.5-24b-a2b-gguf",
     "license": "Open-Source",
-    "contentHash": "4741a7de20228a294ec13dfdb04aa2bfe4e8b64a1c6c5298fd94a1989104265a",
-    "lastHarvestedAt": "2026-12-25T04:00:42.896Z",
+    "contentHash": "e8a5a7a61a3b311db41084605227b44f626f1a3661f5cdd07669e474c073fab5",
+    "lastHarvestedAt": "2026-12-28T04:14:28.496Z",
     "learningId": "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf"
   },
   "amplifthq-openmeld": {
