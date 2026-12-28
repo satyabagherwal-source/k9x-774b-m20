@@ -22328,3 +22328,5 @@ Every entry in this ledger must capture:
 | `learn-github-biomejs-biome` | `https://github.com/biomejs/biome` | `9d400611` | Multi-dimensional audit evidence | 2026-12-28T01:12:35.151Z |
 | `learn-huggingface-speridlabs-iris-3b` | `https://huggingface.co/speridlabs/iris-3b` | `hf-speridl` | Multi-dimensional audit evidence | 2026-12-28T01:32:27.558Z |
 | `learn-github-oxc-project-oxc` | `https://github.com/oxc-project/oxc` | `56a7a3ae` | Multi-dimensional audit evidence | 2026-12-28T01:32:31.029Z |
+| `learn-huggingface-abenzerps-qwen-image-2-1-uncensored-quantized` | `https://huggingface.co/abenzerps/Qwen-Image-2.1-Uncensored-Quantized` | `hf-abenzer` | Multi-dimensional audit evidence | 2026-12-28T01:46:09.288Z |
+| `learn-github-zed-industries-zed` | `https://github.com/zed-industries/zed` | `653d9b9f` | Multi-dimensional audit evidence | 2026-12-28T01:46:11.750Z |

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T01:32:31.254Z",
-  "total_cycles_completed": 20911,
-  "total_learnings_persisted": 20911,
-  "total_rules_promoted": 17536,
+  "last_updated": "2026-12-28T01:46:11.757Z",
+  "total_cycles_completed": 20913,
+  "total_learnings_persisted": 20913,
+  "total_rules_promoted": 17537,
   "history": [
-    {
-      "timestamp": "2026-12-27T00:04:59.884Z",
-      "repository": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-      "learningId": "learn-huggingface-sentence-transformers-paraphrase-multilingual-minilm-l12-v2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-27T00:05:14.026Z",
-      "repository": "doobidoo/mcp-memory-service",
-      "learningId": "learn-github-doobidoo-mcp-memory-service",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-27T00:21:00.921Z",
       "repository": "google/electra-base-discriminator",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-28T01:32:31.254Z",
       "repository": "oxc-project/oxc",
       "learningId": "learn-github-oxc-project-oxc",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T01:46:09.295Z",
+      "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
+      "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-quantized",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T01:46:11.757Z",
+      "repository": "zed-industries/zed",
+      "learningId": "learn-github-zed-industries-zed",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

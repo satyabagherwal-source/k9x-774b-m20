@@ -1295,8 +1295,8 @@
     "sourceUrl": "https://huggingface.co/abenzerps/Qwen-Image-2.1-Uncensored-Quantized",
     "sourceVersion": "hf-abenzerps-qwen-image-2.1-uncensored-quantized",
     "license": "Open-Source",
-    "contentHash": "354cfcf716f1c4d9264c7d50dc086cd91d0456e090cbb001c5176ba664d7e77b",
-    "lastHarvestedAt": "2026-12-25T01:52:44.411Z",
+    "contentHash": "697ccc177c36e3619f33eed9d9029009b4fc086a2edbc322649394c973a2ae79",
+    "lastHarvestedAt": "2026-12-28T01:46:09.288Z",
     "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-quantized"
   },
   "iliyami-macsai": {
@@ -7783,10 +7783,10 @@
     "repository": "zed-industries/zed",
     "platform": "github",
     "sourceUrl": "https://github.com/zed-industries/zed",
-    "sourceVersion": "51241d45",
+    "sourceVersion": "653d9b9f",
     "license": "NOASSERTION",
-    "contentHash": "98738d3c001401a5c9ba61cf94886981245d8be598a991d6696e66a6656fea7f",
-    "lastHarvestedAt": "2026-12-25T03:30:09.771Z",
+    "contentHash": "7e9551ba38aa7711f40a7a33fb98a426e27ed05d0cf510af809e4dae2e89b24b",
+    "lastHarvestedAt": "2026-12-28T01:46:11.750Z",
     "learningId": "learn-github-zed-industries-zed"
   },
   "mohamedrejeb-compose-rich-editor": {
