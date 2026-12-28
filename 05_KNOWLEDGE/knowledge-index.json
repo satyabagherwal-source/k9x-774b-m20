@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-28T19:19:48.914Z",
+  "last_updated": "2026-12-28T19:34:16.025Z",
   "total_verified_learnings": 9434,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42048,
+  "total_items": 42051,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "9d8efa6fe911441ea2ba179476763ad44c245f6849109e0e4e7efbd83202bc96",
+      "content_hash": "2f67bcead95c6032726309c09ec24e305182b77279357d6b7362502d042950a8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T19:19:46.621Z"
+      "persisted_at": "2026-12-28T19:34:16.025Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -259626,8 +259626,8 @@
       "slug": "metalbear-co-mirrord",
       "platform": "github",
       "source_url": "https://github.com/metalbear-co/mirrord",
-      "source_version": "178d56b7",
-      "content_hash": "4f2934cfe5997fe05fdac0952305750987f732a6184833547f08578e638ca52a",
+      "source_version": "2f818990",
+      "content_hash": "c2bc236e89f3fa2579983ba425f4a92841aec149f701041c0a302e0f42d9c94a",
       "dossier_path": "07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md",
       "promoted_rules": [
@@ -259800,6 +259800,11 @@
           "number": 16070,
           "title": "fail bind and connect with a null address instead of crashing",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16309,
+          "title": "fix a crash in programs that call dirfd on a remote directory (INT-1681)",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -259807,7 +259812,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-26T16:45:44.539Z",
+      "verified_at": "2026-12-28T19:33:59.621Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -259849,10 +259854,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-metalbear-co-mirrord-technical-construction-intelligence-metalbear-co-mirrord-co.md",
       "title": "Technical Construction Intelligence: metalbear-co/mirrord Core Invariants",
       "repository": "metalbear-co/mirrord",
-      "source_version": "178d56b7",
-      "content_hash": "b6bda18ffb5a1a09801cdcee1fdda49ae1a2a3af10bcfc61e9f4e88a8f044012",
+      "source_version": "2f818990",
+      "content_hash": "ead5b157259b72dc63e5296f19e25d3a8ce7c15fb4d74c395eb29d0eb5878e61",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T16:45:46.136Z"
+      "persisted_at": "2026-12-28T19:34:00.814Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord",
@@ -259861,10 +259866,10 @@
       "relative_path": "08_VERIFICATION/metalbear-co-mirrord-verification-protocol-empirical-defect-shield-for-metalbear.md",
       "title": "Verification Protocol: Empirical Defect Shield for metalbear-co/mirrord",
       "repository": "metalbear-co/mirrord",
-      "source_version": "178d56b7",
-      "content_hash": "798bcb3ffa9b2a0b810e4e5043aca2545a60e408f702e461c13e2501ce58ba8d",
+      "source_version": "2f818990",
+      "content_hash": "83157e8a41b49dc13780aea1829633440b7d416b2f946bff5b86fa854ea1c52b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T16:45:46.669Z"
+      "persisted_at": "2026-12-28T19:34:01.200Z"
     },
     "learn-github-run-llama-llama_index": {
       "learning_id": "learn-github-run-llama-llama_index",
@@ -260045,9 +260050,9 @@
       "title": "Technical Construction Intelligence: metalbear-co-mirrord-learnings Core Invariants",
       "repository": "metalbear-co-mirrord-learnings",
       "source_version": "HEAD",
-      "content_hash": "2b7e5e2bba31b7457d630a01c2f5918e1ee7a5329b3c869ac24713bfbd6c4ed2",
+      "content_hash": "ad2868f2f449abdcf25c4de11ad5251b05d0a9ee5d76746a827ad244bea8b64a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T16:46:07.144Z"
+      "persisted_at": "2026-12-28T19:34:11.499Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord-learnings",
@@ -260057,9 +260062,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for metalbear-co-mirrord-learnings",
       "repository": "metalbear-co-mirrord-learnings",
       "source_version": "HEAD",
-      "content_hash": "bda7ef3e8cd2f2cf310103768684f5db7af7d7fadc6b963b1269424ab27c5d27",
+      "content_hash": "22d321baada67c08935f581da60ff3ed5753e69409cd9032f44a8389809671c4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T16:46:07.619Z"
+      "persisted_at": "2026-12-28T19:34:11.803Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-",
@@ -547667,13 +547672,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-6RN7-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ECQ9-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "422d07fff94eda1eaff88be357adb26f04d3a3680c278fc33e6e13b5ac88ddd2",
+      "content_hash": "362b26aa8b95b525ace5c6d84b12a4259ba980a964fdb80687bd88f29c1abf61",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T18:32:20.084Z"
+      "persisted_at": "2026-12-28T19:34:13.234Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -547683,9 +547688,9 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "2459b7a44fce1f88c6b4f065141ebb29d7389140ef31a6d91eb16724fd700683",
+      "content_hash": "4d5982d7ed26faf1048edb6a9696c33a3679d9d0f104bdce5163e532bbc825ec",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T18:32:20.565Z"
+      "persisted_at": "2026-12-28T19:34:13.580Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings",
@@ -547695,9 +547700,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "d67151693a2316c4553464e2574a908d28e31c3cfe7bb852a334f0da34f8e162",
+      "content_hash": "5ae240266183594d6b33e60ef8bc2e9276ec84a0f9e7506391e628a1eed16594",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T18:32:20.989Z"
+      "persisted_at": "2026-12-28T19:34:13.892Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",
@@ -571261,9 +571266,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "3765efc01b5cd3c06f53ed033676734bfae7b9e1976282559262b54666340d1a",
+      "content_hash": "61bf8f7932c8bc564041207652d2c0ade32561022162922d768a91757a58ea03",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T19:19:46.195Z"
+      "persisted_at": "2026-12-28T19:34:15.707Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -585648,13 +585653,13 @@
       "item_id": "candidate_directive-panels-show-and-drag-the-layer-panel-s-scrollbars",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-VRBW-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-EED0-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
       "title": "panels): show and drag the layer panel's scrollbars",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "ca42c22450735da14c4d34a8a3522172ada2422ac86a7e477a7cb91b1e5349bc",
+      "content_hash": "971b698d97116e787a5c9927079a7f2b015c4f2d8611a17a41023441cff2a4f3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T19:19:45.692Z"
+      "persisted_at": "2026-12-28T19:34:15.349Z"
     },
     "rule-16117": {
       "learning_id": "rule-16117",
@@ -592790,6 +592795,44 @@
       "content_hash": "8600e092cff99078df8dfece59694aa2f312e11afc7cb112d71d289d84baf629",
       "domain_letter": "H",
       "persisted_at": "2026-12-28T19:19:42.732Z"
+    },
+    "rule-16309": {
+      "learning_id": "rule-16309",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16309,
+      "title": "fix a crash in programs that call dirfd on a remote directory (INT-1681)",
+      "source_url": "https://github.com/metalbear-co/mirrord",
+      "source_version": "2f818990",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T19:33:59.621Z"
+    },
+    "candidate_directive-fix-a-crash-in-programs-that-call-dirfd-on-a-remote-directory-int-1681": {
+      "item_id": "candidate_directive-fix-a-crash-in-programs-that-call-dirfd-on-a-remote-directory-int-1681",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-E2V2-fix-a-crash-in-programs-that-call-dirfd-on-a-remote-directory-int-1681.md",
+      "title": "fix a crash in programs that call dirfd on a remote directory (INT-1681)",
+      "repository": "metalbear-co/mirrord",
+      "source_version": "2f818990",
+      "content_hash": "9d962ba397da98da78b34c3a090c97070fba80c0c8e282e040f46bc34275cd90",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T19:34:00.447Z"
+    },
+    "candidate_directive-layer-fix-a-crash-in-programs-that-call-dirfd-on-a-remote-directory-int-1681": {
+      "item_id": "candidate_directive-layer-fix-a-crash-in-programs-that-call-dirfd-on-a-remote-directory-int-1681",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EB4J-layer-fix-a-crash-in-programs-that-call-dirfd-on-a-remote-directory-int-1681.md",
+      "title": "layer: fix a crash in programs that call dirfd on a remote directory (INT-1681)",
+      "repository": "metalbear-co-mirrord-learnings",
+      "source_version": "HEAD",
+      "content_hash": "783d51cf5b26c8f07c0f7c9ed93eda58e3f80fd47fd6d08006a515c71ffa704a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T19:34:11.156Z"
     }
   },
   "ai-builder-brain": {

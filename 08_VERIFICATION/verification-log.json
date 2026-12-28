@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261225-RJQB",
-    "timestamp": "2026-12-25T20:49:27.203Z",
-    "repository": "freenet/freenet-core",
-    "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "62162a78da29c090b3f924e4c591400ae431b389e0eda723c1f8ce6a188ac8b1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261225-D5BG",
     "timestamp": "2026-12-25T21:06:14.956Z",
     "repository": "inclusionAI/Ling-3.3-flash",
@@ -7490,6 +7475,21 @@
     "repository": "HelixDB/helix-db",
     "learningId": "learn-github-helixdb-helix-db",
     "contentHash": "f901d5be28279bfce7affe5ced662ea8a787f82747b15abf8fef8355fb200548",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-E2JU",
+    "timestamp": "2026-12-28T19:34:00.042Z",
+    "repository": "metalbear-co/mirrord",
+    "learningId": "learn-github-metalbear-co-mirrord",
+    "contentHash": "c2bc236e89f3fa2579983ba425f4a92841aec149f701041c0a302e0f42d9c94a",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

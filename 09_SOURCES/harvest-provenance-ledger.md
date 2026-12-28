@@ -22454,3 +22454,4 @@ Every entry in this ledger must capture:
 | `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `ad7671e5` | Multi-dimensional audit evidence | 2026-12-28T19:03:05.783Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `14158eb5` | Multi-dimensional audit evidence | 2026-12-28T19:03:07.746Z |
 | `learn-github-helixdb-helix-db` | `https://github.com/HelixDB/helix-db` | `79313511` | Multi-dimensional audit evidence | 2026-12-28T19:19:37.262Z |
+| `learn-github-metalbear-co-mirrord` | `https://github.com/metalbear-co/mirrord` | `2f818990` | Multi-dimensional audit evidence | 2026-12-28T19:34:00.049Z |

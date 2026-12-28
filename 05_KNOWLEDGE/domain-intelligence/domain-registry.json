@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T19:19:48.490Z",
+  "last_updated": "2026-12-28T19:34:15.707Z",
   "total_records": 4945,
   "domains": {
     "A": {
@@ -21934,8 +21934,8 @@
       "title": "Technical Construction Intelligence: metalbear-co/mirrord Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-metalbear-co-mirrord-technical-construction-intelligence-metalbear-co-mirrord-co.md",
       "repository": "metalbear-co/mirrord",
-      "content_hash": "b6bda18ffb5a1a09801cdcee1fdda49ae1a2a3af10bcfc61e9f4e88a8f044012",
-      "created_at": "2026-12-26T16:45:46.136Z"
+      "content_hash": "ead5b157259b72dc63e5296f19e25d3a8ce7c15fb4d74c395eb29d0eb5878e61",
+      "created_at": "2026-12-28T19:34:00.814Z"
     },
     "domain_intelligence-technical-construction-intelligence-run-llama-llama_index-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-run-llama-llama_index-core-invariants",
@@ -21961,8 +21961,8 @@
       "title": "Technical Construction Intelligence: metalbear-co-mirrord-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-metalbear-co-mirrord-learnings-technical-construction-intelligence-metalbear-co-.md",
       "repository": "metalbear-co-mirrord-learnings",
-      "content_hash": "2b7e5e2bba31b7457d630a01c2f5918e1ee7a5329b3c869ac24713bfbd6c4ed2",
-      "created_at": "2026-12-26T16:46:07.144Z"
+      "content_hash": "ad2868f2f449abdcf25c4de11ad5251b05d0a9ee5d76746a827ad244bea8b64a",
+      "created_at": "2026-12-28T19:34:11.499Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-",
@@ -81352,8 +81352,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "2459b7a44fce1f88c6b4f065141ebb29d7389140ef31a6d91eb16724fd700683",
-      "created_at": "2026-12-28T18:32:20.565Z"
+      "content_hash": "4d5982d7ed26faf1048edb6a9696c33a3679d9d0f104bdce5163e532bbc825ec",
+      "created_at": "2026-12-28T19:34:13.580Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",
@@ -86041,8 +86041,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "3765efc01b5cd3c06f53ed033676734bfae7b9e1976282559262b54666340d1a",
-      "created_at": "2026-12-28T19:19:46.195Z"
+      "content_hash": "61bf8f7932c8bc564041207652d2c0ade32561022162922d768a91757a58ea03",
+      "created_at": "2026-12-28T19:34:15.707Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",

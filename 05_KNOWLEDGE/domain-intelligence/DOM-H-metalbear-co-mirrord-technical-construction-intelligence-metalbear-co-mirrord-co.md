@@ -4,24 +4,24 @@
 {
   "source_repository": "metalbear-co/mirrord",
   "source_url": "https://github.com/metalbear-co/mirrord",
-  "source_version": "178d56b7",
+  "source_version": "2f818990",
   "license": "MIT",
-  "timestamp": "2026-12-26T16:45:45.633Z",
+  "timestamp": "2026-12-28T19:34:00.446Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-metalbear-co-mirrord",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [metalbear-co/mirrord](https://github.com/metalbear-co/mirrord) (Revision: `178d56b7`).  
-> **License**: MIT | **Timestamp**: `2026-12-26T16:45:45.633Z`  
+> **Provenance**: Harvested from [metalbear-co/mirrord](https://github.com/metalbear-co/mirrord) (Revision: `2f818990`).  
+> **License**: MIT | **Timestamp**: `2026-12-28T19:34:00.446Z`  
 > **Learning ID**: `learn-github-metalbear-co-mirrord`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 83%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 69%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from metalbear-co/mirrord:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/metalbear-co/mirrord](https://github.com/metalbear-co/mirrord))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T16:45:42.933Z  
+> **Harvest Timestamp**: 2026-12-28T19:33:57.963Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Run any process, on your machine or in an AI agent's environment, as if it were a pod in your Kubernetes cluster: real env vars, DNS, network, traffic.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 5476 stars
+- **Stars / Engagement**: 5477 stars
 
 ---
 
@@ -1310,7 +1310,7 @@ use nix::{
     fcntl::{self, AT_FDCWD, AtFlags, OFlag, OpenHow, ResolveFlag},
     sys::stat::{FileStat, Mode, fstat, fstatat},
 };
-use tracing::warn;
+use tracing::{debug, warn};
 
 /// A directory a client opened, which relative paths in its later requests resolve against.
 #[derive(Debug)]
@@ -1379,6 +1379,16 @@ impl Resolver {
 
             match fcntl::openat2(AT_FDCWD, "/", how) {
                 Ok(_) => Self::Kernel,
+                // A kernel older than 5.6 is what the userspace walk is for. Sandboxes such as AWS
+                // Lambda's start an agent for every invocation, so a warning here would repeat in
+                // every one of them.
+                Err(error @ Errno::ENOSYS) => {
+                    debug!(
+                        %error,
+                        "openat2(2) is unavailable, file requests resolve their paths in userspace"
+                    );
+                    Self::Userspace
+                }
                 Err(error) => {
                     warn!(
                         %error,
@@ -1458,25 +1468,7 @@ impl TargetRoot {
     /// The root of the container of the process `pid`, or the agent's own root without one.
     pub(crate) fn for_target(pid: Option<u64>) -> Self {
         Self::new(match pid {
-            Some(pid) => PathBuf::from(format!("/proc/{pid}/root")),
-            None => PathBuf::from("/"),
-        })
-    }
-
-    pub(crate) fn new(path: PathBuf) -> Self {
-        Self::with_resolver(path, Resolver::detect())
-    }
-
-    pub(crate) fn with_resolver(path: PathBuf, resolver: Resolver) -> Self {
-        let fd = OnceLock::new();
-        match Self::open_root(&path) {
-            Ok(opened) => {
-                let _ = fd.set(opened);
-            }
-            Err(error) => warn!(
-                %error,
-                ?path,
-                "
+            Some(pid) => PathBuf:
 ```
 
 
@@ -1506,199 +1498,644 @@ impl TargetRoot {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `178d56b7` (2026-12-26)
-**Commit Message**: layer: fail bind and connect with a null address instead of crashing (#5586)
+### Incident Patch 1: `b6874f35` (2026-12-28)
+**Commit Message**: layer: fix a crash in programs that call dirfd on a remote directory (INT-1681) (#5613)
 
-* layer: fail bind and connect with a null address instead of crashing
+* layer: give remote directories a real `DIR` for an unhooked `dirfd`
 
-* layer-tests: expect the macOS errors for a null address
+Frida 17.32.3 cannot hook glibc's `dirfd` on x86-64: it now starts after the
+`endbr64` instruction, and the 3 bytes that follow are too few for its jump. Then
+glibc's own `dirfd` read the layer's fake `DIR *`, a small number, as memory.
 
-**File**: `changelog.d/5584.fixed.md` (added, +1/-0)
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* layer: state the size of the memory behind a remote `DIR` (INT-1681)
+
+Also say in the test where frida refuses the `dirfd` hook, and name the affected
+release in the changelog.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `changelog.d/+remote-dirfd-crash.fixed.md` (added, +1/-0)
 ```diff
 @@ -0,0 +1 @@
-+`bind()` and `connect()` with a null address fail with `EFAULT`, as they do without mirrord, instead of crashing the process.
++Fixed a crash on Linux x86-64, new in 3.300.1, in programs that call `dirfd` on a remote directory, as Rust's `DirEntry::metadata` does.
 ```
 
-**File**: `mirrord/layer-lib/src/socket.rs` (modified, +22/-6)
+**File**: `mirrord/layer-tests/apps/issue1899/src/main.rs` (modified, +5/-1)
 ```diff
-@@ -50,7 +50,7 @@ pub use winapi::{
- };
+@@ -1,7 +1,7 @@
+ #[cfg(target_family = "unix")]
+ use std::ffi::CString;
  
- #[cfg(unix)]
--use crate::detour::{Detour, DetourGuard, OptionExt};
-+use crate::detour::{Detour, DetourError, DetourGuard, OptionExt};
- #[cfg(windows)]
- use crate::error::windows::{WindowsError, WindowsResult};
- use crate::setup::SetupError;
-@@ -267,15 +267,28 @@ impl UserSocket {
- 
- #[cfg(unix)]
- pub trait SocketAddrExt {
--    /// Converts a raw [`sockaddr`] pointer into a more _Rusty_ type
--    fn try_from_raw(raw_address: *const sockaddr, address_length: socklen_t) -> Detour<Self>
-+    /// Converts a raw [`sockaddr`] pointer into a more _Rusty_ type.
-+    ///
-+    /// Bypasses when `raw_address` is null, so that the original call reports the error.
-+    ///
-+    /// # Safety
-+    /// Unless it is null, `raw_address` must point to at least `address_length` readable bytes that
-+    /// contain a valid `sockaddr`.
-+    unsafe fn try_from_raw(raw_address: *const sockaddr, address_length: socklen_t) -> Detour<Self>
-     where
-         Self: Sized;
- }
- 
- #[cfg(unix)]
- impl SocketAddrExt for SockAddr {
--    fn try_from_raw(raw_address: *const sockaddr, address_length: socklen_t) -> Detour<SockAddr> {
-+    unsafe fn try_from_raw(
-+        raw_address: *const sockaddr,
-+        address_length: socklen_t,
-+    ) -> Detour<SockAddr> {
-+        if raw_address.is_null() {
-+            return Err(DetourError::Bypass(Bypass::AddressConversion));
-+        }
+-/// Test the `opendir` hook.
++/// Test the `opendir` hook, and that `dirfd` works on the directory that it returns.
+ #[cfg(target_family = "unix")]
+ fn main() {
+     println!("test issue 1899: START");
+@@ -10,6 +10,10 @@ fn main() {
+         let dir_path = CString::new("/tmp").expect("Valid C string.");
+         let dir = libc::opendir(dir_path.into_raw() as *const _);
+         assert!(!dir.is_null());
 +
-         unsafe {
-             SockAddr::try_init(|storage, len| {
-                 // `storage` is a fixed-size `sockaddr_storage` (its size is in `*len`), but callers
-@@ -295,8 +308,11 @@ impl SocketAddrExt for SockAddr {
- 
- #[cfg(unix)]
- impl SocketAddrExt for SocketAddr {
--    fn try_from_raw(raw_address: *const sockaddr, address_length: socklen_t) -> Detour<SocketAddr> {
--        SockAddr::try_from_raw(raw_address, address_length)
-+    unsafe fn try_from_raw(
-+        raw_address: *const sockaddr,
-+        address_length: socklen_t,
-+    ) -> Detour<SocketAddr> {
-+        unsafe { SockAddr::try_from_raw(raw_address, address_length) }
-             .and_then(|address| address.as_socket().bypass(Bypass::AddressConversion))
++        let fd = libc::dirfd(dir);
++        let mut stat = std::mem::zeroed();
++        assert_eq!(libc::fstat(fd, &mut stat), 0);
      }
- }
+ 
+     println!("test issue 1899: SUCCESS");
 ```
 
-**File**: `mirrord/layer-tests/apps/unix-connect-addrlen/main.c` (modified, +33/-0)
+**File**: `mirrord/layer-tests/tests/issue1899.rs` (modified, +7/-0)
 ```diff
-@@ -3,14 +3,26 @@
- // `offsetof(sockaddr_un, sun_path) + strlen(path)` form that omits the NUL,
- // and libuv >= 1.53's zero-padded 255-byte buffer, larger than `sockaddr_storage`.
- // The layer is expected to send the same complete pathname to the agent.
-+//
-+// Before that, calls `bind(2)` and `connect(2)` with a null address, which must fail with the same
-+// error as without mirrord: `EFAULT` on Linux, `EDESTADDRREQ` and `EINVAL` on macOS.
- 
-+#include <errno.h>
- #include <stddef.h>
- #include <stdio.h>
- #include <string.h>
- #include <sys/socket.h>
- #include <sys/un.h>
- #include <unistd.h>
- 
-+#ifdef __APPLE__
-+#define BIND_NULL_ERRNO EDESTADDRREQ
-+#define CONNECT_NULL_ERRNO EINVAL
-+#else
-+#define BIND_NULL_ERRNO EFAULT
-+#define CONNECT_NULL_ERRNO EFAULT
-+#endif
-+
- static const char SOCKET_PATH[] = "/tmp/mirrord_test_uds_addrlen.sock";
- 
- static void try_connect(socklen_t addrlen, const char *label) {
-@@ -35,7 +47,28 @@ static void try_connect(socklen_t addrlen, const char *label) {
-     close(fd);
- }
- 
-+static int null_address_fails(int (*call)(int, const struct sockaddr *, socklen_t),
-+                              int expected_errno, const char *label) {
-+    int fd = socket(AF_UNIX, SOCK_STREAM, 0);
-+    if (fd < 0) {
-+        perror("socket");
-+        return 0;
-+    }
-+
-+    int ret = call(fd, NULL, sizeof(struct sockaddr_un));
-+    int err = errno;
-+    printf("[%s] null address ret=%d errno=%d\n", label, ret, err);
-+
-+    close(fd);
-+    return ret == -1 && err == expected_errno;
-+}
-+
- int main(void) {
-+    if (!null_address_fails(bind, BIND_NULL_ERRNO, "bind")
-+        || !null_address_fails(connect, CONNECT_NULL_ERRNO, "connect")) {
-+        return 1;
-+    }
-+
-     socklen_t exact = (socklen_t)(offsetof(struct sockaddr_un, sun_path)
-                                   + strlen(SOCKET_PATH) + 1);
-     try_connect(exact, "exact");
-```
-
-**File**: `mirrord/layer-tests/tests/unix_connect_addrlen.rs` (modified, +3/-0)
-```diff
-@@ -20,6 +20,9 @@ use mirrord_layer_tests::*;
- /// logical address length to retain the final path byte. The fourth uses libuv's
- /// 255-byte length, which is larger than `sockaddr_storage` and used to overflow
- /// the layer's stack.
+@@ -9,6 +9,11 @@ use mirrord_layer_tests::*;
+ /// Verify that issue [#1899](https://github.com/metalbear-co/mirrord/issues/1899) is fixed.
+ ///
+ /// Test the `opendir` hook by calling it and asserting that `*DIR` is not `null`.
 +///
-+/// Before those, the app checks that `bind(2)` and `connect(2)` with a null address fail with
-+/// the same error as without mirrord instead of crashing in the layer.
++/// Then the app calls `dirfd` on it and `fstat` on the result, which must reach the agent with the
++/// remote descriptor of the opened directory. Frida cannot hook `dirfd` on Ubuntu 24.04 for x86-64,
++/// so there libc's own `dirfd` runs on the pointer. If that crashes the app, the next message is
++/// the intproxy's `Close` of the directory instead.
  #[rstest]
  #[tokio::test]
- async fn unix_connect_addrlen_normalizes_pathname(
+ async fn test_issue1899(#[values(Application::RustIssue1899)] application: Application) {
+@@ -44,6 +49,8 @@ async fn test_issue1899(#[values(Application::RustIssue1899)] application: Appli
+         ))))
+         .await;
+ 
++    intproxy.expect_xstat(None, Some(fd)).await;
++
+     test_process.wait_assert_success().await;
+     test_process
+         .assert_stdout_contains("test issue 1899: START")
 ```
 
-**File**: `mirrord/layer/src/socket/ops.rs` (modified, +4/-4)
+**File**: `mirrord/layer/src/file.rs` (modified, +2/-1)
 ```diff
-@@ -173,7 +173,7 @@ pub(super) fn bind(
-     raw_address: *const sockaddr,
-     address_length: socklen_t,
- ) -> Detour<i32> {
--    let requested_address = SocketAddr::try_from_raw(raw_address, address_length)?;
-+    let requested_address = unsafe { SocketAddr::try_from_raw(raw_address, address_length) }?;
-     let requested_port = requested_address.port();
-     let incoming_config = crate::setup().incoming_config();
-     let mut socket = {
-@@ -509,7 +509,7 @@ pub(super) fn connect(
-     raw_address: *const sockaddr,
-     address_length: socklen_t,
- ) -> Detour<ConnectResult> {
--    let remote_address = SockAddr::try_from_raw(raw_address, address_length)?;
-+    let remote_address = unsafe { SockAddr::try_from_raw(raw_address, address_length) }?;
-     let connect_fn = |layer_address: SockAddr| -> ConnectResult {
-         unsafe { FN_CONNECT(sockfd, layer_address.as_ptr(), layer_address.len()) }.into()
-     };
-@@ -1092,7 +1092,7 @@ pub(super) fn send_to(
-     raw_destination: *const sockaddr,
-     destination_length: socklen_t,
- ) -> Detour<isize> {
--    let destination = SockAddr::try_from_raw(raw_destination, destination_length)?;
-+    let destination = unsafe { SockAddr::try_from_raw(raw_destination, destination_length) }?;
-     trace!("destination {:?}", destination.as_socket());
+@@ -29,7 +29,8 @@ pub(crate) mod ops;
  
-     let user_socket_info = SOCKETS
-@@ -1184,7 +1184,7 @@ pub(super) fn sendmsg(
-         .then(|| {
-             let raw_destination = unsafe { *raw_message_header }.msg_name as *const libc::sockaddr;
-             let destination_length = unsafe { *raw_message_header }.msg_namelen;
--            SockAddr::try_from_raw(raw_destination, destination_length)
-+            unsafe { SockAddr::try_from_raw(raw_destination, destination_length) }
-         })
-         .bypass(Bypass::EmptyOption)??;
+ type RemoteFd = u64;
+ type LocalFd = RawFd;
+-type DirStreamFd = usize;
++/// The address in the `DIR *` that an application holds.
++type DirStreamAddr = usize;
  
+ /// `OPEN_FILES` is used to track open files and their corrospending remote file descriptor.
+ /// We use Arc so we can support dup more nicely, this means that if user
+```
+
+**File**: `mirrord/layer/src/file/open_dirs.rs` (modified, +64/-43)
+```diff
+@@ -2,6 +2,7 @@
+ //! `readdir` family.
+ 
+ use std::{
++    cell::UnsafeCell,
+     collections::HashMap,
+     ffi::{CStr, CString},
+     sync::{Arc, LazyLock, PoisonError},
+@@ -14,15 +15,15 @@ use mirrord_layer_lib::{
+ };
+ use mirrord_protocol::file::{CloseDirRequest, DirEntryInternal, ReadDirRequest, ReadDirResponse};
+ 
+-use super::{DirStreamFd, LocalFd, OPEN_FILES, RemoteFd};
++use super::{DirStreamAddr, LocalFd, OPEN_FILES, RemoteFd};
+ use crate::{CLOSE_FORK_LOCK, common};
+ 
+ /// Global instance of [`OpenDirs`]. Used in hooks.
+ pub static OPEN_DIRS: LazyLock<OpenDirs> = LazyLock::new(OpenDirs::new);
+ 
+ /// State related to open remote directories.
+ pub struct OpenDirs {
+-    inner: Mutex<HashMap<DirStreamFd, Arc<Mutex<OpenDir>>>>,
++    inner: Mutex<HashMap<DirStreamAddr, Arc<Mutex<OpenDir>>>>,
+ }
+ 
+ impl OpenDirs {
+@@ -33,55 +34,52 @@ impl OpenDirs {
+         }
+     }
+ 
+-    /// Inserts a new entry into this state.
++    /// Inserts a new entry into this state, and returns the address that the application gets as
++    /// its `DIR *`. The address is valid until [`Self::close`].
+     ///
+     /// # Arguments
+     ///
+-    /// * `local_dir_fd` - opaque identifier
+     /// * `remote_fd` - descriptor of the remote directory (received from the agent)
+-    pub fn insert(
+-        &self,
+-        local_dir_fd: DirStreamFd,
+-        remote_fd: RemoteFd,
+-        base_fd: LocalFd,
+-    ) -> Detour<()> {
+-        self.inner.lock()?.insert(
+-            local_dir_fd,
+-            Mutex::new(OpenDir::new(local_dir_fd, remote_fd, base_fd)).into(),
+-        );
+-        Ok(())
++    /// * `base_fd` - descriptor that the application gets from `dirfd`
++    pub fn insert(&self, remote_fd: RemoteFd, base_fd: LocalFd) -> Detour<DirStreamAddr> {
++        let dir = OpenDir::new(remote_fd, base_fd);
++        let dir_stream = dir.stream_addr();
++        self.inner
++            .lock()?
++            .insert(dir_stream, Mutex::new(dir).into());
++        Ok(dir_stream)
+     }
+ 
+-    /// Reads next entry from the open directory with the given [`DirStreamFd`].
+-    pub fn read_r(&self, local_dir_fd: DirStreamFd) -> Detour<Option<DirEntryInternal>> {
++    /// Reads next entry from the open directory with the given [`DirStreamAddr`].
++    pub fn read_r(&self, dir_stream: DirStreamAddr) -> Detour<Option<DirEntryInternal>> {
+         let dir = self
+             .inner
+             .lock()?
+-            .get(&local_dir_fd)
+-            .ok_or(Bypass::LocalDirStreamNotFound(local_dir_fd))?
++            .get(&dir_stream)
++            .ok_or(Bypass::LocalDirStreamNotFound(dir_stream))?
+             .clone();
+ 
+         let guard = dir.lock().expect("lock poisoned");
+ 
+         guard.read_r()
+     }
+ 
+-    /// Gets fd used to open dir [`DirStreamFd`].
+-    pub fn get_fd(&self, local_dir_fd: DirStreamFd) -> Detour<LocalFd> {
++    /// Gets fd used to open dir [`DirStreamAddr`].
++    pub fn get_fd(&self, dir_stream: DirStreamAddr) -> Detour<LocalFd> {
+         let dir = self
+             .inner
+             .lock()?
+-            .get(&local_dir_fd)
+-            .ok_or(Bypass::LocalDirStreamNotFound(local_dir_fd))?
++            .get(&dir_stream)
++            .ok_or(Bypass::LocalDirStreamNotFound(dir_stream))?
+             .clone();
+ 
+         let guard = dir.lock().expect("lock poisoned");
+ 
+         Ok(guard.get_base_fd())
+     }
+ 
+-    /// Reads next entry from the open directory with the given [`DirStreamFd`] and copies the data
+-    /// into an internal buffer. Returns a raw pointer to that buffer.
++    /// Reads next entry from the open directory with the given [`DirStreamAddr`] and copies the
++    /// data into an internal buffer. Returns a raw pointer to that buffer.
+     ///
+     /// If there are no more entries, returns [`std::ptr::null`].
+     ///
+@@ -92,12 +90,12 @@ impl OpenDirs {
+     /// 3. Consecutive calls of this method overwrite the buffer.
+     ///
+     /// Given above, the returned pointer is good enough to be used as a result of `readdir`.
+-    pub fn read(&self, local_dir_fd: DirStreamFd) -> Detour<*const libc::dirent> {
++    pub fn read(&self, dir_stream: DirStreamAddr) -> Detour<*const libc::dirent> {
+         let dir = self
+             .inner
+             .lock()?
+-            .get(&local_dir_fd)
+-            .ok_or(Bypass::LocalDirStreamNotFound(local_dir_fd))?
++            .get(&dir_stream)
++            .ok_or(Bypass::LocalDirStreamNotFound(dir_stream))?
+             .clone();
+ 
+         let mut guard = dir.lock().expect("lock poisoned");
+@@ -111,8 +109,8 @@ impl OpenDirs {
+         Ok(&guard.dirent)
+     }
+ 
+-    /// Reads next entry from the open directory with the given [`DirStreamFd`] and copies the data
+-    /// into an internal buffer. Returns a raw pointer to that buffer.
++    /// Reads next entry from the open directory with the given [`DirStreamAddr`] and copies the
++    /// data into an internal buffer. Returns a raw pointer to that buffer.
+     ///
+     /// If there are no more entries, returns [`std::ptr::null`
+```
+
+**File**: `mirrord/layer/src/file/ops.rs` (modified, +2/-8)
+```diff
+@@ -394,8 +394,6 @@ fn insert_open_file(local_fd: RawFd, file: RemoteFile) -> Detour<()> {
+ /// creates a directory stream for the `remote_fd` in the agent
+ #[mirrord_layer_macro::instrument(level = "trace", ret)]
+ pub(crate) fn fdopendir(fd: RawFd) -> Detour<usize> {
+-    // usize == ptr size
+-    // we don't return a pointer to an address that contains DIR
+     let remote_file_fd = OPEN_FILES
+         .lock()?
+         .get(&fd)
+@@ -409,12 +407,8 @@ pub(crate) fn fdopendir(fd: RawFd) -> Detour<usize> {
+     let OpenDirResponse { fd: remote_dir_fd } =
+         common::make_proxy_request_with_response(open_dir_request)??;
+ 
+-    let local_dir_fd = create_local_fake_file(remote_dir_fd)?;
+-    OPEN_DIRS.insert(local_dir_fd as usize, remote_dir_fd, fd)?;
+-
+-    // Let it stay in OPEN_FILES, as some functions might use it in comibination with dirfd
+-
+-    Ok(local_dir_fd as usize)
++    // Let `fd` stay in OPEN_FILES, as some functions might use it in combination with dirfd
++    OPEN_DIRS.insert(remote_dir_fd, fd)
+ }
+ 
+ #[mirrord_layer_macro::instrument(level = "trace", ret)]
+```
+
+---
+
+### Incident Patch 2: `592b18c6` (2026-12-27)
+**Commit Message**: docs: add guides to test Cursor and Codex changes against staging (#5603)
+
+* docs: add guides to test Cursor and Codex changes against staging
+
+Add two guides to the AI Coding Agents section of the Guides space. Each
+guide sets up mirrord up with a session key, the mirrord MCP server, an
+AGENTS.md section, and a sandbox exception for mirrord. Link the guides
+from the Claude Code guide.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* docs: list the Cursor and Codex guides in the guides index, and fix the agent namespace hint
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `guides/guides/README.md` (modified, +3/-1)
+```diff
+@@ -26,7 +26,9 @@ Let a coding agent run its changes against your staging cluster before it opens
+ | Agent | Guide |
+ |-------|-------|
+ | **Claude Code** | [Test Claude Code Changes Against Staging](ai-agents/claude-code.md) |
+-| **Cursor, Codex, and other cloud agents** | [Using mirrord with Cloud Agents](ai-agents/cloud-agents.md) |
++| **Cursor** | [Test Cursor Changes Against Staging](ai-agents/cursor.md) |
++| **Codex** | [Test Codex Changes Against Staging](ai-agents/codex.md) |
++| **Cloud agents (Cursor, Codex, and others)** | [Using mirrord with Cloud Agents](ai-agents/cloud-agents.md) |
+ | **Devin** | [Test Devin Changes Against Staging](ai-agents/devin.md) |
+ | **Factory Droid** | [Test Factory Droid Changes Against Staging](ai-agents/factory.md) |
+ 
+```
+
+**File**: `guides/guides/SUMMARY.md` (modified, +2/-0)
+```diff
+@@ -11,6 +11,8 @@
+ ## AI Coding Agents
+ 
+ * [Test Claude Code Changes Against Staging](ai-agents/claude-code.md "Claude Code")
++* [Test Cursor Changes Against Staging](ai-agents/cursor.md "Cursor")
++* [Test Codex Changes Against Staging](ai-agents/codex.md "Codex")
+ * [Using mirrord with Cloud Agents](ai-agents/cloud-agents.md "Cloud Agents")
+ * [Test Devin Changes Against Staging](ai-agents/devin.md "Devin")
+ * [Test Factory Droid Changes Against Staging](ai-agents/factory.md "Factory Droid")
+```
+
+**File**: `guides/guides/ai-agents/claude-code.md` (modified, +2/-0)
+```diff
+@@ -157,6 +157,8 @@ For other errors, see [Common Issues](https://metalbear.com/mirrord/docs/faq/tro
+ 
+ - [mirrord MCP Server](https://metalbear.com/mirrord/docs/use-cases/using-mirrord-with-ai/mcp-server)
+ - [Agent Skills for mirrord](https://metalbear.com/mirrord/docs/use-cases/using-mirrord-with-ai/ai-skills-plugin)
++- [Test Cursor changes against staging](cursor.md)
++- [Test Codex changes against staging](codex.md)
+ - [Configure AI agents to use mirrord](https://metalbear.com/mirrord/docs/use-cases/using-mirrord-with-ai/the-meta-prompt) (the meta-prompt)
+ - [metalbear.com/agents.md](https://metalbear.com/agents.md), instructions written for agents
+ - [mirrord integrations](https://metalbear.com/mirrord/integrations/), setup for Codex, Cursor, GitHub Copilot, and other agents
+```
+
+**File**: `guides/guides/ai-agents/codex.md` (added, +190/-0)
+```diff
+@@ -0,0 +1,190 @@
++---
++title: How to Let Codex Test Its Changes Against Your Staging Cluster
++description: Set up Codex to run the code it writes against the real services in your staging Kubernetes cluster with mirrord, with no deploy and no mocks to maintain.
++draft: false
++toc: true
++tags: ["oss", "team", "enterprise"]
++---
++
++# Test Codex Changes Against Staging
++
++Codex can write a change to a microservice in seconds or minutes. To check that the change works, it needs the things that the service talks to: the other services, the queues, the database, and the configuration of the real environment. On a laptop, those are missing or mocked, so Codex can only check that the code compiles and that the unit tests pass.
++
++mirrord closes that gap. Codex runs the service on your machine, and mirrord connects the process to a pod in your staging cluster. The process gets the pod's environment variables, DNS, network access, and incoming traffic. Codex can then run the service and its tests against the real services in staging, read the real responses, and fix what breaks before you review the change. Nothing is built or deployed. With mirrord for Teams, Codex can also create a [preview environment](https://metalbear.com/mirrord/docs/use-cases/preview-environments) for a pull request that you and your colleagues can open.
++
++This also works when many developers and Codex sessions test against the same staging cluster at the same time. With the mirrord Operator, each session gets only its own requests, its own queue messages, and its own database branch, so the sessions do not break each other or the deployed services.
++
++This guide sets this up for one service in about five minutes, with the Codex CLI or the Codex IDE extension on your machine. To set up many services at once, use the [meta-prompt](https://metalbear.com/mirrord/docs/use-cases/using-mirrord-with-ai/the-meta-prompt).
++
++## What you need
++
++- The Codex CLI or the Codex IDE extension.
++- A kubeconfig with access to a **staging or development** cluster.
++- A service that runs in that cluster, and its source code on your machine.
++
++## 1. Install the mirrord CLI
++
++{% tabs %}
++{% tab title="macOS/Linux" %}
++
++```sh
++brew install metalbear-co/mirrord/mirrord
++```
++
++{% endtab %}
++{% tab title="Windows" %}
++
++```powershell
++choco install mirrord
++```
++
++{% endtab %}
++{% endtabs %}
++
++For other install methods, see [Install mirrord](https://metalbear.com/mirrord/docs/getting-started/quick-start/install-mirrord).
++
++Check the install with `mirrord --version`, and check cluster access with `kubectl get pods -n <namespace>`.
++
++## 2. Add mirrord to Codex
++
++Register the [mirrord MCP server](https://metalbear.com/mirrord/docs/use-cases/using-mirrord-with-ai/mcp-server), then restart Codex:
++
++```sh
++codex mcp add mirrord -- mirrord mcp
++```
++
++If Codex lists no `mirrord` tools, register the server again with the absolute path that `which mirrord` prints.
++
++The server gives Codex the mirrord skills for your installed version: how to find a target, write a valid config, run a session, and use the features for shared clusters. It also validates every config Codex writes against your version's schema.
++
++You can also install the skills as a Codex plugin. In a terminal, add the mirrord plugin marketplace:
++
++```sh
++codex plugin marketplace add metalbear-co/skills
++```
++
++Then start Codex, enter `/plugins`, and install the `mirrord` plugin. See [Agent Skills for mirrord](https://metalbear.com/mirrord/docs/use-cases/using-mirrord-with-ai/ai-skills-plugin) for the full list of skills.
++
++## 3. Add the mirrord config to the repository
++
++Save this file as `mirrord-up.yaml` at the root of the repository. Change the context, the target, and the command to match your service. To pick the target from your cluster instead, run `mirrord up init`.
++
++```yaml
++common:
++  context: staging
++services:
++  orders-api:
++    target:
++      path: deployment/orders-api
++      namespace: staging
++    run:
++      command: ["npm", "start"]
++```
++
++Two settings keep the session safe on a shared cluster:
++
++- **The context.** `context` is the name of the staging context in your kubeconfig. It keeps the session on staging after you switch contexts.
++- **The session key.** `mirrord up --key <your-name>` steals only the requests whose `baggage` header has the entry `mirrord-session=<your-name>`. All other requests keep going to the deployed service, so your session does not break staging for the rest of the organization.
++
++See [Running Several Services with mirrord up](https://metalbear.com/mirrord/docs/using-mirrord/multiple-concurrent-sessions) for the other settings.
++
++## 4. Tell Codex how to test in this repository
++
++{% hint style="warning" %}
++If the integration tests write to or delete data in a database that other people use, do not run them against the shared database. Use [DB branching](https://metalbear.com/mirrord/docs/sharing-the-cluster/db-branching) to give the session it
+```
+
+**File**: `guides/guides/ai-agents/cursor.md` (added, +183/-0)
+```diff
+@@ -0,0 +1,183 @@
++---
++title: How to Let Cursor Test Its Changes Against Your Staging Cluster
++description: Set up the Cursor agent to run the code it writes against the real services in your staging Kubernetes cluster with mirrord, with no deploy and no mocks to maintain.
++draft: false
++toc: true
++tags: ["oss", "team", "enterprise"]
++---
++
++# Test Cursor Changes Against Staging
++
++The Cursor agent can write a change to a microservice in seconds or minutes. To check that the change works, it needs the things that the service talks to: the other services, the queues, the database, and the configuration of the real environment. On a laptop, those are missing or mocked, so the agent can only check that the code compiles and that the unit tests pass.
++
++mirrord closes that gap. The agent runs the service on your machine, and mirrord connects the process to a pod in your staging cluster. The process gets the pod's environment variables, DNS, network access, and incoming traffic. The agent can then run the service and its tests against the real services in staging, read the real responses, and fix what breaks before you review the change. Nothing is built or deployed. With mirrord for Teams, the agent can also create a [preview environment](https://metalbear.com/mirrord/docs/use-cases/preview-environments) for a pull request that you and your colleagues can open.
++
++This also works when many developers and agent sessions test against the same staging cluster at the same time. With the mirrord Operator, each session gets only its own requests, its own queue messages, and its own database branch, so the sessions do not break each other or the deployed services.
++
++This guide sets this up for one service in about five minutes. To set up many services at once, use the [meta-prompt](https://metalbear.com/mirrord/docs/use-cases/using-mirrord-with-ai/the-meta-prompt). To run and debug the service yourself from the editor, use the [mirrord extension for VS Code](https://metalbear.com/mirrord/docs/ide-extensions/vscode), which also works in Cursor.
++
++## What you need
++
++- Cursor.
++- A kubeconfig with access to a **staging or development** cluster.
++- A service that runs in that cluster, and its source code on your machine.
++
++## 1. Install the mirrord CLI
++
++{% tabs %}
++{% tab title="macOS/Linux" %}
++
++```sh
++brew install metalbear-co/mirrord/mirrord
++```
++
++{% endtab %}
++{% tab title="Windows" %}
++
++```powershell
++choco install mirrord
++```
++
++{% endtab %}
++{% endtabs %}
++
++For other install methods, see [Install mirrord](https://metalbear.com/mirrord/docs/getting-started/quick-start/install-mirrord).
++
++Check the install with `mirrord --version`, and check cluster access with `kubectl get pods -n <namespace>`.
++
++## 2. Add mirrord to Cursor
++
++Register the [mirrord MCP server](https://metalbear.com/mirrord/docs/use-cases/using-mirrord-with-ai/mcp-server). Add this entry under `"mcpServers"` in `~/.cursor/mcp.json`, or in `.cursor/mcp.json` in the repository:
++
++```json
++"mirrord": { "command": "mirrord", "args": ["mcp"] }
++```
++
++If Cursor lists no `mirrord` tools, replace `mirrord` in `command` with the absolute path that `which mirrord` prints.
++
++The server gives the agent the mirrord skills for your installed version: how to find a target, write a valid config, run a session, and use the features for shared clusters. It also validates every config the agent writes against your version's schema.
++
++You can also install the skills without the server. In a terminal, run:
++
++```sh
++npx skills add metalbear-co/skills -g -a cursor
++```
++
++See [Agent Skills for mirrord](https://metalbear.com/mirrord/docs/use-cases/using-mirrord-with-ai/ai-skills-plugin) for the full list of skills.
++
++## 3. Add the mirrord config to the repository
++
++Save this file as `mirrord-up.yaml` at the root of the repository. Change the context, the target, and the command to match your service. To pick the target from your cluster instead, run `mirrord up init`.
++
++```yaml
++common:
++  context: staging
++services:
++  orders-api:
++    target:
++      path: deployment/orders-api
++      namespace: staging
++    run:
++      command: ["npm", "start"]
++```
++
++Two settings keep the session safe on a shared cluster:
++
++- **The context.** `context` is the name of the staging context in your kubeconfig. It keeps the session on staging after you switch contexts.
++- **The session key.** `mirrord up --key <your-name>` steals only the requests whose `baggage` header has the entry `mirrord-session=<your-name>`. All other requests keep going to the deployed service, so your session does not break staging for the rest of the organization.
++
++See [Running Several Services with mirrord up](https://metalbear.com/mirrord/docs/using-mirrord/multiple-concurrent-sessions) for the other settings.
++
++## 4. Tell the agent how to test in this repository
++
++{% hint style="warning" %}
++If the integration tests write to or delete data in a database that other people use, do not ru
+```
+
+---
+
+### Incident Patch 3: `f6eec8bd` (2026-12-28)
+**Commit Message**: docs: use mirrord up in the Claude Code guide, and fix Codex test requests in the sandbox (#5614)
+
+* docs: use mirrord up in the Claude Code guide, and give Codex test requests network access
+
+The Claude Code guide now uses mirrord-up.yaml and mirrord up --key, the
+same as the Cursor and Codex guides. Step 6 says that Claude Code uses
+project allow rules only after the folder is trusted.
+
+The Codex guide now tells readers to set network_access = true for the
+workspace-write sandbox. The mirrord rule lets only mirrord out of the
+sandbox, so test requests such as curl to the staging URL failed.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* docs: say what happens to Codex test requests without sandbox network access
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `guides/guides/ai-agents/claude-code.md` (modified, +40/-32)
+```diff
+@@ -53,7 +53,7 @@ Register the [mirrord MCP server](https://metalbear.com/mirrord/docs/use-cases/u
+ claude mcp add --scope user mirrord -- mirrord mcp
+ ```
+ 
+-The server gives Claude Code the mirrord skills for your installed version: how to find a target, write a valid `mirrord.json`, run a session, and use the features for shared clusters. It also validates every config Claude Code writes against your version's schema.
++The server gives Claude Code the mirrord skills for your installed version: how to find a target, write a valid config, run a session, and use the features for shared clusters. It also validates every config Claude Code writes against your version's schema.
+ 
+ You can also install the skills as a Claude Code plugin. In Claude Code, run:
+ 
+@@ -64,7 +64,30 @@ You can also install the skills as a Claude Code plugin. In Claude Code, run:
+ 
+ See [Agent Skills for mirrord](https://metalbear.com/mirrord/docs/use-cases/using-mirrord-with-ai/ai-skills-plugin) for the full list of skills.
+ 
+-## 3. Tell Claude Code how to test in this repository
++## 3. Add the mirrord config to the repository
++
++Save this file as `mirrord-up.yaml` at the root of the repository. Change the context, the target, and the command to match your service. To pick the target from your cluster instead, run `mirrord up init`, or ask Claude Code to write the file with the `mirrord-up` skill from step 2.
++
++```yaml
++common:
++  context: staging
++services:
++  orders-api:
++    target:
++      path: deployment/orders-api
++      namespace: staging
++    run:
++      command: ["npm", "start"]
++```
++
++Two settings keep the session safe on a shared cluster:
++
++- **The context.** `context` is the name of the staging context in your kubeconfig. It keeps the session on staging after you switch contexts.
++- **The session key.** `mirrord up --key <your-name>` steals only the requests whose `baggage` header has the entry `mirrord-session=<your-name>`. All other requests keep going to the deployed service, so your session does not break staging for the rest of the organization.
++
++See [Running Several Services with mirrord up](https://metalbear.com/mirrord/docs/using-mirrord/multiple-concurrent-sessions) for the other settings.
++
++## 4. Tell Claude Code how to test in this repository
+ 
+ {% hint style="warning" %}
+ If the integration tests write to or delete data in a database that other people use, do not run them against the shared database. Use [DB branching](https://metalbear.com/mirrord/docs/sharing-the-cluster/db-branching) to give the session its own copy, or leave the test line out.
+@@ -77,54 +100,39 @@ Add a short section to the `CLAUDE.md` file at the root of the repository. Claud
+ 
+ ALWAYS test changes to <service> against the staging cluster with mirrord before you report them as done.
+ 
+-- Target: deployment/<service> in namespace <namespace>, kubecontext <staging-context>
+-- Run the service: mirrord exec -f .mirrord/mirrord.json -- <command that starts the service>
+-- Run the integration tests (if the service has them): mirrord exec -f .mirrord/mirrord.json -- <test command>
++- Start the service in the background with `mirrord up --no-ui --key <your-name>`, and keep it running while you test.
++  Restart it after each code change, unless the service reloads by itself.
+ - Send test requests with the header `baggage: mirrord-session=<your-name>`, so that only your requests reach your local process.
++- Run the integration tests (if the service has them) with the service running, against <staging URL>.
++- Stop `mirrord up` when you are done, unless I ask you to keep it running.
+ - NEVER target a production cluster.
++- NEVER use `--mode replace`. It sends the traffic of all users to your process.
+ ```
+ 
+-## 4. Propagate the header (if requests reach the service through other services)
++## 5. Propagate the header (if requests reach the service through other services)
+ 
+-The header filter in step 5 matches only the requests that reach the target with the header. If those requests come from other services, such as a frontend or an API gateway, those services must copy the `baggage` header onto the calls they make. This is [header propagation](https://metalbear.com/mirrord/docs/sharing-the-cluster/header-propagation). Many services already propagate `baggage`, because OpenTelemetry and other tracing libraries forward it by default. Skip this step if your services already propagate it, or if you send requests to the service directly.
++The session key matches only the requests that reach the target with the header. If those requests come from other services, such as a frontend or an API gateway, those services must copy the `baggage` header onto the calls they make. This is [header propagation](https://metalbear.com/mirrord/docs/sharing-the-cluster/header-propagation). Many services already propagate `baggage`, because OpenTelemetry and other tracing libraries forward it by default. Skip this step if your services already propagate it, or if you 
+```
+
+**File**: `guides/guides/ai-agents/codex.md` (modified, +10/-0)
+```diff
+@@ -148,6 +148,15 @@ codex execpolicy check --pretty \
+ 
+ To share the rule with everyone who works in the repository, put the file in `.codex/rules/` in the repository instead. Codex loads project rules only when you trust the project.
+ 
++The rule covers only the mirrord commands. The commands that Codex uses to test the service, such as `curl` to the staging URL or `kubectl`, still run in the sandbox, so they cannot reach the network. To let them reach staging, add this to `~/.codex/config.toml`:
++
++```toml
++[sandbox_workspace_write]
++network_access = true
++```
++
++This setting gives network access to all commands in the sandbox, but keeps the limits on which files they can write. Without it, the test requests fail with a connection error. In an interactive session, Codex may ask for approval to run each one outside the sandbox.
++
+ Do not set `sandbox_mode = "danger-full-access"` for this. The rule lets mirrord through and keeps the sandbox for all other commands.
+ 
+ ## 7. Ask Codex to make and test a change
+@@ -174,6 +183,7 @@ If the cluster has no license, Codex can start a seven-day Enterprise trial itse
+ ## If a session does not start
+ 
+ - **The session cannot reach the cluster.** Check that the command ran outside the sandbox. If Codex asks for approval for each mirrord command, the rule did not match. Rules match a command only when Codex runs it alone: a command inside a longer shell script, with `&`, `>`, or an environment variable before it, does not match. Check the rule with `codex execpolicy check`, and restart Codex. Then check that `kubectl get pods -n <namespace>` works from the same terminal.
++- **mirrord starts, but the test requests fail with a connection error.** The requests run in the sandbox. Set `network_access = true` as in step 6, and restart Codex.
+ - **Codex cannot connect to the mirrord agent.** Check that you can create pods in the namespace where mirrord starts its agent. Without the Operator, that is the current namespace of your kubecontext, not the target's namespace, unless you set `agent.namespace` under `services.<name>.config_patch` in `mirrord-up.yaml`. Tell Codex to stop and report the error after two failures, not to retry in a loop.
+ - **The requests do not reach the local process.** Check that the requests carry the `baggage` entry `mirrord-session=<your-name>`, with the same key as `--key`. If the requests come through other services, check that those services [propagate the header](https://metalbear.com/mirrord/docs/sharing-the-cluster/header-propagation).
+ - **The service reads a file that is not on your machine.** mirrord reads files from the pod by default. Change the `fs` setting of the service if it must read local files.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5594** (2026-12-25): Release 3.300.1 (@cubby-mb[bot])
-- **PR #5593** (2026-12-24): Upgrade Frida to 17.32.3 to fix crashes under gVisor (@aviramha)
-- **PR #5589** (2026-12-24): preview, up: match the whole session key in the default filter (INT-1668) (@vladrbg)
-- **PR #5586** (2026-12-26): layer: fail bind and connect with a null address instead of crashing (@fazal-bhinder)
-- **PR #5585** (2026-12-24): docs: correct versions and fill gaps for multi-cluster sessions (INT-1628) (@vladrbg)
-- **PR #5583** (2026-12-23): fix: bump hyper to 1.13.1, a request could wait behind a watch (@vladrbg)
+- **PR #5615** (closed): [DO NOT MERGE] Test operator_compat_check again (@MintSoup)
+- **PR #5614** (2026-12-28): docs: use mirrord up in the Claude Code guide, and fix Codex test requests in the sandbox (@eyalb181)
+- **PR #5613** (2026-12-28): layer: fix a crash in programs that call dirfd on a remote directory (INT-1681) (@vladrbg)
+- **PR #5610** (2026-12-28): tests: wait for the old DNS pods to stop before operator_install (COR-2424) (@vladrbg)
+- **PR #5609** (2026-12-28): cli: stop operator install hanging on a stalled connection (COR-2424) (@vladrbg)
+- **PR #5603** (2026-12-27): docs: add guides to test Cursor and Codex changes against staging (@eyalb181)
 
 ---
 
@@ -1718,21 +2155,21 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. layer: fail bind and connect with a null address instead of crashing
+## X. layer: fix a crash in programs that call dirfd on a remote directory (INT-1681)
 
 **RULE**:
-When implementing operations in `changelog.d/5584.fixed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in metalbear-co/mirrord. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelog.d/+remote-dirfd-crash.fixed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in metalbear-co/mirrord. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `178d56b7`: layer: fail bind and connect with a null address instead of crashing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b6874f35`: layer: fix a crash in programs that call dirfd on a remote directory (INT-1681). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/5584.fixed.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/+remote-dirfd-crash.fixed.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-`bind()` and `connect()` with a null address fail with `EFAULT`, as they do without mirrord, instead of crashing the process.
+Fixed a crash on Linux x86-64, new in 3.300.1, in programs that call `dirfd` on a remote directory, as Rust's `DirEntry::metadata` does.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1742,7 +2179,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `178d56b7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b6874f35` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
