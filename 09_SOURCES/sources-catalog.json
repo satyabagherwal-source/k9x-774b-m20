@@ -1375,8 +1375,8 @@
     "sourceUrl": "https://huggingface.co/openbmb/MiniCPM-V-4.7-1B",
     "sourceVersion": "hf-openbmb-minicpm-v-4.7-1b",
     "license": "Open-Source",
-    "contentHash": "6c411a969c91260fdac4545017798bd88d5cf062fa8f21324faaa1f6b4f97c18",
-    "lastHarvestedAt": "2026-12-25T02:33:46.332Z",
+    "contentHash": "2d2f0d530f543ccd7442254e5b2bf2a70dc18f49e79b46be55b200f03980c02b",
+    "lastHarvestedAt": "2026-12-28T02:33:12.008Z",
     "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-1b"
   },
   "ccfos-nightingale": {
@@ -7703,10 +7703,10 @@
     "repository": "oven-sh/bun",
     "platform": "github",
     "sourceUrl": "https://github.com/oven-sh/bun",
-    "sourceVersion": "f4d77ace",
+    "sourceVersion": "43ab102b",
     "license": "NOASSERTION",
-    "contentHash": "7cab9c0ccff15c0ebd67bf437fd418c614f3f4761afbca080d71cd1aff77061b",
-    "lastHarvestedAt": "2026-12-25T04:15:43.521Z",
+    "contentHash": "a9d3f2acbaa6fe9048b1e5131a655fa0e3304dd596e4437dfdeb69c9300839d6",
+    "lastHarvestedAt": "2026-12-28T02:33:17.600Z",
     "learningId": "learn-github-oven-sh-bun"
   },
   "codeeditapp-codeedit": {
@@ -7793,10 +7793,10 @@
     "repository": "MohamedRejeb/compose-rich-editor",
     "platform": "github",
     "sourceUrl": "https://github.com/MohamedRejeb/compose-rich-editor",
-    "sourceVersion": "6214d379",
+    "sourceVersion": "7d30a6c1",
     "license": "Apache-2.0",
-    "contentHash": "f76b5f0cca268f3f536f753a9dae80a0ee2d0edbaecdc4152b0abe99930f839e",
-    "lastHarvestedAt": "2026-12-25T02:47:38.502Z",
+    "contentHash": "cab3971bcd2d2f73d7d7d802734a4fc2cdb7184ab23e3f4390e529e853eeb7cd",
+    "lastHarvestedAt": "2026-12-28T02:33:22.253Z",
     "learningId": "learn-github-mohamedrejeb-compose-rich-editor"
   },
   "codewhale-hq-codewhale": {

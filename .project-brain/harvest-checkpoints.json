@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-28T02:16:56.544Z",
+  "last_updated": "2026-12-28T02:33:22.266Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2141,14 +2141,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openbmb-minicpm-v-4-7-1b",
-      "content_hash": "6c411a969c91260fdac4545017798bd88d5cf062fa8f21324faaa1f6b4f97c18",
-      "verified_at": "2026-12-25T02:33:46.341Z",
+      "content_hash": "2d2f0d530f543ccd7442254e5b2bf2a70dc18f49e79b46be55b200f03980c02b",
+      "verified_at": "2026-12-28T02:33:12.021Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T02:33:46.341Z"
+      "last_updated": "2026-12-28T02:33:12.021Z"
     },
     "ccfos/nightingale": {
       "repository": "ccfos/nightingale",
@@ -11601,14 +11601,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-oven-sh-bun",
-      "content_hash": "7cab9c0ccff15c0ebd67bf437fd418c614f3f4761afbca080d71cd1aff77061b",
-      "verified_at": "2026-12-25T04:15:43.532Z",
+      "content_hash": "a9d3f2acbaa6fe9048b1e5131a655fa0e3304dd596e4437dfdeb69c9300839d6",
+      "verified_at": "2026-12-28T02:33:17.613Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T04:15:43.532Z"
+      "last_updated": "2026-12-28T02:33:17.613Z"
     },
     "CodeEditApp/CodeEdit": {
       "repository": "CodeEditApp/CodeEdit",
@@ -11736,14 +11736,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mohamedrejeb-compose-rich-editor",
-      "content_hash": "f76b5f0cca268f3f536f753a9dae80a0ee2d0edbaecdc4152b0abe99930f839e",
-      "verified_at": "2026-12-25T02:47:38.514Z",
+      "content_hash": "cab3971bcd2d2f73d7d7d802734a4fc2cdb7184ab23e3f4390e529e853eeb7cd",
+      "verified_at": "2026-12-28T02:33:22.265Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T02:47:38.514Z"
+      "last_updated": "2026-12-28T02:33:22.265Z"
     },
     "meshtastic/Meshtastic-Android": {
       "repository": "meshtastic/Meshtastic-Android",

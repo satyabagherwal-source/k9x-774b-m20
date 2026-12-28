@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T02:17:12.857Z",
-  "total_records": 4917,
+  "last_updated": "2026-12-28T02:33:32.761Z",
+  "total_records": 4919,
   "domains": {
     "A": {
       "total": 62,
@@ -2711,7 +2711,7 @@
       ]
     },
     "H": {
-      "total": 1339,
+      "total": 1341,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4051,7 +4051,9 @@
         "DOM-H-086D40A8",
         "domain_intelligence-technical-construction-intelligence-pamburus-hl-core-invariants",
         "domain_intelligence-technical-construction-intelligence-pamburus-hl-learnings-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-mrkai77-loop-learnings-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-mrkai77-loop-learnings-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-mohamedrejeb-compose-rich-editor-core-invari",
+        "domain_intelligence-technical-construction-intelligence-mohamedrejeb-compose-rich-editor-learnings-c"
       ]
     },
     "I": {
@@ -19565,8 +19567,8 @@
       "title": "Technical Construction Intelligence: oven-sh/bun Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oven-sh-bun-technical-construction-intelligence-oven-sh-bun-core-invariants.md",
       "repository": "oven-sh/bun",
-      "content_hash": "eeafc6187cc5bfc039a309b0e7fe249f59d44095e17ea33e07a8dbe68d26348d",
-      "created_at": "2026-12-25T04:15:44.483Z"
+      "content_hash": "b574996a6d86e9ad74ce0d99eab11600cae81f750341064ea33c245539cf9607",
+      "created_at": "2026-12-28T02:33:18.713Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-gev-26b-decide-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-gev-26b-decide-core-invariants",
@@ -19625,8 +19627,8 @@
       "title": "Technical Construction Intelligence: oven-sh-bun-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oven-sh-bun-learnings-technical-construction-intelligence-oven-sh-bun-learnings-.md",
       "repository": "oven-sh-bun-learnings",
-      "content_hash": "fc195a5e0c0761a8ae2d1553f1bfb19418f9c5576547f27800adbea1c220ceb6",
-      "created_at": "2026-12-25T04:15:52.986Z"
+      "content_hash": "114a519a6ef81fb4642e87e677d141d092438ff9ca8253f985ea6da36c068d93",
+      "created_at": "2026-12-28T02:33:28.953Z"
     },
     "DOM-D-02DACB51": {
       "record_id": "DOM-D-02DACB51",
@@ -21558,8 +21560,8 @@
       "title": "Research & Knowledge Intelligence: openbmb/MiniCPM-V-4.7-1B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openbmb-minicpm-v-4-7-1b-research-knowledge-intelligence-openbmb-minicpm-v-4-.md",
       "repository": "openbmb/MiniCPM-V-4.7-1B",
-      "content_hash": "dbee3fac9c620f60a7338aa3f0b2ffee52c929f5aac2843820a6e4f73ba8127d",
-      "created_at": "2026-12-25T02:33:46.737Z"
+      "content_hash": "fbc039eb64f4c2922002b235761147873694856b0ef76cfb906d6051e3d80d23",
+      "created_at": "2026-12-28T02:33:12.655Z"
     },
     "domain_intelligence-architecture-intelligence-cachix-devenv-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-cachix-devenv-core-invariants",
@@ -21636,8 +21638,8 @@
       "title": "Research & Knowledge Intelligence: hf-openbmb-minicpm-v-4.7-1b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openbmb-minicpm-v-4-7-1b-learnings-research-knowledge-intelligence-hf-openbmb.md",
       "repository": "hf-openbmb-minicpm-v-4.7-1b-learnings",
-      "content_hash": "d84887f49f42c3420f99472a77410ca9649ca0cb060579ff7e71f69fc6a64464",
-      "created_at": "2026-12-25T02:34:03.480Z"
+      "content_hash": "367e893ba06aeeb5a7fe2566c54e966ef61d4845cafb379de6fbdf544c9b3b77",
+      "created_at": "2026-12-28T02:33:30.902Z"
     },
     "domain_intelligence-technical-construction-intelligence-necolas-react-native-web-learnings-core-inva": {
       "record_id": "domain_intelligence-technical-construction-intelligence-necolas-react-native-web-learnings-core-inva",
@@ -89503,6 +89505,24 @@
       "repository": "mrkai77-loop-learnings",
       "content_hash": "402bd4c9e4820681d97ba7a80cb2a54efbec5f05d95355de18d81b3be9749761",
       "created_at": "2026-12-28T02:00:48.396Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-mohamedrejeb-compose-rich-editor-core-invari": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-mohamedrejeb-compose-rich-editor-core-invari",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: MohamedRejeb/compose-rich-editor Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-mohamedrejeb-compose-rich-editor-technical-construction-intelligence-mohamedreje.md",
+      "repository": "MohamedRejeb/compose-rich-editor",
+      "content_hash": "b9447fab6911f15d7c44bd029b54f05396105e4370d802fafd394dceb5743932",
+      "created_at": "2026-12-28T02:33:23.387Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-mohamedrejeb-compose-rich-editor-learnings-c": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-mohamedrejeb-compose-rich-editor-learnings-c",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: mohamedrejeb-compose-rich-editor-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-mohamedrejeb-compose-rich-editor-learnings-technical-construction-intelligence-m.md",
+      "repository": "mohamedrejeb-compose-rich-editor-learnings",
+      "content_hash": "47d4e534152133274d57754e1a7bd2de1799354a1526cb3d5023dcb3e727398c",
+      "created_at": "2026-12-28T02:33:32.761Z"
     }
   }
 }

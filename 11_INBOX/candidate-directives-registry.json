@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T02:17:12.358Z",
+  "last_updated": "2026-12-28T02:33:32.260Z",
   "directives": [
     {
       "id": "CD-001",
@@ -197382,6 +197382,46 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-8120A6-daemon-build-watcher-index-requests-from.md",
+      "staged_date": "2026-12-28"
+    },
+    {
+      "id": "CD-XNYD",
+      "directive_title": "Rewrite WebCrypto in Rust",
+      "source_repo": "oven-sh-bun-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-XNYD-rewrite-webcrypto-in-rust.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-28",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-XQW3",
+      "directive_title": "Empirical Invariant Guard in upgrading_1_4.md",
+      "source_repo": "mohamedrejeb-compose-rich-editor-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-XQW3-empirical-invariant-guard-in-upgrading_1_4-md.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-28",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-B6718E",
+      "directive_title": "Rewrite WebCrypto in Rust",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "oven-sh-bun",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B6718E-rewrite-webcrypto-in-rust.md",
+      "staged_date": "2026-12-28"
+    },
+    {
+      "id": "CD-REV-87DDF4",
+      "directive_title": "Empirical Invariant Guard in upgrading_1_4.md",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "mohamedrejeb-compose-rich-editor",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-87DDF4-empirical-invariant-guard-in-upgrading-1.md",
       "staged_date": "2026-12-28"
     }
   ]

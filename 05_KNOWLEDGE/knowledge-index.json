@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-28T02:17:13.661Z",
+  "last_updated": "2026-12-28T02:33:33.207Z",
   "total_verified_learnings": 9429,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41794,
+  "total_items": 41800,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -247491,8 +247491,8 @@
       "slug": "oven-sh-bun",
       "platform": "github",
       "source_url": "https://github.com/oven-sh/bun",
-      "source_version": "f4d77ace",
-      "content_hash": "7cab9c0ccff15c0ebd67bf437fd418c614f3f4761afbca080d71cd1aff77061b",
+      "source_version": "43ab102b",
+      "content_hash": "a9d3f2acbaa6fe9048b1e5131a655fa0e3304dd596e4437dfdeb69c9300839d6",
       "dossier_path": "07_PROJECT_LEARNING/oven-sh-bun-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/oven-sh-bun-learnings.md",
       "promoted_rules": [
@@ -247625,6 +247625,11 @@
           "number": 15862,
           "title": "vm: Fix regressions in import() and error stacks",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16220,
+          "title": "Rewrite WebCrypto in Rust",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -247632,7 +247637,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T04:15:42.981Z",
+      "verified_at": "2026-12-28T02:33:16.930Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -247648,10 +247653,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oven-sh-bun-technical-construction-intelligence-oven-sh-bun-core-invariants.md",
       "title": "Technical Construction Intelligence: oven-sh/bun Core Invariants",
       "repository": "oven-sh/bun",
-      "source_version": "f4d77ace",
-      "content_hash": "eeafc6187cc5bfc039a309b0e7fe249f59d44095e17ea33e07a8dbe68d26348d",
+      "source_version": "43ab102b",
+      "content_hash": "b574996a6d86e9ad74ce0d99eab11600cae81f750341064ea33c245539cf9607",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T04:15:44.483Z"
+      "persisted_at": "2026-12-28T02:33:18.713Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-oven-sh-bun": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-oven-sh-bun",
@@ -247660,10 +247665,10 @@
       "relative_path": "12_DECISIONS/ADR-oven-sh-bun-adr-subsystem-boundary-modular-decoupling-in-oven-sh-bun.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in oven-sh/bun",
       "repository": "oven-sh/bun",
-      "source_version": "f4d77ace",
-      "content_hash": "8b68700138786050584e9b74dd91eec301a9580f5654fc715e52b03d6c2112c0",
+      "source_version": "43ab102b",
+      "content_hash": "58fd31db11816b8dea539a52c0caf352bf89e2c5cbb6bf3f4cfa4ac2f8d456b5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T04:15:45.044Z"
+      "persisted_at": "2026-12-28T02:33:19.154Z"
     },
     "learn-huggingface-autotrust-gev-26b-decide": {
       "learning_id": "learn-huggingface-autotrust-gev-26b-decide",
@@ -247728,9 +247733,9 @@
       "title": "Technical Construction Intelligence: oven-sh-bun-learnings Core Invariants",
       "repository": "oven-sh-bun-learnings",
       "source_version": "HEAD",
-      "content_hash": "fc195a5e0c0761a8ae2d1553f1bfb19418f9c5576547f27800adbea1c220ceb6",
+      "content_hash": "114a519a6ef81fb4642e87e677d141d092438ff9ca8253f985ea6da36c068d93",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T04:15:52.986Z"
+      "persisted_at": "2026-12-28T02:33:28.953Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-oven-sh-bun-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-oven-sh-bun-learnings",
@@ -247740,9 +247745,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in oven-sh-bun-learnings",
       "repository": "oven-sh-bun-learnings",
       "source_version": "HEAD",
-      "content_hash": "8257f2a842f1828c86cada37c123cb347c39f10bdd7752bde5df395adbf642f4",
+      "content_hash": "a2cc29b0d617a6016c1d5331c2330f31fda3ba6b162df709ccb384513ea8ca8c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T04:15:53.429Z"
+      "persisted_at": "2026-12-28T02:33:29.398Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-learnings-core-invar",
@@ -257781,7 +257786,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-1B",
       "source_version": "hf-openbmb-minicpm-v-4.7-1b",
-      "content_hash": "6c411a969c91260fdac4545017798bd88d5cf062fa8f21324faaa1f6b4f97c18",
+      "content_hash": "2d2f0d530f543ccd7442254e5b2bf2a70dc18f49e79b46be55b200f03980c02b",
       "dossier_path": "07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-1b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-1b-learnings.md",
       "promoted_rules": [],
@@ -257790,7 +257795,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T02:33:45.916Z",
+      "verified_at": "2026-12-28T02:33:11.437Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -257807,9 +257812,9 @@
       "title": "Research & Knowledge Intelligence: openbmb/MiniCPM-V-4.7-1B Core Invariants",
       "repository": "openbmb/MiniCPM-V-4.7-1B",
       "source_version": "hf-openbmb-minicpm-v-4.7-1b",
-      "content_hash": "dbee3fac9c620f60a7338aa3f0b2ffee52c929f5aac2843820a6e4f73ba8127d",
+      "content_hash": "fbc039eb64f4c2922002b235761147873694856b0ef76cfb906d6051e3d80d23",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T02:33:46.737Z"
+      "persisted_at": "2026-12-28T02:33:12.655Z"
     },
     "learn-github-cachix-devenv": {
       "learning_id": "learn-github-cachix-devenv",
@@ -258362,9 +258367,9 @@
       "title": "Research & Knowledge Intelligence: hf-openbmb-minicpm-v-4.7-1b-learnings Core Invariants",
       "repository": "hf-openbmb-minicpm-v-4.7-1b-learnings",
       "source_version": "HEAD",
-      "content_hash": "d84887f49f42c3420f99472a77410ca9649ca0cb060579ff7e71f69fc6a64464",
+      "content_hash": "367e893ba06aeeb5a7fe2566c54e966ef61d4845cafb379de6fbdf544c9b3b77",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T02:34:03.480Z"
+      "persisted_at": "2026-12-28T02:33:30.902Z"
     },
     "domain_intelligence-technical-construction-intelligence-necolas-react-native-web-learnings-core-inva": {
       "item_id": "domain_intelligence-technical-construction-intelligence-necolas-react-native-web-learnings-core-inva",
@@ -279747,10 +279752,10 @@
       "relative_path": "08_VERIFICATION/oven-sh-bun-verification-protocol-empirical-defect-shield-for-oven-sh-bun.md",
       "title": "Verification Protocol: Empirical Defect Shield for oven-sh/bun",
       "repository": "oven-sh/bun",
-      "source_version": "f4d77ace",
-      "content_hash": "484d9545bccd701a74c7d9134f86edb62aabcf2686ef9186d74d6b83dd3f7d77",
+      "source_version": "43ab102b",
+      "content_hash": "6c21d09c0105b73ec644706eb3d189f4b789d44847ac0b0acadccf660b3fcfa0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T04:15:45.443Z"
+      "persisted_at": "2026-12-28T02:33:19.543Z"
     },
     "candidate_directive-jsc-event-loop-keep-alives-and-vm-handle-references-have-owners": {
       "item_id": "candidate_directive-jsc-event-loop-keep-alives-and-vm-handle-references-have-owners",
@@ -279772,9 +279777,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for oven-sh-bun-learnings",
       "repository": "oven-sh-bun-learnings",
       "source_version": "HEAD",
-      "content_hash": "8c41955e1817c0abfa4b19d503a23ed1e25d4721c25f473535133643470aa87f",
+      "content_hash": "5805369f2530b887efb18888b2506c10fb20dc598dda288623331bf0ceca47b4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T04:15:53.839Z"
+      "persisted_at": "2026-12-28T02:33:29.783Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-pika-labs-pika-h3-flex-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-pika-labs-pika-h3-flex-learnings-core-invaria",
@@ -481624,8 +481629,8 @@
       "slug": "mohamedrejeb-compose-rich-editor",
       "platform": "github",
       "source_url": "https://github.com/MohamedRejeb/compose-rich-editor",
-      "source_version": "6214d379",
-      "content_hash": "f76b5f0cca268f3f536f753a9dae80a0ee2d0edbaecdc4152b0abe99930f839e",
+      "source_version": "7d30a6c1",
+      "content_hash": "cab3971bcd2d2f73d7d7d802734a4fc2cdb7184ab23e3f4390e529e853eeb7cd",
       "dossier_path": "07_PROJECT_LEARNING/mohamedrejeb-compose-rich-editor-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mohamedrejeb-compose-rich-editor-learnings.md",
       "promoted_rules": [
@@ -481638,6 +481643,11 @@
           "number": 15850,
           "title": "Empirical Invariant Guard in html_import_export.md",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16221,
+          "title": "Empirical Invariant Guard in upgrading_1_4.md",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -481645,7 +481655,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T02:47:37.915Z",
+      "verified_at": "2026-12-28T02:33:21.706Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -481700,9 +481710,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for mohamedrejeb-compose-rich-editor-learnings",
       "repository": "mohamedrejeb-compose-rich-editor-learnings",
       "source_version": "HEAD",
-      "content_hash": "b9679a2584c34d7a6740106025c896de93e37e67426702f407dd3caf7ce8977e",
+      "content_hash": "3b0ed5b7b6d332a72a6631a19b2c4849fee604573003f06260b212fe45219c51",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T02:47:52.850Z"
+      "persisted_at": "2026-12-28T02:33:33.207Z"
     },
     "rule-13350": {
       "learning_id": "rule-13350",
@@ -589054,6 +589064,82 @@
       "content_hash": "402bd4c9e4820681d97ba7a80cb2a54efbec5f05d95355de18d81b3be9749761",
       "domain_letter": "H",
       "persisted_at": "2026-12-28T02:00:48.396Z"
+    },
+    "rule-16220": {
+      "learning_id": "rule-16220",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16220,
+      "title": "Rewrite WebCrypto in Rust",
+      "source_url": "https://github.com/oven-sh/bun",
+      "source_version": "43ab102b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T02:33:16.930Z"
+    },
+    "candidate_directive-rewrite-webcrypto-in-rust": {
+      "item_id": "candidate_directive-rewrite-webcrypto-in-rust",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XNYD-rewrite-webcrypto-in-rust.md",
+      "title": "Rewrite WebCrypto in Rust",
+      "repository": "oven-sh-bun-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fb46e7b0c1043f91492ac78db88a79300082c09a56236d44b8d85135172a6fe9",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T02:33:28.455Z"
+    },
+    "rule-16221": {
+      "learning_id": "rule-16221",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16221,
+      "title": "Empirical Invariant Guard in upgrading_1_4.md",
+      "source_url": "https://github.com/MohamedRejeb/compose-rich-editor",
+      "source_version": "7d30a6c1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T02:33:21.706Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-upgrading_1_4-md": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-upgrading_1_4-md",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XQW3-empirical-invariant-guard-in-upgrading_1_4-md.md",
+      "title": "Empirical Invariant Guard in upgrading_1_4.md",
+      "repository": "mohamedrejeb-compose-rich-editor-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6c4cdc95fcc8c4531c5547c975a619cb8f976d2fe9f3f2234ff538823cc73fc1",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-28T02:33:32.260Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-mohamedrejeb-compose-rich-editor-core-invari": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-mohamedrejeb-compose-rich-editor-core-invari",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-mohamedrejeb-compose-rich-editor-technical-construction-intelligence-mohamedreje.md",
+      "title": "Technical Construction Intelligence: MohamedRejeb/compose-rich-editor Core Invariants",
+      "repository": "MohamedRejeb/compose-rich-editor",
+      "source_version": "7d30a6c1",
+      "content_hash": "b9447fab6911f15d7c44bd029b54f05396105e4370d802fafd394dceb5743932",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T02:33:23.387Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-mohamedrejeb-compose-rich-editor-learnings-c": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-mohamedrejeb-compose-rich-editor-learnings-c",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-mohamedrejeb-compose-rich-editor-learnings-technical-construction-intelligence-m.md",
+      "title": "Technical Construction Intelligence: mohamedrejeb-compose-rich-editor-learnings Core Invariants",
+      "repository": "mohamedrejeb-compose-rich-editor-learnings",
+      "source_version": "HEAD",
+      "content_hash": "47d4e534152133274d57754e1a7bd2de1799354a1526cb3d5023dcb3e727398c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T02:33:32.761Z"
     }
   },
   "ai-builder-brain": {

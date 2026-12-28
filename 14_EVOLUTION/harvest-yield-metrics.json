@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T02:16:56.539Z",
-  "total_cycles_completed": 20919,
-  "total_learnings_persisted": 20919,
-  "total_rules_promoted": 17541,
+  "last_updated": "2026-12-28T02:33:22.261Z",
+  "total_cycles_completed": 20922,
+  "total_learnings_persisted": 20922,
+  "total_rules_promoted": 17543,
   "history": [
-    {
-      "timestamp": "2026-12-27T01:20:42.789Z",
-      "repository": "google-t5/t5-small",
-      "learningId": "learn-huggingface-google-t5-t5-small",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-27T01:20:55.773Z",
-      "repository": "projectdiscovery/nuclei",
-      "learningId": "learn-github-projectdiscovery-nuclei",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-27T01:34:26.815Z",
-      "repository": "amazon/chronos-2",
-      "learningId": "learn-huggingface-amazon-chronos-2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-27T01:34:35.566Z",
       "repository": "wcandillon/react-native-skia",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-28T02:16:56.539Z",
       "repository": "tokio-rs/tokio",
       "learningId": "learn-github-tokio-rs-tokio",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T02:33:12.017Z",
+      "repository": "openbmb/MiniCPM-V-4.7-1B",
+      "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-1b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T02:33:17.609Z",
+      "repository": "oven-sh/bun",
+      "learningId": "learn-github-oven-sh-bun",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T02:33:22.261Z",
+      "repository": "MohamedRejeb/compose-rich-editor",
+      "learningId": "learn-github-mohamedrejeb-compose-rich-editor",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

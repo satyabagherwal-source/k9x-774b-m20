@@ -22336,3 +22336,6 @@ Every entry in this ledger must capture:
 | `learn-github-bee-san-ciphey` | `https://github.com/bee-san/Ciphey` | `59b5a48f` | Multi-dimensional audit evidence | 2026-12-28T02:00:37.502Z |
 | `learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b` | `https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B` | `hf-openbmb` | Multi-dimensional audit evidence | 2026-12-28T02:16:54.779Z |
 | `learn-github-tokio-rs-tokio` | `https://github.com/tokio-rs/tokio` | `96a844a2` | Multi-dimensional audit evidence | 2026-12-28T02:16:56.531Z |
+| `learn-huggingface-openbmb-minicpm-v-4-7-1b` | `https://huggingface.co/openbmb/MiniCPM-V-4.7-1B` | `hf-openbmb` | Multi-dimensional audit evidence | 2026-12-28T02:33:12.008Z |
+| `learn-github-oven-sh-bun` | `https://github.com/oven-sh/bun` | `43ab102b` | Multi-dimensional audit evidence | 2026-12-28T02:33:17.600Z |
+| `learn-github-mohamedrejeb-compose-rich-editor` | `https://github.com/MohamedRejeb/compose-rich-editor` | `7d30a6c1` | Multi-dimensional audit evidence | 2026-12-28T02:33:22.253Z |

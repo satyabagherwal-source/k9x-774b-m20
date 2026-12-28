@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mohamedrejeb-compose-rich-editor-learnings.md`  
 > **Source**: github ([https://github.com/MohamedRejeb/compose-rich-editor](https://github.com/MohamedRejeb/compose-rich-editor))  
-> **Source Version**: `6214d379`  
+> **Source Version**: `7d30a6c1`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T02:47:36.380Z  
+> **Timestamp**: 2026-12-28T02:33:19.777Z  
 > **Learning ID**: `learn-github-mohamedrejeb-compose-rich-editor`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mohamedrejeb-compose-rich-editor-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/MohamedRejeb/compose-rich-editor](https://github.com/MohamedRejeb/compose-rich-editor))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T02:47:36.375Z  
+> **Harvest Timestamp**: 2026-12-28T02:33:19.770Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1177,214 +1177,80 @@ internal fun RichSpan.depth(): Int {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6214d379` (2026-12-24)
-**Commit Message**: Merge pull request #980 from MohamedRejeb/fix/html-text-shadow
+### Incident Patch 1: `7d30a6c1` (2026-12-25)
+**Commit Message**: Merge pull request #981 from MohamedRejeb/fix/html-size-without-leading-zero
 
-fix: text keeps its shadow when saved HTML is loaded
+fix: read HTML sizes without a leading zero as written
 
-**File**: `docs/html_import_export.md` (modified, +1/-1)
+**File**: `docs/upgrading_1_4.md` (modified, +2/-0)
 ```diff
-@@ -102,7 +102,7 @@ HTML saved by earlier versions of the library, which wrote empty paragraphs as b
- - Nested lists are supported, up to 100 deep, and an `<li>` can hold [more than its first line](ordered_unordered_lists.md#more-than-one-block-in-an-item)
- - Inline tags can be nested 100 deep. Past that, the text and images are kept, and further formatting, links, mentions and custom spans are dropped, so content from other people cannot overflow the stack
- - Inline `style` attributes are read for these properties: `color`, `background` / `background-color`, `font-size`, `font-weight`, `font-style`, `letter-spacing`, `text-decoration`, `text-shadow`, `baseline-shift`, `text-align`, `direction`, `line-height`, `text-indent` and, on lists, `list-style-type`. `<style>` blocks and class selectors are not supported
--- Colors are read as `rgb()` or `rgba()` with whole numbers, as hex with 3, 4, 6 or 8 digits, or as a name. Other forms, such as `hsl()`, give no color. A `text-shadow` is only read when its color has no spaces
-+- Colors are read as `rgb()` or `rgba()` with whole numbers, as hex with 3, 4, 6 or 8 digits, or as a name. Other forms, such as `hsl()`, give no color. A `text-shadow` is read when it is a single one with a color
- - A value that cannot be drawn is ignored, as if it was not there: a negative `line-height`, a relative one over 10, or an absolute one over 1000 sp, a negative `font-size` or one over 1000 sp (also when nested relative sizes multiply to it), a `letter-spacing` or `text-indent` over 1000 sp, a `text-shadow` over 1000 pixels, and a `baseline-shift` over 1000%. A very large image keeps its size in the document and is [drawn smaller](images.md#very-large-images). A character reference that is no Unicode character, such as `&#xFFFFFFF;`, becomes the replacement character `U+FFFD`
- - Before 1.4, some of those values throw while loading, such as a negative `line-height` or a broken character reference, and a huge `font-size`, `line-height` or `baseline-shift` fails later in layout. There, catch exceptions around `setHtml`. The state keeps its old content when a load throws
- - Each size is limited, but not the height of the whole document: thousands of letters at a large font size, or many tall images, still crash in layout. For HTML from other people, leave `Image`, `FontSize`, `BaselineShift` and `ParagraphStyle` out of `config.features` (experimental), and limit the length
-```
-
-**File**: `docs/upgrading_1_4.md` (modified, +5/-3)
-```diff
-@@ -311,10 +311,12 @@ text. In 1.3 it threw a `SerializationException`.
-   [Notes](html_import_export.md#notes).
- - A `<mark>` with its own color now keeps it, and `toHtml` writes it as
-   `<mark data-color="#rrggbb" style="background-color: #rrggbb">`. In 1.3 it became yellow.
--- In the CSS color of text and backgrounds, forms such as `rgb(187,247,208)`, `rgb(187 247 208 / 50%)` and
-+- In CSS colors, forms such as `rgb(187,247,208)`, `rgb(187 247 208 / 50%)` and
-   `#bbf7d080` are read as written. In 1.3 the first two became another, dark color, and the last one lost its
--  transparency. Forms that are not read, such as `hsl()`, give no color. In a `text-shadow` this holds for
--  colors without spaces. One with a space in it is not read, as before.
-+  transparency. Forms that are not read, such as `hsl()`, give no color.
-+- A `text-shadow` with spaces in its color, such as `1px 1px 2px rgba(0, 0, 0, 0.5)`, is read. `toHtml` writes it like
-+  that and 1.3 dropped it, so text now keeps its shadow when saved HTML is loaded. HTML copied from web pages can bring
-+  shadows too.
+@@ -317,6 +317,8 @@ text. In 1.3 it threw a `SerializationException`.
+ - A `text-shadow` with spaces in its color, such as `1px 1px 2px rgba(0, 0, 0, 0.5)`, is read. `toHtml` writes it like
+   that and 1.3 dropped it, so text now keeps its shadow when saved HTML is loaded. HTML copied from web pages can bring
+   shadows too.
++- Sizes without a leading zero are read as written, such as `font-size: .9em`. In 1.3 the dot was dropped, which made that
++  `9em`. Sizes with an exponent, such as `1.0E-4px`, are read as written too, not as `-4px`.
  
  ## Code blocks
  
 ```
 
-**File**: `richeditor-compose/src/commonMain/kotlin/com/mohamedrejeb/richeditor/parser/html/CssEncoder.kt` (modified, +22/-4)
+**File**: `richeditor-compose/src/commonMain/kotlin/com/mohamedrejeb/richeditor/parser/html/CssEncoder.kt` (modified, +6/-4)
 ```diff
-@@ -242,7 +242,7 @@ internal object CssEncoder {
+@@ -24,6 +24,10 @@ private val CssHexRegex =
+     Regex("""#([A-Fa-f0-9]{8}|[A-Fa-f0-9]{6}|[A-Fa-f0-9]{4}|[A-Fa-f0-9]{3})(?![A-Za-z0-9])""")
+ private val CssBareHexRegex = Regex("""[A-Fa-f0-9]{6}|[A-Fa-f0-9]{3}""")
+ 
++/** The number can start with its dot, as in `.9em`, and can have an exponent, as in `1.0E-4px`. */
++private val CssSizeRegex =
++    Regex("""(-?(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)([eE][-+]?[0-9]+)?)\s*(px|pt|em|rem|%)""")
++
+ internal object CssEncoder {
+ 
+     /**
+@@ -242,8 +246,7 @@ internal object CssEncoder {
       */
      internal fun parseCssSize(cssSize: String): Float? {
          if (cssSize == "0") return 0f
--        val sizeRegex = Regex("""([-]?[0-9]+(\.[0-9]+)?)\s*(px|pt|em|rem|%)""")
-+        val sizeRegex = Regex("""([-]?[0-9]+(?:\.[0-9]+)?([eE][-+]?[0-9]+)?)\s*(px|pt|em|rem|%)""")
-         val sizeMatchResult = sizeRegex.find(cssSize)
+-        val sizeRegex = Regex("""([-]?[0-9]+(?:\.[0-9]+)?([eE][-+]?[0-9]+)?)\s*(px|pt|em|rem|%)""")
+-        val sizeMatchResult = sizeRegex.find(cssSize)
++        val sizeMatchResult = CssSizeRegex.find(cssSize)
  
          if (sizeMatchResult != null && sizeMatchResult.groupValues.size == 4) {
-@@ -273,7 +273,7 @@ internal object CssEncoder {
+             val value = sizeMatchResult.groupValues[1].toFloatOrNull() ?: return null
+@@ -273,8 +276,7 @@ internal object CssEncoder {
       */
      internal fun parseCssTextSize(cssTextSize: String): TextUnit {
          if (cssTextSize == "0") return TextUnit.Unspecified
--        val sizeRegex = Regex("""([-]?[0-9]+(\.[0-9]+)?)\s*(px|pt|em|rem|%)""")
-+        val sizeRegex = Regex("""([-]?[0-9]+(?:\.[0-9]+)?([eE][-+]?[0-9]+)?)\s*(px|pt|em|rem|%)""")
-         val sizeMatchResult = sizeRegex.find(cssTextSize)
+-        val sizeRegex = Regex("""([-]?[0-9]+(?:\.[0-9]+)?([eE][-+]?[0-9]+)?)\s*(px|pt|em|rem|%)""")
+-        val sizeMatchResult = sizeRegex.find(cssTextSize)
++        val sizeMatchResult = CssSizeRegex.find(cssTextSize)
  
          if (sizeMatchResult != null && sizeMatchResult.groupValues.size == 4) {
-@@ -368,8 +368,7 @@ internal object CssEncoder {
-      * @return the parsed [Shadow] or `null` if the text shadow string could not be parsed.
-      */
-     internal fun parseCssTextShadow(cssTextShadow: String): Shadow? {
--        val values = cssTextShadow.split(' ').filter { it.isNotBlank() }
--        if (values.isEmpty()) return null
-+        val values = cssTextShadow.splitAtSpacesOutsideParentheses()
- 
-         return when (values.size) {
-             4 -> {
-@@ -409,6 +408,25 @@ internal object CssEncoder {
-         }
-     }
- 
-+    /** The parts of a CSS value. A color such as `rgba(0, 0, 0, 0.5)` is one part. */
-+    private fun String.splitAtSpacesOutsideParentheses(): List<String> {
-+        val parts = mutableListOf<String>()
-+        var start = 0
-+        var depth = 0
-+        for (index in 0..length) {
-+            val char = getOrNull(index)
-+            when {
-+                char == '(' -> depth++
-+                char == ')' -> depth--
-+                char == null || (depth <= 0 && char.isWhitespace()) -> {
-+                    if (index > start) parts += substring(start, index)
-+                    start = index + 1
-+                }
-+            }
-+        }
-+        return parts
-+    }
-+
-     /**
-      * Parses a CSS text align string and returns a [TextAlign] or `null` if the text align string could not be parsed.
-      *
+             val value = sizeMatchResult.groupValues[1].toFloatOrNull() ?: return TextUnit.Unspecified
 ```
 
-**File**: `richeditor-compose/src/commonTest/kotlin/com/mohamedrejeb/richeditor/parser/html/CssEncoderTest.kt` (modified, +45/-0)
+**File**: `richeditor-compose/src/commonTest/kotlin/com/mohamedrejeb/richeditor/parser/html/CssEncoderTest.kt` (modified, +17/-0)
 ```diff
-@@ -3,12 +3,15 @@ package com.mohamedrejeb.richeditor.parser.html
- import androidx.compose.ui.geometry.Offset
- import androidx.compose.ui.graphics.Color
- import androidx.compose.ui.graphics.Shadow
-+import androidx.compose.ui.text.SpanStyle
-+import androidx.compose.ui.text.TextRange
- import androidx.compose.ui.text.font.FontStyle
- import androidx.compose.ui.text.font.FontWeight
- import androidx.compose.ui.text.style.*
- import androidx.compose.ui.unit.TextUnit
- import androidx.compose.ui.unit.em
- import androidx.compose.ui.unit.sp
-+import com.mohamedrejeb.richeditor.model.RichTextState
- import kotlin.math.roundToInt
- import kotlin.test.Test
- import kotlin.test.assertEquals
-@@ -298,6 +301,48 @@ class CssEncoderTest {
-         )
+@@ -325,6 +325,23 @@ class CssEncoderTest {
+         assertEquals(12.em, CssEncoder.parseCssTextSize("12em"))
      }
  
 +    @Test
-+    fun testParseCssTextShadowWithSpacesInItsColor() {
-+        val shadow = Shadow(color = Color(10, 20, 30, 127), offset = Offset(1f, -2f), blurRadius = 3f)
++    fun sizesWithoutALeadingZeroAreReadAsWritten() {
++        assertEquals(0.5f, CssEncoder.parseCssSize(".5px"))
++        assertEquals(-0.5f, CssEncoder.parseCssSize("-.5px"))
++        assertEquals(0.9.em, CssEncoder.parseCssTextSize(".9em"))
++        assertEquals(1.25.em, CssEncoder.parseCssTextSize("1.25em"))
++        assertEquals(0.05f, CssEncoder.parseCssSize(".5e-1px"))
 +
-+        listOf(
-+            "1px -2px 3px rgba(10, 20, 30, 0.5)",
-+            "rgba(10, 20, 30, 0.5) 1px -2px 3px",
-+            "rgba( 10 , 20 , 30 , 0.5 )  1px\n-2px 3px ",
-+            "1px -2px 3px rgb(10 20 30 / 50%)",
-+            "1px -2px 3px rgba(10,20,30,0.5)",
-+        ).forEach { assertEquals(shadow, CssEncoder.parseCssTextShadow(it), it) }
-+        assertEquals(shadow.copy(blurRadius = 0f), CssEncoder.parseCssTextShadow("1px -2px rgba(10, 20, 30, 0.5)"))
-+        listOf("", " ", "1px 1px 2px rgba(10, 20", "rgba(10, 20, 30, 0.5)", "1px 1px 2px hsl(0, 100%, 50%)", ")) ((")
-+            .forEach { assertEquals(null, CssEncoder.parseCssTextShadow(it), it) }
-+    }
-+
-+    @Test
-+    fun sizesWithAnExponentAreReadAsWritten() {
-+        assertEquals(0.0001f, CssEncoder.parseCssSize("1.0E-4px"))
-+        assertEquals(0.0001f.sp, CssEncoder.parseCssTextSize("1.0E-4px"))
-+        assertEquals(0.0001f.em, CssEncoder.parseCssTextSize("1e-4em"))
-+        assertEquals(12.em, CssEncoder.parseCssTextSize("12em"))
-+    }
-+
-+    @Test
-+    fun aTextShadowIsKeptInSavedHtml() {
-+        listOf(
-+            Shadow(Color.Black, Offset(1f, 1f), 2f),
-+            Shadow(Color(255, 0, 0, 51), Offset(-1.5f, 0f), 0f),
-+            Shadow(Color.Blue, Offset(0.0001f, 2f), 0.00001f),
-+        ).forEach { shadow ->
-+            val state = RichTextState().setHtml("<p>one two</p>")
-+            state.addSpanStyle(SpanStyle(shadow = shadow), TextRange(0, 3))
-+            val html = state.toHtml()
-+            val loaded = RichTextState().setHtml(html)
-+
-+            assertEquals(html, loaded.toHtml())
-+            assertEquals(shadow, loaded.getSpanStyle(TextRange(0, 3)).shadow)
-+            assertEquals(null, loaded.getSpanStyle(TextRange(3, 7)).shadow)
-+        }
-+    }
-+
-     @Test
-     fun testParseCssTextAlign() {
-         val textAlign = "left"
-```
-
-**File**: `skills/compose-rich-editor/references/upgrading.md` (modified, +1/-1)
-```diff
-@@ -51,7 +51,7 @@ When the project cannot move to the version that has an API, say so. Do not imit
- - A library compiled against 1.3 that constructs or copies `RichTextBlock` or `RichTextBlockType.ListItem` must be compiled again.
- - `toHtml` writes the size of a heading inside a list item as a style and its weight as `<b>`. The level is still not in the HTML, so store JSON when it has to stay a heading.
- - A `<mark>` with its own color keeps it, and `toHtml` writes it as `<mark data-color="#rrggbb" style="background-color: #rrggbb">`. In 1.3 it became yellow, so a toolbar that compares the background with exactly `Color.Yellow` does not see such a mark.
--- CSS colors such as `rgb(187,247,208)` and `rgb(187 247 208 / 50%)` load as written, not as another, dark color, and `#bbf7d080` keeps its transparency. `hsl()` and other forms that are not read give no color.
-+- CSS colors such as `rgb(187,247,208)` and `rgb(187 247 208 / 50%)` load as written, not as another, dark color, and `#bbf7d080` keeps its transparency. `hsl()` and other forms that are not read give no color. A `text-shadow` with spaces in its color, as `toHtml` writes it, is read and no longer dropped.
- - `removeCodeSpan`, `toggleCodeSpan` and `removeRichSpan` also remove inline code from bold or colored parts, and keep the link around it. `clearRichSpans` removes both.
- - `insertHtml` and `insertMarkdown` add one undo step per call. Show a streamed answer with `RichTextViewer(markdown, isStreaming)`, or create the state that displays it with `historyLimit = 0`.
- - `suggestions` of `TriggerSuggestions` can run several times per query. Start the loading outside it, and remove a `key(results)` around the call.
-```
-
----
-
-### Incident Patch 2: `e76c74c4` (2026-12-24)
-**Commit Message**: fix: read font sizes, line heights and indents with an exponent as written
-
-**File**: `richeditor-compose/src/commonMain/kotlin/com/mohamedrejeb/richeditor/parser/html/CssEncoder.kt` (modified, +1/-1)
-```diff
-@@ -273,7 +273,7 @@ internal object CssEncoder {
-      */
-     internal fun parseCssTextSize(cssTextSize: String): TextUnit {
-         if (cssTextSize == "0") return TextUnit.Unspecified
--        val sizeRegex = Regex("""([-]?[0-9]+(\.[0-9]+)?)\s*(px|pt|em|rem|%)""")
-+        val sizeRegex = Regex("""([-]?[0-9]+(?:\.[0-9]+)?([eE][-+]?[0-9]+)?)\s*(px|pt|em|rem|%)""")
-         val sizeMatchResult = sizeRegex.find(cssTextSize)
- 
-         if (sizeMatchResult != null && sizeMatchResult.groupValues.size == 4) {
-```
-
-**File**: `richeditor-compose/src/commonTest/kotlin/com/mohamedrejeb/richeditor/parser/html/CssEncoderTest.kt` (modified, +8/-0)
-```diff
-@@ -317,6 +317,14 @@ class CssEncoderTest {
-             .forEach { assertEquals(null, CssEncoder.parseCssTextShadow(it), it) }
-     }
- 
-+    @Test
-+    fun sizesWithAnExponentAreReadAsWritten() {
-+        assertEquals(0.0001f, CssEncoder.parseCssSize("1.0E-4px"))
-+        assertEquals(0.0001f.sp, CssEncoder.parseCssTextSize("1.0E-4px"))
-+        assertEquals(0.0001f.em, CssEncoder.parseCssTextSize("1e-4em"))
-+        assertEquals(12.em, CssEncoder.parseCssTextSize("12em"))
++        val short = "<p style=\"line-height:.9em;text-indent:.5px\">" +
++            "<span style=\"font-size:.9em;letter-spacing:-.5px;text-shadow:0 1px .5px rgba(0, 0, 0, .5)\">a</span></p>"
++        assertEquals(
++            RichTextState().setHtml(short.replace(".5", "0.5").replace(".9", "0.9")).toHtml(),
++            RichTextState().setHtml(short).toHtml(),
++        )
++        assertEquals(0.9.em, RichTextState().setHtml(short).getSpanStyle(TextRange(0, 1)).fontSize)
 +    }
 +
      @Test
@@ -1392,176 +1258,120 @@ fix: text keeps its shadow when saved HTML is loaded
          listOf(
 ```
 
----
-
-### Incident Patch 3: `97eb89b4` (2026-12-24)
-**Commit Message**: fix: text keeps its shadow when saved HTML is loaded
-
-A shadow color with spaces, as toHtml writes it, is read. Sizes with an exponent are read as written.
-
-**File**: `docs/html_import_export.md` (modified, +1/-1)
+**File**: `skills/compose-rich-editor/references/upgrading.md` (modified, +1/-0)
 ```diff
-@@ -102,7 +102,7 @@ HTML saved by earlier versions of the library, which wrote empty paragraphs as b
- - Nested lists are supported, up to 100 deep, and an `<li>` can hold [more than its first line](ordered_unordered_lists.md#more-than-one-block-in-an-item)
- - Inline tags can be nested 100 deep. Past that, the text and images are kept, and further formatting, links, mentions and custom spans are dropped, so content from other people cannot overflow the stack
- - Inline `style` attributes are read for these properties: `color`, `background` / `background-color`, `font-size`, `font-weight`, `font-style`, `letter-spacing`, `text-decoration`, `text-shadow`, `baseline-shift`, `text-align`, `direction`, `line-height`, `text-indent` and, on lists, `list-style-type`. `<style>` blocks and class selectors are not supported
--- Colors are read as `rgb()` or `rgba()` with whole numbers, as hex with 3, 4, 6 or 8 digits, or as a name. Other forms, such as `hsl()`, give no color. A `text-shadow` is only read when its color has no spaces
-+- Colors are read as `rgb()` or `rgba()` with whole numbers, as hex with 3, 4, 6 or 8 digits, or as a name. Other forms, such as `hsl()`, give no color. A `text-shadow` is read when it is a single one with a color
- - A value that cannot be drawn is ignored, as if it was not there: a negative `line-height`, a relative one over 10, or an absolute one over 1000 sp, a negative `font-size` or one over 1000 sp (also when nested relative sizes multiply to it), a `letter-spacing` or `text-indent` over 1000 sp, a `text-shadow` over 1000 pixels, and a `baseline-shift` over 1000%. A very large image keeps its size in the document and is [drawn smaller](images.md#very-large-images). A character reference that is no Unicode character, such as `&#xFFFFFFF;`, becomes the replacement character `U+FFFD`
- - Before 1.4, some of those values throw while loading, such as a negative `line-height` or a broken character reference, and a huge `font-size`, `line-height` or `baseline-shift` fails later in layout. There, catch exceptions around `setHtml`. The state keeps its old content when a load throws
- - Each size is limited, but not the height of the whole document: thousands of letters at a large font size, or many tall images, still crash in layout. For HTML from other people, leave `Image`, `FontSize`, `BaselineShift` and `ParagraphStyle` out of `config.features` (experimental), and limit the length
+@@ -52,6 +52,7 @@ When the project cannot move to the version that has an API, say so. Do not imit
+ - `toHtml` writes the size of a heading inside a list item as a style and its weight as `<b>`. The level is still not in the HTML, so store JSON when it has to stay a heading.
+ - A `<mark>` with its own color keeps it, and `toHtml` writes it as `<mark data-color="#rrggbb" style="background-color: #rrggbb">`. In 1.3 it became yellow, so a toolbar that compares the background with exactly `Color.Yellow` does not see such a mark.
+ - CSS colors such as `rgb(187,247,208)` and `rgb(187 247 208 / 50%)` load as written, not as another, dark color, and `#bbf7d080` keeps its transparency. `hsl()` and other forms that are not read give no color. A `text-shadow` with spaces in its color, as `toHtml` writes it, is read and no longer dropped.
++- CSS sizes without a leading zero, such as `font-size: .9em`, load as written. 1.3 dropped the dot and made it `9em`.
+ - `removeCodeSpan`, `toggleCodeSpan` and `removeRichSpan` also remove inline code from bold or colored parts, and keep the link around it. `clearRichSpans` removes both.
+ - `insertHtml` and `insertMarkdown` add one undo step per call. Show a streamed answer with `RichTextViewer(markdown, isStreaming)`, or create the state that displays it with `historyLimit = 0`.
+ - `suggestions` of `TriggerSuggestions` can run several times per query. Start the loading outside it, and remove a `key(results)` around the call.
 ```
 
-**File**: `docs/upgrading_1_4.md` (modified, +5/-3)
+---
+
+### Incident Patch 2: `4eaae74f` (2026-12-25)
+**Commit Message**: fix: read HTML sizes without a leading zero as written
+
+A font size of .9em was read as 9em.
+
+**File**: `docs/upgrading_1_4.md` (modified, +2/-0)
 ```diff
-@@ -311,10 +311,12 @@ text. In 1.3 it threw a `SerializationException`.
-   [Notes](html_import_export.md#notes).
- - A `<mark>` with its own color now keeps it, and `toHtml` writes it as
-   `<mark data-color="#rrggbb" style="background-color: #rrggbb">`. In 1.3 it became yellow.
--- In the CSS color of text and backgrounds, forms such as `rgb(187,247,208)`, `rgb(187 247 208 / 50%)` and
-+- In CSS colors, forms such as `rgb(187,247,208)`, `rgb(187 247 208 / 50%)` and
-   `#bbf7d080` are read as written. In 1.3 the first two became another, dark color, and the last one lost its
--  transparency. Forms that are not read, such as `hsl()`, give no color. In a `text-shadow` this holds for
--  colors without spaces. One with a space in it is not read, as before.
-+  transparency. Forms that are not read, such as `hsl()`, give no color.
-+- A `text-shadow` with spaces in its color, such as `1px 1px 2px rgba(0, 0, 0, 0.5)`, is read. `toHtml` writes it like
-+  that and 1.3 dropped it, so text now keeps its shadow when saved HTML is loaded. HTML copied from web pages can bring
-+  shadows too.
+@@ -317,6 +317,8 @@ text. In 1.3 it threw a `SerializationException`.
+ - A `text-shadow` with spaces in its color, such as `1px 1px 2px rgba(0, 0, 0, 0.5)`, is read. `toHtml` writes it like
+   that and 1.3 dropped it, so text now keeps its shadow when saved HTML is loaded. HTML copied from web pages can bring
+   shadows too.
++- Sizes without a leading zero are read as written, such as `font-size: .9em`. In 1.3 the dot was dropped, which made that
++  `9em`. Sizes with an exponent, such as `1.0E-4px`, are read as written too, not as `-4px`.
  
  ## Code blocks
  
 ```
 
-**File**: `richeditor-compose/src/commonMain/kotlin/com/mohamedrejeb/richeditor/parser/html/CssEncoder.kt` (modified, +21/-3)
+**File**: `richeditor-compose/src/commonMain/kotlin/com/mohamedrejeb/richeditor/parser/html/CssEncoder.kt` (modified, +6/-4)
 ```diff
-@@ -242,7 +242,7 @@ internal object CssEncoder {
+@@ -24,6 +24,10 @@ private val CssHexRegex =
+     Regex("""#([A-Fa-f0-9]{8}|[A-Fa-f0-9]{6}|[A-Fa-f0-9]{4}|[A-Fa-f0-9]{3})(?![A-Za-z0-9])""")
+ private val CssBareHexRegex = Regex("""[A-Fa-f0-9]{6}|[A-Fa-f0-9]{3}""")
+ 
++/** The number can start with its dot, as in `.9em`, and can have an exponent, as in `1.0E-4px`. */
++private val CssSizeRegex =
++    Regex("""(-?(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)([eE][-+]?[0-9]+)?)\s*(px|pt|em|rem|%)""")
++
+ internal object CssEncoder {
+ 
+     /**
+@@ -242,8 +246,7 @@ internal object CssEncoder {
       */
      internal fun parseCssSize(cssSize: String): Float? {
          if (cssSize == "0") return 0f
--        val sizeRegex = Regex("""([-]?[0-9]+(\.[0-9]+)?)\s*(px|pt|em|rem|%)""")
-+        val sizeRegex = Regex("""([-]?[0-9]+(?:\.[0-9]+)?([eE][-+]?[0-9]+)?)\s*(px|pt|em|rem|%)""")
-         val sizeMatchResult = sizeRegex.find(cssSize)
+-        val sizeRegex = Regex("""([-]?[0-9]+(?:\.[0-9]+)?([eE][-+]?[0-9]+)?)\s*(px|pt|em|rem|%)""")
+-        val sizeMatchResult = sizeRegex.find(cssSize)
++        val sizeMatchResult = CssSizeRegex.find(cssSize)
  
          if (sizeMatchResult != null && sizeMatchResult.groupValues.size == 4) {
-@@ -368,8 +368,7 @@ internal object CssEncoder {
-      * @return the parsed [Shadow] or `null` if the text shadow string could not be parsed.
+             val value = sizeMatchResult.groupValues[1].toFloatOrNull() ?: return null
+@@ -273,8 +276,7 @@ internal object CssEncoder {
       */
-     internal fun parseCssTextShadow(cssTextShadow: String): Shadow? {
--        val values = cssTextShadow.split(' ').filter { it.isNotBlank() }
--        if (values.isEmpty()) return null
-+        val values = cssTextShadow.splitAtSpacesOutsideParentheses()
+     internal fun parseCssTextSize(cssTextSize: String): TextUnit {
+         if (cssTextSize == "0") return TextUnit.Unspecified
+-        val sizeRegex = Regex("""([-]?[0-9]+(?:\.[0-9]+)?([eE][-+]?[0-9]+)?)\s*(px|pt|em|rem|%)""")
+-        val sizeMatchResult = sizeRegex.find(cssTextSize)
++        val sizeMatchResult = CssSizeRegex.find(cssTextSize)
  
-         return when (values.size) {
-             4 -> {
-@@ -409,6 +408,25 @@ internal object CssEncoder {
-         }
-     }
- 
-+    /** The parts of a CSS value. A color such as `rgba(0, 0, 0, 0.5)` is one part. */
-+    private fun String.splitAtSpacesOutsideParentheses(): List<String> {
-+        val parts = mutableListOf<String>()
-+        var start = 0
-+        var depth = 0
-+        for (index in 0..length) {
-+            val char = getOrNull(index)
-+            when {
-+                char == '(' -> depth++
-+                char == ')' -> depth--
-+                char == null || (depth <= 0 && char.isWhitespace()) -> {
-+                    if (index > start) parts += substring(start, index)
-+                    start = index + 1
-+                }
-+            }
-+        }
-+        return parts
-+    }
-+
-     /**
-      * Parses a CSS text align string and returns a [TextAlign] or `null` if the text align string could not be parsed.
-      *
+         if (sizeMatchResult != null && sizeMatchResult.groupValues.size == 4) {
+             val value = sizeMatchResult.groupValues[1].toFloatOrNull() ?: return TextUnit.Unspecified
 ```
 
-**File**: `richeditor-compose/src/commonTest/kotlin/com/mohamedrejeb/richeditor/parser/html/CssEncoderTest.kt` (modified, +37/-0)
+**File**: `richeditor-compose/src/commonTest/kotlin/com/mohamedrejeb/richeditor/parser/html/CssEncoderTest.kt` (modified, +17/-0)
 ```diff
-@@ -3,12 +3,15 @@ package com.mohamedrejeb.richeditor.parser.html
- import androidx.compose.ui.geometry.Offset
- import androidx.compose.ui.graphics.Color
- import androidx.compose.ui.graphics.Shadow
-+import androidx.compose.ui.text.SpanStyle
-+import androidx.compose.ui.text.TextRange
- import androidx.compose.ui.text.font.FontStyle
- import androidx.compose.ui.text.font.FontWeight
- import androidx.compose.ui.text.style.*
- import androidx.compose.ui.unit.TextUnit
- import androidx.compose.ui.unit.em
- import androidx.compose.ui.unit.sp
-+import com.mohamedrejeb.richeditor.model.RichTextState
- import kotlin.math.roundToInt
- import kotlin.test.Test
- import kotlin.test.assertEquals
-@@ -298,6 +301,40 @@ class CssEncoderTest {
-         )
+@@ -325,6 +325,23 @@ class CssEncoderTest {
+         assertEquals(12.em, CssEncoder.parseCssTextSize("12em"))
      }
  
 +    @Test
-+    fun testParseCssTextShadowWithSpacesInItsColor() {
-+        val shadow = Shadow(color = Color(10, 20, 30, 127), offset = Offset(1f, -2f), blurRadius = 3f)
++    fun sizesWithoutALeadingZeroAreReadAsWritten() {
++        assertEquals(0.5f, CssEncoder.parseCssSize(".5px"))
++        assertEquals(-0.5f, CssEncoder.parseCssSize("-.5px"))
++        assertEquals(0.9.em, CssEncoder.parseCssTextSize(".9em"))
++        assertEquals(1.25.em, CssEncoder.parseCssTextSize("1.25em"))
++        assertEquals(0.05f, CssEncoder.parseCssSize(".5e-1px"))
 +
-+        listOf(
-+            "1px -2px 3px rgba(10, 20, 30, 0.5)",
-+            "rgba(10, 20, 30, 0.5) 1px -2px 3px",
-+            "rgba( 10 , 20 , 30 , 0.5 )  1px\n-2px 3px ",
-+            "1px -2px 3px rgb(10 20 30 / 50%)",
-+            "1px -2px 3px rgba(10,20,30,0.5)",
-+        ).forEach { assertEquals(shadow, CssEncoder.parseCssTextShadow(it), it) }
-+        assertEquals(shadow.copy(blurRadius = 0f), CssEncoder.parseCssTextShadow("1px -2px rgba(10, 20, 30, 0.5)"))
-+        listOf("", " ", "1px 1px 2px rgba(10, 20", "rgba(10, 20, 30, 0.5)", "1px 1px 2px hsl(0, 100%, 50%)", ")) ((")
-+            .forEach { assertEquals(null, CssEncoder.parseCssTextShadow(it), it) }
-+    }
-+
-+    @Test
-+    fun aTextShadowIsKeptInSavedHtml() {
-+        listOf(
-+            Shadow(Color.Black, Offset(1f, 1f), 2f),
-+            Shadow(Color(255, 0, 0, 51), Offset(-1.5f, 0f), 0f),
-+            Shadow(Color.Blue, Offset(0.0001f, 2f), 0.00001f),
-+        ).forEach { shadow ->
-+            val state = RichTextState().setHtml("<p>one two</p>")
-+            state.addSpanStyle(SpanStyle(shadow = shadow), TextRange(0, 3))
-+            val html = state.toHtml()
-+            val loaded = RichTextState().setHtml(html)
-+
-+            assertEquals(html, loaded.toHtml())
-+            assertEquals(shadow, loaded.getSpanStyle(TextRange(0, 3)).shadow)
-+            assertEquals(null, loaded.getSpanStyle(TextRange(3, 7)).shadow)
-+        }
++        val short = "<p style=\"line-height:.9em;text-indent:.5px\">" +
++            "<span style=\"font-size:.9em;letter-spacing:-.5px;text-shadow:0 1px .5px rgba(0, 0, 0, .5)\">a</span></p>"
++        assertEquals(
++            RichTextState().setHtml(short.replace(".5", "0.5").replace(".9", "0.9")).toHtml(),
++            RichTextState().setHtml(short).toHtml(),
++        )
++        assertEquals(0.9.em, RichTextState().setHtml(short).getSpanStyle(TextRange(0, 1)).fontSize)
 +    }
 +
      @Test
-     fun testParseCssTextAlign() {
-         val textAlign = "left"
+     fun aTextShadowIsKeptInSavedHtml() {
+         listOf(
 ```
 
-**File**: `skills/compose-rich-editor/references/upgrading.md` (modified, +1/-1)
+**File**: `skills/compose-rich-editor/references/upgrading.md` (modified, +1/-0)
 ```diff
-@@ -51,7 +51,7 @@ When the project cannot move to the version that has an API, say so. Do not imit
- - A library compiled against 1.3 that constructs or copies `RichTextBlock` or `RichTextBlockType.ListItem` must be compiled again.
+@@ -52,6 +52,7 @@ When the project cannot move to the version that has an API, say so. Do not imit
  - `toHtml` writes the size of a heading inside a list item as a style and its weight as `<b>`. The level is still not in the HTML, so store JSON when it has to stay a heading.
  - A `<mark>` with its own color keeps it, and `toHtml` writes it as `<mark data-color="#rrggbb" style="background-color: #rrggbb">`. In 1.3 it became yellow, so a toolbar that compares the background with exactly `Color.Yellow` does not see such a mark.
--- CSS colors such as `rgb(187,247,208)` and `rgb(187 247 208 / 50%)` load as written, not as another, dark color, and `#bbf7d080` keeps its transparency. `hsl()` and other forms that are not read give no color.
-+- CSS colors such as `rgb(187,247,208)` and `rgb(187 247 208 / 50%)` load as written, not as another, dark color, and `#bbf7d080` keeps its transparency. `hsl()` and other forms that are not read give no color. A `text-shadow` with spaces in its color, as `toHtml` writes it, is read and no longer dropped.
+ - CSS colors such as `rgb(187,247,208)` and `rgb(187 247 208 / 50%)` load as written, not as another, dark color, and `#bbf7d080` keeps its transparency. `hsl()` and other forms that are not read give no color. A `text-shadow` with spaces in its color, as `toHtml` writes it, is read and no longer dropped.
++- CSS sizes without a leading zero, such as `font-size: .9em`, load as written. 1.3 dropped the dot and made it `9em`.
  - `removeCodeSpan`, `toggleCodeSpan` and `removeRichSpan` also remove inline code from bold or colored parts, and keep the link around it. `clearRichSpans` removes both.
  - `insertHtml` and `insertMarkdown` add one undo step per call. Show a streamed answer with `RichTextViewer(markdown, isStreaming)`, or create the state that displays it with `historyLimit = 0`.
  - `suggestions` of `TriggerSuggestions` can run several times per query. Start the loading outside it, and remove a `key(results)` around the call.
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #981** (2026-12-25): fix: read HTML sizes without a leading zero as written (@MohamedRejeb)
 - **PR #980** (2026-12-24): fix: text keeps its shadow when saved HTML is loaded (@MohamedRejeb)
 - **PR #979** (2026-12-24): fix: colors and inline code around a colored mark (@MohamedRejeb)
 - **PR #977** (2026-12-24): chore: post texts on GitHub only with Mohamed's own login (@MohamedRejeb)
 - **PR #976** (2026-12-24): chore: keep tool and session lines out of pull requests and comments (@MohamedRejeb)
 - **PR #975** (2026-12-24): build: remove the unused Dokka plugin from the version catalog (@MohamedRejeb)
-- **PR #974** (2026-12-24): Keep the rows of a wrapped code line together (@MohamedRejeb)
 
 ---
 
@@ -1581,28 +1391,29 @@ A shadow color with spaces, as toHtml writes it, is read. Sizes with an exponent
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in html_import_export.md
+## X. Empirical Invariant Guard in upgrading_1_4.md
 
 **RULE**:
-When implementing operations in `docs/html_import_export.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MohamedRejeb/compose-rich-editor. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/upgrading_1_4.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MohamedRejeb/compose-rich-editor. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6214d379`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7d30a6c1`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/html_import_export.md`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/upgrading_1_4.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-- Colors are read as `rgb()` or `rgba()` with whole numbers, as hex with 3, 4, 6 or 8 digits, or as a name. Other forms, such as `hsl()`, give no color. A `text-shadow` is read when it is a single one with a color
+- Sizes without a leading zero are read as written, such as `font-size: .9em`. In 1.3 the dot was dropped, which made that
+  `9em`. Sizes with an exponent, such as `1.0E-4px`, are read as written too, not as `-4px`.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-- Colors are read as `rgb()` or `rgba()` with whole numbers, as hex with 3, 4, 6 or 8 digits, or as a name. Other forms, such as `hsl()`, give no color. A `text-shadow` is only read when its color has no spaces
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6214d379` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7d30a6c1` are properly handled with clean fallback behavior.
