@@ -22401,3 +22401,6 @@ Every entry in this ledger must capture:
 | `learn-github-maatify-php-seo` | `https://github.com/Maatify/seo` | `8415bd0e` | Multi-dimensional audit evidence | 2026-12-28T09:16:06.211Z |
 | `learn-dom-h-04474233` | `project://beautifulrem-tdl-next` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/beautifulrem-tdl-next-learnings.md` | 2026-12-28T09:16:53.477Z |
 | `learn-dom-j-2fea93a3` | `project://maatify-seo` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/maatify-seo-learnings.md` | 2026-12-28T09:17:47.680Z |
+| `learn-github-patrickdevivo-askgit` | `https://github.com/patrickdevivo/askgit` | `cd0d10e7` | Multi-dimensional audit evidence | 2026-12-28T09:37:28.795Z |
+| `learn-dom-d-e1eead98` | `project://patrickdevivo-askgit` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/patrickdevivo-askgit-learnings.md` | 2026-12-28T09:38:10.641Z |
+| `learn-dom-b-f90ad610` | `project://patrickdevivo-askgit` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/patrickdevivo-askgit-learnings.md` | 2026-12-28T09:38:57.575Z |

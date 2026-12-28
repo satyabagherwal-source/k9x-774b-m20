@@ -1299679,3 +1299679,341 @@ public function testRejectsCommentDelimiterInUserAgent(): void
 ```
 
 ---
+
+
+---
+
+## 16265. Arrow Physical Vector Null Invariant (Harvested from patrickdevivo/askgit)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Arrow Physical Vector Null Invariant",
+  "source": "patrickdevivo/askgit",
+  "source_url": "https://github.com/patrickdevivo/askgit",
+  "source_version": "cd0d10e7",
+  "license": "MIT",
+  "extracted_at": "2026-12-28T09:37:25.640Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-patrickdevivo-askgit",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [patrickdevivo/askgit](https://github.com/patrickdevivo/askgit) (Revision: `cd0d10e7`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When transforming Apache Arrow array data to output formats, consumer logic MUST check physical data type identity (`DataType::Null`) in addition to array-level validity bitmasks (`Array::is_null(row)`). Renderers and transformers MUST NOT rely solely on validity bitmasks when evaluating logical nullity.
+
+**WHY**:
+In Apache Arrow columnar specifications, a column whose logical type is `DataType::Null` represents a column of pure null values where all data buffers are absent. Calling `.is_null(row)` on a `NullArray` implementation can produce undefined behavior or fail to register true depending on whether an Arrow memory backend sets physical bitmap buffers for degenerate 0-bit arrays. Failing to evaluate `DataType::Null` leads to panics in scalar extractors (`array_value_to_string`, `.as_any()`) when downcasting memory buffers that do not exist.
+
+**WHEN TO APPLY**:
+Apply in any data-processing pipeline or engine interacting with Apache Arrow vector primitives, DataFusion, DuckDB Arrow integration, Polars, or PyArrow FFI bindings.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+use duckdb::arrow::{array::Array, datatypes::DataType};
+
+#[inline(always)]
+pub fn is_cell_null(col: &dyn Array, row: usize) -> bool {
+    matches!(col.data_type(), DataType::Null) || col.is_null(row)
+}
+
+pub fn render_cell_to_json(col: &dyn Array, row: usize) -> serde_json::Value {
+    if is_cell_null(col, row) {
+        return serde_json::Value::Null;
+    }
+    // Safe to downcast to typed arrays:
+    match col.data_type() {
+        DataType::Utf8 => {
+            let str_array = col.as_any().downcast_ref::<duckdb::arrow::array::StringArray>()
+                .expect("verified Utf8 type");
+            serde_json::Value::String(str_array.value(row).to_string())
+        }
+        _ => serde_json::Value::Null,
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// ANTI-PATTERN: Direct validity mask check without checking DataType::Null
+pub fn render_cell_flawed(col: &dyn Array, row: usize) -> String {
+    // When col is DataType::Null, is_null(row) may return true or false depending on validity buffer initialization,
+    // and downcasting col.as_any() will panic or fail violently.
+    if col.is_null(row) {
+        return "NULL".to_string();
+    }
+    col.as_any().downcast_ref::<duckdb::arrow::array::StringArray>().unwrap().value(row).into()
+}
+```
+
+**VERIFICATION METHOD**:
+Construct an Arrow `RecordBatch` containing a projected literal `SELECT NULL AS empty_col;`. Run all renderer serialization formats (JSON, JSONL, Markdown, CSV, TSV) through unit tests asserting that no panics occur and that output renders as empty string or `"null"`.
+
+---
+
+
+---
+
+## 16266. External Process Subprocess Sanitization and Injection Barrier (Harvested from patrickdevivo/askgit)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "External Process Subprocess Sanitization and Injection Barrier",
+  "source": "patrickdevivo/askgit",
+  "source_url": "https://github.com/patrickdevivo/askgit",
+  "source_version": "cd0d10e7",
+  "license": "MIT",
+  "extracted_at": "2026-12-28T09:37:26.633Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-patrickdevivo-askgit",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.71,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [patrickdevivo/askgit](https://github.com/patrickdevivo/askgit) (Revision: `cd0d10e7`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 71%).
+
+**RULE**:
+Any application spawning a system VCS binary (such as `git`) from within a user-controlled, untrusted, or semi-trusted directory context MUST sanitize the environment block by explicitly stripping all domain-specific directory, path-override, and hook/graft variables, while forcing terminal non-interactivity and disabling lazy/implicit network fetching.
+
+**WHY**:
+Subprocesses like `git` respect environment variables such as `GIT_DIR`, `GIT_WORK_TREE`, and `GIT_OBJECT_DIRECTORY`. If an attacker or parent execution context defines `GIT_DIR`, a query executed against directory `/path/A` will read data from the repository defined in the environment variable instead, resulting in privilege escalation, information disclosure across tenants, or local repository poisoning. Furthermore, lazy network fetching flags (`--no-lazy-fetch`) prevent malicious commits in partial clones from triggering unauthenticated RPC calls to attacker-controlled remotes during local analytical scans.
+
+**WHEN TO APPLY**:
+Whenever wrapping Git, Mercurial, SVN, or containerized toolchains where the execution environment must be tightly bound to an explicit CLI argument path.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+use std::path::Path;
+use std::process::{Command, Stdio};
+
+const FORBIDDEN_GIT_ENV: &[&str] = &[
+    "GIT_DIR",
+    "GIT_WORK_TREE",
+    "GIT_IMPLICIT_WORK_TREE",
+    "GIT_COMMON_DIR",
+    "GIT_OBJECT_DIRECTORY",
+    "GIT_ALTERNATE_OBJECT_DIRECTORIES",
+    "GIT_INDEX_FILE",
+    "GIT_GRAFT_FILE",
+    "GIT_SHALLOW_FILE",
+    "GIT_PREFIX",
+    "GIT_REPLACE_REF_BASE",
+];
+
+pub fn create_isolated_git_command(repo_path: &Path) -> Command {
+    let mut cmd = Command::new("git");
+    cmd.current_dir(repo_path)
+        .args([
+            "--no-pager",
+            "--no-lazy-fetch",
+            "--no-replace-objects"
+        ])
+        .env("GIT_OPTIONAL_LOCKS", "0")
+        .stdin(Stdio::null());
+
+    for &env_var in FORBIDDEN_GIT_ENV {
+        cmd.env_remove(env_var);
+    }
+    cmd
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// ANTI-PATTERN: Inheriting surrounding shell environment and trusting repo context
+pub fn create_unsafe_git(repo_path: &Path) -> Command {
+    let mut cmd = Command::new("git");
+    // Vulnerable: Inherits GIT_DIR, GIT_WORK_TREE, allowing arbitrary repository hijacking
+    cmd.current_dir(repo_path);
+    cmd
+}
+```
+
+**VERIFICATION METHOD**:
+Run an integration test where `std::env::set_var("GIT_DIR", "/tmp/malicious")` is set before invoking the wrapper. Assert that the execution targets the requested repository path and that the spawned process environment does not contain `GIT_DIR`.
+
+---
+
+
+---
+
+## 16267. Asynchronous Interrupt Timeout Watchdog (Harvested from patrickdevivo/askgit)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Asynchronous Interrupt Timeout Watchdog",
+  "source": "patrickdevivo/askgit",
+  "source_url": "https://github.com/patrickdevivo/askgit",
+  "source_version": "cd0d10e7",
+  "license": "MIT",
+  "extracted_at": "2026-12-28T09:37:27.587Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-patrickdevivo-askgit",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.71,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [patrickdevivo/askgit](https://github.com/patrickdevivo/askgit) (Revision: `cd0d10e7`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 71%).
+
+**RULE**:
+When providing timeout bounds on foreign embedded C/C++ analytical engines (such as DuckDB or SQLite) from a Rust runtime, the timeout MUST be implemented via an out-of-band watchdog thread triggering the native engine interruption handle (`interrupt_handle().interrupt()`), combined with a synchronized atomic flag to distinguish between user cancellations and runtime timeout events.
+
+**WHY**:
+Embedded analytical query execution engines run synchronous CPU-bound loops across foreign threads. Relying on simple thread termination or runtime drops causes undefined behavior, leaks C++ allocators, or deadlocks locks held inside the engine. The engine must be signalled to abort cooperatively via its thread-safe cancellation token. Checking an atomic flag ensures that if the foreign engine returns an `Interrupt` error code, the driver distinguishes an intentional timeout from an external SIGINT.
+
+**WHEN TO APPLY**:
+Embedded analytical runtimes (DuckDB, SQLite, RocksDB) invoked synchronously from host CLI or daemon processes supporting client timeouts.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+use std::sync::{Arc, atomic::{AtomicBool, Ordering}, mpsc};
+use std::thread::{self, JoinHandle};
+use std::time::Duration;
+use duckdb::{Connection, Error as DuckDbError};
+
+pub struct QueryTimeoutWatchdog {
+    tx: Option<mpsc::Sender<()>>,
+    handle: Option<JoinHandle<()>>,
+    timed_out: Arc<AtomicBool>,
+    timeout_seconds: f64,
+}
+
+impl QueryTimeoutWatchdog {
+    pub fn start(db: &Connection, seconds: Option<f64>) -> anyhow::Result<Option<Self>> {
+        let Some(secs) = seconds else { return Ok(None); };
+        anyhow::ensure!(secs.is_finite() && secs > 0.0, "Timeout must be positive and finite");
+
+        let interrupt = db.interrupt_handle();
+        let (tx, rx) = mpsc::channel();
+        let timed_out = Arc::new(AtomicBool::new(false));
+        let flag = Arc::clone(&timed_out);
+        let duration = Duration::from_secs_f64(secs);
+
+        let handle = thread::spawn(move || {
+            if matches!(rx.recv_timeout(duration), Err(mpsc::RecvTimeoutError::Timeout)) {
+                flag.store(true, Ordering::SeqCst);
+                interrupt.interrupt();
+            }
+        });
+
+        Ok(Some(Self {
+            tx: Some(tx),
+            handle: Some(handle),
+            timed_out,
+            timeout_seconds: secs,
+        }))
+    }
+
+    pub fn wrap_error(&self, err: DuckDbError) -> anyhow::Error {
+        if self.timed_out.load(Ordering::SeqCst) {
+            anyhow::anyhow!("Query aborted: exceeded timeout of {} seconds", self.timeout_seconds)
+        } else {
+            anyhow::Error::new(err)
+        }
+    }
+}
+
+impl Drop for QueryTimeoutWatchdog {
+    fn drop(&mut self) {
+        if let Some(tx) = self.tx.take() {
+            let _ = tx.send(());
+        }
+        if let Some(handle) = self.handle.take() {
+            let _ = handle.join();
+        }
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// ANTI-PATTERN: Thread termination or uncoordinated interrupts
+pub fn execute_with_timeout_unsafe<F>(f: F, dur: Duration) {
+    // Spawning a thread and abandoning it when timeout expires leaks resources
+    // and leaves C++ virtual table scans running in the background indefinitely.
+    let h = std::thread::spawn(f);
+    // Dropping or forgetting 'h' doesn't kill the underlying git process or DuckDB scan.
+}
+```
+
+**VERIFICATION METHOD**:
+Execute an infinite query (`WITH RECURSIVE t(n) AS (VALUES (1) UNION ALL SELECT n+1 FROM t) SELECT count(*) FROM t;`) configured with a timeout of 0.25 seconds. Assert that the execution halts within 300ms and returns the wrapped error containing `"Query aborted: exceeded timeout"`.
+
+---

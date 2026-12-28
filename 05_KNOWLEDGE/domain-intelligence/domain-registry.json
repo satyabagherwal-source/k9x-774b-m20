@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T09:17:59.692Z",
-  "total_records": 4926,
+  "last_updated": "2026-12-28T09:39:08.847Z",
+  "total_records": 4928,
   "domains": {
     "A": {
       "total": 62,
@@ -72,7 +72,7 @@
       ]
     },
     "B": {
-      "total": 64,
+      "total": 65,
       "record_ids": [
         "DOM-B-44DC921B",
         "DOM-B-1CC83E41",
@@ -137,7 +137,8 @@
         "DOM-B-00CB69E6",
         "domain_intelligence-product-intelligence-lapce-lapce-core-invariants",
         "domain_intelligence-product-intelligence-lapce-lapce-learnings-core-invariants",
-        "DOM-B-687B6D13"
+        "DOM-B-687B6D13",
+        "DOM-B-F90AD610"
       ]
     },
     "C": {
@@ -152,7 +153,7 @@
       ]
     },
     "D": {
-      "total": 1570,
+      "total": 1571,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1723,7 +1724,8 @@
         "domain_intelligence-research-knowledge-intelligence-xiaochangxu-avbox-learnings-core-invariants",
         "DOM-D-C1BB1715",
         "domain_intelligence-research-knowledge-intelligence-datalevin-datalevin-core-invariants",
-        "domain_intelligence-research-knowledge-intelligence-datalevin-datalevin-learnings-core-invariants"
+        "domain_intelligence-research-knowledge-intelligence-datalevin-datalevin-learnings-core-invariants",
+        "DOM-D-E1EEAD98"
       ]
     },
     "E": {
@@ -10741,8 +10743,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "a64b6e6af207dbfebe0302b44c827ac4d17613fad061e70b71079bb548b6689e",
-      "created_at": "2026-12-28T08:45:18.418Z"
+      "content_hash": "b4211cc57852f7bff58059dfbcb2835291616280585cbe51afc010bab18111c5",
+      "created_at": "2026-12-28T09:39:08.847Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -83851,8 +83853,8 @@
       "title": "Technical Construction Intelligence: patrickdevivo/askgit Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-patrickdevivo-askgit-technical-construction-intelligence-patrickdevivo-askgit-co.md",
       "repository": "patrickdevivo/askgit",
-      "content_hash": "e50772b0275249b7f63280a9d7326bad82e3c589c00a0e7b0e5e9a6e70959576",
-      "created_at": "2026-12-22T11:13:44.348Z"
+      "content_hash": "4e9a519690b7305241307228407b1af81a1e0bb1cca1572b465c045ca9420809",
+      "created_at": "2026-12-28T09:37:30.822Z"
     },
     "domain_intelligence-technical-construction-intelligence-prithivmlmods-gender-classifier-mini-core-in": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prithivmlmods-gender-classifier-mini-core-in",
@@ -83937,8 +83939,8 @@
       "title": "Technical Construction Intelligence: patrickdevivo-askgit-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-patrickdevivo-askgit-learnings-technical-construction-intelligence-patrickdevivo.md",
       "repository": "patrickdevivo-askgit-learnings",
-      "content_hash": "4ab14a53e73a4b77a239b37d913f167cc1ded058bde8aacf695ddc07f02d3303",
-      "created_at": "2026-12-22T11:15:56.677Z"
+      "content_hash": "b06348577a7f29a9af8d5350a182fc49c55677b3f9085a67dbb04531bd4f1484",
+      "created_at": "2026-12-28T09:39:00.058Z"
     },
     "DOM-H-6397D1C0": {
       "record_id": "DOM-H-6397D1C0",
@@ -86022,8 +86024,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "63d31e26fe6862e84ac1e49d39516a867478028638b7161b1535b6213b2d5d4a",
-      "created_at": "2026-12-28T07:17:52.382Z"
+      "content_hash": "8d5c2d0196ce7d49eabadc625ee7cc5d5b316915c03840f7b3a30472f319795b",
+      "created_at": "2026-12-28T09:39:03.379Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",
@@ -89643,6 +89645,74 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-28T09:17:47.588Z"
+    },
+    "DOM-D-E1EEAD98": {
+      "record_id": "DOM-D-E1EEAD98",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [],
+      "title": "DataType::Null Column Dereference Panic in Output Renderers (BUG-ARROW-NULL-01)",
+      "content": "Arrow array evaluation must verify `DataType::Null` before querying cell validity bitmasks or attempting scalar casts.",
+      "content_hash": "d5e577b20893e894e62572dd5dd0d40296415fe622fa79207f6d7c7fb18618fd",
+      "summary": "The implementation assumed that all null values manifest with `.is_null(row) == true`. However, Arrow's type system includes a distinct top- -> Arrow array evaluation must verify `DataType::Null` before querying cell validity bitmasks or attempting scalar casts.",
+      "provenance": {
+        "source_uri": "project://patrickdevivo-askgit/patrickdevivo-askgit-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-28T09:37:34.390Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (patrickdevivo-askgit)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `25b14a77` (\"Treat Arrow DataType::Null columns as NULL in all output renderers\")."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-28T09:38:10.537Z"
+    },
+    "DOM-B-F90AD610": {
+      "record_id": "DOM-B-F90AD610",
+      "domain_letter": "B",
+      "domain_id": "product",
+      "domain_name": "Product Intelligence",
+      "secondary_domains": [],
+      "title": "Transitive Dependency Supply-Chain CVE Mitigation via Upstream DuckDB Bump (BUG-SEC-DUCKDB-02)",
+      "content": "Even when libraries are used in an embedded, fully local context, default feature flags in intermediate C-FFI crates can silently bundle unneeded dependencies (like network downloaders or zip parsers), expanding the application attack surface.",
+      "content_hash": "17604c2042f112a0e8caa9c3c6ecad5ca405580d66e606cadcc8bb77f32e68e4",
+      "summary": "Upstream `duckdb-rs` bundled crate configurations had historical dependencies on feature flags bringing in vulnerable crates for remote exte -> Even when libraries are used in an embedded, fully local context, default feature flags in intermediate C-FFI crates can silently bundle unn",
+      "provenance": {
+        "source_uri": "project://patrickdevivo-askgit/patrickdevivo-askgit-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-28T09:37:34.390Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (patrickdevivo-askgit)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `23269805` (\"Upgrade duckdb to 1.20001.0 to drop vulnerable zip/reqwest build deps\")."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-28T09:38:57.479Z"
     }
   }
 }

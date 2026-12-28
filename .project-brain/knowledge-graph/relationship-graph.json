@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-28T09:17:47.673Z",
+  "updated_at": "2026-12-28T09:38:57.569Z",
   "statistics": {
-    "total_nodes": 1266,
+    "total_nodes": 1268,
     "total_edges": 443,
     "domain_distribution": {
-      "D": 594,
+      "D": 595,
       "M": 1,
       "H": 344,
       "J": 44,
@@ -15,7 +15,7 @@
       "L": 36,
       "G": 1,
       "F": 79,
-      "B": 19,
+      "B": 20,
       "E": 3,
       "I": 28,
       "C": 1,
@@ -28223,6 +28223,50 @@
       ],
       "created_at": "2026-12-28T09:17:47.673Z",
       "updated_at": "2026-12-28T09:17:47.673Z"
+    },
+    "DOM-D-E1EEAD98": {
+      "id": "DOM-D-E1EEAD98",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "DataType::Null Column Dereference Panic in Output Renderers (BUG-ARROW-NULL-01)",
+      "summary": "The implementation assumed that all null values manifest with `.is_null(row) == true`. However, Arrow's type system includes a distinct top- -> Arrow array evaluation must verify `DataType::Null` before querying cell validity bitmasks or attempting scalar casts.",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://patrickdevivo-askgit/patrickdevivo-askgit-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-28T09:37:34.390Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (patrickdevivo-askgit)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-28T09:38:10.634Z",
+      "updated_at": "2026-12-28T09:38:10.634Z"
+    },
+    "DOM-B-F90AD610": {
+      "id": "DOM-B-F90AD610",
+      "domain": "B",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Transitive Dependency Supply-Chain CVE Mitigation via Upstream DuckDB Bump (BUG-SEC-DUCKDB-02)",
+      "summary": "Upstream `duckdb-rs` bundled crate configurations had historical dependencies on feature flags bringing in vulnerable crates for remote exte -> Even when libraries are used in an embedded, fully local context, default feature flags in intermediate C-FFI crates can silently bundle unn",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://patrickdevivo-askgit/patrickdevivo-askgit-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-28T09:37:34.390Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (patrickdevivo-askgit)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "B",
+        "Product Intelligence"
+      ],
+      "created_at": "2026-12-28T09:38:57.569Z",
+      "updated_at": "2026-12-28T09:38:57.569Z"
     }
   },
   "edges": [

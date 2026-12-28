@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261225-107F",
-    "timestamp": "2026-12-25T12:32:55.371Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "ed10079eff3f15d32d4f55941edae21ef3a88cea1dd581facc8c82a7de077f0c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261225-74R2",
     "timestamp": "2026-12-25T12:37:41.198Z",
     "repository": "beautifulrem/tdl-next",
@@ -7490,6 +7475,21 @@
     "repository": "Maatify/php-seo",
     "learningId": "learn-github-maatify-php-seo",
     "contentHash": "133097b8f936bb599a195e36920d4ddc6964faafb3742200fe2ed98dac72bc4c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-2XUD",
+    "timestamp": "2026-12-28T09:37:28.789Z",
+    "repository": "patrickdevivo/askgit",
+    "learningId": "learn-github-patrickdevivo-askgit",
+    "contentHash": "00c081ba2aa81f3cc310595f8f017bb97e1692f31b97d028117c781bb30efbf5",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
     "barriers": {

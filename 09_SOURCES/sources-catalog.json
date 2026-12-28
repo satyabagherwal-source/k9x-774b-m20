@@ -15233,10 +15233,10 @@
     "repository": "patrickdevivo/askgit",
     "platform": "github",
     "sourceUrl": "https://github.com/patrickdevivo/askgit",
-    "sourceVersion": "43086dff",
+    "sourceVersion": "cd0d10e7",
     "license": "MIT",
-    "contentHash": "7e886e37f9545cca502c8d4afd236ae7f629cbae2af4674f3700c25cc515d643",
-    "lastHarvestedAt": "2026-12-25T13:02:12.371Z",
+    "contentHash": "00c081ba2aa81f3cc310595f8f017bb97e1692f31b97d028117c781bb30efbf5",
+    "lastHarvestedAt": "2026-12-28T09:37:28.795Z",
     "learningId": "learn-github-patrickdevivo-askgit"
   },
   "hf-jesdga-mistral-5-nano-basalt": {

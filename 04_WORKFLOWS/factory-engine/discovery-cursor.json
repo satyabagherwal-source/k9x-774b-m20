@@ -1,15 +1,15 @@
 {
   "domains": {
     "ai-agents": {
-      "queryIndex": 0,
-      "page": 5
+      "queryIndex": 2,
+      "page": 8
     },
     "fullstack-ui": {
-      "queryIndex": 4,
-      "page": 3
+      "queryIndex": 3,
+      "page": 2
     },
     "high-perf-systems": {
-      "queryIndex": 5,
+      "queryIndex": 2,
       "page": 1
     },
     "huggingface-ai-models": {
@@ -17,30 +17,30 @@
       "page": 1
     },
     "mobile-cross-platform": {
-      "queryIndex": 0,
-      "page": 8
-    },
-    "devops-cloud-infrastructure": {
-      "queryIndex": 4,
-      "page": 4
-    },
-    "cybersecurity-defenses": {
       "queryIndex": 3,
       "page": 1
     },
-    "database-storage-engines": {
+    "devops-cloud-infrastructure": {
+      "queryIndex": 3,
+      "page": 1
+    },
+    "cybersecurity-defenses": {
       "queryIndex": 0,
+      "page": 2
+    },
+    "database-storage-engines": {
+      "queryIndex": 4,
       "page": 1
     },
     "cognitive-neuroscience-systems": {
-      "queryIndex": 0,
+      "queryIndex": 2,
       "page": 2
     }
   },
   "huggingFace": {
-    "sortIndex": 1,
+    "sortIndex": 2,
     "page": 1
   },
   "totalAutoDiscovered": 622,
-  "lastReplenishedAt": "2026-12-28T09:11:37.576Z"
+  "lastReplenishedAt": "2026-12-28T09:35:49.907Z"
 }
