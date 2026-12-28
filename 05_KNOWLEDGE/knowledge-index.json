@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-28T00:56:06.096Z",
+  "last_updated": "2026-12-28T01:12:50.089Z",
   "total_verified_learnings": 9429,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41780,
+  "total_items": 41783,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112071,9 +112071,9 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "f2be074c37af72d0463d62b903691d164a59fbe91d0177cd39d0652e1f2b45d2",
+      "content_hash": "11a53e944dcc9e1a27b47dd42c97596bcd142c6083de46497b4f16ce1f6d391e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-27T22:25:40.567Z"
+      "persisted_at": "2026-12-28T01:12:49.148Z"
     },
     "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona",
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "21e7adbb8ceda14c728f43a5b9bf159d2a9ed890277d39193666225bf12c2ed7",
+      "content_hash": "062a00618ed4397f5906ace9075fde6291d82d9a729429c2ecde946c4d2026ea",
       "domain_letter": "H",
-      "persisted_at": "2026-12-27T22:25:40.999Z"
+      "persisted_at": "2026-12-28T01:12:49.658Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "f7b6d5f9d4d5a8586dcde6bf24cc7bd6198de7fc18902003bb36c5daea35af78",
+      "content_hash": "86b41bf2db342b69fe704d6c459bb86bc085ea303b24f671f5f402421f2f94ce",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T22:25:41.431Z"
+      "persisted_at": "2026-12-28T01:12:50.089Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -244381,8 +244381,8 @@
       "slug": "biomejs-biome",
       "platform": "github",
       "source_url": "https://github.com/biomejs/biome",
-      "source_version": "1d7f6a4f",
-      "content_hash": "10914994e1ddce59a1a2d5883cede059622fe956e87b37a0e32122d8c4eb99b3",
+      "source_version": "9d400611",
+      "content_hash": "16233b2c4c2ed27ab2f6ea881075203cab00501846df8355f489d9cf4a3da5e0",
       "dossier_path": "07_PROJECT_LEARNING/biomejs-biome-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/biomejs-biome-learnings.md",
       "promoted_rules": [
@@ -244545,6 +244545,11 @@
           "number": 15851,
           "title": "refine matching and fixes in useNullishCoalescing",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16215,
+          "title": "don't accept extends entries with quotes, and add security policy",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -244552,7 +244557,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T03:04:19.418Z",
+      "verified_at": "2026-12-28T01:12:34.561Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244594,10 +244599,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-biomejs-biome-architecture-intelligence-biomejs-biome-core-invariants.md",
       "title": "Architecture Intelligence: biomejs/biome Core Invariants",
       "repository": "biomejs/biome",
-      "source_version": "4f46ea94",
-      "content_hash": "48754c5d29196b3459f9ee7e679520f8f81b69ee25c846cb5fe35f952e8c8eac",
+      "source_version": "9d400611",
+      "content_hash": "63d09c24149d69edaa85243d0794ae64451618438411dba8720a3f99876a031d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T14:33:17.167Z"
+      "persisted_at": "2026-12-28T01:12:36.122Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-biomejs-biome": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-biomejs-biome",
@@ -244606,10 +244611,10 @@
       "relative_path": "08_VERIFICATION/biomejs-biome-verification-protocol-empirical-defect-shield-for-biomejs-biome.md",
       "title": "Verification Protocol: Empirical Defect Shield for biomejs/biome",
       "repository": "biomejs/biome",
-      "source_version": "1d7f6a4f",
-      "content_hash": "c21eeebaa155823a49e7e7c0eeb2d0f03ff981f7dc50dbb9c8f81190aae2b4ff",
+      "source_version": "9d400611",
+      "content_hash": "998cff3a49fafb2bc9cd5cea2a9ecaaaa680a3976b049fc6d8002cad48082113",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T03:04:21.664Z"
+      "persisted_at": "2026-12-28T01:12:36.692Z"
     },
     "rule-8497": {
       "learning_id": "rule-8497",
@@ -244870,9 +244875,9 @@
       "title": "Architecture Intelligence: biomejs-biome-learnings Core Invariants",
       "repository": "biomejs-biome-learnings",
       "source_version": "HEAD",
-      "content_hash": "13a1829e1e23ad572ceb84d2f1fef4c10f5e03576ac0bde6b6424c8c0566df49",
+      "content_hash": "123c4279b7ac321b4304720588279d7a9ee4020efc4d0b37ad21affc92410fdc",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T14:33:28.937Z"
+      "persisted_at": "2026-12-28T01:12:44.382Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-biomejs-biome-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-biomejs-biome-learnings",
@@ -244882,9 +244887,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for biomejs-biome-learnings",
       "repository": "biomejs-biome-learnings",
       "source_version": "HEAD",
-      "content_hash": "8bbcedf9f166a4eb9c0948fa98eb6e72b94dd218246c0610596ba78a16849746",
+      "content_hash": "d91f575ee083daf891ff9ab43821f136215862d50cab645e0220976d1a354fe7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T03:04:33.393Z"
+      "persisted_at": "2026-12-28T01:12:44.880Z"
     },
     "candidate_directive-deps-bump-aiohttp": {
       "item_id": "candidate_directive-deps-bump-aiohttp",
@@ -256294,7 +256299,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
       "source_version": "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf",
-      "content_hash": "344baded185873f7b15d4d6c522735eb0b3784a433f83bf77fbdae59a170edb2",
+      "content_hash": "cebf0ef3977af73b9d258c7b29c4ac635e2f7065096b43558814b4b879f1fb64",
       "dossier_path": "07_PROJECT_LEARNING/hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings.md",
       "promoted_rules": [
@@ -256314,7 +256319,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T01:20:22.970Z",
+      "verified_at": "2026-12-28T01:12:29.928Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -256331,9 +256336,9 @@
       "title": "Research & Knowledge Intelligence: AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF Core Invariants",
       "repository": "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
       "source_version": "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf",
-      "content_hash": "649a294fbbd948ecdc3684bf5958bb91a702b57ed65a7e71653bb804afc5a009",
+      "content_hash": "35e61c993cb5a7518cda29db8b139d2a79324ba4ac9aa70fd6d459bb2872413c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T01:20:23.793Z"
+      "persisted_at": "2026-12-28T01:12:31.136Z"
     },
     "learn-github-sharkdp-fd": {
       "learning_id": "learn-github-sharkdp-fd",
@@ -256634,9 +256639,9 @@
       "title": "Research & Knowledge Intelligence: hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings Core Invariants",
       "repository": "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "81f1428f7155a31a33ac8ad8575d1b18b3a656204f74f7e1aff5a9cd73676e91",
+      "content_hash": "374348c533615a18ff1e41164978f287ecbe80614c9910848e4b5becb56c0d24",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T01:20:40.925Z"
+      "persisted_at": "2026-12-28T01:12:45.991Z"
     },
     "candidate_directive-build-update-gradle-wrapper-to-9-9-1": {
       "item_id": "candidate_directive-build-update-gradle-wrapper-to-9-9-1",
@@ -588047,13 +588052,13 @@
       "item_id": "candidate_directive-daemon-build-watcher-index-requests-from-file-changes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-2ZF4-daemon-build-watcher-index-requests-from-file-changes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-1XHO-daemon-build-watcher-index-requests-from-file-changes.md",
       "title": "daemon): build watcher index requests from file changes",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "8dcee922edc747a43b0505f5b1abd99caa4d79f006c0b849d53589d8a81fdb33",
+      "content_hash": "17a29fca4a0fdf6c655d1b8c452c063e47a3266cf74648de8316a38c2950c26f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-27T22:25:40.049Z"
+      "persisted_at": "2026-12-28T01:12:48.589Z"
     },
     "candidate_directive-deps-require-volcengine-python-sdk-5-0-65-for-ark": {
       "item_id": "candidate_directive-deps-require-volcengine-python-sdk-5-0-65-for-ark",
@@ -588846,6 +588851,44 @@
       "content_hash": "9f2a2964110b7c14833ebb7b358d5b0c69c0a6abc573f214908f863784987f71",
       "domain_letter": "G",
       "persisted_at": "2026-12-28T00:56:02.207Z"
+    },
+    "rule-16215": {
+      "learning_id": "rule-16215",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16215,
+      "title": "don't accept extends entries with quotes, and add security policy",
+      "source_url": "https://github.com/biomejs/biome",
+      "source_version": "9d400611",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T01:12:34.561Z"
+    },
+    "candidate_directive-don-t-accept-extends-entries-with-quotes-and-add-security-policy": {
+      "item_id": "candidate_directive-don-t-accept-extends-entries-with-quotes-and-add-security-policy",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1NI4-don-t-accept-extends-entries-with-quotes-and-add-security-policy.md",
+      "title": "don't accept extends entries with quotes, and add security policy",
+      "repository": "biomejs/biome",
+      "source_version": "9d400611",
+      "content_hash": "7f2676dfd9de13052ab0359b1d9f50fd9abd33065a0e1310da4d9130b82a4ad6",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-28T01:12:35.645Z"
+    },
+    "candidate_directive-migrate-don-t-accept-extends-entries-with-quotes-and-add-security-policy": {
+      "item_id": "candidate_directive-migrate-don-t-accept-extends-entries-with-quotes-and-add-security-policy",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1TTZ-migrate-don-t-accept-extends-entries-with-quotes-and-add-security-policy.md",
+      "title": "migrate): don't accept extends entries with quotes, and add security policy",
+      "repository": "biomejs-biome-learnings",
+      "source_version": "HEAD",
+      "content_hash": "751f7ade3e30f7b1ebf8d7ccd359298feff7df8ba5012e5c2ad88b20e22e0267",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-28T01:12:43.848Z"
     }
   },
   "ai-builder-brain": {

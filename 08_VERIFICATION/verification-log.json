@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261225-4VVB",
-    "timestamp": "2026-12-25T03:16:04.055Z",
-    "repository": "fishaudio/drama-3",
-    "learningId": "learn-huggingface-fishaudio-drama-3",
-    "contentHash": "a3389f9e4f1bc5dea3b783d2f1c6e1c5c4053fac5e6026e3a1bc273b020283cc",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261225-4YRB",
-    "timestamp": "2026-12-25T03:16:07.799Z",
-    "repository": "oxc-project/oxc",
-    "learningId": "learn-github-oxc-project-oxc",
-    "contentHash": "337235412fe93ac06a9a5c5ef120a36a7b99f577f38a62d96af2028c0fe47412",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261225-51ZQ",
     "timestamp": "2026-12-25T03:16:11.990Z",
     "repository": "thaw-app/Thaw",
@@ -7490,6 +7460,36 @@
     "repository": "codewhale-hq/Codewhale",
     "learningId": "learn-github-codewhale-hq-codewhale",
     "contentHash": "3032e38bc2931dce0de4bb430f501bf04e99d101c785d2134a9591e412bd1056",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-1JJH",
+    "timestamp": "2026-12-28T01:12:30.510Z",
+    "repository": "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
+    "learningId": "learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf",
+    "contentHash": "cebf0ef3977af73b9d258c7b29c4ac635e2f7065096b43558814b4b879f1fb64",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-1N47",
+    "timestamp": "2026-12-28T01:12:35.143Z",
+    "repository": "biomejs/biome",
+    "learningId": "learn-github-biomejs-biome",
+    "contentHash": "16233b2c4c2ed27ab2f6ea881075203cab00501846df8355f489d9cf4a3da5e0",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

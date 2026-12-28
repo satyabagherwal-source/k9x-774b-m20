@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T14:33:28.517Z",
+  "timestamp": "2026-12-28T01:12:43.600Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-biomejs-biome-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [biomejs-biome-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T14:33:28.517Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-28T01:12:43.600Z`  
 > **Learning ID**: `LEARN-EVO-biomejs-biome-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 74%
+- **Secondary Corroborating Domains**: F (Design Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from biomejs-biome-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/biomejs-biome-learnings.md`  
 > **Source**: github ([https://github.com/biomejs/biome](https://github.com/biomejs/biome))  
-> **Source Version**: `4f46ea94`  
+> **Source Version**: `9d400611`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T14:33:15.105Z  
+> **Timestamp**: 2026-12-28T01:12:32.748Z  
 > **Learning ID**: `learn-github-biomejs-biome`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/biomejs-biome-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/biomejs/biome](https://github.com/biomejs/biome))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T14:33:15.100Z  
+> **Harvest Timestamp**: 2026-12-28T01:12:32.742Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A toolchain for web projects, aimed to provide functionalities to maintain them. Biome offers formatter and linter, usable via CLI and LSP.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 26386 stars
+- **Stars / Engagement**: 26585 stars
 
 ---
 
@@ -925,14 +925,11 @@ impl FormatNodeRule<CssContainerScrollStateInParens> for FormatCssContainerScrol
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #13765** (2026-12-17): **Removes required Flow comment style parenthesis to type the result of (type || null)**
-  *Symptoms*: ``` (value || null) /*:: as string | null */; ``` is different to (this types null as type string or null): ``` return value || null /*:: as string | null */; ```  ### Environment information  <details>  ```bash  CLI:   Version:                      2.6.11   Color support:                true  Platform:   CPU Architecture:             x86_64   OS:                           linux  Environment:   BIOME_DISTRIBUTION:                npm   BIOME_LOG_FILE:                    unset   BIOME_LOG_PATH:                    unset   BIOME_LOG_PREFIX_NAME:             unset   BIOME_LOG_LEVEL:                   unset   BIOME_LOG_KIND:                    unset   BIOME_CONFIG_PATH:                 unset   BIOME_THREADS:                     unset   BIOME_WATCHER_KIND:                unset   BIOME_WATCHER_POLLING_INTERVAL:    unset   BIOME_BINARY:                      unset   RUST_BACKTRACE:                    unset   NO_COLOR:                     unset   TERM:                         xterm-256color   JS_RUNTIME_VERSION:           v24.22.3   JS_RUNTIME_NAME:              node   NODE_PACKAGE_MANAGER:         npm/11.19.1  Biome Configuration:   Status:                       Loaded successfully.   Path:                         biome.json   Formatter enabled:            true   Linter enabled:               true   Assist enabled:               true   VCS enabled:                  false   HTML full support enabled:    unset  Formatter:   Format with errors:           unset   Indent style:             
+- **Issue #13888** (2026-12-27): **editorconfig::convert_glob overflows isize on {start..isize::MAX}**
+  *Symptoms*: ### Summary In `crates/biome_glob/src/editorconfig.rs:321-334` (at `9d40061188820ff128565f6cddddd88249a17b51`), `convert_glob` constructs `range: start..(end + 1)` using unchecked addition on `isize`. For `{0..9223372036854775807}` (`isize::MAX`), `end + 1` panics with integer overflow in debug builds (and wraps to `isize::MIN`, producing an empty range, in release builds). Using `RangeInclusive<isize>` (`start..=end`) avoids the overflow entirely.  ### Affected Code `crates/biome_glob/src/editorconfig.rs:331-334`: ```rust changes.push(StrOp::ConvertNumericRange {     indexes: (alternation_start + 1)..(i),     range: start..(end + 1), }); ```  ### Reproduction Command: `rustc +1.88.0-x86_64-pc-windows-msvc biome_repro.rs -o biome_repro.exe && ./biome_repro.exe`  Actual output: ```text thread 'main' panicked at biome_repro.rs:7:25: attempt to add with overflow ```  ### Suggested Fix Change `StrOp::ConvertNumericRange::range` from `std::ops::Range<isize>` to `std::ops::RangeInclusive<isize>` (`start..=end`) so `isize::MAX` does not overflow. 
 
-- **Issue #13759** (2026-12-15): **ci: fix release job failing on main**
-  *Symptoms*: ## Summary see: https://github.com/changesets/format/issues/56  cc @Netail  implemented by GPT-6.3-Astra  ## Test Plan snapshots  ## Docs
-  **Post-Mortem & Fix Analysis**:
-  > ### ⚠️ No Changeset found  Latest commit: d048eb81dd173defe83b9119360e14fefbab4fb6  Merging this PR will not cause a version bump for any packages. If these changes should not result in a new version, you're good to go. **If these changes should result in a version bump, you need to add a changeset.**  <details><summary>This PR includes no changesets</summary>    When changesets are added to this PR, you'll see the packages that this PR includes changesets for and the associated semver types  </details>  [Click here to learn what changesets are, and how to add one](https://changesets.dev/faq).  [Click here if you're a maintainer who wants to add a changeset to this PR](https://github.com/biomejs/biome/new/dyc3/fix-failing-biome-ci-job-on-main-thr_tg67ib4ifq?filename=.changeset/puny-otters-pump.md&value=---%0A%0A---%0A%0Aci%3A%20fix%20release%20job%20failing%20on%20main%0A)  
-  > Yup, sadly a known bug :( Already in the loop here https://github.com/changesets/format/pull/57, requires https://github.com/made-in-common/package-manager-detector/pull/98 to prevent a supply chain attack
+- **Issue #13872** (2026-12-27): **fix(type_info): keep getter signature function types non-optional**
+  *Symptoms*: ## Summary  Fixes #13706.  Biome was missing unawaited promises behind getter signatures because it was treating them as optional. Have removed the optional wrapper on one line in local_inference.rs. Have added tests and a patch changeset.  AI disclosure: Used an AI to locate the bug, write the tests and changes.   I ran checks locally myself and reviewed the diff before opening.  ## Test Plan - cargo test -p biome_js_analyze --test spec_tests no_floating_promises (98 passed) - cargo test -p biome_js_type_info (139 passed)  - cargo fmt -p biome_js_type_info -- --check - cargo clippy -p biome_js_type_info --lib --no-deps -- -D warnings  ## Docs No doc changes needed, patch changeset added
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -949,274 +946,622 @@ impl FormatNodeRule<CssContainerScrollStateInParens> for FormatCssContainerScrol
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4f46ea94` (2026-12-16)
-**Commit Message**: feat: add useGithubActionsWorkflowName (#13255)
+### Incident Patch 1: `5eebad47` (2026-12-25)
+**Commit Message**: fix(migrate): don't accept extends entries with quotes, and add security policy (#13857)
 
-**File**: `.changeset/add-use-github-actions-workflow-name-rule.md` (added, +13/-0)
+**File**: `.changeset/quoted-migrate-specifiers.md` (added, +5/-0)
 ```diff
-@@ -0,0 +1,13 @@
+@@ -0,0 +1,5 @@
 +---
 +"@biomejs/biome": patch
 +---
 +
-+Added the nursery rule [`useGithubActionsWorkflowName`](https://biomejs.dev/linter/rules/use-github-actions-workflow-name/), which requires GitHub Actions workflows to have a non-empty top-level `name`.
++Fixed `biome migrate eslint` and `biome migrate stylelint` failing to load `extends` entries that contain a single quote. Biome now passes these entries to Node.js as data instead of evaluating them as JavaScript.
+```
+
+**File**: `SECURITY.md` (added, +46/-0)
+```diff
+@@ -0,0 +1,46 @@
++# Security Policy
 +
-+```yaml
-+# The workflow missing a top-level "name" key.
-+on: push
-+jobs:
-+  build:
-+    runs-on: ubuntu-latest
++## Supported versions
++
++Security fixes are released in the latest stable version of `@biomejs/biome`. Check that you can reproduce the issue with that version before you report it.
++
++## Reporting a vulnerability
++
++Report vulnerabilities privately through [GitHub Security Advisories](https://github.com/biomejs/biome/security/advisories/new). Don't open a public issue, discussion, or pull request for them.
++
++**Reports must come from real-world cases.** Show how the problem affects someone in realistic use of Biome. We don't accept reports that are based only on analysis of the codebase.
++
++Include:
++
++- the output of `biome rage`, after you check it for information that you don't want to share;
++- the smallest configuration, source files, and command that reproduce the issue;
++- who the attacker is, what they control, and what they gain that they couldn't already do.
++
++If you used AI assistance, say so, and reproduce the issue yourself before you submit it.
++
++Biome is maintained by volunteers, so we can't commit to a response time.
++
++## Threat model
++
++Biome is a developer tool that runs with the permissions of the user who invokes it. **Biome trusts the project it runs on, including its configuration files, plugins, and dependencies.** If you don't trust a project, run Biome on it in a sandbox, without access to secrets.
++
++Biome may use Node.js for limited code execution, such as `biome migrate`.
++
++## Out of scope
++
++We don't treat the following as vulnerabilities:
++
++- Code execution, file reads, or file writes that require control over the project's configuration, plugins, dependencies, or symbolic links.
++- Crashes, hangs, or excessive memory use caused by a source file or configuration file.
++- Lint rules that miss a problem, including rules in the `security` group. Lint rules help find mistakes, and they aren't a security boundary.
++- Antivirus detections without evidence that a published artifact was tampered with.
++
++If you think that one of these is a bug, report it in a [public issue](https://github.com/biomejs/biome/issues/new/choose).
++
++## In scope
++
++Examples of reports that we want to receive privately:
++
++- A compromised release artifact, npm package, or crate published by Biome.
++- A weakness in this repository's GitHub Actions workflows that exposes secrets or write access to untrusted contributors.
++- A way for someone who doesn't control the project, such as a remote website, to execute code or access files through Biome.
+```
+
+**File**: `crates/biome_cli/src/execute/migrate/node.rs` (modified, +8/-5)
+```diff
+@@ -8,12 +8,15 @@ use crate::{CliDiagnostic, diagnostics::MigrationDiagnostic};
+ /// A default export that is a promise, or any object with a `then` method, is awaited.
+ /// Cyclic references are replaced with `null`.
+ pub(crate) fn load_config(specifier: &str) -> Result<Resolution, CliDiagnostic> {
++    // The scripts read `specifier` from `process.argv` because interpolating it
++    // would let a quote in the specifier end the string literal.
+     let content_output = Command::new("node")
+         .env("NODE_NO_WARNINGS", "1")
+         .arg("--eval")
+         .arg(format!(
+-            "{STRINGIFY_FUNCTION} import('{specifier}').then((c) => c.default).then((c) => console.log(stringify(c)))"
++            "{STRINGIFY_FUNCTION} import(process.argv[1]).then((c) => c.default).then((c) => console.log(stringify(c)))"
+         ))
++        .args(["--", specifier])
+         .output();
+     match content_output {
+         Err(_) => {
+@@ -25,9 +28,8 @@ pub(crate) fn load_config(specifier: &str) -> Result<Resolution, CliDiagnostic>
+             let path_output = Command::new("node")
+                 .env("NODE_NO_WARNINGS", "1")
+                 .arg("--print")
+-                .arg(format!(
+-                    "require.resolve('{specifier}')"
+-                ))
++                .arg("require.resolve(process.argv[1])")
++                .args(["--", specifier])
+                 .output();
+             let resolved_path = path_output.ok().map_or(String::new(), |path_output| String::from_utf8_lossy(&path_output.stdout).trim().to_string());
+             if !output.stderr.is_empty() {
+@@ -36,8 +38,9 @@ pub(crate) fn load_config(specifier: &str) -> Result<Resolution, CliDiagnostic>
+                     .env("NODE_NO_WARNINGS", "1")
+                     .arg("--eval")
+                     .arg(format!(
+-                        "{STRINGIFY_FUNCTION} {PROMISED_DEFAULT_FUNCTION} Promise.resolve(promisedDefault(require('{specifier}'))).then((c) => console.log(stringify(c)))"
++                        "{STRINGIFY_FUNCTION} {PROMISED_DEFAULT_FUNCTION} Promise.resolve(promisedDefault(require(process.argv[1]))).then((c) => console.log(stringify(c)))"
+                     ))
++                    .args(["--", specifier])
+                     .output();
+                 if let Ok(output2) = output2
+                     && output2.stderr.is_empty() {
+```
+
+---
+
+### Incident Patch 2: `9d400611` (2026-12-27)
+**Commit Message**: fix(daemon): start a single server on Windows (#13871)
+
+**File**: `.changeset/cold-impalas-behave.md` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++---
++"@biomejs/biome": patch
++---
++
++Fixed an issue on Windows where Biome started several `biome.exe` server processes when the first one was slow to start. Biome now starts one and waits for it.
+```
+
+**File**: `crates/biome_cli/Cargo.toml` (modified, +1/-0)
+```diff
+@@ -119,6 +119,7 @@ tokio = { workspace = true, features = ["process"] }
+ # Not used directly; pins the allocator version pulled in by mimalloc.
+ libmimalloc-sys = { workspace = true }
+ mimalloc        = { workspace = true }
++tokio           = { workspace = true, features = ["process"] }
+ 
+ [lints]
+ workspace = true
+```
+
+**File**: `crates/biome_cli/src/service/windows.rs` (modified, +32/-20)
+```diff
+@@ -8,16 +8,15 @@ use std::{
+     fs::read_dir,
+     io::{self, ErrorKind},
+     mem::swap,
+-    os::windows::process::CommandExt,
+     pin::Pin,
+-    process::Command,
+     sync::Arc,
+     task::{Context, Poll},
+     time::Duration,
+ };
+ use tokio::{
+     io::{AsyncRead, AsyncWrite, ReadBuf},
+     net::windows::named_pipe::{ClientOptions, NamedPipeClient, NamedPipeServer, ServerOptions},
++    process::{Child, Command},
+     time,
+ };
+ use tracing::Instrument;
+@@ -72,7 +71,7 @@ fn spawn_daemon(
+     stop_on_disconnect: bool,
+     watcher_options: WatcherOptions,
+     log_options: LogOptions,
+-) -> io::Result<()> {
++) -> io::Result<Child> {
+     let binary = env::current_exe()?;
+ 
+     let mut cmd = Command::new(binary);
+@@ -97,9 +96,7 @@ fn spawn_daemon(
+ 
+     cmd.creation_flags(CREATE_NEW_PROCESS_GROUP);
+ 
+-    cmd.spawn()?;
+-
+-    Ok(())
++    cmd.spawn()
+ }
+ 
+ /// Open a connection to the daemon server process, returning [None] if the
+@@ -191,25 +188,40 @@ pub(crate) async fn ensure_daemon(
+     watcher_options: WatcherOptions,
+     log_options: LogOptions,
+ ) -> io::Result<bool> {
+-    let mut did_spawn = false;
++    let mut current_child: Option<Child> = None;
+ 
+     loop {
+-        match open_socket().await {
+-            Ok(Some(_)) => break,
+-            Ok(None) => {
+-                spawn_daemon(
+-                    stop_on_disconnect,
+-                    watcher_options.clone(),
+-                    log_options.clone(),
+-                )?;
+-                did_spawn = true;
+-                time::sleep(Duration::from_millis(50)).await;
++        if open_socket().await?.is_some() {
++            return Ok(current_child.is_some());
++        }
++
++        // Start a single server, then wait for its pipe. Starting can take
++        // longer than one round of this loop.
++        let Some(child) = &mut current_child else {
++            current_child = Some(spawn_daemon(
++                stop_on_disconnect,
++                watcher_options.clone(),
++                log_options.clone(),
++            )?);
++            continue;
++        };
++
++        tokio::select! {
++            status = child.wait() => {
++                let status = status?;
++                // Our server exits when one started by another client got the
++                // pipe first. That one is as good as ours.
++                if open_socket().await?.is_some() {
++                    return Ok(true);
++                }
++                return Err(io::Error::new(
++                    ErrorKind::ConnectionReset,
++                    format!("the server process exited before the connection could be established ({status})"),
++                ));
+             }
+-            Err(err) => return Err(err),
++            () = time::sleep(Duration::from_millis(50)) => {}
+         }
+     }
+-
+-    Ok(did_spawn)
+ }
+ 
+ /// Ensure the server daemon is running and ready to receive connections and
+```
+
+---
+
+### Incident Patch 3: `f809dd68` (2026-12-27)
+**Commit Message**: fix(lint/js): preserve class separators in useTailwindSortedClasses concatenations (#13758)
+
+**File**: `.changeset/fruity-steaks-call.md` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++---
++"@biomejs/biome": patch
++---
++
++Fixed [#13751](https://github.com/biomejs/biome/issues/13751) where the [`useTailwindSortedClasses`](https://biomejs.dev/linter/rules/use-tailwind-sorted-classes/) fix removed spaces between class names in strings joined with `+`. For example, it now sorts `"px-2 p-4 " + className` to `"p-4 px-2 " + className`.
+```
+
+**File**: `crates/biome_js_analyze/src/lint/nursery/use_tailwind_sorted_classes/sort.rs` (modified, +23/-22)
+```diff
+@@ -5,7 +5,7 @@ use biome_tailwind_logic::tailwind_v4::TailwindDesignSystem;
+ use biome_tailwind_logic::use_tailwind_sorted_classes::sort_class_list;
+ use biome_tailwind_parser::parse_tailwind_with_options;
+ 
+-use crate::tailwind::AnyTailwindClassString;
++use crate::tailwind::{AnyTailwindClassString, concatenated_edges};
+ 
+ /// Sorts the classes of the queried class string. Returns `None` when the
+ /// classes can't be parsed.
+@@ -15,14 +15,14 @@ pub(crate) fn sort_classes(
+     template_literal_space_context: Option<&TemplateLiteralSpaceContext>,
+     design: &TailwindDesignSystem,
+ ) -> Option<String> {
+-    let (ignore_prefix, ignore_postfix) =
+-        template_literal_space_context.map_or((false, false), |ctx| ctx.get_ignore_flags());
++    let template = template_literal_space_context.copied().unwrap_or_default();
++    let (ignore_prefix, ignore_postfix) = template.get_ignore_flags();
+ 
+     let mut result = if ignore_prefix || ignore_postfix {
+         // A class glued to an interpolation can be a fragment, such as `bg-` in
+         // `` `bg-${color}` ``, so it stays in place and only the classes between
+         // the glued ones are parsed and sorted.
+-        let mut classes = class_name.split_whitespace();
++        let mut classes = class_name.split_ascii_whitespace();
+         let prefix = if ignore_prefix { classes.next() } else { None };
+         let postfix = if ignore_postfix {
+             classes.next_back()
+@@ -52,26 +52,36 @@ pub(crate) fn sort_classes(
+         sort_class_list(&query.tailwind_root(), design)
+     };
+ 
+-    // Edge space handling for template literals only
+-    if let Some(ctx) = template_literal_space_context {
+-        if ctx.keep_leading() {
++    // A space next to another operand or interpolation can separate two classes.
++    let (leading_space, trailing_space) = edge_whitespace(class_name);
++    if !result.is_empty() && (leading_space || trailing_space) {
++        let (leading, trailing) = concatenated_edges(query.node());
++        if leading_space && (leading || template.prefix_is_var) {
+             result.insert(0, ' ');
+         }
+-        if ctx.keep_trailing() {
++        if trailing_space && (trailing || template.postfix_is_var) {
+             result.push(' ');
+         }
+     }
+ 
+     Some(result)
+ }
+ 
++fn edge_whitespace(value: &str) -> (bool, bool) {
++    let bytes = value.as_bytes();
++    (
++        bytes.first().is_some_and(u8::is_ascii_whitespace),
++        bytes.last().is_some_and(u8::is_ascii_whitespace),
++    )
++}
++
+ // Get the range of the class name to be sorted.
+ pub fn get_sort_class_name_range(
+     class_name: &TokenText,
+     range: &TextRange,
+     template_literal_space_context: &Option<TemplateLiteralSpaceContext>,
+ ) -> Option<TextRange> {
+-    let mut class_iter = class_name.split_whitespace();
++    let mut class_iter = class_name.split_ascii_whitespace();
+     let first_class_len = class_iter.next().map_or(0, |s| s.len()) as u32;
+     let last_class_len = class_iter.next_back().map_or(0, |s| s.len()) as u32;
+ 
+@@ -103,7 +113,7 @@ impl TemplateLiteralSpaceContext {
+     pub(crate) fn from_chunk(chunk: &JsTemplateChunkElement) -> Option<Self> {
+         let token = chunk.template_chunk_token().ok()?;
+         let value = token.text_trimmed();
+-        if value.trim().is_empty() {
++        if value.trim_ascii().is_empty() {
+             return None;
+         }
+ 
+@@ -115,11 +125,12 @@ impl TemplateLiteralSpaceContext {
+             .next_sibling()
+             .is_some_and(|s| JsTemplateElement::can_cast(s.kind()));
+ 
++        let (leading_space, trailing_space) = edge_whitespace(value);
+         Some(Self {
+             prefix_is_var,
+             postfix_is_var,
+-            leading_space: value.starts_with(' '),
+-            trailing_space: value.ends_with(' '),
++            leading_space,
++            trailing_space,
+         })
+     }
+ 
+@@ -133,16 +144,6 @@ impl TemplateLiteralSpaceContext {
+     pub(crate) fn ignore_postfix(&self) -> bool {
+         self.postfix_is_var && !self.trailing_space
+     }
+-    /// Preserve leading space to maintain variable boundary: `${var} p-2 m-4`
+-    #[inline]
+-    pub(crate) fn keep_leading(&self) -> bool {
+-        self.prefix_is_var && self.leading_space
+-    }
+-    /// Preserve trailing space to maintain variable boundary: `p-2 m-4 ${var}`
+-    #[inline]
+-    pub(crate) fn keep_trailing(&self) -> bool {
+-        self.postfix_is_var && self.trailing_space
+-    }
+ 
+     /// Returns (ignore_prefix, ignore_postfix) for sorting
+     #[inline]
+```
+
+**File**: `crates/biome_js_analyze/src/tailwind.rs` (modified, +11/-4)
+```diff
+@@ -5,9 +5,11 @@ use biome_js_factory::make::{
+     js_string_literal_single_quotes, js_template_chunk, js_template_chunk_element, jsx_string,
+ };
+ use biome_js_syntax::{
+-    JsBinaryExpression, JsConditionalExpression, JsLanguage, JsLogicalExpression,
+-    JsParenthesizedExpression, JsSyntaxKind, JsTemplateElement, JsTemplateElementList,
++    JsAssignmentExpression, JsAssignmentOperator, JsAwaitExpression, JsBinaryExpression,
++    JsConditionalExpression, JsLanguage, JsLogicalExpression, JsParenthesizedExpression,
++    JsSequenceExpression, JsSyntaxKind, JsTemplateElement, JsTemplateElementList,
+     JsTemplateExpression, TsAsExpression, TsNonNullAssertionExpression, TsSatisfiesExpression,
++    TsTypeAssertionExpression,
+ };
+ use biome_rowan::{AstNode, BatchMutation, SyntaxKindSet, TextRange, TextSize};
+ 
+@@ -73,7 +75,7 @@ pub(crate) fn apply_fixed_class_string(
+ }
+ 
+ /// Returns whether the start and the end of `node` touch other text of the
+-/// same class string: another operand of a `+` expression, or the chunks around
++/// same class string through `+`, `+=`, or the chunks around
+ /// a template substitution. Both do for `"b"` in `a + "b" + c`.
+ pub(crate) fn concatenated_edges(node: &AnyTailwindClassString) -> (bool, bool) {
+     let mut leading = false;
+@@ -86,6 +88,8 @@ pub(crate) fn concatenated_edges(node: &AnyTailwindClassString) -> (bool, bool)
+             } else {
+                 leading = true;
+             }
++        } else if let Some(assignment) = JsAssignmentExpression::cast_ref(&ancestor) {
++            leading |= assignment.operator().ok() == Some(JsAssignmentOperator::AddAssign);
+         } else if JsTemplateElement::can_cast(ancestor.kind()) {
+             return (true, true);
+         } else if !CONCATENATION_WRAPPER_KINDS.matches(ancestor.kind()) {
+@@ -99,13 +103,16 @@ pub(crate) fn concatenated_edges(node: &AnyTailwindClassString) -> (bool, bool)
+ /// The nodes a class string can sit in while still being an operand of an outer
+ /// `+` expression.
+ const CONCATENATION_WRAPPER_KINDS: SyntaxKindSet<JsLanguage> = JsParenthesizedExpression::KIND_SET
++    .union(JsAwaitExpression::KIND_SET)
+     .union(JsConditionalExpression::KIND_SET)
+     .union(JsLogicalExpression::KIND_SET)
++    .union(JsSequenceExpression::KIND_SET)
+     .union(JsTemplateExpression::KIND_SET)
+     .union(JsTemplateElementList::KIND_SET)
+     .union(TsAsExpression::KIND_SET)
+     .union(TsSatisfiesExpression::KIND_SET)
+-    .union(TsNonNullAssertionExpression::KIND_SET);
++    .union(TsNonNullAssertionExpression::KIND_SET)
++    .union(TsTypeAssertionExpression::KIND_SET);
+ 
+ fn inner_text_start(node: &AnyTailwindClassString) -> Option<TextSize> {
+     match node {
+```
+
+**File**: `crates/biome_js_analyze/tests/specs/nursery/useTailwindSortedClasses/concatenation_invalid.jsx` (added, +8/-0)
+```diff
+@@ -0,0 +1,8 @@
++// should generate diagnostics
++<>
++  <button className={" px-2 p-4 " + myVar} />
++  <button className={myVar + " px-2 p-4"} />
++  <button className={before + " px-2 p-4 " + after} />
++  <button className={before + `  px-2 p-4
++${after}`} />
++</>
+```
+
+**File**: `crates/biome_js_analyze/tests/specs/nursery/useTailwindSortedClasses/concatenation_invalid.jsx.snap` (added, +132/-0)
+```diff
+@@ -0,0 +1,132 @@
++---
++source: crates/biome_js_analyze/tests/spec_tests.rs
++expression: concatenation_invalid.jsx
++---
++# Input
++```jsx
++// should generate diagnostics
++<>
++  <button className={" px-2 p-4 " + myVar} />
++  <button className={myVar + " px-2 p-4"} />
++  <button className={before + " px-2 p-4 " + after} />
++  <button className={before + `  px-2 p-4
++${after}`} />
++</>
++
++```
++
++# Diagnostics
++```
++concatenation_invalid.jsx:3:22 lint/nursery/useTailwindSortedClasses  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━
++
++  i These CSS classes should be sorted.
++  
++    1 │ // should generate diagnostics
++    2 │ <>
++  > 3 │   <button className={" px-2 p-4 " + myVar} />
++      │                      ^^^^^^^^^^^^
++    4 │   <button className={myVar + " px-2 p-4"} />
++    5 │   <button className={before + " px-2 p-4 " + after} />
++  
++  i A consistent class order makes class lists easier to read and keeps changes to them small.
++  
++  i This rule belongs to the nursery group, which means it is not yet stable and may change in the future. Visit https://biomejs.dev/linter/#nursery for more information.
++  
++  i Unsafe fix: Sort the classes.
++  
++    1 1 │   // should generate diagnostics
++    2 2 │   <>
++    3   │ - ··<button·className={"·px-2·p-4·"·+·myVar}·/>
++      3 │ + ··<button·className={"p-4·px-2·"·+·myVar}·/>
++    4 4 │     <button className={myVar + " px-2 p-4"} />
++    5 5 │     <button className={before + " px-2 p-4 " + after} />
++  
++
++```
++
++```
++concatenation_invalid.jsx:4:30 lint/nursery/useTailwindSortedClasses  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━
++
++  i These CSS classes should be sorted.
++  
++    2 │ <>
++    3 │   <button className={" px-2 p-4 " + myVar} />
++  > 4 │   <button className={myVar + " px-2 p-4"} />
++      │                              ^^^^^^^^^^^
++    5 │   <button className={before + " px-2 p-4 " + after} />
++    6 │   <button className={before + `  px-2 p-4
++  
++  i A consistent class order makes class lists easier to read and keeps changes to them small.
++  
++  i This rule belongs to the nursery group, which means it is not yet stable and may change in the future. Visit https://biomejs.dev/linter/#nursery for more information.
++  
++  i Unsafe fix: Sort the classes.
++  
++    2 2 │   <>
++    3 3 │     <button className={" px-2 p-4 " + myVar} />
++    4   │ - ··<button·className={myVar·+·"·px-2·p-4"}·/>
++      4 │ + ··<button·className={myVar·+·"·p-4·px-2"}·/>
++    5 5 │     <button className={before + " px-2 p-4 " + after} />
++    6 6 │     <button className={before + `  px-2 p-4
++  
++
++```
++
++```
++concatenation_invalid.jsx:5:31 lint/nursery/useTailwindSortedClasses  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━
++
++  i These CSS classes should be sorted.
++  
++    3 │   <button className={" px-2 p-4 " + myVar} />
++    4 │   <button className={myVar + " px-2 p-4"} />
++  > 5 │   <button className={before + " px-2 p-4 " + after} />
++      │                               ^^^^^^^^^^^^
++    6 │   <button className={before + `  px-2 p-4
++    7 │ ${after}`} />
++  
++  i A consistent class order makes class lists easier to read and keeps changes to them small.
++  
++  i This rule belongs to the nursery group, which means it is not yet stable and may change in the future. Visit https://biomejs.dev/linter/#nursery for more information.
++  
++  i Unsafe fix: Sort the classes.
++  
++    3 3 │     <button className={" px-2 p-4 " + myVar} />
++    4 4 │     <button className={myVar + " px-2 p-4"} />
++    5   │ - ··<button·className={before·+·"·px-2·p-4·"·+·after}·/>
++      5 │ + ··<button·className={before·+·"·p-4·px-2·"·+·after}·/>
++    6 6 │     <button className={before + `  px-2 p-4
++    7 7 │   ${after}`} />
++  
++
++```
++
++```
++concatenation_invalid.jsx:6:32 lint/nursery/useTailwindSortedClasses  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━
++
++  i These CSS classes should be sorted.
++  
++    4 │   <button className={myVar + " px-2 p-4"} />
++    5 │   <button className={before + " px-2 p-4 " + after} />
++  > 6 │   <button className={before + `  px-2 p-4
++      │                                ^^^^^^^^^^
++  > 7 │ ${after}`} />
++      │ 
++    8 │ </>
++    9 │ 
++  
++  i A consistent class order makes class lists easier to read and keeps changes to them small.
++  
++  i This rule belongs to the nursery group, which means it is not yet stable and may change in the future. Visit https://biomejs.dev/linter/#nursery for more information.
++  
++  i Unsafe fix: Sort the classes.
++  
++    4 4 │     <button className={myVar + " px-2 p-4"} />
++    5 5 │     <button className={before + " px-2 p-4 " + after} />
++    6   │ - ··<button·className={before·+·`··px-2·p-4
++    7   │ - ${after}`}·/>
++      6 │ + ··<button·className={before·+·`·p-4·px-2·${after}`}·/>
++    8 7 │   </>
++    9 8 │   
++  
++
 +```
 ```
 
-**File**: `crates/biome_configuration/src/analyzer/linter/rules.rs` (modified, +4/-0)
+**File**: `crates/biome_js_analyze/tests/specs/nursery/useTailwindSortedClasses/concatenation_valid.jsx` (added, +13/-0)
 ```diff
-@@ -759,6 +759,7 @@ pub enum RuleName {
-     UseFragmentSyntax,
-     UseGenericFontNames,
-     UseGetterReturn,
-+    UseGithubActionsWorkflowName,
-     UseGlobalRegexInMatchAll,
-     UseGlobalRegexInReplaceAll,
-     UseGlobalThis,
-@@ -1663,6 +1664,7 @@ impl RuleName {
-             Self::UseFragmentSyntax => "useFragmentSyntax",
-             Self::UseGenericFontNames => "useGenericFontNames",
-             Self::UseGetterReturn => "useGetterReturn",
-+            Self::UseGithubActionsWorkflowName => "useGithubActionsWorkflowName",
-             Self::UseGlobalRegexInMatchAll => "useGlobalRegexInMatchAll",
-             Self::UseGlobalRegexInReplaceAll => "useGlobalRegexInReplaceAll",
-             Self::UseGlobalThis => "useGlobalThis",
-@@ -2567,6 +2569,7 @@ impl RuleName {
-             Self::UseFragmentSyntax => RuleGroup::Style,
-             Self::UseGenericFontNames => RuleGroup::A11y,
-             Self::UseGetterReturn => RuleGroup::Suspicious,
-+            Self::UseGithubActionsWorkflowName => RuleGroup::Nursery,
-             Self::UseGlobalRegexInMatchAll => RuleGroup::Nursery,
-             Self::UseGlobalRegexInReplaceAll => RuleGroup::Nursery,
-             Self::UseGlobalThis => RuleGroup::Style,
-@@ -3478,6 +3481,7 @@ impl std::str::FromStr for RuleName {
-             "useFragmentSyntax" => Ok(Self::UseFragmentSyntax),
-             "useGenericFontNames" => Ok(Self::UseGenericFontNames),
-             "useGetterReturn" => Ok(Self::UseGetterReturn),
-+            "useGithubActionsWorkflowName" => Ok(Self::UseGithubActionsWorkflowName),
-             "useGlobalRegexInMatchAll" => Ok(Self::UseGlobalRegexInMatchAll),
-             "useGlobalRegexInReplaceAll" => Ok(Self::UseGlobalRegexInReplaceAll),
-             "useGlobalThis" => Ok(Self::UseGlobalThis),
+@@ -0,0 +1,13 @@
++// should not generate diagnostics
++<>
++  <button className={"tw:px-4 tw:py-2 " + myVar} />
++  <button className={myVar + " tw:px-4 tw:py-2"} />
++  <button className={before + " p-4 px-2 " + after} />
++  <button className={before + " " + after} />
++  <button className={"p-4 px-2" + suffix} />
++  <button className={`p-4 ${extra} px-2 ` + after} />
++  <button className={(saved = "p-4 ") + after} />
++  <button className={before + (update(), " px-2")} />
++  <button className={saved += " p-4"} />
++  <button className={"foo " + suffix} />
++</>
 ```
 
-**File**: `crates/biome_configuration/src/generated/linter_options_check.rs` (modified, +1/-0)
+**File**: `crates/biome_js_analyze/tests/specs/nursery/useTailwindSortedClasses/concatenation_valid.jsx.snap` (added, +21/-0)
 ```diff
-@@ -3123,6 +3123,7 @@ pub fn config_side_rule_options_types() -> Vec<(&'static str, &'static str, Type
-         "useGetterReturn",
-         TypeId::of::<biome_rule_options::use_getter_return::UseGetterReturnOptions>(),
-     ));
-+    result.push(("nursery", "useGithubActionsWorkflowName", TypeId::of::<biome_rule_options::use_github_actions_workflow_name::UseGithubActionsWorkflowNameOptions>()));
-     result.push((
-         "nursery",
-         "useGlobalRegexInMatchAll",
-```
-
-**File**: `crates/biome_diagnostics_categories/src/categories.rs` (modified, +1/-0)
-```diff
-@@ -552,6 +552,7 @@ define_categories! {
-     "lint/nursery/useFencedCodeLanguage": "https://biomejs.dev/linter/rules/use-fenced-code-language",
-     "lint/nursery/useFind": "https://biomejs.dev/linter/rules/use-find",
-     "lint/nursery/useFlatMathMinMax": "https://biomejs.dev/linter/rules/use-flat-math-min-max",
-+    "lint/nursery/useGithubActionsWorkflowName": "https://biomejs.dev/linter/rules/use-github-actions-workflow-name",
-     "lint/nursery/useGlobalRegexInMatchAll": "https://biomejs.dev/linter/rules/use-global-regex-in-match-all",
-     "lint/nursery/useGlobalRegexInReplaceAll": "https://biomejs.dev/linter/rules/use-global-regex-in-replace-all",
-     "lint/nursery/useImportRestrictions": "https://biomejs.dev/linter/rules/use-import-restrictions",
-```
-
-**File**: `crates/biome_rule_options/src/lib.rs` (modified, +1/-0)
-```diff
-@@ -672,6 +672,7 @@ pub mod use_for_of;
- pub mod use_fragment_syntax;
- pub mod use_generic_font_names;
- pub mod use_getter_return;
-+pub mod use_github_actions_workflow_name;
- pub mod use_global_regex_in_match_all;
- pub mod use_global_regex_in_replace_all;
- pub mod use_global_this;
-```
-
-**File**: `crates/biome_rule_options/src/use_github_actions_workflow_name.rs` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+pub type UseGithubActionsWorkflowNameOptions = crate::EmptyRuleOptions;
-```
-
-**File**: `crates/biome_ruledoc_utils/src/lib.rs` (modified, +1/-0)
-```diff
-@@ -125,6 +125,7 @@ impl AnalyzerServicesBuilder {
-                     DocumentFileSource::Js(_) => js_paths.push(biome_path),
-                     DocumentFileSource::Css(_) => css_paths.push(biome_path),
-                     DocumentFileSource::Html(_) => html_paths.push(biome_path),
-+                    DocumentFileSource::Yaml(_) => {}
-                     _ => unimplemented!(
-                         "Unhandled file type: {biome_path}. Add a new branch once the module graph understands new module types"
-                     ),
-```
-
-**File**: `crates/biome_yaml_analyze/src/github_actions.rs` (modified, +116/-2)
-```diff
-@@ -25,7 +25,7 @@ pub fn is_github_action(path: &Utf8Path) -> bool {
- #[derive(Debug, Default, Deserializable)]
- #[deserializable(unknown_fields = "allow")]
- pub struct Workflow {
--    pub name: Option<String>,
-+    pub name: WorkflowName,
-     #[deserializable(rename = "run-name")]
-     pub run_name: Option<String>,
-     pub on: Option<WorkflowTriggers>,
-@@ -39,6 +39,100 @@ impl Workflow {
-     }
- }
- 
-+#[derive(Debug, Default)]
-+pub enum WorkflowName {
-+    #[default]
-+    Missing,
-+    /// The value is `null`, a number, or a boolean, so it can't be used as a name.
-+    NotString(TextRange),
-+    Named {
-+        text: String,
-+        range: TextRange,
-+    },
-+}
+@@ -0,0 +1,21 @@
++---
++source: crates/biome_js_analyze/tests/spec_tests.rs
++expression: concatenation_valid.jsx
++---
++# Input
++```jsx
++// should not generate diagnostics
++<>
++  <button className={"tw:px-4 tw:py-2 " + myVar} />
++  <button className={myVar + " tw:px-4 tw:py-2"} />
++  <button className={before + " p-4 px-2 " + after} />
++  <button className={before + " " + after} />
++  <button className={"p-4 px-2" + suffix} />
++  <button className={`p-4 ${extra} px-2 ` + after} />
++  <button className={(saved = "p-4 ") + after} />
++  <button className={before + (update(), " px-2")} />
++  <button className={saved += " p-4"} />
++  <button className={"foo " + suffix} />
++</>
 +
-+impl Deserializable for WorkflowName {
-+    fn deserialize<V: DeserializableValue>(
-+        ctx: &mut dyn DeserializationContext<State = V::State>,
-+        value: &V,
-+        name: &str,
-+    ) -> Option<Self> {
-+        value.deserialize(ctx, WorkflowNameVisitor, name)
-+    }
-+}
-+
-+struct WorkflowNameVisitor;
-+
-+impl<S> DeserializationVisitor<S> for WorkflowNameVisitor {
-+    type Output = WorkflowName;
-+    const EXPECTED_TYPE: DeserializableTypes = DeserializableTypes::NULL
-+        .union(DeserializableTypes::BOOL)
-+        .union(DeserializableTypes::NUMBER)
-+        .union(DeserializableTypes::STR);
-+
-+    fn visit_null(
-+        self,
-+        _ctx: &mut dyn DeserializationContext<State = S>,
-+        range: TextRange,
-+        _name: &str,
-+    ) -> Option<Self::Output> {
-+        Some(WorkflowName::NotString(range))
-+    }
-+
-+    fn visit_bool(
-+        self,
-+        _ctx: &mut dyn DeserializationContext<State = S>,
-+        _value: bool,
-+        range: TextRange,
-+        _name: &str,
-+    ) -> Option<Self::Output> {
-+        Some(WorkflowName::NotString(range))
-+    }
-+
-+    fn visit_number(
-+        self,
-+        _ctx: &mut dyn DeserializationContext<State = S>,
-+        _value: TextNumber,
-+        range: TextRange,
-+        _name: &str,
-+    ) -> Option<Self::Output> {
-+        Some(WorkflowName::NotString(range))
-+    }
-+
-+    fn visit_str(
-+        self,
-+        _ctx: &mut dyn DeserializationContext<State = S>,
-+        value: Text,
-+        range: TextRange,
-+        _name: &str,
-+    ) -> Option<Self::Output> {
-+        Some(WorkflowName::Named {
-+            text: value.text().to_string(),
-+            range,
-+        })
-+    }
-+
-+    fn visit_array(
-+        self,
-+        _ctx: &mut dyn DeserializationContext<State = S>,
-+        _items: &mut dyn ExactSizeIterator<Item = Option<Box<dyn DeserializableValue<State = S>>>>,
-+        range: TextRange,
-+        _name: &str,
-+    ) -> Option<Self::Output> {
-+        Some(WorkflowName::NotString(range))
-+    }
-+
-+    fn visit_map(
-+        self,
-+        _ctx: &mut dyn DeserializationContext<State = S>,
-+        _members: &mut MapMembers<'_, S>,
-+        range: TextRange,
-+        _name: &str,
-+    ) -> Option<Self::Output> {
-+        Some(WorkflowName::NotString(range))
-+    }
-+}
-+
- #[derive(Debug, Default, Deserializable)]
- #[deserializable(unknown_fields = "allow")]
- pub struct Job {
-@@ -471,7 +565,11 @@ jobs:
- "#,
-         );
- 
--        assert_eq!(workflow.name.as_deref(), Some("CI"));
-+        let WorkflowName::Named { text, range } = workflow.name else {
-+            panic!("The name should be a string");
-+        };
-+        assert_eq!(text, "CI");
-+        assert_eq!(range, TextRange::new(7.into(), 9.into()));
-         assert_eq!(
-             workflow.run_name.as_deref(),
-             Some("Run by ${{ github.actor }}")
-@@ -578,6 +676,22 @@ jobs:
-         );
-     }
- 
-+    #[test]
-+    fn keeps_the_range_of_a_name_that_is_not_a_string() {
-+        for (source, expected) in [
-+            ("name:\n", "name:"),
-+            ("name: null\n", "null"),
-+            ("name: 123\n", "123"),
-+            ("name: true\n", "true"),
-+        ] {
-+            let WorkflowName::NotString(range) = parse(source).name else {
-+                panic!("{source}");
-+            };
-+            assert_eq!(expected, &source[range], "{source}");
-+        }
-+        assert!(matches!(parse("on: push\n").name, WorkflowName::Missing));
-+    }
-+
-     #[test]
-     fn reports_incorrect_types() {
-         let diagnostics =
++```
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13759** (2026-12-15): ci: fix release job failing on main (@dyc3)
-- **PR #13750** (2026-12-14): chore(deps): update dependency @changesets/cli to v3.1.0 (@renovate[bot])
-- **PR #13749** (2026-12-14): fix(deps): update dependency prettier to v3.10.2 (@renovate[bot])
-- **PR #13748** (closed): fix(lint): stop noDocumentCookie from overflowing the stack on cyclic aliases (@jaeminbird)
-- **PR #13747** (2026-12-14): fix(deps): update @biomejs packages (@renovate[bot])
-- **PR #13746** (closed): chore(deps): update dependency @types/node to v24.19.5 - autoclosed (@renovate[bot])
+- **PR #13872** (closed): fix(type_info): keep getter signature function types non-optional (@chiragjha1)
+- **PR #13871** (2026-12-27): fix(daemon): start a single server on Windows (@vgerasymenko)
+- **PR #13870** (2026-12-27): fix(daemon): exit a server that can't listen on Windows (@vgerasymenko)
+- **PR #13861** (2026-12-26): fix(lint): preserve comments when converting type aliases to interfaces (@lm1sz)
+- **PR #13860** (2026-12-25): ci: build coverage with the profile it runs with (@Hexay)
+- **PR #13857** (2026-12-25): fix(migrate): don't accept extends entries with quotes, and add security policy (@dyc3)
 
 ---
 
@@ -1236,16 +1581,16 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. add useGithubActionsWorkflowName
+## X. migrate): don't accept extends entries with quotes, and add security policy
 
 **RULE**:
-When implementing operations in `.changeset/add-use-github-actions-workflow-name-rule.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in biomejs/biome. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changeset/quoted-migrate-specifiers.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in biomejs/biome. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4f46ea94`: add useGithubActionsWorkflowName. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5eebad47`: migrate): don't accept extends entries with quotes, and add security policy. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/add-use-github-actions-workflow-name-rule.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/quoted-migrate-specifiers.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
@@ -1254,15 +1599,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 "@biomejs/biome": patch
 ---
 
-Added the nursery rule [`useGithubActionsWorkflowName`](https://biomejs.dev/linter/rules/use-github-actions-workflow-name/), which requires GitHub Actions workflows to have a non-empty top-level `name`.
-
-```yaml
-# The workflow missing a top-level "name" key.
-on: push
-jobs:
-  build:
-    runs-on: ubuntu-latest
-```
+Fixed `biome migrate eslint` and `biome migrate stylelint` failing to load `extends` entries that contain a single quote. Biome now passes these entries to Node.js as data instead of evaluating them as JavaScript.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1272,7 +1609,7 @@ jobs:
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4f46ea94` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5eebad47` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

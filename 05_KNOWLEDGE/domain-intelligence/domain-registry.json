@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T00:56:05.774Z",
+  "last_updated": "2026-12-28T01:12:49.148Z",
   "total_records": 4916,
   "domains": {
     "A": {
@@ -10686,8 +10686,8 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zvec-ai-zvec-grep-learnings-technical-construction-intelligence-zvec-ai-zvec-gre.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "f2be074c37af72d0463d62b903691d164a59fbe91d0177cd39d0652e1f2b45d2",
-      "created_at": "2026-12-27T22:25:40.567Z"
+      "content_hash": "11a53e944dcc9e1a27b47dd42c97596bcd142c6083de46497b4f16ce1f6d391e",
+      "created_at": "2026-12-28T01:12:49.148Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -18931,8 +18931,8 @@
       "title": "Architecture Intelligence: biomejs/biome Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-biomejs-biome-architecture-intelligence-biomejs-biome-core-invariants.md",
       "repository": "biomejs/biome",
-      "content_hash": "48754c5d29196b3459f9ee7e679520f8f81b69ee25c846cb5fe35f952e8c8eac",
-      "created_at": "2026-12-17T14:33:17.167Z"
+      "content_hash": "63d09c24149d69edaa85243d0794ae64451618438411dba8720a3f99876a031d",
+      "created_at": "2026-12-28T01:12:36.122Z"
     },
     "domain_intelligence-quality-verification-intelligence-apple-foundationdb-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-apple-foundationdb-core-invariants",
@@ -18991,8 +18991,8 @@
       "title": "Architecture Intelligence: biomejs-biome-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-biomejs-biome-learnings-architecture-intelligence-biomejs-biome-learnings-core-i.md",
       "repository": "biomejs-biome-learnings",
-      "content_hash": "13a1829e1e23ad572ceb84d2f1fef4c10f5e03576ac0bde6b6424c8c0566df49",
-      "created_at": "2026-12-17T14:33:28.937Z"
+      "content_hash": "123c4279b7ac321b4304720588279d7a9ee4020efc4d0b37ad21affc92410fdc",
+      "created_at": "2026-12-28T01:12:44.382Z"
     },
     "DOM-L-817D65B4": {
       "record_id": "DOM-L-817D65B4",
@@ -21167,8 +21167,8 @@
       "title": "Research & Knowledge Intelligence: AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-qwen-image-2-1-turbo-uncensored-gguf-research-knowledge-intelligen.md",
       "repository": "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
-      "content_hash": "649a294fbbd948ecdc3684bf5958bb91a702b57ed65a7e71653bb804afc5a009",
-      "created_at": "2026-12-25T01:20:23.793Z"
+      "content_hash": "35e61c993cb5a7518cda29db8b139d2a79324ba4ac9aa70fd6d459bb2872413c",
+      "created_at": "2026-12-28T01:12:31.136Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-core-invariants",
@@ -21212,8 +21212,8 @@
       "title": "Research & Knowledge Intelligence: hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-qwen-image-2-1-turbo-uncensored-gguf-learnings-research-knowledge-.md",
       "repository": "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings",
-      "content_hash": "81f1428f7155a31a33ac8ad8575d1b18b3a656204f74f7e1aff5a9cd73676e91",
-      "created_at": "2026-12-25T01:20:40.925Z"
+      "content_hash": "374348c533615a18ff1e41164978f287ecbe80614c9910848e4b5becb56c0d24",
+      "created_at": "2026-12-28T01:12:45.991Z"
     },
     "domain_intelligence-architecture-intelligence-mikepenz-aboutlibraries-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mikepenz-aboutlibraries-learnings-core-invariants",

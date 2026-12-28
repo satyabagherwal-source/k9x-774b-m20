@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T00:56:06.368Z",
+  "last_updated": "2026-12-28T01:12:50.511Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-27T16:56:24.804Z",
@@ -8,7 +8,7 @@
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2026-12-27T22:25:38.303Z",
+      "processed_at": "2026-12-28T01:12:46.567Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1423,7 +1423,7 @@
       "staged_for_review": 0
     },
     "biomejs-biome-learnings.md": {
-      "processed_at": "2026-12-25T03:04:28.935Z",
+      "processed_at": "2026-12-28T01:12:41.735Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2783,7 +2783,7 @@
       "staged_for_review": 0
     },
     "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings.md": {
-      "processed_at": "2026-12-25T01:20:40.445Z",
+      "processed_at": "2026-12-28T01:12:45.417Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5413,7 +5413,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 14250,
+  "total_dossiers_evaluated": 14253,
   "total_canonical_promoted": 1248,
-  "total_staged_for_review": 10510
+  "total_staged_for_review": 10513
 }

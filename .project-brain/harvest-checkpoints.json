@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-28T00:55:52.203Z",
+  "last_updated": "2026-12-28T01:12:35.164Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1924,14 +1924,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf",
-      "content_hash": "344baded185873f7b15d4d6c522735eb0b3784a433f83bf77fbdae59a170edb2",
-      "verified_at": "2026-12-25T01:20:23.398Z",
+      "content_hash": "cebf0ef3977af73b9d258c7b29c4ac635e2f7065096b43558814b4b879f1fb64",
+      "verified_at": "2026-12-28T01:12:30.533Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T01:20:23.398Z"
+      "last_updated": "2026-12-28T01:12:30.533Z"
     },
     "slopus/happy": {
       "repository": "slopus/happy",
@@ -11511,14 +11511,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-biomejs-biome",
-      "content_hash": "10914994e1ddce59a1a2d5883cede059622fe956e87b37a0e32122d8c4eb99b3",
-      "verified_at": "2026-12-25T03:04:20.082Z",
+      "content_hash": "16233b2c4c2ed27ab2f6ea881075203cab00501846df8355f489d9cf4a3da5e0",
+      "verified_at": "2026-12-28T01:12:35.163Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T03:04:20.082Z"
+      "last_updated": "2026-12-28T01:12:35.163Z"
     },
     "msasikanth/twine": {
       "repository": "msasikanth/twine",

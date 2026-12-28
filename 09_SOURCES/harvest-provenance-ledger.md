@@ -22324,3 +22324,5 @@ Every entry in this ledger must capture:
 | `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `a6520fa2` | Multi-dimensional audit evidence | 2026-12-28T00:42:19.036Z |
 | `learn-huggingface-facebook-sam3` | `https://huggingface.co/facebook/sam3` | `hf-faceboo` | Multi-dimensional audit evidence | 2026-12-28T00:55:49.030Z |
 | `learn-github-codewhale-hq-codewhale` | `https://github.com/codewhale-hq/Codewhale` | `dfa55212` | Multi-dimensional audit evidence | 2026-12-28T00:55:52.193Z |
+| `learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf` | `https://huggingface.co/AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-12-28T01:12:30.517Z |
+| `learn-github-biomejs-biome` | `https://github.com/biomejs/biome` | `9d400611` | Multi-dimensional audit evidence | 2026-12-28T01:12:35.151Z |

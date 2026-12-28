@@ -775,8 +775,8 @@
     "sourceUrl": "https://huggingface.co/AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
     "sourceVersion": "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf",
     "license": "Open-Source",
-    "contentHash": "344baded185873f7b15d4d6c522735eb0b3784a433f83bf77fbdae59a170edb2",
-    "lastHarvestedAt": "2026-12-25T01:20:23.389Z",
+    "contentHash": "cebf0ef3977af73b9d258c7b29c4ac635e2f7065096b43558814b4b879f1fb64",
+    "lastHarvestedAt": "2026-12-28T01:12:30.517Z",
     "learningId": "learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf"
   },
   "hf-timm-mobilenetv3_small_100.lamb_in1k": {
@@ -7643,10 +7643,10 @@
     "repository": "biomejs/biome",
     "platform": "github",
     "sourceUrl": "https://github.com/biomejs/biome",
-    "sourceVersion": "1d7f6a4f",
+    "sourceVersion": "9d400611",
     "license": "Apache-2.0",
-    "contentHash": "10914994e1ddce59a1a2d5883cede059622fe956e87b37a0e32122d8c4eb99b3",
-    "lastHarvestedAt": "2026-12-25T03:04:20.067Z",
+    "contentHash": "16233b2c4c2ed27ab2f6ea881075203cab00501846df8355f489d9cf4a3da5e0",
+    "lastHarvestedAt": "2026-12-28T01:12:35.151Z",
     "learningId": "learn-github-biomejs-biome"
   },
   "msasikanth-twine": {

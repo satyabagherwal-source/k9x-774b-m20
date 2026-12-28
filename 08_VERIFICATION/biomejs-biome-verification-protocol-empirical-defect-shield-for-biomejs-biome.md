@@ -4,22 +4,22 @@
 {
   "source_repository": "biomejs/biome",
   "source_url": "https://github.com/biomejs/biome",
-  "source_version": "1d7f6a4f",
+  "source_version": "9d400611",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-25T03:04:20.616Z",
+  "timestamp": "2026-12-28T01:12:35.644Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-biomejs-biome",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [biomejs/biome](https://github.com/biomejs/biome) (Revision: `1d7f6a4f`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-25T03:04:20.616Z`  
+> **Provenance**: Harvested from [biomejs/biome](https://github.com/biomejs/biome) (Revision: `9d400611`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-28T01:12:35.644Z`  
 > **Learning ID**: `learn-github-biomejs-biome`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `biomejs/biome` (Commit: `1d7f6a4f`)
+- **Target Repository**: `biomejs/biome` (Commit: `9d400611`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/biomejs-biome-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/biomejs/biome](https://github.com/biomejs/biome))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T03:04:17.551Z  
+> **Harvest Timestamp**: 2026-12-28T01:12:32.742Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A toolchain for web projects, aimed to provide functionalities to maintain them. Biome offers formatter and linter, usable via CLI and LSP.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 26532 stars
+- **Stars / Engagement**: 26585 stars
 
 ---
 
@@ -908,17 +908,11 @@ impl FormatNodeRule<CssContainerScrollStateInParens> for FormatCssContainerScrol
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #13851** (2026-12-24): **perf(analyze): compare rule names before group names**
-  *Symptoms*: ## Summary This refactor simply places the rule name comparison before the group comparison. It lets this condition fail faster, and generally improves performance the more rules are enabled.  Very small change.  implemented by Opus 5.6  ## Test Plan green ci  ## Docs
-  **Post-Mortem & Fix Analysis**:
-  > ### ⚠️ No Changeset found  Latest commit: 525245a43fa788242aceeeb71554cde47746902d  Merging this PR will not cause a version bump for any packages. If these changes should not result in a new version, you're good to go. **If these changes should result in a version bump, you need to add a changeset.**  <details><summary>This PR includes no changesets</summary>    When changesets are added to this PR, you'll see the packages that this PR includes changesets for and the associated semver types  </details>  [Click here to learn what changesets are, and how to add one](https://changesets.dev/faq).  [Click here if you're a maintainer who wants to add a changeset to this PR](https://github.com/biomejs/biome/new/dyc3/perf-rule-filter-name-first?filename=.changeset/ninety-mails-pay.md&value=---%0A%0A---%0A%0Aperf(analyze)%3A%20compare%20rule%20names%20before%20group%20names%0A)  
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/biomejs/biome/pull/13851?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <a href="https://app.coderabbit.ai/change-stack/biomej
+- **Issue #13888** (2026-12-27): **editorconfig::convert_glob overflows isize on {start..isize::MAX}**
+  *Symptoms*: ### Summary In `crates/biome_glob/src/editorconfig.rs:321-334` (at `9d40061188820ff128565f6cddddd88249a17b51`), `convert_glob` constructs `range: start..(end + 1)` using unchecked addition on `isize`. For `{0..9223372036854775807}` (`isize::MAX`), `end + 1` panics with integer overflow in debug builds (and wraps to `isize::MIN`, producing an empty range, in release builds). Using `RangeInclusive<isize>` (`start..=end`) avoids the overflow entirely.  ### Affected Code `crates/biome_glob/src/editorconfig.rs:331-334`: ```rust changes.push(StrOp::ConvertNumericRange {     indexes: (alternation_start + 1)..(i),     range: start..(end + 1), }); ```  ### Reproduction Command: `rustc +1.88.0-x86_64-pc-windows-msvc biome_repro.rs -o biome_repro.exe && ./biome_repro.exe`  Actual output: ```text thread 'main' panicked at biome_repro.rs:7:25: attempt to add with overflow ```  ### Suggested Fix Change `StrOp::ConvertNumericRange::range` from `std::ops::Range<isize>` to `std::ops::RangeInclusive<isize>` (`start..=end`) so `isize::MAX` does not overflow. 
 
-- **Issue #13844** (2026-12-23): **chore: deny bot agent authorship**
-  *Symptoms*: <!--   IMPORTANT!!   If you generated this PR with the help of any AI assistance, please disclose it in the PR.   https://github.com/biomejs/biome/blob/main/CONTRIBUTING.md#ai-assistance-notice -->  <!-- 	Thanks for submitting a Pull Request! We appreciate you spending the time to work on these changes. 	Please provide enough information so that others can review your PR. 	Once created, your PR will be automatically labeled according to changed files. 	Learn more about contributing: https://github.com/biomejs/biome/blob/main/CONTRIBUTING.md -->  ## Summary  This PR updates AGENTS.md so that coding agents don't add their co-authorship to the commits  <!-- Explain the **motivation** for making this change. What existing problem does the pull request solve?-->  <!-- Link any relevant issues if necessary or include a transcript of any Discord discussion. -->  <!-- If you create a user-facing change, please write a changeset: https://github.com/biomejs/biome/blob/main/CONTRIBUTING.md#writing-a-changeset (your changeset is often a good starting point for this summary as well) -->  ## Test Plan  N/A  <!-- What demonstrates that your implementation is correct? -->  ## Docs  N/a  <!-- If you're submitting a new rule or action (or an option for them), the documentation is part of the code. Make sure rules and actions have example usages, and that all options are documented. -->  <!-- For other features, please submit a documentation PR to the `next` branch of our website: https://githu
-  **Post-Mortem & Fix Analysis**:
-  > ### ⚠️ No Changeset found  Latest commit: 57ed85ce6546ceb9a2fb0daa3a21dce9eb8d5b39  Merging this PR will not cause a version bump for any packages. If these changes should not result in a new version, you're good to go. **If these changes should result in a version bump, you need to add a changeset.**  <details><summary>This PR includes no changesets</summary>    When changesets are added to this PR, you'll see the packages that this PR includes changesets for and the associated semver types  </details>  [Click here to learn what changesets are, and how to add one](https://changesets.dev/faq).  [Click here if you're a maintainer who wants to add a changeset to this PR](https://github.com/biomejs/biome/new/chore/agents-skills?filename=.changeset/spicy-pans-grow.md&value=---%0A%0A---%0A%0Achore%3A%20deny%20bot%20authorship%0A)  
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/biomejs/biome/pull/13844?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <strong>Merge Risk:</strong> <strong><picture><img src
+- **Issue #13872** (2026-12-27): **fix(type_info): keep getter signature function types non-optional**
+  *Symptoms*: ## Summary  Fixes #13706.  Biome was missing unawaited promises behind getter signatures because it was treating them as optional. Have removed the optional wrapper on one line in local_inference.rs. Have added tests and a patch changeset.  AI disclosure: Used an AI to locate the bug, write the tests and changes.   I ran checks locally myself and reviewed the diff before opening.  ## Test Plan - cargo test -p biome_js_analyze --test spec_tests no_floating_promises (98 passed) - cargo test -p biome_js_type_info (139 passed)  - cargo fmt -p biome_js_type_info -- --check - cargo clippy -p biome_js_type_info --lib --no-deps -- -D warnings  ## Docs No doc changes needed, patch changeset added
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -935,711 +929,622 @@ impl FormatNodeRule<CssContainerScrollStateInParens> for FormatCssContainerScrol
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fe187124` (2026-12-23)
-**Commit Message**: fix(lint): refine matching and fixes in useNullishCoalescing (#13260)
+### Incident Patch 1: `5eebad47` (2026-12-25)
+**Commit Message**: fix(migrate): don't accept extends entries with quotes, and add security policy (#13857)
 
-**File**: `.changeset/fix-use-nullish-coalescing-matching.md` (added, +5/-0)
+**File**: `.changeset/quoted-migrate-specifiers.md` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
 +"@biomejs/biome": patch
 +---
 +
-+Fixed [`useNullishCoalescing`](https://biomejs.dev/linter/rules/use-nullish-coalescing/) to recognize the checks it reports through optional chaining, bracket access, parentheses, and type assertions, such as `a?.b != null ? a.b : c`, to skip subjects that contain a call, and to withhold fixes that would drop comments or break the code.
++Fixed `biome migrate eslint` and `biome migrate stylelint` failing to load `extends` entries that contain a single quote. Biome now passes these entries to Node.js as data instead of evaluating them as JavaScript.
 ```
 
-**File**: `crates/biome_js_analyze/src/lint/nursery/use_nullish_coalescing.rs` (modified, +506/-388)
+**File**: `SECURITY.md` (added, +46/-0)
 ```diff
-@@ -1,23 +1,29 @@
--use crate::{JsRuleAction, services::typed::Typed, utils::is_node_equal};
-+use crate::{
-+    JsRuleAction,
-+    services::typed::Typed,
-+    utils::same_reference::{is_equivalent_assignment, is_equivalent_reference, is_same_reference},
-+};
- use biome_analyze::{
-     FixKind, Rule, RuleDiagnostic, RuleDomain, RuleSource, context::RuleContext, declare_lint_rule,
- };
- use biome_console::markup;
- use biome_diagnostics::Severity;
- use biome_js_factory::make;
- use biome_js_syntax::{
--    AnyJsAssignment, AnyJsAssignmentPattern, AnyJsExpression, AnyJsStatement, JsAssignmentExpression,
--    JsAssignmentOperator,
--    JsBinaryOperator,
--    JsCallArgumentList, JsCallArguments, JsCallExpression, JsConditionalExpression,
--    JsDoWhileStatement, JsForStatement, JsIfStatement, JsLogicalExpression, JsLogicalOperator,
--    JsParenthesizedExpression, JsSyntaxKind, JsUnaryOperator, JsWhileStatement, OperatorPrecedence,
--    T, static_value::StaticValue,
-+    AnyJsAssignment, AnyJsAssignmentPattern, AnyJsExpression, AnyJsStatement,
-+    JsAssignmentExpression, JsAssignmentOperator, JsBinaryOperator, JsCallArgumentList,
-+    JsCallArguments, JsCallExpression, JsConditionalExpression, JsDoWhileStatement,
-+    JsExpressionStatement, JsForStatement, JsIfStatement, JsInExpression, JsLanguage,
-+    JsLogicalExpression, JsLogicalOperator, JsParenthesizedExpression, JsSyntaxNode, JsSyntaxToken,
-+    JsUnaryOperator, JsWhileStatement, OperatorPrecedence, T, TsAsAssignment, TsAsExpression,
-+    TsInstantiationExpression, TsNonNullAssertionAssignment, TsNonNullAssertionExpression,
-+    TsSatisfiesAssignment, TsSatisfiesExpression, TsTypeAssertionAssignment,
-+    TsTypeAssertionExpression, static_value::StaticValue,
- };
- use biome_js_type_info::{IgnoredPrimitiveTypes, InferredType};
- use biome_rowan::{
--    AstNode, AstNodeList, BatchMutationExt, TextRange, declare_node_union,
--    trim_leading_trivia_pieces,
-+    AstNode, AstNodeList, AstSeparatedList, BatchMutationExt, SyntaxKindSet, SyntaxTriviaPiece,
-+    TextRange, TriviaPieceKind, declare_node_union, trim_leading_trivia_pieces,
- };
- use biome_rule_options::use_nullish_coalescing::UseNullishCoalescingOptions;
+@@ -0,0 +1,46 @@
++# Security Policy
++
++## Supported versions
++
++Security fixes are released in the latest stable version of `@biomejs/biome`. Check that you can reproduce the issue with that version before you report it.
++
++## Reporting a vulnerability
++
++Report vulnerabilities privately through [GitHub Security Advisories](https://github.com/biomejs/biome/security/advisories/new). Don't open a public issue, discussion, or pull request for them.
++
++**Reports must come from real-world cases.** Show how the problem affects someone in realistic use of Biome. We don't accept reports that are based only on analysis of the codebase.
++
++Include:
++
++- the output of `biome rage`, after you check it for information that you don't want to share;
++- the smallest configuration, source files, and command that reproduce the issue;
++- who the attacker is, what they control, and what they gain that they couldn't already do.
++
++If you used AI assistance, say so, and reproduce the issue yourself before you submit it.
++
++Biome is maintained by volunteers, so we can't commit to a response time.
++
++## Threat model
++
++Biome is a developer tool that runs with the permissions of the user who invokes it. **Biome trusts the project it runs on, including its configuration files, plugins, and dependencies.** If you don't trust a project, run Biome on it in a sandbox, without access to secrets.
++
++Biome may use Node.js for limited code execution, such as `biome migrate`.
++
++## Out of scope
++
++We don't treat the following as vulnerabilities:
++
++- Code execution, file reads, or file writes that require control over the project's configuration, plugins, dependencies, or symbolic links.
++- Crashes, hangs, or excessive memory use caused by a source file or configuration file.
++- Lint rules that miss a problem, including rules in the `security` group. Lint rules help find mistakes, and they aren't a security boundary.
++- Antivirus detections without evidence that a published artifact was tampered with.
++
++If you think that one of these is a bug, report it in a [public issue](https://github.com/biomejs/biome/issues/new/choose).
++
++## In scope
++
++Examples of reports that we want to receive privately:
++
++- A compromised release artifact, npm package, or crate published by Biome.
++- A weakness in this repository's GitHub Actions workflows that exposes secrets or write access to untrusted contributors.
++- A way for someone who doesn't control the project, such as a remote website, to execute code or access files through Biome.
+```
+
+**File**: `crates/biome_cli/src/execute/migrate/node.rs` (modified, +8/-5)
+```diff
+@@ -8,12 +8,15 @@ use crate::{CliDiagnostic, diagnostics::MigrationDiagnostic};
+ /// A default export that is a promise, or any object with a `then` method, is awaited.
+ /// Cyclic references are replaced with `null`.
+ pub(crate) fn load_config(specifier: &str) -> Result<Resolution, CliDiagnostic> {
++    // The scripts read `specifier` from `process.argv` because interpolating it
++    // would let a quote in the specifier end the string literal.
+     let content_output = Command::new("node")
+         .env("NODE_NO_WARNINGS", "1")
+         .arg("--eval")
+         .arg(format!(
+-            "{STRINGIFY_FUNCTION} import('{specifier}').then((c) => c.default).then((c) => console.log(stringify(c)))"
++            "{STRINGIFY_FUNCTION} import(process.argv[1]).then((c) => c.default).then((c) => console.log(stringify(c)))"
+         ))
++        .args(["--", specifier])
+         .output();
+     match content_output {
+         Err(_) => {
+@@ -25,9 +28,8 @@ pub(crate) fn load_config(specifier: &str) -> Result<Resolution, CliDiagnostic>
+             let path_output = Command::new("node")
+                 .env("NODE_NO_WARNINGS", "1")
+                 .arg("--print")
+-                .arg(format!(
+-                    "require.resolve('{specifier}')"
+-                ))
++                .arg("require.resolve(process.argv[1])")
++                .args(["--", specifier])
+                 .output();
+             let resolved_path = path_output.ok().map_or(String::new(), |path_output| String::from_utf8_lossy(&path_output.stdout).trim().to_string());
+             if !output.stderr.is_empty() {
+@@ -36,8 +38,9 @@ pub(crate) fn load_config(specifier: &str) -> Result<Resolution, CliDiagnostic>
+                     .env("NODE_NO_WARNINGS", "1")
+                     .arg("--eval")
+                     .arg(format!(
+-                        "{STRINGIFY_FUNCTION} {PROMISED_DEFAULT_FUNCTION} Promise.resolve(promisedDefault(require('{specifier}'))).then((c) => console.log(stringify(c)))"
++                        "{STRINGIFY_FUNCTION} {PROMISED_DEFAULT_FUNCTION} Promise.resolve(promisedDefault(require(process.argv[1]))).then((c) => console.log(stringify(c)))"
+                     ))
++                    .args(["--", specifier])
+                     .output();
+                 if let Ok(output2) = output2
+                     && output2.stderr.is_empty() {
+```
+
+---
+
+### Incident Patch 2: `9d400611` (2026-12-27)
+**Commit Message**: fix(daemon): start a single server on Windows (#13871)
+
+**File**: `.changeset/cold-impalas-behave.md` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++---
++"@biomejs/biome": patch
++---
++
++Fixed an issue on Windows where Biome started several `biome.exe` server processes when the first one was slow to start. Biome now starts one and waits for it.
+```
+
+**File**: `crates/biome_cli/Cargo.toml` (modified, +1/-0)
+```diff
+@@ -119,6 +119,7 @@ tokio = { workspace = true, features = ["process"] }
+ # Not used directly; pins the allocator version pulled in by mimalloc.
+ libmimalloc-sys = { workspace = true }
+ mimalloc        = { workspace = true }
++tokio           = { workspace = true, features = ["process"] }
  
-@@ -26,10 +32,10 @@ declare_lint_rule! {
-     ///
-     /// `??` only checks for `null` and `undefined`, while `||` checks for any falsy value
-     /// including `0`, `''`, and `false`. The rule reports `||` and `||=` when type analysis
--    /// shows the left operand is possibly nullish, and ternary expressions that compare a
--    /// value with `null` or `undefined` to pick a fallback. A strict comparison with only
--    /// one of `null` and `undefined` is reported only when the value cannot hold the other
--    /// one.
-+    /// shows the left operand is possibly nullish. It also reports ternary expressions that
-+    /// compare a value with `null` or `undefined` to pick a fallback. A strict comparison
-+    /// with only one of `null` and `undefined` is reported only when the value cannot hold
-+    /// the other one.
-     ///
-     /// ## Examples
-     ///
-@@ -60,8 +66,8 @@ declare_lint_rule! {
-     /// const value = x == null ? 'default' : x;
-     /// ```
-     ///
--    /// An `if` statement that only assigns to a nullish variable is also reported,
--    /// since it can be rewritten as `??=`.
-+    /// An `if` statement that checks whether a variable or property is nullish and only
-+    /// assigns to it is also reported, since it can be rewritten as `??=`.
-     ///
-     /// ```ts,expect_diagnostic,file=invalid-if-assignment.ts
-     /// declare let a: { x: string } | null;
-@@ -90,11 +96,12 @@ declare_lint_rule! {
-     ///
-     /// ## Options
-     ///
--    /// ### ignoreConditionalTests
-+    /// ### `ignoreConditionalTests`
-+    ///
-+    /// Default: `true`
-     ///
--    /// By default, Biome ignores `||` expressions inside the test of an `if`, `while`,
--    /// `for`, or `do-while` statement or of a ternary expression. Set this to `false` to
--    /// report them. Default: `true`.
-+    /// Ignore `||` and `||=` used as the test of an `if`, `while`, `for`, or `do-while`
-+    /// statement or of a ternary expression. Set this to `false` to report them.
-     ///
-     /// ```json,options
-     /// {
-@@ -120,11 +127,12 @@ declare_lint_rule! {
-     /// while (cond || 'fallback') {}
-     /// ```
-     ///
--    /// ### ignoreTernaryTests
-+    /// ### `ignoreTernaryTests`
-+    ///
-+    /// Default: `false`
-     ///
--    /// By default, Biome reports ternary expressions that compare a value with `null` or
--    /// `undefined` and can be replaced with `??`. Set this to `true` to ignore them.
--    /// Default: `false`.
-+    /// Ignore ternary expressions that compare a value with `null` or `undefined` and can be
-+    /// replaced with `??`.
-     ///
-     /// ```json,options
-     /// {
-@@ -150,11 +158,12 @@ declare_lint_rule! {
-     /// const value = x !== null ? x : 'default';
-     /// ```
-     ///
--    /// ### ignoreMixedLogicalExpressions
-+    /// ### `ignoreMixedLogica
+ [lints]
+ workspace = true
 ```
 
-**File**: `crates/biome_js_analyze/src/utils/same_reference.rs` (modified, +246/-31)
+**File**: `crates/biome_cli/src/service/windows.rs` (modified, +32/-20)
 ```diff
-@@ -1,6 +1,6 @@
- use biome_js_syntax::{
-     AnyJsAssignment, AnyJsExpression, AnyJsLiteralExpression, AnyJsMemberExpression, AnyJsName,
--    AnyJsTemplateElement, JsNumberLiteralExpression,
-+    AnyJsOptionalChainExpression, AnyJsTemplateElement, JsNumberLiteralExpression,
-     numbers::{canonicalize_js_bigint_literal, parse_js_number_with_single_rounding},
-     unescape_js_string,
+@@ -8,16 +8,15 @@ use std::{
+     fs::read_dir,
+     io::{self, ErrorKind},
+     mem::swap,
+-    os::windows::process::CommandExt,
+     pin::Pin,
+-    process::Command,
+     sync::Arc,
+     task::{Context, Poll},
+     time::Duration,
  };
-@@ -12,16 +12,98 @@ use biome_rowan::{AstNode, Text, TokenText};
- /// Parentheses and the TypeScript syntax removed by [`AnyJsExpression::omit_type_wrappers`]
- /// are ignored, so `f<T>` matches `f`. Properties are compared by name,
- /// so `a.b`, `a["b"]`, and ``a[`b`]`` match, and so do `a[0]` and `a["0"]`. Optional
--/// chaining (`?.`) must appear at the same places on both sides.
-+/// chaining (`?.`) must appear at the same places on both sides, and so must parentheses that
-+/// end an optional chain: `(a?.b).c` doesn't match `a?.b.c`, since it throws when `a` is
-+/// nullish.
- ///
- /// Calls never match, since each call can return a different value. Regular expression
- /// literals never match, since each one creates a new object.
- ///
- /// Returns `None` if the syntax tree is incomplete.
- pub(crate) fn is_same_reference(left: AnyJsExpression, right: AnyJsExpression) -> Option<bool> {
--    let mut expressions = vec![(left, right)];
-+    are_same_references(vec![(left, right, OptionalChaining::MustMatch)])
-+}
-+
-+/// Returns whether `left` and `right` read the same value, like [`is_same_reference`], but
-+/// optional chaining may appear at different places, so `a?.b.c`, `a.b?.c`, `(a?.b).c`, and
-+/// `a.b.c` all match. Computed properties are still compared like [`is_same_reference`], so
-+/// `a[b?.c]` doesn't match `a[b.c]`.
-+///
-+/// Returns `None` if the syntax tree is incomplete.
-+pub(crate) fn is_equivalent_reference(
-+    left: AnyJsExpression,
-+    right: AnyJsExpression,
-+) -> Option<bool> {
-+    are_same_references(vec![(left, right, OptionalChaining::Ignored)])
-+}
-+
-+/// Returns whether `expression` reads the variable or property that `target` assigns,
-+/// comparing them like [`is_equivalent_reference`].
-+///
-+/// Parentheses and TypeScript syntax around `target` are ignored, so `(a.b as T) = c` assigns
-+/// the property that `a?.b` reads. Targets other than a variable or a property, such as
-+/// destructuring patterns, never match.
-+///
-+/// Returns `None` if the syntax tree is incomplete.
-+pub(crate) fn is_equivalent_assignment(
-+    target: AnyJsAssignment,
-+    expression: AnyJsExpression,
-+) -> Option<bool> {
-+    let expression = expression.omit_type_wrappers()?;
-+
-+    let (target_object, target_key, member) = match (
-+        target.omit_type_wrappers()?,
-+        &expression,
-+        AnyJsMemberExpression::cast_ref(expression.syntax()),
-+    ) {
-+        (
-+            AnyJsAssignment::JsIdentifierAssignment(target),
-+            AnyJsExpression::JsIdentifierExpression(expression),
-+            _,
-+        ) => {
-+            return Some(
-+                target.name_token().ok()?.text_trimmed()
-+                    == expression.name().ok()?.value_token().ok()?.text_trimmed(),
-+            );
+ use tokio::{
+     io::{AsyncRead, AsyncWrite, ReadBuf},
+     net::windows::named_pipe::{ClientOptions, NamedPipeClient, NamedPipeServer, ServerOptions},
++    process::{Child, Command},
+     time,
+ };
+ use tracing::Instrument;
+@@ -72,7 +71,7 @@ fn spawn_daemon(
+     stop_on_disconnect: bool,
+     watcher_options: WatcherOptions,
+     log_options: LogOptions,
+-) -> io::Result<()> {
++) -> io::Result<Child> {
+     let binary = env::current_exe()?;
+ 
+     let mut cmd = Command::new(binary);
+@@ -97,9 +96,7 @@ fn spawn_daemon(
+ 
+     cmd.creation_flags(CREATE_NEW_PROCESS_GROUP);
+ 
+-    cmd.spawn()?;
+-
+-    Ok(())
++    cmd.spawn()
+ }
+ 
+ /// Open a connection to the daemon server process, returning [None] if the
+@@ -191,25 +188,40 @@ pub(crate) async fn ensure_daemon(
+     watcher_options: WatcherOptions,
+     log_options: LogOptions,
+ ) -> io::Result<bool> {
+-    let mut did_spawn = false;
++    let mut current_child: Option<Child> = None;
+ 
+     loop {
+-        match open_socket().await {
+-            Ok(Some(_)) => break,
+-            Ok(None) => {
+-                spawn_daemon(
+-                    stop_on_disconnect,
+-                    watcher_options.clone(),
+-                    log_options.clone(),
+-                )?;
+-                did_spawn = true;
+-                time::sleep(Duration::from_millis(50)).await;
++        if open_socket().await?.is_some() {
++            return Ok(current_child.is_some());
 +        }
-+        (AnyJsAssignment::JsStaticMemberAssignment(target), _, Some(member)) => (
-+            target.object().ok()?,
-+            name_key(target.member().ok()?)?,
-+            member,
-+        ),
-+        (AnyJsAssignment::JsComputedMemberAssignment(target), _, Some(member)) => (
-+            target.object().ok()?,
-+            computed_key(target.member().ok()?)?,
-+            member,
-+        ),
-+        _ => return Some(false),
-+    };
 +
-+    let mut expressions = vec![(
-+        target_object,
-+        member.object().ok()?,
-+        OptionalChaining::Ignored,
-+    )];
-+    if !push_same_key(target_key, member_key(&member)?, &mut expressions) {
-+        return Some(false);
-+    }
-+    are_same_references(expressions)
-+}
- 
--    while let Some((left, right)) = expressions.pop() {
-+#[derive(Clone, Copy, Eq, PartialEq)]
-+enum OptionalChaining {
-+    /// `?.` must appear at the same places on both sides.
-+    MustMatch,
-+    /// `?.` may appear anywhere on either side.
-+    Ignored,
-+}
++        // Start a single server, then wait for its pipe. Starting can take
++        // longer than one round of this loop.
++        let Some(child) = &mut current_child else {
++            current_child = Some(spawn_daemon(
++                stop_on_disconnect,
++                watcher_options.clone(),
++                log_options.clone(),
++            )?);
++            continue;
++        };
 +
-+/// Returns whether every pair in `expressions` reads the same value, comparing optional
-+/// chaining as the pair specifies, or `None` if the syntax tree is incomplete.
-+fn are_same_references(
-+    mut expressions: Vec<(AnyJsExpression, AnyJsExpression, OptionalChaining)>,
-+) -> Option<bool> {
-+    while let Some((left, right, optional_chaining)) = expressions.pop() {
-         let left = left.omit_type_wrappers()?;
-         let right = right.omit_type_wrappers()?;
++        tokio::select! {
++            status = child.wait() => {
++                let status = status?;
++                // Our server exits when one started by another client got the
++                // pipe first. That one is as good as ours.
++                if open_socket().await?.is_some() {
++                    return Ok(true);
++                }
++                return Err(io::Error::new(
++                    ErrorKind::ConnectionReset,
++                    format!("the server process exited before the connection could be established ({status})"),
++                ));
+             }
+-            Err(err) => return Err(err),
++            () = time::sleep(Duration::from_millis(50)) => {}
+         }
+     }
+-
+-    Ok(did_spawn)
+ }
  
-@@ -53,13 +135,18 @@ pub(crate) fn is_same_reference(left: AnyJsExpression, right: AnyJsExpression) -
-                 ) else {
-                     return Some(false);
-                 };
--                if is_optional_member(&left) != is_optional_member(&right) {
-+                let (left_object, right_object) = (left.object().ok()?, right.object(
+ /// Ensure the server daemon is running and ready to receive connections and
 ```
 
-**File**: `crates/biome_js_analyze/tests/specs/nursery/useNullishCoalescing/commentTrivia.ts` (modified, +37/-0)
+---
+
+### Incident Patch 3: `f809dd68` (2026-12-27)
+**Commit Message**: fix(lint/js): preserve class separators in useTailwindSortedClasses concatenations (#13758)
+
+**File**: `.changeset/fruity-steaks-call.md` (added, +5/-0)
 ```diff
-@@ -33,3 +33,40 @@ const t2 = /* check */ checked === null ? 'fallback' : checked;
- 
- declare const negated: string | null;
- const t3 = negated === null ? /* fallback */ 'default' : /* value */ negated;
+@@ -0,0 +1,5 @@
++---
++"@biomejs/biome": patch
++---
 +
-+// Ternary with comments in dropped parts: no fix
-+declare const dropped: string | null;
-+const t4 = dropped !== null ? dropped /* after value */ : 'y';
-+const t5 = dropped /* in test */ !== null ? dropped : 'y';
-+const t6 = dropped !== null ? dropped
-+	// before colon
-+	: 'y';
-+
-+// Comments in the test, around `?`, or inside the kept branch: no fix
-+declare const dropped1: string | null;
-+declare const dropped2: string | null | undefined;
-+const t7 = dropped1 == null /* c */ ? 'y' : dropped1;
-+const t8 = dropped1 == null ? 'y' /* c */ : dropped1;
-+const t9 = dropped1 != null ? (/* c */ dropped1) : 'y';
-+const t10 = dropped2 !== null /* c */ && dropped2 !== undefined ? dropped2 : 'y';
-+const t11 = dropped1 != null
-+	// c
-+	? dropped1 : 'y';
-+
-+// Ternary with a trailing line comment and no semicolon
-+declare const trailing: string | null;
-+const t12 = trailing !== null ? trailing : 'y' // keep me
-+
-+// Comments before the test and before the present branch
-+declare const lead: string | null;
-+const t13 = /* lead */ lead !== null ? /* present */ lead : 'd';
-+
-+// `if` statement with comments around it: comments are kept
-+declare let ifTrivia: string | null;
-+/* before */ if (ifTrivia == null) { ifTrivia = 'a'; } // after
-+
-+// `if` statement with a comment in the test: no fix
-+if (ifTrivia /* c */ == null) { ifTrivia = 'b'; }
-+
-+// `if` statement with a comment before the body: no fix
-+if (ifTrivia == null) /* c */ { ifTrivia = 'c'; }
++Fixed [#13751](https://github.com/biomejs/biome/issues/13751) where the [`useTailwindSortedClasses`](https://biomejs.dev/linter/rules/use-tailwind-sorted-classes/) fix removed spaces between class names in strings joined with `+`. For example, it now sorts `"px-2 p-4 " + className` to `"p-4 px-2 " + className`.
 ```
 
-**File**: `crates/biome_js_analyze/tests/specs/nursery/useNullishCoalescing/commentTrivia.ts.snap` (modified, +336/-0)
+**File**: `crates/biome_js_analyze/src/lint/nursery/use_tailwind_sorted_classes/sort.rs` (modified, +23/-22)
 ```diff
-@@ -40,6 +40,43 @@ const t2 = /* check */ checked === null ? 'fallback' : checked;
- declare const negated: string | null;
- const t3 = negated === null ? /* fallback */ 'default' : /* value */ negated;
+@@ -5,7 +5,7 @@ use biome_tailwind_logic::tailwind_v4::TailwindDesignSystem;
+ use biome_tailwind_logic::use_tailwind_sorted_classes::sort_class_list;
+ use biome_tailwind_parser::parse_tailwind_with_options;
  
-+// Ternary with comments in dropped parts: no fix
-+declare const dropped: string | null;
-+const t4 = dropped !== null ? dropped /* after value */ : 'y';
-+const t5 = dropped /* in test */ !== null ? dropped : 'y';
-+const t6 = dropped !== null ? dropped
-+	// before colon
-+	: 'y';
-+
-+// Comments in the test, around `?`, or inside the kept branch: no fix
-+declare const dropped1: string | null;
-+declare const dropped2: string | null | undefined;
-+const t7 = dropped1 == null /* c */ ? 'y' : dropped1;
-+const t8 = dropped1 == null ? 'y' /* c */ : dropped1;
-+const t9 = dropped1 != null ? (/* c */ dropped1) : 'y';
-+const t10 = dropped2 !== null /* c */ && dropped2 !== undefined ? dropped2 : 'y';
-+const t11 = dropped1 != null
-+	// c
-+	? dropped1 : 'y';
-+
-+// Ternary with a trailing line comment and no semicolon
-+declare const trailing: string | null;
-+const t12 = trailing !== null ? trailing : 'y' // keep me
-+
-+// Comments before the test and before the present branch
-+declare const lead: string | null;
-+const t13 = /* lead */ lead !== null ? /* present */ lead : 'd';
-+
-+// `if` statement with comments around it: comments are kept
-+declare let ifTrivia: string | null;
-+/* before */ if (ifTrivia == null) { ifTrivia = 'a'; } // after
-+
-+// `if` statement with a comment in the test: no fix
-+if (ifTrivia /* c */ == null) { ifTrivia = 'b'; }
-+
-+// `if` statement with a comment before the body: no fix
-+if (ifTrivia == null) /* c */ { ifTrivia = 'c'; }
-+
- ```
+-use crate::tailwind::AnyTailwindClassString;
++use crate::tailwind::{AnyTailwindClassString, concatenated_edges};
  
- # Diagnostics
-@@ -349,6 +386,7 @@ commentTrivia.ts:35:12 lint/nursery/useNullishCoalescing  FIXABLE  ━━━━
-   > 35 │ const t3 = negated === null ? /* fallback */ 'default' : /* value */ negated;
-        │            ^^^^^^^^^^^^^^^^
-     36 │ 
-+    37 │ // Ternary with comments in dropped parts: no fix
-   
-   i A ternary expression that checks for null or undefined does what ?? does, but ?? is shorter and easier to read.
-   
-@@ -363,6 +401,304 @@ commentTrivia.ts:35:12 lint/nursery/useNullishCoalescing  FIXABLE  ━━━━
-     35    │ - const·t3·=·negated·===·null·?·/*·fallback·*/·'default'·:·/*·value·*/·negated;
-        35 │ + const·t3·=·/*·value·*/·negated·??·/*·fallback·*/·'default';
-     36 36 │   
-+    37 37 │   // Ternary with comments in dropped parts: no fix
-+  
-+
-+```
-+
-+```
-+commentTrivia.ts:39:12 lint/nursery/useNullishCoalescing ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-+
-+  i Prefer ?? over a ternary expression checking for nullish.
-+  
-+    37 │ // Ternary with comments in dropped parts: no fix
-+    38 │ declare const dropped: string | null;
-+  > 39 │ const t4 = dropped !== null ? dropped /* after value */ : 'y';
-+       │            ^^^^^^^^^^^^^^^^
-+    40 │ const t5 = dropped /* in test */ !== null ? dropped : 'y';
-+    41 │ const t6 = dropped !== null ? dropped
-+  
-+  i A ternary expression that checks for null or undefined does what ?? does, but ?? is shorter and easier to read.
-+  
-+  i This rule is still being actively worked on, so it may be missing features or have rough edges. Visit https://github.com/biomejs/biome/issues/8043 for more information or to report possible bugs.
-+  
-+  i This rule belongs to the nursery group, which means it is not yet stable and may change in the future. Visit https://biomejs.dev/linter/#nursery for more information.
-+  
-+
-+```
-+
-+```
-+commentTrivia.ts:40:12 lint/nursery/useNullishCoalescing ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-+
-+  i Prefer ?? over a ternary expression checking for nullish.
-+  
-+    38 │ declare const dropped: string | null;
-+    39 │ const t4 = dropped !== null ? dropped /* after value */ : 'y';
-+  > 40 │ const t5 = dropped /* in test */ !== null ? dropped : 'y';
-+       │            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-+    41 │ const t6 = dropped !== null ? dropped
-+    42 │ 	// before colon
-+  
-+  i A ternary expression that checks for null or undefined does what ?? does, but ?? is shorter and easier to read.
-+  
-+  i This rule is still being actively worked on, so it may be missing features or have rough edges. Visit https://github.com/biomejs/biome/issues/8043 for more information or to report possible bugs.
-+  
-+  i This rule belongs to the nursery group, which means it is not yet stable and may change in the future. Visit https://biomejs.dev/linter/#nursery for more information.
-+  
-+
-+```
-+
-+```
-+commentTrivia.ts:41:12 lint/nursery/useNullishCoalescing ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-+
-+  i Prefer ?? over a ternary expression checking for nullish.
-+  
-+    39 │ const t4 = dropped !== null ? dropped /* after value */ : 'y';
-+    40 │ const t5 = dropped /* in test */ !== null ? dropped : 'y';
-+  > 41 │ const t6 = dropped !== null ? dropped
-+       │            ^^^^^^^^^^^^^^^^
-+    42 │ 	// before colon
-+    43 │ 	: 'y';
-+  
-+  i A ternary expression that checks for null or undef
-```
-
-**File**: `crates/biome_js_analyze/tests/specs/nursery/useNullishCoalescing/ifStatementAsi.ts` (added, +29/-0)
-```diff
-@@ -0,0 +1,29 @@
-+/* should generate diagnostics */
-+if ((obj as Holder).bar == null) (obj as Holder).bar = 'x'
-+
-+type Holder = { bar?: string | null };
-+declare const obj: unknown;
-+declare function log(): () => unknown;
-+declare let target: string | null;
-+
-+// A fix starting with `(` would continue the previous statement: no fix
-+log()
-+if ((obj as Holder).bar == null) (obj as Holder).bar = 'x'
-+
-+// Parentheses around the target are removed, so the fix starts with the name
-+log()
-+if (target == null) (target) = 'x'
-+
-+// Previous statement ends with `;`
-+log();
-+if ((obj as Holder).bar == null) (obj as Holder).bar = 'x'
-+
-+// First statement of a block
-+{
-+	if ((obj as Holder).bar == null) (obj as Holder).bar = 'x'
+ /// Sorts the classes of the queried class string. Returns `None` when the
+ /// classes can't be parsed.
+@@ -15,14 +15,14 @@ pub(crate) fn sort_classes(
+     template_literal_space_context: Option<&TemplateLiteralSpaceContext>,
+     design: &TailwindDesignSystem,
+ ) -> Option<String> {
+-    let (ignore_prefix, ignore_postfix) =
+-        template_literal_space_context.map_or((false, false), |ctx| ctx.get_ignore_flags());
++    let template = template_literal_space_context.copied().unwrap_or_default();
++    let (ignore_prefix, ignore_postfix) = template.get_ignore_flags();
+ 
+     let mut result = if ignore_prefix || ignore_postfix {
+         // A class glued to an interpolation can be a fragment, such as `bg-` in
+         // `` `bg-${color}` ``, so it stays in place and only the classes between
+         // the glued ones are parsed and sorted.
+-        let mut classes = class_name.split_whitespace();
++        let mut classes = class_name.split_ascii_whitespace();
+         let prefix = if ignore_prefix { classes.next() } else { None };
+         let postfix = if ignore_postfix {
+             classes.next_back()
+@@ -52,26 +52,36 @@ pub(crate) fn sort_classes(
+         sort_class_list(&query.tailwind_root(), design)
+     };
+ 
+-    // Edge space handling for template literals only
+-    if let Some(ctx) = template_literal_space_context {
+-        if ctx.keep_leading() {
++    // A space next to another operand or interpolation can separate two classes.
++    let (leading_space, trailing_space) = edge_whitespace(class_name);
++    if !result.is_empty() && (leading_space || trailing_space) {
++        let (leading, trailing) = concatenated_edges(query.node());
++        if leading_space && (leading || template.prefix_is_var) {
+             result.insert(0, ' ');
+         }
+-        if ctx.keep_trailing() {
++        if trailing_space && (trailing || template.postfix_is_var) {
+             result.push(' ');
+         }
+     }
+ 
+     Some(result)
+ }
+ 
++fn edge_whitespace(value: &str) -> (bool, bool) {
++    let bytes = value.as_bytes();
++    (
++        bytes.first().is_some_and(u8::is_ascii_whitespace),
++        bytes.last().is_some_and(u8::is_ascii_whitespace),
++    )
 +}
 +
-+// After the closing brace of a block: no fix
-+{
-+}
-+if ((obj as Holder).bar == null) (obj as Holder).bar = 'x'
+ // Get the range of the class name to be sorted.
+ pub fn get_sort_class_name_range(
+     class_name: &TokenText,
+     range: &TextRange,
+     template_literal_space_context: &Option<TemplateLiteralSpaceContext>,
+ ) -> Option<TextRange> {
+-    let mut class_iter = class_name.split_whitespace();
++    let mut class_iter = class_name.split_ascii_whitespace();
+     let first_class_len = class_iter.next().map_or(0, |s| s.len()) as u32;
+     let last_class_len = class_iter.next_back().map_or(0, |s| s.len()) as u32;
+ 
+@@ -103,7 +113,7 @@ impl TemplateLiteralSpaceContext {
+     pub(crate) fn from_chunk(chunk: &JsTemplateChunkElement) -> Option<Self> {
+         let token = chunk.template_chunk_token().ok()?;
+         let value = token.text_trimmed();
+-        if value.trim().is_empty() {
++        if value.trim_ascii().is_empty() {
+             return None;
+         }
+ 
+@@ -115,11 +125,12 @@ impl TemplateLiteralSpaceContext {
+             .next_sibling()
+             .is_some_and(|s| JsTemplateElement::can_cast(s.kind()));
+ 
++        let (leading_space, trailing_space) = edge_whitespace(value);
+         Some(Self {
+             prefix_is_var,
+             postfix_is_var,
+-            leading_space: value.starts_with(' '),
+-            trailing_space: value.ends_with(' '),
++            leading_space,
++            trailing_space,
+         })
+     }
+ 
+@@ -133,16 +144,6 @@ impl TemplateLiteralSpaceContext {
+     pub(crate) fn ignore_postfix(&self) -> bool {
+         self.postfix_is_var && !self.trailing_space
+     }
+-    /// Preserve leading space to maintain variable boundary: `${var} p-2 m-4`
+-    #[inline]
+-    pub(crate) fn keep_leading(&self) -> bool {
+-        self.prefix_is_var && self.leading_space
+-    }
+-    /// Preserve trailing space to maintain variable boundary: `p-2 m-4 ${var}`
+-    #[inline]
+-    pub(crate) fn keep_trailing(&self) -> bool {
+-        self.postfix_is_var && self.trailing_space
+-    }
+ 
+     /// Returns (ignore_prefix, ignore_postfix) for sorting
+     #[inline]
 ```
 
-**File**: `crates/biome_js_analyze/tests/specs/nursery/useNullishCoalescing/ifStatementAsi.ts.snap` (added, +197/-0)
+**File**: `crates/biome_js_analyze/src/tailwind.rs` (modified, +11/-4)
 ```diff
-@@ -0,0 +1,197 @@
+@@ -5,9 +5,11 @@ use biome_js_factory::make::{
+     js_string_literal_single_quotes, js_template_chunk, js_template_chunk_element, jsx_string,
+ };
+ use biome_js_syntax::{
+-    JsBinaryExpression, JsConditionalExpression, JsLanguage, JsLogicalExpression,
+-    JsParenthesizedExpression, JsSyntaxKind, JsTemplateElement, JsTemplateElementList,
++    JsAssignmentExpression, JsAssignmentOperator, JsAwaitExpression, JsBinaryExpression,
++    JsConditionalExpression, JsLanguage, JsLogicalExpression, JsParenthesizedExpression,
++    JsSequenceExpression, JsSyntaxKind, JsTemplateElement, JsTemplateElementList,
+     JsTemplateExpression, TsAsExpression, TsNonNullAssertionExpression, TsSatisfiesExpression,
++    TsTypeAssertionExpression,
+ };
+ use biome_rowan::{AstNode, BatchMutation, SyntaxKindSet, TextRange, TextSize};
+ 
+@@ -73,7 +75,7 @@ pub(crate) fn apply_fixed_class_string(
+ }
+ 
+ /// Returns whether the start and the end of `node` touch other text of the
+-/// same class string: another operand of a `+` expression, or the chunks around
++/// same class string through `+`, `+=`, or the chunks around
+ /// a template substitution. Both do for `"b"` in `a + "b" + c`.
+ pub(crate) fn concatenated_edges(node: &AnyTailwindClassString) -> (bool, bool) {
+     let mut leading = false;
+@@ -86,6 +88,8 @@ pub(crate) fn concatenated_edges(node: &AnyTailwindClassString) -> (bool, bool)
+             } else {
+                 leading = true;
+             }
++        } else if let Some(assignment) = JsAssignmentExpression::cast_ref(&ancestor) {
++            leading |= assignment.operator().ok() == Some(JsAssignmentOperator::AddAssign);
+         } else if JsTemplateElement::can_cast(ancestor.kind()) {
+             return (true, true);
+         } else if !CONCATENATION_WRAPPER_KINDS.matches(ancestor.kind()) {
+@@ -99,13 +103,16 @@ pub(crate) fn concatenated_edges(node: &AnyTailwindClassString) -> (bool, bool)
+ /// The nodes a class string can sit in while still being an operand of an outer
+ /// `+` expression.
+ const CONCATENATION_WRAPPER_KINDS: SyntaxKindSet<JsLanguage> = JsParenthesizedExpression::KIND_SET
++    .union(JsAwaitExpression::KIND_SET)
+     .union(JsConditionalExpression::KIND_SET)
+     .union(JsLogicalExpression::KIND_SET)
++    .union(JsSequenceExpression::KIND_SET)
+     .union(JsTemplateExpression::KIND_SET)
+     .union(JsTemplateElementList::KIND_SET)
+     .union(TsAsExpression::KIND_SET)
+     .union(TsSatisfiesExpression::KIND_SET)
+-    .union(TsNonNullAssertionExpression::KIND_SET);
++    .union(TsNonNullAssertionExpression::KIND_SET)
++    .union(TsTypeAssertionExpression::KIND_SET);
+ 
+ fn inner_text_start(node: &AnyTailwindClassString) -> Option<TextSize> {
+     match node {
+```
+
+**File**: `crates/biome_js_analyze/tests/specs/nursery/useTailwindSortedClasses/concatenation_invalid.jsx` (added, +8/-0)
+```diff
+@@ -0,0 +1,8 @@
++// should generate diagnostics
++<>
++  <button className={" px-2 p-4 " + myVar} />
++  <button className={myVar + " px-2 p-4"} />
++  <button className={before + " px-2 p-4 " + after} />
++  <button className={before + `  px-2 p-4
++${after}`} />
++</>
+```
+
+**File**: `crates/biome_js_analyze/tests/specs/nursery/useTailwindSortedClasses/concatenation_invalid.jsx.snap` (added, +132/-0)
+```diff
+@@ -0,0 +1,132 @@
 +---
 +source: crates/biome_js_analyze/tests/spec_tests.rs
-+expression: ifStatementAsi.ts
++expression: concatenation_invalid.jsx
 +---
 +# Input
-+```ts
-+/* should generate diagnostics */
-+if ((obj as Holder).bar == null) (obj as Holder).bar = 'x'
-+
-+type Holder = { bar?: string | null };
-+declare const obj: unknown;
-+declare function log(): () => unknown;
-+declare let target: string | null;
-+
-+// A fix starting with `(` would continue the previous statement: no fix
-+log()
-+if ((obj as Holder).bar == null) (obj as Holder).bar = 'x'
-+
-+// Parentheses around the target are removed, so the fix starts with the name
-+log()
-+if (target == null) (target) = 'x'
-+
-+// Previous statement ends with `;`
-+log();
-+if ((obj as Holder).bar == null) (obj as Holder).bar = 'x'
-+
-+// First statement of a block
-+{
-+	if ((obj as Holder).bar == null) (obj as Holder).bar = 'x'
-+}
-+
-+// After the closing brace of a block: no fix
-+{
-+}
-+if ((obj as Holder).bar == null) (obj as Holder).bar = 'x'
++```jsx
++// should generate diagnostics
++<>
++  <button className={" px-2 p-4 " + myVar} />
++  <button className={myVar + " px-2 p-4"} />
++  <button className={before + " px-2 p-4 " + after} />
++  <button className={before + `  px-2 p-4
++${after}`} />
++</>
 +
 +```
 +
 +# Diagnostics
 +```
-+ifStatementAsi.ts:2:1 lint/nursery/useNullishCoalescing  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++concatenation_invalid.jsx:3:22 lint/nursery/useTailwindSortedClasses  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━
 +
-+  i Use ??= instead of an if statement for nullish assignment.
++  i These CSS classes should be sorted.
 +  
-+    1 │ /* should generate diagnostics */
-+  > 2 │ if ((obj as Holder).bar == null) (obj as Holder).bar = 'x'
-+      │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-+    3 │ 
-+    4 │ type Holder = { bar?: string | null };
++    1 │ // should generate diagnostics
++    2 │ <>
++  > 3 │   <button className={" px-2 p-4 " + myVar} />
++      │                      ^^^^^^^^^^^^
++    4 │   <button className={myVar + " px-2 p-4"} />
++    5 │   <button className={before + " px-2 p-4 " + after} />
 +  
-+  i This if statement only assigns when the variable is nullish, which ??= expresses directly.
-+  
-+  i This rule is still being actively worked on, so it may be missing features or have rough edges. Visit https://github.com/biomejs/biome/issues/8043 for more information or to report possible bugs.
++  i A consistent class order makes class lists easier to read and keeps changes to them small.
 +  
 +  i This rule belongs to the nursery group, which means it is not yet stable and may change in the future. Visit https://biomejs.dev/linter/#nursery for more information.
 +  
-+  i Safe fix: Replace the if statement with ??=.
++  i Unsafe fix: Sort the classes.
 +  
-+     1  1 │   /* should generate diagnostics */
-+     2    │ - if·((obj·as·Holder).bar·==·null)·(obj·as·Holder).bar·=·'x'
-+        2 │ + (obj·as·Holder).bar·??=·'x';
-+     3  3 │   
-+     4  4 │   type Holder = { bar?: string | null };
++    1 1 │   // should generate diagnostics
++    2 2 │   <>
++    3   │ - ··<button·className={"·px-2·p-4·"·+·myVar}·/>
++      3 │ + ··<button·className={"p-4·px-2·"·+·myVar}·/>
++    4 4 │     <button className={myVar + " px-2 p-4"} />
++    5 5 │     <button className={before + " px-2 p-4 " + after} />
 +  
 +
 +```
 +
 +```
-+ifStatementAsi.ts:11:1 lint/nursery/useNullishCoalescing ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++concatenation_invalid.jsx:4:30 lint/nursery/useTailwindSortedClasses  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━
 +
-+  i Use ??= instead of an if statement for nullish assignment.
++  i These CSS classes should be sorted.
 +  
-+     9 │ // A fix starting with `(` would continue the previous statement: no fix
-+    10 │ log()
-+  > 11 │ if ((obj as Holder).bar == null) (obj as Holder).bar = 'x'
-+       │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-+    12 │ 
-+    13 │ // Parentheses around the target are removed, so the fix starts with the name
++    2 │ <>
++    3 │   <button className={" px-2 p-4 " + myVar} />
++  > 4 │   <button className={myVar + " px-2 p-4"} />
++      │                              ^^^^^^^^^^^
++    5 │   <button className={before + " px-2 p-4 " + after} />
++    6 │   <button className={before + `  px-2 p-4
 +  
-+  i This if statement only assigns when the variable is nullish, which ??= expresses directly.
-+  
-+  i This rule is still being actively worked on, so it may be missing features or have rough edges. Visit https://github.com/biomejs/biome/issues/8043 for more information or to report possible bugs.
++  i A consistent class order makes class lists easier to read and keeps changes to them small.
 +  
 +  i This rule belongs to the nursery group, which means it is not yet stable and may change in the future. Visit https://biomejs.dev/linter/#nursery for more information.
 +  
++  i Unsafe fix: Sort the classes.
++  
++    2 2 │   <>
++    3 3 │     <button className={" px-2 p-4 " + myVar} />
++    4   │ - ··<button·className={myVar·+·"·px-2·p-4"}·/>
++      4 │ + ··<button·className={myVar·+·"·p-4·px-2"}·/>
++    5 5 │     <button className={before + " px-2 p-4 " + after} />
++    6 6 │     <button className={before + `  px-2 p-4
++  
 +
 +```
 +
 +```
-+ifStatementAsi.ts:15:1 lint/nursery/useNullishCoalescing  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++concatenation_invalid.jsx:5:31 lint/nursery/useTailwindSortedClasses  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━
 +
-+  i Use ??= instead of an if statement for nullish assignment.
++  i These CSS classes should be sorted.
 +  
-+    13 │ // Parentheses around the target are removed, so the fix starts with the name
-+    14 │ log()
-+  > 15 │ if (target == null) (target) = 'x'
-+       │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-+    16 │ 
-+    17 │ // Previous statement ends with `;`
++    3 │   <button className={" px-2 p-4 " + myVar} />
++    4 │   <button className={myVar + " px-2 p-4"} />
++  > 5 │   <button className={before + " px-2 p-4 " + after} />
++      │                               ^^^^^^^^^^^^
++    6 │   <button className={before + `  px-2 p-4
++    7 │ ${after}`} />
 +  
-+  i This if statement only assigns when the variable is nullish, which ??= expresses directly.
-+  
-+  i This rule is still being actively worked on, so it may be missing features or have rough edges. Visit https://github.com/biomejs/biome/issues/8043 for more information or to report possible bugs.
++  i A consistent class order makes class lists easier to read and keeps changes to them small.
 +  
 +  i This rule belongs to the nursery group, which means it is not yet stable and may change in the future. Visit https://biomejs.dev/linter/#nursery for more information.
 +  
-+  i Safe fix: Replace the if statement with ??=.
++  i Unsafe fix: Sort the classes.
 +  
-+    13 13 │   // Parentheses around the target are removed, so the fix starts with the name
-+    14 14 │   log()
-+    15    │ - if·(target·==·null)·(target)·=·'x'
-+       15 │ + target·??=·'x';
-+    16 16 │   
-+    17 17 │   // Previous statement ends with `;`
++    3 3 │     <button className={" px-2 p-4 " + myVar} />
++    4 4 │     <button className={myVar + " px-2 p-4"} />
++    5   │ - ··<button·className={before·+·"·px-2·p-4·"·+·after}·/>
++      5 │ + ··<button·className={before·+·"·p-4·px-2·"·+·after}·/>
++    6 6 │     <button className={before + `  px-2 p-4
++    7 7 │   ${after}`} />
 +  
 +
 +```
 +
 +```
-+ifStatementAsi.ts:19:1 lint/nursery/useNullishCoalescing  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++concatenation_invalid.jsx:6:32 lint/nursery/useTailwindSortedClasses  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━
 +
-+  i Use ??= instead of an if statement for nullish assignment.
++  i These CSS classes should be sorted.
 +  
-+    17 │ // Previous statement ends with `;`
-+    18 │ log();
-+  > 19 │ if ((obj as Holder).bar == null) (obj as Holder).bar = 'x'
-+       │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-+    20 │ 
-+    21 │ // First statement of a block
++    4 │   <button className={myVar + " px-2 p-4"} />
++    5 │   <button className={before + " px-2 p-4 " + after} />
++  > 6 │   <button className={before + `  px-2 p-4
++      │                                ^^^^^^^^^^
++  > 7 │ ${after}`} />
++      │ 
++    8 │ </>
++    9 │ 
 +  
-+  i This if statement only assigns when the variable is nullish, which ??= expresses directly.
++  i A consistent class order makes class lists easier to read and keeps changes to them small.
 +  
-+  i This rule is still being ac
++  i This rule belongs to the nursery group, which means it is not yet stable and may change in the future. Visit https://biomejs.dev/linter/#nursery for more information.
++  
++  i Unsafe fix: Sort the classes.
++  
++    4 4 │     <button className={myVar + " px-2 p-4"} />
++    5 5 │     <button className={before + " px-2 p-4 " + after} />
++    6   │ - ··<button·className={before·+·`··px-2·p-4
++    7   │ - ${after}`}·/>
++      6 │ + ··<button·className={before·+·`·p-4·px-2·${after}`}·/>
++    8 7 │   </>
++    9 8 │   
++  
++
++```
 ```
 
-**File**: `crates/biome_js_analyze/tests/specs/nursery/useNullishCoalescing/ifStatementInvalid.ts` (modified, +88/-7)
+**File**: `crates/biome_js_analyze/tests/specs/nursery/useTailwindSortedClasses/concatenation_valid.jsx` (added, +13/-0)
 ```diff
-@@ -65,25 +65,106 @@ if (rec3[ 'a' ] == null) {
- 	rec3['a'] = 1;
- }
- 
--// Calls in the subject: no fix
--declare function getRec(): { a: number | null };
--if (getRec().a == null) {
--	getRec().a = 1;
-+// Optional chaining in the test
-+declare let maybeRec: { a: string | null } | null;
-+if (maybeRec?.a == null) {
-+	maybeRec.a = 'default';
- }
- 
--if (getRec()['a'] == null) {
--	getRec()['a'] = 1;
-+// Static member test and computed member target
-+declare let mixedAccess: { a: number | null };
-+if (mixedAccess.a == null) {
-+	mixedAccess['a'] = 1;
- }
- 
--// `||=` body: only the `||=` is reported
-+// Parentheses around the test, the assignment, and the target
-+declare let wrapped: string | null;
-+if (((wrapped == null))) {
-+	wrapped = 'default';
-+}
-+if (wrapped == null) {
-+	((wrapped)) = 'default';
-+}
-+if (wrapped == null) {
-+	(wrapped = 'default');
-+}
+@@ -0,0 +1,13 @@
++// should not generate diagnostics
++<>
++  <button className={"tw:px-4 tw:py-2 " + myVar} />
++  <button className={myVar + " tw:px-4 tw:py-2"} />
++  <button className={before + " p-4 px-2 " + after} />
++  <button className={before + " " + after} />
++  <button className={"p-4 px-2" + suffix} />
++  <button className={`p-4 ${extra} px-2 ` + after} />
++  <button className={(saved = "p-4 ") + after} />
++  <button className={before + (update(), " px-2")} />
++  <button className={saved += " p-4"} />
++  <button className={"foo " + suffix} />
++</>
+```
+
+**File**: `crates/biome_js_analyze/tests/specs/nursery/useTailwindSortedClasses/concatenation_valid.jsx.snap` (added, +21/-0)
+```diff
+@@ -0,0 +1,21 @@
++---
++source: crates/biome_js_analyze/tests/spec_tests.rs
++expression: concatenation_valid.jsx
++---
++# Input
++```jsx
++// should not generate diagnostics
++<>
++  <button className={"tw:px-4 tw:py-2 " + myVar} />
++  <button className={myVar + " tw:px-4 tw:py-2"} />
++  <button className={before + " p-4 px-2 " + after} />
++  <button className={before + " " + after} />
++  <button className={"p-4 px-2" + suffix} />
++  <button className={`p-4 ${extra} px-2 ` + after} />
++  <button className={(saved = "p-4 ") + after} />
++  <button className={before + (update(), " px-2")} />
++  <button className={saved += " p-4"} />
++  <button className={"foo " + suffix} />
++</>
 +
-+// Parentheses around the target keep an anonymous function or class unnamed, so the fix
-+// keeps them
-+declare let unnamedFunction: (() => void) | null;
-+if (unnamedFunction == null) (unnamedFunction) = function () {};
-+if (unnamedFunction == null) (unnamedFunction) = () => {};
-+declare let unnamedClass: (new () => object) | null;
-+if (unnamedClass == null) (unnamedClass) = class {};
-+
-+// A named function keeps its own name, so the parentheses go
-+declare let namedFunction: (() => void) | null;
-+if (namedFunction == null) (namedFunction) = function named() {};
-+
-+// Type assertion around the subject
-+declare let asserted: string | null;
-+if ((asserted as string | null) == null) {
-+	asserted = 'default';
-+}
-+
-+// Compound check mixing strict and loose comparisons
-+declare let mixedCompound: string | null | undefined;
-+if (mixedCompound === null || mixedCompound == undefined) {
-+	mixedCompound = 'default';
-+}
-+
-+// `??=` body
-+declare let nullishAssign: { x: number } | null;
-+if (nullishAssign == null) {
-+	nullishAssign ??= makeObj();
-+}
-+
-+// `||=` body: reported by the `if` and by the `||=`
- declare let assign: { x: number } | null;
- if (!assign) {
- 	assign ||= makeObj();
- }
- 
-+// `else if`, labeled `if`, and unbraced `if` in a loop
-+declare let elseIfValue: string | null;
-+declare let labeled: string | null;
-+declare let inLoop: string | null;
-+declare const cond: boolean;
-+declare const items: string[];
-+if (cond) {
-+} else if (elseIfValue == null) {
-+	elseIfValue = 'default';
-+}
-+label: if (labeled == null) {
-+	labeled = 'default';
-+}
-+for (const item of items) if (inLoop == null) inLoop = item;
-+
- // Inner comment in the body: no fix
- declare let commented: string | null;
- if (commented == null) {
- 	// keep me
- 	commented = 'default';
- }
-+
-+// Type wrappers around the assigned target, which the fix keeps
-+declare let bangTarget: string | null;
-+if (bangTarget == null) bangTarget! = 'default';
-+
-+declare let castTarget: string | null;
-+if (castTarget == null) (castTarget as string | null) = 'default';
-+
-+// Type wrapper around the assignment, which the fix would drop: no fix
-+declare let castStatement: string | null;
-+if (castStatement == null) (castStatement = 'default') as string;
-+
-+declare let satisfiesStatement: string | null;
-+if (satisfiesStatement == null) (satisfiesStatement = 'default') satisfies string;
-+
-+// Type wrappers in a test that relies on the type of the value: no fix
-+declare let castFalsy: { a: string } | null;
-+if (!(castFalsy as { a: string } | null)) castFalsy = { a: '' };
-+
-+declare let castStrict: string | null;
-+if ((castStrict as string | null) === null) castStrict = 'default';
-+
++```
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13851** (2026-12-24): perf(analyze): compare rule names before group names (@dyc3)
-- **PR #13844** (2026-12-23): chore: deny bot agent authorship (@ematipico)
-- **PR #13843** (2026-12-23): chore: update sponsors (@ematipico)
-- **PR #13842** (closed): feat(lint): rename misspelled attributes in useValidAriaProps (@yfeng1714)
-- **PR #13840** (closed): fix(noUnknownAttribute): recognize Popover API attributes by default (@baisiqi6)
-- **PR #13833** (closed): fix(biome_js_analyze): unwrap satisfies expressions in useExplicitType (@k1yr5)
+- **PR #13872** (closed): fix(type_info): keep getter signature function types non-optional (@chiragjha1)
+- **PR #13871** (2026-12-27): fix(daemon): start a single server on Windows (@vgerasymenko)
+- **PR #13870** (2026-12-27): fix(daemon): exit a server that can't listen on Windows (@vgerasymenko)
+- **PR #13861** (2026-12-26): fix(lint): preserve comments when converting type aliases to interfaces (@lm1sz)
+- **PR #13860** (2026-12-25): ci: build coverage with the profile it runs with (@Hexay)
+- **PR #13857** (2026-12-25): fix(migrate): don't accept extends entries with quotes, and add security policy (@dyc3)
 
 ---
 
@@ -1659,16 +1564,16 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. lint): refine matching and fixes in useNullishCoalescing
+## X. migrate): don't accept extends entries with quotes, and add security policy
 
 **RULE**:
-When implementing operations in `.changeset/fix-use-nullish-coalescing-matching.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in biomejs/biome. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changeset/quoted-migrate-specifiers.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in biomejs/biome. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fe187124`: lint): refine matching and fixes in useNullishCoalescing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5eebad47`: migrate): don't accept extends entries with quotes, and add security policy. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/fix-use-nullish-coalescing-matching.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/quoted-migrate-specifiers.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
@@ -1677,7 +1582,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 "@biomejs/biome": patch
 ---
 
-Fixed [`useNullishCoalescing`](https://biomejs.dev/linter/rules/use-nullish-coalescing/) to recognize the checks it reports through optional chaining, bracket access, parentheses, and type assertions, such as `a?.b != null ? a.b : c`, to skip subjects that contain a call, and to withhold fixes that would drop comments or break the code.
+Fixed `biome migrate eslint` and `biome migrate stylelint` failing to load `extends` entries that contain a single quote. Biome now passes these entries to Node.js as data instead of evaluating them as JavaScript.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1687,7 +1592,7 @@ Fixed [`useNullishCoalescing`](https://biomejs.dev/linter/rules/use-nullish-coal
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fe187124` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5eebad47` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
