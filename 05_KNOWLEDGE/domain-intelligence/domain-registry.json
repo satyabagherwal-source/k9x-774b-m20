@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T09:39:08.847Z",
+  "last_updated": "2026-12-28T10:02:35.833Z",
   "total_records": 4928,
   "domains": {
     "A": {
@@ -10743,8 +10743,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "b4211cc57852f7bff58059dfbcb2835291616280585cbe51afc010bab18111c5",
-      "created_at": "2026-12-28T09:39:08.847Z"
+      "content_hash": "3ee3aa4c12c0e47c0ddbae36a1a2d0883fd6d4a968817bec2b26f26a6aee6785",
+      "created_at": "2026-12-28T10:02:35.833Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -83048,8 +83048,8 @@
       "title": "Architecture Intelligence: stencil-hq/tern Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-stencil-hq-tern-architecture-intelligence-stencil-hq-tern-core-invariants.md",
       "repository": "stencil-hq/tern",
-      "content_hash": "041f85be047f8973607909d0e9faa96ea8b73d06744d173b1f1077e1e3936677",
-      "created_at": "2026-12-25T13:23:52.497Z"
+      "content_hash": "53731d96c93f4e387d90387d4e3d6619723efd57d30aaa6695abbb8a769f6b19",
+      "created_at": "2026-12-28T10:02:23.526Z"
     },
     "domain_intelligence-architecture-intelligence-stencil-hq-tern-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-stencil-hq-tern-learnings-core-invariants",
@@ -83057,8 +83057,8 @@
       "title": "Architecture Intelligence: stencil-hq-tern-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-stencil-hq-tern-learnings-architecture-intelligence-stencil-hq-tern-learnings-co.md",
       "repository": "stencil-hq-tern-learnings",
-      "content_hash": "d11eb38c3bf373573b647a8c0aa0fac4b96dddd18d90289c6e96a68f3291816c",
-      "created_at": "2026-12-25T13:24:10.260Z"
+      "content_hash": "a1df16868606e3a5c9abb37ed1ecac50adb1b221b3cd5664d628b0626fd57e0b",
+      "created_at": "2026-12-28T10:02:31.659Z"
     },
     "DOM-D-A98CA79D": {
       "record_id": "DOM-D-A98CA79D",
@@ -86024,8 +86024,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "8d5c2d0196ce7d49eabadc625ee7cc5d5b316915c03840f7b3a30472f319795b",
-      "created_at": "2026-12-28T09:39:03.379Z"
+      "content_hash": "30f404a4a273c3443e2a972d88d771e9847b272380f8de1e46f1056e4ace2f08",
+      "created_at": "2026-12-28T10:02:34.012Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",

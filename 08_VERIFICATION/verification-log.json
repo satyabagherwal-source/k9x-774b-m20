@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261225-74R2",
-    "timestamp": "2026-12-25T12:37:41.198Z",
-    "repository": "beautifulrem/tdl-next",
-    "learningId": "learn-github-beautifulrem-tdl-next",
-    "contentHash": "edb9bda9139acb9f9f9341d7e46ad74a3a5efbfa6cafd24f66dd19a619a5f392",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261225-2NWV",
     "timestamp": "2026-12-25T13:02:12.367Z",
     "repository": "patrickdevivo/askgit",
@@ -7492,6 +7477,21 @@
     "contentHash": "00c081ba2aa81f3cc310595f8f017bb97e1692f31b97d028117c781bb30efbf5",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-YYJX",
+    "timestamp": "2026-12-28T10:02:22.701Z",
+    "repository": "stencil-hq/tern",
+    "learningId": "learn-github-stencil-hq-tern",
+    "contentHash": "b8173ecfdb8e047b75afd5bfddaa5b61ac5afe1333608411bda5a5d2bacce3a2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

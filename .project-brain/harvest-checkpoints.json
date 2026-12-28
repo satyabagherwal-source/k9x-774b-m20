@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-28T09:37:28.808Z",
+  "last_updated": "2026-12-28T10:02:22.721Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -23106,14 +23106,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-stencil-hq-tern",
-      "content_hash": "8a611d40a76338f47e3fb705235dfda12acb2459daa5a3987dbbb2a856f35cbf",
-      "verified_at": "2026-12-25T13:23:51.482Z",
+      "content_hash": "b8173ecfdb8e047b75afd5bfddaa5b61ac5afe1333608411bda5a5d2bacce3a2",
+      "verified_at": "2026-12-28T10:02:22.720Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T13:23:51.482Z"
+      "last_updated": "2026-12-28T10:02:22.720Z"
     },
     "HuggingFaceSwarms/SmolSwarm-9B": {
       "repository": "HuggingFaceSwarms/SmolSwarm-9B",

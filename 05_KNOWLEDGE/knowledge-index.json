@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-28T09:39:09.351Z",
+  "last_updated": "2026-12-28T10:02:36.177Z",
   "total_verified_learnings": 9430,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41920,
+  "total_items": 41923,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "b4211cc57852f7bff58059dfbcb2835291616280585cbe51afc010bab18111c5",
+      "content_hash": "3ee3aa4c12c0e47c0ddbae36a1a2d0883fd6d4a968817bec2b26f26a6aee6785",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T09:39:08.847Z"
+      "persisted_at": "2026-12-28T10:02:35.833Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "b91776bb708c40577e3738e81cb21dfa8bc3b4b89446793413b85420f98db47b",
+      "content_hash": "f644e2a8394db0ae37630ce55ea3486f3561dd466708729e1869efde60c89a8b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T09:39:09.351Z"
+      "persisted_at": "2026-12-28T10:02:36.177Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "a15222fa6cdb54f0916ea3135c1d73398b7172603833bcf57e97440aed081ce1",
+      "content_hash": "e53981739178460b7a63f35e780d2345f3c2aa2e8ff44db7e201e229de95e6b1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T09:39:03.886Z"
+      "persisted_at": "2026-12-28T10:02:34.356Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -557342,14 +557342,19 @@
       "slug": "stencil-hq-tern",
       "platform": "github",
       "source_url": "https://github.com/stencil-hq/tern",
-      "source_version": "fa1ef9ea",
-      "content_hash": "8a611d40a76338f47e3fb705235dfda12acb2459daa5a3987dbbb2a856f35cbf",
+      "source_version": "67f5e369",
+      "content_hash": "b8173ecfdb8e047b75afd5bfddaa5b61ac5afe1333608411bda5a5d2bacce3a2",
       "dossier_path": "07_PROJECT_LEARNING/stencil-hq-tern-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/stencil-hq-tern-learnings.md",
       "promoted_rules": [
         {
           "number": 15925,
           "title": "test(ui): gave the table measure fixture room for wider fonts",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16268,
+          "title": "repaired the lint and tests failing on main",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -557358,7 +557363,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T13:23:50.966Z",
+      "verified_at": "2026-12-28T10:02:22.253Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -557386,10 +557391,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-stencil-hq-tern-architecture-intelligence-stencil-hq-tern-core-invariants.md",
       "title": "Architecture Intelligence: stencil-hq/tern Core Invariants",
       "repository": "stencil-hq/tern",
-      "source_version": "fa1ef9ea",
-      "content_hash": "041f85be047f8973607909d0e9faa96ea8b73d06744d173b1f1077e1e3936677",
+      "source_version": "67f5e369",
+      "content_hash": "53731d96c93f4e387d90387d4e3d6619723efd57d30aaa6695abbb8a769f6b19",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T13:23:52.497Z"
+      "persisted_at": "2026-12-28T10:02:23.526Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-stencil-hq-tern": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-stencil-hq-tern",
@@ -557398,10 +557403,10 @@
       "relative_path": "08_VERIFICATION/stencil-hq-tern-verification-protocol-empirical-defect-shield-for-stencil-hq-ter.md",
       "title": "Verification Protocol: Empirical Defect Shield for stencil-hq/tern",
       "repository": "stencil-hq/tern",
-      "source_version": "fa1ef9ea",
-      "content_hash": "08f8af6776504010cbcd85a9c94a91b1946adca7c626a887fb46f1372587eedf",
+      "source_version": "67f5e369",
+      "content_hash": "5825ed16f73e8a4b99a1121c6e1161bf47ab706fb91368e8859cc946bfe4182e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T13:23:52.942Z"
+      "persisted_at": "2026-12-28T10:02:23.882Z"
     },
     "domain_intelligence-architecture-intelligence-stencil-hq-tern-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-stencil-hq-tern-learnings-core-invariants",
@@ -557411,9 +557416,9 @@
       "title": "Architecture Intelligence: stencil-hq-tern-learnings Core Invariants",
       "repository": "stencil-hq-tern-learnings",
       "source_version": "HEAD",
-      "content_hash": "d11eb38c3bf373573b647a8c0aa0fac4b96dddd18d90289c6e96a68f3291816c",
+      "content_hash": "a1df16868606e3a5c9abb37ed1ecac50adb1b221b3cd5664d628b0626fd57e0b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T13:24:10.260Z"
+      "persisted_at": "2026-12-28T10:02:31.659Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-stencil-hq-tern-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-stencil-hq-tern-learnings",
@@ -557423,9 +557428,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for stencil-hq-tern-learnings",
       "repository": "stencil-hq-tern-learnings",
       "source_version": "HEAD",
-      "content_hash": "28d1c5e970752e7b6028d051f51b1f22c7484d1392a962d92d4a32d997b7d744",
+      "content_hash": "4520fe6ef42ac333ee9ad0018598b973fd114d4e2c8f5bec592d67c3cf29e15c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T13:24:10.679Z"
+      "persisted_at": "2026-12-28T10:02:32.006Z"
     },
     "rule-15348": {
       "learning_id": "rule-15348",
@@ -571091,9 +571096,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "8d5c2d0196ce7d49eabadc625ee7cc5d5b316915c03840f7b3a30472f319795b",
+      "content_hash": "30f404a4a273c3443e2a972d88d771e9847b272380f8de1e46f1056e4ace2f08",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T09:39:03.379Z"
+      "persisted_at": "2026-12-28T10:02:34.012Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -583245,13 +583250,13 @@
       "item_id": "candidate_directive-message_edit-message_delete-fix-time-limits-under-client-clock-skew",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-52LL-message_edit-message_delete-fix-time-limits-under-client-clock-skew.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-Z8E1-message_edit-message_delete-fix-time-limits-under-client-clock-skew.md",
       "title": "message_edit, message_delete: Fix time limits under client clock skew.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "87c0d41804bd1a7b3ee17ef7beb3c1ef3ed138dfeeb3a7490b5bdeca747b10c7",
+      "content_hash": "9ca9cc6a786027c137acc0a9716bc31f8ed6880979505e9570ce19004fd20b42",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T09:39:08.265Z"
+      "persisted_at": "2026-12-28T10:02:35.450Z"
     },
     "rule-16060": {
       "learning_id": "rule-16060",
@@ -585458,13 +585463,13 @@
       "item_id": "candidate_directive-panels-show-and-drag-the-layer-panel-s-scrollbars",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-4YE8-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-Z6YX-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
       "title": "panels): show and drag the layer panel's scrollbars",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "fc526c2d831424d6c8604474cdc4af4edae67a9e633ade6dda50c9e2c3fc8ed0",
+      "content_hash": "87ca64aa647b2c0ee1da6fa9d64fd708a6f69daca8df660ad32c71c971cf13a0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T09:39:02.817Z"
+      "persisted_at": "2026-12-28T10:02:33.610Z"
     },
     "rule-16117": {
       "learning_id": "rule-16117",
@@ -590904,6 +590909,44 @@
       "content_hash": "804f38369ac740345753086f054c8771d83dd416ff40cca3c64502da2c705cae",
       "domain_letter": "H",
       "persisted_at": "2026-12-28T09:38:59.467Z"
+    },
+    "rule-16268": {
+      "learning_id": "rule-16268",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16268,
+      "title": "repaired the lint and tests failing on main",
+      "source_url": "https://github.com/stencil-hq/tern",
+      "source_version": "67f5e369",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T10:02:22.253Z"
+    },
+    "candidate_directive-repaired-the-lint-and-tests-failing-on-main": {
+      "item_id": "candidate_directive-repaired-the-lint-and-tests-failing-on-main",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YYVZ-repaired-the-lint-and-tests-failing-on-main.md",
+      "title": "repaired the lint and tests failing on main",
+      "repository": "stencil-hq/tern",
+      "source_version": "67f5e369",
+      "content_hash": "32c6505d98be5329015de2bd2b0e0810d3f6e2e80fac2c15697e08ad197cb313",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-28T10:02:23.137Z"
+    },
+    "candidate_directive-tern-repaired-the-lint-and-tests-failing-on-main": {
+      "item_id": "candidate_directive-tern-repaired-the-lint-and-tests-failing-on-main",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Z55L-tern-repaired-the-lint-and-tests-failing-on-main.md",
+      "title": "tern): repaired the lint and tests failing on main",
+      "repository": "stencil-hq-tern-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bc03b23b24024fefb28644dd498d4c5f14f9965826ef60b15dd816832780b3ce",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-28T10:02:31.258Z"
     }
   },
   "ai-builder-brain": {

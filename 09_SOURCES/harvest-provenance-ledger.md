@@ -22404,3 +22404,4 @@ Every entry in this ledger must capture:
 | `learn-github-patrickdevivo-askgit` | `https://github.com/patrickdevivo/askgit` | `cd0d10e7` | Multi-dimensional audit evidence | 2026-12-28T09:37:28.795Z |
 | `learn-dom-d-e1eead98` | `project://patrickdevivo-askgit` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/patrickdevivo-askgit-learnings.md` | 2026-12-28T09:38:10.641Z |
 | `learn-dom-b-f90ad610` | `project://patrickdevivo-askgit` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/patrickdevivo-askgit-learnings.md` | 2026-12-28T09:38:57.575Z |
+| `learn-github-stencil-hq-tern` | `https://github.com/stencil-hq/tern` | `67f5e369` | Multi-dimensional audit evidence | 2026-12-28T10:02:22.708Z |

@@ -15263,10 +15263,10 @@
     "repository": "stencil-hq/tern",
     "platform": "github",
     "sourceUrl": "https://github.com/stencil-hq/tern",
-    "sourceVersion": "fa1ef9ea",
+    "sourceVersion": "67f5e369",
     "license": "MIT",
-    "contentHash": "8a611d40a76338f47e3fb705235dfda12acb2459daa5a3987dbbb2a856f35cbf",
-    "lastHarvestedAt": "2026-12-25T13:23:51.469Z",
+    "contentHash": "b8173ecfdb8e047b75afd5bfddaa5b61ac5afe1333608411bda5a5d2bacce3a2",
+    "lastHarvestedAt": "2026-12-28T10:02:22.708Z",
     "learningId": "learn-github-stencil-hq-tern"
   },
   "hf-huggingfaceswarms-smolswarm-9b": {

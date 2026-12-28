@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T09:37:28.803Z",
-  "total_cycles_completed": 20983,
-  "total_learnings_persisted": 20983,
-  "total_rules_promoted": 17591,
+  "last_updated": "2026-12-28T10:02:22.717Z",
+  "total_cycles_completed": 20984,
+  "total_learnings_persisted": 20984,
+  "total_rules_promoted": 17592,
   "history": [
-    {
-      "timestamp": "2026-12-27T07:50:28.714Z",
-      "repository": "Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
-      "learningId": "learn-huggingface-infatoshi-glm-5-3-uncensored-exl3-3-0bpw",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-27T07:50:42.258Z",
       "repository": "rqlite/rqlite",
@@ -1403,6 +1396,13 @@
       "repository": "patrickdevivo/askgit",
       "learningId": "learn-github-patrickdevivo-askgit",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T10:02:22.717Z",
+      "repository": "stencil-hq/tern",
+      "learningId": "learn-github-stencil-hq-tern",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

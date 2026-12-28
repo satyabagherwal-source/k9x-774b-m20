@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-25T13:24:09.543Z",
+  "timestamp": "2026-12-28T10:02:31.041Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-stencil-hq-tern-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [stencil-hq-tern-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-25T13:24:09.543Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-28T10:02:31.041Z`  
 > **Learning ID**: `LEARN-EVO-stencil-hq-tern-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), C (Market & Business Intelligence)
-- **Confidence Rating**: 85%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), B (Product Intelligence), C (Market & Business Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 82%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from stencil-hq-tern-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/stencil-hq-tern-learnings.md`  
 > **Source**: github ([https://github.com/stencil-hq/tern](https://github.com/stencil-hq/tern))  
-> **Source Version**: `fa1ef9ea`  
+> **Source Version**: `67f5e369`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T13:23:49.212Z  
+> **Timestamp**: 2026-12-28T10:02:20.698Z  
 > **Learning ID**: `learn-github-stencil-hq-tern`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/stencil-hq-tern-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/stencil-hq/tern](https://github.com/stencil-hq/tern))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T13:23:49.109Z  
+> **Harvest Timestamp**: 2026-12-28T10:02:20.565Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: ⌥ Terminal with the workspace wired in. Built by Stencil Labs.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 3253 stars
+- **Stars / Engagement**: 3440 stars
 
 ---
 
@@ -74,7 +74,7 @@ use tern_sdk::{View, ui};
 
 use super::{App, DIALOG_ID, INPUT_ID, Ui};
 use crate::{
-	config::{choices, current_name, select_of},
+	config::{choices, current, current_name, select_of},
 	transcript::now_ms,
 	view::{Context, dock},
 };
@@ -106,6 +106,12 @@ impl App {
 		}
 	}
 
+	/// The session's thought level, when the agent has one.
+	pub(super) fn active_effort(&self) -> Option<&acp::SessionConfigSelectOption> {
+		select_of(&self.transcript.session.config, &acp::SessionConfigOptionCategory::ThoughtLevel)
+			.and_then(|(_, s)| current(s))
+	}
+
 	/// Uploads what the open subagent looked at. The loop comes back for the
 	/// rest, taking keys and the agent's events in between.
 	fn show_pictures(&mut self, ui: &mut Ui) {
@@ -115,7 +121,6 @@ impl App {
 				.show_pictures(call, &mut |bytes, mime| ui.blob(bytes, mime))
 		{
 			self.screen.dirty = true;
-			self.wake().wake();
 		}
 	}
 
@@ -179,8 +184,7 @@ impl App {
 		});
 		let config = &self.transcript.session.config;
 		let model = self.active_model().unwrap_or(&self.launch.agent.name);
-		let effort = select_of(config, &acp::SessionConfigOptionCategory::ThoughtLevel)
-			.and_then(|(_, s)| current_name(s));
+		let effort = self.active_effort();
 		let mode = match self
 			.session
 			.modes
@@ -242,7 +246,7 @@ impl App {
 				effort,
 				mode,
 				context: usage.map(|u| (u.used, u.size)),
-				cost: usage.and_then(|u| u.cost.as_ref()),
+				cost: self.transcript.session.cost.as_ref(),
 				ghost: &ghost,
 				folded: child.is_none() && self.overlays.folded(),
 			},
@@ -2190,14 +2194,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #677** (2026-12-24): **[iPadOS] No keyboard shortcut or setting to reopen/pin collapsed omp composer**
-  *Symptoms*: ### Problem On iPadOS (using a hardware keyboard, connected remotely to a macOS host running `tern 1.0.2 (2d7f515)`), the `omp` chat composer box at the bottom collapses by default, hiding the draft text until manually tapped.  This is especially jarring after using **Send selection to agent** (`⌥⌘L`) from a Git diff or file block: the snippet lands in the composer, but the composer stays closed so nothing is visible until you reach up and tap it. `⌃G` (`Edit Draft in Editor`) opens a floating Markdown sheet rather than reopening the bottom composer bar.  ### Expected - A keyboard shortcut to focus/reopen the bottom composer bar on iPadOS (or automatically expanding it when a selection is sent to the agent). - Optionally, a setting to keep the composer bar expanded on iPadOS when a hardware keyboard is attached.
-  **Post-Mortem & Fix Analysis**:
-  > Looking into this: after **Send selection to agent** the agent's composer should take focus and open on iPadOS too. Will report back with a repro.
-  > Reproduced headlessly on `main` with the touch client at iPad size (1180×820): sending a selection to an omp chat focuses its pane, but its composer never gets the keys and stays folded.  Cause: on touch clients, `stage::focus_grid` only gives a pane the keys while you are already typing (`softkeys::may_focus`), so that panes don't raise the on-screen keyboard by themselves. Sending a selection asks to type but doesn't count as that, so the focus is dropped. Fixing that next.  The pin you asked for already exists: **Settings › Agents › Chat › Keep composer open** (`keep_composer_open`), off by default. It keeps the composer open in full whether or not it has focus.
+- **Issue #1566** (2026-12-28): **Folded tool calls can display stale user messages after transcript rebuild**
+  *Symptoms*: After OMP compacts a long conversation, previously sent image messages can reappear between unrelated tool calls.  The session history and `tern capture --surfaces` both show the correct message order.  ### Reproduction  Reproduced independently with Tern's headless server and raw TSP frames, without OMP:  1. Enable reduced motion. 2. Add and settle two `omp.user` cards. 3. In one frame, delete both cards and reuse their IDs for tool calls in a folded work group.  The old user cards remain visible between tool steps, even though they have the `sf-work sf-folded` classes.  Using fresh IDs or rendering the deletion in a separate frame avoids the issue.  ### Environment  - Tern 1.0.5 (84aa050) - Windows + WSL2 - Also reproduced with headless Tern on Linux
 
-- **Issue #590** (2026-12-24): **[app][iOS] Host details: action rows overlap and connection identifier overflows in Simplified Chinese**
-  *Symptoms*: ## Environment - Tern iPhone client, portrait orientation, dark appearance - Interface language: Simplified Chinese (zh-Hans) - Connected to a macOS remote host; exact iOS app build and iOS version were not captured when the screenshot was taken.  ## Steps to reproduce 1. Connect the iPhone client to a remote host with a long host name / connection identity. 2. Open Hosts, then select the connected host to display its details. 3. Inspect the connection card and the action groups below the attached clients.  ## Actual behavior - The connection identifier is drawn beyond the right edge of its card. - The New session and Switch host controls are packed into the same row; their labels collide and are clipped. - Move up, Move down, Notifications, Disconnect and Forget host controls crowd together in the lower card, with icons and text misaligned or overlapping. - The action labels are difficult to distinguish, making their intended tap targets unclear.  ## Expected behavior The host details view should remain readable and interactive at iPhone widths: identifiers should wrap or truncate inside their card, and actions should lay out in distinct rows or reflow with sufficient spacing when localized labels or host names are long. No horizontal overflow or clipped/overlapping action text.  ## Screenshot Privacy-redacted reference based on the screenshot (identifiers, host names, usernames, fingerprints and IP address removed; image resized/redacted). The reported overlap is visible in
+- **Issue #1549** (2026-12-28): **Closing a remote host's last tab leaves it open in other windows**
+  *Symptoms*: ## Summary  When two windows are connected to the same remote host, closing the host's last tab in one window does not remove it from the other. Clicking the leftover tab restores the closed session on the host as a dead tab with no shell.  ## Environment  - Tern 1.0.5 (84aa050), macOS 27.2 - Affected code is unchanged on `main` (3883fb3)  ## Steps to reproduce  1. Connect windows A and C to remote host B, with one tab open on B. 2. In window C, close the tab with ×. 3. In window A, click the tab that is still there.  ## Expected  The tab closes in both windows at step 2.  ## Actual  - **Step 2:** the tab closes in C and on the host, but stays in A. - **Step 3:** the session returns on the host with its original id and   `"live": false`, and reappears in C.  Reproduces every time. Only the host's last tab is affected; with two tabs open, closing one updates both windows.  <details><summary>Repro script (single Mac, temporary profiles)</summary>  ```bash #!/bin/bash # macOS. One throwaway host (B) and two throwaway windows (A, C) on this machine. # Needs ~/.ssh/id_ed25519. Your own Tern settings and sessions are not used. T=/Applications/Tern.app/Contents/MacOS/tern R=$(mktemp -d /tmp/ternXXXX) PORT=8399 mkdir $R/{A,B,C} b()   { TERN_CONFIG_DIR=$R/B TERN_DAEMON_SOCKET=$R/B/d.sock $T "$@"; } ctl() { local w=$1; shift; $T ctl --control $R/$w.ctl "$@"; } show() {   echo "$1"   echo "  host B: $(b ls --json | jq -c '[.sessions[] | {id, live: [.tabs[].blocks[].live]}]')"   for w in
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2214,207 +2215,1109 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5b762f2f` (2026-12-24)
-**Commit Message**: test(ui): gave the table measure fixture room for wider fonts
+### Incident Patch 1: `dda8b86f` (2026-12-28)
+**Commit Message**: fix(tern): repaired the lint and tests failing on main
 
-- At the Linux system font's width its 380 px table could not hold the label on two lines beside the prose's floor and rightly scrolled, failing every CI run since the test landed.
+- Registered a phone for push once a remote host is connected, without waiting for its client.
+- Gave the scrollbar tap test the shared scrollbar's class and compared the checkout review with its resolved path.
+- Started the demo agent test's thread through stencil-thread.
 
-**File**: `lib/ui/src/layout/tests.rs` (modified, +5/-4)
+**File**: `app/tern-demo/src/agent/tests.rs` (modified, +15/-13)
 ```diff
-@@ -781,11 +781,12 @@ fn table_measure_gives_prose_the_room_short_columns_spare_on_two_lines() {
- 	// hold the prose's measure and the label only wrapped, to two lines at
- 	// most, while the date (under half the floor) stays whole; 380px hold less
- 	// than the measure and still fit; 300px are under the floors and scroll,
--	// the label whole again.
-+	// the label whole again. The text is small enough for that in system
-+	// fonts wider than the Mac's.
- 	let mut d = doc(
--		"table{border-collapse:collapse;-stencil-table-floor:200px;-stencil-table-measure:\
--		 300px}td{padding:0}.wide{width:4000px}.fits{width:480px}.tight{width:380px}.scrolls{width:\
--		 300px}",
-+		"table{font-size:13px;border-collapse:collapse;-stencil-table-floor:200px;\
-+		 -stencil-table-measure:300px}td{padding:0}.wide{width:4000px}.fits{width:480px}.\
-+		 tight{width:380px}.scrolls{width:300px}",
- 	);
- 	let prose = "Rescanned work folds before mounting and mounted folded blocks as stubs";
- 	let texts = ["06-14", "Rarely, a borderline repro", prose];
+@@ -47,19 +47,21 @@ impl Rig {
+ 			size,
+ 		};
+ 		let (shown, answers) = (Arc::clone(&screen), events.clone());
+-		std::thread::spawn(move || {
+-			let tty = Tty::new(size, received, move |bytes| {
+-				let mut screen = shown.lock();
+-				screen.feed(bytes);
+-				let mut answer = screen.take_replies();
+-				if let Some(surface) = screen.surfaces().live() {
+-					let ack = json!({ "ev": "ack", "sf": surface.id(), "s": surface.seq() });
+-					answer.extend(format!("\x1b_tsp;e;{ack}\x1b\\").bytes());
+-				}
+-				let _ = answers.send(Event::Input(answer));
+-			});
+-			let _ = end.send(Agent { name: "omp".into(), pace }.run(&tty, &launch));
+-		});
++		stencil_thread::Builder::new("test-demo-agent", stencil_thread::Qos::User)
++			.spawn(move || {
++				let tty = Tty::new(size, received, move |bytes| {
++					let mut screen = shown.lock();
++					screen.feed(bytes);
++					let mut answer = screen.take_replies();
++					if let Some(surface) = screen.surfaces().live() {
++						let ack = json!({ "ev": "ack", "sf": surface.id(), "s": surface.seq() });
++						answer.extend(format!("\x1b_tsp;e;{ack}\x1b\\").bytes());
++					}
++					let _ = answers.send(Event::Input(answer));
++				});
++				let _ = end.send(Agent { name: "omp".into(), pace }.run(&tty, &launch));
++			})
++			.expect("the agent's thread");
+ 		let rig = Self { screen, events, dir, ended };
+ 		rig.until("a composer", |doc| find(doc, |n| n.role() == Some("omp.composer.send")).is_some());
+ 		rig
+```
+
+**File**: `app/tern/src/view/git/changes/mod.rs` (modified, +1/-1)
+```diff
+@@ -545,7 +545,7 @@ mod tests {
+ 			git::review::showing(app, review)
+ 				.is_some_and(|shown| shown.path.as_deref() == Some("task.txt"))
+ 		});
+-		assert_eq!(git::root(&app, review), Some(root.at(checkout.0.clone())));
++		assert_eq!(git::root(&app, review), Some(root.at(checkout.0.canonicalize().unwrap())));
+ 		assert_eq!(app.session.pane(pane).unwrap().dir.path, dir);
+ 		assert!(source.git(&["status", "--porcelain"]).is_empty());
+ 	}
+```
+
+**File**: `app/tern/src/view/push.rs` (modified, +1/-1)
+```diff
+@@ -453,7 +453,7 @@ pub fn sync(app: &mut Tern) {
+ 			.session
+ 			.hosts()
+ 			.iter()
+-			.any(|host| pushes(&app.session, host) && link(&app.session, host).is_some())
++			.any(|host| pushes(&app.session, host) && host.link.state == HostState::Connected)
+ 	{
+ 		app.push.asked = true;
+ 		app.system.register_push();
+```
+
+**File**: `app/tern/src/view/softkeys.rs` (modified, +2/-2)
+```diff
+@@ -804,10 +804,10 @@ mod tests {
+ 			<div>
+ 				<input ref={&mut field} style="position:fixed;left:20px;top:200px;width:200px;height:30px;z-index:999"/>
+ 				<div class="tv" style="position:fixed;left:20px;top:300px;width:200px;height:100px;z-index:999">
+-					<div ref={&mut track} class="tv-bar has"/>
++					<div ref={&mut track} class="kit-bar tv-bar has"/>
+ 				</div>
+ 				<div ref={&mut editor} role="textbox" tabindex="0" style="position:fixed;left:20px;top:450px;width:200px;height:100px;z-index:999">
+-					<div ref={&mut rail} class="ed-sbar has" style="position:absolute;display:block;right:0;top:0;width:14px;height:100px"/>
++					<div ref={&mut rail} class="kit-bar ed-sbar has" style="position:absolute;display:block;right:0;top:0;width:14px;height:100px"/>
+ 				</div>
+ 			</div>
+ 		);
 ```
 
 ---
 
-### Incident Patch 2: `1fd48458` (2026-12-24)
-**Commit Message**: test: fixed four tests that depended on load or leftovers
+### Incident Patch 2: `67f5e369` (2026-12-28)
+**Commit Message**: refactor(css): moved merman-core and merman-render off cssparser 0.38
 
-- Canvas: waited for the worker to draw it, not only for its queued metadata.
-- Code scrolling: primed colors past the measured path, whose last band took in lines never seen.
-- Metal archive: kept the crash mark out of the shared temp folder, where one interrupted run failed every later one.
-- Dropped the English plural fallback test: every plural is translated now, and the library tests exact choices.
+- Added CSSOM `serialize_name`, `serialize_string_contents`, `Token::to_css`, `Parser::slice`, `Parser::expect_semicolon`, and `parse_important` to `stencil-css` and tightened parser visibility and formatting.
+- Vendored `merman-core` 0.9.2 (`vendor/merman-core`, `vendor/merman-core.patch`) to validate presentation values with `stencil-css` instead of `cssparser` 0.38.
+- Switched `vendor/merman-render` onto `stencil-css` and `stencil-color` via `src/css.rs` and regenerated `vendor/merman-render.patch`.
+- Removed `cssparser` 0.38, `cssparser-macros` 0.7.1, and `phf` 0.14 (`phf_shared` 0.14) from the workspace and `bench/Cargo.lock`.
 
-**File**: `app/tern/src/i18n.rs` (modified, +0/-20)
+**File**: `Cargo.lock` (modified, +19/-87)
 ```diff
-@@ -63,26 +63,6 @@ mod tests {
- 		super::CATALOG.validate().unwrap();
+@@ -1435,23 +1435,10 @@ version = "0.36.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "dae61cf9c0abb83bd659dab65b7e4e38d8236824c85f0f804f173567bda257d2"
+ dependencies = [
+- "cssparser-macros 0.6.1",
++ "cssparser-macros",
+  "dtoa-short",
+  "itoa",
+- "phf 0.13.1",
+- "smallvec",
+-]
+-
+-[[package]]
+-name = "cssparser"
+-version = "0.38.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "11119743ad110e8c1bdccd930d7f5c30c99e5fc76a7b63ec9807e84eef0c5f59"
+-dependencies = [
+- "cssparser-macros 0.7.1",
+- "dtoa-short",
+- "itoa",
+- "phf 0.14.0",
++ "phf",
+  "smallvec",
+ ]
+ 
+@@ -1465,16 +1452,6 @@ dependencies = [
+  "syn 2.0.119",
+ ]
+ 
+-[[package]]
+-name = "cssparser-macros"
+-version = "0.7.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d045de693cb712d0b22c6a64be5b953f67b3ce00ab5ad3dd5d8b441886ab8e1a"
+-dependencies = [
+- "quote",
+- "syn 3.0.9",
+-]
+-
+ [[package]]
+ name = "ctr"
+ version = "0.9.2"
+@@ -3487,7 +3464,7 @@ checksum = "2e815d50d9e411ba2690d730e6ec139c08260dddb756df315dbd16d01a587226"
+ dependencies = [
+  "memchr",
+  "pastey",
+- "phf 0.13.1",
++ "phf",
+  "phf_codegen",
+  "serde_json",
+ ]
+@@ -4245,7 +4222,7 @@ checksum = "691b898297b684292c8808d0285769fc05fb721a36ee5b62c75c8da83e60d350"
+ dependencies = [
+  "bitflags 2.13.2",
+  "cfg-if",
+- "cssparser 0.36.0",
++ "cssparser",
+  "encoding_rs",
+  "foldhash 0.2.0",
+  "hashbrown 0.17.1",
+@@ -4403,10 +4380,7 @@ dependencies = [
+ [[package]]
+ name = "merman-core"
+ version = "0.9.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f1d2afe2084c0223b772756489a5da51ad0ecbd195aef90268f3037648738796"
+ dependencies = [
+- "cssparser 0.38.0",
+  "euclid",
+  "granit-parser",
+  "htmlize",
+@@ -4418,6 +4392,7 @@ dependencies = [
+  "ryu-js",
+  "serde",
+  "serde_json",
++ "stencil-css",
+  "thiserror 2.0.21",
+  "unicode-general-category",
+  "unicode-segmentation",
+@@ -4441,7 +4416,6 @@ name = "merman-render"
+ version = "0.9.2"
+ dependencies = [
+  "base64 0.23.1",
+- "cssparser 0.38.0",
+  "dugong",
+  "indexmap 2.14.2",
+  "kurbo",
+@@ -4455,6 +4429,8 @@ dependencies = [
+  "ryu-js",
+  "serde",
+  "serde_json",
++ "stencil-color",
++ "stencil-css",
+  "stencil-encoding",
+  "stencil-xml",
+  "svgtypes",
+@@ -5652,19 +5628,8 @@ version = "0.13.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "c1562dc717473dbaa4c1f85a36410e03c047b2e7df7f45ee938fbef64ae7fadf"
+ dependencies = [
+- "phf_macros 0.13.1",
+- "phf_shared 0.13.1",
+- "serde",
+-]
+-
+-[[package]]
+-name = "phf"
+-version = "0.14.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "010378780309880b08997fae13be7834dba947d36393bd372f2b1556deb2a2f6"
+-dependencies = [
+- "phf_macros 0.14.0",
+- "phf_shared 0.14.0",
++ "phf_macros",
++ "phf_shared",
+  "serde",
+ ]
+ 
+@@ -5674,8 +5639,8 @@ version = "0.13.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "49aa7f9d80421bca176ca8dbfebe668cc7a2684708594ec9f3c0db0805d5d6e1"
+ dependencies = [
+- "phf_generator 0.13.1",
+- "phf_shared 0.13.1",
++ "phf_generator",
++ "phf_shared",
+ ]
+ 
+ [[package]]
+@@ -5685,17 +5650,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "135ace3a761e564ec88c03a77317a7c6b80bb7f7135ef2544dbe054243b89737"
+ dependencies = [
+  "fastrand",
+- "phf_shared 0.13.1",
+-]
+-
+-[[package]]
+-name = "phf_generator"
+-version = "0.14.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "aeb62e0959d5a1bebc965f4d15d9e2b7cea002b6b0f5ba8cde6cc26738467100"
+-dependencies = [
+- "fastrand",
+- "phf_shared 0.14.0",
++ "phf_shared",
+ ]
+ 
+ [[package]]
+@@ -5704,21 +5659,8 @@ version = "0.13.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "812f032b54b1e759ccd5f8b6677695d5268c588701effba24601f6932f8269ef"
+ dependencies = [
+- "phf_generator 0.13.1",
+- "phf_shared 0.13.1",
+- "proc-macro2",
+- "quote",
+- "syn 2.0.119",
+-]
+-
+-[[package]]
+-name = "phf_macros"
+-version = "0.14.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "5fa8d0ca26d424d27630da600c6624696e7dec8bf7b3b492b383c5dc49e5e085"
+-dependencies = [
+- "phf_generator 0.14.0",
+- "phf_shared 0.14.0",
++ "phf_generator",
++ "phf_shared",
+  "proc-macro2",
+  "quote",
+  "syn 2.0.119",
+@@ -5733,15 +5675,6 @@ dependencies = [
+  "siphasher",
+ ]
+ 
+-[[package]]
+-name = "phf_shared"
+-version = "0.14.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c6fd9027e2d9319be6349febd1db4e8d02aa544921200c9b777720ac34a3aa89"
+-dependencies = [
+- "siphasher",
+-]
+-
+ [[package]]
+ name = "pin-project-lite"
+ version = "0.2.17"
+@@ -7057,11 +6990,11 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "2cfaaa6035167f0e604e42723c7650d59ee269ef220d7bbe0565602c8a0173b9"
+ dependencies = [
+  "bitflags 2.13.2",
+- "cssparser 0.36.0",
++ "cssparser",
+  "derive_more",
+  "log",
+  "new_debug_unreachable",
+- "phf 0.13.1",
++ "phf",
+  "p
+```
+
+**File**: `Cargo.toml` (modified, +3/-3)
+```diff
+@@ -538,9 +538,6 @@ parquet = { version = "60.1.0", default-features = false, features = [
+ # 0.13 while lol_html and htmlize do: cssparser 0.38's phf 0.14 builds only
+ # for runtime.
+ phf = { version = "0.13.1", features = ["macros"] }
+-# One build: runtime enables `std` (only); phf_macros 0.14 (merman's
+-# cssparser 0.38) leaves it off.
+-phf_shared = { version = "0.14.0", default-features = false, features = ["std"] }
+ # One build: phf_macros 0.13 (cssparser 0.36, merman-core's lol_html) takes
+ # the defaults; runtime phf leaves them off.
+ phf_shared_0_13 = { package = "phf_shared", version = "0.13.1" }
+@@ -1311,6 +1308,8 @@ codegen-units = 1
+ [profile.wasm-player.package.tern]
+ rustflags = ["-Zlocation-detail=none", "--cfg=stencil_shipping", "-Zthreads=8"]
+ 
++# merman-core 0.9.2 with `// stencil patch:` replacing cssparser 0.38 with
++# stencil-css (vendor/merman-core.patch, to reapply on an upgrade).
+ # merman-render 0.9.2 with `// stencil patch:` fixes that match the web
+ # prototype's mermaid 11.16 (PLAN.md, diagram section) and omit invalid
+ # `transform: none` from plain-SVG fallback labels, and that parse XML and
+@@ -1385,6 +1384,7 @@ rustflags = ["-Zlocation-detail=none", "--cfg=stencil_shipping", "-Zthreads=8"]
+ [patch.crates-io]
+ android-activity = { path = "vendor/android-activity" }
+ khronos-egl = { path = "vendor/khronos-egl" }
++merman-core = { path = "vendor/merman-core" }
+ merman-render = { path = "vendor/merman-render" }
+ mio = { path = "vendor/mio" }
+ noq-proto = { path = "vendor/noq-proto" }
+```
+
+**File**: `bench/Cargo.lock` (modified, +389/-109)
+```diff
+@@ -220,6 +220,15 @@ version = "2.13.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06"
+ 
++[[package]]
++name = "block-buffer"
++version = "0.12.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "43e7eabd7bc4da18c621ff9b7b3c6709f373bc4894616cdc37a72d4cf98b5e88"
++dependencies = [
++ "hybrid-array",
++]
++
+ [[package]]
+ name = "block2"
+ version = "0.6.2"
+@@ -239,6 +248,16 @@ dependencies = [
+  "alloc-stdlib",
+ ]
+ 
++[[package]]
++name = "bstr"
++version = "1.14.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "a680398c10c7bc0488067c4612226ea905a85f607134b69f3068d505d58c4214"
++dependencies = [
++ "memchr",
++ "serde_core",
++]
++
+ [[package]]
+ name = "bumpalo"
+ version = "3.20.3"
+@@ -313,6 +332,15 @@ version = "0.2.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "f079e83a288787bcd14a6aea84cee5c87a67c5a3e660c30f557a3d24761b3527"
+ 
++[[package]]
++name = "cobs"
++version = "0.3.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "0fa961b519f0b462e3a3b4a34b64d119eeaca1d59af726fe450bbba07a9fc0a1"
++dependencies = [
++ "thiserror 2.0.21",
++]
++
+ [[package]]
+ name = "codespan-reporting"
+ version = "0.13.1"
+@@ -348,6 +376,12 @@ dependencies = [
+  "wasm-bindgen",
+ ]
+ 
++[[package]]
++name = "const-oid"
++version = "0.10.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "be95d4a884358a21a199689323c29e9256b4a1b315e22f183d155422041d3a9a"
++
+ [[package]]
+ name = "core-foundation"
+ version = "0.10.1"
+@@ -370,6 +404,15 @@ version = "1.0.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "7f8f80099a98041a3d1622845c271458a2d73e688351bf3cb999266764b81d48"
+ 
++[[package]]
++name = "cpufeatures"
++version = "0.3.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "792875f53bfca91efff5671af88fdc4e2522c9f2252002f23045316c3aaaba4f"
++dependencies = [
++ "libc",
++]
++
+ [[package]]
+ name = "crc32fast"
+ version = "1.5.3"
+@@ -411,26 +454,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "460fbee9c2c2f33933d720630a6a0bac33ba7053db5344fac858d4b8952d77d5"
+ 
+ [[package]]
+-name = "cssparser"
+-version = "0.38.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "11119743ad110e8c1bdccd930d7f5c30c99e5fc76a7b63ec9807e84eef0c5f59"
+-dependencies = [
+- "cssparser-macros",
+- "dtoa-short",
+- "itoa",
+- "phf",
+- "smallvec",
+-]
+-
+-[[package]]
+-name = "cssparser-macros"
+-version = "0.7.1"
++name = "crypto-common"
++version = "0.2.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d045de693cb712d0b22c6a64be5b953f67b3ce00ab5ad3dd5d8b441886ab8e1a"
++checksum = "ce6e4c961d6cd6c9a86db418387425e8bdeaf05b3c8bc1411e6dca4c252f1453"
+ dependencies = [
+- "quote",
+- "syn 3.0.9",
++ "hybrid-array",
+ ]
+ 
+ [[package]]
+@@ -473,6 +502,17 @@ dependencies = [
+  "thiserror 2.0.21",
+ ]
+ 
++[[package]]
++name = "digest"
++version = "0.11.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2"
++dependencies = [
++ "block-buffer",
++ "const-oid",
++ "crypto-common",
++]
++
+ [[package]]
+ name = "dispatch2"
+ version = "0.3.1"
+@@ -500,21 +540,6 @@ version = "1.2.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "75b325c5dbd37f80359721ad39aca5a29fb04c89279657cffdda8736d0c0b9d2"
+ 
+-[[package]]
+-name = "dtoa"
+-version = "1.0.11"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4c3cf4824e2d5f025c7b531afcb2325364084a16806f6d47fbc1f5fbd9960590"
+-
+-[[package]]
+-name = "dtoa-short"
+-version = "0.3.5"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "cd1511a7b6a56299bd043a9c167a6d2bfb37bf84a6dfceaba651168adfb43c87"
+-dependencies = [
+- "dtoa",
+-]
+-
+ [[package]]
+ name = "dunce"
+ version = "1.0.5"
+@@ -527,6 +552,18 @@ version = "1.19.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "0e9c71c2167ca323c882b99918929403426e2373ea17242ff5653e0d5e1058be"
+ 
++[[package]]
++name = "embedded-io"
++version = "0.4.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "ef1a6892d9eef45c8fa6b9e0086428a2cca8491aca8f787c534a3d6d0bcb3ced"
++
++[[package]]
++name = "embedded-io"
++version = "0.6.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "edd0f118536f44f5ccd48bcb8b111bdc3de888b58c74639dfb034a357d0f206d"
++
+ [[package]]
+ name = "encoding_rs"
+ version = "0.8.42"
+@@ -553,6 +590,17 @@ version = "1.0.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "00d174d5400e5e8fd687ad1049e2f578285fa914201b1af7e8b112a4546bd826"
+ 
++[[package]]
++name = "erased-serde"
++version = "0.4.12"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "8c54bb9649de9
+```
+
+**File**: `lib/color/src/css.rs` (modified, +2/-1)
+```diff
+@@ -20,7 +20,8 @@ use crate::{
+ 	ColorSpace, Hsl, Hwb, Lab, Lch, LinearSrgb, Oklab, Oklch, Rgb8, Rgba, Srgb, XyzD50, XyzD65,
+ };
+ 
+-/// All 148 CSS Color 4 §6.1 named colors (lowercase ASCII, RGB packed as `0xRRGGBB`).
++/// All 148 CSS Color 4 §6.1 named colors (lowercase ASCII, RGB packed as
++/// `0xRRGGBB`).
+ const NAMED_COLORS: [(&str, u32); 148] = [
+ 	("aliceblue", 0xf0_f8ff),
+ 	("antiquewhite", 0xfa_ebd7),
+```
+
+**File**: `lib/css/src/lib.rs` (modified, +2/-1)
+```diff
+@@ -51,7 +51,8 @@ pub mod values;
+ /// The CSS tokenizer-parser a [`Syntax::Native`] grammar reads.
+ pub use parser::{
+ 	BasicParseError, CowStr, Delimiter, ParseError as SyntaxError, Parser, ParserState,
+-	SourceLocation, SourcePosition, Token,
++	SourceLocation, SourcePosition, Token, parse_important, serialize_identifier, serialize_name,
++	serialize_string, serialize_string_contents,
+ };
+ // Constructor paths for compiled sheet expressions, including in crates
+ // that only depend on the UI facade.
+```
+
+**File**: `lib/css/src/parse.rs` (modified, +47/-36)
+```diff
+@@ -79,7 +79,7 @@ impl Ctx<'_> {
+ 
+ /// Parses a comma-separated list into a stack-backed `SmallVec`, avoiding a
+ /// heap allocation for short lists.
+-pub(crate) fn parse_comma_small<'i, T, const N: usize>(
++pub fn parse_comma_small<'i, T, const N: usize>(
+ 	input: &mut Parser<'i>,
+ 	mut parse: impl FnMut(&mut Parser<'i>) -> ResultAt<'i, T>,
+ ) -> ResultAt<'i, SmallVec<[T; N]>> {
+@@ -307,16 +307,10 @@ impl Run for CssList<Declaration> {
+ 	) -> ResultAt<'i, ()> {
+ 		let out = self.to_mut();
+ 		match link {
+-			Some(providers) => {
+-				validation::linked_into(providers, name, val.raw, val.important, out)
++			Some(providers) => validation::linked_into(providers, name, val.raw, val.important, out),
++			None => {
++				declarations_into_hinted(name, val.raw, val.important, val.has_paren_or_escape, out)
+ 			},
+-			None => declarations_into_hinted(
+-				name,
+-				val.raw,
+-				val.important,
+-				val.has_paren_or_escape,
+-				out,
+-			),
+ 		}
  	}
  
--	#[test]
--	fn english_fallback_plurals_follow_english_rules_in_every_language() {
--		let japanese = Locale::parse("ja").unwrap();
--		assert!(
--			!super::CATALOG
--				.get_for(&japanese, "core.search.tally")
--				.is_empty()
+@@ -472,7 +466,12 @@ fn parse_sheet_iterative<D: Run>(
+ 	sheet: &mut Stylesheet<D>,
+ ) {
+ 	let mut stack: SmallVec<[Frame<D>; 8]> = SmallVec::new();
+-	stack.push(Frame::Top { media: None, layer: None, apply: None, close_at_curly: false });
++	stack.push(Frame::Top {
++		media:          None,
++		layer:          None,
++		apply:          None,
++		close_at_curly: false,
++	});
+ 
+ 	while let Some(frame) = stack.last_mut() {
+ 		let (in_style, close_at_curly) = match frame {
+@@ -488,7 +487,8 @@ fn parse_sheet_iterative<D: Run>(
+ 					Some(b';') => input.advance_one(),
+ 					Some(b'}') => {
+ 						input.advance_one();
+-						if let Some(Frame::Style { selectors, media, layer, run, at, apply }) = stack.pop()
++						if let Some(Frame::Style { selectors, media, layer, run, at, apply }) =
++							stack.pop()
+ 						{
+ 							emit_rule(sheet, selectors, media, layer, run, at);
+ 							if let Some((first, prelude)) = apply {
+@@ -499,7 +499,8 @@ fn parse_sheet_iterative<D: Run>(
+ 					},
+ 					Some(b) => break Some(b),
+ 					None => {
+-						if let Some(Frame::Style { selectors, media, layer, run, at, apply }) = stack.pop()
++						if let Some(Frame::Style { selectors, media, layer, run, at, apply }) =
++							stack.pop()
+ 						{
+ 							emit_rule(sheet, selectors, media, layer, run, at);
+ 							if let Some((first, prelude)) = apply {
+@@ -577,8 +578,10 @@ fn parse_sheet_iterative<D: Run>(
+ 					},
+ 					Ok(AtPrelude::Keyframes(kf_name)) => {
+ 						input.open_curly_block();
+-						let res = input
+-							.parse_nested_block(|sub| parse_keyframes_block(sub, kf_name, ctx, sheet));
++						let res = input.parse_nested_block(|sub| {
++							parse_keyframes_block(sub, kf_name, ctx, sheet);
++							Ok::<(), CssError<Cause<'_>>>(())
++						});
+ 						if let Err(err) = res {
+ 							let loc = input.source_location_at(start_pos);
+ 							ctx.error(loc, &err, input.slice_from(start_pos));
+@@ -624,7 +627,8 @@ fn parse_sheet_iterative<D: Run>(
+ 						}
+ 						input.advance_one(); // enter `{`
+ 						if in_style {
+-							let Some(Frame::Style { selectors, media, layer, run, at, .. }) = stack.last_mut()
++							let Some(Frame::Style { selectors, media, layer, run, at, .. }) =
++								stack.last_mut()
+ 							else {
+ 								unreachable!()
+ 							};
+@@ -646,10 +650,10 @@ fn parse_sheet_iterative<D: Run>(
+ 							}
+ 							stack.push(Frame::Style {
+ 								selectors: child_selectors,
+-								media:     new_media,
+-								layer:     new_layer,
+-								run:       D::default(),
+-								at:        None,
++								media: new_media,
++								layer: new_layer,
++								run: D::default(),
++								at: None,
+ 								apply,
+ 							});
+ 						} else {
+@@ -699,7 +703,8 @@ fn parse_sheet_iterative<D: Run>(
+ 			let abort_on_bare_curly = name.as_bytes().first() != Some(&b'-')
+ 				|| (!name.starts_with("--")
+ 					&& !crate::eq_ignore_ascii_case_in(&name, IGNORED_PROPERTIES));
+-			match input.scan_raw_declaration_value(STOP_SEMICOLON | STOP_CURLY_CLOSE, abort_on_bare_curly)
++			match input
++				.scan_raw_declaration_value(STOP_SEMICOLON | STOP_CURLY_CLOSE, abort_on_bare_curly)
+ 			{
+ 				Ok(val) if val.aborted_at_curly => {
+ 					input.reset(&start);
+@@ -751,13 +756,14 @@ fn parse_sheet_iterative<D: Run>(
+ 		}
+ 
+ 		// 4. Qualified rule (`selector { … }`).
+-		let prelude = input.parse_until_before(
+-			Delimiter::CURLY_BRACKET_BLOCK | close_delim,
+-			|sub| match stack.last().unwrap() {
++		let prelude =
++			input.parse_until_before(Delimiter::CURLY_BRACKET_BLOCK | close_delim, |sub| match stack
++				.last()
++				.unwrap()
++			{
+ 				Frame::Top { .. } => selectors::selector_list(sub),
+ 				Frame::Style { selectors, .. } => selectors::nested_selector_list(sub, selectors),
+-			},
 -		);
--		with_locale(japanese, || {
--			assert_eq!(
--				stencil_i18n::tr!("core.search.tally", count = 1usize, files = 1usize),
--				"1 match in 1 file"
--			);
--			assert_eq!(
--				stencil_i18n::tr!("core.search.tally", count = 2usize, files = 3usize),
--				"2 matches in 3 files"
--			);
--		});
++			});
+ 		if input.bytes().get(input.position().byte_index()) == Some(&b'{') {
+ 			match prelude {
+ 				Err(err) => {
+@@ -1042,7 +1048,6 @@ fn layer_names<'i>(input: &mut Parser<'i>) -> ResultAt<'i, Vec<Vec<String>>> {
+ 	})
+ }
+ 
+-
+ /// Parses an `@media` prelude.
+ fn media_query<'i>(input: &mut Parser<'i>) -> ResultAt<'i, MediaQ
+```
+
+**File**: `lib/css/src/parser/escape.rs` (modified, +44/-29)
+```diff
+@@ -8,9 +8,9 @@ use xutf::{UnitSet, Utf8};
+ const STRING_SPECIAL: UnitSet =
+ 	UnitSet::from_ranges(&[0x00..=0x1f, b'"'..=b'"', b'\\'..=b'\\', 0x7f..=0x7f]);
+ 
+-/// Writes `value` as a double-quoted, escaped CSS string literal.
+-pub(crate) fn serialize_string(value: &str, dest: &mut impl fmt::Write) -> fmt::Result {
+-	dest.write_str("\"")?;
++/// Escapes the inner contents of a double-quoted CSS string without the outer
++/// quotes.
++pub fn serialize_string_contents(value: &str, dest: &mut impl fmt::Write) -> fmt::Result {
+ 	let bytes = value.as_bytes();
+ 	let mut i = 0;
+ 	while let Some(rel) = STRING_SPECIAL.find::<Utf8>(&bytes[i..]) {
+@@ -29,37 +29,22 @@ pub(crate) fn serialize_string(value: &str, dest: &mut impl fmt::Write) -> fmt::
+ 	if i < bytes.len() {
+ 		dest.write_str(&value[i..])?;
+ 	}
++	Ok(())
++}
++
++/// Writes `value` as a double-quoted, escaped CSS string literal.
++pub fn serialize_string(value: &str, dest: &mut impl fmt::Write) -> fmt::Result {
++	dest.write_str("\"")?;
++	serialize_string_contents(value, dest)?;
+ 	dest.write_str("\"")
+ }
+ 
+-/// Writes `value` as a CSS identifier, escaping characters per CSSOM §2.1.
+-pub(crate) fn serialize_identifier(value: &str, dest: &mut impl fmt::Write) -> fmt::Result {
+-	if value.is_empty() {
+-		return Ok(());
+-	}
+-	if value == "-" {
+-		return dest.write_str(r"\-");
+-	}
++/// Writes `value` as a CSS name (identifier payload without leading-digit
++/// escaping, used for `#hash` tokens and identifier suffixes).
++pub fn serialize_name(value: &str, dest: &mut impl fmt::Write) -> fmt::Result {
+ 	let bytes = value.as_bytes();
++	let mut start = 0;
+ 	let mut i = 0;
+-	if bytes[0] == b'-' {
+-		if bytes.get(1) == Some(&b'-') {
+-			dest.write_str("--")?;
+-			i = 2;
+-		} else if bytes.get(1).is_some_and(u8::is_ascii_digit) {
+-			dest.write_str("-")?;
+-			write_hex_escape(bytes[1], dest)?;
+-			i = 2;
+-		} else {
+-			dest.write_str("-")?;
+-			i = 1;
+-		}
+-	} else if bytes[0].is_ascii_digit() {
+-		write_hex_escape(bytes[0], dest)?;
+-		i = 1;
 -	}
 -
- 	#[test]
- 	fn shipped_languages_translate_and_unshipped_falls_back_to_english() {
- 		let locales = super::CATALOG.locales();
-```
-
-**File**: `app/tern/src/view/stage/tests.rs` (modified, +18/-2)
-```diff
-@@ -1589,8 +1589,24 @@ fn canvas(code: &str) -> (Tern, u64) {
- 		.find(|p| p.plugin.as_ref().is_some_and(|p| p.kind == CANVAS))
- 		.expect("Lua opened a native canvas")
- 		.id;
--	app.poll();
--	app.poll();
-+	// The call answers once the canvas is queued; its worker draws it after.
-+	let drawn = |app: &Tern| {
-+		let term = app.session.pane(pane).and_then(|p| p.term.as_ref());
-+		term.is_some_and(|term| {
-+			term.screen().surfaces().iter().any(|sf| {
-+				sf.role() == Some("plugin.tern.canvas")
-+					&& sf
-+						.doc()
-+						.get("main")
-+						.is_some_and(|main| main.children().len() > 1)
-+			})
-+		})
-+	};
-+	while !drawn(&app) {
-+		assert!(std::time::Instant::now() < deadline, "the canvas is drawn");
-+		app.poll();
-+		std::thread::sleep(std::time::Duration::from_millis(1));
+-	let mut start = i;
+ 	while i < bytes.len() {
+ 		let b = bytes[i];
+ 		if b >= 0x80 || b.is_ascii_alphanumeric() || b == b'-' || b == b'_' {
+@@ -86,6 +71,36 @@ pub(crate) fn serialize_identifier(value: &str, dest: &mut impl fmt::Write) -> f
+ 	Ok(())
+ }
+ 
++/// Writes `value` as a CSS identifier, escaping characters per CSSOM §2.1.
++pub fn serialize_identifier(value: &str, dest: &mut impl fmt::Write) -> fmt::Result {
++	if value.is_empty() {
++		return Ok(());
 +	}
- 	app.render();
- 	app.ui.update(0.0);
- 	fit(&mut app);
-```
-
-**File**: `lib/code/tests/perf.rs` (modified, +13/-4)
-```diff
-@@ -138,6 +138,7 @@ fn steady_scrolling_allocates_nothing_and_keystrokes_land() {
- 	let mut renderer = gfx::Renderer::new(&gpu);
- 	const LINES: usize = 8_000;
- 	const PRIME: usize = 240;
-+	const PAST: usize = 60;
- 	const WARM: usize = 60;
- 	let text = corpus(LINES);
- 	let size = text.len() as u64;
-@@ -237,13 +238,21 @@ fn steady_scrolling_allocates_nothing_and_keystrokes_land() {
- 	// in, allocating their window slots, and on a loaded machine they arrive
- 	// late, so rows paint plain and the glyph buckets grow to a new
- 	// high-water mark. Both are first-visit fills, not steady scrolling.
--	for _ in 0..PRIME {
-+	// Colors are asked for in bands reaching past the viewport, placed
-+	// differently each time through: primed only as far as the measured
-+	// frames go, their last band would take in lines never seen.
-+	for _ in 0..PRIME + PAST {
- 		now += 1000.0 / 120.0;
--		stencil_highlight::settle_trackers();
- 		step(&mut app, &mut renderer, now);
-+		// A sync can ask for lines the lexer passed unpublished: scrolled past
-+		// without them, they would arrive on the second visit.
-+		while stencil_highlight::settle_trackers() {
-+			frame(&mut app, &mut renderer, now);
++	if value == "-" {
++		return dest.write_str(r"\-");
++	}
++	let bytes = value.as_bytes();
++	let i = if bytes[0] == b'-' {
++		if bytes.get(1) == Some(&b'-') {
++			dest.write_str("--")?;
++			2
++		} else if bytes.get(1).is_some_and(u8::is_ascii_digit) {
++			dest.write_str("-")?;
++			write_hex_escape(bytes[1], dest)?;
++			2
++		} else {
++			dest.write_str("-")?;
++			1
 +		}
- 	}
--	app.code
--		.with(&mut app.ui, |ui, view, doc| view.scroll_by(ui, doc, 0.0, -37.0 * PRIME as f64));
-+	app.code.with(&mut app.ui, |ui, view, doc| {
-+		view.scroll_by(ui, doc, 0.0, -37.0 * (PRIME + PAST) as f64)
-+	});
- 	for _ in 0..WARM {
- 		now += 1000.0 / 120.0;
- 		step(&mut app, &mut renderer, now);
++	} else if bytes[0].is_ascii_digit() {
++		write_hex_escape(bytes[0], dest)?;
++		1
++	} else {
++		0
++	};
++	serialize_name(&value[i..], dest)
++}
++
+ /// Writes `\<lowercase hex> ` for an ASCII byte (`0x01..=0x7f`).
+ #[inline]
+ fn write_hex_escape(byte: u8, dest: &mut impl fmt::Write) -> fmt::Result {
 ```
 
-**File**: `lib/gfx/src/gpu/metal/archive.rs` (modified, +4/-3)
+**File**: `lib/css/src/parser/mod.rs` (modified, +76/-37)
 ```diff
-@@ -660,8 +660,10 @@ mod tests {
- 	fn a_pipeline_built_while_the_archive_is_written_never_waits_for_it() {
- 		autoreleasepool(|_| {
- 			let device = MTLCreateSystemDefaultDevice().expect("a Metal device");
--			let dir =
--				std::env::temp_dir().join(format!("stencil-metal-archive-busy-{}", std::process::id()));
-+			// The crash mark goes beside the store: in a folder of its own, one
-+			// left by this process exiting mid-write reaches no later run.
-+			let root = tempfile::tempdir().unwrap();
-+			let dir = root.path().join("1.0.0");
- 			let archive = Archive::open_in(&device, MTLLanguageVersion::Version2_1, &dir)
- 				.expect("Metal makes binary archives");
- 			let (sent, built) = flume::bounded(1);
-@@ -681,7 +683,6 @@ mod tests {
- 			});
- 			assert_eq!(archive.hits.load(Ordering::Relaxed), 0);
- 			assert_eq!(archive.missed.load(Ordering::Relaxed), 1, "compiled directly, queued to add");
--			let _ = std::fs::remove_dir_all(&dir);
- 		});
+@@ -10,23 +10,23 @@
+ 
+ mod escape;
+ mod nth;
+-pub(crate) mod token;
++pub mod token;
+ 
+ use std::{cell::Cell, ops::BitOr};
+ 
+ use xutf::{UnitSet, Utf8, Utf16};
+ 
+-pub use self::token::{CowStr, Token};
+-pub(crate) use self::{
+-	escape::{serialize_identifier, serialize_string},
+-	nth::parse_nth,
+-};
+ use self::token::{
+ 	STOP_BANG, STOP_COMMA, STOP_CURLY_CLOSE, STOP_CURLY_OPEN, STOP_MASK, STOP_PAREN_CLOSE,
+ 	STOP_SEMICOLON, STOP_SQUARE_CLOSE, consume_ident, consume_number, consume_string, next_token,
+ 	scan_decl_value, skip_balanced_block, skip_comments, skip_until_stop, skip_ws,
+ 	skip_ws_and_comments, starts_ident, starts_number, try_consume_ident_matching,
+ };
++pub use self::{
++	escape::{serialize_identifier, serialize_name, serialize_string, serialize_string_contents},
++	nth::parse_nth,
++	token::{CowStr, Token},
++};
+ 
+ /// A byte offset in the parser's source string.
+ #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+@@ -57,22 +57,22 @@ pub struct Delimiter {
+ }
+ 
+ impl Delimiter {
+-	/// No stop delimiters.
+-	pub const NONE: Self = Self { bits: 0 };
+-	/// `{`
+-	pub const CURLY_BRACKET_BLOCK: Self = Self { bits: STOP_CURLY_OPEN };
+-	/// `;`
+-	pub const SEMICOLON: Self = Self { bits: STOP_SEMICOLON };
+ 	/// `!`
+ 	pub const BANG: Self = Self { bits: STOP_BANG };
+-	/// `,`
+-	pub const COMMA: Self = Self { bits: STOP_COMMA };
+ 	/// `}`
+ 	pub const CLOSE_CURLY_BRACKET: Self = Self { bits: STOP_CURLY_CLOSE };
+-	/// `]`
+-	pub const CLOSE_SQUARE_BRACKET: Self = Self { bits: STOP_SQUARE_CLOSE };
+ 	/// `)`
+ 	pub const CLOSE_PARENTHESIS: Self = Self { bits: STOP_PAREN_CLOSE };
++	/// `]`
++	pub const CLOSE_SQUARE_BRACKET: Self = Self { bits: STOP_SQUARE_CLOSE };
++	/// `,`
++	pub const COMMA: Self = Self { bits: STOP_COMMA };
++	/// `{`
++	pub const CURLY_BRACKET_BLOCK: Self = Self { bits: STOP_CURLY_OPEN };
++	/// No stop delimiters.
++	pub const NONE: Self = Self { bits: 0 };
++	/// `;`
++	pub const SEMICOLON: Self = Self { bits: STOP_SEMICOLON };
+ 
+ 	#[inline]
+ 	const fn from_block(block: BlockType) -> Self {
+@@ -162,7 +162,7 @@ pub enum BasicParseError {
+ }
+ 
+ /// Either a built-in syntax error or a grammar-specific custom error `E`.
+-#[derive(Clone, Debug, PartialEq, thiserror::Error)]
++#[derive(Clone, Debug, PartialEq, Eq, thiserror::Error)]
+ pub enum ParseError<E> {
+ 	/// A tokenizer / low-level syntax error.
+ 	#[error(transparent)]
+@@ -194,7 +194,7 @@ impl<E> ParseError<E> {
+ 
+ /// Single-pass scanned declaration value returned by
+ /// [`Parser::scan_raw_declaration_value`].
+-pub(crate) struct RawDeclValue<'i> {
++pub struct RawDeclValue<'i> {
+ 	pub raw:                 &'i str,
+ 	pub important:           bool,
+ 	pub has_curly_block:     bool,
+@@ -223,7 +223,11 @@ impl LineCursor {
+ 	fn locate(&mut self, bytes: &[u8], target: usize) -> SourceLocation {
+ 		let target = target.min(bytes.len());
+ 		if self.cr_ff == 0 {
+-			self.cr_ff = if CR_FF_SET.find::<Utf8>(bytes).is_some() { 2 } else { 1 };
++			self.cr_ff = if CR_FF_SET.find::<Utf8>(bytes).is_some() {
++				2
++			} else {
++				1
++			};
+ 		}
+ 		let rewind = target < self.pos;
+ 		let (start_i, start_line, mut line_start) = if rewind {
+@@ -279,7 +283,7 @@ impl LineCursor {
  	}
  
+ 	#[cold]
+-	fn locate_cr_ff(
++	const fn locate_cr_ff(
+ 		bytes: &[u8],
+ 		mut i: usize,
+ 		target: usize,
+@@ -333,22 +337,22 @@ impl<'i> Parser<'i> {
+ 	}
+ 
+ 	#[inline]
+-	pub(crate) fn bytes(&self) -> &'i [u8] {
++	pub(crate) const fn bytes(&self) -> &'i [u8] {
+ 		self.src.as_bytes()
+ 	}
+ 
+ 	#[inline]
+-	pub(crate) fn advance_one(&mut self) {
++	pub(crate) const fn advance_one(&mut self) {
+ 		self.pos += 1;
+ 	}
+ 
+ 	#[inline]
+-	pub(crate) fn advance_by(&mut self, n: usize) {
++	pub(crate) const fn advance_by(&mut self, n: usize) {
+ 		self.pos += n;
+ 	}
+ 
+ 	#[inline]
+-	pub(crate) fn open_curly_block(&mut self) {
++	pub(crate) const fn open_curly_block(&mut self) {
+ 		self.pos += 1;
+ 		self.at_start_of = Some(BlockType::CurlyBracket);
+ 	}
+@@ -377,6 +381,13 @@ impl<'i> Parser<'i> {
+ 		self.source_location_at(self.position())
+ 	}
+ 
++	/// The source text in `range`.
++	#[inline]
++	#[must_use]
++	pub fn slice(&self, range: std::ops::Range<SourcePosition>) -> &'i str {
++		&self.src[range.start.0..range.end.0]
++	}
++
+ 	/// The source text from `start` to the current position.
+ 	#[inline]
+ 	#[must_use]
+@@ -393,7 +404,7 @@ impl<'i> Parser<'i> {
+ 
+ 	/// Rewinds the parser to a previously captured [`ParserState`].
+ 	#[inline]
+-	pub fn reset(&mut self, state: &ParserState) {
++	pub const fn reset(&mut self, state: &ParserState) {
+ 		self.pos = state.pos;
+ 		self.at_start_of = state.at_start_of;
+ 	}
+@@ -407,7 +418,8 @@ impl<'i> Parser<'i> {
+ 		}
+ 	}
+ 
+-	/// Returns the byte at `self.pos` if in scope (caller already skipped ws/comments).
++	/// Returns the byte at `self.pos` if in scope (caller already skipped
++	/// ws/comments).
+ 	#[inline]
+ 	pub(crate) fn peek_current_in_scope(&self) -> Option<u8> {
+ 		let b = *self.src.as_bytes().get(self.pos)?;
+@@ -491,8 +503,7 @@ impl<'i> Parser<'i> {
+ 		} else if b0 != b'-'
 ```
 
 ---
 
-### Incident Patch 3: `6faf1775` (2026-12-24)
-**Commit Message**: fix(surface): kept an opening transcript filling in over frames
+### Incident Patch 3: `856b352d` (2026-12-28)
+**Commit Message**: fix(surface): stopped folded thoughts from re-expanding while closing
 
-- Only blocks already showing count as lost by a resize; those of a first fill, still hidden, mounted all at once and held the frame.
+- Kept Reader's `sf-work-arrive` animation off `.sf-closing` so closing work blocks play `sf-fold-close` instead of snapping.
+- Preserved a closing thought step's `rail_seats` until its exit finishes so held steps do not reappear and expand mid-close.
+- Treated `Kind::Toast` as an aside in `thoughts::aside` so status toasts do not fold a live thought's rail.
 
-**File**: `app/tern-surface/src/view.rs` (modified, +1/-1)
+**File**: `app/tern-surface/src/fold.rs` (modified, +37/-35)
 ```diff
-@@ -2478,7 +2478,7 @@ struct Filling {
- 	hidden:    bool,
- 	/// A reveal of the previous window must not fade a replacement.
- 	fade:      Option<AnimId>,
--	/// The last frame that began a mount with blocks in the region.
-+	/// The last frame that began a mount with blocks showing in the region.
- 	held:      Option<u64>,
- 	/// The frame ([`stencil_ui::Document::frame_count`]) [`Self::left`]
- 	/// counts for: by the clock, a stopped timeline would never start
+@@ -2607,41 +2607,6 @@ fn apply(ui: &mut UiDocument, st: &mut State, key: &str, model: bool) {
+ 		// A thought shown in part: its rails' first steps stay out of sight,
+ 		// and a block whose every rail they cover folds with them.
+ 		let held = if show == Show::Inline { held } else { 0 };
+-		if model {
+-			let mut seated: Vec<Seat> = Vec::with_capacity(step.bodies.len());
+-			let mut left = held;
+-			// The last finished rail shown so far, which the next one joins.
+-			let mut above: Option<usize> = None;
+-			for body in &step.bodies {
+-				let skip = left.min(body.steps);
+-				left -= skip;
+-				let mut seat = Seat { skip, ..Seat::default() };
+-				if rail && skip < body.steps {
+-					if body.live {
+-						above = None;
+-					} else {
+-						if let Some(i) = above {
+-							seated[i].below = true;
+-							seat.above = true;
+-						}
+-						above = Some(seated.len());
+-					}
+-				}
+-				seated.push(seat);
+-			}
+-			for (body, seat) in step.bodies.iter().zip(seated) {
+-				if st
+-					.transcript
+-					.rail_seats
+-					.get(&body.md)
+-					.copied()
+-					.unwrap_or_default()
+-					!= seat
+-				{
+-					seats.push((body.md.clone(), seat));
+-				}
+-			}
+-		}
+ 		let mut closing = false;
+ 		for (j, id) in step.ids.iter().enumerate() {
+ 			let el = st.nodes.get(id).map(|m| m.el);
+@@ -2683,6 +2648,43 @@ fn apply(ui: &mut UiDocument, st: &mut State, key: &str, model: bool) {
+ 				ui.toggle_class(el, "sf-work-inline", inline);
+ 			}
+ 		}
++		// Keep a closing thought's rail seated as it showed until the closing
++		// finishes: resetting `skip` mid-close puts held steps back on screen.
++		if model && !closing {
++			let mut seated: Vec<Seat> = Vec::with_capacity(step.bodies.len());
++			let mut left = held;
++			// The last finished rail shown so far, which the next one joins.
++			let mut above: Option<usize> = None;
++			for body in &step.bodies {
++				let skip = left.min(body.steps);
++				left -= skip;
++				let mut seat = Seat { skip, ..Seat::default() };
++				if rail && skip < body.steps {
++					if body.live {
++						above = None;
++					} else {
++						if let Some(i) = above {
++							seated[i].below = true;
++							seat.above = true;
++						}
++						above = Some(seated.len());
++					}
++				}
++				seated.push(seat);
++			}
++			for (body, seat) in step.bodies.iter().zip(seated) {
++				if st
++					.transcript
++					.rail_seats
++					.get(&body.md)
++					.copied()
++					.unwrap_or_default()
++					!= seat
++				{
++					seats.push((body.md.clone(), seat));
++				}
++			}
++		}
+ 		// A reply whose opening thoughts show (opened under their line, read
+ 		// inline, or whole as the growing run's last step) takes back the gap
+ 		// to what sits above it, as a step shown whole in `main` does, easing
 ```
 
-**File**: `app/tern-surface/src/view/blocks.rs` (modified, +1/-1)
+**File**: `app/tern-surface/src/thoughts.rs` (modified, +2/-1)
 ```diff
-@@ -1362,7 +1362,7 @@ fn paced(
- 	let main = cx.st.regions[0];
- 	let mounted = cx.ui.mounted_items(main);
- 	let now = cx.ui.frame_count();
--	if !mounted.is_empty() {
-+	if !mounted.is_empty() && !cx.st.transcript.fill.hidden {
- 		cx.st.transcript.fill.held = Some(now);
+@@ -292,7 +292,8 @@ pub(crate) fn sync_tail(cx: &mut Cx<'_>, main: &Node) {
+ 
+ /// Whether a node can follow a thought without closing its rail.
+ pub(crate) fn aside(node: &Node) -> bool {
+-	matches!(part::chat(node), Some(Chat::Note | Chat::Notice))
++	node.kind() == Kind::Toast
++		|| matches!(part::chat(node), Some(Chat::Note | Chat::Notice))
+ 		|| fold::gallery(node)
+ 		|| fold::footer(node)
+ 		|| Props(node.props()).flag("hidden")
+```
+
+**File**: `app/tern-surface/styles/omp-chat-reader.css` (modified, +1/-1)
+```diff
+@@ -2622,7 +2622,7 @@
+ 	:scope.sf-main .sf-work-line:not(.inert):hover {
+ 		color: var(--t1);
  	}
- 	let held = mounted.start.max(wanted.start)..mounted.end.min(wanted.end);
+-	:scope.sf-main > .sf-work {
++	:scope.sf-main > .sf-work:not(.sf-closing) {
+ 		animation: sf-work-arrive 0.22s var(--out) backwards;
+ 	}
+ }
+```
+
+**File**: `app/tern/CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -105,6 +105,7 @@ versions (`src/changelog.rs`).
+ #### omp & agent chats
+ 
+ - **Approve and execute** in plan reviews was unreadable in light themes
++- Folded thinking steps could briefly expand and jump while new work streamed in
+ - On touchscreens, dragging a text selection to a chat's edge didn't scroll it
+ - Long chats could freeze or stutter
+ - Text you just typed could briefly disappear while omp was busy
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #857** (closed): feat(plugins): add an ACP Sessions example for batch archiving Codex … (@RedMiS7)
-- **PR #773** (closed): perf(gfx): skipped the transcript mask above the fade (@felipebz)
-- **PR #710** (2026-12-24): fix(remote): honored IdentitiesOnly when choosing login keys (@roboomp)
-- **PR #708** (closed): Use system emoji on macOS (@vlnka)
-- **PR #706** (2026-12-24): feat(notifications): played a sound for agents while tern is in front (@roboomp)
-- **PR #676** (closed): feat(files): show the Files pane's views as one-click buttons in every layout (@tn-17)
+- **PR #1617** (2026-12-28): fix(gfx): bounded cleartype atlas mappings (@roboomp)
+- **PR #1616** (2026-12-28): fix(surface): retired replaced nodes before mounting folded calls (@roboomp)
+- **PR #1615** (2026-12-28): fix(acpchat): drew antigravity's highest thinking level on the ring (@roboomp)
+- **PR #1614** (2026-12-28): fix(term): scrolled chats under finger selection drags (@roboomp)
+- **PR #1613** (2026-12-28): fix(remote): synced the last tab close across windows (@roboomp)
+- **PR #1611** (2026-12-28): fix(macos): stopped the window menu from repeating system items (@roboomp)
 
 ---
 
@@ -2434,38 +3337,57 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test(ui): gave the table measure fixture room for wider fonts
+## X. tern): repaired the lint and tests failing on main
 
 **RULE**:
-When implementing operations in `lib/ui/src/layout/tests.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in stencil-hq/tern. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `app/tern-demo/src/agent/tests.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in stencil-hq/tern. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5b762f2f`: test(ui): gave the table measure fixture room for wider fonts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `dda8b86f`: tern): repaired the lint and tests failing on main. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `lib/ui/src/layout/tests.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `app/tern-demo/src/agent/tests.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-	// the label whole again. The text is small enough for that in system
-	// fonts wider than the Mac's.
-		"table{font-size:13px;border-collapse:collapse;-stencil-table-floor:200px;\
-		 -stencil-table-measure:300px}td{padding:0}.wide{width:4000px}.fits{width:480px}.\
-		 tight{width:380px}.scrolls{width:300px}",
+		stencil_thread::Builder::new("test-demo-agent", stencil_thread::Qos::User)
+			.spawn(move || {
+				let tty = Tty::new(size, received, move |bytes| {
+					let mut screen = shown.lock();
+					screen.feed(bytes);
+					let mut answer = screen.take_replies();
+					if let Some(surface) = screen.surfaces().live() {
+						let ack = json!({ "ev": "ack", "sf": surface.id(), "s": surface.seq() });
+						answer.extend(format!("\x1b_tsp;e;{ack}\x1b\\").bytes());
+					}
+					let _ = answers.send(Event::Input(answer));
+				});
+				let _ = end.send(Agent { name: "omp".into(), pace }.run(&tty, &launch));
+			})
+			.expect("the agent's thread");
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-	// the label whole again.
-		"table{border-collapse:collapse;-stencil-table-floor:200px;-stencil-table-measure:\
-		 300px}td{padding:0}.wide{width:4000px}.fits{width:480px}.tight{width:380px}.scrolls{width:\
-		 300px}",
+		std::thread::spawn(move || {
+			let tty = Tty::new(size, received, move |bytes| {
+				let mut screen = shown.lock();
+				screen.feed(bytes);
+				let mut answer = screen.take_replies();
+				if let Some(surface) = screen.surfaces().live() {
+					let ack = json!({ "ev": "ack", "sf": surface.id(), "s": surface.seq() });
+					answer.extend(format!("\x1b_tsp;e;{ack}\x1b\\").bytes());
+				}
+				let _ = answers.send(Event::Input(answer));
+			});
+			let _ = end.send(Agent { name: "omp".into(), pace }.run(&tty, &launch));
+		});
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5b762f2f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `dda8b86f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

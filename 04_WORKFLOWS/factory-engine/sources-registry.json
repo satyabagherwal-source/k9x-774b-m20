@@ -59,8 +59,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-28T08:18:13.892Z",
-    "lastVerified": "2026-12-28T08:18:13.892Z",
+    "lastChecked": "2026-12-28T10:02:30.298Z",
+    "lastVerified": "2026-12-28T10:02:30.298Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -77,8 +77,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-28T09:37:34.169Z",
-    "lastVerified": "2026-12-28T09:37:34.169Z",
+    "lastChecked": "2026-12-28T10:02:30.305Z",
+    "lastVerified": "2026-12-28T10:02:30.305Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -550,9 +550,9 @@
   "defguard-defguard": {
     "name": "defguard",
     "officialUrl": "https://github.com/DefGuard/defguard",
-    "lastChecked": "2026-12-28T01:32:33.965Z",
+    "lastChecked": "2026-12-28T10:02:25.604Z",
     "revisionIdentifier": "c95311cb",
-    "lastVerified": "2026-12-28T01:32:33.965Z"
+    "lastVerified": "2026-12-28T10:02:25.604Z"
   },
   "topoteretes-cognee": {
     "name": "cognee",
@@ -2422,9 +2422,9 @@
   "pinecone-io-examples": {
     "name": "examples",
     "officialUrl": "https://github.com/pinecone-io/examples",
-    "lastChecked": "2026-12-26T20:40:07.962Z",
+    "lastChecked": "2026-12-28T10:02:27.731Z",
     "revisionIdentifier": "22ceec40",
-    "lastVerified": "2026-12-26T20:40:07.962Z"
+    "lastVerified": "2026-12-28T10:02:27.731Z"
   },
   "1jehuang-jcode": {
     "name": "1jehuang/jcode",
@@ -3066,9 +3066,9 @@
   "koderover-zadig": {
     "name": "zadig",
     "officialUrl": "https://github.com/koderover/zadig",
-    "lastChecked": "2026-12-27T00:05:03.656Z",
+    "lastChecked": "2026-12-28T10:02:22.816Z",
     "revisionIdentifier": "7eafba1f",
-    "lastVerified": "2026-12-27T00:05:03.656Z"
+    "lastVerified": "2026-12-28T10:02:22.816Z"
   },
   "doobidoo-mcp-memory-service": {
     "name": "doobidoo/mcp-memory-service",
@@ -8337,5 +8337,36 @@
     "lastChecked": "2026-12-28T09:36:00.586Z",
     "revisionIdentifier": "df0b2641",
     "lastVerified": "2026-12-28T09:36:00.586Z"
+  },
+  "stencil-hq-tern": {
+    "name": "stencil-hq/tern",
+    "officialUrl": "https://github.com/stencil-hq/tern",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-28T10:02:20.565Z",
+    "lastVerified": "2026-12-28T10:02:20.565Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-stencil-hq-tern",
+    "contentHash": "b8173ecfdb8e047b75afd5bfddaa5b61ac5afe1333608411bda5a5d2bacce3a2",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 21,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "serpapi-google-search-results-nodejs": {
+    "name": "google-search-results-nodejs",
+    "officialUrl": "https://github.com/serpapi/google-search-results-nodejs",
+    "lastChecked": "2026-12-28T10:02:17.736Z",
+    "revisionIdentifier": "f6d03fc9",
+    "lastVerified": "2026-12-28T10:02:17.736Z"
+  },
+  "lottie-react-native-lottie-react-native": {
+    "name": "lottie-react-native",
+    "officialUrl": "https://github.com/lottie-react-native/lottie-react-native",
+    "lastChecked": "2026-12-28T10:02:20.414Z",
+    "revisionIdentifier": "5450bcfc",
+    "lastVerified": "2026-12-28T10:02:20.414Z"
   }
 }
