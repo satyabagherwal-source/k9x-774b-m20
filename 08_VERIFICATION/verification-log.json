@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261225-ZAGJ",
-    "timestamp": "2026-12-25T05:03:41.491Z",
-    "repository": "alibaba/zvec",
-    "learningId": "learn-github-alibaba-zvec",
-    "contentHash": "e3339876b54fca3696f69e2e27dfbe987e61a642f3ac190ee8a4ac298c6a838f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261225-G52S",
-    "timestamp": "2026-12-25T05:16:47.668Z",
-    "repository": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
-    "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf",
-    "contentHash": "a1ec5a45bcae8f0bf2924c8a24bd7ec0a6f9dabd1a15fdf08ee175a3a0f4a74e",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261225-G98F",
-    "timestamp": "2026-12-25T05:16:53.055Z",
-    "repository": "meta/folly",
-    "learningId": "learn-github-meta-folly",
-    "contentHash": "d18d504b9cd1b815c308092dd567f0a8c16c1bcf1d71af2a8301b0ec699d8aeb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261225-GFVB",
     "timestamp": "2026-12-25T05:17:01.655Z",
     "repository": "langchain4j/langchain4j",
@@ -7490,6 +7445,51 @@
     "repository": "freenet/freenet-core",
     "learningId": "learn-github-freenet-freenet-core",
     "contentHash": "ac7c628838dc43971fc703e182bc10edbbc76f0a6c2600b2c07ebb68c4a62065",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-P4A7",
+    "timestamp": "2026-12-28T03:22:48.943Z",
+    "repository": "fishaudio/drama-3",
+    "learningId": "learn-huggingface-fishaudio-drama-3",
+    "contentHash": "0758346c0d7788b80f39fee02e7e56c5ccbf490c643f9a2ff234b25e0524c609",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-P69M",
+    "timestamp": "2026-12-28T03:22:51.514Z",
+    "repository": "apache/arrow",
+    "learningId": "learn-github-apache-arrow",
+    "contentHash": "727d48509412f7379d557fb227163d2f5ef07d04094558208cc2a1534a6b4af7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-PC8F",
+    "timestamp": "2026-12-28T03:22:59.247Z",
+    "repository": "chaos-mesh/chaos-mesh",
+    "learningId": "learn-github-chaos-mesh-chaos-mesh",
+    "contentHash": "4cfb44002642cadebc27351026c63900f0d0e764c5d0db28d4bcfffbab7a1131",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

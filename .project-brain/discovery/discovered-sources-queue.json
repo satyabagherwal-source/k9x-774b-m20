@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-28T03:06:49.527Z",
+  "updated_at": "2026-12-28T03:23:08.589Z",
   "stats": {
-    "total_discovered": 23407,
-    "approved_pending_harvest": 22264,
+    "total_discovered": 23409,
+    "approved_pending_harvest": 22266,
     "harvested_count": 0,
     "rejected_count": 1143,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22220,
+      "COMMUNITY_AND_EXPERT": 22222,
       "OFFICIAL_DOCUMENTATION": 696,
       "STANDARDS_AND_SPECIFICATIONS": 269,
       "ENGINEERING_BLOGS": 16,
@@ -506985,6 +506985,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/thaw-app-thaw-learnings.md",
         "fileName": "thaw-app-thaw-learnings.md"
+      }
+    },
+    "SRC-D45AA3DC65CB": {
+      "id": "SRC-D45AA3DC65CB",
+      "url": "https://github.com/apache/parquet-format/pull/585",
+      "title": "https://github.com/apache/parquet-format/pull/585",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T03:23:04.622Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-arrow-learnings.md",
+        "fileName": "apache-arrow-learnings.md"
+      }
+    },
+    "SRC-6D002C690F69": {
+      "id": "SRC-6D002C690F69",
+      "url": "https://github.com/chaos-mesh/chaos-mesh/pull/5386",
+      "title": "https://github.com/chaos-mesh/chaos-mesh/pull/5386",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T03:23:08.589Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md",
+        "fileName": "chaos-mesh-chaos-mesh-learnings.md"
       }
     }
   }

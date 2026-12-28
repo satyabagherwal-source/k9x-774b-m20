@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T03:06:50.681Z",
+  "last_updated": "2026-12-28T03:23:10.186Z",
   "total_records": 4920,
   "domains": {
     "A": {
@@ -19898,8 +19898,8 @@
       "title": "Content & Information Intelligence: apache/arrow Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-arrow-content-information-intelligence-apache-arrow-core-invariants.md",
       "repository": "apache/arrow",
-      "content_hash": "43efea24b568d08428593922ca4d0ab6f00765c9e4e9512a8bc3b78797f5f976",
-      "created_at": "2026-12-25T05:03:31.093Z"
+      "content_hash": "c5de4369e571f6c163d0e38d02dded6bcaf8242a44fe706f664625c03681a26f",
+      "created_at": "2026-12-28T03:22:52.757Z"
     },
     "domain_intelligence-architecture-intelligence-greptimeteam-greptimedb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-greptimeteam-greptimedb-core-invariants",
@@ -19916,8 +19916,8 @@
       "title": "Content & Information Intelligence: apache-arrow-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-arrow-learnings-content-information-intelligence-apache-arrow-learnings-c.md",
       "repository": "apache-arrow-learnings",
-      "content_hash": "b77faddd22f73806f8023b1ca4978ea7da182da5309e5a29a51aaeaa697d4669",
-      "created_at": "2026-12-25T05:03:47.526Z"
+      "content_hash": "637495935ede3e91c1b6d87ded8459f446407863d15e8f95ae9680b3d64f818c",
+      "created_at": "2026-12-28T03:23:05.839Z"
     },
     "DOM-D-A21D48E1": {
       "record_id": "DOM-D-A21D48E1",
@@ -21831,8 +21831,8 @@
       "title": "Research & Knowledge Intelligence: fishaudio/drama-3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fishaudio-drama-3-research-knowledge-intelligence-fishaudio-drama-3-core-inva.md",
       "repository": "fishaudio/drama-3",
-      "content_hash": "ba55fcb376dab51a5fbb96ebb3e6c976781071aff615cd4fbb8aa2b0a3beb9f4",
-      "created_at": "2026-12-25T03:16:04.466Z"
+      "content_hash": "92cfc7291a4c5baa7aca15aa81ce5eca61ffb82400f34ac8c4c9cf7ab9574746",
+      "created_at": "2026-12-28T03:22:49.575Z"
     },
     "domain_intelligence-content-information-intelligence-kcl-lang-kcl-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-kcl-lang-kcl-core-invariants",
@@ -21891,8 +21891,8 @@
       "title": "Research & Knowledge Intelligence: hf-fishaudio-drama-3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fishaudio-drama-3-learnings-research-knowledge-intelligence-hf-fishaudio-dram.md",
       "repository": "hf-fishaudio-drama-3-learnings",
-      "content_hash": "f975afc0021ab4f21f03607bb20197ba52e98418dc509c843161894d82d2f123",
-      "created_at": "2026-12-25T03:16:21.590Z"
+      "content_hash": "fd3202f103b81443c7c396212834012d353898175faba8ee24ed476e4a784b6d",
+      "created_at": "2026-12-28T03:23:07.354Z"
     },
     "domain_intelligence-content-information-intelligence-kcl-lang-kcl-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-kcl-lang-kcl-learnings-core-invariants",
@@ -27742,8 +27742,8 @@
       "title": "Content & Information Intelligence: chaos-mesh/chaos-mesh Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-chaos-mesh-chaos-mesh-content-information-intelligence-chaos-mesh-chaos-mesh-cor.md",
       "repository": "chaos-mesh/chaos-mesh",
-      "content_hash": "0eb33c454ba7834e5e756f2b0d3e72d2b1c414356678e60ee969ab1b68a1e4d3",
-      "created_at": "2026-12-20T05:41:32.185Z"
+      "content_hash": "cb4a2a1b17b096f65f1f85366732bcd73a5ecd5662ba9ff0b4324b6c37e77c66",
+      "created_at": "2026-12-28T03:23:00.341Z"
     },
     "domain_intelligence-content-information-intelligence-encode-httpx-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-encode-httpx-learnings-core-invariants",
@@ -27760,8 +27760,8 @@
       "title": "Content & Information Intelligence: chaos-mesh-chaos-mesh-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-chaos-mesh-chaos-mesh-learnings-content-information-intelligence-chaos-mesh-chao.md",
       "repository": "chaos-mesh-chaos-mesh-learnings",
-      "content_hash": "ec6d4c660bbe490b214728a9e05b89348169d0050ffd6c9899e602232f7c5c29",
-      "created_at": "2026-12-26T17:05:21.322Z"
+      "content_hash": "6ff00cd62893e647d02cb0730fe5a34ad00feb035c7657e958e06246926a0c8b",
+      "created_at": "2026-12-28T03:23:10.186Z"
     },
     "domain_intelligence-technical-construction-intelligence-aio-libs-aiohttp-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-aio-libs-aiohttp-core-invariants",

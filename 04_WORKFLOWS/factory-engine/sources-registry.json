@@ -77,8 +77,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-28T03:06:45.618Z",
-    "lastVerified": "2026-12-28T03:06:45.618Z",
+    "lastChecked": "2026-12-28T03:23:03.794Z",
+    "lastVerified": "2026-12-28T03:23:03.794Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -219,9 +219,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-28T02:17:05.922Z",
+    "lastChecked": "2026-12-28T03:23:00.323Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-28T02:17:05.922Z"
+    "lastVerified": "2026-12-28T03:23:00.323Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -989,12 +989,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "tursodatabase-turso": {
-    "name": "tursodatabase/turso",
+    "name": "turso",
     "officialUrl": "https://github.com/tursodatabase/turso",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-26T12:54:11.904Z",
-    "lastVerified": "2026-12-26T12:54:11.904Z",
+    "lastChecked": "2026-12-28T03:22:57.611Z",
+    "lastVerified": "2026-12-28T03:22:57.611Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tursodatabase-turso",
@@ -1003,7 +1003,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "c1021adc"
   },
   "sharkdp-fd": {
     "name": "fd",
@@ -1066,9 +1067,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-12-27T19:29:00.480Z",
+    "lastChecked": "2026-12-28T03:22:55.293Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-12-27T19:29:00.480Z"
+    "lastVerified": "2026-12-28T03:22:55.293Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -1745,14 +1746,14 @@
     "officialUrl": "https://github.com/chaos-mesh/chaos-mesh",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-26T17:05:11.170Z",
-    "lastVerified": "2026-12-26T17:05:11.170Z",
+    "lastChecked": "2026-12-28T03:22:56.894Z",
+    "lastVerified": "2026-12-28T03:22:56.894Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-chaos-mesh-chaos-mesh",
-    "contentHash": "0a3492308d9545cae5eef9e8572cd5274b5a113fbea7c089c72bc297ecea7bbe",
+    "contentHash": "4cfb44002642cadebc27351026c63900f0d0e764c5d0db28d4bcfffbab7a1131",
     "promotedRulesCount": 1,
-    "recentFixesCount": 8,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -7469,5 +7470,46 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "apache-arrow": {
+    "name": "apache/arrow",
+    "officialUrl": "https://github.com/apache/arrow",
+    "sourceType": "github",
+    "technology": "C++",
+    "lastChecked": "2026-12-28T03:22:49.106Z",
+    "lastVerified": "2026-12-28T03:22:49.106Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-apache-arrow",
+    "contentHash": "727d48509412f7379d557fb227163d2f5ef07d04094558208cc2a1534a6b4af7",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-fishaudio-drama-3": {
+    "name": "fishaudio/drama-3",
+    "officialUrl": "https://huggingface.co/fishaudio/drama-3",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-28T03:22:47.673Z",
+    "lastVerified": "2026-12-28T03:22:47.673Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-fishaudio-drama-3",
+    "contentHash": "0758346c0d7788b80f39fee02e7e56c5ccbf490c643f9a2ff234b25e0524c609",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "gao-sun-eul": {
+    "name": "eul",
+    "officialUrl": "https://github.com/gao-sun/eul",
+    "lastChecked": "2026-12-28T03:22:50.832Z",
+    "revisionIdentifier": "b5c3bd0a",
+    "lastVerified": "2026-12-28T03:22:50.832Z"
   }
 }

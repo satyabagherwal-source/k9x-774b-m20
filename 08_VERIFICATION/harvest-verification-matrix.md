@@ -22313,3 +22313,6 @@
 | `CYCLE-20261228-49IC` | `2026-12-28T03:06:35.940Z` | `thaw-app/Thaw` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16224` | Yes (`b7637bb2...`) |
 | `CYCLE-20261228-4BFK` | `2026-12-28T03:06:38.432Z` | `fission/fission` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16225` | Yes (`255e73a4...`) |
 | `CYCLE-20261228-4DL9` | `2026-12-28T03:06:41.229Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16226` | Yes (`ac7c6288...`) |
+| `CYCLE-20261228-P4A7` | `2026-12-28T03:22:48.943Z` | `fishaudio/drama-3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fishaudio-drama-3-learnings.md` | Yes (`0758346c...`) |
+| `CYCLE-20261228-P69M` | `2026-12-28T03:22:51.514Z` | `apache/arrow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16227` | Yes (`727d4850...`) |
+| `CYCLE-20261228-PC8F` | `2026-12-28T03:22:59.247Z` | `chaos-mesh/chaos-mesh` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16228` | Yes (`4cfb4400...`) |

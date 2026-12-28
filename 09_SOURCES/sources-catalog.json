@@ -1455,8 +1455,8 @@
     "sourceUrl": "https://huggingface.co/fishaudio/drama-3",
     "sourceVersion": "hf-fishaudio-drama-3",
     "license": "Open-Source",
-    "contentHash": "a3389f9e4f1bc5dea3b783d2f1c6e1c5c4053fac5e6026e3a1bc273b020283cc",
-    "lastHarvestedAt": "2026-12-25T03:16:04.060Z",
+    "contentHash": "0758346c0d7788b80f39fee02e7e56c5ccbf490c643f9a2ff234b25e0524c609",
+    "lastHarvestedAt": "2026-12-28T03:22:48.950Z",
     "learningId": "learn-huggingface-fishaudio-drama-3"
   },
   "hf-dealignai-deepseek-v4.1-flash-uncensored-fp8": {
@@ -2343,10 +2343,10 @@
     "repository": "chaos-mesh/chaos-mesh",
     "platform": "github",
     "sourceUrl": "https://github.com/chaos-mesh/chaos-mesh",
-    "sourceVersion": "e5f93cc6",
+    "sourceVersion": "c2ced55c",
     "license": "Apache-2.0",
-    "contentHash": "0a3492308d9545cae5eef9e8572cd5274b5a113fbea7c089c72bc297ecea7bbe",
-    "lastHarvestedAt": "2026-12-26T17:05:12.979Z",
+    "contentHash": "4cfb44002642cadebc27351026c63900f0d0e764c5d0db28d4bcfffbab7a1131",
+    "lastHarvestedAt": "2026-12-28T03:22:59.253Z",
     "learningId": "learn-github-chaos-mesh-chaos-mesh"
   },
   "nolabs-ai-nono": {
@@ -7593,10 +7593,10 @@
     "repository": "apache/arrow",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/arrow",
-    "sourceVersion": "d636e11e",
+    "sourceVersion": "70b10812",
     "license": "Apache-2.0",
-    "contentHash": "5e00e228c5a598866b998645270421b4c1f13aad4b186d6138941116b338f375",
-    "lastHarvestedAt": "2026-12-25T05:03:30.266Z",
+    "contentHash": "727d48509412f7379d557fb227163d2f5ef07d04094558208cc2a1534a6b4af7",
+    "lastHarvestedAt": "2026-12-28T03:22:51.521Z",
     "learningId": "learn-github-apache-arrow"
   },
   "crosspaste-crosspaste-desktop": {

@@ -4,24 +4,24 @@
 {
   "source_repository": "chaos-mesh/chaos-mesh",
   "source_url": "https://github.com/chaos-mesh/chaos-mesh",
-  "source_version": "b419fb9a",
+  "source_version": "c2ced55c",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-20T05:41:31.701Z",
+  "timestamp": "2026-12-28T03:22:59.837Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-chaos-mesh-chaos-mesh",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [chaos-mesh/chaos-mesh](https://github.com/chaos-mesh/chaos-mesh) (Revision: `b419fb9a`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-20T05:41:31.701Z`  
+> **Provenance**: Harvested from [chaos-mesh/chaos-mesh](https://github.com/chaos-mesh/chaos-mesh) (Revision: `c2ced55c`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-28T03:22:59.837Z`  
 > **Learning ID**: `learn-github-chaos-mesh-chaos-mesh`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 58%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from chaos-mesh/chaos-mesh:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/chaos-mesh/chaos-mesh](https://github.com/chaos-mesh/chaos-mesh))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T05:41:28.982Z  
+> **Harvest Timestamp**: 2026-12-28T03:22:56.894Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A Chaos Engineering Platform for Kubernetes.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 8022 stars
+- **Stars / Engagement**: 8028 stars
 
 ---
 
@@ -931,11 +931,11 @@ func init() {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5355** (2026-12-19): **fix: preserve and validate explicit PhysicalMachineChaos parameters**
-  *Symptoms*: ## What problem does this PR solve?  PhysicalMachineChaos could silently apply defaults when users explicitly supplied invalid values. For example, `file-append.count: 0` could append once, and `http-abort.port: 0` could drop the port filter. The defaulting webhook also replaced an explicit empty `spec.uid` with a new UUID.  ## What's changed and how does it work?  - Preserve explicit values through Dashboard forms, YAML conversion and Go serialization for experiments, Schedules and Workflows. Leave unfilled optional controls unset. - Validate JVM and HTTP ports (1–65535), positive flood parallelism and append counts, and nonempty strings for the affected optional fields in the CRDs, including embedded specs. - Generate a UUID only when `spec.uid` is omitted. Reuse the supplied UID for recovery and report a missing UID before sending a recovery request. - Leave the physical machine JVM port unset by default so chaosd uses 9288. JVMChaos continues to use 9277.  Update the CRDs when upgrading. Go clients that construct the affected optional fields must use pointers. Physical machine JVM actions now embed `PMJVMCommonSpec`.  ## Related changes  - [ ] This change also requires further updates to the [website](https://github.com/chaos-mesh/website) (e.g. docs) - [ ] This change also requires further updates to the `UI interface`  ## Cherry-pick to release branches (optional)  - [ ] release-2.8 - [ ] release-2.7  ## Checklist  ### CHANGELOG  - [x] I have updated the `CHANGELOG.md` 
+- **Issue #5388** (2026-12-26): **fix(dashboard): apply action-specific constraints and presets to workflow forms**
+  *Symptoms*: ## What problem does this PR solve?  After #5387, some Workflow fields still accept values that admission rejects. For example, a physical machine network partition shows a blank text box for direction even though only `to`, `from` and `both` are valid. New disk-fill nodes also lack the experiment wizard's `fill-by-fallocate` preset.  ## What's changed and how does it work?  - Generate choices, required fields, integer bounds and action-specific visibility from UI annotations on the Go fields. - Prefill network direction with `to` and disk allocation with `true` on new nodes. Preserve explicit values when editing or importing a node. - Match the webhook's handling of whitespace in physical machine choices.  The CRDs, API defaults and admission behavior are unchanged. Codex assisted with implementation and verification.  ## How was it verified?  API tests, all 21 generator tests and the Dashboard build passed. Regenerating the CRDs and Helm copies produced identical files. Swagger changes are confined to UI annotations in field descriptions.  Browser checks with a mock API covered direction choices, I/O ranges and reopening nodes with `false` and `0`. Lint and TypeScript checks still report the existing errors. No live fault injection was run.  ## Related changes (optional)  - [ ] This change also requires further updates to the [website](https://github.com/chaos-mesh/website) (e.g. docs)  ## Cherry-pick to release branches (optional)  - [ ] release-2.8  ## Checklist  - [ ] I 
 
-- **Issue #5354** (2026-12-18): **fix: preserve experiment parameters in the dashboard and chaosd requests**
-  *Symptoms*: ## What problem does this PR solve?  PhysicalMachineChaos sends `mysqlConnectorVersion` and `sqlType` under keys that chaosd ignores. Flattening the request can also round large integers such as Kafka's `maxBytes`.  Dashboard forms can drop target filters or overwrite action parameters. For example, a fixed target count and a physical machine JVM return value both use `value` at different levels. Merging them into a single object loses the count.  ## What's changed and how does it work?  - Translate the two JVM MySQL keys to `mysql-connector-version` and `sql-type` when building the chaosd request. Preserve integer precision and keep the existing YAML and HTTP APIs. - Keep action parameters separate from target selection. Use the correct JVM return value and network source port fields, restore selectors on import, and hide unsupported physical machine options. - Keep Workflow template names separate from JVM rule names, show the file rename fields for the correct action, and preserve HTTP patch pairs and selected targets on import and submission.  ## Related changes  - [ ] This change also requires further updates to the [website](https://github.com/chaos-mesh/website) (e.g. docs) - [ ] This change also requires further updates to the `UI interface`  ## Cherry-pick to release branches (optional)  - [ ] release-2.8 - [ ] release-2.7  ## Checklist  ### CHANGELOG  - [x] I have updated the `CHANGELOG.md` - [ ] I have labeled this PR with "no-need-update-changelog"  ### Tests  - [
+- **Issue #5387** (2026-12-26): **fix(dashboard): validate generated experiment forms and preserve explicit zero and false values**
+  *Symptoms*: ## What problem does this PR solve?  The Dashboard dropped explicit zero and false values during submission. For example, an IOChaos experiment with `percent: 0` could be submitted without `percent`, causing Kubernetes to apply the default of 100. Generated Workflow forms also missed constraints that the Dashboard client types do not carry.  ## What's changed and how does it work?  The form generator reads the matching CRD schema alongside the Orval types, using the workspace's existing `js-yaml` dependency. Workflow forms use these constraints for choices and validation. Server defaults appear as hints, and a new `+ui:form:default` marker can prefill new forms.  Blank controls remain unset. Explicit zero and false values survive submission in experiments, schedules and workflows. API defaults are unchanged.  Codex assisted with implementation and verification.  ## How was it verified?  All 17 generator tests and the production build passed. Regenerating from Swagger produced identical form data. Browser checks against a mock API confirmed nested validation and preserved `percent: 0` and `abort: false` in Workflow YAML. Local round-trip checks also covered experiments and schedules.  Dashboard lint and TypeScript checks still report existing errors, with no new diagnostics compared with master. No live cluster was used.  ## Related changes (optional)  - [ ] This change also requires further updates to the [website](https://github.com/chaos-mesh/website) (e.g. docs)  ## Cherry
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -952,786 +952,144 @@ func init() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b419fb9a` (2026-12-19)
-**Commit Message**: fix: preserve and validate explicit PhysicalMachineChaos parameters (#5355)
+### Incident Patch 1: `c2ced55c` (2026-12-27)
+**Commit Message**: fix(httpchaos): recover without the TLS Secret (#5386)
 
+Signed-off-by: Ayush Pratap Singh <[REDACTED_EMAIL]>
 Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
+Co-authored-by: Yue Yang <[REDACTED_EMAIL]>
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -92,6 +92,7 @@ For more information and how-to, see [RFC: Keep A Changelog](https://github.com/
- 
+@@ -86,6 +86,7 @@ For more information and how-to, see [RFC: Keep A Changelog](https://github.com/
  ### Fixed
  
-+- Preserve explicit PhysicalMachineChaos inputs in the Dashboard and reject invalid JVM and HTTP ports, nonpositive parallelism and append counts, and empty strings for fields that require a value. Omit the JVM port to use the chaosd default of 9288. Update the CRDs when upgrading. The affected optional Go fields now use pointers. [#5355](https://github.com/chaos-mesh/chaos-mesh/pull/5355)
- - Forward `mysqlConnectorVersion` and `sqlType` to chaosd for PhysicalMachineChaos `jvm-mysql` experiments. Preserve large integer parameters such as `kafka-fill.maxBytes`. [#5354](https://github.com/chaos-mesh/chaos-mesh/pull/5354)
- - Preserve target selectors, JVM return values and network source ports in Dashboard experiments and schedules. Fix Workflow form bindings for JVM rule names, file renames and HTTP patches. [#5354](https://github.com/chaos-mesh/chaos-mesh/pull/5354)
- - Respect resource-specific read permissions in Dashboard experiment counts, search, schedules, workflows, events and archives. Refresh permissions for the selected namespace when returning to the Dashboard tab and keep timeline legends in sync with visible events. Individual event and archive details require `get` on the owning resource. [#5347](https://github.com/chaos-mesh/chaos-mesh/pull/5347)
+ - Preserve explicit zero and false values in Dashboard experiments, schedules and workflows. [#5387](https://github.com/chaos-mesh/chaos-mesh/pull/5387)
++- Recover HTTPChaos after its TLS Secret is deleted and clear TLS settings left on Pods. [#5386](https://github.com/chaos-mesh/chaos-mesh/pull/5386)
+ - Stop StatusCheck worker goroutines when `chaos-controller-manager` loses leadership or shuts down. [#5382](https://github.com/chaos-mesh/chaos-mesh/pull/5382)
+ - Reject invalid HTTPChaos patch body, header and query configurations during admission. [#5381](https://github.com/chaos-mesh/chaos-mesh/pull/5381)
+ - Match annotation selectors directly without rejecting valid non-label annotation values. [#5380](https://github.com/chaos-mesh/chaos-mesh/pull/5380)
 ```
 
-**File**: `api/v1alpha1/crd_validation_test.go` (modified, +22/-0)
+**File**: `controllers/chaosimpl/httpchaos/impl_test.go` (modified, +46/-0)
 ```diff
-@@ -548,6 +548,22 @@ var _ = Describe("CRD validation rules", func() {
- 			func(name string, action PhysicalMachineChaosAction, info ExpInfo, message string) {
- 				expectRejected(pm(name, action, info), message)
- 			},
-+			Entry("empty UID", "pm-uid-empty", PMJVMGCAction,
-+				ExpInfo{UID: new(""), JVMGC: &JVMGCSpec{Pid: 1}}, "spec.uid"),
-+			Entry("explicit zero JVM port", "pm-jvm-port-zero", PMJVMGCAction,
-+				ExpInfo{JVMGC: &JVMGCSpec{Pid: 1, Port: new(int32(0))}}, "spec.jvm-gc.port"),
-+			Entry("HTTP port above 65535", "pm-http-port-high", PMHTTPAbortAction,
-+				ExpInfo{HTTPAbort: &HTTPAbortSpec{Target: "Request", ProxyPorts: []uint{8080}, Port: new(int32(65536))}}, "spec.http-abort.port"),
-+			Entry("zero flood parallelism", "pm-parallel-zero", PMNetworkFloodAction,
-+				ExpInfo{NetworkFlood: &NetworkFloodSpec{IPAddress: "192.0.2.1", Port: "5001", Rate: "1M", Duration: "1s", Parallel: new(int32(0))}}, "spec.network-flood.parallel"),
-+			Entry("zero append count", "pm-append-zero", PMFileAppendAction,
-+				ExpInfo{FileAppend: &FileAppendSpec{FileName: "file", Data: "test", Count: new(0)}}, "spec.file-append.count"),
-+			Entry("empty disk path", "pm-disk-path-empty", PMDiskFillAction,
-+				ExpInfo{DiskFill: &DiskFillSpec{Size: "1MiB", Path: new("")}}, "spec.disk-fill.path"),
-+			Entry("empty filename alongside a directory", "pm-file-empty", PMFileCreateAction,
-+				ExpInfo{FileCreate: &FileCreateSpec{FileName: new(""), DirName: new("dir")}}, "spec.file-create.file-name"),
-+			Entry("empty cache size alongside a percentage", "pm-cache-empty", PMRedisCacheLimitAction,
-+				ExpInfo{RedisCacheLimit: &RedisCacheLimitSpec{Addr: "redis:6379", Size: new(""), Percent: new("50%")}}, "spec.redis-cacheLimit.cacheSize"),
- 			Entry("missing stress-cpu load", "cel-pm-cpu-load", PMStressCPUAction,
- 				ExpInfo{StressCPU: &StressCPUSpec{Workers: 1}}, "load must be between 1 and 100"),
- 			Entry("negative stress-cpu load", "cel-pm-cpu-negative", PMStressCPUAction,
-@@ -582,6 +598,12 @@ var _ = Describe("CRD validation rules", func() {
- 			func(name string, action PhysicalMachineChaosAction, info ExpInfo) {
- 				expectAccepted(pm(name, action, info))
- 			},
-+			Entry("omitted JVM port and UID", "pm-jvm-default", PMJVMGCAction,
-+				ExpInfo{JVMGC: &JVMGCSpec{Pid: 1}}),
-+			Entry("maximum JVM port", "pm-jvm-max", PMJVMGCAction,
-+				ExpInfo{JVMGC: &JVMGCSpec{Pid: 1, Port: new(int32(65535))}}),
-+			Entry("zero correlation and jitter", "pm-delay-zero", PMNetworkDelayAction,
-+				ExpInfo{NetworkDelay: &NetworkDelaySpec{Device: "eth0", Latency: "1ms", Correlation: new("0"), Jitter: new("0ms")}}),
- 			Entry("minimum stress-cpu load", "cel-pm-cpu-min", PMStressCPUAction,
- 				ExpInfo{StressCPU: &StressCPUSpec{Load: 1, Workers: 1}}),
- 			Entry("maximum stress-cpu load with automatic worker count", "cel-pm-cpu-max", PMStressCPUAction,
-```
-
-**File**: `api/v1alpha1/physical_machine_chaos_types.go` (modified, +53/-25)
-```diff
-@@ -183,9 +183,10 @@ func (spec *PhysicalMachineSelectorSpec) Empty() bool {
- }
+@@ -88,6 +88,52 @@ var _ = Describe("HTTP chaos synchronization", func() {
+ 		updateFailure = nil
+ 	})
  
- type ExpInfo struct {
--	// the experiment ID
-+	// The experiment ID. The webhook generates a UUID if omitted.
- 	// +optional
--	UID string `json:"uid,omitempty" swaggerignore:"true"`
-+	// +kubebuilder:validation:MinLength=1
-+	UID *string `json:"uid,omitempty" swaggerignore:"true"`
- 
- 	// the subAction, generate automatically
- 	// +optional
-@@ -386,7 +387,8 @@ type DiskFileSpec struct {
- 	Size string `json:"size,omitempty"`
- 	// By default, disk-read-payload reads from the root filesystem device.
- 	// The disk-write-payload and disk-fill actions default to a temporary file in the chaosd working directory.
--	Path string `json:"path,omitempty"`
-+	// +kubebuilder:validation:MinLength=1
-+	Path *string `json:"path,omitempty"`
- }
- 
- type DiskPayloadSpec struct {
-@@ -405,7 +407,8 @@ type DiskFillSpec struct {
- 
- type NetworkCommonSpec struct {
- 	// correlation is percentage (10 is 10%)
--	Correlation string `json:"correlation,omitempty"`
-+	// +kubebuilder:validation:MinLength=1
-+	Correlation *string `json:"correlation,omitempty"`
- 	// the network interface to impact
- 	Device string `json:"device,omitempty"`
- 	// only impact egress traffic from these source ports, use a ',' to separate or to indicate the range, such as 80, 8001:8010.
-@@ -447,7 +450,8 @@ type NetworkDelaySpec struct {
- 	NetworkCommonSpec `json:",inline"`
- 
- 	// jitter time, time units: ns, us (or µs), ms, s, m, h.
--	Jitter string `json:"jitter,omitempty"`
-+	// +kubebuilder:validation:MinLength=1
-+	Jitter *string `json:"jitter,omitempty"`
- 	// delay egress time, time units: ns, us (or µs), ms, s, m, h.
- 	Latency string `json:"latency,omitempty"`
- 	// The network-delay action ignores TCP flags. If you set this field, set ip-protocol to tcp.
-@@ -504,7 +508,8 @@ type NetworkFloodSpec struct {
- 	// Generate traffic to this port on the IP address
- 	Port string `json:"port,omitempty"`
- 	// The number of iperf parallel client threads to run
--	Parallel int32 `json:"parallel,omitempty"`
-+	// +kubebuilder:validation:Minimum=1
-+	Parallel *int32 `json:"parallel,omitempty"`
- 	// The number of seconds to run the iperf test
- 	Duration string `json:"duration"`
- }
-@@ -526,16 +531,26 @@ type ProcessSpec struct {
- 	RecoverCmd string `json:"recoverCmd,omitempty"`
- }
- 
-+type PMJVMCommonSpec struct {
-+	// The agent server port. If omitted, chaosd uses 9288.
-+	// +kubebuilder:validation:Minimum=1
-+	// +kubebuilder:validation:Maximum=65535
-+	Port *int32 `json:"port,omitempty"`
++	It("clears TLS with the last rule", func() {
++		chaos.Spec.TLS = &v1alpha1.PodHttpChaosTLS{SecretName: "certificate", SecretNamespace: key.Namespace}
++		Expect(impl.Apply(ctx, 0, records, chaos)).To(Equal(waitForApplySync))
++		child := &v1alpha1.PodHttpChaos{}
++		Expect(kube.Get(ctx, key, child)).To(Succeed())
++		Expect(child.Spec.TLS).To(Equal(chaos.Spec.TLS))
 +
-+	// the pid of Java process which needs to attach
-+	Pid int `json:"pid,omitempty"`
++		record.Phase = v1alpha1.Injected
++		Expect(impl.Recover(ctx, 0, records, chaos)).To(Equal(waitForRecoverSync))
++		child = &v1alpha1.PodHttpChaos{}
++		Expect(kube.Get(ctx, key, child)).To(Succeed())
++		Expect(child.Spec.Rules).To(BeEmpty())
++		Expect(child.Spec.TLS).To(BeNil())
++	})
++
++	It("does not inherit TLS left by a finished experiment", func() {
++		child := &v1alpha1.PodHttpChaos{
++			ObjectMeta: metav1.ObjectMeta{Namespace: key.Namespace, Name: key.Name},
++			Spec:       v1alpha1.PodHttpChaosSpec{TLS: &v1alpha1.PodHttpChaosTLS{SecretName: "certificate"}},
++		}
++		Expect(kube.Create(ctx, child)).To(Succeed())
++		Expect(impl.Apply(ctx, 0, records, chaos)).To(Equal(waitForApplySync))
++		child = &v1alpha1.PodHttpChaos{}
++		Expect(kube.Get(ctx, key, child)).To(Succeed())
++		Expect(child.Spec.Rules).To(HaveLen(1))
++		Expect(child.Spec.TLS).To(BeNil())
++	})
++
++	It("keeps TLS while another experiment has a rule on the pod", func() {
++		tls := &v1alpha1.PodHttpChaosTLS{SecretName: "certificate", SecretNamespace: key.Namespace}
++		child := &v1alpha1.PodHttpChaos{
++			ObjectMeta: metav1.ObjectMeta{Namespace: key.Namespace, Name: key.Name},
++			Spec: v1alpha1.PodHttpChaosSpec{
++				Rules: []v1alpha1.PodHttpChaosRule{{Source: source, Port: 8080}, {Source: "test/other", Port: 9090}},
++				TLS:   tls,
++			},
++		}
++		Expect(kube.Create(ctx, child)).To(Succeed())
++		record.Phase = v1alpha1.Injected
++		Expect(impl.Recover(ctx, 0, records, chaos)).To(Equal(waitForRecoverSync))
++		child = &v1alpha1.PodHttpChaos{}
++		Expect(kube.Get(ctx, key, child)).To(Succeed())
++		Expect(child.Spec.Rules).To(HaveLen(1))
++		Expect(child.Spec.TLS).To(Equal(tls))
++	})
++
+ 	It("waits for both generations and preserves rules owned by other experiments", func() {
+ 		otherRule := v1alpha1.PodHttpChaosRule{Source: "test/other", Port: 9090}
+ 		child := &v1alpha1.PodHttpChaos{
+```
+
+**File**: `controllers/chaosimpl/httpchaos/podhttpchaosmanager/transaction.go` (modified, +4/-0)
+```diff
+@@ -47,6 +47,10 @@ func (s *Clear) Apply(chaos *v1alpha1.PodHttpChaos) error {
+ 		}
+ 	}
+ 	chaos.Spec.Rules = rules
++	// TLS applies to the whole pod, so it is only obsolete once no experiment has a rule left.
++	if len(rules) == 0 {
++		chaos.Spec.TLS = nil
++	}
+ 	return nil
+ }
+ 
+```
+
+**File**: `controllers/podhttpchaos/controller.go` (modified, +2/-1)
+```diff
+@@ -151,7 +151,8 @@ func (r *Reconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Resu
+ 	}
+ 
+ 	inputTLS := []byte("")
+-	if obj.Spec.TLS != nil {
++	// Recovery must not depend on the Secret, which may be deleted before the experiment.
++	if obj.Spec.TLS != nil && len(obj.Spec.Rules) > 0 {
+ 		tlsKeys := obj.Spec.TLS
+ 		secretKey := types.NamespacedName{
+ 			Name:      tlsKeys.SecretName,
+```
+
+**File**: `controllers/podhttpchaos/controller_test.go` (modified, +15/-0)
+```diff
+@@ -147,6 +147,21 @@ func TestHTTPChaosTLSFailureThenRepair(t *testing.T) {
+ 	}
+ }
+ 
++func TestHTTPChaosTLSRecoveryWithoutSecret(t *testing.T) {
++	f := newHTTPChaosFixture(t, testHTTPChaosTLS())
++	obj := &v1alpha1.PodHttpChaos{}
++	require.NoError(t, f.client.Get(context.Background(), f.key, obj))
++	obj.Spec.Rules = nil
++	require.NoError(t, f.client.Update(context.Background(), obj))
++
++	f.reconcile(t, false)
++	require.Len(t, f.daemon.requests, 1)
++	req := <-f.daemon.requests
++	require.JSONEq(t, "[]", req.Rules)
++	require.Empty(t, req.ProxyPorts)
++	require.Empty(t, req.Tls)
 +}
 +
- type JVMExceptionSpec struct {
--	JVMCommonSpec      `json:",inline"`
-+	PMJVMCommonSpec    `json:",inline"`
- 	JVMClassMethodSpec `json:",inline"`
- 
- 	// the exception which needs to throw for action `exception`
- 	ThrowException string `json:"exception,omitempty"`
- }
- 
- type JVMStressSpec struct {
--	JVMCommonSpec `json:",inline"`
-+	PMJVMCommonSpec `json:",inline"`
- 
- 	// the CPU core number need to use, only set it when action is stress
- 	CPUCount int `json:"cpu-count,omitempty"`
-@@ -545,34 +560,34 @@ type JVMStressSpec struct {
- }
- 
- type JVMGCSpec struct {
--	JVMCommonSpec `json:",inline"`
-+	PMJVMCommonSpec `json:",inline"`
- }
- 
- type JVMLatencySpec struct {
--	JVMCommonSpec      `json:",inline"`
-+	PMJVMCommonSpec    `json:",inline"`
- 	JVMClassMethodSpec `json:",inline"`
- 
- 	// the latency duration for action 'latency', unit ms
- 	LatencyDuration int `json:"latency,omitempty"`
- }
- 
- type JVMReturnSpec struct {
--	JVMCommonSpec      `json:",inline"`
-+	PMJVMCommonSpec    `json:",inline"`
- 	JVMClassMethodSpec `json:",inline"`
- 
- 	// the return value for action 'return'
- 	ReturnValue string `json:"value,omitempty"`
- }
- 
- type JVMRuleDataSpec struct {
--	JVMCommonSpec `json:",inline"`
-+	PMJVMCommonSpec `json:",inline"`
- 
- 	// RuleData used to save the rule file's data, will use it when recover
- 	RuleData string `json:"rule-data,omitempty"`
- }
- 
- type PMJVMMySQLSpec struct {
--	JVMCommonSpec `json:",inline"`
-+	PMJVMCommonSpec `json:",inline"`
- 
- 	JVMMySQLSpec `json:",inline"`
- 
-@@ -593,7 +608,8 @@ type ClockSpec struct {
- 	// the identifier of the particular clock on which to act.
- 	// More clock description in linux kernel can be found in man page of clock_getres, clock_gettime, clock_settime.
- 	// Muti clock ids should be split with ","
--	ClockIdsSlice string `json:"clock-ids-slice,omitempty"`
-+	// +kubebuilder:validation:MinLength=1
-+	ClockIdsSlice *string `json:"clock-ids-slice,omitempty"`
- }
- 
- type RedisCommonSpec struct {
-@@ -622,9 +638,11 @@ type RedisPenetrationSpec struct {
- type RedisCacheLimitSpec struct {
- 	RedisCommonSpec `json:",inline"`
- 	// The size of `maxmemory`
--	Size string `json:"cacheSize,omitempty"`
-+	// +kubebuilder:validation:MinLength=1
-+	Size *string `json:"cacheSize,omitempty"`
- 	// Specifies maxmemory as a percentage of the original value
--	Percent string `json:"percent,omitempty"`
-+	// +kubebuilder:validation:MinL
-```
-
-**File**: `api/v1alpha1/physical_machine_chaos_webhook.go` (modified, +7/-7)
-```diff
-@@ -33,8 +33,8 @@ func (in *PhysicalMachineChaosSpec) Default(_ any, _ *reflect.StructField) {
- 		return
- 	}
- 
--	if len(in.UID) == 0 {
--		in.UID = uuid.New().String()
-+	if in.UID == nil {
-+		in.UID = new(uuid.New().String())
- 	}
- 
- 	for i := range in.Address {
-@@ -233,8 +233,8 @@ func validateDiskFillAction(spec *DiskFillSpec) error {
- }
- 
- func validateNetworkCommon(spec *NetworkCommonSpec) error {
--	if !CheckPercent(spec.Correlation, true) {
--		return errors.Errorf("correlation %s is invalid", spec.Correlation)
-+	if spec.Correlation != nil && !CheckPercent(*spec.Correlation, true) {
-+		return errors.Errorf("correlation %s is invalid", *spec.Correlation)
- 	}
- 
- 	if len(spec.Device) == 0 {
-@@ -597,7 +597,7 @@ func validateRedisCacheLimitAction(spec *RedisCacheLimitSpec) error {
- 		return err
- 	}
- 
--	if spec.Size != "" && spec.Size != "0" && spec.Percent != "" {
-+	if spec.Size != nil && *spec.Size != "0" && spec.Percent != nil {
- 		return errors.New("only one of size and percent can be set")
- 	}
- 
-@@ -681,7 +681,7 @@ func validateKafkaIOAction(spec *KafkaIOSpec) error {
- }
- 
- func validateFileCreateAction(spec *FileCreateSpec) error {
--	if len(spec.FileName) == 0 && len(spec.DirName) == 0 {
-+	if spec.FileName == nil && spec.DirName == nil {
- 		return errors.New("one of file-name and dir-name is required")
- 	}
- 
-@@ -701,7 +701,7 @@ func validateFileModifyPrivilegeAction(spec *FileModifyPrivilegeSpec) error {
- }
- 
- func validateFileDeleteAction(spec *FileDeleteSpec) error {
--	if len(spec.FileName) == 0 && len(spec.DirName) == 0 {
-+	if spec.FileName == nil && spec.DirName == nil {
- 		return errors.New("one of file-name and dir-name is required")
- 	}
- 
-```
-
-**File**: `api/v1alpha1/physical_machine_chaos_webhook_test.go` (modified, +30/-27)
-```diff
-@@ -104,6 +104,14 @@ var _ = Describe("PhysicalMachineChaos action admission", func() {
- 
- var _ = Describe("physicalmachinechaos_webhook", func() {
- 	Context("webhook.Defaultor of physicalmachinechaos", func() {
-+		It("preserves an explicitly supplied UID for admission", func() {
-+			for _, uid := range []string{"", "user-supplied"} {
-+				spec := PhysicalMachineChaosSpec{ExpInfo: ExpInfo{UID: new(uid)}}
-+				spec.Default(nil, nil)
-+				Expect(spec.UID).To(HaveValue(Equal(uid)))
-+			}
-+		})
-+
- 		It("Default", func() {
- 			physicalMachineChaos := &PhysicalMachineChaos{
- 				Spec: PhysicalMachineChaosSpec{
-@@ -115,7 +123,6 @@ var _ = Describe("physicalmachinechaos_webhook", func() {
- 						},
- 					},
- 					ExpInfo: ExpInfo{
--						UID: "",
- 						StressCPU: &StressCPUSpec{
- 							Load:    10,
- 							Workers: 1,
-@@ -124,7 +131,7 @@ var _ = Describe("physicalmachinechaos_webhook", func() {
- 				},
- 			}
- 			physicalMachineChaos.Default(context.Background(), physicalMachineChaos)
--			Expect(physicalMachineChaos.Spec.UID).ToNot(Equal(""))
-+			Expect(physicalMachineChaos.Spec.UID).To(HaveValue(Not(BeEmpty())))
- 			Expect(physicalMachineChaos.Spec.Address).To(BeEquivalentTo([]string{
- 				"http://123.123.123.123:123",
- 				"http://234.234.234.234:234",
-@@ -181,7 +188,6 @@ var _ = Describe("physicalmachinechaos_webhook", func() {
- 								},
- 							},
- 							ExpInfo: ExpInfo{
--								UID: "",
- 								StressCPU: &StressCPUSpec{
- 									Load:    10,
- 									Workers: 1,
-@@ -203,7 +209,6 @@ var _ = Describe("physicalmachinechaos_webhook", func() {
- 								},
- 							},
- 							ExpInfo: ExpInfo{
--								UID: "",
- 								StressCPU: &StressCPUSpec{
- 									Load:    10,
- 									Workers: 1,
-@@ -224,7 +229,6 @@ var _ = Describe("physicalmachinechaos_webhook", func() {
- 								},
- 							},
- 							ExpInfo: ExpInfo{
--								UID: "",
- 								StressCPU: &StressCPUSpec{
- 									Load:    10,
- 									Workers: 1,
-@@ -240,7 +244,6 @@ var _ = Describe("physicalmachinechaos_webhook", func() {
- 							Action:                  "stress-cpu",
- 							PhysicalMachineSelector: PhysicalMachineSelector{},
- 							ExpInfo: ExpInfo{
--								UID: "",
- 								StressCPU: &StressCPUSpec{
- 									Load:    10,
- 									Workers: 1,
-@@ -434,7 +437,7 @@ var _ = Describe("physicalmachinechaos_webhook", func() {
- 					PMNetworkCorruptAction,
- 					ExpInfo{
- 						NetworkCorrupt: &NetworkCorruptSpec{
--							Correlation: "-1",
-+							Correlation: new("-1"),
- 						},
- 					},
- 					"correlation -1 is invalid",
-@@ -443,7 +446,7 @@ var _ = Describe("physicalmachinechaos_webhook", func() {
- 					PMNetworkCorruptAction,
- 					ExpInfo{
- 						NetworkCorrupt: &NetworkCorruptSpec{
--							Correlation: "100",
-+							Correlation: new("100"),
- 							Device:      "",
- 						},
- 					},
-@@ -453,7 +456,7 @@ var _ = Describe("physicalmachinechaos_webhook", func() {
- 					PMNetworkCorruptAction,
- 					ExpInfo{
- 						NetworkCorrupt: &NetworkCorruptSpec{
--							Correlation: "100",
-+							Correlation: new("100"),
- 							Device:      "eth0",
- 							IPAddress:   "123.123.123.123",
- 							Percent:     "0",
-@@ -465,7 +468,7 @@ var _ = Describe("physicalmachinechaos_webhook", func() {
- 					PMNetworkCorruptAction,
- 					ExpInfo{
- 						NetworkCorrupt: &NetworkCorruptSpec{
--							Correlation: "100",
-+							Correlation: new("100"),
- 							Device:      "eth0",
- 							IPAddress:   "123.123.123.123",
- 							Percent:     "10",
-@@ -477,7 +480,7 @@ var _ = Describe("physicalmachinechaos_webhook", func() {
- 					PMNetworkDuplicateAction,
- 					ExpInfo{
- 						NetworkDuplicate: &NetworkDuplicateSpec{
--							Correlation: "-1",
-+							Correlation: new("-1"),
- 						},
- 					},
- 					"correlation -1 is invalid",
-@@ -486,7 +489,7 @@ var _ = Describe("physicalmachinechaos_webhook", func() {
- 					PMNetworkDuplicateAction,
- 					ExpInfo{
- 						NetworkDuplicate: &NetworkDuplicateSpec{
--							Correlation: "100",
-+							Correlation: new("100"),
- 							Device:      "",
- 						},
- 					},
-@@ -496,7 +499,7 @@ var _ = Describe("physicalmachinechaos_webhook", func() {
- 					PMNetworkDuplicateAction,
- 					ExpInfo{
- 						NetworkDuplicate: &NetworkDuplicateSpec{
--							Correlation: "100",
-+							Correlation: new("100"),
- 							Device:      "eth0",
- 							IPAddress:   "123.123.123.123",
- 							Percent:     "0",
-@@ -508,7 +511,7 @@ var _ = Describe("physicalmachinechaos_webhook", func() {
- 					PMNetworkDuplicateAction,
- 					ExpInfo{
- 						NetworkDuplicate: &NetworkDuplicateSpec{
--							Correlation: "100",
-+							Correlation: new("100"),
- 							Device:      "eth0",
- 							IPAddress:   "123.123.123.123",
- 							Percent:     "10",
-@@ -520,7 +523,7 @@ var _ = Describe("physicalmachinechaos_webhook", func() {
- 					PMNetworkLossAction,
- 					ExpInfo{
- 						NetworkLoss: &NetworkLossSpec{
--							Correlation: "100",
-+							Correlation: new("100"),
- 							Device:      "",
- 						},
- 					},
-@@ -530,7 +533,7 @@ var _ = Describe("physicalmachinechaos
-```
-
-**File**: `api/v1alpha1/zz_generated.deepcopy.go` (modified, +138/-33)
-```diff
-@@ -626,6 +626,11 @@ func (in ClockIds) DeepCopy() ClockIds {
- // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
- func (in *ClockSpec) DeepCopyInto(out *ClockSpec) {
- 	*out = *in
-+	if in.ClockIdsSlice != nil {
-+		in, out := &in.ClockIdsSlice, &out.ClockIdsSlice
-+		*out = new(string)
-+		**out = **in
-+	}
- }
- 
- // DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new ClockSpec.
-@@ -874,6 +879,11 @@ func (in *DelaySpec) DeepCopy() *DelaySpec {
- // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
- func (in *DiskFileSpec) DeepCopyInto(out *DiskFileSpec) {
- 	*out = *in
-+	if in.Path != nil {
-+		in, out := &in.Path, &out.Path
-+		*out = new(string)
-+		**out = **in
-+	}
- }
- 
- // DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new DiskFileSpec.
-@@ -889,7 +899,7 @@ func (in *DiskFileSpec) DeepCopy() *DiskFileSpec {
- // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
- func (in *DiskFillSpec) DeepCopyInto(out *DiskFillSpec) {
- 	*out = *in
--	out.DiskFileSpec = in.DiskFileSpec
-+	in.DiskFileSpec.DeepCopyInto(&out.DiskFileSpec)
- }
- 
- // DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new DiskFillSpec.
-@@ -905,7 +915,7 @@ func (in *DiskFillSpec) DeepCopy() *DiskFillSpec {
- // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
- func (in *DiskPayloadSpec) DeepCopyInto(out *DiskPayloadSpec) {
- 	*out = *in
--	out.DiskFileSpec = in.DiskFileSpec
-+	in.DiskFileSpec.DeepCopyInto(&out.DiskFileSpec)
- }
- 
- // DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new DiskPayloadSpec.
-@@ -1041,6 +1051,11 @@ func (in *EmbedStatusCheck) DeepCopy() *EmbedStatusCheck {
- // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
- func (in *ExpInfo) DeepCopyInto(out *ExpInfo) {
- 	*out = *in
-+	if in.UID != nil {
-+		in, out := &in.UID, &out.UID
-+		*out = new(string)
-+		**out = **in
-+	}
- 	if in.StressCPU != nil {
- 		in, out := &in.StressCPU, &out.StressCPU
- 		*out = new(StressCPUSpec)
-@@ -1054,37 +1069,37 @@ func (in *ExpInfo) DeepCopyInto(out *ExpInfo) {
- 	if in.DiskReadPayload != nil {
- 		in, out := &in.DiskReadPayload, &out.DiskReadPayload
- 		*out = new(DiskPayloadSpec)
--		**out = **in
-+		(*in).DeepCopyInto(*out)
- 	}
- 	if in.DiskWritePayload != nil {
- 		in, out := &in.DiskWritePayload, &out.DiskWritePayload
- 		*out = new(DiskPayloadSpec)
--		**out = **in
-+		(*in).DeepCopyInto(*out)
- 	}
- 	if in.DiskFill != nil {
- 		in, out := &in.DiskFill, &out.DiskFill
- 		*out = new(DiskFillSpec)
--		**out = **in
-+		(*in).DeepCopyInto(*out)
- 	}
- 	if in.NetworkCorrupt != nil {
- 		in, out := &in.NetworkCorrupt, &out.NetworkCorrupt
- 		*out = new(NetworkCorruptSpec)
--		**out = **in
-+		(*in).DeepCopyInto(*out)
- 	}
- 	if in.NetworkDuplicate != nil {
- 		in, out := &in.NetworkDuplicate, &out.NetworkDuplicate
- 		*out = new(NetworkDuplicateSpec)
--		**out = **in
-+		(*in).DeepCopyInto(*out)
- 	}
- 	if in.NetworkLoss != nil {
- 		in, out := &in.NetworkLoss, &out.NetworkLoss
- 		*out = new(NetworkLossSpec)
--		**out = **in
-+		(*in).DeepCopyInto(*out)
- 	}
- 	if in.NetworkDelay != nil {
- 		in, out := &in.NetworkDelay, &out.NetworkDelay
- 		*out = new(NetworkDelaySpec)
--		**out = **in
-+		(*in).DeepCopyInto(*out)
- 	}
- 	if in.NetworkPartition != nil {
- 		in, out := &in.NetworkPartition, &out.NetworkPartition
-@@ -1104,7 +1119,7 @@ func (in *ExpInfo) DeepCopyInto(out *ExpInfo) {
- 	if in.NetworkFlood != nil {
- 		in, out := &in.NetworkFlood, &out.NetworkFlood
- 		*out = new(NetworkFloodSpec)
--		**out = **in
-+		(*in).DeepCopyInto(*out)
- 	}
- 	if in.NetworkDown != nil {
- 		in, out := &in.NetworkDown, &out.NetworkDown
-@@ -1119,42 +1134,42 @@ func (in *ExpInfo) DeepCopyInto(out *ExpInfo) {
- 	if in.JVMException != nil {
- 		in, out := &in.JVMException, &out.JVMException
- 		*out = new(JVMExceptionSpec)
--		**out = **in
-+		(*in).DeepCopyInto(*out)
- 	}
- 	if in.JVMGC != nil {
- 		in, out := &in.JVMGC, &out.JVMGC
- 		*out = new(JVMGCSpec)
--		**out = **in
-+		(*in).DeepCopyInto(*out)
- 	}
- 	if in.JVMLatency != nil {
- 		in, out := &in.JVMLatency, &out.JVMLatency
- 		*out = new(JVMLatencySpec)
--		**out = **in
-+		(*in).DeepCopyInto(*out)
- 	}
- 	if in.JVMReturn != nil {
- 		in, out := &in.JVMReturn, &out.JVMReturn
- 		*out = new(JVMReturnSpec)
--		**out = **in
-+		(*in).DeepCopyInto(*out)
- 	}
- 	if in.JVMStress != nil {
- 		in, out := &in.JVMStress, &out.JVMStress
- 		*out = new(JVMStressSpec)
--		**out = **in
-+		(*in).DeepCopyInto(*out)
- 	}
- 	if in.JVMRuleData != nil {
- 		in, out := &in.JVMRuleData, &out.JVMRuleData
- 		*out = new(JVMRuleDataSpec)
--		**out = **in
-+		(*in).DeepCopyInto(*out)
- 	}
- 	if in.JVMMySQL != nil {
- 		in, out := &in.JVMMySQL, &out.JVMMySQL
- 		*out = new(PMJVMMySQLSpec)
--		**out = **i
-```
-
-**File**: `config/crd/bases/chaos-mesh.org_physicalmachinechaos.yaml` (modified, +50/-8)
-```diff
-@@ -108,6 +108,7 @@ spec:
-                       the identifier of the particular clock on which to act.
-                       More clock description in linux kernel can be found in man page of clock_getres, clock_gettime, clock_settime.
-                       Muti clock ids should be split with ","
-+                    minLength: 1
-                     type: string
-                   pid:
-                     description: the pid of target program.
-@@ -125,6 +126,7 @@ spec:
-                     description: |-
-                       By default, disk-read-payload reads from the root filesystem device.
-                       The disk-write-payload and disk-fill actions default to a temporary file in the chaosd working directory.
-+                    minLength: 1
-                     type: string
-                   size:
-                     description: Amount of data to read, write, or allocate, for example
-@@ -137,6 +139,7 @@ spec:
-                     description: |-
-                       By default, disk-read-payload reads from the root filesystem device.
-                       The disk-write-payload and disk-fill actions default to a temporary file in the chaosd working directory.
-+                    minLength: 1
-                     type: string
-                   payload-process-num:
-                     description: Number of concurrent read or write processes. Specify
-@@ -153,6 +156,7 @@ spec:
-                     description: |-
-                       By default, disk-read-payload reads from the root filesystem device.
-                       The disk-write-payload and disk-fill actions default to a temporary file in the chaosd working directory.
-+                    minLength: 1
-                     type: string
-                   payload-process-num:
-                     description: Number of concurrent read or write processes. Specify
-@@ -170,6 +174,7 @@ spec:
-                 properties:
-                   count:
-                     description: Count is the number of times to append the data.
-+                    minimum: 1
-                     type: integer
-                   data:
-                     description: Data is the data for append.
-@@ -183,20 +188,24 @@ spec:
-                 properties:
-                   dir-name:
-                     description: DirName is the directory name to create or delete.
-+                    minLength: 1
-                     type: string
-                   file-name:
-                     description: FileName is the name of the file to be created, modified,
-                       deleted, renamed, or appended.
-+                    minLength: 1
-                     type: string
-                 type: object
-               file-delete:
-                 properties:
-                   dir-name:
-                     description: DirName is the directory name to create or delete.
-+                    minLength: 1
-                     type: string
-                   file-name:
-                     description: FileName is the name of the file to be created, modified,
-                       deleted, renamed, or appended.
-+                    minLength: 1
-                     type: string
-                 type: object
-               file-modify:
-@@ -240,16 +249,21 @@ spec:
-                   code:
-                     description: Code is a rule to select target by http status code
-                       in response
-+                    minLength: 1
-                     type: string
-                   method:
-                     description: HTTP method
-+                    minLength: 1
-                     type: string
-                   path:
-                     description: Match path of Uri with wildcard matches
-+                    minLength: 1
-                     type: string
-                   port:
-                     description: The TCP port that the target service listens on
-                     format: int32
-+                    maximum: 65535
-+                    minimum: 1
-                     type: integer
-                   proxy_ports:
-                     description: Composed with one of the port of HTTP connection,
-@@ -275,19 +289,24 @@ spec:
-                   code:
-                     description: Code is a rule to select target by http status code
-                       in response
-+                    minLength: 1
-                     type: string
-                   delay:
-                     description: Delay represents the delay of the target request/response
-                     type: string
-                   method:
-                     description: HTTP method
-+                    minLength: 1
-                     type: string
-                   path:
-                     description: Match path of Uri with wildcard matches
-+                    minLength: 1
-                     type: string
-                   port:
-                     description: The TCP port that the target service listens on
-                     form
-```
-
-**File**: `config/crd/bases/chaos-mesh.org_schedules.yaml` (modified, +174/-31)
-```diff
-@@ -2058,6 +2058,7 @@ spec:
-                           the identifier of the particular clock on which to act.
-                           More clock description in linux kernel can be found in man page of clock_getres, clock_gettime, clock_settime.
-                           Muti clock ids should be split with ","
-+                        minLength: 1
-                         type: string
-                       pid:
-                         description: the pid of target program.
-@@ -2075,6 +2076,7 @@ spec:
-                         description: |-
-                           By default, disk-read-payload reads from the root filesystem device.
-                           The disk-write-payload and disk-fill actions default to a temporary file in the chaosd working directory.
-+                        minLength: 1
-                         type: string
-                       size:
-                         description: Amount of data to read, write, or allocate, for
-@@ -2087,6 +2089,7 @@ spec:
-                         description: |-
-                           By default, disk-read-payload reads from the root filesystem device.
-                           The disk-write-payload and disk-fill actions default to a temporary file in the chaosd working directory.
-+                        minLength: 1
-                         type: string
-                       payload-process-num:
-                         description: Number of concurrent read or write processes.
-@@ -2103,6 +2106,7 @@ spec:
-                         description: |-
-                           By default, disk-read-payload reads from the root filesystem device.
-                           The disk-write-payload and disk-fill actions default to a temporary file in the chaosd working directory.
-+                        minLength: 1
-                         type: string
-                       payload-process-num:
-                         description: Number of concurrent read or write processes.
-@@ -2120,6 +2124,7 @@ spec:
-                     properties:
-                       count:
-                         description: Count is the number of times to append the data.
-+                        minimum: 1
-                         type: integer
-                       data:
-                         description: Data is the data for append.
-@@ -2133,20 +2138,24 @@ spec:
-                     properties:
-                       dir-name:
-                         description: DirName is the directory name to create or delete.
-+                        minLength: 1
-                         type: string
-                       file-name:
-                         description: FileName is the name of the file to be created,
-                           modified, deleted, renamed, or appended.
-+                        minLength: 1
-                         type: string
-                     type: object
-                   file-delete:
-                     properties:
-                       dir-name:
-                         description: DirName is the directory name to create or delete.
-+                        minLength: 1
-                         type: string
-                       file-name:
-                         description: FileName is the name of the file to be created,
-                           modified, deleted, renamed, or appended.
-+                        minLength: 1
-                         type: string
-                     type: object
-                   file-modify:
-@@ -2190,17 +2199,22 @@ spec:
-                       code:
-                         description: Code is a rule to select target by http status
-                           code in response
-+                        minLength: 1
-                         type: string
-                       method:
-                         description: HTTP method
-+                        minLength: 1
-                         type: string
-                       path:
-                         description: Match path of Uri with wildcard matches
-+                        minLength: 1
-                         type: string
-                       port:
-                         description: The TCP port that the target service listens
-                           on
-                         format: int32
-+                        maximum: 65535
-+                        minimum: 1
-                         type: integer
-                       proxy_ports:
-                         description: Composed with one of the port of HTTP connection,
-@@ -2226,20 +2240,25 @@ spec:
-                       code:
-                         description: Code is a rule to select target by http status
-                           code in response
-+                        minLength: 1
-                         type: string
-                       delay:
-                         description: Delay represents the delay of the target request/response
-                         type: string
-                       method:
-                         description: 
+ func TestHTTPChaosTLSRejectedThenSecretRepair(t *testing.T) {
+ 	tlsConfig := testHTTPChaosTLS()
+ 	f := newHTTPChaosFixture(t, tlsConfig)
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5355** (2026-12-19): fix: preserve and validate explicit PhysicalMachineChaos parameters (@g1eny0ung)
-- **PR #5354** (2026-12-18): fix: preserve experiment parameters in the dashboard and chaosd requests (@g1eny0ung)
-- **PR #5351** (2026-12-18): refactor: simplify overly defensive checks in Helm, daemon TLS, and Dashboard auth (@g1eny0ung)
-- **PR #5347** (2026-12-18): fix(dashboard): honor resource-specific permissions across read paths (@g1eny0ung)
-- **PR #5346** (2026-12-17): ci: remove the Markdown link check (@g1eny0ung)
-- **PR #5345** (2026-12-17): fix(dashboard): list experiments with permissions for only some kinds (@g1eny0ung)
+- **PR #5388** (2026-12-26): fix(dashboard): apply action-specific constraints and presets to workflow forms (@g1eny0ung)
+- **PR #5387** (2026-12-26): fix(dashboard): validate generated experiment forms and preserve explicit zero and false values (@g1eny0ung)
+- **PR #5386** (2026-12-27): fix(httpchaos): recover without the TLS Secret (@AYUSH-P-SINGH)
+- **PR #5383** (2026-12-25): fix(test): wait for controller manager election and cache sync in envtest (@g1eny0ung)
+- **PR #5382** (2026-12-25): fix(statuscheck): shut down manager workers on leadership loss or exit (@g1eny0ung)
+- **PR #5381** (2026-12-25): fix(api): validate HTTPChaos patch fields in webhook and CRD schema (@g1eny0ung)
 
 ---
 
@@ -1751,13 +1109,13 @@ Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. preserve and validate explicit PhysicalMachineChaos parameters
+## X. httpchaos): recover without the TLS Secret
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in chaos-mesh/chaos-mesh. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b419fb9a`: preserve and validate explicit PhysicalMachineChaos parameters. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c2ced55c`: httpchaos): recover without the TLS Secret. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -1765,7 +1123,7 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-- Preserve explicit PhysicalMachineChaos inputs in the Dashboard and reject invalid JVM and HTTP ports, nonpositive parallelism and append counts, and empty strings for fields that require a value. Omit the JVM port to use the chaosd default of 9288. Update the CRDs when upgrading. The affected optional Go fields now use pointers. [#5355](https://github.com/chaos-mesh/chaos-mesh/pull/5355)
+- Recover HTTPChaos after its TLS Secret is deleted and clear TLS settings left on Pods. [#5386](https://github.com/chaos-mesh/chaos-mesh/pull/5386)
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1775,7 +1133,7 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b419fb9a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c2ced55c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

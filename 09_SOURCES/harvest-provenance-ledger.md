@@ -22346,3 +22346,6 @@ Every entry in this ledger must capture:
 | `learn-github-thaw-app-thaw` | `https://github.com/thaw-app/Thaw` | `5b0a3cbe` | Multi-dimensional audit evidence | 2026-12-28T03:06:35.945Z |
 | `learn-github-fission-fission` | `https://github.com/fission/fission` | `1099349a` | Multi-dimensional audit evidence | 2026-12-28T03:06:38.438Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `f104c1df` | Multi-dimensional audit evidence | 2026-12-28T03:06:41.235Z |
+| `learn-huggingface-fishaudio-drama-3` | `https://huggingface.co/fishaudio/drama-3` | `hf-fishaud` | Multi-dimensional audit evidence | 2026-12-28T03:22:48.950Z |
+| `learn-github-apache-arrow` | `https://github.com/apache/arrow` | `70b10812` | Multi-dimensional audit evidence | 2026-12-28T03:22:51.521Z |
+| `learn-github-chaos-mesh-chaos-mesh` | `https://github.com/chaos-mesh/chaos-mesh` | `c2ced55c` | Multi-dimensional audit evidence | 2026-12-28T03:22:59.253Z |

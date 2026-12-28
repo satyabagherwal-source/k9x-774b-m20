@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T03:06:51.540Z",
+  "last_updated": "2026-12-28T03:23:11.002Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-27T16:56:24.804Z",
@@ -123,7 +123,7 @@
       "staged_for_review": 1
     },
     "apache-arrow-learnings.md": {
-      "processed_at": "2026-12-25T05:03:45.721Z",
+      "processed_at": "2026-12-28T03:23:04.144Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -538,7 +538,7 @@
       "staged_for_review": 0
     },
     "chaos-mesh-chaos-mesh-learnings.md": {
-      "processed_at": "2026-12-26T17:05:17.943Z",
+      "processed_at": "2026-12-28T03:23:07.887Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2833,7 +2833,7 @@
       "staged_for_review": 0
     },
     "hf-fishaudio-drama-3-learnings.md": {
-      "processed_at": "2026-12-25T03:16:21.108Z",
+      "processed_at": "2026-12-28T03:23:06.689Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5413,7 +5413,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 14274,
+  "total_dossiers_evaluated": 14277,
   "total_canonical_promoted": 1248,
-  "total_staged_for_review": 10528
+  "total_staged_for_review": 10530
 }

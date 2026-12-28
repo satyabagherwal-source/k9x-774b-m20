@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-28T03:06:41.247Z",
+  "last_updated": "2026-12-28T03:22:59.266Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2257,14 +2257,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-fishaudio-drama-3",
-      "content_hash": "a3389f9e4f1bc5dea3b783d2f1c6e1c5c4053fac5e6026e3a1bc273b020283cc",
-      "verified_at": "2026-12-25T03:16:04.070Z",
+      "content_hash": "0758346c0d7788b80f39fee02e7e56c5ccbf490c643f9a2ff234b25e0524c609",
+      "verified_at": "2026-12-28T03:22:48.963Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T03:16:04.070Z"
+      "last_updated": "2026-12-28T03:22:48.963Z"
     },
     "dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8": {
       "repository": "dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8",
@@ -3651,14 +3651,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-chaos-mesh-chaos-mesh",
-      "content_hash": "0a3492308d9545cae5eef9e8572cd5274b5a113fbea7c089c72bc297ecea7bbe",
-      "verified_at": "2026-12-26T17:05:12.988Z",
+      "content_hash": "4cfb44002642cadebc27351026c63900f0d0e764c5d0db28d4bcfffbab7a1131",
+      "verified_at": "2026-12-28T03:22:59.266Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T17:05:12.988Z"
+      "last_updated": "2026-12-28T03:22:59.266Z"
     },
     "nolabs-ai/nono": {
       "repository": "nolabs-ai/nono",
@@ -11436,14 +11436,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-arrow",
-      "content_hash": "5e00e228c5a598866b998645270421b4c1f13aad4b186d6138941116b338f375",
-      "verified_at": "2026-12-25T05:03:30.275Z",
+      "content_hash": "727d48509412f7379d557fb227163d2f5ef07d04094558208cc2a1534a6b4af7",
+      "verified_at": "2026-12-28T03:22:51.535Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T05:03:30.275Z"
+      "last_updated": "2026-12-28T03:22:51.535Z"
     },
     "CrossPaste/crosspaste-desktop": {
       "repository": "CrossPaste/crosspaste-desktop",
