@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T02:52:25.229Z",
-  "total_records": 4919,
+  "last_updated": "2026-12-28T03:06:50.681Z",
+  "total_records": 4920,
   "domains": {
     "A": {
       "total": 62,
@@ -2711,7 +2711,7 @@
       ]
     },
     "H": {
-      "total": 1341,
+      "total": 1342,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4053,7 +4053,8 @@
         "domain_intelligence-technical-construction-intelligence-pamburus-hl-learnings-core-invariants",
         "domain_intelligence-technical-construction-intelligence-mrkai77-loop-learnings-core-invariants",
         "domain_intelligence-technical-construction-intelligence-mohamedrejeb-compose-rich-editor-core-invari",
-        "domain_intelligence-technical-construction-intelligence-mohamedrejeb-compose-rich-editor-learnings-c"
+        "domain_intelligence-technical-construction-intelligence-mohamedrejeb-compose-rich-editor-learnings-c",
+        "domain_intelligence-technical-construction-intelligence-fission-fission-core-invariants"
       ]
     },
     "I": {
@@ -12285,8 +12286,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "1422d200af6f9787b485d8b1b0f7c195edd345a3d8d36c5dd3a42b222b76b17d",
-      "created_at": "2026-12-27T19:11:38.193Z"
+      "content_hash": "8a63ae9e88b458686187882f5d915764c3e6ffabd21eec3e4b840dbea6b4e1ab",
+      "created_at": "2026-12-28T03:06:42.167Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -19801,8 +19802,8 @@
       "title": "Architecture Intelligence: pola-rs/polars Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pola-rs-polars-architecture-intelligence-pola-rs-polars-core-invariants.md",
       "repository": "pola-rs/polars",
-      "content_hash": "e5880bd46b560ee2c9414bb340e3cbdd3b57b82a1b39dd7ba55df7fef4aee217",
-      "created_at": "2026-12-25T04:42:51.757Z"
+      "content_hash": "f50e2674d2a57916812b9ee97bc74b11e4819e09de940069473d5cab3bb71a84",
+      "created_at": "2026-12-28T03:06:31.658Z"
     },
     "domain_intelligence-content-information-intelligence-yugabyte-yugabyte-db-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-yugabyte-yugabyte-db-core-invariants",
@@ -19819,8 +19820,8 @@
       "title": "Architecture Intelligence: pola-rs-polars-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pola-rs-polars-learnings-architecture-intelligence-pola-rs-polars-learnings-core.md",
       "repository": "pola-rs-polars-learnings",
-      "content_hash": "4b96ae860cc7faca61b5792ec620b8726ebadaf1a9f94ea1d110f17ea597470e",
-      "created_at": "2026-12-25T04:43:01.402Z"
+      "content_hash": "1a01f595d4d3768e44fe202721febf019b387c3e0b96d9528aa6ec6601c9fe92",
+      "created_at": "2026-12-28T03:06:47.226Z"
     },
     "DOM-D-A6170DB1": {
       "record_id": "DOM-D-A6170DB1",
@@ -21734,8 +21735,8 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM2.5-24B-A2B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm2-5-24b-a2b-research-knowledge-intelligence-liquidai-lfm2-5-24b-a.md",
       "repository": "LiquidAI/LFM2.5-24B-A2B",
-      "content_hash": "8bdba6a3423f2a68aa61c46db4671afbb0f115d47ecb78c92addd6e8910f36ff",
-      "created_at": "2026-12-25T03:04:17.074Z"
+      "content_hash": "40fbbe585f04138a300a2942719bc75608abbcc5538cd9d203d4124028a95341",
+      "created_at": "2026-12-28T03:06:27.623Z"
     },
     "domain_intelligence-technical-construction-intelligence-falkordb-falkordb-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-falkordb-falkordb-core-invariants",
@@ -21812,8 +21813,8 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm2.5-24b-a2b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm2-5-24b-a2b-learnings-research-knowledge-intelligence-hf-liquidai.md",
       "repository": "hf-liquidai-lfm2.5-24b-a2b-learnings",
-      "content_hash": "deb537b29c0e982d135db85f6a8e248ccbc54a135827523278bfa871f5b5f6bb",
-      "created_at": "2026-12-25T03:04:34.454Z"
+      "content_hash": "845515c4602a7fd9939e7654fc340ad19d40b548c6b415c11bd1c11ad33dd3ed",
+      "created_at": "2026-12-28T03:06:48.664Z"
     },
     "domain_intelligence-quality-verification-intelligence-tencent-tds-kuiklyui-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-tencent-tds-kuiklyui-learnings-core-invariants",
@@ -36322,8 +36323,8 @@
       "title": "Architecture Intelligence: thaw-app/Thaw Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-thaw-app-thaw-architecture-intelligence-thaw-app-thaw-core-invariants.md",
       "repository": "thaw-app/Thaw",
-      "content_hash": "48d72a23cef54d2980ae9fbf6c4e13fc5cbc5a7ce987a0b45448370ea84afd5e",
-      "created_at": "2026-12-21T07:16:23.371Z"
+      "content_hash": "9cf9e0c0f7231a46ac81e92e3def222bedc7028d08d4635152ed4c60b32be5a2",
+      "created_at": "2026-12-28T03:06:36.965Z"
     },
     "domain_intelligence-quality-verification-intelligence-chaos-mesh-chaos-mesh-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-chaos-mesh-chaos-mesh-core-invariants",
@@ -36424,8 +36425,8 @@
       "title": "Architecture Intelligence: thaw-app-thaw-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-thaw-app-thaw-learnings-architecture-intelligence-thaw-app-thaw-learnings-core-i.md",
       "repository": "thaw-app-thaw-learnings",
-      "content_hash": "333d19edf4be677d5b41af28e67baa98cd9caa803abe21570fe60112fabd7c3f",
-      "created_at": "2026-12-21T07:16:40.962Z"
+      "content_hash": "e5f597f178791e200d03c83a5a62e8ac2a45bc84dc37ea732993f495c762be2f",
+      "created_at": "2026-12-28T03:06:50.681Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-lfm2-5-24b-a2b-gguf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-lfm2-5-24b-a2b-gguf-core-invariants",
@@ -89523,6 +89524,15 @@
       "repository": "mohamedrejeb-compose-rich-editor-learnings",
       "content_hash": "47d4e534152133274d57754e1a7bd2de1799354a1526cb3d5023dcb3e727398c",
       "created_at": "2026-12-28T02:33:32.761Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-fission-fission-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-fission-fission-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: fission/fission Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-fission-fission-technical-construction-intelligence-fission-fission-core-invaria.md",
+      "repository": "fission/fission",
+      "content_hash": "acbef97e4b4b1c12cc88fdf5064896810d6f6c7fe42eb9f2af2c1ebc5b754bd5",
+      "created_at": "2026-12-28T03:06:39.436Z"
     }
   }
 }

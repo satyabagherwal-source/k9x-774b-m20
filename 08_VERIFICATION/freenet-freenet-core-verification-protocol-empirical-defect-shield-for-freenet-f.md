@@ -4,22 +4,22 @@
 {
   "source_repository": "freenet/freenet-core",
   "source_url": "https://github.com/freenet/freenet-core",
-  "source_version": "208018ab",
+  "source_version": "f104c1df",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-27T19:11:37.813Z",
+  "timestamp": "2026-12-28T03:06:41.724Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-freenet-freenet-core",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `208018ab`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-27T19:11:37.813Z`  
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `f104c1df`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-28T03:06:41.724Z`  
 > **Learning ID**: `learn-github-freenet-freenet-core`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `freenet/freenet-core` (Commit: `208018ab`)
+- **Target Repository**: `freenet/freenet-core` (Commit: `f104c1df`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T19:11:35.219Z  
+> **Harvest Timestamp**: 2026-12-28T03:06:39.052Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Declare your digital independence
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3259 stars
+- **Stars / Engagement**: 3266 stars
 
 ---
 
@@ -1749,11 +1749,11 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6966** (2026-12-27): **test(service): run every service command against every kind of install**
-  *Symptoms*: ## Problem  `freenet service uninstall` could report success and leave Freenet running on a Mac that had only Freenet.app (#6948). CI had never run the service commands on that kind of install. The other kinds of install had similar gaps.  ## Solution  Tests only; no change to the program. Each new step looks at the processes, the client API port and the files, and does not trust the command's message.  - **Linux with systemd:** new `scripts/service-commands-systemd-e2e.sh`, run for the per-user service and for the system service that `install.sh` sets up. The per-user service had no end-to-end test at all. - **Void (runit) and Alpine (OpenRC):** `service uninstall --purge` on a running service. `uninstall` without `--purge` must keep the data. - **macOS:** `start`, `restart` and a purge that goes through with Freenet.app; `status`, `disable`, `enable` and `uninstall` with the `install.sh` agent. - **Windows:** `stop`, `start`, `uninstall` and purge, checked by process, and `freenet uninstall --purge` (it leaves `freenet.exe`, which cannot delete itself while it runs, and says so).  ### What is tested  T = tested end to end, **T** = new in this PR, no = not tested, - = does not apply.  | Installed with | install | status | stop | start | restart | disable | enable | uninstall | purge | |---|---|---|---|---|---|---|---|---|---| | Linux, systemd, per-user service (`install.sh` without sudo) | **T** | **T** | **T** | **T** | **T** | **T** | **T** | **T** | **T** | | Linux, syste
+- **Issue #6972** (2026-12-28): **fix(service): refuse a root uninstall with another user's HOME**
+  *Symptoms*: ## Problem When root runs an uninstall with another user's `HOME` (for example after `su -m`), and root has a Freenet service of its own, `systemctl --user stop` succeeds but stops root's service. The uninstall then removed the other user's unit file and, with `--purge`, deleted that user's data while their node was running, and exited 0.  ## Solution `freenet uninstall`, `freenet service uninstall` and `scripts/uninstall.sh` (with `FREENET_ALLOW_ROOT=1`) now check who owns that home, and the service file in it, before doing anything. If that user has a Freenet service there and their systemd may be running, the uninstall refuses, and nothing is stopped or deleted. Previously the owner was compared only when the stop failed.  If that user's systemd is not running, the uninstall goes ahead and leaves root's own service alone. A node that was started by hand, with no service file, is still not detected.  ## Testing - `scripts/service-commands-systemd-e2e.sh` runs two real user services, root's and another user's, in a systemd container. With the fix both keep running and the other user's files stay. With the program from before the fix, the new step fails because `freenet uninstall --purge` claims success. - Three new cases in `scripts/test-uninstall-sh.sh` fail with the old `uninstall.sh` and pass with the new one. - New unit tests cover the ownership checks. fmt and clippy are clean, and all 1169 tests of the `freenet` program pass.  CI missed this because no test had two use
 
-- **Issue #6965** (2026-12-27): **test(service): run every service command against every kind of install**
-  *Symptoms*: ## Problem  `freenet service uninstall` could report success and leave Freenet running on a Mac that had only Freenet.app (#6948). CI had never run the service commands on that kind of install. The other kinds of install had similar gaps.  ## Solution  Tests only; no change to the program. Each new step looks at the processes, the client API port and the files, and does not trust the command's message.  - **Linux with systemd:** new `scripts/service-commands-systemd-e2e.sh`, run for the per-user service and for the system service that `install.sh` sets up. The per-user service had no end-to-end test at all. - **Void (runit) and Alpine (OpenRC):** `service uninstall --purge` on a running service. `uninstall` without `--purge` must keep the data. - **macOS:** `start`, `restart` and a purge that goes through with Freenet.app; `status`, `disable`, `enable` and `uninstall` with the `install.sh` agent. - **Windows:** `stop`, `start`, `uninstall` and purge, checked by process, and `freenet uninstall --purge` (it leaves `freenet.exe`, which cannot delete itself while it runs, and says so).  ### What is tested  T = tested end to end, **T** = new in this PR, no = not tested, - = does not apply.  | Installed with | install | status | stop | start | restart | disable | enable | uninstall | purge | |---|---|---|---|---|---|---|---|---|---| | Linux, systemd, per-user service (`install.sh` without sudo) | **T** | **T** | **T** | **T** | **T** | **T** | **T** | **T** | **T** | | Linux, syste
+- **Issue #6971** (2026-12-28): **fix(service): as root, doctor and update pick the system-wide unit**
+  *Symptoms*: ## Problem `sudo freenet service install` without `--system` fails but leaves a systemd unit in root's home. On a machine that also has a system-wide Freenet service, two commands then took root's unit for the real service:  - `freenet service doctor`, run in a root login, wrote and enabled a unit for root, restarted the system-wide service and said it had been re-templated, which was not true. Root's enabled unit could start a second node at the next boot. - `sudo freenet update` refreshed root's unit and never the system-wide one.  ## Solution Doctor now detects the kind of service once and uses that for every step. `update`, run as root, refreshes the system-wide unit first.  Doctor also keeps the account that the installed systemd service runs as. It used to take it from `SUDO_USER` or `USER`, so a root login could not repair the service, and another administrator's sudo would have moved the node to their account. If the unit names root or an account that does not exist, doctor refuses and changes nothing. Without root, doctor on a system-wide service stops and says it needs sudo.  **Not changed:** `sudo freenet update` refreshes the unit but still does not restart a system-wide service. That is older than this change and is being fixed separately. Doctor on runit and OpenRC still takes the account from the caller.  ## Testing - `scripts/service-commands-systemd-e2e.sh` (system mode) runs doctor with sudo, with another administrator's sudo and in a root login, and runs `s
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1770,932 +1770,1066 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5388d78b` (2026-12-27)
-**Commit Message**: fix(service): macOS start refuses during an update, doctor checks its stop (#6964)
+### Incident Patch 1: `f104c1df` (2026-12-28)
+**Commit Message**: fix(service): refuse a root uninstall with another user's HOME (#6972)
 
-**File**: `crates/core/src/bin/commands/service.rs` (modified, +38/-0)
+**File**: `crates/core/src/bin/commands/service/linux.rs` (modified, +159/-39)
 ```diff
-@@ -6404,6 +6404,44 @@ echo "RC=$?"
-         );
-     }
- 
-+    /// Doctor used to start the `install.sh` service, and say it had restarted
-+    /// it, after failing to stop it.
-+    #[test]
-+    fn service_doctor_starts_nothing_if_stop_keeps_failing() {
-+        // (must stop, stops that fail, steps taken, succeeds)
-+        for (must_stop, failures, expected, succeeds) in [
-+            (true, 0, "stop reap start", true),
-+            (true, 1, "stop reap stop start", true),
-+            (true, 2, "stop reap stop", false),
-+            (false, 2, "stop reap start", true),
-+        ] {
-+            let steps = std::cell::RefCell::new(Vec::new());
-+            let result = purge::stop_reap_and_start(
-+                must_stop,
-+                || {
-+                    steps.borrow_mut().push("stop");
-+                    let tries = steps.borrow().iter().filter(|s| **s == "stop").count();
-+                    anyhow::ensure!(tries > failures, "pid 42 is still running");
-+                    Ok(())
-+                },
-+                || steps.borrow_mut().push("reap"),
-+                || {
-+                    steps.borrow_mut().push("start");
-+                    Ok(())
-+                },
-+            );
-+            assert_eq!(steps.borrow().join(" "), expected);
-+            assert_eq!(result.is_ok(), succeeds, "{expected}");
-+            if let Err(e) = result {
-+                let e = e.to_string();
-+                assert!(
-+                    e.contains("pid 42") && e.contains("was not restarted"),
-+                    "{e}"
-+                );
-+            }
-+        }
-+    }
-+
-     // =========================================================================
-     // Shared Unix orphan reaper unit & behavioral tests (#3967, #6097)
-     // =========================================================================
-```
-
-**File**: `crates/core/src/bin/commands/service/mac_service.rs` (modified, +28/-1)
-```diff
-@@ -433,8 +433,35 @@ pub(super) fn installed_app(exe: Option<&Path>, folders: &[PathBuf]) -> Option<P
-         })
+@@ -84,10 +84,16 @@ fn has_system_service() -> bool {
+ #[cfg(target_os = "linux")]
+ fn has_user_service() -> bool {
+     dirs::home_dir()
+-        .map(|h| h.join(".config/systemd/user/freenet.service").exists())
++        .map(|h| user_unit(&h).exists())
+         .unwrap_or(false)
  }
  
-+/// Start `target`; `start_legacy_agent` loads the `install.sh` agent. Refuses
-+/// during an update: the updater waits for Freenet to exit, and gives up if it
-+/// does not.
-+pub(super) fn start<O: MacServiceOps>(
-+    ops: &O,
-+    self_uid: u32,
-+    self_pid: u32,
-+    target: StartTarget,
-+    start_legacy_agent: impl FnOnce() -> Result<()>,
-+) -> Result<()> {
-+    let processes = running_processes(ops, self_uid, self_pid)?;
-+    anyhow::ensure!(!processes.iter().any(Running::is_updater), UPDATING);
-+    let bundle = match target {
-+        StartTarget::LegacyAgent => return start_legacy_agent(),
-+        StartTarget::App(bundle) => bundle,
-+    };
-+    if app_is_running(&processes) {
-+        anyhow::ensure!(
-+            status_report(false, &processes).running,
-+            "Freenet.app is running, but its node is not. Choose Start in its menu bar \
-+             menu, or run `freenet service restart`."
-+        );
-+        return Ok(());
-+    }
-+    open_app_and_wait(ops, &bundle, self_uid, self_pid)
++/// The systemd unit of the per-user service of the user with this home.
++#[cfg(target_os = "linux")]
++fn user_unit(home: &Path) -> std::path::PathBuf {
++    home.join(".config/systemd/user/freenet.service")
 +}
 +
- /// Open the app and wait until it is really running.
--pub(super) fn open_app_and_wait<O: MacServiceOps>(
-+fn open_app_and_wait<O: MacServiceOps>(
-     ops: &O,
-     bundle: &Path,
-     self_uid: u32,
-```
-
-**File**: `crates/core/src/bin/commands/service/mac_service/tests.rs` (modified, +50/-0)
-```diff
-@@ -599,6 +599,56 @@ fn start_prefers_an_installed_agent_then_the_app() {
-     assert!(error.contains("Open Freenet.app"), "{error}");
+ /// Validate a Linux service username before using it in `getent`, systemd unit
+ /// templates, or path fallbacks. Rejects empty strings, `root`, `.`/`..`,
+ /// leading `-` (option injection), `:` (`chown` group separator), `/` or `\`
+@@ -2181,16 +2187,29 @@ fn stop_and_remove_service(system: bool) -> Result<bool> {
+     let service_path = if system_mode {
+         std::path::PathBuf::from(SYSTEM_SERVICE_PATH)
+     } else {
+-        dirs::home_dir()
+-            .context("Failed to get home directory")?
+-            .join(".config/systemd/user/freenet.service")
++        user_unit(&dirs::home_dir().context("Failed to get home directory")?)
+     };
++    if !system_mode && home_of_another_user().is_some() {
++        // `systemctl --user` would reach root's own service instead.
++        // `refuse_another_users_home` has checked that this one is not running.
++        return remove_unit_file(&service_path);
++    }
+ 
+     remove_systemd_service(&service_path, system_mode, Path::new("/run"), |args| {
+         systemctl(system_mode, args).ok()?.code()
+     })
  }
  
-+#[test]
-+fn start_opens_the_app_or_loads_the_agent() {
-+    let start_with = |mac: &FakeMac, target: StartTarget| {
-+        let loaded = Cell::new(false);
-+        let result = start(mac, UID, SELF, target, || {
-+            loaded.set(true);
-+            Ok(())
-+        });
-+        (result.map_err(|e| e.to_string()), loaded.get())
-+    };
-+    let app = || StartTarget::App(PathBuf::from("/Applications/Freenet.app"));
-+
-+    let stopped = FakeMac::default();
-+    assert_eq!(start_with(&stopped, app()), (Ok(()), false));
-+    assert_eq!(stopped.opened.get(), 1);
-+
-+    let running = FakeMac::with_app();
-+    assert_eq!(start_with(&running, app()), (Ok(()), false));
-+    assert_eq!(running.opened.get(), 0, "it already runs");
-+
-+    let without_node = FakeMac::default();
-+    without_node.add(100, 1, APP);
-+    let error = start_with(&without_node, app()).0.unwrap_err();
-+    assert!(error.contains("its node is not"), "{error}");
-+
-+    let mac = FakeMac::default();
-+    assert_eq!(start_with(&mac, StartTarget::LegacyAgent), (Ok(()), true));
-+    assert_eq!(mac.opened.get(), 0);
-+}
-+
-+/// The updater waits for Freenet to exit. Starting it now would make the updater
-+/// give up and leave the old version installed.
-+#[test]
-+fn start_fails_at_once_during_an_update() {
-+    let stopped = FakeMac::default();
-+    for mac in [stopped, FakeMac::with_app()] {
-+        mac.add(80, 1, UPDATER);
-+        for target in [
-+            StartTarget::LegacyAgent,
-+            StartTarget::App(PathBuf::from("/Applications/Freenet.app")),
-+        ] {
-+            let error = start(&mac, UID, SELF, target, || panic!("loaded the agent"))
-+                .unwrap_err()
-+                .to_string();
-+            assert!(error.contains("is being installed. Try again"), "{error}");
-+        }
-+        assert_eq!(mac.opened.get(), 0);
++/// Returns false if there is no such file.
++#[cfg(target_os = "linux")]
++fn remove_unit_file(service_path: &Path) -> Result<bool> {
++    if !service_path.exists() {
++        return Ok(false);
 +    }
++    std::fs::remove_file(service_path).context("Failed to remove service file")?;
++    Ok(true)
 +}
 +
- #[test]
- fn opening_the_app_retries_only_the_transient_launchservices_error() {
-     let app = Path::new("/Applications/Freenet.app");
-```
-
-**File**: `crates/core/src/bin/commands/service/macos.rs` (modified, +1/-15)
-```diff
-@@ -1233,21 +1233,7 @@ pub(crate) fn installed_app() -> Option<PathBuf> {
- 
- #[cfg(target_os = "macos")]
- fn start(target: StartTarget) -> Result<()> {
--    match target {
--        StartTarget::LegacyAgent => start_legacy_agent(),
--        StartTarget::App(bundle) => with_mac_ops(|ops, uid, pid| {
--            let processes = mac_service::running_processes(ops, uid, pid)?;
--            if mac_service::app_is_running(&processes) {
--                anyhow::ensure!(
--                    mac_service::status_report(false, &processes).running,
--                    "Freenet.app is running, but its node is not. Choose Start in its menu bar \
--                     menu, or run `freenet service restart`."
--                );
--                return Ok(());
--            }
--            mac_service::open_app_and_wait(ops, &bundle, uid, pid)
--        }),
--    }
-+    with_mac_ops(|ops, uid, pid| mac_service::start(ops, uid, pid, target, start_legacy_agent))
- }
- 
- #[cfg(target_os = "macos")]
-```
-
-**File**: `crates/core/src/bin/commands/service/purge.rs` (modified, +50/-24)
-```diff
-@@ -1194,16 +1194,62 @@ pub(super) fn service_doctor(system: bool) -> Result<()> {
-         super::install_service(system, false)?;
-     }
- 
--    // 2. Stop the managed service (best-effort: a wedged install may show the
--    //    agent as not-running, in which case stop is a no-op we don't want to
--    //    abort on).
-+    stop_reap_and_start(
-+        // Elsewhere a stop can fail just because the service is not running.
-+        cfg!(target_os = "macos"),
-+        || super::stop_service(system),
-+        reap_for_doctor,
-+        || super::start_service(system),
-+    )?;
-+
-+    if app_only {
-+        println!("freenet service doctor: done. Freenet.app has been restarted.");
-+    } else {
-+        println!("freenet service doctor: done. The service has been re-templated and restarted.");
-+    }
-+    println!(
-+        "If the dashboard still shows an old version, hard-refresh the page to clear cached assets."
-+    );
-+    Ok(())
-+}
-+
-+/// Steps 2 to 4 of [`service_doctor`]. With `must_stop`, a stop that fails is
-+/// tried again after the reap, and nothing is started if it fails again.
-+pub(super) fn stop_reap_and_start(
-+    must_stop: bool,
-+    stop: impl Fn() -> Result<()>,
-+    reap: impl FnOnce(),
-+    start: impl FnOnce() -> Result<()>,
-+) -> Result<()> {
-+    // 2. Stop the managed service (best-effort at first: a wedged install may
-+    //    show the agent as not-running, in which case stop is a no-op we don't
-+    //    want to abort on).
-     println!("  - Stopping the managed service...");
--    let stopped = super::stop_service(system);
-+    let stopped = stop();
-     if let Err(e) = &stopped {
-         println!("    (stop reported: {e} — continuing; the service may already be down)");
-     }
- 
-     // 3. Reap stale orphans (the step `restart` lacks).
-+    reap();
-+
-+    // Starting would find a Freenet that is still running and call that a
-+    // restart. An orphan can be what stopped the first try.
-+    if must_stop && stopped.is_err() {
-+        stop().map_err(|e| {
-+            anyhow::anyhow!(
-+                "{e}\nFreenet was not restarted. If it is stopped now, start it with \
-+                 `freenet service start`."
-+            )
-+        })?;
-+    }
-+
-+    // 4. Start fresh so the new wrapper text loads on a clean port.
-+    println!("  - Starting the service...");
-+    start()
-+}
-+
-+fn reap_for_doctor() {
-     #[cfg(unix)]
-     {
-         let log_dir = doctor_log_dir();
-@@ -1226,26 +1272,6 @@ pub(super) fn service_doctor(system: bool) -> Result<()> {
-         println!("  - Reaping stale 'freenet network' processes...");
-         super::wrapper::kill_stale_freenet_processes(&doctor_log_dir(), None);
-     }
+ /// Exit status of `systemctl stop` for a unit that systemd has not loaded.
+ #[cfg(target_os = "linux")]
+ const SYSTEMCTL_NOT_LOADED: i32 = 5;
+@@ -2204,8 +2223,6 @@ fn remove_systemd_service(
+     run_dir: &Path,
+     systemctl: impl Fn(&[&str]) -> Option<i32>,
+ ) -> Result<bool> {
+-    use std::os::unix::fs::MetadataExt;
 -
--    // Starting would find an app that is still running and call that a restart.
--    // An orphan can be what stopped the first try.
--    if app_only && stopped.is_err() {
--        super::stop_service(system)?;
--    }
--
--    // 4. Start fresh so the new wrapper text loads on a clean port.
--    println!("  - Starting the service...");
--    super::start_service(system)?;
--
--    if app_only {
--        println!("freenet service doctor: done. Freenet.app has been restarted.");
--    } else {
--        println!("freenet service doctor: done. The service has been re-templated and restarted.");
--    }
--    println!(
--        "If the dashboard still shows an old version, hard-refresh the page to clear cached assets."
--    );
--    Ok(())
+     if !service_path.exists() {
+         return Ok(false);
+     }
+@@ -2216,32 +2233,23 @@ fn remove_systemd_service(
+     if stop != Some(0) {
+         // SAFETY: `geteuid(2)` is always safe and touches no memory.
+         let euid = unsafe { libc::geteuid() };
+-        // Whose systemd runs the service: not the caller's under a sudo that
+-        // keeps HOME.
+-        let owner = if euid == 0 {
+-            std::fs::symlink_metadata(service_path)
+-                .context("Failed to read the owner of the service file")?
+-                .uid()
+-        } else {
+-            euid
+-        };
+-        // The right systemd answered that it runs no such service, for example
+-        // because the unit file is broken or not where it looks.
+-        let not_loaded = stop == Some(SYSTEMCTL_NOT_LOADED) && (system_mode || owner == euid);
+-        if !not_loaded && systemd_may_run(run_dir, system_mode, owner) {
+-            anyhow::bail!(cannot_stop_message(system_mode, owner, euid));
++        // systemd answered that it runs no such service, for example because
++        // the unit file is broken or not where it looks.
++        let not_loaded = stop == Some(SYSTEMCTL_NOT_LOADED);
++        if !not_loaded && systemd_may_run(run_dir, system_mode, euid) {
++            anyhow::bail!(cannot_stop_message(system_mode, euid));
+         }
+     }
+ 
+     // Best effort: it may already be disabled.
+     systemctl(&["disable", "freenet"]);
+ 
+-    std::fs::remove_file(service_path).context("Failed to remove service file")?;
++    let removed = remove_unit_file(service_path)?;
+ 
+     // Best effort: not fatal during uninstall.
+     systemctl(&["daemon-reload"]);
+ 
+-    Ok(true)
++    Ok(removed)
  }
  
- /// Determine whether the user wants to purge data directories.
+ /// Whether the systemd that would run the service may be up: the system's, or
+@@ -2259,20 +2267,16 @@ fn systemd_may_run(run_dir: &Path, system_mode: bool, owner: u32) -> bool {
+ }
+ 
+ #[cfg(target_os = "linux")]
+-fn cannot_stop_message(system_mode: bool, owner: u32, euid: u32) -> String {
++fn cannot_stop_message(system_mode: bool, euid: u32) -> String {
+     let advice = if system_mode && euid != 0 {
+         "Stopping a system-wide service needs root. Run this command again with sudo.".to_string()
+     } else if system_mode {
+         "Stop it with `systemctl stop freenet`, then run this command again.".to_string()
+-    } else if owner != euid {
+-        format!(
+-            "It belongs to the user with ID {owner}. Run this command as that user, without sudo."
+-        )
+     } else {
+         format!(
+             "If systemctl could not connect to the bus (as after `su` or in cron), log in as \
+              this user, for example over SSH, and run this command again. Or first run:\n  \
+-             export XDG_RUNTIME_DIR=/run/user/{owner}"
++             export XD
 ```
 
-**File**: `scripts/macos-url-scheme-e2e.sh` (modified, +18/-3)
+**File**: `scripts/service-commands-systemd-e2e.sh` (modified, +46/-0)
 ```diff
-@@ -539,8 +539,8 @@ nothing_running || fail "Freenet came back after service stop"
- if cli service status; then fail "status says the stopped app is running"; fi
- echo "ok - service stop ends an app opened from Finder"
+@@ -345,6 +345,46 @@ if [ "$MODE" = user ]; then
+     ok "with sudo, the user's own service is never missed"
+ fi
  
--# 6a2. While the real updater waits to replace the app and reopen it, stop does
--# nothing and says so. Afterwards it works again.
-+# 6a2. While the real updater waits to replace the app and reopen it, stop and
-+# start do nothing and say so. Afterwards they work again.
- start_from_finder
- staged="$HOME/Applications/.Freenet.app.staging.$$"
- ditto "$OUT/Freenet.app" "$staged"
-@@ -550,13 +550,15 @@ wait_for 30 grep -q 'Updater started' "$OUT/updater-stop.log" || fail "the updat
- if cli service stop; then fail "service stop reported success during an update"; fi
- said 'Try again in a minute' || fail "service stop did not say that an update is being installed"
- node_answers || fail "service stop stopped the node during an update"
-+if cli service start; then fail "service start reported success during an update"; fi
-+said 'Try again in a minute' || fail "service start did not say that an update is being installed"
- pkill -f "$RUN_WRAPPER" # as the app does for a real update
- wait "$updater" || true # its open can fail with -600, as above
- grep -q 'Launching new bundle' "$OUT/updater-stop.log" || fail "the update did not finish"
- start_from_finder
- cli service stop || fail "service stop failed after an update"
- nothing_running || fail "service stop left the updated app running"
--echo "ok - service stop refuses during an update"
-+echo "ok - service stop and start refuse during an update"
- 
- # 6b. Started by launchd at login.
- [[ -f "$PLIST" ]] || fail "there is no Launch-at-Login agent to test"
-@@ -693,6 +695,19 @@ cli_bin service restart || fail "service restart failed on the install.sh agent"
- wait_for 120 node_answers || fail "the install.sh agent did not restart its node"
- cli_bin service stop || fail "service stop failed on the install.sh agent"
- if node_answers; then fail "service stop left the install.sh agent's node running"; fi
-+# Doctor cannot stop a node someone started by hand, so it must not say that it
-+# restarted the service.
-+DATA_DIR="$OUT/data" CONFIG_DIR="$OUT/config" FREENET_TELEMETRY_ENABLED=false \
-+    "$BIN" network > "$OUT/by-hand-doctor.log" 2>&1 &
-+by_hand=$!
-+wait_for 120 node_answers || fail "the node started by hand did not start"
-+if cli_bin service doctor 2>&1 | tee "$CLI_OUT"; then
-+    fail "service doctor succeeded without stopping Freenet"
++if [ "$MODE" = user ]; then
++    log "uninstalling as root with the user's HOME, as after su -m (backlog #1019)"
++    # Root has a service of its own, so that `systemctl --user stop` succeeds.
++    root_unit=/root/.config/systemd/user/freenet.service
++    as_root() { env -i HOME="$1" USER=root PATH=/usr/sbin:/usr/bin:/sbin:/bin XDG_RUNTIME_DIR=/run/user/0 "${@:2}"; }
++    root_service_pid() { as_root /root systemctl --user show -p MainPID --value freenet; }
++    loginctl enable-linger root
++    wait_for 30 test -S /run/user/0/bus || fail "root's systemd did not start"
++    mkdir -p "${root_unit%/*}"
++    printf '[Service]\nExecStart=/bin/sleep infinity\n' >"$root_unit"
++    as_root /root systemctl --user daemon-reload
++    as_root /root systemctl --user start freenet || fail "root's own service did not start"
++    root_pid=$(root_service_pid)
++    [ "$root_pid" -gt 0 ] || fail "root's own service does not run"
++    # $1: what ran; its output is in $out, its exit status in $rc.
++    must_refuse_home() {
++        printf '# %s\n%s\n(exit %s)\n' "$1" "$out" "$rc"
++        [ "$rc" -ne 0 ] || fail "$1 claims success with the HOME of $E2E_USER"
++        grep -qF "user with ID $(id -u "$E2E_USER")" <<<"$out" || fail "$1 does not say whose service it is"
++        [ "$(root_service_pid)" = "$root_pid" ] || fail "$1 stopped root's own service"
++        must_be_undisturbed "$1"
++    }
++    for command in "uninstall --purge" "service uninstall --purge" "service uninstall --keep-data"; do
++        rc=0
++        # shellcheck disable=SC2086 # the command is several words
++        out=$(as_root "$E2E_HOME" "$BIN" $command 2>&1 </dev/null) || rc=$?
++        must_refuse_home "freenet $command"
++    done
++    rc=0
++    out=$(as_root "$E2E_HOME" FREENET_ALLOW_ROOT=1 sh -s -- --purge --yes <"$SCRIPT_DIR/uninstall.sh" 2>&1) || rc=$?
++    must_refuse_home "uninstall.sh --purge"
++    # Or the files, if the unit belongs to someone else than the home directory.
++    chown nobody "$E2E_HOME"
++    rc=0
++    out=$(as_root "$E2E_HOME" "$BIN" uninstall --purge 2>&1 </dev/null) || rc=$?
++    chown "$E2E_USER" "$E2E_HOME"
++    must_refuse_home "freenet uninstall --purge, in a home that nobody owns,"
++    ok "as root with the user's HOME, neither service is touched"
 +fi
-+said "kill $by_hand" || fail "service doctor did not name the running node"
-+kill -0 "$by_hand" || fail "service doctor killed a node it did not start"
-+kill "$by_hand"
-+wait "$by_hand" || true
- cli_bin service start || fail "service start failed after a stop"
- wait_for 120 node_answers || fail "the install.sh agent did not start its node again"
- sh "$REPO/scripts/uninstall.sh" --purge || fail "uninstall.sh failed on the install.sh agent"
++
+ log "service uninstall --keep-data, and installing again"
+ must_have_data "before service uninstall"
+ cli_ok service uninstall --keep-data
+@@ -428,6 +468,12 @@ if [ "$MODE" = user ]; then
+     loginctl disable-linger "$E2E_USER"
+     systemctl stop "user@$(id -u "$E2E_USER").service"
+     wait_for 30 test ! -e "/run/user/$(id -u "$E2E_USER")" || fail "the user's systemd did not stop"
++    # Root can do it too then, and must leave its own service alone.
++    cp -p "$UNIT" /tmp/unit
++    as_root "$E2E_HOME" "$BIN" service uninstall --keep-data </dev/null || fail "root cannot uninstall a service that cannot run"
++    [ ! -e "$UNIT" ] || fail "service uninstall as root left $UNIT"
++    [ "$(root_service_pid)" = "$root_pid" ] || fail "service uninstall as root stopped root's own service"
++    cp -p /tmp/unit "$UNIT"
+     cli_ok service uninstall --purge
+     must_be_gone "after service uninstall without the user's systemd"
+     [ ! -e "$UNIT" ] || fail "service uninstall left $UNIT"
+```
+
+**File**: `scripts/test-uninstall-sh.sh` (modified, +49/-0)
+```diff
+@@ -173,6 +173,55 @@ stop_case "failed stop: nothing is removed" 1 yes kept
+ stop_case "failed stop without the user's systemd: the unit goes" 1 no removed
+ stop_case "no such service loaded: the unit goes" 5 yes removed
+ stop_case "successful stop: the unit goes" 0 yes removed
++
++# Regression: root with another user's HOME stopped root's own service, then
++# deleted that user's unit file and, with --purge, the data of their running node.
++# `id` is a stub, so the owner of $home is "another user" to the script.
++other_home_case() {
++    # $1: name, $2: does the user have a unit file (yes/no), $3: is their systemd
++    # running (yes/no), $4: must the script refuse, go on, or treat $home as root's
++    case_fails=0
++    home=$(mktemp -d)
++    unit="$home/.config/systemd/user/freenet.service"
++    mkdir -p "$home/.config/systemd/user" "$home/stubs" "$home/run"
++    if [ "$2" = yes ]; then echo "unit" >"$unit"; fi
++    if [ "$(id -u)" -eq 0 ]; then chown -R 12345 "$home"; fi
++    owner=$(stat -c %u "$home")
++    if [ "$3" = yes ]; then mkdir -p "$home/run/$owner/systemd"; fi
++    # Root has a service of its own, so every systemctl command succeeds.
++    printf '#!/bin/sh\necho "$*" >>"%s/systemctl.log"\n' "$home" >"$home/stubs/systemctl"
++    printf '#!/bin/sh\necho 0\n' >"$home/stubs/id"
++    chmod +x "$home/stubs/systemctl" "$home/stubs/id"
++    # shellcheck disable=SC2016  # expanded by the inner shell
++    PATH="$home/stubs:$PATH" HOME="$home" FREENET_UNINSTALL_SH_LIB=1 \
++        sh -c '. "$1"; RUN_USER_DIR="$2"; ROOT_HOME="$3"; stop_user_service; echo "went on"' _ "$UNINSTALL" "$home/run" \
++        "$(if [ "$4" = "root's" ]; then echo "$home"; else echo /root; fi)" >"$home/out.log" 2>&1
++    st=$?
++    if [ "$4" = "root's" ]; then
++        grep -qx -- "--user stop freenet.service" "$home/systemctl.log" || fail "$1" "did not stop root's service"
++    elif [ -e "$home/systemctl.log" ]; then
++        fail "$1" "touched root's own service: $(cat "$home/systemctl.log")"
++    fi
++    if [ "$4" = refuse ]; then
++        [ "$st" -ne 0 ] || fail "$1" "reported success"
++        assert_present "$1" "$unit"
++        for text in "Nothing was removed" "user with ID $owner"; do
++            grep -qF "$text" "$home/out.log" || fail "$1" "no '$text' in: $(cat "$home/out.log")"
++        done
++    else
++        grep -qx "went on" "$home/out.log" || fail "$1" "exit $st: $(cat "$home/out.log")"
++        assert_absent "$1" "$unit"
++    fi
++    [ "$case_fails" -eq 0 ] && pass "$1"
++    rm -rf "$home"
++}
++# `stat -c` is not on macOS, where this script refuses to run as root anyway.
++if [ "$(uname -s)" = Linux ]; then
++    other_home_case "root with another user's HOME: refuses" yes yes refuse
++    other_home_case "root with another user's HOME, their systemd is not running: only the unit goes" yes no "go on"
++    other_home_case "root with another user's HOME, no service there: root's is left alone" no yes "go on"
++    other_home_case "root's own home owned by another user: root's service is stopped" yes yes "root's"
++fi
+ if grep -q '^    stop_user_service$' "$UNINSTALL"; then
+     pass "main flow: stop_user_service"
+ else
+```
+
+**File**: `scripts/uninstall.sh` (modified, +40/-17)
+```diff
+@@ -162,41 +162,64 @@ warn_openrc_service() {
+ # Where each logged-in user's systemd keeps its files.
+ RUN_USER_DIR=/run/user
+ 
++# Root's home directory.
++ROOT_HOME=~root
++
++# If root runs this with another user's HOME (su -m, a sudo that keeps it), print
++# the IDs of the users other than root who own it or the service unit $1 in it.
++other_users() {
++    if [ "$(id -u)" -ne 0 ] || [ "${HOME%/}" = "$ROOT_HOME" ]; then return 0; fi
++    for ou_uid in $(stat -c %u "${HOME}/." 2>/dev/null) $(stat -c %u "$1" 2>/dev/null); do
++        if [ "$ou_uid" -ne 0 ]; then echo "$ou_uid"; fi
++    done
++}
++
++# True if the systemd of the user with ID $1 may be running. Without it their
++# service does not run either. A directory we may not look into counts as running.
++user_systemd_may_run() {
++    [ -e "${RUN_USER_DIR}/$1/systemd" ] ||
++        { [ -d "${RUN_USER_DIR}/$1" ] && [ ! -x "${RUN_USER_DIR}/$1" ]; }
++}
++
+ # Stop and remove the user's systemd service. Exits, with nothing removed, if
+ # the service may still be running: Freenet's files must not be deleted under it.
+ stop_user_service() {
+     UNIT="${HOME}/.config/systemd/user/freenet.service"
++    others=$(other_users "$UNIT")
++    if [ -n "$others" ]; then
++        # `systemctl --user` would reach root's own service instead.
++        [ -f "$UNIT" ] || return 0
++        for other in $others; do
++            if user_systemd_may_run "$other"; then
++                error "HOME is ${HOME}, and the Freenet service there belongs to the user with ID ${other}.
++       Root cannot stop it from here. Nothing was removed.
++       Run this again as that user, without sudo."
++            fi
++        done
++        rm -f "$UNIT"
++        removed_service="user systemd"
++        info "Removed ${UNIT}"
++        return 0
++    fi
+     # The unit file may exist even if the service never ran.
+     if [ ! -f "$UNIT" ] &&
+         ! { has_cmd systemctl && systemctl --user status freenet.service >/dev/null 2>&1; }; then
+         return 0
+     fi
+     info "Stopping user systemd service..."
++    unit_uid=$(id -u)
+     # This also succeeds for a service that is not running.
+     stop_status=0
+     stop_output=$(systemctl --user stop freenet.service 2>&1) || stop_status=$?
+-    if [ "$stop_status" -ne 0 ]; then
+-        # Whose systemd runs it: not ours under a sudo that keeps HOME.
+-        own_uid=$(id -u)
+-        unit_uid=$own_uid
+-        if [ "$own_uid" -eq 0 ]; then
+-            unit_uid=$(stat -c %u "$UNIT" 2>/dev/null || echo 0)
+-        fi
+-        user_run="${RUN_USER_DIR}/${unit_uid}"
+-        if [ "$stop_status" -eq 5 ] && [ "$unit_uid" -eq "$own_uid" ]; then
+-            # Our systemd answered that it has no such service loaded, for
+-            # example because the unit file is broken or not where it looks.
+-            :
+-        # Without that systemd the service does not run either. A directory we
+-        # may not look into counts as running.
+-        elif [ -e "$user_run/systemd" ] || { [ -d "$user_run" ] && [ ! -x "$user_run" ]; }; then
+-            error "Could not stop the Freenet service, so nothing was removed.
++    # Status 5: systemd answered that it has no such service loaded, for example
++    # because the unit file is broken or not where it looks.
++    if [ "$stop_status" -ne 0 ] && [ "$stop_status" -ne 5 ] && user_systemd_may_run "$unit_uid"; then
++        error "Could not stop the Freenet service, so nothing was removed.
+        ${stop_output}
+        If systemctl could not connect to the bus (as after su or in cron), log in
+        as the user with ID ${unit_uid}, for example over SSH, and run this again. Or, as
+        that user, first run:
+          export XDG_RUNTIME_DIR=/run/user/${unit_uid}"
+-        fi
+     fi
+     systemctl --user disable freenet.service >/dev/null 2>&1 || true
+     removed_service="user systemd"
 ```
 
 ---
 
-### Incident Patch 2: `e8648eb2` (2026-12-27)
-**Commit Message**: fix(broadcast): stop GET cache writes from flooding the broadcast queue (#6963)
+### Incident Patch 2: `807b0fe4` (2026-12-28)
+**Commit Message**: fix(service): as root, doctor and update pick the system-wide unit (#6971)
 
-**File**: `.claude/rules/contracts.md` (modified, +4/-1)
+**File**: `crates/core/src/bin/commands/service/linux.rs` (modified, +81/-3)
 ```diff
-@@ -435,7 +435,10 @@ Parameters are charged to the hosting disk tracker with the state.
- 2. Execute contract with delta
- 3. Validate new state (contract's validate_state function)
- 4. Store new state
--5. Emit BroadcastStateChange if changed
-+5. Emit BroadcastStateChange if changed (omitted for fresh `PutOrigin::GetCacheWrite`
-+   installs whose committed bytes match the fetched GET payload and for which
-+   `!ring.contract_in_use(&key)` at commit time; overwrites/merges of already-hosted
-+   state, subscribed contracts, and `PutOrigin::UpdateAutoFetch` still broadcast)
- 
- If validation fails:
-   → Reject update
-```
-
-**File**: `.claude/rules/operations.md` (modified, +10/-5)
-```diff
-@@ -864,7 +864,10 @@ The fields: `client_originated` (a client apply that changed
- state); `sent_delta` / `sent_full` (handed to the bridge); the skips
- `skip_summary_equal`, `skip_cached_converged`, `skip_probe_converged`,
- `skip_empty_delta`, `skip_not_hosted`, `skip_no_address`, `skip_superseded`,
--`skip_evicted`; `budget_deferred` (first deferral of a #5057 per-contract byte
-+`skip_evicted`, `skip_pre_enqueue_converged`; `suppressed_fresh_install_broadcast`
-+(logged alongside `skip_pre_enqueue_converged` on `summary_broadcast_filter` and
-+per-contract `summary_contract_broadcast_filter` lines when non-zero);
-+`budget_deferred` (first deferral of a #5057 per-contract byte
- budget pacing episode, logged on its own `summary_budget` line when non-zero);
- `send_failed`; transport `wire_short` (one packet),
- `wire_stream` and its fate `wire_stream_delivered` / `_failed` /
-@@ -903,8 +906,8 @@ analysis there. Diagnose from the INFO line and telemetry instead:
-   without recording anything while its (contract, peer) pair is busy (a
-   stream keeps it busy for up to `stream_completion_timeout`) or while it
-   waits for the large lane's permits (held up to 120 s each).
--- All legs of a client update skipped as converged (`skip_summary_equal` and
--  the like) is suspect: the update changed this node's state, so no peer can
-+- All legs of a client update skipped as converged (`skip_summary_equal`,
-+  `skip_pre_enqueue_converged`, and the like) is suspect: the update changed this node's state, so no peer can
-   already hold it, and the skip means this node's belief about the peer is
-   stale. Exception: a contract with a lossy summary (two states can share
-   one) can legitimately match. (The #6143 root cause was transport stream ids,
-@@ -986,8 +989,10 @@ modifying `NeighborHostingManager` or `advertised_cohost_pub_keys`.
- 
- Key invariants:
- - `CoveredPeers` (#5147) in `handle_broadcast_state_change` is built from
--  `eager_targets` only; lazy targets are excluded because they only receive a
--  delayed `OfferState` (`IHAVE`) rather than the payload.
-+  `eager_targets` only, BEFORE `filter_converged_eager_targets` runs so
-+  already-converged eager peers stay covered and are not relayed back; lazy
-+  targets are excluded because they only receive a delayed `OfferState`
-+  (`IHAVE`) rather than the payload.
- - Do not auto-promote a lazy peer inside `partition_targets` when
-   `eager_targets` is empty (normal for a leaf in a cycle once the inbound
-   sender is excluded). Enforce `MIN_EAGER_PEERS = 1` over the full connected
-```
-
-**File**: `crates/core/src/contract.rs` (modified, +761/-4)
-```diff
-@@ -250,6 +250,9 @@ struct DeferredResume {
-     /// `true` for PUT (build `PutResponse`), `false` for UPDATE
-     /// (build `UpdateResponse`).
-     is_put: bool,
-+    /// Broadcast policy carried from the original event so a deferred
-+    /// `PutOrigin::GetCacheWrite` preserves broadcast suppression across resume.
-+    broadcast_policy: executor::UpsertBroadcastPolicy,
-     /// The states fetched off-loop, or `Err` if the fetch failed/timed out
-     /// (→ resume surfaces `MissingRelated`).
-     fetched: Result<Vec<(ContractInstanceId, WrappedState)>, ExecutorError>,
-@@ -292,6 +295,7 @@ struct ResumePayload {
-     related_contracts: RelatedContracts<'static>,
-     code: Option<ContractContainer>,
-     is_put: bool,
-+    broadcast_policy: executor::UpsertBroadcastPolicy,
- }
- 
- impl ResumeGuard {
-@@ -321,6 +325,7 @@ impl ResumeGuard {
-             related_contracts,
-             code,
-             is_put,
-+            broadcast_policy,
-         } = p;
-         if resume_tx
-             .send(DeferredResume {
-@@ -330,6 +335,7 @@ impl ResumeGuard {
-                 related_contracts,
-                 code,
-                 is_put,
-+                broadcast_policy,
-                 fetched,
-             })
-             .is_err()
-@@ -5089,6 +5095,7 @@ where
-         mut related_contracts,
-         code,
-         is_put,
-+        broadcast_policy,
-         fetched,
-     } = resume;
- 
-@@ -5132,7 +5139,13 @@ where
-             // wait never re-enters the loop.
-             let result = match contract_handler
-                 .executor()
--                .upsert_contract_state_deferrable(key, update, related_contracts, code)
-+                .upsert_contract_state_deferrable_with_policy(
-+                    key,
-+                    update,
-+                    related_contracts,
-+                    code,
-+                    broadcast_policy,
-+                )
-                 .instrument(tracing::info_span!("upsert_contract_state_resumed", %key))
-                 .await
-             {
-@@ -5231,6 +5244,7 @@ async fn maybe_defer_upsert<CH>(
-     // ([`PutOrigin::RelayedPutStore`]). Set from the event's own provenance,
-     // never from its scheduling priority, which GET cache writes share.
-     refuse_related_deferral: bool,
-+    broadcast_policy: executor::UpsertBroadcastPolicy,
- ) -> DeferStep
- where
-     CH: ContractHandler + Send + 'static,
-@@ -5241,19 +5255,26 @@ where
-         return DeferStep::Completed(
-             contract_handler
-                 .executor()
--                .upsert_contract_state(key, update, related_contracts, code)
-+                .upsert_contract_state_with_policy(
-+                    key,
-+                    update,
-+                    related_contracts,
-+                    code,
-+                    broadcast_policy,
-+                )
-                 .instrument(tracing::info_span!("upsert_contract_state", %key))
-                 .await,
-         );
-     };
- 
-     let outcome = contract_handler
-         .executor()
--        .upsert_contract_state_deferrable(
-+        .upsert_contract_state_deferrable_with_policy(
-             key,
-             update.clone(),
-             related_contracts.clone(),
-             code.clone(),
-+            broadcast_policy,
-         )
-         .instrument(tracing::info_span!("upsert_contract_state_deferrable", %key))
-         .await;
-@@ -5329,7 +5350,13 @@ where
-         return DeferStep::Completed(
-             contract_handler
-                 .executor()
--                .upsert_contract_state(key, update, related_contracts, code)
-+                .upsert_contract_state_with_policy(
-+                    key,
-+                    update,
-+                    related_contracts,
-+                    code,
-+                    broadcast_policy,
-+                )
-                 .instrument(tracing::info_span!("upsert_contract_state", %key))
-                 .await,
-         );
-@@ -5369,6 +5396,7 @@ where
-         related_contracts,
-         code,
-         is_put,
-+        broadcast_policy,
-     });
-     GlobalExecutor::spawn(async move {
-         // Held for the life of the deferral.
-@@ -7972,6 +8000,11 @@ where
-                 contract,
-                 true,
-                 origin == PutOrigin::RelayedPutStore,
-+                if origin == PutOrigin::GetCacheWrite {
-+                    executor::UpsertBroadcastPolicy::SuppressFreshInstall
-+                } else {
-+                    executor::UpsertBroadcastPolicy::Always
-+                },
-             )
-             .await
-             {
-@@ -8107,6 +8140,7 @@ where
-                 None,
-                 false,
-                 false,
-+                executor::UpsertBroadcastPolicy::Always,
-             )
-             .await
-             {
-@@ -12403,6 +12437,724 @@ mod hol_4391_tests {
-         handle.abort();
+@@ -1123,7 +1123,7 @@ pub(super) fn install_service(system: bool, no_linger: bool) -> Result<()> {
+     if system {
+         // A system service runs at boot independent of any login session, so
+         // lingering does not apply to it; `no_linger` is ignored here.
+-        install_system_service()
++        install_system_service(resolve_system_service_account()?)
+     } else {
+         install_user_service(no_linger)
      }
+@@ -1404,7 +1404,13 @@ pub(super) fn resolve_system_service_account() -> Result<(String, u32, u32, std:
+         "Could not determine username. Set the USER environment variable \
+          or run with sudo or doas (which set SUDO_USER or DOAS_USER).",
+     )?;
++    service_account(username)
++}
  
-+    async fn build_op_manager_for_gcw(
-+        id: &str,
-+    ) -> (
-+        Arc<crate::node::OpManager>,
-+        crate::node::EventLoopNotificationsRecei
-```
-
-**File**: `crates/core/src/contract/executor.rs` (modified, +64/-4)
-```diff
-@@ -1120,6 +1120,25 @@ pub(crate) enum UpsertResult {
-     CurrentWon(WrappedState),
++/// `username` with its `(uid, gid, home_dir)`, unless it is no account a
++/// system-wide service may run as.
++#[cfg(target_os = "linux")]
++fn service_account(username: String) -> Result<(String, u32, u32, std::path::PathBuf)> {
+     validate_service_username(&username)?;
+ 
+     // Resolve the service account's (uid, gid, home_dir) up front and fail
+@@ -1441,11 +1447,56 @@ pub(super) fn prepare_system_log_dir(
+     })
  }
  
-+/// Controls whether a committed upsert emits the network `BroadcastStateChange`
-+/// fan-out leg (leg 4 of `finalize_state_commit`). Local fan-out legs
-+/// (telemetry, WebSocket clients, subscribed delegates) always run.
-+#[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
-+pub(crate) enum UpsertBroadcastPolicy {
-+    /// Always emit `BroadcastStateChange` when state is stored or updated.
-+    #[default]
-+    Always,
-+    /// Suppress `BroadcastStateChange` only on a fresh initial install
-+    /// (`is_new_contract`) whose committed state is byte-identical to the
-+    /// incoming full state AND for which `!ring.contract_in_use(&key)` at
-+    /// commit time (e.g. cold `PutOrigin::GetCacheWrite`, where the network
-+    /// already holds that state and no local client or downstream peer is
-+    /// subscribed to this node for the contract). Overwrites, CRDT merges,
-+    /// corrupted-state recoveries, and installs for already-subscribed
-+    /// contracts always broadcast so downstream subscribers do not stay stuck.
-+    SuppressFreshInstall,
++/// Point the service at the current binary, for `freenet service doctor`.
++/// `system_mode` is what [`use_system_mode`] detected, not the `--system` flag.
++///
++/// Unlike `service install --system`, it keeps the account an installed systemd
++/// service runs as: the caller may be another administrator, or root itself.
++#[cfg(target_os = "linux")]
++pub(super) fn retemplate_service(system_mode: bool) -> Result<()> {
++    if !system_mode || runit_host().is_some() || openrc_host().is_some() {
++        // no_linger=false: a recovered headless user install must keep
++        // auto-updating across logout (enabling lingering is idempotent).
++        return install_service(system_mode, false);
++    }
++    if !is_root() {
++        let exe = std::env::current_exe().unwrap_or_else(|_| "freenet".into());
++        anyhow::bail!(
++            "The Freenet service is system-wide, so repairing it needs root. Run:\n  {}",
++            system_service_command(&exe, "doctor")
++        );
++    }
++    let account = match installed_service_username(Path::new(SYSTEM_SERVICE_PATH))? {
++        Some(username) => service_account(username.clone()).with_context(|| {
++            let exe = std::env::current_exe().unwrap_or_else(|_| "freenet".into());
++            format!(
++                "{SYSTEM_SERVICE_PATH} runs Freenet as '{username}', which doctor cannot keep. \
++                 To run it as another user instead, run this as that user:\n  {}",
++                system_service_command(&exe, "install")
++            )
++        })?,
++        None => resolve_system_service_account()?,
++    };
++    install_system_service(account)
 +}
 +
- /// Outcome of a *deferrable* upsert (see
- /// [`ContractExecutor::upsert_contract_state_deferrable`]).
- ///
-@@ -1184,6 +1203,22 @@ pub(crate) trait ContractExecutor: Send + 'static {
-         code: Option<ContractContainer>,
-     ) -> impl Future<Output = Result<UpsertResult, ExecutorError>> + Send;
- 
-+    /// Like [`upsert_contract_state`](Self::upsert_contract_state), with an explicit
-+    /// [`UpsertBroadcastPolicy`] controlling leg 4 (`BroadcastStateChange`) of
-+    /// `finalize_state_commit`. Local fan-out legs (telemetry, WebSocket clients,
-+    /// subscribed delegates) always run.
-+    ///
-+    /// Required (no default body) so no `ContractExecutor` implementation can
-+    /// silently drop `broadcast_policy`.
-+    fn upsert_contract_state_with_policy(
-+        &mut self,
-+        key: ContractKey,
-+        update: Either<WrappedState, StateDelta<'static>>,
-+        related_contracts: RelatedContracts<'static>,
-+        code: Option<ContractContainer>,
-+        broadcast_policy: UpsertBroadcastPolicy,
-+    ) -> impl Future<Output = Result<UpsertResult, ExecutorError>> + Send;
++/// The `User=` of the unit at `unit_path`, or `None` if there is no unit or it
++/// names no user.
+ #[cfg(target_os = "linux")]
+-fn install_system_service() -> Result<()> {
++fn installed_service_username(unit_path: &Path) -> Result<Option<String>> {
++    match std::fs::read_to_string(unit_path) {
++        Ok(unit) => Ok(parse_unit_user(&unit).map(str::to_owned)),
++        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(None),
++        Err(e) => Err(e).with_context(|| format!("Failed to read {}", unit_path.display())),
++    }
++}
 +
-     /// Like [`upsert_contract_state`](Self::upsert_contract_state), but when the
-     /// upsert needs related contracts that are not held locally, it does NOT
-     /// await the network GET inline. Instead it rolls back any partial work and
-@@ -1211,6 +1246,30 @@ pub(crate) trait ContractExecutor: Send + 'static {
++#[cfg(target_os = "linux")]
++fn install_system_service(
++    (username, uid, gid, home_dir): (String, u32, u32, std::path::PathBuf),
++) -> Result<()> {
+     let exe_path = std::env::current_exe().context("Failed to get current executable path")?;
+ 
+-    let (username, uid, gid, home_dir) = resolve_system_service_account()?;
+     let log_dir = prepare_system_log_dir(&home_dir, uid, gid)?;
+ 
+     let service_content = generate_system_service_file(&exe_path, &log_dir, &username, &home_dir);
+@@ -3424,6 +3475,33 @@ mod tests {
+         assert_eq!(lookup_node_account("../root"), None);
+     }
+ 
++    /// Regression: `freenet service doctor` took the account from `SUDO_USER` or
++    /// `USER`, so in a root login it could not repair a system-wide service, and
++    /// under another administrator's sudo it moved the node to their account.
++    #[test]
++    fn installed_service_username_is_the_units_user() {
++        let dir = tempfile::tempdir().unwrap();
++        let unit_path = dir.path().join("freenet.service");
++        assert_eq!(super::installed_service_username(&unit_path).unwrap(), None);
++
++        let unit = super::generate_system_service_file(
++            Path::new("/home/alice/.local/bin/freenet"),
++            Path::new("/home/alice/.local/state/freenet"),
++            "alice",
++            Path::new("/home/alice"),
++        );
++        std::fs::write(&unit_path, unit).unwrap();
++        assert_eq!(
++            super::installed_service_username(&unit_path)
++                .unwrap()
++                .as_deref(),
++            Some("alice")
++        );
++
++        // Not guessed when the unit cannot be read.
++        assert!(
+```
+
+**File**: `crates/core/src/bin/commands/service/purge.rs` (modified, +6/-3)
+```diff
+@@ -1178,11 +1178,11 @@ fn reap_stale_freenet_processes_escalating(log_dir: &Path) -> ReapSummary {
+ /// unix reaper, so it compiles on every target.
+ pub(super) fn service_doctor(system: bool) -> Result<()> {
+     println!("freenet service doctor: recovering service install...");
++    // Every step must act on the same service.
++    #[cfg(target_os = "linux")]
++    let system = super::linux::use_system_mode(system);
+ 
+     // 1. Re-template wrapper/unit to the current binary.
+-    //    no_linger=false: preserve the default linger behaviour when
+-    //    re-templating a user service so a recovered headless install keeps
+-    //    auto-updating across logout (linger enabling is idempotent).
+     //    Not for a Mac that runs Freenet.app: installing the agent there would
+     //    add a second Freenet competing for the same port at every login.
+     #[cfg(target_os = "macos")]
+@@ -1191,6 +1191,9 @@ pub(super) fn service_doctor(system: bool) -> Result<()> {
+     let app_only = false;
+     if !app_only {
+         println!("  - Re-templating service wrapper/unit to the current binary...");
++        #[cfg(target_os = "linux")]
++        super::linux::retemplate_service(system)?;
++        #[cfg(not(target_os = "linux"))]
+         super::install_service(system, false)?;
+     }
+ 
+```
+
+**File**: `crates/core/src/bin/commands/update.rs` (modified, +74/-32)
+```diff
+@@ -1236,7 +1236,8 @@ impl UpdateCommand {
+             if !self.quiet {
+                 stderr_line!(
+                     "Warning: Failed to update service file: {}. \
+-                     Run 'freenet service install' to update manually.",
++                     Run 'freenet service install' (for a system-wide service, \
++                     'sudo freenet service install --system') to update manually.",
+                     e
+                 );
+             }
+@@ -2791,9 +2792,9 @@ fn verify_binary(binary_path: &Path, expected_version: Option<&Version>) -> Resu
+ }
+ 
+ /// Check if the on-disk systemd unit has drifted from the current
+-/// template and rewrite it if so. Locates the user unit first, then the
+-/// system unit, and delegates the staleness decision to
+-/// `update_service_file` (equality-based since #4287).
++/// template and rewrite it if so. [`refreshes_system_unit`] picks the unit;
++/// `update_service_file_with_euid` decides whether it is stale
++/// (equality-based since #4287).
+ #[cfg(target_os = "linux")]
+ fn ensure_service_file_updated(binary_path: &Path, quiet: bool) -> Result<()> {
+     // SAFETY: `geteuid(2)` is always safe and touches no memory.
+@@ -2824,37 +2825,48 @@ fn ensure_service_file_updated_at(
+ ) -> Result<()> {
+     use std::os::unix::fs::MetadataExt;
+ 
+-    // Try user service first, unless running as root with a preserved non-root
+-    // HOME (e.g. `sudo -E freenet update`) where we must not modify another
+-    // user's unit file as root.
+-    if let Some(service_path) = user_service_path {
+-        if let Ok(meta) = fs::symlink_metadata(service_path) {
+-            if meta.file_type().is_file() && (euid != 0 || meta.uid() == 0) {
+-                return update_service_file_with_euid(
+-                    binary_path,
+-                    service_path,
+-                    false,
+-                    quiet,
+-                    euid,
+-                );
+-            }
++    let regular_file = |path: &Path| {
++        fs::symlink_metadata(path)
++            .ok()
++            .filter(|meta| meta.file_type().is_file())
++    };
++    let user_unit_owner = user_service_path
++        .and_then(regular_file)
++        .map(|meta| meta.uid());
++    let has_system_unit = regular_file(system_service_path).is_some();
++
++    match (
++        refreshes_system_unit(euid, user_unit_owner, has_system_unit),
++        user_service_path,
++    ) {
++        (Some(true), _) => {
++            update_service_file_with_euid(binary_path, system_service_path, true, quiet, euid)
+         }
+-    }
+-
+-    // Try system service
+-    if let Ok(meta) = fs::symlink_metadata(system_service_path) {
+-        if meta.file_type().is_file() {
+-            return update_service_file_with_euid(
+-                binary_path,
+-                system_service_path,
+-                true,
+-                quiet,
+-                euid,
+-            );
++        (Some(false), Some(path)) => {
++            update_service_file_with_euid(binary_path, path, false, quiet, euid)
+         }
++        (Some(false), None) | (None, _) => Ok(()),
+     }
++}
+ 
+-    Ok(())
++/// Whether to refresh the system-wide unit (`Some(true)`), the one in the
++/// caller's home (`Some(false)`) or none. As in `service::linux`'s
++/// `system_mode_from`, a user's own unit comes first, but for root the
++/// system-wide one does: `sudo freenet service install` without `--system`
++/// fails and leaves a unit in root's home. Root never touches another user's
++/// unit, which it finds with a preserved HOME (`sudo -E freenet update`).
++#[cfg(target_os = "linux")]
++fn refreshes_system_unit(
++    euid: u32,
++    user_unit_owner: Option<u32>,
++    has_system_unit: bool,
++) -> Option<bool> {
++    match user_unit_owner {
++        Some(_) if euid != 0 => Some(false),
++        _ if has_system_unit => Some(true),
++        Some(0) => Some(false),
++        Some(_) | None => None,
++    }
+ }
+ 
+ /// Build the systemd unit text that `freenet` would write *right now*
+@@ -3043,9 +3055,14 @@ fn update_service_file_with_euid(
+                      template AND from the hash recorded in {}, suggesting it has \
+                      been hand-edited. Leaving it alone. To accept the bundled \
+                      unit, delete the .service.hash sidecar or reinstall via \
+-                     `freenet service install`. (on-disk hash: {})",
++                     `{}`. (on-disk hash: {})",
+                     service_path.display(),
+                     hash_path.display(),
++                    if system_mode {
++                        "sudo freenet service install --system"
++                    } else {
++                        "freenet service install"
++                    },
+                     on_disk_hash,
+                 );
+             }
+@@ -5551,6 +5568,31 @@ done
+         );
+     }
+ 
++    /// Regression: as root, a unit that a failed `sudo freenet service install`
++    /// left in root's home was refreshed instead of the system-wide one.
++    #[cfg(target_os = "l
+```
+
+**File**: `scripts/service-commands-systemd-e2e.sh` (modified, +75/-1)
+```diff
+@@ -98,7 +98,7 @@ cli_ok() {
+ # As sudo would run it for the user, who in `user` mode may not use sudo.
+ with_sudo() {
+     rc=0
+-    out=$(env -i HOME=/root USER=root SUDO_USER="$E2E_USER" PATH=/usr/sbin:/usr/bin:/sbin:/bin \
++    out=$(env -i HOME=/root USER=root SUDO_USER="${SUDO_USER_NAME:-$E2E_USER}" PATH=/usr/sbin:/usr/bin:/sbin:/bin \
+         "$BIN" "$@" 2>&1 </dev/null) || rc=$?
+     printf '# freenet %s\n%s\n(exit %s)\n' "$*" "$out" "$rc"
+ }
+@@ -217,6 +217,80 @@ cli service status
+ cli_ok service start
+ must_serve "after service start"
+ 
++if [ "$MODE" = system ]; then
++    log "as root, service doctor and update act on the system-wide service (backlog #1010)"
++    # `sudo freenet service install` without --system fails and leaves this.
++    root_unit=/root/.config/systemd/user/freenet.service
++    root_wants=/root/.config/systemd/user/default.target.wants/freenet.service
++    install -D -m 0644 "$UNIT" "$root_unit"
++    cp "$UNIT" /root/unit.expected
++    # An older template, as Freenet wrote it: the hash beside it matches.
++    make_stale() {
++        printf '# e2e: older template\n' >>"$UNIT"
++        sha256sum "$UNIT" | cut -d' ' -f1 >"${UNIT%.service}.service.hash"
++        systemctl daemon-reload
++    }
++    must_be_refreshed() { # $1: what was done
++        cmp "$UNIT" /root/unit.expected || fail "$1 did not refresh $UNIT, or changed more than it should"
++        cmp "$root_unit" /root/unit.expected || fail "$1 rewrote the unit in root's home"
++        if [ -L "$root_wants" ]; then fail "$1 enabled a service for root"; fi
++        ok "$1 refreshed the system-wide unit only"
++    }
++    doctored() { # $1: how it ran; $old: the node before
++        [ "$rc" -eq 0 ] || fail "service doctor $1 exited $rc"
++        must_be_refreshed "service doctor $1"
++        must_serve "after service doctor $1"
++        [ "$(pids)" != "$old" ] || fail "service doctor $1 did not restart the node (pid $old)"
++    }
++
++    make_stale
++    old=$(pids)
++    cli service doctor
++    doctored "with sudo"
++
++    # The service must keep its user, not move to the administrator's account.
++    useradd -m "$E2E_USER-admin"
++    make_stale
++    old=$(pids)
++    systemctl reset-failed freenet 2>/dev/null || true
++    SUDO_USER_NAME="$E2E_USER-admin" with_sudo service doctor
++    doctored "with another administrator's sudo"
++    userdel -r "$E2E_USER-admin" 2>/dev/null
++
++    # Where root has a systemd of its own, and nothing names the service's user.
++    loginctl enable-linger root
++    wait_for 30 test -S /run/user/0/bus || fail "root's systemd did not start"
++    make_stale
++    old=$(pids)
++    systemctl reset-failed freenet 2>/dev/null || true
++    rc=0
++    out=$(env -i HOME=/root USER=root LOGNAME=root XDG_RUNTIME_DIR=/run/user/0 \
++        PATH=/usr/sbin:/usr/bin:/sbin:/bin "$BIN" service doctor 2>&1 </dev/null) || rc=$?
++    printf 'root# freenet service doctor\n%s\n(exit %s)\n' "$out" "$rc"
++    doctored "in a root login"
++    loginctl disable-linger root
++
++    # Without root it must not set up a second service for the user instead.
++    old=$(pids)
++    rc=0
++    out=$(as_user "$BIN" service doctor 2>&1 </dev/null) || rc=$?
++    printf '$ freenet service doctor\n%s\n(exit %s)\n' "$out" "$rc"
++    [ "$rc" -ne 0 ] || fail "service doctor without root claims success"
++    grep -qF "sudo $BIN service doctor --system" <<<"$out" || fail "service doctor does not say that it needs root"
++    [ ! -e "$E2E_HOME/.config/systemd/user/freenet.service" ] || fail "service doctor installed a user service"
++    [ "$(pids)" = "$old" ] || fail "service doctor without root disturbed the node"
++
++    # Downloads a release and puts it in place of the binary under test, which
++    # refreshes the unit after that.
++    make_stale
++    cli_ok update --force
++    must_be_refreshed "update"
++    rm "$root_unit" /root/unit.expected
++    put_binary_under_test
++    cli_ok service restart
++    must_serve "after service doctor and update"
++fi
++
+ if [ "$MODE" = user ]; then
+     log "disable, restart while disabled, enable"
+     parked_lines() { cat "$LOGS"/*.log 2>/dev/null | grep -cF 'daemon is DISABLED' || true; }
+```
+
+---
+
+### Incident Patch 3: `991e9c08` (2026-12-28)
+**Commit Message**: fix(broadcast): let contracts in debt use idle upload capacity (#6970)
+
+**File**: `.claude/rules/operations.md` (modified, +5/-2)
+```diff
+@@ -852,7 +852,8 @@ WHEN adding a way for a broadcast leg, fan-out or heal to end:
+     count `sent_full` / `sent_delta` but no `wire_stream` or stream fate, since
+     its `send_stream` gives no completion signal; it has no queue, so it never
+     counts `skip_superseded` or `skip_evicted`; and it does not enforce the
+-    per-contract byte budget (#5057), so it never counts `budget_deferred`.
++    per-contract byte budget (#5057), so it never counts `budget_deferred` or
++    `budget_idle_send`.
+   → A stream's fate goes through `record_propagation_stream_fate` (or
+     `PropagationSink::record_stream_fate`), which maps the completion signal
+     to its `wire_stream_*` event.
+@@ -868,7 +869,9 @@ state); `sent_delta` / `sent_full` (handed to the bridge); the skips
+ (logged alongside `skip_pre_enqueue_converged` on `summary_broadcast_filter` and
+ per-contract `summary_contract_broadcast_filter` lines when non-zero);
+ `budget_deferred` (first deferral of a #5057 per-contract byte
+-budget pacing episode, logged on its own `summary_budget` line when non-zero);
++budget pacing episode) and `budget_idle_send` (a leg of a contract in debt sent
++on idle upload capacity, #6854), logged together on the `summary_budget` line
++when either is non-zero;
+ `send_failed`; transport `wire_short` (one packet),
+ `wire_stream` and its fate `wire_stream_delivered` / `_failed` /
+ `_egress_abandoned`, `wire_unobserved` (QUIC path), `wire_send_failed`;
+```
+
+**File**: `crates/core/src/node/network_bridge/broadcast_budget.rs` (modified, +579/-13)
+```diff
+@@ -38,6 +38,15 @@
+ //!   never touches the main bucket, so large legs are paced exactly as before.
+ //!   Without it, a tombstone queued behind one 5 MB leg on a 100 KB/s relay
+ //!   waited out the whole debt, about 20 minutes.
++//! - Idle share (#6854): while no other queued leg may be sent and the node has
++//!   recently sent less than half its upload cap, ONE leg at a time of a
++//!   contract in debt may still go, against a single node-wide allowance that
++//!   refills at [`IDLE_UPLINK_SHARE`] of the cap. Contracts take turns. Without
++//!   it a relay with an idle uplink sat on a 5 MB leg for about 20 minutes.
++//!   The allowance is shared, so creating contracts does not enlarge it. A leg
++//!   to a slow reader stops counting as the one in progress after
++//!   `STREAM_PERMIT_HOLD`, so such legs can overlap; the allowance still bounds
++//!   their bytes. See [`IdleShare`].
+ //! - When a contract has spent over half its burst (`tokens < burst / 2`) or
+ //!   when admitting another leg could overshoot remaining tokens based on its
+ //!   queued `state_size`, at most one un-debited leg probes at a time so a
+@@ -93,7 +102,8 @@ pub(crate) const CONTRACT_BUDGET_FLOOR_BYTES_PER_SEC: f64 = 4.0 * 1024.0;
+ /// Sustained per-contract rate on a node WITHOUT an upload cap, and the
+ /// ceiling for a capped one: 32 KiB/s (~2.8 GB/day per contract per node).
+ /// Applying it to capped nodes too means that setting a cap never gives a
+-/// contract more than an uncapped node would.
++/// contract a higher rate of its own than an uncapped node would. (The idle
++/// share, [`IDLE_UPLINK_SHARE`], does grow with the cap.)
+ ///
+ /// "Without an upload cap" means no total cap: gateways, hosted-mode servers,
+ /// `total-bandwidth-limit = 0`, and a peer that set only the per-connection
+@@ -195,6 +205,35 @@ pub(crate) const SMALL_LEG_BURST_BYTES: f64 = 64.0 * 1024.0;
+ /// from the overflow bucket to its own bucket can use both allowances once.
+ pub(crate) const SMALL_LEG_RATE_BYTES_PER_SEC: f64 = 512.0;
+ 
++/// Share of the node's upload cap at which the idle share (#6854) refills, and
++/// the recent sending rate, as a share of the cap, below which the uplink
++/// counts as idle. One number for both, so the idle share plus the traffic it
++/// yields to fit in the cap.
++///
++/// This is what contracts already over their own budget can add, all together,
++/// by updating without pause: about 43 GB a day on a default 1 MB/s peer. The
++/// operator chooses the cap, so a peer with a larger one lends more.
++///
++/// Besides bytes, an idle leg occupies one of the large lane's two permits for
++/// up to `STREAM_PERMIT_HOLD`, so large legs of contracts within their budget
++/// that arrive meanwhile share the other. Turns are per leg, not per byte: a
++/// contract may wait for a maximum-size leg of each other contract in debt.
++pub(crate) const IDLE_UPLINK_SHARE: f64 = 0.5;
++
++/// Upload cap assumed for the idle share on a node without a total cap: the
++/// default peer cap. Such a node's real uplink is unknown, so it lends what a
++/// default peer lends and no more.
++const UNCAPPED_IDLE_BASIS_BYTES_PER_SEC: usize = crate::config::DEFAULT_PEER_TOTAL_BANDWIDTH_LIMIT;
++
++/// Shortest interval over which the sending rate is measured to decide whether
++/// the uplink is idle.
++const UPLINK_WINDOW: Duration = Duration::from_secs(2);
++
++/// A measurement that began longer ago than this is discarded: averaged over a
++/// long gap, a burst that is still running would look idle. Longer than
++/// [`MAX_WAKE_POLL_INTERVAL`], so a waiting lane's own polling completes one.
++const UPLINK_WINDOW_MAX: Duration = Duration::from_secs(10);
++
+ /// Cap on the sleep duration returned to `drain_lane` for a paced contract.
+ /// Ensures that raising or clearing the node's live upload cap in the
+ /// dashboard takes effect within a few seconds without cross-module notify
+@@ -241,6 +280,10 @@ struct ContractBucket {
+     /// from being pruned while a leg is outstanding.
+     fast_in_flight: u32,
+     paced: bool,
++    /// [`BroadcastBudget::idle_turn`] when this contract last used the idle
++    /// share, or when the bucket was created. The lowest goes next, so a new
++    /// contract queues behind those already waiting.
++    last_idle_turn: u64,
+     /// Set when a sibling leg was parked on `InFlightSerialized` (`wake_in: None`).
+     /// Cleared and signaled on the next `finish_claim` regardless of whether
+     /// tokens stay positive or go negative, so parked lanes transition promptly
+@@ -259,6 +302,7 @@ impl ContractBucket {
+             small_tokens: SMALL_LEG_BURST_BYTES,
+             fast_in_flight: 0,
+             paced: false,
++            last_idle_turn: 0,
+             has_serialized_waiter: false,
+         }
+     }
+@@ -316,14 +360,29 @@ impl ContractBucket {
+         estimated_bytes: usize,
+     ) -> BudgetCheck {
+         self.refill(now, rate_bps, burst);
++        let check = self.verdict(rate_bps, burst, estimated_bytes);
++        match check 
+```
+
+**File**: `crates/core/src/node/network_bridge/broadcast_queue.rs` (modified, +542/-18)
+```diff
+@@ -233,6 +233,9 @@ pub(super) struct SendLanePermit {
+     /// one-off, and only on an already-broken node. See
+     /// [`Self::large_pool_closed`].)
+     permit: Option<tokio::sync::OwnedSemaphorePermit>,
++    /// The node's one idle slot, for a send admitted on the idle share
++    /// (#6854). Kept while the send is parked, released with `self`.
++    idle_slot: Option<super::broadcast_budget::IdleSlot>,
+     /// Which pool `permit` came from.
+     lane: QueuedPayloadClass,
+     /// The small-payload pool, for restoring a small-lane permit after an
+@@ -311,6 +314,7 @@ impl SendLanePermit {
+             small_pool,
+             large_pool,
+             upgrade_slots,
++            idle_slot: None,
          }
      }
  
-+    /// Like [`upsert_contract_state_deferrable`](Self::upsert_contract_state_deferrable),
-+    /// with an explicit [`UpsertBroadcastPolicy`] controlling leg 4
-+    /// (`BroadcastStateChange`) of `finalize_state_commit`.
-+    fn upsert_contract_state_deferrable_with_policy(
-+        &mut self,
-+        key: ContractKey,
-+        update: Either<WrappedState, StateDelta<'static>>,
-+        related_contracts: RelatedContracts<'static>,
-+        code: Option<ContractContainer>,
-+        broadcast_policy: UpsertBroadcastPolicy,
-+    ) -> impl Future<Output = Result<UpsertOutcome, ExecutorError>> + Send {
-+        async move {
-+            self.upsert_contract_state_with_policy(
-+                key,
-+                update,
-+                related_contracts,
-+                code,
-+                broadcast_policy,
-+            )
-+            .await
-+            .map(UpsertOutcome::Completed)
-+        }
-+    }
-+
-     fn register_contract_notifier(
-         &mut self,
-         key: ContractInstanceId,
-@@ -1911,10 +1970,11 @@ pub(crate) type DeltaCache = ByteBoundedLruCache<(ContractKey, u64, u64), StateD
- ///
- /// The mutex is held ONLY for one lookup (with the clone of the hit) or one
- /// insert — never across a WASM call, a state load, or an `.await`. Nothing else
--/// is locked while it is held, so there is no ordering to violate. In
--/// production every access comes from the serialized contract loop, so the lock
--/// is uncontended; it exists so the shared cache is sound regardless (off-loop
--/// work such as the hosted secret export also holds an executor).
-+/// is locked while it is held, so there is no ordering to violate. Most writes
-+/// and reads come from the serialized contract loop; `OpManager::cached_summary_for_state`
-+/// also takes a brief read-only `peek` + clone on the network loop for
-+/// pre-enqueue convergence filtering, and off-loop work such as the hosted
-+/// secret export also holds an executor.
- pub(crate) type SharedSummaryCache = Arc<std::sync::Mutex<SummaryCache>>;
+@@ -914,7 +918,7 @@ mod queue {
+     use crate::ring::{PeerKey, PeerKeyLocation};
  
- /// Delta twin of [`SharedSummaryCache`]; same locking rule.
-```
-
-**File**: `crates/core/src/contract/executor/mock_runtime.rs` (modified, +50/-1)
-```diff
-@@ -388,6 +388,8 @@ where
-         // Emit BSC so the update propagates to subscribers at each hop.
-         // Without this, `return self.apply_crdt_full_state(...)` in
-         // upsert_contract_state bypasses the BSC emission after the match.
-+        // `apply_crdt_full_state` only runs when `current_state` already exists,
-+        // so `SuppressFreshInstall` never suppresses broadcasts here.
-         if let Ok(ref upsert_result) = result {
-             match upsert_result {
-                 UpsertResult::Updated(state) | UpsertResult::CurrentWon(state) => {
-@@ -539,12 +541,35 @@ where
+     use super::super::broadcast_budget::{
+-        BroadcastBudget, BudgetCheck, BudgetDecision, SMALL_LEG_BYTES,
++        BroadcastBudget, BudgetCheck, BudgetDecision, IdleCandidacy, IdleCheck, SMALL_LEG_BYTES,
+     };
+     use super::super::broadcast_spacing::BroadcastSpacing;
+     use super::super::p2p_protoc::P2pBridge;
+@@ -1051,13 +1055,26 @@ mod queue {
+         /// shortest remaining spacing or budget wait among them; `None` means
+         /// every blocked entry waits on an in-flight send, whose completion
+         /// wakes the lane.
++        ///
++        /// `in_debt` is set if a contract's byte budget held any of them back,
++        /// so [`QueueState::pop_idle`] may find one to send.
+         Blocked {
+             wake_in: Option<std::time::Duration>,
+             newly_paced: Vec<ContractInstanceId>,
++            in_debt: bool,
+         },
+         Empty,
      }
  
-     async fn upsert_contract_state(
-+        &mut self,
-+        key: ContractKey,
-+        state: Either<WrappedState, StateDelta<'static>>,
-+        related_contracts: RelatedContracts<'static>,
-+        code: Option<ContractContainer>,
-+    ) -> Result<UpsertResult, ExecutorError> {
-+        self.upsert_contract_state_with_policy(
-+            key,
-+            state,
-+            related_contracts,
-+            code,
-+            super::UpsertBroadcastPolicy::Always,
-+        )
-+        .await
++    /// What [`QueueState::pop_idle`] found for a lane.
++    enum PopIdle {
++        Ready(Box<BroadcastEntry>),
++        /// `wake_in` is when the idle share may open, if a timer can tell.
++        NotNow {
++            wake_in: Option<std::time::Duration>,
++        },
 +    }
 +
-+    async fn upsert_contract_state_with_policy(
-         &mut self,
+     /// A pending broadcast entry in the queue.
+     struct BroadcastEntry {
          key: ContractKey,
-         state: Either<WrappedState, StateDelta<'static>>,
-         _related_contracts: RelatedContracts<'static>,
-         code: Option<ContractContainer>,
-+        broadcast_policy: super::UpsertBroadcastPolicy,
-     ) -> Result<UpsertResult, ExecutorError> {
-+        let incoming_full_state = match &state {
-+            Either::Left(s) => Some(s.clone()),
-+            Either::Right(_) => None,
-+        };
-+        let mut was_new_contract = false;
-         // Mock runtime implements a simple CRDT-like merge strategy to ensure
-         // deterministic convergence in simulation tests:
-         // - Compare incoming state with current state using blake3 hash
-@@ -593,6 +618,7 @@ where
+@@ -1296,6 +1313,7 @@ mod queue {
+             let mut wake_in: Option<std::time::Duration> = None;
+             let mut ready: Option<u64> = None;
+             let mut newly_paced = Vec::new();
++            let mut in_debt = false;
+             // Maps a budget-blocked contract to the minimum `state_size` known
+             // to be blocked during this scan, so entries of that contract at
+             // least that size are skipped without re-hitting DashMap. A
+@@ -1339,6 +1357,7 @@ mod queue {
+                         newly_paced: first_in_episode,
+                     } => {
+                         blocked = true;
++                        in_debt = true;
+                         wake_in = Some(wake_in.map_or(wait, |w| w.min(wait)));
+                         if first_in_episode {
+                             newly_paced.push(*key.0.id());
+@@ -1382,11 +1401,21 @@ mod queue {
+                     PopReady::Blocked {
+                         wake_in,
+                         newly_paced,
++                        in_debt,
                      }
-                     Err(_) => {
-                         // No existing state - store the incoming state
-+                        was_new_contract = true;
-                         self.state_store
-                             .store(key, incoming_state.clone(), contract.params().into_owned())
-                             .await
-@@ -742,7 +768,30 @@ where
-         // Echo-back prevention is handled by summary comparison in p2p_protoc.
-         if let Ok(ref upsert_result) = result {
-             match upsert_result {
--                UpsertResult::Updated(state) | UpsertResult::CurrentWon(state) => {
-+                UpsertResult::Updated(state) => {
-+                    let in_use = self
-+                        .op_manager
-+                        .as_ref()
-+                        .is_some_and(|op| op.ring.contract_in_use(&key));
-+                    let suppress = !in_use
-+                        && was_new_contract
-+                        && broadcast_policy == super::UpsertBroadcastPolicy::SuppressFreshInstall
-+                        && incoming_full_state
-+                            .as_ref()
-+                            .is_some_and(|inc| state.as_ref() == inc.as_ref());
-+                    if suppress {
-+                        if let Some(op_manager) = &self.op_manager {
-+                            crate::operations::update::propagation_stats::record_propagation_event(
-+                                op_manager,
-+                                key.id(),
-+                                crate::operations::update::propagation_stats::PropagationEvent::SuppressedFreshInstallBroadcast,
-+                            );
-+                        }
-+                    } else {
-+                        self.broadcast_state_change(key, state).await;
-+                    }
-+                }
-+                UpsertResult::CurrentWon(state) => {
-                     self.broadcast_state_change(key, state).await;
-                 }
-                 UpsertResult::NoChange => {}
-```
-
-**File**: `crates/core/src/contract/executor/mock_wasm_runtime.rs` (modified, +48/-2)
-```diff
-@@ -1492,6 +1492,24 @@ impl ContractExecutor for Executor<MockWasmRuntime, MockStateStorage> {
-             .await
-     }
- 
-+    async fn upsert_contract_state_with_policy(
-+        &mut self,
-+        key: ContractKey,
-+        update: Either<WrappedState, StateDelta<'static>>,
-+        related_contracts: RelatedContracts<'static>,
-+        code: Option<ContractContainer>,
-+        broadcast_policy: super::UpsertBroadcastPolicy,
-+    ) -> Result<UpsertResult, ExecutorError> {
-+        self.bridged_upsert_contract_state_with_policy(
-+            key,
-+            update,
-+            related_contracts,
-+            code,
-+            broadcast_policy,
-+        )
-+        .await
-+    }
-+
-     async fn upsert_contract_state_deferrable(
-         &mut self,
-         key: ContractKey,
-@@ -1500,8 +1518,36 @@ impl ContractExecutor for Executor<MockWasmRuntime, MockStateStorage> {
-         code: Option<ContractContainer>,
-     ) -> Result<UpsertOutcome, ExecutorError> {
-         super::runtime::bridged_upsert_outcome(
--            self.bridged_upsert_contract_state_inner(key, update, related_contracts, code, true)
--                .await,
-+            self.bridged_upsert_contract_state_inner(
-+                key,
-+                update,
-+                related_contracts,
-+                code,
-+                true,
-+                super::UpsertBroadcastPolicy::Always,
-+            )
-+            .await,
-+        )
-+    }
-+
-+    async fn upsert_contract_state_deferrable_with_policy(
-+        &mut self,
-+        key: ContractKey,
-+        update: Either<WrappedState, StateDelta<'static>>,
-+        related_contracts: RelatedContracts<'static>,
-+        code: Option<ContractContainer>,
-+        broadcast_policy: super::UpsertBroadcastPolicy,
-+    ) -> Result<UpsertOutcome, ExecutorError> {
-+        super::runtime::bridged_upsert_outcome(
-+            self.bridged_upsert_contract_state_inner(
-+                key,
-+                update,
-+                related_contracts,
-+                code,
-+                true,
-+                broadcast_policy,
-+            )
-+            .await,
-         )
-     }
- 
-```
-
-**File**: `crates/core/src/contract/executor/runtime.rs` (modified, +57/-7)
-```diff
-@@ -328,6 +328,24 @@ impl ContractExecutor for Executor<Runtime> {
-             .await
-     }
- 
-+    async fn upsert_contract_state_with_policy(
-+        &mut self,
-+        key: ContractKey,
-+        update: Either<WrappedState, StateDelta<'static>>,
-+        related_contracts: RelatedContracts<'static>,
-+        code: Option<ContractContainer>,
-+        broadcast_policy: super::UpsertBroadcastPolicy,
-+    ) -> Result<UpsertResult, ExecutorError> {
-+        self.bridged_upsert_contract_state_with_policy(
-+            key,
-+            update,
-+            related_contracts,
-+            code,
-+            broadcast_policy,
-+        )
-+        .await
-+    }
-+
-     async fn upsert_contract_state_deferrable(
-         &mut self,
-         key: ContractKey,
-@@ -336,8 +354,36 @@ impl ContractExecutor for Executor<Runtime> {
-         code: Option<ContractContainer>,
-     ) -> Result<UpsertOutcome, ExecutorError> {
-         bridged_upsert_outcome(
--            self.bridged_upsert_contract_state_inner(key, update, related_contracts, code, true)
--                .await,
-+            self.bridged_upsert_contract_state_inner(
-+                key,
-+                update,
-+                related_contracts,
-+                code,
-+                true,
-+                super::UpsertBroadcastPolicy::Always,
-+            )
-+            .await,
-+        )
-+    }
-+
-+    async fn upsert_contract_state_deferrable_with_policy(
-+        &mut self,
-+        key: ContractKey,
-+        update: Either<WrappedState, StateDelta<'static>>,
-+        related_contracts: RelatedContracts<'static>,
-+        code: Option<ContractContainer>,
-+        broadcast_policy: super::UpsertBroadcastPolicy,
-+    ) -> Result<UpsertOutcome, ExecutorError> {
-+        bridged_upsert_outcome(
-+            self.bridged_upsert_contract_state_inner(
-+                key,
-+                update,
-+                related_contracts,
-+                code,
-+                true,
-+                broadcast_policy,
-+            )
-+            .await,
-         )
-     }
- 
-@@ -534,6 +580,14 @@ impl Executor<Runtime> {
-             }
-             None => (None, None),
-         };
-+        let summary_cache = super::new_summary_cache(
-+            super::summary_budget_for(effective_ram, 1),
-+            super::summary_budget_for(effective_ram, 1),
-+            summary_gauges,
-+        );
-+        if let Some(om) = op_manager.as_ref() {
-+            om.set_summary_cache(summary_cache.clone());
+                 } else {
+                     PopReady::Empty
+                 };
+             };
++            PopReady::Ready {
++                entry: Box::new(self.take(lane, seq, now)),
++                newly_paced,
++            }
 +        }
-         let mut executor = Executor::new(
-             state_store,
-             move || {
-@@ -548,11 +602,7 @@ impl Executor<Runtime> {
-         )
-         .await?;
-         executor.set_shared_fast_path_caches(
--            super::new_summary_cache(
--                super::summary_budget_for(effective_ram, 1),
--                super::summary_budget_for(effective_ram, 1),
--                summary_gauges,
--            ),
-+            summary_cache,
-             super::new_delta_cache(
-                 super::delta_budget_for(effective_ram, 1),
-                 super::delta_budget_for(effective_ram, 1),
++
++        /// Remove the entry queued in `lane` under `seq`, which the caller
++        /// just read from that lane's order map.
++        fn take(&mut self, lane: QueuedPayloadClass, seq: u64, now: Instant) -> BroadcastEntry {
+             let key = self
+                 .order_mut(lane)
+                 .remove(&seq)
+@@ -1399,9 +1428,74 @@ mod queue {
+             if matches!(lane, QueuedPayloadClass::Small) {
+                 self.set_small_queued(self.small_queued.saturating_sub(1), now);
+             }
+-            PopReady::Ready {
+-                entry: Box::new(entry),
+-                newly_paced,
++            entry
++        }
++
++        /// Pop an entry of `lane` whose contract is in debt, to be sent on the
++        /// node's idle share (#6854). Called after [`Self::pop_ready`] found
++        /// nothing in `lane`.
++        ///
++        /// Yields to any entry of EITHER lane that may be sent within its own
++        /// contract's budget. Otherwise the turn goes to the contract that
++        /// used the idle share least recently, oldest entry first, over both
++        /// lanes: if that entry is in the other lane, that lane's drain takes
++        /// it at its next poll. `has_permit` says whether a lane could start a
++        /// send now; a lane that could not does not hold the turn, so the
++        /// drain does not wait for a permit with an idle entry in hand (unless
++        /// a parked send takes the last one just then).
++        fn pop_idle(
++            &mut self,
++            lane: QueuedPayloadClass,
++            now: Instant,
++            spacing: &Bro
 ```
 
-**File**: `crates/core/src/contract/executor/runtime/contract_ops.rs` (modified, +4/-2)
+**File**: `crates/core/src/node/op_state_manager.rs` (modified, +3/-1)
 ```diff
-@@ -156,7 +156,8 @@ impl Executor<Runtime> {
-             // delegates + network). Before #5481 this site hand-inlined two of
-             // the four legs and silently dropped the other two; see
-             // `Executor::finalize_state_commit`.
--            self.finalize_state_commit(&key, &params, &new_state).await;
-+            self.finalize_state_commit(&key, &params, &new_state, true)
-+                .await;
+@@ -267,6 +267,7 @@ pub(crate) struct OpManager {
+     /// Per-contract outbound broadcast byte budget (#5057). Bounds what any
+     /// single contract can push onto the wire regardless of subscriber count,
+     /// deferring and coalescing pending legs while a contract is in debt.
++    /// Contracts in debt also share one allowance of idle upload (#6854).
+     pub broadcast_budget: Arc<crate::node::network_bridge::broadcast_budget::BroadcastBudget>,
+     /// Verify-soon checks of this node's own originated UPDATEs (#6143),
+     /// driven by `verify_soon::run_verify_soon`.
+@@ -1094,7 +1095,8 @@ impl OpManager {
+             broadcast_budget: Arc::new(
+                 crate::node::network_bridge::broadcast_budget::BroadcastBudget::new(Arc::new(
+                     InstantTimeSrc::new(),
+-                )),
++                ))
++                .with_idle_share(|| crate::transport::TRANSPORT_METRICS.cumulative_bytes_sent()),
+             ),
+             update_propagation_stats,
+             pending_broadcasts: Arc::new(
+```
+
+**File**: `crates/core/src/operations/update/propagation_stats.rs` (modified, +11/-3)
+```diff
+@@ -111,7 +111,7 @@ const MAX_TRACKED_CONTRACTS: usize = 4096;
+ /// Upper bound on `size_of::<ContractCounters>()` and
+ /// `size_of::<ContractSummary>()`, for the memory estimate above.
+ #[cfg(test)]
+-const MAX_COUNTERS_SIZE: usize = 464;
++const MAX_COUNTERS_SIZE: usize = 472;
  
-             // Uncached WASM `summarize_state` (PUT response summary).
-             if let Some(m) = self.contract_exec_metrics() {
-@@ -176,7 +177,8 @@ impl Executor<Runtime> {
-         // `Executor::finalize_state_commit`. This branch is a FRESH contract
-         // install, so before #5481 it dropped the delegate leg in exactly the
-         // shape the issue describes, one file over from where it was fixed.
--        self.finalize_state_commit(&key, &params, &state).await;
-+        self.finalize_state_commit(&key, &params, &state, true)
-+            .await;
+ /// One countable thing that happened to an UPDATE's propagation for a
+ /// contract, other than the fan-out target resolution `record_broadcast`
+@@ -282,12 +282,15 @@ pub(crate) enum PropagationEvent {
+     /// byte-identical to the fetched payload, and had no local or downstream
+     /// subscribers (`!ring.contract_in_use`).
+     SuppressedFreshInstallBroadcast,
++    /// A leg of a contract in debt to its #5057 byte budget was sent anyway,
++    /// on the node's idle upload capacity (#6854).
++    BudgetIdleSend,
+ }
  
-         Ok(ContractResponse::PutResponse { key }.into())
+ impl PropagationEvent {
+     /// Every event, in reporting order. Kept in lockstep with
+     /// [`Self::index`] by `propagation_events_are_densely_indexed`.
+-    pub(crate) const ALL: [PropagationEvent; 49] = [
++    pub(crate) const ALL: [PropagationEvent; 50] = [
+         PropagationEvent::ClientOriginated,
+         PropagationEvent::SentDelta,
+         PropagationEvent::SentFull,
+@@ -337,6 +340,7 @@ impl PropagationEvent {
+         PropagationEvent::BudgetDeferred,
+         PropagationEvent::SkipPreEnqueueConverged,
+         PropagationEvent::SuppressedFreshInstallBroadcast,
++        PropagationEvent::BudgetIdleSend,
+     ];
+ 
+     pub(crate) const COUNT: usize = Self::ALL.len();
+@@ -392,6 +396,7 @@ impl PropagationEvent {
+             PropagationEvent::BudgetDeferred => 46,
+             PropagationEvent::SkipPreEnqueueConverged => 47,
+             PropagationEvent::SuppressedFreshInstallBroadcast => 48,
++            PropagationEvent::BudgetIdleSend => 49,
+         }
      }
+ 
+@@ -477,6 +482,7 @@ impl PropagationEvent {
+             PropagationEvent::SuppressedFreshInstallBroadcast => {
+                 "suppressed_fresh_install_broadcast"
+             }
++            PropagationEvent::BudgetIdleSend => "budget_idle_send",
+         }
+     }
+ }
+@@ -1029,9 +1035,11 @@ impl UpdatePropagationStats {
+         }
+ 
+         let budget_deferred = e.get(PropagationEvent::BudgetDeferred);
+-        if budget_deferred > 0 {
++        let budget_idle_send = e.get(PropagationEvent::BudgetIdleSend);
++        if budget_deferred > 0 || budget_idle_send > 0 {
+             tracing::info!(
+                 budget_deferred,
++                budget_idle_send,
+                 window_s = SUMMARY_WINDOW.as_secs(),
+                 phase = "summary_budget",
+                 "update_propagation_summary budget"
+```
+
+**File**: `crates/core/src/ring/futile_repair.rs` (modified, +2/-1)
+```diff
+@@ -35,7 +35,8 @@
+ //!   may hold it for a long time: once a contract has spent its byte-budget
+ //!   burst (#5057) it gets one full-state leg every `state_size / rate`
+ //!   (about 5 minutes for a 5.5 MB state at a default peer's 20,000 B/s,
+-//!   about 23 minutes at the 4 KiB/s floor), a newer
++//!   about 23 minutes at the 4 KiB/s floor; sooner while the uplink is idle
++//!   and it is the contract's turn, #6854), a newer
+ //!   heal for the same edge replaces the queued one in place, and a streamed
+ //!   leg can still fail in transit. So an attempt is only judged once a leg
+ //!   carrying our state has been DELIVERED to that peer
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6966** (2026-12-27): test(service): run every service command against every kind of install (@sanity)
-- **PR #6965** (closed): test(service): run every service command against every kind of install (@sanity)
-- **PR #6964** (2026-12-27): fix(service): macOS start refuses during an update, doctor checks its stop (@sanity)
-- **PR #6963** (2026-12-27): fix(broadcast): stop GET cache writes from flooding the broadcast queue (@sanity)
-- **PR #6962** (2026-12-27): fix(subscribe): get the newer state from the peer that answers a subscribe (@sanity)
-- **PR #6961** (2026-12-27): fix(server): require own origin and JSON content type on pull-import (@sanity)
+- **PR #6972** (2026-12-28): fix(service): refuse a root uninstall with another user's HOME (@sanity)
+- **PR #6971** (2026-12-28): fix(service): as root, doctor and update pick the system-wide unit (@sanity)
+- **PR #6970** (2026-12-28): fix(broadcast): let contracts in debt use idle upload capacity (@sanity)
+- **PR #6969** (2026-12-27): fix(service): refuse a sudo uninstall that misses the user's service (@sanity)
+- **PR #6968** (2026-12-27): fix(docker): document Kubernetes, name limits, and fix the healthcheck (@sanity)
+- **PR #6967** (2026-12-27): fix(service): delete nothing when uninstall cannot stop Freenet (@sanity)
 
 ---
 
@@ -2715,57 +2849,83 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. service): macOS start refuses during an update, doctor checks its stop
+## X. service): refuse a root uninstall with another user's HOME
 
 **RULE**:
-When implementing operations in `crates/core/src/bin/commands/service.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/core/src/bin/commands/service/linux.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5388d78b`: service): macOS start refuses during an update, doctor checks its stop. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f104c1df`: service): refuse a root uninstall with another user's HOME. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/bin/commands/service.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/bin/commands/service/linux.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    /// Doctor used to start the `install.sh` service, and say it had restarted
-    /// it, after failing to stop it.
-    #[test]
-    fn service_doctor_starts_nothing_if_stop_keeps_failing() {
-        // (must stop, stops that fail, steps taken, succeeds)
-        for (must_stop, failures, expected, succeeds) in [
-            (true, 0, "stop reap start", true),
-            (true, 1, "stop reap stop start", true),
-            (true, 2, "stop reap stop", false),
-            (false, 2, "stop reap start", true),
-        ] {
-            let steps = std::cell::RefCell::new(Vec::new());
-            let result = purge::stop_reap_and_start(
-                must_stop,
-                || {
-                    steps.borrow_mut().push("stop");
-                    let tries = steps.borrow().iter().filter(|s| **s == "stop").count();
-                    anyhow::ensure!(tries > failures, "pid 42 is still running");
-                    Ok(())
-                },
-                || steps.borrow_mut().push("reap"),
-                || {
-                    steps.borrow_mut().push("start");
-                    Ok(())
-                },
-            );
-            assert_eq!(steps.borrow().join(" "), expect
+        .map(|h| user_unit(&h).exists())
+/// The systemd unit of the per-user service of the user with this home.
+#[cfg(target_os = "linux")]
+fn user_unit(home: &Path) -> std::path::PathBuf {
+    home.join(".config/systemd/user/freenet.service")
+}
+
+        user_unit(&dirs::home_dir().context("Failed to get home directory")?)
+    if !system_mode && home_of_another_user().is_some() {
+        // `systemctl --user` would reach root's own service instead.
+        // `refuse_another_users_home` has checked that this one is not running.
+        return remove_unit_file(&service_path);
+    }
+/// Returns false if there is no such file.
+#[cfg(target_os = "linux")]
+fn remove_unit_file(service_path: &Path) -> Result<bool> {
+    if !service_path.exists() {
+        return Ok(false);
+    }
+    std::fs::remove_file(service_path).context("Failed to remove service file")?;
+    Ok(true)
+}
+
+        // systemd answered that it runs no such service, for example because
+        // the unit file is broken or not where it looks.
+        let not_loaded = stop == Some(SYSTEMCTL_NOT_LOADED);
+        if !not_loaded && systemd_may_run(run_dir, system_mode, euid) {
+            anyhow::bail!(cannot_stop_message(sy
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        .map(|h| h.join(".config/systemd/user/freenet.service").exists())
+        dirs::home_dir()
+            .context("Failed to get home directory")?
+            .join(".config/systemd/user/freenet.service")
+    use std::os::unix::fs::MetadataExt;
+
+        // Whose systemd runs the service: not the caller's under a sudo that
+        // keeps HOME.
+        let owner = if euid == 0 {
+            std::fs::symlink_metadata(service_path)
+                .context("Failed to read the owner of the service file")?
+                .uid()
+        } else {
+            euid
+        };
+        // The right systemd answered that it runs no such service, for example
+        // because the unit file is broken or not where it looks.
+        let not_loaded = stop == Some(SYSTEMCTL_NOT_LOADED) && (system_mode || owner == euid);
+        if !not_loaded && systemd_may_run(run_dir, system_mode, owner) {
+            anyhow::bail!(cannot_stop_message(system_mode, owner, euid));
+    std::fs::remove_file(service_path).context("Failed to remove service file")?;
+    Ok(true)
+fn cannot_stop_message(system_mode: bool, owner: u32, euid: u32) -> String {
+    } else if owner != euid {
+        format!(
+           
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5388d78b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f104c1df` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

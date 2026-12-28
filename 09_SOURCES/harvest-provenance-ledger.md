@@ -22341,3 +22341,8 @@ Every entry in this ledger must capture:
 | `learn-github-mohamedrejeb-compose-rich-editor` | `https://github.com/MohamedRejeb/compose-rich-editor` | `7d30a6c1` | Multi-dimensional audit evidence | 2026-12-28T02:33:22.253Z |
 | `learn-huggingface-autotrust-jev-35b-nvfp4` | `https://huggingface.co/autotrust/JEV-35B-NVFP4` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-28T02:52:08.933Z |
 | `learn-github-meshtastic-meshtastic-android` | `https://github.com/meshtastic/Meshtastic-Android` | `d4dd1c21` | Multi-dimensional audit evidence | 2026-12-28T02:52:16.707Z |
+| `learn-huggingface-liquidai-lfm2-5-24b-a2b` | `https://huggingface.co/LiquidAI/LFM2.5-24B-A2B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-28T03:06:27.119Z |
+| `learn-github-pola-rs-polars` | `https://github.com/pola-rs/polars` | `ec8d29d1` | Multi-dimensional audit evidence | 2026-12-28T03:06:30.661Z |
+| `learn-github-thaw-app-thaw` | `https://github.com/thaw-app/Thaw` | `5b0a3cbe` | Multi-dimensional audit evidence | 2026-12-28T03:06:35.945Z |
+| `learn-github-fission-fission` | `https://github.com/fission/fission` | `1099349a` | Multi-dimensional audit evidence | 2026-12-28T03:06:38.438Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `f104c1df` | Multi-dimensional audit evidence | 2026-12-28T03:06:41.235Z |

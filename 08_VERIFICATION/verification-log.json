@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261225-R2ZJ",
-    "timestamp": "2026-12-25T04:29:18.943Z",
-    "repository": "astral-sh/uv",
-    "learningId": "learn-github-astral-sh-uv",
-    "contentHash": "c6d8f4e3a71aa717f8b71c48951bf426ef875d4bad970b3ed26c7cc002d37317",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261225-8FPK",
-    "timestamp": "2026-12-25T04:42:48.584Z",
-    "repository": "meta-models/Muse-Spark-Open-816B-A42B",
-    "learningId": "learn-huggingface-meta-models-muse-spark-open-816b-a42b",
-    "contentHash": "e7d80f033231bca31314057761a50a5e4d67ef7c7a378e3acc6a8c831dd1098b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261225-8HGS",
-    "timestamp": "2026-12-25T04:42:50.860Z",
-    "repository": "pola-rs/polars",
-    "learningId": "learn-github-pola-rs-polars",
-    "contentHash": "8780280777f42aaa9c0b99c9791534ed730bdff02e281bfcf28fbcf9e60d5c24",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261225-YZ2T",
-    "timestamp": "2026-12-25T05:03:26.741Z",
-    "repository": "black-forest-labs/flux-3-image-klein-comfy",
-    "learningId": "learn-huggingface-black-forest-labs-flux-3-image-klein-comfy",
-    "contentHash": "00adac329a97abf9501ec5a39d7443ac4c557debca8553ba6dd930817e9bd86e",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261225-Z1SL",
-    "timestamp": "2026-12-25T05:03:30.261Z",
-    "repository": "apache/arrow",
-    "learningId": "learn-github-apache-arrow",
-    "contentHash": "5e00e228c5a598866b998645270421b4c1f13aad4b186d6138941116b338f375",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261225-ZAGJ",
     "timestamp": "2026-12-25T05:03:41.491Z",
     "repository": "alibaba/zvec",
@@ -7490,6 +7415,81 @@
     "repository": "meshtastic/Meshtastic-Android",
     "learningId": "learn-github-meshtastic-meshtastic-android",
     "contentHash": "b500dcab889254e47cb3a0be438e5345ea442968c57056dd2b4889d7ab15e008",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-42P5",
+    "timestamp": "2026-12-28T03:06:27.113Z",
+    "repository": "LiquidAI/LFM2.5-24B-A2B",
+    "learningId": "learn-huggingface-liquidai-lfm2-5-24b-a2b",
+    "contentHash": "10d02cabb7a296e3aa4b4691fd05d45350e56ccc3dc25762dc56bc30e02e4d9d",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-45FH",
+    "timestamp": "2026-12-28T03:06:30.653Z",
+    "repository": "pola-rs/polars",
+    "learningId": "learn-github-pola-rs-polars",
+    "contentHash": "4da2c944032681f3d502700fe1c92c44ef55d60498b4dc3eef5db8d54e541e61",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-49IC",
+    "timestamp": "2026-12-28T03:06:35.940Z",
+    "repository": "thaw-app/Thaw",
+    "learningId": "learn-github-thaw-app-thaw",
+    "contentHash": "b7637bb259bf10646dc0656b8ba12e6e022b3965f9e68577cb7be631b48da057",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-4BFK",
+    "timestamp": "2026-12-28T03:06:38.432Z",
+    "repository": "fission/fission",
+    "learningId": "learn-github-fission-fission",
+    "contentHash": "255e73a4705b66a5b239684c9f7fdd7403f1c9ef2b3f83bc597749b4507fe23c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-4DL9",
+    "timestamp": "2026-12-28T03:06:41.229Z",
+    "repository": "freenet/freenet-core",
+    "learningId": "learn-github-freenet-freenet-core",
+    "contentHash": "ac7c628838dc43971fc703e182bc10edbbc76f0a6c2600b2c07ebb68c4a62065",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

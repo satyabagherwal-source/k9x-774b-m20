@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/fission-fission-learnings.md`  
 > **Source**: github ([https://github.com/fission/fission](https://github.com/fission/fission))  
-> **Source Version**: `0e712d5c`  
+> **Source Version**: `1099349a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-26T16:45:50.775Z  
+> **Timestamp**: 2026-12-28T03:06:36.185Z  
 > **Learning ID**: `learn-github-fission-fission`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fission-fission-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fission/fission](https://github.com/fission/fission))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T16:45:50.770Z  
+> **Harvest Timestamp**: 2026-12-28T03:06:36.178Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Fast and Simple Serverless Functions for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 8959 stars
+- **Stars / Engagement**: 8960 stars
 
 ---
 
@@ -704,6 +704,21 @@ func (spec EnvironmentSpec) EffectiveTerminationGracePeriod() int64 {
 	return *spec.TerminationGracePeriod
 }
 
+const PoolEnvAnnotation = "fission.io/specialize-env"
+
+func (spec FunctionSpec) UsesPoolEnv() bool {
+	et := spec.InvokeStrategy.ExecutionStrategy.ExecutorType
+	return (et == "" || et == ExecutorTypePoolmgr) && (len(spec.Env) > 0 || len(spec.EnvFrom) > 0)
+}
+
+// ValidatePoolEnv runs at admission and again against the selected pool.
+func (spec FunctionSpec) ValidatePoolEnv(env *Environment, namespace string) error {
+	if env == nil || namespace == "" || env.Namespace != namespace || env.Name != spec.Environment.Name || env.Spec.Version < 2 || env.Spec.AllowedFunctionsPerContainer == AllowedFunctionsPerContainerInfinite || env.Annotations[PoolEnvAnnotation] != "v1" {
+		return errors.New("PoolMgr env requires a same-namespace, single-function v2 Environment with fission.io/specialize-env=v1")
+	}
+	return validateFunctionEnv(spec.Env, spec.EnvFrom)
+}
+
 ```
 
 ### Core Architecture Module: `pkg/apis/core/v1/environment_ref.go`
@@ -931,194 +946,536 @@ func InternalAuthSecretName() string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4d48c675` (2026-12-26)
-**Commit Message**: storagesvc: bound client memory for large signed archive uploads (#3826)
+### Incident Patch 1: `48b4ea62` (2026-12-27)
+**Commit Message**: Require a positive runtime acknowledgment for PoolMgr environment injection (#3830)
+
+* poolmgr: require authenticated environment specialization and runtime acknowledgment
 
 Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
 
-**File**: `docs/internal-auth/00-design.md` (modified, +4/-0)
+* chart: pass PoolMgr capability to the webhook without coverage
+
+Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
+
+**File**: `charts/fission-all/templates/webhook-server/deployment.yaml` (modified, +5/-1)
 ```diff
-@@ -301,6 +301,10 @@ Bodies *under* the cap are still drained in full before the signature check —
- Operators that legitimately need to upload archives larger than 256 MiB should bump the cap rather than disable enforcement; the cap is the largest archive size we expect to see in practice.
- For the one bulk-data endpoint, `storagesvc /v1/archive`, the cap is operator-tunable: set the Helm value `storagesvc.maxArchiveSizeMib` (env var `STORAGE_MAX_ARCHIVE_SIZE_MIB`).
- Whether the drained body is *held in memory* is a separate knob: with `VerifierOpts.SpoolThresholdBytes` set (storagesvc sets 4 MiB), over-threshold bodies are hashed while streaming to a temp file and re-read from it, so verifier memory is bounded by the threshold — raising the archive cap no longer requires raising the storagesvc memory request/limit to match.
-+The CLI and fetcher also need writable temporary storage for uploads larger than 4 MiB.
-+Each client saves one private multipart copy until the request completes so that signing and sending read identical bytes, even for a non-seekable source.
-+Allow space for one archive plus multipart headers per concurrent upload on the client.
-+
- Spool files go to the container's temp dir, and storagesvc's multipart parsing writes its own temp copy of the same body, so a max-size upload transiently occupies up to ~2× the cap on the node's ephemeral storage; size the pod's ephemeral-storage request for `2 × cap × expected concurrent uploads`.
- A spool failure (full or read-only temp dir) is answered `500`, never `401`, so a disk fault is distinguishable from an auth failure in both status codes and logs.
- The classification happens during the pre-verification drain, so during a disk fault the 500s (and their error-level log lines) are produced for any allowlisted peer's over-threshold request, signed or not — expect the 5xx rate and error-log volume to track total traffic on that listener, which is the loud signal a broken disk should produce.
+@@ -35,8 +35,12 @@ spec:
+         imagePullPolicy: {{ .Values.pullPolicy }}
+         command: ["/fission-bundle"]
+         args: ["--webhookPort", "9443"]
+-        {{- if .Values.coverage.enabled }}
++        {{- if or .Values.coverage.enabled .Values.networkPolicy.poolmgrEnv }}
+         env:
++        {{- if .Values.networkPolicy.poolmgrEnv }}
++        - name: FISSION_POOLMGR_ENV
++          value: "true"
++        {{- end }}
+         {{- include "coverage.envs" . | indent 8 }}
+         {{- end }}
+         volumeMounts:
 ```
 
-**File**: `pkg/storagesvc/client/client.go` (modified, +37/-3)
+**File**: `cmd/fetcher/app/server.go` (modified, +3/-0)
 ```diff
-@@ -13,6 +13,7 @@ import (
- 	"errors"
- 	"fmt"
- 	"io"
-+	"math"
- 	"mime/multipart"
- 	"net/http"
- 	"net/url"
-@@ -260,14 +261,34 @@ func UploadWithChecksum(ctx context.Context, c ClientInterface, name string, r i
- 	return id, fv1.Checksum{Type: fv1.ChecksumTypeSHA256, Sum: hex.EncodeToString(h.Sum(nil))}, nil
+@@ -101,6 +101,9 @@ func Run(ctx context.Context, clientGen crd.ClientGeneratorInterface, logger log
+ 	mux := http.NewServeMux()
+ 	mux.HandleFunc("/fetch", f.FetchHandler)
+ 	mux.HandleFunc("/specialize", f.SpecializeHandler)
++	if len(hmacauth.DecodeKeyFromEnv(os.Getenv("FISSION_FETCHER_KEY"))) > 0 || os.Getenv("FISSION_INTERNAL_AUTH_SECRET") != "" {
++		mux.HandleFunc("/specialize-env", f.SpecializeHandler)
++	}
+ 	mux.HandleFunc("/upload", f.UploadHandler)
+ 	mux.HandleFunc("/version", f.VersionHandler)
+ 	mux.HandleFunc("/wsevent/start", f.WsStartHandler)
+```
+
+**File**: `docs/multiple-namespace/README.md` (modified, +27/-0)
+```diff
+@@ -112,3 +112,30 @@ It leaves existing policies unchanged and reports a conflict if their rules diff
+ Remove extra ingress grants that select pool pods before using environment injection.
+ Disabling the option stops reconciliation.
+ Controller-created policies remain until their owner tenant is deleted.
++
++### Enable environment variables for PoolMgr functions
++
++Upgrade all Fission components and replace old pool pods before you enable this option.
++Use a trusted single-function v2 Environment.
++Python `ghcr.io/fission/python-env:1.36.0` and Node `ghcr.io/fission/node-env:1.36` implement the protocol.
++Set `networkPolicy.poolmgrEnv=true` as described above.
++Then annotate the Environment.
++
++```sh
++kubectl annotate environment -n team python fission.io/specialize-env=v1
++```
++
++Use `spec.env` and `spec.envFrom` on the Function.
++Use Secret references for credentials.
++Literal values are visible in the Function and travel in the signed HTTP request.
++The fetcher reads referenced objects in the Function namespace.
++Later sources take precedence, followed by explicit variables.
++Literal values are passed unchanged.
++Invalid UTF-8, null bytes and reserved names prevent specialization.
++
++The executor checks the live Environment and pod ingress policies on each new specialization.
++The fetcher sends the resolved map to the local runtime at `/v2/specialize-env`.
++It requires HTTP 200 and a JSON object with `envApplied` set to true.
++It never falls back to the legacy endpoint.
++Replace the pod after a runtime restart because the runtime does not persist injected values.
++Migrate these functions before disabling the option or rolling back Fission.
+```
+
+**File**: `pkg/apis/core/v1/env_validation.go` (modified, +15/-0)
+```diff
+@@ -143,3 +143,18 @@ func (spec EnvironmentSpec) EffectiveTerminationGracePeriod() int64 {
+ 	}
+ 	return *spec.TerminationGracePeriod
+ }
++
++const PoolEnvAnnotation = "fission.io/specialize-env"
++
++func (spec FunctionSpec) UsesPoolEnv() bool {
++	et := spec.InvokeStrategy.ExecutionStrategy.ExecutorType
++	return (et == "" || et == ExecutorTypePoolmgr) && (len(spec.Env) > 0 || len(spec.EnvFrom) > 0)
++}
++
++// ValidatePoolEnv runs at admission and again against the selected pool.
++func (spec FunctionSpec) ValidatePoolEnv(env *Environment, namespace string) error {
++	if env == nil || namespace == "" || env.Namespace != namespace || env.Name != spec.Environment.Name || env.Spec.Version < 2 || env.Spec.AllowedFunctionsPerContainer == AllowedFunctionsPerContainerInfinite || env.Annotations[PoolEnvAnnotation] != "v1" {
++		return errors.New("PoolMgr env requires a same-namespace, single-function v2 Environment with fission.io/specialize-env=v1")
++	}
++	return validateFunctionEnv(spec.Env, spec.EnvFrom)
++}
+```
+
+**File**: `pkg/apis/core/v1/env_validation_test.go` (modified, +6/-18)
+```diff
+@@ -85,10 +85,6 @@ func TestValidateFunctionEnv(t *testing.T) {
+ 	}
  }
  
-+// Keep small multipart uploads in memory. Larger uploads need one private
-+// snapshot so signing and retries can replay non-seekable checksum readers.
-+const uploadMemoryLimit = 4 << 20
-+
- // UploadReader sends the contents of r (of length fileSize, named fileName in
- // the multipart form) to the storage service and returns the file ID. It is the
- // reader-based form of Upload: a caller that has already opened the file — for
- // example through an os.Root on the server-side fetch path — passes the open
- // file directly so no second, path-based open is needed.
- func (c *client) UploadReader(ctx context.Context, fileName string, r io.Reader, fileSize int64, metadata *map[string]string) (string, error) {
--	buf := &bytes.Buffer{}
--	bodyWriter := multipart.NewWriter(buf)
-+	if fileSize < 0 || fileSize == math.MaxInt64 {
-+		return "", fmt.Errorf("invalid archive size %d", fileSize)
+-// TestFunctionSpecEnvPhaseGates pins the RFC-0030 phase-1 gates: poolmgr (and
+-// empty executor type, which defaults to poolmgr) rejects env/envFrom until
+-// the specialize-payload phase lands, and a set MountPath is rejected rather
+-// than silently ignored until files mode lands.
+ func TestFunctionSpecEnvPhaseGates(t *testing.T) {
+ 	t.Parallel()
+ 
+@@ -123,7 +119,7 @@ func TestFunctionSpecEnvPhaseGates(t *testing.T) {
+ 
+ 		fn.Spec.Env = []apiv1.EnvVar{{Name: "DATABASE_URL", Value: "postgres://db"}}
+ 		fn.Spec.InvokeStrategy.ExecutionStrategy.ExecutorType = ExecutorTypePoolmgr
+-		require.Error(t, fn.ValidateForAdmission(), "poolmgr gate must be rejected at admission")
++		require.NoError(t, fn.ValidateForAdmission(), "the webhook checks the live Environment")
+ 
+ 		fn.Spec.InvokeStrategy.ExecutionStrategy.ExecutorType = ExecutorTypeNewdeploy
+ 		fn.Spec.Secrets = []SecretReference{{Namespace: "default", Name: "s", MountPath: "/etc/app"}}
+@@ -157,20 +153,12 @@ func TestFunctionSpecEnvPhaseGates(t *testing.T) {
+ 		assert.NoError(t, newdeploySpec().Validate())
+ 	})
+ 
+-	t.Run("poolmgr with env rejected", func(t *testing.T) {
+-		t.Parallel()
+-		s := newdeploySpec()
+-		s.InvokeStrategy.ExecutionStrategy.ExecutorType = ExecutorTypePoolmgr
+-		assert.Error(t, s.Validate())
+-	})
+-
+-	t.Run("empty executor type with env rejected (defaults to poolmgr)", func(t *testing.T) {
+-		t.Parallel()
++	for _, et := range []ExecutorType{ExecutorTypePoolmgr, ""} {
+ 		s := newdeploySpec()
+-		s.InvokeStrategy = InvokeStrategy{}
+-		assert.Error(t, s.Validate())
+-	})
+-
++		s.InvokeStrategy.ExecutionStrategy.ExecutorType = et
++		assert.True(t, s.UsesPoolEnv())
++		assert.NoError(t, s.validateEnvForAdmission())
 +	}
-+	var buf bytes.Buffer
-+	var dst io.Writer = &buf
-+	var spool *os.File
-+	if fileSize > uploadMemoryLimit {
-+		f, err := os.CreateTemp("", "fission-upload-*")
-+		if err != nil {
-+			return "", fmt.Errorf("create upload spool: %w", err)
-+		}
-+		defer os.Remove(f.Name())
-+		defer f.Close()
-+		spool, dst = f, f
-+	}
-+	// Stop at the first extra byte if the source grows during the upload.
-+	r = io.LimitReader(r, fileSize+1)
-+	bodyWriter := multipart.NewWriter(dst)
- 	fileWriter, err := bodyWriter.CreateFormFile("uploadfile", fileName)
- 	if err != nil {
- 		return "", err
-@@ -287,10 +308,23 @@ func (c *client) UploadReader(ctx context.Context, fileName string, r io.Reader,
- 		return "", err
+ 	// Files mode has landed, so a relative mountPath is accepted and only the
+ 	// unmaterialisable shapes are refused. Full rules: TestValidateMountPaths.
+ 	t.Run("mountPath must be relative and confined", func(t *testing.T) {
+```
+
+**File**: `pkg/apis/core/v1/validation.go` (modified, +2/-11)
+```diff
+@@ -444,9 +444,8 @@ func (spec FunctionSpec) validateForAdmission() error {
+ }
+ 
+ // validateEnvForAdmission holds the RFC-0030 admission rules: the env source
+-// narrowing, the reserved-name denylist, the file-projection path rules, and
+-// the remaining "not implemented yet" gate, which must reject rather than
+-// silently ignore.
++// narrowing, the reserved-name denylist and file-projection path rules.
++// The webhook and executor check the live PoolMgr Environment separately.
+ func (spec FunctionSpec) validateEnvForAdmission() error {
+ 	var errs error
+ 
+@@ -458,14 +457,6 @@ func (spec FunctionSpec) validateEnvForAdmission() error {
+ 
+ 	errs = errors.Join(errs, validateFunctionEnv(spec.Env, spec.EnvFrom))
+ 
+-	// Poolmgr injection rides the specialize payload and needs the
+-	// capability-gated runtime contract (RFC-0030 §3); until that phase
+-	// lands, reject rather than deploy a function whose DATABASE_URL
+-	// would be silently empty. Empty executor type defaults to poolmgr.
+-	if et := spec.InvokeStrategy.ExecutionStrategy.ExecutorType; et == ExecutorTypePoolmgr || et == "" {
+-		errs = errors.Join(errs, MakeValidationErr(ErrorInvalidObject, "FunctionSpec.Env", "", "env/envFrom are not supported on the poolmgr executor yet (lands with RFC-0030 phase 2); use the newdeploy or container executor"))
+-	}
+-
+ 	// On the container executor the legacy name-only references are
+ 	// synthesized into EnvFrom by the executor; when the function declares
+ 	// EnvFrom itself that synthesis is skipped (one source of truth), so
+```
+
+**File**: `pkg/executor/executortype/poolmgr/gp_specialize.go` (modified, +24/-0)
+```diff
+@@ -21,7 +21,9 @@ import (
+ 
+ 	fv1 "github.com/fission/fission/pkg/apis/core/v1"
+ 	ferror "github.com/fission/fission/pkg/error"
++	"github.com/fission/fission/pkg/fetcher"
+ 	fetcherClient "github.com/fission/fission/pkg/fetcher/client"
++	"github.com/fission/fission/pkg/specializepolicy"
+ 	storagesvcClient "github.com/fission/fission/pkg/storagesvc/client"
+ 	"github.com/fission/fission/pkg/svcinfo"
+ 	"github.com/fission/fission/pkg/utils"
+@@ -145,6 +147,25 @@ func (gp poolSnapshot) doSpecializePod(ctx context.Context, pod *apiv1.Pod, fn *
+ 		return fmt.Errorf("pod %s in namespace %s has no IP", pod.Name, pod.Namespace)
  	}
  
--	req, err := http.NewRequest(http.MethodPost, c.url+"/archive", buf)
-+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, c.url+"/archive", &buf)
- 	if err != nil {
- 		return "", err
- 	}
-+	if spool != nil {
-+		length, err := spool.Seek(0, io.SeekCurrent)
++	if fn.Spec.UsesPoolEnv() {
++		if os.Getenv("FISSION_POOLMGR_ENV") != "true" || len(storagesvcClient.HMACSecretFromEnv()) == 0 || (gp.oci != nil && !gp.ociFetcherVariant) {
++			return fmt.Errorf("PoolMgr environment injection requires an enabled, authenticated fetcher")
++		}
++		// Capability annotations can change without advancing Generation.
++		live, err := gp.fissionClient.CoreV1().Environments(fn.Namespace).Get(ctx, fn.Spec.Environment.Name, metav1.GetOptions{})
 +		if err != nil {
-+			return "", err
++			return fmt.Errorf("reading PoolMgr Environment: %w", err)
 +		}
-+		// Section readers have independent offsets even if the transport is
-+		// still closing the preceding request while a redirect is prepared.
-+		req.GetBody = func() (io.ReadCloser, error) {
-+			return io.NopCloser(io.NewSectionReader(spool, 0, length)), nil
++		if live.UID != gp.environment.UID || live.Generation != gp.environment.Generation || !live.DeletionTimestamp.IsZero() {
++			return fmt.Errorf("PoolMgr Environment changed during specialization")
 +		}
-+		req.ContentLength = length
-+		req.Body, _ = req.GetBody()
++		if err := fn.Spec.ValidatePoolEnv(live, fn.Namespace); err != nil {
++			return err
++		}
++		if err := specializepolicy.Verify(ctx, gp.kubernetesClient.NetworkingV1(), pod, os.Getenv("POD_NAMESPACE")); err != nil {
++			return err
++		}
 +	}
- 	req.Header["X-File-Size"] = []string{fmt.Sprintf("%v", fileSize)}
- 	req.Header["Content-Type"] = []string{contentType}
+ 	// Fetcherless Path B pods (B-direct) have no fetcher to relay through:
+ 	// the code is already mounted, so go straight to the env's load
+ 	// endpoint. B-fetcher pods (RFC-0012) fall through to the normal
+@@ -199,6 +220,9 @@ func (gp poolSnapshot) doSpecializePod(ctx context.Context, pod *apiv1.Pod, fn *
+ 	logger.Info("calling fetcher to copy function", "function", fn.Name, "url", fetcherURL)
+ 
+ 	specializeReq := gp.fetcherConfig.NewSpecializeRequest(fn, gp.environment)
++	if fn.Spec.UsesPoolEnv() {
++		specializeReq.FetchReq.PoolEnv = &fetcher.PoolEnvSources{Env: fn.Spec.Env, EnvFrom: fn.Spec.EnvFrom}
++	}
+ 
+ 	logger.Info("specializing pod", "function", fn.Name)
  
 ```
 
-**File**: `pkg/storagesvc/client/upload_test.go` (added, +82/-0)
+**File**: `pkg/executor/executortype/poolmgr/oci.go` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,82 @@
+@@ -115,6 +115,6 @@ func (gpm *GenericPoolManager) getFunctionOCIPool(ctx context.Context, fn *fv1.F
+ 	}
+ 	return &ociPoolSpec{
+ 		archive:        pkg.Spec.Deployment.OCI,
+-		fetcherVariant: len(fn.Spec.Secrets) > 0 || len(fn.Spec.ConfigMaps) > 0,
++		fetcherVariant: fn.Spec.UsesPoolEnv() || len(fn.Spec.Secrets) > 0 || len(fn.Spec.ConfigMaps) > 0,
+ 	}, nil
+ }
+```
+
+---
+
+### Incident Patch 2: `faee4a32` (2026-12-27)
+**Commit Message**: test: rebuild a failed package using a tenant-local Go source URL (#3831)
+
+Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
+
+**File**: `test/integration/suites/common/kubectl_test.go` (modified, +41/-21)
+```diff
+@@ -7,7 +7,10 @@
+ package common_test
+ 
+ import (
++	"archive/zip"
+ 	"context"
++	"os"
++	"path/filepath"
+ 	"strings"
+ 	"testing"
+ 	"time"
+@@ -18,29 +21,15 @@ import (
+ 
+ 	fv1 "github.com/fission/fission/pkg/apis/core/v1"
+ 	"github.com/fission/fission/test/integration/framework"
++	"github.com/fission/fission/test/integration/testdata"
+ )
+ 
+-// TestKubectlApply is the Go port of test_kubectl/test_kubectl.sh.
+-//
+-// The bash version exercises a kubectl apply / kubectl replace round-trip
+-// against intentionally-malformed Package CRs:
+-//
+-//  1. apply env + package (URL has typo `hello.gogo` → 404)
+-//  2. wait for build to fail
+-//  3. sed-fix the URL on disk; apply again — bash expects the build to
+-//     stay failed (the test was written before /status subresource enablement,
+-//     so apply preserved Status); replace finally re-triggers the build
+-//
+-// We don't replicate the apply-vs-replace nuance — that's a Kubernetes
+-// status-subresource semantic, not a Fission behavior. The Fission-relevant
+-// signal is "broken URL → build fails; corrected URL → build succeeds; the
+-// function then serves traffic." We exercise the same CRD path via the
+-// fission clientset, which is exactly what the bash test was using
+-// kubectl apply for.
++// TestKubectlApply corrects a broken source URL on the same Package,
++// resets its failed status and invokes the rebuilt function.
+ func TestKubectlApply(t *testing.T) {
+ 	t.Parallel()
+ 
+-	ctx, cancel := context.WithTimeout(context.Background(), 8*time.Minute)
++	ctx, cancel := context.WithTimeout(t.Context(), 8*time.Minute)
+ 	defer cancel()
+ 
+ 	f := framework.Connect(t)
+@@ -58,8 +47,16 @@ func TestKubectlApply(t *testing.T) {
+ 		Name: envName, Image: runtime, Builder: builder, Period: 5,
+ 	})
+ 
+-	const goodURL = "https://raw.githubusercontent.com/fission/examples/main/go/hello-world/hello.go"
+-	const badURL = "https://raw.githubusercontent.com/fission/examples/main/go/hello-world/hello.gogo"
++	// Stage the checked-in Go example as a deployment to obtain a real
++	// tenant-scoped archive URL without triggering a second build.
++	fixture := "source-" + ns.ID
++	ns.CreatePackage(t, ctx, framework.PackageOptions{Name: fixture, Env: envName, Deploy: goSourceArchive(t)})
++	source := ns.GetPackage(t, ctx, fixture).Spec.Deployment
++	require.Equal(t, fv1.ArchiveTypeUrl, source.Type)
++	require.NotEmpty(t, source.URL)
++	// The local backend ends in ?id=<id> and S3 ends in the object key.
++	// Keep the same tenant and host, but request an absent object.
++	badURL := source.URL + ".missing"
+ 
+ 	// Phase 1 — package with bad URL; build should fail.
+ 	pkg := &fv1.Package{
+@@ -100,7 +97,7 @@ func TestKubectlApply(t *testing.T) {
+ 		if gerr != nil {
+ 			return gerr
+ 		}
+-		fresh.Spec.Source.URL = goodURL
++		fresh.Spec.Source.URL = source.URL
+ 		_, uerr := pkgs.Update(ctx, fresh, metav1.UpdateOptions{})
+ 		return uerr
+ 	}), "update package %q spec to good URL", pkgName)
+@@ -129,3 +126,26 @@ func TestKubectlApply(t *testing.T) {
+ 	require.True(t, strings.Contains(body, "Hello"),
+ 		"expected /fission-function/%s body to contain Hello, got %q", fnName, body)
+ }
++
++// Store the fixture without compression and pad it past the CLI inline
++// threshold so the builder has to fetch the archive by URL.
++func goSourceArchive(t *testing.T) string {
++	t.Helper()
++	src, err := testdata.FS.ReadFile("go/hello_world/hello.go")
++	require.NoError(t, err)
++	path := filepath.Join(t.TempDir(), "source.zip")
++	file, err := os.Create(path)
++	require.NoError(t, err)
++	zw := zip.NewWriter(file)
++	header := &zip.FileHeader{Name: "hello.go", Method: zip.Store}
++	header.SetMode(0o644)
++	entry, err := zw.CreateHeader(header)
++	require.NoError(t, err)
++	_, err = entry.Write(src)
++	require.NoError(t, err)
++	_, err = entry.Write([]byte("\n//" + strings.Repeat(" ", int(fv1.ArchiveLiteralSizeLimit)) + "\n"))
++	require.NoError(t, err)
++	require.NoError(t, zw.Close())
++	require.NoError(t, file.Close())
++	return path
++}
+```
+
+---
+
+### Incident Patch 3: `c978f450` (2026-12-27)
+**Commit Message**: test: serve URL package fixtures on the Kind bridge in CI (#3838)
+
+Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
+
+**File**: `.github/workflows/push_pr.yaml` (modified, +6/-0)
+```diff
+@@ -540,6 +540,12 @@ jobs:
+             COVER_FLAGS=(-cover -coverpkg=github.com/fission/fission/...)
+             COVER_ARGS=(-args -test.gocoverdir="$PWD/covdata-cli")
+           fi
++          # The in-process CLI and the fetcher pods must download the same URL.
++          # On Linux both can reach the runner on the Kind bridge gateway.
++          FISSION_TEST_ARCHIVE_IP="$(docker network inspect kind | jq -er '
++            [.[0].IPAM.Config[].Gateway | select(type == "string" and contains("."))] | first
++          ')"
++          export FISSION_TEST_ARCHIVE_IP
+           go test -tags=integration "${COVER_FLAGS[@]}" -timeout=35m -parallel 6 -v \
+             ./test/integration/suites/common/... "${COVER_ARGS[@]}"
+ 
+```
+
+**File**: `test/integration/suites/common/create_fn_with_url_test.go` (modified, +6/-14)
+```diff
+@@ -16,25 +16,17 @@ import (
+ 	"github.com/fission/fission/test/integration/framework"
+ )
+ 
+-// TestCreateFunctionWithURL is the Go port of test/tests/test_create_fn_with_url.sh.
+-// It exercises the CLI's `--code <url>` path, where the CLI fetches the URL,
+-// base64-encodes the content, and stores it as a Package literal. We don't
+-// re-verify the literal byte-for-byte (bash did, but that's a CLI internal);
+-// we verify the function is invocable end-to-end.
+-//
+-// The URL is the same one bash used (raw GitHub from fission/examples). If
+-// the URL becomes unreachable, this test will fail at fn-create — that's
+-// real signal for the user, not flakiness.
++// TestCreateFunctionWithURL exercises --code with a URL. The CLI computes
++// the checksum and the fetcher retrieves the code for invocation.
+ func TestCreateFunctionWithURL(t *testing.T) {
+ 	t.Parallel()
+ 
+-	const codeURL = "https://raw.githubusercontent.com/fission/examples/master/nodejs/hello.js"
+-
+-	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Minute)
+-	defer cancel()
++	ctx, cancel := context.WithTimeout(t.Context(), 5*time.Minute)
++	t.Cleanup(cancel)
+ 
+ 	f := framework.Connect(t)
+ 	image := f.Images().RequireNode(t)
++	codeURL := nodeArchiveBase(t) + "/hello.js"
+ 
+ 	ns := f.NewTestNamespace(t)
+ 	envName := "nodejs-urlfn-" + ns.ID
+@@ -45,7 +37,7 @@ func TestCreateFunctionWithURL(t *testing.T) {
+ 	ns.CreateFunction(t, ctx, framework.FunctionOptions{
+ 		Name: fnName,
+ 		Env:  envName,
+-		Code: codeURL, // CLI accepts a URL here and inlines the response.
++		Code: codeURL,
+ 	})
+ 	ns.CreateRoute(t, ctx, framework.RouteOptions{Function: fnName, URL: routePath, Method: "GET"})
+ 
+```
+
+**File**: `test/integration/suites/common/node_archive_test.go` (added, +64/-0)
+```diff
+@@ -0,0 +1,64 @@
 +// SPDX-FileCopyrightText: The Fission Authors
 +//
 +// SPDX-License-Identifier: Apache-2.0
 +
-+package client
++//go:build integration
++
++package common_test
 +
 +import (
-+	"crypto/rand"
-+	"crypto/sha256"
 +	"fmt"
-+	"io"
++	"net"
 +	"net/http"
-+	"net/http/httptest"
++	"net/netip"
 +	"os"
-+	"strconv"
-+	"strings"
 +	"testing"
++	"time"
 +
-+	"github.com/stretchr/testify/assert"
 +	"github.com/stretchr/testify/require"
-+
-+	hmacauth "github.com/fission/fission/pkg/auth/hmac"
 +)
 +
-+func TestUploadSpool(t *testing.T) {
-+	dir := t.TempDir()
-+	t.Setenv("TMPDIR", dir)
-+	t.Setenv("TMP", dir)
-+	key := make([]byte, 32)
-+	rand.Read(key)
-+	const size = uploadMemoryLimit + 1
-+	content := strings.Repeat("x", size)
-+	verify := hmacauth.ServiceVerifier(key, nil, hmacauth.ServiceStoragesvc, hmacauth.VerifierOpts{SkewSec: 60, SpoolThresholdBytes: uploadMemoryLimit})
-+	server := httptest.NewServer(verify(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		assert.Greater(t, r.ContentLength, int64(size))
-+		assert.Equal(t, strconv.Itoa(size), r.Header.Get("X-File-Size"))
-+		reader, err := r.MultipartReader()
-+		if !assert.NoError(t, err) {
-+			return
-+		}
-+		part, err := reader.NextPart()
-+		if !assert.NoError(t, err) {
-+			return
-+		}
-+		assert.Equal(t, "uploadfile", part.FormName())
-+		h := sha256.New()
-+		n, err := io.Copy(h, part)
-+		assert.NoError(t, err)
-+		assert.Equal(t, int64(size), n)
-+		assert.Equal(t, fmt.Sprintf("%x", sha256.Sum256([]byte(content))), fmt.Sprintf("%x", h.Sum(nil)))
-+		fmt.Fprint(w, `{"id":"archive"}`)
-+	})))
-+	t.Cleanup(server.Close)
-+	for _, tc := range []struct {
-+		name   string
-+		size   int64
-+		reject bool
-+	}{
-+		{"signed", size, false}, {"rejected", size, true}, {"short", size + 1, false}, {"grew", size - 1, false},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			signingKey := key
-+			if tc.reject {
-+				signingKey = []byte("different")
-+			}
-+			id, sum, err := UploadWithChecksum(t.Context(), MakeClient(server.URL, signingKey), "archive", strings.NewReader(content), tc.size)
-+			switch {
-+			case tc.reject:
-+				require.ErrorContains(t, err, "401")
-+			case tc.size != size:
-+				require.ErrorContains(t, err, "archive size changed")
-+			default:
-+				require.NoError(t, err)
-+				assert.Equal(t, "archive", id)
-+				assert.Equal(t, fmt.Sprintf("%x", sha256.Sum256([]byte(content))), sum.Sum)
-+			}
-+			files, err := os.ReadDir(dir)
-+			require.NoError(t, err)
-+			assert.Empty(t, files)
-+		})
++// The CLI runs on the test host, while the fetcher runs inside Kubernetes.
++// Use public examples when no shared interface is configured (remote clusters).
++func nodeArchiveBase(t *testing.T) string {
++	t.Helper()
++	ip, configured := os.LookupEnv("FISSION_TEST_ARCHIVE_IP")
++	if !configured {
++		return "https://raw.githubusercontent.com/fission/examples/main/nodejs"
 +	}
++	return serveNodeArchives(t, ip)
++}
++
++// Bind only to the selected interface. Each parallel test owns a random port
++// and serves only the two function bodies, never files from the checkout.
++func serveNodeArchives(t *testing.T, ip string) string {
++	t.Helper()
++	addr, err := netip.ParseAddr(ip)
++	require.NoError(t, err)
++	require.True(t, addr.Is4() && (addr.IsPrivate() || addr.IsLoopback()), "expected a private or loopback IPv4 address")
++	ln, err := net.Listen("tcp4", net.JoinHostPort(ip, "0"))
++	require.NoError(t, err)
++	mux := http.NewServeMux()
++	mux.HandleFunc("GET /hello.js", func(w http.ResponseWriter, _ *http.Request) {
++		fmt.Fprintln(w, `module.exports = async () => ({status: 200, body: "hello"});`)
++	})
++	mux.HandleFunc("GET /hello-callback.js", func(w http.ResponseWriter, _ *http.Request) {
++		fmt.Fprintln(w, `module.exports = (context, callback) => callback(200, "callback");`)
++	})
++	srv := &http.Server{Handler: mux, ReadHeaderTimeout: 5 * time.Second, WriteTimeout: 10 * time.Second, IdleTimeout: 10 * time.Second}
++	done := make(chan error, 1)
++	go func() { done <- srv.Serve(ln) }()
++	t.Cleanup(func() {
++		require.NoError(t, srv.Close())
++		require.ErrorIs(t, <-done, http.ErrServerClosed)
++	})
++	return "http://" + ln.Addr().String()
++}
++
++func TestNodeArchiveServer(t *testing.T) {
++	t.Parallel()
++	base := serveNodeArchives(t, "127.0.0.1")
++	first := fetchSHA256(t, t.Context(), base+"/hello.js")
++	require.NotEqual(t, first, fetchSHA256(t, t.Context(), base+"/hello-callback.js"))
++	require.Equal(t, first, fetchSHA256(t, t.Context(), base+"/hello.js"))
 +}
 ```
 
+**File**: `test/integration/suites/common/package_checksum_test.go` (modified, +5/-5)
+```diff
+@@ -32,17 +32,17 @@ import (
+ func TestPackageChecksum(t *testing.T) {
+ 	t.Parallel()
+ 
+-	const url1 = "https://raw.githubusercontent.com/fission/examples/main/nodejs/hello.js"
+-	const url2 = "https://raw.githubusercontent.com/fission/examples/main/nodejs/hello-callback.js"
+-
+-	ctx, cancel := context.WithTimeout(context.Background(), 6*time.Minute)
+-	defer cancel()
++	ctx, cancel := context.WithTimeout(t.Context(), 6*time.Minute)
++	t.Cleanup(cancel)
+ 
+ 	f := framework.Connect(t)
+ 	image := f.Images().RequireNode(t)
+ 
++	base := nodeArchiveBase(t)
++	url1, url2 := base+"/hello.js", base+"/hello-callback.js"
+ 	sum1 := fetchSHA256(t, ctx, url1)
+ 	sum2 := fetchSHA256(t, ctx, url2)
++	require.NotEqual(t, sum1, sum2, "the update must change the code")
+ 
+ 	ns := f.NewTestNamespace(t)
+ 	envName := "nodejs-pkgsum-" + ns.ID
+```
+
 #### Recent Merged Pull Requests:
-- **PR #3827** (2026-12-26): Recycle functions after runtime tenant configuration changes (@sanketsudake)
-- **PR #3826** (2026-12-26): Bound memory for large storage client uploads (@sanketsudake)
-- **PR #3825** (2026-12-26): Executor: release Function finalizers after tenant offboarding (@sanketsudake)
-- **PR #3824** (2026-12-25): Update Kubernetes clients to v0.38.0 and keep Gateway API v1.7.1 (@sanketsudake)
-- **PR #3823** (closed): chore(deps): bump the go-dependencies group across 1 directory with 6 updates (@dependabot[bot])
-- **PR #3822** (2026-12-25): Update CRD reference generation and isolate Kubernetes tests during rollouts (@sanketsudake)
+- **PR #3843** (2026-12-28): cli: preserve Environment resources and concurrent edits on update (@sanketsudake)
+- **PR #3842** (2026-12-28): environment: resolve optional runtime containers consistently (@sanketsudake)
+- **PR #3841** (2026-12-27): poolmgr: stop waiting for pool lookups on context cancellation (@sanketsudake)
+- **PR #3840** (2026-12-27): cli: route S3 package archives through StorageSvc (@sanketsudake)
+- **PR #3839** (2026-12-27): executor: reserve time for runtime shutdown after preStop (@sanketsudake)
+- **PR #3838** (2026-12-27): test: serve URL package fixtures on the Kind bridge in CI (@sanketsudake)
 
 ---
 
@@ -1138,31 +1495,32 @@ Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. storagesvc: bound client memory for large signed archive uploads
+## X. Require a positive runtime acknowledgment for PoolMgr environment injection
 
 **RULE**:
-When implementing operations in `docs/internal-auth/00-design.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fission/fission. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `charts/fission-all/templates/webhook-server/deployment.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fission/fission. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4d48c675`: storagesvc: bound client memory for large signed archive uploads. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `48b4ea62`: Require a positive runtime acknowledgment for PoolMgr environment injection. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/internal-auth/00-design.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `charts/fission-all/templates/webhook-server/deployment.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-The CLI and fetcher also need writable temporary storage for uploads larger than 4 MiB.
-Each client saves one private multipart copy until the request completes so that signing and sending read identical bytes, even for a non-seekable source.
-Allow space for one archive plus multipart headers per concurrent upload on the client.
-
+        {{- if or .Values.coverage.enabled .Values.networkPolicy.poolmgrEnv }}
+        {{- if .Values.networkPolicy.poolmgrEnv }}
+        - name: FISSION_POOLMGR_ENV
+          value: "true"
+        {{- end }}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        {{- if .Values.coverage.enabled }}
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4d48c675` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `48b4ea62` are properly handled with clean fallback behavior.

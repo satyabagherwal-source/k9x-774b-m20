@@ -22308,3 +22308,8 @@
 | `CYCLE-20261228-XJ5Y` | `2026-12-28T02:33:22.246Z` | `MohamedRejeb/compose-rich-editor` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16221` | Yes (`cab3971b...`) |
 | `CYCLE-20261228-LOIN` | `2026-12-28T02:52:08.927Z` | `autotrust/AutoTrust-Decider-Pro-35B-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-jev-35b-nvfp4-learnings.md` | Yes (`f1845e12...`) |
 | `CYCLE-20261228-LUIK` | `2026-12-28T02:52:16.700Z` | `meshtastic/Meshtastic-Android` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16222` | Yes (`b500dcab...`) |
+| `CYCLE-20261228-42P5` | `2026-12-28T03:06:27.113Z` | `LiquidAI/LFM2.5-24B-A2B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm2.5-24b-a2b-learnings.md` | Yes (`10d02cab...`) |
+| `CYCLE-20261228-45FH` | `2026-12-28T03:06:30.653Z` | `pola-rs/polars` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16223` | Yes (`4da2c944...`) |
+| `CYCLE-20261228-49IC` | `2026-12-28T03:06:35.940Z` | `thaw-app/Thaw` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16224` | Yes (`b7637bb2...`) |
+| `CYCLE-20261228-4BFK` | `2026-12-28T03:06:38.432Z` | `fission/fission` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16225` | Yes (`255e73a4...`) |
+| `CYCLE-20261228-4DL9` | `2026-12-28T03:06:41.229Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16226` | Yes (`ac7c6288...`) |

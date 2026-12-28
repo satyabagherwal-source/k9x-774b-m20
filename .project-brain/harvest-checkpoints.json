@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-28T02:52:16.719Z",
+  "last_updated": "2026-12-28T03:06:41.247Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2242,14 +2242,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-liquidai-lfm2-5-24b-a2b",
-      "content_hash": "db6de74865cc7a86192adc72d52a406f77dbc87eb6a1d9887e613d333489877f",
-      "verified_at": "2026-12-25T03:04:16.535Z",
+      "content_hash": "10d02cabb7a296e3aa4b4691fd05d45350e56ccc3dc25762dc56bc30e02e4d9d",
+      "verified_at": "2026-12-28T03:06:27.130Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T03:04:16.535Z"
+      "last_updated": "2026-12-28T03:06:27.130Z"
     },
     "fishaudio/drama-3": {
       "repository": "fishaudio/drama-3",
@@ -3546,14 +3546,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-fission-fission",
-      "content_hash": "c8b321964dee6e09ad8fe57918cc3b26f951ef7e4a18748ec205f92764f4d1c7",
-      "verified_at": "2026-12-26T16:45:52.965Z",
+      "content_hash": "255e73a4705b66a5b239684c9f7fdd7403f1c9ef2b3f83bc597749b4507fe23c",
+      "verified_at": "2026-12-28T03:06:38.451Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T16:45:52.965Z"
+      "last_updated": "2026-12-28T03:06:38.451Z"
     },
     "smallstep/cli": {
       "repository": "smallstep/cli",
@@ -4416,14 +4416,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-freenet-freenet-core",
-      "content_hash": "2d60aef914f384bc5b706f21a6ee6299331c9786fea54ad86a271a9de8ffe007",
-      "verified_at": "2026-12-27T19:11:37.388Z",
+      "content_hash": "ac7c628838dc43971fc703e182bc10edbbc76f0a6c2600b2c07ebb68c4a62065",
+      "verified_at": "2026-12-28T03:06:41.246Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T19:11:37.388Z"
+      "last_updated": "2026-12-28T03:06:41.246Z"
     },
     "vearch/vearch": {
       "repository": "vearch/vearch",
@@ -11661,14 +11661,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pola-rs-polars",
-      "content_hash": "8780280777f42aaa9c0b99c9791534ed730bdff02e281bfcf28fbcf9e60d5c24",
-      "verified_at": "2026-12-25T04:42:50.879Z",
+      "content_hash": "4da2c944032681f3d502700fe1c92c44ef55d60498b4dc3eef5db8d54e541e61",
+      "verified_at": "2026-12-28T03:06:30.672Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T04:42:50.879Z"
+      "last_updated": "2026-12-28T03:06:30.672Z"
     },
     "mrkai77/Loop": {
       "repository": "mrkai77/Loop",
@@ -11781,14 +11781,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-thaw-app-thaw",
-      "content_hash": "6a8c4f2bdc7adaace235f2a7ca7b5d0835c431e7d281c6c99c52ca9bdae6d753",
-      "verified_at": "2026-12-25T03:16:12.004Z",
+      "content_hash": "b7637bb259bf10646dc0656b8ba12e6e022b3965f9e68577cb7be631b48da057",
+      "verified_at": "2026-12-28T03:06:35.956Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T03:16:12.004Z"
+      "last_updated": "2026-12-28T03:06:35.956Z"
     },
     "rtk-ai/rtk": {
       "repository": "rtk-ai/rtk",

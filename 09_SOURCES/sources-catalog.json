@@ -1445,8 +1445,8 @@
     "sourceUrl": "https://huggingface.co/LiquidAI/LFM2.5-24B-A2B",
     "sourceVersion": "hf-liquidai-lfm2.5-24b-a2b",
     "license": "Open-Source",
-    "contentHash": "db6de74865cc7a86192adc72d52a406f77dbc87eb6a1d9887e613d333489877f",
-    "lastHarvestedAt": "2026-12-25T03:04:16.521Z",
+    "contentHash": "10d02cabb7a296e3aa4b4691fd05d45350e56ccc3dc25762dc56bc30e02e4d9d",
+    "lastHarvestedAt": "2026-12-28T03:06:27.119Z",
     "learningId": "learn-huggingface-liquidai-lfm2-5-24b-a2b"
   },
   "hf-fishaudio-drama-3": {
@@ -2273,10 +2273,10 @@
     "repository": "fission/fission",
     "platform": "github",
     "sourceUrl": "https://github.com/fission/fission",
-    "sourceVersion": "0e712d5c",
+    "sourceVersion": "1099349a",
     "license": "Apache-2.0",
-    "contentHash": "c8b321964dee6e09ad8fe57918cc3b26f951ef7e4a18748ec205f92764f4d1c7",
-    "lastHarvestedAt": "2026-12-26T16:45:52.954Z",
+    "contentHash": "255e73a4705b66a5b239684c9f7fdd7403f1c9ef2b3f83bc597749b4507fe23c",
+    "lastHarvestedAt": "2026-12-28T03:06:38.438Z",
     "learningId": "learn-github-fission-fission"
   },
   "smallstep-cli": {
@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "208018ab",
+    "sourceVersion": "f104c1df",
     "license": "NOASSERTION",
-    "contentHash": "2d60aef914f384bc5b706f21a6ee6299331c9786fea54ad86a271a9de8ffe007",
-    "lastHarvestedAt": "2026-12-27T19:11:37.377Z",
+    "contentHash": "ac7c628838dc43971fc703e182bc10edbbc76f0a6c2600b2c07ebb68c4a62065",
+    "lastHarvestedAt": "2026-12-28T03:06:41.235Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -7743,10 +7743,10 @@
     "repository": "pola-rs/polars",
     "platform": "github",
     "sourceUrl": "https://github.com/pola-rs/polars",
-    "sourceVersion": "09801af6",
+    "sourceVersion": "ec8d29d1",
     "license": "MIT",
-    "contentHash": "8780280777f42aaa9c0b99c9791534ed730bdff02e281bfcf28fbcf9e60d5c24",
-    "lastHarvestedAt": "2026-12-25T04:42:50.868Z",
+    "contentHash": "4da2c944032681f3d502700fe1c92c44ef55d60498b4dc3eef5db8d54e541e61",
+    "lastHarvestedAt": "2026-12-28T03:06:30.661Z",
     "learningId": "learn-github-pola-rs-polars"
   },
   "mrkai77-loop": {
@@ -7833,10 +7833,10 @@
     "repository": "thaw-app/Thaw",
     "platform": "github",
     "sourceUrl": "https://github.com/thaw-app/Thaw",
-    "sourceVersion": "b36142bf",
+    "sourceVersion": "5b0a3cbe",
     "license": "GPL-3.0",
-    "contentHash": "6a8c4f2bdc7adaace235f2a7ca7b5d0835c431e7d281c6c99c52ca9bdae6d753",
-    "lastHarvestedAt": "2026-12-25T03:16:11.996Z",
+    "contentHash": "b7637bb259bf10646dc0656b8ba12e6e022b3965f9e68577cb7be631b48da057",
+    "lastHarvestedAt": "2026-12-28T03:06:35.945Z",
     "learningId": "learn-github-thaw-app-thaw"
   },
   "rtk-ai-rtk": {

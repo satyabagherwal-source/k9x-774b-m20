@@ -4,24 +4,24 @@
 {
   "source_repository": "pola-rs/polars",
   "source_url": "https://github.com/pola-rs/polars",
-  "source_version": "09801af6",
+  "source_version": "ec8d29d1",
   "license": "MIT",
-  "timestamp": "2026-12-25T04:42:51.301Z",
+  "timestamp": "2026-12-28T03:06:31.137Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-pola-rs-polars",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [pola-rs/polars](https://github.com/pola-rs/polars) (Revision: `09801af6`).  
-> **License**: MIT | **Timestamp**: `2026-12-25T04:42:51.301Z`  
+> **Provenance**: Harvested from [pola-rs/polars](https://github.com/pola-rs/polars) (Revision: `ec8d29d1`).  
+> **License**: MIT | **Timestamp**: `2026-12-28T03:06:31.137Z`  
 > **Learning ID**: `learn-github-pola-rs-polars`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 71%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from pola-rs/polars:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pola-rs-polars-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pola-rs/polars](https://github.com/pola-rs/polars))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T04:42:48.612Z  
+> **Harvest Timestamp**: 2026-12-28T03:06:28.544Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Extremely fast Query Engine for DataFrames, written in Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 40897 stars
+- **Stars / Engagement**: 40933 stars
 
 ---
 
@@ -1732,408 +1732,822 @@ pub fn check_same_len(lhs: &dyn Array, rhs: &dyn Array) -> PolarsResult<()> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ae8db3fc` (2026-12-24)
-**Commit Message**: fix: Prevent deadlock when using a LazyFrame while another thread plans it (#31821)
+### Incident Patch 1: `d39290f0` (2026-12-26)
+**Commit Message**: fix: Various fixes to parallel hashmap (#31841)
 
-**File**: `crates/polars-python/src/lazyframe/general.rs` (modified, +16/-7)
+**File**: `crates/polars-utils/src/parma/raw/mod.rs` (modified, +116/-88)
 ```diff
-@@ -581,19 +581,23 @@ impl PyLazyFrame {
+@@ -1,6 +1,6 @@
+ use std::alloc::Layout;
+ use std::marker::PhantomData;
+-use std::mem::MaybeUninit;
++use std::mem::{DropGuard, MaybeUninit};
+ use std::ptr::without_provenance_mut;
+ use std::sync::atomic::{AtomicPtr, AtomicUsize, Ordering};
+ use std::sync::{Condvar, Mutex, MutexGuard, RwLock};
+@@ -161,17 +161,17 @@ impl<K: ?Sized, V> AllocHeader<K, V> {
+ 
+ // A pointer to an entry in the table must be in one of three states:
+ //     0               = unclaimed entry
+-//     p               = claimed entry
+-//     usize::MAX      = claimed entry, now deleted
++//     p               = claimed entry, possibly deleted (see DELETE_BIT)
++//     usize::MAX      = claimed entry, now removed
+ // The only valid transitions are those which move down the above list.
+ const UNCLAIMED: usize = 0;
+ const DELETED: usize = usize::MAX;
+ 
+ // The state field inside an entry is determined by the bottom three bits.
+-// If the DELETE_BIT is set then the entry is considered to be deleted and the
+-// upper bits contain the next pointer in the freelist. For this reason entries
+-// have to be aligned to at least 8 bytes. Otherwise, the top bits contain
+-// the hash.
++// If the DELETE_BIT is set then the entry is considered to be deleted and, once
++// it is in the freelist, the upper bits contain the next pointer. For this
++// reason entries have to be aligned to at least 8 bytes. Otherwise, the top bits
++// contain the hash.
+ const INIT_BIT: usize = 0b001;
+ const WAIT_BIT: usize = 0b010;
+ const DELETE_BIT: usize = 0b100;
+@@ -218,10 +218,11 @@ impl<K: Key + ?Sized, V> EntryHeader<K, V> {
+             if p.is_null() {
+                 std::alloc::handle_alloc_error(layout);
+             }
++            let p = DropGuard::new(p, |p| std::alloc::dealloc(p.cast(), layout));
+             let state = without_provenance_mut(hash & !(INIT_BIT | WAIT_BIT | DELETE_BIT));
+-            Self::state_ptr(p).write(AtomicPtr::new(state));
+-            key.init(Self::key_ptr(p));
+-            p
++            Self::state_ptr(*p).write(AtomicPtr::new(state));
++            key.init(Self::key_ptr(*p));
++            DropGuard::dismiss(p)
+         }
      }
  
-     fn describe_plan(&self, py: Python) -> PyResult<String> {
--        py.enter_polars(|| self.ldf.read().describe_plan())
-+        let ldf = self.ldf.read().clone();
-+        py.enter_polars(|| ldf.describe_plan())
-     }
+@@ -377,6 +378,11 @@ impl<K: Key + ?Sized, V> RawTable<K, V> {
+                     if state.addr() & DELETE_BIT == 0 {
+                         Self::insert_uniq_entry_exclusive(alloc, state.addr(), entry_ptr);
+                         entries_reinserted += 1;
++                    } else {
++                        // Left behind by a failed insert.
++                        let old_head = self.freelist_head.swap(entry_ptr, Ordering::AcqRel);
++                        (*EntryHeader::state_ptr(entry_ptr))
++                            .store(old_head.map_addr(|a| a | DELETE_BIT), Ordering::Release);
+                     }
+                 }
+             }
+@@ -400,7 +406,6 @@ impl<K: Key + ?Sized, V> RawTable<K, V> {
+         &self,
+         hash: usize,
+         header: &AllocHeader<K, V>,
+-        entry: &AtomicPtr<EntryHeader<K, V>>,
+         new_entry_ptr: *mut EntryHeader<K, V>,
+         val_f: impl FnOnce(&K) -> Result<V, E>,
+     ) -> Result<*mut EntryHeader<K, V>, E> {
+@@ -414,9 +419,9 @@ impl<K: Key + ?Sized, V> RawTable<K, V> {
+             let state = &*EntryHeader::state_ptr(new_entry_ptr);
+             let old_state;
+             if !matches!(r, Ok(Ok(_))) {
+-                let old_head = self.freelist_head.swap(new_entry_ptr, Ordering::AcqRel);
+-                old_state = state.swap(old_head.map_addr(|a| a | DELETE_BIT), Ordering::Release);
+-                entry.store(without_provenance_mut(DELETED), Ordering::Relaxed);
++                // The entry may have been rehashed into a newer table meanwhile, so leave it for
++                // the next rehash to move to the freelist, or for `drop` to free.
++                old_state = state.swap(without_provenance_mut(DELETE_BIT), Ordering::Release);
+                 header.num_deletions.fetch_add(1, Ordering::Release);
+             } else {
+                 old_state = state.swap(
+@@ -494,97 +499,114 @@ impl<K: Key + ?Sized, V> RawTable<K, V> {
  
-     fn describe_optimized_plan(&self, py: Python) -> PyResult<String> {
--        py.enter_polars(|| self.ldf.read().describe_optimized_plan())
-+        let ldf = self.ldf.read().clone();
-+        py.enter_polars(|| ldf.describe_optimized_plan())
-     }
- 
-     fn describe_plan_tree(&self, py: Python) -> PyResult<String> {
--        py.enter_polars(|| self.ldf.read().describe_plan_tree())
-+        let ldf = self.ldf.read().clone();
-+        py.enter_polars(|| ldf.describe_plan_tree())
-     }
- 
-     fn describe_optimized_plan_tree(&self, py: Python) -> PyResult<String> {
--        py.enter_polars(|| self.ldf.read().describe_optimized_plan_tree())
-+        let ldf = self.ldf.read().clone();
-+        py.enter_polars(|| ldf.describe_optimized_plan_tree())
-     }
- 
-     /// Optimize and return retained `(source index, row group count)` pairs for tests,
-@@ -630,12 +634,14 @@ impl PyLazyFrame {
-     }
- 
-     fn to_dot(&self, py: Python<'_>, optimized: bool) -> PyResult<String> {
--        py.enter_polars(|| self.ldf.read().to_dot(optimized))
-+        let ldf = self.ldf.read().clone();
-+        py.enter_polars(|| ldf.to_dot(optimized))
-     }
- 
-     #[cfg(feature = "streaming")]
-     fn to_dot_streaming_phys(&self, py: Python, optimized: bool) -> PyResult<String> {
--        py.enter_polars(|| self.ldf.read().to_dot_streaming_phys(optimized))
-+        let ldf = self.ldf.read().clone();
-+        py.enter_polars(|| ldf.to_dot_streaming_phys(optimized))
-     }
- 
-     fn sort(
-@@ -1642,7 +1648,10 @@ impl PyLazyFrame {
-     }
- 
-     fn collect_schema<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
--        let schema = py.enter_polars(|| self.ldf.write().collect_schema())?;
-+        // Planning can call into Python, so don't hold the lock while waiting for the GIL.
-+        let mut ldf = self.ldf.read().clone();
-+        let schema = py.enter_polars(|| ldf.collect_schema())?;
-+        *self.ldf.write() = ldf;
- 
-         let schema_dict = PyDict::new(py);
-         schema.iter_fields().for_each(|fld| {
+     fn try_find_or_insert_impl<E>(
+         &self,
+-        orig_probe_alloc: *mut AllocHeader<K, V>,
++        mut orig_probe_alloc: *mut AllocHeader<K, V>,
+         mut prober: Prober,
+         hash: usize,
+         key: &K,
+         val_f: impl FnOnce(&K) -> Result<V, E>,
+         mut eq: impl FnMut(&K) -> bool,
+     ) -> Result<*mut EntryHeader<K, V>, E> {
+         unsafe {
+-            let new_entry_ptr = EntryHeader::<K, V>::new(hash, key);
+-
+-            let alloc = self.start_insert_attempt();
+-            if alloc != orig_probe_alloc {
+-                prober = Prober::new(hash);
+-            }
+-
+-            let header = &*alloc;
+-            let tags = header.tags(alloc);
+-            let entries = header.entries(alloc);
+-            let group_mask = TagGroup::idx_mask(header.num_entries);
+-            let mut needle = TagGroup::all_occupied(hash);
++            let new_entry = DropGuard::new(Entry
 ```
 
-**File**: `crates/polars-python/src/lazyframe/serde.rs` (modified, +4/-10)
+**File**: `crates/polars-utils/src/parma/raw/probe.rs` (modified, +3/-1)
 ```diff
-@@ -15,24 +15,18 @@ impl PyLazyFrame {
-     fn serialize_binary(&self, py: Python<'_>, py_f: Py<PyAny>) -> PyResult<()> {
-         let file = get_file_like(py_f, true)?;
-         let writer = BufWriter::new(file);
--        py.enter_polars(|| {
--            self.ldf
--                .read()
--                .logical_plan
--                .serialize_versioned(writer, Default::default())
--        })
-+        let plan = self.ldf.read().logical_plan.clone();
-+        py.enter_polars(|| plan.serialize_versioned(writer, Default::default()))
+@@ -81,7 +81,9 @@ impl TagGroup {
+     pub fn matches(&mut self, other: &mut TagGroup) -> TagMatches {
+         let self_tags = *self.0.get_mut();
+         let other_tags = *other.0.get_mut();
+-        TagMatches(((self_tags ^ other_tags).wrapping_sub(repeat(1))) & !self_tags & repeat(0x80))
++        // Masking out the top bits prevents borrows between tags, which would give false matches.
++        let diff = (self_tags ^ other_tags) & repeat(0x7f);
++        TagMatches((repeat(0x80) - diff) & !self_tags & repeat(0x80))
      }
+ }
  
-     /// Serialize into a JSON string.
-     #[cfg(feature = "json")]
-     fn serialize_json(&self, py: Python<'_>, py_f: Py<PyAny>) -> PyResult<()> {
-         let file = get_file_like(py_f, true)?;
-         let mut writer = BufWriter::new(file);
-+        let plan = self.ldf.read().logical_plan.clone();
-         py.enter_polars(|| {
--            self.ldf
--                .read()
--                .logical_plan
--                .serialize_json_into(&mut writer)
-+            plan.serialize_json_into(&mut writer)
-                 .map_err(|err| ComputeError::new_err(err.to_string()))
+```
+
+---
+
+### Incident Patch 2: `dd451077` (2026-12-25)
+**Commit Message**: fix: Keep the list of a SQL UNNEST join readable by its qualified name (#31836)
+
+**File**: `crates/polars-sql/src/binder.rs` (modified, +1/-1)
+```diff
+@@ -60,7 +60,7 @@ use crate::{SQLContext, dyn_visit};
+ 
+ /// `name` with a part that is random for each process, so that a statement can't have the same
+ /// name.
+-fn internal_name(name: &str) -> String {
++pub(crate) fn internal_name(name: &str) -> String {
+     static TOKEN: LazyLock<u64> = LazyLock::new(|| RandomState::new().hash_one(0));
+     format!("{name}_{:016x}", *TOKEN)
+ }
+```
+
+**File**: `crates/polars-sql/src/context.rs` (modified, +112/-43)
+```diff
+@@ -1,7 +1,7 @@
+ use std::borrow::Cow;
+ use std::ops::{ControlFlow, Deref};
+ use std::sync::atomic::{AtomicU64, Ordering};
+-use std::sync::{Arc, Mutex, OnceLock, RwLock};
++use std::sync::{Arc, LazyLock, Mutex, OnceLock, RwLock};
+ 
+ use chrono::{NaiveDateTime, SubsecRound};
+ use polars_core::prelude::*;
+@@ -47,7 +47,7 @@ use crate::action::{
+     AddRows, CatalogAction, Change, ContextChange, ContextEdit, SqlAction, TableContents,
+     TableEdit, Target,
+ };
+-use crate::binder::{is_outer_name, join_suffix};
++use crate::binder::{internal_name, is_outer_name, join_suffix};
+ use crate::catalog::{
+     CallArg, CallParts, CatalogAlter, CatalogNamespace, CatalogRead, CatalogRegistry,
+     CatalogSpellings, CatalogStatement, CatalogTable, CurrentCatalog, MergeClausePlan, MergePlan,
+@@ -3509,9 +3509,13 @@ impl SQLContext {
+ 
+     /// Process UNNEST as a lateral operation when it contains column references
+     /// (handles `CROSS JOIN UNNEST(col) AS name` by exploding the referenced col).
++    ///
++    /// The values take the place of the list for `*` and unqualified names; `left_relations`
++    /// read their list under a hidden name.
+     fn process_unnest_lateral(
+-        &self,
+-        lf: LazyFrame,
++        &mut self,
++        mut lf: LazyFrame,
++        left_relations: &[String],
+         alias: &Option<TableAlias>,
+         array_exprs: &[SQLExpr],
+         with_offset: bool,
+@@ -3522,18 +3526,25 @@ impl SQLContext {
+             .ok_or_else(|| polars_err!(SQLSyntax: "UNNEST table must have an alias"))?;
+         polars_ensure!(!with_offset, SQLInterface: "UNNEST tables do not support WITH OFFSET; use WITH ORDINALITY");
+ 
+-        let (mut explode_cols, mut rename_from, mut rename_to) = (
+-            Vec::with_capacity(array_exprs.len()),
+-            Vec::with_capacity(array_exprs.len()),
+-            Vec::with_capacity(array_exprs.len()),
+-        );
+-        let is_single_col = array_exprs.len() == 1;
+-
++        let item_name = alias.name.value.as_str();
++        let schema = self.get_frame_schema(&mut lf)?;
++        // The columns of `lf` to explode, and the names of their values.
++        let mut lists: Vec<PlSmallStr> = Vec::with_capacity(array_exprs.len() + 1);
++        let mut names: Vec<PlSmallStr> = Vec::with_capacity(array_exprs.len() + 1);
++        let mut new_columns = Vec::new();
+         for (i, arr_expr) in array_exprs.iter().enumerate() {
+-            let col_name = match arr_expr {
+-                SQLExpr::Identifier(ident) => PlSmallStr::from_str(&ident.value),
++            let (mut list, name) = match arr_expr {
++                SQLExpr::Identifier(ident) => (PlSmallStr::from_str(&ident.value), &ident.value),
+                 SQLExpr::CompoundIdentifier(parts) => {
+-                    PlSmallStr::from_str(&parts.last().unwrap().value)
++                    let exprs = resolve_compound_identifier(self, parts, Some(&schema))?;
++                    match exprs.as_slice() {
++                        [expr] if let Expr::Column(list) = strip_outer_alias(expr) => {
++                            (list, &parts.last().unwrap().value)
++                        },
++                        _ => polars_bail!(
++                            SQLInterface: "CROSS JOIN UNNEST of a struct field is not supported, found `{}`", arr_expr
++                        ),
++                    }
+                 },
+                 SQLExpr::Array(_) => polars_bail!(
+                     SQLInterface: "CROSS JOIN UNNEST with both literal arrays and column references is not supported"
+@@ -3543,54 +3554,104 @@ impl SQLContext {
+                 ),
+             };
+             // alias: column name from "AS t(col)", or table alias
+-            if let Some(name) = alias
++            let name = alias
+                 .columns
+                 .get(i)
+                 .map(|c| c.name.value.as_str())
+-                .or_else(|| is_single_col.then_some(alias.name.value.as_str()))
+-                .filter(|name| !name.is_empty() && *name != col_name.as_str())
+-            {
+-                rename_from.push(col_name.clone());
+-                rename_to.push(PlSmallStr::from_str(name));
++                .or_else(|| (array_exprs.len() == 1).then_some(item_name))
++                .filter(|name| !name.is_empty())
++                .unwrap_or(name);
++            // Each value needs its own column to explode.
++            if lists.contains(&list) {
++                let repeated = unique_column_name();
++                new_columns.push(col(list).alias(repeated.clone()));
++                list = repeated;
++            }
++            lists.push(list);
++            names.push(PlSmallStr::from_str(name));
++        }
++
++        for list in &lists {
++            let mut hidden = None;
++            for relation in left_relations {
++                let Some(mut relation_lf) = self.get_relation_frame(relation)? else {
++                    continue;
++                };
++                for column in self.get_frame_schema(&mut relation_lf)?.iter_
+```
+
+**File**: `crates/polars-sql/src/functions.rs` (modified, +3/-3)
+```diff
+@@ -38,7 +38,7 @@ use sqlparser::ast::{
+ };
+ use sqlparser::tokenizer::Span;
+ 
+-use crate::context::{is_correlated_result_col, is_using_left_key};
++use crate::context::{is_correlated_result_col, is_hidden_from_column};
+ use crate::datetime_template::{ParseFormat, format_with_template, parse_format};
+ use crate::group_context::{
+     ValueOverNoRows, has_marked_aggregate, is_marked_aggregate, mark_aggregate,
+@@ -2637,7 +2637,7 @@ impl SQLFunctionVisitor<'_> {
+                                 .iter_names()
+                                 .filter(|name| {
+                                     rx.is_match(name)
+-                                        && !is_using_left_key(name)
++                                        && !is_hidden_from_column(name)
+                                         && !is_correlated_result_col(name)
+                                 })
+                                 .cloned()
+@@ -2656,7 +2656,7 @@ impl SQLFunctionVisitor<'_> {
+                         let hidden: Vec<PlSmallStr> = active_schema
+                             .iter()
+                             .flat_map(|schema| schema.iter_names())
+-                            .filter(|name| is_using_left_key(name) || is_correlated_result_col(name))
++                            .filter(|name| is_hidden_from_column(name) || is_correlated_result_col(name))
+                             .cloned()
+                             .collect();
+                         Ok(match hidden.is_empty() {
+```
+
+**File**: `crates/polars-sql/src/sql_visitors.rs` (modified, +4/-3)
+```diff
+@@ -14,7 +14,7 @@ use sqlparser::ast::{
+ use sqlparser::keywords::ALL_KEYWORDS;
+ 
+ use crate::catalog::CatalogSpellings;
+-use crate::context::{RelationName, is_using_left_key, match_qualifier, object_name_to_string};
++use crate::context::{RelationName, is_hidden_from_column, match_qualifier, object_name_to_string};
+ use crate::dyn_visit::{self, visit_expressions};
+ use crate::subquery::is_correlated_subquery;
+ use crate::subquery_pull_up::expr_subquery;
+@@ -277,8 +277,9 @@ pub(crate) fn check_ambiguous_column(
+     let mut tables: Vec<_> = joined_aliases
+         .iter()
+         .filter(|(t, cols)| {
+-            // A hidden USING key is the relation's own column.
+-            cols.get(col).is_some_and(|name| !is_using_left_key(name))
++            // A hidden column is the relation's own.
++            cols.get(col)
++                .is_some_and(|name| !is_hidden_from_column(name))
+                 && !using_cols.iter().any(|(ut, uc)| ut == *t && uc == col)
          })
-     }
+         .map(|(t, _)| t.as_str())
 ```
 
-**File**: `crates/polars-python/src/lazyframe/visit.rs` (modified, +2/-4)
+**File**: `crates/polars-sql/src/subquery_outer_select.rs` (modified, +3/-2)
 ```diff
-@@ -239,10 +239,8 @@ impl PyLazyFrame {
-         let mut expr_arena = Arena::with_capacity(16);
-         // The visitor serves the GPU engine (cudf-polars), so optimize for it: e.g. without
-         // struct-field pruning, as it ignores the field selection of scans.
--        let root = self
--            .ldf
--            .read()
--            .clone()
-+        let ldf = self.ldf.read().clone();
-+        let root = ldf
-             .with_gpu(true)
-             .optimize(&mut lp_arena, &mut expr_arena)
-             .map_err(PyPolarsErr::from)?;
+@@ -33,7 +33,8 @@ use sqlparser::ast::{
+ 
+ use crate::SQLContext;
+ use crate::context::{
+-    RelationName, combine_conditions, is_correlated_result_col, is_using_left_key, match_qualifier,
++    RelationName, combine_conditions, is_correlated_result_col, is_hidden_from_column,
++    match_qualifier,
+ };
+ use crate::dyn_visit::{self, visit_expressions};
+ use crate::functions::PolarsSQLFunctions;
+@@ -373,7 +374,7 @@ impl SQLContext {
+         let wildcard_items: Vec<(&str, SQLExpr)> = if is_wildcard {
+             schema
+                 .iter_names()
+-                .filter(|name| !is_correlated_result_col(name) && !is_using_left_key(name))
++                .filter(|name| !is_correlated_result_col(name) && !is_hidden_from_column(name))
+                 .map(|name| {
+                     (
+                         name.as_str(),
+```
+
+**File**: `py-polars/tests/unit/sql/test_unnest.py` (modified, +114/-1)
+```diff
+@@ -1,14 +1,18 @@
+ from __future__ import annotations
+ 
+ from decimal import Decimal as D
++from typing import TYPE_CHECKING, Any
+ 
+ import pytest
+ 
+ import polars as pl
+-from polars.exceptions import SQLInterfaceError, SQLSyntaxError
++from polars.exceptions import DuplicateError, SQLInterfaceError, SQLSyntaxError
+ from polars.testing import assert_frame_equal
+ from tests.unit.sql.asserts import assert_sql_matches
+ 
++if TYPE_CHECKING:
++    from polars._typing import EngineType
++
+ # ---------------------------------------------------------------------------------
+ # NOTE: 'UNNEST' is available as both a table function and a select-level function
+ # ---------------------------------------------------------------------------------
+@@ -230,3 +234,112 @@ def test_unnest_with_ordinality() -> None:
+     assert df.sql(query).rows() == [(1, 1), (2, 2)]
+     with pytest.raises(SQLInterfaceError, match="is a column already"):
+         df.sql("SELECT * FROM self CROSS JOIN UNNEST(xs) WITH ORDINALITY AS u(x)")
++
++
++@pytest.mark.parametrize(
++    ("query", "expected"),
++    [
++        (
++            "SELECT COUNT(DISTINCT k.a) FROM t k CROSS JOIN UNNEST(k.a) AS u(a)",
++            [(2,)],
++        ),
++        (
++            "SELECT k.a, u.a FROM t k CROSS JOIN UNNEST(k.a) AS u(a)",
++            [([1, 2], 1), ([1, 2], 2), ([2, 3], 2), ([2, 3], 3)],
++        ),
++        (
++            "SELECT k.a, u.x FROM t k CROSS JOIN UNNEST(k.a) AS u(x) WHERE u.x = k.id",
++            [([1, 2], 1), ([2, 3], 2)],
++        ),
++        (
++            "SELECT k.* FROM t k CROSS JOIN UNNEST(k.a) AS u(a) WHERE a = 1",
++            [(1, [1, 2], [7])],
++        ),
++        (
++            "SELECT k.a, SUM(u.a) FROM t k CROSS JOIN UNNEST(k.a) AS u(a) GROUP BY k.a",
++            [([1, 2], 3), ([2, 3], 5)],
++        ),
++        # A name that another column has.
++        (
++            "SELECT k.id, u.id FROM t k CROSS JOIN UNNEST(k.a) AS u(id)",
++            [(1, 1), (1, 2), (2, 2), (2, 3)],
++        ),
++        # The same list twice, and the list of another relation.
++        (
++            """
++            SELECT k.a, u.a, w.a FROM t k CROSS JOIN UNNEST(k.a) AS u(a)
++            CROSS JOIN UNNEST(k.a) AS w(a) WHERE u.a < w.a
++            """,
++            [([1, 2], 1, 2), ([2, 3], 2, 3)],
++        ),
++        (
++            """
++            SELECT k.a, p.a, u.a FROM t k JOIN p ON k.id = p.id
++            CROSS JOIN UNNEST(p.a) AS u(a)
++            """,
++            [([1, 2], [4], 4), ([2, 3], [5, 6], 5), ([2, 3], [5, 6], 6)],
++        ),
++        (
++            "SELECT k.a, p.a, u.a FROM t k JOIN p USING (id) CROSS JOIN UNNEST(k.b) AS u(a)",
++            [([1, 2], [4], 7), ([2, 3], [5, 6], 8)],
++        ),
++        # The same list twice in one UNNEST.
++        (
++            "SELECT u.id, u.x, k.a FROM t k CROSS JOIN UNNEST(k.a, k.a) AS u(id, x)",
++            [(1, 1, [1, 2]), (2, 2, [1, 2]), (2, 2, [2, 3]), (3, 3, [2, 3])],
++        ),
++        (
++            """
++            SELECT x, y, z, n FROM t k
++            CROSS JOIN UNNEST(a, k.a, a) WITH ORDINALITY AS u(x, y, z, n)
++            """,
++            [(1, 1, 1, 1), (2, 2, 2, 1), (2, 2, 2, 2), (3, 3, 3, 2)],
++        ),
++        # Read by a subquery.
++        (
++            """
++            SELECT k.id, (SELECT COUNT(*) FROM p WHERE p.id = u.a) AS n,
++                   (SELECT COUNT(*) FROM t j WHERE j.a = k.a) AS m
++            FROM t k CROSS JOIN UNNEST(k.a) AS u(a)
++            """,
++            [(1, 1, 1), (1, 1, 1), (2, 0, 1), (2, 1, 1)],
++        ),
++    ],
++)
++@pytest.mark.parametrize("engine", ["in-memory", "streaming"])
++def test_unnest_qualified_columns(
++    query: str, expected: list[tuple[Any, ...]], engine: EngineType
++) -> None:
++    frames = {
++        "t": pl.LazyFrame({"id": [1, 2], "a": [[1, 2], [2, 3]], "b": [[7], [8]]}),
++        "p": pl.LazyFrame({"id": [1, 2], "a": [[4], [5, 6]]}),
++    }
++    result = pl.SQLContext(frames).execute(query).collect(engine=engine)
++    assert sorted(result.rows()) == expected
++
++
++def test_unnest_wildcard_and_struct_items() -> None:
++    df = pl.DataFrame({"id": [1], "s": [[{"k": 5}, {"k": 6}]]})
++    # The values take the place of the list in `*`.
++    res = df.sql("SELECT * FROM self CROSS JOIN UNNEST(self.s) AS s ORDER BY s.k")
++    assert res.rows() == [(1, {"k": 5}), (1, {"k": 6})]
++    res = df.sql("SELECT self.s, s.k FROM self CROSS JOIN UNNEST(self.s) AS s")
++    assert sorted(res["k"]) == [5, 6]
++    assert res["s"].to_list() == [[{"k": 5}, {"k": 6}]] * 2
++
++
++def test_unnest_repeated_list_without_column_names() -> None:
++    df = pl.DataFrame({"a": [[1, 2]]})
++    with pytest.raises(DuplicateError, match="column 'a' is duplicate"):
++        df.sql("SELECT * FROM self CROSS JOIN UNNEST(self.a, self.a) AS u")
++
++
++def test_wildcard_keeps_columns_named_like_hidden_ones() -> None:
++    df = pl.DataFrame({"__POLARS_HIDDEN_FROM_id": [7], "b": [8]})
++    assert df.sql("SELECT * FROM self").rows() == [(7, 8)]
++
++
++def test_unnest_ambi
 ```
 
 ---
 
-### Incident Patch 2: `5b8a09ba` (2026-12-24)
-**Commit Message**: fix: Cancel all tasks in TaskScope when a task destructor panics (#31822)
+### Incident Patch 3: `b10989c6` (2026-12-25)
+**Commit Message**: fix: Read NULL for the omitted keys of grouping sets in correlated SQL subqueries (#31835)
 
-**File**: `crates/polars-async/src/executor/mod.rs` (modified, +7/-4)
+**File**: `crates/polars-sql/src/context.rs` (modified, +25/-8)
 ```diff
-@@ -480,10 +480,13 @@ pub struct TaskScope<'scope, 'env: 'scope> {
- impl<'scope> TaskScope<'scope, '_> {
-     // Not Drop because that extends lifetimes.
-     fn destroy(&self) {
--        // Make sure all tasks are cancelled.
--        for (_, t) in self.cancel_handles.lock().drain() {
--            t.cancel();
--        }
-+        // Make sure all tasks are cancelled. If cancelling one panics the guard cancels
-+        // the rest while unwinding, where another panic aborts the process.
-+        let mut cancel_handles = self.cancel_handles.lock();
-+        let mut remaining = DropGuard::new(cancel_handles.drain(), |remaining| {
-+            remaining.for_each(|(_, t)| t.cancel())
-+        });
-+        remaining.by_ref().for_each(|(_, t)| t.cancel());
-     }
+@@ -6568,6 +6568,7 @@ impl SQLContext {
+                 &query.order_by,
+                 grouping.as_ref(),
+                 &subquery_names,
++                &bindings,
+             )?;
+             // The remaining clauses run on the aggregated frame.
+             self.group_scope.mark_whole_frame_windows = false;
+@@ -9254,6 +9255,7 @@ impl SQLContext {
+         order_by: &Option<OrderBy>,
+         grouping: Option<&GroupingSets>,
+         subquery_names: &PlHashSet<PlSmallStr>,
++        bindings: &SubqueryBindings,
+     ) -> PolarsResult<(LazyFrame, Vec<PlSmallStr>, OutputAliases, Option<OrderBy>)> {
+         // Ordinary grouping stores each computed key in a hidden column. The other
+         // expressions read that column, as the key's output name can be taken by
+@@ -9344,9 +9346,14 @@ impl SQLContext {
+             projections
+         };
  
-     fn clear_completed_tasks(&self) {
-```
-
----
-
-### Incident Patch 3: `cc3b436e` (2026-12-24)
-**Commit Message**: fix(python): Don't use Iceberg file statistics of another column after a name is reused (#31712)
-
-**File**: `Cargo.lock` (modified, +1/-0)
-```diff
-@@ -3922,6 +3922,7 @@ dependencies = [
-  "polars-utils",
-  "serde",
-  "serde_json",
-+ "serde_stacker",
-  "tokio",
- ]
++        let reduce_correlated_cols = |e| {
++            reduce_correlated_cols_in_group_context(e, &|e| {
++                grouping.is_some_and(|grouping| grouping.is_key(e))
++            })
++        };
+         let projections: Vec<Expr> = projections
+             .into_iter()
+-            .map(reduce_correlated_cols_in_group_context)
++            .map(reduce_correlated_cols)
+             .collect();
  
-```
-
-**File**: `crates/polars-iceberg-host/Cargo.toml` (modified, +2/-1)
-```diff
-@@ -28,7 +28,8 @@ flate2 = { workspace = true, features = ["zlib-rs"] }
- object_store = { workspace = true }
- parking_lot = { workspace = true }
- serde = { workspace = true }
--serde_json = { workspace = true }
-+serde_json = { workspace = true, features = ["unbounded_depth"] }
-+serde_stacker = { workspace = true }
- tokio = { workspace = true, features = ["sync"] }
+         // Note: HAVING is evaluated in the group context (`group_by().having(...)` for
+@@ -9363,7 +9370,7 @@ impl SQLContext {
+                 Some(_) => having_expr,
+                 None => bind_stored_keys(having_expr, &stored_keys),
+             };
+-            reduce_correlated_cols_in_group_context(having_expr)
++            reduce_correlated_cols(having_expr)
+         });
  
- [dev-dependencies]
-```
-
-**File**: `crates/polars-iceberg-host/src/lib.rs` (modified, +2/-0)
-```diff
-@@ -11,6 +11,7 @@ mod filter;
- mod host;
- pub mod metadata_cache;
- mod name_mapping;
-+mod reused_name;
- mod table;
- mod v1;
- mod v2;
-@@ -25,6 +26,7 @@ pub use self::filter::pruning_filter;
- pub use self::host::MetadataFile;
- use self::metadata_cache::ScopedMetadataCache;
- pub use self::name_mapping::{FieldNames, NameMapping};
-+pub use self::reused_name::{ReusedNames, find_reused_names};
- pub use self::table::open_table;
- pub use self::v2::files_for_testing;
+         // Resolve scalar subqueries in HAVING and the ORDER BY aggregates against the
+@@ -9393,8 +9400,7 @@ impl SQLContext {
+         let mut subquery_names = subquery_names.clone();
+         subquery_names.extend(new_subquery_names);
  
-```
-
-**File**: `crates/polars-iceberg-host/src/name_mapping.rs` (modified, +5/-5)
-```diff
-@@ -56,7 +56,7 @@ const NAME_MAPPING: &str = "schema.name-mapping.default";
- const MAX_FIELD_ID: u32 = i32::MAX as u32 - 200;
+-        extra_projections
+-            .extend(qualify.map(|(name, e)| (name, reduce_correlated_cols_in_group_context(e))));
++        extra_projections.extend(qualify.map(|(name, e)| (name, reduce_correlated_cols(e))));
  
- /// A struct that is a JSON object: a derived `Deserialize` also reads an array of the fields.
--struct Object<T>(T);
-+pub(crate) struct Object<T>(pub(crate) T);
- 
- impl<'de, T: Deserialize<'de>> Deserialize<'de> for Object<T> {
-     fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-@@ -94,12 +94,12 @@ struct Properties {
- 
- #[derive(Deserialize)]
- #[serde(rename_all = "kebab-case")]
--struct MappedField {
-+pub(crate) struct MappedField {
-     /// PyIceberg reads both spellings.
-     #[serde(alias = "field_id")]
--    field_id: Option<u32>,
--    names: Vec<String>,
--    fields: Option<Vec<Object<MappedField>>>,
-+    pub(crate) field_id: Option<u32>,
-+    pub(crate) names: Vec<String>,
-+    pub(crate) fields: Option<Vec<Object<MappedField>>>,
+         // Note: remove the `group_by` keys as Polars adds those implicitly.
+         let mut aliased_aggregations: PlHashMap<PlSmallStr, PlSmallStr> = PlHashMap::new();
+@@ -9432,6 +9438,7 @@ impl SQLContext {
+             whole_frame_partition: whole_frame_partition.as_ref(),
+             subquery_names: &subquery_names,
+             subqueries_after_aggregation: grouping.is_none() && group_by_keys.is_empty(),
++            correlated_after_aggregation: grouping.is_some_and(GroupingSets::omits_keys),
+             subqueries_read_after: PlIndexSet::new(),
+             aggregates: AggregateOutputs::with_capacity(projections.len()),
+         };
+@@ -9628,8 +9635,16 @@ impl SQLContext {
+                     aggregation_projection.iter_mut(),
+                     &schema_before,
+                 )?;
+-                let aggregated =
++                let mut aggregated =
+                     grouping.aggregate(lf, &key_schema, &aggregation_projection, &agg_names)?;
++                if !splitter.subqueries_read_after.is_empty() {
++                    aggregated = self.lower_on_grouped_rows(
++                        aggregated,
++                        grouping.column_keys(&key_schema),
++                        &splitter.subqueries_read_after,
++                        bindings,
++                    )?;
++                }
+                 match having {
+                     Some(having) => aggregated.filter(having.cast(DataType::Boolean)),
+                     None => aggregated,
+@@ -10714,14 +10729,16 @@ pub(crate) fn strip_outer_alias(expr: &Expr) -> Expr {
  }
  
- /// The content of a metadata file, which can be gzip-compressed.
+ /// Reduce decorrelated correlated-subquery columns, which hold one value per input row,
+-/// to the single value they take within a group. An aggregate reads them per row.
+-fn reduce_correlated_cols_in_group_context(expr: Expr) -> Expr {
++/// to the single value they take within a group. An aggregate reads them per row, and a group
++/// key has one value already.
++fn reduce_correlated_cols_in_group_context(expr: Expr, is_key: &dyn Fn(&Expr) -> bool) -> Expr {
+     match expr {
++        e if is_key(&e) => e,
+         Expr::Column(name) if is_correlated_result_col(&name) => Expr::Column(name).first(),
+         e if is_marked_aggregate(&e) => e,
+         e => e
+             .map_children(
+-                &mut |c, _| Ok(reduce_correlated_cols_in_group_context(c)),
++                &mut |c, _| Ok(reduce_correlated_cols_in_group_context(c, is_key)),
+                 &mut (),
+             )
+             .unwrap(),
 ```
 
-**File**: `crates/polars-iceberg-host/src/reused_name.rs` (added, +233/-0)
+**File**: `crates/polars-sql/src/group_context.rs` (modified, +13/-5)
 ```diff
-@@ -0,0 +1,233 @@
-+//! Workaround for reused column names (#30689).
-+//!
-+//! **Why:** files without field IDs are read by name, with the name mapping of the table. If a
-+//! column gets the name that another one had, the mapping moves the name to it
-+//! (apache/iceberg-python#4318, and Iceberg Java does the same). The rows of older files then belong
-+//! to the new column, but their statistics and partition values still belong to the old one.
-+//! Filters lose rows, and min, max and null count are wrong.
-+//!
-+//! **Where:** only if a name was reused and files were registered instead of written as Iceberg:
-+//! - known: `add_files` of PyIceberg;
-+//! - assumed from their source: `add_files`, `migrate` and `snapshot` of Spark, `migrate` of Trino.
-+//!
-+//! Files written as Iceberg have field IDs and are right. The metadata does not tell which files
-+//! have them, so such columns are slower to filter there too, if the table has a name mapping.
-+//!
-+//! **Not found:** names in a mapping edited by hand, or whose old schemas were all removed.
-+//!
-+//! **Remove** once the metadata tells which files have no field IDs, or once tables with a moved
-+//! name need no support. A fix of the mapping is not enough: existing tables keep theirs.
-+use std::fmt;
+@@ -67,6 +67,9 @@ pub(crate) struct GroupContextSplitter<'a> {
+     /// Without GROUP BY there is one aggregated row even when there is no input row, so
+     /// only that row can hold its value.
+     pub(crate) subqueries_after_aggregation: bool,
++    /// Whether a correlated subquery outside the aggregates is read from the aggregated rows.
++    /// The rows of a grouping set that omits a key it reads have NULL for that key.
++    pub(crate) correlated_after_aggregation: bool,
+     /// The subqueries that are read from the aggregated rows.
+     pub(crate) subqueries_read_after: PlIndexSet<PlSmallStr>,
+     pub(crate) aggregates: AggregateOutputs,
+@@ -83,11 +86,16 @@ impl GroupContextSplitter<'_> {
+     /// The scalar subquery that `expr` reads from the aggregated rows.
+     fn subquery_read_after<'e>(&self, expr: &'e Expr) -> Option<&'e PlSmallStr> {
+         match expr {
+-            Expr::Agg(AggExpr::First(inner)) if self.subqueries_after_aggregation => {
+-                match inner.as_ref() {
+-                    Expr::Column(name) if self.subquery_names.contains(name) => Some(name),
+-                    _ => None,
+-                }
++            Expr::Agg(AggExpr::First(inner)) => match inner.as_ref() {
++                Expr::Column(name)
++                    if (self.subqueries_after_aggregation
++                        && self.subquery_names.contains(name))
++                        || (self.correlated_after_aggregation
++                            && is_correlated_result_col(name)) =>
++                {
++                    Some(name)
++                },
++                _ => None,
+             },
+             _ => None,
+         }
+```
+
+**File**: `crates/polars-sql/src/grouping_sets.rs` (modified, +31/-0)
+```diff
+@@ -236,6 +236,37 @@ impl GroupingSets {
+             .collect()
+     }
+ 
++    /// Whether a set omits a key, which is NULL in its rows.
++    pub(crate) fn omits_keys(&self) -> bool {
++        self.sets.iter().any(|set| set.len() < self.keys.len())
++    }
 +
-+use polars_utils::aliases::{InitHashMaps, PlHashMap, PlHashSet};
-+use serde::Deserialize;
-+use serde::de::IgnoredAny;
-+
-+use crate::name_mapping::{MappedField, Object};
-+
-+/// Set to `1` to use the statistics of tables with a [`ReusedName`].
-+const ALLOW_VAR: &str = "POLARS_ICEBERG_ALLOW_REUSED_NAMES";
-+
-+/// A name that the name mapping assigns to another field than a schema of the table.
-+#[derive(Debug, PartialEq)]
-+pub struct ReusedName {
-+    name: String,
-+    mapped_id: i64,
-+    schema_id: i64,
-+}
-+
-+/// At least one.
-+#[derive(Debug, PartialEq)]
-+pub struct ReusedNames(Vec<ReusedName>);
-+
-+impl ReusedNames {
-+    /// The fields whose statistics and partition values can be those of another column.
-+    pub fn field_ids(&self) -> impl Iterator<Item = i64> {
-+        self.0
++    /// The keys that are input columns, each with the name of the column that holds its grouped
++    /// values.
++    pub(crate) fn column_keys<'a>(
++        &'a self,
++        key_schema: &'a Schema,
++    ) -> impl Iterator<Item = (&'a PlSmallStr, &'a PlSmallStr)> {
++        self.stripped_keys
 +            .iter()
-+            .flat_map(|name| [name.mapped_id, name.schema_id])
++            .zip(key_schema.iter_names())
++            .filter_map(|(mut key, name)| {
++                // A SELECT alias of a column that has the name of another one is a nested alias.
++                while let Expr::Alias(inner, _) = key {
++                    key = inner;
++                }
++                match key {
++                    Expr::Column(column) => Some((column, name)),
++                    _ => None,
++                }
++            })
 +    }
-+}
 +
-+impl fmt::Display for ReusedNames {
-+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-+        let ReusedName {
-+            name,
-+            mapped_id,
-+            schema_id,
-+        } = &self.0[0];
-+        write!(
-+            f,
-+            "the table's name mapping assigns the name '{name}' to field {mapped_id}, but one of \
-+            its schemas to field {schema_id}: their file statistics can be those of another column \
-+            (#30689)\n\
-+            hint: check that the columns hold the right values, rewrite all data files, and \
-+            remove the table property 'schema.name-mapping.default' once no snapshot or branch \
-+            you keep needs it. To avoid this, don't reuse the name of a renamed or dropped column\n\
-+            hint: set {ALLOW_VAR}=1 to use the statistics if you know that they are right, such \
-+            as after a rewrite"
-+        )
++    /// Whether `expr` is a key.
++    pub(crate) fn is_key(&self, expr: &Expr) -> bool {
++        self.stripped_keys.contains(expr)
 +    }
-+}
 +
-+/// The reused names that can affect a field of `read_schema`. `schemas` are all of the table. `None`
-+/// also if the JSON can't be read, and if the environment allows reused names.
-+pub fn find_reused_names<'a>(
-+    mapping: &str,
-+    schemas: impl IntoIterator<Item = &'a str>,
-+    read_schema: &str,
-+) -> Option<ReusedNames> {
-+    if std::env::var(ALLOW_VAR).is_ok_and(|v| v == "1") {
-+        return None;
-+    }
-+    let mapping: Vec<Object<MappedField>> = parse(mapping)?;
-+    let mut mapped = PlHashMap::new();
-+    add_names(&mapping, None, &mut mapped);
-+    let read_schema: Type = parse(read_schema)?;
-+    let mut read_names = PlHashMap::new();
-+    add_field_names(&read_schema, &mut read_names);
-+    let schemas: Vec<Type> = schemas.into_iter().filter_map(parse).collect();
-+    let mut names = PlHashMap::new();
-+    schemas.iter().for_each(|s| add_field_names(s, &mut names));
-+    // A file has statistics for `id`, and for `mapped_id` if that had another name before.
-+    let affects = |id: i64, mapped_id: i64| {
-+        read_names.contains_key(&id)
-+            || read_names.contains_key(&mapped_id)
-+                && names.get(&mapped_id).is_some_and(|names| names.len() > 1)
-+    };
-+    let mut out = vec![];
-+    for schema in &schemas {
-+        find_in_type(schema, None, &mapped, &affects, &mut out);
-+    }
-+    (!out.is_empty()).then_some(ReusedNames(out))
-+}
-+
-+/// Without the recursion limit of `serde_json`, which nested columns can exceed.
-+fn parse<'de, T: Deserialize<'de>>(json: &'de str) -> Option<T> {
-+    let mut deserializer = serde_json::Deserializer::from_str(json);
-+    deserializer.disable_recursion_limit();
-+    T::deserialize(serde_stacker::Deserializer::new(&mut deserializer)).ok()
-+}
-+
-+/// Field IDs by the ID of the parent, `None` for a column, and the name.
-+type MappedIds<'a> = PlHashMap<(Option<i64>, &'a str), i64>;
-+
-+fn add_names<'a>(f
+     /// The `GROUPING()` bits of a call within one set: an argument the set omits
+     /// contributes a set bit, the last argument being the least significant.
+     fn call_value(set: &[usize], args: &[usize]) -> i64 {
 ```
 
-**File**: `crates/polars-python/src/c_api/mod.rs` (modified, +5/-0)
+**File**: `crates/polars-sql/src/subquery.rs` (modified, +46/-0)
 ```diff
-@@ -343,6 +343,11 @@ pub fn _polars_runtime(py: Python, m: &Bound<PyModule>) -> PyResult<()> {
-     ))
-     .unwrap();
-     #[cfg(all(feature = "cloud", feature = "parquet"))]
-+    m.add_wrapped(wrap_pyfunction!(
-+        crate::io::iceberg_plugin::_iceberg_reused_name
-+    ))
-+    .unwrap();
-+    #[cfg(all(feature = "cloud", feature = "parquet"))]
-     m.add_class::<crate::io::iceberg_plugin::PyIcebergMetadataFileCache>()
-         .unwrap();
-     #[cfg(all(feature = "cloud", feature = "parquet"))]
-```
-
-**File**: `crates/polars-python/src/io/iceberg_plugin/mod.rs` (modified, +12/-0)
-```diff
-@@ -118,6 +118,18 @@ pub fn _iceberg_plugin_files_for_testing(
-     Ok(files.into())
- }
+@@ -1188,6 +1188,52 @@ impl SQLContext {
+         Ok((lowering.lf, rewritten))
+     }
  
-+/// Workaround for reused column names (#30689): the IDs of the affected fields, and why.
-+#[pyfunction]
-+pub fn _iceberg_reused_name(
-+    mapping: &str,
-+    schemas: Vec<String>,
-+    read_schema: &str,
-+) -> Option<(Vec<i64>, String)> {
-+    let schemas = schemas.iter().map(|s| s.as_str());
-+    polars_iceberg_host::find_reused_names(mapping, schemas, read_schema)
-+        .map(|reused| (reused.field_ids().collect(), reused.to_string()))
-+}
++    /// `lf`, the rows of the grouping sets, with the correlated subqueries `names` of `bindings`
++    /// evaluated for these rows. `keys` are the grouped columns, each with its name in `lf`.
++    pub(crate) fn lower_on_grouped_rows<'a>(
++        &mut self,
++        mut lf: LazyFrame,
++        keys: impl Iterator<Item = (&'a PlSmallStr, &'a PlSmallStr)>,
++        names: &PlIndexSet<PlSmallStr>,
++        bindings: &SubqueryBindings,
++    ) -> PolarsResult<LazyFrame> {
++        // The subqueries read the keys by their names in the FROM, which other columns may have.
++        let hidden: Vec<(PlSmallStr, PlSmallStr)> = self
++            .get_frame_schema(&mut lf)?
++            .iter_names()
++            .map(|name| (name.clone(), unique_column_name()))
++            .collect();
++        let columns: Vec<Expr> = hidden
++            .iter()
++            .map(|(name, hidden)| col(name.clone()).alias(hidden.clone()))
++            .chain(keys.map(|(column, name)| col(name.clone()).alias(column.clone())))
++            .collect();
++        let mut lf = lf.select(columns);
++        let schema = self.get_frame_schema(&mut lf)?;
++        let mut columns: Vec<Expr> = hidden
++            .into_iter()
++            .map(|(name, hidden)| col(hidden).alias(name))
++            .collect();
++        let mut lowering = CorrelatedLowering {
++            ctx: self,
++            lf,
++            outer_schema: &schema,
++            scope: LowerScope::ScalarAndPredicates,
++            bindings: &mut SubqueryBindings::new(),
++            join_tree: None,
++            query_depth: 0,
++            skips: Vec::new(),
++            changed: false,
++        };
++        for (subquery, kind, name) in bindings.iter().filter(|(_, _, name)| names.contains(name)) {
++            let Some(lowered) = lowering.lower(subquery, kind.clone())? else {
++                polars_bail!(SQLSyntax: "a subquery outside an aggregate can only read the GROUP BY keys of the query around it: {}", subquery);
++            };
++            columns.push(col(lowered).alias(name.clone()));
++        }
++        Ok(lowering.lf.select(columns))
++    }
 +
- /// As `polars_iceberg_host::LineageColumns`.
- #[derive(Clone, Copy, FromPyObject)]
- #[pyo3(from_item_all)]
+     // Lower the correlated subqueries of a `JOIN ... ON` condition against the
+     // input they read, one conjunct at a time, so that the condition reads
+     // plain columns of the inputs. A conjunct that `correlated_join_side`
 ```
 
-**File**: `py-polars/src/polars/_plr.pyi` (modified, +3/-0)
+**File**: `py-polars/tests/unit/sql/test_grouping_sets.py` (modified, +93/-0)
 ```diff
-@@ -2583,6 +2583,9 @@ def _iceberg_plugin_files_for_testing(
-     row_filter: str | None,
-     filter_columns: pylist[str] | None,
- ) -> PyDataFrame: ...
-+def _iceberg_reused_name(
-+    mapping: str, schemas: pylist[str], read_schema: str
-+) -> tuple[pylist[int], str] | None: ...
- 
- class PyIcebergMetadataFileCache:
-     def __init__(self, max_bytes: int) -> None: ...
+@@ -845,3 +845,96 @@ def test_window_over_selected_aggregate() -> None:
+         """,
+         expected={"a": [1, 2, None], "m": [10, 30, 10], "w": [30, 30, 30]},
+     )
++
++
++@pytest.fixture
++def outer_and_inner() -> dict[str, pl.LazyFrame]:
++    return {
++        "o": pl.LazyFrame({"v": [1, 1, 2, None], "w": [1, 2, 2, 5]}),
++        "i": pl.LazyFrame({"k": [1, 1, 2, 4], "g": [5, 6, 2, 1]}),
++    }
++
++
++@pytest.mark.parametrize(
++    ("item", "expected"),
++    [
++        # The rows for the keys 1, 2 and NULL, and the total row, whose key is NULL.
++        ("(SELECT COUNT(*) FROM i WHERE i.k = o.v)", [2, 1, 0, 0]),
++        ("(SELECT MAX(g) FROM i WHERE i.k = o.v)", [6, 2, None, None]),
++        ("(SELECT COUNT(*) FROM i WHERE i.k = o.v OR o.v IS NULL)", [2, 1, 4, 4]),
++        ("(SELECT g FROM i WHERE i.k >= o.v ORDER BY g LIMIT 1)", [1, 1, None, None]),
++        ("EXISTS (SELECT 1 FROM i WHERE i.k = o.v)", [True, True, False, False]),
++        ("NOT EXISTS (SELECT 1 FROM i WHERE i.k = o.v)", [False, False, True, True]),
++        ("v IN (SELECT k FROM i WHERE i.g > o.v)", [True, False, False, False]),
++        ("SUM(w) + (SELECT COUNT(*) FROM i WHERE i.k = o.v)", [5, 3, 5, 10]),
++        ("GROUPING(v) + (SELECT COUNT(*) FROM i WHERE i.k = o.v)", [2, 1, 0, 1]),
++        ("SUM((SELECT COUNT(*) FROM i WHERE i.k = o.v)) OVER ()", [3, 3, 3, 3]),
++        # An aggregate reads the subquery for each input row.
++        ("SUM((SELECT COUNT(*) FROM i WHERE i.k = o.v))", [4, 1, 0, 5]),
++        ("MAX((SELECT MAX(g) FROM i WHERE i.k = o.w))", [6, 2, None, 6]),
++    ],
++)
++def test_grouping_sets_correlated_subquery(
++    outer_and_inner: dict[str, pl.LazyFrame], item: str, expected: list[Any]
++) -> None:
++    assert_grouping_sets_matches(
++        outer_and_inner,
++        f"SELECT v, {item} AS r FROM o GROUP BY ROLLUP(v) ORDER BY GROUPING(v), v NULLS LAST",
++        expected={"v": [1, 2, None, None], "r": expected},
++        compare_with_duckdb=False,
++    )
++
++
++@pytest.mark.parametrize(
++    ("query", "expected"),
++    [
++        (
++            "SELECT v, w, (SELECT COUNT(*) FROM i WHERE k = o.v AND g > o.w) AS r FROM o GROUP BY CUBE(v, w)",
++            [(1, 1, 2), (1, 2, 2), (1, None, 0), (2, 2, 0), (2, None, 0), (None, 1, 0), (None, 2, 0), (None, 5, 0), (None, 5, 0), (None, None, 0), (None, None, 0)],
++        ),
++        (
++            "SELECT v, w, (SELECT COUNT(*) FROM i WHERE k = o.v) AS r FROM o GROUP BY GROUPING SETS ((v), (w))",
++            [(1, None, 2), (2, None, 1), (None, 1, 0), (None, 2, 0), (None, 5, 0), (None, None, 0)],
++        ),
++        (
++            "SELECT v, COUNT(*) AS n FROM o GROUP BY ROLLUP(v) HAVING NOT EXISTS (SELECT 1 FROM i WHERE k = o.v)",
++            [(None, 1), (None, 4)],
++        ),
++        # The total row of no input rows.
++        (
++            "SELECT v, COUNT(*) AS n, (SELECT COUNT(*) FROM i WHERE k = o.v) AS r FROM o WHERE v > 9 GROUP BY ROLLUP(v)",
++            [(None, 0, 0)],
++        ),
++        # The output names are those of other columns.
++        (
++            "SELECT v AS w, w AS v, (SELECT COUNT(*) FROM i WHERE k = o.v) AS r FROM o GROUP BY ROLLUP(o.v, o.w)",
++            [(1, 1, 2), (1, 2, 2), (1, None, 2), (2, 2, 1), (2, None, 1), (None, 5, 0), (None, None, 0), (None, None, 0)],
++        ),
++        (
++            "SELECT p.v AS a, (SELECT COUNT(*) FROM i WHERE k = p.v) AS r FROM o JOIN o p ON o.w = p.w GROUP BY ROLLUP(a)",
++            [(1, 2), (2, 1), (None, 0), (None, 0)],
++        ),
++        # The subquery is the key.
++        (
++            "SELECT (SELECT COUNT(*) FROM i WHERE k = o.v) AS r, COUNT(*) AS n FROM o GROUP BY ROLLUP(r)",
++            [(0, 1), (1, 1), (2, 2), (None, 4)],
++        ),
++    ],
++)  # fmt: skip
++@pytest.mark.parametrize("engine", ENGINES)
++def test_grouping_sets_correlated_subquery_rows(
++    outer_and_inner: dict[str, pl.LazyFrame],
++    query: str,
++    expected: list[tuple[Any, ...]],
++    engine: EngineType,
++) -> None:
++    result = pl.SQLContext(outer_and_inner).execute(query).collect(engine=engine)
++    assert sorted(result.rows(), key=repr) == sorted(expected, key=repr)
++
++
++def test_grouping_sets_correlated_subquery_ungrouped_column(
++    outer_and_inner: dict[str, pl.LazyFrame],
++) -> None:
++    query = "SELECT v, (SELECT COUNT(*) FROM i WHERE k = o.w) AS r FROM o GROUP BY ROLLUP(v)"
++    with pytest.raises(SQLSyntaxError, match="can only read the GROUP BY keys"):
++        pl.SQLContext(outer_and_inner).execute(query, eager=True)
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #31824** (2026-12-24): feat(rust): Expose the Python object of a `DslResolver` (@Jesse-Bakker)
-- **PR #31822** (2026-12-24): fix: Cancel all tasks in TaskScope when a task destructor panics (@orlp)
-- **PR #31821** (2026-12-24): fix: Prevent deadlock when using a LazyFrame while another thread plans it (@orlp)
-- **PR #31819** (closed): test: Start no program in the AWS profile tests of SQL (@kdn36)
-- **PR #31817** (2026-12-24): perf: Keep up to 64 object stores in an LRU cache (@kdn36)
-- **PR #31812** (2026-12-24): fix: Prevent `index_of` from registering missing `Categorical` values (@alexander-beedie)
+- **PR #31841** (2026-12-26): fix: Various fixes to parallel hashmap (@orlp)
+- **PR #31840** (closed): fix(rust): Validate logical dtypes of 'by' columns before physical conversion in join_asof (@Rushi873)
+- **PR #31836** (2026-12-25): fix: Keep the list of a SQL UNNEST join readable by its qualified name (@ritchie46)
+- **PR #31835** (2026-12-25): fix: Read NULL for the omitted keys of grouping sets in correlated SQL subqueries (@ritchie46)
+- **PR #31827** (2026-12-25): fix: Draw separate RANDOM() values per outer row in correlated SQL subqueries and per group in aggregates (@ritchie46)
+- **PR #31826** (2026-12-25): fix: Read a column in ORDER BY of nested SQL queries before an item that only Polars names after it (@ritchie46)
 
 ---
 
@@ -2153,52 +2567,74 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Prevent deadlock when using a LazyFrame while another thread plans it
+## X. Various fixes to parallel hashmap
 
 **RULE**:
-When implementing operations in `crates/polars-python/src/lazyframe/general.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pola-rs/polars. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/polars-utils/src/parma/raw/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pola-rs/polars. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ae8db3fc`: Prevent deadlock when using a LazyFrame while another thread plans it. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d39290f0`: Various fixes to parallel hashmap. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/polars-python/src/lazyframe/general.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/polars-utils/src/parma/raw/mod.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        let ldf = self.ldf.read().clone();
-        py.enter_polars(|| ldf.describe_plan())
-        let ldf = self.ldf.read().clone();
-        py.enter_polars(|| ldf.describe_optimized_plan())
-        let ldf = self.ldf.read().clone();
-        py.enter_polars(|| ldf.describe_plan_tree())
-        let ldf = self.ldf.read().clone();
-        py.enter_polars(|| ldf.describe_optimized_plan_tree())
-        let ldf = self.ldf.read().clone();
-        py.enter_polars(|| ldf.to_dot(optimized))
-        let ldf = self.ldf.read().clone();
-        py.enter_polars(|| ldf.to_dot_streaming_phys(optimized))
-        // Planning can call into Python, so don't hold the lock while waiting for the GIL.
-        let mut ldf = self.ldf.read().clone();
-        let schema = py.enter_polars(|| ldf.collect_schema())?;
-        *self.ldf.write() = ldf;
+use std::mem::{DropGuard, MaybeUninit};
+//     p               = claimed entry, possibly deleted (see DELETE_BIT)
+//     usize::MAX      = claimed entry, now removed
+// If the DELETE_BIT is set then the entry is considered to be deleted and, once
+// it is in the freelist, the upper bits contain the next pointer. For this
+// reason entries have to be aligned to at least 8 bytes. Otherwise, the top bits
+// contain the hash.
+            let p = DropGuard::new(p, |p| std::alloc::dealloc(p.cast(), layout));
+            Self::state_ptr(*p).write(AtomicPtr::new(state));
+            key.init(Self::key_ptr(*p));
+            DropGuard::dismiss(p)
+                    } else {
+                        // Left behind by a failed insert.
+                        let old_head = self.freelist_head.swap(entry_ptr, Ordering::AcqRel);
+                        (*EntryHeader::state_ptr(entry_ptr))
+                            .store(old_head.map_addr(|a| a | DELETE_BIT), Ordering::Release);
+                // The entry may have been rehashed into a newer table meanwhile, so leave it for
+                // the next rehash to move to the freelist, or for `drop` to free.
+                old_state = state.swap
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        py.enter_polars(|| self.ldf.read().describe_plan())
-        py.enter_polars(|| self.ldf.read().describe_optimized_plan())
-        py.enter_polars(|| self.ldf.read().describe_plan_tree())
-        py.enter_polars(|| self.ldf.read().describe_optimized_plan_tree())
-        py.enter_polars(|| self.ldf.read().to_dot(optimized))
-        py.enter_polars(|| self.ldf.read().to_dot_streaming_phys(optimized))
-        let schema = py.enter_polars(|| self.ldf.write().collect_schema())?;
+use std::mem::MaybeUninit;
+//     p               = claimed entry
+//     usize::MAX      = claimed entry, now deleted
+// If the DELETE_BIT is set then the entry is considered to be deleted and the
+// upper bits contain the next pointer in the freelist. For this reason entries
+// have to be aligned to at least 8 bytes. Otherwise, the top bits contain
+// the hash.
+            Self::state_ptr(p).write(AtomicPtr::new(state));
+            key.init(Self::key_ptr(p));
+            p
+        entry: &AtomicPtr<EntryHeader<K, V>>,
+                let old_head = self.freelist_head.swap(new_entry_ptr, Ordering::AcqRel);
+                old_state = state.swap(old_head.map_addr(|a| a | DELETE_BIT), Ordering::Release);
+                entry.store(without_provenance_mut(DELETED), Ordering::Relaxed);
+        orig_probe_alloc: *mut AllocHeader<K, V>,
+            let new_entry_ptr = EntryHeader::<K, V>::new(hash, key);
+
+            let alloc = self.start_insert_attempt();
+            if alloc != orig_probe_alloc {
+                prober = Prober::new(hash);
+            }
+
+            let header = &*alloc;
+            let tags = header.tags(alloc);
+            let entries = header.entries(alloc);
+     
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ae8db3fc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d39290f0` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
