@@ -22462,3 +22462,6 @@ Every entry in this ledger must capture:
 | `learn-github-typedb-typedb` | `https://github.com/typedb/typedb` | `98cf0944` | Multi-dimensional audit evidence | 2026-12-28T20:03:07.852Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `10644a93` | Multi-dimensional audit evidence | 2026-12-28T20:03:10.472Z |
 | `learn-github-bridgecrewio-checkov` | `https://github.com/bridgecrewio/checkov` | `3def99d2` | Multi-dimensional audit evidence | 2026-12-28T20:17:40.285Z |
+| `learn-github-flox-flox` | `https://github.com/flox/flox` | `0a5e4584` | Multi-dimensional audit evidence | 2026-12-28T20:31:11.905Z |
+| `learn-github-defguard-defguard` | `https://github.com/DefGuard/defguard` | `1fd1d018` | Multi-dimensional audit evidence | 2026-12-28T20:31:21.594Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `9e50211f` | Multi-dimensional audit evidence | 2026-12-28T20:31:26.424Z |

@@ -77,8 +77,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-28T20:17:44.492Z",
-    "lastVerified": "2026-12-28T20:17:44.492Z",
+    "lastChecked": "2026-12-28T20:31:30.440Z",
+    "lastVerified": "2026-12-28T20:31:30.440Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -147,22 +147,21 @@
     "lastVerified": "2026-12-27T23:52:01.685Z"
   },
   "dathere-qsv": {
-    "name": "qsv",
+    "name": "dathere/qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T19:34:07.788Z",
-    "lastVerified": "2026-12-28T19:34:07.788Z",
+    "lastChecked": "2026-12-28T20:31:24.440Z",
+    "lastVerified": "2026-12-28T20:31:24.440Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
-    "contentHash": "5b7971cb8bd750b39122d980e4d4a9de97590ffe1017c0a774ae04029c0fdc7a",
+    "contentHash": "e00e65371ccbfb58a10cd8b66579f05149e808fd7e03a517751a4bcbc7d95841",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "5e0ab852"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -587,11 +586,21 @@
     "lastVerified": "2026-12-27T22:41:20.747Z"
   },
   "defguard-defguard": {
-    "name": "defguard",
+    "name": "DefGuard/defguard",
     "officialUrl": "https://github.com/DefGuard/defguard",
-    "lastChecked": "2026-12-28T10:02:25.604Z",
-    "revisionIdentifier": "c95311cb",
-    "lastVerified": "2026-12-28T10:02:25.604Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-28T20:31:19.497Z",
+    "lastVerified": "2026-12-28T20:31:19.497Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-defguard-defguard",
+    "contentHash": "5c249d1ce065db3367a0a77fb6e5a9820794a4b5bfcf4cb150dd1bfa76784b5f",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "topoteretes-cognee": {
     "name": "cognee",
@@ -2113,11 +2122,21 @@
     "lastVerified": "2026-12-28T07:17:41.384Z"
   },
   "flox-flox": {
-    "name": "flox",
+    "name": "flox/flox",
     "officialUrl": "https://github.com/flox/flox",
-    "lastChecked": "2026-12-26T18:55:21.742Z",
-    "revisionIdentifier": "dbdd59a1",
-    "lastVerified": "2026-12-26T18:55:21.742Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-28T20:31:09.820Z",
+    "lastVerified": "2026-12-28T20:31:09.820Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-flox-flox",
+    "contentHash": "52028df1e57d17152e1ae6a678f9da3811133316f09ab5de0e1f179e56a0ef79",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 4,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-comfy-org-qwen-image-2.1": {
     "name": "Comfy-Org/Qwen-Image-2.1",
@@ -4150,9 +4169,9 @@
   "skyzh-mini-lsm": {
     "name": "mini-lsm",
     "officialUrl": "https://github.com/skyzh/mini-lsm",
-    "lastChecked": "2026-12-27T04:25:20.686Z",
+    "lastChecked": "2026-12-28T20:31:18.587Z",
     "revisionIdentifier": "4c10ba4b",
-    "lastVerified": "2026-12-27T04:25:20.686Z"
+    "lastVerified": "2026-12-28T20:31:18.587Z"
   },
   "actix-actix-web": {
     "name": "actix/actix-web",
@@ -4823,9 +4842,9 @@
   "orange-cyberdefense-goad": {
     "name": "GOAD",
     "officialUrl": "https://github.com/Orange-Cyberdefense/GOAD",
-    "lastChecked": "2026-12-27T07:21:32.141Z",
+    "lastChecked": "2026-12-28T20:31:13.983Z",
     "revisionIdentifier": "74af01eb",
-    "lastVerified": "2026-12-27T07:21:32.141Z"
+    "lastVerified": "2026-12-28T20:31:13.984Z"
   },
   "cockroachdb-cockroach": {
     "name": "cockroach",
@@ -9057,5 +9076,19 @@
     "lastChecked": "2026-12-28T20:17:31.383Z",
     "revisionIdentifier": "525cd241",
     "lastVerified": "2026-12-28T20:17:31.383Z"
+  },
+  "melbahja-seo": {
+    "name": "seo",
+    "officialUrl": "https://github.com/melbahja/seo",
+    "lastChecked": "2026-12-28T20:31:08.577Z",
+    "revisionIdentifier": "dbcb380b",
+    "lastVerified": "2026-12-28T20:31:08.577Z"
+  },
+  "ehpanda-team-ehpanda": {
+    "name": "EhPanda",
+    "officialUrl": "https://github.com/EhPanda-Team/EhPanda",
+    "lastChecked": "2026-12-28T20:31:11.107Z",
+    "revisionIdentifier": "95aa506a",
+    "lastVerified": "2026-12-28T20:31:11.107Z"
   }
 }

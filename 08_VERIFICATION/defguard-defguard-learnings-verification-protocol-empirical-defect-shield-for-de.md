@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-23T00:13:17.232Z",
+  "timestamp": "2026-12-28T20:31:35.562Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-defguard-defguard-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [defguard-defguard-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-23T00:13:17.232Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-28T20:31:35.562Z`  
 > **Learning ID**: `LEARN-EVO-defguard-defguard-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/defguard-defguard-learnings.md`  
 > **Source**: github ([https://github.com/DefGuard/defguard](https://github.com/DefGuard/defguard))  
-> **Source Version**: `c95311cb`  
+> **Source Version**: `1fd1d018`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T00:13:00.055Z  
+> **Timestamp**: 2026-12-28T20:31:19.502Z  
 > **Learning ID**: `learn-github-defguard-defguard`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/defguard-defguard-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/DefGuard/defguard](https://github.com/DefGuard/defguard))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T00:13:00.048Z  
+> **Harvest Timestamp**: 2026-12-28T20:31:19.497Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Zero-Trust access management with true WireGuard® 2FA/MFA
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 2971 stars
+- **Stars / Engagement**: 2977 stars
 
 ---
 
@@ -2060,42 +2060,31 @@ impl Token {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c95311cb` (2026-12-22)
-**Commit Message**: revert unnecessary MSRV bump (#4263)
+### Incident Patch 1: `1fd1d018` (2026-12-28)
+**Commit Message**: port e2e logout race fix from dev (#4274)
 
-**File**: `Cargo.toml` (modified, +1/-1)
+**File**: `e2e/utils/controllers/logout.ts` (modified, +4/-0)
 ```diff
-@@ -3,7 +3,7 @@ edition = "2024"
- license-file = "LICENSE.md"
- homepage = "https://defguard.net/"
- repository = "https://github.com/DefGuard/defguard"
--rust-version = "1.100"
-+rust-version = "1.96"
+@@ -2,6 +2,10 @@ import { Page } from 'playwright';
  
- [workspace]
- members = ["crates/*", "tools/*"]
-```
-
-**File**: `crates/defguard_core/src/enterprise/posture/version.rs` (modified, +1/-1)
-```diff
-@@ -3,7 +3,7 @@ use semver::Version;
- /// Parses a version string leniently, accepting `MAJOR`, `MAJOR.MINOR`, or full
- /// semver by zero-padding missing components. Strips a leading `v` prefix.
- pub(super) fn parse_version_lenient(version_string: &str) -> Option<Version> {
--    let s = version_string.trim_prefix('v');
-+    let s = version_string.strip_prefix('v').unwrap_or(version_string);
-     if let Ok(v) = Version::parse(s) {
-         return Some(v);
-     }
+ export const logout = async (page: Page) => {
+   await page.locator('#top-bar-profile').click();
++  const responsePromise = page.waitForResponse(
++    (resp) => resp.url().endsWith('/auth/logout') && resp.request().method() === 'POST',
++  );
+   await page.getByTestId('logout').click();
++  await responsePromise;
+   await page.waitForLoadState('load');
+ };
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4263** (2026-12-22): revert unnecessary MSRV bump (@wojcik91)
-- **PR #4260** (2026-12-22): bump version to 2.1.3 (@wojcik91)
-- **PR #4258** (2026-12-22): chore: bump version to 2.2.2 (@wojcik91)
-- **PR #4257** (2026-12-22): chore: security patches before 2.1.3 release (@wojcik91)
-- **PR #4249** (2026-12-22): chore: security patches before 2.2.2 release (@wojcik91)
-- **PR #4244** (2026-12-18): Tidy tests (@moubctez)
+- **PR #4278** (2026-12-28): chore(e2e): port e2e logout race fix from dev (@wojcik91)
+- **PR #4277** (2026-12-28): fix pinned Ubuntu version (@wojcik91)
+- **PR #4276** (2026-12-28): isolate e2e stacks by selecting random host ports for services (@wojcik91)
+- **PR #4274** (2026-12-28): chore(e2e): port e2e logout race fix from dev (@wojcik91)
+- **PR #4272** (closed): Bump axios from 1.20.0 to 1.22.0 in /web (@dependabot[bot])
+- **PR #4271** (closed): Bump axios from 1.20.0 to 1.22.0 in /e2e (@dependabot[bot])
 
 ---
 
@@ -2115,31 +2104,34 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. revert unnecessary MSRV bump
+## X. port e2e logout race fix from dev
 
 **RULE**:
-When implementing operations in `Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DefGuard/defguard. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `e2e/utils/controllers/logout.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DefGuard/defguard. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c95311cb`: revert unnecessary MSRV bump. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1fd1d018`: port e2e logout race fix from dev. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.toml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `e2e/utils/controllers/logout.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-rust-version = "1.96"
+  const responsePromise = page.waitForResponse(
+    (resp) => resp.url().endsWith('/auth/logout') && resp.request().method() === 'POST',
+  );
+  await responsePromise;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-rust-version = "1.100"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c95311cb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1fd1d018` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

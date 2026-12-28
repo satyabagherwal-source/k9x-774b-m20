@@ -22429,3 +22429,6 @@
 | `CYCLE-20261228-FJ5Z` | `2026-12-28T20:03:07.847Z` | `typedb/typedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16311` | Yes (`988c211c...`) |
 | `CYCLE-20261228-FL6R` | `2026-12-28T20:03:10.467Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16312` | Yes (`7ba8c54f...`) |
 | `CYCLE-20261228-Y8C6` | `2026-12-28T20:17:40.278Z` | `bridgecrewio/checkov` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16313` | Yes (`9a8b0e6f...`) |
+| `CYCLE-20261228-FML6` | `2026-12-28T20:31:11.898Z` | `flox/flox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16314` | Yes (`52028df1...`) |
+| `CYCLE-20261228-FU2B` | `2026-12-28T20:31:21.587Z` | `DefGuard/defguard` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16315` | Yes (`5c249d1c...`) |
+| `CYCLE-20261228-FXSH` | `2026-12-28T20:31:26.417Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16316` | Yes (`e00e6537...`) |

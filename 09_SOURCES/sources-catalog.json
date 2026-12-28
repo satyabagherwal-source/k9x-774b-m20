@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "5e0ab852",
+    "sourceVersion": "9e50211f",
     "license": "NOASSERTION",
-    "contentHash": "5b7971cb8bd750b39122d980e4d4a9de97590ffe1017c0a774ae04029c0fdc7a",
-    "lastHarvestedAt": "2026-12-28T17:16:25.342Z",
+    "contentHash": "e00e65371ccbfb58a10cd8b66579f05149e808fd7e03a517751a4bcbc7d95841",
+    "lastHarvestedAt": "2026-12-28T20:31:26.424Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -2443,10 +2443,10 @@
     "repository": "DefGuard/defguard",
     "platform": "github",
     "sourceUrl": "https://github.com/DefGuard/defguard",
-    "sourceVersion": "c95311cb",
+    "sourceVersion": "1fd1d018",
     "license": "NOASSERTION",
-    "contentHash": "5e57c5de61f2edcaa81c4dba30edbfc46a22ae9bb29f7baf7ef532d47302abf1",
-    "lastHarvestedAt": "2026-12-23T00:13:02.638Z",
+    "contentHash": "5c249d1ce065db3367a0a77fb6e5a9820794a4b5bfcf4cb150dd1bfa76784b5f",
+    "lastHarvestedAt": "2026-12-28T20:31:21.594Z",
     "learningId": "learn-github-defguard-defguard"
   },
   "tamagui-tamagui": {
@@ -3253,10 +3253,10 @@
     "repository": "flox/flox",
     "platform": "github",
     "sourceUrl": "https://github.com/flox/flox",
-    "sourceVersion": "dbdd59a1",
+    "sourceVersion": "0a5e4584",
     "license": "GPL-2.0",
-    "contentHash": "325af7a766ab37e7b82174c8e10de0fb26574321e459a000877dd69d180d489b",
-    "lastHarvestedAt": "2026-12-23T23:07:57.096Z",
+    "contentHash": "52028df1e57d17152e1ae6a678f9da3811133316f09ab5de0e1f179e56a0ef79",
+    "lastHarvestedAt": "2026-12-28T20:31:11.905Z",
     "learningId": "learn-github-flox-flox"
   },
   "wix-react-native-navigation": {

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T20:17:50.454Z",
+  "last_updated": "2026-12-28T20:31:39.164Z",
   "directives": [
     {
       "id": "CD-001",
@@ -199778,6 +199778,68 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-A94AD9-message-edit-message-delete-fix-time-lim.md",
       "staged_date": "2026-12-28"
+    },
+    {
+      "id": "CD-G3ES",
+      "directive_title": "add a core BuildCoordinate type for show and publish (ECO-458)",
+      "source_repo": "flox-flox-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-G3ES-add-a-core-buildcoordinate-type-for-show-and-publish-eco-458.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-28",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-G505",
+      "directive_title": "port e2e logout race fix from dev",
+      "source_repo": "defguard-defguard-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-G505-port-e2e-logout-race-fix-from-dev.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-28",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-FY4D",
+      "directive_title": "return all rows when the sample size exceeds an indexed CSV",
+      "source_repo": "dathere/qsv",
+      "source_commit": "9e50211f",
+      "staged_file": "11_INBOX/candidate-directives/CD-FY4D-return-all-rows-when-the-sample-size-exceeds-an-indexed-csv.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-28",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-290503",
+      "directive_title": "add a core BuildCoordinate type for show and publish (ECO-458)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "flox-flox",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-290503-add-a-core-buildcoordinate-type-for-show.md",
+      "staged_date": "2026-12-28"
+    },
+    {
+      "id": "CD-REV-F5B0F2",
+      "directive_title": "port e2e logout race fix from dev",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "defguard-defguard",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F5B0F2-port-e2e-logout-race-fix-from-dev.md",
+      "staged_date": "2026-12-28"
+    },
+    {
+      "id": "CD-G7MJ",
+      "directive_title": "sample): return all rows when the sample size exceeds an indexed CSV",
+      "source_repo": "dathere-qsv-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-G7MJ-sample-return-all-rows-when-the-sample-size-exceeds-an-indexed-csv.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-28",
+      "domain_letter": "G"
     }
   ]
 }

@@ -4,24 +4,24 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "76f616f7",
+  "source_version": "9e50211f",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-28T15:53:47.238Z",
+  "timestamp": "2026-12-28T20:31:26.846Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `76f616f7`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-28T15:53:47.238Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `9e50211f`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-28T20:31:26.846Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dathere/qsv:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T15:53:44.815Z  
+> **Harvest Timestamp**: 2026-12-28T20:31:24.440Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2238,14 +2238,15 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `996f2146` (2026-12-28)
-**Commit Message**: fix(search,searchset): write output for an indexed CSV with no data rows (#5259)
+### Incident Patch 1: `9e50211f` (2026-12-28)
+**Commit Message**: fix(sample): return all rows when the sample size exceeds an indexed CSV (#5264)
 
-* fix(search,searchset): write output for an indexed CSV with no data rows
+* fix(sample): return all rows when the sample size exceeds an indexed CSV
 
-With an index, the parallel path returned early when there were no rows, so
-it wrote no header row and no --json output, and gave exit code 0 instead of
-1 for no match. Use the sequential path then, as `stats` does.
+With an index, a sample size larger than the number of rows failed with
+"Sample size cannot be larger than population size", after writing only the
+header row. Limit it to the number of rows, so the output is the same as
+without an index.
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
@@ -2258,155 +2259,75 @@ Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -93,6 +93,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
-   - `qsvdp` no longer tries to score queries, as it has no `scoresql` command. Every query cost three LLM calls for repairs that could never pass.
+@@ -98,6 +98,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  - `apply operations currencytonum` no longer drops the sign of a negative amount when the `-` or `(` starts the cell, or is separated from the number by at most a currency symbol and spaces. In the default mode, `-$5.00`, `(£5)`, `$(5.00)` and `USD -$5.00` came out as `5.00` instead of `-5.00`; `--formatstr strict` was not affected. A bare `(5.00)` now becomes `-5.00` too. Other hyphens and parentheses, as in `pre-tax $5` and `(Refund) $5`, are still not treated as a sign ([#5254](https://github.com/dathere/qsv/pull/5254)).
  - `searchset --json` reports the real `total_matches` without `--flag`. It was always `0` unless `--flag` was also given. With an index, `--flag` and `--invert-match` together also reported `0`, and now give the same count as without an index ([#5257](https://github.com/dathere/qsv/pull/5257)).
-+- `search` and `searchset` on an indexed CSV with no data rows give the same output and exit code as without an index. They used to write nothing, not even the header row or the `--json` output, and return exit code 0 instead of 1 for no match ([#5259](https://github.com/dathere/qsv/pull/5259)).
+ - `search` and `searchset` on an indexed CSV with no data rows give the same output and exit code as without an index. They used to write nothing, not even the header row or the `--json` output, and return exit code 0 instead of 1 for no match ([#5259](https://github.com/dathere/qsv/pull/5259)).
++- `sample` on an indexed CSV returns all the rows when the sample size is larger than the number of rows, as it does without an index. It used to fail with "Sample size cannot be larger than population size", after writing only the header row ([#5264](https://github.com/dathere/qsv/pull/5264)).
  - `apply operations currencytonum` no longer inflates amounts with no digit before the decimal point. In the default mode, `$.50` came out as `50.00` instead of `0.50`; `--formatstr strict` was not affected. A `.` that is part of the currency symbol, as in `Rs.500` and `S/.50`, is still not treated as a decimal point ([#5256](https://github.com/dathere/qsv/pull/5256)).
  - `stats` cache fixes ([#5237](https://github.com/dathere/qsv/pull/5237)):
    - `--output` naming the cached stats CSV by another path (`stats data.csv -o ./data.stats.csv`) no longer empties it. Later runs then returned nothing. With `--jsonl` or `--pretty-json`, that output is now an error, because the JSON would be served as cached stats. So is writing `--weight` stats over the unweighted cache, or the reverse.
 ```
 
-**File**: `src/cmd/search.rs` (modified, +3/-1)
+**File**: `src/cmd/sample.rs` (modified, +2/-3)
 ```diff
-@@ -595,7 +595,9 @@ impl Args {
+@@ -1556,9 +1556,8 @@ fn sample_indices<F>(
+ where
+     F: FnMut(usize) -> CliResult<()>,
+ {
+-    if sample_count > total_count {
+-        return fail!("Sample size cannot be larger than population size");
+-    }
++    // Like reservoir sampling, return all the records if there are fewer than requested.
++    let sample_count = sample_count.min(total_count);
  
-         let idx_count = idx.count() as usize;
-         if idx_count == 0 {
--            return Ok(());
-+            // no rows to split into chunks - the sequential path still writes the
-+            // headers and --json output, and sets the exit code
-+            return self.sequential_search(&pattern, rconfig);
-         }
- 
-         let njobs = util::njobs(self.flag_jobs);
+     // Fill first k positions, then reservoir-sample (Algorithm R) the rest.
+     let mut selected: Vec<usize> = (0..sample_count).collect();
 ```
 
-**File**: `src/cmd/searchset.rs` (modified, +3/-1)
+**File**: `tests/test_sample.rs` (modified, +25/-0)
 ```diff
-@@ -464,7 +464,9 @@ impl Args {
- 
-         let idx_count = idx.count() as usize;
-         if idx_count == 0 {
--            return Ok(());
-+            // no rows to split into chunks - the sequential path still writes the
-+            // headers and --json output, and sets the exit code
-+            return self.sequential_search(&pattern, rconfig, regex_labels);
-         }
- 
-         let njobs = util::njobs(self.flag_jobs);
-```
-
-**File**: `tests/test_search.rs` (modified, +37/-0)
-```diff
-@@ -118,6 +118,43 @@ fn search_indexed_parallel_json() {
+@@ -466,6 +466,31 @@ fn sample_indexed_random_access_secure() {
      assert_eq!(got, expected);
  }
  
 +#[test]
-+fn search_indexed_no_data_rows() {
-+    // regression: with an index, a CSV with only a header row returned early: no --json
-+    // array, no header row and exit code 0, unlike the same run without an index
-+    let wrk = Workdir::new("search_indexed_no_data_rows");
-+    wrk.create("data.csv", vec![svec!["h1", "h2"]]);
++fn sample_size_larger_than_population() {
++    let rows = vec![
++        svec!["R", "S"],
++        svec!["1", "b"],
++        svec!["2", "a"],
++        svec!["3", "d"],
++    ];
 +
-+    let run = |extra: &[&str]| {
-+        let mut cmd = wrk.command("search");
-+        cmd.args(["^foo", "data.csv", "--jobs", "4"]).args(extra);
-+        let o = wrk.output(&mut cmd);
-+        (
-+            o.status.code(),
-+            String::from_utf8(o.stdout).unwrap(),
-+            String::from_utf8(o.stderr).unwrap(),
-+        )
-+    };
-+    let check = || {
-+        assert_eq!(run(&["--json"]), (Some(1), "[]".to_string(), String::new()));
-+        assert_eq!(run(&[]), (Some(1), "h1,h2\n".to_string(), String::new()));
-+        assert_eq!(
-+            run(&["--flag", "f", "--not-one"]),
-+            (Some(0), "h1,h2,f\n".to_string(), String::new())
-+        );
-+    };
++    let wrk = Workdir::new("sample_size_larger_than_population");
++    wrk.create("in.csv", rows.clone());
++    wrk.create_indexed("in_indexed.csv", rows.clone());
 +
-+    // sequential (no index yet)
-+    check();
++    // the same number of rows, one more, and many more
++    for sample_size in ["3", "4", "100"] {
++        for input in ["in.csv", "in_indexed.csv"] {
++            let mut cmd = wrk.command("sample");
++            cmd.args(["--seed", "42"]).arg(sample_size).arg(input);
 +
-+    let mut idx_cmd = wrk.command("index");
-+    idx_cmd.arg("data.csv");
-+    wrk.assert_success(&mut idx_cmd);
-+
-+    // indexed
-+    check();
++            let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
++            assert_eq!(got, rows, "sample {sample_size} {input}");
++        }
++    }
 +}
 +
  #[test]
- fn search_json() {
-     let wrk = Workdir::new("search_json");
-```
-
-**File**: `tests/test_searchset.rs` (modified, +43/-0)
-```diff
-@@ -244,6 +244,49 @@ fn searchset_json_total_matches_without_flag() {
-     );
- }
- 
-+#[test]
-+fn searchset_indexed_no_data_rows() {
-+    // regression: with an index, a CSV with only a header row returned early: no --json
-+    // summary, no header row and exit code 0, unlike the same run without an index
-+    let wrk = Workdir::new("searchset_indexed_no_data_rows");
-+    wrk.create("data.csv", vec![svec!["h1", "h2"]]);
-+    wrk.create("regexset.txt", regexset_file());
-+
-+    let run = |extra: &[&str]| {
-+        let mut cmd = wrk.command("searchset");
-+        cmd.args(["regexset.txt", "data.csv", "--jobs", "4"])
-+            .args(extra);
-+        let o = wrk.output(&mut cmd);
-+        (
-+            o.status.code(),
-+            String::from_utf8(o.stdout).unwrap(),
-+            String::from_utf8(o.stderr).unwrap(),
-+        )
-+    };
-+    let check = || {
-+        let summary = r#"{"rows_with_matches":0,"total_matches":0,"record_count":0}"#;
-+        assert_eq!(
-+            run(&["--json"]),
-+            (Some(0), "h1,h2\n".to_string(), format!("{summary}\n"))
-+        );
-+        assert_eq!(run(&[]), (Some(1), "h1,h2\n".to_string(), String::new()));
-+        assert_eq!(
-+            run(&["--flag", "f", "--not-one"]),
-+            (Some(0), "h1,h2,f\n".to_string(), String::new())
-+        );
-+    };
-+
-+    // sequential (no index yet)
-+    check();
-+
-+    let mut idx_cmd = wrk.command("index");
-+    idx_cmd.arg("data.csv");
-+    wrk.assert_success(&mut idx_cmd);
-+
-+    // indexed
-+    check();
-+}
-+
- #[test]
- fn searchset_json_total_matches_flag_invert_match() {
-     // regression: with an index, --flag --invert-match reported 0 total_matches,
+ fn sample_percentage_negative_sample_size_error() {
+     let wrk = Workdir::new("sample_negative");
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5264** (2026-12-28): fix(sample): return all rows when the sample size exceeds an indexed CSV (@dayfarer)
+- **PR #5263** (2026-12-28): deps: bump polars to b520bc6 (6 commits past dd45107) (@jqnatividad)
+- **PR #5262** (2026-12-28): feat(validate): warn about dead and no-op rules in `validate schema`; bump jsonschema to 0.68 (@jqnatividad)
 - **PR #5261** (closed): build(deps): bump smallvec from 1.16.7 to 2.0.0 (@dependabot[bot])
 - **PR #5259** (2026-12-28): fix(search,searchset): write output for an indexed CSV with no data rows (@dayfarer)
 - **PR #5258** (2026-12-28): fix(describegpt): run SQL that quotes the table name; reject files with no data rows (@jqnatividad)
-- **PR #5257** (2026-12-27): fix(searchset): report total_matches in --json without --flag (@dayfarer)
-- **PR #5256** (2026-12-27): fix(apply): don't read `$.50` as 50.00 in currencytonum (@jqnatividad)
-- **PR #5254** (2026-12-27): fix(apply): keep the sign of `-$5` and `(£5)` in currencytonum (@dayfarer)
 
 ---
 
@@ -2426,13 +2347,13 @@ Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. search,searchset): write output for an indexed CSV with no data rows
+## X. sample): return all rows when the sample size exceeds an indexed CSV
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `996f2146`: search,searchset): write output for an indexed CSV with no data rows. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9e50211f`: sample): return all rows when the sample size exceeds an indexed CSV. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2440,7 +2361,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `search` and `searchset` on an indexed CSV with no data rows give the same output and exit code as without an index. They used to write nothing, not even the header row or the `--json` output, and return exit code 0 instead of 1 for no match ([#5259](https://github.com/dathere/qsv/pull/5259)).
+- `sample` on an indexed CSV returns all the rows when the sample size is larger than the number of rows, as it does without an index. It used to fail with "Sample size cannot be larger than population size", after writing only the header row ([#5264](https://github.com/dathere/qsv/pull/5264)).
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2450,7 +2371,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `996f2146` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9e50211f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

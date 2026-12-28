@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T20:17:50.829Z",
-  "total_records": 4945,
+  "last_updated": "2026-12-28T20:31:39.535Z",
+  "total_records": 4947,
   "domains": {
     "A": {
       "total": 62,
@@ -153,7 +153,7 @@
       ]
     },
     "D": {
-      "total": 1576,
+      "total": 1578,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1730,7 +1730,9 @@
         "domain_intelligence-research-knowledge-intelligence-oracomputing-muse-glimmer-1-5-30b-ora-gguf-core-",
         "DOM-D-783DD740",
         "domain_intelligence-research-knowledge-intelligence-hf-oracomputing-muse-glimmer-1-5-30b-ora-gguf-le",
-        "DOM-D-FFE7C43D"
+        "DOM-D-FFE7C43D",
+        "domain_intelligence-research-knowledge-intelligence-flox-flox-core-invariants",
+        "domain_intelligence-research-knowledge-intelligence-flox-flox-learnings-core-invariants"
       ]
     },
     "E": {
@@ -15002,8 +15004,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "dda2608586af74ed832d106edbb25c62e15985c42d26d0f91440ea014e6e9213",
-      "created_at": "2026-12-28T15:53:47.607Z"
+      "content_hash": "3a393c72c92158f7dfbf7a17f807212fc3769461d2676c8322fbdb6357d5f799",
+      "created_at": "2026-12-28T20:31:27.230Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -15071,8 +15073,8 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-learnings-architecture-intelligence-dathere-qsv-learnings-core-invar.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "cb367b2c95234f6396ac1381df9e0a5351a83107e82f065a02502b105aa07968",
-      "created_at": "2026-12-28T15:53:55.785Z"
+      "content_hash": "f03748054548805df4ad711877bc4807c6b2b9d5b69885cd5cf24e5a16ff27a8",
+      "created_at": "2026-12-28T20:31:39.535Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants",
@@ -27488,8 +27490,8 @@
       "title": "Human & Need Intelligence: DefGuard/defguard Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-defguard-defguard-human-need-intelligence-defguard-defguard-core-invariants.md",
       "repository": "DefGuard/defguard",
-      "content_hash": "d0d25f99b4dda223152a8fdd7db53267ce41e8a27a6546f9f0db6a391d518883",
-      "created_at": "2026-12-23T00:13:03.784Z"
+      "content_hash": "2f3ad06dc55a5482f23faad489fa302fba21f638454174ba63a26b9f595d45f8",
+      "created_at": "2026-12-28T20:31:22.386Z"
     },
     "domain_intelligence-design-intelligence-sharkdp-bat-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-sharkdp-bat-learnings-core-invariants",
@@ -27506,8 +27508,8 @@
       "title": "Human & Need Intelligence: defguard-defguard-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-defguard-defguard-learnings-human-need-intelligence-defguard-defguard-learnings-.md",
       "repository": "defguard-defguard-learnings",
-      "content_hash": "e6e4d1cb5c526a4e30de535dae041050c872d928e5eebb3fff72e13fabb2bc63",
-      "created_at": "2026-12-23T00:13:18.000Z"
+      "content_hash": "523057fac5dac1178b344a4fa37d973528f0dec1873146529cf8b7f8d8f3969c",
+      "created_at": "2026-12-28T20:31:36.154Z"
     },
     "domain_intelligence-architecture-intelligence-databendlabs-databend-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-databendlabs-databend-core-invariants",
@@ -90032,6 +90034,24 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-28T18:46:43.253Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-flox-flox-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-flox-flox-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: flox/flox Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-flox-flox-research-knowledge-intelligence-flox-flox-core-invariants.md",
+      "repository": "flox/flox",
+      "content_hash": "34a71abc64fb1e060b729d0c06759aea593ec1723ae072eb9dc641440d9759ed",
+      "created_at": "2026-12-28T20:31:12.705Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-flox-flox-learnings-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-flox-flox-learnings-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: flox-flox-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-flox-flox-learnings-research-knowledge-intelligence-flox-flox-learnings-core-inv.md",
+      "repository": "flox-flox-learnings",
+      "content_hash": "ba7e3eedafbfc9d254d0528f35c3754b1e17ad49c1ada25ca511d5e49e511d02",
+      "created_at": "2026-12-28T20:31:34.067Z"
     }
   }
 }

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-28T20:17:51.147Z",
+  "last_updated": "2026-12-28T20:31:39.867Z",
   "total_verified_learnings": 9434,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42063,
+  "total_items": 42072,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112142,10 +112142,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "5e0ab852",
-      "content_hash": "cc5bba301ca6a6acf0599287462e9c2c4a3506b110bb07e0f9ab2447b84f5575",
+      "source_version": "9e50211f",
+      "content_hash": "8b09a5dd20c42eb3c417f7d6ace1a6b372c1a68b0c3bde4ddeacef9de6a523be",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T17:16:26.802Z"
+      "persisted_at": "2026-12-28T20:31:27.625Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -112179,9 +112179,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dathere-qsv-learnings",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "5807306ce16d74046ca78b2f4a6eea1a7e712032920f495510bc4d2729d5c266",
+      "content_hash": "4b68277536e5829df06acff3d955d36fc1fc7fd40c641d63a9cefa8b82adbd78",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T17:16:35.104Z"
+      "persisted_at": "2026-12-28T20:31:39.867Z"
     },
     "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels": {
       "item_id": "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels",
@@ -224873,8 +224873,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "5e0ab852",
-      "content_hash": "5b7971cb8bd750b39122d980e4d4a9de97590ffe1017c0a774ae04029c0fdc7a",
+      "source_version": "9e50211f",
+      "content_hash": "e00e65371ccbfb58a10cd8b66579f05149e808fd7e03a517751a4bcbc7d95841",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -225547,6 +225547,11 @@
           "number": 16295,
           "title": "warn about dead and no-op rules in `validate schema`; bump jsonschema",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16316,
+          "title": "return all rows when the sample size exceeds an indexed CSV",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225554,7 +225559,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T17:16:24.657Z",
+      "verified_at": "2026-12-28T20:31:25.988Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227387,10 +227392,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "76f616f7",
-      "content_hash": "dda2608586af74ed832d106edbb25c62e15985c42d26d0f91440ea014e6e9213",
+      "source_version": "9e50211f",
+      "content_hash": "3a393c72c92158f7dfbf7a17f807212fc3769461d2676c8322fbdb6357d5f799",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T15:53:47.607Z"
+      "persisted_at": "2026-12-28T20:31:27.230Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -227460,9 +227465,9 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "cb367b2c95234f6396ac1381df9e0a5351a83107e82f065a02502b105aa07968",
+      "content_hash": "f03748054548805df4ad711877bc4807c6b2b9d5b69885cd5cf24e5a16ff27a8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T15:53:55.785Z"
+      "persisted_at": "2026-12-28T20:31:39.535Z"
     },
     "learn-huggingface-qwen-qwen3-8-flash-next": {
       "learning_id": "learn-huggingface-qwen-qwen3-8-flash-next",
@@ -261340,8 +261345,8 @@
       "slug": "flox-flox",
       "platform": "github",
       "source_url": "https://github.com/flox/flox",
-      "source_version": "dbdd59a1",
-      "content_hash": "325af7a766ab37e7b82174c8e10de0fb26574321e459a000877dd69d180d489b",
+      "source_version": "0a5e4584",
+      "content_hash": "52028df1e57d17152e1ae6a678f9da3811133316f09ab5de0e1f179e56a0ef79",
       "dossier_path": "07_PROJECT_LEARNING/flox-flox-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/flox-flox-learnings.md",
       "promoted_rules": [
@@ -261469,6 +261474,11 @@
           "number": 15680,
           "title": "do not add the stdenv compiler to manifest builds",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16314,
+          "title": "add a core BuildCoordinate type for show and publish (ECO-458)",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -261476,7 +261486,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T23:07:56.484Z",
+      "verified_at": "2026-12-28T20:31:11.468Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -261530,10 +261540,10 @@
       "relative_path": "08_VERIFICATION/flox-flox-verification-protocol-empirical-defect-shield-for-flox-flox.md",
       "title": "Verification Protocol: Empirical Defect Shield for flox/flox",
       "repository": "flox/flox",
-      "source_version": "dbdd59a1",
-      "content_hash": "32b763e65ea4315b165ad206be96e045dc4140599f6bff656b10f130109d894c",
+      "source_version": "0a5e4584",
+      "content_hash": "5d5b7990117bb472b10150916b62ea411244e3fe4c2c45a489276a31599b7c65",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T23:07:58.629Z"
+      "persisted_at": "2026-12-28T20:31:13.103Z"
     },
     "rule-8572": {
       "learning_id": "rule-8572",
@@ -261593,9 +261603,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for flox-flox-learnings",
       "repository": "flox-flox-learnings",
       "source_version": "HEAD",
-      "content_hash": "e6fcb5a76ec8a1b85bd694edeb11e3735b2fa0044c3480b8a09845c5ea6fa4ff",
+      "content_hash": "c2cce8f76a33a276b8c35ec7ac26efe17f602fc186bc75e051724399bf2cabd4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T23:08:16.669Z"
+      "persisted_at": "2026-12-28T20:31:34.402Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-pyannote-speaker-diarization-community-1-lear": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-pyannote-speaker-diarization-community-1-lear",
@@ -285327,8 +285337,8 @@
       "slug": "defguard-defguard",
       "platform": "github",
       "source_url": "https://github.com/DefGuard/defguard",
-      "source_version": "c95311cb",
-      "content_hash": "5e57c5de61f2edcaa81c4dba30edbfc46a22ae9bb29f7baf7ef532d47302abf1",
+      "source_version": "1fd1d018",
+      "content_hash": "5c249d1ce065db3367a0a77fb6e5a9820794a4b5bfcf4cb150dd1bfa76784b5f",
       "dossier_path": "07_PROJECT_LEARNING/defguard-defguard-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/defguard-defguard-learnings.md",
       "promoted_rules": [
@@ -285401,6 +285411,11 @@
           "number": 15533,
           "title": "revert unnecessary MSRV bump",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16315,
+          "title": "port e2e logout race fix from dev",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -285408,7 +285423,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T00:13:02.025Z",
+      "verified_at": "2026-12-28T20:31:21.080Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -285450,10 +285465,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-defguard-defguard-human-need-intelligence-defguard-defguard-core-invariants.md",
       "title": "Human & Need Intelligence: DefGuard/defguard Core Invariants",
       "repository": "DefGuard/defguard",
-      "source_version": "c95311cb",
-      "content_hash": "d0d25f99b4dda223152a8fdd7db53267ce41e8a27a6546f9f0db6a391d518883",
+      "source_version": "1fd1d018",
+      "content_hash": "2f3ad06dc55a5482f23faad489fa302fba21f638454174ba63a26b9f595d45f8",
       "domain_letter": "A",
-      "persisted_at": "2026-12-23T00:13:03.784Z"
+      "persisted_at": "2026-12-28T20:31:22.386Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-defguard-defguard": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-defguard-defguard",
@@ -285462,10 +285477,10 @@
       "relative_path": "08_VERIFICATION/defguard-defguard-verification-protocol-empirical-defect-shield-for-defguard-def.md",
       "title": "Verification Protocol: Empirical Defect Shield for DefGuard/defguard",
       "repository": "DefGuard/defguard",
-      "source_version": "c95311cb",
-      "content_hash": "f722b9a6f058e7a76143b080dd64444a31e920559a0bf2ef25baa98b6d10f60e",
+      "source_version": "1fd1d018",
+      "content_hash": "480c0a46796d8165663b59d3baea3a1b6f6a522d2883ecef7f7c58e434b9ccbf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T00:13:04.233Z"
+      "persisted_at": "2026-12-28T20:31:22.722Z"
     },
     "domain_intelligence-design-intelligence-sharkdp-bat-learnings-core-invariants": {
       "item_id": "domain_intelligence-design-intelligence-sharkdp-bat-learnings-core-invariants",
@@ -285499,9 +285514,9 @@
       "title": "Human & Need Intelligence: defguard-defguard-learnings Core Invariants",
       "repository": "defguard-defguard-learnings",
       "source_version": "HEAD",
-      "content_hash": "e6e4d1cb5c526a4e30de535dae041050c872d928e5eebb3fff72e13fabb2bc63",
+      "content_hash": "523057fac5dac1178b344a4fa37d973528f0dec1873146529cf8b7f8d8f3969c",
       "domain_letter": "A",
-      "persisted_at": "2026-12-23T00:13:18.000Z"
+      "persisted_at": "2026-12-28T20:31:36.154Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-defguard-defguard-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-defguard-defguard-learnings",
@@ -285511,9 +285526,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for defguard-defguard-learnings",
       "repository": "defguard-defguard-learnings",
       "source_version": "HEAD",
-      "content_hash": "39833a5984435b8114c2124f099243b85b6b68aa60dbdd4093d1247a3ca4e0ec",
+      "content_hash": "95e50c89e9e7d12a5c4bf72631fc37e6844c361c0f73a29a9ed7f88c9aa32db5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T00:13:18.445Z"
+      "persisted_at": "2026-12-28T20:31:36.482Z"
     },
     "rule-8789": {
       "learning_id": "rule-8789",
@@ -593005,6 +593020,120 @@
       "content_hash": "5b81f0fcc4a2f7685213ba88e28df23b660ed3e1fbedcdc6e4c1fdede41f3717",
       "domain_letter": "H",
       "persisted_at": "2026-12-28T20:17:46.271Z"
+    },
+    "rule-16314": {
+      "learning_id": "rule-16314",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16314,
+      "title": "add a core BuildCoordinate type for show and publish (ECO-458)",
+      "source_url": "https://github.com/flox/flox",
+      "source_version": "0a5e4584",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T20:31:11.468Z"
+    },
+    "candidate_directive-add-a-core-buildcoordinate-type-for-show-and-publish-eco-458": {
+      "item_id": "candidate_directive-add-a-core-buildcoordinate-type-for-show-and-publish-eco-458",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-G3ES-add-a-core-buildcoordinate-type-for-show-and-publish-eco-458.md",
+      "title": "add a core BuildCoordinate type for show and publish (ECO-458)",
+      "repository": "flox-flox-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3a1386309d80165a1aab82e28ed6f57cc491314f5d19e9ad61bdcc6262806a10",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-28T20:31:33.701Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-flox-flox-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-flox-flox-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-flox-flox-research-knowledge-intelligence-flox-flox-core-invariants.md",
+      "title": "Research & Knowledge Intelligence: flox/flox Core Invariants",
+      "repository": "flox/flox",
+      "source_version": "0a5e4584",
+      "content_hash": "34a71abc64fb1e060b729d0c06759aea593ec1723ae072eb9dc641440d9759ed",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-28T20:31:12.705Z"
+    },
+    "rule-16315": {
+      "learning_id": "rule-16315",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16315,
+      "title": "port e2e logout race fix from dev",
+      "source_url": "https://github.com/DefGuard/defguard",
+      "source_version": "1fd1d018",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T20:31:21.080Z"
+    },
+    "candidate_directive-port-e2e-logout-race-fix-from-dev": {
+      "item_id": "candidate_directive-port-e2e-logout-race-fix-from-dev",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-G505-port-e2e-logout-race-fix-from-dev.md",
+      "title": "port e2e logout race fix from dev",
+      "repository": "defguard-defguard-learnings",
+      "source_version": "HEAD",
+      "content_hash": "77927017948c9bcbfd85edfcbad21f3a5054061d49f917794040b316f5ee5101",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-28T20:31:35.766Z"
+    },
+    "rule-16316": {
+      "learning_id": "rule-16316",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16316,
+      "title": "return all rows when the sample size exceeds an indexed CSV",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "9e50211f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T20:31:25.988Z"
+    },
+    "candidate_directive-return-all-rows-when-the-sample-size-exceeds-an-indexed-csv": {
+      "item_id": "candidate_directive-return-all-rows-when-the-sample-size-exceeds-an-indexed-csv",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FY4D-return-all-rows-when-the-sample-size-exceeds-an-indexed-csv.md",
+      "title": "return all rows when the sample size exceeds an indexed CSV",
+      "repository": "dathere/qsv",
+      "source_version": "9e50211f",
+      "content_hash": "3f104804ab7ec9bfcd6e24f79573f7c590bb98841384ca3273d285b81ef35741",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-28T20:31:26.847Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-flox-flox-learnings-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-flox-flox-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-flox-flox-learnings-research-knowledge-intelligence-flox-flox-learnings-core-inv.md",
+      "title": "Research & Knowledge Intelligence: flox-flox-learnings Core Invariants",
+      "repository": "flox-flox-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ba7e3eedafbfc9d254d0528f35c3754b1e17ad49c1ada25ca511d5e49e511d02",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-28T20:31:34.067Z"
+    },
+    "candidate_directive-sample-return-all-rows-when-the-sample-size-exceeds-an-indexed-csv": {
+      "item_id": "candidate_directive-sample-return-all-rows-when-the-sample-size-exceeds-an-indexed-csv",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-G7MJ-sample-return-all-rows-when-the-sample-size-exceeds-an-indexed-csv.md",
+      "title": "sample): return all rows when the sample size exceeds an indexed CSV",
+      "repository": "dathere-qsv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b51c4f1de10cf679b99ea83c389e0b765b531d05fc85b802176739341fb3195b",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-28T20:31:39.164Z"
     }
   },
   "ai-builder-brain": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-28T20:17:40.295Z",
+  "last_updated": "2026-12-28T20:31:26.435Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "5b7971cb8bd750b39122d980e4d4a9de97590ffe1017c0a774ae04029c0fdc7a",
-      "verified_at": "2026-12-28T17:16:25.353Z",
+      "content_hash": "e00e65371ccbfb58a10cd8b66579f05149e808fd7e03a517751a4bcbc7d95841",
+      "verified_at": "2026-12-28T20:31:26.434Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T17:16:25.353Z"
+      "last_updated": "2026-12-28T20:31:26.434Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -3801,14 +3801,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-defguard-defguard",
-      "content_hash": "5e57c5de61f2edcaa81c4dba30edbfc46a22ae9bb29f7baf7ef532d47302abf1",
-      "verified_at": "2026-12-23T00:13:02.653Z",
+      "content_hash": "5c249d1ce065db3367a0a77fb6e5a9820794a4b5bfcf4cb150dd1bfa76784b5f",
+      "verified_at": "2026-12-28T20:31:21.605Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T00:13:02.653Z"
+      "last_updated": "2026-12-28T20:31:21.605Z"
     },
     "tamagui/tamagui": {
       "repository": "tamagui/tamagui",
@@ -5001,14 +5001,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-flox-flox",
-      "content_hash": "325af7a766ab37e7b82174c8e10de0fb26574321e459a000877dd69d180d489b",
-      "verified_at": "2026-12-23T23:07:57.108Z",
+      "content_hash": "52028df1e57d17152e1ae6a678f9da3811133316f09ab5de0e1f179e56a0ef79",
+      "verified_at": "2026-12-28T20:31:11.915Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T23:07:57.108Z"
+      "last_updated": "2026-12-28T20:31:11.915Z"
     },
     "wix/react-native-navigation": {
       "repository": "wix/react-native-navigation",

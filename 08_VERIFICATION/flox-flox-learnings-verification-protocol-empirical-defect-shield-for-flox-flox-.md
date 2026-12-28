@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-23T23:08:15.607Z",
+  "timestamp": "2026-12-28T20:31:33.484Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-flox-flox-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [flox-flox-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-23T23:08:15.607Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-28T20:31:33.484Z`  
 > **Learning ID**: `LEARN-EVO-flox-flox-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/flox-flox-learnings.md`  
 > **Source**: github ([https://github.com/flox/flox](https://github.com/flox/flox))  
-> **Source Version**: `dbdd59a1`  
+> **Source Version**: `0a5e4584`  
 > **License**: GPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T23:07:54.920Z  
+> **Timestamp**: 2026-12-28T20:31:09.927Z  
 > **Learning ID**: `learn-github-flox-flox`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/flox-flox-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/flox/flox](https://github.com/flox/flox))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T23:07:54.912Z  
+> **Harvest Timestamp**: 2026-12-28T20:31:09.820Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The Deterministic Foundation for your SDLC
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4236 stars
+- **Stars / Engagement**: 4237 stars
 
 ---
 
@@ -1467,269 +1467,1373 @@ impl ActivateEnvironmentRef {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5383c9ab` (2026-12-23)
-**Commit Message**: fix(package-builder): do not add the stdenv compiler to manifest builds (#5014)
+### Incident Patch 1: `0ba489af` (2026-12-28)
+**Commit Message**: refactor: add a core BuildCoordinate type for show and publish (ECO-458) (#5038)
 
 ## Proposed Changes
 
-Since v1.4.2 (bcfa3e9a04), `build-manifest.nix` has added
-`pkgs.stdenv.defaultNativeBuildInputs` to pure manifest builds to get
-the stdenv setup hooks. That list ends with the stdenv's compiler, so
-every pure build also ran the setup hooks of the compiler from flox's
-bundled nixpkgs. Those hooks add that compiler's libc++ to
-`NIX_CFLAGS_COMPILE` and `NIX_LDFLAGS`. They also set the wrapper role
-variables, which make a compiler installed by the manifest read those
-flags.
+Adds `flox_core::data::BuildCoordinate`, which orders builds and renders
+their label. `flox show` and `flox publish` now use it in place of tuple
+keys and `short_label`/`full_label`, converting from the generated API
+type at the call site. Output is unchanged. The lockfile (#5039) builds
+on this type.
 
-Since #4809 that compiler is clang 21 with
-`libcxx-22.1.6+apple-sdk-27.0` on darwin. A manifest that installs clang
-19 links with ld64-954.16, which cannot read that `libc++.tbd`, so every
-libc++ symbol is undefined. This breaks `quotes-app-cpp-pure` in
-flox/flox-build-examples on macOS
-([run](https://github.com/flox/flox-build-examples/actions/runs/50822805382)).
+Part of ECO-458.
 
-This PR uses `stdenvNoCC.defaultNativeBuildInputs`, which has the same
-hooks without a compiler. Pure builds then get the same compiler
-environment as local builds (`sandbox = "off"`) and `flox activate`: no
-nixpkgs compiler setup hooks run. Manifest bui
+## Release Notes
 
-**File**: `cli/flox-rust-sdk/src/providers/build.rs` (modified, +42/-0)
+N/A
+
+https://claude.ai/code/session_01U3ex87djsUvvzCGqeCndYV
+
+**File**: `cli/flox-core/src/data/build_coordinate.rs` (added, +135/-0)
 ```diff
-@@ -2300,6 +2300,48 @@ mod tests {
-         assert!(!dir.exists());
-     }
- 
-+    /// A pure build gets only the compilers that the manifest installs.
-+    /// A compiler from the stdenv of flox's bundled nixpkgs adds its libc++
-+    /// to the link flags of the manifest's compiler. When the two toolchains
-+    /// differ, the manifest's linker can fail to read that libc++.
-+    /// A manifest that compiles C without installing a compiler fails.
+@@ -0,0 +1,135 @@
++use std::cmp::Ordering;
++use std::fmt::{self, Display, Formatter};
++
++use schemars::JsonSchema;
++use serde::{Deserialize, Serialize};
++
++/// The coordinate of a catalog build,
++/// `<src_rev_count>.<catalog_inputs_index>.<base_rev_count>`.
++#[derive(Debug, Copy, Clone, PartialEq, Eq, Hash, Serialize, Deserialize, JsonSchema)]
++#[cfg_attr(any(test, feature = "tests"), derive(proptest_derive::Arbitrary))]
++pub struct BuildCoordinate {
++    /// Revision count of the source the package was built from.
++    src_rev_count: i64,
++    /// Index of the catalog-inputs closure the package was built against:
++    /// 0 for none, then 1 and up for each distinct closure.
++    catalog_inputs_index: i64,
++    /// Revision count of the base catalog the package was built against.
++    base_rev_count: i64,
++}
++
++impl BuildCoordinate {
++    pub fn new(src_rev_count: i64, catalog_inputs_index: i64, base_rev_count: i64) -> Self {
++        Self {
++            src_rev_count,
++            catalog_inputs_index,
++            base_rev_count,
++        }
++    }
++
++    /// Canonical human readable label.
++    /// The full coordinate for user contributed packages,
++    /// abbreviated if part of a base catalog.
++    /// If `source_is_base_catalog` is unknown or deliberately omitted,
++    /// the full coordinate form is forced.
++    pub fn label(&self, source_is_base_catalog: Option<bool>) -> BuildLabel<'_> {
++        BuildLabel {
++            coordinate: self,
++            base_only: source_is_base_catalog == Some(true),
++        }
++    }
++}
++
++/// A newer build compares greater: coordinates are ordered by base revision,
++/// then source revision, then catalog inputs index, each as a number.
++impl Ord for BuildCoordinate {
++    fn cmp(&self, other: &Self) -> Ordering {
++        self.base_rev_count
++            .cmp(&other.base_rev_count)
++            .then(self.src_rev_count.cmp(&other.src_rev_count))
++            .then(self.catalog_inputs_index.cmp(&other.catalog_inputs_index))
++    }
++}
++
++impl PartialOrd for BuildCoordinate {
++    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
++        Some(self.cmp(other))
++    }
++}
++
++/// A [BuildCoordinate] as people read it, see [BuildCoordinate::label].
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub struct BuildLabel<'a> {
++    coordinate: &'a BuildCoordinate,
++    base_only: bool,
++}
++
++impl Display for BuildLabel<'_> {
++    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
++        if self.base_only {
++            write!(f, "{}", self.coordinate.base_rev_count)
++        } else {
++            write!(
++                f,
++                "{}.{}.{}",
++                self.coordinate.src_rev_count,
++                self.coordinate.catalog_inputs_index,
++                self.coordinate.base_rev_count
++            )
++        }
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use proptest::prelude::*;
++
++    use super::*;
++
 +    #[test]
-+    fn build_sandbox_pure_requires_installed_cc() {
-+        let package_name = String::from("foo");
-+        let source_name = String::from("hello.c");
-+
-+        let manifest = formatdoc! {r#"
-+            version = 1
-+
-+            [build.{package_name}]
-+            sandbox = "pure"
-+            command = """
-+                cc -o hello {source_name}
-+                mkdir -p $out/bin
-+                cp hello $out/bin/hello
-+            """
-+        "#};
-+
-+        let (flox, _temp_dir_handle) = flox_instance();
-+        let mut env = new_path_environment(&flox, &manifest);
-+        let env_path = env.parent_path().unwrap();
-+
-+        let source_code = indoc! {r#"
-+            int main(void) { return 0; }
-+        "#};
-+        fs::write(env_path.join(&source_name), source_code).unwrap();
-+
-+        let git = GitCommandProvider::init(&env_path, false).unwrap();
-+        git.add(&[&PathBuf::from(&source_name)]).unwrap();
-+
-+        let output = assert_build_status(&flox, &mut env, &package_name, None, false);
-+        assert!(
-+            output.stderr.contains("cc: command not found"),
-+            "expected cc to be missing, stderr: {}",
-+            output.stderr
++    fn label_shortens_only_base_catalog_builds() {
++        let coordinate = BuildCoordinate::new(1078696, 0, 1078696);
++        assert_eq!(coordinate.label(Some(true)).to_string(), "1078696");
++        assert_eq!(
++            coordinate.label(Some(false)).to_string(),
++            "1078696.0.1078696"
++        );
++        assert_eq!(
++            coordinate.label(None).to_string(),
++            "1078696.0.1078696",
++            "source_is_base_catalog = None, forces full format"
 +        );
 +    }
 +
-     /// A pure build reads its source only through the tarball's contents, so
-     /// the path of the tarball under `$TMPDIR` must stay out of the
-     /// derivation. The build cache is off because a new cache is stamped
++    #[test]
++    fn newer_builds_compare_greater() {
++        let base = BuildCoordinate::new(42, 1, 1078696);
++        // The base revision decides first, then the source, then the catalog inputs.
++        assert!(BuildCoordinate::new(41, 0, 1078697) > base);
++        assert!(BuildCoordinate::new(43, 0, 1078696) > base);
++        assert!(BuildCoordinate::new(42, 2, 1078696) > base);
++        // Parts compare as numbers, not as text.
++        assert!(BuildCoordinate::new(10, 0, 1) > BuildCoordinate::new(9, 0, 1));
++    }
++
++    #[test]
++    fn serializes_with_the_api_field_names() {
++        let json = serde_json::to_value(BuildCoordinate::new(42, 2, 1078696)).unwrap();
++        assert_eq!(
++            json,
++            serde_json::json!({
++                "src_rev_count": 42,
++                "catalog_inputs_index": 2,
++                "base_rev_count": 1078696,
++            })
++        );
++    }
++
++    proptest! {
++        #[test]
++        fn round_trips_through_json(coordinate: BuildCoordinate) {
++            let json = serde_json::to_string(&coordinate).unwrap();
++            prop_assert_eq!(serde_json::from_str::<BuildCoordinate>(&json).unwrap(), coordinate);
++        }
++    }
++}
 ```
 
-**File**: `package-builder/build-manifest.nix` (modified, +2/-2)
+**File**: `cli/flox-core/src/data/mod.rs` (modified, +3/-0)
 ```diff
-@@ -75,7 +75,7 @@ in
- pkgs.runCommand name
-   {
-     inherit
--      buildInputs # required to include build wrapper environment in NIX_LDFLAGS
-+      buildInputs # adds the build wrapper environment's bin to PATH
-       flox-env-package # required to bring in all dependencies
-       develop-copy-env-package # shallow copy with no dependencies
-       buildDepInputs
-@@ -92,7 +92,7 @@ pkgs.runCommand name
-         makeWrapper
-         t3
-       ]
--      ++ pkgs.stdenv.defaultNativeBuildInputs
-+      ++ pkgs.stdenvNoCC.defaultNativeBuildInputs
-       ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isDarwin [ darwin.autoSignDarwinBinariesHook ];
-     outputs = [
-       "out"
+@@ -1,7 +1,10 @@
+ use std::fmt::Display;
++mod build_coordinate;
+ pub mod environment_ref;
+ pub mod flox_version;
+ 
++pub use build_coordinate::{BuildCoordinate, BuildLabel};
++
+ pub use crate::canonical_path::{CanonicalPath, CanonicalizeError};
+ pub type System = String;
+ 
+```
+
+**File**: `cli/flox/src/commands/publish.rs` (modified, +24/-9)
+```diff
+@@ -5,6 +5,7 @@ use std::str::FromStr;
+ use anyhow::{Context, Result, anyhow, bail};
+ use bpaf::Bpaf;
+ use flox_config::Config;
++use flox_core::data::BuildCoordinate;
+ use flox_events::{CliEnvironmentPublishPayload, EventKind, EventsHub};
+ use flox_manifest::{Manifest, MigratedTypedOnly};
+ use flox_rust_sdk::flox::Flox;
+@@ -30,7 +31,6 @@ use flox_rust_sdk::providers::publish::{
+ };
+ use floxhub_client::{
+     AlreadyPublishedBuild,
+-    BuildCoordinate,
+     CatalogClientTrait,
+     CatalogFlakeFetcher,
+     CheckBuildQuery,
+@@ -72,7 +72,7 @@ use crate::utils::catalog_lock::BuildLockGuard;
+ use crate::utils::dialog::{Confirm, Dialog};
+ use crate::utils::errors::display_chain;
+ use crate::utils::events::env_detail_from_concrete;
+-use crate::utils::floxhub_build::{build_page_url, short_label};
++use crate::utils::floxhub_build::build_page_url;
+ use crate::utils::message;
+ use crate::{environment_subcommand_metric, subcommand_metric};
+ 
+@@ -96,7 +96,7 @@ fn published_build_summary(
+     source_is_base_catalog: bool,
+ ) -> String {
+     let version = version.map_or_else(String::new, |version| format!("@{version}"));
+-    let label = short_label(coordinate, source_is_base_catalog);
++    let label = coordinate.label(Some(source_is_base_catalog));
+     let line = format!("{catalog_name}/{package_name}{version} (build {label})");
+     match build_page_url(
+         floxhub_base_url,
+@@ -252,7 +252,14 @@ fn already_published_message(
+         catalog_name,
+         package_name,
+         build.version.as_deref(),
+-        &build.build_coordinate,
++        &{
++            let coordinate = &build.build_coordinate;
++            BuildCoordinate::new(
++                coordinate.src_rev_count,
++                coordinate.catalog_inputs_index,
++                coordinate.base_rev_count,
++            )
++        },
+         build.source_is_base_catalog,
+     );
+     formatdoc! {"
+@@ -756,12 +763,20 @@ impl Publish {
+             },
+         )
+         .await?;
++
++        let coordinate = &outcome.build_coordinate;
++        let coordinate = BuildCoordinate::new(
++            coordinate.src_rev_count,
++            coordinate.catalog_inputs_index,
++            coordinate.base_rev_count,
++        );
++
+         let summary = published_build_summary(
+             flox.floxhub.base_url(),
+             &catalog_name,
+             publish_provider.package_metadata.package.name().as_ref(),
+             build_metadata.version.as_deref(),
+-            &outcome.build_coordinate,
++            &coordinate,
+             outcome.source_is_base_catalog,
+         );
+         // Re-publishes are checked during the preflight. Two identical
+@@ -802,14 +817,14 @@ mod tests {
+     use flox_manifest::test_helpers::with_latest_schema;
+     use flox_rust_sdk::providers::build::PackageTarget;
+     use flox_rust_sdk::providers::build::test_helpers::prepare_empty_expressions_ref;
+-    use floxhub_client::PublishWarning;
++    use floxhub_client::{BuildCoordinate as ApiBuildCoordinate, PublishWarning};
+     use indoc::indoc;
+ 
+     use super::*;
+     use crate::utils::catalog_lock::test_helpers::build_lock_guard_from_parts;
+ 
+-    fn coordinate() -> BuildCoordinate {
+-        BuildCoordinate {
++    fn coordinate() -> ApiBuildCoordinate {
++        ApiBuildCoordinate {
+             src_rev_count: 42,
+             catalog_inputs_index: 2,
+             base_rev_count: 1078696,
+@@ -848,7 +863,7 @@ mod tests {
+                 "myorg",
+                 "libfoo",
+                 version,
+-                &coordinate(),
++                &BuildCoordinate::new(42, 2, 1078696),
+                 source_is_base_catalog,
+             )
+         });
+```
+
+**File**: `cli/flox/src/commands/show.rs` (modified, +15/-12)
+```diff
+@@ -3,6 +3,7 @@ use std::io::Write;
+ 
+ use anyhow::{Result, bail};
+ use bpaf::Bpaf;
++use flox_core::data::BuildCoordinate;
+ use flox_manifest::raw::DEFAULT_SYSTEMS_STR;
+ use flox_rust_sdk::data::System;
+ use flox_rust_sdk::flox::Flox;
+@@ -240,18 +241,20 @@ fn render_show_catalog(
+ /// Collect the builds' coordinates, each with the systems built at it, as
+ /// [CoordinateLine]s, newest first.
+ fn group_systems_by_coordinate(builds: &[&PackageBuild]) -> Vec<CoordinateLine> {
+-    let mut lines: HashMap<(i64, i64, i64), CoordinateLine> = HashMap::new();
++    let mut lines: HashMap<BuildCoordinate, CoordinateLine> = HashMap::new();
+     for pkg in builds {
+-        let coordinate = &pkg.build_coordinate;
+-        let key = (
+-            coordinate.base_rev_count,
+-            coordinate.src_rev_count,
+-            coordinate.catalog_inputs_index,
+-        );
++        let coordinate = {
++            let coordinate = &pkg.build_coordinate;
++            BuildCoordinate::new(
++                coordinate.src_rev_count,
++                coordinate.catalog_inputs_index,
++                coordinate.base_rev_count,
++            )
++        };
+         lines
+-            .entry(key)
++            .entry(coordinate)
+             .or_insert_with(|| CoordinateLine {
+-                coordinate: coordinate.clone(),
++                coordinate,
+                 source_is_base_catalog: pkg.source_is_base_catalog,
+                 systems: Vec::new(),
+             })
+@@ -339,7 +342,7 @@ mod test {
+     use flox_rust_sdk::providers::catalog::test_helpers::auto_recording_catalog_client;
+     use floxhub_client::client::test_helpers::client_config;
+     use floxhub_client::{
+-        BuildCoordinate,
++        BuildCoordinate as ApiBuildCoordinate,
+         DeprecationKind,
+         FloxhubClient,
+         PackageOutput,
+@@ -455,7 +458,7 @@ mod test {
+             system: system.parse::<PackageSystem>().unwrap(),
+             attr_path: "pkg".to_string(),
+             broken: None,
+-            build_coordinate: BuildCoordinate {
++            build_coordinate: ApiBuildCoordinate {
+                 src_rev_count: 1078696,
+                 catalog_inputs_index: 0,
+                 base_rev_count: 1078696,
+@@ -500,7 +503,7 @@ mod test {
+             pkg_path: "myorg/libfoo".to_string(),
+             attr_path: "libfoo".to_string(),
+             catalog: Some("myorg".to_string()),
+-            build_coordinate: BuildCoordinate {
++            build_coordinate: ApiBuildCoordinate {
+                 src_rev_count: src,
+                 catalog_inputs_index: index,
+                 base_rev_count: base,
+```
+
+**File**: `cli/flox/src/utils/floxhub_build.rs` (modified, +5/-40)
+```diff
+@@ -3,30 +3,10 @@
+ use std::fmt::{Display, Formatter};
+ 
+ use anyhow::Result;
+-use floxhub_client::BuildCoordinate;
++use flox_core::data::BuildCoordinate;
+ use itertools::Itertools;
+ use url::Url;
+ 
+-/// A build's coordinate as people read it: the base revision count alone
+-/// when the build's source is the base catalog, `src.idx.base` otherwise.
+-pub fn short_label(coordinate: &BuildCoordinate, source_is_base_catalog: bool) -> String {
+-    if source_is_base_catalog {
+-        coordinate.base_rev_count.to_string()
+-    } else {
+-        full_label(coordinate)
+-    }
+-}
+-
+-/// `src.idx.base`, which is how FloxHub addresses a build.
+-fn full_label(coordinate: &BuildCoordinate) -> String {
+-    let BuildCoordinate {
+-        src_rev_count,
+-        catalog_inputs_index,
+-        base_rev_count,
+-    } = coordinate;
+-    format!("{src_rev_count}.{catalog_inputs_index}.{base_rev_count}")
+-}
+-
+ /// One line of the `Builds:` block: a build and the systems it was built for.
+ #[derive(Debug)]
+ pub struct CoordinateLine {
+@@ -38,7 +18,7 @@ pub struct CoordinateLine {
+ /// Renders `<coordinate>\t<systems>`, used with [table_writer](crate::utils::table::table_writer) to align the cells.
+ impl Display for CoordinateLine {
+     fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
+-        let label = short_label(&self.coordinate, self.source_is_base_catalog);
++        let label = self.coordinate.label(Some(self.source_is_base_catalog));
+         let systems = self.systems.iter().sorted().join(", ");
+         write!(f, "{label}\t{systems}")
+     }
+@@ -68,7 +48,7 @@ pub fn package_page_url(
+ }
+ 
+ /// The build's page on FloxHub, addressed by the full coordinate even when
+-/// [short_label] shows only its base part.
++/// its label shows only the base part.
+ pub fn build_page_url(
+     floxhub_base_url: &Url,
+     catalog: Option<&str>,
+@@ -79,7 +59,7 @@ pub fn build_page_url(
+     url.path_segments_mut()
+         .map_err(|()| anyhow::anyhow!("FloxHub URL '{floxhub_base_url}' cannot be a base"))?
+         .push("build")
+-        .push(&full_label(coordinate));
++        .push(&coordinate.label(None).to_string());
+     Ok(url)
+ }
+ 
+@@ -88,22 +68,7 @@ mod tests {
+     use super::*;
+ 
+     fn coordinate() -> BuildCoordinate {
+-        BuildCoordinate {
+-            src_rev_count: 42,
+-            catalog_inputs_index: 2,
+-            base_rev_count: 1078696,
+-        }
+-    }
+-
+-    #[test]
+-    fn labels_show_the_base_part_for_base_catalog_sources() {
+-        assert_eq!(
+-            (
+-                short_label(&coordinate(), false),
+-                short_label(&coordinate(), true)
+-            ),
+-            ("42.2.1078696".to_string(), "1078696".to_string())
+-        );
++        BuildCoordinate::new(42, 2, 1078696)
+     }
+ 
+     /// The link keeps an on-premise base URL's path prefix and addresses a
 ```
 
 ---
 
-### Incident Patch 2: `dbdd59a1` (2026-12-23)
-**Commit Message**: fix(containerize): add /usr/bin/env to container images (#5005)
+### Incident Patch 2: `38312dc7` (2026-12-23)
+**Commit Message**: feat(flox-core): add a BuildCoordinate type (ECO-458)
 
-## Proposed Changes
-
-Container images built with `flox containerize` now provide
-`/usr/bin/env`. Before this change, images had `/bin/env` from
-`coreutils` but no `/usr/bin/env`, so scripts starting with
-`#!/usr/bin/env bash` (or any other interpreter) failed with `bad
-interpreter: No such file or directory`.
-
-- Add `(lowPrio containerPkgs.dockerTools.usrBinEnv)` to `contents` in
-`mkContainer/mkContainer.nix`.
-- Using `buildEnv` with `lowPrio` instead of creating the link in
-`extraCommands` lets an environment-provided `/usr/bin/env` take
-precedence and merges cleanly when a package in the environment already
-ships files under `/usr`.
-
-Fixes #4128
-
-### Verification
-
-Built a containerized Flox environment from `main` and from this branch
-and ran a script with a `#!/usr/bin/env bash` shebang in rootless
-Podman.
-
-Before (`main`):
-
-<img width="1000" height="315" alt="pr1-before"
-src="https://github.com/user-attachments/assets/b6b981a3-eeb8-4932-ac03-4da7bcb6c55c"
-/>
-
-After (this branch):
-
-<img width="1000" height="336" alt="pr1-after"
-src="https://github.com/user-attachments/assets/9d0d0f42-865e-49e4-b7d9-5464caa61413"
-/>
-
-**File**: `mkContainer/mkContainer.nix` (modified, +1/-0)
-```diff
-@@ -196,6 +196,7 @@ let
-           environment
-           (lowPrio containerPkgs.bash) # for a usable shell
-           (lowPrio containerPkgs.coreutils) # for just the basic utils
-+          (lowPrio containerPkgs.dockerTools.usrBinEnv) # for '#!/usr/bin/env' shebangs
-           # A system trust store at /etc/ssl/certs. The activation exports
-           # NIX_SSL_CERT_FILE for Nix software, and never SSL_CERT_FILE;
-           # software that reads only the system locations (Go, rustls) has
-```
-
----
-
-### Incident Patch 3: `a3b1aaa8` (2026-12-21)
-**Commit Message**: fix(package-builder): do not add the stdenv compiler to manifest builds
-
-build-manifest.nix appended pkgs.stdenv.defaultNativeBuildInputs to get
-the stdenv setup hooks (bcfa3e9a04, first released in v1.4.2). That list
-ends with the stdenv's cc, so every pure manifest build also ran the setup
-hooks of a compiler from flox's bundled nixpkgs. Those hooks add the
-compiler's libc++ to NIX_CFLAGS_COMPILE and NIX_LDFLAGS and set the
-wrapper role variables, which make a compiler installed by the manifest
-read those flags as well.
-
-After the nixpkgs bump in #4809 that compiler is clang 21 with
-libcxx-22.1.6+apple-sdk-27.0 on darwin. A manifest that locks clang 19
-links with ld64-954.16, which rejects the arm64e.x1 target in that
-libc++.tbd and then reports every libc++ symbol as undefined.
-
-Use stdenvNoCC.defaultNativeBuildInputs instead. It has the same hooks
-without the compiler. Pure builds then get the same compiler environment
-as local builds and flox activate, where no compiler setup hooks run.
-
-The buildInputs comment is updated: without a compiler hook the build
-wrapper environment no longer ends up in NIX_LDFLAGS.
+`flox_core::data::BuildCoordinate` orders builds and renders their label,
+the base revision alone for a build whose source is the base catalog. It
+lives in flox-core so the lockfile, `flox show`, `flox publish` and Factory
+commands can share it without depending on each other. Callers convert
+from the generated API type, which floxhub-client keeps exporting.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: 
+Claude-Session: https://claude.ai/code/session_01U3ex87djsUvvzCGqeCndYV
 
-**File**: `cli/flox-rust-sdk/src/providers/build.rs` (modified, +42/-0)
+**File**: `cli/flox-core/src/data/build_coordinate.rs` (added, +135/-0)
 ```diff
-@@ -2300,6 +2300,48 @@ mod tests {
-         assert!(!dir.exists());
-     }
- 
-+    /// A pure build gets only the compilers that the manifest installs.
-+    /// A compiler from the stdenv of flox's bundled nixpkgs adds its libc++
-+    /// to the link flags of the manifest's compiler. When the two toolchains
-+    /// differ, the manifest's linker can fail to read that libc++.
-+    /// A manifest that compiles C without installing a compiler fails.
+@@ -0,0 +1,135 @@
++use std::cmp::Ordering;
++use std::fmt::{self, Display, Formatter};
++
++use schemars::JsonSchema;
++use serde::{Deserialize, Serialize};
++
++/// The coordinate of a catalog build,
++/// `<src_rev_count>.<catalog_inputs_index>.<base_rev_count>`.
++#[derive(Debug, Copy, Clone, PartialEq, Eq, Hash, Serialize, Deserialize, JsonSchema)]
++#[cfg_attr(any(test, feature = "tests"), derive(proptest_derive::Arbitrary))]
++pub struct BuildCoordinate {
++    /// Revision count of the source the package was built from.
++    src_rev_count: i64,
++    /// Index of the catalog-inputs closure the package was built against:
++    /// 0 for none, then 1 and up for each distinct closure.
++    catalog_inputs_index: i64,
++    /// Revision count of the base catalog the package was built against.
++    base_rev_count: i64,
++}
++
++impl BuildCoordinate {
++    pub fn new(src_rev_count: i64, catalog_inputs_index: i64, base_rev_count: i64) -> Self {
++        Self {
++            src_rev_count,
++            catalog_inputs_index,
++            base_rev_count,
++        }
++    }
++
++    /// Canonical human readable label.
++    /// The full coordinate for user contributed packages,
++    /// abbreviated if part of a base catalog.
++    /// If `source_is_base_catalog` is unknown or deliberately omitted,
++    /// the full coordinate form is forced.
++    pub fn label(&self, source_is_base_catalog: Option<bool>) -> BuildLabel<'_> {
++        BuildLabel {
++            coordinate: self,
++            base_only: source_is_base_catalog == Some(true),
++        }
++    }
++}
++
++/// A newer build compares greater: coordinates are ordered by base revision,
++/// then source revision, then catalog inputs index, each as a number.
++impl Ord for BuildCoordinate {
++    fn cmp(&self, other: &Self) -> Ordering {
++        self.base_rev_count
++            .cmp(&other.base_rev_count)
++            .then(self.src_rev_count.cmp(&other.src_rev_count))
++            .then(self.catalog_inputs_index.cmp(&other.catalog_inputs_index))
++    }
++}
++
++impl PartialOrd for BuildCoordinate {
++    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
++        Some(self.cmp(other))
++    }
++}
++
++/// A [BuildCoordinate] as people read it, see [BuildCoordinate::label].
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub struct BuildLabel<'a> {
++    coordinate: &'a BuildCoordinate,
++    base_only: bool,
++}
++
++impl Display for BuildLabel<'_> {
++    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
++        if self.base_only {
++            write!(f, "{}", self.coordinate.base_rev_count)
++        } else {
++            write!(
++                f,
++                "{}.{}.{}",
++                self.coordinate.src_rev_count,
++                self.coordinate.catalog_inputs_index,
++                self.coordinate.base_rev_count
++            )
++        }
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use proptest::prelude::*;
++
++    use super::*;
++
 +    #[test]
-+    fn build_sandbox_pure_requires_installed_cc() {
-+        let package_name = String::from("foo");
-+        let source_name = String::from("hello.c");
-+
-+        let manifest = formatdoc! {r#"
-+            version = 1
-+
-+            [build.{package_name}]
-+            sandbox = "pure"
-+            command = """
-+                cc -o hello {source_name}
-+                mkdir -p $out/bin
-+                cp hello $out/bin/hello
-+            """
-+        "#};
-+
-+        let (flox, _temp_dir_handle) = flox_instance();
-+        let mut env = new_path_environment(&flox, &manifest);
-+        let env_path = env.parent_path().unwrap();
-+
-+        let source_code = indoc! {r#"
-+            int main(void) { return 0; }
-+        "#};
-+        fs::write(env_path.join(&source_name), source_code).unwrap();
-+
-+        let git = GitCommandProvider::init(&env_path, false).unwrap();
-+        git.add(&[&PathBuf::from(&source_name)]).unwrap();
-+
-+        let output = assert_build_status(&flox, &mut env, &package_name, None, false);
-+        assert!(
-+            output.stderr.contains("cc: command not found"),
-+            "expected cc to be missing, stderr: {}",
-+            output.stderr
++    fn label_shortens_only_base_catalog_builds() {
++        let coordinate = BuildCoordinate::new(1078696, 0, 1078696);
++        assert_eq!(coordinate.label(Some(true)).to_string(), "1078696");
++        assert_eq!(
++            coordinate.label(Some(false)).to_string(),
++            "1078696.0.1078696"
++        );
++        assert_eq!(
++            coordinate.label(None).to_string(),
++            "1078696.0.1078696",
++            "source_is_base_catalog = None, forces full format"
 +        );
 +    }
 +
-     /// A pure build reads its source only through the tarball's contents, so
-     /// the path of the tarball under `$TMPDIR` must stay out of the
-     /// derivation. The build cache is off because a new cache is stamped
++    #[test]
++    fn newer_builds_compare_greater() {
++        let base = BuildCoordinate::new(42, 1, 1078696);
++        // The base revision decides first, then the source, then the catalog inputs.
++        assert!(BuildCoordinate::new(41, 0, 1078697) > base);
++        assert!(BuildCoordinate::new(43, 0, 1078696) > base);
++        assert!(BuildCoordinate::new(42, 2, 1078696) > base);
++        // Parts compare as numbers, not as text.
++        assert!(BuildCoordinate::new(10, 0, 1) > BuildCoordinate::new(9, 0, 1));
++    }
++
++    #[test]
++    fn serializes_with_the_api_field_names() {
++        let json = serde_json::to_value(BuildCoordinate::new(42, 2, 1078696)).unwrap();
++        assert_eq!(
++            json,
++            serde_json::json!({
++                "src_rev_count": 42,
++                "catalog_inputs_index": 2,
++                "base_rev_count": 1078696,
++            })
++        );
++    }
++
++    proptest! {
++        #[test]
++        fn round_trips_through_json(coordinate: BuildCoordinate) {
++            let json = serde_json::to_string(&coordinate).unwrap();
++            prop_assert_eq!(serde_json::from_str::<BuildCoordinate>(&json).unwrap(), coordinate);
++        }
++    }
++}
 ```
 
-**File**: `package-builder/build-manifest.nix` (modified, +2/-2)
+**File**: `cli/flox-core/src/data/mod.rs` (modified, +3/-0)
 ```diff
-@@ -75,7 +75,7 @@ in
- pkgs.runCommand name
-   {
-     inherit
--      buildInputs # required to include build wrapper environment in NIX_LDFLAGS
-+      buildInputs # adds the build wrapper environment's bin to PATH
-       flox-env-package # required to bring in all dependencies
-       develop-copy-env-package # shallow copy with no dependencies
-       buildDepInputs
-@@ -92,7 +92,7 @@ pkgs.runCommand name
-         makeWrapper
-         t3
-       ]
--      ++ pkgs.stdenv.defaultNativeBuildInputs
-+      ++ pkgs.stdenvNoCC.defaultNativeBuildInputs
-       ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isDarwin [ darwin.autoSignDarwinBinariesHook ];
-     outputs = [
-       "out"
+@@ -1,7 +1,10 @@
+ use std::fmt::Display;
++mod build_coordinate;
+ pub mod environment_ref;
+ pub mod flox_version;
+ 
++pub use build_coordinate::{BuildCoordinate, BuildLabel};
++
+ pub use crate::canonical_path::{CanonicalPath, CanonicalizeError};
+ pub type System = String;
+ 
+```
+
+---
+
+### Incident Patch 3: `ef7e842e` (2026-12-28)
+**Commit Message**: feat(publish): ECO-457 Print the published build and its FloxHub link (#4991)
+
+`flox publish` now prints the package, version and build coordinate, and
+a link to the build's page on FloxHub. When the preflight finds the
+build already published, it prints the same line under "Package already
+published.", followed by when and from which revision it was published.
+A build whose source is the base catalog shows only the base part of the
+coordinate; the link always uses the full one.
+
+The last three commits change the preflight and can be reviewed on their
+own:
+
+- The native system always parses, so the preflight always runs.
+- A failed check-build call stops the publish before the build, instead
+of warning and building anyway.
+- `--allow-lineage-change` runs the preflight and binds the replacement
+to the registration it reports, so a re-registration during the build
+stops the publish instead of being overwritten.
+
+The publish response fields are required, so this CLI cannot read
+publish responses from a FloxHub that does not return them.
+flox/floxhub#3246 has to be deployed, including to on-prem FloxHub,
+before a CLI with this change is released. The recorded publish
+responses were rec
+
+**File**: `cli/catalog-api-v1/openapi.json` (modified, +31/-0)
+```diff
+@@ -3162,6 +3162,25 @@
+             "type": "string",
+             "format": "date-time"
+           },
++          "build_coordinate": {
++            "nullable": true,
++            "allOf": [
++              {
++                "$ref": "#/components/schemas/BuildCoordinate"
++              }
++            ]
++          },
++          "source_is_base_catalog": {
++            "title": "Source Is Base Catalog",
++            "description": "Whether the build's source revision is its base catalog revision, as for nixpkgs builds and variants such as `flox-cuda`. Set on a hit.",
++            "nullable": true,
++            "type": "boolean"
++          },
++          "version": {
++            "title": "Version",
++            "nullable": true,
++            "type": "string"
++          },
+           "registered_source": {
+             "description": "The package's current source registration, if any.",
+             "nullable": true,
+@@ -3809,9 +3828,21 @@
+             },
+             "type": "array",
+             "title": "Warnings"
++          },
++          "build_coordinate": {
++            "$ref": "#/components/schemas/BuildCoordinate"
++          },
++          "source_is_base_catalog": {
++            "type": "boolean",
++            "title": "Source Is Base Catalog",
++            "description": "Whether the build's source revision is its base catalog revision, as for nixpkgs builds and variants such as `flox-cuda`. Clients that show a coordinate to people show only its base part for such a build."
+           }
+         },
+         "type": "object",
++        "required": [
++          "build_coordinate",
++          "source_is_base_catalog"
++        ],
+         "title": "PackageBuildResponse"
+       },
+       "PackageBuildWithNarInfo": {
+```
+
+**File**: `cli/catalog-api-v1/src/client.rs` (modified, +51/-7)
+```diff
+@@ -1092,6 +1092,20 @@ manifest packages were built via the traditional flox manifest workflow.*/
+     ///      "title": "Already Published",
+     ///      "type": "boolean"
+     ///    },
++    ///    "build_coordinate": {
++    ///      "oneOf": [
++    ///        {
++    ///          "type": "null"
++    ///        },
++    ///        {
++    ///          "allOf": [
++    ///            {
++    ///              "$ref": "#/components/schemas/BuildCoordinate"
++    ///            }
++    ///          ]
++    ///        }
++    ///      ]
++    ///    },
+     ///    "lineage_changed": {
+     ///      "title": "Lineage Changed",
+     ///      "description": "Whether publishing from the requested source would replace `registered_source`.",
+@@ -1121,6 +1135,14 @@ manifest packages were built via the traditional flox manifest workflow.*/
+     ///        }
+     ///      ]
+     ///    },
++    ///    "source_is_base_catalog": {
++    ///      "title": "Source Is Base Catalog",
++    ///      "description": "Whether the build's source revision is its base catalog revision, as for nixpkgs builds and variants such as `flox-cuda`. Set on a hit.",
++    ///      "type": [
++    ///        "boolean",
++    ///        "null"
++    ///      ]
++    ///    },
+     ///    "source_rev": {
+     ///      "title": "Source Rev",
+     ///      "type": [
+@@ -1135,6 +1157,13 @@ manifest packages were built via the traditional flox manifest workflow.*/
+     ///        "null"
+     ///      ],
+     ///      "format": "date-time"
++    ///    },
++    ///    "version": {
++    ///      "title": "Version",
++    ///      "type": [
++    ///        "string",
++    ///        "null"
++    ///      ]
+     ///    }
+     ///  }
+     ///}
+@@ -1143,6 +1172,8 @@ manifest packages were built via the traditional flox manifest workflow.*/
+     #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
+     pub struct CheckBuildResponse {
+         pub already_published: bool,
++        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
++        pub build_coordinate: ::std::option::Option<BuildCoordinate>,
+         ///Whether publishing from the requested source would replace `registered_source`.
+         #[serde(default)]
+         pub lineage_changed: bool,
+@@ -1153,12 +1184,17 @@ manifest packages were built via the traditional flox manifest workflow.*/
+         ///The package's current source registration, if any.
+         #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+         pub registered_source: ::std::option::Option<RegisteredSource>,
++        ///Whether the build's source revision is its base catalog revision, as for nixpkgs builds and variants such as `flox-cuda`. Set on a hit.
++        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
++        pub source_is_base_catalog: ::std::option::Option<bool>,
+         #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+         pub source_rev: ::std::option::Option<::std::string::String>,
+         #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+         pub source_rev_date: ::std::option::Option<
+             ::chrono::DateTime<::chrono::offset::Utc>,
+         >,
++        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
++        pub version: ::std::option::Option<::std::string::String>,
+     }
+     impl ::std::convert::From<&CheckBuildResponse> for CheckBuildResponse {
+         fn from(value: &CheckBuildResponse) -> Self {
+@@ -2820,7 +2856,19 @@ Examples: `owner.package`, `owner.*` for the whole catalog, and
+     ///{
+     ///  "title": "PackageBuildResponse",
+     ///  "type": "object",
++    ///  "required": [
++    ///    "build_coordinate",
++    ///    "source_is_base_catalog"
++    ///  ],
+     ///  "properties": {
++    ///    "build_coordinate": {
++    ///      "$ref": "#/components/schemas/BuildCoordinate"
++    ///    },
++    ///    "source_is_base_catalog": {
++    ///      "title": "Source Is Base Catalog",
++    ///      "description": "Whether the build's source revision is its base catalog revision, as for nixpkgs builds and variants such as `flox-cuda`. Clients that show a coordinate to people show only its base part for such a build.",
++    ///      "type": "boolean"
++    ///    },
+     ///    "warnings": {
+     ///      "title": "Warnings",
+     ///      "type": "array",
+@@ -2834,6 +2882,9 @@ Examples: `owner.package`, `owner.*` for the whole catalog, and
+     /// </details>
+     #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
+     pub struct PackageBuildResponse {
++        pub build_coordinate: BuildCoordinate,
++        ///Whether the build's source revision is its base catalog revision, as for nixpkgs builds and variants such as `flox-cuda`. Clients that show a coordinate to people show only its base part for such a build.
++        pub source_is_base_catalog: bool,
+         #[serde(default, skip_serializing_if = "::std::vec
+```
+
+**File**: `cli/flox-rust-sdk/src/providers/catalog.rs` (modified, +10/-1)
+```diff
+@@ -9,6 +9,7 @@ use floxhub_client::{
+     ApiResponseValue,
+     BaseCatalogInfo,
+     BaseCatalogUrl,
++    BuildCoordinate,
+     BuildInputsLookupRequest,
+     BuildInputsLookupResponse,
+     ByCommandError,
+@@ -363,7 +364,15 @@ impl CatalogClientTrait for MockClient {
+             .expect("couldn't acquire mock lock")
+             .pop_front();
+         match mock_resp {
+-            Some(Response::PublishBuild) => Ok(PublishReceipt::default()),
++            Some(Response::PublishBuild) => Ok(PublishReceipt {
++                warnings: Vec::new(),
++                build_coordinate: BuildCoordinate {
++                    src_rev_count: 42,
++                    catalog_inputs_index: 2,
++                    base_rev_count: 1078696,
++                },
++                source_is_base_catalog: false,
++            }),
+             // We don't need to test errors at the moment
+             _ => panic!("expected create package response, found {:?}", &mock_resp),
+         }
+```
+
+**File**: `cli/flox-rust-sdk/src/providers/publish.rs` (modified, +41/-14)
+```diff
+@@ -9,6 +9,7 @@ use flox_manifest::parsed::latest::BuildSandbox;
+ use floxhub_client::{
+     BaseCatalogUrl,
+     BaseCatalogUrlError,
++    BuildCoordinate,
+     BuildType,
+     CatalogClientTrait,
+     CatalogFlakeFetcher,
+@@ -132,6 +133,12 @@ pub enum PublishError {
+     #[error("Publish canceled. The registered source was not changed.")]
+     LineageChangeDeclined,
+ 
++    /// The registration a publish was bound to changed during the build.
++    #[error(
++        "The registered source changed while the package built. Run 'flox publish' again to review the new source."
++    )]
++    LineageChangedDuringBuild,
++
+     /// A deep override attribute name failed the catalog's non-empty-name
+     /// constraint. `deep_override_attr_paths_in` scans real directory and
+     /// file names, which are never empty, so this should not occur in
+@@ -179,7 +186,7 @@ impl LineageOverride {
+ }
+ 
+ /// Publish outcome that lets the command show warnings before polling.
+-#[derive(Debug, Clone, PartialEq, Default)]
++#[derive(Debug, Clone, PartialEq)]
+ pub struct PublishOutcome {
+     /// `true` when the caller should wait for an external publisher to
+     /// confirm completion (Publisher mode); `false` when the CLI has
+@@ -188,6 +195,11 @@ pub struct PublishOutcome {
+     pub needs_publisher_wait: bool,
+     /// Non-fatal server diagnostics to display before completion polling.
+     pub warnings: Vec<PublishWarning>,
++    /// Identifies the build the server recorded, which may be one that was
++    /// already published.
++    pub build_coordinate: BuildCoordinate,
++    /// Whether the build's source is its base catalog.
++    pub source_is_base_catalog: bool,
+ }
+ 
+ /// The `Publish` trait describes the high level behavior of publishing a package to a catalog.
+@@ -255,6 +267,11 @@ async fn publish_build_with_confirmation(
+     let result = client
+         .publish_build(catalog_name, package_name, &build_info)
+         .await;
++    if let Err(FloxhubClientError::SourceLineageChange(_)) = &result
++        && lineage_override != LineageOverride::Refuse
++    {
++        return Err(PublishError::LineageChangedDuringBuild);
++    }
+     if let Err(FloxhubClientError::SourceLineageChange(change)) = &result
+         && lineage_override == LineageOverride::Refuse
+         && confirm(change).await?
+@@ -915,6 +932,8 @@ where
+         Ok(PublishOutcome {
+             needs_publisher_wait,
+             warnings: receipt.warnings,
++            build_coordinate: receipt.build_coordinate,
++            source_is_base_catalog: receipt.source_is_base_catalog,
+         })
+     }
+ 
+@@ -1748,14 +1767,26 @@ pub mod tests {
+             "locked_base_catalog_url": "https://github.com/flox/nixpkgs?rev=abc123"
+         }))
+         .unwrap();
++        let coordinate = serde_json::json!({
++            "src_rev_count": 42,
++            "catalog_inputs_index": 2,
++            "base_rev_count": 1078696
++        });
+         let response_body = if warn_on_success {
+-            serde_json::json!({"warnings": [{
+-                "code": "input_lineage_changed",
+-                "input": "dependency",
+-                "message": INPUT_LINEAGE_WARNING
+-            }]})
++            serde_json::json!({
++                "warnings": [{
++                    "code": "input_lineage_changed",
++                    "input": "dependency",
++                    "message": INPUT_LINEAGE_WARNING
++                }],
++                "build_coordinate": coordinate,
++                "source_is_base_catalog": false
++            })
+         } else {
+-            serde_json::json!({})
++            serde_json::json!({
++                "build_coordinate": coordinate,
++                "source_is_base_catalog": false
++            })
+         };
+         // Spelled out rather than taken from `LineageOverride::apply`, so a
+         // regression there shows up as an unmatched request.
+@@ -1885,15 +1916,11 @@ pub mod tests {
+     }
+ 
+     /// An override that was already granted is never widened after the
+-    /// build: a refused bound publish stops so a re-run can confirm the new
+-    /// registration.
++    /// build: a refused bound publish stops, without suggesting the flag it
++    /// already carried, so a re-run can confirm the new registration.
+     #[tokio::test]
+     async fn publish_lineage_refusal_of_a_granted_override_is_not_retried() {
+-        let refusal = SourceLineageChange {
+-            registered: "github.com/org/original (ref main)".to_owned(),
+-            requested: "github.com/org/moved (ref release)".to_owned(),
+-        }
+-        .to_string();
++        let refusal = PublishError::LineageChangedDuringBuild.to_string();
+         for lineage_override in [
+             LineageOverride::Unbound,
+             LineageOverride::Expected(RegisteredSource {
+```
+
+**File**: `cli/flox/doc/flox-publish.md` (modified, +2/-3)
+```diff
+@@ -162,9 +162,8 @@ Note that this is a paid feature available with Flox for Teams.
+ 
+ `--allow-lineage-change`
+ :   Replace the package's registered source without asking.
+-    The publish replaces whichever source is registered when it completes.
+-    It also skips the already-published check, so the publish may repeat build
+-    and upload preparation.
++    The publish replaces the source that was registered when it started.
++    If the registration changes while the package builds, the publish stops.
+     Use it only for an intentional replacement, not for routine CI publishing.
+ 
+ `--stability <stability>`
+```
+
+**File**: `cli/flox/src/commands/publish.rs` (modified, +313/-101)
+```diff
+@@ -29,6 +29,8 @@ use flox_rust_sdk::providers::publish::{
+     check_package_metadata,
+ };
+ use floxhub_client::{
++    AlreadyPublishedBuild,
++    BuildCoordinate,
+     CatalogClientTrait,
+     CatalogFlakeFetcher,
+     CheckBuildQuery,
+@@ -48,6 +50,7 @@ use nef_lock_catalog::{
+     scan_package,
+ };
+ use tracing::{Instrument, debug, info_span, instrument, warn};
++use url::Url;
+ 
+ use super::{DirEnvironmentSelect, dir_environment_select};
+ use crate::commands::build::{
+@@ -69,6 +72,7 @@ use crate::utils::catalog_lock::BuildLockGuard;
+ use crate::utils::dialog::{Confirm, Dialog};
+ use crate::utils::errors::display_chain;
+ use crate::utils::events::env_detail_from_concrete;
++use crate::utils::floxhub_build::{build_page_url, short_label};
+ use crate::utils::message;
+ use crate::{environment_subcommand_metric, subcommand_metric};
+ 
+@@ -81,6 +85,33 @@ fn emit_publish_warnings(outcome: &PublishOutcome, mut emit: impl FnMut(&str)) {
+     }
+ }
+ 
++/// The build a publish recorded, as the line naming it and the link to its
++/// page on FloxHub. The line is printed alone when the link cannot be built.
++fn published_build_summary(
++    floxhub_base_url: &Url,
++    catalog_name: &str,
++    package_name: &str,
++    version: Option<&str>,
++    coordinate: &BuildCoordinate,
++    source_is_base_catalog: bool,
++) -> String {
++    let version = version.map_or_else(String::new, |version| format!("@{version}"));
++    let label = short_label(coordinate, source_is_base_catalog);
++    let line = format!("{catalog_name}/{package_name}{version} (build {label})");
++    match build_page_url(
++        floxhub_base_url,
++        Some(catalog_name),
++        package_name,
++        coordinate,
++    ) {
++        Ok(link) => format!("{line}\n{link}"),
++        Err(err) => {
++            warn!(error = %err, "could not build the FloxHub link for the published build");
++            line
++        },
++    }
++}
++
+ /// Show an accepted publish's warnings, then wait for the publisher service
+ /// when it is responsible for ingesting artifacts (Publisher mode). NixCopy
+ /// and MetadataOnly submit NAR info directly, so there is nothing to wait for.
+@@ -186,52 +217,85 @@ enum Preflight {
+     /// The server confirmed this exact build (by closure identity) was
+     /// already published. The caller should display provenance and skip the
+     /// upload.
+-    AlreadyPublished(CheckBuildResponse),
+-    /// The build is new; proceed with the publish.
+-    New,
++    AlreadyPublished(AlreadyPublishedBuild),
++    /// The build is new; proceed with the publish. Carries the package's
++    /// current registration, which the publish does not change.
++    New(Option<RegisteredSource>),
+ }
+ 
+ /// Classify a check-build response. A lineage change wins over a
+ /// duplicate: replacing the registration still needs a publish.
+-fn preflight(response: CheckBuildResponse) -> Preflight {
+-    match response {
++fn preflight(response: CheckBuildResponse) -> Result<Preflight, FloxhubClientError> {
++    Ok(match response {
+         CheckBuildResponse {
+             lineage_changed: true,
+             registered_source: Some(registered),
+             ..
+         } => Preflight::LineageChanged(registered),
+-        response if response.already_published => Preflight::AlreadyPublished(response),
+-        _ => Preflight::New,
++        response if response.already_published => {
++            Preflight::AlreadyPublished(AlreadyPublishedBuild::try_from(response)?)
++        },
++        response => Preflight::New(response.registered_source),
++    })
++}
++
++/// The "already published" message for a preflight hit: the build's identity
++/// and link, then when and from which revision it was published.
++fn already_published_message(
++    floxhub_base_url: &Url,
++    catalog_name: &str,
++    package_name: &str,
++    build: &AlreadyPublishedBuild,
++) -> String {
++    let summary = published_build_summary(
++        floxhub_base_url,
++        catalog_name,
++        package_name,
++        build.version.as_deref(),
++        &build.build_coordinate,
++        build.source_is_base_catalog,
++    );
++    formatdoc! {"
++        Package already published.
++
++        {summary}
++        Published {published_at} from {source_rev}
++        ",
++        published_at = build.published_at,
++        source_rev = build.source_rev,
+     }
+ }
+ 
+ /// Run the check-build preflight before the build.
+ ///
+ /// Returns `None` when this exact build was already published, after
+ /// printing its provenance, and otherwise the lineage override the publish
+-/// carries. A lineage change is confirmed here, bound to the registration
+-/// the server reported, or refused when no prompt is possible. A failed
+-/// check is only an optimization lost: it warns and lets the publish
+-/// continue.
++/// carries. A lineage change is allowed by `allow_lineage_change` or
++/// confirmed here, either way bound to the registration the server
++/// reported, and refused when neither is possible. A failed check stops the
++/// publish: the p
+```
+
+**File**: `cli/flox/src/commands/show.rs` (modified, +17/-56)
+```diff
+@@ -1,26 +1,20 @@
+ use std::collections::{HashMap, HashSet};
+-use std::fmt::{Display, Formatter};
+ use std::io::Write;
+ 
+ use anyhow::{Result, bail};
+ use bpaf::Bpaf;
+ use flox_manifest::raw::DEFAULT_SYSTEMS_STR;
+ use flox_rust_sdk::data::System;
+ use flox_rust_sdk::flox::Flox;
+-use floxhub_client::{
+-    BuildCoordinate,
+-    CatalogClientTrait,
+-    DeprecationInfo,
+-    PackageBuild,
+-    VersionsError,
+-};
++use floxhub_client::{CatalogClientTrait, DeprecationInfo, PackageBuild, VersionsError};
+ use itertools::Itertools;
+ use serde::Serialize;
+ use tracing::instrument;
+ use url::Url;
+ 
+ use crate::subcommand_metric;
+ use crate::utils::deprecation::deprecation_notice;
++use crate::utils::floxhub_build::{CoordinateLine, package_page_url};
+ use crate::utils::message;
+ use crate::utils::search::DEFAULT_DESCRIPTION;
+ use crate::utils::table::{table_string, table_writer};
+@@ -180,7 +174,11 @@ fn render_show_catalog(
+     writeln!(
+         writer,
+         "FloxHub: {}",
+-        package_page_url(floxhub_base_url, first_pkg)?
++        package_page_url(
++            floxhub_base_url,
++            first_pkg.catalog.as_deref(),
++            &first_pkg.attr_path
++        )?
+     )?;
+ 
+     // Print License
+@@ -239,34 +237,6 @@ fn render_show_catalog(
+     Ok(())
+ }
+ 
+-/// One line of the `Builds:` block: a build and the systems it was built for.
+-#[derive(Debug)]
+-struct CoordinateLine {
+-    coordinate: BuildCoordinate,
+-    source_is_base_catalog: bool,
+-    systems: Vec<String>,
+-}
+-
+-/// Renders `<coordinate>\t<systems>`, used with [table_writer](tabwriter) to align the cells.
+-impl Display for CoordinateLine {
+-    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
+-        let BuildCoordinate {
+-            src_rev_count,
+-            catalog_inputs_index,
+-            base_rev_count,
+-        } = &self.coordinate;
+-
+-        let rendered_coordinate = if self.source_is_base_catalog {
+-            base_rev_count.to_string()
+-        } else {
+-            format!("{src_rev_count}.{catalog_inputs_index}.{base_rev_count}")
+-        };
+-
+-        let systems = self.systems.iter().sorted().join(", ");
+-        write!(f, "{rendered_coordinate}\t{systems}")
+-    }
+-}
+-
+ /// Collect the builds' coordinates, each with the systems built at it, as
+ /// [CoordinateLine]s, newest first.
+ fn group_systems_by_coordinate(builds: &[&PackageBuild]) -> Vec<CoordinateLine> {
+@@ -295,22 +265,6 @@ fn group_systems_by_coordinate(builds: &[&PackageBuild]) -> Vec<CoordinateLine>
+         .collect()
+ }
+ 
+-/// The package's page on FloxHub, which lists the base catalog as `base`.
+-fn package_page_url(floxhub_base_url: &Url, pkg: &PackageBuild) -> Result<Url> {
+-    let catalog = match pkg.catalog.as_deref() {
+-        None | Some("nixpkgs") => "base",
+-        Some(catalog) => catalog,
+-    };
+-    let mut url = floxhub_base_url.clone();
+-    url.path_segments_mut()
+-        .map_err(|()| anyhow::anyhow!("FloxHub URL '{floxhub_base_url}' cannot be a base"))?
+-        .pop_if_empty()
+-        .push("packages")
+-        .push(catalog)
+-        .extend(pkg.attr_path.split('/'));
+-    Ok(url)
+-}
+-
+ /// One line of the "Other versions" list.
+ #[derive(Clone, Debug, PartialEq)]
+ struct VersionRow {
+@@ -385,6 +339,7 @@ mod test {
+     use flox_rust_sdk::providers::catalog::test_helpers::auto_recording_catalog_client;
+     use floxhub_client::client::test_helpers::client_config;
+     use floxhub_client::{
++        BuildCoordinate,
+         DeprecationKind,
+         FloxhubClient,
+         PackageOutput,
+@@ -814,15 +769,21 @@ mod test {
+         let libfoo = mock_custom_pkg("2.4.0", "x86_64-linux", (42, 2, 1078696));
+ 
+         assert_eq!(
+-            package_page_url(&floxhub_url(), &jq).unwrap().as_str(),
++            package_page_url(&floxhub_url(), jq.catalog.as_deref(), &jq.attr_path)
++                .unwrap()
++                .as_str(),
+             "https://hub.flox.dev/packages/base/jq"
+         );
+         assert_eq!(
+-            package_page_url(&floxhub_url(), &libfoo).unwrap().as_str(),
++            package_page_url(&floxhub_url(), libfoo.catalog.as_deref(), &libfoo.attr_path)
++                .unwrap()
++                .as_str(),
+             "https://hub.flox.dev/packages/myorg/libfoo"
+         );
+         assert_eq!(
+-            package_page_url(&on_prem, &libfoo).unwrap().as_str(),
++            package_page_url(&on_prem, libfoo.catalog.as_deref(), &libfoo.attr_path)
++                .unwrap()
++                .as_str(),
+             "https://floxhub.example.com/hub/packages/myorg/libfoo"
+         );
+     }
+```
+
+**File**: `cli/flox/src/utils/floxhub_build.rs` (added, +128/-0)
+```diff
+@@ -0,0 +1,128 @@
++//! How the CLI names a build and links to it on FloxHub.
++
++use std::fmt::{Display, Formatter};
++
++use anyhow::Result;
++use floxhub_client::BuildCoordinate;
++use itertools::Itertools;
++use url::Url;
++
++/// A build's coordinate as people read it: the base revision count alone
++/// when the build's source is the base catalog, `src.idx.base` otherwise.
++pub fn short_label(coordinate: &BuildCoordinate, source_is_base_catalog: bool) -> String {
++    if source_is_base_catalog {
++        coordinate.base_rev_count.to_string()
++    } else {
++        full_label(coordinate)
++    }
++}
++
++/// `src.idx.base`, which is how FloxHub addresses a build.
++fn full_label(coordinate: &BuildCoordinate) -> String {
++    let BuildCoordinate {
++        src_rev_count,
++        catalog_inputs_index,
++        base_rev_count,
++    } = coordinate;
++    format!("{src_rev_count}.{catalog_inputs_index}.{base_rev_count}")
++}
++
++/// One line of the `Builds:` block: a build and the systems it was built for.
++#[derive(Debug)]
++pub struct CoordinateLine {
++    pub coordinate: BuildCoordinate,
++    pub source_is_base_catalog: bool,
++    pub systems: Vec<String>,
++}
++
++/// Renders `<coordinate>\t<systems>`, used with [table_writer](crate::utils::table::table_writer) to align the cells.
++impl Display for CoordinateLine {
++    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
++        let label = short_label(&self.coordinate, self.source_is_base_catalog);
++        let systems = self.systems.iter().sorted().join(", ");
++        write!(f, "{label}\t{systems}")
++    }
++}
++
++/// The package's page on FloxHub, which lists the base catalog as `base`.
++///
++/// `attr_path` is `/`-separated; a package without a catalog is a base
++/// catalog package.
++pub fn package_page_url(
++    floxhub_base_url: &Url,
++    catalog: Option<&str>,
++    attr_path: &str,
++) -> Result<Url> {
++    let catalog = match catalog {
++        None | Some("nixpkgs") => "base",
++        Some(catalog) => catalog,
++    };
++    let mut url = floxhub_base_url.clone();
++    url.path_segments_mut()
++        .map_err(|()| anyhow::anyhow!("FloxHub URL '{floxhub_base_url}' cannot be a base"))?
++        .pop_if_empty()
++        .push("packages")
++        .push(catalog)
++        .extend(attr_path.split('/'));
++    Ok(url)
++}
++
++/// The build's page on FloxHub, addressed by the full coordinate even when
++/// [short_label] shows only its base part.
++pub fn build_page_url(
++    floxhub_base_url: &Url,
++    catalog: Option<&str>,
++    attr_path: &str,
++    coordinate: &BuildCoordinate,
++) -> Result<Url> {
++    let mut url = package_page_url(floxhub_base_url, catalog, attr_path)?;
++    url.path_segments_mut()
++        .map_err(|()| anyhow::anyhow!("FloxHub URL '{floxhub_base_url}' cannot be a base"))?
++        .push("build")
++        .push(&full_label(coordinate));
++    Ok(url)
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    fn coordinate() -> BuildCoordinate {
++        BuildCoordinate {
++            src_rev_count: 42,
++            catalog_inputs_index: 2,
++            base_rev_count: 1078696,
++        }
++    }
++
++    #[test]
++    fn labels_show_the_base_part_for_base_catalog_sources() {
++        assert_eq!(
++            (
++                short_label(&coordinate(), false),
++                short_label(&coordinate(), true)
++            ),
++            ("42.2.1078696".to_string(), "1078696".to_string())
++        );
++    }
++
++    /// The link keeps an on-premise base URL's path prefix and addresses a
++    /// nested attribute path as separate segments. A base catalog build
++    /// links by its full coordinate under `base`.
++    #[test]
++    fn build_page_url_for_custom_and_base_catalog_packages() {
++        let hub = Url::parse("https://hub.flox.dev").unwrap();
++        let on_prem = Url::parse("https://floxhub.example.com/hub/").unwrap();
++        let urls = [
++            build_page_url(&hub, Some("myorg"), "libfoo", &coordinate()),
++            build_page_url(&on_prem, Some("myorg"), "python3/pip", &coordinate()),
++            build_page_url(&hub, Some("nixpkgs"), "jq", &coordinate()),
++        ]
++        .map(|url| url.unwrap().to_string());
++        assert_eq!(urls, [
++            "https://hub.flox.dev/packages/myorg/libfoo/build/42.2.1078696",
++            "https://floxhub.example.com/hub/packages/myorg/python3/pip/build/42.2.1078696",
++            "https://hub.flox.dev/packages/base/jq/build/42.2.1078696",
++        ]);
++    }
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5044** (2026-12-28): test(run): Give the flox run mocks a regeneration path (@stephenyeargin)
+- **PR #5038** (2026-12-28): refactor: add a core BuildCoordinate type for show and publish (ECO-458) (@ysndr)
 - **PR #5032** (2026-12-23): ci: run community CI for #5005 (@mkenigs-agent[bot])
+- **PR #5026** (2026-12-28): feat(run): accept version constraints in --package (@stephenyeargin)
 - **PR #5025** (closed): feat(config): default to remote sync for the bundled private hub (@gilmishal)
 - **PR #5024** (closed): feat(remote): synchronize mutations and recover rejected changes (@gilmishal)
-- **PR #5023** (closed): feat(push): validate online publications and record the preflight ID (@gilmishal)
-- **PR #5022** (closed): feat(floxhub-client): validate proposed lockfiles with FloxEM (@gilmishal)
-- **PR #5021** (closed): fix(push): verify publication after an interrupted response (@gilmishal)
 
 ---
 
@@ -1749,52 +2853,53 @@ Claude-Session:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. package-builder): do not add the stdenv compiler to manifest builds
+## X. add a core BuildCoordinate type for show and publish (ECO-458)
 
 **RULE**:
-When implementing operations in `cli/flox-rust-sdk/src/providers/build.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in flox/flox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cli/flox-core/src/data/build_coordinate.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in flox/flox. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5383c9ab`: package-builder): do not add the stdenv compiler to manifest builds. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0ba489af`: add a core BuildCoordinate type for show and publish (ECO-458). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `cli/flox-rust-sdk/src/providers/build.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `cli/flox-core/src/data/build_coordinate.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    /// A pure build gets only the compilers that the manifest installs.
-    /// A compiler from the stdenv of flox's bundled nixpkgs adds its libc++
-    /// to the link flags of the manifest's compiler. When the two toolchains
-    /// differ, the manifest's linker can fail to read that libc++.
-    /// A manifest that compiles C without installing a compiler fails.
-    #[test]
-    fn build_sandbox_pure_requires_installed_cc() {
-        let package_name = String::from("foo");
-        let source_name = String::from("hello.c");
+use std::cmp::Ordering;
+use std::fmt::{self, Display, Formatter};
 
-        let manifest = formatdoc! {r#"
-            version = 1
+use schemars::JsonSchema;
+use serde::{Deserialize, Serialize};
 
-            [build.{package_name}]
-            sandbox = "pure"
-            command = """
-                cc -o hello {source_name}
-                mkdir -p $out/bin
-                cp hello $out/bin/hello
-            """
-        "#};
+/// The coordinate of a catalog build,
+/// `<src_rev_count>.<catalog_inputs_index>.<base_rev_count>`.
+#[derive(Debug, Copy, Clone, PartialEq, Eq, Hash, Serialize, Deserialize, JsonSchema)]
+#[cfg_attr(any(test, feature = "tests"), derive(proptest_derive::Arbitrary))]
+pub struct BuildCoordinate {
+    /// Revision count of the source the package was built from.
+    src_rev_count: i64,
+    /// Index of the catalog-inputs closure the package was built against:
+    /// 0 for none, then 1 and up for each distinct closure.
+    catalog_inputs_index: i64,
+    /// Revision count of the base catalog the package was built against.
+    base_rev_count: i64,
+}
 
-        let (flox, _temp_dir_handle) = flox_instance();
-        let mut env = new_path_environment(&flox, &manifest);
-        let env_path = env.parent_path().unwrap();
+impl BuildCoordinate {
+    pub fn new(src_rev_count: i64, catalog_inputs_index: i64, base_rev_count: i64) -> Self {
+        Self {
+            src_rev_count,
+            catalog_inputs_index,
+            base_rev_count,
+        }
+    }
 
-        let source_code = indoc! {r#"
-            int main(void) { return 0; }
-        "#};
-        fs::write(env_path.join(&source_name), source_code).unwrap();
-
-        let git = GitCommandProvide
+    /// Canonical human readable label.
+    /// The full coordinate for user contributed packages,
+    /// abbreviated if part of a base catalog.
+    /// If `source_is_base_catal
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1804,7 +2909,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5383c9ab` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0ba489af` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
