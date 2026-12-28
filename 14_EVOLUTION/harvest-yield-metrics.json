@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T07:01:15.264Z",
-  "total_cycles_completed": 20968,
-  "total_learnings_persisted": 20968,
-  "total_rules_promoted": 17571,
+  "last_updated": "2026-12-28T07:17:35.188Z",
+  "total_cycles_completed": 20969,
+  "total_learnings_persisted": 20969,
+  "total_rules_promoted": 17572,
   "history": [
-    {
-      "timestamp": "2026-12-27T06:22:38.042Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-27T06:22:56.424Z",
       "repository": "freenet/freenet-core",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-28T07:01:15.264Z",
       "repository": "paradedb/paradedb",
       "learningId": "learn-github-paradedb-paradedb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T07:17:35.188Z",
+      "repository": "indexable-inc/blaze",
+      "learningId": "learn-github-indexable-inc-blaze",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

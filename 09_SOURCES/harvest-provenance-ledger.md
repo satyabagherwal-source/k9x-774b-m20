@@ -22385,3 +22385,4 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `27b90432` | Multi-dimensional audit evidence | 2026-12-28T06:49:16.004Z |
 | `learn-huggingface-tencent-hy-memory-30b-a3b` | `https://huggingface.co/tencent/Hy-Memory-30B-A3B` | `hf-tencent` | Multi-dimensional audit evidence | 2026-12-28T07:00:59.743Z |
 | `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `abb790ca` | Multi-dimensional audit evidence | 2026-12-28T07:01:15.258Z |
+| `learn-github-indexable-inc-blaze` | `https://github.com/indexable-inc/blaze` | `81b399ad` | Multi-dimensional audit evidence | 2026-12-28T07:17:35.180Z |

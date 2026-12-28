@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T07:01:25.727Z",
+  "last_updated": "2026-12-28T07:17:51.886Z",
   "directives": [
     {
       "id": "CD-001",
@@ -194922,11 +194922,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-JWKZ",
+      "id": "CD-3E6L",
       "directive_title": "panels): show and drag the layer panel's scrollbars",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-JWKZ-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-3E6L-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-28",
@@ -196664,11 +196664,11 @@
       "domain_letter": "I"
     },
     {
-      "id": "CD-I99A",
+      "id": "CD-3BLR",
       "directive_title": "daemon): build watcher index requests from file changes",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-I99A-daemon-build-watcher-index-requests-from-file-changes.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-3BLR-daemon-build-watcher-index-requests-from-file-changes.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-28",
@@ -198060,6 +198060,44 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-198798-daemon-build-watcher-index-requests-from.md",
+      "staged_date": "2026-12-28"
+    },
+    {
+      "id": "CD-38WL",
+      "directive_title": "ir/opt, codegen: coalesce indexed byte loads, save FP regs across calls, and hoi",
+      "source_repo": "indexable-inc-blaze-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-38WL-ir-opt-codegen-coalesce-indexed-byte-loads-save-fp-regs-across-calls-and-hoi.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-28",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-7138D3",
+      "directive_title": "ir/opt, codegen: coalesce indexed byte loads, save FP regs across calls, and hoi",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "indexable-inc-blaze",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-7138D3-ir-opt-codegen-coalesce-indexed-byte-loa.md",
+      "staged_date": "2026-12-28"
+    },
+    {
+      "id": "CD-REV-6539EC",
+      "directive_title": "daemon): build watcher index requests from file changes",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-6539EC-daemon-build-watcher-index-requests-from.md",
+      "staged_date": "2026-12-28"
+    },
+    {
+      "id": "CD-REV-5A7486",
+      "directive_title": "panels): show and drag the layer panel's scrollbars",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-5A7486-panels-show-and-drag-the-layer-panel-s-s.md",
       "staged_date": "2026-12-28"
     }
   ]

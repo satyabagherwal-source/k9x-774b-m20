@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261225-KP5L",
-    "timestamp": "2026-12-25T10:00:16.473Z",
-    "repository": "koderover/zadig",
-    "learningId": "learn-github-koderover-zadig",
-    "contentHash": "2ded0a8251e3cb548a3e532c03316452f877413539def8042e151f3b78c25d44",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261225-LHX2",
     "timestamp": "2026-12-25T10:28:53.366Z",
     "repository": "xingrui7878-crypto/LokoSpace-AI-Desktop",
@@ -7490,6 +7475,21 @@
     "repository": "paradedb/paradedb",
     "learningId": "learn-github-paradedb-paradedb",
     "contentHash": "81586d8cf49f62ed7f593cf5117c4eaf8e09452e3254bba50e6be33295cb47de",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-31AE",
+    "timestamp": "2026-12-28T07:17:35.174Z",
+    "repository": "indexable-inc/blaze",
+    "learningId": "learn-github-indexable-inc-blaze",
+    "contentHash": "4b0ef80670cd07de8d482da566b53a72b227ec8b85864d92d889f698ddc88c75",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

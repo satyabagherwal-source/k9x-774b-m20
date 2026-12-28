@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-28T07:01:26.907Z",
+  "last_updated": "2026-12-28T07:17:52.810Z",
   "total_verified_learnings": 9429,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41864,
+  "total_items": 41866,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112071,9 +112071,9 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "36926ef2dbc6dd2db626edc069d8c20599bad3a6838413d9b0c6d8372e539773",
+      "content_hash": "c09bb2a5e7fa36dc1597079d8cf161866fadc5de4e7568d89ad020d9b0bb7f9a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T07:01:26.161Z"
+      "persisted_at": "2026-12-28T07:17:49.026Z"
     },
     "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona",
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "b917315c5233261a707ee0e5c8970d73484ff6cc9866aa5d45538a06c179d656",
+      "content_hash": "bca9517850de3c0e527352603aac758227fb48b568edaf391ef494095786a2de",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T07:01:26.567Z"
+      "persisted_at": "2026-12-28T07:17:49.451Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "513edab2e584f955f64597d1fd48dfdcb234e37baada48782b22e37679fb0409",
+      "content_hash": "aa931517a2c27095d5ce56de8ec862b9d72240a296e2d7dea5bc8494176d7ee2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T07:01:26.907Z"
+      "persisted_at": "2026-12-28T07:17:49.822Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "cf76a9da0e811054186fd48b222abdd09e286e452894c3b0b45f86d411e763dc",
+      "content_hash": "03624f4e35f77f50dd48c1a86c6a5d0c873870b09f4db8c47ea9f06cb641202b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T06:06:44.221Z"
+      "persisted_at": "2026-12-28T07:17:52.810Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -364964,8 +364964,8 @@
       "slug": "indexable-inc-blaze",
       "platform": "github",
       "source_url": "https://github.com/indexable-inc/blaze",
-      "source_version": "9483d7e4",
-      "content_hash": "e7151f601d6ef98a5eac7f85c263e2e896fc2f9366465200e49752b1bae67586",
+      "source_version": "81b399ad",
+      "content_hash": "4b0ef80670cd07de8d482da566b53a72b227ec8b85864d92d889f698ddc88c75",
       "dossier_path": "07_PROJECT_LEARNING/indexable-inc-blaze-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/indexable-inc-blaze-learnings.md",
       "promoted_rules": [
@@ -365073,6 +365073,11 @@
           "number": 15902,
           "title": "Keep crew on the ship and fit their hands and feet to the rendered surfaces",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16248,
+          "title": "ir/opt, codegen: coalesce indexed byte loads, save FP regs across calls, and hoi",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -365080,7 +365085,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T09:55:15.827Z",
+      "verified_at": "2026-12-28T07:17:34.663Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -365146,10 +365151,10 @@
       "relative_path": "08_VERIFICATION/indexable-inc-blaze-verification-protocol-empirical-defect-shield-for-indexable-.md",
       "title": "Verification Protocol: Empirical Defect Shield for indexable-inc/blaze",
       "repository": "indexable-inc/blaze",
-      "source_version": "9483d7e4",
-      "content_hash": "a1a74e19deed43a607c5615056c786dddb65a09ff8920ead336592e537c70621",
+      "source_version": "81b399ad",
+      "content_hash": "23567a4cfc342e179f2d00486aadb3909df60c64e66ed50ba0c32bdbb4e72d12",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T09:55:17.512Z"
+      "persisted_at": "2026-12-28T07:17:36.800Z"
     },
     "rule-10309": {
       "learning_id": "rule-10309",
@@ -365209,9 +365214,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for indexable-inc-blaze-learnings",
       "repository": "indexable-inc-blaze-learnings",
       "source_version": "HEAD",
-      "content_hash": "e8ef59e18c569eb2325efda401ac10d0c50c6bb970fb2d691b94f0283b1010c4",
+      "content_hash": "78c2584c532995fcd3ed8d861017f96618d071e4dcbdeaf2e17cd1d3380011f7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T10:00:22.360Z"
+      "persisted_at": "2026-12-28T07:17:45.995Z"
     },
     "candidate_directive-media-default-openai-transcription-to-gpt-transcribe-ahead-of-the-model-shutdo": {
       "item_id": "candidate_directive-media-default-openai-transcription-to-gpt-transcribe-ahead-of-the-model-shutdo",
@@ -563947,10 +563952,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-indexable-inc-blaze-technical-construction-intelligence-indexable-inc-blaze-core.md",
       "title": "Technical Construction Intelligence: indexable-inc/blaze Core Invariants",
       "repository": "indexable-inc/blaze",
-      "source_version": "9483d7e4",
-      "content_hash": "55761598f597c5f2303f7b4c53b682f48487bdf5279b02a64d009bfe1bceaaa2",
+      "source_version": "81b399ad",
+      "content_hash": "fbd64a295d289efdc94d312d382315b78c451573aa2f3f283058e59eb001cfa7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T09:55:17.090Z"
+      "persisted_at": "2026-12-28T07:17:36.236Z"
     },
     "rule-15530": {
       "learning_id": "rule-15530",
@@ -564012,9 +564017,9 @@
       "title": "Technical Construction Intelligence: indexable-inc-blaze-learnings Core Invariants",
       "repository": "indexable-inc-blaze-learnings",
       "source_version": "HEAD",
-      "content_hash": "401b25e5cbfdb4643d4994a2c4b002d214edb67cef20f18e39ffba4c1718d0ff",
+      "content_hash": "977158b8f471d129dbc6da419384f631c22bfafb7259e446e08ce6f487fae433",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T10:00:21.918Z"
+      "persisted_at": "2026-12-28T07:17:45.567Z"
     },
     "candidate_directive-runtime-wry-release-the-window-store-before-native-teardown": {
       "item_id": "candidate_directive-runtime-wry-release-the-window-store-before-native-teardown",
@@ -570996,9 +571001,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "efa3341d7ff4e7a2f4d8034d80bbc46700a19f35388bf299b1be3d8b9e285c5d",
+      "content_hash": "63d31e26fe6862e84ac1e49d39516a867478028638b7161b1535b6213b2d5d4a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T06:06:43.835Z"
+      "persisted_at": "2026-12-28T07:17:52.382Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -585363,13 +585368,13 @@
       "item_id": "candidate_directive-panels-show-and-drag-the-layer-panel-s-scrollbars",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-JWKZ-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-3E6L-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
       "title": "panels): show and drag the layer panel's scrollbars",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "2c26b1ee52e46a46dfff5b06fa081b3c65f9448ba8311e5a5b0d03732a74155a",
+      "content_hash": "6db990c19c400e89be80c5746cb69f9c7a3dae35ace20cf10247a082812a84cb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T06:06:43.379Z"
+      "persisted_at": "2026-12-28T07:17:51.886Z"
     },
     "rule-16117": {
       "learning_id": "rule-16117",
@@ -588207,13 +588212,13 @@
       "item_id": "candidate_directive-daemon-build-watcher-index-requests-from-file-changes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-I99A-daemon-build-watcher-index-requests-from-file-changes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-3BLR-daemon-build-watcher-index-requests-from-file-changes.md",
       "title": "daemon): build watcher index requests from file changes",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "658c8a2f76024fdd47c2acde7c97e9ba5b36060f0ef2ecf1070227ce2b61e713",
+      "content_hash": "4505ddd33a8575c996a5e53c9e3baed72ad31ff5fbd22bacdac45dc8c92e6bba",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T07:01:25.727Z"
+      "persisted_at": "2026-12-28T07:17:48.545Z"
     },
     "candidate_directive-deps-require-volcengine-python-sdk-5-0-65-for-ark": {
       "item_id": "candidate_directive-deps-require-volcengine-python-sdk-5-0-65-for-ark",
@@ -590076,6 +590081,32 @@
       "content_hash": "f86a82fc14bcbabafa6388938c23ea13c77bafc922e03b4b1090f3d64c9996e1",
       "domain_letter": "G",
       "persisted_at": "2026-12-28T07:01:23.202Z"
+    },
+    "rule-16248": {
+      "learning_id": "rule-16248",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16248,
+      "title": "ir/opt, codegen: coalesce indexed byte loads, save FP regs across calls, and hoi",
+      "source_url": "https://github.com/indexable-inc/blaze",
+      "source_version": "81b399ad",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T07:17:34.663Z"
+    },
+    "candidate_directive-ir-opt-codegen-coalesce-indexed-byte-loads-save-fp-regs-across-calls-and-hoi": {
+      "item_id": "candidate_directive-ir-opt-codegen-coalesce-indexed-byte-loads-save-fp-regs-across-calls-and-hoi",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-38WL-ir-opt-codegen-coalesce-indexed-byte-loads-save-fp-regs-across-calls-and-hoi.md",
+      "title": "ir/opt, codegen: coalesce indexed byte loads, save FP regs across calls, and hoi",
+      "repository": "indexable-inc-blaze-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1b3c4aa7f4d1022a14705792caa09bc4c18341f58fa36ac51fe464075cf13b65",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T07:17:45.061Z"
     }
   },
   "ai-builder-brain": {

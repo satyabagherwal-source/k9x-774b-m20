@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T07:01:26.161Z",
+  "last_updated": "2026-12-28T07:17:52.382Z",
   "total_records": 4920,
   "domains": {
     "A": {
@@ -10690,8 +10690,8 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zvec-ai-zvec-grep-learnings-technical-construction-intelligence-zvec-ai-zvec-gre.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "36926ef2dbc6dd2db626edc069d8c20599bad3a6838413d9b0c6d8372e539773",
-      "created_at": "2026-12-28T07:01:26.161Z"
+      "content_hash": "c09bb2a5e7fa36dc1597079d8cf161866fadc5de4e7568d89ad020d9b0bb7f9a",
+      "created_at": "2026-12-28T07:17:49.026Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -84417,8 +84417,8 @@
       "title": "Technical Construction Intelligence: indexable-inc/blaze Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-indexable-inc-blaze-technical-construction-intelligence-indexable-inc-blaze-core.md",
       "repository": "indexable-inc/blaze",
-      "content_hash": "55761598f597c5f2303f7b4c53b682f48487bdf5279b02a64d009bfe1bceaaa2",
-      "created_at": "2026-12-25T09:55:17.090Z"
+      "content_hash": "fbd64a295d289efdc94d312d382315b78c451573aa2f3f283058e59eb001cfa7",
+      "created_at": "2026-12-28T07:17:36.236Z"
     },
     "domain_intelligence-technical-construction-intelligence-indexable-inc-blaze-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-indexable-inc-blaze-learnings-core-invariant",
@@ -84426,8 +84426,8 @@
       "title": "Technical Construction Intelligence: indexable-inc-blaze-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-indexable-inc-blaze-learnings-technical-construction-intelligence-indexable-inc-.md",
       "repository": "indexable-inc-blaze-learnings",
-      "content_hash": "401b25e5cbfdb4643d4994a2c4b002d214edb67cef20f18e39ffba4c1718d0ff",
-      "created_at": "2026-12-25T10:00:21.918Z"
+      "content_hash": "977158b8f471d129dbc6da419384f631c22bfafb7259e446e08ce6f487fae433",
+      "created_at": "2026-12-28T07:17:45.567Z"
     },
     "DOM-H-1AA7F0F5": {
       "record_id": "DOM-H-1AA7F0F5",
@@ -86016,8 +86016,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "efa3341d7ff4e7a2f4d8034d80bbc46700a19f35388bf299b1be3d8b9e285c5d",
-      "created_at": "2026-12-28T06:06:43.835Z"
+      "content_hash": "63d31e26fe6862e84ac1e49d39516a867478028638b7161b1535b6213b2d5d4a",
+      "created_at": "2026-12-28T07:17:52.382Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",

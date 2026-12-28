@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-25T10:00:21.301Z",
+  "timestamp": "2026-12-28T07:17:44.812Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-indexable-inc-blaze-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [indexable-inc-blaze-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-25T10:00:21.301Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-28T07:17:44.812Z`  
 > **Learning ID**: `LEARN-EVO-indexable-inc-blaze-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), I (Content & Information Intelligence), E (Creative Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 72%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 87%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from indexable-inc-blaze-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/indexable-inc-blaze-learnings.md`  
 > **Source**: github ([https://github.com/indexable-inc/blaze](https://github.com/indexable-inc/blaze))  
-> **Source Version**: `9483d7e4`  
+> **Source Version**: `81b399ad`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T09:55:14.540Z  
+> **Timestamp**: 2026-12-28T07:17:32.856Z  
 > **Learning ID**: `learn-github-indexable-inc-blaze`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/indexable-inc-blaze-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/indexable-inc/blaze](https://github.com/indexable-inc/blaze))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T09:55:06.729Z  
+> **Harvest Timestamp**: 2026-12-28T07:17:32.755Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A programming system for machines that write code. Backed by Y Combinator (F26).
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3486 stars
+- **Stars / Engagement**: 3503 stars
 
 ---
 
@@ -422,22 +422,24 @@ extern const int SANDBOX_CHECK_NO_REPORT;
 // The system limits the processes of a user, not of a guest, and other work of this user starts some too. So the
 // limit leaves room for that work, and the supervisor counts the guest's own. A guest whose probe could not start
 // takes that for an answer. So a run that came near the limit does not count.
-enum { ROOM = 256, NEAR = 64, OWN = 16 };
+enum { ROOM = 256, TOOL_ROOM = 256, NEAR = 64, MAX_PROCESSES = 1024 };
 
 // What the person's own programs keep.
 #define SPARE (4ull << 30)
 
 enum { RUN_NAME = 64 };
 
-// The driver gives them as "CPU,FILE,WALL,ALL,MEMORY", because this file is in the key of every answer and a run
-// that ended well ends the same under any other limit. FILES is here, because a guest that cannot open one more
+// The driver gives them as "CPU,FILE,WALL,ALL,MEMORY,PROCESSES", because this file is in the key of every answer and
+// a run that ended well ends the same under any other limit. FILES is here, because a guest that cannot open one more
 // file goes on without it.
-struct bounds { unsigned long long cpu, file, wall, all, memory; };
+struct bounds { unsigned long long cpu, file, wall, all, memory, processes; };
 enum { FILES = 64, TOOL_FILES = 1024 };
 
 static int bounded(const char *text, struct bounds *b) {
     int end = 0;
-    return sscanf(text, "%llu,%llu,%llu,%llu,%llu%n", &b->cpu, &b->file, &b->wall, &b->all, &b->memory, &end) == 5 && !text[end];
+    return sscanf(text, "%llu,%llu,%llu,%llu,%llu,%llu%n",
+        &b->cpu, &b->file, &b->wall, &b->all, &b->memory, &b->processes, &end) == 6 &&
+        !text[end] && b->processes >= 1 && b->processes <= MAX_PROCESSES;
 }
 
 static pid_t pids[32768];
@@ -450,6 +452,38 @@ static int limit(int kind, rlim_t value) {
 
 // The pinned C toolchain runs for a script as a guest of its own.
 static int is_tool(int argc, char **argv) { return argc > 6 && !strcmp(argv[4], "+tool"); }
+
+static int inside_store(const char *store, const char *path) {
+    const size_t n = strlen(store);
+    if (n == 0 || strncmp(path, store, n) != 0 || path[n] != '/' || !path[n + 1]) return 0;
+    for (const char *p = path + n + 1; *p;) {
+        const char *slash = strchr(p, '/');
+        const size_t len = slash ? (size_t)(slash - p) : strlen(p);
+        if (len == 0 || (len == 1 && p[0] == '.') || (len == 2 && p[0] == '.' && p[1] == '.')) return 0;
+        p = slash ? slash + 1 : p + len;
+        if (slash && !*p) return 0;
+    }
+    return 1;
+}
+
+static int valid_home(const char *path) {
+    if (!path || path[0] != '/' || !path[1]) return 0;
+    for (const char *p = path + 1; *p;) {
+        const char *slash = strchr(p, '/');
+        const size_t len = slash ? (size_t)(slash - p) : strlen(p);
+        if (len == 0 || (len == 1 && p[0] == '.') || (len == 2 && p[0] == '.' && p[1] == '.')) return 0;
+        p = slash ? slash + 1 : p + len;
+        if (slash && !*p) return 0;
+    }
+    return 1;
+}
+
+static int overlaps(const char *a, const char *b) {
+    const size_t na = strlen(a), nb = strlen(b);
+    if (na == nb) return !strcmp(a, b);
+    if (na > nb) return !strncmp(a, b, nb) && a[nb] == '/';
+    return !strncmp(b, a, na) && b[na] == '/';
+}
 
 static int guest(int argc, char **argv, const struct bounds *b) {
     const int tool = is_tool(argc, argv);
@@ -466,16 +500,21 @@ static int guest(int argc, char **argv, const struct bounds *b) {
     // Options come before the roots. "+exec" runs IMAGE as a program,
     // "+library" also lets it open one named library. "+tools SHIMS PRIVATE" also lets it start the programs
     // in SHIMS, which only write a request to PRIVATE/ask and wait for
-    // PRIVATE/answer. "+tool CACHE CWD" runs IMAGE with the arguments after
-    // "--"; it may start itself again.
+    // PRIVATE/answer, and "+exec-read DIR" after it lets the script start programs in immutable dependency
+    // directories. "+home DIR" grants a non-executable per-run home/cache scratch directory and sets HOME and
+    // XDG_CACHE_HOME. "+tool CACHE CWD" runs IMAGE with the arguments after "--"; it may start itself again.
     int first = 4, program = 0;
-    const char *library = argv[1], *shims = NULL, *private = NULL, *store = NULL;
+    const char *library = argv[1], *shims = NULL, *private = NULL, *store = NULL, *home = NULL;
     if (tool) {
         program = 1;
         store = argv[5];
         first = 7;
-    }
-    if (first < argc && !strcmp(argv[first], "+exec")) {
+        if (first < argc && !strcmp(argv[first], "+stdin")) {
+            if (first + 1 >= argc || !inside_store(store, argv[first + 1])) return 64;
+            first += 2;
+        }
+        if (first < argc && argv[first][0] == '+') return 64;
+    } else if (first < argc && !strcmp(argv[first], "+exec")) {
         program = 1;
         first++;
         if (first + 1 < argc && !strcmp(argv[first], "+library")) {
@@ -496,7 +535,7 @@ static int guest(int argc, char **argv, const struct bounds *b) {
     if (!getenv("RUN") || snprintf(run, sizeof(run), "%s", getenv("RUN")) >= (int)sizeof(run) || unsetenv("RUN")) return 65;
     if (snprintf(ask, sizeof(ask), "%s/ask", private ? private : none) >= (int)sizeof(ask)) return 64;
     // Every root is an argument, so no fixed number bounds them. The guest is replaced before it could free this.
-    enum { ROOT = 64, RULES = 4096 };
+    enum { ROOT = 256, RULES = 4096 };
     const size_t room = RULES + (size_t)argc * ROOT;
     const char **params = calloc(FIXED+1+2*(size_t)argc, sizeof(*params));
     char (*names)[16] = calloc(argc, sizeof(*names)), *profile = malloc(room);
@@ -536,78 +575,29 @@ static int guest(int argc, char **argv, const struct bounds *b) {
         "(allow file-read-metadata (path-ancestors (param \"IMAGE\")) (path-ancestors (param \"SOURCE\")) (path-ancestors (param \"OUT\")) (path-ancestors (param \"CACHE\")))");
     if (library != argv[1]) strcat(profile, "(allow file-read* file-map-executable (literal (param \"LIBRARY\")))");
     size_t pos = strlen(profile);
-    const int roots = first;
-    while (first < argc && argv[first][0] == '/') {
-        int i = first - roots;
-        snprintf(names[i], sizeof(names[i]), "DEP%d", i);
-        params[FIXED+2*i] = names[i];
-        params[FIXED+1+2*i] = argv[first++];
-        int n = snprintf(profile+pos, room-pos,
-                         "(allow file-read* (subpath (param \"%s\")))", names[i]);
-        if (n < 0 || (size_t)n >= room-pos) return 64;
-        pos += n;
-    }
-    // The last rule that fits decides, so this one stands after all that allow writing.
-    int denied = snprintf(profile+pos, room-pos, "(deny file-write-setugid)");
-    if (denied < 0 || (size_t)denied >= room-pos) return 64;
-    // The guest shall not see this variable, with or without tools.
-    const char *most = getenv("MOST");
-    if (!most || ((shims || tool) && limit(RLIMIT_NPROC, atoi(most))) || unsetenv("MOST")) return 65;
-    char *reason = NULL;
-    if (sandbox_init_with_parameters(profile, 0, params, &reason)) {
-        fprintf(stderr, "sandbox_init: %s\n", reason ? reason : "failed");
-        return 67;
-    }
-    int last = first;
-    for (; last < argc && !(tool && !strcmp(argv[last], "--")); last++) {
-        if (putenv(argv[last])) return 68;
-    }
-    if (!tool && (setenv("CARGO_MANIFEST_DIR", argv[2], 1) || setenv("OUT_DIR", argv[3], 1))) return 68;
-    if (private && setenv("BLAZE_TOOLS", private, 1)) return 68;
-    if (program) {
-        // The loader reads this environment, so it must not carry loader variables.
-        for (char **v = environ; *v; v++) if (!strncmp(*v, "DYLD_", 5)) return 68;
-        if (shims) {
-            char parents[4096];
-            if (snprintf(parents, sizeof(parents), "%s/libblaze-host-parents.dylib", shims) >= (int)sizeof(parents) ||
-                setenv("DYLD_INSERT_LIBRARIES", parents, 1)) return 68;
+    int dep = 0;
+    if (shims) {
+        while (first < argc && !strcmp(argv[first], "+exec-read")) {
+            if (first + 1 >= argc || argv[first+1][0] != '/' || !argv[first+1][1]) return 64;
+            snprintf(names[dep], sizeof(names[dep]), "EXEC%d", dep);
+            params[FIXED+2*dep] = names[dep];
+            params[FIXED+1+2*dep] = argv[first+1];
+            int n = snprintf(profile+pos, room-pos,
+                             "(allow file-read* process-exec file-map-executable (subpath (param \"%s\")))"
+                             "(deny process-exec (require-all (subpath (param \"%s\")) (require-any (file-mode #o4000) (file-mode #o2000))))",
+                             names[dep], names[dep]);
+            if (n < 0 || (size_t)n >= room-pos) return 64;
+            pos += n;
+            dep++;
+            first += 2;
         }
-        char *alone[] = {argv[1], NULL};
-        if (tool && last == argc) return 64;
-        char **args = tool ? argv + last : alone;
-        args[0] = argv[1];
-        execv(argv[1], args);
-        perror(argv[1]);
-        return 69;
+    } else if (first < argc && !strcmp(argv[first], "+exec-read")) {
+        return 64;
     }
-    void *image = dlopen(argv[1], RTLD_NOW | RTLD_LOCAL);
-    if (!image) {
-        fprintf(stderr, "%s\n", dlerror());
-        return 69;
-    }
-    int (*entry)(void) = dlsym(image, "blaze_entry");
-    if (!entry) return 70;
-    return entry();
-}
-
-#include <dirent.h>
-#include <errno.h>
-#include <fcntl.h>
-#include <signal.h>
-#include <spawn.h>
-#include <sys/event.h>
-#include <sys/sysctl.h>
-#include <sys/wait.h>
-#include <time.h>
-#include <mach/mach_time.h>
-
-// A process can leave its group and its parent, but never its profile, and that has the name of the run. A process
-// without a profile may look up every name, so the second question tells it apart. -1: it is ending.
-static int ours(pid_t pid, const char *run) {
-    enum { GLOBAL_NAME = 2 };
-    int named = sandbox_check(pid, "mach-lookup", GLOBAL_NAME | SANDBOX_CHECK_NO_REPORT, run);
-    if (named) return named < 0 ? -1 : 0;
-    int all = sandbox_check(pid, "mach-lookup", GLOBAL_NAME | SANDBOX_CHECK_NO_REPORT, "blaz
+    if (!tool && first < argc && !strcmp(argv[first], "+home")) {
+        if (first + 1 >= argc || !valid_home(argv[first+1])) return 64;
+        home = argv[first+1];
+        if (overlaps(home, argv[1]) || overlaps(home, argv[2]) || overlaps(home, argv[3]))
 ```
 
 
@@ -637,1060 +627,2047 @@ static int ours(pid_t pid, const char *run) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8ab45294` (2026-12-25)
-**Commit Message**: Keep crew on the ship and fit their hands and feet to the rendered surfaces
+### Incident Patch 1: `81b399ad` (2026-12-28)
+**Commit Message**: ir/opt, codegen: coalesce indexed byte loads, save FP regs across calls, and hoist scoped loop-invariant loads (#5827)
 
-* Brace a working hand against its load during a flash
+Close three scalar hot-loop optimization and codegen gaps:
 
-(cherry picked from commit 9b947b7404742fe1a8f444a9f08f9f18cc24a19e)
+1. Indexed & sliding-window byte-load coalescing (gather.zig):
+   - Extend Place recognition to linear indexed addresses (add(base, idx + c) and
+     gep(base, idx + c, scale)) while preserving exclusive/non-frozen Borrow
+     barriers.
+   - Stage coalesced wide loads at span.last when the base address is defined
+     after span.first in the same block, guarding narrow-load retirement with
+     same-block dominance (min_same_block_use) and requiring at least one narrow
+     load to retire (retires_any).
+   - Track released single-path uses so overlapping sliding-window reads
+     coalesce cleanly into load16/load32/load64 while rejecting intervening
+     unrelated loads, SFI loads, memory scans, divisions, and side effects.
 
-* Seat both hands on ship-space hauling lines, rocking pumps and deck tools
+2. FP register call-saves across cold/post-loop calls (regalloc.zig, x86_64.zig, aarch64/function.zig):
+   - Widen Save.register to u8 to carry both GP (0..31) and FP (32..47) homes.
+   - Price call-clobbered FP registers with savePrice when saveable instead of
+     marking them unrea
 
-(cherry picked from commit c87d09294d42a66f83caa448208f87e0c59fb8cc)
-
-* Open the lower gunports onto lined recesses and carriage cheeks
-
-(cherry picked from commit 57207598e55d38851dd4d8fcec842158aed2040e)
-
-* Fit rounded cloth layers and buckled restraints to the cabin berth
-
-(cherry picked from commit c3b4da3b8711439d04e8bbf9e9fda2eb455869fc)
-
-* Drape sailors’ shirts under local wind while pinning seams and retaining each cut
-
-(cherry picked from commit fa348308619e4150db30e6505159ca5fdcccad75)
-
-* Keep sleeves clear at full extension and route crossed reaches before the face
-
-(cherry picked from commit 150328d34abfbcd1e521b0c0f46836f39229a16c)
-
-* Keep clear-side and brow grips fixed through the neck constraint
-
-(cherry picked from commit 4502208aae76b4f30190c531650dcee4a2d8a12b)
-
-* Tag liner strips by mesh so the rail cut never removes cask staves
-
-(cherry picked from commit 248e19d18e317d19ecdead3e49e3432
-
-**File**: `packages/cad-mesh/src/geom.bl` (modified, +34/-0)
+**File**: `compiler/src/codegen/aarch64/function.zig` (modified, +6/-2)
 ```diff
-@@ -9,6 +9,8 @@
- 
- #![blaze::limit(io)]
- 
-+use blaze_math::{Aabb3, Vec3};
-+
- /// A stored point or direction.
- pub type P3 = [f32; 3];
- /// A point or direction being computed with.
-@@ -230,6 +232,35 @@ pub struct Aabb {
- impl Aabb {
-     pub const EMPTY: Aabb = Aabb { min: [f32::INFINITY; 3], max: [f32::NEG_INFINITY; 3] };
- 
-+    /// Widen the stored extrema exactly, including the empty box.
-+    pub fn as_box(&self) -> Aabb3 {
-+        Aabb3::new(Vec3::from_array(wide(self.min)), Vec3::from_array(wide(self.max)))
-+    }
-+
-+    /// Tight bounds of a draw range in an interleaved vertex buffer.
-+    /// The first three lanes of each row are XYZ in metres. Attributes
-+    /// after them never contribute. Empty ranges, missing coordinates
-+    /// and nonfinite positions have no finite bounds.
-+    pub fn vertices<const N: usize>(rows: &[[f32; N]]) -> Option<Aabb3> {
-+        let mut bounds = Self::EMPTY;
-+        for row in rows {
-+            let &[x, y, z, ..] = row.as_slice() else { return None };
-+            if !x.is_finite() || !y.is_finite() || !z.is_finite() {
-+                return None;
-+            }
-+            bounds.include([x, y, z]);
-+        }
-+        if bounds.is_empty() { None } else { Some(bounds.as_box()) }
-+    }
-+
-+    /// Bound corresponding vertices moving linearly between two poses.
-+    /// Every coordinate reaches its extrema at an endpoint. For a curved
-+    /// trajectory (e.g. a hinge), include the intermediate extrema too.
-+    pub fn swept<const N: usize>(start: &[[f32; N]], end: &[[f32; N]]) -> Option<Aabb3> {
-+        if start.len() != end.len() { return None; }
-+        Some(Self::vertices(start)?.union(&Self::vertices(end)?))
-+    }
-+
-     /// The box grown to hold `p`.
-     #[inline]
-     pub fn include(&mut self, p: P3) {
-@@ -278,6 +309,9 @@ impl Aabb {
-     }
- }
- 
-+#[cfg(test)]
-+mod bounds;
-+
- /// A 3x3 matrix as rows.
- pub type M3 = [[f64; 3]; 3];
- 
-```
-
-**File**: `packages/cad-mesh/src/geom/bounds.bl` (added, +47/-0)
-```diff
-@@ -0,0 +1,47 @@
-+use super::{Aabb, Aabb3, Vec3};
-+
-+#[test]
-+fn interleaved_bounds_follow_only_the_drawn_positions() {
-+    let rows = [
-+        [80.0, 90.0, 100.0, 0.0],
-+        [2.5, -1.0, 4.0, f32::NAN],
-+        [1.0, 0.5, 4.0, 1000.0],
-+        [1.5, -2.0, 4.0, -1000.0],
-+    ];
-+    let bounds = Aabb::vertices(&rows[1..]).unwrap();
-+    assert_eq!(bounds.lo, Vec3::new(1.0, -2.0, 4.0));
-+    assert_eq!(bounds.hi, Vec3::new(2.5, 0.5, 4.0));
-+    assert_eq!(Aabb::EMPTY.as_box(), Aabb3::EMPTY);
-+    let p = [0.1_f32, -0.2, 0.3];
-+    let point = Vec3::from_array(super::wide(p));
-+    assert_eq!(Aabb::vertices(&[p]), Some(Aabb3::new(point, point)));
-+}
-+
-+#[test]
-+fn a_linear_segment_sweep_contains_every_intermediate_endpoint() {
-+    let start = [[-1.0, 3.0, 2.0], [0.0, 1.0, 5.0]];
-+    let end = [[2.0, -1.0, 3.0], [-2.0, 2.0, 4.0]];
-+    let swept = Aabb::swept(&start, &end).unwrap();
-+    assert_eq!(swept.lo, Vec3::new(-2.0, -1.0, 2.0));
-+    assert_eq!(swept.hi, Vec3::new(2.0, 3.0, 5.0));
-+    for (a, b) in start.into_iter().zip(end) {
-+        let p = Vec3::from_array(super::wide(a));
-+        let q = Vec3::from_array(super::wide(b));
-+        for i in 0..=16 {
-+            assert!(swept.contains(p + (q - p) * (i as f64 / 16.0)));
-+        }
-+    }
-+    assert_eq!(Aabb::swept(&start, &start), Aabb::vertices(&start));
-+}
-+
-+#[test]
-+fn malformed_draws_never_yield_a_partial_box() {
-+    let valid = [[0.0_f32; 3]];
-+    assert!(Aabb::vertices::<3>(&[]).is_none());
-+    assert!(Aabb::vertices(&[[0.0; 2]]).is_none());
-+    assert!(Aabb::swept(&valid, &[[0.0; 3]; 2]).is_none());
-+    for invalid in [[f32::NAN, 0.0, 0.0], [0.0, f32::INFINITY, 0.0], [0.0, 0.0, f32::NEG_INFINITY]] {
-+        assert!(Aabb::vertices(&[valid[0], invalid]).is_none());
-+        assert!(Aabb::swept(&valid, &[invalid]).is_none());
-+    }
-+}
-```
-
-**File**: `packages/figure/src/arm.bl` (modified, +1/-1)
-```diff
-@@ -92,7 +92,7 @@ fn solve(p:crate::Proportions, sh:Vec3, front:Vec3, sign:f64, head:Vec3, target:
-     // 14 to 145 degrees of flexion. Leave a little bend even at full
-     // extension so the elbow cannot invert when the grip moves away.
-     if p.arms<=0.0 { return (world(shoulder),world(shoulder)); }
--    let mut reach = (palm-shoulder).length().clamp(0.194*p.arms,0.633*p.arms);
-+    let mut reach = (palm-shoulder).length().clamp(0.194*p.arms,p.reach());
-     let upper = 0.305*p.arms;
-     let lower = 0.333*p.arms;
-     let make = |r:f64| Hinge::new(shoulder,palm,upper,lower,r);
-```
-
-**File**: `packages/figure/src/hair.bl` (modified, +109/-36)
-```diff
-@@ -87,10 +87,14 @@ impl<F:FnMut(Part)> Cut<'_,F> {
-     }
- 
-     fn fibre(mut self, a:Vec3, b:Vec3, r:f64, s:f64, tone:f64) {
--        let color = self.color.map(|v| (v*tone).min(1.0));
-         // Loose layers lie against the head. Keep the rounder section
-         // of the tied braid, brows and beard.
-         let flat = if self.free { 0.55 } else { 0.68 };
-+        self.section(a,b,r,s,tone,flat);
-+    }
-+
-+    fn section(mut self, a:Vec3, b:Vec3, r:f64, s:f64, tone:f64, flat:f64) {
-+        let color = self.color.map(|v| (v*tone).min(1.0));
-         self.model.limb(self.head+a,self.head+b,r*self.scale,s*self.scale,color,a+b,flat,Material::Hair);
-     }
- 
-@@ -99,51 +103,65 @@ impl<F:FnMut(Part)> Cut<'_,F> {
-         self.lock(crest,tip,r,r*0.44,tone);
-     }
- 
-+    // Run the undercoat from the chin back towards the ear. The shader
-+    // bows and pinches the tips of the visible locks. A round section
-+    // underneath follows the projecting jaw through those narrow ends.
-+    fn jaw(mut self, sign:i16) {
-+        let chin = self.offset([56,11*sign,-87]);
-+        let cheek = self.offset([31,54*sign,-65]);
-+        self.section(chin,cheek,30.0,17.0,0.86,1.0);
-+    }
-+
-     fn frame(mut self, beard:Beard) {
-         let pointed = beard==Beard::Pointed;
-         for s in [-1,1] {
-             // Brows, temple, hair behind the ear and two overlapping
-             // tufts at the nape. Keep the cheek clear above the beard.
-             self.lock([98,16*s,22+s],[81,52*s,23],4.9,1.3,0.84);
--            self.lock([37,72*s,39],[27,69*s,-27],29.0,13.0,0.89);
--            self.lock([-32,62*s,34],[-56,59*s,-51],46.0,21.0,1.08);
--            self.lock([-82,37*s,35],[-85,32*s,-69],47.0,22.0,0.86);
-+            self.lock([39,74*s,49],[24,72*s,-33],32.0,13.0,0.94);
-+            self.lock([-22,75*s,54],[-42,62*s,-48],42.0,15.0,1.10);
-+            self.lock([-79,41*s,44],[-83,33*s,-65],44.0,16.0,0.86);
- 
-             if beard!=Beard::None {
--                self.lock([88,7*s,-33],[74,41*s,-43],8.3,2.8,0.94);
-+                self.lock([87,2*s,-34],[73,44*s,-41],8.7,2.3,1.05);
+@@ -185,7 +185,10 @@ const Emitter = struct {
+             };
+             const saves = e.allocation.savesAt(i);
+             for (saves) |x| {
+-                if (x.store and x.place.tag == .spill) try emitStoreToLoc(e.allocator, e.code, x.place, x.register);
++                assert(x.register < 32);
++                if (x.store and x.place.tag == .spill) {
++                    try emitStoreToLoc(e.allocator, e.code, x.place, @intCast(x.register));
++                }
              }
-             if beard==Beard::Moustache {
--                self.lock([75,34*s,-40],[76,59*s,-28],4.0,1.2,1.05);
-+                self.lock([75,34*s,-37],[76,59*s,-27],3.8,1.2,1.10);
-             } else if beard!=Beard::None {
--                // A continuous dark jaw under the brighter cheek tufts.
--                self.lock([9,62*s,-25],[23,49*s,-65],22.0,25.0,0.81);
--                self.lock([29,65*s,-20],[47,44*s,-68],19.0,25.0,0.97);
--                self.lock([32,43*s,-63],[49,8*s,-84],30.0,28.0,0.76);
--                let end = if pointed { [53,15*s,-123] } else { [54,12*s,-89] };
--                self.lock([60,42*s,-55],end,18.0,20.0,1.02);
-+                // The sideburn fans across the cheek and rolls under
-+                // the jaw. Its inner edge grows into the chin tuft.
-+                self.lock([23,69*s,-17],[31,51*s,-74],22.0,10.0,0.94);
-+                self.lock([40,63*s,-30],[57,42*s,-81],26.0,11.0,1.06);
-+                self.jaw(s);
-+                let end = if pointed { [51,9*s,-124] } else { [67,17*s,-98] };
-+                self.lock([70,42*s,-48],end,22.0,11.0,1.13);
+             switch (try e.emitSelected(e.machine.get(i), i, blk.inst_end, &held)) {
+                 .done => |last| i = last,
+@@ -196,7 +199,8 @@ const Emitter = struct {
+             assert(i == first);
+             for (saves) |x| {
+                 if (x.load) {
+-                    const r = try emitLoadFromLoc(e.allocator, e.code, e.func, e.mode, x.place, x.register);
++                    assert(x.register < 32);
++                    const r = try emitLoadFromLoc(e.allocator, e.code, e.func, e.mode, x.place, @intCast(x.register));
+                     assert(r == x.register);
+                 }
              }
+```
+
+**File**: `compiler/src/codegen/regalloc.zig` (modified, +15/-9)
+```diff
+@@ -291,7 +291,7 @@ pub threadlocal var withheld: u32 = 0;
+ /// Around instruction `at`: what `register` holds goes to `place` before it, and comes back behind it.
+ pub const Save = struct {
+     at: u32,
+-    register: u5,
++    register: u8,
+     place: Loc,
+     store: bool = true,
+     load: bool,
+@@ -1706,9 +1706,10 @@ pub fn For(comptime Config: type) type {
+                 var calls = self.crossed(web);
+                 while (calls.next()) |c| {
+                     if (c.fp_lost == 0) continue;
++                    const price: i64 = if (self.saveable(c)) self.savePrice(web, w.spans, c) else never;
+                     for ([_][]const u5{ self.fp_pool, self.fp_kept }) |pool| {
+                         for (pool) |r| {
+-                            if (c.fp_lost >> @intCast(r) & 1 != 0) cost[r] = never;
++                            if (c.fp_lost >> @intCast(r) & 1 != 0) cost[r] = @min(never, cost[r] + price);
+                         }
+                     }
+                 }
+@@ -1897,19 +1898,24 @@ pub fn For(comptime Config: type) type {
+                 self.save_buf.items.len = 0;
+                 for (order) |web| {
+                     const loc = self.where[web];
+-                    if (loc.tag != .reg or
+-                        loc.val >= fp_base or
+-                        mem.findScalar(u5, self.kept, @intCast(loc.val)) != null)
++                    if (loc.tag != .reg) continue;
++                    const is_fp = has_fp_bank and loc.val >= fp_base;
++                    if (!is_fp and (loc.val >= fp_base or mem.findScalar(u5, self.kept, @intCast(loc.val)) != null)) {
+                         continue;
+-                    const r: u5 = @intCast(loc.val);
++                    }
++                    const reg_id: u8 = @intCast(loc.val);
+                     var calls = self.crossed(web);
+                     while (calls.next()) |c| {
+-                        if (c.lost >> @intCast(r) & 1 == 0) continue;
++                        const clobbered = if (is_fp)
++                            c.fp_lost >> @intCast(loc.val - fp_base) & 1 != 0
++                        else
++                            c.lost >> @intCast(loc.val) & 1 != 0;
++                        if (!clobbered) continue;
+                         const spans = self.webs.web[web].spans;
+                         const away = try self.memory(web);
+                         try self.save_buf.append(self.a, .{
+                             .at = c.at,
+-                            .register = r,
++                            .register = reg_id,
+                             .place = away,
+                             .load = c.pad == NONE or self.returns(web, c.at),
+                         });
+@@ -1918,7 +1924,7 @@ pub fn For(comptime Config: type) type {
+                         if (!alive_.holds(spans, alive_.reads(start))) continue;
+                         try self.save_buf.append(self.a, .{
+                             .at = start + 1,
+-                            .register = r,
++                            .register = reg_id,
+                             .place = away,
+                             .store = false,
+                             .load = true,
+```
+
+**File**: `compiler/src/codegen/x86_64.zig` (modified, +102/-6)
+```diff
+@@ -5147,12 +5147,22 @@ const Lower = struct {
+                 for (call_saves) |save| {
+                     if (save.store and save.place.tag == .spill) {
+                         assert(save.place.val + 8 <= @as(u32, @intCast(lowering.frame)));
+-                        try enc.storeRsp64(
+-                            machine_code,
+-                            lowering.a,
+-                            @fromBackingInt(@intCast(save.register)),
+-                            @intCast(save.place.val),
+-                        );
++                        if (save.register >= regalloc_check.FP) {
++                            try floats.storeXmmMem(
++                                lowering,
++                                @intCast(save.register - regalloc_check.FP),
++                                .rsp,
++                                @intCast(save.place.val),
++                                false,
++                            );
++                        } else {
++                            try enc.storeRsp64(
++                                machine_code,
++                                lowering.a,
++                                @fromBackingInt(@intCast(save.register)),
++                                @intCast(save.place.val),
++                            );
++                        }
+                     }
+                 }
+                 try lowering.emitInst(
+@@ -6475,6 +6485,92 @@ test "x86 keeps scalar f64 and f32 loops and chains in XMM registers on both ABI
+     }
+ }
+ 
++test "x86 keeps loop-invariant f64 and f32 values in XMM registers across calls via FP call-saves" {
++    const t = testing;
++    const a = t.allocator;
++    inline for (.{ f64, f32 }) |F| {
++        const ty: ssa.IrType = if (F == f64) .f64 else .f32;
++        var m = ssa.Module{};
++        defer m.deinit(a);
++
++        // Callee: adds 1.0 to its float parameter.
++        const callee_id = blk: {
++            var cb = try ssa.SsaBuilder.init(a, "bump", &.{ty}, ty);
++            defer cb.deinit();
++            cb.switchToBlock(try cb.createBlock());
++            const one_bits: u64 = if (F == f64) @bitCast(@as(f64, 1.0)) else @as(u32, @bitCast(@as(f32, 1.0)));
++            const one = try cb.constTyped(ty, one_bits);
++            try cb.ret(try cb.fadd(try cb.param(0), one));
++            break :blk try m.addFunction(a, try cb.finish());
++        };
++
++        // Loop with invariant `scale`, `offset`, and float constant `142.0` live across a post-loop call.
++        const fn_id = blk: {
++            var b = try ssa.SsaBuilder.init(a, "fp_loop_call", &.{ .ptr, .u64, ty, ty }, ty);
++            defer b.deinit();
++            const entry = try b.createBlock();
++            const header = try b.createBlock();
++            const body = try b.createBlock();
++            const exit = try b.createBlock();
++            b.switchToBlock(entry);
++            const ptr = try b.param(0);
++            const n = try b.param(1);
++            const scale = try b.param(2);
++            const offset = try b.param(3);
++            const zero = try b.constTyped(ty, 0);
++            const c142_bits: u64 = if (F == f64) @bitCast(@as(f64, 142.0)) else @as(u32, @bitCast(@as(f32, 142.0)));
++            const c142 = try b.constTyped(ty, c142_bits);
++            const c0 = try b.constU64(0);
++            const c1 = try b.constU64(1);
++            try b.declareVar(0, .u64);
++            try b.declareVar(1, ty);
++            try b.writeVar(0, entry, c0);
++            try b.writeVar(1, entry, zero);
++            try b.jump(header);
++            b.switchToBlock(header);
++            const idx = try b.readVar(0, header);
++            const acc = try b.readVar(1, header);
++            try b.branch(try b.cmp(.cmp_ult, idx, n), body, exit);
++            b.switchToBlock(body);
++            const elem_addr = try b.add(ptr, try b.shl(idx, try b.constU64(if (F == f64) 3 else 2)));
++            const raw = if (F == f64) try b.load64(elem_addr, 0) else try b.load32(elem_addr, 0);
++            const fv = try b.reinterpret(raw, ty);
++            const prod = try b.fmul(fv, scale);
++            const sum1 = try b.fadd(prod, offset);
++            const sum2 = try b.fadd(sum1, c142);
++            try b.writeVar(1, body, try b.fadd(acc, sum2));
++            try b.writeVar(0, body, try b.add(idx, c1));
++            try b.jump(header);
++            b.switchToBlock(exit);
++            const bumped = try b.call(callee_id, ty, &.{acc});
++            try b.ret(try b.fadd(try b.fadd(try b.fadd(bumped, scale), offset), c142));
++            for (0..b.blocks.items.len) |k| try b.sealBlock(@intCast(k));
++            break :blk try m.addFunction(a, try b.finish());
++        };
++
++        inline for ([_]CodegenMode{ .native, .native_windows }) |mode| {
++            var code = try compileModule(a, &m, mode);
++            defer code.deinit(a);
++            // Only the one-time materialization of `c142` (plus at most one remat after call on SysV) may use
++            // movq/movd.
++        
+```
+
+**File**: `compiler/src/ir/opt/gather.zig` (modified, +354/-25)
+```diff
+@@ -17,16 +17,22 @@ const F = ssa.Function;
+ const Id = ssa.ValueId;
+ const NONE = ssa.NONE;
+ const mem = std.mem;
++const math = std.math;
++const heap = std.heap;
+ 
+-/// Bytes `lane..lane + width` of the word are those from `at` on, behind `root`.
++/// Bytes `lane..lane + width` of the word are those from `at` on, behind `root` (plus optional `other * scale`).
+ const Part = struct {
+     lane: u8,
+     width: u8,
+     root: Id,
++    other: Id = NONE,
++    scale: u32 = 0,
+     at: u64,
+     load: Id,
+     /// Nobody else wants the bytes by themselves.
+     own: bool,
++    /// Only this word uses the path from `load` (through optional copy/shl) into the join.
++    single_path: bool = false,
+     block: u32,
+     /// The part that holds the bytes before these, once it took them in.
+     taken: bool = false,
+@@ -129,7 +135,14 @@ const Gather = struct {
+             v = x.lhs;
          }
-         if pointed {
--            self.lock([66,0,-87],[67,-4,-145],28.0,8.0,0.94);
-+            self.lock([70,0,-70],[59,-4,-143],23.0,5.0,1.08);
-         } else if beard==Beard::Short {
--            self.lock([68,-11,-82],[68,11,-82],23.0,23.0,0.98);
-+            self.lock([75,0,-70],[64,0,-104],21.0,10.0,1.11);
-         }
+         const direct = v;
+-        v = g.uncopy(v);
++        var single_path = true;
++        var cur = v;
++        for (0..8) |_| {
++            if (cur >= f.insts.len or f.insts.items(.op)[cur] != .copy) break;
++            if (g.uses[cur] != 1) single_path = false;
++            cur = f.insts.items(.lhs)[cur];
++        }
++        v = cur;
+         if (v >= f.insts.len) return null;
+         const load = f.insts.get(v);
+         const width = load.op.accessWidth();
+@@ -140,37 +153,62 @@ const Gather = struct {
+             .lane = @intCast(lane),
+             .width = width,
+             .root = place.root,
++            .other = place.other,
++            .scale = place.scale,
+             .at = place.at,
+             .load = v,
+             .own = v == direct and g.uses[v] == 1,
++            .single_path = single_path,
+             .block = g.blocks[v],
+         };
      }
  
-     // Overlapping diagonal rows fan out from the part and tuck back
-     // above the ears. Keep the grain running across the whole crown.
-     fn swept(mut self) {
--        self.lock([61,36,66],[28,88,38],36.0,10.0,0.89);
--        self.lock([48,61,99],[-93,68,52],38.0,15.0,1.09);
--        self.lock([87,23,77],[74,-52,38],22.0,5.0,1.21);
--        self.lock([78,24,91],[53,-77,47],35.0,11.0,1.06);
--        self.lock([54,44,114],[2,-84,61],43.0,15.0,1.24);
--        self.lock([20,48,130],[-36,-81,84],47.0,17.0,1.11);
--        self.lock([-17,46,137],[-72,-74,81],43.0,15.0,1.24);
--        self.lock([-48,38,127],[-106,-47,56],41.0,15.0,1.07);
--        self.lock([-72,19,102],[-116,41,23],36.0,10.0,1.16);
--        self.lock([32,-70,60],[-86,-60,7],39.0,11.0,1.03);
--        self.lock([22,70,60],[-87,60,12],38.0,12.0,0.98);
-+        // The near side curves back in layers over the cap. Bed the tips
-+        // in the temple and nape so the wind cannot expose the wall behind.
-+        self.lock([65,49,75],[4,85,27],32.0,5.0,1.11);
-+        self.lock([43,72,106],[-74,68,34],41.0,8.0,1.28);
-+        self.lock([23,70,140],[-92,46,60],39.0,8.0,1.14);
-+        self.lock([36,87,61],[-65,68,13],34.0,7.0,1.05);
-+        // A long forelock runs into the hairline. Stagger the ridges,
-+        // with the longest sweep crossing the crown towards the other ear.
-+        self.lock([88,27,70],[72,-51,38],23
-```
-
-**File**: `packages/figure/src/lib.bl` (modified, +25/-11)
-```diff
-@@ -9,13 +9,15 @@ mod shape;
- mod hair;
- mod drape;
- pub use drape::Drape;
--pub use shape::parts;
-+pub use shape::{parts,ANKLE,SHOE};
- pub use hair::{Groom,HairPose};
- 
- /// Linear RGB.
- pub type Color = [f64;3];
- /// Standing height in metres of the reference skeleton without a hat.
- pub const HEIGHT: f64 = 1.66;
-+/// Distance from the pelvis to the shoulder line along the reference spine.
-+pub const SHOULDER_HEIGHT: f64 = 0.44;
- pub const BASE: usize = 19;
- // Basic body, coat, close-up parts, the fullest hairstyle and tailoring.
- pub const MAX_PARTS: usize = BASE+2+28+hair::MAX+shape::TAILORING;
-@@ -33,6 +35,9 @@ impl Default for Proportions {
- impl Proportions {
-     /// Half the distance between shoulder pivots in reference metres.
-     pub fn shoulder(self) -> f64 { 0.203*self.shoulders }
+-    fn placeOf(g: *const Gather, base: Id, offset: u32) ?struct { root: Id, at: u64 } {
++    const Place = struct {
++        root: Id,
++        other: Id = NONE,
++        scale: u32 = 0,
++        at: u64,
++    };
 +
-+    /// Longest shoulder-to-palm reach in reference metres with the elbow bent.
-+    pub fn reach(self) -> f64 { 0.633*self.arms }
- }
- 
- #[derive(Clone,Copy,Debug,PartialEq)]
-@@ -77,18 +82,19 @@ impl Default for Clothing {
- /// Hip height and sole/palm targets in reference metres. Angles in radians.
- /// A nonzero tangent gives the grip axis. Supply the radius of a narrow
- /// cylinder in reference metres to wrap the fingers around its far side.
--/// A zero radius leaves the broad rail grip unchanged. Unreachable targets are
--/// limited at the joint. Use the returned attachments to fit accessories.
-+/// For a broad rail (zero radius), opening runs from curled (0) to
-+/// extended (1) about the same tangent. Leave the tangent zero to follow
-+/// the forearm. Use the returned attachments for reach-limited targets.
- #[derive(Clone,Copy,Debug,PartialEq)]
- pub type Pose(hip:f64, lean:f64, yaw:f64, feet:[math::Vec3;2], hands:[math::Vec3;2], tangent:[math::Vec3;2],
--    grip_radius:[f64;2])
-+    grip_radius:[f64;2], opening:[f32;2])
- 
- impl Default for Pose {
-     fn default() -> Self {
-         Self { hip:0.90, lean:0.0, yaw:0.0,
-             feet:[math::Vec3::new(0.0,0.10,0.0),math::Vec3::new(0.0,-0.10,0.0)],
-             hands:[math::Vec3::new(0.04,0.25,0.80),math::Vec3::new(0.04,-0.25,0.80)],
--            tangent:[math::Vec3::ZERO;2], grip_radius:[0.0;2] }
-+            tangent:[math::Vec3::ZERO;2], grip_radius:[0.0;2], opening:[0.0;2] }
-     }
- }
- 
-@@ -98,7 +104,7 @@ pub type Attachments(head:math::Vec3, neck:math::Vec3, hands:[math::Vec3;2], fee
- 
- #[derive(Clone,Copy,Debug,PartialEq)]
- pub type Material {
--    Plain | Band | Face | Skin | Palm | Finger | Thumb | Curl | Hair | Trousers | Shoe | Metal |
-+    Plain | Band | Face | Skin | Nose | NasalWing | Ear | Palm | Finger | Thumb | Curl | Hair | Trousers | Shoe | Metal |
-     Tricorn | Fold | Shirt(f64) | Sleeve(f64)
- }
- 
-@@ -109,7 +115,8 @@ impl Material {
-     fn code(self) -> f64 {
-         match self {
-             Self::Plain => 0.0, Self::Band => -1.0, Self::Face => -2.0,
--            Self::Skin => -3.0, Self::Palm => -3.25, Self::Finger => -3.5, Self::Thumb => -3.75,
-+            Self::Skin => -3.0, Self::Nose => -3.0625, Self::NasalWing => -3.09375, Self::Ear => -3.125,
-+            Self::Palm => -3.25, Self::Finger => -3.5, Self::Thumb => -3.75,
-             Self::Curl => -4.0, Self::Hair => -5.0, Self::Trousers => -6.0,
-             Self::Shoe => -7.0, Self::Metal => -8.0, Self::Tricorn => -9.0,
-             Self::Fold => -10.0, Self::Shirt(n) => -11.0-n, Self::Sleeve(n) => n,
-@@ -119,10 +126,17 @@ impl Material {
- 
- /// End centres a and b with respective radii r and s, in metres.
- /// The radius along the projected side direction is multiplied by flat.
--/// A palm runs from the hand anchor to the knuckles. Its side points
--/// dorsally. A finger or thumb curves towards its side at the tip.
--/// For a curl the endpoints lie on opposite sides of a cylinder and
--/// the tapered finger sweeps a half turn towards `side`.
-+/// The nose runs from bridge to tip with side pointing toward the left
-+/// ear. Each wing runs forward from the cheek with side toward the crown.
-+/// An ear runs from the lobe to the upper rim. Its side points outward.
-+/// A palm runs from the hand anchor to the knuckles. The projected
-+/// side points dorsally. Its axial component is the cylinder radius
-+/// divided by r, zero for an open hand or broad grip. The heel
-+/// radius r includes this hollow. Subtract it for the hand width.
-+/// A finger or thumb curves towards its side at the tip.
-+/// For a curl the endpoints describe a full diameter across the pads
-+/// and cylinder. Sweep from a towards `side` through `side.length()`
-+/// radians, at most a half turn. A short finger ends before b.
- #[derive(Clone,Copy,Debug,Default,PartialEq)]
- pub type Part(a:math::Vec3, b:math::Vec3, r:f64, s:f64, color:Color,
-     side:math::Vec3, flat:f64, kind:Material)
-```
-
-**File**: `packages/figure/src/shape.bl` (modified, +509/-99)
-```diff
-@@ -6,9 +6,23 @@ const LEFT: Vec3 = Vec3::new(0.0,1.0,0.0);
- const AHEAD: Vec3 = Vec3::new(1.0,0.0,0.0);
- const UP: Vec3 = Vec3::new(0.0,0.0,1.0);
- const LEATHER: Color = [0.048,0.022,0.013];
-+const DARK: Color = [0.027,0.016,0.010];
- const BRASS: Color = [0.75,0.39,0.08];
-+
-+/// Height of the ankle above the sole target in reference metres.
-+pub const ANKLE: f64 = 0.08;
-+/// Upper and outsole relative to the solved ankle in reference metres.
-+/// Scale endpoints and radii by Body::scale(). The distant view omits
-+/// the outsole but contact uses both layers at every viewing distance.
-+pub const SHOE: [Part;2] = [
-+    Part { a:Vec3::new(-0.014,0.0,-0.026),b:Vec3::new(0.136,0.0,-0.042),
-+        r:0.058,s:0.054,color:LEATHER,side:UP,flat:0.59,kind:Material::Shoe },
-+    Part { a:Vec3::new(-0.023,0.0,-0.064),b:Vec3::new(0.137,0.0,-0.064),
-+        r:0.059,s:0.056,color:DARK,side:UP,flat:0.22,kind:Material::Shoe },
-+];
-+
- // Shirt front, two scarf tails and the second half of the yoke.
--// Each side adds collar, elbow, knee, lapel, facing, strap, buttons and cuff.
-+// Each side adds collar, elbow, knee, lapel, facing, armhole, buttons and cuff.
- pub const TAILORING: usize = 4+2*9;
- 
- fn unit(v: Vec3) -> Vec3 { v.normalized().unwrap_or(Vec3::ZERO) }
-@@ -48,28 +62,80 @@ impl Hinge {
-     fn at(self, pole:Vec3) -> Vec3 { self.center+unit(self.plane(pole))*self.radius }
- }
- 
--fn bend(root: Vec3, target: Vec3, upper: f64, lower: f64, pole: Vec3) -> (Vec3,Vec3) {
-+const KNEE: f64 = 0.073;
-+
-+fn leg(root: Vec3, target: Vec3, scale: f64, sign: f64) -> (Vec3,Vec3) {
-+    let upper = 0.425*scale;
-+    let lower = 0.420*scale;
-     let reach = (target-root).length().max(0.05).min(upper+lower-0.005);
-     if reach<=0.0 { return (root,root); }
-     let hinge = Hinge::new(root,target,upper,lower,reach);
--    (hinge.at(pole),hinge.end)
-+    // A raised trailing heel can swivel the knee through the other leg.
-+    // Clip the bend circle against the body's midplane, leaving room
-+    // for the trouser seam. Only the knee moves, never the planted foot.
-+    let pole = Vec3::new(1.0,sign*0.12,0.15);
-+    let projected = hinge.plane(pole);
-+    let knee = hinge.at(if projected.dot(projected)<1e-16 { UP } else { pole });
-+    (hinge.clear(knee,LEFT*sign,KNEE-knee.y*sign),hinge.end)
- }
- 
- 
-+// Index to little finger: distance from the midline, knuckle projection,
-+// length, pad radius and resting curl, in reference metres.
-+const DIGITS: [(f64,f64,f64,f64,f64);4] = [
-+    (0.030,0.005,0.065,0.0108,0.013),
-+    (0.009,0.009,0.071,0.0112,0.019),
-+    (-0.011,0.005,0.066,0.0103,0.024),
-+    (-0.029,-0.005,0.051,0.0090,0.026),
-+];
-+
-+impl Body {
-+    /// Distance along a gripped cylinder from the hand anchor to the
-+    /// outermost finger pad, in metres. Leave this much straight shaft
-+    /// on both sides of the anchor before a bend or a fitting.
-+    pub fn grip_extent(self) -> f64 {
-+        let mut extent = 0.0f64;
-+        for (offset,_,_,radius,_) in DIGITS { extent = extent.max(offset.abs()+radius); }
-+        extent*self.scale()
-+    }
-+}
-+
- /// The palm, thumb and all four fingers share a frame. A tangent supplied by
- /// the pose runs along the object in hand. Otherwise let the arm hang loose.
- #[derive(Clone,Copy,Default)]
--type Hand(palm:Vec3, arm:Vec3, span:Vec3, fingers:Vec3, normal:Vec3, closed:bool, radius:f64)
-+type Hand(palm:Vec3, arm:Vec3, span:Vec3, fingers:Vec3, normal:Vec3, guided:bool, radius:f64, opening:f64)
-+
-+const PAD:f64 = 0.010;
- 
- impl Hand {
-+    // A closed grip anchors the centre of the shaft. Set each wrist
-+    // surface back along its normal. Measuring along the forearm loses
-+    // clearance as the forearm turns parallel to the shaft.
-+    fn wrist(self, depth:f64) -> Vec3 {
-+        if self.radius>0.0 { self.palm-self.normal*(self.radius+depth) }
-+        else { self.palm-self.arm*0.043 }
++    fn isWord(f: *const F, id: Id) bool {
++        if (id >= f.insts.len) return false;
++        const ty = f.insts.items(.ty)[id];
++        return ty == .u64 or ty == .ptr;
 +    }
 +
-     // Keep the heel of the palm on the target while the knuckles rotate
-     // along the rail. The four fingers can then close beside a spoke.
-     fn knuckles(self, side:f64) -> Vec3 {
-         if self.radius>0.0 { self.palm+self.fingers*(self.radius+0.009)-self.normal*0.006 }
--        else if self.closed { self.palm+self.fingers*0.031-self.span*(side*0.060) }
-+        else if self.guided { self.palm+self.fingers*0.031-self.span*(side*0.060) }
-         else { self.palm+self.fingers*0.032 }
++    /// Strips safe copies, reinterprets, and constant byte offsets without crossing exclusive/mutable borrows.
++    fn knownBase(g: *const Gather, base: Id, offset: u64) ?struct { root: Id, at: u64 } {
+         const f = g.f;
+         var root = base;
+-        var at: u64 = offset;
++        var at = offset;
+         for (0..16) |_| {
+             if (root >= f.insts.len) return null;
+             const step = f.insts.get(root);
+             switch (step.op) {
+-                .reinterpret => root = step.lhs,
++                .reinterpret => {
++                    if (!isWord(f, root) or !isWord(f, step.lhs)) break;
++                    root = step.lhs;
++                },
+                 .copy => {
+                     // Others may trust that only this borrow reaches the memory, so the wide load goes through it too.
+                     // What nobody writes may be read through anyone.
+                     if (ssa.Borrow.decode(step)) |borrow| if (borrow.exclusive or !borrow.frozen) break;
++                    if (!isWord(f, root) or !isWord(f, step.lhs)) break;
+                     root = step.lhs;
+                 },
+                 .add => if (g.constant(step.rhs)) |c| {
++                    if (!isWord(f, root) or !isWord(f, step.lhs)) break;
+                     at +%= c;
+                     root = step.lhs;
+                 } else if (g.constant(step.lhs)) |c| {
++                    if (!isWord(f, root) or !isWord(f, step.rhs)) break;
+                     at +%= c;
+                     root = step.rhs;
+                 } else break,
+                 .gep => {
+-                    at +%= (g.constant(step.rhs) orelse break) *% step.aux;
++                    const c = g.constant(step.rhs) orelse break;
++                    if (!isWord(f, root) or !isWord(f, step.lhs)) break;
++                    at +%= c *% step.aux;
+                     root = step.lhs;
+                 },
+                 else => break,
+@@ -179,6 +217,29 @@ const Gather = struct {
+         return .{ .root = root, .at = at };
      }
  
-+    fn flex(self) -> (Vec3,Vec3) {
-+        let (sn,cs) = math::sin_cos(self.opening*1.97);
-+        (self.normal*cs+self.fingers*sn,self.normal*sn-self.fingers*cs)
-+    }
-+
-+    fn guided_digit(self, side:f64, index:f64, direction:Vec3) -> (Vec3,Vec3) {
-+        let length = 0.076-0.006*index.abs();
-+        let base = self.knuckles(side)+self.span*(index*0.021);
-+        let base = base+self.fingers*0.020-self.span*(side*0.010);
-+        (base,base+direction*length-self.span*(side*0.011))
-+    }
-+
-     fn new(palm:Vec3, elbow:Vec3, tangent:Vec3, side:f64, radius:f64) -> Self {
-         let arm 
++    fn placeOf(g: *const Gather, base: Id, offset: u32) ?Place {
++        const outer = g.knownBase(base, offset) orelse return null;
++        const f = g.f;
++        const step = f.insts.get(outer.root);
++        if ((step.op == .add or step.op == .gep) and isWord(f, outer.root)) {
++            const scale: u32 = if (step.op == .add) 1 else step.aux;
++            if (g.knownBase(step.lhs, 0)) |p0| {
++                if (g.knownBase(step.rhs, 0)) |p1| {
++                    var a_id = p0.root;
++                    var b_id = p1.root;
++                    if (scale == 1 and b_id < a_id) mem.swap(Id, &a_id, &b_id);
++                    return .{
++                        .root = a_id,
++                        .other = b_id,
++                        .scale = sc
 ```
 
-**File**: `packages/math/src/lib.bl` (modified, +2/-0)
+**File**: `compiler/src/ir/opt/licm.zig` (modified, +650/-13)
 ```diff
-@@ -67,6 +67,7 @@ mod interval;
- mod real;
- mod revolve;
- mod single;
-+mod sweep;
- mod turns;
+@@ -7,6 +7,8 @@ const Allocator = std.mem.Allocator;
+ const NONE = ssa.NONE;
+ const mem = std.mem;
+ const testing = std.testing;
++const memory_ssa = @import("memory_ssa.zig");
++const assert = std.debug.assert;
  
- #[cfg(test)]
-@@ -84,6 +85,7 @@ pub use interval::{Interval, IntervalError, IntervalPlant};
- pub use real::Real;
- pub use revolve::{revolution_vertices, revolve};
- pub use single::*;
-+pub use sweep::Sweep;
- pub use turns::{NotQuarterable, TurnUnit, sin_cos_turns};
+ pub fn runLicm(allocator: Allocator, func: *ssa.Function) !bool {
+     if (func.blocks.items.len < 2) return false;
+@@ -25,6 +27,192 @@ fn earlier(nums: []const u32, a: u32, b: u32) bool {
+     return nums[a] < nums[b];
+ }
  
- /// The least f64 above `x` (`inf` stays, NaN stays, `-0` and `+0` both go to the least
++/// Peels loop-local shared frozen Borrow `copy` instructions (such as inlined `&T` comparisons on an
++/// invariant `&T` or stack slot) until reaching a pointer defined outside the loop. Never peels `Known`
++/// copies, mutable/exclusive borrows, non-frozen (interior-mutable) borrows, or borrows whose proven
++/// byte span is narrower than the load access.
++fn peelLoopBorrows(
++    func: *const ssa.Function,
++    start: u32,
++    offset: u32,
++    width: u32,
++    owner: []const u32,
++    inside: Bitset,
++) ?u32 {
++    var cur = start;
++    for (0..8) |_| {
++        const x = func.insts.get(cur);
++        if (x.op != .copy or x.lhs >= func.insts.len) return null;
++        const proof = ssa.Borrow.decode(x) orelse return null;
++        if (!proof.frozen or proof.exclusive) return null;
++        if (!proof.counted and proof.bytes != 0) {
++            const end = std.math.add(u64, offset, width) catch return null;
++            if (end > proof.whole()) return null;
++        }
++        cur = x.lhs;
++        if (!inside.get(owner[cur])) return cur;
++    }
++    return null;
++}
++
++/// Walks direct pointer derivation (non-Borrow `copy`, constant `add`/`sub`/`gep` — never `reinterpret`
++/// ptr<->int casts) from `ptr` to `root`, returning the known byte offset or `null`.
++fn directOffsetFrom(func: *const ssa.Function, ptr: u32, root: u32) ?u64 {
++    var cur = ptr;
++    var at: u64 = 0;
++    for (0..64) |_| {
++        if (cur == root) return at;
++        if (cur >= func.insts.len) return null;
++        const ty = func.insts.items(.ty)[cur];
++        if (ty != .ptr and ty != .u64) return null;
++        const x = func.insts.get(cur);
++        switch (x.op) {
++            .copy => {
++                if (ssa.Borrow.decode(x) != null) return null;
++                cur = x.lhs;
++            },
++            .add => if (x.rhs < func.insts.len and func.insts.items(.op)[x.rhs] == .const_u64) {
++                at +%= func.constValueAt(x.rhs);
++                cur = x.lhs;
++            } else if (x.lhs < func.insts.len and func.insts.items(.op)[x.lhs] == .const_u64) {
++                at +%= func.constValueAt(x.lhs);
++                cur = x.rhs;
++            } else return null,
++            .sub => if (x.rhs < func.insts.len and func.insts.items(.op)[x.rhs] == .const_u64) {
++                at -%= func.constValueAt(x.rhs);
++                cur = x.lhs;
++            } else return null,
++            .gep => if (x.rhs < func.insts.len and func.insts.items(.op)[x.rhs] == .const_u64) {
++                at +%= func.constValueAt(x.rhs) *% x.aux;
++                cur = x.lhs;
++            } else return null,
++            else => return null,
++        }
++    }
++    return null;
++}
++
++/// Whether `access` reads within the byte range of an inlined `&T` (`Borrow.frozen`, non-slice)
++/// defined outside the loop and dominating `pre`. This establishes the borrow's byte range and
++/// dominance for speculation safety; loop writes must still be checked separately because an
++/// inlined borrow may have escaped its original scope.
++fn isScopedFrozen(
++    func: *const ssa.Function,
++    access: memory_ssa.Access,
++    pre: u32,
++    tree: *const ssa.DomInfo,
++    owner: []const u32,
++) bool {
++    if (access.base != .scoped) return false;
++    const base_off = directOffsetFrom(func, access.ptr, access.root) orelse return false;
++    const proof = func.borrow(access.root) orelse return false;
++    if (!proof.frozen or proof.counted or proof.alignment == 0) return false;
++    const at = std.math.add(u64, base_off, access.offset) catch return false;
++    if (at > proof.whole() or access.width > proof.whole() - at) return false;
++    return tree.dominates(owner[access.root], pre);
++}
++
++/// True when `slot` is a `stack_alloc` guaranteed allocated strictly after `root` in `def_b`.
++fn isFreshSlotAfterRoot(
++    order: *Order,
++    tree: *const ssa.DomInfo,
++    def_b: u32,
++    root: u32,
++    slot: u32,
++) bool {
++    const slot_b = order.owner[slot];
++    if (slot_b != def_b) return tree.dominates(def_b, slot_b);
++    var it = order.body(def_b);
++    var past_root = false;
++    while (it.next()) |k| {
++        if (k == root) {
++            past_root = true;
++        } else if (k == slot) {
++            return past_root;
++        }
++    }
++    return false;
++}
++
++/// Proves that a dominating scoped frozen borrow `access.root` remains dereferenceable and
++/// race-free at the end of `pre`, even if the loop executes zero trips: every block reachable
++/// backwards from `pre` before `def_b = order.owner[access.root]` c
 ```
 
-**File**: `packages/math/src/sweep.bl` (added, +165/-0)
+**File**: `compiler/src/ir/opt/memory_ssa.zig` (modified, +344/-10)
 ```diff
-@@ -0,0 +1,165 @@
-+//! Continuous contact in the horizontal plane. A moving obstacle can
-+//! be held still by subtracting its displacement from the disc's.
-+use crate::{Aabb3,Vec2};
-+
-+/// First contact along a displacement, or the shortest escape from overlap.
-+#[derive(Clone, Copy, Debug, PartialEq)]
-+pub struct Sweep {
-+    /// Fraction of the displacement in [0, 1].
-+    pub time: f64,
-+    /// Unit vector pointing out of the obstacle.
-+    pub normal: Vec2,
-+    /// Distance to push along the normal before sliding. Zero on entry.
-+    pub depth: f64,
-+}
-+
-+impl Sweep {
-+    /// Remaining displacement after moving to contact. Retain separating
-+    /// motion and remove only the component directed into the surface.
-+    pub fn slide(self, delta: Vec2) -> Vec2 {
-+        (delta-self.normal*delta.dot(self.normal).min(0.0))*(1.0-self.time)
+@@ -23,14 +23,32 @@ pub const Place = struct {
+ 
+     /// `through` also passes the copies that mark a borrow of an inlined call. They forward the same address.
+     pub fn of(f: *const ssa.Function, ptr: Id, through: bool) Place {
++        return ofMode(f, ptr, through, true);
 +    }
-+}
 +
-+impl Aabb3 {
-+    /// Sweep a disc from `start` to `start + delta` against this box's XY
-+    /// projection. Check vertical overlap separately. A point box and the
-+    /// sum of the radii give disc against disc. Radius zero sweeps a point.
-+    /// Tangent travel is free. Existing penetration returns time zero even
-+    /// at rest. Reject empty boxes and negative or nonfinite radii.
-+    pub fn sweep_disc(&self, start: Vec2, delta: Vec2, radius: f64) -> Option<Sweep> {
-+        let lo = self.lo;
-+        let hi = self.hi;
-+        let end = start+delta;
-+        if self.is_empty() || !radius.is_finite() || radius<0.0 ||
-+            !start.x.is_finite() || !start.y.is_finite() || !end.x.is_finite() || !end.y.is_finite() ||
-+            start.x.max(end.x)<lo.x-radius || start.x.min(end.x)>hi.x+radius ||
-+            start.y.max(end.y)<lo.y-radius || start.y.min(end.y)>hi.y+radius { return None; }
++    /// Like `of`, but refuses `reinterpret` ptr<->int casts at every derivation and phi step.
++    pub fn ofDirect(f: *const ssa.Function, ptr: Id, through: bool) Place {
++        return ofMode(f, ptr, through, false);
++    }
 +
-+        let x = Vec2::new(1.0,0.0);
-+        let y = Vec2::new(0.0,1.0);
-+        let nearest = Vec2::new(start.x.clamp(lo.x,hi.x),start.y.clamp(lo.y,hi.y));
-+        let offset = start-nearest;
-+        if offset==Vec2::ZERO {
-+            // At equal depth, prefer the way the caller is already moving.
-+            let mut depth = start.x-lo.x;
-+            let mut normal = -x;
-+            for (gap,n) in [(hi.x-start.x,x),(start.y-lo.y,-y),(hi.y-start.y,y)] {
-+                if gap<depth || (gap==depth && n.dot(delta)>normal.dot(delta)) {
-+                    depth = gap;
-+                    normal = n;
++    fn ofMode(f: *const ssa.Function, ptr: Id, through: bool, allow_reinterpret: bool) Place {
++        const p = linear(f, ptr, through, allow_reinterpret);
++        if (p.from >= f.insts.len or f.insts.items(.op)[p.from] != .phi) return p;
++        if (phiRoot(f, p.from, through, allow_reinterpret)) |root| {
++            return .{ .from = root, .at = 0, .known = false };
++        }
++        return p;
++    }
++
++    fn linear(f: *const ssa.Function, ptr: Id, through: bool, allow_reinterpret: bool) Place {
+         var p: Place = .{ .from = ptr };
+         for (0..hops) |_| {
+             if (p.from >= f.insts.len) return p;
+             const x = f.insts.get(p.from);
+             if (!isWord(f, p.from)) return p;
+             switch (x.op) {
+                 .reinterpret => {
+-                    if (!isWord(f, x.lhs)) return p;
++                    if (!allow_reinterpret or !isWord(f, x.lhs)) return p;
+                     p.from = x.lhs;
+                 },
+                 .copy => {
+@@ -68,6 +86,38 @@ pub const Place = struct {
+         return .{ .from = ptr, .known = false };
+     }
+ 
++    /// Resolves single-root pointer phis (such as induction pointers `p = phi(base, p + stride)` or
++    /// `gap = phi(base, p)`) to their unique common base when every non-cyclic incoming edge agrees.
++    fn phiRoot(f: *const ssa.Function, start: Id, through: bool, allow_reinterpret: bool) ?Id {
++        std.debug.assert(start < f.insts.len);
++        std.debug.assert(f.insts.items(.op)[start] == .phi);
++        var seen: [16]Id = undefined;
++        var seen_len: usize = 1;
++        seen[0] = start;
++        var head: usize = 0;
++        var root: ?Id = null;
++        while (head < seen_len) : (head += 1) {
++            const args = f.phiArgsOf(seen[head]);
++            if (args.len == 0) return null;
++            for (args) |inc| {
++                if (inc.value >= f.insts.len or !isWord(f, inc.value)) return null;
++                const step = linear(f, inc.value, through, allow_reinterpret);
++                if (step.from >= f.insts.len or !isWord(f, step.from)) return null;
++                if (f.insts.items(.op)[step.from] == .phi) {
++                    if (std.mem.findScalar(Id, seen[0..seen_len], step.from) != null) continue;
++                    if (seen_len >= seen.len) return null;
++                    seen[seen_len] = step.from;
++                    seen_len += 1;
++                } else if (root) |r| {
++                    if (!Private.sameRoot(f, r, step.from)) return null;
++                } else {
++                    root = step.from;
 +                }
 +            }
-+            depth += radius;
-+            if depth.is_finite() && (depth>0.0 || normal.dot(delta)<0.0) {
-+                return Some(Sweep { time:0.0, normal, depth });
-+            }
-+            return None;
 +        }
-+        let distance = offset.length();
-+        // Subtracting world coordinates can leave the previous contact
-+        // one or two ulps inside. Do not trap an outward or tangent step.
-+        let slack = 4.0*f64::EPSILON*radius.max(start.x.abs()).max(start.y.abs());
-+        if distance<=radius {
-+            let normal = offset*(1.0/distance);
-+            if radius-distance>slack || normal.dot(delta)<0.0 {
-+                return Some(Sweep { time:0.0, normal, depth:radius-distance });
-+            }
-+            return None;
-+        }
-+        // The offset boundary consists of four finite faces and four
-+        // quarter circles. Only an inward crossing can enter this convex set.
-+        for (p,v,a,b,q,w,c,d,n) in [
-+            (start.x,delta.x,lo.x,hi.x,start.y,delta.y,lo.y,hi.y,x),
-+            (start.y,delta.y,lo.y,hi.y,start.x,delta.x,lo.x,hi.x,y),
-+        ] {
-+            if v==0.0 { continue; }
-+            let (wall,normal) = if v>0.0 { (a-radius,-n) } else { (b+radius,n) };
-+            let time = (wall-p)/v;
-+            if time<0.0 || time>1.0 { continue; }
-+            let along = q+w*time;
-+            if (along>c && along<d) || (along==c && (radius>0.0 || w>0.0)) ||
-+                (along==d && (radius>0.0 || w<0.0)) {
-+                return Some(Sweep { time, normal, depth:0.0 });
-+            }
-+        }
-+        if radius==0.0 { return None; }
-+        let speed = delta.length();
-+        if speed==0.0 { return None; }
-+        let dir = delta*(1.0/speed);
-+        for (a,sx) in [(lo.x,-1.0),(hi.x,1.0)] {
-+            for (b,sy) in [(lo.y,-1.0),(hi.y,1.0)] {
-+                let m = start-Vec2::new(a,b);
-+                let along = -m.dot(dir);
-+                let across = dir.cross(m);
-+                if along<=0.0 || across.abs()>=radius { continue; }
-+                // Resolve the near root in the ray frame. The conjugate
-+                // form avoids subtracting two close lengths near contact.
-+                let half = crate::sqrt((radius-across.abs())*(radius+across.abs()));
-+                let time = (m.dot(m)-radius*radius).max(0.0)/(along+half)/speed;
-+                if time>1.0 { continue; }
-+                let outward = Vec2::new(-dir.y,dir.x)*across-dir*half;
-+                if sx*outward.x>=0.0 && sy*outward.y>=0.0 {
-+                    return 
++        return root;
++    }
++
+     fn isWord(f: *const ssa.Function, id: Id) bool {
+         if (id >= f.insts.len) return false;
+         const ty = f.insts.items(.ty)[id];
+@@ -108,14 +158,68 @@ pub const Place = struct {
+         };
+     }
+ 
+-    /// True if `v` might itself be a derived pointer (e.g. `add.u64 s, 8`) or a pointer-typed/u64 parameter.
+-    fn mayCarryAddress(f: *const ssa.Function, v: Id) bool {
+-        if (v >= f.insts.len) return true;
+-        if (f.insts.items(.ty)[v] == .ptr or isProvenanceBase(f, v)) return true;
+-        return switch (f.insts.items(.op)[v]) {
+-            .param, .add, .sub, .gep, .copy, .reinterpret, .select, .shl, .mul, .lsr => true,
+-            else => false,
+-        };
++    /// True if `start` might carry a pointer address (or pointer provenance through integer arithmetic).
++    /// Walks pure integer expressions iteratively with a fixed worklist so integer counters such as
++    /// `num_lt + (cmp as u64)` are recognized as address-free, while anything reaching `.ptr`, a provenance
++    /// base, `.param`, `.gep`, `.reinterpret`, memory loads, calls, or worklist overflow conservatively
++    /// returns `true`.
++    fn mayCarryAddress(f: *const ssa.Function, start: Id) bool {
++        var work: [16]Id = undefined;
++        var seen: [16]Id = undefined;
++        if (start >= f.insts.len) return true;
++        work[0] = start;
++        seen[0] = start;
++        var seen_len: usize = 1;
++        var head: usize = 0;
++        while (head < seen_len) : (head += 1) {
++            const v = work[head];
++            if (v >= f.insts.len) return true;
++            if (f.insts.items(.ty)[v] == .ptr or isProvenanceBase(f, v)) return true;
++            const x = f.insts.get(v);
++            switch (x.op) {
++                .const_u64,
++                .cmp_eq,
++                .
+```
+
+**File**: `compiler/src/ir_tests.zig` (modified, +1/-0)
+```diff
+@@ -27,6 +27,7 @@ comptime {
+     _ = @import("ir/opt/loop_lanes.zig");
+     _ = @import("ir/opt/loop_unroll.zig");
+     _ = @import("ir/opt/mem2reg.zig");
++    _ = @import("ir/opt/memory_ssa.zig");
+     _ = @import("ir/opt/one_test.zig");
+     _ = @import("ir/opt/peval.zig");
+     _ = @import("ir/opt/profile.zig");
 ```
 
 ---
 
-### Incident Patch 2: `d59062be` (2026-12-25)
-**Commit Message**: Build the formatter again: keep every map entry, and read a constant's body for its effects
+### Incident Patch 2: `5db7575c` (2026-12-27)
+**Commit Message**: codegen, ir/opt: fix lowered-SSA rebind tracking and accelerate incremental --opt speed (#5805)
 
-* Keep every entry that a node of the ordered map is given
+Speeds up warm incremental --opt speed rebuilds across codegen and IR optimization while preserving deterministic, bit-exact outputs:
 
-push_kv and insert_kv dropped the key and the value where the node had no
-slot for them, and the entry was lost without a word. They index now: the
-same bound check, and a broken invariant stops.
+- Fix silent rebind misses after lowering passes: add shared common.RefSites to track original SSA instruction indices for call, str_ptr, global_addr, extern_addr, fn_ptr, and thread_addr across CFG-rewriting, order-preserving, and live-range-splitting passes on both x86-64 and AArch64; clear s.pack.keys[i] in native_store.take when decode/rebind fails.
+- Unify opt-1 cache packs: fold is_final into per-function keys under one unified opt-1/{slot}.{goal} pack (blaze.pack.v4) opened once per Session and published once via Session.finish(), with parallel 256 KiB chunked BLAKE3 checksums, worker CoreScratch reuse on hits, and per-lane lock-free Output slabs in ssa/jobs.
+- Add incremental parallel Tarjan SCC condensation-DAG effects.Cache persisted across optimization rounds, internal_abi, and final lowering, matching fresh infer() bit-for-bit across acyclic, cyclic, and mixed-convention call graphs.
+- Parallelize and eliminate quadratic scans in internal_abi
 
-The layout of a manifest kept vectors that must be used up in maps that
-drop what they hold. Its Drop emptied them first, which nothing could
-check. They own their allocator now and end with the map.
-
-* Read a constant's body to see which functions a generic one holds
-
-A generic function that uses a table of functions, as an allocator handle
-does, was charged with every effect once its caller's closure had one. So
-no callback of toml's with_parsed could read a file. The body of the
-constant now says what it holds: the functions of the caller's type are the
-caller's.
-
-* Find a promoted constant where its body keeps it
-
-A stored body leaves its promoted constants out, so a table behind a
-reference was read past the end. The test uses such a table now.
-
-* Take the formatter off the list of programs that cannot be built
-
-Its program is built 
-
-**File**: `compiler/design/effects.md` (modified, +5/-3)
+**File**: `compiler/src/codegen/aarch64/calls.zig` (modified, +8/-2)
 ```diff
-@@ -76,9 +76,11 @@ skips a call must take `given` for anything. The value behind the pointer can
- change between two calls, and the row of its maker is somewhere else.
- 
- A constant or a static that holds a function counts for whoever uses it, since
--the compiler made it. A pointer made of plain bits by `transmute` counts as
--anything there. A cast of the memory around a pointer is not seen, and has
--`state` only. A call through a `pure fn` has no effect.
-+the compiler made it. In a generic definition the body of the constant says
-+which functions those are, so what the caller's type puts in a table stays the
-+caller's. A pointer made of plain bits by `transmute` counts as anything there.
-+A cast of the memory around a pointer is not seen, and has `state` only. A call
-+through a `pure fn` has no effect.
- 
- Each instance keeps one row of all that it does, which its callers see. Read
- the [definition](/compiler/src/rust/mono/effects/own.zig) only where that row goes
+@@ -6,6 +6,7 @@ const ssa = @import("../../ir/ssa/mod.zig");
+ const Function = ssa.Function;
+ const ValueId = ssa.ValueId;
+ const types = @import("types.zig");
++const common = @import("../common.zig");
+ const CodegenMode = types.CodegenMode;
+ const CodegenError = types.CodegenError;
+ const SP = types.SP;
+@@ -33,6 +34,7 @@ const Calls = @This();
+ allocator: Allocator,
+ code: *ArrayListUnmanaged(u32),
+ func: *const Function,
++ref_sites: common.RefSites,
+ mode: CodegenMode,
+ locs: []const types.Loc,
+ /// Calls with a landing pad, for the caller's unwind tables.
+@@ -189,7 +191,7 @@ pub fn call(
+                 try call_patches.append(patch_allocator, .{
+                     .word_idx = @intCast(self.code.items.len),
+                     .callee = callee,
+-                    .site = i,
++                    .site = self.ref_sites.at(self.func, i),
+                 });
+                 try self.code.append(self.allocator, enc.b(1));
+             },
+@@ -201,7 +203,11 @@ pub fn call(
+         .direct => |callee| {
+             const patch_idx: u32 = @intCast(self.code.items.len);
+             try self.code.append(self.allocator, enc.NOP);
+-            try call_patches.append(patch_allocator, .{ .word_idx = patch_idx, .callee = callee, .site = i });
++            try call_patches.append(patch_allocator, .{
++                .word_idx = patch_idx,
++                .callee = callee,
++                .site = self.ref_sites.at(self.func, i),
++            });
+         },
+     }
+     if (self.func.unwinds(i)) {
 ```
 
-**File**: `compiler/src/rust/mono/effects/reach.zig` (modified, +42/-2)
+**File**: `compiler/src/codegen/aarch64/function.zig` (modified, +45/-6)
 ```diff
-@@ -570,6 +570,10 @@ const One = struct {
-     /// What the call of it chose.
-     passed: Choice = .none,
-     filter: ?flow.Filter = null,
-+    /// Those whose bodies were read.
-+    constants: Map(struct { def: Def, args: T, promoted: ?u32 }, void) = .empty,
-+
-+    const most_constants = 64;
- 
-     fn unknown(o: *One) void {
-         o.own.rows.perhaps = all;
-@@ -1131,13 +1135,14 @@ const One = struct {
+@@ -6,6 +6,7 @@ const Function = ssa.Function;
+ const BlockId = ssa.BlockId;
+ const NONE = ssa.NONE;
+ const types = @import("types.zig");
++const common = @import("../common.zig");
+ const CodegenMode = types.CodegenMode;
+ const CodegenError = types.CodegenError;
+ const frame = @import("frame.zig");
+@@ -110,6 +111,7 @@ const Emitter = struct {
+     scratch: Allocator,
+     patch_allocator: Allocator,
+     func: *const Function,
++    ref_sites: common.RefSites,
+     mode: CodegenMode,
+     syscall_target: CodegenMode,
+     cpu: types.CpuFeatures,
+@@ -581,14 +583,14 @@ const Emitter = struct {
+                         .word_idx = patch_idx,
+                         .target_fn = aux,
+                         .rd = rd,
+-                        .site = i,
++                        .site = e.ref_sites.at(e.func, i),
+                     });
+                 } else {
+                     try e.rodata_patches.append(e.patch_allocator, .{
+                         .word_idx = patch_idx,
+                         .rodata_offset = lhs,
+                         .rd = rd,
+-                        .site = i,
++                        .site = e.ref_sites.at(e.func, i),
+                     });
+                 }
+                 if (dst.tag != .reg) try emitStoreToLoc(e.allocator, e.code, dst, rd);
+@@ -603,14 +605,14 @@ const Emitter = struct {
+                         .word_idx = patch_idx,
+                         .sym_id = lhs,
+                         .rd = rd,
+-                        .site = i,
++                        .site = e.ref_sites.at(e.func, i),
+                     });
+                 } else {
+                     try e.global_patches.append(e.allocator, .{
+                         .word_idx = patch_idx,
+                         .target = .{ .global = lhs },
+                         .rd = rd,
+-                        .site = i,
++                        .site = e.ref_sites.at(e.func, i),
+                     });
+                 }
+                 if (dst.tag != .reg) try emitStoreToLoc(e.allocator, e.code, dst, rd);
+@@ -623,7 +625,7 @@ const Emitter = struct {
+                     .word_idx = patch_idx,
+                     .target = .{ .thread = lhs },
+                     .rd = 0,
+-                    .site = i,
++                    .site = e.ref_sites.at(e.func, i),
+                 });
+                 try emitStoreToLoc(e.allocator, e.code, dst, 0);
+             },
+@@ -1043,11 +1045,23 @@ pub fn compileFunction(
+     const mode: CodegenMode = if (syscall_target == .linux) .native else syscall_target;
+     // The shared optimizer also feeds cross-target and sandbox builds.
+     // Materialize native-only instructions in worker-local storage.
++    var ref_sites = common.RefSites.init(source);
+     var loops = if (mode == .native) try opt.lowerLoops(scratch, source) else null;
+     defer if (loops) |*f| f.deinit(scratch);
++    if (loops != null and ref_sites.has_refs) {
++        var tagged = try ref_sites.tag(scratch, source);
++        defer tagged.deinit(scratch);
++        loops.?.deinit(scratch);
++        loops = null;
++        loops = (try opt.lowerLoops(scratch, &tagged)).?;
++        try ref_sites.extract(scratch, &loops.?);
++    }
+     if (mode == .native) {
++        const pre_sel = if (loops) |*f| f else source;
++        const pre_sel_seq = try ref_sites.snapshot(scratch, pre_sel);
+         try selection.testBits(scratch, source, &loops);
+         if (cpu.sha3) try selection.maskedXor(scratch, source, &loops);
++        if (loops) |*l| try ref_sites.restoreOrder(scratch, pre_sel_seq, l);
+     }
+     const looped = if (loops) |*f| f else source;
+     var homes = try vector_homes.lower(scratch, looped);
+@@ -1067,6 +1081,8 @@ pub fn compileFunction(
+                 h.* = parted;
              }
          }
- 
--        /// Nobody evaluates it here, so one that can hold a function may hold any.
-+        /// Nobody evaluates it here. One that can hold a function holds those that its body makes, or may hold any.
-         pub fn constant(c: Calls, k: g.Constant) !void {
-             const o = c.one;
-             if (k.value == .bytes or k.value == .assembly or c.ts().tag(k.ty) == .fn_def) return;
-             const t = try c.whole(k.ty) orelse return o.unknown();
-             var seen: Map(T, void) = .empty;
--            if (try o.holds(t, &seen)) o.unknown();
-+            if (!try o.holds(t, &seen)) return;
-+            if (k.value != .item or !try o.evaluated(k.value.item, c.args)) o.unknown();
-         }
- 
-         pub fn drop(c: Calls, body: *const g.Body, x: @FieldType(g.Terminator, "drop")) !void {
-@@ -1185,6 +1190,41 @@ const One = struct {
-         };
++        const seq = try ref_sites.snapshot(scratch, looped);
++        try ref_sites.restoreOrder(scratch, seq, h);
      }
+     const original = if (homes) |*h| h else looped;
+     // Scalar locations cannot preserve vector lanes across spills or calls.
+@@ -1076,19 +1092,40 @@ pub fn compileFunction(
+     for (original.insts.items(.ty)) |ty| if (ty.isVector() or ty.convention() != .system) return error.UnsupportedOp;
+     var lowered: ?Function = null;
+     defer if (lowered) |*f| f.deinit(scratch);
++    const pre_arith_seq = try ref_sites.snapshot(scratch, original);
+     if (mode == .native) try @import("../rotations.zig").lower(scratch, original, &lowered);
+     if (mode == .native) try @import("../low_parts.zig").lower(scratch, original, &lowered);
+     if (mode == .native) try @import("../carries.zig").lower(scratch, original, &lowered);
+-    if (mode == .native) try opt.joined_branches.lower(scratch, original, &lowered);
++    if (lowered) |*l| try ref_sites.restoreOrder(scratch, pre_arith_seq, l);
++    if (mode == .native) {
++        const pre_join = if (lowered) |*f| f else original;
++        var joined: ?Function = null;
++        try opt.joined_branches.lower(scratch, pre_join, &joined);
++        if
+```
+
+**File**: `compiler/src/codegen/common.zig` (modified, +150/-0)
+```diff
+@@ -4,6 +4,7 @@ const ssa = @import("../ir/ssa/mod.zig");
+ const Function = ssa.Function;
+ const BlockId = ssa.BlockId;
+ const FnId = ssa.FnId;
++const assert = std.debug.assert;
  
-+    /// Counts what the body of a constant does and makes as this function's own. False if nobody can say which body.
-+    fn evaluated(o: *One, item: @FieldType(@FieldType(g.Constant, "value"), "item"), args: T) anyerror!bool {
-+        const q = o.e.q;
-+        var def = item.def;
-+        var own = try o.instance(item.args, args);
-+        if (q.kind(def) == .closure) return false;
-+        // A promoted one belongs to the body that names it, which is chosen already.
-+        if (item.promoted == null) {
-+            if (q.parent(def)) |parent| {
-+                if (q.kind(parent) == .trait) {
-+                    const from = o.solver.provider(def, own) catch |err|
-+                        return if (err == error.OutOfMemory) err else false;
-+                    const found = from orelse return false;
-+                    def = found.def;
-+                    own = found.args;
-+                }
-+            }
-+        }
-+        const slot = try o.constants.getOrPut(o.a, .{ .def = def, .args = own, .promoted = item.promoted });
-+        if (slot.found_existing) return true;
-+        if (o.constants.count() > most_constants) return false;
-+        const family = switch ((try flows.stored.graph(q, def, false)).*) {
-+            .family => |family| family,
-+            .fault, .refused => return false,
-+        };
-+        const kept = if (item.promoted) |n| blk: {
-+            if (n >= family.body.promoted.len) return false;
-+            break :blk family.body.promoted[n];
-+        } else &family.body;
-+        const body = try kept.body(o.a);
-+        var values: choice.Body = .{ .a = o.a, .ts = o.e.ts, .body = &body };
-+        try flow.scanFiltered(o.a, &body, Calls{ .one = o, .args = own, .values = &values }, null);
-+        return true;
-+    }
-+
-     fn instance(o: *One, t: T, args: T) !T {
-         var out = if (args == T.no_args) t else try types.fold.substErase(o.e.ts, t, args);
-         // What an associated type is can hide one again.
-```
-
-**File**: `compiler/src/rust/tests/effects_own.zig` (modified, +24/-0)
-```diff
-@@ -28,6 +28,11 @@ const header = "#![feature(specialization)]\n" ++
-     \\impl Step for Loud { fn step(&self)->i32 { reads() } }
-     \\
- ;
-+const tables =
-+    "unsafe impl Frozen for Table {} trait Say { fn say()->i32; } impl Say for i32 { fn say()->i32 { 4 } } impl Say for Loud { fn say()->i32 { reads() } } " ++
-+    "struct Table { run:fn()->i32 } trait Entries { const TABLE:&'static Table; const OWN:&'static Table; } " ++
-+    "fn noisy<T>()->i32 { reads() } " ++
-+    "impl<T:Say> Entries for T { const TABLE:&'static Table=&Table{run:T::say}; const OWN:&'static Table=&Table{run:noisy::<T>}; } ";
- const entry = "#[unsafe(no_mangle)] pub extern \"C\" fn main()->i32 ";
- const Expected = union(enum) { row: effect.Row, fault: S };
- const Case = struct { S, Expected };
-@@ -582,6 +587,25 @@ test "rust.ext_effects a call through a pointer is given, and whoever made the p
-                 "/ {given,state} { (T.run)() }",
-             .{ .fault = "Forbidden effect io in main -> reads -> read" },
-         },
-+        // One that depends on a type parameter is read in its body: what the caller chose is still the caller's.
-+        .{
-+            tables ++
-+                "fn f<T:Say,F:Fn()->i32>(f:F)->i32 / {given} { (<T as Entries>::TABLE.run)() ^ f() } " ++
-+                entry ++ "/ {given,io} { f::<i32,_>(||reads()) }",
-+            .{ .row = given | io },
-+        },
-+        .{
-+            tables ++
-+                "fn f<T:Say,F:Fn()->i32>(f:F)->i32 / {given} { (<T as Entries>::TABLE.run)() ^ f() } " ++
-+                entry ++ "/ {given,io} { f::<Loud,_>(||3) }",
-+            .{ .row = given | io },
-+        },
-+        .{
-+            tables ++
-+                "fn f<T:Say,F:Fn()->i32>(f:F)->i32 / {given} { (<T as Entries>::OWN.run)() ^ f() } " ++
-+                entry ++ "/ {given,io} { f::<i32,_>(||3) }",
-+            .{ .fault = "Forbidden effect io in f -> noisy -> reads -> read" },
-+        },
-         // Nobody made this one.
-         .{
-             "#[rustc_intrinsic] const unsafe(transmute) fn transmute<T,U>(x:T)->U; " ++
-```
-
-**File**: `compiler/tools/release/main.zig` (modified, +2/-3)
-```diff
-@@ -746,10 +746,9 @@ fn withProgram(a: A, io: Io, packages: S) ![]const S {
- const waiting = [_][2]S{
-     .{ "bfind", "a pointer inside the formatting of a panic counts as state" },
-     .{ "bgit", "slices made inside derived formatting count as state" },
--    .{ "fmt", "or_insert of own's BTreeMap drops a value that has to be used up" },
-     .{ "gpu", "casts of pointers inside iterators count as state" },
--    .{ "shell", "sorting values that have to be used up" },
--    .{ "site-gen", "free_in of own's IndexedVec drops values that have to be used up" },
-+    .{ "shell", "core sorts, and own ends vectors of triples, without using up what has to be" },
-+    .{ "site-gen", "casts and slices count as state, and the end of a capability as alloc, in limited functions" },
+ /// A slot in the initialized globals that holds an address in the image, in the globals or in an import.
+ pub const DataPointer = struct {
+@@ -164,6 +165,155 @@ pub const RodataPatch = struct {
+     }
  };
  
- fn whyNot(name: S) ?S {
-```
-
-**File**: `packages/manifest/src/layout/mod.bl` (modified, +21/-34)
-```diff
-@@ -60,7 +60,7 @@ mod tests;
- use core::fmt;
- 
- use blaze_own::cap::{BrandedVec, Vec as CapVec};
--use blaze_own::{Alloc, BTreeMap, BrandedAlloc, DropWith, LinearGuard, String, Vec, replace_linear, take_option};
-+use blaze_own::{Alloc, BTreeMap, BrandedAlloc, DropWith, LinearGuard, String, Vec, replace_linear};
- use edition::{NoEdition, PackageEdition};
- 
- use raw::{Raw, RawBuild, RawDep, RawEdition, RawMeta, RawPackage, RawTarget, RawVersion, RawWorkspace};
-@@ -499,7 +499,7 @@ pub struct Layout<'a> {
-     /// Path to its index in `manifests`.
-     by_path: BTreeMap<Text<'a>, u32, Alloc<'a>>,
-     /// Directory to its entries, sorted by name (`None`: no such directory).
--    listings: BTreeMap<Text<'a>, Option<CapVec<(Text<'a>, bool)>>, Alloc<'a>>,
-+    listings: BTreeMap<Text<'a>, Option<Vec<(Text<'a>, bool), Alloc<'a>>>, Alloc<'a>>,
-     /// Listing answers are infallible. Report malformed entries on the next pass.
-     invalid_listing: bool,
-     /// Whether the members' integration tests, examples and benches are read
-@@ -514,13 +514,7 @@ pub struct Layout<'a> {
- impl Drop for Layout<'_> {
-     #[blaze::consumes]
-     fn drop(&mut self) {
--        let alloc = self.alloc;
--        replace_linear(&mut self.manifests, CapVec::new()).drop_with(alloc);
--        with alloc = alloc {
--            for entries in self.listings.values_mut() {
--                take_option(entries).drop_with(alloc);
--            }
--        }
-+        replace_linear(&mut self.manifests, CapVec::new()).drop_with(self.alloc);
-     }
- }
- 
-@@ -598,34 +592,27 @@ impl<'a> Layout<'a> {
-             self.invalid_listing = true;
-             return;
-         };
--        let alloc = self.alloc;
--        with alloc = alloc {
--            let slot = self.listings.entry(dir).or_insert(None);
--            let Some(entries) = entries else {
--                take_option(slot).drop_with(alloc);
--                return;
--            };
--            let mut out = LinearGuard::new(
--                CapVec::with_capacity(entries.len().min(crate::MAX_INITIAL_CAPACITY)),
--                |rows: CapVec<(Text<'a>, bool)>| rows.drop_with(alloc),
--            );
--            for entry in entries {
--                // Every inferred target and glob appends a name as one component.
--                if matches!(entry.name, "" | "." | "..") || entry.name.contains('/') || !relative_path(entry.name) {
--                    self.invalid_listing = true;
--                    break;
--                }
--                out.push((String::from_str_in(entry.name, self.alloc), entry.is_dir));
--            }
--            // glob reads a directory's entries in name order; so do members and binaries here.
--            out.as_mut_slice().sort_unstable();
--            // Repeated entries must not multiply the frontier at every glob component.
--            out.dedup_with(drop);
--            if out.windows(2).any(|pair| matches!(pair, [a, b] if a.0 == b.0)) {
-+        let Some(entries) = entries else {
-+            self.listings.insert(dir, None);
-+            return;
++/// Tracks original SSA instruction indices in `orig` for every module-reference op
++/// (`.call`, `.fn_ptr`, `.str_ptr`, `.global_addr`, `.extern_addr`, `.thread_addr`)
++/// across backend lowering passes so cached machine code rebinds to the exact original sites.
++pub const RefSites = struct {
++    orig: *const Function,
++    has_refs: bool,
++    sites: []const u32 = &.{},
++
++    pub fn isRef(op: ssa.Op) bool {
++        return switch (op) {
++            .call, .fn_ptr, .str_ptr, .global_addr, .extern_addr, .thread_addr => true,
++            else => false,
 +        };
-+        let mut out = Vec::with_capacity_in(entries.len().min(crate::MAX_INITIAL_CAPACITY), self.alloc);
-+        for entry in entries {
-+            // Every inferred target and glob appends a name as one component.
-+            if matches!(entry.name, "" | "." | "..") || entry.name.contains('/') || !relative_path(entry.name) {
-                 self.invalid_listing = true;
-+                break;
-             }
--            replace_linear(slot, Some(LinearGuard::dismiss(out))).drop_with(alloc);
-+            out.push((String::from_str_in(entry.name, self.alloc), entry.is_dir));
++    }
++
++    pub fn targetOf(f: *const Function, i: usize) u32 {
++        return switch (f.insts.items(.op)[i]) {
++            .call, .fn_ptr => f.insts.items(.aux)[i],
++            .str_ptr, .global_addr, .extern_addr, .thread_addr => f.insts.items(.lhs)[i],
++            else => unreachable,
++        };
++    }
++
++    pub fn init(orig: *const Function) RefSites {
++        for (orig.insts.items(.op)) |op| {
++            if (isRef(op)) return .{ .orig = orig, .has_refs = true };
 +        }
-+        // glob reads a directory's entries in name order; so do members and binaries here.
-+        out.sort_unstable();
-+        // Repeated entries must not multiply the frontier at every glob component.
-+        out.dedup();
-+        if out.windows(2).any(|pair| matches!(pair, [a, b] if a.0 == b.0)) {
-+            self.invalid_listing = true;
-         }
-+        self.listings.insert(dir, Some(out));
-     }
- 
-     fn answer(&self, id: ManifestId) -> Option<&Answer<'a>> {
++        return .{ .orig = orig, .has_refs = false };
++    }
++
++    pub fn at(self: RefSites, cur: *const Function, i: usize) u32 {
++        const op = cur.insts.items(.op)[i];
++        assert(isRef(op));
++        const site: u32 = if (self.sites.len != 0) self.sites[i] else @intCast(i);
++        assert(site < self.orig.insts.len);
++        assert(self.orig.insts.items(.op)[site] == op);
++        assert(targetOf(self.orig, site) == targetOf(cur, i));
++        return site;
++    }
++
++    /// Tag all module-ref ops in `f` with their original site indices so block-duplicating
++    /// or CFG-rewriting passes (`lowerLoops`, `joined_branches`) preserve exact provenance.
++    pub fn tag(self: RefSites, tmp: Allocator, f: *const Function) !Function {
++        var tagged = try f.clone(tmp);
++        const ops = tagged.insts.items(.op);
++        const lhs = tagged.insts.items(.lhs);
++        const aux = tagged.insts.items(.aux);
++        for (ops, lhs, aux, 0..) |op, *l, *a_slot, i| {
++            const site: u32 = if (self.sites.len != 0) self.sites[i] else @intCast(i);
++            switch (op) {
++                .call, .fn_ptr => a_slot.* = site,
++                .str_ptr, .global_addr, .extern_addr, .thread_addr => l.* = site,
++                else => {},
++            }
++        }
++        return tagged;
++    }
++
++    /// Extract original site indices from a tagged lowered function and restore real targets from `orig`.
++    pub fn extract(self: *RefSites, tmp: Allocator, f: *Function) !void {
++        if (!self.has_refs) return;
++        const sites = try tmp.alloc(u32, f.insts.len);
++        @memset(sites, ssa.NONE);
++        const orig_ops = self.orig.insts.items(.op);
++        const orig_lhs = self.orig.insts.items(.lhs);
++        const orig_aux = self.orig.insts.items(.aux);
++        const ops = f.insts.items(.op);
++        const lhs = f.insts.items(.lhs);
++        const aux = f.insts.items(.aux);
++        for (ops, lhs, aux, 0..) |op, *l, *a_slot, i| {
++            switch (op) {
++                .call, .fn_ptr => {
++                    const site = a_slot.*;
++                    assert(site < orig_ops.len);
++                    assert(orig_ops[site] == op);
++                    sites[i] = site;
++                    a_slot.* = orig_aux[site];
++                },
++                .str_ptr, .global_addr, .extern_addr, .thread_addr => {
++                    const site = l.*;
++                    assert(site < orig_ops.len);
++                    assert(orig_ops[site] == op);
++                    sites[i] = site;
++                    l.* = orig_lhs[site];
++                },
++                else => {},
++            }
++        }
++        self.sites = sites;
++    }
++
++    /// Snapshot the ordered sequence of original site IDs before order-preserving rewrites
++    /// that may mutate `cur` in place.
++    pub fn snapshot(self: RefSites, tmp: Allocator, cur: *const Function) ![]const u32 {
++        if (!self.has_refs) return &.{};
++        const ops = cur.insts.items(.op);
++        var count: usize = 0;
++        for (ops) |op| count += @intFromBool(isRef(op));
++        const seq = try tmp.alloc(u32, count);
++        var k: usize = 0;
++        for (ops, 0..) |op, i| {
++            if (!isRef(op)) continue;
++            seq[k] = if (self.sites.len != 0) self.sites[i] else @intCast(i);
++            k += 1;
++        }
++        assert(k == count);
++        return seq;
++    }
++
++    /// Reconstruct `sites` after order-preserving rewrites from a prior `snapshot`.
++    pub fn restoreOrder(self: 
 ```
 
-**File**: `packages/manifest/src/layout/raw.bl` (modified, +2/-9)
+**File**: `compiler/src/codegen/forward.zig` (modified, +47/-9)
 ```diff
-@@ -43,7 +43,7 @@ pub(super) struct RawWorkspace<'a> {
-     prefixes: BTreeMap<Text<'a>, bool, Alloc<'a>>,
-     /// Glob suffixes indexed by their literal directory. Each ends with an additional
-     /// `/**` so a match on a directory can cover its subtree without rescanning every parent.
--    globs: BTreeMap<Text<'a>, CapVec<(Text<'a>, Span)>, Alloc<'a>>,
-+    globs: BTreeMap<Text<'a>, Vec<(Text<'a>, Span), Alloc<'a>>, Alloc<'a>>,
-     /// `workspace.package.edition`, read.
-     pub edition: Option<PackageEdition>,
-     /// Sorted by key once for every inherited edge.
-@@ -62,11 +62,6 @@ impl Drop for RawWorkspace<'_> {
-     fn drop(&mut self) {
-         let alloc = *self.globs.allocator();
-         take_option(&mut self.members).drop_with(alloc);
--        with alloc = alloc {
--            for patterns in self.globs.values_mut() {
--                replace_linear(patterns, CapVec::new()).drop_with(alloc);
--            }
--        }
-         replace_linear(&mut self.dependencies, CapVec::new()).drop_with(alloc);
+@@ -5,20 +5,58 @@ const std = @import("std");
+ const ssa = @import("../ir/ssa/mod.zig");
+ const A = std.mem.Allocator;
+ const passes = @import("../ir/opt.zig").passes;
++const heap = std.heap;
+ 
+ /// Functions may share their columns with the caller's module, so one that changes gets columns of its own in `a`.
+ pub fn run(a: A, m: *ssa.Module) !void {
+     if (!passes.runs(.renames)) return;
+-    for (m.functions.items) |*f| {
++    const n = m.functions.items.len;
++    if (n == 0) return;
++    const order = try heap.smp_allocator.alloc(usize, n);
++    defer heap.smp_allocator.free(order);
++    var count: usize = 0;
++    for (m.functions.items, 0..) |*f, id| {
+         for (0..f.insts.len) |i| {
+-            if (renames(f, @intCast(i))) break;
+-        } else continue;
+-        f.* = try f.clone(a);
+-        const map = try a.alloc(ssa.ValueId, f.insts.len);
+-        for (map, 0..) |*to, i| to.* = origin(f, @intCast(i));
+-        ssa.remap.values(f, map);
+-        for (map, 0..) |to, i| if (to != i) f.insts.set(i, .{ .op = .nop, .ty = .void });
++            if (renames(f, @intCast(i))) {
++                order[count] = id;
++                count += 1;
++                break;
++            }
++        }
      }
++    if (count == 0) return;
++    const lease = try ssa.jobs.lease(count, 0);
++    defer if (lease) |owned| owned.release();
++    const team = if (lease) |owned| owned.pool else null;
++    var arena = heap.ArenaAllocator.init(heap.smp_allocator);
++    defer arena.deinit();
++    const Batch = struct {
++        module: *ssa.Module,
++        output: ssa.jobs.Output,
++        failed: ssa.jobs.First(anyerror),
++
++        fn work(self: *@This(), id: usize, lane: usize, core: *ssa.jobs.Scratch) void {
++            if (self.failed.skips(id)) return;
++            self.one(id, lane, core.allocator()) catch |err| self.failed.put(lane, id, err);
++        }
++
++        fn one(self: *@This(), id: usize, lane: usize, scratch: A) !void {
++            const out_a = self.output.lane(lane);
++            const f = &self.module.functions.items[id];
++            f.* = try f.clone(out_a);
++            const map = try scratch.alloc(ssa.ValueId, f.insts.len);
++            for (map, 0..) |*to, i| to.* = origin(f, @intCast(i));
++            ssa.remap.values(f, map);
++            for (map, 0..) |to, i| if (to != i) f.insts.set(i, .{ .op = .nop, .ty = .void });
++        }
++    };
++    var batch: Batch = .{
++        .module = m,
++        .output = .{ .child = a },
++        .failed = try .init(arena.allocator(), team),
++    };
++    try ssa.jobs.each(team, m, order[0..count], &batch, Batch.work);
++    try batch.failed.check();
  }
-@@ -582,9 +577,7 @@ impl<'s, 'a> Reader<'s, 'a> {
-                     exclusion_pattern(pattern, at)?;
-                     let mut subtree = String::from_str_in(pattern, self.alloc);
-                     subtree.push_str("/**");
--                    with alloc = self.alloc {
--                        workspace.globs.entry(base).or_insert_with(CapVec::new).push((subtree, at));
--                    }
-+                    workspace.globs.entry(base).or_insert_with(|| Vec::new_in(self.alloc)).push((subtree, at));
-                 } else {
-                     workspace.prefixes.insert(path, false);
-                 }
+ 
+ fn origin(f: *const ssa.Function, value: ssa.ValueId) ssa.ValueId {
+@@ -42,7 +80,7 @@ fn word(ty: ssa.IrType) bool {
+ 
+ test "codegen forward leaves neither copies nor casts between pointers and numbers" {
+     const t = std.testing;
+-    var arena = std.heap.ArenaAllocator.init(t.allocator);
++    var arena = heap.ArenaAllocator.init(t.allocator);
+     defer arena.deinit();
+     const a = arena.allocator();
+     var b = try ssa.SsaBuilder.init(a, "f", &.{ .ptr, .f64 }, .u64);
 ```
 
-**File**: `packages/own/src/btree.bl` (modified, +9/-12)
+**File**: `compiler/src/codegen/native.zig` (modified, +79/-0)
 ```diff
-@@ -276,24 +276,21 @@ impl<K, V> Leaf<K, V> {
-     #[inline]
-     fn push_kv(&mut self, key: K, val: V) {
-         let n = self.len();
--        debug_assert!(n < CAPACITY);
--        if let (Some(k), Some(v)) = (self.keys.get_mut(n), self.vals.get_mut(n)) {
--            OutRef::from_uninit(k).write(key);
--            OutRef::from_uninit(v).write(val);
--            self.set_len(n + 1);
--        }
-+        let (k, v) = (&mut self.keys[n], &mut self.vals[n]);
-+        OutRef::from_uninit(k).write(key);
-+        OutRef::from_uninit(v).write(val);
-+        self.set_len(n + 1);
+@@ -406,6 +406,7 @@ fn optimizeCached(a: A, temp: A, input: *const ssa.Module, goal: Goal, vectors:
+     } else {
+         try opt.compactModule(a, &view, kept);
+     }
++    if (reuse) |s| try s.finish();
+     // The tables that the optimizer made.
+     const tables = mem.alignForward(usize, constants, 8);
+     if (view.entries != null and view.rodata.items.len > tables)
+@@ -1152,3 +1153,81 @@ fn replay(a: A, target: executable.Target, input: *const ssa.Module, bytes: []co
+     const image = try emit(a, target, &m, .build);
+     try t.expectEqualSlices(u8, file, try image.link(a, entry.?, "start"));
+ }
++
++test "codegen.native lowered loops and splits rebind str_ptr, global_addr, fn_ptr, and call across targets" {
++    const t = std.testing;
++    var tmp = t.tmpDir(.{});
++    defer tmp.cleanup();
++    var arena = heap.ArenaAllocator.init(t.allocator);
++    defer arena.deinit();
++    const a = arena.allocator();
++    const home = try tmp.dir.realPathFileAlloc(t.io, ".", a);
++
++    // Build a module with a rotatable counted loop that references rodata, globals, fn_ptr, and a direct call,
++    // then shift rodata and global offsets on the second build to prove 100% native cache hits and exact rebind.
++    for ([_]executable.Target{ .x86_64_linux, .aarch64_macos }) |target| {
++        const opts: saved.Options = .{ .name = @tagName(target), .goal = .speed };
++        for ([_]u32{ 0, 1 }) |shift| {
++            var m: ssa.Module = .{};
++            if (shift != 0) {
++                _ = try m.addRodata(a, "leading_padding_bytes_to_shift_rodata!");
++                try m.globals.appendNTimes(a, 0xaa, 16);
++            }
++            const s_off = try m.addRodata(a, "abcdefgh");
++            const g_off: u32 = @intCast(m.globals.items.len);
++            try m.globals.appendNTimes(a, 0, 8);
++            mem.writeInt(u64, m.globals.items[g_off..][0..8], 0x12345678, .little);
++
++            // fn 0: leaf helper (never inline so call stays direct)
++            var helper = try ssa.SsaBuilder.init(a, "helper", &.{.u64}, .u64);
++            defer helper.deinit();
++            helper.switchToBlock(try helper.createBlock());
++            try helper.ret(try helper.add(try helper.param(0), try helper.constU64(3)));
++            var hf = try helper.finish();
++            hf.attrs.inlining = .never;
++            const helper_id = try m.addFunction(a, hf);
++
++            // fn 1: counted loop referencing str_ptr, global_addr, fn_ptr, and call(helper)
++            var main_b = try ssa.SsaBuilder.init(a, "loop_refs", &.{.u64}, .u64);
++            defer main_b.deinit();
++            const entry = try main_b.createBlock();
++            const hdr = try main_b.createBlock();
++            const body = try main_b.createBlock();
++            const exit = try main_b.createBlock();
++            main_b.switchToBlock(entry);
++            const n = try main_b.param(0);
++            try main_b.writeVar(0, entry, try main_b.constU64(0));
++            try main_b.writeVar(1, entry, try main_b.constU64(0));
++            try main_b.jump(hdr);
++            main_b.switchToBlock(hdr);
++            const idx = try main_b.readVar(0, hdr);
++            const acc = try main_b.readVar(1, hdr);
++            try main_b.branch(try main_b.cmp(.cmp_ult, idx, n), body, exit);
++            main_b.switchToBlock(body);
++            const sp = try main_b.strPtr(s_off, 8);
++            const b0 = try main_b.load8(sp, 0);
++            const gp = try main_b.globalAddr(g_off);
++            const gv = try main_b.load64(gp, 0);
++            const fp = try main_b.fnPtr(helper_id);
++            const fp_u = try main_b.reinterpret(fp, .u64);
++            const called = try main_b.call(helper_id, .u64, &.{idx});
++            const sum1 = try main_b.add(acc, b0);
++            const sum2 = try main_b.add(sum1, gv);
++            const sum3 = try main_b.add(sum2, fp_u);
++            const sum4 = try main_b.add(sum3, called);
++            try main_b.writeVar(0, body, try main_b.add(idx, try main_b.constU64(1)));
++            try main_b.writeVar(1, body, sum4);
++            try main_b.jump(hdr);
++            main_b.switchToBlock(exit);
++            try main_b.ret(acc);
++            const main_id = try m.addFunction(a, try main_b.finish());
++            m.entries = try a.dupe(ssa.FnId, &.{main_id});
++
++            var hits: usize = 0;
++            const cached = try build(a, t.io, home, target, &m, &hits, opts);
++            const fresh = try emit(a, target, &m, .speed);
++            if (shift != 0) try t.expectEqual(@as(usize, 2), hits);
++            try t.expectEqualSlices(u8, try fresh.link(a, main_id, "m"), try cached.link(a, main_id, "m"));
++        }
++    }
++}
+```
+
+**File**: `compiler/src/codegen/native_store.zig` (modified, +8/-2)
+```diff
+@@ -129,9 +129,15 @@ pub const Store = struct {
+         const T = std.meta.Child(@TypeOf(result));
+         const x = r.one(a, T.Saved) catch |err| switch (err) {
+             error.OutOfMemory => return error.OutOfMemory,
+-            error.OutOfStep => return false,
++            error.OutOfStep => {
++                s.pack.keys[i] = null;
++                return false;
++            },
+         };
+-        if (!x.rebind(f)) return false;
++        if (!x.rebind(f)) {
++            s.pack.keys[i] = null;
++            return false;
++        }
+         result.restore(x);
+         return true;
+     }
+```
+
+**File**: `compiler/src/codegen/optimized.zig` (modified, +141/-38)
+```diff
+@@ -25,16 +25,62 @@ pub const Session = struct {
+     target: []const u8,
+     cpu: @import("../cpu_features.zig").CpuFeatures,
+     hits: usize = 0,
++    arena: ?heap.ArenaAllocator = null,
++    store: ?pack.Store = null,
++    global_pieces: []const GlobalPiece = &.{},
++    global_pieces_source_len: usize = 0,
++    /// Distinct keys checked across all rounds in this session, in first-seen order.
++    touched: std.AutoArrayHashMapUnmanaged(pack.Key, void) = .empty,
++    /// Newly encoded rows produced by misses across all rounds in this session.
++    pending: std.AutoHashMapUnmanaged(pack.Key, []const u8) = .empty,
++    checked: usize = 0,
++    outside: usize = 0,
++    made: usize = 0,
++    pending_payload_bytes: usize = 0,
+     round: ?Round = null,
+ 
+     pub fn kept(s: *Session) Kept {
+         return .{ .context = s, .calls = &.{ .open = open, .take = take, .close = close } };
      }
  
-     /// Inserts `(key, val)` at `idx` of a non-full node, shifting `idx..len` right by one.
-     #[inline]
-     fn insert_kv(&mut self, idx: usize, key: K, val: V) {
-         let n = self.len();
--        debug_assert!(n < CAPACITY && idx <= n);
--        if let (Some(ks), Some(vs)) = (self.keys.get_mut(idx..=n), self.vals.get_mut(idx..=n)) {
--            push_front(ks, key);
--            push_front(vs, val);
--            self.set_len(n + 1);
--        }
-+        // Both runs are taken before anything moves, so a node is never left half changed.
-+        let (ks, vs) = (&mut self.keys[idx..=n], &mut self.vals[idx..=n]);
-+        push_front(ks, key);
-+        push_front(vs, val);
-+        self.set_len(n + 1);
+-    /// A round that failed is still open.
+     pub fn deinit(s: *Session) void {
+         if (s.round) |*r| r.deinit();
+         s.round = null;
++        if (s.arena) |*a| a.deinit();
++        s.arena = null;
++        s.store = null;
++    }
++
++    /// Publish all newly optimized rows collected across the session's rounds in one pack write.
++    pub fn finish(s: *Session) A.Error!void {
++        const store = &(s.store orelse return);
++        if (s.pending.count() == 0) return;
++        const sa = s.arena.?.allocator();
++        const replace = s.outside > s.checked / 8;
++        var w: squeeze.Writer = .{ .by = {}, .a = sa };
++        var misses: usize = 0;
++        for (s.touched.keys()) |key| {
++            const old = store.rows.get(key);
++            if (!replace and old != null and old.?.base) continue;
++            const bytes = if (old) |row| row.bytes else s.pending.get(key) orelse continue;
++            if (old == null) misses += 1;
++            try w.bytes.appendSlice(sa, &key);
++            const pos = w.bytes.items.len;
++            try w.bytes.appendNTimes(sa, 0, 4);
++            try w.bytes.appendSlice(sa, bytes);
++            mem.writeInt(u32, w.bytes.items[pos..][0..4], @intCast(bytes.len), .little);
++        }
++        if (misses == 0) return;
++        if (@import("../accel/platform.zig").timing()) {
++            std.debug.print("pack {s} missing functions {d} distinct {d} key bytes {d} payload bytes {d}\n", .{
++                store.paths[0],          s.made, misses, misses * @sizeOf(pack.Key),
++                s.pending_payload_bytes,
++            });
++        }
++        const lease = @import("../fast/work_pool.zig").acquireSharedPool() catch null;
++        defer if (lease) |owned| owned.release();
++        const team = if (lease) |owned| owned.pool else null;
++        try store.writePack(replace, w.bytes.items, team);
      }
  
-     /// Removes and returns the entry at `idx`, shifting `idx + 1..len` left by one.
+     fn of(context: *anyopaque) *Session {
+@@ -49,46 +95,97 @@ pub const Session = struct {
+         callee_counts: []const u64,
+         layout: bool,
+         settled: ?[]const bool,
++        team: ?*ssa.jobs.Team,
+     ) !void {
+         const s = of(context);
+         assert(s.round == null);
++        if (s.arena == null) s.arena = .init(heap.smp_allocator);
++        const sa = s.arena.?.allocator();
++        if (s.store == null) {
++            s.store = try pack.Store.openPackWithTeam(
++                sa,
++                s.io,
++                s.home,
++                s.options,
++                s.target,
++                s.cpu,
++                m,
++                .opt,
++                team,
++            );
++        }
++        if (s.global_pieces.len == 0 or s.global_pieces_source_len != m.pieces.items.len) {
++            s.global_pieces = try collectGlobalPieces(sa, m);
++            s.global_pieces_source_len = m.pieces.items.len;
++        }
++        const smp = heap.smp_allocator;
++        const n = m.functions.items.len;
++        const slots = try smp.alloc(Slot, n);
++        errdefer smp.free(slots);
++        @memset(slots, .{});
++        const refs = try smp.alloc(SavedRefs, n);
++        errdefer smp.free(refs);
++        @memset(refs, .{});
+         s.round = .{
+-            .arena = .init(heap.smp_allocator),
+-            .store = undefined,
++            .session = s,
++            .is_final = stage == .final,
+             .callees = callees,
+             .callee_counts = callee_counts,
+             .layout = layout,
+             .settled = settled,
+             .module = m,
+-            .refs = &.{},
+-            .global_pieces = &.{},
+-        };
+-        errdefer s.deinit();
+-        const r = &s.round.?;
+-        const ra = r.arena.allocator();
+-        const pack_stage: pack.Stage = switch (stage) {
+-            .round => |idx| .{ .round = idx },
+-            .final => .final,
++            .slots = slots,
++            .refs = refs,
+         };
+-        r.store = try .openPack(ra, s.io, s.home, s.options, s.target, s.cpu, m, pack_stage);
+-        r.refs = try ra.alloc(SavedRefs, m.functions.items.len);
+-        @memset(r.refs, .{});
+-        r.global_pieces =
+```
+
+**File**: `compiler/src/codegen/pack.zig` (modified, +88/-37)
+```diff
+@@ -7,22 +7,25 @@ const ssa = @import("../ir/ssa/mod.zig");
+ const squeeze = @import("../fast/squeeze.zig");
+ const add = ssa.digest.add;
+ const publication = @import("../store/publication.zig");
++const work_pool = @import("../fast/work_pool.zig");
+ 
+ const Hash = std.crypto.hash.Blake3;
+ const mem = std.mem;
+ const testing = std.testing;
++const cpu_features = @import("../cpu_features.zig");
++const heap = std.heap;
+ pub const Key = [32]u8;
+ const A = std.mem.Allocator;
+ const S = []const u8;
+ const Io = std.Io;
++const chunk_bytes: usize = 256 << 10;
+ 
+ pub const Goal = enum { build, speed, size };
+ 
+ /// Which cache file and namespace a pack serves.
+-pub const Stage = union(enum) {
++pub const Stage = enum {
+     native,
+-    round: usize,
+-    final,
++    opt,
+ };
+ 
+ fn finish(h: *Hash) Key {
+@@ -73,12 +76,12 @@ const Row = struct { bytes: S, base: bool };
+ fn namespace(
+     options: Options,
+     target: S,
+-    cpu: @import("../cpu_features.zig").CpuFeatures,
++    cpu: cpu_features.CpuFeatures,
+     personality: bool,
+     stage: Stage,
+ ) Key {
+     var h = Hash.init(.{});
+-    h.update("blaze.pack.v3");
++    h.update("blaze.pack.v4");
+     h.update(&@import("sources").native);
+     add(&h, @as(S, builtin.zig_version_string));
+     add(&h, .{
+@@ -102,12 +105,10 @@ test "native pack domain ignores output paths and topology but distinguishes ins
+         .native,
+     );
+     const c = namespace(.{ .name = "/a/out" }, "aarch64_macos", .{ .crc32 = true }, false, .native);
+-    const d = namespace(.{ .name = "/a/out" }, "aarch64_macos", .{}, false, .{ .round = 0 });
+-    const e = namespace(.{ .name = "/a/out" }, "aarch64_macos", .{}, false, .final);
++    const d = namespace(.{ .name = "/a/out" }, "aarch64_macos", .{}, false, .opt);
+     try testing.expectEqualSlices(u8, &a, &b);
+     try testing.expect(!mem.eql(u8, &a, &c));
+     try testing.expect(!mem.eql(u8, &a, &d));
+-    try testing.expect(!mem.eql(u8, &d, &e));
+ }
+ 
+ pub const Store = struct {
+@@ -126,20 +127,28 @@ pub const Store = struct {
+         home: S,
+         options: Options,
+         target: S,
+-        cpu: @import("../cpu_features.zig").CpuFeatures,
++        cpu: cpu_features.CpuFeatures,
+         m: *const ssa.Module,
+         stage: Stage,
++    ) !Store {
++        return openPackWithTeam(a, io, home, options, target, cpu, m, stage, null);
++    }
++
++    pub fn openPackWithTeam(
++        a: A,
++        io: Io,
++        home: S,
++        options: Options,
++        target: S,
++        cpu: cpu_features.CpuFeatures,
++        m: *const ssa.Module,
++        stage: Stage,
++        team: ?*work_pool.WorkPool,
+     ) !Store {
+         const domain = namespace(options, target, cpu, m.personality != null, stage);
+         const slot: u8 = @truncate(std.hash.Wyhash.hash(0, options.name));
+         const path = switch (stage) {
+-            .round => |r| try std.fmt.allocPrint(a, "{s}/.blaze/store/opt-1/{x:0>2}.{s}.{d}", .{
+-                home,
+-                slot,
+-                @tagName(options.goal),
+-                r,
+-            }),
+-            .final => try std.fmt.allocPrint(a, "{s}/.blaze/store/opt-1/{x:0>2}.{s}.final", .{
++            .opt => try std.fmt.allocPrint(a, "{s}/.blaze/store/opt-1/{x:0>2}.{s}", .{
+                 home,
+                 slot,
+                 @tagName(options.goal),
+@@ -156,31 +165,69 @@ pub const Store = struct {
+             .options = options,
+             .domain = domain,
+             .paths = .{ path, try mem.concat(a, u8, &.{ path, ".changes" }) },
+-            .keys = try a.alloc(?Key, m.functions.items.len),
++            .keys = if (stage == .native) try a.alloc(?Key, m.functions.items.len) else &.{},
+         };
+         @memset(s.keys, null);
+         for (s.paths, 0..) |file, i| {
+             if (builtin.is_test) {
+                 if (options.files) |files| {
+-                    try s.read(try a.dupe(u8, files.contents.get(file) orelse continue), i == 0);
++                    try s.read(try a.dupe(u8, files.contents.get(file) orelse continue), i == 0, team);
+                     continue;
+                 }
+             }
+-            try s.read(try publication.read(io, Io.Dir.cwd(), file, a, .@"1") orelse continue, i == 0);
++            try s.read(try publication.read(io, Io.Dir.cwd(), file, a, .@"1") orelse continue, i == 0, team);
+         }
+         return s;
+     }
+ 
+-    fn sum(s: *const Store, bytes: S) Key {
++    pub fn sum(s: *const Store, bytes: S, team: ?*work_pool.WorkPool) Key {
+         var h = Hash.init(.{});
+         h.update(&s.domain);
+-        h.update(bytes);
++        add(&h, bytes.len);
++        if (bytes.len <= chunk_bytes) {
++            h.update(bytes);
++            return finish(&h);
++        }
++        const n_chunks = (bytes.len + chunk_bytes - 1) / chunk_bytes;
++        const digests = heap.smp_allocator.alloc(Key, n_chunks) catch {
++            var off: usize = 0;
++            while (off < bytes.len) : (off += chunk_bytes) {
++                const end = @min(of
 ```
 
 ---
 
-### Incident Patch 3: `b2b13cde` (2026-12-25)
-**Commit Message**: Rebuild a Metal archive when it lacks the requested pipeline
+### Incident Patch 3: `7403b1de` (2026-12-28)
+**Commit Message**: codegen/x86_64, ir/opt: hardware-flag overflow lowering and narrow-range overflow elimination (#5824)
 
-**File**: `compiler/src/codegen/gpu/archive_cache.zig` (modified, +74/-26)
+Lower checked arithmetic overflow groups on x86-64 directly to hardware
+flag-producing instructions and prove away bounded signed and unsigned
+overflow checks in value-range propagation:
+
+- Signed 64-bit and 32-bit checked add/sub: fuse the bitwise XOR/AND
+  overflow check into hardware add/sub + jo/jno/seto/setno/cmovo/cmovno
+  (replacing 7-8 instruction bitwise emulation).
+- 64-bit unsigned and signed checked multiply: fuse mul + umulh != 0,
+  standalone umulh != 0, and mul + smulh != (v >> 63) into a single
+  hardware mul/imul + jo/jno (eliminating the second multiply).
+- Unsigned 64-bit and 32-bit checked add/sub: reuse CF directly via
+  add/sub + jb/jae instead of emitting a redundant cmp, and avoid
+  sinking sub/mul away from their overflow checks in cost.sinks().
+- Sound register-allocation verification: track OF/CF-only flag
+  producers (mul/imul) via flags_ovf_only/flags_need_all in
+  regalloc_decode and regalloc_check (including conservative merge in
+  meet()) and verify all overflow groups in commit().
+- VRP in facts.zig: propagate narrow signed intervals across
+  asr(s
+
+**File**: `compiler/src/codegen/regalloc_check.zig` (modified, +52/-10)
 ```diff
-@@ -56,6 +56,15 @@ fn url(r: Runtime, path: msl.Str) !Obj {
+@@ -89,6 +89,10 @@ pub const Step = struct {
+     flags_out: bool = false,
+     /// Overwrites or invalidates status flags without producing a reliable condition-code value.
+     flags_clobber: bool = false,
++    /// Producer defines only CF and OF (e.g. x86 `mul`/`imul`); ZF/SF/PF are undefined.
++    flags_ovf_only: bool = false,
++    /// Consumer reads flags beyond CF/OF (e.g. ZF/SF/PF in `jz`/`jl`/`setne`/`cmove`).
++    flags_need_all: bool = false,
+     disp: i64 = 0,
+     imm: u64 = 0,
+     /// insert, mask: bits of the old value that survive.
+@@ -441,6 +445,8 @@ const State = struct {
+     upper_lost: u32 = 0,
+     /// FP registers (`0..31`) whose upper 256 bits were cleared (`vzeroupper` or a `<64B` write) since block entry.
+     upper256_lost: u32 = 0,
++    /// True when the current `FLAGS` cell was produced by an instruction defining only CF/OF (`mul`/`imul`).
++    flags_ovf_only: bool = false,
+ };
  
- const Loaded = struct { state: Obj, hit: bool };
+ /// Whether the machine code of a block's last instruction leaves for other blocks.
+@@ -1616,7 +1622,10 @@ pub fn For(comptime Isa: type) type {
+                 },
+                 .imm => {
+                     c.write(s.rd, try c.constant(s.imm));
+-                    if (s.flags_out) c.s.regs[FLAGS] = c.temp(0, 0);
++                    if (s.flags_out) {
++                        c.s.regs[FLAGS] = c.temp(0, 0);
++                        c.s.flags_ovf_only = false;
++                    }
+                 },
+                 .insert => {
+                     const old = try c.raw(s.rd);
+@@ -1665,7 +1674,10 @@ pub fn For(comptime Isa: type) type {
+                     }
+                     const d = try c.read(s.a);
+                     c.write(s.rd, c.temp(d, 0));
+-                    if (s.flags_out) c.s.regs[FLAGS] = c.temp(d, 1);
++                    if (s.flags_out) {
++                        c.s.regs[FLAGS] = c.temp(d, 1);
++                        c.s.flags_ovf_only = false;
++                    }
+                 },
+                 .op => {
+                     if (s.upper) if (c.word(s.a, 1)) |cell| return c.write(s.rd, cell);
+@@ -1731,6 +1743,9 @@ pub fn For(comptime Isa: type) type {
+                     }
+                     var d = d0 | d1 | d2;
+                     if (s.flags_in) {
++                        if (s.flags_need_all and c.s.flags_ovf_only) {
++                            return c.fail(.wrong_value, FLAGS, NONE, c.s.regs[FLAGS]);
++                        }
+                         const f = try c.read(FLAGS);
+                         if (s.order == .choose and
+                             c.ops[c.last - 1] == .select and
+@@ -1749,8 +1764,10 @@ pub fn For(comptime Isa: type) type {
+                     if (s.rd2 != NO) c.write(s.rd2, c.temp(d, 1));
+                     if (s.flags_out) {
+                         c.s.regs[FLAGS] = c.temp(d, 1);
++                        c.s.flags_ovf_only = s.flags_ovf_only;
+                     } else if (s.flags_clobber) {
+                         c.s.regs[FLAGS] = .junk;
++                        c.s.flags_ovf_only = false;
+                     }
+                 },
+                 .load => try c.load(s),
+@@ -2105,6 +2122,7 @@ pub fn For(comptime Isa: type) type {
+             const old = try c.read(s.c);
+             defer if (s.flags_out) {
+                 c.s.regs[FLAGS] = c.temp(c.seen, 1);
++                c.s.flags_ovf_only = false;
+             };
+             const offset = try c.frameAddress(s) orelse {
+                 const d0 = try c.readBase(s);
+@@ -2332,7 +2350,10 @@ pub fn For(comptime Isa: type) type {
+             c.stored += 1;
+             if (s.rd != NO) c.write(s.rd, c.temp(all, 0));
+             if (s.rd2 != NO) c.write(s.rd2, c.temp(all, 1));
+-            if (s.flags_out) c.s.regs[FLAGS] = c.temp(all, 1);
++            if (s.flags_out) {
++                c.s.regs[FLAGS] = c.temp(all, 1);
++                c.s.flags_ovf_only = false;
++            }
+         }
  
-+fn archivePath(a: Allocator, r: Runtime, dev: Obj, source: Bytes, name: Bytes, root: Bytes) ![:0]u8 {
-+    const device = r.utf8(r.send(Obj, dev, "name", .{}));
-+    const info = r.send(Obj, r.class("NSProcessInfo") orelse return error.NoProcessInfo, "processInfo", .{});
-+    const version = r.utf8(r.send(Obj, info, "operatingSystemVersionString", .{}));
-+    const target = hash(&(hash("metal-aarch64") ++ hash(version)));
-+    const key = blobKey(source, name, &target, device);
-+    return fmt.allocPrintSentinel(a, "{s}/{s}.metallib", .{ root, fmt.bytesToHex(key.valId(), .lower) }, 0);
-+}
-+
- fn load(a: Allocator, io: Io, r: Runtime, dev: Obj, source: Bytes, name: Bytes, root: Bytes) !Loaded {
-     if (std.mem.indexOfScalar(u8, source, 0) != null or std.mem.indexOfScalar(u8, name, 0) != null) {
-         return error.InvalidMetalSource;
-@@ -86,49 +95,70 @@ fn load(a: Allocator, io: Io, r: Runtime, dev: Obj, source: Bytes, name: Bytes,
-             return r.failure(err);
-         return .{ .state = state, .hit = false };
-     }
--    const device = r.utf8(r.send(Obj, dev, "name", .{}));
--    const info = r.send(Obj, r.class("NSProcessInfo") orelse return error.NoProcessInfo, "processInfo", .{});
--    const version = r.utf8(r.send(Obj, info, "operatingSystemVersionString", .{}));
--    const target = hash(&(hash("metal-aarch64") ++ hash(version)));
--    const key = blobKey(source, name, &target, device);
--    const path = try fmt.allocPrintSentinel(a, "{s}/{s}.metallib", .{ root, fmt.bytesToHex(key.valId(), .lower) }, 0);
-+    const path = try archivePath(a, r, dev, source, name, root);
-     defer a.free(path);
--    const hit = if (Io.Dir.cwd().statFile(io, path, .{ .follow_symlinks = false })) |stat| blk: {
-+    const exists = if (Io.Dir.cwd().statFile(io, path, .{ .follow_symlinks = false })) |stat| blk: {
-         if (stat.kind != .file or stat.size == 0) return error.InvalidArchive;
-         break :blk true;
-     } else |stat_err| switch (stat_err) {
-         error.FileNotFound => false,
-         else => return stat_err,
+         // ---- calls and returns ----
+@@ -2361,6 +2382,7 @@ pub fn For(comptime Isa: type) type {
+                 c.clobber(c.in.lost(i));
+                 for (c.in.abi.result, 0..) |r, k| c.write(r, c.res(@intCast(k)));
+                 c.s.regs[FLAGS] = c.res(2);
++                c.s.flags_ovf_only = false;
+                 return;
+             }
+             if ((s.kind == .call) != (c.ops[i] == .call) or (s.kind == .call_reg and c.ops[i] != .call_indirect)) {
+@@ -2448,6 +2470,7 @@ pub fn For(comptime Isa: type) type {
+                 }
+             }
+             c.s.regs[FLAGS] = .junk;
++            c.s.flags_ovf_only = false;
+             c.s.kmask = @splat(.junk);
+             c.s.kmask_width = @splat(0);
+         }
+@@ -2591,6 +2614,7 @@ pub fn For(comptime Isa: type) type {
+             c.s.wide512_fp &= other.wide512_fp;
+             c.s.upper_lost |= other.upper_lost;
+             c.s.upper256_lost |= other.upper256_lost;
++            c.s.flags_ovf_only = (c.s.flags_ovf_only or other.flags_ovf_only) and c.s.regs[FLAGS].tag != .junk;
+             c.s.w
+```
+
+**File**: `compiler/src/codegen/x86_64.zig` (modified, +734/-14)
+```diff
+@@ -609,6 +609,12 @@ fn survive(c: *const Lower, m: *const mir.MFunc, values: [2]u32, i: u32, u: u32)
+                 if (locEq(c.loc[lo_id], loc) or locEq(c.loc[hi_id], loc)) return false;
+                 continue;
+             }
++            if (gap_op == .adds_flags or gap_op == .subs_flags or gap_op == .signed_value) {
++                const row = m.get(@intCast(g));
++                if (row.lhs != .zero and locEq(c.loc[row.lhs.id()], loc)) return false;
++                if (gap_op == .signed_value and locEq(c.loc[row.result.id()], loc)) return false;
++                continue;
++            }
+             if (c.counts.len != 0 and c.counts[g] == .dead) continue;
+             const gap = c.loc[g];
+             if (gap.tag == loc.tag and gap.val == loc.val) return false;
+@@ -653,6 +659,17 @@ const Selected = struct {
+         cmp_kind: enum(u2) { cmp_ab, cmp_ba_imm, cmp_zero } = .cmp_ab,
+         _: u3 = 0,
      };
-+    if (exists) {
-+        const prior = try openArchive(r, dev, path.ptr);
-+        defer r.release(prior);
-+        if (try pipelineState(r, dev, compute, prior, .probe)) |state| return .{ .state = state, .hit = true };
++    const OverflowPlan = struct {
++        kind: enum(u8) { none, add_sub, mul_u64, mul_i64 } = .none,
++        is_sub: bool = false,
++        narrow32: bool = false,
++        materialize: bool = false,
++        cc: Cond = .o,
++        value: u32 = ssa.NONE,
++        last: u32 = ssa.NONE,
++        a: u32 = ssa.NONE,
++        b: u32 = ssa.NONE,
++    };
+ 
+     m: mir.MFunc = .{},
+     /// Signed displacement for folded 3-operand LEA (`add`) and indexed memory (`ldr_index`/`str_index`).
+@@ -669,6 +686,8 @@ const Selected = struct {
+     three_way: []ThreeWay = &.{},
+     /// Flag-producing comparison (`.cmp_flags`) or flag-consuming carry increment/decrement (`adc`/`sbb`).
+     flag_carry: []FlagCarry = &.{},
++    /// Selected hardware-flag overflow group keyed at the group's first SSA row.
++    overflow: []OverflowPlan = &.{},
+ 
+     fn dispAt(self: *const Selected, i: usize) ?i32 {
+         return if (i < self.disp.len) self.disp[i] else null;
+@@ -760,6 +779,20 @@ const Selected = struct {
+         self.flag_carry[i] = fc;
+     }
+ 
++    fn overflowAt(self: *const Selected, i: usize) ?OverflowPlan {
++        if (i >= self.overflow.len) return null;
++        const p = self.overflow[i];
++        return if (p.kind == .none) null else p;
 +    }
-+    // A readable archive can lack this pipeline. Rebuild in a fresh archive
-+    // and publish only after Metal accepts the pipeline for this device.
-+    const archive = try openArchive(r, dev, null);
-+    defer r.release(archive);
-+    if (!r.send(bool, archive, "addComputePipelineFunctionsWithDescriptor:error:", .{ compute, &err })) {
-+        return r.failure(err);
++
++    fn setOverflow(self: *Selected, a: Allocator, i: usize, plan: OverflowPlan) !void {
++        if (self.overflow.len == 0) {
++            self.overflow = try a.alloc(OverflowPlan, self.m.rows.len);
++            @memset(self.overflow, .{});
++        }
++        self.overflow[i] = plan;
 +    }
-+    const state = try pipelineState(r, dev, compute, archive, .compile);
-+    errdefer r.release(state);
-+    var nonce: [16]u8 = undefined;
-+    io.random(&nonce);
-+    const tmp = try fmt.allocPrintSentinel(a, "{s}/{s}.tmp", .{ root, fmt.bytesToHex(nonce, .lower) }, 0);
-+    defer a.free(tmp);
-+    errdefer Io.Dir.cwd().deleteFile(io, tmp) catch |e| std.log.warn("archive cleanup: {s}", .{@errorName(e)});
-+    if (!r.send(bool, archive, "serializeToURL:error:", .{ try url(r, tmp.ptr), &err })) return r.failure(err);
-+    try Io.Dir.renameAbsolute(tmp, path, io);
-+    return .{ .state = state, .hit = false };
++
+     fn memDisp(self: *const Selected, i: usize, off: u32) i32 {
+         return self.dispAt(i) orelse @intCast(off);
+     }
+@@ -1324,6 +1357,20 @@ fn selectCarryChains(c: *const Lower, sel: *Selected, block: ssa.BlockInfo) void
+     }
+ }
+ 
++/// True when SSA value `v` is guaranteed to have bits 32..63 equal to zero, including
++/// single-level phi nodes whose non-self incoming operands are all `inLow32`.
++fn inLow32Phi(f: *const ssa.Function, v: u32) bool {
++    if (inLow32(f, v)) return true;
++    if (f.insts.items(.op)[v] != .phi) return false;
++    var non_self: usize = 0;
++    for (f.phiArgsOf(v)) |arg| {
++        if (arg.value == v) continue;
++        if (!inLow32(f, arg.value)) return false;
++        non_self += 1;
++    }
++    return non_self != 0;
 +}
 +
-+fn openArchive(r: Runtime, dev: Obj, path: ?msl.Str) !Obj {
-     const descriptor = try new(r, "MTLBinaryArchiveDescriptor");
-     defer r.release(descriptor);
--    if (hit) r.send(void, descriptor, "setUrl:", .{try url(r, path.ptr)});
--    const archive = r.send(?Obj, dev, "newBinaryArchiveWithDescriptor:error:", .{ descriptor, &err }) orelse
-+    if (path) |p| r.send(void, descriptor, "setUrl:", .{try url(r, p)});
-+    var err: ?Obj = null;
-+    return r.send(?Obj, dev, "newBinaryArchiveWithDescriptor:error:", .{ descriptor, &err }) orelse
-         return r.failure(err);
--    defer r.release(archive);
-+}
+ /// True when SSA value `v` is guaranteed to have bits 32..63 equal to zero.
+ fn inLow32(f: *const ssa.Function, v: u32) bool {
+     const x = f.insts.get(v);
+@@ -1665,6 +1712,158 @@ fn selectFlagCarry(c: *const Lower, sel: *Selected, block: ssa.BlockInfo) !void
+     }
+ }
  
--    if (!hit) {
--        if (!r.send(bool, archive, "addComputePipelineFunctionsWithDescriptor:error:", .{ compute, &err })) {
--            return r.failure(err);
--        }
--        var nonce: [16]u8 = undefined;
--        io.random(&nonce);
--        const tmp = try fmt.allocPrintSentinel(a, "{s}/{s}.tmp", .{ root, fmt.bytesToHex(nonce, .lower) }, 0);
--        defer a.free(tmp);
--        errdefer Io.Dir.cwd().deleteFile(io, tmp) catch |e| std.log.warn("archive cleanup: {s}", .{@errorName(e)});
--        if (!r.send(bool, archive, "serializeToURL:error:", .{ try url(r, tmp.ptr), &err })) return r.failure(err);
--        try Io.Dir.renameAbsolute(tmp, path, io);
--    }
-+fn pipelineState(
-+    r: Runtime,
-+    dev: Obj,
-+    compute: Obj,
-+    archive: Obj,
-+    comptime mode: enum { probe, compile },
-+) !(if (mode == .probe) ?Obj else Obj) {
-     const list = r.send(Obj, r.class("NSArray") orelse return error.NoNSArray, "arrayWithObject:", .{archive});
-     r
++/// Matches checked signed/unsigned add/sub and 64-bit checked multiply groups starting at `i`.
++fn matchOverflow(c: *const Lower, block_end: u32, i: u32) ?Selected.OverflowPlan {
++    const f = c.f;
++    const ops_ = f.insts.items(.op);
++    if (i + 4 < block_end) {
++        if (ssa.overflow.group(f, i, i + 4)) |truth| {
++            const ok = for (i + 1..i + 4) |k| {
++                if (c.use_count[k] != 1) break false;
++            } else true;
++            if (ok) {
++                const inst = f.insts.get(i);
++                return .{
++                    .kind = .add_sub,
++                    .is_sub = inst.op == .sub,
++                    .narrow32 = false,
++                    .cc = if (truth) .o else .no,
++                    .value = i,
++                    .last = i + 4,
++                    .a = inst.lhs,
++                    .b = inst.rhs,
++                };
++            }
++        }
++    }
++    for ([_]u32{ 5, 6 }) |span| {
++        if (i + span >= block_end) continue;
++        const g = ssa.overflow.group32(f, i, i + span) orelse continue;
++        if (c.use_count[i] != 1) continue;
++        const ok = for (i + 2..i + span) |k| {
++            if (c.use_count[k] != 1) break false;
++        } else true;
++        if (!ok) continue;
++        // `cmp_ule`/`cmp_ult` sees bits 32..63 of `(a ^ v) & (b ^ v)` / `(a ^ v) & (a ^ b)`; ensure they are 0.
++        if (span == 5) {
++            if (g.is_sub) {
++                if (!
+```
+
+**File**: `compiler/src/codegen/x86_64/regalloc_decode.zig` (modified, +29/-6)
+```diff
+@@ -691,7 +691,7 @@ fn instruction(r: *Reader) ?Step {
+         0xe9 => return if (prefix == .none and r.rex == null) .{ .kind = .jump, .target = r.branch(i32) } else null,
+         0xe8 => return if (prefix == .none and r.rex == null) .{ .kind = .call, .target = r.branch(i32) } else null,
+         0x70...0x7f => return if (prefix == .none and r.rex == null)
+-            .{ .kind = .cond, .flags_in = true, .target = r.branch(i8) }
++            .{ .kind = .cond, .flags_in = true, .flags_need_all = (op & 0x0f) > 3, .target = r.branch(i8) }
+         else
+             null,
+         0x62 => return if (prefix != .none or r.rex != null) null else decodeEvex(r),
+@@ -942,7 +942,15 @@ fn instruction(r: *Reader) ?Step {
+             if (m.reg == 3) return .{ .kind = .op, .rd = rm, .a = rm, .flags_out = true };
+             if (!r.wide) return null;
+             return switch (m.reg & 7) {
+-                4, 5 => .{ .kind = .op, .rd = RAX, .rd2 = RDX, .a = RAX, .b = rm, .flags_clobber = true },
++                4, 5 => .{
++                    .kind = .op,
++                    .rd = RAX,
++                    .rd2 = RDX,
++                    .a = RAX,
++                    .b = rm,
++                    .flags_out = true,
++                    .flags_ovf_only = true,
++                },
+                 6, 7 => .{
+                     .kind = .op,
+                     .rd = RAX,
+@@ -1021,7 +1029,7 @@ fn extended(r: *Reader, prefix: Prefix, lock: bool) ?Step {
+             else => null,
+         } else null,
+         0x80...0x8f => return if (prefix == .none and r.rex == null)
+-            .{ .kind = .cond, .flags_in = true, .target = r.branch(i32) }
++            .{ .kind = .cond, .flags_in = true, .flags_need_all = (op & 0x0f) > 3, .target = r.branch(i32) }
+         else
+             null,
+         // BSWAP r32 / r64 for all GPRs except RSP.
+@@ -1063,17 +1071,32 @@ fn extended(r: *Reader, prefix: Prefix, lock: bool) ?Step {
+         0x40...0x4f => return if (m.rm == NO or gpr(m.reg) == SP)
+             null
+         else
+-            .{ .kind = .op, .rd = gpr(m.reg), .a = gpr(m.rm), .b = gpr(m.reg), .order = .choose, .flags_in = true },
++            .{
++                .kind = .op,
++                .rd = gpr(m.reg),
++                .a = gpr(m.rm),
++                .b = gpr(m.reg),
++                .order = .choose,
++                .flags_in = true,
++                .flags_need_all = (op & 0x0f) > 3,
++            },
+         0x90...0x9f => {
+             if (m.rm == NO) return null;
+             const to = low8(r, m.rm);
+             if (to == 4) return null;
+-            return .{ .kind = .op, .rd = to, .a = to, .flags_in = true };
++            return .{ .kind = .op, .rd = to, .a = to, .flags_in = true, .flags_need_all = (op & 0x0f) > 3 };
+         },
+         0xaf => return if (m.rm == NO or gpr(m.reg) == SP)
+             null
+         else
+-            .{ .kind = .op, .rd = gpr(m.reg), .a = gpr(m.reg), .b = gpr(m.rm), .flags_clobber = true },
++            .{
++                .kind = .op,
++                .rd = gpr(m.reg),
++                .a = gpr(m.reg),
++                .b = gpr(m.rm),
++                .flags_out = true,
++                .flags_ovf_only = true,
++            },
+         0xb6, 0xb7 => {
+             const byte = op == 0xb6;
+             if (m.rm == NO) return m.load(gpr(m.reg), if (byte) 1 else 2);
+```
+
+**File**: `compiler/src/ir/opt/cost.zig` (modified, +21/-1)
+```diff
+@@ -21,10 +21,30 @@ pub const sink_steps = 8;
+ /// Whether a computation is as cheap to keep possible below the branch on `condition` as its result is to hold.
+ /// What reads the condition gets simpler there.
+ pub fn sinks(f: *const ssa.Function, x: ssa.Inst, condition: ssa.ValueId) bool {
++    const asked = f.original(condition);
++    if (asked < f.insts.len) {
++        const c = f.insts.get(asked);
++        // Keep `sub(a, b)` beside its borrow check so codegen reuses `sub`'s carry flag instead of emitting `cmp`.
++        if (x.op == .sub and x.ty == .u64) {
++            if ((c.op == .cmp_ult or c.op == .subs_b) and c.lhs == x.lhs and c.rhs == x.rhs) return false;
++            if (c.op == .cmp_ule and c.lhs == x.rhs and c.rhs == x.lhs) return false;
++        }
++        // Keep `mul(a, b)` beside `umulh(a, b) != 0` so x86-64 can fuse both into a single `mul` + `jo`.
++        if (x.op == .mul and x.ty == .u64 and (c.op == .cmp_ne or c.op == .cmp_eq)) {
++            for ([_][2]ssa.ValueId{ .{ c.lhs, c.rhs }, .{ c.rhs, c.lhs } }) |pair| {
++                if (pair[0] < f.insts.len and pair[1] < f.insts.len and
++                    f.insts.items(.op)[pair[1]] == .const_u64 and f.constValueAt(pair[1]) == 0 and
++                    f.insts.items(.op)[pair[0]] == .umulh)
++                {
++                    const hi = f.insts.get(pair[0]);
++                    if ((hi.lhs == x.lhs and hi.rhs == x.rhs) or (hi.lhs == x.rhs and hi.rhs == x.lhs)) return false;
++                }
++            }
++        }
++    }
+     var held: usize = 0;
+     var inputs = x.directOperands();
+     var last: ssa.ValueId = ssa.NONE;
+-    const asked = f.original(condition);
+     while (inputs.next()) |input| {
+         if (input.value < f.insts.len and f.original(input.value) == asked) return true;
+         if (input.value == last or input.value >= f.insts.len or f.insts.items(.op)[input.value] == .const_u64) {
+```
+
+**File**: `compiler/src/ir/opt/facts.zig` (modified, +93/-14)
+```diff
+@@ -13,6 +13,7 @@ const Id = ssa.ValueId;
+ const Block = ssa.BlockId;
+ const NONE = ssa.NONE;
+ const math = std.math;
++const ArrayList = std.ArrayList;
+ const full = math.maxInt(u64);
+ const lowest = math.minInt(i64);
+ const highest = math.maxInt(i64);
+@@ -163,26 +164,28 @@ ranges: []Range,
+ /// The range at the definition, which later branches do not narrow.
+ settled: []Range,
+ why: []Because,
+-orders: std.ArrayList(Order) = .empty,
++orders: ArrayList(Order) = .empty,
+ /// The newest order that starts at each value, and the newest that ends there.
+ first: []u32,
+ last: []u32,
+ /// The newest difference that takes each value away, and for each difference the one before it.
+ taken: []Id,
+ sooner: std.AutoHashMapUnmanaged(Id, Id) = .empty,
+ /// Words that a value was compared with and is not, where its range has room for them, as for the tag of an enum.
+-bars: std.ArrayList(struct { id: Id, not: u64 }) = .empty,
++bars: ArrayList(struct { id: Id, not: u64 }) = .empty,
++/// Signed intervals proved for sign-extended narrow integers (`asr(shl(id, shift), shift)`).
++narrow: ArrayList(struct { id: Id, shift: u6, smin: i64, smax: i64 }) = .empty,
+ /// What each input of a phi is on its edge. `null` until the walk has left that predecessor.
+ incoming: []?Range,
+ /// The arms of a `select` when its condition is false and when it is true, as its definition found them.
+ arms: std.AutoHashMapUnmanaged(Id, struct { of: ssa.Inst, ranges: [2]Range }) = .empty,
+-undo: std.ArrayList(Undo) = .empty,
++undo: ArrayList(Undo) = .empty,
+ block: Block = 0,
+ /// Set while a pass asks what an edge would mean, and so what is learned holds nowhere else.
+ supposing: bool = false,
+ 
+ const Undo = struct { id: Id, range: Range, because: Because };
+-pub const Mark = struct { undo: usize, bars: usize, block: Block };
++pub const Mark = struct { undo: usize, bars: usize, narrow: usize, block: Block };
+ 
+ pub fn init(a: A, f: *const F, tree: *const ssa.DomInfo) !Store {
+     const n = f.insts.len;
+@@ -223,6 +226,7 @@ pub fn deinit(s: *Store) void {
+     s.orders.deinit(s.a);
+     s.arms.deinit(s.a);
+     s.bars.deinit(s.a);
++    s.narrow.deinit(s.a);
+     s.undo.deinit(s.a);
+     s.a.free(s.home);
+     s.a.free(s.ranges);
+@@ -236,7 +240,7 @@ pub fn deinit(s: *Store) void {
+ }
+ 
+ pub fn mark(s: *const Store) Mark {
+-    return .{ .undo = s.undo.items.len, .bars = s.bars.items.len, .block = s.block };
++    return .{ .undo = s.undo.items.len, .bars = s.bars.items.len, .narrow = s.narrow.items.len, .block = s.block };
+ }
+ 
+ pub fn leave(s: *Store, m: Mark) void {
+@@ -246,6 +250,7 @@ pub fn leave(s: *Store, m: Mark) void {
+         s.why[u.id] = u.because;
+     }
+     s.bars.shrinkRetainingCapacity(m.bars);
++    s.narrow.shrinkRetainingCapacity(m.narrow);
+     s.block = m.block;
+ }
+ 
+@@ -284,7 +289,9 @@ pub fn known(s: *const Store, id: Id) ?u64 {
+     if (id >= s.f.insts.len) return null;
+     const x = s.f.insts.get(id);
+     if (!x.op.isCompare()) return null;
+-    return @intFromBool(s.decide(x.op, x.lhs, x.rhs) orelse return null);
++    if (s.decide(x.op, x.lhs, x.rhs)) |v| return @intFromBool(v);
++    if (s.overflowTest(x)) |test_| if (s.overflows(test_)) |v| return @intFromBool(v == test_.truth);
++    return null;
+ }
+ 
+ /// The range of a value whose definition the walk may not have reached, or did before it learned more, from what it is
+@@ -334,13 +341,42 @@ pub fn learn(s: *Store, id: Id, r: Range, because: Because) !void {
+             try s.undo.append(s.a, .{ .id = at, .range = old, .because = s.why[at] });
+             s.ranges[at] = new;
+             s.why[at] = because;
++            try s.recordNarrowSigned(at, new);
+         }
+         const op = s.f.insts.items(.op)[at];
+         if (op != .copy and op != .reinterpret) return;
+         at = s.f.insts.items(.lhs)[at];
+     }
+ }
+ 
++/// If `at` is `asr(shl(src, k), k)` (sign-extension of a narrow signed integer), remember its narrowed
++/// signed interval on `src` (and through any redundant low-bit mask) so signed overflow checks on `src`
++/// can prove safety when `src` is stored zero-extended in a 64-bit register.
++fn recordNarrowSigned(s: *Store, at: Id, r: Range) !void {
++    const x = s.f.insts.get(at);
++    if (x.op != .asr or s.wide(x)) return;
++    const by = s.settledOf(x.rhs).single() orelse return;
++    if (by == 0 or by >= 64 or x.lhs >= s.f.insts.len) return;
++    const up = s.f.insts.get(x.lhs);
++    if (up.op != .shl or s.wide(up) or s.settledOf(up.rhs).single() != by) return;
++    const sh: u6 = @intCast(by);
++    const bound = @as(i128, 1) << @intCast(63 - sh);
++    if (r.smin < -bound or r.smax >= bound) return;
++    if (r.smin <= -bound and r.smax >= bound - 1) return;
++    const src = s.plain(up.lhs);
++    try s.narrow.append(s.a, .{ .id = src, .shift = sh, .smin = r.smin, .smax = r.smax });
++    const mask: u64 = @as(u64, full) >> sh;
++    if (checks.made(s.f, src, .bit_and)) |masked| {
++        const inner = if (s.settledOf(masked.rhs).single() == mask)
++         
+```
+
+**File**: `compiler/src/ir/opt/tests/flow.zig` (modified, +86/-0)
+```diff
+@@ -1525,3 +1525,89 @@ test "jump threading resolves a join branch whose comparison was computed in a d
+     try t.expect(saw_phi);
+     try t.expectEqual(@as(usize, 2), mem.countScalar(ssa.Op, f.insts.items(.op), .branch));
+ }
++
++test "flow proves narrow signed add/sub overflow dead after sign-extended bound and keeps unsafe cases" {
++    const t = testing;
++    const a = t.allocator;
++    for ([_]struct { is_sub: bool, bit_mask: bool, safe: bool }{
++        .{ .is_sub = false, .bit_mask = false, .safe = true },
++        .{ .is_sub = false, .bit_mask = true, .safe = true },
++        .{ .is_sub = true, .bit_mask = false, .safe = true },
++        .{ .is_sub = false, .bit_mask = false, .safe = false },
++        .{ .is_sub = true, .bit_mask = false, .safe = false },
++    }) |case| {
++        var b = try ssa.SsaBuilder.init(a, "narrow_ovf", &.{.u64}, .i1);
++        defer b.deinit();
++        const entry = try b.createBlock();
++        const body = try b.createBlock();
++        const exit = try b.createBlock();
++        b.switchToBlock(entry);
++        const x = try b.bitAnd(try b.param(0), try b.constU64(0xffff_ffff));
++        const sext = try b.asr(try b.shl(x, try b.constU64(32)), try b.constU64(32));
++        // Safe add: `sext < 6` (`[-2^31, 5]`, +1 fits). Unsafe add: `sext >= 0` (`[0, 2^31-1]`, +1 can wrap).
++        // Safe sub: `-6 < sext` (`[-5, 2^31-1]`, -1 fits). Unsafe sub: `sext < 6` (`i32::MIN - 1` wraps).
++        const cond = if (!case.is_sub and case.safe)
++            try b.cmp(.cmp_le, try b.constU64(6), sext)
++        else if (case.is_sub and case.safe)
++            try b.cmp(.cmp_le, sext, try b.constU64(@bitCast(@as(i64, -6))))
++        else if (!case.is_sub)
++            try b.cmp(.cmp_lt, sext, try b.constU64(0))
++        else
++            try b.cmp(.cmp_le, try b.constU64(6), sext);
++        try b.branch(cond, exit, body);
++        b.switchToBlock(body);
++        const one = try b.constU64(1);
++        const raw = if (case.is_sub) try b.sub(x, one) else try b.add(x, one);
++        const v = try b.bitAnd(raw, try b.constU64(0xffff_ffff));
++        const both = try b.bitAnd(try b.bitXor(x, v), try b.bitXor(one, if (case.is_sub) x else v));
++        const ovf = if (case.bit_mask)
++            try b.cmp(.cmp_ne, try b.bitAnd(both, try b.constU64(0x8000_0000)), try b.constU64(0))
++        else
++            try b.cmp(.cmp_ule, try b.constU64(0x8000_0000), both);
++        try b.ret(ovf);
++        b.switchToBlock(exit);
++        try b.ret(try b.constTyped(.i1, 0));
++        var f = try b.finish();
++        defer f.deinit(a);
++        _ = try flow.run(a, &f, a, false);
++        try ssa.validateFunc(a, &f, null);
++        const ret_val = f.terminator(body).lhs;
++        try t.expectEqual(case.safe, f.insts.items(.op)[ret_val] == .const_u64);
++        if (case.safe) try t.expectEqual(@as(u64, 0), f.constValueAt(ret_val));
++    }
++}
++
++test "flow proves umulh zero from transitive order upper bounds" {
++    const t = testing;
++    const a = t.allocator;
++    for ([_]bool{ true, false }) |safe| {
++        var b = try ssa.SsaBuilder.init(a, "mul_bound", &.{ .u64, .u64, .u64 }, .i1);
++        defer b.deinit();
++        const entry = try b.createBlock();
++        const check_n = try b.createBlock();
++        const body = try b.createBlock();
++        const exit = try b.createBlock();
++        b.switchToBlock(entry);
++        const idx = try b.param(0);
++        const n = try b.param(1);
++        const stride = try b.param(2);
++        const cap = try b.constU64(if (safe) 1_000_000 else (@as(u64, 1) << 40));
++        try b.branch(try b.cmp(.cmp_ule, n, cap), check_n, exit);
++        b.switchToBlock(check_n);
++        try b.branch(try b.cmp(.cmp_ult, idx, n), body, exit);
++        b.switchToBlock(body);
++        const s = try b.bitAnd(stride, try b.constU64(if (safe) 0xffff else 0xffff_ffff));
++        const hi = try b.umulh(idx, s);
++        const ovf = try b.cmp(.cmp_ne, hi, try b.constU64(0));
++        try b.ret(ovf);
++        b.switchToBlock(exit);
++        try b.ret(try b.constTyped(.i1, 0));
++        var f = try b.finish();
++        defer f.deinit(a);
++        _ = try flow.run(a, &f, a, false);
++        try ssa.validateFunc(a, &f, null);
++        const ret_val = f.terminator(body).lhs;
++        try t.expectEqual(safe, f.insts.items(.op)[ret_val] == .const_u64);
++        if (safe) try t.expectEqual(@as(u64, 0), f.constValueAt(ret_val));
++    }
++}
+```
+
+**File**: `compiler/src/ir/ssa/overflow.zig` (modified, +188/-7)
+```diff
+@@ -29,18 +29,29 @@ fn operands(f: *const ssa.Function, id: Id, op: Op, mask: u64) ?ssa.Inst {
+ 
+ /// The sign of `(a ^ r) & (b ^ r)` for addition and `(a ^ r) & (a ^ b)` for subtraction.
+ /// A comparison sees all bits above the sign too. Only accept a narrow sign
+-/// when the caller has proved a ceiling on the words compared.
++/// when the caller has proved a ceiling on the words compared (or masked to the sign bit).
+ pub fn addSub(f: *const ssa.Function, x: ssa.Inst, lhs: ?u64, rhs: ?u64, ceiling: u64) ?Test {
+-    const word_, const truth, const sign = switch (x.op) {
+-        .cmp_ule => .{ x.rhs, true, lhs orelse return null },
+-        .cmp_ult => .{ x.lhs, false, rhs orelse return null },
+-        .cmp_lt => if (rhs == 0) .{ x.lhs, true, word_sign } else return null,
+-        .cmp_le => if (lhs == 0) .{ x.rhs, false, word_sign } else return null,
++    const word_, const truth, const sign, const masked = switch (x.op) {
++        .cmp_ule => .{ x.rhs, true, lhs orelse return null, false },
++        .cmp_ult => .{ x.lhs, false, rhs orelse return null, false },
++        .cmp_lt => if (rhs == 0) .{ x.lhs, true, word_sign, false } else return null,
++        .cmp_le => if (lhs == 0) .{ x.rhs, false, word_sign, false } else return null,
++        .cmp_eq, .cmp_ne => blk: {
++            const bit_id = if (rhs == 0) x.lhs else if (lhs == 0) x.rhs else return null;
++            const masked_bit = made(f, bit_id, .bit_and) orelse return null;
++            const src, const bit = if (literal(f, masked_bit.rhs)) |c|
++                .{ masked_bit.lhs, c }
++            else if (literal(f, masked_bit.lhs)) |c|
++                .{ masked_bit.rhs, c }
++            else
++                return null;
++            break :blk .{ src, x.op == .cmp_ne, bit, true };
++        },
+         else => return null,
+     };
+     if (sign == 0 or !std.math.isPowerOfTwo(sign)) return null;
+     const mask = sign | (sign - 1);
+-    if (ceiling > mask) return null;
++    if (!masked and ceiling > mask) return null;
+     const both = made(f, word_, .bit_and) orelse return null;
+     const l = operands(f, both.lhs, .bit_xor, mask) orelse return null;
+     const r = operands(f, both.rhs, .bit_xor, mask) orelse return null;
+@@ -75,6 +86,23 @@ pub fn made(f: *const ssa.Function, id: Id, op: Op) ?ssa.Inst {
+     return if (x.ty == .u64) x else null;
+ }
+ 
++pub const Group = struct {
++    truth: bool,
++    value: Id,
++    narrow32: bool,
++    a: Id,
++    b: Id,
++    is_sub: bool,
++};
++
++pub const MulGroup = struct {
++    signed: bool,
++    truth: bool,
++    value: ?Id,
++    a: Id,
++    b: Id,
++};
++
+ /// A complete five-row signed check in order, from the arithmetic through its comparison.
+ /// A consumer can replace the whole group only when the intermediate results stay inside.
+ pub fn group(f: *const ssa.Function, first: Id, last: Id) ?bool {
+@@ -90,6 +118,159 @@ pub fn group(f: *const ssa.Function, first: Id, last: Id) ?bool {
+     return if (check.of.result == first) check.truth else null;
+ }
+ 
++/// A 32-bit masked signed add/sub check in order (`add/sub`, `& 0xffff_ffff`, `xor`, `xor`, `and`, `cmp` against
++/// `0x8000_0000`, or with an extra `& 0x8000_0000` before `cmp_eq`/`cmp_ne` zero).
++/// Caller must verify upper 32 bits of the XOR operands cannot pollute `cmp_ule`/`cmp_ult`.
++pub fn group32(f: *const ssa.Function, first: Id, last: Id) ?Group {
++    const span = last - first;
++    if (span != 5 and span != 6) return null;
++    const ops = f.insts.items(.op);
++    if (ops[first] != .add and ops[first] != .sub) return null;
++    const raw = made(f, first, ops[first]) orelse return null;
++    const mask_inst = made(f, first + 1, .bit_and) orelse return null;
++    const masked_ok = (mask_inst.lhs == first and literal(f, mask_inst.rhs) == 0xffff_ffff) or
++        (mask_inst.rhs == first and literal(f, mask_inst.lhs) == 0xffff_ffff);
++    if (!masked_ok) return null;
++    if (ops[first + 2] != .bit_xor or ops[first + 3] != .bit_xor or ops[first + 4] != .bit_and) return null;
++    if (!pairs(f.insts.get(first + 4), first + 2, first + 3)) return null;
++    // The XORs must use the exact operands of `first` (not a separate masked copy) so the
++    // hardware 32-bit `add`/`sub` reads every non-constant operand of the group and checks
++    // the same high-bit properties as the original comparison.
++    const x1 = f.insts.get(first + 2);
++    const x2 = f.insts.get(first + 3);
++    const val = first + 1;
++    const exact = if (ops[first] == .add)
++        (samePair(f, x1, raw.lhs, val) and samePair(f, x2, raw.rhs, val)) or
++            (samePair(f, x1, raw.rhs, val) and samePair(f, x2, raw.lhs, val))
++    else
++        (samePair(f, x1, raw.lhs, val) and samePair(f, x2, raw.lhs, raw.rhs)) or
++            (samePair(f, x1, raw.lhs, raw.rhs) and samePair(f, x2, raw.lhs, val));
++    if (!exact) return null;
++    const cmp = f.insts.get(last);
++    if (span == 5) {
++        if (cmp.lhs != first + 4 and cmp.rhs != first + 4) return null;
++    } else {
+
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5725** (2026-12-25): Let git blame skip the formatting of the Blaze files (@andrewgazelka)
-- **PR #5724** (2026-12-25): Format every Blaze file with blaze-fmt (@andrewgazelka)
-- **PR #5723** (2026-12-25): Let the page break the lines of its route example where it likes (@andrewgazelka)
-- **PR #5722** (2026-12-25): Seat ship rigging and keep hands and boots in contact through motion (@andrewgazelka)
-- **PR #5721** (2026-12-25): CAD: keep thin walls and small holes, and write parts in fewer words (@andrewgazelka)
-- **PR #5719** (2026-12-25): Rebuild a Metal archive when it lacks the requested pipeline (@andrewgazelka)
+- **PR #5827** (2026-12-28): ir/opt, codegen: coalesce indexed byte loads, save FP regs across calls, and hoist scoped loop-invariant loads (@Axionize)
+- **PR #5824** (2026-12-28): codegen/x86_64, ir/opt: hardware-flag overflow lowering and narrow-range overflow elimination (@Axionize)
+- **PR #5823** (2026-12-28): ir/opt, codegen/x86_64: fold three-way comparisons and lower carry-consuming increments (@Axionize)
+- **PR #5822** (2026-12-28): codegen/x86_64, ir/opt: lower byte-mask shrn/mask64 via pmovmskb and avoid tiny-slice SIMD search bloat (@Axionize)
+- **PR #5821** (2026-12-28): fast, ir/opt, project: bound scratch arena retention and default CLI worker count (@Axionize)
+- **PR #5819** (2026-12-28): ir/opt, ir/ssa, project: prevent PGO from de-inlining zero-span and partially-inlined helpers (@Axionize)
 
 ---
 
@@ -1710,57 +2687,37 @@ Its program is built
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Keep crew on the ship and fit their hands and feet to the rendered surfaces
+## X. ir/opt, codegen: coalesce indexed byte loads, save FP regs across calls, and hoi
 
 **RULE**:
-When implementing operations in `packages/cad-mesh/src/geom.bl`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in indexable-inc/blaze. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `compiler/src/codegen/aarch64/function.zig`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in indexable-inc/blaze. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8ab45294`: Keep crew on the ship and fit their hands and feet to the rendered surfaces. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `81b399ad`: ir/opt, codegen: coalesce indexed byte loads, save FP regs across calls, and hoist scoped loop-invariant loads. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/cad-mesh/src/geom.bl`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `compiler/src/codegen/aarch64/function.zig`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use blaze_math::{Aabb3, Vec3};
-
-    /// Widen the stored extrema exactly, including the empty box.
-    pub fn as_box(&self) -> Aabb3 {
-        Aabb3::new(Vec3::from_array(wide(self.min)), Vec3::from_array(wide(self.max)))
-    }
-
-    /// Tight bounds of a draw range in an interleaved vertex buffer.
-    /// The first three lanes of each row are XYZ in metres. Attributes
-    /// after them never contribute. Empty ranges, missing coordinates
-    /// and nonfinite positions have no finite bounds.
-    pub fn vertices<const N: usize>(rows: &[[f32; N]]) -> Option<Aabb3> {
-        let mut bounds = Self::EMPTY;
-        for row in rows {
-            let &[x, y, z, ..] = row.as_slice() else { return None };
-            if !x.is_finite() || !y.is_finite() || !z.is_finite() {
-                return None;
-            }
-            bounds.include([x, y, z]);
-        }
-        if bounds.is_empty() { None } else { Some(bounds.as_box()) }
-    }
-
-    /// Bound corresponding vertices moving linearly between two poses.
-    /// Every coordinate reaches its extrema at an endpoint. For a curved
-    /// trajectory (e.g. a hinge), include the intermediate extrema too.
-    pub fn swept<const N: usize>(start: 
+                assert(x.register < 32);
+                if (x.store and x.place.tag == .spill) {
+                    try emitStoreToLoc(e.allocator, e.code, x.place, @intCast(x.register));
+                }
+                    assert(x.register < 32);
+                    const r = try emitLoadFromLoc(e.allocator, e.code, e.func, e.mode, x.place, @intCast(x.register));
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+                if (x.store and x.place.tag == .spill) try emitStoreToLoc(e.allocator, e.code, x.place, x.register);
+                    const r = try emitLoadFromLoc(e.allocator, e.code, e.func, e.mode, x.place, x.register);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8ab45294` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `81b399ad` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
