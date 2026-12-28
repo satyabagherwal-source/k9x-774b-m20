@@ -22324,3 +22324,6 @@
 | `CYCLE-20261228-143N` | `2026-12-28T04:00:08.195Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16232` | Yes (`d02376f5...`) |
 | `CYCLE-20261228-JJWQ` | `2026-12-28T04:14:28.490Z` | `LiquidAI/LFM2.5-24B-A2B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm2.5-24b-a2b-gguf-learnings.md` | Yes (`e8a5a7a6...`) |
 | `CYCLE-20261228-K37J` | `2026-12-28T04:14:53.503Z` | `nguyenphutrong/quotio` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16233` | Yes (`5498dba2...`) |
+| `CYCLE-20261228-8MJI` | `2026-12-28T04:33:58.302Z` | `black-forest-labs/flux-3-image-klein` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-black-forest-labs-flux-3-image-klein-learnings.md` | Yes (`317e351b...`) |
+| `CYCLE-20261228-8OKJ` | `2026-12-28T04:34:00.931Z` | `tw93/Pake` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16234` | Yes (`358dfb62...`) |
+| `CYCLE-20261228-8YDM` | `2026-12-28T04:34:13.642Z` | `SeaQL/sea-orm` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16235` | Yes (`27306c8c...`) |

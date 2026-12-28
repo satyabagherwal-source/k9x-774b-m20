@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/black-forest-labs/flux-3-image-klein",
   "source_version": "hf-black-forest-labs-flux-3-image-klein",
   "license": "Open-Source",
-  "timestamp": "2026-12-25T04:15:40.833Z",
+  "timestamp": "2026-12-28T04:33:58.832Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-black-forest-labs-flux-3-image-klein",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [black-forest-labs/flux-3-image-klein](https://huggingface.co/black-forest-labs/flux-3-image-klein) (Revision: `hf-black-f`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-25T04:15:40.833Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-28T04:33:58.832Z`  
 > **Learning ID**: `learn-huggingface-black-forest-labs-flux-3-image-klein`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-black-forest-labs-flux-3-image-klein-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/black-forest-labs/flux-3-image-klein](https://huggingface.co/black-forest-labs/flux-3-image-klein))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T04:15:39.146Z  
+> **Harvest Timestamp**: 2026-12-28T04:33:56.998Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-to-image
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 127919 downloads | 1414 likes
+- **Stars / Engagement**: 128628 downloads | 1441 likes
 
 ---
 

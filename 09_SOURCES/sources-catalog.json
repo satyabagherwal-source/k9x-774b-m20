@@ -1545,8 +1545,8 @@
     "sourceUrl": "https://huggingface.co/black-forest-labs/flux-3-image-klein",
     "sourceVersion": "hf-black-forest-labs-flux-3-image-klein",
     "license": "Open-Source",
-    "contentHash": "c88110d17761d3273ce36a3e926b6d324d568fc3c37c64c3fb3442c4684abf80",
-    "lastHarvestedAt": "2026-12-25T04:15:40.341Z",
+    "contentHash": "317e351b9d50a92c7eb05b18ee5d0d6421ab612f6d6cc7b84aa0b8c46d07a604",
+    "lastHarvestedAt": "2026-12-28T04:33:58.308Z",
     "learningId": "learn-huggingface-black-forest-labs-flux-3-image-klein"
   },
   "hf-pyannote-speaker-diarization-community-1": {
@@ -1703,10 +1703,10 @@
     "repository": "tw93/Pake",
     "platform": "github",
     "sourceUrl": "https://github.com/tw93/Pake",
-    "sourceVersion": "b2f943ec",
+    "sourceVersion": "6544e53b",
     "license": "GPL-3.0",
-    "contentHash": "4e6281921c5f5bc3611eebe3d5e65220444a6e9965ddc81e3a31c5f1bf2828f1",
-    "lastHarvestedAt": "2026-12-25T06:04:52.910Z",
+    "contentHash": "358dfb6250bdf78187a4624c194a1476cd0caabdbdb0d1dc277dbcbbcc381f53",
+    "lastHarvestedAt": "2026-12-28T04:34:00.937Z",
     "learningId": "learn-github-tw93-pake"
   },
   "hf-datalab-to-indra-ocr": {
@@ -7243,10 +7243,10 @@
     "repository": "SeaQL/sea-orm",
     "platform": "github",
     "sourceUrl": "https://github.com/SeaQL/sea-orm",
-    "sourceVersion": "84f933dc",
+    "sourceVersion": "677df56f",
     "license": "Apache-2.0",
-    "contentHash": "f78eba0c36c7d56417902b9d389729358c129ce17a2d20e850b987239fd6fe7e",
-    "lastHarvestedAt": "2026-12-15T20:24:40.649Z",
+    "contentHash": "27306c8c105765234093eb79b25aeda510f27c54413b41c667bedd5be554e1b4",
+    "lastHarvestedAt": "2026-12-28T04:34:13.648Z",
     "learningId": "learn-github-seaql-sea-orm"
   },
   "mobilenativefoundation-store": {

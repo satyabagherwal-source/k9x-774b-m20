@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-28T04:00:17.435Z",
+  "updated_at": "2026-12-28T04:34:18.895Z",
   "stats": {
-    "total_discovered": 23413,
-    "approved_pending_harvest": 22270,
+    "total_discovered": 23415,
+    "approved_pending_harvest": 22272,
     "harvested_count": 0,
     "rejected_count": 1143,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22226,
+      "COMMUNITY_AND_EXPERT": 22228,
       "OFFICIAL_DOCUMENTATION": 696,
       "STANDARDS_AND_SPECIFICATIONS": 269,
       "ENGINEERING_BLOGS": 16,
@@ -507117,6 +507117,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
         "fileName": "t8y2-dbx-learnings.md"
+      }
+    },
+    "SRC-4D5C034E8F9A": {
+      "id": "SRC-4D5C034E8F9A",
+      "url": "https://github.com/user-attachments/assets/19de66c3-c4f9-4151-bdaf-a2d7d762705b",
+      "title": "https://github.com/user-attachments/assets/19de66c3-c4f9-4151-bdaf-a2d7d762705b",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T04:34:18.642Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tw93-pake-learnings.md",
+        "fileName": "tw93-pake-learnings.md"
+      }
+    },
+    "SRC-8E9EF3CEE0DF": {
+      "id": "SRC-8E9EF3CEE0DF",
+      "url": "https://github.com/user-attachments/assets/94180020-77d8-4af1-9efd-927b6345724a",
+      "title": "https://github.com/user-attachments/assets/94180020-77d8-4af1-9efd-927b6345724a",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T04:34:18.895Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tw93-pake-learnings.md",
+        "fileName": "tw93-pake-learnings.md"
       }
     }
   }

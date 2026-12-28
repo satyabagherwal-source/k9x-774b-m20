@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-28T04:14:53.521Z",
+  "last_updated": "2026-12-28T04:34:13.660Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2391,14 +2391,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-black-forest-labs-flux-3-image-klein",
-      "content_hash": "c88110d17761d3273ce36a3e926b6d324d568fc3c37c64c3fb3442c4684abf80",
-      "verified_at": "2026-12-25T04:15:40.352Z",
+      "content_hash": "317e351b9d50a92c7eb05b18ee5d0d6421ab612f6d6cc7b84aa0b8c46d07a604",
+      "verified_at": "2026-12-28T04:33:58.319Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T04:15:40.352Z"
+      "last_updated": "2026-12-28T04:33:58.319Z"
     },
     "pyannote/speaker-diarization-community-1": {
       "repository": "pyannote/speaker-diarization-community-1",
@@ -2691,14 +2691,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tw93-pake",
-      "content_hash": "4e6281921c5f5bc3611eebe3d5e65220444a6e9965ddc81e3a31c5f1bf2828f1",
-      "verified_at": "2026-12-25T06:04:52.923Z",
+      "content_hash": "358dfb6250bdf78187a4624c194a1476cd0caabdbdb0d1dc277dbcbbcc381f53",
+      "verified_at": "2026-12-28T04:34:00.949Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T06:04:52.923Z"
+      "last_updated": "2026-12-28T04:34:00.949Z"
     },
     "datalab-to/indra-ocr": {
       "repository": "datalab-to/indra-ocr",
@@ -10911,14 +10911,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-seaql-sea-orm",
-      "content_hash": "f78eba0c36c7d56417902b9d389729358c129ce17a2d20e850b987239fd6fe7e",
-      "verified_at": "2026-12-15T20:24:40.660Z",
+      "content_hash": "27306c8c105765234093eb79b25aeda510f27c54413b41c667bedd5be554e1b4",
+      "verified_at": "2026-12-28T04:34:13.659Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T20:24:40.660Z"
+      "last_updated": "2026-12-28T04:34:13.659Z"
     },
     "MobileNativeFoundation/Store": {
       "repository": "MobileNativeFoundation/Store",

@@ -22357,3 +22357,6 @@ Every entry in this ledger must capture:
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `1bb2d7a9` | Multi-dimensional audit evidence | 2026-12-28T04:00:08.201Z |
 | `learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf` | `https://huggingface.co/LiquidAI/LFM2.5-24B-A2B-GGUF` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-28T04:14:28.496Z |
 | `learn-github-nguyenphutrong-quotio` | `https://github.com/nguyenphutrong/quotio` | `d0d919ea` | Multi-dimensional audit evidence | 2026-12-28T04:14:53.509Z |
+| `learn-huggingface-black-forest-labs-flux-3-image-klein` | `https://huggingface.co/black-forest-labs/flux-3-image-klein` | `hf-black-f` | Multi-dimensional audit evidence | 2026-12-28T04:33:58.308Z |
+| `learn-github-tw93-pake` | `https://github.com/tw93/Pake` | `6544e53b` | Multi-dimensional audit evidence | 2026-12-28T04:34:00.937Z |
+| `learn-github-seaql-sea-orm` | `https://github.com/SeaQL/sea-orm` | `677df56f` | Multi-dimensional audit evidence | 2026-12-28T04:34:13.648Z |

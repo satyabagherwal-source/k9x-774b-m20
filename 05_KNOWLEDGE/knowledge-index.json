@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-28T04:15:04.985Z",
+  "last_updated": "2026-12-28T04:34:23.819Z",
   "total_verified_learnings": 9429,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41829,
+  "total_items": 41834,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -251079,8 +251079,8 @@
       "slug": "tw93-pake",
       "platform": "github",
       "source_url": "https://github.com/tw93/Pake",
-      "source_version": "b2f943ec",
-      "content_hash": "4e6281921c5f5bc3611eebe3d5e65220444a6e9965ddc81e3a31c5f1bf2828f1",
+      "source_version": "6544e53b",
+      "content_hash": "358dfb6250bdf78187a4624c194a1476cd0caabdbdb0d1dc277dbcbbcc381f53",
       "dossier_path": "07_PROJECT_LEARNING/tw93-pake-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tw93-pake-learnings.md",
       "promoted_rules": [
@@ -251203,6 +251203,11 @@
           "number": 15869,
           "title": "reject invalid --proxy-url before build",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16234,
+          "title": "deepen link routing, badges, visibility, SSO, and download proxy bypas",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -251210,7 +251215,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T06:04:52.229Z",
+      "verified_at": "2026-12-28T04:34:00.397Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -251252,10 +251257,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tw93-pake-technical-construction-intelligence-tw93-pake-core-invariants.md",
       "title": "Technical Construction Intelligence: tw93/Pake Core Invariants",
       "repository": "tw93/Pake",
-      "source_version": "b2f943ec",
-      "content_hash": "0e895702921a4f86cb62ca077e3eb3de05cf908ee4d0c83ac72b07db3ff8b3f5",
+      "source_version": "6544e53b",
+      "content_hash": "5eb334b4ca54a186aff70e86f971c24382f64b7410d402f13faa7a1d891241d2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T06:04:53.973Z"
+      "persisted_at": "2026-12-28T04:34:01.988Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-pake": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-pake",
@@ -251264,10 +251269,10 @@
       "relative_path": "08_VERIFICATION/tw93-pake-verification-protocol-empirical-defect-shield-for-tw93-pake.md",
       "title": "Verification Protocol: Empirical Defect Shield for tw93/Pake",
       "repository": "tw93/Pake",
-      "source_version": "b2f943ec",
-      "content_hash": "8beb9e0147014eba0705bd1d0373cd189225fc1d7d8ff96d821703e6a9b75310",
+      "source_version": "6544e53b",
+      "content_hash": "6fb641cb48b9db64137a1a0f1a0df7c27413e1d981ca11af0eb22c4a4ae58065",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T06:04:54.451Z"
+      "persisted_at": "2026-12-28T04:34:02.438Z"
     },
     "learn-github-aquasecurity-trivy": {
       "learning_id": "learn-github-aquasecurity-trivy",
@@ -251543,9 +251548,9 @@
       "title": "Technical Construction Intelligence: tw93-pake-learnings Core Invariants",
       "repository": "tw93-pake-learnings",
       "source_version": "HEAD",
-      "content_hash": "93efdd98ef4c26e70821c0b62f2ca3332f36ae5c78a3db8a39ab805f04db5118",
+      "content_hash": "7e9f55296527d40bec2f1caf53aa2c83414fcf6f19e46951ed7ee366bfc0aab8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T06:05:03.311Z"
+      "persisted_at": "2026-12-28T04:34:20.012Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-pake-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-pake-learnings",
@@ -251555,9 +251560,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tw93-pake-learnings",
       "repository": "tw93-pake-learnings",
       "source_version": "HEAD",
-      "content_hash": "b6a3b3c964c4899de4a6b1884274ed7b16d99b69776fdb9cd2fc8f36928195b2",
+      "content_hash": "b839afa8269e0a09f4b988e2d7158d6726b23fca70f5e09cb5f0c995adf09c0b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T06:05:03.821Z"
+      "persisted_at": "2026-12-28T04:34:20.463Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf",
@@ -260580,7 +260585,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/black-forest-labs/flux-3-image-klein",
       "source_version": "hf-black-forest-labs-flux-3-image-klein",
-      "content_hash": "c88110d17761d3273ce36a3e926b6d324d568fc3c37c64c3fb3442c4684abf80",
+      "content_hash": "317e351b9d50a92c7eb05b18ee5d0d6421ab612f6d6cc7b84aa0b8c46d07a604",
       "dossier_path": "07_PROJECT_LEARNING/hf-black-forest-labs-flux-3-image-klein-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-black-forest-labs-flux-3-image-klein-learnings.md",
       "promoted_rules": [
@@ -260605,7 +260610,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T04:15:39.835Z",
+      "verified_at": "2026-12-28T04:33:57.744Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -260622,9 +260627,9 @@
       "title": "Research & Knowledge Intelligence: black-forest-labs/flux-3-image-klein Core Invariants",
       "repository": "black-forest-labs/flux-3-image-klein",
       "source_version": "hf-black-forest-labs-flux-3-image-klein",
-      "content_hash": "1e7dec9e535b684570235d80ca7fb73cefaa90da9bf6327ce393c486b2e4f302",
+      "content_hash": "05b362f29e8d28677e667b1e7e26e8e89432a8e5e116095a89a36990d056a77d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T04:15:40.834Z"
+      "persisted_at": "2026-12-28T04:33:58.833Z"
     },
     "learn-github-tw93-mole": {
       "learning_id": "learn-github-tw93-mole",
@@ -261033,9 +261038,9 @@
       "title": "Research & Knowledge Intelligence: hf-black-forest-labs-flux-3-image-klein-learnings Core Invariants",
       "repository": "hf-black-forest-labs-flux-3-image-klein-learnings",
       "source_version": "HEAD",
-      "content_hash": "18cf527437f37c26da94482b35151b71806322abe795d25661349b41c61f4f52",
+      "content_hash": "b2949ddc7dd7a77e518bf9d3a0e9a590de4194a6326daab8684cf251bf9a2f3d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T04:15:54.808Z"
+      "persisted_at": "2026-12-28T04:34:21.530Z"
     },
     "candidate_directive-clean-bound-container-cache-enumeration": {
       "item_id": "candidate_directive-clean-bound-container-cache-enumeration",
@@ -283521,8 +283526,8 @@
       "slug": "seaql-sea-orm",
       "platform": "github",
       "source_url": "https://github.com/SeaQL/sea-orm",
-      "source_version": "84f933dc",
-      "content_hash": "f78eba0c36c7d56417902b9d389729358c129ce17a2d20e850b987239fd6fe7e",
+      "source_version": "677df56f",
+      "content_hash": "27306c8c105765234093eb79b25aeda510f27c54413b41c667bedd5be554e1b4",
       "dossier_path": "07_PROJECT_LEARNING/seaql-sea-orm-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/seaql-sea-orm-learnings.md",
       "promoted_rules": [
@@ -283560,6 +283565,11 @@
           "number": 14219,
           "title": "Add arcodash to Built with SeaORM",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16235,
+          "title": "Cast the NULL of unset columns in insert_many",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -283567,7 +283577,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T20:24:40.134Z",
+      "verified_at": "2026-12-28T04:34:12.934Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -283609,10 +283619,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-seaql-sea-orm-architecture-intelligence-seaql-sea-orm-core-invariants.md",
       "title": "Architecture Intelligence: SeaQL/sea-orm Core Invariants",
       "repository": "SeaQL/sea-orm",
-      "source_version": "84f933dc",
-      "content_hash": "f7d14765cc4fe74857384c6179c2d6c954d663c91609e9c1ca836de0e981ac67",
+      "source_version": "677df56f",
+      "content_hash": "78399eedb8ceeb63d590f6384b6fd3fbd3c20654f354f3025406b87ddc102a0a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T20:24:41.471Z"
+      "persisted_at": "2026-12-28T04:34:14.554Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-seaql-sea-orm": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-seaql-sea-orm",
@@ -283621,10 +283631,10 @@
       "relative_path": "08_VERIFICATION/seaql-sea-orm-verification-protocol-empirical-defect-shield-for-seaql-sea-orm.md",
       "title": "Verification Protocol: Empirical Defect Shield for SeaQL/sea-orm",
       "repository": "SeaQL/sea-orm",
-      "source_version": "84f933dc",
-      "content_hash": "5c3d030c23c5db87ecfc1a25376fbf2067c949a6e29ebf396880f7adce2c7a8a",
+      "source_version": "677df56f",
+      "content_hash": "25d60f1ca36c933cbcb395f433e6ec1ea7911f9034ecb4a507a84d4a96910e54",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T20:24:41.865Z"
+      "persisted_at": "2026-12-28T04:34:15.004Z"
     },
     "rule-8772": {
       "learning_id": "rule-8772",
@@ -283672,9 +283682,9 @@
       "title": "Architecture Intelligence: seaql-sea-orm-learnings Core Invariants",
       "repository": "seaql-sea-orm-learnings",
       "source_version": "HEAD",
-      "content_hash": "f3120c894c7c5dee49ee1360dc74c71a996ddec5fb62cbec69bb3c4f6cc9b0b6",
+      "content_hash": "9ea1aeb3524922a98ca9fa7c5d23b33d5ef5a7f5b5546d83bffd88af5329096d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T20:24:51.842Z"
+      "persisted_at": "2026-12-28T04:34:23.358Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-seaql-sea-orm-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-seaql-sea-orm-learnings",
@@ -283684,9 +283694,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for seaql-sea-orm-learnings",
       "repository": "seaql-sea-orm-learnings",
       "source_version": "HEAD",
-      "content_hash": "47f1036eebe508417dd2d74f09ef9d1b02cea10fb7e423f68dfb832103a9873d",
+      "content_hash": "9086f5c1c86120a0370ff984f7236a0d796e628ed0a6ca24862da0d84d35e529",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T20:24:52.167Z"
+      "persisted_at": "2026-12-28T04:34:23.819Z"
     },
     "learn-huggingface-divagr1925-qwen3-5-4b-qwenputer": {
       "learning_id": "learn-huggingface-divagr1925-qwen3-5-4b-qwenputer",
@@ -589565,6 +589575,70 @@
       "content_hash": "c50ca4775185f7802d0ad2eefae8d3aa492e775c622192a0895620e854530f93",
       "domain_letter": "H",
       "persisted_at": "2026-12-28T04:14:59.335Z"
+    },
+    "rule-16234": {
+      "learning_id": "rule-16234",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16234,
+      "title": "deepen link routing, badges, visibility, SSO, and download proxy bypas",
+      "source_url": "https://github.com/tw93/Pake",
+      "source_version": "6544e53b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T04:34:00.397Z"
+    },
+    "candidate_directive-deepen-link-routing-badges-visibility-sso-and-download-proxy-bypas": {
+      "item_id": "candidate_directive-deepen-link-routing-badges-visibility-sso-and-download-proxy-bypas",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8OYO-deepen-link-routing-badges-visibility-sso-and-download-proxy-bypas.md",
+      "title": "deepen link routing, badges, visibility, SSO, and download proxy bypas",
+      "repository": "tw93/Pake",
+      "source_version": "6544e53b",
+      "content_hash": "3432c1d4abede44c2c433c4a1d643a7f157e9f472758c4b0faf6057781e0623a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T04:34:01.442Z"
+    },
+    "rule-16235": {
+      "learning_id": "rule-16235",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16235,
+      "title": "Cast the NULL of unset columns in insert_many",
+      "source_url": "https://github.com/SeaQL/sea-orm",
+      "source_version": "677df56f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T04:34:12.934Z"
+    },
+    "candidate_directive-cast-the-null-of-unset-columns-in-insert_many": {
+      "item_id": "candidate_directive-cast-the-null-of-unset-columns-in-insert_many",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-95GB-cast-the-null-of-unset-columns-in-insert_many.md",
+      "title": "Cast the NULL of unset columns in insert_many",
+      "repository": "seaql-sea-orm-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9ab79a18778fad262a01e252562efec9fa8114401552ab644cdd26cee5a0586f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-28T04:34:22.812Z"
+    },
+    "candidate_directive-runtime-deepen-link-routing-badges-visibility-sso-and-download-proxy-bypas": {
+      "item_id": "candidate_directive-runtime-deepen-link-routing-badges-visibility-sso-and-download-proxy-bypas",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-92WK-runtime-deepen-link-routing-badges-visibility-sso-and-download-proxy-bypas.md",
+      "title": "runtime): deepen link routing, badges, visibility, SSO, and download proxy bypas",
+      "repository": "tw93-pake-learnings",
+      "source_version": "HEAD",
+      "content_hash": "819a39856c54c4828124698ee203b889c0d417ffe0035321e7624073796666f2",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T04:34:19.509Z"
     }
   },
   "ai-builder-brain": {
