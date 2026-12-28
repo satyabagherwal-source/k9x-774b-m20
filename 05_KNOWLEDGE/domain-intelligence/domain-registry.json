@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T10:45:08.305Z",
-  "total_records": 4932,
+  "last_updated": "2026-12-28T11:16:31.015Z",
+  "total_records": 4934,
   "domains": {
     "A": {
       "total": 62,
@@ -2716,7 +2716,7 @@
       ]
     },
     "H": {
-      "total": 1345,
+      "total": 1347,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4062,7 +4062,9 @@
         "domain_intelligence-technical-construction-intelligence-fission-fission-core-invariants",
         "domain_intelligence-technical-construction-intelligence-albert-weasker-niubigeo-core-invariants",
         "domain_intelligence-technical-construction-intelligence-albert-weasker-niubigeo-learnings-core-invar",
-        "DOM-H-04474233"
+        "DOM-H-04474233",
+        "domain_intelligence-technical-construction-intelligence-sheprd-labs-sheprd-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-sheprd-labs-sheprd-learnings-core-invariants"
       ]
     },
     "I": {
@@ -10702,8 +10704,8 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zvec-ai-zvec-grep-learnings-technical-construction-intelligence-zvec-ai-zvec-gre.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "c09bb2a5e7fa36dc1597079d8cf161866fadc5de4e7568d89ad020d9b0bb7f9a",
-      "created_at": "2026-12-28T07:17:49.026Z"
+      "content_hash": "98c48133dcca92afdf6f60fb17317275ffa60fc83582124c68ecaed7155e2017",
+      "created_at": "2026-12-28T11:16:28.012Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -86028,8 +86030,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "30f404a4a273c3443e2a972d88d771e9847b272380f8de1e46f1056e4ace2f08",
-      "created_at": "2026-12-28T10:02:34.012Z"
+      "content_hash": "5549f151a0b59aa6d796908fad9715b62c61e16571a0ffa8d7aeeb4f7f1af3c5",
+      "created_at": "2026-12-28T11:16:31.015Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",
@@ -89803,6 +89805,24 @@
       "repository": "xingkongliang-skills-manager-learnings",
       "content_hash": "5eed53e29e76b890def386957c1ca023ce045cd30a1145f770d7c63729f7403d",
       "created_at": "2026-12-28T10:44:58.305Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-sheprd-labs-sheprd-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-sheprd-labs-sheprd-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: sheprd-labs/sheprd Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-sheprd-labs-sheprd-technical-construction-intelligence-sheprd-labs-sheprd-core-i.md",
+      "repository": "sheprd-labs/sheprd",
+      "content_hash": "6e985be120d7f61dc008c01becf3a336fa7b1e29e996bcd42adf37d1a43fbdce",
+      "created_at": "2026-12-28T11:16:18.622Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-sheprd-labs-sheprd-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-sheprd-labs-sheprd-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: sheprd-labs-sheprd-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-sheprd-labs-sheprd-learnings-technical-construction-intelligence-sheprd-labs-she.md",
+      "repository": "sheprd-labs-sheprd-learnings",
+      "content_hash": "331464bd497757a51303039652ec508b3b89942235b4a7eb135aae2ebe6e1ca9",
+      "created_at": "2026-12-28T11:16:24.541Z"
     }
   }
 }

@@ -22409,3 +22409,4 @@ Every entry in this ledger must capture:
 | `learn-github-xingkongliang-skills-manager` | `https://github.com/xingkongliang/skills-manager` | `28c9f62e` | Multi-dimensional audit evidence | 2026-12-28T10:43:16.574Z |
 | `learn-dom-l-410bd70c` | `project://xingkongliang-skills-manager` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xingkongliang-skills-manager-learnings.md` | 2026-12-28T10:44:04.557Z |
 | `learn-dom-f-ed970c3f` | `project://xingkongliang-skills-manager` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xingkongliang-skills-manager-learnings.md` | 2026-12-28T10:44:56.382Z |
+| `learn-github-sheprd-labs-sheprd` | `https://github.com/sheprd-labs/sheprd` | `d9e6f1d9` | Multi-dimensional audit evidence | 2026-12-28T11:16:16.749Z |

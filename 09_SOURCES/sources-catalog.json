@@ -15583,10 +15583,10 @@
     "repository": "sheprd-labs/sheprd",
     "platform": "github",
     "sourceUrl": "https://github.com/sheprd-labs/sheprd",
-    "sourceVersion": "00bc2391",
+    "sourceVersion": "d9e6f1d9",
     "license": "Apache-2.0",
-    "contentHash": "39fc3af39985f0115194f4c17ff29011d0bb9368748df82f9fffc00e7a3be714",
-    "lastHarvestedAt": "2026-12-26T05:06:43.325Z",
+    "contentHash": "e40cef0d0491dc856a10f1671cb693dfd7b7263f7e00ad5c0dd58cf59d947b85",
+    "lastHarvestedAt": "2026-12-28T11:16:16.749Z",
     "learningId": "learn-github-sheprd-labs-sheprd"
   },
   "hf-zyphra-zonos3-small": {

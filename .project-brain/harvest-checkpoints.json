@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-28T10:43:16.588Z",
+  "last_updated": "2026-12-28T11:16:16.760Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -23586,14 +23586,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sheprd-labs-sheprd",
-      "content_hash": "39fc3af39985f0115194f4c17ff29011d0bb9368748df82f9fffc00e7a3be714",
-      "verified_at": "2026-12-26T05:06:43.339Z",
+      "content_hash": "e40cef0d0491dc856a10f1671cb693dfd7b7263f7e00ad5c0dd58cf59d947b85",
+      "verified_at": "2026-12-28T11:16:16.760Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T05:06:43.339Z"
+      "last_updated": "2026-12-28T11:16:16.760Z"
     },
     "Zyphra/ZONOS3-Small": {
       "repository": "Zyphra/ZONOS3-Small",

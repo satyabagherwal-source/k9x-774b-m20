@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T10:43:16.583Z",
-  "total_cycles_completed": 20986,
-  "total_learnings_persisted": 20986,
-  "total_rules_promoted": 17595,
+  "last_updated": "2026-12-28T11:16:16.757Z",
+  "total_cycles_completed": 20987,
+  "total_learnings_persisted": 20987,
+  "total_rules_promoted": 17598,
   "history": [
-    {
-      "timestamp": "2026-12-27T08:51:42.889Z",
-      "repository": "Venastine-Research/Xing4.0-29B-A4B-GGUF",
-      "learningId": "learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-27T08:51:58.256Z",
       "repository": "cilium/cilium",
@@ -1403,6 +1396,13 @@
       "repository": "xingkongliang/skills-manager",
       "learningId": "learn-github-xingkongliang-skills-manager",
       "promotedRulesCount": 2,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T11:16:16.757Z",
+      "repository": "sheprd-labs/sheprd",
+      "learningId": "learn-github-sheprd-labs-sheprd",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

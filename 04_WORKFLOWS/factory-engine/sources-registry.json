@@ -77,8 +77,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-28T10:43:21.906Z",
-    "lastVerified": "2026-12-28T10:43:21.906Z",
+    "lastChecked": "2026-12-28T11:16:22.278Z",
+    "lastVerified": "2026-12-28T11:16:22.278Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -219,9 +219,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-28T09:11:58.349Z",
+    "lastChecked": "2026-12-28T11:13:17.645Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-28T09:11:58.349Z"
+    "lastVerified": "2026-12-28T11:13:17.645Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -683,12 +683,12 @@
     "lastVerified": "2026-12-27T23:17:37.165Z"
   },
   "bee-san-ciphey": {
-    "name": "bee-san/Ciphey",
+    "name": "Ciphey",
     "officialUrl": "https://github.com/bee-san/Ciphey",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T02:00:35.342Z",
-    "lastVerified": "2026-12-28T02:00:35.342Z",
+    "lastChecked": "2026-12-28T11:13:12.413Z",
+    "lastVerified": "2026-12-28T11:13:12.413Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bee-san-ciphey",
@@ -697,7 +697,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "59b5a48f"
   },
   "weaviate-weaviate": {
     "name": "weaviate",
@@ -2533,9 +2534,9 @@
   "liyupi-yu-ai-agent": {
     "name": "yu-ai-agent",
     "officialUrl": "https://github.com/liyupi/yu-ai-agent",
-    "lastChecked": "2026-12-26T21:20:46.364Z",
+    "lastChecked": "2026-12-28T11:13:14.900Z",
     "revisionIdentifier": "8b08b4bd",
-    "lastVerified": "2026-12-26T21:20:46.364Z"
+    "lastVerified": "2026-12-28T11:13:14.900Z"
   },
   "orange-opensource-hurl": {
     "name": "Orange-OpenSource/hurl",
@@ -3176,9 +3177,9 @@
   "alibaba-sentinel-golang": {
     "name": "sentinel-golang",
     "officialUrl": "https://github.com/alibaba/sentinel-golang",
-    "lastChecked": "2026-12-27T00:37:13.610Z",
+    "lastChecked": "2026-12-28T11:13:09.925Z",
     "revisionIdentifier": "f7a7f957",
-    "lastVerified": "2026-12-27T00:37:13.610Z"
+    "lastVerified": "2026-12-28T11:13:09.925Z"
   },
   "supervc-stack-vectorchord": {
     "name": "VectorChord",
@@ -8399,5 +8400,36 @@
     "lastChecked": "2026-12-28T10:38:21.021Z",
     "revisionIdentifier": "39c6fd17",
     "lastVerified": "2026-12-28T10:38:21.021Z"
+  },
+  "sheprd-labs-sheprd": {
+    "name": "sheprd-labs/sheprd",
+    "officialUrl": "https://github.com/sheprd-labs/sheprd",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-28T11:13:07.171Z",
+    "lastVerified": "2026-12-28T11:13:07.171Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-sheprd-labs-sheprd",
+    "contentHash": "e40cef0d0491dc856a10f1671cb693dfd7b7263f7e00ad5c0dd58cf59d947b85",
+    "promotedRulesCount": 3,
+    "recentFixesCount": 11,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "serpapi-google-search-results-ruby": {
+    "name": "google-search-results-ruby",
+    "officialUrl": "https://github.com/serpapi/google-search-results-ruby",
+    "lastChecked": "2026-12-28T11:13:04.924Z",
+    "revisionIdentifier": "11326ef3",
+    "lastVerified": "2026-12-28T11:13:04.924Z"
+  },
+  "vanniktech-gradle-maven-publish-plugin": {
+    "name": "gradle-maven-publish-plugin",
+    "officialUrl": "https://github.com/vanniktech/gradle-maven-publish-plugin",
+    "lastChecked": "2026-12-28T11:13:07.438Z",
+    "revisionIdentifier": "e942de48",
+    "lastVerified": "2026-12-28T11:13:07.438Z"
   }
 }

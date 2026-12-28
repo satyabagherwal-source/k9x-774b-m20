@@ -1300449,3 +1300449,348 @@ Property-based simulation:
 3. Assert that `evaluate_event_paths` returns `MuteVerdict::SelfWrite` for internal paths, returns `MuteVerdict::Foreign` for external paths, and transitions to `MuteVerdict::Live` when `Instant` exceeds `deadline_ms`.
 
 ---
+
+
+---
+
+## 16271. Bounded Nonce Probing for Crash-Resilient Unix Domain Socket Directories (Harvested from sheprd-labs/sheprd)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Bounded Nonce Probing for Crash-Resilient Unix Domain Socket Directories",
+  "source": "sheprd-labs/sheprd",
+  "source_url": "https://github.com/sheprd-labs/sheprd",
+  "source_version": "d9e6f1d9",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-28T11:16:13.504Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-sheprd-labs-sheprd",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [sheprd-labs/sheprd](https://github.com/sheprd-labs/sheprd) (Revision: `d9e6f1d9`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When generating filesystem paths for IPC control sockets, named pipes, or transient lock directories keyed to Process IDs (PID), code **MUST NOT** assume that a matching PID implies an active, healthy master process, and **MUST NOT** reuse an existing directory unverified. Instead, the runtime **MUST** implement an atomic directory creation call (`DirBuilder::new().mode(0o700).create(...)` / `O_CREAT | O_EXCL`) within a bounded retry loop incrementing a monotonic counter (`MAX_TAKEN = 256`), skipping orphaned paths left by abnormal terminations.
+
+**WHY**:
+Modern operating systems, container runtimes, and CI runners aggressively recycle PIDs. If a previous process is killed (`SIGKILL`, kernel OOM, or power fault), it leaves its control socket directory intact on `/tmp`. When a newly spawned process inherits that exact PID, an unchecked path creation fails with `EEXIST`. If the software attempts to reuse the existing directory, it risks socket hijacking or protocol desynchronization. If it immediately fails, all downstream commands fall back to unmultiplexed connections, triggering connection pool exhaustion and rate limits.
+
+**WHEN TO APPLY**:
+Any daemon, CLI tool, or desktop application managing Unix Domain Socket control paths, SSH multiplexing (`ControlMaster`), local IPC fifos, or IPC lock files.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+use std::{
+    fs::DirBuilder,
+    io,
+    os::unix::fs::DirBuilderExt,
+    path::{Path, PathBuf},
+    sync::atomic::{AtomicU64, Ordering},
+};
+
+const MAX_TAKEN: usize = 256;
+
+pub struct ControlDir(PathBuf);
+
+impl ControlDir {
+    pub fn create_in(temp: &Path, prefix: &str) -> io::Result<Self> {
+        static NEXT: AtomicU64 = AtomicU64::new(1);
+        let mut tries = 0;
+        loop {
+            let name = format!(
+                "{prefix}-{}-{}",
+                std::process::id(),
+                NEXT.fetch_add(1, Ordering::Relaxed)
+            );
+            let path = temp.join(name);
+            
+            // Atomic creation with owner-only (0700) permissions:
+            // Fails with AlreadyExists if another process or a previous crashed
+            // instance with the same PID left this directory behind.
+            match DirBuilder::new().mode(0o700).create(&path) {
+                Ok(()) => return Ok(Self(path)),
+                Err(err) if err.kind() == io::ErrorKind::AlreadyExists && tries < MAX_TAKEN => {
+                    tries += 1;
+                }
+                Err(err) => return Err(err),
+            }
+        }
+    }
+
+    pub fn path(&self) -> &Path {
+        &self.0
+    }
+}
+
+impl Drop for ControlDir {
+    fn drop(&mut self) {
+        let _ = std::fs::remove_dir_all(&self.0);
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// ANTI-PATTERN: NEVER blindly create or reuse a PID-based socket directory.
+pub fn create_unsafe(prefix: &str) -> PathBuf {
+    let path = std::env::temp_dir().join(format!("{prefix}-{}", std::process::id()));
+    if path.exists() {
+        // HAZARD: Reusing stale directory left by dead process or foreign user
+        return path; 
+    }
+    std::fs::create_dir(&path).unwrap(); // PANIC or crashes on PID reuse!
+    path
+}
+```
+
+**VERIFICATION METHOD**:
+Automated integration test using a virtual temporary directory that pre-populates dummy directories matching the current process ID and consecutive counter numbers (`stem-number`), verifying that the factory skips existing directories without deleting them, finds the first unused slot within `MAX_TAKEN`, and cleans up only its own directory on `drop`.
+
+---
+
+
+---
+
+## 16272. Multi-Tenant Fully Qualified Grouping Keys for Automated Update Digests (Harvested from sheprd-labs/sheprd)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Multi-Tenant Fully Qualified Grouping Keys for Automated Update Digests",
+  "source": "sheprd-labs/sheprd",
+  "source_url": "https://github.com/sheprd-labs/sheprd",
+  "source_version": "d9e6f1d9",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-28T11:16:14.566Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-sheprd-labs-sheprd",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [sheprd-labs/sheprd](https://github.com/sheprd-labs/sheprd) (Revision: `d9e6f1d9`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When folding, collapsing, or deduplicating continuous automated stream items (e.g., CI test runners, pull request status checks, health monitors) across projects or repositories, the collapsing discriminator key **MUST NOT** rely on naked entities or local identifiers (such as `#7` or `build-123`). The aggregation key **MUST** be fully qualified by tenant and repository namespace (e.g., `acme/app#7`), falling back to the raw subject only when namespace data is provably absent.
+
+**WHY**:
+In multi-repository and multi-agent systems, agents simultaneously monitor different repositories (e.g., frontend and backend microservices) that share overlapping monotonic pull request numbers (`#7`). Folding digests purely on subject strings leads to cross-repository state collision, where checks passing on `other/lib#7` overwrite and hide failing checks or active tasks on `acme/app#7`.
+
+**WHEN TO APPLY**:
+Event feed aggregators, chat timeline reducers, notification engines, and mobile push aggregators aggregating events across multiple workspaces or VCS repositories.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+#[derive(Clone, Debug, serde::Deserialize, serde::Serialize, PartialEq, Eq)]
+pub struct Passing {
+    /// Human-readable subject for UI display (e.g., "#7")
+    pub subject: String,
+    /// Fully qualified repository identifier (e.g., "acme/app#7")
+    #[serde(default)]
+    pub about: String,
+    pub count: usize,
+}
+
+impl Passing {
+    /// Canonical deduplication key ensuring cross-repo isolation
+    pub fn aggregation_key(&self) -> &str {
+        if self.about.is_empty() {
+            &self.subject
+        } else {
+            &self.about
+        }
+    }
+}
+
+pub fn fold_passing_runs(mut runs: Vec<Passing>) -> Vec<Passing> {
+    let mut grouped: std::collections::BTreeMap<String, Passing> = std::collections::BTreeMap::new();
+    for item in runs {
+        let key = item.aggregation_key().to_string();
+        grouped.entry(key)
+            .and_modify(|existing| existing.count += item.count)
+            .or_insert(item);
+    }
+    grouped.into_values().collect()
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```kotlin
+// ANTI-PATTERN: Grouping runs by naked UI label
+if (run.subject == nextPassing.subject) {
+    // BUG: Both acme/app#7 and other/lib#7 match and fold together,
+    // corrupting independent repository build telemetry!
+    run.count += nextPassing.count
+}
+```
+
+**VERIFICATION METHOD**:
+Property-based or unit test providing two identical PR numbers across two different repo namespaces (`acme/app#7` and `other/lib#7`) asserting that the aggregation engine produces two distinct summary lines instead of one collapsed line.
+
+---
+
+
+---
+
+## 16273. Non-Destructive Folding Invariant for Rich Agent Artifacts (Harvested from sheprd-labs/sheprd)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Non-Destructive Folding Invariant for Rich Agent Artifacts",
+  "source": "sheprd-labs/sheprd",
+  "source_url": "https://github.com/sheprd-labs/sheprd",
+  "source_version": "d9e6f1d9",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-28T11:16:15.579Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-sheprd-labs-sheprd",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [sheprd-labs/sheprd](https://github.com/sheprd-labs/sheprd) (Revision: `d9e6f1d9`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Any automated conversation turn-folding or message-collapsing engine **MUST NOT** fold or conceal turns containing interactive cards, file mutations (`Edit`, `Delete`, `Move`), visual diffs (`ToolContent::Diff`), or inline media (`ToolContent::Image`, fenced code blocks ` ``` `, `~~~`, or standalone links `[...]`). Automatic folding **MUST** be restricted strictly to pure informational notices that produce zero UI mutations or side-effects.
+
+**WHY**:
+Collapsing turns into an aggregated summary row ("3 checks passed") removes the child turns from the active DOM/render tree. If an agent executes a tool that deletes a file, produces a diff, outputs an image screenshot, or generates an interactive action button within what otherwise looks like an automated run, folding renders critical security-sensitive code changes and reviewable media invisible to the engineer.
+
+**WHEN TO APPLY**:
+AI agent chat interfaces, conversational IDE panes, audit logs, and workflow run trees.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+#[derive(Debug, PartialEq, Eq)]
+pub enum ToolKind {
+    Read,
+    Edit,
+    Delete,
+    Move,
+    Execute,
+}
+
+pub enum ToolContent {
+    Text(String),
+    Diff { path: String, patch: String },
+    Image { mime_type: String, data: Vec<u8> },
+}
+
+pub struct ToolInvocation {
+    pub kind: ToolKind,
+    pub content: Vec<ToolContent>,
+}
+
+pub fn is_foldable_plain_turn(entries: &[Entry]) -> bool {
+    entries.iter().all(|entry| match &entry.kind {
+        EntryKind::User | EntryKind::Thought => true,
+        EntryKind::Notice | EntryKind::Image | EntryKind::Handoff => false,
+        EntryKind::Agent { text } => !draws_more(text),
+        EntryKind::Turn(summary) => summary.end == TurnEnd::Done && summary.patch.is_none(),
+        EntryKind::Tool(tool) => {
+            // Invariant: Modifying filesystem or displaying artifacts is never plain
+            !matches!(tool.kind, ToolKind::Edit | ToolKind::Delete | ToolKind::Move)
+                && !tool.content.iter().any(|c| matches!(c, ToolContent::Diff { .. } | ToolContent::Image { .. }))
+        }
+    })
+}
+
+fn draws_more(text: &str) -> bool {
+    ["```", "~~~", "!["].iter().any(|needle| text.contains(needle))
+        || text.lines().map(str::trim).any(|line| {
+            (line.starts_with("::") && !line.starts_with("::next "))
+                || (line.starts_with('[') && line.ends_with(')'))
+        })
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// ANTI-PATTERN: Classifying turns as plain based solely on tool execution exit code
+fn is_plain_bad(tool: &ToolInvocation) -> bool {
+    // HAZARD: ToolKind::Delete or Image generation returns status 0 (Success),
+    // causing destructive file operations or visual proofs to be hidden from user!
+    tool.status == 0 
+}
+```
+
+**VERIFICATION METHOD**:
+Automated regression test feeding a sequence of automated updates containing embedded `ToolKind::Delete`, `ToolKind::Move`, and `ToolContent::Image` payloads, asserting that `updates.hides(entry_id)` evaluates to `false`.
+
+---

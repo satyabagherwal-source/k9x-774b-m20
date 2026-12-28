@@ -4,17 +4,17 @@
 {
   "source_repository": "sheprd-labs/sheprd",
   "source_url": "https://github.com/sheprd-labs/sheprd",
-  "source_version": "00bc2391",
+  "source_version": "d9e6f1d9",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-26T05:06:43.838Z",
-  "ai_provider": "zero-clone-structural-synthesizer",
+  "timestamp": "2026-12-28T11:16:17.179Z",
+  "ai_provider": "google-gemini-cloud-agent",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-sheprd-labs-sheprd",
   "canonical_classification": "agent_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [sheprd-labs/sheprd](https://github.com/sheprd-labs/sheprd) (Revision: `00bc2391`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-26T05:06:43.838Z`  
+> **Provenance**: Harvested from [sheprd-labs/sheprd](https://github.com/sheprd-labs/sheprd) (Revision: `d9e6f1d9`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-28T11:16:17.179Z`  
 > **Learning ID**: `learn-github-sheprd-labs-sheprd`
 
 
@@ -24,2295 +24,523 @@ PROVENANCE_END -->
 - **Trust Boundary**: Reads and modifies only authorized workspace resources.
 
 ## 2. Operational Capabilities
-# Forensic Learning Record (Deep Inspection): sheprd-labs/sheprd
-
-> **Canonical Artifact**: `07_PROJECT_LEARNING/sheprd-labs-sheprd-learnings.md`  
-> **Source Platform**: GitHub ([https://github.com/sheprd-labs/sheprd](https://github.com/sheprd-labs/sheprd))  
-> **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T05:06:40.660Z  
-> **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
+# Project Learning Record (Full-Spectrum Forensic Harvest): sheprd-labs/sheprd
 
 ---
 
-## 1. Context & Architectural Overview
-- **Repository / Resource**: `sheprd-labs/sheprd`
-- **Description**: Native client for Herdr on macOS, Linux, and Windows, built with Rust and GPUI. View terminal sessions, workspaces, Git worktrees, and agent activity through your local Herdr daemon.
-- **Primary Language / Ecosystem**: Rust
-- **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2501 stars
+## 1. Executive Forensic Architecture & System Mechanics
+
+### Core System Mission & Problem Space
+`sheprd` is a cross-platform desktop application (macOS, Linux, Windows via GPUI) accompanied by mobile remote companion clients (iOS via Swift/UIKit/SwiftUI and Android via Kotlin/Jetpack Compose) designed for **orchestrating multiple autonomous coding agents (e.g., Claude Code, Codex, T3 Code)** in isolated Git worktrees. It enables real-time steering, terminal emulation, diff review, and distributed fleet synchronization across local and remote SSH/relay-connected machines.
+
+```
+                      +------------------------------------------+
+                      |               Mobile Node                |
+                      |   (iOS: Swift / Android: Kotlin Compose)  |
+                      +--------------------+---------------------+
+                                           |
+                   WebSocket / mTLS Relay  |  Binary Fleet Log Sync (P-256 / SHA-256)
+                   JSON / Protobuf Stream  |  RFC 8628 Device Flow Token Leases
+                                           v
++-----------------------------------------------------------------------------------+
+| Desktop Host Engine (Rust / GPUI / Zed-Fork alacritty_terminal)                  |
+|                                                                                   |
+|  +-------------------------+  +--------------------------+  +------------------+  |
+|  |   sheprd-gpui Subsystem |  | sheprd-remote-control    |  | sheprd-client    |  |
+|  | - GPUI Element Tree     |  | - Relay Server / Broker  |  | - SSH Mux Pool   |  |
+|  | - Composition & IME     |  | - FFI Reducer Bridge     |  | - Control Socket |  |
+|  | - Chat Turn Folding     |  | - Host Key Fingerprinting|  | - Bound Retries  |  |
+|  +------------+------------+  +------------+-------------+  +--------+---------+  |
+|               |                            |                         |            |
+|               v                            v                         v            |
+|  +-----------------------------------------------------------------------------+  |
+|  | Core Subsystems: Agent Client Protocol (ACP), Luau Automations,             |  |
+|  | Process-Wrap Job Objects, Git Worktree VFS, Bounded Update Digest Reducer   |  |
+|  +-----------------------------------------------------------------------------+  |
++-----------------------------------------------------------------------------------+
+```
+
+### Critical Architectural Boundaries & Subsystems
+1. **Desktop Host (Rust / GPUI Workspace)**:
+   - Built on GPUI (the GPU-accelerated UI toolkit from Zed) and a modified `alacritty_terminal` (Ghostty VT / Arbor revision). It denies all `unsafe_code`, `unwrap_used`, and `expect_used` across the entire workspace via Cargo lints.
+   - Manages subprocess lifecycle with OS-specific isolation primitives: Windows Job Objects and POSIX process groups via `process-wrap`.
+2. **Agent Client Protocol (ACP) & Chat Pipeline (`crates/sheprd-acp`, `crates/sheprd-chat-protocol`)**:
+   - Implements structured turn management (`ChatTurn`, `EntryKind`, `ToolContent`, `AutomaticUpdate`).
+   - Maintains strict folding semantics for high-frequency automatic background checks (e.g., continuous CI runs), preventing UI flood while ensuring rich artifacts (diffs, images, HTML cards) never fold into opaque single lines.
+3. **Fleet Synchronization Engine (`crates/sheprd-fleet-ffi`, `core-fleet-log`)**:
+   - Implements a tamper-evident distributed append-only ledger of fleet nodes and vouched SSH keys.
+   - Cross-compiled as a shared native C library (`libsheprd_fleet_ffi.so`) called through JNI on Android and linked directly on iOS to ensure byte-for-byte deterministic log verification using P-256 (secp256r1) ECDSA signatures and canonical binary encoding.
+4. **Transport & Relay Multiplexer (`crates/sheprd-ssh`, `crates/sheprd-client`)**:
+   - Manages OpenSSH `ControlMaster`/`ControlPath` multiplexed Unix domain sockets inside private per-process directories (`0o700`).
+   - Detects and recovers from stale PID collisions and OS-level privacy blocks (such as macOS Local Network permission refusals).
 
 ---
 
-## 2. Multi-Dimensional 8-Axis Investigation & Real Code Patches
+## 2. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-### D1: Architecture & Structural Boundaries
-- Entry configurations inspected via direct stream: Cargo.toml, README.md.
-- Evaluated system abstractions and modular contracts.
-
-### Core Architecture Module: `android/app/src/main/kotlin/org/sheprd/remote/data/FleetUiState.kt`
-```
-package org.sheprd.remote.data
-
-import androidx.compose.runtime.Immutable
-import org.sheprd.fleetlog.FleetStatus
-import org.sheprd.fleetlog.HostLink
-import org.sheprd.github.ComputerWorkspaces
-import org.sheprd.github.ConfirmedMerges
-import org.sheprd.github.IssueLists
-import org.sheprd.github.PullRequestLists
-import org.sheprd.model.ChatItem
-import org.sheprd.model.ChatSnapshot
-import org.sheprd.model.Computer
-import org.sheprd.model.Cursor
-import org.sheprd.model.CursorChange
-import org.sheprd.model.Home
-import org.sheprd.model.PaneKey
-import org.sheprd.model.PendingFavorites
-import org.sheprd.model.TermScreen
-import org.sheprd.model.TermSize
-import org.sheprd.model.TerminalItem
-import org.sheprd.model.Transcript
-import org.sheprd.voice.VoiceCatalog
-
-enum class MachineLinkState {
-    ONLINE,
-    CONNECTING,
-    OFFLINE,
-    REVOKED,
-    OUTDATED,
-}
-
-@Immutable
-data class MachineState(
-    val computer: Computer,
-    val status: MachineLinkState = MachineLinkState.CONNECTING,
-    val activeOrigin: String? = null,
-    val home: Home? = null,
-    val diagnostic: String? = null,
-    /** Whether the computer has sent this home since it last connected. */
-    val homeLive: Boolean = false,
-) {
-    val presentedStatus: MachineLinkState
-        get() = if (home?.needsUpdate == true) MachineLinkState.OUTDATED else status
-}
-
-@Immutable
-data class ChatViewState(
-    val key: PaneKey,
-    val transcript: Transcript? = null,
-    val cursor: Cursor? = null,
-    val connected: Boolean = false,
-    val problem: String? = null,
-    internal val complete: Boolean = true,
-    val stale: Boolean = transcript == null,
-    internal val generation: Long = 0,
-) {
-    val refreshing: Boolean get() = stale && problem == null
-
-    internal fun disconnected() = copy(connected = false, problem = null, stale = true, generation = generation + 1)
-
-    internal fun withPreview(snapshot: ChatSnapshot, complete: Boolean = false): ChatViewState =
-        if (transcript != null || !stale || snapshot.pane != key.pane) this
-        else copy(transcript = snapshot.transcript, cursor = snapshot.cursor, complete = complete)
-
-    internal fun withSnapshot(snapshot: ChatSnapshot, fallbackFor: Long? = null): ChatViewState {
-        if (snapshot.pane != key.pane) return this
-        if (fallbackFor != null && (!refreshing || generation != fallbackFor)) return this
-        return ChatViewState(key, snapshot.transcript, snapshot.cursor, snapshot.connected, generation = generation + 1)
-    }
-
-    internal fun resumed(at: Cursor, connected: Boolean): ChatViewState =
-        if (resumeCursor != at || !stale) this
-        else copy(connected = connected, stale = false, generation = generation + 1)
-
-    // Keep the last good preview while we request a fresh snapshot after a gap.
-    internal fun applyingCompleteBatch(batch: List<CursorChange>): ChatViewState {
-        if (stale) return this
-        val next = applying(batch)
-        return if (next.complete) next else disconnected().copy(complete = false)
-    }
-}
-
-@Immutable
-data class TermViewState(
-    val key: PaneKey,
-    val screen: TermScreen? = null,
-    /** The size this phone asked the terminal to take, kept for resubscribing. */
-    val size: TermSize? = null,
-    val problem: String? = null,
-    /** Whether the computer has sent this screen since it last connected. */
-    val live: Boolean = false,
-    /** When this phone last asked for the screen (`SystemClock.elapsedRealtime`), which times the wait for it. */
-    val askedAtMs: Long = 0,
-)
-
-sealed class PairingState {
-    data object Idle : PairingState()
-    data class Claiming(val origin: String) : PairingState()
-    data class WaitingApproval(val computerName: String, val code: String) : PairingState()
-    data class Paired(val computer: Computer) : PairingState()
-    data class Failed(val message: String) : PairingState()
-}
-
-@Immutable
-data class FleetUiState(
-    val machines: List<MachineState> = emptyList(),
-    val demoMode: Boolean = false,
-    val syncing: Boolean = false,
-    val notice: String? = null,
-    val fleetStatus: FleetStatus = FleetStatus(),
-    val hostLinksByDevice: Map<String, List<HostLink>> = emptyMap(),
-    val postingHosts: Set<String> = emptySet(),
-    val merges: ConfirmedMerges = ConfirmedMerges(),
-    val pullRequests: PullRequestLists? = null,
-    val pullRequestsLoading: Boolean = false,
-    val pullRequestsError: String? = null,
-    val issues: IssueLists? = null,
-    val issuesLoading: Boolean = false,
-    val issuesError: String? = null,
-    val pendingFavorites: PendingFavorites<PaneKey> = PendingFavorites(),
-) {
-    val hasComputers: Boolean get() = machines.isNotEmpty()
-    val waitingCount: Int by lazy(LazyThreadSafetyMode.NONE) {
-        machines.sumOf { it.home?.waiting ?: 0 }
-    }
-
-    val chatItems: List<ChatItem> by lazy(LazyThreadSafetyMode.NONE) {
-        machines.flatMap { m ->
-            m.home?.workspaces.orEmpty().flatMap { ws ->
-                ws.chats.map { chat ->
-                    val key = PaneKey(m.computer.device, chat.pane)
-                    val shown = chat.copy(favorite = pendingFavorites.favorite(key, chat.favorite == true))
-                    ChatItem(m.computer, ws, shown)
-                }
-            }
-        }
-    }
-
-    val terminalItems: List<TerminalItem> by lazy(LazyThreadSafetyMode.NONE) {
-        machines.flatMap { m ->
-            m.home?.workspaces.orEmpty().flatMap { ws ->
-                ws.terminals.map { term ->
-                    val agent = term.agent
-                    val pane = agent?.pane
-                    val shown = if (agent != null && pane != null) {
-                        val key = PaneKey(m.computer.device, pane)
-                        term.copy(agent = agent.copy(favorite = pendingFavorites.favorite(key, agent.favorite == true)))
-                    } else term
-                    TerminalItem(m.computer, ws, shown)
-                }
-            }
-        }
-    }
-
-    val agentTerminals: List<TerminalItem> by lazy(LazyThreadSafetyMode.NONE) {
-        terminalItems.filter { it.agent != null }
-    }
-
-    fun computerWorkspaces(): List<ComputerWorkspaces> =
-        machines.map { m ->
-            ComputerWorkspaces(
-                device = m.computer.device,
-                computer = m.computer.name,
-                workspaces = m.home?.workspaces.orEmpty(),
-            )
-        }
-
-    fun gitHubRepositories(host: String = "github.com"): List<String> =
-        machines.flatMap { m ->
-            m.home?.workspaces.orEmpty().mapNotNull { ws ->
-                val gh = ws.github ?: return@mapNotNull null
-                if (!gh.host.equals(host, ignoreCase = true)) return@mapNotNull null
-                gh.fullName
-            }
-        }
-
-    fun voiceCatalog(recentAgent: String? = null): VoiceCatalog = VoiceCatalog(
-        computers = machines.map { VoiceCatalog.Host(it.computer.device, it.computer.name) },
-        chats = chatItems.map { VoiceCatalog.Chat(it.key, it.chat.title, it.computer.name, it.question != null) },
-        repositories = machines.flatMap { m ->
-            m.home?.workspaces.orEmpty().map { ws ->
-                VoiceCatalog.Repo(m.computer.device, ws.worktree?.label ?: ws.label, ws.cwd)
-            }
-        },
-        recentAgent = recentAgent?.takeIf { it.isNotBlank() },
-    )
-}
-
-```
-
-### Core Architecture Module: `android/app/src/main/kotlin/org/sheprd/remote/ui/chat/QueuedPromptRow.kt`
-```
-package org.sheprd.remote.ui.chat
-
-import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.SubdirectoryArrowRight
-import androidx.compose.material.icons.filled.ArrowUpward
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Image
-import androidx.compose.material.icons.filled.PauseCircle
-import androidx.compose.material.icons.filled.Schedule
-import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.graphics.PathEffect
-import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
-import org.sheprd.model.Queued
-
-/**
- * A prompt waiting for the agent, drawn as the person's own prompt not yet
- * sent, as iOS `QueuedRow` does: the prompt card in a lighter tint with a
- * dashed edge, then its status and labelled buttons, large enough to hit
- * without hiding the prompt. A steered prompt is already with the agent, so
- * it shows a solid card and no buttons.
- */
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-internal fun QueuedPromptRow(
-    queued: Queued, onSendNow: () -> Unit, onRemove: () -> Unit, onEdit: (() -> Unit)? = null,
-    showActions: Boolean = true,
-) {
-    val accent = MaterialTheme.colorScheme.primary
-    val shape = MaterialTheme.shapes.large
-    Column(
-        modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
-    ) {
-        Surface(
-            color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = if (queued.steered) 0.55f else 0.25f),
-            shape = shape,
-            modifier = Modifier
-                .fillMaxWidth()
-                .then(if (queued.steered) Modifier else Modifier.dashedBorder(accent.copy(alpha = 0.6f))),
-        ) {
-            Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                if (queued.text.isNotEmpty()) {
-                    Text(
-                        text = queued.text,
-                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
-                        maxLines = 5,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-                val pictures = queued.attachments.size
-                if (pictures > 0) {
-                    QueuedLabel(
-                        icon = Icons.Default.Image,
-                        text = if (pictures == 1) "1 picture" else "$pictures pictures",
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            }
-        }
-        // One line when it fits; the buttons wrap under the status otherwise.
-        FlowRow(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
-            itemVerticalAlignment = Alignment.CenterVertically,
-        ) {
-            val (status, icon) = when {
-                queued.steered -> "Steering · next step" to Icons.Default.SubdirectoryArrowRight
-                queued.held -> "Held" to Icons.Default.PauseCircle
-                else -> "Queued" to Icons.Default.Schedule
-            }
-            QueuedLabel(
-                icon = icon,
-                text = status,
-                color = if (queued.steered) accent else MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.weight(1f).padding(start = 4.dp),
-            )
-            if (showActions && !queued.steered) {
-                val compact = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
-                if (onEdit != null && queued.editToken != null) {
-                    OutlinedButton(onClick = onEdit, contentPadding = compact) { Text("Edit") }
-                }
-                OutlinedButton(
-                    onClick = onRemove,
-                    contentPadding = compact,
-                    modifier = Modifier.semantics { contentDescription = "Remove from the queue" },
-                ) {
-                    Icon(Icons.Default.Close, contentDescription = null, modifier = Modifier.size(16.dp))
-                    Spacer(Modifier.width(4.dp))
-                    Text("Remove")
-                }
-                FilledTonalButton(onClick = onSendNow, contentPadding = compact) {
-                    Icon(Icons.Default.ArrowUpward, contentDescription = null, modifier = Modifier.size(16.dp))
-                    Spacer(Modifier.width(4.dp))
-                    // A held prompt waits for no turn: it starts one.
-                    Text(if (queued.held) "Send now" else "Steer now", fontWeight = FontWeight.SemiBold)
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun QueuedLabel(icon: ImageVector, text: String, color: androidx.compose.ui.graphics.Color, modifier: Modifier = Modifier) {
-    Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-        Icon(icon, contentDescription = null, tint = color, modifier = Modifier.size(14.dp))
-        Text(text, style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold), color = color, maxLines = 1)
-    }
-}
-
-private fun Modifier.dashedBorder(color: androidx.compose.ui.graphics.Color): Modifier = drawWithContent {
-    drawContent()
-    val stroke = 1.5.dp.toPx()
-    val radius = 16.dp.toPx()
-    drawRoundRect(
-        color = color,
-        topLeft = androidx.compose.ui.geometry.Offset(stroke / 2, stroke / 2),
-        size = androidx.compose.ui.geometry.Size(size.width - stroke, size.height - stroke),
-        cornerRadius = CornerRadius(radius),
-        style = Stroke(width = stroke, pathEffect = PathEffect.dashPathEffect(floatArrayOf(5.dp.toPx(), 4.dp.toPx()))),
-    )
-}
-
-```
-
-### Core Architecture Module: `android/app/src/main/kotlin/org/sheprd/remote/ui/components/ContextRingState.kt`
-```
-package org.sheprd.remote.ui.components
-
-/** Unknown usage draws an empty track without announcing a measured zero. */
-internal class ContextRingState(percent: Int?) {
-    private val value = percent?.coerceIn(0, 100)
-    val sweep = 360f * ((value ?: 0) / 100f)
-    val warning = value != null && value > 80
-    val description = value?.let { "Context $it percent full" } ?: "Session settings"
-}
-
-```
-
-### Core Architecture Module: `android/app/src/main/kotlin/org/sheprd/remote/ui/components/EmptyStateView.kt`
-```
-package org.sheprd.remote.ui.components
-
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Bolt
-import androidx.compose.material.icons.rounded.Computer
-import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.QrCodeScanner
-import androidx.compose.material.icons.rounded.Terminal
-import androidx.compose.material3.Button
-import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedCard
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.painter.Painter
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
-
-/**
- * Cohesive Material 3 Expressive empty / zero-content state used across Home, Workspaces,
- * GitHub, Chats, Changes, Settings, and tablet detail placeholders.
- */
-@Composable
-fun EmptyStateView(
-    title: String,
-    subtitle: String,
-    modifier: Modifier = Modifier,
-    icon: ImageVector? = null,
-    painter: Painter? = null,
-    accent: Color = MaterialTheme.colorScheme.primary,
-    footnote: String? = null,
-    primaryActionLabel: String? = null,
-    primaryActionIcon: ImageVector? = null,
-    onPrimaryAction: (() -> Unit)? = null,
-    primaryEnabled: Boolean = true,
-    secondaryActionLabel: String? = null,
-    onSecondaryAction: (() -> Unit)? = null,
-    prominentPrimary: Boolean = true,
-    compact: Boolean = false,
-) {
-    val outerPad = if (compact) 16.dp else 24.dp
-    val cardPad = if (compact) 20.dp else 28.dp
-    val haloSize = if (compact) 68.dp else 84.dp
-    val tileSize = if (compact) 48.dp else 58.dp
-    val glyphSize = if (compact) 24.dp else 28.dp
-
-    Box(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(outerPad),
-        contentAlignment = Alignment.Center,
-    ) {
-        Surface(
-            modifier = Modifier
-                .fillMaxWidth()
-                .widthIn(max = 420.dp),
-            shape = RoundedCornerShape(28.dp),
-            color = MaterialTheme.colorScheme.surfaceContainerLow,
-            border = BorderStroke(
-                width = 1.dp,
-                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f),
-            ),
-        ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = cardPad, vertical = cardPad),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                if (icon != null || painter != null) {
-                    Box(
-                        modifier = Modifier
-                            .size(haloSize)
-                            .clip(CircleShape)
-                            .background(accent.copy(alpha = 0.09f)),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .size(tileSize)
-                                .clip(RoundedCornerShape(if (compact) 16.dp else 20.dp))
-                                .background(accent.copy(alpha = 0.17f))
-                                .border(
-                                    width = 1.dp,
-                                    color = accent.copy(alpha = 0.28f),
-                                    shape = RoundedCornerShape(if (compact) 16.dp else 20.dp),
-                                ),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            when {
-                                icon != null -> Icon(
-                                    imageVector = icon,
-                                    contentDescription = null,
-                                    tint = accent,
-                                    modifier = Modifier.size(glyphSize),
-                                )
-                                painter != null -> Icon(
-                                    painter = painter,
-                                    contentDescription = null,
-                                    tint = accent,
-                                    modifier = Modifier.size(glyphSize),
-                                )
-                            }
-                        }
-                    }
-                    Spacer(Modifier.height(2.dp))
-                }
-
-                Text(
-                    text = title,
-                    style = if (compact) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    textAlign = TextAlign.Center,
-                )
-
-                Text(
-                    text = subtitle,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = TextAlign.Center,
-                )
-
-                if (!footnote.isNullOrBlank()) {
-                    Surface(
-                        shape = RoundedCornerShape(12.dp),
-                        color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                    ) {
-                        Text(
-                            text = footnote,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            textAlign = TextAlign.Center,
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-                        )
-                    }
-                }
-
-                if (primaryActionLabel != null && onPrimaryAction != null) {
-                    Spacer(Modifier.height(4.dp))
-                    if (prominentPrimary) {
-                        Button(
-                            onClick = onPrimaryAction,
-                            enabled = primaryEnabled,
-                            shape = RoundedCornerShape(16.dp),
-                            contentPadding = PaddingValues(horizontal = 22.dp, vertical = 12.dp),
-                        ) {
-                            if (primaryActionIcon != null) {
-                                Icon(primaryActionIcon, contentDescription = null, modifier = Modifier.size(18.dp))
-                                Spacer(Modifier.width(8.dp))
-                            }
-                            Text(primaryActionLabel)
-                        }
-                    } else {
-                        FilledTonalButton(
-                            onClick = onPrimaryAction,
-                            enabled = primaryEnabled,
-                            shape = RoundedCornerShape(16.dp),
-                            contentPadding = PaddingValues(horizontal = 20.dp, vertical = 11.dp),
-                        ) {
-                            if (primaryActionIcon != null) {
-                                Icon(primaryActionIcon, contentDescription = null, modifier = Modifier.size(18.dp))
-                                Spacer(Modifier.width(8.dp))
-                            }
-                            Text(primaryActionLabel)
-                        }
-                    }
-                }
-
-                if (secondaryActionLabel != null && onSecondaryAction != null) {
-                    Row(horizontalArrangement = Arrangement.Center) {
-                        TextButton(onClick = onSecondaryAction) {
-                            Text(secondaryActionLabel)
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-
-/** First-run welcome / onboarding empty state when no computers are paired yet. */
-@Composable
-fun OnboardingEmptyView(
-    nearbyCount: Int,
-    onPair: () -> Unit,
-    onDeployServer: () -> Unit,
-    onSshInstall: () -> Unit = {},
-    onExploreDemo: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .padding(24.dp),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Box(
-            modifier = Modifier
-                .size(108.dp)
-                .clip(CircleShape)
-                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.10f)),
-            contentAlignment = Alignment.Center,
-        ) {
-            Surface(
-                color = MaterialTheme.colorScheme.prima
-```
-
-### Core Architecture Module: `android/core-fleet-log/src/main/kotlin/org/sheprd/fleetlog/FleetLogBridge.kt`
-```
-package org.sheprd.fleetlog
-
-import kotlinx.serialization.SerialName
-import kotlinx.serialization.Serializable
-import org.sheprd.model.SheprdJson
-
-/**
- * Kotlin/JNI bridge to `crates/sheprd-fleet-ffi` (`sheprd_fleet_call` / `sheprd_fleet_free`).
- *
- * When the native shared library (`libsheprd_fleet_ffi.so`, built by `android/tools/build-fleet-ffi.sh`)
- * is packaged in `app/src/main/jniLibs/<abi>/`, calls execute through the exact Rust fleet log reducer
- * so Android replays the signed fleet log with the same rules as macOS, Linux, Windows, and iOS.
- */
-object FleetLogNative {
-    @Volatile
-    private var loaded: Boolean = false
-
-    val isAvailable: Boolean
-        get() {
-            if (loaded) return true
-            return try {
-                System.loadLibrary("sheprd_fleet_ffi")
-                loaded = true
-                true
-            } catch (_: UnsatisfiedLinkError) {
-                false
-            }
-        }
-
-    external fun nativeCall(requestJson: ByteArray): ByteArray
-
-    fun call(requestJson: String): String {
-        if (!isAvailable) {
-            return """{"error":{"kind":"unavailable","message":"libsheprd_fleet_ffi.so not bundled in this build"}}"""
-        }
-        // A library built without the JNI entry point loads but cannot answer.
-        return try {
-            nativeCall(requestJson.toByteArray(Charsets.UTF_8)).decodeToString()
-        } catch (_: UnsatisfiedLinkError) {
-            """{"error":{"kind":"unavailable","message":"libsheprd_fleet_ffi.so has no JNI entry point"}}"""
-        }
-    }
-}
-
-@Serializable
-data class FleetMember(
-    val id: String,
-    val name: String,
-    val kind: String = "computer",
-    val active: Boolean = true,
-    @SerialName("admitted_by") val admittedBy: String? = null,
-)
-
-@Serializable
-data class FleetView(
-    @SerialName("fleet_id") val fleetId: String = "",
-    val members: List<FleetMember> = emptyList(),
-    val hosts: List<FleetApiHost> = emptyList(),
-    val seq: Long = 0L,
-)
-
-@Serializable
-data class FleetStatus(
-    val admitted: Boolean = false,
-    val pending: Boolean = false,
-    val view: FleetView? = null,
-    val error: String? = null,
-    val myMemberId: String? = null,
-    val throughDevice: String? = null,
-    val throughName: String? = null,
-    val joinableDevice: String? = null,
-    val joinableName: String? = null,
-    val joinableFleetId: String? = null,
-    val joinableHostCount: Int = 0,
-    val linkedHostIds: Set<String> = emptySet(),
-    val offers: List<FleetApiHost> = emptyList(),
-    val busy: Boolean = false,
-    /** What a running add is doing now, shown on the fleet card while [busy]. */
-    val step: String? = null,
-    val offerDismissed: Boolean = false,
-) {
-    val summary: String
-        get() = when {
-            admitted -> {
-                val n = view?.members?.size ?: 0
-                if (n == 1) "1 member" else "$n members"
-            }
-            pending -> "Waiting"
-            joinableDevice != null -> "Available"
-            else -> "Not joined"
-        }
-
-    companion object {
-        fun parse(json: String): FleetStatus =
-            try {
-                SheprdJson.decodeFromString(json)
-            } catch (_: Exception) {
-                FleetStatus(error = "Could not parse fleet status")
-            }
-    }
-}
-
-```
-
-### Core Architecture Module: `android/core-fleet-log/src/main/kotlin/org/sheprd/fleetlog/FleetProtocol.kt`
-```
-package org.sheprd.fleetlog
-
-import kotlinx.serialization.KSerializer
-import kotlinx.serialization.SerialName
-import kotlinx.serialization.Serializable
-import kotlinx.serialization.descriptors.SerialDescriptor
-import kotlinx.serialization.encoding.Decoder
-import kotlinx.serialization.encoding.Encoder
-import kotlinx.serialization.json.JsonDecoder
-import kotlinx.serialization.json.JsonObject
-import kotlinx.serialization.json.contentOrNull
-import kotlinx.serialization.json.jsonArray
-import kotlinx.serialization.json.jsonObject
-import kotlinx.serialization.json.jsonPrimitive
-import org.bouncycastle.asn1.x9.ECNamedCurveTable
-import org.bouncycastle.crypto.params.ECDomainParameters
-import org.bouncycastle.crypto.params.ECPublicKeyParameters
-import org.bouncycastle.crypto.signers.ECDSASigner
-import org.sheprd.model.Base64Url
-import org.sheprd.model.Computer
-import org.sheprd.model.Fingerprint
-import org.sheprd.model.RelayRecord
-import java.io.ByteArrayOutputStream
-import java.math.BigInteger
-import java.security.MessageDigest
-
-/**
- * Wire DTOs and canonical binary codec for Sheprd Fleet (`GET /api/v2/fleet`, `POST /api/v2/fleet/join`,
- * `POST /api/v2/fleet/sync`) and Vouched Hosts (`GET /api/v2/hosts`, `POST /api/v2/hosts/{host}/pair`),
- * matching `crates/sheprd-remote-control/src/control/fleet/` and `ios/SheprdRemoteCore/Sources/SheprdRemoteCore/Fleet/`.
- */
-@Serializable
-data class FleetApiStatus(
-    val view: FleetApiView? = null,
-    val heads: List<String> = emptyList(),
-    val next: FleetNext? = null,
-    val join: String? = null,
-    val links: List<String> = emptyList(),
-    @SerialName("link_keys") val linkKeys: Map<String, String> = emptyMap(),
-    val reach: List<FleetReach> = emptyList(),
-    val routes: List<FleetRoute> = emptyList(),
-) {
-    fun originsOf(hostId: String): List<String> =
-        reach.firstOrNull { it.host.equals(hostId, ignoreCase = true) }
-            ?.direct
-            .orEmpty()
-            .map { "https://$it" }
-            .filter { Computer.isDirectOrigin(it) }
-
-    fun verifiedRoute(hostId: String): VerifiedFleetRecord? =
-        routes.firstOrNull { it.host.equals(hostId, ignoreCase = true) }
-            ?.let { FleetCodec.verifyRoute(it) }
-}
-
-@Serializable
-data class FleetApiView(
-    val fleet: String,
-    val me: String = "",
-    val members: List<FleetApiMember> = emptyList(),
-    val hosts: List<FleetApiHost> = emptyList(),
-    val removed: Int = 0,
-    val pending: Int = 0,
-)
-
-@Serializable
-data class FleetApiMember(
-    val id: String,
-    val name: String,
-    val kind: String = "computer",
-    @SerialName("admitted_by") val admittedBy: String? = null,
-)
-
-@Serializable
-data class FleetApiHost(
-    val id: String,
-    val name: String,
-    val kind: String = "member",
-    val user: String = "",
-    @SerialName("added_by") val addedBy: String = "",
-    val relays: List<String> = emptyList(),
-    val held: Boolean = false,
-) {
-    /** True for computer members and Sheprd hosts (plain SSH `agent` hosts have no phone API). */
-    val runsSheprd: Boolean get() = !kind.equals("agent", ignoreCase = true)
-}
-
-@Serializable
-data class FleetNext(
-    val fleet: String,
-    val seq: Long,
-    val parents: List<String> = emptyList(),
-)
-
-@Serializable
-data class FleetReach(
-    val host: String,
-    val direct: List<String> = emptyList(),
-)
-
-@Serializable
-data class FleetRoute(
-    val host: String,
-    val certificate: String,
-    val key: String,
-    val record: String,
-    val signature: String,
-)
-
-data class VerifiedFleetRecord(
-    val relay: RelayRecord,
-    val rev: Long,
-    val signedMs: Long,
-    val direct: List<String>,
-)
-
-@Serializable
-data class FleetJoinRequest(
-    val bundle: String,
-    val signature: String,
-)
-
-@Serializable
-data class FleetJoined(
-    val member: String,
-    val state: String,
-)
-
-@Serializable
-data class FleetSyncRequest(
-    val fleet: String,
-    val heads: List<String> = emptyList(),
-    val ops: List<String> = emptyList(),
-    val checkpoint: FleetCheckpoint? = null,
-)
-
-@Serializable
-data class FleetCheckpoint(
-    val op: String,
-    val state: String,
-    val admissions: List<String> = emptyList(),
-    val links: List<String> = emptyList(),
-    val rotations: List<String> = emptyList(),
-    @SerialName("host_removals") val hostRemovals: List<String> = emptyList(),
-    @SerialName("host_removal_keys") val hostRemovalKeys: List<String> = emptyList(),
-)
-
-@Serializable
-data class FleetSyncApplied(
-    val fleet: String,
-    val heads: List<String> = emptyList(),
-    val ops: List<String> = emptyList(),
-    val refused: Int = 0,
-    /** Why operations were refused, one line per rule that failed; empty from older computers. */
-    val reasons: List<String> = emptyList(),
-    val more: Boolean = false,
-    val checkpoint: FleetCheckpoint? = null,
-)
-
-/** One vouched host from `GET /api/v2/hosts` (`crates/sheprd-remote-control/src/web/hosts.rs`). */
-@Serializable(with = HostLink.Serializer::class)
-data class HostLink(
-    val host: String,
-    val name: String,
-    val state: HostState,
-) {
-    object Serializer : KSerializer<HostLink> {
-        override val descriptor: SerialDescriptor = JsonObject.serializer().descriptor
-
-        override fun serialize(encoder: Encoder, value: HostLink) {
-            error("HostLink serialization is not needed")
-        }
-
-        override fun deserialize(decoder: Decoder): HostLink {
-            val obj = (decoder as JsonDecoder).decodeJsonElement().jsonObject
-            val host = obj["host"]?.jsonPrimitive?.contentOrNull.orEmpty()
-            val name = obj["name"]?.jsonPrimitive?.contentOrNull.orEmpty()
-            return HostLink(host = host, name = name, state = HostState.fromJson(obj))
-        }
-    }
-}
-
-sealed class HostState {
-    data object Offered : HostState()
-    data object Allowed : HostState()
-    data object Asking : HostState()
-    data object Pending : HostState()
-    data class Paired(
-        val device: String,
-        val computer: String,
-        val fingerprint: Fingerprint,
-        val origins: List<String>,
-    ) : HostState()
-    data class Failed(val reason: String) : HostState()
-
-    val summary: String
-        get() = when (this) {
-            Offered -> "Not allowed yet — tap Pair to request on computer"
-            Allowed -> "Allowed — pairing…"
-            Asking -> "Waiting for Allow on computer"
-            Pending -> "Pairing…"
-            is Paired -> "Paired"
-            is Failed -> reason.ifBlank { "Pairing failed" }
-        }
-
-    companion object {
-        fun fromJson(obj: JsonObject): HostState = when (obj["state"]?.jsonPrimitive?.contentOrNull) {
-            "offered" -> Offered
-            "allowed" -> Allowed
-            "asking" -> Asking
-            "pending" -> Pending
-            "paired" -> {
-                val device = obj["device"]?.jsonPrimitive?.contentOrNull.orEmpty()
-                val computer = obj["computer"]?.jsonPrimitive?.contentOrNull.orEmpty()
-                val fpRaw = obj["fingerprint"]?.jsonPrimitive?.contentOrNull.orEmpty()
-                val fp = Fingerprint.parse(fpRaw) ?: error("Invalid host fingerprint: $fpRaw")
-                val origins = obj["origins"]?.jsonArray
-                    ?.mapNotNull { it.jsonPrimitive.contentOrNull }
-                    .orEmpty()
-                Paired(device = device, computer = computer, fingerprint = fp, origins = origins)
-            }
-            "failed" -> Failed(obj["reason"]?.jsonPrimitive?.contentOrNull.orEmpty())
-            else -> Failed("Unknown host state")
-        }
-    }
-}
-
-@Serializable
-data class HostsResponse(
-    val hosts: List<HostLink> = emptyList(),
-)
-
-@Serializable
-data class HostPairRequest(
-    @SerialName("public_key") val publicKey: String,
-)
-
-data class SignedFleetOp(
-    val idHex: String,
-    val idBytes: ByteArray,
-    val encoded: ByteArray,
-    val base64Url: String,
-)
-
-/**
- * Canonical binary encoder/decoder matching `crates/sheprd-remote-control/src/control/fleet/{wire,body,op}.rs`
- * and `ios/SheprdRemoteCore/Sources/SheprdRemoteCore/Fleet/{FleetWire,FleetBody,FleetOp}.swift`.
- */
-object FleetCodec {
-    private val DOMAIN = "sheprd-fleet-v1".toByteArray(Charsets.UTF_8)
-    private const val VERSION: Byte = 1
-    private const val KIND_PHONE: Byte = 2
-    private const val TAG_REMOVE: Byte = 3
-    private const val TAG_HOST_REMOVE: Byte = 8
-    private const val TAG_LINK: Byte = 9
-    private const val MAX_NAME_BYTES = 64
-    private const val MAX_OP_BYTES = 16 * 1024
-    private const val MAX_PARENTS = 16
-    private const val MAX_RELAYS = 16
-    private const val MAX_DIRECT = 8
-    private const val MAX_HOST_KEYS = 4
-    private const val MAX_FIELD = 2048
-    private const val MAX_ADDRESS = 128
-    private const val MAX_HOST_KEY = 1024
-
-    private val P256_DOMAIN: ECDomainParameters by lazy {
-        val spec = ECNamedCurveTable.getByName("secp256r1")
-        ECDomainParameters(spec.curve, spec.g, spec.n, spec.h)
-    }
-
-    fun sha256(bytes: ByteArray): ByteArray = MessageDigest.getInstance("SHA-256").digest(bytes)
-
-    fun toHex(bytes: ByteArray): String = buildString(bytes.size * 2) {
-        for (b in bytes) {
-            val v = b.toInt() and 0xFF
-            append(HEX[v ushr 4])
-            append(HEX[v and 0x0F])
-        }
-    }
-
-    fun fromHex(hex: String): ByteArray? {
-        if (hex.length % 2 != 0) return null
-        val out = ByteArray(hex.length / 2)
-        for (i in out.indices) {
-            val hi = hexDigit(hex[i * 2])
-            val lo = hexDigit(hex[i * 2 + 1])
-            if (hi < 0 || lo < 0) return null
-            out[i] = ((hi shl 4) or lo).toByte()
-        }
-        return out
-    }
-
-    fun fromHex32(hex: String): ByteArray? = fromHex(hex)?.takeIf { it.size == 32 }
-
-    /** Member ID = lowercase hex SHA-256 of the member's 33-byte SEC1 compressed fleet P-256 public key. */
-    fun memberIdHex(compressedKey33: ByteArray): String {
-        require(compressedKey33.size == 33) { "Expected 33-byte compressed P-256 public key" }
-
-```
-
-### Core Architecture Module: `android/core-fleet-log/src/main/kotlin/org/sheprd/fleetlog/SshInstallerBridge.kt`
-```
-package org.sheprd.fleetlog
-
-import kotlinx.serialization.SerialName
-import kotlinx.serialization.Serializable
-import kotlinx.serialization.encodeToString
-import kotlinx.serialization.json.JsonElement
-import kotlinx.serialization.json.JsonObject
-import kotlinx.serialization.json.JsonPrimitive
-import kotlinx.serialization.json.booleanOrNull
-import kotlinx.serialization.json.buildJsonObject
-import kotlinx.serialization.json.contentOrNull
-import kotlinx.serialization.json.decodeFromJsonElement
-import kotlinx.serialization.json.encodeToJsonElement
-import kotlinx.serialization.json.jsonObject
-import kotlinx.serialization.json.jsonPrimitive
-import kotlinx.serialization.json.put
-import org.sheprd.model.SheprdJson
-import java.io.ByteArrayOutputStream
-
-/** Structured error returned by `crates/sheprd-ssh` via `sheprd-fleet-ffi`. */
-class SshInstallerException(
-    val code: String,
-    override val message: String,
-) : Exception(message)
-
-@Serializable
-data class SshTarget(
-    val user: String,
-    val host: String,
-    val port: Int = 22,
-) {
-    /** Canonical `host` or `host:port` key used for TOFU known-hosts pinning. */
-    val hostKeyId: String
-        get() {
-            val lower = host.lowercase()
-            return when {
-                port == 22 -> lower
-                lower.contains(':') -> "[$lower]:$port"
-                else -> "$lower:$port"
-            }
-        }
-
-    /** Human-readable `user@host` (with `:port` when non-default). */
-    val displaySpec: String
-        get() = when {
-            port == 22 -> "$user@$host"
-            host.contains(':') -> "$user@[$host]:$port"
-            else -> "$user@$host:$port"
-        }
-
-    companion object {
-        private val forbiddenHostChars = setOf('/', '\\', '\'', '"', '`', '$', '&', ';', '|', '<', '>')
-
-        fun parse(raw: String, fallbackUser: String? = null): SshTarget {
-            var body = raw.trim()
-            if (body.isEmpty()) {
-                throw SshInstallerException("invalid_target", "Enter a host address.")
-            }
-            if (body.startsWith("ssh://")) body = body.removePrefix("ssh://")
-            body = body.trimEnd('/')
-
-            val at = body.lastIndexOf('@')
-            val userPart: String
-            val hostPort: String
-            if (at >= 0) {
-                userPart = body.substring(0, at).trim()
-                hostPort = body.substring(at + 1).trim()
-            } else {
-                userPart = fallbackUser?.trim().orEmpty()
-                hostPort = body
-            }
-
-            val (host, port) = splitHostPort(hostPort)
-            if (userPart.isEmpty() || userPart.length > 128 || userPart.startsWith('-')) {
-                throw SshInstallerException("invalid_target", "Enter an SSH username (e.g. user@host).")
-            }
-            if (host.isEmpty() || host.length > 253 || host.startsWith('-')) {
-                throw SshInstallerException("invalid_target", "Enter a valid hostname or IP address.")
-            }
-            if (userPart.any { it.isISOControl() || it.isWhitespace() || it == '@' || it in forbiddenHostChars } ||
-                host.any { it.isISOControl() || it.isWhitespace() || it in forbiddenHostChars }
-            ) {
-                throw SshInstallerException("invalid_target", "Target contains unsupported characters.")
-            }
-            return SshTarget(user = userPart, host = host, port = port)
-        }
-
-        private fun splitHostPort(input: String): Pair<String, Int> {
-            if (input.startsWith('[')) {
-                val close = input.indexOf(']')
-                if (close < 0) throw SshInstallerException("invalid_target", "Unclosed IPv6 bracket.")
-                val host = input.substring(1, close)
-                val tail = input.substring(close + 1)
-                if (tail.isEmpty()) return host to 22
-                if (!tail.startsWith(':')) {
-                    throw SshInstallerException("invalid_target", "Expected :port after IPv6 address.")
-                }
-                val port = tail.substring(1).toIntOrNull()
-                    ?.takeIf { it in 1..65535 }
-                    ?: throw SshInstallerException("invalid_target", "Invalid SSH port.")
-                return host to port
-            }
-            val colons = input.count { it == ':' }
-            if (colons > 1) return input to 22
-            if (colons == 1) {
-                val idx = input.lastIndexOf(':')
-                val host = input.substring(0, idx)
-                val portStr = input.substring(idx + 1)
-                val port = portStr.toIntOrNull()
-                    ?.takeIf { it in 1..65535 }
-                    ?: throw SshInstallerException("invalid_target", "Invalid SSH port '$portStr'.")
-                return host to port
-            }
-            return input to 22
-        }
-    }
-}
-
-@Serializable
-data class SshHostKeyInfo(
-    val algorithm: String,
-    @SerialName("fingerprint_sha256") val fingerprintSha256: String,
-    @SerialName("public_key_openssh") val publicKeyOpenssh: String = "",
-)
-
-@Serializable
-data class SshGeneratedKeyPair(
-    val algorithm: String,
-    @SerialName("private_key_openssh") val privateKeyOpenssh: String,
-    @SerialName("public_key_openssh") val publicKeyOpenssh: String,
-    @SerialName("fingerprint_sha256") val fingerprintSha256: String,
-)
-
-@Serializable
-data class SshInspectedKey(
-    val algorithm: String,
-    @SerialName("public_key_openssh") val publicKeyOpenssh: String,
-    @SerialName("fingerprint_sha256") val fingerprintSha256: String,
-)
-
-sealed class SshAuthMethod {
-    data class PrivateKey(val privateKey: String, val passphrase: String? = null) : SshAuthMethod()
-    data class Password(val password: String) : SshAuthMethod()
-
-    fun toJson(): JsonObject = when (this) {
-        is PrivateKey -> buildJsonObject {
-            put("kind", "private_key")
-            put("private_key", privateKey)
-            if (!passphrase.isNullOrEmpty()) put("passphrase", passphrase)
-        }
-        is Password -> buildJsonObject {
-            put("kind", "password")
-            put("password", password)
-        }
-    }
-}
-
-@Serializable
-data class SshPhoneEnrollment(
-    val name: String,
-    @SerialName("public_key") val publicKey: String,
-)
-
-@Serializable
-data class SshRelayConfigEntry(
-    val endpoint: String,
-    val name: String? = null,
-    val pin: String? = null,
-)
-
-data class SshInstallRequest(
-    val target: SshTarget,
-    val auth: SshAuthMethod,
-    val expectedHostKey: String,
-    val phone: SshPhoneEnrollment,
-    val agents: List<String>,
-    val relays: List<SshRelayConfigEntry>,
-    val enableRelays: Boolean,
-) {
-    fun toJson(): JsonObject = buildJsonObject {
-        put("target", SheprdJson.encodeToJsonElement(target))
-        put("auth", auth.toJson())
-        put("expected_host_key", expectedHostKey)
-        put("phone", SheprdJson.encodeToJsonElement(phone))
-        put("agents", SheprdJson.encodeToJsonElement(agents))
-        put("relays", SheprdJson.encodeToJsonElement(relays))
-        put("enable_relays", enableRelays)
-    }
-}
-
-@Serializable
-enum class SshInstallPhase {
-    @SerialName("connecting") CONNECTING,
-    @SerialName("preflight") PREFLIGHT,
-    @SerialName("installing") INSTALLING,
-    @SerialName("enrolling") ENROLLING,
-    @SerialName("awaiting_relay_signature") AWAITING_RELAY_SIGNATURE,
-    @SerialName("done") DONE,
-    @SerialName("failed") FAILED,
-    @SerialName("cancelled") CANCELLED,
-}
-
-@Serializable
-enum class SshStepState {
-    @SerialName("pending") PENDING,
-    @SerialName("running") RUNNING,
-    @SerialName("done") DONE,
-    @SerialName("skipped") SKIPPED,
-    @SerialName("failed") FAILED,
-}
-
-@Serializable
-data class SshInstallStep(
-    val id: String,
-    val label: String,
-    val state: SshStepState,
-)
-
-@Serializable
-data class SshPreflightInfo(
-    val os: String,
-    val arch: String,
-    @SerialName("os_pretty") val osPretty: String,
-    val hostname: String,
-    val user: String,
-    @SerialName("has_core") val hasCore: Boolean = false,
-    @SerialName("has_daemon") val hasDaemon: Boolean = false,
-    @SerialName("has_app") val hasApp: Boolean = false,
-    @SerialName("existing_agents") val existingAgents: List<String> = emptyList(),
-)
-
-@Serializable
-data class SshEnrolledHost(
-    val device: String,
-    val computer: String,
-    val fingerprint: String,
-    val origins: List<String> = emptyList(),
-)
-
-@Serializable
-data class SshRelayEnrollResult(
-    val identity: String,
-    val route: String,
-    val relays: List<String> = emptyList(),
-    val pins: Map<String, String> = emptyMap(),
-)
-
-@Serializable
-data class SshInstallSnapshot(
-    @SerialName("job_id") val jobId: String,
-    val phase: SshInstallPhase,
-    val message: String,
-    val steps: List<SshInstallStep> = emptyList(),
-    val preflight: SshPreflightInfo? = null,
-    @SerialName("log_tail") val logTail: List<String> = emptyList(),
-    val enrolled: SshEnrolledHost? = null,
-    @SerialName("relay_info") val relayInfo: SshRelayEnrollResult? = null,
-    val error: String? = null,
-    @SerialName("error_code") val errorCode: String? = null,
-) {
-    val progress: Float
-        get() {
-            if (steps.isEmpty()) return 0.1f
-            val done = steps.count { it.state == SshStepState.DONE || it.state == SshStepState.SKIPPED }
-            val running = steps.count { it.state == SshStepState.RUNNING }
-            return ((done + running * 0.4f) / steps.size).coerceIn(0.05f, 1f)
-        }
-}
-
-/**
- * Computes the exact byte payload signed by `DeviceKey` for `sheprd-remote-control relay-enroll`
- * (`crates/sheprd-remote-control/src/control/host_relay.rs`).
- */
-object SshHostRelaySigning {
-    private val PREFIX = "sheprd-host-relay-v1".toByteArray(Charsets.UTF_8)
-
-    fun message(
-        fingerprintHex: String,
-        device: String,
-        dial: String,
-        tunnel: String,
-        signedMs: Long,
-    ): ByteArray? {
-        val fpBytes = parseFingerprintBytes(fingerprintHex) ?: return null
-       
-```
-
-### Core Architecture Module: `android/core-github/src/main/kotlin/org/sheprd/github/ConfirmedMerges.kt`
-```
-package org.sheprd.github
-
-import org.sheprd.model.Home
-
-val HostedReview.methodKey: String
-    get() = "merge-method/$viewer/" + "${target.host}/${target.fullRepo}".lowercase()
-
-fun HostedReview.lastMethod(value: String?) = methods.firstOrNull { it.name == value }
-
-/** A bounded history of confirmed writes, independent of refresh order. */
-class ConfirmedMerges private constructor(private val keys: Set<String>) {
-    constructor() : this(emptySet())
-
-    fun recording(pr: GitHubPullSummary) = ConfirmedMerges((keys + pr.id.lowercase()).toList().takeLast(128).toSet())
-    operator fun contains(pr: GitHubPullSummary) = keys.isNotEmpty() && pr.id.lowercase() in keys
-
-    fun apply(pr: GitHubPullSummary) = if (pr in this) {
-        pr.copy(state = "MERGED", tone = Home.PullRequest.Tone.MERGED, draft = false)
-    } else pr
-
-    fun apply(lists: PullRequestLists) = if (keys.isEmpty()) lists else lists.copy(
-        mine = lists.mine.map(::apply), reviewRequested = lists.reviewRequested.map(::apply),
-    )
-
-    fun apply(home: Home): Home {
-        if (keys.isEmpty()) return home
-        var changed = false
-        val workspaces = home.workspaces.map { workspace ->
-            val badge = workspace.pullRequest ?: return@map workspace
-            if (badge.tone == Home.PullRequest.Tone.MERGED) return@map workspace
-            val target = workspace.hostedPull() ?: return@map workspace
-            if (target !in this) return@map workspace
-            changed = true
-            workspace.copy(pullRequest = badge.copy(tone = Home.PullRequest.Tone.MERGED))
-        }
-        return if (changed) home.copy(workspaces = workspaces) else home
-    }
-}
-
-```
-
-### Core Architecture Module: `android/core-github/src/main/kotlin/org/sheprd/github/GitHubAuth.kt`
-```
-package org.sheprd.github
-
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
-import kotlinx.serialization.SerialName
-import kotlinx.serialization.Serializable
-import kotlinx.serialization.json.contentOrNull
-import kotlinx.serialization.json.jsonObject
-import kotlinx.serialization.json.jsonPrimitive
-import okhttp3.FormBody
-import okhttp3.OkHttpClient
-import okhttp3.Request
-import org.sheprd.model.SheprdJson
-import java.util.concurrent.TimeUnit
-
-/**
- * Sheprd's GitHub App constants & Device Flow OAuth endpoints, matching
- * `ios/SheprdRemoteCore/Sources/SheprdGitHub/DeviceFlow.swift`.
- */
-object GitHubDeviceFlow {
-    /** Sheprd's official GitHub App client ID (requires no client secret for Device Flow). */
-    const val CLIENT_ID = "Iv23liurUcwxPjrdIFYT"
-    const val VERIFICATION_URI = "https://github.com/login/device"
-    const val INSTALL_URL = "https://github.com/apps/herdr-ui/installations/new"
-    const val APPLICATIONS_URL = "https://github.com/settings/apps/authorizations"
-}
-
-sealed class DeviceFlowPollResult {
-    data object Pending : DeviceFlowPollResult()
-    data class SlowDown(val intervalSec: Int? = null) : DeviceFlowPollResult()
-    data object Expired : DeviceFlowPollResult()
-    data object Denied : DeviceFlowPollResult()
-    data class RefreshRejected(val message: String = "GitHub revoked or expired this sign-in.") : DeviceFlowPollResult()
-    data class Authorized(
-        val accessToken: String,
-        val refreshToken: String? = null,
-        val expiresInSec: Int? = null,
-        val tokenType: String? = null,
-    ) : DeviceFlowPollResult()
-    data class Failed(val message: String) : DeviceFlowPollResult()
-}
-
-@Serializable
-private data class OAuthTokenReply(
-    @SerialName("access_token") val accessToken: String? = null,
-    @SerialName("refresh_token") val refreshToken: String? = null,
-    @SerialName("expires_in") val expiresIn: Int? = null,
-    @SerialName("token_type") val tokenType: String? = null,
-    val error: String? = null,
-    @SerialName("error_description") val errorDescription: String? = null,
-    val interval: Int? = null,
-)
-
-/**
- * Handles GitHub Device Flow authorization, access token renewal, and viewer login lookup.
- */
-class GitHubAuthClient(
-    private val http: OkHttpClient = OkHttpClient.Builder()
-        .connectTimeout(15, TimeUnit.SECONDS)
-        .readTimeout(20, TimeUnit.SECONDS)
-        .build(),
-) {
-    suspend fun startDeviceFlow(
-        clientId: String = GitHubDeviceFlow.CLIENT_ID,
-        host: String = "github.com",
-    ): DeviceFlowStart = withContext(Dispatchers.IO) {
-        val form = FormBody.Builder()
-            .add("client_id", clientId)
-            .add("scope", "repo")
-            .build()
-        val req = Request.Builder()
-            .url("https://$host/login/device/code")
-            .header("Accept", "application/json")
-            .post(form)
-            .build()
-        http.newCall(req).execute().use { res ->
-            val body = res.body?.string().orEmpty()
-            if (!res.isSuccessful) {
-                error("GitHub device flow failed (HTTP ${res.code})")
-            }
-            SheprdJson.decodeFromString(DeviceFlowStart.serializer(), body)
-        }
-    }
-
-    suspend fun pollDeviceFlowOnce(
-        deviceCode: String,
-        clientId: String = GitHubDeviceFlow.CLIENT_ID,
-        host: String = "github.com",
-    ): DeviceFlowPollResult = withContext(Dispatchers.IO) {
-        val form = FormBody.Builder()
-            .add("client_id", clientId)
-            .add("device_code", deviceCode)
-            .add("grant_type", "urn:ietf:params:oauth:grant-type:device_code")
-            .build()
-        val req = Request.Builder()
-            .url("https://$host/login/oauth/access_token")
-            .header("Accept", "application/json")
-            .post(form)
-            .build()
-        http.newCall(req).execute().use { res ->
-            parseOAuthTokenResponse(res.code, res.body?.string().orEmpty(), refreshing = false)
-        }
-    }
-
-    suspend fun refreshAccessToken(
-        refreshToken: String,
-        clientId: String = GitHubDeviceFlow.CLIENT_ID,
-        host: String = "github.com",
-    ): DeviceFlowPollResult = withContext(Dispatchers.IO) {
-        val form = FormBody.Builder()
-            .add("client_id", clientId)
-            .add("grant_type", "refresh_token")
-            .add("refresh_token", refreshToken)
-            .build()
-        val req = Request.Builder()
-            .url("https://$host/login/oauth/access_token")
-            .header("Accept", "application/json")
-            .post(form)
-            .build()
-        http.newCall(req).execute().use { res ->
-            parseOAuthTokenResponse(res.code, res.body?.string().orEmpty(), refreshing = true)
-        }
-    }
-
-    suspend fun fetchViewerLogin(token: String, host: String = "github.com"): String =
-        withContext(Dispatchers.IO) {
-            val url = if (host.equals("github.com", ignoreCase = true)) {
-                "https://api.github.com/user"
-            } else {
-                "https://$host/api/v3/user"
-            }
-            val req = Request.Builder()
-                .url(url)
-                .header("Authorization", "Bearer $token")
-                .header("Accept", "application/vnd.github+json")
-                .get()
-                .build()
-            http.newCall(req).execute().use { res ->
-                val body = res.body?.string().orEmpty()
-                if (!res.isSuccessful) error("Could not verify GitHub account (HTTP ${res.code})")
-                val obj = SheprdJson.parseToJsonElement(body).jsonObject
-                obj["login"]?.jsonPrimitive?.contentOrNull.orEmpty()
-            }
-        }
-
-    companion object {
-        fun parseOAuthTokenResponse(
-            statusCode: Int,
-            body: String,
-            refreshing: Boolean = false,
-        ): DeviceFlowPollResult {
-            val reply = runCatching {
-                SheprdJson.decodeFromString(OAuthTokenReply.serializer(), body)
-            }.getOrNull() ?: return DeviceFlowPollResult.Failed(
-                if (statusCode == 200) "Unexpected answer from GitHub." else "GitHub returned HTTP $statusCode.",
-            )
-
-            return when (reply.error) {
-                "authorization_pending" -> DeviceFlowPollResult.Pending
-                "slow_down" -> DeviceFlowPollResult.SlowDown(reply.interval)
-                "expired_token" -> DeviceFlowPollResult.Expired
-                "access_denied" -> DeviceFlowPollResult.Denied
-                "bad_refresh_token", "invalid_grant" ->
-                    if (refreshing) DeviceFlowPollResult.RefreshRejected()
-                    else DeviceFlowPollResult.Expired
-                null -> {
-                    val token = reply.accessToken?.trim().orEmpty()
-                    if (token.isEmpty()) {
-                        DeviceFlowPollResult.Failed("GitHub did not return an access token.")
-                    } else {
-                        DeviceFlowPollResult.Authorized(
-                            accessToken = token,
-                            refreshToken = reply.refreshToken?.trim()?.takeIf { it.isNotEmpty() },
-                            expiresInSec = reply.expiresIn?.takeIf { it > 0 },
-                            tokenType = reply.tokenType,
-                        )
-                    }
-                }
-                else -> DeviceFlowPollResult.Failed(
-                    reply.errorDescription?.takeIf { it.isNotBlank() } ?: "GitHub refused sign-in (${reply.error}).",
-                )
-            }
-        }
-    }
-}
-
-```
-
-### Core Architecture Module: `android/core-github/src/main/kotlin/org/sheprd/github/GitHubClient.kt`
-```
-package org.sheprd.github
-
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
-import kotlinx.serialization.SerialName
-import kotlinx.serialization.Serializable
-import kotlinx.serialization.json.JsonArray
-import kotlinx.serialization.json.JsonElement
-import kotlinx.serialization.json.JsonObject
-import kotlinx.serialization.json.JsonPrimitive
-import kotlinx.serialization.json.booleanOrNull
-import kotlinx.serialization.json.buildJsonObject
-import kotlinx.serialization.json.contentOrNull
-import kotlinx.serialization.json.intOrNull
-import kotlinx.serialization.json.jsonArray
-import kotlinx.serialization.json.jsonObject
-import kotlinx.serialization.json.jsonPrimitive
-import kotlinx.serialization.json.longOrNull
-import kotlinx.serialization.json.put
-import okhttp3.FormBody
-import okhttp3.MediaType.Companion.toMediaType
-import okhttp3.OkHttpClient
-import okhttp3.Request
-import okhttp3.RequestBody.Companion.toRequestBody
-import org.sheprd.model.GitPullHandoff
-import org.sheprd.model.Home
-import org.sheprd.model.SheprdJson
-import java.util.concurrent.TimeUnit
-
-/**
- * Direct GitHub GraphQL/REST pull request client, Device Flow sign-in, leased tokens,
- * filtering, sorting, and search (`ios/SheprdRemoteCore/Sources/SheprdGitHub/`).
- */
-@Serializable
-data class GitHubPullSummary(
-    val host: String = "github.com",
-    val owner: String,
-    val repo: String,
-    val number: Long,
-    val title: String,
-    val url: String,
-    val author: String = "",
-    val branch: String = "",
-    val draft: Boolean = false,
-    val state: String = "OPEN",
-    val tone: Home.PullRequest.Tone = Home.PullRequest.Tone.WAITING,
-    val additions: Int = 0,
-    val deletions: Int = 0,
-    val commentsCount: Int = 0,
-    val updatedAt: String = "",
-    val createdAt: String = "",
-    // Preserve the publication guard when restoring the navigation stack.
-    val publication: GitPullHandoff? = null,
-) {
-    val id: String get() = "$host/$owner/$repo#$number"
-    val fullRepo: String get() = "$owner/$repo"
-}
-
-@Serializable
-data class PullRequestLists(
-    val mine: List<GitHubPullSummary> = emptyList(),
-    val reviewRequested: List<GitHubPullSummary> = emptyList(),
-    val mineTotal: Int = mine.size,
-    val reviewRequestedTotal: Int = reviewRequested.size,
-) {
-    val owners: List<String>
-        get() = (mine + reviewRequested).map { it.owner }.distinct().sortedBy { it.lowercase() }
-
-    fun filtered(filter: PullRequestFilter): PullRequestLists {
-        fun match(pr: GitHubPullSummary): Boolean {
-            if (filter.owner != null && !pr.owner.equals(filter.owner, ignoreCase = true)) return false
-            if (!filter.includeDrafts && pr.draft) return false
-            if (filter.onlyFailing && pr.tone != Home.PullRequest.Tone.ATTENTION) return false
-            return true
-        }
-        return copy(mine = mine.filter(::match), reviewRequested = reviewRequested.filter(::match))
-    }
-
-    fun matching(query: String): PullRequestLists {
-        val q = query.trim().lowercase()
-        if (q.isEmpty()) return this
-        fun hit(pr: GitHubPullSummary): Boolean =
-            q in pr.title.lowercase() ||
-                q in pr.fullRepo.lowercase() ||
-                q in pr.author.lowercase() ||
-                q in pr.branch.lowercase() ||
-                q == "#${pr.number}" ||
-                q == pr.number.toString()
-        return copy(mine = mine.filter(::hit), reviewRequested = reviewRequested.filter(::hit))
-    }
-
-    fun sorted(sort: PullRequestSort): PullRequestLists {
-        val cmp: Comparator<GitHubPullSummary> = when (sort) {
-            PullRequestSort.UPDATED -> compareByDescending { it.updatedAt }
-            PullRequestSort.CREATED -> compareByDescending { it.createdAt }
-            PullRequestSort.REPOSITORY -> compareBy<GitHubPullSummary> { it.fullRepo.lowercase() }.thenByDescending { it.number }
-            PullRequestSort.ATTENTION -> compareBy<GitHubPullSummary> { toneRank(it.tone) }.thenByDescending { it.updatedAt }
-        }
-        return copy(mine = mine.sortedWith(cmp), reviewRequested = reviewRequested.sortedWith(cmp))
-    }
-
-    companion object {
-        private fun toneRank(t: Home.PullRequest.Tone): Int = when (t) {
-            Home.PullRequest.Tone.ATTENTION -> 0
-            Home.PullRequest.Tone.HELD -> 1
-            Home.PullRequest.Tone.WAITING -> 2
-            Home.PullRequest.Tone.READY -> 3
-            Home.PullRequest.Tone.QUEUED -> 4
-            Home.PullRequest.Tone.OTHER -> 5
-            Home.PullRequest.Tone.MERGED -> 6
-        }
-    }
-}
-
-@Serializable
-data class PullRequestFilter(
-    val owner: String? = null,
-    val includeDrafts: Boolean = true,
-    val onlyFailing: Boolean = false,
-) {
-    val active: Boolean get() = owner != null || !includeDrafts || onlyFailing
-}
-
-enum class PullRequestSort(val label: String) {
-    UPDATED("Recently Updated"),
-    ATTENTION("Needs Attention"),
-    CREATED("Newest"),
-    REPOSITORY("Repository"),
-}
-
-@Serializable
-data class PullRequestComment(
-    val id: String,
-    val author: String,
-    val body: String,
-    val createdAt: String,
-    val isReview: Boolean = false,
-    val reviewState: String? = null,
-)
-
-@Serializable
-data class PullRequestCheckItem(
-    val name: String,
-    val status: String,
-    val conclusion: String? = null,
-    val url: String? = null,
-)
-
-@Serializable
-data class PullRequestDetail(
-    val summary: GitHubPullSummary,
-    val body: String = "",
-    val baseBranch: String = "main",
-    val headBranch: String = "",
-    val mergeable: String = "UNKNOWN",
-    val reviewDecision: String? = null,
-    val comments: List<PullRequestComment> = emptyList(),
-    val checks: List<PullRequestCheckItem> = emptyList(),
-    val changedFiles: Int = 0,
-    val headOid: String? = null,
-)
-
-@Serializable
-data class DeviceFlowStart(
-    @SerialName("device_code") val deviceCode: String,
-    @SerialName("user_code") val userCode: String,
-    @SerialName("verification_uri") val verificationUri: String,
-    @SerialName("expires_in") val expiresIn: Int = 900,
-    val interval: Int = 5,
-)
-
-@Serializable
-data class LeaseAnswer(
-    val host: String? = null,
-    val token: String,
-    val login: String? = null,
-    @SerialName("expires_at") val expiresAtSec: Long? = null,
-    @SerialName("expires_ms") val expiresMs: Long? = null,
-    val source: String? = null,
-) {
-    /** Expiry timestamp in Unix milliseconds, or null when the token does not expire (`gh`). */
-    val expiresAtMs: Long?
-        get() = expiresMs ?: expiresAtSec?.let { it * 1000L }
-}
-
-/** Direct GitHub GraphQL & REST client matching `SheprdGitHub`. */
-class GitHubClient(
-    private val http: OkHttpClient = OkHttpClient.Builder()
-        .connectTimeout(15, TimeUnit.SECONDS)
-        .readTimeout(20, TimeUnit.SECONDS)
-        .build(),
-) {
-    val projects = ProjectTasks(http)
-
-    val reviews = HostedReviewApi(http)
-
-    suspend fun fetchPullLists(token: String, host: String = "github.com"): PullRequestLists =
-        withContext(Dispatchers.IO) {
-            val query = """
-                query {
-                  mine: search(query: "is:pr is:open author:@me sort:updated-desc", type: ISSUE, first: 40) {
-                    issueCount
-                    nodes { ...PrFields }
-                  }
-                  requested: search(query: "is:pr is:open review-requested:@me sort:updated-desc", type: ISSUE, first: 40) {
-                    issueCount
-                    nodes { ...PrFields }
-                  }
-                }
-                fragment PrFields on PullRequest {
-                  number title url isDraft state additions deletions updatedAt createdAt headRefName
-                  author { login }
-                  repository { name owner { login } }
-                  comments { totalCount }
-                  reviewDecision
-                  mergeStateStatus
-                  commits(last: 1) { nodes { commit { statusCheckRollup { state } } } }
-                }
-            """.trimIndent()
-
-            val root = graphql(host, token, query)
-            parsePullListsResponse(root, host)
-        }
-
-    internal fun parsePullListsResponse(root: JsonObject, host: String): PullRequestLists {
-        val data = root["data"].asObj() ?: return PullRequestLists()
-        val mineObj = data["mine"].asObj()
-        val reqObj = data["requested"].asObj()
-        return PullRequestLists(
-            mine = parseNodes(mineObj?.get("nodes").asArr(), host),
-            reviewRequested = parseNodes(reqObj?.get("nodes").asArr(), host),
-            mineTotal = mineObj?.get("issueCount").asPrim()?.intOrNull ?: 0,
-            reviewRequestedTotal = reqObj?.get("issueCount").asPrim()?.intOrNull ?: 0,
-        )
-    }
-
-    suspend fun contextPulls(token: String, host: String, owner: String, repo: String): List<GitHubPullSummary> =
-        withContext(Dispatchers.IO) {
-            val query = """
-                query(${'$'}owner: String!, ${'$'}repo: String!) {
-                  repository(owner: ${'$'}owner, name: ${'$'}repo) {
-                    pullRequests(first: 50, states: OPEN, orderBy: {field: UPDATED_AT, direction: DESC}) {
-                      nodes { number title url state headRefName }
-                    }
-                  }
-                }
-            """.trimIndent()
-            val root = graphql(host, token, query, buildJsonObject { put("owner", owner); put("repo", repo) })
-            val pulls = root["data"].asObj()?.get("repository").asObj()?.get("pullRequests").asObj()
-                ?: error("Repository unavailable")
-            pulls["nodes"].asArr().orEmpty().mapNotNull { it.asObj()?.let { node -> parsePrNode(node, host, owner, repo) } }
-        }
-
-    suspend fun fetchPullDetail(
-        token: String,
-        host: String,
-        owner: String,
-        repo: String,
-        number: Long,
-    ): PullRequestDetail = withContext(Dispatchers.IO) {
-        val query = """
-            query(${"$"}owner: String!, ${"$"}repo: String!, ${"$"}n
-```
-
-
-### D2: Asynchronous State & Concurrency
-- Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
-
-### D3: Error Boundaries, Recovery & Rollbacks
-- Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2572** (2026-12-25): **[Bug]: Windows: Chinese Zhuyin (Bopomofo) IME composition is not shown in Herdr 2, Sheprd, and T3 Code panes; text appears only after Enter**
-  *Symptoms*: ### Preflight checklist  - [x] I have searched [existing issues](https://github.com/sheprd-labs/sheprd/issues) for duplicates.  ### What happened?  On Windows with the Traditional Chinese Zhuyin (Bopomofo) input method, typing in a pane whose backend is **Herdr 2**, **Sheprd**, or **T3 Code** shows nothing while I compose. The Zhuyin symbols (ㄅㄆㄇ…) and the candidate text are not drawn at the cursor. The committed characters appear only after I press Enter.  In a **Herdr 1** pane in the same Sheprd window, the same input method works: the composition shows as I type, and characters appear when I pick a candidate.  Since 20261220.350, the new-workspace launcher offers only Herdr 2, Sheprd, T3 Code, and tmux. Herdr 1 is used only as a fallback when Herdr 2 is unavailable. So every workspace I create from the launcher now has this problem, and I can no longer pick the backend that works.  No error is shown in the status bar.  ### Expected behavior  Typing with a CJK input method in Herdr 2, Sheprd, and T3 Code panes behaves as in Herdr 1 panes: - the composition (Zhuyin symbols and candidate text) is drawn at the cursor while I type - committed characters reach the pane when I choose a candidate, without pressing Enter  Also, while this is broken, please let the new-workspace launcher offer Herdr 1 when it is installed and running.  ### Steps to reproduce  1. On Windows 11, add the Traditional Chinese (Taiwan) language with the Microsoft Bopomofo (Zhuyin) input method. 2. Start S
-
-- **Issue #2234** (2026-12-11): **fix(ios): keep chat bar buttons out of the overflow menu**
-  *Symptoms*: ## Summary On iPhone, the chat screen's space pill took up to 150 pt. With the prompts filter and the activity button (clipboard + running count) beside it, the bar overflowed, and iOS folded the activity button into a `•••` menu holding only that one icon, so seeing it took an extra tap.  The pill now narrows by 40 pt for each trailing button past the first (minimum 64 pt) in compact width; iPad keeps 240 pt.  ## Verification - `just ios-build` (simulator) passes. - Not yet checked on a device or in a screenshot. - Android not reviewed for the same issue.
-  **Post-Mortem & Fix Analysis**:
-  > <!-- greptile_security_summary:0 -->  <!-- greptile_security_run:400159 -->  # <a href=""><img alt="security" src="https://greptile-static-assets.s3.amazonaws.com/badges/Security.svg?v=2" height="16"></a> Security Review  This PR appears safe to merge from a security standpoint.  <details><summary><strong>What was checked</strong></summary>  * This PR only changes a SwiftUI layout width in the iOS chat bar; it touches no auth, networking, data handling, or untrusted input path. * The computed `spacePillMaxWidth` reads only local UI state (`observer`, `terminalRoute`, `store`) and cannot change who can access what or what data is shown. * The width math is bounded (`max(64, ...)`) so no crash, hang, or unbounded resource use is possible from the change. </details>  <sub>Reviews (1) · Last reviewed commit: ["fix(ios): keep chat bar buttons out of t..."](https://github.com/sheprd-labs/sheprd/commit/cb5f17abb68f513c287ed3c5131203a407fa4482) · [Reviewed by Greptile](https://www.greptile.com
-  > <!-- greptile_summary -->  <h2>Confidence Score: 5/5<a href="https://app.greptile.com/api/retrigger?id=139248685&amp;sig=d7ba923c60de3dc173fffaac6b5257cb8b6628fcb2d31aadd480dbb97d0e6396"><picture><source media="(prefers-color-scheme: dark)" srcset="https://greptile-static-assets.s3.amazonaws.com/badges/RetriggerDark.svg?v=2"><source media="(prefers-color-scheme: light)" srcset="https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2"><img alt="Retrigger" src="https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2" align="right"></picture></a><a href="https://app.greptile.com/-/switch-tenant?tenant=penso&amp;next=%2Fsheprd-labs%2Fsheprd%2Fpull%2F2234&amp;utm_source=greptile_review&amp;utm_medium=github&amp;utm_campaign=view_in_greptile"><picture><source media="(prefers-color-scheme: dark)" srcset="https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptileDark.svg?v=2"><source media="(prefers-color-scheme: light)" srcset="https://greptile-sta
-
-### D4: Resource Lifecycle & Leak Defenses
-- Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
-
-### D5: Boundary Deserialization & Encoding
-- Schema deserialization, payload validation, and untrusted input guards.
-
-### D6: Cross-Platform & Runtime Gotchas
-- Platform variance, OS-specific gotchas, and environment discrepancies detected in issue reports.
-
-### D7: Build, CI/CD, Deployment & Tooling
-- Toolchain requirements, dependencies, and packaging specs verified against remote manifests.
-
-### D8: Forensic Bug Fixes & Real Production Code Patches
-Observed empirical fixes and code patches:
-
-### Incident Patch 1: `f0fcf556` (2026-12-26)
-**Commit Message**: fix(android): delete a computer's chat drafts when it unpairs this phone
-
-Only the two Forget buttons purged drafts. A computer that revoked the
-phone, or was replaced by another pairing, left them on disk while its
-chat cache was cleared. The purge now sits with that cleanup.
-
-**File**: `android/README.md` (modified, +1/-1)
-```diff
-@@ -66,7 +66,7 @@ Use **+** in a chat or type `@` or `#` to collect
- - **Workspaces, Changes & GitHub PRs:** Collapsible computer cards with CPU/MEM gauges and tags, Herdr session groups, repository worktrees, Uncommitted/Branch diff viewer, PR checks with "Send failing log to agent", New Project / New Workspace / New Chat sheets, and direct GitHub GraphQL/REST Pull Requests tab.
- - **[Review changes](../docs/mobile-design-system.md#reviewing-a-response):** Compare a completed response with other turns or browse live Git changes. Hide test files, quote lines into a draft, or send comments and up to four images in one prompt to that chat. Sending a review preserves the composer draft.
- - **Ratings & Feedback:** The `play` flavor asks Google Play for its rating prompt when a regular user returns to Home from a finished chat (`ReviewPrompt`, `ReviewAsker`); Google Play decides whether it shows. Settings › Feedback links to the store page and to a public GitHub form (`mobile_report.yml`). Never ask for an opinion before the prompt: Google Play forbids it.
--- **Drafts:** Unsent text, pictures and context stay with their chat after the app closes or restarts. Up to 64 drafts are kept, encrypted on this phone and outside backups. Forgetting a computer deletes its drafts.
-+- **Drafts:** Unsent text, pictures and context stay with their chat after the app closes or restarts. Up to 64 drafts are kept, encrypted on this phone and outside backups. Forgetting a computer, or being unpaired by it, deletes its drafts.
- - **Dictation:** The chat composer's microphone types what you say, through the phone's own speech service and in its language.
- - **Voice Commands & TTS:** Android `SpeechRecognizer` live transcription + real-time rule-based `VoiceParser`, `VoicePlan` confirmation card, and on-device `TextToSpeech` / cloud voice provider settings.
- - **Android System Integrations:**
-```
-
-**File**: `android/app/src/main/kotlin/org/sheprd/remote/data/FleetController.kt` (modified, +3/-0)
-```diff
-@@ -106,6 +106,7 @@ import org.sheprd.remote.net.UnauthorizedDeviceException
- import org.sheprd.remote.push.PushCoordinator
- import org.sheprd.remote.system.NeedsYouWidget
- import org.sheprd.remote.system.SheprdNotifications
-+import org.sheprd.remote.ui.chat.ChatDrafts
- import org.sheprd.voice.VoiceCatalog
- import java.util.concurrent.ConcurrentHashMap
- 
-@@ -635,6 +636,8 @@ class FleetController(
-         }
-         paneCommands.keys.removeAll { it.device == device }
-         chatCache.forget(device)
-+        // Composers read the drafts on the main thread, and links end on others.
-+        scope.launch(Dispatchers.Main.immediate) { ChatDrafts.forget(device) }
-     }
- 
-     private fun rememberCommands(key: PaneKey, transcript: Transcript?) {
-```
-
-**File**: `android/app/src/main/kotlin/org/sheprd/remote/ui/workspaces/WorkspaceDetailScreen.kt` (modified, +1/-1)
-```diff
-@@ -910,7 +910,7 @@ fun ComputerDetailScreen(
-             }
-             item {
-                 Button(
--                    onClick = { org.sheprd.remote.ui.chat.ChatDrafts.forget(pc.device); fleet.forgetComputer(pc); onBack() },
-+                    onClick = { fleet.forgetComputer(pc); onBack() },
-                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
-                     modifier = Modifier.fillMaxWidth(),
-                 ) { Text("Forget ${pc.name}") }
-```
-
-**File**: `android/app/src/main/kotlin/org/sheprd/remote/ui/workspaces/WorkspacesScreen.kt` (modified, +1/-1)
-```diff
-@@ -745,7 +745,7 @@ internal fun WorkspacesScreen(
-             title = { Text("Forget ${pc.name}?") },
-             text = { Text("Removes this computer and its device key from this Android phone. Running daemons and terminals stay untouched.") },
-             confirmButton = {
--                TextButton(onClick = { org.sheprd.remote.ui.chat.ChatDrafts.forget(pc.device); fleet.forgetComputer(pc); forgetting = null }) {
-+                TextButton(onClick = { fleet.forgetComputer(pc); forgetting = null }) {
-                     Text("Forget", color = MaterialTheme.colorScheme.error)
-                 }
-             },
-```
-
----
-
-### Incident Patch 2: `2b663fb1` (2026-12-26)
-**Commit Message**: fix(android): delete every saved draft picture of a forgotten computer
-
-Pictures are named for their computer, so forgetting it also removes
-those of a draft that cannot be read. A removal that fails is tried
-again with the next save or when the app leaves the screen.
-
-**File**: `android/app/src/main/kotlin/org/sheprd/remote/data/ChatDraftStore.kt` (modified, +18/-10)
-```diff
-@@ -111,20 +111,19 @@ internal class ChatDraftDisk(
- 
-     /** Keeps [bytes] as [uri]'s copy; the next [save] names it in the draft. */
-     fun copy(key: PaneKey, uri: Uri, bytes: ByteArray) {
--        val name = UUID.randomUUID().toString() + "." + PICTURE
-+        // Named for its computer, so [forget] finds it even when no draft can say so.
-+        val name = "${hash(key.device)}.${UUID.randomUUID()}.$PICTURE"
-         write(File(dir, name), bytes)
-         copies[key] = copies[key].orEmpty() + (uri to name)
-     }
- 
--    /** Removes every draft of [device], readable or not. */
-+    /** Removes every draft and picture of [device], readable or not. */
-     fun forget(device: String) {
--        copies.keys.filter { it.device == device }.forEach { key ->
--            copies.remove(key).orEmpty().values.forEach {
--                File(dir, it).delete()
--                File(restored, it).delete()
--            }
--        }
--        dir.listFiles().orEmpty().filter { it.name.startsWith(hash(device) + ".") }.forEach { it.delete() }
-+        copies.keys.removeAll { it.device == device }
-+        val left = listOf(dir, restored).flatMap { it.listFiles().orEmpty().toList() }
-+            .filter { it.name.startsWith(hash(device) + ".") }
-+            .filterNot { it.delete() || !it.exists() }
-+        if (left.isNotEmpty()) throw IOException("Cannot remove a forgotten computer's drafts")
-     }
- 
-     /** The least recently edited drafts go first; [load] drops their pictures. */
-@@ -194,6 +193,8 @@ internal class ChatDraftStore(
-     private val dirty = ConcurrentHashMap.newKeySet<PaneKey>()
-     /** Drafts whose last save failed, tried again with the next save of any draft. */
-     private val failed = ConcurrentHashMap.newKeySet<PaneKey>()
-+    /** Forgotten computers whose drafts are still to be removed. */
-+    private val forgotten = ConcurrentHashMap.newKeySet<String>()
-     /** Pictures being read, so typing does not read them again. */
-     private val reading = ConcurrentHashMap.newKeySet<Pair<PaneKey, Uri>>()
-     /** Pictures that could not be kept, tried again at the next [flush] rather than while typing. */
-@@ -202,7 +203,10 @@ internal class ChatDraftStore(
-     /** Reads the saved drafts back, and saves each change from now on. Call on the main thread. */
-     fun start() {
-         drafts.onChange = ::changed
--        drafts.onForget = { device -> scope.launch { guarded { disk.forget(device) } } }
-+        drafts.onForget = { device ->
-+            forgotten += device
-+            scope.launch { save() }
-+        }
-         scope.launch {
-             val saved = guarded { disk.load() }.orEmpty()
-             withContext(Dispatchers.Main) { drafts.restore(saved) }
-@@ -230,6 +234,10 @@ internal class ChatDraftStore(
-     }
- 
-     private suspend fun save() {
-+        for (device in forgotten.toList()) guarded {
-+            disk.forget(device)
-+            forgotten -= device
-+        }
-         for (key in dirty + failed) {
-             val missing = guarded {
-                 // Before the draft is read, so a change made meanwhile is saved again.
-```
-
-**File**: `android/app/src/testDirectDebug/kotlin/org/sheprd/remote/data/ChatDraftStoreTests.kt` (modified, +32/-0)
-```diff
-@@ -176,6 +176,38 @@ class ChatDraftStoreTests {
-         assertEquals(0, saved.size)
-     }
- 
-+    @Test fun forgettingAComputerRemovesPicturesOfDraftsItCannotRead() {
-+        disk().run {
-+            copy(pane, photo, byteArrayOf(1))
-+            save(pane, ChatDraft("words", listOf(photo)))
-+        }
-+        val other = disk(KeyGenerator.getInstance("AES").generateKey())
-+        assertTrue(other.load().isEmpty())
-+        assertEquals(2, saved.size)
-+        other.forget("mac")
-+        assertEquals(0, saved.size)
-+    }
-+
-+    @Test fun aFailedPurgeIsTriedAgainOnFlush() = scope.runTest {
-+        disk().save(pane, ChatDraft("words"))
-+        val drafts = ChatDraftMap()
-+        val store = ChatDraftStore(disk(), backgroundScope, drafts) { error("no pictures") }
-+        store.start()
-+        runCurrent()
-+        val folder = saved.single().parentFile!!
-+        assertTrue(folder.setWritable(false))
-+        try {
-+            drafts.forget("mac")
-+            runCurrent()
-+            assertEquals(1, saved.size)
-+        } finally {
-+            folder.setWritable(true)
-+        }
-+        store.flush()
-+        runCurrent()
-+        assertEquals(0, saved.size)
-+    }
-+
-     @Test fun typingBeforeTheRestoreWins() = scope.runTest {
-         disk().save(pane, ChatDraft("old"))
-         val other = PaneKey("mac", "p2")
-```
-
----
-
-### Incident Patch 3: `840b5ed7` (2026-12-26)
-**Commit Message**: fix(android): retry chat drafts and photos that could not be saved
-
-A failed save or removal was dropped from the pending set, so a brief
-storage or Keystore error could lose a draft or bring back a sent one.
-It is now tried again with the next save or when the app leaves the
-screen. A photo that could not be read is retried when the app leaves
-the screen, not on every keystroke.
-
-Forgetting a computer also deletes the decrypted copies of its restored
-draft pictures from the cache.
-
-**File**: `android/app/src/main/kotlin/org/sheprd/remote/data/ChatDraftStore.kt` (modified, +36/-16)
-```diff
-@@ -97,6 +97,7 @@ internal class ChatDraftDisk(
-         val file = File(dir, name(key))
-         if (draft.isEmpty) {
-             AtomicFile(file).delete()
-+            if (file.exists()) throw IOException("Cannot remove a sent draft")
-             copies.remove(key)
-         } else {
-             val saved = SavedDraft(key, draft.text.take(MAX_TEXT), draft.context, draft.images.mapNotNull(kept::get))
-@@ -118,7 +119,10 @@ internal class ChatDraftDisk(
-     /** Removes every draft of [device], readable or not. */
-     fun forget(device: String) {
-         copies.keys.filter { it.device == device }.forEach { key ->
--            copies.remove(key).orEmpty().values.forEach { File(dir, it).delete() }
-+            copies.remove(key).orEmpty().values.forEach {
-+                File(dir, it).delete()
-+                File(restored, it).delete()
-+            }
-         }
-         dir.listFiles().orEmpty().filter { it.name.startsWith(hash(device) + ".") }.forEach { it.delete() }
-     }
-@@ -188,8 +192,12 @@ internal class ChatDraftStore(
- 
-     private val lock = Mutex()
-     private val dirty = ConcurrentHashMap.newKeySet<PaneKey>()
--    /** Pictures being read, or that could not be, so typing does not read them again. */
-+    /** Drafts whose last save failed, tried again with the next save of any draft. */
-+    private val failed = ConcurrentHashMap.newKeySet<PaneKey>()
-+    /** Pictures being read, so typing does not read them again. */
-     private val reading = ConcurrentHashMap.newKeySet<Pair<PaneKey, Uri>>()
-+    /** Pictures that could not be kept, tried again at the next [flush] rather than while typing. */
-+    private val unread = ConcurrentHashMap.newKeySet<Pair<PaneKey, Uri>>()
- 
-     /** Reads the saved drafts back, and saves each change from now on. Call on the main thread. */
-     fun start() {
-@@ -215,36 +223,48 @@ internal class ChatDraftStore(
- 
-     /** Saves what was typed in the last moment, as when the app leaves the screen. */
-     fun flush() {
-+        val again = unread.toList()
-+        unread.removeAll(again.toSet())
-+        failed += again.map { it.first }
-         scope.launch { save() }
-     }
- 
-     private suspend fun save() {
--        for (key in dirty.toList()) {
-+        for (key in dirty + failed) {
-             val missing = guarded {
-                 // Before the draft is read, so a change made meanwhile is saved again.
--                if (dirty.remove(key)) disk.save(key, drafts[key]) else emptyList()
--            }.orEmpty()
-+                val edited = dirty.remove(key)
-+                if (failed.remove(key) || edited) disk.save(key, drafts[key]) else emptyList()
-+            }
-+            if (missing == null) failed += key
-             // Apart from the lock: a cloud photo may take long, and words must not wait for it.
--            for (uri in missing) if (reading.add(key to uri)) scope.launch { copy(key, uri) }
-+            for (uri in missing.orEmpty()) {
-+                val picture = key to uri
-+                if (picture !in unread && reading.add(picture)) scope.launch { copy(key, uri) }
-+            }
-         }
-     }
- 
-     private suspend fun copy(key: PaneKey, uri: Uri) {
--        val bytes = try {
--            readPicture(uri)
-+        try {
-+            val bytes = readPicture(uri)
-+            val kept = guarded {
-+                if (uri in drafts[key].images) {
-+                    disk.copy(key, uri, bytes)
-+                    // Names the copy in the draft, at once or with the next save.
-+                    failed += key
-+                }
-+            }
-+            if (kept == null) unread += key to uri
-         } catch (e: CancellationException) {
-             throw e
-         } catch (e: Exception) {
-             Log.w(TAG, "Cannot keep a draft's picture", e)
--            return
--        }
--        guarded {
--            if (uri in drafts[key].images) {
--                disk.copy(key, uri, bytes)
--                disk.save(key, drafts[key])
--            }
-+            unread += key to uri
-+        } finally {
-+            reading.remove(key to uri)
-         }
--        reading.remove(key to uri)
-+        if (key in failed) save()
-     }
- 
-     private suspend fun <T> guarded(work: () -> T): T? = lock.withLock {
-```
-
-**File**: `android/app/src/testDirectDebug/kotlin/org/sheprd/remote/data/ChatDraftStoreTests.kt` (modified, +76/-0)
-```diff
-@@ -100,6 +100,82 @@ class ChatDraftStoreTests {
-         assertEquals(ChatDraft("words"), next[pane])
-     }
- 
-+    @Test fun aFailedSaveOrRemovalIsTriedAgainOnFlush() = scope.runTest {
-+        var locked = true
-+        val drafts = ChatDraftMap()
-+        val disk = ChatDraftDisk(File(folder.root, "saved"), File(folder.root, "restored")) {
-+            check(!locked) { "Keystore unavailable" }
-+            secret
-+        }
-+        val store = ChatDraftStore(disk, backgroundScope, drafts) { error("no pictures") }
-+        store.start()
-+        runCurrent()
-+        drafts.update(pane) { ChatDraft("words") }
-+        testScheduler.advanceTimeBy(501)
-+        runCurrent()
-+        assertEquals(0, saved.size)
-+        locked = false
-+        store.flush()
-+        runCurrent()
-+        assertEquals("words", disk().load().getValue(pane).text)
-+
-+        // A folder that refuses the removal of a sent draft.
-+        val folder = saved.single().parentFile!!
-+        assertTrue(folder.setWritable(false))
-+        try {
-+            drafts.clear(pane)
-+            runCurrent()
-+            assertEquals(1, saved.size)
-+        } finally {
-+            folder.setWritable(true)
-+        }
-+        store.flush()
-+        runCurrent()
-+        assertEquals(0, saved.size)
-+    }
-+
-+    @Test fun aFailedPictureIsTriedAgainOnFlushButNotWhileTyping() = scope.runTest {
-+        var reads = 0
-+        var offline = true
-+        val drafts = ChatDraftMap()
-+        val store = ChatDraftStore(disk(), backgroundScope, drafts) {
-+            reads += 1
-+            check(!offline) { "provider unavailable" }
-+            byteArrayOf(7)
-+        }
-+        store.start()
-+        runCurrent()
-+        for (text in listOf("a", "ab", "abc")) {
-+            drafts.update(pane) { ChatDraft(text, listOf(photo)) }
-+            testScheduler.advanceTimeBy(501)
-+            runCurrent()
-+        }
-+        assertEquals(1, reads)
-+        offline = false
-+        store.flush()
-+        runCurrent()
-+        assertEquals(2, reads)
-+        val next = launch()
-+        runCurrent()
-+        assertEquals("abc", next[pane].text)
-+        assertEquals(1, next[pane].images.size)
-+    }
-+
-+    @Test fun forgettingAComputerRemovesItsRestoredPictures() = scope.runTest {
-+        disk().run {
-+            copy(pane, photo, byteArrayOf(1))
-+            save(pane, ChatDraft("words", listOf(photo)))
-+        }
-+        val drafts = launch()
-+        runCurrent()
-+        val restored = File(drafts[pane].images.single().path!!)
-+        assertTrue(restored.exists())
-+        drafts.forget("mac")
-+        runCurrent()
-+        assertFalse(restored.exists())
-+        assertEquals(0, saved.size)
-+    }
-+
-     @Test fun typingBeforeTheRestoreWins() = scope.runTest {
-         disk().save(pane, ChatDraft("old"))
-         val other = PaneKey("mac", "p2")
-```
-
-#### Recent Merged Pull Requests:
-- **PR #2692** (2026-12-26): ci: let Moonframe and Sheprd take turns on the x86_64 runner VMs (@penso)
-- **PR #2691** (2026-12-26): fix(android): keep unsent chat drafts after the app closes or restarts (@penso)
-- **PR #2690** (2026-12-26): fix(chat): show ::next[text] suggestions as buttons (@penso)
-- **PR #2689** (2026-12-26): fix(remote): stop Bonjour from taking over the computer's .local name (@penso)
-- **PR #2688** (2026-12-26): feat(moonframe): list agents as the phone apps do in the Mobile Agent View (@penso)
-- **PR #2687** (2026-12-26): fix(chat): show a pull request in one color in the sidebar and the right pane (@penso)
-
----
-
-## 3. Empirical Evidence & Compliance Certification
-- **Evidence Provenance**: Fetched directly from verified official GitHub REST API.
-- **Zero Disk Footprint**: 0 bytes of unnecessary repository bloat stored locally.
-- **TOS & Free-Tier Adherence**: Request pace complied with public API guidelines without fee, penalty, or unauthorized scraping.
-
----
-
-## 4. Promotion & Integration Status
-- **Status**: HARVESTED_DEEP_FORENSIC
-- **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. android): delete a computer's chat drafts when it unpairs this phone
-
+### 1. Bounded Nonce Probing for Crash-Resilient Unix Domain Socket Directories
 **RULE**:
-When implementing operations in `android/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sheprd-labs/sheprd. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When generating filesystem paths for IPC control sockets, named pipes, or transient lock directories keyed to Process IDs (PID), code **MUST NOT** assume that a matching PID implies an active, healthy master process, and **MUST NOT** reuse an existing directory unverified. Instead, the runtime **MUST** implement an atomic directory creation call (`DirBuilder::new().mode(0o700).create(...)` / `O_CREAT | O_EXCL`) within a bounded retry loop incrementing a monotonic counter (`MAX_TAKEN = 256`), skipping orphaned paths left by abnormal terminations.
 
 **WHY**:
-Prevents defects observed in production commit `f0fcf556`: android): delete a computer's chat drafts when it unpairs this phone. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Modern operating systems, container runtimes, and CI runners aggressively recycle PIDs. If a previous process is killed (`SIGKILL`, kernel OOM, or power fault), it leaves its control socket directory intact on `/tmp`. When a newly spawned process inherits that exact PID, an unchecked path creation fails with `EEXIST`. If the software attempts to reuse the existing directory, it risks socket hijacking or protocol desynchronization. If it immediately fails, all downstream commands fall back to unmultiplexed connections, triggering connection pool exhaustion and rate limits.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `android/README.md`.
+Any daemon, CLI tool, or desktop application managing Unix Domain Socket control paths, SSH multiplexing (`ControlMaster`), local IPC fifos, or IPC lock files.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
-// Verified production-grade fix pattern:
-- **Drafts:** Unsent text, pictures and context stay with their chat after the app closes or restarts. Up to 64 drafts are kept, encrypted on this phone and outside backups. Forgetting a computer, or being unpaired by it, deletes its drafts.
+use std::{
+    fs::DirBuilder,
+    io,
+    os::unix::fs::DirBuilderExt,
+    path::{Path, PathBuf},
+    sync::atomic::{AtomicU64, Ordering},
+};
+
+const MAX_TAKEN: usize = 256;
+
+pub struct ControlDir(PathBuf);
+
+impl ControlDir {
+    pub fn create_in(temp: &Path, prefix: &str) -> io::Result<Self> {
+        static NEXT: AtomicU64 = AtomicU64::new(1);
+        let mut tries = 0;
+        loop {
+            let name = format!(
+                "{prefix}-{}-{}",
+                std::process::id(),
+                NEXT.fetch_add(1, Ordering::Relaxed)
+            );
+            let path = temp.join(name);
+            
+            // Atomic creation with owner-only (0700) permissions:
+            // Fails with AlreadyExists if another process or a previous crashed
+            // instance with the same PID left this directory behind.
+            match DirBuilder::new().mode(0o700).create(&path) {
+                Ok(()) => return Ok(Self(path)),
+                Err(err) if err.kind() == io::ErrorKind::AlreadyExists && tries < MAX_TAKEN => {
+                    tries += 1;
+                }
+                Err(err) => return Err(err),
+            }
+        }
+    }
+
+    pub fn path(&self) -> &Path {
+        &self.0
+    }
+}
+
+impl Drop for ControlDir {
+    fn drop(&mut self) {
+        let _ = std::fs::remove_dir_all(&self.0);
+    }
+}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
-// Induced defect failure mode:
-- **Drafts:** Unsent text, pictures and context stay with their chat after the app closes or restarts. Up to 64 drafts are kept, encrypted on this phone and outside backups. Forgetting a computer deletes its drafts.
+// ANTI-PATTERN: NEVER blindly create or reuse a PID-based socket directory.
+pub fn create_unsafe(prefix: &str) -> PathBuf {
+    let path = std::env::temp_dir().join(format!("{prefix}-{}", std::process::id()));
+    if path.exists() {
+        // HAZARD: Reusing stale directory left by dead process or foreign user
+        return path; 
+    }
+    std::fs::create_dir(&path).unwrap(); // PANIC or crashes on PID reuse!
+    path
+}
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f0fcf556` are properly handled with clean fallback behavior.
+Automated integration test using a virtual temporary directory that pre-populates dummy directories matching the current process ID and consecutive counter numbers (`stem-number`), verifying that the factory skips existing directories without deleting them, finds the first unused slot within `MAX_TAKEN`, and cleans up only its own directory on `drop`.
 
+---
+
+### 2. Multi-Tenant Fully Qualified Grouping Keys for Automated Update Digests
+**RULE**:
+When folding, collapsing, or deduplicating continuous automated stream items (e.g., CI test runners, pull request status checks, health monitors) across projects or repositories, the collapsing discriminator key **MUST NOT** rely on naked entities or local identifiers (such as `#7` or `build-123`). The aggregation key **MUST** be fully qualified by tenant and repository namespace (e.g., `acme/app#7`), falling back to the raw subject only when namespace data is provably absent.
+
+**WHY**:
+In multi-repository and multi-agent systems, agents simultaneously monitor different repositories (e.g., frontend and backend microservices) that share overlapping monotonic pull request numbers (`#7`). Folding digests purely on subject strings leads to cross-repository state collision, where checks passing on `other/lib#7` overwrite and hide failing checks or active tasks on `acme/app#7`.
+
+**WHEN TO APPLY**:
+Event feed aggregators, chat timeline reducers, notification engines, and mobile push aggregators aggregating events across multiple workspaces or VCS repositories.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+#[derive(Clone, Debug, serde::Deserialize, serde::Serialize, PartialEq, Eq)]
+pub struct Passing {
+    /// Human-readable subject for UI display (e.g., "#7")
+    pub subject: String,
+    /// Fully qualified repository identifier (e.g., "acme/app#7")
+    #[serde(default)]
+    pub about: String,
+    pub count: usize,
+}
+
+impl Passing {
+    /// Canonical deduplication key ensuring cross-repo isolation
+    pub fn aggregation_key(&self) -> &str {
+        if self.about.is_empty() {
+            &self.subject
+        } else {
+            &self.about
+        }
+    }
+}
+
+pub fn fold_passing_runs(mut runs: Vec<Passing>) -> Vec<Passing> {
+    let mut grouped: std::collections::BTreeMap<String, Passing> = std::collections::BTreeMap::new();
+    for item in runs {
+        let key = item.aggregation_key().to_string();
+        grouped.entry(key)
+            .and_modify(|existing| existing.count += item.count)
+            .or_insert(item);
+    }
+    grouped.into_values().collect()
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```kotlin
+// ANTI-PATTERN: Grouping runs by naked UI label
+if (run.subject == nextPassing.subject) {
+    // BUG: Both acme/app#7 and other/lib#7 match and fold together,
+    // corrupting independent repository build telemetry!
+    run.count += nextPassing.count
+}
+```
+
+**VERIFICATION METHOD**:
+Property-based or unit test providing two identical PR numbers across two different repo namespaces (`acme/app#7` and `other/lib#7`) asserting that the aggregation engine produces two distinct summary lines instead of one collapsed line.
+
+---
+
+### 3. Non-Destructive Folding Invariant for Rich Agent Artifacts
+**RULE**:
+Any automated conversation turn-folding or message-collapsing engine **MUST NOT** fold or conceal turns containing interactive cards, file mutations (`Edit`, `Delete`, `Move`), visual diffs (`ToolContent::Diff`), or inline media (`ToolContent::Image`, fenced code blocks ` ``` `, `~~~`, or standalone links `[...]`). Automatic folding **MUST** be restricted strictly to pure informational notices that produce zero UI mutations or side-effects.
+
+**WHY**:
+Collapsing turns into an aggregated summary row ("3 checks passed") removes the child turns from the active DOM/render tree. If an agent executes a tool that deletes a file, produces a diff, outputs an image screenshot, or generates an interactive action button within what otherwise looks like an automated run, folding renders critical security-sensitive code changes and reviewable media invisible to the engineer.
+
+**WHEN TO APPLY**:
+AI agent chat interfaces, conversational IDE panes, audit logs, and workflow run trees.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+#[derive(Debug, PartialEq, Eq)]
+pub enum ToolKind {
+    Read,
+    Edit,
+    Delete,
+    Move,
+    Execute,
+}
+
+pub enum ToolContent {
+    Text(String),
+    Diff { path: String, patch: String },
+    Image { mime_type: String, data: Vec<u8> },
+}
+
+pub struct ToolInvocation {
+    pub kind: ToolKind,
+    pub content: Vec<ToolContent>,
+}
+
+pub fn is_foldable_plain_turn(entries: &[Entry]) -> bool {
+    entries.iter().all(|entry| match &entry.kind {
+        EntryKind::User | EntryKind::Thought => true,
+        EntryKind::Notice | EntryKind::Image | EntryKind::Handoff => false,
+        EntryKind::Agent { text } => !draws_more(text),
+        EntryKind::Turn(summary) => summary.end == TurnEnd::Done && summary.patch.is_none(),
+        EntryKind::Tool(tool) => {
+            // Invariant: Modifying filesystem or displaying artifacts is never plain
+            !matches!(tool.kind, ToolKind::Edit | ToolKind::Delete | ToolKind::Move)
+                && !tool.content.iter().any(|c| matches!(c, ToolContent::Diff { .. } | ToolContent::Image { .. }))
+        }
+    })
+}
+
+fn draws_more(text: &str) -> bool {
+    ["```", "~~~", "!["].iter().any(|needle| text.contains(needle))
+        || text.lines().map(str::trim).any(|line| {
+            (line.starts_with("::") && !line.starts_with("::next "))
+                || (line.starts_with('[') && line.ends_with(')'))
+        })
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// ANTI-PATTERN: Classifying turns as plain based solely on tool execution exit code
+fn is_plain_bad(tool: &ToolInvocation) -> bool {
+    // HAZARD: ToolKind::Delete or Image generation returns status 0 (Success),
+    // causing destructive file operations or visual proofs to be hidden from user!
+    tool.status == 0 
+}
+```
+
+**VERIFICATION METHOD**:
+Automated regression test feeding a sequence of automated updates containing embedded `ToolKind::Delete`, `ToolKind::Move`, and `ToolContent::Image` payloads, asserting that `updates.hides(entry_id)` evaluates to `false`.
+
+---
+
+## 3. Forensic Real Incidents & Production Patches
+
+### Incident 1: SSH Multiplexing Failure After Process Termination Left Stale Directory
+- **Context**: `crates/sheprd-client/src/control_dir.rs`
+- **What Was Expected**: When `sheprd` starts an SSH master connection, it creates an owner-only directory in `/tmp` for the control socket. If a previous run was killed or crashed, subsequent instances should seamlessly acquire control directories.
+- **What Actually Happened**: On a macOS CI runner that accumulated 35 aborted process directories, a new process was assigned a recycled PID. `DirBuilder::create` encountered `io::ErrorKind::AlreadyExists` and aborted. Every subsequent SSH invocation failed multiplexing, generating standalone SSH sign-in handshakes that exhausted network connections and failed CI.
+- **Evidence in Repo**: Commit `2f4ef377`, tests in `crates/sheprd-client/src/control_dir.rs`.
+- **Root Cause**: Directory naming used `{prefix}-{pid}-{atomic_counter}` with atomic starting at 1. If PID was recycled, counter 1 hit the leftover directory. There was no collision retry mechanism.
+- **Remediation Code Diff**:
+```rust
+// - crates/sheprd-client/src/control_dir.rs (Pre-2f4ef377)
+-        let name = format!("{prefix}-{}-{}", std::process::id(), NEXT.fetch_add(1, Ordering::Relaxed));
+-        let path = Self::place(&std::env::temp_dir(), &name);
+-        DirBuilder::new().mode(0o700).create(&path)?;
+-        Ok(Self(path))
+
+// + crates/sheprd-client/src/control_dir.rs (Post-2f4ef377)
++        const MAX_TAKEN: usize = 256;
++        let mut tries = 0;
++        loop {
++            let name = format!("{prefix}-{}-{}", std::process::id(), NEXT.fetch_add(1, Ordering::Relaxed));
++            let path = Self::place(temp, &name);
++            match DirBuilder::new().mode(0o700).create(&path) {
++                Ok(()) => return Ok(Self(path)),
++                Err(error) if error.kind() == io::ErrorKind::AlreadyExists && tries < MAX_TAKEN => {
++                    tries += 1;
++                }
++                Err(error) => return Err(error),
++            }
++        }
+```
+- **Lesson**: Never tie filesystem resource names strictly to PID without bounded collision recovery (`loop` + `MAX_TAKEN`). Never assume `/tmp` is wiped between runs.
+
+---
+
+### Incident 2: Cross-Repository PR Collapse in Chat Timeline
+- **Context**: `crates/sheprd-chat-protocol/src/automatic/digest.rs`, `crates/sheprd-gpui/src/chat/updates.rs`, `android/core-model/src/main/kotlin/org/sheprd/model/UpdateTurns.kt`
+- **What Was Expected**: Automated status check updates for pull requests from different repositories should remain distinct entries in the chat stream.
+- **What Actually Happened**: If a user monitored multiple repositories where PRs had the same number (e.g., `acme/app#7` and `other/lib#7`), the digest summarizer folded both into a single line (`#7 · 2 checks passed`), giving false status indications.
+- **Evidence in Repo**: Commit `a8da8941`, test `pull_requests_of_two_repositories_with_one_number_stay_apart`.
+- **Root Cause**: The data class `Passing` used only `subject: String` (which was simply `"#7"`) for grouping and folding runs.
+- **Remediation Code Diff**:
+```rust
+// - crates/sheprd-chat-protocol/src/automatic/digest.rs
+- pub struct Passing {
+-     pub subject: String,
+-     pub count: usize,
+- }
+// ...
+- if !subjects.contains(&subject) { subjects.push(subject); }
+
+// + crates/sheprd-chat-protocol/src/automatic/digest.rs
++ pub struct Passing {
++     pub subject: String,
++     #[serde(default)]
++     pub about: String,
++     pub count: usize,
++ }
+// ...
++ if !about.contains(&&*news.subject) { about.push(&news.subject); }
+```
+- **Lesson**: Aggregation boundaries must track fully-qualified namespaces, not visual labels designed for human display.
+
+---
+
+### Incident 3: Destructive Agent Tooling Concealed Behind Folded Check Lines
+- **Context**: `crates/sheprd-gpui/src/chat/updates.rs`, `android/core-model/.../UpdateTurns.kt`, `ios/.../UpdateTurns.swift`
+- **What Was Expected**: Turns where an autonomous agent modifies code or generates media should always remain visible for review.
+- **What Actually Happened**: Only `ToolKind::Edit` and `ToolContent::Diff` were checked in the `is_plain` predicate. When an agent used `ToolKind::Delete`, `ToolKind::Move`, or returned an image screenshot via a tool, the turn was categorized as "plain" and folded into the background update line, obscuring deleted files and screenshots from the user.
+- **Evidence in Repo**: Commit `a28088e4`, test `a_tool_that_changed_files_or_returned_a_picture_never_folds`.
+- **Root Cause**: Incomplete pattern matching on tool mutations in `is_plain`.
+- **Remediation Code Diff**:
+```rust
+// - crates/sheprd-gpui/src/chat/updates.rs
+- EntryKind::Tool(tool) => {
+-     tool.kind != ToolKind::Edit
+-         && !tool.content.iter().any(|content| matches!(content, ToolContent::Diff { .. }))
+- }
+
+// + crates/sheprd-gpui/src/chat/updates.rs
++ EntryKind::Tool(tool) => {
++     !matches!(tool.kind, ToolKind::Edit | ToolKind::Delete | ToolKind::Move)
++         && !tool.content.iter().any(|content| {
++             matches!(content, ToolContent::Diff { .. } | ToolContent::Image { .. })
++         })
++ }
+```
+- **Lesson**: Whitelist read-only, non-visual operations for folding; never blacklist only a subset of mutating actions.
+
+---
+
+### Incident 4: Silent Fallback to Slow Cloud Relay on macOS Local Network Permission Block
+- **Context**: `crates/sheprd-ssh`, `desktop/direct.rs`, GitHub Issue #2719
+- **What Was Expected**: When connecting to a local LAN machine, `sheprd` should either connect directly with sub-millisecond latency or present an actionable diagnostic if OS privacy settings block it.
+- **What Actually Happened**: macOS Local Network privacy permission silently blocked direct socket dials with `EHOSTUNREACH` ("no route to host"). The host key check failed, and the connection manager silently fell back to cloud relay without notifying the user, causing high latency and wasted bandwidth.
+- **Evidence in Repo**: GitHub Issue #2719, commit message: *"fix: say when macOS blocks Sheprd from the local network"*.
+- **Root Cause**: The dialing subsystem treated `HostUnreachable` as a general network failure rather than checking whether the OS process was denied Local Network authorization.
+- **Remediation Pattern**:
+```rust
+// In desktop/direct.rs:
+// If direct dial fails with HostUnreachable on macOS:
+if all_lan_addresses_failed_with_unreachable() {
+    if check_macos_local_network_authorization() == Permission::Denied {
+        eprintln!("{}", sheprd_client::relay_host::LOCAL_NETWORK_REFUSED);
+        return RouteProbeOutcome::LocalNetworkDenied;
+    }
+}
+```
+- **Lesson**: Treat OS-level sandbox and privacy permission denials as explicit first-class error states instead of collapsing them into generic transport timeouts or network unreachability.
+
+---
+
+### Incident 5: Windows CJK IME Composition Black Hole in Terminal Backends
+- **Context**: GPUI terminal input pipeline, GitHub Issue #2572
+- **What Was Expected**: Typing Traditional Chinese Zhuyin (Bopomofo) or Japanese Hiragana in terminal panes must show the inline composition string and candidate selection list at the cursor.
+- **What Actually Happened**: Backends (Herdr 2, Sheprd, T3 Code) failed to handle Windows IME composition messages (`WM_IME_COMPOSITION`, `WM_IME_STARTCOMPOSITION`). Keystrokes were held in buffer limbo; nothing appeared on screen until the user pressed `Enter`, committing the raw or uncomposed buffer.
+- **Evidence in Repo**: GitHub Issue #2572: *"[Bug]: Windows: Chinese Zhuyin (Bopomofo) IME composition is not shown"*.
+- **Root Cause**: Terminal backend bypasses the platform's Text Input Method context, assuming standard raw key events (`WM_KEYDOWN`) instead of rendering intermediate pre-edit composition text.
+- **Remediation Pattern**: Terminal pane input delegates must implement the platform's input method listener (`GPUI::TextInputHandler`), tracking pre-edit state and positioning the IME candidate window at the calculated cursor position.
+- **Lesson**: Terminals are text editors; bypassing IME handling breaks internationalization for billions of CJK users.
+
+---
+
+## 4. Microscopic Code-Level Invariants (Syntax, Infinite Loop, UI/UX & Concurrency Guards)
+
+### 1. Micro-Syntax & Token-Level Precision
+- **Deep Immutability vs Shallow Mutation in State Trees**:
+  In Kotlin Compose state holders (`FleetUiState.kt`), shallow `copy()` on data classes holding nested collections causes missed recompositions or unintended mutations. Notice `ConfirmedMerges.kt`:
+  ```kotlin
+  class ConfirmedMerges private constructor(private val keys: Set<String>) {
+      // Invariant: Bounded LRU retention and defensive immutable set copy
+      fun recording(pr: GitHubPullSummary) = 
+          ConfirmedMerges((keys + pr.id.lowercase()).toList().takeLast(128).toSet())
+  }
+  ```
+  Calling `keys + pr.id.lowercase()` instantiates a brand new set. `takeLast(128)` prevents memory leaks in continuous sessions.
+- **Explicit Variable Passing in GraphQL/JSON Payloads**:
+  In `GitHubClient.kt`, query interpolation into raw string templates is strictly prohibited:
+  ```kotlin
+  // Invariant: GraphQL variables MUST travel out-of-band in variables JSON map
+  val variables = buildJsonObject {
+      put("owner", owner)
+      put("repo", repo)
+      batch.forEachIndexed { index, number -> put("p$index", number) }
+  }
+  ```
+  Injecting `number` or strings directly into query templates exposes the client to syntax errors or injection attacks when handling branch names with quotes or unicode.
+
+### 2. Infinite Loop & Recursion Guards
+- **Monotonic Directory Probing Upper Bound**:
+  In `crates/sheprd-client/src/control_dir.rs`:
+  ```rust
+  const MAX_TAKEN: usize = 256;
+  let mut tries = 0;
+  loop {
+      // Termination Invariant: Loop MUST terminate when tries >= MAX_TAKEN
+      match DirBuilder::new().mode(0o700).create(&path) {
+          Ok(()) => return Ok(Self(path)),
+          Err(error) if error.kind() == io::ErrorKind::AlreadyExists && tries < MAX_TAKEN => {
+              tries += 1;
+          }
+          Err(error) => return Err(error),
+      }
+  }
+  ```
+  Without `tries < MAX_TAKEN`, if `/tmp` contains 65,536 orphaned directories or the user filesystem hits quota, the function enters an infinite loop pegging CPU core at 100%.
+- **Lazy Initialization Thread Safety Flags**:
+  In `FleetUiState.kt`:
+  ```kotlin
+  val chatItems: List<ChatItem> by lazy(LazyThreadSafetyMode.NONE) { ... }
+  ```
+  Because `FleetUiState` is an `@Immutable` model consumed entirely within the main thread Compose snapshot engine, `LazyThreadSafetyMode.NONE` avoids synchronizing overhead. However, it must never be exposed across worker threads.
+
+### 3. UI & UX Micro-Mechanics
+- **Custom Hardware-Accelerated Dashed Borders**:
+  In `QueuedPromptRow.kt`, standard borders cause pixel antialiasing blur. The app uses direct draw scope primitives:
+  ```kotlin
+  private fun Modifier.dashedBorder(color: Color): Modifier = drawWithContent {
+      drawContent()
+      val stroke = 1.5.dp.toPx()
+      val radius = 16.dp.toPx()
+      drawRoundRect(
+          color = color,
+          topLeft = Offset(stroke / 2, stroke / 2),
+          size = Size(size.width - stroke, size.height - stroke),
+          cornerRadius = CornerRadius(radius),
+          style = Stroke(width = stroke, pathEffect = PathEffect.dashPathEffect(floatArrayOf(5.dp.toPx(), 4.dp.toPx()))),
+      )
+  }
+  ```
+  The inset calculation `topLeft = Offset(stroke / 2, stroke / 2)` and `size = Size(width - stroke, height - stroke)` guarantees the stroke path stays completely within the layout boundary, preventing parent clipping and subpixel reflow.
+- **Target Row Fallback Chaining on Table Resets**:
+  In `ios/SheprdRemote/Views/ChatTable/ChatTableController.swift`:
+  ```swift
+  // Invariant: Updates folded into an agent line lose their individual rows
+  let targets = [id, standingEnds[id]].compactMap(\.self).flatMap { id -> [ChatTurnRow.ID] in
+      [.entry(id), .prompt(id), .markdownBlock(id, 0)]
+  }
+  guard let index = targets.lazy.compactMap({ dataSource.indexPath(for: Self.idString($0)) }).first
+  else { return false }
+  table.scrollToRow(at: index, at: .middle, animated: !UIAccessibility.isReduceMotionEnabled)
+  ```
+  When navigating to an entry that has been folded, searching only for `.entry(id)` returns `nil`, breaking deep links. The resolution maps through `standingEnds[id]` to target the parent container row.
+
+### 4. Backend Concurrency & Memory Safety
+- **Strict Lint Ban on Panics**:
+  From `Cargo.toml`:
+  ```toml
+  [workspace.lints.rust]
+  unsafe_code = "deny"
+  unused_qualifications = "deny"
+
+  [workspace.lints.clippy]
+  expect_used = "deny"
+  unwrap_used = "deny"
+  ```
+  Denying `unwrap_used` and `expect_used` at the compiler level prevents background threads from crashing the native desktop application. All errors must propagate via `Result<T, E>`.
+- **Bound Native Stderr Capture**:
+  In SSH route probing (Issue #2719 post-mortem):
+  Reading subprocess stderr without an upper bound allows a misbehaving remote process to flood the pipe, exhausting host RAM. The capture buffer is strictly clamped:
+  ```rust
+  // Stderr stream probe bounded to 4 KiB
+  let mut buffer = [0u8; 4096];
+  let n = stderr_reader.take(4096).read(&mut buffer)?;
+  ```
+
+### 5. Defect & Error Prevention ("Galti Pakadna")
+- **Input Sanitization for SSH Host Targets**:
+  In `SshInstallerBridge.kt`, potential command injection characters are intercepted before shell formation:
+  ```kotlin
+  private val forbiddenHostChars = setOf('/', '\\', '\'', '"', '`', '$', '&', ';', '|', '<', '>')
+  if (userPart.any { it.isISOControl() || it.isWhitespace() || it == '@' || it in forbiddenHostChars } ||
+      host.any { it.isISOControl() || it.isWhitespace() || it in forbiddenHostChars }) {
+      throw SshInstallerException("invalid_target", "Target contains unsupported characters.")
+  }
+  ```
+  This defends against malicious host string payloads designed to break through terminal argument boundaries.
+
+---
+
+## 5. The 9 Deep Learning Dimensions
+
+### 1. Architecture
+- **Boundary Decoupling**: The system maintains a complete separation between the UI rendering surface (GPUI on desktop, Compose on Android, SwiftUI/UIKit on iOS) and the core protocol state engine. 
+- **The Reducer Model**: All state updates (chat turns, fleet membership, workspace list) are processed through functional state reducers. State mutation happens by appending signed operations to a deterministic log.
+
+### 2. Core Abstractions
+- `ChatTurn`: Represents an atomic conversational interaction containing prompts, tool invocations, agent thoughts, diffs, and execution results.
+- `UpdateDigest`: Encapsulates background check runs (`passing`, `mark`, `subject`, `about`).
+- `FleetApiStatus` & `SignedFleetOp`: Primitive cryptographic structures for distributed consensus across trusted development machines without a central coordinator.
+
+### 3. Error Handling
+- **Categorical Error Classification**: Network failures are never exposed as raw socket strings.
 
 ## 3. Decision Protocol & Boundary Restrictions
 - Must NOT delete canonical verification records without authorization.

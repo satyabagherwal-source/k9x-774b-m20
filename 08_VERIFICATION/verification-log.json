@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261225-USCU",
-    "timestamp": "2026-12-25T13:24:04.494Z",
-    "repository": "matrixorigin/matrixone",
-    "learningId": "learn-github-matrixorigin-matrixone",
-    "contentHash": "4fd49d2aa3fd2c057bd942e4ba393a2a0382718ad1c37eb56b0b22ec4d1b0bb9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261225-U8PS",
     "timestamp": "2026-12-25T13:51:38.656Z",
     "repository": "xingkongliang/skills-manager",
@@ -7492,6 +7477,21 @@
     "contentHash": "bc489bdd22a4b702799591b80b9d2ad353694b786e328ff413ed122b9c5a007c",
     "status": "VERIFIED",
     "promotedRulesCount": 2,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-LZVR",
+    "timestamp": "2026-12-28T11:16:16.743Z",
+    "repository": "sheprd-labs/sheprd",
+    "learningId": "learn-github-sheprd-labs-sheprd",
+    "contentHash": "e40cef0d0491dc856a10f1671cb693dfd7b7263f7e00ad5c0dd58cf59d947b85",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,
