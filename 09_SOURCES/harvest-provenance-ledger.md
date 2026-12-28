@@ -22429,3 +22429,5 @@ Every entry in this ledger must capture:
 | `learn-github-ducaale-xh` | `https://github.com/ducaale/xh` | `edf1ea5d` | Multi-dimensional audit evidence | 2026-12-28T15:20:01.176Z |
 | `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `7b5ac84c` | Multi-dimensional audit evidence | 2026-12-28T15:39:00.613Z |
 | `learn-github-doobidoo-mcp-memory-service` | `https://github.com/doobidoo/mcp-memory-service` | `0a0a2e69` | Multi-dimensional audit evidence | 2026-12-28T15:39:02.561Z |
+| `learn-github-seekstorm-seekstorm` | `https://github.com/SeekStorm/SeekStorm` | `890be13a` | Multi-dimensional audit evidence | 2026-12-28T15:53:44.533Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `76f616f7` | Multi-dimensional audit evidence | 2026-12-28T15:53:46.836Z |

@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "9a4c1ee8",
+    "sourceVersion": "76f616f7",
     "license": "NOASSERTION",
-    "contentHash": "fc866ffa485009245d3ef9c830310d2cdfb564160557abc8b73959a49bc36e00",
-    "lastHarvestedAt": "2026-12-28T12:50:31.117Z",
+    "contentHash": "c4581951552ea2683c9e7b7b482da50882dd2b2ac12049a01973656df1dd5c3d",
+    "lastHarvestedAt": "2026-12-28T15:53:46.836Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -3353,10 +3353,10 @@
     "repository": "SeekStorm/SeekStorm",
     "platform": "github",
     "sourceUrl": "https://github.com/SeekStorm/SeekStorm",
-    "sourceVersion": "cd224fa2",
+    "sourceVersion": "890be13a",
     "license": "Apache-2.0",
-    "contentHash": "4884085c8dfd92d44ecf4d9ba164516c063c0485826dd726ec83ad6c018cf96d",
-    "lastHarvestedAt": "2026-12-24T03:48:29.356Z",
+    "contentHash": "ae0b84a98bf6af9fa357967bba8a19132c5cf018cfc6bbd14ffe287ebf0ad2b1",
+    "lastHarvestedAt": "2026-12-28T15:53:44.533Z",
     "learningId": "learn-github-seekstorm-seekstorm"
   },
   "serafimcloud-21st": {

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-28T15:39:12.286Z",
+  "last_updated": "2026-12-28T15:53:58.311Z",
   "total_verified_learnings": 9431,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41982,
+  "total_items": 41985,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112142,10 +112142,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "9a4c1ee8",
-      "content_hash": "337ba4c4f2ec439fff741f440a04b506be6308bcf4df56dd1f346b9a48619a60",
+      "source_version": "76f616f7",
+      "content_hash": "4a64789ced3dc293422d52720e5ebd1dea4c49d4f8f62eb4a563ebeae5dc32d9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T12:50:32.266Z"
+      "persisted_at": "2026-12-28T15:53:47.927Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -112179,9 +112179,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dathere-qsv-learnings",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "b9061e9a8ccc20c9fd94817d643b3e422559232766b868cf9a30b0511fe0c6ec",
+      "content_hash": "da757f27ee9410fefefcbdebd705a9243e41e9543aaa9ecb4d36eaa431e3eb5d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T12:50:40.441Z"
+      "persisted_at": "2026-12-28T15:53:56.112Z"
     },
     "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels": {
       "item_id": "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels",
@@ -224868,8 +224868,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "9a4c1ee8",
-      "content_hash": "fc866ffa485009245d3ef9c830310d2cdfb564160557abc8b73959a49bc36e00",
+      "source_version": "76f616f7",
+      "content_hash": "c4581951552ea2683c9e7b7b482da50882dd2b2ac12049a01973656df1dd5c3d",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -225532,6 +225532,11 @@
           "number": 16276,
           "title": "run SQL that quotes the table name; reject files with no data rows",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16289,
+          "title": "search,searchset): write output for an indexed CSV with no data rows",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225539,7 +225544,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T12:50:30.708Z",
+      "verified_at": "2026-12-28T15:53:46.380Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227372,10 +227377,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "9a4c1ee8",
-      "content_hash": "494fb7afbc8352d4730eb3f7b88ec49b1a4470c59c7257f88463bbaf57e8fdfd",
+      "source_version": "76f616f7",
+      "content_hash": "dda2608586af74ed832d106edbb25c62e15985c42d26d0f91440ea014e6e9213",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T12:50:31.884Z"
+      "persisted_at": "2026-12-28T15:53:47.607Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -227445,9 +227450,9 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "f574d12a66eef5e44860e004871ce81ddb0b8bcb8831e1fcca726871f3f1e70b",
+      "content_hash": "cb367b2c95234f6396ac1381df9e0a5351a83107e82f065a02502b105aa07968",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T12:50:40.108Z"
+      "persisted_at": "2026-12-28T15:53:55.785Z"
     },
     "learn-huggingface-qwen-qwen3-8-flash-next": {
       "learning_id": "learn-huggingface-qwen-qwen3-8-flash-next",
@@ -270376,8 +270381,8 @@
       "slug": "seekstorm-seekstorm",
       "platform": "github",
       "source_url": "https://github.com/SeekStorm/SeekStorm",
-      "source_version": "cd224fa2",
-      "content_hash": "4884085c8dfd92d44ecf4d9ba164516c063c0485826dd726ec83ad6c018cf96d",
+      "source_version": "890be13a",
+      "content_hash": "ae0b84a98bf6af9fa357967bba8a19132c5cf018cfc6bbd14ffe287ebf0ad2b1",
       "dossier_path": "07_PROJECT_LEARNING/seekstorm-seekstorm-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/seekstorm-seekstorm-learnings.md",
       "promoted_rules": [
@@ -270412,7 +270417,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T03:48:28.850Z",
+      "verified_at": "2026-12-28T15:53:44.057Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -270452,10 +270457,10 @@
       "relative_path": "08_VERIFICATION/seekstorm-seekstorm-verification-protocol-empirical-defect-shield-for-seekstorm-.md",
       "title": "Verification Protocol: Empirical Defect Shield for SeekStorm/SeekStorm",
       "repository": "SeekStorm/SeekStorm",
-      "source_version": "cd224fa2",
-      "content_hash": "801b90319ca905f0692c40da4ddd407855a088aef54bbee038c650e59bd25f77",
+      "source_version": "890be13a",
+      "content_hash": "06811948e20a8010e7bd07dc43668460ca9229a9b1ffc59552af8842975ee71a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T03:48:30.867Z"
+      "persisted_at": "2026-12-28T15:53:45.845Z"
     },
     "candidate_directive-ios-make-constantstoexport-return-type-non-optional": {
       "item_id": "candidate_directive-ios-make-constantstoexport-return-type-non-optional",
@@ -270525,9 +270530,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for seekstorm-seekstorm-learnings",
       "repository": "seekstorm-seekstorm-learnings",
       "source_version": "HEAD",
-      "content_hash": "099bbf0d62597663cf5ed53828c1bbbb073a2e8f8b220103ab1caee83ac33362",
+      "content_hash": "2bb62f5f4fb53437ab21749c50fcca86f1871d67382490feb38f260df587dc6c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T14:28:42.081Z"
+      "persisted_at": "2026-12-28T15:53:52.952Z"
     },
     "rule-8638": {
       "learning_id": "rule-8638",
@@ -289697,10 +289702,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-seekstorm-seekstorm-technical-construction-intelligence-seekstorm-seekstorm-core.md",
       "title": "Technical Construction Intelligence: SeekStorm/SeekStorm Core Invariants",
       "repository": "SeekStorm/SeekStorm",
-      "source_version": "cd224fa2",
-      "content_hash": "2e0b3da71585bd4fcc6852508dd6391756ccdec0794bbc04d6b783d6a141a287",
+      "source_version": "890be13a",
+      "content_hash": "037ea978ed2f5dca8aedf536a1254187e75eda7d1911380709e1f25654c35cd1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T03:48:30.363Z"
+      "persisted_at": "2026-12-28T15:53:45.470Z"
     },
     "domain_intelligence-architecture-intelligence-keyboardkit-keyboardkit-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-keyboardkit-keyboardkit-learnings-core-invariants",
@@ -362000,9 +362005,9 @@
       "title": "Technical Construction Intelligence: seekstorm-seekstorm-learnings Core Invariants",
       "repository": "seekstorm-seekstorm-learnings",
       "source_version": "HEAD",
-      "content_hash": "4b20357b6bc8333aa81615ccdc0a68bea03a4d1d1029c2fe4247c5b16f24bc96",
+      "content_hash": "c29034b5db0f688c17970327a41593b20dee043cb42fa45e8fb485e3af3fbe1d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T14:28:41.630Z"
+      "persisted_at": "2026-12-28T15:53:52.630Z"
     },
     "rule-10230": {
       "learning_id": "rule-10230",
@@ -547582,13 +547587,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-RH2J-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-J3HY-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "3135a1ab183dfe339b742f26027809f0b15d4698e693ca45ead8527a66e69619",
+      "content_hash": "2f509ef35714d26f740c1d02c391cb23bc3d587e52159fbefc9d4d5ddd7ecbc7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T14:36:29.612Z"
+      "persisted_at": "2026-12-28T15:53:57.622Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -547598,9 +547603,9 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "e573da9eeaabc2d67df45cc9342af18901d3aa0f85b95d02640b6c215b31a402",
+      "content_hash": "ae4e68c487319c4cffe7816136264851a3d87ba2a284cf5258f0307842970fd3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T14:36:29.965Z"
+      "persisted_at": "2026-12-28T15:53:57.986Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings",
@@ -547610,9 +547615,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "d68cba75029f08e8001258ef9a93e1c25afec16dcc19e2abae6f0f8607e9555d",
+      "content_hash": "8a8b25398675c11d69eafe614441103c8c859c281045a0705c16d4f1aedd4555",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T14:36:30.275Z"
+      "persisted_at": "2026-12-28T15:53:58.311Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",
@@ -591811,6 +591816,44 @@
       "content_hash": "2b013abe162a10a76a3174873e4ecaed3510de880026806658d3063380d2c9a6",
       "domain_letter": "H",
       "persisted_at": "2026-12-28T15:39:09.661Z"
+    },
+    "candidate_directive-fixed-phrase-queries-with-repeated-terms": {
+      "item_id": "candidate_directive-fixed-phrase-queries-with-repeated-terms",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IZD9-fixed-phrase-queries-with-repeated-terms.md",
+      "title": "Fixed phrase queries with repeated terms",
+      "repository": "seekstorm-seekstorm-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d5c1b9c51eb4c6f4ea6cd6d5afa3964c6959db139d099603133549cfbcdc6afd",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T15:53:52.270Z"
+    },
+    "rule-16289": {
+      "learning_id": "rule-16289",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16289,
+      "title": "search,searchset): write output for an indexed CSV with no data rows",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "76f616f7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T15:53:46.380Z"
+    },
+    "candidate_directive-search-searchset-write-output-for-an-indexed-csv-with-no-data-rows": {
+      "item_id": "candidate_directive-search-searchset-write-output-for-an-indexed-csv-with-no-data-rows",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-J1SQ-search-searchset-write-output-for-an-indexed-csv-with-no-data-rows.md",
+      "title": "search,searchset): write output for an indexed CSV with no data rows",
+      "repository": "dathere-qsv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f3f67b60ad744213454370535a3fd508247f3c48fcc114d62260cafbcc9755f3",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-28T15:53:55.419Z"
     }
   },
   "ai-builder-brain": {

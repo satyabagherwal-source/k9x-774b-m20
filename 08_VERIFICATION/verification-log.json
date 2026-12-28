@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261225-VFTI",
-    "timestamp": "2026-12-25T17:36:31.446Z",
-    "repository": "risingwavelabs/risingwave",
-    "learningId": "learn-github-risingwavelabs-risingwave",
-    "contentHash": "752eabc264e269a343c7ed3987ca24749ec3733ad426f89333ac2b85c2b44c8e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261225-VHGN",
-    "timestamp": "2026-12-25T17:36:33.575Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "65773ad463099931854388e4d38f2f62b913287cea056a43153390ab9aa64038",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261225-AG5S",
     "timestamp": "2026-12-25T18:16:11.344Z",
     "repository": "sharkdp/bat",
@@ -7490,6 +7460,36 @@
     "repository": "doobidoo/mcp-memory-service",
     "learningId": "learn-github-doobidoo-mcp-memory-service",
     "contentHash": "b9753c95213bedf8ce3c0461c138eb5c493e1929ea10e0d7ef744d4b1e398b5b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-ITE6",
+    "timestamp": "2026-12-28T15:53:44.526Z",
+    "repository": "SeekStorm/SeekStorm",
+    "learningId": "learn-github-seekstorm-seekstorm",
+    "contentHash": "ae0b84a98bf6af9fa357967bba8a19132c5cf018cfc6bbd14ffe287ebf0ad2b1",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-IV65",
+    "timestamp": "2026-12-28T15:53:46.829Z",
+    "repository": "dathere/qsv",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "c4581951552ea2683c9e7b7b482da50882dd2b2ac12049a01973656df1dd5c3d",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

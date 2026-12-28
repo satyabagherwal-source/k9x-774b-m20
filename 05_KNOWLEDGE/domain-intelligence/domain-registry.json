@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T15:39:11.968Z",
+  "last_updated": "2026-12-28T15:53:57.986Z",
   "total_records": 4937,
   "domains": {
     "A": {
@@ -14994,8 +14994,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "494fb7afbc8352d4730eb3f7b88ec49b1a4470c59c7257f88463bbaf57e8fdfd",
-      "created_at": "2026-12-28T12:50:31.884Z"
+      "content_hash": "dda2608586af74ed832d106edbb25c62e15985c42d26d0f91440ea014e6e9213",
+      "created_at": "2026-12-28T15:53:47.607Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -15063,8 +15063,8 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-learnings-architecture-intelligence-dathere-qsv-learnings-core-invar.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "f574d12a66eef5e44860e004871ce81ddb0b8bcb8831e1fcca726871f3f1e70b",
-      "created_at": "2026-12-28T12:50:40.108Z"
+      "content_hash": "cb367b2c95234f6396ac1381df9e0a5351a83107e82f065a02502b105aa07968",
+      "created_at": "2026-12-28T15:53:55.785Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants",
@@ -28107,8 +28107,8 @@
       "title": "Technical Construction Intelligence: SeekStorm/SeekStorm Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-seekstorm-seekstorm-technical-construction-intelligence-seekstorm-seekstorm-core.md",
       "repository": "SeekStorm/SeekStorm",
-      "content_hash": "2e0b3da71585bd4fcc6852508dd6391756ccdec0794bbc04d6b783d6a141a287",
-      "created_at": "2026-12-24T03:48:30.363Z"
+      "content_hash": "037ea978ed2f5dca8aedf536a1254187e75eda7d1911380709e1f25654c35cd1",
+      "created_at": "2026-12-28T15:53:45.470Z"
     },
     "DOM-D-BFBE4A28": {
       "record_id": "DOM-D-BFBE4A28",
@@ -44470,8 +44470,8 @@
       "title": "Technical Construction Intelligence: seekstorm-seekstorm-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-seekstorm-seekstorm-learnings-technical-construction-intelligence-seekstorm-seek.md",
       "repository": "seekstorm-seekstorm-learnings",
-      "content_hash": "4b20357b6bc8333aa81615ccdc0a68bea03a4d1d1029c2fe4247c5b16f24bc96",
-      "created_at": "2026-12-22T14:28:41.630Z"
+      "content_hash": "c29034b5db0f688c17970327a41593b20dee043cb42fa45e8fb485e3af3fbe1d",
+      "created_at": "2026-12-28T15:53:52.630Z"
     },
     "DOM-D-F29632A9": {
       "record_id": "DOM-D-F29632A9",
@@ -81344,8 +81344,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "e573da9eeaabc2d67df45cc9342af18901d3aa0f85b95d02640b6c215b31a402",
-      "created_at": "2026-12-28T14:36:29.965Z"
+      "content_hash": "ae4e68c487319c4cffe7816136264851a3d87ba2a284cf5258f0307842970fd3",
+      "created_at": "2026-12-28T15:53:57.986Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",

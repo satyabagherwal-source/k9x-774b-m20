@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-22T14:28:40.873Z",
+  "timestamp": "2026-12-28T15:53:52.054Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-seekstorm-seekstorm-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [seekstorm-seekstorm-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-22T14:28:40.873Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-28T15:53:52.054Z`  
 > **Learning ID**: `LEARN-EVO-seekstorm-seekstorm-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
 - **Secondary Corroborating Domains**: J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 58%
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from seekstorm-seekstorm-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/seekstorm-seekstorm-learnings.md`  
 > **Source**: github ([https://github.com/SeekStorm/SeekStorm](https://github.com/SeekStorm/SeekStorm))  
-> **Source Version**: `1b09c1de`  
+> **Source Version**: `890be13a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T14:28:29.709Z  
+> **Timestamp**: 2026-12-28T15:53:43.529Z  
 > **Learning ID**: `learn-github-seekstorm-seekstorm`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/seekstorm-seekstorm-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/SeekStorm/SeekStorm](https://github.com/SeekStorm/SeekStorm))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T14:28:29.701Z  
+> **Harvest Timestamp**: 2026-12-28T15:53:43.389Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: SeekStorm: vector & lexical search - in-process library & multi-tenancy server, in Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 1946 stars
+- **Stars / Engagement**: 1949 stars
 
 ---
 
@@ -449,9 +449,24 @@ fn verify_docid(a: &[ResultItem], b: &[ResultItem], display: bool) -> usize {
     let len = a.len().max(b.len());
     for i in 0..len {
         match (a.get(i), b.get(i)) {
-            (Some(x), Some(y)) if x.doc_id != y.doc_id /*|| (x.score - y.score).abs() > f32::EPSILON*/ => if display {println!("index {}: {} {} != {} {}",i,x.doc_id,x.score,y.doc_id,y.score)},
-            (Some(x), None) => if display {println!("index {}: {} {} only in a",i,x.doc_id,x.score)},
-            (None, Some(y)) => if display {println!("index {}: {} {} only in b",i,y.doc_id,y.score)},
+            (Some(x), Some(y)) if x.doc_id != y.doc_id => {
+                if display {
+                    println!(
+                        "index {}: {} {} != {} {}",
+                        i, x.doc_id, x.score, y.doc_id, y.score
+                    )
+                }
+            }
+            (Some(x), None) => {
+                if display {
+                    println!("index {}: {} {} only in a", i, x.doc_id, x.score)
+                }
+            }
+            (None, Some(y)) => {
+                if display {
+                    println!("index {}: {} {} only in b", i, y.doc_id, y.score)
+                }
+            }
             _ => continue, // equal, so nothing to record
         }
         mismatch_count += 1;
@@ -530,21 +545,13 @@ async fn main() -> Result<(), Box<dyn Error + Send + Sync>> {
             }
 
             let mut index_arc = create_index(&index_path, index_config, &schema, &[])
-                //set force_shard_number manually to the number of physical cores, if benchmark is running within WSL or other Virtualized environments that do not correctly detect the number of physical cores.
-                //.force_shard_number(14)
-                .await
-                .unwrap();
-
-            // ingest data
-            index_arc.ingest_json(&ingest_path).await;
-
-            let index_time
+                //set force_shard_number manually to the number of physical cores, if benchmark is running within WSL or other Virtualized environments that do not correctly
 ```
 
 ### Core Architecture Module: `seekstorm/src/add_result.rs`
 ```
 use ahash::AHashSet;
-use smallvec::{SmallVec, smallvec};
+use smallvec::SmallVec;
 use std::cmp::Ordering;
 
 use crate::{
@@ -603,14 +610,22 @@ pub(crate) fn get_next_position_singlefield(plo: &mut NonUniquePostingListObject
     }
 }
 
+/// Index of the current position within the embedded positions of all fields: skips the positions of all previous fields.
+/// Positions are embedded for a maximum of three fields, therefore no loop over the previous fields is required.
+#[inline(always)]
+pub(crate) fn embedded_position_index(plo: &NonUniquePostingListObjectQuery) -> usize {
+    plo.p_pos as usize
+        + match plo.p_field {
+            0 => 0,
+            1 => plo.field_vec[0].1,
+            _ => plo.field_vec[0].1 + plo.field_vec[1].1,
+        }
+}
+
 #[inline(always)]
 pub(crate) fn get_next_position_multifield(plo: &mut NonUniquePostingListObjectQuery) -> u32 {
     if plo.is_embedded {
-        return plo.embedded_positions[if plo.p_field == 0 {
-            plo.p_pos as usize
-        } else {
-            plo.field_vec[plo.p_field - 1].1 + plo.p_pos as usize
-        }];
+        return plo.embedded_positions[embedded_position_index(plo)];
     }
 
     if (plo.byte_array[plo.positions_pointer] & STOP_BIT) != 0 {
@@ -637,7 +652,7 @@ pub(crate) fn get_next_position_multifield(plo: &mut NonUniquePostingListObjectQ
 /// BM25 is default baseline in IR academics, but exhibits inferior relevance for practical use
 #[allow(clippy::too_many_arguments)]
 #[inline(always)]
-pub(crate) fn add_result_singleterm_multifield(
+pub(crate) fn add_result_singleterm_multifield<'a>(
     shard: &Shard,
     docid: usize,
     result_count: &mut i32,
@@ -648,8 +663,10 @@ pub(crate) fn add_result_singleterm_multifield(
     field_filter_set: &AHashSet<u16>,
     facet_filter: &[FilterSparse],
 
-    plo_single: &PostingListObjectSingle,
+    non_unique_query_list: &mut [NonUniquePostingListObjectQuery<'a>],
+    plo_single: &PostingListObjectSingle<'a>,
     not_query_list: &mut [PostingListObjectQuery],
+    phrase_query: bool,
     block_score: f32,
 ) {
     if shard.indexed_field_vec.len() == 1 {
@@ -662,8 +679,10 @@ pub(crate) fn add_result_singleterm_multifield(
             result_type,
             field_filter_set,
             facet_filter,
+            non_unique_query_list,
             plo_single,
             not_query_list,
+            phrase_query,
             block_score,
         );
         return;
@@ -738,10 +757,10 @@ pub(crate) fn add_result_singleterm_multifield(
         return;
     };
 
-    let mut field_vec: SmallVec<[(u16, usize); 2]> = SmallVec::new();
-    let mut field_vec_ngram1: SmallVec<[(u16, usize); 2]> = SmallVec::new();
-    let mut field_vec_ngram2: SmallVec<[(u16, usize); 2]> = SmallVec::new();
-    let mut field_vec_ngram3: SmallVec<[(u16, usize); 2]> = SmallVec::new();
+    let mut field_vec: SmallVec<(u16, usize), 2> = SmallVec::new();
+    let mut field_vec_ngram1: SmallVec<(u16, usize), 2> = SmallVec::new();
+    let mut field_vec_ngram2: SmallVec<(u16, usize), 2> = SmallVec::new();
+    let mut field_vec_ngram3: SmallVec<(u16, usize), 2> = SmallVec::new();
 
     match *result_type {
         ResultType::Count => {
@@ -766,6 +785,17 @@ pub(crate) fn add_result_singleterm_multifield(
                         return;
                     }
                 }
+            }
+
+            if phrase_query
+                && !phrase_match_singleterm_multifield(
+                    shard,
+                    plo_single,
+                    non_unique_query_list,
+                    field_filter_set,
+                )
+            {
+                return;
             }
 
             facet_count(shard, search_result, docid);
@@ -798,30 +828,7 @@ pub(crate) fn add_result_singleterm_multifield(
                     let mut match_flag = false;
                     for field in field_vec.iter() {
                         if field_filter_set.contains(&field.0) {
-                            match_flag = true;
-                        }
-                    }
-                    if !match_flag {
-                        return;
-                    }
-                }
-            }
-        }
-        ResultType::TopkCount => {
-            if !field_filter_set.is_empty() {
-                decode_positions_singleterm_multifield(
-                    shard,
-                    plo_single,
-                    &mut field_vec,
-                    &mut field_vec_ngram1,
-                    &mut field_vec_ngram2,
-                    &mut field_vec_ngram3,
-                );
-
-                if field_vec.len() + field_filter_set.len() <= shard.indexed_field_vec.len() {
-                    let mut match_flag = false;
-                    for field in field_vec.iter() {
-                        if field_filter_set.
+  
 ```
 
 ### Core Architecture Module: `seekstorm/src/clustering.rs`
@@ -1633,7 +1640,7 @@ impl Shard {
                 }
                 DocumentCompression::Lz4 => {
                     let decompressed_doc =
-                        lz4_flex::decompress_size_prepended(compressed_doc).unwrap();
+                        lz4_flex::block::decompress_size_prepended(compressed_doc).unwrap();
                     let doc: Document = serde_json::from_slice(&decompressed_doc).unwrap();
                     doc
                 }
@@ -1679,7 +1686,7 @@ impl Shard {
                 }
                 DocumentCompression::Lz4 => {
                     let decompressed_doc =
-                        lz4_flex::decompress_size_prepended(compressed_doc).unwrap();
+                        lz4_flex::block::decompress_size_prepended(compressed_doc).unwrap();
                     let doc: Document = serde_json::from_slice(&decompressed_doc).unwrap();
                     doc
                 }
@@ -1793,11 +1800,11 @@ impl Shard {
             }
             DocumentCompression::Lz4 => {
                 let serialized = serde_json::to_vec(&document).unwrap();
-                lz4_flex::compress_prepend_size(&serialized)
+                lz4_flex::block::compress_prepend_size(&serialized)
             }
             DocumentCompression::Zstd => {
                 let serialized = serde_json::to_vec(&document).unwrap();
-                zstd::encode_all(serialized.a
+                zstd::en
 ```
 
 ### Core Architecture Module: `seekstorm/src/geo_search.rs`
@@ -2020,7 +2027,7 @@ mod tests {
     fn passes(center: &Point, radius_km: f64, p: &Point) -> bool {
         let ranges = point_distance_to_morton_ranges(center, radius_km, &DistanceUnit::Kilometers);
         let code = encode_morton_2_d(p);
-        ranges.iter().any(|r| r.contains(&code))
+        morton_ranges_contain_morton_code(&ranges, code)
     }
 
     #[test]
@@ -2184,6 +2191,7 @@ pub(crate) fn add_fragment<'a>(
     let mut expected_pattern = usize::MAX;
     let mut expected_index = usize::MAX;
 
+    let mut first_start = 0;
     let mut first_end = 0;
     let mut set = vec![0; query_terms_ac.patterns_len()];
     let mut sequence_length = 1;
@@ -2193,6 +2201,7 @@ pub(crate) fn add_fragment<'a>(
     } else {
         for mat in query_terms_ac.find_iter(fragment.text) {
             if first_end == 0 {
+                first_start = mat.start();
                 first_end = mat.end();
             }
 
@@ -2227,9 +2236,25 @@ pub(crate) fn add_fragment<'a>(
             Some(value) => idx += value,
         }
 
-        let adjusted_fragment = &fragment.text[idx..];
-        fragment.text = adjusted_fragment;
+        let mut end = fragment.text.len();
         fragment.trim_left = true;
+        if idx > first_start {
+            idx = (first_end - fragment_size).min(first_start);
+            while !fragment.text.is_char_boundary(idx) {
+                idx -= 1;
+            }
+            idx = fragment.text[..idx].rfind(' ').map_or(0, |pos| pos + 1);
+
+            end = first_end;
+            end += fragment.text[end..]
+                .find(' ')
+                .unwrap_or(fragment.text.len() - end);
+            fragment.trim_right = end < fragment.text.len();
+            fragment.trim_left = idx > 0;
+        }
+
+        let adjusted_fragment = &fragment.text[idx..end];
+        fragment.text = adjusted_fragment;
     } else if fragment.text.len() > fragment_size {
         let mut idx = fragment_size;
 
@@ -2307,23 +2332,7 @@ pub(crate) fn top_fragments_from_field(
                     FieldType::Json => {
                         if matches!(value, Value::Object { .. }) {
                             let mut strings_vec: Vec<String> = Vec::new();
-                            object_values_to_string_vec_recursive(value, &mut strings_vec);
-                            strings_vec.join(" ")
-                        } else {
-                            serde_json::from_value::<String>(value.clone())
-                                .unwrap_or(value.to_string())
-                        }
-                    }
-                    FieldType::Text | FieldType::String16 | FieldType::String32 => {
-                        serde_json::from_value::<String>(value.clone()).unwrap_or(value.to_string())
-                    }
-                    _ => value.to_string(),
-                };
-
-                let mut fragments: Vec<Fragment> = Vec::new();
-
-                let mut last = 0;
-           
+                            object_values_to_string_vec_recursive(value, &mut strings_vec)
 ```
 
 
@@ -2353,67 +2362,68 @@ pub(crate) fn top_fragments_from_field(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1b09c1de` (2026-12-22)
-**Commit Message**: Faster result aggregation from multi-sharded index
+### Incident Patch 1: `890be13a` (2026-12-28)
+**Commit Message**: Fixed phrase queries with repeated terms
 
-### Improved
+### Fixed
 
-- Faster result aggregation from multi-sharded index, resulting in up to 3× faster query speed, especially for higher `Topk` and `TopkCount` (100, 1000).
+- Fixed **phrase queries** that consist solely of **repeated terms**, like "alpha alpha" or "the the":
+  - Documents where the repeated terms are not adjacent are no longer returned or counted. Fixed for all result types (`Topk`, `TopkCount`, `Count`), for both committed and uncommitted documents (realtime search).
+  - Phrases of a repeated frequent word, like "the the", no longer return the unfiltered results of the single word.
+  - Fixed incomplete result counts for indexes with more than 65,536 documents per shard.
+  - Fixed a crash for indexes with a single indexed field, if a document contains many occurrences of the term.
+- Fixed **phrase queries combined with a field filter** in multi-field indexes, where matching documents could be missed or wrong documents returned. Fixed for both committed and uncommitted documents.
+- Fixed **phrase queries in indexes with three or more indexed fields**, where matches in the third field could be missed or wrongly reported. Fixed for both committed and uncommitted documents.
+- Fixed **multi-term queries with a field filter** returning no results, if the index has only a single indexed fi
 
-### Added
-
-- `cargo bench` now displays mean and median latencies.
-- Added verification data sets for `cargo bench` for `result_length=10, 100, 1000`.
-
-- Faster query speed on WSL or other Virtualized environments where physical CPU detection is unreliable. All cores can be now utilized by setting the number of cores manually.
-- `SpinConfig.physical_cores: Option<usize>`
-  Allows to **manually** set the number of physical CPU cores. If `None` (default), the number of physical CPU cores is detected **automatically**.
-  On WSL or other Virtualized environments where physical CPU detection may be unreliable, this can be set manually.
-  The number of resulting worker threads to equals to the number of physical CPU cores minus one.
-  Usage: set this before the first query is issued, e.g. before create_index or open_index: `set_spin_config(SpinConfig { spin_window: Duration::from_micros(20000),physical_cores:Some(14), ..Default::default()})`
-  Set this in combination wit
-
-**File**: `CHANGELOG.md` (modified, +23/-0)
+**File**: `CHANGELOG.md` (modified, +30/-0)
 ```diff
-@@ -5,6 +5,29 @@ All notable changes to this project will be documented in this file.
+@@ -5,6 +5,36 @@ All notable changes to this project will be documented in this file.
  The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
  and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
  
-+## [5.4.1] - 2026-12-21
-+
-+### Improved
-+
-+- Faster result aggregation from multi-sharded index, resulting in up to 3× faster query speed, especially for higher `Topk` and `TopkCount` (100, 1000).
-+
-+### Added
-+
-+- `cargo bench` now displays mean and median latencies.
-+- Added verification data sets for `cargo bench` for `result_length=10, 100, 1000`.
-+
-+- Faster query speed on WSL or other Virtualized environments where physical CPU detection is unreliable. All cores can be now utilized by setting the number of cores manually.
-+- `SpinConfig.physical_cores: Option<usize>`
-+  Allows to **manually** set the number of physical CPU cores. If `None` (default), the number of physical CPU cores is detected **automatically**.
-+  On WSL or other Virtualized environments where physical CPU detection may be unreliable, this can be set manually.
-+  The number of resulting worker threads to equals to the number of physical CPU cores minus one.
-+  Usage: set this before the first query is issued, e.g. before create_index or open_index: `set_spin_config(SpinConfig { spin_window: Duration::from_micros(20000),physical_cores:Some(14), ..Default::default()})`
-+  Set this in combination with manually setting the shard number: `let mut index_arc = create_index(&index_path, index_config, &schema, &[]).force_shard_number(14).await.unwrap();`
++## [5.5.0] - 2026-12-27
 +
 +### Fixed
 +
-+- Fixed query_facets, result_sort, return_documents for single shard index.
++- Fixed **phrase queries** that consist solely of **repeated terms**, like "alpha alpha" or "the the":
++  - Documents where the repeated terms are not adjacent are no longer returned or counted. Fixed for all result types (`Topk`, `TopkCount`, `Count`), for both committed and uncommitted documents (realtime search).
++  - Phrases of a repeated frequent word, like "the the", no longer return the unfiltered results of the single word.
++  - Fixed incomplete result counts for indexes with more than 65,536 documents per shard.
++  - Fixed a crash for indexes with a single indexed field, if a document contains many occurrences of the term.
++- Fixed **phrase queries combined with a field filter** in multi-field indexes, where matching documents could be missed or wrong documents returned. Fixed for both committed and uncommitted documents.
++- Fixed **phrase queries in indexes with three or more indexed fields**, where matches in the third field could be missed or wrongly reported. Fixed for both committed and uncommitted documents.
++- Fixed **multi-term queries with a field filter** returning no results, if the index has only a single indexed field. The redundant field filter is now ignored.
 +
- ## [5.4.0] - 2026-12-14
++- Keep query matches in truncated highlight fragments. PR #92 by @yqia03
++
++### Added
++
++- Added tests for repeated-term phrases, phrases in multi-field indexes, and field filters, covering all result types, and both committed and uncommitted documents.
++
++### Changed
++
++- ⚠️ **Index format changed** (`INDEX_FORMAT_VERSION_MAJOR` 6 -> 7): existing indexes have to be recreated.
++- Upgraded `gxhash` from 3.5.0 to 5.0.0 (faster hashing). `gxhash` 5 generates different hash values than `gxhash` 3.
++- The hash function an index was created with is now stored in `index.json`: `hash_type`, `hash_version_major`, and `hash_fingerprint`.
++  `open_index` returns an `incompatible index hash` error if they differ from the current build. Previously, such an index opened normally, but searches returned no results.
++  This happens e.g. when an index is created with the `gxhash` feature and opened without it, or if the hash values change after an `ahash` update.
++- The `gxhash` version is now pinned to 5.0.0, the `ahash` version is pinned to 0.8.17 for improved index compatibility.
++
++- smallvec updated from v1.16.7 to v2.0.0. Signature changes applied. 
++
+ ## [5.4.1] - 2026-12-21
  
- ### Added
+ ### Improved
 ```
 
-**File**: `seekstorm/Cargo.toml` (modified, +4/-4)
+**File**: `seekstorm/Cargo.toml` (modified, +7/-7)
 ```diff
 @@ -1,6 +1,6 @@
  [package]
  name = "seekstorm"
--version = "5.4.0"
-+version = "5.4.1"
+-version = "5.4.1"
++version = "5.5.0"
  authors = ["Wolf Garbe <wolf.garbe@seekstorm.com>"]
  license = "Apache-2.0"
  categories = ["database-implementations", "data-structures"]
@@ -2421,13 +2431,14 @@ Observed empirical fixes and code patches:
  [dependencies]
  serde = { version = "1.0.230", features = ["derive"] }
  serde_json = { version = "1.0.157", features = ["preserve_order"] }
--tokio = { version = "1.54.2", features = ["full"] }
-+tokio = { version = "1.55.0", features = ["full"] }
+-tokio = { version = "1.55.0", features = ["full"] }
++tokio = { version = "1.55.1", features = ["full"] }
  base64 = "0.23.1"
  num-format = "0.4.4"
- ahash ={ version = "0.8.17", features = ["serde"]}
--gxhash = { version = "3.5.0", features = ["deterministic"], optional = true }
-+gxhash = { version = "5.0.0", features = ["deterministic"], optional = true }
+-ahash ={ version = "0.8.17", features = ["serde"]}
+-gxhash = { version = "5.0.0", features = ["deterministic"], optional = true }
++ahash ={ version = "=0.8.17", features = ["serde"]}
++gxhash = { version = "=5.0.0", features = ["deterministic"], optional = true }
  symspell_complete_rs = "0.0.5"
  rand = { version = "0.10.5", features = ["chacha"]}
  futures = "0.3.34"
@@ -2435,357 +2446,430 @@ Observed empirical fixes and code patches:
  zstd = "0.14.5"
  rayon = "1.12.0"
  aho-corasick = "1.1.5"
--smallvec = "1.16.6"
-+smallvec = "1.16.7"
+-smallvec = "1.16.7"
++smallvec = "2.0.0"
  memmap2 = "0.9.12"
  regex-syntax = "0.8.12"
  indexmap = { version = "2.15.0", features = ["serde"]}
-```
-
-**File**: `seekstorm/benches/basic.rs` (modified, +173/-69)
-```diff
-@@ -15,6 +15,9 @@
- //!
- //! For a faithful fork of search-benchmark-game that includes SeekStorm, Tantivy and Lucene see https://github.com/SeekStorm/search-benchmark-game
- //! That benchmark is used for our published results, see https://seekstorm.github.io/search-benchmark-game
-+//!
-+//! Benchmarks shouldn't cap CPU cores. A library's architecture and algorithms should be designed for parallelization to fully utilize the available hardware, and any shortfall should show up in the results.
-+//! https://seekstorm.com/blog/free-the-cores-benchmarks-shouldnt-cap-your-cpu/
- 
- use num_format::Locale;
- use num_format::ToFormattedString;
-@@ -148,26 +151,57 @@ pub struct QueryObject {
- 
- const SAMPLE_COUNT: usize = 10; //100;
- 
-+struct ResultItem {
-+    doc_id: usize,
-+    score: f32,
-+}
-+
- struct ResultEntry {
-     query_index: usize,
-     search_time: [i64; SAMPLE_COUNT],
-     result_type: ResultType,
-+    result_count_total: usize,
-     result_count: usize,
-+    result_length: usize,
-+    result_items: Vec<ResultItem>,
-+}
-+
-+//important for global_score verification, ensures that the document IDs match between actual and expected results
-+fn verify_docid(a: &[ResultItem], b: &[ResultItem], display: bool) -> usize {
-+    let mut mismatch_count = 0;
-+    let len = a.len().max(b.len());
-+    for i in 0..len {
-+        match (a.get(i), b.get(i)) {
-+            (Some(x), Some(y)) if x.doc_id != y.doc_id /*|| (x.score - y.score).abs() > f32::EPSILON*/ => if display {println!("index {}: {} {} != {} {}",i,x.doc_id,x.score,y.doc_id,y.score)},
-+            (Some(x), None) => if display {println!("index {}: {} {} only in a",i,x.doc_id,x.score)},
-+            (None, Some(y)) => if display {println!("index {}: {} {} only in b",i,y.doc_id,y.score)},
-+            _ => continue, // equal, so nothing to record
-+        }
-+        mismatch_count += 1;
-+    }
-+    mismatch_count
- }
- 
- #[tokio::main]
- async fn main() -> Result<(), Box<dyn Error + Send + Sync>> {
-     println!("Benchmark started ...");
- 
-     // create index
--
-     let ingest_path = data_path("wiki-articles.json");
-     let index_path = data_path("benchmark_index");
-     let query_path = data_path("search-benchmark-game-queries.txt");
--    let count_path = data_path("result_count_total.bin");
- 
-     let index_arc = match open_index(&index_path).await {
--        Ok(index) => index,
-+        Ok(index) => {
-+            //set physical_cores manually `physical_cores:Some(14)`, if benchmark is running within WSL or other Virtualized environments that do not correctly detect the number of physical cores.
-+            if !set_spin_config(SpinConfig {
-+                spin_window: Duration::from_micros(20000),
-+                ..Default::default()
-+            }) {
-+                println!("Failed to set spin config");
-+            }
-+            index
-+        }
-         Err(err) => {
-             // does exists, but incompatible version
-             if err
-@@ -188,12 +222,14 @@ async fn main() -> Result<(), Box<dyn Error + Send + Sync>> {
- 
-             let start_time = Instant::now();
- 
--            let wikipedia_schema_json = r#"
--                [{"field":"title","field_type":"Text","store":false,"index_lexical":false},
--                {"field":"body","field_type":"Text","store":false,"index_lexical":true,"longest":true},
--                {"field":"url","field_type":"Text","store":false,"index_lexical":false}]"#;
--
--            let schema: Vec<SchemaField> = serde_json::from_str(wikipedia_schema_json).unwrap();
-+            // create schema
-+            let schema = vec![
-+                SchemaField::new("body")
-+                    .store(false)
-+                    .index_lexical(true)
-+                    .longest(true),
-+                SchemaField::new("url").store(false).index_lexical(false),
-+            ];
- 
-             let index_config = IndexConfig {
-                 name: "wikipedia".to_string(),
-@@ -208,7 +244,17 @@ async fn main() -> Result<(), Box<dyn Error + Send + Sync>> {
-                 ..Default::default()
-             };
- 
-+            //set physical_cores manually `physical_cores:Some(14)`, if benchmark is running within WSL or other Virtualized environments that do not correctly detect the number of physical cores.
-+            if !set_spin_config(SpinConfig {
-+                spin_window: Duration::from_micros(20000),
-+                ..Default::default()
-+            }) {
-+                println!("Failed to set spin config");
-+            }
-+
-             let mut index_arc = create_index(&index_path, index_config, &schema, &[])
-+                //set force_shard_number manually to the number of physical cores, if benchmark is running within WSL or other Virtualized environments that do not correctly detect the number of physical cores.
-+                //.force_shard_number(14)
-                 .await
-                 .unwrap();
- 
-@@ -222,8 +268,14 @@ async fn main() -> Result<(), Box<dyn Error + Send + Sync>> {
-         }
-     };
- 
-+    
-```
-
-**File**: `seekstorm/src/index.rs` (modified, +6/-1)
-```diff
-@@ -4340,7 +4340,7 @@ pub(crate) async fn warmup(shard_object_arc: &ShardArc) {
- 
-     let frequent_words = shard_object_arc.read().await.frequent_words.clone();
-     for frequentword in frequent_words.iter() {
--        let results_list = shard_object_arc
-+        let mut results_list = shard_object_arc
-             .search_lexical_shard(
-                 frequentword.to_owned(),
-                 QueryType::Union,
-@@ -4356,6 +4356,11 @@ pub(crate) async fn warmup(shard_object_arc: &ShardArc) {
-             )
-             .await;
- 
-+        //shard frequent term cache must be sorted, to copy during search only the top n=length most relevant results
-+        results_list
-+            .results
-+            .sort_unstable_by(|a, b| b.score.partial_cmp(&a.score).unwrap());
-+
-         let mut index_mut = shard_object_arc.write().await;
-         index_mut
-             .frequentword_results
-```
-
-**File**: `seekstorm/src/search.rs` (modified, +107/-113)
-```diff
-@@ -1645,30 +1645,6 @@ impl Search for IndexArc {
-             .await;
-         }
- 
--        if index_ref.shard_number == 1 && matches!(search_mode, SearchMode::Lexical) {
--            let mut result_object = index_ref.shard_vec[0]
--                .search_lexical_shard(
--                    query_string.clone(),
--                    query_type_default,
--                    enable_empty_query,
--                    offset,
--                    length,
--                    result_type,
--                    include_uncommitted,
--                    field_filter,
--                    query_facets,
--                    facet_filter,
--                    result_sort,
--                )
--                .await;
--            result_object.original_query = original_query;
--            result_object.query = query_string.clone();
--            if let Some(suggestions) = suggestions.as_ref() {
--                result_object.suggestions = suggestions.iter().map(|s| s.term.clone()).collect();
--            }
--            return result_object;
--        }
--
-         let mut result_object_list = Vec::new();
-         let shard_number = index_ref.shard_number;
-         let aggregate_results = result_type != ResultType::Count;
-@@ -2056,22 +2032,40 @@ impl Search for IndexArc {
-             }
-         };
- 
--        for mut rlo_shard_hybrid_options in shard_results {
--            match search_mode {
--                SearchMode::Lexical => {
--                    let rlo_shard_lexical = rlo_shard_hybrid_options.0.as_mut().unwrap();
--                    if aggregate_results {
--                        result_object_results_lexical.append(&mut rlo_shard_lexical.results)
--                    };
--                    result_object.count_total += rlo_shard_lexical.count_total;
--                    if result_object.query_terms.is_empty() {
--                        result_object.query_terms = rlo_shard_lexical.query_terms.clone()
--                    };
-+        match search_mode {
-+            SearchMode::Lexical => {
-+                if aggregate_results {
-+                    result_object_results_lexical =
-+                        Vec::with_capacity(search_request.length + search_request.length / 2);
-                 }
--                SearchMode::Vector {
--                    similarity_threshold: _,
--                    ann_mode: _,
--                } => {
-+                for rlo_shard_hybrid_options in shard_results {
-+                    if let Some(mut rlo_shard_lexical) = rlo_shard_hybrid_options.0 {
-+                        result_object.count_total += rlo_shard_lexical.count_total;
-+                        if result_object.query_terms.is_empty() {
-+                            result_object.query_terms = rlo_shard_lexical.query_terms.clone()
-+                        };
-+
-+                        if aggregate_results {
-+                            result_object_results_lexical.append(&mut rlo_shard_lexical.results);
-+                        }
-+
-+                        if !rlo_shard_lexical.facets.is_empty() {
-+                            for facet in rlo_shard_lexical.facets.iter() {
-+                                if let Some(existing) = result_facets.get_mut(facet.0) {
-+                                    for (key, value) in facet.1.iter() {
-+                                        *existing.0.entry(key.clone()).or_insert(0) += value;
-+                                    }
-+                                };
-+                            }
-+                        }
-+                    }
-+                }
-+            }
-+            SearchMode::Vector {
-+                similarity_threshold: _,
-+                ann_mode: _,
-+            } => {
-+                for mut rlo_shard_hybrid_options in shard_results {
-                     let rlo_shard_vector = rlo_shard_hybrid_options.1.as_mut().unwrap();
-                     if aggregate_results {
-                         result_object_results_vector.append(&mut rlo_shard_vector.results)
-@@ -2087,11 +2081,23 @@ impl Search for IndexArc {
-                             .filter(|s| !s.is_empty())
-                             .collect::<Vec<String>>();
-                     };
-+
-+                    if !rlo_shard_vector.facets.is_empty() {
-+                        for facet in rlo_shard_vector.facets.iter() {
-+                            if let Some(existing) = result_facets.get_mut(facet.0) {
-+                                for (key, value) in facet.1.iter() {
-+                                    *existing.0.entry(key.clone()).or_insert(0) += value;
-+                                }
-+                            };
-+                        }
-+                    }
-                 }
--                SearchMode::Hybrid {
--                    similarity_threshold: _,
--                    ann_mode: _,
--                } => {
-+            }
-+            SearchMode::Hybrid {
-+                similarity_threshold: _,
-+                ann_mode: _,
-+            } => {
-+                for mut
-```
-
-**File**: `seekstorm/src/spinpool.rs` (modified, +10/-1)
-```diff
-@@ -66,6 +66,10 @@ pub struct SpinConfig {
-     /// At most this many queries may be running or waiting for the pool (including
-     /// the new one). Further queries take the Tokio path. `1` = only if the pool is idle.
-     pub queue_limit: usize,
-+    /// Number of physical CPU cores. If `None`, the number of physical CPU cores is detected automatically.
-+    /// On WSL or other Virtualized environments where physical CPU detection may be unreliable, this can be set manually.
-+    /// The number of worker threads to equals to the number of physical CPU cores minus one.
-+    pub physical_cores: Option<usize>,
- }
- 
- impl Default for SpinConfig {
-@@ -74,6 +78,7 @@ impl Default for SpinConfig {
-             spin_window: Duration::from_micros(200),
-             contention_cooldown: Duration::from_millis(500),
-             queue_limit: 3,
-+            physical_cores: None,
-         }
-     }
- }
-@@ -458,7 +463,11 @@ impl SpinGate {
-     pub(crate) fn from_global_config() -> Self {
-         SPIN_GATE_STARTED.store(true, SeqCst);
-         let config = SPIN_CONFIG.get().copied().unwrap_or_default();
--        SpinGate::new(config, num_cpus::get_physical().saturating_sub(1))
-+        if let Some(physical_cores) = config.physical_cores {
-+            SpinGate::new(config, physical_cores.saturating_sub(1))
-+        } else {
-+            SpinGate::new(config, num_cpus::get_physical().saturating_sub(1))
-+        }
-     }
- 
-     /// Runs `f(0..tasks)` on the pool and returns the sum of the results, or `None`
-```
-
-**File**: `seekstorm/src/vector.rs` (modified, +1/-5)
-```diff
-@@ -1230,11 +1230,7 @@ impl Shard {
-         let mut observed_cluster_count = 0;
- 
-         let enable_empty_query = false;
--        let facet_cap = if shard_ref.shard_number == 1 {
--            0
--        } else {
--            u32::MAX
--        };
-+        let facet_cap = u32::MAX;
-         let result_sort_index: Vec<ResultSortIndex> = Vec::new();
-         let mut search_result = SearchResultObject {
-             topk_candidates: MinHeap::new(
-```
-
-**File**: `seekstorm_client/Cargo.toml` (modified, +3/-3)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "seekstorm_client_rs"
--version = "5.4.0"
-+version = "5.4.1"
- authors = ["Wolf Garbe <wolf.garbe@seekstorm.com>"]
- license = "Apache-2.0"
- categories = ["database-implementations", "data-structures"]
-@@ -19,9 +19,9 @@ path = "src/lib.rs"
- [dependencies]
- base64 = "0.23.1"
- reqwest = { version = "0.13.5", features = ["json"] }
--seekstorm =  { version = "5.4.0", path = "../seekstorm", default-features = false , features = ["zh", "vb"] }
-+seekstorm =  { version = "5.4.1", path = "../seekstorm", default-features = false , features = ["zh", "vb"] }
- serde_json = "1.0.157"
--tokio = "1.54.2"
-+tokio = "1.55.0"
+@@ -67,7 +67,7 @@ utoipa = { version ="6.0.0",  features = ["preserve_order","preserve_path_order"
+ num_cpus = "1.17.0"
+ csv = "1.4.0"
+ snap = "1.1.2"
+-lz4_flex = "0.14.2"
++lz4_flex = "1.0.1"
+ bytemuck = { version = "1.25.2", features = ["derive","extern_crate_alloc"] }
+ model2vec-rs = "0.6.1"
+ chunk = "0.10.2"
+@@ -77,7 +77,7 @@ tabled = { version = "0.22.0", features = ["ansi"]}
  
  [dev-dependencies]
  tokio-test = "0.4.6"
+-mimalloc = "0.1.52"
++mimalloc = "3.7.3"
+ 
+ [lints]
+ workspace = true
+```
+
+**File**: `seekstorm/benches/basic.rs` (modified, +18/-3)
+```diff
+@@ -172,9 +172,24 @@ fn verify_docid(a: &[ResultItem], b: &[ResultItem], display: bool) -> usize {
+     let len = a.len().max(b.len());
+     for i in 0..len {
+         match (a.get(i), b.get(i)) {
+-            (Some(x), Some(y)) if x.doc_id != y.doc_id /*|| (x.score - y.score).abs() > f32::EPSILON*/ => if display {println!("index {}: {} {} != {} {}",i,x.doc_id,x.score,y.doc_id,y.score)},
+-            (Some(x), None) => if display {println!("index {}: {} {} only in a",i,x.doc_id,x.score)},
+-            (None, Some(y)) => if display {println!("index {}: {} {} only in b",i,y.doc_id,y.score)},
++            (Some(x), Some(y)) if x.doc_id != y.doc_id => {
++                if display {
++                    println!(
++                        "index {}: {} {} != {} {}",
++                        i, x.doc_id, x.score, y.doc_id, y.score
++                    )
++                }
++            }
++            (Some(x), None) => {
++                if display {
++                    println!("index {}: {} {} only in a", i, x.doc_id, x.score)
++                }
++            }
++            (None, Some(y)) => {
++                if display {
++                    println!("index {}: {} {} only in b", i, y.doc_id, y.score)
++                }
++            }
+             _ => continue, // equal, so nothing to record
+         }
+         mismatch_count += 1;
+```
+
+**File**: `seekstorm/src/add_result.rs` (modified, +1005/-242)
+```diff
+@@ -1,5 +1,5 @@
+ use ahash::AHashSet;
+-use smallvec::{SmallVec, smallvec};
++use smallvec::SmallVec;
+ use std::cmp::Ordering;
+ 
+ use crate::{
+@@ -58,14 +58,22 @@ pub(crate) fn get_next_position_singlefield(plo: &mut NonUniquePostingListObject
+     }
+ }
+ 
++/// Index of the current position within the embedded positions of all fields: skips the positions of all previous fields.
++/// Positions are embedded for a maximum of three fields, therefore no loop over the previous fields is required.
++#[inline(always)]
++pub(crate) fn embedded_position_index(plo: &NonUniquePostingListObjectQuery) -> usize {
++    plo.p_pos as usize
++        + match plo.p_field {
++            0 => 0,
++            1 => plo.field_vec[0].1,
++            _ => plo.field_vec[0].1 + plo.field_vec[1].1,
++        }
++}
++
+ #[inline(always)]
+ pub(crate) fn get_next_position_multifield(plo: &mut NonUniquePostingListObjectQuery) -> u32 {
+     if plo.is_embedded {
+-        return plo.embedded_positions[if plo.p_field == 0 {
+-            plo.p_pos as usize
+-        } else {
+-            plo.field_vec[plo.p_field - 1].1 + plo.p_pos as usize
+-        }];
++        return plo.embedded_positions[embedded_position_index(plo)];
+     }
+ 
+     if (plo.byte_array[plo.positions_pointer] & STOP_BIT) != 0 {
+@@ -92,7 +100,7 @@ pub(crate) fn get_next_position_multifield(plo: &mut NonUniquePostingListObjectQ
+ /// BM25 is default baseline in IR academics, but exhibits inferior relevance for practical use
+ #[allow(clippy::too_many_arguments)]
+ #[inline(always)]
+-pub(crate) fn add_result_singleterm_multifield(
++pub(crate) fn add_result_singleterm_multifield<'a>(
+     shard: &Shard,
+     docid: usize,
+     result_count: &mut i32,
+@@ -103,8 +111,10 @@ pub(crate) fn add_result_singleterm_multifield(
+     field_filter_set: &AHashSet<u16>,
+     facet_filter: &[FilterSparse],
+ 
+-    plo_single: &PostingListObjectSingle,
++    non_unique_query_list: &mut [NonUniquePostingListObjectQuery<'a>],
++    plo_single: &PostingListObjectSingle<'a>,
+     not_query_list: &mut [PostingListObjectQuery],
++    phrase_query: bool,
+     block_score: f32,
+ ) {
+     if shard.indexed_field_vec.len() == 1 {
+@@ -117,8 +127,10 @@ pub(crate) fn add_result_singleterm_multifield(
+             result_type,
+             field_filter_set,
+             facet_filter,
++            non_unique_query_list,
+             plo_single,
+             not_query_list,
++            phrase_query,
+             block_score,
+         );
+         return;
+@@ -193,10 +205,10 @@ pub(crate) fn add_result_singleterm_multifield(
+         return;
+     };
+ 
+-    let mut field_vec: SmallVec<[(u16, usize); 2]> = SmallVec::new();
+-    let mut field_vec_ngram1: SmallVec<[(u16, usize); 2]> = SmallVec::new();
+-    let mut field_vec_ngram2: SmallVec<[(u16, usize); 2]> = SmallVec::new();
+-    let mut field_vec_ngram3: SmallVec<[(u16, usize); 2]> = SmallVec::new();
++    let mut field_vec: SmallVec<(u16, usize), 2> = SmallVec::new();
++    let mut field_vec_ngram1: SmallVec<(u16, usize), 2> = SmallVec::new();
++    let mut field_vec_ngram2: SmallVec<(u16, usize), 2> = SmallVec::new();
++    let mut field_vec_ngram3: SmallVec<(u16, usize), 2> = SmallVec::new();
+ 
+     match *result_type {
+         ResultType::Count => {
+@@ -223,6 +235,17 @@ pub(crate) fn add_result_singleterm_multifield(
+                 }
+             }
+ 
++            if phrase_query
++                && !phrase_match_singleterm_multifield(
++                    shard,
++                    plo_single,
++                    non_unique_query_list,
++                    field_filter_set,
++                )
++            {
++                return;
++            }
++
+             facet_count(shard, search_result, docid);
+ 
+             *result_count += 1;
+@@ -286,6 +309,17 @@ pub(crate) fn add_result_singleterm_multifield(
+                 }
+             }
+ 
++            if phrase_query
++                && !phrase_match_singleterm_multifield(
++                    shard,
++                    plo_single,
++                    non_unique_query_list,
++                    field_filter_set,
++                )
++            {
++                return;
++            }
++
+             facet_count(shard, search_result, docid);
+ 
+             *result_count += 1;
+@@ -326,6 +360,26 @@ pub(crate) fn add_result_singleterm_multifield(
+         0.0
+     };
+ 
++    if phrase_query && result_type == &ResultType::Topk {
++        if SPEEDUP_FLAG
++            && search_result.topk_candidates.result_sort.is_empty()
++            && !search_result.topk_candidates.empty_query
++            && search_result.topk_candidates.current_heap_size >= top_k
++            && bm25f <= search_result.topk_candidates._elements[0].score
++        {
++            return;
++        }
++
++        if !phrase_match_singleterm_multifield(
++            shard,
++            plo_single,
++            non_unique_query_list,
++            field_filter_set,
++        ) {
++            return;
++        }
++    }
++
+     search_result.topk_candidates.add_topk(
+         
+```
+
+**File**: `seekstorm/src/compress_postinglist.rs` (modified, +2/-2)
+```diff
+@@ -443,8 +443,8 @@ pub(crate) fn docid_iterator(
+         .get_mut(&key_hash)
+         .unwrap();
+ 
+-    let mut field_vec: SmallVec<[(u16, usize); 2]> = SmallVec::new();
+-    let mut field_vec_ngram1 = SmallVec::new();
++    let mut field_vec: SmallVec<(u16, usize), 2> = SmallVec::new();
++    let mut field_vec_ngram1: SmallVec<(u16, usize), 2> = SmallVec::new();
+     let mut field_vec_ngram2 = SmallVec::new();
+     let mut field_vec_ngram3 = SmallVec::new();
+ 
+```
+
+**File**: `seekstorm/src/doc_store.rs` (modified, +3/-3)
+```diff
+@@ -91,7 +91,7 @@ impl Shard {
+                 }
+                 DocumentCompression::Lz4 => {
+                     let decompressed_doc =
+-                        lz4_flex::decompress_size_prepended(compressed_doc).unwrap();
++                        lz4_flex::block::decompress_size_prepended(compressed_doc).unwrap();
+                     let doc: Document = serde_json::from_slice(&decompressed_doc).unwrap();
+                     doc
+                 }
+@@ -137,7 +137,7 @@ impl Shard {
+                 }
+                 DocumentCompression::Lz4 => {
+                     let decompressed_doc =
+-                        lz4_flex::decompress_size_prepended(compressed_doc).unwrap();
++                        lz4_flex::block::decompress_size_prepended(compressed_doc).unwrap();
+                     let doc: Document = serde_json::from_slice(&decompressed_doc).unwrap();
+                     doc
+                 }
+@@ -251,7 +251,7 @@ impl Shard {
+             }
+             DocumentCompression::Lz4 => {
+                 let serialized = serde_json::to_vec(&document).unwrap();
+-                lz4_flex::compress_prepend_size(&serialized)
++                lz4_flex::block::compress_prepend_size(&serialized)
+             }
+             DocumentCompression::Zstd => {
+                 let serialized = serde_json::to_vec(&document).unwrap();
+```
+
+**File**: `seekstorm/src/geo_search.rs` (modified, +1/-1)
+```diff
+@@ -216,7 +216,7 @@ mod tests {
+     fn passes(center: &Point, radius_km: f64, p: &Point) -> bool {
+         let ranges = point_distance_to_morton_ranges(center, radius_km, &DistanceUnit::Kilometers);
+         let code = encode_morton_2_d(p);
+-        ranges.iter().any(|r| r.contains(&code))
++        morton_ranges_contain_morton_code(&ranges, code)
+     }
+ 
+     #[test]
+```
+
+**File**: `seekstorm/src/highlighter.rs` (modified, +0/-2)
+```diff
+@@ -163,8 +163,6 @@ pub(crate) fn add_fragment<'a>(
+         let mut end = fragment.text.len();
+         fragment.trim_left = true;
+         if idx > first_start {
+-            // The trailing window would discard the first match. Anchor it to
+-            // that match instead, extending to complete words on both sides.
+             idx = (first_end - fragment_size).min(first_start);
+             while !fragment.text.is_char_boundary(idx) {
+                 idx -= 1;
+```
+
+---
+
+### Incident Patch 2: `2a1f5db8` (2026-12-27)
+**Commit Message**: Merge pull request #92 from yqia03/fix/highlight-match-window
+
+Keep query matches in truncated highlight fragments
+
+**File**: `seekstorm/src/highlighter.rs` (modified, +22/-2)
+```diff
+@@ -115,6 +115,7 @@ pub(crate) fn add_fragment<'a>(
+     let mut expected_pattern = usize::MAX;
+     let mut expected_index = usize::MAX;
+ 
++    let mut first_start = 0;
+     let mut first_end = 0;
+     let mut set = vec![0; query_terms_ac.patterns_len()];
+     let mut sequence_length = 1;
+@@ -124,6 +125,7 @@ pub(crate) fn add_fragment<'a>(
+     } else {
+         for mat in query_terms_ac.find_iter(fragment.text) {
+             if first_end == 0 {
++                first_start = mat.start();
+                 first_end = mat.end();
+             }
+ 
+@@ -158,9 +160,27 @@ pub(crate) fn add_fragment<'a>(
+             Some(value) => idx += value,
+         }
+ 
+-        let adjusted_fragment = &fragment.text[idx..];
+-        fragment.text = adjusted_fragment;
++        let mut end = fragment.text.len();
+         fragment.trim_left = true;
++        if idx > first_start {
++            // The trailing window would discard the first match. Anchor it to
++            // that match instead, extending to complete words on both sides.
++            idx = (first_end - fragment_size).min(first_start);
++            while !fragment.text.is_char_boundary(idx) {
++                idx -= 1;
++            }
++            idx = fragment.text[..idx].rfind(' ').map_or(0, |pos| pos + 1);
++
++            end = first_end;
++            end += fragment.text[end..]
++                .find(' ')
++                .unwrap_or(fragment.text.len() - end);
++            fragment.trim_right = end < fragment.text.len();
++            fragment.trim_left = idx > 0;
++        }
++
++        let adjusted_fragment = &fragment.text[idx..end];
++        fragment.text = adjusted_fragment;
+     } else if fragment.text.len() > fragment_size {
+         let mut idx = fragment_size;
+ 
+```
+
+**File**: `seekstorm/tests/coverage_engine.rs` (modified, +72/-0)
+```diff
+@@ -418,6 +418,78 @@ async fn highlighter_marks_query_term() {
+     finish(index, &path).await;
+ }
+ 
++/// A late query match stays inside the fragment window, including complete UTF-8 words.
++#[tokio::test]
++async fn highlighter_keeps_match_inside_truncated_window() {
++    for (name, text, query, size, expected) in [
++        (
++            "middle",
++            "one two three four needle five six seven eight nine",
++            "needle",
++            15,
++            "...three four <b>needle</b>...",
++        ),
++        (
++            "utf8",
++            "été été été needle fin fin fin fin fin",
++            "needle",
++            10,
++            "...été <b>needle</b>...",
++        ),
++        (
++            "long_word",
++            "prefix needleword tail tail z",
++            "needleword",
++            4,
++            "...<b>needleword</b>...",
++        ),
++        (
++            "first_word",
++            "needleword tail tail z",
++            "needleword",
++            4,
++            "<b>needleword</b>...",
++        ),
++    ] {
++        let path = scratch(&format!("index_highlight_window_{name}"));
++        let index = open_index_at(
++            &path,
++            lexical_config(name, NgramSet::SingleTerm as u8, FrequentwordType::None),
++            TEXT_SCHEMA,
++            2,
++        )
++        .await;
++        index_and_commit(&index, &serde_json::json!([{"body": text}]).to_string()).await;
++        let highlight = Highlight {
++            field: "body".into(),
++            fragment_size: size,
++            ..Default::default()
++        };
++        let result = index
++            .search(SearchRequest {
++                query_string: query,
++                return_documents: Some(DocumentOption {
++                    highlights: vec![highlight.clone()],
++                    ..Default::default()
++                }),
++                ..Default::default()
++            })
++            .await;
++        assert_eq!(result.count_total, 1);
++        assert_eq!(result.documents[0]["body"], expected);
++
++        let markup = highlighter(&index, vec![highlight], vec![query.into()]).await;
++        let doc = index
++            .read()
++            .await
++            .get_document(0, false, &Some(markup), &HashSet::new(), &[])
++            .await
++            .unwrap();
++        assert_eq!(doc["body"], expected);
++        finish(index, &path).await;
++    }
++}
++
+ /// NgramFF is queried: the frequent bigram phrase hits only the document where those terms are adjacent.
+ #[tokio::test]
+ async fn ngram_ff_phrase_finds_bigram_doc() {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #92** (2026-12-27): Keep query matches in truncated highlight fragments (@yqia03)
 - **PR #89** (2026-11-26): Fix panicking rollback of an incomplete level (RAM access type) (@kitalia)
 - **PR #87** (2026-09-12): union_docid_3 subset recursion and fixed cap may cause bug (@qkun-zh)
 - **PR #86** (2026-09-11): Fix the bug that there is no exemption for the heap that is not full (@qkun-zh)
 - **PR #85** (2026-09-11): Fix union_scan_32 overflows past 32 query terms (@qkun-zh)
 - **PR #84** (2026-09-11): Simplify union_count counting; drop seed sort (@qkun-zh)
-- **PR #83** (2026-09-08): Cut temp allocs in Shard::index_posting via SmallVec (@qkun-zh)
 
 ---
 
@@ -2805,13 +2889,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Faster result aggregation from multi-sharded index
+## X. Fixed phrase queries with repeated terms
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in SeekStorm/SeekStorm. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1b09c1de`: Faster result aggregation from multi-sharded index. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `890be13a`: Fixed phrase queries with repeated terms. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2819,24 +2903,18 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-## [5.4.1] - 2026-12-21
+## [5.5.0] - 2026-12-27
 
-### Improved
+### Fixed
 
-- Faster result aggregation from multi-sharded index, resulting in up to 3× faster query speed, especially for higher `Topk` and `TopkCount` (100, 1000).
-
-### Added
-
-- `cargo bench` now displays mean and median latencies.
-- Added verification data sets for `cargo bench` for `result_length=10, 100, 1000`.
-
-- Faster query speed on WSL or other Virtualized environments where physical CPU detection is unreliable. All cores can be now utilized by setting the number of cores manually.
-- `SpinConfig.physical_cores: Option<usize>`
-  Allows to **manually** set the number of physical CPU cores. If `None` (default), the number of physical CPU cores is detected **automatically**.
-  On WSL or other Virtualized environments where physical CPU detection may be unreliable, this can be set manually.
-  The number of resulting worker threads to equals to the number of physical CPU cores minus one.
-  Usage: set this before the first query is issued, e.g. before create_index or open_index: `set_spin_config(SpinConfig { spin_window: Duration::from_micros(20000),physical_cores:Some(14), ..Default::default()})`
-  Set this in combination with manually setting the shar
+- Fixed **phrase queries** that consist solely of **repeated terms**, like "alpha alpha" or "the the":
+  - Documents where the repeated terms are not adjacent are no longer returned or counted. Fixed for all result types (`Topk`, `TopkCount`, `Count`), for both committed and uncommitted documents (realtime search).
+  - Phrases of a repeated frequent word, like "the the", no longer return the unfiltered results of the single word.
+  - Fixed incomplete result counts for indexes with more than 65,536 documents per shard.
+  - Fixed a crash for indexes with a single indexed field, if a document contains many occurrences of the term.
+- Fixed **phrase queries combined with a field filter** in multi-field indexes, where matching documents could be missed or wrong documents returned. Fixed for both committed and uncommitted documents.
+- Fixed **phrase queries in indexes with three or more indexed fields**, where matches in the third field could be missed or wrongly reported. Fixed for both committed and uncommitted documents.
+- Fixed **multi-term queries with a field filter** returning no results, if the index has only a single indexed field. The redundan
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2846,7 +2924,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1b09c1de` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `890be13a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

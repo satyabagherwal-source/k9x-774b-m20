@@ -22396,3 +22396,5 @@
 | `CYCLE-20261228-BG5U` | `2026-12-28T15:20:01.170Z` | `ducaale/xh` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16286` | Yes (`9c9f4dfc...`) |
 | `CYCLE-20261228-ZVCU` | `2026-12-28T15:39:00.606Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16287` | Yes (`56b3502a...`) |
 | `CYCLE-20261228-ZWUZ` | `2026-12-28T15:39:02.555Z` | `doobidoo/mcp-memory-service` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16288` | Yes (`b9753c95...`) |
+| `CYCLE-20261228-ITE6` | `2026-12-28T15:53:44.526Z` | `SeekStorm/SeekStorm` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/seekstorm-seekstorm-learnings.md` | Yes (`ae0b84a9...`) |
+| `CYCLE-20261228-IV65` | `2026-12-28T15:53:46.829Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16289` | Yes (`c4581951...`) |
