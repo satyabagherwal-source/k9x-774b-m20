@@ -77,8 +77,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-28T14:03:57.554Z",
-    "lastVerified": "2026-12-28T14:03:57.554Z",
+    "lastChecked": "2026-12-28T14:36:23.718Z",
+    "lastVerified": "2026-12-28T14:36:23.718Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -147,12 +147,12 @@
     "lastVerified": "2026-12-27T23:52:01.685Z"
   },
   "dathere-qsv": {
-    "name": "dathere/qsv",
+    "name": "qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T12:50:29.180Z",
-    "lastVerified": "2026-12-28T12:50:29.180Z",
+    "lastChecked": "2026-12-28T14:36:23.710Z",
+    "lastVerified": "2026-12-28T14:36:23.710Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -161,7 +161,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "9a4c1ee8"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -590,11 +591,21 @@
     "lastVerified": "2026-12-28T01:46:17.483Z"
   },
   "automattic-harper": {
-    "name": "harper",
+    "name": "Automattic/harper",
     "officialUrl": "https://github.com/Automattic/harper",
-    "lastChecked": "2026-12-26T10:39:58.392Z",
-    "revisionIdentifier": "48ca7da7",
-    "lastVerified": "2026-12-26T10:39:58.392Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-28T14:36:11.766Z",
+    "lastVerified": "2026-12-28T14:36:11.766Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-automattic-harper",
+    "contentHash": "f204ab780d77fa58d9799f7313a0dfd59b769214b55b0c1c74546fcffd953170",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-black-forest-labs-flux.1-dev": {
     "name": "black-forest-labs/FLUX.1-dev",
@@ -1252,9 +1263,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-28T03:59:57.300Z",
+    "lastChecked": "2026-12-28T14:36:18.688Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-28T03:59:57.300Z"
+    "lastVerified": "2026-12-28T14:36:18.688Z"
   },
   "valeriansaliou-sonic": {
     "name": "sonic",
@@ -2957,9 +2968,9 @@
   "neuron-core-neuron-ai": {
     "name": "neuron-ai",
     "officialUrl": "https://github.com/neuron-core/neuron-ai",
-    "lastChecked": "2026-12-26T23:19:43.686Z",
+    "lastChecked": "2026-12-28T14:36:21.204Z",
     "revisionIdentifier": "0d6a0201",
-    "lastVerified": "2026-12-26T23:19:43.686Z"
+    "lastVerified": "2026-12-28T14:36:21.204Z"
   },
   "imsnif-bandwhich": {
     "name": "bandwhich",
@@ -3571,9 +3582,9 @@
   "agent-field-agentfield": {
     "name": "agentfield",
     "officialUrl": "https://github.com/Agent-Field/agentfield",
-    "lastChecked": "2026-12-27T02:22:20.837Z",
+    "lastChecked": "2026-12-28T14:36:16.411Z",
     "revisionIdentifier": "dc2e68d9",
-    "lastVerified": "2026-12-27T02:22:20.837Z"
+    "lastVerified": "2026-12-28T14:36:16.411Z"
   },
   "spacejam-sled": {
     "name": "sled",
@@ -8554,5 +8565,19 @@
     "lastChecked": "2026-12-28T14:03:47.545Z",
     "revisionIdentifier": "701e8f81",
     "lastVerified": "2026-12-28T14:03:47.545Z"
+  },
+  "ildrm-northstar-seo": {
+    "name": "northstar-seo",
+    "officialUrl": "https://github.com/ildrm/northstar-seo",
+    "lastChecked": "2026-12-28T14:36:11.188Z",
+    "revisionIdentifier": "5ec9c7dc23",
+    "lastVerified": "2026-12-28T14:36:11.188Z"
+  },
+  "nsh07-tomato": {
+    "name": "Tomato",
+    "officialUrl": "https://github.com/nsh07/Tomato",
+    "lastChecked": "2026-12-28T14:36:13.669Z",
+    "revisionIdentifier": "c37d88af",
+    "lastVerified": "2026-12-28T14:36:13.669Z"
   }
 }

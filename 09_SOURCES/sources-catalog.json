@@ -2253,10 +2253,10 @@
     "repository": "Automattic/harper",
     "platform": "github",
     "sourceUrl": "https://github.com/Automattic/harper",
-    "sourceVersion": "48ca7da7",
+    "sourceVersion": "c0ea0b62",
     "license": "Apache-2.0",
-    "contentHash": "2e598d6724370558f1a7843a39370c8849b93e63dfc2bd967b288a1bb9afa71f",
-    "lastHarvestedAt": "2026-12-25T16:58:47.207Z",
+    "contentHash": "f204ab780d77fa58d9799f7313a0dfd59b769214b55b0c1c74546fcffd953170",
+    "lastHarvestedAt": "2026-12-28T14:36:13.769Z",
     "learningId": "learn-github-automattic-harper"
   },
   "sudheerj-reactjs-interview-questions": {

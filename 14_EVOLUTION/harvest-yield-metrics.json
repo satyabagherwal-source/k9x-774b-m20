@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T14:03:48.857Z",
-  "total_cycles_completed": 20998,
-  "total_learnings_persisted": 20998,
-  "total_rules_promoted": 17608,
+  "last_updated": "2026-12-28T14:36:13.776Z",
+  "total_cycles_completed": 20999,
+  "total_learnings_persisted": 20999,
+  "total_rules_promoted": 17609,
   "history": [
-    {
-      "timestamp": "2026-12-27T10:40:54.497Z",
-      "repository": "octodns/octodns",
-      "learningId": "learn-github-octodns-octodns",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-27T11:07:50.723Z",
       "repository": "BAAI/bge-reranker-v2-m3",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-28T14:03:48.857Z",
       "repository": "iii-hq/iii",
       "learningId": "learn-github-iii-hq-iii",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T14:36:13.776Z",
+      "repository": "Automattic/harper",
+      "learningId": "learn-github-automattic-harper",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

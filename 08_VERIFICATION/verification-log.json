@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261225-DUBG",
-    "timestamp": "2026-12-25T15:58:51.580Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "078d9954f972b1d72089cba5276552fadcaadbc6975fcf01b7b5646a3bf1d4eb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261225-O7YA",
     "timestamp": "2026-12-25T16:34:55.426Z",
     "repository": "iii-hq/iii",
@@ -7490,6 +7475,21 @@
     "repository": "iii-hq/iii",
     "learningId": "learn-github-iii-hq-iii",
     "contentHash": "3b306371080818b1039b6893e0c74f25b48e3ba28b0763eefa9e74008f44d9f5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-R4UA",
+    "timestamp": "2026-12-28T14:36:13.762Z",
+    "repository": "Automattic/harper",
+    "learningId": "learn-github-automattic-harper",
+    "contentHash": "f204ab780d77fa58d9799f7313a0dfd59b769214b55b0c1c74546fcffd953170",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
