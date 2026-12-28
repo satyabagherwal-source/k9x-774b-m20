@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T20:31:26.431Z",
-  "total_cycles_completed": 21039,
-  "total_learnings_persisted": 21039,
-  "total_rules_promoted": 17644,
+  "last_updated": "2026-12-28T20:45:14.487Z",
+  "total_cycles_completed": 21040,
+  "total_learnings_persisted": 21040,
+  "total_rules_promoted": 17645,
   "history": [
-    {
-      "timestamp": "2026-12-27T18:08:10.656Z",
-      "repository": "Bingsu/adetailer",
-      "learningId": "learn-huggingface-bingsu-adetailer",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-27T18:33:18.855Z",
       "repository": "lilylilith/QI_2.1_AnyAngle",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-28T20:31:26.431Z",
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T20:45:14.487Z",
+      "repository": "gocd/gocd",
+      "learningId": "learn-github-gocd-gocd",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

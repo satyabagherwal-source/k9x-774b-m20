@@ -22432,3 +22432,4 @@
 | `CYCLE-20261228-FML6` | `2026-12-28T20:31:11.898Z` | `flox/flox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16314` | Yes (`52028df1...`) |
 | `CYCLE-20261228-FU2B` | `2026-12-28T20:31:21.587Z` | `DefGuard/defguard` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16315` | Yes (`5c249d1c...`) |
 | `CYCLE-20261228-FXSH` | `2026-12-28T20:31:26.417Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16316` | Yes (`e00e6537...`) |
+| `CYCLE-20261228-XOQ0` | `2026-12-28T20:45:14.472Z` | `gocd/gocd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16317` | Yes (`879087b9...`) |

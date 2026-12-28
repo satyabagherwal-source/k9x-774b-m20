@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-28T20:31:38.440Z",
+  "updated_at": "2026-12-28T20:45:19.904Z",
   "stats": {
-    "total_discovered": 23637,
-    "approved_pending_harvest": 22487,
+    "total_discovered": 23639,
+    "approved_pending_harvest": 22489,
     "harvested_count": 0,
     "rejected_count": 1150,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22449,
+      "COMMUNITY_AND_EXPERT": 22451,
       "OFFICIAL_DOCUMENTATION": 697,
       "STANDARDS_AND_SPECIFICATIONS": 269,
       "ENGINEERING_BLOGS": 16,
@@ -511996,6 +511996,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md",
         "fileName": "dathere-qsv-learnings.md"
+      }
+    },
+    "SRC-9A68B51D1AD0": {
+      "id": "SRC-9A68B51D1AD0",
+      "url": "https://www.gocd.org/releases",
+      "title": "https://www.gocd.org/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T20:45:19.507Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gocd-gocd-learnings.md",
+        "fileName": "gocd-gocd-learnings.md"
+      }
+    },
+    "SRC-CBE03A57C780": {
+      "id": "SRC-CBE03A57C780",
+      "url": "https://github.com/ammar/regexp_parser/compare/v2.13.4...v2.14.0",
+      "title": "https://github.com/ammar/regexp_parser/compare/v2.13.4...v2.14.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T20:45:19.904Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gocd-gocd-learnings.md",
+        "fileName": "gocd-gocd-learnings.md"
       }
     }
   }

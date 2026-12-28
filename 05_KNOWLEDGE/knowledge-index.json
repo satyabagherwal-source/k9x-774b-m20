@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-28T20:31:39.867Z",
+  "last_updated": "2026-12-28T20:45:25.558Z",
   "total_verified_learnings": 9434,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42072,
+  "total_items": 42074,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113294,10 +113294,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gocd-gocd-technical-construction-intelligence-gocd-gocd-core-invariants.md",
       "title": "Technical Construction Intelligence: gocd/gocd Core Invariants",
       "repository": "gocd/gocd",
-      "source_version": "b1de2142",
-      "content_hash": "a5d6191ebfa4a3274c78c25a7c7768cecd0bc19ad0219b01e5ac0a2576b05513",
+      "source_version": "64e49df3",
+      "content_hash": "2e6fd205ae58d8f1b9f36710918eaa7f2aec29611508a91229ee3de92bdf6298",
       "domain_letter": "H",
-      "persisted_at": "2026-12-27T07:33:35.617Z"
+      "persisted_at": "2026-12-28T20:45:15.260Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd",
@@ -113306,10 +113306,10 @@
       "relative_path": "08_VERIFICATION/gocd-gocd-verification-protocol-empirical-defect-shield-for-gocd-gocd.md",
       "title": "Verification Protocol: Empirical Defect Shield for gocd/gocd",
       "repository": "gocd/gocd",
-      "source_version": "b1de2142",
-      "content_hash": "6b1ccc9b5f0241fd2c38253dcc0a1c77c2862cce66137ecc1617b51e9e74956f",
+      "source_version": "64e49df3",
+      "content_hash": "1a77a3fe28a9b39646396cd2c13235ffabef1f3fa17526d4f9eab7325cde8523",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T07:33:36.130Z"
+      "persisted_at": "2026-12-28T20:45:15.648Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants",
@@ -113367,9 +113367,9 @@
       "title": "Technical Construction Intelligence: gocd-gocd-learnings Core Invariants",
       "repository": "gocd-gocd-learnings",
       "source_version": "HEAD",
-      "content_hash": "c76167b854fc3c8109961f2edd820eabe776236ba4e246f4845f8ce87fec5e06",
+      "content_hash": "3b8332a40e41d0ad6545b281e8cdce8cad0bfd77d3a792a5cab5b4970a735fd4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-27T07:33:48.133Z"
+      "persisted_at": "2026-12-28T20:45:20.755Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd-learnings",
@@ -113379,9 +113379,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gocd-gocd-learnings",
       "repository": "gocd-gocd-learnings",
       "source_version": "HEAD",
-      "content_hash": "2aa9f576243ac591919421b47cb86de6eab2289648f525596078655d436e14b7",
+      "content_hash": "f7afa6eb97a6b00f725ef4504f70ea41e867224a7d9059b70f3469170946becb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T07:33:48.520Z"
+      "persisted_at": "2026-12-28T20:45:21.083Z"
     },
     "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "076cf8f9cf9597a8b4b4b6f0c192e00764da82ef8ec9ae2a01dd16c0e4803453",
+      "content_hash": "a2224bce91a7cfe4b735558bed4ebb151bd723a3af780894294504523a1eba3e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T20:17:49.413Z"
+      "persisted_at": "2026-12-28T20:45:25.558Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -255251,8 +255251,8 @@
       "slug": "gocd-gocd",
       "platform": "github",
       "source_url": "https://github.com/gocd/gocd",
-      "source_version": "b1de2142",
-      "content_hash": "fa2a2e105141aee3304471f402a3e16e88120d83667b4a4dcb713a04309e6523",
+      "source_version": "64e49df3",
+      "content_hash": "879087b90ea71b37aab7965d51bd3a7d2d0ea0353c0fb3e13da3fec69cd75932",
       "dossier_path": "07_PROJECT_LEARNING/gocd-gocd-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gocd-gocd-learnings.md",
       "promoted_rules": [
@@ -255445,6 +255445,11 @@
           "number": 16130,
           "title": "build(deps-ui-dev): bump jasmine-browser-runner",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16317,
+          "title": "group security related system properties",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -255452,7 +255457,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T07:33:34.341Z",
+      "verified_at": "2026-12-28T20:45:14.043Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -547707,13 +547712,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-ECQ9-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-XV01-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "362b26aa8b95b525ace5c6d84b12a4259ba980a964fdb80687bd88f29c1abf61",
+      "content_hash": "94d740df77b8c1105f26daab95a9275538e5221a07e5045702294b1ab9ba406d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T19:34:13.234Z"
+      "persisted_at": "2026-12-28T20:45:22.610Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -547723,9 +547728,9 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "4d5982d7ed26faf1048edb6a9696c33a3679d9d0f104bdce5163e532bbc825ec",
+      "content_hash": "ad987995941d848a75934186e8f2ba15e5ff74979cca5cb2347fffb4fd32dea5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T19:34:13.580Z"
+      "persisted_at": "2026-12-28T20:45:22.981Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings",
@@ -547735,9 +547740,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "5ae240266183594d6b33e60ef8bc2e9276ec84a0f9e7506391e628a1eed16594",
+      "content_hash": "41ec8ac146d628319339095877cc8e96f3fe2dfc48a471dc7f45a5d800f1996f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T19:34:13.892Z"
+      "persisted_at": "2026-12-28T20:45:23.308Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",
@@ -571301,9 +571306,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "b5851e5bc12fd26b6b112e10e958874765f423877507d42a102283994080b94c",
+      "content_hash": "e0f44f396065273bd03bc6ed486310a7ed9aca357a31d793ae888241b4532a5e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T20:17:49.089Z"
+      "persisted_at": "2026-12-28T20:45:25.226Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -585688,13 +585693,13 @@
       "item_id": "candidate_directive-panels-show-and-drag-the-layer-panel-s-scrollbars",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-YEUX-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-XWQF-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
       "title": "panels): show and drag the layer panel's scrollbars",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "5a0873d54729e84e3f23f6962f947d506eaca77198cbce645e7bb65afef41643",
+      "content_hash": "6a4203fb62f3c5b72192116207fd80c6bd63a2b3813e9398de2f35b5eed97775",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T20:17:48.730Z"
+      "persisted_at": "2026-12-28T20:45:24.856Z"
     },
     "rule-16117": {
       "learning_id": "rule-16117",
@@ -593134,6 +593139,32 @@
       "content_hash": "b51c4f1de10cf679b99ea83c389e0b765b531d05fc85b802176739341fb3195b",
       "domain_letter": "G",
       "persisted_at": "2026-12-28T20:31:39.164Z"
+    },
+    "rule-16317": {
+      "learning_id": "rule-16317",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16317,
+      "title": "group security related system properties",
+      "source_url": "https://github.com/gocd/gocd",
+      "source_version": "64e49df3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T20:45:14.043Z"
+    },
+    "candidate_directive-group-security-related-system-properties": {
+      "item_id": "candidate_directive-group-security-related-system-properties",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XTAG-group-security-related-system-properties.md",
+      "title": "group security related system properties",
+      "repository": "gocd-gocd-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8a82556c2074b0edc317e26cddbafea98ce142fcc74a45738edc8887760fb1a3",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T20:45:20.393Z"
     }
   },
   "ai-builder-brain": {

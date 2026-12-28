@@ -22465,3 +22465,4 @@ Every entry in this ledger must capture:
 | `learn-github-flox-flox` | `https://github.com/flox/flox` | `0a5e4584` | Multi-dimensional audit evidence | 2026-12-28T20:31:11.905Z |
 | `learn-github-defguard-defguard` | `https://github.com/DefGuard/defguard` | `1fd1d018` | Multi-dimensional audit evidence | 2026-12-28T20:31:21.594Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `9e50211f` | Multi-dimensional audit evidence | 2026-12-28T20:31:26.424Z |
+| `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `64e49df3` | Multi-dimensional audit evidence | 2026-12-28T20:45:14.480Z |

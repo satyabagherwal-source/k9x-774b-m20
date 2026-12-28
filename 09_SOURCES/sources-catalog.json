@@ -5163,10 +5163,10 @@
     "repository": "gocd/gocd",
     "platform": "github",
     "sourceUrl": "https://github.com/gocd/gocd",
-    "sourceVersion": "b1de2142",
+    "sourceVersion": "64e49df3",
     "license": "Apache-2.0",
-    "contentHash": "fa2a2e105141aee3304471f402a3e16e88120d83667b4a4dcb713a04309e6523",
-    "lastHarvestedAt": "2026-12-27T07:33:34.789Z",
+    "contentHash": "879087b90ea71b37aab7965d51bd3a7d2d0ea0353c0fb3e13da3fec69cd75932",
+    "lastHarvestedAt": "2026-12-28T20:45:14.480Z",
     "learningId": "learn-github-gocd-gocd"
   },
   "citusdata-citus": {

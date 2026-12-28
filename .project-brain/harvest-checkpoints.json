@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-28T20:31:26.435Z",
+  "last_updated": "2026-12-28T20:45:14.491Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7866,14 +7866,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gocd-gocd",
-      "content_hash": "fa2a2e105141aee3304471f402a3e16e88120d83667b4a4dcb713a04309e6523",
-      "verified_at": "2026-12-27T07:33:34.798Z",
+      "content_hash": "879087b90ea71b37aab7965d51bd3a7d2d0ea0353c0fb3e13da3fec69cd75932",
+      "verified_at": "2026-12-28T20:45:14.490Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T07:33:34.798Z"
+      "last_updated": "2026-12-28T20:45:14.490Z"
     },
     "citusdata/citus": {
       "repository": "citusdata/citus",

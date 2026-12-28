@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T20:31:39.535Z",
+  "last_updated": "2026-12-28T20:45:25.226Z",
   "total_records": 4947,
   "domains": {
     "A": {
@@ -11341,8 +11341,8 @@
       "title": "Technical Construction Intelligence: gocd/gocd Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gocd-gocd-technical-construction-intelligence-gocd-gocd-core-invariants.md",
       "repository": "gocd/gocd",
-      "content_hash": "a5d6191ebfa4a3274c78c25a7c7768cecd0bc19ad0219b01e5ac0a2576b05513",
-      "created_at": "2026-12-27T07:33:35.617Z"
+      "content_hash": "2e6fd205ae58d8f1b9f36710918eaa7f2aec29611508a91229ee3de92bdf6298",
+      "created_at": "2026-12-28T20:45:15.260Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants",
@@ -11419,8 +11419,8 @@
       "title": "Technical Construction Intelligence: gocd-gocd-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gocd-gocd-learnings-technical-construction-intelligence-gocd-gocd-learnings-core.md",
       "repository": "gocd-gocd-learnings",
-      "content_hash": "c76167b854fc3c8109961f2edd820eabe776236ba4e246f4845f8ce87fec5e06",
-      "created_at": "2026-12-27T07:33:48.133Z"
+      "content_hash": "3b8332a40e41d0ad6545b281e8cdce8cad0bfd77d3a792a5cab5b4970a735fd4",
+      "created_at": "2026-12-28T20:45:20.755Z"
     },
     "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants",
@@ -81354,8 +81354,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "4d5982d7ed26faf1048edb6a9696c33a3679d9d0f104bdce5163e532bbc825ec",
-      "created_at": "2026-12-28T19:34:13.580Z"
+      "content_hash": "ad987995941d848a75934186e8f2ba15e5ff74979cca5cb2347fffb4fd32dea5",
+      "created_at": "2026-12-28T20:45:22.981Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",
@@ -86043,8 +86043,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "b5851e5bc12fd26b6b112e10e958874765f423877507d42a102283994080b94c",
-      "created_at": "2026-12-28T20:17:49.089Z"
+      "content_hash": "e0f44f396065273bd03bc6ed486310a7ed9aca357a31d793ae888241b4532a5e",
+      "created_at": "2026-12-28T20:45:25.226Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",

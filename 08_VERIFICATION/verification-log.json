@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261225-F2PO",
-    "timestamp": "2026-12-25T22:31:43.740Z",
-    "repository": "sfu-db/connector-x",
-    "learningId": "learn-github-sfu-db-connector-x",
-    "contentHash": "bd46ce8b64a0c8cbbf03ce0ebd0bdad74fa9bf9b311c965158eb907f6f4a7871",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261225-W8YJ",
     "timestamp": "2026-12-25T22:45:04.987Z",
     "repository": "Kuddev/pebrel",
@@ -7490,6 +7475,21 @@
     "repository": "dathere/qsv",
     "learningId": "learn-github-dathere-qsv",
     "contentHash": "e00e65371ccbfb58a10cd8b66579f05149e808fd7e03a517751a4bcbc7d95841",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-XOQ0",
+    "timestamp": "2026-12-28T20:45:14.472Z",
+    "repository": "gocd/gocd",
+    "learningId": "learn-github-gocd-gocd",
+    "contentHash": "879087b90ea71b37aab7965d51bd3a7d2d0ea0353c0fb3e13da3fec69cd75932",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

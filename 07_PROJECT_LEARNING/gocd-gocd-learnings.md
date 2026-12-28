@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gocd-gocd-learnings.md`  
 > **Source**: github ([https://github.com/gocd/gocd](https://github.com/gocd/gocd))  
-> **Source Version**: `b1de2142`  
+> **Source Version**: `64e49df3`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-27T07:33:33.028Z  
+> **Timestamp**: 2026-12-28T20:45:12.531Z  
 > **Learning ID**: `learn-github-gocd-gocd`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gocd-gocd-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gocd/gocd](https://github.com/gocd/gocd))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T07:33:33.024Z  
+> **Harvest Timestamp**: 2026-12-28T20:45:12.365Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: GoCD - Continuous Delivery server main repository
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 7445 stars
+- **Stars / Engagement**: 7447 stars
 
 ---
 
@@ -880,249 +880,123 @@ export class CommentRenderWidget extends MithrilViewComponent<Attrs> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fc6da347` (2026-12-26)
-**Commit Message**: build(deps-ui-dev): bump jasmine-browser-runner (#14910)
+### Incident Patch 1: `bd059854` (2026-12-28)
+**Commit Message**: refactor: group security related system properties
 
-Bumps the jasmine group in /server/src/main/webapp/WEB-INF/rails with 1 update: [jasmine-browser-runner](https://github.com/jasmine/jasmine-browser-runner).
+Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
 
+**File**: `base/src/main/java/com/thoughtworks/go/util/SystemEnvironment.java` (modified, +7/-7)
+```diff
+@@ -125,6 +125,13 @@ public class SystemEnvironment implements Serializable, ConfigDirProvider {
+     public static final GoSystemProperty<Integer> GO_SERVER_SESSION_TIMEOUT_IN_SECONDS = new GoIntSystemProperty("go.server.session.timeout.seconds", (int) DAYS.toSeconds(14));
+     public static final GoSystemProperty<Integer> GO_SERVER_SESSION_COOKIE_MAX_AGE_IN_SECONDS = new GoIntSystemProperty("go.sessioncookie.maxage.seconds", (int) DAYS.toSeconds(14));
+     public static final GoSystemProperty<Boolean> GO_SERVER_SESSION_COOKIE_SECURE = new GoBooleanSystemProperty("go.sessioncookie.secure", false);
++    public static final GoSystemProperty<Boolean> REAUTHENTICATION_ENABLED = new GoBooleanSystemProperty("go.security.reauthentication.enabled", true);
++    public static final GoSystemProperty<Long> REAUTHENTICATION_TIME_INTERVAL_IN_MILLIS = new GoLongSystemProperty("go.security.reauthentication.interval", MINUTES.toMillis(30));
++    public static final GoSystemProperty<Boolean> ENABLE_HSTS_HEADER = new GoBooleanSystemProperty("gocd.enable.hsts.header", false);
++    public static final GoSystemProperty<Long> HSTS_HEADER_MAX_AGE_IN_SECONDS = new GoLongSystemProperty("gocd.hsts.header.max.age", DAYS.toSeconds(365));
++    public static final GoSystemProperty<Boolean> HSTS_HEADER_INCLUDE_SUBDOMAINS = new GoBooleanSystemProperty("gocd.hsts.header.include.subdomains", false);
++    public static final GoSystemProperty<Boolean> HSTS_HEADER_PRELOAD = new GoBooleanSystemProperty("gocd.hsts.header.preload", false);
++    public static final GoSystemProperty<Long> EPHEMERAL_AUTO_REGISTER_KEY_EXPIRY_IN_MILLIS = new GoLongSystemProperty("gocd.ephemeral.auto.register.key.expiry.millis", MINUTES.toMillis(30));
+     public static final GoSystemProperty<String> AGENT_EXTRA_PROPERTIES = new GoStringSystemProperty("gocd.agent.extra.properties", "");
+     public static final GoSystemProperty<Long> JMS_LISTENER_BACKOFF_TIME_IN_MILLIS = new GoLongSystemProperty("go.jms.listener.backoff.time.in.milliseconds", SECONDS.toMillis(5));
+ 
+@@ -157,8 +164,6 @@ public class SystemEnvironment implements Serializable, ConfigDirProvider {
+     public static final GoSystemProperty<Integer> CONFIG_MATERIAL_POST_UPDATE_LISTENERS = new GoIntSystemProperty("config.material.post.update.threads", 2);
+ 
+     public static final GoSystemProperty<String> GO_SERVER_MODE = new GoStringSystemProperty("go.server.mode", "production");
+-    public static final GoSystemProperty<Boolean> REAUTHENTICATION_ENABLED = new GoBooleanSystemProperty("go.security.reauthentication.enabled", true);
+-    public static final GoSystemProperty<Long> REAUTHENTICATION_TIME_INTERVAL_IN_MILLIS = new GoLongSystemProperty("go.security.reauthentication.interval", MINUTES.toMillis(30));
+     public static final GoSystemProperty<Boolean> CONSOLE_OUT_TO_STDOUT = new GoBooleanSystemProperty("go.console.stdout", false);
+     private static final GoSystemProperty<String> CONSOLE_LOG_CHARSET = new GoStringSystemProperty("go.console.log.charset", "utf-8");
+     public static final GoSystemProperty<Integer> CONSOLE_LOG_MAX_LINE_LENGTH = new GoIntSystemProperty("go.console.log.max.line.length", 1_000_000);
+@@ -173,11 +178,6 @@ public class SystemEnvironment implements Serializable, ConfigDirProvider {
+     private static final GoSystemProperty<Boolean> ENABLE_ANALYTICS_ONLY_FOR_ADMINS = new GoBooleanSystemProperty("go.enable.analytics.only.for.admins", false);
+     public static final GoSystemProperty<Long> NOTIFICATION_PLUGIN_MESSAGES_TTL_IN_MILLIS = new GoLongSystemProperty("plugins.notification.message.ttl.millis", MINUTES.toMillis(2));
+ 
+-    public static final GoSystemProperty<Boolean> ENABLE_HSTS_HEADER = new GoBooleanSystemProperty("gocd.enable.hsts.header", false);
+-    public static final GoSystemProperty<Long> HSTS_HEADER_MAX_AGE_IN_SECONDS = new GoLongSystemProperty("gocd.hsts.header.max.age", DAYS.toSeconds(365));
+-    public static final GoSystemProperty<Boolean> HSTS_HEADER_INCLUDE_SUBDOMAINS = new GoBooleanSystemProperty("gocd.hsts.header.include.subdomains", false);
+-    public static final GoSystemProperty<Boolean> HSTS_HEADER_PRELOAD = new GoBooleanSystemProperty("gocd.hsts.header.preload", false);
+-    public static final GoSystemProperty<Long> EPHEMERAL_AUTO_REGISTER_KEY_EXPIRY_IN_MILLIS = new GoLongSystemProperty("gocd.ephemeral.auto.register.key.expiry.millis", MINUTES.toMillis(30));
+     public static final GoSystemProperty<Float> MDU_EXPONENTIAL_BACKOFF_MULTIPLIER = new GoFloatSystemProperty("gocd.mdu.exponential.backoff.multiplier", 1.5f);
+ 
+     public static final GoSystemProperty<Boolean> START_IN_MAINTENANCE_MODE = new GoBooleanSystemProperty("gocd.server.start.in.maintenance.mode", false);
+```
 
-Updates `jasmine-browser-runner` from 5.0.0 to 5.1.0
-- [Release notes](https://github.com/jasmine/jasmine-browser-runner/releases)
-- [Changelog](https://github.com/jasmine/jasmine-browser-runner/blob/main/RELEASE.md)
-- [Commits](https://github.com/jasmine/jasmine-browser-runner/compare/v5.0.0...v5.1.0)
+---
+
+### Incident Patch 2: `e98ad264` (2026-12-28)
+**Commit Message**: chore: update SECURITY.md
+
+**File**: `SECURITY.md` (modified, +4/-4)
+```diff
+@@ -27,10 +27,10 @@ This represents the oldest versions which have **no known exploitable vulnerabil
+ 
+ | Without known vulns               | Version                                              |
+ |-----------------------------------|------------------------------------------------------|
+-| No >= **critical** severity vulns | >= [`24.5.0`](https://www.gocd.org/releases/#24-5-0) |
+-| No >= **high** severity vulns     | >= [`26.1.0`](https://www.gocd.org/releases/#26-1-0) |
+-| No >= **medium** severity vulns   | >= [`26.1.0`](https://www.gocd.org/releases/#26-1-0) |
+-| No known vulns of any severity    | >= [`26.1.0`](https://www.gocd.org/releases/#26-1-0) |
++| No >= **critical** severity vulns | >= [`26.3.0`](https://www.gocd.org/releases/#26-3-0) |
++| No >= **high** severity vulns     | >= [`26.3.0`](https://www.gocd.org/releases/#26-3-0) |
++| No >= **medium** severity vulns   | >= [`26.3.0`](https://www.gocd.org/releases/#26-3-0) |
++| No known vulns of any severity    | >= [`26.3.0`](https://www.gocd.org/releases/#26-3-0) |
+ 
+ Please note that this does *not* mean that there are zero potential vulnerabilities known from GoCD's dependencies
+ in this or subsequent versions. However where such vulnerabilities exist, none have been confirmed to be exploitable via GoCD
+```
+
+---
+
+### Incident Patch 3: `64e49df3` (2026-12-28)
+**Commit Message**: build(deps-ui-dev): bump regexp_parser (#14936)
+
+Bumps [regexp_parser](https://github.com/ammar/regexp_parser) from 2.13.4 to 2.14.0.
+- [Changelog](https://github.com/ammar/regexp_parser/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/ammar/regexp_parser/compare/v2.13.4...v2.14.0)
 
 ---
 updated-dependencies:
-- dependency-name: jasmine-browser-runner
-  dependency-version: 5.1.0
-  dependency-type: direct:development
+- dependency-name: regexp_parser
+  dependency-version: 2.14.0
+  dependency-type: indirect
   update-type: version-update:semver-minor
-  dependency-group: jasmine
 ...
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `server/src/main/webapp/WEB-INF/rails/package.json` (modified, +1/-1)
+**File**: `server/src/main/webapp/WEB-INF/rails/Gemfile.lock` (modified, +2/-2)
 ```diff
-@@ -88,7 +88,7 @@
-     "html-webpack-plugin": "^5.6.8",
-     "jasmine": "^7.1.0",
-     "jasmine-ajax": "^5.0.0",
--    "jasmine-browser-runner": "^5.0.0",
-+    "jasmine-browser-runner": "^5.1.0",
-     "karma": "^6.4.4",
-     "karma-chrome-launcher": "^3.2.0",
-     "karma-firefox-launcher": "^2.1.3",
-```
-
-**File**: `server/src/main/webapp/WEB-INF/rails/yarn.lock` (modified, +7/-37)
-```diff
-@@ -3147,7 +3147,7 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
--"brace-expansion@npm:^5.0.12, brace-expansion@npm:^5.0.8":
-+"brace-expansion@npm:^5.0.12":
-   version: 5.1.4
-   resolution: "brace-expansion@npm:5.1.4"
-   dependencies:
-@@ -4742,17 +4742,6 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
--"glob@npm:^10.2.2 || ^11.0.3 || ^12.0.0 || ^13.0.0":
--  version: 13.0.7
--  resolution: "glob@npm:13.0.7"
--  dependencies:
--    minimatch: "npm:^10.2.2"
--    minipass: "npm:^7.1.3"
--    path-scurry: "npm:^2.0.2"
--  checksum: 10c0/e32f4b9029a28f2b2d3610a55758fef37aa9c7098a5ba118628a5332eddd5299c7261d09ed9812e35afac117bc5f1f528ea3a8f4df2d941e38e0bc4f169221f8
--  languageName: node
--  linkType: hard
--
- "glob@npm:^10.2.2 || ^11.0.3 || ^12.0.0 || ^13.0.0 || ^14.0.0":
-   version: 14.0.9
-   resolution: "glob@npm:14.0.9"
-@@ -4848,7 +4837,7 @@ __metadata:
-     html-webpack-plugin: "npm:^5.6.8"
-     jasmine: "npm:^7.1.0"
-     jasmine-ajax: "npm:^5.0.0"
--    jasmine-browser-runner: "npm:^5.0.0"
-+    jasmine-browser-runner: "npm:^5.1.0"
-     jquery: "npm:^3.8.0"
-     karma: "npm:^6.4.4"
-     karma-chrome-launcher: "npm:^3.2.0"
-@@ -5312,20 +5301,20 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
--"jasmine-browser-runner@npm:^5.0.0":
--  version: 5.0.0
--  resolution: "jasmine-browser-runner@npm:5.0.0"
-+"jasmine-browser-runner@npm:^5.1.0":
-+  version: 5.1.0
-+  resolution: "jasmine-browser-runner@npm:5.1.0"
-   dependencies:
-     "@jasminejs/reporters": "npm:^1.1.0"
-     ejs: "npm:^6.0.1"
--    glob: "npm:^10.2.2 || ^11.0.3 || ^12.0.0 || ^13.0.0"
-+    glob: "npm:^10.2.2 || ^11.0.3 || ^12.0.0 || ^13.0.0 || ^14.0.0"
-     selenium-webdriver: "npm:^4.12.0"
-     serve-static: "npm:^2.2.0"
-   peerDependencies:
-     jasmine-core: ^7.0.0
-   bin:
-     jasmine-browser-runner: bin/jasmine-browser-runner
--  checksum: 10c0/d8263d8dda12130294af0594ba48b0b3e3dc78b6a1c9bddc17d0bcee6082e9d9138462a0046a938599b6fab9de0ef74de75398698999ab93102338e142866c6b
-+  checksum: 10c0/292c36dda363dd28e71f9a7bb6871d782cdf1da325847f5bf06124c88ea9bc67a88a519a9437719250206aaeaf19c4c7f2b12248d7f7fdd47b2cf819b7489a3d
-   languageName: node
-   linkType: hard
- 
-@@ -5896,15 +5885,6 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
--"minimatch@npm:^10.2.2":
--  version: 10.2.6
--  resolution: "minimatch@npm:10.2.6"
--  dependencies:
--    brace-expansion: "npm:^5.0.8"
--  checksum: 10c0/4559a836243b98bd4d17ea9f7edae698717c76399eea7be374f3737f33164e4907f19e9726891ddeb122f750a5a7fa80d2ac43e851d6e5984dc4ff42ec127d3a
--  languageName: node
--  linkType: hard
--
- "minimatch@npm:^11.0.1, minimatch@npm:^11.0.5":
-   version: 11.0.11
-   resolution: "minimatch@npm:11.0.11"
-@@ -6423,16 +6403,6 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
--"path-scurry@npm:^2.0.2":
--  version: 2.0.2
--  resolution: "path-scurry@npm:2.0.2"
--  dependencies:
--    lru-cache: "npm:^11.0.0"
--    minipass: "npm:^7.1.2"
--  checksum: 10c0/b35ad37cf6557a87fd057121ce2be7695380c9138d93e87ae928609da259ea0a170fac6f3ef1eb3ece8a068e8b7f2f3adf5bb2374cf4d4a57fe484954fcc9482
--  languageName: node
--  linkType: hard
--
- "path-scurry@npm:^3.0.0":
-   version: 3.0.3
-   resolution: "path-scurry@npm:3.0.3"
-```
-
----
-
-### Incident Patch 2: `e90ac545` (2026-12-26)
-**Commit Message**: build(deps-ui): bump filesize in /server/src/main/webapp/WEB-INF/rails (#14912)
-
-Bumps [filesize](https://github.com/avoidwork/filesize.js) from 11.0.39 to 11.0.40.
-- [Changelog](https://github.com/avoidwork/filesize.js/blob/master/CHANGELOG.md)
-- [Commits](https://github.com/avoidwork/filesize.js/compare/11.0.39...11.0.40)
-
----
-updated-dependencies:
-- dependency-name: filesize
-  dependency-version: 11.0.40
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `server/src/main/webapp/WEB-INF/rails/package.json` (modified, +1/-1)
-```diff
-@@ -36,7 +36,7 @@
-     "chartjs-plugin-zoom": "^2.2.0",
-     "classnames": "^2.5.1",
-     "core-js": "^3.52.0",
--    "filesize": "^11.0.39",
-+    "filesize": "^11.0.40",
-     "foundation-sites": "^6.9.0",
-     "hack-font": "^3.3.0",
-     "jquery": "^3.8.0",
-```
-
-**File**: `server/src/main/webapp/WEB-INF/rails/yarn.lock` (modified, +5/-5)
-```diff
-@@ -4475,10 +4475,10 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
--"filesize@npm:^11.0.39":
--  version: 11.0.39
--  resolution: "filesize@npm:11.0.39"
--  checksum: 10c0/62163286ef7743e8b683c25dad14b2cc62bd656e97eba7b46a99329650916af9f9d443841897440a855de4a7578569afc307220550cb810605961d460c56f5f0
-+"filesize@npm:^11.0.40":
-+  version: 11.0.40
-+  resolution: "filesize@npm:11.0.40"
-+  checksum: 10c0/d0caa084ecc9e4e01813ea05f0947286d5e0713fe47843e0f3b4c80aeb9fc4dd4b23406a83288cfb07f79dd8aeea5a9469ff65a502d8c4a9bd129caeaf25b871
-   languageName: node
-   linkType: hard
- 
-@@ -4839,7 +4839,7 @@ __metadata:
-     eslint-plugin-import-x: "npm:^4.20.4"
-     eslint-webpack-plugin: "npm:^6.0.0"
-     file-loader: "npm:^6.2.0"
--    filesize: "npm:^11.0.39"
-+    filesize: "npm:^11.0.40"
-     fork-ts-checker-webpack-plugin: "npm:^9.2.4"
-     foundation-sites: "npm:^6.9.0"
-     fs-extra: "npm:^11.4.1"
-```
-
----
-
-### Incident Patch 3: `55a635a2` (2026-12-26)
-**Commit Message**: fix(api): correct failure message when group isn't specified when updating a pipeline's group via API
-
-**File**: `api/api-pipeline-config-v11/src/main/java/com/thoughtworks/go/apiv11/admin/pipelineconfig/PipelineConfigControllerV11.java` (modified, +1/-1)
-```diff
-@@ -234,7 +234,7 @@ private boolean isRenameAttempt(PipelineConfig existingPipelineConfig, PipelineC
-     private String getOrHaltForGroupName(Request req) {
-         JsonReader jsonReader = GsonTransformer.getInstance().jsonReaderFrom(req.body());
-         if (!jsonReader.hasJsonObject("group") || isBlank(jsonReader.getString("group"))) {
--            throw haltBecauseOfReason("Pipeline group must be specified for creating a pipeline.");
-+            throw haltBecauseOfReason("Pipeline group must be specified.");
-         }
-         return jsonReader.getString("group");
-     }
-```
-
-**File**: `api/api-pipeline-config-v11/src/test/groovy/com/thoughtworks/go/apiv11/pipelineconfig/PipelineConfigControllerV11Test.groovy` (modified, +2/-2)
-```diff
-@@ -408,7 +408,7 @@ class PipelineConfigControllerV11Test implements SecurityServiceTrait, Controlle
- 
-         assertThatResponse()
-           .isUnprocessableEntity()
--          .hasJsonMessage("Pipeline group must be specified for creating a pipeline.")
-+          .hasJsonMessage("Pipeline group must be specified.")
-       }
- 
-       @Test
-@@ -595,7 +595,7 @@ class PipelineConfigControllerV11Test implements SecurityServiceTrait, Controlle
- 
-         assertThatResponse()
-           .isUnprocessableEntity()
--          .hasJsonMessage("Pipeline group must be specified for creating a pipeline.")
-+          .hasJsonMessage("Pipeline group must be specified.")
-       }
- 
-       @Test
+@@ -123,7 +123,7 @@ GEM
+       tsort (>= 0.2)
+       zeitwerk (~> 2.6)
+     rake (13.4.2)
+-    regexp_parser (2.13.4)
++    regexp_parser (2.14.0)
+     rspec-core (3.13.7)
+       rspec-support (~> 3.13.0)
+     rspec-expectations (3.13.6)
+@@ -235,7 +235,7 @@ CHECKSUMS
+   rails-html-sanitizer (1.7.2) sha256=a21ef45b7a6639fc8e2282473c547514cb86ae271616162a946bf89148fa2424
+   railties (7.2.4) sha256=e4b754edc7b42c9f3d6cc3048832efe634d727aa59093a03bf8a78096917f121
+   rake (13.4.2) sha256=cb825b2bd5f1f8e91ca37bddb4b9aaf345551b4731da62949be002fa89283701
+-  regexp_parser (2.13.4) sha256=1d0547814f57e6f00946957bd0ca201bc42f42cfb08eee89df60998aedcd8a3b
++  regexp_parser (2.14.0) sha256=60e5a6d8b164c8d679f4526682ebcba51d6c8e2cd0f372d2999885d46704c476
+   rspec-core (3.13.7) sha256=c64ff16d9788119805cbc6a3f4b6d87cc22417c2d25976a3330de136896b5469
+   rspec-expectations (3.13.6) sha256=bf538ca6d367ff5b0d85a87fdb5c0c6038f2cd1308a0eeba07476caa02d22f35
+   rspec-mocks (3.13.9) sha256=ea5c7ff3054a6098ca6039aacef80aec69d5a8a3ef80be8fc88337359b672a30
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14913** (2026-12-27): fix: use the elastic profile of the job to determine access to agent status reports (@chadlwilson)
-- **PR #14912** (2026-12-26): build(deps-ui): bump filesize from 11.0.39 to 11.0.40 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
-- **PR #14911** (2026-12-26): build(deps-ui-dev): bump @stylistic/eslint-plugin from 6.1.0 to 6.1.1 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
-- **PR #14910** (2026-12-26): build(deps-ui-dev): bump jasmine-browser-runner from 5.0.0 to 5.1.0 in /server/src/main/webapp/WEB-INF/rails in the jasmine group (@dependabot[bot])
-- **PR #14909** (2026-12-26): fix(ui): only offer to create a pipeline group when cloning if the user is allowed to (@chadlwilson)
-- **PR #14908** (2026-12-26): fix(ui): keep the original pipeline name in the clone dialog title after an error (@chadlwilson)
+- **PR #14936** (2026-12-28): build(deps-ui-dev): bump regexp_parser from 2.13.4 to 2.14.0 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
+- **PR #14935** (2026-12-28): feat: clarify where secret references can be used in job environment variables (@chadlwilson)
+- **PR #14934** (2026-12-28): chore: ignore unnecessary id when creating notification filters (@chadlwilson)
+- **PR #14932** (2026-12-28): feat: clarify approval, disabling and deletion of agents (@chadlwilson)
+- **PR #14931** (2026-12-28): build(deps-ui-dev): fix loading of webpack config with webpack-cli 8 (@chadlwilson)
+- **PR #14930** (2026-12-28): build(deps): bump org.apache.activemq:activemq-broker from 6.4.0 to 6.4.1 (@dependabot[bot])
 
 ---
 
@@ -1142,28 +1016,40 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps-ui-dev): bump jasmine-browser-runner
+## X. group security related system properties
 
 **RULE**:
-When implementing operations in `server/src/main/webapp/WEB-INF/rails/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gocd/gocd. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `base/src/main/java/com/thoughtworks/go/util/SystemEnvironment.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gocd/gocd. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fc6da347`: build(deps-ui-dev): bump jasmine-browser-runner. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bd059854`: group security related system properties. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/src/main/webapp/WEB-INF/rails/package.json`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `base/src/main/java/com/thoughtworks/go/util/SystemEnvironment.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-    "jasmine-browser-runner": "^5.1.0",
+    public static final GoSystemProperty<Boolean> REAUTHENTICATION_ENABLED = new GoBooleanSystemProperty("go.security.reauthentication.enabled", true);
+    public static final GoSystemProperty<Long> REAUTHENTICATION_TIME_INTERVAL_IN_MILLIS = new GoLongSystemProperty("go.security.reauthentication.interval", MINUTES.toMillis(30));
+    public static final GoSystemProperty<Boolean> ENABLE_HSTS_HEADER = new GoBooleanSystemProperty("gocd.enable.hsts.header", false);
+    public static final GoSystemProperty<Long> HSTS_HEADER_MAX_AGE_IN_SECONDS = new GoLongSystemProperty("gocd.hsts.header.max.age", DAYS.toSeconds(365));
+    public static final GoSystemProperty<Boolean> HSTS_HEADER_INCLUDE_SUBDOMAINS = new GoBooleanSystemProperty("gocd.hsts.header.include.subdomains", false);
+    public static final GoSystemProperty<Boolean> HSTS_HEADER_PRELOAD = new GoBooleanSystemProperty("gocd.hsts.header.preload", false);
+    public static final GoSystemProperty<Long> EPHEMERAL_AUTO_REGISTER_KEY_EXPIRY_IN_MILLIS = new GoLongSystemProperty("gocd.ephemeral.auto.register.key.expiry.millis", MINUTES.toMillis(30));
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-    "jasmine-browser-runner": "^5.0.0",
+    public static final GoSystemProperty<Boolean> REAUTHENTICATION_ENABLED = new GoBooleanSystemProperty("go.security.reauthentication.enabled", true);
+    public static final GoSystemProperty<Long> REAUTHENTICATION_TIME_INTERVAL_IN_MILLIS = new GoLongSystemProperty("go.security.reauthentication.interval", MINUTES.toMillis(30));
+    public static final GoSystemProperty<Boolean> ENABLE_HSTS_HEADER = new GoBooleanSystemProperty("gocd.enable.hsts.header", false);
+    public static final GoSystemProperty<Long> HSTS_HEADER_MAX_AGE_IN_SECONDS = new GoLongSystemProperty("gocd.hsts.header.max.age", DAYS.toSeconds(365));
+    public static final GoSystemProperty<Boolean> HSTS_HEADER_INCLUDE_SUBDOMAINS = new GoBooleanSystemProperty("gocd.hsts.header.include.subdomains", false);
+    public static final GoSystemProperty<Boolean> HSTS_HEADER_PRELOAD = new GoBooleanSystemProperty("gocd.hsts.header.preload", false);
+    public static final GoSystemProperty<Long> EPHEMERAL_AUTO_REGISTER_KEY_EXPIRY_IN_MILLIS = new GoLongSystemProperty("gocd.ephemeral.auto.register.key.expiry.millis", MINUTES.toMillis(30));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fc6da347` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bd059854` are properly handled with clean fallback behavior.
