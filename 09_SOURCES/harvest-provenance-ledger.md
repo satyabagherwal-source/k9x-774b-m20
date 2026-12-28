@@ -22361,3 +22361,4 @@ Every entry in this ledger must capture:
 | `learn-github-tw93-pake` | `https://github.com/tw93/Pake` | `6544e53b` | Multi-dimensional audit evidence | 2026-12-28T04:34:00.937Z |
 | `learn-github-seaql-sea-orm` | `https://github.com/SeaQL/sea-orm` | `677df56f` | Multi-dimensional audit evidence | 2026-12-28T04:34:13.648Z |
 | `learn-huggingface-pyannote-speaker-diarization-community-1` | `https://huggingface.co/pyannote/speaker-diarization-community-1` | `hf-pyannot` | Multi-dimensional audit evidence | 2026-12-28T04:48:33.363Z |
+| `learn-huggingface-meta-models-muse-spark-open-816b-a42b` | `https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B` | `hf-meta-mo` | Multi-dimensional audit evidence | 2026-12-28T05:05:51.670Z |

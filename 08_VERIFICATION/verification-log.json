@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261225-C94A",
-    "timestamp": "2026-12-25T06:37:45.130Z",
-    "repository": "beclab/Olares",
-    "learningId": "learn-github-beclab-olares",
-    "contentHash": "092bc9066020adbe7aad1bbb6f6d9bd4a9d21cdd9e8c792258f65fb734764b7b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261225-CCI4",
     "timestamp": "2026-12-25T06:37:49.516Z",
     "repository": "paradedb/paradedb",
@@ -7490,6 +7475,21 @@
     "repository": "pyannote/speaker-diarization-community-1",
     "learningId": "learn-huggingface-pyannote-speaker-diarization-community-1",
     "contentHash": "0a0b68a4cb93d53676d467647e5a9343e315c08c30027e71b33d314347ea8f39",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-DMWE",
+    "timestamp": "2026-12-28T05:05:51.662Z",
+    "repository": "meta-models/Muse-Spark-Open-816B-A42B",
+    "learningId": "learn-huggingface-meta-models-muse-spark-open-816b-a42b",
+    "contentHash": "8b20735d7bb4d69a4710918159d159ced7c454dfc42614f6fd3db2b68a33d017",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {

@@ -55,12 +55,12 @@
     "lastVerified": "2026-12-27T23:32:39.073Z"
   },
   "bitterbot-ai-bitterbot-desktop": {
-    "name": "Bitterbot-AI/bitterbot-desktop",
+    "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-28T04:00:05.967Z",
-    "lastVerified": "2026-12-28T04:00:05.967Z",
+    "lastChecked": "2026-12-28T05:06:02.520Z",
+    "lastVerified": "2026-12-28T05:06:02.520Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -69,15 +69,16 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "1bb2d7a9"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-28T04:48:44.235Z",
-    "lastVerified": "2026-12-28T04:48:44.235Z",
+    "lastChecked": "2026-12-28T05:06:02.530Z",
+    "lastVerified": "2026-12-28T05:06:02.530Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1413,12 +1414,12 @@
     "lastVerified": "2026-12-28T04:48:39.259Z"
   },
   "alibaba-zvec": {
-    "name": "alibaba/zvec",
+    "name": "zvec",
     "officialUrl": "https://github.com/alibaba/zvec",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-26T15:18:31.101Z",
-    "lastVerified": "2026-12-26T15:18:31.101Z",
+    "lastChecked": "2026-12-28T05:06:00.023Z",
+    "lastVerified": "2026-12-28T05:06:00.023Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-alibaba-zvec",
@@ -1427,7 +1428,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "c565d212"
   },
   "watchexec-watchexec": {
     "name": "watchexec",
@@ -1481,9 +1483,9 @@
   "sigstore-cosign": {
     "name": "cosign",
     "officialUrl": "https://github.com/sigstore/cosign",
-    "lastChecked": "2026-12-27T21:04:48.092Z",
+    "lastChecked": "2026-12-28T05:05:57.597Z",
     "revisionIdentifier": "f3f035b9",
-    "lastVerified": "2026-12-27T21:04:48.092Z"
+    "lastVerified": "2026-12-28T05:05:57.597Z"
   },
   "langchain4j-langchain4j": {
     "name": "langchain4j/langchain4j",
@@ -2171,9 +2173,9 @@
   "permify-permify": {
     "name": "permify",
     "officialUrl": "https://github.com/Permify/permify",
-    "lastChecked": "2026-12-26T19:36:24.807Z",
+    "lastChecked": "2026-12-28T05:05:55.360Z",
     "revisionIdentifier": "b2615316",
-    "lastVerified": "2026-12-26T19:36:24.807Z"
+    "lastVerified": "2026-12-28T05:05:55.360Z"
   },
   "crate-crate": {
     "name": "crate",
@@ -7716,5 +7718,36 @@
     "lastChecked": "2026-12-28T04:48:34.618Z",
     "revisionIdentifier": "3a99044b",
     "lastVerified": "2026-12-28T04:48:34.618Z"
+  },
+  "vercel-labs-agent-desktop": {
+    "name": "agent-desktop",
+    "officialUrl": "https://github.com/vercel-labs/agent-desktop",
+    "lastChecked": "2026-12-28T05:05:47.551Z",
+    "revisionIdentifier": "433a9ca3",
+    "lastVerified": "2026-12-28T05:05:47.551Z"
+  },
+  "hf-meta-models-muse-spark-open-816b-a42b": {
+    "name": "meta-models/Muse-Spark-Open-816B-A42B",
+    "officialUrl": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-28T05:05:50.222Z",
+    "lastVerified": "2026-12-28T05:05:50.222Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-meta-models-muse-spark-open-816b-a42b",
+    "contentHash": "8b20735d7bb4d69a4710918159d159ced7c454dfc42614f6fd3db2b68a33d017",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "mochidiffusion-mochidiffusion": {
+    "name": "MochiDiffusion",
+    "officialUrl": "https://github.com/MochiDiffusion/MochiDiffusion",
+    "lastChecked": "2026-12-28T05:05:52.766Z",
+    "revisionIdentifier": "e9e0d755",
+    "lastVerified": "2026-12-28T05:05:52.766Z"
   }
 }

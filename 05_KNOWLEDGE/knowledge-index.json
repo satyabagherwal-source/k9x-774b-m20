@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-28T04:48:51.056Z",
+  "last_updated": "2026-12-28T05:06:11.083Z",
   "total_verified_learnings": 9429,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112071,9 +112071,9 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "f19836c9068252fd69967a6a4def1d246b0732079dccf1e1697b60a3f0216f3e",
+      "content_hash": "75ee58836ba431455153a52c15aba7b2a7991bab93b863aca05890ff203839a9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T04:48:47.880Z"
+      "persisted_at": "2026-12-28T05:06:06.876Z"
     },
     "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona",
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "1ce580b1fe9e13bc6d8877fea654a4a11d95b17ec3e11d61ed97bacc32a0a8f6",
+      "content_hash": "28089f54cff8135dac9027a0b46dfe8605f157f51ca2c348cdd10687d03d6c57",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T04:48:48.321Z"
+      "persisted_at": "2026-12-28T05:06:07.426Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "b9bf31415ef9ed5bcd3bc85a80c2b2c173a9659b5337cebcace283eb066c2b87",
+      "content_hash": "ccbed76c8659b4cffdedf71b3d1aa0e26a5b218b17782a6330d02843e9f6c043",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T04:48:48.768Z"
+      "persisted_at": "2026-12-28T05:06:07.856Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "d5617223cf1d3b8ec9f0eee66d60195e74637050b9b79bd5959f55b100e3cd73",
+      "content_hash": "3d9a69d6868a1e853ae3010797f667d6c425e80043e92b5b5aecfef42675a39f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T02:52:25.554Z"
+      "persisted_at": "2026-12-28T05:06:11.083Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -261443,7 +261443,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B",
       "source_version": "hf-meta-models-muse-spark-open-816b-a42b",
-      "content_hash": "e7d80f033231bca31314057761a50a5e4d67ef7c7a378e3acc6a8c831dd1098b",
+      "content_hash": "8b20735d7bb4d69a4710918159d159ced7c454dfc42614f6fd3db2b68a33d017",
       "dossier_path": "07_PROJECT_LEARNING/hf-meta-models-muse-spark-open-816b-a42b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-meta-models-muse-spark-open-816b-a42b-learnings.md",
       "promoted_rules": [
@@ -261473,7 +261473,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T04:42:48.043Z",
+      "verified_at": "2026-12-28T05:05:51.004Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -261490,9 +261490,9 @@
       "title": "Research & Knowledge Intelligence: meta-models/Muse-Spark-Open-816B-A42B Core Invariants",
       "repository": "meta-models/Muse-Spark-Open-816B-A42B",
       "source_version": "hf-meta-models-muse-spark-open-816b-a42b",
-      "content_hash": "50b4814f155d86bae025f98c8fab6dde622197b8358ecd567d706ca646b69bef",
+      "content_hash": "b568e612e8e699ec7ea27e7bf420a7e906cce573e5022bf3f129227dc2e1d406",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T04:42:49.086Z"
+      "persisted_at": "2026-12-28T05:05:52.271Z"
     },
     "learn-github-nativescript-nativescript": {
       "learning_id": "learn-github-nativescript-nativescript",
@@ -261671,9 +261671,9 @@
       "title": "Research & Knowledge Intelligence: hf-meta-models-muse-spark-open-816b-a42b-learnings Core Invariants",
       "repository": "hf-meta-models-muse-spark-open-816b-a42b-learnings",
       "source_version": "HEAD",
-      "content_hash": "1f106c35f3f63e664c5630e5c6f5de5a982d9ce726a03db9de9f52dd3c48cd07",
+      "content_hash": "2427100402b2093ccbfa7af7bc0283be7c42919d753af95537dc26d0b2500aa2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T04:43:02.832Z"
+      "persisted_at": "2026-12-28T05:06:03.463Z"
     },
     "candidate_directive-ios-never-re-attach-torn-down-listview-item-views": {
       "item_id": "candidate_directive-ios-never-re-attach-torn-down-listview-item-views",
@@ -570941,9 +570941,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "37f5bae9f2d004e29ec3099d382d6fd984814232adbf912f49417e53c856d86c",
+      "content_hash": "03351cb136e9a1e2379b61ad1936656e4772a7a3b2a6bb2b01234e0d00fe5b88",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T02:52:25.229Z"
+      "persisted_at": "2026-12-28T05:06:10.588Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -585308,13 +585308,13 @@
       "item_id": "candidate_directive-panels-show-and-drag-the-layer-panel-s-scrollbars",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-M0T4-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-E12G-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
       "title": "panels): show and drag the layer panel's scrollbars",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "16843ecc25f387af5abc0ae06d27ad6699a4a2077106a4b2655d887eaf9c9fdb",
+      "content_hash": "7595d165d786e50aaa0dfe2c9aa2ff57c321ab9cce2e41622db389ef702271c7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T02:52:24.857Z"
+      "persisted_at": "2026-12-28T05:06:10.025Z"
     },
     "rule-16117": {
       "learning_id": "rule-16117",
@@ -588152,13 +588152,13 @@
       "item_id": "candidate_directive-daemon-build-watcher-index-requests-from-file-changes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-ROJS-daemon-build-watcher-index-requests-from-file-changes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-DY6Y-daemon-build-watcher-index-requests-from-file-changes.md",
       "title": "daemon): build watcher index requests from file changes",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "724e3761231f0f4b1b52e3828c50f310939d93da31b2520fe7aa703c6b22c6b6",
+      "content_hash": "5a44972785964e8f96f8fb6d5dfc2d60f7f4fb8820cd10bb8ca5f893b2358a4b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T04:48:47.369Z"
+      "persisted_at": "2026-12-28T05:06:06.299Z"
     },
     "candidate_directive-deps-require-volcengine-python-sdk-5-0-65-for-ark": {
       "item_id": "candidate_directive-deps-require-volcengine-python-sdk-5-0-65-for-ark",
