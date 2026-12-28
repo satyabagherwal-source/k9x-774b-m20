@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T13:37:00.392Z",
+  "last_updated": "2026-12-28T14:04:07.552Z",
   "total_records": 4937,
   "domains": {
     "A": {
@@ -10707,8 +10707,8 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zvec-ai-zvec-grep-learnings-technical-construction-intelligence-zvec-ai-zvec-gre.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "6692ded58e4a957a843d8403ccd20717a87ea157a623791f4022f05854ff94cf",
-      "created_at": "2026-12-28T13:37:00.392Z"
+      "content_hash": "c98f8344b00c5e73056020e13889d0a02f226d27ef6cd6780e4b0866da504036",
+      "created_at": "2026-12-28T14:04:02.973Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -20587,8 +20587,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "7145bb1cfd69dbf72f445a631b6af100fdf0089a216256b01f7e74f68db89c1c",
-      "created_at": "2026-12-26T23:49:17.674Z"
+      "content_hash": "2780d21a2699b71db9493a76b2b3b6977af0576e70f4b693023305173507bc32",
+      "created_at": "2026-12-28T14:04:07.552Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -20711,8 +20711,8 @@
       "title": "Architecture Intelligence: iii-hq/iii Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-iii-hq-iii-architecture-intelligence-iii-hq-iii-core-invariants.md",
       "repository": "iii-hq/iii",
-      "content_hash": "fe6271f188f0d1a4d7b37dbb57011260fd2275f1011a538e2d0231f4fab87686",
-      "created_at": "2026-12-25T16:34:56.452Z"
+      "content_hash": "0dd04536c313bd1f6a04347456ac945eb67704748eb71fe973f1b450dfb559ad",
+      "created_at": "2026-12-28T14:03:49.728Z"
     },
     "domain_intelligence-architecture-intelligence-iii-hq-iii-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-iii-hq-iii-learnings-core-invariants",
@@ -20720,8 +20720,8 @@
       "title": "Architecture Intelligence: iii-hq-iii-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-iii-hq-iii-learnings-architecture-intelligence-iii-hq-iii-learnings-core-invaria.md",
       "repository": "iii-hq-iii-learnings",
-      "content_hash": "59b25d6bbf6a835139258b29c3af5433dbf682f288763b083ac6227ff1285581",
-      "created_at": "2026-12-25T16:35:01.963Z"
+      "content_hash": "14e3bb1705a1aed06301b2019a2b8c1b61dd7cdea962ebfb8023c7f68e04c2ad",
+      "created_at": "2026-12-28T14:03:59.375Z"
     },
     "DOM-D-73A9B4FE": {
       "record_id": "DOM-D-73A9B4FE",

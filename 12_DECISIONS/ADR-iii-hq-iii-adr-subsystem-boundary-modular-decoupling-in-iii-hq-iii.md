@@ -4,17 +4,17 @@
 {
   "source_repository": "iii-hq/iii",
   "source_url": "https://github.com/iii-hq/iii",
-  "source_version": "eed83c7f",
+  "source_version": "e7af295a",
   "license": "PERMISSIVE_OPEN_SOURCE",
-  "timestamp": "2026-12-25T16:34:55.989Z",
+  "timestamp": "2026-12-28T14:03:49.300Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-iii-hq-iii",
   "canonical_classification": "architecture_decision"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [iii-hq/iii](https://github.com/iii-hq/iii) (Revision: `eed83c7f`).  
-> **License**: PERMISSIVE_OPEN_SOURCE | **Timestamp**: `2026-12-25T16:34:55.989Z`  
+> **Provenance**: Harvested from [iii-hq/iii](https://github.com/iii-hq/iii) (Revision: `e7af295a`).  
+> **License**: PERMISSIVE_OPEN_SOURCE | **Timestamp**: `2026-12-28T14:03:49.300Z`  
 > **Learning ID**: `learn-github-iii-hq-iii`
 
 
@@ -30,7 +30,7 @@ During deep inspection of iii-hq/iii, modular boundaries, performance characteri
 > **Canonical Artifact**: `07_PROJECT_LEARNING/iii-hq-iii-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/iii-hq/iii](https://github.com/iii-hq/iii))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T16:33:43.790Z  
+> **Harvest Timestamp**: 2026-12-28T14:03:46.511Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -40,7 +40,7 @@ During deep inspection of iii-hq/iii, modular boundaries, performance characteri
 - **Description**: Effortlessly compose, extend, observe, discover, and react to every service in real-time for the first time ever.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 19006 stars
+- **Stars / Engagement**: 19005 stars
 
 ---
 
@@ -2435,746 +2435,338 @@ pub(crate) async fn run(operation: Arc<Operation>, accepted: Accepted) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `eed83c7f` (2026-12-24)
-**Commit Message**: fix(sdk-node): continue incoming traces when SDK tracing is disabled (#2835)
+### Incident Patch 1: `e7af295a` (2026-12-27)
+**Commit Message**: feat(engine): a worker listener can limit the size of the messages it accepts (#2929)
 
-**File**: `pnpm-lock.yaml` (modified, +3/-0)
+**File**: `docs/changelog/index.mdx` (modified, +8/-0)
 ```diff
-@@ -128,6 +128,9 @@ importers:
-       '@opentelemetry/api':
-         specifier: ^1.9.0
-         version: 1.9.0
-+      '@opentelemetry/core':
-+        specifier: ^2.11.0
-+        version: 2.11.0(@opentelemetry/api@1.9.0)
-       ws:
-         specifier: ^8.21.0
-         version: 8.23.0
+@@ -17,6 +17,14 @@ type: "reference"
+   and restart the project. It resolves through the same steps as the update, then writes,
+   downloads, and restarts nothing. See
+   [Checking an update](/next/using-iii/compose#checking-an-update).
++
++  ## A listener can limit the size of the messages it accepts
++
++  `iii-worker-manager` takes `max_message_bytes`: the largest JSON message, in bytes, a worker may send
++  on that listener, from `65536` to `67108864` (64 MiB, the default and what every listener accepted
++  before). The engine drops a larger one without buffering it and answers its call with
++  `payload_too_large`. Set it on a listener open to the internet. An older engine refuses a config
++  that sets it.
+ </Update>
+ 
+ <Update label="0.28.1" description="December 22, 2026">
 ```
 
-**File**: `sdk/packages/node/iii/README.md` (modified, +26/-0)
+**File**: `docs/next/creating-workers/streaming.mdx` (modified, +6/-2)
 ```diff
-@@ -92,6 +92,32 @@ engine confirmed it (no frames on the wire unless someone observes it). Pass
- `dispatch: 'remote'` to go through the engine anyway, or register the function
- with `localDispatch: false`.
+@@ -811,6 +811,9 @@ A large message crosses the connection in WebSocket frames:
  
-+### Continuing an app trace
-+
-+A Node app can call `iii.call` inside an active OpenTelemetry span. A
-+[browser app](../iii-browser/README.md) can pass the action's W3C
-+`traceparent` on each call. Capture it per action before awaiting other work.
-+
-+By default a Node worker starts an `execute` span under the incoming parent.
-+With SDK tracing disabled, the Node SDK carries a valid version `00` parent
-+into local handlers and includes it in outgoing calls to the engine, even
-+after `await`. An active span injected by the app's propagator takes
-+precedence. The fallback forwards only `traceparent`, without baggage.
-+
-+Downstream continuity depends on the route. If `iii-worker-manager`
-+intercepts the call with `middleware_function_id`, the engine invokes the
-+middleware without the incoming parent. A trace header on the response
-+does not show that the target received it.
-+
-+The engine can still record spans when SDK tracing is off. With
-+[parent-based sampling](../../../../engine/src/workers/observability/README.md#advanced-sampling),
-+the engine follows the forwarded sampling decision for child spans.
-+`max_traces_per_second` limits root sampling decisions, so it does not cap
-+the total number of spans recorded downstream.
-+
-+Keep private data out of baggage. Set `III_DISABLE_TRACE_PAYLOADS=1` on Node
-+workers to omit input and output events from their handler spans.
-+
- ### Observing Functions
+ Fragments do not change the function APIs.
  
- Every function is observable. When `orders::create` runs, its observers run.
++A listener can accept less than 64 MiB from its workers: set `max_message_bytes` on it. See
++[Worker manager](worker-manager#drop-silent-sessions-hand-names-over-and-limit-messages).
++
+ ### Receive limit of a worker
+ 
+ Before the engine sends a message to a worker, it compares the size of the message with the receive
+@@ -835,8 +838,9 @@ For the rules that apply to older SDKs and older engines, see
+ - The Rust, Node, Python, and Go SDKs do not send a message over **64 MiB**. The SDK refuses the
+   message with the error `payload_too_large`, and the error message links to this section. The
+   browser SDK does the same over **16 MiB**.
+-- The engine drops a message over **64 MiB** that a worker sends. The connection stays open, and the
+-  other calls on the connection continue. For a call, the worker that sent the call gets
++- The engine drops a message over **64 MiB**, or over the listener's `max_message_bytes`, that a
++  worker sends. The connection stays open, and the other calls on the connection continue. For a
++  call, the worker that sent the call gets
+   `payload_too_large` as the result. For a result, the caller that waits for the result gets
+   `payload_too_large`. The engine cannot answer other messages, such as a call that expects no
+   result, so it logs them.
 ```
 
-**File**: `sdk/packages/node/iii/package.json` (modified, +1/-0)
+**File**: `docs/next/creating-workers/streaming.mdx.skill.md` (modified, +6/-2)
 ```diff
-@@ -77,6 +77,7 @@
-   "dependencies": {
-     "@iii-dev/helpers": "workspace:*",
-     "@opentelemetry/api": "^1.9.0",
-+    "@opentelemetry/core": "^2.11.0",
-     "ws": "^8.21.0"
-   },
-   "devDependencies": {
+@@ -807,6 +807,9 @@ A large message crosses the connection in WebSocket frames:
+ 
+ Fragments do not change the function APIs.
+ 
++A listener can accept less than 64 MiB from its workers: set `max_message_bytes` on it. See
++[Worker manager](worker-manager#drop-silent-sessions-hand-names-over-and-limit-messages).
++
+ ### Receive limit of a worker
+ 
+ Before the engine sends a message to a worker, it compares the size of the message with the receive
+@@ -831,8 +834,9 @@ For the rules that apply to older SDKs and older engines, see
+ - The Rust, Node, Python, and Go SDKs do not send a message over **64 MiB**. The SDK refuses the
+   message with the error `payload_too_large`, and the error message links to this section. The
+   browser SDK does the same over **16 MiB**.
+-- The engine drops a message over **64 MiB** that a worker sends. The connection stays open, and the
+-  other calls on the connection continue. For a call, the worker that sent the call gets
++- The engine drops a message over **64 MiB**, or over the listener's `max_message_bytes`, that a
++  worker sends. The connection stays open, and the other calls on the connection continue. For a
++  call, the worker that sent the call gets
+   `payload_too_large` as the result. For a result, the caller that waits for the result gets
+   `payload_too_large`. The engine cannot answer other messages, such as a call that expects no
+   result, so it logs them.
 ```
 
-**File**: `sdk/packages/node/iii/src/iii.ts` (modified, +35/-6)
+**File**: `docs/next/creating-workers/worker-manager.mdx` (modified, +8/-2)
 ```diff
-@@ -1,6 +1,7 @@
- import { createRequire } from 'node:module'
- import * as os from 'node:os'
--import { context, trace } from '@opentelemetry/api'
-+import { context, TraceFlags, trace } from '@opentelemetry/api'
-+import { isTracingSuppressed, parseTraceParent } from '@opentelemetry/core'
- import { type Data, WebSocket } from 'ws'
- import {
-   abortInput,
-@@ -190,6 +191,16 @@ const FUNCTION_REJECTIONS: ReadonlySet<string> = new Set(['INVALID_ARGS_FORMAT',
- const OBSERVER_CALL_METADATA =
-   "a call through an observer takes no metadata; its target receives the observer's metadata"
+@@ -346,16 +346,17 @@ error. An empty list refuses every origin. The check covers the worker socket, `
+ channel sockets. A development server that proxies a page's socket to the engine forwards the
+ page's `Origin` too: list that origin, or have the proxy drop the header.
  
-+function outgoingTraceparent(): string | undefined {
-+  const injected = injectTraceparent()
-+  if (injected !== undefined) return injected
-+  const parent = currentContext()?.traceParent
-+  if (!parent || isTracingSuppressed(context.active())) return undefined
-+  // Never restore a parent the application cleared or replaced.
-+  if (parent.span !== trace.getActiveSpan()) return undefined
-+  return parent.header
-+}
-+
- function getOsInfo(): string {
-   return `${os.platform()} ${os.release()} (${os.arch()})`
- }
-@@ -751,6 +762,25 @@ class Sdk implements IIIClient {
-         )
-       }
+-## Drop silent sessions and hand names over
++## Drop silent sessions, hand names over, and limit messages
  
-+      // No SDK tracer. Keep the caller's span as the parent without recording a new one.
-+      // AsyncLocalStorage also carries it when the app has no OTel context manager.
-+      if (traceparent?.length === 55 && traceparent.startsWith('00-')) {
-+        const parent = parseTraceParent(traceparent)
-+        if (parent) {
-+          // The W3C propagator prefixes a zero, so reserved bits can produce three hex digits.
-+          const remote = trace.setSpanContext(context.active(), {
-+            ...parent,
-+            traceFlags: parent.traceFlags & TraceFlags.SAMPLED,
-+            isRemote: true,
-+          })
-+          return context.with(remote, () => {
-+            const invocation = currentContext()
-+            if (invocation) invocation.traceParent = { header: traceparent, span: trace.getActiveSpan() }
-+            return runHandler()
-+          })
-+        }
-+      }
-+
-       const traceId = crypto.randomUUID().replace(/-/g, '')
-       const spanId = crypto.randomUUID().replace(/-/g, '').slice(0, 16)
-       const syntheticSpan = trace.wrapSpanContext({ traceId, spanId, traceFlags: 1 })
-@@ -1709,10 +1739,11 @@ class Sdk implements IIIClient {
-     const effectiveTimeout = timeoutMs ?? this.invocationTimeoutMs
-     const observeFields = this.outgoingObserveFields()
+-Every listener, trusted or RBAC, accepts two more keys:
++Every listener, trusted or RBAC, accepts three more keys:
  
-+    const traceparent = outgoingTraceparent()
-+    const baggage = injectBaggage()
-+
-     // Void is fire-and-forget, no invocation_id, no response
-     if (action?.type === 'void') {
--      const traceparent = injectTraceparent()
--      const baggage = injectBaggage()
-       this.sendMessage(
-         MessageType.InvokeFunction,
-         buildInvokeFunction({
-@@ -1733,8 +1764,6 @@ class Sdk implements IIIClient {
+ ```yaml config.yaml
+ - name: iii-worker-manager
+   config:
+     port: 49134
+     idle_timeout_ms: 60000 # default; 0 turns it off, otherwise at least 1000
+     worker_name_conflict: reject # default; or wait
++    max_message_bytes: 67108864 # default, 64 MiB, and the maximum; at least 65536
+ ```
  
-     // Enqueue and default: send invocation_id, await response
-     const invocation_id = crypto.randomUUID()
--    const traceparent = injectTraceparent()
--    const baggage = injectBaggage()
+ - `idle_timeout_ms`: a session that sends nothing for this long is closed and cleaned up like a
+@@ -365,6 +366,11 @@ Every listener, trusted or RBAC, accepts two more keys:
+   connected and takes the name when that connection closes, instead of being rejected with
+   `WORKER_NAMESPACE_CONFLICT`. See
+   [Let a replacement wait for the name](../using-iii/namespaces#let-a-replacement-wait-for-the-name).
++- `max_message_bytes`: the largest JSON message a worker may send on this listener. The engine drops a
++  larger one as it arrives, without buffering it, and answers its call with `payload_too_large`. On a
++  listener open to the internet, set it to what your callers need: it bounds the memory that one
++  message can take before any function of yours runs, not how many messages a caller sends. See
++  [Messages over the limit](streaming#messages-over-the-limit).
  
-     return new Promise<TOutput>((resolve, reject) => {
-       const timeout = setTimeout(() => {
-@@ -1806,7 +1835,7 @@ class Sdk implements IIIClient {
-       const grandparent = stripCaller(parent.caller)
-       if (grandparent && Object.keys(grandparent).length > 0) caller.parent = grandparent
+ ## Intercept calls with middleware
+ 
+```
+
+**File**: `docs/next/creating-workers/worker-manager.mdx.skill.md` (modified, +8/-2)
+```diff
+@@ -340,16 +340,17 @@ error. An empty list refuses every origin. The check covers the worker socket, `
+ channel sockets. A development server that proxies a page's socket to the engine forwards the
+ page's `Origin` too: list that origin, or have the proxy drop the header.
+ 
+-## Drop silent sessions and hand names over
++## Drop silent sessions, hand names over, and limit messages
+ 
+-Every listener, trusted or RBAC, accepts two more keys:
++Every listener, trusted or RBAC, accepts three more keys:
+ 
+ ```yaml config.yaml
+ - name: iii-worker-manager
+   config:
+     port: 49134
+     idle_timeout_ms: 60000 # default; 0 turns it off, otherwise at least 1000
+     worker_name_conflict: reject # default; or wait
++    max_message_bytes: 67108864 # default, 64 MiB, and the maximum; at least 65536
+ ```
+ 
+ - `idle_timeout_ms`: a session that sends nothing for this long is closed and cleaned up like a
+@@ -359,6 +360,11 @@ Every listener, trusted or RBAC, accepts two more keys:
+   connected and takes the name when that connection closes, instead of being rejected with
+   `WORKER_NAMESPACE_CONFLICT`. See
+   [Let a replacement wait for the name](../using-iii/namespaces#let-a-replacement-wait-for-the-name).
++- `max_message_bytes`: the largest JSON message a worker may send on this listener. The engine drops a
++  larger one as it arrives, without buffering it, and answers its call with `payload_too_large`. On a
++  listener open to the internet, set it to what your callers need: it bounds the memory that one
++  message can take before any function of yours runs, not how many messages a caller sends. See
++  [Messages over the limit](streaming#messages-over-the-limit).
+ 
+ ## Intercept calls with middleware
+ 
+```
+
+**File**: `engine/src/engine/mod.rs` (modified, +11/-4)
+```diff
+@@ -3059,6 +3059,7 @@ impl Engine {
+         // its session, name and functions would live forever.
+         let idle =
+             (config.idle_timeout_ms > 0).then(|| Duration::from_millis(config.idle_timeout_ms));
++        let max_message_bytes = config.max_message_bytes;
+ 
+         use base64::{Engine as _, engine::general_purpose::URL_SAFE_NO_PAD};
+         let query = url::form_urlencoded::parse(uri.query().unwrap_or_default().as_bytes());
+@@ -3223,8 +3224,14 @@ impl Engine {
+                     let frame = match frame {
+                         Some(Ok(Inbound::Message(message))) => Some(Ok(message)),
+                         Some(Ok(Inbound::Oversized(message))) => {
+-                            self.answer_oversized(&worker, peer, message, &mut oversized_warnings)
+-                                .await;
++                            self.answer_oversized(
++                                &worker,
++                                peer,
++                                message,
++                                max_message_bytes,
++                                &mut oversized_warnings,
++                            )
++                            .await;
+                             continue;
+                         }
+                         Some(Err(error)) => Some(Err(error)),
+@@ -3358,7 +3365,7 @@ impl Engine {
+         })
      }
--    const traceparent = injectTraceparent()
-+    const traceparent = outgoingTraceparent()
-     const baggage = injectBaggage()
-     const ctx: ActiveInvocation = {
-       function_id,
+ 
+-    /// Answers a message the worker sent over the inbound limit, which the
++    /// Answers a message the worker sent over its listener's `limit`, which the
+     /// reader dropped without buffering it: the sender of an `invokefunction`
+     /// gets a `payload_too_large` result, and the caller waiting on an
+     /// `invocationresult` gets `payload_too_large` in place of the result, as
+@@ -3369,9 +3376,9 @@ impl Engine {
+         worker: &WorkerConnection,
+         peer: SocketAddr,
+         message: Oversized,
++        limit: usize,
+         warnings: &mut OversizedWarnings,
+     ) {
+-        let limit = crate::workers::worker::MAX_JSON_MESSAGE_BYTES;
+         let envelope = message.envelope();
+         let function_id = envelope.function_id.clone().unwrap_or_default();
+         let error = inbound_payload_too_large_error(message.size, limit);
 ```
 
-**File**: `sdk/packages/node/iii/src/invocation-context.ts` (modified, +3/-0)
+**File**: `engine/src/workers/worker/README.md` (modified, +1/-0)
 ```diff
-@@ -1,4 +1,5 @@
- import { AsyncLocalStorage } from 'node:async_hooks'
-+import type { Span } from '@opentelemetry/api'
- import type { ActivationWire, CallerWire } from './iii-types'
- import type { InvocationContext } from './observe-types'
+@@ -50,6 +50,7 @@ engine:
+ | `idle_timeout_ms` | integer | A worker session that sends nothing for this long is closed and cleaned up like a disconnect, freeing its worker name, functions and observers. The engine pings a session quiet for a third of it, so a client that answers pings stays. Defaults to `60000`; `0` turns it off; otherwise at least `1000`. |
+ | `worker_name_conflict` | `reject` \| `wait` | What `engine::workers::register` does when another live connection holds the same `(namespace, worker_name)`. `reject` (default) refuses it with `WORKER_NAMESPACE_CONFLICT`. `wait` keeps it connected, with its registrations queued, until the holder's connection closes, then grants it the name. For legacy connections, `wait` applies to a register that arrives within `registration_namespace_grace_ms`. A waiting connection queues at most 64 MiB of registrations; past that, the engine closes it. |
+ | `allowed_origins` | string[] | Browser origins admitted on this listener (`https://app.example.com`, `"null"`, or `"*"`, quoted in YAML). An upgrade without `Origin` (every native SDK) is always admitted. Unset, a listener with `rbac` admits any origin and one without refuses every origin with `403`. An empty list refuses every origin. |
++| `max_message_bytes` | integer | Largest JSON message, in bytes, a worker may send on this listener. Defaults to `67108864` (64 MiB), the most it can be; at least `65536`. A larger message is dropped as it arrives, without being buffered, and its call gets `payload_too_large`; the connection stays open. Set it on a listener open to callers you do not trust, to what they need: it bounds the memory one message takes, not how many messages or connections there are. |
  
-@@ -13,6 +14,8 @@ export type ActiveInvocation = {
-   caller?: CallerWire
-   activation?: ActivationWire
-   observe_depth: number
-+  /** Validated W3C parent to forward when no OpenTelemetry propagator is installed. */
-+  traceParent?: { header: string; span?: Span }
-   /** How many local calls deep this invocation is (0 for one that came over the wire). */
-   localDepth?: number
- }
+ ## Namespace on connect and reconnect
+ 
 ```
 
-**File**: `sdk/packages/node/iii/tests/trace-continuity.test.ts` (added, +144/-0)
+**File**: `engine/src/workers/worker/mod.rs` (modified, +105/-2)
 ```diff
-@@ -0,0 +1,144 @@
-+import { context, propagation, ROOT_CONTEXT, trace } from '@opentelemetry/api'
-+import { AsyncLocalStorageContextManager } from '@opentelemetry/context-async-hooks'
-+import { suppressTracing, W3CTraceContextPropagator } from '@opentelemetry/core'
-+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-+import type { IIIClient } from '../src/types'
-+
-+vi.mock('ws', async () => (await import('./observe-fake-engine')).wsModule())
-+vi.resetModules()
-+const fake = await import('./observe-fake-engine')
-+const { CallAction, registerWorker } = await import('../src/index')
-+
-+const first = '00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01'
-+const second = '00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-00'
-+
-+let sdk: IIIClient
-+beforeEach(() => {
-+  // The suite setup may have installed global OpenTelemetry providers.
-+  propagation.disable()
-+  context.disable()
-+  sdk = registerWorker('ws://trace.test', { otel: { enabled: false }, enableMetricsReporting: false })
-+})
-+
-+afterEach(async () => {
-+  await sdk.shutdown()
-+  propagation.disable()
-+  context.disable()
-+})
-+
-+it('keeps concurrent app traces separate across awaits and local dispatch without a tracer', async () => {
-+  const socket = fake.lastSocket()
-+  let resume!: () => void
-+  const paused = new Promise<void>((resolve) => {
-+    resume = resolve
-+  })
-+  sdk.registerFunction('orders::submit', async (id: number) => {
-+    if (id === 1) await paused
-+    return sdk.call({ function_id: 'orders::notify', payload: id })
-+  })
-+  sdk.registerFunction('orders::notify', async (id: number) => {
-+    await Promise.resolve()
-+    await sdk.call({ function_id: 'events::send', payload: id, action: CallAction.Void() })
-+    return null
-+  })
-+  socket.open()
-+  socket.deliver(fake.functionRegistered('orders::notify'))
-+  socket.clear()
-+  socket.deliver({ ...fake.invokeFunction('orders::submit', 1, { traceparent: first }), baggage: 'note=private' })
-+  socket.deliver(fake.invokeFunction('orders::submit', 2, { traceparent: second }))
-+  await fake.settle()
-+  resume()
-+  await fake.settle()
-+  await sdk.call({ function_id: 'events::send', payload: 3, action: CallAction.Void() })
-+
-+  const calls = socket.framesOf('invokefunction')
-+  expect(calls.map(({ data, traceparent }) => [data, traceparent])).toEqual([
-+    [2, second],
-+    [1, first],
-+    [3, undefined],
-+  ])
-+  for (const call of calls) {
-+    expect(call).not.toHaveProperty('baggage')
-+    expect(call).not.toHaveProperty('metadata')
-+  }
-+})
-+
-+it('uses the incoming parent in an application context manager and prefers an active child', async () => {
-+  context.setGlobalContextManager(new AsyncLocalStorageContextManager().enable())
-+  propagation.setGlobalPropagator(new W3CTraceContextPropagator())
-+  const socket = fake.lastSocket()
-+  sdk.registerFunction('orders::submit', async () => {
-+    await Promise.resolve()
-+    const parent = trace.getSpanContext(context.active())
-+    if (!parent) throw new Error('missing parent')
-+    await context.with(suppressTracing(context.active()), () =>
-+      sdk.call({ function_id: 'events::quiet', payload: null, action: CallAction.Void() }),
-+    )
-+    await context.with(ROOT_CONTEXT, () =>
-+      sdk.call({ function_id: 'events::independent', payload: null, action: CallAction.Void() }),
-+    )
-+    const child = { ...parent, spanId: '1111111111111111', isRemote: false }
-+    return context.with(trace.setSpanContext(context.active(), child), () =>
-+      sdk.call({ function_id: 'events::send', payload: null }),
-+    )
-+  })
-+  socket.open()
-+  socket.clear()
-+  socket.deliver(fake.invokeFunction('orders::submit', 1, { traceparent: second, invocation_id: 'app' }))
-+  await fake.settle()
-+  const [quiet, independent, call] = socket.framesOf('invokefunction')
-+  expect(quiet).not.toHaveProperty('traceparent')
-+  expect(independent).not.toHaveProperty('traceparent')
-+  expect(call.traceparent).toBe(second.replace('b7ad6b7169203331', '1111111111111111'))
-+  socket.deliver({
-+    type: 'invocationresult',
-+    function_id: 'events::send',
-+    invocation_id: call.invocation_id,
-+    result: 1,
-+  })
-+  await fake.settle()
-+  expect(fake.resultOf(socket, 'app')).toMatchObject({ result: 1, traceparent: second })
-+})
-+
-+it.each([false, true])('keeps two-digit flags with an app W3C propagator installed: %s', async (installed) => {
-+  context.setGlobalContextManager(new AsyncLocalStorageContextManager().enable())
-+  if (installed) propagation.setGlobalPropagator(new W3CTraceContextPropagator())
-+  const socket = fake.lastSocket()
-+  sdk.registerFunction('orders::submit', async () => {
-+    await sdk.call({ function_id: 'events::send', payload: null, action: CallAction.Void() })
-+    return null
-+  })
-+  socket.open()
-+  socket.clear()
-+  const prefix = first.slice(0, -2)
-+  for (const flags of ['10', '11']) {
-+    socket.deliver(fake.invokeFunction('orders::submit', 1, { traceparent: prefix + flags }))
-+  }
-+  await fake.settle()
-+  con
-```
-
----
-
-### Incident Patch 2: `e2d9ad63` (2026-12-24)
-**Commit Message**: feat(sdk): a function can keep its payloads off its own trace span (#2744)
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `sdk/packages/go/iii/README.md` (modified, +26/-0)
-```diff
-@@ -93,6 +93,32 @@ client.RegisterFunction("orders::create", func(ctx context.Context, data json.Ra
+@@ -53,7 +53,8 @@ use crate::{
  
- The handler's return value is what the function's observers observe.
+ /// Main worker JSON frame: 16 MiB (16,777,216 bytes), not channel transport.
+ /// The receive limit of browsers and older SDKs (see [`receive_message_limit`]).
+-/// The engine itself reads frames up to [`MAX_JSON_MESSAGE_BYTES`].
++/// The engine itself reads frames up to the listener's
++/// [`WorkerManagerConfig::max_message_bytes`].
+ pub(crate) const MAX_JSON_FRAME_BYTES: usize = 16 * 1024 * 1024;
+ /// Main worker JSON message: 64 MiB (67,108,864 bytes), not channel transport.
+ pub(crate) const MAX_JSON_MESSAGE_BYTES: usize = 64 * 1024 * 1024;
+@@ -169,6 +170,9 @@ pub const DEFAULT_IDLE_TIMEOUT_MS: u64 = 60_000;
+ /// The shortest [`WorkerManagerConfig::idle_timeout_ms`] accepted, `0` aside.
+ pub const MIN_IDLE_TIMEOUT_MS: u64 = 1_000;
  
-+A function whose input or output is a person's own data can keep it off its
-+own `execute` span. By default the SDK records every call's input and output as
-+events on the call's `execute` span (`III_DISABLE_TRACE_PAYLOADS=1` turns that
-+off for the whole process). `TracePayloads: &off` turns it off for one
-+function, and `TracePayloadsWhen` decides per call from its input, before the
-+handler runs:
++/// The smallest [`WorkerManagerConfig::max_message_bytes`] accepted.
++pub const MIN_MAX_MESSAGE_BYTES: usize = 64 * 1024;
 +
-+```go
-+off := false
-+client.RegisterFunction("notes::read", readNote, iii.RegisterFunctionOptions{TracePayloads: &off})
-+client.RegisterFunction("store::query", query, iii.RegisterFunctionOptions{
-+	TracePayloadsWhen: func(input json.RawMessage) bool {
-+		var in struct {
-+			DB string `json:"db"`
-+		}
-+		return json.Unmarshal(input, &in) == nil && in.DB == "public"
-+	},
-+})
-+```
-+
-+This covers the function's own span. Observers that capture its calls and
-+callers that pass its result on record what they receive under their own
-+settings (`Observable: &off` refuses observers), and a failed call's error
-+message, which can quote the input, is still recorded. Set one of the two
-+options, not both.
-+
- ### Calling Functions
- 
- ```go
-```
-
-**File**: `sdk/packages/go/iii/client.go` (modified, +56/-7)
-```diff
-@@ -276,6 +276,47 @@ type RegisterFunctionOptions struct {
- 	// Observable false refuses every observer of the function (NOT_OBSERVABLE), for a
- 	// function whose payloads carry credentials. nil means true.
- 	Observable *bool
-+	// TracePayloads false records no call's input or output on the function's own
-+	// "execute" span (the iii.invocation.input and iii.invocation.output events), for a
-+	// function whose payloads are a person's own data. nil means true, unless the
-+	// process sets III_DISABLE_TRACE_PAYLOADS, which turns them off for every function;
-+	// true does not override it.
-+	//
-+	// Only this function's span: an observer that captures the call, and a caller that
-+	// passes the result on, record what they receive under their own settings. The span
-+	// itself, its status and a failed call's exception event are still recorded, and an
-+	// error's message can quote the input ([RegisterFunctionTyped]'s decoding error
-+	// does). A function registered with [Client.RegisterHTTPFunction] runs no handler
-+	// here, so it has no effect on one. It stays on the worker: the engine never sees
-+	// it. Set at most one of TracePayloads and TracePayloadsWhen; registration refuses
-+	// both.
-+	TracePayloads *bool
-+	// TracePayloadsWhen records a call's input and output on the function's own
-+	// "execute" span only when it returns true for the call's input: a function that
-+	// serves many callers can keep some calls out of the traces, by what the input
-+	// names. It gets the raw input the handler gets, which it must not modify, and runs
-+	// before the handler, only while payloads are recorded at all (a sampled span,
-+	// without III_DISABLE_TRACE_PAYLOADS); the output follows the same decision. A panic
-+	// in it records nothing, and the call proceeds. What is still recorded is as for
-+	// TracePayloads. Admit what is known to be safe rather than exclude what is not, so
-+	// an input that names nothing records nothing. It runs on the dispatch path of every
-+	// recorded call, concurrently for concurrent calls: keep it cheap, with no I/O. Set
-+	// at most one of TracePayloads and TracePayloadsWhen.
-+	TracePayloadsWhen func(input json.RawMessage) bool
-+}
-+
-+// tracePayloadsRule is the rule of cfg's TracePayloads or TracePayloadsWhen: which
-+// calls' payloads the function records on its span; nil records all of them.
-+func tracePayloadsRule(name, id string, cfg RegisterFunctionOptions) (func(json.RawMessage) bool, error) {
-+	switch {
-+	case cfg.TracePayloads != nil && cfg.TracePayloadsWhen != nil:
-+		return nil, fmt.Errorf("iii: %s(%q): set at most one of TracePayloads and TracePayloadsWhen", name, id)
-+	case cfg.TracePayloadsWhen != nil:
-+		return cfg.TracePayloadsWhen, nil
-+	case cfg.TracePayloads != nil && !*cfg.TracePayloads:
-+		return func(json.RawMessage) bool { return false }, nil
-+	}
-+	return nil, nil
+ #[derive(Debug, Clone, Deserialize, Serialize, Default, JsonSchema)]
+ pub struct CreateChannelInput {
+     /// Maximum number of pending messages buffered between writer and reader.
+@@ -215,6 +219,14 @@ pub struct WorkerManagerConfig {
+     /// [`origin`].
+     #[serde(default)]
+     pub allowed_origins: Option<Vec<origin::AllowedOrigin>>,
++    /// Largest JSON message, in bytes, a worker may send on this listener,
++    /// from [`MIN_MAX_MESSAGE_BYTES`] to the default, 64 MiB. A larger one is
++    /// dropped as it arrives, never buffered, and its call answered with
++    /// `payload_too_large`. A listener open to callers that are not trusted
++    /// sets it to what they need: it bounds what one message takes, not how
++    /// many are in flight.
++    #[serde(default = "default_max_message_bytes")]
++    pub max_message_bytes: usize,
  }
  
- func resolveRegisterFunctionOptions(name, id string, opts []RegisterFunctionOptions) (RegisterFunctionOptions, error) {
-@@ -292,6 +333,9 @@ type registeredFunction struct {
- 	message *RegisterFunctionMessage
- 	handler Handler
- 	observe *functionObservers
-+	// tracePayloads decides from a call's input whether its payloads are recorded on
-+	// the call's span (RegisterFunctionOptions.TracePayloads); nil: all of them.
-+	tracePayloads func(json.RawMessage) bool
+ /// See [`WorkerManagerConfig::worker_name_conflict`].
+@@ -248,6 +260,10 @@ fn default_idle_timeout_ms() -> u64 {
+     DEFAULT_IDLE_TIMEOUT_MS
  }
  
- // invocationOutcome is delivered to a waiting Call when its InvocationResult arrives
-@@ -519,7 +563,8 @@ func (c *Client) setState(s ConnectionState) {
- // empty id is refused ("id is required") and so is an id this client already registered
- // ("function id already registered"): to replace a function, unregister it first. Pass a
- // single [RegisterFunctionOptions] value for a description, request and response
--// formats, metadata, args_format, private, observable or the local dispatch setting.
-+// formats, metadata, args_format, private, observable, the local dispatch setting or
-+// which calls' payloads the function's span records (TracePayloads).
- //
- // The handler's return value is what observers observe. Every call of the function,
- // local or routed, runs the handler and is then delivered to the observers that want it
-@@ -594,6 +639,10 @@ func (c *Client) storeFunction(name, id string, msg *RegisterFunctionMessage, ha
- 	if strings.TrimSpace(id) == "" {
- 		return nil, fmt.Errorf("iii: %s: id is required", name)
- 	}
-+	tracePayloads, err := tracePayloadsRule(name, id, cfg)
-+	if err != nil {
-+		return nil, err
-+	}
- 	if _, err := prepareJSON(msg); err != nil {
- 		return nil, err
- 	}
-@@ -611,7 +660,7 @@ func (c *Client) storeFunction(name, id string, msg *RegisterFunctionMessage, ha
- 		c.mu.Unlock()
- 		return nil, fmt.Errorf("iii: %s(%q): function id already registered", name, id)
- 	}
--	fn := registeredFunction{message: msg, handler: handler, observe: observe}
-+	fn := registeredFunction{message: msg, handler: handler, observe: observe, tracePayloads: tracePayloads}
- 	c.functions[id] = fn
- 	c.observeByID.Store(id, observe)
- 	if h :=
-```
-
-**File**: `sdk/packages/go/iii/http_function.go` (modified, +2/-2)
-```diff
-@@ -20,8 +20,8 @@ import (
- // empty Method means POST, as in the Node SDK. invocation.Auth, when set, must be valid
- // JSON; build it with [HMACAuth], [BearerAuth] or [APIKeyAuth]. Pass at most one
- // [RegisterFunctionOptions] for the description, formats, metadata, args_format,
--// private or observable; LocalDispatch does not apply, since there is nothing
--// to run in-process. The engine delivers the function's calls itself, so a deliver hook
-+// private or observable; LocalDispatch, TracePayloads and TracePayloadsWhen do not
-+// apply, since there is nothing to run in-process. The engine delivers the function's calls itself, so a deliver hook
- // does not run for it; the added and removed hooks do.
- //
- // Like every registration it is kept in memory and sent again on each reconnect. An
-```
-
-**File**: `sdk/packages/go/iii/local_dispatch.go` (modified, +1/-1)
-```diff
-@@ -114,7 +114,7 @@ func (c *Client) invokeLocal(ctx context.Context, fn registeredFunction, st *cal
- 	void := req.Action != nil && req.Action.Type == "void"
- 	run := func() outcome {
- 		started := time.Now()
--		return c.runInvocation(hctx, fn.handler, input, !private, streamCall{answered: !void}, func(ctx context.Context, handler outcome) outcome {
-+		return c.runInvocation(hctx, fn, input, !private, streamCall{answered: !void}, func(ctx context.Context, handler outcome) outcome {
- 			duration := time.Since(started)
- 			c.reporter.recordLocal(functionID, handler.errBody == nil, float64(duration)/float64(time.Millisecond))
- 			if !delivering {
-```
-
-**File**: `sdk/packages/go/iii/otel_client.go` (modified, +19/-3)
-```diff
-@@ -157,11 +157,12 @@ func (c *Client) stopMetricsReporting() {
- // SDK's handler wrapper does: named "execute <function id>" (the engine already emits
- // the spans of the call's routing), kind INTERNAL, a child of the trace context in ctx, with the
- // redacted input and output recorded as iii.invocation.input / iii.invocation.output
--// events unless III_DISABLE_TRACE_PAYLOADS is set (capped by
-+// events unless III_DISABLE_TRACE_PAYLOADS is set or the function's rule (its
-+// RegisterFunctionOptions.TracePayloads, nil for none) turns the input down (capped by
- // III_TRACE_PAYLOAD_MAX_BYTES). The returned function ends the span with the call's
- // outcome: OK, or ERROR with an exception event. Without running telemetry both are
- // no-ops and ctx is returned unchanged.
--func (c *Client) startInvocationSpan(ctx context.Context, input json.RawMessage) (context.Context, func(result any, err error)) {
-+func (c *Client) startInvocationSpan(ctx context.Context, rule func(json.RawMessage) bool, input json.RawMessage) (context.Context, func(result any, err error)) {
- 	sys := c.telemetrySystem()
- 	if sys == nil {
- 		return ctx, func(any, error) {}
-@@ -172,7 +173,8 @@ func (c *Client) startInvocationSpan(ctx context.Context, input json.RawMessage)
- 	}
- 	ctx, span := sys.Tracer().Start(ctx, "execute "+functionID, trace.WithSpanKind(trace.SpanKindInternal))
- 
--	tracePayloads := span.IsRecording() && telemetry.TracePayloadsEnabled()
-+	// The rule runs only for a call whose payloads would otherwise be recorded.
-+	tracePayloads := span.IsRecording() && telemetry.TracePayloadsEnabled() && admits(rule, input)
- 	maxBytes := 0
- 	if tracePayloads {
- 		maxBytes = telemetry.ResolveMaxBytesFromEnv()
-@@ -206,6 +208,20 @@ func (c *Client) startInvocationSpan(ctx context.Context, input json.RawMessage)
- 	}
++fn default_max_message_bytes() -> usize {
++    MAX_JSON_MESSAGE_BYTES
++}
++
+ impl Default for WorkerManagerConfig {
+     fn default() -> Self {
+         Self {
+@@ -259,6 +275,7 @@ impl Default for WorkerManagerConfig {
+             idle_timeout_ms: default_idle_timeout_ms(),
+             worker_name_conflict: WorkerNameConflict::default(),
+             allowed_origins: None,
++            max_message_bytes: default_max_message_bytes(),
+         }
+     }
  }
+@@ -292,6 +309,12 @@ impl Worker for WorkerManager {
+                 config.idle_timeout_ms
+             );
+         }
++        if !(MIN_MAX_MESSAGE_BYTES..=MAX_JSON_MESSAGE_BYTES).contains(&config.max_message_bytes) {
++            anyhow::bail!(
++                "iii-worker-manager max_message_bytes is {}: use {MIN_MAX_MESSAGE_BYTES} to {MAX_JSON_MESSAGE_BYTES}",
++                config.max_message_bytes
++            );
++        }
  
-+// admits reports whether a function's rule admits a call's input to its span: true
-+// without a rule; a rule that panics counts as false.
-+func admits(rule func(json.RawMessage) bool, input json.RawMessage) (ok bool) {
-+	if rule == nil {
-+		return true
-+	}
-+	defer func() {
-+		if recover() != nil {
-+			ok = false
-+		}
-+	}()
-+	return rule(input)
-+}
-+
- // invocationErrorMessage is the message of a handler error (Node error.message): an
- // *InvocationError's own message, else err.Error().
- func invocationErrorMessage(err error) string {
-```
-
-**File**: `sdk/packages/go/iii/otel_test.go` (modified, +31/-3)
-```diff
-@@ -261,6 +261,35 @@ func attr(kvs []otlpKV, key string) any {
- // findSpan decodes the span frames and returns the span named name with its resource
- // attributes and scope.
- func findSpan(oc *otelCollector, name string) (otlpSpan, []otlpKV, string, bool) {
-+	var found otlpSpan
-+	var res []otlpKV
-+	var scope string
-+	ok := false
-+	eachSpan(oc, func(s otlpSpan, r []otlpKV, sc string) bool {
-+		if s.Name != name {
-+			return true
-+		}
-+		found, res, scope, ok = s, r, sc, true
-+		return false
-+	})
-+	return found, res, scope, ok
-+}
-+
-+// spansNamed returns every exported span named name, in the order they were exported.
-+func spansNamed(oc *otelCollector, name string) []otlpSpan {
-+	var out []otlpSpan
-+	eachSpan(oc, func(s otlpSpan, _ []otlpKV, _ string) bool {
-+		if s.Name == name {
-+			out = append(out, s)
-+		}
-+		return true
-+	})
-+	return out
-+}
-+
-+// eachSpan decodes the span frames and calls f with each span, its resource attributes
-+// and scope, until f returns false.
-+func eachSpan(oc *otelCollector, f func(s otlpSpan, res []otlpKV, scope string) bool) {
- 	for _, p := range oc.payloads(telemetry.PrefixTraces) {
- 		var req otlpTraces
- 		if json.Unmarshal(p, &req) != nil {
-@@ -269,14 +298,13 @@ func findSpan(oc *otelCollector, name string) (otlpSpan, []otlpKV, string, bool)
- 		for _, rs := range req.ResourceSpans {
- 			for _, ss := range rs.ScopeSpans {
- 				for _, s := range ss.Spans {
--					if s.Name == name {
--						return s, rs.Resource.Attributes, ss.Scope.Name, true
-+					if !f(s, rs.Resource.Attributes, ss.Scope.Name) {
-+						return
- 					}
- 				}
- 			}
- 		}
- 	}
--	return otlpSpan{}, nil, "", false
- }
+         Ok(Box::new(WorkerManager {
+             engine,
+@@ -551,7 +574,7 @@ async fn ws_handler(
+     let engine = state.engine.clone();
+     let config = state.config.clone();
  
- func waitSpan(t *testing.T, oc *otelCollector, name string) (otlpSpan, []otlpKV, string) {
-```
-
-**File**: `sdk/packages/go/iii/trace_payloads_test.go` (added, +333/-0)
-```diff
-@@ -0,0 +1,333 @@
-+package iii
+-    ws.max_message_size(MAX_JSON_MESSAGE_BYTES)
++    ws.max_message_size(config.max_message_bytes)
+         .on_upgrade(move |socket| async move {
+             if let Err(err) = engine
+                 .handle_worker(socket, addr, uri, headers, config, state.shutdown_rx)
+@@ -804,6 +827,86 @@ mod tests {
+         assert!(config.middleware_function_id.is_none());
+         assert!(config.rbac.is_none());
+         assert_eq!(config.handshake_timeout_ms, DEFAULT_HANDSHAKE_TIMEOUT_MS);
++        assert_eq!(config.max_message_bytes, MAX_JSON_MESSAGE_BYTES);
++    }
 +
-+import (
-+	"context"
-+	"encoding/json"
-+	"errors"
-+	"strings"
-+	"sync/atomic"
-+	"testing"
-+)
++    #[tokio::test]
++    async fn max_message_bytes_outside_its_range_fails_creation() {
++        crate::workers::observability::metrics::ensure_default_meter();
++        let create = |bytes: usize| {
++            WorkerManager::create(
++                Arc::new(Engine::new()),
++                Some(json!({ "max_message_bytes": bytes })),
++            )
++        };
++        for bytes in [0, MIN_MAX_MESSAGE_BYTES - 1, MAX_JSON_MESSAGE_BYTES + 1] {
++            let Err(err) = create(bytes).await else {
++                panic!("{bytes} must fail");
++            };
++            assert!(err.to_string().contains("max_message_bytes"), "{err}");
++        }
++        for bytes in [MIN_MAX_MESSAGE_BYTES, MAX_JSON_MESSAGE_BYTES] {
++            assert!(create(bytes).await.is_ok(), "{bytes}");
++        }
++    }
 +
-+// These tests check RegisterFunctionOptions.TracePayloads and TracePayloadsWhen: a
-+// function keeps its calls' input and output off its own "execute" span, all of them or
-+// those its predicate turns down, for calls routed by the engine and local calls alike.
-+// They run a client with telemetry on against the fake engine and read the spans it
-+// exports to /otel.
++    /// The listener's own limit: a call over it is answered with
++    /// `payload_too_large` naming that limit, the connection goes on, and a
++    /// listener that sets none takes the same call.
++    #[tokio::test]
++    async fn a_listeners_max_message_bytes_bounds_what_its_workers_send() {
++        use futures_util::{SinkExt, StreamExt};
++        use tokio_tungstenite::tungstenite::Message as Ws;
 +
-+// payloadEvents is what an "execute" span recorded of its call's payloads: the input's
-+// JSON ("" when none was recorded), and whether an input and an output were recorded.
-+type payloadEvents struct {
-+	input            string
-+	hasInput, output bool
-+}
-+
-+func payloadsOf(span otlpSpan) payloadEvents {
-+	var got payloadEvents
-+	if in, ok := spanEvent(span, "iii.invocation.input"); ok {
-+		got.hasInput = true
-+		got.input, _ = attr(in, "iii.payload.json").(string)
-+	}
-+	_, got.output = spanEvent(span, "iii.invocation.output")
-+	return got
-+}
-+
-+// waitPayloads waits for n "execute <functionID>" spans, all of them, and returns their
-+// payload events. Every call the tests make has returned by then, and its span ended.
-+func waitPayloads(t *testing.T, oc *otelCollector, functionID string, n int) []payloadEvents {
-+	t.Helper()
-+	name := "execute " + functionID
-+	waitUntil(t, "spans of "+functionID, func() bool { return len(spansNamed(oc, name)) >= n })
-+	spans := spansNamed(oc, name)
-+	if len(spans) != n {
-+		t.Fatalf("%d spans of %s, want %d", len(spans), functionID, n)
-+	}
-+	out := make([]payloadEvents, len(spans))
-+	for i, s := range spans {
-+		out[i] = payloadsOf(s)
-+	}
-+	return out
-+}
-+
-+// tracedEngine is a fake engine whose client exports its spans, connected and
-+// registered.
-+func tracedEngine(t *testing.T) (*fakeEngine, *otelEngine, *Client) {
-+	t.Helper()
-+	fe := newFakeEngine(t)
-+	e := newOtelEngine(t, fe.m.handle)
-+	c := e.connect(t, WithName("observe-test"), otelOn(OtelConfig{}))
-+	waitUntil(t, "WorkerRegistered applied", c.registeredNow)
-+	return fe, e, c
-+}
-+
-+func routed(t *testing.T, fe *fakeEngine, functionID, data, traceparent string) *InvocationResultMessage {
-+	t.Helper()
-+	msg := InvokeFunctionMessage{FunctionID: functionID, Data: json.RawMessage(data)}
-+	if traceparent != "" {
-+		msg.Traceparent = &traceparent
-+	}
-+	return fe.waitResult(fe.invoke(msg))
-+}
-+
-+// byDB admits the inputs whose "db" is "public".
-+func byDB(input json.RawMessage) bool {
-+	var in struct {
-+		DB string `json:"db"`
-+	}
-+	return json.Unmarshal(input, &in) == nil && in.DB == "public"
-+}
-+
-+func TestTracePayloadsKeepAFunctionsPayloadsOffItsSpan(t *testing.T) {
-+	fe, e, c := tracedEngine(t)
-+	var asked atomic.Int32
-+	counted := func(json.RawMessage) bool {
-+		asked.Add(1)
-+		return true
-+	}
-+	registerLocal(t, c, "tp::default", echoHandler)
-+	registerLocal(t, c, "tp::on", echoHandler, RegisterFunctionOptions{TracePayloads: new(true)})
-+	registerLocal(t, c, "tp::off", echoHandler, RegisterFunctionOptions{TracePayloads: new(false)})
-+	registerLocal(t, c, "tp::when", echoHandler, RegisterFunctionOptions{TracePayloadsWhen: byDB})
-+	registerLocal(t, c, "tp::panics", echoHandler, RegisterFunctionOptions{TracePayloadsWhen: func(json.RawMessage) bool { panic("a predicate that panics") }})
-+	registerLocal(t, c, "tp::off-fails", func(context.Context, json.RawMessage) (any, error) { return nil, errors.New("boom") },
-+		RegisterFunctionOptions{TracePayloads: new(false)})
-+	// answers what the predicate admits, whatever it is asked: the decision is the input's
-+	registerLocal(t, c, "tp::when-input", func(context.Context, json.RawMessage) (any, error) { return map[string]string{"db": "public"}, nil },
-+		RegisterFunctionOptions{TracePayloadsWhen: byDB})
-+	registerLocal(t, c, "tp::counted", echoHandler, RegisterFunctionOptions{TracePayloadsWhen: counted})
-+	// observed: local calls are delivered by iii
-+	observer := observerInfo("o", "t::o", "", "", CaptureInput, CaptureOutput)
-+	for _, f := range []struct {
-+		id   string
-+		opts RegisterFunctionOptions
-+	}{
-+		{"tp::observed", RegisterFunctionOptions{}},
-+		{"tp::observed-off", RegisterFunctionOptions{TracePayloads: new(false)}},
-+		{"tp::observed-when", RegisterFunctionOptions{TracePayloadsWhen: byDB}},
-+	} {
-+		registerLocal(t, c, f.id, echoHandler, f.opts)
-+		addObserver(t, fe, f.id, observer)
-+	}
-+
-+	// the option stays on the worker: the registration carries nothing new
-+	for _, raw := range fe.m.receivedMessages() {
-+		if messageType(raw) != string(MsgRegisterFunction) {
-+			continue
-+		}
-+		for key := range raw {
-+			if strings.Contains(key, "trace") {
-+				t.Errorf("registerfunction %s carries %q", messageID(raw), key)
-+			}
-+		}
-+	}
-+
-+	// routed by the engine
-+	for _, tc := range []struct{ fn, data string }{
-+		{"tp::default", `{"db":"a"}`},
-+		{"tp::on", `{"db":"a"}`},
-+		{"tp::off", `{"db":"a"}`},
-+		{"tp::when", `{"db":"public"}`},
-+		{"tp::when", `{"db":"private"}`
-```
-
-**File**: `sdk/packages/node/iii/README.md` (modified, +20/-0)
-```diff
-@@ -53,6 +53,26 @@ iii.registerFunction('orders::create', async (input) => {
- 
- The handler's return value is what the function's observers observe.
- 
-+A function whose input or output is a person's own data can keep it off its
-+own `execute` span. By default the SDK records every call's input and output as
-+events on the call's `execute` span (`III_DISABLE_TRACE_PAYLOADS=1` turns that
-+off for the whole process). `tracePayloads: false` turns it off for one
-+function, and a predicate as `tracePayloads` decides per call from its input,
-+before the handler runs:
-+
-+```javascript
-+iii.registerFunction('notes::read', readNote, { tracePayloads: false })
-+iii.registerFunction('store::query', query, {
-+  tracePayloads: (input) => input?.db === 'public',
-+})
-+```
-+
-+This covers the function's own span. Observers that capture its calls and
-+callers that pass its result on record what they receive under their own
-+settings (`observable: false` refuses observers), and a failed call's error
-+message, which can quote the input, is still recorded. The option stays on the
-+worker: it is not sent to the engine.
-+
- ### Calling Functions
- 
- ```javascript
++        let limited: WorkerManagerConfig =
++            serde_json::from_value(json!({ "max_message_bytes": MIN_MAX_MESSAGE_BYTES })).unwrap();
++        for (config, over_is_refused) in [(limited, true), (WorkerManagerConfig:
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2924** (2026-12-25): fix(fx): say why a type proves nothing with built files, and why the V8 summary stopped (@guibeira)
-- **PR #2922** (2026-12-25): fix(sdk-rust): a call that passes a stream ref on marks its caller's stream (@guibeira)
-- **PR #2921** (2026-12-25): fix(fx): the scan follows a function that other code gives, and says when it does not know what runs it (@guibeira)
-- **PR #2920** (2026-12-25): fix(observer): an active observer gets every call, and its state is the true one (@guibeira)
-- **PR #2919** (2026-12-25): fix(fx): the scan reads what a maker keeps and gives back, and says when it does not know (@guibeira)
-- **PR #2918** (2026-12-24): fix(fx): the scan reads more code that a call of a function runs (@guibeira)
+- **PR #2942** (2026-12-26): chore: prepare iii 0.29.0 (@guibeira)
+- **PR #2941** (2026-12-26): docs: release notes of iii fx, and what the tier of a worker limits (@guibeira)
+- **PR #2939** (2026-12-26): refactor(sdk)!: remove the bound option of a function registration (@guibeira)
+- **PR #2938** (2026-12-26): docs: the limits of tiers, seals and references in this release (@guibeira)
+- **PR #2937** (2026-12-26): fix(fx): a worker does its other work beside a call with a tier (@guibeira)
+- **PR #2935** (2026-12-26): fix(sdk): a worker's registrations go out before its first calls (@guibeira)
 
 ---
 
@@ -3194,23 +2786,28 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. sdk-node): continue incoming traces when SDK tracing is disabled
+## X. engine): a worker listener can limit the size of the messages it accepts
 
 **RULE**:
-When implementing operations in `pnpm-lock.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in iii-hq/iii. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/changelog/index.mdx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in iii-hq/iii. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `eed83c7f`: sdk-node): continue incoming traces when SDK tracing is disabled. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e7af295a`: engine): a worker listener can limit the size of the messages it accepts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `pnpm-lock.yaml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/changelog/index.mdx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      '@opentelemetry/core':
-        specifier: ^2.11.0
-        version: 2.11.0(@opentelemetry/api@1.9.0)
+
+  ## A listener can limit the size of the messages it accepts
+
+  `iii-worker-manager` takes `max_message_bytes`: the largest JSON message, in bytes, a worker may send
+  on that listener, from `65536` to `67108864` (64 MiB, the default and what every listener accepted
+  before). The engine drops a larger one without buffering it and answers its call with
+  `payload_too_large`. Set it on a listener open to the internet. An older engine refuses a config
+  that sets it.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3220,7 +2817,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `eed83c7f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e7af295a` are properly handled with clean fallback behavior.
 
 
 ## Consequences

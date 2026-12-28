@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T13:36:47.627Z",
-  "total_cycles_completed": 20997,
-  "total_learnings_persisted": 20997,
-  "total_rules_promoted": 17607,
+  "last_updated": "2026-12-28T14:03:48.857Z",
+  "total_cycles_completed": 20998,
+  "total_learnings_persisted": 20998,
+  "total_rules_promoted": 17608,
   "history": [
-    {
-      "timestamp": "2026-12-27T10:40:45.943Z",
-      "repository": "Xudong-Huang/may",
-      "learningId": "learn-github-xudong-huang-may",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-27T10:40:54.497Z",
       "repository": "octodns/octodns",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-28T13:36:47.627Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T14:03:48.857Z",
+      "repository": "iii-hq/iii",
+      "learningId": "learn-github-iii-hq-iii",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

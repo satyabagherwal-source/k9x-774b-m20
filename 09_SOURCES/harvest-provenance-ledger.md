@@ -22421,3 +22421,4 @@ Every entry in this ledger must capture:
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `d7317ef4` | Multi-dimensional audit evidence | 2026-12-28T13:20:27.267Z |
 | `learn-github-vasu-devs-justhireme` | `https://github.com/vasu-devs/JustHireMe` | `64280a98` | Multi-dimensional audit evidence | 2026-12-28T13:36:45.163Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `8cf7129b` | Multi-dimensional audit evidence | 2026-12-28T13:36:47.621Z |
+| `learn-github-iii-hq-iii` | `https://github.com/iii-hq/iii` | `e7af295a` | Multi-dimensional audit evidence | 2026-12-28T14:03:48.850Z |
