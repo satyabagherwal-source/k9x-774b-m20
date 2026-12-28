@@ -22445,3 +22445,7 @@ Every entry in this ledger must capture:
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `ebf6ac9a` | Multi-dimensional audit evidence | 2026-12-28T18:12:57.400Z |
 | `learn-github-risingwavelabs-risingwave` | `https://github.com/risingwavelabs/risingwave` | `39691a19` | Multi-dimensional audit evidence | 2026-12-28T18:13:00.521Z |
 | `learn-github-fujiwarachoki-supoclip` | `https://github.com/FujiwaraChoki/supoclip` | `78552e35` | Multi-dimensional audit evidence | 2026-12-28T18:32:00.726Z |
+| `learn-github-watchexec-watchexec` | `https://github.com/watchexec/watchexec` | `a0582801` | Multi-dimensional audit evidence | 2026-12-28T18:45:50.199Z |
+| `learn-github-jellyfin-swiftfin` | `https://github.com/jellyfin/Swiftfin` | `5932ae69` | Multi-dimensional audit evidence | 2026-12-28T18:45:54.851Z |
+| `learn-github-authelia-authelia` | `https://github.com/authelia/authelia` | `41097911` | Multi-dimensional audit evidence | 2026-12-28T18:46:01.854Z |
+| `learn-dom-d-ffe7c43d` | `project://jellyfin-swiftfin` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md` | 2026-12-28T18:46:43.333Z |

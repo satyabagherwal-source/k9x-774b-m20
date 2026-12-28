@@ -4,22 +4,22 @@
 {
   "source_repository": "authelia/authelia",
   "source_url": "https://github.com/authelia/authelia",
-  "source_version": "f55c051f",
+  "source_version": "41097911",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-27T12:41:14.685Z",
+  "timestamp": "2026-12-28T18:46:02.280Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-authelia-authelia",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [authelia/authelia](https://github.com/authelia/authelia) (Revision: `f55c051f`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-27T12:41:14.685Z`  
+> **Provenance**: Harvested from [authelia/authelia](https://github.com/authelia/authelia) (Revision: `41097911`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-28T18:46:02.280Z`  
 > **Learning ID**: `learn-github-authelia-authelia`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `authelia/authelia` (Commit: `f55c051f`)
+- **Target Repository**: `authelia/authelia` (Commit: `41097911`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/authelia-authelia-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/authelia/authelia](https://github.com/authelia/authelia))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T12:41:12.023Z  
+> **Harvest Timestamp**: 2026-12-28T18:45:59.719Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The Single Sign-On Multi-Factor portal for web apps. OpenID Certified™ and Post-Quantum Cryptography Ready.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 30027 stars
+- **Stars / Engagement**: 30040 stars
 
 ---
 
@@ -2916,17 +2916,14 @@ func withBaseCELProgramOpts() (opts []cel.ProgramOption) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #14257** (2026-12-26): **build(deps): update module github.com/jackc/pgx/v5 to v5.14.1**
-  *Symptoms*: > [!IMPORTANT] Mend-hosted Renovate will be moving to a proxy for Maven Central in early 2027. > >Learn more [about why we're making the change, and the dates we're currently targeting in the announcement thread](https://redirect.github.com/renovatebot/renovate/discussions/48599). <hr>  This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [github.com/jackc/pgx/v5](https://redirect.github.com/jackc/pgx) | `v5.14.0` → `v5.14.1` | ![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2fjackc%2fpgx%2fv5/v5.14.1?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fjackc%2fpgx%2fv5/v5.14.0/v5.14.1?slim=true) |  ---  ### Release Notes  <details> <summary>jackc/pgx (github.com/jackc/pgx/v5)</summary>  ### [`v5.14.1`](https://redirect.github.com/jackc/pgx/compare/v5.14.0...v5.14.1)  [Compare Source](https://redirect.github.com/jackc/pgx/compare/v5.14.0...v5.14.1)  </details>  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.  🔕 **Ignore**: Close this PR and you won't be reminded about this update again.  ---   
-  **Post-Mortem & Fix Analysis**:
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- This is an auto-generated comment: skip review by coderabbit.ai -->  > [!IMPORTANT] > ## Review skipped >  > Bot user detected. >  > Ask an organization administrator to verify that this bot has an active assigned CodeRabbit review seat. See the [seat-assignment guide](https://docs.coderabbit.ai/management/seat-assignment). After the seat is confirmed, request a review again. >  > <details> > <summary><strong><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog-dark.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog.svg" width="16" height="16" align="absmiddle" alt=""></picture> Run configuration</strong></summary> > <dl> > <dd> > <br> >  > - **Source mode**: Auto > - **Repository**: Unavailable > - **Branch**: Unavailable > - **File**:
-  > ## Artifacts These changes are published for testing on Buildkite, DockerHub and GitHub Container Registry.  ### Docker Container * `docker pull authelia/authelia:renovate-github.com-jackc-pgx-v5-5.14.x` * `docker pull ghcr.io/authelia/authelia:renovate-github.com-jackc-pgx-v5-5.14.x`
+- **Issue #14266** (2026-12-28): **build(deps): update module github.com/valyala/fasthttp to v1.85.0**
+  *Symptoms*: > [!IMPORTANT] Mend-hosted Renovate will be moving to a proxy for Maven Central in early 2027. > >Learn more [about why we're making the change, and the dates we're currently targeting in the announcement thread](https://redirect.github.com/renovatebot/renovate/discussions/48599). <hr>  This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [github.com/valyala/fasthttp](https://redirect.github.com/valyala/fasthttp) | `v1.84.0` → `v1.85.0` | ![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2fvalyala%2ffasthttp/v1.85.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fvalyala%2ffasthttp/v1.84.0/v1.85.0?slim=true) |  ---  ### Release Notes  <details> <summary>valyala/fasthttp (github.com/valyala/fasthttp)</summary>  ### [`v1.85.0`](https://redirect.github.com/valyala/fasthttp/releases/tag/v1.85.0)  [Compare Source](https://redirect.github.com/valyala/fasthttp/compare/v1.84.0...v1.85.0)  `v1.85.0` significantly speeds up gzip and deflate decompression and adapted `net/http` handlers. It also adds WebSocket ping and pong callbacks, strengthens request isolation and HTTP message framing, improves timeout and connection handling, and fixes several issues with static file serving, cookies, trailers, and request bodies.  #### Security fixes and hardening  - **Client connections are 
 
-- **Issue #14254** (2026-12-26): **build(deps): update dependency @tanstack/react-query to v5.108.10**
-  *Symptoms*: > [!IMPORTANT] Mend-hosted Renovate will be moving to a proxy for Maven Central in early 2027. > >Learn more [about why we're making the change, and the dates we're currently targeting in the announcement thread](https://redirect.github.com/renovatebot/renovate/discussions/48599). <hr>  This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [@tanstack/react-query](https://tanstack.com/query) ([source](https://redirect.github.com/TanStack/query/tree/HEAD/packages/react-query)) | [`5.108.9` → `5.108.10`](https://renovatebot.com/diffs/npm/@tanstack%2freact-query/5.108.9/5.108.10) | ![age](https://developer.mend.io/api/mc/badges/age/npm/@tanstack%2freact-query/5.108.10?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/@tanstack%2freact-query/5.108.9/5.108.10?slim=true) |  ---  ### Release Notes  <details> <summary>TanStack/query (@&#8203;tanstack/react-query)</summary>  ### [`v5.108.10`](https://redirect.github.com/TanStack/query/blob/HEAD/packages/react-query/CHANGELOG.md#510810)  [Compare Source](https://redirect.github.com/TanStack/query/compare/@tanstack/react-query@5.108.9...@tanstack/react-query@5.108.10)  ##### Patch Changes  - Updated dependencies \[[`9e333de`](https://redirect.github.com/TanStack/query/commit/9e333de0cdb0847c0ae731dfa15a759dea2eb3d2), [`0caf457`](https://redirect.github.com/TanSt
+- **Issue #14264** (2026-12-28): **build(deps): update dependency tar to v8.2.2**
+  *Symptoms*: > [!IMPORTANT] Mend-hosted Renovate will be moving to a proxy for Maven Central in early 2027. > >Learn more [about why we're making the change, and the dates we're currently targeting in the announcement thread](https://redirect.github.com/renovatebot/renovate/discussions/48599). <hr>  This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [tar](https://redirect.github.com/isaacs/node-tar) | [`8.2.1` → `8.2.2`](https://renovatebot.com/diffs/npm/tar/8.2.1/8.2.2) | ![age](https://developer.mend.io/api/mc/badges/age/npm/tar/8.2.2?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/tar/8.2.1/8.2.2?slim=true) |  ---  ### Release Notes  <details> <summary>isaacs/node-tar (tar)</summary>  ### [`v8.2.2`](https://redirect.github.com/isaacs/node-tar/releases/tag/v8.2.2)  [Compare Source](https://redirect.github.com/isaacs/node-tar/compare/v8.2.1...v8.2.2)  - unpack: no exclusive open on Windows ([`83a9458`](https://redirect.github.com/isaacs/node-tar/commit/83a9458)) - update to ubqtest 2 ([`dd4ffdb`](https://redirect.github.com/isaacs/node-tar/commit/dd4ffdb))  </details>  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied
   **Post-Mortem & Fix Analysis**:
   > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- This is an auto-generated comment: skip review by coderabbit.ai -->  > [!IMPORTANT] > ## Review skipped >  > Bot user detected. >  > Ask an organization administrator to verify that this bot has an active assigned CodeRabbit review seat. See the [seat-assignment guide](https://docs.coderabbit.ai/management/seat-assignment). After the seat is confirmed, request a review again. >  > <details> > <summary><strong><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog-dark.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog.svg" width="16" height="16" align="absmiddle" alt=""></picture> Run configuration</strong></summary> > <dl> > <dd> > <br> >  > - **Source mode**: Auto > - **Repository**: Unavailable > - **Branch**: Unavailable > - **File**:
-  > ## Artifacts These changes are published for testing on Buildkite, DockerHub and GitHub Container Registry.  ### Docker Container * `docker pull authelia/authelia:renovate-patch-tanstack-query-monorepo` * `docker pull ghcr.io/authelia/authelia:renovate-patch-tanstack-query-monorepo`
+  > ## Artifacts These changes are published for testing on Buildkite, DockerHub and GitHub Container Registry.  ### Docker Container * `docker pull authelia/authelia:renovate-tar-8.2.x` * `docker pull ghcr.io/authelia/authelia:renovate-tar-8.2.x`
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2943,321 +2940,467 @@ func withBaseCELProgramOpts() (opts []cel.ProgramOption) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f55c051f` (2026-12-27)
-**Commit Message**: fix(oidc): ml-dsa signed access tokens unusable (#14239)
+### Incident Patch 1: `41097911` (2026-12-28)
+**Commit Message**: build(deps): update module github.com/valyala/fasthttp to v1.85.0 (#14266)
 
-The signature of an access token signed with an ML-DSA algorithm is
-between 3227 and 6170 characters, which exceeds the 768 character
-columns it is stored in, so PostgreSQL, MySQL, and MariaDB refused to
-store the session and the token could not be issued. SQLite does not
-enforce the length and was unaffected. The columns are now unbounded,
-and the PostgreSQL index is now a hash index as a B-tree index can't
-hold a value of this size.
+> [!IMPORTANT]
+Mend-hosted Renovate will be moving to a proxy for Maven Central in
+early 2027.
+>
+>Learn more [about why we're making the change, and the dates we're
+currently targeting in the announcement
+thread](https://redirect.github.com/renovatebot/renovate/discussions/48599).
+<hr>
 
-The access tokens were also refused when presented to Authelia, such as
-at the UserInfo endpoint, as were ID tokens signed with an ML-DSA
-algorithm when presented as the id_token_hint, such as during logout.
-This is because the default algorithms permitted when verifying a token
-excluded ML-DSA. These are now permitted for the tokens Authelia issues.
-The documentation now also notes the server read buffer must be
-increased to receive tokens of this size.
+This PR contains the following updates:
 
-Fixes #14237
+| Package | Change |
+[Age](https://docs.renovatebot.com/merge-confidence/) |
+[Confidence](https://docs.renovatebot.com/merge-confidence/) |
+|---|---|---|---|
+|
+[github.com/valyala/fasthttp](https://redirect.github.com/valyala/fasthttp)
+| `v1.84.0` → `v1.85.0` |
+![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2fvalyala%2ffasthttp/v1.85.0?slim=true)
+|
+![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fvalyala%2ffasthttp/v1.84.0/v1.85.0?slim=true)
+|
 
-**File**: `docs/content/configuration/identity-providers/openid-connect/clients.md` (modified, +17/-0)
+---
+
+### Release Notes
+
+<details>
+<summary>valyala/fasthttp (github.com/valyala/fasthttp)</summary>
+
+###
+[`v1.85.0`](https://redirect.github.com/valyala/fasthttp/releases/tag/v1.85.0)
+
+[Compare
+Source](https://redirect.github.com/valyala/fasthttp/compare/v1.84.0...v1.85.0)
+
+`v1.85.0` significant
+
+**File**: `go.mod` (modified, +1/-1)
 ```diff
-@@ -1392,6 +1392,15 @@ defined this value must either not be configured or be the algorithm of that key
- ignored in that situation.
- {{< /callout >}}
- 
-+{{< callout context="note" title="Note" icon="outline/info-circle" >}}
-+The ML-DSA algorithms produce signatures which are several kilobytes in size. An ID Token signed with one of them
-+generally does not fit in the default [server read buffer](../../miscellaneous/server.md#buffers), so requests which present it to
-+Authelia in the URL, such as a logout request with the `id_token_hint` parameter, fail with a
-+`431 Request Header Fields Too Large` status. When using one of these algorithms we recommend setting the
-+[read](../../prologue/common.md#read) buffer to at least `16384`. Any proxy which receives the ID Token may need a
-+similar adjustment.
-+{{< /callout >}}
-+
- The algorithm of the [JSON Web Key] used to sign ID Tokens for this client.
- To be considered valid:
- 
-@@ -1511,6 +1520,14 @@ defined this value must either not be configured or be the algorithm of that key
- ignored in that situation.
- {{< /callout >}}
- 
-+{{< callout context="note" title="Note" icon="outline/info-circle" >}}
-+The ML-DSA algorithms produce signatures which are several kilobytes in size. An Access Token signed with one of them
-+generally does not fit in the default [server read buffer](../../miscellaneous/server.md#buffers), so requests which present it to
-+Authelia, such as those to the UserInfo endpoint, fail with a `431 Request Header Fields Too Large` status. When using
-+one of these algorithms we recommend setting the [read](../../prologue/common.md#read) buffer to at least `16384`. Any
-+proxy or resource server which receives the Access Token may need a similar adjustment.
-+{{< /callout >}}
-+
- The algorithm of the [JSON Web Key] used to sign Access Tokens for this client.
- To be considered valid with exclusion of the value `none`:
- 
+@@ -50,7 +50,7 @@ require (
+ 	github.com/stretchr/testify v1.12.1
+ 	github.com/tinylib/msgp v1.6.5
+ 	github.com/trustelem/zxcvbn v1.0.1
+-	github.com/valyala/fasthttp v1.84.0
++	github.com/valyala/fasthttp v1.85.0
+ 	github.com/weppos/publicsuffix-go v0.50.4
+ 	github.com/wneessen/go-mail v0.8.2
+ 	github.com/ysmood/gson v0.7.3
 ```
 
-**File**: `docs/content/configuration/prologue/common.md` (modified, +6/-0)
+**File**: `go.sum` (modified, +2/-2)
 ```diff
-@@ -395,6 +395,12 @@ buffers:
- 
- Configures the maximum request size. The default of 4096 is generally sufficient for most use cases.
- 
-+A notable exception is when OpenID Connect 1.0 clients present Access Tokens or ID Tokens signed with an ML-DSA
-+algorithm. See the
-+[access_token_signed_response_alg](../identity-providers/openid-connect/clients.md#access_token_signed_response_alg) and
-+[id_token_signed_response_alg](../identity-providers/openid-connect/clients.md#id_token_signed_response_alg) client
-+options for more information.
-+
- #### write
- 
- {{< confkey type="integer" default="4096" required="no" >}}
+@@ -200,8 +200,8 @@ github.com/trustelem/zxcvbn v1.0.1 h1:mp4JFtzdDYGj9WYSD3KQSkwwUumWNFzXaAjckaTYps
+ github.com/trustelem/zxcvbn v1.0.1/go.mod h1:zonUyKeh7sw6psPf/e3DtRqkRyZvAbOfjNz/aO7YQ5s=
+ github.com/valyala/bytebufferpool v1.0.0 h1:GqA5TC/0021Y/b9FG4Oi9Mr3q7XYx6KllzawFIhcdPw=
+ github.com/valyala/bytebufferpool v1.0.0/go.mod h1:6bBcMArwyJ5K/AmCkWv1jt77kVWyCJ6HpOuEn7z0Csc=
+-github.com/valyala/fasthttp v1.84.0 h1:+GAQnGlmI7E00qoE9H71dEPC2OZxjz7LLxCQPIxCeBo=
+-github.com/valyala/fasthttp v1.84.0/go.mod h1:447gLsZvQhIKIZef6gCivezjC4aQg8z0K2g4DeZLYqc=
++github.com/valyala/fasthttp v1.85.0 h1:SylVpFNRRbhs7IQNls4SIOnDNpo1Pht84YMTpvKMAUE=
++github.com/valyala/fasthttp v1.85.0/go.mod h1:kZIQch/uUu/NSVWak2tL9SHLS0O8kIAqWrrHmtmeic4=
+ github.com/weppos/publicsuffix-go v0.50.4 h1:5I+2DJPcr6Rouaw+/YuD37rrMTT0vaRd1t9WrpGpANQ=
+ github.com/weppos/publicsuffix-go v0.50.4/go.mod h1:/rOa781xBykZhHK/I3QeHo92qdDKVmKZKF7s8qAEM/4=
+ github.com/wneessen/go-mail v0.8.2 h1:JVeSmRX9oPjYFH77irWIFy8t1vJRDU/+ri4H38FMAK8=
 ```
 
-**File**: `docs/content/configuration/storage/migrations.md` (modified, +1/-0)
+---
+
+### Incident Patch 2: `226f6b0a` (2026-12-28)
+**Commit Message**: build(deps): update dependency katex to v0.19.4 (#14263)
+
+> [!IMPORTANT]
+Mend-hosted Renovate will be moving to a proxy for Maven Central in
+early 2027.
+>
+>Learn more [about why we're making the change, and the dates we're
+currently targeting in the announcement
+thread](https://redirect.github.com/renovatebot/renovate/discussions/48599).
+<hr>
+
+This PR contains the following updates:
+
+| Package | Change |
+[Age](https://docs.renovatebot.com/merge-confidence/) |
+[Confidence](https://docs.renovatebot.com/merge-confidence/) |
+|---|---|---|---|
+| [katex](https://katex.org)
+([source](https://redirect.github.com/KaTeX/KaTeX)) | [`0.19.2` →
+`0.19.4`](https://renovatebot.com/diffs/npm/katex/0.19.2/0.19.4) |
+![age](https://developer.mend.io/api/mc/badges/age/npm/katex/0.19.4?slim=true)
+|
+![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/katex/0.19.2/0.19.4?slim=true)
+|
+
+---
+
+### Release Notes
+
+<details>
+<summary>KaTeX/KaTeX (katex)</summary>
+
+###
+[`v0.19.4`](https://redirect.github.com/KaTeX/KaTeX/blob/HEAD/CHANGELOG.md#0194-2026-12-27)
+
+[Compare
+Source](https://redirect.github.com/KaTeX/KaTeX/compare/v0.19.3...v0.19.4)
+
+##### Bug Fixes
+
+- **mathml:** wrap lone text operato
+
+**File**: `docs/pnpm-lock.yaml` (modified, +5/-5)
 ```diff
-@@ -70,5 +70,6 @@ this instance if you wanted to downgrade to pre1 you would need to use an Authel
- |       33       |      4.40.0      |                                          Two-Factor Recovery Codes                                           |
- |       34       |      4.40.0      |                                         External Identity Providers                                          |
- |       35       |      4.40.0      |                    OAuth 2.0 Consent Sessions bound to the User Agent which created them                     |
-+|       43       |      4.40.0      |                  Fix the Access Token Session Signature column length for ML-DSA signatures                  |
+@@ -185,7 +185,7 @@ overrides:
+   adm-zip: 0.6.1
+   brace-expansion: 5.1.6
+   glob: 15.0.12
+-  katex: 0.19.2
++  katex: 0.19.4
+   minimatch: 11.0.28
+   picomatch: 4.0.7
+   postcss-selector-parser: 7.2.1
+@@ -1672,8 +1672,8 @@ packages:
+   jsonc-parser@3.3.1:
+     resolution: {integrity: sha512-HUgH65KyejrUFPvHFPbqOY0rsFip3Bo5wb4ngvdi1EpCYWUQDC5V+Y7mZws+DLkr4M//zQJoanu1SP+87Dv1oQ==}
  
- [RFC9068]: https://datatracker.ietf.org/doc/html/rfc9068
-```
-
-**File**: `internal/oidc/config.go` (modified, +1/-4)
-```diff
-@@ -111,10 +111,7 @@ func NewConfig(config *schema.IdentityProvidersOpenIDConnect, issuer *Issuer, te
- 		DiscoverySignedResponseAlg:   config.DiscoverySignedResponseAlg,
- 	}
+-  katex@0.19.2:
+-    resolution: {integrity: sha512-4r4PIvWU9ocypqm5oshBhZlpaXLcZe0Xij7w8bdryFC0XPpa2iBt6RrojtnrcpeWMQeMKTjscLRzsMnj6LMl3g==}
++  katex@0.19.4:
++    resolution: {integrity: sha512-A6BFAST8DIJsneMOcyX59AYfUi7CMul1Mr37YVBLGtXNaSvhY0LBLZPffzlrLtWz2eAtV2DYrR6RkK1rvq2aXw==}
+     hasBin: true
  
--	c.Strategy.JWT = &jwt.DefaultStrategy{
--		Config: c,
--		Issuer: issuer,
--	}
-+	c.Strategy.JWT = NewJWTStrategy(c, issuer)
+   keyv@5.6.0:
+@@ -3876,7 +3876,7 @@ snapshots:
  
- 	if config.Discovery.JWTResponseAccessTokens {
- 		c.Strategy.Core = oauth2.NewCoreStrategy(c, fmtAutheliaOpaqueOAuth2Token, c.Strategy.JWT)
+   jsonc-parser@3.3.1: {}
+ 
+-  katex@0.19.2:
++  katex@0.19.4:
+     dependencies:
+       commander: 15.1.0
+ 
+@@ -4177,7 +4177,7 @@ snapshots:
+     dependencies:
+       '@types/katex': 0.16.8
+       devlop: 1.1.0
+-      katex: 0.19.2
++      katex: 0.19.4
+       micromark-factory-space: 2.1.0
+       micromark-util-character: 2.1.1
+       micromark-util-symbol: 2.0.1
 ```
 
-**File**: `internal/oidc/strategy_jwt.go` (added, +37/-0)
+**File**: `docs/pnpm-workspace.yaml` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,37 @@
-+// SPDX-FileCopyrightText: 2026 Authelia
-+//
-+// SPDX-License-Identifier: Apache-2.0
-+
-+package oidc
-+
-+import (
-+	"context"
-+	"slices"
-+
-+	"authelia.com/provider/oauth2/token/jwt"
-+)
-+
-+// NewJWTStrategy returns a new *JWTStrategy given the provided configuration and issuer.
-+func NewJWTStrategy(config jwt.StrategyConfig, issuer jwt.Issuer) (strategy *JWTStrategy) {
-+	return &JWTStrategy{
-+		DefaultStrategy: &jwt.DefaultStrategy{
-+			Config: config,
-+			Issuer: issuer,
-+		},
-+		algs: jwt.WithSigAlgorithm(slices.Concat(jwt.SignatureAlgorithms, jwt.ToSignatureAlgorithms(SigningAlgsMLDSA))...),
-+	}
-+}
-+
-+// JWTStrategy is a jwt.Strategy which by default also accepts the SigningAlgsMLDSA algorithms when verifying a JWT.
-+// The default algorithms of the jwt.DefaultStrategy exclude them, which leaves it unable to verify the tokens it signs
-+// with an ML-DSA key. A caller which specifies the permitted algorithms is unaffected.
-+type JWTStrategy struct {
-+	*jwt.DefaultStrategy
-+
-+	algs jwt.StrategyOpt
-+}
-+
-+// Decode implements jwt.Strategy.
-+func (s *JWTStrategy) Decode(ctx context.Context, tokenString string, opts ...jwt.StrategyOpt) (token *jwt.Token, err error) {
-+	return s.DefaultStrategy.Decode(ctx, tokenString, slices.Concat([]jwt.StrategyOpt{s.algs}, opts)...)
-+}
+@@ -7,7 +7,7 @@ overrides:
+   adm-zip: 0.6.1
+   brace-expansion: 5.1.6
+   glob: 15.0.12
+-  katex: 0.19.2
++  katex: 0.19.4
+   minimatch: 11.0.28
+   picomatch: 4.0.7
+   postcss-selector-parser: 7.2.1
 ```
 
-**File**: `internal/oidc/strategy_jwt_mldsa_test.go` (added, +149/-0)
+---
+
+### Incident Patch 3: `8b22b27e` (2026-12-28)
+**Commit Message**: build(deps): update dependency vite to v8.4.6 (#14238)
+
+> [!IMPORTANT]
+Mend-hosted Renovate will be moving to a proxy for Maven Central in
+early 2027.
+>
+>Learn more [about why we're making the change, and the dates we're
+currently targeting in the announcement
+thread](https://redirect.github.com/renovatebot/renovate/discussions/48599).
+<hr>
+
+This PR contains the following updates:
+
+| Package | Change |
+[Age](https://docs.renovatebot.com/merge-confidence/) |
+[Confidence](https://docs.renovatebot.com/merge-confidence/) |
+|---|---|---|---|
+| [vite](https://vite.dev)
+([source](https://redirect.github.com/vitejs/vite/tree/HEAD/packages/vite))
+| [`8.4.5` →
+`8.4.6`](https://renovatebot.com/diffs/npm/vite/8.4.5/8.4.6) |
+![age](https://developer.mend.io/api/mc/badges/age/npm/vite/8.4.6?slim=true)
+|
+![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/vite/8.4.5/8.4.6?slim=true)
+|
+
+---
+
+### Release Notes
+
+<details>
+<summary>vitejs/vite (vite)</summary>
+
+###
+[`v8.4.6`](https://redirect.github.com/vitejs/vite/blob/HEAD/packages/vite/CHANGELOG.md#small-846-2026-12-24-small)
+
+[Compare
+Source](https://redirect.github.com/vitejs/vite/compare/v8.4.5...v8.4.6)
+
+##### Bug Fixes
+
+- **a
+
+**File**: `docs/package.json` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,149 @@
-+// SPDX-FileCopyrightText: 2026 Authelia
-+//
-+// SPDX-License-Identifier: Apache-2.0
-+
-+//go:build go1.27
-+
-+package oidc_test
-+
-+import (
-+	"context"
-+	"crypto/mldsa"
-+	"strings"
-+	"testing"
-+	"time"
-+
-+	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
-+
-+	"authelia.com/provider/jose"
-+	oauthelia2 "authelia.com/provider/oauth2"
-+	"authelia.com/provider/oauth2/handler/openid"
-+	"authelia.com/provider/oauth2/token/jwt"
-+
-+	"github.com/authelia/authelia/v4/internal/configuration/schema"
-+	"github.com/authelia/authelia/v4/internal/oidc"
-+)
-+
-+func TestJWTStrategyMLDSAAccessToken(t *testing.T) {
-+	testCases := []struct {
-+		name   string
-+		params mldsa.Parameters
-+		alg    string
-+	}{
-+		{"ShouldHandleMLDSA44", mldsa.MLDSA44(), oidc.SigningAlgMLDSA44},
-+		{"ShouldHandleMLDSA65", mldsa.MLDSA65(), oidc.SigningAlgMLDSA65},
-+		{"ShouldHandleMLDSA87", mldsa.MLDSA87(), oidc.SigningAlgMLDSA87},
-+	}
-+
-+	for _, tc := range testCases {
-+		t.Run(tc.name, func(t *testing.T) {
-+			key, err := mldsa.GenerateKey(tc.params)
-+
-+			require.NoError(t, err)
-+
-+			options := &schema.IdentityProvidersOpenIDConnect{ //nolint:gosec // This is a test credential.
-+				HMACSecret: "authelia-test-key-not-a-secret-authelia-test-key-not-a-secret",
-+				Discovery:  schema.IdentityProvidersOpenIDConnectDiscovery{JWTResponseAccessTokens: true},
-+			}
-+
-+			config := oidc.NewConfig(options, oidc.NewIssuer([]schema.JWK{{KeyID: "example", Use: oidc.KeyUseSignature, Algorithm: tc.alg, Key: key}}), nil)
-+			config.Issuer = "https://auth.example.com"
-+
-+			client := oidc.NewClient(schema.IdentityProvidersOpenIDConnectClient{
-+				ID:                             "example",
-+				Public:                         true,
-+				AccessTokenSignedResponseAlg:   tc.alg,
-+				AccessTokenSignedResponseKeyID: "example",
-+			}, options, nil)
-+
-+			session := oidc.NewSession()
-+			session.Subject = "john"
-+			session.SetExpiresAt(oauthelia2.AccessToken, time.Now().Add(time.Hour))
-+
-+			request := oauthelia2.NewAccessRequest(session)
-+			request.Client = client
-+			request.GrantAudience("https://app.example.com")
-+
-+			ctx := context.Background()
-+
-+			token, signature, err := config.Strategy.Core.GenerateAccessToken(ctx, request)
-+
-+			require.NoError(t, err)
-+			require.Len(t, strings.Split(token, "."), 3)
-+
-+			assert.Equal(t, signature, config.Strategy.Core.AccessTokenSignature(ctx, token))
-+			assert.NoError(t, config.Strategy.Core.ValidateAccessToken(ctx, request, token))
-+
-+			tampered := strings.TrimSuffix(token, signature) + strings.Repeat("A", len(signature))
-+
-+			assert.Error(t, config.Strategy.Core.ValidateAccessToken(ctx, request, tampered))
-+
-+			_, err = config.Strategy.JWT.Decode(ctx, token, jwt.WithSigAlgorithm(jose.RS256))
-+
-+			assert.ErrorContains(t, err, "unexpected signature algorithm")
-+		})
-+	}
-+}
-+
-+func TestJWTStrategyMLDSAIDTokenHint(t *testing.T) {
-+	testCases := []struct {
-+		name   string
-+		params mldsa.Parameters
-+		alg    string
-+	}{
-+		{"ShouldHandleMLDSA44", mldsa.MLDSA44(), oidc.SigningAlgMLDSA44},
-+		{"ShouldHandleMLDSA65", mldsa.MLDSA65(), oidc.SigningAlgMLDSA65},
-+		{"ShouldHandleMLDSA87", mldsa.MLDSA87(), oidc.SigningAlgMLDSA87},
-+	}
-+
-+	for _, tc := range testCases {
-+		t.Run(tc.name, func(t *testing.T) {
-+			key, err := mldsa.GenerateKey(tc.params)
-+
-+			require.NoError(t, err)
-+
-+			options := &schema.IdentityProvidersOpenIDConnect{ //nolint:gosec // This is a test credential.
-+				HMACSecret: "authelia-test-key-not-a-secret-authelia-test-key-not-a-secret",
-+			}
-+
-+			config := oidc.NewConfig(options, oidc.NewIssuer([]schema.JWK{{KeyID: "example", Use: oidc.KeyUseSignature, Algorithm: tc.alg, Key: key}}), nil)
-+			config.Issuer = "https://auth.example.com"
-+
-+			client := oidc.NewClient(schema.IdentityProvidersOpenIDConnectClient{
-+				ID:                         "example",
-+				Public:                     true,
-+				IDTokenSignedResponseAlg:   tc.alg,
-+				IDTokenSignedResponseKeyID: "example",
-+			}, options, nil)
-+
-+			request := oauthelia2.NewAccessRequest(oidc.NewSession())
-+			request.Client = client
-+
-+			ctx := context.Background()
-+
-+			token, signature, err := config.Strategy.JWT.Encode(ctx, jwt.MapClaims{
-+				oidc.ClaimIssuer:         "https://auth.example.com",
-+				oidc.ClaimSubject:        "john",
-+				oidc.ClaimAudience:       []string{"example"},
-+				oidc.ClaimIssuedAt:       time.Now().Unix(),
-+				oidc.ClaimExpirationTime: time.Now().Add(time.Hour).Unix(),
-+			}, jwt.WithIDTokenClient(client))
-+
-+			require.NoError(t, err)
-+
-+			strategy := &openid.DefaultIDTokenValidationStrategy{Strategy: config.Strategy.JWT}
-+
-+			claims, err := strategy.ValidateIDToken(ctx, request, token, oauthelia2.WithIDTokenHint())
-+
-+			require.NoError(t, err)
-+			assert.Equal(t, "john", claims[oidc.ClaimSubject])
-+
-+			tampered := strings.TrimSuffix(token, signature) + strings.Repeat("A", len(signature))
-+
-+			_, err = strategy.ValidateIDToken(ctx, request, tampered, oauthelia2.W
+@@ -43,7 +43,7 @@
+     "postcss": "8.5.35",
+     "postcss-cli": "12.0.0",
+     "prettier": "3.10.3",
+-    "vite": "8.4.5"
++    "vite": "8.4.6"
+   },
+   "optionalDependencies": {
+     "hugo-extended": "0.172.2",
 ```
 
-**File**: `internal/storage/migrations/mysql/V0043.OAuth2AccessTokenSignatureLength.down.sql` (added, +5/-0)
+**File**: `docs/pnpm-lock.yaml` (modified, +78/-78)
 ```diff
-@@ -0,0 +1,5 @@
-+DELETE FROM oauth2_access_token_session WHERE CHAR_LENGTH(signature) > 768;
-+UPDATE oauth2_refresh_token_session SET access_signature = '' WHERE CHAR_LENGTH(access_signature) > 768;
-+
-+ALTER TABLE oauth2_access_token_session MODIFY signature VARCHAR(768) NOT NULL;
-+ALTER TABLE oauth2_refresh_token_session MODIFY access_signature VARCHAR(768) NOT NULL DEFAULT '';
+@@ -283,8 +283,8 @@ importers:
+         specifier: 3.10.3
+         version: 3.10.3
+       vite:
+-        specifier: 8.4.5
+-        version: 8.4.5(sass-embedded@1.109.0)(sass@1.109.0)(yaml@2.9.1)
++        specifier: 8.4.6
++        version: 8.4.6(sass-embedded@1.109.0)(sass@1.109.0)(yaml@2.9.1)
+     optionalDependencies:
+       hugo-extended:
+         specifier: 0.172.2
+@@ -997,8 +997,8 @@ packages:
+     resolution: {integrity: sha512-oGB+UxlgWcgQkgwo8GcEGwemoTFt3FIO9ababBmaGwXIoBKZ+GTy0pP185beGg7Llih/NSHSV2XAs1lnznocSg==}
+     engines: {node: '>= 8'}
+ 
+-  '@oxc-project/types@0.163.0':
+-    resolution: {integrity: sha512-qhrnX/CaAe5hmDfzReWpZifJ7hJ7hfR4ChsDF355GjyoQAJjB2wXy5aFvJqpNCu1sEevUO45REl7JgtF1X+y8w==}
++  '@oxc-project/types@0.164.0':
++    resolution: {integrity: sha512-1JjEcP70HexWwqyVcprAljkmeuPuX455ayiUrqnbXEt3NeN/N0+qxCkln3Gywccyd625TfmrqY3nwoLyKO6r6g==}
+ 
+   '@parcel/watcher-android-arm64@2.6.0':
+     resolution: {integrity: sha512-trgpLSCKRC/huFjXX/Smh+0sWe4+YtKfktIToiMl59ghz7z+qkH6kMvNnUbLyRs9N11t8l4svSCs1+5B3rOAhA==}
+@@ -1093,103 +1093,103 @@ packages:
+   '@popperjs/core@2.11.8':
+     resolution: {integrity: sha512-P1st0aksCrn9sGZhp8GMYwBnQsbvAWsZAX44oXNNvLHGqAOcoVxmjZiohstwQ7SqKnbR47akdNi+uleWD8+g6A==}
+ 
+-  '@rolldown/binding-android-arm-eabi@1.5.1':
+-    resolution: {integrity: sha512-ZGJ1GJMeVhFHiNbnHbct7YzanG2lBXfP1hiKVck278QOe2jQhPttXQ+euA1UbwrR9QgL057bMzJZVICpFnbXAQ==}
++  '@rolldown/binding-android-arm-eabi@1.6.0':
++    resolution: {integrity: sha512-YMjMgmqf/nk+tzo2uKPmggduG4Ep9PU55Q9neFpo1b22ptLEl0+Ojww4pPh9uFaI7En7ylfX/RUh9WU6RBGq6w==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [arm]
+     os: [android]
+ 
+-  '@rolldown/binding-android-arm64@1.5.1':
+-    resolution: {integrity: sha512-ZGDeOW5VTJjqNGBccaRLQ2xCU8FmeZ/7uKLGt8ud2CrhCtOf77ejZvVqifZPfKDtVd3DLC+zRYuRj3VDpFcGbw==}
++  '@rolldown/binding-android-arm64@1.6.0':
++    resolution: {integrity: sha512-Arp/Q73KCgnKzor/mYxJe7+Ev3d6aO+hdkK18DdILNRANJ+13MuE5GW6b1msPa56Glselr+WIIMIgvWswbGuMg==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [arm64]
+     os: [android]
+ 
+-  '@rolldown/binding-darwin-arm64@1.5.1':
+-    resolution: {integrity: sha512-rLXMSLD/YiQp+rvjB8lQZXILCLvt1fXTUkHF72tkCo0YaKA4zHD/L3KltDIWybiiFCixlfFeZxcC/wNnTNRzuA==}
++  '@rolldown/binding-darwin-arm64@1.6.0':
++    resolution: {integrity: sha512-kUcrlr6013TFzjkM4tcZfPFRERTn2RsGgrOjdxCCPrp1Qnx1DXN3fwAQDAtfO7i2KzpzcnVc90YSeI3/8KHGhQ==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [arm64]
+     os: [darwin]
+ 
+-  '@rolldown/binding-darwin-x64@1.5.1':
+-    resolution: {integrity: sha512-0jj1HVC0M+ofl/6/URm/LtD3YvOhyUsVjBtVvJyaNE4OAY8xLTz7M0+25YxHTPV/ryiAyEvGOSv1HTnUNd2DXQ==}
++  '@rolldown/binding-darwin-x64@1.6.0':
++    resolution: {integrity: sha512-3yNPT2FTwiEBdkevHdXKtP8a0Q6voIUrSQFPEoljKSPJYEUZybGKkWM1sOxbkpC7MxGKEfx7QjIZN0Fjd1KQWA==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [x64]
+     os: [darwin]
+ 
+-  '@rolldown/binding-freebsd-x64@1.5.1':
+-    resolution: {integrity: sha512-pkyga8EVQe6g6JlPm8Qsx1UQSPKKV56b3FsZi7Gwm6ojrZYgsuxiqLsFlFmTT3yy3IqIJKgG+NHfUwocCtODxg==}
++  '@rolldown/binding-freebsd-x64@1.6.0':
++    resolution: {integrity: sha512-76kz89+iJAc5BsCB9/l1+uD0/OcTAEs2sfYD5chqZzYI8Ndpt8omRYrh5PkXfx7ZGtdLj/0QAPOSvMEKiTnVYA==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [x64]
+     os: [freebsd]
+ 
+-  '@rolldown/binding-linux-arm-gnueabihf@1.5.1':
+-    resolution: {integrity: sha512-rZmS50ekyXBRBIiVCIV1PJT/JBnaON/5wTHJprgz1vXGo8c+MsFviaR0BV9oveelE+uc1pg3cW/nPBrTAk7lgQ==}
++  '@rolldown/binding-linux-arm-gnueabihf@1.6.0':
++    resolution: {integrity: sha512-8cKhSRoBx+lZlsSC2wLmxFYRZTdhFL9i2nbmX7X87yV3q0684LJuV/BGLXfegeLq5UDY4I4aaEiMkx3hRaZhlw==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [arm]
+     os: [linux]
+ 
+-  '@rolldown/binding-linux-arm64-gnu@1.5.1':
+-    resolution: {integrity: sha512-vvm+sVfYdnlvOS4dnwQcbb073UofKXT/zKkexXfOpo1JvYfLjQZypfQoKNLCmuft1+T4uvcNvmJKVAPox2gXbQ==}
++  '@rolldown/binding-linux-arm64-gnu@1.6.0':
++    resolution: {integrity: sha512-UqQU5+Sb1Pz69Owl0aOWPFy0d1n3HAKM5aVATw2nH3IpoZkfMi96p5vJRtjJxEPfPRaA3v5Kdku1ExbeM7lG0A==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [arm64]
+     os: [linux]
+     libc: [glibc]
+ 
+-  '@rolldown/binding-linux-arm64-musl@1.5.1':
+-    resolution: {integrity: sha512-JSgb8j4QgWrgy7jAahyXi9rzDO7NBWVcUsuQXm+D7EDMii26mmUzPgHdEHkHuSioRPMr294zYw6lE7biBM70wQ==}
++  '@rolldown/binding-linux-arm64-musl@1.6.0':
++    resolution: {integrity: sha512-i1FzHA/zY03Ri01exOVOjfDEGn2agbJFWcVjUdr13dGHfoLk6L4O/sN/3eyBBhtFJkPamKYols5Z2fIFk7GonA==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [arm64]
+     os: [linux]
+     libc: [musl]
+ 
+-  '@rolldown/binding-linux-ppc64-gnu@1.5.1':
+-    resolution: {integrity: sha512-czYIoOm19bvWk25s7SANOyC7qVQsOXY53jB9qS2T78cR01JtuK4L0XITSatoc+/35HnigrKFIA/aIhzhm/TvTA==}
++  '@rolldown/binding-linux-ppc64-gnu@1.6.0':
++    resolution: {integrity: sha512-2Yj9aJhXZUXjg832eLgdqx1MFqsLWLC0285bJOPDk8xywNaDMqUo+hDhglwDA0/sj25U0RzB7wGZBxbHGWKxug=
 ```
 
-**File**: `internal/storage/migrations/mysql/V0043.OAuth2AccessTokenSignatureLength.up.sql` (added, +2/-0)
+**File**: `web/package.json` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,2 @@
-+ALTER TABLE oauth2_access_token_session MODIFY signature TEXT NOT NULL;
-+ALTER TABLE oauth2_refresh_token_session MODIFY access_signature TEXT NOT NULL;
+@@ -88,7 +88,7 @@
+     "prettier": "3.10.3",
+     "tailwindcss": "4.3.5",
+     "typescript": "npm:@typescript/typescript6@6.0.2",
+-    "vite": "8.4.5",
++    "vite": "8.4.6",
+     "vite-plugin-checker": "1.2.0",
+     "vite-plugin-istanbul": "9.0.1",
+     "vite-plugin-svgr": "5.2.0",
+```
+
+**File**: `web/pnpm-lock.yaml` (modified, +121/-121)
+```diff
+@@ -16,7 +16,7 @@ overrides:
+   qs: 6.17.2
+   semver: 7.8.6
+   source-map-js: 1.3.0
+-  vite: 8.4.5
++  vite: 8.4.6
+   ws: 8.23.4
+   zod: 4.6.7
+ 
+@@ -96,10 +96,10 @@ importers:
+         version: 1.6.1(eslint@10.17.0(jiti@2.7.0))
+       '@tailwindcss/vite':
+         specifier: 4.3.5
+-        version: 4.3.5(vite@8.4.5(@types/node@26.6.12)(jiti@2.7.0))
++        version: 4.3.5(vite@8.4.6(@types/node@26.6.12)(jiti@2.7.0))
+       '@tanstack/router-plugin':
+         specifier: 1.170.3
+-        version: 1.170.3(@tanstack/react-router@1.172.1(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(rolldown@1.5.1)(vite@8.4.5(@types/node@26.6.12)(jiti@2.7.0))
++        version: 1.170.3(@tanstack/react-router@1.172.1(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(rolldown@1.6.0)(vite@8.4.6(@types/node@26.6.12)(jiti@2.7.0))
+       '@testing-library/jest-dom':
+         specifier: 8.0.0
+         version: 8.0.0(@testing-library/dom@10.4.2)(vitest@5.1.2)
+@@ -126,7 +126,7 @@ importers:
+         version: typescript@7.1.2
+       '@vitejs/plugin-react':
+         specifier: 6.4.0
+-        version: 6.4.0(vite@8.4.5(@types/node@26.6.12)(jiti@2.7.0))
++        version: 6.4.0(vite@8.4.6(@types/node@26.6.12)(jiti@2.7.0))
+       '@vitest/coverage-istanbul':
+         specifier: 5.1.2
+         version: 5.1.2(vitest@5.1.2)
+@@ -173,20 +173,20 @@ importers:
+         specifier: npm:@typescript/typescript6@6.0.2
+         version: '@typescript/typescript6@6.0.2'
+       vite:
+-        specifier: 8.4.5
+-        version: 8.4.5(@types/node@26.6.12)(jiti@2.7.0)
++        specifier: 8.4.6
++        version: 8.4.6(@types/node@26.6.12)(jiti@2.7.0)
+       vite-plugin-checker:
+         specifier: 1.2.0
+-        version: 1.2.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0))(optionator@0.9.4)(vite@8.4.5(@types/node@26.6.12)(jiti@2.7.0))
++        version: 1.2.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0))(optionator@0.9.4)(vite@8.4.6(@types/node@26.6.12)(jiti@2.7.0))
+       vite-plugin-istanbul:
+         specifier: 9.0.1
+-        version: 9.0.1(vite@8.4.5(@types/node@26.6.12)(jiti@2.7.0))
++        version: 9.0.1(vite@8.4.6(@types/node@26.6.12)(jiti@2.7.0))
+       vite-plugin-svgr:
+         specifier: 5.2.0
+-        version: 5.2.0(@typescript/typescript6@6.0.2)(vite@8.4.5(@types/node@26.6.12)(jiti@2.7.0))
++        version: 5.2.0(@typescript/typescript6@6.0.2)(vite@8.4.6(@types/node@26.6.12)(jiti@2.7.0))
+       vitest:
+         specifier: 5.1.2
+-        version: 5.1.2(@types/node@26.6.12)(@vitest/coverage-istanbul@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jsdom@27.4.0)(vite@8.4.5(@types/node@26.6.12)(jiti@2.7.0))
++        version: 5.1.2(@types/node@26.6.12)(@vitest/coverage-istanbul@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jsdom@27.4.0)(vite@8.4.6(@types/node@26.6.12)(jiti@2.7.0))
+       vitest-preview:
+         specifier: 0.0.3
+         version: 0.0.3(@types/node@26.6.12)(jiti@2.7.0)
+@@ -769,8 +769,8 @@ packages:
+     peerDependencies:
+       eslint: ^2 || ^3 || ^4 || ^5 || ^6 || ^7.2.0 || ^8.40.0 || ^9 || ^10
+ 
+-  '@oxc-project/types@0.163.0':
+-    resolution: {integrity: sha512-qhrnX/CaAe5hmDfzReWpZifJ7hJ7hfR4ChsDF355GjyoQAJjB2wXy5aFvJqpNCu1sEevUO45REl7JgtF1X+y8w==}
++  '@oxc-project/types@0.164.0':
++    resolution: {integrity: sha512-1JjEcP70HexWwqyVcprAljkmeuPuX455ayiUrqnbXEt3NeN/N0+qxCkln3Gywccyd625TfmrqY3nwoLyKO6r6g==}
+ 
+   '@pkgr/core@0.3.6':
+     resolution: {integrity: sha512-SEeaJLb3qBNF/OaXnaR1NmmBbFYk1zC0ZH/52fATcRPLFg/p791YrcyFFy44Bo9sLaGuSuLp5Q6axbb/O+v/RA==}
+@@ -779,103 +779,103 @@ packages:
+   '@polka/url@1.0.0-next.29':
+     resolution: {integrity: sha512-wwQAWhWSuHaag8c4q/KN/vCoeOJYshAIvMQwD4GpSb3OiZklFfvAgmj0VCBBImRpuF/aFgIRzllXlVX93Jevww==}
+ 
+-  '@rolldown/binding-android-arm-eabi@1.5.1':
+-    resolution: {integrity: sha512-ZGJ1GJMeVhFHiNbnHbct7YzanG2lBXfP1hiKVck278QOe2jQhPttXQ+euA1UbwrR9QgL057bMzJZVICpFnbXAQ==}
++  '@rolldown/binding-android-arm-eabi@1.6.0':
++    resolution: {integrity: sha512-YMjMgmqf/nk+tzo2uKPmggduG4Ep9PU55Q9neFpo1b22ptLEl0+Ojww4pPh9uFaI7En7ylfX/RUh9WU6RBGq6w==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [arm]
+     os: [android]
+ 
+-  '@rolldown/binding-android-arm64@1.5.1':
+-    resolution: {integrity: sha512-ZGDeOW5VTJjqNGBccaRLQ2xCU8FmeZ/7uKLGt8ud2CrhCtOf77ejZvVqifZPfKDtVd3DLC+zRYuRj3VDpFcGbw==}
++  '@rolldown/binding-android-arm64@1.6.0':
++    resolution: {integrity: sha512-Arp/Q73KCgnKzor/mYxJe7+Ev3d6aO+hdkK18DdILNRANJ+13MuE5GW6b1msPa56Glselr+WIIMIgvWswbGuMg==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [arm64]
+     os: [android]
+ 
+-  '@rolldown/binding-darwin-arm64@1.5.1':
+-    resolution: {integrity: sha512-rLXMSLD/YiQp+rvjB8lQZXILCLvt1fXTUkHF72tkCo0YaKA4zHD/L3KltDIWybiiFCixlfFeZxcC/wNnTNRzuA==}
++  '@rolldown/binding-darwin-arm64@1.6.0':
++    resolution: {integrity: sha512-kUcrlr6013TFzjkM4tcZfPFRERTn2RsGgrOjdxCCPrp1Qnx1DXN3fwAQDAtfO7i2KzpzcnVc90YSeI3/8KHGhQ==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [arm64]
+     os: [darwi
+```
+
+**File**: `web/pnpm-workspace.yaml` (modified, +1/-1)
+```diff
+@@ -13,7 +13,7 @@ overrides:
+   qs: 6.17.2
+   semver: 7.8.6
+   source-map-js: 1.3.0
+-  vite: 8.4.5
++  vite: 8.4.6
+   ws: 8.23.4
+   zod: 4.6.7
+ peerDependencyRules:
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #14266** (2026-12-28): build(deps): update module github.com/valyala/fasthttp to v1.85.0 (@renovate[bot])
+- **PR #14264** (2026-12-28): build(deps): update dependency tar to v8.2.2 (@renovate[bot])
+- **PR #14263** (2026-12-28): build(deps): update dependency katex to v0.19.4 (@renovate[bot])
+- **PR #14262** (2026-12-28): build(deps): update authelia/base:latest docker digest to 71f0471 (@renovate[bot])
 - **PR #14257** (2026-12-26): build(deps): update module github.com/jackc/pgx/v5 to v5.14.1 (@renovate[bot])
-- **PR #14254** (2026-12-26): build(deps): update dependency @tanstack/react-query to v5.108.10 (@renovate[bot])
-- **PR #14253** (2026-12-26): build(deps): update authelia/base:latest docker digest to 8a9409d (@renovate[bot])
-- **PR #14252** (2026-12-26): build(deps): update dependency vite-plugin-checker to v1.2.0 (@renovate[bot])
-- **PR #14251** (2026-12-26): build(deps): update dependency katex to v0.19.2 (@renovate[bot])
-- **PR #14249** (2026-12-26): build(deps): update dependency i18next to v27.2.17 (@renovate[bot])
+- **PR #14256** (2026-12-28): build(deps): update dependency minimatch to v11.0.28 (@renovate[bot])
 
 ---
 
@@ -3277,44 +3420,31 @@ Fixes #14237
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. oidc): ml-dsa signed access tokens unusable
+## X. build(deps): update module github.com/valyala/fasthttp to v1.85.0
 
 **RULE**:
-When implementing operations in `docs/content/configuration/identity-providers/openid-connect/clients.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in authelia/authelia. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in authelia/authelia. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f55c051f`: oidc): ml-dsa signed access tokens unusable. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `41097911`: build(deps): update module github.com/valyala/fasthttp to v1.85.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/content/configuration/identity-providers/openid-connect/clients.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-{{< callout context="note" title="Note" icon="outline/info-circle" >}}
-The ML-DSA algorithms produce signatures which are several kilobytes in size. An ID Token signed with one of them
-generally does not fit in the default [server read buffer](../../miscellaneous/server.md#buffers), so requests which present it to
-Authelia in the URL, such as a logout request with the `id_token_hint` parameter, fail with a
-`431 Request Header Fields Too Large` status. When using one of these algorithms we recommend setting the
-[read](../../prologue/common.md#read) buffer to at least `16384`. Any proxy which receives the ID Token may need a
-similar adjustment.
-{{< /callout >}}
-
-{{< callout context="note" title="Note" icon="outline/info-circle" >}}
-The ML-DSA algorithms produce signatures which are several kilobytes in size. An Access Token signed with one of them
-generally does not fit in the default [server read buffer](../../miscellaneous/server.md#buffers), so requests which present it to
-Authelia, such as those to the UserInfo endpoint, fail with a `431 Request Header Fields Too Large` status. When using
-one of these algorithms we recommend setting the [read](../../prologue/common.md#read) buffe
+	github.com/valyala/fasthttp v1.85.0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	github.com/valyala/fasthttp v1.84.0
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f55c051f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `41097911` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

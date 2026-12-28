@@ -4,24 +4,24 @@
 {
   "source_repository": "jellyfin/Swiftfin",
   "source_url": "https://github.com/jellyfin/Swiftfin",
-  "source_version": "a127a7d8",
+  "source_version": "5932ae69",
   "license": "MPL-2.0",
-  "timestamp": "2026-12-25T18:49:08.573Z",
+  "timestamp": "2026-12-28T18:45:55.285Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-jellyfin-swiftfin",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [jellyfin/Swiftfin](https://github.com/jellyfin/Swiftfin) (Revision: `a127a7d8`).  
-> **License**: MPL-2.0 | **Timestamp**: `2026-12-25T18:49:08.573Z`  
+> **Provenance**: Harvested from [jellyfin/Swiftfin](https://github.com/jellyfin/Swiftfin) (Revision: `5932ae69`).  
+> **License**: MPL-2.0 | **Timestamp**: `2026-12-28T18:45:55.285Z`  
 > **Learning ID**: `learn-github-jellyfin-swiftfin`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
 - **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence)
-- **Confidence Rating**: 64%
+- **Confidence Rating**: 62%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from jellyfin/Swiftfin:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/jellyfin/Swiftfin](https://github.com/jellyfin/Swiftfin))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T18:49:07.059Z  
+> **Harvest Timestamp**: 2026-12-28T18:45:53.709Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Native Jellyfin Client for iOS and tvOS 
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 4355 stars
+- **Stars / Engagement**: 4359 stars
 
 ---
 
@@ -510,6 +510,7 @@ struct PlaybackTimeline {
 
         let id = UUID()
         let target: Duration
+        let isJump: Bool
     }
 
     private(set) var observed: Duration = .zero
@@ -524,11 +525,11 @@ struct PlaybackTimeline {
         observed = max(.zero, position)
     }
 
-    mutating func requestSeek(to position: Duration, duration: Duration?) {
+    mutating func requestSeek(to position: Duration, duration: Duration?, isJump: Bool) {
         let target = max(.zero, duration.map { min(position, $0) } ?? position)
         guard target != displayed else { return }
 
-        pending = Seek(target: target)
+        pending = Seek(target: target, isJump: isJump)
     }
 
     mutating func beginSeek() -> Seek? {
@@ -584,7 +585,7 @@ struct VideoPlaybackState: Equatable, Sendable {
 
 ```
 
-### Core Architecture Module: `Shared/Objects/MediaPlayerManager/Supplements/Components/MediaPlayerQueue.swift`
+### Core Architecture Module: `Shared/Objects/MediaPlayerManager/Supplements/Components/IndexedMediaPlayerQueue.swift`
 ```
 //
 // Swiftfin is subject to the terms of the Mozilla Public
@@ -594,49 +595,57 @@ struct VideoPlaybackState: Equatable, Sendable {
 // Copyright (c) 2026 Jellyfin & Jellyfin Contributors
 //
 
-enum MediaPlayerQueueState {
-
-    case initial
-    case loading
-    case content
-    case error
-}
-
 @MainActor
-protocol MediaPlayerQueue: AnyObject, Observable, MediaSessionObserver {
+protocol IndexedMediaPlayerQueue: MediaPlayerQueue {
 
-    var state: MediaPlayerQueueState { get }
-    var items: [ItemEntry] { get }
-    var currentEntryID: ItemEntry.ID? { get }
-
-    var hasNextItem: Bool { get }
-    var hasPreviousItem: Bool { get }
-
-    var nextItem: PlaybackIntent? { get }
-    var previousItem: PlaybackIntent? { get }
-
-    func resolve(_ intent: PlaybackIntent, userSession: UserSession) async throws -> PlaybackIntent
-    func next() async throws -> PlaybackIntent?
-    func refresh()
-    func select(_ entry: ItemEntry)
+    var currentIndex: Int? { get }
+    var mediaSession: MediaSession? { get }
 }
 
-extension MediaPlayerQueue {
+extension IndexedMediaPlayerQueue {
 
-    func resolve(_ intent: PlaybackIntent, userSession: UserSession) async throws -> PlaybackIntent {
-        intent
+    var currentEntryID: ItemEntry.ID? {
+        currentIndex.map { items[$0].id }
     }
 
-    func next() async throws -> PlaybackIntent? {
-        nextItem
+    private var nextEntry: ItemEntry? {
+        currentIndex.flatMap { items[safe: $0 + 1] }
+    }
+
+    private var previousEntry: ItemEntry? {
+        currentIndex.flatMap { items[safe: $0 - 1] }
     }
 
     var hasNextItem: Bool {
-        nextItem != nil
+        nextEntry != nil
     }
 
     var hasPreviousItem: Bool {
-        previousItem != nil
+        previousEntry != nil
+    }
+
+    var nextItem: PlaybackIntent? {
+        nextEntry.map(makeIntent(for:))
+    }
+
+    var previousItem: PlaybackIntent? {
+        previousEntry.map(makeIntent(for:))
+    }
+
+    func select(_ entry: ItemEntry) {
+        guard items.contains(entry) else { return }
+
+        mediaSession?.playNewItem(intent: makeIntent(for: entry))
+    }
+
+    private func makeIntent(for entry: ItemEntry) -> PlaybackIntent {
+        var configuration = MediaPlaybackConfiguration()
+        configuration.startSeconds = .zero
+        if let mediaSession {
+            configuration.requestedBitrate = mediaSession.playbackBitrate
+        }
+
+        return PlaybackIntent(item: entry.snapshot, configuration: configuration, queue: self)
     }
 }
 
@@ -669,35 +678,35 @@ extension MediaPlayerQueue {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a127a7d8` (2026-12-24)
-**Commit Message**: Translated using Weblate (English (United Kingdom))
+### Incident Patch 1: `5932ae69` (2026-12-26)
+**Commit Message**: Translated using Weblate (Arabic)
 
-Currently translated at 2.7% (29 of 1049 strings)
+Currently translated at 100.0% (1049 of 1049 strings)
 
 Translation: Swiftfin/Swiftfin
-Translate-URL: https://translate.jellyfin.org/projects/swiftfin/swiftfin/en_GB/
+Translate-URL: https://translate.jellyfin.org/projects/swiftfin/swiftfin/ar/
 
 
 
 ---
 
-### Incident Patch 2: `5e19b8a0` (2026-12-24)
-**Commit Message**: Translated using Weblate (English (United Kingdom))
+### Incident Patch 2: `02f744ed` (2026-12-27)
+**Commit Message**: Translated using Weblate (Chinese (Traditional Han script))
 
-Currently translated at 2.7% (29 of 1049 strings)
+Currently translated at 17.5% (184 of 1049 strings)
 
 Translation: Swiftfin/Swiftfin
-Translate-URL: https://translate.jellyfin.org/projects/swiftfin/swiftfin/en_GB/
+Translate-URL: https://translate.jellyfin.org/projects/swiftfin/swiftfin/zh_Hant/
 
 
 
 #### Recent Merged Pull Requests:
+- **PR #2557** (2026-12-27): Don't register commands, tvOS performance, glass (@LePips)
+- **PR #2554** (closed): Let viewers choose which ratings to show on the item page (@Lemelson)
+- **PR #2553** (closed): feat: Add audio-only playback mode to video player (@sprsquish)
 - **PR #2549** (2026-12-23): Always play Live TV at normal speed (@gxlactuss)
 - **PR #2548** (2026-12-22): Observable migration (@LePips)
 - **PR #2547** (closed): Add Jellyfin web tab (@djmango)
-- **PR #2546** (closed): Add offline downloads (@djmango)
-- **PR #2545** (closed): Adapt browsing and player to folded screens (@djmango)
-- **PR #2541** (2026-12-21): Toolbar Profile Image Content Margins (@LePips)
 
 ---
 

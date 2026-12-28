@@ -22412,3 +22412,7 @@
 | `CYCLE-20261228-HUI9` | `2026-12-28T18:12:57.393Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16299` | Yes (`ce7a8a64...`) |
 | `CYCLE-20261228-HWWY` | `2026-12-28T18:13:00.514Z` | `risingwavelabs/risingwave` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16300` | Yes (`d7bff9ea...`) |
 | `CYCLE-20261228-6CPB` | `2026-12-28T18:32:00.719Z` | `FujiwaraChoki/supoclip` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16301` | Yes (`cf0a0c05...`) |
+| `CYCLE-20261228-O4Q6` | `2026-12-28T18:45:50.190Z` | `watchexec/watchexec` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16302` | Yes (`37233d08...`) |
+| `CYCLE-20261228-O8BG` | `2026-12-28T18:45:54.844Z` | `jellyfin/Swiftfin` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md` | Yes (`d5971fa5...`) |
+| `CYCLE-20261228-ODPY` | `2026-12-28T18:46:01.846Z` | `authelia/authelia` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16303` | Yes (`3358adee...`) |
+| `CYCLE-2026-12-28-PROJ-EVOLVE` | `2026-12-28T18:46:43.333Z` | `jellyfin-swiftfin` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-FFE7C43D` [Domain D] | Yes (`98194eba...`) |

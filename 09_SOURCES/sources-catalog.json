@@ -2823,10 +2823,10 @@
     "repository": "watchexec/watchexec",
     "platform": "github",
     "sourceUrl": "https://github.com/watchexec/watchexec",
-    "sourceVersion": "cb832a5b",
+    "sourceVersion": "a0582801",
     "license": "Apache-2.0",
-    "contentHash": "969eb278be07a8c115731c5422956d73882b8a114e9014fd23114de9eb870915",
-    "lastHarvestedAt": "2026-12-25T20:17:51.869Z",
+    "contentHash": "37233d085b1bde661779d9c058d9f9de81a57d30b96a1b317e854ddf0f522c7a",
+    "lastHarvestedAt": "2026-12-28T18:45:50.199Z",
     "learningId": "learn-github-watchexec-watchexec"
   },
   "streetwriters-notesnook": {
@@ -8333,10 +8333,10 @@
     "repository": "jellyfin/Swiftfin",
     "platform": "github",
     "sourceUrl": "https://github.com/jellyfin/Swiftfin",
-    "sourceVersion": "a127a7d8",
+    "sourceVersion": "5932ae69",
     "license": "MPL-2.0",
-    "contentHash": "e544b4e1e07f7187d3409dc836d074f49f5196604189880b71016da37b4d2721",
-    "lastHarvestedAt": "2026-12-25T18:49:08.160Z",
+    "contentHash": "d5971fa5ffdbb4236ddef60a01117faa2c2e607a9fed873acb0dbce83b9c19ae",
+    "lastHarvestedAt": "2026-12-28T18:45:54.851Z",
     "learningId": "learn-github-jellyfin-swiftfin"
   },
   "sergdort-moderncleanarchitectureswiftui": {
@@ -15563,10 +15563,10 @@
     "repository": "authelia/authelia",
     "platform": "github",
     "sourceUrl": "https://github.com/authelia/authelia",
-    "sourceVersion": "f55c051f",
+    "sourceVersion": "41097911",
     "license": "Apache-2.0",
-    "contentHash": "dd1b89496059f36f9355431bc5ebfae28550002a4aa650a92f9a1f8005dba1ba",
-    "lastHarvestedAt": "2026-12-27T12:41:14.203Z",
+    "contentHash": "3358adeeed007d60ed8520e568bbf444c99dd2c7d1956936796362c028ce4506",
+    "lastHarvestedAt": "2026-12-28T18:46:01.854Z",
     "learningId": "learn-github-authelia-authelia"
   },
   "hf-ista-daslab-nemochonk-nano-95b-a7b-preview-gsq-rco-gguf": {

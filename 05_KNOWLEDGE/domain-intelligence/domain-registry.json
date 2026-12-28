@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T18:32:20.565Z",
-  "total_records": 4944,
+  "last_updated": "2026-12-28T18:46:54.848Z",
+  "total_records": 4945,
   "domains": {
     "A": {
       "total": 62,
@@ -153,7 +153,7 @@
       ]
     },
     "D": {
-      "total": 1575,
+      "total": 1576,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1729,7 +1729,8 @@
         "DOM-D-E47C3100",
         "domain_intelligence-research-knowledge-intelligence-oracomputing-muse-glimmer-1-5-30b-ora-gguf-core-",
         "DOM-D-783DD740",
-        "domain_intelligence-research-knowledge-intelligence-hf-oracomputing-muse-glimmer-1-5-30b-ora-gguf-le"
+        "domain_intelligence-research-knowledge-intelligence-hf-oracomputing-muse-glimmer-1-5-30b-ora-gguf-le",
+        "DOM-D-FFE7C43D"
       ]
     },
     "E": {
@@ -25420,8 +25421,8 @@
       "title": "Technical Construction Intelligence: jellyfin/Swiftfin Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-jellyfin-swiftfin-technical-construction-intelligence-jellyfin-swiftfin-core-inv.md",
       "repository": "jellyfin/Swiftfin",
-      "content_hash": "2945ca172b883f6e110e7bc114e6cd7e49ffeb9974d5fa5137ca155f3432536f",
-      "created_at": "2026-12-25T18:49:08.574Z"
+      "content_hash": "2138ffe0aebc08c8b6795d876b02c8a079e848dbe177eb47a010f20b216de519",
+      "created_at": "2026-12-28T18:45:55.286Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-microsoft-florence-2-base-learnings-core-inva": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-microsoft-florence-2-base-learnings-core-inva",
@@ -25438,8 +25439,8 @@
       "title": "Technical Construction Intelligence: jellyfin-swiftfin-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-jellyfin-swiftfin-learnings-technical-construction-intelligence-jellyfin-swiftfi.md",
       "repository": "jellyfin-swiftfin-learnings",
-      "content_hash": "eef818f83be6fd4475995b521ec16c6af87b8c8f204b837d7b82163b61641359",
-      "created_at": "2026-12-25T18:49:58.433Z"
+      "content_hash": "38a6b229129cc420de61e4ae6098abf7695c4e4486aa289c010a4747cb23cf87",
+      "created_at": "2026-12-28T18:46:45.449Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ataraxy-labs-sem-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ataraxy-labs-sem-core-invariants",
@@ -40467,8 +40468,8 @@
       "title": "Architecture Intelligence: watchexec/watchexec Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-watchexec-watchexec-architecture-intelligence-watchexec-watchexec-core-invariant.md",
       "repository": "watchexec/watchexec",
-      "content_hash": "2017d6b90f945aa5d32b22a6f3f8ba81b2e86998326b31e74f2d5d5f4c436e53",
-      "created_at": "2026-12-25T20:17:52.672Z"
+      "content_hash": "355171c8aa5f790deea0a5044a5e6b74738d12acf3e95fbe355d5d9ceff80fdb",
+      "created_at": "2026-12-28T18:45:51.166Z"
     },
     "domain_intelligence-architecture-intelligence-watchexec-watchexec-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-watchexec-watchexec-learnings-core-invariants",
@@ -40476,8 +40477,8 @@
       "title": "Architecture Intelligence: watchexec-watchexec-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-watchexec-watchexec-learnings-architecture-intelligence-watchexec-watchexec-lear.md",
       "repository": "watchexec-watchexec-learnings",
-      "content_hash": "1cef2b27d3e0ef701fc873b4e5dc8dda9ba2106777621742ac3c20059f7e29b3",
-      "created_at": "2026-12-25T20:18:07.749Z"
+      "content_hash": "b1ba9620df2104301e0672c9fe986bb40e1e61d91dde6677245fdb1075424800",
+      "created_at": "2026-12-28T18:46:07.868Z"
     },
     "domain_intelligence-content-information-intelligence-fabio-rovai-open-ontologies-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-fabio-rovai-open-ontologies-core-invariants",
@@ -89088,8 +89089,8 @@
       "title": "Content & Information Intelligence: authelia/authelia Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-authelia-authelia-content-information-intelligence-authelia-authelia-core-invari.md",
       "repository": "authelia/authelia",
-      "content_hash": "2edd787b42b5efdf4698c00415ab5d271588e2f679ac8604334a0ae32854286d",
-      "created_at": "2026-12-27T12:41:15.173Z"
+      "content_hash": "d40784a754b74d399b0661511ce73b573f7e57c0b462766992f53b5a3d35fea2",
+      "created_at": "2026-12-28T18:46:02.782Z"
     },
     "domain_intelligence-content-information-intelligence-authelia-authelia-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-authelia-authelia-learnings-core-invariants",
@@ -89097,8 +89098,8 @@
       "title": "Content & Information Intelligence: authelia-authelia-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-authelia-authelia-learnings-content-information-intelligence-authelia-authelia-l.md",
       "repository": "authelia-authelia-learnings",
-      "content_hash": "73e9a96902c069853832234e69dc7f266b8136fc0679354ff9c1ff365f78b723",
-      "created_at": "2026-12-27T12:41:28.929Z"
+      "content_hash": "d83de6557e68b621b9975ecb357c263984d107fe3f93c88fc0812a67454c3a05",
+      "created_at": "2026-12-28T18:46:54.848Z"
     },
     "domain_intelligence-design-intelligence-nomic-ai-nomic-embed-text-v1-5-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-nomic-ai-nomic-embed-text-v1-5-core-invariants",
@@ -89989,6 +89990,48 @@
       "repository": "fujiwarachoki-supoclip-learnings",
       "content_hash": "02b6bac3c9479e729d6db0ba8d6c714ad4e77cdf66349a354bd29bb8037b22c6",
       "created_at": "2026-12-28T18:32:15.123Z"
+    },
+    "DOM-D-FFE7C43D": {
+      "record_id": "DOM-D-FFE7C43D",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): jellyfin/Swiftfin",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md`  \n> **Source**: github ([https://github.com/jellyfin/Swiftfin](https://github.com/jellyfin/Swiftfin))  \n> **Source Version**: `5932ae69`  \n> **License**: MPL-2.0  \n> **Synthesized By**: zero-clone-structural-synt",
+      "content_hash": "98194eba67cf4368e6efc0f5b169ef42972493b2c8503f0fb5ba028affb0a8db",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md`  \n> **Source**: github ([https://github.com/jellyfin -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md`  \n> **Source**: github ([https://github.com/jellyfin",
+      "provenance": {
+        "source_uri": "project://jellyfin-swiftfin/jellyfin-swiftfin-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-28T18:46:08.699Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (jellyfin-swiftfin)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of jellyfin-swiftfin"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-28T18:46:43.253Z"
     }
   }
 }

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-25T20:18:07.182Z",
+  "timestamp": "2026-12-28T18:46:07.234Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-watchexec-watchexec-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [watchexec-watchexec-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-25T20:18:07.182Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-28T18:46:07.234Z`  
 > **Learning ID**: `LEARN-EVO-watchexec-watchexec-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/watchexec-watchexec-learnings.md`  
 > **Source**: github ([https://github.com/watchexec/watchexec](https://github.com/watchexec/watchexec))  
-> **Source Version**: `cb832a5b`  
+> **Source Version**: `a0582801`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T20:17:49.880Z  
+> **Timestamp**: 2026-12-28T18:45:47.900Z  
 > **Learning ID**: `learn-github-watchexec-watchexec`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/watchexec-watchexec-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/watchexec/watchexec](https://github.com/watchexec/watchexec))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T20:17:49.710Z  
+> **Harvest Timestamp**: 2026-12-28T18:45:47.717Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Executes commands in response to file modifications
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7437 stars
+- **Stars / Engagement**: 7438 stars
 
 ---
 
@@ -70,12 +70,16 @@ use std::{
 	path::PathBuf,
 	process::ExitCode,
 	sync::{Arc, Mutex, OnceLock},
+	time::Duration,
 };
+
+use tokio::{sync::watch, time::timeout};
+use tracing::{debug, error};
 
 use watchexec::Watchexec;
 use watchexec_events::{
 	filekind::{CreateKind, FileEventKind},
-	Event, Source, Tag,
+	Event, Priority, Source, Tag,
 };
 
 use miette::{IntoDiagnostic, Result};
@@ -103,6 +107,7 @@ pub async fn new(args: &Args) -> Result<State> {
 		exit_code: Mutex::new(ExitCode::SUCCESS),
 		watchexec: OnceLock::new(),
 		initial_paths: Mutex::new(None),
+		rerun_timer: RerunTimer::new(args.events.rerun_after.map(|span| span.0)),
 	}))
 }
 
@@ -115,6 +120,52 @@ pub struct InnerState {
 	/// Used to send synthetic events (e.g., to trigger immediate quit on error).
 	pub watchexec: OnceLock<Arc<Watchexec>>,
 	pub initial_paths: Mutex<Option<Vec<PathBuf>>>,
+	pub rerun_timer: RerunTimer,
+}
+
+/// The timer for `--rerun-after`.
+#[derive(Debug)]
+pub struct RerunTimer {
+	after: Option<Duration>,
+	cancel: watch::Sender<()>,
+}
+
+impl RerunTimer {
+	fn new(after: Option<Duration>) -> Self {
+		Self {
+			after,
+			cancel: watch::Sender::new(()),
+		}
+	}
+
+	/// Stop the timer, as the command is about to run or has just started.
+	pub fn cancel(&self) {
+		self.cancel.send_replace(());
+	}
+
+	/// Start the timer over, and ask for a run each time it elapses until it is cancelled.
+	///
+	/// A run cancels the timer, so this only asks more than once if the request was ignored, such as
+	/// when paused.
+	pub async fn start(&self, watchexec: &Watchexec) {
+		let Some(after) = self.after else {
+			return;
+		};
+
+		self.cancel();
+		let mut cancelled = self.cancel.subscribe();
+		while timeout(after, cancelled.changed()).await.is_err() {
+			debug!(?after, "command hasn't run for a while, asking for a run");
+			let event = Event {
+				tags: vec![Tag::Source(Source::Time)],
+				metadata: Default::default(),
+			};
+			if let Err(err) = watchexec.send_event(event, Priority::Urgent).await {
+				error!("failed to send timer event: {err}");
+				return;
+			}
+		}
+	}
 }
 
 impl InnerState {
@@ -155,6 +206,7 @@ mod initial_event_tests {
 			exit_code: Mutex::new(ExitCode::SUCCESS),
 			watchexec: OnceLock::new(),
 			initial_paths: Mutex::new(paths),
+			rerun_timer: RerunTimer::new(None),
 		}
 	}
 
@@ -525,6 +577,9 @@ impl CommandState {
 
 		#[cfg(test)]
 		let child = super::TestChild::new(command)?;
+
+		#[cfg(all(target_os = "macos", not(test)))]
+		crate::fork::prepare();
 
 		#[cfg(not(test))]
 		let child = match spawner.get() {
@@ -1186,337 +1241,512 @@ impl GitInfo {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cb832a5b` (2026-12-25)
-**Commit Message**: docs(cli): show how to filter directory events (#1189)
+### Incident Patch 1: `e0a6bfe4` (2026-12-28)
+**Commit Message**: fix(lib): keep filesystem events which arrive in large bursts
 
-**File**: `crates/cli/src/args/filtering.rs` (modified, +6/-1)
+Events were dropped, with only a debug message, whenever they arrived faster
+than the worker could take them. After creating 3000 .txt files and then one .rs
+file, `watchexec -e rs` often didn't run.
+
+Keep the events which don't fit in the callback channel in an overflow. It
+holds the latest event of each kind for each path, so its size is limited by
+how many paths change and not by how often they do. When the main event channel
+is full, wait for room instead of dropping the event.
+
+Assisted-by: Claude Opus 5.6
+
+**File**: `crates/lib/CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -302,10 +302,15 @@ pub struct FilteringArgs {
- 	///
- 	///   'all(.tags[] | select(.kind == "path"); .absolute | test("[.]test[.]js$")) | not'
- 	///
--	/// Pass any event that creates a file:
-+	/// Pass events that create a file or directory:
- 	///
- 	///   'any(.tags[] | select(.kind == "fs"); .simple == "create")'
- 	///
-+	/// Filter out events whose paths are all known directories. This accepts events without
-+	/// paths and events with an unknown file type, such as some removals.
-+	///
-+	///   '[.tags[] | select(.kind == "path")] | (length == 0 or any(.[]; .filetype != "dir"))'
-+	///
- 	/// Pass events that touch executable files:
- 	///
- 	///   'any(.tags[] | select(.kind == "path" && .filetype == "file"); .absolute | metadata | .executable)'
+@@ -2,6 +2,7 @@
+ 
+ ## Next (YYYY-MM-DD)
+ - Fix: use far less CPU when many files are created or removed, or in a rescan, where directories are watched separately.
++- Fix: keep filesystem events which arrive faster than they can be handled, instead of dropping them.
+ ## v8.5.1 (2026-12-28)
+ - Fix: ignore path events without a file event kind when reporting environment variables.
+ - Fix: keep the `FSEvents` watcher when the pathset changes, preserving pending events on roots which stay watched ([#1185](https://github.com/watchexec/watchexec/issues/1185))
 ```
 
-**File**: `doc/watchexec.1` (modified, +5/-1)
+**File**: `crates/lib/src/config.rs` (modified, +2/-1)
 ```diff
-@@ -451,10 +451,14 @@ Regexp ignore filter on paths:
- 
- \*(Aqall(.tags[] | select(.kind == "path"); .absolute | test("[.]test[.]js$")) | not\*(Aq
- 
--Pass any event that creates a file:
-+Pass events that create a file or directory:
- 
- \*(Aqany(.tags[] | select(.kind == "fs"); .simple == "create")\*(Aq
- 
-+Filter out events whose paths are all known directories. This accepts events without paths and events with an unknown file type, such as some removals.
-+
-+\*(Aq[.tags[] | select(.kind == "path")] | (length == 0 or any(.[]; .filetype != "dir"))\*(Aq
-+
- Pass events that touch executable files:
- 
- \*(Aqany(.tags[] | select(.kind == "path" && .filetype == "file"); .absolute | metadata | .executable)\*(Aq
+@@ -170,7 +170,8 @@ pub struct Config {
+ 	/// The buffer size of the channel which carries events.
+ 	///
+ 	/// The default (4096) is usually fine. If you expect a much larger throughput of events,
+-	/// adjusting this value may help.
++	/// adjusting this value may help. Filesystem events which don't fit are kept until there's
++	/// room, but repeated events of the same kind for the same path may be merged.
+ 	///
+ 	/// This is unchangeable at runtime and must be set before Watchexec instantiation.
+ 	pub event_channel_size: usize,
 ```
 
-**File**: `doc/watchexec.1.md` (modified, +8/-1)
+**File**: `crates/lib/src/sources/fs.rs` (modified, +152/-47)
 ```diff
-@@ -729,10 +729,17 @@ Watch lib and src directories for changes, rebuilding each time:
-     \'all(.tags\[\] \| select(.kind == \"path\"); .absolute \|
-     test(\"\[.\]test\[.\]js\$\")) \| not\'
+@@ -20,13 +20,13 @@ mod backend;
+ mod recursor;
  
--    Pass any event that creates a file:
-+    Pass events that create a file or directory:
+ use std::{
+-	collections::{HashMap, HashSet, VecDeque},
++	collections::{BTreeMap, HashMap, HashSet, VecDeque},
+ 	fs::metadata,
+ 	mem::take,
+ 	path::PathBuf,
+ 	sync::{
+ 		atomic::{AtomicU64, Ordering},
+-		Arc, Mutex,
++		Arc, Mutex, MutexGuard,
+ 	},
+ 	time::Duration,
+ };
+@@ -175,18 +175,66 @@ struct OrdinaryMessage {
+ 	event: notify::Event,
+ }
  
-     \'any(.tags\[\] \| select(.kind == \"fs\"); .simple == \"create\")\'
- 
-+    Filter out events whose paths are all known directories. This
-+    accepts events without paths and events with an unknown file type,
-+    such as some removals.
++/// The events which arrive while the ordinary channel is full.
++///
++/// Only the latest event of each kind is kept for each set of paths, so the size is limited by how
++/// many paths change and not by how often they do.
++#[derive(Default)]
++struct Overflow {
++	next: u64,
++	messages: BTreeMap<u64, OrdinaryMessage>,
++	latest: HashMap<(EventKind, Vec<PathBuf>), u64>,
++}
 +
-+    \'\[.tags\[\] \| select(.kind == \"path\")\] \| (length == 0 or
-+    any(.\[\]; .filetype != \"dir\"))\'
++impl Overflow {
++	fn is_empty(&self) -> bool {
++		self.messages.is_empty()
++	}
 +
-     Pass events that touch executable files:
++	fn push(&mut self, message: OrdinaryMessage) {
++		let key = (message.event.kind, message.event.paths.clone());
++		if let Some(superseded) = self.latest.insert(key, self.next) {
++			self.messages.remove(&superseded);
++		}
++		self.messages.insert(self.next, message);
++		self.next += 1;
++	}
++
++	fn pop(&mut self) -> Option<OrdinaryMessage> {
++		let (_, message) = self.messages.pop_first()?;
++		if self.messages.is_empty() {
++			// Also release the memory that a large burst needed.
++			*self = Self::default();
++		} else {
++			self.latest
++				.remove(&(message.event.kind, message.event.paths.clone()));
++		}
++		Some(message)
++	}
++}
++
+ #[derive(Default)]
+ struct CallbackFence {
+ 	generation: AtomicU64,
+ 	topology_enqueued: AtomicU64,
+ 	serial: Mutex<()>,
++	/// Ordinary events which didn't fit in the channel, to be handled once it's empty.
++	overflow: Mutex<Overflow>,
+ }
  
-     \'any(.tags\[\] \| select(.kind == \"path\" && .filetype ==
+ #[derive(Clone, Copy, Debug)]
+ struct PendingReady {
+ 	topology_fence: Option<u64>,
+ }
+ 
++impl CallbackFence {
++	fn overflow(&self) -> MutexGuard<'_, Overflow> {
++		self.overflow
++			.lock()
++			.unwrap_or_else(std::sync::PoisonError::into_inner)
++	}
++}
++
+ fn dispatch_callback_event(
+ 	generation: u64,
+ 	watcher: Watcher,
+@@ -233,13 +281,21 @@ fn dispatch_callback_event(
+ 				}
+ 				sequence
+ 			};
+-			match ordinary.try_send(OrdinaryMessage {
++			let message = OrdinaryMessage {
+ 				generation,
+ 				topology_sequence,
+ 				event,
+-			}) {
+-				Err(mpsc::error::TrySendError::Full(_)) => {
+-					debug!("filesystem callback event lane is full; dropping ordinary event");
++			};
++			let mut overflow = callback_fence.overflow();
++			if !overflow.is_empty() {
++				// Stay behind the events which are already there.
++				overflow.push(message);
++				return;
++			}
++			match ordinary.try_send(message) {
++				Err(mpsc::error::TrySendError::Full(message)) => {
++					debug!("filesystem callback event lane is full; using the overflow");
++					overflow.push(message);
+ 				}
+ 				Ok(()) | Err(mpsc::error::TrySendError::Closed(_)) => {}
+ 			}
+@@ -266,6 +322,8 @@ struct WorkerState {
+ 	ordinary: mpsc::Sender<OrdinaryMessage>,
+ 	callback_fence: Arc<CallbackFence>,
+ 	events: priority::Sender<Event, Priority>,
++	/// The next event to send, if the events channel was full.
++	undelivered: Option<Event>,
+ 	processed_topology: u64,
+ 	retained_generations: HashSet<u64>,
+ 	pending_ready: Option<PendingReady>,
+@@ -289,6 +347,7 @@ impl WorkerState {
+ 			ordinary,
+ 			callback_fence,
+ 			events,
++			undelivered: None,
+ 			processed_topology: 0,
+ 			retained_generations: HashSet::new(),
+ 			pending_ready: None,
+@@ -593,8 +652,9 @@ impl WorkerState {
+ 			.applied
+ 			.as_ref()
+ 			.map_or_else(Watcher::default, |applied| applied.watcher);
+-		if let Err(error) = process_event(Ok(message.event), watcher, &self.events) {
+-			errors.push_back(error);
++		match process_event(Ok(message.event), watcher, &self.events) {
++			Ok(undelivered) => self.undelivered = undelivered,
++			Err(error) => errors.push_back(error),
+ 		}
+ 	}
+ }
+@@ -762,7 +822,15 @@ async fn run_worker(
+ 			}
+ 		}
+ 
+-		if state.pending_ready.is_none() {
++		if let Some(event) = state.undelivered.take() {
++			match try_deliver(event, &state.events) {
++				Ok(None) => progressed = true,
++				Ok(undelivered) => state.undelivered = undelivered,
++				Err(error) => runtime_errors.push_back(error),
++			}
++		}
++
++		if state.pending_ready.is_none() && state.undelivered.is_none() {
+ 			if let Some(message) = pending_ordinary.take() {
+ 				if state.ordinary_ready(&message) {
+ 					state.handle_ordinary(message, &mut runtime_errors);
+@@ -772,15 +840,11 @@ async fn run_worker(
+ 				}
+ 			}
+ 			if pending_ordinary.is_none() {
+-				match ordinary_rx.try_recv() {
+-					Ok(message) => {
+-						pending_ordinary = Some(message);
+-						progressed = true;
+-					}
+-					Err(
+-						mpsc::error::TryRecvError::Empty | mpsc::error::TryRecvError::Disconnected,
+-					) => {}
+-				}
++				// Later events also go to the overflow until it's empty, so while it's locked, the
++				// channel only has events which are older than those in it.
++				let mut overflow = state.callback_fence.overflow();
++				pending_ordi
+```
+
+**File**: `crates/lib/tests/fs_worker_real.rs` (modified, +56/-1)
+```diff
+@@ -114,7 +114,17 @@ impl FsHarness {
+ 		follow_symlinks: bool,
+ 		filterer: impl Filterer + 'static,
+ 	) -> Self {
+-		let config = Arc::new(Config::default());
++		Self::start_with_config(case, paths, follow_symlinks, filterer, Config::default()).await
++	}
++
++	async fn start_with_config(
++		case: WatcherCase,
++		paths: Vec<WatchedPath>,
++		follow_symlinks: bool,
++		filterer: impl Filterer + 'static,
++		config: Config,
++	) -> Self {
++		let config = Arc::new(config);
+ 		config.file_watcher(case.watcher);
+ 		config.follow_symlinks(follow_symlinks);
+ 		config.filterer(filterer);
+@@ -680,6 +690,51 @@ async fn a_change_just_before_a_pathset_change_is_reported_for_a_root_that_stays
+ 	}
+ }
+ 
++#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++async fn a_burst_larger_than_the_event_channel_is_reported_in_full() {
++	for case in managed_watcher_cases() {
++		let temp = make_tempdir(case, "burst");
++		let mut config = Config::default();
++		config.event_channel_size = 4;
++		let mut harness = FsHarness::start_with_config(
++			case,
++			vec![WatchedPath::recursive(temp.path())],
++			true,
++			(),
++			config,
++		)
++		.await;
++
++		let files: Vec<_> = (0..500)
++			.map(|index| temp.path().join(format!("file-{index}")))
++			.collect();
++		for file in &files {
++			write_file(file, "content");
++		}
++		// Let the events pile up before any is received.
++		tokio::time::sleep(QUIET_TIMEOUT).await;
++
++		let mut missing: std::collections::HashSet<_> = files.into_iter().collect();
++		let deadline = Instant::now() + TEST_TIMEOUT;
++		while !missing.is_empty() {
++			let received = timeout(
++				deadline.saturating_duration_since(Instant::now()),
++				harness.events.recv(),
++			)
++			.await;
++			let Ok(Ok((event, _))) = received else {
++				panic!("{}: {} files weren't reported", case.name, missing.len());
++			};
++			for path in event_paths(&event) {
++				for alias in harness.aliases_for(&path) {
++					missing.remove(&alias);
++				}
++			}
++		}
++		harness.shutdown().await;
++	}
++}
++
+ #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+ async fn configured_root_is_reacquired_after_delete_and_recreate() {
+ 	for case in managed_watcher_cases() {
 ```
 
 ---
 
-### Incident Patch 2: `46a9f9ed` (2026-12-19)
-**Commit Message**: Merge main and regenerate CLI manuals for the directory filter example
+### Incident Patch 2: `153f3c60` (2026-12-28)
+**Commit Message**: fix(lib): merge the backlog of filesystem events in the worker
 
-AI assistance: OpenAI Codex.
+Merging events in the callback made it slow enough for the kernel's queue to overflow in bursts of more than about 150,000 files. The rescan after that could then keep a core busy for minutes, and the command didn't run.
 
-**File**: `.github/workflows/release-cli.yml` (modified, +5/-5)
+The callback now only sends the event to an unbounded channel, like it does for topology changes. The worker takes the events from it and merges the repeated ones.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `crates/lib/src/sources/fs.rs` (modified, +46/-66)
 ```diff
-@@ -110,7 +110,7 @@ jobs:
-             experimental: true
+@@ -26,7 +26,7 @@ use std::{
+ 	path::PathBuf,
+ 	sync::{
+ 		atomic::{AtomicU64, Ordering},
+-		Arc, Mutex, MutexGuard,
++		Arc, Mutex,
+ 	},
+ 	time::Duration,
+ };
+@@ -175,22 +175,21 @@ struct OrdinaryMessage {
+ 	event: notify::Event,
+ }
  
-           - name: mac-x86-64
--            os: macos-14
-+            os: macos-15
-             target: x86_64-apple-darwin
-             cross: false
-             experimental: false
-@@ -176,7 +176,7 @@ jobs:
- 
-       - name: Install cargo-generate-rpm
-         if: startsWith(matrix.name, 'linux-')
--        uses: taiki-e/install-action@v2.87.22
-+        uses: taiki-e/install-action@v2.90.8
-         with:
-           tool: cargo-generate-rpm
- 
-@@ -193,7 +193,7 @@ jobs:
- 
-       - name: Install cross
-         if: matrix.cross
--        uses: taiki-e/install-action@v2.87.22
-+        uses: taiki-e/install-action@v2.90.8
-         with:
-           tool: cross
- 
-@@ -262,7 +262,7 @@ jobs:
-       - uses: actions/checkout@v7
- 
-       - name: Install b3sum
--        uses: taiki-e/install-action@v2.87.22
-+        uses: taiki-e/install-action@v2.90.8
-         with:
-           tool: b3sum
- 
-@@ -291,7 +291,7 @@ jobs:
-             sha512sum $file | cut -d ' ' -f1 > "$file.sha512"
-           done
- 
--      - uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64
-+      - uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3
-         with:
-           tag_name: v${{ needs.info.outputs.cli_version }}
-           name: CLI v${{ needs.info.outputs.cli_version }}
-```
-
-**File**: `.github/workflows/release-plz.yml` (modified, +2/-2)
-```diff
-@@ -31,7 +31,7 @@ jobs:
-       - uses: Swatinem/rust-cache@v2
-       - name: Publish crates and create tags
-         id: release-plz
--        uses: release-plz/action@b8d6b54b02889ff2ae2bb82e8b57c3a8fc1683a5 # v0.5.139
-+        uses: release-plz/action@66b324fd6c72d05d2a08568492ecdd62bfb8a62b # v0.5.148
-         with:
-           command: release
-         env:
-@@ -60,7 +60,7 @@ jobs:
-       - uses: Swatinem/rust-cache@v2
-       - name: Create or update release PR
-         id: release-plz
--        uses: release-plz/action@b8d6b54b02889ff2ae2bb82e8b57c3a8fc1683a5 # v0.5.139
-+        uses: release-plz/action@66b324fd6c72d05d2a08568492ecdd62bfb8a62b # v0.5.148
-         with:
-           command: release-pr
-         env:
-```
-
-**File**: `CITATION.cff` (modified, +2/-2)
-```diff
-@@ -3,8 +3,8 @@ message: |
-   If you use this software, please cite it using these metadata.
- title: "Watchexec: a tool to react to filesystem changes, and a crate ecosystem to power it"
- 
--version: "2.8.0"
--date-released: 2026-10-05
-+version: "2.9.1"
-+date-released: 2026-12-12
- 
- repository-code: https://github.com/watchexec/watchexec
- license: Apache-2.0
-```
-
-**File**: `README.md` (modified, +2/-0)
-```diff
-@@ -47,6 +47,8 @@ More usage examples: [in the CLI README](./crates/cli/#usage-examples)!
- - As [pre-built binary package from Github](https://github.com/watchexec/watchexec/releases/latest)
- - From source with Cargo: `cargo install --locked watchexec-cli`
- 
-+On Windows, after Scoop/Chocolatey (or extracting a release binary), open a **new** terminal so `PATH` updates apply.
+-/// The events which arrive while the ordinary channel is full.
++/// How many events the worker takes from the callback before it does something else.
++const MAX_RECEIVED_AT_ONCE: usize = 1024;
 +
- All options in detail: [in the CLI README](./crates/cli/#installation),
- in the online help (`watchexec -h`, `watchexec --help`, or `watchexec --manual`),
- and [in the manual page](./doc/watchexec.1.md).
-```
-
-**File**: `crates/bosion/CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -1,6 +1,7 @@
- # Changelog
++/// The events which arrived but haven't been handled yet.
+ ///
+ /// Only the latest event of each kind is kept for each set of paths, so the size is limited by how
+ /// many paths change and not by how often they do.
+ #[derive(Default)]
+-struct Overflow {
++struct Backlog {
+ 	next: u64,
+ 	messages: BTreeMap<u64, OrdinaryMessage>,
+ 	latest: HashMap<(EventKind, Vec<PathBuf>), u64>,
+ }
  
- ## Next (YYYY-MM-DD)
-+## v2.0.3 (2026-12-09)
- ## v2.0.2 (2026-08-24)
+-impl Overflow {
+-	fn is_empty(&self) -> bool {
+-		self.messages.is_empty()
+-	}
+-
++impl Backlog {
+ 	fn push(&mut self, message: OrdinaryMessage) {
+ 		let key = (message.event.kind, message.event.paths.clone());
+ 		if let Some(superseded) = self.latest.insert(key, self.next) {
+@@ -218,28 +217,18 @@ struct CallbackFence {
+ 	generation: AtomicU64,
+ 	topology_enqueued: AtomicU64,
+ 	serial: Mutex<()>,
+-	/// Ordinary events which didn't fit in the channel, to be handled once it's empty.
+-	overflow: Mutex<Overflow>,
+ }
  
- ## v2.0.1 (2026-08-22)
-```
-
-**File**: `crates/bosion/Cargo.toml` (modified, +2/-2)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "bosion"
--version = "2.0.2"
-+version = "2.0.3"
+ #[derive(Clone, Copy, Debug)]
+ struct PendingReady {
+ 	topology_fence: Option<u64>,
+ }
  
- authors = ["Félix Saparelli <felix@passcod.name>"]
- license = "Apache-2.0 OR MIT"
-@@ -11,7 +11,7 @@ documentation = "https://docs.rs/bosion"
- repository = "https://github.com/watchexec/watchexec"
- readme = "README.md"
+-impl CallbackFence {
+-	fn overflow(&self) -> MutexGuard<'_, Overflow> {
+-		self.overflow
+-			.lock()
+-			.unwrap_or_else(std::sync::PoisonError::into_inner)
+-	}
+-}
+-
+ fn dispatch_callback_event(
+ 	generation: u64,
+ 	watcher: Watcher,
+ 	control: &mpsc::UnboundedSender<ControlMessage>,
+-	ordinary: &mpsc::Sender<OrdinaryMessage>,
++	ordinary: &mpsc::UnboundedSender<OrdinaryMessage>,
+ 	callback_fence: &CallbackFence,
+ 	event: Result<notify::Event, notify::Error>,
+ ) {
+@@ -281,24 +270,13 @@ fn dispatch_callback_event(
+ 				}
+ 				sequence
+ 			};
+-			let message = OrdinaryMessage {
++			// Only queue the event. The kernel's queue overflows if the callback is slow, which
++			// loses events, so the worker does everything else.
++			let _ = ordinary.send(OrdinaryMessage {
+ 				generation,
+ 				topology_sequence,
+ 				event,
+-			};
+-			let mut overflow = callback_fence.overflow();
+-			if !overflow.is_empty() {
+-				// Stay behind the events which are already there.
+-				overflow.push(message);
+-				return;
+-			}
+-			match ordinary.try_send(message) {
+-				Err(mpsc::error::TrySendError::Full(message)) => {
+-					debug!("filesystem callback event lane is full; using the overflow");
+-					overflow.push(message);
+-				}
+-				Ok(()) | Err(mpsc::error::TrySendError::Closed(_)) => {}
+-			}
++			});
+ 		}
+ 		Err(error) => {
+ 			let _ = control.send(ControlMessage::Error { watcher, error });
+@@ -319,7 +297,7 @@ struct WorkerState {
+ 	generation: u64,
+ 	cwd: PathBuf,
+ 	control: mpsc::UnboundedSender<ControlMessage>,
+-	ordinary: mpsc::Sender<OrdinaryMessage>,
++	ordinary: mpsc::UnboundedSender<OrdinaryMessage>,
+ 	callback_fence: Arc<CallbackFence>,
+ 	events: priority::Sender<Event, Priority>,
+ 	/// The next event to send, if the events channel was full.
+@@ -334,7 +312,7 @@ impl WorkerState {
+ 	fn new(
+ 		cwd: PathBuf,
+ 		control: mpsc::UnboundedSender<ControlMessage>,
+-		ordinary: mpsc::Sender<OrdinaryMessage>,
++		ordinary: mpsc::UnboundedSender<OrdinaryMessage>,
+ 		callback_fence: Arc<CallbackFence>,
+ 		events: priority::Sender<Event, Priority>,
+ 	) -> Self {
+@@ -727,7 +705,7 @@ pub async fn worker(
+ 		err,
+ 	})?;
+ 	let (control_tx, control_rx) = mpsc::unbounded_channel();
+-	let (ordinary_tx, ordinary_rx) = mpsc::channel(config.event_channel_size.max(1));
++	let (ordinary_tx, ordinary_rx) = mpsc::unbounded_channel();
+ 	let callback_fence = Arc::new(CallbackFence::default());
+ 	let state = WorkerState::new(cwd, control_tx, ordinary_tx, callback_fence, events);
+ 	run_worker(config, errors, state, control_rx, ordinary_rx).await
+@@ -738,14 +716,15 @@ async fn run_worker(
+ 	errors: mpsc::Sender<RuntimeError>,
+ 	mut state: WorkerState,
+ 	mut control_rx: mpsc::UnboundedReceiver<ControlMessage>,
+-	mut ordinary_rx: mpsc::Receiver<OrdinaryMessage>,
++	mut ordinary_rx: mpsc::UnboundedReceiver<OrdinaryMessage>,
+ ) -> Result<(), CriticalError> {
+ 	state.initial_paths = config
+ 		.initial_paths_handler
+ 		.as_ref()
+ 		.map(|_| Default::default());
+ 	let mut config_watch = config.watch();
+ 	let mut runtime_errors = VecDeque::new();
++	let mut backlog = Backlog::default();
+ 	let mut pending_ordinary = None;
  
--rust-version = "1.64.0"
-+rust-version = "1.88.0"
- edition = "2021"
+ 	let revision = config_watch.next().await;
+@@ -822,6 +801,14 @@ async fn run_worker(
+ 			}
+ 		}
  
- [dependencies]
-```
-
-**File**: `crates/cli/Cargo.toml` (modified, +17/-19)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "watchexec-cli"
--version = "2.8.0"
-+version = "2.9.1"
- 
- authors = ["Félix Saparelli <felix@passcod.name>", "Matt Green <mattgreenrocks@gmail.com>"]
- license = "Apache-2.0"
-@@ -23,22 +23,20 @@ name = "watchexec"
- path = "src/main.rs"
- 
- [dependencies]
--argfile = "0.2.0"
-+argfile = "1.0.0"
- chrono = "0.4.31"
- clap_complete = "4.5.44"
- clap_complete_nushell = "4.4.2"
--clap_mangen = "0.2.15"
--clearscreen = "5.0.0"
-+clap_mangen = "0.3.4"
-+clearscreen = "5.0.1"
- dashmap = "6.1.0"
--dirs = "6.0.0"
-+dirs = "7.0.0"
- dunce = "1.0.4"
--foldhash = "0.1.5" # needs to be in sync with jaq's requirement
- futures = "0.3.29"
- humantime = "2.1.0"
--indexmap = "2.10.0" # needs to be in sync with jaq's requirement
--jaq-core = "2.1.0"
--jaq-json = { version = "1.1.0", features = ["serde_json"] }
--jaq-std = "2.1.0"
-+jaq-core = "3.1.2"
-+jaq-json = { version = "2.0.3", features = ["sync"] }
-+jaq-std = "3.0.4"
- notify-rust = "4.11.7"
- serde_json = "1.0.138"
- tempfile = "3.16.0"
-@@ -65,7 +63,7 @@ features = ["log", "env_logger"]
- optional = true
- 
- [dependencies.ignore-files]
--version = "3.0.8"
-+version = "3.0.9"
- path = "../ignore-files"
- 
- [dependencies.miette]
-@@ -77,24 +75,24 @@ version = "0.1.1"
- optional = true
- 
- [dependencies.project-origins]
--version = "1.4.4"
-+version = "1.4.5"
- path = "../project-origins"
- 
- [dependencies.watchexec]
--version = "8.4.4"
-+version = "8.5.0"
- path = "../lib"
- 
- [dependencies.watchexec-events]
--version = "6.1.3"
-+version = "6.1.4"
- path = "../events"
- features = ["serde"]
- 
- [dependencies.watchexec-signals]
--version = "5.1.1"
-+version = "5.1.2"
- path = "../signals"
- 
- [dependencies.watchexec-filterer-globset]
--version = "8.0.6"
-+version = "8.0.8"
- path = "../filterer/globset"
- 
- [dependencies.tokio]
-@@ -122,12 +120,12 @@ features = [
- 
- [target.'cfg(unix)'.dependencies]
- libc = "0.2.74"
--nix = { version = "0.31.1", features = ["net"] }
-+nix = { version = "0.32.0", features = ["net"] }
- 
- [target.'cfg(windows)'.dependencies]
- socket2 = "0.6.1"
- uuid = { version = "1.13.1", features = ["v4"] }
--windows-sys = { version = ">= 0.59.0, < 0.62.0", features = ["Win32_Networking_WinSock"] }
-+windows-sys = { version = ">= 0.59.0, < 0.102.0", features = ["Win32_Networking_WinSock"] }
- 
- [target.'cfg(target_env = "musl")'.dependencies]
- mimalloc = "0.1.39"
-@@ -136,7 +134,7 @@ mimalloc = "0.1.39"
- embed-resource = "3.0.1"
- 
- [build-dependencies.bosion]
--version = "2.0.2"
-+version = "2.0.3"
- path = "../bosion"
- 
- [dev-dependencies]
-```
-
-**File**: `crates/cli/README.md` (modified, +2/-0)
-```diff
-@@ -137,6 +137,8 @@ Common package managers:
- - Homebrew on Mac:  `$ brew install watchexec`
- - Chocolatey on Windows: `#> choco install watchexec`
- 
-+On Windows, after Chocolatey/Scoop (or extracting a release archive into a folder on `PATH`), open a **new** terminal so the updated `PATH` is picked up.
++		// Take events from the channel even when they can't be handled yet, to merge repeated ones.
++		for _ in 0..MAX_RECEIVED_AT_ONCE {
++			match ordinary_rx.try_recv() {
++				Ok(message) => backlog.push(message),
++				Err(_) => break,
++			}
++		}
 +
- ### [Binstall](https://github.com/cargo-bins/cargo-binstall)
+ 		if let Some(event) = state.undelivered.take() {
+ 			match try_deliver(event, &state.events) {
+ 	
+```
+
+---
+
+### Incident Patch 3: `896c81ba` (2026-12-28)
+**Commit Message**: fix(lib): allow for the coarse clock of file times outside Linux
+
+On Windows, a file written just after the walk began could have an earlier time, and wasn't reported.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `crates/lib/src/sources/fs/recursor.rs` (modified, +5/-4)
+```diff
+@@ -114,10 +114,10 @@ fn unix_time(secs: i64, nanos: i64) -> Option<SystemTime> {
+ 	SystemTime::UNIX_EPOCH.checked_add(since_epoch)
+ }
  
-     $ cargo binstall watchexec-cli
+-/// The current time, as the filesystem would record it.
++/// The current time, or slightly earlier, as the filesystem would record it.
+ ///
+-/// Linux stamps files from a clock which only advances on each timer tick, so a file written just
+-/// after reading the precise clock can have an earlier time.
++/// Files are stamped from a clock which only advances on each timer tick, so a file written just
++/// after reading the precise clock can have an earlier time. Linux lets us read that clock.
+ fn filesystem_now() -> SystemTime {
+ 	#[cfg(any(target_os = "linux", target_os = "android"))]
+ 	{
+@@ -138,7 +138,8 @@ fn filesystem_now() -> SystemTime {
+ 			}
+ 		}
+ 	}
+-	SystemTime::now()
++	// The longest tick is that of Windows, at 15.6 milliseconds.
++	SystemTime::now() - Duration::from_millis(20)
+ }
+ 
+ type Root = WatchedPath;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1234** (closed): fix(cli): resolve relative --ignore-file paths against the working directory (@ksuvar)
-- **PR #1232** (closed): fix(cli): report watch-file read errors instead of starting with a partial list (@Abitamim)
-- **PR #1231** (closed): docs(cli): use the locked Cargo install command (@alphan3231)
-- **PR #1226** (closed): chore(deps): bump softprops/action-gh-release from 3.0.4 to 3.0.6 (@dependabot[bot])
-- **PR #1225** (closed): chore(deps): bump taiki-e/install-action from 2.90.8 to 2.91.2 (@dependabot[bot])
-- **PR #1223** (closed): docs(cli): list the signal names that JSON events actually use (@AnshulDesai)
+- **PR #1261** (2026-12-28): ci: strip PR promos without `pull_request_target` (@passcod)
+- **PR #1260** (2026-12-28): feat(cli): warn when a filter relies on `*/file` matching `file` (@passcod)
+- **PR #1259** (2026-12-28): feat(filterer/globset): make filters which name a folder match its contents (@passcod)
+- **PR #1258** (2026-12-28): fix: carry on when refused permission to watch a path (@passcod)
+- **PR #1257** (2026-12-28): fix(cli): tell queued runs about every change since the last run (@passcod)
+- **PR #1256** (2026-12-28): ci: strip Blacksmith's promotional footer from PRs (@passcod)
 
 ---
 
@@ -1536,36 +1766,31 @@ AI assistance: OpenAI Codex.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs(cli): show how to filter directory events
+## X. lib): keep filesystem events which arrive in large bursts
 
 **RULE**:
-When implementing operations in `crates/cli/src/args/filtering.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in watchexec/watchexec. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/lib/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in watchexec/watchexec. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cb832a5b`: docs(cli): show how to filter directory events. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e0a6bfe4`: lib): keep filesystem events which arrive in large bursts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/cli/src/args/filtering.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/lib/CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-	/// Pass events that create a file or directory:
-	/// Filter out events whose paths are all known directories. This accepts events without
-	/// paths and events with an unknown file type, such as some removals.
-	///
-	///   '[.tags[] | select(.kind == "path")] | (length == 0 or any(.[]; .filetype != "dir"))'
-	///
+- Fix: keep filesystem events which arrive faster than they can be handled, instead of dropping them.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-	/// Pass any event that creates a file:
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cb832a5b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e0a6bfe4` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

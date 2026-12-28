@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T18:32:21.349Z",
+  "last_updated": "2026-12-28T18:46:55.741Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-28T17:16:38.475Z",
@@ -1068,7 +1068,7 @@
       "staged_for_review": 1
     },
     "jellyfin-swiftfin-learnings.md": {
-      "processed_at": "2026-12-25T18:49:56.529Z",
+      "processed_at": "2026-12-28T18:46:43.333Z",
       "promoted_canonical": 1,
       "staged_for_review": 0
     },
@@ -3663,7 +3663,7 @@
       "staged_for_review": 0
     },
     "watchexec-watchexec-learnings.md": {
-      "processed_at": "2026-12-25T20:18:06.306Z",
+      "processed_at": "2026-12-28T18:46:06.416Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5353,7 +5353,7 @@
       "staged_for_review": 1
     },
     "authelia-authelia-learnings.md": {
-      "processed_at": "2026-12-27T12:41:23.323Z",
+      "processed_at": "2026-12-28T18:46:47.264Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5438,7 +5438,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 14406,
-  "total_canonical_promoted": 1256,
-  "total_staged_for_review": 10639
+  "total_dossiers_evaluated": 14409,
+  "total_canonical_promoted": 1257,
+  "total_staged_for_review": 10641
 }

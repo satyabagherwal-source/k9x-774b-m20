@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261225-038F",
-    "timestamp": "2026-12-25T20:00:06.495Z",
-    "repository": "cachix/devenv",
-    "learningId": "learn-github-cachix-devenv",
-    "contentHash": "da41c074ccc7d16f22352a27934660645ce6b380e41ed61801742b2062e7dca9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261225-074P",
-    "timestamp": "2026-12-25T20:00:11.545Z",
-    "repository": "touchlab/xcode-kotlin",
-    "learningId": "learn-github-touchlab-xcode-kotlin",
-    "contentHash": "0b464dde2b4303fb82e2d5796dc05b6cbbf7abb5b467e03e8074ee4dc9ccbeb8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261225-0E8L",
-    "timestamp": "2026-12-25T20:00:20.757Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "36487af6452cb894d655f0ff7a9a4f8a9bb024c7e2bac84af2af6171890ba5c9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261225-MX9Y",
     "timestamp": "2026-12-25T20:17:51.863Z",
     "repository": "watchexec/watchexec",
@@ -7490,6 +7445,51 @@
     "repository": "FujiwaraChoki/supoclip",
     "learningId": "learn-github-fujiwarachoki-supoclip",
     "contentHash": "cf0a0c058231dcbd5ea7f8ef429b12f67416806251edde6cb8e9c9f75bda5fd8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-O4Q6",
+    "timestamp": "2026-12-28T18:45:50.190Z",
+    "repository": "watchexec/watchexec",
+    "learningId": "learn-github-watchexec-watchexec",
+    "contentHash": "37233d085b1bde661779d9c058d9f9de81a57d30b96a1b317e854ddf0f522c7a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-O8BG",
+    "timestamp": "2026-12-28T18:45:54.844Z",
+    "repository": "jellyfin/Swiftfin",
+    "learningId": "learn-github-jellyfin-swiftfin",
+    "contentHash": "d5971fa5ffdbb4236ddef60a01117faa2c2e607a9fed873acb0dbce83b9c19ae",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-ODPY",
+    "timestamp": "2026-12-28T18:46:01.846Z",
+    "repository": "authelia/authelia",
+    "learningId": "learn-github-authelia-authelia",
+    "contentHash": "3358adeeed007d60ed8520e568bbf444c99dd2c7d1956936796362c028ce4506",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

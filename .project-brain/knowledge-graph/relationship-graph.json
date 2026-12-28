@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-28T17:56:42.826Z",
+  "updated_at": "2026-12-28T18:46:43.326Z",
   "statistics": {
-    "total_nodes": 1272,
+    "total_nodes": 1273,
     "total_edges": 443,
     "domain_distribution": {
-      "D": 597,
+      "D": 598,
       "M": 1,
       "H": 344,
       "J": 44,
@@ -28355,6 +28355,28 @@
       ],
       "created_at": "2026-12-28T17:56:42.825Z",
       "updated_at": "2026-12-28T17:56:42.825Z"
+    },
+    "DOM-D-FFE7C43D": {
+      "id": "DOM-D-FFE7C43D",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): jellyfin/Swiftfin",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md`  \n> **Source**: github ([https://github.com/jellyfin -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md`  \n> **Source**: github ([https://github.com/jellyfin",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://jellyfin-swiftfin/jellyfin-swiftfin-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-28T18:46:08.699Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (jellyfin-swiftfin)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-28T18:46:43.326Z",
+      "updated_at": "2026-12-28T18:46:43.326Z"
     }
   },
   "edges": [

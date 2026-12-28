@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-28T18:32:00.740Z",
+  "last_updated": "2026-12-28T18:46:01.867Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4371,14 +4371,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-watchexec-watchexec",
-      "content_hash": "969eb278be07a8c115731c5422956d73882b8a114e9014fd23114de9eb870915",
-      "verified_at": "2026-12-25T20:17:51.880Z",
+      "content_hash": "37233d085b1bde661779d9c058d9f9de81a57d30b96a1b317e854ddf0f522c7a",
+      "verified_at": "2026-12-28T18:45:50.210Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T20:17:51.880Z"
+      "last_updated": "2026-12-28T18:45:50.210Z"
     },
     "streetwriters/notesnook": {
       "repository": "streetwriters/notesnook",
@@ -12531,14 +12531,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-jellyfin-swiftfin",
-      "content_hash": "e544b4e1e07f7187d3409dc836d074f49f5196604189880b71016da37b4d2721",
-      "verified_at": "2026-12-25T18:49:08.169Z",
+      "content_hash": "d5971fa5ffdbb4236ddef60a01117faa2c2e607a9fed873acb0dbce83b9c19ae",
+      "verified_at": "2026-12-28T18:45:54.862Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T18:49:08.169Z"
+      "last_updated": "2026-12-28T18:45:54.862Z"
     },
     "sergdort/ModernCleanArchitectureSwiftUI": {
       "repository": "sergdort/ModernCleanArchitectureSwiftUI",
@@ -23556,14 +23556,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-authelia-authelia",
-      "content_hash": "dd1b89496059f36f9355431bc5ebfae28550002a4aa650a92f9a1f8005dba1ba",
-      "verified_at": "2026-12-27T12:41:14.215Z",
+      "content_hash": "3358adeeed007d60ed8520e568bbf444c99dd2c7d1956936796362c028ce4506",
+      "verified_at": "2026-12-28T18:46:01.866Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T12:41:14.215Z"
+      "last_updated": "2026-12-28T18:46:01.866Z"
     },
     "ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF": {
       "repository": "ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
