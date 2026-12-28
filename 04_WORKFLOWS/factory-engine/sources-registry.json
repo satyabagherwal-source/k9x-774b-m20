@@ -77,8 +77,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-28T18:46:06.115Z",
-    "lastVerified": "2026-12-28T18:46:06.115Z",
+    "lastChecked": "2026-12-28T19:03:12.734Z",
+    "lastVerified": "2026-12-28T19:03:12.734Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -135,9 +135,9 @@
   "microsoft-security-101": {
     "name": "Security-101",
     "officialUrl": "https://github.com/microsoft/Security-101",
-    "lastChecked": "2026-12-28T07:33:06.197Z",
+    "lastChecked": "2026-12-28T19:02:54.166Z",
     "revisionIdentifier": "c0b437cb",
-    "lastVerified": "2026-12-28T07:33:06.197Z"
+    "lastVerified": "2026-12-28T19:02:54.166Z"
   },
   "meilisearch-meilisearch": {
     "name": "meilisearch",
@@ -296,22 +296,21 @@
     "lastVerified": "2026-12-28T00:23:25.152Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "Nucleoid",
+    "name": "NucleoidAI/Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T17:55:53.154Z",
-    "lastVerified": "2026-12-28T17:55:53.154Z",
+    "lastChecked": "2026-12-28T19:03:05.288Z",
+    "lastVerified": "2026-12-28T19:03:05.288Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "c7efc07f1bc59c3c92c502fa5faed23d936f0bea25492737a5176b0a638c525f",
+    "contentHash": "3e33f01a6a12e224c73722d78d4a703eeba9432083e1d7326a9c1e6e1e84f838",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "c436dfa3"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "lapce-lapce": {
     "name": "lapce/lapce",
@@ -1592,14 +1591,14 @@
     "officialUrl": "https://github.com/FalkorDB/FalkorDB",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-26T16:01:49.339Z",
-    "lastVerified": "2026-12-26T16:01:49.339Z",
+    "lastChecked": "2026-12-28T19:02:52.310Z",
+    "lastVerified": "2026-12-28T19:02:52.310Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-falkordb-falkordb",
-    "contentHash": "f446202a5de2842c074499713daba22910bba601714285b01202583b00967853",
+    "contentHash": "6a4ab83e0482bdd1a323ae204a1f211873740bc215963bc73d1cb4b3f15fb822",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3773,14 +3772,14 @@
     "officialUrl": "https://github.com/MaterializeInc/materialize",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-27T02:45:59.987Z",
-    "lastVerified": "2026-12-27T02:45:59.987Z",
+    "lastChecked": "2026-12-28T19:03:03.489Z",
+    "lastVerified": "2026-12-28T19:03:03.489Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-materializeinc-materialize",
-    "contentHash": "d5b6abc49615889b291a66476342ca7388eb0fcd4102bf1ff758c0da4d6081a0",
+    "contentHash": "65ef25349bd20e13b8ab252e291da8cb9162b97fa101cc88e781db1ef0497a75",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4442,11 +4441,21 @@
     "lastVerified": "2026-12-27T05:49:14.979Z"
   },
   "aws-aws-cdk": {
-    "name": "aws-cdk",
+    "name": "aws/aws-cdk",
     "officialUrl": "https://github.com/aws/aws-cdk",
-    "lastChecked": "2026-12-27T05:49:17.104Z",
-    "revisionIdentifier": "d4a56f7f",
-    "lastVerified": "2026-12-27T05:49:17.104Z"
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-28T19:03:00.804Z",
+    "lastVerified": "2026-12-28T19:03:00.804Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-aws-aws-cdk",
+    "contentHash": "ba8530419124644f1c37d4a5c354994dadb5ba08a5ec850a731f0939c261bf23",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 3,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "gluesql-gluesql": {
     "name": "gluesql",
@@ -8914,5 +8923,19 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "stangirard-seo-audits-toolkit": {
+    "name": "seo-audits-toolkit",
+    "officialUrl": "https://github.com/StanGirard/seo-audits-toolkit",
+    "lastChecked": "2026-12-28T19:02:46.679Z",
+    "revisionIdentifier": "c3e95fc4bf",
+    "lastVerified": "2026-12-28T19:02:46.679Z"
+  },
+  "sergdort-moderncleanarchitectureswiftui": {
+    "name": "ModernCleanArchitectureSwiftUI",
+    "officialUrl": "https://github.com/sergdort/ModernCleanArchitectureSwiftUI",
+    "lastChecked": "2026-12-28T19:02:49.350Z",
+    "revisionIdentifier": "4fd07daa",
+    "lastVerified": "2026-12-28T19:02:49.350Z"
   }
 }

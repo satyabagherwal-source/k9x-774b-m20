@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-28T18:46:55.311Z",
+  "last_updated": "2026-12-28T19:03:26.858Z",
   "total_verified_learnings": 9434,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42036,
+  "total_items": 42046,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -236198,8 +236198,8 @@
       "slug": "materializeinc-materialize",
       "platform": "github",
       "source_url": "https://github.com/MaterializeInc/materialize",
-      "source_version": "ef5b940d",
-      "content_hash": "d5b6abc49615889b291a66476342ca7388eb0fcd4102bf1ff758c0da4d6081a0",
+      "source_version": "ad7671e5",
+      "content_hash": "65ef25349bd20e13b8ab252e291da8cb9162b97fa101cc88e781db1ef0497a75",
       "dossier_path": "07_PROJECT_LEARNING/materializeinc-materialize-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/materializeinc-materialize-learnings.md",
       "promoted_rules": [
@@ -236412,6 +236412,11 @@
           "number": 16106,
           "title": "update cargo-root simple",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16306,
+          "title": "hide Create New when the org is blocked or has no environment",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -236419,7 +236424,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T02:46:01.237Z",
+      "verified_at": "2026-12-28T19:03:05.083Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236473,10 +236478,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/materializeinc-materialize-agent-contract-materializeinc-materialize-autonomous-.md",
       "title": "Agent Contract: MaterializeInc/materialize Autonomous Specialist Persona",
       "repository": "MaterializeInc/materialize",
-      "source_version": "ef5b940d",
-      "content_hash": "dd3ec3755b99abdc46eb5e4d9257c81e67d6d63281998e233aceb3fcbc158864",
+      "source_version": "ad7671e5",
+      "content_hash": "ed6f6be1e71faef1e7524b2e8cb39800548a4a0e8a4221d1ead5cb5a0f8ddfda",
       "domain_letter": "D",
-      "persisted_at": "2026-12-27T02:46:02.912Z"
+      "persisted_at": "2026-12-28T19:03:07.517Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize",
@@ -239888,8 +239893,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "c436dfa3",
-      "content_hash": "c7efc07f1bc59c3c92c502fa5faed23d936f0bea25492737a5176b0a638c525f",
+      "source_version": "14158eb5",
+      "content_hash": "3e33f01a6a12e224c73722d78d4a703eeba9432083e1d7326a9c1e6e1e84f838",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -241007,6 +241012,11 @@
           "number": 16292,
           "title": "Add ARC dataset for puzzle 67e8384a",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16307,
+          "title": "Add ARC dataset for puzzle 6430c8c4",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241014,7 +241024,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T16:34:37.204Z",
+      "verified_at": "2026-12-28T19:03:06.937Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241068,10 +241078,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "c436dfa3",
-      "content_hash": "9b39a8fa25b60e6e32ac7e19e2bb42095534da754ccccc19eb3683567a85b6e0",
+      "source_version": "14158eb5",
+      "content_hash": "b8c5233b1a28ec0ab7fcb08a8f58b042cb4edf7821f1133327c661aaf380b842",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T16:34:39.523Z"
+      "persisted_at": "2026-12-28T19:03:09.736Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -243379,10 +243389,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "c436dfa3",
-      "content_hash": "6eca65b12c4b3b71137f862558f06a4b85e761e1d6a6e53eea431471b0117025",
+      "source_version": "14158eb5",
+      "content_hash": "4b730ed92cef0792f62f8f8a204fc37357fe390a9331736c0ff69331cc3419a6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T16:34:38.664Z"
+      "persisted_at": "2026-12-28T19:03:08.781Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -252423,8 +252433,8 @@
       "slug": "aws-aws-cdk",
       "platform": "github",
       "source_url": "https://github.com/aws/aws-cdk",
-      "source_version": "d4a56f7f",
-      "content_hash": "04e1c31a422f559f455409e2547eb9bec6002272c71c5189be18e11c39df3ecb",
+      "source_version": "b3cf6de5",
+      "content_hash": "ba8530419124644f1c37d4a5c354994dadb5ba08a5ec850a731f0939c261bf23",
       "dossier_path": "07_PROJECT_LEARNING/aws-aws-cdk-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/aws-aws-cdk-learnings.md",
       "promoted_rules": [
@@ -252587,6 +252597,11 @@
           "number": 15554,
           "title": "fix tags on MediaLive Channels",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16305,
+          "title": "keep StringEquals conditions passed to SamlConsolePrincipal",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -252594,7 +252609,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T10:37:53.204Z",
+      "verified_at": "2026-12-28T19:03:02.370Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -252636,10 +252651,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aws-aws-cdk-technical-construction-intelligence-aws-aws-cdk-core-invariants.md",
       "title": "Technical Construction Intelligence: aws/aws-cdk Core Invariants",
       "repository": "aws/aws-cdk",
-      "source_version": "d4a56f7f",
-      "content_hash": "e34a9f8ec3c706a938c3a78a0816595874073bcb7b59f16e9a2de15b34a610b9",
+      "source_version": "b3cf6de5",
+      "content_hash": "f09ecfcbbfa96967e2f366906a953deef8a7faab7969b92afcde166dabfa9aac",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T10:37:54.312Z"
+      "persisted_at": "2026-12-28T19:03:04.068Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aws-aws-cdk": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aws-aws-cdk",
@@ -252724,9 +252739,9 @@
       "title": "Technical Construction Intelligence: aws-aws-cdk-learnings Core Invariants",
       "repository": "aws-aws-cdk-learnings",
       "source_version": "HEAD",
-      "content_hash": "3b0ad40c27f158dc06f471d30b56b696f7a99c70d0ac6844ac133d1e03ac1013",
+      "content_hash": "2b8d80b73b8afae40d4edb127c8c124a7472120d7e0a27d05d20d57a664ccd14",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T22:50:27.207Z"
+      "persisted_at": "2026-12-28T19:03:18.135Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aws-aws-cdk-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aws-aws-cdk-learnings",
@@ -252736,9 +252751,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for aws-aws-cdk-learnings",
       "repository": "aws-aws-cdk-learnings",
       "source_version": "HEAD",
-      "content_hash": "98078f0cd78fc83abafc5a68a52505ff2a0b4b85f2c3bce1dd65cda301fbce0b",
+      "content_hash": "5b9214eee12479eecf2f9ea454bc0b535ec97ad25d0a0c8a19606d33caeb410e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T18:24:52.243Z"
+      "persisted_at": "2026-12-28T19:03:19.015Z"
     },
     "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0": {
       "learning_id": "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0",
@@ -258970,8 +258985,8 @@
       "slug": "falkordb-falkordb",
       "platform": "github",
       "source_url": "https://github.com/FalkorDB/FalkorDB",
-      "source_version": "f78b7313",
-      "content_hash": "f446202a5de2842c074499713daba22910bba601714285b01202583b00967853",
+      "source_version": "3bc34d9d",
+      "content_hash": "6a4ab83e0482bdd1a323ae204a1f211873740bc215963bc73d1cb4b3f15fb822",
       "dossier_path": "07_PROJECT_LEARNING/falkordb-falkordb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/falkordb-falkordb-learnings.md",
       "promoted_rules": [
@@ -259114,6 +259129,11 @@
           "number": 16068,
           "title": "Auryn test impact v1.10.0, Auryn 1.9.6",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16304,
+          "title": "Vector index: insert rounds and the CREATE build",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -259121,7 +259141,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-26T16:01:51.314Z",
+      "verified_at": "2026-12-28T19:02:54.170Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -259163,10 +259183,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-falkordb-falkordb-technical-construction-intelligence-falkordb-falkordb-core-inv.md",
       "title": "Technical Construction Intelligence: FalkorDB/FalkorDB Core Invariants",
       "repository": "FalkorDB/FalkorDB",
-      "source_version": "f78b7313",
-      "content_hash": "f865861711ed5ce604eb1128db7660d79ccdc1cb76cc606870dde14bccbddd07",
+      "source_version": "3bc34d9d",
+      "content_hash": "f821f65509d3c548cfb88ecc4ceb53d90da86db72bb627aeb0caa5a5d4e4c38e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T16:01:52.923Z"
+      "persisted_at": "2026-12-28T19:02:55.777Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-falkordb-falkordb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-falkordb-falkordb",
@@ -259175,10 +259195,10 @@
       "relative_path": "08_VERIFICATION/falkordb-falkordb-verification-protocol-empirical-defect-shield-for-falkordb-fal.md",
       "title": "Verification Protocol: Empirical Defect Shield for FalkorDB/FalkorDB",
       "repository": "FalkorDB/FalkorDB",
-      "source_version": "f78b7313",
-      "content_hash": "ed506c03865d71ab5b7273ce987d8f7d96aca5d152a7d3177367c2190de15d02",
+      "source_version": "3bc34d9d",
+      "content_hash": "2945f5c84df9f220d8d5b5e78875c3f303b9548f4bc04c5ccdea06f794ec4cc1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T16:01:53.348Z"
+      "persisted_at": "2026-12-28T19:02:56.347Z"
     },
     "learn-github-tencent-tds-kuiklyui": {
       "learning_id": "learn-github-tencent-tds-kuiklyui",
@@ -259334,9 +259354,9 @@
       "title": "Technical Construction Intelligence: falkordb-falkordb-learnings Core Invariants",
       "repository": "falkordb-falkordb-learnings",
       "source_version": "HEAD",
-      "content_hash": "17a0cadf48224cce3ce7cc23619189dcb97f816b588bb8f813cbfb12216faccc",
+      "content_hash": "9a1224007e521defb6a97c1b1115e0f767171ce1c69a6cf4da639e28f665de07",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T16:02:02.542Z"
+      "persisted_at": "2026-12-28T19:03:14.451Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-falkordb-falkordb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-falkordb-falkordb-learnings",
@@ -259346,9 +259366,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for falkordb-falkordb-learnings",
       "repository": "falkordb-falkordb-learnings",
       "source_version": "HEAD",
-      "content_hash": "25b55d6e92cbb0c7fd5f8455acc0839e5633cadebb3383c382c38f6f807757ac",
+      "content_hash": "a16b75a37117b151b72cb3cba173ac8f2aa84541e509639187276d0d4cff0e8b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T16:02:02.958Z"
+      "persisted_at": "2026-12-28T19:03:14.913Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm2-5-24b-a2b-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm2-5-24b-a2b-learnings-core-invari",
@@ -271510,9 +271530,9 @@
       "title": "Agent Contract: materializeinc-materialize-learnings Autonomous Specialist Persona",
       "repository": "materializeinc-materialize-learnings",
       "source_version": "HEAD",
-      "content_hash": "574c72f311c0f687e7a49de04e86331c70b9e1178c3cef9ec58001322eef657b",
+      "content_hash": "056902d441a5952864bf36178584ab72bb5ab5b0834285305c344613897a1e45",
       "domain_letter": "D",
-      "persisted_at": "2026-12-27T02:46:48.204Z"
+      "persisted_at": "2026-12-28T19:03:26.445Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize-lea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize-lea",
@@ -271522,9 +271542,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for materializeinc-materialize-learnings",
       "repository": "materializeinc-materialize-learnings",
       "source_version": "HEAD",
-      "content_hash": "a38085287ce334be83d70db6dfa5170dc5f39216662d3a8229359dbb02b0dcdd",
+      "content_hash": "fa87c7ff5b61551b412dd2d42950ff02e3ae36259bd93f0bc8625592cfb3777e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T02:46:48.575Z"
+      "persisted_at": "2026-12-28T19:03:26.858Z"
     },
     "learn-github-mlua-rs-mlua": {
       "learning_id": "learn-github-mlua-rs-mlua",
@@ -291498,9 +291518,9 @@
       "title": "Research & Knowledge Intelligence: materializeinc-materialize-learnings Core Invariants",
       "repository": "materializeinc-materialize-learnings",
       "source_version": "HEAD",
-      "content_hash": "99e5b64d5e834f32d917b4ed67bf02c86a987a716d9691daa2d290a0e6195253",
+      "content_hash": "a050cbd56dd1d69263e1cfd9b4a97b137caf28af9568b670685836ab983cff5b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-27T02:46:47.793Z"
+      "persisted_at": "2026-12-28T19:03:25.977Z"
     },
     "learn-github-solidjs-solid": {
       "learning_id": "learn-github-solidjs-solid",
@@ -377001,10 +377021,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "c436dfa3",
-      "content_hash": "775d257f883c4b39128f4285595e129fd035aefc421ec3ae5be48fe3e8a54274",
+      "source_version": "14158eb5",
+      "content_hash": "02e5967b215bdd6932b1e282e7821d959760a6701e99376009ac4c26d260ee07",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T16:34:39.130Z"
+      "persisted_at": "2026-12-28T19:03:09.286Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -445208,9 +445228,9 @@
       "title": "Agent Contract: aws-aws-cdk-learnings Autonomous Specialist Persona",
       "repository": "aws-aws-cdk-learnings",
       "source_version": "HEAD",
-      "content_hash": "e05d4e6bbd9492e03effdd6be96d28d724012267d4af3bc292b5ed95a419fc04",
+      "content_hash": "7cfdd1d6fc38cbefaa8c1ec335a031f1816914ce1ce1b9ea130a1d5b9fa562d3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T22:50:27.527Z"
+      "persisted_at": "2026-12-28T19:03:18.589Z"
     },
     "rule-12385": {
       "learning_id": "rule-12385",
@@ -592611,6 +592631,134 @@
       "content_hash": "99d7a60900e2cd2bba645ed0ff35a18cd3f577302c5aefa98baeba46f12df512",
       "domain_letter": "G",
       "persisted_at": "2026-12-28T18:46:07.460Z"
+    },
+    "rule-16304": {
+      "learning_id": "rule-16304",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16304,
+      "title": "Vector index: insert rounds and the CREATE build",
+      "source_url": "https://github.com/FalkorDB/FalkorDB",
+      "source_version": "3bc34d9d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T19:02:54.170Z"
+    },
+    "candidate_directive-vector-index-insert-rounds-and-the-create-build": {
+      "item_id": "candidate_directive-vector-index-insert-rounds-and-the-create-build",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AI4F-vector-index-insert-rounds-and-the-create-build.md",
+      "title": "Vector index: insert rounds and the CREATE build",
+      "repository": "falkordb-falkordb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e6cfdb5a3b6b9ac0d8a604024bbf931975eb90f71aadd934255b2117695fe182",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T19:03:13.984Z"
+    },
+    "rule-16305": {
+      "learning_id": "rule-16305",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16305,
+      "title": "keep StringEquals conditions passed to SamlConsolePrincipal",
+      "source_url": "https://github.com/aws/aws-cdk",
+      "source_version": "b3cf6de5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T19:03:02.370Z"
+    },
+    "candidate_directive-keep-stringequals-conditions-passed-to-samlconsoleprincipal": {
+      "item_id": "candidate_directive-keep-stringequals-conditions-passed-to-samlconsoleprincipal",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AA36-keep-stringequals-conditions-passed-to-samlconsoleprincipal.md",
+      "title": "keep StringEquals conditions passed to SamlConsolePrincipal",
+      "repository": "aws/aws-cdk",
+      "source_version": "b3cf6de5",
+      "content_hash": "234a141a32ba452889207d1735dc61fcace80b50876deaad6fdd00b9d8588742",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T19:03:03.572Z"
+    },
+    "rule-16306": {
+      "learning_id": "rule-16306",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16306,
+      "title": "hide Create New when the org is blocked or has no environment",
+      "source_url": "https://github.com/MaterializeInc/materialize",
+      "source_version": "ad7671e5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T19:03:05.083Z"
+    },
+    "candidate_directive-hide-create-new-when-the-org-is-blocked-or-has-no-environment": {
+      "item_id": "candidate_directive-hide-create-new-when-the-org-is-blocked-or-has-no-environment",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AC6R-hide-create-new-when-the-org-is-blocked-or-has-no-environment.md",
+      "title": "hide Create New when the org is blocked or has no environment",
+      "repository": "MaterializeInc/materialize",
+      "source_version": "ad7671e5",
+      "content_hash": "2255ce9d398e6a17462cafe3e9e563af22eb5ebe6bbb941dcad26f8215be79f7",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-28T19:03:06.292Z"
+    },
+    "rule-16307": {
+      "learning_id": "rule-16307",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16307,
+      "title": "Add ARC dataset for puzzle 6430c8c4",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "14158eb5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T19:03:06.937Z"
+    },
+    "candidate_directive-add-arc-dataset-for-puzzle-6430c8c4": {
+      "item_id": "candidate_directive-add-arc-dataset-for-puzzle-6430c8c4",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ADPK-add-arc-dataset-for-puzzle-6430c8c4.md",
+      "title": "Add ARC dataset for puzzle 6430c8c4",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "14158eb5",
+      "content_hash": "d531e6b05669a55e54884df7c4bd47c1ad1a0258e840be0dc01ef5a206490a1b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T19:03:08.265Z"
+    },
+    "candidate_directive-iam-keep-stringequals-conditions-passed-to-samlconsoleprincipal": {
+      "item_id": "candidate_directive-iam-keep-stringequals-conditions-passed-to-samlconsoleprincipal",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AKXR-iam-keep-stringequals-conditions-passed-to-samlconsoleprincipal.md",
+      "title": "iam): keep StringEquals conditions passed to SamlConsolePrincipal",
+      "repository": "aws-aws-cdk-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2522506ea59ae15e462d3d5086f6c30818930609ae6a2cef951a4a044fb68415",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T19:03:17.632Z"
+    },
+    "candidate_directive-console-hide-create-new-when-the-org-is-blocked-or-has-no-environment": {
+      "item_id": "candidate_directive-console-hide-create-new-when-the-org-is-blocked-or-has-no-environment",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AQZQ-console-hide-create-new-when-the-org-is-blocked-or-has-no-environment.md",
+      "title": "console: hide Create New when the org is blocked or has no environment",
+      "repository": "materializeinc-materialize-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cf85eddb39e7b6e7a675bbef73e7cee018fcbb802453bc01597939c7ed6f53f0",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-28T19:03:25.479Z"
     }
   },
   "ai-builder-brain": {

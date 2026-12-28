@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-28T18:46:01.867Z",
+  "last_updated": "2026-12-28T19:03:07.759Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "c7efc07f1bc59c3c92c502fa5faed23d936f0bea25492737a5176b0a638c525f",
-      "verified_at": "2026-12-28T16:34:37.774Z",
+      "content_hash": "3e33f01a6a12e224c73722d78d4a703eeba9432083e1d7326a9c1e6e1e84f838",
+      "verified_at": "2026-12-28T19:03:07.758Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T16:34:37.774Z"
+      "last_updated": "2026-12-28T19:03:07.758Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -4476,14 +4476,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-falkordb-falkordb",
-      "content_hash": "f446202a5de2842c074499713daba22910bba601714285b01202583b00967853",
-      "verified_at": "2026-12-26T16:01:51.912Z",
+      "content_hash": "6a4ab83e0482bdd1a323ae204a1f211873740bc215963bc73d1cb4b3f15fb822",
+      "verified_at": "2026-12-28T19:02:54.756Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T16:01:51.912Z"
+      "last_updated": "2026-12-28T19:02:54.756Z"
     },
     "feathersjs/feathers": {
       "repository": "feathersjs/feathers",
@@ -6006,14 +6006,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-materializeinc-materialize",
-      "content_hash": "d5b6abc49615889b291a66476342ca7388eb0fcd4102bf1ff758c0da4d6081a0",
-      "verified_at": "2026-12-27T02:46:01.665Z",
+      "content_hash": "65ef25349bd20e13b8ab252e291da8cb9162b97fa101cc88e781db1ef0497a75",
+      "verified_at": "2026-12-28T19:03:05.795Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T02:46:01.665Z"
+      "last_updated": "2026-12-28T19:03:05.795Z"
     },
     "react-bootstrap/react-bootstrap": {
       "repository": "react-bootstrap/react-bootstrap",
@@ -7326,14 +7326,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aws-aws-cdk",
-      "content_hash": "04e1c31a422f559f455409e2547eb9bec6002272c71c5189be18e11c39df3ecb",
-      "verified_at": "2026-12-24T10:37:53.591Z",
+      "content_hash": "ba8530419124644f1c37d4a5c354994dadb5ba08a5ec850a731f0939c261bf23",
+      "verified_at": "2026-12-28T19:03:03.048Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T10:37:53.591Z"
+      "last_updated": "2026-12-28T19:03:03.048Z"
     },
     "cockroachdb/cockroach": {
       "repository": "cockroachdb/cockroach",

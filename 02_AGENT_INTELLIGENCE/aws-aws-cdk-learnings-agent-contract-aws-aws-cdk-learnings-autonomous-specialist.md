@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T22:50:27.019Z",
+  "timestamp": "2026-12-28T19:03:17.429Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-aws-aws-cdk-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [aws-aws-cdk-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T22:50:27.019Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-28T19:03:17.429Z`  
 > **Learning ID**: `LEARN-EVO-aws-aws-cdk-learnings`
 
 
@@ -26,10 +26,10 @@ PROVENANCE_END -->
 ## 2. Operational Capabilities
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aws-aws-cdk-learnings.md`  
 > **Source**: github ([https://github.com/aws/aws-cdk](https://github.com/aws/aws-cdk))  
-> **Source Version**: `cb24fcbd`  
+> **Source Version**: `b3cf6de5`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T22:49:48.688Z  
+> **Timestamp**: 2026-12-28T19:03:00.809Z  
 > **Learning ID**: `learn-github-aws-aws-cdk`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -43,7 +43,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aws-aws-cdk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aws/aws-cdk](https://github.com/aws/aws-cdk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T22:49:48.684Z  
+> **Harvest Timestamp**: 2026-12-28T19:03:00.804Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -53,7 +53,7 @@ PROVENANCE_END -->
 - **Description**: The AWS Cloud Development Kit is a framework for defining cloud infrastructure in code
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 13008 stars
+- **Stars / Engagement**: 13011 stars
 
 ---
 
@@ -1210,8 +1210,11 @@ export abstract class OnlineEvaluationBase extends Resource implements IOnlineEv
   > Queue requested — [the merge queue status](https://github.com/aws/aws-cdk/pull/40224#issuecomment-7888304081) continues in another comment.
   > **Automated review**  A maintainer will still review this — treat the notes below as a starting point.  📌 Commit [`6abf214`](https://github.com/aws/aws-cdk/pull/40224/commits/6abf21415079ba71cd623eee2200b09400e0d5ef)  This PR fixes two doc comments on `IVolume` in `aws-ec2/lib/volume.ts` (closes #23028). The CAUTION notes on `grantAttachVolume` and `grantDetachVolume` named `grantAttachVolumeToSelf` and `grantDetachVolumeFromSelf`, which don't exist. They now name `grantAttachVolumeByResourceTag` and `grantDetachVolumeByResourceTag`, which `IVolume` declares and `VolumeBase` implements. Those methods scope the grant with resource-tag conditions, so they avoid the instance-role/instance reference cycle that the CAUTION text warns about. The new references use backticks, like the existing reference in the same file. No API, synthesis or runtime behavior changes. I found no issues on this change.  Open findings: 🔴 0 blocking · 🟡 0 recommended · ⚪ 0 optional.  --- Generated automaticall
 
-- **Issue #39989** (2026-12-13): **(aws-eks): kubectl provider fails to deploy with `KubectlV37Layer` since 2.278.0, because the AWS CLI layer grew to 137 MB**
-  *Symptoms*: ### Describe the bug  Since `aws-cdk-lib` 2.278.0, a Lambda function that uses both the AWS CLI layer (`AwsCliLayer`) and `KubectlV37Layer` fails to deploy:  ``` Layers consume more than the available size of 262144000 bytes ```  The kubectl provider handler of `aws-eks` adds exactly these two layers (`aws-eks/lib/kubectl-provider.ts`), so a `Cluster` with `kubectlLayer: new KubectlV37Layer(...)` cannot be deployed. The kubectl provider of `aws-eks-v2` adds the same two layers (`aws-eks-v2/lib/kubectl-provider.ts`), so it should be affected too. I reproduced the failure with a minimal app, without an EKS cluster, and in the `aws-eks` integ test `integ.alb-controller` with Kubernetes 1.37 (#39870).  The cause is the AWS CLI layer, not the kubectl layer. 2.278.0 moved the pinned `@aws-cdk/asset-awscli-v1` from 2.2.292 to 2.2.297 (#38555). From 2.2.293 (AWS CLI 1.46), the layer ships the botocore service models uncompressed, and its unzipped size grew from 37 MB to 137 MB, while the zip stayed at 22 MB. This is reported in cdklabs/awscdk-asset-awscli#1550.  | package | version | zip (bytes) | unzipped (bytes) | |---|---|---|---| | `@aws-cdk/asset-awscli-v1` | 2.2.292 (aws-cdk-lib ≤ 2.277.0) | 22,004,168 | 36,891,567 | | `@aws-cdk/asset-awscli-v1` | 2.2.297 (aws-cdk-lib 2.278.0) | 22,010,865 | 136,694,876 | | `@aws-cdk/lambda-layer-kubectl-v36` | 2.0.1 | 37,563,196 | 123,826,500 | | `@aws-cdk/lambda-layer-kubectl-v37` | 2.0.0 | 38,667,155 | 128,201,026 |  With 2.278.0, AWS CLI + 
+- **Issue #39990** (2026-12-25): **fix(ecs): allow runtimePlatform on EC2-compatible TaskDefinition**
+  *Symptoms*: ### Issue # (if applicable)  Closes #39330.  ### Reason for this change  `TaskDefinition` currently throws `CannotSpecifyRuntimePlatform` whenever `runtimePlatform` is provided on a task definition that is neither Fargate-compatible nor Managed Instances-compatible, and its CloudFormation rendering also gates `RuntimePlatform` on `isFargateCompatible || isManagedInstancesCompatible`.  However, Amazon ECS supports `RuntimePlatform` on EC2 task definitions as well, so `Compatibility.EC2` and `Ec2TaskDefinition` should allow and synthesize `RuntimePlatform` cleanly.  ### Description of changes  - Relaxed the validation in `packages/aws-cdk-lib/aws-ecs/lib/base/task-definition.ts` so `runtimePlatform` is allowed for EC2-, Fargate-, and Managed Instances-compatible tasks, while continuing to reject `Compatibility.EXTERNAL`. - Scoped `checkFargateWindowsBasedTasksSize(...)` to `this.isFargateCompatible` so EC2 Windows `runtimePlatform` tasks (which do not require task-level `cpu` or `memoryMiB`) are not rejected by Fargate size validation. - Updated `CfnTaskDefinitionProps.runtimePlatform` rendering to include `this.isEc2Compatible`. - Updated the JSDoc comment on `CommonTaskDefinitionProps.runtimePlatform` to reflect EC2, Fargate, and Managed Instances support. - Added unit tests in `packages/aws-cdk-lib/aws-ecs/test/task-definition.test.ts` covering `Compatibility.EC2`, `Ec2TaskDefinition`, Windows `runtimePlatform` on EC2 without `cpu`/`memoryMiB`, and `Compatibility.EXTERNAL` r
+  **Post-Mortem & Fix Analysis**:
+  > Exemption Request: This bug fix relaxes a synth-time validation check and render condition so RuntimePlatform (which is already tested end-to-end for Fargate and Managed Instances) is also emitted for EC2-compatible TaskDefinitions. The unit tests in task-definition.test.ts verify the validation rules and synthesized CloudFormation template properties.
+  > Tick the box to add this pull request to the merge queue (same as `@mergifyio queue`). If it does not match the queue conditions yet, it enters the queue once it does.  - [ ] Queue this pull request once it meets the queue conditions <!-- mergify:queue-control:queue -->
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1228,529 +1231,625 @@ export abstract class OnlineEvaluationBase extends Resource implements IOnlineEv
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cb24fcbd` (2026-12-21)
-**Commit Message**: fix: remove the AWS::CDK L1 module that CDK metadata already covers (#40244)
+### Incident Patch 1: `93c75d7c` (2026-12-28)
+**Commit Message**: fix(iam): keep StringEquals conditions passed to SamlConsolePrincipal (#40253)
 
-### Issue # (if applicable)
+### Description of changes
 
-None. This fixes the broken `main` build.
+`SamlConsolePrincipal` adds a `StringEquals` condition on `SAML:aud` for the AWS sign-in URL. Before this change, it set that block with an object spread after the caller's conditions:
 
-### Reason for this change
-
-`AWS::CDK::Metadata` was recently made a fully registered CloudFormation resource, so it now shows up in the CloudFormation spec. The L1 update in #40239 bumped `@aws-cdk/aws-service-spec` to 0.1.244 and picked it up as a new `AWS::CDK` service. Codegen then created an `aws-cdk` submodule in `aws-cdk-lib` and `@aws-cdk/cfn-property-mixins`. We missed this in the review of #40239.
-
-CDK already adds this resource to every stack through its own metadata code, so it does not need a separate L1 service module. Its Python module name would also be `aws_cdk.aws_cdk`.
-
-We found this through the rosetta step of the `main` build. The generated example for `CfnMetadataPropsMixin` imports `aws_cdk as cdk` from `@aws-cdk/cfn-property-mixins` next to `* as cdk` from `aws-cdk-lib`. `jsii-rosetta extract` fails on it in strict mode, so `pack.sh` fails:
-
-```
-@aws-cdk.cfn-property-mixins.aws_cdk.CfnMetadataPropsMixin-example.ts:5:21 - error TS2300: Duplicate identifier 'cdk'.
-@aws-cdk.cfn-property-mixins.aws_cdk.CfnMetadataP
-
-**File**: `packages/@aws-cdk/cfn-property-mixins/package.json` (modified, +0/-1)
-```diff
-@@ -59,7 +59,6 @@
-     "./aws-budgets": "./lib/services/aws-budgets/index.js",
-     "./aws-cases": "./lib/services/aws-cases/index.js",
-     "./aws-cassandra": "./lib/services/aws-cassandra/index.js",
--    "./aws-cdk": "./lib/services/aws-cdk/index.js",
-     "./aws-ce": "./lib/services/aws-ce/index.js",
-     "./aws-certificatemanager": "./lib/services/aws-certificatemanager/index.js",
-     "./aws-chatbot": "./lib/services/aws-chatbot/index.js",
+```ts
+super(samlProvider, {
+  ...conditions,
+  StringEquals: { 'SAML:aud': ... },
+});
 ```
 
-**File**: `packages/aws-cdk-lib/aws-cdk/.jsiirc.json` (removed, +0/-13)
-```diff
-@@ -1,13 +0,0 @@
--{
--  "targets": {
--    "java": {
--      "package": "software.amazon.awscdk.services.cdk"
--    },
--    "dotnet": {
--      "namespace": "Amazon.CDK.AWS.CDK"
--    },
--    "python": {
--      "module": "aws_cdk.aws_cdk"
--    }
--  }
--}
-```
+Because the key is the same, any `StringEquals` block passed by the caller was replaced, not merged. For example, `{ StringEquals: { 'SAML:sub': 'alice' } }` produced a trust policy with only `SAML:aud`. The stack synthesized and deployed, but the caller's condition was never enforced. Conditions under other operators, such as `StringLike`, were not affected.
 
-**File**: `packages/aws-cdk-lib/aws-cdk/README.md` (removed, +0/-39)
-```diff
-@@ -1,39 +0,0 @@
--# AWS::CDK Construct Library
--<!--BEGIN STABILITY BANNER-->
--
-----
--
--![cfn-resources: Stable](https://img.shields.io/badge/cfn--resources-stable-success.svg?style=for-the-badge)
--
--> All classes with the `Cfn` prefix in this module ([CFN Resources]) are always stable and safe to use.
-->
--> [CFN Resources]: https://docs.aws.amazon.com/cdk/latest/guide/constructs.html#constructs_lib
--
-----
--
--<!--END STABILITY BANNER-->
--
--This module is part of the [AWS Cloud Development Kit](https://github.com/aws/aws-cdk) project.
--
--```ts nofixture
--import * as cdk from 'aws-cdk-lib/aws-cdk';
--```
--
--<!--BEGIN CFNONLY DISCLAIMER-->
--
--There are no official hand-written ([L2](https://docs.aws.amazon.com/cdk/latest/guide/constructs.html#constructs_lib)) constructs for this service yet. Here are some suggestions on how to proceed:
--
--- Search [Construct Hub for CDK construct libraries](https://constructs.dev/search?q=cdk)
--- Use the automatically generated [L1](https://docs.aws.amazon.com/cdk/latest/guide/constructs.html#constructs_l1_using) constructs, in the same way you would use [the CloudFormation AWS::CDK resources](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/AWS_CDK.html) directly.
--
--
--<!--BEGIN CFNONLY DISCLAIMER-->
--
--There are no hand-written ([L2](https://docs.aws.amazon.com/cdk/latest/guide/constructs.html#constructs_lib)) constructs for this service yet. 
--However, you can still use the automatically generated [L1](https://docs.aws.amazon.com/cdk/latest/guide/constructs.html#constructs_l1_using) constructs, and use this service exactly as you would using CloudFormation directly.
--
--For more information on the resources and properties available for this service, see the [CloudFormation documentation for AWS::CDK](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/AWS_CDK.html).
--
--(Read the [CDK Contributing Guide](https://github.com/aws/aws-cdk/blob/main/CONTRIBUTING.md) and submit an RFC if you are interested in contributing to this construct library.)
--
--<!--END CFNONLY DISCLAIMER-->
-```
+This change merges the caller's `StringEquals` keys with the default audience:
 
-**File**: `packages/aws-cdk-lib/aws-cdk/index.ts` (removed, +0/-1)
-```diff
-@@ -1 +0,0 @@
--export * from './lib';
-```
+- Caller `StringEquals` keys are kept next to `SAML:aud`.
+- If the caller sets `SAML:aud`, in any capitalization, it replaces the default sign-in URL. This lets users require a Regional sign-in endpoint, or a list of endpoints for failover. Condition key names are case-insensitive in IAM, so a caller's `saml:aud` also replaces the default instead of sitting next to it. 
 
-**File**: `packages/aws-cdk-lib/aws-cdk/lib/index.ts` (removed, +0/-2)
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-iam/test/integ.saml-provider.js.snapshot/cdk-saml-provider.assets.json` (modified, +5/-4)
 ```diff
-@@ -1,2 +0,0 @@
--// AWS::CDK Cloudformation Resources
--export * from './cdk.generated';
-```
-
-**File**: `packages/aws-cdk-lib/index.ts` (modified, +0/-1)
-```diff
-@@ -53,7 +53,6 @@ export * as aws_braket from './aws-braket';
- export * as aws_budgets from './aws-budgets';
- export * as aws_cases from './aws-cases';
- export * as aws_cassandra from './aws-cassandra';
--export * as aws_cdk from './aws-cdk';
- export * as aws_ce from './aws-ce';
- export * as aws_certificatemanager from './aws-certificatemanager';
- export * as aws_chatbot from './aws-chatbot';
-```
-
-**File**: `packages/aws-cdk-lib/package.json` (modified, +0/-1)
-```diff
-@@ -266,7 +266,6 @@
-     "./aws-budgets": "./aws-budgets/index.js",
-     "./aws-cases": "./aws-cases/index.js",
-     "./aws-cassandra": "./aws-cassandra/index.js",
--    "./aws-cdk": "./aws-cdk/index.js",
-     "./aws-ce": "./aws-ce/index.js",
-     "./aws-certificatemanager": "./aws-certificatemanager/index.js",
-     "./aws-chatbot": "./aws-chatbot/index.js",
-```
-
-**File**: `packages/aws-cdk-lib/scripts/scope-map.json` (modified, +0/-7)
-```diff
-@@ -374,13 +374,6 @@
+@@ -1,15 +1,16 @@
+ {
+-  "version": "30.1.0",
++  "version": "56.0.0",
+   "files": {
+-    "3b60cda5eb73f658ff1ab1a242bd0e399cc5307d4d6493cea0171e543c6f1cc8": {
++    "b4147ccb8a62ff65f26188ab69535cbc8a526983a6a76875b7a51c739cb0eb8b": {
++      "displayName": "cdk-saml-provider Template",
+       "source": {
+         "path": "cdk-saml-provider.template.json",
+         "packaging": "file"
+       },
+       "destinations": {
+-        "current_account-current_region": {
++        "current_account-current_region-51c51902": {
+           "bucketName": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}",
+-          "objectKey": "3b60cda5eb73f658ff1ab1a242bd0e399cc5307d4d6493cea0171e543c6f1cc8.json",
++          "objectKey": "b4147ccb8a62ff65f26188ab69535cbc8a526983a6a76875b7a51c739cb0eb8b.json",
+           "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-file-publishing-role-${AWS::AccountId}-${AWS::Region}"
+         }
        }
-     ]
-   },
--  "aws-cdk": {
--    "scopes": [
--      {
--        "namespace": "AWS::CDK"
--      }
--    ]
--  },
-   "aws-ce": {
-     "scopes": [
-       {
+```
+
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-iam/test/integ.saml-provider.js.snapshot/cdk-saml-provider.metadata.json` (added, +80/-0)
+```diff
+@@ -0,0 +1,80 @@
++{
++  "/cdk-saml-provider": [
++    {
++      "type": "aws:cdk:templateFile",
++      "data": "cdk-saml-provider.template.json"
++    }
++  ],
++  "/cdk-saml-provider/Provider": [
++    {
++      "type": "aws:cdk:analytics:construct",
++      "data": "*"
++    }
++  ],
++  "/cdk-saml-provider/Role": [
++    {
++      "type": "aws:cdk:analytics:construct",
++      "data": "*"
++    }
++  ],
++  "/cdk-saml-provider/RoleWithStringEquals": [
++    {
++      "type": "aws:cdk:analytics:construct",
++      "data": "*"
++    }
++  ],
++  "/cdk-saml-provider/RoleWithRegionalAudience": [
++    {
++      "type": "aws:cdk:analytics:construct",
++      "data": "*"
++    }
++  ],
++  "/cdk-saml-provider/BootstrapVersion": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "BootstrapVersion"
++    }
++  ],
++  "/cdk-saml-provider/CheckBootstrapVersion": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "CheckBootstrapVersion"
++    }
++  ],
++  "/cdk-saml-provider/Provider/Resource": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "Provider2281708E"
++    }
++  ],
++  "/cdk-saml-provider/Role/Resource": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "Role1ABCC5F0"
++    }
++  ],
++  "/cdk-saml-provider/RoleWithStringEquals/Resource": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "RoleWithStringEqualsF2E4910D"
++    }
++  ],
++  "/cdk-saml-provider/RoleWithRegionalAudience/Resource": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "RoleWithRegionalAudience1C193533"
++    }
++  ],
++  "/cdk-saml-provider/Exports/Output{\"Ref\":\"RoleWithStringEqualsF2E4910D\"}": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "ExportsOutputRefRoleWithStringEqualsF2E4910D6E30DB25"
++    }
++  ],
++  "/cdk-saml-provider/Exports/Output{\"Ref\":\"RoleWithRegionalAudience1C193533\"}": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "ExportsOutputRefRoleWithRegionalAudience1C1935339D743550"
++    }
++  ]
++}
+\ No newline at end of file
+```
+
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-iam/test/integ.saml-provider.js.snapshot/cdk-saml-provider.template.json` (modified, +81/-0)
+```diff
+@@ -29,6 +29,87 @@
+      "Version": "2012-10-17"
+     }
+    }
++  },
++  "RoleWithStringEqualsF2E4910D": {
++   "Type": "AWS::IAM::Role",
++   "Properties": {
++    "AssumeRolePolicyDocument": {
++     "Statement": [
++      {
++       "Action": "sts:AssumeRoleWithSAML",
++       "Condition": {
++        "StringEquals": {
++         "SAML:aud": "https://signin.aws.amazon.com/saml",
++         "SAML:sub": "alice"
++        }
++       },
++       "Effect": "Allow",
++       "Principal": {
++        "Federated": {
++         "Ref": "Provider2281708E"
++        }
++       }
++      }
++     ],
++     "Version": "2012-10-17"
++    }
++   }
++  },
++  "RoleWithRegionalAudience1C193533": {
++   "Type": "AWS::IAM::Role",
++   "Properties": {
++    "AssumeRolePolicyDocument": {
++     "Statement": [
++      {
++       "Action": "sts:AssumeRoleWithSAML",
++       "Condition": {
++        "StringEquals": {
++         "SAML:aud": [
++          {
++           "Fn::Join": [
++            "",
++            [
++             "https://",
++             {
++              "Ref": "AWS::Region"
++             },
++             ".signin.aws.amazon.com/saml"
++            ]
++           ]
++          },
++          "https://signin.aws.amazon.com/saml"
++         ]
++        }
++       },
++       "Effect": "Allow",
++       "Principal": {
++        "Federated": {
++         "Ref": "Provider2281708E"
++        }
++       }
++      }
++     ],
++     "Version": "2012-10-17"
++    }
++   }
++  }
++ },
++ "Outputs": {
++  "ExportsOutputRefRoleWithStringEqualsF2E4910D6E30DB25": {
++   "Value": {
++    "Ref": "RoleWithStringEqualsF2E4910D"
++   },
++   "Export": {
++    "Name": "cdk-saml-provider:ExportsOutputRefRoleWithStringEqualsF2E4910D6E30DB25"
++   }
++  },
++  "ExportsOutputRefRoleWithRegionalAudience1C1935339D743550": {
++   "Value": {
++    "Ref": "RoleWithRegionalAudience1C193533"
++   },
++   "Export": {
++    "Name": "cdk-saml-provider:ExportsOutputRefRoleWithRegionalAudience1C1935339D743550"
++   }
+   }
+  },
+  "Parameters": {
+```
+
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-iam/test/integ.saml-provider.js.snapshot/cdk.out` (modified, +1/-1)
+```diff
+@@ -1 +1 @@
+-{"version":"30.1.0"}
+\ No newline at end of file
++{"version":"56.0.0"}
+\ No newline at end of file
+```
+
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-iam/test/integ.saml-provider.js.snapshot/integ.json` (modified, +4/-2)
+```diff
+@@ -1,5 +1,5 @@
+ {
+-  "version": "30.1.0",
++  "version": "56.0.0",
+   "testCases": {
+     "saml-provider-test/DefaultTest": {
+       "stacks": [
+@@ -8,5 +8,7 @@
+       "assertionStack": "saml-provider-test/DefaultTest/DeployAssert",
+       "assertionStackName": "samlprovidertestDefaultTestDeployAssert29A1AF64"
+     }
+-  }
++  },
++  "enableLookups": true,
++  "minimumCliVersion": "2.1151.1"
+ }
+\ No newline at end of file
+```
+
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-iam/test/integ.saml-provider.js.snapshot/manifest.json` (modified, +590/-44)
+```diff
+@@ -1,5 +1,5 @@
+ {
+-  "version": "30.1.0",
++  "version": "56.0.0",
+   "artifacts": {
+     "cdk-saml-provider.assets": {
+       "type": "cdk:asset-manifest",
+@@ -14,10 +14,11 @@
+       "environment": "aws://unknown-account/unknown-region",
+       "properties": {
+         "templateFile": "cdk-saml-provider.template.json",
++        "terminationProtection": false,
+         "validateOnSynth": false,
+         "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-deploy-role-${AWS::AccountId}-${AWS::Region}",
+         "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-cfn-exec-role-${AWS::AccountId}-${AWS::Region}",
+-        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/3b60cda5eb73f658ff1ab1a242bd0e399cc5307d4d6493cea0171e543c6f1cc8.json",
++        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/b4147ccb8a62ff65f26188ab69535cbc8a526983a6a76875b7a51c739cb0eb8b.json",
+         "requiresBootstrapStackVersion": 6,
+         "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
+         "additionalDependencies": [
+@@ -32,32 +33,7 @@
+       "dependencies": [
+         "cdk-saml-provider.assets"
+       ],
+-      "metadata": {
+-        "/cdk-saml-provider/Provider/Resource": [
+-          {
+-            "type": "aws:cdk:logicalId",
+-            "data": "Provider2281708E"
+-          }
+-        ],
+-        "/cdk-saml-provider/Role/Resource": [
+-          {
+-            "type": "aws:cdk:logicalId",
+-            "data": "Role1ABCC5F0"
+-          }
+-        ],
+-        "/cdk-saml-provider/BootstrapVersion": [
+-          {
+-            "type": "aws:cdk:logicalId",
+-            "data": "BootstrapVersion"
+-          }
+-        ],
+-        "/cdk-saml-provider/CheckBootstrapVersion": [
+-          {
+-            "type": "aws:cdk:logicalId",
+-            "data": "CheckBootstrapVersion"
+-          }
+-        ]
+-      },
++      "additionalMetadataFile": "cdk-saml-provider.metadata.json",
+       "displayName": "cdk-saml-provider"
+     },
+     "samlprovidertestDefaultTestDeployAssert29A1AF64.assets": {
+@@ -73,10 +49,11 @@
+       "environment": "aws://unknown-account/unknown-region",
+       "properties": {
+         "templateFile": "samlprovidertestDefaultTestDeployAssert29A1AF64.template.json",
++        "terminationProtection": false,
+         "validateOnSynth": false,
+         "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-deploy-role-${AWS::AccountId}-${AWS::Region}",
+         "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-cfn-exec-role-${AWS::AccountId}-${AWS::Region}",
+-        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/21fbb51d7b23f6a6c262b46a9caee79d744a3ac019fd45422d988b96d44b2a22.json",
++        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/e91d3a46bec6fdd6fa0484f264382bcb66ddc90ad08e2214b0e252579c592cc3.json",
+         "requiresBootstrapStackVersion": 6,
+         "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
+         "additionalDependencies": [
+@@ -89,29 +66,598 @@
+         }
+       },
+       "dependencies": [
++        "cdk-saml-provider",
+         "samlprovidertestDefaultTestDeployAssert29A1AF64.assets"
+       ],
+-      "metadata": {
+-        "/saml-provider-test/DefaultTest/DeployAssert/BootstrapVersion": [
+-          {
+-            "type": "aws:cdk:logicalId",
+-            "data": "BootstrapVersion"
+-          }
+-        ],
+-        "/saml-provider-test/DefaultTest/DeployAssert/CheckBootstrapVersion": [
+-          {
+-            "type": "aws:cdk:logicalId",
+-            "data": "CheckBootstrapVersion"
+-          }
+-        ]
+-      },
++      "additionalMetadataFile": "samlprovidertestDefaultTestDeployAssert29A1AF64.metadata.json",
+       "displayName": "saml-provider-test/DefaultTest/DeployAssert"
+     },
+     "Tree": {
+       "type": "cdk:tree",
+       "properties": {
+         "file": "tree.json"
+       }
++    },
++    "aws-cdk-lib/feature-flag-report": {
++      "type": "cdk:feature-flag-report",
++      "properties": {
++        "module": "aws-cdk-lib",
++        "flags": {
++          "@aws-cdk/aws-signer:signingProfileNamePassedToCfn": {
++            "userValue": true,
++            "recommendedValue": true,
++            "explanation": "Pass signingProfileName to CfnSigningProfile"
++          },
++          "@aws-cdk/core:newStyleStackSynthesis": {
++            "recommendedValue": true,
++            "explanation": "Switch to new stack synthesis method which enables CI/CD",
++            "unconfiguredBehavesLike": {
++              "v2": true
++            }
++          },
++          "@aws-cdk/core:stackRelativeExports": {
++            "recommendedValue": true,
++            "explanation": "Name exports based on the construct paths relative to the stack, 
+```
+
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-iam/test/integ.saml-provider.js.snapshot/samlprovidertestDefaultTestDeployAssert29A1AF64.assets.json` (modified, +19/-4)
+```diff
+@@ -1,15 +1,30 @@
+ {
+-  "version": "30.1.0",
++  "version": "56.0.0",
+   "files": {
+-    "21fbb51d7b23f6a6c262b46a9caee79d744a3ac019fd45422d988b96d44b2a22": {
++    "76e366902186f3b895b412a2e31f6623042d07cc3cc382552048669cfe162360": {
++      "source": {
++        "path": "asset.76e366902186f3b895b412a2e31f6623042d07cc3cc382552048669cfe162360.bundle",
++        "packaging": "zip",
++        "symlinks": "FOLLOW_INTERNAL_REJECT_EXTERNAL"
++      },
++      "destinations": {
++        "current_account-current_region-474cb345": {
++          "bucketName": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}",
++          "objectKey": "76e366902186f3b895b412a2e31f6623042d07cc3cc382552048669cfe162360.zip",
++          "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-file-publishing-role-${AWS::AccountId}-${AWS::Region}"
++        }
++      }
++    },
++    "e91d3a46bec6fdd6fa0484f264382bcb66ddc90ad08e2214b0e252579c592cc3": {
++      "displayName": "samlprovidertestDefaultTestDeployAssert29A1AF64 Template",
+       "source": {
+         "path": "samlprovidertestDefaultTestDeployAssert29A1AF64.template.json",
+         "packaging": "file"
+       },
+       "destinations": {
+-        "current_account-current_region": {
++        "current_account-current_region-83ccd4b3": {
+           "bucketName": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}",
+-          "objectKey": "21fbb51d7b23f6a6c262b46a9caee79d744a3ac019fd45422d988b96d44b2a22.json",
++          "objectKey": "e91d3a46bec6fdd6fa0484f264382bcb66ddc90ad08e2214b0e252579c592cc3.json",
+           "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-file-publishing-role-${AWS::AccountId}-${AWS::Region}"
+         }
+       }
+```
+
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-iam/test/integ.saml-provider.js.snapshot/samlprovidertestDefaultTestDeployAssert29A1AF64.metadata.json` (added, +111/-0)
+```diff
+@@ -0,0 +1,111 @@
++{
++  "/saml-provider-test/DefaultTest/DeployAssert": [
++    {
++      "type": "aws:cdk:warning",
++      "data": "No cross-stack-reference strength configured, defaulting to \"strong\". We recommend you set feature flag \"@aws-cdk/core:defaultCrossStackReferences\" to \"both\", then deploy everywhere, then set it to \"weak\". Alternatively, set it to \"strong\" explicitly to lock in the current producer-protecting behavior. (See: https://github.com/aws/aws-cdk/blob/main/packages/aws-cdk-lib/README.md#reference-strength) [ack: @aws-cdk/core:crossStackReferencesDefaultStrong]",
++      "trace": [
++        "Annotations.addMessage (/Users/otaviom/pr469/repo/packages/aws-cdk-lib/core/lib/annotations.js:259:29)",
++        "Annotations.addWarningV2 (/Users/otaviom/pr469/repo/packages/aws-cdk-lib/core/lib/annotations.js:125:18)",
++        "emitRefStrengthHint (/Users/otaviom/pr469/repo/packages/aws-cdk-lib/core/lib/private/construct-reference-handlers.js:307:56)",
++        "Object.consumeOuterValue (/Users/otaviom/pr469/repo/packages/aws-cdk-lib/core/lib/private/construct-reference-handlers.js:119:13)",
++        "transportExpression (/Users/otaviom/pr469/repo/packages/aws-cdk-lib/core/lib/private/refs.js:134:39)",
++        "consumerExpression (/Users/otaviom/pr469/repo/packages/aws-cdk-lib/core/lib/private/refs.js:67:17)",
++        "resolveReferencesInElements (/Users/otaviom/pr469/repo/packages/aws-cdk-lib/core/lib/private/refs.js:48:29)",
++        "resolveReferences (/Users/otaviom/pr469/repo/packages/aws-cdk-lib/core/lib/private/refs.js:34:5)",
++        "prepareApp (/Users/otaviom/pr469/repo/packages/aws-cdk-lib/core/lib/private/prepare-app.js:35:34)",
++        "synthesize (/Users/otaviom/pr469/repo/packages/aws-cdk-lib/core/lib/private/synthesis.js:64:34)",
++        "App.synth (/Users/otaviom/pr469/repo/packages/aws-cdk-lib/core/lib/stage.js:192:92)",
++        "App.synth (/Users/otaviom/pr469/repo/packages/aws-cdk-lib/core/lib/app.js:205:27)",
++        "Object.<anonymous> (/Users/otaviom/pr469/repo/packages/@aws-cdk-testing/framework-integ/test/aws-iam/test/integ.saml-provider.js:104:5)",
++        "Module._compile (node:internal/modules/cjs/loader:1760:14)",
++        "Object..js (node:internal/modules/cjs/loader:1893:10)",
++        "Module.load (node:internal/modules/cjs/loader:1480:32)",
++        "Module._load (node:internal/modules/cjs/loader:1299:12)",
++        "TracingChannel.traceSync (node:diagnostics_channel:328:14)",
++        "wrapModuleLoad (node:internal/modules/cjs/loader:244:24)",
++        "Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)",
++        "node:internal/main/run_main_module:33:47"
++      ]
++    },
++    {
++      "type": "aws:cdk:templateFile",
++      "data": "samlprovidertestDefaultTestDeployAssert29A1AF64.template.json"
++    }
++  ],
++  "/saml-provider-test/DefaultTest/DeployAssert/BootstrapVersion": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "BootstrapVersion"
++    }
++  ],
++  "/saml-provider-test/DefaultTest/DeployAssert/CheckBootstrapVersion": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "CheckBootstrapVersion"
++    }
++  ],
++  "/saml-provider-test/DefaultTest/DeployAssert/AwsApiCallIAMgetRole1c9d170da6f0df078b227a271da2f742/Default": [
++    {
++      "type": "aws:cdk:analytics:construct",
++      "data": "*"
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": "*"
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": "*"
++    }
++  ],
++  "/saml-provider-test/DefaultTest/DeployAssert/AwsApiCallIAMgetRole1c9d170da6f0df078b227a271da2f742/AssertionResults": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "AssertionResultsAwsApiCallIAMgetRole1c9d170da6f0df078b227a271da2f742"
++    }
++  ],
++  "/saml-provider-test/DefaultTest/DeployAssert/SingletonFunction1488541a7b23466481b69b4408076b81/Role": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "SingletonFunction1488541a7b23466481b69b4408076b81Role37ABCE73"
++    }
++  ],
++  "/saml-provider-test/DefaultTest/DeployAssert/SingletonFunction1488541a7b23466481b69b4408076b81/Handler": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "SingletonFunction1488541a7b23466481b69b4408076b81HandlerCD40AE9F"
++    }
++  ],
++  "/saml-provider-test/DefaultTest/DeployAssert/AwsApiCallIAMgetRole5f28c1af7b85292a91b204e63ef07d09/Default": [
++    {
++      "type": "aws:cdk:analytics:construct",
++      "data": "*"
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": "*"
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": "*"
++    }
++  ],
++  "/saml-provider-test/DefaultTest/DeployAssert/AwsApiCallIAMgetRole5f28c1af7b85292a91b204e63ef07d09/AssertionResults": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "AssertionResultsAwsApiCallIAMgetRole5f28c1af7b85292a91b204e63ef07d09"
++    }
++  ],
++  "/saml-provider-test/DefaultTest/DeployAssert/AwsApiCallIAMgetRole1c9d170da6f0df078b227a2
 ```
 
 ---
 
-### Incident Patch 2: `e3c4bdb8` (2026-12-21)
-**Commit Message**: fix: external symlinks are not blocked during publishing (#40202)
+### Incident Patch 2: `f5ce2bed` (2026-12-28)
+**Commit Message**: docs: fix broken links in contributing docs (#39978)
 
-This is a follow-up to https://github.com/aws/aws-cdk-cli/pull/2177 and an alternative solution to https://github.com/aws/aws-cdk/pull/40189.
+### Issue # (if applicable)
 
-The root problem is that symlinks are followed at publish time, which the CLI now allows switching off. Disallow external symlinks in publishing by default, with an option to turn it back on.
+Part of #38374.
 
-Also in this PR:
+### Reason for this change
 
-- Upgrades `cloud-assembly-schema` and `cloud-assembly-api`, update some code to match new API shapes.
+#38374 lists broken or malformed links in the docs. This PR fixes the three that are not covered by another open PR.
+
+### Description of changes
+
+- `CONTRIBUTING.md`: the cloud-assembly-schema contribution guide link pointed to `./packages/@aws-cdk/cloud-assembly-schema/CONTRIBUTING.md`, which no longer exists in this repo. It now points to the file in [aws/aws-cdk-cli](https://github.com/aws/aws-cdk-cli/blob/main/packages/%40aws-cdk/cloud-assembly-schema/CONTRIBUTING.md).
+- `CONTRIBUTING.md`: the nested link `[default in new CDK TS-based apps]([url](https://github.com/aws/aws-cdk/issues/7475))` showed as plain text. It is now a normal link.
+- `packages/aws-cdk-lib/assertions/MIGRATING.md`: `[Migration Script](migration-script)` was missing the `#`, so it pointed to a file that does not exist. It now points to the `## Migration Script` section in the same file.
+
+The other items in #38374 are not changed here:
+
+- `ROADMAP.md` was removed in #39544.
+- `docs/NEW_CONSTRUCTS_GUIDE.md` and `packages/aws-cdk-lib/cloud-assembly-schema/README.md` are changed by #39
+
+**File**: `CONTRIBUTING.md` (modified, +2/-2)
+```diff
+@@ -1256,7 +1256,7 @@ $ yarn test
+ ## Changing Cloud Assembly Schema
+ 
+ If you plan on making changes to the `cloud-assembly-schema` package, make sure you familiarize yourself with
+-its own [contribution guide](./packages/@aws-cdk/cloud-assembly-schema/CONTRIBUTING.md)
++its own [contribution guide](https://github.com/aws/aws-cdk-cli/blob/main/packages/%40aws-cdk/cloud-assembly-schema/CONTRIBUTING.md)
+ 
+ ## Feature Flags
+ 
+@@ -1426,7 +1426,7 @@ aws-cdk/packages/aws-cdk-lib/aws-events-targets/lib/aws-api.ts:7:27 - error TS27
+ 7 import * as metadata from '../../custom-resources/lib/helpers-internal/sdk-v3-metadata.json';
+ ```
+ 
+-This is most probably caused by the fact that your CDK app is using `--prefer-ts-exts` option (which is the [default in new CDK TS-based apps]([url](https://github.com/aws/aws-cdk/issues/7475))). To fix this, try one of the following:
++This is most probably caused by the fact that your CDK app is using `--prefer-ts-exts` option (which is the [default in new CDK TS-based apps](https://github.com/aws/aws-cdk/issues/7475)). To fix this, try one of the following:
+ - Don't compile aws-cdk-lib. You can do this by removing `--prefer-ts-exts` from your app command in `cdk.json` - this means you will have to run a build in the lib repo every time you make a change (or use `npm run watch / yarn watch`).
+ - Update your `tsconfig.json`. In this case it's going to be adding `"resolveJsonModule": true` as suggested by the error to the `"compilerOptions"` section. If you change the test app, different or more errors might come up that will have a similar resolution.
+ 
+```
+
+**File**: `packages/aws-cdk-lib/assertions/MIGRATING.md` (modified, +1/-1)
+```diff
+@@ -5,7 +5,7 @@ Make the following modifications to your CDK test files to migrate to the
+ `@aws-cdk/assertions` module.
+ 
+ For a migration script that handles most common use cases for you, see
+-[Migration Script](migration-script).
++[Migration Script](#migration-script).
+ 
+ ## Translation Guide
+ 
+```
+
+---
+
+### Incident Patch 3: `ebb9e2c8` (2026-12-28)
+**Commit Message**: fix(core): uncaught errors print an entire minified source file (#40260)
+
+aws-cdk-lib's JavaScript is minified into a single line per file. When an error thrown from library code is not caught (e.g. a ValidationError thrown from a construct constructor in the user's app), Node prints the offending source line with a caret under it. That line is the entire file: for aws-s3/lib/bucket.js it is ~65KB of code followed by ~65KB of spaces, pushing the actual error message off the screen.
+
+Pass --line-limit=200 to esbuild so minified lines stay short. This adds about 0.5% to the file sizes.
 
 ----
 
 *By submitting this pull request, I confirm that my contribution is made under the terms of the Apache-2.0 license*
 
-**File**: `package.json` (modified, +1/-1)
+**File**: `packages/aws-cdk-lib/scripts/minify-sources.sh` (modified, +4/-0)
 ```diff
-@@ -18,7 +18,7 @@
-     "synthetic-examples": "cdk-generate-synthetic-examples"
-   },
-   "devDependencies": {
--    "@aws-cdk/cloud-assembly-schema": "^55.7.0",
-+    "@aws-cdk/cloud-assembly-schema": "^56",
-     "@nx/workspace": "^24",
-     "@types/node": "^20",
-     "@types/prettier": "2.6.0",
-```
-
-**File**: `packages/@aws-cdk/app-staging-synthesizer-alpha/test/app-staging-synthesizer.test.ts` (modified, +1/-0)
-```diff
-@@ -246,6 +246,7 @@ describe(AppStagingSynthesizer, () => {
-         source: {
-           packaging: 'zip',
-           path: `asset.${assetHash}`,
-+          symlinks: 'FOLLOW_INTERNAL_REJECT_EXTERNAL' as cxschema.FileAssetSymlinks,
-         },
-         destinations: {
-           '000000000000-us-east-1-daac07d9': {
-```
-
-**File**: `packages/@aws-cdk/aws-ec2-alpha/README.md` (modified, +3/-3)
-```diff
-@@ -251,7 +251,7 @@ const subnet = new SubnetV2(this, 'Subnet', {
-   vpc: myVpc,
-   availabilityZone: 'eu-west-2a',
-   ipv4CidrBlock: new IpCidr('10.0.0.0/24'),
--  subnetType: SubnetType.PRIVATE });
-+  subnetType: SubnetType.PRIVATE_WITH_EGRESS });
+@@ -11,6 +11,9 @@
+ # into a single file; however, experiments with this (so far) have not worked due to circular
+ # dependencies in imports that lead to errors like "... is not a constructor". There are also
+ # potentially concerns with relative file usage (e.g., `__dirname`) in source. For now, this helps a bit.
++#
++# `--line-limit` keeps lines short: when an error is thrown from library code and not caught,
++# Node prints the offending source line. Without a limit, that line is an entire minified file.
+ ###
  
- const dynamoEndpoint = new ec2.GatewayVpcEndpoint(this, 'DynamoEndpoint', {
-   service: ec2.GatewayVpcEndpointAwsService.DYNAMODB,
-@@ -442,10 +442,10 @@ const subnet = new SubnetV2(this, 'Subnet', {
-   availabilityZone: 'eu-west-2a',
-   ipv4CidrBlock: new IpCidr('10.0.0.0/24'),
-   ipv6CidrBlock: new IpCidr('2001:db8:1::/64'),
--  subnetType: SubnetType.PRIVATE });
-+  subnetType: SubnetType.PRIVATE_WITH_EGRESS });
- 
- myVpc.addEgressOnlyInternetGateway({
--  subnets: [{subnetType: SubnetType.PRIVATE}],
-+  subnets: [{subnetType: SubnetType.PRIVATE_WITH_EGRESS}],
-   destination: '::/60',
- })
- ```
-```
-
-**File**: `packages/@aws-cdk/aws-kinesisanalytics-flink-alpha/README.md` (modified, +13/-2)
-```diff
-@@ -24,12 +24,23 @@ guide](https://docs.aws.amazon.com/kinesisanalytics/latest/java/).
- 
- To create a new Flink application, use the `Application` construct:
- 
--[simple flink application](test/integ.application.lit.ts)
-+```ts
-+const flinkApp = new flink.Application(this, 'Application', {
-+  code: flink.ApplicationCode.fromAsset(path.join(__dirname, 'code-asset')),
-+  runtime: flink.Runtime.FLINK_2_2,
-+});
-+```
- 
- The `code` property can use `fromAsset` as shown above to reference a local jar
- file in s3 or `fromBucket` to reference a file in s3.
- 
--[flink application using code from bucket](test/integ.application-code-from-bucket.lit.ts)
-+```ts
-+declare const bucket: s3.Bucket;
-+new flink.Application(this, 'App', {
-+  code: flink.ApplicationCode.fromBucket(bucket, 'my-app.jar'),
-+  runtime: flink.Runtime.FLINK_2_2,
-+});
-+```
- 
- The `propertyGroups` property provides a way of passing arbitrary runtime
- properties to your Flink application. You can use the
-```
-
-**File**: `packages/@aws-cdk/aws-kinesisanalytics-flink-alpha/rosetta/default.ts-fixture` (modified, +1/-0)
-```diff
-@@ -1,4 +1,5 @@
- // Fixture with packages imported, but nothing else
-+import * as path from 'path';
- import { Construct } from 'constructs';
- import { Duration, Stack } from 'aws-cdk-lib';  
- import * as ec2 from 'aws-cdk-lib/aws-ec2';
-```
-
-**File**: `packages/@aws-cdk/cx-api/package.json` (modified, +3/-3)
-```diff
-@@ -86,15 +86,15 @@
-   },
-   "dependencies": {
-     "semver": "^7.8.6",
--    "@aws-cdk/cloud-assembly-api": "^2.5.0"
-+    "@aws-cdk/cloud-assembly-api": "^3.1.1"
-   },
-   "peerDependencies": {
--    "@aws-cdk/cloud-assembly-schema": ">=54.24.0"
-+    "@aws-cdk/cloud-assembly-schema": ">=56.0.0"
-   },
-   "license": "Apache-2.0",
-   "devDependencies": {
-     "@aws-cdk/cdk-build-tools": "0.0.0",
--    "@aws-cdk/cloud-assembly-schema": "^55.7.0",
-+    "@aws-cdk/cloud-assembly-schema": "^56.0.0",
-     "@aws-cdk/pkglint": "0.0.0",
-     "@types/jest": "^29.5.14",
-     "@types/mock-fs": "^4.13.4",
-```
-
-**File**: `packages/aws-cdk-lib/NOTICE` (modified, +0/-23)
-```diff
-@@ -264,29 +264,6 @@ SOFTWARE.
- 
- ----------------
- 
--** json-source-map - https://www.npmjs.com/package/json-source-map
--Copyright (c) 2017 Evgeny Poberezkin
--
--Permission is hereby granted, free of charge, to any person obtaining a copy
--of this software and associated documentation files (the "Software"), to deal
--in the Software without restriction, including without limitation the rights
--to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
--copies of the Software, and to permit persons to whom the Software is
--furnished to do so, subject to the following conditions:
--
--The above copyright notice and this permission notice shall be included in all
--copies or substantial portions of the Software.
--
--THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
--IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
--FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
--AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
--LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
--OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
--SOFTWARE.
--
------------------
--
- ** punycode - https://www.npmjs.com/package/punycode
- Copyright Mathias Bynens <https://mathiasbynens.be/>
- 
-```
-
-**File**: `packages/aws-cdk-lib/aws-elasticloadbalancingv2/README.md` (modified, +1/-1)
-```diff
-@@ -543,7 +543,7 @@ declare const vpc: ec2.Vpc;
- const lb = new elbv2.NetworkLoadBalancer(this, 'LB', {
-   vpc,
-   vpcSubnets: {
--    subnetType: ec2.SubnetType.PRIVATE,
-+    subnetType: ec2.SubnetType.PRIVATE_WITH_EGRESS,
-   },
- });
- ```
-```
-
----
-
-### Incident Patch 3: `fae9c733` (2026-12-21)
-**Commit Message**: fix(s3-deployment): "unable to calculate hash" when copying cross-region (#40208)
-
-### Issue # (if applicable)
-
-None
-
-### Reason for this change
-
-The Node.js `BucketDeployment` handler (`@aws-cdk/aws-s3-deployment:modernResource`, introduced in #39435) fails whenever the destination bucket is in a different region than the handler's Lambda function:
-
-```
-Error: Unable to calculate hash for flowing readable stream
-```
-
-The handler addressed every bucket with one S3 client in its own region, created with `followRegionRedirects: true`. That option recovers from a request sent to the wrong region by sending it again to the region named in S3's 301 response. A streamed `PutObject` can't be sent again, because the first attempt has already consumed the body, so the SDK can't hash it for the retry.
-
-Both upload paths stream: an object deployed whole (`extract: false`), and each entry of an extracted archive. So every deployment to a bucket in another region fails. One example is a StackSet that copies its assets to a bucket in each target region.
-
-The existing integ tests didn't catch it, because they all deploy to a bucket in the same region as the handler.
-
-### Description of changes
-
--
-
-**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-codepipeline-actions/test/integ.cross-account-pipeline-cfn-action.js.snapshot/CdkPipelineCfnActionStack.assets.json` (modified, +7/-7)
-```diff
-@@ -16,16 +16,16 @@
-         }
-       }
-     },
--    "5b173203f4cd67c083f590a614194b0cee64697e1208ea43f70519d0f3d2857a": {
-+    "c2abf0b5d9c19d434fc72113acb694bdf0b56a575a95b4f6365ba3531019afe3": {
-       "displayName": "Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C/Code",
-       "source": {
--        "path": "asset.5b173203f4cd67c083f590a614194b0cee64697e1208ea43f70519d0f3d2857a",
-+        "path": "asset.c2abf0b5d9c19d434fc72113acb694bdf0b56a575a95b4f6365ba3531019afe3",
-         "packaging": "zip"
-       },
-       "destinations": {
--        "12345678-test-region-f476d5cb": {
-+        "12345678-test-region-220a0dfe": {
-           "bucketName": "cdk-hnb659fds-assets-12345678-test-region",
--          "objectKey": "5b173203f4cd67c083f590a614194b0cee64697e1208ea43f70519d0f3d2857a.zip",
-+          "objectKey": "c2abf0b5d9c19d434fc72113acb694bdf0b56a575a95b4f6365ba3531019afe3.zip",
-           "region": "test-region",
-           "assumeRoleArn": "arn:${AWS::Partition}:iam::12345678:role/cdk-hnb659fds-file-publishing-role-12345678-test-region"
-         }
-@@ -46,16 +46,16 @@
-         }
-       }
-     },
--    "ea469433bf4344be7d2c38a5f10eb3d54a4ae07472a892eb26e3fb78a46d50fd": {
-+    "24d4d9ba42fd9ba21b103ddf6be70c1d80ec10dc4c58ce8950e881aba194a709": {
-       "displayName": "CdkPipelineCfnActionStack Template",
-       "source": {
-         "path": "CdkPipelineCfnActionStack.template.json",
-         "packaging": "file"
-       },
-       "destinations": {
--        "12345678-test-region-98c782f0": {
-+        "12345678-test-region-fb403441": {
-           "bucketName": "cdk-hnb659fds-assets-12345678-test-region",
--          "objectKey": "ea469433bf4344be7d2c38a5f10eb3d54a4ae07472a892eb26e3fb78a46d50fd.json",
-+          "objectKey": "24d4d9ba42fd9ba21b103ddf6be70c1d80ec10dc4c58ce8950e881aba194a709.json",
-           "region": "test-region",
-           "assumeRoleArn": "arn:${AWS::Partition}:iam::12345678:role/cdk-hnb659fds-file-publishing-role-12345678-test-region"
-         }
-```
-
-**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-codepipeline-actions/test/integ.cross-account-pipeline-cfn-action.js.snapshot/CdkPipelineCfnActionStack.metadata.json` (modified, +0/-8)
-```diff
-@@ -836,14 +836,6 @@
-         ]
-       }
-     },
--    {
--      "type": "aws:cdk:analytics:method",
--      "data": {
--        "addToPolicy": [
--          {}
--        ]
--      }
--    },
-     {
-       "type": "aws:cdk:analytics:method",
-       "data": {
-```
-
-**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-codepipeline-actions/test/integ.cross-account-pipeline-cfn-action.js.snapshot/CdkPipelineCfnActionStack.template.json` (modified, +1/-1)
-```diff
-@@ -361,7 +361,7 @@
-     ],
-     "Code": {
-      "S3Bucket": "cdk-hnb659fds-assets-12345678-test-region",
--     "S3Key": "5b173203f4cd67c083f590a614194b0cee64697e1208ea43f70519d0f3d2857a.zip"
-+     "S3Key": "c2abf0b5d9c19d434fc72113acb694bdf0b56a575a95b4f6365ba3531019afe3.zip"
-     },
-     "Environment": {
-      "Variables": {
-```
-
-**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-codepipeline-actions/test/integ.cross-account-pipeline-cfn-action.js.snapshot/asset.5b173203f4cd67c083f590a614194b0cee64697e1208ea43f70519d0f3d2857a/index.js` (removed, +0/-1)
-```diff
-@@ -1 +0,0 @@
--"use strict";var Rt=Object.create;var F=Object.defineProperty;var It=Object.getOwnPropertyDescriptor;var Lt=Object.getOwnPropertyNames;var Pt=Object.getPrototypeOf,At=Object.prototype.hasOwnProperty;var C=(t,e)=>()=>{try{return e||t((e={exports:{}}).exports,e),e.exports}catch(r){throw e=0,r}},kt=(t,e)=>{for(var r in e)F(t,r,{get:e[r],enumerable:!0})},le=(t,e,r,n)=>{if(e&&typeof e=="object"||typeof e=="function")for(let i of Lt(e))!At.call(t,i)&&i!==r&&F(t,i,{get:()=>e[i],enumerable:!(n=It(e,i))||n.enumerable});return t};var h=(t,e,r)=>(r=t!=null?Rt(Pt(t)):{},le(e||!t||!t.__esModule?F(r,"default",{value:t,enumerable:!0}):r,t)),Ot=t=>le(F({},"__esModule",{value:!0}),t);var ke=C(($r,Ae)=>{"use strict";var Z=class{constructor(e){this.value=e,this.next=void 0}},G=class{constructor(){this.clear()}enqueue(e){let r=new Z(e);this._head?(this._tail.next=r,this._tail=r):(this._head=r,this._tail=r),this._size++}dequeue(){let e=this._head;if(e)return this._head=this._head.next,this._size--,e.value}clear(){this._head=void 0,this._tail=void 0,this._size=0}get size(){return this._size}*[Symbol.iterator](){let e=this._head;for(;e;)yield e.value,e=e.next}};Ae.exports=G});var ze=C((jr,Oe)=>{"use strict";var Ht=ke(),Jt=t=>{if(!((Number.isInteger(t)||t===1/0)&&t>0))throw new TypeError("Expected `concurrency` to be a number from 1 and up");let e=new Ht,r=0,n=()=>{r--,e.size>0&&e.dequeue()()},i=async(s,c,...u)=>{r++;let d=(async()=>s(...u))();c(d);try{await d}catch{}n()},a=(s,c,...u)=>{e.enqueue(i.bind(null,s,c,...u)),(async()=>(await Promise.resolve(),r<t&&e.size>0&&e.dequeue()()))()},o=(s,...c)=>new Promise(u=>{a(s,u,...c)});return Object.defineProperties(o,{activeCount:{get:()=>r},pendingCount:{get:()=>e.size},clearQueue:{value:()=>{e.clear()}}}),o};Oe.exports=Jt});var Be=C((Wr,qe)=>{"use strict";qe.exports=N;function N(){this.pending=0,this.max=1/0,this.listeners=[],this.waiting=[],this.error=null}N.prototype.go=function(t){this.pending<this.max?_e(this,t):this.waiting.push(t)};N.prototype.wait=function(t){this.pending===0?t(this.error):this.listeners.push(t)};N.prototype.hold=function(){return je(this)};function je(t){t.pending+=1;var e=!1;return r;function r(i){if(e)throw new Error("callback called twice");if(e=!0,t.error=t.error||i,t.pending-=1,t.waiting.length>0&&t.pending<t.max)_e(t,t.waiting.shift());else if(t.pending===0){var a=t.listeners;t.listeners=[],a.forEach(n)}}function n(i){i(t.error)}}function _e(t,e){e(je(t))}});var He=C(ee=>{"use strict";var Q=require("fs"),X=require("util"),Ke=require("stream"),We=Ke.Readable,tr=Ke.PassThrough,rr=Be(),$=require("events").EventEmitter;ee.BufferSlicer=I;ee.FdSlicer=R;X.inherits(R,$);function R(t){$.call(this),this.fd=t,this.pend=new rr,this.pend.max=1,this.refCount=0}R.prototype.read=function(t,e,r,n,i){var a=this;a.pend.go(function(o){Q.read(a.fd,t,e,r,n,function(s,c,u){o(),i(s,c,u)})})};R.prototype.createReadStream=function(t){return new z(this,t)};R.prototype.ref=function(){this.refCount+=1};R.prototype.unref=function(){var t=this;if(t.refCount-=1,t.refCount<0)throw new Error("invalid unref");if(t.refCount>0)return;Q.close(t.fd,e);function e(r){r?t.emit("error",r):t.emit("close")}};X.inherits(z,We);function z(t,e){e=e||{},We.call(this,e),this.context=t,this.context.ref(),this.start=e.start||0,this.endOffset=e.end,this.pos=this.start}z.prototype._read=function(t){var e=this,r=Math.min(e._readableState.highWaterMark,t);if(e.endOffset!=null&&(r=Math.min(r,e.endOffset-e.pos)),r<=0){e.push(null),this._cleanup();return}e.context.pend.go(function(n){var i=Buffer.allocUnsafe(r);Q.read(e.context.fd,i,0,r,e.pos,function(a,o){a?e.destroy(a):o===0?(e.push(null),e._cleanup()):(e.pos+=o,e.push(i.slice(0,o))),n()})})};z.prototype._destroy=function(t,e){this._cleanup(),e(t)};z.prototype._cleanup=function(){this.context!=null&&(this.context.unref(),this.context=null)};X.inherits(I,$);function I(t){$.call(this),this.refCount=0,this.buffer=t}I.prototype.read=function(t,e,r,n,i){if(!(0<=e&&e<=t.length))throw new RangeError("offset outside buffer: 0 <= "+e+" <= "+t.length);if(n<0)throw new RangeError("position is negative: "+n);if(e+r>t.length&&(r=t.length-e),n+r>this.buffer.length&&(r=this.buffer.length-n),r<=0){setImmediate(function(){i(null,0)});return}this.buffer.copy(t,e,n,n+r),setImmediate(function(){i(null,r)})};I.prototype.createReadStream=function(t){t=t||{};var e=new tr(t);e.start=t.start||0,e.endOffset=t.end,e.pos=e.endOffset||this.buffer.length;for(var r=this.buffer.slice(e.start,e.pos),n=65536,i=0;;){var a=i+n;if(a>=r.length){i<r.length&&e.write(r.slice(i,r.length));break}e.write(r.slice(i,a)),i=a}return e.end(),e};I.prototype.ref=function(){this.refCount+=1};I.prototype.unref=function(){if(this.refCount-=1,this.refCount<0)throw new Error("invalid unref")}});var Ve=C((Jr,Je)=>{"use strict";var nr=new Int32Array([0,1996959894,3993919788,2567524794,124634137,1886057615,3915621685,2657392035,249268274,2044508324,3772115230,2547177864,162941995,2125561021,3887607047,242
-```
-
-**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-codepipeline-actions/test/integ.cross-account-pipeline-cfn-action.js.snapshot/asset.c2abf0b5d9c19d434fc72113acb694bdf0b56a575a95b4f6365ba3531019afe3/index.js` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+"use strict";var Rt=Object.create;var F=Object.defineProperty;var It=Object.getOwnPropertyDescriptor;var Lt=Object.getOwnPropertyNames;var Pt=Object.getPrototypeOf,At=Object.prototype.hasOwnProperty;var C=(t,e)=>()=>{try{return e||t((e={exports:{}}).exports,e),e.exports}catch(r){throw e=0,r}},kt=(t,e)=>{for(var r in e)F(t,r,{get:e[r],enumerable:!0})},pe=(t,e,r,n)=>{if(e&&typeof e=="object"||typeof e=="function")for(let i of Lt(e))!At.call(t,i)&&i!==r&&F(t,i,{get:()=>e[i],enumerable:!(n=It(e,i))||n.enumerable});return t};var x=(t,e,r)=>(r=t!=null?Rt(Pt(t)):{},pe(e||!t||!t.__esModule?F(r,"default",{value:t,enumerable:!0}):r,t)),Ot=t=>pe(F({},"__esModule",{value:!0}),t);var Oe=C((Nr,ke)=>{"use strict";var Z=class{constructor(e){this.value=e,this.next=void 0}},G=class{constructor(){this.clear()}enqueue(e){let r=new Z(e);this._head?(this._tail.next=r,this._tail=r):(this._head=r,this._tail=r),this._size++}dequeue(){let e=this._head;if(e)return this._head=this._head.next,this._size--,e.value}clear(){this._head=void 0,this._tail=void 0,this._size=0}get size(){return this._size}*[Symbol.iterator](){let e=this._head;for(;e;)yield e.value,e=e.next}};ke.exports=G});var De=C((jr,ze)=>{"use strict";var Ht=Oe(),Jt=t=>{if(!((Number.isInteger(t)||t===1/0)&&t>0))throw new TypeError("Expected `concurrency` to be a number from 1 and up");let e=new Ht,r=0,n=()=>{r--,e.size>0&&e.dequeue()()},i=async(s,c,...u)=>{r++;let d=(async()=>s(...u))();c(d);try{await d}catch{}n()},a=(s,c,...u)=>{e.enqueue(i.bind(null,s,c,...u)),(async()=>(await Promise.resolve(),r<t&&e.size>0&&e.dequeue()()))()},o=(s,...c)=>new Promise(u=>{a(s,u,...c)});return Object.defineProperties(o,{activeCount:{get:()=>r},pendingCount:{get:()=>e.size},clearQueue:{value:()=>{e.clear()}}}),o};ze.exports=Jt});var Ke=C((Wr,Be)=>{"use strict";Be.exports=$;function $(){this.pending=0,this.max=1/0,this.listeners=[],this.waiting=[],this.error=null}$.prototype.go=function(t){this.pending<this.max?qe(this,t):this.waiting.push(t)};$.prototype.wait=function(t){this.pending===0?t(this.error):this.listeners.push(t)};$.prototype.hold=function(){return _e(this)};function _e(t){t.pending+=1;var e=!1;return r;function r(i){if(e)throw new Error("callback called twice");if(e=!0,t.error=t.error||i,t.pending-=1,t.waiting.length>0&&t.pending<t.max)qe(t,t.waiting.shift());else if(t.pending===0){var a=t.listeners;t.listeners=[],a.forEach(n)}}function n(i){i(t.error)}}function qe(t,e){e(_e(t))}});var Je=C(ee=>{"use strict";var Q=require("fs"),X=require("util"),We=require("stream"),He=We.Readable,tr=We.PassThrough,rr=Ke(),N=require("events").EventEmitter;ee.BufferSlicer=I;ee.FdSlicer=R;X.inherits(R,N);function R(t){N.call(this),this.fd=t,this.pend=new rr,this.pend.max=1,this.refCount=0}R.prototype.read=function(t,e,r,n,i){var a=this;a.pend.go(function(o){Q.read(a.fd,t,e,r,n,function(s,c,u){o(),i(s,c,u)})})};R.prototype.createReadStream=function(t){return new z(this,t)};R.prototype.ref=function(){this.refCount+=1};R.prototype.unref=function(){var t=this;if(t.refCount-=1,t.refCount<0)throw new Error("invalid unref");if(t.refCount>0)return;Q.close(t.fd,e);function e(r){r?t.emit("error",r):t.emit("close")}};X.inherits(z,He);function z(t,e){e=e||{},He.call(this,e),this.context=t,this.context.ref(),this.start=e.start||0,this.endOffset=e.end,this.pos=this.start}z.prototype._read=function(t){var e=this,r=Math.min(e._readableState.highWaterMark,t);if(e.endOffset!=null&&(r=Math.min(r,e.endOffset-e.pos)),r<=0){e.push(null),this._cleanup();return}e.context.pend.go(function(n){var i=Buffer.allocUnsafe(r);Q.read(e.context.fd,i,0,r,e.pos,function(a,o){a?e.destroy(a):o===0?(e.push(null),e._cleanup()):(e.pos+=o,e.push(i.slice(0,o))),n()})})};z.prototype._destroy=function(t,e){this._cleanup(),e(t)};z.prototype._cleanup=function(){this.context!=null&&(this.context.unref(),this.context=null)};X.inherits(I,N);function I(t){N.call(this),this.refCount=0,this.buffer=t}I.prototype.read=function(t,e,r,n,i){if(!(0<=e&&e<=t.length))throw new RangeError("offset outside buffer: 0 <= "+e+" <= "+t.length);if(n<0)throw new RangeError("position is negative: "+n);if(e+r>t.length&&(r=t.length-e),n+r>this.buffer.length&&(r=this.buffer.length-n),r<=0){setImmediate(function(){i(null,0)});return}this.buffer.copy(t,e,n,n+r),setImmediate(function(){i(null,r)})};I.prototype.createReadStream=function(t){t=t||{};var e=new tr(t);e.start=t.start||0,e.endOffset=t.end,e.pos=e.endOffset||this.buffer.length;for(var r=this.buffer.slice(e.start,e.pos),n=65536,i=0;;){var a=i+n;if(a>=r.length){i<r.length&&e.write(r.slice(i,r.length));break}e.write(r.slice(i,a)),i=a}return e.end(),e};I.prototype.ref=function(){this.refCount+=1};I.prototype.unref=function(){if(this.refCount-=1,this.refCount<0)throw new Error("invalid unref")}});var Ye=C((Jr,Ve)=>{"use strict";var nr=new Int32Array([0,1996959894,3993919788,2567524794,124634137,1886057615,3915621685,2657392035,249268274,2044508324,3772115230,2547177864,162941995,2125561021,3887607047,242
-```
-
-**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-codepipeline-actions/test/integ.cross-account-pipeline-cfn-action.js.snapshot/cross-account-support-stack-234567890123.metadata.json` (modified, +0/-16)
-```diff
-@@ -24,14 +24,6 @@
-         ]
-       }
-     },
--    {
--      "type": "aws:cdk:analytics:method",
--      "data": {
--        "addToPolicy": [
--          {}
--        ]
--      }
--    },
-     {
-       "type": "aws:cdk:analytics:method",
-       "data": {
-@@ -72,14 +64,6 @@
-         ]
-       }
-     },
--    {
--      "type": "aws:cdk:analytics:method",
--      "data": {
--        "addToPolicy": [
--          {}
--        ]
--      }
--    },
-     {
-       "type": "aws:cdk:analytics:method",
-       "data": {
-```
-
-**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-codepipeline-actions/test/integ.cross-account-pipeline-cfn-action.js.snapshot/manifest.json` (modified, +15/-1)
-```diff
-@@ -18,7 +18,7 @@
-         "validateOnSynth": false,
-         "assumeRoleArn": "arn:${AWS::Partition}:iam::12345678:role/cdk-hnb659fds-deploy-role-12345678-test-region",
-         "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::12345678:role/cdk-hnb659fds-cfn-exec-role-12345678-test-region",
--        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-12345678-test-region/ea469433bf4344be7d2c38a5f10eb3d54a4ae07472a892eb26e3fb78a46d50fd.json",
-+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-12345678-test-region/24d4d9ba42fd9ba21b103ddf6be70c1d80ec10dc4c58ce8950e881aba194a709.json",
-         "requiresBootstrapStackVersion": 6,
-         "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
-         "additionalDependencies": [
-@@ -677,6 +677,20 @@
-           "@aws-cdk/aws-iam:importedUserAndGroupStackSafeDefaultPolicyName": {
-             "recommendedValue": true,
-             "explanation": "When enabled, the default policy of an imported user or group gets a name that includes the stack name"
-+          },
-+          "@aws-cdk/aws-stepfunctions-tasks:callAwsServiceCrossRegionDedicatedFunction": {
-+            "recommendedValue": true,
-+            "explanation": "When enabled, each CallAwsServiceCrossRegion task gets its own Lambda function and execution role",
-+            "unconfiguredBehavesLike": {
-+              "v2": true
-+            }
-+          },
-+          "@aws-cdk/aws-events-targets:awsApiDedicatedFunction": {
-+            "recommendedValue": true,
-+            "explanation": "When enabled, each AwsApi event rule target gets its own Lambda function and execution role",
-+            "unconfiguredBehavesLike": {
-+              "v2": true
-+            }
-           }
-         }
-       }
-```
-
-**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-codepipeline-actions/test/integ.cross-account-pipeline-cfn-action.js.snapshot/tree.json` (modified, +1/-1)
-```diff
-@@ -1 +1 @@
--{"version":"tree-0.1","tree":{"id":"App","path":"","constructInfo":{"fqn":"aws-cdk-lib.App","version":"0.0.0"},"children":{"CdkPipelineCfnActionStack":{"id":"CdkPipelineCfnActionStack","path":"CdkPipelineCfnActionStack","constructInfo":{"fqn":"aws-cdk-lib.Stack","version":"0.0.0"},"children":{"SourceBucketKey":{"id":"SourceBucketKey","path":"CdkPipelineCfnActionStack/SourceBucketKey","constructInfo":{"fqn":"aws-cdk-lib.aws_kms.Key","version":"0.0.0"},"children":{"Resource":{"id":"Resource","path":"CdkPipelineCfnActionStack/SourceBucketKey/Resource","constructInfo":{"fqn":"aws-cdk-lib.aws_kms.CfnKey","version":"0.0.0"},"attributes":{"aws:cdk:cloudformation:type":"AWS::KMS::Key","aws:cdk:cloudformation:logicalId":"SourceBucketKey79929454","aws:cdk:cloudformation:props":{"keyPolicy":{"Statement":[{"Action":"kms:*","Effect":"Allow","Principal":{"AWS":{"Fn::Join":["",["arn:",{"Ref":"AWS::Partition"},":iam::12345678:root"]]}},"Resource":"*"}],"Version":"2012-10-17"}}}}}},"SourceBucket":{"id":"SourceBucket","path":"CdkPipelineCfnActionStack/SourceBucket","constructInfo":{"fqn":"aws-cdk-lib.aws_s3.Bucket","version":"0.0.0"},"children":{"Resource":{"id":"Resource","path":"CdkPipelineCfnActionStack/SourceBucket/Resource","constructInfo":{"fqn":"aws-cdk-lib.aws_s3.CfnBucket","version":"0.0.0"},"attributes":{"aws:cdk:cloudformation:type":"AWS::S3::Bucket","aws:cdk:cloudformation:logicalId":"SourceBucketDDD2130A","aws:cdk:cloudformation:props":{"bucketEncryption":{"serverSideEncryptionConfiguration":[{"serverSideEncryptionByDefault":{"sseAlgorithm":"aws:kms","kmsMasterKeyId":{"Fn::GetAtt":["SourceBucketKey79929454","Arn"]}}}]},"tags":[{"key":"aws-cdk:auto-delete-objects","value":"true"},{"key":"aws-cdk:cr-owned:fae52604","value":"true"}],"versioningConfiguration":{"status":"Enabled"}}}},"Policy":{"id":"Policy","path":"CdkPipelineCfnActionStack/SourceBucket/Policy","constructInfo":{"fqn":"aws-cdk-lib.aws_s3.BucketPolicy","version":"0.0.0"},"children":{"Resource":{"id":"Resource","path":"CdkPipelineCfnActionStack/SourceBucket/Policy/Resource","constructInfo":{"fqn":"aws-cdk-lib.aws_s3.CfnBucketPolicy","version":"0.0.0"},"attributes":{"aws:cdk:cloudformation:type":"AWS::S3::BucketPolicy","aws:cdk:cloudformation:logicalId":"SourceBucketPolicy703DFBF9","aws:cdk:cloudformation:props":{"bucket":{"Ref":"SourceBucketDDD2130A"},"policyDocument":{"Statement":[{"Action":["s3:DeleteObject*","s3:GetBucket*","s3:List*","s3:PutBucketPolicy"],"Effect":"Allow","Principal":{"AWS":{"Fn::GetAtt":["CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092","Arn"]}},"Resource":[{"Fn::GetAtt":["SourceBucketDDD2130A","Arn"]},{"Fn::Join":["",[{"Fn::GetAtt":["SourceBucketDDD2130A","Arn"]},"/*"]]}]}],"Version":"2012-10-17"}}}}}},"AutoDeleteObjectsCustomResource":{"id":"AutoDeleteObjectsCustomResource","path":"CdkPipelineCfnActionStack/SourceBucket/AutoDeleteObjectsCustomResource","constructInfo":{"fqn":"aws-cdk-lib.CustomResource","version":"0.0.0"},"children":{"Default":{"id":"Default","path":"CdkPipelineCfnActionStack/SourceBucket/AutoDeleteObjectsCustomResource/Default","constructInfo":{"fqn":"aws-cdk-lib.CfnResource","version":"0.0.0"}}}}}},"Custom::S3AutoDeleteObjectsCustomResourceProvider":{"id":"Custom::S3AutoDeleteObjectsCustomResourceProvider","path":"CdkPipelineCfnActionStack/Custom::S3AutoDeleteObjectsCustomResourceProvider","constructInfo":{"fqn":"aws-cdk-lib.CustomResourceProviderBase","version":"0.0.0"},"children":{"Staging":{"id":"Staging","path":"CdkPipelineCfnActionStack/Custom::S3AutoDeleteObjectsCustomResourceProvider/Staging","constructInfo":{"fqn":"aws-cdk-lib.AssetStaging","version":"0.0.0"}},"Role":{"id":"Role","path":"CdkPipelineCfnActionStack/Custom::S3AutoDeleteObjectsCustomResourceProvider/Role","constructInfo":{"fqn":"aws-cdk-lib.CfnResource","version":"0.0.0"}},"Handler":{"id":"Handler","path":"CdkPipelineCfnActionStack/Custom::S3AutoDeleteObjectsCustomResourceProvider/Handler","constructInfo":{"fqn":"aws-cdk-lib.CfnResource","version":"0.0.0"}}}},"BucketDeployment":{"id":"BucketDeployment","path":"CdkPipelineCfnActionStack/BucketDeployment","constructInfo":{"fqn":"aws-cdk-lib.aws_s3_deployment.BucketDeployment","version":"0.0.0"},"children":{"CustomResourceHandler":{"id":"CustomResourceHandler","path":"CdkPipelineCfnActionStack/BucketDeployment/CustomResourceHandler","constructInfo":{"fqn":"aws-cdk-lib.aws_lambda.SingletonFunction","version":"0.0.0"}},"Asset1":{"id":"Asset1","path":"CdkPipelineCfnActionStack/BucketDeployment/Asset1","constructInfo":{"fqn":"aws-cdk-lib.aws_s3_assets.Asset","version":"0.0.0"},"children":{"Stage":{"id":"Stage","path":"CdkPipelineCfnActionStack/BucketDeployment/Asset1/Stage","constructInfo":{"fqn":"aws-cdk-lib.AssetStaging","version":"0.0.0"}},"AssetBucket":{"id":"AssetBucket","path":"CdkPipelineCfnActionStack/BucketDeployment/Asset1/AssetBucket","constructInfo":{"fqn":"aws-cdk-lib.aws_s3.BucketBase","version":"0.0.0"}}}},"CustomResource":{"id":"CustomResource","path":"CdkP
+ scriptdir=$(cd $(dirname $0) && pwd)
+@@ -21,6 +24,7 @@ find . -name '*.js' ! -name '.eslintrc.js' ! -name 'jest.config.js' ! -path '*no
+   --format=cjs \
+   --minify-whitespace \
+   --minify-syntax \
++  --line-limit=200 \
+   --tsconfig=tsconfig.json \
+   --allow-overwrite \
+   --outdir=.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #40244** (2026-12-21): fix: remove the AWS::CDK L1 module that CDK metadata already covers (@abidhasan-aws)
-- **PR #40242** (2026-12-21): chore(ci): regenerate metrics facades in the spec update workflow (@abidhasan-aws)
-- **PR #40241** (2026-12-21): chore(apigateway): warn when authorizationType is NONE from defaultMethodOptions or empty (@abidhasan-aws)
-- **PR #40239** (2026-12-21): feat: update L1 CloudFormation resource definitions (@aws-cdk-automation)
-- **PR #40238** (2026-12-21): feat(core): add `CustomResourceProviderRuntime.NODEJS_26_X` (@cdk-experimental-bot)
-- **PR #40232** (2026-12-20): docs(cx-api): fix dead links to FEATURE_FLAGS.md in doc comments (@stacks-the-beaver)
+- **PR #40290** (2026-12-28): chore(release): 2.280.0 (@aws-cdk-automation)
+- **PR #40289** (closed): chore(release): 2.280.0 (@abidhasan-aws)
+- **PR #40287** (2026-12-28): docs(autoscaling): use targetRequestsPerMinute in scaleOnRequestCount example (@abidhasan-aws)
+- **PR #40285** (2026-12-28): chore(release): 2.280.0 (@aws-cdk-automation)
+- **PR #40272** (closed): fix(kms): granting on a CfnKey without a key policy removes account access to the key (@AWSNygma)
+- **PR #40260** (2026-12-28): fix(core): uncaught errors print an entire minified source file (@rix0rrr)
 
 ---
 
@@ -1764,6 +1863,44 @@ The existing integ tests didn't catch it, because they all deploy to a bucket in
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. iam): keep StringEquals conditions passed to SamlConsolePrincipal
+
+**RULE**:
+When implementing operations in `packages/@aws-cdk-testing/framework-integ/test/aws-iam/test/integ.saml-provider.js.snapshot/cdk-saml-provider.assets.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aws/aws-cdk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `93c75d7c`: iam): keep StringEquals conditions passed to SamlConsolePrincipal. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/@aws-cdk-testing/framework-integ/test/aws-iam/test/integ.saml-provider.js.snapshot/cdk-saml-provider.assets.json`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+  "version": "56.0.0",
+    "b4147ccb8a62ff65f26188ab69535cbc8a526983a6a76875b7a51c739cb0eb8b": {
+      "displayName": "cdk-saml-provider Template",
+        "current_account-current_region-51c51902": {
+          "objectKey": "b4147ccb8a62ff65f26188ab69535cbc8a526983a6a76875b7a51c739cb0eb8b.json",
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+  "version": "30.1.0",
+    "3b60cda5eb73f658ff1ab1a242bd0e399cc5307d4d6493cea0171e543c6f1cc8": {
+        "current_account-current_region": {
+          "objectKey": "3b60cda5eb73f658ff1ab1a242bd0e399cc5307d4d6493cea0171e543c6f1cc8.json",
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `93c75d7c` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-20T18:24:51.173Z",
+  "timestamp": "2026-12-28T19:03:17.429Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-aws-aws-cdk-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [aws-aws-cdk-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-20T18:24:51.173Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-28T19:03:17.429Z`  
 > **Learning ID**: `LEARN-EVO-aws-aws-cdk-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aws-aws-cdk-learnings.md`  
 > **Source**: github ([https://github.com/aws/aws-cdk](https://github.com/aws/aws-cdk))  
-> **Source Version**: `247af66b`  
+> **Source Version**: `b3cf6de5`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-20T18:24:33.874Z  
+> **Timestamp**: 2026-12-28T19:03:00.809Z  
 > **Learning ID**: `learn-github-aws-aws-cdk`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aws-aws-cdk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aws/aws-cdk](https://github.com/aws/aws-cdk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T18:24:33.868Z  
+> **Harvest Timestamp**: 2026-12-28T19:03:00.804Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The AWS Cloud Development Kit is a framework for defining cloud infrastructure in code
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 13007 stars
+- **Stars / Engagement**: 13011 stars
 
 ---
 
@@ -1209,8 +1209,11 @@ export abstract class OnlineEvaluationBase extends Resource implements IOnlineEv
   > Queue requested — [the merge queue status](https://github.com/aws/aws-cdk/pull/40224#issuecomment-7888304081) continues in another comment.
   > **Automated review**  A maintainer will still review this — treat the notes below as a starting point.  📌 Commit [`6abf214`](https://github.com/aws/aws-cdk/pull/40224/commits/6abf21415079ba71cd623eee2200b09400e0d5ef)  This PR fixes two doc comments on `IVolume` in `aws-ec2/lib/volume.ts` (closes #23028). The CAUTION notes on `grantAttachVolume` and `grantDetachVolume` named `grantAttachVolumeToSelf` and `grantDetachVolumeFromSelf`, which don't exist. They now name `grantAttachVolumeByResourceTag` and `grantDetachVolumeByResourceTag`, which `IVolume` declares and `VolumeBase` implements. Those methods scope the grant with resource-tag conditions, so they avoid the instance-role/instance reference cycle that the CAUTION text warns about. The new references use backticks, like the existing reference in the same file. No API, synthesis or runtime behavior changes. I found no issues on this change.  Open findings: 🔴 0 blocking · 🟡 0 recommended · ⚪ 0 optional.  --- Generated automaticall
 
-- **Issue #39989** (2026-12-13): **(aws-eks): kubectl provider fails to deploy with `KubectlV37Layer` since 2.278.0, because the AWS CLI layer grew to 137 MB**
-  *Symptoms*: ### Describe the bug  Since `aws-cdk-lib` 2.278.0, a Lambda function that uses both the AWS CLI layer (`AwsCliLayer`) and `KubectlV37Layer` fails to deploy:  ``` Layers consume more than the available size of 262144000 bytes ```  The kubectl provider handler of `aws-eks` adds exactly these two layers (`aws-eks/lib/kubectl-provider.ts`), so a `Cluster` with `kubectlLayer: new KubectlV37Layer(...)` cannot be deployed. The kubectl provider of `aws-eks-v2` adds the same two layers (`aws-eks-v2/lib/kubectl-provider.ts`), so it should be affected too. I reproduced the failure with a minimal app, without an EKS cluster, and in the `aws-eks` integ test `integ.alb-controller` with Kubernetes 1.37 (#39870).  The cause is the AWS CLI layer, not the kubectl layer. 2.278.0 moved the pinned `@aws-cdk/asset-awscli-v1` from 2.2.292 to 2.2.297 (#38555). From 2.2.293 (AWS CLI 1.46), the layer ships the botocore service models uncompressed, and its unzipped size grew from 37 MB to 137 MB, while the zip stayed at 22 MB. This is reported in cdklabs/awscdk-asset-awscli#1550.  | package | version | zip (bytes) | unzipped (bytes) | |---|---|---|---| | `@aws-cdk/asset-awscli-v1` | 2.2.292 (aws-cdk-lib ≤ 2.277.0) | 22,004,168 | 36,891,567 | | `@aws-cdk/asset-awscli-v1` | 2.2.297 (aws-cdk-lib 2.278.0) | 22,010,865 | 136,694,876 | | `@aws-cdk/lambda-layer-kubectl-v36` | 2.0.1 | 37,563,196 | 123,826,500 | | `@aws-cdk/lambda-layer-kubectl-v37` | 2.0.0 | 38,667,155 | 128,201,026 |  With 2.278.0, AWS CLI + 
+- **Issue #39990** (2026-12-25): **fix(ecs): allow runtimePlatform on EC2-compatible TaskDefinition**
+  *Symptoms*: ### Issue # (if applicable)  Closes #39330.  ### Reason for this change  `TaskDefinition` currently throws `CannotSpecifyRuntimePlatform` whenever `runtimePlatform` is provided on a task definition that is neither Fargate-compatible nor Managed Instances-compatible, and its CloudFormation rendering also gates `RuntimePlatform` on `isFargateCompatible || isManagedInstancesCompatible`.  However, Amazon ECS supports `RuntimePlatform` on EC2 task definitions as well, so `Compatibility.EC2` and `Ec2TaskDefinition` should allow and synthesize `RuntimePlatform` cleanly.  ### Description of changes  - Relaxed the validation in `packages/aws-cdk-lib/aws-ecs/lib/base/task-definition.ts` so `runtimePlatform` is allowed for EC2-, Fargate-, and Managed Instances-compatible tasks, while continuing to reject `Compatibility.EXTERNAL`. - Scoped `checkFargateWindowsBasedTasksSize(...)` to `this.isFargateCompatible` so EC2 Windows `runtimePlatform` tasks (which do not require task-level `cpu` or `memoryMiB`) are not rejected by Fargate size validation. - Updated `CfnTaskDefinitionProps.runtimePlatform` rendering to include `this.isEc2Compatible`. - Updated the JSDoc comment on `CommonTaskDefinitionProps.runtimePlatform` to reflect EC2, Fargate, and Managed Instances support. - Added unit tests in `packages/aws-cdk-lib/aws-ecs/test/task-definition.test.ts` covering `Compatibility.EC2`, `Ec2TaskDefinition`, Windows `runtimePlatform` on EC2 without `cpu`/`memoryMiB`, and `Compatibility.EXTERNAL` r
+  **Post-Mortem & Fix Analysis**:
+  > Exemption Request: This bug fix relaxes a synth-time validation check and render condition so RuntimePlatform (which is already tested end-to-end for Fargate and Managed Instances) is also emitted for EC2-compatible TaskDefinitions. The unit tests in task-definition.test.ts verify the validation rules and synthesized CloudFormation template properties.
+  > Tick the box to add this pull request to the merge queue (same as `@mergifyio queue`). If it does not match the queue conditions yet, it enters the queue once it does.  - [ ] Queue this pull request once it meets the queue conditions <!-- mergify:queue-control:queue -->
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1227,189 +1230,625 @@ export abstract class OnlineEvaluationBase extends Resource implements IOnlineEv
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `247af66b` (2026-12-20)
-**Commit Message**: docs(cx-api): fix dead links to FEATURE_FLAGS.md in doc comments (#40232)
-
-### Issue # (if applicable)
-
-Related to #31893
-
-### Reason for this change
-
-Two doc comments link to `packages/@aws-cdk/cx-api/FEATURE_FLAGS.md`, which no longer exists. The file now lives at `packages/aws-cdk-lib/cx-api/FEATURE_FLAGS.md`, as confirmed in the [issue thread](https://github.com/aws/aws-cdk/issues/31893) by a maintainer.
+### Incident Patch 1: `93c75d7c` (2026-12-28)
+**Commit Message**: fix(iam): keep StringEquals conditions passed to SamlConsolePrincipal (#40253)
 
 ### Description of changes
 
-Updated the path in the `@see` links in `aws-codedeploy/lib/private/utils.ts` and `aws-dynamodb/lib/table-v2.ts`. No other comment on main uses the old path. The `#aws-cdkaws-codedeployremovealarmsfromdeploymentgroup` anchor still exists in the new file. Source: [FEATURE_FLAGS.md on main](https://github.com/aws/aws-cdk/blob/main/packages/aws-cdk-lib/cx-api/FEATURE_FLAGS.md).
+`SamlConsolePrincipal` adds a `StringEquals` condition on `SAML:aud` for the AWS sign-in URL. Before this change, it set that block with an object spread after the caller's conditions:
 
-### Description of how you validated changes
+```ts
+super(samlProvider, {
+  ...conditions,
+  StringEquals: { 'SAML:aud': ... },
+});
+```
 
-Comment-only change. Checked that the new URL returns HTTP 200 and that the anchor exists in the file.
+Because the key is the same, any `StringEquals` block passed by the caller was replaced, not merged. For example, `{ StringEquals: { 'SAML:sub': 'alice' } }` produced a trust policy with only `SAML:aud`. The stack synthesized and deployed, but the caller's condition was never enforced. Conditions under other operators, such as `StringLike`, were not affected.
 
-### Checklist
-- [x] My code adheres to the [CONTRIBUTING GUIDE](https://github.com/aws/aws-cdk/blob/main/CONTRIBUTING.md) and [DESIGN GUIDELINES](https://github.com/aws/aws-cdk/blob/main/docs/DESIGN_GUIDELINES.md)
+This change merges the caller's `StringEquals` keys with the default audience:
+
+- Caller `StringEquals` keys are kept next to `SAML:aud`.
+- If the caller sets `SAML:aud`, in any capitalization, it replaces the default sign-in URL. This lets users require a Regional sign-in endpoint, or a list of endpoints for failover. Condition key names are case-insensitive in IAM, so a caller's `saml:aud` also replaces the default instead of sitting next to it. 
+
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-iam/test/integ.saml-provider.js.snapshot/cdk-saml-provider.assets.json` (modified, +5/-4)
+```diff
+@@ -1,15 +1,16 @@
+ {
+-  "version": "30.1.0",
++  "version": "56.0.0",
+   "files": {
+-    "3b60cda5eb73f658ff1ab1a242bd0e399cc5307d4d6493cea0171e543c6f1cc8": {
++    "b4147ccb8a62ff65f26188ab69535cbc8a526983a6a76875b7a51c739cb0eb8b": {
++      "displayName": "cdk-saml-provider Template",
+       "source": {
+         "path": "cdk-saml-provider.template.json",
+         "packaging": "file"
+       },
+       "destinations": {
+-        "current_account-current_region": {
++        "current_account-current_region-51c51902": {
+           "bucketName": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}",
+-          "objectKey": "3b60cda5eb73f658ff1ab1a242bd0e399cc5307d4d6493cea0171e543c6f1cc8.json",
++          "objectKey": "b4147ccb8a62ff65f26188ab69535cbc8a526983a6a76875b7a51c739cb0eb8b.json",
+           "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-file-publishing-role-${AWS::AccountId}-${AWS::Region}"
+         }
+       }
+```
+
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-iam/test/integ.saml-provider.js.snapshot/cdk-saml-provider.metadata.json` (added, +80/-0)
+```diff
+@@ -0,0 +1,80 @@
++{
++  "/cdk-saml-provider": [
++    {
++      "type": "aws:cdk:templateFile",
++      "data": "cdk-saml-provider.template.json"
++    }
++  ],
++  "/cdk-saml-provider/Provider": [
++    {
++      "type": "aws:cdk:analytics:construct",
++      "data": "*"
++    }
++  ],
++  "/cdk-saml-provider/Role": [
++    {
++      "type": "aws:cdk:analytics:construct",
++      "data": "*"
++    }
++  ],
++  "/cdk-saml-provider/RoleWithStringEquals": [
++    {
++      "type": "aws:cdk:analytics:construct",
++      "data": "*"
++    }
++  ],
++  "/cdk-saml-provider/RoleWithRegionalAudience": [
++    {
++      "type": "aws:cdk:analytics:construct",
++      "data": "*"
++    }
++  ],
++  "/cdk-saml-provider/BootstrapVersion": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "BootstrapVersion"
++    }
++  ],
++  "/cdk-saml-provider/CheckBootstrapVersion": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "CheckBootstrapVersion"
++    }
++  ],
++  "/cdk-saml-provider/Provider/Resource": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "Provider2281708E"
++    }
++  ],
++  "/cdk-saml-provider/Role/Resource": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "Role1ABCC5F0"
++    }
++  ],
++  "/cdk-saml-provider/RoleWithStringEquals/Resource": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "RoleWithStringEqualsF2E4910D"
++    }
++  ],
++  "/cdk-saml-provider/RoleWithRegionalAudience/Resource": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "RoleWithRegionalAudience1C193533"
++    }
++  ],
++  "/cdk-saml-provider/Exports/Output{\"Ref\":\"RoleWithStringEqualsF2E4910D\"}": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "ExportsOutputRefRoleWithStringEqualsF2E4910D6E30DB25"
++    }
++  ],
++  "/cdk-saml-provider/Exports/Output{\"Ref\":\"RoleWithRegionalAudience1C193533\"}": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "ExportsOutputRefRoleWithRegionalAudience1C1935339D743550"
++    }
++  ]
++}
+\ No newline at end of file
+```
+
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-iam/test/integ.saml-provider.js.snapshot/cdk-saml-provider.template.json` (modified, +81/-0)
+```diff
+@@ -29,6 +29,87 @@
+      "Version": "2012-10-17"
+     }
+    }
++  },
++  "RoleWithStringEqualsF2E4910D": {
++   "Type": "AWS::IAM::Role",
++   "Properties": {
++    "AssumeRolePolicyDocument": {
++     "Statement": [
++      {
++       "Action": "sts:AssumeRoleWithSAML",
++       "Condition": {
++        "StringEquals": {
++         "SAML:aud": "https://signin.aws.amazon.com/saml",
++         "SAML:sub": "alice"
++        }
++       },
++       "Effect": "Allow",
++       "Principal": {
++        "Federated": {
++         "Ref": "Provider2281708E"
++        }
++       }
++      }
++     ],
++     "Version": "2012-10-17"
++    }
++   }
++  },
++  "RoleWithRegionalAudience1C193533": {
++   "Type": "AWS::IAM::Role",
++   "Properties": {
++    "AssumeRolePolicyDocument": {
++     "Statement": [
++      {
++       "Action": "sts:AssumeRoleWithSAML",
++       "Condition": {
++        "StringEquals": {
++         "SAML:aud": [
++          {
++           "Fn::Join": [
++            "",
++            [
++             "https://",
++             {
++              "Ref": "AWS::Region"
++             },
++             ".signin.aws.amazon.com/saml"
++            ]
++           ]
++          },
++          "https://signin.aws.amazon.com/saml"
++         ]
++        }
++       },
++       "Effect": "Allow",
++       "Principal": {
++        "Federated": {
++         "Ref": "Provider2281708E"
++        }
++       }
++      }
++     ],
++     "Version": "2012-10-17"
++    }
++   }
++  }
++ },
++ "Outputs": {
++  "ExportsOutputRefRoleWithStringEqualsF2E4910D6E30DB25": {
++   "Value": {
++    "Ref": "RoleWithStringEqualsF2E4910D"
++   },
++   "Export": {
++    "Name": "cdk-saml-provider:ExportsOutputRefRoleWithStringEqualsF2E4910D6E30DB25"
++   }
++  },
++  "ExportsOutputRefRoleWithRegionalAudience1C1935339D743550": {
++   "Value": {
++    "Ref": "RoleWithRegionalAudience1C193533"
++   },
++   "Export": {
++    "Name": "cdk-saml-provider:ExportsOutputRefRoleWithRegionalAudience1C1935339D743550"
++   }
+   }
+  },
+  "Parameters": {
+```
+
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-iam/test/integ.saml-provider.js.snapshot/cdk.out` (modified, +1/-1)
+```diff
+@@ -1 +1 @@
+-{"version":"30.1.0"}
+\ No newline at end of file
++{"version":"56.0.0"}
+\ No newline at end of file
+```
+
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-iam/test/integ.saml-provider.js.snapshot/integ.json` (modified, +4/-2)
+```diff
+@@ -1,5 +1,5 @@
+ {
+-  "version": "30.1.0",
++  "version": "56.0.0",
+   "testCases": {
+     "saml-provider-test/DefaultTest": {
+       "stacks": [
+@@ -8,5 +8,7 @@
+       "assertionStack": "saml-provider-test/DefaultTest/DeployAssert",
+       "assertionStackName": "samlprovidertestDefaultTestDeployAssert29A1AF64"
+     }
+-  }
++  },
++  "enableLookups": true,
++  "minimumCliVersion": "2.1151.1"
+ }
+\ No newline at end of file
+```
+
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-iam/test/integ.saml-provider.js.snapshot/manifest.json` (modified, +590/-44)
+```diff
+@@ -1,5 +1,5 @@
+ {
+-  "version": "30.1.0",
++  "version": "56.0.0",
+   "artifacts": {
+     "cdk-saml-provider.assets": {
+       "type": "cdk:asset-manifest",
+@@ -14,10 +14,11 @@
+       "environment": "aws://unknown-account/unknown-region",
+       "properties": {
+         "templateFile": "cdk-saml-provider.template.json",
++        "terminationProtection": false,
+         "validateOnSynth": false,
+         "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-deploy-role-${AWS::AccountId}-${AWS::Region}",
+         "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-cfn-exec-role-${AWS::AccountId}-${AWS::Region}",
+-        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/3b60cda5eb73f658ff1ab1a242bd0e399cc5307d4d6493cea0171e543c6f1cc8.json",
++        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/b4147ccb8a62ff65f26188ab69535cbc8a526983a6a76875b7a51c739cb0eb8b.json",
+         "requiresBootstrapStackVersion": 6,
+         "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
+         "additionalDependencies": [
+@@ -32,32 +33,7 @@
+       "dependencies": [
+         "cdk-saml-provider.assets"
+       ],
+-      "metadata": {
+-        "/cdk-saml-provider/Provider/Resource": [
+-          {
+-            "type": "aws:cdk:logicalId",
+-            "data": "Provider2281708E"
+-          }
+-        ],
+-        "/cdk-saml-provider/Role/Resource": [
+-          {
+-            "type": "aws:cdk:logicalId",
+-            "data": "Role1ABCC5F0"
+-          }
+-        ],
+-        "/cdk-saml-provider/BootstrapVersion": [
+-          {
+-            "type": "aws:cdk:logicalId",
+-            "data": "BootstrapVersion"
+-          }
+-        ],
+-        "/cdk-saml-provider/CheckBootstrapVersion": [
+-          {
+-            "type": "aws:cdk:logicalId",
+-            "data": "CheckBootstrapVersion"
+-          }
+-        ]
+-      },
++      "additionalMetadataFile": "cdk-saml-provider.metadata.json",
+       "displayName": "cdk-saml-provider"
+     },
+     "samlprovidertestDefaultTestDeployAssert29A1AF64.assets": {
+@@ -73,10 +49,11 @@
+       "environment": "aws://unknown-account/unknown-region",
+       "properties": {
+         "templateFile": "samlprovidertestDefaultTestDeployAssert29A1AF64.template.json",
++        "terminationProtection": false,
+         "validateOnSynth": false,
+         "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-deploy-role-${AWS::AccountId}-${AWS::Region}",
+         "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-cfn-exec-role-${AWS::AccountId}-${AWS::Region}",
+-        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/21fbb51d7b23f6a6c262b46a9caee79d744a3ac019fd45422d988b96d44b2a22.json",
++        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/e91d3a46bec6fdd6fa0484f264382bcb66ddc90ad08e2214b0e252579c592cc3.json",
+         "requiresBootstrapStackVersion": 6,
+         "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
+         "additionalDependencies": [
+@@ -89,29 +66,598 @@
+         }
+       },
+       "dependencies": [
++        "cdk-saml-provider",
+         "samlprovidertestDefaultTestDeployAssert29A1AF64.assets"
+       ],
+-      "metadata": {
+-        "/saml-provider-test/DefaultTest/DeployAssert/BootstrapVersion": [
+-          {
+-            "type": "aws:cdk:logicalId",
+-            "data": "BootstrapVersion"
+-          }
+-        ],
+-        "/saml-provider-test/DefaultTest/DeployAssert/CheckBootstrapVersion": [
+-          {
+-            "type": "aws:cdk:logicalId",
+-            "data": "CheckBootstrapVersion"
+-          }
+-        ]
+-      },
++      "additionalMetadataFile": "samlprovidertestDefaultTestDeployAssert29A1AF64.metadata.json",
+       "displayName": "saml-provider-test/DefaultTest/DeployAssert"
+     },
+     "Tree": {
+       "type": "cdk:tree",
+       "properties": {
+         "file": "tree.json"
+       }
++    },
++    "aws-cdk-lib/feature-flag-report": {
++      "type": "cdk:feature-flag-report",
++      "properties": {
++        "module": "aws-cdk-lib",
++        "flags": {
++          "@aws-cdk/aws-signer:signingProfileNamePassedToCfn": {
++            "userValue": true,
++            "recommendedValue": true,
++            "explanation": "Pass signingProfileName to CfnSigningProfile"
++          },
++          "@aws-cdk/core:newStyleStackSynthesis": {
++            "recommendedValue": true,
++            "explanation": "Switch to new stack synthesis method which enables CI/CD",
++            "unconfiguredBehavesLike": {
++              "v2": true
++            }
++          },
++          "@aws-cdk/core:stackRelativeExports": {
++            "recommendedValue": true,
++            "explanation": "Name exports based on the construct paths relative to the stack, 
+```
+
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-iam/test/integ.saml-provider.js.snapshot/samlprovidertestDefaultTestDeployAssert29A1AF64.assets.json` (modified, +19/-4)
+```diff
+@@ -1,15 +1,30 @@
+ {
+-  "version": "30.1.0",
++  "version": "56.0.0",
+   "files": {
+-    "21fbb51d7b23f6a6c262b46a9caee79d744a3ac019fd45422d988b96d44b2a22": {
++    "76e366902186f3b895b412a2e31f6623042d07cc3cc382552048669cfe162360": {
++      "source": {
++        "path": "asset.76e366902186f3b895b412a2e31f6623042d07cc3cc382552048669cfe162360.bundle",
++        "packaging": "zip",
++        "symlinks": "FOLLOW_INTERNAL_REJECT_EXTERNAL"
++      },
++      "destinations": {
++        "current_account-current_region-474cb345": {
++          "bucketName": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}",
++          "objectKey": "76e366902186f3b895b412a2e31f6623042d07cc3cc382552048669cfe162360.zip",
++          "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-file-publishing-role-${AWS::AccountId}-${AWS::Region}"
++        }
++      }
++    },
++    "e91d3a46bec6fdd6fa0484f264382bcb66ddc90ad08e2214b0e252579c592cc3": {
++      "displayName": "samlprovidertestDefaultTestDeployAssert29A1AF64 Template",
+       "source": {
+         "path": "samlprovidertestDefaultTestDeployAssert29A1AF64.template.json",
+         "packaging": "file"
+       },
+       "destinations": {
+-        "current_account-current_region": {
++        "current_account-current_region-83ccd4b3": {
+           "bucketName": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}",
+-          "objectKey": "21fbb51d7b23f6a6c262b46a9caee79d744a3ac019fd45422d988b96d44b2a22.json",
++          "objectKey": "e91d3a46bec6fdd6fa0484f264382bcb66ddc90ad08e2214b0e252579c592cc3.json",
+           "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-file-publishing-role-${AWS::AccountId}-${AWS::Region}"
+         }
+       }
+```
+
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-iam/test/integ.saml-provider.js.snapshot/samlprovidertestDefaultTestDeployAssert29A1AF64.metadata.json` (added, +111/-0)
+```diff
+@@ -0,0 +1,111 @@
++{
++  "/saml-provider-test/DefaultTest/DeployAssert": [
++    {
++      "type": "aws:cdk:warning",
++      "data": "No cross-stack-reference strength configured, defaulting to \"strong\". We recommend you set feature flag \"@aws-cdk/core:defaultCrossStackReferences\" to \"both\", then deploy everywhere, then set it to \"weak\". Alternatively, set it to \"strong\" explicitly to lock in the current producer-protecting behavior. (See: https://github.com/aws/aws-cdk/blob/main/packages/aws-cdk-lib/README.md#reference-strength) [ack: @aws-cdk/core:crossStackReferencesDefaultStrong]",
++      "trace": [
++        "Annotations.addMessage (/Users/otaviom/pr469/repo/packages/aws-cdk-lib/core/lib/annotations.js:259:29)",
++        "Annotations.addWarningV2 (/Users/otaviom/pr469/repo/packages/aws-cdk-lib/core/lib/annotations.js:125:18)",
++        "emitRefStrengthHint (/Users/otaviom/pr469/repo/packages/aws-cdk-lib/core/lib/private/construct-reference-handlers.js:307:56)",
++        "Object.consumeOuterValue (/Users/otaviom/pr469/repo/packages/aws-cdk-lib/core/lib/private/construct-reference-handlers.js:119:13)",
++        "transportExpression (/Users/otaviom/pr469/repo/packages/aws-cdk-lib/core/lib/private/refs.js:134:39)",
++        "consumerExpression (/Users/otaviom/pr469/repo/packages/aws-cdk-lib/core/lib/private/refs.js:67:17)",
++        "resolveReferencesInElements (/Users/otaviom/pr469/repo/packages/aws-cdk-lib/core/lib/private/refs.js:48:29)",
++        "resolveReferences (/Users/otaviom/pr469/repo/packages/aws-cdk-lib/core/lib/private/refs.js:34:5)",
++        "prepareApp (/Users/otaviom/pr469/repo/packages/aws-cdk-lib/core/lib/private/prepare-app.js:35:34)",
++        "synthesize (/Users/otaviom/pr469/repo/packages/aws-cdk-lib/core/lib/private/synthesis.js:64:34)",
++        "App.synth (/Users/otaviom/pr469/repo/packages/aws-cdk-lib/core/lib/stage.js:192:92)",
++        "App.synth (/Users/otaviom/pr469/repo/packages/aws-cdk-lib/core/lib/app.js:205:27)",
++        "Object.<anonymous> (/Users/otaviom/pr469/repo/packages/@aws-cdk-testing/framework-integ/test/aws-iam/test/integ.saml-provider.js:104:5)",
++        "Module._compile (node:internal/modules/cjs/loader:1760:14)",
++        "Object..js (node:internal/modules/cjs/loader:1893:10)",
++        "Module.load (node:internal/modules/cjs/loader:1480:32)",
++        "Module._load (node:internal/modules/cjs/loader:1299:12)",
++        "TracingChannel.traceSync (node:diagnostics_channel:328:14)",
++        "wrapModuleLoad (node:internal/modules/cjs/loader:244:24)",
++        "Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)",
++        "node:internal/main/run_main_module:33:47"
++      ]
++    },
++    {
++      "type": "aws:cdk:templateFile",
++      "data": "samlprovidertestDefaultTestDeployAssert29A1AF64.template.json"
++    }
++  ],
++  "/saml-provider-test/DefaultTest/DeployAssert/BootstrapVersion": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "BootstrapVersion"
++    }
++  ],
++  "/saml-provider-test/DefaultTest/DeployAssert/CheckBootstrapVersion": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "CheckBootstrapVersion"
++    }
++  ],
++  "/saml-provider-test/DefaultTest/DeployAssert/AwsApiCallIAMgetRole1c9d170da6f0df078b227a271da2f742/Default": [
++    {
++      "type": "aws:cdk:analytics:construct",
++      "data": "*"
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": "*"
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": "*"
++    }
++  ],
++  "/saml-provider-test/DefaultTest/DeployAssert/AwsApiCallIAMgetRole1c9d170da6f0df078b227a271da2f742/AssertionResults": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "AssertionResultsAwsApiCallIAMgetRole1c9d170da6f0df078b227a271da2f742"
++    }
++  ],
++  "/saml-provider-test/DefaultTest/DeployAssert/SingletonFunction1488541a7b23466481b69b4408076b81/Role": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "SingletonFunction1488541a7b23466481b69b4408076b81Role37ABCE73"
++    }
++  ],
++  "/saml-provider-test/DefaultTest/DeployAssert/SingletonFunction1488541a7b23466481b69b4408076b81/Handler": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "SingletonFunction1488541a7b23466481b69b4408076b81HandlerCD40AE9F"
++    }
++  ],
++  "/saml-provider-test/DefaultTest/DeployAssert/AwsApiCallIAMgetRole5f28c1af7b85292a91b204e63ef07d09/Default": [
++    {
++      "type": "aws:cdk:analytics:construct",
++      "data": "*"
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": "*"
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": "*"
++    }
++  ],
++  "/saml-provider-test/DefaultTest/DeployAssert/AwsApiCallIAMgetRole5f28c1af7b85292a91b204e63ef07d09/AssertionResults": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "AssertionResultsAwsApiCallIAMgetRole5f28c1af7b85292a91b204e63ef07d09"
++    }
++  ],
++  "/saml-provider-test/DefaultTest/DeployAssert/AwsApiCallIAMgetRole1c9d170da6f0df078b227a2
+```
+
+---
+
+### Incident Patch 2: `f5ce2bed` (2026-12-28)
+**Commit Message**: docs: fix broken links in contributing docs (#39978)
+
+### Issue # (if applicable)
+
+Part of #38374.
+
+### Reason for this change
+
+#38374 lists broken or malformed links in the docs. This PR fixes the three that are not covered by another open PR.
+
+### Description of changes
+
+- `CONTRIBUTING.md`: the cloud-assembly-schema contribution guide link pointed to `./packages/@aws-cdk/cloud-assembly-schema/CONTRIBUTING.md`, which no longer exists in this repo. It now points to the file in [aws/aws-cdk-cli](https://github.com/aws/aws-cdk-cli/blob/main/packages/%40aws-cdk/cloud-assembly-schema/CONTRIBUTING.md).
+- `CONTRIBUTING.md`: the nested link `[default in new CDK TS-based apps]([url](https://github.com/aws/aws-cdk/issues/7475))` showed as plain text. It is now a normal link.
+- `packages/aws-cdk-lib/assertions/MIGRATING.md`: `[Migration Script](migration-script)` was missing the `#`, so it pointed to a file that does not exist. It now points to the `## Migration Script` section in the same file.
+
+The other items in #38374 are not changed here:
+
+- `ROADMAP.md` was removed in #39544.
+- `docs/NEW_CONSTRUCTS_GUIDE.md` and `packages/aws-cdk-lib/cloud-assembly-schema/README.md` are changed by #39
+
+**File**: `CONTRIBUTING.md` (modified, +2/-2)
+```diff
+@@ -1256,7 +1256,7 @@ $ yarn test
+ ## Changing Cloud Assembly Schema
+ 
+ If you plan on making changes to the `cloud-assembly-schema` package, make sure you familiarize yourself with
+-its own [contribution guide](./packages/@aws-cdk/cloud-assembly-schema/CONTRIBUTING.md)
++its own [contribution guide](https://github.com/aws/aws-cdk-cli/blob/main/packages/%40aws-cdk/cloud-assembly-schema/CONTRIBUTING.md)
+ 
+ ## Feature Flags
+ 
+@@ -1426,7 +1426,7 @@ aws-cdk/packages/aws-cdk-lib/aws-events-targets/lib/aws-api.ts:7:27 - error TS27
+ 7 import * as metadata from '../../custom-resources/lib/helpers-internal/sdk-v3-metadata.json';
+ ```
+ 
+-This is most probably caused by the fact that your CDK app is using `--prefer-ts-exts` option (which is the [default in new CDK TS-based apps]([url](https://github.com/aws/aws-cdk/issues/7475))). To fix this, try one of the following:
++This is most probably caused by the fact that your CDK app is using `--prefer-ts-exts` option (which is the [default in new CDK TS-based apps](https://github.com/aws/aws-cdk/issues/7475)). To fix this, try one of the following:
+ - Don't compile aws-cdk-lib. You can do this by removing `--prefer-ts-exts` from your app command in `cdk.json` - this means you will have to run a build in the lib repo every time you make a change (or use `npm run watch / yarn watch`).
+ - Update your `tsconfig.json`. In this case it's going to be adding `"resolveJsonModule": true` as suggested by the error to the `"compilerOptions"` section. If you change the test app, different or more errors might come up that will have a similar resolution.
+ 
+```
+
+**File**: `packages/aws-cdk-lib/assertions/MIGRATING.md` (modified, +1/-1)
+```diff
+@@ -5,7 +5,7 @@ Make the following modifications to your CDK test files to migrate to the
+ `@aws-cdk/assertions` module.
+ 
+ For a migration script that handles most common use cases for you, see
+-[Migration Script](migration-script).
++[Migration Script](#migration-script).
+ 
+ ## Translation Guide
+ 
+```
+
+---
+
+### Incident Patch 3: `ebb9e2c8` (2026-12-28)
+**Commit Message**: fix(core): uncaught errors print an entire minified source file (#40260)
+
+aws-cdk-lib's JavaScript is minified into a single line per file. When an error thrown from library code is not caught (e.g. a ValidationError thrown from a construct constructor in the user's app), Node prints the offending source line with a caret under it. That line is the entire file: for aws-s3/lib/bucket.js it is ~65KB of code followed by ~65KB of spaces, pushing the actual error message off the screen.
+
+Pass --line-limit=200 to esbuild so minified lines stay short. This adds about 0.5% to the file sizes.
 
 ----
 
-*By submi
+*By submitting this pull request, I confirm that my contribution is made under the terms of the Apache-2.0 license*
 
-**File**: `packages/aws-cdk-lib/aws-codedeploy/lib/private/utils.ts` (modified, +1/-1)
+**File**: `packages/aws-cdk-lib/scripts/minify-sources.sh` (modified, +4/-0)
 ```diff
-@@ -42,7 +42,7 @@ export interface renderAlarmConfigProps {
+@@ -11,6 +11,9 @@
+ # into a single file; however, experiments with this (so far) have not worked due to circular
+ # dependencies in imports that lead to errors like "... is not a constructor". There are also
+ # potentially concerns with relative file usage (e.g., `__dirname`) in source. For now, this helps a bit.
++#
++# `--line-limit` keeps lines short: when an error is thrown from library code and not caught,
++# Node prints the offending source line. Without a limit, that line is an entire minified file.
+ ###
  
-   /**
-    * When no alarms are provided on an update, removes previously existing alarms from the construct.
--   * @see {@link https://github.com/aws/aws-cdk/blob/main/packages/%40aws-cdk/cx-api/FEATURE_FLAGS.md#aws-cdkaws-codedeployremovealarmsfromdeploymentgroup}
-+   * @see {@link https://github.com/aws/aws-cdk/blob/main/packages/aws-cdk-lib/cx-api/FEATURE_FLAGS.md#aws-cdkaws-codedeployremovealarmsfromdeploymentgroup}
-    *
-    * @default true
-    */
-```
-
-**File**: `packages/aws-cdk-lib/aws-dynamodb/lib/table-v2.ts` (modified, +1/-1)
-```diff
-@@ -1043,7 +1043,7 @@ export class TableV2 extends TableBaseV2 {
-     /*
-     * Feature flag set as the following may be a breaking change.
-     * @see https://github.com/aws/aws-cdk/pull/31097
--    * @see https://github.com/aws/aws-cdk/blob/main/packages/%40aws-cdk/cx-api/FEATURE_FLAGS.md
-+    * @see https://github.com/aws/aws-cdk/blob/main/packages/aws-cdk-lib/cx-api/FEATURE_FLAGS.md
-     */
-     const resourcePolicy = FeatureFlags.of(this).isEnabled(cxapi.DYNAMODB_TABLEV2_RESOURCE_POLICY_PER_REPLICA)
-       ? (props.region === this.region ? this.resourcePolicy : props.resourcePolicy) || undefined
-```
-
----
-
-### Incident Patch 2: `84a96836` (2026-12-20)
-**Commit Message**: docs(ecs): fix root directory note in accessPointId doc (#40227)
-
-### Issue # (if applicable)
-
-Related to #10683 (point 4 only; the other points are feature requests).
-
-### Reason for this change
-
-The doc comment of `AuthorizationConfig.accessPointId` said: "If an access point is specified, the root directory value will be relative to the directory set for the access point." That is wrong. When an access point is used, Amazon ECS rejects a root directory other than `/` with: "When using an EFS access point, the root directory must either be set to "/" or be omitted." The published API reference therefore tells users to do something that fails at deploy time.
-
-### Description of changes
-
-Doc comment only. The wrong sentence is replaced with the matching sentence from the official Amazon ECS API reference for `EFSAuthorizationConfig.accessPointId`, copied verbatim: "If an access point is specified, the root directory value specified in the `EFSVolumeConfiguration` must either be omitted or set to `/` which will enforce the path set on the EFS access point." The existing transit encryption sentence and `@default` are kept.
-
-Sources (wording copied from the first):
-- https://docs.aws.a
-
-**File**: `packages/aws-cdk-lib/aws-ecs/lib/base/task-definition.ts` (modified, +3/-2)
-```diff
-@@ -1284,8 +1284,9 @@ export interface DockerVolumeConfiguration {
- export interface AuthorizationConfig {
-   /**
-    * The access point ID to use.
--   * If an access point is specified, the root directory value will be
--   * relative to the directory set for the access point.
-+   * If an access point is specified, the root directory value specified in the
-+   * EFSVolumeConfiguration must either be omitted or set to `/` which will enforce
-+   * the path set on the EFS access point.
-    * If specified, transit encryption must be enabled in the EFSVolumeConfiguration.
-    *
-    * @default No id
-```
-
----
-
-### Incident Patch 3: `0f2f0f62` (2026-12-20)
-**Commit Message**: docs(cloudwatch): correct the prefix for relative start values (#40229)
-
-### Issue # (if applicable)
-
-Related to #33754.
-
-### Reason for this change
-
-The doc comment for `start` says a relative value "must begin with -P". The CloudWatch Dashboard Body Structure page says it must begin with `-PT` for minutes or hours, and `-P` for days, weeks or months. The CDK text is wrong for minutes and hours.
-
-### Description of changes
-
-Replaced the sentence in the `start` doc comment with the wording from the official page, in `DashboardProps` and in the widget props of `GraphWidget`, `GaugeWidget`, `TableWidget` and `SingleValueWidget`. Only doc comments changed. The rest of the comment is unchanged, including the `M, H, D, W and M` sentence, which the official page also contains.
-
-Source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/CloudWatch-Dashboard-Body-Structure.html (see the `start` property).
-
-### Describe any new or updated permissions being added
-
-None.
-
-### Description of how you validated changes
-
-Doc comments only. No code or tests changed. I compared the new text with the official page.
-
-### Checklist
-- [x] My code adheres to the [CONTRIBUTING GUIDE](https:
-
-**File**: `packages/aws-cdk-lib/aws-cloudwatch/lib/dashboard.ts` (modified, +2/-1)
-```diff
-@@ -52,7 +52,8 @@ export interface DashboardProps {
-   /**
-    * The start of the time range to use for each widget on the dashboard.
-    * You can specify start without specifying end to specify a relative time range that ends with the current time.
--   * In this case, the value of start must begin with -P, and you can use M, H, D, W and M as abbreviations for
-+   * In this case, the value of start must begin with -PT if you specify a time range in minutes or hours, and must begin with -P if you specify a time range in days, weeks, or months.
-+   * You can then use M, H, D, W and M as abbreviations for
-    * minutes, hours, days, weeks and months. For example, -PT8H shows the last 8 hours and -P3M shows the last three months.
-    * You can also use start along with an end field, to specify an absolute time range.
-    * When specifying an absolute time range, use the ISO 8601 format. For example, 2018-12-17T06:00:00.000Z.
-```
-
-**File**: `packages/aws-cdk-lib/aws-cloudwatch/lib/graph.ts` (modified, +8/-4)
-```diff
-@@ -224,7 +224,8 @@ export interface GaugeWidgetProps extends MetricWidgetProps {
-   /**
-    * The start of the time range to use for each widget independently from those of the dashboard.
-    * You can specify start without specifying end to specify a relative time range that ends with the current time.
--   * In this case, the value of start must begin with -P, and you can use M, H, D, W and M as abbreviations for
-+   * In this case, the value of start must begin with -PT if you specify a time range in minutes or hours, and must begin with -P if you specify a time range in days, weeks, or months.
-+   * You can then use M, H, D, W and M as abbreviations for
-    * minutes, hours, days, weeks and months. For example, -PT8H shows the last 8 hours and -P3M shows the last three months.
-    * You can also use start along with an end field, to specify an absolute time range.
-    * When specifying an absolute time range, use the ISO 8601 format. For example, 2018-12-17T06:00:00.000Z.
-@@ -424,7 +425,8 @@ export interface GraphWidgetProps extends MetricWidgetProps {
-   /**
-    * The start of the time range to use for each widget independently from those of the dashboard.
-    * You can specify start without specifying end to specify a relative time range that ends with the current time.
--   * In this case, the value of start must begin with -P, and you can use M, H, D, W and M as abbreviations for
-+   * In this case, the value of start must begin with -PT if you specify a time range in minutes or hours, and must begin with -P if you specify a time range in days, weeks, or months.
-+   * You can then use M, H, D, W and M as abbreviations for
-    * minutes, hours, days, weeks and months. For example, -PT8H shows the last 8 hours and -P3M shows the last three months.
-    * You can also use start along with an end field, to specify an absolute time range.
-    * When specifying an absolute time range, use the ISO 8601 format. For example, 2018-12-17T06:00:00.000Z.
-@@ -752,7 +754,8 @@ export interface TableWidgetProps extends MetricWidgetProps {
-   /**
-    * The start of the time range to use for each widget independently from those of the dashboard.
-    * You can specify start without specifying end to specify a relative time range that ends with the current time.
--   * In this case, the value of start must begin with -P, and you can use M, H, D, W and M as abbreviations for
-+   * In this case, the value of start must begin with -PT if you specify a time range in minutes or hours, and must begin with -P if you specify a time range in days, weeks, or months.
-+   * You can then use M, H, D, W and M as abbreviations for
-    * minutes, hours, days, weeks and months. For example, -PT8H shows the last 8 hours and -P3M shows the last three months.
-    * You can also use start along with an end field, to specify an absolute time range.
-    * When specifying an absolute time range, use the ISO 8601 format. For example, 2018-12-17T06:00:00.000Z.
-@@ -884,7 +887,8 @@ export interface SingleValueWidgetProps extends MetricWidgetProps {
-   /**
-    * The start of the time range to use for each widget independently from those of the dashboard.
-    * You can specify start without specifying end to specify a relative time range that ends with the current time.
--   * In this case, the value of start must begin with -P, and you can use M, H, D, W and M as abbreviations for
-+   * In this case, the value of start must begin with -PT if you specify a time range in minutes or hours, and must begin with -P if you specify a time range in days, weeks, or months.
-+   * You can then use M, H, D, W and M as abbreviations for
-    * minutes, hours, days, weeks and months. For example, -PT8H shows the last 8 hours and -P3M shows the last three months.
-    * You can also use start along with an end field, to specify an absolute time range.
-    * When specifying an absolute time range, use the ISO 8601 format. For example, 2018-12-17T06:00:00.000Z.
+ scriptdir=$(cd $(dirname $0) && pwd)
+@@ -21,6 +24,7 @@ find . -name '*.js' ! -name '.eslintrc.js' ! -name 'jest.config.js' ! -path '*no
+   --format=cjs \
+   --minify-whitespace \
+   --minify-syntax \
++  --line-limit=200 \
+   --tsconfig=tsconfig.json \
+   --allow-overwrite \
+   --outdir=.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #40232** (2026-12-20): docs(cx-api): fix dead links to FEATURE_FLAGS.md in doc comments (@stacks-the-beaver)
-- **PR #40231** (2026-12-20): docs(apigateway): correct parent prop doc for resource (@stacks-the-beaver)
-- **PR #40230** (2026-12-20): docs(ecs-patterns): remove misleading taskDefinition text from scheduled task definition options (@stacks-the-beaver)
-- **PR #40229** (2026-12-20): docs(cloudwatch): correct the prefix for relative start values (@stacks-the-beaver)
-- **PR #40228** (2026-12-20): docs(s3): remove claim that object lock cannot be enabled on existing buckets (@stacks-the-beaver)
-- **PR #40227** (2026-12-20): docs(ecs): fix root directory note in accessPointId doc (@stacks-the-beaver)
+- **PR #40290** (2026-12-28): chore(release): 2.280.0 (@aws-cdk-automation)
+- **PR #40289** (closed): chore(release): 2.280.0 (@abidhasan-aws)
+- **PR #40287** (2026-12-28): docs(autoscaling): use targetRequestsPerMinute in scaleOnRequestCount example (@abidhasan-aws)
+- **PR #40285** (2026-12-28): chore(release): 2.280.0 (@aws-cdk-automation)
+- **PR #40272** (closed): fix(kms): granting on a CfnKey without a key policy removes account access to the key (@AWSNygma)
+- **PR #40260** (2026-12-28): fix(core): uncaught errors print an entire minified source file (@rix0rrr)
 
 ---
 
@@ -1429,31 +1868,38 @@ Doc comments only. No code or tests changed. I compared the new text with the of
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs(cx-api): fix dead links to FEATURE_FLAGS.md in doc comments
+## X. iam): keep StringEquals conditions passed to SamlConsolePrincipal
 
 **RULE**:
-When implementing operations in `packages/aws-cdk-lib/aws-codedeploy/lib/private/utils.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aws/aws-cdk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/@aws-cdk-testing/framework-integ/test/aws-iam/test/integ.saml-provider.js.snapshot/cdk-saml-provider.assets.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aws/aws-cdk. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `247af66b`: docs(cx-api): fix dead links to FEATURE_FLAGS.md in doc comments. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `93c75d7c`: iam): keep StringEquals conditions passed to SamlConsolePrincipal. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/aws-cdk-lib/aws-codedeploy/lib/private/utils.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/@aws-cdk-testing/framework-integ/test/aws-iam/test/integ.saml-provider.js.snapshot/cdk-saml-provider.assets.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-   * @see {@link https://github.com/aws/aws-cdk/blob/main/packages/aws-cdk-lib/cx-api/FEATURE_FLAGS.md#aws-cdkaws-codedeployremovealarmsfromdeploymentgroup}
+  "version": "56.0.0",
+    "b4147ccb8a62ff65f26188ab69535cbc8a526983a6a76875b7a51c739cb0eb8b": {
+      "displayName": "cdk-saml-provider Template",
+        "current_account-current_region-51c51902": {
+          "objectKey": "b4147ccb8a62ff65f26188ab69535cbc8a526983a6a76875b7a51c739cb0eb8b.json",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-   * @see {@link https://github.com/aws/aws-cdk/blob/main/packages/%40aws-cdk/cx-api/FEATURE_FLAGS.md#aws-cdkaws-codedeployremovealarmsfromdeploymentgroup}
+  "version": "30.1.0",
+    "3b60cda5eb73f658ff1ab1a242bd0e399cc5307d4d6493cea0171e543c6f1cc8": {
+        "current_account-current_region": {
+          "objectKey": "3b60cda5eb73f658ff1ab1a242bd0e399cc5307d4d6493cea0171e543c6f1cc8.json",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `247af66b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `93c75d7c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

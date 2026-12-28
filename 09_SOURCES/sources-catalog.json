@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "c436dfa3",
+    "sourceVersion": "14158eb5",
     "license": "Apache-2.0",
-    "contentHash": "c7efc07f1bc59c3c92c502fa5faed23d936f0bea25492737a5176b0a638c525f",
-    "lastHarvestedAt": "2026-12-28T16:34:37.763Z",
+    "contentHash": "3e33f01a6a12e224c73722d78d4a703eeba9432083e1d7326a9c1e6e1e84f838",
+    "lastHarvestedAt": "2026-12-28T19:03:07.746Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -2893,10 +2893,10 @@
     "repository": "FalkorDB/FalkorDB",
     "platform": "github",
     "sourceUrl": "https://github.com/FalkorDB/FalkorDB",
-    "sourceVersion": "f78b7313",
+    "sourceVersion": "3bc34d9d",
     "license": "NOASSERTION",
-    "contentHash": "f446202a5de2842c074499713daba22910bba601714285b01202583b00967853",
-    "lastHarvestedAt": "2026-12-26T16:01:51.900Z",
+    "contentHash": "6a4ab83e0482bdd1a323ae204a1f211873740bc215963bc73d1cb4b3f15fb822",
+    "lastHarvestedAt": "2026-12-28T19:02:54.745Z",
     "learningId": "learn-github-falkordb-falkordb"
   },
   "feathersjs-feathers": {
@@ -3923,10 +3923,10 @@
     "repository": "MaterializeInc/materialize",
     "platform": "github",
     "sourceUrl": "https://github.com/MaterializeInc/materialize",
-    "sourceVersion": "ef5b940d",
+    "sourceVersion": "ad7671e5",
     "license": "NOASSERTION",
-    "contentHash": "d5b6abc49615889b291a66476342ca7388eb0fcd4102bf1ff758c0da4d6081a0",
-    "lastHarvestedAt": "2026-12-27T02:46:01.657Z",
+    "contentHash": "65ef25349bd20e13b8ab252e291da8cb9162b97fa101cc88e781db1ef0497a75",
+    "lastHarvestedAt": "2026-12-28T19:03:05.783Z",
     "learningId": "learn-github-materializeinc-materialize"
   },
   "react-bootstrap-react-bootstrap": {
@@ -4803,10 +4803,10 @@
     "repository": "aws/aws-cdk",
     "platform": "github",
     "sourceUrl": "https://github.com/aws/aws-cdk",
-    "sourceVersion": "d4a56f7f",
+    "sourceVersion": "b3cf6de5",
     "license": "Apache-2.0",
-    "contentHash": "04e1c31a422f559f455409e2547eb9bec6002272c71c5189be18e11c39df3ecb",
-    "lastHarvestedAt": "2026-12-24T10:37:53.581Z",
+    "contentHash": "ba8530419124644f1c37d4a5c354994dadb5ba08a5ec850a731f0939c261bf23",
+    "lastHarvestedAt": "2026-12-28T19:03:03.035Z",
     "learningId": "learn-github-aws-aws-cdk"
   },
   "cockroachdb-cockroach": {

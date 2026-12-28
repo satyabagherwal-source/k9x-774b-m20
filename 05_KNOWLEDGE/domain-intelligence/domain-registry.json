@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T18:46:54.848Z",
+  "last_updated": "2026-12-28T19:03:25.977Z",
   "total_records": 4945,
   "domains": {
     "A": {
@@ -18708,8 +18708,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "6eca65b12c4b3b71137f862558f06a4b85e761e1d6a6e53eea431471b0117025",
-      "created_at": "2026-12-28T16:34:38.664Z"
+      "content_hash": "4b730ed92cef0792f62f8f8a204fc37357fe390a9331736c0ff69331cc3419a6",
+      "created_at": "2026-12-28T19:03:08.781Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -20457,8 +20457,8 @@
       "title": "Technical Construction Intelligence: aws/aws-cdk Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aws-aws-cdk-technical-construction-intelligence-aws-aws-cdk-core-invariants.md",
       "repository": "aws/aws-cdk",
-      "content_hash": "e34a9f8ec3c706a938c3a78a0816595874073bcb7b59f16e9a2de15b34a610b9",
-      "created_at": "2026-12-24T10:37:54.312Z"
+      "content_hash": "f09ecfcbbfa96967e2f366906a953deef8a7faab7969b92afcde166dabfa9aac",
+      "created_at": "2026-12-28T19:03:04.068Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-4b-core-invariants",
@@ -20526,8 +20526,8 @@
       "title": "Technical Construction Intelligence: aws-aws-cdk-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aws-aws-cdk-learnings-technical-construction-intelligence-aws-aws-cdk-learnings-.md",
       "repository": "aws-aws-cdk-learnings",
-      "content_hash": "3b0ad40c27f158dc06f471d30b56b696f7a99c70d0ac6844ac133d1e03ac1013",
-      "created_at": "2026-12-21T22:50:27.207Z"
+      "content_hash": "2b8d80b73b8afae40d4edb127c8c124a7472120d7e0a27d05d20d57a664ccd14",
+      "created_at": "2026-12-28T19:03:18.135Z"
     },
     "domain_intelligence-research-knowledge-intelligence-conwayresearch-underdog-saluki-27b-1-0-core-inva": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-conwayresearch-underdog-saluki-27b-1-0-core-inva",
@@ -21769,8 +21769,8 @@
       "title": "Technical Construction Intelligence: FalkorDB/FalkorDB Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-falkordb-falkordb-technical-construction-intelligence-falkordb-falkordb-core-inv.md",
       "repository": "FalkorDB/FalkorDB",
-      "content_hash": "f865861711ed5ce604eb1128db7660d79ccdc1cb76cc606870dde14bccbddd07",
-      "created_at": "2026-12-26T16:01:52.923Z"
+      "content_hash": "f821f65509d3c548cfb88ecc4ceb53d90da86db72bb627aeb0caa5a5d4e4c38e",
+      "created_at": "2026-12-28T19:02:55.777Z"
     },
     "domain_intelligence-quality-verification-intelligence-tencent-tds-kuiklyui-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-tencent-tds-kuiklyui-core-invariants",
@@ -21787,8 +21787,8 @@
       "title": "Technical Construction Intelligence: falkordb-falkordb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-falkordb-falkordb-learnings-technical-construction-intelligence-falkordb-falkord.md",
       "repository": "falkordb-falkordb-learnings",
-      "content_hash": "17a0cadf48224cce3ce7cc23619189dcb97f816b588bb8f813cbfb12216faccc",
-      "created_at": "2026-12-26T16:02:02.542Z"
+      "content_hash": "9a1224007e521defb6a97c1b1115e0f767171ce1c69a6cf4da639e28f665de07",
+      "created_at": "2026-12-28T19:03:14.451Z"
     },
     "DOM-D-04368044": {
       "record_id": "DOM-D-04368044",
@@ -28525,8 +28525,8 @@
       "title": "Research & Knowledge Intelligence: MaterializeInc/materialize Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-materializeinc-materialize-research-knowledge-intelligence-materializeinc-materi.md",
       "repository": "MaterializeInc/materialize",
-      "content_hash": "361a1e1b9fc735dccbc6fd31f6bf986fbd61ccb678c0b2218b391323f54a4099",
-      "created_at": "2026-12-27T02:46:02.438Z"
+      "content_hash": "c36f29ba080dba75e8da84d145ae8510d19dae6e4ecee878cab24592f37ece96",
+      "created_at": "2026-12-28T19:03:06.759Z"
     },
     "domain_intelligence-market-business-intelligence-mfontanini-presenterm-learnings-core-invariants": {
       "record_id": "domain_intelligence-market-business-intelligence-mfontanini-presenterm-learnings-core-invariants",
@@ -28552,8 +28552,8 @@
       "title": "Research & Knowledge Intelligence: materializeinc-materialize-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-materializeinc-materialize-learnings-research-knowledge-intelligence-materialize.md",
       "repository": "materializeinc-materialize-learnings",
-      "content_hash": "99e5b64d5e834f32d917b4ed67bf02c86a987a716d9691daa2d290a0e6195253",
-      "created_at": "2026-12-27T02:46:47.793Z"
+      "content_hash": "a050cbd56dd1d69263e1cfd9b4a97b137caf28af9568b670685836ab983cff5b",
+      "created_at": "2026-12-28T19:03:25.977Z"
     },
     "domain_intelligence-architecture-intelligence-solidjs-solid-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-solidjs-solid-core-invariants",

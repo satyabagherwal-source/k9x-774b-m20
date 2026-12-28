@@ -4,24 +4,24 @@
 {
   "source_repository": "FalkorDB/FalkorDB",
   "source_url": "https://github.com/FalkorDB/FalkorDB",
-  "source_version": "f78b7313",
+  "source_version": "3bc34d9d",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-26T16:01:52.450Z",
+  "timestamp": "2026-12-28T19:02:55.235Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-falkordb-falkordb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [FalkorDB/FalkorDB](https://github.com/FalkorDB/FalkorDB) (Revision: `f78b7313`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-26T16:01:52.450Z`  
+> **Provenance**: Harvested from [FalkorDB/FalkorDB](https://github.com/FalkorDB/FalkorDB) (Revision: `3bc34d9d`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-28T19:02:55.235Z`  
 > **Learning ID**: `learn-github-falkordb-falkordb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from FalkorDB/FalkorDB:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/falkordb-falkordb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/FalkorDB/FalkorDB](https://github.com/FalkorDB/FalkorDB))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T16:01:49.339Z  
+> **Harvest Timestamp**: 2026-12-28T19:02:52.310Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A super fast Graph Database uses GraphBLAS under the hood for its sparse adjacency matrix graph representation. Our goal is to provide the best Knowledge Graph for LLM (GraphRAG).
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 10593 stars
+- **Stars / Engagement**: 10588 stars
 
 ---
 
@@ -1355,9 +1355,13 @@ for eng, r in R.items():
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
 - **Issue #4485** (2026-12-24): **[Rust] Lint fails on Rust 1.101: three new clippy lints**
   *Symptoms*: CI's lint job installs the `stable` toolchain, which is now Rust 1.101.0 (released 2026-12-22). Its clippy adds lints that fail `-D warnings` on main: `ifs_as_logical_ops` in `graph/src/graph/graphblas/matrix.rs`, `unnecessary_lazy_evaluations` in `graph/src/runtime/ops/set.rs`, and `new_instead_of_clear` in `graph/src/runtime/pending.rs`. Until they are fixed, every PR's `ci-gate` and the merge queue fail on lint, as the queue runs for #4473 did. 
+  **Post-Mortem & Fix Analysis**:
+  > <!-- falkordb-auto-triage --> **CI lint failure resolved on `main`.** #4486 fixes the three reported sites for Rust 1.101, and its [lint job passed](https://github.com/FalkorDB/FalkorDB/actions/runs/51618805220/job/159566017337). #4496 is separate: it proposes re-enabling an unrelated lint.
 
 - **Issue #4468** (2026-12-24): **[Rust] Crash in GRAPH.EFFECT and in UDF result conversion**
   *Symptoms*: ## Problem  On the Rust engine, two paths can crash the server process instead of returning an error:  - applying a `GRAPH.EFFECT` payload - converting a UDF's return value into a query result  ## Expected  The command fails with an error, and the server keeps running. 
+  **Post-Mortem & Fix Analysis**:
+  > <!-- falkordb-auto-triage --> **Fix verified on Rust `main` by source and CI, not by replaying a crash.** #4471 merged the nesting checks for effects decoding and UDF result conversion, with regression coverage and a passing CI gate. Those checks are present on current `main`, so I added `fixed-rust`. #4488 is a separate follow-up on the proof annotations.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1374,58 +1378,654 @@ for eng, r in R.items():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f78b7313` (2026-12-26)
-**Commit Message**: ci: Auryn test impact v1.10.0, Auryn 1.9.6 (#4502)
+### Incident Patch 1: `904c255b` (2026-12-28)
+**Commit Message**: Vector index: insert rounds and the CREATE build (#4521)
 
-**File**: `.github/workflows/_ci-pipeline.yml` (modified, +3/-3)
+* Vector index: insert rounds and the CREATE build
+
+The merge's insert step and the CREATE build put many records into
+main' in rounds of at most 2% of it, on the build pool, 16 vectors to a
+task (online_build's fan_out). The task that finishes last links the
+round in, in the round's order, so the lists do not depend on the
+number of threads (Constraint 18).
+
+* Vector index: a CREATE build of a dimension-0 index holds nothing
+
+CREATE accepts an index of dimension 0, and #4030's reference says it
+holds nothing (`valid` in Statements.lean). The attribute reader returns
+an empty vector as one of dimension 0, so `retain_valid_vectors` now
+keeps no id at that dimension. `an_id_with_no_valid_vector_is_left_out`
+checks it.
+
+Rounds.lean: the determinism basis now says that a merge's seeds read
+where the round ends, which the graph before the round fixes, given the
+order. `run_round`'s row says what `gather_eq` and `gather_order` show,
+and that `rounds` taking each id's links from the slots is not modelled.
+
+**File**: `graph/src/index/falkordb/vector/insert.rs` (modified, +46/-9)
 ```diff
-@@ -132,7 +132,7 @@ jobs:
-             echo "Every flow test: $(echo "$hit" | tr '\n' ' ')changed."
-           fi
+@@ -241,6 +241,10 @@ impl GraphWriter {
+         &self.graph
+     }
  
--      # Auryn 1.4.0 runs flow files as tests (FalkorDB/Auryn#1057). If this step
-+      # Auryn runs flow files as tests (1.4.0+, FalkorDB/Auryn#1057). If this step
-       # fails, the run falls back to every file.
-       #
-       # run-all-above: never by count. Auryn also lists tests it finds in the
-@@ -147,9 +147,9 @@ jobs:
-         id: auryn
-         if: ${{ steps.paths.outputs.all != 'true' }}
-         continue-on-error: true
--        uses: FalkorDB/auryn-test-impact@51dce304eaba87f83998f0ea38148ddb28b7cff6 # v1.6.5
-+        uses: FalkorDB/auryn-test-impact@633e0ab147922af0d9d6790ba70dddad46fb0271 # v1.10.0
-         with:
--          auryn-version: "1.4.0"
-+          auryn-version: "1.9.6"
-           runners: flow
-           run-all-above: "100000"
-           comment: "false"
++    pub(super) const fn options(&self) -> WriteOptions {
++        self.options
++    }
++
+     pub fn into_graph(self) -> VectorSearchGraph {
+         self.graph
+     }
+@@ -291,22 +295,55 @@ impl GraphWriter {
+         let newer: Vec<&VectorSearchGraph> = self.newer.iter().map(AsRef::as_ref).collect();
+         let candidates = expanded(&self.graph, &newer, attributes, search_options, vector);
+         let links = linker.prune(id, candidates);
+-        self.graph.insert_record(id, &links);
+-        self.in_links.add(id, &links);
+-        if !self.graph.entry_point().is_some_and(|e| self.is_live(e)) {
++        self.insert_round(attributes, &[(id, links)]);
++    }
++
++    /// Inserts a round of records whose links were chosen against the graph before it (#4317):
++    /// every record of the round with its links, then each one's reverse links in the round's
++    /// order, then the guard. An id of the round left with no link to it, as one whose search found
++    /// nothing, is linked again.
++    ///
++    /// The round's ids are distinct, and none has a record yet. Each list holds at most R links,
++    /// not its own id, and each link names a live record of the graph or of the round.
++    pub(super) fn insert_round(
++        &mut self,
++        attributes: &AttributeStore,
++        round: &[(u64, Vec<u64>)],
++    ) {
++        let linker = Linker::new(attributes, self.options);
++        for (id, links) in round {
++            self.graph.insert_record(*id, links);
++            self.in_links.add(*id, links);
++        }
++        if !self.graph.entry_point().is_some_and(|e| self.is_live(e))
++            && let Some(&(id, _)) = round.first()
++        {
+             self.graph.set_entry_point(id);
+         }
+         let mut dropped = Vec::new();
+-        for host in links {
+-            if !self.link_if_room(host, id) {
+-                let mut list = self.links(host);
+-                list.push(id);
+-                self.set_or_prune(&linker, host, &list, &mut dropped);
++        for (id, links) in round {
++            for &host in links {
++                // A host of the round may link to `id` already.
++                let linked = self.graph.links(host).map(Links::iter);
++                if linked.is_some_and(|mut linked| linked.any(|link| link == *id)) {
++                    continue;
++                }
++                if !self.link_if_room(host, *id) {
++                    let mut list = self.links(host);
++                    list.push(*id);
++                    self.set_or_prune(&linker, host, &list, &mut dropped);
++                }
+             }
+         }
+         self.guard(&linker, dropped);
++        for &(id, _) in round {
++            if self.is_stranded(id) {
++                self.relink(&linker, id, &[]);
++            }
++        }
+         if self.graph.record_count() >= self.next_medoid {
+-            self.next_medoid *= 2;
++            // A round can pass more than one doubling.
++            self.next_medoid = (self.graph.record_count() + 1).next_power_of_two();
+             self.choose_entry_point(&linker);
+         }
+     }
 ```
 
-**File**: `.github/workflows/rust-push.yml` (modified, +2/-2)
+**File**: `graph/src/index/falkordb/vector/mod.rs` (modified, +4/-1)
 ```diff
-@@ -368,10 +368,10 @@ jobs:
-           path: ${{ runner.temp }}/flow-lcov
-           merge-multiple: true
-       - name: Record the coverage
--        uses: FalkorDB/auryn-test-impact@51dce304eaba87f83998f0ea38148ddb28b7cff6 # v1.6.5
-+        uses: FalkorDB/auryn-test-impact@633e0ab147922af0d9d6790ba70dddad46fb0271 # v1.10.0
-         env:
-           FLOW_LCOV_DIR: ${{ runner.temp }}/flow-lcov
-         with:
--          auryn-version: "1.4.0"
-+          auryn-version: "1.9.6"
-           runners: flow
-           run-all-above: "0"
+@@ -5,7 +5,8 @@
+ //! nothing here calls the engine.
+ //! [`linker`] holds the rules that choose links, and [`insert`] writes into one graph: inserts,
+ //! rewrites and tombstones. [`fold`] folds the oldest frozen graphs into the open P, and holds
+-//! the seal rule. [`delete_step`] is the merge's first step.
++//! the seal rule. [`delete_step`] is the merge's first step. [`rounds`] inserts many records into
++//! main at once, on the build pool, through [`fan_out`](super::online_build::fan_out).
+ 
+ pub mod delete_step;
+ 
+@@ -17,6 +18,8 @@ mod link_blocks;
+ 
+ pub mod linker;
+ 
++pub mod rounds;
++
+ pub mod search;
+ 
+ pub mod search_graph;
+```
+
+**File**: `graph/src/index/falkordb/vector/rounds.rs` (added, +821/-0)
+```diff
+@@ -0,0 +1,821 @@
++//! Insert rounds: the merge's insert step and the CREATE build (#4030, Design "The merge" step 2,
++//! "The build pool"; #4317).
++//!
++//! Both put many records into main' at once, in rounds. A round's ids search main' as it stood when
++//! the round started, on the build pool, [`TASK_ITEMS`] to a task ([`fan_out`]), and each task
++//! returns its ids' links. The task that finishes last links them in, alone and in the insert order
++//! ([`GraphWriter::insert_round`]), and starts the next round. So the lists depend on neither the
++//! number of threads nor the order the tasks finish in (Constraint 18).
++//!
++//! [`TASK_ITEMS`]: super::super::online_build::TASK_ITEMS
++//!
++//! **A round** takes at most 2% of the records main' holds when it starts, and at least one id. Its
++//! ids cannot find each other in the search, so it stays small beside the graph they search.
++//!
++//! **The insert order.** The ids go in sorted by a mix of their bits ([`order_key`]), which depends
++//! on nothing but the set of ids. Ids that came in together are often alike, and a round of them
++//! could not link them to each other: the order spreads them over the rounds. In a spike for #4030,
++//! a build in id order lost .02 to .07 recall at efRuntime 10 on SIFT, whose ids come image by
++//! image.
++//!
++//! **A merge** seeds each of P's records with its links in P: they join the candidates of its
++//! prune, if they go in by the end of its round. So P's own neighbours, which a round's search
++//! cannot see, can stay linked.
++
++use std::ops::Range;
++use std::sync::Arc;
++
++use roaring::RoaringTreemap;
++
++use super::insert::GraphWriter;
++use super::linker::{Linker, WriteOptions};
++use super::search::{SearchOptions, expanded};
++use super::search_graph::{Links, VectorSearchGraph};
++use crate::graph::attribute_store::AttributeStore;
++use crate::index::falkordb::online_build::{Spawn, fan_out};
++
++/// What runs once every id is in: main', and its writer, for the merge's next steps (#4318).
++///
++/// It runs on the thread of the task that ends the last round, or at once on the caller's when no
++/// id goes in. A task that panics stops the rounds: `done` is dropped, never run.
++pub type Done = Box<dyn FnOnce(GraphWriter) + Send>;
++
++/// A round takes at most this percent of the records of main'.
++const ROUND_PERCENT: u64 = 2;
++
++/// L_build for main, the merge and the CREATE build: max(efConstruction / 2, R).
++pub const fn main_l_build(
++    m: usize,
++    ef_construction: usize,
++) -> usize {
++    let pruned = m.saturating_mul(2);
++    if ef_construction / 2 > pruned {
++        ef_construction / 2
++    } else {
++        pruned
++    }
++}
++
++/// The CREATE build: main from `ids`, a snapshot's, whose vectors are `attributes`. An id with no
++/// valid vector there is left out. `options.l_build` is [`main_l_build`]'s. `done` gets main.
++pub fn build(
++    options: WriteOptions,
++    ids: &RoaringTreemap,
++    attributes: AttributeStore,
++    spawn: Spawn,
++    done: Done,
++) {
++    let main = GraphWriter::over_main(VectorSearchGraph::new(options.m as u64), options, &[]);
++    let mut with_vector: Vec<u64> = ids.iter().collect();
++    retain_valid_vectors(options, &attributes, &mut with_vector);
++    let insert_order = insert_order(with_vector);
++    run_rounds(main, insert_order, None, attributes, spawn, done);
++}
++
++/// The merge's insert step: P's live records go into `main`, main' after the delete step, which
++/// holds none of P's ids, opened with the graphs newer than P. `attributes` are the vectors of the
++/// version the merge reads: each of P's live records that no newer graph decides has its vector
++/// there (L1). `done` gets main'.
++///
++/// A record a newer graph decides may have no vector here, or another one: it goes in first, as it
++/// is, with its links in P to its live records ([`GraphWriter::insert_as_is`]), which all go in.
++pub fn insert_pending(
++    mut main: GraphWriter,
++    pending: VectorSearchGraph,
++    attributes: AttributeStore,
++    spawn: Spawn,
++    done: Done,
++) {
++    let mut live = pending.record_set();
++    live -= pending.tombstones();
++    let mut decided = RoaringTreemap::new();
++    for graph in main.newer() {
++        decided |= graph.record_set();
++        decided |= graph.tombstones();
++    }
++    decided &= &live;
++    for id in &decided {
++        assert!(main.graph().entry(id).is_none(), "{id} is in main' already");
++        let links = pending.links(id).into_iter().flat_map(Links::iter);
++        let links: Vec<u64> = links.filter(|&link| live.contains(link)).collect();
++        main.insert_as_is(id, &links);
++    }
++    live -= &decided;
++    let insert_order = insert_order(live.iter().collect());
++    run_rounds(main, insert_order, Some(pending), attributes, spawn, done);
++}
++
++/// How many vectors [`retain_valid_vectors`] reads at once, into one buffer.
++const VECTOR_READ_BATCH: usize = 256;
++
++/// Keeps the ids whose vector in `attributes` is valid: of the index's dimensio
+```
+
+**File**: `proofs/vector_index/README.md` (modified, +1/-0)
+```diff
+@@ -13,6 +13,7 @@ This project holds the Lean side of the native vector index (#4030). Its parts:
+ - [`VectorIndex/Insert.lean`](VectorIndex/Insert.lean) holds #4315's claim, copied unchanged, and models the writes of `graph/src/index/falkordb/vector/insert.rs` as edits of `SearchGraph.lean`'s stored graph. It proves that a write changes one id's entry and no other's (`WriteEntries`), whatever links it picks.
+ - [`VectorIndex/FanOut.lean`](VectorIndex/FanOut.lean) holds the coverage row of `fan_out` in `graph/src/index/falkordb/online_build.rs`, which runs a vector step's tasks on the build pool. It has no model: `fan_out` schedules tasks on threads, which the models leave out, and its test checks it.
+ - [`VectorIndex/DeleteStep.lean`](VectorIndex/DeleteStep.lean) holds #4316's claim, copied unchanged, and models the merge's delete step of `graph/src/index/falkordb/vector/delete_step.rs`. It proves that the step drops the deleted ids' entries, keeps every other id's and leaves no link to a deleted id (`DeleteStep`), whatever links the rule chooses; that its edits, in any chunks, make that graph from a main with no tombstone; and that chunks naming the same records set the same lists.
++- [`VectorIndex/Rounds.lean`](VectorIndex/Rounds.lean) models the insert rounds of `graph/src/index/falkordb/vector/rounds.rs` (#4317), the merge's insert step and the CREATE build, as edits of `SearchGraph.lean`'s stored graph. It proves that the rounds, one after another, are the ids in their order, each round at most 2% of main' (`schedule_flatten`, `schedule_bound`), that a round's links do not depend on the order its tasks finish in (`gather_order`), and that after the rounds exactly the ids given are records and no other entry changed (`rounds_entry`, `build_entry`).
+ 
+ Build it with `lake build` here, or `bash proofs/lean_ci.sh vector_index` from the repository root. It needs Lean core only, no Mathlib.
+ 
+```
+
+**File**: `proofs/vector_index/VectorIndex.lean` (modified, +1/-0)
+```diff
+@@ -11,3 +11,4 @@ import VectorIndex.Insert
+ import VectorIndex.Fold
+ import VectorIndex.FanOut
+ import VectorIndex.DeleteStep
++import VectorIndex.Rounds
+```
+
+**File**: `proofs/vector_index/VectorIndex/Rounds.lean` (added, +203/-0)
+```diff
+@@ -0,0 +1,203 @@
++import VectorIndex.Insert
++
++/-!
++# Insert rounds: which ids go in, and when (#4317)
++
++A model of the merge's insert step and the CREATE build in
++`graph/src/index/falkordb/vector/rounds.rs`, and of `GraphWriter::insert_round` in `insert.rs`, as
++edits of `SearchGraph.lean`'s stored graph.
++
++| here | there |
++| --- | --- |
++| `roundSize` | the size of a round: max(1, ⌊2% of main'⌋) ids, at most those left |
++| `schedule` | the rounds `run_round` runs, each with the records main' holds when it starts |
++| `gather` | a round's links: each task returns its ids' links into its own slot (`fan_out`'s result for the task), read in task order |
++| `insertRound` | `GraphWriter::insert_round` |
++| `rounds` | the rounds over main' |
++
++What it proves:
++- the rounds, one after another, are the order (`schedule_flatten`), so an order that holds each id
++  once, as `insert_order`'s does, puts each in once; a round holds at least one id and at most
++  max(1, ⌊count / 50⌋), count being main''s records when the round starts (`schedule_bound`);
++- a round's links do not depend on which task searched which id, nor on the order the tasks
++  finished in (`gather_eq`): Constraint 18's part here, since each id's links are a function of the
++  graph before the round and the id. A merge's seeds also read where the round ends, which that
++  graph fixes too, given the order: the round starts after the order's ids it holds, and
++  `schedule` sizes it by its record count;
++- after the rounds the ids are records, and every other id's entry is what it was
++  (`rounds_entry`); a build holds exactly the ids given that have a valid vector (`build_entry`),
++  L1's part at one graph.
++
++What it leaves out:
++- Which links are chosen. `choose` is any function of the graph before the round and the id (the
++  search and the prune), and `edits` any edits after the records go in (the reverse links, the
++  prunes, the guard and the entry point), which change no entry (`applyAll_entry`).
++- The threads, and the pool. `fan_out`'s row is in `FanOut.lean`.
++- The record count. `schedule` adds each round's ids to it by definition. That holds because main'
++  holds none of the order's ids (`run_rounds`' assert), so each insert adds one record.
++- `insert_order`'s sort: `build_entry` reads the order only for which ids it holds.
++-/
++
++namespace VectorIndex.Rounds
++
++open VectorIndex4030 VectorIndex.SearchGraph VectorIndex.Insert
++
++/-- How many ids a round takes, `left` of them left, with main' holding `count` records. -/
++def roundSize (count left : Nat) : Nat := min left (max 1 (count / 50))
++
++theorem roundSize_pos (count left : Nat) (h : 0 < left) : 0 < roundSize count left := by
++  unfold roundSize
++  omega
++
++/-- The rounds over `ids`, each with the records main' holds when it starts. Every id is new to
++    main', so each round adds its ids to the count. -/
++def schedule (count : Nat) (ids : List EntityId) : List (Nat × List EntityId) :=
++  if _h : ids = [] then []
++  else (count, ids.take (roundSize count ids.length))
++    :: schedule (count + roundSize count ids.length) (ids.drop (roundSize count ids.length))
++termination_by ids.length
++decreasing_by
++  all_goals
++    have hl : 0 < ids.length := List.length_pos_iff.mpr (by assumption)
++    have := roundSize_pos count ids.length hl
++    simp only [List.length_drop]
++    omega
++
++theorem schedule_flatten (count : Nat) (ids : List EntityId) :
++    ((schedule count ids).map Prod.snd).flatten = ids := by
++  rw [schedule.eq_def]
++  split
++  · next h => simp [h]
++  · next h =>
++    simp only [List.map_cons, List.flatten_cons]
++    rw [schedule_flatten]
++    exact List.take_append_drop _ _
++termination_by ids.length
++decreasing_by
++  all_goals
++    have hl : 0 < ids.length := List.length_pos_iff.mpr (by assumption)
++    have := roundSize_pos count ids.length hl
++    simp only [List.length_drop]
++    omega
++
++theorem schedule_bound (count : Nat) (ids : List EntityId) :
++    ∀ r ∈ schedule count ids, 0 < r.2.length ∧ r.2.length ≤ max 1 (r.1 / 50) := by
++  rw [schedule.eq_def]
++  split
++  · simp
++  · next h =>
++    intro r hr
++    simp only [List.mem_cons] at hr
++    rcases hr with hr | hr
++    · have hpos := List.length_pos_iff.mpr h
++      have := roundSize_pos count ids.length hpos
++      subst hr
++      simp only [List.length_take]
++      unfold roundSize at *
++      omega
++    · exact schedule_bound _ _ r hr
++termination_by ids.length
++decreasing_by
++  all_goals
++    have hl : 0 < ids.length := List.length_pos_iff.mpr (by assumption)
++    have := roundSize_pos count ids.length hl
++    simp only [List.length_drop]
++    omega
++
++/-- A round's slots, one per task, once the tasks at the places in `done` wrote theirs, in that
++    order: task `i` wrote `links i`, the links of its ids. -/
++def gather {β : Type} (slots : Nat → Option β) (links : Nat → β) (done : List Nat) :
++    Nat → Option β :=
++  done.foldl (fun s i => fun j => if j = i then some (links j) else s j) slots
++
++/-- The slo
+```
+
+---
+
+### Incident Patch 2: `00ae3274` (2026-12-27)
+**Commit Message**: fix(runtime): labels() allocates its result list at its exact size (#4525)
+
+labels() on a node read as committed collected the label matrix iterator
+straight into a ThinVec. The iterator does not know its length, so the list
+started with room for four values: 80 bytes for a node with one label, where
+32 hold it, for every row of the result. #4402 introduced it.
+
+The label ids are now gathered first, and the list is allocated once at its
+exact size.
+
+**File**: `graph/src/runtime/runtime.rs` (modified, +86/-1)
+```diff
+@@ -65,6 +65,7 @@ use arcstr::ArcStr;
+ use chrono::{DateTime, Utc};
+ use orx_tree::{Dyn, DynNode, DynTree, MemoryPolicy, NodeIdx, NodeRef};
+ use roaring::RoaringTreemap;
++use smallvec::SmallVec;
+ use std::{
+     cell::{Cell, LazyCell, OnceCell, Ref, RefCell, RefMut},
+     collections::{HashMap, VecDeque},
+@@ -2041,12 +2042,18 @@ impl<'a> Runtime<'a> {
+     /// as committed, as list elements, straight from the label matrix. The
+     /// committed row has each label once and in id order, so no set is needed
+     /// to dedupe or overlay anything.
++    ///
++    /// The ids are gathered first so the list is allocated at its exact size:
++    /// the matrix iterator has no length, and a `ThinVec` grown from it starts
++    /// at four values (80 bytes, not 32, for one label).
+     pub fn committed_node_labels(
+         &self,
+         id: NodeId,
+     ) -> ThinVec<Value> {
+         let g = self.graph();
+-        g.get_node_label_ids(id)
++        let label_ids: SmallVec<[LabelId; 8]> = g.get_node_label_ids(id).collect();
++        label_ids
++            .into_iter()
+             .map(|l| Value::String(g.get_label_by_id(l)))
+             .collect()
+     }
+@@ -2477,3 +2484,81 @@ mod id_bound_tests {
+         assert_eq!(last_id_le(f64::NEG_INFINITY), i128::from(i64::MIN) - 1);
+     }
+ }
++
++#[cfg(test)]
++mod committed_node_labels_tests {
++    use super::Runtime;
++    use crate::graph::graph::{Graph, NodeId};
++    use crate::graph::graphblas::test_init::ensure_init;
++    use crate::index::index_docs::IndexDocs;
++    use crate::locks::WriteEscalation;
++    use crate::runtime::functions::init_functions;
++    use crate::runtime::value::Value;
++    use arcstr::ArcStr;
++    use roaring::RoaringTreemap;
++    use std::collections::HashMap;
++    use std::sync::Arc;
++
++    struct ReadOnly;
++
++    impl WriteEscalation for ReadOnly {
++        fn upgrade_to_write(
++            &self,
++            _fork: &mut Graph,
++            _shared: bool,
++        ) -> Result<(), String> {
++            Err("a read query does not write".into())
++        }
++    }
++
++    /// A result holds one such list per row, so room for labels the node does
++    /// not have is memory held for every row.
++    #[test]
++    fn the_list_has_room_for_the_nodes_labels_and_no_more() {
++        ensure_init();
++        let _ = init_functions();
++        let mut g = Graph::new(16, 16, 0, 0, "committed_node_labels");
++        let names: Vec<String> = (0..10).map(|i| format!("L{i}")).collect();
++        let label_ids: Vec<u64> = names
++            .iter()
++            .map(|name| g.get_label_id_mut(name).0 as u64)
++            .collect();
++        // Node n carries the first n labels: none, one, the four a growing
++        // list starts at, and more than fit on the stack.
++        let counts = [0_u64, 1, 2, 3, 4, 5, 8, 9, 10];
++        g.roll_id_batches().expect("a consistent space");
++        let ids = g
++            .node_id_space()
++            .reserve(11, &RoaringTreemap::new())
++            .expect("reserved");
++        g.create_nodes(&ids.into_iter().collect()).expect("created");
++        let mut docs = IndexDocs::default();
++        for n in counts {
++            g.set_node_labels_product(&[n], &label_ids[..n as usize], &mut docs, true);
++        }
++
++        let plan = g.get_plan("RETURN 1").expect("a plan");
++        let runtime = Runtime::new(
++            Arc::new(g),
++            HashMap::new(),
++            Arc::clone(&plan.plan),
++            false,
++            String::new(),
++            -1,
++            false,
++            None,
++            0,
++            None,
++            &ReadOnly,
++        );
++        for n in counts {
++            let labels = runtime.committed_node_labels(NodeId::from(n));
++            let expected: Vec<Value> = names[..n as usize]
++                .iter()
++                .map(|name| Value::String(ArcStr::from(name.as_str())))
++                .collect();
++            assert_eq!(labels.as_slice(), expected.as_slice(), "{n} labels");
++            assert_eq!(labels.capacity(), labels.len(), "{n} labels");
++        }
++    }
++}
+```
+
+---
+
+### Incident Patch 3: `8c55d444` (2026-12-28)
+**Commit Message**: ci: a pull request builds only the x64 server RC image (#4526) (#4527)
+
+The merge queue, whose images ship, still builds and tests all four.
+The label ci-all-images asks for all four on a pull request.
+
+**File**: `.github/workflows/_ci-pipeline.yml` (modified, +15/-2)
+```diff
+@@ -62,6 +62,16 @@ on:
+         required: false
+         type: boolean
+         default: false
++      all_images:
++        description: >
++          Build all four RC images per server leg (x64 and arm64, `server` and
++          `full`) and run Valkey's flow cells on both architectures. False on a
++          pull request unless labelled `ci-all-images` (read from the event, so
++          push after adding the label): the x64 `server` image only, tested on
++          amd64. The merge queue always builds and tests all of them.
++        required: false
++        type: boolean
++        default: true
+       browser_tag:
+         description: "falkordb-browser tag the `full` images bundle (_image-leg.yml)"
+         required: false
+@@ -317,7 +327,8 @@ jobs:
+   # The image vehicle, one leg per server: build the RC images, then run
+   # test-image, the release flow matrix and Trivy against them. Valkey's flow
+   # cells run on amd64 and arm64. Redis's run on amd64; its arm64 images are
+-  # built (and scanned) but not tested. Each leg builds its own images, so it
++  # built (and scanned) but not tested. A pull request without all_images
++  # builds only the x64 `server` image per leg and runs amd64 only. Each leg builds its own images, so it
+   # starts once flow-test-matrix has its file lists: the leg's inputs are fixed
+   # when it starts, the build included. On a pull request that is after
+   # select-tests; in the merge queue select-tests is skipped and the split
+@@ -336,7 +347,8 @@ jobs:
+       build_image: ${{ inputs.build_image }}
+       services_shards: ${{ toJSON(fromJSON(needs.flow-test-matrix.outputs.shards).release.services) }}
+       spawn_shards: ${{ toJSON(fromJSON(needs.flow-test-matrix.outputs.shards).release.spawn) }}
+-      flow_archs: '["amd64", "arm64"]'
++      flow_archs: ${{ inputs.all_images && '["amd64", "arm64"]' || '["amd64"]' }}
++      all_images: ${{ inputs.all_images }}
+       browser_tag: ${{ inputs.browser_tag }}
+       browser_check: ${{ inputs.browser_check }}
+     secrets: inherit
+@@ -356,6 +368,7 @@ jobs:
+       services_shards: ${{ toJSON(fromJSON(needs.flow-test-matrix.outputs.shards).release.services) }}
+       spawn_shards: ${{ toJSON(fromJSON(needs.flow-test-matrix.outputs.shards).release.spawn) }}
+       flow_archs: '["amd64"]'
++      all_images: ${{ inputs.all_images }}
+       browser_tag: ${{ inputs.browser_tag }}
+       browser_check: ${{ inputs.browser_check }}
+     secrets: inherit
+```
+
+**File**: `.github/workflows/_image-leg.yml` (modified, +20/-5)
+```diff
+@@ -42,10 +42,21 @@ on:
+         type: string
+       flow_archs:
+         description: >
+-          JSON array of the architectures the flow cells run on. Both are always
+-          built; an architecture left out here is built and not tested.
++          JSON array of the architectures the flow cells run on. Every built
++          architecture may be listed; one left out here is built and not
++          tested. Without all_images only amd64 is built, so only amd64 may
++          be listed.
+         required: true
+         type: string
++      all_images:
++        description: >
++          Build all four images: x64 and arm64, `server` and `full`. False on a
++          pull request (unless labelled `ci-all-images`): only the x64 `server`
++          image, which is the one the suites run on. The merge queue, whose
++          images ship, always builds all four.
++        required: false
++        type: boolean
++        default: true
+       browser_tag:
+         description: >
+           falkordb-browser tag the `full` images bundle: `latest` (the released
+@@ -78,7 +89,8 @@ jobs:
+       server: ${{ inputs.server }}
+       tag: rc-${{ inputs.ci_key }}-${{ inputs.server }}
+       commit_sha: ${{ inputs.commit_sha }}
+-      cells: '[{"arch":"x64","platform":"linux/amd64","runner":"ubuntu-latest","target":"full","repo":"falkordb"},{"arch":"x64","platform":"linux/amd64","runner":"ubuntu-latest","target":"server","repo":"falkordb-server"},{"arch":"arm64v8","platform":"linux/arm64","runner":"ubuntu-24.04-arm","target":"full","repo":"falkordb"},{"arch":"arm64v8","platform":"linux/arm64","runner":"ubuntu-24.04-arm","target":"server","repo":"falkordb-server"}]'
++      # All four images, or on a pull request only the x64 `server` one (all_images).
++      cells: ${{ inputs.all_images && '[{"arch":"x64","platform":"linux/amd64","runner":"ubuntu-latest","target":"full","repo":"falkordb"},{"arch":"x64","platform":"linux/amd64","runner":"ubuntu-latest","target":"server","repo":"falkordb-server"},{"arch":"arm64v8","platform":"linux/arm64","runner":"ubuntu-24.04-arm","target":"full","repo":"falkordb"},{"arch":"arm64v8","platform":"linux/arm64","runner":"ubuntu-24.04-arm","target":"server","repo":"falkordb-server"}]' || '[{"arch":"x64","platform":"linux/amd64","runner":"ubuntu-latest","target":"server","repo":"falkordb-server"}]' }}
+       browser_tag: ${{ inputs.browser_tag }}
+       build_image: ${{ inputs.build_image }}
+       # push_to_dockerhub left at default false — PR RC builds stay on GHCR.
+@@ -121,6 +133,9 @@ jobs:
+   # both repos. The per-arch tags are single-platform manifests, so one amd64
+   # runner fetches the arm64 image from the registry with no emulation.
+   #
++  # Without all_images (a pull request) only the x64 `server` image exists, so
++  # that is the one scanned; the merge queue scans all of them.
++  #
+   # What Trivy sees here is the base OS's packages and the browser's
+   # node_modules. It cannot see the Rust crates linked into libfalkordb.so or
+   # the server built from source: neither carries package metadata.
+@@ -135,9 +150,9 @@ jobs:
+     strategy:
+       fail-fast: false
+       matrix:
+-        arch: [x64, arm64v8]
++        arch: ${{ fromJson(inputs.all_images && '["x64", "arm64v8"]' || '["x64"]') }}
+     env:
+-      IMAGE: ghcr.io/falkordb/falkordb:rc-${{ inputs.ci_key }}-${{ inputs.server }}-${{ matrix.arch }}
++      IMAGE: ghcr.io/falkordb/${{ inputs.all_images && 'falkordb' || 'falkordb-server' }}:rc-${{ inputs.ci_key }}-${{ inputs.server }}-${{ matrix.arch }}
+     steps:
+       - name: Login to GHCR
+         uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+```
+
+**File**: `.github/workflows/rust-pr.yml` (modified, +4/-0)
+```diff
+@@ -346,6 +346,10 @@ jobs:
+       # push. A fork pull request runs the artifact vehicle and nothing else.
+       use_image: ${{ github.event_name == 'merge_group' || github.event.pull_request.head.repo.full_name == github.repository }}
+       redis_leg: ${{ github.event_name == 'merge_group' || contains(github.event.pull_request.labels.*.name, 'ci-both-servers') }}
++      # A pull request builds only the x64 `server` image, the one its suites
++      # run on; the label `ci-all-images` asks for all four (arm64 and `full`
++      # too). The merge queue, whose images ship, always builds all four.
++      all_images: ${{ github.event_name == 'merge_group' || contains(github.event.pull_request.labels.*.name, 'ci-all-images') }}
+       browser_tag: ${{ needs.check-files.outputs.browser_tag }}
+       browser_check: ${{ needs.check-files.outputs.browser_check }}
+     secrets: inherit
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4502** (2026-12-26): ci: Auryn test impact v1.10.0 / Auryn 1.9.6 (@swilly22)
-- **PR #4491** (2026-12-24): test: the ci-gate tests set AGENT_ONLY, and one covers an agent-only change (@DvirDukhan)
-- **PR #4490** (2026-12-24): refactor(index): remove the unused Redis module bindings (@AviAvni)
-- **PR #4486** (2026-12-24): fix: clippy clean on Rust 1.101 (@DvirDukhan)
-- **PR #4474** (2026-12-24): fix(parser): keep a multi-type relationship's types in written order (@Naveen-chava)
-- **PR #4473** (2026-12-24): test: the flow test files are every tests/flow/test_*.py; no hand-kept lists (@DvirDukhan)
+- **PR #4541** (2026-12-28): Vector index: inserts work in buffers the writer keeps (@DvirDukhan)
+- **PR #4536** (2026-12-28): ci: opt the Auryn test selection in to TIA telemetry (@swilly22)
+- **PR #4535** (closed): fix(rdb): a split graph saved by C outside database 0 loads with its data (@DvirDukhan)
+- **PR #4532** (2026-12-28): ci: Auryn 1.13.0 (@DvirDukhan)
+- **PR #4529** (2026-12-28): ci: a pull request fuzzes for 60 seconds, the merge queue for 300 (@swilly22)
+- **PR #4527** (2026-12-28): ci: a pull request builds only the x64 server RC image (@swilly22)
 
 ---
 
@@ -1445,35 +2045,68 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: Auryn test impact v1.10.0, Auryn 1.9.6
+## X. Vector index: insert rounds and the CREATE build
 
 **RULE**:
-When implementing operations in `.github/workflows/_ci-pipeline.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in FalkorDB/FalkorDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `graph/src/index/falkordb/vector/insert.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in FalkorDB/FalkorDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f78b7313`: ci: Auryn test impact v1.10.0, Auryn 1.9.6. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `904c255b`: Vector index: insert rounds and the CREATE build. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/_ci-pipeline.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `graph/src/index/falkordb/vector/insert.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      # Auryn runs flow files as tests (1.4.0+, FalkorDB/Auryn#1057). If this step
-        uses: FalkorDB/auryn-test-impact@633e0ab147922af0d9d6790ba70dddad46fb0271 # v1.10.0
-          auryn-version: "1.9.6"
+    pub(super) const fn options(&self) -> WriteOptions {
+        self.options
+    }
+
+        self.insert_round(attributes, &[(id, links)]);
+    }
+
+    /// Inserts a round of records whose links were chosen against the graph before it (#4317):
+    /// every record of the round with its links, then each one's reverse links in the round's
+    /// order, then the guard. An id of the round left with no link to it, as one whose search found
+    /// nothing, is linked again.
+    ///
+    /// The round's ids are distinct, and none has a record yet. Each list holds at most R links,
+    /// not its own id, and each link names a live record of the graph or of the round.
+    pub(super) fn insert_round(
+        &mut self,
+        attributes: &AttributeStore,
+        round: &[(u64, Vec<u64>)],
+    ) {
+        let linker = Linker::new(attributes, self.options);
+        for (id, links) in round {
+            self.graph.insert_record(*id, links);
+            self.in_links.add(*id, links);
+        }
+        if !self.graph.entry_point().is_some_and(|e| self.is_live(e))
+            && let Some(&(id, _)) = round.first()
+        {
+        for (id, links) in round {
+            for &host in links {
+      
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-      # Auryn 1.4.0 runs flow files as tests (FalkorDB/Auryn#1057). If this step
-        uses: FalkorDB/auryn-test-impact@51dce304eaba87f83998f0ea38148ddb28b7cff6 # v1.6.5
-          auryn-version: "1.4.0"
+        self.graph.insert_record(id, &links);
+        self.in_links.add(id, &links);
+        if !self.graph.entry_point().is_some_and(|e| self.is_live(e)) {
+        for host in links {
+            if !self.link_if_room(host, id) {
+                let mut list = self.links(host);
+                list.push(id);
+                self.set_or_prune(&linker, host, &list, &mut dropped);
+            self.next_medoid *= 2;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f78b7313` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `904c255b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

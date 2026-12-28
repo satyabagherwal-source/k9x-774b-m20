@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T18:46:55.741Z",
+  "last_updated": "2026-12-28T19:03:27.237Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-28T17:16:38.475Z",
@@ -403,7 +403,7 @@
       "staged_for_review": 1
     },
     "falkordb-falkordb-learnings.md": {
-      "processed_at": "2026-12-26T16:02:01.408Z",
+      "processed_at": "2026-12-28T19:03:13.102Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -498,7 +498,7 @@
       "staged_for_review": 1
     },
     "materializeinc-materialize-learnings.md": {
-      "processed_at": "2026-12-27T02:46:40.807Z",
+      "processed_at": "2026-12-28T19:03:19.566Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1018,9 +1018,9 @@
       "staged_for_review": 1
     },
     "aws-aws-cdk-learnings.md": {
-      "processed_at": "2026-12-21T22:50:23.133Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-28T19:03:15.409Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "infracost-infracost-learnings.md": {
       "processed_at": "2026-12-21T23:05:36.646Z",
@@ -5438,7 +5438,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 14409,
+  "total_dossiers_evaluated": 14412,
   "total_canonical_promoted": 1257,
-  "total_staged_for_review": 10641
+  "total_staged_for_review": 10644
 }
