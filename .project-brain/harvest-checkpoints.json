@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-28T21:50:40.273Z",
+  "last_updated": "2026-12-28T22:08:23.128Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2946,14 +2946,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-crawlcove-hreflang-checker",
-      "content_hash": "22dac964aca8cd4cd20f574a8a1adad529ba9f5033e6b7912cfc9c7a7f8a3544",
-      "verified_at": "2026-12-25T22:17:53.049Z",
+      "content_hash": "34e24c7edaa06c6bd2cde887fcc9564ba47d3b75fbc992b6641386473817126e",
+      "verified_at": "2026-12-28T22:08:10.241Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T22:17:53.049Z"
+      "last_updated": "2026-12-28T22:08:10.241Z"
     },
     "alecxe/scrapy-fake-useragent": {
       "repository": "alecxe/scrapy-fake-useragent",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "f93640fbf3926dec09d071c8915134f8e4cb8d3a9ecfbf33193a76ecce922599",
-      "verified_at": "2026-12-28T21:01:16.476Z",
+      "content_hash": "9a33ff5ccf91ea08ae02187cce64e7e340e103d4d10a8fd00a8dc65c296a2d52",
+      "verified_at": "2026-12-28T22:08:23.127Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T21:01:16.476Z"
+      "last_updated": "2026-12-28T22:08:23.127Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -4416,14 +4416,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-freenet-freenet-core",
-      "content_hash": "505df0e5575172f626a833c73d3567b8e79243f690ef6fec6b5f6b853d35256f",
-      "verified_at": "2026-12-28T13:20:27.279Z",
+      "content_hash": "f9d9c183c413a657db646bb09df89833efd42ac3ed195cf29e0e87e09da81a5d",
+      "verified_at": "2026-12-28T22:08:20.033Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T13:20:27.279Z"
+      "last_updated": "2026-12-28T22:08:20.033Z"
     },
     "vearch/vearch": {
       "repository": "vearch/vearch",
@@ -5541,14 +5541,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-1jehuang-jcode",
-      "content_hash": "4ab3dee85bf36049a2408d978f3bfa2c8b5f609e46650f03fae2c0e3848db2e6",
-      "verified_at": "2026-12-26T21:02:39.099Z",
+      "content_hash": "8c011e323936f1b5f9c45944598f37c55ac25f86da93b0e5a51ff3187eccb125",
+      "verified_at": "2026-12-28T22:08:08.779Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T21:02:39.099Z"
+      "last_updated": "2026-12-28T22:08:08.779Z"
     },
     "wix/Detox": {
       "repository": "wix/Detox",

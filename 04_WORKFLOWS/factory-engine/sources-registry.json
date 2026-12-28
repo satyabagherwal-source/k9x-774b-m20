@@ -76,8 +76,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-28T21:50:44.809Z",
-    "lastVerified": "2026-12-28T21:50:44.809Z",
+    "lastChecked": "2026-12-28T22:08:28.055Z",
+    "lastVerified": "2026-12-28T22:08:28.055Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -298,12 +298,12 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T21:01:14.261Z",
-    "lastVerified": "2026-12-28T21:01:14.261Z",
+    "lastChecked": "2026-12-28T22:08:20.686Z",
+    "lastVerified": "2026-12-28T22:08:20.686Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "f93640fbf3926dec09d071c8915134f8e4cb8d3a9ecfbf33193a76ecce922599",
+    "contentHash": "9a33ff5ccf91ea08ae02187cce64e7e340e103d4d10a8fd00a8dc65c296a2d52",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -1055,14 +1055,14 @@
     "officialUrl": "https://github.com/freenet/freenet-core",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T13:20:25.075Z",
-    "lastVerified": "2026-12-28T13:20:25.075Z",
+    "lastChecked": "2026-12-28T22:08:17.526Z",
+    "lastVerified": "2026-12-28T22:08:17.526Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "505df0e5575172f626a833c73d3567b8e79243f690ef6fec6b5f6b853d35256f",
+    "contentHash": "f9d9c183c413a657db646bb09df89833efd42ac3ed195cf29e0e87e09da81a5d",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2589,14 +2589,14 @@
     "officialUrl": "https://github.com/1jehuang/jcode",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-26T21:02:36.690Z",
-    "lastVerified": "2026-12-26T21:02:36.690Z",
+    "lastChecked": "2026-12-28T22:08:05.975Z",
+    "lastVerified": "2026-12-28T22:08:05.975Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-1jehuang-jcode",
-    "contentHash": "4ab3dee85bf36049a2408d978f3bfa2c8b5f609e46650f03fae2c0e3848db2e6",
+    "contentHash": "8c011e323936f1b5f9c45944598f37c55ac25f86da93b0e5a51ff3187eccb125",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 7,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4549,9 +4549,9 @@
   "gluesql-gluesql": {
     "name": "gluesql",
     "officialUrl": "https://github.com/gluesql/gluesql",
-    "lastChecked": "2026-12-27T05:49:22.012Z",
+    "lastChecked": "2026-12-28T22:08:12.505Z",
     "revisionIdentifier": "ea9e2423",
-    "lastVerified": "2026-12-27T05:49:22.012Z"
+    "lastVerified": "2026-12-28T22:08:12.505Z"
   },
   "webrtc-rs-webrtc": {
     "name": "webrtc-rs/webrtc",
@@ -5210,12 +5210,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "dnscontrol-dnscontrol": {
-    "name": "DNSControl/dnscontrol",
+    "name": "dnscontrol",
     "officialUrl": "https://github.com/DNSControl/dnscontrol",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-27T10:07:33.431Z",
-    "lastVerified": "2026-12-27T10:07:33.431Z",
+    "lastChecked": "2026-12-28T22:08:06.831Z",
+    "lastVerified": "2026-12-28T22:08:06.831Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dnscontrol-dnscontrol",
@@ -5224,7 +5224,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "4239503d"
   },
   "apache-zookeeper": {
     "name": "zookeeper",
@@ -9220,5 +9221,29 @@
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "crawlcove-crawlcove-hreflang-checker": {
+    "name": "CrawlCove/hreflang-checker",
+    "officialUrl": "https://github.com/CrawlCove/crawlcove-hreflang-checker",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-28T22:08:08.408Z",
+    "lastVerified": "2026-12-28T22:08:08.408Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-crawlcove-hreflang-checker",
+    "contentHash": "34e24c7edaa06c6bd2cde887fcc9564ba47d3b75fbc992b6641386473817126e",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "kdchang-reactjs101": {
+    "name": "reactjs101",
+    "officialUrl": "https://github.com/kdchang/reactjs101",
+    "lastChecked": "2026-12-28T22:08:04.277Z",
+    "revisionIdentifier": "9a6f238b",
+    "lastVerified": "2026-12-28T22:08:04.277Z"
   }
 }

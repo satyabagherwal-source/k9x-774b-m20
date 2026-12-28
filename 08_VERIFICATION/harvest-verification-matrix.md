@@ -22443,3 +22443,7 @@
 | `CYCLE-20261228-NW0T` | `2026-12-28T21:33:36.605Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16324` | Yes (`e05178d5...`) |
 | `CYCLE-20261228-9PSW` | `2026-12-28T21:50:34.976Z` | `obytes/react-native-template-obytes` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16325` | Yes (`a5e02a10...`) |
 | `CYCLE-20261228-9TVF` | `2026-12-28T21:50:40.251Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16299` | Yes (`d59f671d...`) |
+| `CYCLE-20261228-WAWM` | `2026-12-28T22:08:08.758Z` | `1jehuang/jcode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16326` | Yes (`8c011e32...`) |
+| `CYCLE-20261228-WBUD` | `2026-12-28T22:08:09.973Z` | `CrawlCove/hreflang-checker` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/crawlcove-crawlcove-hreflang-checker-learnings.md` | Yes (`34e24c7e...`) |
+| `CYCLE-20261228-WJL9` | `2026-12-28T22:08:20.013Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16327` | Yes (`f9d9c183...`) |
+| `CYCLE-20261228-WLZ8` | `2026-12-28T22:08:23.108Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16328` | Yes (`9a33ff5c...`) |

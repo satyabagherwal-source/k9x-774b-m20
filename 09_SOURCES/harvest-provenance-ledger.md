@@ -22476,3 +22476,7 @@ Every entry in this ledger must capture:
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `0fc0d65a` | Multi-dimensional audit evidence | 2026-12-28T21:33:36.612Z |
 | `learn-github-obytes-react-native-template-obytes` | `https://github.com/obytes/react-native-template-obytes` | `004452dd` | Multi-dimensional audit evidence | 2026-12-28T21:50:34.983Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `ebf6ac9a` | Multi-dimensional audit evidence | 2026-12-28T21:50:40.258Z |
+| `learn-github-1jehuang-jcode` | `https://github.com/1jehuang/jcode` | `cb32e515` | Multi-dimensional audit evidence | 2026-12-28T22:08:08.765Z |
+| `learn-github-crawlcove-hreflang-checker` | `https://github.com/CrawlCove/crawlcove-hreflang-checker` | `e3e3b5c2` | Multi-dimensional audit evidence | 2026-12-28T22:08:09.981Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `d237a89c` | Multi-dimensional audit evidence | 2026-12-28T22:08:20.020Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `42ac5df9` | Multi-dimensional audit evidence | 2026-12-28T22:08:23.115Z |

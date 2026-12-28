@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-28T21:50:56.037Z",
+  "last_updated": "2026-12-28T22:08:36.254Z",
   "total_verified_learnings": 9435,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42100,
+  "total_items": 42108,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114662,10 +114662,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "d7317ef4",
-      "content_hash": "ec504b0def2d5351258bdf37d5d54adfcb177019339d5abd090b48a522cfd172",
+      "source_version": "d237a89c",
+      "content_hash": "0ed60188685406d8f9dc8e6694699e81c5218cb0755e01f3030a82c328ec1631",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T13:20:28.267Z"
+      "persisted_at": "2026-12-28T22:08:21.128Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114674,10 +114674,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "d7317ef4",
-      "content_hash": "3134e8e898f5d2f11a75dbd1460946eee6c721284b83d4b972aa26282d44d8fe",
+      "source_version": "d237a89c",
+      "content_hash": "74d26221ad263e445bed513399de63a8da12ae7b562e4bbef5ac774c1b3d1d22",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T13:20:28.718Z"
+      "persisted_at": "2026-12-28T22:08:21.589Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -114759,9 +114759,9 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "ea92291563c6e1b5074e1e02c88639c7c701b8a9db92a836579991edfac71fc4",
+      "content_hash": "9c70c02b1d8519061b54debc037d77ebc8a11bd9e0f5102a517635afcdbe115f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T13:20:38.487Z"
+      "persisted_at": "2026-12-28T22:08:35.820Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings",
@@ -114771,9 +114771,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for freenet-freenet-core-learnings",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "fbb4e2ab610860975771ef27c44b2f8894d52fccba8752e59213378366f580f1",
+      "content_hash": "07fa74904dff322998b638eb20ce076b463921f27896538ba9437b8de1885335",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T13:20:38.958Z"
+      "persisted_at": "2026-12-28T22:08:36.254Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -225960,8 +225960,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "d7317ef4",
-      "content_hash": "505df0e5575172f626a833c73d3567b8e79243f690ef6fec6b5f6b853d35256f",
+      "source_version": "d237a89c",
+      "content_hash": "f9d9c183c413a657db646bb09df89833efd42ac3ed195cf29e0e87e09da81a5d",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -226614,6 +226614,11 @@
           "number": 16279,
           "title": "restart the system-wide service after sudo freenet update",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16327,
+          "title": "run the shell Playwright suite on PRs only",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226621,7 +226626,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T13:20:26.652Z",
+      "verified_at": "2026-12-28T22:08:19.397Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239918,8 +239923,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "95859652",
-      "content_hash": "f93640fbf3926dec09d071c8915134f8e4cb8d3a9ecfbf33193a76ecce922599",
+      "source_version": "42ac5df9",
+      "content_hash": "9a33ff5ccf91ea08ae02187cce64e7e340e103d4d10a8fd00a8dc65c296a2d52",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -241052,6 +241057,11 @@
           "number": 16319,
           "title": "Add ARC dataset for puzzle ce4f8723",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16328,
+          "title": "Add ARC dataset for puzzle 99fa7670",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241059,7 +241069,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T21:01:15.831Z",
+      "verified_at": "2026-12-28T22:08:22.591Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241113,10 +241123,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "95859652",
-      "content_hash": "cfcbc58d11cc69b14acae43b2fa1082ff2b2492f0655ccce936d6c005908c439",
+      "source_version": "42ac5df9",
+      "content_hash": "3f5fc1251a8a91e7a3872980b22f2c27e3d8a02583bfc10c831b04669da83af9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T21:01:18.410Z"
+      "persisted_at": "2026-12-28T22:08:25.101Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -243424,10 +243434,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "95859652",
-      "content_hash": "0bff622917403ade00ccac5f605e60a7456aa74df5d5b5226ebb25a7a61420c9",
+      "source_version": "42ac5df9",
+      "content_hash": "eafc5a0661467fbbd879ca3151f06b41dd113e0820ad74bc2ce60dc5dc781071",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T21:01:17.499Z"
+      "persisted_at": "2026-12-28T22:08:24.185Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -263174,8 +263184,8 @@
       "slug": "1jehuang-jcode",
       "platform": "github",
       "source_url": "https://github.com/1jehuang/jcode",
-      "source_version": "604d431a",
-      "content_hash": "4ab3dee85bf36049a2408d978f3bfa2c8b5f609e46650f03fae2c0e3848db2e6",
+      "source_version": "cb32e515",
+      "content_hash": "8c011e323936f1b5f9c45944598f37c55ac25f86da93b0e5a51ff3187eccb125",
       "dossier_path": "07_PROJECT_LEARNING/1jehuang-jcode-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/1jehuang-jcode-learnings.md",
       "promoted_rules": [
@@ -263358,6 +263368,11 @@
           "number": 16082,
           "title": "Show result sizes and confirmed changes in mobile continuity, retaining failed o",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16326,
+          "title": "Refuse a gateway overlap when host memory or swap headroom is unsafe",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -263365,7 +263380,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-26T21:02:38.250Z",
+      "verified_at": "2026-12-28T22:08:08.195Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -263519,9 +263534,9 @@
       "title": "Agent Contract: 1jehuang-jcode-learnings Autonomous Specialist Persona",
       "repository": "1jehuang-jcode-learnings",
       "source_version": "HEAD",
-      "content_hash": "2d9dcbf2f71b090639d949baae04f3704cd71079f5939ed25358b6efeff389ab",
+      "content_hash": "2484d356620108167ca8a6fcbef360bbfd3cefe951c573aa9a250bb6d7fb12bd",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T21:02:48.026Z"
+      "persisted_at": "2026-12-28T22:08:30.118Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode-learnings",
@@ -263531,9 +263546,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for 1jehuang-jcode-learnings",
       "repository": "1jehuang-jcode-learnings",
       "source_version": "HEAD",
-      "content_hash": "5524395374418961930bdc79c82bdbd922f0b210743f56972e90fead94f87d1a",
+      "content_hash": "fa13b9c524acf519a279529de6aec7bbf198dad6fc6e525b10f8311777e2ac0b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T21:02:48.417Z"
+      "persisted_at": "2026-12-28T22:08:30.500Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-openmoss-team-moss-image-sft-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openmoss-team-moss-image-sft-learnings-core-i",
@@ -276113,10 +276128,10 @@
       "relative_path": "08_VERIFICATION/crawlcove-crawlcove-hreflang-checker-verification-protocol-empirical-defect-shie.md",
       "title": "Verification Protocol: Empirical Defect Shield for CrawlCove/hreflang-checker",
       "repository": "CrawlCove/hreflang-checker",
-      "source_version": "7bb01787",
-      "content_hash": "703624b5db934336d9e6b43d22cf111231c219d46ba9f8a8d04e3cb414c399df",
+      "source_version": "e3e3b5c2",
+      "content_hash": "13dbc8f0a14e2374b8afde1989ce472f69c827d7be9d4f653662d5d2be405bdc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T22:17:54.292Z"
+      "persisted_at": "2026-12-28T22:08:12.042Z"
     },
     "candidate_directive-readme-crawl-cove-banner": {
       "item_id": "candidate_directive-readme-crawl-cove-banner",
@@ -276150,9 +276165,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for crawlcove-crawlcove-hreflang-checker-learnings",
       "repository": "crawlcove-crawlcove-hreflang-checker-learnings",
       "source_version": "HEAD",
-      "content_hash": "4c5d60b74bb4843a12575cd05a451ff75328109f6c5af83a2a26419f26890346",
+      "content_hash": "97dbf356797b4eb0a12c8e11f92ba28e0eca7232d94e4aaee196d294abece298",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T22:18:01.684Z"
+      "persisted_at": "2026-12-28T22:08:34.140Z"
     },
     "learn-github-crate-ci-typos": {
       "learning_id": "learn-github-crate-ci-typos",
@@ -288892,10 +288907,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-1jehuang-jcode-technical-construction-intelligence-1jehuang-jcode-core-invariant.md",
       "title": "Technical Construction Intelligence: 1jehuang/jcode Core Invariants",
       "repository": "1jehuang/jcode",
-      "source_version": "604d431a",
-      "content_hash": "ae136b006a7a1a28395cc3fcd7ec2a8333080c44e93b4a60564208055d87863a",
+      "source_version": "cb32e515",
+      "content_hash": "c82d122ab30b162136701a2148b75ef5821f6878dbc0f2816d1f33a530f10ce9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T21:02:40.078Z"
+      "persisted_at": "2026-12-28T22:08:10.112Z"
     },
     "learn-github-rdfjs-n3-js": {
       "learning_id": "learn-github-rdfjs-n3-js",
@@ -289096,9 +289111,9 @@
       "title": "Technical Construction Intelligence: 1jehuang-jcode-learnings Core Invariants",
       "repository": "1jehuang-jcode-learnings",
       "source_version": "HEAD",
-      "content_hash": "2a9cd28a8e1a0415d58ec54b02d96e722660067dbc93e3d434b08542e8d62acc",
+      "content_hash": "c65d5a469fde3b16981455998648e4eb5f2f01ddc699271796c6f2da43d16cbe",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T21:02:47.564Z"
+      "persisted_at": "2026-12-28T22:08:29.676Z"
     },
     "candidate_directive-deps-dev-bump-the-minor-group-with-3-updates": {
       "item_id": "candidate_directive-deps-dev-bump-the-minor-group-with-3-updates",
@@ -330153,10 +330168,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-crawlcove-crawlcove-hreflang-checker-search-distribution-intelligence-crawlcove-.md",
       "title": "Search & Distribution Intelligence: CrawlCove/hreflang-checker Core Invariants",
       "repository": "CrawlCove/hreflang-checker",
-      "source_version": "a836b0c9",
-      "content_hash": "81706eaed94a1d226886b39ca737a3d6627fe825064c42dcb8be6a24247b2093",
+      "source_version": "e3e3b5c2",
+      "content_hash": "a23128fce4021f2c8e43c34da6b2bd7995edad17c09097dbc0047bcac2cb076e",
       "domain_letter": "J",
-      "persisted_at": "2026-12-01T09:43:33.805Z"
+      "persisted_at": "2026-12-28T22:08:11.435Z"
     },
     "candidate_directive-readme-keyword-led-first-screen-animated-demo-recorded-against-seo-test-site": {
       "item_id": "candidate_directive-readme-keyword-led-first-screen-animated-demo-recorded-against-seo-test-site",
@@ -330178,9 +330193,9 @@
       "title": "Search & Distribution Intelligence: crawlcove-crawlcove-hreflang-checker-learnings Core Invariants",
       "repository": "crawlcove-crawlcove-hreflang-checker-learnings",
       "source_version": "HEAD",
-      "content_hash": "fa63bd8175975e9931ef0a9e8bd3bfb3f20bd459a400bb38a64c1b49dbae465c",
+      "content_hash": "eaaacae85b82543fd22e28da3cc1dcb8e3990c508c2abffc1b63edc2fbf75fe4",
       "domain_letter": "J",
-      "persisted_at": "2026-12-01T09:43:45.739Z"
+      "persisted_at": "2026-12-28T22:08:33.696Z"
     },
     "rule-9515": {
       "learning_id": "rule-9515",
@@ -377101,10 +377116,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "95859652",
-      "content_hash": "d921c3d8254f330ff8671c1e053c757cf9320d9ec7b95858867c6b8566d84b1c",
+      "source_version": "42ac5df9",
+      "content_hash": "d03549c856595ab7e6e52a3a1ba29cf4a093e7205daf2a3ad404013ae3709c59",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T21:01:17.972Z"
+      "persisted_at": "2026-12-28T22:08:24.723Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -593549,6 +593564,108 @@
       "content_hash": "017f5423a9a6dfc3d3a876577cde6bad038ccbb57dce92d001011657201620f3",
       "domain_letter": "H",
       "persisted_at": "2026-12-28T21:50:48.047Z"
+    },
+    "rule-16326": {
+      "learning_id": "rule-16326",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16326,
+      "title": "Refuse a gateway overlap when host memory or swap headroom is unsafe",
+      "source_url": "https://github.com/1jehuang/jcode",
+      "source_version": "cb32e515",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T22:08:08.195Z"
+    },
+    "candidate_directive-refuse-a-gateway-overlap-when-host-memory-or-swap-headroom-is-unsafe": {
+      "item_id": "candidate_directive-refuse-a-gateway-overlap-when-host-memory-or-swap-headroom-is-unsafe",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WQNB-refuse-a-gateway-overlap-when-host-memory-or-swap-headroom-is-unsafe.md",
+      "title": "Refuse a gateway overlap when host memory or swap headroom is unsafe",
+      "repository": "1jehuang-jcode-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fa3122f12e2280623b9e2b0c75c6d263bfff7cd1af0134b793d7dd01ec1340f5",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T22:08:29.161Z"
+    },
+    "candidate_directive-1-1-7-ask-for-no-language-so-sites-that-cannot-read-answer": {
+      "item_id": "candidate_directive-1-1-7-ask-for-no-language-so-sites-that-cannot-read-answer",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WTRP-1-1-7-ask-for-no-language-so-sites-that-cannot-read-answer.md",
+      "title": "1.1.7: ask for no language, so sites that cannot read \"*\" answer",
+      "repository": "crawlcove-crawlcove-hreflang-checker-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7983354707bac165bee3dfdb39b5889db7ba2128cdc0a89da8c717670a366c6b",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-28T22:08:33.206Z"
+    },
+    "rule-16327": {
+      "learning_id": "rule-16327",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16327,
+      "title": "run the shell Playwright suite on PRs only",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "d237a89c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T22:08:19.397Z"
+    },
+    "candidate_directive-run-the-shell-playwright-suite-on-prs-only": {
+      "item_id": "candidate_directive-run-the-shell-playwright-suite-on-prs-only",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WK1G-run-the-shell-playwright-suite-on-prs-only.md",
+      "title": "run the shell Playwright suite on PRs only",
+      "repository": "freenet/freenet-core",
+      "source_version": "d237a89c",
+      "content_hash": "40bcb3cbf8c741abf1a83373df2abb9153dbf52c5e1ce16afe51f4d4ca591b59",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T22:08:20.597Z"
+    },
+    "rule-16328": {
+      "learning_id": "rule-16328",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16328,
+      "title": "Add ARC dataset for puzzle 99fa7670",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "42ac5df9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T22:08:22.591Z"
+    },
+    "candidate_directive-add-arc-dataset-for-puzzle-99fa7670": {
+      "item_id": "candidate_directive-add-arc-dataset-for-puzzle-99fa7670",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WMF9-add-arc-dataset-for-puzzle-99fa7670.md",
+      "title": "Add ARC dataset for puzzle 99fa7670",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "42ac5df9",
+      "content_hash": "7f7a543dd8c20dc3a2279d9fe9eaed97296cef2165d62a1a8d27e9433bd71e75",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T22:08:23.687Z"
+    },
+    "candidate_directive-ci-run-the-shell-playwright-suite-on-prs-only": {
+      "item_id": "candidate_directive-ci-run-the-shell-playwright-suite-on-prs-only",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WVEP-ci-run-the-shell-playwright-suite-on-prs-only.md",
+      "title": "ci: run the shell Playwright suite on PRs only",
+      "repository": "freenet-freenet-core-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f2725fb6f0a85c1c5b78006987d387afee0c057d3e604a949bb2fe16c750a350",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T22:08:35.330Z"
     }
   },
   "ai-builder-brain": {

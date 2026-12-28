@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/crawlcove-crawlcove-hreflang-checker-learnings.md`  
 > **Source**: github ([https://github.com/CrawlCove/crawlcove-hreflang-checker](https://github.com/CrawlCove/crawlcove-hreflang-checker))  
-> **Source Version**: `7bb01787`  
+> **Source Version**: `e3e3b5c2`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T22:17:52.016Z  
+> **Timestamp**: 2026-12-28T22:08:08.414Z  
 > **Learning ID**: `learn-github-crawlcove-hreflang-checker`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/crawlcove-crawlcove-hreflang-checker-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/CrawlCove/crawlcove-hreflang-checker](https://github.com/CrawlCove/crawlcove-hreflang-checker))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T22:17:51.861Z  
+> **Harvest Timestamp**: 2026-12-28T22:08:08.408Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -188,6 +188,13 @@ program.parseAsync(process.argv)
 
 import { withScheme } from './address.js'
 import { XMLParser } from 'fast-xml-parser'
+
+/**
+ * Node's fetch sends `accept-language: *` when nothing is set, and some sites
+ * cannot read it: rhs.org.uk answered 404 on every page, mozilla.org a redirect.
+ * Search engines send no such header. fetch cannot leave it out, but it can be empty.
+ */
+const NO_LANGUAGE = ''
 
 export type Severity = 'error' | 'warning'
 
@@ -383,16 +390,7 @@ export function validateCode(code: string): { valid: boolean; note?: string } {
   if (region === 'uk') return { valid: false, note: `"${raw}": there is no region "uk". The United Kingdom's region code is "gb" (e.g. "${lang}-gb").` }
   if (region === 'eu') return { valid: false, note: `"${raw}": "eu" is not a region (there is no ISO country code for the EU). Use one tag per country, or a bare language code.` }
   if (region !== undefined && !ISO_3166_1.has(region)) return { valid: false, note: `"${raw}": "${region}" is not an ISO 3166-1 region code.` }
-  if (region === undefined && lang === 'uk') return { valid: true, note: '"uk" is Ukrainian, not the United Kingdom. If this page is British English, use "en-gb".' }
-  return { valid: true }
-}
-
-/** Fragment stripped, scheme+host lower-cased, default port dropped; unparseable input returned as-is. */
-export function normalizeUrl(value: string): string {
-  try {
-    const u = new URL(value)
-    u.hash = ''
-    return u.toStr
+  if (region === undefined && lang === 'uk') return { valid: true, note: '"uk" is Ukrainian, not the United Kingdom. If this page is British Engli
 ```
 
 ### Core Architecture Module: `src/index.ts`
@@ -407,11 +405,11 @@ export * from './hreflang.js'
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2** (2026-12-25): **1.1.2: try localhost over http, and read addresses with quotes or slips**
-  *Symptoms*: `localhost:3000` without a scheme was tried over https, which a development server rarely has. It is now tried over http, like private addresses. An address in quotes or angle brackets, or with a slip in the scheme, is read. A well-formed address is used exactly as typed.
+- **Issue #8** (2026-12-28): **1.1.7: ask for no language, so sites that cannot read "*" answer**
+  *Symptoms*: Node's `fetch` adds `accept-language: *` to every request when none is set, and some sites cannot read it: rhs.org.uk answers 404 on every page, mozilla.org redirects. The header is now sent empty, which behaves like no header.  Measured on 393 sites: `*` changed the answer on two, an empty value on none. The new test fails without the change. 
 
-- **Issue #1** (2026-12-24): **Do not stop when a host hangs up on a large redirect or error page (1.1.1)**
-  *Symptoms*: When a response body is left unread and the host closes the connection, undici throws outside any promise and the command ends with `ERR_ASSERTION` instead of a result. It needs a body of about 100 KB, for example a shop that sends a whole page along with a redirect.  Every body is now read or cancelled. The new test runs a server in its own process and fails without the change.
+- **Issue #7** (2026-12-27): **Count return links that name the page's canonical**
+  *Symptoms*: `flyingtiger.com/en-GB` names itself by its canonical, `/en-gb`, and so do the return links of its 20 other versions. The checker compared them with the address as typed and reported all 20 as missing.  When the set names the canonical and not the typed address, the page is now judged under its canonical. The canonical conflict is still reported. When the set names both, nothing changes.  Tests: 33 passed. The site above run again: no missing return links. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -428,25 +426,22 @@ export * from './hreflang.js'
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7bb01787` (2026-12-25)
-**Commit Message**: 1.1.2: try localhost over http, and read addresses with quotes or slips (#2)
+### Incident Patch 1: `e3e3b5c2` (2026-12-28)
+**Commit Message**: 1.1.7: ask for no language, so sites that cannot read "*" answer (#8)
 
-Co-authored-by: crawlcove-app-agent <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +6/-0)
+**File**: `CHANGELOG.md` (modified, +3/-1)
 ```diff
-@@ -1,5 +1,11 @@
+@@ -1,7 +1,9 @@
  # Changelog
  
-+## 1.1.2 (2026-12-25)
-+
-+- `localhost:3000` and private addresses without a scheme are tried over http.
-+  They were tried over https, which a development server rarely has.
-+- An address in quotes or <angle brackets>, or with a slip in `https://`, is read.
-+
- ## 1.1.1 (2026-12-24)
+-## Unreleased
++## 1.1.7 (2026-12-28)
  
- - No longer stops with `ERR_ASSERTION` when a page or an alternate redirects,
++- No language is asked for. Node adds `accept-language: *` to every request, and some sites cannot read it:
++  rhs.org.uk answers that with 404 on every page.
+ - A return link that names the page's canonical counts. `flyingtiger.com/en-GB` calls itself
+   `/en-gb`, and all 20 of its other versions were reported as not linking back.
+ 
 ```
 
 **File**: `README.md` (modified, +1/-1)
@@ -455,125 +450,37 @@ Co-authored-by: crawlcove-app-agent <[REDACTED_EMAIL]>
  npx github:CrawlCove/hreflang-checker https://www.example.com/en-gb/
  
  # global command, from the release tarball:
--npm install -g https://github.com/CrawlCove/hreflang-checker/archive/refs/tags/v1.1.1.tar.gz
-+npm install -g https://github.com/CrawlCove/hreflang-checker/archive/refs/tags/v1.1.2.tar.gz
+-npm install -g https://github.com/CrawlCove/hreflang-checker/archive/refs/tags/v1.1.6.tar.gz
++npm install -g https://github.com/CrawlCove/hreflang-checker/archive/refs/tags/v1.1.7.tar.gz
  hreflang-checker --version
  ```
  
 ```
 
-**File**: `dist/address.d.ts` (added, +14/-0)
+**File**: `dist/hreflang.js` (modified, +7/-1)
 ```diff
-@@ -0,0 +1,14 @@
-+/** Thrown when what was typed cannot be a web address. The message is written for the person who typed it. */
-+export declare class NotAnAddressError extends Error {
-+    constructor(typed: string);
-+}
-+/**
-+ * The full URL somebody meant. `example.com` gets https, `localhost:3000` gets
-+ * http, and quotes, <angle brackets> and slips in "https://" are put right.
-+ */
-+export declare function startUrl(typed: string): string;
-+/**
-+ * The address to fetch. One that is already well formed is used as typed; what
-+ * cannot be read is passed on, so the report says which address failed.
-+ */
-+export declare function withScheme(typed: string): string;
-```
-
-**File**: `dist/address.js` (added, +53/-0)
-```diff
-@@ -0,0 +1,53 @@
-+/** Thrown when what was typed cannot be a web address. The message is written for the person who typed it. */
-+export class NotAnAddressError extends Error {
-+    constructor(typed) {
-+        super(`"${typed}" is not a web address. Give one such as https://example.com`);
-+        this.name = 'NotAnAddressError';
-+    }
-+}
-+/** A host on this machine or this network, which rarely has https. */
-+const LOCAL_HOST = /^(?:localhost|[^/:]+\.(?:localhost|local|test)|127\.\d+\.\d+\.\d+|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|\[::1\])(?=[:/?#]|$)/i;
-+/**
-+ * The full URL somebody meant. `example.com` gets https, `localhost:3000` gets
-+ * http, and quotes, <angle brackets> and slips in "https://" are put right.
-+ */
-+export function startUrl(typed) {
-+    let s = typed
-+        .replace(/[\u200B-\u200F\u2060\uFEFF]/g, '')
-+        .trim()
-+        .replace(/^["'<\u201C\u2018]+|["'>\u201D\u2019,;]+$/g, '')
-+        .replace(/^(https?):?[\\/]{2,}/i, '$1://')
-+        .replace(/^(?:https?:\/*)+(?=https?:\/\/)/i, '')
-+        .replace(/^\/\/(?=[^/\s]+\.)/, 'https://');
-+    if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(s)) {
-+        // Without a scheme it has to look like a host: "my shop" and "./index.html" do not.
-+        if (!LOCAL_HOST.test(s) && !/^(?:[\p{L}\p{N}-]+\.)+[\p{L}\p{N}-]{2,}(?=[:/?#]|$)/u.test(s))
-+            throw new NotAnAddressError(typed);
-+        s = (LOCAL_HOST.test(s) ? 'http://' : 'https://') + s;
-+    }
-+    let url;
-+    try {
-+        url = new URL(s);
-+    }
-+    catch {
-+        throw new NotAnAddressError(typed);
-+    }
-+    if (url.protocol !== 'http:' && url.protocol !== 'https:')
-+        throw new NotAnAddressError(typed);
-+    return url.href;
-+}
-+/**
-+ * The address to fetch. One that is already well formed is used as typed; what
-+ * cannot be read is passed on, so the report says which address failed.
-+ */
-+export function withScheme(typed) {
-+    const s = typed.trim();
-+    if (/^https?:\/\/(?!https?:?\/)[^\s<>"']+$/i.test(s))
-+        return s;
-+    try {
-+        return startUrl(s);
-+    }
-+    catch {
-+        return /^https?:\/\//i.test(s) ? s : `https://${s}`;
-+    }
-+}
-```
-
-**File**: `dist/hreflang.js` (modified, +3/-6)
-```diff
-@@ -12,6 +12,7 @@
-  * and the `hreflang` check in the Crawl Cove desktop crawler, so a finding
-  * here means the same thing there.
+@@ -14,6 +14,12 @@
   */
-+import { withScheme } from './address.js';
+ import { withScheme } from './address.js';
  import { XMLParser } from 'fast-xml-parser';
++/**
++ * Node's fetch sends `accept-language: *` when nothing is set, and some sites
++ * cannot read it: rhs.org.uk answered 404 on every page, mozilla.org a redirect.
++ * Search engines send no such header. fetch cannot leave it out, but it can be empty.
++ */
++const NO_LANGUAGE = '';
  export const DEFAULT_OPTIONS = {
      timeoutMs: 10_000,
-@@ -353,14 +354,10 @@ async function mapLimit(items, limit, fn) {
-     await Promise.all(workers);
-     return out;
- }
--function ensureScheme(input) {
--    const s = input.trim();
--    return /^https?:\/\//i.test(s) ? s : `https://${s}`;
--}
- /** Page mode: one URL's own tags, then each alternate fetched for its return tag. */
- export async function checkPage(input, options = {}) {
-     const opts = { ...DEFAULT_OPTIONS, ...options };
--    const url = ensureScheme(input);
-+    const url = withScheme(input);
-     const base = {
-         mode: 'page', url, finalUrl: url, status: null, tags: [], selfReferencing: false, hasXDefault: false,
-         duplicates: [], reciprocity: [], totalAlternates: 0, checked: 0, truncated: false, canonical: null, noindex: false, findings: []
-@@ -499,7 +496,7 @@ export function analyseSitemapEntries(entries) {
- /** Sitemap mode: every <url> entry's xhtml:link annotations, reciprocity by cross-reference (no per-page fetch). */
- export async function checkSitemap(input, options = {}) {
-     const opts = { ...DEFAULT_OPTIONS, ...options };
--    const sitemapUrl = ensureScheme(input);
-+    const sitemapUrl = withScheme(input);
-     const base = { mode: 'sitemap', sitemapUrl, status: null, totalInSitemap: 0, checked: 0, truncated: false, entries: [], findings: [] };
-     const root = await fetchOne(sitemapUrl, opts, true);
-     base.status = root.status;
+     userAgent: 'crawlcove-hreflang-checker/1.0 (+https://crawlcove.com/tools/hreflang-checker)',
+@@ -346,7 +352,7 @@ async function fetchOne(url, opts, followRedirects) {
+         try {
+             res = await opts.fetch(current, {
+                 redirect: 'manual',
+-                headers: { 'user-agent': opts.userAgent, accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' },
++                headers: { 'user-agent': opts.userAgent, 'accept-language': NO_LANGUAGE, accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' },
+                 signal: AbortSignal.timeout(opts.timeoutMs)
+             });
+         }
 ```
 
 **File**: `package-lock.json` (modified, +2/-2)
@@ -581,15 +488,15 @@ Co-authored-by: crawlcove-app-agent <[REDACTED_EMAIL]>
 @@ -1,12 +1,12 @@
  {
    "name": "crawlcove-hreflang-checker",
--  "version": "1.1.1",
-+  "version": "1.1.2",
+-  "version": "1.1.6",
++  "version": "1.1.7",
    "lockfileVersion": 3,
    "requires": true,
    "packages": {
      "": {
        "name": "crawlcove-hreflang-checker",
--      "version": "1.1.1",
-+      "version": "1.1.2",
+-      "version": "1.1.6",
++      "version": "1.1.7",
        "license": "MIT",
        "dependencies": {
          "commander": "^15.0.0",
@@ -600,224 +507,165 @@ Co-authored-by: crawlcove-app-agent <[REDACTED_EMAIL]>
 @@ -1,6 +1,6 @@
  {
    "name": "crawlcove-hreflang-checker",
--  "version": "1.1.1",
-+  "version": "1.1.2",
+-  "version": "1.1.6",
++  "version": "1.1.7",
    "description": "hreflang checker CLI: read a page's hreflang tags (HTML and HTTP Link header) or a sitemap's xhtml:link annotations, validate the codes, and confirm self-reference, x-default and return tags.",
    "type": "module",
    "bin": {
 ```
 
-**File**: `src/address.ts` (added, +51/-0)
+**File**: `src/hreflang.ts` (modified, +8/-1)
 ```diff
-@@ -0,0 +1,51 @@
-+/** Thrown when what was typed cannot be a web address. The message is written for the person who typed it. */
-+export class NotAnAddressError extends Error {
-+  constructor(typed: string) {
-+    super(`"${typed}" is not a web address. Give one such as https://example.com`)
-+    this.name = 'NotAnAddressError'
-+  }
-+}
-+
-+/** A host on this machine or this network, which rarely has https. */
-+const LOCAL_HOST = /^(?:localhost|[^/:]+\.(?:localhost|local|test)|127\.\d+\.\d+\.\d+|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|\[::1\])(?=[:/?#]|$)/i
-+
+@@ -16,6 +16,13 @@
+ import { withScheme } from './address.js'
+ import { XMLParser } from 'fast-xml-parser'
+ 
 +/**
-+ * The full URL somebody meant. `example.com` gets https, `localhost:3000` gets
-+ * http, and quotes, <angle brackets> and slips in "https://" are put right.
++ * Node's fetch sends `accept-language: *` when nothing is set, and some sites
++ * cannot read it: rhs.org.uk answered 404 on every page, mozilla.org a redirect.
++ * Search engines send no such header. fetch cannot leave it out, but it can be empty.
 + */
-+export function startUrl(typed: string): string {
-+  let s = typed
-+    .replace(/[\u200B-\u200F\u2060\uFEFF]/g, '')
-+    .trim()
-+    .replace(/^["'<\u201C\u2018]+|["'>\u201D\u2019,;]+$/g, '')
-+    .replace(/^(https?):?[\\/]{2,}/i, '$1://')
-+    .replace(/^(?:https?:\/*)+(?=https?:\/\/)/i, '')
-+    .replace(/^\/\/(?=[^/\s]+\.)/, 'https://')
-+  if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(s)) {
-+    // Without a scheme it has to look like a host: "my shop" and "./index.html" do not.
-+    if (!LOCAL_HOST.test(s) && !/^(?:[\p{L}\p{N}-]+\.)+[\p{L}\p{N}-]{2,}(?=[:/?#]|$)/u.test(s)) throw new NotAnAddressError(typed)
-+    s = (LOCAL_HOST.test(s) ? 'http://' : 'https://') + s
-+  }
-+  let url: URL
-+  try {
-+    url = new URL(s)
-+  } catch {
-+    throw new NotAnAddressError(typed)
-+  }
-+  if (url.protocol !== 'http:' && url.protocol !== 'https:') throw new NotAnAddressError(typed)
-+  return url.href
-+}
++const NO_LANGUAGE = ''
 +
-+/**
-+ * The address to fetch. One that is already well formed is used as typed; what
-+ * cannot be read is passed on, so the report says which address failed.
-+ */
-+export function withScheme(typed: string): string {
-+  const s = typed.trim()
-+  if (/^https?:\/\/(?!https?:?\/)[^\s<>"']+$/i.test(s)) return s
+ export type Severity = 'error' | 'warning'
+ 
+ export interface Finding {
+@@ -423,7 +430,7 @@ async function fetchOne(url: string, opts: Options, followRedirects: boolean): P
+     try {
+       res = await opts.fetch(current, {
+         redirect: 'manual',
+-        headers: { 'user-agent': opts.userAgent, accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' },
++        headers: { 'user-agent': opts.userAgent, 'accept-language': NO_LANGUAGE, accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' },
+         signal: AbortSignal.timeout(opts.timeoutMs)
+       })
+     } catch (e) {
+```
+
+**File**: `tests/language.test.ts` (added, +30/-0)
+```diff
+@@ -0,0 +1,30 @@
++import { createServer } from 'node:http'
++import type { AddressInfo } from 'node:net'
++import { expect, it } from 'vitest'
++import { checkPage, checkSitemap } from '../src/hreflang.js'
++
++it('asks for no language, so a site that cannot read "*" answers', async () => {
++  const seen: (string | undefined)[] = []
++  const server = createServer((req, res) => {
++    seen.push(req.headers['accept-language'])
++    const root = `http://127.0.0.1:${(server.address() as AddressInfo).port}`
++    const types: Record<string, [string, string]> = {
++      '/robots.txt': ['text/plain', `User-agent: *\nDisallow: /x\nSitemap: ${root}/sitemap.xml\n`],
++      '/sitemap.xml': ['application/xml', `<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${root}/page</loc></url></urlset>`]
++    }
++    const [type, body] = types[req.url!] ?? ['text/html', `<html><head><link rel="alternate" hreflang="en" href="${root}/page"><link rel="alternate" hreflang="fr" href="${root}/fr"></head><body></body></html>`]
++    res.writeHead(200, { 'content-type': type })
++    res.end(body)
++  })
++  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve))
 +  try {
-+    return startUrl(s)
-+  } catch {
-+    return /^https?:\/\//i.test(s) ? s : `https://${s}`
++    const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`
++    await checkPage(base + '/page')
++    await checkSitemap(base + '/sitemap.xml')
++    expect(seen.length).toBeGreaterThan(0)
++    expect([...new Set(seen)]).toEqual([''])
++  } finally {
++    server.closeAllConnections()
++    server.close()
 +  }
-+}
++})
 ```
 
 ---
 
-### Incident Patch 2: `33804c85` (2026-12-24)
-**Commit Message**: Do not stop when a host hangs up on a large redirect or error page (1.1.1)
+### Incident Patch 2: `d7f5dfb3` (2026-12-27)
+**Commit Message**: Count return links that name the page's canonical (#7)
 
-**File**: `CHANGELOG.md` (modified, +6/-0)
+**File**: `CHANGELOG.md` (modified, +5/-0)
 ```diff
-@@ -1,5 +1,11 @@
+@@ -1,5 +1,10 @@
  # Changelog
  
-+## 1.1.1 (2026-12-24)
++## Unreleased
 +
-+- No longer stops with `ERR_ASSERTION` when a page or an alternate redirects,
-+  sends a large page along with the redirect, and the host then closes the
-+  connection.
++- A return link that names the page's canonical counts. `flyingtiger.com/en-GB` calls itself
++  `/en-gb`, and all 20 of its other versions were reported as not linking back.
 +
- ## 1.1.0 (2026-12-23)
+ ## 1.1.6 (2026-12-26)
  
- - `invalid-code` now covers codes Google says it does not support: numeric
+ - `&#038;` and other numeric entities in an address are read, in a page and in a sitemap.
 ```
 
-**File**: `README.md` (modified, +1/-1)
+**File**: `dist/hreflang.js` (modified, +6/-2)
 ```diff
-@@ -39,7 +39,7 @@ https://crawlcove.github.io/seo-test-site/intl/en/
- npx github:CrawlCove/hreflang-checker https://www.example.com/en-gb/
- 
- # global command, from the release tarball:
--npm install -g https://github.com/CrawlCove/hreflang-checker/archive/refs/tags/v1.0.0.tar.gz
-+npm install -g https://github.com/CrawlCove/hreflang-checker/archive/refs/tags/v1.1.1.tar.gz
- hreflang-checker --version
- ```
- 
-```
-
-**File**: `dist/hreflang.js` (modified, +2/-0)
-```diff
-@@ -319,6 +319,8 @@ async function fetchOne(url, opts, followRedirects) {
-             return { status: null, finalUrl: current, redirected: current !== url, body: '', linkHeader: null, xRobotsTag: null, contentType: null, error: e instanceof Error ? e.message : String(e) };
-         }
-         if (res.status >= 300 && res.status < 400 && res.headers.get('location')) {
-+            // Never leave a body unread: undici throws outside any promise when the host then hangs up.
-+            await res.body?.cancel().catch(() => { });
-             const next = resolve(current, res.headers.get('location'));
-             if (!followRedirects || next === null) {
-                 return { status: res.status, finalUrl: next ?? current, redirected: true, body: '', linkHeader: null, xRobotsTag: null, contentType: null };
-```
-
-**File**: `package-lock.json` (modified, +2/-2)
-```diff
-@@ -1,12 +1,12 @@
- {
-   "name": "crawlcove-hreflang-checker",
--  "version": "1.1.0",
-+  "version": "1.1.1",
-   "lockfileVersion": 3,
-   "requires": true,
-   "packages": {
-     "": {
-       "name": "crawlcove-hreflang-checker",
--      "version": "1.1.0",
-+      "version": "1.1.1",
-       "license": "MIT",
-       "dependencies": {
-         "commander": "^15.0.0",
-```
-
-**File**: `package.json` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "crawlcove-hreflang-checker",
--  "version": "1.1.0",
-+  "version": "1.1.1",
-   "description": "hreflang checker CLI: read a page's hreflang tags (HTML and HTTP Link header) or a sitemap's xhtml:link annotations, validate the codes, and confirm self-reference, x-default and return tags.",
-   "type": "module",
-   "bin": {
-```
-
-**File**: `src/hreflang.ts` (modified, +2/-0)
-```diff
-@@ -395,6 +395,8 @@ async function fetchOne(url: string, opts: Options, followRedirects: boolean): P
-       return { status: null, finalUrl: current, redirected: current !== url, body: '', linkHeader: null, xRobotsTag: null, contentType: null, error: e instanceof Error ? e.message : String(e) }
+@@ -421,9 +421,13 @@ export async function checkPage(input, options = {}) {
+             base.findings.push({ code: 'noindex', severity: 'warning', url, message: 'This page carries a noindex directive.' });
+         return base;
      }
-     if (res.status >= 300 && res.status < 400 && res.headers.get('location')) {
-+      // Never leave a body unread: undici throws outside any promise when the host then hangs up.
-+      await res.body?.cancel().catch(() => {})
-       const next = resolve(current, res.headers.get('location') as string)
-       if (!followRedirects || next === null) {
-         return { status: res.status, finalUrl: next ?? current, redirected: true, body: '', linkHeader: null, xRobotsTag: null, contentType: null }
+-    const a = analyseCluster(pageUrl, tags);
++    // flyingtiger.com/en-GB names itself by its canonical, /en-gb, and so does every version's return link. Not when the
++    // set names this address as well: then the canonical is another version, and the conflict is real.
++    const names = (u) => tags.some((t) => normalizeUrl(t.href) === normalizeUrl(u));
++    const namedAs = canonicalConflict && !names(pageUrl) && names(canonical) ? canonical : pageUrl;
++    const a = analyseCluster(namedAs, tags);
+     Object.assign(base, { tags: a.tags, selfReferencing: a.selfReferencing, hasXDefault: a.hasXDefault, duplicates: a.duplicates });
+-    const self = normalizeUrl(pageUrl);
++    const self = normalizeUrl(namedAs);
+     const seen = new Set([self]);
+     const alternates = [];
+     for (const t of tags) {
 ```
 
-**File**: `tests/closingHost.ts` (added, +30/-0)
+**File**: `src/hreflang.ts` (modified, +6/-2)
 ```diff
-@@ -0,0 +1,30 @@
-+import { spawn, type ChildProcess } from 'node:child_process'
-+
-+/**
-+ * A raw socket server in its own process: every answer is large, says
-+ * "Connection: close" and hangs up after the last byte. undici throws outside
-+ * any promise when such a body is left unread. An in-process server does not show it.
-+ * /r redirects to /page, /gone is a 404, anything else is an HTML page.
-+ */
-+const HOST = `
-+const body = '<html><head><title>t</title></head><body>' + 'x'.repeat(100000)
-+require('node:net').createServer((socket) => {
-+  socket.on('error', () => {})
-+  socket.once('data', (data) => {
-+    const path = data.toString().split(' ')[1]
-+    const status = path === '/r' ? '301 Moved Permanently\\r\\nLocation: /page' : path === '/gone' ? '404 Not Found' : '200 OK'
-+    socket.write('HTTP/1.1 ' + status + '\\r\\nConnection: close\\r\\nContent-Type: text/html\\r\\nContent-Length: ' + body.length + '\\r\\n\\r\\n')
-+    socket.write(body)
-+    socket.end()
-+  })
-+}).listen(0, '127.0.0.1', function () { console.log(this.address().port) })
-+`
-+
-+export async function closingHost(): Promise<{ base: string; stop: () => void }> {
-+  const host: ChildProcess = spawn(process.execPath, ['-e', HOST], { stdio: ['ignore', 'pipe', 'inherit'] })
-+  const port = await new Promise<string>((resolve) => host.stdout?.once('data', (d) => resolve(String(d).trim())))
-+  return { base: `http://127.0.0.1:${port}`, stop: () => host.kill() }
-+}
-+
-+/** Long enough for undici to notice the hang-up. */
-+export const settle = (): Promise<void> => new Promise((resolve) => setTimeout(resolve, 150))
+@@ -496,10 +496,14 @@ export async function checkPage(input: string, options: Partial<Options> = {}):
+     if (base.noindex) base.findings.push({ code: 'noindex', severity: 'warning', url, message: 'This page carries a noindex directive.' })
+     return base
+   }
+-  const a = analyseCluster(pageUrl, tags)
++  // flyingtiger.com/en-GB names itself by its canonical, /en-gb, and so does every version's return link. Not when the
++  // set names this address as well: then the canonical is another version, and the conflict is real.
++  const names = (u: string) => tags.some((t) => normalizeUrl(t.href) === normalizeUrl(u))
++  const namedAs = canonicalConflict && !names(pageUrl) && names(canonical) ? canonical : pageUrl
++  const a = analyseCluster(namedAs, tags)
+   Object.assign(base, { tags: a.tags, selfReferencing: a.selfReferencing, hasXDefault: a.hasXDefault, duplicates: a.duplicates })
+ 
+-  const self = normalizeUrl(pageUrl)
++  const self = normalizeUrl(namedAs)
+   const seen = new Set<string>([self])
+   const alternates: HreflangTag[] = []
+   for (const t of tags) {
 ```
 
-**File**: `tests/hreflang.test.ts` (modified, +14/-0)
+**File**: `tests/hreflang.test.ts` (modified, +11/-0)
 ```diff
-@@ -1,3 +1,4 @@
-+import { closingHost, settle } from './closingHost.js'
- import { afterEach, describe, expect, it } from 'vitest'
- import {
-   analyseCluster,
-@@ -212,3 +213,16 @@ describe('over HTTP', () => {
-     expect(codes(await checkSitemap(`${base}/s.xml`, opts))).toEqual(['no-hreflang'])
+@@ -195,6 +195,17 @@ describe('over HTTP', () => {
+     expect(r.reciprocity.map((x) => x.status)).toEqual(['ok'])
    })
- })
-+
-+describe('a host that closes the connection after a large response', () => {
-+  it('is read to the end when the page redirects', async () => {
-+    const host = await closingHost()
-+    try {
-+      const report = await checkPage(host.base + '/r')
-+      expect(report.fetchError).toBeUndefined()
-+      await settle()
-+    } finally {
-+      host.stop()
-+    }
+ 
++  it('counts a return link to the page\'s canonical, unless the set names this address too', async () => {
++    server = new FixtureServer({})
++    const base = await server.listen()
++    const page = (canonical: string, en: string) => ({ body: `<html><head><link rel="canonical" href="${base}${canonical}"><link rel="alternate" hreflang="en-GB" href="${base}${en}"><link rel="alternate" hreflang="de" href="${base}/de"></head></html>` })
++    server.set({ '/en-GB': page('/en-gb', '/en-gb'), '/de': page('/de', '/en-gb'), '/en': page('/de', '/en') })
++    const r = await checkPage(`${base}/en-GB`, opts)
++    expect(r).toMatchObject({ selfReferencing: true, canonical: `${base}/en-gb` })
++    expect(r.reciprocity.map((x) => x.status)).toEqual(['ok'])
++    expect((await checkPage(`${base}/en`, opts)).reciprocity.map((x) => x.status)).toEqual(['missing'])
 +  })
-+})
++
+   it('reports no-hreflang and fetch-error honestly', async () => {
+     server = new FixtureServer({ '/': { body: '<html><head><title>x</title></head></html>' } })
+     const base = await server.listen()
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2** (2026-12-25): 1.1.2: try localhost over http, and read addresses with quotes or slips (@BigLooLoo)
-- **PR #1** (2026-12-24): Do not stop when a host hangs up on a large redirect or error page (1.1.1) (@BigLooLoo)
+- **PR #8** (2026-12-28): 1.1.7: ask for no language, so sites that cannot read "*" answer (@BigLooLoo)
+- **PR #7** (2026-12-27): Count return links that name the page's canonical (@BigLooLoo)
+- **PR #6** (2026-12-26): Read numeric entities in addresses (@BigLooLoo)
+- **PR #5** (2026-12-26): Take href, not data-href, from a link tag (@BigLooLoo)
+- **PR #4** (2026-12-26): Noindex as Google reads it, and no commented-out tags (1.1.4) (@BigLooLoo)
+- **PR #3** (2026-12-26): 1.1.3: compare a tracked address at its clean form (@BigLooLoo)
 
 ---
 
@@ -837,13 +685,13 @@ Co-authored-by: crawlcove-app-agent <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. 1.1.2: try localhost over http, and read addresses with quotes or slips
+## X. 1.1.7: ask for no language, so sites that cannot read "*" answer
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in CrawlCove/hreflang-checker. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7bb01787`: 1.1.2: try localhost over http, and read addresses with quotes or slips. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e3e3b5c2`: 1.1.7: ask for no language, so sites that cannot read "*" answer. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -851,19 +699,16 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-## 1.1.2 (2026-12-25)
-
-- `localhost:3000` and private addresses without a scheme are tried over http.
-  They were tried over https, which a development server rarely has.
-- An address in quotes or <angle brackets>, or with a slip in `https://`, is read.
-
+## 1.1.7 (2026-12-28)
+- No language is asked for. Node adds `accept-language: *` to every request, and some sites cannot read it:
+  rhs.org.uk answers that with 404 on every page.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+## Unreleased
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7bb01787` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e3e3b5c2` are properly handled with clean fallback behavior.

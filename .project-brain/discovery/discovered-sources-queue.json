@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-28T21:50:46.833Z",
+  "updated_at": "2026-12-28T22:08:32.225Z",
   "stats": {
-    "total_discovered": 23653,
-    "approved_pending_harvest": 22499,
+    "total_discovered": 23655,
+    "approved_pending_harvest": 22501,
     "harvested_count": 0,
     "rejected_count": 1154,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22465,
+      "COMMUNITY_AND_EXPERT": 22467,
       "OFFICIAL_DOCUMENTATION": 697,
       "STANDARDS_AND_SPECIFICATIONS": 269,
       "ENGINEERING_BLOGS": 16,
@@ -512320,6 +512320,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/obytes-react-native-template-obytes-learnings.md",
         "fileName": "obytes-react-native-template-obytes-learnings.md"
+      }
+    },
+    "SRC-EFA400E6D17D": {
+      "id": "SRC-EFA400E6D17D",
+      "url": "https://github.com/CrawlCove/hreflang-checker/archive/refs/tags/v1.1.6.tar.gz",
+      "title": "https://github.com/CrawlCove/hreflang-checker/archive/refs/tags/v1.1.6.tar.gz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T22:08:31.933Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crawlcove-crawlcove-hreflang-checker-learnings.md",
+        "fileName": "crawlcove-crawlcove-hreflang-checker-learnings.md"
+      }
+    },
+    "SRC-6669BA5FFA1F": {
+      "id": "SRC-6669BA5FFA1F",
+      "url": "https://github.com/CrawlCove/hreflang-checker/archive/refs/tags/v1.1.7.tar.gz",
+      "title": "https://github.com/CrawlCove/hreflang-checker/archive/refs/tags/v1.1.7.tar.gz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T22:08:32.225Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crawlcove-crawlcove-hreflang-checker-learnings.md",
+        "fileName": "crawlcove-crawlcove-hreflang-checker-learnings.md"
       }
     }
   }

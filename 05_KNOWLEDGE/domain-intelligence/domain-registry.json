@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T21:50:55.207Z",
+  "last_updated": "2026-12-28T22:08:35.820Z",
   "total_records": 4949,
   "domains": {
     "A": {
@@ -12315,8 +12315,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "ec504b0def2d5351258bdf37d5d54adfcb177019339d5abd090b48a522cfd172",
-      "created_at": "2026-12-28T13:20:28.267Z"
+      "content_hash": "0ed60188685406d8f9dc8e6694699e81c5218cb0755e01f3030a82c328ec1631",
+      "created_at": "2026-12-28T22:08:21.128Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -12393,8 +12393,8 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-learnings-technical-construction-intelligence-freenet-freen.md",
       "repository": "freenet-freenet-core-learnings",
-      "content_hash": "ea92291563c6e1b5074e1e02c88639c7c701b8a9db92a836579991edfac71fc4",
-      "created_at": "2026-12-28T13:20:38.487Z"
+      "content_hash": "9c70c02b1d8519061b54debc037d77ebc8a11bd9e0f5102a517635afcdbe115f",
+      "created_at": "2026-12-28T22:08:35.820Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -18712,8 +18712,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "0bff622917403ade00ccac5f605e60a7456aa74df5d5b5226ebb25a7a61420c9",
-      "created_at": "2026-12-28T21:01:17.499Z"
+      "content_hash": "eafc5a0661467fbbd879ca3151f06b41dd113e0820ad74bc2ce60dc5dc781071",
+      "created_at": "2026-12-28T22:08:24.185Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -27960,8 +27960,8 @@
       "title": "Technical Construction Intelligence: 1jehuang/jcode Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-1jehuang-jcode-technical-construction-intelligence-1jehuang-jcode-core-invariant.md",
       "repository": "1jehuang/jcode",
-      "content_hash": "ae136b006a7a1a28395cc3fcd7ec2a8333080c44e93b4a60564208055d87863a",
-      "created_at": "2026-12-26T21:02:40.078Z"
+      "content_hash": "c82d122ab30b162136701a2148b75ef5821f6878dbc0f2816d1f33a530f10ce9",
+      "created_at": "2026-12-28T22:08:10.112Z"
     },
     "domain_intelligence-quality-verification-intelligence-rdfjs-n3-js-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-rdfjs-n3-js-core-invariants",
@@ -28029,8 +28029,8 @@
       "title": "Technical Construction Intelligence: 1jehuang-jcode-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-1jehuang-jcode-learnings-technical-construction-intelligence-1jehuang-jcode-lear.md",
       "repository": "1jehuang-jcode-learnings",
-      "content_hash": "2a9cd28a8e1a0415d58ec54b02d96e722660067dbc93e3d434b08542e8d62acc",
-      "created_at": "2026-12-26T21:02:47.564Z"
+      "content_hash": "c65d5a469fde3b16981455998648e4eb5f2f01ddc699271796c6f2da43d16cbe",
+      "created_at": "2026-12-28T22:08:29.676Z"
     },
     "domain_intelligence-quality-verification-intelligence-rdfjs-n3-js-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-rdfjs-n3-js-learnings-core-invariants",
@@ -37749,8 +37749,8 @@
       "title": "Search & Distribution Intelligence: CrawlCove/hreflang-checker Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-crawlcove-crawlcove-hreflang-checker-search-distribution-intelligence-crawlcove-.md",
       "repository": "CrawlCove/hreflang-checker",
-      "content_hash": "81706eaed94a1d226886b39ca737a3d6627fe825064c42dcb8be6a24247b2093",
-      "created_at": "2026-12-01T09:43:33.805Z"
+      "content_hash": "a23128fce4021f2c8e43c34da6b2bd7995edad17c09097dbc0047bcac2cb076e",
+      "created_at": "2026-12-28T22:08:11.435Z"
     },
     "DOM-J-AD18FD9E": {
       "record_id": "DOM-J-AD18FD9E",
@@ -37792,8 +37792,8 @@
       "title": "Search & Distribution Intelligence: crawlcove-crawlcove-hreflang-checker-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-crawlcove-crawlcove-hreflang-checker-learnings-search-distribution-intelligence-.md",
       "repository": "crawlcove-crawlcove-hreflang-checker-learnings",
-      "content_hash": "fa63bd8175975e9931ef0a9e8bd3bfb3f20bd459a400bb38a64c1b49dbae465c",
-      "created_at": "2026-12-01T09:43:45.739Z"
+      "content_hash": "eaaacae85b82543fd22e28da3cc1dcb8e3990c508c2abffc1b63edc2fbf75fe4",
+      "created_at": "2026-12-28T22:08:33.696Z"
     },
     "domain_intelligence-technical-construction-intelligence-octodns-octodns-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-octodns-octodns-learnings-core-invariants",

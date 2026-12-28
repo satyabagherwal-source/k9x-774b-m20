@@ -4,24 +4,24 @@
 {
   "source_repository": "freenet/freenet-core",
   "source_url": "https://github.com/freenet/freenet-core",
-  "source_version": "d7317ef4",
+  "source_version": "d237a89c",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-28T13:20:27.767Z",
+  "timestamp": "2026-12-28T22:08:20.596Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-freenet-freenet-core",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `d7317ef4`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-28T13:20:27.767Z`  
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `d237a89c`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-28T22:08:20.596Z`  
 > **Learning ID**: `learn-github-freenet-freenet-core`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 81%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 79%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from freenet/freenet-core:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T13:20:25.075Z  
+> **Harvest Timestamp**: 2026-12-28T22:08:17.526Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Declare your digital independence
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3280 stars
+- **Stars / Engagement**: 3303 stars
 
 ---
 
@@ -1752,11 +1752,11 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6977** (2026-12-28): **ci: let the Docker publish check accept older images**
-  *Symptoms*: ## Problem  Publishing an old container release again by hand fails. A manual run of `docker-publish.yml` uses the workflow from `main` but the entrypoint from the requested tag. #6968 moved the node's pid file from `/data/node.pid` to `/data/home/node.pid`, so v1.0.0 or older stops at the verify step with a misleading "no node pid recorded". It fails before publishing anything, and new releases are unaffected.  ## Solution  The check accepts either pid path, so the documented command, `gh workflow run docker-publish.yml --field tag=<tag>`, works for older releases too.  The description of #6968 suggested `--ref <tag>` instead. That is unsafe: it runs the tag's own copy of the workflow, and the copies in v0.2.133 to v0.2.164 move `latest` back to the release they publish. `docs/RELEASING.md` now warns against it.  ## Testing  - `scripts/release_publish_steps_test.sh`, which CI already runs, has four new cases that run the real workflow step against a stand-in for Docker. The two cases for older images fail without the fix and pass with it. - The real step was run in Docker against the published v1.0.0 image: the old step fails with "no node pid recorded" and the new one passes. It also passes with main's entrypoint. - `shellcheck -x` and `check_release_dry_run.py` pass. No Rust changed, so cargo tests were not run. The full workflow was not dispatched, because that would publish an image.  CI missed this because no test ran the verify step against an older image's file layout
+- **Issue #6984** (2026-12-28): **ci: give Windows Service Unit a warm Rust cache**
+  *Symptoms*: ## Problem  Windows Service Unit always builds cold. It saves its Rust cache only on main, where it never runs. It was the last job to finish in 74 of 90 successful CI runs (2026-12-22 to 12-28), with a median of 32 minutes and a maximum of 39. In five job logs, 17 to 27 of those minutes went to compiling dependencies.  ## Solution  `ci-cache-warm.yml` gets a `windows_unit` job that writes the cache entry from main, as it already does for macOS Service Unit, and `notify_failure` covers it. `ci.yml`'s `windows_unit` uses the matching cache key.  The parity linter skipped Windows until now. It now requires a warm twin on any runner, rejects any `save-if` other than main-only or `false`, and reads PowerShell `$env:VAR =` lines and backtick continuations, because Windows steps run in pwsh.  Why a warm cache instead of dropping the cache step: a hit should bring the job to about 8 to 11 minutes. That is an estimate from the logs. Windows finished a median of about 10 minutes after the next-slowest job, so that is roughly the most a PR's full set of checks can gain. The job is not a required check, so the merge queue itself does not get faster.  Cache space: main's entries total about 7 GB of GitHub's 10 GB. The Windows entry is estimated at 1.4 to 1.6 GB, based on the macOS one (1.38 GB).  ## Testing  - New linter self-test cases for the changed behaviour; they fail before the change and pass after it. - The parity check on both real workflow files, `cache_warm_parity_test.sh` and
 
-- **Issue #6973** (2026-12-28): **fix(update): restart the system-wide service after sudo freenet update**
-  *Symptoms*: ## Problem `sudo freenet update` replaces the program, then looks for a running service only in root's own systemd (`systemctl --user`). With a system-wide service it prints "Failed to connect to bus: No medium found", exits 0 and leaves the node running the old version without saying so. The user believes the node was updated.  ## Solution Update now picks the service the same way `freenet service restart` does, and restarts it. Where it cannot, it prints the command that does: - a system-wide service, without root - a user's own service, when run with sudo - a failed restart, or systemd not answering - any runit or OpenRC service  A stopped service stays stopped. Updates run with `--quiet`, which is how the service updates itself, are unaffected.  ## Testing - `scripts/service-commands-systemd-e2e.sh` used to restart the service itself after `update --force`, which hid the bug. It now checks that the process changed and runs the installed version. It fails with the old program ("update left the old version running") and passes with the fix, in system and user mode. - Four new unit tests cover the decision logic. - fmt, clippy and all 1175 tests of the `freenet` program pass on this commit. The crate's full suite last ran before the final rebase.  ## Fixes No GitHub issue. Found in review of an earlier service fix.  [AI-assisted - Claude] 
+- **Issue #6982** (2026-12-28): **ci: run the shell Playwright suite on PRs only**
+  *Symptoms*: ## Problem  The shell Playwright suite runs on a paid `ubicloud-standard-8` runner for PRs, then again on every push to main that touches the same paths. The second run has told us nothing new:  - From 2026-10-30 to 2026-12-27, all 123 main runs passed on the first attempt. - 125 of the 126 merged PRs that touched those paths had a passing run on their final commit. The other, #6094, changed only `server.rs`, which was not on the path list yet.  Part of the CI cost work in #6244. The estimated saving is $3 to $7 a month.  ## Solution  Drop the push trigger.  The main run did have one real job: it wrote the Rust cache that every PR run restores. Without it, each PR run would take 2 to 3 minutes longer and give back about half the saving. So the job now restores the entry `ci-cache-warm.yml` already writes for Unit & Integration, and selects packages the same way, because `-p freenet` resolves different features and rebuilds 37 dependencies. It still runs the same 6 tests.  **What it costs.** Two PRs that each pass but break the shell together would go unnoticed until the next PR that touches these paths. `browser-assets.md` now says to treat an unfinished Playwright run as blocking, as well as a red one.  **Also changed** - `check_cache_warm_parity.py` fails if this job drifts from the cache it borrows, since a lost cache is silent. - The browser cache is gone. It would have been saved once per PR, about 500 MB each, to save about 15 seconds. - The job timeout goes from 30 to 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1773,276 +1773,587 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c0ea983d` (2026-12-28)
-**Commit Message**: fix(update): restart the system-wide service after sudo freenet update (#6973)
+### Incident Patch 1: `ebdcced6` (2026-12-28)
+**Commit Message**: ci: run the shell Playwright suite on PRs only (#6982)
 
-**File**: `crates/core/src/bin/commands/service.rs` (modified, +3/-2)
+**File**: `.claude/rules/browser-assets.md` (modified, +5/-4)
 ```diff
-@@ -716,8 +716,9 @@ pub use linux::generate_system_service_file;
- pub use linux::generate_user_service_file;
- #[cfg(target_os = "linux")]
- pub(crate) use linux::{
--    SYSTEM_UNIT_FILE_MODE, copy_regular_file_nofollow, ensure_regular_file_readable_for_euid,
--    resolve_and_remove_service, write_regular_file_nofollow,
-+    SYSTEM_UNIT_FILE_MODE, UpdatedService, copy_regular_file_nofollow,
-+    ensure_regular_file_readable_for_euid, resolve_and_remove_service, restart_updated_service,
-+    write_regular_file_nofollow,
- };
- #[cfg(all(test, target_os = "linux"))]
- pub(crate) use linux::{
+@@ -62,13 +62,14 @@ engine.
+ The suite lives in `crates/core/tests/playwright/`, is driven by
+ `crates/core/tests/playwright_shell.rs` (which boots a node via
+ `#[freenet_test]`, publishes a fixture webapp, and exports `FREENET_SHELL_URL`),
+-and runs in `.github/workflows/playwright-shell.yml`, path-filtered to
+-`crates/core/src/server/**`.
++and runs in `.github/workflows/playwright-shell.yml`, on PRs only, path-filtered
++to `crates/core/src/server/**` and the few other paths listed there.
+ 
+ Know its limit: that workflow is **not a required check**, so the strongest
+ guard for these invariants cannot block a merge while the weaker substring pins
+-can. Tracked in #5275. Until that is fixed, treat a red Playwright run as
+-blocking by hand even though CI will not enforce it.
++can. Tracked in #5275. Until that is fixed, treat a red or unfinished
++Playwright run as blocking by hand even though CI will not enforce it: the suite
++does not run again on main after the merge.
+ 
+ Keep the Rust substring assertions — they are a fast local signal — but do not
+ mistake them for the guard. State their scope in a comment where they live.
 ```
 
-**File**: `crates/core/src/bin/commands/service/linux.rs` (modified, +234/-7)
+**File**: `.github/scripts/check_cache_warm_parity.py` (modified, +203/-9)
 ```diff
-@@ -2941,6 +2941,100 @@ pub(super) fn restart_service_quiet(system: bool) -> Result<()> {
-     Ok(())
- }
+@@ -53,11 +53,16 @@
+ its rust-cache unconditionally: each PR and merge queue entry would upload its
+ own copy, which no other ref can restore.
  
-+/// What became of the service after `freenet update` replaced the program.
-+#[cfg(target_os = "linux")]
-+#[derive(Debug, PartialEq, Eq)]
-+pub(crate) enum UpdatedService {
-+    NotRunning,
-+    Restarted,
-+    /// It may still run the old version. This command restarts it.
-+    RestartWith(String),
-+}
++A job in another workflow can also BORROW a warm entry: its rust-cache step names
++the warm job's key through ``shared-key`` (playwright-shell.yml does, see
++``check_borrower``). It never writes the entry, so only the key inputs, and what
++keeps the restored dependencies usable, are compared.
 +
-+/// Restart the service that `freenet service restart` would, if it runs, so that
-+/// it runs the program just installed at `exe`.
-+#[cfg(target_os = "linux")]
-+pub(crate) fn restart_updated_service(exe: &Path) -> UpdatedService {
-+    let is_root = is_root();
-+    let host = ServiceHost {
-+        non_systemd_service: runit_host().is_some_and(|layout| layout.installed())
-+            || openrc_host().is_some_and(|layout| layout.installed()),
-+        system_mode: use_system_mode(false),
-+        user_unit: has_user_service(),
-+        is_root,
-+        sudo_user: sudo_or_doas_user(|name| std::env::var(name).ok()).filter(|user| {
-+            is_root
-+                && lookup_passwd_entry(user).is_some_and(|(_, _, home)| user_unit(&home).exists())
-+        }),
-+    };
-+    restart_updated_service_with(exe, &host, |system_mode, args| {
-+        let mut cmd = std::process::Command::new("systemctl");
-+        if !system_mode {
-+            cmd.arg("--user");
-+        }
-+        if args[0] == "is-active" {
-+            // Under sudo there is usually no user session to ask.
-+            cmd.stderr(std::process::Stdio::null());
-+        }
-+        cmd.args(args).status().ok()?.code()
-+    })
-+}
-+
-+/// The host as [`restart_updated_service`] finds it.
-+#[cfg(target_os = "linux")]
-+#[derive(Debug, Clone, Default)]
-+struct ServiceHost {
-+    /// A runit or OpenRC service is installed.
-+    non_systemd_service: bool,
-+    /// See [`use_system_mode`].
-+    system_mode: bool,
-+    /// The caller's home has a systemd user unit.
-+    user_unit: bool,
-+    is_root: bool,
-+    /// The user behind sudo or doas, if they have a systemd user unit.
-+    sudo_user: Option<String>,
-+}
-+
-+/// [`restart_updated_service`] with `systemctl` injected: it gets the system
-+/// mode and the arguments, and returns the exit status.
-+#[cfg(target_os = "linux")]
-+fn restart_updated_service_with(
-+    exe: &Path,
-+    host: &ServiceHost,
-+    mut systemctl: impl FnMut(bool, &[&str]) -> Option<i32>,
-+) -> UpdatedService {
-+    let restart_command = if host.system_mode {
-+        system_service_command(exe, "restart")
-+    } else {
-+        "freenet service restart".to_owned()
-+    };
-+    if host.non_systemd_service {
-+        return UpdatedService::RestartWith(restart_command);
-+    }
-+    // `is-active` exits with 3 for a unit that is not active and 4 for one that
-+    // does not exist. Anything else means that systemd could not be asked.
-+    match systemctl(host.system_mode, &["is-active", "--quiet", "freenet"]) {
-+        Some(0) if host.system_mode && !host.is_root => {
-+            UpdatedService::RestartWith(restart_command)
-+        }
-+        Some(0) => {
-+            println!("Restarting Freenet service...");
-+            match systemctl(host.system_mode, &["restart", "freenet"]) {
-+                Some(0) => UpdatedService::Restarted,
-+                _ => UpdatedService::RestartWith(restart_command),
-+            }
-+        }
-+        status => match &host.sudo_user {
-+            Some(user) if !host.system_mode => {
-+                UpdatedService::RestartWith(format!("{restart_command}  # as {user}, without sudo"))
-+            }
-+            _ if matches!(status, Some(3 | 4)) => UpdatedService::NotRunning,
-+            _ if host.system_mode || host.user_unit => UpdatedService::RestartWith(restart_command),
-+            _ => UpdatedService::NotRunning,
-+        },
-+    }
-+}
-+
- #[cfg(target_os = "linux")]
- pub(super) fn service_logs(error_only: bool) -> Result<()> {
-     let log_dir = dirs::home_dir()
-@@ -2972,6 +3066,138 @@ mod tests {
-         assert!(!super::system_mode_from(false, false, false, true, false));
-     }
+ Standard library only, like the other Rule Lint scripts: the subset of YAML
+-these two files use is parsed by indentation.
++these files use is parsed by indentation.
  
-+    /// Run `restart_updated_service_with` where `systemctl is-active` and
-+    /// `systemctl restart` exit with these statuses. Returns the systemctl
-+    /// commands it ran, too.
-+    fn restart_updated(
-+        host: ServiceHost,
-+        is_active: Option<i32>,
-+        restart: Option<i32>,
-+    ) -> (UpdatedService, Vec<String>) {
-+        let mut ran = Vec::new();
-+        let exe = Path::new("/home/al/.local/bin/freenet");
-+        let outcome = super::restart_updated_service_with(exe, &host, |system_mode, args| {
-+            let scope = if system_mode { "" } else { "--user " };
-+            ran.push(format!("{scope}{}", args.join(" ")));
-+            if args[0] == "restart" {
-+                restart
-+            } else {
-+                is_active
-+            }
-+        });
-+        (outcome, ran)
-+    }
+ Usage:
+-    check_cache_warm_parity.py <ci.yml> <ci-cache-warm.yml>
++    check_cache_warm_parity.py <ci.yml> <ci-cache-warm.yml> <playwright-shell.yml>
+     check_cache_warm_parity.py --self-test
+ """
+ 
+@@ -71,6 +76,9 @@
+ SAVE_IF_MAIN = "${{ github.ref == 'refs/heads/main' }}"
+ WARM_NAME_PREFIX = "Warm cache:"
+ 
++# Env that rust-cache hashes into its key.
++KEY_ENV_RE = re.compile(r"^(CARGO|CC|CFLAGS|CXX|CMAKE|RUST)")
 +
-+    const RESTART_SYSTEM: &str = "sudo /home/al/.local/bin/freenet service restart
+ # Step-level env that changes what cargo/rustc/cc/build scripts produce, so a
+ # cached artifact built without it is not reused. CARGO_TERM_* only colours
+ # output.
+@@ -626,6 +634,102 @@ def cache_inputs(job):
+     return errors
+ 
+ 
++# Flags that only pick which of the selected packages' own targets to build, so
++# they leave the dependencies alone. All others (package selection, profile,
++# target, default features) change dependency features or fingerprints.
++TARGET_CHOICE_FLAGS = {"--bin", "--bins", "--lib", "--test", "--tests", "--example",
++                       "--examples", "--bench", "--benches", "--all-targets"}
++
++
++def _dependency_builds(job: list[str]) -> set[tuple]:
++    """(flags, features, compile env) of each cargo command in ``job``."""
++    return {(tuple(f for f in sig[1]
++                   if f[0] not in TARGET_CHOICE_FLAGS and f[0] != "--features"),
++             frozenset(x for f, v in sig[1] if f == "--features" for x in v.split(",")),
++             env)
++            for sig, env in compile_signatures(job) if sig[0] != "make"}
++
++
++def check_borrower(text: str, warm_text: str, name: str = "playwright-shell.yml",
++                   warm_name: str = "ci-cache-warm.yml") -> list[str]:
++    """Check each job in ``text`` that restores a warm job's entry.
++
++    Drift is as silent as it is for a ci.yml twin: the job stays green and
++    builds its dependencies from scratch on every run.
++    """
++    errors = []
++    # What `shared-key` must say to name each warm job's entry: rust-cache joins
++    # `key` and the job id with a dash, and `shared-key` replaces both.
++    entries = {}
++    for job_id in job_ids(warm_text):
++        job = extract_job(warm_text, job_id) or []
++        for _, w, _ in _cache_steps(job):
++            entries["-".join(p for p in (_norm(w.get("key", "")), job_id) if p)] = job
++
++    jobs = {j: extract_job(text, j) or [] for j in job_ids(text)}
++    jobs = {j: job for j, job in jobs.items() if _cache_steps(job)}
++    if not jobs:
++        errors.append(f"{name}: no job uses Swatinem/rust-cache; the check would "
++                      f"be vacuous. Drop this file from the linter's arguments if "
++                      f"that is intended.")
++    for job_id, job in jobs.items():
++        where = f"{name}: job `{job_id}`"
++        cache = _cache_steps(job)
++        shared = _norm(cache[0][1].get("shared-key", ""))
++        warm = entries.get(shared)
++        if len(cache) != 1 or warm is None:
++            errors.append(
++                f"{where}: needs exactly one rust-cache step whose `shared-key` "
++                f"names an entry {warm_name} writes, or every run builds from "
++                f"scratch. Got `{shared}`; the entries are:\n{_fmt(set(entries))}")
++            continue
++        if _norm(cache[0][1].get("save-if", "")) != "false":
++            errors.append(f"{where}: its rust-cache step must have `save-if: false`; "
++                          f"the entry belongs to {warm_name}.")
++
++        def key_inputs(j, whole):
++            _, inputs, env = _cache_steps(j)[0]
++            return {
++                "workflow-level env":
++                    _mapping(_key_block(whole.splitlines(), "env", 0) or []),
++                "job-level env":
++                    {k: v for k, v in _job_env(j).items() if KEY_ENV_RE.match(k)},
++                "writes to $GITHUB_ENV": _github_env_writes(j),
++                "actions up to the rust-cache step": _actions_before_cache(j),
++                "dtolnay/rust-toolchain inputs":
++                    _uses_inputs(j, "dtolnay/rust-toolchain"),
++                "other rust-cache inputs or step env":
++                    ({k: v for k, v in inputs.items()
++                      if k not in ("key", "shared-key", "save-if")}, env),
++                "runner": (_label_suffixes(_runs_on(j)) if "ubicloud" in _runs_on(j)
++                           else _norm(_runs_on(j))),
++            }
++        ours, theirs = key
 ```
 
-**File**: `crates/core/src/bin/commands/update.rs` (modified, +8/-24)
+**File**: `.github/workflows/ci.yml` (modified, +1/-1)
 ```diff
-@@ -1270,21 +1270,14 @@ impl UpdateCommand {
-         if !self.quiet {
-             #[cfg(target_os = "linux")]
-             {
--                if is_systemd_service_active() {
--                    println!("Restarting Freenet service...");
--                    let status = Command::new("systemctl")
--                        .args(["--user", "restart", "freenet"])
--                        .status();
--                    match status {
--                        Ok(s) if s.success() => println!("Service restarted successfully."),
--                        Ok(_) => stderr_line!(
--                            "Warning: Failed to restart service. Run 'freenet service restart' manually."
--                        ),
--                        Err(e) => stderr_line!(
--                            "Warning: Failed to restart service: {}. Run 'freenet service restart' manually.",
--                            e
--                        ),
--                    }
-+                use super::service::{UpdatedService, restart_updated_service};
-+                match restart_updated_service(&current_exe) {
-+                    UpdatedService::NotRunning => {}
-+                    UpdatedService::Restarted => println!("Service restarted successfully."),
-+                    UpdatedService::RestartWith(command) => stderr_line!(
-+                        "Warning: a running Freenet service uses the new version only after a \
-+                         restart. To restart it, run:\n  {command}"
-+                    ),
-                 }
-             }
+@@ -661,7 +661,7 @@ jobs:
+         run: python3 .github/scripts/check_cache_warm_parity.py --self-test
  
-@@ -4099,15 +4092,6 @@ pub(crate) fn replace_binary(new_binary: &Path, dest: &Path) -> Result<()> {
-     }
- }
+       - name: Check ci-cache-warm.yml mirrors the heavy jobs it warms
+-        run: python3 .github/scripts/check_cache_warm_parity.py .github/workflows/ci.yml .github/workflows/ci-cache-warm.yml
++        run: python3 .github/scripts/check_cache_warm_parity.py .github/workflows/ci.yml .github/workflows/ci-cache-warm.yml .github/workflows/playwright-shell.yml
  
--#[cfg(target_os = "linux")]
--fn is_systemd_service_active() -> bool {
--    std::process::Command::new("systemctl")
--        .args(["--user", "is-active", "--quiet", "freenet"])
--        .status()
--        .map(|s| s.success())
--        .unwrap_or(false)
--}
+       - name: Check for banned patterns in new code
+         env:
+```
+
+**File**: `.github/workflows/playwright-shell.yml` (modified, +37/-36)
+```diff
+@@ -17,16 +17,21 @@ name: Shell Playwright E2E
+ # reliably produce a check context for branch protection, so do NOT mark this
+ # required without first restructuring it into an always-green gate + a
+ # conditional real job (see the note in macos-dmg-swap-e2e.yml). Until then it
+-# runs as an informational gate on PRs that touch the relevant surface and on
+-# main. If it IS ever promoted, add its context to REQUIRED_CONTEXTS in
++# runs as an informational gate on PRs that touch the relevant surface. If it IS
++# ever promoted, add its context to REQUIRED_CONTEXTS in
+ # .github/scripts/check_required_check_path_filters.py in the same change —
+ # that linter is what would otherwise catch this filter, and it only looks at
+ # workflows providing a context it knows to be required. #5451 is what happens
+ # when a required context comes from a path-filtered workflow.
++#
++# PRs only, NOT pushes to main. Until 2026-12 it also ran after every merge. All
++# 123 of those runs from 2026-10-30 to 2026-12-27 passed on the first attempt,
++# and the merged PRs they covered already had a passing run on their final
++# commit (#6244). Without a main run, nothing here can write a main-scoped
++# cache, so the Rust cache below is borrowed from ci-cache-warm.yml.
+ 
+ on:
+-  push:
+-    branches: [main]
++  pull_request:
+     paths:
+       - 'crates/core/src/server/**'
+       # The WebSocket upgrade's Origin/Host gate and the Host allowlist it
+@@ -39,32 +44,24 @@ on:
+       # `fdev website publish` would break the harness, so run on fdev changes.
+       - 'crates/fdev/**'
+       - '.github/workflows/playwright-shell.yml'
+-  pull_request:
+-    paths:
+-      - 'crates/core/src/server/**'
+-      # The WebSocket upgrade's Origin/Host gate and the Host allowlist it
+-      # reads live outside server/; websocket-origin.spec.ts exercises both.
+-      - 'crates/core/src/server.rs'
+-      - 'crates/core/src/client_events/websocket.rs'
+-      - 'crates/core/tests/playwright/**'
+-      - 'crates/core/tests/playwright_shell.rs'
+-      - 'crates/fdev/**'
+-      - '.github/workflows/playwright-shell.yml'
+ 
+ concurrency:
+   group: ${{ github.workflow }}-${{ github.ref }}
+-  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
++  cancel-in-progress: true
+ 
+ jobs:
+   shell-e2e:
+     name: Shell Playwright E2E
+     runs-on: ubicloud-standard-8
+-    timeout-minutes: 30
++    # A normal run takes about 16 min and the slowest have taken 25. The margin is
++    # for a slow restore of the ~1.7 GiB Rust cache, seen at 7 to 13 min (#6346).
++    timeout-minutes: 45
+ 
+     env:
+-      # Quiet logs; the harness emits its own progress at INFO via tracing only
+-      # when something is wrong. A full DEBUG run produces GBs for a node boot.
+-      RUST_LOG: warn
++      # rust-cache hashes RUST_* into its key, so RUST_LOG, CARGO_TARGET_DIR and
++      # RUST_MIN_STACK must equal test_unit's in ci-cache-warm.yml. The test step
++      # sets the log level this suite wants.
++      RUST_LOG: error
+       CARGO_TARGET_DIR: ${{ github.workspace }}/target
+       RUST_MIN_STACK: 268435456
+       FREENET_PLAYWRIGHT: "1"
+@@ -86,8 +83,14 @@ jobs:
+           targets: wasm32-unknown-unknown
+ 
+       - uses: Swatinem/rust-cache@v2
++        # Reads the entry ci-cache-warm.yml's `test_unit` job writes on main
++        # (`shared-key` replaces the `key` and job id parts of the cache key, so
++        # this spells out both). Never saves: a PR's entry is readable only by
++        # that PR. check_cache_warm_parity.py (Rule Lint) fails if this job
++        # drifts from the job it borrows from.
+         with:
+-          save-if: ${{ github.ref == 'refs/heads/main' }}
++          shared-key: ci-${{ hashFiles('.github/workflows/ci-cache-warm.yml') }}-test_unit
++          save-if: false
+ 
+       - uses: actions/setup-node@v7
+         with:
+@@ -115,20 +118,9 @@ jobs:
+         working-directory: crates/core/tests/playwright
+         run: npm ci
+ 
+-      # Cache the downloaded browser binaries keyed on the pinned Playwright
+-      # version so we only re-download when the version in package.json changes.
+-      - name: Resolve Playwright version
+-        id: pw
+-        working-directory: crates/core/tests/playwright
+-        run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
 -
- #[cfg(target_os = "macos")]
- fn is_launchd_service_active() -> bool {
-     std::process::Command::new("launchctl")
+-      - name: Cache Playwright browsers
+-        uses: actions/cache@v6
+-        id: pw-cache
+-        with:
+-          path: ~/.cache/ms-playwright
+-          key: playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}
+-
++      # Not cached: a cache would be saved once per PR (~500 MB each), and it
++      # saves only about 15 s over downloading.
++      #
+       # All three engines, because this suite's subject is per-engine
+       # behaviour. #5087 (a blank new tab) reproduces only in WebKit, #5106 (a
+       # dead click) only in Firefox, and the #3818 escape guard passes
+@@ -144,11 +136,20 @@ jobs:
+         run: rm -rf /tmp/freenet /tmp/freenet-* 2>/dev/nul
 ```
 
-**File**: `scripts/service-commands-systemd-e2e.sh` (modified, +38/-3)
+**File**: `scripts/cache_warm_parity_test.sh` (modified, +5/-4)
 ```diff
-@@ -217,6 +217,20 @@ cli service status
- cli_ok service start
- must_serve "after service start"
+@@ -25,6 +25,7 @@ REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+ LINTER="$REPO_ROOT/.github/scripts/check_cache_warm_parity.py"
+ CI_YML="$REPO_ROOT/.github/workflows/ci.yml"
+ WARM_YML="$REPO_ROOT/.github/workflows/ci-cache-warm.yml"
++PLAYWRIGHT_YML="$REPO_ROOT/.github/workflows/playwright-shell.yml"
+ RELEASE_SH="$REPO_ROOT/scripts/release.sh"
+ TEST_TMP=$(mktemp -d)
+ trap 'rm -rf "$TEST_TMP"' EXIT
+@@ -48,8 +49,8 @@ python3 "$LINTER" --self-test >/dev/null 2>&1 || RC=$?
+ check "linter self-test passes" "$RC" "0"
  
-+# `update --force` downloads a release and puts it in place of the binary under test.
-+back_to_binary_under_test() {
-+    put_binary_under_test
-+    cli_ok service restart
-+    must_serve "after service restart"
-+}
-+must_run_the_update() { # $old: the node before `update`
-+    must_serve "after update"
-+    [ "$(pids)" != "$old" ] || fail "update left the old version running (pid $old)"
-+    as_user cmp -s "/proc/$(pids)/exe" "$BIN" || fail "after update the node runs another version"
-+    ok "update restarted the service"
-+    back_to_binary_under_test
+ RC=0
+-python3 "$LINTER" "$CI_YML" "$WARM_YML" >/dev/null 2>&1 || RC=$?
+-check "the repo's ci.yml and ci-cache-warm.yml are in parity" "$RC" "0"
++python3 "$LINTER" "$CI_YML" "$WARM_YML" "$PLAYWRIGHT_YML" >/dev/null 2>&1 || RC=$?
++check "the repo's ci.yml, ci-cache-warm.yml and playwright-shell.yml are in parity" "$RC" "0"
+ 
+ # Re-create the pre-fix Simulation run step: drop the two linker lines that
+ # follow its RUST_LOG override. The edit must actually apply, or this check
+@@ -73,7 +74,7 @@ PY
+ )
+ check "pre-fix Simulation run step re-created" "$APPLIED" "1"
+ RC=0
+-OUT=$(python3 "$LINTER" "$TEST_TMP/ci.yml" "$WARM_YML" 2>&1) || RC=$?
++OUT=$(python3 "$LINTER" "$TEST_TMP/ci.yml" "$WARM_YML" "$PLAYWRIGHT_YML" 2>&1) || RC=$?
+ check "flags the run step that recompiled Simulation" "$RC" "1"
+ check "names test_simulation's compile commands" \
+     "$(grep -cF "job \`test_simulation\`: compile commands" <<<"$OUT")" "1"
+@@ -91,7 +92,7 @@ job = m.extract_job(open(sys.argv[2]).read(), "rule_lint") or []
+ want = {
+     "python3 .github/scripts/check_cache_warm_parity.py --self-test": "self-test",
+     "python3 .github/scripts/check_cache_warm_parity.py .github/workflows/ci.yml "
+-    ".github/workflows/ci-cache-warm.yml": "real-files",
++    ".github/workflows/ci-cache-warm.yml .github/workflows/playwright-shell.yml": "real-files",
+ }
+ live = set()
+ for step in m._steps(job):
+```
+
+---
+
+### Incident Patch 2: `6e597778` (2026-12-28)
+**Commit Message**: fix(broadcast): keep a peer queued when a newer update's event was lost (#6978)
+
+**File**: `.claude/rules/operations.md` (modified, +6/-0)
+```diff
+@@ -996,6 +996,12 @@ Key invariants:
+   already-converged eager peers stay covered and are not relayed back; lazy
+   targets are excluded because they only receive a delayed `OfferState`
+   (`IHAVE`) rather than the payload.
++  The simulation fan-out is given the same list; it must not rebuild one from
++  the targets left after the filter.
++- `filter_converged_eager_targets` may skip a peer only while the event's state
++  is still the stored state. Broadcast events are best-effort, so a newer
++  commit's event can be lost, and the older event's queued leg (which reads the
++  store when it runs) is then what delivers the newer state.
+ - Do not auto-promote a lazy peer inside `partition_targets` when
+   `eager_targets` is empty (normal for a leaf in a cycle once the inbound
+   sender is excluded). Enforce `MIN_EAGER_PEERS = 1` over the full connected
+```
+
+**File**: `crates/core/src/contract.rs` (modified, +3/-1)
+```diff
+@@ -42,7 +42,9 @@ pub(crate) use executor::{
+ };
+ 
+ // Re-export CRDT emulation functions for testing
+-pub use executor::mock_runtime::{clear_crdt_contracts, is_crdt_contract, register_crdt_contract};
++pub use executor::mock_runtime::{
++    clear_crdt_contracts, disable_stale_state_echo, is_crdt_contract, register_crdt_contract,
++};
+ pub(crate) use handler::{
+     BundleKeyKind, ClientResponsesReceiver, ClientResponsesSender, ContractHandler,
+     ContractHandlerChannel, ContractHandlerEvent, ImportBundle, ImportTargetScope,
+```
+
+**File**: `crates/core/src/contract/executor.rs` (modified, +14/-0)
+```diff
+@@ -2435,6 +2435,20 @@ where
+         self.delta_cache = delta;
+     }
+ 
++    /// Let the `OpManager` read this executor's summary cache, as a
++    /// `RuntimePool` does, so that a node running a single mock executor also
++    /// filters converged broadcast targets before queueing them. The mock
++    /// constructors used by simulations call it; without it the filter never
++    /// fires there.
++    pub(crate) fn share_summary_cache_with_op_manager(&self) {
++        if let Some(op_manager) = &self.op_manager {
++            op_manager.set_summary_cache(
++                self.summary_cache.clone(),
++                self.state_store.stored_state_hashes(),
++            );
++        }
++    }
++
+     /// The summary cache this executor reads and writes (test introspection).
+     #[cfg(test)]
+     pub(crate) fn summary_cache_handle(&self) -> &SharedSummaryCache {
+```
+
+**File**: `crates/core/src/contract/executor/mock_runtime.rs` (modified, +64/-20)
+```diff
+@@ -41,6 +41,22 @@ use std::sync::Arc;
+ std::thread_local! {
+     static CRDT_CONTRACTS: std::cell::RefCell<HashSet<ContractInstanceId>> =
+         std::cell::RefCell::new(HashSet::new());
++    static NO_STALE_ECHO: std::cell::RefCell<HashSet<ContractInstanceId>> =
++        std::cell::RefCell::new(HashSet::new());
 +}
 +
- if [ "$MODE" = system ]; then
-     log "as root, service doctor and update act on the system-wide service (backlog #1010)"
-     # `sudo freenet service install` without --system fails and leaves this.
-@@ -283,12 +297,33 @@ if [ "$MODE" = system ]; then
-     # Downloads a release and puts it in place of the binary under test, which
-     # refreshes the unit after that.
-     make_stale
-+    old=$(pids)
-     cli_ok update --force
-     must_be_refreshed "update"
-+    must_run_the_update
-     rm "$root_unit" /root/unit.expected
--    put_binary_under_test
--    cli_ok service restart
--    must_serve "after service doctor and update"
++/// Stop this mock from broadcasting its own state when an older one arrives for
++/// `contract_id` (on the current thread, until [`clear_crdt_contracts`]).
++///
++/// The real executor treats such an update as no change and broadcasts nothing.
++/// The mock's extra broadcast repairs a peer that production would leave to the
++/// summary exchange, so a test of that exchange must turn it off.
++pub fn disable_stale_state_echo(contract_id: ContractInstanceId) {
++    NO_STALE_ECHO.with(|set| set.borrow_mut().insert(contract_id));
++}
 +
-+    log "without root, update says how to restart the system-wide service (backlog #1030)"
-+    old=$(pids)
-+    rc=0
-+    out=$(as_user "$BIN" update --force 2>&1 </dev/null) || rc=$?
-+    printf '$ freenet update --force\n%s\n(exit %s)\n' "$out" "$rc"
-+    [ "$rc" -eq 0 ] || fail "update without root exited $rc"
-+    grep -qF "sudo $BIN service restart --system" <<<"$out" || fail "update does not say how to restart the service"
-+    [ "$(pids)" = "$old" ] || fail "update without root disturbed the node"
-+    back_to_binary_under_test
-+else
-+    log "update restarts the user's service, and with sudo says how to (backlog #1030)"
-+    old=$(pids)
-+    cli_ok update --force
-+    must_run_the_update
-+    old=$(pids)
-+    with_sudo update --force
-+    [ "$rc" -eq 0 ] || fail "with sudo, update exited $rc"
-+    grep -qF "freenet service restart  # as $E2E_USER, without sudo" <<<"$out" \
-+        || fail "with sudo, update does not say how to restart the user's service"
-+    [ "$(pids)" = "$old" ] || fail "with sudo, update disturbed the node"
-+    back_to_binary_under_test
- fi
++fn echoes_stale_state(contract_id: &ContractInstanceId) -> bool {
++    !NO_STALE_ECHO.with(|set| set.borrow().contains(contract_id))
+ }
  
- if [ "$MODE" = user ]; then
+ /// Register a contract to use CRDT emulation mode (on the current thread).
+@@ -57,12 +73,14 @@ pub fn is_crdt_contract(contract_id: &ContractInstanceId) -> bool {
+     CRDT_CONTRACTS.with(|set| set.borrow().contains(contract_id))
+ }
+ 
+-/// Clear this thread's CRDT contract registrations (for test cleanup).
++/// Clear this thread's CRDT contract registrations, and those made with
++/// [`disable_stale_state_echo`] (for test cleanup).
+ ///
+ /// Only affects the calling thread; concurrent tests on other threads keep
+ /// their own registrations.
+ pub fn clear_crdt_contracts() {
+     CRDT_CONTRACTS.with(|set| set.borrow_mut().clear());
++    NO_STALE_ECHO.with(|set| set.borrow_mut().clear());
+ }
+ 
+ /// CRDT state encoding: [version: u64 LE][data]
+@@ -205,6 +223,7 @@ impl Executor<MockRuntime, Storage> {
+             op_manager,
+         )
+         .await?;
++        executor.share_summary_cache_with_op_manager();
+         Ok(executor)
+     }
+ }
+@@ -235,21 +254,14 @@ impl Executor<MockRuntime, MockStateStorage> {
+         // DETERMINISM NOTE (#4621): `new_uncached` still keeps the
+         // summarize/delta change-detector (`StateStore::state_hash_cache`, a
+         // moka cache) ON — it is the ONE moka cache `new_uncached` does not
+-        // disable. That is determinism-SAFE here, on two independent grounds:
+-        //   1. The detector only governs WHICH path (fast vs slow) a
+-        //      summarize/delta takes; BOTH paths produce byte-identical
+-        //      summaries/deltas, so it cannot perturb simulation output or the
+-        //      event trace regardless of path selection.
+-        //   2. Path selection itself is also stable at simulation scale: the
+-        //      detector's only non-determinism source is TinyLFU EVICTION, but
+-        //      its capacity (STATE_HASH_CACHE_CAPACITY = 100k) is never reached
+-        //      by a sim's distinct-contract count, so no eviction happens and a
+-        //      populated entry stays populated.
+-        // No sim/conformance/turmoil test asserts on state-LOAD or WASM-CALL
+-        // counts (only on output bytes), so even (1) alone suffices; (2) makes
+-        // the optimization's load/WASM-skip behavior deterministic too. If a
+-        // future test ever asserts on those counts at >100k distinct contracts,
+-        // make the detector non-evicting in uncached mode instead.
++        // disable. That is determinism-SAFE here because its only source of
++        // non-determinism is TinyLFU EVICTION, and its capacity
++        // (STATE_HASH_CACHE_CAPACITY = 100k) is never reached by a sim's
++        // distinct-contract count, so a populated entry stays populated.
++        // An eviction WOULD change the event trace: the broadcast fan-out reads
++        // the detector to drop converged targets before queueing them. If a
++        // simulation ever needs >100k distinct contracts, make the detector
++        // non-evicting in uncached mode.
+         let contract_store = InMemoryContractStore::new();
+         let state_store = StateStore::new_uncached(shared_storage);
+         tracing::debug!("created fully in-memory uncached executor for deterministic simulation");
+@@ -262,6 +274,7 @@ impl Executor<MockRuntime, MockStateStorage> {
+             op_manager,
+         )
+         .await?;
++        executor.share_summary_cache_with_op_manager();
+         Ok(executor)
+     }
+ }
+@@ -281,6 +294,20 @@ where
+         unreachable!("MockRuntime does not handle client requests directly")
+     }
+ 
++    /// Record the summary just computed from the stored `state`, as the real
++    /// executor's summarize does, so the pre-enqueue broadcast filter sees it.
++    /// This executor itself never reads the cache.
++    fn remember_summary(
++        &self,
++        key: ContractKey,
++        state: &WrappedState,
++        summary: &StateSummary<'static>,
++    ) {
++        let hash = crate::wasm_runtime::state_hash(state);
++        self.state_store.cache_state_hash(key, hash);
++        super::lo
+```
+
+**File**: `crates/core/src/contract/executor/mock_wasm_runtime.rs` (modified, +4/-2)
+```diff
+@@ -1723,14 +1723,16 @@ impl Executor<MockWasmRuntime, MockStateStorage> {
+             delegate_lane: None,
+         };
+ 
+-        Executor::new(
++        let executor = Executor::new(
+             state_store,
+             || Ok(()),
+             OperationMode::Local,
+             runtime,
+             op_manager,
+         )
+-        .await
++        .await?;
++        executor.share_summary_cache_with_op_manager();
++        Ok(executor)
+     }
+ 
+     /// Like [`new_mock_wasm`](Self::new_mock_wasm) but with an UNCACHED
+```
+
+**File**: `crates/core/src/contract/executor/runtime.rs` (modified, +1/-1)
+```diff
+@@ -586,7 +586,7 @@ impl Executor<Runtime> {
+             summary_gauges,
+         );
+         if let Some(om) = op_manager.as_ref() {
+-            om.set_summary_cache(summary_cache.clone());
++            om.set_summary_cache(summary_cache.clone(), state_store.stored_state_hashes());
+         }
+         let mut executor = Executor::new(
+             state_store,
+```
+
+**File**: `crates/core/src/contract/executor/runtime/pool.rs` (modified, +36/-1)
+```diff
+@@ -884,7 +884,10 @@ impl RuntimePool {
+             super::summary_budget_for(effective_ram, pool_size_usize),
+             Some(exec_metrics.summary_cache_gauges().clone()),
+         );
+-        op_manager.set_summary_cache(shared_summary_cache.clone());
++        op_manager.set_summary_cache(
++            shared_summary_cache.clone(),
++            shared_state_store.stored_state_hashes(),
++        );
+         let shared_delta_cache = super::new_delta_cache(
+             super::pool_delta_budget_for(effective_ram, pool_size_usize),
+             super::delta_budget_for(effective_ram, pool_size_usize),
+@@ -3058,6 +3061,38 @@ mod tests {
+             ),
+             "replacement executor lacks the pool's delegate notification sender"
+         );
++
++        // `OpManager` must read the stored-state hashes of the store these
++        // executors use. With any other store's hashes the pre-queue broadcast
++        // filter would never find a match, and nothing else would fail.
++        for (i, executor) in pool
++            .runtimes
++            .iter()
++            .flatten()
++            .chain(std::iter::once(&replacement))
++            .enumerate()
++        {
++            let key = ContractKey::from_id_and_code(
++                ContractInstanceId::new([i as u8 + 1; 32]),
++                CodeHash::new([0x99; 32]),
++            );
++            let state = WrappedState::new(vec![i as u8; 8]);
++            let hash = crate::wasm_runtime::state_hash(&state);
++            let summary = StateSummary::from(vec![i as u8; 4]);
++            super::super::lock_fast_path_cache(executor.summary_cache_handle())
++                .put(key, (hash, summary.clone()));
++            assert_eq!(
++                op_manager.cached_summary_for_state(&key, &state),
++                None,
++                "the executor has not recorded a stored state yet"
++            );
++            executor.state_store.cache_state_hash(key, hash);
++            assert_eq!(
++                op_manager.cached_summary_for_state(&key, &state),
++                Some(summary),
++                "OpManager does not read executor {i}'s stored-state hashes"
++            );
++        }
+         drop(replacement);
+ 
+         let summary_budget =
+```
+
+**File**: `crates/core/src/lib.rs` (modified, +2/-2)
+```diff
+@@ -330,8 +330,8 @@ pub mod dev_tool {
+         test::MemoryEventsGen, test::NetworkEventGenerator,
+     };
+     pub use contract::{
+-        Executor, OperationMode, clear_crdt_contracts, is_crdt_contract, register_crdt_contract,
+-        storages::Storage,
++        Executor, OperationMode, clear_crdt_contracts, disable_stale_state_echo, is_crdt_contract,
++        register_crdt_contract, storages::Storage,
+     };
+     pub use flatbuffers;
+     pub use message::Transaction;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6977** (2026-12-28): ci: let the Docker publish check accept older images (@sanity)
-- **PR #6973** (2026-12-28): fix(update): restart the system-wide service after sudo freenet update (@sanity)
-- **PR #6972** (2026-12-28): fix(service): refuse a root uninstall with another user's HOME (@sanity)
-- **PR #6971** (2026-12-28): fix(service): as root, doctor and update pick the system-wide unit (@sanity)
-- **PR #6970** (2026-12-28): fix(broadcast): let contracts in debt use idle upload capacity (@sanity)
-- **PR #6969** (2026-12-27): fix(service): refuse a sudo uninstall that misses the user's service (@sanity)
+- **PR #6984** (2026-12-28): ci: give Windows Service Unit a warm Rust cache (@sanity)
+- **PR #6982** (2026-12-28): ci: run the shell Playwright suite on PRs only (@sanity)
+- **PR #6981** (2026-12-28): ci: skip queue Unit & Integration when the PR passed on the same tree (@sanity)
+- **PR #6980** (2026-12-28): ci: stop Windows Check saving a cache no other PR can read (@sanity)
+- **PR #6979** (2026-12-28): ci: run NAT Validation on the free runner for PRs (@sanity)
+- **PR #6978** (2026-12-28): fix(broadcast): keep a peer queued when a newer update's event was lost (@sanity)
 
 ---
 
@@ -2062,34 +2373,38 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. update): restart the system-wide service after sudo freenet update
+## X. ci: run the shell Playwright suite on PRs only
 
 **RULE**:
-When implementing operations in `crates/core/src/bin/commands/service.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/rules/browser-assets.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c0ea983d`: update): restart the system-wide service after sudo freenet update. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ebdcced6`: ci: run the shell Playwright suite on PRs only. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/bin/commands/service.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/browser-assets.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    SYSTEM_UNIT_FILE_MODE, UpdatedService, copy_regular_file_nofollow,
-    ensure_regular_file_readable_for_euid, resolve_and_remove_service, restart_updated_service,
-    write_regular_file_nofollow,
+and runs in `.github/workflows/playwright-shell.yml`, on PRs only, path-filtered
+to `crates/core/src/server/**` and the few other paths listed there.
+can. Tracked in #5275. Until that is fixed, treat a red or unfinished
+Playwright run as blocking by hand even though CI will not enforce it: the suite
+does not run again on main after the merge.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    SYSTEM_UNIT_FILE_MODE, copy_regular_file_nofollow, ensure_regular_file_readable_for_euid,
-    resolve_and_remove_service, write_regular_file_nofollow,
+and runs in `.github/workflows/playwright-shell.yml`, path-filtered to
+`crates/core/src/server/**`.
+can. Tracked in #5275. Until that is fixed, treat a red Playwright run as
+blocking by hand even though CI will not enforce it.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c0ea983d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ebdcced6` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

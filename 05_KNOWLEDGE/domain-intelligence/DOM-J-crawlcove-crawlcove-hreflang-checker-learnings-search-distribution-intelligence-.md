@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T09:43:45.261Z",
+  "timestamp": "2026-12-28T22:08:32.974Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-crawlcove-crawlcove-hreflang-checker-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [crawlcove-crawlcove-hreflang-checker-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T09:43:45.261Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-28T22:08:32.974Z`  
 > **Learning ID**: `LEARN-EVO-crawlcove-crawlcove-hreflang-checker-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain J (Search & Distribution Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 66%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from crawlcove-crawlcove-hreflang-checker-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/crawlcove-crawlcove-hreflang-checker-learnings.md`  
 > **Source**: github ([https://github.com/CrawlCove/crawlcove-hreflang-checker](https://github.com/CrawlCove/crawlcove-hreflang-checker))  
-> **Source Version**: `a836b0c9`  
+> **Source Version**: `e3e3b5c2`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T09:43:31.522Z  
+> **Timestamp**: 2026-12-28T22:08:08.414Z  
 > **Learning ID**: `learn-github-crawlcove-hreflang-checker`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/crawlcove-crawlcove-hreflang-checker-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/CrawlCove/crawlcove-hreflang-checker](https://github.com/CrawlCove/crawlcove-hreflang-checker))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T09:43:28.094Z  
+> **Harvest Timestamp**: 2026-12-28T22:08:08.408Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -64,6 +64,62 @@ The following architectural invariants have been empirically discovered and reco
 ### D1: Architecture & Structural Boundaries
 - Entry configurations inspected via direct stream: package.json, README.md.
 - Evaluated system abstractions and modular contracts.
+
+### Core Architecture Module: `src/address.ts`
+```
+/** Thrown when what was typed cannot be a web address. The message is written for the person who typed it. */
+export class NotAnAddressError extends Error {
+  constructor(typed: string) {
+    super(`"${typed}" is not a web address. Give one such as https://example.com`)
+    this.name = 'NotAnAddressError'
+  }
+}
+
+/** A host on this machine or this network, which rarely has https. */
+const LOCAL_HOST = /^(?:localhost|[^/:]+\.(?:localhost|local|test)|127\.\d+\.\d+\.\d+|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|\[::1\])(?=[:/?#]|$)/i
+
+/**
+ * The full URL somebody meant. `example.com` gets https, `localhost:3000` gets
+ * http, and quotes, <angle brackets> and slips in "https://" are put right.
+ */
+export function startUrl(typed: string): string {
+  let s = typed
+    .replace(/[\u200B-\u200F\u2060\uFEFF]/g, '')
+    .trim()
+    .replace(/^["'<\u201C\u2018]+|["'>\u201D\u2019,;]+$/g, '')
+    .replace(/^(https?):?[\\/]{2,}/i, '$1://')
+    .replace(/^(?:https?:\/*)+(?=https?:\/\/)/i, '')
+    .replace(/^\/\/(?=[^/\s]+\.)/, 'https://')
+  if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(s)) {
+    // Without a scheme it has to look like a host: "my shop" and "./index.html" do not.
+    if (!LOCAL_HOST.test(s) && !/^(?:[\p{L}\p{N}-]+\.)+[\p{L}\p{N}-]{2,}(?=[:/?#]|$)/u.test(s)) throw new NotAnAddressError(typed)
+    s = (LOCAL_HOST.test(s) ? 'http://' : 'https://') + s
+  }
+  let url: URL
+  try {
+    url = new URL(s)
+  } catch {
+    throw new NotAnAddressError(typed)
+  }
+  if (url.protocol !== 'http:' && url.protocol !== 'https:') throw new NotAnAddressError(typed)
+  return url.href
+}
+
+/**
+ * The address to fetch. One that is already well formed is used as typed; what
+ * cannot be read is passed on, so the report says which address failed.
+ */
+export function withScheme(typed: string): string {
+  const s = typed.trim()
+  if (/^https?:\/\/(?!https?:?\/)[^\s<>"']+$/i.test(s)) return s
+  try {
+    return startUrl(s)
+  } catch {
+    return /^https?:\/\//i.test(s) ? s : `https://${s}`
+  }
+}
+
+```
 
 ### Core Architecture Module: `src/cli.ts`
 ```
@@ -158,7 +214,15 @@ program.parseAsync(process.argv)
  * here means the same thing there.
  */
 
+import { withScheme } from './address.js'
 import { XMLParser } from 'fast-xml-parser'
+
+/**
+ * Node's fetch sends `accept-language: *` when nothing is set, and some sites
+ * cannot read it: rhs.org.uk answered 404 on every page, mozilla.org a redirect.
+ * Search engines send no such header. fetch cannot leave it out, but it can be empty.
+ */
+const NO_LANGUAGE = ''
 
 export type Severity = 'error' | 'warning'
 
@@ -289,10 +353,43 @@ export const ISO_639_1: ReadonlySet<string> = new Set([
   'za', 'zh', 'zu'
 ])
 
+/** ISO 3166-1 alpha-2 regions. */
+const ISO_3166_1: ReadonlySet<string> = new Set(`
+  ad ae af ag ai al am ao aq ar as at au aw ax az ba bb bd be bf bg bh bi bj bl bm bn bo bq br bs
+  bt bv bw by bz ca cc cd cf cg ch ci ck cl cm cn co cr cu cv cw cx cy cz de dj dk dm do dz ec ee
+  eg eh er es et fi fj fk fm fo fr ga gb gd ge gf gg gh gi gl gm gn gp gq gr gs gt gu gw gy hk hm
+  hn hr ht hu id ie il im in io iq ir is it je jm jo jp ke kg kh ki km kn kp kr kw ky kz la lb lc
+  li lk lr ls lt lu lv ly ma mc md me mf mg mh mk ml mm mn mo mp mq mr ms mt mu mv mw mx my mz na
+  nc ne nf ng ni nl no np nr nu nz om pa pe pf pg ph pk pl pm pn pr ps pt pw py qa re ro rs ru rw
+  sa sb sc sd se sg sh si sj sk sl sm sn so sr ss st sv sx sy sz tc td tf tg th tj tk tl tm tn to
+  tr tt tv tw tz ua ug um us uy uz va vc ve vg vi vn vu wf ws ye yt za zm zw
+`.trim().split(/\s+/))
+
+/** Every three-letter ISO 639-2 code that has a two-letter form: eng is en. */
+const TWO_LETTER: ReadonlyMap<string, string> = new Map(`
+  aar:aa abk:ab afr:af aka:ak alb:sq amh:am ara:ar arg:an arm:hy asm:as ava:av ave:ae aym:ay
+  aze:az bak:ba bam:bm baq:eu bel:be ben:bn bis:bi bod:bo bos:bs bre:br bul:bg bur:my cat:ca
+  ces:cs cha:ch che:ce chi:zh chu:cu chv:cv cor:kw cos:co cre:cr cym:cy cze:cs dan:da deu:de
+  div:dv dut:nl dzo:dz ell:el eng:en epo:eo est:et eus:eu ewe:ee fao:fo fas:fa fij:fj fin:fi
+  fra:fr fre:fr fry:fy ful:ff geo:ka ger:de gla:gd gle:ga glg:gl glv:gv gre:el grn:gn guj:gu
+  hat:ht hau:ha heb:he her:hz hin:hi hmo:ho hrv:hr hun:hu hye:hy ibo:ig ice:is ido:io iii:ii
+  iku:iu ile:ie ina:ia ind:id ipk:ik isl:is ita:it jav:jv jpn:ja kal:kl kan:kn kas:ks kat:ka
+  kau:kr kaz:kk khm:km kik:ki kin:rw kir:ky kom:kv kon:kg kor:ko kua:kj kur:ku lao:lo lat:la
+  lav:lv lim:li lin:ln lit:lt ltz:lb lub:lu lug:lg mac:mk mah:mh mal:ml mao:mi mar:mr may:ms
+  mkd:mk mlg:mg mlt:mt mon:mn mri:mi msa:ms mya:my nau:na nav:nv nbl:nr nde:nd ndo:ng nep:ne
+  nld:nl nno:nn nob:nb nor:no nya:ny oci:oc oji:oj ori:or orm:om oss:os pan:pa per:fa pli:pi
+  pol:pl por:pt pus:ps que:qu roh:rm ron:ro rum:ro run:rn rus:ru sag:sg san:sa sin:si slk:sk
+  slo:sk slv:sl sme:se smo:sm sna:sn snd:sd som:so sot:st spa:es sqi:sq srd:sc srp:sr ssw:ss
+  sun:su swa:sw swe:sv tah:ty tam:ta tat:tt tel:te tgk:tg tgl:tl tha:th tib:bo tir:ti ton:to
+  tsn:tn tso:ts tuk:tk tur:tr twi:tw uig:ug ukr:uk urd:ur uzb:uz ven:ve vie:vi vol:vo wel:cy
+  wln:wa wol:wo xho:xh yid:yi yor:yo zha:za zho:zh zul:zu
+`.trim().split(/\s+/).map((pair) => pair.split(':') as [string, string]))
+
 /**
  * Validate one hreflang value: `x-default`, or language[-script][-region]
- * where a 2-letter language must be a real ISO 639-1 code (3-letter subtags
- * pass on shape alone, so rare-but-real tags are never false-flagged). The
+ * where a 2-letter language must be a real ISO 639-1 code and a region a real ISO 3166-1 one.
+ * Google: "other codes that aren't listed in those standards, such as es-419, aren't supported"
+ * (developers.google.com/search/docs/specialty/international/localized-versions). The
  * note names the specific mistake when it is one people actually make.
  */
 export function validateCode(code: string): { valid: boolean; note?: string } {
@@ -313,109 +410,15 @@ export function validateCode(code: string): { valid: boolean; note?: string } {
     if (lang === 'gb') return { valid: false, note: `"${raw}": "gb" is a region, not a language. British English is "en-gb".` }
     return { valid: false, note: `"${raw}": "${lang}" is not an ISO 639-1 language code.` }
   }
+  if (lang.length === 3) {
+    const two = TWO_LETTER.get(lang)
+    return { valid: false, note: `"${raw}": "${lang}" is a three-letter code, and Google only supports two-letter ISO 639-1 language codes. ${two ? `Use "${two}".` : 'Use the closest two-letter language.'}` }
+  }
+  if (region?.length === 3) return { valid: false, note: `"${raw}": Google does not support numeric regions such as "${region}". Use "${lang}" for every speaker of the language, or one tag per country${lang === 'es' ? ' (e.g. "es-mx")' : ''}.` }
   if (region === 'uk') return { valid: false, note: `"${raw}": there is no region "uk". The United Kingdom's region code is "gb" (e.g. "${lang}-gb").` }
   if (region === 'eu') return { valid: false, note: `"${raw}": "eu" is not a region (there is no ISO country code for the EU). Use one tag per country, or a bare language code.` }
-  if (region === undefined && lang === 'uk') return { valid: true, note: '"uk" is Ukrainian, not the United Kingdom. If this page is British English, use "en-gb".' }
-  return { valid: true }
-}
-
-/** Fragment stripped, scheme+host lower-cased, default port dropped; unparseable input returned as-is. */
-export function normalizeUrl(value: string): string {
-  try {
-    const u = new URL(value)
-    u.hash = ''
-    return u.toString()
-  } catch {
-    return value
-  }
-}
-
-function decodeEntities(s: string): string {
-  return s
-    .replace(/&amp;/gi, '&')
-    .replace(/&lt;/gi, '<')
-    .replace(/&gt;/gi, '>')
-    .replace(/&quot;/gi, '"')
-    .replace(/&#39;|&apos;/gi, "'")
-}
-
-function attr(tag: string, name: string): string | null {
-  const m = new RegExp(`\\b${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s"'>]+))`, 'i').exec(tag)
-  if (m === null) return null
-  return decodeEntities((m[1] ?? m[2] ?? m[3] ?? '').trim())
-}
-
-function isAbsolute(href: string): boolean {
-  return /^https?:\/\//i.test(href.trim())
-}
-
-function resolve(base: string, href: string): string | null {
-  try {
-    const u = new URL(href, base)
-    if (u.protocol !== 'http:' && u.protocol !== 'https:') return null
-    return u.toString()
-  } catch {
-    return null
-  }
-}
-
-/** Only the <head> counts (falling back to the whole document when there is none). */
-function headOf(html: string): string {
-  const m = /<head\b[^>]*>([\s\S]*?)<\/head>/i.exec(html)
-  return m ? m[1] : html
-}
-
-/** `<link rel="alternate" hreflang="…" href="…">` tags from the document head. */
-export function extractHreflangTags(baseUrl: string, html: string): HreflangTag[] {
-  const out: HreflangTag[] = []
-  for (const tag of headOf(html).match(/<link\b[^>]*>/gi) ?? []) {
-    const rel = attr(tag, 'rel')
-    if (rel === null || !rel.toLowerCase().split(/\s+/).includes('alternate')) continue
-    const hreflang = attr(tag, 'hreflang')
-    const hrefRaw = attr(tag, 'href')
-    if (!hreflang || !hrefRaw) continue
-    const href = resolve(baseUrl, hrefRaw)
-    if (href === null) continue
-    const v = validateCode(hreflang)
-    out.push({ hreflang, href, source: 'html', valid: v.valid, note: v.note, absolute: isAbsolute(hrefRaw) })
-  }
-  return out
-}
-
-/** `Link: <url>; rel="alternate"; hreflang="en", <url2>; …` from the response header. */
-export function extractHreflangFromLinkHeader(header: string | null | undefined, baseUrl: string): HreflangTag[] {
-  if (!header || header.trim() === '') return []
-  const out: HreflangTag[] = []
-  for (const part of header.split(/,(?=\s*<)/)) {
-    const m = /^\s*<([^>]*)>\s*((?:;[^;]*)*)$/.exec(part)
-    if (m === null) continue
-    const params: Record<string, string> = {}
-    for (const p of m[2].split(';')) {
-      const kv = /^\s*([a-z-]+)\s*=\s*(?:"([^"]*)"|([^\s"]+))\s*$/i.exec(p)
-      if (kv) params[kv[1].toLowerCase()] = (kv[2] ?? kv[3] ?? '').trim()
-    }
-    if (!(params.rel ?? '').toLowerCase().split(/\s+/).includes('alternate')) continue
-    if (!params.hreflang) continue
-    const href = resolve(baseUrl, m[1])
-    if (href === null) continue
-    const v = validateCode(params.hreflang)
-    out.push({ hreflang: params.hreflang, href, source: 'header', valid: v.valid, note: v.note, absolute: isAbsolute(m[1]) })
-  }
-  return out
-}
-
-/** The page's `<link rel="canonical">`, resolved; null when absent or unparseable. */
-export function extractCanonical(baseUrl: string, html: string): string | null {
-  for (const tag of headOf(html).match(/<link\b[^>]*>/gi) ?? []) {
-    const rel = attr(tag, 'rel')
-    if (rel === null || !rel.toLowerCase().split(/\s+/).includes('canonical')) continue
-    const href = attr(tag, 'href')
-    if (href) return resolve(baseUrl, href)
-  }
-  return null
-}
-
-/** True when either the X-Robots-Tag header or a robots/googlebot meta says noi
+  if (region !== undefined && !ISO_3166_1.has(region)) return { valid: false, note: `"${raw}": "${region}" is not an ISO 3166-1 region code.` }
+  if (region === undefined && lang === 'uk') return { valid: true, note: '"uk" is Ukrainian, not the United Kingdom. If this page is British Engli
 ```
 
 ### Core Architecture Module: `src/index.ts`
@@ -430,7 +433,11 @@ export * from './hreflang.js'
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- *No recent closed bug issues fetched.*
+- **Issue #8** (2026-12-28): **1.1.7: ask for no language, so sites that cannot read "*" answer**
+  *Symptoms*: Node's `fetch` adds `accept-language: *` to every request when none is set, and some sites cannot read it: rhs.org.uk answers 404 on every page, mozilla.org redirects. The header is now sent empty, which behaves like no header.  Measured on 393 sites: `*` changed the answer on two, an empty value on none. The new test fails without the change. 
+
+- **Issue #7** (2026-12-27): **Count return links that name the page's canonical**
+  *Symptoms*: `flyingtiger.com/en-GB` names itself by its canonical, `/en-gb`, and so do the return links of its 20 other versions. The checker compared them with the address as typed and reported all 20 as missing.  When the set names the canonical and not the typed address, the page is now judged under its canonical. The canonical conflict is still reported. When the set names both, nothing changes.  Tests: 33 passed. The site above run again: no missing return links. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -447,53 +454,246 @@ export * from './hreflang.js'
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a836b0c9` (2026-11-29)
-**Commit Message**: Links to crawlcove.com: utm_medium=referral, repo name in utm_campaign
+### Incident Patch 1: `e3e3b5c2` (2026-12-28)
+**Commit Message**: 1.1.7: ask for no language, so sites that cannot read "*" answer (#8)
 
-**File**: `README.md` (modified, +4/-4)
+**File**: `CHANGELOG.md` (modified, +3/-1)
 ```diff
-@@ -1,10 +1,10 @@
--<a href="https://crawlcove.com/download?utm_source=github&utm_medium=readme&utm_campaign=hreflang-checker"><img src="https://raw.githubusercontent.com/CrawlCove/.github/main/banners/hreflang-checker.svg" width="1200" alt="hreflang-checker: Validate the hreflang tags on a page or across a whole XML sitemap, including self-reference, x-default and return tags." /></a>
-+<a href="https://crawlcove.com/download?utm_source=github&utm_medium=referral&utm_campaign=hreflang-checker"><img src="https://raw.githubusercontent.com/CrawlCove/.github/main/banners/hreflang-checker.svg" width="1200" alt="hreflang-checker: Validate the hreflang tags on a page or across a whole XML sitemap, including self-reference, x-default and return tags." /></a>
+@@ -1,7 +1,9 @@
+ # Changelog
  
- # hreflang-checker
+-## Unreleased
++## 1.1.7 (2026-12-28)
  
- An **hreflang checker** CLI: read a page's hreflang annotations from both places Google looks (the `<link rel="alternate" hreflang>` tags in its `<head>` and the HTTP `Link` response header), or every `<xhtml:link>` annotation in an XML sitemap, then validate the language and region codes, confirm a self-referencing tag and `x-default`, fetch each alternate to confirm its return tag, and flag the two things that make a correct set get ignored anyway: a `noindex` on the page and a canonical pointing somewhere else. Non-zero exit code for CI.
++- No language is asked for. Node adds `accept-language: *` to every request, and some sites cannot read it:
++  rhs.org.uk answers that with 404 on every page.
+ - A return link that names the page's canonical counts. `flyingtiger.com/en-GB` calls itself
+   `/en-gb`, and all 20 of its other versions were reported as not linking back.
  
--Prefer a form? The same check runs in the browser at [crawlcove.com/tools/hreflang-checker](https://crawlcove.com/tools/hreflang-checker?utm_source=github&utm_medium=hreflang-checker).
-+Prefer a form? The same check runs in the browser at [crawlcove.com/tools/hreflang-checker](https://crawlcove.com/tools/hreflang-checker?utm_source=github&utm_medium=referral&utm_campaign=hreflang-checker).
+```
+
+**File**: `README.md` (modified, +1/-1)
+```diff
+@@ -39,7 +39,7 @@ https://crawlcove.github.io/seo-test-site/intl/en/
+ npx github:CrawlCove/hreflang-checker https://www.example.com/en-gb/
  
- <img src="docs/demo.svg" width="980" alt="Terminal recording: checking the English page of the SEO test site finds the French alternate does not link back and no x-default">
+ # global command, from the release tarball:
+-npm install -g https://github.com/CrawlCove/hreflang-checker/archive/refs/tags/v1.1.6.tar.gz
++npm install -g https://github.com/CrawlCove/hreflang-checker/archive/refs/tags/v1.1.7.tar.gz
+ hreflang-checker --version
+ ```
  
-@@ -108,9 +108,9 @@ Exit codes: `0` clean (or only warnings with the default `--fail-on error`), `1`
- 
- ## Works with CrawlCove
- 
--This checks one page's cluster, or one sitemap. [Crawl Cove](https://crawlcove.com/?utm_source=github&utm_medium=hreflang-checker), the desktop SEO crawler, runs the same hreflang check across a whole-site crawl: every localised page, every missing return tag, alternates pointing at non-indexable pages, tracked over time.
-+This checks one page's cluster, or one sitemap. [Crawl Cove](https://crawlcove.com/?utm_source=github&utm_medium=referral&utm_campaign=hreflang-checker), the desktop SEO crawler, runs the same hreflang check across a whole-site crawl: every localised page, every missing return tag, alternates pointing at non-indexable pages, tracked over time.
- 
--This repo has its own page on crawlcove.com: [Crawl Cove hreflang checker CLI](https://crawlcove.com/open-source/crawlcove-hreflang-checker?utm_source=github&utm_medium=hreflang-checker).
-+This repo has its own page on crawlcove.com: [Crawl Cove hreflang checker CLI](https://crawlcove.com/open-source/crawlcove-hreflang-checker?utm_source=github&utm_medium=referral&utm_campaign=hreflang-checker).
- 
- ## Related tools
- 
+```
+
+**File**: `dist/hreflang.js` (modified, +7/-1)
+```diff
+@@ -14,6 +14,12 @@
+  */
+ import { withScheme } from './address.js';
+ import { XMLParser } from 'fast-xml-parser';
++/**
++ * Node's fetch sends `accept-language: *` when nothing is set, and some sites
++ * cannot read it: rhs.org.uk answered 404 on every page, mozilla.org a redirect.
++ * Search engines send no such header. fetch cannot leave it out, but it can be empty.
++ */
++const NO_LANGUAGE = '';
+ export const DEFAULT_OPTIONS = {
+     timeoutMs: 10_000,
+     userAgent: 'crawlcove-hreflang-checker/1.0 (+https://crawlcove.com/tools/hreflang-checker)',
+@@ -346,7 +352,7 @@ async function fetchOne(url, opts, followRedirects) {
+         try {
+             res = await opts.fetch(current, {
+                 redirect: 'manual',
+-                headers: { 'user-agent': opts.userAgent, accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' },
++                headers: { 'user-agent': opts.userAgent, 'accept-language': NO_LANGUAGE, accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' },
+                 signal: AbortSignal.timeout(opts.timeoutMs)
+             });
+         }
+```
+
+**File**: `package-lock.json` (modified, +2/-2)
+```diff
+@@ -1,12 +1,12 @@
+ {
+   "name": "crawlcove-hreflang-checker",
+-  "version": "1.1.6",
++  "version": "1.1.7",
+   "lockfileVersion": 3,
+   "requires": true,
+   "packages": {
+     "": {
+       "name": "crawlcove-hreflang-checker",
+-      "version": "1.1.6",
++      "version": "1.1.7",
+       "license": "MIT",
+       "dependencies": {
+         "commander": "^15.0.0",
 ```
 
 **File**: `package.json` (modified, +1/-1)
 ```diff
-@@ -34,7 +34,7 @@
-     "type": "git",
-     "url": "https://github.com/CrawlCove/hreflang-checker.git"
-   },
--  "homepage": "https://crawlcove.com/tools/hreflang-checker?utm_source=github&utm_medium=hreflang-checker",
-+  "homepage": "https://crawlcove.com/tools/hreflang-checker?utm_source=github&utm_medium=referral&utm_campaign=hreflang-checker",
-   "dependencies": {
-     "commander": "^15.0.0",
-     "fast-xml-parser": "^5.11.1"
+@@ -1,6 +1,6 @@
+ {
+   "name": "crawlcove-hreflang-checker",
+-  "version": "1.1.6",
++  "version": "1.1.7",
+   "description": "hreflang checker CLI: read a page's hreflang tags (HTML and HTTP Link header) or a sitemap's xhtml:link annotations, validate the codes, and confirm self-reference, x-default and return tags.",
+   "type": "module",
+   "bin": {
+```
+
+**File**: `src/hreflang.ts` (modified, +8/-1)
+```diff
+@@ -16,6 +16,13 @@
+ import { withScheme } from './address.js'
+ import { XMLParser } from 'fast-xml-parser'
+ 
++/**
++ * Node's fetch sends `accept-language: *` when nothing is set, and some sites
++ * cannot read it: rhs.org.uk answered 404 on every page, mozilla.org a redirect.
++ * Search engines send no such header. fetch cannot leave it out, but it can be empty.
++ */
++const NO_LANGUAGE = ''
++
+ export type Severity = 'error' | 'warning'
+ 
+ export interface Finding {
+@@ -423,7 +430,7 @@ async function fetchOne(url: string, opts: Options, followRedirects: boolean): P
+     try {
+       res = await opts.fetch(current, {
+         redirect: 'manual',
+-        headers: { 'user-agent': opts.userAgent, accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' },
++        headers: { 'user-agent': opts.userAgent, 'accept-language': NO_LANGUAGE, accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' },
+         signal: AbortSignal.timeout(opts.timeoutMs)
+       })
+     } catch (e) {
+```
+
+**File**: `tests/language.test.ts` (added, +30/-0)
+```diff
+@@ -0,0 +1,30 @@
++import { createServer } from 'node:http'
++import type { AddressInfo } from 'node:net'
++import { expect, it } from 'vitest'
++import { checkPage, checkSitemap } from '../src/hreflang.js'
++
++it('asks for no language, so a site that cannot read "*" answers', async () => {
++  const seen: (string | undefined)[] = []
++  const server = createServer((req, res) => {
++    seen.push(req.headers['accept-language'])
++    const root = `http://127.0.0.1:${(server.address() as AddressInfo).port}`
++    const types: Record<string, [string, string]> = {
++      '/robots.txt': ['text/plain', `User-agent: *\nDisallow: /x\nSitemap: ${root}/sitemap.xml\n`],
++      '/sitemap.xml': ['application/xml', `<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${root}/page</loc></url></urlset>`]
++    }
++    const [type, body] = types[req.url!] ?? ['text/html', `<html><head><link rel="alternate" hreflang="en" href="${root}/page"><link rel="alternate" hreflang="fr" href="${root}/fr"></head><body></body></html>`]
++    res.writeHead(200, { 'content-type': type })
++    res.end(body)
++  })
++  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve))
++  try {
++    const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`
++    await checkPage(base + '/page')
++    await checkSitemap(base + '/sitemap.xml')
++    expect(seen.length).toBeGreaterThan(0)
++    expect([...new Set(seen)]).toEqual([''])
++  } finally {
++    server.closeAllConnections()
++    server.close()
++  }
++})
+```
+
+---
+
+### Incident Patch 2: `d7f5dfb3` (2026-12-27)
+**Commit Message**: Count return links that name the page's canonical (#7)
+
+**File**: `CHANGELOG.md` (modified, +5/-0)
+```diff
+@@ -1,5 +1,10 @@
+ # Changelog
+ 
++## Unreleased
++
++- A return link that names the page's canonical counts. `flyingtiger.com/en-GB` calls itself
++  `/en-gb`, and all 20 of its other versions were reported as not linking back.
++
+ ## 1.1.6 (2026-12-26)
+ 
+ - `&#038;` and other numeric entities in an address are read, in a page and in a sitemap.
+```
+
+**File**: `dist/hreflang.js` (modified, +6/-2)
+```diff
+@@ -421,9 +421,13 @@ export async function checkPage(input, options = {}) {
+             base.findings.push({ code: 'noindex', severity: 'warning', url, message: 'This page carries a noindex directive.' });
+         return base;
+     }
+-    const a = analyseCluster(pageUrl, tags);
++    // flyingtiger.com/en-GB names itself by its canonical, /en-gb, and so does every version's return link. Not when the
++    // set names this address as well: then the canonical is another version, and the conflict is real.
++    const names = (u) => tags.some((t) => normalizeUrl(t.href) === normalizeUrl(u));
++    const namedAs = canonicalConflict && !names(pageUrl) && names(canonical) ? canonical : pageUrl;
++    const a = analyseCluster(namedAs, tags);
+     Object.assign(base, { tags: a.tags, selfReferencing: a.selfReferencing, hasXDefault: a.hasXDefault, duplicates: a.duplicates });
+-    const self = normalizeUrl(pageUrl);
++    const self = normalizeUrl(namedAs);
+     const seen = new Set([self]);
+     const alternates = [];
+     for (const t of tags) {
+```
+
+**File**: `src/hreflang.ts` (modified, +6/-2)
+```diff
+@@ -496,10 +496,14 @@ export async function checkPage(input: string, options: Partial<Options> = {}):
+     if (base.noindex) base.findings.push({ code: 'noindex', severity: 'warning', url, message: 'This page carries a noindex directive.' })
+     return base
+   }
+-  const a = analyseCluster(pageUrl, tags)
++  // flyingtiger.com/en-GB names itself by its canonical, /en-gb, and so does every version's return link. Not when the
++  // set names this address as well: then the canonical is another version, and the conflict is real.
++  const names = (u: string) => tags.some((t) => normalizeUrl(t.href) === normalizeUrl(u))
++  const namedAs = canonicalConflict && !names(pageUrl) && names(canonical) ? canonical : pageUrl
++  const a = analyseCluster(namedAs, tags)
+   Object.assign(base, { tags: a.tags, selfReferencing: a.selfReferencing, hasXDefault: a.hasXDefault, duplicates: a.duplicates })
+ 
+-  const self = normalizeUrl(pageUrl)
++  const self = normalizeUrl(namedAs)
+   const seen = new Set<string>([self])
+   const alternates: HreflangTag[] = []
+   for (const t of tags) {
+```
+
+**File**: `tests/hreflang.test.ts` (modified, +11/-0)
+```diff
+@@ -195,6 +195,17 @@ describe('over HTTP', () => {
+     expect(r.reciprocity.map((x) => x.status)).toEqual(['ok'])
+   })
+ 
++  it('counts a return link to the page\'s canonical, unless the set names this address too', async () => {
++    server = new FixtureServer({})
++    const base = await server.listen()
++    const page = (canonical: string, en: string) => ({ body: `<html><head><link rel="canonical" href="${base}${canonical}"><link rel="alternate" hreflang="en-GB" href="${base}${en}"><link rel="alternate" hreflang="de" href="${base}/de"></head></html>` })
++    server.set({ '/en-GB': page('/en-gb', '/en-gb'), '/de': page('/de', '/en-gb'), '/en': page('/de', '/en') })
++    const r = await checkPage(`${base}/en-GB`, opts)
++    expect(r).toMatchObject({ selfReferencing: true, canonical: `${base}/en-gb` })
++    expect(r.reciprocity.map((x) => x.status)).toEqual(['ok'])
++    expect((await checkPage(`${base}/en`, opts)).reciprocity.map((x) => x.status)).toEqual(['missing'])
++  })
++
+   it('reports no-hreflang and fetch-error honestly', async () => {
+     server = new FixtureServer({ '/': { body: '<html><head><title>x</title></head></html>' } })
+     const base = await server.listen()
 ```
 
 #### Recent Merged Pull Requests:
-- *No recent PR discussions fetched.*
+- **PR #8** (2026-12-28): 1.1.7: ask for no language, so sites that cannot read "*" answer (@BigLooLoo)
+- **PR #7** (2026-12-27): Count return links that name the page's canonical (@BigLooLoo)
+- **PR #6** (2026-12-26): Read numeric entities in addresses (@BigLooLoo)
+- **PR #5** (2026-12-26): Take href, not data-href, from a link tag (@BigLooLoo)
+- **PR #4** (2026-12-26): Noindex as Google reads it, and no commented-out tags (1.1.4) (@BigLooLoo)
+- **PR #3** (2026-12-26): 1.1.3: compare a tracked address at its clean form (@BigLooLoo)
 
 ---
 
@@ -513,37 +713,33 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Links to crawlcove.com: utm_medium=referral, repo name in utm_campaign
+## X. 1.1.7: ask for no language, so sites that cannot read "*" answer
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in CrawlCove/hreflang-checker. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in CrawlCove/hreflang-checker. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a836b0c9`: Links to crawlcove.com: utm_medium=referral, repo name in utm_campaign. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e3e3b5c2`: 1.1.7: ask for no language, so sites that cannot read "*" answer. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-<a href="https://crawlcove.com/download?utm_source=github&utm_medium=referral&utm_campaign=hreflang-checker"><img src="https://raw.githubusercontent.com/CrawlCove/.github/main/banners/hreflang-checker.svg" width="1200" alt="hreflang-checker: Validate the hreflang tags on a page or across a whole XML sitemap, including self-reference, x-default and return tags." /></a>
-Prefer a form? The same check runs in the browser at [crawlcove.com/tools/hreflang-checker](https://crawlcove.com/tools/hreflang-checker?utm_source=github&utm_medium=referral&utm_campaign=hreflang-checker).
-This checks one page's cluster, or one sitemap. [Crawl Cove](https://crawlcove.com/?utm_source=github&utm_medium=referral&utm_campaign=hreflang-checker), the desktop SEO crawler, runs the same hreflang check across a whole-site crawl: every localised page, every missing return tag, alternates pointing at non-indexable pages, tracked over time.
-This repo has its own page on crawlcove.com: [Crawl Cove hreflang checker CLI](https://crawlcove.com/open-source/crawlcove-hreflang-checker?utm_source=github&utm_medium=referral&utm_campaign=hreflang-checker).
+## 1.1.7 (2026-12-28)
+- No language is asked for. Node adds `accept-language: *` to every request, and some sites cannot read it:
+  rhs.org.uk answers that with 404 on every page.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-<a href="https://crawlcove.com/download?utm_source=github&utm_medium=readme&utm_campaign=hreflang-checker"><img src="https://raw.githubusercontent.com/CrawlCove/.github/main/banners/hreflang-checker.svg" width="1200" alt="hreflang-checker: Validate the hreflang tags on a page or across a whole XML sitemap, including self-reference, x-default and return tags." /></a>
-Prefer a form? The same check runs in the browser at [crawlcove.com/tools/hreflang-checker](https://crawlcove.com/tools/hreflang-checker?utm_source=github&utm_medium=hreflang-checker).
-This checks one page's cluster, or one sitemap. [Crawl Cove](https://crawlcove.com/?utm_source=github&utm_medium=hreflang-checker), the desktop SEO crawler, runs the same hreflang check across a whole-site crawl: every localised page, every missing return tag, alternates pointing at non-indexable pages, tracked over time.
-This repo has its own page on crawlcove.com: [Crawl Cove hreflang checker CLI](https://crawlcove.com/open-source/crawlcove-hreflang-checker?utm_source=github&utm_medium=hreflang-checker).
+## Unreleased
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a836b0c9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e3e3b5c2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

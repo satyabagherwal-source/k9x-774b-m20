@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-26T21:02:46.858Z",
+  "timestamp": "2026-12-28T22:08:28.925Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-1jehuang-jcode-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [1jehuang-jcode-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-26T21:02:46.858Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-28T22:08:28.925Z`  
 > **Learning ID**: `LEARN-EVO-1jehuang-jcode-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), C (Market & Business Intelligence)
-- **Confidence Rating**: 67%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), C (Market & Business Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from 1jehuang-jcode-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/1jehuang-jcode-learnings.md`  
 > **Source**: github ([https://github.com/1jehuang/jcode](https://github.com/1jehuang/jcode))  
-> **Source Version**: `604d431a`  
+> **Source Version**: `cb32e515`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-26T21:02:36.695Z  
+> **Timestamp**: 2026-12-28T22:08:06.293Z  
 > **Learning ID**: `learn-github-1jehuang-jcode`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/1jehuang-jcode-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/1jehuang/jcode](https://github.com/1jehuang/jcode))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T21:02:36.690Z  
+> **Harvest Timestamp**: 2026-12-28T22:08:05.975Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: High performance coding agent harness written in Rust, built for heavy multi-agent dev workflows
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 24141 stars
+- **Stars / Engagement**: 24214 stars
 
 ---
 
@@ -535,6 +535,7 @@ mod streaming;
 #[cfg(test)]
 mod swarm_reminder_tests;
 mod tool_snapshot;
+mod tool_transcript;
 use tool_snapshot::ToolSnapshot;
 pub use tool_snapshot::enable_daemon_tool_sharing;
 mod tools;
@@ -733,7 +734,7 @@ pub struct Agent {
     /// Canonical reducer-backed view of runtime provider/model selection.
     provider_runtime_state: ProviderRuntimeState,
     /// When true, this session is an inline swarm worker: stream a throttled
-    /// output tail to 
+  
 ```
 
 ### Core Architecture Module: `crates/jcode-app-core/src/agent/cache_monitor.rs`
@@ -1018,11 +1019,19 @@ impl Agent {
     }
 
     pub fn poll_compaction_completion_event(&mut self) -> Option<CompactionEvent> {
-        let provider_messages = self.session.messages_for_provider();
         let compaction = self.registry.compaction();
         let event = match compaction.try_write() {
             Ok(mut manager) => {
-                let event = manager.poll_compaction_event_with(&provider_messages);
+                // Idle checkpoints and global completion notifications visit
+                // unrelated agents. Keep their provider caches cold unless
+                // applying a task or clamping an offset after a rewind.
+                let event = if manager.is_compacting()
+                    || manager.compacted_count() > self.session.messages.len()
+                {
+                    manager.poll_compaction_event_with(self.session.provider_messages())
+                } else {
+                    manager.take_compaction_event()
+                };
                 if event.is_some() {
                     self.sync_session_compaction_state_from_manager(&manager);
                 }
@@ -1202,15 +1211,7 @@ impl Agent {
                     // overwriting it with `provider.context_window()`: an upstream route
                     // may reject at a smaller limit (e.g. 64k) than the catalog window (1M).
                     let pre_tokens = manager.effective_token_count_with(all_messages) as u64;
-                    let dropped = match manager.hard_compact_with(all_messages) {
-                        Ok(dropped) => dropped,
-                        Err(reason) => {
-                            logging::warn(&format!(
-                                "Context-limit auto-recovery failed: hard compact failed ({})",
-                                reason
-                            ));
-                            return false;
- 
+                    let
 ```
 
 ### Core Architecture Module: `crates/jcode-app-core/src/agent/conversation_reset.rs`
@@ -1382,734 +1383,214 @@ impl Agent {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d9f6ed35` (2026-12-26)
-**Commit Message**: Show result sizes and confirmed changes in mobile continuity, retaining failed outcomes on reload
+### Incident Patch 1: `578f5a1c` (2026-12-28)
+**Commit Message**: Refuse a gateway overlap when host memory or swap headroom is unsafe
 
-Opt-in mobile readers get numeric receipt data only on completed calls. Keep the display data separate from executable arguments and output, invalidate old cursors, and preserve legacy clients. Test through a real draining owner, an oversized Unicode receipt, reverse completions, zero results and a cold reopen.
-
-**File**: `crates/jcode-serverless/src/gateway.rs` (modified, +4/-2)
+**File**: `scripts/serverless/jcode-serverless-roll` (modified, +25/-0)
 ```diff
-@@ -723,7 +723,9 @@ async fn handle_request(
-             } else if key.starts_with("x-jcode-continuity-")
-                 || matches!(
-                     key.as_str(),
--                    "x-jcode-phone-local" | "x-jcode-phone-tool-intents"
-+                    "x-jcode-phone-local"
-+                        | "x-jcode-phone-tool-intents"
-+                        | "x-jcode-phone-tool-metrics"
-                 )
-             {
-                 if !viewer.record(&key, val) {
-@@ -812,7 +814,7 @@ async fn handle_request(
-             }
-         }
-     }
--    if viewer.tool_intents
-+    if (viewer.tool_intents || viewer.tool_metrics)
-         && !(viewer.mobile
-             && method == "GET"
-             && path.starts_with("/v1/sessions/")
-```
-
-**File**: `crates/jcode-serverless/src/gateway/continuity/observe.rs` (modified, +120/-21)
-```diff
-@@ -18,6 +18,7 @@ use tokio::io::AsyncWriteExt;
- pub(in crate::gateway) struct Viewer {
-     pub(in crate::gateway) mobile: bool,
-     pub(in crate::gateway) tool_intents: bool,
-+    pub(in crate::gateway) tool_metrics: bool,
-     pub(super) known: Option<String>,
-     pub(in crate::gateway) local_only: bool,
-     pub(in crate::gateway) revision: Option<String>,
-@@ -34,6 +35,9 @@ impl Viewer {
-             "x-jcode-phone-tool-intents" if !self.tool_intents && value == "1" => {
-                 self.tool_intents = true
-             }
-+            "x-jcode-phone-tool-metrics" if !self.tool_metrics && value == "1" => {
-+                self.tool_metrics = true
-+            }
-             "x-jcode-continuity-view" if !self.mobile && value == "mobile" => self.mobile = true,
-             "x-jcode-continuity-known"
-                 if self.known.is_none()
-@@ -227,7 +231,7 @@ fn snapshot(
-                 if let Some(rows) = &p.execution_environments {
-                     reply["execution_environments"] = json!(rows);
-                 }
--                live = live_rows(&p.events, &p.text, viewer.tool_intents);
-+                live = live_rows(p, &viewer);
-             }
-         }
-     } else if ctx
-@@ -257,8 +261,14 @@ fn snapshot(
-     } else if reply["state"] != "blocked" {
-         // A status-only change must refresh the cards. Private reasoning and
-         // argument deltas need not make a phone download the entire chat.
--        let hash = Sha256::digest(serde_json::to_vec(&(tenant, id, revision, running, &live))?);
--        let cursor = hex::encode(hash);
-+        // Saved failures use a different role for receipt-aware phones even
-+        // without a live tail. Never let an old cursor hide that transition.
-+        let mut hash = Sha256::new();
-+        if viewer.tool_metrics {
-+            hash.update(b"tool-metrics-v1:");
-+        }
-+        hash.update(serde_json::to_vec(&(tenant, id, revision, running, &live))?);
-+        let cursor = hex::encode(hash.finalize());
-         if viewer.known.as_ref() != Some(&cursor) {
-             if running.is_some() {
-                 append_active_prompt(&mut saved, &mut cp);
-@@ -268,6 +278,7 @@ fn snapshot(
-                 saved,
-                 4096,
-                 live,
-+                viewer.tool_metrics,
-             ))?;
-         }
-         reply["cursor"] = cursor.into();
-@@ -326,13 +337,16 @@ fn attach_intent(row: &mut HistoryMessage, input: &str) {
- /// Fold the ordered display stream, not the provider's accumulated text.
- /// A tool occupies its first position even if parallel calls finish in reverse
- /// order. Never copy raw arguments, output, reasoning or private interleaves.
--fn live_rows(events: &[LiveTurnEvent], legacy: &str, intents: bool) -> Vec<HistoryMessage> {
-+fn live_rows(progress: &LiveTurnProgress, viewer: &Viewer) -> Vec<HistoryMessage> {
-     use LiveTurnEvent as E;
-+    let intents = viewer.tool_intents;
-     let mut rows: Vec<HistoryMessage> = Vec::new();
--    let mut calls = HashMap::new();
-+    // Bind a call's first position to its last result event. Compute display
-+    // metrics only after folding retries, duplicate events and late names.
-+    let mut calls = HashMap::<&String, (usize, Option<usize>)>::new();
-     let mut inputs = HashMap::<usize, String>::new();
-     let mut dispatched = 0;
--    for event in events {
-+    for (event_index, event) in progress.events.iter().enumerate() {
-         match event {
-             E::Text { text } if !text.is_empty() => {
-                 if let Some(last) = rows.last_mut().filter(|m| m.role == "assistant") {
-@@ -347,7 +361,7 @@ fn live_rows(events: &[LiveTurnEvent], legacy: &str, intents: bool) -> Vec<Histo
-             } if intents => {
-                 // The agent resolves legacy provider deltas to their call ID.
-                 // Do not guess an owner when the stream has no such binding.
--                if let Some(index) = calls.get(id)
-+                if let Some((index, _)) = calls.get(id)
-                     && let Some(input) = inputs.get_mut(index)
-                 {
-                     if delta.len() <= MAX_INTENT_INPUT - input.len() {
-@@ -360,7 +374,7 @@ fn live_rows(events: &[LiveTurnEvent], legacy: &str, intents: bool) -> Vec<Histo
-             E::ToolStart { id, .. } | E::ToolExec { id } | E::ToolDone { id, .. }
-                 if !id.is_empty() =>
-             {
--                let index = *calls.entry(id).or_insert_with(|| {
-+                let (index, done) = calls.entry(id).or_insert_with(|| {
-                     let index = rows.len();
-                     if intents && matches!(event, E::ToolStart { .. }) {
-                         inputs.insert(index, String::new());
-@@ -375,26 +389,29 @@ fn live_rows(events: &[LiveTurnEvent], legacy: &str, intents: bool) -> Vec<Histo
-                         }),
-                         response_stats: None,
-                     });
--                    index
-+                    (index, None)
-                 });
-```
-
-**File**: `crates/jcode-serverless/src/gateway/continuity/tests.rs` (modified, +103/-20)
-```diff
-@@ -159,6 +159,15 @@ impl Fixture {
-                                 .into(),
-                         });
-                         report(LiveTurnEvent::ToolExec { id: "check".into() });
-+                        if request.prompt == "follow" {
-+                            // Exceeds the live relay limit. The peer must preserve
-+                            // the original UTF-8 size without sending the result.
-+                            report(LiveTurnEvent::ToolDone {
-+                                id: "other".into(),
-+                                output: "private界".repeat(8000),
-+                                is_error: false,
-+                            });
-+                        }
-                         let mut inbox = live_interleave_receiver().unwrap();
-                         entered.notify_one();
-                         let messages = inbox.recv().await;
-@@ -220,6 +229,14 @@ impl Fixture {
-                         ensure!(context.history[4]["content"][0]["text"] == "local addition");
-                     }
-                     context.history.push(context.current_message.take().unwrap_or_else(|| json!({"role":"user", "content":[{"type":"text","text":request.prompt}]})));
-+                    if request.prompt == "failed-check" {
-+                        context.history.push(json!({"role":"assistant", "content":[
-+                            {"type":"tool_use", "id":"x", "name":"edit", "input":{"intent":"Check file"}}
-+                        ]}));
-+                        context.history.push(json!({"role":"user", "content":[
-+                            {"type":"tool_result", "tool_use_id":"x", "is_error":true, "content":"Not applied"}
-+                        ]}));
-+                    }
-                     context.history.push(json!({"role":"assistant", "content":[{"type":"text","text":"done on gateway"}]}));
-                     Ok(TurnResult {
-                         context: Some(context),
-@@ -381,30 +398,65 @@ async fn observes_same_turn_after_stream_loss_without_replay() -> Result<()> {
- }
+@@ -303,6 +303,29 @@ def verify_release(revision):
+     require(revision in run(binary, '--no-selfdev', '--no-update', '--version'), 'wrong binary')
  
- #[tokio::test]
--async fn tool_intents_are_only_negotiated_on_mobile_history_reads() -> Result<()> {
-+async fn tool_details_are_only_negotiated_on_mobile_history_reads() -> Result<()> {
-     let f = Fixture::start().await?;
--    let header = "x-jcode-phone-tool-intents";
--    for invalid in [
--        f.read(ID).header(header, "1"),
--        f.view().header(header, "1").header(header, "1"),
--        f.view().header(header, "other"),
--        f.client
--            .get(f.url(&format!("/v1/sessions/{ID}/turns/{FIRST}/progress")))
--            .header("x-jcode-continuity-view", "mobile")
--            .header(header, "1"),
--    ] {
--        assert_eq!(invalid.send().await?.status(), 400);
-+    for header in ["x-jcode-phone-tool-intents", "x-jcode-phone-tool-metrics"] {
-+        for invalid in [
-+            f.read(ID).header(header, "1"),
-+            f.view().header(header, "1").header(header, "1"),
-+            f.view().header(header, "other"),
-+            f.client
-+                .get(f.url(&format!("/v1/sessions/{ID}/turns/{FIRST}/progress")))
-+                .header("x-jcode-continuity-view", "mobile")
-+                .header(header, "1"),
-+        ] {
-+            assert_eq!(invalid.send().await?.status(), 400);
-+        }
-+        assert_eq!(
-+            f.read(ID)
-+                .header("x-jcode-continuity-view", "mobile")
-+                .header(header, "1")
-+                .send()
-+                .await?
-+                .status(),
-+            401
-+        );
-+        assert_eq!(f.calls.load(Ordering::SeqCst), 0);
-     }
-+    Ok(())
-+}
+ 
++def require_headroom():
++    # A generation can grow to 500-600 MiB while its predecessors still own
++    # turns. A healthy idle candidate alone does not show that the overlap is
++    # sustainable. Never reclaim a live executor to make room for a release.
++    info = {}
++    for row in (PROC / 'meminfo').read_text().splitlines():
++        key, _, value = row.partition(':')
++        if key in ('MemAvailable', 'SwapFree'):
++            parts = value.split()
++            require(len(parts) == 2 and parts[1] == 'kB' and parts[0].isdigit(),
++                    'unknown host memory counters')
++            info[key] = int(parts[0]) // 1024
++    ram, swap = info.get('MemAvailable', -1), info.get('SwapFree', -1)
++    require(ram >= 768 and swap >= 0 and ram + swap >= 1536,
++            f'insufficient rollout headroom ({ram} MiB available, {swap} MiB free swap); '
++            'let previous generations drain')
++    rows = (PROC / 'pressure/memory').read_text().splitlines()
++    full = next((row for row in rows if row.startswith('full ')), '')
++    samples = dict(pair.split('=', 1) for pair in full.split()[1:])
++    require(all(0 <= float(samples.get(k, '-1')) <= 0.5 for k in ('avg10', 'avg60')),
++            'host experiencing memory stalls; wait for pressure to clear')
 +
-+#[tokio::test]
-+async fn mobile_keeps_the_failure_glyph_on_reopening_a_committed_turn() -> Result<()> {
-+    let f = Fixture::start().await?;
-+    f.desktop(FIRST, "failed-check")
-+        .send()
-+        .await?
-+        .error_for_status()?
-+        .bytes()
-+        .await?;
-+    let legacy = f.wait_for("ready").await?;
-+    let saved = &legacy["history"]["messages"][1];
-+    assert_eq!(saved["role"], "tool");
-+    let current: Value = f
-+        .view()
-+        .header("x-jcode-phone-tool-metrics", "1")
-+        .header(
-+            "x-jcode-continuity-known",
-+            legacy["cursor"].as_str().unwrap(),
-+        )
-+        .send()
-+        .await?
-+        .error_for_status()?
-+        .json()
-+        .await?;
-+    let mut expected = saved.clone();
-+    expected["role"] = "tool_error".into();
-+    assert_eq!(current["history"]["messages"][1], expected);
-     assert_eq!(
--        f.read(ID)
--            .header("x-jcode-continuity-view", "mobile")
--            .header(header, "1")
--            .send()
--            .await?
--            .status(),
--        401
-+        current["history"]["messages"][2]["content"],
-+        "done on gateway"
-     );
--    assert_eq!(f.calls.load(Ordering::SeqCst), 0);
-     Ok(())
- }
- 
-@@ -459,6 +511,17 @@ async fn mobile_follows_tools_in_place_before_a_native_turn_finishes() -> Result
-     );
-  
-```
-
-**File**: `crates/jcode-serverless/src/gateway/continuity/tests/phone_owner.rs` (modified, +8/-0)
-```diff
-@@ -159,6 +159,7 @@ async fn check_from_new_gateway(root: PathBuf) -> Result<()> {
-         .header(GRANT_HEADER, grant.expose())
-         .header(VIEW, "mobile")
-         .header("x-jcode-phone-tool-intents", "1")
-+        .header("x-jcode-phone-tool-metrics", "1")
-         .send()
-         .await?
-         .error_for_status()?
-@@ -168,6 +169,13 @@ async fn check_from_new_gateway(root: PathBuf) -> Result<()> {
-         detailed["history"]["messages"][2]["tool"]["input"],
-         json!({"intent":"Check the map"})
-     );
-+    assert_eq!(
-+        detailed["history"]["messages"][3],
-+        json!({
-+            "role":"tool_succeeded", "content":"", "tool":{"name":"tool", "id":"other",
-+                "input":{"output_bytes":"private界".len()*8000}}
-+        })
-+    );
-     assert!(!detailed.to_string().contains("private"));
-     let same: Value = client
-         .get(format!("{session}/continuity"))
-```
-
-**File**: `crates/jcode-serverless/src/gateway/mobile/history.rs` (modified, +17/-7)
-```diff
-@@ -38,7 +38,7 @@ impl Row {
-     }
- }
- 
--fn native_rows(history: Vec<Value>) -> (Vec<Row>, bool) {
-+fn native_rows(history: Vec<Value>, tool_metrics: bool) -> (Vec<Row>, bool) {
-     let mut rows = Vec::new();
-     let mut calls = HashMap::new();
-     let mut compacted = false;
-@@ -80,11 +80,18 @@ fn native_rows(history: Vec<Value>) -> (Vec<Row>, bool) {
-                 ContentBlock::ToolResult {
-                     tool_use_id,
-                     content,
--                    ..
-+                    is_error,
-                 } if user => {
-                     result = Some(rows.len());
-                     if let Some(tool) = calls.remove(&tool_use_id) {
--                        rows.push(Row::new("tool", content, Some(tool)));
-+                        // Legacy clients only understand "tool". Keep it distinct
-+                        // from an active preview, which never carries a result.
-+                        let role = if tool_metrics && is_error == Some(true) {
-+                            "tool_error"
-+                        } else {
-+                            "tool"
-+                        };
-+                        rows.push(Row::new(role, content, Some(tool)));
-                     }
-                 }
-                 ContentBlock::Image { media_type, data }
-@@ -138,14 +145,16 @@ fn native_rows(history: Vec<Value>) -> (Vec<Row>, bool) {
-     (rows, compacted)
- }
- 
--fn display_rows(saved: StoredTranscript) -> Vec<Row> {
-+fn display_rows(saved: StoredTranscript, tool_metrics: bool) -> Vec<Row> {
-     let native = saved
-         .context
-         .map(|c| c.history)
-         .filter(|h| !h.is_empty())
-         .or(saved.relay_history.filter(|h| !h.is_empty()));
-     let legacy = native.is_none();
--    let (tail, compacted) = native.map(native_rows).unwrap_or_default();
-+    let (tail, compacted) = native
-+        .map(|history| native_rows(history, tool_metrics))
-+        .unwrap_or_default();
-     // Compaction replaces the prefix with a private model summary. Recover
-     // preceding display pairs only where the retained tail has a clear start.
-     let prefix = if legacy || (compacted && tail.is_empty()) {
-@@ -215,7 +224,7 @@ pub(in crate::gateway) fn event(
-     saved: StoredTranscript,
-     limit: usize,
- ) -> ApiEvent {
--    event_with_live(session_id, saved, limit, Vec::new())
-+    event_with_live(session_id, saved, limit, Vec::new(), false)
- }
- 
- /// Live display rows are not provider history. Include them in the same
-@@ -225,8 +234,9 @@ pub(in crate::gateway) fn event_with_live(
-     saved: StoredTranscript,
-     limit: usize,
-     live: Vec<HistoryMessage>,
-+    tool_metrics: bool,
- ) -> ApiEvent {
--    let mut rows = display_rows(saved);
-+    let mut rows = display_rows(saved, tool_metrics);
-     rows.extend(live.into_iter().map(|message| Row {
-         message,
-         media: Vec::new(),
-```
-
-**File**: `docs/SERVERLESS.md` (modified, +11/-0)
-```diff
-@@ -90,6 +90,17 @@ role. Missing or invalid descriptions keep the original name-only shape.
- Status and visible intent changes invalidate the history cursor even without
- new assistant text. Replace the displayed snapshot on a changed read, including
- on commit. These rows are never execution receipts.
 +
-+A separate mobile continuity opt-in, `X-Jcode-Phone-Tool-Metrics: 1`, asks for
-+numeric display data. A completed live call uses `tool_succeeded` or `tool_failed`
-+and carries `output_bytes` in the same display object, even without an intent.
-+This is the original UTF-8 size of that result before live relay truncation,
-+not input size, provider usage or billing. Only a successful, verified file
-+receipt can also carry `changes: [added, removed]`. A missing size (including
-+an older owner with a cropped result) is unknown, not zero. Committed failed
-+calls use `tool_error` instead of `tool` for these clients. Stored results and
-+legacy clients otherwise keep their normal representation.
+ def roll(previous, revision):
+     require(all(re.fullmatch('[0-9a-f]{7,40}', rev) for rev in (previous, revision))
+             and previous != revision, 'expected distinct current and target Git revisions')
+@@ -316,6 +339,7 @@ def roll(previous, revision):
+     require(token, 'missing admin token')
+     retained = probe(port, token, previous)
+     required = retained | GUARDED_HANDOFF
++    require_headroom()
+     verify_release(revision)
+     for target in range(port + 1, min(port + 33, 65536)):
+         if not run('ss', '-Hlnt', f'sport = :{target}'):
+@@ -343,6 +367,7 @@ def roll(previous, revision):
+                 'incorrect gateway peer settings')
+         probe(target, token, revision, required)
+         require(route()[1] == original and pid(old) == before, 'current generation changed')
++        require_headroom()
+         ctl('enable', new)
+         exposed = True  # The switch can partially succeed even if systemctl returns an error.
+         ctl('enable', '--now', switch)
+```
+
+**File**: `scripts/serverless/test_roll.py` (modified, +29/-0)
+```diff
+@@ -47,6 +47,9 @@ def setUp(self):
+                                   {b'JCODE_SERVERLESS_RECOVER_INFLIGHT': self.recovery,
+                                    b'JCODE_SERVERLESS_PHONE_PEERS': self.peers})
+         r.request = self.request
++        (r.PROC / 'pressure').mkdir(parents=True)
++        (r.PROC / 'meminfo').write_text('MemAvailable: 1100000 kB\nSwapFree: 1500000 kB\n')
++        (r.PROC / 'pressure/memory').write_text('full avg10=0.00 avg60=0.00 avg300=0.00 total=0\n')
+ 
+     def peer(self, revision, process, port):
+         r = self.r
+@@ -127,6 +130,32 @@ def request(self, port, path, token=None, method='GET'):
+     def roll(self):
+         self.r.roll('abcdef123', '123456789')
+ 
++    def test_low_memory_blocks_overlap_without_disturbing_current(self):
++        for counters in ['MemAvailable: 210000 kB\nSwapFree: 212 kB\n',
++                         'MemAvailable: 380000 kB\nSwapFree: 2180000 kB\n',
++                         'MemAvailable: 900000 kB\nSwapFree: 40000 kB\n',
++                         'MemAvailable: 900000 kB\n', 'MemAvailable: 6 GB\n']:
++            with self.subTest(counters=counters):
++                (self.r.PROC / 'meminfo').write_text(counters)
++                with self.assertRaises(self.r.Refused):
++                    self.roll()
++                self.assertNotIn(('start', self.new), self.events)
++                self.assertEqual(self.active, 8803)
++                self.assertFalse(self.draining)
 +
- After a rolling switch the new gateway can make one private, passive progress
- read from the pinned lease holder. It applies the same display filter locally.
- The separate phone progress endpoint still returns only injection receipts.
++    def test_pressure_during_candidate_probe_only_unstages_private_candidate(self):
++        def probe(*args, **kwargs):
++            if args[0] == 8804:
++                (self.r.PROC / 'pressure/memory').write_text('full avg10=1.00 avg60=0.00\n')
++            return self.request(*args, **kwargs)
++        self.r.request = probe
++        with self.assertRaisesRegex(self.r.Refused, 'stalls'):
++            self.roll()
++        self.assertIn(('stop', self.new), self.events)
++        self.assertNotIn(('stop', self.old), self.events)
++        self.assertEqual(self.active, 8803)
++        self.assertFalse(self.draining)
++
+     def test_switch_and_next_template(self):
+         self.roll()
+         self.assertEqual(self.active, 8804)
 ```
 
 ---
 
-### Incident Patch 2: `099ff84d` (2026-12-26)
-**Commit Message**: Show the stated intent of live tools on opted-in Mobile continuity reads
+### Incident Patch 2: `caf7cdfa` (2026-12-28)
+**Commit Message**: Explain manual review after a gateway crash and deployment memory checks
 
-Bind complete argument fragments to the opened call ID. Only project a bounded, single-line, redacted intent. Preserve the old names-only wire shape and make success metadata distinct from a returned result. Cover conditional reads, mixed owners, retries, malformed data and the legacy projection.
-
-**File**: `crates/jcode-serverless/src/gateway.rs` (modified, +20/-1)
+**File**: `docs/DESKTOP_RECONNECT.md` (modified, +10/-0)
 ```diff
-@@ -720,7 +720,12 @@ async fn handle_request(
-                     .await;
-                 };
-                 turn_account = Some(SecretString::new(value));
--            } else if key.starts_with("x-jcode-continuity-") || key == "x-jcode-phone-local" {
-+            } else if key.starts_with("x-jcode-continuity-")
-+                || matches!(
-+                    key.as_str(),
-+                    "x-jcode-phone-local" | "x-jcode-phone-tool-intents"
-+                )
-+            {
-                 if !viewer.record(&key, val) {
-                     return respond(
-                         &mut stream,
-@@ -807,6 +812,20 @@ async fn handle_request(
-             }
-         }
+@@ -50,6 +50,16 @@ original window open while it checks for a reply.
+ | Last turn unverified, interrupted or cannot confirm | Restore connectivity, check the account and close competing windows, then reopen the original chat. A missing receipt is not evidence that a command never ran. |
+ | Tool outcome unknown | Follow the manual check below. |
+ 
++### When the gateway stopped before saving a result
++
++If a gateway exits abruptly, a chat can have saved tool results but no final
++answer. A missing answer alone never unlocks the chat. For an identified
++unfinished request with no current owner, queued dispatch or handoff, the
++desktop can now show **Tool outcome unknown** instead of repeatedly asking
++you to reopen. Review the original workspace as described below. This check
++neither restarts the old request nor discards the receipts you already have.
++Older or conflicting records can remain unverified.
++
+ ## Reviewing held input
+ 
+ If Jcode shows **Ctrl+S: review held input**, check the original chat and
+```
+
+**File**: `docs/SERVERLESS.md` (modified, +11/-0)
+```diff
+@@ -602,6 +602,17 @@ session state written to durable storage so it can stop between turns.
+    component of a shared EC2 runtime's running-hour price, not the cost of a
+    user's sandbox, builds, or model calls.
+ 
++### Memory headroom for a gateway roll
++
++Draining processes still own live turns and can keep using memory after the
++switch. The Linux rollout helper checks headroom before starting the next
++process and again before switching traffic. It requires at least 768 MiB of
++available RAM, 1,536 MiB of available RAM plus free swap, and no more than
++0.5% full memory stalls over either 10 or 60 seconds. Missing counters block
++the roll. A failed second check removes only the unexposed candidate. Wait
++for the older processes to drain or add capacity. Never stop a live owner to
++make room for a rollout.
++
+ ### Last error in the Sessions dashboard
+ 
+ **Last error** shows when the gateway last sent a turn error for that session,
+```
+
+---
+
+### Incident Patch 3: `88477d35` (2026-12-28)
+**Commit Message**: Recognize stdin pipe reads by splice-based GNU cat on Linux
+
+The three stdin detection tests for cat, child and grandchild were failing on coreutils 9.12. Respect the native syscall numbers and require a readable-pipe wait, not a write-side stall.
+
+**File**: `crates/jcode-core/src/stdin_detect.rs` (modified, +13/-12)
+```diff
+@@ -28,21 +28,16 @@ pub mod linux {
      }
-+    if viewer.tool_intents
-+        && !(viewer.mobile
-+            && method == "GET"
-+            && path.starts_with("/v1/sessions/")
-+            && path.ends_with("/continuity"))
-+    {
-+        return respond(
-+            &mut stream,
-+            "400 Bad Request",
-+            "text/plain",
-+            b"invalid tool preview request",
-+        )
-+        .await;
-+    }
-     if path.starts_with("/v1/client-view/") && content_length > client_view::MAX_BYTES {
-         drop(reader);
-         return respond(
-```
-
-**File**: `crates/jcode-serverless/src/gateway/continuity/observe.rs` (modified, +157/-7)
-```diff
-@@ -17,6 +17,7 @@ use tokio::io::AsyncWriteExt;
- #[derive(Default)]
- pub(in crate::gateway) struct Viewer {
-     pub(in crate::gateway) mobile: bool,
-+    pub(in crate::gateway) tool_intents: bool,
-     pub(super) known: Option<String>,
-     pub(in crate::gateway) local_only: bool,
-     pub(in crate::gateway) revision: Option<String>,
-@@ -28,6 +29,11 @@ impl Viewer {
-             // A peer can only narrow routing, never authorize an operation.
-             // Pre-upgrade owners ignore this non-continuity header.
-             "x-jcode-phone-local" if !self.local_only && value == "1" => self.local_only = true,
-+            // Older gateways reject unknown continuity-* headers. They can
-+            // safely ignore this display-only opt-in and return bare cards.
-+            "x-jcode-phone-tool-intents" if !self.tool_intents && value == "1" => {
-+                self.tool_intents = true
-+            }
-             "x-jcode-continuity-view" if !self.mobile && value == "mobile" => self.mobile = true,
-             "x-jcode-continuity-known"
-                 if self.known.is_none()
-@@ -221,7 +227,7 @@ fn snapshot(
-                 if let Some(rows) = &p.execution_environments {
-                     reply["execution_environments"] = json!(rows);
+ 
+     fn check_inner(pid: u32, strict: bool) -> StdinState {
+-        // First try /proc/PID/syscall (most accurate - shows exact syscall + fd)
++        // /proc/PID/syscall reports the syscall number followed by its arguments.
++        let mut splice_stdin = false;
+         if let Ok(contents) = std::fs::read_to_string(format!("/proc/{}/syscall", pid)) {
+-            // Format: "syscall_nr fd ..."
+-            // read = 0 on x86_64, 63 on aarch64
+-            // We want: read(0, ...) i.e. syscall read on fd 0 (stdin)
+-            let parts: Vec<&str> = contents.split_whitespace().collect();
+-            if parts.len() >= 2 {
+-                let syscall_nr = parts[0];
+-                let fd = parts[1];
+-                // read syscall: 0 on x86_64, 63 on aarch64
+-                let is_read = syscall_nr == "0" || syscall_nr == "63";
+-                let is_stdin = fd == "0x0";
+-                if is_read && is_stdin {
++            let mut parts = contents.split_whitespace();
++            let syscall = parts.next().and_then(|n| n.parse::<libc::c_long>().ok());
++            if parts.next() == Some("0x0") {
++                if syscall == Some(libc::SYS_read) {
+                     return StdinState::Reading;
                  }
--                live = live_rows(&p.events, &p.text);
-+                live = live_rows(&p.events, &p.text, viewer.tool_intents);
++                splice_stdin = syscall == Some(libc::SYS_splice);
              }
          }
-     } else if ctx
-@@ -290,13 +296,41 @@ fn append_active_prompt(saved: &mut StoredTranscript, cp: &mut TurnCheckpoint) {
-     });
- }
  
-+// Only pending calls need a scratch buffer. Never parse a suffix after
-+// overflow, or retry a malformed object as a partial JSON substring.
-+const MAX_INTENT_INPUT: usize = 1024 * 1024;
-+
-+fn attach_intent(row: &mut HistoryMessage, input: &str) {
-+    // Deserialize only the allowlisted field. Struct deserialization also
-+    // accepts sequences, so require an object explicitly. Nested fields,
-+    // duplicate intents and incomplete JSON never become display strings.
-+    #[derive(serde::Deserialize)]
-+    struct DisplayInput {
-+        intent: String,
-+    }
-+    const CHARS: usize = 200;
-+    if input.trim_start().starts_with('{')
-+        && let Ok(display) = serde_json::from_str::<DisplayInput>(input)
-+        && let Some(mut intent) =
-+            crate::gateway::session_usage::preview(&display.intent, 4 * (CHARS + 1))
-+        && let Some(tool) = &mut row.tool
-+    {
-+        if let Some((end, _)) = intent.char_indices().nth(CHARS) {
-+            intent.truncate(end);
-+            intent.push('…');
-+        }
-+        tool.input = json!({"intent":intent});
-+    }
-+}
-+
- /// Fold the ordered display stream, not the provider's accumulated text.
- /// A tool occupies its first position even if parallel calls finish in reverse
--/// order. Never copy arguments, output, reasoning or interleaved private data.
--fn live_rows(events: &[LiveTurnEvent], legacy: &str) -> Vec<HistoryMessage> {
-+/// order. Never copy raw arguments, output, reasoning or private interleaves.
-+fn live_rows(events: &[LiveTurnEvent], legacy: &str, intents: bool) -> Vec<HistoryMessage> {
-     use LiveTurnEvent as E;
-     let mut rows: Vec<HistoryMessage> = Vec::new();
-     let mut calls = HashMap::new();
-+    let mut inputs = HashMap::<usize, String>::new();
-     let mut dispatched = 0;
-     for event in events {
-         match event {
-@@ -307,11 +341,30 @@ fn live_rows(events: &[LiveTurnEvent], legacy: &str) -> Vec<HistoryMessage> {
-                     rows.push(assistant(text));
-                 }
-             }
-+            E::ToolInput {
-+                id: Some(id),
-+                delta,
-+            } if intents => {
-+                // The agent resolves legacy provider deltas to their call ID.
-+                // Do not guess an owner when the stream has no such binding.
-+                if let Some(index) = calls.get(id)
-+                    && let Some(input) = inputs.get_mut(index)
-+                {
-+                    if delta.len() <= MAX_INTENT_INPUT - input.len() {
-+                        input.push_str(delta);
-+                    } else {
-+                        inputs.remove(index);
-+                    }
-+                }
+@@ -52,6 +47,12 @@ pub mod linux {
+         // the child shares the parent's stdin pipe before calling strict mode.
+         if let Ok(wchan) = std::fs::read_to_string(format!("/proc/{}/wchan", pid)) {
+             let wchan = wchan.trim();
++            // Recent GNU cat splices fd 0 into an internal pipe, so it also
++            // holds another readable fd. Only count the input side of splice:
++            // waiting for space in the output pipe is not an input prompt.
++            if splice_stdin && matches!(wchan, "pipe_read" | "pipe_wait_readable") {
++                return StdinState::Reading;
 +            }
-             E::ToolStart { id, .. } | E::ToolExec { id } | E::ToolDone { id, .. }
-                 if !id.is_empty() =>
-             {
-                 let index = *calls.entry(id).or_insert_with(|| {
-                     let index = rows.len();
-+                    if intents && matches!(event, E::ToolStart { .. }) {
-+                        inputs.insert(index, String::new());
-+                    }
-                     rows.push(HistoryMessage {
-                         role: "tool_start".into(),
-                         content: String::new(),
-@@ -333,9 +386,20 @@ fn live_rows(events: &[LiveTurnEvent], legacy: &str) -> Vec<HistoryMessage> {
-                     }
-                 } else {
-                     dispatched = dispatc
-```
-
-**File**: `crates/jcode-serverless/src/gateway/continuity/tests.rs` (modified, +97/-2)
-```diff
-@@ -69,12 +69,22 @@ impl Fixture {
-                             });
-                             report(LiveTurnEvent::ToolInput {
-                                 id: Some(id.into()),
--                                delta: "private arguments".into(),
-+                                delta: r#"{"command":"private arguments","int"#.into(),
-                             });
-                         }
-+                        report(LiveTurnEvent::ToolInput {
-+                            id: Some("one".into()),
-+                            delta: r#"ent":"Read the report"}"#.into(),
-+                        });
-                         report(LiveTurnEvent::ToolExec { id: "one".into() });
-                         entered.notify_one();
-                         release.notified().await;
-+                        report(LiveTurnEvent::ToolInput {
-+                            id: Some("two".into()),
-+                            delta: r#"ent":"Run the tests","env":"private"}"#.into(),
-+                        });
-+                        entered.notify_one();
-+                        release.notified().await;
-                         report(LiveTurnEvent::ToolExec { id: "two".into() });
-                         for (id, is_error) in [("two", true), ("one", false)] {
-                             report(LiveTurnEvent::ToolDone {
-@@ -145,7 +155,8 @@ impl Fixture {
-                         });
-                         report(LiveTurnEvent::ToolInput {
-                             id: Some("check".into()),
--                            delta: "private arguments".into(),
-+                            delta: r#"{"intent":"Check the map","path":"private arguments"}"#
-+                                .into(),
-                         });
-                         report(LiveTurnEvent::ToolExec { id: "check".into() });
-                         let mut inbox = live_interleave_receiver().unwrap();
-@@ -369,6 +380,34 @@ async fn observes_same_turn_after_stream_loss_without_replay() -> Result<()> {
-     Ok(())
- }
- 
-+#[tokio::test]
-+async fn tool_intents_are_only_negotiated_on_mobile_history_reads() -> Result<()> {
-+    let f = Fixture::start().await?;
-+    let header = "x-jcode-phone-tool-intents";
-+    for invalid in [
-+        f.read(ID).header(header, "1"),
-+        f.view().header(header, "1").header(header, "1"),
-+        f.view().header(header, "other"),
-+        f.client
-+            .get(f.url(&format!("/v1/sessions/{ID}/turns/{FIRST}/progress")))
-+            .header("x-jcode-continuity-view", "mobile")
-+            .header(header, "1"),
-+    ] {
-+        assert_eq!(invalid.send().await?.status(), 400);
-+    }
-+    assert_eq!(
-+        f.read(ID)
-+            .header("x-jcode-continuity-view", "mobile")
-+            .header(header, "1")
-+            .send()
-+            .await?
-+            .status(),
-+        401
-+    );
-+    assert_eq!(f.calls.load(Ordering::SeqCst), 0);
-+    Ok(())
-+}
-+
- #[tokio::test]
- async fn mobile_follows_tools_in_place_before_a_native_turn_finishes() -> Result<()> {
-     let f = Fixture::start().await?;
-@@ -400,6 +439,49 @@ async fn mobile_follows_tools_in_place_before_a_native_turn_finishes() -> Result
-     };
-     let same: Value = read().send().await?.error_for_status()?.json().await?;
-     assert!(same.get("history").is_none());
-+    // Opting in must revalidate an older app's cursor, even mid-call.
-+    let detailed = |cursor: &Value| {
-+        f.view()
-+            .header("x-jcode-phone-tool-intents", "1")
-+            .header("x-jcode-continuity-known", cursor.as_str().unwrap())
-+    };
-+    let first: Value = detailed(&active["cursor"])
-+        .send()
-+        .await?
-+        .error_for_status()?
-+        .json()
-+        .await?;
-+    let tools = &first["history"]["messages"];
-+    assert_eq!(tools[2]["role"], "tool_running");
-+    assert_eq!(
-+        tools[2]["tool"]["input"],
-+        json!({"intent":"Read the report"})
-+    );
-+    assert_eq!(tools[3], messages[3]); // The second JSON object is incomplete.
-+    assert!(!first.to_string().contains("private"));
-+    f.finish.notify_one();
-+    started().await?;
-+    // Only the intent changed. The legacy cursor remains valid.
-+    let same: Value = read().send().await?.error_for_status()?.json().await?;
-+    assert!(same.get("history").is_none());
-+    let preparing: Value = detailed(&first["cursor"])
-+        .send()
-+        .await?
-+        .error_for_status()?
-+        .json()
-+        .await?;
-+    let cards = &preparing["history"]["messages"];
-+    assert_eq!(cards[2], tools[2]);
-+    assert_eq!(cards[3]["role"], "tool_start");
-+    assert_eq!(cards[3]["tool"]["input"], json!({"intent":"Run the tests"}));
-+    assert!(!preparing.to_string().contains("private"));
-+    let hit: Value = detailed(&preparing["cursor"])
-+        .send()
-+        .await?
-+        .error_for_status()?
-+        .json()
-+        .await?;
-+    assert!(hit.get("history").is_none());
-     f.finish.notify_one();
-     started().await?;
-     let next: Value =
-```
-
-**File**: `crates/jcode-serverless/src/gateway/continuity/tests/phone_owner.rs` (modified, +15/-0)
-```diff
-@@ -154,6 +154,21 @@ async fn check_from_new_gateway(root: PathBuf) -> Result<()> {
-     assert_eq!(rows[2]["role"], "tool_running");
-     assert_eq!(rows[2]["tool"], json!({"id":"check", "name":"read"}));
-     assert!(!observed.to_string().contains("private"));
-+    let detailed: Value = client
-+        .get(format!("{session}/continuity"))
-+        .header(GRANT_HEADER, grant.expose())
-+        .header(VIEW, "mobile")
-+        .header("x-jcode-phone-tool-intents", "1")
-+        .send()
-+        .await?
-+        .error_for_status()?
-+        .json()
-+        .await?;
-+    assert_eq!(
-+        detailed["history"]["messages"][2]["tool"]["input"],
-+        json!({"intent":"Check the map"})
-+    );
-+    assert!(!detailed.to_string().contains("private"));
-     let same: Value = client
-         .get(format!("{session}/continuity"))
-         .header(GRANT_HEADER, grant.expose())
-```
-
-**File**: `crates/jcode-serverless/src/gateway/session_usage.rs` (modified, +1/-1)
-```diff
-@@ -122,7 +122,7 @@ fn record_name(tenant: &str, session: &str) -> String {
- }
- 
- /// UTF-8 byte cap. Never split a scalar or emit leading/trailing separators.
--fn preview(input: &str, max: usize) -> Option<String> {
-+pub(super) fn preview(input: &str, max: usize) -> Option<String> {
-     use unicode_general_category::{GeneralCategory, get_general_category};
-     let mut out = String::new();
-     let mut separator = false;
-```
-
-**File**: `docs/SERVERLESS.md` (modified, +11/-4)
-```diff
-@@ -79,10 +79,17 @@ The authenticated mobile `/continuity` history includes the active reply in
- stream order. Consecutive text deltas share a row. Each tool keeps one row at
- its first appearance, even if several calls finish out of order. The roles
- `tool_start`, `tool_running`, `tool` and `tool_failed` mean preparing, executing,
--succeeded and failed. Only the tool name and call ID are included during the
--turn, not arguments, output or private reasoning. A status change invalidates
--the history cursor even without new text. Replace the displayed snapshot on a
--changed read, including on commit. These rows are never execution receipts.
-+succeeded and failed. By default these rows contain only the tool name and call ID.
-+On a mobile continuity GET, `X-Jcode-Phone-Tool-Intents: 1` also requests the
-+stated purpose of each call. Only a complete, keyed JSON object can supply a
-+top-level string `intent`. The gateway sends a fresh `tool.input` object with
-+just that single-line, redacted field (up to 200 characters plus an ellipsis).
-+It never forwards the command, other arguments, output or private reasoning.
-+An intent-bearing success uses `tool_succeeded`, not the result-bearing `tool`
-+role. Missing or invalid descriptions keep the original name-only shape.
-+Status and visible intent changes invalidate the history cursor even without
-+new assistant text. Replace the displayed snapshot on a changed read, including
-+on commit. These rows are never execution receipts.
- After a rolling switch the new gateway can make one private, passive progress
- read from the pinned lease holder. It applies the same display filter locally.
- The separate phone progress endpoint still returns only injection receipts.
+             if (wchan == "n_tty_read"
+                 || wchan == "wait_woken"
+                 || wchan == "pipe_read"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3220** (closed): fix: the runtime dir never follows TMPDIR (@timorunge)
 - **PR #3213** (closed): Drop non-existent DeepSeek medium effort tier (@developergokselglobal)
 - **PR #2831** (closed): fix(command-risk): treat globs under protected paths as catastrophic (@mpfaffenberger)
 - **PR #2786** (closed): Retry a concurrent hosted leaf create and sort enumerated session ids (@alecuba16)
 - **PR #2775** (closed): fix: honor effort config for openai-compatible models from config (@alecuba16)
 - **PR #2759** (closed): fix: wait for the composer prompt in cloud acceptance readiness (@alecuba16)
-- **PR #2723** (closed): feat(tui): open /btw in a small side window like Claude Code (@benm-stm)
 
 ---
 
@@ -2129,35 +1610,51 @@ Bind complete argument fragments to the opened call ID. Only project a bounded, 
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Show result sizes and confirmed changes in mobile continuity, retaining failed o
+## X. Refuse a gateway overlap when host memory or swap headroom is unsafe
 
 **RULE**:
-When implementing operations in `crates/jcode-serverless/src/gateway.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 1jehuang/jcode. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `scripts/serverless/jcode-serverless-roll`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 1jehuang/jcode. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d9f6ed35`: Show result sizes and confirmed changes in mobile continuity, retaining failed outcomes on reload. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `578f5a1c`: Refuse a gateway overlap when host memory or swap headroom is unsafe. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/jcode-serverless/src/gateway.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/serverless/jcode-serverless-roll`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                    "x-jcode-phone-local"
-                        | "x-jcode-phone-tool-intents"
-                        | "x-jcode-phone-tool-metrics"
-    if (viewer.tool_intents || viewer.tool_metrics)
+def require_headroom():
+    # A generation can grow to 500-600 MiB while its predecessors still own
+    # turns. A healthy idle candidate alone does not show that the overlap is
+    # sustainable. Never reclaim a live executor to make room for a release.
+    info = {}
+    for row in (PROC / 'meminfo').read_text().splitlines():
+        key, _, value = row.partition(':')
+        if key in ('MemAvailable', 'SwapFree'):
+            parts = value.split()
+            require(len(parts) == 2 and parts[1] == 'kB' and parts[0].isdigit(),
+                    'unknown host memory counters')
+            info[key] = int(parts[0]) // 1024
+    ram, swap = info.get('MemAvailable', -1), info.get('SwapFree', -1)
+    require(ram >= 768 and swap >= 0 and ram + swap >= 1536,
+            f'insufficient rollout headroom ({ram} MiB available, {swap} MiB free swap); '
+            'let previous generations drain')
+    rows = (PROC / 'pressure/memory').read_text().splitlines()
+    full = next((row for row in rows if row.startswith('full ')), '')
+    samples = dict(pair.split('=', 1) for pair in full.split()[1:])
+    require(all(0 <= float(samples.get(k, '-1')) <= 0.5 for k in ('avg10', 'avg60')),
+           
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                    "x-jcode-phone-local" | "x-jcode-phone-tool-intents"
-    if viewer.tool_intents
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d9f6ed35` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `578f5a1c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
