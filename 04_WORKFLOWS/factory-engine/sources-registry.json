@@ -55,30 +55,29 @@
     "lastVerified": "2026-12-27T23:32:39.073Z"
   },
   "bitterbot-ai-bitterbot-desktop": {
-    "name": "bitterbot-desktop",
+    "name": "Bitterbot-AI/bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-28T20:17:41.782Z",
-    "lastVerified": "2026-12-28T20:17:41.782Z",
+    "lastChecked": "2026-12-28T21:16:30.209Z",
+    "lastVerified": "2026-12-28T21:16:30.209Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-    "contentHash": "d02376f54d7fdac8a23c50ab66c4fd7544c797415355a9c845815bf1703fad7f",
+    "contentHash": "c4b103c4deb7b2c9013715955a3453069c1b1932acb39fa89e4140f0e54e82f0",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "1bb2d7a9"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-28T21:01:21.366Z",
-    "lastVerified": "2026-12-28T21:01:21.366Z",
+    "lastChecked": "2026-12-28T21:16:35.524Z",
+    "lastVerified": "2026-12-28T21:16:35.524Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -828,8 +827,8 @@
     "officialUrl": "https://github.com/rustls/rustls",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T11:44:38.437Z",
-    "lastVerified": "2026-12-28T11:44:38.437Z",
+    "lastChecked": "2026-12-28T21:16:20.688Z",
+    "lastVerified": "2026-12-28T21:16:20.688Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustls-rustls",
@@ -2400,11 +2399,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "zeronsh-zeron": {
-    "name": "zeron",
+    "name": "zeronsh/zeron",
     "officialUrl": "https://github.com/zeronsh/zeron",
-    "lastChecked": "2026-12-26T20:08:40.177Z",
-    "revisionIdentifier": "1b961e63",
-    "lastVerified": "2026-12-26T20:08:40.177Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-28T21:16:14.174Z",
+    "lastVerified": "2026-12-28T21:16:14.174Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-zeronsh-zeron",
+    "contentHash": "f7a428ddd406414e395dc3463f041d80b5ff286e1f2f8ea978b7c63ce49e0d1c",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 1,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-deepseek-ai-deepseek-v4.1-flash": {
     "name": "deepseek-ai/DeepSeek-V4.1-Flash",
@@ -4354,9 +4363,9 @@
   "amrdeveloper-gql": {
     "name": "GQL",
     "officialUrl": "https://github.com/AmrDeveloper/GQL",
-    "lastChecked": "2026-12-27T05:04:48.114Z",
+    "lastChecked": "2026-12-28T21:16:23.652Z",
     "revisionIdentifier": "3a76cfee",
-    "lastVerified": "2026-12-27T05:04:48.114Z"
+    "lastVerified": "2026-12-28T21:16:23.652Z"
   },
   "grpc-grpc-rust": {
     "name": "grpc/grpc-rust",
@@ -5015,11 +5024,21 @@
     "lastVerified": "2026-12-27T08:20:15.753Z"
   },
   "goss-org-goss": {
-    "name": "goss",
+    "name": "goss-org/goss",
     "officialUrl": "https://github.com/goss-org/goss",
-    "lastChecked": "2026-12-27T08:20:18.244Z",
-    "revisionIdentifier": "03024d2b",
-    "lastVerified": "2026-12-27T08:20:18.244Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-28T21:16:22.107Z",
+    "lastVerified": "2026-12-28T21:16:22.107Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-goss-org-goss",
+    "contentHash": "17e6a7f35180a8b4900683bea0bb86dc773c8d389b9c79c9aa81576cfb65ee78",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "apple-foundationdb": {
     "name": "foundationdb",
@@ -9128,5 +9147,29 @@
     "lastChecked": "2026-12-28T21:00:59.571Z",
     "revisionIdentifier": "c637ad7d",
     "lastVerified": "2026-12-28T21:00:59.571Z"
+  },
+  "adobe-structured-data-validator": {
+    "name": "structured-data-validator",
+    "officialUrl": "https://github.com/adobe/structured-data-validator",
+    "lastChecked": "2026-12-28T21:16:13.146Z",
+    "revisionIdentifier": "6918b526",
+    "lastVerified": "2026-12-28T21:16:13.146Z"
+  },
+  "rainbow-me-rainbow": {
+    "name": "rainbow-me/rainbow",
+    "officialUrl": "https://github.com/rainbow-me/rainbow",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-28T21:16:20.142Z",
+    "lastVerified": "2026-12-28T21:16:20.142Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-rainbow-me-rainbow",
+    "contentHash": "ffbc30fdc4b7961b9b5b1b10cda9322ce1cbcfde7ded76a97a9e2874d44f20be",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

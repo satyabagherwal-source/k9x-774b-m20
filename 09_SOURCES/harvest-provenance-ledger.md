@@ -22468,3 +22468,7 @@ Every entry in this ledger must capture:
 | `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `64e49df3` | Multi-dimensional audit evidence | 2026-12-28T20:45:14.480Z |
 | `learn-github-kuddev-pebrel` | `https://github.com/Kuddev/pebrel` | `29104fd8` | Multi-dimensional audit evidence | 2026-12-28T21:01:01.482Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `95859652` | Multi-dimensional audit evidence | 2026-12-28T21:01:16.464Z |
+| `learn-github-zeronsh-zeron` | `https://github.com/zeronsh/zeron` | `77a11caf` | Multi-dimensional audit evidence | 2026-12-28T21:16:16.154Z |
+| `learn-github-rainbow-me-rainbow` | `https://github.com/rainbow-me/rainbow` | `312b3d2c` | Multi-dimensional audit evidence | 2026-12-28T21:16:21.865Z |
+| `learn-github-goss-org-goss` | `https://github.com/goss-org/goss` | `db80ceb9` | Multi-dimensional audit evidence | 2026-12-28T21:16:24.046Z |
+| `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `254da61b` | Multi-dimensional audit evidence | 2026-12-28T21:16:31.456Z |

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-28T21:01:30.647Z",
+  "last_updated": "2026-12-28T21:16:41.850Z",
   "total_verified_learnings": 9434,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42079,
+  "total_items": 42088,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -222926,8 +222926,8 @@
       "slug": "bitterbot-ai-bitterbot-desktop",
       "platform": "github",
       "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-      "source_version": "c55232c6",
-      "content_hash": "312af47fafcecd814e77f61648e37e91de5d389a6f6f1696c6654fbfb4f72329",
+      "source_version": "254da61b",
+      "content_hash": "c4b103c4deb7b2c9013715955a3453069c1b1932acb39fa89e4140f0e54e82f0",
       "dossier_path": "07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
       "promoted_rules": [
@@ -223088,7 +223088,7 @@
         },
         {
           "number": "EXISTING",
-          "title": "bump the native group across 1 directory with 3 updates",
+          "title": "bump libc",
           "status": "ALREADY_PRESENT_VERIFIED"
         },
         {
@@ -223132,7 +223132,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T17:42:48.191Z",
+      "verified_at": "2026-12-28T21:16:31.008Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223186,10 +223186,10 @@
       "relative_path": "08_VERIFICATION/bitterbot-ai-bitterbot-desktop-verification-protocol-empirical-defect-shield-for.md",
       "title": "Verification Protocol: Empirical Defect Shield for Bitterbot-AI/bitterbot-desktop",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "source_version": "1bb2d7a9",
-      "content_hash": "18de8759f30fa2d895f2ef40be3839c6aa50b34c64fa15feb928df7c10182d71",
+      "source_version": "254da61b",
+      "content_hash": "771ab326631bf876dc3fcd7d89f20e1e4e055acd7b604a0b3ac3506510c36e86",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T04:00:09.739Z"
+      "persisted_at": "2026-12-28T21:16:32.612Z"
     },
     "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants",
@@ -256832,10 +256832,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "source_version": "1bb2d7a9",
-      "content_hash": "e4cb5124cb45650219d2ed92992fb1075501920b4041140612c4a7728d0ee0e0",
+      "source_version": "254da61b",
+      "content_hash": "da3dc75dd238de693cf596717080333a58a620701cc69fccfdb9825a412d7594",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T04:00:09.284Z"
+      "persisted_at": "2026-12-28T21:16:32.213Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -262200,8 +262200,8 @@
       "slug": "zeronsh-zeron",
       "platform": "github",
       "source_url": "https://github.com/zeronsh/zeron",
-      "source_version": "1b961e63",
-      "content_hash": "5049f28cce293bacde7ebee3b7920d1caaf8159593f20d616365c23df5fb2a89",
+      "source_version": "77a11caf",
+      "content_hash": "f7a428ddd406414e395dc3463f041d80b5ff286e1f2f8ea978b7c63ce49e0d1c",
       "dossier_path": "07_PROJECT_LEARNING/zeronsh-zeron-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zeronsh-zeron-learnings.md",
       "promoted_rules": [
@@ -262334,6 +262334,11 @@
           "number": 15583,
           "title": "a glyph batch holds its fonts until it's drawn, no freed CTFont crash on ma",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16320,
+          "title": "add projects through the device that owns the folder",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -262341,7 +262346,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T07:11:05.407Z",
+      "verified_at": "2026-12-28T21:16:15.604Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -262395,10 +262400,10 @@
       "relative_path": "08_VERIFICATION/zeronsh-zeron-verification-protocol-empirical-defect-shield-for-zeronsh-zeron.md",
       "title": "Verification Protocol: Empirical Defect Shield for zeronsh/zeron",
       "repository": "zeronsh/zeron",
-      "source_version": "1b961e63",
-      "content_hash": "fa0772d4fd3caeb3dfd9557a8178efe7bb9e9278ae54adbbac1ad4ad17d98a2f",
+      "source_version": "77a11caf",
+      "content_hash": "a8410fb050741966bc9a364de0e70887ab03657d21ef70097d3efa9dd2496d2d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T07:11:07.309Z"
+      "persisted_at": "2026-12-28T21:16:17.362Z"
     },
     "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf": {
       "learning_id": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf",
@@ -262566,9 +262571,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zeronsh-zeron-learnings",
       "repository": "zeronsh-zeron-learnings",
       "source_version": "HEAD",
-      "content_hash": "1099b2a8c4e4e622cc5f039418a0c286c4e12c80dcf7bef545e5c49779585cea",
+      "content_hash": "f052c338751b0add3c163c2857d36c49aab75f0eda1a3e67269299c420bf6409",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T07:11:18.054Z"
+      "persisted_at": "2026-12-28T21:16:37.184Z"
     },
     "candidate_directive-chat-template-mutation-via-gguf-metadata-partitioning": {
       "item_id": "candidate_directive-chat-template-mutation-via-gguf-metadata-partitioning",
@@ -274822,8 +274827,8 @@
       "slug": "rainbow-me-rainbow",
       "platform": "github",
       "source_url": "https://github.com/rainbow-me/rainbow",
-      "source_version": "15d81a07",
-      "content_hash": "3212894deeb61b4aff5963fa4e9b2fdb53a0d2605515990919d1b635c110b85c",
+      "source_version": "312b3d2c",
+      "content_hash": "ffbc30fdc4b7961b9b5b1b10cda9322ce1cbcfde7ded76a97a9e2874d44f20be",
       "dossier_path": "07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md",
       "promoted_rules": [
@@ -274881,6 +274886,11 @@
           "number": 15965,
           "title": "normalize token IDs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16321,
+          "title": "sync .notEnabled accessibility trait on RainbowPayButton",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -274888,7 +274898,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T21:38:58.914Z",
+      "verified_at": "2026-12-28T21:16:21.415Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -274930,10 +274940,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rainbow-me-rainbow-architecture-intelligence-rainbow-me-rainbow-core-invariants.md",
       "title": "Architecture Intelligence: rainbow-me/rainbow Core Invariants",
       "repository": "rainbow-me/rainbow",
-      "source_version": "15d81a07",
-      "content_hash": "a508193a892b988d95e4b355aa3676ca9e3d89bed5ce037bd4b52a202c69d3f8",
+      "source_version": "312b3d2c",
+      "content_hash": "ddc74daf1ccb75927d937298d7c09abddd925a470f2004465942b32efe6cb996",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T21:39:00.409Z"
+      "persisted_at": "2026-12-28T21:16:22.649Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rainbow-me-rainbow": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rainbow-me-rainbow",
@@ -274967,9 +274977,9 @@
       "title": "Architecture Intelligence: rainbow-me-rainbow-learnings Core Invariants",
       "repository": "rainbow-me-rainbow-learnings",
       "source_version": "HEAD",
-      "content_hash": "3c8a1699a226e005c89238d7e810d1e44d975d20156dd9a3afab5f63d3bd8d1c",
+      "content_hash": "c5f29373a5eb8c7132655a5a73972e74ed50fb05015d51efb8570bb1ce977cfe",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T21:39:08.960Z"
+      "persisted_at": "2026-12-28T21:16:39.179Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rainbow-me-rainbow-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rainbow-me-rainbow-learnings",
@@ -274979,9 +274989,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rainbow-me-rainbow-learnings",
       "repository": "rainbow-me-rainbow-learnings",
       "source_version": "HEAD",
-      "content_hash": "00df900194d27d722b03efee6be47d6d5e407aaed9d1af882634ef01a1afa368",
+      "content_hash": "17c928b37f9d4e90cb9a2cef0bbedd4e8268d76d2c006fb3795a37f2e07af760",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T21:39:09.400Z"
+      "persisted_at": "2026-12-28T21:16:39.546Z"
     },
     "rule-8678": {
       "learning_id": "rule-8678",
@@ -288291,10 +288301,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zeronsh-zeron-technical-construction-intelligence-zeronsh-zeron-core-invariants.md",
       "title": "Technical Construction Intelligence: zeronsh/zeron Core Invariants",
       "repository": "zeronsh/zeron",
-      "source_version": "a9a9e969",
-      "content_hash": "9e42fa39487ff5b3acaa4300af1c4700cabac145357efe8716181fb8a197087d",
+      "source_version": "77a11caf",
+      "content_hash": "f3a31052b874108271ef2017d182b9b02e54d2c213b60be1d8555f04d402ef8d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T15:03:11.644Z"
+      "persisted_at": "2026-12-28T21:16:16.959Z"
     },
     "rule-8821": {
       "learning_id": "rule-8821",
@@ -288407,9 +288417,9 @@
       "title": "Technical Construction Intelligence: zeronsh-zeron-learnings Core Invariants",
       "repository": "zeronsh-zeron-learnings",
       "source_version": "HEAD",
-      "content_hash": "ab1df61f6d2dedb328fab2ebee83add71afb0af040f311225cf4f935b6318e6c",
+      "content_hash": "525822277b75a31dc636482589402858b235d1e97aa6f2c6108a2bb3978812c8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T15:04:17.280Z"
+      "persisted_at": "2026-12-28T21:16:36.811Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensor": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensor",
@@ -407521,8 +407531,8 @@
       "slug": "goss-org-goss",
       "platform": "github",
       "source_url": "https://github.com/goss-org/goss",
-      "source_version": "03024d2b",
-      "content_hash": "9f7aba3f6906646c885bd0694e73aded088c1d6cbf754ccc4663fd3c15a2fdb5",
+      "source_version": "db80ceb9",
+      "content_hash": "17e6a7f35180a8b4900683bea0bb86dc773c8d389b9c79c9aa81576cfb65ee78",
       "dossier_path": "07_PROJECT_LEARNING/goss-org-goss-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/goss-org-goss-learnings.md",
       "promoted_rules": [
@@ -407550,6 +407560,11 @@
           "number": 15169,
           "title": "build(deps): bump github/codeql-action from 4.39.6 to 4.39.7",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16322,
+          "title": "build(deps): bump zensical from 0.1.6 to 0.1.7 in /docs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -407557,7 +407572,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T20:35:36.258Z",
+      "verified_at": "2026-12-28T21:16:23.528Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -407599,10 +407614,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-goss-org-goss-architecture-intelligence-goss-org-goss-core-invariants.md",
       "title": "Architecture Intelligence: goss-org/goss Core Invariants",
       "repository": "goss-org/goss",
-      "source_version": "03024d2b",
-      "content_hash": "c29050c6f5141a652f51ca35fd5c09bd068b6867475ffa555c2a23ef7a57cab1",
+      "source_version": "db80ceb9",
+      "content_hash": "c4c08cc24c9f1b1b82e5a796f31dbcf2b7f09be2b7ffee96d265b32b7680650d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T20:35:37.715Z"
+      "persisted_at": "2026-12-28T21:16:24.831Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-goss-org-goss": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-goss-org-goss",
@@ -407611,10 +407626,10 @@
       "relative_path": "08_VERIFICATION/goss-org-goss-verification-protocol-empirical-defect-shield-for-goss-org-goss.md",
       "title": "Verification Protocol: Empirical Defect Shield for goss-org/goss",
       "repository": "goss-org/goss",
-      "source_version": "03024d2b",
-      "content_hash": "9bcce9d7c2fc5e6ba1829ce79166f28de58e3e05d78d9917bd011961d3ec9012",
+      "source_version": "db80ceb9",
+      "content_hash": "60d5065b7e9213c5638b74573d544cffa06f354786b58c9dd564edb1c12956f6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T20:35:38.318Z"
+      "persisted_at": "2026-12-28T21:16:25.219Z"
     },
     "rule-11385": {
       "learning_id": "rule-11385",
@@ -407662,9 +407677,9 @@
       "title": "Architecture Intelligence: goss-org-goss-learnings Core Invariants",
       "repository": "goss-org-goss-learnings",
       "source_version": "HEAD",
-      "content_hash": "6640dcc7229ab8dc3c5c0edfd81eb771feccab39a23127dfe9887532ca588907",
+      "content_hash": "6e3be97d4dcee78d234eafa2fe0c45308d0eab153ea16a9aa9d67d490a5ddcef",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T20:35:47.956Z"
+      "persisted_at": "2026-12-28T21:16:41.467Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-goss-org-goss-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-goss-org-goss-learnings",
@@ -407674,9 +407689,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for goss-org-goss-learnings",
       "repository": "goss-org-goss-learnings",
       "source_version": "HEAD",
-      "content_hash": "5dcac5b8f78bdd154cf88de1aa34d6a75df58c4b6352c7561d9dda612f94a034",
+      "content_hash": "ea1f67087e21f2f928c98df0454215fe363c41030a7d80c6f749fee2d8cbaf3c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T20:35:48.352Z"
+      "persisted_at": "2026-12-28T21:16:41.850Z"
     },
     "rule-11386": {
       "learning_id": "rule-11386",
@@ -593239,6 +593254,120 @@
       "content_hash": "58ea27188401e459056507a06ffc8700ac026764d545ed778a81ab53f848fdf0",
       "domain_letter": "G",
       "persisted_at": "2026-12-28T21:01:22.916Z"
+    },
+    "rule-16320": {
+      "learning_id": "rule-16320",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16320,
+      "title": "add projects through the device that owns the folder",
+      "source_url": "https://github.com/zeronsh/zeron",
+      "source_version": "77a11caf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T21:16:15.604Z"
+    },
+    "candidate_directive-add-projects-through-the-device-that-owns-the-folder": {
+      "item_id": "candidate_directive-add-projects-through-the-device-that-owns-the-folder",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1LI7-add-projects-through-the-device-that-owns-the-folder.md",
+      "title": "add projects through the device that owns the folder",
+      "repository": "zeronsh/zeron",
+      "source_version": "77a11caf",
+      "content_hash": "424526d6a3f6f66d41314c90fb5a1ed0825a2b24dfd78512ff92cf9e1e954f92",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T21:16:16.544Z"
+    },
+    "rule-16321": {
+      "learning_id": "rule-16321",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16321,
+      "title": "sync .notEnabled accessibility trait on RainbowPayButton",
+      "source_url": "https://github.com/rainbow-me/rainbow",
+      "source_version": "312b3d2c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T21:16:21.415Z"
+    },
+    "candidate_directive-sync-notenabled-accessibility-trait-on-rainbowpaybutton": {
+      "item_id": "candidate_directive-sync-notenabled-accessibility-trait-on-rainbowpaybutton",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1PX7-sync-notenabled-accessibility-trait-on-rainbowpaybutton.md",
+      "title": "sync .notEnabled accessibility trait on RainbowPayButton",
+      "repository": "rainbow-me/rainbow",
+      "source_version": "312b3d2c",
+      "content_hash": "2a1960be1189ccdd0b4418bd6926e45d3e8653656dea29da90ddf429ea924e9a",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-28T21:16:22.268Z"
+    },
+    "rule-16322": {
+      "learning_id": "rule-16322",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16322,
+      "title": "build(deps): bump zensical from 0.1.6 to 0.1.7 in /docs",
+      "source_url": "https://github.com/goss-org/goss",
+      "source_version": "db80ceb9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T21:16:23.528Z"
+    },
+    "candidate_directive-build-deps-bump-zensical-from-0-1-6-to-0-1-7-in-docs": {
+      "item_id": "candidate_directive-build-deps-bump-zensical-from-0-1-6-to-0-1-7-in-docs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-24GN-build-deps-bump-zensical-from-0-1-6-to-0-1-7-in-docs.md",
+      "title": "build(deps): bump zensical from 0.1.6 to 0.1.7 in /docs",
+      "repository": "goss-org-goss-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0a04165f64640ef4654d7245bd2565d78c24394f734ff7db2f6658a90619a4fa",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-28T21:16:41.111Z"
+    },
+    "candidate_directive-bump-libc": {
+      "item_id": "candidate_directive-bump-libc",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1XBT-bump-libc.md",
+      "title": "bump libc",
+      "repository": "Bitterbot-AI/bitterbot-desktop",
+      "source_version": "254da61b",
+      "content_hash": "5f7f99522554aa6f0985e839c749f273b88ab39d652c48748c0502d9ee4c28ee",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-28T21:16:31.867Z"
+    },
+    "candidate_directive-app-add-projects-through-the-device-that-owns-the-folder": {
+      "item_id": "candidate_directive-app-add-projects-through-the-device-that-owns-the-folder",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-20T2-app-add-projects-through-the-device-that-owns-the-folder.md",
+      "title": "App: add projects through the device that owns the folder",
+      "repository": "zeronsh-zeron-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4488f668d09837b6d3684a7010a5017fa20669b4a96d20d0a2f95ed9bf68af3d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T21:16:36.375Z"
+    },
+    "candidate_directive-cash-sync-notenabled-accessibility-trait-on-rainbowpaybutton": {
+      "item_id": "candidate_directive-cash-sync-notenabled-accessibility-trait-on-rainbowpaybutton",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-22OI-cash-sync-notenabled-accessibility-trait-on-rainbowpaybutton.md",
+      "title": "cash): sync .notEnabled accessibility trait on RainbowPayButton",
+      "repository": "rainbow-me-rainbow-learnings",
+      "source_version": "HEAD",
+      "content_hash": "78c1003e7f2195dc5291842562514856c9424612db4595022e01b5e35b553002",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-28T21:16:38.803Z"
     }
   },
   "ai-builder-brain": {

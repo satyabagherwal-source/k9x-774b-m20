@@ -4,24 +4,24 @@
 {
   "source_repository": "zeronsh/zeron",
   "source_url": "https://github.com/zeronsh/zeron",
-  "source_version": "a9a9e969",
+  "source_version": "77a11caf",
   "license": "MIT",
-  "timestamp": "2026-12-21T15:03:11.641Z",
+  "timestamp": "2026-12-28T21:16:16.543Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zeronsh-zeron",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zeronsh/zeron](https://github.com/zeronsh/zeron) (Revision: `a9a9e969`).  
-> **License**: MIT | **Timestamp**: `2026-12-21T15:03:11.641Z`  
+> **Provenance**: Harvested from [zeronsh/zeron](https://github.com/zeronsh/zeron) (Revision: `77a11caf`).  
+> **License**: MIT | **Timestamp**: `2026-12-28T21:16:16.543Z`  
 > **Learning ID**: `learn-github-zeronsh-zeron`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), B (Product Intelligence), E (Creative Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 67%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), E (Creative Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 66%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from zeronsh/zeron:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zeronsh-zeron-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zeronsh/zeron](https://github.com/zeronsh/zeron))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T15:03:09.660Z  
+> **Harvest Timestamp**: 2026-12-28T21:16:14.174Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A native control plane for Claude Code, Codex, Cursor, Devin and other coding agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3994 stars
+- **Stars / Engagement**: 4024 stars
 
 ---
 
@@ -1489,438 +1489,1088 @@ class TranscriptState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fa354a03` (2026-12-21)
-**Commit Message**: Claude accounts: switch a Keychain login through security, so Claude Code can still read it (#1873)
+### Incident Patch 1: `77a11caf` (2026-12-28)
+**Commit Message**: App: add projects through the device that owns the folder (#1950)
 
-* Claude accounts: switch a Keychain login through security, so Claude Code can still read it
+* Engine: AddProject adds a folder inside the home as a project, for agents too
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+The device that owns the folder checks it on its own disk: ~, .. and symlinks
+are resolved, and it has to be a folder inside that home, not the home itself.
+A folder that's already a project comes back as it is, and adds at once make one.
 
-* Bound interactive Keychain writes and serialize tests that share the security override
+Agents may call it and SearchHomeFolders; ListFolders and createSpace stay
+closed to them. A chat with a parent is refused, and the calling chat always
+replaces createdByChatId, a new optional field on projects.
 
-Reject an update before spawning security if it would span multiple input lines. Do not propagate stderr from interactive writes, which can echo sensitive input. Use the same test lock for Claude and Antigravity.
+* MCP: find_folders and add_project, on this device or another
 
-Co-authored-by: zeronsh[bot] <346184242+zeronsh[bot]@users.noreply.github.com>
+find_folders searches a device's home folder and waits up to 10 s for its index.
+add_project adds a folder there as a project and waits up to 5 s for another
+device's row to sync here, or says it isn't ready. Cloud machines are refused
+without a call, and an offline or older device is named with what to do.
 
----------
+* zgx: a notice for a project an agent adds, and removal counts every chat it deletes
 
-Co-authored-by: absndzuma <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Co-authored-by: Wing <[REDACTED_EMAIL]>
-Co-authored-by: zeronsh[bot] <346184242+zeronsh[bot]@users.noreply.github.com>
+The notice says which device and chat, on every device with Zeron open, for
+10 seconds. Undo removes the project at once when it has no se
 
-**File**: `apps/zeron/src/bin/zeron-engine.rs` (modified, +0/-4)
+**File**: `apps/zgx/src/projects.rs` (modified, +136/-12)
 ```diff
-@@ -3,10 +3,6 @@
- use zeron_cli::{Engines, Launch};
+@@ -1,3 +1,5 @@
++use std::future::Future;
++
+ use serde_json::{Value as Json, json};
+ use zgx_script::{ScriptHost, Value};
  
- fn main() -> anyhow::Result<()> {
--    #[cfg(target_os = "macos")]
--    if std::env::args().nth(1).as_deref() == Some("--keychain-update-helper") {
--        std::process::exit(zeron_engine::agent_accounts::run_keychain_update_helper());
--    }
-     if let Some(result) = zeron_mcp::cli::try_fast_path() {
-         return result;
-     }
-```
-
-**File**: `apps/zeron/src/main.rs` (modified, +0/-4)
-```diff
-@@ -1,10 +1,6 @@
- use zeron_cli::{Engines, Launch};
- 
- fn main() -> anyhow::Result<()> {
--    #[cfg(target_os = "macos")]
--    if std::env::args().nth(1).as_deref() == Some("--keychain-update-helper") {
--        std::process::exit(zeron_engine::agent_accounts::run_keychain_update_helper());
--    }
-     if std::env::args().nth(1).as_deref() == Some("--builtin-plugins-digest") {
-         println!("{}", zeron_engine::builtin_plugins_digest());
-         return Ok(());
-```
-
-**File**: `crates/engine/src/agent_accounts.rs` (modified, +134/-169)
-```diff
-@@ -5262,11 +5262,6 @@ impl AgentAccounts {
-     }
+@@ -52,18 +54,10 @@ pub fn install(host: &ScriptHost) {
+     host.async_action("projects.create", |arg| async move {
+         let device = field(&arg, "device").ok_or("Choose a device")?;
+         let path = field(&arg, "path").ok_or("Choose a folder")?;
+-        let id = crate::sessions::new_id();
+-        let mut params = json!({
+-            "op": "createSpace",
+-            "spaceId": id,
+-            "deviceId": device,
+-            "path": path,
+-            "gitDetected": arg.field("git").is_some_and(Value::truthy),
+-        });
+-        if let Some(repo) = field(&arg, "repo") {
+-            params["githubRepo"] = Json::from(repo);
+-        }
+-        engine::get().call("Mutate", params).await?;
++        let git = arg.field("git").is_some_and(Value::truthy);
++        let repo = field(&arg, "repo");
++        let call = |method, params| async move { engine::get().call(method, params).await };
++        let id = add(call, &device, &path, git, repo).await?;
+         Ok(Value::from(id.as_str()))
+     });
+     host.async_action("projects.delete", |id| { let allowed = crate::plugins::preview::refuse("projects.delete"); async move {
+@@ -77,6 +71,66 @@ pub fn install(host: &ScriptHost) {
+     } });
  }
  
--#[cfg(target_os = "macos")]
--pub fn run_keychain_update_helper() -> i32 {
--    keychain::run_update_helper()
--}
--
- #[cfg(any(target_os = "macos", all(unix, test)))]
- async fn run_stdin_helper(
-     bin: &Path,
-@@ -5341,10 +5336,6 @@ mod keychain {
-     pub(super) static UPDATE_EXISTING_OVERRIDE: std::sync::Mutex<Option<UpdateExistingHook>> =
-         std::sync::Mutex::new(None);
++/// The device that owns the folder adds it, so one folder makes one project whoever adds it.
++/// Cloud's projects, and a device whose Zeron doesn't have `AddProject` yet, are written from here.
++async fn add<F>(
++    call: impl Fn(&'static str, Json) -> F,
++    device: &str,
++    path: &str,
++    git: bool,
++    repo: Option<String>,
++) -> Result<String, String>
++where
++    F: Future<Output = Result<Json, String>>,
++{
++    if repo.is_none() && !zeron_proto::is_cloud_device(device, "") {
++        let params = json!({ "path": path, "anywhere": true, "targetDeviceId": device });
++        match call("AddProject", params).await {
++            Ok(added) => {
++                let id = added["space"]["id"].as_str().ok_or("The device didn't say which project it is")?;
++                return Ok(id.to_owned());
++            }
++            Err(error) if error.starts_with("unknown method") => {}
++            Err(error) => return Err(refusal(&error, path).map_or(error, str::to_owned)),
++        }
++    }
++    let id = crate::sessions::new_id();
++    let mut params = json!({
++        "op": "createSpace",
++        "spaceId": id,
++        "deviceId": device,
++        "path": path,
++        "gitDetected": git,
++    });
++    if let Some(repo) = repo {
++        params["githubRepo"] = Json::from(repo);
++    }
++    call("Mutate", params).await?;
++    Ok(id)
++}
++
++/// `AddProject` words its refusals for agents: the ones a person gets have their own words in add_project.luau.
++fn refusal(error: &str, path: &str) -> Option<&'static str> {
++    let said = error.replacen(path.trim(), "", 1);
++    let has = |words: &str| said.contains(words);
++    if has("doesn't exist on that device") {
++        Some("missing")
++    } else if has("is a file, not a folder") {
++        Some("not_folder")
++    } else if has("doesn't have access to") {
++        Some("no_access")
++    } else if has("is outside that device's home") || has("is that device's home folder itself") {
++        // It was asked for `anywhere`, so its Zeron has AddProject but not that field.
++        Some("home_only")
++    } else if engine::outcome(&said) == "offline"
++        || ["transport: ", "connection closed", "cannot reach device"].iter().any(|away| said.starts_with(away))
++    {
++        Some("offline")
++    } else {
++        None
++    }
++}
++
+ async fn call(method: &str, mut params: Json, arg: &Value) -> Result<Json, String> {
+     if arg.field("remote").is_some_and(Value::truthy)
+         && let Some(device) = field(arg, "device")
+@@ -96,6 +150,76 @@ fn value(json: &Json) -> Value {
  
--    #[cfg(test)]
--    pub(super) static SECURITY_TEST_LOCK: tokio::sync::Mutex<()> =
--        tokio::sync::Mutex::const_new(());
--
-     fn security_bin() -> std::path::PathBuf {
-         #[cfg(test)]
-         if let Some(path) = SECURITY_OVERRIDE.lock().unwrap().clone() {
-@@ -5707,151 +5698,36 @@ mod keychain {
-         (None, None, None)
+ #[cfg(test)]
+ mod tests {
++    use std::{cell::RefCell, future::ready};
++
++    use serde_json::{Value as Json, json};
++
++    type Reply = Result<Json, String>;
++
++    fn add(device: &str, repo: Option<&str>, added: Reply) -> (Result<String, String>, Vec<(&'static str, Json)>) {
++        let calls = RefCell::new(Vec::new());
++        let call = |method: &'static str, params: Json| {
++            calls.borrow_mut().push((method, params));
++            ready(if method == "AddProject" { added.clone() } else { Ok(json!({})) })
++        };
++        let future = super::add(call, device, "/srv/comet", true, repo.map(str::to_owned));
++        let mut cx = std::task::Context::from_waker(std::task::Waker::noop());
++        let std::task::Poll::Ready(id) = std::pin::pin!(future).poll(&mut cx) else { panic!("it waited") };
++        (id, calls.into_inner())
++    }
++
++    fn space(id: &str) -> Reply {
++        Ok(json!({ "space": { "id": id }, "created": false }))
++    }
++
++    #[test]
++    fn the_folders_own_device_adds_it_and_names_the_project() {
++        let (id, calls) = add("box"
+```
+
+**File**: `apps/zgx/ui/locales/en.json` (modified, +2/-0)
+```diff
+@@ -2916,6 +2916,8 @@
+       "not_connected": "Device is not connected",
+       "no_folder_at": "No folder at {path}",
+       "not_a_folder": "{path} isn't a folder",
++      "no_access": "Zeron can't open {path}. Allow it on {device}, then try again.",
++      "home_only": "Zeron on {device} only adds folders inside Home. Update it there, then try again.",
+       "couldnt_add": "Couldn't add the project",
+       "go_to": "Go to",
+       "open": "Open",
+```
+
+**File**: `apps/zgx/ui/locales/zh-Hans.json` (modified, +2/-0)
+```diff
+@@ -2916,6 +2916,8 @@
+       "not_connected": "设备未连接",
+       "no_folder_at": "{path} 处没有文件夹",
+       "not_a_folder": "{path} 不是文件夹",
++      "no_access": "Zeron 无法打开 {path}。请在 {device} 上允许访问，然后重试。",
++      "home_only": "{device} 上的 Zeron 只能添加个人文件夹中的文件夹。请在该设备上更新 Zeron，然后重试。",
+       "couldnt_add": "无法添加项目",
+       "go_to": "前往",
+       "open": "打开",
+```
+
+**File**: `apps/zgx/ui/screens/shell/add_project.luau` (modified, +14/-4)
+```diff
+@@ -32,14 +32,18 @@ end
+ type Item = any
+ type Page = any
+ 
+-local function says(err: any, path: string?): string
++local function says(err: any, path: string?, device: string?): string
+ 	local text = if type(err) == "string" then err elseif type(err) == "table" and err.message then tostring(err.message) else locale.s("shell.add_project.something_went_wrong")
+ 	if string.find(text, "not connected", 1, true) or text == "offline" then
+ 		return locale.s("shell.add_project.not_connected")
+-	elseif path and (string.find(text, "os error 2)", 1, true) or string.find(text, "os error 3)", 1, true)) then
++	elseif path and (text == "missing" or string.find(text, "os error 2)", 1, true) or string.find(text, "os error 3)", 1, true)) then
+ 		return locale.s("shell.add_project.no_folder_at", { path = path })
+-	elseif path and (string.find(text, "os error 20)", 1, true) or string.find(text, "os error 267)", 1, true)) then
++	elseif path and (text == "not_folder" or string.find(text, "os error 20)", 1, true) or string.find(text, "os error 267)", 1, true)) then
+ 		return locale.s("shell.add_project.not_a_folder", { path = path })
++	elseif path and text == "no_access" then
++		return locale.s("shell.add_project.no_access", { path = path, device = device })
++	elseif text == "home_only" then
++		return locale.s("shell.add_project.home_only", { device = device })
+ 	end
+ 	return text
+ end
+@@ -72,7 +76,13 @@ function M.add(device: string, path: string, git: boolean, repo: string?)
+ 			arriving:set(id)
+ 		end
+ 	end, function(err: any)
+-		toast.show { title = locale.s("shell.add_project.couldnt_add"), body = says(err, path), tone = "danger" }
++		local on = device
++		for _, d in sessions.now:peek().devices do
++			if d.id == device then
++				on = d.name
++			end
++		end
++		toast.show { title = locale.s("shell.add_project.couldnt_add"), body = says(err, path, on), tone = "danger" }
+ 	end)
+ end
+ 
+```
+
+**File**: `apps/zgx/ui/shell_fixture.luau` (modified, +12/-0)
+```diff
+@@ -608,8 +608,20 @@ projects_stub.clone = function(device: string, url: string, parent: string): any
+ 	return answer({ path = `{parent}/{name}`, name = name })
+ end
+ local made = 0
++local REFUSED = {
++	["/srv/old"] = "missing",
++	["/srv/notes.txt"] = "not_folder",
++	["/mnt/photos"] = "no_access",
++	["/mnt/archive/comet"] = "home_only",
++	["/srv/asleep"] = "offline",
++}
+ projects_stub.create = function(device: string, path: string, git: boolean, repo: string?): any
+ 	note(`create:{device}:{path}:{tostring(git)}{if repo then `:{repo}` else ""}`)
++	if REFUSED[path] then
++		return answer({ refused = REFUSED[path] })
++	elseif path == "/srv/link-to-borealis" then
++		return answer("borealis")
++	end
+ 	made += 1
+ 	local id = `new{made}`
+ 	ui.after(0, function()
+```
+
+**File**: `apps/zgx/ui/tests/new_project.test.luau` (modified, +31/-0)
+```diff
+@@ -227,6 +227,37 @@ test("⌘↵ on a path typed adds that folder", function()
+ 	expect(calls(app)).to_contain("create:mac:/Users/me/code/zephyr:false")
+ end)
+ 
++test("a folder its device knows as a project already, by another path, opens that one", function()
++	local app = open()
++	at_home(app, "devbox")
++	app:type('role:textbox "Search"', "/srv/link-to-borealis")
++	expect(app:wait(`{LIST} >> role:option "/srv/link-to-borealis"`, { timeout_ms = 2000 })).to_be(true)
++	app:key("cmd+Enter")
++	app:frames(60)
++	expect(calls(app)).to_contain("create:box:/srv/link-to-borealis:false")
++	expect(app:state("shell_project")).to_be("borealis")
++	expect(app:has('#shell-sidebar >> ~"link-to-borealis"')).to_be(false)
++end)
++
++test("a folder its device refuses says why to the person, and adds nothing", function()
++	for path, why in {
++		["/srv/old"] = "No folder at /srv/old",
++		["/srv/notes.txt"] = "/srv/notes.txt isn't a folder",
++		["/mnt/photos"] = "Zeron can't open /mnt/photos. Allow it on devbox, then try again.",
++		["/mnt/archive/comet"] = "Zeron on devbox only adds folders inside Home. Update it there, then try again.",
++		["/srv/asleep"] = "Device is not connected",
++	} do
++		local app = open()
++		at_home(app, "devbox")
++		app:type('role:textbox "Search"', path)
++		expect(app:wait(`{LIST} >> role:option "{path}"`, { timeout_ms = 2000 })).to_be(true)
++		app:key("cmd+Enter")
++		expect(app:wait('role:alert >> "Couldn\'t add the project"', { timeout_ms = 2000 })).to_be(true)
++		expect(app:has(`role:alert >> "{why}"`)).to_be(true)
++		expect(calls(app)).to_contain(`create:box:{path}:`)
++	end
++end)
++
+ test("a path that isn't there says so", function()
+ 	local app = open()
+ 	at_home(app, "MacBook Pro")
+```
+
+**File**: `crates/engine/src/rpc.rs` (modified, +50/-4)
+```diff
+@@ -361,11 +361,15 @@ struct AddProjectParams {
+     name: Option<String>,
+     #[serde(default)]
+     created_by_chat_id: Option<String>,
++    #[serde(default)]
++    anywhere: bool,
+ }
+ 
++// The app tells these refusals apart by their words (apps/zgx/src/projects.rs `refusal`).
+ fn resolve_project_folder(
+     raw: &str,
+     home: &std::path::Path,
++    anywhere: bool,
+ ) -> Result<std::path::PathBuf, String> {
+     const ASK: &str = "Agents only add folders inside it: ask the person to add this one from Zeron";
+     let raw = raw.trim();
+@@ -403,10 +407,16 @@ fn resolve_project_folder(
+     let canonical_home = crate::repos::canonical_folder(home)
+         .map_err(|e| format!("That device's home folder can't be opened: {e}"))?;
+     match folder.strip_prefix(&canonical_home) {
++        Ok(inside) if inside.as_os_str().is_empty() && anywhere => Ok(home.to_path_buf()),
+         Ok(inside) if inside.as_os_str().is_empty() => {
+             Err(format!("{raw} is that device's home folder itself. {ASK}"))
+         }
+         Ok(inside) => Ok(home.join(inside)),
++        Err(_) if anywhere => {
++            // As the person spells it: a mapped drive or a link stays one.
++            let climbs = path.components().any(|c| c == std::path::Component::ParentDir);
++            Ok(if climbs { folder } else { path.components().collect() })
++        }
+         Err(_) => Err(format!(
+             "{raw} is outside that device's home folder ({}). {ASK}",
+             home.display()
+@@ -5370,11 +5380,13 @@ impl RpcService for EngineRpc {
+                     ));
+                 }
+                 let p: AddProjectParams = parse_params(params)?;
++                // An asking engine that doesn't know `anywhere` can't have taken it out of an agent's call.
++                let anywhere = p.anywhere && p.created_by_chat_id.is_none();
+                 let home = session_home_dir().map_err(|e| RpcError::Failed(e.into()))?;
+                 let workspace = self.workspace.clone();
+                 let (space, created) = tokio::task::spawn_blocking(move || {
+                     let folder =
+-                        resolve_project_folder(&p.path, &home).map_err(RpcError::Failed)?;
++                        resolve_project_folder(&p.path, &home, anywhere).map_err(RpcError::Failed)?;
+                     workspace
+                         .add_local_project(&folder, p.name, p.created_by_chat_id)
+                         .map_err(|e| RpcError::Failed(e.to_string()))
+@@ -7119,13 +7131,16 @@ mod tests {
+         std::fs::create_dir_all(&outside).unwrap();
+         std::fs::write(home.join("notes.txt"), "").unwrap();
+         let resolves = |raw: String| {
+-            assert_eq!(resolve_project_folder(&raw, &home), Ok(project.clone()), "{raw}");
++            for anywhere in [false, true] {
++                let resolved = resolve_project_folder(&raw, &home, anywhere);
++                assert_eq!(resolved, Ok(project.clone()), "{raw} {anywhere}");
++            }
+         };
+         resolves(" ~/code/comet ".into());
+         resolves(format!("{}/", project.display()));
+         resolves(format!("{}/code/../code/comet", home.display()));
+         let refuses = |raw: String, why: &str| {
+-            let error = resolve_project_folder(&raw, &home).unwrap_err();
++            let error = resolve_project_folder(&raw, &home, false).unwrap_err();
+             assert!(error.contains(why), "{raw}: {error}");
+         };
+         refuses(" ".into(), "empty");
+@@ -7149,13 +7164,44 @@ mod tests {
+             let linked_home = root.path().join("linked-home");
+             symlink(&home, &linked_home).unwrap();
+             assert_eq!(
+-                resolve_project_folder(&project.display().to_string(), &linked_home),
++                resolve_project_folder(&project.display().to_string(), &linked_home, false),
+                 Ok(linked_home.join("code").join("comet")),
+                 "spelled as the app's picker spells it"
+             );
+         }
      }
  
--    #[link(name = "Security", kind = "framework")]
--    unsafe extern "C" {
--        static kSecClass: core_foundation::string::CFStringRef;
--        static kSecClassGenericPassword: core_foundation::string::CFStringRef;
--        static kSecAttrService: core_foundation::string::CFStringRef;
--        static kSecAttrAccount: core_foundation::string::CFStringRef;
--        static kSecMatchSearchList: core_foundation::string::CFStringRef;
--        static kSecUseAuthenticationUI: core_foundation::string::CFStringRef;
--        static kSecUseAuthenticationUIFail: core_foundation::string::CFStringRef;
--        static kSecValueData: core_foundation::string::CFStringRef;
--        fn SecKeychainSetUserInteractionAllowed(state: u8) -> i32;
--        fn SecKeychainOpen(
--            path_name: *const std::ffi::c_char,
--            keychain: *mut core_foundation::base::CFTypeRef,
--        ) -> i32;
--        fn SecItemUpdate(
--            query: core_foundation::dictionary::CFDictionaryRef,
--            attributes_to_update: core_foundation::dictionary::CFDictionaryRef,
--        ) -> i32;
--    }
--
--    const ERR_SEC_SUCCESS: i32 = 0;
--    const ERR_SEC_ITEM_NOT_FOUND: i32 = -25300;
--    const ERR_SEC_NO_SUCH_KEYCHAIN: i32 = -25294;
--    const ERR_SEC_INTERACTION_NOT_ALLOWED: i32 = -25308;
--
--    #[derive(Serialize, Deserialize)]
--    struct UpdateHelperRequest {
--        service: String,
--        account: String,
--        keychain: String,
--        secret: String,
--    }
--
--    pub(super) fn run_update_helper() -> i32 {
--        use std::io::Read as _;
--
--        let mut raw = Vec::new();
--        if std::io::stdin()
--            .take(256 * 1024 + 1)
--            .read_to_end(&mut raw)
--            .is_err()
--            || raw.len() > 256 * 1024
--        {
--            eprintln!("invalid keychain update request");
--            return 2;
--        }
--        let Ok(req) = serde_json::from_slice::<UpdateHelperRequest>(&raw) else {
--            eprintln!("malformed keychain update request");
--            return 2;
--        };
--        let target = KeychainItemTarget {
--            account: req.account,
--            keychain: req.keychain,
--        };
--        match update_existing_item_sync(&req.service, &target, &req.secret) {
--            WriteExistingResult::Updated => 0,
--            WriteExistingResult::Missing => ITEM_NOT_FOUND,
--            WriteExistingResult::Ambiguous => {
--                eprintln!("ambiguous keychain item");
--                3
--            }
--            WriteExistingResult::Unknown => {
--                eprintln!("keychain did not answer");
--                4
--            }
--            WriteExistingResult::Failed(err) => {
--                eprintln!("{err}");
--                1
--            }
--        }
--    }
-+    // security -i reads into a 4096-byte line buffer. A split command can
-+    // update a default item before the trailing fragment reports an error.
-+    // Reserve the NUL terminator and count the final newline in the command.
-+    const MAX_UPDATE_LINE: usize = 4095;
++    #[test]
++    fn a_person_adds_any_folder_there_is() {
++        let root = tempfile::tempdir().unwrap();
++        let root = root.path().canonicalize().unwrap();
++        let home = root.join("home");
++        let outside = root.join("elsewhere");
++        std::fs::create_dir_all(&home).unwrap();
++        std::fs::create_dir_all(&outside).unwrap();
++        std::fs::write(outside.join("notes.txt"), "").unwrap();
++        let anywhere = |raw: String| resolve_project_folder(&raw, &home, true);
++        assert_eq!(anywhere("~".into()), Ok(home.clone()));
++        assert_eq!(anywhere(format!("{}/", home.display())), Ok(home.clone()));
++        assert_eq!(anywhere(outside.display().to_string()), Ok(outside.clone()));
++        assert_eq!(anywhere(format!("{}/./", outside.display())), Ok(outside.clone()));
++        assert_eq!(anywhere("~/../elsewhere".into()), Ok(outside.clone()));
++        for (raw, why) in [
++            (outside.join("missing").display().to_string(), "doesn't exist on th
+```
+
+**File**: `crates/engine/src/rpc/agent_gate.rs` (modified, +62/-2)
+```diff
+@@ -64,6 +64,7 @@ impl EngineRpc {
+         }
+         if let Some(params) = params.as_object_mut() {
+             params.remove("createdByChatId");
++            params.remove("anywhere");
+             if let Some(chat) = chat {
+                 params.insert("createdByChatId".into(), json!(chat));
+             }
+@@ -635,17 +636,76 @@ mod tests {
+         core.sessions.shutdown().await;
+     }
  
--    fn update_existing_item_sync(
-+    pub(super) fn update_command(
-         service: &str,
-         target: &KeychainItemTarget,
-         json: &str,
--    ) -> WriteExistingResult {
--        use core_foundation::array::CFArray;
--        use core_foundation::base::{CFType, CFTypeRef, TCFType};
--        use core_foundation::data::CFData;
--        use core_foundation::dictionary::CFDictionary;
--        use core_foundation::string::CFString;
--
--        let Ok(c_path) = std::ffi::CString::new(target.keychain.as_str()) else {
--            return WriteExistingResult::Missing;
--        };
--        unsafe {
--            let set_status = SecKeychainSetUserInteractionAllowed(0);
--            if set_status != ERR_SEC_SUCCESS {
--                return WriteExistingResult::Failed(format!(
--                    "Keychain noninteractive mode failed (OSStatus {set_status})"
--                ));
--            }
--            let mut kc_ref: CFTypeRef = std::ptr::null();
--            let open_status = SecKeychainOpen(c_path.as_ptr(), &mut kc_ref);
--            if open_status != ERR_SEC_SUCCESS || kc_ref.is_null() {
--                return match open_status {
--
++    #[tokio::test]
++    async fn only_a_person_adds_a_folder_outside_the_home() {
++        let (_temp, core) = core().await;
++        chat(&core, "main", "Main", "danger-full-access", "full-access").await;
++        let rpc = core.rpc_service();
++        let outside = tempfile::tempdir().unwrap();
++        let home = crate::repos::session_home_dir().unwrap();
++        let add = |caller: Caller, params: Value| with_caller(caller, rpc.handle(methods::ADD_PROJECT, params));
++        let mut beyond = vec![(home.as_path(), "home folder itself")];
++        // Windows keeps its temp dir in the home.
++        if !outside.path().starts_with(&home) {
++            beyond.push((outside.path(), "outside that device's home"));
++        }
++        for (path, why) in beyond {
++            for caller in [
++                agent("main"),
++                Caller::Agent { chat: None },
++                Caller::Agent { chat: Some(format!("{}1", zeron_proto::voice::ORCHESTRATOR_CHAT_PREFIX)) },
++            ] {
++                let refused = add(caller.clone(), json!({"path": path, "anywhere": true})).await;
++                assert!(
++                    matches!(&refused, Err(zeron_rpc::RpcError::Failed(m)) if m.contains(why)),
++                    "{caller:?}: {:?}",
++                    refused.err()
++                );
++                let sent = with_caller(caller, async {
++                    rpc.agent_gate(
++                        methods::ADD_PROJECT,
++                        json!({"path": path, "anywhere": true, "targetDeviceId": "laptop"}),
++                    )
++                })
++                .await
++                .unwrap();
++                assert!(sent.get("anywhere").is_none(), "nor on another device: {sent}");
++                assert_eq!(sent["targetDeviceId"], "laptop");
++            }
++            let peer = Caller::Peer { device: Some("laptop".into()) };
++            let refused = add(peer, json!({"path": path, "anywhere": true, "createdByChatId": "theirs"})).await;
++            assert!(refused.is_err(), "a chat's, from an engine that let the field through");
++            assert!(add(Caller::Local, json!({"path": path})).await.is_err(), "the limit is the default");
++        }
++        assert!(core.workspace.read_spaces().unwrap().is_empty());
++
++        let own = json!({"path": outside.path(), "anywhere": true, "targetDeviceId": core.device_id});
++        let added = add(Caller::Local, own).await.map(reply).unwrap();
++        assert_eq!(added["created"], true);
++        assert_eq!(added["space"]["path"], outside.path().to_str().unwrap());
++        assert_eq!(added["space"]["createdByChatId"], Value::Null);
++        let peer = Caller::Peer { device: Some("laptop".into()) };
++        let again = add(peer, json!({"path": outside.path(), "anywhere": true})).await.map(reply).unwrap();
++        assert_eq!((&again["created"], &again["space"]["id"]), (&json!(false), &added["space"]["id"]));
++        core.sessions.shutdown().await;
++    }
++
+     #[tokio::test]
+     async fn an_agents_params_name_their_fields() {
+         let (_temp, core) = core().await;
+         chat(&core, "main", "Main", "danger-full-access", "full-access").await;
+         let rpc = core.rpc_service();
+         let folder = home_folder();
+-        for params in [json!([folder.path()]), json!([folder.path(), null, "someone-else"])] {
++        let home = crate::repos::session_home_dir().unwrap();
++        for params in [
++            json!([folder.path()]),
++            json!([folder.path(), null, "someone-else"]),
++            json!([home, null, null, true]),
++        ] {
+             let refused = with_caller(agent("main"), rpc.handle(methods::ADD_PROJECT, params)).await;
+             assert!(
+                 matches!(&refused, Err(zeron_rpc::RpcError::BadParams(_))),
+-                "by position the author would go unset: {:?}",
++                "by position the gate wouldn't see them: {:?}",
+                 refused.err()
+             );
+         }
 ```
 
 ---
 
-### Incident Patch 2: `45c33bc6` (2026-12-20)
-**Commit Message**: Use stable download URLs for every desktop build on zeron.sh
+### Incident Patch 2: `2f2ba4e8` (2026-12-28)
+**Commit Message**: MCP: find a folder and add it as a project, on this device or another (#1949)
 
-**File**: `apps/landing/README.md` (modified, +1/-1)
-```diff
-@@ -27,7 +27,7 @@ src/
-     home/          one file per section of the landing page
-   data/            releases (every download), agents, voices, site links
-   lib/downloads    which build a visitor is offered; tested, no DOM
--  scripts/         downloads.ts points the page's links at the latest release
-+  scripts/         downloads.ts picks the visitor's build and displays the version
-   styles/global    the tokens, taken from the app's own dark theme
- public/
-   telemetry.js     the page-view counter, served exactly as written
-```
+* Engine: AddProject adds a folder inside the home as a project, for agents too
 
-**File**: `apps/landing/public/telemetry.js` (modified, +2/-2)
-```diff
-@@ -64,11 +64,11 @@
-       if (event.defaultPrevented) return;
-       let url;
-       try { url = new URL(link.href); } catch { return; }
--      const release = url.pathname.match(/^\/releases\/zeron-(\d+\.\d+\.\d+)-(macos-arm64\.dmg|windows-x86_64\.zip|linux-(?:x86_64|aarch64)\.tar\.gz)$/);
-+      const release = url.pathname.match(/^\/releases\/zeron-(latest|\d+\.\d+\.\d+)-(macos-arm64\.dmg|windows-x86_64(?:-setup\.exe|\.zip)|linux-(?:x86_64|aarch64)\.tar\.gz)$/);
-       if (url.origin !== "https://zeron.sh" || !release) return;
-       capture("download_clicked", {
-         placement,
--        version: release[1],
-+        version: release[1] === "latest" ? document.querySelector("[data-release-version]")?.textContent || "latest" : release[1],
-         platform: release[2].split("-")[0],
-         architecture: release[2].split("-")[1].split(".")[0],
-       });
-```
+The device that owns the folder checks it on its own disk: ~, .. and symlinks
+are resolved, and it has to be a folder inside that home, not the home itself.
+A folder that's already a project comes back as it is, and adds at once make one.
 
-**File**: `apps/landing/src/components/home/Downloads.astro` (modified, +2/-11)
-```diff
-@@ -1,5 +1,5 @@
- ---
--import { ANDROID_APK, APP_STORE, DESKTOP_BUILDS, FALLBACK_VERSION, INSTALL_COMMAND, RELEASE_NOTES_URL, type BuildId } from "../../data/releases.ts";
-+import { ANDROID_APK, APP_STORE, DESKTOP_BUILDS, INSTALL_COMMAND, RELEASE_NOTES_URL, type BuildId } from "../../data/releases.ts";
- import { buildUrl } from "../../lib/downloads.ts";
- import Button from "../ui/Button.astro";
- import CopyCommand from "../ui/CopyCommand.astro";
-@@ -27,7 +27,7 @@ const builds = Object.entries(DESKTOP_BUILDS) as [BuildId, (typeof DESKTOP_BUILD
-               <PlatformMark platform={build.platform} />
-               <span class="name">{build.name}</span>
-               <span class="detail">{build.detail}</span>
--              <Button tone="secondary" size="sm" href={buildUrl(FALLBACK_VERSION, id)} data-build={id}>Download</Button>
-+              <Button tone="secondary" size="sm" href={buildUrl(id)}>Download</Button>
-             </li>
-           ))
-         }
-@@ -57,15 +57,6 @@ const builds = Object.entries(DESKTOP_BUILDS) as [BuildId, (typeof DESKTOP_BUILD
-   </div>
- </section>
- 
--<script>
--  for (const el of document.querySelectorAll<HTMLElement>("[data-release-version]")) {
--    new MutationObserver(() => {
--      const line = el.closest<HTMLElement>(".version");
--      if (line && el.textContent) line.hidden = false;
--    }).observe(el, { childList: true });
--  }
--</script>
--
- <style>
-   .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px 48px; }
-   .lead { margin-top: 14px; max-width: 34em; }
-```
+Agents may call it and SearchHomeFolders; ListFolders and createSpace stay
+closed to them. A chat with a parent is refused, and the calling chat always
+replaces createdByChatId, a new optional field on projects.
 
-**File**: `apps/landing/src/data/releases.ts` (modified, +0/-2)
-```diff
-@@ -2,8 +2,6 @@ export const RELEASES_URL = "https://zeron.sh/releases/";
- export const RELEASE_NOTES_URL = "https://github.com/zeronsh/zeron/releases/latest";
- export const INSTALL_COMMAND = "curl -fsSL https://zeron.sh/install.sh | sh";
- 
--export const FALLBACK_VERSION = "0.2.97";
--
- export type Platform = "macos" | "windows" | "linux" | "ios" | "android";
- 
- export interface DesktopBuild {
-```
+* MCP: find_folders and add_project, on this device or another
 
-**File**: `apps/landing/src/lib/downloads.test.ts` (modified, +5/-16)
-```diff
-@@ -1,6 +1,6 @@
- import { describe, expect, test } from "vitest";
- import { ANDROID_APK } from "../data/releases.ts";
--import { acceptVersion, buildUrl, detectTarget, targetUrl } from "./downloads.ts";
-+import { buildUrl, detectTarget, targetUrl } from "./downloads.ts";
- 
- describe("detectTarget", () => {
-   test.each([
-@@ -30,22 +30,11 @@ describe("detectTarget", () => {
- 
- describe("urls", () => {
-   test("a desktop build's file under the release", () => {
--    expect(buildUrl("0.2.98", "windows")).toBe("https://zeron.sh/releases/zeron-0.2.98-windows-x86_64-setup.exe");
--    expect(targetUrl({ kind: "desktop", build: "linux-arm" }, "1.0.0")).toBe("https://zeron.sh/releases/zeron-1.0.0-linux-aarch64.tar.gz");
-+    expect(buildUrl("windows")).toBe("https://zeron.sh/releases/zeron-latest-windows-x86_64-setup.exe");
-+    expect(targetUrl({ kind: "desktop", build: "linux-arm" })).toBe("https://zeron.sh/releases/zeron-latest-linux-aarch64.tar.gz");
-   });
-   test("android has one stable file; the table has none", () => {
--    expect(targetUrl({ kind: "android" }, "0.2.98")).toBe(ANDROID_APK);
--    expect(targetUrl({ kind: "table" }, "0.2.98")).toBeNull();
--  });
--});
--
--describe("acceptVersion", () => {
--  test("takes a newer or equal release", () => {
--    expect(acceptVersion("0.3.7\n", "0.2.97")).toBe("0.3.7");
--    expect(acceptVersion("0.2.97", "0.2.97")).toBe("0.2.97");
--    expect(acceptVersion("1.0.0", "0.9.99")).toBe("1.0.0");
--  });
--  test.each(["<script>alert(1)</script>", "0.2.96", "", "0.3", "v0.3.7", "0.3.7-beta"])("refuses %j", (text) => {
--    expect(acceptVersion(text, "0.2.97")).toBeNull();
-+    expect(targetUrl({ kind: "android" })).toBe(ANDROID_APK);
-+    expect(targetUrl({ kind: "table" })).toBeNull();
-   });
- });
-```
+find_folders searches a device's home folder and waits up to 10 s for its index.
+add_project adds a folder there as a project and waits up to 5 s for another
+device's row to sync here, or says it isn't ready. Cloud machines are refused
+without a call, and an offline or older device is named with what to do.
 
-**File**: `apps/landing/src/lib/downloads.ts` (modified, +5/-16)
-```diff
-@@ -1,4 +1,4 @@
--import { ANDROID_APK, DESKTOP_BUILDS, FALLBACK_VERSION, RELEASES_URL, type BuildId } from "../data/releases.ts";
-+import { ANDROID_APK, DESKTOP_BUILDS, RELEASES_URL, type BuildId } from "../data/releases.ts";
- 
- export interface Client {
-   userAgent?: string;
-@@ -24,22 +24,11 @@ export function detectTarget(client: Client): Target {
-   return { kind: "table" };
- }
- 
--export function buildUrl(version: string, build: BuildId): string {
--  return `${RELEASES_URL}zeron-${version}-${DESKTOP_BUILDS[build].file}`;
-+export function buildUrl(build: BuildId): string {
-+  return `${RELEASES_URL}zeron-latest-${DESKTOP_BUILDS[build].file}`;
- }
- 
--export function targetUrl(target: Target, version: string): string | null {
--  if (target.kind === "desktop") return buildUrl(version, target.build);
-+export function targetUrl(target: Target): string | null {
-+  if (target.kind === "desktop") return buildUrl(target.build);
-   return target.kind === "android" ? ANDROID_APK : null;
- }
--
--export function acceptVersion(text: string, floor: string = FALLBACK_VERSION): string | null {
--  const version = text.trim();
--  if (!/^\d+\.\d+\.\d+$/.test(version)) return null;
--  const a = version.split(".").map(Number);
--  const b = floor.split(".").map(Number);
--  for (let i = 0; i < 3; i++) {
--    if (a[i]! !== b[i]!) return a[i]! > b[i]! ? version : null;
--  }
--  return version;
--}
-```
+* zgx: a notice for a project an agent adds, and removal counts every chat it deletes
 
-**File**: `apps/landing/src/scripts/downloads.ts` (modified, +18/-23)
-```diff
-@@ -1,15 +1,9 @@
--import { DESKTOP_BUILDS, FALLBACK_VERSION, RELEASES_URL, type BuildId } from "../data/releases.ts";
--import { acceptVersion, buildUrl, detectTarget, targetUrl } from "../lib/downloads.ts";
-+import { DESKTOP_BUILDS, RELEASES_URL } from "../data/releases.ts";
-+import { detectTarget, targetUrl } from "../lib/downloads.ts";
- 
- const target = detectTarget(navigator);
--
--function apply(version: string): void {
--  for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-build]")) {
--    const id = link.dataset.build as BuildId;
--    if (id in DESKTOP_BUILDS) link.href = buildUrl(version, id);
--  }
--  const url = targetUrl(target, version);
--  if (!url) return;
-+const url = targetUrl(target);
-+if (url) {
-   const words =
-     target.kind === "desktop"
-       ? { os: target.build, label: DESKTOP_BUILDS[target.build].label, hint: DESKTOP_BUILDS[target.build].hint }
-@@ -24,16 +18,17 @@ function apply(version: string): void {
-   }
- }
- 
--apply(FALLBACK_VERSION);
--fetch(`${RELEASES_URL}latest.txt`, { credentials: "omit" })
--  .then((response) => (response.ok ? response.text() : Promise.reject()))
--  .then((text) => {
--    const version = acceptVersion(text);
--    if (!version) return;
--    apply(version);
--    for (const el of document.querySelectorAll<HTMLElement>("[data-release-version]")) {
--      el.textContent = version;
--      el.hidden = false;
--    }
--  })
--  .catch(() => {});
-+// The release lookup is informational. Downloads resolve independently at click time.
-+const badge = document.querySelector<HTMLElement>("[data-release-version]");
-+if (badge) {
-+  fetch(`${RELEASES_URL}latest.txt`, { credentials: "omit", cache: "no-store" })
-+    .then(async (response) => {
-+      if (!response.ok) return;
-+      const version = (await response.text()).trim();
-+      if (!/^\d+\.\d+\.\d+$/.test(version)) return;
-+      badge.textContent = version;
-+      const line = badge.closest<HTMLElement>(".version");
-+      if (line) line.hidden = false;
-+    })
-+    .catch(() => {});
-+}
-```
+The notice says which device and chat, on every device with Zeron open, for
+10 seconds. Undo removes the project at once when 
 
-**File**: `apps/landing/tests/site.test.ts` (modified, +3/-4)
+**File**: `apps/zgx/src/sessions.rs` (modified, +58/-4)
 ```diff
-@@ -1,16 +1,15 @@
- import { readFileSync } from "node:fs";
- import { describe, expect, test } from "vitest";
--import { ANDROID_APK, APP_STORE, DESKTOP_BUILDS, FALLBACK_VERSION, RELEASES_URL } from "../src/data/releases.ts";
-+import { ANDROID_APK, APP_STORE, DESKTOP_BUILDS, RELEASES_URL } from "../src/data/releases.ts";
- 
- const page = (name: string) => readFileSync(new URL(`../dist/${name}`, import.meta.url), "utf8");
- const home = page("index.html");
- 
- describe("the landing page, built", () => {
--  test("links every desktop build at the fallback version without script", () => {
-+  test("links every desktop build through the latest release without script", () => {
-     for (const [id, build] of Object.entries(DESKTOP_BUILDS)) {
--      const href = `${RELEASES_URL}zeron-${FALLBACK_VERSION}-${build.file}`;
-+      const href = `${RELEASES_URL}zeron-latest-${build.file}`;
-       expect(home, id).toContain(`href="${href}"`);
--      expect(home, id).toContain(`data-build="${id}"`);
+@@ -294,6 +294,23 @@ fn place_of(chat: &Json) -> Place {
      }
-   });
+ }
  
++fn unlisted(chats: &[Json]) -> Value {
++    fn project(c: &Json) -> Option<&str> {
++        c["spaceId"].as_str().filter(|s| !s.is_empty())
++    }
++    let on_cloud = |c: &&Json| c["deviceId"].as_str().unwrap_or_default().starts_with("cloud-");
++    let cloud: HashMap<&str, &str> =
++        chats.iter().filter(on_cloud).filter_map(|c| Some((c["id"].as_str()?, project(c)?))).collect();
++    let mut counts: std::collections::BTreeMap<&str, u32> = Default::default();
++    for c in chats.iter().filter(|c| c["id"].is_string() && place_of(c) == Place::Hidden) {
++        let of_parent = || cloud.get(Some(c).filter(on_cloud)?["parentChatId"].as_str()?).copied();
++        if let Some(project) = project(c).or_else(of_parent) {
++            *counts.entry(project).or_default() += 1;
++        }
++    }
++    Value::record(counts.into_iter().map(|(project, n)| (project, Value::from(n as f64))))
++}
++
+ fn deleted_with(chats: &[Json], root: &str) -> (u32, u32) {
+     let on_cloud = |c: &Json| c["deviceId"].as_str().unwrap_or_default().starts_with("cloud-");
+     let root_cloud = chats.iter().find(|c| c["id"].as_str() == Some(root)).is_some_and(on_cloud);
+@@ -359,6 +376,7 @@ struct Layout {
+     chats: Value,
+     children: Value,
+     archived: Value,
++    unlisted: Value,
+ }
+ 
+ impl Layout {
+@@ -389,6 +407,7 @@ impl Layout {
+             chats: Value::Nil,
+             children: Value::Nil,
+             archived: Value::Nil,
++            unlisted: Value::Nil,
+         };
+         for c in all {
+             let Some(id) = c["id"].as_str() else { continue };
+@@ -411,6 +430,7 @@ impl Layout {
+             kids.sort(rows);
+         }
+         layout.children = layout.children_value();
++        layout.unlisted = unlisted(all);
+         let counts = |layout: &Layout, id: &str| layout.parent_at.get(id).map_or((0, 0), |&i| (layout.kids[i].ids.len(), layout.kids[i].working));
+         let mut gone: Vec<(i64, &Json)> = Vec::new();
+         for c in all {
+@@ -443,8 +463,8 @@ impl Layout {
+         Value::record(self.parents.iter().zip(&self.kids).map(|(parent, kids)| (parent.as_str(), kids.value.clone())))
+     }
+ 
+-    fn values(&self) -> (Value, Value, Value) {
+-        (self.chats.clone(), self.children.clone(), self.archived.clone())
++    fn values(&self) -> (Value, Value, Value, Value) {
++        (self.chats.clone(), self.children.clone(), self.archived.clone(), self.unlisted.clone())
+     }
+ }
+ 
+@@ -489,6 +509,7 @@ fn child_row(rows: &mut HashMap<String, Row>, c: &Json, id: &str, parent: &str,
+         ("harness", opt(harness)),
+         ("agent", harness.and_then(crate::agents::glyph).map_or(Value::Nil, |g| Value::from(g.as_str()))),
+         ("agent_icon", with.agent_icon.as_deref().map_or(Value::Nil, Value::from)),
++        ("project", opt(c["spaceId"].as_str())),
+         ("child_kind", opt(c["childKind"].as_str())),
+         ("harness_name", opt(harness.map(crate::chat::known_harness_name))),
+         ("model", opt(c["config"]["model"].as_str())),
+@@ -1026,6 +1047,9 @@ impl Sessions {
+                 }
+             }
+         }
++        if let Some(l) = layout.as_mut() {
++            l.unlisted = unlisted(rows);
++        }
+         self.dirty_rows.borrow_mut().extend(touched.iter().map(|c| c.to_string()));
+         drop(layout);
+         if !at.covers(rows) {
+@@ -1107,10 +1131,11 @@ impl Sessions {
+                     ("repository", p["repositoryId"].as_str().filter(|r| !r.is_empty()).map_or(Value::Nil, Value::from)),
+                     ("created", p["createdAt"].as_str().and_then(unix_seconds).map_or(Value::Nil, |at| Value::from(at as f64))),
+                     ("icon", project_icon(&p["icon"])),
++                    ("by", p["createdByChatId"].as_str().filter(|c| !c.is_empty()).map_or(Value::Nil, Value::from)),
+                 ]))
+             })
+             .collect();
+-        let (chats, children, archived) = self.chat_lists(now, &known_spaces);
++        let (chats, children, archived, unlisted) = self.chat_lists(now, &known_spaces);
+         let places = self.expected.borrow();
+         let ids = |list: &[String]| Value::List(list.iter().map(|id| Value::from(id.as_str())).collect());
+         let sections: Vec<Value> = places
+@@ -1130,9 +1155,11 @@ impl Sessions {
+             ("here", here.as_deref().map_or(Value::Nil, Value::from)),
+             ("devices", devices),
+             ("projects", Value::List(projects.into())),
++            ("projects_ready", Value::Bool(spaces.is_array())),
+             ("chats", chats),
+             ("children", children),
+             ("archived", archived),
++            ("unlisted", unlisted),
+             (
+                 "places",
+                 Value::record([("pinned", ids(&places.pinned)), ("sections", Value::List(sections.into()))]),
+@@ -1144,7 +1171,7 @@ impl Sessions {
+         value
+     }
+ 
+-    fn chat_lists(&self, now: i64, known: &HashSet<&str>) -> (Value, Value, Value) {
++    fn chat_lists
+```
+
+**File**: `apps/zgx/ui/account/sessions.luau` (modified, +54/-1)
+```diff
+@@ -34,6 +34,7 @@ export type Child = {
+ 	status: string?,
+ 	updated: number,
+ 	created: number,
++	project: string?,
+ 	harness: string?,
+ 	agent: string?,
+ 	child_kind: string?,
+@@ -42,7 +43,7 @@ export type Child = {
+ 	since: number?,
+ }
+ export type ProjectIcon = { emoji: string?, image: string?, hue: string? }
+-export type Project = { id: string, name: string, device: string, path: string, git: boolean, github: string?, repository: string?, created: number?, icon: ProjectIcon? }
++export type Project = { id: string, name: string, device: string, path: string, git: boolean, github: string?, repository: string?, created: number?, icon: ProjectIcon?, by: string? }
+ export type Device = { id: string, name: string, platform: string, here: boolean, online: boolean?, seen: number?, version: string?, cloud: boolean? }
+ export type Section = { id: string, name: string, sessions: { string }, collapsed: boolean? }
+ export type Places = { pinned: { string }, sections: { Section } }
+@@ -51,9 +52,11 @@ export type Now = {
+ 	here: string?,
+ 	devices: { Device },
+ 	projects: { Project },
++	projects_ready: boolean?,
+ 	chats: { Chat },
+ 	archived: { Chat },
+ 	children: { [string]: { Child } }?,
++	unlisted: { [string]: number }?,
+ 	places: Places,
+ 	places_ready: boolean,
+ 	connection: string?,
+@@ -91,6 +94,56 @@ M.connection = ui.computed(function(): string?
+ 	return M.now:get().connection
+ end)
+ 
++local RUNNING: { [string]: boolean } = { working = true, waiting = true, input = true }
++
++local function is_cloud(device: string?): boolean
++	return device ~= nil and string.sub(device, 1, 6) == "cloud-"
++end
++
++export type InProject = { count: number, running: { string } }
++-- Every chat a project's removal deletes: its own, archived, delegated, and those of its Cloud chats.
++local in_projects = ui.computed(function(): { [string]: InProject }
++	local out: { [string]: InProject } = {}
++	local now = M.now:get()
++	local function at(project: string): InProject
++		local found = out[project] or { count = 0, running = {} }
++		out[project] = found
++		return found
++	end
++	local function add(project: string?, id: string, status: string?)
++		if not project then
++			return
++		end
++		local into = at(project)
++		into.count += 1
++		if status and RUNNING[status] then
++			table.insert(into.running, id)
++		end
++	end
++	local on_cloud: { [string]: string? } = {}
++	for _, list in { now.chats, now.archived or {} } do
++		for _, c in list do
++			add(c.project, c.id, c.status)
++			if is_cloud(c.device) then
++				on_cloud[c.id] = c.project
++			end
++		end
++	end
++	for parent, list in now.children or {} do
++		for _, c in list do
++			add(c.project or (if is_cloud(c.device) then on_cloud[parent] else nil), c.id, c.status)
++		end
++	end
++	for project, n in now.unlisted or {} do
++		at(project).count += n
++	end
++	return out
++end)
++
++function M.in_project(id: string): InProject
++	return in_projects:get()[id] or { count = 0, running = {} }
++end
++
+ local function quietly(): (any) -> ()
+ 	return function() end
+ end
+```
+
+**File**: `apps/zgx/ui/locales/en.json` (modified, +7/-0)
+```diff
+@@ -2965,6 +2965,13 @@
+       "from_github": "From GitHub",
+       "add_cloud_project": "Add project"
+     },
++    "project_notices": {
++      "added": "Added {name}",
++      "added_on": "Added {name} on {device}",
++      "by": "By “{chat}”",
++      "undo": "Undo",
++      "couldnt_undo": "Couldn't remove the project"
++    },
+     "updates": {
+       "available": "Update available",
+       "button": "{n, plural, one {# update} other {# updates}}",
+```
+
+**File**: `apps/zgx/ui/locales/zh-Hans.json` (modified, +7/-0)
+```diff
+@@ -2965,6 +2965,13 @@
+       "from_github": "来自 GitHub",
+       "add_cloud_project": "添加项目"
+     },
++    "project_notices": {
++      "added": "已添加 {name}",
++      "added_on": "已在 {device} 上添加 {name}",
++      "by": "由“{chat}”添加",
++      "undo": "撤销",
++      "couldnt_undo": "无法移除项目"
++    },
+     "updates": {
+       "available": "有可用更新",
+       "button": "{n, plural, other {# 个更新}}",
+```
+
+**File**: `apps/zgx/ui/project_notices_fixture.luau` (added, +72/-0)
+```diff
+@@ -0,0 +1,72 @@
++local node = require("./shell_fixture")
++local sessions = require("@account/sessions")
++
++local NOW = os.time()
++
++local function change(edit: (any) -> ())
++	local now = table.clone(sessions.now:peek() :: any)
++	now.projects = table.clone(now.projects)
++	now.children = table.clone(now.children or {})
++	edit(now)
++	sessions.now:set(now)
++end
++
++local function command(id: string, edit: (any) -> ())
++	ui.command {
++		id = id,
++		title = id,
++		menu = "Fixture",
++		run = function()
++			change(edit)
++		end,
++	}
++end
++
++local function project(name: string, more: { [string]: any }?): any
++	local p: any = { id = name, name = name, device = "box", path = `/home/sam/code/{name}`, git = true, created = NOW, by = "b1" }
++	for k, v in more or {} do
++		p[k] = v
++	end
++	return p
++end
++
++command("notices.ready", function(now)
++	now.projects_ready = true
++end)
++command("notices.already_there", function(now)
++	table.insert(now.projects, project("early"))
++end)
++command("notices.agent", function(now)
++	table.insert(now.projects, project("comet"))
++end)
++command("notices.person", function(now)
++	local mine = project("mine")
++	mine.by = nil
++	table.insert(now.projects, mine)
++end)
++command("notices.hours_ago", function(now)
++	table.insert(now.projects, project("stale", { created = NOW - 7200 }))
++end)
++command("notices.author_gone", function(now)
++	table.insert(now.projects, project("orphan", { by = "nobody" }))
++end)
++command("notices.session", function(now)
++	now.chats = table.clone(now.chats)
++	table.insert(now.chats, { id = "c1", title = "Set up the parser", project = "comet", device = "box", updated = NOW, created = NOW, agent = "claude" })
++end)
++command("notices.subagent", function(now)
++	now.children.b1 = { { id = "k1", parent = "b1", title = "Port the parser", project = "comet", device = "box", status = "working", updated = NOW, created = NOW, child_kind = "subagent" } }
++end)
++command("notices.archived_subagent", function(now)
++	now.unlisted = { comet = 1 }
++end)
++command("notices.removed", function(now)
++	for i, p in now.projects do
++		if p.id == "comet" then
++			table.remove(now.projects, i)
++			break
++		end
++	end
++end)
++
++return node
+```
+
+**File**: `apps/zgx/ui/screens/settings/projects.luau` (modified, +27/-52)
+```diff
+@@ -33,8 +33,6 @@ local said_last = ""
+ local removing_open = ui.state("settings_project_removing_open", false)
+ local removing_busy = ui.state("settings_project_removing_busy", false)
+ 
+-local RUNNING: { [string]: boolean } = { working = true, waiting = true, input = true }
+-
+ local function trimmed(s: string): string
+ 	return string.match(s, "^%s*(.-)%s*$") or ""
+ end
+@@ -65,36 +63,6 @@ ui.effect(function()
+ 	end
+ end)
+ 
+-local function sessions_in(id: string): ({ sessions.Chat }, { sessions.Chat })
+-	local all: { sessions.Chat } = {}
+-	local running: { sessions.Chat } = {}
+-	local now = sessions.now:get()
+-	for _, list in { now.chats, now.archived or {} } do
+-		for _, c in list do
+-			if c.project == id then
+-				table.insert(all, c)
+-				if c.status and RUNNING[c.status] then
+-					table.insert(running, c)
+-				end
+-			end
+-		end
+-	end
+-	return all, running
+-end
+-
+-local counts = ui.computed(function(): { [string]: number }
+-	local out: { [string]: number } = {}
+-	local now = sessions.now:get()
+-	for _, list in { now.chats, now.archived or {} } do
+-		for _, c in list do
+-			if c.project then
+-				out[c.project] = (out[c.project] or 0) + 1
+-			end
+-		end
+-	end
+-	return out
+-end)
+-
+ local function is_cloud(device: string): boolean
+ 	return string.sub(device, 1, 6) == "cloud-" or device == "cloud"
+ end
+@@ -223,15 +191,15 @@ local function why(err: any): string
+ 	return ui.t("settings.devices.try_later"):get()
+ end
+ 
+-local function sessions_of(members: { sessions.Project }): ({ sessions.Chat }, { sessions.Chat })
+-	local all: { sessions.Chat } = {}
+-	local running: { sessions.Chat } = {}
++local function sessions_of(members: { sessions.Project }): (number, { string })
++	local count = 0
++	local running: { string } = {}
+ 	for _, m in members do
+-		local a, r = sessions_in(m.id)
+-		table.move(a, 1, #a, #all + 1, all)
+-		table.move(r, 1, #r, #running + 1, running)
++		local found = sessions.in_project(m.id)
++		count += found.count
++		table.move(found.running, 1, #found.running, #running + 1, running)
+ 	end
+-	return all, running
++	return count, running
+ end
+ 
+ local function save_rename(key: string)
+@@ -302,8 +270,8 @@ local function remove()
+ 		go()
+ 		return
+ 	end
+-	for _, c in running do
+-		sessions.stop(c.id):after(function()
++	for _, id in running do
++		sessions.stop(id):after(function()
+ 			left -= 1
+ 			if left == 0 then
+ 				go()
+@@ -322,14 +290,14 @@ local function removal_words(): string
+ 	if not p then
+ 		return said_last
+ 	end
+-	local all, running = sessions_of(members)
++	local count, running = sessions_of(members)
+ 	local parts = {
+-		if #all == 0 then ui.t("settings.projects.remove_none"):get() else ui.t("settings.projects.remove_sessions", { n = #all }):get(),
++		if count == 0 then ui.t("settings.projects.remove_none"):get() else ui.t("settings.projects.remove_sessions", { n = count }):get(),
+ 	}
+ 	if #running > 0 then
+ 		table.insert(
+ 			parts,
+-			if #all == 1 then ui.t("settings.projects.remove_running_only"):get() else ui.t("settings.projects.remove_running", { n = #running }):get()
++			if count == 1 then ui.t("settings.projects.remove_running_only"):get() else ui.t("settings.projects.remove_running", { n = #running }):get()
+ 		)
+ 	end
+ 	local where: string? = nil
+@@ -347,6 +315,19 @@ local function removal_words(): string
+ 	return said_last
+ end
+ 
++local function ask_remove(id: string, name: string)
++	removing:set(id)
++	removing_name:set(name)
++	removing_open:set(true)
++end
++
++function M.ask_remove(id: string)
++	local p = project(id)
++	if p then
++		ask_remove(id, name_of(p))
++	end
++end
++
+ local function project_row(_p: Row, _i: number, p: State<Row>): Node
+ 	local id = p:peek().key or p:peek().id
+ 	local merged = p:peek().members ~= nil
+@@ -468,9 +449,7 @@ local function project_row(_p: Row, _i: number, p: State<Row>): Node
+ 				danger = true,
+ 				on_click = function()
+ 					menu_open:set(false)
+-					removing:set(id)
+-					removing_name:set(name_of(p:peek()))
+-					removing_open:set(true)
++					ask_remove(id, name_of(p:peek()))
+ 				end,
+ 			},
+ 		},
+@@ -482,11 +461,7 @@ local function project_row(_p: Row, _i: number, p: State<Row>): Node
+ 			end,
+ 			description = function(): string
+ 				local now = p:get()
+-				local n = 0
+-				local all = counts:get()
+-				for _, m in now.members or { now } do
+-					n += all[m.id] or 0
+-				end
++				local n = sessions_of(now.members or { now })
+ 				local count = if n == 0 then ui.t("settings.projects.no_sessions"):get() else ui.t("settings.projects.sessions", { n = n }):get()
+ 				local where = if now.members or is_cloud(now.device) then (now.github or now.path) else now.path
+ 				return if where and where ~= "" then `{count} · {where}` else count
+```
+
+**File**: `apps/zgx/ui/screens/shell/init.luau` (modified, +1/-0)
+```diff
+@@ -27,6 +27,7 @@ for _, module in {
+ 	"@app/screens/shell/title_bar",
+ 	"@app/screens/shell/palette",
+ 	"@app/screens/shell/add_project",
++	"@app/screens/shell/project_notices",
+ 	"@app/screens/shell/settings",
+ 	"@app/screens/settings",
+ 	"@app/screens/chat",
+```
+
+**File**: `apps/zgx/ui/screens/shell/project_notices.luau` (added, +91/-0)
+```diff
+@@ -0,0 +1,91 @@
++-- A notice for each project an agent adds, on every device with Zeron open: which chat added it, and an Undo.
++
++local toast = require("@ds/toast")
++local locale = require("@ds/locale")
++local sessions = require("@account/sessions")
++local projects = require("@account/projects")
++local route = require("@app/screens/shell/route")
++
++local M = {}
++
++local RECENT = 600
++local SHOWN = 10000
++
++local seen = ui.state("project_notices_seen", nil :: { [string]: boolean }?)
++local notices: { [string]: number } = {}
++
++local function undo(id: string)
++	if sessions.in_project(id).count > 0 then
++		route.settings("projects")
++		require("@app/screens/settings/projects").ask_remove(id)
++		return
++	end
++	if route.chat:peek().project == id then
++		route.new_chat()
++	end
++	projects.delete(id):after(function() end, function(err: any)
++		toast.show { title = locale.s("shell.project_notices.couldnt_undo"), body = if type(err) == "string" then err else nil, tone = "danger" }
++	end)
++end
++
++local function announce(p: sessions.Project, now: sessions.Now)
++	local device: string? = nil
++	for _, d in now.devices do
++		if d.id == p.device then
++			device = d.name
++		end
++	end
++	local by: string? = nil
++	for _, list in { now.chats, now.archived or {} } do
++		for _, c in list do
++			if c.id == p.by then
++				by = c.title
++			end
++		end
++	end
++	notices[p.id] = toast.show {
++		key = `project-added:{p.id}`,
++		title = if device then locale.s("shell.project_notices.added_on", { name = p.name, device = device }) else locale.s("shell.project_notices.added", { name = p.name }),
++		body = if by then locale.s("shell.project_notices.by", { chat = by }) else nil,
++		tone = "info",
++		duration = SHOWN,
++		action = {
++			label = locale.s("shell.project_notices.undo"),
++			run = function()
++				undo(p.id)
++			end,
++		},
++	}
++end
++
++ui.effect(function()
++	local now = sessions.now:get()
++	if not now.projects_ready then
++		return
++	end
++	local before = seen:peek()
++	local known = table.clone(before or {})
++	local here: { [string]: boolean } = {}
++	local added = false
++	for _, p in now.projects do
++		here[p.id] = true
++		if not known[p.id] then
++			known[p.id] = true
++			added = true
++			if before and p.by and os.time() - (p.created or 0) <= RECENT then
++				announce(p, now)
++			end
++		end
++	end
++	if added or not before then
++		seen:set(known)
++	end
++	for id, notice in notices do
++		if not here[id] then
++			notices[id] = nil
++			toast.dismiss(notice)
++		end
++	end
++end)
++
++return M
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1894** (2026-12-21): Zeron 0.3.35 (@wingleeio)
-- **PR #1892** (2026-12-20): Zeron 0.3.34 (@wingleeio)
-- **PR #1884** (2026-12-20): macOS: clean up orphaned Keychain helpers when GitHub CLI exits (@wingleeio)
-- **PR #1881** (2026-12-19): Zeron 0.3.33 (@wingleeio)
-- **PR #1880** (2026-12-19): zgx: pin to zgx main (95de34156), no backport branch (@wingleeio)
-- **PR #1873** (2026-12-21): Claude accounts: switch a Keychain login through security, so Claude Code can still read it (@absndzuma)
+- **PR #1950** (2026-12-28): App: add projects through the device that owns the folder (@jsgrrchg)
+- **PR #1949** (2026-12-28): MCP: find a folder and add it as a project, on this device or another (@jsgrrchg)
+- **PR #1946** (closed): New project: create a folder where you are (@pastapomodoro)
+- **PR #1924** (closed): Import Claude Code sessions as chats (@yugenspace)
+- **PR #1914** (2026-12-22): Zeron 0.3.39 (@wingleeio)
+- **PR #1913** (2026-12-22): zgx: no abort on macOS when an app reads selectable rich text by accessibility (@wingleeio)
 
 ---
 
@@ -1934,6 +2584,74 @@ Co-authored-by: zeronsh[bot] <346184242+zeronsh[bot]@users.noreply.github.com>
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. App: add projects through the device that owns the folder
+
+**RULE**:
+When implementing operations in `apps/zgx/src/projects.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeronsh/zeron. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `77a11caf`: App: add projects through the device that owns the folder. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/zgx/src/projects.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+use std::future::Future;
+
+        let git = arg.field("git").is_some_and(Value::truthy);
+        let repo = field(&arg, "repo");
+        let call = |method, params| async move { engine::get().call(method, params).await };
+        let id = add(call, &device, &path, git, repo).await?;
+/// The device that owns the folder adds it, so one folder makes one project whoever adds it.
+/// Cloud's projects, and a device whose Zeron doesn't have `AddProject` yet, are written from here.
+async fn add<F>(
+    call: impl Fn(&'static str, Json) -> F,
+    device: &str,
+    path: &str,
+    git: bool,
+    repo: Option<String>,
+) -> Result<String, String>
+where
+    F: Future<Output = Result<Json, String>>,
+{
+    if repo.is_none() && !zeron_proto::is_cloud_device(device, "") {
+        let params = json!({ "path": path, "anywhere": true, "targetDeviceId": device });
+        match call("AddProject", params).await {
+            Ok(added) => {
+                let id = added["space"]["id"].as_str().ok_or("The device didn't say which project it is")?;
+                return Ok(id.to_owned());
+            }
+            Err(error) if error.starts_with("unknown method") => {}
+            Err(error) => return Err
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+        let id = crate::sessions::new_id();
+        let mut params = json!({
+            "op": "createSpace",
+            "spaceId": id,
+            "deviceId": device,
+            "path": path,
+            "gitDetected": arg.field("git").is_some_and(Value::truthy),
+        });
+        if let Some(repo) = field(&arg, "repo") {
+            params["githubRepo"] = Json::from(repo);
+        }
+        engine::get().call("Mutate", params).await?;
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `77a11caf` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

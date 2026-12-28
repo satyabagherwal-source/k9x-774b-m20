@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source**: github ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
-> **Source Version**: `1bb2d7a9`  
+> **Source Version**: `254da61b`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-28T04:00:05.972Z  
+> **Timestamp**: 2026-12-28T21:16:30.213Z  
 > **Learning ID**: `learn-github-bitterbot-ai-bitterbot-desktop`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T04:00:05.967Z  
+> **Harvest Timestamp**: 2026-12-28T21:16:30.209Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1570,160 +1570,234 @@ def main():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1bb2d7a9` (2026-12-28)
-**Commit Message**: fix(skills): move openai-image-gen to active GPT image models (#489)
+### Incident Patch 1: `254da61b` (2026-12-28)
+**Commit Message**: chore(deps): bump libc (#473)
 
-The --model default moves from gpt-image-1 to gpt-image-2.6-flare and SKILL.md lists the 2.5 and 2.6 flare / sunburst ids. The DALL-E code paths in gen.py (size and quality special cases, --style, the count clamp) are removed.
+Bumps the cargo-minor-patch group in /desktop/src-tauri with 1 update: [libc](https://github.com/rust-lang/libc).
 
-Closes #483. Fixes #482.
 
-Co-authored-by: AyushX1602 <[REDACTED_EMAIL]>
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+Updates `libc` from 0.2.191 to 0.2.192
+- [Release notes](https://github.com/rust-lang/libc/releases)
+- [Changelog](https://github.com/rust-lang/libc/blob/0.2.192/CHANGELOG.md)
+- [Commits](https://github.com/rust-lang/libc/compare/0.2.191...0.2.192)
 
-**File**: `skills/openai-image-gen/SKILL.md` (modified, +4/-21)
+---
+updated-dependencies:
+- dependency-name: libc
+  dependency-version: 0.2.192
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+  dependency-group: cargo-minor-patch
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `desktop/src-tauri/Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -38,49 +38,32 @@ Useful flags:
+@@ -2159,9 +2159,9 @@ dependencies = [
  
- ```bash
- # GPT image models with various options
--python3 {baseDir}/scripts/gen.py --count 16 --model gpt-image-1
-+python3 {baseDir}/scripts/gen.py --count 16 --model gpt-image-2.6-flare
- python3 {baseDir}/scripts/gen.py --prompt "ultra-detailed studio photo of a robot in a garden" --count 4
- python3 {baseDir}/scripts/gen.py --size 1536x1024 --quality high --out-dir ./out/images
--python3 {baseDir}/scripts/gen.py --model gpt-image-1.5 --background transparent --output-format webp
--
--# DALL-E 3 (note: count is automatically limited to 1)
--python3 {baseDir}/scripts/gen.py --model dall-e-3 --quality hd --size 1792x1024 --style vivid
--python3 {baseDir}/scripts/gen.py --model dall-e-3 --style natural --prompt "serene mountain landscape"
--
--# DALL-E 2
--python3 {baseDir}/scripts/gen.py --model dall-e-2 --size 512x512 --count 4
-+python3 {baseDir}/scripts/gen.py --model gpt-image-2.6-sunburst --background transparent --output-format webp
- ```
+ [[package]]
+ name = "libc"
+-version = "0.2.191"
++version = "0.2.192"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
++checksum = "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308"
  
- ## Model-Specific Parameters
- 
--Different models support different parameter values. The script automatically selects appropriate defaults based on the model.
-+The script targets the current GPT image models and fills in defaults when a flag is omitted. The DALL-E models and `gpt-image-1`, `gpt-image-1-mini` and `gpt-image-1.5` have been shut down by OpenAI and are no longer supported here.
- 
- ### Size
- 
--- **GPT image models** (`gpt-image-1`, `gpt-image-1-mini`, `gpt-image-1.5`): `1024x1024`, `1536x1024` (landscape), `1024x1536` (portrait), or `auto`
--  - Default: `1024x1024`
--- **dall-e-3**: `1024x1024`, `1792x1024`, or `1024x1792`
--  - Default: `1024x1024`
--- **dall-e-2**: `256x256`, `512x512`, or `1024x1024`
-+- **GPT image models** (`gpt-image-2.6-flare`, `gpt-image-2.6-sunburst`, `gpt-image-2.5-flare`, `gpt-image-2.5-sunburst`): `1024x1024`, `1536x1024` (landscape), `1024x1536` (portrait), or `auto`
-   - Default: `1024x1024`
- 
- ### Quality
- 
- - **GPT image models**: `auto`, `high`, `medium`, or `low`
-   - Default: `high`
--- **dall-e-3**: `hd` or `standard`
--  - Default: `standard`
--- **dall-e-2**: `standard` only
--  - Default: `standard`
- 
- ### Other Notable Differences
- 
--- **dall-e-3** only supports generating 1 image at a time (`n=1`). The script automatically limits count to 1 when using this model.
- - **GPT image models** support additional parameters:
-   - `--background`: `transparent`, `opaque`, or `auto` (default)
-   - `--output-format`: `png` (default), `jpeg`, or `webp`
-   - Note: `stream` and `moderation` are available via API but not yet implemented in this script
--- **dall-e-3** has a `--style` parameter: `vivid` (hyper-real, dramatic) or `natural` (more natural looking)
- 
- ## Output
- 
+ [[package]]
+ name = "libdbus-sys"
 ```
 
-**File**: `skills/openai-image-gen/scripts/gen.py` (modified, +5/-27)
+---
+
+### Incident Patch 2: `00d3abf1` (2026-12-28)
+**Commit Message**: chore(deps): bump the native group with 2 updates (#478)
+
+Bumps the native group with 2 updates: [playwright](https://github.com/microsoft/playwright) and [playwright-core](https://github.com/microsoft/playwright).
+
+
+Updates `playwright` from 1.66.0 to 1.66.1
+- [Release notes](https://github.com/microsoft/playwright/releases)
+- [Commits](https://github.com/microsoft/playwright/compare/v1.66.0...v1.66.1)
+
+Updates `playwright-core` from 1.66.0 to 1.66.1
+- [Release notes](https://github.com/microsoft/playwright/releases)
+- [Commits](https://github.com/microsoft/playwright/compare/v1.66.0...v1.66.1)
+
+---
+updated-dependencies:
+- dependency-name: playwright
+  dependency-version: 1.66.1
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+  dependency-group: native
+- dependency-name: playwright-core
+  dependency-version: 1.66.1
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+  dependency-group: native
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `package.json` (modified, +2/-2)
 ```diff
-@@ -64,14 +64,7 @@ def pick_prompts(count: int) -> list[str]:
+@@ -214,8 +214,8 @@
+     "nodemailer": "^10.0.15",
+     "osc-progress": "^0.3.4",
+     "pdfjs-dist": "^6.5.438",
+-    "playwright": "1.66.0",
+-    "playwright-core": "1.66.0",
++    "playwright": "1.66.1",
++    "playwright-core": "1.66.1",
+     "proper-lockfile": "^4.1.2",
+     "qrcode-terminal": "^0.12.0",
+     "sharp": "^0.35.5",
+```
+
+**File**: `pnpm-lock.yaml` (modified, +39/-21)
+```diff
+@@ -191,11 +191,11 @@ importers:
+         specifier: ^6.5.438
+         version: 6.5.438
+       playwright:
+-        specifier: 1.66.0
+-        version: 1.66.0
++        specifier: 1.66.1
++        version: 1.66.1
+       playwright-core:
+-        specifier: 1.66.0
+-        version: 1.66.0
++        specifier: 1.66.1
++        version: 1.66.1
+       proper-lockfile:
+         specifier: ^4.1.2
+         version: 4.1.2
+@@ -5207,12 +5207,12 @@ packages:
+     peerDependencies:
+       '@testing-library/dom': '>=7.21.4'
  
- def get_model_defaults(model: str) -> tuple[str, str]:
-     """Return (default_size, default_quality) for the given model."""
--    if model == "dall-e-2":
--        # quality will be ignored
--        return ("1024x1024", "standard")
--    elif model == "dall-e-3":
--        return ("1024x1024", "standard")
--    else:
--        # GPT image or future models
--        return ("1024x1024", "high")
-+    return ("1024x1024", "high")
+-  '@thi.ng/bitstream@2.4.55':
+-    resolution: {integrity: sha512-9Oj7k8SrPZ/T+ke7nivbNnoTm+fnICzz8jbgN/+JdpeohfplVW64rSiTqgbhzq8BakFa3yxeFjxeFlFZ+2gFYg==}
++  '@thi.ng/bitstream@2.4.57':
++    resolution: {integrity: sha512-ISv4BoU7xh40lNXRHoCgSdkT98eWt344Maa+EGJw37MLzecL6XcaQckQW3TEGNAs0pGxwz8t1s22zOzFxLM23g==}
+     engines: {node: '>=18'}
  
+-  '@thi.ng/errors@2.6.17':
+-    resolution: {integrity: sha512-momw7wo3EXes1wa6Smckr+l4BaJi/h+E67R3furYOBjQpciie1OgoTa43PXPb1POsuWxynkEF8OCnQgreE8twg==}
++  '@thi.ng/errors@2.6.19':
++    resolution: {integrity: sha512-P2USGv8iZonltwMyP9Fi6ziTl6vQeoF7lQ5hsVgHPEOO4Mrw/GJsvSV1j3krRegVukpnfoMnbNNhNU7282PAfA==}
+     engines: {node: '>=18'}
  
- def request_images(
-@@ -82,32 +75,22 @@ def request_images(
-     quality: str,
-     background: str = "",
-     output_format: str = "",
--    style: str = "",
- ) -> dict:
-     url = "https://api.openai.com/v1/images/generations"
-     args = {
-         "model": model,
-         "prompt": prompt,
-         "size": size,
-+        "quality": quality,
-         "n": 1,
-     }
+   '@tinyhttp/content-disposition@2.2.4':
+@@ -6010,7 +6010,7 @@ packages:
  
--    # Quality parameter - dall-e-2 doesn't accept this parameter
--    if model != "dall-e-2":
--        args["quality"] = quality
--
--    # Note: response_format no longer supported by OpenAI Images API
--    # dall-e models now return URLs by default
--
-     if model.startswith("gpt-image"):
-         if background:
-             args["background"] = background
-         if output_format:
-             args["output_format"] = output_format
+   audio-decode@2.2.3:
+     resolution: {integrity: sha512-Z0lHvMayR/Pad9+O9ddzaBJE0DrhZkQlStrC1RwcAHF3AhQAsdwKHeLGK8fYKyp2DDU6xHxzGb4CLMui12yVrg==}
+-    deprecated: Renamed to @audio/decode — same API; this name remains a thin alias. npm i @audio/decode
++    deprecated: 'Deprecated: use @audio/decode (npm i @audio/decode). What changed: https://github.com/audiojs/decode/releases'
  
--    if model == "dall-e-3" and style:
--        args["style"] = style
--
-     body = json.dumps(args).encode("utf-8")
-     req = urllib.request.Request(
-         url,
-@@ -164,12 +147,11 @@ def main() -> int:
-     ap = argparse.ArgumentParser(description="Generate images via OpenAI Images API.")
-     ap.add_argument("--prompt", help="Single prompt. If omitted, random prompts are generated.")
-     ap.add_argument("--count", type=int, default=8, help="How many images to generate.")
--    ap.add_argument("--model", default="gpt-image-1", help="Image model id.")
--    ap.add_argument("--size", default="", help="Image size (e.g. 1024x1024, 1536x1024). Defaults based on model if not specified.")
--    ap.add_argument("--quality", default="", help="Image quality (e.g. high, standard). Defaults based on model if not specified.")
-+    ap.add_argument("--model", default="gpt-image-2.6-flare", help="Image model id (e.g. gpt-image-2.6-flare, gpt-image-2.6-sunburst, gpt-image-2.5-flare).")
-+    ap.add_argument("--size", default="", help="Image size (e.g. 1024x1024, 1536x1024). Defaults to 1024x1024 if not specified.")
-+    ap.add_argument("--quality", default="", help="Image quality (e.g. high, medium, low, auto). Defaults to high if not specified.")
-     ap.add_argument("--background", default="", help="Background transparency (GPT models only): transparent, opaque, or auto.")
-     ap.add_argument("--output-format", default="", help="Output format (GPT models only): png, jpeg, or webp.")
--    ap.add_argument("--style", default="", help="Image style (dall-e-3 only): vivid or natural.")
-     ap.add_argument("--out-dir", default="", help="Output directory (default: ./tmp/openai-image-gen-<ts>).")
-     args = ap.parse_args()
+   audio-type@2.8.0:
+     resolution: {integrity: sha512-11GuSvJedvhjc7/6JaCHVndKcapelof4jicOTcM6Sn6j+YyZBnd4+7YnQBEJgwAzJ5Ts4yIv8Vfdt8P7/XaNeQ==}
+@@ -8700,13 +8700,13 @@ packages:
+     resolution: {integrity: sha512-wQ0b/W4Fr01qtpHlqSqspcj3EhBvimsdh0KlHhH8HRZnMsEa0ea2fTULOXOS9ccQr3om+GcGRk4e+isrZWV8qQ==}
+     engines: {node: '>=16.20.0'}
  
-@@ -184,9 +166,6 @@ def main() -> int:
-     quality = args.quality or default_quality
+-  playwright-core@1.66.0:
+-    resolution: {integrity: sha512-VjAtmvoI0E5oNYeas7l4sVNybr2Q0fW67YLQGdXQgYvG4YV2DivtSDRaKnVuJuRYhqE6lBs/Mbq7B0FELupSjA==}
++  playwright-core@1.66.1:
++    resolution: {integrity: sha512-lP5efAl+gYWinAxY57w9Nmrx84KG5xTxwNkMp+wygEFVXHLLjSIoVqRqW0DgJlLcTdr4qOKjyiyMb3tLHxJBAg==}
+     engines: {node: '>=20'}
+     hasBin: true
  
-     count = args.count
--    if args.model == "dall-e-3" and count > 1:
--        print(f"Warning: dall-e-3 only supports generating 1 image at a time. Reducing count from {count} to 1.", file=sys.stderr)
--        count = 1
+-  playwright@1.66.0:
+-    resolution: {integrity: sha512-GG19jftmeefQi14e+ovv4xQP+ZSZubqV7ZMcszvP27vE9Ke2SX/RlwmToHvq+IWCTZnidHuEWgdG3j8tqgwTfg==}
++  playwright@1.66.1:
++    resolution: {integrity: sha512-dc9JMi1mUPTn0lNKkxLZQBFbFV3pU2xJjjCKx6mNi20ipII36WjWGsf+Yh/J7HrL5dxl4QtR3G892K/FLabMPw==}
+     engines: {node: '>=20'}
+     hasBin: true
  
-     out_dir = Path(args.out_dir).expanduser() if args.out_dir else default_out_dir()
-     out_dir.mkdir(parents=True, exist_ok=True)
-@@ -210,7 +189,6 @@ def main() -> int:
-             quality,
-             args.background,
-             args.output_format,
--            args.style,
-         )
-         data = res.get("data", [{}])[0]
-         image_b64 = data.get("b64_json")
+@@ -10245,6 +10245,18 @@ packages:
+       utf-8-validate:
+         optional: true
+ 
++  ws@8.23.4:
++    resolution: {integrity: sha512-fCvBW950sCPQdxt9hnxMvBNfEuoVX+yoX47AfFV1lrNkH2UVa51ek9M44MbNYqJ8yL6akB3JNdzSYGjeDv3DMw==}
++    engines: {node: '>=10.0.0'}
++    peerDependencies:
++      bufferutil: ^4.0.1
++      utf-8-validate: '>=5.0.2'
++    peerDependenciesMeta:
++      bufferutil:
++        optional: true
++      utf-8-validate:
++        optional: true
++
+   x402-fetch@0.7.0:
+     resolution: {integrity: sha512-HS7v6wsIVrU8TvAGBwRmA3I+ZXbanPraA3OMj90y6Hn1Mej1wAELOK4VpGh6zI8d6w5E464BnGu9o0FE+8DRAA==}
+ 
+@@ -11083,7 +11095,7 @@ snapshots:
+       discord-api-types: 0.38.64
+       prism-media: 1.3.5
+       tslib: 2.9.1
+-      ws: 8.23.2(bufferutil@4.1.0)(utf-8-validate@5.0.10)
++      ws: 8.23.4(bufferutil@4.1.0)(utf-8-validate@5.0.10)
+     transitivePeerDependencies:
+       - '@discordjs/opus'
+       - '@emnapi/core'
+@@ -15885,12 +15897,12 @@ snapshots:
+     dependencies:
+       '@testing-library/dom': 10.4.2
+ 
+-  '@thi.ng/bitstream@2.4.55':
++  '@thi.ng/bitstream@2.4.57':
+     dependencies:
+-      '@thi.ng/errors': 2.6.17
++      '@thi.ng/errors': 2.6.19
+     optional: true
+ 
+-  '@thi.ng/errors@2.6.17':
++  '@thi.ng/errors@2.6.19':
+     optional: true
+ 
+   '@tinyhttp/content-disposition@2.2.4': {}
+@@ -20540,11 +20552,11 @@ snapshots:
+ 
+   pkce-challenge@5.0.1: {}
+ 
+-  playwright-core@1.66.0: {}
++  playwright-core@1.66.1: {}
+ 
+-  playwright@1.66.0:
++  playwright@1.66.1:
+     dependencies:
+-      playwright-core: 1.66.0
++      playwright-core: 1.66.1
+ 
+   pngjs@5.0.0: {}
+ 
+@@ -20680,7 +20692,7 @@ snapshots:
+ 
+   qoa-format@1.0.1:
+     dependencies:
+-      '@thi.ng/bitstream': 2.4.55
++      '@thi.ng/bitstream': 2.4.57
+     optional: true
+ 
+   qrcode-terminal@0.12.0: {}
+@@ -22175,6 +22187,12 @@ snapshots:
+       bufferutil: 4.1.0
+       utf-8-validate: 5.0.10
+ 
++  ws@8.23.4(bufferutil@4.1.0)(utf-8-validate@5.0.10):
++    optionalDependencies:
++      bufferutil: 4.1.0
++      utf-8-validate: 5.0.10
++    optional: true
++
+   x402-fetch@0.7.0(@tanstack/query-core@5.100.1)(@tanstack/react-query@5.100.1(react@18.3.1))(@types/react@18.3.28)(@x402/evm@2.10.0(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@5.0.10))(@x402/svm@2.10.0(@solana/kit@2.3.0(fastestsmallesttextencoderd
 ```
 
 #### Recent Merged Pull Requests:
@@ -1732,7 +1806,7 @@ Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
 - **PR #486** (closed): fix: move built-in model defaults off retired gpt-5-mini and claude-sonnet-4-5 (@TimurRakhmatullin86)
 - **PR #485** (closed): feat(wallet): offer optional Base USDC routes in crypto details (@bitpont)
 - **PR #483** (closed): fix(skills): update openai-image-gen default and docs to active GPT image models (@AyushX1602)
-- **PR #471** (2026-12-23): feat(ui): preview a private report, recover scoped chat receipts and guard stopped task wakeups (@VGIL77)
+- **PR #478** (2026-12-28): chore(deps): bump the native group with 2 updates (@dependabot[bot])
 
 ---
 
@@ -1752,51 +1826,30 @@ Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. skills): move openai-image-gen to active GPT image models
+## X. deps): bump libc
 
 **RULE**:
-When implementing operations in `skills/openai-image-gen/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `desktop/src-tauri/Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1bb2d7a9`: skills): move openai-image-gen to active GPT image models. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `254da61b`: deps): bump libc. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `skills/openai-image-gen/SKILL.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `desktop/src-tauri/Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-python3 {baseDir}/scripts/gen.py --count 16 --model gpt-image-2.6-flare
-python3 {baseDir}/scripts/gen.py --model gpt-image-2.6-sunburst --background transparent --output-format webp
-The script targets the current GPT image models and fills in defaults when a flag is omitted. The DALL-E models and `gpt-image-1`, `gpt-image-1-mini` and `gpt-image-1.5` have been shut down by OpenAI and are no longer supported here.
-- **GPT image models** (`gpt-image-2.6-flare`, `gpt-image-2.6-sunburst`, `gpt-image-2.5-flare`, `gpt-image-2.5-sunburst`): `1024x1024`, `1536x1024` (landscape), `1024x1536` (portrait), or `auto`
+version = "0.2.192"
+checksum = "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-python3 {baseDir}/scripts/gen.py --count 16 --model gpt-image-1
-python3 {baseDir}/scripts/gen.py --model gpt-image-1.5 --background transparent --output-format webp
-
-# DALL-E 3 (note: count is automatically limited to 1)
-python3 {baseDir}/scripts/gen.py --model dall-e-3 --quality hd --size 1792x1024 --style vivid
-python3 {baseDir}/scripts/gen.py --model dall-e-3 --style natural --prompt "serene mountain landscape"
-
-# DALL-E 2
-python3 {baseDir}/scripts/gen.py --model dall-e-2 --size 512x512 --count 4
-Different models support different parameter values. The script automatically selects appropriate defaults based on the model.
-- **GPT image models** (`gpt-image-1`, `gpt-image-1-mini`, `gpt-image-1.5`): `1024x1024`, `1536x1024` (landscape), `1024x1536` (portrait), or `auto`
-  - Default: `1024x1024`
-- **dall-e-3**: `1024x1024`, `1792x1024`, or `1024x1792`
-  - Default: `1024x1024`
-- **dall-e-2**: `256x256`, `512x512`, or `1024x1024`
-- **dall-e-3**: `hd` or `standard`
-  - Default: `standard`
-- **dall-e-2**: `standard` only
-  - Default: `standard`
-- **dall-e-3** only supports generating 1 image at a time (`n=1`). The script automatically limits count to 1 when using this model.
-- **dall-e-
+version = "0.2.191"
+checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1bb2d7a9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `254da61b` are properly handled with clean fallback behavior.

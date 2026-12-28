@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-28T21:01:16.477Z",
+  "last_updated": "2026-12-28T21:16:31.465Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3591,14 +3591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "content_hash": "d02376f54d7fdac8a23c50ab66c4fd7544c797415355a9c845815bf1703fad7f",
-      "verified_at": "2026-12-28T04:00:08.213Z",
+      "content_hash": "c4b103c4deb7b2c9013715955a3453069c1b1932acb39fa89e4140f0e54e82f0",
+      "verified_at": "2026-12-28T21:16:31.464Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T04:00:08.213Z"
+      "last_updated": "2026-12-28T21:16:31.464Z"
     },
     "adobe/react-spectrum": {
       "repository": "adobe/react-spectrum",
@@ -5271,14 +5271,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zeronsh-zeron",
-      "content_hash": "5049f28cce293bacde7ebee3b7920d1caaf8159593f20d616365c23df5fb2a89",
-      "verified_at": "2026-12-23T07:11:05.961Z",
+      "content_hash": "f7a428ddd406414e395dc3463f041d80b5ff286e1f2f8ea978b7c63ce49e0d1c",
+      "verified_at": "2026-12-28T21:16:16.163Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T07:11:05.961Z"
+      "last_updated": "2026-12-28T21:16:16.163Z"
     },
     "welldone-software/why-did-you-render": {
       "repository": "welldone-software/why-did-you-render",
@@ -7941,14 +7941,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-goss-org-goss",
-      "content_hash": "9f7aba3f6906646c885bd0694e73aded088c1d6cbf754ccc4663fd3c15a2fdb5",
-      "verified_at": "2026-12-20T20:35:36.748Z",
+      "content_hash": "17e6a7f35180a8b4900683bea0bb86dc773c8d389b9c79c9aa81576cfb65ee78",
+      "verified_at": "2026-12-28T21:16:24.055Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T20:35:36.748Z"
+      "last_updated": "2026-12-28T21:16:24.056Z"
     },
     "StarRocks/starrocks": {
       "repository": "StarRocks/starrocks",
@@ -12801,14 +12801,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rainbow-me-rainbow",
-      "content_hash": "3212894deeb61b4aff5963fa4e9b2fdb53a0d2605515990919d1b635c110b85c",
-      "verified_at": "2026-12-25T21:38:59.485Z",
+      "content_hash": "ffbc30fdc4b7961b9b5b1b10cda9322ce1cbcfde7ded76a97a9e2874d44f20be",
+      "verified_at": "2026-12-28T21:16:21.874Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T21:38:59.485Z"
+      "last_updated": "2026-12-28T21:16:21.874Z"
     },
     "zoontek/react-native-permissions": {
       "repository": "zoontek/react-native-permissions",

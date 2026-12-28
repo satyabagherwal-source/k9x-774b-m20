@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T21:01:30.191Z",
+  "last_updated": "2026-12-28T21:16:41.467Z",
   "total_records": 4947,
   "domains": {
     "A": {
@@ -21225,8 +21225,8 @@
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "content_hash": "e4cb5124cb45650219d2ed92992fb1075501920b4041140612c4a7728d0ee0e0",
-      "created_at": "2026-12-28T04:00:09.284Z"
+      "content_hash": "da3dc75dd238de693cf596717080333a58a620701cc69fccfdb9825a412d7594",
+      "created_at": "2026-12-28T21:16:32.213Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -25851,8 +25851,8 @@
       "title": "Architecture Intelligence: rainbow-me/rainbow Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rainbow-me-rainbow-architecture-intelligence-rainbow-me-rainbow-core-invariants.md",
       "repository": "rainbow-me/rainbow",
-      "content_hash": "a508193a892b988d95e4b355aa3676ca9e3d89bed5ce037bd4b52a202c69d3f8",
-      "created_at": "2026-12-25T21:39:00.409Z"
+      "content_hash": "ddc74daf1ccb75927d937298d7c09abddd925a470f2004465942b32efe6cb996",
+      "created_at": "2026-12-28T21:16:22.649Z"
     },
     "domain_intelligence-architecture-intelligence-rainbow-me-rainbow-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-rainbow-me-rainbow-learnings-core-invariants",
@@ -25860,8 +25860,8 @@
       "title": "Architecture Intelligence: rainbow-me-rainbow-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rainbow-me-rainbow-learnings-architecture-intelligence-rainbow-me-rainbow-learni.md",
       "repository": "rainbow-me-rainbow-learnings",
-      "content_hash": "3c8a1699a226e005c89238d7e810d1e44d975d20156dd9a3afab5f63d3bd8d1c",
-      "created_at": "2026-12-25T21:39:08.960Z"
+      "content_hash": "c5f29373a5eb8c7132655a5a73972e74ed50fb05015d51efb8570bb1ce977cfe",
+      "created_at": "2026-12-28T21:16:39.179Z"
     },
     "domain_intelligence-architecture-intelligence-clastix-kamaji-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-clastix-kamaji-core-invariants",
@@ -27850,8 +27850,8 @@
       "title": "Technical Construction Intelligence: zeronsh/zeron Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zeronsh-zeron-technical-construction-intelligence-zeronsh-zeron-core-invariants.md",
       "repository": "zeronsh/zeron",
-      "content_hash": "9e42fa39487ff5b3acaa4300af1c4700cabac145357efe8716181fb8a197087d",
-      "created_at": "2026-12-21T15:03:11.644Z"
+      "content_hash": "f3a31052b874108271ef2017d182b9b02e54d2c213b60be1d8555f04d402ef8d",
+      "created_at": "2026-12-28T21:16:16.959Z"
     },
     "domain_intelligence-technical-construction-intelligence-authzed-spicedb-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-authzed-spicedb-core-invariants",
@@ -27877,8 +27877,8 @@
       "title": "Technical Construction Intelligence: zeronsh-zeron-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zeronsh-zeron-learnings-technical-construction-intelligence-zeronsh-zeron-learni.md",
       "repository": "zeronsh-zeron-learnings",
-      "content_hash": "ab1df61f6d2dedb328fab2ebee83add71afb0af040f311225cf4f935b6318e6c",
-      "created_at": "2026-12-21T15:04:17.280Z"
+      "content_hash": "525822277b75a31dc636482589402858b235d1e97aa6f2c6108a2bb3978812c8",
+      "created_at": "2026-12-28T21:16:36.811Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensor": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensor",
@@ -53360,8 +53360,8 @@
       "title": "Architecture Intelligence: goss-org/goss Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-goss-org-goss-architecture-intelligence-goss-org-goss-core-invariants.md",
       "repository": "goss-org/goss",
-      "content_hash": "c29050c6f5141a652f51ca35fd5c09bd068b6867475ffa555c2a23ef7a57cab1",
-      "created_at": "2026-12-20T20:35:37.715Z"
+      "content_hash": "c4c08cc24c9f1b1b82e5a796f31dbcf2b7f09be2b7ffee96d265b32b7680650d",
+      "created_at": "2026-12-28T21:16:24.831Z"
     },
     "domain_intelligence-architecture-intelligence-goss-org-goss-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-goss-org-goss-learnings-core-invariants",
@@ -53369,8 +53369,8 @@
       "title": "Architecture Intelligence: goss-org-goss-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-goss-org-goss-learnings-architecture-intelligence-goss-org-goss-learnings-core-i.md",
       "repository": "goss-org-goss-learnings",
-      "content_hash": "6640dcc7229ab8dc3c5c0edfd81eb771feccab39a23127dfe9887532ca588907",
-      "created_at": "2026-12-20T20:35:47.956Z"
+      "content_hash": "6e3be97d4dcee78d234eafa2fe0c45308d0eab153ea16a9aa9d67d490a5ddcef",
+      "created_at": "2026-12-28T21:16:41.467Z"
     },
     "DOM-L-BAA30567": {
       "record_id": "DOM-L-BAA30567",

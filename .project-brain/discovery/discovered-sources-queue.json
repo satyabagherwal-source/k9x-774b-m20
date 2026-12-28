@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-28T21:01:21.939Z",
+  "updated_at": "2026-12-28T21:16:40.529Z",
   "stats": {
-    "total_discovered": 23640,
-    "approved_pending_harvest": 22490,
+    "total_discovered": 23645,
+    "approved_pending_harvest": 22491,
     "harvested_count": 0,
-    "rejected_count": 1150,
+    "rejected_count": 1154,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22452,
+      "COMMUNITY_AND_EXPERT": 22457,
       "OFFICIAL_DOCUMENTATION": 697,
       "STANDARDS_AND_SPECIFICATIONS": 269,
       "ENGINEERING_BLOGS": 16,
@@ -512062,6 +512062,88 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kuddev-pebrel-learnings.md",
         "fileName": "kuddev-pebrel-learnings.md"
+      }
+    },
+    "SRC-585C19CD1011": {
+      "id": "SRC-585C19CD1011",
+      "url": "http://localhost:29070/install/http?url=https%3A%2F%2Fapp-team.p.rainbow.me%2Fversion-bump-v2.0.53%2F4ccac8ecd593f5eb1d74b3a9801dca722eddf03d.app.zip&platform=ios&destination=simulator",
+      "title": "http://localhost:29070/install/http?url=https%3A%2F%2Fapp-team.p.rainbow.me%2Fversion-bump-v2.0.53%2F4ccac8ecd593f5eb1d74b3a9801dca722eddf03d.app.zip&platform=ios&destination=simulator",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-28T21:16:37.761Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md",
+        "fileName": "rainbow-me-rainbow-learnings.md"
+      }
+    },
+    "SRC-BE241E24855B": {
+      "id": "SRC-BE241E24855B",
+      "url": "http://localhost:29070/install/http?url=https%3A%2F%2Fapp-team.p.rainbow.me%2Fversion-bump-v2.0.53%2F4ccac8ecd593f5eb1d74b3a9801dca722eddf03d.ipa&platform=ios&destination=device",
+      "title": "http://localhost:29070/install/http?url=https%3A%2F%2Fapp-team.p.rainbow.me%2Fversion-bump-v2.0.53%2F4ccac8ecd593f5eb1d74b3a9801dca722eddf03d.ipa&platform=ios&destination=device",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-28T21:16:37.941Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md",
+        "fileName": "rainbow-me-rainbow-learnings.md"
+      }
+    },
+    "SRC-2F0D4BFD4B6C": {
+      "id": "SRC-2F0D4BFD4B6C",
+      "url": "http://localhost:29070/install/http?url=https%3A%2F%2Fapp-team.p.rainbow.me%2Ffix%2Fadd-cash-apple-pay-accessibility%2Fd34392d0d8bc9fccb589191e20affc636bc4c68b.app.zip&platform=ios&destination=simulator",
+      "title": "http://localhost:29070/install/http?url=https%3A%2F%2Fapp-team.p.rainbow.me%2Ffix%2Fadd-cash-apple-pay-accessibility%2Fd34392d0d8bc9fccb589191e20affc636bc4c68b.app.zip&platform=ios&destination=simulator",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-28T21:16:38.147Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md",
+        "fileName": "rainbow-me-rainbow-learnings.md"
+      }
+    },
+    "SRC-64ACDAF93E81": {
+      "id": "SRC-64ACDAF93E81",
+      "url": "http://localhost:29070/install/http?url=https%3A%2F%2Fapp-team.p.rainbow.me%2Ffix%2Fadd-cash-apple-pay-accessibility%2Fd34392d0d8bc9fccb589191e20affc636bc4c68b.ipa&platform=ios&destination=device",
+      "title": "http://localhost:29070/install/http?url=https%3A%2F%2Fapp-team.p.rainbow.me%2Ffix%2Fadd-cash-apple-pay-accessibility%2Fd34392d0d8bc9fccb589191e20affc636bc4c68b.ipa&platform=ios&destination=device",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-28T21:16:38.337Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md",
+        "fileName": "rainbow-me-rainbow-learnings.md"
+      }
+    },
+    "SRC-4D64B98EDDC9": {
+      "id": "SRC-4D64B98EDDC9",
+      "url": "https://github.com/zensical/zensical/compare/v0.1.6...v0.1.7",
+      "title": "https://github.com/zensical/zensical/compare/v0.1.6...v0.1.7",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T21:16:40.529Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goss-org-goss-learnings.md",
+        "fileName": "goss-org-goss-learnings.md"
       }
     }
   }
