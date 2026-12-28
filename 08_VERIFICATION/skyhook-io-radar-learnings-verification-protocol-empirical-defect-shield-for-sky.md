@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-26T23:05:44.881Z",
+  "timestamp": "2026-12-28T08:19:04.047Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-skyhook-io-radar-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [skyhook-io-radar-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-26T23:05:44.881Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-28T08:19:04.047Z`  
 > **Learning ID**: `LEARN-EVO-skyhook-io-radar-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source**: github ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
-> **Source Version**: `f1396f79`  
+> **Source Version**: `8d21bfec`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-26T23:05:31.147Z  
+> **Timestamp**: 2026-12-28T08:18:26.823Z  
 > **Learning ID**: `learn-github-skyhook-io-radar`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T23:05:31.141Z  
+> **Harvest Timestamp**: 2026-12-28T08:18:11.585Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The missing open-source Kubernetes UI with a built-in MCP server for AI agents. See what's broken, why, and what changed. Issues, Topology, event timeline, Helm, GitOps, live service traffic, and cluster audits - all in one Go binary.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4559 stars
+- **Stars / Engagement**: 4569 stars
 
 ---
 
@@ -555,8 +555,9 @@ import (
 	"time"
 
 	"github.com/skyhook-io/radar/internal/podlogs"
-	aicontext "github.com/skyhook-io/radar/pkg/ai/context"
 	"github.com/skyhook-io/radar/pkg/k8score"
+	radarlogs "github.com/skyhook-io/radar/pkg/logs"
+	"github.com/skyhook-io/radar/pkg/redaction"
 	batchv1 "k8s.io/api/batch/v1"
 	corev1 "k8s.io/api/core/v1"
 	apierrors "k8s.io/apimachinery/pkg/api/errors"
@@ -727,7 +728,7 @@ func hookJobEvidence(job *batchv1.Job) HookJobEvidence {
 			parts = append(parts, cond.Reason)
 		}
 		if cond.Message != "" {
-			parts = append(parts, truncateHookText(aicontext.RedactSecrets(cond.Message), 220))
+			parts = append(parts, truncateHookText(redaction.RedactSecrets(cond.Message), 220))
 		}
 		out.Conditions = append(out.Conditions, strings.Join(parts, ": "))
 	}
@@ -740,7 +741,7 @@ func hookPodEvidence(pod *corev1.Pod) HookPodEvidence {
 		Namespace: pod.Namespace,
 		Phase:     string(pod.Status.Phase),
 		Reason:    pod.Status.Reason,
-		Message:   truncateHookText(aicontext.RedactSecrets(pod.Status.Message), 220),
+		Message:   truncateHookText(redaction.RedactSecrets(pod.Status.Message), 220),
 	}
 	var ready, total int
 	consider := func(status corev1.ContainerStatus) {
@@ -752,10 +753,10 @@ func hookPodEvidence(pod *corev1.Pod) HookPodEvidence {
 		if out.Reason == "" {
 			if status.State.Waiting != nil {
 				out.Reason = status.State.Waiting.Reason
-				out.Message = truncateHookText(aicontext.RedactSecrets(status.State.Waiting.Message), 220)
+				out.Message = truncateHookText(redaction.RedactSecrets(status.State.Waiting.Message), 220)
 			} else if status.State.Terminated != nil && status.State.Terminated.ExitCode != 0 {
 				out.Reason = status.State.Terminated.Reason
-				out.Message = truncateHookText(aicontext.RedactSecrets(status.State.Terminated.Message), 220)
+				out.Message = truncateHookText(redaction.RedactSecrets(status.State.Terminated.Message), 220)
 			}
 		}
 	}
@@ -859,7 +860,7 @@ func listHookEvents(ctx context.Context, client kubernetes.Interface, namespace 
 			InvolvedName: event.InvolvedObject.Name,
 			Type:         event.Type,
 			Reason:       event.Reason,
-			Message:      truncateHookText(aicontext.RedactSecrets(event.Message), 260),
+			Message:      truncateHookText(redaction.RedactSecrets(event.Message), 260),
 			Count:        event.Count,
 			LastSeen:     formatHookTime(hookEventTime(event)),
 		})
@@ -869,9 +870,7 @@ func listHookEvents(ctx context.Context, client kubernetes.Interface, namespace 
 
 func hookEventTime(event corev1.Event) time.Time {
 	if !event.EventTime.Time.IsZero() {
-		return event.EventTime.Time
-	}
-	if !event.LastTimestamp.Time
+		return event.EventTim
 ```
 
 ### Core Architecture Module: `internal/imageutil/image.go`
@@ -1518,7 +1517,7 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	aicontext "github.com/skyhook-io/radar/pkg/ai/context"
+	"github.com/skyhook-io/radar/pkg/redaction"
 	corev1 "k8s.io/api/core/v1"
 	"k8s.io/apimachinery/pkg/labels"
 )
@@ -1607,7 +1606,7 @@ func corefileRules(corefile string) []corefileRule {
 		for _, l := range rawLines[first-1 : last] {
 			lines = append(lines, strings.TrimSpace(l))
 		}
-		text := aicontext.BeforeCut(strings.Join(lines, "\n"), maxCoreDNSRuleChars)
+		text := redaction.BeforeCut(strings.Join(lines, "\n"), maxCoreDNSRuleChars)
 		if len(text) <= maxCoreDNSRuleChars {
 			return text, false
 		}
@@ -2304,807 +2303,729 @@ func Page(members []Member, after string, limit int) (page []Member, more bool) 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `df21b476` (2026-12-25)
-**Commit Message**: Require k8s-ui 1.25.1 in radar-app, the version that shipped (#3480)
+### Incident Patch 1: `916be9e7` (2026-12-27)
+**Commit Message**: feat(logs): harden Log Viewer severity detection, logfmt badge parity, and worker traceback grouping (#3524)
 
-`radar-app` 1.25.1 can't be installed: it requires `k8s-ui` 1.26.0 or
-newer, and the newest published `k8s-ui` is 1.25.1. `npm install` stops
-with `ERESOLVE`.
+## Summary
 
-#3393 raised the requirement for a new `k8s-ui` export and assumed the
-next release would be 1.26.0. That export shipped in 1.25.1, so the
-requirement is now `>=1.25.1`.
+Hardens Radar's frontend Log Viewer severity detection, structured
+logfmt badge rendering, and Python stack-trace grouping — backed by a
+shared 203-vector real-world conformance fixture
+(`pkg/ai/context/testdata/log_severity.json`) that both the UI and
+upcoming Go backend severity detection will validate against.
 
-The publish workflow's comment said to raise the requirement but not to
-what. It now says: the next patch after the latest `k8s-ui` tag, which
-any later release satisfies.
+Previously, the Log Viewer had three user-visible failure modes on real
+cluster logs:
+- **Missed real errors & badge mismatches:** Python/OTel numeric+text
+logfmt pairs (`level=40 levelname=ERROR`, `severity=17
+severityText=ERROR`), duplicate `slog` `level=` keys, unquoted logfmt
+fields (`msg=[INFO] level=error`), crash heads followed by uppercase
+tokens (`panic: failed to open LOG file`, `ValueError: invalid log
+level: INFO`), CRI double-timestamps before `E!`, `npm ERR!`, native
+crash signals (`*** SIGSEGV ***`), and fatal runtime messages (`address
+already in use`) were misclassified or rendered with conflicting badge
+colors and labels.
+- **False-positive error noise:** Prometheus zero-valued metrics
+(`http_requests_total{status="error"} 0`), zero-c
 
-## After merging
-
-This only reaches consumers in a new `radar-app` release (1.25.2).
-`k8s-ui` doesn't need one: `web/src` hasn't changed since 1.25.1.
-
-## Checks
-
-- `npm install` of the two published 1.25.1 packages in an empty project
-fails with `ERESOLVE`.
-- `npm ci` accepts the changed lockfile, and the test that compares
-`web/package.json` with the lockfile passes.
-
-**File**: `.github/workflows/publish-radar-app.yml` (modified, +3/-1)
+**File**: `packages/k8s-ui/src/components/logs/StructuredLogLine.test.tsx` (modified, +21/-0)
 ```diff
-@@ -7,7 +7,9 @@ name: Publish @skyhook-io/radar-app
- # The floor is the k8s-ui peer range in web/package.json. Any PR that imports a
- # newly added k8s-ui export must raise it in the same change — otherwise this
- # package advertises compatibility with a k8s-ui that cannot compile it, and
--# consumers fail at build time with "has no exported member".
-+# consumers fail at build time with "has no exported member". Raise it to the next
-+# patch after the latest k8s-ui tag: a floor above the version that ships makes
-+# radar-app impossible to install.
- 
- on:
-   push:
-```
-
-**File**: `package-lock.json` (modified, +1/-1)
-```diff
-@@ -6685,7 +6685,7 @@
-         "vite": "^8.3.8"
-       },
-       "peerDependencies": {
--        "@skyhook-io/k8s-ui": ">=1.26.0",
-+        "@skyhook-io/k8s-ui": ">=1.25.1",
-         "@tanstack/react-query": ">=5",
-         "@xyflow/react": ">=12.0.0",
-         "clsx": ">=2",
-```
-
-**File**: `web/README.md` (modified, +1/-1)
-```diff
-@@ -10,7 +10,7 @@ This package is source-only — it ships TypeScript + TSX files under `src/`. Co
- npm install @skyhook-io/radar-app
- ```
- 
--Peer deps: `react >=19`, `react-dom >=19`, `react-router-dom >=7`, `@tanstack/react-query >=5`, `@skyhook-io/k8s-ui >=1.26.0`, plus `clsx`, `tailwind-merge`, `lucide-react`, `@xyflow/react`, `elkjs`.
-+Peer deps: `react >=19`, `react-dom >=19`, `react-router-dom >=7`, `@tanstack/react-query >=5`, `@skyhook-io/k8s-ui >=1.25.1`, plus `clsx`, `tailwind-merge`, `lucide-react`, `@xyflow/react`, `elkjs`.
- 
- ## Use
- 
-```
-
-**File**: `web/package.json` (modified, +1/-1)
-```diff
-@@ -43,7 +43,7 @@
-     "yaml": "^2.9.1"
-   },
-   "peerDependencies": {
--    "@skyhook-io/k8s-ui": ">=1.26.0",
-+    "@skyhook-io/k8s-ui": ">=1.25.1",
-     "@tanstack/react-query": ">=5",
-     "@xyflow/react": ">=12.0.0",
-     "clsx": ">=2",
-```
-
----
-
-### Incident Patch 2: `ff4bcf47` (2026-12-25)
-**Commit Message**: Warn in the Pods list when a container is near its memory limit (#3468)
-
-The Memory column in the Pods list adds up all containers. In the first
-picture, `checkout-api` looks fine at 27%, although two of its three
-containers are at about 90% of their own limits and close to being
-OOMKilled.
-
-A red triangle after the numbers now means a running container is above
-85% of its own memory limit. The rest of the cell is unchanged; the
-column starts 16px wider so long amounts still fit. When the Pod's bar
-is red already, there is no triangle, because the bar says it.
-
-Hovering explains the triangle and shows a bar per container with its
-name, usage, limit and percentage. CPU has the same bars. Containers
-near their limit are always listed. A stopped container says "not
-running" instead of showing its last reading.
-
-No new column, setting, Issue or server change.
-
-**Before**
-
-![Pods list on
-main](https://github.com/user-attachments/assets/8376b999-a64f-48a3-9c55-ef67baf3e1bc)
-
-**After**
-
-![Pods list with the
-triangle](https://github.com/user-attachments/assets/9caa96c4-e33a-4c12-b637-c42d8606086f)
-
-**On hover**
-
-![Popup with the
-explanation](https://github.com/user-attachments/assets/8371d
-
-**File**: `packages/k8s-ui/src/components/resources/ResourcesView.per-container.test.ts` (modified, +71/-2)
-```diff
-@@ -1,7 +1,7 @@
+@@ -3,6 +3,7 @@ import { act } from 'react'
  import { renderToStaticMarkup } from 'react-dom/server'
- import { describe, expect, it } from 'vitest'
- import type { ContainerResourceMetrics } from '../../types'
--import { buildContainerResourceTooltip, podAggregate, readContainer } from './ResourcesView'
-+import { buildContainerResourceTooltip, hiddenMemoryRisks, podAggregate, readContainer } from './ResourcesView'
+ import { createRoot } from 'react-dom/client'
+ import { describe, expect, it, vi } from 'vitest'
++import { detectLevel } from '../../utils/log-level'
+ import { StructuredLogLine } from './StructuredLogLine'
  
- // Build a CPU-only container fixture; memory fields default to 0.
- function cpu(name: string, usage: number, request: number, limit: number): ContainerResourceMetrics {
-@@ -155,7 +155,9 @@ describe('buildContainerResourceTooltip with a pod-level budget', () => {
-     expect(html).not.toContain('no limit')
-     expect(html).toContain('pod limit')
-     expect(html).toContain('Pod (shared)')
--    expect(html).toContain('400m · 40% · 1000m limit · req 500m')
-+    expect(html).toContain('400m / 1000m')
-+    expect(html).toContain('data-marker-percent="50"')
-+    expect(html).toContain('</span>request</span>')
+ const render = (content: string) => renderToStaticMarkup(<StructuredLogLine content={content} level="info" wordWrap={false} />)
+@@ -44,6 +45,26 @@ describe('StructuredLogLine summary', () => {
+     expect(html).toContain('>record<')
+     expect(html).not.toContain('unverified nested text')
    })
++
++  it.each([
++    { line: 'level=40 levelname=ERROR msg="startup failed"', wantLevel: 'error', wantBadge: 'ERROR' },
++    { line: 'severity=17 severityText=ERROR msg="cannot open WAL"', wantLevel: 'error', wantBadge: 'ERROR' },
++    { line: 'ts=now severity=error level=info msg="failed"', wantLevel: 'info', wantBadge: 'INFO' },
++    { line: 'level=INFO msg="client log level set" level=error', wantLevel: 'info', wantBadge: 'INFO' },
++    { line: 'ts=now level=error, severity=info msg="failed"', wantLevel: 'error', wantBadge: 'ERROR' },
++    { line: 'ts=now host=svc-error:8080 level=info msg="connected"', wantLevel: 'info', wantBadge: 'INFO' },
++    { line: 'ts=now msg=Error: level=info', wantLevel: 'info', wantBadge: 'INFO' },
++    { line: 'ts=now msg=[log] level=error', wantLevel: 'error', wantBadge: 'ERROR' },
++    { line: 'ts=now msg=[INFO] level=error', wantLevel: 'error', wantBadge: 'ERROR' },
++    { line: 'ts=now msg=java.lang.IllegalStateException: level=info', wantLevel: 'info', wantBadge: 'INFO' },
++    { line: 'ts=now level=info "upstream level=error ok" status=200', wantLevel: 'info', wantBadge: 'INFO' },
++  ])('matches detectLevel severity and rendered badge on mixed logfmt: $line', ({ line, wantLevel, wantBadge }) => {
++    const detected = detectLevel(line)
++    expect(detected.level).toBe(wantLevel)
++    expect(detected.source).toBe('structured')
++    const html = renderToStaticMarkup(<StructuredLogLine content={line} level={detected.level} isLogfmt wordWrap={false} />)
++    expect(html).toContain(`>${wantBadge}<`)
++  })
+ })
  
-   it('keeps "no limit" when there is no pod-level budget', () => {
-@@ -164,3 +166,70 @@ describe('buildContainerResourceTooltip with a pod-level budget', () => {
-     expect(html).not.toContain('Pod (shared)')
+ it.each([false, true])('keeps annotations intact with word wrapping, expanded=%s', (expanded) => {
+```
+
+**File**: `packages/k8s-ui/src/utils/log-format.test.ts` (modified, +28/-1)
+```diff
+@@ -1,5 +1,5 @@
+ import { describe, expect, it } from 'vitest'
+-import { formatLogTimestamp, highlightJson, tokenizeJson, unescapeJsonStrings, type TimestampFormat } from './log-format'
++import { formatLogTimestamp, highlightJson, parseLogfmt, tokenizeJson, unescapeJsonStrings, type TimestampFormat } from './log-format'
+ 
+ it('uses the default local clock for an unknown format from a JavaScript caller', () => {
+   const ts = '2026-11-01T05:30:00Z'
+@@ -44,3 +44,30 @@ describe('JSON highlighting', () => {
+     expect(highlightJson(text)).toBe(text)
    })
  })
 +
-+describe('hiddenMemoryRisks', () => {
-+  const pod = (states: Record<string, 'running' | 'waiting'>, sidecars: string[] = []) => {
-+    const statuses = Object.entries(states).map(([name, state]) => ({ name, ready: state === 'running', state: { [state]: {} } }))
-+    const isSidecar = ({ name }: { name: string }) => sidecars.includes(name)
-+    return {
-+      spec: {
-+        containers: statuses.filter(s => !isSidecar(s)).map(({ name }) => ({ name })),
-+        initContainers: sidecars.map(name => ({ name, restartPolicy: 'Always' })),
-+      },
-+      status: { phase: 'Running', containerStatuses: statuses.filter(s => !isSidecar(s)), initContainerStatuses: statuses.filter(isSidecar) },
-+    }
-+  }
-+
-+  const risks = (resource: ReturnType<typeof pod>, list: ContainerResourceMetrics[]) =>
-+    hiddenMemoryRisks(resource, { list, ...podAggregate(list, 'memory') })
-+
-+  it('reports a container strictly above 85% of its own limit, highest first', () => {
-+    const states = pod({ a: 'running', b: 'running', c: 'running' })
-+    expect(risks(states, [mem('a', 85, 0, 100), mem('b', 5, 0, 900)])).toEqual([])
-+    expect(risks(states, [mem('a', 300, 100, 0), mem('b', 5, 0, 900)])).toEqual([])
-+    expect(risks(states, [mem('a', 86, 0, 100), mem('b', 5, 0, 900), mem('c', 95, 0, 100)])).toEqual(['c 95%', 'a 86%'])
-+  })
-+
-+  it("stays quiet when the pod's bar is red already", () => {
-+    expect(risks(pod({ a: 'running' }), [mem('a', 95, 0, 100)])).toEqual([])
-+    expect(risks(pod({ a: 'running', b: 'running' }), [mem('a', 95, 0, 100), mem('b', 800, 0, 900)])).toEqual([])
-+  })
-+
-+  it("counts native sidecars and ignores a stopped container's last sample", () => {
-+    const metrics = [mem('a', 95, 0, 100), mem('b', 90, 0, 100), mem('idle', 5, 0, 900)]
-+    expect(risks(pod({ a: 'waiting', b: 'running', idle: 'running' }, ['b']), metrics)).toEqual(['b 90%'])
-+    expect(risks(pod({ a: 'waiting', b: 'waiting', idle: 'running' }), metrics)).toEqual([])
++describe('parseLogfmt', () => {
++  it('trims trailing punctuation only on unquoted level fields, keeps first duplicate level, skips quoted spans, and stays linear on long comma runs', () => {
++    expect(parseLogfmt('ts=now level=error, dsn=host=db;port=5;')).toEqual({
++      ts: 'now',
++      level: 'error',
++      dsn: 'host=db;port=5;',
++    })
++    expect(parseLogfmt('level=INFO msg="client log level set" level=error')).toEqual({
++      level: 'INFO',
++      msg: 'client log level set',
++    })
++    expect(parseLogfmt('ts=now level=\' severity=50 msg=ok')).toEqual({
++      ts: 'now',
++      level: '\'',
++      severity: '50',
++      msg: 'ok',
++    })
++    expect(parseLogfmt('ts=now level=info "upstream level=error ok" status=200')).toEqual({
++      ts: 'now',
++      level: 'info',
++      status: '200',
++    })
++    const longCommas = ','.repeat(16_000) + 'x'
++    expect(parseLogfmt(`ts=now level=${longCommas} msg=ok`)?.level).toBe(longCommas)
 +  })
 +})
-+
-+describe('buildContainerResourceTooltip rows', () => {
-+  const html = (containers: ContainerResourceMetrics[], running?: string[]) =>
-+    renderToStaticMarkup(buildContainerResourceTooltip('Memory', containers, 'memory', n => `${n}Mi`, undefined, undefined, running && new Set(running)))
-+  const text = (containers: ContainerResourceMetrics[], running?: string[]) => html(containers, running).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
-+
-+  it('puts limited containers first, so one near its limit is never behind the cap', () => {
-+    expect(text([mem('req-1', 300, 100, 0), mem('req-2', 200, 100, 0), mem('free', 50, 0, 0), mem('hot', 95, 0, 100)]))
-+      .toBe('Memory by container hot 95Mi / 100Mi 95% req-1 300Mi / 100Mi request 300% req-2 200Mi / 100Mi request 200% +1 more → open pod')
-+  })
-+
-+  it('lists every container near its limit, even past the cap', () => {
-+    expect(text([mem('a', 96, 0, 100), mem('b', 94, 0, 100), mem('c', 91, 0, 100), mem('d', 88, 0, 100), mem('idle', 5, 0, 100)]))
-+      .toMatch(/ d 88Mi \/ 100Mi 88% \+1 more/)
-+  })
-+
-+  it("explains the cell's triangle, only when there is one", () => {
-+    const explained = (count: number) =>
-+      renderToStaticMarkup(buildContainerResourceTooltip('Memory', [mem('a', 95, 0, 100)], 'memory', n => `${n}Mi`, undefined, undefined, undefined, count))
-+    expect(explained(1)).toContain('A container is near its memory limit')
-+    expect(explained(1)).toContain('It can be OOMKilled even if the pod total looks fine.')
-+    expect(explained(2)).toContain('2 containers are near their memory limits')
-+    expect(explained(0)).not.toContain('OOMKilled')
-+  })
-+
-+  it("never shows a stopped container's last sample as a warning", () => {
-+    const containers = [mem('worker', 
 ```
 
-**File**: `packages/k8s-ui/src/components/resources/ResourcesView.scope-columns.test.tsx` (modified, +257/-0)
+**File**: `packages/k8s-ui/src/utils/log-format.ts` (modified, +59/-5)
 ```diff
-@@ -224,3 +224,260 @@ it('names a node problem on the Status icon for screen readers', () => {
-   const icon = host!.querySelector<HTMLElement>('tbody [role=img]')!
-   expect(icon.getAttribute('aria-label')).toMatch(/disk ?pressure/i)
- })
-+
-+it('marks a pod whose container is near its memory limit, and leaves other rows and CPU alone', () => {
-+  const Mi = 1024 * 1024
-+  const multiPod = (name: string, containerStates: Array<{ name: string; running?: boolean; ready?: boolean; waiting?: boolean; terminated?: boolean; isSidecar?: boolean }>) => ({
-+    apiVersion: 'v1', kind: 'Pod',
-+    metadata: { name, namespace: 'app', uid: `app/${name}` },
-+    spec: {
-+      containers: containerStates.filter(c => !c.isSidecar).map(c => ({ name: c.name, image: 'example' })),
-+      initContainers: containerStates.filter(c => c.isSidecar).map(c => ({ name: c.name, image: 'example', restartPolicy: 'Always' })),
-+    },
-+    status: {
-+      phase: 'Running',
-+      containerStatuses: containerStates.filter(c => !c.isSidecar).map(c => ({
-+        name: c.name,
-+        ready: c.ready ?? Boolean(c.running),
-+        state: c.running ? { running: { startedAt: '2026-01-01T00:00:00Z' } } : c.waiting ? { waiting: { reason: 'CrashLoopBackOff' } } : { terminated: { reason: 'OOMKilled' } },
-+      })),
-+      initContainerStatuses: containerStates.filter(c => c.isSidecar).map(c => ({
-+        name: c.name,
-+        ready: c.ready ?? Boolean(c.running),
-+        state: c.running ? { running: { startedAt: '2026-01-01T00:00:00Z' } } : { terminated: { reason: 'Completed' } },
-+      })),
-+    },
-+  })
-+
-+  const items = [
-+    multiPod('hot-limit', [{ name: 'worker', running: true }, { name: 'idle', running: true }]),
-+    multiPod('hot-partial', [{ name: 'app', running: true }, { name: 'idle', running: true }]),
-+    multiPod('hot-multi', [{ name: 'worker', running: true }, { name: 'cache', running: true }, { name: 'idle', running: true }]),
-+    {
-+      ...multiPod('hot-pod-budget', [{ name: 'app', running: true }, { name: 'sidecar', running: true }]),
-+      spec: {
-+        resources: { limits: { memory: '1Gi' } },
-+        containers: [{ name: 'app', image: 'example' }, { name: 'sidecar', image: 'example' }],
-+        initContainers: [],
-+      },
-+    },
-+    {
-+      ...multiPod('pod-budget-only', [{ name: 'app', running: true }, { name: 'sidecar', running: true }]),
-+      spec: {
-+        resources: { limits: { memory: '1Gi' } },
-+        containers: [{ name: 'app', image: 'example' }, { name: 'sidecar', image: 'example' }],
-+        initContainers: [],
-+      },
-+    },
-+    multiPod('request-only', [{ name: 'app', running: true }, { name: 'idle', running: true }]),
-+    multiPod('already-red', [{ name: 'a', running: true }, { name: 'b', running: true }]),
-+    multiPod('single-hot', [{ name: 'solo', running: true }]),
-+    multiPod('stopped-hot', [{ name: 'crashed', waiting: true }, { name: 'idle', running: true }]),
-+    multiPod('terminated-hot', [{ name: 'job', terminated: true }, { name: 'sidecar', running: true }]),
-+    multiPod('unready-hot', [{ name: 'warming', running: true, ready: false }, { name: 'idle', running: true }]),
-+    multiPod('sidecar-hot', [{ name: 'app', running: true }, { name: 'istio-proxy', running: true, isSidecar: true }]),
-+    multiPod('older-radar', [{ name: 'a', running: true }, { name: 'b', running: true }]),
-+  ]
-+
-+  const topPodMetrics = [
-+    {
-+      namespace: 'app', name: 'hot-limit',
-+      cpu: 950_000_000, cpuRequest: 0, cpuLimit: 2_000_000_000,
-+      memory: 115 * Mi, memoryRequest: 0, memoryLimit: 1000 * Mi,
-+      containers: [
-+        { name: 'worker', cpu: 950_000_000, cpuRequest: 0, cpuLimit: 1_000_000_000, memory: 95 * Mi, memoryRequest: 0, memoryLimit: 100 * Mi },
-+        { name: 'idle', cpu: 0, cpuRequest: 0, cpuLimit: 1_000_000_000, memory: 20 * Mi, memoryRequest: 0, memoryLimit: 900 * Mi },
-+      ],
-+    },
-+    {
-+      namespace: 'app', name: 'hot-partial',
-+      cpu: 10_000_000, cpuRequest: 0, cpuLimit: 0,
-+      memory: 60 * Mi, memoryRequest: 0, memoryLimit: 60 * Mi,
-+      containers: [
-+        { name: 'app', cpu: 5_000_000, cpuRequest: 0, cpuLimit: 0, memory: 57 * Mi, memoryRequest: 0, memoryLimit: 60 * Mi },
-+        { name: 'idle', cpu: 5_000_000, cpuRequest: 0, cpuLimit: 0, memory: 3 * Mi, memoryRequest: 0, memoryLimit: 0 },
-+      ],
-+    },
-+    {
-+      namespace: 'app', name: 'hot-multi',
-+      cpu: 10_000_000, cpuRequest: 0, cpuLimit: 0,
-+      memory: 204 * Mi, memoryRequest: 0, memoryLimit: 1100 * Mi,
-+      containers: [
-+        { name: 'worker', cpu: 5_000_000, cpuRequest: 0, cpuLimit: 0, memory: 95 * Mi, memoryRequest: 0, memoryLimit: 100 * Mi },
-+        { name: 'cache', cpu: 5_000_000, cpuRequest: 0, cpuLimit: 0, memory: 89 * Mi, memoryRequest: 0, memoryLimit: 100 * Mi },
-+        { name: 'idle', cpu: 0, cpuRequest: 0, cpuLimit: 0, memory: 20 * Mi, memoryRequest: 0, memoryLimit: 900 * Mi },
-+      ],
-+    },
-+    {
-+      namespace: 'app
-```
-
-**File**: `packages/k8s-ui/src/components/resources/ResourcesView.tsx` (modified, +88/-44)
-```diff
-@@ -60,7 +60,7 @@ import {
-   PanelLeft,
- } from 'lucide-react'
- import { clsx } from 'clsx'
--import { ResourceBar } from '../ui/ResourceBar'
-+import { ResourceBar, ResourceTrack, UTILIZATION_DANGER_PERCENT } from '../ui/ResourceBar'
- import { CertaintyGlyph } from '../facts/certainty'
- import { NodePodsCell, NodeRequestedCell, NodeUsageCell, nodePodsSortValue, nodeRequestedLabel, nodeRequestedSortValue, nodeRequestsMark, nodeUsageLabel, nodeUsageSortValue, readNode, type NodeMetricsState } from './node-metric-cells'
- import type { SelectedResource, APIResource, Capabilities } from '../../types'
-@@ -182,6 +182,7 @@ import {
-   getLogContainerNames,
-   getDefaultLogContainerName,
-   getInitContainerNames,
-+  getExecContainerNames,
- } from './resource-utils'
- import { TRIVY_GROUP, searchTrivyFindings, type TrivyFindingMatch, type TrivyFindingsSearch } from './resource-utils-trivy'
- import { getGenericResourceStatus } from './generic-status'
-@@ -808,7 +809,7 @@ const KNOWN_COLUMNS: Record<string, Column[]> = {
-     { key: 'containers', label: 'Containers', width: 'w-32', tooltip: 'Container readiness; hover each square for name and state' },
-     { key: 'status', label: 'Status', width: 'w-40' },
-     { key: 'cpu', label: 'CPU', width: 'w-40', tooltip: 'CPU usage / limit (marker = request)' },
--    { key: 'memory', label: 'Memory', width: 'w-40', tooltip: 'Memory usage / limit (marker = request)' },
-+    { key: 'memory', label: 'Memory', width: 'w-44', tooltip: 'Memory usage / limit (marker = request). The triangle means a container is above 85% of its own limit; hover to see which.' },
-     { key: 'restarts', label: 'Restarts', width: 'w-28' },
-     { key: 'gpu', label: 'GPU', width: 'w-28', tooltip: 'Effective GPU request (requests, falling back to limits) summed across containers', defaultVisible: false },
-     { key: 'podIP', label: 'Pod IP', width: 'w-32', defaultVisible: false },
-@@ -9686,7 +9687,8 @@ function PodCell({ resource, column }: { resource: any; column: string }) {
-       if (!m) return <span className="text-sm text-theme-text-tertiary">-</span>
-       const label = isCPU ? 'CPU' : 'Memory'
-       const format = isCPU ? formatCPU : formatMemoryShort
--      const { list, podRequest, podLimit, mode, totalUsage, denom, markerPct, unlimitedCount } = podUsage(resource, m, kind)
-+      const usage = podUsage(resource, m, kind)
-+      const { list, podRequest, podLimit, mode, totalUsage, denom, markerPct, unlimitedCount } = usage
-       if (totalUsage === 0) return <span className="text-sm text-theme-text-tertiary">-</span>
- 
-       // Pod-vs-node context: how full the pod's node is (the risk signal) and
-@@ -9711,7 +9713,16 @@ function PodCell({ resource, column }: { resource: any; column: string }) {
-       const podBudget = podLimit && m.containers?.length
-         ? { usage: totalUsage, limit: podLimit, request: podRequest }
-         : undefined
--      const tip = buildContainerResourceTooltip(label, list, kind, format, nodeCtx, podBudget)
-+      // Metrics keep a stopped container's last sample until the pod expires. Without
-+      // a breakdown, the one row is a container only when the pod has just one.
-+      const running = m.containers?.length || getExecContainerNames(resource).length === 1
-+        ? new Set(getExecContainerNames(resource, { runningOnly: true }))
-+        : undefined
-+      const nearLimit = isCPU ? [] : hiddenMemoryRisks(resource, usage)
-+      const tip = buildContainerResourceTooltip(label, list, kind, format, nodeCtx, podBudget, running, nearLimit.length)
-+      const mark = nearLimit.length > 0 && (
-+        <AlertTriangle role="img" aria-label={`Near memory limit: ${nearLimit.join(', ')}`} className={clsx('h-3 w-3 shrink-0', SEVERITY_TEXT.error)} />
-+      )
- 
-       // Every container is limited → aggregate bar against the summed limit; a
-       // real pod-level ceiling, so it may go red.
-@@ -9724,6 +9735,7 @@ function PodCell({ resource, column }: { resource: any; column: string }) {
-             percent={pct}
-             colorScheme={getBulletBarScheme(pct, markerPct)}
-             markerPercent={markerPct}
-+            mark={mark}
-             tooltip={tip}
-           />
-         )
-@@ -9749,9 +9761,10 @@ function PodCell({ resource, column }: { resource: any; column: string }) {
-       const tag = mode === 'partial' ? `${unlimitedCount} unbounded` : 'no limit'
-       return (
-         <Tooltip content={tip} delay={200} position="top" wrapperClassName="w-full min-w-0">
--          <span className="inline-flex items-center gap-1.5 min-w-0">
-+          <span className="inline-flex items-center gap-1.5 min-w-0 max-w-full">
-             <span className="text-sm text-theme-text-secondary font-mono">{format(totalUsage)}</span>
--            <span className="text-[10px] text-theme-text-tertiary shrink-0">{tag}</span>
-+            <span className="text-[10px] text-theme-text-tertiary truncate">{tag}</span>
-+            {mark}
-           </span>
-         </Tooltip>
-       )
-```
-
-**File**: `packages/k8s-ui/src/components/resources/column-content-width.test.ts` (modified, +5/-0)
-```diff
-@@ -232,6 +232,11 @@ describe('usageLabelWidth', () => {
-     expect(usageLabelWidth({ usage: '5m', tag: 'no limit' }, measure)).toBe(20 + 6 + 80)
-     expect(usageLabelWidth(null, measure)).toBe(10)
-   })
-+
-+  it('leaves room for the warning mark', () => {
-+    expect(usageLabelWidth({ used: '1', total: '2', percent: '3%', mark: true }, measure)).toBe('1 / 2'.length * 10 + 4 + 20 + 16)
-+    expect(usageLabelWidth({ usage: '5m', tag: 'no limit', mark: true }, measure)).toBe(20 + 6 + 80 + 18)
-+  })
- })
- 
- describe('curated grow and fit columns', () => {
-```
-
-**File**: `packages/k8s-ui/src/components/resources/column-content-width.ts` (modified, +5/-3)
-```diff
-@@ -402,13 +402,15 @@ export function containerSquaresWidth(squares: { isInit?: boolean }[]): number {
+@@ -454,9 +454,50 @@ export function unescapeJsonStrings(text: string): string {
+   return result + text.slice(copied)
  }
  
- /** What a usage bar shows, for measuring: "used / limit" and a percentage, or a bare usage and a tag. */
--export type UsageLabel = { used: string; total: string; percent: string } | { usage: string; tag: string }
-+export type UsageLabel = ({ used: string; total: string; percent: string } | { usage: string; tag: string }) & { mark?: boolean }
+-// logfmt detection and parsing
++// logfmt detection and parsing — shared with log-level.ts so severity detection
++// and structured logfmt rendering tokenize the exact same pairs.
  
- /** Width of a usage bar's label, as ResourceBar and the no-limit cell lay it out. */
- export function usageLabelWidth(label: UsageLabel | null, measure: MeasureText): number {
-   if (!label) return measure('-', 'body')
--  if ('usage' in label) return measure(label.usage, 'monoSm') + 6 + measure(label.tag, 'tiny')
--  return measure(`${label.used} / ${label.total}`, 'monoXs') + 4 + measure(label.percent, 'mono10')
-+  const gap = 'usage' in label ? 6 : 4
-+  const mark = label.mark ? gap + 12 : 0
-+  if ('usage' in label) return measure(label.usage, 'monoSm') + gap + measure(label.tag, 'tiny') + mark
-+  return measure(`${label.used} / ${label.total}`, 'monoXs') + gap + measure(label.percent, 'mono10') + mark
- }
+-const LOGFMT_PAIR_RE = /(?:^|\s)([a-zA-Z_][\w.]*)=((?:"(?:[^"\\]|\\.)*")|(?:[^\s]*))/g
++export const LOGFMT_PAIR_RE = /(?:^|\s)([a-zA-Z_][\w.-]*)=((?:"(?:[^"\\]|\\.)*")|(?:'(?:[^'\\]|\\.)*')|(?:[^\s]*))/g
++
++export const LEVEL_FIELD_KEYS = ['level', 'level_name', 'lvl', 'severity', 'levelname', 'severityText', 'log.level'] as const
++export const LOGFMT_LEVEL_KEYS = new Set<string>(LEVEL_FIELD_KEYS)
++
++/**
++ * Replace characters inside balanced double-quoted strings and `='...'`
++ * single-quoted logfmt values with spaces of the same length in a single O(n)
++ * pass so token and header scans ignore text inside quoted values without
++ * shifting offsets or disturbing prose apostrophes.
++ */
++export function maskQuotedSpans(s: string): string {
++  if (!s.includes('"') && !s.includes('\'')) return s
++  const parts: string[] = []
++  let copied = 0
++  for (let i = 0; i < s.length; i++) {
++    const quote = s[i]
++    if (quote !== '"' && !(quote === '\'' && i > 0 && s[i - 1] === '=')) continue
++    let j = i + 1
++    while (j < s.length) {
++      if (s[j] === '\\' && j + 1 < s.length) {
++        j += 2
++        continue
++      }
++      if (s[j] === quote) break
++      j++
++    }
++    if (j >= s.length) {
++      // Unterminated quote: stop scanning immediately to stay O(n).
++      break
++    }
++    if (j > i + 1) {
++      parts.push(s.slice(copied, i + 1), ' '.repeat(j - i - 1))
++      copied = j
++    }
++    i = j
++  }
++  if (copied === 0) return s
++  parts.push(s.slice(copied))
++  return parts.join('')
++}
  
  /**
+  * Detect if a log line is in logfmt format (key=value pairs).
+@@ -475,20 +516,33 @@ export function isLogfmt(content: string): boolean {
+ 
+ /**
+  * Parse a logfmt line into a key-value record.
+- * Handles quoted values with escape sequences.
++ * Handles quoted values with escape sequences, skips pairs inside standalone
++ * quoted spans, and keeps the first occurrence of duplicate level keys (matching
++ * Go slog text output where the logger's own level comes first).
+  */
+ export function parseLogfmt(content: string): Record<string, string> | null {
++  const masked = maskQuotedSpans(content)
+   const result: Record<string, string> = {}
+   let count = 0
+   let match: RegExpExecArray | null
+   const re = new RegExp(LOGFMT_PAIR_RE.source, 'g')
+   while ((match = re.exec(content)) !== null) {
+     const key = match[1]
++    const keyOffset = match[0].startsWith(key) ? match.index : match.index + 1
++    if (masked[keyOffset] !== content[keyOffset]) continue
+     let val = match[2]
+-    if (val.startsWith('"') && val.endsWith('"')) {
++    if (val.length >= 2 && val.startsWith('"') && val.endsWith('"')) {
+       val = val.slice(1, -1).replace(/\\"/g, '"').replace(/\\n/g, '\n').replace(/\\t/g, '\t')
++    } else if (val.length >= 2 && val.startsWith('\'') && val.endsWith('\'')) {
++      val = val.slice(1, -1).replace(/\\'/g, '\'').replace(/\\n/g, '\n').replace(/\\t/g, '\t')
++    } else if (LOGFMT_LEVEL_KEYS.has(key)) {
++      let end = val.length
++      while (end > 0 && (val[end - 1] === ',' || val[end - 1] === ';')) end--
++      if (end < val.length) val = val.slice(0, end)
++    }
++    if (!LOGFMT_LEVEL_KEYS.has(key) || !Object.prototype.hasOwnProperty.call(result, key)) {
++      result[key] = val
+     }
+-    result[key] = val
+     count++
+   }
+   return count >= 2 ? result : null
 ```
 
-**File**: `packages/k8s-ui/src/components/ui/ResourceBar.test.tsx` (modified, +6/-1)
+**File**: `packages/k8s-ui/src/utils/log-level.test.ts` (modified, +177/-1)
 ```diff
-@@ -1,6 +1,6 @@
+@@ -1,3 +1,5 @@
++import { readFileSync } from 'node:fs'
++import { fileURLToPath } from 'node:url'
  import { describe, expect, it } from 'vitest'
- import { renderToStaticMarkup } from 'react-dom/server'
--import { ResourceBar } from './ResourceBar'
-+import { ResourceBar, UTILIZATION_DANGER_PERCENT } from './ResourceBar'
+ import {
+   associateContinuations,
+@@ -11,6 +13,19 @@ import {
+ } from './log-level'
+ import { applySearchMode } from '../components/logs/useLogSearch'
  
- describe('ResourceBar', () => {
-   it('renders a positioned, accessible marker when markerPercent is in (0, 100]', () => {
-@@ -58,4 +58,9 @@ describe('ResourceBar', () => {
-     expect(html).toContain('width:100%')
-     expect(html).toContain('110%')
-   })
-+
-+  it('turns utilization bars red strictly above UTILIZATION_DANGER_PERCENT', () => {
-+    expect(renderToStaticMarkup(<ResourceBar used="85Mi" total="100Mi" percent={UTILIZATION_DANGER_PERCENT} />)).toContain('bg-yellow-500')
-+    expect(renderToStaticMarkup(<ResourceBar used="86Mi" total="100Mi" percent={UTILIZATION_DANGER_PERCENT + 0.1} />)).toContain('bg-red-500')
-+  })
- })
-```
-
-**File**: `packages/k8s-ui/src/components/ui/ResourceBar.tsx` (modified, +31/-14)
-```diff
-@@ -23,6 +23,8 @@ interface ResourceBarProps {
-    *  Under "quiet" the marker itself turns amber at ≥95% — a cluster whose
-    *  requests are at capacity is full to the scheduler even when usage is low. */
-   markerPercent?: number
-+  /** A small icon right after the numbers. Stacked layout only. */
-+  mark?: ReactNode
-   /** Optional tooltip content shown on hover */
-   tooltip?: ReactNode
-   /** The tooltip as plain text. Lets the keyboard reach a stacked bar's tooltip. */
-@@ -35,14 +37,16 @@ interface ResourceBarProps {
-   label?: string
- }
- 
-+export const UTILIZATION_DANGER_PERCENT = 85
-+
- function getBarColor(percent: number, scheme: ColorScheme): string {
-   if (scheme === 'count') {
-     return percent > 90 ? 'bg-yellow-500' : 'bg-blue-500'
-   }
-   if (scheme === 'quiet') {
-     return percent >= 90 ? 'bg-amber-500' : 'bg-emerald-400'
-   }
--  if (percent > 85) return 'bg-red-500'
-+  if (percent > UTILIZATION_DANGER_PERCENT) return 'bg-red-500'
-   if (percent > 60) return 'bg-yellow-500'
-   return 'bg-green-500'
- }
-@@ -52,23 +56,20 @@ function getMarkerColor(markerPercent: number, scheme: ColorScheme): string {
-   return 'bg-theme-text-primary/85'
- }
- 
--export function ResourceBar({
--  used,
--  total,
-+/** The bar alone. `percent` undefined draws an empty track; `dashed` marks a part without a ceiling. */
-+export function ResourceTrack({
-   percent,
-   colorScheme = 'utilization',
-   markerPercent,
--  tooltip,
--  tooltipLabel,
--  layout = 'stacked',
--  label,
--}: ResourceBarProps) {
-+  thin,
-+  dashed,
-+  className,
-+}: Pick<ResourceBarProps, 'percent' | 'colorScheme' | 'markerPercent'> & { thin?: boolean; dashed?: boolean; className?: string }) {
-   const clampedPercent = percent !== undefined && Number.isFinite(percent) ? Math.max(0, Math.min(percent, 100)) : 0
-   const hasMarker = markerPercent != null && Number.isFinite(markerPercent) && markerPercent > 0 && markerPercent <= 100
--
--  const track = (
--    <div className={clsx('relative', layout === 'inline' && 'min-w-16 flex-1')}>
--      <div className={clsx('rounded-full border border-theme-border bg-theme-elevated overflow-hidden', layout === 'inline' ? 'h-1' : 'h-1.5')}>
-+  return (
-+    <div className={clsx('relative', className)}>
-+      <div className={clsx('rounded-full border border-theme-border overflow-hidden', dashed ? 'border-dashed' : 'bg-theme-elevated', thin ? 'h-1' : 'h-1.5')}>
-         <div
-           className={clsx('h-full rounded-full transition-[width] duration-300 ease-out', getBarColor(clampedPercent, colorScheme))}
-           style={{ width: `${clampedPercent}%` }}
-@@ -80,14 +81,29 @@ export function ResourceBar({
-           data-marker-percent={markerPercent}
-           className={clsx(
-             'pointer-events-none absolute w-[2px] rounded-full ring-1 ring-theme-surface/80',
--            layout === 'inline' ? '-top-[1px] h-[calc(100%+2px)]' : '-top-[2px] h-[calc(100%+4px)]',
-+            thin ? '-top-[1px] h-[calc(100%+2px)]' : '-top-[2px] h-[calc(100%+4px)]',
-             getMarkerColor(markerPercent, colorScheme),
-           )}
-           style={{ left: `clamp(0px, calc(${markerPercent}% - 1px), calc(100% - 2px))` }}
-         />
-       )}
-     </div>
-   )
++interface SharedSeverityFixture {
++  cases: Array<{
++    name: string
++    line: string
++    level: LogLevel
++    source: LevelSource
++  }>
 +}
 +
-+export function ResourceBar({
-+  used,
-+  total,
-+  percent,
-+  colorScheme = 'utilization',
-+  markerPercent,
-+  mark,
-+  tooltip,
-+  tooltipLabel,
-+  layout = 'stacked',
-+  label,
-+}: ResourceBarProps) {
-+  const track = <ResourceTrack percent={percent} colorScheme={colorScheme} markerPercent={markerPercent} thin={layout === 'inline'} className={layout === 'inline' ? 'min-w-16 flex-1' : undefined} />
++const SHARED_SEVERITY_FIXTURE: SharedSeverityFixture = JSON.parse(
++  readFileSync(fileURLToPath(new URL('../../../../pkg/ai/context/testdata/log_severity.json', import.meta.url)), 'utf8'),
++)
++
+ // Lines taken from real clusters (lightly shortened), grouped by the library that wrote them.
+ const CASES: [string, string, LogLevel, LevelSource][] = [
+   // klog — most Kubernetes controllers
+@@ -33,7 +48,7 @@ const CASES: [string, string, LogLevel, LevelSource][] = [
+   // JSON — zap, controller-runtime, pino, GCP, ECS
+   ['zap json', '{"level":"error","ts":"2026-09-29T22:20:12.561715963Z","msg":"Reconciler error","controller":"cluster"}', 'error', 'structured'],
+   ['json info with error key', '{"level":"info","ts":"2026-09-29T20:42:20.831Z","message":"RequestCompleted HTTP/1.1 GET / 404","error":null}', 'info', 'structured'],
+-  ['pino numeric wins over severity text', '{"severity":"ERROR","level":50,"time":1790720767281,"errmsg":"Authentication failed."}', 'error', 'structured'],
++  ['pino numeric aligns with severity text', '{"severity":"ERROR","level":50,"time":1790720767281,"errmsg":"Authentication failed."}', 'error', 'structured'],
+   ['gcp severity', '{"time":"2026-09-29T12:18:58.483192609Z","severity":"INFO","message":"[audit] retention sweep"}', 'info', 'structured'],
+   ['logfmt dotted level key', 'time=2026-09-30T10:00:00Z log.level=info msg="retry after error"', 'info', 'structured'],
+   ['ecs dotted key', '{"@timestamp":"2026-09-30T10:00:00Z","log.level":"warn","message":"slow"}', 'warn', 'structured'],
+@@ -80,6 +95,15 @@ describe('detectLevel', () => {
+   })
+ })
  
-   const bar =
-     layout === 'inline' ? (
-@@ -107,6 +123,7 @@ export function ResourceBar({
-           <span className="text-xs font-mono text-theme-text-secondary truncate">
-             {used} / {total}
-           </span>
-+          {mark && <span className="mr-auto shrink-0 self-center">{mark}</span>}
-           {percent !== undefined && (
-             <span className="text-[10px] font-mono text-theme-text-tertiary shrink-0">
-               {Math.round(percent)}%
++describe('detectLevel shared Go/TS conformance fixture', () => {
++  it.each(SHARED_SEVERITY_FIXTURE.cases.map(c => [c.name, c.line, c.level, c.source] as const))(
++    '%s',
++    (_name, line, level, source) => {
++      expect(detectLevel(line)).toEqual({ level, source })
++    },
++  )
++})
++
+ describe('normalizeLevel', () => {
+   it('treats absent values as no level and unrecognized names as unknown', () => {
+     expect(normalizeLevel(undefined)).toBeNull()
+@@ -168,6 +192,46 @@ describe('isContinuationLine', () => {
+     expect(associateContinuations(lines).headOf).toEqual([0, 0, 0, 0])
+   })
+ 
++  it('keeps interleaved multiprocess and PyTorch rank tracebacks grouped per worker prefix', () => {
++    const lines = [
++      entry(0, '(Worker pid=1) Traceback (most recent call last):'),
++      entry(1, '(Worker pid=2) INFO ready'),
++      entry(2, '(Worker pid=1)   File "/app/core.py", line 704, in run'),
++      entry(3, '(Worker pid=1)     self._start()'),
++      entry(4, '(Worker pid=1) RuntimeError: Engine core failed'),
++      entry(5, '(Worker pid=1) INFO shutting down'),
++      entry(6, '[rank0]: Traceback (most recent call last):'),
++      entry(7, '[rank1]: INFO step 10'),
++      entry(8, '[rank0]:   File "/app/train.py", line 42, in step'),
++      entry(9, '[rank0]: RuntimeError: NCCL error'),
++    ]
++    const { headOf, effectiveLevel } = associateContinuations(lines)
++    expect(headOf).toEqual([0, 1, 0, 0, 0, 5, 6, 7, 6, 6])
++    expect(effectiveLevel).toEqual(['error', 'info', 'error', 'error', 'error', 'info', 'error', 'info', 'error', 'error'])
++
++    // ANSI-colored multiprocess prefixes also stay grouped.
++    const colored = [
++      entry(0, '\x1b[36m(Worker pid=1)\x1b[0m Traceback (most recent call last):'),
++      entry(1, '\x1b[36m(Worker pid=1)\x1b[0m   File "/app/core.py", line 12, in run'),
++      entry(2, '\x1b[36m(Worker pid=1)\x1b[0m RuntimeError: colored failure'),
++    ]
++    expect(associateContinuations(colored).headOf).toEqual([0, 0, 0])
++
++    // A stale unprefixed traceback must NOT splice later indented config/JSON
++    // output or lowercase words like "ok" after another record starts.
++    const staleUnprefixed = [
++      entry(0, 'Traceback (most recent call last):'),
++      entry(1, '[worker-2] INFO active config:'),
++      entry(2, '  replicas: 3'),
++      entry(3, '  minReadySeconds: 20'),
++      entry(4, '[worker-2] INFO ready'),
++      entry(5, 'ok'),
++    ]
++    const staleRes = associateContinuations(staleUnprefixed)
++    expect(staleRes.headOf).toEqual([0, 1, 1, 1, 4, 5])
++    expect(staleRes.effectiveLevel).toEqual(['error', 'info', 'info', 'info', 'info', 'unknown'])
++  })
++
+   it('keeps a Go panic together as one error record', () => {
+     const lines = [
+       entry(0, 'panic: runtime error: invalid memory address or nil pointer dereference'),
+@@ -177,9 +241,121 @@ describe('isContinuationLine', () => {
+     ]
+     expect(associateContinuations(
+```
+
+**File**: `packages/k8s-ui/src/utils/log-level.ts` (modified, +417/-87)
+```diff
+@@ -1,4 +1,4 @@
+-import { stripAnsi } from './log-format'
++import { LEVEL_FIELD_KEYS, LOGFMT_LEVEL_KEYS, LOGFMT_PAIR_RE, maskQuotedSpans, stripAnsi } from './log-format'
+ import type { LogEntry } from '../components/logs/useLogBuffer'
+ 
+ export type LogLevel = 'error' | 'warn' | 'info' | 'debug' | 'unknown'
+@@ -21,21 +21,30 @@ const WARN_NAMES = new Set(['warn', 'warning', 'wrn'])
+ const INFO_NAMES = new Set(['info', 'inf', 'information', 'notice', 'log'])
+ const DEBUG_NAMES = new Set(['debug', 'dbg', 'debg', 'trace', 'trc', 'verbose', 'fine', 'finer', 'finest'])
+ 
+-function levelFromNumber(n: number): LogLevel {
+-  // Pino/bunyan: 10 trace, 20 debug, 30 info, 40 warn, 50 error, 60 fatal
++function levelFromNumber(n: number): LogLevel | null {
++  // Ignore syslog/GELF 0..7 (inverted scale), Monolog 100..600 (which ships
++  // level_name alongside level), and non-finite values.
++  // Pino/bunyan: 10 trace, 20 debug, 30 info, 40 warn, 50 error, 60 fatal.
++  if (!Number.isFinite(n) || n < 10 || n >= 100) return null
+   if (n >= 50) return 'error'
+   if (n >= 40) return 'warn'
+   if (n >= 30) return 'info'
+   return 'debug'
+ }
+ 
++function isNumericLevelRaw(raw: unknown): boolean {
++  if (typeof raw === 'number') return true
++  if (typeof raw === 'string') return /^\d+$/.test(raw.trim())
++  return false
++}
++
+ /**
+  * Map a raw level value to a LogLevel. Returns null when the value carries no
+  * level at all (missing, empty, non-scalar) so callers can fall through to the
+  * next source; a present but unrecognized name is `unknown`.
+  */
+ export function normalizeLevel(raw: unknown): LogLevel | null {
+-  if (typeof raw === 'number') return Number.isFinite(raw) ? levelFromNumber(raw) : null
++  if (typeof raw === 'number') return levelFromNumber(raw)
+   if (typeof raw !== 'string') return null
+   const v = raw.trim().toLowerCase()
+   if (!v) return null
+@@ -54,8 +63,6 @@ const POSTGRES_SEVERITIES: Record<string, LogLevel> = {
+   DEBUG: 'debug', LOG: 'info', INFO: 'info', NOTICE: 'info', WARNING: 'warn', ERROR: 'error', FATAL: 'error', PANIC: 'error',
+ }
+ 
+-const LEVEL_FIELD_KEYS = ['level', 'lvl', 'severity', 'levelname', 'log.level'] as const
+-
+ export function selectPostgresRecord(obj: Record<string, unknown>): { record: Record<string, unknown>; raw: string; level: LogLevel } | null {
+   const record = obj.record
+   if (obj.logger !== 'postgres' || obj.msg !== 'record' || !record || typeof record !== 'object' || Array.isArray(record)) return null
+@@ -75,44 +82,126 @@ export function selectLevelField(obj: Record<string, unknown>): { raw: unknown;
+   // whose own level is usually info; the database's severity is nested.
+   const pgRecord = selectPostgresRecord(obj)
+   if (pgRecord) return { raw: pgRecord.raw, level: pgRecord.level }
+-  for (const key of LEVEL_FIELD_KEYS) {
+-    const level = normalizeLevel(obj[key])
+-    if (level) return { raw: obj[key], level }
+-  }
+   const log = obj.log
+-  if (log && typeof log === 'object' && !Array.isArray(log)) {
+-    const raw = (log as Record<string, unknown>).level
++  const nestedRaw = log && typeof log === 'object' && !Array.isArray(log)
++    ? (log as Record<string, unknown>).level
++    : undefined
++
++  // Prefer an explicit recognized textual severity name over a numeric level
++  // when both exist (e.g. Python `{"level":40,"levelname":"ERROR"}` or
++  // `{"severity":17,"severityText":"ERROR"}`).
++  let fallback: { raw: unknown; level: LogLevel } | null = null
++  for (const key of LEVEL_FIELD_KEYS) {
++    const raw = obj[key]
+     const level = normalizeLevel(raw)
+-    if (level) return { raw, level }
++    if (!level) continue
++    if (!isNumericLevelRaw(raw) && level !== 'unknown') return { raw, level }
++    if (!fallback) fallback = { raw, level }
+   }
+-  return null
++  if (nestedRaw !== undefined) {
++    const level = normalizeLevel(nestedRaw)
++    if (level) {
++      if (!isNumericLevelRaw(nestedRaw) && level !== 'unknown') return { raw: nestedRaw, level }
++      if (!fallback) fallback = { raw: nestedRaw, level }
++    }
++  }
++  return fallback
+ }
+ 
+-// Same tokenization as parseLogfmt: a quoted value is consumed whole, so a
+-// `level=` inside a quoted message is never read as the line's own level.
+-const LOGFMT_PAIR_RE = /(?:^|\s)([a-zA-Z_][\w.]*)=((?:"(?:[^"\\]|\\.)*")|(?:[^\s]*))/g
+-const LOGFMT_LEVEL_KEYS = new Set(['level', 'lvl', 'severity', 'log.level'])
+-const LOGFMT_LEVEL_HINT = /(?:^|\s)(?:level|lvl|severity|log\.level)=/
++// Uses shared LOGFMT_PAIR_RE and LOGFMT_LEVEL_KEYS from log-format.ts so
++// severity detection and structured logfmt rendering tokenize identical pairs.
++const LOGFMT_LEVEL_HINT = /(?:^|\s)(?:level|level_name|lvl|severity|levelname|severityText|log\.level)=/
+ 
+ interface PlacedLevel {
+   level: LogLevel
+   /** Where in the line the level marker starts */
+   at: number
+ }
+ 
+-function logfmtLevel(line: string): PlacedLevel | null {
+-  if (!LOGFMT_LEVEL_HINT.test(line)) return null
+-  const re = LOGFMT_PAIR_RE
+-  re.lastIndex = 0
++funct
+```
+
+**File**: `pkg/ai/context/testdata/log_severity.json` (added, +207/-0)
+```diff
+@@ -0,0 +1,207 @@
++{
++  "cases": [
++    {"name": "klog error", "line": "E0929 22:27:48.228549       1 controller.go:157] \"re-queuing item due to error processing\" err=\"secrets \\\"capi-serving-cert-\\\" is forbidden\"", "level": "error", "source": "header", "fatal": false},
++    {"name": "klog info", "line": "I0929 22:27:51.404929       1 reflector.go:376] Caches populated for *v1.Gateway from k8s.io/client-go@v0.32.0/tools/cache/reflector.go:251", "level": "info", "source": "header", "fatal": false},
++    {"name": "klog warning", "line": "W0930 10:00:00.000001       1 warnings.go:70] v1 Endpoints is deprecated in v1.33+", "level": "warn", "source": "header", "fatal": false},
++    {"name": "klog fatal", "line": "F0930 10:00:00.000001       1 main.go:12] cannot start", "level": "error", "source": "header", "fatal": true},
++    {"name": "kubelet RFC3339 prefixed klog fatal", "line": "2026-07-20T10:00:00.123456Z F0720 10:00:00.123456 1 main.go:12] cannot start", "level": "error", "source": "header", "fatal": true},
++    {"name": "kubelet RFC3339 prefixed klog error", "line": "2026-07-20T10:00:00Z E0720 10:00:00.123456 1 controller.go:157] reconcile failed", "level": "error", "source": "header", "fatal": false},
++    {"name": "kubelet RFC3339 prefixed klog info", "line": "2026-07-20T10:00:00Z I0720 10:00:00.123456 1 reflector.go:376] synced after error", "level": "info", "source": "header", "fatal": false},
++    {"name": "logfmt level beats message words", "line": "time=2026-09-30T10:00:00Z level=info msg=\"retrying after error: connection reset\"", "level": "info", "source": "structured", "fatal": false},
++    {"name": "two-pair logfmt", "line": "level=info msg=\"retrying after error\"", "level": "info", "source": "structured", "fatal": false},
++    {"name": "argocd logfmt", "line": "time=\"2026-09-29T22:28:21Z\" level=info msg=\"started call\" grpc.component=server grpc.method=GetGitFiles", "level": "info", "source": "structured", "fatal": false},
++    {"name": "slog uppercase warn", "line": "time=2026-09-12T22:00:43.702Z level=WARN msg=\"can't fetch Kubernetes Cluster Name\"", "level": "warn", "source": "structured", "fatal": false},
++    {"name": "prometheus warning text at INFO", "line": "time=2026-09-25T09:12:00.796Z level=INFO source=warnings.go:107 msg=\"Warning: v1 Endpoints is deprecated in v1.33+; use discovery.k8s.io/v1 EndpointSlice\"", "level": "info", "source": "structured", "fatal": false},
++    {"name": "grafana logfmt", "line": "logger=dashboard-service t=2026-09-29T22:28:31.732506197Z level=info msg=\"No last resource version found, starting from scratch\" orgID=1", "level": "info", "source": "structured", "fatal": false},
++    {"name": "header level before a level= pair in the message", "line": "2026-09-30T10:00:00Z ERROR request failed level=debug", "level": "error", "source": "header", "fatal": false},
++    {"name": "level inside quoted message", "line": "msg=\"upstream said level=error\" level=info", "level": "info", "source": "structured", "fatal": false},
++    {"name": "unrecognized structured level", "line": "level=custom_level msg=\"error happened\"", "level": "unknown", "source": "structured", "fatal": false},
++    {"name": "logfmt empty level falls through", "line": "level= severity=error msg=\"failed\"", "level": "error", "source": "structured", "fatal": false},
++    {"name": "logfmt dotted level key", "line": "time=2026-09-30T10:00:00Z log.level=info msg=\"retry after error\"", "level": "info", "source": "structured", "fatal": false},
++    {"name": "logfmt fatal", "line": "time=2026-09-30T10:00:00Z level=fatal msg=\"cannot bind listener\"", "level": "error", "source": "structured", "fatal": true},
++    {"name": "zap json error", "line": "{\"level\":\"error\",\"ts\":\"2026-09-29T22:20:12.561715963Z\",\"msg\":\"Reconciler error\",\"controller\":\"cluster\"}", "level": "error", "source": "structured", "fatal": false},
++    {"name": "zap json fatal", "line": "{\"level\":\"fatal\",\"ts\":\"2026-09-29T22:20:12.561715963Z\",\"msg\":\"database unreachable\"}", "level": "error", "source": "structured", "fatal": true},
++    {"name": "kubelet RFC3339 prefixed json error", "line": "2026-09-29T22:20:12.561715963Z {\"level\":\"error\",\"msg\":\"Reconciler error\"}", "level": "error", "source": "structured", "fatal": false},
++    {"name": "json info with error key", "line": "{\"level\":\"info\",\"ts\":\"2026-09-29T20:42:20.831Z\",\"message\":\"RequestCompleted HTTP/1.1 GET / 404\",\"error\":null}", "level": "info", "source": "structured", "fatal": false},
++    {"name": "json info with fatal false", "line": "{\"level\":\"info\",\"fatal\":false,\"msg\":\"ok\"}", "level": "info", "source": "structured", "fatal": false},
++    {"name": "pino numeric error aligns with severity text", "line": "{\"severity\":\"ERROR\",\"level\":50,\"time\":1790720767281,\"errmsg\":\"Authentication failed.\"}", "level": "error", "source": "structured", "fatal": false},
++    {"name": "pino numeric fatal", "line": "{\"l
 ```
 
 ---
 
-### Incident Patch 3: `b59c6256` (2026-12-26)
-**Commit Message**: fix(health): skip ReadinessProbeFailed until the startup probe passes (#3486)
+### Incident Patch 2: `8423d9cf` (2026-12-27)
+**Commit Message**: Keep Homebrew and Scoop credentials out of prerelease GoReleaser builds (#3511)
+
+An RC publishes only a container image and a Helm chart. The CLI
+workflow still needs GoReleaser to build the binaries, and until now
+that process also received credentials that can write to the Homebrew
+tap and Scoop bucket. The existing npm hook clears those tokens only for
+its child process.
+
+## Scope
+
+GoReleaser receives both package credentials only when the version step
+reports `is_prerelease == 'false'`. That same check selects its
+publishing command. A prerelease or a missing output gives it empty
+values and `release --clean --skip=publish`. The variables stay defined
+because the Homebrew and Scoop templates read them.
+
+Stable releases use the same secrets and command as before. The current
+version step always writes a result or fails. If that contract breaks,
+other publishers can still run independently of the GoReleaser decision.
+
+This narrows what reaches the GoReleaser process. It leaves the job's
+GitHub token, runner trust, permissions and all other publishers
+unchanged.
+
+## Verification
+
+- Exercised the workflow's actual tag validation and version step with
+dummy credentials and GitHub's 
+
+**File**: `.github/workflows/release.yml` (modified, +3/-3)
+```diff
+@@ -76,12 +76,12 @@ jobs:
+         with:
+           # Keep in sync with release-image.yml
+           version: v2.20.7
+-          args: ${{ steps.version.outputs.is_prerelease == 'true' && 'release --clean --skip=publish' || 'release --clean' }}
++          args: ${{ steps.version.outputs.is_prerelease == 'false' && 'release --clean' || 'release --clean --skip=publish' }}
+         env:
+           GORELEASER_CURRENT_TAG: ${{ github.ref_name }}
+           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+-          HOMEBREW_TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+-          SCOOP_BUCKET_TOKEN: ${{ secrets.SCOOP_BUCKET_TOKEN }}
++          HOMEBREW_TAP_TOKEN: ${{ steps.version.outputs.is_prerelease == 'false' && secrets.HOMEBREW_TAP_TOKEN || '' }}
++          SCOOP_BUCKET_TOKEN: ${{ steps.version.outputs.is_prerelease == 'false' && secrets.SCOOP_BUCKET_TOKEN || '' }}
+ 
+       - name: Upload binaries for Docker job
+         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+```
+
+**File**: `internal/server/workflow_hygiene_test.go` (modified, +33/-1)
+```diff
+@@ -12,12 +12,17 @@ import (
+ )
+ 
+ type workflowStep struct {
++	ID   string
+ 	Uses string
+ 	With map[string]any
+ 	Run  string
+ 	Env  map[string]string
+ }
+ 
++func (step workflowStep) usesGoReleaser() bool {
++	return strings.HasPrefix(strings.ToLower(step.Uses), "goreleaser/goreleaser-action@")
++}
++
+ type workflowJob struct {
+ 	Uses        string
+ 	Permissions any
+@@ -72,7 +77,7 @@ func TestWorkflowHygiene(t *testing.T) {
+ 				}
+ 				checkWorkflowSteps(t, where, job.Steps)
+ 				for _, step := range job.Steps {
+-					if !strings.HasPrefix(strings.ToLower(step.Uses), "goreleaser/goreleaser-action@") {
++					if !step.usesGoReleaser() {
+ 						continue
+ 					}
+ 					v, _ := step.With["version"].(string)
+@@ -91,6 +96,33 @@ func TestWorkflowHygiene(t *testing.T) {
+ 			}
+ 		}
+ 	}
++	t.Run("release package credentials", func(t *testing.T) {
++		const stable = "steps.version.outputs.is_prerelease == 'false'"
++		classified, found := false, false
++		for _, step := range workflows["release.yml"].Jobs["release"].Steps {
++			if step.ID == "version" {
++				classified = strings.Contains(step.Run, "is_prerelease=true") && strings.Contains(step.Run, "is_prerelease=false")
++			}
++			if !step.usesGoReleaser() {
++				continue
++			}
++			found = true
++			if !classified {
++				t.Error("release.yml: the version step must set is_prerelease before GoReleaser")
++			}
++			if step.With["args"] != "${{ "+stable+" && 'release --clean' || 'release --clean --skip=publish' }}" {
++				t.Error("release.yml: publish only for an explicitly stable release")
++			}
++			for _, key := range []string{"HOMEBREW_TAP_TOKEN", "SCOOP_BUCKET_TOKEN"} {
++				if step.Env[key] != "${{ "+stable+" && secrets."+key+" || '' }}" {
++					t.Errorf("release.yml: pass %s only for an explicitly stable release", key)
++				}
++			}
++		}
++		if !found {
++			t.Error("release.yml: missing GoReleaser step")
++		}
++	})
+ 	t.Run("pinned actions", func(t *testing.T) {
+ 		for _, name := range []string{
+ 			"release.yml", "release-desktop.yml", "release-image.yml",
+```
+
+---
+
+### Incident Patch 3: `fa37e53f` (2026-12-27)
+**Commit Message**: fix(cron): stop reading hour ranges and lists as one daily time (#3500)
 
 ## Description
 
-A container with both a `startupProbe` and a `readinessProbe` that takes
-more than five minutes to start is no longer reported as
-`ReadinessProbeFailed`. The kubelet runs no readiness probe until the
-startup probe passes, so the warning blamed a probe that had not run.
+The CronJobs list and the CronJob page put a plain-English line under
+each schedule. For a schedule with an hour range, list or step, that
+line names one time a day that the schedule never runs:
+
+| Schedule | What it does | Shown before | Shown now |
+|---|---|---|---|
+| `0 9-17 * * *` | every hour from 9:00 to 17:00 | Daily at 9-17:00 | `0
+9-17 * * *` |
+| `0 8,20 * * *` | at 8:00 and 20:00 | Daily at 8,20:00 | `0 8,20 * * *`
+|
+| `0 1-23/2 * * *` | every other hour | Daily at 1-23/2:00 | `0 1-23/2 *
+* *` |
+| `0,30 * * * *` | twice an hour | Every hour at :0,30 | `0,30 * * * *`
+|
+| `0 9-17 * * 1-5` | hourly, 9 to 17, on weekdays | Weekdays at 9-17:00
+| `0 9-17 * * 1-5` |
+| `0 9 * 1 1-5` | weekdays in January only | Weekdays at 9:00 | `0 9 * 1
+1-5` |
 
 ### Why
 
-`podHasReadinessProbeFailure` in `pkg/health/reasons.go` flags a Running
-pod that has been Ready=False for five minutes when an unready, running
-container has a readiness probe. It never read
-`ContainerStatus.Started`, so a slow start (the issue's case: `started:
-false`, only "Startup probe failed" events) produced the warning and a
-degraded pod level. The Pods list's Degraded filter
-(`runningPodNotReadyCounts` in k8s-ui) mirrors the same check.
+In `cronToHuman`, three branches ("Daily at H:00", "Every hour at :MM",
+"Weekdays at") took any value other than `*` or `*/N` as one time. On
+top of that, the weekday branch never looked at day of month or month.
+Only the last branch checks for a plain number. Its comment and the
+existing `0 1,13 * * 0` test already say a list or a range is 
 
-### Changes
-
-The fix has to land in three places, because the server count, the Pods
-list rows and the k8s-ui filter each make this decision:
-
-- `pkg/health/reasons.go`: skip a container that has a startup probe and
-has not started (`Started` nil or false). A container whose startup
-probe passed is checked as before.
-- `packages/k8s-ui/.../resource-utils.ts`: the same con
-
-**File**: `internal/server/resource_summary_typed.go` (modified, +9/-0)
+**File**: `packages/k8s-ui/src/components/resources/ResourcesView.tsx` (modified, +1/-1)
 ```diff
-@@ -127,6 +127,8 @@ type podRowContainer struct {
- 	Name string `json:"name"`
- 	// Presence alone distinguishes probe-confirmed OOM recovery from a ready process.
- 	ReadinessProbe *struct{} `json:"readinessProbe,omitempty"`
-+	// Presence alone: the readiness probe runs only after the startup probe passes.
-+	StartupProbe *struct{} `json:"startupProbe,omitempty"`
- 	// RestartPolicy is the native-sidecar marker — dropping it would
- 	// silently mis-badge sidecar crash loops in podCrashHistoryLevel.
- 	RestartPolicy *corev1.ContainerRestartPolicy `json:"restartPolicy,omitempty"`
-@@ -162,6 +164,7 @@ type podRowContainerStatus struct {
- 	State        *corev1.ContainerState `json:"state,omitempty"`
- 	LastState    *corev1.ContainerState `json:"lastState,omitempty"`
- 	Ready        bool                   `json:"ready"`
-+	Started      *bool                  `json:"started,omitempty"`
- 	RestartCount int32                  `json:"restartCount"`
+@@ -10248,7 +10248,7 @@ function CronJobCell({ resource, column }: { resource: any; column: string }) {
+       return (
+         <div className="flex flex-col">
+           <span className="text-sm text-theme-text-secondary font-mono">{cron}</span>
+-          <span className="text-xs text-theme-text-tertiary">{readable}</span>
++          {readable !== cron && <span className="text-xs text-theme-text-tertiary">{readable}</span>}
+         </div>
+       )
+     }
+```
+
+**File**: `packages/k8s-ui/src/components/resources/cron-to-human.test.ts` (modified, +14/-0)
+```diff
+@@ -25,6 +25,10 @@ describe('cronToHuman', () => {
+     ['0 9 * * 1-5', 'Weekdays at 9:00'],
+     ['0 9 * * MON-FRI', 'Weekdays at 9:00'],
+     ['30 14 * * 1-5', 'Weekdays at 14:30'],
++    // The Quartz "?" reads as "*" in any field.
++    ['0 9 ? * MON-FRI', 'Weekdays at 9:00'],
++    ['0 9 * ? 1-5', 'Weekdays at 9:00'],
++    ['0 0 ? * *', 'Daily at midnight'],
+     // A literal time with minutes, daily or on one weekday.
+     ['15 1 * * *', 'Daily at 1:15'],
+     ['0 2 * * 0', 'Weekly on Sunday at 2:00'],
+@@ -33,6 +37,16 @@ describe('cronToHuman', () => {
+     ['0 1,13 * * 0', '0 1,13 * * 0'],
+     ['0 2 * * 1,3', '0 2 * * 1,3'],
+     ['70 2 * * *', '70 2 * * *'],
++    ['0 9-17 * * *', '0 9-17 * * *'],
++    ['0 8,20 * * *', '0 8,20 * * *'],
++    ['0 1-23/2 * * *', '0 1-23/2 * * *'],
++    ['0 9-17 * * 1-5', '0 9-17 * * 1-5'],
++    ['1-5 9 * * 1-5', '1-5 9 * * 1-5'],
++    ['0,30 * * * *', '0,30 * * * *'],
++    ['15-45 * * * *', '15-45 * * * *'],
++    // Weekdays in only some months, or also on a day of the month, is not every weekday.
++    ['0 9 * 1 1-5', '0 9 * 1 1-5'],
++    ['0 9 15 * 1-5', '0 9 15 * 1-5'],
+     // Constrained step-minute must NOT claim an unconstrained interval — these run
+     // only in a window, so we fall back to the raw cron rather than mislead.
+     ['*/5 9 * * *', '*/5 9 * * *'],
+```
+
+**File**: `packages/k8s-ui/src/components/resources/resource-primitives.ts` (modified, +8/-15)
+```diff
+@@ -211,16 +211,19 @@ export function cronToHuman(cron: string): string {
+   if (!cron) return '-'
+   const parts = cron.split(' ')
+   if (parts.length !== 5) return cron
+-  const [minute, hour, dayOfMonth, month, dayOfWeek] = parts
++  // The Quartz "?" means "*" in any field, as in pkg/cronsched.
++  const [minute, hour, dayOfMonth, month, dayOfWeek] = parts.map(p => (p === '?' ? '*' : p))
++  // A literal time is a plain number: a list, range or step ("1,13", "9-17",
++  // "9/2") is several times, so those shapes fall through to the raw cron.
++  const literal = (v: string, max: number) => /^\d{1,2}$/.test(v) && Number(v) <= max
+   if (minute === '0' && hour === '0' && dayOfMonth === '*' && month === '*' && dayOfWeek === '*') return 'Daily at midnight'
+   if (minute === '0' && hour.startsWith('*/') && dayOfMonth === '*' && month === '*' && dayOfWeek === '*') {
+     const interval = hour.slice(2)
+     return interval === '1' ? 'Every hour' : `Every ${interval} hours`
+   }
+-  if (minute === '0' && hour !== '*' && dayOfMonth === '*' && month === '*' && dayOfWeek === '*') return `Daily at ${hour}:00`
+   // Exclude step-minute ("*/N") so it falls through to the interval branch
+   // ("Every N minutes"); a literal minute like "30" reads "Every hour at :30".
+-  if (minute !== '*' && !minute.startsWith('*/') && hour === '*' && dayOfMonth === '*' && month === '*' && dayOfWeek === '*') {
++  if (literal(minute, 59) && hour === '*' && dayOfMonth === '*' && month === '*' && dayOfWeek === '*') {
+     return `Every hour at :${minute.padStart(2, '0')}`
+   }
+   if (minute === '*' && hour === '*' && dayOfMonth === '*' && month === '*' && dayOfWeek === '*') return 'Every minute'
+@@ -232,21 +235,11 @@ export function cronToHuman(cron: string): string {
+     const interval = minute.slice(2)
+     return interval === '1' ? 'Every minute' : `Every ${interval} minutes`
+   }
+-  // Weekday phrasing needs a literal hour:minute — a wildcard/step in either field
+-  // (e.g. "*/5 * * * 1-5") would render "Weekdays at *:*/5", so let it fall to raw.
+-  if (
+-    (dayOfWeek === '1-5' || dayOfWeek === 'MON-FRI') &&
+-    hour !== '*' && !hour.startsWith('*/') &&
+-    minute !== '*' && !minute.startsWith('*/')
+-  ) {
+-    return `Weekdays at ${hour}:${minute.padStart(2, '0')}`
+-  }
+-  // A literal time on every day, or on one day of the week. Literal means a
+-  // plain number: a list or range ("1,13", "9-17") is not one time.
+-  const literal = (v: string, max: number) => /^\d{1,2}$/.test(v) && Number(v) <= max
++  // A literal time on every day, on weekdays, or on one day of the week.
+   if (literal(minute, 59) && literal(hour, 23) && dayOfMonth === '*' && month === '*') {
+     const at = `${hour}:${minute.padStart(2, '0')}`
+     if (dayOfWeek === '*') return `Daily at ${at}`
++    if (dayOfWeek === '1-5' || dayOfWeek === 'MON-FRI') return `Weekdays at ${at}`
+     const day = CRON_WEEKDAYS[dayOfWeek.toUpperCase()]
+     if (day) return `Weekly on ${day} at ${at}`
+   }
+```
+
+**File**: `packages/k8s-ui/src/components/resources/resource-utils-velero.ts` (modified, +4/-4)
+```diff
+@@ -384,11 +384,11 @@ export function getScheduleCron(resource: any): string {
  }
  
-@@ -200,6 +203,9 @@ func summaryContainers(containers []corev1.Container, withRestartPolicy, keepRea
- 		if keepReadinessProbe && c.ReadinessProbe != nil {
- 			row.ReadinessProbe = &struct{}{}
- 		}
-+		if keepReadinessProbe && c.StartupProbe != nil {
-+			row.StartupProbe = &struct{}{}
-+		}
- 		if withRestartPolicy {
- 			row.RestartPolicy = c.RestartPolicy
- 		}
-@@ -262,6 +268,9 @@ func summaryContainerStatuses(statuses []corev1.ContainerStatus) []podRowContain
- 			Ready:        cs.Ready,
- 			RestartCount: cs.RestartCount,
- 		}
-+		if !cs.Ready {
-+			row.Started = cs.Started
-+		}
- 		if cs.State != (corev1.ContainerState{}) {
- 			row.State = &cs.State
- 		}
-```
-
-**File**: `internal/server/resource_summary_typed_test.go` (modified, +35/-0)
-```diff
-@@ -363,3 +363,38 @@ func TestPodSummaryKeepsReadinessGateEvidence(t *testing.T) {
- 		t.Fatalf("OOM-recovered row lost its probe: %s", raw)
- 	}
- }
-+
-+// The readiness probe runs only after the startup probe passes, so an unready
-+// row keeps both the startup probe's presence and whether it has passed.
-+func TestPodSummaryKeepsStartupProbeEvidence(t *testing.T) {
-+	notStarted := false
-+	p := &corev1.Pod{
-+		Spec: corev1.PodSpec{Containers: []corev1.Container{{
-+			Name:           "app",
-+			StartupProbe:   &corev1.Probe{ProbeHandler: corev1.ProbeHandler{Exec: &corev1.ExecAction{Command: []string{"cat", "/tmp/ready"}}}},
-+			ReadinessProbe: &corev1.Probe{ProbeHandler: corev1.ProbeHandler{Exec: &corev1.ExecAction{Command: []string{"cat", "/tmp/ready"}}}},
-+		}}},
-+		Status: corev1.PodStatus{
-+			Conditions:        []corev1.PodCondition{{Type: corev1.PodReady, Status: corev1.ConditionFalse, LastTransitionTime: metav1.Unix(1700000000, 0)}},
-+			ContainerStatuses: []corev1.ContainerStatus{{Name: "app", Started: &notStarted, State: corev1.ContainerState{Running: &corev1.ContainerStateRunning{}}}},
-+		},
-+	}
-+	raw, err := json.Marshal(summarizePodRow(p))
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	if !bytes.Contains(raw, []byte(`"startupProbe":{}`)) || !bytes.Contains(raw, []byte(`"started":false`)) || bytes.Contains(raw, []byte("/tmp/ready")) {
-+		t.Fatalf("unready row needs startup probe presence and started, without the probe body: %s", raw)
-+	}
-+	// A ready pod pays for neither.
-+	started := true
-+	p.Status.Conditions[0].Status = corev1.ConditionTrue
-+	p.Status.ContainerStatuses[0].Ready, p.Status.ContainerStatuses[0].Started = true, &started
-+	raw, err = json.Marshal(summarizePodRow(p))
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	if bytes.Contains(raw, []byte("startupProbe")) || bytes.Contains(raw, []byte(`"started":`)) {
-+		t.Fatalf("ready row pays for unused startup evidence: %s", raw)
-+	}
-+}
-```
-
-**File**: `packages/k8s-ui/src/components/resources/pod-degraded-category.test.ts` (modified, +8/-0)
-```diff
-@@ -16,8 +16,15 @@ const probed = (notReadyFor: number) => ({
-   status: { ...running({ ready: false }).status, conditions: [{ type: 'Ready', status: 'False', lastTransitionTime: ago(notReadyFor) }] },
- })
- 
-+const startupProbed = (started: boolean) => ({
-+  ...running({ ready: false, started }),
-+  spec: { nodeName: 'n1', containers: [{ name: 'app', startupProbe: { exec: { command: ['cat', '/tmp/ready'] } }, readinessProbe: { exec: { command: ['cat', '/tmp/ready'] } } }] },
-+  status: { ...running({ ready: false, started }).status, conditions: [{ type: 'Ready', status: 'False', lastTransitionTime: ago(10) }] },
-+})
-+
- const degraded = {
-   'running, its readiness probe failing for six minutes': probed(6),
-+  'running, its readiness probe failing after its startup probe passed': startupProbed(true),
-   'pending past the startup grace with no container problem yet': { metadata: { name: 'p', creationTimestamp: ago(7) }, spec: { nodeName: 'n1' }, status: { phase: 'Pending' } },
-   'unschedulable past the grace': { metadata: { name: 'p', creationTimestamp: ago(7) }, spec: {}, status: { phase: 'Pending', conditions: [{ type: 'PodScheduled', status: 'False', reason: 'Unschedulable' }] } },
-   'on a lost node (phase Unknown)': { metadata: { name: 'p', creationTimestamp: ago(60) }, spec: { nodeName: 'n1' }, status: { phase: 'Unknown' } },
-@@ -29,6 +36,7 @@ const notDegraded = {
-   healthy: running({}),
-   'running, its readiness probe failing for one minute (still rolling out)': probed(1),
-   'running, a container not ready with no readiness probe': running({ ready: false }),
-+  'running, its startup probe not passed yet, so the readiness probe has not run': startupProbed(false),
-   'crash looping (counted as failing)': running({ ready: false, restartCount: 9, state: { waiting: { reason: 'CrashLoopBackOff' } } }),
-   'failed (counted as failing)': { metadata: { name: 'p', creationTimestamp: ago(60) }, spec: {}, status: { phase: 'Failed' } },
-   'pending within the grace': { metadata: { name: 'p', creationTimestamp: ago(1) }, spec: { nodeName: 'n1' }, status: { phase: 'Pending' } },
-```
-
-**File**: `packages/k8s-ui/src/components/resources/resource-utils.ts` (modified, +2/-1)
-```diff
-@@ -140,7 +140,8 @@ function runningPodNotReadyCounts(pod: any): boolean {
-   const notReadyCondition = (pod.status?.conditions || []).find((c: any) => (c.type === 'Ready' || c.type === 'ContainersReady') && c.status === 'False')
-   const since = Date.parse(notReadyCondition?.lastTransitionTime || pod.metadata?.creationTimestamp)
-   const notReadyLongEnough = !!notReadyCondition && (!Number.isFinite(since) || now - since >= CRASH_SETTLE_MS)
--  const probeFailing = notReadyLongEnough && statuses.some((cs) => !cs.ready && cs.state?.running && containers.some((c) => c.name === cs.name && c.readinessProbe))
-+  // The kubelet runs no readiness probe until the startup probe passes.
-+  const probeFailing = notReadyLongEnough && statuses.some((cs) => !cs.ready && cs.state?.running && containers.some((c) => c.name === cs.name && c.readinessProbe && (!c.startupProbe || cs.started === true)))
-   const thrashing = statuses.some((cs) => {
-     if ((cs.restartCount ?? 0) <= HIGH_RESTART_THRESHOLD || cs.ready) return false
-     if (cs.state?.waiting) return true
-```
-
-**File**: `pkg/health/pod_test.go` (modified, +42/-0)
-```diff
-@@ -18,6 +18,7 @@ func TestPodGoldenVectors(t *testing.T) {
- 	now := time.Date(2026, 6, 25, 12, 0, 0, 0, time.UTC)
- 	old := metav1.NewTime(now.Add(-10 * time.Minute))
- 	recent := metav1.NewTime(now.Add(-1 * time.Minute))
-+	started, notStarted := true, false
- 
- 	cases := []struct {
- 		name       string
-@@ -208,6 +209,47 @@ func TestPodGoldenVectors(t *testing.T) {
- 			},
- 			wantLevel: LevelHealthy,
- 		},
-+		{
-+			name: "readiness probe not run yet while the startup probe has not passed is healthy",
-+			pod: &corev1.Pod{
-+				ObjectMeta: metav1.ObjectMeta{CreationTimestamp: old},
-+				Spec: corev1.PodSpec{Containers: []corev1.Container{{
-+					Name: "app", StartupProbe: &corev1.Probe{}, ReadinessProbe: &corev1.Probe{},
-+				}}},
-+				Status: corev1.PodStatus{
-+					Phase: corev1.PodRunning,
-+					Conditions: []corev1.PodCondition{{
-+						Type: corev1.PodReady, Status: corev1.ConditionFalse, LastTransitionTime: old,
-+					}},
-+					ContainerStatuses: []corev1.ContainerStatus{{
-+						Name: "app", Ready: false, Started: &notStarted,
-+						State: corev1.ContainerState{Running: &corev1.ContainerStateRunning{StartedAt: old}},
-+					}},
-+				},
-+			},
-+			wantLevel: LevelHealthy,
-+		},
-+		{
-+			name: "readiness probe failing after the startup probe passed is degraded",
-+			pod: &corev1.Pod{
-+				ObjectMeta: metav1.ObjectMeta{CreationTimestamp: old},
-+				Spec: corev1.PodSpec{Containers: []corev1.Container{{
-+					Name: "app", StartupProbe: &corev1.Probe{}, ReadinessProbe: &corev1.Probe{},
-+				}}},
-+				Status: corev1.PodStatus{
-+					Phase: corev1.PodRunning,
-+					Conditions: []corev1.PodCondition{{
-+						Type: corev1.PodReady, Status: corev1.ConditionFalse, LastTransitionTime: old,
-+					}},
-+					ContainerStatuses: []corev1.ContainerStatus{{
-+						Name: "app", Ready: false, Started: &started,
-+						State: corev1.ContainerState{Running: &corev1.ContainerStateRunning{StartedAt: old}},
-+					}},
-+				},
-+			},
-+			wantLevel:  LevelDegraded,
-+			wantReason: "ReadinessProbeFailed",
-+		},
- 		{
- 			name: "recovered: high restart count but now ready and stable is healthy",
- 			pod: &corev1.Pod{Status: corev1.PodStatus{
-```
-
-**File**: `pkg/health/reasons.go` (modified, +13/-0)
-```diff
-@@ -163,6 +163,15 @@ func containerHasReadinessProbe(containers []corev1.Container, name string) bool
- 	return false
- }
- 
-+func containerHasStartupProbe(containers []corev1.Container, name string) bool {
-+	for i := range containers {
-+		if containers[i].Name == name {
-+			return containers[i].StartupProbe != nil
-+		}
-+	}
-+	return false
-+}
-+
- func restartableInitContainer(pod *corev1.Pod, name string) bool {
- 	for i := range pod.Spec.InitContainers {
- 		c := &pod.Spec.InitContainers[i]
-@@ -297,6 +306,10 @@ func podHasReadinessProbeFailure(pod *corev1.Pod, now time.Time) bool {
- 		if cs.Ready || cs.State.Running == nil {
- 			continue
- 		}
-+		// The kubelet runs no readiness probe until the startup probe passes.
-+		if (cs.Started == nil || !*cs.Started) && containerHasStartupProbe(pod.Spec.Containers, cs.Name) {
-+			continue
-+		}
- 		if containerHasReadinessProbe(pod.Spec.Containers, cs.Name) {
- 			return true
- 		}
+ // The schedule cell shows the raw cron with its plain-English reading beneath,
+-// matching CronJob. Two departures from that cell, both deliberate:
++// matching CronJob. `readable` is empty when cronToHuman gives the expression
++// back unchanged — it recognises a handful of shapes and returns the input for
++// the rest, so rendering unconditionally would print the same string twice.
+ //
+-// `readable` is empty when cronToHuman gives the expression back unchanged —
+-// it recognises a handful of shapes and returns the input for the rest, so
+-// rendering unconditionally prints the same string twice (which CronJob does).
++// One departure from that cell, deliberate:
+ //
+ // `malformed` is a field-count check, the same thing Velero's own parser
+ // complains about first ("expected exactly 5 fields"). It is deliberately not
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3496** (2026-12-26): Pause and resume Sveltos profiles from Radar (@nadaverell)
-- **PR #3494** (2026-12-26): Show Sveltos delivery results to AI tools through MCP (@nadaverell)
-- **PR #3493** (2026-12-26): List Sveltos profiles and their delivery results in GitOps (@nadaverell)
-- **PR #3488** (2026-12-26): Update redact to v0.4.0 (@nadaverell)
-- **PR #3487** (2026-12-26): Bump the dompurify override to 3.5.0 (@nadaverell)
-- **PR #3486** (2026-12-26): fix(health): skip ReadinessProbeFailed until the startup probe passes (@mvanhorn)
+- **PR #3536** (2026-12-28): refactor(pkg): extract pkg/redaction and pkg/logs out of pkg/ai/context (@nadaverell)
+- **PR #3535** (2026-12-28): Link objects and Helm releases to the Sveltos profile on another cluster (@nadaverell)
+- **PR #3533** (2026-12-28): Split the hardening grants table by who holds each grant (@nadaverell)
+- **PR #3532** (2026-12-27): Remove make docker-push and make docker-multiarch (@nadaverell)
+- **PR #3531** (2026-12-27): Remove local publishing from make release and pin the Krew image by digest (@nadaverell)
+- **PR #3530** (2026-12-27): Avoid copying RayService deployment trees when building serving summaries (@1akashkalita)
 
 ---
 
@@ -3124,33 +3045,45 @@ probe passed is checked as before.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Require k8s-ui 1.25.1 in radar-app, the version that shipped
+## X. logs): harden Log Viewer severity detection, logfmt badge parity, and worker tra
 
 **RULE**:
-When implementing operations in `.github/workflows/publish-radar-app.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/k8s-ui/src/components/logs/StructuredLogLine.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `df21b476`: Require k8s-ui 1.25.1 in radar-app, the version that shipped. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `916be9e7`: logs): harden Log Viewer severity detection, logfmt badge parity, and worker traceback grouping. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/publish-radar-app.yml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/k8s-ui/src/components/logs/StructuredLogLine.test.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-# consumers fail at build time with "has no exported member". Raise it to the next
-# patch after the latest k8s-ui tag: a floor above the version that ships makes
-# radar-app impossible to install.
+import { detectLevel } from '../../utils/log-level'
+
+  it.each([
+    { line: 'level=40 levelname=ERROR msg="startup failed"', wantLevel: 'error', wantBadge: 'ERROR' },
+    { line: 'severity=17 severityText=ERROR msg="cannot open WAL"', wantLevel: 'error', wantBadge: 'ERROR' },
+    { line: 'ts=now severity=error level=info msg="failed"', wantLevel: 'info', wantBadge: 'INFO' },
+    { line: 'level=INFO msg="client log level set" level=error', wantLevel: 'info', wantBadge: 'INFO' },
+    { line: 'ts=now level=error, severity=info msg="failed"', wantLevel: 'error', wantBadge: 'ERROR' },
+    { line: 'ts=now host=svc-error:8080 level=info msg="connected"', wantLevel: 'info', wantBadge: 'INFO' },
+    { line: 'ts=now msg=Error: level=info', wantLevel: 'info', wantBadge: 'INFO' },
+    { line: 'ts=now msg=[log] level=error', wantLevel: 'error', wantBadge: 'ERROR' },
+    { line: 'ts=now msg=[INFO] level=error', wantLevel: 'error', wantBadge: 'ERROR' },
+    { line: 'ts=now msg=java.lang.IllegalStateException: level=info', wantLevel: 'info', wantBadge: 'INFO' },
+    { line: 'ts=now level=info "upstream level=error ok" status=200', wantLevel: 'info', wantBadge: 'INFO' },
+  ])('matches detectLevel 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-# consumers fail at build time with "has no exported member".
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `df21b476` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `916be9e7` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

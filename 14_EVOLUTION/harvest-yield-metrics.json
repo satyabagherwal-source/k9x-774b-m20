@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T07:52:26.487Z",
-  "total_cycles_completed": 20974,
-  "total_learnings_persisted": 20974,
-  "total_rules_promoted": 17576,
+  "last_updated": "2026-12-28T08:18:50.267Z",
+  "total_cycles_completed": 20977,
+  "total_learnings_persisted": 20977,
+  "total_rules_promoted": 17579,
   "history": [
-    {
-      "timestamp": "2026-12-27T06:53:54.787Z",
-      "repository": "meshery/meshery",
-      "learningId": "learn-github-meshery-meshery",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-27T06:53:56.881Z",
-      "repository": "RustCrypto/hashes",
-      "learningId": "learn-github-rustcrypto-hashes",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-27T07:07:24.764Z",
-      "repository": "baidu/Unlimited-OCR",
-      "learningId": "learn-huggingface-baidu-unlimited-ocr",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-27T07:07:27.044Z",
       "repository": "salvo-rs/salvo",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-28T07:52:26.487Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T08:18:11.416Z",
+      "repository": "mesamirh/MovieBox-Tui",
+      "learningId": "learn-github-mesamirh-moviebox-tui",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T08:18:29.442Z",
+      "repository": "skyhook-io/radar",
+      "learningId": "learn-github-skyhook-io-radar",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T08:18:50.267Z",
+      "repository": "jacklandrin/OnlySwitch",
+      "learningId": "learn-github-jacklandrin-onlyswitch",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

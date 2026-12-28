@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T23:44:00.464Z",
+  "timestamp": "2026-12-28T08:19:04.047Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-skyhook-io-radar-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [skyhook-io-radar-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T23:44:00.464Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-28T08:19:04.047Z`  
 > **Learning ID**: `LEARN-EVO-skyhook-io-radar-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), B (Product Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), E (Creative Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), E (Creative Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from skyhook-io-radar-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source**: github ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
-> **Source Version**: `359f13dc`  
+> **Source Version**: `8d21bfec`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T23:43:41.818Z  
+> **Timestamp**: 2026-12-28T08:18:26.823Z  
 > **Learning ID**: `learn-github-skyhook-io-radar`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T23:43:41.811Z  
+> **Harvest Timestamp**: 2026-12-28T08:18:11.585Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The missing open-source Kubernetes UI with a built-in MCP server for AI agents. See what's broken, why, and what changed. Issues, Topology, event timeline, Helm, GitOps, live service traffic, and cluster audits - all in one Go binary.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4469 stars
+- **Stars / Engagement**: 4569 stars
 
 ---
 
@@ -125,6 +125,51 @@ export function InlineVariants() {
       <EmptyState variant="inline" tone="filtered" icon={Funnel} headline="No events in the last 15m" />
     </div>
   )
+}
+
+```
+
+### Core Architecture Module: `cmd/desktop/state_file.go`
+```
+package main
+
+import (
+	"errors"
+	"os"
+	"path/filepath"
+)
+
+// desktopStatePath is where Desktop keeps a small value of its own between
+// launches. Empty when the home folder is unknown.
+func desktopStatePath(name string) string {
+	home, err := os.UserHomeDir()
+	if err != nil {
+		return ""
+	}
+	return filepath.Join(home, ".radar", name)
+}
+
+// writeDesktopState replaces the file in one step, so a quit or crash midway
+// leaves the previous value.
+func writeDesktopState(path, text string) error {
+	if path == "" {
+		return errors.New("home folder unknown")
+	}
+	dir := filepath.Dir(path)
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		return err
+	}
+	tmp, err := os.CreateTemp(dir, filepath.Base(path)+".*.tmp")
+	if err != nil {
+		return err
+	}
+	defer os.Remove(tmp.Name())
+	_, werr := tmp.WriteString(text + "\n")
+	cerr := tmp.Close()
+	if err := errors.Join(werr, cerr); err != nil {
+		return err
+	}
+	return os.Rename(tmp.Name(), path)
 }
 
 ```
@@ -504,6 +549,7 @@ var (
 package helm
 
 import (
+	"bytes"
 	"context"
 	"fmt"
 	"io"
@@ -512,8 +558,9 @@ import (
 	"time"
 
 	"github.com/skyhook-io/radar/internal/podlogs"
-	aicontext "github.com/skyhook-io/radar/pkg/ai/context"
 	"github.com/skyhook-io/radar/pkg/k8score"
+	radarlogs "github.com/skyhook-io/radar/pkg/logs"
+	"github.com/skyhook-io/radar/pkg/redaction"
 	batchv1 "k8s.io/api/batch/v1"
 	corev1 "k8s.io/api/core/v1"
 	apierrors "k8s.io/apimachinery/pkg/api/errors"
@@ -684,7 +731,7 @@ func hookJobEvidence(job *batchv1.Job) HookJobEvidence {
 			parts = append(parts, cond.Reason)
 		}
 		if cond.Message != "" {
-			parts = append(parts, truncateHookText(aicontext.RedactSecrets(cond.Message), 220))
+			parts = append(parts, truncateHookText(redaction.RedactSecrets(cond.Message), 220))
 		}
 		out.Conditions = append(out.Conditions, strings.Join(parts, ": "))
 	}
@@ -697,7 +744,7 @@ func hookPodEvidence(pod *corev1.Pod) HookPodEvidence {
 		Namespace: pod.Namespace,
 		Phase:     string(pod.Status.Phase),
 		Reason:    pod.Status.Reason,
-		Message:   truncateHookText(aicontext.RedactSecrets(pod.Status.Message), 220),
+		Message:   truncateHookText(redaction.RedactSecrets(pod.Status.Message), 220),
 	}
 	var ready, total int
 	consider := func(status corev1.ContainerStatus) {
@@ -709,10 +756,10 @@ func hookPodEvidence(pod *corev1.Pod) HookPodEvidence {
 		if out.Reason == "" {
 			if status.State.Waiting != nil {
 				out.Reason = status.State.Waiting.Reason
-				out.Message = truncateHookText(aicontext.RedactSecrets(status.State.Waiting.Message), 220)
+				out.Message = truncateHookText(redaction.RedactSecrets(status.State.Waiting.Message), 220)
 			} else if status.State.Terminated != nil && status.State.Terminated.ExitCode != 0 {
 				out.Reason = status.State.Terminated.Reason
-				out.Message = truncateHookText(aicontext.RedactSecrets(status.State.Terminated.Message), 220)
+				out.Message = truncateHookText(redaction.RedactSecrets(status.State.Terminated.Message), 220)
 			}
 		}
 	}
@@ -816,7 +863,7 @@ func listHookEvents(ctx context.Context, client kubernetes.Interface, namespace 
 			InvolvedName: event.InvolvedObject.Name,
 			Type:         event.Type,
 			Reason:       event.Reason,
-			Message:      truncateHookText(aicontext.RedactSecrets(event.Message), 260),
+			Message:      truncateHookText(redaction.RedactSecrets(event.Message), 260),
 			Count:        event.Count,
 			LastSeen:     formatHookTime(hookEventTime(event)),
 		})
@@ -826,9 +873,7 @@ func listHookEvents(ctx context.Context, client kubernetes.Interface, namespace 
 
 func hookEventTime(event corev1.Event) time.Time {
 	if !event.EventTime.Time.IsZero() {
-		return event.EventTime.Time
-	}
-	if !event.LastTimestamp.Time.IsZero()
+		return event.EventTim
 ```
 
 ### Core Architecture Module: `internal/imageutil/image.go`
@@ -1475,6 +1520,7 @@ import (
 	"unicode"
 	"unicode/utf8"
 
+	"github.com/skyhook-io/radar/pkg/redaction"
 	corev1 "k8s.io/api/core/v1"
 	"k8s.io/apimachinery/pkg/labels"
 )
@@ -1563,7 +1609,7 @@ func corefileRules(corefile string) []corefileRule {
 		for _, l := range rawLines[first-1 : last] {
 			lines = append(lines, strings.TrimSpace(l))
 		}
-		text := strings.Join(lines, "\n")
+		text := redaction.BeforeCut(strings.Join(lines, "\n"), maxCoreDNSRuleChars)
 		if len(text) <= maxCoreDNSRuleChars {
 			return text, false
 		}
@@ -2230,121 +2276,20 @@ func Page(members []Member, after string, limit int) (page []Member, more bool) 
 
 ```
 
-### Core Architecture Module: `internal/poll/state.go`
-```
-package poll
-
-import (
-	"encoding/json"
-	"errors"
-	"os"
-	"path/filepath"
-	"sync"
-	"time"
-)
-
-// State is what a local Radar remembers about the poll, in ~/.radar/poll.json.
-// A shared Radar keeps none: one viewer's "Not now" must not hide the poll
-// from everyone else, so each browser keeps that state instead.
-type State struct {
-	ShownAt        time.Time `json:"shownAt,omitzero"`
-	NeverAt        time.Time `json:"neverAt,omitzero"`
-	SubmittedRound string    `json:"submittedRound,omitempty"`
-	SubmittedAt    time.Time `json:"submittedAt,omitzero"`
-}
-
-// Store serializes read-modify-write cycles. Several tabs can dismiss, record
-// a showing and submit at nearly the same moment.
-type Store struct {
-	mu   sync.Mutex
-	path string
-}
-
-func NewStore(path string) *Store {
-	return &Store{path: path}
-}
-
-// DefaultPath is ~/.radar/poll.json, or "" when there is no home directory.
-func DefaultPath() string {
-	home, err := os.UserHomeDir()
-	if err != nil {
-		return ""
-	}
-	return filepath.Join(home, ".radar", "poll.json")
-}
-
-func (s *Store) Load() State {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	return s.loadLocked()
-}
-
-// Update applies fn to the current state and saves the result.
-func (s *Store) Update(fn func(*State)) error {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	st := s.loadLocked()
-	fn(&st)
-	return s.saveLocked(st)
-}
-
-func (s *Store) loadLocked() State {
-	if s.path == "" {
-		return State{}
-	}
-	data, err := os.ReadFile(s.path)
-	if err != nil {
-		return State{}
-	}
-	var st State
-	if err := json.Unmarshal(data, &st); err != nil {
-		return State{}
-	}
-	return st
-}
-
-func (s *Store) saveLocked(st State) error {
-	if s.path == "" {
-		return errors.New("no home directory to save poll state in")
-	}
-	dir := filepath.Dir(s.path)
-	if err := os.MkdirAll(dir, 0o755); err != nil {
-		return err
-	}
-	data, err := json.MarshalIndent(st, "", "  ")
-	if err != nil {
-		return err
-	}
-	// A unique temp file per write: two processes sharing ~/.radar (the CLI
-	// and the desktop app) must not clobber each other's half-written file.
-	tmp, err := os.CreateTemp(dir, "poll-*.json.tmp")
-	if err != nil {
-		return err
-	}
-	defer os.Remove(tmp.Name())
-	if _, err := tmp.Write(data); err != nil {
-		tmp.Close()
-		return err
-	}
-	if err := tmp.Close(); err != nil {
-		return err
-	}
-	return os.Rename(tmp.Name(), s.path)
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3234** (2026-12-13): **GitOps list: the row menu (⋮) is off-screen in windows up to 1440 px wide**
-  *Symptoms*: ## Describe the bug  Each row of the GitOps list has a ⋮ menu (for Flux: Reconcile, Reconcile with source, Suspend / Resume). In windows up to 1440 px wide it is off-screen. The table is at least 1040 px wide. With the sidebar and the Filters panel open, a 1280 px window leaves 816 px for it, and a 1440 px window 976 px. The ⋮ column shows only after you scroll the table sideways. On macOS, where scrollbars stay hidden until you scroll, nothing on screen shows it is there.  We thought the list had no actions, so we opened each object's page to suspend it. That page then runs into #3233.  ## To reproduce  1. Make the window 1440 px wide. 2. Open GitOps in list view, with the sidebar and the Filters panel open. 3. The rows have no ⋮. Scroll the table sideways and it appears.  ## Expected behavior  The row menu can be reached without scrolling sideways, e.g. as a sticky last column, or next to the name.  ## Additional context  <img width="2880" height="1800" alt="1-namespace-picked-list-1440" src="https://github.com/user-attachments/assets/c0fb9453-c6b0-4a7c-ad34-8fbdd4727021" />  <img width="2880" height="1800" alt="2-row-menu-after-side-scroll-1440" src="https://github.com/user-attachments/assets/54c348b4-1f06-435e-bd26-48eb9dfa83de" />  <img width="3024" height="1800" alt="2-row-menu-visible-1512" src="https://github.com/user-attachments/assets/fcb43ae0-3fc6-4505-b13f-9a5118fa0d03" />  - Radar version: v1.23.1 and main 6acffa5, same result - Measured in Chrome: the ⋮ is hidde
+- **Issue #3434** (2026-12-25): **v1.24.2 missing all binary release files**
+  *Symptoms*: v1.24.2 has no .deb file in the release file list and others are missing, too.
+  **Post-Mortem & Fix Analysis**:
+  > sorry about this - there was a github issue (surprise...) that failed the release job. will fix
+  > Radar 1.25 is out, and we'll see what we can do to avoid the missing dekstop app on GH failures next time.
 
-- **Issue #3233** (2026-12-13): **GitOps: opening an object resets the namespace picker to "All namespaces"**
-  *Symptoms*: ## Describe the bug  With one namespace picked in the header, opening a Flux object from the GitOps list switches Radar to "All namespaces". The empty pick is also sent to the server (`POST /api/cluster/namespace` with `{"namespaces":[]}`). The "GitOps" breadcrumb then leads back to a list of all namespaces. Browser Back restores the pick, because the previous URL still has `?namespaces=`.  Two more links that open a GitOps object do the same: - Applications → an app → "View Flux HelmRelease" - Helm → a release → `Managed by Flux · <namespace>/<name>`  In #2778 the team said most users stay in one namespace while they move between views, so the pick stays applied. These links drop it. This is how we run into it: pick our namespace, open GitOps, open a HelmRelease to suspend it, go back - the namespace is gone.  ## To reproduce  1. Pick one namespace, e.g. `podinfo`. The URL is `/gitops?namespaces=podinfo`. 2. On the GitOps list, click a HelmRelease row. 3. The detail page opens at `/gitops/detail/helmreleases/podinfo/podinfo?apiGroup=helm.toolkit.fluxcd.io`. The picker shows "All namespaces". 4. Click the "GitOps" breadcrumb: `/gitops`, still "All namespaces".  ## Expected behavior  The pick stays when an object is opened and when you go back. Some cross-view links already keep it, e.g. Applications → a Helm source.  ## Additional context  <img width="2880" height="1800" alt="1-namespace-picked-list-1440" src="https://github.com/user-attachments/assets/19557fd6-6745-4907-9090
+- **Issue #3235** (2026-12-24): **Port forwards stay "running" after their Pod is gone, then fail and never reconnect**
+  *Symptoms*: ## Describe the bug  Colleagues keep port forwards open to MariaDB and OpenBao on one of our clusters, and they report frequent drops. That cluster is reached through the GitLab agent for Kubernetes (KAS). We have not found what drops the connection there. This issue is about what Radar does after a drop. A forward to OpenBao in my own Radar, started the day before, was in `error` with the same message as below (for port 8200).  Reproduced on kind by replacing the Pod behind a forward: - Radar keeps showing the forward as `running`, bound to the deleted Pod. - The next connection through it fails. Only then does the forward turn to `error`, with a message that blames the port. - It never reconnects, although the Service has a ready Pod again. You have to delete it and start a new one.  ## To reproduce  1. Start a forward to Service `podinfo`, port 9898. `curl localhost:<port>/healthz` returns 200. 2. Delete the Pod behind it. The Deployment starts a new one. 3. 20 s after the new Pod is Ready, `GET /api/portforwards` still shows the forward as `running`, with the old Pod's name. 4. `curl localhost:<port>/healthz` fails: `curl: (52) Empty reply from server`. 5. Now the forward is `error`: `Lost connection to pod - port 9898 may not be available`. It stays that way.  ## Expected behavior  - The status changes when the Pod is gone or the connection drops, not at the next request. Radar already watches Pods. - A forward to a Service picks a ready Pod again and reconnects, with ba
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2361,913 +2306,729 @@ func (s *Store) saveLocked(st State) error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `21ff4999` (2026-12-16)
-**Commit Message**: Require rollout and symptom evidence after a local scale (#3272)
+### Incident Patch 1: `916be9e7` (2026-12-27)
+**Commit Message**: feat(logs): harden Log Viewer severity detection, logfmt badge parity, and worker traceback grouping (#3524)
 
-A completed scale can leave the original failure unresolved. When a
-safeguarded local Apply confirms a single scale, the automatic
-verification turn distinguishes three questions.
+## Summary
 
-| Question | Required evidence |
-| --- | --- |
-| Did the change take effect? | A fresh `get_resource` identity read and
-completed `wait_for` rollout agree on the workload, UID, generation and
-requested replicas. The controller must have observed that generation. |
-| Did the detected issue clear? | For a linked investigation, Radar
-rechecks the original issue with the same detector, coverage and
-identity rules as Findings. An active issue or an unavailable read
-blocks an all-clear. |
-| Did the broader symptom improve? | The agent selects a separate read
-from this turn. It must cite that read as a symptom and explain what it
-observed. A queue backlog, for example, may call for a consumer lag
-metric. |
+Hardens Radar's frontend Log Viewer severity detection, structured
+logfmt badge rendering, and Python stack-trace grouping — backed by a
+shared 203-vector real-world conformance fixture
+(`pkg/ai/context/testdata/log_severity.json`) that both the UI and
+upcoming Go backend severity detection will validate against.
 
-Radar checks the citations against private MCP requests and responses
-from the verification turn. The agent judges relevance and data
-freshness. A new query can still return old data. The prompt asks the
-agent to compare against the original s
+Previously, the Log Viewer had three user-visible failure modes on real
+cluster logs:
+- **Missed real errors & badge mismatches:** Python/OTel numeric+text
+logfmt pairs (`level=40 levelname=ERROR`, `severity=17
+severityText=ERROR`), duplicate `slog` `level=` keys, unquoted logfmt
+fields (`msg=[INFO] level=error`), crash heads followed by uppercase
+tokens (`panic: failed to open LOG file`, `ValueError: invalid log
+level: INFO`), CRI double-timestamps before `E!`, `npm ERR!`, native
+crash signals (`*** SIGSEGV ***`), and fatal runtime messages (`address
+already in use`) were misclassified or rendered with conflicting badge
+colors and labels.
+- **False-positive error noise:** Prometheus zero-valued metrics
+(`http_requests_total{status="error"} 0`), zero-c
 
-**File**: `docs/mcp.md` (modified, +12/-0)
+**File**: `packages/k8s-ui/src/components/logs/StructuredLogLine.test.tsx` (modified, +21/-0)
 ```diff
-@@ -1798,6 +1798,18 @@ On the per-resource HTTP endpoint, request `?coverage=1&recoveryFor=<category>`
+@@ -3,6 +3,7 @@ import { act } from 'react'
+ import { renderToStaticMarkup } from 'react-dom/server'
+ import { createRoot } from 'react-dom/client'
+ import { describe, expect, it, vi } from 'vitest'
++import { detectLevel } from '../../utils/log-level'
+ import { StructuredLogLine } from './StructuredLogLine'
  
- Local Radar and Hub both use this evidence for Findings in an issue-linked investigation. Local Radar validates the issue at admission and keeps its snapshot in existing local investigation history. Findings refreshes the status while visible. The read does not start an agent or persist a recovery verdict. In a verification turn, the agent re-reads evidence for the original symptom and reports what remains uncertain. An embedding host shows this status only by passing `originalIssueRecovery` to `RadarApp`; standalone Radar passes it.
+ const render = (content: string) => renderToStaticMarkup(<StructuredLogLine content={content} level="info" wordWrap={false} />)
+@@ -44,6 +45,26 @@ describe('StructuredLogLine summary', () => {
+     expect(html).toContain('>record<')
+     expect(html).not.toContain('unverified nested text')
+   })
++
++  it.each([
++    { line: 'level=40 levelname=ERROR msg="startup failed"', wantLevel: 'error', wantBadge: 'ERROR' },
++    { line: 'severity=17 severityText=ERROR msg="cannot open WAL"', wantLevel: 'error', wantBadge: 'ERROR' },
++    { line: 'ts=now severity=error level=info msg="failed"', wantLevel: 'info', wantBadge: 'INFO' },
++    { line: 'level=INFO msg="client log level set" level=error', wantLevel: 'info', wantBadge: 'INFO' },
++    { line: 'ts=now level=error, severity=info msg="failed"', wantLevel: 'error', wantBadge: 'ERROR' },
++    { line: 'ts=now host=svc-error:8080 level=info msg="connected"', wantLevel: 'info', wantBadge: 'INFO' },
++    { line: 'ts=now msg=Error: level=info', wantLevel: 'info', wantBadge: 'INFO' },
++    { line: 'ts=now msg=[log] level=error', wantLevel: 'error', wantBadge: 'ERROR' },
++    { line: 'ts=now msg=[INFO] level=error', wantLevel: 'error', wantBadge: 'ERROR' },
++    { line: 'ts=now msg=java.lang.IllegalStateException: level=info', wantLevel: 'info', wantBadge: 'INFO' },
++    { line: 'ts=now level=info "upstream level=error ok" status=200', wantLevel: 'info', wantBadge: 'INFO' },
++  ])('matches detectLevel severity and rendered badge on mixed logfmt: $line', ({ line, wantLevel, wantBadge }) => {
++    const detected = detectLevel(line)
++    expect(detected.level).toBe(wantLevel)
++    expect(detected.source).toBe('structured')
++    const html = renderToStaticMarkup(<StructuredLogLine content={line} level={detected.level} isLogfmt wordWrap={false} />)
++    expect(html).toContain(`>${wantBadge}<`)
++  })
+ })
  
-+### After a scale
-+
-+When a safeguarded local Apply confirms a single `manage_workload` scale, Radar records the UID from the patch response, the response time and the requested replica count. The automatic verification turn checks three things before accepting a healthy assessment.
-+
-+1. **Did the change take effect?** A fresh `get_resource` identity read and a completed `wait_for` rollout must agree on the workload, UID and generation. The controller must have observed that generation and the requested, current and ready counts must agree. This includes a request for zero replicas. Argo Rollouts need a numeric observed generation.
-+2. **Did the detected issue clear?** If the investigation started from a detected issue, Radar rechecks it using the same rules as Findings. An active issue, a replacement resource or an incomplete read prevents an all-clear.
-+3. **What did the agent check?** The agent chooses a separate read for the symptom, cites it with `role=symptom` and explains the observation in `claim`. For example, it can compare consumer lag before and after a scale. Radar checks that the cited read came from this verification turn and succeeded. The agent judges whether the signal, time range and coverage support recovery. A new query can still return old data.
-+
-+If the rollout succeeded but recovery is uncertain, Findings explains what Radar confirmed. Mixed writes, generic patches and uncertain write outcomes keep their usual verification flow.
-+
-+### Observations by issue
-+
- | Original issue | Positive Kubernetes observation |
- |---|---|
- | Unschedulable pods | The pods have a node assignment and the Scheduled condition is true. |
+ it.each([false, true])('keeps annotations intact with word wrapping, expanded=%s', (expanded) => {
 ```
 
-**File**: `internal/ai/apply_outcome.go` (modified, +33/-0)
+**File**: `packages/k8s-ui/src/utils/log-format.test.ts` (modified, +28/-1)
 ```diff
-@@ -3,8 +3,10 @@ package ai
- import (
- 	"encoding/json"
- 	"strings"
-+	"time"
+@@ -1,5 +1,5 @@
+ import { describe, expect, it } from 'vitest'
+-import { formatLogTimestamp, highlightJson, tokenizeJson, unescapeJsonStrings, type TimestampFormat } from './log-format'
++import { formatLogTimestamp, highlightJson, parseLogfmt, tokenizeJson, unescapeJsonStrings, type TimestampFormat } from './log-format'
  
- 	"github.com/skyhook-io/radar/pkg/investigation"
-+	"github.com/skyhook-io/radar/pkg/investigation/scaleverify"
- )
- 
- // applyMutationTracker derives mutation truth from Radar write-tool results.
-@@ -199,3 +201,34 @@ func (t *applyMutationTracker) outcome(profile ExecutionProfile) ApplyMutationOu
- 	// producers can fail after partially mutating.
- 	return ApplyMutationFailed
- }
+ it('uses the default local clock for an unknown format from a JavaScript caller', () => {
+   const ts = '2026-11-01T05:30:00Z'
+@@ -44,3 +44,30 @@ describe('JSON highlighting', () => {
+     expect(highlightJson(text)).toBe(text)
+   })
+ })
 +
-+// confirmedScale runs only after outcome has confirmed the write. Never infer
-+// an action from fix prose or pick an arbitrary write from a multi-step apply.
-+func (t *applyMutationTracker) confirmedScale() *scaleverify.Check {
-+	if len(t.steps) != 1 {
-+		return nil
-+	}
-+	for _, step := range t.steps {
-+		if step.tool != "manage_workload" {
-+			return nil
-+		}
-+		var wrote struct {
-+			Action, Group, Kind, Namespace, Name, UID string
-+			Replicas                                  *int32
-+			ScaledAt                                  time.Time
-+		}
-+		if json.Unmarshal([]byte(step.result), &wrote) != nil || wrote.Action != "scale" {
-+			return nil
-+		}
-+		if wrote.Replicas == nil ||
-+			wrote.Group == "" || wrote.Kind == "" || wrote.Namespace == "" || wrote.Name == "" ||
-+			wrote.UID == "" || wrote.ScaledAt.IsZero() {
-+			// The write completed, but its target cannot be proved. A nameless
-+			// check cannot accept any evidence and will withhold an all-clear.
-+			return &scaleverify.Check{}
-+		}
-+		return &scaleverify.Check{Group: wrote.Group, Kind: wrote.Kind, Namespace: wrote.Namespace, Name: wrote.Name,
-+			UID: wrote.UID, Replicas: *wrote.Replicas, Since: wrote.ScaledAt}
-+	}
-+	return nil
++describe('parseLogfmt', () => {
++  it('trims trailing punctuation only on unquoted level fields, keeps first duplicate level, skips quoted spans, and stays linear on long comma runs', () => {
++    expect(parseLogfmt('ts=now level=error, dsn=host=db;port=5;')).toEqual({
++      ts: 'now',
++      level: 'error',
++      dsn: 'host=db;port=5;',
++    })
++    expect(parseLogfmt('level=INFO msg="client log level set" level=error')).toEqual({
++      level: 'INFO',
++      msg: 'client log level set',
++    })
++    expect(parseLogfmt('ts=now level=\' severity=50 msg=ok')).toEqual({
++      ts: 'now',
++      level: '\'',
++      severity: '50',
++      msg: 'ok',
++    })
++    expect(parseLogfmt('ts=now level=info "upstream level=error ok" status=200')).toEqual({
++      ts: 'now',
++      level: 'info',
++      status: '200',
++    })
++    const longCommas = ','.repeat(16_000) + 'x'
++    expect(parseLogfmt(`ts=now level=${longCommas} msg=ok`)?.level).toBe(longCommas)
++  })
++})
+```
+
+**File**: `packages/k8s-ui/src/utils/log-format.ts` (modified, +59/-5)
+```diff
+@@ -454,9 +454,50 @@ export function unescapeJsonStrings(text: string): string {
+   return result + text.slice(copied)
+ }
+ 
+-// logfmt detection and parsing
++// logfmt detection and parsing — shared with log-level.ts so severity detection
++// and structured logfmt rendering tokenize the exact same pairs.
+ 
+-const LOGFMT_PAIR_RE = /(?:^|\s)([a-zA-Z_][\w.]*)=((?:"(?:[^"\\]|\\.)*")|(?:[^\s]*))/g
++export const LOGFMT_PAIR_RE = /(?:^|\s)([a-zA-Z_][\w.-]*)=((?:"(?:[^"\\]|\\.)*")|(?:'(?:[^'\\]|\\.)*')|(?:[^\s]*))/g
++
++export const LEVEL_FIELD_KEYS = ['level', 'level_name', 'lvl', 'severity', 'levelname', 'severityText', 'log.level'] as const
++export const LOGFMT_LEVEL_KEYS = new Set<string>(LEVEL_FIELD_KEYS)
++
++/**
++ * Replace characters inside balanced double-quoted strings and `='...'`
++ * single-quoted logfmt values with spaces of the same length in a single O(n)
++ * pass so token and header scans ignore text inside quoted values without
++ * shifting offsets or disturbing prose apostrophes.
++ */
++export function maskQuotedSpans(s: string): string {
++  if (!s.includes('"') && !s.includes('\'')) return s
++  const parts: string[] = []
++  let copied = 0
++  for (let i = 0; i < s.length; i++) {
++    const quote = s[i]
++    if (quote !== '"' && !(quote === '\'' && i > 0 && s[i - 1] === '=')) continue
++    let j = i + 1
++    while (j < s.length) {
++      if (s[j] === '\\' && j + 1 < s.length) {
++        j += 2
++        continue
++      }
++      if (s[j] === quote) break
++      j++
++    }
++    if (j >= s.length) {
++      // Unterminated quote: stop scanning immediately to stay O(n).
++      break
++    }
++    if (j > i + 1) {
++      parts.push(s.slice(copied, i + 1), ' '.repeat(j - i - 1))
++      copied = j
++    }
++    i = j
++  }
++  if (copied === 0) return s
++  parts.push(s.slice(copied))
++  return parts.join('')
 +}
+ 
+ /**
+  * Detect if a log line is in logfmt format (key=value pairs).
+@@ -475,20 +516,33 @@ export function isLogfmt(content: string): boolean {
+ 
+ /**
+  * Parse a logfmt line into a key-value record.
+- * Handles quoted values with escape sequences.
++ * Handles quoted values with escape sequences, skips pairs inside standalone
++ * quoted spans, and keeps the first occurrence of duplicate level keys (matching
++ * Go slog text output where the logger's own level comes first).
+  */
+ export function parseLogfmt(content: string): Record<string, string> | null {
++  const masked = maskQuotedSpans(content)
+   const result: Record<string, string> = {}
+   let count = 0
+   let match: RegExpExecArray | null
+   const re = new RegExp(LOGFMT_PAIR_RE.source, 'g')
+   while ((match = re.exec(content)) !== null) {
+     const key = match[1]
++    const keyOffset = match[0].startsWith(key) ? match.index : match.index + 1
++    if (masked[keyOffset] !== content[keyOffset]) continue
+     let val = match[2]
+-    if (val.startsWith('"') && val.endsWith('"')) {
++    if (val.length >= 2 && val.startsWith('"') && val.endsWith('"')) {
+       val = val.slice(1, -1).replace(/\\"/g, '"').replace(/\\n/g, '\n').replace(/\\t/g, '\t')
++    } else if (val.length >= 2 && val.startsWith('\'') && val.endsWith('\'')) {
++      val = val.slice(1, -1).replace(/\\'/g, '\'').replace(/\\n/g, '\n').replace(/\\t/g, '\t')
++    } else if (LOGFMT_LEVEL_KEYS.has(key)) {
++      let end = val.length
++      while (end > 0 && (val[end - 1] === ',' || val[end - 1] === ';')) end--
++      if (end < val.length) val = val.slice(0, end)
++    }
++    if (!LOGFMT_LEVEL_KEYS.has(key) || !Object.prototype.hasOwnProperty.call(result, key)) {
++      result[key] = val
+     }
+-    result[key] = val
+     count++
+   }
+   return count >= 2 ? result : null
 ```
 
-**File**: `internal/ai/diagnoser.go` (modified, +15/-2)
+**File**: `packages/k8s-ui/src/utils/log-level.test.ts` (modified, +177/-1)
 ```diff
-@@ -35,6 +35,7 @@ import (
+@@ -1,3 +1,5 @@
++import { readFileSync } from 'node:fs'
++import { fileURLToPath } from 'node:url'
+ import { describe, expect, it } from 'vitest'
+ import {
+   associateContinuations,
+@@ -11,6 +13,19 @@ import {
+ } from './log-level'
+ import { applySearchMode } from '../components/logs/useLogSearch'
  
- 	"github.com/skyhook-io/radar/internal/investigationrefs"
- 	"github.com/skyhook-io/radar/pkg/investigation"
-+	"github.com/skyhook-io/radar/pkg/investigation/scaleverify"
- )
- 
- // ErrNoCLI means no usable agent CLI was found on PATH — the feature stays
-@@ -43,6 +44,7 @@ var ErrNoCLI = errors.New("no agent CLI available")
- 
- // Request is one investigation target (or a follow-up turn).
- type Request struct {
-+	scale     *scaleverify.Check
- 	Kind      string
- 	Group     string
- 	Namespace string
-@@ -130,7 +132,11 @@ func turnPrompt(req Request) string {
- 	case strings.TrimSpace(req.Question) == "":
- 		return investigation.TaskPrompt(target, req.Health, opts)
- 	case req.Verify:
--		return investigation.VerificationPrompt(req.Question, opts)
-+		prompt := investigation.VerificationPrompt(req.Question, opts)
-+		if req.scale != nil {
-+			prompt += req.scale.Instruction()
-+		}
-+		return prompt
- 	default:
- 		return investigation.FollowUpPrompt(req.Question, opts)
- 	}
-@@ -172,6 +178,8 @@ type Diagnosis struct {
- 	// issuedEvidence is a private snapshot from Radar's transport for this exact
- 	// turn. It is intentionally unexported and never serialized or model-authored.
- 	issuedEvidence investigationrefs.Records
-+	issuedCalls    map[string]investigationrefs.Call
-+	scale          *scaleverify.Check
- }
- 
- // diagnosisFromText reads the CLI's final text through the contract parser.
-@@ -499,6 +507,7 @@ func (d *Diagnoser) DiagnoseStream(ctx context.Context, req Request, onEvent fun
- 	path := "/mcp-apply"
- 	evidenceScope := ""
- 	var evidenceLease *investigationrefs.Scope
-+	var issuedCalls map[string]investigationrefs.Call
- 	if !req.Apply {
- 		if d.evidenceRefs == nil {
- 			return Diagnosis{}, errors.New("ai: investigation evidence registry not configured")
-@@ -511,7 +520,10 @@ func (d *Diagnoser) DiagnoseStream(ctx context.Context, req Request, onEvent fun
- 			evidenceScope = strings.ToLower(rand.Text())
- 		}
- 		var err error
--		evidenceLease, err = d.evidenceRefs.Begin(evidenceScope)
-+		if req.scale != nil {
-+			issuedCalls = make(map[string]investigationrefs.Call)
-+		}
-+		evidenceLease, err = d.evidenceRefs.BeginWithCalls(evidenceScope, issuedCalls)
- 		if err != nil {
- 			return Diagnosis{}, fmt.Errorf("ai: begin investigation evidence scope: %w", err)
- 		}
-@@ -621,6 +633,7 @@ func (d *Diagnoser) DiagnoseStream(ctx context.Context, req Request, onEvent fun
- 		// MCP call from minting evidence for a completed turn. The deferred close
- 		// remains as the all-earlier-exits cleanup path.
- 		diag.issuedEvidence = evidenceLease.Close()
-+		diag.issuedCalls = issuedCalls
- 	}
- 	if waitErr != nil {
- 		if ctx.Err() != nil {
-```
-
-**File**: `internal/ai/runs.go` (modified, +50/-4)
-```diff
-@@ -14,6 +14,7 @@ import (
- 	"time"
- 
- 	"github.com/skyhook-io/radar/pkg/investigation"
-+	"github.com/skyhook-io/radar/pkg/investigation/scaleverify"
- 	"github.com/skyhook-io/radar/pkg/issuesapi"
- )
- 
-@@ -50,6 +51,9 @@ type RunManager struct {
- 	// a slow discovery cannot hold a turn back.
- 	MetricsAvailability func(context.Context) MetricsAvailability
- 
-+	// OriginalIssue rechecks the detector on the connection used for Apply.
-+	OriginalIssue func(context.Context, *Run, string) issuesapi.OriginalIssueObservation
++interface SharedSeverityFixture {
++  cases: Array<{
++    name: string
++    line: string
++    level: LogLevel
++    source: LevelSource
++  }>
++}
 +
- 	baseCtx    context.Context // parent of every run ctx; cancelled on Shutdown
- 	baseCancel context.CancelFunc
- 
-@@ -769,13 +773,14 @@ func (m *RunManager) executeTurns(r *Run, turn runTurn) {
- 		turn.cancel()
- 		return
- 	}
-+	var scale *scaleverify.Check
- 	for {
- 		var mutation applyMutationTracker
- 		diag, err := diagnose(turn.ctx, Request{
- 			Kind: r.Kind, Group: r.Group, Namespace: r.Namespace, Name: r.Name,
- 			MCPAddress: m.mcpAddress(), MCPBasePath: m.mcpBasePath, ConnectionID: turn.connectionID,
- 			EvidenceScope: turn.evidenceScope, SessionID: turn.canonicalSession,
--			Question: turn.question, Apply: turn.apply, Fix: turn.fix, Verify: turn.verify,
-+			Question: turn.question, Apply: turn.apply, Fix: turn.fix, Verify: turn.verify, scale: scale,
- 			Explanation: turn.explanation,
- 			Agent:       r.Agent, Profile: r.Profile, Model: r.Model, Effort: r.Effort,
- 			Health: r.Health, WorkDir: r.WorkDir,
-@@ -803,6 +808,9 @@ func (m *RunManager) executeTurns(r *Run, turn runTurn) {
- 			sameContext := m.ctx() == r.Context
- 			if needsVerification && sameContext {
- 				verifyQuestion := automaticVerificationPrompt
-+				if outcome == ApplyMutationConfirmed {
-+					scale = mutation.confirmedScale()
-+				}
- 				if outcome == ApplyMutationUnknown {
- 					verifyQuestion = automaticUncertainVerificationPrompt
- 				}
-@@ -846,6 +854,16 @@ func (m *RunManager) executeTurns(r *Run, turn runTurn) {
- 			return
- 		}
- 
-+		// Recheck outside the run lock. Missing or interrupted reads of a
-+		// linked issue must never turn it into an unlinked investigation.
-+		if scale != nil && diag.Healthy && err == nil && r.IssueID != "" {
-+			obs := issuesapi.OriginalIssueObservation{Status: "unknown"}
-+			if m.OriginalIssue != nil && turn.ctx.Err() == nil {
-+				obs = m.OriginalIssue(turn.ctx, r, turn.connectionID)
-+			}
-+			scale.OriginalIssue = &obs
-+		}
-+		diag.scale = scale
- 		r.finishTurn(diag, err, turn.apply, turn.timeout)
- 		turn.cancel()
- 		return
-@@ -1048,13 +1066,20 @@ func (r *Run) bindRootCauseEvidenceLocked(diag *Diagnosis) {
- 		diag.citations = investigation.Citations{}
- 		diag.evidenceScope = ""
- 		diag.issuedEvidence = nil
-+		diag.issuedCalls = nil
-+		diag.scale = nil
- 	}()
- 	matches := r.runEvidenceMatchesLocked(diag)
- 	refLinked := func(ref string) bool {
- 		candidate := matches[ref]
- 		return candidate.count == 1 && candidate.valid
- 	}
- 	investigation.Bind(&diag.Verdict, diag.citations, refLinked)
-+	if diag.Healthy && diag.scale != nil {
-+		if assessment := diag.scale.Assess(diag.Evidence); !assessment.Supported {
-+			diag.Verdict = assessment.Inconclusive
-+		}
-+	}
- }
- 
- type evidenceMatch struct {
-@@ -1079,6 +1104,7 @@ func (r *Run) runEvidenceMatchesLocked(diag *Diagnosis) map[string]evidenceMatch
- 	// from needlessly invalidating otherwise complete evidence. Call IDs repeat
- 	// across turns, so the key carries the turn.
- 	type toolIdentity struct {
-+		summary   string
- 		name      string
- 		known     bool
- 		conflicts bool
-@@ -1108,19 +1134,30 @@ func (r *Run) runEvidenceMatchesLocked(diag *Diagnosis) map[string]evidenceMatch
- 		} else if identity.name != tool {
- 			identity.conflicts = true
- 		}
-+		if diag.scale != nil && step.Summary != "" {
-+			identity.summary = step.Summary
-+		}
- 		toolsByStep[key] = identity
- 	}
- 
- 	matches := make(map[string]evidenceMatch)
- 	for i, retained := range r.events {
- 		step := retained.Event.Step
--		if retained.Event.Type != "step" || step == nil || step.EvidenceRef == "" {
-+		if retained.Event.Type != "step" || step == nil {
- 			continue
- 		}
--		candidate := matches[step.EvidenceRef]
--		candidate.count++
- 		tool := toolsByStep[stepKey{turnOf[i], step.ID}]
- 		current := i >= turnStart
-+		if step.EvidenceRef == "" {
-+			// Even without a result, a failed retry of this target invalidates
-+			// an earlier success. This path can only withdraw evidence.
-+			if current && diag.scale != nil && diag.Healthy && !tool.conflicts && step.Status == "done" && (step.Truncated || step.IsError != nil && *step.IsError) {
-+				diag.scale.Observe(tool.name, tool.summary, "", "", false)
-+			}
-+			continue
-+		}
-+		candidate := matches[step.EvidenceRef]
-+		candidate.count++
- 		// The current turn is proven against the private transport snapshot
- 		// taken as this turn closed. An earlier turn's snapshot is gone; its
- 		// proof is the RadarEvidence flag its own validator persisted, and its
-@@ -1141,6 +1178,15 @@ func (r *Run) runEvidenceMatchesLocked(diag *Diagnosis) map[string]evidence
-```
-
-**File**: `internal/ai/scale_verification_test.go` (added, +172/-0)
-```diff
-@@ -0,0 +1,172 @@
-+package ai
-+
-+import (
-+	"context"
-+	"fmt"
-+	"strings"
-+	"testing"
-+
-+	"github.com/skyhook-io/radar/internal/investigationrefs"
-+	"github.com/skyhook-io/radar/pkg/investigation"
-+	"github.com/skyhook-io/radar/pkg/issuesapi"
++const SHARED_SEVERITY_FIXTURE: SharedSeverityFixture = JSON.parse(
++  readFileSync(fileURLToPath(new URL('../../../../pkg/ai/context/testdata/log_severity.json', import.meta.url)), 'utf8'),
 +)
 +
-+const scaleReceipt = `{"status":"ok","action":"scale","group":"apps","kind":"Deployment","namespace":"prod","name":"api","uid":"written","replicas":2,"scaledAt":"2026-12-01T12:00:00Z"}`
+ // Lines taken from real clusters (lightly shortened), grouped by the library that wrote them.
+ const CASES: [string, string, LogLevel, LevelSource][] = [
+   // klog — most Kubernetes controllers
+@@ -33,7 +48,7 @@ const CASES: [string, string, LogLevel, LevelSource][] = [
+   // JSON — zap, controller-runtime, pino, GCP, ECS
+   ['zap json', '{"level":"error","ts":"2026-09-29T22:20:12.561715963Z","msg":"Reconciler error","controller":"cluster"}', 'error', 'structured'],
+   ['json info with error key', '{"level":"info","ts":"2026-09-29T20:42:20.831Z","message":"RequestCompleted HTTP/1.1 GET / 404","error":null}', 'info', 'structured'],
+-  ['pino numeric wins over severity text', '{"severity":"ERROR","level":50,"time":1790720767281,"errmsg":"Authentication failed."}', 'error', 'structured'],
++  ['pino numeric aligns with severity text', '{"severity":"ERROR","level":50,"time":1790720767281,"errmsg":"Authentication failed."}', 'error', 'structured'],
+   ['gcp severity', '{"time":"2026-09-29T12:18:58.483192609Z","severity":"INFO","message":"[audit] retention sweep"}', 'info', 'structured'],
+   ['logfmt dotted level key', 'time=2026-09-30T10:00:00Z log.level=info msg="retry after error"', 'info', 'structured'],
+   ['ecs dotted key', '{"@timestamp":"2026-09-30T10:00:00Z","log.level":"warn","message":"slow"}', 'warn', 'structured'],
+@@ -80,6 +95,15 @@ describe('detectLevel', () => {
+   })
+ })
+ 
++describe('detectLevel shared Go/TS conformance fixture', () => {
++  it.each(SHARED_SEVERITY_FIXTURE.cases.map(c => [c.name, c.line, c.level, c.source] as const))(
++    '%s',
++    (_name, line, level, source) => {
++      expect(detectLevel(line)).toEqual({ level, source })
++    },
++  )
++})
 +
-+func TestScaleAutomaticVerification(t *testing.T) {
-+	for _, tc := range []struct {
-+		name     string
-+		uid      string
-+		issueRef string
-+		healthy  bool
-+	}{
-+		{"complete", "written", "current", true},
-+		{"replacement", "replacement", "current", false},
-+		{"controller only", "written", "", false},
-+		{"failed repeat without a reference", "written", "failed", false},
-+		{"truncated retry with issued ref", "written", "truncated", false},
-+		{"altered error with issued ref", "written", "altered", false},
-+		{"different server namespace on workload read", "written", "different", false},
-+		{"linked issue cleared", "written", "cleared", true},
-+		{"linked issue active", "written", "active", false},
-+		{"linked issue unavailable", "written", "unknown", false},
-+		{"missing detector", "written", "missing", false},
-+		{"unissued symptom", "written", "unissued", false},
-+		{"old symptom", "written", "earlier", false},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			m, r, calls := controlledRunManager(t, newBarrierRunStore(""))
-+			switch tc.issueRef {
-+			case "active", "cleared", "unknown", "missing":
-+				r.IssueID = "original"
-+				if tc.issueRef != "missing" {
-+					m.OriginalIssue = func(_ context.Context, run *Run, _ string) issuesapi.OriginalIssueObservation {
-+						if run != r || run.Summary().IssueID != "original" {
-+							t.Error("lost original investigation")
-+						}
-+						return issuesapi.OriginalIssueObservation{Status: tc.issueRef}
-+					}
-+				}
-+			}
-+			oldRef := investigation.NewRef(investigation.NewScope())
-+			if tc.issueRef == "earlier" {
-+				r.events = append(r.events, evidenceStep(oldRef, func(s *StepInfo) {
-+					s.Tool = "issues"
-+					s.Summary = `{"namespace":"prod"}`
-+					s.Result = `{"issues":[],"total":0,"total_matched":0}`
-+				}))
-+			}
-+			if err := m.AddTurn(r.ID, "", true, "scale to 2", false, nil); err != nil {
-+				t.Fatal(err)
-+			}
-+			apply := receiveDiagnoseCall(t, calls)
-+			apply.emit(StreamEvent{Type: "step", Step: &StepInfo{ID: "scale", Tool: "manage_workload", Status: "running", Summary: `{"action":"scale","kind":"deployment","name":"api","namespace":"prod","replicas":2}`}})
-+			apply.emit(StreamEvent{Type: "step", Step: &StepInfo{ID: "scale", Status: "done", IsError: boolPointer(false), Result: scaleReceipt}})
-+			apply.respond <- controlledDiagnoseResponse{}
-+			verify := receiveDiagnoseCall(t, calls)
-+			if prompt := turnPrompt(verify.request); !verify.request.Verify || !strings.Contains(prompt, `uid="written"`) || !strings.Contains(prompt, "2 replicas") {
-+				t.Fatalf("missing scale context: %s", prompt)
-+			}
-+			scope := verify.request.EvidenceScope
-+			issued := make(investigationrefs.Records)
-+			issuedCalls := make(map[string]investigationrefs.Call)
-+			// A CLI can report arguments on start and omit the tool on completion.
-+			emit := func(tool, args, result string) string {
-+				ref := investigation.NewRef(scope)
-+				issued[ref] = result
-+				call := investigationrefs.Call{Name: tool, Arguments: args}
-+				if tool == "get_resource" && tc.issueRef == "different" {
-+					call.Arguments = strings.Replace(args, "prod", "other", 1)
-+				}
-+				issuedCalls[ref] = call
-+				verify.emit(StreamEvent{Type: "step", Step: &StepInfo{ID: tool, Tool: tool, Status: "running", Summary: args}})
-+				verify.emit(StreamEvent{Type: "step", Step: &StepInfo{ID: tool, Status: "done", IsError: boolPointer(false), Result: result, EvidenceRef: ref, RadarEvidence: true}})
-+				return ref
-+			}
-+			wait := emit("wait_for", `{"kind":"Deployment","name":"api","namespace":"prod","uid":"written","condition":"rollout"}`,
-+				`{"kind":"Deployment","apiVersion":"apps/v1","name":"api","namespace":"prod","state":"met","condition":"rollout","objects":[{"name":"api","uid":"written","met":true,"generation":3,"observedGeneration":3,"replicas":{"desired":2,"ready":2}}]}`)
-+			read := emit("get_resource", `{"kind":"Deployment","namespace":"prod","name":"api","include":"identity"}`,
-+				fmt.Sprintf(`{"identity":{"uid":%q,"generation":3},"resource":{"kind":"Deployment","apiVersion":"apps/v1","metadata":{"name":"api","namespace":"prod"},"spec":{"replicas":2},"status":{"readyReplicas":2,"replicas":2}}}`, tc.uid))
-+			items := fmt.Sprintf(`{"role":"context","ref":%q,"claim":"rollout"},{"role":"context","ref":%q,"claim":"replicas"}`, wait, read)
-+			if tc.issueRef != "" {
-+				ref := oldRef
-+				if tc.issueRef != "earlier" {
-+					ref = emit("issues", `{"namespace":"prod"}`, `{"issues":[],"total":0,"total_matched":0}`)
-+				}
-+				if tc.issueRef == "unissued" {
+ describe('normalizeLevel', () => {
+   it('treats absent values as no level and unrecognized names as unknown', () => {
+     expect(normalizeLevel(undefined)).toBeNull()
+@@ -168,6 +192,46 @@ describe('isContinuationLine', () => {
+     expect(associateContinuations(lines).headOf).toEqual([0, 0, 0, 0])
+   })
+ 
++  it('keeps interleaved multiprocess and PyTorch rank tracebacks grouped per worker prefix', () => {
++    const lines = [
++      entry(0, '(Worker pid=1) Traceback (most recent call last):'),
++      entry(1, '(Worker pid=2) INFO ready'),
++      entry(2, '(Worker pid=1)   File "/app/core.py", line 704, in run'),
++      entry(3, '(Worker pid=1)     self._start()'),
++      entry(4, '(Worker pid=1) RuntimeError: Engine core failed'),
++      entry(5, '(Worker pid=1) INFO shutting down'),
++      entry(6, '[rank0]: Traceback (most recent call last):'),
++      entry(7, '[rank1]: INFO step 10'),
++      entry(8, '[rank0]:   File "/app/train.py", line 42, in step'),
++      entry(9, '[rank0]: RuntimeError: NCCL error'),
++    ]
++    const { headOf, effectiveLevel } = associateContinuations(lines)
++    expect(headOf).toEqual([0, 1, 0, 0, 0, 5, 6, 7, 6, 6])
++    expect(effectiveLevel).toEqual(['error', 'info', 'error', 'error', 'error', 'info', 'error', 'info', 'error', 'error'])
++
++    // ANSI-colored multiprocess prefixes also stay grouped.
++    const colored = [
++      entry(0, '\x1b[36m(Worker pid=1)\x1b[0m Traceback (most recent call last):'),
++      entry(1, '\x1b[36m(Worker pid=1)\x1b[0m   File "/app/core.py", line 12, in run'),
++      entry(2, '\x1b[36m(Worker pid=1)\x1b[0m RuntimeError: colored failure'),
++    ]
++    expect(associateContinuations(colored).headOf).toEqual([0, 0, 0])
++
++    // A stale unprefixed traceback must NOT splice later indented config/JSON
++    // output or lowercase words like "ok" after another record starts.
++    const staleUnprefixed = [
++      entry(0, 'Traceback (most recent call last):'),
++      entry(1, '[worker-2] INFO active config:'),
++      entry(2, '  replicas: 3'),
++      entry(3, '  minReadySeconds: 20'),
++      entry(4, '[worker-2] INFO ready'),
++      entry(5, 'ok'),
++    ]
++    const staleRes = associateContinuations(staleUnprefixed)
++    expect(staleRes.headOf).toEqual([0, 1, 1, 1, 4, 5])
++    expect(staleRes.effectiveLevel).toEqual(['error', 'info', 'info', 'info', 'info', 'unknown'])
++  })
++
+   it('keeps a Go panic together as one error record', () => {
+     const lines = [
+       entry(0, 'panic: runtime error: invalid memory address or nil pointer dereference'),
+@@ -177,9 +241,121 @@ describe('isContinuationLine', () => {
+     ]
+     expect(associateContinuations(
 ```
 
-**File**: `internal/investigationrefs/registry.go` (modified, +23/-1)
+**File**: `packages/k8s-ui/src/utils/log-level.ts` (modified, +417/-87)
 ```diff
-@@ -23,7 +23,15 @@ var (
- // produced by Radar before its private marker was prepended.
- type Records map[string]string
+@@ -1,4 +1,4 @@
+-import { stripAnsi } from './log-format'
++import { LEVEL_FIELD_KEYS, LOGFMT_LEVEL_KEYS, LOGFMT_PAIR_RE, maskQuotedSpans, stripAnsi } from './log-format'
+ import type { LogEntry } from '../components/logs/useLogBuffer'
  
-+// Call describes the actual private MCP request that produced a reference.
-+// Only turns that validate the request as well as the payload retain these.
-+type Call struct {
-+	Name, Arguments string
-+	IsError         bool
-+}
-+
- type scopeState struct {
-+	calls   map[string]Call
- 	records Records
- 	// connected closes once the agent has completed the MCP handshake on the
- 	// private mount, so the runner can report progress before any tool call.
-@@ -56,6 +64,12 @@ type Scope struct {
- // Begin reserves a caller-generated turn scope. Reusing a live scope fails
- // closed so two investigations can never share an issuance domain.
- func (r *Registry) Begin(scope string) (*Scope, error) {
-+	return r.BeginWithCalls(scope, nil)
-+}
-+
-+// BeginWithCalls records the server-side request for each issued ref in calls.
-+// The caller must wait for Close before reading the map.
-+func (r *Registry) BeginWithCalls(scope string, calls map[string]Call) (*Scope, error) {
- 	if strings.TrimSpace(scope) == "" {
- 		return nil, ErrInvalidScope
- 	}
-@@ -64,7 +78,7 @@ func (r *Registry) Begin(scope string) (*Scope, error) {
- 	if _, exists := r.scopes[scope]; exists {
- 		return nil, ErrScopeActive
- 	}
--	state := &scopeState{records: make(Records), connected: make(chan struct{})}
-+	state := &scopeState{calls: calls, records: make(Records), connected: make(chan struct{})}
- 	r.scopes[scope] = state
- 	return &Scope{registry: r, id: scope, connected: state.connected}, nil
+ export type LogLevel = 'error' | 'warn' | 'info' | 'debug' | 'unknown'
+@@ -21,21 +21,30 @@ const WARN_NAMES = new Set(['warn', 'warning', 'wrn'])
+ const INFO_NAMES = new Set(['info', 'inf', 'information', 'notice', 'log'])
+ const DEBUG_NAMES = new Set(['debug', 'dbg', 'debg', 'trace', 'trc', 'verbose', 'fine', 'finer', 'finest'])
+ 
+-function levelFromNumber(n: number): LogLevel {
+-  // Pino/bunyan: 10 trace, 20 debug, 30 info, 40 warn, 50 error, 60 fatal
++function levelFromNumber(n: number): LogLevel | null {
++  // Ignore syslog/GELF 0..7 (inverted scale), Monolog 100..600 (which ships
++  // level_name alongside level), and non-finite values.
++  // Pino/bunyan: 10 trace, 20 debug, 30 info, 40 warn, 50 error, 60 fatal.
++  if (!Number.isFinite(n) || n < 10 || n >= 100) return null
+   if (n >= 50) return 'error'
+   if (n >= 40) return 'warn'
+   if (n >= 30) return 'info'
+   return 'debug'
  }
-@@ -101,6 +115,11 @@ func (r *Registry) Active(scope string) bool {
- // even a hammered active private endpoint bounded; once full, the tool result is
- // still returned but receives no citable marker.
- func (r *Registry) Issue(scope, payload string) (string, bool) {
-+	return r.IssueCall(scope, payload, Call{})
+ 
++function isNumericLevelRaw(raw: unknown): boolean {
++  if (typeof raw === 'number') return true
++  if (typeof raw === 'string') return /^\d+$/.test(raw.trim())
++  return false
 +}
 +
-+// IssueCall associates the original MCP call and its result under the same lock.
-+func (r *Registry) IssueCall(scope, payload string, call Call) (string, bool) {
- 	if r == nil {
- 		return "", false
- 	}
-@@ -116,6 +135,9 @@ func (r *Registry) Issue(scope, payload string) (string, bool) {
- 			continue
- 		}
- 		state.records[ref] = payload
-+		if state.calls != nil {
-+			state.calls[ref] = call
-+		}
- 		return ref, true
- 	}
+ /**
+  * Map a raw level value to a LogLevel. Returns null when the value carries no
+  * level at all (missing, empty, non-scalar) so callers can fall through to the
+  * next source; a present but unrecognized name is `unknown`.
+  */
+ export function normalizeLevel(raw: unknown): LogLevel | null {
+-  if (typeof raw === 'number') return Number.isFinite(raw) ? levelFromNumber(raw) : null
++  if (typeof raw === 'number') return levelFromNumber(raw)
+   if (typeof raw !== 'string') return null
+   const v = raw.trim().toLowerCase()
+   if (!v) return null
+@@ -54,8 +63,6 @@ const POSTGRES_SEVERITIES: Record<string, LogLevel> = {
+   DEBUG: 'debug', LOG: 'info', INFO: 'info', NOTICE: 'info', WARNING: 'warn', ERROR: 'error', FATAL: 'error', PANIC: 'error',
  }
+ 
+-const LEVEL_FIELD_KEYS = ['level', 'lvl', 'severity', 'levelname', 'log.level'] as const
+-
+ export function selectPostgresRecord(obj: Record<string, unknown>): { record: Record<string, unknown>; raw: string; level: LogLevel } | null {
+   const record = obj.record
+   if (obj.logger !== 'postgres' || obj.msg !== 'record' || !record || typeof record !== 'object' || Array.isArray(record)) return null
+@@ -75,44 +82,126 @@ export function selectLevelField(obj: Record<string, unknown>): { raw: unknown;
+   // whose own level is usually info; the database's severity is nested.
+   const pgRecord = selectPostgresRecord(obj)
+   if (pgRecord) return { raw: pgRecord.raw, level: pgRecord.level }
+-  for (const key of LEVEL_FIELD_KEYS) {
+-    const level = normalizeLevel(obj[key])
+-    if (level) return { raw: obj[key], level }
+-  }
+   const log = obj.log
+-  if (log && typeof log === 'object' && !Array.isArray(log)) {
+-    const raw = (log as Record<string, unknown>).level
++  const nestedRaw = log && typeof log === 'object' && !Array.isArray(log)
++    ? (log as Record<string, unknown>).level
++    : undefined
++
++  // Prefer an explicit recognized textual severity name over a numeric level
++  // when both exist (e.g. Python `{"level":40,"levelname":"ERROR"}` or
++  // `{"severity":17,"severityText":"ERROR"}`).
++  let fallback: { raw: unknown; level: LogLevel } | null = null
++  for (const key of LEVEL_FIELD_KEYS) {
++    const raw = obj[key]
+     const level = normalizeLevel(raw)
+-    if (level) return { raw, level }
++    if (!level) continue
++    if (!isNumericLevelRaw(raw) && level !== 'unknown') return { raw, level }
++    if (!fallback) fallback = { raw, level }
+   }
+-  return null
++  if (nestedRaw !== undefined) {
++    const level = normalizeLevel(nestedRaw)
++    if (level) {
++      if (!isNumericLevelRaw(nestedRaw) && level !== 'unknown') return { raw: nestedRaw, level }
++      if (!fallback) fallback = { raw: nestedRaw, level }
++    }
++  }
++  return fallback
+ }
+ 
+-// Same tokenization as parseLogfmt: a quoted value is consumed whole, so a
+-// `level=` inside a quoted message is never read as the line's own level.
+-const LOGFMT_PAIR_RE = /(?:^|\s)([a-zA-Z_][\w.]*)=((?:"(?:[^"\\]|\\.)*")|(?:[^\s]*))/g
+-const LOGFMT_LEVEL_KEYS = new Set(['level', 'lvl', 'severity', 'log.level'])
+-const LOGFMT_LEVEL_HINT = /(?:^|\s)(?:level|lvl|severity|log\.level)=/
++// Uses shared LOGFMT_PAIR_RE and LOGFMT_LEVEL_KEYS from log-format.ts so
++// severity detection and structured logfmt rendering tokenize identical pairs.
++const LOGFMT_LEVEL_HINT = /(?:^|\s)(?:level|level_name|lvl|severity|levelname|severityText|log\.level)=/
+ 
+ interface PlacedLevel {
+   level: LogLevel
+   /** Where in the line the level marker starts */
+   at: number
+ }
+ 
+-function logfmtLevel(line: string): PlacedLevel | null {
+-  if (!LOGFMT_LEVEL_HINT.test(line)) return null
+-  const re = LOGFMT_PAIR_RE
+-  re.lastIndex = 0
++funct
 ```
 
-**File**: `internal/k8s/update.go` (modified, +2/-2)
+**File**: `pkg/ai/context/testdata/log_severity.json` (added, +207/-0)
 ```diff
-@@ -104,8 +104,8 @@ func SetWorkloadImagesWithClient(ctx context.Context, kind, namespace, name stri
- }
- 
- // ScaleWorkloadWithClient scales a workload using the provided client.
--func ScaleWorkloadWithClient(ctx context.Context, kind, namespace, name string, replicas int32, client dynamic.Interface) error {
--	return getWorkloadManagerWithClient(ctx, client).ScaleWorkload(ctx, kind, namespace, name, replicas)
-+func ScaleWorkloadWithClient(ctx context.Context, kind, namespace, name string, replicas int32, client dynamic.Interface) (*unstructured.Unstructured, error) {
-+	return getWorkloadManagerWithClient(ctx, client).ScaleWorkloadWithResult(ctx, kind, namespace, name, replicas)
- }
- 
- // ListWorkloadRevisionsWithClient returns revision history using the provided client.
-```
-
-**File**: `internal/mcp/scale_verification_test.go` (added, +79/-0)
-```diff
-@@ -0,0 +1,79 @@
-+package mcp
-+
-+import (
-+	"encoding/json"
-+	"testing"
-+	"time"
-+
-+	appsv1 "k8s.io/api/apps/v1"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
-+	"k8s.io/client-go/kubernetes/fake"
-+
-+	"github.com/skyhook-io/radar/internal/k8s"
-+	"github.com/skyhook-io/radar/pkg/investigation"
-+	"github.com/skyhook-io/radar/pkg/investigation/scaleverify"
-+)
-+
-+// Exercise the actual tool serializers. A change in a field name or omission
-+// rule must not silently turn every supported local check into inconclusive.
-+func TestScaleVerificationToolResults(t *testing.T) {
-+	t.Run("serving", func(t *testing.T) { checkScaleToolResults(t, 1) })
-+	t.Run("scaled to zero", func(t *testing.T) { checkScaleToolResults(t, 0) })
-+}
-+
-+func checkScaleToolResults(t *testing.T, count int32) {
-+	deploy := &appsv1.Deployment{
-+		ObjectMeta: metav1.ObjectMeta{Name: "web", Namespace: "shop", UID: "uid-web", ResourceVersion: "13", Generation: 2},
-+		Spec:       appsv1.DeploymentSpec{Replicas: &count, Selector: &metav1.LabelSelector{MatchLabels: map[string]string{"app": "web"}}},
-+		Status:     appsv1.DeploymentStatus{ObservedGeneration: 2, Replicas: count, UpdatedReplicas: count, AvailableReplicas: count, ReadyReplicas: count},
-+	}
-+	objects := fixtureNamespaces(deploy)
-+	if err := k8s.InitTestResourceCache(fake.NewSimpleClientset(objects...)); err != nil {
-+		t.Fatal(err)
-+	}
-+	t.Cleanup(k8s.ResetTestState)
-+	n := int64(count)
-+	obj := deploymentObj("web", 2, 2, n, n, n, n)
-+	if err := unstructured.SetNestedField(obj.Object, n, "status", "readyReplicas"); err != nil {
-+		t.Fatal(err)
-+	}
-+	w := waitForInput{Kind: "Deployment", Group: "apps", Name: "web", Namespace: "shop", UID: "uid-web", Condition: "rollout"}
-+	wait, _, err := waitFor(t.Context(), waitDynamic(obj), w)
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	g := getResourceInput{Kind: "Deployment", Group: "apps", Name: "web", Namespace: "shop", Include: "identity"}
-+	read, _, err := handleGetResource(t.Context(), nil, g)
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	v := scaleverify.Check{Namespace: "shop", Name: "web", Kind: "Deployment", Group: "apps", UID: "uid-web", Replicas: count, Since: time.Unix(1779999900, 0)}
-+	observe := func(tool string, input any, output, ref string) {
-+		t.Helper()
-+		args, err := json.Marshal(input)
-+		if err != nil {
-+			t.Fatal(err)
-+		}
-+		v.Observe(tool, string(args), output, ref, true)
-+	}
-+	observe("wait_for", w, extractText(t, wait), "wait")
-+	observe("get_resource", g, extractText(t, read), "read")
-+	for _, mode := range []string{"", "none"} {
-+		g.Include, g.Context = "", mode
-+		contextRead, _, err := handleGetResource(t.Context(), nil, g)
-+		if err != nil {
-+			t.Fatal(err)
-+		}
-+		observe("get_resource", g, extractText(t, contextRead), "context-"+mode)
-+	}
-+	observe("get_events", map[string]string{"namespace": "shop"}, "New pods scheduled", "events")
-+	got := v.Assess([]investigation.EvidenceItem{
-+		{Status: investigation.Linked, Ref: "wait"},
-+		{Status: investigation.Linked, Ref: "read"},
-+		{Status: investigation.Linked, Ref: "events", Role: investigation.RoleSymptom, Claim: "Scheduling events show the pending pods were assigned."},
-+	})
-+	if !got.Supported {
-+		t.Fatalf("tool results failed verification: %+v", got)
-+	}
-+}
+@@ -0,0 +1,207 @@
++{
++  "cases": [
++    {"name": "klog error", "line": "E0929 22:27:48.228549       1 controller.go:157] \"re-queuing item due to error processing\" err=\"secrets \\\"capi-serving-cert-\\\" is forbidden\"", "level": "error", "source": "header", "fatal": false},
++    {"name": "klog info", "line": "I0929 22:27:51.404929       1 reflector.go:376] Caches populated for *v1.Gateway from k8s.io/client-go@v0.32.0/tools/cache/reflector.go:251", "level": "info", "source": "header", "fatal": false},
++    {"name": "klog warning", "line": "W0930 10:00:00.000001       1 warnings.go:70] v1 Endpoints is deprecated in v1.33+", "level": "warn", "source": "header", "fatal": false},
++    {"name": "klog fatal", "line": "F0930 10:00:00.000001       1 main.go:12] cannot start", "level": "error", "source": "header", "fatal": true},
++    {"name": "kubelet RFC3339 prefixed klog fatal", "line": "2026-07-20T10:00:00.123456Z F0720 10:00:00.123456 1 main.go:12] cannot start", "level": "error", "source": "header", "fatal": true},
++    {"name": "kubelet RFC3339 prefixed klog error", "line": "2026-07-20T10:00:00Z E0720 10:00:00.123456 1 controller.go:157] reconcile failed", "level": "error", "source": "header", "fatal": false},
++    {"name": "kubelet RFC3339 prefixed klog info", "line": "2026-07-20T10:00:00Z I0720 10:00:00.123456 1 reflector.go:376] synced after error", "level": "info", "source": "header", "fatal": false},
++    {"name": "logfmt level beats message words", "line": "time=2026-09-30T10:00:00Z level=info msg=\"retrying after error: connection reset\"", "level": "info", "source": "structured", "fatal": false},
++    {"name": "two-pair logfmt", "line": "level=info msg=\"retrying after error\"", "level": "info", "source": "structured", "fatal": false},
++    {"name": "argocd logfmt", "line": "time=\"2026-09-29T22:28:21Z\" level=info msg=\"started call\" grpc.component=server grpc.method=GetGitFiles", "level": "info", "source": "structured", "fatal": false},
++    {"name": "slog uppercase warn", "line": "time=2026-09-12T22:00:43.702Z level=WARN msg=\"can't fetch Kubernetes Cluster Name\"", "level": "warn", "source": "structured", "fatal": false},
++    {"name": "prometheus warning text at INFO", "line": "time=2026-09-25T09:12:00.796Z level=INFO source=warnings.go:107 msg=\"Warning: v1 Endpoints is deprecated in v1.33+; use discovery.k8s.io/v1 EndpointSlice\"", "level": "info", "source": "structured", "fatal": false},
++    {"name": "grafana logfmt", "line": "logger=dashboard-service t=2026-09-29T22:28:31.732506197Z level=info msg=\"No last resource version found, starting from scratch\" orgID=1", "level": "info", "source": "structured", "fatal": false},
++    {"name": "header level before a level= pair in the message", "line": "2026-09-30T10:00:00Z ERROR request failed level=debug", "level": "error", "source": "header", "fatal": false},
++    {"name": "level inside quoted message", "line": "msg=\"upstream said level=error\" level=info", "level": "info", "source": "structured", "fatal": false},
++    {"name": "unrecognized structured level", "line": "level=custom_level msg=\"error happened\"", "level": "unknown", "source": "structured", "fatal": false},
++    {"name": "logfmt empty level falls through", "line": "level= severity=error msg=\"failed\"", "level": "error", "source": "structured", "fatal": false},
++    {"name": "logfmt dotted level key", "line": "time=2026-09-30T10:00:00Z log.level=info msg=\"retry after error\"", "level": "info", "source": "structured", "fatal": false},
++    {"name": "logfmt fatal", "line": "time=2026-09-30T10:00:00Z level=fatal msg=\"cannot bind listener\"", "level": "error", "source": "structured", "fatal": true},
++    {"name": "zap json error", "line": "{\"level\":\"error\",\"ts\":\"2026-09-29T22:20:12.561715963Z\",\"msg\":\"Reconciler error\",\"controller\":\"cluster\"}", "level": "error", "source": "structured", "fatal": false},
++    {"name": "zap json fatal", "line": "{\"level\":\"fatal\",\"ts\":\"2026-09-29T22:20:12.561715963Z\",\"msg\":\"database unreachable\"}", "level": "error", "source": "structured", "fatal": true},
++    {"name": "kubelet RFC3339 prefixed json error", "line": "2026-09-29T22:20:12.561715963Z {\"level\":\"error\",\"msg\":\"Reconciler error\"}", "level": "error", "source": "structured", "fatal": false},
++    {"name": "json info with error key", "line": "{\"level\":\"info\",\"ts\":\"2026-09-29T20:42:20.831Z\",\"message\":\"RequestCompleted HTTP/1.1 GET / 404\",\"error\":null}", "level": "info", "source": "structured", "fatal": false},
++    {"name": "json info with fatal false", "line": "{\"level\":\"info\",\"fatal\":false,\"msg\":\"ok\"}", "level": "info", "source": "structured", "fatal": false},
++    {"name": "pino numeric error aligns with severity text", "line": "{\"severity\":\"ERROR\",\"level\":50,\"time\":1790720767281,\"errmsg\":\"Authentication failed.\"}", "level": "error", "source": "structured", "fatal": false},
++    {"name": "pino numeric fatal", "line": "{\"l
 ```
 
 ---
 
-### Incident Patch 2: `27814cad` (2026-12-16)
-**Commit Message**: fix(hpa): don't read a scale-rate limit as the maxReplicas cap (#3105)
+### Incident Patch 2: `8423d9cf` (2026-12-27)
+**Commit Message**: Keep Homebrew and Scoop credentials out of prerelease GoReleaser builds (#3511)
+
+An RC publishes only a container image and a Helm chart. The CLI
+workflow still needs GoReleaser to build the binaries, and until now
+that process also received credentials that can write to the Homebrew
+tap and Scoop bucket. The existing npm hook clears those tokens only for
+its child process.
+
+## Scope
+
+GoReleaser receives both package credentials only when the version step
+reports `is_prerelease == 'false'`. That same check selects its
+publishing command. A prerelease or a missing output gives it empty
+values and `release --clean --skip=publish`. The variables stay defined
+because the Homebrew and Scoop templates read them.
+
+Stable releases use the same secrets and command as before. The current
+version step always writes a result or fails. If that contract breaks,
+other publishers can still run independently of the GoReleaser decision.
+
+This narrows what reaches the GoReleaser process. It leaves the job's
+GitHub token, runner trust, permissions and all other publishers
+unchanged.
+
+## Verification
+
+- Exercised the workflow's actual tag validation and version step with
+dummy credentials and GitHub's 
+
+**File**: `.github/workflows/release.yml` (modified, +3/-3)
+```diff
+@@ -76,12 +76,12 @@ jobs:
+         with:
+           # Keep in sync with release-image.yml
+           version: v2.20.7
+-          args: ${{ steps.version.outputs.is_prerelease == 'true' && 'release --clean --skip=publish' || 'release --clean' }}
++          args: ${{ steps.version.outputs.is_prerelease == 'false' && 'release --clean' || 'release --clean --skip=publish' }}
+         env:
+           GORELEASER_CURRENT_TAG: ${{ github.ref_name }}
+           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+-          HOMEBREW_TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+-          SCOOP_BUCKET_TOKEN: ${{ secrets.SCOOP_BUCKET_TOKEN }}
++          HOMEBREW_TAP_TOKEN: ${{ steps.version.outputs.is_prerelease == 'false' && secrets.HOMEBREW_TAP_TOKEN || '' }}
++          SCOOP_BUCKET_TOKEN: ${{ steps.version.outputs.is_prerelease == 'false' && secrets.SCOOP_BUCKET_TOKEN || '' }}
+ 
+       - name: Upload binaries for Docker job
+         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+```
+
+**File**: `internal/server/workflow_hygiene_test.go` (modified, +33/-1)
+```diff
+@@ -12,12 +12,17 @@ import (
+ )
+ 
+ type workflowStep struct {
++	ID   string
+ 	Uses string
+ 	With map[string]any
+ 	Run  string
+ 	Env  map[string]string
+ }
+ 
++func (step workflowStep) usesGoReleaser() bool {
++	return strings.HasPrefix(strings.ToLower(step.Uses), "goreleaser/goreleaser-action@")
++}
++
+ type workflowJob struct {
+ 	Uses        string
+ 	Permissions any
+@@ -72,7 +77,7 @@ func TestWorkflowHygiene(t *testing.T) {
+ 				}
+ 				checkWorkflowSteps(t, where, job.Steps)
+ 				for _, step := range job.Steps {
+-					if !strings.HasPrefix(strings.ToLower(step.Uses), "goreleaser/goreleaser-action@") {
++					if !step.usesGoReleaser() {
+ 						continue
+ 					}
+ 					v, _ := step.With["version"].(string)
+@@ -91,6 +96,33 @@ func TestWorkflowHygiene(t *testing.T) {
+ 			}
+ 		}
+ 	}
++	t.Run("release package credentials", func(t *testing.T) {
++		const stable = "steps.version.outputs.is_prerelease == 'false'"
++		classified, found := false, false
++		for _, step := range workflows["release.yml"].Jobs["release"].Steps {
++			if step.ID == "version" {
++				classified = strings.Contains(step.Run, "is_prerelease=true") && strings.Contains(step.Run, "is_prerelease=false")
++			}
++			if !step.usesGoReleaser() {
++				continue
++			}
++			found = true
++			if !classified {
++				t.Error("release.yml: the version step must set is_prerelease before GoReleaser")
++			}
++			if step.With["args"] != "${{ "+stable+" && 'release --clean' || 'release --clean --skip=publish' }}" {
++				t.Error("release.yml: publish only for an explicitly stable release")
++			}
++			for _, key := range []string{"HOMEBREW_TAP_TOKEN", "SCOOP_BUCKET_TOKEN"} {
++				if step.Env[key] != "${{ "+stable+" && secrets."+key+" || '' }}" {
++					t.Errorf("release.yml: pass %s only for an explicitly stable release", key)
++				}
++			}
++		}
++		if !found {
++			t.Error("release.yml: missing GoReleaser step")
++		}
++	})
+ 	t.Run("pinned actions", func(t *testing.T) {
+ 		for _, name := range []string{
+ 			"release.yml", "release-desktop.yml", "release-image.yml",
+```
+
+---
+
+### Incident Patch 3: `fa37e53f` (2026-12-27)
+**Commit Message**: fix(cron): stop reading hour ranges and lists as one daily time (#3500)
 
 ## Description
 
-While an HPA is scaling under a behavior rate limit, Radar says it is
-capped at maxReplicas. Example: maxReplicas is 20 and the HPA is going
-from 4 to 8 replicas. The drawer shows "HPA wants more replicas but is
-capped at maxReplicas=20", the HPA table shows **Maxed**, and the HPA
-node in the topology turns degraded. A scale-down that its `scaleDown`
-policy slows gets the same "wants more replicas" message.
+The CronJobs list and the CronJob page put a plain-English line under
+each schedule. For a schedule with an hour range, list or step, that
+line names one time a day that the schedule never runs:
 
-The HPA controller reports this as `ScalingLimited=True` with reason
-`ScaleUpLimit` or `ScaleDownLimit`. The message is "the desired replica
-count is increasing (or decreasing) faster than the maximum scale rate"
-([horizontal.go](https://github.com/kubernetes/kubernetes/blob/95543ece9b16e17d866212c9079d7757fee5220e/pkg/controller/podautoscaler/horizontal.go#L1334-L1364)).
-`pkg/hpadiag` and the table's `isMaxLimited` both treat any message
-containing "maximum" as the `TooManyReplicas` cap, so a rate limit lands
-in `limited_max`, which outranks scaling up or down.
+| Schedule | What it does | Shown before | Shown now |
+|---|---|---|---|
+| `0 9-17 * * *` | every hour from 9:00 to 17:00 | Daily at 9-17:00 | `0
+9-17 * * *` |
+| `0 8,20 * * *` | at 8:00 and 20:00 | Daily at 8,20:00 | `0 8,20 * * *`
+|
+| `0 1-23/2 * * *` | every other hour | Daily at 1-23/2:00 | `0 1-23/2 *
+* *` |
+| `0,30 * * * *` | twice an hour | Every hour at :0,30 | `0,30 * * * *`
+|
+| `0 9-17 * * 1-5` | hourly, 9 to 17, on weekdays | Weekdays at 9-17:00
+| `0 9-17 * * 1-5` |
+| `0 9 * 1 1-5` | weekdays in January only | Weekdays at 9:00 | `0 9 * 1
+1-5` |
 
-The check now looks for the replica-count wording that `TooManyReplicas`
-/ `TooFewReplicas` use ("maximum replica count", "minimum
+### Why
 
-**File**: `packages/k8s-ui/src/components/resources/resource-utils-hpa.ts` (modified, +1/-1)
+In `cronToHuman`, three branches ("Daily at H:00", "Every hour at :MM",
+"Weekdays at") took any value other than `*` or `*/N` as one time. On
+top of that, the weekday branch never looked at day of month or month.
+Only the last branch checks for a plain number. Its comment and the
+existing `0 1,13 * * 0` test already say a list or a range is 
+
+**File**: `packages/k8s-ui/src/components/resources/ResourcesView.tsx` (modified, +1/-1)
 ```diff
-@@ -106,5 +106,5 @@ function isMaxLimited(item: any): boolean {
-   if (item?.status !== 'True') return false
-   const reason = String(item?.reason ?? '').toLowerCase()
-   const message = String(item?.message ?? '').toLowerCase()
--  return reason.includes('toomany') || message.includes('maximum')
-+  return reason.includes('toomany') || message.includes('maximum replica')
- }
-```
-
-**File**: `pkg/hpadiag/diagnosis.go` (modified, +6/-3)
-```diff
-@@ -142,6 +142,9 @@ func Analyze(hpa *autoscalingv2.HorizontalPodAutoscaler) *Diagnosis {
- 	if cond, ok := conditions[autoscalingv2.ScalingLimited]; ok && cond.Status == corev1.ConditionTrue {
- 		reason := strings.ToLower(cond.Reason)
- 		message := strings.ToLower(cond.Message)
-+		// ScaleUpLimit and ScaleDownLimit messages mention the "maximum scale rate", not a replica bound.
-+		atMax := strings.Contains(reason, "toomany") || strings.Contains(message, "maximum replica")
-+		atMin := strings.Contains(reason, "toofew") || strings.Contains(message, "minimum replica")
- 		switch {
- 		case stale:
- 			// The condition was recorded against the previous spec. Raising
-@@ -150,11 +153,11 @@ func Analyze(hpa *autoscalingv2.HorizontalPodAutoscaler) *Diagnosis {
- 			// already changed, so the reason states the fact without the
- 			// numbers it cannot vouch for.
- 			d.addConditionReason(ReasonStaleStatus, cond, "HPA reported a scaling limit before the current spec was applied")
--		case isPinned(min, hpa.Spec.MaxReplicas) && (strings.Contains(reason, "toomany") || strings.Contains(reason, "toofew") || strings.Contains(message, "maximum") || strings.Contains(message, "minimum")):
-+		case isPinned(min, hpa.Spec.MaxReplicas) && (atMax || atMin):
- 			d.addConditionReason(ReasonPinned, cond, fmt.Sprintf("HPA is pinned at %d replicas", hpa.Spec.MaxReplicas))
--		case strings.Contains(reason, "toomany") || strings.Contains(message, "maximum"):
-+		case atMax:
- 			d.addConditionReason(ReasonLimitedMax, cond, fmt.Sprintf("HPA is capped at maxReplicas=%d", hpa.Spec.MaxReplicas))
--		case strings.Contains(reason, "toofew") || strings.Contains(message, "minimum"):
-+		case atMin:
- 			d.addConditionReason(ReasonLimitedMin, cond, fmt.Sprintf("HPA is held at minReplicas=%d", min))
- 		case strings.Contains(reason, "stabiliz") || strings.Contains(message, "stabiliz"):
- 			d.addConditionReason(ReasonScaleDownStabilized, cond, "HPA is holding replicas because of scale-down stabilization")
-```
-
-**File**: `testdata/hpa-diagnosis/cases.json` (modified, +60/-0)
-```diff
-@@ -270,6 +270,66 @@
-       }
+@@ -10248,7 +10248,7 @@ function CronJobCell({ resource, column }: { resource: any; column: string }) {
+       return (
+         <div className="flex flex-col">
+           <span className="text-sm text-theme-text-secondary font-mono">{cron}</span>
+-          <span className="text-xs text-theme-text-tertiary">{readable}</span>
++          {readable !== cron && <span className="text-xs text-theme-text-tertiary">{readable}</span>}
+         </div>
+       )
      }
-   },
-+  {
-+    "name": "scale up rate limited",
-+    "expectedState": "scaling_up",
-+    "expectedReasons": ["scaling_up"],
-+    "expectedSummary": "Scaling up from 4 to 8 replicas",
-+    "expectedTableState": "scaling_up",
-+    "hpa": {
-+      "apiVersion": "autoscaling/v2",
-+      "kind": "HorizontalPodAutoscaler",
-+      "metadata": { "name": "worker", "namespace": "default", "generation": 1 },
-+      "spec": {
-+        "scaleTargetRef": { "apiVersion": "apps/v1", "kind": "Deployment", "name": "worker" },
-+        "minReplicas": 1,
-+        "maxReplicas": 20
-+      },
-+      "status": {
-+        "observedGeneration": 1,
-+        "currentReplicas": 4,
-+        "desiredReplicas": 8,
-+        "conditions": [
-+          {
-+            "type": "ScalingLimited",
-+            "status": "True",
-+            "reason": "ScaleUpLimit",
-+            "message": "the desired replica count is increasing faster than the maximum scale rate"
-+          }
-+        ]
-+      }
-+    }
-+  },
-+  {
-+    "name": "scale down rate limited",
-+    "expectedState": "scaling_down",
-+    "expectedReasons": ["scaling_down"],
-+    "expectedSummary": "Scaling down from 8 to 7 replicas",
-+    "expectedTableState": "scaling_down",
-+    "hpa": {
-+      "apiVersion": "autoscaling/v2",
-+      "kind": "HorizontalPodAutoscaler",
-+      "metadata": { "name": "worker", "namespace": "default", "generation": 1 },
-+      "spec": {
-+        "scaleTargetRef": { "apiVersion": "apps/v1", "kind": "Deployment", "name": "worker" },
-+        "minReplicas": 1,
-+        "maxReplicas": 20
-+      },
-+      "status": {
-+        "observedGeneration": 1,
-+        "currentReplicas": 8,
-+        "desiredReplicas": 7,
-+        "conditions": [
-+          {
-+            "type": "ScalingLimited",
-+            "status": "True",
-+            "reason": "ScaleDownLimit",
-+            "message": "the desired replica count is decreasing faster than the maximum scale rate"
-+          }
-+        ]
-+      }
-+    }
-+  },
-   {
-     "name": "stale status",
-     "expectedState": "stale",
 ```
 
----
-
-### Incident Patch 3: `e072540b` (2026-12-16)
-**Commit Message**: fix(upgrade-readiness): handle CRI support forecast deferral and FQDN EndpointSlices (#3270)
-
-## Summary
-- **Fix FQDN `EndpointSlice` false positives in
-`strict-ip-cidr-validation`:** skip `EndpointSlice` objects with
-`addressType: FQDN` in `strictNetworkCandidates` because their
-`endpoints[].addresses[]` carry domain names rather than IP addresses,
-while keeping `IPv4`/`IPv6` validation intact.
-- **Fix `kubelet_cri_losing_support` rolling forecast handling in
-`container-runtime-support`:**
-- Run `container-runtime-support` for every target `>= 1.36` (not only
-paths crossing 1.36) so `1.36 -> 1.37`, `1.37 -> 1.38`, and `1.38 ->
-1.39` clusters evaluate CRI support metrics.
-- Because upstream deferred removal of the CRI `RuntimeConfig`
-cgroup-driver fallback across Kubernetes 1.36, 1.37, and 1.38 (rolling
-`kubelet_cri_losing_support` forward to `1.39.0`), treat
-verified-deferred targets before `1.39` as `LevelWarning` (with
-`AppliesFrom: "1.39"`, preserving the raw kubelet forecast in
-`Evidence.Detail`, and an accurate fallback-availability summary) and
-keep `>= 1.39` targets as `LevelBlocker`.
-- Update `runtimeReferences` to link Kubernetes systemd cgroup-driver
-guidance and the rel
-
-**File**: `pkg/upgradereadiness/catalog.go` (modified, +5/-1)
+**File**: `packages/k8s-ui/src/components/resources/cron-to-human.test.ts` (modified, +14/-0)
 ```diff
-@@ -33,7 +33,11 @@ var (
- 		{Title: "KEP-4569: cgroup v1 maintenance mode", URL: "https://github.com/kubernetes/enhancements/tree/master/keps/sig-node/4569-cgroup-v1-maintenance-mode"},
- 		{Title: "KEP-5573: Remove cgroup v1 support", URL: "https://github.com/kubernetes/enhancements/tree/master/keps/sig-node/5573-remove-cgroup-v1"},
- 	}
--	runtimeReferences              = []Reference{{Title: "Kubernetes kubelet metrics reference", URL: "https://kubernetes.io/docs/reference/instrumentation/metrics/"}, {Title: "Kubernetes CRI cgroup driver support policy", URL: "https://kubernetes.io/blog/2025/09/12/kubernetes-v1-34-cri-cgroup-driver-lookup-now-ga/"}}
-+	runtimeReferences = []Reference{
-+		{Title: "Kubernetes kubelet metrics reference", URL: "https://kubernetes.io/docs/reference/instrumentation/metrics/"},
-+		{Title: "Kubernetes systemd cgroup driver guidance", URL: "https://kubernetes.io/docs/setup/production-environment/container-runtimes/#systemd-cgroup-driver"},
-+		{Title: "Kubernetes 1.38 kubelet CRI fallback forecast", URL: "https://github.com/kubernetes/kubernetes/blob/release-1.38/cmd/kubelet/app/server.go#L1511-L1515"},
-+	}
- 	drainReferences                = []Reference{{Title: "Safely drain a node", URL: "https://kubernetes.io/docs/tasks/administer-cluster/safely-drain-node/"}, {Title: "Configure PodDisruptionBudgets", URL: "https://kubernetes.io/docs/tasks/run-application/configure-pdb/"}, {Title: "PodDisruptionBudget API", URL: "https://kubernetes.io/docs/reference/kubernetes-api/policy-resources/pod-disruption-budget-v1/"}}
- 	admissionReferences            = []Reference{{Title: "Admission webhook good practices", URL: "https://kubernetes.io/docs/concepts/cluster-administration/admission-webhooks-good-practices/"}, {Title: "Dynamic admission control", URL: "https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/"}}
- 	admissionMatchPolicyReferences = []Reference{{Title: "Match all API versions", URL: "https://kubernetes.io/docs/concepts/cluster-administration/admission-webhooks-good-practices/#match-all-versions"}}
+@@ -25,6 +25,10 @@ describe('cronToHuman', () => {
+     ['0 9 * * 1-5', 'Weekdays at 9:00'],
+     ['0 9 * * MON-FRI', 'Weekdays at 9:00'],
+     ['30 14 * * 1-5', 'Weekdays at 14:30'],
++    // The Quartz "?" reads as "*" in any field.
++    ['0 9 ? * MON-FRI', 'Weekdays at 9:00'],
++    ['0 9 * ? 1-5', 'Weekdays at 9:00'],
++    ['0 0 ? * *', 'Daily at midnight'],
+     // A literal time with minutes, daily or on one weekday.
+     ['15 1 * * *', 'Daily at 1:15'],
+     ['0 2 * * 0', 'Weekly on Sunday at 2:00'],
+@@ -33,6 +37,16 @@ describe('cronToHuman', () => {
+     ['0 1,13 * * 0', '0 1,13 * * 0'],
+     ['0 2 * * 1,3', '0 2 * * 1,3'],
+     ['70 2 * * *', '70 2 * * *'],
++    ['0 9-17 * * *', '0 9-17 * * *'],
++    ['0 8,20 * * *', '0 8,20 * * *'],
++    ['0 1-23/2 * * *', '0 1-23/2 * * *'],
++    ['0 9-17 * * 1-5', '0 9-17 * * 1-5'],
++    ['1-5 9 * * 1-5', '1-5 9 * * 1-5'],
++    ['0,30 * * * *', '0,30 * * * *'],
++    ['15-45 * * * *', '15-45 * * * *'],
++    // Weekdays in only some months, or also on a day of the month, is not every weekday.
++    ['0 9 * 1 1-5', '0 9 * 1 1-5'],
++    ['0 9 15 * 1-5', '0 9 15 * 1-5'],
+     // Constrained step-minute must NOT claim an unconstrained interval — these run
+     // only in a window, so we fall back to the raw cron rather than mislead.
+     ['*/5 9 * * *', '*/5 9 * * *'],
 ```
 
-**File**: `pkg/upgradereadiness/checks_evidenced.go` (modified, +32/-5)
+**File**: `packages/k8s-ui/src/components/resources/resource-primitives.ts` (modified, +8/-15)
 ```diff
-@@ -90,7 +90,7 @@ func nodeOSCounts(nodes []*corev1.Node) (nonNil, linux int) {
+@@ -211,16 +211,19 @@ export function cronToHuman(cron: string): string {
+   if (!cron) return '-'
+   const parts = cron.split(' ')
+   if (parts.length !== 5) return cron
+-  const [minute, hour, dayOfMonth, month, dayOfWeek] = parts
++  // The Quartz "?" means "*" in any field, as in pkg/cronsched.
++  const [minute, hour, dayOfMonth, month, dayOfWeek] = parts.map(p => (p === '?' ? '*' : p))
++  // A literal time is a plain number: a list, range or step ("1,13", "9-17",
++  // "9/2") is several times, so those shapes fall through to the raw cron.
++  const literal = (v: string, max: number) => /^\d{1,2}$/.test(v) && Number(v) <= max
+   if (minute === '0' && hour === '0' && dayOfMonth === '*' && month === '*' && dayOfWeek === '*') return 'Daily at midnight'
+   if (minute === '0' && hour.startsWith('*/') && dayOfMonth === '*' && month === '*' && dayOfWeek === '*') {
+     const interval = hour.slice(2)
+     return interval === '1' ? 'Every hour' : `Every ${interval} hours`
+   }
+-  if (minute === '0' && hour !== '*' && dayOfMonth === '*' && month === '*' && dayOfWeek === '*') return `Daily at ${hour}:00`
+   // Exclude step-minute ("*/N") so it falls through to the interval branch
+   // ("Every N minutes"); a literal minute like "30" reads "Every hour at :30".
+-  if (minute !== '*' && !minute.startsWith('*/') && hour === '*' && dayOfMonth === '*' && month === '*' && dayOfWeek === '*') {
++  if (literal(minute, 59) && hour === '*' && dayOfMonth === '*' && month === '*' && dayOfWeek === '*') {
+     return `Every hour at :${minute.padStart(2, '0')}`
+   }
+   if (minute === '*' && hour === '*' && dayOfMonth === '*' && month === '*' && dayOfWeek === '*') return 'Every minute'
+@@ -232,21 +235,11 @@ export function cronToHuman(cron: string): string {
+     const interval = minute.slice(2)
+     return interval === '1' ? 'Every minute' : `Every ${interval} minutes`
+   }
+-  // Weekday phrasing needs a literal hour:minute — a wildcard/step in either field
+-  // (e.g. "*/5 * * * 1-5") would render "Weekdays at *:*/5", so let it fall to raw.
+-  if (
+-    (dayOfWeek === '1-5' || dayOfWeek === 'MON-FRI') &&
+-    hour !== '*' && !hour.startsWith('*/') &&
+-    minute !== '*' && !minute.startsWith('*/')
+-  ) {
+-    return `Weekdays at ${hour}:${minute.padStart(2, '0')}`
+-  }
+-  // A literal time on every day, or on one day of the week. Literal means a
+-  // plain number: a list or range ("1,13", "9-17") is not one time.
+-  const literal = (v: string, max: number) => /^\d{1,2}$/.test(v) && Number(v) <= max
++  // A literal time on every day, on weekdays, or on one day of the week.
+   if (literal(minute, 59) && literal(hour, 23) && dayOfMonth === '*' && month === '*') {
+     const at = `${hour}:${minute.padStart(2, '0')}`
+     if (dayOfWeek === '*') return `Daily at ${at}`
++    if (dayOfWeek === '1-5' || dayOfWeek === 'MON-FRI') return `Weekdays at ${at}`
+     const day = CRON_WEEKDAYS[dayOfWeek.toUpperCase()]
+     if (day) return `Weekly on ${day} at ${at}`
+   }
+```
+
+**File**: `packages/k8s-ui/src/components/resources/resource-utils-velero.ts` (modified, +4/-4)
+```diff
+@@ -384,11 +384,11 @@ export function getScheduleCron(resource: any): string {
  }
  
- func scanContainerRuntimeSupport(input *Input, target *utilversion.Version) Check {
--	check := Check{ID: "container-runtime-support", Category: "Node compatibility", Title: "Container runtime support", Status: CheckPassed, Summary: "All inspected node runtimes are supported by the target version.", Scope: "Kubelet CRI support metric and Node status", AppliesFrom: "1.36", References: append([]Reference(nil), runtimeReferences...)}
-+	check := Check{ID: "container-runtime-support", Category: "Node compatibility", Title: "Container runtime support", Status: CheckPassed, Summary: "All inspected node runtimes are supported by the target version.", Scope: "Kubelet CRI support metric and Node status", References: append([]Reference(nil), runtimeReferences...)}
- 	if len(input.Nodes) == 0 {
- 		check.Status, check.Summary = CheckUnknown, "Nodes were unavailable; Radar could not inspect container runtime versions."
- 		return check
-@@ -141,9 +141,21 @@ func scanContainerRuntimeSupport(input *Input, target *utilversion.Version) Chec
- 			unknown++
- 			continue
- 		}
--		blocked := target.AtLeast(losing)
--		if blocked {
--			check.Findings = append(check.Findings, Finding{RuleID: check.ID, Title: "Container runtime configuration loses support", Level: LevelBlocker, Resource: &ResourceRef{Kind: "Node", Name: node.Name}, Evidence: Evidence{Source: "kubelet metrics", Path: "kubelet_cri_losing_support", Detail: evidence.CRILosingSupportVersion}, AppliesFrom: minorString(losing), Impact: "The kubelet reports that this node's current CRI implementation loses support by the target Kubernetes version.", Remediation: "Upgrade or reconfigure the container runtime to a target-supported CRI implementation, replace the node, and re-run this check.", References: append([]Reference(nil), check.References...)})
-+		removal := utilversion.MustParseGeneric("1.39")
-+		if losing.GreaterThan(removal) {
-+			removal = losing
-+		}
-+		if target.AtLeast(losing) {
-+			// Upstream deferred removal of the CRI RuntimeConfig cgroup-driver
-+			// fallback across Kubernetes 1.36, 1.37, and 1.38 (rolling the
-+			// kubelet_cri_losing_support forecast forward to 1.39.0). Warn on
-+			// verified-deferred targets before 1.39 and block once target reaches
-+			// the effective removal threshold.
-+			if target.LessThan(removal) {
-+				check.Findings = append(check.Findings, Finding{RuleID: check.ID, Title: "Container runtime lacks CRI RuntimeConfig support", Level: LevelWarning, Resource: &ResourceRef{Kind: "Node", Name: node.Name}, Evidence: Evidence{Source: "kubelet metrics", Path: "kubelet_cri_losing_support", Detail: evidence.CRILosingSupportVersion}, AppliesFrom: minorString(removal), Impact: fmt.Sprintf("The kubelet reports that this node's CRI implementation lacks RuntimeConfig support (raw forecast %s). Upstream deferred removal of the legacy cgroup-driver fallback through Kubernetes 1.38 (currently targeted for %s), so this upgrade is not blocked yet.", evidence.CRILosingSupportVersion, minorString(removal)), Remediation: fmt.Sprintf("Upgrade or reconfigure the container runtime to a CRI implementation supporting RuntimeConfig before upgrading to Kubernetes %s+, replace the node, and re-run this check.", minorString(removal)), References: append([]Reference(nil), check.References...)})
-+				continue
-+			}
-+			check.Findings = append(check.Findings, Finding{RuleID: check.ID, Title: "Container runtime configuration loses support", Level: LevelBlocker, Resource: &ResourceRef{Kind: "Node", Name: node.Name}, Evidence: Evidence{Source: "kubelet metrics", Path: "kubelet_cri_losing_support", Detail: evidence.CRILosingSupportVersion}, AppliesFrom: minorString(removal), Impact: fmt.Sprintf("The kubelet forecasts that this node's CRI implementation loses support by Kubernetes %s (upstream deferred earlier forecasts through 1.38; verify release notes for the target version).", minorString(removal)), Remediation: "Upgrade or reconfigure the container runtime to a target-supported CRI implementation, replace the node, and re-run this check.", References: append([]Reference(nil), check.References...)})
- 			continue
- 		}
- 	}
-@@ -154,7 +166,18 @@ func scanContainerRuntimeSupport(input *Input, target *utilversion.Version) Chec
- 		}
- 	}
- 	if len(check.Findings) > 0 {
--		check.Summary = fmt.Sprintf("%d %s reports an unsupported container runtime configuration.", len(check.Findings), plural(len(check.Findings), "node", "nodes"))
-+		hasBlocker := false
-+		for _, finding := range check.Findings {
-+			if finding.Level == LevelBlocker {
-+				hasBlocker = true
-+				break
-+			}
-+		}
-+		if hasBlocker {
-+			check.Summary = fmt.Sprintf("%d %s reports an unsupported container runtime configuration.", len(check.Findings), plural(len(check.Findings), "node", "nodes"))
-+		} else {
-+			check.Summary = fmt.Sprintf("%d %s relies on the legacy CRI cgroup-driver fallback, which remains available through Kuberne
-```
-
-**File**: `pkg/upgradereadiness/checks_evidenced_test.go` (modified, +83/-4)
-```diff
-@@ -28,10 +28,10 @@ func TestCrossedReleaseCatalog(t *testing.T) {
- 	if err != nil {
- 		t.Fatal(err)
- 	}
--	if len(result.Checks) != 19 {
--		t.Fatalf("checks = %d, want 19", len(result.Checks))
-+	if len(result.Checks) != 20 {
-+		t.Fatalf("checks = %d, want 20", len(result.Checks))
- 	}
--	for _, id := range []string{"removed-feature-gates", "removed-component-flags", "removed-kubelet-cadvisor-options", "kubelet-event-qps-change", "removed-scheduling-apis", "kubeadm-config-v1beta3", "removed-control-plane-metrics", "selinux-mount-transition", "kube-proxy-mode-transition"} {
-+	for _, id := range []string{"container-runtime-support", "removed-feature-gates", "removed-component-flags", "removed-kubelet-cadvisor-options", "kubelet-event-qps-change", "removed-scheduling-apis", "kubeadm-config-v1beta3", "removed-control-plane-metrics", "selinux-mount-transition", "kube-proxy-mode-transition"} {
- 		_ = checkByID(t, result, id)
- 	}
- 	for _, check := range result.Checks {
-@@ -76,8 +76,57 @@ func TestNodeCompatibilityEvidence(t *testing.T) {
- 	input.NodeRuntimeEvidence[0].CRILosingSupportAvailable = true
- 	input.NodeRuntimeEvidence[0].CRILosingSupportVersion = "1.36"
- 	result, _ = Scan(input, "1.35", "1.36")
-+	cri136 := checkByID(t, result, "container-runtime-support")
-+	if cri136.Status != CheckWarning || result.Verdict != VerdictWarning || !strings.Contains(cri136.Summary, "remains available through Kubernetes 1.38") || len(cri136.Findings) != 1 || cri136.Findings[0].AppliesFrom != "1.39" {
-+		t.Fatalf("1.35->1.36 CRI warning = %+v (verdict=%s), want warning with AppliesFrom=1.39 and deferred summary", cri136, result.Verdict)
-+	}
-+
-+	input = completeInput()
-+	input.Nodes[0].Status.NodeInfo.KubeletVersion = "v1.36.2"
-+	input.NodeRuntimeEvidence[0].CRILosingSupportAvailable = true
-+	input.NodeRuntimeEvidence[0].CRILosingSupportVersion = "1.37.0"
-+	result, _ = Scan(input, "1.36", "1.37")
-+	cri137 := checkByID(t, result, "container-runtime-support")
-+	if cri137.Status != CheckWarning || len(cri137.Findings) != 1 || cri137.Findings[0].AppliesFrom != "1.39" {
-+		t.Fatalf("1.36->1.37 CRI warning = %+v, want warning with AppliesFrom=1.39", cri137)
-+	}
-+
-+	input = completeInput()
-+	input.Nodes[0].Status.NodeInfo.KubeletVersion = "v1.37.2"
-+	input.NodeRuntimeEvidence[0].CRILosingSupportAvailable = true
-+	input.NodeRuntimeEvidence[0].CRILosingSupportVersion = "1.38.0"
-+	result, _ = Scan(input, "1.37", "1.38")
-+	cri138 := checkByID(t, result, "container-runtime-support")
-+	if cri138.Status != CheckWarning || !strings.Contains(cri138.Summary, "remains available through Kubernetes 1.38") || len(cri138.Findings) != 1 || cri138.Findings[0].AppliesFrom != "1.39" {
-+		t.Fatalf("1.37->1.38 CRI warning = %+v, want warning with AppliesFrom=1.39", cri138)
-+	}
-+
-+	input = completeInput()
-+	input.Nodes[0].Status.NodeInfo.KubeletVersion = "v1.37.2"
-+	input.NodeRuntimeEvidence = nil
-+	result, _ = Scan(input, "1.37", "1.38")
-+	if checkByID(t, result, "container-runtime-support").Status != CheckUnknown {
-+		t.Fatal("1.37->1.38 without node runtime metrics must report unknown")
-+	}
-+
-+	// Stale forecast from a 1.36 kubelet (1.37.0) targeting 1.39 must block with AppliesFrom=1.39.
-+	input = completeInput()
-+	input.Nodes[0].Status.NodeInfo.KubeletVersion = "v1.36.2"
-+	input.NodeRuntimeEvidence[0].CRILosingSupportAvailable = true
-+	input.NodeRuntimeEvidence[0].CRILosingSupportVersion = "1.37.0"
-+	result, _ = Scan(input, "1.36", "1.39")
-+	criStale := checkByID(t, result, "container-runtime-support")
-+	if criStale.Status != CheckBlocked || !strings.Contains(criStale.Summary, "unsupported container runtime") || len(criStale.Findings) != 1 || criStale.Findings[0].AppliesFrom != "1.39" || criStale.Findings[0].Evidence.Detail != "1.37.0" {
-+		t.Fatalf("stale 1.37.0 forecast targeting 1.39 = %+v, want blocker with AppliesFrom=1.39 and raw detail 1.37.0", criStale)
-+	}
-+
-+	input = completeInput()
-+	input.Nodes[0].Status.NodeInfo.KubeletVersion = "v1.38.0"
-+	input.NodeRuntimeEvidence[0].CRILosingSupportAvailable = true
-+	input.NodeRuntimeEvidence[0].CRILosingSupportVersion = "1.39.0"
-+	result, _ = Scan(input, "1.38", "1.39")
- 	if checkByID(t, result, "container-runtime-support").Status != CheckBlocked {
--		t.Fatal("authoritative kubelet CRI support-loss metric must block at the target version")
-+		t.Fatal("CRI support-loss forecast at 1.39+ must remain a blocker")
- 	}
- 
- 	input = completeInput()
-@@ -544,6 +593,36 @@ func TestStrictSourceValidationAndGKEProbeEvidence(t *testing.T) {
- 	if strict.Status != CheckReview || !strings.Contains(strict.Summary, "1 non-canonical") {
- 		t.Fatal("non-canonical source IP must require review")
- 	}
-+	fqdnSlice := completeInput()
-+	fqdnSlice.ManifestResources[0] = ManifestResource{
-+		APIVersion: "discovery.k8s.io/v1", Kind: "EndpointSlice", Namespace: "default", Name: "external-fqdn", Source: "Helm",
-+		Object: &unstructured.Unstructured{Object: map[string]any{
-+			"apiVersion":  "discovery.k8s.io/v1",
-+			"kind":        "En
-```
-
-**File**: `pkg/upgradereadiness/scan.go` (modified, +4/-1)
-```diff
-@@ -86,9 +86,12 @@ func Scan(input *Input, currentVersion, targetVersion string) (*ScanResults, err
- 		)
- 	}
- 
-+	if target.AtLeast(utilversion.MustParseGeneric("1.36")) {
-+		result.Checks = append(result.Checks, scanContainerRuntimeSupport(input, target))
-+	}
-+
- 	if crossesRelease(current, target, "1.36") {
- 		result.Checks = append(result.Checks,
--			scanContainerRuntimeSupport(input, target),
- 			scanGitRepo(input, index),
- 			scanFlexVolume(input, index),
- 			scanServiceExternalIPs(input),
+ // The schedule cell shows the raw cron with its plain-English reading beneath,
+-// matching CronJob. Two departures from that cell, both deliberate:
++// matching CronJob. `readable` is empty when cronToHuman gives the expression
++// back unchanged — it recognises a handful of shapes and returns the input for
++// the rest, so rendering unconditionally would print the same string twice.
+ //
+-// `readable` is empty when cronToHuman gives the expression back unchanged —
+-// it recognises a handful of shapes and returns the input for the rest, so
+-// rendering unconditionally prints the same string twice (which CronJob does).
++// One departure from that cell, deliberate:
+ //
+ // `malformed` is a field-count check, the same thing Velero's own parser
+ // complains about first ("expected exactly 5 fields"). It is deliberately not
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3299** (2026-12-16): Compare only visible Secret fields when either side withholds values (@nadaverell)
-- **PR #3289** (2026-12-16): Keep investigation timers accurate after refresh and show the last activity (@nadaverell)
-- **PR #3281** (2026-12-16): ci: add passive weekly govulncheck advisory workflow (@nadaverell)
-- **PR #3279** (2026-12-16): cloud: require chart 1.16.0 or later to install or adopt with Radar Cloud (@nadaverell)
-- **PR #3278** (2026-12-16): feat(k8s-1.38): detect infeasible Pod resize issues, surface in rightsizing, and display Pod-level resize status (@nadaverell)
-- **PR #3277** (2026-12-16): feat(k8s-1.38): recognize Node drain conditions, Job SchedulingBlocked, and podFailurePolicy rule names (@nadaverell)
+- **PR #3536** (2026-12-28): refactor(pkg): extract pkg/redaction and pkg/logs out of pkg/ai/context (@nadaverell)
+- **PR #3535** (2026-12-28): Link objects and Helm releases to the Sveltos profile on another cluster (@nadaverell)
+- **PR #3533** (2026-12-28): Split the hardening grants table by who holds each grant (@nadaverell)
+- **PR #3532** (2026-12-27): Remove make docker-push and make docker-multiarch (@nadaverell)
+- **PR #3531** (2026-12-27): Remove local publishing from make release and pin the Krew image by digest (@nadaverell)
+- **PR #3530** (2026-12-27): Avoid copying RayService deployment trees when building serving summaries (@1akashkalita)
 
 ---
 
@@ -3287,27 +3048,35 @@ guidance and the rel
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Require rollout and symptom evidence after a local scale
+## X. logs): harden Log Viewer severity detection, logfmt badge parity, and worker tra
 
 **RULE**:
-When implementing operations in `docs/mcp.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/k8s-ui/src/components/logs/StructuredLogLine.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `21ff4999`: Require rollout and symptom evidence after a local scale. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `916be9e7`: logs): harden Log Viewer severity detection, logfmt badge parity, and worker traceback grouping. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/mcp.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/k8s-ui/src/components/logs/StructuredLogLine.test.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-### After a scale
+import { detectLevel } from '../../utils/log-level'
 
-When a safeguarded local Apply confirms a single `manage_workload` scale, Radar records the UID from the patch response, the response time and the requested replica count. The automatic verification turn checks three things before accepting a healthy assessment.
-
-1. **Did the change take effect?** A fresh `get_resource` identity read and a completed `wait_for` rollout must agree on the workload, UID and generation. The controller must have observed that generation and the requested, current and ready counts must agree. This includes a request for zero replicas. Argo Rollouts need a numeric observed generation.
-2. **Did the detected issue clear?** If the investigation started from a detected issue, Radar rechecks it using the same rules as Findings. An active issue, a replacement resource or an incomplete read prevents an all-clear.
-3. **What did the agent check?** The agent chooses a separate read for the symptom, cites it with `role=symptom` and explains the observation in `claim`. For example, it can compare consumer lag before and after a scale. Radar checks that the cited read came from this verification turn and succeeded. The agent judges whether the signal
+  it.each([
+    { line: 'level=40 levelname=ERROR msg="startup failed"', wantLevel: 'error', wantBadge: 'ERROR' },
+    { line: 'severity=17 severityText=ERROR msg="cannot open WAL"', wantLevel: 'error', wantBadge: 'ERROR' },
+    { line: 'ts=now severity=error level=info msg="failed"', wantLevel: 'info', wantBadge: 'INFO' },
+    { line: 'level=INFO msg="client log level set" level=error', wantLevel: 'info', wantBadge: 'INFO' },
+    { line: 'ts=now level=error, severity=info msg="failed"', wantLevel: 'error', wantBadge: 'ERROR' },
+    { line: 'ts=now host=svc-error:8080 level=info msg="connected"', wantLevel: 'info', wantBadge: 'INFO' },
+    { line: 'ts=now msg=Error: level=info', wantLevel: 'info', wantBadge: 'INFO' },
+    { line: 'ts=now msg=[log] level=error', wantLevel: 'error', wantBadge: 'ERROR' },
+    { line: 'ts=now msg=[INFO] level=error', wantLevel: 'error', wantBadge: 'ERROR' },
+    { line: 'ts=now msg=java.lang.IllegalStateException: level=info', wantLevel: 'info', wantBadge: 'INFO' },
+    { line: 'ts=now level=info "upstream level=error ok" status=200', wantLevel: 'info', wantBadge: 'INFO' },
+  ])('matches detectLevel 
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3317,7 +3086,7 @@ When a safeguarded local Apply confirms a single `manage_workload` scale, Radar 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `21ff4999` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `916be9e7` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

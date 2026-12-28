@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-28T07:52:26.491Z",
+  "last_updated": "2026-12-28T08:18:50.273Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5211,14 +5211,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-skyhook-io-radar",
-      "content_hash": "7e42f42a6281cce2c27bfff5d2a5e8523d1e35c4cfdd128f656d2f1679940112",
-      "verified_at": "2026-12-26T23:05:33.288Z",
+      "content_hash": "095a827b87fc6dc088ab93c5da7d020df61d500043af6b7ed12ea496ebc582dd",
+      "verified_at": "2026-12-28T08:18:29.446Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T23:05:33.288Z"
+      "last_updated": "2026-12-28T08:18:29.446Z"
     },
     "mitmproxy/mitmproxy": {
       "repository": "mitmproxy/mitmproxy",
@@ -12126,14 +12126,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-jacklandrin-onlyswitch",
-      "content_hash": "a3af599f92d4955b634f8eeeb312ec7f3b23be2b90313b4b6b53d84961234968",
-      "verified_at": "2026-12-25T07:59:56.429Z",
+      "content_hash": "917a1fa9cb464f2fd5dcec67ab26df991451a85511b6e084c10f4501786a3e72",
+      "verified_at": "2026-12-28T08:18:50.272Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T07:59:56.429Z"
+      "last_updated": "2026-12-28T08:18:50.272Z"
     },
     "alin23/Lunar": {
       "repository": "alin23/Lunar",
@@ -22131,14 +22131,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mesamirh-moviebox-tui",
-      "content_hash": "7cd565b4475cbe29bba62f8715eb3a54e90af9a467b5fa76eecbf968e99d93d2",
-      "verified_at": "2026-12-14T17:47:36.608Z",
+      "content_hash": "d383436c99b31cb26badaaf71598b76c9ca6bc840cf9ba1ae1b303a6ab7cd83b",
+      "verified_at": "2026-12-28T08:18:11.420Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T17:47:36.608Z"
+      "last_updated": "2026-12-28T08:18:11.420Z"
     },
     "repowise-dev/repowise": {
       "repository": "repowise-dev/repowise",

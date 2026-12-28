@@ -22391,3 +22391,6 @@ Every entry in this ledger must capture:
 | `learn-github-infiniflow-infinity` | `https://github.com/infiniflow/infinity` | `efa22ffa` | Multi-dimensional audit evidence | 2026-12-28T07:33:15.349Z |
 | `learn-github-caviraoss-longmemory` | `https://github.com/CaviraOSS/LongMemory` | `181a0ad0` | Multi-dimensional audit evidence | 2026-12-28T07:52:11.523Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `16624b47` | Multi-dimensional audit evidence | 2026-12-28T07:52:26.478Z |
+| `learn-github-mesamirh-moviebox-tui` | `https://github.com/mesamirh/MovieBox-Tui` | `7084d3f9` | Multi-dimensional audit evidence | 2026-12-28T08:18:11.406Z |
+| `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `8d21bfec` | Multi-dimensional audit evidence | 2026-12-28T08:18:29.432Z |
+| `learn-github-jacklandrin-onlyswitch` | `https://github.com/jacklandrin/OnlySwitch` | `6cfe0556` | Multi-dimensional audit evidence | 2026-12-28T08:18:50.258Z |

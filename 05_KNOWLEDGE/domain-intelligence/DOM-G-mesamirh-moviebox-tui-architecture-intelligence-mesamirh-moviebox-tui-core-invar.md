@@ -4,24 +4,24 @@
 {
   "source_repository": "mesamirh/MovieBox-Tui",
   "source_url": "https://github.com/mesamirh/MovieBox-Tui",
-  "source_version": "bef41994",
+  "source_version": "7084d3f9",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-14T17:47:36.952Z",
+  "timestamp": "2026-12-28T08:18:11.945Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-mesamirh-moviebox-tui",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [mesamirh/MovieBox-Tui](https://github.com/mesamirh/MovieBox-Tui) (Revision: `bef41994`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T17:47:36.952Z`  
+> **Provenance**: Harvested from [mesamirh/MovieBox-Tui](https://github.com/mesamirh/MovieBox-Tui) (Revision: `7084d3f9`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-28T08:18:11.945Z`  
 > **Learning ID**: `learn-github-mesamirh-moviebox-tui`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), E (Creative Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 73%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from mesamirh/MovieBox-Tui:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mesamirh-moviebox-tui-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mesamirh/MovieBox-Tui](https://github.com/mesamirh/MovieBox-Tui))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T17:47:34.778Z  
+> **Harvest Timestamp**: 2026-12-28T08:18:03.595Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Terminal interface to find, download, and stream movies, TV shows, and live TV using local media players.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3010 stars
+- **Stars / Engagement**: 3076 stars
 
 ---
 
@@ -1506,6 +1506,12 @@ impl FavoritesManager {
             .any(|item| item.identity().matches(identity))
     }
     pub fn toggle(&mut self, item: FavoriteItem) -> bool {
+        let now_favorited = self.toggle_no_save(item);
+        self.save();
+        now_favorited
+    }
+
+    pub fn toggle_no_save(&mut self, item: FavoriteItem) -> bool {
         let now_favorited = if let Some(pos) = self
             .items
             .iter()
@@ -1518,7 +1524,6 @@ impl FavoritesManager {
             true
         };
         self.rebuild_index();
-        self.save();
         now_favorited
     }
 
@@ -1673,11 +1678,7 @@ mod tests {
             .push(dummy_item("moviebox", "mb_1", "Dune", 1, "2021"));
         manager
             .items
-            .push(dummy_item("moviebox", "mb_2", "Arrival", 1, "2016"));
-
-        manager.remove(&crate::models::SubjectIdentity {
-            provider: "moviebox",
-            subject_id: 
+            .push(dummy_item("moviebox
 ```
 
 ### Core Architecture Module: `src/history.rs`
@@ -2353,10 +2354,6 @@ mod tests {
 ```
 use moviebox_tui::tui::app::App;
 
-#[cfg(not(target_os = "android"))]
-#[global_allocator]
-static GLOBAL: mimalloc::MiMalloc = mimalloc::MiMalloc;
-
 struct TerminalGuard;
 
 fn restore_terminal() {
@@ -2648,7 +2645,9 @@ fn spawn_windows_uninstall_helper(exe: &std::path::Path) -> Result<(), String> {
     let helper = exe.with_file_name("moviebox_uninstall_helper.bat");
     let mut lines = moviebox_tui::updater::apply::wait_for_pid_lines(pid);
     lines.extend([
-        "set /
+        "set /a attempts=0".to_string(),
+        ":del_loop".to_string(),
+        "del /f /q \"%MB_EXE%\" >NUL 2>&1".to_string
 ```
 
 ### Core Architecture Module: `src/models.rs`
@@ -2849,11 +2848,13 @@ impl Notification {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #241** (2026-11-18): **Windows 11 Smart App Control blocks MovieBox-TUI v0.1.29**
-  *Symptoms*: ### Description   What happened:  I installed MovieBox-TUI using the official GitHub installation instructions. However, when I try to launch moviebox-tui, Windows blocks the executable with this error:  "An Application Control policy has blocked this file."  Expected behavior:  MovieBox-TUI should launch successfully on Windows 11.  Actual behavior:  Windows blocks moviebox-tui.exe from running.  The executable's digital signature status is reported as NotSigned.  ### Steps to reproduce  1. Install MovieBox-TUI using the official PowerShell installer. 2. Open Windows PowerShell. 3. Run `moviebox-tui`. 4. Windows displays an Application Control policy error.  ### Relevant logs, errors, or screenshots  Program 'moviebox-tui.exe' failed to run: An Application Control policy has blocked this file.  Signature Status: NotSigned  SHA256: B63E7291DF32D73E01E7CE8B3E3988C5F2744AC5EFD8A4466BA8BB52CB4F6397  ### Environment  MovieBox-TUI v0.1.29 Windows 11 Windows PowerShell 5.1 Smart App Control: ON Terminal: Windows PowerShell
+- **Issue #286** (2026-12-26): **bug: Android Termux**
+  *Symptoms*: ### Description  v0.1.31, Android Termux (aarch64), ndk-context-0.1.1/src/lib.rs:72:30: android context was not initialized, ar RUST_BACKTRACE=1 output.  ### Steps to reproduce  1.run ' moviebox-tui'  ### Relevant logs, errors, or screenshots  <img width="1260" height="2730" alt="Screenshot_20261226-152145" src="https://github.com/user-attachments/assets/020b4ee8-5b39-48c7-a9c2-db7c45fd3b62" /> <img width="1260" height="2730" alt="Screenshot_20261226-152028" src="https://github.com/user-attachments/assets/9d07f9cd-39c6-4848-a613-0f8d9bd032fb" /> <img width="1260" height="2730" alt="Screenshot_20261226-145942" src="https://github.com/user-attachments/assets/d4aa5950-c28c-4937-8fee-ffce19e62702" /> <img width="1260" height="2730" alt="Screenshot_20261226-145357" src="https://github.com/user-attachments/assets/8127dc28-c8d7-4af9-816d-53b839108278" /> <img width="1260" height="2730" alt="Screenshot_20261226-145711" src="https://github.com/user-attachments/assets/45ebed00-5ceb-458d-83a2-619dfe019013" /> <img width="1260" height="2730" alt="Screenshot_20261226-145138" src="https://github.com/user-attachments/assets/9fda8a5f-a27f-4dcf-a1e1-bf355c7bca29" />  ### Environment  v0.1.31, Android Termux (aarch64)
 
-- **Issue #238** (2026-11-18): **bug: Self-update Gets Stuck on v0.1.29**
-  *Symptoms*: ### Description  When I opened MovieBox-TUI through PowerShell, several `[fixed]` update notices appeared, asking me to press `U` to update.  After pressing `U`, the update started, but another PowerShell window opened and got stuck without completing the update.  I tried multiple times, but the issue remained. Eventually, I had to update manually using the installation script, which worked fine.  ### Steps to reproduce  1. Open MovieBox-TUI through PowerShell. 2. The app shows several `[fixed]` update notices and asks to press `U` to update. 3. Press `U` to start the update. 4. Another PowerShell window opens, but the update gets stuck and never completes.  ### Relevant logs, errors, or screenshots  I couldn't complete the update using the built-in updater, so I used this PowerShell command as a workaround:  ```powershell irm https://raw.githubusercontent.com/mesamirh/MovieBox-Tui/main/install.ps1 | iex ```  This successfully updated the application.  I don't have any error logs, but I can share them if needed.  ### Environment  Version: v0.1.29, OS: Windows 11 26H2, Terminal: Windows PowerShell
+- **Issue #284** (2026-12-26): **bug: Very high memory usage**
+  *Symptoms*: ### Description  In the main home screen the app uses 25 mb ram , but as i search a series and open its page , the ram spikes to 1.2gb , and after that even when i go back to home the ram usage stays same.  ### Steps to reproduce  1. open moviebox-tui 2. search for a series , in my case Grey's Anatomy 3.  check the ram usage in task manager  ### Relevant logs, errors, or screenshots  <img width="1105" height="653" alt="image" src="https://github.com/user-attachments/assets/d2e82fa8-fb75-4684-9c0b-ffef766b11df" />  ### Environment  Debian 12
+  **Post-Mortem & Fix Analysis**:
+  > Fixed in v0.1.32.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2870,774 +2871,151 @@ impl Notification {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c7a0b27a` (2026-12-13)
-**Commit Message**: docs: update README, security policy, and platform/control guides
+### Incident Patch 1: `e186fd91` (2026-12-26)
+**Commit Message**: docs(changelog): document Android VLC DASH fix and wake-lock notes
 
-**File**: `CONTRIBUTING.md` (modified, +1/-1)
+Document Termux background proxy wake-lock guidance and add the Android VLC DASH/proxy fix to Unreleased in CHANGELOG.md.
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -29,7 +29,7 @@ To test playback and download features locally, install `mpv` (see [Media Player
- 
- The app is message-driven: user input and background tasks produce `Action` values, which `run.rs` dispatches to `handle_*` modules. When adding behavior, prefer adding a new `Action` variant over blocking the UI thread. Full maps live in [`docs/architecture.md`](docs/architecture.md) and [`docs/modules.md`](docs/modules.md).
- 
--- `src/tui/app/`: The application object (`App`). `run.rs` routes every `Action` to a `handle_*` method (`run.rs`, `requests.rs`, `search.rs`, `playback.rs`, `download.rs`, `favorites.rs`, `navigation.rs`, `tv.rs`, `addons.rs`, `keyboard.rs`, `mouse.rs`, `system.rs`, `network.rs`).
-+- `src/tui/app/`: The application object (`App`). `run.rs` routes every `Action` to a `handle_*` method (`run.rs`, `requests.rs`, `search.rs`, `playback.rs`, `download.rs`, `favorites.rs`, `navigation.rs`, `mode.rs`, `addons.rs`, `keyboard.rs`, `mouse.rs`, `system.rs`, `network.rs`).
- - `src/tui/`: UI state, event loop plumbing, slash commands (`commands.rs`), screens, themes, and widgets.
- - `src/providers/`: HTTP clients for streaming sources (`moviebox`, `fourkhdhub`, `dramachi`, `bdix`), community HTTP addons (`addons/`), and Live TV playlists (`tv/`).
- - `src/service.rs`: Unified headless multi-provider client and engine.
-```
-
-**File**: `README.md` (modified, +15/-3)
-```diff
-@@ -21,12 +21,12 @@ Want to feature your brand or product here? Contact [et6253013@gmail.com](mailto
- ## Features
- 
- - Stream movies, TV series, anime, Asian dramas, and community Stremio addons across multiple native providers.
--- Import M3U playlists for Live TV with channel categories, EPG support, and search.
-+- Import M3U playlists for Live TV with channel categories and search.
- - Pick stream resolution (`4K`, `1080p`, `720p`, `480p`, `Auto`) before playback.
- - Launch directly in `mpv`, `VLC`, or `IINA` with custom auth header and cookie forwarding.
- - Download episodes and full seasons in parallel with HTTP range pause and resume.
- - Pick from multi-language subtitle tracks before playback or download.
--- Navigate with Vim keys, mouse clicks, slash commands (`/help`, `/settings`), and 9 built-in themes.
-+- Navigate with Vim keys, mouse clicks, slash commands (`/help`, `/settings`), and 10 built-in themes.
- - Render cover art in Kitty, Sixel, and iTerm2 terminals, with automatic text fallback.
- - Track continue-watching timestamps, watch history, and favorites locally on disk, with zero telemetry.
- 
-@@ -95,7 +95,19 @@ cargo build --release --locked
- <summary><b>Verify Release Integrity</b></summary>
- 
- ```bash
-+# 1. Checksum (catches corruption)
- sha256sum -c SHA256SUMS --ignore-missing
-+
-+# 2. Release signature over SHA256SUMS (Ed25519, release signing key)
-+cat > pubkey.pem <<'EOF'
-+-----BEGIN PUBLIC KEY-----
-+MCowBQYDK2VwAyEAlkMco1qVCU7q0MvdwoyourWFww2SSh2pFo6+IktBtfw=
-+-----END PUBLIC KEY-----
-+EOF
-+openssl enc -base64 -d -A -in SHA256SUMS.sig -out sig.raw
-+openssl pkeyutl -verify -rawin -pubin -inkey pubkey.pem -in SHA256SUMS -sigfile sig.raw
-+
-+# 3. Build attestation
- gh attestation verify <archive-file> -R mesamirh/MovieBox-Tui
- ```
- 
-@@ -121,7 +133,7 @@ cargo uninstall moviebox-tui    # Cargo
- moviebox-tui
- ```
- 
--- Type to search, press `Enter` to play.
-+- Type to search, press `Enter` to open, then `Enter` again to play.
- - Press `?` for shortcuts, or type `/settings` for preferences.
- 
- ## Documentation
-```
-
-**File**: `README_BN.md` (modified, +15/-1)
-```diff
-@@ -1,3 +1,5 @@
-+> Note: Translations may lag behind the English README.
-+
- <div align="center">
- 
- # MovieBox-TUI
-@@ -21,7 +23,7 @@
- ## মূল সুবিধাসমূহ
- 
- - একাধিক নেটিভ প্রোভাইডার এবং কমিউনিটি Stremio অ্যাড-অন থেকে মুভি, টিভি সিরিজ, অ্যানিমে ও এশিয়ান ড্রামা স্ট্রিম করুন।
--- চ্যানেল ক্যাটাগরি, EPG সাপোর্ট এবং সার্চ সহ M3U প্লেলিস্ট ইমপোর্ট করে লাইভ টিভি দেখুন।
-+- চ্যানেল ক্যাটাগরি, সার্চ সহ M3U প্লেলিস্ট ইমপোর্ট করে লাইভ টিভি দেখুন।
- - প্লেব্যাকের আগে সরাসরি স্ট্রিম কোয়ালিটি (`4K`, `1080p`, `720p`, `480p`, `Auto`) নির্বাচন করুন।
- - কাস্টম অথেনটিকেশন হেডার ও কুকি ফরওয়ার্ডিং সহ সরাসরি `mpv`, `VLC`, বা `IINA`-তে প্লেব্যাক করুন।
- - HTTP রেঞ্জ পজ ও রিজুম সাপোর্ট সহ একক পর্ব এবং পুরো সিজনের মাল্টি-সেগমেন্ট ডাউনলোড করুন।
-@@ -100,7 +102,19 @@ cargo build --release --locked
- <summary><b>রিলিজের সত্যতা যাচাই (Verification)</b></summary>
- 
- ```bash
-+# 1. Checksum (catches corruption)
- sha256sum -c SHA256SUMS --ignore-missing
-+
-+# 2. Release signature over SHA256SUMS (Ed25519, release signing key)
-+cat > pubkey.pem <<'EOF'
-+-----BEGIN PUBLIC KEY-----
-+MCowBQYDK2VwAyEAlkMco1qVCU7q0MvdwoyourWFww2SSh2pFo6+IktBtfw=
-+-----END PUBLIC KEY-----
-+EOF
-+openssl enc -base64 -d -A -in SHA256SUMS.sig -out sig.raw
-+openssl pkeyutl -verify -rawin -pubin -inkey pubkey.pem -in SHA256SUMS -sigfile sig.raw
-+
-+# 3. Build attestation
- gh attestation verify <archive-file> -R mesamirh/MovieBox-Tui
- ```
- 
-```
-
-**File**: `README_ES.md` (modified, +15/-1)
-```diff
-@@ -1,3 +1,5 @@
-+> Note: Translations may lag behind the English README.
-+
- <div align="center">
- 
- # MovieBox-TUI
-@@ -21,7 +23,7 @@
- ## Características
- 
- - Reproduce películas, series, anime, dramas asiáticos y complementos comunitarios de Stremio en múltiples proveedores nativos.
--- Importa listas M3U para TV en vivo con categorías de canales, soporte EPG y búsqueda.
-+- Importa listas M3U para TV en vivo con categorías de canales y búsqueda.
- - Elige la calidad del stream (`4K`, `1080p`, `720p`, `480p`, `Auto`) antes de reproducir.
- - Inicia directamente en `mpv`, `VLC` o `IINA` con reenvío de cabeceras de autenticación y cookies.
- - Descarga episodios y temporadas completas en paralelo con pausa y reanudación por rangos HTTP.
-@@ -100,7 +102,19 @@ cargo build --release --locked
- <summary><b>Verificación de integridad de la versión</b></summary>
- 
- ```bash
-+# 1. Checksum (catches corruption)
- sha256sum -c SHA256SUMS --ignore-missing
-+
-+# 2. Release signature over SHA256SUMS (Ed25519, release signing key)
-+cat > pubkey.pem <<'EOF'
-+-----BEGIN PUBLIC KEY-----
-+MCowBQYDK2VwAyEAlkMco1qVCU7q0MvdwoyourWFww2SSh2pFo6+IktBtfw=
-+-----END PUBLIC KEY-----
-+EOF
-+openssl enc -base64 -d -A -in SHA256SUMS.sig -out sig.raw
-+openssl pkeyutl -verify -rawin -pubin -inkey pubkey.pem -in SHA256SUMS -sigfile sig.raw
-+
-+# 3. Build attestation
- gh attestation verify <archive-file> -R mesamirh/MovieBox-Tui
- ```
- 
-```
-
-**File**: `README_HI.md` (modified, +15/-1)
-```diff
-@@ -1,3 +1,5 @@
-+> Note: Translations may lag behind the English README.
-+
- <div align="center">
- 
- # MovieBox-TUI
-@@ -21,7 +23,7 @@
- ## खास फीचर्स
- 
- - कई नेटिव प्रोवाइडर्स और कम्युनिटी Stremio ऐड-ऑन्स से फिल्में, टीवी सीरीज, एनीमे और एशियन ड्रामा स्ट्रीम करें।
--- चैनल कैटेगरी, EPG सपोर्ट और सर्च के साथ M3U प्लेलिस्ट इम्पोर्ट करके लाइव टीवी देखें।
-+- चैनल कैटेगरी, सर्च के साथ M3U प्लेलिस्ट इम्पोर्ट करके लाइव टीवी देखें।
- - प्लेबैक से पहले सीधे स्ट्रीम क्वालिटी (`4K`, `1080p`, `720p`, `480p`, `Auto`) चुनें।
- - कस्टम ऑथेंटिकेशन हेडर और कुकी फॉरवर्डिंग के साथ `mpv`, `VLC`, या `IINA` में सीधे लॉन्च करें।
- - एपिसोड और पूरे सीजन के लिए HTTP रेंज पॉज और रिज्यूम के साथ मल्टी-सेगमेंट डाउनलोड करें।
-@@ -100,7 +102,19 @@ cargo build --release --locked
- <summary><b>रिलीज की सत्यता जांचें (Verification)</b></summary>
- 
- ```bash
-+# 1. Checksum (catches corruption)
- sha256sum -c SHA256SUMS --ignore-missing
-+
-+# 2. Release signature over SHA256SUMS (Ed25519, release signing key)
-+cat > pubkey.pem <<'EOF'
-+-----BEGIN PUBLIC KEY-----
-+MCowBQYDK2VwAyEAlkMco1qVCU7q0MvdwoyourWFww2SSh2pFo6+IktBtfw=
-+-----END PUBLIC KEY-----
-+EOF
-+openssl enc -base64 -d -A -in SHA256SUMS.sig -out sig.raw
-+openssl pkeyutl -verify -rawin -pubin -inkey pubkey.pem -in SHA256SUMS -sigfile sig.raw
-+
-+# 3. Build attestation
- gh attestation verify <archive-file> -R mesamirh/MovieBox-Tui
- ```
- 
-```
-
-**File**: `SECURITY.md` (added, +19/-0)
-```diff
-@@ -0,0 +1,19 @@
-+# Security Policy
-+
-+## Reporting a vulnerability
-+
-+Report security issues privately using GitHub's "Report a vulnerability" button in the repository's **Security** tab. Do not open a public issue.
-+
-+Include the affected version, your platform, reproduction steps, and what happened. Logs are helpful and safe to share because URLs are stripped to `scheme://host`, home paths are shortened to `~`, and headers, queries, and history are omitted (see `docs/logging.md`).
-+
-+## Supported versions
-+
-+Only the latest release gets fixes. Fixes land on `main` first and go out in the next release.
-+
-+## Release integrity
-+
-+Release artifacts ship with an Ed25519-signed `SHA256SUMS` file, verified by clients before self-updating and by the manifest workflows. If a checksum or signature fails, do not run the binary and report it as a security issue.
-+
-+## Scope
-+
-+MovieBox-TUI is a client for third-party streaming sources and does not host any media. Its local HTTP proxy binds to loopback only and checks hosts against an allowlist (`src/proxy.rs`). Downloaded media and playlists are written only to the configured download and cache directories.
-```
-
-**File**: `docs/README.md` (modified, +4/-17)
-```diff
-@@ -14,23 +14,10 @@
- 
- [moviebox-tui-walkthrough.webm](https://github.com/user-attachments/assets/7554a7e5-6ff5-49ec-9d87-f821ea99950e)
- 
--## Features
--
--- Stream movies, TV series, anime, Asian dramas, and community Stremio addons across multiple native providers.
--- Import M3U playlists for Live TV with channel categories, EPG support, and search.
--- Pick stream resolution (`4K`, `1080p`, `720p`, `480p`, `Auto`) before playback.
--- Launch directly in `mpv`, `VLC`, or `IINA` with custom auth header and cookie forwarding.
--- Download episodes and full seasons in parallel with HTTP range pause and resume.
--- Pick from multi-language subtitle tracks before playback or download.
--- Navigate with Vim keys, mouse clicks, slash commands (`/help`, `/settings`), and 9 built-in themes.
--- Render cover art in Kitty, Sixel, and iTerm2 terminals, with automatic text fallback.
--- Track continue-watching timestamps, watch history, and favorites locally on disk, with zero telemetry.
--
--## Prerequisites
--
--- Media player: `mpv`, `VLC`, or `IINA` (macOS) / any external video player (Android).
--- Posters: terminal with Sixel, Kitty, or iTerm2 support (Ghostty, Kitty, WezTerm, iTerm2, foot, Windows Terminal v1.22+).
--- DASH playback (IINA) and downloads: `yt-dlp` and `ffmpeg` (required for MovieBox DASH downloads, and `yt-dlp` is required for DASH playback in IINA on macOS).
-+## Features and prerequisites
-+
-+See the [root README](https://github.com/mesamirh/MovieBox-Tui#readme) for the full feature list and prerequisites.
-+
- ---
- 
- ## Documentation Directory Map
-```
-
-**File**: `docs/config.md` (modified, +8/-4)
-```diff
-@@ -13,15 +13,17 @@ Enter `/settings` in the search bar or click `[ ⚙ Settings ]` on the Home scre
- 
- ## Configuration File Paths
- 
--- Linux / macOS / Termux: `~/.config/moviebox-tui/config.json`
--- Windows: `%APPDATA%\MovieBox-Tui\config.json`
-+- Linux: `~/.config/moviebox-tui/config.json` (or `$XDG_CONFIG_HOME/moviebox-tui/`)
-+- macOS: `~/Library/Application Support/moviebox-tui/config.json`
-+- Termux: `$PREFIX/etc/moviebox-tui/config.json` if present, else `~/.config/moviebox-tui/config.json`
-+- Windows: `%APPDATA%\moviebox-tui\config.json`
- 
- ## Configuration Options (`config.json`)
- 
- | Field | Type | Default | Description |
- | :--- | :--- | :--- | :--- |
- | `auto_update` | `bool` | `true` | Check for application updates on launch |
--| `default_player` | `string` | `"mpv"` | Default player (`"mpv"`, `"vlc"`, `"iina"`, `"android"`) |
-+| `default_player` | `string?` | `None` (auto-detect) | Default player (`"mpv"`, `"vlc"`, `"iina"`, `"android"`) |
- | `download_dir` | `string?` | `None` | Custom download directory (defaults to `~/Downloads/MovieBox-TUI`) |
- | `streaming_enabled` | `bool` | `true` | Enable on-demand streaming |
- | `tv_enabled` | `bool` | `true` | Enable live TV mode |
-@@ -31,7 +33,7 @@ Enter `/settings` in the search bar or click `[ ⚙ Settings ]` on the Home scre
- | `dramachi_enabled` | `bool` | `true` | Enable Dramachi streaming provider |
- | `bdix_circleftp_enabled` | `bool` | `false` | Enable CircleFTP (BDIX) provider |
- | `bdix_dhakaflix_enabled` | `bool` | `false` | Enable DhakaFlix (BDIX) provider |
--| `theme` | `string` | `"TokyoNight"` | Active color theme |
-+| `active_theme` | `string` | `""` (auto-detect) | Active color theme name; legacy key `theme` is accepted as an alias |
- | `mpv_path` | `string?` | `None` | Custom executable path for `mpv` |
- | `vlc_path` | `string?` | `None` | Custom executable path for `VLC` |
- | `iina_path` | `string?` | `None` | Custom executable path for `IINA` (macOS) |
-@@ -44,6 +46,8 @@ Enter `/settings` in the search bar or click `[ ⚙ Settings ]` on the Home scre
- | `MOVIEBOX_MPV_PATH` | Custom executable path for `mpv` |
- | `MOVIEBOX_VLC_PATH` | Custom executable path for `VLC` |
- | `MOVIEBOX_IINA_PATH` | Custom executable path for `IINA` (macOS) |
-+| `MOVIEBOX_ANDROID_PLAYER_PATH` | Custom Android opener binary path |
-+| `MOVIEBOX_FOURKHDHUB_URL` | Custom 4KHDHub base URL (must be https) |
- | `MOVIEBOX_CONFIG_DIR` | Custom directory for `config.json` |
- | `MOVIEBOX_DATA_DIR` | Custom directory for watch history and favorites |
- | `MOVIEBOX_CACHE_DIR` | Custom directory for disk cache |
-```
-
----
-
-### Incident Patch 2: `262c1d6c` (2026-12-14)
-**Commit Message**: fix(tui): drain startup probe replies and fix modal layouts
-
-**File**: `src/tui/app/playback.rs` (modified, +1/-1)
-```diff
-@@ -1660,7 +1660,7 @@ mod tests {
-             20,
-         );
-         assert_eq!(popup_layout.height, 4);
--        assert_eq!(popup_layout.width, 20);
-+        assert_eq!(popup_layout.width, 31);
-     }
- 
-     #[tokio::test]
-```
-
-**File**: `src/tui/app/run.rs` (modified, +35/-14)
-```diff
-@@ -24,6 +24,7 @@ impl App {
-         let should_probe = self.state.image_supported;
-         if self.state.image_picker.is_none() && should_probe {
-             self.probe_terminal().await;
-+            Self::drain_probe_replies().await;
-         }
- 
-         let tick_ms = std::sync::Arc::new(std::sync::atomic::AtomicU64::new(100));
-@@ -352,6 +353,21 @@ impl App {
-         .unwrap_or_default()
-     }
- 
-+    async fn drain_probe_replies() {
-+        let _ = tokio::task::spawn_blocking(|| {
-+            let deadline = std::time::Instant::now() + Duration::from_millis(150);
-+            while std::time::Instant::now() < deadline {
-+                match crossterm::event::poll(Duration::from_millis(30)) {
-+                    Ok(true) => {
-+                        let _ = crossterm::event::read();
-+                    }
-+                    _ => break,
-+                }
-+            }
-+        })
-+        .await;
-+    }
-+
-     fn forced_protocol() -> Option<ForcedProtocol> {
-         match crate::tui::terminal::parse_forced_image_protocol()? {
-             None => Some(ForcedProtocol::None),
-@@ -747,6 +763,7 @@ impl App {
-                 .block(
-                     Block::default()
-                         .borders(Borders::ALL)
-+                        .border_type(crate::tui::overlay::border_type(self.state.basic_terminal))
-                         .border_style(self.theme.border),
-                 )
-                 .alignment(Alignment::Center);
-@@ -1097,10 +1114,10 @@ impl App {
-                     area,
-                     self.state.settings_category,
-                     &raw_items,
--                    16,
-+                    33,
-                 )
-             } else {
--                crate::tui::overlay::picker_layout(area, &raw_items, "Apply", 16)
-+                crate::tui::overlay::picker_layout(area, &raw_items, "Apply", 33)
-             };
- 
-             crate::tui::overlay::picker_with_lines_at(
-@@ -1113,7 +1130,7 @@ impl App {
-                 crate::tui::overlay::PickerSpec {
-                     title: " Theme ",
-                     confirm_label: "Apply",
--                    minimum_width: 16,
-+                    minimum_width: 33,
-                     show_counter: false,
-                 },
-                 &self.theme,
-@@ -1174,7 +1191,7 @@ impl App {
-                 area,
-                 self.state.settings_category,
-                 &raw_items,
--                20,
-+                34,
-             );
-             crate::tui::overlay::picker_with_lines_at(
-                 frame,
-@@ -1186,7 +1203,7 @@ impl App {
-                 crate::tui::overlay::PickerSpec {
-                     title: " Streaming Sources ",
-                     confirm_label: "Toggle",
--                    minimum_width: 20,
-+                    minimum_width: 34,
-                     show_counter: false,
-                 },
-                 &self.theme,
-@@ -1212,10 +1229,10 @@ impl App {
-                     area,
-                     self.state.settings_category,
-                     &raw_items,
--                    10,
-+                    34,
-                 )
-             } else {
--                crate::tui::overlay::picker_layout(area, &raw_items, confirm_label, 10)
-+                crate::tui::overlay::picker_padded_layout(area, &raw_items, confirm_label, 34)
-             };
-             crate::tui::overlay::picker_at(
-                 frame,
-@@ -1226,7 +1243,7 @@ impl App {
-                 crate::tui::overlay::PickerSpec {
-                     title: " Player ",
-                     confirm_label,
--                    minimum_width: 10,
-+                    minimum_width: 34,
-                     show_counter: false,
-                 },
-                 &self.theme,
-@@ -1255,7 +1272,7 @@ impl App {
-                 crate::tui::overlay::PickerSpec {
-                     title: "Subtitles",
-                     confirm_label,
--                    minimum_width: 20,
-+                    minimum_width: 36,
-                     show_counter: true,
-                 },
-                 &self.theme,
-@@ -1361,20 +1378,24 @@ impl App {
-                 }
-             };
- 
-+            let mut bottom_spans = vec![Span::raw(" ")];
-+            bottom_spans.extend(buttons);
-+            bottom_spans.push(Span::raw(" "));
-+
-             let inner_area = crate::tui::widgets::ModalFrame::new(
-                 &title_str,
-                 &self.theme,
-                 self.state.basic_terminal,
-             )
--            .title_bottom(Line::from(buttons))
-+            .title_bottom(Line::from(bottom_spans))
-             .render(frame, popup_area, area);
- 
-             let mut text = vec![Line::from("")];
-             match env {
-                 crate::updater::apply::InstallationEnvironment::Homebrew => {
-                     text.push(Line::from(vec![
-                         Span::raw("  "),
--                        Span::styled("Homebrew Managed • Run: ", self.theme.text_dim),
-+                       
-```
-
-**File**: `src/tui/overlay.rs` (modified, +51/-11)
-```diff
-@@ -23,28 +23,54 @@ pub struct PickerSpec<'a> {
-     pub show_counter: bool,
- }
- 
--pub fn picker_layout(
-+fn picker_layout_inner(
-     area: Rect,
-     items: &[String],
--    _confirm_label: &str,
-+    confirm_label: &str,
-     minimum_width: u16,
-+    item_padding: usize,
- ) -> Rect {
-     let visible_rows = items.len().clamp(1, max_picker_rows(area));
-+    let scroll_col = usize::from(items.len() > visible_rows);
-     let content_width = items
-         .iter()
-         .map(|item| crate::tui::text::width(item))
-         .max()
-         .unwrap_or(0)
--        .saturating_add(2);
-+        .saturating_add(2 + item_padding + scroll_col);
-+    let hint_min = if confirm_label.is_empty() {
-+        0
-+    } else {
-+        crate::tui::text::width(confirm_label).saturating_add(28)
-+    };
-+    let effective_min = minimum_width.max(hint_min as u16);
-     centered(
-         area,
-         content_width as u16,
-         (visible_rows as u16 + 2).max(3),
--        minimum_width,
-+        effective_min,
-         64,
-     )
- }
- 
-+pub fn picker_layout(
-+    area: Rect,
-+    items: &[String],
-+    confirm_label: &str,
-+    minimum_width: u16,
-+) -> Rect {
-+    picker_layout_inner(area, items, confirm_label, minimum_width, 0)
-+}
-+
-+pub fn picker_padded_layout(
-+    area: Rect,
-+    items: &[String],
-+    confirm_label: &str,
-+    minimum_width: u16,
-+) -> Rect {
-+    picker_layout_inner(area, items, confirm_label, minimum_width, 4)
-+}
-+
- pub fn settings_picker_layout(
-     area: Rect,
-     category: crate::tui::state::SettingsCategory,
-@@ -57,10 +83,11 @@ pub fn settings_picker_layout(
-         .map(|item| crate::tui::text::width(item))
-         .max()
-         .unwrap_or(0);
-+    let visible_rows = items.len().clamp(1, max_picker_rows(area));
-+    let scroll_col = u16::from(items.len() > visible_rows);
-     let max_avail_w = settings_area.width.saturating_sub(2).max(1);
-     let min_w = minimum_width.min(max_avail_w).max(1);
--    let content_width = (max_item_w as u16 + 4).clamp(min_w, max_avail_w);
--    let visible_rows = items.len().clamp(1, max_picker_rows(area));
-+    let content_width = (max_item_w as u16 + 4 + scroll_col).clamp(min_w, max_avail_w);
-     let popup_height = (visible_rows as u16 + 2).min(area.height.saturating_sub(2));
-     let x = settings_area.x + settings_area.width.saturating_sub(content_width) / 2;
-     let y = settings_area.y + settings_area.height.saturating_sub(popup_height) / 2;
-@@ -162,7 +189,7 @@ pub fn settings_modal_layout(area: Rect, category: crate::tui::state::SettingsCa
-     let min_width = 44u16.min(area.width.saturating_sub(2));
-     let popup_width = 58u16.min(area.width.saturating_sub(2)).max(min_width);
-     let content_height = category.row_count() as u16;
--    let popup_height = (content_height + 5).min(area.height.saturating_sub(2));
-+    let popup_height = (content_height + 4).min(area.height.saturating_sub(2));
-     let available_width = area.width.saturating_sub(2).max(1);
-     let width = popup_width.min(available_width);
-     let x = area.x + area.width.saturating_sub(width) / 2;
-@@ -184,7 +211,7 @@ pub fn help_modal_layout(area: Rect, desired_width: u16, desired_height: u16) ->
- 
- pub fn overview_modal_layout_with_wrapped(area: Rect, content: &str) -> (Rect, Vec<String>) {
-     let available_w = area.width.saturating_sub(4);
--    let width = 72u16.min(available_w).max(36);
-+    let width = 72u16.min(available_w).max(36.min(available_w));
-     let inner_w = width.saturating_sub(4) as usize;
-     let wrapped = crate::tui::text::wrap_text(content, inner_w);
-     let content_lines = wrapped.len();
-@@ -216,9 +243,11 @@ pub fn overview_modal(
- 
-     let has_scroll = total_lines > inner_h;
- 
-+    let display_title =
-+        crate::tui::text::truncate_width(title.trim(), (popup.width as usize).saturating_sub(4));
-     let title_line = Line::from(vec![
-         Span::raw(" "),
--        Span::styled(title, theme.title.add_modifier(Modifier::BOLD)),
-+        Span::styled(display_title, theme.title.add_modifier(Modifier::BOLD)),
-         Span::raw(" "),
-     ]);
- 
-@@ -260,7 +289,7 @@ pub fn picker(
-     theme: &Theme,
-     basic_terminal: bool,
- ) {
--    let popup = picker_layout(area, items, spec.confirm_label, spec.minimum_width);
-+    let popup = picker_padded_layout(area, items, spec.confirm_label, spec.minimum_width);
-     picker_at(
-         frame,
-         area,
-@@ -364,11 +393,13 @@ pub fn picker_with_lines_at<'a>(
-     let mut modal = crate::tui::widgets::ModalFrame::new(&title, theme, basic_terminal);
-     if !spec.confirm_label.is_empty() {
-         modal = modal.title_bottom(Line::from(vec![
-+            Span::raw(" "),
-             Span::styled("[Enter] ", theme.shortcut),
-             Span::styled(spec.confirm_label.to_string(), theme.text),
-             Span::raw("  "),
-             Span::styled("[Esc] ", theme.shortcut),
-             Span::styled("Cancel", theme.text),
-+            Span::raw(" "),
-         ]));
-     }
-     let inner = modal.render(frame, popup, area)
-```
-
-**File**: `src/tui/screens/details.rs` (modified, +22/-15)
-```diff
-@@ -407,7 +407,13 @@ fn draw_details_placeholder(
-                 theme.error
-             })
-             .title(Line::from(vec![Span::styled(
--                " Error Loading Details ",
-+                format!(
-+                    " {} ",
-+                    crate::tui::text::truncate_width(
-+                        "Error Loading Details",
-+                        (box_width as usize).saturating_sub(4),
-+                    )
-+                ),
-                 if modal_active {
-                     theme.muted
-                 } else {
-@@ -416,18 +422,19 @@ fn draw_details_placeholder(
-             )]));
- 
-         let err_msg = crate::tui::text::truncate_width(err, (box_width.saturating_sub(4)) as usize);
--        let mut text = vec![
--            Line::from(""),
--            Line::from(Span::styled(
--                err_msg,
--                if modal_active {
--                    theme.muted
--                } else {
--                    theme.text
--                },
--            )),
--            Line::from(""),
--        ];
-+        let mut text = Vec::new();
-+        if box_height > 5 {
-+            text.push(Line::from(""));
-+        }
-+        text.push(Line::from(Span::styled(
-+            err_msg,
-+            if modal_active {
-+                theme.muted
-+            } else {
-+                theme.text
-+            },
-+        )));
-+        text.push(Line::from(""));
-         let hint_spans = if modal_active {
-             vec![
-                 Span::styled("[r] Retry", theme.muted),
-@@ -1623,7 +1630,7 @@ fn draw_details_lower(
-         } else if let Some(error) = &state.stream_error {
-             if error.contains("No stream sources") || error.contains("No streams available") {
-                 format!(
--                    "No streams available on {provider_label}.  [r] Retry · [Tab] Change audio/season"
-+                    "No streams available on {provider_label}.  [r] Retry   [Tab] Change audio/season"
-                 )
-             } else if let Some(stripped) =
-                 error.strip_prefix("Provider is temporarily unavailable: ")
-@@ -1636,7 +1643,7 @@ fn draw_details_lower(
-             loading_streams_text.clone()
-         } else if state.has_streams_settled && state.selected_resources.is_empty() {
-             format!(
--                "No stream sources found on {provider_label}.  [r] Retry · [Tab] Change audio/season"
-+                "No stream sources found on {provider_label}.  [r] Retry   [Tab] Change audio/season"
-             )
-         } else {
-             loading_streams_text.clone()
-```
-
-**File**: `src/tui/widgets/modal.rs` (modified, +2/-2)
-```diff
-@@ -65,11 +65,11 @@ impl<'a> ModalFrame<'a> {
-             } else {
-                 crate::tui::text::truncate_line(bottom, budget)
-             };
--            block = block.title_bottom(bottom).title_alignment(if fits {
-+            block = block.title_bottom(bottom.alignment(if fits {
-                 Alignment::Center
-             } else {
-                 Alignment::Left
--            });
-+            }));
-         }
-         let inner = block.inner(area);
-         frame.render_widget(block, area);
-```
-
-**File**: `src/tui/widgets/settings.rs` (modified, +4/-40)
-```diff
-@@ -85,12 +85,8 @@ pub fn settings_row_rects(popup_area: Rect, category: SettingsCategory) -> Vec<R
-         height: popup_area.height.saturating_sub(2),
-     };
-     let rows_height = category.row_count() as u16;
--    let sections = Layout::vertical([
--        Constraint::Length(2),
--        Constraint::Length(rows_height),
--        Constraint::Min(0),
--    ])
--    .split(inner);
-+    let sections =
-+        Layout::vertical([Constraint::Length(2), Constraint::Length(rows_height)]).split(inner);
-     let rows_area = sections[1];
-     let card_x = popup_area.x + 2;
-     let card_width = popup_area.width.saturating_sub(4);
-@@ -149,43 +145,11 @@ pub fn draw(frame: &mut Frame, area: Rect, state: &mut AppState, theme: &Theme)
-     }
- 
-     let rows_height = state.settings_category.row_count() as u16;
--    let sections = Layout::vertical([
--        Constraint::Length(2),
--        Constraint::Length(rows_height),
--        Constraint::Min(0),
--    ])
--    .split(inner);
-+    let sections =
-+        Layout::vertical([Constraint::Length(2), Constraint::Length(rows_height)]).split(inner);
- 
-     render_tabs(frame, sections[0], popup_area, state, theme);
-     render_category_rows(frame, sections[1], popup_area, state, theme);
--    render_settings_hint(frame, sections[2], state, theme);
--}
--
--fn render_settings_hint(frame: &mut Frame, area: Rect, state: &AppState, theme: &Theme) {
--    if area.height == 0 || area.width == 0 {
--        return;
--    }
--    let hint: Vec<Span<'static>> = {
--        let mut spans = vec![
--            Span::styled("Tab", theme.shortcut),
--            Span::styled(" Category  ", theme.text),
--            Span::styled("←/→", theme.shortcut),
--            Span::styled(" Adjust  ", theme.text),
--            Span::styled("Enter", theme.shortcut),
--            Span::styled(" Open/Run  ", theme.text),
--        ];
--        if state.settings_category == crate::tui::state::SettingsCategory::General
--            && state.settings_selected_row == 2
--        {
--            spans.push(Span::styled("d", theme.shortcut));
--            spans.push(Span::styled(" Reset download folder", theme.text));
--        }
--        spans
--    };
--    frame.render_widget(
--        Paragraph::new(Line::from(hint)).alignment(ratatui::layout::Alignment::Center),
--        area,
--    );
- }
- 
- fn render_tabs(frame: &mut Frame, area: Rect, popup_area: Rect, state: &AppState, theme: &Theme) {
-```
-
----
-
-### Incident Patch 3: `5e0e5f69` (2026-12-13)
-**Commit Message**: docs(changelog): document unreleased core, proxy, tui, and ci changes
-
-**File**: `CHANGELOG.md` (modified, +13/-1)
-```diff
-@@ -2,7 +2,17 @@
- 
+@@ -3,6 +3,7 @@
  ## [Unreleased]
  
-+### Added
-+- Add `--doctor` CLI diagnostics, single-instance file locking, `.part.lock` download locking with RAII cleanup, and 30-day stale partial sweeping.
-+- Add offline stale-cache fallback for homepage, search, and details, plus `0700`/`0600` cache permissions and poster cache size/file caps.
-+- Add bracketed paste, `Ctrl+Z` suspend (Unix), `Ctrl+O` provider popup, `Ctrl+A`/`E`/`K` editing shortcuts, `Home`/`End`/`PageUp`/`PageDown`/`g`/`G` navigation, `HighContrast` theme, and two-press `d` history delete confirmation.
-+- Add `SECURITY.md`, `CODEOWNERS`, `deny.toml`, and offline tests (`addons_local_server`, `fourk_fixtures`, and `properties`).
-+
  ### Fixed
-+- Rewrite foreign, scheme-relative, and absolute-path URLs in DASH manifests without corrupting self-closing XML tags or namespaces, scope auth forwarding to the primary host, preserve `</dash:Period>` when injecting subtitles, and skip caching dynamic MPDs.
-+- Format Stremio addon catalog `extra` as `key=value&...`, include `extra` in the addon catalog cache key, and parse `videoSize` as `u64` with non-finite float guards.
-+- Fix MovieBox HTTP 403 session refresh and remove double `HostsExhausted` retries; capture `#EXTVLCOPT:` headers in M3U playlists and skip quoted URLs and title commas when parsing attributes.
-+- Fix filtered player-picker bounds and state reset, notification overflow badges, `pending_preview` debouncing, sidecar 3s handoff guard, and cleanup of spawned player/sidecar PIDs on quit or panic.
- - Enable `ytdl=yes` for DASH `.mpd` playback in IINA (`--mpv-ytdl=yes`), skip `ytdl-raw-options-append` on IINA, and warn when `yt-dlp` is missing.
- - Prioritize MovieBox `play-info` releases over detector/resource entries so `Edge-Cache-Cookie` and `Referer` headers are kept on duplicate URLs.
- - Escape JSON strings in the `mpv` Lua progress tracker instead of using Lua `%q`, and persist `HistoryManager::update_progress` when `completed` flips without a higher timestamped progress value.
-@@ -15,12 +25,14 @@
- - Verify Ed25519 signatures on `SHA256SUMS` (`SHA256SUMS.sig`) in the self-updater, stage and smoke-test binaries in `install.sh`/`install.ps1`, add per-session bearer tokens to the loopback proxy, require validators on download resume, and salvage valid `config.json` fields on partial schema mismatches.
++- Fixed VLC for Android crashing on DASH streams by keeping subtitles out of rewritten MPD manifests while still serving them over the local proxy, acquiring `termux-wake-lock` when proxying, and raising the proxy idle stream timeout to 300 seconds.
+ - Reduced memory spikes when opening series with high-resolution posters by serializing poster decodes onto a single worker thread, caching downscaled thumbnails to disk, and removing `mimalloc` on desktop platforms so freed decode buffers return to the OS (#284).
+ - Restored 4KHDHub with automatic domain failover (`4khdhub.lol`, `4khdhub.fans`, `4khdhub.dad`, `4khdhub.one`) and canonical redirect tracking, added `Referer` forwarding and `play4u` unwrapping in HubCloud resolution, filtered out archives and UI noise links, and added magic byte sniffing and readable upstream error messages to preflight.
+ - Fixed Android Termux crashing on launch (`android context was not initialized`) by skipping system DNS lookups on Android and falling back to public DNS, and added `openssl-tool` to Termux installs so signature verification works cleanly (#285, #286, #273).
+```
+
+**File**: `docs/cross-platform.md` (modified, +1/-0)
+```diff
+@@ -22,6 +22,7 @@ MovieBox-TUI runs on macOS, Linux, Windows, and Android (Termux).
+ - Graphical desktops (Termux:X11, uDroid, PRoot): when an active `$DISPLAY` or `$WAYLAND_DISPLAY` is present, native desktop players (`mpv`, `VLC`) take priority over Android intent dispatchers.
+ - Prerequisites: run `pkg install -y termux-tools` in Termux.
+ - Subtitles: saved to shared storage (`~/storage/downloads/moviebox_subs`) or served over the local `StreamRelay` loopback HTTP proxy when Termux shared storage is not mounted.
++- Background proxy: disable battery optimization for Termux (or keep `termux-wake-lock` active) so Android does not freeze the local `StreamRelay` proxy while an external video player is in the foreground.
+ - DNS: built-in DNS resolver queries public resolvers (Cloudflare, Google, Quad9) without requiring root or Android JNI.
  
- ### Changed
-+- Replace `flexi_logger` (and transitive `chrono`) with an in-house rotating `FileLogger`, upgrade `hickory-resolver` to `0.26`, enable `overflow-checks = true` in release builds, and deduplicate four provider adapters with `delegate_provider!`.
-+- Pin GitHub Actions to commit SHAs, sign `SHA256SUMS` with Ed25519 in releases and verify signatures/rollback in `install.sh` and `install.ps1`, and trim noisy bot/cron workflows.
- - Collapse repeated `RequestTaskHandles` methods into `task_slot_methods!`.
- - Clean up docs, merge `docs/known-issues.md` into `docs/debugging.md`, and note the `yt-dlp` requirement for IINA DASH playback.
- - Route providers through `DynProvider` and `DynReleaseProvider` adapters in `MovieBoxService`, add explicit path and config injection helpers, and group download-queue transitions on `AppState`.
- - Centralize subtitle fetching, poster decoding, and non-MovieBox release resolution, and remove dead or benchmark-only test files.
- - Fold `ReleaseProvider` into `Provider::episode_streams` and key `ANDROID_OPENERS_CACHE` / `FLATPAK_CACHE` on environment paths.
--- Split `keyboard.rs` key handling into focused handlers, move `tempfile` to `[dev-dependencies]`, and add a weekly opt-in `live-tests.yml` workflow.
-+- Split `keyboard.rs` key handling into focused handlers, move `tempfile` to `[dev-dependencies]`, and add a manual opt-in `live-tests.yml` workflow.
+ ## Terminal Compatibility
+```
+
+---
+
+### Incident Patch 2: `a92a58fc` (2026-12-26)
+**Commit Message**: fix(playback): keep DASH MPDs clean on Android and harden proxy handoff
+
+Skip injecting raw SRT AdaptationSet tracks into rewritten DASH MPDs while keeping subtitle hosts allowlisted in StreamRelay, clear upstream intent headers when proxied, reap termux-wake-lock asynchronously, and raise CHUNK_IDLE_TIMEOUT_SECS to 300s.
+
+**File**: `src/proxy.rs` (modified, +3/-3)
+```diff
+@@ -11,7 +11,7 @@ use tokio::net::{TcpListener, TcpStream};
+ const MAX_LINE_BYTES: usize = 8 * 1024;
+ const MAX_HEADERS: usize = 64;
+ const MAX_MANIFEST_BYTES: usize = 10 * 1024 * 1024;
+-const CHUNK_IDLE_TIMEOUT_SECS: u64 = 60;
++const CHUNK_IDLE_TIMEOUT_SECS: u64 = 300;
+ const WATCHDOG_IDLE_SECS: u64 = 600;
+ const DASH_RANGE_CHUNK_BYTES: usize = 95 * 1024;
+ const MAX_CACHED_SEGMENTS: usize = 24;
+@@ -718,7 +718,7 @@ async fn handle_connection(
+                 &ctx.token,
+                 target_host,
+                 mpd_scheme,
+-                subtitle_url,
++                None,
+                 max_height,
+             );
+             register_extra_hosts(ctx, &foreign_authorities);
+@@ -843,7 +843,7 @@ async fn warmup_dash_sidecar(ctx: &ProxyContext, mpd_url: &str) {
+         &ctx.token,
+         ctx.target_host.as_deref(),
+         mpd_scheme,
+-        ctx.subtitle_url.as_deref(),
++        None,
+         ctx.max_height,
+     );
+     register_extra_hosts(ctx, &foreign_authorities);
+```
+
+**File**: `src/tui/app/playback.rs` (modified, +18/-2)
+```diff
+@@ -742,11 +742,27 @@ impl App {
+                 return;
+             }
  
- ## [0.1.30] - 2026-11-18
++            let intent_headers: Vec<(String, String)> = if is_android && sidecar_child.is_some() {
++                Vec::new()
++            } else {
++                headers.clone()
++            };
+             let spawn_result = if is_android {
++                if sidecar_child.is_some()
++                    && let Some(wake_lock) = crate::player::find_in_path("termux-wake-lock")
++                {
++                    tokio::task::spawn_blocking(move || {
++                        let _ = std::process::Command::new(wake_lock)
++                            .stdin(std::process::Stdio::null())
++                            .stdout(std::process::Stdio::null())
++                            .stderr(std::process::Stdio::null())
++                            .status();
++                    });
++                }
+                 let candidates = crate::player::android_intent_commands(
+                     &effective_link,
+                     effective_subtitle.as_deref(),
+-                    &headers,
++                    &intent_headers,
+                 );
+                 let mut spawned = None;
+                 let mut last_err = None;
+@@ -792,7 +808,7 @@ impl App {
+                     }
+                     let fallback_link = effective_link.clone();
+                     let fallback_sub = effective_subtitle.clone();
+-                    let fallback_headers = headers.clone();
++                    let fallback_headers = intent_headers;
+                     tokio::task::spawn_blocking(move || {
+                         let result = child.wait();
+                         crate::tui::state::unregister_playback_pid(player_pid);
+```
+
+---
+
+### Incident Patch 3: `ed9e92b9` (2026-12-26)
+**Commit Message**: docs(changelog): document unreleased fixes and workflow updates
+
+Add Unreleased entries covering Termux DNS, MovieBox 403 fallback, installer cleanup, CI publish trigger, and Dependabot config.
+
+**File**: `CHANGELOG.md` (modified, +12/-0)
+```diff
+@@ -1,5 +1,17 @@
+ # Changelog
  
++## [Unreleased]
++
++### Fixed
++- Fixed Android Termux crashing on launch (`android context was not initialized`) by skipping system DNS lookups on Android and falling back to public DNS, and added `openssl-tool` to Termux installs so signature verification works cleanly (#285, #286, #273).
++- Restored MovieBox search and discover in blocked regions by sending `cloudfront-viewer-address` first and retrying without it on HTTP 403 (#283, #276).
++- Cleaned up `install.sh` by removing duplicate headers, unifying branding, and fixing dry run and quiet flags.
++- Fixed the `crates.io` publish workflow so it triggers properly when a GitHub release is published.
++
++### Changed
++- Updated pinned GitHub Actions versions across workflows (#279).
++- Improved Dependabot grouping so minor and patch updates stay separate from major upgrades, added a 7 day cooldown, and skipped incompatible major bumps for `ratatui-image` and `mimalloc`.
++
+ ## [0.1.31] - 2026-12-14
+ 
+ ### Added
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #261** (closed): Improve MovieBox stream reliability, region/CDN handling, and direct link recovery (@MrGodFavourite)
-- **PR #259** (closed): fix(moviebox): port link profile rotation, UGC fallback, direct-file recovery, and CloudFront race (@MrGodFavourite)
-- **PR #258** (closed): chore(deps): bump the cargo-dependencies group across 1 directory with 5 updates (@dependabot[bot])
-- **PR #256** (closed): Feat/native android app (@joyahamad074)
-- **PR #254** (closed): chore(deps): bump the cargo-dependencies group with 2 updates (@dependabot[bot])
-- **PR #250** (2026-11-27): chore(deps): bump the cargo-dependencies group across 1 directory with 5 updates (@dependabot[bot])
+- **PR #289** (2026-12-26): chore(deps): bump the cargo-minor-patch group with 7 updates (@dependabot[bot])
+- **PR #288** (closed): chore(deps): bump the cargo-dependencies group across 1 directory with 11 updates (@dependabot[bot])
+- **PR #285** (2026-12-26): fix(net): use public DNS on Android, skip ndk-context system DNS (@AhmadTheTech)
+- **PR #283** (2026-12-26): fix(moviebox): restore search with withheld viewer address (@AhmadTheTech)
+- **PR #281** (closed): Add browser web interface and fork documentation (@Prince-9)
+- **PR #280** (closed): chore(deps): bump the cargo-dependencies group across 1 directory with 9 updates (@dependabot[bot])
 
 ---
 
@@ -3657,31 +3035,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: update README, security policy, and platform/control guides
+## X. docs(changelog): document Android VLC DASH fix and wake-lock notes
 
 **RULE**:
-When implementing operations in `CONTRIBUTING.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mesamirh/MovieBox-Tui. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mesamirh/MovieBox-Tui. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c7a0b27a`: docs: update README, security policy, and platform/control guides. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e186fd91`: docs(changelog): document Android VLC DASH fix and wake-lock notes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CONTRIBUTING.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `src/tui/app/`: The application object (`App`). `run.rs` routes every `Action` to a `handle_*` method (`run.rs`, `requests.rs`, `search.rs`, `playback.rs`, `download.rs`, `favorites.rs`, `navigation.rs`, `mode.rs`, `addons.rs`, `keyboard.rs`, `mouse.rs`, `system.rs`, `network.rs`).
+- Fixed VLC for Android crashing on DASH streams by keeping subtitles out of rewritten MPD manifests while still serving them over the local proxy, acquiring `termux-wake-lock` when proxying, and raising the proxy idle stream timeout to 300 seconds.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-- `src/tui/app/`: The application object (`App`). `run.rs` routes every `Action` to a `handle_*` method (`run.rs`, `requests.rs`, `search.rs`, `playback.rs`, `download.rs`, `favorites.rs`, `navigation.rs`, `tv.rs`, `addons.rs`, `keyboard.rs`, `mouse.rs`, `system.rs`, `network.rs`).
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c7a0b27a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e186fd91` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

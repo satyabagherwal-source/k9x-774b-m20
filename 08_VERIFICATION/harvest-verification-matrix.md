@@ -22358,3 +22358,6 @@
 | `CYCLE-20261228-N6Q7` | `2026-12-28T07:33:15.343Z` | `infiniflow/infinity` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16251` | Yes (`f1783afc...`) |
 | `CYCLE-20261228-BJEL` | `2026-12-28T07:52:11.517Z` | `CaviraOSS/LongMemory` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md` | Yes (`2a372cb1...`) |
 | `CYCLE-20261228-BUY0` | `2026-12-28T07:52:26.472Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16252` | Yes (`6c875a37...`) |
+| `CYCLE-20261228-8Z0M` | `2026-12-28T08:18:11.398Z` | `mesamirh/MovieBox-Tui` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16253` | Yes (`d383436c...`) |
+| `CYCLE-20261228-9CXC` | `2026-12-28T08:18:29.424Z` | `skyhook-io/radar` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16254` | Yes (`095a827b...`) |
+| `CYCLE-20261228-9SZU` | `2026-12-28T08:18:50.250Z` | `jacklandrin/OnlySwitch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16255` | Yes (`917a1fa9...`) |

@@ -3393,10 +3393,10 @@
     "repository": "skyhook-io/radar",
     "platform": "github",
     "sourceUrl": "https://github.com/skyhook-io/radar",
-    "sourceVersion": "f1396f79",
+    "sourceVersion": "8d21bfec",
     "license": "Apache-2.0",
-    "contentHash": "7e42f42a6281cce2c27bfff5d2a5e8523d1e35c4cfdd128f656d2f1679940112",
-    "lastHarvestedAt": "2026-12-26T23:05:33.274Z",
+    "contentHash": "095a827b87fc6dc088ab93c5da7d020df61d500043af6b7ed12ea496ebc582dd",
+    "lastHarvestedAt": "2026-12-28T08:18:29.432Z",
     "learningId": "learn-github-skyhook-io-radar"
   },
   "mitmproxy-mitmproxy": {
@@ -8063,10 +8063,10 @@
     "repository": "jacklandrin/OnlySwitch",
     "platform": "github",
     "sourceUrl": "https://github.com/jacklandrin/OnlySwitch",
-    "sourceVersion": "d05a8adc",
+    "sourceVersion": "6cfe0556",
     "license": "MIT",
-    "contentHash": "a3af599f92d4955b634f8eeeb312ec7f3b23be2b90313b4b6b53d84961234968",
-    "lastHarvestedAt": "2026-12-25T07:59:56.419Z",
+    "contentHash": "917a1fa9cb464f2fd5dcec67ab26df991451a85511b6e084c10f4501786a3e72",
+    "lastHarvestedAt": "2026-12-28T08:18:50.258Z",
     "learningId": "learn-github-jacklandrin-onlyswitch"
   },
   "alin23-lunar": {
@@ -14613,10 +14613,10 @@
     "repository": "mesamirh/MovieBox-Tui",
     "platform": "github",
     "sourceUrl": "https://github.com/mesamirh/MovieBox-Tui",
-    "sourceVersion": "bef41994",
+    "sourceVersion": "7084d3f9",
     "license": "Apache-2.0",
-    "contentHash": "7cd565b4475cbe29bba62f8715eb3a54e90af9a467b5fa76eecbf968e99d93d2",
-    "lastHarvestedAt": "2026-12-14T17:47:36.598Z",
+    "contentHash": "d383436c99b31cb26badaaf71598b76c9ca6bc840cf9ba1ae1b303a6ab7cd83b",
+    "lastHarvestedAt": "2026-12-28T08:18:11.406Z",
     "learningId": "learn-github-mesamirh-moviebox-tui"
   },
   "repowise-dev-repowise": {

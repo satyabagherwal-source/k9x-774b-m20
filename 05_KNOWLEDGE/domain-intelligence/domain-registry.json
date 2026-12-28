@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T07:52:41.047Z",
+  "last_updated": "2026-12-28T08:19:04.908Z",
   "total_records": 4922,
   "domains": {
     "A": {
@@ -39477,8 +39477,8 @@
       "title": "Research & Knowledge Intelligence: skyhook-io/radar Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-skyhook-io-radar-research-knowledge-intelligence-skyhook-io-radar-core-invariant.md",
       "repository": "skyhook-io/radar",
-      "content_hash": "253110a374afd5caf256d7df672c2988d5909c2b664b33d1e7cb80001aed9166",
-      "created_at": "2026-12-16T23:43:43.626Z"
+      "content_hash": "b3c3fa08fd60135d16eb9bd7d022e7fc96721232735adc59ff358ffcdd6b0549",
+      "created_at": "2026-12-28T08:18:30.535Z"
     },
     "DOM-D-6E87E9F5": {
       "record_id": "DOM-D-6E87E9F5",
@@ -39528,8 +39528,8 @@
       "title": "Research & Knowledge Intelligence: skyhook-io-radar-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-skyhook-io-radar-learnings-research-knowledge-intelligence-skyhook-io-radar-lear.md",
       "repository": "skyhook-io-radar-learnings",
-      "content_hash": "5118c408e582b0581bae572ecdfd2f852af7fabf86c619d38dfd49f1dac09ddc",
-      "created_at": "2026-12-16T23:44:01.060Z"
+      "content_hash": "c48718cdf0382894b7464a216ed6820cdf7368b9a13f4cc0c3bad669e772250b",
+      "created_at": "2026-12-28T08:19:04.908Z"
     },
     "domain_intelligence-quality-verification-intelligence-jhspetersson-fselect-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-jhspetersson-fselect-core-invariants",
@@ -67607,8 +67607,8 @@
       "title": "Architecture Intelligence: jacklandrin/OnlySwitch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-jacklandrin-onlyswitch-architecture-intelligence-jacklandrin-onlyswitch-core-inv.md",
       "repository": "jacklandrin/OnlySwitch",
-      "content_hash": "af54accfad4fbdf237b1f5f08c1713f1cde26eaa686afe15f2c33f87b3bf0c8e",
-      "created_at": "2026-12-25T07:59:57.219Z"
+      "content_hash": "19c86abe2aef430761354b1d87f817f036231f65d8f11b841bee484072898d9f",
+      "created_at": "2026-12-28T08:18:51.357Z"
     },
     "domain_intelligence-architecture-intelligence-jacklandrin-onlyswitch-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-jacklandrin-onlyswitch-learnings-core-invariants",
@@ -67616,8 +67616,8 @@
       "title": "Architecture Intelligence: jacklandrin-onlyswitch-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-jacklandrin-onlyswitch-learnings-architecture-intelligence-jacklandrin-onlyswitc.md",
       "repository": "jacklandrin-onlyswitch-learnings",
-      "content_hash": "3bf02c00e44b6892ed2b102c1e59f78d647f777092080c558c78bff8722be56e",
-      "created_at": "2026-12-25T08:00:05.072Z"
+      "content_hash": "41ed68ba98730a5a463cc7ccc9ea9bd046357d99ab479cc0d7a23b0211e00bb6",
+      "created_at": "2026-12-28T08:19:02.462Z"
     },
     "domain_intelligence-deployment-operations-intelligence-kong-kubernetes-ingress-controller-core-invar": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-kong-kubernetes-ingress-controller-core-invar",
@@ -73410,8 +73410,8 @@
       "title": "Architecture Intelligence: mesamirh/MovieBox-Tui Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mesamirh-moviebox-tui-architecture-intelligence-mesamirh-moviebox-tui-core-invar.md",
       "repository": "mesamirh/MovieBox-Tui",
-      "content_hash": "0e8aa68e3a4d4b5354927b623781c031a2f79823bd07b1540719a8de564e5a45",
-      "created_at": "2026-12-14T17:47:37.257Z"
+      "content_hash": "6491a571e9f55e28b3a044923761dab7891fe18345ba4a5ff531318cb3fc592e",
+      "created_at": "2026-12-28T08:18:12.553Z"
     },
     "domain_intelligence-architecture-intelligence-mesamirh-moviebox-tui-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mesamirh-moviebox-tui-learnings-core-invariants",
@@ -73419,8 +73419,8 @@
       "title": "Architecture Intelligence: mesamirh-moviebox-tui-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mesamirh-moviebox-tui-learnings-architecture-intelligence-mesamirh-moviebox-tui-.md",
       "repository": "mesamirh-moviebox-tui-learnings",
-      "content_hash": "b230bbe30bf979bfcb82981dff2d8b77e25887bd552cecb57d9cea7ebd630f8f",
-      "created_at": "2026-12-14T17:47:46.362Z"
+      "content_hash": "08982bfe29a096180c6b24f65c227e8a3a8b1f572287804eeaa9dfbe055cb120",
+      "created_at": "2026-12-28T08:18:59.796Z"
     },
     "domain_intelligence-architecture-intelligence-defguard-defguard-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-defguard-defguard-learnings-core-invariants",
