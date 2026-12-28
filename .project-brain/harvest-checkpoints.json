@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-28T20:45:14.491Z",
+  "last_updated": "2026-12-28T21:01:16.477Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "7ba8c54fe16cae91a5b691496ee15914cfddf65fbfe8b5e038cbbfef033250b1",
-      "verified_at": "2026-12-28T20:03:10.482Z",
+      "content_hash": "f93640fbf3926dec09d071c8915134f8e4cb8d3a9ecfbf33193a76ecce922599",
+      "verified_at": "2026-12-28T21:01:16.476Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T20:03:10.482Z"
+      "last_updated": "2026-12-28T21:01:16.476Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -5181,14 +5181,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kuddev-pebrel",
-      "content_hash": "221fc14f18818d5554657fd800dde7536a00c8c17d2eb0778bd6742c99044aba",
-      "verified_at": "2026-12-25T22:45:05.004Z",
+      "content_hash": "3720beb74f997d77aa743bfcc05151521a46dfdf7c2ab539eeed8b07fe00bd25",
+      "verified_at": "2026-12-28T21:01:01.494Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T22:45:05.004Z"
+      "last_updated": "2026-12-28T21:01:01.494Z"
     },
     "alibaba/formily": {
       "repository": "alibaba/formily",

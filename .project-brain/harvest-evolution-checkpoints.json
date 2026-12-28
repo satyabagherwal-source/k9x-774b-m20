@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T20:45:25.837Z",
+  "last_updated": "2026-12-28T21:01:31.229Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-28T20:17:49.763Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-28T20:45:23.671Z",
+      "processed_at": "2026-12-28T21:01:28.278Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -488,7 +488,7 @@
       "staged_for_review": 1
     },
     "kuddev-pebrel-learnings.md": {
-      "processed_at": "2026-12-25T22:45:17.227Z",
+      "processed_at": "2026-12-28T21:01:21.700Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -773,7 +773,7 @@
       "staged_for_review": 1
     },
     "nucleoidai-nucleoid-learnings.md": {
-      "processed_at": "2026-12-28T13:36:55.546Z",
+      "processed_at": "2026-12-28T21:01:24.385Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5438,7 +5438,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 14433,
+  "total_dossiers_evaluated": 14436,
   "total_canonical_promoted": 1257,
-  "total_staged_for_review": 10665
+  "total_staged_for_review": 10668
 }

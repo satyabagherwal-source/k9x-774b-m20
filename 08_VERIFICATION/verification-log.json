@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261225-W8YJ",
-    "timestamp": "2026-12-25T22:45:04.987Z",
-    "repository": "Kuddev/pebrel",
-    "learningId": "learn-github-kuddev-pebrel",
-    "contentHash": "221fc14f18818d5554657fd800dde7536a00c8c17d2eb0778bd6742c99044aba",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261225-WF6Z",
-    "timestamp": "2026-12-25T22:45:13.067Z",
-    "repository": "octodns/octodns",
-    "learningId": "learn-github-octodns-octodns",
-    "contentHash": "1a9ca570a67acfee7219e22dc40bbb45991050b9637ae96361f78ae2b96f17ee",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261225-BUCZ",
     "timestamp": "2026-12-25T22:57:12.563Z",
     "repository": "NucleoidAI/Nucleoid",
@@ -7490,6 +7460,36 @@
     "repository": "gocd/gocd",
     "learningId": "learn-github-gocd-gocd",
     "contentHash": "879087b90ea71b37aab7965d51bd3a7d2d0ea0353c0fb3e13da3fec69cd75932",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-HZFN",
+    "timestamp": "2026-12-28T21:01:01.475Z",
+    "repository": "Kuddev/pebrel",
+    "learningId": "learn-github-kuddev-pebrel",
+    "contentHash": "3720beb74f997d77aa743bfcc05151521a46dfdf7c2ab539eeed8b07fe00bd25",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-IAZU",
+    "timestamp": "2026-12-28T21:01:16.458Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "f93640fbf3926dec09d071c8915134f8e4cb8d3a9ecfbf33193a76ecce922599",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

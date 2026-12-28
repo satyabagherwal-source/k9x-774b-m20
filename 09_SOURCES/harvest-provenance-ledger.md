@@ -22466,3 +22466,5 @@ Every entry in this ledger must capture:
 | `learn-github-defguard-defguard` | `https://github.com/DefGuard/defguard` | `1fd1d018` | Multi-dimensional audit evidence | 2026-12-28T20:31:21.594Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `9e50211f` | Multi-dimensional audit evidence | 2026-12-28T20:31:26.424Z |
 | `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `64e49df3` | Multi-dimensional audit evidence | 2026-12-28T20:45:14.480Z |
+| `learn-github-kuddev-pebrel` | `https://github.com/Kuddev/pebrel` | `29104fd8` | Multi-dimensional audit evidence | 2026-12-28T21:01:01.482Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `95859652` | Multi-dimensional audit evidence | 2026-12-28T21:01:16.464Z |

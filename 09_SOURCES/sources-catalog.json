@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "10644a93",
+    "sourceVersion": "95859652",
     "license": "Apache-2.0",
-    "contentHash": "7ba8c54fe16cae91a5b691496ee15914cfddf65fbfe8b5e038cbbfef033250b1",
-    "lastHarvestedAt": "2026-12-28T20:03:10.472Z",
+    "contentHash": "f93640fbf3926dec09d071c8915134f8e4cb8d3a9ecfbf33193a76ecce922599",
+    "lastHarvestedAt": "2026-12-28T21:01:16.464Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -3373,10 +3373,10 @@
     "repository": "Kuddev/pebrel",
     "platform": "github",
     "sourceUrl": "https://github.com/Kuddev/pebrel",
-    "sourceVersion": "e361c0fc",
+    "sourceVersion": "29104fd8",
     "license": "GPL-3.0",
-    "contentHash": "221fc14f18818d5554657fd800dde7536a00c8c17d2eb0778bd6742c99044aba",
-    "lastHarvestedAt": "2026-12-25T22:45:04.994Z",
+    "contentHash": "3720beb74f997d77aa743bfcc05151521a46dfdf7c2ab539eeed8b07fe00bd25",
+    "lastHarvestedAt": "2026-12-28T21:01:01.482Z",
     "learningId": "learn-github-kuddev-pebrel"
   },
   "alibaba-formily": {

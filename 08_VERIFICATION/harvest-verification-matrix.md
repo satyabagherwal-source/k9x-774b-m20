@@ -22433,3 +22433,5 @@
 | `CYCLE-20261228-FU2B` | `2026-12-28T20:31:21.587Z` | `DefGuard/defguard` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16315` | Yes (`5c249d1c...`) |
 | `CYCLE-20261228-FXSH` | `2026-12-28T20:31:26.417Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16316` | Yes (`e00e6537...`) |
 | `CYCLE-20261228-XOQ0` | `2026-12-28T20:45:14.472Z` | `gocd/gocd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16317` | Yes (`879087b9...`) |
+| `CYCLE-20261228-HZFN` | `2026-12-28T21:01:01.475Z` | `Kuddev/pebrel` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16318` | Yes (`3720beb7...`) |
+| `CYCLE-20261228-IAZU` | `2026-12-28T21:01:16.458Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16319` | Yes (`f93640fb...`) |

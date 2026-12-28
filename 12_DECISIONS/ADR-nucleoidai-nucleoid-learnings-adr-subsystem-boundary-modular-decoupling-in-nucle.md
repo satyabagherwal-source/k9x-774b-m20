@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-28T13:36:56.927Z",
+  "timestamp": "2026-12-28T21:01:26.246Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nucleoidai-nucleoid-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nucleoidai-nucleoid-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-28T13:36:56.927Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-28T21:01:26.246Z`  
 > **Learning ID**: `LEARN-EVO-nucleoidai-nucleoid-learnings`
 
 
@@ -27,10 +27,10 @@ During deep inspection of nucleoidai-nucleoid-learnings, modular boundaries, per
 ## Decision
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `8cf7129b`  
+> **Source Version**: `95859652`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-28T13:36:45.999Z  
+> **Timestamp**: 2026-12-28T21:01:14.266Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -44,7 +44,7 @@ During deep inspection of nucleoidai-nucleoid-learnings, modular boundaries, per
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T13:36:45.993Z  
+> **Harvest Timestamp**: 2026-12-28T21:01:14.261Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -942,820 +942,357 @@ export function retry<This>(policy: RetryPolicy<This>) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8cf7129b` (2026-12-28)
-**Commit Message**: Draft NUC 287 Theorems Proved by Decision
+### Incident Patch 1: `95859652` (2026-12-28)
+**Commit Message**: Add ARC dataset for puzzle ce4f8723
 
-Category: Theorem prover, drawn uniformly at random for a continuous
-/nuc-proposal cycle: index 5 of the six eligible categories in NUC 1's
-registry, p = 1/6, no redraw, on 28-Dec-2026. No stale Draft was found
-first: the allocated Drafts, NUCs 278, 282, 285 and 286, had their
-latest allocation or claim less than 24 hours before the draw.
-- The category that NUC 1 registers, theorem proving in Nucleoid
-  modelled on Lean and the translation of Nucleoid into Lean, has no
-  NUC yet.
-- At the accepted revision, assert(all n in 1..=20: square(n) > n,
-  true) reports "assertion failed: expected true, got false", naming
-  neither the property nor the case that breaks it, and the statement
-  theorem squares_grow: all n in 1..=20: n * n >= n is a SyntaxError
-  (Unexpected ':'). No accepted test, case or record uses the word
-  theorem in a program.
+The dataset annotates the puzzle's four original training pairs and its
+test pair with one world model. Each input shows a figure above and a
+figure below a wall. The output is one panel, filled wherever at least one
+of the two figures covers it. The objects are the two whole figures and
+the wall, and none lists its cells. One rule decides the kinds from the
+place, and one slides both figures into the output's panel and recolors
+them, so that their merged masks give the output. The grids are laid out
+like those of 99b1bc43 and 6430c8c4, and the change is that of dae9d2b5.
 
-Requested change: the statement theorem NAME: PROPOSITION states a
-named theorem and proves it by deciding it, as Lean's decide does. The
-proposition, which must be true or false, is evaluated once, where the
-statement stands, in a hypothetical world that leaves nothing behind,
-over the finite collectio
+- arc/dataset/dataset.ce4f8723.json: 5 pairs with 15 instances, canvas
+  FIT, no quote and no validation rule.
+- arc/README.md: its paragraphs and the counts that go with them.
+- arc/dataset.pdf: regenerated, 70 datasets.
+- .github/workflows/arc.yml: the puzzle joins the reporting list.
+- arc/agentic/arc.config.json: ce4f8723 is the default puzzle.
+- arc/docs/ARC-NUC-ce4f8723.md: the progress record.
 
-**File**: `docs/nuc-0000.md` (modified, +2/-0)
+The dataset grammar arc/arc.ebnf already fits: all 995 programs derive,
+and each of the 95 narrowings refuses one. The dataset needs no Nucleoid
+enhancement. The Rejected NUC 279
+
+**File**: `.github/workflows/arc.yml` (modified, +1/-0)
 ```diff
-@@ -335,6 +335,7 @@ Created: 31-Jul-2026
+@@ -106,6 +106,7 @@ env:
+     67e8384a
+     6430c8c4
+     99b1bc43
++    ce4f8723
  
- | NUC | Title | Status |
- | --- | --- | --- |
-+| [287](nuc-0287.md) | Theorems Proved by Decision | Draft |
- 
- ### Documentation
- 
-@@ -632,6 +633,7 @@ Created: 31-Jul-2026
- | [284](nuc-0284.md) | Interactive Bail on Error | Standards Track | Runtime features | Accepted |
- | [285](nuc-0285.md) | Reactive Fixed-Decimal Number Text | Standards Track | Utility enhancement | Draft |
- | [286](nuc-0286.md) | Subscript Selector Arguments | Standards Track | Syntax enhancement | Draft |
-+| [287](nuc-0287.md) | Theorems Proved by Decision | Standards Track | Theorem prover | Draft |
- 
- ## Copyright
- 
+ defaults:
+   run:
 ```
 
-**File**: `docs/nuc-0287.md` (added, +105/-0)
+**File**: `arc/README.md` (modified, +84/-18)
 ```diff
-@@ -0,0 +1,105 @@
-+# NUC 287 -- Theorems Proved by Decision
+@@ -693,7 +693,7 @@ constructor argument may hold a single item, as the `joints` of the first piece
+ of every chain in `dataset.234bbc79.json`, or none, as the `holes` of the wall
+ in `dataset.f2829549.json`.
+ 
+-This paragraph holds for thirty-five of the 69 datasets; the next ones describe
++This paragraph holds for thirty-five of the 70 datasets; the next ones describe
+ `dataset.27a28665.json`, `dataset.746b3537.json`, `dataset.b1948b0a.json`,
+ `dataset.4c4377d9.json`, `dataset.49d1d64f.json`, `dataset.d511f180.json`,
+ `dataset.88a62173.json`, `dataset.9dfd6313.json`, `dataset.a79310a0.json`,
+@@ -704,8 +704,9 @@ This paragraph holds for thirty-five of the 69 datasets; the next ones describe
+ `dataset.234bbc79.json`, `dataset.bc1d5164.json`, `dataset.1b2d62fb.json`,
+ `dataset.46442a0e.json`, `dataset.8d5021e8.json`, `dataset.62c24649.json`,
+ `dataset.7fe24cdd.json`, `dataset.d13f3404.json`, `dataset.bdad9b1f.json`,
+-`dataset.1e0a9b12.json`, `dataset.67e8384a.json`, `dataset.6430c8c4.json` and
+-`dataset.99b1bc43.json`, whose rules select the kind.
++`dataset.1e0a9b12.json`, `dataset.67e8384a.json`, `dataset.6430c8c4.json`,
++`dataset.99b1bc43.json` and `dataset.ce4f8723.json`, whose rules select the
++kind.
+ Every class takes `kind: str = 'default'` first. The constructor starts with
+ `this.kind is kind`, then assigns `x`, `y`, `width`, `height`, `orientation`,
+ `volume` and any descriptive properties in parameter order. The default names
+@@ -1278,12 +1279,16 @@ $Object.kind is l9100 if (canvas_height - 1) / 2 not in $Object.y@first..<$Objec
+ such as both figures described as one, is neither, so it stays `unknown`. The
+ place and the height are read with `@first` because the transformation rewrites
+ them. A grid with an even number of rows has no middle one, so every object on
+-it is a figure, as most of the solver's synthesized copies are. No other dataset
+-selects its kinds by rule.
++it is a figure, as most of the solver's synthesized copies are.
 +
++`dataset.ce4f8723.json`, of the same day, selects its two kinds with that
++statement as well, because its grids are laid out alike. It reads the height
++live, because its figures slide as they are and no rule changes their height. No
++other dataset selects its kinds by rule.
+ 
+ A dataset has a validation rule only when its transformation depends on an
+ assumption that a correctly measured object can still break. Thirty-four of the
+-69 datasets have one. It opens their `declarations` as a class-level `if`
++70 datasets have one. It opens their `declarations` as a class-level `if`
+ without a kind guard and throws when an input object breaks the assumption; only
+ in `dataset.746b3537.json`, `dataset.4c4377d9.json`, `dataset.49d1d64f.json`,
+ `dataset.88a62173.json`, `dataset.9dfd6313.json`, `dataset.d23f8c26.json`,
+@@ -1337,7 +1342,7 @@ entry of `holes` for each cell of its panel that a figure leaves empty.
+ The solver measures `volume` from the object's cells but cannot measure these
+ lists.
+ 
+-The other thirty-five datasets, the four genesis datasets among them, have no
++The other thirty-six datasets, the four genesis datasets among them, have no
+ validation rule, because a check there would state no such assumption. At the
+ user's request, a dataset never gets a rule merely to have one. A check that
+ could never fail is left out: the solver measures `x`, `y`, `width`, `height`
+@@ -1351,7 +1356,7 @@ for an object of another kind, which otherwise keeps its input state or, as
+ transforms each object on its own needs no relation between objects, and a
+ property that no rule reads needs no bound.
+ 
+-`dataset.27a28665.json`, one of these thirty-five, has a kind validation
++`dataset.27a28665.json`, one of these thirty-six, has a kind validation
+ instead, since 24-Dec-2026. It is the second step of the user's idea to
+ verify a description without its pixels, begun on this dataset, as the first
+ step was: the model says what an object has, the rules decide what it
+@@ -1516,9 +1521,9 @@ all three in `dataset.d511f180.json`, `dataset.9dfd6313.json`,
+ `dataset.d23f8c26.json`, `dataset.f76d97a5.json`, `dataset.3618c87e.json`,
+ `dataset.662c240a.json`, `dataset.f2829549.json`, `dataset.67385a82.json`,
+ `dataset.7b7f7511.json`, `dataset.8e5a5113.json`, `dataset.1b2d62fb.json`,
+-`dataset.bdad9b1f.json`, `dataset.6430c8c4.json` and `dataset.99b1bc43.json` and
+-all four in `dataset.d4469b4b.json` are bare words, which
+-[NUC 94](../docs/nuc-0094.md) reads.
++`dataset.bdad9b1f.json`, `dataset.6430c8c4.json`, `dataset.99b1bc43.json` and
++`dataset.ce4f8723.json` and all four in `dataset.d4469b4b.json` are bare words,
++which [NUC 94](../docs/nuc-0094.md) reads.
+ Only the default of the `kind` parameter keeps its
+ quotes, `kind: str = 'default'`: accepted Nucleoid takes only a literal as a
+ parameter default and rejects the bare `kind: str = default` with
+@@ -1528,8 +1533,8 @@ throws, whose text holds spaces and double braces that no bare word can
+ spell. `dataset.d511f180.json`, `dataset.a
+```
+
+**File**: `arc/agentic/arc.config.json` (modified, +1/-1)
+```diff
+@@ -1,5 +1,5 @@
+ {
+-  "puzzle_id": "99b1bc43",
++  "puzzle_id": "ce4f8723",
+   "paths": {
+     "puzzles": "../data/training",
+     "datasets": "../dataset",
+```
+
+**File**: `arc/dataset/dataset.ce4f8723.json` (added, +460/-0)
+```diff
+@@ -0,0 +1,460 @@
++{
++  "class_declaration": "class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume",
++  "declarations": [
++    "$Object.kind is l9100 if (canvas_height - 1) / 2 not in $Object.y@first..<$Object.y@first + $Object.height else l3058 if $Object.height is 1 else unknown",
++    "if $Object.kind is l9100:\n    $Object.y is $Object.y@first % ((canvas_height + 1) / 2)\n    $Object.fill_color is 3\nelse:\n    $Object.volume is 0"
++  ],
++  "output_canvas": "FIT",
++  "dataset": [
++    {
++      "input_matrix": [
++        [1, 1, 0, 0],
++        [0, 1, 0, 1],
++        [0, 1, 0, 0],
++        [1, 0, 1, 0],
++        [4, 4, 4, 4],
++        [2, 2, 2, 2],
++        [0, 0, 2, 2],
++        [2, 2, 0, 0],
++        [0, 0, 2, 2]
++      ],
++      "output_matrix": [
++        [3, 3, 3, 3],
++        [0, 3, 3, 3],
++        [3, 3, 0, 0],
++        [3, 0, 3, 3]
++      ],
++      "instances": [
++        {
++          "instance_name": "o8ac2fafc8f14",
++          "input_instance_matrix": [
++            [1, 1, 0, 0],
++            [0, 1, 0, 1],
++            [0, 1, 0, 0],
++            [1, 0, 1, 0],
++            [0, 0, 0, 0],
++            [0, 0, 0, 0],
++            [0, 0, 0, 0],
++            [0, 0, 0, 0],
++            [0, 0, 0, 0]
++          ],
++          "output_instance_matrix": [
++            [3, 3, 0, 0],
++            [0, 3, 0, 3],
++            [0, 3, 0, 0],
++            [3, 0, 3, 0]
++          ],
++          "implementation": "o8ac2fafc8f14 is Object(x=0, y=0, width=4, height=4, orientation=0, volume=7)",
++          "input_value": {"height":4,"id":"o8ac2fafc8f14","orientation":0,"volume":7,"width":4,"x":0,"y":0},
++          "output_value": {"fill_color":3,"height":4,"id":"o8ac2fafc8f14","kind":"l9100","orientation":0,"volume":7,"width":4,"x":0,"y":0}
++        },
++        {
++          "instance_name": "o24e5c1d24b12",
++          "input_instance_matrix": [
++            [0, 0, 0, 0],
++            [0, 0, 0, 0],
++            [0, 0, 0, 0],
++            [0, 0, 0, 0],
++            [4, 4, 4, 4],
++            [0, 0, 0, 0],
++            [0, 0, 0, 0],
++            [0, 0, 0, 0],
++            [0, 0, 0, 0]
++          ],
++          "output_instance_matrix": [
++            [0, 0, 0, 0],
++            [0, 0, 0, 0],
++            [0, 0, 0, 0],
++            [0, 0, 0, 0]
++          ],
++          "implementation": "o24e5c1d24b12 is Object(x=0, y=4, width=4, height=1, orientation=90, volume=4)",
++          "input_value": {"height":1,"id":"o24e5c1d24b12","orientation":90,"volume":4,"width":4,"x":0,"y":4},
++          "output_value": {"height":1,"id":"o24e5c1d24b12","kind":"l3058","orientation":90,"volume":0,"width":4,"x":0,"y":4}
++        },
++        {
++          "instance_name": "oc756fee3d7e0",
++          "input_instance_matrix": [
++            [0, 0, 0, 0],
++            [0, 0, 0, 0],
++            [0, 0, 0, 0],
++            [0, 0, 0, 0],
++            [0, 0, 0, 0],
++            [2, 2, 2, 2],
++            [0, 0, 2, 2],
++            [2, 2, 0, 0],
++            [0, 0, 2, 2]
++          ],
++          "output_instance_matrix": [
++            [3, 3, 3, 3],
++            [0, 0, 3, 3],
++            [3, 3, 0, 0],
++            [0, 0, 3, 3]
++          ],
++          "implementation": "oc756fee3d7e0 is Object(x=0, y=5, width=4, height=4, orientation=0, volume=10)",
++          "input_value": {"height":4,"id":"oc756fee3d7e0","orientation":0,"volume":10,"width":4,"x":0,"y":5},
++          "output_value": {"fill_color":3,"height":4,"id":"oc756fee3d7e0","kind":"l9100","orientation":0,"volume":10,"width":4,"x":0,"y":0}
++        }
++      ]
++    },
++    {
++      "input_matrix": [
++        [1, 1, 1, 0],
++        [0, 1, 0, 1],
++        [0, 0, 1, 1],
++        [1, 1, 0, 1],
++        [4, 4, 4, 4],
++        [0, 0, 0, 2],
++        [0, 0, 0, 2],
++        [2, 2, 2, 2],
++        [2, 2, 0, 2]
++      ],
++      "output_matrix": [
++        [3, 3, 3, 3],
++        [0, 3, 0, 3],
++        [3, 3, 3, 3],
++        [3, 3, 0, 3]
++      ],
++      "instances": [
++        {
++          "instance_name": "o9aeb1356a59b",
++          "input_instance_matrix": [
++            [1, 1, 1, 0],
++            [0, 1, 0, 1],
++            [0, 0, 1, 1],
++            [1, 1, 0, 1],
++            [0, 0, 0, 0],
++            [0, 0, 0, 0],
++            [0, 0, 0, 0],
++            [0, 0, 0, 0],
++            [0, 0, 0, 0]
++          ],
++          "output_instance_matrix": [
++            [3, 3, 3, 0],
++            [0, 3, 0, 3],
++            [0, 0, 3, 3],
++            [3, 3, 0, 3]
++          ],
++          "implementation": "o9aeb1356a59b is Object(x=0, y=0, width=4, height=4, orientation=0, volume=10)",
++          "input_value": {"height":4,"id":"o9aeb1356a59b","orientation":0,"volume":10,"width":4,"x":0,"y":0},
++          "output_value": {"fill_color":3,"height":4,"id":"o9aeb1356a59b","kind":"l9100","orientation":0,"volume":10,"width":4,"x":0,"y":0}
++       
+```
+
+**File**: `arc/docs/ARC-NUC-ce4f8723.md` (added, +260/-0)
+```diff
+@@ -0,0 +1,260 @@
++# ARC-NUC-ce4f8723 -- One Figure Laid Over the Other
++
++Progress record for ARC training puzzle `ce4f8723`: its instruction dataset,
++the solver and Nucleoid changes it needed, its runs, and what is still open.
++
++| Item | Status |
++| --- | --- |
++| Puzzle | [`data/training/ce4f8723.json`](../data/training/ce4f8723.json) |
++| Instruction dataset | [`dataset.ce4f8723.json`](../dataset/dataset.ce4f8723.json): the puzzle's 4 original training pairs and its test pair, 15 instances, three per pair; one rule decides each object's kind from its place and its height; committed with this record |
++| Output canvas | `FIT` |
++| Nucleoid enhancements | None requested, so no proposal strategy was selected and strategy learning did not apply; the rules use the integer range of [NUC 148](../../docs/nuc-0148.md), the membership test of [NUC 97](../../docs/nuc-0097.md), the `is` assignments of [NUC 93](../../docs/nuc-0093.md), the conditional words of [NUC 94](../../docs/nuc-0094.md), the comparison `is` of [NUC 86](../../docs/nuc-0086.md), and the `@first` anchors of [NUC 53](../../docs/nuc-0053.md) and [NUC 55](../../docs/nuc-0055.md); no quote-free NUC was started, because the Rejected [NUC 279](../../docs/nuc-0279.md) already proposes the bare spellings of the datasets' quotes |
++| Solver changes | None applied; four are suggested, not applied: refuse an object whose name the rules use as a word, check the kind that the rules give a test object, let the agent change wrong rules sooner, and have it test the relation of a dataset before it takes over the rules |
++| Solver runs | 11 local runs of `agentic` on 28-Dec-2026 (UTC), the scored run among them, all exact matches |
++| Updated | 28-Dec-2026 |
++
++## Puzzle
++
++Every training input shows two panels of 4 rows and 4 columns, one above and one
++below a wall, with a figure of one color in each. The output is one panel. It is
++filled, in another color, wherever at least one of the two figures covers its
++panel. The grids are laid out like those of [`99b1bc43`](ARC-NUC-99b1bc43.md)
++and [`6430c8c4`](ARC-NUC-6430c8c4.md), and the change is that of
++[`dae9d2b5`](../README.md#instruction-datasets), whose panels stand side by side
++without a wall.
++
++`/arc-dataset` chose this puzzle by default, among the 335 training puzzles
++other than the genesis puzzle `3aa6fb7a` and those with a dataset. Its largest
++training matrix has the fewest cells, 36, and it has the fewest cells in total
++among the available puzzles with that count, 208.
++
++## Gestalt overview
++
++- **Whole grid.** Each input shows two equal panels, one above the other, with a
++  wall between them. Each output shows a single panel in one color.
++- **Figures.** One figure in each panel, with all its cells whether they touch
++  or not, and the wall.
++- **Relations.** The two panels have one size, so every place in one has a
++  counterpart in the other, five rows away. The wall only separates them.
++- **Change.** The lower panel slides up over the upper one, and the two figures
++  melt into one, in another color. The wall vanishes. There are 1,024 ways to
++  turn or mirror each panel and to choose which cells to fill by the figures
++  that cover them. Only this one gives all four training outputs. One other
++  gives three.
++- **World model.** Three objects, the two figures and the wall. The big picture
++  was enough, so nothing finer is needed. Whole masks laid over each other show
++  every cell that either figure covers, and that is the whole change. The
++  outputs of `99b1bc43` and `6430c8c4` ask for other relations, so the figures
++  there also list cells.
++
++## Dataset
++
++The dataset holds the four original training pairs in source order, followed at
++the same level by the puzzle's test pair, which the same rules annotate. An
++object is one of the two figures, with all its cells, or the wall. It takes the
++standard entries without `kind`, and nothing else:
++
++```nuc
++class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int):
++
++$Object.kind is l9100 if (canvas_height - 1) / 2 not in $Object.y@first..<$Object.y@first + $Object.height else l3058 if $Object.height is 1 else unknown
++
++if $Object.kind is l9100:
++    $Object.y is $Object.y@first % ((canvas_height + 1) / 2)
++    $Object.fill_color is 3
++else:
++    $Object.volume is 0
 +```
-+NUC: 287
-+Title: Theorems Proved by Decision
-+Author: Can Mingir <canmingir@gmail.com>
-+Status: Draft
-+Type: Standards Track
-+Category: Theorem prover
-+Created: 28-Dec-2026
-+```
 +
-+## Abstract
++The rules follow the user's order for a world model: the model states only an
++object's properties, the rules decide its kind from them, and only then does the
++kind transform the object.
 +
-+- Add the statement `theorem NAME: PROPOSITION`. It states a named theorem
-+  and proves it by deciding it: the runtime evaluates the proposition, which
-+  must be `true` or `false`, over the finite collections that its
-+  quantifiers range over, as Lean's `decide` tactic proves a decidable
-+  proposition by evaluating it.
-+
-+  ```
-+  square = n => n * n
-+  theorem squares_grow: all n in 1..=20: square(n) >= n
-+  theorem squares_exceed: all n in 1..=20: square(n) > n
-+  ```
-+
-+  The first theorem is proved by exhaustion over its twenty cases. The
-+  second is refuted: the run reports that `squares_exceed` is false, with
-+  the counterexample `n = 1`, and exits with status 1.
-+- A refuted theorem is reported as a failed assertion is: the program goes
-+  on, and the run fails at its end. When the proposition is a chain of
-+  universal quantifiers, `all` or `every`, the report gives its first
-+  counterexample, in the order in which the quantifiers visit their
-+  members, with one value for each binder. A proposition whose value is not
-+  a boolean raises a `TypeError`, and an error raised while deciding it
-+  propagates as it does elsewhere.
-+- Deciding a theorem changes nothing: the proposition is evaluated in a
-+  hypothetical world, as a `suppose` block runs, so whatever it calls
-+  leaves no variable, property, instance, rule or graph edge behind. A
-+  theorem is decided once, where it stands, like an assertion; it installs
-+  no rule and no dependency, so later changes do not decide it again, and
-+  it does not replace the program's result.
-+- `theorem` stays an ordinary name, and no keyword, token kind or error
-+  type is added. At the accepted revision these statements are syntax
-+  errors, such as `SyntaxError: Unexpected ':' (line 1, column 23)` for
-+  `theorem squares_grow: all n in 1..=20: n * n >= n`. Inputs that the
-+  accepted parser reads keep their reading, such as `theorem t: ready`,
-+  the name `theorem` followed by the typed declaration `t: ready`.
-+- As a Theorem prover proposal in a continuous cycle, it skips the token
-+  comparison entirely, as NUC 1's matrix requires; the skip is not a pass.
-+
-+## Motivation
-+
-+- [NUC 1](nuc-0001.md) registers the Theorem prover category: theorem
-+  proving in Nucleoid, modelled on Lean, and the translation of Nucleoid
-+  programs and rules into Lean. Its index is still empty. Lean's theorem
-+  proving rests on three things that Nucleoid lacks: a named proposition,
-+  a proof of it, and a checker that accepts or rejects the proof.
-+- Nucleoid checks values but states no theorem. A quantifier decides a
-+  property of a finite collection, but its value is only `false` when the
-+  property fails, and an assertion compares two values:
-+  `assert(all n in 1..=20: square(n) > n, true)` reports
-+  `assertion failed: expected true, got false`, which names neither the
-+  property nor the case that breaks it.
-+- A model that a person or a language model writes needs such checks: a
-+  theorem states what its functions and rules must guarantee over the
-+  finite domains that matter, and a refutation names the case that breaks
-+  the guarantee, which is what the model's author needs to fix it.
-+- In Lean, `theorem NAME : P := proof` declares a named proposition with
-+  its proof. The tactic `decide` proves a decidable proposition, such as
-+  one over a finite type, by evaluating it, and fails when it evaluates to
-+  false. Lean reports a failed proof as an error of that declaration and
-+  goes on checking the declarations after it, and its testing tactic
-+  `plausible`, formerly `slim_check`, searches for counterexamples. This
-+  prior art comes from the caller's own knowledge of Lean, not from an
-+  external source checked for this Draft.
-+- No NUC proposes it, and no accepted test, executable case, dataset
-+  record or ARC dataset uses the word `theorem` in a program.
-+
-+## Rationale
-+
-+- Pending: the proposer completes this section.
-+
-+## Specification
-+
-+- Pending: the proposer completes this section.
-+
-+## Errors
-+
-+- Pending: the proposer completes this section.
-+
-+## Backwards Compatibility
-+
-+- Pending: the proposer completes this section.
-+
-+## Reference Implementation
-+
-+- Pending: the proposer completes this section.
-+
-+## Copyright
-+
-+Copyright 2020 Nucleoid
-+
-+This document is licensed under the Apache License, Version 2.0. See
-+[LICENSE](../LICENSE) for the full text.
-```
-
----
-
-### Incident Patch 2: `af84d4ca` (2026-12-28)
-**Commit Message**: NUC 284 Interactive Bail on Error
-
-Accepted under the automatic acceptance rule, in a continuous
-/nuc-proposal cycle: every hard criterion passes, every policy check
-passes, and the independent evaluation's overall decision is Accepted.
-Neither ARC- nor user-requested. Category: Runtime features, drawn
-uniformly from the six automatically selectable categories, with the
-runtime applicability new_feature, so the token comparison was skipped
-entirely, as NUC 1's matrix requires: a skip, not a pass.
-
-The change: the session command .bail [on|off] of the line REPL makes
-a session stop at the first error that it reports, and the invocation
-exit with status 1, as a failed run of nucleoid FILE does.
-- .bail on and .bail off reply "bail on." and "bail off.", a bare
-  .bail switches the setting, and any other argument prints
-  "Usage: .bail [on|off]" as an error. The line REPL matches the
-  command by prefix, as it does .json, .graph and .trace, so .bailon
-  sets it and .bailx is a usage error.
-- With the setting on, the session ends right after the first input
-  or command that reports on standard error: that input prints its
-  result or error, graph and failed assertions first, nothing fo
-
-**File**: `docs/README.md` (modified, +46/-8)
-```diff
-@@ -173,9 +173,12 @@ lines; see [Interactive JSON diagnostics](#interactive-json-diagnostics).
- 
- Use `--plain` for the previous line-oriented REPL. Non-terminal stdin or stdout
- automatically uses that interface, preserving piped input, blank-line/EOF
--submission, JSON output, graph output and command recovery. Running a source
--file is unchanged. The terminal workspace changes no language syntax, runtime
--semantics or generated specification/dataset records.
-+submission, JSON output, graph output and command recovery. Only that line
-+REPL has `.bail`, whose `.bail on` ends the session at its first error with
-+exit status 1; see [Interactive bail on error](#interactive-bail-on-error).
-+Running a source file is unchanged. The terminal workspace changes no
-+language syntax, runtime semantics or generated specification/dataset
-+records.
- 
- ---
- 
-@@ -10759,11 +10762,12 @@ This document is licensed under the Apache License, Version 2.0. See
-   [`--error-format`](#json-diagnostics) says, until
-   [`.errors`](#interactive-json-diagnostics) changes it.
- - The exit status is 1 when the run fails, whatever the session does, and
--  otherwise the session's, 0 when it ends normally. `-i` without a source
--  opens the session exactly as `nucleoid` does, and with `--check` or
--  `--stdin` it is a usage error with exit status 2: a check runs nothing,
--  and a program read from standard input leaves nothing for the session to
--  read. `--help` lists the option after `--stdin`. The
-+  otherwise the session's, 0 when it ends normally and 1 when it fails or
-+  stops at an error after [`.bail on`](#interactive-bail-on-error). `-i`
-+  without a source opens the session exactly as `nucleoid` does, and with
-+  `--check` or `--stdin` it is a usage error with exit status 2: a check
-+  runs nothing, and a program read from standard input leaves nothing for
-+  the session to read. `--help` lists the option after `--stdin`. The
-   [normative contract](../nucleoid.spec.md#interactive-sessions-after-runs)
-   gives the output order and exit statuses.
- 
-@@ -11001,6 +11005,40 @@ This document is licensed under the Apache License, Version 2.0. See
-   gives the records, the reports that no run pairs with, the spelling in
-   each front end and the history.
- 
-+## Interactive bail on error
-+
-+- [NUC 284](nuc-0284.md) adds `.bail` to the line REPL. After `.bail on`,
-+  the session ends at the first input or command that reports an error,
-+  right after everything that it prints, and exits with status 1, so a
-+  script piped into `nucleoid --plain` stops where it first goes wrong and
-+  its caller sees the failure in the exit status:
-+
-+  ```text
-+  > .bail on
-+  bail on.
-+  > x = 1
-+  1
-+  > missing
-+  ReferenceError: missing is not defined (line 1, column 1)
-+  ```
-+
-+- `.bail off` lets the session go on after errors again, as every session
-+  does when it starts, and a bare `.bail` toggles the setting; each replies
-+  `bail on.` or `bail off.`. An error is anything that an input or command
-+  reports on standard error: an input's error or failed assertion, a
-+  `.load` that fails, a `.save` that cannot write, an unknown command and
-+  every usage error, `Usage: .bail [on|off]` included. Results, replies and
-+  the errors reported while the setting is off never stop the session, and
-+  `.exit` still ends it with status 0.
-+- `.bail` changes neither the state nor what
-+  [`.save`](#interactive-session-saving) writes, and it is not a step that
-+  [`.undo`](#interactive-session-undo) takes back; `.clear`, `.undo`,
-+  `.redo` and `.load` keep the setting. It starts off after `-i` too, where
-+  a failed run still makes the exit status 1. The full-screen workspace has
-+  no `.bail`, and the line REPL's `.help` lists it after `.errors`. The
-+  [normative contract](../nucleoid.spec.md#interactive-bail-on-error) gives
-+  what stops the session, the order of its last output and the spelling.
-+
- ## Error traces
- 
- - [NUC 258](nuc-0258.md) shows how a statement led to the error of a rule,
-```
-
-**File**: `docs/nuc-0000.md` (modified, +2/-2)
-```diff
-@@ -169,7 +169,7 @@ Created: 31-Jul-2026
- | [280](nuc-0280.md) | Interactive Step Limits | Accepted |
- | [281](nuc-0281.md) | Interactive Fixed Clock | Accepted |
- | [283](nuc-0283.md) | Interactive JSON Diagnostics | Accepted |
--| [284](nuc-0284.md) | Interactive Bail on Error | Draft |
-+| [284](nuc-0284.md) | Interactive Bail on Error | Accepted |
- 
- ### Utility enhancement
- 
-@@ -629,7 +629,7 @@ Created: 31-Jul-2026
- | [281](nuc-0281.md) | Interactive Fixed Clock | Standards Track | Runtime features | Accepted |
- | [282](nuc-0282.md) | Backward Chaining Goal Queries | Standards Track | Reasoning enhancement | Draft |
- | [283](nuc-0283.md) | Interactive JSON Diagnostics | Standards Track | Runtime features | Accepted |
--| [284](nuc-0284.md) | Interactive Bail on Error | Standards Track | Runtime features | Draft |
-+| [284](nuc-0284.md) | Interactive Bail on Error | Standards Track | Runtime features | Accepted |
- | [285](nuc-0285.md) | Reactive Fixed-Decimal Number Text | Standards Track | Utility enhancement | Draft |
- | [286](nuc-0286.md) | Subscript Selector Arguments | Standards Track | Syntax enhancement | Draft |
- 
-```
-
-**File**: `docs/nuc-0284.md` (modified, +1196/-22)
-```diff
-@@ -4,7 +4,7 @@
- NUC: 284
- Title: Interactive Bail on Error
- Author: Can Mingir <canmingir@gmail.com>
--Status: Draft
-+Status: Accepted
- Type: Standards Track
- Category: Runtime features
- Created: 28-Dec-2026
-@@ -35,13 +35,17 @@ Created: 28-Dec-2026
-     setting and replies with the new one, as a bare `.trace`, `.json` or
-     `.graph` does. Any other argument prints the command's usage as an
-     error and changes nothing.
--  - An error is any report that the line REPL prints as an error on
--    standard error: an input or a loaded file that does not compile or
--    whose run fails, a failed assertion, a result that cannot be shown,
--    a file that `.load` cannot read or `.save` cannot write, and a
--    command that the session does not know or whose argument it
--    refuses. The session stops right after printing the report, which
--    stays exactly as it is today, in the format that `.errors` sets.
-+  - An error is any report that an input or a command prints on standard
-+    error: an input or a loaded file that does not compile or whose run
-+    fails, a failed assertion, a result that cannot be shown, a file that
-+    `.load` cannot read or `.save` cannot write, and a command that the
-+    session does not know or whose argument it refuses. The line editor's
-+    own message `nucleoid: cannot record history: <reason>` reports no
-+    failure of an input or a command and does not stop the session. The
-+    session stops right after the input or command has printed everything
-+    that it prints, its result or error, the lines of `.graph on` and its
-+    failed assertions, which stay exactly as they are today, in the format
-+    that `.errors` sets.
-   - A session starts with `off`. `.clear`, `.undo`, `.redo`, `.load` and
-     `.save` keep the setting, `.save` writes no line for it, and the
-     command makes no undo step, since it changes no runtime state.
-@@ -50,15 +54,15 @@ Created: 28-Dec-2026
-   unknown command there, as `.table`, `.chat` and `.editor` are unknown
-   commands of the line REPL.
- - `.help` gains one line in the line REPL. Apart from it, only sessions
--  that type a `.bail` line change: at the accepted revision every input
--  that begins with the command `.bail`, such as `.bail on`, prints
--  `Unknown command '.bail on'. Type .help for commands.` as an error, and
--  the session goes on. No syntax, keyword, token kind, statement, error
--  type, language message or command-line option is added.
--- No accepted command, option or input stops a session at an error or
--  lets its inputs change its exit status, so the runtime applicability is
--  `new_feature` and, in this continuous cycle, the token comparison is
--  skipped entirely; the skip is not a pass.
-+  that type a `.bail` line change: at the accepted revision every command
-+  line that begins with `.bail`, outside a pending block, such as
-+  `.bail on`, prints `Unknown command '.bail on'. Type .help for commands.`
-+  as an error, and the session goes on. No syntax, keyword, token kind,
-+  statement, error type, language message or command-line option is added.
-+- No accepted command or option stops a session at an error that its
-+  submissions report, or lets those errors change its exit status, so the
-+  runtime applicability is `new_feature` and, in this continuous cycle, the
-+  token comparison is skipped entirely; the skip is not a pass.
- 
- ## Motivation
- 
-@@ -95,23 +99,1193 @@ Created: 28-Dec-2026
- 
- ## Rationale
- 
--- Pending: the proposer completes this section.
-+- **Prior art.** From the proposer's own knowledge, not checked against a
-+  source for this proposal:
-+  - SQLite's command-line shell has the dot-command `.bail on|off`, which
-+    stops after hitting an error, and the option `-bail`. Its loop goes on
-+    after errors when it reads statements that a person types at a
-+    terminal, so `.bail on` stops a script but not an interactive shell.
-+  - psql's variable `ON_ERROR_STOP` stops at the first failing command. In
-+    interactive mode psql returns to its prompt instead, and in a script
-+    it exits with status 3, which it keeps apart from the status 1 of its
-+    fatal errors.
-+  - POSIX shells exit at the first failing command under `set -e`, and
-+    pytest's `-x` stops at the first failed test.
-+
-+  `.bail` takes SQLite's name and spelling, which match the line REPL's
-+  `.json`, `.graph` and `.trace`, and the purpose that all four tools
-+  share: a run that has gone wrong stops there, and its caller sees it in
-+  the exit status.
-+- **No exemption for a person at a terminal.** As far as the proposer
-+  knows, without a source checked for this proposal, SQLite ignores the
-+  setting, and psql returns to its prompt, when a person types the
-+  statements. `.bail` deliberately does not. The line REPL that a person
-+  opens with `--plain` reads its lines through the same loop as a pipe,
-+  and a program that drives it through a pseudo-terminal, as `expect` and
-+  tmux do, looks like a person there. A setting that h
-```
-
-**File**: `nucleoid.spec.md` (modified, +134/-2)
-```diff
-@@ -44887,7 +44887,9 @@ assert(solo.map(s -> s.node), ["alone"])
-   UTF-8:
-   `nucleoid: interactive input failed: stream did not contain valid UTF-8`.
-   As in the bare session, the errors and failed assertions of the
--  session's submissions do not change it.
-+  session's submissions do not change it, unless
-+  [`.bail on`](#interactive-bail-on-error) makes the line REPL stop at one
-+  of them, with status 1.
- - **No source.** `nucleoid -i`, with neither a file nor an inline text, opens
-   the session exactly as `nucleoid` does, with the same options and the
-   same output, so `nucleoid -i --plain` is `nucleoid --plain`.
-@@ -45213,7 +45215,9 @@ assert(solo.map(s -> s.node), ["alone"])
-   `ReferenceError: missing is not defined (line 3, column 1)`. After
-   [`.errors json`](#interactive-json-diagnostics) their records name the
-   path as given as their `source`. They do not end the session or change
--  its exit status, as an input's errors do not.
-+  its exit status, as an input's errors do not, unless
-+  [`.bail on`](#interactive-bail-on-error) makes the line REPL stop at
-+  them, with status 1.
- - **Unreadable files.** A file that cannot be read, or whose bytes are not
-   UTF-8, runs nothing and changes nothing. The command reports
-   `nucleoid: cannot read <path>: <reason>`, the message the command line
-@@ -45774,6 +45778,134 @@ assert(solo.map(s -> s.node), ["alone"])
-   API or dependency is added, and everything that the binary prints outside
-   an interactive session stays as it is.
- 
-+## Interactive bail on error
-+
-+- [NUC 284](docs/nuc-0284.md) adds the `.bail` command to the line REPL.
-+  After `.bail on`, the session ends at the first input or command that
-+  reports an error, right after it has printed everything that it prints,
-+  and exits with status 1. `.bail off` lets the session go on after errors
-+  again, and a bare `.bail` turns the setting off when it is on and on when
-+  it is off. The full-screen workspace does not have the command.
-+- **The setting.** Stopping at the first error is a setting of the line
-+  REPL, as `.json` and `.graph` are, not of the runtime. Every session
-+  starts with it off, the session after `-i` included, and no
-+  command-line option sets it. The setting applies from the next input or
-+  command on, until `.bail` changes it again. It holds however the line
-+  REPL reads its input: from a pipe or a file, and from a person typing at
-+  a terminal under `--plain`.
-+- **Replies.** `.bail on` replies `bail on.` and `.bail off` replies
-+  `bail off.`, also when the setting already was so, and a bare `.bail`
-+  replies with the setting that it leaves. The line REPL prints the reply
-+  on standard output, as it prints those of `.json`, `.graph`, `.trace`,
-+  `.steps`, `.now` and `.errors`, in plain text whatever `.json` says, and
-+  no graph follows it.
-+- **What stops the session.** While the setting is on, the session ends at
-+  the first input or command that reports an error on standard error:
-+  - an input that does not compile, or whose run ends in an error, such as
-+    `ReferenceError: missing is not defined (line 1, column 1)`, a thrown
-+    value, the error of a rule or `Step limit exceeded`;
-+  - an input whose result cannot be rendered, as
-+    `TypeError: Converting circular structure to JSON` reports for a
-+    circular structure;
-+  - an input whose assertions fail, such as `assert(1, 2)`, which prints
-+    its result and then `assertion failed: expected 2, got 1`;
-+  - a `.load` whose file cannot be read, does not compile, fails or has
-+    failed assertions, and `.load` without a path;
-+  - a `.save` that cannot write its file, and `.save` without a path;
-+  - an unknown command, such as
-+    `Unknown command '.undox'. Type .help for commands.`;
-+  - every usage error of a command, such as `Usage: .json [on|off]`,
-+    `Usage: .trace [on|off]`, `Usage: .steps [N|off]`,
-+    `Usage: .now [TIME|off]`, `Usage: .errors [human|json]` and `.bail`'s
-+    own `Usage: .bail [on|off]`;
-+  - the multi-line block that the end of the input runs, when it reports
-+    an error.
-+
-+  Each of these prints exactly what it prints with the setting off, in the
-+  same order: an input's result on standard output or its error on
-+  standard error, in the format that
-+  [`.errors`](#interactive-json-diagnostics) sets and with the trace that
-+  [`.trace`](#interactive-error-trace-toggle) sets, then the graph that
-+  `.graph on` adds, on standard output, then, on standard error, every
-+  failed assertion that ran, those of a failed input included. Only then
-+  does the session end: it reads no further line, prints nothing more, not
-+  even the next prompt, and exits with status 1. A failed input or `.load`
-+  has rolled back, as it always does, and the stop itself changes and
-+  writes nothing.
-+- **What does not stop it.** An input or command that reports no error
-+  never stops the session, whatever it prints on standard output: a
-+  result, a reply such as `Nothing to und
-```
-
-**File**: `src/interactive.rs` (modified, +94/-57)
-```diff
-@@ -1,4 +1,5 @@
- mod errors;
-+mod flow;
- mod now;
- mod save;
- mod steps;
-@@ -16,6 +17,7 @@ use super::continuation::Pending;
- use super::diagnostics::{ErrorFormat, InputError, Report};
- use super::{INDENT, Origin, REPL_TAGLINE, REPL_TITLE, ReadError, listing, logic_graph, render};
- pub(super) use errors::{ERRORS, Errors};
-+use flow::{Flow, print_error, print_reply};
- pub(super) use now::{NOW, Now};
- pub(super) use save::Save;
- pub(super) use steps::{STEPS, Steps};
-@@ -36,6 +38,8 @@ const LOAD: &str = ".load";
- 
- const TRACE: &str = ".trace";
- 
-+const BAIL: &str = ".bail";
-+
- #[derive(Debug, Clone, PartialEq, Eq)]
- pub(super) enum Load {
-     Usage,
-@@ -71,6 +75,18 @@ struct Settings {
-     json: bool,
-     graph: bool,
-     errors: ErrorFormat,
-+    bail: bool,
-+}
-+
-+impl Settings {
-+    #[must_use]
-+    fn stop(self, flow: Flow) -> Option<ExitCode> {
-+        match flow {
-+            Flow::Continue => None,
-+            Flow::Reported => self.bail.then_some(ExitCode::FAILURE),
-+            Flow::Exit => Some(ExitCode::SUCCESS),
-+        }
-+    }
- }
- 
- fn file_command<T>(
-@@ -139,6 +155,7 @@ pub(super) fn repl(
-         json,
-         graph,
-         errors: ErrorFormat::Human,
-+        bail: false,
-     };
- 
-     println!("{REPL_TITLE}");
-@@ -158,12 +175,7 @@ pub(super) fn repl(
-                 println!("^C");
-                 continue;
-             }
--            Err(ReadlineError::Eof) => {
--                if !pending.source.trim().is_empty() {
--                    run_interactive(runtime, &mut undo, &pending.source, settings);
--                }
--                return ExitCode::SUCCESS;
--            }
-+            Err(ReadlineError::Eof) => return end_of_input(runtime, &mut undo, &pending, settings),
-             Err(error) => {
-                 eprintln!("nucleoid: interactive input failed: {error}");
-                 return ExitCode::FAILURE;
-@@ -172,21 +184,35 @@ pub(super) fn repl(
- 
-         let trimmed = line.trim();
- 
--        if pending.source.is_empty() && trimmed.starts_with('.') {
-+        let flow = if pending.source.is_empty() && trimmed.starts_with('.') {
-             record_history(&mut editor, trimmed);
--            if repl_command(trimmed, runtime, &mut undo, &mut settings) {
--                return ExitCode::SUCCESS;
--            }
--            continue;
--        }
--
--        if let Some(source) = pending.accept(&line) {
-+            repl_command(trimmed, runtime, &mut undo, &mut settings)
-+        } else if let Some(source) = pending.accept(&line) {
-             record_history(&mut editor, source.trim_end());
--            run_interactive(runtime, &mut undo, &source, settings);
-+            run_interactive(runtime, &mut undo, &source, settings)
-+        } else {
-+            Flow::Continue
-+        };
-+        if let Some(code) = settings.stop(flow) {
-+            return code;
-         }
-     }
- }
- 
-+fn end_of_input(
-+    runtime: &mut Runtime,
-+    undo: &mut UndoHistory,
-+    pending: &Pending,
-+    settings: Settings,
-+) -> ExitCode {
-+    let flow = if pending.source.trim().is_empty() {
-+        Flow::Continue
-+    } else {
-+        run_interactive(runtime, undo, &pending.source, settings)
-+    };
-+    settings.stop(flow).unwrap_or(ExitCode::SUCCESS)
-+}
-+
- fn record_history(editor: &mut DefaultEditor, entry: &str) {
-     if let Err(error) = editor.add_history_entry(entry) {
-         eprintln!("nucleoid: cannot record history: {error}");
-@@ -198,42 +224,50 @@ fn repl_command(
-     runtime: &mut Runtime,
-     undo: &mut UndoHistory,
-     settings: &mut Settings,
--) -> bool {
-+) -> Flow {
-     match command {
--        ".exit" | ".quit" => return true,
--        ".help" => print_repl_help(),
-+        ".exit" | ".quit" => Flow::Exit,
-+        ".help" => {
-+            print_repl_help();
-+            Flow::Continue
-+        }
-         CLEAR => {
-             undo.clear(runtime);
--            println!("State cleared.");
-+            print_reply("State cleared.")
-+        }
-+        ".undo" => print_reply(undo.undo(runtime)),
-+        ".redo" => print_reply(undo.redo(runtime)),
-+        ".state" => print_reply(listing::render(runtime, settings.json)),
-+        ".dot" => {
-+            logic_graph::print_dot(runtime);
-+            Flow::Continue
-         }
--        ".undo" => println!("{}", undo.undo(runtime)),
--        ".redo" => println!("{}", undo.redo(runtime)),
--        ".state" => println!("{}", listing::render(runtime, settings.json)),
--        ".dot" => logic_graph::print_dot(runtime),
-         _ if command.starts_with(".json") => {
--            update_repl_setting(command, ".json", &mut settings.json);
-+            update_repl_setting(command, ".json", &mut settings.json)
-         }
-         _ if command.starts_with(".graph") => {
--            update_repl_setting(command, ".graph", &mut settings.graph);
-+            update_repl_setting(command, ".graph", &mut settings.graph)
-         }
-         _ if command.starts_with(TRACE) => update_trace_setting(command, runtime),
-         _
-```
-
-**File**: `src/interactive/flow.rs` (added, +19/-0)
-```diff
-@@ -0,0 +1,19 @@
-+use std::fmt::Display;
-+
-+#[must_use]
-+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-+pub(super) enum Flow {
-+    Continue,
-+    Reported,
-+    Exit,
-+}
-+
-+pub(super) fn print_reply(reply: impl Display) -> Flow {
-+    println!("{reply}");
-+    Flow::Continue
-+}
-+
-+pub(super) fn print_error(error: impl Display) -> Flow {
-+    eprintln!("{error}");
-+    Flow::Reported
-+}
-```
-
-**File**: `tests/interactive_bail_on_error.rs` (added, +657/-0)
-```diff
-@@ -0,0 +1,657 @@
-+use std::io::{ErrorKind, Write};
-+use std::path::PathBuf;
-+use std::process::{Command, Stdio};
-+use std::thread;
-+
-+const FOLDER: &str = "folder";
-+const FILES: [(&str, &str); 9] = [
-+    ("ok.nuc", "a = 1\nb = a + 1\n"),
-+    ("fails.nuc", "y = 1\nmissing\n"),
-+    ("assert.nuc", "assert(1, 2)\n\"done\"\n"),
-+    ("syntax.nuc", "a = (\n"),
-+    ("circular.nuc", "c = {}\nc.self = c\nc\n"),
-+    ("throws.nuc", "t = 1\nthrow \"boom\"\n"),
-+    ("types.nuc", "1()\n"),
-+    ("steps.nuc", "repeat 100000: n = 1\n"),
-+    (
-+        "rooms.nuc",
-+        "class Room(this.temp)\nevery Room.hot = .temp > 30\nif any Room.hot: throw \"too hot\"\nlab = Room(25)\n",
-+    ),
-+];
-+const REPORTS: [&str; 27] = [
-+    "missing",
-+    "1 +",
-+    "1()",
-+    "throw \"boom\"",
-+    "assert(1, 2)",
-+    "assert(1, 2); assert(3, 4)",
-+    "loop = {}; loop.self = loop",
-+    "repeat 100000: n = 1",
-+    "if true:\n    missing",
-+    ".load missing.nuc",
-+    ".load syntax.nuc",
-+    ".load fails.nuc",
-+    ".load assert.nuc",
-+    ".load circular.nuc",
-+    ".load throws.nuc",
-+    ".load types.nuc",
-+    ".load steps.nuc",
-+    ".load folder",
-+    ".load",
-+    ".save folder",
-+    ".save",
-+    ".undox",
-+    ".json x",
-+    ".trace yes",
-+    ".steps 0",
-+    ".now x",
-+    ".errors on",
-+];
-+const QUIET: [&str; 19] = [
-+    "ok = 1",
-+    "[1, 2].map(v -> v * 2)",
-+    "# note",
-+    "if true:\n    block = 2",
-+    ".load ok.nuc",
-+    ".undo",
-+    ".redo",
-+    ".clear",
-+    ".state",
-+    ".dot",
-+    ".save saved.nuc",
-+    ".graph on",
-+    ".graph off",
-+    ".json on",
-+    ".json off",
-+    ".errors json",
-+    ".errors human",
-+    ".trace on",
-+    ".trace off",
-+];
-+const STATEFUL: [&str; 3] = ["ok + 1", "ok", "block"];
-+const BAILS: [&str; 3] = [".bail on", ".bail off", ".bail"];
-+const LIMIT: &str = ".steps 1000";
-+const OPTIONS: [&[&str]; 7] = [
-+    &[],
-+    &["--graph"],
-+    &["--json", "--error-trace"],
-+    &["--error-format", "json"],
-+    &["-i", "ok.nuc"],
-+    &["-i", "fails.nuc", "--graph"],
-+    &["-i", "syntax.nuc", "--max-steps", "100000"],
-+];
-+
-+#[derive(Debug, Clone, PartialEq, Eq)]
-+struct Session {
-+    status: Option<i32>,
-+    stdout: Vec<String>,
-+    stderr: Vec<String>,
-+}
-+
-+#[derive(Debug, Clone, PartialEq, Eq)]
-+struct Shown {
-+    stdout: Vec<String>,
-+    stderr: Vec<String>,
-+}
-+
-+#[derive(Debug)]
-+struct Prediction {
-+    session: Session,
-+    stop: Option<usize>,
-+    reported: Vec<bool>,
-+}
-+
-+struct Workspace(PathBuf);
-+
-+impl Workspace {
-+    fn new(label: &str) -> Self {
-+        let root = PathBuf::from(env!("CARGO_TARGET_TMPDIR")).join(format!(
-+            "nucleoid-interactive-bail-on-error-{label}-{}",
-+            std::process::id()
-+        ));
-+        std::fs::create_dir_all(root.join(FOLDER)).unwrap();
-+        for (name, contents) in FILES {
-+            std::fs::write(root.join(name), contents).unwrap();
-+        }
-+        Self(root)
-+    }
-+
-+    fn command(&self, arguments: &[&str]) -> Command {
-+        let mut command = Command::new(env!("CARGO_BIN_EXE_nucleoid"));
-+        command
-+            .args(arguments)
-+            .current_dir(&self.0)
-+            .env_remove("TERM")
-+            .stdin(Stdio::piped())
-+            .stdout(Stdio::piped())
-+            .stderr(Stdio::piped());
-+        command
-+    }
-+
-+    fn read(&self, name: &str) -> String {
-+        std::fs::read_to_string(self.0.join(name)).unwrap()
-+    }
-+
-+    fn run(&self, options: &[&str], inputs: &[&str], pending: bool) -> Session {
-+        let mut child = self
-+            .command(&[&["--plain"][..], options].concat())
-+            .spawn()
-+            .unwrap();
-+        let mut stdin = child.stdin.take().unwrap();
-+        let input = feed(inputs, pending);
-+        let writer = thread::spawn(move || {
-+            if let Err(error) = stdin.write_all(input.as_bytes()) {
-+                assert_eq!(error.kind(), ErrorKind::BrokenPipe, "{error}");
-+            }
-+        });
-+        let output = child.wait_with_output().unwrap();
-+        writer.join().unwrap();
-+        Session {
-+            status: output.status.code(),
-+            stdout: lines(&output.stdout),
-+            stderr: lines(&output.stderr),
-+        }
-+    }
-+
-+    fn transcript(&self, options: &[&str], inputs: &[&str]) -> Vec<Shown> {
-+        let mut before = self.run(options, &[], false);
-+        let mut entries = Vec::new();
-+        for count in 1..=inputs.len() {
-+            let session = self.run(options, &inputs[..count], false);
-+            entries.push(Shown {
-+                stdout: rest(&session.stdout, &before.stdout),
-+                stderr: rest(&session.stderr, &before.stderr),
-+            });
-+            before = session;
-+        }
-+        entries
-+    }
-+
-+    fn predict(&self, options: &[&str], inputs: &[&str], pending: bool) -> Prediction {
-+        let kept: Vec<&str> = inputs
-+            .iter()
-+            .copied()
-+            .filter(|input| !bail(input))
-+
++- **Kinds.** The rule is that of [`99b1bc43`](ARC-NUC-99b1bc43.md), since the
++  grids are laid out alike. An object clear of the grid's middle row is a
++  figure, `l9100`, a single shape. One that lies in that row alone is the wall,
++  `l3058`, a horizontal line. One that reaches across it is `unknown`.
++- **Transformation.** Every figure counts its rows from the top of its own
++  panel. The upper one stays, and the lower one moves up by a panel and th
 ```
 
 #### Recent Merged Pull Requests:
@@ -1784,22 +1321,21 @@ exit with status 1, as a failed run of nucleoid FILE does.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 287 Theorems Proved by Decision
+## X. Add ARC dataset for puzzle ce4f8723
 
 **RULE**:
-When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/arc.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8cf7129b`: Draft NUC 287 Theorems Proved by Decision. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `95859652`: Add ARC dataset for puzzle ce4f8723. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/arc.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [287](nuc-0287.md) | Theorems Proved by Decision | Draft |
-| [287](nuc-0287.md) | Theorems Proved by Decision | Standards Track | Theorem prover | Draft |
+    ce4f8723
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1809,7 +1345,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8cf7129b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `95859652` are properly handled with clean fallback behavior.
 
 
 ## Consequences

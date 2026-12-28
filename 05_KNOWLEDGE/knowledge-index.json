@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-28T20:45:25.558Z",
+  "last_updated": "2026-12-28T21:01:30.647Z",
   "total_verified_learnings": 9434,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42074,
+  "total_items": 42079,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "a2224bce91a7cfe4b735558bed4ebb151bd723a3af780894294504523a1eba3e",
+      "content_hash": "fb64423324951b366070c1326453e1adfbd09a37a483e86b3ffb491a8c5223ee",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T20:45:25.558Z"
+      "persisted_at": "2026-12-28T21:01:30.647Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -239908,8 +239908,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "10644a93",
-      "content_hash": "7ba8c54fe16cae91a5b691496ee15914cfddf65fbfe8b5e038cbbfef033250b1",
+      "source_version": "95859652",
+      "content_hash": "f93640fbf3926dec09d071c8915134f8e4cb8d3a9ecfbf33193a76ecce922599",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -241037,6 +241037,11 @@
           "number": 16312,
           "title": "Update README to clarify human mortality statement",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16319,
+          "title": "Add ARC dataset for puzzle ce4f8723",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241044,7 +241049,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T20:03:10.063Z",
+      "verified_at": "2026-12-28T21:01:15.831Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241098,10 +241103,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "10644a93",
-      "content_hash": "fc45e3ec60dea715123085a4012cab378aebf7afaf2ade68db1d3ab9c8441a33",
+      "source_version": "95859652",
+      "content_hash": "cfcbc58d11cc69b14acae43b2fa1082ff2b2492f0655ccce936d6c005908c439",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T20:03:12.154Z"
+      "persisted_at": "2026-12-28T21:01:18.410Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -242817,9 +242822,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "2361f0dfe65b8c224f384ca51de6a6a1ab4789c3379521a5cdb3b4f2de2f3e4f",
+      "content_hash": "a90824eaebb15e63bc9d39b5d17b5c2c580f068a4e5846ceca9f3f4f44a59667",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T13:36:58.221Z"
+      "persisted_at": "2026-12-28T21:01:27.792Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -243409,10 +243414,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "10644a93",
-      "content_hash": "7f2ae8628cc89cdf68b8e766ea404c5bcbe4e215e65927e0da0c64e93c6ed9fe",
+      "source_version": "95859652",
+      "content_hash": "0bff622917403ade00ccac5f605e60a7456aa74df5d5b5226ebb25a7a61420c9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T20:03:11.306Z"
+      "persisted_at": "2026-12-28T21:01:17.499Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -243434,9 +243439,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "7d12e39249e96e27c8e229248b46bc18ecdc601244b92cee6b811f4f8008dc55",
+      "content_hash": "e3297054afc34d26865356ca3bb0dbf8571e3f768ec64f0337c59d57c2fefa44",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T13:36:57.500Z"
+      "persisted_at": "2026-12-28T21:01:26.922Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -262000,8 +262005,8 @@
       "slug": "kuddev-pebrel",
       "platform": "github",
       "source_url": "https://github.com/Kuddev/pebrel",
-      "source_version": "e361c0fc",
-      "content_hash": "221fc14f18818d5554657fd800dde7536a00c8c17d2eb0778bd6742c99044aba",
+      "source_version": "29104fd8",
+      "content_hash": "3720beb74f997d77aa743bfcc05151521a46dfdf7c2ab539eeed8b07fe00bd25",
       "dossier_path": "07_PROJECT_LEARNING/kuddev-pebrel-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kuddev-pebrel-learnings.md",
       "promoted_rules": [
@@ -262094,6 +262099,11 @@
           "number": 15968,
           "title": "two-line AI session rows with icons and hover resume/fork",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16318,
+          "title": "preserve normal Linux hangup during preview drain and check slave size",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -262101,7 +262111,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T22:45:04.576Z",
+      "verified_at": "2026-12-28T21:01:00.895Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -262129,10 +262139,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kuddev-pebrel-architecture-intelligence-kuddev-pebrel-core-invariants.md",
       "title": "Architecture Intelligence: Kuddev/pebrel Core Invariants",
       "repository": "Kuddev/pebrel",
-      "source_version": "e361c0fc",
-      "content_hash": "57601968aeee299b5355db3df2a67b1add99e9d4b17609b1e18028088df4aeb5",
+      "source_version": "29104fd8",
+      "content_hash": "3c6530c98d83eadb9b331e94750fdb2c567e5d7ba77cf3a4c654b4310a364cb6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T22:45:05.768Z"
+      "persisted_at": "2026-12-28T21:01:02.503Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kuddev-pebrel": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kuddev-pebrel",
@@ -262141,10 +262151,10 @@
       "relative_path": "08_VERIFICATION/kuddev-pebrel-verification-protocol-empirical-defect-shield-for-kuddev-pebrel.md",
       "title": "Verification Protocol: Empirical Defect Shield for Kuddev/pebrel",
       "repository": "Kuddev/pebrel",
-      "source_version": "e361c0fc",
-      "content_hash": "70b6808a3ef0f3429a9c682641f57210e8bcdaddaf57b8c66bc92e3c6e68689a",
+      "source_version": "29104fd8",
+      "content_hash": "9a54207f2e5dd725e7b92e90cea7c54f9c8ff35efb0e6eded1656c0423539130",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T22:45:06.149Z"
+      "persisted_at": "2026-12-28T21:01:03.073Z"
     },
     "domain_intelligence-architecture-intelligence-kuddev-pebrel-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-kuddev-pebrel-learnings-core-invariants",
@@ -262154,9 +262164,9 @@
       "title": "Architecture Intelligence: kuddev-pebrel-learnings Core Invariants",
       "repository": "kuddev-pebrel-learnings",
       "source_version": "HEAD",
-      "content_hash": "1abd6b475444a9398e8793f1728b790d0c4518fd6409e015c7b2876e3aca1f2c",
+      "content_hash": "7bc47b5438384c0a25ec4868d8ea308ef8ab77dcd469e8c5348923c8cb5f67e1",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T22:45:18.320Z"
+      "persisted_at": "2026-12-28T21:01:23.438Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kuddev-pebrel-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kuddev-pebrel-learnings",
@@ -262166,9 +262176,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kuddev-pebrel-learnings",
       "repository": "kuddev-pebrel-learnings",
       "source_version": "HEAD",
-      "content_hash": "68e156487ce1343a69de61f473b00a18c3ee2c3b4aa70fee7b71e4987187fdbd",
+      "content_hash": "6a8c90ae60ede16fe1ea51446d60fd2b30b3c842d827ea09e70dc33f16e8f727",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T22:45:18.641Z"
+      "persisted_at": "2026-12-28T21:01:23.890Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-3-image-klein-comfy-le": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-3-image-klein-comfy-le",
@@ -377071,10 +377081,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "10644a93",
-      "content_hash": "2aec8987efbac7d2c14e9520064878dfaa91a579c7bc569e005db9dc82af60d8",
+      "source_version": "95859652",
+      "content_hash": "d921c3d8254f330ff8671c1e053c757cf9320d9ec7b95858867c6b8566d84b1c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T20:03:11.794Z"
+      "persisted_at": "2026-12-28T21:01:17.972Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -547585,9 +547595,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "1f0144247d12235bfcf7a8b3132954e5de5429b8c1337d944d893b5975434d9a",
+      "content_hash": "b75dac47fd408ec37664a34b5119d6c794b66f5576ced32fd66a8f04ff9a22ca",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T13:36:57.877Z"
+      "persisted_at": "2026-12-28T21:01:27.384Z"
     },
     "learn-github-zseven-w-op-studio": {
       "learning_id": "learn-github-zseven-w-op-studio",
@@ -571306,9 +571316,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "e0f44f396065273bd03bc6ed486310a7ed9aca357a31d793ae888241b4532a5e",
+      "content_hash": "482ebf6a9637d371c71932338454705d1028ed4f77454f9cb892e696996d0690",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T20:45:25.226Z"
+      "persisted_at": "2026-12-28T21:01:30.191Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -585693,13 +585703,13 @@
       "item_id": "candidate_directive-panels-show-and-drag-the-layer-panel-s-scrollbars",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-XWQF-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-IL7D-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
       "title": "panels): show and drag the layer panel's scrollbars",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "6a4203fb62f3c5b72192116207fd80c6bd63a2b3813e9398de2f35b5eed97775",
+      "content_hash": "5d2de14565f7dd7bc1a72fcbf03f86cb61bea9783cb68873e25960677b3c29ed",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T20:45:24.856Z"
+      "persisted_at": "2026-12-28T21:01:29.690Z"
     },
     "rule-16117": {
       "learning_id": "rule-16117",
@@ -593165,6 +593175,70 @@
       "content_hash": "8a82556c2074b0edc317e26cddbafea98ce142fcc74a45738edc8887760fb1a3",
       "domain_letter": "H",
       "persisted_at": "2026-12-28T20:45:20.393Z"
+    },
+    "rule-16318": {
+      "learning_id": "rule-16318",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16318,
+      "title": "preserve normal Linux hangup during preview drain and check slave size",
+      "source_url": "https://github.com/Kuddev/pebrel",
+      "source_version": "29104fd8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T21:01:00.895Z"
+    },
+    "candidate_directive-preserve-normal-linux-hangup-during-preview-drain-and-check-slave-size": {
+      "item_id": "candidate_directive-preserve-normal-linux-hangup-during-preview-drain-and-check-slave-size",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HZTS-preserve-normal-linux-hangup-during-preview-drain-and-check-slave-size.md",
+      "title": "preserve normal Linux hangup during preview drain and check slave size",
+      "repository": "Kuddev/pebrel",
+      "source_version": "29104fd8",
+      "content_hash": "795abb39d655c71e2ab74af4307f0a5f94ef3d962bb76a685bcce854542b9388",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-28T21:01:01.985Z"
+    },
+    "rule-16319": {
+      "learning_id": "rule-16319",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16319,
+      "title": "Add ARC dataset for puzzle ce4f8723",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "95859652",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T21:01:15.831Z"
+    },
+    "candidate_directive-add-arc-dataset-for-puzzle-ce4f8723": {
+      "item_id": "candidate_directive-add-arc-dataset-for-puzzle-ce4f8723",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IIPD-add-arc-dataset-for-puzzle-ce4f8723.md",
+      "title": "Add ARC dataset for puzzle ce4f8723",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "505d09aef11aa313b4b3b7f659703d1b603d4cfc2c9ad00b33907175f2afeabb",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T21:01:26.450Z"
+    },
+    "candidate_directive-pty-preserve-normal-linux-hangup-during-preview-drain-and-check-slave-size": {
+      "item_id": "candidate_directive-pty-preserve-normal-linux-hangup-during-preview-drain-and-check-slave-size",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IFZ7-pty-preserve-normal-linux-hangup-during-preview-drain-and-check-slave-size.md",
+      "title": "pty): preserve normal Linux hangup during preview drain and check slave size",
+      "repository": "kuddev-pebrel-learnings",
+      "source_version": "HEAD",
+      "content_hash": "58ea27188401e459056507a06ffc8700ac026764d545ed778a81ab53f848fdf0",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-28T21:01:22.916Z"
     }
   },
   "ai-builder-brain": {

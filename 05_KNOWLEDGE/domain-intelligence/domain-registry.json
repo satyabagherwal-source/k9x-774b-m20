@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T20:45:25.226Z",
+  "last_updated": "2026-12-28T21:01:30.191Z",
   "total_records": 4947,
   "domains": {
     "A": {
@@ -18710,8 +18710,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "7f2ae8628cc89cdf68b8e766ea404c5bcbe4e215e65927e0da0c64e93c6ed9fe",
-      "created_at": "2026-12-28T20:03:11.306Z"
+      "content_hash": "0bff622917403ade00ccac5f605e60a7456aa74df5d5b5226ebb25a7a61420c9",
+      "created_at": "2026-12-28T21:01:17.499Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18770,8 +18770,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "7d12e39249e96e27c8e229248b46bc18ecdc601244b92cee6b811f4f8008dc55",
-      "created_at": "2026-12-28T13:36:57.500Z"
+      "content_hash": "e3297054afc34d26865356ca3bb0dbf8571e3f768ec64f0337c59d57c2fefa44",
+      "created_at": "2026-12-28T21:01:26.922Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -22386,8 +22386,8 @@
       "title": "Architecture Intelligence: Kuddev/pebrel Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kuddev-pebrel-architecture-intelligence-kuddev-pebrel-core-invariants.md",
       "repository": "Kuddev/pebrel",
-      "content_hash": "57601968aeee299b5355db3df2a67b1add99e9d4b17609b1e18028088df4aeb5",
-      "created_at": "2026-12-25T22:45:05.768Z"
+      "content_hash": "3c6530c98d83eadb9b331e94750fdb2c567e5d7ba77cf3a4c654b4310a364cb6",
+      "created_at": "2026-12-28T21:01:02.503Z"
     },
     "domain_intelligence-architecture-intelligence-kuddev-pebrel-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kuddev-pebrel-learnings-core-invariants",
@@ -22395,8 +22395,8 @@
       "title": "Architecture Intelligence: kuddev-pebrel-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kuddev-pebrel-learnings-architecture-intelligence-kuddev-pebrel-learnings-core-i.md",
       "repository": "kuddev-pebrel-learnings",
-      "content_hash": "1abd6b475444a9398e8793f1728b790d0c4518fd6409e015c7b2876e3aca1f2c",
-      "created_at": "2026-12-25T22:45:18.320Z"
+      "content_hash": "7bc47b5438384c0a25ec4868d8ea308ef8ab77dcd469e8c5348923c8cb5f67e1",
+      "created_at": "2026-12-28T21:01:23.438Z"
     },
     "DOM-D-F3C53CD9": {
       "record_id": "DOM-D-F3C53CD9",
@@ -86043,8 +86043,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "e0f44f396065273bd03bc6ed486310a7ed9aca357a31d793ae888241b4532a5e",
-      "created_at": "2026-12-28T20:45:25.226Z"
+      "content_hash": "482ebf6a9637d371c71932338454705d1028ed4f77454f9cb892e696996d0690",
+      "created_at": "2026-12-28T21:01:30.191Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",
