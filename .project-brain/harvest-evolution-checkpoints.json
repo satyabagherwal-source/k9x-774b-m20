@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T05:22:26.353Z",
+  "last_updated": "2026-12-28T05:37:05.388Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-28T03:42:13.321Z",
@@ -18,7 +18,7 @@
       "staged_for_review": 1
     },
     "yyjeqhc-webcodex-learnings.md": {
-      "processed_at": "2026-12-19T09:37:56.556Z",
+      "processed_at": "2026-12-28T05:36:59.883Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2873,7 +2873,7 @@
       "staged_for_review": 0
     },
     "hf-openbmb-minicpm-v-4.7-35b-a3b-gguf-learnings.md": {
-      "processed_at": "2026-12-25T05:17:07.621Z",
+      "processed_at": "2026-12-28T05:37:02.064Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4873,7 +4873,7 @@
       "staged_for_review": 1
     },
     "parthjadhav-app-store-screenshots-learnings.md": {
-      "processed_at": "2026-12-25T05:30:13.492Z",
+      "processed_at": "2026-12-28T05:37:03.184Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5413,7 +5413,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 14298,
+  "total_dossiers_evaluated": 14301,
   "total_canonical_promoted": 1248,
-  "total_staged_for_review": 10544
+  "total_staged_for_review": 10546
 }

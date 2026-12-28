@@ -1655,8 +1655,8 @@
     "sourceUrl": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
     "sourceVersion": "hf-openbmb-minicpm-v-4.7-35b-a3b-gguf",
     "license": "Open-Source",
-    "contentHash": "a1ec5a45bcae8f0bf2924c8a24bd7ec0a6f9dabd1a15fdf08ee175a3a0f4a74e",
-    "lastHarvestedAt": "2026-12-25T05:16:47.674Z",
+    "contentHash": "aa539662af20d6e948c7b63f67b11729a7513d335799b477a11948451691caf9",
+    "lastHarvestedAt": "2026-12-28T05:36:28.293Z",
     "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf"
   },
   "hf-nvidia-qwen3.8-flash-next-fp4-local": {
@@ -2803,10 +2803,10 @@
     "repository": "karmada-io/karmada",
     "platform": "github",
     "sourceUrl": "https://github.com/karmada-io/karmada",
-    "sourceVersion": "d09920d3",
+    "sourceVersion": "38710e8d",
     "license": "Apache-2.0",
-    "contentHash": "b51a96f623b168332f4359a9b26d82d953d777944def8bdee9c2a4aea85072e1",
-    "lastHarvestedAt": "2026-12-26T20:08:54.591Z",
+    "contentHash": "f5095398df8a472846d328656dd45f2392e7e50972e705ee13b736fe2e2c91eb",
+    "lastHarvestedAt": "2026-12-28T05:36:54.503Z",
     "learningId": "learn-github-karmada-io-karmada"
   },
   "milvus-io-bootcamp": {
@@ -3453,10 +3453,10 @@
     "repository": "projectdiscovery/nuclei",
     "platform": "github",
     "sourceUrl": "https://github.com/projectdiscovery/nuclei",
-    "sourceVersion": "f55d458b",
+    "sourceVersion": "807004d3",
     "license": "MIT",
-    "contentHash": "0ee9c8a3512ec2f5d55247443d6d4d8e7774bde636e1bc097dcf3dcd186593f8",
-    "lastHarvestedAt": "2026-12-27T21:39:55.478Z",
+    "contentHash": "1c48b17fbcce0bd30b5450da68b73b694ccc089d99923fd08740c3b11b30fd20",
+    "lastHarvestedAt": "2026-12-28T05:36:54.283Z",
     "learningId": "learn-github-projectdiscovery-nuclei"
   },
   "okteto-okteto": {
@@ -7963,10 +7963,10 @@
     "repository": "ParthJadhav/app-store-screenshots",
     "platform": "github",
     "sourceUrl": "https://github.com/ParthJadhav/app-store-screenshots",
-    "sourceVersion": "4214aa67",
+    "sourceVersion": "fb99fbe0",
     "license": "MIT",
-    "contentHash": "78eb62219a17c537f8834592a9cde851a929faf836f6d89b0cabc7f5bb1dc46c",
-    "lastHarvestedAt": "2026-12-25T05:30:05.362Z",
+    "contentHash": "1a703c8a26676aa79f3d7818504c85f6af569e689505ca3083d2ecf2f9bf7cd1",
+    "lastHarvestedAt": "2026-12-28T05:36:50.679Z",
     "learningId": "learn-github-parthjadhav-app-store-screenshots"
   },
   "juanpe-about-swiftui": {
@@ -12303,10 +12303,10 @@
     "repository": "yyjeqhc/webcodex",
     "platform": "github",
     "sourceUrl": "https://github.com/yyjeqhc/webcodex",
-    "sourceVersion": "f202bc7f",
+    "sourceVersion": "e881bd2b",
     "license": "Apache-2.0",
-    "contentHash": "5044d8bb31f006632b3cf6662fbde883477a79870c68aab76c4aa4952344ea72",
-    "lastHarvestedAt": "2026-12-19T09:36:38.496Z",
+    "contentHash": "6d2372cbbc0c72e24848f27c81de95c8d73e3a288a9a6724a320c4e98145d682",
+    "lastHarvestedAt": "2026-12-28T05:36:44.404Z",
     "learningId": "learn-github-yyjeqhc-webcodex"
   },
   "hf-minimaxai-minimax-h3-image": {

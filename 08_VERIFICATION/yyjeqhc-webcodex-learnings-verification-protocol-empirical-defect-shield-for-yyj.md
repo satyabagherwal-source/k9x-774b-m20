@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T09:37:57.038Z",
+  "timestamp": "2026-12-28T05:37:00.498Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-yyjeqhc-webcodex-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [yyjeqhc-webcodex-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T09:37:57.038Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-28T05:37:00.498Z`  
 > **Learning ID**: `LEARN-EVO-yyjeqhc-webcodex-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/yyjeqhc-webcodex-learnings.md`  
 > **Source**: github ([https://github.com/yyjeqhc/webcodex](https://github.com/yyjeqhc/webcodex))  
-> **Source Version**: `f202bc7f`  
+> **Source Version**: `e881bd2b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T09:36:36.247Z  
+> **Timestamp**: 2026-12-28T05:36:42.294Z  
 > **Learning ID**: `learn-github-yyjeqhc-webcodex`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yyjeqhc-webcodex-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yyjeqhc/webcodex](https://github.com/yyjeqhc/webcodex))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T09:36:30.272Z  
+> **Harvest Timestamp**: 2026-12-28T05:36:42.288Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -51,15 +51,15 @@ PROVENANCE_END -->
 - **Repository / Resource**: `yyjeqhc/webcodex`
 - **Description**: Give cloud AI agents a real development environment on your own machines.
 - **Primary Language / Ecosystem**: Rust
-- **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 2654 stars
+- **Discovered Manifests / Configurations**: Cargo.toml, README.md
+- **Stars / Engagement**: 2688 stars
 
 ---
 
 ## 2. Multi-Dimensional 8-Axis Investigation & Real Code Patches
 
 ### D1: Architecture & Structural Boundaries
-- Entry configurations inspected via direct stream: Cargo.toml, README.md, Dockerfile.
+- Entry configurations inspected via direct stream: Cargo.toml, README.md.
 - Evaluated system abstractions and modular contracts.
 
 ### Core Architecture Module: `apps/desktop/src-tauri/src/desktop_shell/lifecycle.rs`
@@ -2223,869 +2223,451 @@ impl DesktopCore {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f202bc7f` (2026-12-18)
-**Commit Message**: Stabilize Desktop UI, ACP startup and project port tests after v0.5.2 readiness failures (#1511)
+### Incident Patch 1: `e881bd2b` (2026-12-28)
+**Commit Message**: fix(tunnel): recover standalone legacy macOS owner safely (#1520)
 
-**File**: `apps/desktop/src/App.test.tsx` (modified, +48/-23)
+**File**: `crates/webcodex-environment/src/tunnel_process.rs` (modified, +23/-0)
 ```diff
-@@ -226,11 +226,28 @@ function renderApp() {
- }
- 
- describe("semantic Desktop UI", () => {
--  async function changeServerConnection() {
--  fireEvent.click(screen.getByRole("button", { name: "设置" }));
--  fireEvent.click(screen.getByRole("tab", { name: "Runtime 与服务" }));
--  fireEvent.click(screen.getByRole("button", { name: "更改 Server 连接" }));
--}
-+  // Avoid computing accessible names for every button in the application
-+  // on each step of a multi-page flow. Check the matched control itself.
-+  function labeledButton(label: string, name: string | RegExp = label) {
-+    const button = screen.getByText(label, { selector: "button, button *" }).closest("button");
-+    expect(button).toHaveRole("button");
-+    expect(button).toHaveAccessibleName(name);
-+    expect(button).toBeVisible();
-+    return button!;
-+  }
-+
-+  function navigate(name: string) {
-+    fireEvent.click(within(screen.getByRole("navigation")).getByRole("button", { name }));
-+  }
-+
-+  function changeServerConnection() {
-+    navigate("设置");
-+    fireEvent.click(screen.getByRole("tab", { name: "Runtime 与服务" }));
-+    const advanced = screen.getByText("更改 Server 连接").closest("details")!;
-+    fireEvent.click(within(advanced).getByText("高级", { selector: "summary" }));
-+    fireEvent.click(labeledButton("更改 Server 连接"));
-+  }
-+
- async function advancedFreshSetup() {
-   await screen.findByRole("button", {name: "开始使用"});
-   fireEvent.click(screen.getByRole("button", {name: "设置"}));
-@@ -314,19 +331,25 @@ beforeEach(() => {
-     expect(api.resumeSavedConnections).not.toHaveBeenCalled();
-   });
- 
--  it("opens the relevant activity tab from home and projects without changing normal navigation", async () => {
-+  it("opens service events from home", async () => {
-     api.getState.mockResolvedValue(readyState);
-     renderApp();
-     fireEvent.click(await screen.findByRole("button", {name: /服务事件/}));
-     expect(screen.getByRole("tab", {name: "服务事件", selected: true})).toBeVisible();
--    fireEvent.click(screen.getByRole("button", {name: "项目"}));
-+  });
-+
-+  it("opens project sessions without changing the default Activity tab", async () => {
-+    api.getState.mockResolvedValue(readyState);
-+    renderApp();
-+    await screen.findByRole("heading", { level: 1, name: "概览" });
-+    navigate("项目");
-     fireEvent.click(await screen.findByRole("button", {name: "repo · 工作会话"}));
-     expect(screen.getByRole("button", {name: /项目.*repo/})).toBeVisible();
--    fireEvent.click(screen.getByRole("button", {name: "项目"}));
--    fireEvent.click(screen.getByRole("button", {name: "工作会话"}));
-+    navigate("项目");
-+    fireEvent.click(labeledButton("工作会话"));
-     expect(screen.getByRole("tab", {name: "工作会话", selected: true})).toBeVisible();
--    fireEvent.click(screen.getByRole("button", {name: "首页"}));
--    fireEvent.click(screen.getByRole("button", {name: "活动"}));
-+    navigate("首页");
-+    navigate("活动");
-     expect(screen.getByRole("tab", {name: "工具调用", selected: true})).toBeVisible();
-   });
- 
-@@ -355,7 +378,7 @@ beforeEach(() => {
-     api.getState.mockResolvedValue(projectlessReadyState);
-     renderApp();
-     await screen.findByRole("heading", { level: 1, name: "概览" });
--    await changeServerConnection();
-+    changeServerConnection();
-     fireEvent.click(await screen.findByRole("button", { name: /使用这台电脑/ }));
-     fireEvent.click(screen.getByRole("button", {name: "检查并继续"}));
-     fireEvent.click(await screen.findByRole("button", {name: "确认保存并切换服务"}));
-@@ -749,14 +772,14 @@ beforeEach(() => {
- 
-     renderApp();
-     await screen.findByRole("heading", { level: 1, name: "概览" });
--    await changeServerConnection();
--    fireEvent.click(screen.getByRole("button", { name: /连接其他电脑/ }));
-+    changeServerConnection();
-+    fireEvent.click(labeledButton("连接其他电脑", /连接其他电脑/));
-     expect(screen.getByText("将复用现有连接")).toBeInTheDocument();
-     expect(screen.queryByLabelText("一次性配对码")).not.toBeInTheDocument();
- 
-     fireEvent.click(screen.getByText("高级"));
--    expect(screen.getByRole("button", { name: "选择文件夹" })).toBeEnabled();
--    fireEvent.click(screen.getByRole("button", { name: "连接电脑" }));
-+    expect(labeledButton("选择文件夹")).toBeEnabled();
-+    fireEvent.click(labeledButton("连接电脑"));
-     await waitFor(() => expect(api.configureEnvironment).toHaveBeenCalledWith(expect.objectContaining({
-       mode: "join", serverUrl, projectPath: null, runner: true, pairingCode: null,
-     })));
-@@ -777,10 +800,10 @@ beforeEach(() => {
- 
-     renderApp();
-     await screen.findByRole("heading", { level: 1, name: "概览" });
--    await changeServerConnection();
--    fireEvent.click(screen.getByRole("button", { name: /使用这台电脑/ }));
-+    changeServerConnection();
-+    fireEvent.click(labeledButton("使用这台电脑", /使用这台电脑/));
-     expect(screen.queryByRole("checkbox", { name: "配置完成后连接 ChatGPT" })).not.toBeInTheDocument();
--    fireEvent.click(screen.getByRole("button", { name: "开始配置" }));
-+    fireEvent.click(labeledButton("开始配置"));
- 
-     await waitFor(() => expect(api.configureEnvironment).toHaveBee
-```
-
-**File**: `apps/desktop/src/features/RuntimeShell.test.tsx` (modified, +14/-4)
-```diff
-@@ -538,10 +538,16 @@ describe("Diagnostics are explicit and secret-free", () => {
-   });
- });
- 
--it("keeps the seven localized navigation labels and task-based Settings categories", async () => {
-+it("keeps the seven localized navigation labels and console shortcut", () => {
-   localStorage.setItem("webcodex.desktop.locale", "zh-CN");
--  render(wrap(<><Sidebar navigation="settings" setNavigation={vi.fn()} state={state} /><SettingsPanel state={state} onState={vi.fn()} onChangeSetup={vi.fn()} /></>));
-+  render(wrap(<Sidebar navigation="settings" setNavigation={vi.fn()} state={state} />));
-   for (const label of ["首页", "项目", "活动", "连接", "扩展", "设置"]) expect(screen.getByRole("button", { name: label })).toBeInTheDocument();
-+  expect(screen.getByRole("button", { name: "运行控制台" })).toHaveAttribute("aria-keyshortcuts", "Control+7 Meta+7");
-+});
-+
-+it("opens localized diagnostics and Runtime settings from the general category", async () => {
-+  localStorage.setItem("webcodex.desktop.locale", "zh-CN");
-+  render(wrap(<SettingsPanel state={state} onState={vi.fn()} onChangeSetup={vi.fn()} />));
-   expect(screen.getByRole("heading", { name: "Desktop 设置" })).toBeInTheDocument();
-   expect(await screen.findByRole("checkbox", { name: "登录时启动 WebCodex" })).toBeInTheDocument();
-   for (const label of ["文件访问与权限", "故障排查", "Runtime 与服务", "网络", "关于与更新"]) {
-@@ -556,7 +562,6 @@ it("keeps the seven localized navigation labels and task-based Settings categori
-   expect(diagnosticsPanel).not.toHaveAttribute("role", "region");
-   expect(screen.queryByRole("checkbox", { name: "登录时启动 WebCodex" })).not.toBeInTheDocument();
-   expect(await screen.findByRole("combobox", { name: "工具请求追踪" })).toBeInTheDocument();
--  expect(screen.getByRole("button", { name: "运行控制台" })).toHaveAttribute("aria-keyshortcuts", "Control+7 Meta+7");
-   expect(screen.getByRole("button", { name: "复制诊断报告" })).toBeInTheDocument();
- 
-   const runtimeTab = screen.getByRole("tab", { name: "Runtime 与服务" });
-@@ -589,13 +594,18 @@ it("preserves network and tracing drafts while categories change without applyin
-   expect(api.switchRuntime).not.toHaveBeenCalled();
- });
- 
--it("opens requested recovery categories and supports keyboard category navigation", async () => {
-+it("opens requested recovery categories when initialSection changes", async () => {
-   const view = render(wrap(<SettingsPanel state={state} onState={vi.fn()} initialSection="diagnostics" />));
-   expect(screen.getByRole("tab", { name: "Troubleshooting" })).toHaveAttribute("aria-selected", "true");
-   await screen.findByRole("combobox", { name: "Tool request tracing" });
-   view.rerender(wrap(<SettingsPanel state={state} onState={vi.fn()} initialSection="runtime" />));
-   const runtimeTab = screen.getByRole("tab", { name: "Runtime & services" });
-   expect(runtimeTab).toHaveAttribute("aria-selected", "true");
-+});
-+
-+it("supports keyboard navigation between Settings categories", async () => {
-+  render(wrap(<SettingsPanel state={state} onState={vi.fn()} initialSection="runtime" />));
-+  const runtimeTab = screen.getByRole("tab", { name: "Runtime & services" });
-   fireEvent.keyDown(runtimeTab, { key: "ArrowDown" });
-   const configurationTab = screen.getByRole("tab", { name: "Configuration & data" });
-   expect(configurationTab).toHaveFocus();
-```
-
-**File**: `crates/webcodex-runner/src/webcodex_runner/coding_agent/tests/diagnostics.rs` (modified, +6/-14)
-```diff
-@@ -145,7 +145,7 @@ fn process_exit_requires_pre_cleanup_exit_evidence() {
- #[cfg(unix)]
- fn diagnostic_agent(temp: &TempDir, stage: &str, fault: &str) -> (String, Vec<String>) {
-     let path = temp.path().join("diagnostic-acp.py");
--    let script = r#"#!/usr/bin/env python3
-+    let script = r#"
- import json, os, sys
- stage, fault = sys.argv[1:3]
- secret = 'synthetic-secret-/private/operator/auth-session'
-@@ -180,11 +180,7 @@ for line in sys.stdin:
-  elif method == 'session/prompt': send({'jsonrpc':'2.0','id':rid,'result':{'stopReason':'end_turn'}})
- "#;
-     fs::write(&path, script).unwrap();
--    fs::set_permissions(&path, fs::Permissions::from_mode(0o755)).unwrap();
--    (
--        path.to_string_lossy().into_owned(),
--        vec![stage.into(), fault.into()],
--    )
-+    python_agent(&path, &[stage, fault])
- }
- 
- #[test]
-@@ -300,7 +296,7 @@ fn explicit_path_mapping_restores_an_interpreter_outside_default_search_paths()
-         .run("inherited", || {
-             let temp = crate::tests::executable_tempdir();
-             let runtime = PathBuf::from(std::env::var_os("ACP_TEST_RUNTIME_PATH").unwrap());
--            let (exe, args) = fake_agent(&temp, "end");
-+            let path = temp.path().join("path-lookup.py");
-             // A unique interpreter name prevents system Node from masking this
-             // /usr/bin/env lookup regression on CI hosts.
-             let interpreter = format!("wc-acp-node-{}", Uuid::new_v4().simple());
-@@ -309,15 +305,11 @@ fn explicit_path_mapping_restores_an_interpreter_outside_default_search_paths()
-                 .find(|path| path.is_file())
-                 .expect("existing ACP fixtures require Python");
-             std::os::unix::fs::symlink(python, runtime.join(&interpreter)).unwrap();
--            let script = fs::read_to_string(&exe).unwrap().replacen(
--                "#!/usr/bin/env python3",
--                &format!("#!/usr/bin/env {interpreter}"),
--                1,
--            );
--            fs::write(&exe, script).unwrap();
-+            fs::write(&path, format!("#!/usr/bin/env {interpreter}\n{FAKE_ACP}")).unwrap();
-+            fs::set_permissions(&path, fs::Permissions::from_mode(0o755)).unwrap();
-             let projects = project_fixture(&temp);
-             let root = temp.path().join("repo");
--            let mut cfg = fake_config(exe, args);
-+            let mut cfg = fake_config(path.to_string_lossy().into_owned(), vec!["end".into()]);
-             let manager =
-                 CodingAgentManager::with_store(&cfg, temp.path().join("unmapped-store")).unwrap();
-             let run = "wc_agent_run_unmappedruntime01";
-```
-
-**File**: `crates/webcodex-runner/src/webcodex_runner/coding_agent/tests/mod.rs` (modified, +35/-10)
-```diff
-@@ -75,10 +75,44 @@ fn fake_config(executable: String, args: Vec<String>) -> AcpConfig {
+@@ -52,3 +52,26 @@ pub fn unix_owner_absent(pid: u32, started: Option<u64>) -> bool {
+         false
      }
  }
- 
-+#[cfg(unix)]
-+fn python_agent(path: &std::path::Path, params: &[&str]) -> (String, Vec<String>) {
-+    // Resolve the interpreter before the run deadline starts. On macOS the
-+    // system python3 can be a developer-tools shim. The provider also runs
-+    // with a cleared environment, so don't rely on its PATH or site packages.
-+    static PYTHON: std::sync::OnceLock<String> = std::sync::OnceLock::new();
-+    let python = PYTHON.get_or_init(|| {
-+        let output = Command::new("python3")
-+            .args([
-+                "-IS",
-+                "-c",
-+                "import json, subprocess, sys; print(sys.executable)",
-+            ])
-+            .stdin(Stdio::null())
-+            .output()
-+            .expect("fake ACP provider requires python3");
-+        assert!(
-+            output.status.success(),
-+            "python3 fixture initialization failed"
-+        );
-+        let executable = String::from_utf8(output.stdout).unwrap().trim().to_owned();
-+        assert!(std::path::Path::new(&executable).is_absolute());
-+        executable
-+    });
-+    let mut args = vec!["-IS".to_string(), path.to_string_lossy().into_owned()];
-+    args.extend(params.iter().map(|s| s.to_string()));
-+    (python.clone(), args)
-+}
 +
- #[cfg(unix)]
- fn fake_agent(temp: &TempDir, scenario: &str) -> (String, Vec<String>) {
-     let path = temp.path().join("fake-acp.py");
--    let script = r#"#!/usr/bin/env python3
-+    fs::write(&path, FAKE_ACP).unwrap();
-+    python_agent(&path, &[scenario])
-+}
-+
-+#[cfg(unix)]
-+const FAKE_ACP: &str = r#"
- import json,os,sys,time,subprocess
- scenario=sys.argv[1]
- config_values={'one':'a','two':'a','three':'a','four':'a','mode':'agent','model':'default-model','reasoning_effort':'medium','feature_flag':False}
-@@ -189,15 +223,6 @@ for line in sys.stdin:
-    stop={'end':'end_turn','spawn_descendant':'end_turn','cancelled':'cancelled','max_tokens':'max_tokens','max_turn_requests':'max_turn_requests','refusal':'refusal','unknown':'future_reason'}.get(scenario,'end_turn')
-    send({'jsonrpc':'2.0','id':rid,'result':{'stopReason':stop}})
- "#;
--    fs::write(&path, script).unwrap();
--    let mut perms = fs::metadata(&path).unwrap().permissions();
--    perms.set_mode(0o755);
--    fs::set_permissions(&path, perms).unwrap();
--    (
--        path.to_string_lossy().to_string(),
--        vec![scenario.to_string()],
--    )
--}
- 
- #[cfg(unix)]
- fn project_fixture(temp: &TempDir) -> PathBuf {
-```
-
-**File**: `crates/webcodex-runner/src/webcodex_runner/coding_agent/tests/protocol.rs` (modified, +4/-3)
-```diff
-@@ -587,16 +587,17 @@ fn forced_config_is_reasserted_after_caller_side_effects() {
- fn global_forced_config_is_multi_provider_admission_policy() {
-     let temp = crate::tests::executable_tempdir();
-     let (exe, args) = fake_agent(&temp, "forced_configs");
--    let mut cfg = fake_config(exe.clone(), args);
-+    let mut cfg = fake_config(exe, args);
-+    let (limited_exe, limited_args) = fake_agent(&temp, "end");
-     cfg.forced_config.insert(
-         "model".to_string(),
-         CodingAgentConfigValue::String("policy-model".to_string()),
-     );
-     cfg.agents.push(AcpAgentConfig {
-         id: "limited".to_string(),
-         name: "Limited".to_string(),
--        executable: exe,
--        args: vec!["end".to_string()],
-+        executable: limited_exe,
-+        args: limited_args,
-         env_from_env: BTreeMap::new(),
-         allowed_config_options: vec!["mode".to_string()],
-     });
-```
-
-**File**: `src/project_entry_setup.rs` (modified, +17/-4)
-```diff
-@@ -189,6 +189,17 @@ struct ProjectRegistration {
- }
- 
- pub(crate) fn setup(options: &ProjectCommandOptions) -> Result<SetupReport, ProductError> {
-+    setup_with_port_probe(options, project_port_available)
-+}
-+
-+pub(super) fn project_port_available(port: u16) -> bool {
-+    TcpListener::bind(("127.0.0.1", port)).is_ok()
-+}
-+
-+pub(super) fn setup_with_port_probe(
-+    options: &ProjectCommandOptions,
-+    port_available: impl FnMut(u16) -> bool,
-+) -> Result<SetupReport, ProductError> {
-     let (mut expected, paths) = ProjectConfig::resolve(options)?;
-     // Establish the private-state boundary before reading or creating any
-     // project/share state. On Windows this replaces inherited broad DACLs with
-@@ -202,7 +213,7 @@ pub(crate) fn setup(options: &ProjectCommandOptions) -> Result<SetupReport, Prod
-             existing
-         }
-         None => {
--            expected.port = select_available_project_port(expected.port)?;
-+            expected.port = select_available_project_port(expected.port, port_available)?;
-             expected
-         }
-     };
-@@ -327,14 +338,16 @@ pub(crate) fn setup(options: &ProjectCommandOptions) -> Result<SetupReport, Prod
-     })
- }
- 
--fn select_available_project_port(primary: u16) -> Result<u16, ProductError> {
-+fn select_available_project_port(
-+    primary: u16,
-+    mut port_available: impl FnMut(u16) -> bool,
-+) -> Result<u16, ProductError> {
-     let primary_offset = u32::from(primary.saturating_sub(PROJECT_PORT_BASE));
-     for attempt in 0..PROJECT_PORT_PROBE_LIMIT {
-         let offset = (primary_offset + (attempt as u32).saturating_mul(PROJECT_PORT_PROBE_STEP))
-             % PROJECT_PORT_COUNT;
-         let port = PROJECT_PORT_BASE + offset as u16;
--        if let Ok(listener) = TcpListener::bind(("127.0.0.1", port)) {
--            drop(listener);
-+        if port_available(port) {
-             return Ok(port);
-         }
-     }
-```
-
-**File**: `src/project_entry_tests.rs` (modified, +28/-14)
-```diff
-@@ -471,22 +471,33 @@ fn setup_client_ids_include_project_grant_identity() {
-     );
- }
- 
-+#[test]
-+fn setup_probe_rejects_an_occupied_loopback_port() {
-+    let occupied = std::net::TcpListener::bind(("127.0.0.1", 0)).unwrap();
-+    assert!(!setup_service::project_port_available(
-+        occupied.local_addr().unwrap().port()
-+    ));
-+}
-+
- #[test]
- fn setup_selects_stable_fallback_port_and_persists_it() {
-     let (_temp, root, state) = repo("port-collision");
-     let options = options(root, state.clone());
-     let (expected, _) = ProjectConfig::resolve(&options).unwrap();
--    let occupied = std::net::TcpListener::bind(("127.0.0.1", expected.port)).unwrap();
--
--    setup(&options).unwrap();
-+    // Both the primary and the first fallback can be occupied on a shared host.
-+    let candidate = |attempt: u32| {
-+        20_000 + ((u32::from(expected.port - 20_000) + attempt * 7_919) % 20_000) as u16
-+    };
-+    let mut probes = Vec::new();
-+    setup_service::setup_with_port_probe(&options, |port| {
-+        probes.push(port);
-+        port == candidate(2)
-+    })
-+    .unwrap();
-+    assert_eq!(probes, [expected.port, candidate(1), candidate(2)]);
-     let persisted: ProjectConfig =
-         toml::from_str(&fs::read_to_string(state.join("project.toml")).unwrap()).unwrap();
--    assert_ne!(persisted.port, expected.port);
--    assert_eq!(
--        persisted.port,
--        20_000 + ((u32::from(expected.port - 20_000) + 7_919) % 20_000) as u16
--    );
--    drop(occupied);
-+    assert_eq!(persisted.port, candidate(2));
- 
-     let second = setup(&options).unwrap();
-     assert_eq!(second.status, "already_configured");
-@@ -496,20 +507,23 @@ fn setup_selects_stable_fallback_port_and_persists_it() {
- }
- 
- #[test]
--fn setup_does_not_replace_persisted_port_when_temporarily_occupied() {
-+fn setup_does_not_probe_or_replace_a_persisted_port() {
-     let (_temp, root, state) = repo("stable-port");
-     let options = options(root, state.clone());
-     setup(&options).unwrap();
-     let config_path = state.join("project.toml");
-     let before = fs::read(&config_path).unwrap();
-     let config: ProjectConfig = toml::from_str(std::str::from_utf8(&before).unwrap()).unwrap();
--    let occupied = std::net::TcpListener::bind(("127.0.0.1", config.port)).unwrap();
--
--    let report = setup(&options).unwrap();
-+    let report = setup_service::setup_with_port_probe(&options, |port| {
-+        panic!(
-+            "persisted port {} must not be probed again (got {port})",
-+            config.port
++/// A boot session is shared by every process on this host until reboot.
++#[cfg(target_os = "macos")]
++pub fn macos_boot_session() -> Option<uuid::Uuid> {
++    let mut bytes = [0u8; 37];
++    let mut len = bytes.len();
++    // SAFETY: read-only query with a bounded output buffer and its exact size.
++    let rc = unsafe {
++        libc::sysctlbyname(
++            c"kern.bootsessionuuid".as_ptr(),
++            bytes.as_mut_ptr().cast(),
++            &mut len,
++            std::ptr::null_mut(),
++            0,
 +        )
-+    })
-+    .unwrap();
- 
-     assert_eq!(report.status, "already_configured");
-     assert_eq!(fs::read(config_path).unwrap(), before);
--    drop(occupied);
- }
- 
- #[test]
-```
-
----
-
-### Incident Patch 2: `a61a509a` (2026-12-18)
-**Commit Message**: fix(mcp): mirror JSON for Claude Custom Connector requests (#1509)
-
-**File**: `docs/MCP.md` (modified, +1/-1)
-```diff
-@@ -599,7 +599,7 @@ For standard-client command failures (`isError=true`, `tool_failure=false`, and
- 
- Ordinary clients retain standard MCP `isError` behavior. For requests whose `_meta["io.modelcontextprotocol/clientInfo"].name` is exactly `openai-mcp` (any version), the MCP adapter applies an **OpenAI structured-failure compatibility projection**: WebCodex-owned canonical `ToolResult` failures use `isError=false`, while `structuredContent.success=false` remains authoritative and the complete output/error is preserved. The current OpenAI Host promotes `isError=true` to an exception without exposing `structuredContent`; this projection preserves machine-actionable failure and recovery data and can be removed when that Host behavior changes. JSON-RPC/protocol errors remain errors, and upstream third-party MCP/Plugin passthrough results retain provider semantics.
- 
--Gemini may expose only the text of a tool result to the model. On the Adaptive surface, a `tools/call` request with the HTTP header `User-Agent: Google` receives the complete `structuredContent` JSON in `content[0].text` for ordinary WebCodex tools. The adapter checks the current request, including calls without `_meta`. This header selects only the text format. ChatGPT, other clients and requests without a User-Agent receive the usual concise text by default.
-+Gemini and Claude Custom Connectors may expose only the text of a tool result to the model. On the Adaptive surface, a `tools/call` request with a single `User-Agent` header matching `Google` or `Claude-User` receives the complete `structuredContent` JSON in `content[0].text` for ordinary WebCodex tools. The adapter checks the current request, including calls without `_meta`. This header selects only the text format. ChatGPT, other clients and requests without a User-Agent receive the usual concise text by default.
- 
- Leave `WEBCODEX_MCP_TEXT_JSON_COMPAT` unset or set it to `false` for automatic selection. Set it to `true` to force the JSON text copy for ordinary tool results across clients, for example when serving a Claude Custom Connector that hides structured results. Native images, resource links, App-specific content and third-party passthrough use their own framing.
- 
-```
-
-**File**: `docs/MCP.zh-CN.md` (modified, +1/-1)
-```diff
-@@ -492,7 +492,7 @@ schema 详略，`WEBCODEX_MCP_APPS_ENABLED` 独立控制 App 准入，两者都
- 
- 普通 client 保持标准 MCP `isError` 语义。对于 `_meta["io.modelcontextprotocol/clientInfo"].name` 精确等于 `openai-mcp`（不限版本）的请求，MCP adapter 会对 WebCodex-owned canonical `ToolResult` failure 应用 **OpenAI structured-failure compatibility projection**：presentation 使用 `isError=false`，但 `structuredContent.success=false` 仍是业务结果的 authoritative truth，完整 output/error 也继续保留。当前 OpenAI Host 会把 `isError=true` 提升成异常而不暴露 `structuredContent`；该兼容层用于保留 machine-actionable failure/recovery data，Host 行为修复后即可移除。JSON-RPC/protocol error 仍然是真错误，第三方 MCP/Plugin passthrough result 也继续保留 provider 自己的语义。
- 
--Gemini 可能只向模型展示工具结果中的文本。在默认 Adaptive surface 上，当次 `tools/call` 请求的 HTTP 头为 `User-Agent: Google` 时，普通 WebCodex 工具会将完整的 `structuredContent` JSON 同时写入 `content[0].text`。即使请求没有 `_meta`，适配器也能按当次请求选择格式。该请求头仅用于文本呈现。ChatGPT、其他客户端及未发送 User-Agent 的请求默认收到简短文本。
-+Gemini 和 Claude Custom Connector 可能只向模型展示工具结果中的文本。在默认 Adaptive surface 上，当次 `tools/call` 请求的唯一 `User-Agent` 请求头的值为 `Google` 或 `Claude-User` 时，普通 WebCodex 工具会将完整的 `structuredContent` JSON 同时写入 `content[0].text`。即使请求没有 `_meta`，适配器也能按当次请求选择格式。该请求头仅用于文本呈现。ChatGPT、其他客户端及未发送 User-Agent 的请求默认收到简短文本。
- 
- 将 `WEBCODEX_MCP_TEXT_JSON_COMPAT` 留空（未设置）或设为 `false` 即可启用自动选择。设为 `true` 会强制为所有客户端的普通工具结果附加 JSON 文本副本，适用于隐藏结构化结果的 Claude Custom Connector 等场景。原生图片、资源链接、App 专用内容和第三方透传使用各自的封装。
- 
-```
-
-**File**: `src/mcp/request_policy.rs` (modified, +5/-2)
-```diff
-@@ -28,11 +28,14 @@ pub(super) fn resolve_surface(headers: &HeaderMap) -> Result<McpSurface, &'stati
-     }
- }
- 
--/// Gemini's observed User-Agent selects a text copy for this request only.
-+/// Observed Gemini and Claude connector User-Agents select a text copy for this request only.
- pub(super) fn text_json_compat(headers: &HeaderMap, surface: McpSurface, force_json: bool) -> bool {
-     force_json
-         || (surface == McpSurface::Adaptive
--            && matches!(singleton(headers, "user-agent"), Ok(Some("Google"))))
-+            && matches!(
-+                singleton(headers, "user-agent"),
-+                Ok(Some("Google" | "Claude-User"))
-+            ))
- }
- 
- pub(super) fn resolve_default_project(
-```
-
-**File**: `src/mcp_tests/request_policy.rs` (modified, +7/-3)
-```diff
-@@ -16,12 +16,16 @@ fn deployment() -> McpHostRuntimePolicy {
- }
- 
- #[test]
--fn json_text_auto_selection_requires_the_single_gemini_user_agent() {
-+fn json_text_auto_selection_requires_a_single_known_user_agent() {
-     use crate::mcp::request_policy::{text_json_compat, McpSurface};
- 
--    for (values, gemini) in [
-+    for (values, expected) in [
-         (vec![], false),
-         (vec!["Google"], true),
-+        (vec!["Claude-User"], true),
-+        (vec!["Claude-User/1.0"], false),
-+        (vec!["ClaudeBot"], false),
-+        (vec!["Claude-User", "Google"], false),
-         (vec!["Googlebot"], false),
-         (vec!["Google/1.0"], false),
-         (vec!["google"], false),
-@@ -34,7 +38,7 @@ fn json_text_auto_selection_requires_the_single_gemini_user_agent() {
-         }
-         assert_eq!(
-             text_json_compat(&headers, McpSurface::Adaptive, false),
--            gemini
-+            expected
-         );
-         assert!(text_json_compat(&headers, McpSurface::Adaptive, true));
-         assert!(!text_json_compat(&headers, McpSurface::Cli, false));
-```
-
-**File**: `src/mcp_tests/structured_failure/client_contract.rs` (modified, +7/-2)
-```diff
-@@ -146,14 +146,18 @@ async fn http_json_text_compat_is_selected_per_call_after_initialize() {
-             for ua in [
-                 Some("openai-mcp/1.0.0"),
-                 Some("Google"),
-+                Some("Claude-User"),
-                 None,
-                 Some("other-client"),
-                 Some("Google"),
-             ] {
-                 let (status, body) =
-                     http_request(&service, "tools/call", params.clone(), ua, false).await;
-                 assert_eq!(status, StatusCode::OK, "{body}");
--                assert_success_text(&body["result"], force_json || ua == Some("Google"));
-+                assert_success_text(
-+                    &body["result"],
-+                    force_json || matches!(ua, Some("Google" | "Claude-User")),
-+                );
-                 crate::tool_runtime::startup_brief::validate_schema_instance_for_test(
-                     &body["result"]["structuredContent"],
-                     &crate::tool_runtime::registry::output_schema_for_tool(tool),
-@@ -169,6 +173,7 @@ async fn http_json_text_compat_is_selected_per_call_after_initialize() {
-         let mut expected = None;
-         for (ua, openai_meta) in [
-             ("Google", false),
-+            ("Claude-User", false),
-             ("openai-mcp/1.0.0", true),
-             ("openai-mcp/1.0.0", false),
-         ] {
-@@ -186,7 +191,7 @@ async fn http_json_text_compat_is_selected_per_call_after_initialize() {
-             let result = &body["result"];
-             let structured = &result["structuredContent"];
-             let text = result["content"][0]["text"].as_str().unwrap();
--            if force_json || ua == "Google" {
-+            if force_json || matches!(ua, "Google" | "Claude-User") {
-                 assert_eq!(serde_json::from_str::<Value>(text).unwrap(), *structured);
-             } else {
-                 assert_eq!(text, structured["error"].as_str().unwrap());
-```
-
----
-
-### Incident Patch 3: `2dd6bad4` (2026-12-18)
-**Commit Message**: fix(windows): guard Desktop replacement and reconcile Runtime startup (#1510)
-
-**File**: `crates/webcodex-environment/src/service/windows_user.ps1` (modified, +6/-2)
-```diff
-@@ -303,13 +303,17 @@ public static class WebCodexTaskProcessWait {
-                 throw 'task exited during start'
-             }
-             if ($observed.State -eq 4) {
--                $process = Read-ActionProcess $observed
-+                # A CIM query can fail while the hosted worker is appearing.
-+                # Re-observe the same accepted instance within the original
-+                # deadline. Never repeat Run or accept Scheduler state alone.
-+                try { $process = Read-ActionProcess $observed }
-+                catch [Microsoft.Management.Infrastructure.CimException] { $process = $null }
-                 if ($null -ne $process) {
-                     if ($process.instance_guid -cne $instanceGuid) { throw 'task process changed during start' }
-                     return $observed
-                 }
-             }
--            if ($observed.State -notin @(2,3,4) -or [DateTime]::UtcNow -ge $deadline) { throw 'start outcome unknown' }
-+            if ($observed.State -notin @(0,2,3,4) -or [DateTime]::UtcNow -ge $deadline) { throw 'start outcome unknown' }
-             Start-Sleep -Milliseconds 100
-         }
-     }
-```
-
-**File**: `crates/webcodex-environment/src/service/windows_user_lifecycle_tests.ps1` (modified, +16/-1)
-```diff
-@@ -34,6 +34,7 @@ function Reset-Fixture {
-     $script:replaceDuringStop=$false
-     $script:delayInstanceRetirement=$false
-     $script:failDuringStart=$false
-+    $script:unknownDuringStart=$false
-     $script:replaceDuringStart=$false
-     $script:reuseInstance=$false
-     $script:task=[pscustomobject]@{Owned=$true;Enabled=$true;State=4}
-@@ -82,6 +83,9 @@ function Read-ActionProcess($value) {
-         instance_guid=$script:currentInstance.InstanceGuid;instance=$script:currentInstance
-     }
-     if ($script:phase -eq 'starting') {
-+        if ($script:unknownDuringStart -and $script:startPolls -eq 2) {
-+            throw [Microsoft.Management.Infrastructure.CimException]::new("transient observation")
-+        }
-         $observation.process_id=202
-         $observation.action_process_id=201
-     }
-@@ -116,7 +120,9 @@ function Start-Sleep {
-         if ($script:replaceDuringStop) { $script:task.Owned=$false }
-     } elseif ($script:phase -eq 'starting') {
-         $script:startPolls+=1
--        if ($script:failDuringStart) {
-+        if ($script:unknownDuringStart -and $script:startPolls -eq 1) {
-+            $script:task.State=0
-+        } elseif ($script:failDuringStart) {
-             $script:task.State=3
-             $script:instances.Count=0
-         } else { $script:task.State=4 }
-@@ -141,6 +147,15 @@ if ($result.State -ne 4 -or $script:stopCalls -ne 1 -or $script:runCalls -ne 1 -
- Assert-HandlesClosed
- $cases+=1
- 
-+Reset-Fixture
-+$script:unknownDuringStart=$true
-+$result=Restart-OwnedTask $script:task ([DateTime]::UtcNow.AddSeconds(10))
-+if ($result.State -ne 4 -or $script:runCalls -ne 1 -or $script:startPolls -ne 3) {
-+    throw 'transient unknown status did not converge on the accepted task instance'
++    };
++    if rc != 0 || len != bytes.len() || bytes[36] != 0 {
++        return None;
++    }
++    uuid::Uuid::try_parse_ascii(&bytes[..36])
++        .ok()
++        .filter(|id| !id.is_nil())
 +}
-+Assert-HandlesClosed
-+$cases+=1
-+
- Reset-Fixture
- $script:delayInstanceRetirement=$true
- $result=Restart-OwnedTask $script:task ([DateTime]::UtcNow.AddSeconds(10))
 ```
 
-**File**: `docs/DESKTOP_DEVELOPMENT.md` (modified, +2/-0)
+**File**: `crates/webcodex-openai-tunnel/src/run_fence.rs` (modified, +9/-0)
 ```diff
-@@ -376,6 +376,8 @@ The installer is under:
- target\desktop-local-tauri\release\bundle\nsis\
- ```
- 
-+Before installing over an existing Desktop, finish active work, stop the local Runtime through its service manager and quit Desktop. The standalone Desktop installer aborts if it cannot open an existing executable for replacement. After installation, resume the saved Runtime and check that its Runner reconnects.
-+
- Use the native host that matches the package:
- 
- | Host | Package value used by smoke/release evidence |
-```
-
-**File**: `docs/DESKTOP_DEVELOPMENT.zh-CN.md` (modified, +2/-0)
-```diff
-@@ -341,6 +341,8 @@ installer 位于：
- target\desktop-local-tauri\release\bundle\nsis\
- ```
- 
-+覆盖安装前，先完成正在运行的任务，通过原有服务管理器停止本机 Runtime，再退出 Desktop。独立 Desktop 安装包无法打开待替换的可执行文件时会中止安装。安装完成后，恢复已保存的 Runtime 并检查 Runner 是否重新连接。
-+
- native host 与 smoke/release platform 对应关系：
- 
- | 主机 | platform |
-```
-
-**File**: `scripts/desktop_install_windows_smoke.ps1` (modified, +10/-0)
-```diff
-@@ -222,6 +222,16 @@ try {
-         }
+@@ -274,6 +274,15 @@ fn read(path: &Path) -> Result<Option<RunIdentity>, &'static str> {
      }
+     Ok(Some(identity))
+ }
++/// Open the current marker for host-specific metadata in the restart
++/// callback. The caller must hold the identity lock for the entire check.
++#[cfg(target_os = "macos")]
++pub fn open_active_marker(root: &Path, origin: &str, tunnel: &str) -> std::io::Result<File> {
++    private_options()
++        .write(false)
++        .open(paths(root, origin, tunnel).0)
++}
++
+ impl RunFence {
+     pub fn acquire(root: &Path, origin: &str, tunnel: &str) -> Result<Self, &'static str> {
+         let (path, mut lock) = lock(root, origin, tunnel)?;
+```
+
+**File**: `docs/CLI.md` (modified, +12/-0)
+```diff
+@@ -505,6 +505,18 @@ PID. Other managers currently fail closed when an exact PID cannot be verified.
+ restart fence or replay a write. Readiness schema v1 gains optional `state` and `diagnostic`
+ metadata; older files remain readable, with unavailable state omitted.
  
-+    # Simulate a background task holding the Desktop host without starting
-+    # a real service. The silent update must fail before replacing any file.
-+    $lockedHost = [IO.File]::Open($desktopExe, 'Open', 'Read', 'Read')
-+    try {
-+        $update = Start-Process -FilePath $Installer -ArgumentList @("/S", "/UPDATE", "/D=$installedDir") -Wait -PassThru
-+        if ($update.ExitCode -eq 0) { throw "Desktop update reported success with the host locked" }
-+    } finally {
-+        $lockedHost.Dispose()
-+    }
++### Standalone OpenAI Tunnel after a macOS upgrade
 +
-     Write-Output "Desktop install smoke passed: $installedDir"
-     Write-Output "Bundled runtime: $runtimeDir"
- } finally {
-```
-
-**File**: `scripts/desktop_windows_installer.nsh` (added, +25/-0)
-```diff
-@@ -0,0 +1,25 @@
-+; A skipped executable can leave Desktop and Runtime on different versions.
-+AllowSkipFiles off
++Retry `webcodex server tunnel --provider openai --env-file <env> --json` with the original
++Tunnel ID, local endpoint and credentials. For `tunnel_restart_uncertain`, check the optional
++`recovery_detail` and `next_action` fields.
 +
-+!macro WebCodexCheckWritable RELATIVE
-+  ${If} ${FileExists} "$INSTDIR\${RELATIVE}"
-+    ; OPEN_EXISTING, GENERIC_WRITE, no truncation. Never terminate a process
-+    ; by name: Desktop can also be the host of a managed user task.
-+    System::Call 'kernel32::CreateFileW(w "$INSTDIR\${RELATIVE}", i 0x40000000, i 7, p 0, i 3, i 0, p 0) p.r0'
-+    ${If} $0 == -1
-+      MessageBox MB_ICONSTOP "Cannot replace ${RELATIVE}. Stop the local Runtime and quit WebCodex Desktop before trying again. Check installation folder permissions if this persists." /SD IDOK
-+      SetErrorLevel 1
-+      Abort
-+    ${EndIf}
-+    System::Call 'kernel32::CloseHandle(p r0)'
-+  ${EndIf}
-+!macroend
++- `tunnel_owner_active` means ownership may still be held. Stop only a confirmed Tunnel through its normal lifecycle.
++- `tunnel_owner_reboot_required` means the v3 marker lacks a process start time. This attempt recorded the current boot session on that marker. Wait for the PID to clear or reboot this Mac **after this observation**, then repeat the command. A different boot proves the old process exited even if the PID was reused. The same binding and valid receipts are still required.
++- `tunnel_owner_unverifiable` means boot evidence is unavailable or invalid. Wait for natural exit and retry. Never kill an unfamiliar process by PID.
 +
-+!macro NSIS_HOOK_PREINSTALL
-+  Push $0
-+  !insertmacro WebCodexCheckWritable "WebCodex.exe"
-+  !insertmacro WebCodexCheckWritable "webcodex-runtime\webcodex.exe"
-+  !insertmacro WebCodexCheckWritable "webcodex-runtime\webcodex-server.exe"
-+  !insertmacro WebCodexCheckWritable "webcodex-runtime\webcodex-runner.exe"
-+  Pop $0
-+!macroend
-```
-
-**File**: `scripts/prepare_desktop_bundle.ps1` (modified, +1/-0)
-```diff
-@@ -97,6 +97,7 @@ try {
-             windows = [ordered]@{
-                 nsis = [ordered]@{
-                     installMode = "currentUser"
-+                    installerHooks = (Join-Path $PSScriptRoot "desktop_windows_installer.nsh")
-                 }
-             }
-         }
-```
-
-**File**: `src/cloudflare_ingress.rs` (modified, +60/-11)
-```diff
-@@ -566,30 +566,64 @@ impl CloudflareControl {
-     async fn verify_owner(
-         &self,
-         profile: &CloudflareTunnelRuntimeProfile,
-+    ) -> Result<(), &'static str> {
-+        self.wait_for_owner(profile, Duration::from_secs(10)).await
-+    }
++Keep the marker, lock and receipt journal intact. Reconcile uncertain effects separately without replaying them. Standalone recovery needs no Environment or Profile.
 +
-+    async fn wait_for_owner(
-+        &self,
-+        profile: &CloudflareTunnelRuntimeProfile,
-+        budget: Duration,
-     ) -> Result<(), &'static str> {
-         let client_id = profile
-             .runner_client_id
-             .as_deref()
-             .ok_or("cloudflare_identity_repair_required")?;
--        let deadline = Instant::now() + Duration::from_secs(10);
-+        let deadline = tokio::time::Instant::now() + budget;
-         loop {
--            let runners = self.registry.list_runners_for_auth(None).await;
--            if let Some(runner) = runners.iter().find(|runner| runner.client_id == client_id) {
-+            if let Some(runner) = self
-+                .registry
-+                .get_runner_view_for_auth(client_id, None)
-+                .await
-+            {
-                 if runner.owner.as_deref() != Some(profile.owner_username.as_str()) {
-                     return Err("cloudflare_owner_repair_required");
-                 }
-                 if runner.connected {
-                     break;
-                 }
-             }
--            if Instant::now() >= deadline {
-+            if tokio::time::Instant::now() >= deadline {
-                 return Err("cloudflare_runner_unavailable");
-             }
-             tokio::time::sleep(Duration::from_millis(100)).await;
-         }
-         Ok(())
-     }
+ ### Guarded Tunnel recovery
  
-+    // Upgrade restoration starts Server before Runner. Keep one cancellable
-+    // attempt pending through that handoff, before launching any transport.
-+    async fn verify_autostart_owner(
-+        &self,
-+        profile: &CloudflareTunnelRuntimeProfile,
-+        generation: i64,
-+    ) -> Result<(), &'static str> {
-+        self.wait_for_owner(profile, START_TIMEOUT).await?;
-+        let current = self.profile(&profile.profile_id)?;
-+        if !current.autostart
-+            || current.host_mode != TunnelHostMode::Embedded
-+            || current.configuration_id != profile.configuration_id
-+            || current.revision != profile.revision
-+            || current.runtime_revision != profile.runtime_revision
-+            || current.runner_client_id != profile.runner_client_id
-+            || current.owner_username != profile.owner_username
-+            || !self.current(&profile.profile_id, &self.instance_id, generation)
-+        {
-+            return Err("cloudflare_stale_attempt");
-+        }
-+        Ok(())
-+    }
+ `webcodex environment recover-tunnel primary --environment-dir /absolute/environment --json`
+```
+
+**File**: `docs/CLI.zh-CN.md` (modified, +11/-0)
+```diff
+@@ -411,6 +411,17 @@ Linux/macOS 托管服务需要匹配服务管理器的当前 PID；暂不能验
+ `tunnel_restart_uncertain` 需要先核对历史执行效果；诊断不会重放写操作。
+ readiness v1 增加可选的 `state`、`diagnostic` 字段，旧文件仍可读取，缺失状态保持未知。
+ 
++### macOS 升级后的独立 OpenAI Tunnel 恢复
 +
-     fn stop(
-         &self,
-         id: &str,
-@@ -635,7 +669,7 @@ impl CloudflareControl {
-         self: &Arc<Self>,
-         id: &str,
-         revision: u64,
--        allow_install: bool,
-+        interactive: bool,
-         expected_generation: Option<i64>,
-         expected_configuration_id: Option<&str>,
-     ) -> Result<(), &'static str> {
-@@ -646,7 +680,14 @@ impl CloudflareControl {
-             expected_generation,
-             expected_configuration_id,
-         )?;
--        let profile = match self.profile(id) {
-+        let profile = match self.profile(id).and_then(|profile| {
-+            if profile.revision != revision
-+                || expected_configuration_id.is_some_and(|id| id != profile.configuration_id)
-+            {
-+                return Err("cloudflare_revision_conflict");
++沿用原 Tunnel ID、本地地址和凭据，运行 `webcodex server tunnel --provider openai --env-file <env> --json`。
++遇到 `tunnel_restart_uncertain` 时，查看可选的 `recovery_detail` 和 `next_action`。
++
++- `tunnel_owner_active` 表示可能仍有进程持有所有权。只通过正常流程停止已确认的 Tunnel。
++- `tunnel_owner_reboot_required` 表示 v3 marker 缺少进程启动时间，本次已在该 marker 上记录系统启动会话。等待该 PID 空出，或在**本次记录之后**重启这台 Mac，再执行原命令。即使 PID 再次被复用，启动会话变化也能证明旧进程已退出。原 binding 和收据仍须通过校验。
++- `tunnel_owner_unverifiable` 表示启动会话证据不可用或无效。等待进程自然退出后重试，不要按 PID 终止陌生进程。
++
++完整保留 marker、锁和收据日志。单独核对不确定操作的结果，切勿重放。独立恢复无需 Environment 或 Profile。
++
+ ### 单 Profile 受控恢复
+ 
+ `webcodex environment recover-tunnel primary --environment-dir /absolute/environment --json`
+```
+
+**File**: `src/project_entry_openai_tunnel.rs` (modified, +109/-1)
+```diff
+@@ -14,6 +14,8 @@ use webcodex_openai_tunnel::{
+ #[derive(Clone, Copy)]
+ pub(crate) enum OpenAiTunnelRecovery {
+     Durable,
++    // Unmanaged server tunnel can retain a boot observation for legacy v3 runs.
++    Standalone,
+     // Each share owns a fresh local credential. Preserve manual reconciliation
+     // after uncertainty rather than permanently binding this Tunnel to one share.
+     TemporaryShare,
+@@ -120,6 +122,25 @@ impl OpenAiTunnel {
+             OpenAiTunnelRecovery::Durable => client
+                 .with_restart_recovery(root, current_owner_started(), owner_absent)
+                 .map_err(tunnel_recovery_error),
++            OpenAiTunnelRecovery::Standalone => {
++                let mut detail = None;
++                client
++                    .with_restart_recovery(root, current_owner_started(), |identity| {
++                        detail = standalone_owner_blocker(root, &prerequisites.tunnel_id, identity);
++                        detail.is_none()
++                    })
++                    .map_err(|code| {
++                        let code = detail.unwrap_or(code);
++                        match owner_recovery_action(code) {
++                            Some(action) => ProductError::new(
++                                code,
++                                "Previous Tunnel owner exit is unconfirmed",
++                                Some(action),
++                            ),
++                            None => tunnel_recovery_error(code),
++                        }
++                    })
 +            }
-+            Ok(profile)
-+        }) {
-             Ok(profile) => profile,
-             Err(reason) => {
-                 let _ = self.stop(
-@@ -663,7 +704,11 @@ impl CloudflareControl {
-         let task = tokio::spawn(async move {
-             let result: Result<(), &'static str> = async {
-                 let control = weak.upgrade().ok_or("cloudflare_stopped")?;
--                control.verify_owner(&profile).await?;
-+                if interactive {
-+                    control.verify_owner(&profile).await?;
-+                } else {
-+                    control.verify_autostart_owner(&profile, generation).await?;
-+                }
-                 drop(control);
-                 let progress = |stage: &'static str| {
-                     if let Some(control) = weak.upgrade() {
-@@ -677,7 +722,7 @@ impl CloudflareControl {
-                         };
-                     }
-                 };
--                let binary = if allow_install {
-+                let binary = if interactive {
-                     prepare_cloudflared_interactive(progress).await
-                 } else {
-                     prepare_cloudflared().await
-@@ -1634,9 +1679,13 @@ impl CloudflareOwner {
-             for profile in profiles.into_iter().filter(|profile| {
-                 profile.autostart && profile.host_mode == TunnelHostMode::Embedded
-             }) {
--                let _ =
--                    self.control
--                        .start(&profile.profile_id, profile.revision, false, None, None
+         }
+     }
+ 
+@@ -346,6 +367,84 @@ fn acquire_guard(
+         .map_err(|_| tunnel_error(Error::Uncertain))
+ }
+ 
++fn standalone_owner_blocker(
++    _root: &Path,
++    _tunnel: &str,
++    identity: &webcodex_openai_tunnel::run_fence::RunIdentity,
++) -> Option<&'static str> {
++    if owner_absent(identity) {
++        return None;
++    }
++    #[cfg(target_os = "macos")]
++    if identity.owner_started.is_none() {
++        let boot = webcodex_environment::tunnel_process::macos_boot_session();
++        return match boot.and_then(|id| legacy_marker_predates_boot(_root, _tunnel, identity, id)) {
++            Some(true) => None,
++            Some(false) => Some("tunnel_owner_reboot_required"),
++            None => Some("tunnel_owner_unverifiable"),
++        };
++    }
++    Some("tunnel_owner_active")
++}
++
++/// Called under the restart lock after binding validation. A v3 run observed
++/// during another boot cannot still own a process on this host. Never infer
++/// this from a free lock, file dates or the current occupant of the PID.
++/// The create-only attribute follows the marker into its archive. Its digest
++/// binds the boot UUID to the exact run and detects damaged or stale evidence.
++#[cfg(target_os = "macos")]
++fn legacy_marker_predates_boot(
++    root: &Path,
++    tunnel: &str,
++    identity: &webcodex_openai_tunnel::run_fence::RunIdentity,
++    boot: uuid::Uuid,
++) -> Option<bool> {
++    use sha2::{Digest, Sha256};
++    use std::os::fd::AsRawFd;
++    if identity.version != 3
++        || identity.owner_started.is_some()
++        || !(1..=i32::MAX as u32).contains(&identity.owner_pid)
++        || boot.is_nil()
++    {
++        return None;
++    }
++    let file =
++        webcodex_openai_tunnel::run_fence::open_active_marker(root, OPENAI_CONTROL_PLANE, tunnel)
++            .ok()?;
++    let fd = file.as_raw_fd();
++    let key = c"org.webcodex.tunnel.boot.v1".as_ptr();
++    let run = serde_json::to_vec(identity).ok()?;
++    let digest = |id: &[u8]| Sha256::new().chain_update(&run).chain_update(id).finalize();
++    let mut saved = [0u8; 16 + 32];
++    // SAFETY: the descriptor stays open, the name is NUL-terminated and both
++    // xattr calls use exactly the size of the live buffer.
++    let n = unsafe { libc::fgetxattr(fd, key, saved.as_mut_ptr().cast(), saved.len(), 0, 0) };
++    if n == saved.len() as isize {
++        let (old, checksum) = saved.split_at(16);
++        if old == [0; 16] || digest(old).as_slice() != checksum {
++            return None;
++        }
++        return Some(old != boot.as_bytes());
++    }
++    if n != -1 || std::io::Error::last_os_error().raw_os_error() != Some(libc::ENOATTR) {
++        return None;
++    }
++    saved[..16].copy_from_slice(boot.as_bytes());
++    saved[16..].copy_from_slice(&digest(boot.as_bytes()));
++    // SAFETY: same buffer and descriptor as above. Never replace existing evidence.
++    let rc = unsafe {
++        libc::fsetxattr(
++            fd,
++            key,
++            saved.as_ptr().cast(),
++            saved.len(),
++            0,
++            libc::XATTR_CREATE,
++        )
++    };
++    (rc == 0 && file.sync_all().is_ok()).then_some(false)
++}
++
+ fn current_owner_started() -> Option<u64> {
+     #[cfg(windows)]
+     {
+@@ -435,6 +534,15 @@ fn missing_configuration() -> ProductError {
+         Some("Select a Tunnel and supply its Restricted runtime key with Tunnels Read + Use."),
+     )
+ }
++pub(super) fn owner_recovery_actio
+```
+
+**File**: `src/project_entry_openai_tunnel_tests.rs` (modified, +118/-27)
+```diff
+@@ -1,12 +1,14 @@
+ use super::*;
+ 
++const FIXTURE_TUNNEL: &str = "tunnel_0123456789abcdef0123456789abcdef";
++
+ fn prepared_client(
+     root: &Path,
+     credential: &str,
+     recovery: OpenAiTunnelRecovery,
+ ) -> Result<(TunnelClient, webcodex_openai_tunnel::run_fence::RunFence), ProductError> {
+     let prerequisites = OpenAiTunnelPrerequisites::bound(
+-        "tunnel_0123456789abcdef0123456789abcdef".into(),
++        FIXTURE_TUNNEL.into(),
+         "fixture-control".into(),
+         ControlPlaneProxy::Direct,
+     )?;
+@@ -46,7 +48,7 @@ fn durable_binding_change_reports_exact_cause_and_preserves_history() {
+             })
+             .collect();
+         let prerequisites = OpenAiTunnelPrerequisites::bound(
+-            "tunnel_0123456789abcdef0123456789abcdef".into(),
++            FIXTURE_TUNNEL.into(),
+             "fixture-control".into(),
+             ControlPlaneProxy::Direct,
+         )
+@@ -476,29 +478,118 @@ async fn dropping_owner_retains_restart_marker() {
+ #[test]
+ fn durable_restart_archives_reused_pid_only_after_lock_release() {
+     use webcodex_openai_tunnel::run_fence::RunIdentity;
+-    let tmp = tempfile::tempdir().unwrap();
+-    let root = tmp.path().canonicalize().unwrap();
+-    let start = || prepared_client(&root, "fixture-local", OpenAiTunnelRecovery::Durable);
+-    let (client, guard) = start().unwrap();
+-    let marker = guard.path().to_owned();
+-    let read = || serde_json::from_slice::<RunIdentity>(&std::fs::read(&marker).unwrap()).unwrap();
+-    let mut prior = read();
+-    let birth = prior.owner_started.unwrap();
+-    assert_eq!(Some(birth), current_owner_started());
+-    drop(client);
+-    drop(guard);
+-    assert!(start().is_err(), "same live process still owns the marker");
+-    prior.owner_started = Some(birth - 1);
+-    let stale = serde_json::to_vec(&prior).unwrap();
+-    std::fs::write(&marker, &stale).unwrap();
+-    let (client, guard) = start().unwrap();
+-    assert_ne!(read().run_id, prior.run_id);
+-    assert_eq!(read().owner_started, Some(birth));
+-    assert_eq!(
+-        std::fs::read(marker.with_extension("active.recovered").join(prior.run_id)).unwrap(),
+-        stale
+-    );
+-    assert!(start().is_err(), "another owner cannot acquire the lock");
+-    drop(client);
+-    guard.finish().unwrap();
++    for recovery in [
++        OpenAiTunnelRecovery::Durable,
++        OpenAiTunnelRecovery::Standalone,
++    ] {
++        let tmp = tempfile::tempdir().unwrap();
++        let root = tmp.path().canonicalize().unwrap();
++        let start = || prepared_client(&root, "fixture-local", recovery);
++        let (client, guard) = start().unwrap();
++        let marker = guard.path().to_owned();
++        let read =
++            || serde_json::from_slice::<RunIdentity>(&std::fs::read(&marker).unwrap()).unwrap();
++        let mut prior = read();
++        let birth = prior.owner_started.unwrap();
++        assert_eq!(Some(birth), current_owner_started());
++        drop(client);
++        drop(guard);
++        assert!(start().is_err(), "same live process still owns the marker");
++        let standalone =
++            || prepared_client(&root, "fixture-local", OpenAiTunnelRecovery::Standalone);
++        assert_eq!(standalone().err().unwrap().code, "tunnel_owner_active");
++        prior.owner_started = Some(birth - 1);
++        let stale = serde_json::to_vec(&prior).unwrap();
++        std::fs::write(&marker, &stale).unwrap();
++        let (client, guard) = start().unwrap();
++        assert_ne!(read().run_id, prior.run_id);
++        assert_eq!(read().owner_started, Some(birth));
++        assert_eq!(
++            std::fs::read(marker.with_extension("active.recovered").join(prior.run_id)).unwrap(),
++            stale
++        );
++        assert!(start().is_err(), "another owner cannot acquire the lock");
++        drop(client);
++        guard.finish().unwrap();
++    }
++}
++
++#[cfg(target_os = "macos")]
++#[test]
++fn legacy_v3_restart_requires_exit_or_an_exact_previous_boot_observation() {
++    use sha2::{Digest, Sha256};
++    use std::fs;
++    use webcodex_openai_tunnel::run_fence::RunIdentity;
++    let boot = webcodex_environment::tunnel_process::macos_boot_session().unwrap();
++    let standalone = OpenAiTunnelRecovery::Standalone;
++    for previous_boot in [false, true] {
++        let temp = tempfile::tempdir().unwrap();
++        let root = temp.path().canonicalize().unwrap();
++        let start = || prepared_client(&root, "local", standalone);
++        let (client, guard) = start().unwrap();
++        let marker = guard.path().to_owned();
++        let lock = marker.with_extension("lock");
++        let journal = marker.with_extension("receipts");
++        let history = fs::read(&lock).unwrap();
++        assert_eq!(start().err().unwrap().code, "tunnel_owner_active");
++        drop((client, guard));
++        let mut old: RunIdentity = serde_json::from_slice(&fs::read(&marker).unwrap()).unwrap();
++        old.owner_started = None;
++        let legacy = serde_json::to_vec(&old).unwrap();
++ 
+```
+
+**File**: `src/project_entry_regular_tunnel.rs` (modified, +47/-5)
+```diff
+@@ -78,11 +78,16 @@ async fn run_regular_server_tunnel_inner(
+     };
+     let deadline = Instant::now() + REGULAR_TUNNEL_STARTUP_TIMEOUT;
+     let mcp_endpoint = mcp_url(&local_server_url);
++    let managed = std::env::var_os("WEBCODEX_TUNNEL_PROFILE_ID").is_some();
+     let Some(mut tunnel) = start_openai_tunnel_with_stop(
+         &prerequisites,
+         &mcp_endpoint,
+         &options.bootstrap_token,
+-        OpenAiTunnelRecovery::Durable,
++        if managed {
++            OpenAiTunnelRecovery::Durable
++        } else {
++            OpenAiTunnelRecovery::Standalone
++        },
+         deadline,
+         &mut stop,
+     )
+@@ -93,7 +98,6 @@ async fn run_regular_server_tunnel_inner(
+ 
+     // Managed profiles use explicit Copy ID controls; concurrent starts must not
+     // race over the user's clipboard. Keep CLI handoff for an unmanaged invocation.
+-    let managed = std::env::var("WEBCODEX_TUNNEL_PROFILE_ID").is_ok();
+     let clipboard = copy_text_to_clipboard(&prerequisites.tunnel_id, !managed).await;
+     let mut ready = machine_regular_tunnel_ready_event(clipboard);
+     let health = tunnel.health();
+@@ -254,14 +258,26 @@ fn machine_regular_tunnel_ready_event(clipboard: ClipboardCopyOutcome) -> Value
+ }
+ 
+ fn machine_regular_tunnel_failure_event(error: &ProductError) -> Value {
+-    let (failure_stage, reason_code) = tunnel_failure_evidence(&error.code);
+-    json!({
++    // Desktop v1 allowlists the original stage/reason pair. Only project
++    // static recovery guidance, never arbitrary ProductError text.
++    let action = super::openai_tunnel_service::owner_recovery_action(error.code);
++    let (failure_stage, reason_code) = tunnel_failure_evidence(if action.is_some() {
++        "tunnel_restart_uncertain"
++    } else {
++        error.code
++    });
++    let mut event = json!({
+         "event": "failure",
+         "schema_version": 1,
+         "provider": "openai",
+         "failure_stage": failure_stage,
+         "reason_code": reason_code,
+-    })
++    });
++    if let Some(action) = action {
++        event["recovery_detail"] = json!(error.code);
++        event["next_action"] = json!(action);
++    }
++    event
+ }
+ 
+ fn tunnel_failure_evidence(code: &str) -> (&'static str, &'static str) {
+@@ -501,6 +517,32 @@ mod tests {
+         assert!(!encoded.contains("Bearer"));
+     }
+ 
++    #[test]
++    fn owner_failure_keeps_v1_reason_and_only_adds_static_guidance() {
++        for code in [
++            "tunnel_owner_reboot_required",
++            "tunnel_owner_unverifiable",
++            "tunnel_owner_active",
++            "tunnel_restart_uncertain",
++        ] {
++            let event = machine_regular_tunnel_failure_event(&ProductError::new(
++                code,
++                "private",
++                Some("private"),
++            ));
++            assert_eq!(event["failure_stage"], "tunnel_recovery");
++            assert_eq!(event["reason_code"], "tunnel_restart_uncertain");
++            if code == "tunnel_restart_uncertain" {
++                assert!(event.get("recovery_detail").is_none());
++                assert!(event.get("next_action").is_none());
++            } else {
++                assert_eq!(event["recovery_detail"], code);
++                assert!(event["next_action"].is_string());
++            }
++            assert!(!event.to_string().contains("private"));
++        }
++    }
++
+     #[test]
+     fn machine_failure_preserves_exact_binding_diagnostics_without_private_context() {
+         for code in [
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1520** (2026-12-28): fix(tunnel): recover standalone legacy macOS owner safely (@yyjeqhc)
+- **PR #1517** (2026-12-27): feat(mcp): support opt-in Job terminal events (@swjnxyf)
 - **PR #1511** (2026-12-18): Stabilize Desktop UI, ACP startup and project port tests after v0.5.2 readiness failures (@yyjeqhc)
 - **PR #1510** (2026-12-18): fix(windows): guard Desktop replacement and reconcile Runtime startup (@yyjeqhc)
 - **PR #1509** (2026-12-18): fix(mcp): mirror JSON for Claude Custom Connector requests (@yyjeqhc)
 - **PR #1506** (2026-12-17): fix(mcp): accept cached ChatGPT diagnostic names before canonical admission (@qbcyt)
-- **PR #1505** (2026-12-17): fix(tunnel): distinguish reused macOS PIDs during durable tunnel recovery (@qbcyt)
-- **PR #1504** (2026-12-17): fix(cloudflare): report forwarding probe and version check failures (@swjnxyf)
 
 ---
 
@@ -3105,77 +2687,53 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Stabilize Desktop UI, ACP startup and project port tests after v0.5.2 readiness 
+## X. tunnel): recover standalone legacy macOS owner safely
 
 **RULE**:
-When implementing operations in `apps/desktop/src/App.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yyjeqhc/webcodex. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/webcodex-environment/src/tunnel_process.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yyjeqhc/webcodex. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f202bc7f`: Stabilize Desktop UI, ACP startup and project port tests after v0.5.2 readiness failures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e881bd2b`: tunnel): recover standalone legacy macOS owner safely. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src/App.test.tsx`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/webcodex-environment/src/tunnel_process.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  // Avoid computing accessible names for every button in the application
-  // on each step of a multi-page flow. Check the matched control itself.
-  function labeledButton(label: string, name: string | RegExp = label) {
-    const button = screen.getByText(label, { selector: "button, button *" }).closest("button");
-    expect(button).toHaveRole("button");
-    expect(button).toHaveAccessibleName(name);
-    expect(button).toBeVisible();
-    return button!;
-  }
 
-  function navigate(name: string) {
-    fireEvent.click(within(screen.getByRole("navigation")).getByRole("button", { name }));
-  }
-
-  function changeServerConnection() {
-    navigate("设置");
-    fireEvent.click(screen.getByRole("tab", { name: "Runtime 与服务" }));
-    const advanced = screen.getByText("更改 Server 连接").closest("details")!;
-    fireEvent.click(within(advanced).getByText("高级", { selector: "summary" }));
-    fireEvent.click(labeledButton("更改 Server 连接"));
-  }
-
-  it("opens service events from home", async () => {
-  });
-
-  it("opens project sessions without changing the default Activity tab", async () => {
-    api.getState.mockResolvedValue(readyState);
-    renderApp();
-    await screen.findByRole("heading", { level: 1, 
+/// A boot session is shared by every process on this host until reboot.
+#[cfg(target_os = "macos")]
+pub fn macos_boot_session() -> Option<uuid::Uuid> {
+    let mut bytes = [0u8; 37];
+    let mut len = bytes.len();
+    // SAFETY: read-only query with a bounded output buffer and its exact size.
+    let rc = unsafe {
+        libc::sysctlbyname(
+            c"kern.bootsessionuuid".as_ptr(),
+            bytes.as_mut_ptr().cast(),
+            &mut len,
+            std::ptr::null_mut(),
+            0,
+        )
+    };
+    if rc != 0 || len != bytes.len() || bytes[36] != 0 {
+        return None;
+    }
+    uuid::Uuid::try_parse_ascii(&bytes[..36])
+        .ok()
+        .filter(|id| !id.is_nil())
+}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  async function changeServerConnection() {
-  fireEvent.click(screen.getByRole("button", { name: "设置" }));
-  fireEvent.click(screen.getByRole("tab", { name: "Runtime 与服务" }));
-  fireEvent.click(screen.getByRole("button", { name: "更改 Server 连接" }));
-}
-  it("opens the relevant activity tab from home and projects without changing normal navigation", async () => {
-    fireEvent.click(screen.getByRole("button", {name: "项目"}));
-    fireEvent.click(screen.getByRole("button", {name: "项目"}));
-    fireEvent.click(screen.getByRole("button", {name: "工作会话"}));
-    fireEvent.click(screen.getByRole("button", {name: "首页"}));
-    fireEvent.click(screen.getByRole("button", {name: "活动"}));
-    await changeServerConnection();
-    await changeServerConnection();
-    fireEvent.click(screen.getByRole("button", { name: /连接其他电脑/ }));
-    expect(screen.getByRole("button", { name: "选择文件夹" })).toBeEnabled();
-    fireEvent.click(screen.getByRole("button", { name: "连接电脑" }));
-    await changeServerConnection();
-    fireEvent.click(screen.getByRole("button", { name: /使用这台电脑/ }));
-    fireEvent.click(screen.getByRole("button", { name: "开始配置" }));
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f202bc7f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e881bd2b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

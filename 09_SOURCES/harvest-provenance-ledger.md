@@ -22365,3 +22365,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-black-forest-labs-flux-3-image-klein-comfy` | `https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy` | `hf-black-f` | Multi-dimensional audit evidence | 2026-12-28T05:22:04.566Z |
 | `learn-github-matthart1983-netwatch` | `https://github.com/matthart1983/netwatch` | `620828c0` | Multi-dimensional audit evidence | 2026-12-28T05:22:05.707Z |
 | `learn-github-easegress-io-easegress` | `https://github.com/easegress-io/easegress` | `0404ec92` | Multi-dimensional audit evidence | 2026-12-28T05:22:13.846Z |
+| `learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf` | `https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf` | `hf-openbmb` | Multi-dimensional audit evidence | 2026-12-28T05:36:28.293Z |
+| `learn-github-yyjeqhc-webcodex` | `https://github.com/yyjeqhc/webcodex` | `e881bd2b` | Multi-dimensional audit evidence | 2026-12-28T05:36:44.404Z |
+| `learn-github-parthjadhav-app-store-screenshots` | `https://github.com/ParthJadhav/app-store-screenshots` | `fb99fbe0` | Multi-dimensional audit evidence | 2026-12-28T05:36:50.679Z |
+| `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `807004d3` | Multi-dimensional audit evidence | 2026-12-28T05:36:54.283Z |
+| `learn-github-karmada-io-karmada` | `https://github.com/karmada-io/karmada` | `38710e8d` | Multi-dimensional audit evidence | 2026-12-28T05:36:54.503Z |

@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261225-87A9",
-    "timestamp": "2026-12-25T07:02:35.745Z",
-    "repository": "infiniflow/infinity",
-    "learningId": "learn-github-infiniflow-infinity",
-    "contentHash": "40de8483102051120fddcaf6f78df14217ca9946ea46e5040addcbbdc26a672f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261225-N15Y",
-    "timestamp": "2026-12-25T07:14:07.654Z",
-    "repository": "tuist/tuist",
-    "learningId": "learn-github-tuist-tuist",
-    "contentHash": "4caaa09caf83749cf8f8c5dee6e060e7c7991607102792a86edfb4f1304089fe",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261225-N1HQ",
-    "timestamp": "2026-12-25T07:14:08.078Z",
-    "repository": "MelnixDev/seo-crawl-audit",
-    "learningId": "learn-github-melnixdev-seo-crawl-audit",
-    "contentHash": "ab0d938c774bc1ca0a47ec45b74b795a0ca4388d6b433654a7762605443ccd70",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261225-N8RS",
-    "timestamp": "2026-12-25T07:14:17.512Z",
-    "repository": "CaviraOSS/LongMemory",
-    "learningId": "learn-github-caviraoss-longmemory",
-    "contentHash": "1fc3f36ff7f0c95f212961bfebbad708ae21554f8dd0a318685a8425a43cd57a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261225-8LCM",
-    "timestamp": "2026-12-25T07:30:53.590Z",
-    "repository": "TableProApp/TablePro",
-    "learningId": "learn-github-tableproapp-tablepro",
-    "contentHash": "32e19a9eff8b971b24573f7e78000332df99200089c08e2ec3d620e3cde955e2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261225-SO8H",
     "timestamp": "2026-12-25T07:46:30.449Z",
     "repository": "erkamyaman/rust-anything",
@@ -7490,6 +7415,81 @@
     "repository": "easegress-io/easegress",
     "learningId": "learn-github-easegress-io-easegress",
     "contentHash": "84fd69527cebdad87091a52f146dd23e92c9dccd28cc13b1adbd4678f1486c65",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-H01R",
+    "timestamp": "2026-12-28T05:36:28.287Z",
+    "repository": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+    "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf",
+    "contentHash": "aa539662af20d6e948c7b63f67b11729a7513d335799b477a11948451691caf9",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-HCHA",
+    "timestamp": "2026-12-28T05:36:44.398Z",
+    "repository": "yyjeqhc/webcodex",
+    "learningId": "learn-github-yyjeqhc-webcodex",
+    "contentHash": "6d2372cbbc0c72e24848f27c81de95c8d73e3a288a9a6724a320c4e98145d682",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-HHBL",
+    "timestamp": "2026-12-28T05:36:50.673Z",
+    "repository": "ParthJadhav/app-store-screenshots",
+    "learningId": "learn-github-parthjadhav-app-store-screenshots",
+    "contentHash": "1a703c8a26676aa79f3d7818504c85f6af569e689505ca3083d2ecf2f9bf7cd1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-HK3P",
+    "timestamp": "2026-12-28T05:36:54.277Z",
+    "repository": "projectdiscovery/nuclei",
+    "learningId": "learn-github-projectdiscovery-nuclei",
+    "contentHash": "1c48b17fbcce0bd30b5450da68b73b694ccc089d99923fd08740c3b11b30fd20",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-HK9U",
+    "timestamp": "2026-12-28T05:36:54.498Z",
+    "repository": "karmada-io/karmada",
+    "learningId": "learn-github-karmada-io-karmada",
+    "contentHash": "f5095398df8a472846d328656dd45f2392e7e50972e705ee13b736fe2e2c91eb",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T05:22:25.168Z",
+  "last_updated": "2026-12-28T05:37:04.536Z",
   "total_records": 4920,
   "domains": {
     "A": {
@@ -18269,8 +18269,8 @@
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "repository": "projectdiscovery/nuclei",
-      "content_hash": "1cab2a2f8f1af9e4a8344699b0c45ed8e1ff146804e5b1a9fb1372903c484192",
-      "created_at": "2026-12-27T09:33:15.492Z"
+      "content_hash": "0b8202e4726372b6aba293ed27ed3c36f36afa3cd7d355bd58d2d2e8b54e7045",
+      "created_at": "2026-12-28T05:36:55.487Z"
     },
     "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar",
@@ -26574,8 +26574,8 @@
       "title": "Technical Construction Intelligence: yyjeqhc/webcodex Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yyjeqhc-webcodex-technical-construction-intelligence-yyjeqhc-webcodex-core-invar.md",
       "repository": "yyjeqhc/webcodex",
-      "content_hash": "ad18a00ce36673c0818452bf24489fc5cf331c31e2bd912c686f36eef27b742b",
-      "created_at": "2026-12-19T09:36:39.353Z"
+      "content_hash": "6be6cab072dec5bcb081a6119baf9e443b83d5416ec57365d4937d2bfe94d27e",
+      "created_at": "2026-12-28T05:36:45.345Z"
     },
     "domain_intelligence-technical-construction-intelligence-yyjeqhc-webcodex-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-yyjeqhc-webcodex-learnings-core-invariants",
@@ -26583,8 +26583,8 @@
       "title": "Technical Construction Intelligence: yyjeqhc-webcodex-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yyjeqhc-webcodex-learnings-technical-construction-intelligence-yyjeqhc-webcodex-.md",
       "repository": "yyjeqhc-webcodex-learnings",
-      "content_hash": "4a3217ec9025e4169fa0b3be95e4a823cfafe08cf16278473822404812d0be68",
-      "created_at": "2026-12-19T09:37:57.786Z"
+      "content_hash": "65b3e072ea4acf9c983d1afce6cc2ba4bd9f0c6c80ea5b6d82c160ca541a7d5a",
+      "created_at": "2026-12-28T05:37:01.202Z"
     },
     "domain_intelligence-technical-construction-intelligence-tursodatabase-limbo-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-limbo-learnings-core-invariant",
@@ -28027,8 +28027,8 @@
       "title": "Content & Information Intelligence: karmada-io/karmada Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-karmada-io-karmada-content-information-intelligence-karmada-io-karmada-core-inva.md",
       "repository": "karmada-io/karmada",
-      "content_hash": "8f2915bbe4ca7d6256b6db15f154a234cd55252e8a5ae923ec5975674b2fb013",
-      "created_at": "2026-12-26T20:08:55.672Z"
+      "content_hash": "d72df213fa4a697ca9e80a6c44ac4621eeca982a50f8532549afa0fec933b13b",
+      "created_at": "2026-12-28T05:36:55.658Z"
     },
     "domain_intelligence-content-information-intelligence-karmada-io-karmada-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-karmada-io-karmada-learnings-core-invariants",
@@ -36563,8 +36563,8 @@
       "title": "Research & Knowledge Intelligence: openbmb/MiniCPM-V-4.7-35B-A3B-gguf Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openbmb-minicpm-v-4-7-35b-a3b-gguf-research-knowledge-intelligence-openbmb-mi.md",
       "repository": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
-      "content_hash": "3b8a25002d6e2a2830a572d5028b6c59c78418999a5e63536aedf4f8d6501191",
-      "created_at": "2026-12-25T05:16:48.070Z"
+      "content_hash": "67b69f61b75513201e5db734d328ced7ae027d349a18a6cf896ecf0572c9185c",
+      "created_at": "2026-12-28T05:36:28.818Z"
     },
     "domain_intelligence-technical-construction-intelligence-facebook-folly-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-facebook-folly-learnings-core-invariants",
@@ -36623,8 +36623,8 @@
       "title": "Research & Knowledge Intelligence: hf-openbmb-minicpm-v-4.7-35b-a3b-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openbmb-minicpm-v-4-7-35b-a3b-gguf-learnings-research-knowledge-intelligence-.md",
       "repository": "hf-openbmb-minicpm-v-4.7-35b-a3b-gguf-learnings",
-      "content_hash": "67803a8773a1f114e89551621d44e9fe8cc1e33f0be835e46bc36114dbbb28c7",
-      "created_at": "2026-12-25T05:17:08.057Z"
+      "content_hash": "12cdb64f3d1ce59d2647ce81a1b8db7ae4f3a590cebb65506a400cdedb4c7b27",
+      "created_at": "2026-12-28T05:37:02.631Z"
     },
     "domain_intelligence-technical-construction-intelligence-paradedb-paradedb-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-paradedb-paradedb-learnings-core-invariants",
@@ -73300,8 +73300,8 @@
       "title": "Technical Construction Intelligence: ParthJadhav/app-store-screenshots Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-parthjadhav-app-store-screenshots-technical-construction-intelligence-parthjadha.md",
       "repository": "ParthJadhav/app-store-screenshots",
-      "content_hash": "fa4a8d47bd7f78ea261b5a79f0d3f3c33c085e69c2e1190a6abb648b950aa85b",
-      "created_at": "2026-12-25T05:30:06.118Z"
+      "content_hash": "e8e1f0964e6e560e32a2e1cb2700259aca3ab43c7958788c667d60806bdaa5ac",
+      "created_at": "2026-12-28T05:36:51.623Z"
     },
     "domain_intelligence-technical-construction-intelligence-parthjadhav-app-store-screenshots-learnings-": {
       "record_id": "domain_intelligence-technical-construction-intelligence-parthjadhav-app-store-screenshots-learnings-",
@@ -73309,8 +73309,8 @@
       "title": "Technical Construction Intelligence: parthjadhav-app-store-screenshots-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-parthjadhav-app-store-screenshots-learnings-technical-construction-intelligence-.md",
       "repository": "parthjadhav-app-store-screenshots-learnings",
-      "content_hash": "ec3f1eed4616d28d346c15e8891b214a70f19d87c701920c13cc39e3810e3903",
-      "created_at": "2026-12-25T05:30:14.610Z"
+      "content_hash": "6c211f58f2aa9a633c0b13c218411d5e360446bb31f4f609dae45e50c42cf717",
+      "created_at": "2026-12-28T05:37:04.536Z"
     },
     "DOM-K-5F7F04B9": {
       "record_id": "DOM-K-5F7F04B9",

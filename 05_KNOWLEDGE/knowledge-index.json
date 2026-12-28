@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-28T05:22:25.977Z",
+  "last_updated": "2026-12-28T05:37:04.973Z",
   "total_verified_learnings": 9429,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41838,
+  "total_items": 41845,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -262209,7 +262209,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
       "source_version": "hf-openbmb-minicpm-v-4.7-35b-a3b-gguf",
-      "content_hash": "a1ec5a45bcae8f0bf2924c8a24bd7ec0a6f9dabd1a15fdf08ee175a3a0f4a74e",
+      "content_hash": "aa539662af20d6e948c7b63f67b11729a7513d335799b477a11948451691caf9",
       "dossier_path": "07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-35b-a3b-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-35b-a3b-gguf-learnings.md",
       "promoted_rules": [
@@ -262249,7 +262249,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T05:16:47.269Z",
+      "verified_at": "2026-12-28T05:36:27.732Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -278906,8 +278906,8 @@
       "slug": "yyjeqhc-webcodex",
       "platform": "github",
       "source_url": "https://github.com/yyjeqhc/webcodex",
-      "source_version": "f202bc7f",
-      "content_hash": "5044d8bb31f006632b3cf6662fbde883477a79870c68aab76c4aa4952344ea72",
+      "source_version": "e881bd2b",
+      "content_hash": "6d2372cbbc0c72e24848f27c81de95c8d73e3a288a9a6724a320c4e98145d682",
       "dossier_path": "07_PROJECT_LEARNING/yyjeqhc-webcodex-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/yyjeqhc-webcodex-learnings.md",
       "promoted_rules": [
@@ -278980,6 +278980,11 @@
           "number": 14958,
           "title": "Stabilize Desktop UI, ACP startup and project port tests after v0.5.2 readiness",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16237,
+          "title": "recover standalone legacy macOS owner safely",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -278987,7 +278992,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T09:36:37.885Z",
+      "verified_at": "2026-12-28T05:36:43.813Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -279029,10 +279034,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yyjeqhc-webcodex-technical-construction-intelligence-yyjeqhc-webcodex-core-invar.md",
       "title": "Technical Construction Intelligence: yyjeqhc/webcodex Core Invariants",
       "repository": "yyjeqhc/webcodex",
-      "source_version": "f202bc7f",
-      "content_hash": "ad18a00ce36673c0818452bf24489fc5cf331c31e2bd912c686f36eef27b742b",
+      "source_version": "e881bd2b",
+      "content_hash": "6be6cab072dec5bcb081a6119baf9e443b83d5416ec57365d4937d2bfe94d27e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T09:36:39.353Z"
+      "persisted_at": "2026-12-28T05:36:45.345Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-yyjeqhc-webcodex": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-yyjeqhc-webcodex",
@@ -279041,10 +279046,10 @@
       "relative_path": "08_VERIFICATION/yyjeqhc-webcodex-verification-protocol-empirical-defect-shield-for-yyjeqhc-webco.md",
       "title": "Verification Protocol: Empirical Defect Shield for yyjeqhc/webcodex",
       "repository": "yyjeqhc/webcodex",
-      "source_version": "f202bc7f",
-      "content_hash": "877fbed5cc4445cf2f9ab5ff7502e24e00cbfa98552da26c0a860e5cadf72a40",
+      "source_version": "e881bd2b",
+      "content_hash": "0d2e4434a01f9e8e180ae6e161ba2d842c4c73aa8b0b73dd8c786e808de69ec7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T09:36:39.798Z"
+      "persisted_at": "2026-12-28T05:36:45.788Z"
     },
     "rule-8722": {
       "learning_id": "rule-8722",
@@ -279080,9 +279085,9 @@
       "title": "Technical Construction Intelligence: yyjeqhc-webcodex-learnings Core Invariants",
       "repository": "yyjeqhc-webcodex-learnings",
       "source_version": "HEAD",
-      "content_hash": "4a3217ec9025e4169fa0b3be95e4a823cfafe08cf16278473822404812d0be68",
+      "content_hash": "65b3e072ea4acf9c983d1afce6cc2ba4bd9f0c6c80ea5b6d82c160ca541a7d5a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T09:37:57.786Z"
+      "persisted_at": "2026-12-28T05:37:01.202Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-yyjeqhc-webcodex-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-yyjeqhc-webcodex-learnings",
@@ -279092,9 +279097,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for yyjeqhc-webcodex-learnings",
       "repository": "yyjeqhc-webcodex-learnings",
       "source_version": "HEAD",
-      "content_hash": "55f13f6cf83aabc813414973fcc9cb74347f485363db08801511377299828e35",
+      "content_hash": "10c23bccbf8abe597e2b0fe56dfe6fb57d118ef6ca8329dcd6c542fbacdbfa0d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T09:37:58.216Z"
+      "persisted_at": "2026-12-28T05:37:01.639Z"
     },
     "rule-8723": {
       "learning_id": "rule-8723",
@@ -288934,8 +288939,8 @@
       "slug": "karmada-io-karmada",
       "platform": "github",
       "source_url": "https://github.com/karmada-io/karmada",
-      "source_version": "d09920d3",
-      "content_hash": "b51a96f623b168332f4359a9b26d82d953d777944def8bdee9c2a4aea85072e1",
+      "source_version": "38710e8d",
+      "content_hash": "f5095398df8a472846d328656dd45f2392e7e50972e705ee13b736fe2e2c91eb",
       "dossier_path": "07_PROJECT_LEARNING/karmada-io-karmada-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/karmada-io-karmada-learnings.md",
       "promoted_rules": [
@@ -289023,6 +289028,11 @@
           "number": 15694,
           "title": "Empirical Invariant Guard in preemption.go",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 16239,
+          "title": "build(deps): bump softprops/action-gh-release from 3.0.6 to 3.1.0",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -289030,7 +289040,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-26T20:08:54.126Z",
+      "verified_at": "2026-12-28T05:36:53.716Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -289072,10 +289082,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-karmada-io-karmada-content-information-intelligence-karmada-io-karmada-core-inva.md",
       "title": "Content & Information Intelligence: karmada-io/karmada Core Invariants",
       "repository": "karmada-io/karmada",
-      "source_version": "d09920d3",
-      "content_hash": "8f2915bbe4ca7d6256b6db15f154a234cd55252e8a5ae923ec5975674b2fb013",
+      "source_version": "38710e8d",
+      "content_hash": "d72df213fa4a697ca9e80a6c44ac4621eeca982a50f8532549afa0fec933b13b",
       "domain_letter": "I",
-      "persisted_at": "2026-12-26T20:08:55.672Z"
+      "persisted_at": "2026-12-28T05:36:55.658Z"
     },
     "agent_contract-agent-contract-karmada-io-karmada-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-karmada-io-karmada-autonomous-specialist-persona",
@@ -289084,10 +289094,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/karmada-io-karmada-agent-contract-karmada-io-karmada-autonomous-specialist-perso.md",
       "title": "Agent Contract: karmada-io/karmada Autonomous Specialist Persona",
       "repository": "karmada-io/karmada",
-      "source_version": "d09920d3",
-      "content_hash": "608fb1391282726036feab7ade03893ff87369eb35b1b9244424494cc74804f7",
+      "source_version": "38710e8d",
+      "content_hash": "42f2eac499d1c738aa66a21048a37dc30539617fa2d754236f49a3d6b1df33bd",
       "domain_letter": "I",
-      "persisted_at": "2026-12-26T20:08:56.152Z"
+      "persisted_at": "2026-12-28T05:36:56.163Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-karmada-io-karmada": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-karmada-io-karmada",
@@ -289096,10 +289106,10 @@
       "relative_path": "08_VERIFICATION/karmada-io-karmada-verification-protocol-empirical-defect-shield-for-karmada-io-.md",
       "title": "Verification Protocol: Empirical Defect Shield for karmada-io/karmada",
       "repository": "karmada-io/karmada",
-      "source_version": "d09920d3",
-      "content_hash": "cad0cb464e8fd2c2d3ebdd7746c1de9e92b3d3d3139e2e5654eeb07d41eaf713",
+      "source_version": "38710e8d",
+      "content_hash": "6574a249a7665af0fea38e56784e6f80870cee2983b3455b9bd0604c31c54cea",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T20:08:56.591Z"
+      "persisted_at": "2026-12-28T05:36:56.570Z"
     },
     "rule-8831": {
       "learning_id": "rule-8831",
@@ -325789,9 +325799,9 @@
       "title": "Research & Knowledge Intelligence: openbmb/MiniCPM-V-4.7-35B-A3B-gguf Core Invariants",
       "repository": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
       "source_version": "hf-openbmb-minicpm-v-4.7-35b-a3b-gguf",
-      "content_hash": "3b8a25002d6e2a2830a572d5028b6c59c78418999a5e63536aedf4f8d6501191",
+      "content_hash": "67b69f61b75513201e5db734d328ced7ae027d349a18a6cf896ecf0572c9185c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T05:16:48.070Z"
+      "persisted_at": "2026-12-28T05:36:28.818Z"
     },
     "domain_intelligence-technical-construction-intelligence-facebook-folly-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-facebook-folly-learnings-core-invariants",
@@ -325813,9 +325823,9 @@
       "title": "Research & Knowledge Intelligence: hf-openbmb-minicpm-v-4.7-35b-a3b-gguf-learnings Core Invariants",
       "repository": "hf-openbmb-minicpm-v-4.7-35b-a3b-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "67803a8773a1f114e89551621d44e9fe8cc1e33f0be835e46bc36114dbbb28c7",
+      "content_hash": "12cdb64f3d1ce59d2647ce81a1b8db7ae4f3a590cebb65506a400cdedb4c7b27",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T05:17:08.057Z"
+      "persisted_at": "2026-12-28T05:37:02.631Z"
     },
     "domain_intelligence-technical-construction-intelligence-paradedb-paradedb-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-paradedb-paradedb-learnings-core-invariants",
@@ -507526,8 +507536,8 @@
       "slug": "parthjadhav-app-store-screenshots",
       "platform": "github",
       "source_url": "https://github.com/ParthJadhav/app-store-screenshots",
-      "source_version": "4214aa67",
-      "content_hash": "78eb62219a17c537f8834592a9cde851a929faf836f6d89b0cabc7f5bb1dc46c",
+      "source_version": "fb99fbe0",
+      "content_hash": "1a703c8a26676aa79f3d7818504c85f6af569e689505ca3083d2ecf2f9bf7cd1",
       "dossier_path": "07_PROJECT_LEARNING/parthjadhav-app-store-screenshots-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/parthjadhav-app-store-screenshots-learnings.md",
       "promoted_rules": [
@@ -507550,6 +507560,11 @@
           "number": 15868,
           "title": "the manual install so Claude Code finds the skill",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16238,
+          "title": "Reuse identical renders across languages in one export",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -507557,7 +507572,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T05:30:04.950Z",
+      "verified_at": "2026-12-28T05:36:50.100Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -507599,10 +507614,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-parthjadhav-app-store-screenshots-technical-construction-intelligence-parthjadha.md",
       "title": "Technical Construction Intelligence: ParthJadhav/app-store-screenshots Core Invariants",
       "repository": "ParthJadhav/app-store-screenshots",
-      "source_version": "4214aa67",
-      "content_hash": "fa4a8d47bd7f78ea261b5a79f0d3f3c33c085e69c2e1190a6abb648b950aa85b",
+      "source_version": "fb99fbe0",
+      "content_hash": "e8e1f0964e6e560e32a2e1cb2700259aca3ab43c7958788c667d60806bdaa5ac",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T05:30:06.118Z"
+      "persisted_at": "2026-12-28T05:36:51.623Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-parthjadhav-app-store-screensh": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-parthjadhav-app-store-screensh",
@@ -507612,9 +507627,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for parthjadhav-app-store-screenshots-learnings",
       "repository": "parthjadhav-app-store-screenshots-learnings",
       "source_version": "HEAD",
-      "content_hash": "4fc3e274671b7749e1cb73841132e0fd6651b3c57a37cc677427800483ab5492",
+      "content_hash": "ecd649c57727ff3029ca8debba16a415ff62c0be5f7a946ae25c229fc5a254b0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T05:30:14.918Z"
+      "persisted_at": "2026-12-28T05:37:04.973Z"
     },
     "rule-14010": {
       "learning_id": "rule-14010",
@@ -507662,9 +507677,9 @@
       "title": "Technical Construction Intelligence: parthjadhav-app-store-screenshots-learnings Core Invariants",
       "repository": "parthjadhav-app-store-screenshots-learnings",
       "source_version": "HEAD",
-      "content_hash": "ec3f1eed4616d28d346c15e8891b214a70f19d87c701920c13cc39e3810e3903",
+      "content_hash": "6c211f58f2aa9a633c0b13c218411d5e360446bb31f4f609dae45e50c42cf717",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T05:30:14.610Z"
+      "persisted_at": "2026-12-28T05:37:04.536Z"
     },
     "rule-14011": {
       "learning_id": "rule-14011",
@@ -589694,6 +589709,96 @@
       "content_hash": "051ff26867fe6e358814bb5fdd04353004c08bc1720748f9ed7d5f8834f805a5",
       "domain_letter": "G",
       "persisted_at": "2026-12-28T05:22:24.672Z"
+    },
+    "rule-16237": {
+      "learning_id": "rule-16237",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16237,
+      "title": "recover standalone legacy macOS owner safely",
+      "source_url": "https://github.com/yyjeqhc/webcodex",
+      "source_version": "e881bd2b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T05:36:43.813Z"
+    },
+    "candidate_directive-recover-standalone-legacy-macos-owner-safely": {
+      "item_id": "candidate_directive-recover-standalone-legacy-macos-owner-safely",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HCV2-recover-standalone-legacy-macos-owner-safely.md",
+      "title": "recover standalone legacy macOS owner safely",
+      "repository": "yyjeqhc/webcodex",
+      "source_version": "e881bd2b",
+      "content_hash": "ffe3dd1d254e2c82821ed48e8f4793dcfc37e58c505d03d2a8d804ec11413e5f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T05:36:44.896Z"
+    },
+    "rule-16238": {
+      "learning_id": "rule-16238",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16238,
+      "title": "Reuse identical renders across languages in one export",
+      "source_url": "https://github.com/ParthJadhav/app-store-screenshots",
+      "source_version": "fb99fbe0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T05:36:50.100Z"
+    },
+    "candidate_directive-reuse-identical-renders-across-languages-in-one-export": {
+      "item_id": "candidate_directive-reuse-identical-renders-across-languages-in-one-export",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HRNM-reuse-identical-renders-across-languages-in-one-export.md",
+      "title": "Reuse identical renders across languages in one export",
+      "repository": "parthjadhav-app-store-screenshots-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ad2a5dbea840ec1ed9d9e5398eb994bb245953ae8bedf1d8bc021ecc4554a8ea",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T05:37:04.067Z"
+    },
+    "rule-16239": {
+      "learning_id": "rule-16239",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16239,
+      "title": "build(deps): bump softprops/action-gh-release from 3.0.6 to 3.1.0",
+      "source_url": "https://github.com/karmada-io/karmada",
+      "source_version": "38710e8d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T05:36:53.717Z"
+    },
+    "candidate_directive-build-deps-bump-softprops-action-gh-release-from-3-0-6-to-3-1-0": {
+      "item_id": "candidate_directive-build-deps-bump-softprops-action-gh-release-from-3-0-6-to-3-1-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HKNS-build-deps-bump-softprops-action-gh-release-from-3-0-6-to-3-1-0.md",
+      "title": "build(deps): bump softprops/action-gh-release from 3.0.6 to 3.1.0",
+      "repository": "karmada-io/karmada",
+      "source_version": "38710e8d",
+      "content_hash": "a5b21cff3e3a87b1fd721020b889bea6d983ea2669cb534fedbc1f8c5b3ced0b",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-28T05:36:55.001Z"
+    },
+    "candidate_directive-tunnel-recover-standalone-legacy-macos-owner-safely": {
+      "item_id": "candidate_directive-tunnel-recover-standalone-legacy-macos-owner-safely",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HP23-tunnel-recover-standalone-legacy-macos-owner-safely.md",
+      "title": "tunnel): recover standalone legacy macOS owner safely",
+      "repository": "yyjeqhc-webcodex-learnings",
+      "source_version": "HEAD",
+      "content_hash": "658107c78355761763e2f47a46e719ee783e40751cfe5e3759ff9420d506ee9b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T05:37:00.701Z"
     }
   },
   "ai-builder-brain": {

@@ -22332,3 +22332,8 @@
 | `CYCLE-20261228-YHLB` | `2026-12-28T05:22:04.559Z` | `black-forest-labs/flux-3-image-klein-comfy` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-black-forest-labs-flux-3-image-klein-comfy-learnings.md` | Yes (`c204234f...`) |
 | `CYCLE-20261228-YIGY` | `2026-12-28T05:22:05.698Z` | `matthart1983/netwatch` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md` | Yes (`83ce8ac5...`) |
 | `CYCLE-20261228-YOR3` | `2026-12-28T05:22:13.839Z` | `easegress-io/easegress` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16236` | Yes (`84fd6952...`) |
+| `CYCLE-20261228-H01R` | `2026-12-28T05:36:28.287Z` | `openbmb/MiniCPM-V-4.7-35B-A3B-gguf` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-35b-a3b-gguf-learnings.md` | Yes (`aa539662...`) |
+| `CYCLE-20261228-HCHA` | `2026-12-28T05:36:44.398Z` | `yyjeqhc/webcodex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16237` | Yes (`6d2372cb...`) |
+| `CYCLE-20261228-HHBL` | `2026-12-28T05:36:50.673Z` | `ParthJadhav/app-store-screenshots` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16238` | Yes (`1a703c8a...`) |
+| `CYCLE-20261228-HK3P` | `2026-12-28T05:36:54.277Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16239` | Yes (`1c48b17f...`) |
+| `CYCLE-20261228-HK9U` | `2026-12-28T05:36:54.498Z` | `karmada-io/karmada` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16239` | Yes (`f5095398...`) |

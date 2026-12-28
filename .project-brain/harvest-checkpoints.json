@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-28T05:22:13.860Z",
+  "last_updated": "2026-12-28T05:36:54.516Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2616,14 +2616,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf",
-      "content_hash": "a1ec5a45bcae8f0bf2924c8a24bd7ec0a6f9dabd1a15fdf08ee175a3a0f4a74e",
-      "verified_at": "2026-12-25T05:16:47.683Z",
+      "content_hash": "aa539662af20d6e948c7b63f67b11729a7513d335799b477a11948451691caf9",
+      "verified_at": "2026-12-28T05:36:28.361Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T05:16:47.683Z"
+      "last_updated": "2026-12-28T05:36:28.361Z"
     },
     "nvidia/Qwen3.8-Flash-Next-FP4-Local": {
       "repository": "nvidia/Qwen3.8-Flash-Next-FP4-Local",
@@ -4341,14 +4341,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-karmada-io-karmada",
-      "content_hash": "b51a96f623b168332f4359a9b26d82d953d777944def8bdee9c2a4aea85072e1",
-      "verified_at": "2026-12-26T20:08:54.603Z",
+      "content_hash": "f5095398df8a472846d328656dd45f2392e7e50972e705ee13b736fe2e2c91eb",
+      "verified_at": "2026-12-28T05:36:54.515Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T20:08:54.603Z"
+      "last_updated": "2026-12-28T05:36:54.515Z"
     },
     "milvus-io/bootcamp": {
       "repository": "milvus-io/bootcamp",
@@ -5301,14 +5301,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-projectdiscovery-nuclei",
-      "content_hash": "0ee9c8a3512ec2f5d55247443d6d4d8e7774bde636e1bc097dcf3dcd186593f8",
-      "verified_at": "2026-12-27T21:39:55.492Z",
+      "content_hash": "1c48b17fbcce0bd30b5450da68b73b694ccc089d99923fd08740c3b11b30fd20",
+      "verified_at": "2026-12-28T05:36:54.299Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T21:39:55.492Z"
+      "last_updated": "2026-12-28T05:36:54.299Z"
     },
     "okteto/okteto": {
       "repository": "okteto/okteto",
@@ -11976,14 +11976,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-parthjadhav-app-store-screenshots",
-      "content_hash": "78eb62219a17c537f8834592a9cde851a929faf836f6d89b0cabc7f5bb1dc46c",
-      "verified_at": "2026-12-25T05:30:05.372Z",
+      "content_hash": "1a703c8a26676aa79f3d7818504c85f6af569e689505ca3083d2ecf2f9bf7cd1",
+      "verified_at": "2026-12-28T05:36:50.690Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T05:30:05.372Z"
+      "last_updated": "2026-12-28T05:36:50.690Z"
     },
     "Juanpe/About-SwiftUI": {
       "repository": "Juanpe/About-SwiftUI",
@@ -18516,14 +18516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-yyjeqhc-webcodex",
-      "content_hash": "5044d8bb31f006632b3cf6662fbde883477a79870c68aab76c4aa4952344ea72",
-      "verified_at": "2026-12-19T09:36:38.507Z",
+      "content_hash": "6d2372cbbc0c72e24848f27c81de95c8d73e3a288a9a6724a320c4e98145d682",
+      "verified_at": "2026-12-28T05:36:44.415Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T09:36:38.507Z"
+      "last_updated": "2026-12-28T05:36:44.415Z"
     },
     "MiniMaxAI/MiniMax-H3-Image": {
       "repository": "MiniMaxAI/MiniMax-H3-Image",

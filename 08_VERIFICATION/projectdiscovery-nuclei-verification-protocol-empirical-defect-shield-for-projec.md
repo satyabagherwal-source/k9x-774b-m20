@@ -4,22 +4,22 @@
 {
   "source_repository": "projectdiscovery/nuclei",
   "source_url": "https://github.com/projectdiscovery/nuclei",
-  "source_version": "f55d458b",
+  "source_version": "807004d3",
   "license": "MIT",
-  "timestamp": "2026-12-27T21:39:56.075Z",
+  "timestamp": "2026-12-28T05:36:54.833Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-projectdiscovery-nuclei",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei) (Revision: `f55d458b`).  
-> **License**: MIT | **Timestamp**: `2026-12-27T21:39:56.075Z`  
+> **Provenance**: Harvested from [projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei) (Revision: `807004d3`).  
+> **License**: MIT | **Timestamp**: `2026-12-28T05:36:54.833Z`  
 > **Learning ID**: `learn-github-projectdiscovery-nuclei`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `projectdiscovery/nuclei` (Commit: `f55d458b`)
+- **Target Repository**: `projectdiscovery/nuclei` (Commit: `807004d3`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T21:39:53.083Z  
+> **Harvest Timestamp**: 2026-12-28T05:36:51.956Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Nuclei is a fast, customizable vulnerability scanner powered by the global security community and built on a simple YAML-based DSL, enabling collaboration to tackle trending vulnerabilities on the internet. It helps you find vulnerabilities in your applications, APIs, networks, DNS, and cloud configurations.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 34059 stars
+- **Stars / Engagement**: 34066 stars
 
 ---
 
@@ -2036,1190 +2036,1231 @@ func (w *WorkPool) resize(ctx context.Context, config WorkPoolConfig) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8b0a09bc` (2026-12-27)
-**Commit Message**: fix(javascript): bound a script's call depth and recover its panic (#9248)
+### Incident Patch 1: `807004d3` (2026-12-27)
+**Commit Message**: fix(templates): expand include directives before the template is compiled (#9217)
 
-**File**: `pkg/js/compiler/compiler.go` (modified, +13/-8)
+**File**: `lib/sdk.go` (modified, +16/-3)
 ```diff
-@@ -57,6 +57,14 @@ type ExecuteOptions struct {
- 
- 	// Manually exported objects
- 	exports map[string]interface{}
-+
-+	// exportedResult is the value the script returned, as a Go value, and
-+	// resultSuccess its boolean form. The session fills both in the goroutine
-+	// that ran the script: exporting the result runs the script's getters, so
-+	// it has to stay under the recover and the execution timeout that only
-+	// cover that goroutine.
-+	exportedResult any
-+	resultSuccess  bool
- }
- 
- // ExecuteArgs is the arguments to pass to the script.
-@@ -125,13 +133,10 @@ func (c *Compiler) ExecuteWithOptions(ctx context.Context, program *goja.Program
- 	args.TemplateCtx = generators.MergeMaps(args.TemplateCtx, args.Args)
- 
- 	// execute the script
--	results, err := ExecuteProgram(ctx, program, args, opts)
-+	_, err := ExecuteProgram(ctx, program, args, opts)
+@@ -248,15 +248,28 @@ func (e *NucleiEngine) ParseTemplate(data []byte) (*templates.Template, error) {
+ func (e *NucleiEngine) SignTemplate(tmplSigner *signer.TemplateSigner, data []byte) ([]byte, error) {
+ 	tmpl, err := e.ParseTemplate(data)
  	if err != nil {
--		if val, ok := err.(*goja.Exception); ok {
--			if x := val.Unwrap(); x != nil {
--				err = x
--			}
--		}
-+		// the error's text was taken in the goroutine that ran the script, so
-+		// nothing here runs the script's own code again
- 		e := NewExecuteResult()
- 		e["error"] = err.Error()
- 		return e, err
-@@ -143,8 +148,8 @@ func (c *Compiler) ExecuteWithOptions(ctx context.Context, program *goja.Program
- 	} else {
- 		res = NewExecuteResult()
- 	}
--	res["response"] = results.Export()
--	res["success"] = results.ToBoolean()
-+	res["response"] = opts.exportedResult
-+	res["success"] = opts.resultSuccess
- 	return res, nil
- }
- 
-```
-
-**File**: `pkg/js/compiler/result_export_test.go` (added, +113/-0)
-```diff
-@@ -0,0 +1,113 @@
-+package compiler
-+
-+import (
-+	"context"
-+	"testing"
-+	"time"
-+
-+	"github.com/projectdiscovery/goja"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+// The value a script returns is exported in the goroutine that ran it. A
-+// getter on that value is script code: it can throw, and before this it threw
-+// from the caller's goroutine, outside both the recover and the execution
-+// timeout, and took the nuclei process down.
-+func TestResultGetterCannotTakeTheProcessDown(t *testing.T) {
-+	src := `({ get x() { throw new Error('boom') } })`
-+	program, err := SourceAutoMode(src, false)
-+	require.NoError(t, err)
-+
-+	result, err := New().ExecuteWithOptions(t.Context(), program, NewExecuteArgs(), &ExecuteOptions{Source: &src})
-+	require.Error(t, err)
-+	require.Contains(t, err.Error(), "boom")
-+	require.Contains(t, result["error"], "boom")
-+}
-+
-+// A pooled script's returned value is exported as well, and the export runs
-+// under the same recover.
-+func TestPooledResultGetterCannotTakeTheProcessDown(t *testing.T) {
-+	src := `Export(1); return ({ get x() { throw new Error('boom') } });`
-+	program, err := SourceAutoMode(src, false)
-+	require.NoError(t, err)
-+
-+	result, err := New().ExecuteWithOptions(t.Context(), program, NewExecuteArgs(), &ExecuteOptions{Source: &src})
-+	require.Error(t, err)
-+	require.Contains(t, err.Error(), "boom")
-+	require.Contains(t, result["error"], "boom")
-+}
-+
-+// A getter that never returns is stopped by the execution deadline, because
-+// the export is still inside the goroutine the interrupt reaches.
-+func TestResultGetterIsStoppedByTheExecutionTimeout(t *testing.T) {
-+	timeout := 300 * time.Millisecond
-+	src := `({ get x() { while (true) {} } })`
-+	program, err := SourceAutoMode(src, false)
-+	require.NoError(t, err)
-+
-+	ctx, cancel := context.WithTimeout(t.Context(), timeout)
-+	defer cancel()
-+
-+	done := make(chan error, 1)
-+	go func() {
-+		_, err := New().ExecuteWithOptions(ctx, program, NewExecuteArgs(), &ExecuteOptions{Source: &src})
-+		done <- err
-+	}()
-+
-+	select {
-+	case err := <-done:
-+		require.Error(t, err)
-+		require.ErrorIs(t, err, context.DeadlineExceeded)
-+	case <-time.After(timeout * 10):
-+		t.Fatal("the execution did not stop a getter on the script's result")
++		// A template whose requests all come from an include fails the parse
++		// before the refusal below is reached, so ask the bytes first and report
++		// why it cannot be signed instead of the parse error.
++		if refuseErr := templates.RefuseIncludeForSigning(data); refuseErr != nil {
++			return data, refuseErr
++		}
++		return data, err
 +	}
-+}
-+
-+// A getter that recurses past the call stack bound is reported as the bound it
-+// hit, not only as a position in the script.
-+func TestRecursiveResultGetterNamesTheCallDepthBound(t *testing.T) {
-+	src := `({ get x() { return this.x } })`
-+	program, err := SourceAutoMode(src, false)
-+	require.NoError(t, err)
-+
-+	_, err = New().ExecuteWithOptions(t.Context(), program, NewExecuteArgs(), &ExecuteOptions{Source: &src})
-+	require.Error(t, err)
-+	require.Contains(t, err.Error(), "javascript call depth exceeded 4096 frames")
-+}
-+
-+// a script that throws a value whose own text cannot be read is an error, not a
-+// crash: the exception's text is taken in the goroutine that ran the script
-+func TestThrownValueWithoutTextIsAnError(t *testing.T) {
-+	for name, src := range map[string]string{
-+		"no toString":        `throw Object.create(null)`,
-+		"toString throws":    `({ get x() { throw { toString() { throw this } } } })`,
-+		"thrown object self": `throw { toString() { throw this } }`,
-+	} {
-+		t.Run(name, func(t *testing.T) {
-+			program, err := SourceAutoMode(src, false)
-+			require.NoError(t, err)
-+			result, err := New().ExecuteWithOptions(t.Context(), program, NewExecuteArgs(), &ExecuteOptions{Source: &src})
-+			require.Error(t, err)
-+			require.NotEmpty(t, result["error"])
-+		})
++	if len(tmpl.Workflows) > 0 {
++		return data, templates.ErrNotATemplate
 +	}
-+}
-+
-+// a Go failure inside a function the script calls is reported as the error it
-+// is, and does not take the process down either
-+func TestGoFailureInAScriptIsAnError(t *testing.T) {
-+	src := `boom()`
-+	program, err := SourceAutoMode(src, false)
-+	require.NoError(t, err)
-+	_, err = New().ExecuteWithOptions(t.Context(), program, NewExecuteArgs(), &ExecuteOptions{
-+		Source: &src,
-+		Callback: func(runtime *goja.Runtime) error {
-+			return runtime.Set("boom", func() {
-+				var p *struct{ A int }
-+				_ = p.A
-+			})
-+		},
-+	})
-+	require.Error(t, err)
-+	require.Contains(t, err.Error(), "nil pointer dereference")
-+}
-```
-
-**File**: `pkg/js/compiler/session.go` (modified, +40/-17)
-```diff
-@@ -3,9 +3,13 @@ package compiler
- import (
- 	"context"
- 	"fmt"
-+	"runtime"
-+	"runtime/debug"
- 	"time"
- 
- 	"github.com/projectdiscovery/goja"
-+	"github.com/projectdiscovery/gologger"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/protocolstate"
- )
- 
- // sessionState represents the various states a session can be in during its lifecycle.
-@@ -19,8 +23,10 @@ const (
- )
- 
- type gojaRunResult struct {
--	result goja.Value
--	err    error
-+	result   goja.Value
-+	exported any
-+	success  bool
-+	err      error
- }
- 
- // sessionConfig defines the configuration for a session, including the runtime,
-@@ -135,16 +141,12 @@ func (s *session) run() (goja.Value, error) {
++	// the same refusal the file signer applies: a template that carries an
++	// include directive cannot be signed into something the loader accepts. It is
++	// asked before the signed check, or an already signed template that carries a
++	// directive is reported as signed here and then refused when it is loaded.
++	if err := templates.RefuseIncludeForSigning(data); err != nil {
+ 		return data, err
  	}
- 
- 	s.cleanupCommon()
--	if s.config.finalizeResult != nil {
--		value, err := s.config.finalizeResult(s.config.runtime, result.result)
--		if err != nil {
--			s.state = sessionFailed
--			return nil, err
--		}
--		s.state = sessionCompleted
--		return value, nil
-+	// the result was exported in the goroutine that ran the script, which is
-+	// the only place both the recover and the execution timeout cover it
-+	if s.config.opts != nil {
-+		s.config.opts.exportedResult = result.exported
-+		s.config.opts.resultSuccess = result.success
+ 	if tmpl.Verified {
+ 		// already signed
+ 		return data, nil
  	}
--
- 	s.state = sessionCompleted
- 	return result.result, nil
- }
-@@ -248,15 +250,16 @@ func (s *session) start() {
- 	go func() {
- 		defer func() {
- 			if r := recover(); r != nil {
--				if interrupted, ok := r.(*goja.InterruptedError); ok {
--					s.resultChan <- gojaRunResult{err: interrupted}
--					return
-+				if _, isRuntimeFailure := r.(runtime.Error); isRuntimeFailure {
-+					// a Go failure in nuclei or in a library the script called:
-+					// its stack is the only thing that names the place
-+					gologger.Debug().Msgf("javascript runtime panic: %v\n%s", r, debug.Stack())
- 				}
--				s.resultChan <- gojaRunResult{err: fmt.Errorf("panic: %s", r)}
-+				s.resultChan <- gojaRunResult{err: protocolstate.ScriptError(r)}
- 			}
- 		}()
- 
--		result, err := s.config.runtime.RunProgram(s.config.program)
-+		result, err := protocolstate.RunProgram(s.config.runtime, s.config.program)
- 		if err == nil {
- 			// A script may end on a promise, or leave a rejected one behind
- 			// when its value is discarded (the IIFE mode used by pooled
-@@ -265,7 +268,27 @@ func (s *session) start() {
- 			// rejection no handler observed.
- 			result, err = s.settleResult(result)
- 		}
--		s.resultChan <- gojaRunResult{result: result, err: err}
-+		if err == nil && s.config.finalizeResult != nil {
-+			result, err = s.config.finalizeResult(s.config.runtime, result)
-+		}
-+		if err != nil {
-+			// the text of a script's own error is read here, in the goroutine
-+			// that ran the script: rendering it runs the script's toString, and
-+			// only this goroutine's recover covers that
-+			s.resultChan <- gojaRunResult{result: result, err: protocolstate.ScriptError(err)}
-+			return
-+		}
-+		// The value the script returned is read here, before the run is
-+		// reported as finished: exporting it runs the script's getters, which
-+		// is script code that can throw, recurse without end or loop forever,
-+		// and this goroutine is the only place the recover above and the
-+		// interrupt wait raises both cover.
-+		var exported any
-+		var success bool
-+		if result != nil {
-+			exported, success = result.Export(), result.ToBoolean()
-+		}
-+		s.resultChan <- gojaRunResult{result: result, exported: exported, success: success}
- 	}()
- }
- 
-```
-
-**File**: `pkg/protocols/common/protocolstate/js.go` (modified, +169/-0)
-```diff
-@@ -1,20 +1,189 @@
- package protocolstate
- 
- import (
-+	"fmt"
-+	"runtime"
-+	"runtime/debug"
-+
- 	"github.com/projectdiscovery/goja"
- 	"github.com/projectdiscovery/goja/parser"
- 	"github.com/projectdiscovery/gologger"
- )
- 
-+// maxJSCallDepth bounds how deep a template's script may recurse. goja's own
-+// default is math.MaxInt32, so a script that calls itself until the process
-+// runs out of memory takes nuclei down with it.
-+const maxJSCallDepth = 4096
-+
- // NewJSRuntime returns a new javascript runtime
- // with defaults set
- // i.e sourcemap parsing is disabled by default
- func NewJSRuntime() *goja.Runtime {
- 	vm := goja.New()
- 	vm.SetParserOptions(parser.WithDisableSourceMaps)
-+	// a script that recurses without end is stopped with a stack overflow error
-+	// instead of growing the process until it is killed
-+	vm.SetMaxCallStackSize(maxJSCallDepth)
- 	// disable eval by default
- 	if err := vm.Set("eval", "undefined"); err != nil {
- 		gologger.Error().Msgf("could not set eval to undefined: %s", err)
- 	}
- 	return vm
- }
-+
-+// RunProgram runs a compiled program in the runtime and returns the error the
-+// runtime reports. A panic raised inside the runtime is turned into an error as
-+// well: a template's script must not be able to take the process down. An error
-+// the runtime already returned is passed through unchanged, so nothing that was
-+// a real error is hidden by the recover. A Go runtime failure is the one panic
-+// that is not the script's: it keeps its stack and its way out, so a CI run
-+// still crashes on it with the trace it always had.
-+func RunProgram(vm *goja.Runtime, program *goja.Program) (value goja.Value, err error) {
-+	defer func() {
-+		recovered := recover()
-+		if recovered == nil {
-+			return
-+		}
-+		if _, isRuntimeFailure := recovered.(runtime.Error); isRuntimeFailure {
-+			panic(recovered)
-+		}
-+		if !isScriptError(recovered) {
-+			// nothing names the place a panic that is neither the script's own
-+			// error nor a Go runtime failure came from, so keep its stack
-+			gologger.Debug().Msgf("javascript runtime panic: %v\n%s", recovered, debug.Stack())
-+		}
-+		value, err = nil, ScriptError(recovered)
-+	}()
-+	value, err = vm.RunProgram(program)
-+	if err != nil {
-+		// The runtime reports a script's exception as an error, and reading that
-+		// error's text runs the script: it is turned into the text it stands for
-+		// here, where the recover above still covers it. A call stack that ran
-+		// out is named as such, because the position alone does not tell a
-+		// template author what stopped them.
-+		err = ScriptError(err)
-+	}
-+	return value, err
-+}
-+
-+// ScriptError turns a panic raised while running a script, or while reading the
-+// value it returned, into the error it stands for. The runtime's own errors
-+// keep their type, so a caller can still match them with errors.Is or errors.As,
-+// and a call stack that ran out is named as such.
-+//
-+// The text of a script's own exception is taken here, once, under a recover:
-+// rendering it runs the script's toString, which can throw again, and the error
-+// handed on carries the text it rendered instead of the exception.
-+func ScriptError(recovered any) error {
-+	switch r := recovered.(type) {
-+	case *goja.InterruptedError:
-+		// the caller interrupted the run, and matches its own context error
-+		return r
-+	case *goja.StackOverflowError:
-+		return &scriptError{text: callDepthExceeded(), overflow: r}
-+	case *goja.Exception:
-+		raised, unwrapped := unwrapException(r)
-+		if interrupted, ok := raised.(*goja.InterruptedError); ok {
-+			return interrupted
-+		}
-+		if unwrapped != nil {
-+			text, raised := renderText(unwrapped.Error, unreadableErrorText)
-+			if interrupted, ok := raised.(*goja.InterruptedError); ok {
-+				return interrupted
-+			}
-+			return &scriptError{text: text, exception: r, cause: unwrapped}
-+		}
-+		text, raised := renderText(r.Error, unreadableErrorText)
-+		if interrupted, ok := raised.(*goja.InterruptedError); ok {
-+			return interrupted
-+		}
-+		return &scriptError{text: text, exception: r}
-+	case error:
-+		// an error the runtime already returned: its text is the runtime's own,
-+		// and no script code runs to read it
-+		return r
-+	}
-+	text, _ := renderText(func() string { return fmt.Sprintf("javascript runtime panic: %v", recovered) }, "javascript runtime panic")
-+	return &scriptError{text: text}
-+}
-+
-+// callDepthExceeded is the message a script that recursed past the bound gets.
-+func callDepthExceeded() string {
-+	return fmt.Sprintf("javascript call depth exceeded %d frames", maxJSCallDepth)
-+}
-+
-+// unreadableErrorText stands in for an exception whose own text throws.
-+const unreadableErrorText = "javascript error whose text cannot be read"
-+
-+// scriptError carries text that was rendered where a script could not run
-+// again: formatting it a second time would run the script's own code.
-+//
-+// It wraps nothing on purpose. errkit renders the innermost error it can reach,
-+// and the exception is a script value whos
-```
-
-**File**: `pkg/protocols/common/protocolstate/js_bound_test.go` (added, +132/-0)
-```diff
-@@ -0,0 +1,132 @@
-+package protocolstate
-+
-+import (
-+	"errors"
-+	"testing"
-+
-+	"github.com/projectdiscovery/goja"
-+	"github.com/projectdiscovery/utils/errkit"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+// a script that recurses without end is stopped with an error instead of
-+// growing the process until it is killed
-+func TestRunProgramStopsADeepRecursion(t *testing.T) {
-+	vm := NewJSRuntime()
-+	program, err := goja.Compile("deep.js", `
-+		function down(n) { return down(n + 1) + 1; }
-+		Export(down(0));
-+	`, false)
-+	require.NoError(t, err)
-+
-+	_, err = RunProgram(vm, program)
-+	require.Error(t, err)
-+	var overflow *goja.StackOverflowError
-+	require.ErrorAs(t, err, &overflow, "the recursion was not stopped as a stack overflow: %v", err)
-+}
-+
-+// a panic raised inside the runtime is returned as an error, and an error the
-+// runtime already returned keeps its own message
-+func TestRunProgramReturnsAPanicAsAnError(t *testing.T) {
-+	vm := NewJSRuntime()
-+	require.NoError(t, vm.Set("boom", func() { panic("native failure") }))
-+	program, err := goja.Compile("boom.js", `Export(boom());`, false)
-+	require.NoError(t, err)
-+
-+	_, err = RunProgram(vm, program)
-+	require.Error(t, err)
-+
-+	broken, err := goja.Compile("broken.js", `Export(undefinedFunction());`, false)
-+	require.NoError(t, err)
-+	_, err = RunProgram(NewJSRuntime(), broken)
-+	require.Error(t, err)
-+	require.Contains(t, err.Error(), "undefinedFunction")
-+}
-+
-+// a thrown value whose own reading throws is reported as text: the runtime reads
-+// the value to describe the exception, and a Proxy trap or a getter in it runs at
-+// that moment, so a script could otherwise crash the process from the handler
-+// that is meant to stop it
-+func TestScriptErrorSurvivesAThrowWhoseValueCannotBeRead(t *testing.T) {
-+	vm := NewJSRuntime()
-+	program, err := goja.Compile("proxy.js", `
-+		var p = new Proxy({}, { getPrototypeOf() { throw p } });
-+		throw p;
-+	`, false)
-+	require.NoError(t, err)
-+
-+	var runErr error
-+	require.NotPanics(t, func() { _, runErr = RunProgram(vm, program) })
-+	require.Error(t, runErr)
-+
-+	require.NotPanics(t, func() { _ = runErr.Error() })
-+	require.NotEmpty(t, runErr.Error())
-+}
-+
-+// the exception stays matchable, and rendering the error that stands for it never
-+// runs the script again, whichever goroutine does the rendering
-+func TestScriptErrorKeepsAThrownObjectFromRunningAgain(t *testing.T) {
-+	vm := NewJSRuntime()
-+	program, err := goja.Compile("throw.js", `throw { toString() { throw this } };`, false)
-+	require.NoError(t, err)
-+
-+	_, err = RunProgram(vm, program)
-+	require.Error(t, err)
-+
-+	var exception *goja.Exception
-+	require.ErrorAs(t, err, &exception, "the exception is still matchable: %v", err)
-+
-+	var wrapped error
-+	require.NotPanics(t, func() {
-+		wrapped = errkit.Append(errkit.Wrapf(err, "pre-condition failed"))
-+		_ = wrapped.Error()
-+	})
-+	require.Contains(t, wrapped.Error(), "pre-condition failed")
-+}
-+
-+// the bound a recursion hit is named in the error after it is wrapped, because
-+// errkit renders the innermost error it can reach
-+func TestScriptErrorKeepsTheCallDepthTextThroughErrkit(t *testing.T) {
-+	vm := NewJSRuntime()
-+	program, err := goja.Compile("deep.js", `
-+		function down(n) { return down(n + 1) + 1; }
-+		Export(down(0));
-+	`, false)
-+	require.NoError(t, err)
-+
-+	_, err = RunProgram(vm, program)
-+	require.Error(t, err)
-+
-+	var wrapped error
-+	require.NotPanics(t, func() { wrapped = errkit.Wrapf(err, "failed to execute flow") })
-+	require.Contains(t, wrapped.Error(), "javascript call depth exceeded 4096 frames")
-+}
-+
-+// a Go error a script throws stays matchable through the error the runtime
-+// reports: it is a Go value, and reading it runs no script code
-+func TestScriptErrorKeepsAThrownGoErrorMatchable(t *testing.T) {
-+	sentinel := errors.New("sentinel")
-+	vm := NewJSRuntime()
-+	require.NoError(t, vm.Set("boom", func(goja.FunctionCall) goja.Value {
-+		return vm.NewGoError(sentinel)
-+	}))
-+	program, err := goja.Compile("boom.js", `throw boom()`, false)
-+	require.NoError(t, err)
-+
-+	_, err = RunProgram(vm, program)
-+	require.Error(t, err)
-+	require.ErrorIs(t, err, sentinel, "the Go error the script threw is no longer matchable")
-+}
-+
-+// an interruption raised while an error's text is rendered is the reason the run
-+// stopped, not text: it is handed back as itself so a caller can still match it
-+func TestRenderTextReportsAnInterruption(t *testing.T) {
-+	interrupted := &goja.InterruptedError{}
-+	text, raised := renderText(func() string { panic(interrupted) }, "fallback")
-+	require.Equal(t, "fallback", text)
-+	require.Same(t, interrupted, raised)
-+
-+	text, raised = renderText(func() string { return "text" }, "fallback")
-+	require.Equal(t, "text", text)
-+	require.Nil(t, raised)
-+}
-```
-
-**File**: `pkg/tmplexec/flow/flow_executor.go` (modified, +7/-1)
-```diff
-@@ -14,6 +14,7 @@ import (
- 	"github.com/projectdiscovery/nuclei/v3/pkg/output"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/generators"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/protocolstate"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/scan"
- 	templateTypes "github.com/projectdiscovery/nuclei/v3/pkg/templates/types"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/tmplexec/utils"
-@@ -309,9 +310,14 @@ func (f *FlowExecutor) ExecuteWithResults(ctx *scan.ScanContext) error {
- 	runtime.SetContextValue("executionId", f.options.Options.ExecutionId)
- 
- 	// pass flow and execute the js vm and handle errors
--	_, err = runtime.RunProgram(f.program)
-+	_, err = protocolstate.RunProgram(runtime, f.program)
- 	f.reconcileProgress()
+-	if len(tmpl.Workflows) > 0 {
+-		return data, templates.ErrNotATemplate
+-	}
+ 	signatureData, err := tmplSigner.Sign(data, tmpl)
  	if err != nil {
-+		// The runtime hands back its own exception, whose text runs the script:
-+		// rendering it here, in LogError and in the wrapped error, would run script
-+		// code on this goroutine, outside the recover that stopped the run. It is
-+		// turned into the text it stands for first, once, where that is safe.
-+		err = protocolstate.ScriptError(err)
- 		ctx.LogError(err)
- 		return errkit.Wrapf(err, "failed to execute flow\n%v\n", f.options.Flow)
- 	}
+ 		return data, err
 ```
 
-**File**: `pkg/tmplexec/flow/flow_script_error_test.go` (added, +109/-0)
+**File**: `lib/sdk_sign_include_test.go` (added, +60/-0)
 ```diff
-@@ -0,0 +1,109 @@
-+package flow_test
+@@ -0,0 +1,60 @@
++package nuclei_test
 +
 +import (
-+	"bytes"
-+	"context"
-+	"fmt"
-+	"os"
 +	"path/filepath"
 +	"testing"
-+	"time"
 +
-+	"github.com/projectdiscovery/gologger"
-+	"github.com/projectdiscovery/gologger/levels"
-+	"github.com/projectdiscovery/gologger/writer"
-+	"github.com/stretchr/testify/require"
-+
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/scan"
++	nuclei "github.com/projectdiscovery/nuclei/v3/lib"
 +	"github.com/projectdiscovery/nuclei/v3/pkg/templates"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/utils"
++	"github.com/projectdiscovery/nuclei/v3/pkg/templates/signer"
++	"github.com/stretchr/testify/require"
 +)
 +
-+// flowThrowsTemplate is a flow that throws before it runs a request. The request
-+// is never sent, so the target it names does not have to be reachable.
-+const flowThrowsTemplate = `id: flow-throws
++// TestSDKSignTemplateRefusesAnInclude guards both include shapes at the SDK
++// entry point: a template whose requests all come from an include fails the
++// parse before the refusal is reached, and a template with an include beside a
++// request must still be refused instead of signed.
++func TestSDKSignTemplateRefusesAnInclude(t *testing.T) {
++	ne, err := nuclei.NewNucleiEngine(nuclei.DisableUpdateCheck())
++	require.NoError(t, err)
++	defer ne.Close()
++
++	templateSigner, err := signer.NewTemplateSignerFromFiles(
++		filepath.Join("..", "pkg", "templates", "signer", "testdata", "ci.crt"),
++		filepath.Join("..", "pkg", "templates", "signer", "testdata", "ci-private-key.pem"),
++	)
++	require.NoError(t, err)
++
++	requestsOnly := `id: include-requests
 +
 +info:
-+  name: flow throws
-+  author: test
++  name: Include Requests
++  author: pdteam
 +  severity: info
 +
-+flow: |
-+  %s
++# !include:requests.yaml
++`
++	_, err = ne.SignTemplate(templateSigner, []byte(requestsOnly))
++	require.ErrorIs(t, err, templates.ErrIncludeCannotBeSigned)
++
++	withRequest := `id: include-payloads
++
++info:
++  name: Include Payloads
++  author: pdteam
++  severity: info
 +
 +http:
 +  - method: GET
 +    path:
-+      - "http://127.0.0.1:1/a"
++      - "{{BaseURL}}/{{users}}"
++    payloads:
++      # !include:users.yaml
 +    matchers:
 +      - type: status
 +        status:
 +          - 200
 +`
++	_, err = ne.SignTemplate(templateSigner, []byte(withRequest))
++	require.ErrorIs(t, err, templates.ErrIncludeCannotBeSigned)
++}
+```
+
+**File**: `pkg/catalog/loader/loader.go` (modified, +9/-0)
+```diff
+@@ -477,6 +477,15 @@ func (store *Store) cacheValidatedMetadata(templatePath string, template *templa
+ 	metadata.ModTime = info.ModTime()
+ 	metadata.Size = info.Size()
+ 
++	// The index is keyed on the file's modification time and size, and the
++	// metadata of a template with includes describes content the file does not
++	// hold: once an included file changes, the entry still looks valid and a tag
++	// filter skips the template before it is parsed again. Such a template is
++	// returned without being stored.
++	if template.ExpandedIncludes {
++		return metadata
++	}
 +
-+// executeThrowingFlow runs a flow whose body is flowBody and returns what it
-+// logged and the error it reported. A flow that does not return is a failure:
-+// the error of a script is rendered by the executor, and a value whose text
-+// throws would otherwise leave the scan context locked and its worker waiting
-+// forever.
-+func executeThrowingFlow(t *testing.T, flowBody string) (string, error) {
-+	t.Helper()
+ 	store.metadataIndex.Set(templatePath, metadata)
+ 	return metadata
+ }
+```
+
+**File**: `pkg/catalog/loader/loader_test.go` (modified, +25/-0)
+```diff
+@@ -1989,6 +1989,31 @@ workflows:
+ 	require.NoError(t, err)
+ }
+ 
++// TestCacheValidatedMetadataSkipsATemplateWithIncludes covers the metadata index:
++// it is keyed on the template file's modification time and size, and the metadata
++// of a template with includes describes content the file does not hold. Storing it
++// would keep the old tags after the included file changed, and a tag filter would
++// skip the template before it is parsed again.
++func TestCacheValidatedMetadataSkipsATemplateWithIncludes(t *testing.T) {
++	templatePath := filepath.Join(t.TempDir(), "included.yaml")
++	require.NoError(t, os.WriteFile(templatePath, []byte("id: included"), 0o600))
++
++	metadataIndex, err := metadataindex.NewIndex(t.TempDir())
++	require.NoError(t, err)
++	store := &Store{
++		config:        &Config{ExecutorOptions: &protocols.ExecutorOptions{Parser: templates.NewParser()}},
++		metadataIndex: metadataIndex,
++	}
++
++	store.cacheValidatedMetadata(templatePath, &templates.Template{ID: "included", ExpandedIncludes: true})
++	_, found := metadataIndex.Get(templatePath)
++	require.False(t, found, "a template with includes was stored in the metadata index")
++
++	store.cacheValidatedMetadata(templatePath, &templates.Template{ID: "included"})
++	_, found = metadataIndex.Get(templatePath)
++	require.True(t, found, "a template without includes is still stored")
++}
++
+ // TestValidateTemplatesResolvesStepAgainstItsWorkflow covers a step that names
+ // its template relative to the workflow file: the scan loads it from the
+ // workflow's directory, so validation accepts it too, and still rejects a
+```
+
+**File**: `pkg/templates/cache.go` (modified, +38/-10)
+```diff
+@@ -35,6 +35,10 @@ type parsedTemplate struct {
+ 	// digest is the content the entry was built from. A compiled entry keeps no
+ 	// raw bytes, so it stores the digest of the source it was compiled from.
+ 	digest [sha256.Size]byte
++	// unsettled marks an entry whose source carries an include directive: it is
++	// kept so that a listing of the templates finds it, but it is never served to
++	// a parse, which has to expand the directive again.
++	unsettled bool
+ }
+ 
+ // setStat records the size and modification time of the file if it exists.
+@@ -108,7 +112,7 @@ func (t *Cache) StoreCompiled(id string, tpl *Template, digest [sha256.Size]byte
+ 	// Published once, with its digest: a reader that sees the entry must never
+ 	// see it without the digest it was built from, or it would skip the content
+ 	// check for the window between the two writes.
+-	entry := newParsedTemplate(id, tpl, nil, err)
++	entry := newParsedTemplate(id, tpl, nil, err, false)
+ 	entry.digest = digest
+ 	_ = t.items.Set(id, entry)
+ }
+@@ -143,17 +147,29 @@ func (t *Cache) StoreForSyntax(id string, tpl *Template, raw []byte, err error,
+ }
+ 
+ func (t *Cache) storeIn(store *mapsutil.SyncLockMap[string, parsedTemplate], id string, tpl *Template, raw []byte, err error) {
+-	_ = store.Set(id, newParsedTemplate(id, tpl, raw, err))
++	_ = store.Set(id, newParsedTemplate(id, tpl, raw, err, false))
++}
++
++// StoreUnsettledForSyntax stores a template whose source carries an include
++// directive: a listing finds it, and a parse does not, so the directive is
++// expanded again on the next parse.
++func (t *Cache) StoreUnsettledForSyntax(id string, tpl *Template, raw []byte, err error, noStrictSyntax bool) {
++	if noStrictSyntax {
++		_ = t.laxItems.Set(id, newParsedTemplate(id, tpl, raw, err, true))
++		return
++	}
++	_ = t.items.Set(id, newParsedTemplate(id, tpl, raw, err, true))
+ }
+ 
+ // newParsedTemplate builds a cache entry with the file's current stat data, so a
+ // caller can publish it in one write.
+-func newParsedTemplate(id string, tpl *Template, raw []byte, err error) parsedTemplate {
++func newParsedTemplate(id string, tpl *Template, raw []byte, err error, unsettled bool) parsedTemplate {
+ 	entry := parsedTemplate{
+-		template: tpl,
+-		err:      err,
+-		raw:      conversion.String(raw),
+-		filePath: id,
++		template:  tpl,
++		err:       err,
++		raw:       conversion.String(raw),
++		filePath:  id,
++		unsettled: unsettled,
+ 	}
+ 
+ 	entry.setStat(id)
+@@ -190,21 +206,33 @@ func (t *Cache) HasWithDigest(id string) (*Template, [sha256.Size]byte, bool) {
+ // lax lookups; a lax entry only satisfies lax lookups.
+ func (t *Cache) HasForSyntax(template string, noStrictSyntax bool) (*Template, []byte, error) {
+ 	if noStrictSyntax {
+-		if tpl, raw, err, ok := lookupValid(t.laxItems, template); ok {
++		if tpl, raw, err, ok := lookupSettled(t.laxItems, template); ok {
+ 			return tpl, raw, err
+ 		}
+-		if tpl, raw, err, ok := lookupValid(t.items, template); ok {
++		if tpl, raw, err, ok := lookupSettled(t.items, template); ok {
+ 			return tpl, raw, err
+ 		}
+ 		return nil, nil, nil
+ 	}
+ 
+-	if tpl, raw, err, ok := lookupValid(t.items, template); ok {
++	if tpl, raw, err, ok := lookupSettled(t.items, template); ok {
+ 		return tpl, raw, err
+ 	}
+ 	return nil, nil, nil
+ }
+ 
++// lookupSettled is lookupValid for a caller that has to parse the template: an
++// unsettled entry is reported as absent, so the caller parses the source again.
++func lookupSettled(store *mapsutil.SyncLockMap[string, parsedTemplate], template string) (*Template, []byte, error, bool) {
++	if store == nil {
++		return nil, nil, nil, false
++	}
++	if value, ok := store.Get(template); ok && value.unsettled {
++		return nil, nil, nil, false
++	}
++	return lookupValid(store, template)
++}
++
+ // Get returns only the template without raw bytes
+ func (t *Cache) Get(id string) (*Template, error) {
+ 	if value, ok := t.items.Get(id); ok {
+```
+
+**File**: `pkg/templates/compile.go` (modified, +48/-0)
+```diff
+@@ -282,7 +282,39 @@ func parseFromSource(filePath string, preprocessor Preprocessor, options *protoc
+ 		sourceBytes = data
+ 		sourceDigest = sha256.Sum256(data)
+ 
++		// a local template is expanded before it is decoded, because a file
++		// include cannot be resolved at scan time. The bytes of the file as
++		// written are what the signature covers, so an include cannot carry
++		// unsigned content past the check.
++		asWritten := data
++		data, err = preprocessTemplateIncludes(data, filePath)
++		if err != nil {
++			return nil, err
++		}
++		// a template that is signed cannot be verified once an include has
++		// changed its content: the included file is not part of the bytes that
++		// were signed. Saying so is better than the verification failure that
++		// reads like a corrupted file.
++		expanded := !bytes.Equal(data, asWritten)
++		if expanded {
++			if len(signer.TrailingSignature(asWritten)) > 0 {
++				return nil, errkit.Newf("template %s is signed and carries include directives: the included content is not part of the signed bytes, so the template cannot be verified", filePath)
++			}
++		}
++
+ 		template, cacheableTemplate, err = parseTemplateFromData(data, preprocessor, options, false)
++		carriesDirective := expanded || yaml.HasIncludes(asWritten)
++		if template != nil {
++			template.ExpandedIncludes = carriesDirective
++		}
++		if carriesDirective {
++			// the cache is keyed on the modification time of the file alone, so
++			// a cached expanded template would keep serving the previous include
++			// after the included file changed, and a directive whose target did
++			// not exist yet leaves the bytes unchanged: a template that carries
++			// a directive is rebuilt on every parse instead.
++			cacheableTemplate = nil
++		}
+ 	}
+ 
+ 	if err != nil {
+@@ -893,6 +925,22 @@ func ParseTemplateFromReader(reader io.Reader, preprocessor Preprocessor, option
+ 	return template, err
+ }
+ 
++// preprocessTemplateIncludes expands the include directives of a local template
++// file, and the expanded bytes are what the template is parsed and verified
++// from. A signed template that carries an include therefore fails verification:
++// the digest covers the file as written, and an included file is not signed with
++// it, so trusting the expanded template would grant verified status to content
++// that was never signed.
++//
++// A template that arrives as data from a reader or a remote snapshot has no path
++// to resolve a directive against, and its directives stay comments.
++func preprocessTemplateIncludes(data []byte, filePath string) ([]byte, error) {
++	if !fileutil.FileExists(filePath) || config.GetTemplateFormatFromExt(filePath) != config.YAML {
++		return data, nil
++	}
++	return yaml.PreProcess(data, filePath)
++}
++
+ // parseTemplateFromData parses and compiles template data while also returning
+ // the prepared pre-compilation template definition that is safe to cache.
+ // honourParserStrictness is true for [ParseTemplateFromReader]; file parsing
+```
+
+**File**: `pkg/templates/include_cache_test.go` (added, +36/-0)
+```diff
+@@ -0,0 +1,36 @@
++package templates
++
++import (
++	"os"
++	"path/filepath"
++	"testing"
++
++	"github.com/stretchr/testify/require"
++
++	"github.com/projectdiscovery/nuclei/v3/pkg/catalog/disk"
++)
++
++// TestParseTemplateKeepsAnIncludeTemplateListed guards the two views of a
++// template that carries an include directive: a listing of the templates has to
++// find it, and a parse has to expand the directive again rather than take the
++// stored entry back.
++func TestParseTemplateKeepsAnIncludeTemplateListed(t *testing.T) {
++	dir := t.TempDir()
++	child := filepath.Join(dir, "child.yaml")
++	require.NoError(t, os.WriteFile(child, []byte("  users:\n    - admin\n"), 0o600))
++
++	parent := filepath.Join(dir, "parent.yaml")
++	source := "id: listed-include\ninfo:\n  name: listed include\n  author: test\n  severity: info\nhttp:\n  - method: GET\n    path:\n      - \"{{BaseURL}}/{{users}}\"\n    payloads:\n      # !include:" + child + "\n    matchers:\n      - type: status\n        status:\n          - 200\n"
++	require.NoError(t, os.WriteFile(parent, []byte(source), 0o600))
++
++	parser := NewParser()
++	parser.NoStrictSyntax = true
++	_, err := parser.ParseTemplate(parent, disk.NewCatalog(""))
++	require.NoError(t, err)
++
++	listed, _, _ := parser.parsedTemplatesCache.Has(parent)
++	require.NotNil(t, listed, "a template with an include directive is missing from the cache a listing reads")
++
++	served, _, _ := parser.parsedTemplatesCache.HasForSyntax(parent, true)
++	require.Nil(t, served, "a parse was served the stored entry instead of expanding the directive again")
++}
+```
+
+**File**: `pkg/templates/include_compile_test.go` (added, +197/-0)
+```diff
+@@ -0,0 +1,197 @@
++package templates_test
++
++import (
++	"os"
++	"path/filepath"
++	"testing"
++
++	"github.com/stretchr/testify/require"
++
++	"github.com/projectdiscovery/nuclei/v3/pkg/catalog/disk"
++	"github.com/projectdiscovery/nuclei/v3/pkg/templates"
++)
++
++// TestParseExpandsIncludesInTheCompiledTemplate guards the template that is
++// compiled, not the one that is inspected: the loader preprocesses the file to
++// read its metadata, but the compile path used to decode the file again without
++// expanding the include, so the scan ran without the payloads the template
++// pulled in.
++func TestParseExpandsIncludesInTheCompiledTemplate(t *testing.T) {
 +	setup()
 +
-+	var logged bytes.Buffer
-+	gologger.DefaultLogger.SetWriter(&utils.CaptureWriter{Buffer: &logged})
-+	gologger.DefaultLogger.SetMaxLevel(levels.LevelWarning)
-+	t.Cleanup(func() {
-+		// gologger's own defaults: it has no getter to save the previous ones
-+		gologger.DefaultLogger.SetWriter(writer.NewCLI())
-+		gologger.DefaultLogger.SetMaxLevel(levels.LevelInfo)
-+	})
++	dir := t.TempDir()
++	childPath := filepath.Join(dir, "child.yaml")
++	require.NoError(t, os.WriteFile(childPath, []byte("  users:\n    - admin\n    - root\n"), 0o600))
 +
-+	path := filepath.Join(t.TempDir(), "flow-throws.yaml")
-+	require.NoError(t, os.WriteFile(path, fmt.Appendf(nil, flowThrowsTemplate, flowBody), 0o600))
++	templatePath := filepath.Join(dir, "included-payloads.yaml")
++	source := "id: included-payloads\ninfo:\n  name: included payloads\n  author: test\n  severity: info\nhttp:\n  - method: GET\n    path:\n      - \"{{BaseURL}}/{{users}}\"\n    payloads:\n      # !include:" + childPath + "\n    matchers:\n      - type: status\n        status:\n          - 200\n"
++	require.NoError(t, os.WriteFile(templatePath, []byte(source), 0o600))
 +
-+	template, err := templates.Parse(path, nil, executerOpts)
++	options := executerOpts.Copy()
++	// a copy of the scan options, because the default options are shared by the
++	// tests of this package and a strictness set on them would leak
++	options.Options = executerOpts.Options.Copy()
++	options.Options.NoStrictSyntax = true
++	options.TemplatePath = templatePath
++
++	parsed, err := templates.Parse(templatePath, nil, options)
 +	require.NoError(t, err)
-+	require.NoError(t, template.Executer.Compile())
++	require.NotNil(t, parsed)
++	require.NotEmpty(t, parsed.RequestsHTTP)
 +
-+	input := contextargs.NewWithInput(context.Background(), "http://127.0.0.1:1")
-+	ctx := scan.NewScanContext(context.Background(), input)
-+
-+	done := make(chan error, 1)
-+	go func() {
-+		_, execErr := template.Executer.Execute(ctx)
-+		done <- execErr
-+	}()
-+
-+	select {
-+	case execErr := <-done:
-+		return logged.String(), execErr
-+	case <-time.After(10 * time.Second):
-+		t.Fatal("the flow did not return: its error was rendered while the scan context was locked")
-+		return "", nil
-+	}
++	request := parsed.RequestsHTTP[0]
++	require.Contains(t, request.Payloads, "users", "the payload the template included is missing from the compiled request")
++	values, ok := request.Payloads["users"].([]interface{})
++	require.True(t, ok, "the included payload is not a list: %#v", request.Payloads["users"])
++	require.Equal(t, []interface{}{"admin", "root"}, values)
 +}
 +
-+// a flow that throws a value with no readable text ends with an error instead of
-+// hanging its worker: the value is turned into text before anything logs it,
-+// because logging renders it while holding the scan context's locks
-+//
-+//nolint:paralleltest // setup() fills a package-level executerOpts and the logger is process global
-+func TestFlowReportsAThrownValueWithNoText(t *testing.T) {
-+	logged, execErr := executeThrowingFlow(t, "throw Object.create(null);")
++// TestParseRejectsASignedTemplateWithAnInclude guards the signature of a
++// template whose content comes from an include: the included file is not part of
++// the bytes that were signed, so the template cannot be verified. The error says
++// that, rather than the verification failure that reads like a corrupted file.
++func TestParseRejectsASignedTemplateWithAnInclude(t *testing.T) {
++	setup()
 +
-+	require.Error(t, execErr)
-+	require.Contains(t, logged+execErr.Error(), "failed to execute flow")
++	dir := t.TempDir()
++	childPath := filepath.Join(dir, "child.yaml")
++	require.NoError(t, os.WriteFile(childPath, []byte("  users:\n    - admin\n"), 0o600))
++
++	templatePath := filepath.Join(dir, "signed-with-include.yaml")
++	source := "id: signed-with-include\ninfo:\n  name: signed with include\n  author: test\n  severity: info\nhttp:\n  - method: GET\n    path:\n      - \"{{BaseURL}}/{{users}}\"\n    payloads:\n      # !include:" + childPath + "\n    matchers:\n      - type: status\n        status:\n          - 200\n# digest: 4a0a0047304502200c1f0e6c6a6f6f0d0e6a0a0b0c0d0e0f101112131415161718191a1b1c1d1e1f0221009a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b9c8d7e6f5a4b3c2d1e0f9a8b\n"
++	require.NoError(t, os.WriteFile(templatePath, []byte(source), 0o600))
++
++	options := executerOpts.Copy()
++	options.Options = executerOpts.Options.Copy()
++	options.Options.NoStrictSyntax = true
++	options.TemplatePath = templatePath
++
++	_, err := templates.Parse(templatePath, nil, options)
++	require.Error(t, err)
++	require.Contains(t, err.Error(), "carries include directives")
++	require.Contains(t, err.Error(), "cannot be verified")
 +}
 +
-+// the bound a flow hit is named in what the flow reports: the runtime's own
-+// position text alone does not tell a template author what stopped the run
-+//
-+//nolint:paralleltest // setup() fills a package-level executerOpts and the logger is process global
-+func TestFlowReportsTheCallDepthOfARecursion(t *testing.T) {
-+	logged, execErr := executeThrowingFlow(t, "function f(){ return f() + 1 } f();")
++// TestParseKeepsATemplateThatQuotesTheSignatureMarker guards the signature check
++// from a false positive: a template can quote the marker text in its own content,
++// and only a marker on the last line, carrying a hex digest, means the template
++// is signed. A quoted marker must not turn an ordinary include into a rejection.
++func TestParseKeepsATemplateThatQuotesTheSignatureMarker(t *testing.T) {
++	setup()
 +
-+	require.Error(t, execErr)
-+	require.Contains(t, logged+execErr.Error(), "javascript call depth exceeded 4096 frames")
-+}
++	dir := t.TempDir()
++	childPath := filepath.Join(dir, "child.yaml")
++	require.NoError(t, os.WriteFile(childPath, []byte("  users:\n    - admin\n"), 0o600))
++
++	templatePath := filepath.Join(dir, "quoted-marker.yaml")
++	source := "id: quoted-marker\ninfo:\n  name: quoted marker\n  author: test\n  severity: info\n  description: |\n    # digest: this line only documents the marker\nhttp:\n  - method: GET\n    path:\n      - \"{{BaseURL}}/{{users}}\"\n    payloads:\n      # !include:" + childPath + "\n    matchers:\n      - type: status\n        status:\n          - 200\n"
++	require.NoError(t, os.WriteFile(templatePath, []byte(source), 0o600))
++
++	options := executerOpts.Copy()
++	options.Options = executerOpts.Options.Copy()
++	options.Options.NoStrictSyntax = true
++	options.TemplatePath = templatePath
++
++	parsed, err := templates.Parse(templatePath, nil, options)
++	require.NoError(t, err, "a template that quotes the signature 
 ```
 
 ---
 
-### Incident Patch 2: `09d2c1c3` (2026-12-27)
-**Commit Message**: fix(extractors): keep a JSON integer exact instead of rounding it through a float (#8878)
+### Incident Patch 2: `09332d9e` (2026-12-27)
+**Commit Message**: fix(fuzz): preserve encoded delimiters when rebuilding path segments (#8365)
 
-**File**: `pkg/operators/extractors/extract.go` (modified, +88/-1)
+**File**: `pkg/fuzz/analyzers/xss/analyzer.go` (modified, +13/-1)
 ```diff
-@@ -1,7 +1,9 @@
- package extractors
- 
- import (
-+	stdjson "encoding/json"
- 	"fmt"
-+	"math"
- 	"strings"
- 
- 	"github.com/antchfx/htmlquery"
-@@ -198,7 +200,26 @@ func (e *Extractor) ExtractJSON(corpus string) map[string]struct{} {
- 
- 	var jsonObj interface{}
- 
--	if err := json.Unmarshal([]byte(corpus), &jsonObj); err != nil {
-+	// Decode numbers as json.Number, not float64: a float64 holds integers
-+	// exactly only up to 2^53, so an id like 741234567890123456 would read back
-+	// as 741234567890123500. gojq turns a json.Number into an int or a
-+	// *big.Int, which keeps every digit.
-+	// The whole corpus has to be one JSON value. The JSON implementation used
-+	// here accepts a document followed by other content, so `{"id":1} garbage`
-+	// and a second document both decoded and extracted from a corpus the
-+	// extractor used to reject.
-+	if !stdjson.Valid([]byte(corpus)) {
-+		return results
-+	}
-+	if err := json.UnmarshalUseNumber([]byte(corpus), &jsonObj); err != nil {
-+		return results
-+	}
-+	// gojq parses a number that does not fit an int or a float64 with big.Int,
-+	// in time quadratic in its length, so a response carrying one number of
-+	// millions of digits would hold the CPU for seconds. No such number fits a
-+	// float64, so the document extracted nothing before and still extracts
-+	// nothing.
-+	if hasSlowNumber(jsonObj) {
- 		return results
+@@ -47,10 +47,22 @@ func (a *XSSAnalyzer) Analyze(options *analyzers.Options) (bool, string, error)
+ 		return false, "", err
  	}
  
-@@ -218,6 +239,12 @@ func (e *Extractor) ExtractJSON(corpus string) map[string]struct{} {
- 			if _, ok := v.(error); ok {
- 				break
- 			}
-+			// gojq turns a decimal or exponent literal too large for a float64,
-+			// such as 1e400, into an infinity. Skip any result that carries one
-+			// instead of reporting "+Inf"; the other results still extract.
-+			if hasNonFinite(v) {
-+				continue
-+			}
- 			// A nil is the absence of a value: jq yields it both for an explicit
- 			// null and for a key that is not there. Recording it as an empty
- 			// extraction is indistinguishable from extracting an empty string the
-@@ -383,3 +410,63 @@ func xmlHasAttr(n *xmlquery.Node, name string) bool {
+-	ctx, err := AnalyzeReflectionContext(body, payload)
++	// The payload is sent as generated, but the response reflects the value
++	// the target decoded from it.
++	marker := gr.DecodedValue
++	if marker == "" {
++		marker = payload
++	}
++	ctx, err := AnalyzeReflectionContext(body, marker)
+ 	if err != nil {
+ 		return false, "", err
  	}
- 	return false
- }
-+
-+// maxJSONNumberLength bounds the length of a number literal handed to gojq.
-+// It is well above the 309 digits of the largest float64.
-+const maxJSONNumberLength = 1024
-+
-+// hasSlowNumber reports whether a decoded document holds a number literal that
-+// gojq would parse in quadratic time, directly or inside a map or a slice. gojq
-+// parses a literal with big.Int unless it has a ".", "e" or "E" and fits a
-+// float64, so a literal longer than maxJSONNumberLength that does not is slow.
-+// A long fraction, with or without a small exponent, parses as a float and is
-+// not slow.
-+func hasSlowNumber(value interface{}) bool {
-+	switch typed := value.(type) {
-+	case json.Number:
-+		if len(typed) <= maxJSONNumberLength {
-+			return false
-+		}
-+		if !strings.ContainsAny(string(typed), ".eE") {
-+			return true
-+		}
-+		_, err := typed.Float64()
-+		return err != nil
-+	case map[string]interface{}:
-+		for _, item := range typed {
-+			if hasSlowNumber(item) {
-+				return true
-+			}
-+		}
-+	case []interface{}:
-+		for _, item := range typed {
-+			if hasSlowNumber(item) {
-+				return true
-+			}
++	if ctx == ContextUnknown && marker != payload {
++		ctx, err = AnalyzeReflectionContext(body, payload)
++		if err != nil {
++			return false, "", err
 +		}
 +	}
-+	return false
-+}
-+
-+// hasNonFinite reports whether a result carries an infinity or a NaN, directly or
-+// inside a map or a slice. A composite result reaches the same place a scalar
-+// does, and a value that cannot be marshaled would be printed by fmt instead.
-+func hasNonFinite(value interface{}) bool {
-+	switch typed := value.(type) {
-+	case float64:
-+		return math.IsInf(typed, 0) || math.IsNaN(typed)
-+	case map[string]interface{}:
-+		for _, item := range typed {
-+			if hasNonFinite(item) {
-+				return true
-+			}
-+		}
-+	case []interface{}:
-+		for _, item := range typed {
-+			if hasNonFinite(item) {
-+				return true
-+			}
-+		}
-+	}
-+	return false
-+}
+ 	if ctx == ContextUnknown {
+ 		return false, "", nil
+ 	}
 ```
 
-**File**: `pkg/operators/extractors/extract_json_precision_test.go` (added, +73/-0)
+**File**: `pkg/fuzz/analyzers/xss/analyzer_test.go` (modified, +74/-1)
 ```diff
-@@ -0,0 +1,73 @@
-+package extractors
+@@ -1,6 +1,79 @@
+ package xss
+ 
+-import "testing"
++import (
++	"fmt"
++	"net/http"
++	"net/http/httptest"
++	"testing"
++
++	"github.com/projectdiscovery/nuclei/v3/pkg/fuzz"
++	"github.com/projectdiscovery/nuclei/v3/pkg/fuzz/analyzers"
++	"github.com/projectdiscovery/nuclei/v3/pkg/fuzz/component"
++	"github.com/projectdiscovery/retryablehttp-go"
++	"github.com/stretchr/testify/require"
++)
++
++func TestAnalyzePathDecodedReflection(t *testing.T) {
++	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		// reflects the decoded path, as most servers do
++		_, _ = fmt.Fprintf(w, "<html><body><p>%s</p></body></html>", r.URL.Path)
++	}))
++	defer srv.Close()
++
++	req, err := retryablehttp.NewRequest(http.MethodGet, srv.URL+"/a%20b", nil)
++	require.NoError(t, err)
++
++	path := component.NewPath()
++	_, err = path.Parse(req)
++	require.NoError(t, err)
++
++	client := retryablehttp.NewClient(retryablehttp.DefaultOptionsSingle)
++	found, details, err := (&XSSAnalyzer{}).Analyze(&analyzers.Options{
++		HttpClient: client,
++		FuzzGenerated: fuzz.GeneratedRequest{
++			Request:       req,
++			Component:     path,
++			Key:           "1",
++			Value:         "a%20bMARK",
++			DecodedValue:  "a bMARK",
++			OriginalValue: "a%20b",
++		},
++	})
++	require.NoError(t, err)
++	require.True(t, found)
++	require.Contains(t, details, "xss-reflected")
++}
++
++func TestAnalyzePathEncodedReflection(t *testing.T) {
++	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		// reflects the request target as sent, without decoding it
++		_, _ = fmt.Fprintf(w, "<html><body><p>%s</p></body></html>", r.RequestURI)
++	}))
++	defer srv.Close()
++
++	req, err := retryablehttp.NewRequest(http.MethodGet, srv.URL+"/a%20b", nil)
++	require.NoError(t, err)
++
++	path := component.NewPath()
++	_, err = path.Parse(req)
++	require.NoError(t, err)
++
++	client := retryablehttp.NewClient(retryablehttp.DefaultOptionsSingle)
++	found, details, err := (&XSSAnalyzer{}).Analyze(&analyzers.Options{
++		HttpClient: client,
++		FuzzGenerated: fuzz.GeneratedRequest{
++			Request:       req,
++			Component:     path,
++			Key:           "1",
++			Value:         "a%20bMARK",
++			DecodedValue:  "a bMARK",
++			OriginalValue: "a%20b",
++		},
++	})
++	require.NoError(t, err)
++	require.True(t, found)
++	require.Contains(t, details, "xss-reflected")
++}
+ 
+ func TestAnalyzeReflectionContext(t *testing.T) {
+ 	const marker = "FUZZ1337MARKER"
+```
+
+**File**: `pkg/fuzz/component/path.go` (modified, +111/-18)
+```diff
+@@ -3,13 +3,13 @@ package component
+ import (
+ 	"context"
+ 	"maps"
++	"net/url"
+ 	"slices"
+ 	"strconv"
+ 	"strings"
+ 
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/fuzz/dataformat"
+ 	"github.com/projectdiscovery/retryablehttp-go"
+-	urlutil "github.com/projectdiscovery/utils/url"
+ )
+ 
+ // Path is a component for a request Path
+@@ -48,10 +48,20 @@ func (q *Path) Name() string {
+ // parsed component
+ func (q *Path) Parse(req *retryablehttp.Request) (bool, error) {
+ 	q.req = req
+-	q.originalPath = req.Path
++	// Origin-form raw request targets keep the path as written in both Path
++	// and RawPath; decode Path so EscapedPath returns RawPath as it is
++	// instead of escaping it again.
++	u := *req.URL.URL
++	if u.RawPath != "" && u.RawPath == u.Path {
++		if decoded, err := url.PathUnescape(u.RawPath); err == nil {
++			u.Path = decoded
++		}
++	}
++	rawPath := u.EscapedPath()
++	q.originalPath = rawPath
+ 	q.value = NewValue("")
+ 
+-	split := strings.Split(req.Path, "/")
++	split := strings.Split(rawPath, "/")
+ 	var segments []string
+ 	for i, segment := range split {
+ 		if segment == "" && i == 0 {
+@@ -118,7 +128,7 @@ func (q *Path) Iterate(callback func(key string, value interface{}) error) (err
+ // SetValue sets a value in the component
+ // for a key
+ func (q *Path) SetValue(key string, value string) error {
+-	escaped := urlutil.PathEncode(value)
++	escaped := encodePathSegment(value)
+ 	if !q.value.SetParsedValue(key, escaped) {
+ 		return ErrSetValue
+ 	}
+@@ -136,7 +146,7 @@ func (q *Path) Delete(key string) error {
+ // Rebuild returns a new request with the
+ // component rebuilt
+ func (q *Path) Rebuild() (*retryablehttp.Request, error) {
+-	// Use the snapshot of the original path to avoid mutation from Clone/UpdateRelPath
++	// Use the snapshot of the original path to avoid mutation across rebuilds
+ 	originalSplit := strings.Split(q.originalPath, "/")
+ 
+ 	// Create a new slice to hold the rebuilt segments
+@@ -182,27 +192,110 @@ func (q *Path) Rebuild() (*retryablehttp.Request, error) {
+ 		segmentIndex++
+ 	}
+ 
+-	// Join the segments back into a path
++	// Join the segments back into an escaped path
+ 	rebuiltPath := strings.Join(rebuiltSegments, "/")
+ 
+-	if unescaped, err := urlutil.PathDecode(rebuiltPath); err == nil {
+-		// this is handle the case where anyportion of path has url encoded data
+-		// by default the http/request official library will escape/encode special characters in path
+-		// to avoid double encoding we unescape/decode already encoded value
+-		//
+-		// if there is a invalid url encoded value like %99 then it will still be encoded as %2599 and not %99
+-		// the only way to make sure it stays as %99 is to implement raw request and unsafe for fuzzing as well
+-		rebuiltPath = unescaped
+-	}
+-
+-	// Clone the request and update the path
++	// Clone the request and update the path directly on url.URL without
++	// re-parsing as a relative URL, so encoded delimiters (%3F, %23, %2F)
++	// stay in the path and existing query parameters and fragments are preserved.
+ 	cloned := q.req.Clone(context.Background())
+-	if err := cloned.UpdateRelPath(rebuiltPath, true); err != nil {
++	if decoded, err := url.PathUnescape(rebuiltPath); err == nil {
++		cloned.Path = decoded
++		// Keep RawPath even when EscapedPath would match it, since the URL
++		// wrapper serializes Path without escaping when RawPath is empty.
+ 		cloned.RawPath = rebuiltPath
++	} else {
++		cloned.Path = rebuiltPath
++		cloned.RawPath = ""
+ 	}
+ 	return cloned, nil
+ }
+ 
++// IsValidPercentEscape reports whether s[i:] starts with a valid %XX
++// percent-encoded triplet.
++func IsValidPercentEscape(s string, i int) bool {
++	return i >= 0 && i < len(s)-2 && s[i] == '%' && isHexDigit(s[i+1]) && isHexDigit(s[i+2])
++}
++
++// EscapeInvalidPercentEscapes escapes bare or incomplete '%' bytes as "%25"
++// while leaving valid %XX triplets and all other bytes untouched so adjacent
++// characters cannot turn a bare '%' into a %XX escape before SetValue encodes
++// the segment.
++func EscapeInvalidPercentEscapes(s string) string {
++	if !strings.ContainsRune(s, '%') {
++		return s
++	}
++	var b strings.Builder
++	written := 0
++	for i := 0; i < len(s); {
++		if s[i] == '%' {
++			if IsValidPercentEscape(s, i) {
++				i += 3
++				continue
++			}
++			if b.Len() == 0 {
++				b.Grow(len(s) + 2)
++			}
++			b.WriteString(s[written:i])
++			b.WriteString("%25")
++			i++
++			written = i
++			continue
++		}
++		i++
++	}
++	if b.Len() == 0 {
++		return s
++	}
++	b.WriteString(s[written:])
++	return b.String()
++}
++
++// encodePathSegment percent-encodes bytes that cannot appear unescaped in
++// net/url.URL.RawPath while preserving valid pre-encoded %XX sequences.
++func encodePathSegment(s string) string {
++	var b strings.Builder
++	b.Grow(len(s))
++	for i := 0; i < len(s); i++ {
++		c := s[i]
++		if c == '%' {
++			if IsValidPercentEscape(s, i) {
++				b.WriteString(s[i : i+3])
++				i += 2
++				continue
++			}
++			b.WriteString("%25")
++			continue
++		}
++		if isValidPathChar(c) {
++			b.WriteByte(c)
++			continue
++		}
++		const uppe
+```
+
+**File**: `pkg/fuzz/component/path_test.go` (modified, +350/-0)
+```diff
+@@ -4,7 +4,9 @@ import (
+ 	"net/http"
+ 	"testing"
+ 
++	"github.com/projectdiscovery/nuclei/v3/pkg/input/types"
+ 	"github.com/projectdiscovery/retryablehttp-go"
++	urlutil "github.com/projectdiscovery/utils/url"
+ 	"github.com/stretchr/testify/require"
+ )
+ 
+@@ -171,6 +173,354 @@ func TestPathComponent_SQLInjection(t *testing.T) {
+ 	t.Logf("Full URL: %s", newReq.String())
+ }
+ 
++func TestURLComponent_ReservedCharactersStayInPath(t *testing.T) {
++	tests := []struct {
++		name               string
++		rawURL             string
++		targetSegment      string
++		payload            string
++		expectedRequestURI string
++	}{
++		{
++			name:               "encoded question mark in another segment",
++			rawURL:             "https://example.com/search/what%3Fx/1?q=1",
++			targetSegment:      "1",
++			payload:            "2",
++			expectedRequestURI: "/search/what%3Fx/2?q=1",
++		},
++		{
++			name:               "encoded hash in another segment",
++			rawURL:             "https://example.com/tag/c%23/1",
++			targetSegment:      "1",
++			payload:            "2",
++			expectedRequestURI: "/tag/c%23/2",
++		},
++		{
++			name:               "encoded slash stays one segment",
++			rawURL:             "https://example.com/files/a%2Fb/x",
++			targetSegment:      "x",
++			payload:            "y",
++			expectedRequestURI: "/files/a%2Fb/y",
++		},
++		{
++			name:               "payload with hash",
++			rawURL:             "https://example.com/user/1?q=1",
++			targetSegment:      "1",
++			payload:            "1' OR 1=1#",
++			expectedRequestURI: "/user/1'%20OR%201=1%23?q=1",
++		},
++		{
++			name:               "payload with question mark",
++			rawURL:             "https://example.com/user/1",
++			targetSegment:      "1",
++			payload:            "x?y=z",
++			expectedRequestURI: "/user/x%3Fy=z",
++		},
++		{
++			name:               "already-encoded payload",
++			rawURL:             "https://example.com/a/b/c",
++			targetSegment:      "b",
++			payload:            "%2e%2e%2f",
++			expectedRequestURI: "/a/%2e%2e%2f/c",
++		},
++		{
++			name:               "special chars and invalid percent keep adjacent encoded slash",
++			rawURL:             "https://example.com/files/a%2Fb/1?x=1&y=2",
++			targetSegment:      "1",
++			payload:            `val"<tag>100%%ZZ`,
++			expectedRequestURI: "/files/a%2Fb/val%22%3Ctag%3E100%25%25ZZ?x=1&y=2",
++		},
++		{
++			name:               "trailing slash and query preserved",
++			rawURL:             "https://example.com/api/v1/items/?x=1&y=2",
++			targetSegment:      "items",
++			payload:            "a%3Fb%23c",
++			expectedRequestURI: "/api/v1/a%3Fb%23c/?x=1&y=2",
++		},
++	}
++
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			req, err := retryablehttp.NewRequest(http.MethodGet, tt.rawURL, nil)
++			require.NoError(t, err)
++
++			p := NewPath()
++			found, err := p.Parse(req)
++			require.NoError(t, err)
++			require.True(t, found)
++
++			matched := false
++			err = p.Iterate(func(key string, value interface{}) error {
++				if value.(string) == tt.targetSegment {
++					matched = true
++					return p.SetValue(key, tt.payload)
++				}
++				return nil
++			})
++			require.NoError(t, err)
++			require.True(t, matched, "expected segment %q to be found", tt.targetSegment)
++
++			rebuilt, err := p.Rebuild()
++			require.NoError(t, err)
++			require.Equal(t, tt.expectedRequestURI, rebuilt.Request.URL.RequestURI())
++
++			dump, err := rebuilt.Dump()
++			require.NoError(t, err)
++			require.Contains(t, string(dump), "GET "+tt.expectedRequestURI+" HTTP/1.1\r\n")
++		})
++	}
++}
++
++func TestURLComponent_EncodedSlashSegmentIndexingAndReset(t *testing.T) {
++	req, err := retryablehttp.NewRequest(http.MethodGet, "https://example.com/files/a%2Fb/x?x=1&y=2#frag", nil)
++	require.NoError(t, err)
++
++	p := NewPath()
++	found, err := p.Parse(req)
++	require.NoError(t, err)
++	require.True(t, found)
++
++	segments := make(map[string]string)
++	err = p.Iterate(func(key string, value interface{}) error {
++		segments[key] = value.(string)
++		return nil
++	})
++	require.NoError(t, err)
++	require.Equal(t, map[string]string{
++		"1": "files",
++		"2": "a%2Fb",
++		"3": "x",
++	}, segments)
++
++	// Simulate single-mode fuzzing across all segments with reset.
++	require.NoError(t, p.SetValue("2", "probe?a#b"))
++	rebuilt1, err := p.Rebuild()
++	require.NoError(t, err)
++	require.Equal(t, "/files/probe%3Fa%23b/x?x=1&y=2", rebuilt1.Request.URL.RequestURI())
++	require.Equal(t, "frag", rebuilt1.Fragment)
++
++	// Reset segment 2 back to its iterated value, then fuzz segment 3.
++	require.NoError(t, p.SetValue("2", segments["2"]))
++	require.NoError(t, p.SetValue("3", "y"))
++	rebuilt2, err := p.Rebuild()
++	require.NoError(t, err)
++	require.Equal(t, "/files/a%2Fb/y?x=1&y=2", rebuilt2.Request.URL.RequestURI())
++	require.Equal(t, "frag", rebuilt2.Fragment)
++
++	t.Run("bracketed segment preserves original encoding on reset", func(t *testing.T) {
++		for _, tc := range []struct {
++			name        string
++			rawURL      string
++			wantSegment string
++			wantURI     string
++		}{
++			{
++				name:     
+```
+
+**File**: `pkg/fuzz/execute.go` (modified, +4/-0)
+```diff
+@@ -81,6 +81,10 @@ type GeneratedRequest struct {
+ 	FuzzedKeys []string
+ 	// Value is the value for the request
+ 	Value string
++	// DecodedValue is Value as the target sees it once percent-escapes are
++	// decoded, for matching against reflections in responses. Value stays
++	// escaped so the request can be replayed.
++	DecodedValue string
+ 	// OriginalValue is the original value for the request
+ 	OriginalValue string
+ 	// OriginalPayload is the original payload for the request
+```
+
+**File**: `pkg/fuzz/parts.go` (modified, +151/-14)
+```diff
+@@ -2,6 +2,8 @@ package fuzz
+ 
+ import (
+ 	"io"
++	"net/url"
++	"regexp"
+ 	"strconv"
+ 	"strings"
+ 	"unicode/utf8"
+@@ -26,7 +28,7 @@ func (rule *Rule) checkRuleApplicableOnComponent(component component.Component)
+ 	}
+ 	foundAny := false
+ 	_ = component.Iterate(func(key string, value interface{}) error {
+-		if rule.matchKeyOrValue(key, types.ToString(value)) {
++		if rule.matchComponentKeyOrValue(component, key, types.ToString(value)) {
+ 			foundAny = true
+ 			return io.EOF
+ 		}
+@@ -35,6 +37,30 @@ func (rule *Rule) checkRuleApplicableOnComponent(component component.Component)
+ 	return foundAny
+ }
+ 
++// matchComponentKeyOrValue matches key/value filters for a component.
++// For path components, percent-encoded segments are unescaped before matching
++// value regexes so filters evaluate against decoded segment text.
++func (rule *Rule) matchComponentKeyOrValue(comp component.Component, key, value string) bool {
++	if comp != nil && comp.Name() == component.RequestPathComponent && len(rule.valuesRegex) > 0 && strings.ContainsRune(value, '%') {
++		if decoded, err := url.PathUnescape(value); err == nil {
++			value = decoded
++		}
++	}
++	return rule.matchKeyOrValue(key, value)
++}
++
++// decodeComponentValue returns value as the target sees it. Path segments are
++// kept percent-encoded for replay, so they are unescaped here; values of other
++// components are returned as they are.
++func decodeComponentValue(comp component.Component, value string) string {
++	if comp != nil && comp.Name() == component.RequestPathComponent {
++		if decoded, err := url.PathUnescape(component.EscapeInvalidPercentEscapes(value)); err == nil {
++			return decoded
++		}
++	}
++	return value
++}
++
+ // executePartComponent executes this rule on a given component and payload
+ func (rule *Rule) executePartComponent(input *ExecuteRuleInput, payload ValueOrKeyValue, ruleComponent component.Component) error {
+ 	// Note: component needs to be cloned because they contain values copied by reference
+@@ -54,7 +80,7 @@ func (rule *Rule) executePartComponentOnValues(input *ExecuteRuleInput, payloadS
+ 	var fuzzedKeys []string
+ 	finalErr := ruleComponent.Iterate(func(key string, value interface{}) error {
+ 		valueStr := types.ToString(value)
+-		if !rule.matchKeyOrValue(key, valueStr) {
++		if !rule.matchComponentKeyOrValue(ruleComponent, key, valueStr) {
+ 			// ignore non-matching keys
+ 			return nil
+ 		}
+@@ -206,6 +232,7 @@ func (rule *Rule) execWithInput(input *ExecuteRuleInput, httpReq *retryablehttp.
+ 		Key:             key,
+ 		FuzzedKeys:      append([]string(nil), fuzzedKeys...),
+ 		Value:           value,
++		DecodedValue:    decodeComponentValue(component, value),
+ 		OriginalValue:   originalValue,
+ 		OriginalPayload: originalPayload,
+ 	}
+@@ -225,6 +252,7 @@ func (rule *Rule) executeEvaluate(input *ExecuteRuleInput, key, value, payload s
+ // executeEvaluateOn is executeEvaluate for a value of ruleComponent. When the
+ // component escapes the values it decoded, the parts of value joined with the
+ // payload are escaped and a plain payload is escaped while markup is kept.
++// A path keeps the percent-escapes of value as they are.
+ func (rule *Rule) executeEvaluateOn(input *ExecuteRuleInput, ruleComponent component.Component, key, value, payload string, interactshURLs []string) (string, []string, error) {
+ 	values := generators.MergeMaps(rule.options.Variables.GetAll(), map[string]interface{}{
+ 		"value": value,
+@@ -245,8 +273,9 @@ func (rule *Rule) executeEvaluateOn(input *ExecuteRuleInput, ruleComponent compo
+ 	if escaper, ok := ruleComponent.(component.ValueEscaper); ok {
+ 		escape = func(s string) string { return escaper.EscapeValue(key, s) }
+ 	}
++	preservePercentEscapes := ruleComponent != nil && ruleComponent.Name() == component.RequestPathComponent
+ 	replacement := escapePayload(ruleComponent, key, result.Text)
+-	replaced := rule.executeRuleTypes(input, value, replacement, escape)
++	replaced := rule.executeRuleTypes(input, value, replacement, preservePercentEscapes, escape)
+ 
+ 	return replaced, result.InteractURLs, nil
+ }
+@@ -286,15 +315,19 @@ func setEvaluatedValue(ruleComponent component.Component, key, evaluated string)
+ // ex: prefix, postfix, infix, replace , replace-regex
+ //
+ // escape, when set, is applied to the parts of value kept around replacement.
+-func (rule *Rule) executeRuleTypes(_ *ExecuteRuleInput, value, replacement string, escape func(string) string) string {
++// preservePercentEscapes keeps the %XX escapes of a path value intact.
++func (rule *Rule) executeRuleTypes(_ *ExecuteRuleInput, value, replacement string, preservePercentEscapes bool, escape func(string) string) string {
+ 	original := func(s string) string {
+ 		if escape == nil {
+ 			return s
+ 		}
+ 		return escape(s)
+ 	}
+ 	var builder strings.Builder
+-	if rule.ruleType == prefixRuleType || rule.ruleType == postfixRuleType {
++	if rule.ruleType == prefixRuleType || rule.ruleType == postfixRuleType || rule.ruleType == infixRuleType {
++		if preservePercentEscapes {
++			replacement = com
+```
+
+**File**: `pkg/fuzz/parts_compile_test.go` (modified, +1/-1)
+```diff
+@@ -117,7 +117,7 @@ func TestInfixKeepsRunesWhole(t *testing.T) {
+ 	}
+ 	for _, test := range tests {
+ 		t.Run(test.value, func(t *testing.T) {
+-			got := rule.executeRuleTypes(nil, test.value, "X", nil)
++			got := rule.executeRuleTypes(nil, test.value, "X", false, nil)
+ 			require.True(t, utf8.ValidString(got), "fuzzed value must stay valid UTF-8")
+ 			require.Equal(t, test.want, got)
+ 		})
+```
+
+**File**: `pkg/fuzz/parts_path_test.go` (added, +1309/-0)
+```diff
+@@ -0,0 +1,1309 @@
++package fuzz
 +
 +import (
++	"context"
++	"net/http"
++	"regexp"
++	"strconv"
 +	"strings"
 +	"testing"
 +
++	"github.com/projectdiscovery/nuclei/v3/pkg/fuzz/component"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
++	"github.com/projectdiscovery/nuclei/v3/pkg/types"
++	"github.com/projectdiscovery/retryablehttp-go"
++	urlutil "github.com/projectdiscovery/utils/url"
 +	"github.com/stretchr/testify/require"
 +)
 +
-+// A JSON integer wider than 2^53 does not survive a float64 round trip. The
-+// extractor used to decode with float64, so an id such as a Discord or
-+// Twitter snowflake came back with its last digits changed.
-+func TestExtractJSONKeepsIntegersExact(t *testing.T) {
-+	tests := []struct {
-+		name   string
-+		corpus string
-+		query  string
-+		want   []string
-+	}{
-+		{"small integer", `{"v":42}`, ".v", []string{"42"}},
-+		{"two to the fifty third plus one", `{"n":9007199254740993}`, ".n", []string{"9007199254740993"}},
-+		{"eighteen digit id", `{"id":741234567890123456}`, ".id", []string{"741234567890123456"}},
-+		{"twenty digit id", `{"id":12345678901234567890}`, ".id", []string{"12345678901234567890"}},
-+		{"negative twenty digit id", `{"id":-12345678901234567890}`, ".id", []string{"-12345678901234567890"}},
-+		{"nested id", `{"user":{"id":741234567890123456}}`, ".user.id", []string{"741234567890123456"}},
-+		{"id in an array", `{"ids":[1,741234567890123456]}`, ".ids[]", []string{"1", "741234567890123456"}},
-+		{"float keeps its value", `{"v":1.5}`, ".v", []string{"1.5"}},
-+		{"exponent keeps its value", `{"v":1e20}`, ".v", []string{"100000000000000000000"}},
-+		{"integer written as a float", `{"v":1.0}`, ".v", []string{"1"}},
-+		{"id sent as a string", `{"id":"741234567890123456"}`, ".id", []string{"741234567890123456"}},
-+		{"exponent too large for a float", `{"v":1e400}`, ".v", nil},
-+		{"negative exponent too large for a float", `{"v":-1e400}`, ".v", nil},
-+		{"id next to an overflowing exponent", `{"v":1e400,"id":741234567890123456}`, ".id", []string{"741234567890123456"}},
-+		{"composite result carrying an overflowing exponent", `{"v":1e400}`, ".", nil},
-+		{"array result carrying an overflowing exponent", `{"v":[1e400]}`, ".v", nil},
-+		{"integer at the length bound", `{"v":1` + strings.Repeat("0", 1023) + `}`, ".v", []string{"1" + strings.Repeat("0", 1023)}},
-+		{"integer past the length bound", `{"v":1` + strings.Repeat("0", 1024) + `,"id":"x"}`, ".id", nil},
-+		{"nested negative integer past the length bound", `{"a":[{"v":-1` + strings.Repeat("0", 1024) + `}],"id":"x"}`, ".id", nil},
-+		{"long mantissa with an exponent past the length bound", `{"v":1` + strings.Repeat("7", 1100) + `e5,"id":"x"}`, ".id", nil},
-+		{"long mantissa with a fraction and an overflowing exponent", `{"v":1` + strings.Repeat("7", 1100) + `.5e999,"id":"x"}`, ".id", nil},
-+		{"long mantissa with a negative exponent past the length bound", `{"v":1` + strings.Repeat("7", 1100) + `e-5,"id":"x"}`, ".id", nil},
-+		{"long integer part followed by a fraction", `{"v":1` + strings.Repeat("7", 1100) + `.5,"id":"x"}`, ".id", nil},
-+		{"long fraction with a small exponent", `{"v":1.` + strings.Repeat("0", 2000) + `e2,"id":"x"}`, ".id", []string{"x"}},
-+		{"long decimal is not an integer", `{"v":1.` + strings.Repeat("0", 2000) + `,"id":"x"}`, ".id", []string{"x"}},
-+		{"trailing text after the document", `{"id":1} garbage`, ".id", nil},
-+		{"second document after the first", `{"id":1}{"id":2}`, ".id", nil},
-+		{"trailing whitespace is not content", "{\"id\":1}  \n\t", ".id", []string{"1"}},
-+	}
-+	for _, test := range tests {
-+		t.Run(test.name, func(t *testing.T) {
-+			extractor := &Extractor{
-+				Type: ExtractorTypeHolder{ExtractorType: JSONExtractor},
-+				JSON: []string{test.query},
-+			}
-+			require.NoError(t, extractor.CompileExtractors())
++func executePathRule(t *testing.T, targetURL string, rule *Rule) ([]string, error) {
++	t.Helper()
 +
-+			got := extractor.ExtractJSON(test.corpus)
-+			require.Len(t, got, len(test.want))
-+			for _, want := range test.want {
-+				_, ok := got[want]
-+				require.Truef(t, ok, "extracted %v, want it to contain %q", keys(got), want)
-+			}
-+		})
-+	}
-+}
-+
-+func keys(m map[string]struct{}) []string {
-+	out := make([]string, 0, len(m))
-+	for k := range m {
-+		out = append(out, k)
-+	}
-+	return out
-+}
-```
-
----
-
-### Incident Patch 3: `eecbea62` (2026-12-27)
-**Commit Message**: fix(code): decide a run's outcome where the worker returns it (#9280)
-
-**File**: `pkg/protocols/code/code.go` (modified, +7/-8)
-```diff
-@@ -35,7 +35,6 @@ import (
- 	protocolutils "github.com/projectdiscovery/nuclei/v3/pkg/protocols/utils"
- 	templateTypes "github.com/projectdiscovery/nuclei/v3/pkg/templates/types"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/types"
--	contextutil "github.com/projectdiscovery/utils/context"
- 	"github.com/projectdiscovery/utils/errkit"
- )
- 
-@@ -312,8 +311,8 @@ func (request *Request) ExecuteWithResults(input *contextargs.Context, dynamicVa
- 	runMetaSrc := metaSrc
- 	ctx, cancel := context.WithTimeoutCause(input.Context(), request.options.Options.GetTimeouts().CodeExecutionTimeout, ErrCodeExecutionDeadline)
- 	defer cancel()
--	// Note: we use contextutil despite the fact that gozero accepts context as argument
--	gOutput, err := contextutil.ExecFuncWithTwoReturns(ctx, func() (*gozerotypes.Result, error) {
-+	// the run is given its own context with the code execution deadline
-+	gOutput, err, completed := execFuncWithOutcome(ctx, func() (*gozerotypes.Result, error) {
- 		// Cleanup runs in the worker so a timed-out run still owns its source
- 		// until the engine returns. gozero closes this descriptor before it runs
- 		// the source (EarlyCloseFileDescriptor), and its Cleanup stops at that
-@@ -342,10 +341,10 @@ func (request *Request) ExecuteWithResults(input *contextargs.Context, dynamicVa
- 		}
- 		return request.gozero.Eval(ctx, src, metaSrc)
- 	})
--	// the outcome is read here, at the execution boundary: a run that finished
--	// before its deadline is a finished run, even if the deadline passes while
--	// its output is logged
--	unfinished := ctx.Err() != nil
-+	// the outcome is the one the helper reported: a run that finished before its
-+	// deadline is a finished run, even if the deadline passes while its output is
-+	// logged, and reading ctx.Err() here could not tell the two apart
-+	unfinished := !completed
- 	if gOutput == nil {
- 		// write error to stderr buff
- 		var buff bytes.Buffer
-@@ -450,7 +449,7 @@ func (request *Request) ExecuteWithResults(input *contextargs.Context, dynamicVa
- 			request.registerInteractshWithoutResponse(input, data, interactshURLs)
- 		}
- 		request.options.Progress.IncrementFailedRequestsBy(1)
--		return errkit.Wrap(ctx.Err(), "code execution stopped before the script finished")
-+		return stoppedRunError(ctx, err)
- 	}
- 
- 	// todo #1: interactsh async callback should be eliminated as it lead to ton of code duplication
-```
-
-**File**: `pkg/protocols/code/exec_outcome.go` (added, +97/-0)
-```diff
-@@ -0,0 +1,97 @@
-+package code
-+
-+import (
-+	"context"
-+	"errors"
-+	"os/exec"
-+
-+	"github.com/projectdiscovery/utils/errkit"
-+)
-+
-+// execResult is what a worker produced, sent once it returns.
-+type execResult[T any] struct {
-+	value T
-+	err   error
-+}
-+
-+// execFuncWithOutcome runs fn and reports whether fn's result is the run's
-+// answer, rather than the run being stopped before it produced one.
-+//
-+// The outcome cannot be read from the context afterwards: a worker that returns
-+// its result as the deadline expires leaves ctx.Err() non-nil, and the caller
-+// then cannot tell a finished run from one the deadline stopped. A result that
-+// is already there when the context is done is the run's result, and a result
-+// that carries the interruption itself, which is what an engine returns when its
-+// command is killed, is a stopped run: the output it carries is partial.
-+//
-+// fn must not cancel the context it is given: a cancellation from inside the
-+// worker is the run stopping itself, and the helper reports it as a stop unless
-+// the result arrived first.
-+func execFuncWithOutcome[T any](ctx context.Context, fn func() (T, error)) (T, error, bool) {
-+	results := make(chan execResult[T], 1)
-+	go func() {
-+		value, err := fn()
-+		results <- execResult[T]{value: value, err: err}
-+	}()
-+
-+	result, produced := awaitOutcome(ctx, results)
-+	if !produced {
-+		var zero T
-+		return zero, ctx.Err(), false
-+	}
-+	if interrupted(result.err) || killedByDeadline(ctx, result.err) {
-+		var zero T
-+		return zero, result.err, false
-+	}
-+	return result.value, result.err, true
-+}
-+
-+// awaitOutcome waits for the worker's result or for the context to be done, and
-+// reports whether a result was produced. A result that has already arrived when
-+// the context is done is the run's result.
-+func awaitOutcome[T any](ctx context.Context, results <-chan execResult[T]) (execResult[T], bool) {
-+	select {
-+	case result := <-results:
-+		return result, true
-+	case <-ctx.Done():
-+		select {
-+		case result := <-results:
-+			return result, true
-+		default:
-+			return execResult[T]{}, false
-+		}
-+	}
-+}
-+
-+// interrupted reports whether err is the run being stopped rather than the
-+// script failing on its own: an engine whose command is killed returns the
-+// context's error, and the output it carries is partial.
-+func interrupted(err error) bool {
-+	return errors.Is(err, context.DeadlineExceeded) || errors.Is(err, context.Canceled)
-+}
-+
-+// killedByDeadline reports whether err is a local command the deadline killed:
-+// gozero returns the command's own error ("signal: killed"), not the context's.
-+// Only a command ended by a signal once the context is done counts: a script
-+// that exited with its own failing code is a finished run, and its output is
-+// its answer.
-+func killedByDeadline(ctx context.Context, err error) bool {
-+	if ctx.Err() == nil {
-+		return false
-+	}
-+	var exitErr *exec.ExitError
-+	return errors.As(err, &exitErr) && exitErr.ExitCode() == -1
-+}
-+
-+// stoppedRunError is the error of a run that never finished: the context's when
-+// it is done, and the run's own otherwise. An engine with a timeout of its own
-+// (the docker sandbox) can end first with an error that wraps the deadline while
-+// the context is still live, and wrapping the nil context error would report
-+// the failed run as a success.
-+func stoppedRunError(ctx context.Context, runErr error) error {
-+	cause := ctx.Err()
-+	if cause == nil {
-+		cause = runErr
-+	}
-+	return errkit.Wrap(cause, "code execution stopped before the script finished")
-+}
-```
-
-**File**: `pkg/protocols/code/exec_outcome_test.go` (added, +211/-0)
-```diff
-@@ -0,0 +1,211 @@
-+package code
-+
-+import (
-+	"context"
-+	"errors"
-+	"fmt"
-+	"os/exec"
-+	"runtime"
-+	"testing"
-+	"time"
-+
-+	"github.com/projectdiscovery/gozero/cmdexec"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+// a run that finished before its deadline is a finished run, even when the
-+// deadline passes before its output is logged
-+func TestExecFuncWithOutcomeKeepsARunThatFinished(t *testing.T) {
-+	ctx, cancel := context.WithCancel(context.Background())
-+	defer cancel()
-+
-+	value, err, completed := execFuncWithOutcome(ctx, func() (string, error) {
-+		return "patched", nil
++	err := rule.Compile(nil, &protocols.ExecutorOptions{
++		Variables: newFuzzTestVariables(),
++		Options:   &types.Options{},
 +	})
-+	require.True(t, completed, "a run that returned its result was reported as unfinished")
-+	require.Equal(t, "patched", value)
 +	require.NoError(t, err)
 +
-+	// the deadline passes while the result is being logged: the outcome the
-+	// helper reported does not change
-+	cancel()
-+	require.True(t, completed)
-+	require.ErrorIs(t, ctx.Err(), context.Canceled)
++	req, err := retryablehttp.NewRequest(http.MethodGet, targetURL, nil)
++	require.NoError(t, err)
++
++	var uris []string
++	err = rule.Execute(&ExecuteRuleInput{
++		Input:       contextargs.NewWithInput(context.Background(), targetURL),
++		BaseRequest: req,
++		Callback: func(gr GeneratedRequest) bool {
++			uris = append(uris, gr.Request.Request.URL.RequestURI())
++			return true
++		},
++	})
++	return uris, err
 +}
 +
-+// a worker that has not produced a result when the context is done was stopped
-+// by it, and the worker is released only for the test to end
-+func TestExecFuncWithOutcomeReportsAWorkerThatIsStillRunning(t *testing.T) {
-+	ctx, cancel := context.WithCancel(context.Background())
-+	release := make(chan struct{})
-+	t.Cleanup(func() {
-+		cancel()
-+		close(release)
-+	})
++func TestPathRuleInfixPreservesPercentEncodedSequences(t *testing.T) {
++	t.Parallel()
 +
-+	blocked := make(chan struct{})
-+	done := make(chan bool, 1)
-+	go func() {
-+		_, _, completed := execFuncWithOutcome(ctx, func() (string, error) {
-+			close(blocked)
-+			<-release
-+			return "patched", nil
++	tests := []struct {
++		name         string
++		targetURL    string
++		mode         string
++		payload      string
++		expectedURIs []string
++	}{
++		{
++			name:         "encoded space in middle",
++			targetURL:    "https://example.com/a%20b",
++			mode:         "single",
++			payload:      "X",
++			expectedURIs: []string{"/aX%20b"},
++		},
++		{
++			name:         "single encoded space segment",
++			targetURL:    "https://example.com/%20",
++			mode:         "single",
++			payload:      "X",
++			expectedURIs: []string{"/%20X"},
++		},
++		{
++			name:         "two consecutive encoded spaces",
++			targetURL:    "https://example.com/a%20%20b",
++			mode:         "single",
++			payload:      "X",
++			expectedURIs: []string{"/a%20X%20b"},
++		},
++		{
++			name:         "encoded slash in middle",
++			targetURL:    "https://example.com/a%2Fb",
++			mode:         "single",
++			payload:      "X",
++			expectedURIs: []string{"/aX%2Fb"},
++		},
++		{
++			name:         "single encoded slash segment",
++			targetURL:    "https://example.com/%2F",
++			mode:         "single",
++			payload:      "X",
++			expectedURIs: []string{"/%2FX"},
++		},
++		{
++			name:         "lowercase encoded slash",
++			targetURL:    "https://example.com/a%2fb",
++			mode:         "single",
++			payload:      "X",
++			expectedURIs: []string{"/aX%2fb"},
++		},
++		{
++			name:         "two encoded spaces only",
++			targetURL:    "https://example.com/%20%20",
++			mode:         "single",
++			payload:      "X",
++			expectedURIs: []string{"/%20X%20"},
++		},
++		{
++			name:         "encoded space at end",
++			targetURL:    "https://example.com/ab%20",
++			mode:         "single",
++			payload:      "X",
++			expectedURIs: []string{"/aXb%20"},
++		},
++		{
++			name:         "encoded space at start",
++			targetURL:    "https://example.com/%20ab",
++			mode:         "single",
++			payload:      "X",
++			expectedURIs: []string{"/%20Xab"},
++		},
++		{
++			name:         "double-encoded percent stays intact",
++			targetURL:    "https://example.com/%2520",
++			mode:         "single",
++			payload:      "X",
++			expectedURIs: []string{"/%25X20"},
++		},
++		{
++			name:         "query string preserved with infix",
++			targetURL:    "https://example.com/a%20b?k=1",
++			mode:         "single",
++			payload:      "X",
++			expectedURIs: []string{"/aX%20b?k=1"},
++		},
++		{
++			name:         "reserved delimiter payload in infix",
++			targetURL:    "https://example.com/a%20b?k=1",
++			mode:         "single",
++			payload:      "?#",
++			expectedURIs: []string{"/a%3F%23%20b?k=1"},
++		},
++		{
++			name:         "multiple mode across encoded segments",
++			targetURL:    "https://example.com/a%20b/a%2Fb",
++			mode:         "multiple",
++			payload:      "X",
++			expectedURIs: []string{"/aX%20b/aX%2Fb"},
++		},
++		{
++			name:         "utf8 percent-encoded segment keeps triplets intact",
++			targetURL:    "https://example.com/%D0%BF",
++			mode:         "single",
++			payload:      "X",
++			expectedURIs: []string{"/%D0X%BF"},
++		},
++	}
++
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			t.Parallel()
++
++			rule := &Rule{
++				Part: component.RequestPathComponent,
++				Type: "infix",
++				Mode: tt.mode,
++				Fuzz: SliceOrMapSlice{Value: []string{tt.payload}},
++			}
++
++			got, err := executePathRule(t, tt.targetURL, rule)
++			require.NoError(t, err)
++			require.Equal(t, tt.expectedURIs, got)
 +		})
-+		done <- completed
-+	}()
-+
-+	<-blocked
-+	cancel()
-+	require.False(t, <-done)
-+}
-+
-+// an engine that is killed returns the interruption with its partial output: the
-+// run is a stopped run, and the partial output is not its answer
-+func TestExecFuncWithOutcomeTreatsAnInterruptedResultAsUnfinished(t *testing.T) {
-+	ctx, cancel := context.WithCancel(context.Background())
-+	defer cancel()
-+
-+	value, err, completed := execFuncWithOutcome(ctx, func() (string, error) {
-+		return "partial", context.DeadlineExceeded
-+	})
-+	require.False(t, completed, "a killed run's partial output was reported as a finished run")
-+	require.ErrorIs(t, err, context.DeadlineExceeded)
-+	require.Equal(t, "", value)
-+}
-+
-+// an ordinary failure is a finished run: the script ran and failed, and its
-+// output is the run's answer
-+func TestExecFuncWithOutcomeKeepsAFailedScriptFinished(t *testing.T) {
-+	ctx, cancel := context.WithCancel(context.Background())
-+	defer cancel()
-+
-+	value, err, completed := execFuncWithOutcome(ctx, func() (string, error) {
-+		return "boom", errors.New("exit status 1")
-+	})
-+	require.True(t, completed)
-+	require.Equal(t, "boom", value)
-+	require.EqualError(t, err, "exit status 1")
-+}
-+
-+// a result that has already arrived when the context is done is the run's
-+// result, whichever branch the select reads first
-+func TestAwaitOutcomeKeepsAResultThatIsAlreadyThere(t *testing.T) {
-+	for i := 0; i < 100; i++ {
-+		ctx, cancel := context.WithCancel(context.Background())
-+		cancel()
-+
-+		results := make(chan execResult[string], 1)
-+		results <- execResult[string]{value: "patched"}
-+
-+		result, produced := awaitOutcome(ctx, results)
-+		require.True(t, produced, "a result that had already arrived was dropped for the deadline")
-+		require.Equal(t, "patched", result.value)
 +	}
 +}
 +
-+// nothing published when the context is done is a stopped run
-+func TestAwaitOutcomeReportsAWorkerThatDidNotPublish(t *testing.T) {
-+	ctx, cancel := context.WithCancel(context.Background())
-+	cancel()
++func TestPathRuleValuesFilterMatchesDecodedSegments(t *testing.T) {
++	t.Parallel()
 +
-+	result, produced := awaitOutcome(ctx, make(chan execResult[string], 1))
-+	require.False(t, produced)
-+	require.Equal(t, "", result.value)
-+}
-+
-+// lateWaiter is the run's context as seen by a caller scheduled only after the
-+// worker returned: its Done is never read first, and Err is the deadline's.
-+type lateWaiter struct{ context.Context }
-+
-+func (lateWaiter) Done() <-chan struct{} { return nil }
-+
-+// a script the deadline killed comes back from gozero with "signal: killed",
-+// not the context's error: when that result reaches a late caller first, the
-+// run is still a stopped run and its partial output is not its answer
-+func TestExecFuncWithOutcomeTreatsAKilledScriptAsUnfinished(t *testing.T) {
-+	if runtime.GOOS == "windows" {
-+		t.Skip("a killed process exits with code 1 on windows, not by a signal")
-+	}
-+	if _, err := exec.LookPath("sh"); err != nil {
-+		t.Skip("sh is not available")
-+	}
-+	ctx, cancel := context.WithTimeout(context.Background(), 100*time.Millisecond)
-+	defer cancel()
-+
-+	value, err, completed := execFuncWithOutcome(lateWaiter{ctx}, func() (string, error) {
-+		cmd, err := cmdexec.NewCommand("sh", "-c", "echo partial; exec sleep 5")
-+		if err != nil {
-+			return "", err
-+		}
-+		res, err := cmd.Execute(ctx)
-+		return res.Stdout.String(), err
-+	})
-+	require.Error(t, err)
-+	require.False(t, completed, "a killed script's partial output was reported as a finished run: %v", err)
-+	require.Equal(t, "", value)
-+}
-+
++	tests := []struct {
++		name             string
++		targetURL        string
++		keys             []string
++		valuesRegex      []string
++		expectedURIs     []string
++		expectNotApplied bool
++	}{
++		{
++			name:         "decoded space filter matches encoded segment",
++			targ
 ```
 
 #### Recent Merged Pull Requests:
@@ -3248,50 +3289,48 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. javascript): bound a script's call depth and recover its panic
+## X. templates): expand include directives before the template is compiled
 
 **RULE**:
-When implementing operations in `pkg/js/compiler/compiler.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `lib/sdk.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8b0a09bc`: javascript): bound a script's call depth and recover its panic. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `807004d3`: templates): expand include directives before the template is compiled. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/js/compiler/compiler.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `lib/sdk.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-
-	// exportedResult is the value the script returned, as a Go value, and
-	// resultSuccess its boolean form. The session fills both in the goroutine
-	// that ran the script: exporting the result runs the script's getters, so
-	// it has to stay under the recover and the execution timeout that only
-	// cover that goroutine.
-	exportedResult any
-	resultSuccess  bool
-	_, err := ExecuteProgram(ctx, program, args, opts)
-		// the error's text was taken in the goroutine that ran the script, so
-		// nothing here runs the script's own code again
-	res["response"] = opts.exportedResult
-	res["success"] = opts.resultSuccess
+		// A template whose requests all come from an include fails the parse
+		// before the refusal below is reached, so ask the bytes first and report
+		// why it cannot be signed instead of the parse error.
+		if refuseErr := templates.RefuseIncludeForSigning(data); refuseErr != nil {
+			return data, refuseErr
+		}
+		return data, err
+	}
+	if len(tmpl.Workflows) > 0 {
+		return data, templates.ErrNotATemplate
+	}
+	// the same refusal the file signer applies: a template that carries an
+	// include directive cannot be signed into something the loader accepts. It is
+	// asked before the signed check, or an already signed template that carries a
+	// directive is reported as signed here and then refused when it is loaded.
+	if err := templates.RefuseIncludeForSigning(data); err != nil {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	results, err := ExecuteProgram(ctx, program, args, opts)
-		if val, ok := err.(*goja.Exception); ok {
-			if x := val.Unwrap(); x != nil {
-				err = x
-			}
-		}
-	res["response"] = results.Export()
-	res["success"] = results.ToBoolean()
+	if len(tmpl.Workflows) > 0 {
+		return data, templates.ErrNotATemplate
+	}
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8b0a09bc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `807004d3` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

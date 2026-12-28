@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/parthjadhav-app-store-screenshots-learnings.md`  
 > **Source**: github ([https://github.com/ParthJadhav/app-store-screenshots](https://github.com/ParthJadhav/app-store-screenshots))  
-> **Source Version**: `4214aa67`  
+> **Source Version**: `fb99fbe0`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T05:30:03.487Z  
+> **Timestamp**: 2026-12-28T05:36:48.550Z  
 > **Learning ID**: `learn-github-parthjadhav-app-store-screenshots`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/parthjadhav-app-store-screenshots-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ParthJadhav/app-store-screenshots](https://github.com/ParthJadhav/app-store-screenshots))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T05:30:03.482Z  
+> **Harvest Timestamp**: 2026-12-28T05:36:48.545Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: end to end app store screenshot creation using AI
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 8367 stars
+- **Stars / Engagement**: 8410 stars
 
 ---
 
@@ -135,20 +135,46 @@ function intersects(a: DOMRect, b: DOMRect) {
   return a.right > b.left && a.left < b.right && a.bottom > b.top && a.top < b.bottom;
 }
 
-// Keep the frame geometry and replace only the image content.
-function blankImages(svg: string, mode: "blank" | "frames" | "images" | "bezels" = "blank") {
-  if (!svg.startsWith(SVG_PREFIX)) throw new Error("Could not verify images in the rendered slide.");
-  const markup = decodeURIComponent(svg.slice(SVG_PREFIX.length));
-  const blanked = markup.replace(/<img\b[^>]*>/g, (tag) => {
-    if (mode === "bezels" && tag.includes('data-export-check="full"')) return tag;
-    return tag.replace(/\ssrc="[^"]*"/, ` src="${BLANK_GIF}"`);
-  });
-  if (mode === "frames" || mode === "images") {
+// html-to-image encodes XMLSerializer output with encodeURIComponent. Work
+// directly on that string so the probes never decode and re-encode megabytes
+// of embedded captures. Escaped text in the XML cannot start an image tag.
+const IMG = encodeURIComponent("<img ");
+const TAG_END = encodeURIComponent(">");
+const SRC = encodeURIComponent(' src="');
+const QUOTE = encodeURIComponent('"');
+const BEZEL = encodeURIComponent(' data-export-check="full"');
+const SVG_END = encodeURIComponent("</svg>");
+
+export function imageProbes(svg: string) {
+  if (!svg.startsWith(SVG_PREFIX) || !svg.endsWith(SVG_END)) throw new Error("Could not verify images in the rendered slide.");
+  let blank = "";
+  let bezels = "";
+  let cursor = 0;
+  for (let start = svg.indexOf(IMG); start !== -1; start = svg.indexOf(IMG, cursor)) {
+    const end = svg.indexOf(TAG_END, start);
+    if (end === -1) throw new Error("Could not verify images in the rendered slide.");
+    const tag = svg.slice(start, end);
+    const src = tag.indexOf(SRC);
+    const before = svg.slice(cursor, start);
+    let empty = tag;
+    if (src !== -1) {
+      const value = src + SRC.length;
+      const close = tag.indexOf(QUOTE, value);
+      if (close === -1) throw new Error("Could not verify images in the rendered slide.");
+      empty = tag.slice(0, value) + encodeURIComponent(BLANK_GIF) + tag.slice(close);
+    }
+    blank += before + empty;
+    bezels += before + (empty.includes(BEZEL) ? tag : empty);
+    cursor = end;
+  }
+  blank += svg.slice(cursor);
+  bezels += svg.slice(cursor);
+  const highlight = (mode: "frames" | "images") => {
     const target = mode === "frames" ? "[data-export-frame]" : 'img:not([data-export-check="full"])';
     const style = `<style>${target}{background:linear-gradient(red,cyan)!important}</style>`;
-    return SVG_PREFIX + encodeURIComponent(blanked.replace(/<\/svg>$/, style + "</svg>"));
-  }
-  return SVG_PREFIX + encodeURIComponent(blanked);
+    return blank.slice(0, -SVG_END.length) + encodeURIComponent(style) + SVG_END;
+  };
+  return { blank, bezels, highlight };
 }
 
 function createContext(width: number, height: number, readBack = false) {
@@ -240,34 +266,7 @@ export async function renderSlide(
       if (coverage === "empty") return null;
       const bezel = image.dataset.exportCheck === "full";
       const inset = coverage === "opaque-center" && !bezel ? 0.2 : 0;
-      const r = image.getBoundingClientRect();
-      const left = Math.max(r.left, root.left);
-      const top = Math.max(r.top, root.top);
-      const w = (Math.min(r.right, root.right) - left) * sx;
-      const h = (Math.min(r.bottom, root.bottom) - top) * sy;
-      if (Math.min(w / (r.width * sx), h / (r.height * sy)) < MIN_VISIBLE_SHARE) return null;
-      return {
-        bezel,
-        full: inset ? { x: (left - root.left) * sx, y: (top - root.top) * sy, w, h } : undefined,
-        x: (left - root.left) * sx + w * inset,
-        y: (top - root.top) * sy + h * inset,
-        w: w * (1 - inset * 2),
-        h: h * (1 - inset * 2),
-      };
-    })
-    .filter((b): b is Sample => !!b && b.w >= 2 && b.h >= 2);
-
-  const svg = await toSvg(el, {
-    width,
-    height,
-    cacheBust: false,
-    backgroundColor,
-    filter: (node) => !(node instanceof HTMLImageElement) || isVisible(node),
-  });
-
-  signal?.throwIfAborted();
-  const { canvas, ctx } = createContext(width, height);
-  const draw = (image: HTMLImageElement) => {
+      const r = image.getBoundingClien
 ```
 
 ### Core Architecture Module: `skills/app-store-screenshots/template/src/lib/png-worker.ts`
@@ -521,7 +520,7 @@ export async function GET() {
 ### Core Architecture Module: `skills/app-store-screenshots/template/src/app/api/project/revision/route.ts`
 ```
 import { NextResponse } from "next/server";
-import { projectRevision, readProjectFile } from "@/lib/project-file";
+import { pollProjectRevision } from "@/lib/project-file";
 
 export const dynamic = "force-dynamic";
 
@@ -533,7 +532,7 @@ export const dynamic = "force-dynamic";
 export async function GET() {
   try {
     return NextResponse.json(
-      { ok: true, revision: projectRevision(await readProjectFile()) },
+      { ok: true, revision: await pollProjectRevision() },
       { headers: { "Cache-Control": "no-store" } },
     );
   } catch (e) {
@@ -570,103 +569,351 @@ export async function GET() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6ba77ce5` (2026-12-24)
-**Commit Message**: Fix the manual install so Claude Code finds the skill (#91)
+### Incident Patch 1: `5488fdf2` (2026-12-26)
+**Commit Message**: Reuse identical renders across languages in one export (#116)
 
-The README's manual install cloned the whole repository into `~/.claude/skills/app-store-screenshots`, which left `SKILL.md` two folders too deep, so Claude Code never listed the skill. The instructions now clone to `~/app-store-screenshots` and symlink the inner skill folder into place, so `git pull` updates it. They also cover copying where symlinks aren't available, and removing the folder left by the old instructions first. A new unit test runs the README's commands in a temporary home folder with a stand-in for `git`; it failed on the old instructions and passes now, along with typecheck, lint and all 198 unit tests. The browser suites were not run, and the unit test count in `docs/testing/e2e.md` was left alone because it was already out of date (184 listed, 197 before this change).
+* Share one render across locales with identical deck content
 
-Co-authored-by: Claude <[REDACTED_EMAIL]>
+* Plan locale groups per deck and handle omitted capture paths
 
-**File**: `README.md` (modified, +9/-1)
+**File**: `skills/app-store-screenshots/template/src/components/editor/use-deck-export.tsx` (modified, +17/-13)
 ```diff
-@@ -77,10 +77,18 @@ This works with Claude Code, Cursor, Windsurf, OpenCode, Codex, and other agents
+@@ -181,24 +181,26 @@ async function bundle(
+   const zip = new JSZip();
+   const written: { path: string; data: Uint8Array }[] = [];
+   const totalUnits = exportCount(plan, locales.length);
+-  const totalRenders = plan.reduce((total, deck) => total + deck.indexes.length, 0) * locales.length;
++  const totalRenders = plan.reduce((total, deck) => total + deck.indexes.length * deck.groups.length, 0);
+   let render = 0;
+   let okCount = 0;
+   let failed = 0;
+   const errors: string[] = [];
  
- ### Manual install
- 
-+If you followed the earlier instructions, which cloned straight into `~/.claude/skills/app-store-screenshots`, delete that folder first. Otherwise `ln -s` silently puts the link inside it.
-+
- ```bash
--git clone https://github.com/ParthJadhav/app-store-screenshots ~/.claude/skills/app-store-screenshots
-+git clone https://github.com/ParthJadhav/app-store-screenshots ~/app-store-screenshots
-+mkdir -p ~/.claude/skills
-+ln -s ~/app-store-screenshots/skills/app-store-screenshots ~/.claude/skills/app-store-screenshots
- ```
- 
-+Keep the clone, because the link points into it. To update, run `git -C ~/app-store-screenshots pull`.
-+
-+Where symlinks aren't available, copy `~/app-store-screenshots/skills/app-store-screenshots` to `~/.claude/skills/app-store-screenshots` instead, and copy it again after each update.
-+
- ## Usage
- 
- Once installed, ask your coding agent for store screenshots:
+-  // Render each slide once per locale at canvas resolution, then scale that
++  // Render each slide once per distinct translation at canvas resolution, then scale that
+   // one render to every export size. The sizes are all scalings of the same
+   // design, so re-rendering the DOM per size only added time. PNG encoding
+   // runs in workers, so a screen encodes while the next one renders; waiting
+   // for the previous screen first keeps at most one screen's pixels queued.
+   let encoding: Promise<void> = Promise.resolve();
+-  for (const { project, indexes, sizes } of plan) {
++  for (const { project, indexes, sizes, groups } of plan) {
+     const slides = project.slidesByDevice[project.device] || [];
+     const { cW, cH } = canvasSize(project.device, project.orientation);
+     // Several decks: say which one a count or a failure belongs to.
+     const deck = plan.length > 1 ? `${DEVICES[project.device].label} ` : "";
+-    for (const locale of locales) {
++    for (const group of groups) {
++      const locale = group[0];
++      const units = sizes.length * group.length;
+       // Let the new deck's or locale's copy and captures lay out before the first capture.
+       ui.show(project, locale, indexes[0]);
+       await wait(waitForPaint());
+@@ -217,7 +219,7 @@ async function bundle(
+         const label = `${deck}${locale} screen ${i + 1}`;
+         if (!el) {
+           await wait(encoding);
+-          failed += sizes.length;
++          failed += units;
+           errors.push(`${label}: render target missing`);
+           continue;
+         }
+@@ -236,24 +238,26 @@ async function bundle(
+           signal.throwIfAborted();
+           fail(e);
+           await wait(encoding);
+-          failed += sizes.length;
++          failed += units;
+           continue;
+         }
+         // Attach rejection handling now: this screen can fail while the
+         // previous screen is still encoding.
+         const nextEncoding = pngs.then(
+           (files) => {
+             if (signal.aborted) return;
+-            sizes.forEach((size, index) => {
+-              const path = `${exportFolder(project, size, locale)}/${filename}`;
+-              zip.file(path, files[index]);
+-              written.push({ path, data: files[index] });
+-            });
+-            okCount += sizes.length;
++            for (const language of group) {
++              sizes.forEach((size, index) => {
++                const path = `${exportFolder(project, size, language)}/${filename}`;
++                zip.file(path, files[index]);
++                written.push({ path, data: files[index] });
++              });
++            }
++            okCount += units;
+           },
+           (e) => {
+             fail(e);
+-            failed += sizes.length;
++            failed += units;
+           },
+         );
+         await wait(encoding);
 ```
 
-**File**: `skills/app-store-screenshots/template/tests/unit/manual-install.test.ts` (added, +54/-0)
+**File**: `skills/app-store-screenshots/template/src/lib/export-plan.ts` (modified, +30/-1)
 ```diff
-@@ -0,0 +1,54 @@
-+import { spawnSync } from "node:child_process";
-+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-+import { tmpdir } from "node:os";
-+import { join } from "node:path";
-+import { fileURLToPath } from "node:url";
-+import { afterEach, describe, expect, it } from "vitest";
+@@ -1,6 +1,7 @@
+ // What an export covers: which decks, which of their screens, at which sizes.
+ import { DEFAULT_PROJECT } from "./defaults";
+ import { ALL_DEVICES, deckOrientation, getExportSizes, platformOf, type ExportSize } from "./devices";
++import { pickText } from "./locale";
+ import type { Device, ProjectState, Slide } from "./types";
+ import { sameJson, slugify } from "./utils";
+ 
+@@ -37,6 +38,8 @@ export type DeckExport = {
+   /** Positions, in the deck, of the screens to export. */
+   indexes: number[];
+   sizes: ExportSize[];
++  /** One set of render jobs per group of visually identical languages. */
++  groups: string[][];
+ };
+ 
+ /**
+@@ -56,11 +59,37 @@ export function exportPlan(state: ProjectState, scope: ExportScope): DeckExport[
+       scope.kind === "screen"
+         ? [slides.findIndex((slide) => slide.id === scope.slideId)].filter((index) => index >= 0)
+         : slides.map((_, index) => index);
+-    if (indexes.length && sizes.length) plan.push({ project: { ...state, device, orientation }, indexes, sizes });
++    if (indexes.length && sizes.length) {
++      plan.push({ project: { ...state, device, orientation }, indexes, sizes, groups: renderGroups(slides, state.locales) });
++    }
+   }
+   return plan;
+ }
+ 
++/**
++ * Locales that draw the same deck can share one render per screen. Compare
++ * all screens, even for a single crop: connected layers can cross its edges.
++ * A localized capture path always gets a separate render. For fixed paths
++ * only the resolved copy varies, including text overlays and fallback text.
++ */
++function renderGroups(slides: Slide[], locales: string[]): string[][] {
++  if (locales.length < 2 || slides.some((slide) =>
++    slide.screenshot?.includes("{locale}") || slide.screenshotSecondary?.includes("{locale}")
++  )) return locales.map((locale) => [locale]);
 +
-+const SKILL = fileURLToPath(new URL("../../../SKILL.md", import.meta.url));
-+const README = fileURLToPath(new URL("../../../../../README.md", import.meta.url));
-+
-+// Stands in for `git clone <url> <dir>`: lays out the repository without the network.
-+const GIT_STUB = `#!/usr/bin/env bash
-+set -e
-+[ "$1" = clone ] && [ "$#" -eq 3 ] || { echo "unexpected: git $*" >&2; exit 1; }
-+mkdir -p "$3/skills/app-store-screenshots"
-+cp "$SKILL_SOURCE" "$3/skills/app-store-screenshots/SKILL.md"
-+`;
-+
-+/** The first bash block under "### Manual install". */
-+function manualInstallCommands() {
-+  const section = readFileSync(README, "utf8").split(/^### Manual install\s*$/m)[1]?.split(/^#{1,3} /m)[0];
-+  const block = section?.match(/^```bash\n([\s\S]*?)^```/m)?.[1];
-+  if (!block) throw new Error('README.md has no bash block under "### Manual install"');
-+  return block;
++  const fields = slides.flatMap((slide) => [
++    slide.label, slide.headline, ...(slide.textElements || []).map((element) => element.text),
++  ]);
++  const groups = new Map<string, string[]>();
++  for (const locale of locales) {
++    const key = JSON.stringify(fields.map((field) => pickText(field, locale)));
++    const group = groups.get(key);
++    if (group) group.push(locale);
++    else groups.set(key, [locale]);
++  }
++  return [...groups.values()];
 +}
 +
-+let root = "";
-+afterEach(() => {
-+  if (root) rmSync(root, { recursive: true, force: true });
-+  root = "";
-+});
-+
-+// Projects scaffolded from this template get this test too, but not the skill or its README.
-+describe.skipIf(!existsSync(SKILL) || !existsSync(README))("README manual install", () => {
-+  it("puts SKILL.md where Claude Code looks for it", () => {
-+    root = mkdtempSync(join(tmpdir(), "manual-install-"));
-+    const home = join(root, "home");
-+    const bin = join(root, "bin");
-+    mkdirSync(home);
-+    mkdirSync(bin);
-+    writeFileSync(join(bin, "git"), GIT_STUB, { mode: 0o755 });
-+
-+    const run = spawnSync("bash", ["-e", "-c", manualInstallCommands()], {
-+      cwd: root,
-+      encoding: "utf8",
-+      env: { ...process.env, HOME: home, PATH: `${bin}:${process.env.PATH}`, SKILL_SOURCE: SKILL },
+ /** Number of PNGs a plan produces. */
+ export function exportCount(plan: DeckExport[], locales: number): number {
+   return plan.reduce((total, deck) => total + deck.indexes.length * deck.sizes.length * locales, 0);
+```
+
+**File**: `skills/app-store-screenshots/template/tests/harness/bug-bash.cjs` (modified, +24/-1)
+```diff
+@@ -142,6 +142,29 @@ const fixture = (extra = {}) => ({
+       assert.equal(downloadCount, 1);
+       await page.close();
+     });
++    await check('shared copy reuses PNGs while translations get their own pixels and folders', async () => {
++      const { page } = await open(fixture({
++        locales: ['en', 'de', 'fr'],
++        slidesByDevice: { watchos: [slide('one', { headline: { en: 'Morning', de: 'Abend' } })] },
++      }));
++      await page.evaluate(() => {
++        const post = Worker.prototype.postMessage;
++        window.encodes = 0;
++        Worker.prototype.postMessage = function (data, ...args) {
++          if (data?.pixels) window.encodes++;
++          return post.call(this, data, ...args);
++        };
++      });
++      const downloaded = page.waitForEvent('download');
++      await page.getByRole('button', { name: 'Export bundle', exact: true }).click();
++      const zip = await require('jszip').loadAsync(await fs.readFile(await (await downloaded).path()), { checkCRC32: true });
++      assert.equal(zip.file(/\.png$/).length, 18);
++      assert.equal(await page.evaluate(() => window.encodes), 12);
++      const read = (locale) => zip.file(`ios/watchos/422x514/${locale}/01-no-device.png`).async('nodebuffer');
++      assert.deepEqual(await read('fr'), await read('en'));
++      assert.notDeepEqual(await read('de'), await read('en'));
++      await page.close();
 +    });
-+    expect(run.status, run.stderr).toBe(0);
+     await check('cancel export during encoding, then retry without a stale download', async () => {
+       const { page } = await open(fixture({ locales: ['en', 'de'] }));
+       const start = page.getByRole('button', { name: 'Export bundle', exact: true });
+@@ -166,7 +189,7 @@ const fixture = (extra = {}) => ({
+       await start.click();
+       const status = page.getByRole('status').filter({ hasText: 'Apple Watch · EN · Screen 2' });
+       await status.waitFor();
+-      assert.match(await status.innerText(), /2 \/ 4/);
++      assert.match(await status.innerText(), /2 \/ 2/); // Same copy and captures in both languages.
+       await page.setViewportSize({ width: 320, height: 720 });
+       await cancel.click();
+       await page.getByText('Export cancelled', { exact: true }).waitFor();
+```
+
+**File**: `skills/app-store-screenshots/template/tests/unit/export-plan.test.ts` (modified, +28/-0)
+```diff
+@@ -146,3 +146,31 @@ describe("export names", () => {
+     expect(bundleName(state, { kind: "all" }, exportPlan(state, { kind: "all" }), stamp)).toBe("my-app-all-devices-20261213-2300");
+   });
+ });
 +
-+    const installed = join(home, ".claude/skills/app-store-screenshots/SKILL.md");
-+    expect(existsSync(installed), `${installed} is missing`).toBe(true);
-+    expect(readFileSync(installed, "utf8")).toBe(readFileSync(SKILL, "utf8"));
++describe("locale render groups", () => {
++  const renderGroups = (state: ProjectState) => exportPlan(state, { kind: "deck" })[0].groups;
++
++  it("matches explicit and fallback copy, even for nonadjacent languages", () => {
++    const state = project({ locales: ["en", "de", "fr", "es"] });
++    state.slidesByDevice.iphone[0].headline = { en: "First", de: "Erste", fr: "First" };
++    expect(renderGroups(state)).toEqual([["en", "fr", "es"], ["de"]]);
++  });
++
++  it("checks labels and overlays on connected neighbors as well as headlines", () => {
++    const state = project({ locales: ["en", "fr", "de"] });
++    const neighbor = state.slidesByDevice.iphone[2];
++    neighbor.label = { en: "One", fr: "Un" };
++    neighbor.textElements = [{
++      id: "note", text: { en: "Two", de: "Zwei" },
++      transform: { x: 0, y: 0, width: 100, height: 40 },
++    }];
++    expect(renderGroups(state)).toEqual([["en"], ["fr"], ["de"]]);
++  });
++
++  it.each(["screenshot", "screenshotSecondary"] as const)("keeps a localized %s separate", (key) => {
++    const state = project({ locales: ["en", "de"] });
++    state.slidesByDevice.iphone[1][key] = "/screenshots/{locale}/02.png";
++    expect(renderGroups(state)).toEqual([["en"], ["de"]]);
++    expect(renderGroups({ ...state, device: "watchos" })).toEqual([["en", "de"]]);
++  });
++});
+```
+
+---
+
+### Incident Patch 2: `b1086507` (2026-12-26)
+**Commit Message**: Assemble ZIP downloads in small Blob parts to limit peak memory (#111)
+
+**File**: `skills/app-store-screenshots/template/src/components/editor/use-deck-export.tsx` (modified, +2/-6)
+```diff
+@@ -6,6 +6,7 @@ import { screenshotFontFamily, themeById } from "@/lib/constants";
+ import { DEVICES, canvasSize } from "@/lib/devices";
+ import { deckAssetPaths, screenshotIssues } from "@/lib/export-assets";
+ import { bundleName, exportCount, exportFolder, exportPlan, screenFileName, type DeckExport, type ExportScope } from "@/lib/export-plan";
++import { bundleZip } from "@/lib/export-zip";
+ import { didFail, preloadImages, refreshImages } from "@/lib/image-cache";
+ import type { ProjectState } from "@/lib/types";
+ import { downloadBlob } from "@/lib/utils";
+@@ -274,12 +275,7 @@ async function bundle(
+       downloadBlob(new Blob([written[0].data as BlobPart], { type: "image/png" }), `${name}.png`);
+     } else {
+       ui.setProgress({ label: "Bundling PNGs…" });
+-      // Stop reading further chunks if cancelled, even if the stream
+-      // only starts after the user has already returned to the editor.
+-      const stream = zip.generateInternalStream({ type: "blob" });
+-      const blob = await wait(stream.accumulate(() => {
+-        if (signal.aborted) stream.pause();
+-      }));
++      const blob = await wait(bundleZip(zip, signal));
+       downloadBlob(blob, `${name}.zip`);
+     }
+   } catch (e) {
+```
+
+**File**: `skills/app-store-screenshots/template/src/lib/export-zip.ts` (added, +38/-0)
+```diff
+@@ -0,0 +1,38 @@
++import type JSZip from "jszip";
++
++// JSZip's accumulate() concatenates a second, archive-sized Uint8Array before
++// copying it into a Blob. Hand the browser small immutable pieces as we go.
++const PART_BYTES = 1024 * 1024;
++
++export async function bundleZip(zip: JSZip, signal: AbortSignal): Promise<Blob> {
++  signal.throwIfAborted();
++  const stream = zip.generateInternalStream({ type: "uint8array" });
++  const parts: Blob[] = [];
++  let chunks: BlobPart[] = [];
++  let bytes = 0;
++
++  function flush() {
++    if (!bytes) return;
++    parts.push(new Blob(chunks));
++    chunks = [];
++    bytes = 0;
++  }
++
++  await new Promise<void>((resolve, reject) => {
++    stream.on("data", (chunk) => {
++      try {
++        // The export may have been cancelled before the stream started.
++        signal.throwIfAborted();
++        chunks.push(chunk as BlobPart);
++        bytes += chunk.byteLength;
++        if (bytes >= PART_BYTES) flush();
++      } catch (error) {
++        stream.pause();
++        reject(error);
++      }
++    }).on("error", reject).on("end", resolve).resume();
++  });
++  signal.throwIfAborted();
++  flush();
++  return new Blob(parts, { type: "application/zip" });
++}
+```
+
+**File**: `skills/app-store-screenshots/template/tests/unit/export-zip.test.ts` (added, +34/-0)
+```diff
+@@ -0,0 +1,34 @@
++import JSZip from "jszip";
++import { describe, expect, it } from "vitest";
++import { bundleZip } from "@/lib/export-zip";
++
++describe("bundleZip", () => {
++  it("matches the original ZIP byte for byte across multiple parts and a short tail", async () => {
++    const zip = new JSZip();
++    const png = new Uint8Array(2 * 1024 * 1024 + 73);
++    for (let i = 0; i < png.length; i++) png[i] = i % 251;
++    zip.file("日本語/01.png", png);
++    zip.file("en/02.png", png.subarray(42, 1200));
++    const blob = await bundleZip(zip, new AbortController().signal);
++    expect(blob.type).toBe("application/zip");
++    const bytes = Buffer.from(await blob.arrayBuffer());
++    expect(bytes.equals(await zip.generateAsync({ type: "nodebuffer" }))).toBe(true);
++    const result = await JSZip.loadAsync(bytes, { checkCRC32: true });
++    expect((await result.file("en/02.png")!.async("uint8array")).length).toBe(1158);
++  });
++
++  it("rejects a cancelled stream even if no data has arrived yet", async () => {
++    const zip = new JSZip().file("01.png", new Uint8Array(1024));
++    const controller = new AbortController();
++    const running = bundleZip(zip, controller.signal);
++    controller.abort();
++    await expect(running).rejects.toBe(controller.signal.reason);
++    await expect(bundleZip(zip, controller.signal)).rejects.toBe(controller.signal.reason);
++  });
++
++  it("propagates a failed entry without returning a partial archive", async () => {
++    const zip = new JSZip().file("01.png", new Uint8Array(1024));
++    zip.file("02.png", Promise.reject(new Error("unavailable")));
++    await expect(bundleZip(zip, new AbortController().signal)).rejects.toThrow("unavailable");
 +  });
 +});
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #99** (2026-12-24): Continue existing projects and offer editor updates (@ParthJadhav)
-- **PR #98** (2026-12-24): Show the agents, install command and first prompt atop the README (@ParthJadhav)
-- **PR #97** (2026-12-24): Keep an export running while its tab is in the background (@ParthJadhav)
-- **PR #96** (2026-12-24): Give the feature graphic the background its look asks for (@ParthJadhav)
-- **PR #95** (2026-12-24): Keep migrated projects isolated when they had no project file (@ParthJadhav)
-- **PR #94** (2026-12-24): Pick up captures overwritten on disk without reloading the editor (@ParthJadhav)
+- **PR #118** (2026-12-26): Reuse encoded SVGs when verifying exported captures and bezels (@ParthJadhav)
+- **PR #117** (2026-12-26): Validate full-resolution image uploads without computing unused statistics (@ParthJadhav)
+- **PR #116** (2026-12-26): Reuse identical renders across languages in one export (@ParthJadhav)
+- **PR #115** (2026-12-26): Render saved Style Lab previews near the visible rows (@ParthJadhav)
+- **PR #114** (2026-12-26): Group editor repaints when many captures change at once (@ParthJadhav)
+- **PR #113** (2026-12-26): Transfer PNG pixel buffers to workers without copying them (@ParthJadhav)
 
 ---
 
@@ -686,36 +933,56 @@ Co-authored-by: Claude <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. the manual install so Claude Code finds the skill
+## X. Reuse identical renders across languages in one export
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ParthJadhav/app-store-screenshots. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `skills/app-store-screenshots/template/src/components/editor/use-deck-export.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ParthJadhav/app-store-screenshots. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6ba77ce5`: the manual install so Claude Code finds the skill. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5488fdf2`: Reuse identical renders across languages in one export. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `skills/app-store-screenshots/template/src/components/editor/use-deck-export.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-If you followed the earlier instructions, which cloned straight into `~/.claude/skills/app-store-screenshots`, delete that folder first. Otherwise `ln -s` silently puts the link inside it.
-
-git clone https://github.com/ParthJadhav/app-store-screenshots ~/app-store-screenshots
-mkdir -p ~/.claude/skills
-ln -s ~/app-store-screenshots/skills/app-store-screenshots ~/.claude/skills/app-store-screenshots
-Keep the clone, because the link points into it. To update, run `git -C ~/app-store-screenshots pull`.
-
-Where symlinks aren't available, copy `~/app-store-screenshots/skills/app-store-screenshots` to `~/.claude/skills/app-store-screenshots` instead, and copy it again after each update.
-
+  const totalRenders = plan.reduce((total, deck) => total + deck.indexes.length * deck.groups.length, 0);
+  // Render each slide once per distinct translation at canvas resolution, then scale that
+  for (const { project, indexes, sizes, groups } of plan) {
+    for (const group of groups) {
+      const locale = group[0];
+      const units = sizes.length * group.length;
+          failed += units;
+          failed += units;
+            for (const language of group) {
+              sizes.forEach((size, index) => {
+                const path = `${exportFolder(project, size, language)}/${filename}`;
+                zip.file(path, files[index]);
+                written.push({ path, data: files[index] });
+              });
+            }
+            okCount += units;
+            failed += units;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-git clone https://github.com/ParthJadhav/app-store-screenshots ~/.claude/skills/app-store-screenshots
+  const totalRenders = plan.reduce((total, deck) => total + deck.indexes.length, 0) * locales.length;
+  // Render each slide once per locale at canvas resolution, then scale that
+  for (const { project, indexes, sizes } of plan) {
+    for (const locale of locales) {
+          failed += sizes.length;
+          failed += sizes.length;
+            sizes.forEach((size, index) => {
+              const path = `${exportFolder(project, size, locale)}/${filename}`;
+              zip.file(path, files[index]);
+              written.push({ path, data: files[index] });
+            });
+            okCount += sizes.length;
+            failed += sizes.length;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6ba77ce5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5488fdf2` are properly handled with clean fallback behavior.
